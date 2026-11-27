@@ -20,6 +20,7 @@ add_library(settings
     settings.cpp
     resetKineticsSettings.cpp
     referenceSettings.cpp
+    unitSettings.cpp
 )
 
 target_include_directories(settings

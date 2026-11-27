@@ -59,6 +59,7 @@ inline constexpr auto K = mstd::units::K;
 inline constexpr auto per_cm = mstd::units::per_cm;
 inline constexpr auto Hz     = mstd::units::Hz;
 
+inline constexpr auto nm         = mstd::units::nm;
 inline constexpr auto angstrom   = mstd::units::angstrom;
 inline constexpr auto angstrom2  = angstrom * angstrom;
 inline constexpr auto angstrom3  = angstrom * angstrom * angstrom;
@@ -78,6 +79,7 @@ inline constexpr auto g_per_mol = g / mol;
 
 inline constexpr auto kg_per_litre = kg / litre;
 
+inline constexpr auto kJ           = mstd::units::kJ;
 inline constexpr auto kcal_per_mol = mstd::units::kcal_per_mol;
 inline constexpr auto hartree      = mstd::units::hartree;
 inline constexpr auto eV           = mstd::units::eV;
