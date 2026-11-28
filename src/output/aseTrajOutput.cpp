@@ -92,7 +92,10 @@ namespace out
         const auto cell = linalg::transpose(frame.box->getBoxMatrix())
                               .numerical_value_in(angstrom)
                               .toStdVector();
-        item.addMatrix("cell", std::span<const double, json::MATRIX_SIZE>{cell});
+        item.addMatrix(
+            "cell",
+            std::span<const double, json::MATRIX_SIZE>{cell}
+        );
 
         _buffer.clear();
         for (const auto &atom : frame.atoms)
@@ -207,7 +210,7 @@ namespace out
      * @param shape
      */
     void AseTrajOutput::_addBuffer(
-        json::JsonObject                &object,
+        json::JsonObject               &object,
         std::string_view                key,
         const std::vector<std::size_t> &shape
     )
