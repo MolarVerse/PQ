@@ -28,16 +28,14 @@
 #include <memory>
 #include <span>
 #include <string>
+#include <string_view>
 #include <vector>
 
-#include "atomicNumber.hpp"
-#include "box.hpp"
 #include "exceptions.hpp"
 #include "frame.hpp"
+#include "h5mdLayout.hpp"
 #include "jsonObject.hpp"
-#include "staticMatrix.hpp"
 #include "unit_types.hpp"
-#include "units.hpp"
 #include "version.hpp"
 #include "zarrWriter.hpp"
 
@@ -87,19 +85,22 @@ namespace out
         }
 
         json::JsonObject author;
-        author.addString("name", "PQ");
+        author.addString(h5md::NAME_ATTRIBUTE, h5md::PROGRAM);
 
         json::JsonObject creator;
-        creator.addString("name", "PQ");
-        creator.addString("version", CURRENT_VERSION.to_string());
+        creator.addString(h5md::NAME_ATTRIBUTE, h5md::PROGRAM);
+        creator.addString(h5md::VERSION_ATTRIBUTE, CURRENT_VERSION.to_string());
 
-        json::JsonObject h5md;
-        h5md.addIntegers("version", {1, 1});
-        h5md.addObject("author", author);
-        h5md.addObject("creator", creator);
+        json::JsonObject h5mdAttributes;
+        h5mdAttributes.addIntegers(
+            h5md::VERSION_ATTRIBUTE,
+            {h5md::VERSION_MAJOR, h5md::VERSION_MINOR}
+        );
+        h5mdAttributes.addObject(h5md::AUTHOR_GROUP, author);
+        h5mdAttributes.addObject(h5md::CREATOR_GROUP, creator);
 
         json::JsonObject attributes;
-        attributes.addObject("h5md", h5md);
+        attributes.addObject(h5md::H5MD_GROUP, h5mdAttributes);
 
         zarr::writeGroup(_path, attributes);
     }
@@ -131,63 +132,13 @@ namespace out
         const auto stepValue = static_cast<std::int64_t>(step);
         const auto time      = static_cast<double>(step) * _timeStep;
 
-        // H5MD edges are the box vectors as rows
-        const auto edges = linalg::transpose(frame.box->getBoxMatrix())
-                               .numerical_value_in(angstrom)
-                               .toStdVector();
-        _box->append(stepValue, time, std::span<const double>{edges});
-
-        _buffer.clear();
-        for (const auto &atom : frame.atoms)
-        {
-            const auto position = frame.box->wrapPositionIntoBox(atom.position)
-                                      .numerical_value_in(angstrom);
-            for (std::size_t dim = 0; dim < 3; ++dim)
-            {
-                _buffer.push_back(static_cast<float>(position[dim]));
-            }
-        }
-        _position->append(stepValue, time, _buffer);
-
-        _buffer.clear();
-        for (const auto &atom : frame.atoms)
-        {
-            const auto velocity =
-                atom.velocity.numerical_value_in(angstrom / fs);
-            for (std::size_t dim = 0; dim < 3; ++dim)
-            {
-                _buffer.push_back(static_cast<float>(velocity[dim]));
-            }
-        }
-        _velocity->append(stepValue, time, _buffer);
-
-        _buffer.clear();
-        for (const auto &atom : frame.atoms)
-        {
-            const auto force =
-                atom.force.numerical_value_in(kcal_per_mol / angstrom);
-            for (std::size_t dim = 0; dim < 3; ++dim)
-            {
-                _buffer.push_back(static_cast<float>(force[dim]));
-            }
-        }
-        _force->append(stepValue, time, _buffer);
-
-        _buffer.clear();
-        for (const auto &atom : frame.atoms)
-        {
-            _buffer.push_back(
-                static_cast<float>(
-                    atom.charge.numerical_value_in(elementary_charge)
-                )
-            );
-        }
-        _charge->append(stepValue, time, _buffer);
-
-        const auto energy =
-            frame.potentialEnergy.numerical_value_in(kcal_per_mol);
-        _potentialEnergy
-            ->append(stepValue, time, std::span<const double>{&energy, 1});
+        _values.fill(frame);
+        _box->append(stepValue, time, _values.boxEdges);
+        _position->append(stepValue, time, _values.position);
+        _velocity->append(stepValue, time, _values.velocity);
+        _force->append(stepValue, time, _values.force);
+        _charge->append(stepValue, time, _values.charge);
+        _potentialEnergy->append(stepValue, time, _values.potentialEnergy);
     }
 
     /**
@@ -218,79 +169,75 @@ namespace out
     {
         _nAtoms = frame.atoms.size();
 
-        std::vector<std::int32_t> species;
-        std::vector<std::string>  names;
-        for (const auto &atom : frame.atoms)
-        {
-            species.push_back(atomicNumber(atom.name));
-            names.push_back(atom.name);
-        }
-
-        const auto all = _path / "particles" / "all";
-        zarr::writeGroup(_path / "particles", {});
+        const auto particles = _path / h5md::PARTICLES_GROUP;
+        const auto all       = particles / h5md::ALL_GROUP;
+        const auto box       = all / h5md::BOX_GROUP;
+        zarr::writeGroup(particles, {});
         zarr::writeGroup(all, {});
+        const auto species = h5md::species(frame);
         zarr::writeArray(
-            all / "species",
+            all / h5md::SPECIES,
             std::span<const std::int32_t>{species},
             _codec
         );
 
         json::JsonObject boxAttributes;
-        boxAttributes.addInteger("dimension", 3);
-        boxAttributes.addStrings(
-            "boundary",
-            {"periodic", "periodic", "periodic"}
+        boxAttributes.addInteger(
+            h5md::DIMENSION_ATTRIBUTE,
+            h5md::BOX_DIMENSION
         );
-        zarr::writeGroup(all / "box", boxAttributes);
+        boxAttributes.addStrings(h5md::BOUNDARY_ATTRIBUTE, h5md::boundary());
+        zarr::writeGroup(box, boxAttributes);
 
         _box = std::make_unique<zarr::Element<double>>(
-            all / "box" / "edges",
+            box,
+            h5md::BOX_EDGES,
             std::vector<std::size_t>{3, 3},
             ZARR_CHUNK_FRAMES,
-            _codec,
-            "Angstrom"
+            _codec
         );
         _position = std::make_unique<zarr::Element<float>>(
-            all / "position",
+            all,
+            h5md::POSITION,
             std::vector<std::size_t>{_nAtoms, 3},
             ZARR_CHUNK_FRAMES,
-            _codec,
-            "Angstrom"
+            _codec
         );
         _velocity = std::make_unique<zarr::Element<float>>(
-            all / "velocity",
+            all,
+            h5md::VELOCITY,
             std::vector<std::size_t>{_nAtoms, 3},
             ZARR_CHUNK_FRAMES,
-            _codec,
-            "Angstrom fs-1"
+            _codec
         );
         _force = std::make_unique<zarr::Element<float>>(
-            all / "force",
+            all,
+            h5md::FORCE,
             std::vector<std::size_t>{_nAtoms, 3},
             ZARR_CHUNK_FRAMES,
-            _codec,
-            "kcal mol-1 Angstrom-1"
+            _codec
         );
         _charge = std::make_unique<zarr::Element<float>>(
-            all / "charge",
+            all,
+            h5md::CHARGE,
             std::vector<std::size_t>{_nAtoms},
             ZARR_CHUNK_FRAMES,
-            _codec,
-            "e"
+            _codec
         );
 
-        zarr::writeGroup(_path / "observables", {});
+        const auto observables = _path / h5md::OBSERVABLES_GROUP;
+        zarr::writeGroup(observables, {});
         _potentialEnergy = std::make_unique<zarr::Element<double>>(
-            _path / "observables" / "potential_energy",
+            observables,
+            h5md::POTENTIAL_ENERGY,
             std::vector<std::size_t>{},
             ZARR_CHUNK_FRAMES,
-            _codec,
-            "kcal mol-1"
+            _codec
         );
 
         json::JsonObject parameters;
-        parameters.addStrings("atom_names", names);
-        zarr::writeGroup(_path / "parameters", parameters);
+        parameters.addStrings(h5md::ATOM_NAMES, h5md::atomNames(frame));
+        zarr::writeGroup(_path / h5md::PARAMETERS_GROUP, parameters);
     }
 
 }   // namespace out

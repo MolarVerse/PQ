@@ -32,6 +32,8 @@
 #include <string>
 #include <vector>
 
+#include "h5mdLayout.hpp"
+
 /**
  * @brief RAII and typed C++ wrappers around the HDF5 C API
  *
@@ -154,11 +156,10 @@ namespace out::hdf5
 
        public:
         Element(
-            hid_t              parent,
-            const std::string &name,
-            hid_t              fileType,
-            Shape              frameShape,
-            const std::string &unit
+            hid_t                      parent,
+            const h5md::ElementLayout &layout,
+            hid_t                      fileType,
+            Shape                      frameShape
         );
 
         void append(std::int64_t step, double time, std::span<const T> value);

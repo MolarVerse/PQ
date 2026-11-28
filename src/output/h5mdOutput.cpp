@@ -26,19 +26,15 @@
 #include <cstdint>
 #include <filesystem>
 #include <memory>
-#include <span>
 #include <string>
 #include <vector>
 
-#include "atomicNumber.hpp"
-#include "box.hpp"
 #include "exceptions.hpp"
 #include "frame.hpp"
-#include "staticMatrix.hpp"
-#include "units.hpp"
 #include "version.hpp"
 
 #ifdef WITH_HDF5
+#include "h5mdLayout.hpp"
 #include "hdf5Wrapper.hpp"
 #endif
 
@@ -80,20 +76,12 @@ namespace out
         std::unique_ptr<hdf5::Element<float>>  charge;
         std::unique_ptr<hdf5::Element<double>> potentialEnergy;
 
-        std::vector<float> buffer;
+        h5md::FrameValues values;
 
         Impl(const std::string &filename, bool overwrite, double timeStepInFs);
 
         void init(const Frame &frame);
         void write(const Frame &frame, std::size_t step);
-
-        template <typename Get>
-        void appendVectors(
-            hdf5::Element<float> &element,
-            std::int64_t          step,
-            double                time,
-            Get                   get
-        );
     };
 
     /**
@@ -119,17 +107,30 @@ namespace out
           ),
           timeStep(timeStepInFs)
     {
-        const auto h5md = hdf5::createGroup(file.get(), "h5md");
-        hdf5::writeAttribute(h5md.get(), "version", std::vector<int>{1, 1});
+        const std::string name{h5md::NAME_ATTRIBUTE};
+        const std::string version{h5md::VERSION_ATTRIBUTE};
+        const std::string program{h5md::PROGRAM};
 
-        const auto author = hdf5::createGroup(h5md.get(), "author");
-        hdf5::writeAttribute(author.get(), "name", std::string{"PQ"});
+        const auto h5mdGroup =
+            hdf5::createGroup(file.get(), std::string{h5md::H5MD_GROUP});
+        hdf5::writeAttribute(
+            h5mdGroup.get(),
+            version,
+            std::vector<int>{h5md::VERSION_MAJOR, h5md::VERSION_MINOR}
+        );
 
-        const auto creator = hdf5::createGroup(h5md.get(), "creator");
-        hdf5::writeAttribute(creator.get(), "name", std::string{"PQ"});
+        const auto author =
+            hdf5::createGroup(h5mdGroup.get(), std::string{h5md::AUTHOR_GROUP});
+        hdf5::writeAttribute(author.get(), name, program);
+
+        const auto creator = hdf5::createGroup(
+            h5mdGroup.get(),
+            std::string{h5md::CREATOR_GROUP}
+        );
+        hdf5::writeAttribute(creator.get(), name, program);
         hdf5::writeAttribute(
             creator.get(),
-            "version",
+            version,
             CURRENT_VERSION.to_string()
         );
     }
@@ -144,105 +145,78 @@ namespace out
     {
         nAtoms = frame.atoms.size();
 
-        std::vector<int>         speciesOfAtoms;
-        std::vector<std::string> names;
-        for (const auto &atom : frame.atoms)
-        {
-            speciesOfAtoms.push_back(atomicNumber(atom.name));
-            names.push_back(atom.name);
-        }
+        const auto particles =
+            hdf5::createGroup(file.get(), std::string{h5md::PARTICLES_GROUP});
+        const auto all =
+            hdf5::createGroup(particles.get(), std::string{h5md::ALL_GROUP});
+        hdf5::writeDataset(
+            all.get(),
+            std::string{h5md::SPECIES},
+            h5md::species(frame)
+        );
 
-        const auto particles = hdf5::createGroup(file.get(), "particles");
-        const auto all       = hdf5::createGroup(particles.get(), "all");
-        hdf5::writeDataset(all.get(), "species", speciesOfAtoms);
-
-        const auto boxGroup = hdf5::createGroup(all.get(), "box");
-        hdf5::writeAttribute(boxGroup.get(), "dimension", std::vector<int>{3});
+        const auto boxGroup =
+            hdf5::createGroup(all.get(), std::string{h5md::BOX_GROUP});
         hdf5::writeAttribute(
             boxGroup.get(),
-            "boundary",
-            std::vector<std::string>{"periodic", "periodic", "periodic"}
+            std::string{h5md::DIMENSION_ATTRIBUTE},
+            std::vector<int>{h5md::BOX_DIMENSION}
+        );
+        hdf5::writeAttribute(
+            boxGroup.get(),
+            std::string{h5md::BOUNDARY_ATTRIBUTE},
+            h5md::boundary()
         );
 
         const auto nAtomsShape = static_cast<hsize_t>(nAtoms);
 
         box = std::make_unique<hdf5::Element<double>>(
             boxGroup.get(),
-            "edges",
+            h5md::BOX_EDGES,
             H5T_IEEE_F64LE,
-            hdf5::Shape{3, 3},
-            "Angstrom"
+            hdf5::Shape{3, 3}
         );
         position = std::make_unique<hdf5::Element<float>>(
             all.get(),
-            "position",
+            h5md::POSITION,
             H5T_IEEE_F32LE,
-            hdf5::Shape{nAtomsShape, 3},
-            "Angstrom"
+            hdf5::Shape{nAtomsShape, 3}
         );
         velocity = std::make_unique<hdf5::Element<float>>(
             all.get(),
-            "velocity",
+            h5md::VELOCITY,
             H5T_IEEE_F32LE,
-            hdf5::Shape{nAtomsShape, 3},
-            "Angstrom fs-1"
+            hdf5::Shape{nAtomsShape, 3}
         );
         force = std::make_unique<hdf5::Element<float>>(
             all.get(),
-            "force",
+            h5md::FORCE,
             H5T_IEEE_F32LE,
-            hdf5::Shape{nAtomsShape, 3},
-            "kcal mol-1 Angstrom-1"
+            hdf5::Shape{nAtomsShape, 3}
         );
         charge = std::make_unique<hdf5::Element<float>>(
             all.get(),
-            "charge",
+            h5md::CHARGE,
             H5T_IEEE_F32LE,
-            hdf5::Shape{nAtomsShape},
-            "e"
+            hdf5::Shape{nAtomsShape}
         );
 
-        const auto observables = hdf5::createGroup(file.get(), "observables");
-        potentialEnergy        = std::make_unique<hdf5::Element<double>>(
+        const auto observables =
+            hdf5::createGroup(file.get(), std::string{h5md::OBSERVABLES_GROUP});
+        potentialEnergy = std::make_unique<hdf5::Element<double>>(
             observables.get(),
-            "potential_energy",
+            h5md::POTENTIAL_ENERGY,
             H5T_IEEE_F64LE,
-            hdf5::Shape{},
-            "kcal mol-1"
+            hdf5::Shape{}
         );
 
-        const auto parameters = hdf5::createGroup(file.get(), "parameters");
-        hdf5::writeDataset(parameters.get(), "atom_names", names);
-
-        buffer.resize(3 * nAtoms);
-    }
-
-    /**
-     * @brief append a 3-vector per atom as float
-     *
-     * @param element
-     * @param step
-     * @param time in fs
-     * @param get vector of atom i
-     */
-    template <typename Get>
-    void H5mdOutput::Impl::appendVectors(
-        hdf5::Element<float> &element,
-        std::int64_t          step,
-        double                time,
-        Get                   get
-    )
-    {
-        for (std::size_t atomIndex = 0; atomIndex < nAtoms; ++atomIndex)
-        {
-            const auto value = get(atomIndex);
-            for (std::size_t dim = 0; dim < 3; ++dim)
-            {
-                buffer[(3 * atomIndex) + dim] = static_cast<float>(value[dim]);
-            }
-        }
-
-        element.append(step, time, std::span<const float>{buffer});
+        const auto parameters =
+            hdf5::createGroup(file.get(), std::string{h5md::PARAMETERS_GROUP});
+        hdf5::writeDataset(
+            parameters.get(),
+            std::string{h5md::ATOM_NAMES},
+            h5md::atomNames(frame)
+        );
     }
 
     /**
@@ -270,63 +244,13 @@ namespace out
         const auto stepValue = static_cast<std::int64_t>(step);
         const auto time      = static_cast<double>(step) * timeStep;
 
-        // H5MD edges are the box vectors as rows
-        const auto edges = linalg::transpose(frame.box->getBoxMatrix())
-                               .numerical_value_in(angstrom)
-                               .toStdVector();
-
-        box->append(stepValue, time, std::span<const double>{edges});
-
-        const auto &atoms = frame.atoms;
-        appendVectors(
-            *position,
-            stepValue,
-            time,
-            [&](std::size_t atomIndex)
-            {
-                return frame.box->wrapPositionIntoBox(atoms[atomIndex].position)
-                    .numerical_value_in(angstrom);
-            }
-        );
-        appendVectors(
-            *velocity,
-            stepValue,
-            time,
-            [&](std::size_t atomIndex)
-            {
-                return atoms[atomIndex].velocity.numerical_value_in(
-                    angstrom / fs
-                );
-            }
-        );
-        appendVectors(
-            *force,
-            stepValue,
-            time,
-            [&](std::size_t atomIndex)
-            {
-                return atoms[atomIndex].force.numerical_value_in(
-                    kcal_per_mol / angstrom
-                );
-            }
-        );
-
-        for (std::size_t atomIndex = 0; atomIndex < nAtoms; ++atomIndex)
-        {
-            buffer[atomIndex] = static_cast<float>(
-                atoms[atomIndex].charge.numerical_value_in(elementary_charge)
-            );
-        }
-        charge->append(
-            stepValue,
-            time,
-            std::span<const float>{buffer.data(), nAtoms}
-        );
-
-        const auto energy =
-            frame.potentialEnergy.numerical_value_in(kcal_per_mol);
-        potentialEnergy
-            ->append(stepValue, time, std::span<const double>{&energy, 1});
+        values.fill(frame);
+        box->append(stepValue, time, values.boxEdges);
+        position->append(stepValue, time, values.position);
+        velocity->append(stepValue, time, values.velocity);
+        force->append(stepValue, time, values.force);
+        charge->append(stepValue, time, values.charge);
+        potentialEnergy->append(stepValue, time, values.potentialEnergy);
 
         hdf5::check(H5Fflush(file.get(), H5F_SCOPE_LOCAL));
     }

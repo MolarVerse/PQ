@@ -28,8 +28,8 @@
 #include <memory>
 #include <mstd/utils.hpp>
 #include <string>
-#include <vector>
 
+#include "h5mdLayout.hpp"
 #include "unit_types.hpp"
 #include "zarrWriter.hpp"
 
@@ -61,7 +61,7 @@ namespace out
         std::unique_ptr<zarr::Element<float>>  _charge;
         std::unique_ptr<zarr::Element<double>> _potentialEnergy;
 
-        std::vector<float> _buffer;
+        h5md::FrameValues _values;
 
        public:
         ZarrOutput(const std::string &filename, bool overwrite, Time timeStep);

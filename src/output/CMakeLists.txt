@@ -10,6 +10,7 @@ add_library(output
     atomicNumber.cpp
     ulmWriter.cpp
     jsonObject.cpp
+    h5mdLayout.cpp
     outputMessages.cpp
 
     energyColumns.cpp

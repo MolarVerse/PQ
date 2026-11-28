@@ -37,6 +37,7 @@
 #include <vector>
 
 #include "exceptions.hpp"
+#include "h5mdLayout.hpp"
 #include "jsonObject.hpp"
 #include "unit_types.hpp"
 #include "units.hpp"
@@ -74,7 +75,7 @@ namespace out::zarr
     json::JsonObject unitAttribute(std::string_view unit)
     {
         json::JsonObject attributes;
-        attributes.addString("unit", unit);
+        attributes.addString(h5md::UNIT_ATTRIBUTE, unit);
         return attributes;
     }
 
@@ -447,31 +448,37 @@ namespace out::zarr
     /**
      * @brief create the group with step, time and value arrays
      *
-     * @param path
+     * @param parent group of the element
+     * @param layout name and unit of the element
      * @param frameShape shape of one value, empty for a scalar
      * @param chunkFrames frames per chunk
      * @param codec
-     * @param unit of the values
      */
     template <typename T>
     Element<T>::Element(
-        const std::filesystem::path    &path,
+        const std::filesystem::path    &parent,
+        const h5md::ElementLayout      &layout,
         const std::vector<std::size_t> &frameShape,
         std::size_t                     chunkFrames,
-        Codec                           codec,
-        std::string_view                unit
+        Codec                           codec
     )
-        : _step(path / "step", {}, chunkFrames, codec, {}),
-          _time(path / "time", {}, chunkFrames, codec, unitAttribute("fs")),
+        : _step(parent / layout.name / h5md::STEP, {}, chunkFrames, codec, {}),
+          _time(
+              parent / layout.name / h5md::TIME,
+              {},
+              chunkFrames,
+              codec,
+              unitAttribute(h5md::TIME_UNIT)
+          ),
           _value(
-              path / "value",
+              parent / layout.name / h5md::VALUE,
               frameShape,
               chunkFrames,
               codec,
-              unitAttribute(unit)
+              unitAttribute(layout.unit)
           )
     {
-        writeGroup(path, {});
+        writeGroup(parent / layout.name, {});
     }
 
     /**

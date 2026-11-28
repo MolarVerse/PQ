@@ -28,6 +28,7 @@
 #include <utility>
 
 #include "exceptions.hpp"
+#include "h5mdLayout.hpp"
 
 namespace out::hdf5
 {
@@ -526,26 +527,30 @@ namespace out::hdf5
      * @brief create the element group with its step, time and value series
      *
      * @param parent file or group
-     * @param name
+     * @param layout name and unit of the element
      * @param fileType HDF5 type of the values in the file
      * @param frameShape shape of one value, empty for a scalar
-     * @param unit unit attribute of the values
      */
     template <typename T>
     Element<T>::Element(
-        hid_t              parent,
-        const std::string &name,
-        hid_t              fileType,
-        Shape              frameShape,
-        const std::string &unit
+        hid_t                      parent,
+        const h5md::ElementLayout &layout,
+        hid_t                      fileType,
+        Shape                      frameShape
     )
-        : _group(createGroup(parent, name)),
-          _step(_group.get(), "step", H5T_STD_I64LE, {}),
-          _time(_group.get(), "time", H5T_IEEE_F64LE, {}),
-          _value(_group.get(), "value", fileType, std::move(frameShape))
+        : _group(createGroup(parent, std::string{layout.name})),
+          _step(_group.get(), std::string{h5md::STEP}, H5T_STD_I64LE, {}),
+          _time(_group.get(), std::string{h5md::TIME}, H5T_IEEE_F64LE, {}),
+          _value(
+              _group.get(),
+              std::string{h5md::VALUE},
+              fileType,
+              std::move(frameShape)
+          )
     {
-        writeAttribute(_time.get(), "unit", std::string{"fs"});
-        writeAttribute(_value.get(), "unit", unit);
+        const std::string unit{h5md::UNIT_ATTRIBUTE};
+        writeAttribute(_time.get(), unit, std::string{h5md::TIME_UNIT});
+        writeAttribute(_value.get(), unit, std::string{layout.unit});
     }
 
     /**

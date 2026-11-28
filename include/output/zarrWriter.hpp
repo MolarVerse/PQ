@@ -31,6 +31,7 @@
 #include <string_view>
 #include <vector>
 
+#include "h5mdLayout.hpp"
 #include "jsonObject.hpp"
 #include "unit_types.hpp"
 
@@ -129,11 +130,11 @@ namespace out::zarr
 
        public:
         Element(
-            const std::filesystem::path    &path,
+            const std::filesystem::path    &parent,
+            const h5md::ElementLayout      &layout,
             const std::vector<std::size_t> &frameShape,
             std::size_t                     chunkFrames,
-            Codec                           codec,
-            std::string_view                unit
+            Codec                           codec
         );
 
         void append(std::int64_t step, Time time, std::span<const T> value);

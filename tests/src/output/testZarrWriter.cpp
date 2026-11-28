@@ -30,6 +30,7 @@
 #include <vector>
 
 #include "exceptions.hpp"
+#include "h5mdLayout.hpp"
 #include "jsonObject.hpp"
 #include "throwWithMessage.hpp"
 #include "units.hpp"
@@ -271,11 +272,13 @@ TEST(TestZarrWriter, elementWritesStepTimeAndValue)
 {
     for (const auto codec : availableCodecs())
     {
-        const std::filesystem::path path = "testZarrWriterElement.zarr";
-        std::filesystem::remove_all(path);
+        const std::filesystem::path parent = "testZarrWriterElement.zarr";
+        const auto                  path   = parent / "charge";
+        std::filesystem::remove_all(parent);
 
         {
-            out::zarr::Element<float> element{path, {}, 4, codec, "e"};
+            out::zarr::Element<float>
+                element{parent, out::h5md::CHARGE, {}, 4, codec};
             element.append(10, 5.0 * fs, std::vector<float>{0.5F});
             element.append(20, 10.0 * fs, std::vector<float>{-0.5F});
             element.flush();
@@ -295,6 +298,11 @@ TEST(TestZarrWriter, elementWritesStepTimeAndValue)
                 .find(R"("shape": [2], "data_type": "float32")"),
             std::string::npos
         );
+        EXPECT_NE(
+            zarrTest::readFile(path / "value" / "zarr.json")
+                .find(R"("attributes": {"unit": "e"})"),
+            std::string::npos
+        );
         EXPECT_EQ(
             zarrTest::readChunk<std::int64_t>(path / "step" / "c" / "0", codec),
             (std::vector<std::int64_t>{10, 20, 0, 0})
@@ -308,7 +316,7 @@ TEST(TestZarrWriter, elementWritesStepTimeAndValue)
             (std::vector<float>{0.5F, -0.5F, 0.0F, 0.0F})
         );
 
-        std::filesystem::remove_all(path);
+        std::filesystem::remove_all(parent);
     }
 }
 

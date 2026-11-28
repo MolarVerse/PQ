@@ -34,6 +34,7 @@
 #include <vector>
 
 #include "exceptions.hpp"
+#include "h5mdLayout.hpp"
 #include "hdf5Wrapper.hpp"
 #include "throwWithMessage.hpp"
 
@@ -116,10 +117,9 @@ TEST(TestHdf5Wrapper, elementWritesStepTimeAndValue)
 
         out::hdf5::Element<double> element{
             file.get(),
-            "energy",
+            out::h5md::ElementLayout{.name = "energy", .unit = "kcal mol-1"},
             H5T_IEEE_F64LE,
-            out::hdf5::Shape{2},
-            "kcal mol-1"
+            out::hdf5::Shape{2}
         };
         const std::array<double, 2> first{1.0, 2.0};
         const std::array<double, 2> second{3.0, 4.0};
