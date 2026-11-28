@@ -37,6 +37,7 @@
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
 #include "throwWithMessage.hpp"
+#include "unit_types.hpp"
 #include "units.hpp"
 #include "vector3d.hpp"
 #include "version.hpp"
@@ -47,29 +48,29 @@ namespace
 {
     struct AtomData
     {
-        const char   *name;
-        linalg::Vec3D position;
-        linalg::Vec3D velocity;
-        linalg::Vec3D force;
-        double        charge;
+        const char *name;
+        Pos3D       position;
+        Vel3D       velocity;
+        Force3D     force;
+        Charge      charge;
     };
 
     const std::vector<AtomData> ATOMS = {
         {.name     = "O",
-         .position = {1.0, 2.0, 3.0},
-         .velocity = {0.01, 0.02, 0.03},
-         .force    = {1.0, 2.0, 3.0},
-         .charge   = -0.8},
+         .position = linalg::Vec3D{1.0, 2.0, 3.0} * angstrom,
+         .velocity = linalg::Vec3D{0.01, 0.02, 0.03} * angstrom / fs,
+         .force    = linalg::Vec3D{1.0, 2.0, 3.0} * kcal_per_mol / angstrom,
+         .charge   = -0.8 * elementary_charge},
         {.name     = "H",
-         .position = {12.0, 2.0, 3.0},
-         .velocity = {-0.01, 0.0, 0.0},
-         .force    = {-1.0, 0.0, 0.0},
-         .charge   = 0.4},
+         .position = linalg::Vec3D{12.0, 2.0, 3.0} * angstrom,
+         .velocity = linalg::Vec3D{-0.01, 0.0, 0.0} * angstrom / fs,
+         .force    = linalg::Vec3D{-1.0, 0.0, 0.0} * kcal_per_mol / angstrom,
+         .charge   = 0.4 * elementary_charge},
         {.name     = "dum",
-         .position = {1.0, 1.0, 1.0},
-         .velocity = {0.0, 0.0, 0.0},
-         .force    = {0.0, 0.0, 0.0},
-         .charge   = 0.4},
+         .position = linalg::Vec3D{1.0, 1.0, 1.0} * angstrom,
+         .velocity = linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / fs,
+         .force    = linalg::Vec3D{0.0, 0.0, 0.0} * kcal_per_mol / angstrom,
+         .charge   = 0.4 * elementary_charge},
     };
 
     out::Frame makeFrame(std::size_t nAtoms)
@@ -88,10 +89,10 @@ namespace
             const auto &data = ATOMS[index];
             auto        atom = std::make_shared<molsys::Atom>();
             atom->setName(data.name);
-            atom->setPosition(data.position * angstrom);
-            atom->setVelocity(data.velocity * angstrom / fs);
-            atom->setForce(data.force * kcal_per_mol / angstrom);
-            atom->setPartialCharge(data.charge * elementary_charge);
+            atom->setPosition(data.position);
+            atom->setVelocity(data.velocity);
+            atom->setForce(data.force);
+            atom->setPartialCharge(data.charge);
             molecule.addAtom(atom);
             simulationBox.addAtom(atom);
         }
@@ -200,11 +201,16 @@ TEST(TestZarrOutput, writesH5mdLayoutInPqUnits)
     const auto forces     = frameValues(all / "force" / "value", codec);
     for (std::size_t atomIndex = 0; atomIndex < 3; ++atomIndex)
     {
-        auto expected = ATOMS[atomIndex].position;
+        const auto &atom     = ATOMS[atomIndex];
+        auto        expected = atom.position.numerical_value_in(angstrom);
         if (expected[0] > 5.0)
         {
             expected[0] -= 10.0;
         }
+
+        const auto velocity = atom.velocity.numerical_value_in(angstrom / fs);
+        const auto force =
+            atom.force.numerical_value_in(kcal_per_mol / angstrom);
 
         for (std::size_t dim = 0; dim < 3; ++dim)
         {
@@ -216,12 +222,9 @@ TEST(TestZarrOutput, writesH5mdLayoutInPqUnits)
             EXPECT_FLOAT_EQ(positions[index + 9], positions[index]);
             EXPECT_FLOAT_EQ(
                 velocities[index],
-                static_cast<float>(ATOMS[atomIndex].velocity[dim])
+                static_cast<float>(velocity[dim])
             );
-            EXPECT_FLOAT_EQ(
-                forces[index],
-                static_cast<float>(ATOMS[atomIndex].force[dim])
-            );
+            EXPECT_FLOAT_EQ(forces[index], static_cast<float>(force[dim]));
         }
     }
 
