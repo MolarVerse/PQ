@@ -31,7 +31,7 @@
 #include <string_view>
 #include <vector>
 
-#include "textBuffer.hpp"
+#include "jsonObject.hpp"
 #include "unit_types.hpp"
 
 /**
@@ -48,63 +48,26 @@ namespace out::zarr
 
     [[nodiscard]] bool zstdAvailable();
 
-    /**
-     * @brief JSON object of a zarr.json file
-     *
-     * @details every add appends one complete "key": value member; str()
-     * joins the members with ", "
-     */
-    class JsonObject
-    {
-       private:
-        std::vector<std::string> _members;
-        TextBuffer               _value;
-
-       public:
-        void addString(std::string_view key, std::string_view text);
-        void addStrings(
-            std::string_view                key,
-            const std::vector<std::string> &texts
-        );
-        void addInteger(std::string_view key, std::size_t value);
-        void addIntegers(
-            std::string_view                key,
-            const std::vector<std::size_t> &values
-        );
-        void addBool(std::string_view key, bool value);
-        void addObject(std::string_view key, const JsonObject &object);
-        void addObjects(
-            std::string_view               key,
-            const std::vector<JsonObject> &objects
-        );
-
-        [[nodiscard]] std::string str() const;
-
-       private:
-        void _add(std::string_view key);
-        void _string(std::string_view text);
-    };
-
-    [[nodiscard]] JsonObject unitAttribute(std::string_view unit);
+    [[nodiscard]] json::JsonObject unitAttribute(std::string_view unit);
 
     void writeFile(const std::filesystem::path &path, std::string_view content);
     void writeGroup(
         const std::filesystem::path &path,
-        const JsonObject            &attributes
+        const json::JsonObject      &attributes
     );
 
-    [[nodiscard]] std::vector<JsonObject> codecs(Codec codec);
+    [[nodiscard]] std::vector<json::JsonObject> codecs(Codec codec);
     [[nodiscard]] std::string encode(std::string_view bytes, Codec codec);
 
     template <typename T>
     [[nodiscard]] std::string_view dataType();
 
     template <typename T>
-    [[nodiscard]] JsonObject arrayMetadata(
+    [[nodiscard]] json::JsonObject arrayMetadata(
         const std::vector<std::size_t> &shape,
         const std::vector<std::size_t> &chunkShape,
         Codec                           codec,
-        const JsonObject               &attributes
+        const json::JsonObject         &attributes
     );
 
     template <typename T>
@@ -129,7 +92,7 @@ namespace out::zarr
         std::size_t              _frameSize;
         std::size_t              _chunkFrames;
         Codec                    _codec;
-        JsonObject               _attributes;
+        json::JsonObject         _attributes;
         std::vector<T>           _chunk;
         std::size_t              _nFrames = 0;
 
@@ -139,7 +102,7 @@ namespace out::zarr
             const std::vector<std::size_t> &frameShape,
             std::size_t                     chunkFrames,
             Codec                           codec,
-            JsonObject                      attributes
+            json::JsonObject                attributes
         );
 
         void append(std::span<const T> frame);

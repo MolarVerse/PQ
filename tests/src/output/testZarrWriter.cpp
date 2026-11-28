@@ -30,6 +30,7 @@
 #include <vector>
 
 #include "exceptions.hpp"
+#include "jsonObject.hpp"
 #include "throwWithMessage.hpp"
 #include "units.hpp"
 #include "zarrStore.hpp"
@@ -73,29 +74,11 @@ namespace
 }   // namespace
 
 /**
- * @brief every member type in the order it was added
+ * @brief the unit attribute of an H5MD value or time array
  *
  */
-TEST(TestZarrWriter, jsonObjectWritesMembersInOrder)
+TEST(TestZarrWriter, writesUnitAttribute)
 {
-    out::zarr::JsonObject inner;
-    inner.addString("name", R"(a"b\c)");
-
-    out::zarr::JsonObject object;
-    object.addInteger("count", 3);
-    object.addIntegers("shape", {1, 2});
-    object.addIntegers("empty", {});
-    object.addStrings("names", {"O", "H"});
-    object.addBool("yes", true);
-    object.addBool("no", false);
-    object.addObject("inner", inner);
-    object.addObjects("list", {inner, out::zarr::JsonObject{}});
-
-    EXPECT_EQ(
-        object.str(),
-        R"({"count": 3, "shape": [1, 2], "empty": [], "names": ["O", "H"], "yes": true, "no": false, "inner": {"name": "a\"b\\c"}, "list": [{"name": "a\"b\\c"}, {}]})"
-    );
-    EXPECT_EQ(out::zarr::JsonObject{}.str(), "{}");
     EXPECT_EQ(out::zarr::unitAttribute("fs").str(), R"({"unit": "fs"})");
 }
 
@@ -141,7 +124,7 @@ TEST(TestZarrWriter, zstdCodecOnlyWithZstd)
 {
     if (out::zarr::zstdAvailable())
     {
-        out::zarr::JsonObject codecs;
+        out::json::JsonObject codecs;
         codecs.addObjects("codecs", out::zarr::codecs(out::zarr::Codec::ZSTD));
         EXPECT_EQ(
             codecs.str(),

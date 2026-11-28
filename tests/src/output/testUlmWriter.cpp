@@ -31,6 +31,7 @@
 #include <string>
 #include <vector>
 
+#include "jsonObject.hpp"
 #include "ulmWriter.hpp"
 
 namespace
@@ -155,32 +156,32 @@ TEST(TestUlmWriter, growsTheOffsetsTable)
 }
 
 /**
- * @brief JSON as Python's json.dumps writes it, numbers read back exactly
+ * @brief arrays and child objects get the "." keys ASE reads back
  *
  */
-TEST(TestUlmWriter, buildsJson)
+TEST(TestUlmWriter, buildsAseJson)
 {
     const auto flags  = std::array{true, false};
     const auto matrix = std::array{1.0, 0.0, 0.0, 0.0, 2.5, 0.0, 0.0, 0.0, 0.1};
     const auto array =
         out::ulm::Array{.shape = {3, 3}, .dtype = "float64", .offset = 80};
 
-    out::ulm::JsonObject calculator;
-    calculator.addObject("parameters", out::ulm::JsonObject{});
+    out::json::JsonObject calculator;
+    calculator.addObject("parameters", out::json::JsonObject{});
     calculator.addNumber("energy", -1.5);
 
-    out::ulm::JsonObject info;
+    out::json::JsonObject info;
     info.addNumber("nan", std::numeric_limits<double>::quiet_NaN());
     info.addNumber("inf", std::numeric_limits<double>::infinity());
     info.addNumber("minf", -std::numeric_limits<double>::infinity());
 
-    out::ulm::JsonObject item;
+    out::json::JsonObject item;
     item.addInteger("version", 1);
     item.addString("name", R"(p"q\)");
     item.addBools("pbc", flags);
     item.addMatrix("cell", matrix);
-    item.addArray("positions", array);
-    item.addChild("calculator", calculator);
+    out::ulm::addArray(item, "positions", array);
+    out::ulm::addChild(item, "calculator", calculator);
     item.addObject("info", info);
 
     EXPECT_EQ(
@@ -191,20 +192,4 @@ TEST(TestUlmWriter, buildsJson)
         R"("calculator.": {"parameters": {}, "energy": -1.5e+00}, )"
         R"("info": {"nan": NaN, "inf": Infinity, "minf": -Infinity}})"
     );
-}
-
-/**
- * @brief separators come only between members, also for 0 and 1 members
- *
- */
-TEST(TestUlmWriter, joinsJsonMembers)
-{
-    out::ulm::JsonObject object;
-    EXPECT_EQ(object.str(), "{}");
-
-    object.addInteger("a", 1);
-    EXPECT_EQ(object.str(), R"({"a": 1})");
-
-    object.addInteger("b", 2);
-    EXPECT_EQ(object.str(), R"({"a": 1, "b": 2})");
 }

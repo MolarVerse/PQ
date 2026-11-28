@@ -34,6 +34,7 @@
 #include "box.hpp"
 #include "exceptions.hpp"
 #include "frame.hpp"
+#include "jsonObject.hpp"
 #include "staticMatrix.hpp"
 #include "unit_types.hpp"
 #include "units.hpp"
@@ -85,19 +86,19 @@ namespace out
             std::filesystem::remove_all(_path);
         }
 
-        zarr::JsonObject author;
+        json::JsonObject author;
         author.addString("name", "PQ");
 
-        zarr::JsonObject creator;
+        json::JsonObject creator;
         creator.addString("name", "PQ");
         creator.addString("version", CURRENT_VERSION.to_string());
 
-        zarr::JsonObject h5md;
+        json::JsonObject h5md;
         h5md.addIntegers("version", {1, 1});
         h5md.addObject("author", author);
         h5md.addObject("creator", creator);
 
-        zarr::JsonObject attributes;
+        json::JsonObject attributes;
         attributes.addObject("h5md", h5md);
 
         zarr::writeGroup(_path, attributes);
@@ -234,7 +235,7 @@ namespace out
             _codec
         );
 
-        zarr::JsonObject boxAttributes;
+        json::JsonObject boxAttributes;
         boxAttributes.addInteger("dimension", 3);
         boxAttributes.addStrings(
             "boundary",
@@ -287,7 +288,7 @@ namespace out
             "kcal mol-1"
         );
 
-        zarr::JsonObject parameters;
+        json::JsonObject parameters;
         parameters.addStrings("atom_names", names);
         zarr::writeGroup(_path / "parameters", parameters);
     }

@@ -34,6 +34,7 @@
 #include "box.hpp"
 #include "exceptions.hpp"
 #include "frame.hpp"
+#include "jsonObject.hpp"
 #include "staticMatrix.hpp"
 #include "ulmWriter.hpp"
 #include "units.hpp"
@@ -68,7 +69,7 @@ namespace out
     {
         _checkFrame(frame);
 
-        ulm::JsonObject item;
+        json::JsonObject item;
 
         if (_writer.getNItems() == 0)
         {
@@ -91,7 +92,7 @@ namespace out
         const auto cell = linalg::transpose(frame.box->getBoxMatrix())
                               .numerical_value_in(angstrom)
                               .toStdVector();
-        item.addMatrix("cell", std::span<const double, ulm::MATRIX_SIZE>{cell});
+        item.addMatrix("cell", std::span<const double, json::MATRIX_SIZE>{cell});
 
         _buffer.clear();
         for (const auto &atom : frame.atoms)
@@ -116,9 +117,9 @@ namespace out
 
         const auto energy = frame.potentialEnergy / avogadro_constant;
 
-        ulm::JsonObject calculator;
+        json::JsonObject calculator;
         calculator.addString("name", "pq");
-        calculator.addObject("parameters", ulm::JsonObject{});
+        calculator.addObject("parameters", json::JsonObject{});
         calculator.addNumber("energy", energy.numerical_value_in(eV));
 
         _buffer.clear();
@@ -131,9 +132,9 @@ namespace out
             }
         }
         _addBuffer(calculator, "forces", {_nAtoms, 3});
-        item.addChild("calculator", calculator);
+        ulm::addChild(item, "calculator", calculator);
 
-        ulm::JsonObject info;
+        json::JsonObject info;
         info.addInteger("step", step);
         item.addObject("info", info);
 
@@ -177,7 +178,7 @@ namespace out
      * @param item
      * @param frame
      */
-    void AseTrajOutput::_addSystem(ulm::JsonObject &item, const Frame &frame)
+    void AseTrajOutput::_addSystem(json::JsonObject &item, const Frame &frame)
     {
         _numbers.clear();
         _buffer.clear();
@@ -190,7 +191,8 @@ namespace out
         item.addInteger("version", 1);
         item.addString("ase_version", "3.29.0");
         item.addBools("pbc", std::array{true, true, true});
-        item.addArray(
+        ulm::addArray(
+            item,
             "numbers",
             _writer.writeArray(_getFilePointer(), _numbers, {_nAtoms})
         );
@@ -205,12 +207,13 @@ namespace out
      * @param shape
      */
     void AseTrajOutput::_addBuffer(
-        ulm::JsonObject                &object,
+        json::JsonObject                &object,
         std::string_view                key,
         const std::vector<std::size_t> &shape
     )
     {
-        object.addArray(
+        ulm::addArray(
+            object,
             key,
             _writer.writeArray(_getFilePointer(), _buffer, shape)
         );

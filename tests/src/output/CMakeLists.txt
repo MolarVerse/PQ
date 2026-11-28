@@ -26,6 +26,7 @@ set(source_files
     testZarrWriter.cpp
     testAtomicNumber.cpp
     testUlmWriter.cpp
+    testJsonObject.cpp
 )
 
 # Per-test extra include dirs and libs (defaults to empty for the legacy tests).

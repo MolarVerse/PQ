@@ -23,18 +23,18 @@
 #include "ulmWriter.hpp"
 
 #include <bit>
-#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
-#include <format>
 #include <ios>
 #include <ostream>
-#include <ranges>
 #include <span>
 #include <string>
 #include <string_view>
 #include <vector>
+
+#include "jsonObject.hpp"
+#include "textBuffer.hpp"
 
 static_assert(
     std::endian::native == std::endian::little,
@@ -236,212 +236,46 @@ namespace out::ulm
     }
 
     /**
-     * @brief "key": "text" with quotes and backslashes escaped
-     *
-     * @param key
-     * @param text
-     */
-    void JsonObject::addString(std::string_view key, std::string_view text)
-    {
-        _value.clear();
-        _value.put('"');
-        for (const auto character : text)
-        {
-            if (character == '"' || character == '\\')
-            {
-                _value.put('\\');
-            }
-
-            _value.put(character);
-        }
-        _value.put('"');
-        _add(key);
-    }
-
-    /**
-     * @brief "key": value
-     *
-     * @param key
-     * @param value
-     */
-    void JsonObject::addInteger(std::string_view key, std::size_t value)
-    {
-        _value.clear();
-        _value.left(value, 0);
-        _add(key);
-    }
-
-    /**
-     * @brief "key": value, read back as the same double
-     *
-     * @param key
-     * @param value
-     */
-    void JsonObject::addNumber(std::string_view key, double value)
-    {
-        _value.clear();
-        _number(value);
-        _add(key);
-    }
-
-    /**
-     * @brief "key": [true, false, ...]
-     *
-     * @param key
-     * @param values
-     */
-    void JsonObject::addBools(
-        std::string_view      key,
-        std::span<const bool> values
-    )
-    {
-        _value.clear();
-        _value.put('[');
-        for (std::size_t index = 0; index < values.size(); ++index)
-        {
-            if (index > 0)
-            {
-                _value.append(", ");
-            }
-
-            _value.append(values[index] ? "true" : "false");
-        }
-        _value.put(']');
-        _add(key);
-    }
-
-    /**
-     * @brief "key": [[..], [..], [..]] of a 3x3 matrix in row order
-     *
-     * @param key
-     * @param values
-     */
-    void JsonObject::addMatrix(
-        std::string_view                     key,
-        std::span<const double, MATRIX_SIZE> values
-    )
-    {
-        _value.clear();
-        _value.put('[');
-        for (std::size_t index = 0; index < values.size(); ++index)
-        {
-            if (index % MATRIX_DIM == 0)
-            {
-                _value.append(index == 0 ? "[" : "], [");
-            }
-            else
-            {
-                _value.append(", ");
-            }
-
-            _number(values[index]);
-        }
-        _value.append("]]");
-        _add(key);
-    }
-
-    /**
      * @brief "key.": {"ndarray": [shape, dtype, offset]} of a stored array
      *
+     * @param object
      * @param key
      * @param array
      */
-    void JsonObject::addArray(std::string_view key, const Array &array)
+    void addArray(
+        json::JsonObject &object,
+        std::string_view  key,
+        const Array      &array
+    )
     {
-        _value.clear();
-        _value.append(R"({"ndarray": [[)");
-        for (std::size_t dim = 0; dim < array.shape.size(); ++dim)
-        {
-            if (dim > 0)
-            {
-                _value.append(", ");
-            }
+        TextBuffer reference;
+        reference.put('[');
+        json::putList(reference, std::span<const std::size_t>{array.shape});
+        reference.append(", ");
+        json::putString(reference, array.dtype);
+        reference.append(", ");
+        json::putInteger(reference, static_cast<std::size_t>(array.offset));
+        reference.put(']');
 
-            _value.left(array.shape[dim], 0);
-        }
-        _value.append(R"(], ")").append(array.dtype).append(R"(", )");
-        _value.left(static_cast<std::size_t>(array.offset), 0);
-        _value.append("]}");
-        _add(std::string(key) + '.');
-    }
-
-    /**
-     * @brief "key": {...} of a nested object
-     *
-     * @param key
-     * @param object
-     */
-    void JsonObject::addObject(std::string_view key, const JsonObject &object)
-    {
-        _value.clear();
-        _value.append(object.str());
-        _add(key);
+        json::JsonObject ndarray;
+        ndarray.addValue("ndarray", reference);
+        addChild(object, key, ndarray);
     }
 
     /**
      * @brief "key.": {...} of a ULM child object
      *
-     * @param key
      * @param object
-     */
-    void JsonObject::addChild(std::string_view key, const JsonObject &object)
-    {
-        addObject(std::string(key) + '.', object);
-    }
-
-    /**
-     * @brief the object with all members in the order they were added
-     *
-     * @return std::string
-     */
-    std::string JsonObject::str() const
-    {
-        std::string text{"{"};
-
-        if (!_members.empty())
-        {
-            text += _members.front();
-        }
-
-        for (const auto &member : _members | std::views::drop(1))
-        {
-            text += ", ";
-            text += member;
-        }
-
-        text += '}';
-        return text;
-    }
-
-    /**
-     * @brief store the value formatted in _value as member key
-     *
      * @param key
+     * @param child
      */
-    void JsonObject::_add(std::string_view key)
+    void addChild(
+        json::JsonObject       &object,
+        std::string_view        key,
+        const json::JsonObject &child
+    )
     {
-        _members.push_back(std::format(R"("{}": {})", key, _value.view()));
-    }
-
-    /**
-     * @brief a double as Python's json module reads it, also NaN and inf
-     *
-     * @param value
-     */
-    void JsonObject::_number(double value)
-    {
-        if (std::isnan(value))
-        {
-            _value.append("NaN");
-        }
-        else if (std::isinf(value))
-        {
-            _value.append(value > 0.0 ? "Infinity" : "-Infinity");
-        }
-        else
-        {
-            _value.exactScientific(value, 0);
-        }
+        object.addObject(std::string(key) + '.', child);
     }
 
 }   // namespace out::ulm

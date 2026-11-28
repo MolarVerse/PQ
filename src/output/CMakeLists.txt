@@ -9,6 +9,7 @@ add_library(output
     zarrWriter.cpp
     atomicNumber.cpp
     ulmWriter.cpp
+    jsonObject.cpp
     outputMessages.cpp
 
     energyColumns.cpp

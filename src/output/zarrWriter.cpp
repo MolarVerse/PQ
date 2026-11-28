@@ -27,11 +27,9 @@
 #include <cstdint>
 #include <cstring>
 #include <filesystem>
-#include <format>
 #include <fstream>
 #include <functional>
 #include <numeric>
-#include <ranges>
 #include <span>
 #include <string>
 #include <string_view>
@@ -39,7 +37,7 @@
 #include <vector>
 
 #include "exceptions.hpp"
-#include "textBuffer.hpp"
+#include "jsonObject.hpp"
 #include "unit_types.hpp"
 #include "units.hpp"
 
@@ -67,198 +65,15 @@ namespace out::zarr
     }
 
     /**
-     * @brief "key": "text"
-     *
-     * @param key
-     * @param text
-     */
-    void JsonObject::addString(std::string_view key, std::string_view text)
-    {
-        _value.clear();
-        _string(text);
-        _add(key);
-    }
-
-    /**
-     * @brief "key": ["text", ...]
-     *
-     * @param key
-     * @param texts
-     */
-    void JsonObject::addStrings(
-        std::string_view                key,
-        const std::vector<std::string> &texts
-    )
-    {
-        _value.clear();
-        _value.put('[');
-        for (const auto &[index, text] : std::views::enumerate(texts))
-        {
-            if (index > 0)
-            {
-                _value.append(", ");
-            }
-
-            _string(text);
-        }
-        _value.put(']');
-        _add(key);
-    }
-
-    /**
-     * @brief "key": value
-     *
-     * @param key
-     * @param value
-     */
-    void JsonObject::addInteger(std::string_view key, std::size_t value)
-    {
-        _value.clear();
-        _value.left(value, 0);
-        _add(key);
-    }
-
-    /**
-     * @brief "key": [value, ...]
-     *
-     * @param key
-     * @param values
-     */
-    void JsonObject::addIntegers(
-        std::string_view                key,
-        const std::vector<std::size_t> &values
-    )
-    {
-        _value.clear();
-        _value.put('[');
-        for (const auto &[index, value] : std::views::enumerate(values))
-        {
-            if (index > 0)
-            {
-                _value.append(", ");
-            }
-
-            _value.left(value, 0);
-        }
-        _value.put(']');
-        _add(key);
-    }
-
-    /**
-     * @brief "key": true or false
-     *
-     * @param key
-     * @param value
-     */
-    void JsonObject::addBool(std::string_view key, bool value)
-    {
-        _value.clear();
-        _value.append(value ? "true" : "false");
-        _add(key);
-    }
-
-    /**
-     * @brief "key": {...}
-     *
-     * @param key
-     * @param object
-     */
-    void JsonObject::addObject(std::string_view key, const JsonObject &object)
-    {
-        _value.clear();
-        _value.append(object.str());
-        _add(key);
-    }
-
-    /**
-     * @brief "key": [{...}, ...]
-     *
-     * @param key
-     * @param objects
-     */
-    void JsonObject::addObjects(
-        std::string_view               key,
-        const std::vector<JsonObject> &objects
-    )
-    {
-        _value.clear();
-        _value.put('[');
-        for (const auto &[index, object] : std::views::enumerate(objects))
-        {
-            if (index > 0)
-            {
-                _value.append(", ");
-            }
-
-            _value.append(object.str());
-        }
-        _value.put(']');
-        _add(key);
-    }
-
-    /**
-     * @brief the object with all members in the order they were added
-     *
-     * @return std::string
-     */
-    std::string JsonObject::str() const
-    {
-        std::string text{"{"};
-
-        for (const auto &[index, member] : std::views::enumerate(_members))
-        {
-            if (index > 0)
-            {
-                text += ", ";
-            }
-
-            text += member;
-        }
-
-        text += '}';
-        return text;
-    }
-
-    /**
-     * @brief store the value formatted in _value as member key
-     *
-     * @param key
-     */
-    void JsonObject::_add(std::string_view key)
-    {
-        _members.push_back(std::format(R"("{}": {})", key, _value.view()));
-    }
-
-    /**
-     * @brief text in quotes with quotes and backslashes escaped
-     *
-     * @param text
-     */
-    void JsonObject::_string(std::string_view text)
-    {
-        _value.put('"');
-        for (const auto character : text)
-        {
-            if (character == '"' || character == '\\')
-            {
-                _value.put('\\');
-            }
-
-            _value.put(character);
-        }
-        _value.put('"');
-    }
-
-    /**
      * @brief attributes {"unit": unit} of an H5MD value or time array
      *
      * @param unit
      *
-     * @return JsonObject
+     * @return json::JsonObject
      */
-    JsonObject unitAttribute(std::string_view unit)
+    json::JsonObject unitAttribute(std::string_view unit)
     {
-        JsonObject attributes;
+        json::JsonObject attributes;
         attributes.addString("unit", unit);
         return attributes;
     }
@@ -303,10 +118,10 @@ namespace out::zarr
      */
     void writeGroup(
         const std::filesystem::path &path,
-        const JsonObject            &attributes
+        const json::JsonObject      &attributes
     )
     {
-        JsonObject metadata;
+        json::JsonObject metadata;
         metadata.addInteger("zarr_format", 3);
         metadata.addString("node_type", "group");
         metadata.addObject("attributes", attributes);
@@ -320,16 +135,16 @@ namespace out::zarr
      *
      * @param codec
      *
-     * @return std::vector<JsonObject>
+     * @return std::vector<json::JsonObject>
      *
      * @throw CompileTimeException for zstd if PQ was built without it
      */
-    std::vector<JsonObject> codecs(Codec codec)
+    std::vector<json::JsonObject> codecs(Codec codec)
     {
-        JsonObject endian;
+        json::JsonObject endian;
         endian.addString("endian", "little");
 
-        JsonObject bytes;
+        json::JsonObject bytes;
         bytes.addString("name", "bytes");
         bytes.addObject("configuration", endian);
 
@@ -339,14 +154,14 @@ namespace out::zarr
         }
 
 #ifdef WITH_ZSTD
-        JsonObject level;
+        json::JsonObject level;
         level.addInteger(
             "level",
             static_cast<std::size_t>(ZSTD_CLEVEL_DEFAULT)
         );
         level.addBool("checksum", false);
 
-        JsonObject zstd;
+        json::JsonObject zstd;
         zstd.addString("name", "zstd");
         zstd.addObject("configuration", level);
 
@@ -433,31 +248,31 @@ namespace out::zarr
      * @param codec
      * @param attributes
      *
-     * @return JsonObject
+     * @return json::JsonObject
      */
     template <typename T>
-    JsonObject arrayMetadata(
+    json::JsonObject arrayMetadata(
         const std::vector<std::size_t> &shape,
         const std::vector<std::size_t> &chunkShape,
         Codec                           codec,
-        const JsonObject               &attributes
+        const json::JsonObject         &attributes
     )
     {
-        JsonObject chunkConfiguration;
+        json::JsonObject chunkConfiguration;
         chunkConfiguration.addIntegers("chunk_shape", chunkShape);
 
-        JsonObject chunkGrid;
+        json::JsonObject chunkGrid;
         chunkGrid.addString("name", "regular");
         chunkGrid.addObject("configuration", chunkConfiguration);
 
-        JsonObject separator;
+        json::JsonObject separator;
         separator.addString("separator", "/");
 
-        JsonObject chunkKeyEncoding;
+        json::JsonObject chunkKeyEncoding;
         chunkKeyEncoding.addString("name", "default");
         chunkKeyEncoding.addObject("configuration", separator);
 
-        JsonObject metadata;
+        json::JsonObject metadata;
         metadata.addInteger("zarr_format", 3);
         metadata.addString("node_type", "array");
         metadata.addIntegers("shape", shape);
@@ -513,7 +328,7 @@ namespace out::zarr
         const std::vector<std::size_t> &frameShape,
         std::size_t                     chunkFrames,
         Codec                           codec,
-        JsonObject                      attributes
+        json::JsonObject                attributes
     )
         : _path(std::move(path)),
           _frameShape(frameShape),
@@ -691,11 +506,11 @@ namespace out::zarr
         _value.flush();
     }
 
-    template JsonObject arrayMetadata<std::int32_t>(
+    template json::JsonObject arrayMetadata<std::int32_t>(
         const std::vector<std::size_t> &,
         const std::vector<std::size_t> &,
         Codec,
-        const JsonObject &
+        const json::JsonObject &
     );
 
     template void writeArray<std::int32_t>(
