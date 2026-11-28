@@ -90,6 +90,7 @@ namespace out::h5md
     std::vector<int> species(const Frame &frame)
     {
         std::vector<int> numbers;
+        numbers.reserve(frame.atoms.size());
         for (const auto &atom : frame.atoms)
         {
             numbers.push_back(atomicNumber(atom.name));
@@ -108,6 +109,7 @@ namespace out::h5md
     std::vector<std::string> atomNames(const Frame &frame)
     {
         std::vector<std::string> names;
+        names.reserve(frame.atoms.size());
         for (const auto &atom : frame.atoms)
         {
             names.push_back(atom.name);

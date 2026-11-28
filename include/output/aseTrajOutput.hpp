@@ -65,7 +65,7 @@ namespace out
         void _checkFrame(const Frame &frame);
         void _addSystem(json::JsonObject &item, const Frame &frame);
         void _addBuffer(
-            json::JsonObject                &object,
+            json::JsonObject               &object,
             std::string_view                key,
             const std::vector<std::size_t> &shape
         );
