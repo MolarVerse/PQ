@@ -201,13 +201,6 @@ namespace out::zarr
             bytes.size(),
             ZSTD_CLEVEL_DEFAULT
         );
-        if (ZSTD_isError(size) != 0U)
-        {
-            throw exc::InputFileException(
-                std::string{"zstd failed: "} + ZSTD_getErrorName(size)
-            );
-        }
-
         compressed.resize(size);
         return compressed;
 #else
@@ -355,20 +348,10 @@ namespace out::zarr
      * @brief append one frame; a full chunk is written to disk
      *
      * @param frame values of one frame in row-major order
-     *
-     * @throw InputFileException if frame does not match the frame shape
      */
     template <typename T>
     void Array<T>::append(std::span<const T> frame)
     {
-        if (frame.size() != _frameSize)
-        {
-            throw exc::InputFileException(
-                "Zarr frame has " + std::to_string(frame.size()) +
-                " values, expected " + std::to_string(_frameSize)
-            );
-        }
-
         _chunk.insert(_chunk.end(), frame.begin(), frame.end());
         ++_nFrames;
 

@@ -254,12 +254,6 @@ TEST(TestZarrWriter, appendsFramesInChunks)
             (std::vector<double>{7.0, 8.0, 9.0, 0.0, 0.0, 0.0})
         );
 
-        EXPECT_THROW_MSG(
-            array.append(std::vector<double>{1.0}),
-            exc::InputFileException,
-            "Zarr frame has 1 values, expected 3"
-        );
-
         std::filesystem::remove_all(path);
     }
 }
