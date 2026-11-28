@@ -476,7 +476,7 @@ jobs:
           cmake --build build --parallel "$(nproc)" --target PQ \
             testH5mdOutput testH5mdOutputContent testHdf5Wrapper testOutputFilesSetup \
             testOutputParser testOutputFileSettings testEngineOutputFrames \
-            testZarrOutput testZarrWriter
+            testZarrOutput testZarrWriter testH5mdLayout
 
       - name: Run the H5MD and Zarr tests
         run: >-
