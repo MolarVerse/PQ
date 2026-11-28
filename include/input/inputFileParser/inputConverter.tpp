@@ -24,7 +24,10 @@
 #define INPUT__INPUT_FILE_PARSER__INPUT_CONVERTER_TPP
 
 #include <charconv>
+#include <cmath>
+#include <concepts>
 #include <mstd/string.hpp>
+#include <sstream>
 
 #include "inputConverter.hpp"
 #include "stringUtilities.hpp"
@@ -218,6 +221,83 @@ namespace input
     {
         return _raw;
     }
+    /**
+     * @brief attempts to parse a dictionary from a raw input-file token
+     *
+     * @param raw the raw input-file token, a comma-separated list of
+     * key:value pairs
+     * @return an optional containing the parsed dictionary if successful,
+     *         std::nullopt if a pair is malformed or has no valid value
+     */
+    template <DictionaryValue V>
+    std::optional<std::unordered_map<std::string, V>> Converter<
+        std::unordered_map<std::string, V>>::tryParse(std::string_view raw)
+    {
+        Dictionary result;
+
+        std::stringstream sstream{std::string(raw)};
+        std::string       item;
+        while (std::getline(sstream, item, ','))
+        {
+            const auto separator = item.find(':');
+            if (separator == std::string::npos || 0 == separator ||
+                separator + 1 == item.size() ||
+                item.find(':', separator + 1) != std::string::npos)
+            {
+                return std::nullopt;
+            }
+
+            const auto value = Converter<V>::tryParse(
+                std::string_view(item).substr(separator + 1)
+            );
+
+            if (!value.has_value())
+            {
+                return std::nullopt;
+            }
+
+            if constexpr (std::floating_point<V>)
+            {
+                if (!std::isfinite(*value))
+                {
+                    return std::nullopt;
+                }
+            }
+
+            result[item.substr(0, separator)] = *value;
+        }
+
+        return result;
+    }
+
+    /**
+     * @brief describes the domain of valid dictionary inputs
+     *
+     * @return a string describing the domain
+     */
+    template <DictionaryValue V>
+    std::string Converter<std::unordered_map<std::string, V>>::describeDomain(
+        const std::vector<Dictionary>& /*notAllowed*/
+    )
+    {
+        const auto prefix =
+            std::string("Value must be a comma-separated list of key:value ") +
+            "pairs, where the key is a string and the value ";
+
+        if constexpr (std::floating_point<V>)
+        {
+            return prefix + "is a double.";
+        }
+        else if constexpr (std::same_as<V, std::string>)
+        {
+            return prefix + "is a string.";
+        }
+        else
+        {
+            return prefix + "must satisfy: " + Converter<V>::describeDomain({});
+        }
+    }
+
 }   // namespace input
 
 #endif   // INPUT__INPUT_FILE_PARSER__INPUT_CONVERTER_TPP
