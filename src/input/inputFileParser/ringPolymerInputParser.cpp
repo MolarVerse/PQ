@@ -61,11 +61,10 @@ namespace input
         { _ringPolymerSettings->set_numberOfBeadsByUser(nBeads); };
 
         getRegistry().registerKey<size_t>(KeyRegistry<size_t>{
-                .metadata   = metaData,
-                .onSet      = setValue,
-                .validators = {makeShared(rangeValidator)}
-            });
-
+            .metadata   = metaData,
+            .onSet      = setValue,
+            .validators = {makeShared(rangeValidator)}
+        });
     }
 
 }   // namespace input

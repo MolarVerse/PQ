@@ -90,6 +90,5 @@ namespace input
                 .onSet        = setValue,
             }
         );
-
     }
 }   // namespace input

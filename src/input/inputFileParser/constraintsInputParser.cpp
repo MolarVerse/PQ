@@ -110,7 +110,6 @@ namespace input
                 .onSet        = setValue
             }
         );
-
     }
 
     /**
@@ -144,7 +143,6 @@ namespace input
                 .validators   = {makeShared(rangeValidator)}
             }
         );
-
     }
 
     /**
@@ -176,7 +174,6 @@ namespace input
                 .validators   = {makeShared(rangeValidator)}
             }
         );
-
     }
 
     /**
@@ -215,7 +212,6 @@ namespace input
                 .validators   = {makeShared(rangeValidator)}
             }
         );
-
     }
 
     /**
@@ -247,7 +243,6 @@ namespace input
                 .validators   = {makeShared(rangeValidator)}
             }
         );
-
     }
 
     /**
@@ -281,7 +276,6 @@ namespace input
                 .validators   = {makeShared(rangeValidator)}
             }
         );
-
     }
 
     /**
@@ -313,7 +307,6 @@ namespace input
                 .validators   = {makeShared(rangeValidator)}
             }
         );
-
     }
 
     /**
@@ -346,7 +339,6 @@ namespace input
                 .onSet        = setValue
             }
         );
-
     }
 
 }   // namespace input

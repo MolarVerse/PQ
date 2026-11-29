@@ -73,7 +73,6 @@ namespace input
         getRegistry().registerKey(
             KeyRegistry<OptimizerType>{.metadata = metaData, .onSet = setValue}
         );
-
     }
 
     /**
@@ -96,7 +95,6 @@ namespace input
         getRegistry().registerKey(
             KeyRegistry<LearningRate>{.metadata = metaData, .onSet = setValue}
         );
-
     }
 
     /**
@@ -123,7 +121,6 @@ namespace input
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
     /**
@@ -150,7 +147,6 @@ namespace input
                 .validators = {makeShared(SizeTValidatorExcludingZero)}
             }
         );
-
     }
 
     /**
@@ -177,7 +173,6 @@ namespace input
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
     /**
@@ -204,7 +199,6 @@ namespace input
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
     /**
@@ -231,7 +225,6 @@ namespace input
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
 }   // namespace input

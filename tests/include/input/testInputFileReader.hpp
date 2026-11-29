@@ -54,37 +54,45 @@ class KeywordFuncs
     input::InputFileParser *_inputFileParser;
 
    public:
-    explicit KeywordFuncs(input::InputFileParser &inputFileParser)
-        : _inputFileParser(&inputFileParser)
-    {
-    }
+    explicit KeywordFuncs(input::InputFileParser &inputFileParser);
 
-    [[nodiscard]] bool contains(const std::string &keyword) const
-    {
-        return _inputFileParser->getRegistry().contains(keyword);
-    }
+    [[nodiscard]] bool contains(const std::string &keyword) const;
 
-    [[nodiscard]] ParseLine at(const std::string &keyword) const
-    {
-        if (!contains(keyword))
-        {
-            throw std::out_of_range("unknown keyword " + keyword);
-        }
-
-        auto *inputFileParser = _inputFileParser;
-
-        // the keyword decides which key parses the line, whatever the first
-        // element of the line is
-        return [inputFileParser, keyword](
-                   std::vector<std::string> lineElements,
-                   std::size_t              lineNumber
-               )
-        {
-            lineElements[0] = keyword;
-            inputFileParser->getRegistry().parseLine(lineElements, lineNumber);
-        };
-    }
+    [[nodiscard]] ParseLine at(const std::string &keyword) const;
 };
+
+inline KeywordFuncs::KeywordFuncs(input::InputFileParser &inputFileParser)
+    : _inputFileParser(&inputFileParser)
+{
+}
+
+inline bool KeywordFuncs::contains(const std::string &keyword) const
+{
+    return _inputFileParser->getRegistry().contains(keyword);
+}
+
+inline KeywordFuncs::ParseLine KeywordFuncs::at(
+    const std::string &keyword
+) const
+{
+    if (!contains(keyword))
+    {
+        throw std::out_of_range("unknown keyword " + keyword);
+    }
+
+    auto *inputFileParser = _inputFileParser;
+
+    // the keyword decides which key parses the line, whatever the first
+    // element of the line is
+    return [inputFileParser, keyword](
+               std::vector<std::string> lineElements,
+               std::size_t              lineNumber
+           )
+    {
+        lineElements[0] = keyword;
+        inputFileParser->getRegistry().parseLine(lineElements, lineNumber);
+    };
+}
 
 /**
  * @brief the keywords of an input file parser with their parse functions

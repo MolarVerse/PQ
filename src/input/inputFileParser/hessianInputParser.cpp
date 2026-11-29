@@ -64,7 +64,6 @@ namespace input
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
     void HessianInputParser::addOptimizeBeforeHessianKey()
@@ -83,7 +82,6 @@ namespace input
         getRegistry().registerKey(
             KeyRegistry<bool>{.metadata = metaData, .onSet = setValue}
         );
-
     }
 
     void HessianInputParser::addBuilderKey()
@@ -104,7 +102,6 @@ namespace input
                 .onSet    = setValue
             }
         );
-
     }
 
 }   // namespace input

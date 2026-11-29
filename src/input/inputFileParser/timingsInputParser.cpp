@@ -72,7 +72,6 @@ namespace input
                 .validators = {makeShared(validator)}
             }
         );
-
     }
 
     /**
@@ -106,7 +105,6 @@ namespace input
                 .validators = {makeShared(validator)}
             }
         );
-
     }
 
 }   // namespace input

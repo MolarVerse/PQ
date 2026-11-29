@@ -159,7 +159,6 @@ namespace input
                 .finalizer  = finalize,
             }
         );
-
     }
 
     void QMInputParser::addQMScriptKey()
@@ -179,7 +178,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void QMInputParser::addQMScriptFullPathKey()
@@ -199,7 +197,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void QMInputParser::addQMLoopTimeLimitKey()
@@ -220,7 +217,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void QMInputParser::addDispersionKey()
@@ -240,7 +236,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void QMInputParser::addRemoveNetForceKey()
@@ -260,7 +255,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void QMInputParser::addMaceModelKey()
@@ -280,7 +274,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void QMInputParser::addMaceModeKey()
@@ -300,7 +293,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void QMInputParser::addMaceModelPathKey()
@@ -320,7 +312,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void QMInputParser::addSlakosTypeKey()
@@ -356,7 +347,6 @@ namespace input
                 .onSet      = setValue,
             }
         );
-
     }
 
     void QMInputParser::addSlakosPathKey()
@@ -376,7 +366,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void QMInputParser::addThirdOrderKey()
@@ -396,7 +385,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void QMInputParser::addHubbardDerivsKey()
@@ -419,7 +407,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void QMInputParser::addXtbMethodKey()
@@ -439,7 +426,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void QMInputParser::addFennolModelPathKey()
@@ -459,7 +445,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void QMInputParser::addGPUPreprocessingKey()
@@ -480,7 +465,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     /**

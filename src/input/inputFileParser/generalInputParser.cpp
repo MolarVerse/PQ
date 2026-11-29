@@ -79,7 +79,6 @@ namespace input
         getRegistry().registerKey(
             KeyRegistry<JobType>{.metadata = metaData, .onSet = setValue}
         );
-
     }
 
     void GeneralInputParser::addDimensionalityKey()
@@ -126,7 +125,6 @@ namespace input
                 .onSet        = setValue
             }
         );
-
     }
 
     void GeneralInputParser::addFloatingPointTypeKey()
@@ -146,7 +144,6 @@ namespace input
         getRegistry().registerKey(
             KeyRegistry<FPType>{.metadata = metaData, .onSet = setValue}
         );
-
     }
 
     void GeneralInputParser::addRandomSeedKey()
@@ -172,7 +169,6 @@ namespace input
                 .validators = {makeShared(validator)},
             }
         );
-
     }
 
 }   // namespace input

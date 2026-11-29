@@ -428,7 +428,6 @@ namespace input
         );
 
         getRegistry().registerDeprecatedKey(deprecatedKey);
-
     }
 
 }   // namespace input

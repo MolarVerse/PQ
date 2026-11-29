@@ -82,7 +82,6 @@ namespace input
         getRegistry().registerKey(
             KeyRegistry<ThermostatType>{.metadata = metaData, .onSet = setValue}
         );
-
     }
 
     void ThermostatInputParser::addTemperatureKey()
@@ -108,7 +107,6 @@ namespace input
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
     }
 
     void ThermostatInputParser::addStartTemperatureKey()
@@ -131,7 +129,6 @@ namespace input
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
     }
 
     void ThermostatInputParser::addEndTemperatureKey()
@@ -152,7 +149,6 @@ namespace input
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
     }
 
     void ThermostatInputParser::addTemperatureRampStepsKey()
@@ -173,7 +169,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void ThermostatInputParser::addTemperatureRampFrequencyKey()
@@ -197,7 +192,6 @@ namespace input
                 .validators = {makeShared(validator)}
             }
         );
-
     }
 
     void ThermostatInputParser::addThermostatRelaxationTimeKey()
@@ -219,7 +213,6 @@ namespace input
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
     void ThermostatInputParser::addThermostatFrictionKey()
@@ -241,7 +234,6 @@ namespace input
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
     }
 
     void ThermostatInputParser::addThermostatChainLengthKey()
@@ -266,7 +258,6 @@ namespace input
                 .validators = {makeShared(minValidator)}
             }
         );
-
     }
 
     void ThermostatInputParser::addThermostatCouplingFrequencyKey()
@@ -291,7 +282,6 @@ namespace input
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
     }
 
 }   // namespace input

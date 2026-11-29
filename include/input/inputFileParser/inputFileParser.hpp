@@ -23,9 +23,6 @@
 #ifndef INPUT__INPUT_FILE_PARSER__INPUT_FILE_PARSER_HPP
 #define INPUT__INPUT_FILE_PARSER__INPUT_FILE_PARSER_HPP
 
-#include <cstddef>
-#include <string>
-
 #include "inputRegistry.hpp"
 
 class TestInputFileReader;

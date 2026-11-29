@@ -64,7 +64,6 @@ namespace input
                 .onSet        = onSet,
             }
         );
-
     }
 
 }   // namespace input

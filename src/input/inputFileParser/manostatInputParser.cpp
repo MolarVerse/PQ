@@ -78,7 +78,6 @@ namespace input
                 .onSet        = setValue,
             }
         );
-
     }
 
     /**
@@ -108,7 +107,6 @@ namespace input
                 .validators = {makeShared(validator)},
             }
         );
-
     }
 
     /**
@@ -140,7 +138,6 @@ namespace input
                 .validators   = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
     /**
@@ -178,7 +175,6 @@ namespace input
                 .validators   = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
     /**
@@ -209,7 +205,6 @@ namespace input
                 .validators   = {}
             }
         );
-
     }
 
     /**
@@ -235,7 +230,6 @@ namespace input
                 .onSet        = setValue,
             }
         );
-
     }
 
 }   // namespace input

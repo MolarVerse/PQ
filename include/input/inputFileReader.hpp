@@ -104,7 +104,7 @@ namespace input
          * input validation functions *
          ******************************/
 
-        void _validateRequiredKeywords(const Settings &settings) const;
+        static void _validateRequiredKeywords(const Settings &settings);
         void _validateTimings(const Settings &settings) const;
         void _validateQM(
             const QMSettings   &qmSettings,
@@ -123,7 +123,7 @@ namespace input
         void _validateReactionFieldCoulomb(
             CoulombLongRangeType longRangeCorrection
         ) const;
-        void        _validateRingPolymer(JobType jobtype) const;
+        void _validateRingPolymer(JobType jobtype) const;
         [[nodiscard]]
         InputFileParser *_findParser(const std::string &keyword) const;
 

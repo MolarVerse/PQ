@@ -204,7 +204,6 @@ namespace input
                 settings.externalQMSettings
             )
         );
-
     }
 
     /**
@@ -428,8 +427,8 @@ namespace input
      * @param keyword the normalized keyword
      * @return the parser, nullptr if no parser knows the keyword
      */
-    InputFileParser* InputFileReader::_findParser(
-        const std::string& keyword
+    InputFileParser *InputFileReader::_findParser(
+        const std::string &keyword
     ) const
     {
         const auto parser = std::ranges::find_if(

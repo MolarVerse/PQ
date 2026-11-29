@@ -140,7 +140,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void HybridInputParser::addForcedCoreListKey()
@@ -164,7 +163,6 @@ namespace input
                 .onSet        = setValue,
             }
         );
-
     }
 
     void HybridInputParser::addForcedLayerListKey()
@@ -188,7 +186,6 @@ namespace input
                 .onSet        = setValue,
             }
         );
-
     }
 
     void HybridInputParser::addForcedOuterListKey()
@@ -212,7 +209,6 @@ namespace input
                 .onSet        = setValue,
             }
         );
-
     }
 
     void HybridInputParser::addUseQMChargesKey()
@@ -244,7 +240,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     void HybridInputParser::addCoreRadiusKey()
@@ -266,7 +261,6 @@ namespace input
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
     }
 
     void HybridInputParser::addLayerRadiusKey()
@@ -288,7 +282,6 @@ namespace input
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
     }
 
     void HybridInputParser::addSmoothingRegionThicknessKey()
@@ -316,7 +309,6 @@ namespace input
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
     }
 
     void HybridInputParser::addPointChargeThicknessKey()
@@ -339,7 +331,6 @@ namespace input
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
     }
 
     void HybridInputParser::addSmoothingMethodKey()
@@ -360,7 +351,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
     /**
@@ -387,7 +377,6 @@ namespace input
                 .onSet    = setValue,
             }
         );
-
     }
 
 }   // namespace input

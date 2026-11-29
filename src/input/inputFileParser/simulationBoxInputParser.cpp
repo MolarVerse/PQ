@@ -80,7 +80,6 @@ namespace input
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
     /**
@@ -110,7 +109,6 @@ namespace input
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
     /**
@@ -135,7 +133,6 @@ namespace input
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
     /**
@@ -161,7 +158,6 @@ namespace input
                 .onSet        = setValue
             }
         );
-
     }
 
 }   // namespace input

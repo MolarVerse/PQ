@@ -82,7 +82,6 @@ namespace input
         getRegistry().registerKey(
             KeyRegistry<ConvStrategy>{.metadata = metaData, .onSet = setValue}
         );
-
     }
 
     void ConvInputParser::addUseEnergyConvergenceKey()
@@ -100,7 +99,6 @@ namespace input
         getRegistry().registerKey(
             KeyRegistry<bool>{.metadata = metaData, .onSet = setValue}
         );
-
     }
 
     void ConvInputParser::addUseForceConvergenceKey()
@@ -118,7 +116,6 @@ namespace input
         getRegistry().registerKey(
             KeyRegistry<bool>{.metadata = metaData, .onSet = setValue}
         );
-
     }
 
     void ConvInputParser::addUseMaxForceConvergenceKey()
@@ -136,7 +133,6 @@ namespace input
         getRegistry().registerKey(
             KeyRegistry<bool>{.metadata = metaData, .onSet = setValue}
         );
-
     }
 
     void ConvInputParser::addUseRMSForceConvergenceKey()
@@ -154,7 +150,6 @@ namespace input
         getRegistry().registerKey(
             KeyRegistry<bool>{.metadata = metaData, .onSet = setValue}
         );
-
     }
 
     void ConvInputParser::addRelativeEnergyConvergenceKey()
@@ -177,7 +172,6 @@ namespace input
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
     void ConvInputParser::addAbsoluteEnergyConvergenceKey()
@@ -205,7 +199,6 @@ namespace input
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
     void ConvInputParser::addRMSForceConvergenceKey()
@@ -233,7 +226,6 @@ namespace input
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
     void ConvInputParser::addMaxForceConvergenceKey()
@@ -261,7 +253,6 @@ namespace input
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
     }
 
 }   // namespace input

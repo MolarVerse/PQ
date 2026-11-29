@@ -72,7 +72,6 @@ namespace input
                 .onSet        = setValue
             }
         );
-
     }
 
     /**
@@ -103,7 +102,6 @@ namespace input
                 .validators = {makeShared(PositiveGTDoubleValidator)},
             }
         );
-
     }
 
     /**
@@ -132,7 +130,6 @@ namespace input
                     {makeShared(GEDoubleValidator{1.0, std::nullopt})},
             }
         );
-
     }
 
 }   // namespace input

@@ -25,7 +25,6 @@
 #include <cstddef>
 #include <format>
 #include <optional>
-#include <string>
 
 #include "generalSettings.hpp"
 #include "keyRegistry.hpp"
@@ -81,7 +80,6 @@ namespace input
             .defaultValue = defaultValue,
             .onSet        = setValue
         });
-
     }
 
     /**
@@ -115,6 +113,5 @@ namespace input
             .onSet        = setValue,
             .validators   = {makeShared(validator)}
         });
-
     }
 }   // namespace input

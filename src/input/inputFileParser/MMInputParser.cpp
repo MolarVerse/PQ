@@ -88,7 +88,6 @@ namespace input
                 .onSet        = setValue
             }
         );
-
     }
 
     /**
@@ -114,7 +113,6 @@ namespace input
                 .onSet      = setValue,
             }
         );
-
     }
 
     /**
@@ -140,7 +138,6 @@ namespace input
                 .onSet    = setValue
             }
         );
-
     }
 
     /**
@@ -166,7 +163,6 @@ namespace input
                 .onSet    = setValue
             }
         );
-
     }
 
 }   // namespace input

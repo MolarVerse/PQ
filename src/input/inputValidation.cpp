@@ -109,9 +109,7 @@ namespace input
      *
      * @throws exc::InputFileException if `jobtype` or `start_file` is missing
      */
-    void InputFileReader::_validateRequiredKeywords(
-        const Settings& settings
-    ) const
+    void InputFileReader::_validateRequiredKeywords(const Settings& settings)
     {
         if (!settings.generalSettings.isJobtypeSetByUser())
         {
