@@ -263,11 +263,11 @@ namespace constraints
             return;
         }
 
-        const auto velocities = simulationBox.getVelocities();
+        const auto velocities = simulationBox.flattenVelocities();
 
         applyShake(simulationBox, _constraintSettings->get_optRattleTimeStep());
 
-        _setVelocities(simulationBox, velocities);
+        simulationBox.deFlattenVelocities(velocities);
     }
 
     /**
@@ -287,7 +287,7 @@ namespace constraints
             return;
         }
 
-        const auto  velocities = simulationBox.getVelocities();
+        const auto  velocities = simulationBox.flattenVelocities();
         const auto &timeStep   = _constraintSettings->get_optRattleTimeStep();
 
         for (const auto &atom : simulationBox.getAtoms())
@@ -302,26 +302,7 @@ namespace constraints
             atom->setForce(atom->getMass() * atom->getVelocity() / timeStep);
         }
 
-        _setVelocities(simulationBox, velocities);
-    }
-
-    /**
-     * @brief sets the velocities of all atoms in the order of getAtoms()
-     *
-     * @param simulationBox
-     * @param velocities
-     */
-    void Constraints::_setVelocities(
-        molsys::SimulationBox    &simulationBox,
-        const std::vector<Vel3D> &velocities
-    )
-    {
-        auto &atoms = simulationBox.getAtoms();
-
-        for (size_t index = 0; index < atoms.size(); ++index)
-        {
-            atoms[index]->setVelocity(velocities[index]);
-        }
+        simulationBox.deFlattenVelocities(velocities);
     }
 
     /**
