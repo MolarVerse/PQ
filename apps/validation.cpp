@@ -171,8 +171,8 @@ namespace cli::detail
         if (!isQMActivated(jobType) || !qmSettings.isExternalQMRunner())
             return;
 
-        const auto &script         = externalQMSettings.getQMScript();
-        const auto &fullPathScript = externalQMSettings.getQMScriptFullPath();
+        const auto &script         = externalQMSettings.get_qmScript();
+        const auto &fullPathScript = externalQMSettings.get_qmScriptFullPath();
 
         if (script.empty() && fullPathScript.empty())
         {
@@ -191,13 +191,13 @@ namespace cli::detail
         }
 
         if (!script.empty() &&
-            !cli::isExternalQMScript(qmSettings.getQMMethod(), script))
+            !cli::isExternalQMScript(qmSettings.get_qmMethod(), script))
         {
             throw exc::InputFileException(
                 std::format(
                     "Bundled QM script \"{}\" is not available for {}",
                     script,
-                    cli::externalQMProgramName(qmSettings.getQMMethod())
+                    cli::externalQMProgramName(qmSettings.get_qmMethod())
                 )
             );
         }
@@ -212,8 +212,8 @@ namespace cli::detail
         if (!isQMActivated(jobType) || !qmSettings.isExternalQMRunner())
             return;
 
-        const auto &script         = externalQMSettings.getQMScript();
-        const auto &fullPathScript = externalQMSettings.getQMScriptFullPath();
+        const auto &script         = externalQMSettings.get_qmScript();
+        const auto &fullPathScript = externalQMSettings.get_qmScriptFullPath();
 
         // NOTE: these compile flags seem redundant with certain cmake
         // configurations, but are necessary for some build configurations (e.g.
@@ -239,7 +239,7 @@ namespace cli::detail
 
         requireFile(bundledQMScriptPath(script), "Bundled QM script");
 
-        const auto scripts  = cli::externalQMScripts(qmSettings.getQMMethod());
+        const auto scripts  = cli::externalQMScripts(qmSettings.get_qmMethod());
         const auto selected = std::ranges::find_if(
             scripts,
             [&script](const auto &candidate)
@@ -354,7 +354,7 @@ namespace cli::detail
         if (!isQMActivated(settings.generalSettings.getJobtype()))
             return;
 
-        const auto method = settings.qmSettings.getQMMethod();
+        const auto method = settings.qmSettings.get_qmMethod();
 
         if (method == QMMethod::DFTBPLUS)
         {
@@ -365,13 +365,13 @@ namespace cli::detail
         }
 
         if (method == QMMethod::ASE_DFTBPLUS &&
-            settings.dftbSettings.getSlakosType() != SlakosType::NONE)
+            settings.dftbSettings.get_slakosType() != SlakosType::NONE)
         {
-            const auto slakosType = settings.dftbSettings.getSlakosType();
+            const auto slakosType = settings.dftbSettings.get_slakosType();
             if (slakosType == SlakosType::CUSTOM)
             {
                 requireDirectory(
-                    settings.dftbSettings.getSlakosPath(),
+                    settings.dftbSettings.get_slakosPath(),
                     "Slater-Koster directory"
                 );
             }
@@ -387,21 +387,21 @@ namespace cli::detail
         if (method == QMMethod::FENNOL)
         {
             requireFile(
-                settings.fennolSettings.getFennolModelPath(),
+                settings.fennolSettings.get_fennolModelPath(),
                 "FeNNol model file"
             );
         }
 
         if (method == QMMethod::MACE &&
-            settings.maceSettings.getMaceModel() == MaceModel::CUSTOM)
+            settings.maceSettings.get_maceModel() == MaceModel::CUSTOM)
         {
-            const auto modelPath = settings.maceSettings.getMaceModelPath();
+            const auto modelPath = settings.maceSettings.get_maceModelPath();
             if (!isRemoteResource(modelPath))
                 requireFile(modelPath, "MACE model file");
         }
 
         if (isQMActivated(settings.generalSettings.getJobtype()) &&
-            settings.qmSettings.getQMMethod() == QMMethod::ORCA)
+            settings.qmSettings.get_qmMethod() == QMMethod::ORCA)
         {
             requireFile(settings.fileSettings.get_orcaFile(), "ORCA template");
         }
@@ -422,7 +422,7 @@ namespace cli::detail
             jobType == JobType::MM_OPT)
             return;
 
-        const auto method = qmSettings.getQMMethod();
+        const auto method = qmSettings.get_qmMethod();
         if (method == QMMethod::ASE_DFTBPLUS || method == QMMethod::ASE_XTB ||
             method == QMMethod::FENNOL || method == QMMethod::MACE)
         {

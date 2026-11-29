@@ -49,6 +49,7 @@ TEST_F(TestInputFileReader, testParseOutputFreq)
     std::vector<std::string> lineElements = {"output_freq", "=", "1000"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(outputFileSettings.get_outputFrequency(), 1000);
+    EXPECT_EQ(outputFileSettings.get_outputFrequency(), 1000);
 
     _clearParser(parser);
 
@@ -79,6 +80,7 @@ TEST_F(TestInputFileReader, testParseFilePrefix)
         "prefix"
     };
     parseFunc(lineElements, 0);
+    EXPECT_EQ(outputFileSettings.get_filePrefix(), "prefix");
     EXPECT_EQ(outputFileSettings.get_filePrefix(), "prefix");
 }
 
@@ -343,17 +345,20 @@ TEST_F(TestInputFileReader, testTrajectoryFormat)
     std::vector<std::string> lineElements = {"traj_format", "=", "extxyz"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(outputFileSettings.get_trajFormat(), TrajectoryFormat::EXTXYZ);
+    EXPECT_EQ(outputFileSettings.get_trajFormat(), TrajectoryFormat::EXTXYZ);
 
     OutputFileSettings       h5mdSettings;
     input::OutputInputParser h5mdParser(h5mdSettings);
     lineElements = {"traj_format", "=", "h5md"};
     h5mdParser.getKeywordFuncMap().at("traj_format")(lineElements, 0);
     EXPECT_EQ(h5mdSettings.get_trajFormat(), TrajectoryFormat::H5MD);
+    EXPECT_EQ(h5mdSettings.get_trajFormat(), TrajectoryFormat::H5MD);
 
     OutputFileSettings       aseSettings;
     input::OutputInputParser aseParser(aseSettings);
     lineElements = {"traj_format", "=", "ase"};
     aseParser.getKeywordFuncMap().at("traj_format")(lineElements, 0);
+    EXPECT_EQ(aseSettings.get_trajFormat(), TrajectoryFormat::ASE);
     EXPECT_EQ(aseSettings.get_trajFormat(), TrajectoryFormat::ASE);
 }
 
@@ -603,6 +608,7 @@ TEST_F(TestInputFileReader, parseOverwriteOutput)
 {
     OutputFileSettings outputFileSettings;
     EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
+    EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
     input::OutputInputParser parser(outputFileSettings);
     const auto               funcMap = parser.getKeywordFuncMap();
     ASSERT_TRUE(funcMap.contains("overwrite_output"));
@@ -610,30 +616,36 @@ TEST_F(TestInputFileReader, parseOverwriteOutput)
 
     parseFunc({"overwrite_output", "=", "true"}, 0);
     EXPECT_TRUE(outputFileSettings.get_overwriteOutputFiles());
+    EXPECT_TRUE(outputFileSettings.get_overwriteOutputFiles());
 
     _clearParser(parser);
 
     parseFunc({"overwrite_output", "=", "yes"}, 0);
+    EXPECT_TRUE(outputFileSettings.get_overwriteOutputFiles());
     EXPECT_TRUE(outputFileSettings.get_overwriteOutputFiles());
 
     _clearParser(parser);
 
     parseFunc({"overwrite_output", "=", "on"}, 0);
     EXPECT_TRUE(outputFileSettings.get_overwriteOutputFiles());
+    EXPECT_TRUE(outputFileSettings.get_overwriteOutputFiles());
 
     _clearParser(parser);
 
     parseFunc({"overwrite_output", "=", "false"}, 0);
+    EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
     EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
 
     _clearParser(parser);
 
     parseFunc({"overwrite_output", "=", "no"}, 0);
     EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
+    EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
 
     _clearParser(parser);
 
     parseFunc({"overwrite_output", "=", "off"}, 0);
+    EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
     EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
 
     _clearParser(parser);
@@ -654,6 +666,7 @@ TEST_F(TestInputFileReader, parseIncludeOutputMetadata)
 {
     OutputFileSettings outputFileSettings;
     EXPECT_FALSE(outputFileSettings.get_includeOutputMetadata());
+    EXPECT_FALSE(outputFileSettings.get_includeOutputMetadata());
     input::OutputInputParser parser(outputFileSettings);
     const auto               funcMap = parser.getKeywordFuncMap();
     ASSERT_TRUE(funcMap.contains("include_output_metadata"));
@@ -661,10 +674,12 @@ TEST_F(TestInputFileReader, parseIncludeOutputMetadata)
 
     parseFunc({"include_output_metadata", "=", "true"}, 0);
     EXPECT_TRUE(outputFileSettings.get_includeOutputMetadata());
+    EXPECT_TRUE(outputFileSettings.get_includeOutputMetadata());
 
     _clearParser(parser);
 
     parseFunc({"include_output_metadata", "=", "false"}, 0);
+    EXPECT_FALSE(outputFileSettings.get_includeOutputMetadata());
     EXPECT_FALSE(outputFileSettings.get_includeOutputMetadata());
 
     _clearParser(parser);
@@ -685,6 +700,7 @@ TEST_F(TestInputFileReader, parseAsyncOutput)
 {
     OutputFileSettings outputFileSettings;
     EXPECT_TRUE(outputFileSettings.get_asyncOutput());
+    EXPECT_TRUE(outputFileSettings.get_asyncOutput());
     input::OutputInputParser parser(outputFileSettings);
     const auto               funcMap = parser.getKeywordFuncMap();
     ASSERT_TRUE(funcMap.contains("async_output"));
@@ -692,10 +708,12 @@ TEST_F(TestInputFileReader, parseAsyncOutput)
 
     parseFunc({"async_output", "=", "false"}, 0);
     EXPECT_FALSE(outputFileSettings.get_asyncOutput());
+    EXPECT_FALSE(outputFileSettings.get_asyncOutput());
 
     _clearParser(parser);
 
     parseFunc({"async_output", "=", "true"}, 0);
+    EXPECT_TRUE(outputFileSettings.get_asyncOutput());
     EXPECT_TRUE(outputFileSettings.get_asyncOutput());
 }
 

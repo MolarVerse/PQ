@@ -72,6 +72,7 @@ TEST_F(TestSetup, setupOutputFilesOptJobReplaceDefaultsAndAssignsOptFile)
     cleanupPrefix();
     _settings->generalSettings.setJobtypeByUser(JobType::MM_OPT);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->timings.setTimeStepByUser(0.5 * fs);
     _settings->timings.setNumberOfStepsByUser(100U);
     _settings->finalize();
@@ -96,6 +97,7 @@ TEST_F(TestSetup, setupOutputFilesHybridPathAssignsCenterFile)
     cleanupPrefix();
     _settings->generalSettings.setJobtypeByUser(JobType::QMMM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->timings.setTimeStepByUser(0.5 * fs);
     _settings->timings.setNumberOfStepsByUser(100U);
 
@@ -116,6 +118,7 @@ TEST_F(TestSetup, setupOutputFilesMDPathPreservesLegacyEnergyFormatByDefault)
 {
     cleanupPrefix();
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->timings.setTimeStepByUser(0.5 * fs);
     _settings->timings.setNumberOfStepsByUser(100U);
@@ -141,6 +144,8 @@ TEST_F(TestSetup, setupOutputFilesMDPathWritesEnabledMetadata)
 {
     cleanupPrefix();
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->outputFiles.set_includeOutputMetadataByUser(true);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_includeOutputMetadataByUser(true);
     _settings->timings.setTimeStepByUser(0.5 * fs);
@@ -173,6 +178,8 @@ TEST_F(TestSetup, setupOutputFilesMDPathExtxyzReplacesTrajectoryFiles)
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_trajFormatByUser(TrajectoryFormat::EXTXYZ);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->outputFiles.set_trajFormatByUser(TrajectoryFormat::EXTXYZ);
     _settings->timings.setNumberOfStepsByUser(100U);
 
     _settings->finalize();
@@ -196,6 +203,8 @@ TEST_F(TestSetup, setupOutputFilesMDPathH5mdReplacesTrajectoryFiles)
 {
     cleanupPrefix();
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->outputFiles.set_trajFormatByUser(TrajectoryFormat::H5MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_trajFormatByUser(TrajectoryFormat::H5MD);
     _settings->timings.setTimeStepByUser(0.5 * fs);
@@ -234,6 +243,8 @@ TEST_F(TestSetup, setupOutputFilesMDPathAseReplacesTrajectoryFiles)
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_trajFormatByUser(TrajectoryFormat::ASE);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->outputFiles.set_trajFormatByUser(TrajectoryFormat::ASE);
     _settings->timings.setNumberOfStepsByUser(100U);
 
     _settings->finalize();
@@ -256,6 +267,7 @@ TEST_F(TestSetup, setupOutputFilesRPMDPathRunsWithoutThrowing)
 {
     cleanupPrefix();
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->timings.setNumberOfStepsByUser(100U);
 

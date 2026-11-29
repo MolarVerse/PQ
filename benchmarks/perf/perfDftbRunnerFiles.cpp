@@ -35,7 +35,7 @@ static constexpr std::uint64_t ITERATIONS = 20;
 int main()
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     return benchQMRunner::run<QM::DFTBPlusRunner>(
         settings,
         molsys::Periodicity::XYZ,

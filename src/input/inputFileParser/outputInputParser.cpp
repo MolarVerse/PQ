@@ -171,6 +171,9 @@ namespace input
 
         const auto setValue = [this](bool value)
         { _outputFileSettings->set_overwriteOutputFilesByUser(value); };
+        {
+            _outputFileSettings->set_overwriteOutputFilesByUser(value);
+        };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<bool>{
@@ -199,6 +202,9 @@ namespace input
 
         const auto setValue = [this](bool value)
         { _outputFileSettings->set_includeOutputMetadataByUser(value); };
+        {
+            _outputFileSettings->set_includeOutputMetadataByUser(value);
+        };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<bool>{
@@ -229,6 +235,9 @@ namespace input
 
         const auto setValue = [this](bool value)
         { _outputFileSettings->set_asyncOutputByUser(value); };
+        {
+            _outputFileSettings->set_asyncOutputByUser(value);
+        };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<bool>{
@@ -284,6 +293,9 @@ namespace input
 
         const auto setValue = [this](const std::string &value)
         { _outputFileSettings->set_filePrefixByUser(value); };
+        {
+            _outputFileSettings->set_filePrefixByUser(value);
+        };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<std::string>{
@@ -491,6 +503,9 @@ namespace input
 
         const auto setValue = [this](TrajectoryFormat value)
         { _outputFileSettings->set_trajFormatByUser(value); };
+        {
+            _outputFileSettings->set_trajFormatByUser(value);
+        };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<TrajectoryFormat>{

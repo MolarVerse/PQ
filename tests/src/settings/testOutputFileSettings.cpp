@@ -74,10 +74,14 @@ TEST(TestOutputSettings, includeOutputMetadataDefaultsToFalse)
 {
     OutputFileSettings settings;
     EXPECT_FALSE(settings.get_includeOutputMetadata());
+    EXPECT_FALSE(settings.get_includeOutputMetadata());
 
     settings.set_includeOutputMetadataByUser(true);
     EXPECT_TRUE(settings.get_includeOutputMetadata());
+    settings.set_includeOutputMetadataByUser(true);
+    EXPECT_TRUE(settings.get_includeOutputMetadata());
 
+    settings.set_includeOutputMetadataByUser(false);
     settings.set_includeOutputMetadataByUser(false);
 }
 
@@ -139,7 +143,10 @@ TEST(TestOutputSettings, trajectoryFormatDefaultsToXyz)
 {
     OutputFileSettings settings;
     EXPECT_EQ(settings.get_trajFormat(), TrajectoryFormat::XYZ);
+    EXPECT_EQ(settings.get_trajFormat(), TrajectoryFormat::XYZ);
 
+    settings.set_trajFormatByUser(TrajectoryFormat::EXTXYZ);
+    EXPECT_EQ(settings.get_trajFormat(), TrajectoryFormat::EXTXYZ);
     settings.set_trajFormatByUser(TrajectoryFormat::EXTXYZ);
     EXPECT_EQ(settings.get_trajFormat(), TrajectoryFormat::EXTXYZ);
 }
@@ -147,6 +154,7 @@ TEST(TestOutputSettings, trajectoryFormatDefaultsToXyz)
 TEST(TestOutputSettings, extxyzFilenameFollowsPrefix)
 {
     OutputFileSettings settings;
+    settings.set_filePrefixByUser("run");
     settings.set_filePrefixByUser("run");
     settings.finalize();
     EXPECT_EQ(settings.getFileName(ExtXYZFile), "run.extxyz");

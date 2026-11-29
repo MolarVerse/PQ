@@ -37,7 +37,6 @@
 #include "stdoutOutput.hpp"
 #include "timingsSettings.hpp"
 #include "trajectoryOutput.hpp"
-#include "units.hpp"
 
 namespace setup
 {
@@ -75,6 +74,7 @@ namespace setup
 
         const auto overwriteOutputFiles =
             outputFileSettings.get_overwriteOutputFiles();
+        outputFileSettings.get_overwriteOutputFiles();
 
         const auto logFileName = outputFileSettings.getFileName(LogFile);
         const auto timingsFileName =
@@ -103,6 +103,7 @@ namespace setup
 
         // extxyz, h5md or ase replace the xyz, velocity, force and charge files
         // of MD runs
+        const auto format = outputFileSettings.get_trajFormat();
         const auto format = outputFileSettings.get_trajFormat();
         const auto textTrajectory =
             !isMDJobType(_engine.getSettings().generalSettings.getJobtype()) ||
@@ -145,9 +146,6 @@ namespace setup
             }
             else if (format == TrajectoryFormat::H5MD)
             {
-                const auto &timeStep =
-                    _engine.getSettings().timings.getTimeStep();
-
                 mdEngine.getEngineOutput().openH5mdOutput(
                     outputFileSettings.getFileName(H5MDFile),
                     overwriteOutputFiles,
@@ -203,12 +201,13 @@ namespace setup
             }
 
             if (outputFileSettings.get_includeOutputMetadata())
-            {
-                const auto timeStep =
-                    _engine.getSettings().timings.getTimeStep();
-                _engine.getEnergyOutput().writeHeader(timeStep);
-                mdEngine.getInstantEnergyOutput().writeHeader(timeStep);
-            }
+                if (outputFileSettings.get_includeOutputMetadata())
+                {
+                    const auto timeStep =
+                        _engine.getSettings().timings.getTimeStep();
+                    _engine.getEnergyOutput().writeHeader(timeStep);
+                    mdEngine.getInstantEnergyOutput().writeHeader(timeStep);
+                }
 
             if (isRingPolymerMDActivated(
                     _engine.getSettings().generalSettings.getJobtype()

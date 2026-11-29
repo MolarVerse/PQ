@@ -196,17 +196,11 @@ namespace setup
 
             if (moleculeType.getExternalGlobalVDWTypes().size() != nAtoms)
             {
-                throw exc::UserInputException(
+                throw exc::InternalException(
                     std::format(
-                        "Ooooops! Something went wrong. Please check again "
-                        "your "
-                        "input files and please report this issue to the "
-                        "developers via "
-                        "https://github.com/Molarverse/PQ/issues.\n"
-                        "in simulationBoxSetup.cpp: setExternalVDWTypes()\n"
+                        "\nin simulationBoxSetup.cpp: setExternalVDWTypes()\n"
                         "Number of external VDW types ({}) does not match "
-                        "number "
-                        "of atoms ({}) in molecule type {}",
+                        "number of atoms ({}) in molecule type {}",
                         moleculeType.getExternalGlobalVDWTypes().size(),
                         nAtoms,
                         molType.toString()
@@ -395,7 +389,7 @@ namespace setup
     {
         const auto &simBox = _engine.get_simulationBox();
         const auto  coulombCutoff =
-            _engine.getSettings().potentialSettings.getCoulombRadiusCutoff();
+            _engine.getSettings().potentialSettings.get_coulombRadiusCutoff();
         const auto minDim = simBox.getMinimalBoxDimension();
 
         if (coulombCutoff > minDim / 2.0)
@@ -553,7 +547,7 @@ namespace setup
         log.writeEmptyLine();
 
         const auto coulombCutoff =
-            _engine.getSettings().potentialSettings.getCoulombRadiusCutoff();
+            _engine.getSettings().potentialSettings.get_coulombRadiusCutoff();
         const auto coulombCutoffStr = std::format(
             "{:14.5f} {}",
             coulombCutoff.numerical_value_in(angstrom),
