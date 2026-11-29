@@ -47,7 +47,12 @@ namespace input::intraNonBondedReader
     /**
      * @brief construct IntraNonBondedReader object and read the file
      *
-     * @param engine
+     * @param settings the settings, which say whether the file is needed and
+     * where it is
+     * @param simulationBox the simulation box the intra non bonded interactions
+     * belong to
+     * @param intraNonBonded the intra non bonded interactions that are filled
+     * @param logOutput the log output the reading is reported to
      */
     void readIntraNonBondedFile(
         const Settings                 &settings,
@@ -80,7 +85,6 @@ namespace input::intraNonBondedReader
      * object
      *
      * @param fileName
-     * @param engine
      */
     IntraNonBondedReader::IntraNonBondedReader(const std::string &fileName)
         : _fileName(fileName), _fp(fileName)
