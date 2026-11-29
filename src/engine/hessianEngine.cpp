@@ -193,7 +193,8 @@ namespace engine
          * @brief write the hessian matrix to the file
          *
          * @param hessian
-         * @param hessianSettings
+         * @param outputFileSettings the settings object containing output file
+         * paths
          */
         void writeHessian(
             const Hessian            &hessian,
@@ -231,6 +232,7 @@ namespace engine
          *
          * @param hessian
          * @param hessianSettings
+         * @param outputFileSettings the settings object containing output file
          */
         void writeHessianInfo(
             const Hessian            &hessian,

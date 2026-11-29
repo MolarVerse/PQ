@@ -44,7 +44,22 @@ struct TestOutputFileSettings
         OutputFileSettings& settings,
         const std::string&  prefix
     );
+
+    static std::vector<FileInfo> getRequiredFiles(
+        const OutputFileSettings& settings,
+        JobType                   jobType,
+        bool                      optimizeBeforeHessian
+    );
 };
+
+std::vector<FileInfo> TestOutputFileSettings::getRequiredFiles(
+    const OutputFileSettings& settings,
+    JobType                   jobType,
+    bool                      optimizeBeforeHessian
+)
+{
+    return settings._getRequiredFiles(jobType, optimizeBeforeHessian);
+}
 
 std::string TestOutputFileSettings::determineMostCommonPrefix(
     const OutputFileSettings& settings
@@ -70,7 +85,7 @@ TEST(TestOutputSettings, setSpecialOutputFrequency)
     OutputFileSettings settings;
     settings.set_outputFrequencyByUser(0);
     settings.set_overwriteOutputFilesByUser(true);
-    settings.finalize(JobType::MM_MD);
+    settings.finalize(JobType::MM_MD, true);
     EXPECT_EQ(settings.get_outputFrequency(), UINT64_MAX);
 }
 
@@ -165,7 +180,7 @@ TEST(TestOutputSettings, extxyzFilenameFollowsPrefix)
     settings.set_filePrefixByUser("run");
     settings.set_filePrefixByUser("run");
     settings.set_overwriteOutputFilesByUser(true);
-    settings.finalize(JobType::MM_MD);
+    settings.finalize(JobType::MM_MD, true);
     EXPECT_EQ(settings.getFileName(ExtXYZFile), "run.extxyz");
     EXPECT_EQ(settings.getFileName(H5MDFile), "run.h5md");
     EXPECT_EQ(settings.getFileName(ASEFile), "run.ase.traj");
@@ -175,7 +190,7 @@ TEST(TestOutputSettings, extxyzFilenameFollowsPrefix)
     named.setFileNameByUser("water.h5md", H5MDFile);
     named.setFileNameByUser("water.ase.traj", ASEFile);
     named.set_overwriteOutputFilesByUser(true);
-    named.finalize(JobType::MM_MD);
+    named.finalize(JobType::MM_MD, true);
     EXPECT_EQ(named.getFileName(ExtXYZFile), "water.extxyz");
     EXPECT_EQ(named.getFileName(H5MDFile), "water.h5md");
     EXPECT_EQ(named.getFileName(ASEFile), "water.ase.traj");
@@ -193,7 +208,11 @@ namespace
 TEST(TestOutputSettings, requiredFilesOfMDWithPlainTrajectory)
 {
     const OutputFileSettings settings;
-    const auto               files = settings.getRequiredFiles(JobType::MM_MD);
+    const auto               files = TestOutputFileSettings::getRequiredFiles(
+        settings,
+        JobType::MM_MD,
+        true
+    );
 
     for (const auto& file : std::vector<FileInfo>{
              LogFile,
@@ -231,7 +250,11 @@ TEST(TestOutputSettings, requiredFilesOfMDWithOtherTrajectoryFormats)
     OutputFileSettings settings;
 
     settings.set_trajFormatByUser(TrajectoryFormat::EXTXYZ);
-    auto files = settings.getRequiredFiles(JobType::MM_MD);
+    auto files = TestOutputFileSettings::getRequiredFiles(
+        settings,
+        JobType::MM_MD,
+        true
+    );
     EXPECT_TRUE(contains(files, ExtXYZFile));
     EXPECT_FALSE(contains(files, PositionFile));
     EXPECT_FALSE(contains(files, VelocityFile));
@@ -239,12 +262,20 @@ TEST(TestOutputSettings, requiredFilesOfMDWithOtherTrajectoryFormats)
     EXPECT_FALSE(contains(files, ChargeFile));
 
     settings.set_trajFormatByUser(TrajectoryFormat::H5MD);
-    files = settings.getRequiredFiles(JobType::MM_MD);
+    files = TestOutputFileSettings::getRequiredFiles(
+        settings,
+        JobType::MM_MD,
+        true
+    );
     EXPECT_TRUE(contains(files, H5MDFile));
     EXPECT_FALSE(contains(files, ExtXYZFile));
 
     settings.set_trajFormatByUser(TrajectoryFormat::ASE);
-    files = settings.getRequiredFiles(JobType::MM_MD);
+    files = TestOutputFileSettings::getRequiredFiles(
+        settings,
+        JobType::MM_MD,
+        true
+    );
     EXPECT_TRUE(contains(files, ASEFile));
     EXPECT_FALSE(contains(files, H5MDFile));
 }
@@ -253,11 +284,19 @@ TEST(TestOutputSettings, requiredFilesOfHybridAndRingPolymerJobs)
 {
     const OutputFileSettings settings;
 
-    const auto hybrid = settings.getRequiredFiles(JobType::QMMM_MD);
+    const auto hybrid = TestOutputFileSettings::getRequiredFiles(
+        settings,
+        JobType::QMMM_MD,
+        true
+    );
     EXPECT_TRUE(contains(hybrid, HybridCenterFile));
     EXPECT_FALSE(contains(hybrid, RpmdRestartFile));
 
-    const auto rpmd = settings.getRequiredFiles(JobType::RING_POLYMER_QM_MD);
+    const auto rpmd = TestOutputFileSettings::getRequiredFiles(
+        settings,
+        JobType::RING_POLYMER_QM_MD,
+        true
+    );
 
     for (const auto& file : std::vector<FileInfo>{
              RpmdRestartFile,
@@ -278,18 +317,29 @@ TEST(TestOutputSettings, requiredFilesOfOptimizationAndHessianJobs)
     settings.set_trajFormatByUser(TrajectoryFormat::EXTXYZ);
 
     // geometry optimizations write text trajectories whatever the format
-    const auto opt = settings.getRequiredFiles(JobType::MM_OPT);
+    const auto opt = TestOutputFileSettings::getRequiredFiles(
+        settings,
+        JobType::MM_OPT,
+        true
+    );
     EXPECT_TRUE(contains(opt, OptimizationFile));
     EXPECT_TRUE(contains(opt, PositionFile));
     EXPECT_TRUE(contains(opt, ForceFile));
     EXPECT_FALSE(contains(opt, VelocityFile));
     EXPECT_FALSE(contains(opt, InstEnFile));
 
-    const auto hessian = settings.getRequiredFiles(JobType::MM_HESSIAN);
+    const auto hessian = TestOutputFileSettings::getRequiredFiles(
+        settings,
+        JobType::MM_HESSIAN,
+        false
+    );
     EXPECT_FALSE(contains(hessian, OptimizationFile));
 
-    const auto hessianOpt =
-        settings.getRequiredFiles(JobType::MM_HESSIAN, true);
+    const auto hessianOpt = TestOutputFileSettings::getRequiredFiles(
+        settings,
+        JobType::MM_HESSIAN,
+        true
+    );
     EXPECT_TRUE(contains(hessianOpt, OptimizationFile));
 }
 
@@ -302,13 +352,13 @@ TEST(TestOutputSettings, finalizeThrowsIfRequiredFileExists)
     settings.set_filePrefixByUser("reqFilesTest");
 
     EXPECT_THROW_MSG(
-        settings.finalize(JobType::MM_MD),
+        settings.finalize(JobType::MM_MD, true),
         exc::InputFileException,
         "File already exists - filename = " + existing
     );
 
     settings.set_overwriteOutputFilesByUser(true);
-    EXPECT_NO_THROW(settings.finalize(JobType::MM_MD));
+    EXPECT_NO_THROW(settings.finalize(JobType::MM_MD, true));
 
     std::filesystem::remove(existing);
 }
@@ -322,7 +372,7 @@ TEST(TestOutputSettings, finalizeIgnoresExistingFilesOfOtherJobs)
     OutputFileSettings settings;
     settings.set_filePrefixByUser("reqFilesTest");
 
-    EXPECT_NO_THROW(settings.finalize(JobType::MM_OPT));
+    EXPECT_NO_THROW(settings.finalize(JobType::MM_OPT, true));
 
     std::filesystem::remove(existing);
 }

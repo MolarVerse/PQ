@@ -67,7 +67,6 @@ OutputFileSettings::OutputFileSettings()
 /**
  * @brief registers a file with the file manager
  *
- * @param prefix the prefix to be used for the file
  * @param fileInfo the information about the file to be registered
  */
 void OutputFileSettings::_register(const FileInfo& fileInfo)
@@ -126,7 +125,7 @@ void OutputFileSettings::finalize(JobType jobType, bool optimizeBeforeHessian)
  *
  * @return the file infos, each of which has a registered file name
  */
-std::vector<FileInfo> OutputFileSettings::getRequiredFiles(
+std::vector<FileInfo> OutputFileSettings::_getRequiredFiles(
     JobType jobType,
     bool    optimizeBeforeHessian
 ) const
@@ -144,14 +143,14 @@ std::vector<FileInfo> OutputFileSettings::getRequiredFiles(
 
     if (!isMD || format == TrajectoryFormat::XYZ)
     {
-        files.push_back(PositionFile);
-        files.push_back(ForceFile);
+        files.emplace_back(PositionFile);
+        files.emplace_back(ForceFile);
     }
 
     if (isOptJobType(jobType) ||
         (jobType == JobType::MM_HESSIAN && optimizeBeforeHessian))
     {
-        files.push_back(OptimizationFile);
+        files.emplace_back(OptimizationFile);
     }
 
     if (!isMD)
@@ -167,17 +166,17 @@ std::vector<FileInfo> OutputFileSettings::getRequiredFiles(
     switch (format)
     {
         case TrajectoryFormat::XYZ:
-            files.push_back(VelocityFile);
-            files.push_back(ChargeFile);
+            files.emplace_back(VelocityFile);
+            files.emplace_back(ChargeFile);
             break;
-        case TrajectoryFormat::EXTXYZ: files.push_back(ExtXYZFile); break;
-        case TrajectoryFormat::H5MD: files.push_back(H5MDFile); break;
-        case TrajectoryFormat::ASE: files.push_back(ASEFile); break;
+        case TrajectoryFormat::EXTXYZ: files.emplace_back(ExtXYZFile); break;
+        case TrajectoryFormat::H5MD: files.emplace_back(H5MDFile); break;
+        case TrajectoryFormat::ASE: files.emplace_back(ASEFile); break;
     }
 
     if (isHybridJobtype(jobType))
     {
-        files.push_back(HybridCenterFile);
+        files.emplace_back(HybridCenterFile);
     }
 
     if (isRingPolymerMDActivated(jobType))
@@ -216,7 +215,7 @@ void OutputFileSettings::_throwIfRequiredFileExists(
     }
 
     for (const auto& fileInfo :
-         getRequiredFiles(jobType, optimizeBeforeHessian))
+         _getRequiredFiles(jobType, optimizeBeforeHessian))
     {
         const auto fileName = getFileName(fileInfo);
 
@@ -298,6 +297,7 @@ std::string OutputFileSettings::_determineMostCommonPrefix() const
  * @brief sets the file name
  *
  * @param name
+ * @param fileInfo
  */
 void OutputFileSettings::setFileNameByUser(
     const std::string& name,

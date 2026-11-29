@@ -59,7 +59,7 @@ class OutputFileSettings
 
    public:
     OutputFileSettings();
-    void finalize(JobType jobType, bool optimizeBeforeHessian = false);
+    void finalize(JobType jobType, bool optimizeBeforeHessian);
 
     SETTING_GETTER_AND_SETTER_BY_USER(_outputFrequency);
     SETTING_GETTER_AND_SETTER_BY_USER(_overwriteOutputFiles);
@@ -70,16 +70,7 @@ class OutputFileSettings
 
     void setFileNameByUser(const std::string &name, const FileInfo &fileInfo);
 
-    /***************************
-     * standard getter methods *
-     ***************************/
-
     [[nodiscard]] std::string getFileName(const FileInfo &fileInfo) const;
-
-    [[nodiscard]] std::vector<FileInfo> getRequiredFiles(
-        JobType jobType,
-        bool    optimizeBeforeHessian = false
-    ) const;
 
    private:
     [[nodiscard]] std::string _determineMostCommonPrefix() const;
@@ -92,6 +83,12 @@ class OutputFileSettings
     ) const;
 
     void _register(const FileInfo &fileInfo);
+
+    [[nodiscard]] 
+    std::vector<FileInfo> _getRequiredFiles(
+        JobType jobType,
+        bool    optimizeBeforeHessian
+    ) const;
 
     friend struct TestOutputFileSettings;
 };

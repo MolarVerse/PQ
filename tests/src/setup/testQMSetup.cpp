@@ -26,7 +26,6 @@
 #include <cstdlib>
 #include <filesystem>
 #include <string>
-#include <string_view>
 
 #include "dftbplusRunner.hpp"
 #include "enums/qm.hpp"

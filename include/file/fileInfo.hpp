@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CONFIG__FILE_INFO_HPP
-#define CONFIG__FILE_INFO_HPP
+#ifndef FILE__FILE_INFO_HPP
+#define FILE__FILE_INFO_HPP
 
 #include <variant>
 
@@ -249,4 +249,4 @@ using FileInfo = std::variant<
     HessianFileInfo,
     HessianInfoFileInfo>;
 
-#endif   // CONFIG__FILE_INFO_HPP
+#endif   // FILE__FILE_INFO_HPP

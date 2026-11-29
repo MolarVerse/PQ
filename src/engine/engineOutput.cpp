@@ -28,8 +28,6 @@
 
 #include "boxOutput.hpp"
 #include "energyOutput.hpp"
-#include "exceptions.hpp"
-#include "fileExtensions.hpp"
 #include "fileInfo.hpp"
 #include "frame.hpp"
 #include "globalTimer.hpp"

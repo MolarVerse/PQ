@@ -102,7 +102,7 @@ namespace
         outputFileSettings.set_trajFormatByUser(
             extxyz ? TrajectoryFormat::EXTXYZ : TrajectoryFormat::XYZ
         );
-        outputFileSettings.finalize(JobType::MM_MD);
+        outputFileSettings.finalize(JobType::MM_MD, true);
         const ReferenceSettings referenceSettings;
 
         std::string content;
@@ -178,7 +178,7 @@ TEST(TestEngineOutputFrames, aseTrajReplacesTheXyzFiles)
     outputFileSettings.set_filePrefixByUser(prefix);
     outputFileSettings.set_overwriteOutputFilesByUser(true);
     outputFileSettings.set_trajFormatByUser(TrajectoryFormat::ASE);
-    outputFileSettings.finalize(JobType::MM_MD);
+    outputFileSettings.finalize(JobType::MM_MD, true);
     const ReferenceSettings referenceSettings;
 
     {
