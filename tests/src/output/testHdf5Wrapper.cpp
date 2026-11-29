@@ -31,6 +31,7 @@
 #include <span>
 #include <string>
 #include <utility>
+#include <variant>
 #include <vector>
 
 #include "exceptions.hpp"
@@ -227,12 +228,16 @@ TEST(TestHdf5Wrapper, writesH5mdAttributesAndDatasets)
         out::hdf5::writeDataset(
             group.get(),
             "species",
-            out::h5md::DatasetValues{std::vector{8, 1}}
+            std::variant<std::vector<int>, std::vector<std::string>>{
+                std::vector{8, 1}
+            }
         );
         out::hdf5::writeDataset(
             group.get(),
             "names",
-            out::h5md::DatasetValues{std::vector<std::string>{"O", "H"}}
+            std::variant<std::vector<int>, std::vector<std::string>>{
+                std::vector<std::string>{"O", "H"}
+            }
         );
 
         for (const auto *name : {"version", "name", "boundary"})

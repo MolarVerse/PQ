@@ -398,9 +398,9 @@ namespace out::hdf5
      * @param values
      */
     void writeDataset(
-        hid_t                      parent,
-        const std::string         &name,
-        const h5md::DatasetValues &values
+        hid_t                                                           parent,
+        const std::string                                              &name,
+        const std::variant<std::vector<int>, std::vector<std::string>> &values
     )
     {
         if (const auto *integers = std::get_if<std::vector<int>>(&values))

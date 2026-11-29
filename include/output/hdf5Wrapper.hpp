@@ -30,6 +30,7 @@
 #include <mstd/utils.hpp>
 #include <span>
 #include <string>
+#include <variant>
 #include <vector>
 
 #include "h5mdLayout.hpp"
@@ -112,9 +113,9 @@ namespace out::hdf5
         const std::vector<h5md::Attribute> &attributes
     );
     void writeDataset(
-        hid_t                      parent,
-        const std::string         &name,
-        const h5md::DatasetValues &values
+        hid_t                                                           parent,
+        const std::string                                              &name,
+        const std::variant<std::vector<int>, std::vector<std::string>> &values
     );
 
     [[nodiscard]] hid_t fileType(h5md::Precision precision);

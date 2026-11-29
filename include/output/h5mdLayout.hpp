@@ -47,12 +47,10 @@ namespace out::h5md
         FLOAT64
     };
 
-    using AttributeValue =
-        std::variant<std::vector<int>, std::string, std::vector<std::string>>;
-    using DatasetValues =
-        std::variant<std::vector<int>, std::vector<std::string>>;
-
-    using ReadDataset = DatasetValues (*)(const Frame &frame);
+    using ReadDataset =
+        std::variant<std::vector<int>, std::vector<std::string>> (*)(
+            const Frame &frame
+        );
     using FillValues =
         void (*)(const Frame &frame, std::vector<double> &values);
 
@@ -62,7 +60,8 @@ namespace out::h5md
     struct Attribute
     {
         std::string_view name;
-        AttributeValue   value;
+        std::variant<std::vector<int>, std::string, std::vector<std::string>>
+            value;
     };
 
     /**
@@ -120,8 +119,12 @@ namespace out::h5md
         Series value;
     };
 
-    [[nodiscard]] DatasetValues species(const Frame &frame);
-    [[nodiscard]] DatasetValues atomNames(const Frame &frame);
+    [[nodiscard]] std::variant<std::vector<int>, std::vector<std::string>> species(
+        const Frame &frame
+    );
+    [[nodiscard]] std::variant<std::vector<int>, std::vector<std::string>> atomNames(
+        const Frame &frame
+    );
 
     void boxEdges(const Frame &frame, std::vector<double> &values);
     void positions(const Frame &frame, std::vector<double> &values);
