@@ -123,7 +123,11 @@ namespace setup
      */
     void readFiles(engine::Engine& engine, Settings& settings)
     {
-        input::molDescriptor::readMolDescriptor(engine);
+        input::molDescriptor::readMolDescriptor(
+            engine.get_simulationBox(),
+            settings,
+            engine.getLogOutput()
+        );
 
         input::restartFile::readRestartFile(
             settings,
