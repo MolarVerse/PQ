@@ -36,12 +36,24 @@ namespace engine
 
 namespace molsys
 {
-    class MoleculeType;   // forward declaration
+    class MoleculeType;    // forward declaration
+    class SimulationBox;   // forward declaration
 }   // namespace molsys
+
+namespace out
+{
+    class LogOutput;   // forward declaration
+}   // namespace out
+
+struct Settings;   // forward declaration
 
 namespace input::molDescriptor
 {
-    void readMolDescriptor(engine::Engine &);
+    void readMolDescriptor(
+        molsys::SimulationBox &simulationBox,
+        const Settings        &settings,
+        out::LogOutput        &logOutput
+    );
 
     /**
      * @class MoldescriptorReader
@@ -56,16 +68,23 @@ namespace input::molDescriptor
         std::string   _fileName = defaults::MOLDESCRIPTOR_FILE_DEFAULT;
         std::ifstream _fp;
 
-        engine::Engine &_engine;
-
        public:
-        explicit MoldescriptorReader(engine::Engine &engine);
+        explicit MoldescriptorReader(std::string fileName);
 
-        void read();
-        void processMolecule(std::vector<std::string> &lineElements);
+        void read(
+            molsys::SimulationBox &simulationBox,
+            bool                   isNonCoulombicActive
+        );
+        void processMolecule(
+            std::vector<std::string> &lineElements,
+            molsys::SimulationBox    &simulationBox,
+            bool                      isNonCoulombicActive
+        );
 
        private:
-        void _checkQMReferenceEnergies() const;
+        static void _checkQMReferenceEnergies(
+            const std::vector<molsys::MoleculeType> &moleculeTypes
+        );
         void _processQMReferenceEnergy(
             const std::vector<std::string> &lineElements,
             molsys::MoleculeType           &molecule

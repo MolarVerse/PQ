@@ -163,8 +163,13 @@ namespace benchInputReaders
 
         for (std::uint64_t i = 0; i < iterations; ++i)
         {
-            input::molDescriptor::MoldescriptorReader moldescriptor(engine);
-            moldescriptor.read();
+            input::molDescriptor::MoldescriptorReader moldescriptor(
+                settings.fileSettings.get_molDescriptorFile()
+            );
+            moldescriptor.read(
+                engine.get_simulationBox(),
+                settings.forceFieldSettings.isNonCoulombicActive()
+            );
             input::restartFile::readRestartFile(
                 settings,
                 engine.get_simulationBox(),
