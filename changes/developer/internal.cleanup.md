@@ -6,4 +6,5 @@
 - remove engine deps from `RestartFileReader`
 - remove engine deps from `MoldescriptorReader`
 - remove engine deps from `TopologyFileReader`
+- centralize restart file keywords
 - remove engine deps from `ParameterFileReader`
