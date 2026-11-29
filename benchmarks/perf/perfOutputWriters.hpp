@@ -134,12 +134,12 @@ namespace benchOutputWriters
         const auto path = [&directory](const std::string &name)
         { return (directory / name).string(); };
 
-        out::TrajectoryOutput xyz{path("traj.xyz")};
-        out::TrajectoryOutput vel{path("traj.vel")};
-        out::TrajectoryOutput force{path("traj.force")};
-        out::TrajectoryOutput charge{path("traj.chg")};
-        out::RstFileOutput    restart{path("traj.rst")};
-        out::EnergyOutput     energy{path("traj.en")};
+        out::PlainTrajectoryOutput xyz{path("traj.xyz")};
+        out::PlainTrajectoryOutput vel{path("traj.vel")};
+        out::PlainTrajectoryOutput force{path("traj.force")};
+        out::PlainTrajectoryOutput charge{path("traj.chg")};
+        out::RstFileOutput         restart{path("traj.rst")};
+        out::EnergyOutput          energy{path("traj.en")};
         for (auto *file : {&xyz, &vel, &force, &charge})
             file->setFilename(file->getFilename(), true);
         restart.setFilename(restart.getFilename(), true);

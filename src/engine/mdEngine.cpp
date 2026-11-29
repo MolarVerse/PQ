@@ -416,7 +416,7 @@ namespace engine
      *
      * @return out::TrajectoryOutput&
      */
-    out::TrajectoryOutput &MDEngine::getXyzHybridCenterOutput()
+    out::PlainTrajectoryOutput &MDEngine::getXyzHybridCenterOutput()
     {
         return getEngineOutput().getXyzHybridCenterOutput();
     }
@@ -426,7 +426,7 @@ namespace engine
      *
      * @return out::TrajectoryOutput&
      */
-    out::TrajectoryOutput &MDEngine::getVelOutput()
+    out::PlainTrajectoryOutput &MDEngine::getVelOutput()
     {
         return getEngineOutput().getVelOutput();
     }
@@ -436,7 +436,7 @@ namespace engine
      *
      * @return out::TrajectoryOutput&
      */
-    out::TrajectoryOutput &MDEngine::getChargeOutput()
+    out::PlainTrajectoryOutput &MDEngine::getChargeOutput()
     {
         return getEngineOutput().getChargeOutput();
     }

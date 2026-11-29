@@ -187,7 +187,7 @@ namespace engine
      *
      * @return TrajectoryOutput&
      */
-    out::TrajectoryOutput &Engine::getXyzOutput()
+    out::PlainTrajectoryOutput &Engine::getXyzOutput()
     {
         return _engineOutput.getXyzOutput();
     }
@@ -197,7 +197,7 @@ namespace engine
      *
      * @return TrajectoryOutput&
      */
-    out::TrajectoryOutput &Engine::getForceOutput()
+    out::PlainTrajectoryOutput &Engine::getForceOutput()
     {
         return _engineOutput.getForceOutput();
     }

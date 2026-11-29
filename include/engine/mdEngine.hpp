@@ -38,7 +38,6 @@
 #include "ringPolymerTrajectoryOutput.hpp"
 #include "stressOutput.hpp"
 #include "thermostat.hpp"
-#include "trajectoryOutput.hpp"
 #include "virialOutput.hpp"
 
 namespace engine
@@ -95,18 +94,18 @@ namespace engine
          * standard getter methods *
          ***************************/
 
-        [[nodiscard]] kinetics::ResetKinetics &getResetKinetics();
-        [[nodiscard]] integrator::Integrator  &getIntegrator();
-        [[nodiscard]] thermostat::Thermostat  &getThermostat();
-        [[nodiscard]] manostat::Manostat      &getManostat();
-        [[nodiscard]] out::EnergyOutput       &getInstantEnergyOutput();
-        [[nodiscard]] out::MomentumOutput     &getMomentumOutput();
-        [[nodiscard]] out::TrajectoryOutput   &getXyzHybridCenterOutput();
-        [[nodiscard]] out::TrajectoryOutput   &getVelOutput();
-        [[nodiscard]] out::TrajectoryOutput   &getChargeOutput();
-        [[nodiscard]] out::VirialOutput       &getVirialOutput();
-        [[nodiscard]] out::StressOutput       &getStressOutput();
-        [[nodiscard]] out::BoxFileOutput      &getBoxFileOutput();
+        [[nodiscard]] kinetics::ResetKinetics    &getResetKinetics();
+        [[nodiscard]] integrator::Integrator     &getIntegrator();
+        [[nodiscard]] thermostat::Thermostat     &getThermostat();
+        [[nodiscard]] manostat::Manostat         &getManostat();
+        [[nodiscard]] out::EnergyOutput          &getInstantEnergyOutput();
+        [[nodiscard]] out::MomentumOutput        &getMomentumOutput();
+        [[nodiscard]] out::PlainTrajectoryOutput &getXyzHybridCenterOutput();
+        [[nodiscard]] out::PlainTrajectoryOutput &getVelOutput();
+        [[nodiscard]] out::PlainTrajectoryOutput &getChargeOutput();
+        [[nodiscard]] out::VirialOutput          &getVirialOutput();
+        [[nodiscard]] out::StressOutput          &getStressOutput();
+        [[nodiscard]] out::BoxFileOutput         &getBoxFileOutput();
 
         [[nodiscard]]
         out::RingPolymerRestartFileOutput &getRingPolymerRstFileOutput();

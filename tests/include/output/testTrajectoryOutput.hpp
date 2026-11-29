@@ -43,8 +43,8 @@
 class TestTrajectoryOutput : public ::testing::Test
 {
    protected:
-    std::unique_ptr<out::TrajectoryOutput> _trajectoryOutput;
-    std::unique_ptr<molsys::SimulationBox> _simulationBox;
+    std::unique_ptr<out::PlainTrajectoryOutput> _trajectoryOutput;
+    std::unique_ptr<molsys::SimulationBox>      _simulationBox;
 
     void SetUp() override;
 
@@ -53,8 +53,9 @@ class TestTrajectoryOutput : public ::testing::Test
 
 inline void TestTrajectoryOutput::SetUp()
 {
-    _trajectoryOutput = std::make_unique<out::TrajectoryOutput>("default.xyz");
-    _simulationBox    = std::make_unique<molsys::SimulationBox>();
+    _trajectoryOutput =
+        std::make_unique<out::PlainTrajectoryOutput>("default.xyz");
+    _simulationBox = std::make_unique<molsys::SimulationBox>();
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
