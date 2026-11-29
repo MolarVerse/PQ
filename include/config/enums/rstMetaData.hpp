@@ -27,7 +27,7 @@
 #include <mstd/enum.hpp>
 
 static constexpr auto* RestartFileMetaDataKeyWord = "!META_DATA";
-static constexpr auto* RestartFileBoxKeyWord      = "BOX";
+static constexpr auto* RestartFileBoxKeyWord      = "Box";
 static constexpr auto* RestartFileNHKeyWord       = "chi";
 static constexpr auto* RestartFileStepKeyword     = "Step";
 
