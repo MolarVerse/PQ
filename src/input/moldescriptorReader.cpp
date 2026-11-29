@@ -52,7 +52,7 @@ namespace input::molDescriptor
      *
      * @details opens moldescritor file pointer
      *
-     * @param engine
+     * @param fileName the name of the moldescriptor file to read
      *
      * @throw InputFileException if file not found
      */
@@ -203,7 +203,11 @@ namespace input::molDescriptor
      * processing the atom lines the external atom types are converted to
      * internal atom types
      *
-     * @param lineElements
+     * @param lineElements the elements of the current line in the moldescriptor
+     * file, split by whitespace
+     * @param simulationBox the simulation box to which the molecule belongs
+     * @param isNonCoulombicActive indicates whether noncoulombic interactions
+     * are active
      *
      * @throws MolDescriptorException if number of arguments of
      * header line is less than 3
