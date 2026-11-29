@@ -451,7 +451,7 @@ namespace setup
         };
         maxwellBoltzmann.initializeVelocities(
             _engine.get_simulationBox(),
-            _engine.getSettings().kinetics.getStartTemperature()
+            _engine.getSettings().kinetics.get_startTemperature()
         );
     }
 
@@ -576,7 +576,7 @@ namespace setup
         }
 
         const auto startTemperature =
-            _engine.getSettings().kinetics.getStartTemperature();
+            _engine.getSettings().kinetics.get_startTemperature();
 
         const auto jobtype = _engine.getSettings().generalSettings.getJobtype();
 

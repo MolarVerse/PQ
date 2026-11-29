@@ -93,7 +93,7 @@ void TestRingPolymerRestartFileReader::SetUp()
     _settings->generalSettings.setJobtypeByUser(JobType::RING_POLYMER_QM_MD);
     _settings->ringPolymerSettings.set_numberOfBeadsByUser(2);
     _settings->fileSettings.set_rpmdStartFileByUser(FILE_NAME);
-    _settings->timings.setNumberOfStepsByUser(1);
+    _settings->timings.set_numberOfStepsByUser(1);
 
     _settings->finalize();
 

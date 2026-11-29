@@ -264,7 +264,7 @@ namespace input
         const ThermostatSettings&    thermostatSettings
     ) const
     {
-        const auto thermostatType    = thermostatSettings.getThermostatType();
+        const auto thermostatType    = thermostatSettings.get_thermostatType();
         const auto targetTempDefined = getKeywordSet("temp");
         const auto startTempDefined  = getKeywordSet("start_temp");
         const auto endTempDefined    = getKeywordSet("end_temp");
@@ -332,7 +332,7 @@ namespace input
 
         // only an MD job has a time step
         if (isMDJobType(jobType) &&
-            timings.getTimeStep() > manostatSettings.get_tau())
+            timings.get_timeStep() > manostatSettings.get_tau())
         {
             throw exc::InputFileException(
                 "The timestep must not exceed the manostat relaxation time"

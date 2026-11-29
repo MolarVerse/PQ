@@ -33,9 +33,9 @@ namespace kinetics
      */
     Kinetics::Kinetics(const KineticsSettings& settings)
         : _settings(settings),
-          _currentTargetTemperature(settings.getStartTemperature()),
-          _temperatureIncrease(settings.getTemperatureIncrease()),
-          _rampingStepsLeft(settings.getRampingSteps())
+          _currentTargetTemperature(settings.get_startTemperature()),
+          _temperatureIncrease(settings.get_temperatureIncrease()),
+          _rampingStepsLeft(settings.get_temperatureRampSteps())
     {
     }
 
@@ -48,7 +48,7 @@ namespace kinetics
         const auto stepsLeft = _rampingStepsLeft;
 
         if (stepsLeft > 0 &&
-            (stepsLeft - 1) % _settings->getRampingFrequency() == 0)
+            (stepsLeft - 1) % _settings->get_temperatureRampFrequency() == 0)
         {
             _currentTargetTemperature += _temperatureIncrease;
         }

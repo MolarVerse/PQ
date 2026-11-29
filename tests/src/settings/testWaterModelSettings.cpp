@@ -38,10 +38,10 @@ TEST(TestWaterModelSettings, FlagsAndEnumSettersRoundTrip)
     EXPECT_FALSE(settings.isWaterModelSetAndNotNone());
     EXPECT_FALSE(settings.isInterWaterModelSetAndNotNone());
 
-    settings.setWaterIntraModelByUser(WaterIntraModel::SPC);
-    settings.setWaterInterModelByUser(WaterInterModel::NONE);
-    EXPECT_EQ(settings.getWaterIntraModel(), WaterIntraModel::SPC);
-    EXPECT_EQ(settings.getWaterInterModel(), WaterInterModel::NONE);
+    settings.set_waterIntraModelByUser(WaterIntraModel::SPC);
+    settings.set_waterInterModelByUser(WaterInterModel::NONE);
+    EXPECT_EQ(settings.get_waterIntraModel(), WaterIntraModel::SPC);
+    EXPECT_EQ(settings.get_waterInterModel(), WaterInterModel::NONE);
 
     EXPECT_TRUE(settings.isWaterModelSetAndNotNone());
     EXPECT_FALSE(settings.isInterWaterModelSetAndNotNone());
@@ -107,8 +107,8 @@ TEST(TestWaterModelSettings, IntraModelNamesRoundTrip)
     for (const auto &testCase : cases)
     {
         WaterModelSettings settings;
-        settings.setWaterIntraModelByUser(testCase.model);
-        EXPECT_EQ(settings.getWaterIntraModel(), testCase.model);
+        settings.set_waterIntraModelByUser(testCase.model);
+        EXPECT_EQ(settings.get_waterIntraModel(), testCase.model);
         EXPECT_EQ(
             WaterIntraModelMeta::toString(testCase.model),
             testCase.display
@@ -184,8 +184,8 @@ TEST(TestWaterModelSettings, InterModelNamesRoundTrip)
     for (const auto &testCase : cases)
     {
         WaterModelSettings settings;
-        settings.setWaterInterModelByUser(testCase.model);
-        EXPECT_EQ(settings.getWaterInterModel(), testCase.model);
+        settings.set_waterInterModelByUser(testCase.model);
+        EXPECT_EQ(settings.get_waterInterModel(), testCase.model);
         EXPECT_EQ(
             WaterInterModelMeta::toString(testCase.model),
             testCase.display
@@ -205,7 +205,7 @@ TEST(TestWaterModelSettings, InterModelNamesRoundTrip)
 TEST(TestWaterModelSettings, FinalizeAddsIntraModelReferenceWithoutInterModel)
 {
     WaterModelSettings settings;
-    settings.setWaterIntraModelByUser(WaterIntraModel::SPC_FW);
+    settings.set_waterIntraModelByUser(WaterIntraModel::SPC_FW);
     ASSERT_TRUE(settings.isWaterModelSetAndNotNone());
     ASSERT_FALSE(settings.isInterWaterModelSetAndNotNone());
 
@@ -224,7 +224,7 @@ TEST(TestWaterModelSettings, FinalizeAddsIntraModelReferenceWithoutInterModel)
 TEST(TestWaterModelSettings, FinalizeAddsInterModelReferenceWithoutIntraModel)
 {
     WaterModelSettings settings;
-    settings.setWaterInterModelByUser(WaterInterModel::TIP3P);
+    settings.set_waterInterModelByUser(WaterInterModel::TIP3P);
     ASSERT_TRUE(settings.isInterWaterModelSetAndNotNone());
 
     ReferenceSettings referenceSettings;
@@ -242,8 +242,8 @@ TEST(TestWaterModelSettings, FinalizeAddsInterModelReferenceWithoutIntraModel)
 TEST(TestWaterModelSettings, FinalizeAddsBothReferencesWhenBothModelsSet)
 {
     WaterModelSettings settings;
-    settings.setWaterIntraModelByUser(WaterIntraModel::SPC_MTR);
-    settings.setWaterInterModelByUser(WaterInterModel::TIP3P_MTR);
+    settings.set_waterIntraModelByUser(WaterIntraModel::SPC_MTR);
+    settings.set_waterInterModelByUser(WaterInterModel::TIP3P_MTR);
 
     ReferenceSettings referenceSettings;
     settings.finalize(referenceSettings);
@@ -285,7 +285,7 @@ namespace
     std::optional<RigidWaterGeometry> geometryOf(WaterIntraModel model)
     {
         WaterModelSettings settings;
-        settings.setWaterIntraModelByUser(model);
+        settings.set_waterIntraModelByUser(model);
         return settings.getRigidWaterGeometry();
     }
 }   // namespace
@@ -405,7 +405,7 @@ TEST(TestWaterModelSettings, FinalizeAddsReferenceOfIntraModel)
     for (const auto &[model, file] : cases)
     {
         WaterModelSettings settings;
-        settings.setWaterIntraModelByUser(model);
+        settings.set_waterIntraModelByUser(model);
         ReferenceSettings references;
         settings.finalize(references);
 
@@ -437,7 +437,7 @@ TEST(TestWaterModelSettings, FinalizeAddsReferenceOfInterModel)
     for (const auto &[model, file] : cases)
     {
         WaterModelSettings settings;
-        settings.setWaterInterModelByUser(model);
+        settings.set_waterInterModelByUser(model);
         ReferenceSettings references;
         settings.finalize(references);
 
@@ -455,15 +455,15 @@ TEST(TestWaterModelSettings, FinalizeAddsReferenceOfInterModel)
 TEST(TestWaterModelSettings, FinalizeCombinesIntraAndInterReferences)
 {
     WaterModelSettings same;
-    same.setWaterIntraModelByUser(WaterIntraModel::TIP3P);
-    same.setWaterInterModelByUser(WaterInterModel::TIP3P);
+    same.set_waterIntraModelByUser(WaterIntraModel::TIP3P);
+    same.set_waterInterModelByUser(WaterInterModel::TIP3P);
     ReferenceSettings sameReferences;
     same.finalize(sameReferences);
     EXPECT_EQ(sameReferences.get_referenceFileNames().size(), 1);
 
     WaterModelSettings different;
-    different.setWaterIntraModelByUser(WaterIntraModel::SPC_FW);
-    different.setWaterInterModelByUser(WaterInterModel::TIP3P);
+    different.set_waterIntraModelByUser(WaterIntraModel::SPC_FW);
+    different.set_waterInterModelByUser(WaterInterModel::TIP3P);
     ReferenceSettings differentReferences;
     different.finalize(differentReferences);
     EXPECT_EQ(differentReferences.get_referenceFileNames().size(), 2);

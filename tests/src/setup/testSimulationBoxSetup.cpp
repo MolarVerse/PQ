@@ -760,7 +760,7 @@ class TestZeroVelocityWarning : public TestSetup
 void TestZeroVelocityWarning::SetUp()
 {
     TestSetup::SetUp();
-    _settings->kinetics.setStartTemperatureByUser(toTemperature(300.0));
+    _settings->kinetics.set_startTemperatureByUser(toTemperature(300.0));
 }
 
 std::string TestZeroVelocityWarning::_writeSetupInfoAndReadLog()
@@ -830,7 +830,7 @@ TEST_F(TestZeroVelocityWarning, SilentWithNonZeroVelocity)
 
 TEST_F(TestZeroVelocityWarning, SilentWithZeroStartTemperature)
 {
-    _settings->kinetics.setStartTemperatureByUser(Temperature::zero());
+    _settings->kinetics.set_startTemperatureByUser(Temperature::zero());
     setup::SimulationBoxSetup::setZeroVelocities(true);
 
     const auto logContent = _writeSetupInfoAndReadLog();

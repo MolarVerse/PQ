@@ -92,7 +92,7 @@ TEST(ConstraintSettingsTest, FinalizeActivatesShakeForRigidWaterModel)
     ASSERT_FALSE(settings.isShakeActivated());
 
     WaterModelSettings waterModelSettings;
-    waterModelSettings.setWaterIntraModelByUser(WaterIntraModel::SPC);
+    waterModelSettings.set_waterIntraModelByUser(WaterIntraModel::SPC);
     ASSERT_TRUE(waterModelSettings.getRigidWaterGeometry().has_value());
 
     ReferenceSettings referenceSettings;
@@ -113,7 +113,7 @@ TEST(ConstraintSettingsTest, FinalizeDoesNotActivateShakeForFlexibleWaterModel)
     ConstraintSettings settings;
 
     WaterModelSettings waterModelSettings;
-    waterModelSettings.setWaterIntraModelByUser(WaterIntraModel::SPC_FW);
+    waterModelSettings.set_waterIntraModelByUser(WaterIntraModel::SPC_FW);
     ASSERT_FALSE(waterModelSettings.getRigidWaterGeometry().has_value());
 
     ReferenceSettings referenceSettings;
@@ -155,7 +155,7 @@ TEST(ConstraintSettingsTest, FinalizeDoesNotOverrideExplicitShakeDeactivation)
     settings.deactivateShakeByUser();
 
     WaterModelSettings waterModelSettings;
-    waterModelSettings.setWaterIntraModelByUser(WaterIntraModel::SPC);
+    waterModelSettings.set_waterIntraModelByUser(WaterIntraModel::SPC);
     ASSERT_TRUE(waterModelSettings.getRigidWaterGeometry().has_value());
 
     ReferenceSettings referenceSettings;
@@ -176,7 +176,7 @@ TEST(ConstraintSettingsTest, IsShakeSetBySystemReflectsActivationSource)
 {
     ConstraintSettings systemActivated;
     WaterModelSettings waterModelSettings;
-    waterModelSettings.setWaterIntraModelByUser(WaterIntraModel::SPC);
+    waterModelSettings.set_waterIntraModelByUser(WaterIntraModel::SPC);
 
     ReferenceSettings referenceSettings;
     systemActivated.finalize(referenceSettings, waterModelSettings);

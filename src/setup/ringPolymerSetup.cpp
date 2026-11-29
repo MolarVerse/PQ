@@ -164,7 +164,7 @@ namespace setup
         };
 
         const auto &startTemperature =
-            _engine.getSettings().kinetics.getStartTemperature();
+            _engine.getSettings().kinetics.get_startTemperature();
 
         auto initVelocities = [&maxwellBoltzmann, &startTemperature](auto &bead)
         { maxwellBoltzmann.initializeVelocities(bead, startTemperature); };

@@ -179,7 +179,7 @@ TEST_F(TestSetup, ringPolymerSetupInitializesVelocitiesAtStartTemperature)
     Settings settings;
     settings.generalSettings.setRandomSeedByUser(11);
     settings.ringPolymerSettings.set_numberOfBeadsByUser(3);
-    settings.kinetics.setStartTemperatureByUser(toTemperature(250.0));
+    settings.kinetics.set_startTemperatureByUser(toTemperature(250.0));
     engine::RingPolymerQMMDEngine rpEngine{settings};
     fillEngineBox(rpEngine);
 
@@ -227,7 +227,7 @@ TEST_F(TestSetup, ringPolymerSetupVelocitiesAreReproducibleWithRandomSeed)
         Settings settings;
         settings.generalSettings.setRandomSeedByUser(seed);
         settings.ringPolymerSettings.set_numberOfBeadsByUser(2);
-        settings.kinetics.setStartTemperatureByUser(toTemperature(300.0));
+        settings.kinetics.set_startTemperatureByUser(toTemperature(300.0));
         engine::RingPolymerQMMDEngine rpEngine{settings};
         fillEngineBox(rpEngine);
 
@@ -318,7 +318,7 @@ TEST_F(
 {
     _settings->generalSettings.setJobtypeByUser(JobType::RING_POLYMER_QM_MD);
     _settings->ringPolymerSettings.set_numberOfBeadsByUser(2);
-    _settings->kinetics.setStartTemperatureByUser(toTemperature(300.0));
+    _settings->kinetics.set_startTemperatureByUser(toTemperature(300.0));
     engine::RingPolymerQMMDEngine rpEngine{*_settings};
     fillEngineBox(rpEngine);
 
