@@ -125,13 +125,13 @@ namespace input::restartFile
             );
         }
 
-        const auto stepCount = settings.timings.getStartingStepCount();
+        const auto stepCount = settings.timings.get_startingStepCount();
 
         if (isMDJobType(settings.generalSettings.getJobtype()))
         {
             if (stepCount == 0 && !settings.timings.isStartingTimeSet())
             {
-                settings.timings.setStartingTimeByUser(0 * fs);
+                settings.timings.set_startingTimeByUser(0 * fs);
             }
             else if (!settings.timings.isStartingTimeSet())
             {
@@ -156,13 +156,13 @@ namespace input::restartFile
                     "by providing the starting time in ps explicitly in the "
                     "restart file after the step section e.g.:\n"
                     "step 100 simulation_time 2",
-                    settings.timings.getTimeStep().in(fs)
+                    settings.timings.get_timeStep().in(fs)
                 );
 
                 logOutput.writeSetupWarning(message);
                 out::StdoutOutput::writeSetupWarning(message);
-                settings.timings.setStartingTimeByUser(
-                    settings.timings.getTimeStep() * stepCount
+                settings.timings.set_startingTimeByUser(
+                    settings.timings.get_timeStep() * stepCount
                 );
             }
         }
@@ -208,10 +208,10 @@ namespace input::restartFile
 
         if (isMDJobType(jobType))
         {
-            const auto timeStep  = settings.timings.getTimeStep().in(fs);
-            const auto startStep = settings.timings.getStartingStepCount();
-            const auto nSteps    = settings.timings.getNumberOfSteps();
-            const auto startTime = settings.timings.getStartingTime().in(ps);
+            const auto timeStep  = settings.timings.get_timeStep().in(fs);
+            const auto startStep = settings.timings.get_startingStepCount();
+            const auto nSteps    = settings.timings.get_numberOfSteps();
+            const auto startTime = settings.timings.get_startingTime().in(ps);
             const auto deltaTime =
                 settings.timings.calculateSimulationTimeOfRun().in(ps);
             const auto finalTime =
@@ -228,8 +228,8 @@ namespace input::restartFile
         }
         else if (isOptJobType(jobType))
         {
-            const auto  startStep = settings.timings.getStartingStepCount();
-            const auto  nSteps    = settings.timings.getNumberOfSteps();
+            const auto  startStep = settings.timings.get_startingStepCount();
+            const auto  nSteps    = settings.timings.get_numberOfSteps();
             std::string msg;
             msg += std::format(
                        "Starting Step Count:                  {}",

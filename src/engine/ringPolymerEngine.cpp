@@ -66,8 +66,8 @@ namespace engine
     {
         _writeOutput(
             outputSettings,
-            getSettings().timings.getTimeStep(),
-            getSettings().timings.getStartingStepCount()
+            getSettings().timings.get_timeStep(),
+            getSettings().timings.get_startingStepCount()
         );
     }
 
@@ -104,7 +104,7 @@ namespace engine
                     effStep,
                     calculateTotalSimulationTime(
                         timeStep,
-                        getSettings().timings.getStartingTime()
+                        getSettings().timings.get_startingTime()
                     )
                 );
 
@@ -156,7 +156,7 @@ namespace engine
 
             const auto simTime = calculateTotalSimulationTime(
                 timeStep,
-                getSettings().timings.getStartingTime()
+                getSettings().timings.get_startingTime()
             );
 
 #ifdef WITH_MPI

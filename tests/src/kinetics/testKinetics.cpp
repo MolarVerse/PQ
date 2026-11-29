@@ -39,10 +39,10 @@ namespace
     )
     {
         KineticsSettings settings;
-        settings.setStartTemperatureByUser(toTemperature(start));
-        settings.setEndTemperatureByUser(toTemperature(end));
-        settings.setRampingStepsByUser(steps);
-        settings.setRampingFrequencyByUser(frequency);
+        settings.set_startTemperatureByUser(toTemperature(start));
+        settings.set_endTemperatureByUser(toTemperature(end));
+        settings.set_temperatureRampStepsByUser(steps);
+        settings.set_temperatureRampFrequencyByUser(frequency);
         settings.finalize(1000);
         return settings;
     }
@@ -61,7 +61,7 @@ namespace
 TEST(TestKinetics, noRampKeepsTargetTemperature)
 {
     KineticsSettings settings;
-    settings.setTargetTemperatureByUser(toTemperature(300.0));
+    settings.set_targetTemperatureByUser(toTemperature(300.0));
     settings.finalize(1000);
 
     kinetics::Kinetics kin{settings};
@@ -115,7 +115,7 @@ TEST(TestKinetics, rampWithFrequencyUpdatesEveryNthStep)
 TEST(TestKinetics, onlyEndTemperatureDefinedIsUsedFromStart)
 {
     KineticsSettings kineticsSettings;
-    kineticsSettings.setEndTemperatureByUser(toTemperature(300.0));
+    kineticsSettings.set_endTemperatureByUser(toTemperature(300.0));
     kineticsSettings.finalize(1000);
 
     kinetics::Kinetics kin{kineticsSettings};
@@ -125,46 +125,46 @@ TEST(TestKinetics, onlyEndTemperatureDefinedIsUsedFromStart)
 TEST(TestKinetics, finalizeComputesIncreaseAndStepsForFullSimulation)
 {
     KineticsSettings kineticsSettings;
-    kineticsSettings.setTargetTemperatureByUser(toTemperature(300.0));
-    kineticsSettings.setStartTemperatureByUser(toTemperature(200.0));
+    kineticsSettings.set_targetTemperatureByUser(toTemperature(300.0));
+    kineticsSettings.set_startTemperatureByUser(toTemperature(200.0));
     kineticsSettings.finalize(100);
 
     EXPECT_EQ(
-        kineticsSettings.getTemperatureIncrease(),
+        kineticsSettings.get_temperatureIncrease(),
         mstd::units::delta<K>(1.0)
     );
-    EXPECT_EQ(kineticsSettings.getRampingSteps(), 100);
+    EXPECT_EQ(kineticsSettings.get_temperatureRampSteps(), 100);
 }
 
 TEST(TestKinetics, finalizeComputesIncreaseForExplicitSteps)
 {
     KineticsSettings kineticsSettings;
-    kineticsSettings.setTargetTemperatureByUser(toTemperature(300.0));
-    kineticsSettings.setStartTemperatureByUser(toTemperature(200.0));
-    kineticsSettings.setRampingStepsByUser(50);
+    kineticsSettings.set_targetTemperatureByUser(toTemperature(300.0));
+    kineticsSettings.set_startTemperatureByUser(toTemperature(200.0));
+    kineticsSettings.set_temperatureRampStepsByUser(50);
     kineticsSettings.finalize(100);
 
     EXPECT_EQ(
-        kineticsSettings.getTemperatureIncrease(),
+        kineticsSettings.get_temperatureIncrease(),
         mstd::units::delta<K>(2.0)
     );
-    EXPECT_EQ(kineticsSettings.getRampingSteps(), 50);
+    EXPECT_EQ(kineticsSettings.get_temperatureRampSteps(), 50);
 }
 
 TEST(TestKinetics, finalizeComputesIncreaseWithRampingFrequency)
 {
     KineticsSettings kineticsSettings;
-    kineticsSettings.setTargetTemperatureByUser(toTemperature(300.0));
-    kineticsSettings.setStartTemperatureByUser(toTemperature(200.0));
-    kineticsSettings.setRampingFrequencyByUser(2);
+    kineticsSettings.set_targetTemperatureByUser(toTemperature(300.0));
+    kineticsSettings.set_startTemperatureByUser(toTemperature(200.0));
+    kineticsSettings.set_temperatureRampFrequencyByUser(2);
     kineticsSettings.finalize(100);
 
     EXPECT_EQ(
-        kineticsSettings.getTemperatureIncrease(),
+        kineticsSettings.get_temperatureIncrease(),
         mstd::units::delta<K>(2.0)
     );
-    EXPECT_EQ(kineticsSettings.getRampingSteps(), 100);
-    EXPECT_EQ(kineticsSettings.getRampingFrequency(), 2);
+    EXPECT_EQ(kineticsSettings.get_temperatureRampSteps(), 100);
+    EXPECT_EQ(kineticsSettings.get_temperatureRampFrequency(), 2);
 }
 
 TEST(TestKinetics, rampReachesEndWithPartialFinalInterval)
@@ -173,7 +173,7 @@ TEST(TestKinetics, rampReachesEndWithPartialFinalInterval)
 
     // ceil(10 / 3) = 4 updates
     EXPECT_EQ(
-        kineticsSettings.getTemperatureIncrease(),
+        kineticsSettings.get_temperatureIncrease(),
         mstd::units::delta<K>(25.0)
     );
 
@@ -186,8 +186,8 @@ TEST(TestKinetics, rampReachesEndWithPartialFinalInterval)
 TEST(TestKinetics, rejectsEmptyTemperatureRamp)
 {
     KineticsSettings kineticsSettings;
-    kineticsSettings.setTargetTemperatureByUser(toTemperature(300.0));
-    kineticsSettings.setStartTemperatureByUser(toTemperature(200.0));
+    kineticsSettings.set_targetTemperatureByUser(toTemperature(300.0));
+    kineticsSettings.set_startTemperatureByUser(toTemperature(200.0));
 
     EXPECT_THROW_MSG(
         kineticsSettings.finalize(0),
@@ -199,10 +199,10 @@ TEST(TestKinetics, rejectsEmptyTemperatureRamp)
 TEST(TestKinetics, rejectsZeroTemperatureRampFrequency)
 {
     KineticsSettings kineticsSettings;
-    kineticsSettings.setTargetTemperatureByUser(toTemperature(300.0));
-    kineticsSettings.setStartTemperatureByUser(toTemperature(200.0));
-    kineticsSettings.setRampingStepsByUser(10);
-    kineticsSettings.setRampingFrequencyByUser(0);
+    kineticsSettings.set_targetTemperatureByUser(toTemperature(300.0));
+    kineticsSettings.set_startTemperatureByUser(toTemperature(200.0));
+    kineticsSettings.set_temperatureRampStepsByUser(10);
+    kineticsSettings.set_temperatureRampFrequencyByUser(0);
 
     EXPECT_THROW_MSG(
         kineticsSettings.finalize(10),
@@ -214,7 +214,7 @@ TEST(TestKinetics, rejectsZeroTemperatureRampFrequency)
 TEST(TestKinetics, rejectsStartTemperatureWithoutEndTemperature)
 {
     KineticsSettings kineticsSettings;
-    kineticsSettings.setStartTemperatureByUser(toTemperature(200.0));
+    kineticsSettings.set_startTemperatureByUser(toTemperature(200.0));
 
     EXPECT_THROW_MSG(
         kineticsSettings.finalize(1000),

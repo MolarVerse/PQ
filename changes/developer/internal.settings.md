@@ -16,3 +16,4 @@
 - add short macros for getter and setters in `OutputFileSettings` 
 - add short macros for getter and setters in `PotentialSettings` 
 - add short macros for getter and setters in `QMSettings` 
+- finish adding short macros for getter and setters in all settings classes

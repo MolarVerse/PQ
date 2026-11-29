@@ -65,7 +65,7 @@ namespace input
         const RangeValidator<double, Greater::GT> validator{0.0, std::nullopt};
 
         const auto setTimeStep = [this](double value)
-        { _timingsSettings->setTimeStepByUser(value * fs); };
+        { _timingsSettings->set_timeStepByUser(value * fs); };
 
         auto &timeStep = _getRegistry().registerKey(
             KeyRegistry<double>{
@@ -97,7 +97,7 @@ namespace input
 
         const auto setNumberOfSteps = [this](int value)
         {
-            _timingsSettings->setNumberOfStepsByUser(
+            _timingsSettings->set_numberOfStepsByUser(
                 static_cast<size_t>(value)
             );
         };

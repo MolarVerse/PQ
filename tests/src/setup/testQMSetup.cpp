@@ -157,7 +157,7 @@ TEST(TestQMSetup, resolvesBundledQMScript)
 TEST(TestQMSetup, setupDftbplus)
 {
     Settings settings;
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
     auto               setupQM = setup::QMSetup(engine, settings);
 
@@ -180,7 +180,7 @@ TEST(TestQMSetup, setupDftbplus)
 TEST(TestQMSetup, setupPySCF)
 {
     Settings settings;
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
     auto               setupQM = setup::QMSetup(engine, settings);
 
@@ -203,7 +203,7 @@ TEST(TestQMSetup, setupPySCF)
 TEST(TestQMSetup, setupTurbomoleRunner)
 {
     Settings settings;
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
     auto               setupQM = setup::QMSetup(engine, settings);
 
@@ -239,7 +239,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderNotSet)
 {
     Settings settings;
     settings.generalSettings.setJobtypeByUser(JobType::QM);
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
@@ -253,7 +253,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderSetTrue)
 {
     Settings settings;
     settings.generalSettings.setJobtypeByUser(JobType::QM);
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
@@ -269,7 +269,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderSetFalse)
     // it tests now basically the functionality of settings
     Settings settings;
     settings.generalSettings.setJobtypeByUser(JobType::QM);
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
@@ -284,7 +284,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlusMatsci)
 {
     Settings settings;
     settings.generalSettings.setJobtypeByUser(JobType::QM);
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
@@ -300,7 +300,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlusCustom)
 {
     Settings settings;
     settings.generalSettings.setJobtypeByUser(JobType::QM);
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
