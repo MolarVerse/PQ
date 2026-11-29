@@ -179,13 +179,19 @@ namespace out::h5md
 
         return {
             {.path       = "h5md",
-             .attributes = {{.name = "version", .value = std::vector{1, 1}}}},
-            {.path = "h5md/author", .attributes = {program}},
-            {.path       = "h5md/creator",
-             .attributes = {
-                 program,
-                 {.name = "version", .value = CURRENT_VERSION.to_string()}
-             }},
+             .attributes = {{.name = "version", .value = std::vector{1, 1}}},
+             .datasets   = {},
+             .elements   = {}},
+            {.path       = "h5md/author",
+             .attributes = {program},
+             .datasets   = {},
+             .elements   = {}},
+            {.path = "h5md/creator",
+             .attributes =
+                 {program,
+                  {.name = "version", .value = CURRENT_VERSION.to_string()}},
+             .datasets = {},
+             .elements = {}},
         };
     }
 
@@ -197,9 +203,13 @@ namespace out::h5md
     std::vector<Group> frameGroups()
     {
         return {
-            {.path = "particles"},
-            {.path     = "particles/all",
-             .datasets = {{.name = "species", .read = species}},
+            {.path       = "particles",
+             .attributes = {},
+             .datasets   = {},
+             .elements   = {}},
+            {.path       = "particles/all",
+             .attributes = {},
+             .datasets   = {{.name = "species", .read = species}},
              .elements =
                  {{.name        = "position",
                    .unit        = "Angstrom",
@@ -230,6 +240,7 @@ namespace out::h5md
                  {{.name = "dimension", .value = std::vector{3}},
                   {.name  = "boundary",
                    .value = std::vector<std::string>(3, "periodic")}},
+             .datasets = {},
              .elements =
                  {{.name        = "edges",
                    .unit        = "Angstrom",
@@ -237,7 +248,9 @@ namespace out::h5md
                    .perAtom     = false,
                    .spatialAxes = 2,
                    .fill        = boxEdges}}},
-            {.path = "observables",
+            {.path       = "observables",
+             .attributes = {},
+             .datasets   = {},
              .elements =
                  {{.name        = "potential_energy",
                    .unit        = "kcal mol-1",
@@ -245,8 +258,10 @@ namespace out::h5md
                    .perAtom     = false,
                    .spatialAxes = 0,
                    .fill        = potentialEnergy}}},
-            {.path     = "parameters",
-             .datasets = {{.name = "atom_names", .read = atomNames}}},
+            {.path       = "parameters",
+             .attributes = {},
+             .datasets   = {{.name = "atom_names", .read = atomNames}},
+             .elements   = {}},
         };
     }
 
@@ -259,10 +274,10 @@ namespace out::h5md
      */
     ElementSeries elementSeries(const Element &element)
     {
-        constexpr std::string_view unit = "unit";
+        const std::string_view unit = "unit";
 
         return {
-            .step = {.name = "step"},
+            .step = {.name = "step", .attributes = {}},
             .time =
                 {.name       = "time",
                  .attributes = {{.name = unit, .value = std::string{"fs"}}}},
