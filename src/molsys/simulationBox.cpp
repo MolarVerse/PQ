@@ -1006,7 +1006,7 @@ namespace molsys
     {
         std::vector<Vel> velocities;
 
-        auto addVelocities = [&velocities](auto &atom)
+        auto addVelocities = [&velocities](auto& atom)
         {
             const auto velocity = atom->getVelocity();
 
@@ -1026,11 +1026,11 @@ namespace molsys
      *
      * @param velocities
      */
-    void SimulationBox::deFlattenVelocities(const std::vector<Vel> &velocities)
+    void SimulationBox::deFlattenVelocities(const std::vector<Vel>& velocities)
     {
         size_t index = 0;
 
-        auto setVelocities = [&velocities, &index](auto &atom)
+        auto setVelocities = [&velocities, &index](auto& atom)
         {
             Vel3D velocity;
 
