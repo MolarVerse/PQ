@@ -33,12 +33,14 @@
 #include <system_error>
 #include <vector>
 
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "forceFieldSettings.hpp"
+#include "logOutput.hpp"
 #include "moleculeType.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
+#include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
 #include "units.hpp"
 
@@ -54,10 +56,9 @@ namespace input::molDescriptor
      *
      * @throw InputFileException if file not found
      */
-    MoldescriptorReader::MoldescriptorReader(engine::Engine &engine)
-        : _engine(engine)
+    MoldescriptorReader::MoldescriptorReader(std::string fileName)
+        : _fileName(std::move(fileName))
     {
-        _fileName = _engine.getSettings().fileSettings.get_molDescriptorFile();
         _fp.open(_fileName);
     }
 
@@ -65,18 +66,23 @@ namespace input::molDescriptor
      * @brief wrapper to construct MoldescriptorReader and read moldescriptor
      * file
      *
-     * @param engine
      */
-    void readMolDescriptor(engine::Engine &engine)
+    void readMolDescriptor(
+        molsys::SimulationBox &simulationBox,
+        const Settings        &settings,
+        out::LogOutput        &logOutput
+    )
     {
-        const auto filename =
-            engine.getSettings().fileSettings.get_molDescriptorFile();
+        const auto filename = settings.fileSettings.get_molDescriptorFile();
 
         out::StdoutOutput::writeRead("Moldescriptor File", filename);
-        engine.getLogOutput().writeRead("Moldescriptor File", filename);
+        logOutput.writeRead("Moldescriptor File", filename);
 
-        MoldescriptorReader reader(engine);
-        reader.read();
+        MoldescriptorReader reader(filename);
+        reader.read(
+            simulationBox,
+            settings.forceFieldSettings.isNonCoulombicActive()
+        );
     }
 
     /**
@@ -92,7 +98,10 @@ namespace input::molDescriptor
      * @throws MolDescriptorException if there is an error in the
      * moldescriptor file
      */
-    void MoldescriptorReader::read()
+    void MoldescriptorReader::read(
+        molsys::SimulationBox &simulationBox,
+        bool                   isNonCoulombicActive
+    )
     {
         std::string line;
 
@@ -110,26 +119,28 @@ namespace input::molDescriptor
 
             if (lineElements.size() > 1)
             {
-                auto &simBox = _engine.get_simulationBox();
-
                 const auto molStr =
                     utilities::toLowerAndReplaceDashesCopy(lineElements[0]);
 
                 if ("water_type" == molStr)
                 {
-                    simBox.setWaterType(
+                    simulationBox.setWaterType(
                         MolType{utilities::stringToULL(lineElements[1])}
                     );
                 }
                 else if ("ammonia_type" == molStr)
                 {
-                    simBox.setAmmoniaType(
+                    simulationBox.setAmmoniaType(
                         MolType{utilities::stringToULL(lineElements[1])}
                     );
                 }
                 else
                 {
-                    processMolecule(lineElements);
+                    processMolecule(
+                        lineElements,
+                        simulationBox,
+                        isNonCoulombicActive
+                    );
                 }
             }
             else
@@ -143,7 +154,7 @@ namespace input::molDescriptor
             }
         }
 
-        _checkQMReferenceEnergies();
+        _checkQMReferenceEnergies(simulationBox.getMoleculeTypes());
     }
 
     /**
@@ -152,11 +163,10 @@ namespace input::molDescriptor
      *
      * @throws MolDescriptorException if only some moltypes have one
      */
-    void MoldescriptorReader::_checkQMReferenceEnergies() const
+    void MoldescriptorReader::_checkQMReferenceEnergies(
+        const std::vector<molsys::MoleculeType> &moleculeTypes
+    )
     {
-        const auto &moleculeTypes =
-            _engine.get_simulationBox().getMoleculeTypes();
-
         const auto hasReference = [](const auto &moleculeType)
         { return moleculeType.hasQMReferenceEnergy(); };
 
@@ -205,7 +215,9 @@ namespace input::molDescriptor
      * but no global van der Waals parameter
      */
     void MoldescriptorReader::processMolecule(
-        std::vector<std::string> &lineElements
+        std::vector<std::string> &lineElements,
+        molsys::SimulationBox    &simulationBox,
+        bool                      isNonCoulombicActive
     )
     {
         if (lineElements.size() < 3)
@@ -218,7 +230,6 @@ namespace input::molDescriptor
             );
         }
 
-        auto                &simBox = _engine.get_simulationBox();
         molsys::MoleculeType molecule(lineElements[0]);
 
         molecule.setNumberOfAtoms(stoul(lineElements[1]));
@@ -244,13 +255,12 @@ namespace input::molDescriptor
             ));
         }
 
-        molecule.setMoltype(MolType{simBox.getMoleculeTypes().size() + 1});
+        molecule.setMoltype(
+            MolType{simulationBox.getMoleculeTypes().size() + 1}
+        );
 
         std::string line;
         size_t      atomCount = 0;
-
-        const auto isNonCoulombicActive =
-            _engine.getSettings().forceFieldSettings.isNonCoulombicActive();
 
         while (atomCount < molecule.getNumberOfAtoms())
         {
@@ -328,7 +338,7 @@ namespace input::molDescriptor
 
         _convertExternalToInternalAtomTypes(molecule);
 
-        simBox.addMoleculeType(molecule);
+        simulationBox.addMoleculeType(molecule);
     }
 
     /**

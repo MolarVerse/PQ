@@ -45,8 +45,11 @@ TEST_F(TestMoldescriptorReader, constructor)
     _settings->fileSettings.set_molDescriptorFileByUser(
         "data/moldescriptorReader/moldescriptor.dat"
     );
-    const auto engine = _makeEngine(*_settings);
-    ASSERT_NO_THROW(input::molDescriptor::MoldescriptorReader reader(*engine));
+    ASSERT_NO_THROW(
+        input::molDescriptor::MoldescriptorReader reader(
+            _settings->fileSettings.get_molDescriptorFile()
+        )
+    );
 }
 
 /**
@@ -59,9 +62,14 @@ TEST_F(TestMoldescriptorReader, argumentsInMoldescriptor)
         "data/moldescriptorReader/moldescriptorWithOneWordLine.dat"
     );
     const auto                                engine = _makeEngine(*_settings);
-    input::molDescriptor::MoldescriptorReader reader(*engine);
+    input::molDescriptor::MoldescriptorReader reader(
+        _settings->fileSettings.get_molDescriptorFile()
+    );
     ASSERT_THROW_MSG(
-        reader.read(),
+        reader.read(
+            engine->get_simulationBox(),
+            _settings->forceFieldSettings.isNonCoulombicActive()
+        ),
         exc::MolDescriptorException,
         "Error in moldescriptor file at line 1"
     );
@@ -77,9 +85,14 @@ TEST_F(TestMoldescriptorReader, argumentsInMoleculeSection)
         "data/moldescriptorReader/moldescriptorWithErrorInAtomArguments.dat"
     );
     const auto                                engine = _makeEngine(*_settings);
-    input::molDescriptor::MoldescriptorReader reader(*engine);
+    input::molDescriptor::MoldescriptorReader reader(
+        _settings->fileSettings.get_molDescriptorFile()
+    );
     ASSERT_THROW_MSG(
-        reader.read(),
+        reader.read(
+            engine->get_simulationBox(),
+            _settings->forceFieldSettings.isNonCoulombicActive()
+        ),
         exc::MolDescriptorException,
         "Atom line in moldescriptor file at line 4 has to have 3 or 4 elements"
     );
@@ -88,9 +101,14 @@ TEST_F(TestMoldescriptorReader, argumentsInMoleculeSection)
         "data/moldescriptorReader/moldescriptorWithErrorInAtomArguments2.dat"
     );
     const auto                                engine2 = _makeEngine(*_settings);
-    input::molDescriptor::MoldescriptorReader reader2(*engine2);
+    input::molDescriptor::MoldescriptorReader reader2(
+        _settings->fileSettings.get_molDescriptorFile()
+    );
     ASSERT_THROW_MSG(
-        reader2.read(),
+        reader2.read(
+            engine2->get_simulationBox(),
+            _settings->forceFieldSettings.isNonCoulombicActive()
+        ),
         exc::MolDescriptorException,
         "Atom line in moldescriptor file at line 5 has to have 3 or 4 elements"
     );
@@ -99,9 +117,14 @@ TEST_F(TestMoldescriptorReader, argumentsInMoleculeSection)
         "data/moldescriptorReader/moldescriptorWithErrorInMolArguments.dat"
     );
     const auto                                engine3 = _makeEngine(*_settings);
-    input::molDescriptor::MoldescriptorReader reader3(*engine3);
+    input::molDescriptor::MoldescriptorReader reader3(
+        _settings->fileSettings.get_molDescriptorFile()
+    );
     ASSERT_THROW_MSG(
-        reader3.read(),
+        reader3.read(
+            engine3->get_simulationBox(),
+            _settings->forceFieldSettings.isNonCoulombicActive()
+        ),
         exc::MolDescriptorException,
         "Not enough arguments in moldescriptor file at line 3"
     );
@@ -117,8 +140,13 @@ TEST_F(TestMoldescriptorReader, moldescriptorReader)
         "examples/setup/moldescriptor.dat"
     );
     const auto                                engine = _makeEngine(*_settings);
-    input::molDescriptor::MoldescriptorReader reader(*engine);
-    ASSERT_NO_THROW(reader.read());
+    input::molDescriptor::MoldescriptorReader reader(
+        _settings->fileSettings.get_molDescriptorFile()
+    );
+    ASSERT_NO_THROW(reader.read(
+        engine->get_simulationBox(),
+        _settings->forceFieldSettings.isNonCoulombicActive()
+    ));
 }
 
 /**
@@ -132,7 +160,11 @@ TEST_F(TestMoldescriptorReader, specialTypes)
     _settings->fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
-    input::molDescriptor::readMolDescriptor(*engine);
+    input::molDescriptor::readMolDescriptor(
+        engine->get_simulationBox(),
+        *_settings,
+        engine->getLogOutput()
+    );
     ASSERT_EQ(engine->get_simulationBox().getWaterType(), MolType{1});
     ASSERT_EQ(engine->get_simulationBox().getAmmoniaType(), MolType{2});
 }
@@ -147,9 +179,14 @@ TEST_F(TestMoldescriptorReader, toManyAtomsPerMoltype)
         "data/moldescriptorReader/moldescriptorTooManyAtomsPerMoltype.dat"
     );
     const auto                                engine = _makeEngine(*_settings);
-    input::molDescriptor::MoldescriptorReader reader2(*engine);
+    input::molDescriptor::MoldescriptorReader reader2(
+        _settings->fileSettings.get_molDescriptorFile()
+    );
     ASSERT_THROW_MSG(
-        reader2.read(),
+        reader2.read(
+            engine->get_simulationBox(),
+            _settings->forceFieldSettings.isNonCoulombicActive()
+        ),
         exc::MolDescriptorException,
         "Error reading of moldescriptor stopped before last molecule was "
         "finished"
@@ -169,14 +206,22 @@ TEST_F(TestMoldescriptorReader, globalVdwTypes)
         "data/moldescriptorReader/moldescriptor_withGlobalVdwTypes.dat"
     );
     EXPECT_NO_THROW(
-        input::molDescriptor::readMolDescriptor(*_makeEngine(*_settings))
+        input::molDescriptor::readMolDescriptor(
+            _makeEngine(*_settings)->get_simulationBox(),
+            *_settings,
+            _makeEngine(*_settings)->getLogOutput()
+        )
     );
 
     _settings->fileSettings.set_molDescriptorFileByUser(
         "data/moldescriptorReader/moldescriptor_withMissingGlobalVdwTypes.dat"
     );
     EXPECT_THROW_MSG(
-        input::molDescriptor::readMolDescriptor(*_makeEngine(*_settings)),
+        input::molDescriptor::readMolDescriptor(
+            _makeEngine(*_settings)->get_simulationBox(),
+            *_settings,
+            _makeEngine(*_settings)->getLogOutput()
+        ),
         exc::MolDescriptorException,
         "Error in moldescriptor file at line 6 - force field noncoulombics is "
         "activated but no global van der Waals "
@@ -194,7 +239,11 @@ TEST_F(TestMoldescriptorReader, qmReferenceEnergy)
     _settings->fileSettings.set_molDescriptorFileByUser(
         "data/moldescriptorReader/moldescriptorWithQMReferenceEnergy.dat"
     );
-    input::molDescriptor::readMolDescriptor(*engine);
+    input::molDescriptor::readMolDescriptor(
+        engine->get_simulationBox(),
+        *_settings,
+        engine->getLogOutput()
+    );
 
     auto &simBox = engine->get_simulationBox();
     EXPECT_DOUBLE_EQ(
@@ -219,7 +268,11 @@ TEST_F(TestMoldescriptorReader, qmReferenceEnergy)
         "data/moldescriptorReader/moldescriptorWithInvalidQMReferenceEnergy.dat"
     );
     EXPECT_THROW_MSG(
-        input::molDescriptor::readMolDescriptor(*_makeEngine(*_settings)),
+        input::molDescriptor::readMolDescriptor(
+            _makeEngine(*_settings)->get_simulationBox(),
+            *_settings,
+            _makeEngine(*_settings)->getLogOutput()
+        ),
         exc::MolDescriptorException,
         "Invalid QM reference energy line in moldescriptor file at line 3 - "
         "expected \"qm_reference_energy <energy>\""
@@ -229,7 +282,11 @@ TEST_F(TestMoldescriptorReader, qmReferenceEnergy)
         "data/moldescriptorReader/moldescriptorWithMissingQMReferenceEnergy.dat"
     );
     EXPECT_THROW_MSG(
-        input::molDescriptor::readMolDescriptor(*_makeEngine(*_settings)),
+        input::molDescriptor::readMolDescriptor(
+            _makeEngine(*_settings)->get_simulationBox(),
+            *_settings,
+            _makeEngine(*_settings)->getLogOutput()
+        ),
         exc::MolDescriptorException,
         "Moltype K has no qm_reference_energy line - once one moltype has a "
         "QM reference energy, every moltype needs one"
