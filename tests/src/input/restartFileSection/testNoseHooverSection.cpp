@@ -39,11 +39,6 @@ TEST_F(TestNoseHooverSection, testKeyword)
     EXPECT_EQ(_section->keyword(), "chi");
 }
 
-TEST_F(TestNoseHooverSection, testIsHeader)
-{
-    EXPECT_TRUE(_section->isHeader());
-}
-
 TEST_F(TestNoseHooverSection, testNumberOfArguments)
 {
     size_t lineNumber = 0;
@@ -73,7 +68,7 @@ TEST_F(TestNoseHooverSection, testNumberOfArguments)
 TEST_F(TestNoseHooverSection, testProcessConvertsToZeroBasedIndices)
 {
     auto &nhSettings = _settings.noseHooverSettings;
-    nhSettings.setNoseHooverChainLengthByUser(3);
+    nhSettings.set_nhChainLengthByUser(3);
 
     size_t lineNumber = 0;
 
@@ -95,13 +90,13 @@ TEST_F(TestNoseHooverSection, testProcessConvertsToZeroBasedIndices)
     const auto expectedZeta =
         std::map<size_t, Quantity>{{0, 0.4}, {1, 0.5}, {2, 0.6}};
 
-    EXPECT_EQ(nhSettings.getChi(), expectedChi);
-    EXPECT_EQ(nhSettings.getZeta(), expectedZeta);
+    EXPECT_EQ(nhSettings.get_chi(), expectedChi);
+    EXPECT_EQ(nhSettings.get_zeta(), expectedZeta);
 }
 
 TEST_F(TestNoseHooverSection, testProcessRejectsZeroIndex)
 {
-    _settings.noseHooverSettings.setNoseHooverChainLengthByUser(3);
+    _settings.noseHooverSettings.set_nhChainLengthByUser(3);
 
     size_t                   lineNumber = 0;
     std::vector<std::string> line       = {"chi", "0", "0.1", "0.4"};
@@ -120,7 +115,7 @@ TEST_F(TestNoseHooverSection, testProcessRejectsZeroIndex)
 
 TEST_F(TestNoseHooverSection, testProcessRejectsIndexLargerThanChainLength)
 {
-    _settings.noseHooverSettings.setNoseHooverChainLengthByUser(3);
+    _settings.noseHooverSettings.set_nhChainLengthByUser(3);
 
     size_t                   lineNumber = 0;
     std::vector<std::string> line       = {"chi", "4", "0.1", "0.4"};
@@ -139,7 +134,7 @@ TEST_F(TestNoseHooverSection, testProcessRejectsIndexLargerThanChainLength)
 
 TEST_F(TestNoseHooverSection, testProcessRejectsDuplicateIndex)
 {
-    _settings.noseHooverSettings.setNoseHooverChainLengthByUser(3);
+    _settings.noseHooverSettings.set_nhChainLengthByUser(3);
 
     size_t                   lineNumber = 0;
     std::vector<std::string> line       = {"chi", "1", "0.1", "0.4"};

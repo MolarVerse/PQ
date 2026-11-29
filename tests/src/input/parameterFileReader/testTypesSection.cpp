@@ -39,16 +39,15 @@ TEST_F(TestParameterFileSection, processSectionTypes)
 {
     std::vector<std::string> lineElements =
         {"1", "2", "1.0", "0", "s", "f", "0.23", "0.99"};
-    PotentialSettings                  potentialSettings;
-    input::parameterFile::TypesSection typesSection(potentialSettings);
+    input::parameterFile::TypesSection typesSection;
     size_t                             lineNumber = 0;
-    typesSection.process(lineElements, *_engine, lineNumber);
-    EXPECT_EQ(potentialSettings.getScale14Coulomb(), 0.23);
-    EXPECT_EQ(potentialSettings.getScale14VDW(), 0.99);
+    typesSection.process(lineElements, lineNumber, *_processData);
+    EXPECT_EQ(_settings.potentialSettings.get_scale14Coulomb(), 0.23);
+    EXPECT_EQ(_settings.potentialSettings.get_scale14VDW(), 0.99);
 
     lineElements = {"1", "2", "1.0", "0", "s", "f", "0.23"};
     EXPECT_THROW_MSG(
-        typesSection.process(lineElements, *_engine, lineNumber),
+        typesSection.process(lineElements, lineNumber, *_processData),
         exc::ParameterFileException,
         "Wrong number of arguments in parameter file types section at line 0 - "
         "number of elements has to be 8!"
@@ -56,7 +55,7 @@ TEST_F(TestParameterFileSection, processSectionTypes)
 
     lineElements = {"1", "2", "1.0", "0", "s", "f", "0.23", "1.01"};
     EXPECT_THROW_MSG(
-        typesSection.process(lineElements, *_engine, lineNumber),
+        typesSection.process(lineElements, lineNumber, *_processData),
         exc::ParameterFileException,
         "Wrong scaleVanDerWaals in parameter file types section at line 0 - "
         "has to be between 0 and 1!"
@@ -64,7 +63,7 @@ TEST_F(TestParameterFileSection, processSectionTypes)
 
     lineElements = {"1", "2", "1.0", "0", "s", "f", "1.23", "0.01"};
     EXPECT_THROW_MSG(
-        typesSection.process(lineElements, *_engine, lineNumber),
+        typesSection.process(lineElements, lineNumber, *_processData),
         exc::ParameterFileException,
         "Wrong scaleCoulomb in parameter file types section at line 0 - has to "
         "be "
@@ -73,7 +72,7 @@ TEST_F(TestParameterFileSection, processSectionTypes)
 
     lineElements = {"1", "2", "1.0", "0", "s", "f", "-0.23", "0.01"};
     EXPECT_THROW_MSG(
-        typesSection.process(lineElements, *_engine, lineNumber),
+        typesSection.process(lineElements, lineNumber, *_processData),
         exc::ParameterFileException,
         "Wrong scaleCoulomb in parameter file types section at line 0 - has to "
         "be "
@@ -82,7 +81,7 @@ TEST_F(TestParameterFileSection, processSectionTypes)
 
     lineElements = {"1", "2", "1.0", "0", "s", "f", "0.23", "-0.01"};
     EXPECT_THROW_MSG(
-        typesSection.process(lineElements, *_engine, lineNumber),
+        typesSection.process(lineElements, lineNumber, *_processData),
         exc::ParameterFileException,
         "Wrong scaleVanDerWaals in parameter file types section at line 0 - "
         "has to be between 0 and 1!"
@@ -91,8 +90,7 @@ TEST_F(TestParameterFileSection, processSectionTypes)
 
 TEST_F(TestParameterFileSection, endedNormallyTypes)
 {
-    PotentialSettings potentialSettings;
-    auto typesSection = input::parameterFile::TypesSection(potentialSettings);
+    auto typesSection = input::parameterFile::TypesSection();
     ASSERT_NO_THROW(typesSection.endedNormally(true));
 
     ASSERT_THROW_MSG(
@@ -108,8 +106,7 @@ TEST_F(TestParameterFileSection, endedNormallyTypes)
  */
 TEST_F(TestParameterFileSection, dummyHeaderTest)
 {
-    PotentialSettings potentialSettings;
-    auto typesSection = input::parameterFile::TypesSection(potentialSettings);
+    auto typesSection = input::parameterFile::TypesSection();
     auto lineElements = std::vector<std::string>({"dummy"});
-    EXPECT_NO_THROW(typesSection.processHeader(lineElements, *_engine, 0));
+    EXPECT_NO_THROW(typesSection.processHeader(lineElements, 0, *_processData));
 }

@@ -23,8 +23,6 @@
 #ifndef SETTINGS__HESSIAN_SETTINGS_HPP
 #define SETTINGS__HESSIAN_SETTINGS_HPP
 
-#include <string>
-
 #include "enums/hessian.hpp"
 #include "setting.hpp"
 #include "unit_types.hpp"
@@ -39,17 +37,13 @@
 class HessianSettings
 {
    private:
-    Setting<std::string>        _hessianFile;
-    Setting<std::string>        _hessianInfoFile;
-    Setting<Pos>                _displacement;
-    Setting<bool>               _optimizeBeforeHessian;
-    Setting<HessianBuilderType> _builder;
+    Setting<Pos, "Displacement">                        _displacement;
+    Setting<bool, "Optimize Before Hessian">            _optimizeBeforeHessian;
+    Setting<HessianBuilderType, "Hessian Builder Type"> _builder;
 
    public:
     HessianSettings();
 
-    SETTING_GETTER_AND_SETTER_BY_USER(_hessianFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_hessianInfoFile);
     SETTING_GETTER_AND_SETTER_BY_USER(_displacement);
     SETTING_GETTER_AND_SETTER_BY_USER(_optimizeBeforeHessian);
     SETTING_GETTER_AND_SETTER_BY_USER(_builder);

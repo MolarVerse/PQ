@@ -42,6 +42,7 @@
 #include "optimizerSetup.hpp"
 #include "outputFilesSetup.hpp"
 #include "parameterFileReader.hpp"
+#include "parameterFileSection.hpp"
 #include "potentialSetup.hpp"
 #include "qmSetup.hpp"
 #include "randomNumberGeneratorSetup.hpp"
@@ -52,6 +53,7 @@
 #include "stdoutOutput.hpp"
 #include "thermostatSetup.hpp"
 #include "topologyReader.hpp"
+#include "topologySection.hpp"
 #include "velocityVerlet.hpp"
 #include "waterModelSettings.hpp"
 #include "waterModelSetup.hpp"
@@ -123,7 +125,11 @@ namespace setup
      */
     void readFiles(engine::Engine& engine, Settings& settings)
     {
-        input::molDescriptor::readMolDescriptor(engine);
+        input::molDescriptor::readMolDescriptor(
+            engine.get_simulationBox(),
+            settings,
+            engine.getLogOutput()
+        );
 
         input::restartFile::readRestartFile(
             settings,
@@ -131,12 +137,33 @@ namespace setup
             engine.getLogOutput()
         );
 
-        input::topology::readTopologyFile(engine);
+        // topology file reading
+        {
+            auto data = input::topology::TopologyProcessData{
+                .simulationBox = engine.get_simulationBox(),
+                .constraints   = engine.get_constraints(),
+                .forceField    = *engine.getForceField()
+            };
+            input::topology::readTopologyFile(
+                settings,
+                data,
+                engine.getLogOutput()
+            );
+        }
 
-        input::parameterFile::readParameterFile(
-            engine,
-            settings.potentialSettings
-        );
+        {
+            auto processData = input::parameterFile::ParamterFileProcessData{
+                .forceField        = *engine.getForceField(),
+                .potentialSettings = settings.potentialSettings,
+                .nonCoulombPotential =
+                    engine.getPotential()->getNonCoulombPotential()
+            };
+            input::parameterFile::readParameterFile(
+                settings,
+                processData,
+                engine.getLogOutput()
+            );
+        }
 
         input::intraNonBondedReader::readIntraNonBondedFile(engine);
     }

@@ -29,10 +29,10 @@
 #include <filesystem>
 #include <format>
 #include <fstream>
-#include <mstd/utils.hpp>
 #include <string>
 #include <thread>
 
+#include "externalQMRunnerDetail.hpp"
 #include "hybridSettings.hpp"
 #include "units.hpp"
 
@@ -54,14 +54,6 @@
 #include "simulationBox.hpp"
 
 #if !defined(_WIN32)
-namespace
-{
-    struct CancelState
-    {
-        static inline volatile std::sig_atomic_t flag = 0;
-    };
-}   // namespace
-
 /**
  * @brief signal handler that records SIGINT, SIGTERM or SIGHUP while an
  * external QM program runs
@@ -75,32 +67,14 @@ namespace
 // linkage
 extern "C" void pqRecordQMCancelSignal(int signalNumber)
 {
-    CancelState::flag = signalNumber;
+    QM::detail::CancelState::flag = signalNumber;
 }
 
-namespace
+namespace QM::detail
 {
     /**
-     * @brief records SIGINT, SIGTERM and SIGHUP while the QM process runs, so
-     * its process group can be stopped before PQ exits; restores the previous
-     * handlers on destruction
+     * @brief installs the cancel signal handler and keeps the previous ones
      */
-    class ScopedCancelSignals
-    {
-       private:
-        static constexpr auto _nSignals = 3;
-
-        std::array<int, _nSignals> _signals{SIGINT, SIGTERM, SIGHUP};
-        std::array<struct sigaction, _nSignals> _previous{};
-
-       public:
-        ScopedCancelSignals();
-        ~ScopedCancelSignals();
-
-        MSTD_NO_COPY(ScopedCancelSignals);
-        MSTD_NO_MOVE(ScopedCancelSignals);
-    };
-
     ScopedCancelSignals::ScopedCancelSignals()
     {
         CancelState::flag = 0;
@@ -121,6 +95,9 @@ namespace
         }
     }
 
+    /**
+     * @brief restores the previous signal handlers
+     */
     ScopedCancelSignals::~ScopedCancelSignals()
     {
         for (std::size_t i = 0; i < _signals.size(); ++i)
@@ -174,7 +151,7 @@ namespace
         ::killpg(pid, SIGKILL);
         ::waitpid(pid, &status, 0);
     }
-}   // namespace
+}   // namespace QM::detail
 #endif
 
 namespace
@@ -309,7 +286,7 @@ namespace QM
 
         if (!forceFile.is_open())
         {
-            const auto &qmMethod = qmSettings.getQMMethod();
+            const auto &qmMethod = qmSettings.get_qmMethod();
             throwForceFileException(
                 "Cannot open",
                 forceFileName,
@@ -322,7 +299,7 @@ namespace QM
             throwForceFileException(
                 "Empty",
                 forceFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
@@ -333,7 +310,7 @@ namespace QM
             throwForceFileException(
                 "Cannot read QM energy from",
                 forceFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
@@ -342,7 +319,7 @@ namespace QM
             throwForceFileException(
                 "Invalid QM energy (NaN/Inf) in",
                 forceFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
@@ -357,7 +334,7 @@ namespace QM
                 throwForceFileException(
                     "Incomplete",
                     forceFileName,
-                    QMMethodMeta::toString(qmSettings.getQMMethod())
+                    QMMethodMeta::toString(qmSettings.get_qmMethod())
                 );
             }
 
@@ -368,7 +345,7 @@ namespace QM
                     throwForceFileException(
                         "Invalid QM force component (NaN/Inf) in",
                         forceFileName,
-                        QMMethodMeta::toString(qmSettings.getQMMethod())
+                        QMMethodMeta::toString(qmSettings.get_qmMethod())
                     );
                 }
             }
@@ -380,7 +357,7 @@ namespace QM
 
         forceFile.close();
 
-        if (qmSettings.getRemoveNetForce())
+        if (qmSettings.get_removeNetForce())
             simulationBox.removeNetForce();
     }
 
@@ -411,7 +388,7 @@ namespace QM
             throwChargeFileException(
                 "Cannot open",
                 chargeFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
@@ -420,7 +397,7 @@ namespace QM
             throwChargeFileException(
                 "Empty",
                 chargeFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
@@ -436,7 +413,7 @@ namespace QM
                 throwChargeFileException(
                     "Incomplete",
                     chargeFileName,
-                    QMMethodMeta::toString(qmSettings.getQMMethod())
+                    QMMethodMeta::toString(qmSettings.get_qmMethod())
                 );
             }
             if (!std::isfinite(charge))
@@ -444,7 +421,7 @@ namespace QM
                 throwChargeFileException(
                     "Invalid value in",
                     chargeFileName,
-                    QMMethodMeta::toString(qmSettings.getQMMethod())
+                    QMMethodMeta::toString(qmSettings.get_qmMethod())
                 );
             }
 
@@ -565,7 +542,7 @@ namespace QM
         auto       shell         = std::string("sh");
         auto       shellFlag     = std::string("-c");
         auto       commandString = std::string(command);
-        const auto timeLimit     = _getQMSettings().getQMLoopTimeLimit();
+        const auto timeLimit     = _getQMSettings().get_qmLoopTimeLimit();
 
         const pid_t pid = ::fork();
         if (pid < 0)
@@ -594,7 +571,7 @@ namespace QM
 
         int status = 0;
         {
-            const auto cancelSignals = ScopedCancelSignals{};
+            const auto cancelSignals = detail::ScopedCancelSignals{};
 
             while (true)
             {
@@ -608,16 +585,16 @@ namespace QM
                         std::format("{} command could not be awaited", program)
                     );
 
-                if (CancelState::flag != 0)
+                if (detail::CancelState::flag != 0)
                 {
-                    stopProcessGroup(pid, status, pollInterval);
+                    detail::stopProcessGroup(pid, status, pollInterval);
                     break;
                 }
 
                 if (timeLimit > 0.0 &&
                     std::chrono::steady_clock::now() >= deadline)
                 {
-                    stopProcessGroup(pid, status, pollInterval);
+                    detail::stopProcessGroup(pid, status, pollInterval);
                     throw exc::QMRunnerException("QM calculation timeout");
                 }
 
@@ -626,9 +603,9 @@ namespace QM
         }
 
         // previous handlers are restored; deliver the signal to PQ itself
-        if (CancelState::flag != 0)
+        if (detail::CancelState::flag != 0)
         {
-            static_cast<void>(::raise(CancelState::flag));
+            static_cast<void>(::raise(detail::CancelState::flag));
         }
 
         if (!WIFEXITED(status) || WEXITSTATUS(status) != EXIT_SUCCESS)

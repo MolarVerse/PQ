@@ -73,7 +73,7 @@ namespace engine
             norm(get_physicalData().get_momentum())
         );
 
-        const auto nSteps = getSettings().timings.getNumberOfSteps();
+        const auto nSteps = getSettings().timings.get_numberOfSteps();
         utilities::TerminalProgressBar bar(static_cast<int>(nSteps));
         const auto &outputFileSettings = getSettings().outputFiles;
         const auto  jobType = getSettings().generalSettings.getJobtype();
@@ -115,7 +115,7 @@ namespace engine
      */
     void MDEngine::takeStepBeforeForces()
     {
-        const auto &timeStep = getSettings().timings.getTimeStep();
+        const auto &timeStep = getSettings().timings.get_timeStep();
         _thermostat->applyThermostatHalfStep(
             get_simulationBox(),
             get_physicalData(),
@@ -140,14 +140,14 @@ namespace engine
         _resetKinetics.resetForces(getStep(), get_simulationBox());
 
         const auto &timingsSettings = getSettings().timings;
-        const auto &timeStep        = timingsSettings.getTimeStep();
+        const auto &timeStep        = timingsSettings.get_timeStep();
 
         get_constraints().applyDistanceConstraints(
             get_simulationBox(),
             get_physicalData(),
             calculateTotalSimulationTime(
                 timeStep,
-                timingsSettings.getStartingTime()
+                timingsSettings.get_startingTime()
             )
         );
 
@@ -189,7 +189,7 @@ namespace engine
             get_physicalData(),
             currentTargetTemperature,
             timeStep,
-            getSettings().potentialSettings.getCoulombRadiusCutoff()
+            getSettings().potentialSettings.get_coulombRadiusCutoff()
         );
 
         const auto driftWarning = _resetKinetics.checkMomentumDrift(
@@ -251,8 +251,8 @@ namespace engine
         writeOutput(
             jobType,
             outputSettings,
-            getSettings().timings.getTimeStep(),
-            getSettings().timings.getStartingStepCount()
+            getSettings().timings.get_timeStep(),
+            getSettings().timings.get_startingStepCount()
         );
     }
 
@@ -270,7 +270,7 @@ namespace engine
         size_t                    startingStepCount
     )
     {
-        const auto outputFreq = outputSettings.getOutputFrequency();
+        const auto outputFreq = outputSettings.get_outputFrequency();
         const auto effStep    = getStep() + startingStepCount;
 
         if (0 == getStep() % outputFreq)
@@ -282,7 +282,7 @@ namespace engine
                 get_physicalData().getPotentialEnergy(),
                 calculateTotalSimulationTime(
                     timeStep,
-                    getSettings().timings.getStartingTime()
+                    getSettings().timings.get_startingTime()
                 )
             );
 
@@ -331,7 +331,7 @@ namespace engine
 
             const auto simTime = calculateTotalSimulationTime(
                 timeStep,
-                getSettings().timings.getStartingTime()
+                getSettings().timings.get_startingTime()
             );
 
             getEngineOutput().writeEnergyFile(
@@ -416,29 +416,9 @@ namespace engine
      *
      * @return out::TrajectoryOutput&
      */
-    out::TrajectoryOutput &MDEngine::getXyzHybridCenterOutput()
+    out::PlainTrajectoryOutput &MDEngine::getXyzHybridCenterOutput()
     {
         return getEngineOutput().getXyzHybridCenterOutput();
-    }
-
-    /**
-     * @brief get the reference to the vel output
-     *
-     * @return out::TrajectoryOutput&
-     */
-    out::TrajectoryOutput &MDEngine::getVelOutput()
-    {
-        return getEngineOutput().getVelOutput();
-    }
-
-    /**
-     * @brief get the reference to the charge output
-     *
-     * @return out::TrajectoryOutput&
-     */
-    out::TrajectoryOutput &MDEngine::getChargeOutput()
-    {
-        return getEngineOutput().getChargeOutput();
     }
 
     /**

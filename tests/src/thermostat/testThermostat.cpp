@@ -153,7 +153,7 @@ TEST_F(TestThermostat, velocityRescalingThermostatType)
     auto            thermostat =
         thermostat::VelocityRescalingThermostat(100.0 * fs, generalSettings);
     EXPECT_EQ(
-        thermostat.getThermostatType(),
+        thermostat.get_thermostatType(),
         ThermostatType::VELOCITY_RESCALING
     );
 }
@@ -396,7 +396,7 @@ namespace
     NoseHooverSettings noseHooverSettings()
     {
         NoseHooverSettings settings;
-        settings.setNoseHooverCouplingFrequencyByUser(1.0 * Hz);
+        settings.set_nhCouplingFreqByUser(1.0 * Hz);
         const auto chis = std::map<size_t, Action>{
             {0, 0.1 * kcal_per_mol * s},
             {1, 0.2 * kcal_per_mol * s},
@@ -404,8 +404,8 @@ namespace
         };
         const auto zetas =
             std::map<size_t, Quantity>{{0, 0.0}, {1, 0.0}, {2, 0.0}};
-        settings.setChiByUser(chis);
-        settings.setZetaByUser(zetas);
+        settings.set_chiByUser(chis);
+        settings.set_zetaByUser(zetas);
         return settings;
     }
 
@@ -581,7 +581,7 @@ TEST_F(TestThermostat, langevinThermostatType)
 {
     GeneralSettings generalSettings;
     auto langevin = thermostat::LangevinThermostat(0.1 / s, generalSettings);
-    EXPECT_EQ(langevin.getThermostatType(), ThermostatType::LANGEVIN);
+    EXPECT_EQ(langevin.get_thermostatType(), ThermostatType::LANGEVIN);
 }
 
 namespace
@@ -759,23 +759,23 @@ TEST_F(TestThermostat, langevinFullStepUpdatesTemperatureOfPhysicalData)
 TEST_F(TestThermostat, noseHooverThermostatType)
 {
     NoseHooverSettings noseHooverSettings;
-    noseHooverSettings.setNoseHooverCouplingFrequencyByUser(1.0e13 * Hz);
+    noseHooverSettings.set_nhCouplingFreqByUser(1.0e13 * Hz);
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
-    EXPECT_EQ(thermostat.getThermostatType(), ThermostatType::NOSE_HOOVER);
+    EXPECT_EQ(thermostat.get_thermostatType(), ThermostatType::NOSE_HOOVER);
 }
 
 TEST_F(TestThermostat, noseHooverAppliesFiniteForceAndStateUpdates)
 {
     NoseHooverSettings noseHooverSettings;
-    noseHooverSettings.setNoseHooverCouplingFrequencyByUser(1.0e13 * Hz);
+    noseHooverSettings.set_nhCouplingFreqByUser(1.0e13 * Hz);
     const auto chis = std::map<size_t, Action>{
         {0, 0.1 * kcal_per_mol * s},
         {1, 0.2 * kcal_per_mol * s},
         {2, 0.3 * kcal_per_mol * s}
     };
     const auto zetas = std::map<size_t, Quantity>{{0, 0.0}, {1, 0.0}, {2, 0.0}};
-    noseHooverSettings.setChiByUser(chis);
-    noseHooverSettings.setZetaByUser(zetas);
+    noseHooverSettings.set_chiByUser(chis);
+    noseHooverSettings.set_zetaByUser(zetas);
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
 
     thermostat.applyThermostatOnForces(*_simulationBox, toTemperature(300.0));
@@ -975,14 +975,14 @@ TEST_F(TestThermostat, noseHooverMatchesReferenceStep)
     auto       zeta       = std::vector<double>{0.0, 0.0, 0.0};
 
     NoseHooverSettings noseHooverSettings;
-    noseHooverSettings.setNoseHooverChainLengthByUser(chi.size() - 1);
-    noseHooverSettings.setNoseHooverCouplingFrequencyByUser(freq * Hz);
-    noseHooverSettings.setChiByUser(
+    noseHooverSettings.set_nhChainLengthByUser(chi.size() - 1);
+    noseHooverSettings.set_nhCouplingFreqByUser(freq * Hz);
+    noseHooverSettings.set_chiByUser(
         {{0, 0.1 * kcal_per_mol * s},
          {1, 0.2 * kcal_per_mol * s},
          {2, 0.3 * kcal_per_mol * s}}
     );
-    noseHooverSettings.setZetaByUser({{0, 0.0}, {1, 0.0}, {2, 0.0}});
+    noseHooverSettings.set_zetaByUser({{0, 0.0}, {1, 0.0}, {2, 0.0}});
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
 
     thermostat.applyThermostat(
@@ -1053,7 +1053,7 @@ TEST_F(TestThermostat, noseHooverForceMatchesReference)
     const auto freq       = 2.0;
 
     NoseHooverSettings noseHooverSettings;
-    noseHooverSettings.setNoseHooverCouplingFrequencyByUser(freq * Hz);
+    noseHooverSettings.set_nhCouplingFreqByUser(freq * Hz);
     const auto chis = std::map<size_t, Action>{
         {0, chi0 * kcal_per_mol * s},
         {1, 0.2 * kcal_per_mol * s},
@@ -1064,8 +1064,8 @@ TEST_F(TestThermostat, noseHooverForceMatchesReference)
         {1, 0.0 * one},
         {2, 0.0 * one}
     };
-    noseHooverSettings.setChiByUser(chis);
-    noseHooverSettings.setZetaByUser(zetas);
+    noseHooverSettings.set_chiByUser(chis);
+    noseHooverSettings.set_zetaByUser(zetas);
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
 
     for (auto &atom : _simulationBox->getAtoms())

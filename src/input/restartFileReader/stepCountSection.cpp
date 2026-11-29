@@ -89,7 +89,7 @@ namespace input::restartFile
             );
         }
 
-        settings.timings.setStartingStepCountByUser(
+        settings.timings.set_startingStepCountByUser(
             static_cast<size_t>(stepCount)
         );
 
@@ -145,7 +145,7 @@ namespace input::restartFile
                 );
             }
 
-            settings.timings.setStartingTimeByUser(Time(startingTime * ps));
+            settings.timings.set_startingTimeByUser(Time(startingTime * ps));
         }
     }
 
@@ -155,12 +155,5 @@ namespace input::restartFile
      * @return "step"
      */
     std::string StepCountSection::keyword() { return "step"; }
-
-    /**
-     * @brief returns if the section is a header
-     *
-     * @return true
-     */
-    bool StepCountSection::isHeader() { return true; }
 
 }   // namespace input::restartFile

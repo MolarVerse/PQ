@@ -80,19 +80,19 @@ namespace setup
     {
         const auto settings = _engine.getSettings().resetKinetics;
         const auto nScaleMsg =
-            std::format("first {:5d} steps,", settings.getNScale());
+            std::format("first {:5d} steps,", settings.get_nScale());
         const auto fScaleMsg =
-            std::format("every {:5d} steps", settings.getFScale());
+            std::format("every {:5d} steps", settings.get_fScale());
         const auto nResetMsg =
-            std::format("first {:5d} steps,", settings.getNReset());
+            std::format("first {:5d} steps,", settings.get_nReset());
         const auto fResetMsg =
-            std::format("every {:5d} steps", settings.getFReset());
+            std::format("every {:5d} steps", settings.get_fReset());
         const auto nResetAngMsg =
-            std::format("first {:5d} steps,", settings.getNResetAngular());
+            std::format("first {:5d} steps,", settings.get_nResetAngular());
         const auto fResetAngMsg =
-            std::format("every {:5d} steps", settings.getFResetAngular());
+            std::format("every {:5d} steps", settings.get_fResetAngular());
         const auto fResetForcesMsg =
-            std::format("every {:5d} steps", settings.getFResetForces());
+            std::format("every {:5d} steps", settings.get_fResetForces());
 
         const auto scaleMsg =
             std::format("reset temperature:      {} {}", nScaleMsg, fScaleMsg);

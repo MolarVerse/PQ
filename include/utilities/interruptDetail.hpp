@@ -20,26 +20,23 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CONFIG__ENUMS__OUTPUT_HPP
-#define CONFIG__ENUMS__OUTPUT_HPP
+#ifndef UTILITIES__INTERRUPT_DETAIL_HPP
+#define UTILITIES__INTERRUPT_DETAIL_HPP
 
-#include <cstdint>
-#include <mstd/enum.hpp>
+#if defined(WITH_PYBIND11) && !defined(_WIN32)
+#include <csignal>
 
-/**
- * @brief file format of the MD trajectory (positions, velocities, forces and
- * charges)
- */
-enum class TrajectoryFormat : std::uint8_t;
+namespace utilities::detail
+{
+    /**
+     * @brief Ctrl-C state shared by the SIGINT handler and wakePythonThread
+     */
+    struct InterruptState
+    {
+        static inline volatile std::sig_atomic_t interrupted = 0;
+        static inline volatile std::sig_atomic_t wakeOnly    = 0;
+    };
+}   // namespace utilities::detail
+#endif
 
-#define TRAJECTORY_FORMAT_LIST(X) \
-    X(XYZ)                        \
-    X(EXTXYZ)                     \
-    X(H5MD)                       \
-    X(ASE)
-
-MSTD_ENUM(TrajectoryFormat, std::uint8_t, TRAJECTORY_FORMAT_LIST)
-
-#undef TRAJECTORY_FORMAT_LIST
-
-#endif   // CONFIG__ENUMS__OUTPUT_HPP
+#endif   // UTILITIES__INTERRUPT_DETAIL_HPP

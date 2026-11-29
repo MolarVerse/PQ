@@ -27,7 +27,6 @@
 #include <format>
 #include <iostream>
 #include <memory>
-#include <mstd/utils.hpp>
 #include <ostream>
 #include <sstream>
 #include <streambuf>
@@ -49,24 +48,10 @@
 #include "mathUtilities.hpp"
 #include "qmSettings.hpp"
 #include "thermostatSettings.hpp"
+#include "validationDetail.hpp"
 
-namespace
+namespace cli::detail
 {
-    class ScopedStreamRedirect
-    {
-       private:
-        std::ostream   &_stream;
-        std::streambuf *_original;
-
-       public:
-        ScopedStreamRedirect(std::ostream &stream, std::streambuf *replacement);
-
-        MSTD_NO_COPY(ScopedStreamRedirect);
-        MSTD_NO_MOVE(ScopedStreamRedirect);
-
-        ~ScopedStreamRedirect();
-    };
-
     ScopedStreamRedirect::ScopedStreamRedirect(
         std::ostream   &stream,
         std::streambuf *replacement
@@ -135,12 +120,6 @@ namespace
         return value.starts_with("https://") || value.starts_with("http://");
     }
 
-    struct Files
-    {
-        std::filesystem::path installedRelativePath;
-        std::filesystem::path buildPath;
-    };
-
     std::filesystem::path runtimeAssetPath(const Files &files)
     {
         const auto executable = utilities::executablePath();
@@ -192,8 +171,8 @@ namespace
         if (!isQMActivated(jobType) || !qmSettings.isExternalQMRunner())
             return;
 
-        const auto &script         = externalQMSettings.getQMScript();
-        const auto &fullPathScript = externalQMSettings.getQMScriptFullPath();
+        const auto &script         = externalQMSettings.get_qmScript();
+        const auto &fullPathScript = externalQMSettings.get_qmScriptFullPath();
 
         if (script.empty() && fullPathScript.empty())
         {
@@ -212,13 +191,13 @@ namespace
         }
 
         if (!script.empty() &&
-            !cli::isExternalQMScript(qmSettings.getQMMethod(), script))
+            !cli::isExternalQMScript(qmSettings.get_qmMethod(), script))
         {
             throw exc::InputFileException(
                 std::format(
                     "Bundled QM script \"{}\" is not available for {}",
                     script,
-                    cli::externalQMProgramName(qmSettings.getQMMethod())
+                    cli::externalQMProgramName(qmSettings.get_qmMethod())
                 )
             );
         }
@@ -233,8 +212,8 @@ namespace
         if (!isQMActivated(jobType) || !qmSettings.isExternalQMRunner())
             return;
 
-        const auto &script         = externalQMSettings.getQMScript();
-        const auto &fullPathScript = externalQMSettings.getQMScriptFullPath();
+        const auto &script         = externalQMSettings.get_qmScript();
+        const auto &fullPathScript = externalQMSettings.get_qmScriptFullPath();
 
         // NOTE: these compile flags seem redundant with certain cmake
         // configurations, but are necessary for some build configurations (e.g.
@@ -260,7 +239,7 @@ namespace
 
         requireFile(bundledQMScriptPath(script), "Bundled QM script");
 
-        const auto scripts  = cli::externalQMScripts(qmSettings.getQMMethod());
+        const auto scripts  = cli::externalQMScripts(qmSettings.get_qmMethod());
         const auto selected = std::ranges::find_if(
             scripts,
             [&script](const auto &candidate)
@@ -336,7 +315,7 @@ namespace
         }
 
         if (isMMActivated(settings.generalSettings.getJobtype()) ||
-            settings.manostatSettings.getManostatType() != ManostatType::NONE)
+            settings.manostatSettings.get_manostatType() != ManostatType::NONE)
         {
             requireFile(
                 settings.fileSettings.get_molDescriptorFile(),
@@ -375,7 +354,7 @@ namespace
         if (!isQMActivated(settings.generalSettings.getJobtype()))
             return;
 
-        const auto method = settings.qmSettings.getQMMethod();
+        const auto method = settings.qmSettings.get_qmMethod();
 
         if (method == QMMethod::DFTBPLUS)
         {
@@ -386,13 +365,13 @@ namespace
         }
 
         if (method == QMMethod::ASE_DFTBPLUS &&
-            settings.dftbSettings.getSlakosType() != SlakosType::NONE)
+            settings.dftbSettings.get_slakosType() != SlakosType::NONE)
         {
-            const auto slakosType = settings.dftbSettings.getSlakosType();
+            const auto slakosType = settings.dftbSettings.get_slakosType();
             if (slakosType == SlakosType::CUSTOM)
             {
                 requireDirectory(
-                    settings.dftbSettings.getSlakosPath(),
+                    settings.dftbSettings.get_slakosPath(),
                     "Slater-Koster directory"
                 );
             }
@@ -408,21 +387,21 @@ namespace
         if (method == QMMethod::FENNOL)
         {
             requireFile(
-                settings.fennolSettings.getFennolModelPath(),
+                settings.fennolSettings.get_fennolModelPath(),
                 "FeNNol model file"
             );
         }
 
         if (method == QMMethod::MACE &&
-            settings.maceSettings.getMaceModel() == MaceModel::CUSTOM)
+            settings.maceSettings.get_maceModel() == MaceModel::CUSTOM)
         {
-            const auto modelPath = settings.maceSettings.getMaceModelPath();
+            const auto modelPath = settings.maceSettings.get_maceModelPath();
             if (!isRemoteResource(modelPath))
                 requireFile(modelPath, "MACE model file");
         }
 
         if (isQMActivated(settings.generalSettings.getJobtype()) &&
-            settings.qmSettings.getQMMethod() == QMMethod::ORCA)
+            settings.qmSettings.get_qmMethod() == QMMethod::ORCA)
         {
             requireFile(settings.fileSettings.get_orcaFile(), "ORCA template");
         }
@@ -443,7 +422,7 @@ namespace
             jobType == JobType::MM_OPT)
             return;
 
-        const auto method = qmSettings.getQMMethod();
+        const auto method = qmSettings.get_qmMethod();
         if (method == QMMethod::ASE_DFTBPLUS || method == QMMethod::ASE_XTB ||
             method == QMMethod::FENNOL || method == QMMethod::MACE)
         {
@@ -473,11 +452,9 @@ namespace
                  std::nullopt}
             );
         }
-        if (settings.thermostatSettings.getThermostatType() ==
+        if (settings.thermostatSettings.get_thermostatType() ==
                 ThermostatType::NOSE_HOOVER &&
-            utilities::isZero(
-                settings.noseHooverSettings.getNoseHooverCouplingFrequency()
-            ))
+            utilities::isZero(settings.noseHooverSettings.get_nhCouplingFreq()))
         {
             result.diagnostics.push_back(
                 {cli::ValidationSeverity::WARNING,
@@ -487,9 +464,9 @@ namespace
             );
         }
 
-        if (settings.thermostatSettings.getThermostatType() ==
+        if (settings.thermostatSettings.get_thermostatType() ==
                 ThermostatType::LANGEVIN &&
-            utilities::isZero(settings.thermostatSettings.getFriction()))
+            utilities::isZero(settings.thermostatSettings.get_friction()))
         {
             result.diagnostics.push_back(
                 {cli::ValidationSeverity::WARNING,
@@ -509,7 +486,7 @@ namespace
     {
         return scope == ValidationScope::PORTABLE ? "portable" : "installed";
     }
-}   // namespace
+}   // namespace cli::detail
 
 cli::ValidationResult cli::validateInputFile(std::string_view inputFile)
 {
@@ -523,14 +500,12 @@ cli::ValidationResult cli::validateInputFile(
 {
     auto engine = std::unique_ptr<engine::Engine>();
 
-    std::ostringstream   parserOutput;
-    ScopedStreamRedirect redirect(std::cout, parserOutput.rdbuf());
+    std::ostringstream           parserOutput;
+    detail::ScopedStreamRedirect redirect(std::cout, parserOutput.rdbuf());
 
     try
     {
-        Settings settings;
-        input::readJobType(settings.generalSettings, std::string(inputFile));
-
+        Settings               settings;
         input::InputFileReader reader(
             inputFile,
             settings,
@@ -542,16 +517,16 @@ cli::ValidationResult cli::validateInputFile(
         reader.validateInputConfiguration(settings);
         // only the kinetics are resolved here: a full Settings::finalize()
         // would also rewrite e.g. the qm_script into its full path
-        settings.kinetics.finalize(settings.timings.getNumberOfSteps());
+        settings.kinetics.finalize(settings.timings.get_numberOfSteps());
         settings.validate();
-        validateInputDependencies(settings);
+        detail::validateInputDependencies(settings);
         if (scope == ValidationScope::INSTALLED)
         {
-            validateCompiledCapabilities(
+            detail::validateCompiledCapabilities(
                 settings.qmSettings,
                 settings.generalSettings.getJobtype()
             );
-            validateEffectiveFiles(settings);
+            detail::validateEffectiveFiles(settings);
         }
 
         auto result = ValidationResult{
@@ -560,12 +535,12 @@ cli::ValidationResult cli::validateInputFile(
             .scope       = scope,
             .diagnostics = {}
         };
-        appendWarnings(reader, result, settings);
+        detail::appendWarnings(reader, result, settings);
         return result;
     }
     catch (const exc::PQException &exception)
     {
-        return invalidResult(
+        return detail::invalidResult(
             inputFile,
             exception.getMessage(),
             exception.getLineNumber(),
@@ -585,13 +560,13 @@ void cli::writeValidationJson(
     json.value("schema_version", 1);
     json.value("valid", result.valid);
     json.value("input", result.inputFile);
-    json.value("scope", string(result.scope));
+    json.value("scope", detail::string(result.scope));
     json.beginArray("diagnostics");
 
     for (const auto &diagnostic : result.diagnostics)
     {
         json.beginObject();
-        json.value("severity", string(diagnostic.severity));
+        json.value("severity", detail::string(diagnostic.severity));
         json.value("message", diagnostic.message);
         json.value("file", result.inputFile);
         if (diagnostic.lineNumber.has_value())

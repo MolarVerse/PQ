@@ -38,16 +38,17 @@ namespace input::parameterFile
      * found, the section is ended normally.
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
+     * @param processData Reference to the ParamterFileProcessData object used
+     * to store processed parameter file data
      */
     void ParameterFileSection::process(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                   &lineNumber
+        size_t                   &lineNumber,
+        ParamterFileProcessData  &processData
     )
     {
-        processHeader(lineElements, engine, lineNumber);
+        processHeader(lineElements, lineNumber, processData);
 
         std::string line;
         auto        endedNormal = false;
@@ -70,7 +71,7 @@ namespace input::parameterFile
                 break;
             }
 
-            processSection(lineElements, engine, lineNumber);
+            processSection(lineElements, lineNumber, processData);
 
             ++lineNumber;
         }

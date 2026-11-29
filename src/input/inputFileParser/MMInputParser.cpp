@@ -108,7 +108,7 @@ namespace input
         };
 
         const auto setValue = [this](NonCoulombType value)
-        { _potentialSettings->setNonCoulombTypeByUser(value); };
+        { _potentialSettings->set_nonCoulombTypeByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<NonCoulombType>{
@@ -136,7 +136,7 @@ namespace input
         };
 
         const auto setValue = [this](WaterIntraModel value)
-        { _waterModelSettings->setWaterIntraModelByUser(value); };
+        { _waterModelSettings->set_waterIntraModelByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<WaterIntraModel>{
@@ -163,7 +163,7 @@ namespace input
         };
 
         const auto setValue = [this](WaterInterModel value)
-        { _waterModelSettings->setWaterInterModelByUser(value); };
+        { _waterModelSettings->set_waterInterModelByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<WaterInterModel>{

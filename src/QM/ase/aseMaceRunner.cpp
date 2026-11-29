@@ -56,7 +56,7 @@ namespace QM
     )
         : AseQMRunner(qmSettings)
     {
-        const auto enableCueq = maceSettings.getMaceMode() == MaceMode::FAST;
+        const auto enableCueq = maceSettings.get_maceMode() == MaceMode::FAST;
 
         try
         {
@@ -65,15 +65,15 @@ namespace QM
 
             const pybind11::dict calculatorArgs;
 
-            const auto modelType = maceSettings.getMaceModelTypeName();
-            auto       model     = maceSettings.getMaceModelName();
+            const auto modelType = maceSettings.get_maceModelTypeName();
+            auto       model     = maceSettings.get_maceModelName();
 
-            if (!maceSettings.getMaceModelPath().empty())
-                model = maceSettings.getMaceModelPath();
+            if (!maceSettings.get_maceModelPath().empty())
+                model = maceSettings.get_maceModelPath();
 
             calculatorArgs["model"] = model.c_str();
             calculatorArgs["dispersion"] =
-                pybind11::bool_(qmSettings.useDispersionCorr());
+                pybind11::bool_(qmSettings.get_useDispersionCorr());
             calculatorArgs["enable_cueq"] = pybind11::bool_(enableCueq);
             calculatorArgs["default_dtype"] =
                 generalSettings.getFloatingPointPybindString();

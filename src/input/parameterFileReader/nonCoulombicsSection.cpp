@@ -27,7 +27,6 @@
 #include <string>
 
 #include "buckinghamPair.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "forceFieldNonCoulomb.hpp"
 #include "lennardJonesPair.hpp"
@@ -39,18 +38,6 @@
 
 namespace input::parameterFile
 {
-
-    /**
-     * @brief Construct a new NonCoulombicsSection object
-     *
-     * @param potentialSettings Reference to the PotentialSettings object
-     */
-    NonCoulombicsSection::NonCoulombicsSection(
-        PotentialSettings &potentialSettings
-    )
-        : _potentialSettings(potentialSettings)
-    {
-    }
 
     /**
      * @brief keyword for nonCoulombics section
@@ -66,16 +53,16 @@ namespace input::parameterFile
      *       default is lj (Lennard Jones) which overrides default of guff
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber
+     * @param processData
      *
      * @throw exc::ParameterFileException if type of nonCoulombic is not
      * lj, buckingham or morse
      */
     void NonCoulombicsSection::processHeader(
         std::vector<std::string> &lineElements,
-        engine::Engine & /*engine*/,
-        size_t lineNumber
+        size_t                    lineNumber,
+        ParamterFileProcessData  &processData
     )
     {
         using enum NonCoulombType;
@@ -85,14 +72,18 @@ namespace input::parameterFile
             const auto type = utilities::toLowerCopy(lineElements[1]);
 
             if (type == "lj")
-                _potentialSettings->setNonCoulombTypeByUser(LJ);
+                processData.potentialSettings->set_nonCoulombTypeByUser(LJ);
 
             else if (type == "buckingham")
-                _potentialSettings->setNonCoulombTypeByUser(BUCKINGHAM);
-
+            {
+                processData.potentialSettings->set_nonCoulombTypeByUser(
+                    BUCKINGHAM
+                );
+            }
             else if (type == "morse")
-                _potentialSettings->setNonCoulombTypeByUser(MORSE);
-
+            {
+                processData.potentialSettings->set_nonCoulombTypeByUser(MORSE);
+            }
             else
             {
                 throw exc::ParameterFileException(
@@ -109,7 +100,7 @@ namespace input::parameterFile
         else
         {
             // default of guff gets overriden
-            _potentialSettings->setNonCoulombTypeByUser(LJ);
+            processData.potentialSettings->set_nonCoulombTypeByUser(LJ);
         }
     }
 
@@ -117,27 +108,30 @@ namespace input::parameterFile
      * @brief determines which nonCoulombic type is processed
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
+     * @param processData Reference to the ParamterFileProcessData object used
+     * to store processed parameter file data
      *
      * @throw exc::ParameterFileException if nonCoulombic type is not
      * lj, buckingham or morse
      */
     void NonCoulombicsSection::processSection(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
+        size_t                    lineNumber,
+        ParamterFileProcessData  &processData
     )
     {
         using enum NonCoulombType;
 
-        switch (_potentialSettings->getNonCoulombType())
+        switch (processData.potentialSettings->get_nonCoulombType())
         {
-            case LJ: processLJ(lineElements, engine, lineNumber); break;
+            case LJ: processLJ(lineElements, lineNumber, processData); break;
             case BUCKINGHAM:
-                processBuckingham(lineElements, engine, lineNumber);
+                processBuckingham(lineElements, lineNumber, processData);
                 break;
-            case MORSE: processMorse(lineElements, engine, lineNumber); break;
+            case MORSE:
+                processMorse(lineElements, lineNumber, processData);
+                break;
 
             case LJ_9_12:
             case GUFF:
@@ -167,17 +161,18 @@ namespace input::parameterFile
      * cutoff is used
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
+     * @param processData Reference to the ParamterFileProcessData object used
+     * to store processed parameter file data
      *
      * @throw exc::ParameterFileException if number of elements in line
      * is not 4 or 5
      */
     void NonCoulombicsSection::processLJ(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
-    ) const
+        size_t                    lineNumber,
+        ParamterFileProcessData  &processData
+    )
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
         if (lineElements.size() != 4 && lineElements.size() != 5)
@@ -204,12 +199,13 @@ namespace input::parameterFile
             cutoff = stod(lineElements[4]) * angstrom;
         // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
-        const auto coulombCutoff = _potentialSettings->getCoulombRadiusCutoff();
+        const auto coulombCutoff =
+            processData.potentialSettings->get_coulombRadiusCutoff();
 
         if (cutoff < 0.0)
             cutoff = coulombCutoff;
 
-        auto &pot       = engine.getPotential()->getNonCoulombPotential();
+        auto &pot       = processData.nonCoulombPotential.get();
         auto &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(pot);
 
         const auto params = LJParams{
@@ -241,17 +237,18 @@ namespace input::parameterFile
      * cutoff is used
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
+     * @param processData Reference to the ParamterFileProcessData object used
+     * to store processed parameter file data
      *
      * @throw exc::ParameterFileException if number of elements in line
      * is not 5 or 6
      */
     void NonCoulombicsSection::processBuckingham(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
-    ) const
+        size_t                    lineNumber,
+        ParamterFileProcessData  &processData
+    )
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
         if (lineElements.size() != 5 && lineElements.size() != 6)
@@ -277,12 +274,13 @@ namespace input::parameterFile
             cutoff = stod(lineElements[5]) * angstrom;
         // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
-        const auto coulombCutoff = _potentialSettings->getCoulombRadiusCutoff();
+        const auto coulombCutoff =
+            processData.potentialSettings->get_coulombRadiusCutoff();
 
         if (cutoff < 0.0)
             cutoff = coulombCutoff;
 
-        auto      &pot       = engine.getPotential()->getNonCoulombPotential();
+        auto      &pot       = processData.nonCoulombPotential.get();
         auto      &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(pot);
         const auto params    = BuckinghamParams{
                .scaling = scale * kcal_per_mol,
@@ -314,17 +312,18 @@ namespace input::parameterFile
      * cutoff is used
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
+     * @param processData Reference to the ParamterFileProcessData object used
+     * to store processed parameter file data
      *
      * @throw exc::ParameterFileException if number of elements in line
      * is not 5 or 6
      */
     void NonCoulombicsSection::processMorse(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
-    ) const
+        size_t                    lineNumber,
+        ParamterFileProcessData  &processData
+    )
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
         if (lineElements.size() != 5 && lineElements.size() != 6)
@@ -350,12 +349,13 @@ namespace input::parameterFile
             cutoff = stod(lineElements[5]) * angstrom;
         // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
-        const auto coulombCutoff = _potentialSettings->getCoulombRadiusCutoff();
+        const auto coulombCutoff =
+            processData.potentialSettings->get_coulombRadiusCutoff();
 
         if (cutoff < 0.0)
             cutoff = coulombCutoff;
 
-        auto &pot       = engine.getPotential()->getNonCoulombPotential();
+        auto &pot       = processData.nonCoulombPotential.get();
         auto &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(pot);
 
         const auto params = MorseParams{

@@ -20,24 +20,27 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "ringPolymerSettings.hpp"
+#ifndef FILE__FILE_EXTENSIONS_HPP
+#define FILE__FILE_EXTENSIONS_HPP
+
+#include <string>
+
+#include "fileInfo.hpp"
 
 /**
- * @brief set number of beads for ring polymer md
+ * @brief struct containing all default file names
  *
- * @param numberOfBeads
  */
-void RingPolymerSettings::setNumberOfBeadsByUser(size_t numberOfBeads)
+class DefaultFiles
 {
-    _numberOfBeads.setByUser(numberOfBeads);
-}
+   public:
+    static constexpr auto prefix = "default";
 
-/**
- * @brief get number of beads for ring polymer md
- *
- * @return size_t
- */
-size_t RingPolymerSettings::getNumberOfBeads() const
-{
-    return _numberOfBeads.get();
-}
+    [[nodiscard]]
+    static std::string getExtension(const FileInfo &file);
+
+    [[nodiscard]]
+    static std::string getDefaultFileName(const FileInfo &file);
+};
+
+#endif   // FILE__FILE_EXTENSIONS_HPP
