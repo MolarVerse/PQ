@@ -27,9 +27,10 @@
 #include <utility>
 
 #include "boxOutput.hpp"
-#include "defaults.hpp"
 #include "energyOutput.hpp"
 #include "exceptions.hpp"
+#include "fileExtensions.hpp"
+#include "fileInfo.hpp"
 #include "frame.hpp"
 #include "globalTimer.hpp"
 #include "hybridConfigurator.hpp"
@@ -72,83 +73,115 @@ namespace engine
     )
         : _outputFileSettings(outputFileSettings),
           _energyOutput(
-              std::make_unique<out::EnergyOutput>(DefaultFiles::energyFile)
+              std::make_unique<out::EnergyOutput>(
+                  DefaultFiles::getDefaultFileName(EnergyFile)
+              )
           ),
           _instantEnergyOutput(
-              std::make_unique<out::EnergyOutput>(DefaultFiles::instEnFile)
+              std::make_unique<out::EnergyOutput>(
+                  DefaultFiles::getDefaultFileName(InstEnFile)
+              )
           ),
           _infoOutput(
-              std::make_unique<out::InfoOutput>(DefaultFiles::infoFile)
+              std::make_unique<out::InfoOutput>(
+                  DefaultFiles::getDefaultFileName(InfoFile)
+              )
           ),
           _xyzOutput(
-              std::make_unique<out::TrajectoryOutput>(DefaultFiles::trajFile)
+              std::make_unique<out::TrajectoryOutput>(
+                  DefaultFiles::getDefaultFileName(PositionFile)
+              )
           ),
           _xyzHybridCenterOutput(
               std::make_unique<out::TrajectoryOutput>(
-                  DefaultFiles::hybridCenterFile
+                  DefaultFiles::getDefaultFileName(HybridCenterFile)
               )
           ),
           _velOutput(
-              std::make_unique<out::TrajectoryOutput>(DefaultFiles::velFile)
+              std::make_unique<out::TrajectoryOutput>(
+                  DefaultFiles::getDefaultFileName(VelocityFile)
+              )
           ),
           _forceOutput(
-              std::make_unique<out::TrajectoryOutput>(DefaultFiles::forceFile)
+              std::make_unique<out::TrajectoryOutput>(
+                  DefaultFiles::getDefaultFileName(ForceFile)
+              )
           ),
           _chargeOutput(
-              std::make_unique<out::TrajectoryOutput>(DefaultFiles::chargeFile)
+              std::make_unique<out::TrajectoryOutput>(
+                  DefaultFiles::getDefaultFileName(ChargeFile)
+              )
           ),
           _rstFileOutput(
-              std::make_unique<out::RstFileOutput>(DefaultFiles::restartFile)
+              std::make_unique<out::RstFileOutput>(
+                  DefaultFiles::getDefaultFileName(RestartFile)
+              )
           ),
-          _logOutput(std::make_unique<out::LogOutput>(DefaultFiles::logFile)),
-          _stdoutOutput(
-              std::make_unique<out::StdoutOutput>(DefaultFiles::stdoutFile)
+          _logOutput(
+              std::make_unique<out::LogOutput>(
+                  DefaultFiles::getDefaultFileName(LogFile)
+              )
           ),
+          _stdoutOutput(std::make_unique<out::StdoutOutput>("default.stdout")),
           _momentumOutput(
-              std::make_unique<out::MomentumOutput>(DefaultFiles::momentumFile)
+              std::make_unique<out::MomentumOutput>(
+                  DefaultFiles::getDefaultFileName(MomentumFile)
+              )
           ),
           _virialOutput(
-              std::make_unique<out::VirialOutput>(DefaultFiles::virialFile)
+              std::make_unique<out::VirialOutput>(
+                  DefaultFiles::getDefaultFileName(VirialFile)
+              )
           ),
           _stressOutput(
-              std::make_unique<out::StressOutput>(DefaultFiles::stressFile)
+              std::make_unique<out::StressOutput>(
+                  DefaultFiles::getDefaultFileName(StressFile)
+              )
           ),
           _boxFileOutput(
-              std::make_unique<out::BoxFileOutput>(DefaultFiles::boxFile)
+              std::make_unique<out::BoxFileOutput>(
+                  DefaultFiles::getDefaultFileName(BoxFile)
+              )
           ),
-          _optOutput(std::make_unique<out::OptOutput>(DefaultFiles::optFile)),
+          _optOutput(
+              std::make_unique<out::OptOutput>(
+                  DefaultFiles::getDefaultFileName(OptimizationFile)
+              )
+          ),
           _rpmdRstFileOutput(
               std::make_unique<out::RingPolymerRestartFileOutput>(
-                  DefaultFiles::rpmdRstFile
+                  DefaultFiles::getDefaultFileName(RpmdRestartFile)
               )
           ),
           _rpmdXyzOutput(
               std::make_unique<out::RingPolymerTrajectoryOutput>(
-                  DefaultFiles::rpmdTrajFile
+                  DefaultFiles::getDefaultFileName(RpmdPositionFile)
               )
           ),
           _rpmdVelOutput(
               std::make_unique<out::RingPolymerTrajectoryOutput>(
-                  DefaultFiles::rpmdVelFile
+                  DefaultFiles::getDefaultFileName(RpmdVelocityFile)
               )
           ),
           _rpmdForceOutput(
               std::make_unique<out::RingPolymerTrajectoryOutput>(
-                  DefaultFiles::rpmdForceFile
+                  DefaultFiles::getDefaultFileName(RpmdForceFile)
               )
           ),
           _rpmdChargeOutput(
               std::make_unique<out::RingPolymerTrajectoryOutput>(
-                  DefaultFiles::rpmdChargeFile
+                  DefaultFiles::getDefaultFileName(RpmdChargeFile)
               )
           ),
           _rpmdEnergyOutput(
               std::make_unique<out::RingPolymerEnergyOutput>(
-                  DefaultFiles::rpmdEnergyFile
+                  DefaultFiles::getDefaultFileName(RpmdEnergyFile)
               )
           ),
           _timingsOutput(
-              std::make_unique<out::TimingsOutput>(DefaultFiles::timingsFile)
+              std::make_unique<out::TimingsOutput>(
+                  DefaultFiles::getDefaultFileName(TimingsFile)
+              )
           ),
           _referencesOutput(referenceSettings)
     {
@@ -217,7 +250,7 @@ namespace engine
         _xyzOutput->writeXyz(
             frame,
             step,
-            _outputFileSettings->getIncludeOutputMetadata()
+            _outputFileSettings->get_includeOutputMetadata()
         );
     }
 
@@ -236,7 +269,7 @@ namespace engine
         _xyzHybridCenterOutput->writeHybridCenterXyz(
             configurator,
             step,
-            _outputFileSettings->getIncludeOutputMetadata()
+            _outputFileSettings->get_includeOutputMetadata()
         );
     }
 
@@ -252,7 +285,7 @@ namespace engine
         _velOutput->writeVelocities(
             frame,
             step,
-            _outputFileSettings->getIncludeOutputMetadata()
+            _outputFileSettings->get_includeOutputMetadata()
         );
     }
 
@@ -268,7 +301,7 @@ namespace engine
         _forceOutput->writeForces(
             frame,
             step,
-            _outputFileSettings->getIncludeOutputMetadata()
+            _outputFileSettings->get_includeOutputMetadata()
         );
     }
 
@@ -284,7 +317,7 @@ namespace engine
         _chargeOutput->writeCharges(
             frame,
             step,
-            _outputFileSettings->getIncludeOutputMetadata()
+            _outputFileSettings->get_includeOutputMetadata()
         );
     }
 
@@ -399,7 +432,7 @@ namespace engine
         auto frame            = out::Frame{simulationBox, thermostat};
         frame.potentialEnergy = potentialEnergy;
 
-        const auto metadata = _outputFileSettings->getIncludeOutputMetadata();
+        const auto metadata = _outputFileSettings->get_includeOutputMetadata();
 
         if (!_frameWriter)
         {
@@ -451,7 +484,7 @@ namespace engine
      */
     void EngineOutput::_startFrameWriter(std::size_t nAtoms)
     {
-        if (!_outputFileSettings->getAsyncOutput())
+        if (!_outputFileSettings->get_asyncOutput())
             return;
 
         if (!asyncOutputFits(nAtoms, utilities::availableMemory()))
@@ -627,7 +660,7 @@ namespace engine
         _rpmdXyzOutput->writeXyz(
             beads,
             step,
-            _outputFileSettings->getIncludeOutputMetadata()
+            _outputFileSettings->get_includeOutputMetadata()
         );
     }
 
@@ -646,7 +679,7 @@ namespace engine
         _rpmdVelOutput->writeVelocities(
             beads,
             step,
-            _outputFileSettings->getIncludeOutputMetadata()
+            _outputFileSettings->get_includeOutputMetadata()
         );
     }
 
@@ -665,7 +698,7 @@ namespace engine
         _rpmdForceOutput->writeForces(
             beads,
             step,
-            _outputFileSettings->getIncludeOutputMetadata()
+            _outputFileSettings->get_includeOutputMetadata()
         );
     }
 
@@ -684,7 +717,7 @@ namespace engine
         _rpmdChargeOutput->writeCharges(
             beads,
             step,
-            _outputFileSettings->getIncludeOutputMetadata()
+            _outputFileSettings->get_includeOutputMetadata()
         );
     }
 
@@ -723,7 +756,7 @@ namespace engine
     {
         auto _ = scopedTimer(TimerId::Output, "ReferencesOutput");
         _referencesOutput.writeReferencesFile(
-            _outputFileSettings->getRefFileName()
+            _outputFileSettings->getFileName(ReferenceFile)
         );
     }
 

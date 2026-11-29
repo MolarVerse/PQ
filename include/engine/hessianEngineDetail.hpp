@@ -25,13 +25,19 @@
 
 #include <memory>
 
-#include "convergenceSettings.hpp"
-#include "hessianBuilder.hpp"
-#include "hessianSettings.hpp"
-#include "learningRateStrategy.hpp"
-#include "optimizer.hpp"
-#include "optimizerSettings.hpp"
 #include "unit_types.hpp"
+
+class OutputFileSettings;
+class HessianSettings;
+class OptimizerSettings;
+class ConvSettings;
+
+namespace opt
+{
+    class HessianBuilder;
+    class LearningRateStrategy;
+    class Optimizer;
+}   // namespace opt
 
 namespace engine::detail
 {
@@ -55,13 +61,14 @@ namespace engine::detail
     );
 
     void writeHessian(
-        const Hessian         &hessian,
-        const HessianSettings &hessianSettings
+        const Hessian            &hessian,
+        const OutputFileSettings &outputFileSettings
     );
 
     void writeHessianInfo(
-        const Hessian         &hessian,
-        const HessianSettings &hessianSettings
+        const Hessian            &hessian,
+        const HessianSettings    &hessianSettings,
+        const OutputFileSettings &outputFileSettings
     );
 }   // namespace engine::detail
 

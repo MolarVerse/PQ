@@ -25,6 +25,7 @@
 #include <string>
 
 #include "engine.hpp"
+#include "fileInfo.hpp"
 #include "generalSettings.hpp"
 #include "hessianEngine.hpp"
 #include "hessianSettings.hpp"
@@ -73,15 +74,17 @@ namespace setup
         const auto &outputFileSettings = _engine.getSettings().outputFiles;
 
         const auto overwriteOutputFiles =
-            outputFileSettings.getOverwriteOutputFiles();
+            outputFileSettings.get_overwriteOutputFiles();
 
-        const auto logFileName     = outputFileSettings.getLogFileName();
-        const auto timingsFileName = outputFileSettings.getTimingsFileName();
-        const auto restartFileName = outputFileSettings.getRestartFileName();
-        const auto energyFileName  = outputFileSettings.getEnergyFileName();
-        const auto xyzFileName     = outputFileSettings.getTrajectoryFileName();
-        const auto infoFileName    = outputFileSettings.getInfoFileName();
-        const auto forceFileName   = outputFileSettings.getForceFileName();
+        const auto logFileName = outputFileSettings.getFileName(LogFile);
+        const auto timingsFileName =
+            outputFileSettings.getFileName(TimingsFile);
+        const auto restartFileName =
+            outputFileSettings.getFileName(RestartFile);
+        const auto energyFileName = outputFileSettings.getFileName(EnergyFile);
+        const auto xyzFileName   = outputFileSettings.getFileName(PositionFile);
+        const auto infoFileName  = outputFileSettings.getFileName(InfoFile);
+        const auto forceFileName = outputFileSettings.getFileName(ForceFile);
 
         _engine.getLogOutput().setFilename(logFileName, overwriteOutputFiles);
         _engine.getTimingsOutput().setFilename(
@@ -100,7 +103,7 @@ namespace setup
 
         // extxyz, h5md or ase replace the xyz, velocity, force and charge files
         // of MD runs
-        const auto format = outputFileSettings.getTrajectoryFormat();
+        const auto format = outputFileSettings.get_trajFormat();
         const auto textTrajectory =
             !isMDJobType(_engine.getSettings().generalSettings.getJobtype()) ||
             format == TrajectoryFormat::XYZ;
@@ -121,14 +124,13 @@ namespace setup
         {
             auto &mdEngine = dynamic_cast<engine::MDEngine &>(_engine);
 
-            const auto instEnFile =
-                outputFileSettings.getInstantEnergyFileName();
-            const auto velFile    = outputFileSettings.getVelocityFileName();
-            const auto chargeFile = outputFileSettings.getChargeFileName();
-            const auto momFile    = outputFileSettings.getMomentumFileName();
-            const auto virialFile = outputFileSettings.getVirialFileName();
-            const auto stressFile = outputFileSettings.getStressFileName();
-            const auto boxFile    = outputFileSettings.getBoxFileName();
+            const auto instEnFile = outputFileSettings.getFileName(InstEnFile);
+            const auto velFile = outputFileSettings.getFileName(VelocityFile);
+            const auto chargeFile = outputFileSettings.getFileName(ChargeFile);
+            const auto momFile = outputFileSettings.getFileName(MomentumFile);
+            const auto virialFile = outputFileSettings.getFileName(VirialFile);
+            const auto stressFile = outputFileSettings.getFileName(StressFile);
+            const auto boxFile    = outputFileSettings.getFileName(BoxFile);
 
             mdEngine.getInstantEnergyOutput().setFilename(
                 instEnFile,
@@ -137,7 +139,7 @@ namespace setup
             if (format == TrajectoryFormat::EXTXYZ)
             {
                 mdEngine.getEngineOutput().openExtxyzOutput(
-                    outputFileSettings.getExtxyzFileName(),
+                    outputFileSettings.getFileName(ExtXYZFile),
                     overwriteOutputFiles
                 );
             }
@@ -147,7 +149,7 @@ namespace setup
                     _engine.getSettings().timings.getTimeStep();
 
                 mdEngine.getEngineOutput().openH5mdOutput(
-                    outputFileSettings.getH5mdFileName(),
+                    outputFileSettings.getFileName(H5MDFile),
                     overwriteOutputFiles,
                     timeStep.numerical_value_in(fs)
                 );
@@ -155,7 +157,7 @@ namespace setup
             else if (format == TrajectoryFormat::ASE)
             {
                 mdEngine.getEngineOutput().openAseTrajOutput(
-                    outputFileSettings.getAseTrajFileName(),
+                    outputFileSettings.getFileName(ASEFile),
                     overwriteOutputFiles
                 );
             }
@@ -193,14 +195,14 @@ namespace setup
                 ))
             {
                 const auto hybridCenterFile =
-                    outputFileSettings.getHybridCenterFileName();
+                    outputFileSettings.getFileName(HybridCenterFile);
                 mdEngine.getXyzHybridCenterOutput().setFilename(
                     hybridCenterFile,
                     overwriteOutputFiles
                 );
             }
 
-            if (outputFileSettings.getIncludeOutputMetadata())
+            if (outputFileSettings.get_includeOutputMetadata())
             {
                 const auto timeStep =
                     _engine.getSettings().timings.getTimeStep();
@@ -213,16 +215,17 @@ namespace setup
                 ))
             {
                 const auto rstFile_ =
-                    outputFileSettings.getRPMDRestartFileName();
-                const auto xyzFile_ = outputFileSettings.getRPMDTrajFileName();
+                    outputFileSettings.getFileName(RpmdRestartFile);
+                const auto xyzFile_ =
+                    outputFileSettings.getFileName(RpmdPositionFile);
                 const auto velFile_ =
-                    outputFileSettings.getRPMDVelocityFileName();
+                    outputFileSettings.getFileName(RpmdVelocityFile);
                 const auto forceFile_ =
-                    outputFileSettings.getRPMDForceFileName();
+                    outputFileSettings.getFileName(RpmdForceFile);
                 const auto chargeFile_ =
-                    outputFileSettings.getRPMDChargeFileName();
+                    outputFileSettings.getFileName(RpmdChargeFile);
                 const auto energyFile_ =
-                    outputFileSettings.getRPMDEnergyFileName();
+                    outputFileSettings.getFileName(RpmdEnergyFile);
 
                 mdEngine.getRingPolymerRstFileOutput().setFilename(
                     rstFile_,
@@ -255,7 +258,8 @@ namespace setup
         {
             auto &optEngine = dynamic_cast<engine::OptEngine &>(_engine);
 
-            const auto optFileName = outputFileSettings.getOptFileName();
+            const auto optFileName =
+                outputFileSettings.getFileName(OptimizationFile);
 
             optEngine.getOptOutput().setFilename(
                 optFileName,
@@ -270,7 +274,8 @@ namespace setup
             auto &hessianEngine =
                 dynamic_cast<engine::HessianEngine &>(_engine);
 
-            const auto optFileName = outputFileSettings.getOptFileName();
+            const auto optFileName =
+                outputFileSettings.getFileName(OptimizationFile);
 
             hessianEngine.getOptOutput().setFilename(
                 optFileName,

@@ -24,6 +24,8 @@
 
 #include <cstdint>
 
+#include "fileExtensions.hpp"
+#include "fileInfo.hpp"
 #include "outputFileSettings.hpp"
 
 struct TestOutputFileSettings
@@ -60,8 +62,8 @@ void TestOutputFileSettings::replaceDefaultValues(
 TEST(TestOutputSettings, setSpecialOutputFrequency)
 {
     OutputFileSettings settings;
-    settings.setOutputFrequencyByUser(0);
-    EXPECT_EQ(settings.getOutputFrequency(), UINT64_MAX);
+    settings.set_outputFrequencyByUser(0);
+    EXPECT_EQ(settings.get_outputFrequency(), UINT64_MAX);
 }
 
 /**
@@ -71,40 +73,40 @@ TEST(TestOutputSettings, setSpecialOutputFrequency)
 TEST(TestOutputSettings, includeOutputMetadataDefaultsToFalse)
 {
     OutputFileSettings settings;
-    EXPECT_FALSE(settings.getIncludeOutputMetadata());
+    EXPECT_FALSE(settings.get_includeOutputMetadata());
 
-    settings.setIncludeOutputMetadataByUser(true);
-    EXPECT_TRUE(settings.getIncludeOutputMetadata());
+    settings.set_includeOutputMetadataByUser(true);
+    EXPECT_TRUE(settings.get_includeOutputMetadata());
 
-    settings.setIncludeOutputMetadataByUser(false);
+    settings.set_includeOutputMetadataByUser(false);
 }
 
 TEST(TestOutputSettings, determinesMostCommonConfiguredPrefix)
 {
     OutputFileSettings settings;
-    settings.setRestartFileNameByUser("production.rst");
-    settings.setEnergyFileNameByUser("production.en");
-    settings.setTrajectoryFileNameByUser("production.xyz");
-    settings.setOptFileNameByUser("optimization.opt");
-    settings.setFilePrefixByUser("production");
-    settings.setOverwriteOutputFilesByUser(true);
-    settings.setOutputFrequencyByUser(5);
+    settings.setFileNameByUser("production.rst", RestartFile);
+    settings.setFileNameByUser("production.en", EnergyFile);
+    settings.setFileNameByUser("production.xyz", PositionFile);
+    settings.setFileNameByUser("optimization.opt", OptimizationFile);
+    settings.set_filePrefixByUser("production");
+    settings.set_overwriteOutputFilesByUser(true);
+    settings.set_outputFrequencyByUser(5);
 
     EXPECT_EQ(
         TestOutputFileSettings::determineMostCommonPrefix(settings),
         "production"
     );
-    EXPECT_EQ(settings.getOptFileName(), "optimization.opt");
-    EXPECT_EQ(settings.getFilePrefix(), "production");
-    EXPECT_TRUE(settings.getOverwriteOutputFiles());
-    EXPECT_EQ(settings.getOutputFrequency(), 5);
+    EXPECT_EQ(settings.getFileName(OptimizationFile), "optimization.opt");
+    EXPECT_EQ(settings.get_filePrefix(), "production");
+    EXPECT_TRUE(settings.get_overwriteOutputFiles());
+    EXPECT_EQ(settings.get_outputFrequency(), 5);
 }
 
 TEST(TestOutputSettings, setsHybridCenterFilename)
 {
     OutputFileSettings settings;
-    settings.setHybridCenterFileNameByUser("center.xyz");
-    EXPECT_EQ(settings.getHybridCenterFileName(), "center.xyz");
+    settings.setFileNameByUser("center.xyz", HybridCenterFile);
+    EXPECT_EQ(settings.getFileName(HybridCenterFile), "center.xyz");
 }
 
 TEST(TestOutputSettings, replacesDefaultHybridCenterFilenameWithPrefix)
@@ -112,46 +114,52 @@ TEST(TestOutputSettings, replacesDefaultHybridCenterFilenameWithPrefix)
     OutputFileSettings settings;
     TestOutputFileSettings::replaceDefaultValues(settings, "centerPrefix");
 
-    EXPECT_EQ(settings.getHybridCenterFileName(), "centerPrefix.center.xyz");
+    EXPECT_EQ(
+        settings.getFileName(HybridCenterFile),
+        "centerPrefix.center.xyz"
+    );
 }
 
 TEST(TestOutputSettings, preservesUserSetHybridCenterFilenameEqualToDefault)
 {
     OutputFileSettings settings;
-    settings.setHybridCenterFileNameByUser(DefaultFiles::hybridCenterFile);
+    settings.setFileNameByUser(
+        DefaultFiles::getDefaultFileName(HybridCenterFile),
+        HybridCenterFile
+    );
     TestOutputFileSettings::replaceDefaultValues(settings, "centerPrefix");
 
     EXPECT_EQ(
-        settings.getHybridCenterFileName(),
-        DefaultFiles::hybridCenterFile
+        settings.getFileName(HybridCenterFile),
+        DefaultFiles::getDefaultFileName(HybridCenterFile)
     );
 }
 
 TEST(TestOutputSettings, trajectoryFormatDefaultsToXyz)
 {
     OutputFileSettings settings;
-    EXPECT_EQ(settings.getTrajectoryFormat(), TrajectoryFormat::XYZ);
+    EXPECT_EQ(settings.get_trajFormat(), TrajectoryFormat::XYZ);
 
-    settings.setTrajectoryFormatByUser(TrajectoryFormat::EXTXYZ);
-    EXPECT_EQ(settings.getTrajectoryFormat(), TrajectoryFormat::EXTXYZ);
+    settings.set_trajFormatByUser(TrajectoryFormat::EXTXYZ);
+    EXPECT_EQ(settings.get_trajFormat(), TrajectoryFormat::EXTXYZ);
 }
 
 TEST(TestOutputSettings, extxyzFilenameFollowsPrefix)
 {
     OutputFileSettings settings;
-    settings.setFilePrefixByUser("run");
+    settings.set_filePrefixByUser("run");
     settings.finalize();
-    EXPECT_EQ(settings.getExtxyzFileName(), "run.extxyz");
-    EXPECT_EQ(settings.getH5mdFileName(), "run.h5md");
-    EXPECT_EQ(settings.getAseTrajFileName(), "run.ase.traj");
+    EXPECT_EQ(settings.getFileName(ExtXYZFile), "run.extxyz");
+    EXPECT_EQ(settings.getFileName(H5MDFile), "run.h5md");
+    EXPECT_EQ(settings.getFileName(ASEFile), "run.ase.traj");
 
     OutputFileSettings named;
-    named.setExtxyzFileNameByUser("water.extxyz");
-    named.setH5mdFileNameByUser("water.h5md");
-    named.setAseTrajFileNameByUser("water.ase.traj");
+    named.setFileNameByUser("water.extxyz", ExtXYZFile);
+    named.setFileNameByUser("water.h5md", H5MDFile);
+    named.setFileNameByUser("water.ase.traj", ASEFile);
     named.finalize();
-    EXPECT_EQ(named.getExtxyzFileName(), "water.extxyz");
-    EXPECT_EQ(named.getH5mdFileName(), "water.h5md");
-    EXPECT_EQ(named.getAseTrajFileName(), "water.ase.traj");
-    EXPECT_EQ(named.getRestartFileName(), "water.rst");
+    EXPECT_EQ(named.getFileName(ExtXYZFile), "water.extxyz");
+    EXPECT_EQ(named.getFileName(H5MDFile), "water.h5md");
+    EXPECT_EQ(named.getFileName(ASEFile), "water.ase.traj");
+    EXPECT_EQ(named.getFileName(RestartFile), "water.rst");
 }
