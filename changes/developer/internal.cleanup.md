@@ -5,3 +5,4 @@
 - make simulationBox being owned by value from engine along with other members and remove them from evaluator/optimizer 
 - remove engine deps from `RestartFileReader`
 - remove engine deps from `MoldescriptorReader`
+- remove engine deps from `TopologyFileReader`
