@@ -320,7 +320,7 @@ namespace engine
     {
         _writeOutput(
             outputSettings,
-            getSettings().timings.getStartingStepCount()
+            getSettings().timings.get_startingStepCount()
         );
     }
 
@@ -439,7 +439,7 @@ namespace engine
         const auto &jobType = getSettings().generalSettings.getJobtype();
         writeOutput(jobType, outputFileSettings);
 
-        const auto nSteps = getSettings().timings.getNumberOfSteps();
+        const auto nSteps = getSettings().timings.get_numberOfSteps();
 
         utilities::TerminalProgressBar bar(static_cast<int>(nSteps));
 
@@ -503,7 +503,7 @@ namespace engine
 
         if (!_converged)
         {
-            const auto nSteps = getSettings().timings.getNumberOfSteps();
+            const auto nSteps = getSettings().timings.get_numberOfSteps();
             _learningRateStrategy->updateLearningRate(getStep(), nSteps);
 
             if (!_learningRateStrategy->getErrorMessages().empty())

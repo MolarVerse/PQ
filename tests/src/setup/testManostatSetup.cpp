@@ -134,7 +134,7 @@ TEST_F(TestSetup, setupManostatSkipsNonMDJobs)
 
 TEST_F(TestSetup, setupManostatNone)
 {
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     setup::ManostatSetup manostatSetup(*_mdEngine);
@@ -153,7 +153,7 @@ TEST_F(TestSetup, setupManostatBerendsen)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     // The manostat's concrete type is picked by the factory when the engine
@@ -173,7 +173,7 @@ TEST_F(TestSetup, setupManostatNoneIsotropyDefaultsToIsotropic)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine   mdEngine(*_settings);
@@ -192,7 +192,7 @@ TEST_F(TestSetup, setupManostatSemiIsotropicBerendsen)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -210,7 +210,7 @@ TEST_F(TestSetup, setupManostatAnisotropicBerendsen)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -228,7 +228,7 @@ TEST_F(TestSetup, setupManostatFullAnisotropicBerendsen)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -248,7 +248,7 @@ TEST_F(TestSetup, setupManostatSStochasticRescaling)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -268,7 +268,7 @@ TEST_F(TestSetup, setupManostatSemiIsotropicSStochasticRescaling)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -288,7 +288,7 @@ TEST_F(TestSetup, setupManostatAnisotropicSStochasticRescaling)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -308,7 +308,7 @@ TEST_F(TestSetup, setupManostatFullAnisotropicSStochasticRescaling)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -387,7 +387,7 @@ TEST_F(TestSetup, setupManostatWithFixedAxis)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);

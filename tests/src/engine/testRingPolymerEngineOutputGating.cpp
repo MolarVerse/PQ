@@ -108,9 +108,9 @@ void TestRingPolymerEngineOutputGating::SetUp()
     _settings->generalSettings.setJobtypeByUser(JobType::RING_POLYMER_QM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_outputFrequencyByUser(1);
-    _settings->timings.setTimeStepByUser(0.5 * fs);
-    _settings->timings.setNumberOfStepsByUser(100U);
-    _settings->timings.setStartingTimeByUser(Time::zero());
+    _settings->timings.set_timeStepByUser(0.5 * fs);
+    _settings->timings.set_numberOfStepsByUser(100U);
+    _settings->timings.set_startingTimeByUser(Time::zero());
     _settings->finalize();
 
     _engine = std::make_unique<engine::RingPolymerQMMDEngine>(*_settings);

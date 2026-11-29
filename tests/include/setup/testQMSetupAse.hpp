@@ -54,7 +54,7 @@ inline void TestQMSetupAse::SetUp()
     const auto _ = std::remove("default.log");
     _settings.generalSettings.setJobtypeByUser(JobType::QM);
     _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
-    _settings.timings.setNumberOfStepsByUser(100U);
+    _settings.timings.set_numberOfStepsByUser(100U);
     _engine  = std::make_unique<engine::QMMDEngine>(_settings);
     _qmSetup = std::make_unique<setup::QMSetup>(*_engine, _settings);
 }

@@ -46,25 +46,12 @@ class TimingsSettings
     [[nodiscard]] Time calculateFinalSimulationTime() const;
     [[nodiscard]] Time calculateSimulationTimeOfRun() const;
 
-    /********************
-     * standard setters *
-     ********************/
-
-    void setTimeStepByUser(const Time& timeStep);
-    void setStartingStepCountByUser(size_t stepCount);
-    void setNumberOfStepsByUser(size_t numberOfSteps);
-    void setStartingTimeByUser(const Time& startingTime);
-
-    /********************
-     * standard getters *
-     ********************/
-
-    [[nodiscard]] const Time& getTimeStep() const;
-    [[nodiscard]] size_t      getStartingStepCount() const;
-    [[nodiscard]] size_t      getNumberOfSteps() const;
-    [[nodiscard]] const Time& getStartingTime() const;
-
     [[nodiscard]] bool isStartingTimeSet() const;
+
+    SETTING_GETTER_AND_SETTER_BY_USER(_timeStep);
+    SETTING_GETTER_AND_SETTER_BY_USER(_numberOfSteps);
+    SETTING_GETTER_AND_SETTER_BY_USER(_startingStepCount);
+    SETTING_GETTER_AND_SETTER_BY_USER(_startingTime);
 };
 
 #endif   // SETTINGS__TIMINGS_SETTINGS_HPP

@@ -70,8 +70,8 @@ TEST_F(TestSetup, setupOutputFilesOptJobUsesPrefixedFilesAndWritesLogHeader)
     cleanupPrefix();
     _settings->generalSettings.setJobtypeByUser(JobType::MM_OPT);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
-    _settings->timings.setTimeStepByUser(0.5 * fs);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_timeStepByUser(0.5 * fs);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     // the outputs get their final names when the engine is constructed
@@ -98,8 +98,8 @@ TEST_F(TestSetup, setupOutputFilesHybridPathAssignsCenterFile)
     cleanupPrefix();
     _settings->generalSettings.setJobtypeByUser(JobType::QMMM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
-    _settings->timings.setTimeStepByUser(0.5 * fs);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_timeStepByUser(0.5 * fs);
+    _settings->timings.set_numberOfStepsByUser(100U);
 
     _settings->finalize();
     engine::MMMDEngine      mdEngine(*_settings);
@@ -119,8 +119,8 @@ TEST_F(TestSetup, setupOutputFilesMDPathPreservesLegacyEnergyFormatByDefault)
     cleanupPrefix();
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
-    _settings->timings.setTimeStepByUser(0.5 * fs);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_timeStepByUser(0.5 * fs);
+    _settings->timings.set_numberOfStepsByUser(100U);
 
     _settings->finalize();
     engine::MMMDEngine      mdEngine(*_settings);
@@ -140,8 +140,8 @@ TEST_F(TestSetup, setupOutputFilesMDPathWritesEnabledMetadata)
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_includeOutputMetadataByUser(true);
-    _settings->timings.setTimeStepByUser(0.5 * fs);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_timeStepByUser(0.5 * fs);
+    _settings->timings.set_numberOfStepsByUser(100U);
 
     _settings->finalize();
     engine::MMMDEngine      mdEngine(*_settings);
@@ -177,7 +177,7 @@ TEST_F(TestSetup, setupOutputFilesCreatesNoTrajectoryFilesBeforeTheFirstFrame)
         _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
         _settings->outputFiles.set_filePrefixByUser(PREFIX);
         _settings->outputFiles.set_trajFormatByUser(format);
-        _settings->timings.setNumberOfStepsByUser(100U);
+        _settings->timings.set_numberOfStepsByUser(100U);
 
         _settings->finalize();
         engine::MMMDEngine      mdEngine(*_settings);
@@ -202,7 +202,7 @@ TEST_F(TestSetup, h5mdTrajectoryNeedsHdf5)
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_trajFormatByUser(TrajectoryFormat::H5MD);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     if (!out::H5mdOutput::available())
@@ -229,7 +229,7 @@ TEST_F(TestSetup, setupOutputFilesRPMDPathRunsWithoutThrowing)
     cleanupPrefix();
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
 
     _settings->finalize();
     engine::MMMDEngine      mdEngine(*_settings);

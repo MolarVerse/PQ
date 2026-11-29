@@ -452,11 +452,9 @@ namespace cli::detail
                  std::nullopt}
             );
         }
-        if (settings.thermostatSettings.getThermostatType() ==
+        if (settings.thermostatSettings.get_thermostatType() ==
                 ThermostatType::NOSE_HOOVER &&
-            utilities::isZero(
-                settings.noseHooverSettings.getNoseHooverCouplingFrequency()
-            ))
+            utilities::isZero(settings.noseHooverSettings.get_nhCouplingFreq()))
         {
             result.diagnostics.push_back(
                 {cli::ValidationSeverity::WARNING,
@@ -466,9 +464,9 @@ namespace cli::detail
             );
         }
 
-        if (settings.thermostatSettings.getThermostatType() ==
+        if (settings.thermostatSettings.get_thermostatType() ==
                 ThermostatType::LANGEVIN &&
-            utilities::isZero(settings.thermostatSettings.getFriction()))
+            utilities::isZero(settings.thermostatSettings.get_friction()))
         {
             result.diagnostics.push_back(
                 {cli::ValidationSeverity::WARNING,
@@ -519,7 +517,7 @@ cli::ValidationResult cli::validateInputFile(
         reader.validateInputConfiguration(settings);
         // only the kinetics are resolved here: a full Settings::finalize()
         // would also rewrite e.g. the qm_script into its full path
-        settings.kinetics.finalize(settings.timings.getNumberOfSteps());
+        settings.kinetics.finalize(settings.timings.get_numberOfSteps());
         settings.validate();
         detail::validateInputDependencies(settings);
         if (scope == ValidationScope::INSTALLED)

@@ -524,7 +524,7 @@ TEST_F(TestEnergyOutput, writeInfoNoseHooverActive)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
-    _settings->thermostatSettings.setThermostatTypeByUser(
+    _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::NOSE_HOOVER
     );
 
@@ -613,7 +613,9 @@ TEST_F(TestEnergyOutput, writeInfoQmmmSubtractsQMReferenceEnergy)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings->generalSettings.setJobtypeByUser(JobType::QMMM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
-    _settings->thermostatSettings.setThermostatTypeByUser(ThermostatType::NONE);
+    _settings->thermostatSettings.set_thermostatTypeByUser(
+        ThermostatType::NONE
+    );
 
     _infoOutput->write(100.0 * ps, *_physicalData, *_settings);
     _infoOutput->close();

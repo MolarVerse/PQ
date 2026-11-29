@@ -134,7 +134,7 @@ namespace benchInputReaders
 
         Settings settings;
         settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-        settings.timings.setTimeStepByUser(0.5 * fs);
+        settings.timings.set_timeStepByUser(0.5 * fs);
         settings.fileSettings.set_molDescriptorFileByUser(
             (directory / "moldescriptor.dat").string()
         );

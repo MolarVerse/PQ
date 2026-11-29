@@ -74,7 +74,7 @@ namespace setup
             if (outputFileSettings.get_includeOutputMetadata())
             {
                 const auto timeStep =
-                    _engine.getSettings().timings.getTimeStep();
+                    _engine.getSettings().timings.get_timeStep();
                 _engine.getEnergyOutput().writeHeader(timeStep);
                 mdEngine.getInstantEnergyOutput().writeHeader(timeStep);
             }

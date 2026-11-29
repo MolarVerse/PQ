@@ -126,7 +126,7 @@ TEST_F(TestEnergyOutput, columnHeaderMatchesDataAndInfo)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
     _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::Z);
-    _settings->thermostatSettings.setThermostatTypeByUser(
+    _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::NOSE_HOOVER
     );
     _settings->constraintSettings.activateDistanceConstraintsByUser();
@@ -436,7 +436,7 @@ TEST_F(TestEnergyOutput, noseHooverActive)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
-    _settings->thermostatSettings.setThermostatTypeByUser(
+    _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::NOSE_HOOVER
     );
 
@@ -483,7 +483,9 @@ TEST_F(TestEnergyOutput, qmmmActiveSubtractsQMReferenceEnergy)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings->generalSettings.setJobtypeByUser(JobType::QMMM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
-    _settings->thermostatSettings.setThermostatTypeByUser(ThermostatType::NONE);
+    _settings->thermostatSettings.set_thermostatTypeByUser(
+        ThermostatType::NONE
+    );
 
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
