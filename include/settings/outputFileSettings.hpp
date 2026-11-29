@@ -84,7 +84,7 @@ class OutputFileSettings
 
     void _register(const FileInfo &fileInfo);
 
-    [[nodiscard]] 
+    [[nodiscard]]
     std::vector<FileInfo> _getRequiredFiles(
         JobType jobType,
         bool    optimizeBeforeHessian
