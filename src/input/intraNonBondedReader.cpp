@@ -139,7 +139,8 @@ namespace input::intraNonBondedReader
     /**
      * @brief finds the molecule type either by string
      *
-     * @param id
+     * @param id the name of the molecule type
+     * @param simulationBox the simulation box that knows the molecule types
      * @return MolType
      *
      * @throws exc::IntraNonBondedException if the molecule type is not
@@ -201,7 +202,9 @@ namespace input::intraNonBondedReader
      *
      * The molecule section should end with "END" (case insensitive)
      *
-     * @param moleculeType
+     * @param moleculeType the molecule type of the section
+     * @param simulationBox the simulation box that knows the molecule types
+     * @param intraNonBonded the intra non bonded interactions that are filled
      *
      * @throws exc::IntraNonBondedException if the reference atom index
      * is out of range
