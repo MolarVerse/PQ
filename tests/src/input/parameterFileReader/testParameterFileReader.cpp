@@ -27,7 +27,6 @@
 #include "dihedralSection.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
-#include "forceFieldNonCoulomb.hpp"
 #include "forceFieldSettings.hpp"
 #include "improperDihedralSection.hpp"
 #include "jCouplingSection.hpp"
@@ -141,8 +140,9 @@ TEST_F(TestParameterFileReader, readFileNameEmpty)
     _settings.fileSettings = FileSettings{};
     EXPECT_THROW_MSG(
         input::parameterFile::readParameterFile(
-            *_engine,
-            _settings.potentialSettings
+            _settings,
+            *_processData,
+            _engine->getLogOutput()
         ),
         exc::InputFileException,
         "Parameter file needed for requested simulation setup"
@@ -160,11 +160,9 @@ TEST_F(TestParameterFileReader, readFileDoesNotExist)
         "data/parameterFileReader/doesNotExist.param"
     );
     auto reader = input::parameterFile::ParameterFileReader(
-        "data/parameterFileReader/doesNotExist.param",
-        *_engine,
-        _settings.potentialSettings
+        "data/parameterFileReader/doesNotExist.param"
     );
-    EXPECT_NO_THROW(reader.read());
+    EXPECT_NO_THROW(reader.read(*_processData));
     EXPECT_EQ(reader.getParameterFileSections().size(), 7);
 }
 
@@ -177,10 +175,7 @@ TEST_F(TestParameterFileReader, readParameterFile)
     _settings.fileSettings.set_parameterFileByUser(
         "data/parameterFileReader/param.param"
     );
-    _engine->getPotential()->makeNonCoulombPotential(
-        pot::ForceFieldNonCoulomb()
-    );
-    EXPECT_NO_THROW(_parameterFileReader->read());
+    EXPECT_NO_THROW(_parameterFileReader->read(*_processData));
 
     EXPECT_EQ(_parameterFileReader->getParameterFileSections().size(), 2);
 
@@ -199,12 +194,10 @@ TEST_F(TestParameterFileReader, readParameterFileDuplicateSection)
         "data/parameterFileReader/paramDuplicateSection.param"
     );
     auto reader = input::parameterFile::ParameterFileReader(
-        "data/parameterFileReader/paramDuplicateSection.param",
-        *_engine,
-        _settings.potentialSettings
+        "data/parameterFileReader/paramDuplicateSection.param"
     );
     EXPECT_THROW_MSG(
-        reader.read(),
+        reader.read(*_processData),
         exc::ParameterFileException,
         "Unknown or already parsed keyword \"BONDS\" in parameter file"
     );
@@ -220,12 +213,10 @@ TEST_F(TestParameterFileReader, readParameterFileUnknownSection)
         "data/parameterFileReader/paramUnknownSection.param"
     );
     auto reader = input::parameterFile::ParameterFileReader(
-        "data/parameterFileReader/paramUnknownSection.param",
-        *_engine,
-        _settings.potentialSettings
+        "data/parameterFileReader/paramUnknownSection.param"
     );
     EXPECT_THROW_MSG(
-        reader.read(),
+        reader.read(*_processData),
         exc::ParameterFileException,
         "Unknown or already parsed keyword \"N.A.\" in parameter file"
     );
@@ -240,15 +231,10 @@ TEST_F(TestParameterFileReader, readParameterFileWithComments)
     _settings.fileSettings.set_parameterFileByUser(
         "data/parameterFileReader/paramWithComments.param"
     );
-    _engine->getPotential()->makeNonCoulombPotential(
-        pot::ForceFieldNonCoulomb()
-    );
     auto reader = input::parameterFile::ParameterFileReader(
-        "data/parameterFileReader/paramWithComments.param",
-        *_engine,
-        _settings.potentialSettings
+        "data/parameterFileReader/paramWithComments.param"
     );
-    EXPECT_NO_THROW(reader.read());
+    EXPECT_NO_THROW(reader.read(*_processData));
     EXPECT_EQ(reader.getParameterFileSections().size(), 2);
 }
 
@@ -259,16 +245,14 @@ TEST_F(TestParameterFileReader, readParameterFileWithComments)
 TEST_F(TestParameterFileReader, readParameterFileFreeFunction)
 {
     _settings.forceFieldSettings.set_typeByUser(ForceFieldType::ON);
-    _engine->getPotential()->makeNonCoulombPotential(
-        pot::ForceFieldNonCoulomb()
-    );
     _settings.fileSettings.set_parameterFileByUser(
         "data/parameterFileReader/param.param"
     );
     EXPECT_NO_THROW(
         input::parameterFile::readParameterFile(
-            *_engine,
-            _settings.potentialSettings
+            _settings,
+            *_processData,
+            _engine->getLogOutput()
         )
     );
 }
@@ -278,8 +262,9 @@ TEST_F(TestParameterFileReader, nameNotSetButNotNeeded)
     _settings.forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     EXPECT_NO_THROW(
         input::parameterFile::readParameterFile(
-            *_engine,
-            _settings.potentialSettings
+            _settings,
+            *_processData,
+            _engine->getLogOutput()
         )
     );
 }

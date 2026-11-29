@@ -26,11 +26,13 @@
 #include <gtest/gtest.h>
 
 #include <filesystem>
+#include <memory>
 #include <string>
 
 #include "forceFieldNonCoulomb.hpp"
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
+#include "parameterFileSection.hpp"
 
 /**
  * @class TestParameterFileSection
@@ -44,6 +46,7 @@ class TestParameterFileSection : public ::testing::Test
     Settings                        _settings;
     std::unique_ptr<engine::Engine> _engine;
     std::string                     _parameterFileName = "param.param";
+    std::unique_ptr<input::parameterFile::ParamterFileProcessData> _processData;
 
     void SetUp() override;
 
@@ -66,6 +69,13 @@ inline void TestParameterFileSection::SetUp()
     _engine->getPotential()->makeNonCoulombPotential(
         pot::ForceFieldNonCoulomb()
     );
+
+    _processData =
+        std::make_unique<input::parameterFile::ParamterFileProcessData>(
+            *_engine->getForceField(),
+            _settings.potentialSettings,
+            _engine->getPotential()->getNonCoulombPotential()
+        );
 }
 
 inline void TestParameterFileSection::TearDown()
