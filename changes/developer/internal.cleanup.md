@@ -7,3 +7,4 @@
 - remove engine deps from `MoldescriptorReader`
 - remove engine deps from `TopologyFileReader`
 - remove engine deps from `ParameterFileReader`
+- remove engine deps from `IntraNonBondedFileReader`
