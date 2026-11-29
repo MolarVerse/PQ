@@ -31,6 +31,7 @@
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
 #include "topologyReader.hpp"
+#include "topologySection.hpp"
 
 /**
  * @class TestTopologyReader
@@ -41,9 +42,10 @@
 class TestTopologyReader : public ::testing::Test
 {
    protected:
-    Settings                                         _settings;
-    std::unique_ptr<engine::Engine>                  _engine;
-    std::unique_ptr<input::topology::TopologyReader> _topologyReader;
+    Settings                                              _settings;
+    std::unique_ptr<engine::Engine>                       _engine;
+    std::unique_ptr<input::topology::TopologyReader>      _topologyReader;
+    std::unique_ptr<input::topology::TopologyProcessData> _data;
 
     void SetUp() override;
 };
@@ -73,8 +75,12 @@ inline void TestTopologyReader::SetUp()
         "data/topologyReader/topology.top"
     );
     _topologyReader = std::make_unique<input::topology::TopologyReader>(
-        _settings.fileSettings.get_topologyFile(),
-        *_engine
+        _settings.fileSettings.get_topologyFile()
+    );
+    _data = std::make_unique<input::topology::TopologyProcessData>(
+        _engine->get_simulationBox(),
+        _engine->get_constraints(),
+        *_engine->getForceField()
     );
 }
 

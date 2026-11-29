@@ -45,8 +45,8 @@ namespace input::topology
        public:
         void processSection(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
+            size_t                    lineNumber,
+            TopologyProcessData      &processData
         ) override;
 
         [[nodiscard]] std::string keyword() override;

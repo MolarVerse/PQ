@@ -39,7 +39,7 @@ TEST_F(TestTopologySection, processSectionImproperDihedral)
 {
     std::vector<std::string> lineElements = {"1", "2", "3", "4", "7"};
     input::topology::ImproperDihedralSection improperDihedralSection;
-    improperDihedralSection.processSection(lineElements, *_engine, 0);
+    improperDihedralSection.processSection(lineElements, 0, *_data);
 
     const auto &improperDihedrals =
         _engine->getForceField()->getImproperDihedrals();
@@ -58,7 +58,7 @@ TEST_F(TestTopologySection, processSectionImproperDihedral)
 
     lineElements = {"1", "1", "2", "3", "4"};
     EXPECT_THROW_MSG(
-        improperDihedralSection.processSection(lineElements, *_engine, 0),
+        improperDihedralSection.processSection(lineElements, 0, *_data),
         exc::TopologyException,
         "Topology file improper dihedral section at line 0 - atoms cannot be "
         "the same!"
@@ -66,7 +66,7 @@ TEST_F(TestTopologySection, processSectionImproperDihedral)
 
     lineElements = {"1", "2", "7"};
     EXPECT_THROW_MSG(
-        improperDihedralSection.processSection(lineElements, *_engine, 0),
+        improperDihedralSection.processSection(lineElements, 0, *_data),
         exc::TopologyException,
         "Wrong number of arguments in topology file improper dihedral section "
         "at line 0 - number of elements has to be 5!"
