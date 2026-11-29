@@ -47,12 +47,14 @@ namespace out::h5md
         FLOAT64
     };
 
-    using AttributeValue = std::
-        variant<std::vector<int>, std::string, std::vector<std::string>>;
-    using DatasetValues = std::variant<std::vector<int>, std::vector<std::string>>;
+    using AttributeValue =
+        std::variant<std::vector<int>, std::string, std::vector<std::string>>;
+    using DatasetValues =
+        std::variant<std::vector<int>, std::vector<std::string>>;
 
     using ReadDataset = DatasetValues (*)(const Frame &frame);
-    using FillValues  = void (*)(const Frame &frame, std::vector<double> &values);
+    using FillValues =
+        void (*)(const Frame &frame, std::vector<double> &values);
 
     /**
      * @brief an attribute of a group or dataset
@@ -94,9 +96,9 @@ namespace out::h5md
     struct Group
     {
         std::string_view       path;
-        std::vector<Attribute> attributes{};
-        std::vector<Dataset>   datasets{};
-        std::vector<Element>   elements{};
+        std::vector<Attribute> attributes;
+        std::vector<Dataset>   datasets;
+        std::vector<Element>   elements;
     };
 
     /**
@@ -105,7 +107,7 @@ namespace out::h5md
     struct Series
     {
         std::string_view       name;
-        std::vector<Attribute> attributes{};
+        std::vector<Attribute> attributes;
     };
 
     /**
@@ -118,10 +120,20 @@ namespace out::h5md
         Series value;
     };
 
+    [[nodiscard]] DatasetValues species(const Frame &frame);
+    [[nodiscard]] DatasetValues atomNames(const Frame &frame);
+
+    void boxEdges(const Frame &frame, std::vector<double> &values);
+    void positions(const Frame &frame, std::vector<double> &values);
+    void velocities(const Frame &frame, std::vector<double> &values);
+    void forces(const Frame &frame, std::vector<double> &values);
+    void charges(const Frame &frame, std::vector<double> &values);
+    void potentialEnergy(const Frame &frame, std::vector<double> &values);
+
     [[nodiscard]] std::vector<Group> fileGroups();
     [[nodiscard]] std::vector<Group> frameGroups();
 
-    [[nodiscard]] ElementSeries            elementSeries(const Element &element);
+    [[nodiscard]] ElementSeries elementSeries(const Element &element);
     [[nodiscard]] std::vector<std::size_t> frameShape(
         const Element &element,
         std::size_t    nAtoms

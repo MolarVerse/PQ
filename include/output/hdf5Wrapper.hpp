@@ -108,7 +108,7 @@ namespace out::hdf5
     );
 
     void writeAttributes(
-        hid_t                                 object,
+        hid_t                               object,
         const std::vector<h5md::Attribute> &attributes
     );
     void writeDataset(

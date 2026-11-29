@@ -211,7 +211,7 @@ namespace out
      * @param shape
      */
     void AseTrajOutput::_addBuffer(
-        json::JsonObject                &object,
+        json::JsonObject               &object,
         std::string_view                key,
         const std::vector<std::size_t> &shape
     )

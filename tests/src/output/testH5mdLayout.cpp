@@ -27,7 +27,6 @@
 #include <memory>
 #include <string>
 #include <string_view>
-#include <variant>
 #include <vector>
 
 #include "atom.hpp"
@@ -123,10 +122,7 @@ TEST(TestH5mdLayout, fillsElementValuesInTheirUnits)
         fill(groups, "edges", frame),
         {10.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 12.0}
     );
-    expectNear(
-        fill(groups, "position", frame),
-        {2.0, 2.0, 3.0, 0.0, 0.0, 0.0}
-    );
+    expectNear(fill(groups, "position", frame), {2.0, 2.0, 3.0, 0.0, 0.0, 0.0});
     expectNear(
         fill(groups, "velocity", frame),
         {0.01, 0.02, 0.03, 0.0, 0.0, 0.0}
@@ -154,7 +150,10 @@ TEST(TestH5mdLayout, readsDatasetsOfTheFirstFrame)
             const auto values = dataset.read(frame);
             if (dataset.name == "species")
             {
-                EXPECT_EQ(std::get<std::vector<int>>(values), (std::vector{8, 0}));
+                EXPECT_EQ(
+                    std::get<std::vector<int>>(values),
+                    (std::vector{8, 0})
+                );
             }
             else
             {
@@ -208,7 +207,10 @@ TEST(TestH5mdLayout, describesElementSeries)
         .fill        = nullptr
     };
 
-    EXPECT_EQ(out::h5md::frameShape(element, 4), (std::vector<std::size_t>{4, 3}));
+    EXPECT_EQ(
+        out::h5md::frameShape(element, 4),
+        (std::vector<std::size_t>{4, 3})
+    );
 
     auto box        = element;
     box.perAtom     = false;

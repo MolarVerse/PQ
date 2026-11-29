@@ -36,94 +36,136 @@
 
 namespace out::h5md
 {
-    namespace
+    /**
+     * @brief atomic number of each atom, 0 for dummy atoms
+     *
+     * @param frame
+     *
+     * @return DatasetValues
+     */
+    DatasetValues species(const Frame &frame)
     {
-        DatasetValues species(const Frame &frame)
+        std::vector<int> numbers;
+        numbers.reserve(frame.atoms.size());
+        for (const auto &atom : frame.atoms)
         {
-            std::vector<int> numbers;
-            numbers.reserve(frame.atoms.size());
-            for (const auto &atom : frame.atoms)
-            {
-                numbers.push_back(atomicNumber(atom.name));
-            }
-
-            return numbers;
+            numbers.push_back(atomicNumber(atom.name));
         }
 
-        DatasetValues atomNames(const Frame &frame)
-        {
-            std::vector<std::string> names;
-            names.reserve(frame.atoms.size());
-            for (const auto &atom : frame.atoms)
-            {
-                names.push_back(atom.name);
-            }
+        return numbers;
+    }
 
-            return names;
+    /**
+     * @brief PQ atom name of each atom
+     *
+     * @param frame
+     *
+     * @return DatasetValues
+     */
+    DatasetValues atomNames(const Frame &frame)
+    {
+        std::vector<std::string> names;
+        names.reserve(frame.atoms.size());
+        for (const auto &atom : frame.atoms)
+        {
+            names.push_back(atom.name);
         }
 
-        // box vectors as rows
-        void boxEdges(const Frame &frame, std::vector<double> &values)
-        {
-            values = linalg::transpose(frame.box->getBoxMatrix())
-                         .numerical_value_in(angstrom)
-                         .toStdVector();
-        }
+        return names;
+    }
 
-        // wrapped into the box
-        void positions(const Frame &frame, std::vector<double> &values)
-        {
-            values.clear();
-            for (const auto &atom : frame.atoms)
-            {
-                const auto position =
-                    frame.box->wrapPositionIntoBox(atom.position)
-                        .numerical_value_in(angstrom);
-                values.insert(values.end(), position.begin(), position.end());
-            }
-        }
+    /**
+     * @brief box vectors as rows in Angstrom
+     *
+     * @param frame
+     * @param values
+     */
+    void boxEdges(const Frame &frame, std::vector<double> &values)
+    {
+        values = linalg::transpose(frame.box->getBoxMatrix())
+                     .numerical_value_in(angstrom)
+                     .toStdVector();
+    }
 
-        void velocities(const Frame &frame, std::vector<double> &values)
+    /**
+     * @brief positions wrapped into the box in Angstrom
+     *
+     * @param frame
+     * @param values
+     */
+    void positions(const Frame &frame, std::vector<double> &values)
+    {
+        values.clear();
+        for (const auto &atom : frame.atoms)
         {
-            values.clear();
-            for (const auto &atom : frame.atoms)
-            {
-                const auto velocity =
-                    atom.velocity.numerical_value_in(angstrom / fs);
-                values.insert(values.end(), velocity.begin(), velocity.end());
-            }
+            const auto position = frame.box->wrapPositionIntoBox(atom.position)
+                                      .numerical_value_in(angstrom);
+            values.insert(values.end(), position.begin(), position.end());
         }
+    }
 
-        void forces(const Frame &frame, std::vector<double> &values)
+    /**
+     * @brief velocities in Angstrom fs-1
+     *
+     * @param frame
+     * @param values
+     */
+    void velocities(const Frame &frame, std::vector<double> &values)
+    {
+        values.clear();
+        for (const auto &atom : frame.atoms)
         {
-            values.clear();
-            for (const auto &atom : frame.atoms)
-            {
-                const auto force =
-                    atom.force.numerical_value_in(kcal_per_mol / angstrom);
-                values.insert(values.end(), force.begin(), force.end());
-            }
+            const auto velocity =
+                atom.velocity.numerical_value_in(angstrom / fs);
+            values.insert(values.end(), velocity.begin(), velocity.end());
         }
+    }
 
-        void charges(const Frame &frame, std::vector<double> &values)
+    /**
+     * @brief forces in kcal mol-1 Angstrom-1
+     *
+     * @param frame
+     * @param values
+     */
+    void forces(const Frame &frame, std::vector<double> &values)
+    {
+        values.clear();
+        for (const auto &atom : frame.atoms)
         {
-            values.clear();
-            for (const auto &atom : frame.atoms)
-            {
-                values.push_back(
-                    atom.charge.numerical_value_in(elementary_charge)
-                );
-            }
+            const auto force =
+                atom.force.numerical_value_in(kcal_per_mol / angstrom);
+            values.insert(values.end(), force.begin(), force.end());
         }
+    }
 
-        void potentialEnergy(const Frame &frame, std::vector<double> &values)
+    /**
+     * @brief partial charges in e
+     *
+     * @param frame
+     * @param values
+     */
+    void charges(const Frame &frame, std::vector<double> &values)
+    {
+        values.clear();
+        for (const auto &atom : frame.atoms)
         {
-            values.assign(
-                1,
-                frame.potentialEnergy.numerical_value_in(kcal_per_mol)
-            );
+            values.push_back(atom.charge.numerical_value_in(elementary_charge));
         }
-    }   // namespace
+    }
+
+    /**
+     * @brief potential energy in kcal mol-1
+     *
+     * @param frame
+     * @param values
+     */
+    void potentialEnergy(const Frame &frame, std::vector<double> &values)
+    {
+        values.assign(
+            1,
+            frame.potentialEnergy.numerical_value_in(kcal_per_mol)
+        );
+    }
 
     /**
      * @brief groups written when the file is opened: H5MD version, author
@@ -183,23 +225,26 @@ namespace out::h5md
                    .perAtom     = true,
                    .spatialAxes = 0,
                    .fill        = charges}}},
-            {.path       = "particles/all/box",
-             .attributes = {{.name = "dimension", .value = std::vector{3}},
-                            {.name  = "boundary",
-                             .value = std::vector<std::string>(3, "periodic")}},
-             .elements   = {{.name        = "edges",
-                             .unit        = "Angstrom",
-                             .precision   = Precision::FLOAT64,
-                             .perAtom     = false,
-                             .spatialAxes = 2,
-                             .fill        = boxEdges}}},
-            {.path     = "observables",
-             .elements = {{.name        = "potential_energy",
-                           .unit        = "kcal mol-1",
-                           .precision   = Precision::FLOAT64,
-                           .perAtom     = false,
-                           .spatialAxes = 0,
-                           .fill        = potentialEnergy}}},
+            {.path = "particles/all/box",
+             .attributes =
+                 {{.name = "dimension", .value = std::vector{3}},
+                  {.name  = "boundary",
+                   .value = std::vector<std::string>(3, "periodic")}},
+             .elements =
+                 {{.name        = "edges",
+                   .unit        = "Angstrom",
+                   .precision   = Precision::FLOAT64,
+                   .perAtom     = false,
+                   .spatialAxes = 2,
+                   .fill        = boxEdges}}},
+            {.path = "observables",
+             .elements =
+                 {{.name        = "potential_energy",
+                   .unit        = "kcal mol-1",
+                   .precision   = Precision::FLOAT64,
+                   .perAtom     = false,
+                   .spatialAxes = 0,
+                   .fill        = potentialEnergy}}},
             {.path     = "parameters",
              .datasets = {{.name = "atom_names", .read = atomNames}}},
         };
@@ -218,11 +263,15 @@ namespace out::h5md
 
         return {
             .step = {.name = "step"},
-            .time = {.name       = "time",
-                     .attributes = {{.name = unit, .value = std::string{"fs"}}}},
-            .value =
-                {.name       = "value",
-                 .attributes = {{.name = unit, .value = std::string{element.unit}}}},
+            .time =
+                {.name       = "time",
+                 .attributes = {{.name = unit, .value = std::string{"fs"}}}},
+            .value = {
+                .name       = "value",
+                .attributes = {
+                    {.name = unit, .value = std::string{element.unit}}
+                }
+            },
         };
     }
 

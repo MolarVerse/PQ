@@ -621,12 +621,7 @@ namespace out::hdf5
         Shape                      frameShape
     )
         : _group(createGroup(parent, name)),
-          _step(
-              _group.get(),
-              std::string{series.step.name},
-              H5T_STD_I64LE,
-              {}
-          ),
+          _step(_group.get(), std::string{series.step.name}, H5T_STD_I64LE, {}),
           _time(
               _group.get(),
               std::string{series.time.name},

@@ -41,11 +41,11 @@ TEST(TestJsonObject, writesMembersInOrder)
     out::json::JsonObject inner;
     inner.addString("name", R"(a"b\c)");
 
-    const std::vector<std::size_t>      shape{1, 2};
-    const std::vector<std::size_t>      empty;
-    const std::vector<std::string>      names{"O", "H"};
-    const std::vector<double>           numbers{0.5, -2.0};
-    const std::array                    pbc{true, false};
+    const std::vector<std::size_t>           shape{1, 2};
+    const std::vector<std::size_t>           empty;
+    const std::vector<std::string>           names{"O", "H"};
+    const std::vector<double>                numbers{0.5, -2.0};
+    const std::array                         pbc{true, false};
     const std::vector<out::json::JsonObject> objects{inner, {}};
 
     out::json::JsonObject object;
