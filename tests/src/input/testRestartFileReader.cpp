@@ -74,8 +74,8 @@ TEST_F(TestRstFileReader, determineSection)
 TEST_F(TestRstFileReader, rstFileReading)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-    _settings.timings.setTimeStepByUser(0.5 * fs);
-    _settings.timings.setNumberOfStepsByUser(100);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
@@ -106,8 +106,8 @@ TEST_F(TestRstFileReader, rstFileReading)
 TEST_F(TestRstFileReader, startFileWithoutAtomsIsRefused)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-    _settings.timings.setTimeStepByUser(0.5 * fs);
-    _settings.timings.setNumberOfStepsByUser(100);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100);
 
     const std::string filename = "start_file_without_atoms.rst";
 
@@ -144,9 +144,9 @@ TEST_F(TestRstFileReader, startFileWithoutAtomsIsRefused)
 TEST_F(TestRstFileReader, writeStepInfoMD)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-    _settings.timings.setTimeStepByUser(0.5 * fs);
-    _settings.timings.setNumberOfStepsByUser(100);
-    _settings.timings.setStartingTimeByUser(2 * ps);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100);
+    _settings.timings.set_startingTimeByUser(2 * ps);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
@@ -199,7 +199,7 @@ TEST_F(TestRstFileReader, writeStepInfoMD)
 TEST_F(TestRstFileReader, writeStepInfoOpt)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
-    _settings.timings.setNumberOfStepsByUser(100);
+    _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
@@ -257,8 +257,8 @@ namespace
 TEST_F(TestRstFileReader, readsMetaData)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-    _settings.timings.setTimeStepByUser(0.5 * fs);
-    _settings.timings.setNumberOfStepsByUser(100);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
@@ -287,7 +287,7 @@ TEST_F(TestRstFileReader, readsMetaData)
         _settings.generalSettings.getRestartVersion(),
         SemVer::from_string("v1.2.3")
     );
-    EXPECT_EQ(_settings.timings.getStartingStepCount(), 1232);
+    EXPECT_EQ(_settings.timings.get_startingStepCount(), 1232);
 
     ASSERT_TRUE(std::remove(filename.c_str()) == 0);
 }
@@ -299,8 +299,8 @@ TEST_F(TestRstFileReader, readsMetaData)
 TEST_F(TestRstFileReader, noMetaDataKeepsVersionInvalid)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-    _settings.timings.setTimeStepByUser(0.5 * fs);
-    _settings.timings.setNumberOfStepsByUser(100);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
@@ -329,8 +329,8 @@ TEST_F(TestRstFileReader, noMetaDataKeepsVersionInvalid)
 TEST_F(TestRstFileReader, malformedMetaDataThrows)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-    _settings.timings.setTimeStepByUser(0.5 * fs);
-    _settings.timings.setNumberOfStepsByUser(100);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
