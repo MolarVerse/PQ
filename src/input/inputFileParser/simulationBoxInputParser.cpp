@@ -22,7 +22,6 @@
 
 #include "simulationBoxInputParser.hpp"
 
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "potentialSettings.hpp"
@@ -37,8 +36,7 @@ namespace input
      * @brief Construct a new Input File Parser Simulation Box:: Input File
      * Parser Simulation Box object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) rcoulomb "<double>" 2)
+     * @details following keywords are registered: 1) rcoulomb "<double>" 2)
      * density
      * "<double>"
      *
@@ -75,7 +73,7 @@ namespace input
         const auto setValue = [this](double value)
         { _potentialSettings->setCoulombRadiusCutoffByUser(value * angstrom); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -83,7 +81,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -106,7 +103,7 @@ namespace input
             );
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -114,7 +111,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -132,7 +128,7 @@ namespace input
         const auto setValue = [settings = _settings](double value)
         { settings->set_densityByUser(value * kg_per_litre); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -140,7 +136,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -159,7 +154,7 @@ namespace input
         const auto setValue = [settings = _settings](InitVelocities value)
         { settings->set_initializeVelocitiesByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<InitVelocities>{
                 .metadata     = metaData,
                 .defaultValue = InitVelocities::FALSE,
@@ -167,7 +162,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
 }   // namespace input

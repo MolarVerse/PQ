@@ -24,8 +24,6 @@
 #define INPUT__INPUT_FILE_PARSER__INPUT_FILE_PARSER_HPP
 
 #include <cstddef>
-#include <functional>
-#include <map>
 #include <string>
 
 #include "inputRegistry.hpp"
@@ -45,15 +43,7 @@ namespace input
     {
         friend class ::TestInputFileReader;
 
-       public:
-        using ParseFunc =
-            std::function<void(const std::vector<std::string> &, const size_t)>;
-
        private:
-        std::map<std::string, ParseFunc> _keywordFuncMap;
-        std::map<std::string, bool>      _keywordRequiredMap;
-        std::map<std::string, int>       _keywordCountMap;
-
         InputRegistry _registry;
 
        public:
@@ -67,16 +57,11 @@ namespace input
         InputFileParser &operator=(const InputFileParser &) = default;
         InputFileParser &operator=(InputFileParser &&)      = default;
 
-        void addKeyword(const std::string &, ParseFunc, bool);
-
-        [[nodiscard]] std::map<std::string, bool> getKeywordRequiredMap() const;
-        [[nodiscard]] std::map<std::string, int>  getKeywordCountMap() const;
-        [[nodiscard]] std::map<std::string, ParseFunc> getKeywordFuncMap(
-        ) const;
-
-       protected:
         [[nodiscard]]
-        InputRegistry &_getRegistry();
+        InputRegistry &getRegistry();
+
+        [[nodiscard]]
+        const InputRegistry &getRegistry() const;
 
        private:
         void _clear();

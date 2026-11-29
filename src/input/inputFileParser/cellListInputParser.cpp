@@ -28,7 +28,6 @@
 #include <string>
 
 #include "generalSettings.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyRegistry.hpp"
 #include "rangeValidator.hpp"
 
@@ -39,8 +38,7 @@ namespace input
      * @brief Construct a new Input File Parser Cell List:: Input File Parser
      * Cell List object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) cell-list "<on/off>"
+     * @details following keywords are registered: 1) cell-list "<on/off>"
      * 2) cell-number "<size_t>"
      *
      */
@@ -78,13 +76,12 @@ namespace input
                 _generalSettings->deactivateCellListByUser();
         };
 
-        auto &key = _getRegistry().registerKey<bool>(KeyRegistry<bool>{
+        getRegistry().registerKey<bool>(KeyRegistry<bool>{
             .metadata     = metaData,
             .defaultValue = defaultValue,
             .onSet        = setValue
         });
 
-        addKeyword(std::string("cell-list"), adapt(key), false);
     }
 
     /**
@@ -112,13 +109,12 @@ namespace input
 
         const auto validator = RangeValidator<size_t>(1, std::nullopt);
 
-        auto &key = _getRegistry().registerKey<size_t>(KeyRegistry<size_t>{
+        getRegistry().registerKey<size_t>(KeyRegistry<size_t>{
             .metadata     = metaData,
             .defaultValue = defaultValue,
             .onSet        = setValue,
             .validators   = {makeShared(validator)}
         });
 
-        addKeyword(std::string("cell-number"), adapt(key), false);
     }
 }   // namespace input

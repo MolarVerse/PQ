@@ -23,7 +23,6 @@
 #include "hessianInputParser.hpp"
 
 #include "hessianSettings.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "rangeValidator.hpp"
@@ -58,7 +57,7 @@ namespace input
             [_hessianSettings = _hessianSettings](double value)
         { _hessianSettings->set_displacementByUser(value * angstrom); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -66,7 +65,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HessianInputParser::addOptimizeBeforeHessianKey()
@@ -82,11 +80,10 @@ namespace input
         const auto setValue = [_hessianSettings = _hessianSettings](bool value)
         { _hessianSettings->set_optimizeBeforeHessianByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<bool>{.metadata = metaData, .onSet = setValue}
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HessianInputParser::addBuilderKey()
@@ -101,14 +98,13 @@ namespace input
             [_hessianSettings = _hessianSettings](HessianBuilderType value)
         { _hessianSettings->set_builderByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<HessianBuilderType>{
                 .metadata = metaData,
                 .onSet    = setValue
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
 }   // namespace input

@@ -41,7 +41,7 @@ TEST_F(TestInputFileReader, parseCellListActivated)
 {
     GeneralSettings            generalSettings;
     input::CellListInputParser parser(generalSettings);
-    const auto                 funcMap = parser.getKeywordFuncMap();
+    const auto                 funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("cell_list"));
     const auto& parseFunc = funcMap.at("cell_list");
 
@@ -76,7 +76,7 @@ TEST_F(TestInputFileReader, numberOfCells)
 {
     GeneralSettings            generalSettings;
     input::CellListInputParser parser(generalSettings);
-    const auto                 funcMap = parser.getKeywordFuncMap();
+    const auto                 funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("cell_number"));
     const auto& parseFunc = funcMap.at("cell_number");
 

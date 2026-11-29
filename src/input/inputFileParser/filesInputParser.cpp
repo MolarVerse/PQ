@@ -26,7 +26,6 @@
 
 #include "fileSettings.hpp"
 #include "generalSettings.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyRegistry.hpp"
 
 namespace input
@@ -40,28 +39,19 @@ namespace input
          * @tparam T The type of the file
          * @param metaData The metadata for the key
          * @param setValue The function to set the value
-         * @param parser The input file parser
          * @param registry The key registry
-         * @param isRequired Flag indicating whether the key is required
          */
         template <typename T>
         void addFileKeywordImpl(
             const KeyMetadata &metaData,
             const auto        &setValue,
-            auto              &parser,
-            auto              &registry,
-            bool               isRequired
+            auto              &registry
         )
         {
             auto keyRegistry = [&, metaData, setValue]<typename U>()
             { return KeyRegistry<U>{.metadata = metaData, .onSet = setValue}; };
 
-            parser.addKeyword(
-                metaData.name,
-                adapt(registry.registerKey(keyRegistry.template operator()<T>())
-                ),
-                isRequired
-            );
+            registry.registerKey(keyRegistry.template operator()<T>());
         }
 
         /**
@@ -70,9 +60,7 @@ namespace input
          *
          * @param metaData The metadata for the key
          * @param setValue The function to set the value
-         * @param parser The input file parser
          * @param registry The key registry
-         * @param isRequired Flag indicating whether the key is required
          * @param validateFilePaths Flag indicating whether to validate file
          * paths
          *
@@ -80,31 +68,17 @@ namespace input
         void addFileKeyword(
             const KeyMetadata &metaData,
             const auto        &setValue,
-            auto              &parser,
             auto              &registry,
-            bool               isRequired,
             bool               validateFilePaths
         )
         {
             if (!validateFilePaths)
             {
-                addFileKeywordImpl<std::string>(
-                    metaData,
-                    setValue,
-                    parser,
-                    registry,
-                    isRequired
-                );
+                addFileKeywordImpl<std::string>(metaData, setValue, registry);
             }
             else
             {
-                addFileKeywordImpl<mstd::File>(
-                    metaData,
-                    setValue,
-                    parser,
-                    registry,
-                    isRequired
-                );
+                addFileKeywordImpl<mstd::File>(metaData, setValue, registry);
             }
         }
     }   // namespace
@@ -113,11 +87,10 @@ namespace input
      * @brief Construct a new Input File Parser Non Coulomb Type:: Input File
      * Parser Non Coulomb Type object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) intra-nonBonded_file
+     * @details following keywords are registered: 1) intra-nonBonded_file
      * "<string>" 2) topology_file "<string>" 3) parameter_file "<string>" 4)
      * start_file
-     * "<string>" (required) 5) rpmd_start_file "<string>" 6) moldescriptor_file
+     * "<string>" 5) rpmd_start_file "<string>" 6) moldescriptor_file
      * "<string>" 7) guff_path "<string>" (deprecated) 8) guff_file "<string>"
      * 9) mshake_file "<string>" 10) dftb_file "<string>" 11) turbomole_file
      * "<string>"
@@ -176,14 +149,7 @@ namespace input
                 _fileSettings->set_intraNonBondedFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -207,14 +173,7 @@ namespace input
                 _fileSettings->set_topologyFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -238,14 +197,7 @@ namespace input
                 _fileSettings->set_parameterFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -271,14 +223,7 @@ namespace input
                 _fileSettings->set_startFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            true,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -308,14 +253,7 @@ namespace input
             }
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -341,14 +279,7 @@ namespace input
                 _fileSettings->set_molDescriptorFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -374,14 +305,7 @@ namespace input
                 _fileSettings->set_guffDatFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -407,14 +331,7 @@ namespace input
                 _fileSettings->set_mShakeFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -440,14 +357,7 @@ namespace input
                 _fileSettings->set_dftbFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -473,14 +383,7 @@ namespace input
                 _fileSettings->set_tmFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -506,14 +409,7 @@ namespace input
                 _fileSettings->set_orcaFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -531,9 +427,8 @@ namespace input
             "instead."
         );
 
-        _getRegistry().registerDeprecatedKey(deprecatedKey);
+        getRegistry().registerDeprecatedKey(deprecatedKey);
 
-        addKeyword(deprecatedKey.getKey(), adapt(deprecatedKey), false);
     }
 
 }   // namespace input

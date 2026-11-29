@@ -22,7 +22,6 @@
 
 #include "virialInputParser.hpp"
 
-#include "inputKeyAdapter.hpp"
 #include "keyRegistry.hpp"
 #include "manostatSettings.hpp"
 
@@ -33,8 +32,8 @@ namespace input
      * @brief Construct a new Input File Parser Virial:: Input File Parser
      * Virial object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) virial "<molecular/atomic>"
+     * @details following keywords are registered: 1) virial
+     * "<molecular/atomic>"
      */
     VirialInputParser::VirialInputParser(ManostatSettings& manostatSettings)
         : _manostatSettings(manostatSettings)
@@ -58,7 +57,7 @@ namespace input
         const auto onSet = [this](VirialType virial)
         { _manostatSettings->set_virialByUser(virial); };
 
-        auto& key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<VirialType>{
                 .metadata     = metaData,
                 .defaultValue = VirialType::MOLECULAR,
@@ -66,7 +65,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
 }   // namespace input

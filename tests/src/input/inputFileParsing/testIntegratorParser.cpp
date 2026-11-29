@@ -48,7 +48,7 @@ TEST_F(TestInputFileReader, testParseIntegrator)
         _settings.referenceSettings,
         _settings.generalSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("integrator"));
     const auto &parseFunc = funcMap.at("integrator");
 

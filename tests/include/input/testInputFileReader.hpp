@@ -25,13 +25,77 @@
 
 #include <gtest/gtest.h>
 
+#include <cstddef>
 #include <cstdio>
+#include <functional>
+#include <stdexcept>
 #include <string>
+#include <vector>
 
 #include "inputConverter.hpp"
 #include "inputFileParser.hpp"
 #include "inputFileReader.hpp"
 #include "settings.hpp"
+
+/**
+ * @class KeywordFuncs
+ *
+ * @brief the keywords of an input file parser, each with a function that parses
+ * a line of that keyword through the registry of the parser
+ *
+ */
+class KeywordFuncs
+{
+   public:
+    using ParseLine =
+        std::function<void(const std::vector<std::string> &, std::size_t)>;
+
+   private:
+    input::InputFileParser *_inputFileParser;
+
+   public:
+    explicit KeywordFuncs(input::InputFileParser &inputFileParser)
+        : _inputFileParser(&inputFileParser)
+    {
+    }
+
+    [[nodiscard]] bool contains(const std::string &keyword) const
+    {
+        return _inputFileParser->getRegistry().contains(keyword);
+    }
+
+    [[nodiscard]] ParseLine at(const std::string &keyword) const
+    {
+        if (!contains(keyword))
+        {
+            throw std::out_of_range("unknown keyword " + keyword);
+        }
+
+        auto *inputFileParser = _inputFileParser;
+
+        // the keyword decides which key parses the line, whatever the first
+        // element of the line is
+        return [inputFileParser, keyword](
+                   std::vector<std::string> lineElements,
+                   std::size_t              lineNumber
+               )
+        {
+            lineElements[0] = keyword;
+            inputFileParser->getRegistry().parseLine(lineElements, lineNumber);
+        };
+    }
+};
+
+/**
+ * @brief the keywords of an input file parser with their parse functions
+ *
+ * @param inputFileParser the parser
+ * @return KeywordFuncs
+ */
+inline KeywordFuncs keywordFuncs(input::InputFileParser &inputFileParser)
+{
+    return KeywordFuncs(inputFileParser);
+}
 
 /**
  * @class TestInputFileReader

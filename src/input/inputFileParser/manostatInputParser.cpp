@@ -25,7 +25,6 @@
 #include <optional>
 
 #include "defaults.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "manostatSettings.hpp"
 #include "rangeValidator.hpp"
@@ -38,8 +37,7 @@ namespace input
      * @brief Construct a new Input File Parser Manostat:: Input File Parser
      * Manostat object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) manostat "<string>" 2)
+     * @details following keywords are registered: 1) manostat "<string>" 2)
      * pressure
      * "<double>" (only required if manostat is not none) 3) p_relaxation
      * "<double>" 4) compressibility "<double>"
@@ -73,7 +71,7 @@ namespace input
         const auto setValue = [this](ManostatType manostatType)
         { _manostatSettings->set_manostatTypeByUser(manostatType); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<ManostatType>{
                 .metadata     = metaData,
                 .defaultValue = ManostatType::NONE,
@@ -81,7 +79,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -104,7 +101,7 @@ namespace input
 
         const RangeValidator<double> validator{std::nullopt, std::nullopt};
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -112,7 +109,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -136,7 +132,7 @@ namespace input
 
         const auto defaultValue = 1.0;
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata     = metaData,
                 .defaultValue = defaultValue,
@@ -145,7 +141,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -175,7 +170,7 @@ namespace input
         const auto defaultValue =
             defaults::COMPRESSIBILITY_WATER_DEFAULT.numerical_value_in(per_bar);
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata     = metaData,
                 .defaultValue = defaultValue,
@@ -184,7 +179,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -207,7 +201,7 @@ namespace input
         const auto setValue = [this](Isotropy isotropy)
         { _manostatSettings->set_isotropyByUser(isotropy); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<Isotropy>{
                 .metadata     = metaData,
                 .defaultValue = Isotropy::ISOTROPIC,
@@ -216,7 +210,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -235,7 +228,7 @@ namespace input
         const auto setValue = [this](FixedAxis fixedAxis)
         { _manostatSettings->set_fixedAxisByUser(fixedAxis); };
 
-        auto &fixedAxisKey = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<FixedAxis>{
                 .metadata     = metaData,
                 .defaultValue = FixedAxis::NONE,
@@ -243,7 +236,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(fixedAxisKey), false);
     }
 
 }   // namespace input

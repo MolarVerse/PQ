@@ -23,7 +23,6 @@ add_library(inputFileParser
     timingsInputParser.cpp
     virialInputParser.cpp
 
-    inputKeyAdapter.cpp
     inputRegistry.cpp
     inputConverter.cpp
     parserUtils.cpp

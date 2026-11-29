@@ -754,3 +754,46 @@ TEST(TestInputRegistry, dictionaryKeyOfIntegers)
             input::Converter<Dictionary>::describeDomain({})
     );
 }
+
+/**
+ * @brief keys are registered and looked up under their normalized name, so a
+ * key declared with dashes is found with "_" and in any case, and a deprecated
+ * key is known to the registry and reported when it is used
+ */
+TEST(TestInputRegistry, keysAreLookedUpByTheirNormalizedName)
+{
+    input::InputRegistry registry;
+
+    auto &key = registry.registerKey<double>(input::KeyRegistry<double>{
+        .metadata = input::KeyMetadata{
+            .name        = "cell-width",
+            .title       = "Cell width",
+            .description = "",
+            .unit        = ""
+        }
+    });
+    registry.registerDeprecatedKey(
+        input::DeprecatedInputKey("old-key", "Use cell-width instead.")
+    );
+
+    EXPECT_TRUE(registry.contains("cell_width"));
+    EXPECT_TRUE(registry.contains("Cell-Width"));
+    EXPECT_TRUE(registry.contains("old_key"));
+    EXPECT_FALSE(registry.contains("bogus"));
+
+    EXPECT_FALSE(registry.isSet("cell_width"));
+    registry.parseLine({"Cell-Width", "=", "2.5"}, 1);
+    EXPECT_TRUE(registry.isSet("cell-width"));
+    EXPECT_EQ(key.value(), 2.5);
+
+    // a deprecated key is never "set": using it throws
+    EXPECT_FALSE(registry.isSet("old_key"));
+    EXPECT_THROW_MSG(
+        registry.parseLine({"old-key", "=", "1"}, 7),
+        exc::InputFileException,
+        "Deprecated key 'old-key' used at line 7.\nUse cell-width instead."
+    );
+
+    const std::vector<std::string> expected = {"cell_width", "old_key"};
+    EXPECT_EQ(registry.keys(), expected);
+}

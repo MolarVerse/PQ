@@ -42,7 +42,7 @@ TEST_F(TestInputFileReader, testParseCoulombLongRange)
 
     PotentialSettings                  settings;
     input::CoulombLongRangeInputParser parser{settings};
-    const auto                         funcMap = parser.getKeywordFuncMap();
+    const auto                         funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("long_range"));
     const auto& parseFunc = funcMap.at("long_range");
 
@@ -83,7 +83,7 @@ TEST_F(TestInputFileReader, testParseWolfParameter)
 {
     PotentialSettings                  settings;
     input::CoulombLongRangeInputParser parser{settings};
-    const auto                         funcMap = parser.getKeywordFuncMap();
+    const auto                         funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("wolf_param"));
     const auto& parseFunc = funcMap.at("wolf_param");
 
@@ -110,7 +110,7 @@ TEST_F(TestInputFileReader, testParseReactionFieldEpsilon)
 {
     PotentialSettings                  settings;
     input::CoulombLongRangeInputParser parser{settings};
-    const auto                         funcMap = parser.getKeywordFuncMap();
+    const auto                         funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rf_epsilon"));
     const auto& parseFunc = funcMap.at("rf_epsilon");
 

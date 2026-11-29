@@ -34,7 +34,6 @@
 #include "exceptions.hpp"
 #include "hybridSettings.hpp"
 #include "inputConverter.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyRegistry.hpp"
 #include "rangeValidator.hpp"
 #include "units.hpp"
@@ -76,8 +75,7 @@ namespace input
     /**
      * @brief Construct a new HybridInputParser:: HybridInputParser object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) qm_prog "<string>" 2)
+     * @details following keywords are registered: 1) qm_prog "<string>" 2)
      * qm_script
      * "<string>"
      */
@@ -136,14 +134,13 @@ namespace input
             _hybridSettings->set_innerRegionCenterByUser(convertedIndices);
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<SelectionTag>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addForcedCoreListKey()
@@ -160,7 +157,7 @@ namespace input
         const auto setValue = [this](const SelectionTag &selection)
         { _hybridSettings->set_forcedCoreListByUser(selection.indices); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<SelectionTag>{
                 .metadata     = metaData,
                 .customParser = parseMoleculeIndices,
@@ -168,7 +165,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addForcedLayerListKey()
@@ -185,7 +181,7 @@ namespace input
         const auto setValue = [this](const SelectionTag &selection)
         { _hybridSettings->set_forcedLayerListByUser(selection.indices); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<SelectionTag>{
                 .metadata     = metaData,
                 .customParser = parseMoleculeIndices,
@@ -193,7 +189,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addForcedOuterListKey()
@@ -210,7 +205,7 @@ namespace input
         const auto setValue = [this](const SelectionTag &selection)
         { _hybridSettings->set_forcedOuterListByUser(selection.indices); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<SelectionTag>{
                 .metadata     = metaData,
                 .customParser = parseMoleculeIndices,
@@ -218,7 +213,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addUseQMChargesKey()
@@ -244,14 +238,13 @@ namespace input
             }
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<QMCharges>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addCoreRadiusKey()
@@ -266,7 +259,7 @@ namespace input
         const auto setValue = [this](double value)
         { _hybridSettings->set_coreRadiusByUser(value * angstrom); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -274,7 +267,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addLayerRadiusKey()
@@ -289,7 +281,7 @@ namespace input
         const auto setValue = [this](double value)
         { _hybridSettings->set_layerRadiusByUser(value * angstrom); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -297,7 +289,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addSmoothingRegionThicknessKey()
@@ -318,7 +309,7 @@ namespace input
             );
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -326,7 +317,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addPointChargeThicknessKey()
@@ -342,7 +332,7 @@ namespace input
         const auto setValue = [this](double value)
         { _hybridSettings->set_pointChargeThicknessByUser(value * angstrom); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -350,7 +340,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addSmoothingMethodKey()
@@ -365,14 +354,13 @@ namespace input
         const auto setValue = [this](SmoothingMethod value)
         { _hybridSettings->set_smoothingByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<SmoothingMethod>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -393,14 +381,13 @@ namespace input
         const auto setValue = [this](QMForceDist value)
         { _hybridSettings->set_qmForceDistByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<QMForceDist>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
 }   // namespace input

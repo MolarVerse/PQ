@@ -44,7 +44,6 @@ namespace
     void readKeywordList(
         const std::string        &filename,
         std::vector<std::string> &keywords,
-        std::vector<bool>        &required,
         std::vector<std::string> &values
     )
     {
@@ -54,18 +53,14 @@ namespace
         while (getline(inputFile, line))
         {
             std::string keyword;
-            std::string requiredString;
+            std::string required;
             std::string value;
-            bool        requiredBool = false;
 
             if (std::istringstream(line).str().empty())
                 continue;
-            std::istringstream(line) >> keyword >> requiredString >> value;
-            std::istringstream(requiredString) >> std::boolalpha >>
-                requiredBool;
+            std::istringstream(line) >> keyword >> required >> value;
 
-            keywords.push_back(keyword);
-            required.push_back(requiredBool);
+            keywords.push_back(utilities::toLowerAndReplaceDashesCopy(keyword));
             values.push_back(value);
         }
     }
@@ -74,34 +69,22 @@ namespace
 TEST_F(TestInputFileReader, testAddKeyword)
 {
     std::vector<std::string>                  keywordsRef(0);
-    std::vector<bool>                         requiredRef(0);
     [[maybe_unused]] std::vector<std::string> valuesRef(0);
 
     ::readKeywordList(
         "data/inputFileReader/keywordList.txt",
         keywordsRef,
-        requiredRef,
         valuesRef
     );
 
-    EXPECT_EQ(
-        _inputFileReader->getKeywordCountMap().size(),
-        keywordsRef.size()
-    );
-    EXPECT_EQ(
-        _inputFileReader->getKeywordRequiredMap().size(),
-        keywordsRef.size()
-    );
-    EXPECT_EQ(_inputFileReader->getKeywordFuncMap().size(), keywordsRef.size());
+    // every registered keyword is in the list and the other way round
+    auto registered = _inputFileReader->getKeywords();
+    std::ranges::sort(keywordsRef);
+    EXPECT_EQ(registered, keywordsRef);
 
-    for (size_t i = 0; i < keywordsRef.size(); ++i)
+    for (const auto &keyword : keywordsRef)
     {
-        const std::string &keyword  = keywordsRef[i];
-        bool               required = requiredRef[i];
-
-        EXPECT_EQ(_inputFileReader->getKeywordCount(keyword), 0);
         EXPECT_FALSE(_inputFileReader->getKeywordSet(keyword));
-        EXPECT_EQ(_inputFileReader->getKeywordRequired(keyword), required);
     }
 }
 
@@ -119,19 +102,38 @@ TEST_F(TestInputFileReader, testProcess)
 {
     auto lineElements = std::vector<std::string>{"nstep", "=", "1000"};
     _inputFileReader->process(lineElements);
-    EXPECT_EQ(_inputFileReader->getKeywordCount(lineElements[0]), 1);
     EXPECT_TRUE(_inputFileReader->getKeywordSet(lineElements[0]));
+    EXPECT_FALSE(_inputFileReader->getKeywordSet("timestep"));
+    EXPECT_FALSE(_inputFileReader->getKeywordSet("notAValidKeyword"));
 }
 
-TEST_F(TestInputFileReader, testGetKeywordSetFromSetKeywordCount)
+TEST_F(TestInputFileReader, testKeywordTwiceFails)
 {
-    const auto keyword = std::string("input_keyword");
+    auto lineElements = std::vector<std::string>{"nstep", "=", "1000"};
+    _inputFileReader->process(lineElements);
 
-    _inputFileReader->setKeywordCount(keyword, 0);
-    EXPECT_FALSE(_inputFileReader->getKeywordSet(keyword));
+    ASSERT_THROW_MSG(
+        _inputFileReader->process(lineElements),
+        exc::InputFileException,
+        "Multiple keywords \"nstep\" in input file"
+    );
+}
 
-    _inputFileReader->setKeywordCount(keyword, 2);
-    EXPECT_TRUE(_inputFileReader->getKeywordSet(keyword));
+TEST_F(TestInputFileReader, testRequiredKeywordsAreChecked)
+{
+    ASSERT_THROW_MSG(
+        _inputFileReader->validateInputConfiguration(_settings),
+        exc::InputFileException,
+        "Missing keyword \"jobtype\" in input file"
+    );
+
+    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+
+    ASSERT_THROW_MSG(
+        _inputFileReader->validateInputConfiguration(_settings),
+        exc::InputFileException,
+        "Missing keyword \"start_file\" in input file"
+    );
 }
 
 TEST_F(TestInputFileReader, testReadFileNotFound)
@@ -201,135 +203,14 @@ TEST_F(TestInputFileReader, testReadInputFileReactionFieldWithEpsilon)
     EXPECT_EQ(_settings.potentialSettings.get_reactionFieldEpsilon(), 80.0);
 }
 
-TEST_F(TestInputFileReader, testPostProcessRequiredFail)
-{
-    std::vector<std::string>                  keywordsRef(0);
-    std::vector<bool>                         requiredRef(0);
-    [[maybe_unused]] std::vector<std::string> valuesRef(0);
-
-    ::readKeywordList(
-        "data/inputFileReader/keywordList.txt",
-        keywordsRef,
-        requiredRef,
-        valuesRef
-    );
-
-    std::vector<size_t> requiredIndex(0);
-
-    for (size_t i = 0; i < keywordsRef.size(); ++i)
-    {
-        const std::string &keyword  = keywordsRef[i];
-        bool               required = requiredRef[i];
-
-        if (required)
-        {
-            requiredIndex.push_back(i);
-            _inputFileReader->setKeywordCount(keyword, 1);
-        }
-    }
-
-    for (auto const &index : requiredIndex)
-    {
-        const auto &keyword = keywordsRef[index];
-        _inputFileReader->setKeywordCount(keyword, 0);
-        ASSERT_THROW_MSG(
-            _inputFileReader->postProcess(),
-            exc::InputFileException,
-            "Missing keyword \"" + keyword + "\" in input file"
-        );
-        _inputFileReader->setKeywordCount(keyword, 1);
-    }
-}
-
-TEST_F(TestInputFileReader, testPostProcessCountToOftenFail)
-{
-    std::vector<std::string>                  keywordsRef(0);
-    std::vector<bool>                         requiredRef(0);
-    [[maybe_unused]] std::vector<std::string> valuesRef(0);
-
-    ::readKeywordList(
-        "data/inputFileReader/keywordList.txt",
-        keywordsRef,
-        requiredRef,
-        valuesRef
-    );
-
-    std::vector<size_t> requiredIndex(0);
-
-    for (size_t i = 0; i < keywordsRef.size(); ++i)
-    {
-        const auto &keyword  = keywordsRef[i];
-        bool        required = requiredRef[i];
-
-        if (required)
-        {
-            requiredIndex.push_back(i);
-            _inputFileReader->setKeywordCount(keyword, 1);
-        }
-    }
-
-    for (const auto &index : requiredIndex)
-    {
-        if (index != 1)
-        {
-            const auto &keyword = keywordsRef[index];
-            _inputFileReader->setKeywordCount(keyword, index);
-            std::string excMsg;
-            if (index > 1)
-                excMsg = "Multiple keywords \"" + keyword + "\" in input file";
-            else
-                excMsg = "Missing keyword \"" + keyword + "\" in input file";
-
-            ASSERT_THROW_MSG(
-                _inputFileReader->postProcess(),
-                exc::InputFileException,
-                excMsg
-            );
-            _inputFileReader->setKeywordCount(keyword, 1);
-        }
-    }
-}
-
-TEST_F(TestInputFileReader, testMoldescriptorFileProcess)
-{
-    std::vector<std::string>                  keywordsRef(0);
-    std::vector<bool>                         requiredRef(0);
-    [[maybe_unused]] std::vector<std::string> valuesRef(0);
-
-    ::readKeywordList(
-        "data/inputFileReader/keywordList.txt",
-        keywordsRef,
-        requiredRef,
-        valuesRef
-    );
-
-    std::vector<size_t> requiredIndex(0);
-
-    for (size_t i = 0; i < keywordsRef.size(); ++i)
-    {
-        const auto &keyword  = keywordsRef[i];
-        bool        required = requiredRef[i];
-
-        if (required)
-        {
-            requiredIndex.push_back(i);
-            _inputFileReader->setKeywordCount(keyword, 1);
-        }
-    }
-
-    EXPECT_NO_THROW(_inputFileReader->postProcess());
-}
-
 TEST_F(TestInputFileReader, testAllKeywordsAcceptValidValue)
 {
     std::vector<std::string> keywordsRef(0);
-    std::vector<bool>        requiredRef(0);
     std::vector<std::string> valuesRef(0);
 
     ::readKeywordList(
         "data/inputFileReader/keywordList.txt",
         keywordsRef,
-        requiredRef,
         valuesRef
     );
 
@@ -358,21 +239,11 @@ TEST_F(TestInputFileReader, testAllKeywordsAcceptValidValue)
             std::format("keyword \"{}\" with value \"{}\"", keyword, value)
         );
 
-        // keys are looked up/counted internally under their lower-cased,
-        // dash-free spelling (see InputFileReader::process and
-        // InputFileParser::addKeyword), so keyword counts have to be reset
-        // and queried via that same normalized spelling
-        const auto normalizedKeyword =
-            utilities::toLowerAndReplaceDashesCopy(keyword);
-
-        _inputFileReader->setKeywordCount(normalizedKeyword, 0);
-
         EXPECT_NO_THROW(_inputFileReader->process(
             std::vector<std::string>{keyword, "=", value}
         ));
 
-        EXPECT_TRUE(_inputFileReader->getKeywordSet(normalizedKeyword));
-        EXPECT_EQ(_inputFileReader->getKeywordCount(normalizedKeyword), 1);
+        EXPECT_TRUE(_inputFileReader->getKeywordSet(keyword));
     }
 }
 

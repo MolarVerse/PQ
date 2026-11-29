@@ -24,7 +24,6 @@
 
 #include "convergenceSettings.hpp"
 #include "enums/convergence.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "rangeValidator.hpp"
@@ -80,11 +79,10 @@ namespace input
         const auto setValue = [this](ConvStrategy strategy)
         { _convSettings->set_energyConvStrategyByUser(strategy); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<ConvStrategy>{.metadata = metaData, .onSet = setValue}
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ConvInputParser::addUseEnergyConvergenceKey()
@@ -99,11 +97,10 @@ namespace input
         const auto setValue = [this](bool useEnergyConv)
         { _convSettings->set_useEnergyConvByUser(useEnergyConv); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<bool>{.metadata = metaData, .onSet = setValue}
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ConvInputParser::addUseForceConvergenceKey()
@@ -118,11 +115,10 @@ namespace input
         const auto setValue = [this](bool useForceConv)
         { _convSettings->set_useForceConvByUser(useForceConv); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<bool>{.metadata = metaData, .onSet = setValue}
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ConvInputParser::addUseMaxForceConvergenceKey()
@@ -137,11 +133,10 @@ namespace input
         const auto setValue = [this](bool useMaxForceConv)
         { _convSettings->set_useMaxForceConvByUser(useMaxForceConv); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<bool>{.metadata = metaData, .onSet = setValue}
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ConvInputParser::addUseRMSForceConvergenceKey()
@@ -156,11 +151,10 @@ namespace input
         const auto setValue = [this](bool useRMSForceConv)
         { _convSettings->set_useRMSForceConvByUser(useRMSForceConv); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<bool>{.metadata = metaData, .onSet = setValue}
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ConvInputParser::addRelativeEnergyConvergenceKey()
@@ -176,7 +170,7 @@ namespace input
         const auto setValue = [this](double relEnergyConv)
         { _convSettings->set_relEnergyConvByUser(relEnergyConv); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -184,7 +178,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ConvInputParser::addAbsoluteEnergyConvergenceKey()
@@ -205,7 +198,7 @@ namespace input
             );
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -213,7 +206,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ConvInputParser::addRMSForceConvergenceKey()
@@ -234,7 +226,7 @@ namespace input
             );
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -242,7 +234,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ConvInputParser::addMaxForceConvergenceKey()
@@ -263,7 +254,7 @@ namespace input
             );
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -271,7 +262,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
 }   // namespace input

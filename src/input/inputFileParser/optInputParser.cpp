@@ -23,7 +23,6 @@
 #include "optInputParser.hpp"
 
 #include "enums/optimizer.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "keyValidatorBase.hpp"
@@ -71,11 +70,10 @@ namespace input
         const auto setValue = [this](OptimizerType value)
         { _optimizerSettings->set_optimizerByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<OptimizerType>{.metadata = metaData, .onSet = setValue}
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -95,11 +93,10 @@ namespace input
         const auto setValue = [this](LearningRate value)
         { _optimizerSettings->set_lRStrategyByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<LearningRate>{.metadata = metaData, .onSet = setValue}
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -119,7 +116,7 @@ namespace input
         const auto setValue = [this](double value)
         { _optimizerSettings->set_initialLearningRateByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -127,7 +124,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -147,7 +143,7 @@ namespace input
         const auto setValue = [this](size_t value)
         { _optimizerSettings->set_lRupdateFrequencyByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -155,7 +151,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -175,7 +170,7 @@ namespace input
         const auto setValue = [this](double value)
         { _optimizerSettings->set_minLearningRateByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -183,7 +178,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -203,7 +197,7 @@ namespace input
         const auto setValue = [this](double value)
         { _optimizerSettings->set_maxLearningRateByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -211,7 +205,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -231,7 +224,7 @@ namespace input
         const auto setValue = [this](double value)
         { _optimizerSettings->set_learningRateDecayByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
@@ -239,7 +232,6 @@ namespace input
             }
         );
 
-        addKeyword(metaData.name, adapt(key), false);
     }
 
 }   // namespace input
