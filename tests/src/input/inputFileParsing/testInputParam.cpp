@@ -644,3 +644,113 @@ TEST(TestInputParam, mapConverterDescribesItsDomain)
         "key is a string and the value is a double."
     );
 }
+
+/**
+ * @brief the values of a dictionary are parsed by the converter of the value
+ * type, so a dictionary of integers, booleans, strings or enums works as well
+ */
+TEST(TestInputParam, dictionaryConverterParsesOtherValueTypes)
+{
+    const auto integers =
+        input::Converter<std::unordered_map<std::string, int>>::tryParse(
+            "a:1,b:-2"
+        );
+    ASSERT_TRUE(integers.has_value());
+    EXPECT_EQ(integers->size(), 2);
+    EXPECT_EQ(integers->at("a"), 1);
+    EXPECT_EQ(integers->at("b"), -2);
+
+    const auto booleans =
+        input::Converter<std::unordered_map<std::string, bool>>::tryParse(
+            "a:on,b:no"
+        );
+    ASSERT_TRUE(booleans.has_value());
+    EXPECT_TRUE(booleans->at("a"));
+    EXPECT_FALSE(booleans->at("b"));
+
+    using Strings      = std::unordered_map<std::string, std::string>;
+    const auto strings = input::Converter<Strings>::tryParse("a:x,b:y");
+    ASSERT_TRUE(strings.has_value());
+    EXPECT_EQ(strings->at("a"), "x");
+    EXPECT_EQ(strings->at("b"), "y");
+
+    using Enums      = std::unordered_map<std::string, TestJobType>;
+    const auto enums = input::Converter<Enums>::tryParse("a:mm,b:qm");
+    ASSERT_TRUE(enums.has_value());
+    EXPECT_EQ(enums->at("a"), TestJobType::mm);
+    EXPECT_EQ(enums->at("b"), TestJobType::qm);
+}
+
+/**
+ * @brief a value that the converter of the value type rejects makes the whole
+ * dictionary invalid
+ */
+TEST(TestInputParam, dictionaryConverterRejectsInvalidValues)
+{
+    using Integers = std::unordered_map<std::string, int>;
+    for (const std::string raw : {"a:1.5", "a:x", "a:1,b:", "a", ":1", "a:1:2"})
+    {
+        EXPECT_FALSE(input::Converter<Integers>::tryParse(raw).has_value())
+            << raw;
+    }
+
+    using Booleans = std::unordered_map<std::string, bool>;
+    EXPECT_FALSE(input::Converter<Booleans>::tryParse("a:maybe").has_value());
+
+    using Enums = std::unordered_map<std::string, TestJobType>;
+    EXPECT_FALSE(input::Converter<Enums>::tryParse("a:bogus").has_value());
+}
+
+/**
+ * @brief the domain of a dictionary names the value type
+ */
+TEST(TestInputParam, dictionaryConverterDescribesTheValueType)
+{
+    using Strings  = std::unordered_map<std::string, std::string>;
+    using Integers = std::unordered_map<std::string, int>;
+
+    EXPECT_EQ(
+        input::Converter<Strings>::describeDomain({}),
+        "Value must be a comma-separated list of key:value pairs, where the "
+        "key is a string and the value is a string."
+    );
+    EXPECT_EQ(
+        input::Converter<Integers>::describeDomain({}),
+        "Value must be a comma-separated list of key:value pairs, where the "
+        "key is a string and the value must satisfy: " +
+            input::Converter<int>::describeDomain({})
+    );
+}
+
+/**
+ * @brief a key with a dictionary of integers is parsed and described like any
+ * other key
+ */
+TEST(TestInputRegistry, dictionaryKeyOfIntegers)
+{
+    using Dictionary = std::unordered_map<std::string, int>;
+
+    input::InputRegistry registry;
+    auto &key = registry.registerKey<Dictionary>(input::KeyRegistry<Dictionary>{
+        .metadata = input::KeyMetadata{
+            .name        = "counts",
+            .title       = "Counts",
+            .description = "",
+            .unit        = ""
+        }
+    });
+
+    registry.parseLine({"counts", "=", "C:4,H:1"}, 1);
+
+    EXPECT_EQ(key.value().size(), 2);
+    EXPECT_EQ(key.value().at("C"), 4);
+    EXPECT_EQ(key.value().at("H"), 1);
+
+    EXPECT_THROW_MSG(
+        registry.parseLine({"counts", "=", "C:four"}, 2),
+        exc::InputFileException,
+        "Invalid value \"C:four\" for key \"counts\" at line 2 in input "
+        "file. " +
+            input::Converter<Dictionary>::describeDomain({})
+    );
+}
