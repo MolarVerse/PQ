@@ -78,6 +78,9 @@ namespace out
 
         [[nodiscard]]
         std::ofstream &_getFilePointerAndOpen();
+
+        [[nodiscard]]
+        bool _isOpen() const;
     };
 
 }   // namespace out

@@ -24,9 +24,11 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <filesystem>
 #include <mstd/file/file.hpp>
 #include <string>
 
+#include "exceptions.hpp"
 #include "fileExtensions.hpp"
 #include "fileInfo.hpp"
 
@@ -84,9 +86,16 @@ void OutputFileSettings::_register(const FileInfo& fileInfo)
 /**
  * @brief finalizes the output file settings by determining the file prefix
  *        and replacing default file names with the appropriate prefixed
- * names
+ *        names; afterwards it checks that no file this run writes exists
+ *        already, unless overwriting is enabled
+ *
+ * @param jobType job type of the run, decides which files are written
+ * @param optimizeBeforeHessian whether a hessian run optimizes first
+ *
+ * @throw exc::InputFileException if a required file exists and output files
+ * must not be overwritten
  */
-void OutputFileSettings::finalize()
+void OutputFileSettings::finalize(JobType jobType, bool optimizeBeforeHessian)
 {
     std::string prefix;
 
@@ -99,6 +108,125 @@ void OutputFileSettings::finalize()
         prefix = _filePrefix.get();
 
     _replaceDefaultValues(prefix);
+
+    _throwIfRequiredFileExists(jobType, optimizeBeforeHessian);
+}
+
+/**
+ * @brief the output files a run of the given job type writes
+ *
+ * @details the one place that decides whether a file is needed: the
+ * position and force files for every job, the velocity and charge files
+ * for MD with plain xyz output, one extxyz, H5MD or ASE file instead of
+ * these four for other MD trajectory formats, and the files of the
+ * hybrid, ring polymer and optimization variants
+ *
+ * @param jobType
+ * @param optimizeBeforeHessian whether a hessian run optimizes first
+ *
+ * @return the file infos, each of which has a registered file name
+ */
+std::vector<FileInfo> OutputFileSettings::getRequiredFiles(
+    JobType jobType,
+    bool    optimizeBeforeHessian
+) const
+{
+    std::vector<FileInfo> files = {
+        LogFile,
+        TimingsFile,
+        RestartFile,
+        EnergyFile,
+        InfoFile,
+    };
+
+    const auto isMD   = isMDJobType(jobType);
+    const auto format = _trajFormat.get();
+
+    if (!isMD || format == TrajectoryFormat::XYZ)
+    {
+        files.push_back(PositionFile);
+        files.push_back(ForceFile);
+    }
+
+    if (isOptJobType(jobType) ||
+        (jobType == JobType::MM_HESSIAN && optimizeBeforeHessian))
+    {
+        files.push_back(OptimizationFile);
+    }
+
+    if (!isMD)
+    {
+        return files;
+    }
+
+    files.insert(
+        files.end(),
+        {InstEnFile, MomentumFile, VirialFile, StressFile, BoxFile}
+    );
+
+    switch (format)
+    {
+        case TrajectoryFormat::XYZ:
+            files.push_back(VelocityFile);
+            files.push_back(ChargeFile);
+            break;
+        case TrajectoryFormat::EXTXYZ: files.push_back(ExtXYZFile); break;
+        case TrajectoryFormat::H5MD: files.push_back(H5MDFile); break;
+        case TrajectoryFormat::ASE: files.push_back(ASEFile); break;
+    }
+
+    if (isHybridJobtype(jobType))
+    {
+        files.push_back(HybridCenterFile);
+    }
+
+    if (isRingPolymerMDActivated(jobType))
+    {
+        files.insert(
+            files.end(),
+            {RpmdRestartFile,
+             RpmdPositionFile,
+             RpmdVelocityFile,
+             RpmdForceFile,
+             RpmdChargeFile,
+             RpmdEnergyFile}
+        );
+    }
+
+    return files;
+}
+
+/**
+ * @brief checks that the files of the run do not exist yet
+ *
+ * @param jobType
+ * @param optimizeBeforeHessian
+ *
+ * @throw exc::InputFileException if a required file exists and output files
+ * must not be overwritten
+ */
+void OutputFileSettings::_throwIfRequiredFileExists(
+    JobType jobType,
+    bool    optimizeBeforeHessian
+) const
+{
+    if (_overwriteOutputFiles.get())
+    {
+        return;
+    }
+
+    for (const auto& fileInfo :
+         getRequiredFiles(jobType, optimizeBeforeHessian))
+    {
+        const auto fileName = getFileName(fileInfo);
+
+        if (std::filesystem::exists(fileName))
+        {
+            throw exc::InputFileException(
+                "File already exists - filename = " + fileName
+            );
+        }
+    }
 }
 
 /**

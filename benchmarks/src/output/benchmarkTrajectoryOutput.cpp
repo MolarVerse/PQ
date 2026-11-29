@@ -29,8 +29,8 @@
 
 #include "benchmarkSetup.hpp"
 #include "frame.hpp"
+#include "plainTrajectoryOutput.hpp"
 #include "simulationBox.hpp"
-#include "trajectoryOutput.hpp"
 
 namespace
 {
@@ -70,7 +70,6 @@ namespace
 
         {
             out::PlainTrajectoryOutput output{fileName};
-            output.setFilename(fileName, true);
 
             std::size_t step = 0;
             for (auto _ : state) (output.*write)(frame, ++step, false);

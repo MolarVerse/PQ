@@ -1,7 +1,32 @@
+/*****************************************************************************
+<GPL_HEADER>
+
+    PQ
+    Copyright (C) 2023-now  Jakob Gamper
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+<GPL_HEADER>
+******************************************************************************/
+
 #ifndef OUTPUT__TRAJ_OUTPUT_HPP
 #define OUTPUT__TRAJ_OUTPUT_HPP
 
+#include <cstddef>
 #include <memory>
+#include <mstd/utils.hpp>
+#include <optional>
 
 #include "unit_types.hpp"
 
@@ -19,9 +44,11 @@ namespace out
      * @brief Class responsible for managing trajectory output based on the
      * provided settings.
      *
-     * This class encapsulates different types of trajectory outputs such as
-     * plain text, EXTXYZ, H5MD, and ASE formats. It initializes the appropriate
-     * output handlers based on the settings provided during construction.
+     * @details The trajectory format selects what writeFrame writes: the
+     * plain position, velocity, force and charge files, or one extxyz, H5MD
+     * or ASE file. The plain files are always available for jobs that write
+     * text trajectories independent of the format (optimization, hessian);
+     * files are only created when the first frame is written.
      */
     class TrajOutput
     {
@@ -31,12 +58,16 @@ namespace out
         std::unique_ptr<PlainTrajectoryOutput> _forceOutput;
         std::unique_ptr<PlainTrajectoryOutput> _chargeOutput;
 
-        std::unique_ptr<out::ExtxyzOutput>  _extxyzOutput;
-        std::unique_ptr<out::H5mdOutput>    _h5mdOutput;
-        std::unique_ptr<out::AseTrajOutput> _aseTrajOutput;
+        std::unique_ptr<ExtxyzOutput>  _extxyzOutput;
+        std::unique_ptr<H5mdOutput>    _h5mdOutput;
+        std::unique_ptr<AseTrajOutput> _aseTrajOutput;
 
        public:
         explicit TrajOutput(const OutputFileSettings& settings);
+        ~TrajOutput();
+
+        MSTD_NO_COPY(TrajOutput)
+        MSTD_NO_MOVE(TrajOutput)
 
         void writeFrame(
             const Frame&               frame,
@@ -44,6 +75,13 @@ namespace out
             bool                       metadata,
             const std::optional<Time>& finalTime
         );
+
+        void writePositions(const Frame& frame, size_t step, bool metadata);
+        void writeVelocities(const Frame& frame, size_t step, bool metadata);
+        void writeForces(const Frame& frame, size_t step, bool metadata);
+        void writeCharges(const Frame& frame, size_t step, bool metadata);
+
+        void close();
     };
 }   // namespace out
 

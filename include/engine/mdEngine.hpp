@@ -101,8 +101,6 @@ namespace engine
         [[nodiscard]] out::EnergyOutput          &getInstantEnergyOutput();
         [[nodiscard]] out::MomentumOutput        &getMomentumOutput();
         [[nodiscard]] out::PlainTrajectoryOutput &getXyzHybridCenterOutput();
-        [[nodiscard]] out::PlainTrajectoryOutput &getVelOutput();
-        [[nodiscard]] out::PlainTrajectoryOutput &getChargeOutput();
         [[nodiscard]] out::VirialOutput          &getVirialOutput();
         [[nodiscard]] out::StressOutput          &getStressOutput();
         [[nodiscard]] out::BoxFileOutput         &getBoxFileOutput();

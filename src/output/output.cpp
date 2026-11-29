@@ -60,6 +60,13 @@ namespace out
     }
 
     /**
+     * @brief whether the output file is currently open
+     *
+     * @return true if the file is open
+     */
+    bool Output::_isOpen() const { return _fp.is_open(); }
+
+    /**
      * @brief Opens the output file
      *
      * @throw InputFileException if file cannot be opened

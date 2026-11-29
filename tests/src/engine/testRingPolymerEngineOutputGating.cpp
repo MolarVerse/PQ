@@ -67,13 +67,12 @@ namespace
         return std::filesystem::exists(std::string(PREFIX) + ".rpmd.rst");
     }
 
-    // setupOutputFiles() already creates the (empty) file via setFilename(),
-    // and the beads carry no atoms, so neither existence nor content size
-    // can distinguish "written" from "never written". Instead this removes
-    // the on-disk file after setup (the already-open ofstream handle stays
-    // valid) and relies on RingPolymerRestartFileOutput::write() closing and
-    // re-opening the file on every call: if writeOutput() is gated away for
-    // this rank, the file simply never comes back.
+    // the output files are only created by their first write, so the
+    // restart file does not exist before writeOutput(). This removes it
+    // anyway, in case an earlier test of this binary left it behind, and
+    // relies on RingPolymerRestartFileOutput::write() closing and re-opening
+    // the file on every call: if writeOutput() is gated away for this rank,
+    // the file simply never comes back.
     void removeRpmdRestartFile()
     {
         static_cast<void>(
@@ -128,10 +127,7 @@ void TestRingPolymerEngineOutputGating::TearDown()
 #ifdef WITH_MPI
     mpi::MPI::setRank(0);
 #endif
-    _engine->getXyzOutput().close();
-    _engine->getVelOutput().close();
-    _engine->getForceOutput().close();
-    _engine->getChargeOutput().close();
+    _engine->getTrajOutput().close();
     _engine->getRstFileOutput().close();
     _engine->getRingPolymerRstFileOutput().close();
     _engine->getRingPolymerXyzOutput().close();

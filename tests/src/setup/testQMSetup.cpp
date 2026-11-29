@@ -22,6 +22,7 @@
 
 #include <gtest/gtest.h>
 
+#include <cstdio>
 #include <cstdlib>
 #include <filesystem>
 #include <string>
@@ -175,6 +176,9 @@ TEST(TestQMSetup, setupDftbplus)
         "A QM based jobtype was requested but no valid external program via "
         "\"qm_prog\" provided"
     );
+
+    // the log is created by its first write
+    static_cast<void>(std::remove("default.log"));
 }
 
 TEST(TestQMSetup, setupPySCF)
@@ -198,6 +202,9 @@ TEST(TestQMSetup, setupPySCF)
         "A QM based jobtype was requested but no valid external program via "
         "\"qm_prog\" provided"
     );
+
+    // the log is created by its first write
+    static_cast<void>(std::remove("default.log"));
 }
 
 TEST(TestQMSetup, setupTurbomoleRunner)
@@ -221,6 +228,9 @@ TEST(TestQMSetup, setupTurbomoleRunner)
         "A QM based jobtype was requested but no valid external program via "
         "\"qm_prog\" provided"
     );
+
+    // the log is created by its first write
+    static_cast<void>(std::remove("default.log"));
 }
 
 TEST(TestQMSetup, setupQMFull)
@@ -232,6 +242,9 @@ TEST(TestQMSetup, setupQMFull)
     settings.generalSettings.setJobtypeByUser(JobType::QM);
     engine::QMMDEngine engine(settings);
     EXPECT_NO_THROW(setup::setupQM(engine));
+
+    // the log is created by its first write
+    static_cast<void>(std::remove("default.log"));
 }
 
 #ifdef WITH_ASE
@@ -319,7 +332,6 @@ TEST(TestQMSetup, setupQMLoopTimeLimitDefault)
         std::make_unique<engine::QMMDEngine>(settings);
     setup::QMSetup qmSetup(*engine, settings);
 
-    engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     settings.externalQMSettings.set_qmScriptFullPathByUser(
         "path/To/myQMScript"
@@ -352,7 +364,6 @@ TEST(TestQMSetup, setupQMLoopTimeLimitNegative)
         std::make_unique<engine::QMMDEngine>(settings);
     setup::QMSetup qmSetup(*engine, settings);
 
-    engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     settings.externalQMSettings.set_qmScriptFullPathByUser(
         "path/To/myQMScript"
@@ -386,7 +397,6 @@ TEST(TestQMSetup, setupQMLoopTimeLimitZero)
         std::make_unique<engine::QMMDEngine>(settings);
     setup::QMSetup qmSetup(*engine, settings);
 
-    engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     settings.externalQMSettings.set_qmScriptFullPathByUser(
         "path/To/myQMScript"
@@ -420,7 +430,6 @@ TEST(TestQMSetup, setupQMLoopTimeLimitPositive)
         std::make_unique<engine::QMMDEngine>(settings);
     setup::QMSetup qmSetup(*engine, settings);
 
-    engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     settings.externalQMSettings.set_qmScriptFullPathByUser(
         "path/To/myQMScript"
@@ -454,7 +463,6 @@ TEST(TestQMSetup, setupQMRunnerFennol)
         std::make_unique<engine::QMMDEngine>(settings);
     setup::QMSetup _qmSetup(*_engine, settings);
 
-    _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
     settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
     settings.fennolSettings.set_fennolModelPathByUser(
         "path/To/fennol_model.fnx"

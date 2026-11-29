@@ -27,8 +27,10 @@
 #include <map>
 #include <mstd/file.hpp>
 #include <string>
+#include <vector>
 
 #include "enums/file.hpp"
+#include "enums/jobtype.hpp"
 #include "fileInfo.hpp"
 #include "setting.hpp"
 
@@ -57,7 +59,7 @@ class OutputFileSettings
 
    public:
     OutputFileSettings();
-    void finalize();
+    void finalize(JobType jobType, bool optimizeBeforeHessian = false);
 
     SETTING_GETTER_AND_SETTER_BY_USER(_outputFrequency);
     SETTING_GETTER_AND_SETTER_BY_USER(_overwriteOutputFiles);
@@ -74,10 +76,20 @@ class OutputFileSettings
 
     [[nodiscard]] std::string getFileName(const FileInfo &fileInfo) const;
 
+    [[nodiscard]] std::vector<FileInfo> getRequiredFiles(
+        JobType jobType,
+        bool    optimizeBeforeHessian = false
+    ) const;
+
    private:
     [[nodiscard]] std::string _determineMostCommonPrefix() const;
 
     void _replaceDefaultValues(const std::string &prefix);
+
+    void _throwIfRequiredFileExists(
+        JobType jobType,
+        bool    optimizeBeforeHessian
+    ) const;
 
     void _register(const FileInfo &fileInfo);
 

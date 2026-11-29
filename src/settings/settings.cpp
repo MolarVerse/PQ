@@ -178,7 +178,10 @@ void Settings::finalize()
     potentialSettings.finalize(generalSettings.getJobtype());
     resetKinetics.finalize(timings.getNumberOfSteps());
     manostatSettings.finalize(referenceSettings);
-    outputFiles.finalize();
+    outputFiles.finalize(
+        generalSettings.getJobtype(),
+        hessianSettings.get_optimizeBeforeHessian()
+    );
     waterModelSettings.finalize(referenceSettings);
     constraintSettings.finalize(referenceSettings, waterModelSettings);
     thermostatSettings.finalize(referenceSettings);

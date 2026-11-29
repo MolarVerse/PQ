@@ -52,7 +52,6 @@
  */
 TEST_F(TestRstFileOutput, write)
 {
-    _rstFileOutput->setFilename("default.rst", false);
     _rstFileOutput->write(
         out::Frame{*_simulationBox, thermostat::Thermostat()},
         10,
@@ -114,7 +113,6 @@ TEST_F(TestRstFileOutput, writeWithNoseHoover)
     noseHooverSettings.setNoseHooverChainLengthByUser(3);
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
 
-    _rstFileOutput->setFilename("default.rst", false);
     _rstFileOutput
         ->write(out::Frame{*_simulationBox, thermostat}, 10, 100 * fs);
     _rstFileOutput->close();
@@ -167,7 +165,6 @@ TEST_F(TestRstFileOutput, failedWriteKeepsPreviousFile)
 {
     const out::Frame frame{*_simulationBox, thermostat::Thermostat()};
 
-    _rstFileOutput->setFilename("default.rst", false);
     _rstFileOutput->write(frame, 10, 100 * fs);
     EXPECT_FALSE(std::filesystem::exists("default.rst.tmp"));
 
@@ -206,7 +203,6 @@ TEST_F(TestRstFileOutput, boxIsWrittenWithoutLosingDigits)
     };
     _simulationBox->setBox(orthoBox, false);
 
-    _rstFileOutput->setFilename("default.rst", false);
     _rstFileOutput->write(
         out::Frame{*_simulationBox, thermostat::Thermostat()},
         10,
@@ -320,7 +316,6 @@ TEST_F(TestRstFileOutput, atomValuesAreWrittenExactly)
         );
     }
 
-    _rstFileOutput->setFilename("default.rst", false);
     _rstFileOutput->write(
         out::Frame{*_simulationBox, thermostat::Thermostat()},
         10,
@@ -378,7 +373,6 @@ TEST_F(TestRstFileOutput, noseHooverChainIsWrittenExactly)
     noseHooverSettings.setNoseHooverChainLengthByUser(3);
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
 
-    _rstFileOutput->setFilename("default.rst", false);
     _rstFileOutput
         ->write(out::Frame{*_simulationBox, thermostat}, 10, 100 * fs);
     _rstFileOutput->close();
@@ -442,7 +436,6 @@ TEST_F(TestRstFileOutput, subnormalValuesAreWrittenAsZero)
          0.5 * kcal_per_mol / angstrom}
     );
 
-    _rstFileOutput->setFilename("default.rst", false);
     _rstFileOutput->write(
         out::Frame{*_simulationBox, thermostat::Thermostat()},
         10,
@@ -480,7 +473,6 @@ TEST_F(TestRstFileOutput, subnormalValuesAreWrittenAsZero)
  */
 TEST_F(TestRstFileOutput, metaDataIsWrittenFirst)
 {
-    _rstFileOutput->setFilename("default.rst", false);
     _rstFileOutput->write(
         out::Frame{*_simulationBox, thermostat::Thermostat()},
         10,
@@ -504,7 +496,6 @@ TEST_F(TestRstFileOutput, metaDataIsWrittenFirst)
  */
 TEST_F(TestRstFileOutput, metaDataIsWrittenWithoutFinalTime)
 {
-    _rstFileOutput->setFilename("default.rst", false);
     _rstFileOutput->write(
         out::Frame{*_simulationBox, thermostat::Thermostat()},
         5,
@@ -528,8 +519,6 @@ TEST_F(TestRstFileOutput, metaDataIsWrittenWithoutFinalTime)
  */
 TEST_F(TestRstFileOutput, metaDataIsWrittenOncePerFile)
 {
-    _rstFileOutput->setFilename("default.rst", false);
-
     for (size_t step = 1; step <= 3; ++step)
     {
         _rstFileOutput->write(

@@ -60,7 +60,6 @@ TEST_F(TestEnergyOutput, writeInfoForceFieldNotActive)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
-    _infoOutput->setFilename("default.info", false);
     _infoOutput->write(100.0 * ps, *_physicalData, *_settings);
     _infoOutput->close();
 
@@ -148,7 +147,6 @@ TEST_F(TestEnergyOutput, writeInfoForceFieldActive)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
-    _infoOutput->setFilename("default.info", false);
     _infoOutput->write(100.0 * ps, *_physicalData, *_settings);
     _infoOutput->close();
 
@@ -248,7 +246,6 @@ TEST_F(TestEnergyOutput, writeInfoManostatIsActive)
     _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
-    _infoOutput->setFilename("default.info", false);
     _infoOutput->write(100.0 * ps, *_physicalData, *_settings);
     _infoOutput->close();
 
@@ -343,7 +340,6 @@ TEST_F(TestEnergyOutput, writeInfoManostatIsActiveWithFixedAxis)
     _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::Z);
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
-    _infoOutput->setFilename("default.info", false);
     _infoOutput->write(100.0 * ps, *_physicalData, *_settings);
     _infoOutput->close();
 
@@ -444,7 +440,6 @@ TEST_F(TestEnergyOutput, writeInfoQmIsActive)
     _settings->generalSettings.setJobtypeByUser(JobType::QM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
 
-    _infoOutput->setFilename("default.info", false);
     _infoOutput->write(100.0 * ps, *_physicalData, *_settings);
     _infoOutput->close();
 
@@ -533,7 +528,6 @@ TEST_F(TestEnergyOutput, writeInfoNoseHooverActive)
         ThermostatType::NOSE_HOOVER
     );
 
-    _infoOutput->setFilename("default.info", false);
     _infoOutput->write(100.0 * ps, *_physicalData, *_settings);
     _infoOutput->close();
 
@@ -621,7 +615,6 @@ TEST_F(TestEnergyOutput, writeInfoQmmmSubtractsQMReferenceEnergy)
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
     _settings->thermostatSettings.setThermostatTypeByUser(ThermostatType::NONE);
 
-    _infoOutput->setFilename("default.info", false);
     _infoOutput->write(100.0 * ps, *_physicalData, *_settings);
     _infoOutput->close();
 

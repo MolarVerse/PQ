@@ -147,7 +147,6 @@ TEST_F(TestRstFileReader, writeStepInfoMD)
     );
     _settings.fileSettings.set_startFileByUser("examples/setup/h2o-qmcf.rst");
     const auto _ = std::remove("default.log");
-    _engine->getLogOutput().setFilename("default.log", false);
 
     input::molDescriptor::MoldescriptorReader(*_engine).read();
     input::restartFile::readRestartFile(
@@ -194,7 +193,6 @@ TEST_F(TestRstFileReader, writeStepInfoOpt)
     );
     _settings.fileSettings.set_startFileByUser("examples/setup/h2o-qmcf.rst");
     const auto _ = std::remove("default.log");
-    _engine->getLogOutput().setFilename("default.log", false);
 
     input::molDescriptor::MoldescriptorReader(*_engine).read();
     input::restartFile::readRestartFile(

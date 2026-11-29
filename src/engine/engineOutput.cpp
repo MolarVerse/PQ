@@ -157,7 +157,7 @@ namespace engine
     void EngineOutput::writeXyzFile(const out::Frame &frame, size_t step)
     {
         auto _ = scopedTimer(TimerId::Output, "TrajectoryOutput");
-        _xyzOutput.writeXyz(
+        _trajOutput.writePositions(
             frame,
             step,
             _outputFileSettings->get_includeOutputMetadata()
@@ -192,7 +192,7 @@ namespace engine
     void EngineOutput::writeVelFile(const out::Frame &frame, size_t step)
     {
         auto _ = scopedTimer(TimerId::Output, "TrajectoryOutput");
-        _velOutput.writeVelocities(
+        _trajOutput.writeVelocities(
             frame,
             step,
             _outputFileSettings->get_includeOutputMetadata()
@@ -208,7 +208,7 @@ namespace engine
     void EngineOutput::writeForceFile(const out::Frame &frame, size_t step)
     {
         auto _ = scopedTimer(TimerId::Output, "TrajectoryOutput");
-        _forceOutput.writeForces(
+        _trajOutput.writeForces(
             frame,
             step,
             _outputFileSettings->get_includeOutputMetadata()
@@ -224,7 +224,7 @@ namespace engine
     void EngineOutput::writeChargeFile(const out::Frame &frame, size_t step)
     {
         auto _ = scopedTimer(TimerId::Output, "TrajectoryOutput");
-        _chargeOutput.writeCharges(
+        _trajOutput.writeCharges(
             frame,
             step,
             _outputFileSettings->get_includeOutputMetadata()
@@ -593,6 +593,183 @@ namespace engine
         _referencesOutput.writeReferencesFile(
             _outputFileSettings->getFileName(ReferenceFile)
         );
+    }
+
+    /**
+     * @brief get the energyOutput
+     *
+     * @return out::EnergyOutput&
+     */
+    out::EnergyOutput &EngineOutput::getEnergyOutput() { return _energyOutput; }
+
+    /**
+     * @brief get the instantEnergyOutput
+     *
+     * @return out::EnergyOutput&
+     */
+    out::EnergyOutput &EngineOutput::getInstantEnergyOutput()
+    {
+        return _instantEnergyOutput;
+    }
+
+    /**
+     * @brief get the trajOutput
+     *
+     * @return out::TrajOutput&
+     */
+    out::TrajOutput &EngineOutput::getTrajOutput() { return _trajOutput; }
+
+    /**
+     * @brief get the xyzHybridCenterOutput
+     *
+     * @return out::PlainTrajectoryOutput&
+     */
+    out::PlainTrajectoryOutput &EngineOutput::getXyzHybridCenterOutput()
+    {
+        return _xyzHybridCenterOutput;
+    }
+
+    /**
+     * @brief get the rstFileOutput
+     *
+     * @return out::RstFileOutput&
+     */
+    out::RstFileOutput &EngineOutput::getRstFileOutput()
+    {
+        return _rstFileOutput;
+    }
+
+    /**
+     * @brief get the infoOutput
+     *
+     * @return out::InfoOutput&
+     */
+    out::InfoOutput &EngineOutput::getInfoOutput() { return _infoOutput; }
+
+    /**
+     * @brief get the logOutput
+     *
+     * @return out::LogOutput&
+     */
+    out::LogOutput &EngineOutput::getLogOutput() { return _logOutput; }
+
+    /**
+     * @brief get the stdoutOutput
+     *
+     * @return out::StdoutOutput&
+     */
+    out::StdoutOutput &EngineOutput::getStdoutOutput() { return _stdoutOutput; }
+
+    /**
+     * @brief get the momentumOutput
+     *
+     * @return out::MomentumOutput&
+     */
+    out::MomentumOutput &EngineOutput::getMomentumOutput()
+    {
+        return _momentumOutput;
+    }
+
+    /**
+     * @brief get the virialOutput
+     *
+     * @return out::VirialOutput&
+     */
+    out::VirialOutput &EngineOutput::getVirialOutput() { return _virialOutput; }
+
+    /**
+     * @brief get the stressOutput
+     *
+     * @return out::StressOutput&
+     */
+    out::StressOutput &EngineOutput::getStressOutput() { return _stressOutput; }
+
+    /**
+     * @brief get the boxFileOutput
+     *
+     * @return out::BoxFileOutput&
+     */
+    out::BoxFileOutput &EngineOutput::getBoxFileOutput()
+    {
+        return _boxFileOutput;
+    }
+
+    /**
+     * @brief get the optOutput
+     *
+     * @return out::OptOutput&
+     */
+    out::OptOutput &EngineOutput::getOptOutput() { return _optOutput; }
+
+    /**
+     * @brief get the rpmdRstFileOutput
+     *
+     * @return out::RingPolymerRestartFileOutput&
+     */
+    out::RingPolymerRestartFileOutput &EngineOutput::
+        getRingPolymerRstFileOutput()
+    {
+        return _rpmdRstFileOutput;
+    }
+
+    /**
+     * @brief get the rpmdXyzOutput
+     *
+     * @return out::RingPolymerTrajectoryOutput&
+     */
+    out::RingPolymerTrajectoryOutput &EngineOutput::getRingPolymerXyzOutput()
+    {
+        return _rpmdXyzOutput;
+    }
+
+    /**
+     * @brief get the rpmdVelOutput
+     *
+     * @return out::RingPolymerTrajectoryOutput&
+     */
+    out::RingPolymerTrajectoryOutput &EngineOutput::getRingPolymerVelOutput()
+    {
+        return _rpmdVelOutput;
+    }
+
+    /**
+     * @brief get the rpmdForceOutput
+     *
+     * @return out::RingPolymerTrajectoryOutput&
+     */
+    out::RingPolymerTrajectoryOutput &EngineOutput::getRingPolymerForceOutput()
+    {
+        return _rpmdForceOutput;
+    }
+
+    /**
+     * @brief get the rpmdChargeOutput
+     *
+     * @return out::RingPolymerTrajectoryOutput&
+     */
+    out::RingPolymerTrajectoryOutput &EngineOutput::getRingPolymerChargeOutput()
+    {
+        return _rpmdChargeOutput;
+    }
+
+    /**
+     * @brief get the rpmdEnergyOutput
+     *
+     * @return out::RingPolymerEnergyOutput&
+     */
+    out::RingPolymerEnergyOutput &EngineOutput::getRingPolymerEnergyOutput()
+    {
+        return _rpmdEnergyOutput;
+    }
+
+    /**
+     * @brief get the timingsOutput
+     *
+     * @return out::TimingsOutput&
+     */
+    out::TimingsOutput &EngineOutput::getTimingsOutput()
+    {
+        return _timingsOutput;
     }
 
 }   // namespace engine

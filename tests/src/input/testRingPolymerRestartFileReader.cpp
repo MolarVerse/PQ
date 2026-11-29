@@ -275,7 +275,6 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
     }
 
     out::RingPolymerRestartFileOutput writer(FILE_NAME);
-    writer.setFilename(FILE_NAME, true);
     writer.write(beads);
     writer.close();
 

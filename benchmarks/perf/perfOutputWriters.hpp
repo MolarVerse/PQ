@@ -55,10 +55,10 @@
 #include "orthorhombicBox.hpp"
 #include "perfAlloc.hpp"
 #include "physicalData.hpp"
+#include "plainTrajectoryOutput.hpp"
 #include "rstFileOutput.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
-#include "trajectoryOutput.hpp"
 #include "vector3d.hpp"
 
 namespace benchOutputWriters
@@ -140,10 +140,6 @@ namespace benchOutputWriters
         out::PlainTrajectoryOutput charge{path("traj.chg")};
         out::RstFileOutput         restart{path("traj.rst")};
         out::EnergyOutput          energy{path("traj.en")};
-        for (auto *file : {&xyz, &vel, &force, &charge})
-            file->setFilename(file->getFilename(), true);
-        restart.setFilename(restart.getFilename(), true);
-        energy.setFilename(energy.getFilename(), true);
 
         thermostat::BerendsenThermostat thermostat(0.1 * fs);
         auto physicalData = physicalData::PhysicalData();

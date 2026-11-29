@@ -67,11 +67,11 @@ namespace out
     void PlainTrajectoryOutput::_flushBuffer()
     {
         const auto text = _buffer.view();
-        _getFilePointer().write(
+        _getFilePointerAndOpen().write(
             text.data(),
             static_cast<std::streamsize>(text.size())
         );
-        _getFilePointer() << std::flush;
+        _getFilePointerAndOpen() << std::flush;
     }
 
     /**
@@ -84,7 +84,7 @@ namespace out
         const auto &dimensions = frame.box->get_boxDimensions();
         const auto &angles     = frame.box->getBoxAngles();
 
-        _getFilePointer() << std::format(
+        _getFilePointerAndOpen() << std::format(
             "{}  {} {} {}  {} {} {}\n",
             frame.atoms.size(),
             dimensions[0].numerical_value_in(angstrom),
@@ -144,7 +144,7 @@ namespace out
         constexpr char centerAtomName = defaults::INNER_REGION_CENTER_ATOM_NAME;
 
         // header line
-        _getFilePointer() << numberOfCenterAtoms << '\n';
+        _getFilePointerAndOpen() << numberOfCenterAtoms << '\n';
         _writeComment(step, includeMetadata);
 
         _buffer.clear();

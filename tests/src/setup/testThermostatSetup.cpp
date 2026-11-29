@@ -153,13 +153,12 @@ namespace
     template <typename Writer>
     std::string readLogWrittenBy(engine::MDEngine &engine, Writer write)
     {
-        const std::string fileName = "thermostatSetup.log";
+        auto &logOutput = engine.getEngineOutput().getLogOutput();
 
-        engine.getEngineOutput().getLogOutput().setFilename(fileName, true);
         write();
-        engine.getEngineOutput().getLogOutput().close();
+        logOutput.close();
 
-        std::ifstream log(fileName);
+        std::ifstream log(logOutput.getFilename());
         return {
             std::istreambuf_iterator<char>(log),
             std::istreambuf_iterator<char>()

@@ -30,8 +30,8 @@
 #include "atom.hpp"
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
+#include "plainTrajectoryOutput.hpp"
 #include "simulationBox.hpp"
-#include "trajectoryOutput.hpp"
 #include "units.hpp"
 
 /**

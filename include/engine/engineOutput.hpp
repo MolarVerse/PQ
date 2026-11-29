@@ -191,6 +191,42 @@ namespace engine
         void writeTimingsFile();
         void writeReferencesFile();
 
+        /***************************
+         * standard getter methods *
+         ***************************/
+
+        [[nodiscard]] out::EnergyOutput          &getEnergyOutput();
+        [[nodiscard]] out::EnergyOutput          &getInstantEnergyOutput();
+        [[nodiscard]] out::TrajOutput            &getTrajOutput();
+        [[nodiscard]] out::PlainTrajectoryOutput &getXyzHybridCenterOutput();
+        [[nodiscard]] out::RstFileOutput         &getRstFileOutput();
+        [[nodiscard]] out::InfoOutput            &getInfoOutput();
+
+        [[nodiscard]] out::LogOutput    &getLogOutput();
+        [[nodiscard]] out::StdoutOutput &getStdoutOutput();
+
+        [[nodiscard]] out::MomentumOutput &getMomentumOutput();
+        [[nodiscard]] out::VirialOutput   &getVirialOutput();
+        [[nodiscard]] out::StressOutput   &getStressOutput();
+        [[nodiscard]] out::BoxFileOutput  &getBoxFileOutput();
+
+        [[nodiscard]] out::OptOutput &getOptOutput();
+
+        [[nodiscard]]
+        out::RingPolymerRestartFileOutput &getRingPolymerRstFileOutput();
+        [[nodiscard]]
+        out::RingPolymerTrajectoryOutput &getRingPolymerXyzOutput();
+        [[nodiscard]]
+        out::RingPolymerTrajectoryOutput &getRingPolymerVelOutput();
+        [[nodiscard]]
+        out::RingPolymerTrajectoryOutput &getRingPolymerForceOutput();
+        [[nodiscard]]
+        out::RingPolymerTrajectoryOutput &getRingPolymerChargeOutput();
+        [[nodiscard]]
+        out::RingPolymerEnergyOutput &getRingPolymerEnergyOutput();
+
+        [[nodiscard]] out::TimingsOutput &getTimingsOutput();
+
        private:
         void _startFrameWriter(std::size_t nAtoms);
         void _writeFrame(

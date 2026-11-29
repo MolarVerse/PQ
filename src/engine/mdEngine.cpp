@@ -422,26 +422,6 @@ namespace engine
     }
 
     /**
-     * @brief get the reference to the vel output
-     *
-     * @return out::TrajectoryOutput&
-     */
-    out::PlainTrajectoryOutput &MDEngine::getVelOutput()
-    {
-        return getEngineOutput().getVelOutput();
-    }
-
-    /**
-     * @brief get the reference to the charge output
-     *
-     * @return out::TrajectoryOutput&
-     */
-    out::PlainTrajectoryOutput &MDEngine::getChargeOutput()
-    {
-        return getEngineOutput().getChargeOutput();
-    }
-
-    /**
      * @brief get the reference to the virial output
      *
      * @return out::VirialOutput&
