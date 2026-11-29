@@ -92,9 +92,10 @@ namespace out
         const auto cell = linalg::transpose(frame.box->getBoxMatrix())
                               .numerical_value_in(angstrom)
                               .toStdVector();
-        item.addMatrix(
+        ulm::addMatrix(
+            item,
             "cell",
-            std::span<const double, json::MATRIX_SIZE>{cell}
+            std::span<const double, ulm::MATRIX_SIZE>{cell}
         );
 
         _buffer.clear();
@@ -193,7 +194,7 @@ namespace out
 
         item.addInteger("version", 1);
         item.addString("ase_version", "3.29.0");
-        item.addBools("pbc", std::array{true, true, true});
+        item.addList<bool>("pbc", std::array{true, true, true});
         ulm::addArray(
             item,
             "numbers",

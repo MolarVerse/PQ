@@ -29,11 +29,11 @@
 #include <span>
 #include <string>
 #include <string_view>
+#include <variant>
 #include <vector>
 
 #include "h5mdLayout.hpp"
 #include "jsonObject.hpp"
-#include "unit_types.hpp"
 
 /**
  * @brief typed writer of Zarr v3 stores: zarr.json metadata and chunk files
@@ -49,7 +49,9 @@ namespace out::zarr
 
     [[nodiscard]] bool zstdAvailable();
 
-    [[nodiscard]] json::JsonObject unitAttribute(std::string_view unit);
+    [[nodiscard]] json::JsonObject jsonAttributes(
+        const std::vector<h5md::Attribute> &attributes
+    );
 
     void writeFile(const std::filesystem::path &path, std::string_view content);
     void writeGroup(
@@ -116,28 +118,42 @@ namespace out::zarr
         void _writeMetadata() const;
     };
 
+    [[nodiscard]] std::variant<Array<float>, Array<double>> valueArray(
+        const std::filesystem::path    &path,
+        h5md::Precision                 precision,
+        const std::vector<std::size_t> &frameShape,
+        std::size_t                     chunkFrames,
+        Codec                           codec,
+        const json::JsonObject         &attributes
+    );
+
     /**
      * @brief H5MD time-dependent element: a group with step, time and value
-     * arrays
+     * arrays; the values are stored in the precision of the layout
      */
-    template <typename T>
     class Element
     {
        private:
-        Array<std::int64_t> _step;
-        Array<double>       _time;
-        Array<T>            _value;
+        Array<std::int64_t>                       _step;
+        Array<double>                             _time;
+        std::variant<Array<float>, Array<double>> _value;
+        std::vector<float>                        _singleValues;
 
        public:
         Element(
-            const std::filesystem::path    &parent,
-            const h5md::ElementLayout      &layout,
+            const std::filesystem::path    &path,
+            const h5md::ElementSeries      &series,
+            h5md::Precision                 precision,
             const std::vector<std::size_t> &frameShape,
             std::size_t                     chunkFrames,
             Codec                           codec
         );
 
-        void append(std::int64_t step, Time time, std::span<const T> value);
+        void append(
+            std::int64_t            step,
+            double                  time,
+            std::span<const double> value
+        );
         void flush();
     };
 

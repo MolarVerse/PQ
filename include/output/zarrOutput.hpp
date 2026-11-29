@@ -25,9 +25,9 @@
 
 #include <cstddef>
 #include <filesystem>
-#include <memory>
 #include <mstd/utils.hpp>
 #include <string>
+#include <vector>
 
 #include "h5mdLayout.hpp"
 #include "unit_types.hpp"
@@ -49,28 +49,21 @@ namespace out
     class ZarrOutput
     {
        private:
-        std::filesystem::path _path;
-        Time                  _timeStep;
-        zarr::Codec           _codec;
-        std::size_t           _nAtoms = 0;
-
-        std::unique_ptr<zarr::Element<double>> _box;
-        std::unique_ptr<zarr::Element<float>>  _position;
-        std::unique_ptr<zarr::Element<float>>  _velocity;
-        std::unique_ptr<zarr::Element<float>>  _force;
-        std::unique_ptr<zarr::Element<float>>  _charge;
-        std::unique_ptr<zarr::Element<double>> _potentialEnergy;
-
-        h5md::FrameValues _values;
+        std::filesystem::path      _path;
+        zarr::Codec                _codec;
+        std::size_t                _nAtoms = 0;
+        std::vector<h5md::Element> _layout;
+        std::vector<zarr::Element> _elements;
+        std::vector<double>        _values;
 
        public:
-        ZarrOutput(const std::string &filename, bool overwrite, Time timeStep);
+        ZarrOutput(const std::string &filename, bool overwrite);
         ~ZarrOutput();
 
         MSTD_NO_COPY(ZarrOutput)
         MSTD_NO_MOVE(ZarrOutput)
 
-        void write(const Frame &frame, size_t step);
+        void write(const Frame &frame, size_t step, const Time &time);
         void close();
 
        private:

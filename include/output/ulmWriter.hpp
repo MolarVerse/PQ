@@ -47,6 +47,9 @@ namespace out::ulm
     inline constexpr std::size_t      OFFSETS_GROWTH_FACTOR    = 42;
     inline constexpr std::int64_t     ALIGNMENT                = 8;
 
+    inline constexpr std::size_t MATRIX_DIM  = 3;
+    inline constexpr std::size_t MATRIX_SIZE = MATRIX_DIM * MATRIX_DIM;
+
     /**
      * @brief an array stored in the file, as referenced from the JSON
      */
@@ -110,6 +113,11 @@ namespace out::ulm
         json::JsonObject       &object,
         std::string_view        key,
         const json::JsonObject &child
+    );
+    void addMatrix(
+        json::JsonObject                    &object,
+        std::string_view                     key,
+        std::span<const double, MATRIX_SIZE> values
     );
 
 }   // namespace out::ulm

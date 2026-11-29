@@ -137,19 +137,27 @@ TEST(TestZarrOutput, writesH5mdLayoutInPqUnits)
     std::filesystem::remove_all(path);
 
     {
-        out::ZarrOutput output{path.string(), false, 0.5 * fs};
-        output.write(makeFrame(3), 10);
-        output.write(makeFrame(3), 11);
+        out::ZarrOutput output{path.string(), false};
+        output.write(makeFrame(3), 10, 5.0 * fs);
+        output.write(makeFrame(3), 11, 5.5 * fs);
         output.close();
     }
 
-    auto       root    = metadata(path);
-    const auto version = CURRENT_VERSION.to_string();
-    root.replace(root.find(version), version.size(), "VERSION");
     EXPECT_EQ(
-        root,
-        R"({"zarr_format": 3, "node_type": "group", "attributes": {"h5md": {"version": [1, 1], "author": {"name": "PQ"}, "creator": {"name": "PQ", "version": "VERSION"}}}})"
+        metadata(path),
+        R"({"zarr_format": 3, "node_type": "group", "attributes": {}})"
     );
+    EXPECT_TRUE(contains(
+        metadata(path / "h5md"),
+        R"("attributes": {"version": [1, 1]})"
+    ));
+    EXPECT_TRUE(contains(
+        metadata(path / "h5md" / "author"),
+        R"("attributes": {"name": "PQ"})"
+    ));
+    const auto creator = metadata(path / "h5md" / "creator");
+    EXPECT_TRUE(contains(creator, R"("attributes": {"name": "PQ", "version")"));
+    EXPECT_TRUE(contains(creator, CURRENT_VERSION.to_string()));
 
     const auto all = path / "particles" / "all";
     EXPECT_TRUE(
@@ -161,7 +169,7 @@ TEST(TestZarrOutput, writesH5mdLayoutInPqUnits)
     );
     EXPECT_TRUE(contains(
         metadata(all / "box"),
-        R"("attributes": {"dimension": 3, "boundary": ["periodic", "periodic", "periodic"]})"
+        R"("attributes": {"dimension": [3], "boundary": ["periodic", "periodic", "periodic"]})"
     ));
     EXPECT_TRUE(contains(
         metadata(path / "parameters"),
@@ -271,13 +279,13 @@ TEST(TestZarrOutput, writesFullChunksBeforeClose)
     const auto value = path / "observables" / "potential_energy" / "value";
     std::filesystem::remove_all(path);
 
-    out::ZarrOutput output{path.string(), true, 1.0 * fs};
+    out::ZarrOutput output{path.string(), true};
     output.close();
     EXPECT_FALSE(std::filesystem::exists(path / "observables"));
 
     for (std::size_t step = 0; step <= out::ZARR_CHUNK_FRAMES; ++step)
     {
-        output.write(makeFrame(2), step);
+        output.write(makeFrame(2), step, static_cast<double>(step) * fs);
     }
 
     EXPECT_TRUE(contains(metadata(value), R"("shape": [100])"));
@@ -302,25 +310,25 @@ TEST(TestZarrOutput, throwsOnInvalidUse)
     std::filesystem::remove_all(path);
 
     {
-        out::ZarrOutput output{filename, false, 1.0 * fs};
-        output.write(makeFrame(3), 0);
+        out::ZarrOutput output{filename, false};
+        output.write(makeFrame(3), 0, 0.0 * fs);
 
         EXPECT_THROW_MSG(
-            output.write(makeFrame(2), 1),
+            output.write(makeFrame(2), 1, 1.0 * fs),
             exc::InputFileException,
             "Zarr output needs the same number of atoms in every frame"
         );
     }
 
     EXPECT_THROW_MSG(
-        out::ZarrOutput(filename, false, 1.0 * fs),
+        out::ZarrOutput(filename, false),
         exc::InputFileException,
         "File already exists - filename = " + filename
     );
 
     // an existing store is replaced
     {
-        out::ZarrOutput output{filename, true, 1.0 * fs};
+        out::ZarrOutput output{filename, true};
     }
     EXPECT_TRUE(std::filesystem::exists(path / "zarr.json"));
     EXPECT_FALSE(std::filesystem::exists(path / "particles"));
@@ -331,7 +339,7 @@ TEST(TestZarrOutput, throwsOnInvalidUse)
     std::ofstream{path / "keep.txt"} << "data";
 
     EXPECT_THROW_MSG(
-        out::ZarrOutput(filename, true, 1.0 * fs),
+        out::ZarrOutput(filename, true),
         exc::InputFileException,
         "Directory is not a Zarr store and is not replaced - filename = " +
             filename

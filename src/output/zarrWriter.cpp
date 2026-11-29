@@ -34,13 +34,12 @@
 #include <string>
 #include <string_view>
 #include <utility>
+#include <variant>
 #include <vector>
 
 #include "exceptions.hpp"
 #include "h5mdLayout.hpp"
 #include "jsonObject.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
 
 #ifdef WITH_ZSTD
 #include <zstd.h>
@@ -66,17 +65,45 @@ namespace out::zarr
     }
 
     /**
-     * @brief attributes {"unit": unit} of an H5MD value or time array
+     * @brief JSON attributes of a Zarr group or array
      *
-     * @param unit
+     * @param attributes
      *
      * @return json::JsonObject
      */
-    json::JsonObject unitAttribute(std::string_view unit)
+    json::JsonObject jsonAttributes(
+        const std::vector<h5md::Attribute> &attributes
+    )
     {
-        json::JsonObject attributes;
-        attributes.addString(h5md::UNIT_ATTRIBUTE, unit);
-        return attributes;
+        json::JsonObject object;
+        for (const auto &attribute : attributes)
+        {
+            if (const auto *integers =
+                    std::get_if<std::vector<int>>(&attribute.value))
+            {
+                std::vector<std::size_t> numbers;
+                numbers.reserve(integers->size());
+                for (const auto integer : *integers)
+                {
+                    numbers.push_back(static_cast<std::size_t>(integer));
+                }
+                object.addList<std::size_t>(attribute.name, numbers);
+            }
+            else if (const auto *text =
+                         std::get_if<std::string>(&attribute.value))
+            {
+                object.addString(attribute.name, *text);
+            }
+            else
+            {
+                object.addList<std::string>(
+                    attribute.name,
+                    std::get<std::vector<std::string>>(attribute.value)
+                );
+            }
+        }
+
+        return object;
     }
 
     /**
@@ -253,7 +280,7 @@ namespace out::zarr
     )
     {
         json::JsonObject chunkConfiguration;
-        chunkConfiguration.addIntegers("chunk_shape", chunkShape);
+        chunkConfiguration.addList<std::size_t>("chunk_shape", chunkShape);
 
         json::JsonObject chunkGrid;
         chunkGrid.addString("name", "regular");
@@ -269,12 +296,12 @@ namespace out::zarr
         json::JsonObject metadata;
         metadata.addInteger("zarr_format", 3);
         metadata.addString("node_type", "array");
-        metadata.addIntegers("shape", shape);
+        metadata.addList<std::size_t>("shape", shape);
         metadata.addString("data_type", dataType<T>());
         metadata.addObject("chunk_grid", chunkGrid);
         metadata.addObject("chunk_key_encoding", chunkKeyEncoding);
         metadata.addInteger("fill_value", 0);
-        metadata.addObjects("codecs", codecs(codec));
+        metadata.addList<json::JsonObject>("codecs", codecs(codec));
         metadata.addObject("attributes", attributes);
 
         return metadata;
@@ -429,74 +456,141 @@ namespace out::zarr
     }
 
     /**
-     * @brief create the group with step, time and value arrays
+     * @brief value array of an element in the file precision
      *
-     * @param parent group of the element
-     * @param layout name and unit of the element
+     * @param path
+     * @param precision
+     * @param frameShape shape of one value, empty for a scalar
+     * @param chunkFrames frames per chunk
+     * @param codec
+     * @param attributes
+     *
+     * @return std::variant<Array<float>, Array<double>>
+     */
+    std::variant<Array<float>, Array<double>> valueArray(
+        const std::filesystem::path    &path,
+        h5md::Precision                 precision,
+        const std::vector<std::size_t> &frameShape,
+        std::size_t                     chunkFrames,
+        Codec                           codec,
+        const json::JsonObject         &attributes
+    )
+    {
+        if (precision == h5md::Precision::FLOAT32)
+        {
+            return Array<float>{
+                path,
+                frameShape,
+                chunkFrames,
+                codec,
+                attributes
+            };
+        }
+
+        return Array<double>{path, frameShape, chunkFrames, codec, attributes};
+    }
+
+    /**
+     * @brief create the element group with its step, time and value arrays
+     *
+     * @param path group of the element
+     * @param series names and attributes of the arrays
+     * @param precision of the values in the file
      * @param frameShape shape of one value, empty for a scalar
      * @param chunkFrames frames per chunk
      * @param codec
      */
-    template <typename T>
-    Element<T>::Element(
-        const std::filesystem::path    &parent,
-        const h5md::ElementLayout      &layout,
+    Element::Element(
+        const std::filesystem::path    &path,
+        const h5md::ElementSeries      &series,
+        h5md::Precision                 precision,
         const std::vector<std::size_t> &frameShape,
         std::size_t                     chunkFrames,
         Codec                           codec
     )
-        : _step(parent / layout.name / h5md::STEP, {}, chunkFrames, codec, {}),
-          _time(
-              parent / layout.name / h5md::TIME,
+        : _step(
+              path / series.step.name,
               {},
               chunkFrames,
               codec,
-              unitAttribute(h5md::TIME_UNIT)
+              jsonAttributes(series.step.attributes)
           ),
-          _value(
-              parent / layout.name / h5md::VALUE,
+          _time(
+              path / series.time.name,
+              {},
+              chunkFrames,
+              codec,
+              jsonAttributes(series.time.attributes)
+          ),
+          _value(valueArray(
+              path / series.value.name,
+              precision,
               frameShape,
               chunkFrames,
               codec,
-              unitAttribute(layout.unit)
-          )
+              jsonAttributes(series.value.attributes)
+          ))
     {
-        writeGroup(parent / layout.name, {});
+        writeGroup(path, {});
     }
 
     /**
      * @brief append the value of one step
      *
      * @param step
-     * @param time
+     * @param time in fs
      * @param value
      */
-    template <typename T>
-    void Element<T>::append(
-        std::int64_t       step,
-        Time               time,
-        std::span<const T> value
+    void Element::append(
+        std::int64_t            step,
+        double                  time,
+        std::span<const double> value
     )
     {
-        const auto timeInFs = time.numerical_value_in(fs);
-
         _step.append(std::span{&step, 1});
-        _time.append(std::span{&timeInFs, 1});
-        _value.append(value);
+        _time.append(std::span{&time, 1});
+
+        if (auto *single = std::get_if<Array<float>>(&_value))
+        {
+            _singleValues.clear();
+            for (const auto number : value)
+            {
+                _singleValues.push_back(static_cast<float>(number));
+            }
+            single->append(_singleValues);
+        }
+        else
+        {
+            std::get<Array<double>>(_value).append(value);
+        }
     }
 
     /**
      * @brief write the frames of the chunks that are not full yet
      */
-    template <typename T>
-    void Element<T>::flush()
+    void Element::flush()
     {
         _step.flush();
         _time.flush();
-        _value.flush();
+
+        if (auto *single = std::get_if<Array<float>>(&_value))
+        {
+            single->flush();
+        }
+        else
+        {
+            std::get<Array<double>>(_value).flush();
+        }
     }
 
     template json::JsonObject arrayMetadata<std::int32_t>(
+        const std::vector<std::size_t> &,
+        const std::vector<std::size_t> &,
+        Codec,
+        const json::JsonObject &
+    );
+
+    template json::JsonObject arrayMetadata<double>(
         const std::vector<std::size_t> &,
         const std::vector<std::size_t> &,
         Codec,
@@ -512,7 +606,5 @@ namespace out::zarr
     template class Array<std::int64_t>;
     template class Array<float>;
     template class Array<double>;
-    template class Element<float>;
-    template class Element<double>;
 
 }   // namespace out::zarr

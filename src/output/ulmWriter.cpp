@@ -278,4 +278,33 @@ namespace out::ulm
         object.addObject(std::string(key) + '.', child);
     }
 
+    /**
+     * @brief "key": [[..], [..], [..]] of a 3x3 matrix in row order
+     *
+     * @param object
+     * @param key
+     * @param values
+     */
+    void addMatrix(
+        json::JsonObject                    &object,
+        std::string_view                     key,
+        std::span<const double, MATRIX_SIZE> values
+    )
+    {
+        TextBuffer matrix;
+        matrix.put('[');
+        for (std::size_t row = 0; row < MATRIX_DIM; ++row)
+        {
+            if (row > 0)
+            {
+                matrix.append(", ");
+            }
+
+            json::putList(matrix, values.subspan(row * MATRIX_DIM, MATRIX_DIM));
+        }
+        matrix.put(']');
+
+        object.addValue(key, matrix);
+    }
+
 }   // namespace out::ulm

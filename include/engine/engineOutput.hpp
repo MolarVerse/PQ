@@ -49,7 +49,6 @@
 #include "stressOutput.hpp"
 #include "timingsOutput.hpp"
 #include "trajectoryOutput.hpp"
-#include "unit_types.hpp"
 #include "virialOutput.hpp"
 #include "zarrOutput.hpp"
 
@@ -163,17 +162,9 @@ namespace engine
             const std::optional<Time> &finalTime
         );
         void openExtxyzOutput(const std::string &filename, bool overwrite);
-        void openH5mdOutput(
-            const std::string &filename,
-            bool               overwrite,
-            double             timeStep
-        );
+        void openH5mdOutput(const std::string &filename, bool overwrite);
         void openAseTrajOutput(const std::string &filename, bool overwrite);
-        void openZarrOutput(
-            const std::string &filename,
-            bool               overwrite,
-            Time               timeStep
-        );
+        void openZarrOutput(const std::string &filename, bool overwrite);
         void waitForFrames();
         void closeZarrOutput();
 

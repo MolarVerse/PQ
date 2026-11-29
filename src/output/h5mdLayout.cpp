@@ -24,6 +24,7 @@
 
 #include <cstddef>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "atomicNumber.hpp"
@@ -31,63 +32,20 @@
 #include "frame.hpp"
 #include "staticMatrix.hpp"
 #include "units.hpp"
+#include "version.hpp"
 
 namespace out::h5md
 {
-    /**
-     * @brief the values of frame; the vectors keep their memory
-     *
-     * @details edges are the box vectors as rows and positions are wrapped
-     * into the box
-     *
-     * @param frame
-     */
-    void FrameValues::fill(const Frame &frame)
-    {
-        boxEdges = linalg::transpose(frame.box->getBoxMatrix())
-                       .numerical_value_in(angstrom)
-                       .toStdVector();
-
-        position.clear();
-        velocity.clear();
-        force.clear();
-        charge.clear();
-
-        for (const auto &atom : frame.atoms)
-        {
-            const auto wrapped = frame.box->wrapPositionIntoBox(atom.position)
-                                     .numerical_value_in(angstrom);
-            const auto atomVelocity =
-                atom.velocity.numerical_value_in(angstrom / fs);
-            const auto atomForce =
-                atom.force.numerical_value_in(kcal_per_mol / angstrom);
-
-            for (std::size_t dim = 0; dim < 3; ++dim)
-            {
-                position.push_back(static_cast<float>(wrapped[dim]));
-                velocity.push_back(static_cast<float>(atomVelocity[dim]));
-                force.push_back(static_cast<float>(atomForce[dim]));
-            }
-
-            charge.push_back(
-                static_cast<float>(
-                    atom.charge.numerical_value_in(elementary_charge)
-                )
-            );
-        }
-
-        potentialEnergy[0] =
-            frame.potentialEnergy.numerical_value_in(kcal_per_mol);
-    }
-
     /**
      * @brief atomic number of each atom, 0 for dummy atoms
      *
      * @param frame
      *
-     * @return std::vector<int>
+     * @return std::variant<std::vector<int>, std::vector<std::string>>
      */
-    std::vector<int> species(const Frame &frame)
+    std::variant<std::vector<int>, std::vector<std::string>> species(
+        const Frame &frame
+    )
     {
         std::vector<int> numbers;
         numbers.reserve(frame.atoms.size());
@@ -104,9 +62,11 @@ namespace out::h5md
      *
      * @param frame
      *
-     * @return std::vector<std::string>
+     * @return std::variant<std::vector<int>, std::vector<std::string>>
      */
-    std::vector<std::string> atomNames(const Frame &frame)
+    std::variant<std::vector<int>, std::vector<std::string>> atomNames(
+        const Frame &frame
+    )
     {
         std::vector<std::string> names;
         names.reserve(frame.atoms.size());
@@ -119,16 +79,255 @@ namespace out::h5md
     }
 
     /**
-     * @brief boundary attribute of the box: periodic in every dimension
+     * @brief box vectors as rows in Angstrom
      *
-     * @return std::vector<std::string>
+     * @param frame
+     * @param values
      */
-    std::vector<std::string> boundary()
+    void boxEdges(const Frame &frame, std::vector<double> &values)
     {
-        return std::vector<std::string>(
-            static_cast<std::size_t>(BOX_DIMENSION),
-            std::string{BOUNDARY}
+        values = linalg::transpose(frame.box->getBoxMatrix())
+                     .numerical_value_in(angstrom)
+                     .toStdVector();
+    }
+
+    /**
+     * @brief positions wrapped into the box in Angstrom
+     *
+     * @param frame
+     * @param values
+     */
+    void positions(const Frame &frame, std::vector<double> &values)
+    {
+        values.clear();
+        for (const auto &atom : frame.atoms)
+        {
+            const auto position = frame.box->wrapPositionIntoBox(atom.position)
+                                      .numerical_value_in(angstrom);
+            values.insert(values.end(), position.begin(), position.end());
+        }
+    }
+
+    /**
+     * @brief velocities in Angstrom fs-1
+     *
+     * @param frame
+     * @param values
+     */
+    void velocities(const Frame &frame, std::vector<double> &values)
+    {
+        values.clear();
+        for (const auto &atom : frame.atoms)
+        {
+            const auto velocity =
+                atom.velocity.numerical_value_in(angstrom / fs);
+            values.insert(values.end(), velocity.begin(), velocity.end());
+        }
+    }
+
+    /**
+     * @brief forces in kcal mol-1 Angstrom-1
+     *
+     * @param frame
+     * @param values
+     */
+    void forces(const Frame &frame, std::vector<double> &values)
+    {
+        values.clear();
+        for (const auto &atom : frame.atoms)
+        {
+            const auto force =
+                atom.force.numerical_value_in(kcal_per_mol / angstrom);
+            values.insert(values.end(), force.begin(), force.end());
+        }
+    }
+
+    /**
+     * @brief partial charges in e
+     *
+     * @param frame
+     * @param values
+     */
+    void charges(const Frame &frame, std::vector<double> &values)
+    {
+        values.clear();
+        for (const auto &atom : frame.atoms)
+        {
+            values.push_back(atom.charge.numerical_value_in(elementary_charge));
+        }
+    }
+
+    /**
+     * @brief potential energy in kcal mol-1
+     *
+     * @param frame
+     * @param values
+     */
+    void potentialEnergy(const Frame &frame, std::vector<double> &values)
+    {
+        values.assign(
+            1,
+            frame.potentialEnergy.numerical_value_in(kcal_per_mol)
         );
+    }
+
+    /**
+     * @brief groups written when the file is opened: H5MD version, author
+     * and creator
+     *
+     * @return std::vector<Group>
+     */
+    std::vector<Group> fileGroups()
+    {
+        const Attribute program{.name = "name", .value = std::string{"PQ"}};
+
+        return {
+            {.path       = "h5md",
+             .attributes = {{.name = "version", .value = std::vector{1, 1}}},
+             .datasets   = {},
+             .elements   = {}},
+            {.path       = "h5md/author",
+             .attributes = {program},
+             .datasets   = {},
+             .elements   = {}},
+            {.path = "h5md/creator",
+             .attributes =
+                 {program,
+                  {.name = "version", .value = CURRENT_VERSION.to_string()}},
+             .datasets = {},
+             .elements = {}},
+        };
+    }
+
+    /**
+     * @brief groups written with the first frame, parents before children
+     *
+     * @return std::vector<Group>
+     */
+    std::vector<Group> frameGroups()
+    {
+        return {
+            {.path       = "particles",
+             .attributes = {},
+             .datasets   = {},
+             .elements   = {}},
+            {.path       = "particles/all",
+             .attributes = {},
+             .datasets   = {{.name = "species", .read = species}},
+             .elements =
+                 {{.name        = "position",
+                   .unit        = "Angstrom",
+                   .precision   = Precision::FLOAT32,
+                   .perAtom     = true,
+                   .spatialAxes = 1,
+                   .fill        = positions},
+                  {.name        = "velocity",
+                   .unit        = "Angstrom fs-1",
+                   .precision   = Precision::FLOAT32,
+                   .perAtom     = true,
+                   .spatialAxes = 1,
+                   .fill        = velocities},
+                  {.name        = "force",
+                   .unit        = "kcal mol-1 Angstrom-1",
+                   .precision   = Precision::FLOAT32,
+                   .perAtom     = true,
+                   .spatialAxes = 1,
+                   .fill        = forces},
+                  {.name        = "charge",
+                   .unit        = "e",
+                   .precision   = Precision::FLOAT32,
+                   .perAtom     = true,
+                   .spatialAxes = 0,
+                   .fill        = charges}}},
+            {.path = "particles/all/box",
+             .attributes =
+                 {{.name = "dimension", .value = std::vector{3}},
+                  {.name  = "boundary",
+                   .value = std::vector<std::string>(3, "periodic")}},
+             .datasets = {},
+             .elements =
+                 {{.name        = "edges",
+                   .unit        = "Angstrom",
+                   .precision   = Precision::FLOAT64,
+                   .perAtom     = false,
+                   .spatialAxes = 2,
+                   .fill        = boxEdges}}},
+            {.path       = "observables",
+             .attributes = {},
+             .datasets   = {},
+             .elements =
+                 {{.name        = "potential_energy",
+                   .unit        = "kcal mol-1",
+                   .precision   = Precision::FLOAT64,
+                   .perAtom     = false,
+                   .spatialAxes = 0,
+                   .fill        = potentialEnergy}}},
+            {.path       = "parameters",
+             .attributes = {},
+             .datasets   = {{.name = "atom_names", .read = atomNames}},
+             .elements   = {}},
+        };
+    }
+
+    /**
+     * @brief step, time in fs and value with the unit of element
+     *
+     * @param element
+     *
+     * @return ElementSeries
+     */
+    ElementSeries elementSeries(const Element &element)
+    {
+        const std::string_view unit = "unit";
+
+        return {
+            .step = {.name = "step", .attributes = {}},
+            .time =
+                {.name       = "time",
+                 .attributes = {{.name = unit, .value = std::string{"fs"}}}},
+            .value = {
+                .name       = "value",
+                .attributes = {
+                    {.name = unit, .value = std::string{element.unit}}
+                }
+            },
+        };
+    }
+
+    /**
+     * @brief shape of the value of one frame
+     *
+     * @param element
+     * @param nAtoms
+     *
+     * @return std::vector<std::size_t>
+     */
+    std::vector<std::size_t> frameShape(
+        const Element &element,
+        std::size_t    nAtoms
+    )
+    {
+        std::vector<std::size_t> shape;
+        if (element.perAtom)
+        {
+            shape.push_back(nAtoms);
+        }
+
+        shape.insert(shape.end(), element.spatialAxes, 3);
+        return shape;
+    }
+
+    /**
+     * @brief path of a dataset or element of group from the file root
+     *
+     * @param group
+     * @param name
+     *
+     * @return std::string
+     */
+    std::string path(const Group &group, std::string_view name)
+    {
+        return std::string{group.path} + '/' + std::string{name};
     }
 
 }   // namespace out::h5md

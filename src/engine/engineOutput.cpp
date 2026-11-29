@@ -312,14 +312,12 @@ namespace engine
      *
      * @param filename
      * @param overwrite whether an existing file may be replaced
-     * @param timeStep in fs
      *
      * @throw CompileTimeException if PQ was built without HDF5
      */
     void EngineOutput::openH5mdOutput(
         const std::string &filename,
-        bool               overwrite,
-        double             timeStep
+        bool               overwrite
     )
     {
         if (!out::H5mdOutput::available())
@@ -327,8 +325,7 @@ namespace engine
                 "traj_format = h5md needs PQ built with -DBUILD_WITH_HDF5=ON"
             );
 
-        _h5mdOutput =
-            std::make_unique<out::H5mdOutput>(filename, overwrite, timeStep);
+        _h5mdOutput = std::make_unique<out::H5mdOutput>(filename, overwrite);
     }
 
     /**
@@ -353,16 +350,13 @@ namespace engine
      *
      * @param filename directory of the store
      * @param overwrite whether an existing store may be replaced
-     * @param timeStep
      */
     void EngineOutput::openZarrOutput(
         const std::string &filename,
-        bool               overwrite,
-        Time               timeStep
+        bool               overwrite
     )
     {
-        _zarrOutput =
-            std::make_unique<out::ZarrOutput>(filename, overwrite, timeStep);
+        _zarrOutput = std::make_unique<out::ZarrOutput>(filename, overwrite);
     }
 
     /**
@@ -509,7 +503,13 @@ namespace engine
         }
         else if (_h5mdOutput)
         {
-            _h5mdOutput->write(frame, step);
+            if (!finalTime.has_value())
+            {
+                throw exc::InternalException(
+                    "Final time must be provided for H5MD output"
+                );
+            }
+            _h5mdOutput->write(frame, step, *finalTime);
         }
         else if (_aseTrajOutput)
         {
@@ -517,7 +517,13 @@ namespace engine
         }
         else if (_zarrOutput)
         {
-            _zarrOutput->write(frame, step);
+            if (!finalTime.has_value())
+            {
+                throw exc::InternalException(
+                    "Final time must be provided for Zarr output"
+                );
+            }
+            _zarrOutput->write(frame, step, *finalTime);
         }
         else
         {

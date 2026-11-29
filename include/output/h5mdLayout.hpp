@@ -23,9 +23,11 @@
 #ifndef OUTPUT__H5MD_LAYOUT_HPP
 #define OUTPUT__H5MD_LAYOUT_HPP
 
-#include <array>
+#include <cstddef>
+#include <cstdint>
 #include <string>
 #include <string_view>
+#include <variant>
 #include <vector>
 
 namespace out
@@ -34,90 +36,112 @@ namespace out
 }   // namespace out
 
 /**
- * @brief groups, units and per-frame values of the H5MD layout, written by
- * the H5MD (HDF5) and the Zarr output
+ * @brief groups, attributes, datasets and time-dependent elements of the
+ * H5MD files PQ writes, independent of the storage format
  */
 namespace out::h5md
 {
-    inline constexpr int              VERSION_MAJOR = 1;
-    inline constexpr int              VERSION_MINOR = 1;
-    inline constexpr std::string_view PROGRAM       = "PQ";
+    enum class Precision : std::uint8_t
+    {
+        FLOAT32,
+        FLOAT64
+    };
 
-    inline constexpr std::string_view H5MD_GROUP        = "h5md";
-    inline constexpr std::string_view AUTHOR_GROUP      = "author";
-    inline constexpr std::string_view CREATOR_GROUP     = "creator";
-    inline constexpr std::string_view PARTICLES_GROUP   = "particles";
-    inline constexpr std::string_view ALL_GROUP         = "all";
-    inline constexpr std::string_view BOX_GROUP         = "box";
-    inline constexpr std::string_view OBSERVABLES_GROUP = "observables";
-    inline constexpr std::string_view PARAMETERS_GROUP  = "parameters";
-
-    inline constexpr std::string_view SPECIES    = "species";
-    inline constexpr std::string_view ATOM_NAMES = "atom_names";
-    inline constexpr std::string_view STEP       = "step";
-    inline constexpr std::string_view TIME       = "time";
-    inline constexpr std::string_view VALUE      = "value";
-    inline constexpr std::string_view TIME_UNIT  = "fs";
-
-    inline constexpr std::string_view VERSION_ATTRIBUTE   = "version";
-    inline constexpr std::string_view NAME_ATTRIBUTE      = "name";
-    inline constexpr std::string_view DIMENSION_ATTRIBUTE = "dimension";
-    inline constexpr std::string_view BOUNDARY_ATTRIBUTE  = "boundary";
-    inline constexpr std::string_view UNIT_ATTRIBUTE      = "unit";
-
-    inline constexpr int              BOX_DIMENSION = 3;
-    inline constexpr std::string_view BOUNDARY      = "periodic";
+    using ReadDataset =
+        std::variant<std::vector<int>, std::vector<std::string>> (*)(
+            const Frame &frame
+        );
+    using FillValues =
+        void (*)(const Frame &frame, std::vector<double> &values);
 
     /**
-     * @brief name and unit of a time-dependent element
+     * @brief an attribute of a group or dataset
      */
-    struct ElementLayout
+    struct Attribute
+    {
+        std::string_view name;
+        std::variant<std::vector<int>, std::string, std::vector<std::string>>
+            value;
+    };
+
+    /**
+     * @brief a dataset written once from the first frame
+     */
+    struct Dataset
+    {
+        std::string_view name;
+        ReadDataset      read;
+    };
+
+    /**
+     * @brief a time-dependent element: values of every frame in one unit
+     *
+     * @details one value has an axis of nAtoms if perAtom, then spatialAxes
+     * axes of length 3; fill writes it in row-major order
+     */
+    struct Element
     {
         std::string_view name;
         std::string_view unit;
-    };
-
-    inline constexpr ElementLayout BOX_EDGES{
-        .name = "edges",
-        .unit = "Angstrom"
-    };
-    inline constexpr ElementLayout POSITION{
-        .name = "position",
-        .unit = "Angstrom"
-    };
-    inline constexpr ElementLayout VELOCITY{
-        .name = "velocity",
-        .unit = "Angstrom fs-1"
-    };
-    inline constexpr ElementLayout FORCE{
-        .name = "force",
-        .unit = "kcal mol-1 Angstrom-1"
-    };
-    inline constexpr ElementLayout CHARGE{.name = "charge", .unit = "e"};
-    inline constexpr ElementLayout POTENTIAL_ENERGY{
-        .name = "potential_energy",
-        .unit = "kcal mol-1"
+        Precision        precision;
+        bool             perAtom;
+        std::size_t      spatialAxes;
+        FillValues       fill;
     };
 
     /**
-     * @brief values of each element for one frame, in the element's unit
-     * and in row-major order
+     * @brief a group, path from the file root, with what it contains
      */
-    struct FrameValues
+    struct Group
     {
-        std::vector<double>   boxEdges;
-        std::vector<float>    position;
-        std::vector<float>    velocity;
-        std::vector<float>    force;
-        std::vector<float>    charge;
-        std::array<double, 1> potentialEnergy{};
-
-        void fill(const Frame &frame);
+        std::string_view       path;
+        std::vector<Attribute> attributes;
+        std::vector<Dataset>   datasets;
+        std::vector<Element>   elements;
     };
 
-    [[nodiscard]] std::vector<int>         species(const Frame &frame);
-    [[nodiscard]] std::vector<std::string> atomNames(const Frame &frame);
-    [[nodiscard]] std::vector<std::string> boundary();
+    /**
+     * @brief one of the step, time and value series of an element
+     */
+    struct Series
+    {
+        std::string_view       name;
+        std::vector<Attribute> attributes;
+    };
+
+    /**
+     * @brief the step, time and value series of an element
+     */
+    struct ElementSeries
+    {
+        Series step;
+        Series time;
+        Series value;
+    };
+
+    [[nodiscard]] std::variant<std::vector<int>, std::vector<std::string>> species(
+        const Frame &frame
+    );
+    [[nodiscard]] std::variant<std::vector<int>, std::vector<std::string>> atomNames(
+        const Frame &frame
+    );
+
+    void boxEdges(const Frame &frame, std::vector<double> &values);
+    void positions(const Frame &frame, std::vector<double> &values);
+    void velocities(const Frame &frame, std::vector<double> &values);
+    void forces(const Frame &frame, std::vector<double> &values);
+    void charges(const Frame &frame, std::vector<double> &values);
+    void potentialEnergy(const Frame &frame, std::vector<double> &values);
+
+    [[nodiscard]] std::vector<Group> fileGroups();
+    [[nodiscard]] std::vector<Group> frameGroups();
+
+    [[nodiscard]] ElementSeries elementSeries(const Element &element);
+    [[nodiscard]] std::vector<std::size_t> frameShape(
+        const Element &element,
+        std::size_t    nAtoms
+    );
+    [[nodiscard]] std::string path(const Group &group, std::string_view name);
 
 }   // namespace out::h5md
 

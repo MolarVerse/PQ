@@ -27,13 +27,13 @@
 #include <filesystem>
 #include <span>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "exceptions.hpp"
 #include "h5mdLayout.hpp"
 #include "jsonObject.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
 #include "zarrStore.hpp"
 #include "zarrWriter.hpp"
 
@@ -56,6 +56,13 @@ namespace
         return {out::zarr::Codec::BYTES};
     }
 
+    out::json::JsonObject unitAttribute(std::string_view unit)
+    {
+        out::json::JsonObject attributes;
+        attributes.addString("unit", unit);
+        return attributes;
+    }
+
     // zarr.json of the test array after nFrames frames
     std::string arrayMetadata(std::size_t nFrames, out::zarr::Codec codec)
     {
@@ -63,7 +70,7 @@ namespace
                    {nFrames, 3},
                    {2, 3},
                    codec,
-                   out::zarr::unitAttribute("Angstrom")
+                   unitAttribute("Angstrom")
         )
             .str();
     }
@@ -75,12 +82,20 @@ namespace
 }   // namespace
 
 /**
- * @brief the unit attribute of an H5MD value or time array
+ * @brief H5MD attributes of every value type as JSON
  *
  */
-TEST(TestZarrWriter, writesUnitAttribute)
+TEST(TestZarrWriter, writesH5mdAttributes)
 {
-    EXPECT_EQ(out::zarr::unitAttribute("fs").str(), R"({"unit": "fs"})");
+    const std::vector<out::h5md::Attribute> attributes{
+        {.name = "version", .value = std::vector{1, 1}},
+        {.name = "name", .value = std::string{"PQ"}},
+        {.name = "boundary", .value = std::vector<std::string>{"periodic"}}
+    };
+    EXPECT_EQ(
+        out::zarr::jsonAttributes(attributes).str(),
+        R"({"version": [1, 1], "name": "PQ", "boundary": ["periodic"]})"
+    );
 }
 
 /**
@@ -92,7 +107,7 @@ TEST(TestZarrWriter, writesGroupAndArrayMetadata)
     const std::filesystem::path path = "testZarrWriterGroup.zarr";
     std::filesystem::remove_all(path);
 
-    out::zarr::writeGroup(path / "sub", out::zarr::unitAttribute("e"));
+    out::zarr::writeGroup(path / "sub", unitAttribute("e"));
     EXPECT_EQ(
         zarrTest::readFile(path / "sub" / "zarr.json"),
         R"({"zarr_format": 3, "node_type": "group", "attributes": {"unit": "e"}})"
@@ -126,7 +141,10 @@ TEST(TestZarrWriter, zstdCodecOnlyWithZstd)
     if (out::zarr::zstdAvailable())
     {
         out::json::JsonObject codecs;
-        codecs.addObjects("codecs", out::zarr::codecs(out::zarr::Codec::ZSTD));
+        codecs.addList<out::json::JsonObject>(
+            "codecs",
+            out::zarr::codecs(out::zarr::Codec::ZSTD)
+        );
         EXPECT_EQ(
             codecs.str(),
             R"({"codecs": [{"name": "bytes", "configuration": {"endian": "little"}}, {"name": "zstd", "configuration": {"level": 3, "checksum": false}}]})"
@@ -208,7 +226,7 @@ TEST(TestZarrWriter, appendsFramesInChunks)
         std::filesystem::remove_all(path);
 
         out::zarr::Array<double>
-            array{path, {3}, 2, codec, out::zarr::unitAttribute("Angstrom")};
+            array{path, {3}, 2, codec, unitAttribute("Angstrom")};
         EXPECT_EQ(
             zarrTest::readFile(path / "zarr.json"),
             arrayMetadata(0, codec)
@@ -259,23 +277,53 @@ TEST(TestZarrWriter, appendsFramesInChunks)
 }
 
 /**
- * @brief an element is a group of step, time in fs and value
+ * @brief an element is a group of step, time in fs and value, stored in the
+ * precision of its layout
  *
  */
 TEST(TestZarrWriter, elementWritesStepTimeAndValue)
 {
+    const out::h5md::Element charge{
+        .name        = "charge",
+        .unit        = "e",
+        .precision   = out::h5md::Precision::FLOAT32,
+        .perAtom     = true,
+        .spatialAxes = 0,
+        .fill        = out::h5md::charges
+    };
+    auto energy      = charge;
+    energy.precision = out::h5md::Precision::FLOAT64;
+
     for (const auto codec : availableCodecs())
     {
-        const std::filesystem::path parent = "testZarrWriterElement.zarr";
-        const auto                  path   = parent / "charge";
+        const std::filesystem::path parent     = "testZarrWriterElement.zarr";
+        const auto                  path       = parent / "charge";
+        const auto                  energyPath = parent / "energy";
         std::filesystem::remove_all(parent);
 
         {
-            out::zarr::Element<float>
-                element{parent, out::h5md::CHARGE, {}, 4, codec};
-            element.append(10, 5.0 * fs, std::vector<float>{0.5F});
-            element.append(20, 10.0 * fs, std::vector<float>{-0.5F});
+            out::zarr::Element element{
+                path,
+                out::h5md::elementSeries(charge),
+                charge.precision,
+                {},
+                4,
+                codec
+            };
+            element.append(10, 5.0, std::vector<double>{0.5});
+            element.append(20, 10.0, std::vector<double>{-0.5});
             element.flush();
+
+            out::zarr::Element energyElement{
+                energyPath,
+                out::h5md::elementSeries(energy),
+                energy.precision,
+                {},
+                4,
+                codec
+            };
+            energyElement.append(10, 5.0, std::vector<double>{0.1});
+            energyElement.flush();
         }
 
         EXPECT_EQ(
@@ -308,6 +356,18 @@ TEST(TestZarrWriter, elementWritesStepTimeAndValue)
         EXPECT_EQ(
             zarrTest::readChunk<float>(path / "value" / "c" / "0", codec),
             (std::vector<float>{0.5F, -0.5F, 0.0F, 0.0F})
+        );
+        EXPECT_NE(
+            zarrTest::readFile(energyPath / "value" / "zarr.json")
+                .find(R"("shape": [1], "data_type": "float64")"),
+            std::string::npos
+        );
+        EXPECT_EQ(
+            zarrTest::readChunk<double>(
+                energyPath / "value" / "c" / "0",
+                codec
+            ),
+            (std::vector<double>{0.1, 0.0, 0.0, 0.0})
         );
 
         std::filesystem::remove_all(parent);

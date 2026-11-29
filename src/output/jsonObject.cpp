@@ -22,7 +22,6 @@
 
 #include "jsonObject.hpp"
 
-#include <array>
 #include <cmath>
 #include <cstddef>
 #include <ranges>
@@ -30,7 +29,6 @@
 #include <string>
 #include <string_view>
 #include <type_traits>
-#include <vector>
 
 #include "textBuffer.hpp"
 
@@ -38,10 +36,7 @@ namespace out::json
 {
     namespace
     {
-        template <typename T>
-        void putJoined(TextBuffer &buffer, std::span<const T> values);
-
-        // one element of a list or object, by its C++ type
+        // one list element by its C++ type
         template <typename T>
         void putElement(TextBuffer &buffer, const T &value)
         {
@@ -61,36 +56,10 @@ namespace out::json
             {
                 putBool(buffer, value);
             }
-            else if constexpr (std::is_same_v<T, std::span<const double>>)
-            {
-                putList(buffer, value);
-            }
-            else if constexpr (std::is_same_v<T, JsonObject>)
-            {
-                buffer.append(value.str());
-            }
             else
             {
-                static_assert(std::is_same_v<T, Member>);
-                buffer.put('"').append(value.key).append(R"(": )");
-                buffer.append(value.value);
-            }
-        }
-
-        // the values separated by ", "
-        template <typename T>
-        void putJoined(TextBuffer &buffer, std::span<const T> values)
-        {
-            if (values.empty())
-            {
-                return;
-            }
-
-            putElement(buffer, values.front());
-            for (const auto &value : values | std::views::drop(1))
-            {
-                buffer.append(", ");
-                putElement(buffer, value);
+                static_assert(std::is_same_v<T, JsonObject>);
+                buffer.append(value.str());
             }
         }
     }   // namespace
@@ -109,22 +78,6 @@ namespace out::json
     }
 
     /**
-     * @brief "key": ["text", ...]
-     *
-     * @param key
-     * @param texts
-     */
-    void JsonObject::addStrings(
-        std::string_view                key,
-        const std::vector<std::string> &texts
-    )
-    {
-        TextBuffer value;
-        putList(value, std::span<const std::string>{texts});
-        addValue(key, value);
-    }
-
-    /**
      * @brief "key": value
      *
      * @param key
@@ -135,22 +88,6 @@ namespace out::json
         TextBuffer text;
         putInteger(text, value);
         addValue(key, text);
-    }
-
-    /**
-     * @brief "key": [value, ...]
-     *
-     * @param key
-     * @param values
-     */
-    void JsonObject::addIntegers(
-        std::string_view                key,
-        const std::vector<std::size_t> &values
-    )
-    {
-        TextBuffer value;
-        putList(value, std::span<const std::size_t>{values});
-        addValue(key, value);
     }
 
     /**
@@ -180,44 +117,6 @@ namespace out::json
     }
 
     /**
-     * @brief "key": [true, false, ...]
-     *
-     * @param key
-     * @param values
-     */
-    void JsonObject::addBools(
-        std::string_view      key,
-        std::span<const bool> values
-    )
-    {
-        TextBuffer value;
-        putList(value, values);
-        addValue(key, value);
-    }
-
-    /**
-     * @brief "key": [[..], [..], [..]] of a 3x3 matrix in row order
-     *
-     * @param key
-     * @param values
-     */
-    void JsonObject::addMatrix(
-        std::string_view                     key,
-        std::span<const double, MATRIX_SIZE> values
-    )
-    {
-        const std::array<std::span<const double>, MATRIX_DIM> rows{
-            values.subspan<0, MATRIX_DIM>(),
-            values.subspan<MATRIX_DIM, MATRIX_DIM>(),
-            values.subspan<2 * MATRIX_DIM, MATRIX_DIM>()
-        };
-
-        TextBuffer value;
-        putList(value, std::span<const std::span<const double>>{rows});
-        addValue(key, value);
-    }
-
-    /**
      * @brief "key": {...}
      *
      * @param key
@@ -231,22 +130,6 @@ namespace out::json
     }
 
     /**
-     * @brief "key": [{...}, ...]
-     *
-     * @param key
-     * @param objects
-     */
-    void JsonObject::addObjects(
-        std::string_view               key,
-        const std::vector<JsonObject> &objects
-    )
-    {
-        TextBuffer value;
-        putList(value, std::span<const JsonObject>{objects});
-        addValue(key, value);
-    }
-
-    /**
      * @brief "key": value of a value written with the put functions
      *
      * @param key
@@ -254,9 +137,24 @@ namespace out::json
      */
     void JsonObject::addValue(std::string_view key, const TextBuffer &value)
     {
-        _members.push_back(
-            {.key = std::string{key}, .value = std::string{value.view()}}
-        );
+        TextBuffer member;
+        putString(member, key);
+        member.append(": ").append(value.view());
+        _members.emplace_back(member.view());
+    }
+
+    /**
+     * @brief "key": [a, b, ...]
+     *
+     * @param key
+     * @param values
+     */
+    template <typename T>
+    void JsonObject::addList(std::string_view key, std::span<const T> values)
+    {
+        TextBuffer value;
+        putList(value, values);
+        addValue(key, value);
     }
 
     /**
@@ -266,11 +164,21 @@ namespace out::json
      */
     std::string JsonObject::str() const
     {
-        TextBuffer text;
-        text.put('{');
-        putJoined(text, std::span<const Member>{_members});
-        text.put('}');
-        return std::string{text.view()};
+        std::string text{"{"};
+
+        if (!_members.empty())
+        {
+            text += _members.front();
+        }
+
+        for (const auto &member : _members | std::views::drop(1))
+        {
+            text += ", ";
+            text += member;
+        }
+
+        text += '}';
+        return text;
     }
 
     /**
@@ -348,9 +256,41 @@ namespace out::json
     void putList(TextBuffer &buffer, std::span<const T> values)
     {
         buffer.put('[');
-        putJoined(buffer, values);
+
+        if (!values.empty())
+        {
+            putElement(buffer, values.front());
+        }
+
+        for (const auto &value : values | std::views::drop(1))
+        {
+            buffer.append(", ");
+            putElement(buffer, value);
+        }
+
         buffer.put(']');
     }
+
+    template void JsonObject::addList<std::string>(
+        std::string_view,
+        std::span<const std::string>
+    );
+    template void JsonObject::addList<std::size_t>(
+        std::string_view,
+        std::span<const std::size_t>
+    );
+    template void JsonObject::addList<double>(
+        std::string_view,
+        std::span<const double>
+    );
+    template void JsonObject::addList<bool>(
+        std::string_view,
+        std::span<const bool>
+    );
+    template void JsonObject::addList<JsonObject>(
+        std::string_view,
+        std::span<const JsonObject>
+    );
 
     template void putList<std::string>(
         TextBuffer &,
@@ -362,10 +302,6 @@ namespace out::json
     );
     template void putList<double>(TextBuffer &, std::span<const double>);
     template void putList<bool>(TextBuffer &, std::span<const bool>);
-    template void putList<std::span<const double>>(
-        TextBuffer &,
-        std::span<const std::span<const double>>
-    );
     template void putList<JsonObject>(
         TextBuffer &,
         std::span<const JsonObject>

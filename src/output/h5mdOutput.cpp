@@ -26,12 +26,13 @@
 #include <cstdint>
 #include <filesystem>
 #include <memory>
+#include <ranges>
 #include <string>
 #include <vector>
 
 #include "exceptions.hpp"
 #include "frame.hpp"
-#include "version.hpp"
+#include "units.hpp"
 
 #ifdef WITH_HDF5
 #include "h5mdLayout.hpp"
@@ -65,23 +66,16 @@ namespace out
      */
     struct H5mdOutput::Impl
     {
-        hdf5::Handle file;
-        double       timeStep;
-        std::size_t  nAtoms = 0;
+        hdf5::Handle               file;
+        std::size_t                nAtoms = 0;
+        std::vector<h5md::Element> layout;
+        std::vector<hdf5::Element> elements;
+        std::vector<double>        values;
 
-        std::unique_ptr<hdf5::Element<double>> box;
-        std::unique_ptr<hdf5::Element<float>>  position;
-        std::unique_ptr<hdf5::Element<float>>  velocity;
-        std::unique_ptr<hdf5::Element<float>>  force;
-        std::unique_ptr<hdf5::Element<float>>  charge;
-        std::unique_ptr<hdf5::Element<double>> potentialEnergy;
-
-        h5md::FrameValues values;
-
-        Impl(const std::string &filename, bool overwrite, double timeStepInFs);
+        Impl(const std::string &filename, bool overwrite);
 
         void init(const Frame &frame);
-        void write(const Frame &frame, std::size_t step);
+        void write(const Frame &frame, std::size_t step, const Time &time);
     };
 
     /**
@@ -89,13 +83,8 @@ namespace out
      *
      * @param filename
      * @param overwrite whether an existing file may be replaced
-     * @param timeStepInFs
      */
-    H5mdOutput::Impl::Impl(
-        const std::string &filename,
-        bool               overwrite,
-        double             timeStepInFs
-    )
+    H5mdOutput::Impl::Impl(const std::string &filename, bool overwrite)
         : file(
               H5Fcreate(
                   filename.c_str(),
@@ -104,40 +93,18 @@ namespace out
                   H5P_DEFAULT
               ),
               H5Fclose
-          ),
-          timeStep(timeStepInFs)
+          )
     {
-        const std::string name{h5md::NAME_ATTRIBUTE};
-        const std::string version{h5md::VERSION_ATTRIBUTE};
-        const std::string program{h5md::PROGRAM};
-
-        const auto h5mdGroup =
-            hdf5::createGroup(file.get(), std::string{h5md::H5MD_GROUP});
-        hdf5::writeAttribute(
-            h5mdGroup.get(),
-            version,
-            std::vector<int>{h5md::VERSION_MAJOR, h5md::VERSION_MINOR}
-        );
-
-        const auto author =
-            hdf5::createGroup(h5mdGroup.get(), std::string{h5md::AUTHOR_GROUP});
-        hdf5::writeAttribute(author.get(), name, program);
-
-        const auto creator = hdf5::createGroup(
-            h5mdGroup.get(),
-            std::string{h5md::CREATOR_GROUP}
-        );
-        hdf5::writeAttribute(creator.get(), name, program);
-        hdf5::writeAttribute(
-            creator.get(),
-            version,
-            CURRENT_VERSION.to_string()
-        );
+        for (const auto &group : h5md::fileGroups())
+        {
+            const auto handle =
+                hdf5::createGroup(file.get(), std::string{group.path});
+            hdf5::writeAttributes(handle.get(), group.attributes);
+        }
     }
 
     /**
-     * @brief create the particle, observable and parameter groups from the
-     * first frame
+     * @brief create the groups, datasets and elements of the first frame
      *
      * @param frame
      */
@@ -145,78 +112,34 @@ namespace out
     {
         nAtoms = frame.atoms.size();
 
-        const auto particles =
-            hdf5::createGroup(file.get(), std::string{h5md::PARTICLES_GROUP});
-        const auto all =
-            hdf5::createGroup(particles.get(), std::string{h5md::ALL_GROUP});
-        hdf5::writeDataset(
-            all.get(),
-            std::string{h5md::SPECIES},
-            h5md::species(frame)
-        );
+        for (const auto &group : h5md::frameGroups())
+        {
+            const auto handle =
+                hdf5::createGroup(file.get(), std::string{group.path});
+            hdf5::writeAttributes(handle.get(), group.attributes);
 
-        const auto boxGroup =
-            hdf5::createGroup(all.get(), std::string{h5md::BOX_GROUP});
-        hdf5::writeAttribute(
-            boxGroup.get(),
-            std::string{h5md::DIMENSION_ATTRIBUTE},
-            std::vector<int>{h5md::BOX_DIMENSION}
-        );
-        hdf5::writeAttribute(
-            boxGroup.get(),
-            std::string{h5md::BOUNDARY_ATTRIBUTE},
-            h5md::boundary()
-        );
+            for (const auto &dataset : group.datasets)
+            {
+                hdf5::writeDataset(
+                    file.get(),
+                    h5md::path(group, dataset.name),
+                    dataset.read(frame)
+                );
+            }
 
-        const auto nAtomsShape = static_cast<hsize_t>(nAtoms);
-
-        box = std::make_unique<hdf5::Element<double>>(
-            boxGroup.get(),
-            h5md::BOX_EDGES,
-            H5T_IEEE_F64LE,
-            hdf5::Shape{3, 3}
-        );
-        position = std::make_unique<hdf5::Element<float>>(
-            all.get(),
-            h5md::POSITION,
-            H5T_IEEE_F32LE,
-            hdf5::Shape{nAtomsShape, 3}
-        );
-        velocity = std::make_unique<hdf5::Element<float>>(
-            all.get(),
-            h5md::VELOCITY,
-            H5T_IEEE_F32LE,
-            hdf5::Shape{nAtomsShape, 3}
-        );
-        force = std::make_unique<hdf5::Element<float>>(
-            all.get(),
-            h5md::FORCE,
-            H5T_IEEE_F32LE,
-            hdf5::Shape{nAtomsShape, 3}
-        );
-        charge = std::make_unique<hdf5::Element<float>>(
-            all.get(),
-            h5md::CHARGE,
-            H5T_IEEE_F32LE,
-            hdf5::Shape{nAtomsShape}
-        );
-
-        const auto observables =
-            hdf5::createGroup(file.get(), std::string{h5md::OBSERVABLES_GROUP});
-        potentialEnergy = std::make_unique<hdf5::Element<double>>(
-            observables.get(),
-            h5md::POTENTIAL_ENERGY,
-            H5T_IEEE_F64LE,
-            hdf5::Shape{}
-        );
-
-        const auto parameters =
-            hdf5::createGroup(file.get(), std::string{h5md::PARAMETERS_GROUP});
-        hdf5::writeDataset(
-            parameters.get(),
-            std::string{h5md::ATOM_NAMES},
-            h5md::atomNames(frame)
-        );
+            for (const auto &element : group.elements)
+            {
+                const auto shape = h5md::frameShape(element, nAtoms);
+                elements.emplace_back(
+                    file.get(),
+                    h5md::path(group, element.name),
+                    h5md::elementSeries(element),
+                    hdf5::fileType(element.precision),
+                    hdf5::Shape{shape.begin(), shape.end()}
+                );
+                layout.push_back(element);
+            }
+        }
     }
 
     /**
@@ -224,10 +147,15 @@ namespace out
      *
      * @param frame
      * @param step
+     * @param time
      *
      * @throw InputFileException if the number of atoms changed
      */
-    void H5mdOutput::Impl::write(const Frame &frame, std::size_t step)
+    void H5mdOutput::Impl::write(
+        const Frame &frame,
+        size_t       step,
+        const Time  &time
+    )
     {
         if (nAtoms == 0)
         {
@@ -241,16 +169,15 @@ namespace out
             );
         }
 
-        const auto stepValue = static_cast<std::int64_t>(step);
-        const auto time      = static_cast<double>(step) * timeStep;
-
-        values.fill(frame);
-        box->append(stepValue, time, values.boxEdges);
-        position->append(stepValue, time, values.position);
-        velocity->append(stepValue, time, values.velocity);
-        force->append(stepValue, time, values.force);
-        charge->append(stepValue, time, values.charge);
-        potentialEnergy->append(stepValue, time, values.potentialEnergy);
+        for (auto &&[element, series] : std::views::zip(layout, elements))
+        {
+            element.fill(frame, values);
+            series.append(
+                static_cast<std::int64_t>(step),
+                time.numerical_value_in(fs),
+                values
+            );
+        }
 
         hdf5::check(H5Fflush(file.get(), H5F_SCOPE_LOCAL));
     }
@@ -264,11 +191,7 @@ namespace out
      *
      * @throw InputFileException if the file exists and overwrite is false
      */
-    H5mdOutput::H5mdOutput(
-        const std::string &filename,
-        bool               overwrite,
-        double             timeStep
-    )
+    H5mdOutput::H5mdOutput(const std::string &filename, bool overwrite)
     {
         if (!overwrite && std::filesystem::exists(filename))
         {
@@ -277,7 +200,7 @@ namespace out
             );
         }
 
-        _impl = std::make_unique<Impl>(filename, overwrite, timeStep);
+        _impl = std::make_unique<Impl>(filename, overwrite);
     }
 
     /**
@@ -286,9 +209,9 @@ namespace out
      * @param frame
      * @param step
      */
-    void H5mdOutput::write(const Frame &frame, size_t step)
+    void H5mdOutput::write(const Frame &frame, size_t step, const Time &time)
     {
-        _impl->write(frame, step);
+        _impl->write(frame, step, time);
     }
 
 }   // namespace out
@@ -307,8 +230,7 @@ namespace out
      */
     H5mdOutput::H5mdOutput(
         const std::string & /*filename*/,
-        bool /*overwrite*/,
-        double /*timeStep*/
+        bool /*overwrite*/
     )
     {
     }
@@ -316,7 +238,10 @@ namespace out
     /**
      * @brief without HDF5 there is no file to write to
      */
-    void H5mdOutput::write(const Frame & /*frame*/, size_t /*step*/) {}
+    void H5mdOutput::
+        write(const Frame & /*frame*/, size_t /*step*/, const Time & /*time*/)
+    {
+    }
 
 }   // namespace out
 

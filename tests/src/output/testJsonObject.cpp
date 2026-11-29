@@ -23,15 +23,17 @@
 #include <gtest/gtest.h>
 
 #include <array>
+#include <cstddef>
 #include <limits>
 #include <span>
+#include <string>
 #include <vector>
 
 #include "jsonObject.hpp"
 #include "textBuffer.hpp"
 
 /**
- * @brief every member type in the order it was added
+ * @brief every member type in the order it was added, keys escaped
  *
  */
 TEST(TestJsonObject, writesMembersInOrder)
@@ -39,23 +41,32 @@ TEST(TestJsonObject, writesMembersInOrder)
     out::json::JsonObject inner;
     inner.addString("name", R"(a"b\c)");
 
+    const std::vector<std::size_t>           shape{1, 2};
+    const std::vector<std::size_t>           empty;
+    const std::vector<std::string>           names{"O", "H"};
+    const std::vector<double>                numbers{0.5, -2.0};
+    const std::array                         pbc{true, false};
+    const std::vector<out::json::JsonObject> objects{inner, {}};
+
     out::json::JsonObject object;
     object.addInteger("count", 3);
-    object.addIntegers("shape", {1, 2});
-    object.addIntegers("empty", {});
-    object.addStrings("names", {"O", "H"});
+    object.addList<std::size_t>("shape", shape);
+    object.addList<std::size_t>("empty", empty);
+    object.addList<std::string>("names", names);
+    object.addList<double>("numbers", numbers);
     object.addNumber("energy", -1.5);
     object.addBool("yes", true);
     object.addBool("no", false);
-    object.addBools("pbc", std::array{true, false});
-    object.addObject("inner", inner);
-    object.addObjects("list", {inner, out::json::JsonObject{}});
+    object.addList<bool>("pbc", pbc);
+    object.addObject(R"(in"ner)", inner);
+    object.addList<out::json::JsonObject>("list", objects);
 
     EXPECT_EQ(
         object.str(),
         R"({"count": 3, "shape": [1, 2], "empty": [], "names": ["O", "H"], )"
-        R"("energy": -1.5e+00, "yes": true, "no": false, "pbc": [true, false], )"
-        R"("inner": {"name": "a\"b\\c"}, "list": [{"name": "a\"b\\c"}, {}]})"
+        R"("numbers": [5e-01, -2e+00], "energy": -1.5e+00, "yes": true, )"
+        R"("no": false, "pbc": [true, false], "in\"ner": {"name": "a\"b\\c"}, )"
+        R"("list": [{"name": "a\"b\\c"}, {}]})"
     );
 }
 
@@ -73,23 +84,6 @@ TEST(TestJsonObject, joinsMembers)
 
     object.addInteger("b", 2);
     EXPECT_EQ(object.str(), R"({"a": 1, "b": 2})");
-}
-
-/**
- * @brief a 3x3 matrix is a list of its rows
- *
- */
-TEST(TestJsonObject, writesMatrixByRows)
-{
-    const auto matrix = std::array{1.0, 0.0, 0.0, 0.0, 2.5, 0.0, 0.0, 0.0, 0.1};
-
-    out::json::JsonObject object;
-    object.addMatrix("cell", matrix);
-
-    EXPECT_EQ(
-        object.str(),
-        R"({"cell": [[1e+00, 0e+00, 0e+00], [0e+00, 2.5e+00, 0e+00], [0e+00, 0e+00, 1e-01]]})"
-    );
 }
 
 /**

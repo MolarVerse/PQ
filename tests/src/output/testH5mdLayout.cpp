@@ -22,10 +22,11 @@
 
 #include <gtest/gtest.h>
 
-#include <array>
+#include <cstddef>
 #include <initializer_list>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "atom.hpp"
@@ -73,53 +74,164 @@ namespace
         frame.potentialEnergy = -1.5 * kcal_per_mol;
         return frame;
     }
+
+    std::vector<double> fill(
+        const std::vector<out::h5md::Group> &groups,
+        std::string_view                     name,
+        const out::Frame                    &frame
+    )
+    {
+        std::vector<double> values{99.0};
+        for (const auto &group : groups)
+        {
+            for (const auto &element : group.elements)
+            {
+                if (element.name == name)
+                {
+                    element.fill(frame, values);
+                }
+            }
+        }
+
+        return values;
+    }
+
+    void expectNear(
+        const std::vector<double> &values,
+        const std::vector<double> &expected
+    )
+    {
+        ASSERT_EQ(values.size(), expected.size());
+        for (std::size_t index = 0; index < values.size(); ++index)
+        {
+            EXPECT_NEAR(values[index], expected[index], 1e-12) << index;
+        }
+    }
 }   // namespace
 
 /**
- * @brief the values of each element in its H5MD unit, positions wrapped
+ * @brief the values of each element in its unit, positions wrapped
  *
  */
-TEST(TestH5mdLayout, fillsFrameValuesInElementUnits)
+TEST(TestH5mdLayout, fillsElementValuesInTheirUnits)
 {
-    const auto             frame = makeFrame();
-    out::h5md::FrameValues values;
-    values.fill(frame);
+    const auto frame  = makeFrame();
+    const auto groups = out::h5md::frameGroups();
 
-    EXPECT_EQ(
-        values.boxEdges,
-        (std::vector{10.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 12.0})
+    expectNear(
+        fill(groups, "edges", frame),
+        {10.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 12.0}
     );
-    EXPECT_EQ(
-        values.position,
-        (std::vector{2.0F, 2.0F, 3.0F, 0.0F, 0.0F, 0.0F})
+    expectNear(fill(groups, "position", frame), {2.0, 2.0, 3.0, 0.0, 0.0, 0.0});
+    expectNear(
+        fill(groups, "velocity", frame),
+        {0.01, 0.02, 0.03, 0.0, 0.0, 0.0}
     );
-    EXPECT_EQ(
-        values.velocity,
-        (std::vector{0.01F, 0.02F, 0.03F, 0.0F, 0.0F, 0.0F})
-    );
-    EXPECT_EQ(values.force, (std::vector{1.0F, 2.0F, 3.0F, 0.0F, 0.0F, 0.0F}));
-    EXPECT_EQ(values.charge, (std::vector{-0.8F, 0.0F}));
-    EXPECT_EQ(values.potentialEnergy, (std::array{-1.5}));
-
-    values.fill(frame);
-    EXPECT_EQ(values.charge.size(), 2U);
+    expectNear(fill(groups, "force", frame), {1.0, 2.0, 3.0, 0.0, 0.0, 0.0});
+    expectNear(fill(groups, "charge", frame), {-0.8, 0.0});
+    expectNear(fill(groups, "potential_energy", frame), {-1.5});
 }
 
 /**
- * @brief species, atom names and box boundary of the particles group
+ * @brief species and atom names of the first frame, under their groups
  *
  */
-TEST(TestH5mdLayout, writesParticleParameters)
+TEST(TestH5mdLayout, readsDatasetsOfTheFirstFrame)
 {
     const auto frame = makeFrame();
 
-    EXPECT_EQ(out::h5md::species(frame), (std::vector{8, 0}));
+    std::vector<std::string> paths;
+    for (const auto &group : out::h5md::frameGroups())
+    {
+        for (const auto &dataset : group.datasets)
+        {
+            paths.push_back(out::h5md::path(group, dataset.name));
+
+            const auto values = dataset.read(frame);
+            if (dataset.name == "species")
+            {
+                EXPECT_EQ(
+                    std::get<std::vector<int>>(values),
+                    (std::vector{8, 0})
+                );
+            }
+            else
+            {
+                EXPECT_EQ(
+                    std::get<std::vector<std::string>>(values),
+                    (std::vector<std::string>{"O", "dum"})
+                );
+            }
+        }
+    }
+
     EXPECT_EQ(
-        out::h5md::atomNames(frame),
-        (std::vector<std::string>{"O", "dum"})
+        paths,
+        (std::vector<std::string>{
+            "particles/all/species",
+            "parameters/atom_names"
+        })
     );
+}
+
+/**
+ * @brief header groups come before their children
+ *
+ */
+TEST(TestH5mdLayout, listsFileGroupsParentsFirst)
+{
+    std::vector<std::string_view> paths;
+    for (const auto &group : out::h5md::fileGroups())
+    {
+        paths.push_back(group.path);
+    }
+
     EXPECT_EQ(
-        out::h5md::boundary(),
-        (std::vector<std::string>{"periodic", "periodic", "periodic"})
+        paths,
+        (std::vector<std::string_view>{"h5md", "h5md/author", "h5md/creator"})
+    );
+}
+
+/**
+ * @brief value shape per frame and the units of the series
+ *
+ */
+TEST(TestH5mdLayout, describesElementSeries)
+{
+    const out::h5md::Element element{
+        .name        = "force",
+        .unit        = "kcal mol-1 Angstrom-1",
+        .precision   = out::h5md::Precision::FLOAT32,
+        .perAtom     = true,
+        .spatialAxes = 1,
+        .fill        = nullptr
+    };
+
+    EXPECT_EQ(
+        out::h5md::frameShape(element, 4),
+        (std::vector<std::size_t>{4, 3})
+    );
+
+    auto box        = element;
+    box.perAtom     = false;
+    box.spatialAxes = 2;
+    EXPECT_EQ(out::h5md::frameShape(box, 4), (std::vector<std::size_t>{3, 3}));
+
+    auto scalar        = box;
+    scalar.spatialAxes = 0;
+    EXPECT_TRUE(out::h5md::frameShape(scalar, 4).empty());
+
+    const auto series = out::h5md::elementSeries(element);
+    EXPECT_EQ(series.step.name, "step");
+    EXPECT_TRUE(series.step.attributes.empty());
+    EXPECT_EQ(series.time.name, "time");
+    ASSERT_EQ(series.time.attributes.size(), 1U);
+    EXPECT_EQ(std::get<std::string>(series.time.attributes[0].value), "fs");
+    EXPECT_EQ(series.value.name, "value");
+    ASSERT_EQ(series.value.attributes.size(), 1U);
+    EXPECT_EQ(series.value.attributes[0].name, "unit");
+    EXPECT_EQ(
+        std::get<std::string>(series.value.attributes[0].value),
+        "kcal mol-1 Angstrom-1"
     );
 }

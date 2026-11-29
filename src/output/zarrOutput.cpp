@@ -25,41 +25,34 @@
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
-#include <memory>
+#include <ranges>
 #include <span>
 #include <string>
-#include <string_view>
+#include <variant>
 #include <vector>
 
 #include "exceptions.hpp"
 #include "frame.hpp"
 #include "h5mdLayout.hpp"
-#include "jsonObject.hpp"
 #include "unit_types.hpp"
-#include "version.hpp"
+#include "units.hpp"
 #include "zarrWriter.hpp"
 
 namespace out
 {
     /**
-     * @brief create the store directory and its root group
+     * @brief create the store directory, its root group and the H5MD header
      *
      * @details the chunks are zstd compressed if PQ was built with zstd
      *
      * @param filename directory of the store
      * @param overwrite whether an existing store may be replaced
-     * @param timeStep for the time of each frame
      *
      * @throw InputFileException if filename exists and overwrite is false,
      * or if it is a directory without zarr.json
      */
-    ZarrOutput::ZarrOutput(
-        const std::string &filename,
-        bool               overwrite,
-        Time               timeStep
-    )
+    ZarrOutput::ZarrOutput(const std::string &filename, bool overwrite)
         : _path(filename),
-          _timeStep(timeStep),
           _codec(zarr::zstdAvailable() ? zarr::Codec::ZSTD : zarr::Codec::BYTES)
     {
         if (std::filesystem::exists(_path))
@@ -84,25 +77,14 @@ namespace out
             std::filesystem::remove_all(_path);
         }
 
-        json::JsonObject author;
-        author.addString(h5md::NAME_ATTRIBUTE, h5md::PROGRAM);
-
-        json::JsonObject creator;
-        creator.addString(h5md::NAME_ATTRIBUTE, h5md::PROGRAM);
-        creator.addString(h5md::VERSION_ATTRIBUTE, CURRENT_VERSION.to_string());
-
-        json::JsonObject h5mdAttributes;
-        h5mdAttributes.addIntegers(
-            h5md::VERSION_ATTRIBUTE,
-            {h5md::VERSION_MAJOR, h5md::VERSION_MINOR}
-        );
-        h5mdAttributes.addObject(h5md::AUTHOR_GROUP, author);
-        h5mdAttributes.addObject(h5md::CREATOR_GROUP, creator);
-
-        json::JsonObject attributes;
-        attributes.addObject(h5md::H5MD_GROUP, h5mdAttributes);
-
-        zarr::writeGroup(_path, attributes);
+        zarr::writeGroup(_path, {});
+        for (const auto &group : h5md::fileGroups())
+        {
+            zarr::writeGroup(
+                _path / group.path,
+                zarr::jsonAttributes(group.attributes)
+            );
+        }
     }
 
     ZarrOutput::~ZarrOutput() = default;
@@ -112,10 +94,11 @@ namespace out
      *
      * @param frame
      * @param step
+     * @param time
      *
      * @throw InputFileException if the number of atoms changed
      */
-    void ZarrOutput::write(const Frame &frame, size_t step)
+    void ZarrOutput::write(const Frame &frame, size_t step, const Time &time)
     {
         if (_nAtoms == 0)
         {
@@ -129,16 +112,15 @@ namespace out
             );
         }
 
-        const auto stepValue = static_cast<std::int64_t>(step);
-        const auto time      = static_cast<double>(step) * _timeStep;
-
-        _values.fill(frame);
-        _box->append(stepValue, time, _values.boxEdges);
-        _position->append(stepValue, time, _values.position);
-        _velocity->append(stepValue, time, _values.velocity);
-        _force->append(stepValue, time, _values.force);
-        _charge->append(stepValue, time, _values.charge);
-        _potentialEnergy->append(stepValue, time, _values.potentialEnergy);
+        for (auto &&[element, array] : std::views::zip(_layout, _elements))
+        {
+            element.fill(frame, _values);
+            array.append(
+                static_cast<std::int64_t>(step),
+                time.numerical_value_in(fs),
+                _values
+            );
+        }
     }
 
     /**
@@ -146,22 +128,17 @@ namespace out
      */
     void ZarrOutput::close()
     {
-        if (_nAtoms == 0)
+        for (auto &element : _elements)
         {
-            return;
+            element.flush();
         }
-
-        _box->flush();
-        _position->flush();
-        _velocity->flush();
-        _force->flush();
-        _charge->flush();
-        _potentialEnergy->flush();
     }
 
     /**
-     * @brief create the particle, observable and parameter groups from the
-     * first frame
+     * @brief create the groups, arrays and elements of the first frame
+     *
+     * @details datasets of names are attributes of their group, numbers
+     * are arrays
      *
      * @param frame
      */
@@ -169,75 +146,46 @@ namespace out
     {
         _nAtoms = frame.atoms.size();
 
-        const auto particles = _path / h5md::PARTICLES_GROUP;
-        const auto all       = particles / h5md::ALL_GROUP;
-        const auto box       = all / h5md::BOX_GROUP;
-        zarr::writeGroup(particles, {});
-        zarr::writeGroup(all, {});
-        const auto species = h5md::species(frame);
-        zarr::writeArray(
-            all / h5md::SPECIES,
-            std::span<const std::int32_t>{species},
-            _codec
-        );
+        for (const auto &group : h5md::frameGroups())
+        {
+            const auto path       = _path / group.path;
+            auto       attributes = zarr::jsonAttributes(group.attributes);
 
-        json::JsonObject boxAttributes;
-        boxAttributes.addInteger(
-            h5md::DIMENSION_ATTRIBUTE,
-            h5md::BOX_DIMENSION
-        );
-        boxAttributes.addStrings(h5md::BOUNDARY_ATTRIBUTE, h5md::boundary());
-        zarr::writeGroup(box, boxAttributes);
+            for (const auto &dataset : group.datasets)
+            {
+                const auto values = dataset.read(frame);
+                if (const auto *numbers =
+                        std::get_if<std::vector<int>>(&values))
+                {
+                    zarr::writeArray(
+                        path / dataset.name,
+                        std::span<const std::int32_t>{*numbers},
+                        _codec
+                    );
+                }
+                else
+                {
+                    attributes.addList<std::string>(
+                        dataset.name,
+                        std::get<std::vector<std::string>>(values)
+                    );
+                }
+            }
+            zarr::writeGroup(path, attributes);
 
-        _box = std::make_unique<zarr::Element<double>>(
-            box,
-            h5md::BOX_EDGES,
-            std::vector<std::size_t>{3, 3},
-            ZARR_CHUNK_FRAMES,
-            _codec
-        );
-        _position = std::make_unique<zarr::Element<float>>(
-            all,
-            h5md::POSITION,
-            std::vector<std::size_t>{_nAtoms, 3},
-            ZARR_CHUNK_FRAMES,
-            _codec
-        );
-        _velocity = std::make_unique<zarr::Element<float>>(
-            all,
-            h5md::VELOCITY,
-            std::vector<std::size_t>{_nAtoms, 3},
-            ZARR_CHUNK_FRAMES,
-            _codec
-        );
-        _force = std::make_unique<zarr::Element<float>>(
-            all,
-            h5md::FORCE,
-            std::vector<std::size_t>{_nAtoms, 3},
-            ZARR_CHUNK_FRAMES,
-            _codec
-        );
-        _charge = std::make_unique<zarr::Element<float>>(
-            all,
-            h5md::CHARGE,
-            std::vector<std::size_t>{_nAtoms},
-            ZARR_CHUNK_FRAMES,
-            _codec
-        );
-
-        const auto observables = _path / h5md::OBSERVABLES_GROUP;
-        zarr::writeGroup(observables, {});
-        _potentialEnergy = std::make_unique<zarr::Element<double>>(
-            observables,
-            h5md::POTENTIAL_ENERGY,
-            std::vector<std::size_t>{},
-            ZARR_CHUNK_FRAMES,
-            _codec
-        );
-
-        json::JsonObject parameters;
-        parameters.addStrings(h5md::ATOM_NAMES, h5md::atomNames(frame));
-        zarr::writeGroup(_path / h5md::PARAMETERS_GROUP, parameters);
+            for (const auto &element : group.elements)
+            {
+                _elements.emplace_back(
+                    path / element.name,
+                    h5md::elementSeries(element),
+                    element.precision,
+                    h5md::frameShape(element, _nAtoms),
+                    ZARR_CHUNK_FRAMES,
+                    _codec
+                );
+                _layout.push_back(element);
+            }
+        }
     }
 
 }   // namespace out

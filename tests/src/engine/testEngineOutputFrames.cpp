@@ -232,7 +232,7 @@ TEST(TestEngineOutputFrames, zarrReplacesTheXyzFiles)
     {
         engine::EngineOutput output{outputFileSettings, referenceSettings};
         output.getRstFileOutput().setFilename(prefix + ".rst", true);
-        output.openZarrOutput(store, true, 0.5 * fs);
+        output.openZarrOutput(store, true);
 
         const auto                   simulationBox = makeSimulationBox();
         const thermostat::Thermostat thermostat{};

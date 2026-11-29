@@ -32,55 +32,28 @@
 #include "textBuffer.hpp"
 
 /**
- * @brief JSON text written like Python's json.dumps, for the metadata of the
- * ASE trajectory and the Zarr output
+ * @brief JSON text written like Python's json.dumps
  */
 namespace out::json
 {
-    inline constexpr std::size_t MATRIX_DIM  = 3;
-    inline constexpr std::size_t MATRIX_SIZE = MATRIX_DIM * MATRIX_DIM;
-
-    /**
-     * @brief one "key": value of an object, value already JSON text
-     */
-    struct Member
-    {
-        std::string key;
-        std::string value;
-    };
-
     /**
      * @brief JSON object with its members in the order they were added
      */
     class JsonObject
     {
        private:
-        std::vector<Member> _members;
+        std::vector<std::string> _members;
 
        public:
         void addString(std::string_view key, std::string_view text);
-        void addStrings(
-            std::string_view                key,
-            const std::vector<std::string> &texts
-        );
         void addInteger(std::string_view key, std::size_t value);
-        void addIntegers(
-            std::string_view                key,
-            const std::vector<std::size_t> &values
-        );
         void addNumber(std::string_view key, double value);
         void addBool(std::string_view key, bool value);
-        void addBools(std::string_view key, std::span<const bool> values);
-        void addMatrix(
-            std::string_view                     key,
-            std::span<const double, MATRIX_SIZE> values
-        );
         void addObject(std::string_view key, const JsonObject &object);
-        void addObjects(
-            std::string_view               key,
-            const std::vector<JsonObject> &objects
-        );
         void addValue(std::string_view key, const TextBuffer &value);
+
+        template <typename T>
+        void addList(std::string_view key, std::span<const T> values);
 
         [[nodiscard]] std::string str() const;
     };
