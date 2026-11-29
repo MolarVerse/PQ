@@ -8,3 +8,4 @@
 - remove engine deps from `TopologyFileReader`
 - centralize restart file keywords
 - remove engine deps from `ParameterFileReader`
+- remove engine deps from `IntraNonBondedFileReader`

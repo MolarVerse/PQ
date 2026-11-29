@@ -27,6 +27,7 @@
 #include "celllistSetup.hpp"
 #include "constraintsSetup.hpp"
 #include "engine.hpp"
+#include "forceFieldClass.hpp"
 #include "forceFieldSettings.hpp"
 #include "forceFieldSetup.hpp"
 #include "generalSettings.hpp"
@@ -39,6 +40,7 @@
 #include "logOutput.hpp"
 #include "manostatSetup.hpp"
 #include "moldescriptorReader.hpp"
+#include "nonCoulombPotential.hpp"
 #include "optimizerSetup.hpp"
 #include "outputFilesSetup.hpp"
 #include "parameterFileReader.hpp"
@@ -88,7 +90,15 @@ namespace setup
         if (isMMActivated(engine.getSettings().generalSettings.getJobtype()))
             setupNonCoulombPotentialType(engine);
 
-        readFiles(engine, settings);
+        readFiles(
+            settings,
+            engine.get_simulationBox(),
+            engine.get_constraints(),
+            *engine.getForceField(),
+            engine.getLogOutput(),
+            engine.getPotential()->getNonCoulombPotential(),
+            engine.get_intraNonBonded()
+        );
 
         setupEngine(engine);
 
@@ -118,54 +128,67 @@ namespace setup
     /**
      * @brief reads all the files needed for the simulation
      *
-     * @param engine
      * @param settings Reference to the Settings object containing all the
      * necessary configuration for the simulation, including Nose-Hoover,
      * timings, and potential settings.
+     * @param simulationBox the simulation box that is filled from the files
+     * @param constraints the constraints that are read from the files
+     * @param forceField the force field that is read from the files
+     * @param logOutput the log output the reading is reported to
+     * @param nonCoulombPotential the non Coulomb potential that is read from
+     * the files
+     * @param intraNonBonded the intra non bonded interactions that are read
+     * from the files
      */
-    void readFiles(engine::Engine& engine, Settings& settings)
+    void readFiles(
+        Settings&                       settings,
+        molsys::SimulationBox&          simulationBox,
+        constraints::Constraints&       constraints,
+        ff::ForceField&                 forceField,
+        out::LogOutput&                 logOutput,
+        pot::NonCoulombPotential&       nonCoulombPotential,
+        intraNonBonded::IntraNonBonded& intraNonBonded
+    )
     {
         input::molDescriptor::readMolDescriptor(
-            engine.get_simulationBox(),
+            simulationBox,
             settings,
-            engine.getLogOutput()
+            logOutput
         );
 
-        input::restartFile::readRestartFile(
-            settings,
-            engine.get_simulationBox(),
-            engine.getLogOutput()
-        );
+        input::restartFile::readRestartFile(settings, simulationBox, logOutput);
 
         // topology file reading
         {
             auto data = input::topology::TopologyProcessData{
-                .simulationBox = engine.get_simulationBox(),
-                .constraints   = engine.get_constraints(),
-                .forceField    = *engine.getForceField()
+                .simulationBox = simulationBox,
+                .constraints   = constraints,
+                .forceField    = forceField
             };
-            input::topology::readTopologyFile(
-                settings,
-                data,
-                engine.getLogOutput()
-            );
+            input::topology::readTopologyFile(settings, data, logOutput);
         }
 
+        // parameter file reading and processing for non-coulomb potential
+        // settings
         {
             auto processData = input::parameterFile::ParamterFileProcessData{
-                .forceField        = *engine.getForceField(),
-                .potentialSettings = settings.potentialSettings,
-                .nonCoulombPotential =
-                    engine.getPotential()->getNonCoulombPotential()
+                .forceField          = forceField,
+                .potentialSettings   = settings.potentialSettings,
+                .nonCoulombPotential = nonCoulombPotential
             };
             input::parameterFile::readParameterFile(
                 settings,
                 processData,
-                engine.getLogOutput()
+                logOutput
             );
         }
 
-        input::intraNonBondedReader::readIntraNonBondedFile(engine);
+        input::intraNonBondedReader::readIntraNonBondedFile(
+            settings,
+            simulationBox,
+            intraNonBonded,
+            logOutput
+        );
     }
 
     /**

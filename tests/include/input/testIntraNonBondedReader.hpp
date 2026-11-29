@@ -65,8 +65,7 @@ inline void TestIntraNonBondedReader::SetUp()
 
     _intraNonBondedReader =
         std::make_unique<input::intraNonBondedReader::IntraNonBondedReader>(
-            "data/intraNonBondedReader/intraNonBonded.dat",
-            *_engine
+            "data/intraNonBondedReader/intraNonBonded.dat"
         );
 }
 
