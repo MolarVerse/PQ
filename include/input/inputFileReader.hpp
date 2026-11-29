@@ -35,11 +35,6 @@
 #include "inputFileParser.hpp"
 #include "unit_types.hpp"
 
-namespace engine
-{
-    class Engine;   // forward declaration
-}   // namespace engine
-
 struct Settings;               // forward declaration
 class SimulationBoxSettings;   // forward declaration
 class ManostatSettings;        // forward declaration

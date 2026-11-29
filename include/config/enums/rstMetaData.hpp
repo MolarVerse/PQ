@@ -26,9 +26,12 @@
 #include <cstdint>
 #include <mstd/enum.hpp>
 
-#define RESTART_META_DATA_LIST(X) X(Version)
-
 static constexpr auto* RestartFileMetaDataKeyWord = "!META_DATA";
+static constexpr auto* RestartFileBoxKeyWord      = "BOX";
+static constexpr auto* RestartFileNHKeyWord       = "chi";
+static constexpr auto* RestartFileStepKeyword     = "Step";
+
+#define RESTART_META_DATA_LIST(X) X(Version)
 
 MSTD_ENUM(RestartFileMetaData, std::uint8_t, RESTART_META_DATA_LIST);
 
