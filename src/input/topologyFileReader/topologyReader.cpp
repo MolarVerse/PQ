@@ -78,7 +78,6 @@ namespace input::topology
      * _fp. Then all possible topology sections are added to _topologySections.
      *
      * @param filename
-     * @param engine
      */
     TopologyReader::TopologyReader(const std::string &filename)
         : _fileName(filename), _fp(filename)
@@ -164,7 +163,12 @@ namespace input::topology
     /**
      * @brief wrapper to construct a TopologyReader and reads topology file
      *
-     * @param engine
+     * @param settings Reference to the Settings object containing all the
+     * necessary configuration for the simulation, including file paths and
+     * force field settings.
+     * @param processData Reference to the TopologyProcessData object that
+     * holds the simulation box, constraints, and force field information.
+     * @param logOutput Reference to the LogOutput object for logging messages.
      */
     void readTopologyFile(
         const Settings      &settings,

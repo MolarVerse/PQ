@@ -46,8 +46,9 @@ namespace input::topology
      * 5. j-coupling type
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the topology file being processed
+     * @param data Reference to the TopologyProcessData object that holds the
+     * simulation box, constraints, and force field information.
      *
      * @throws TopologyException if number of elements in line
      is not 5

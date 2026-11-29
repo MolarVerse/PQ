@@ -87,9 +87,6 @@ namespace input::topology
         ) const = 0;
 
         void setFp(std::ifstream *file);
-
-       protected:
-        INTERNAL_CONST_GETTER(_fp);
     };
 
 }   // namespace input::topology

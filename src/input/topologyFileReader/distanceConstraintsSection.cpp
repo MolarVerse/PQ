@@ -46,8 +46,9 @@ namespace input::topology
      * 6. dk/dt
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the topology file being processed
+     * @param data Reference to the TopologyProcessData object that holds the
+     * simulation box, constraints, and force field information.
      *
      * @throws exc::TopologyException if number of elements in line is
      * not 4
