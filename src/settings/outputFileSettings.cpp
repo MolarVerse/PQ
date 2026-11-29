@@ -55,6 +55,11 @@ OutputFileSettings::OutputFileSettings()
     _register(RpmdChargeFile);
     _register(RpmdEnergyFile);
     _register(TimingsFile);
+    _register(HessianFile);
+    _register(HessianInfoFile);
+    _register(ExtXYZFile);
+    _register(H5MDFile);
+    _register(ASEFile);
 }
 
 /**
@@ -65,9 +70,15 @@ OutputFileSettings::OutputFileSettings()
  */
 void OutputFileSettings::_register(const FileInfo& fileInfo)
 {
-    _fileSettings.at(fileInfo) = Setting<mstd::File, "Output File">{
-        mstd::File{DefaultFiles::getDefaultFileName(fileInfo)}
-    };
+    if (_fileSettings.contains(fileInfo))
+        throw exc::InternalException("File info already registered");
+
+    _fileSettings.emplace(
+        fileInfo,
+        Setting<mstd::File, "Output File">{
+            mstd::File{DefaultFiles::getDefaultFileName(fileInfo)}
+        }
+    );
 }
 
 /**
@@ -165,6 +176,9 @@ void OutputFileSettings::setFileNameByUser(
     const FileInfo&    fileInfo
 )
 {
+    if (!_fileSettings.contains(fileInfo))
+        throw exc::InternalException("File info not registered");
+
     _fileSettings.at(fileInfo).setByUser(mstd::File{name});
 }
 
@@ -176,5 +190,8 @@ void OutputFileSettings::setFileNameByUser(
  */
 std::string OutputFileSettings::getFileName(const FileInfo& fileInfo) const
 {
+    if (!_fileSettings.contains(fileInfo))
+        throw exc::InternalException("File info not registered");
+
     return _fileSettings.at(fileInfo).get().fileName();
 }

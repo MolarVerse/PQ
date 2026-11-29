@@ -63,6 +63,7 @@ TEST(TestOutputSettings, setSpecialOutputFrequency)
 {
     OutputFileSettings settings;
     settings.set_outputFrequencyByUser(0);
+    settings.finalize();
     EXPECT_EQ(settings.get_outputFrequency(), UINT64_MAX);
 }
 

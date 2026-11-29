@@ -3,6 +3,8 @@
 #include <map>
 #include <string>
 
+#include "exceptions.hpp"
+
 namespace
 {
     /**
@@ -21,7 +23,7 @@ namespace
             {HybridCenterFile, ".center.xyz"},
             {VelocityFile, ".vel"},
             {ForceFile, ".force"},
-            {ChargeFile, ".charge"},
+            {ChargeFile, ".chrg"},
             {ExtXYZFile, ".extxyz"},
             {H5MDFile, ".h5md"},
             {ASEFile, ".ase.traj"},
@@ -37,7 +39,7 @@ namespace
             {RpmdPositionFile, ".rpmd.xyz"},
             {RpmdVelocityFile, ".rpmd.vel"},
             {RpmdForceFile, ".rpmd.force"},
-            {RpmdChargeFile, ".rpmd.charge"},
+            {RpmdChargeFile, ".rpmd.chrg"},
             {RpmdEnergyFile, ".rpmd.en"},
             {HessianFile, ".hessian"},
             {HessianInfoFile, ".hessian.info"}
@@ -55,6 +57,9 @@ namespace
  */
 std::string DefaultFiles::getExtension(const FileInfo &file)
 {
+    if (!extensions().contains(file))
+        throw exc::InternalException("Unknown file type");
+
     return extensions().at(file);
 }
 
@@ -66,5 +71,8 @@ std::string DefaultFiles::getExtension(const FileInfo &file)
  */
 std::string DefaultFiles::getDefaultFileName(const FileInfo &file)
 {
+    if (!extensions().contains(file))
+        throw exc::InternalException("Unknown file type");
+
     return std::string(prefix) + extensions().at(file);
 }

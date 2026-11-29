@@ -250,7 +250,7 @@ namespace engine
         _xyzOutput->writeXyz(
             frame,
             step,
-            _outputFileSettings->getIncludeOutputMetadata()
+            _outputFileSettings->get_includeOutputMetadata()
         );
     }
 

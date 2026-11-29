@@ -74,7 +74,6 @@ namespace setup
 
         const auto overwriteOutputFiles =
             outputFileSettings.get_overwriteOutputFiles();
-        outputFileSettings.get_overwriteOutputFiles();
 
         const auto logFileName = outputFileSettings.getFileName(LogFile);
         const auto timingsFileName =
@@ -103,7 +102,6 @@ namespace setup
 
         // extxyz, h5md or ase replace the xyz, velocity, force and charge files
         // of MD runs
-        const auto format = outputFileSettings.get_trajFormat();
         const auto format = outputFileSettings.get_trajFormat();
         const auto textTrajectory =
             !isMDJobType(_engine.getSettings().generalSettings.getJobtype()) ||
@@ -148,8 +146,7 @@ namespace setup
             {
                 mdEngine.getEngineOutput().openH5mdOutput(
                     outputFileSettings.getFileName(H5MDFile),
-                    overwriteOutputFiles,
-                    timeStep.numerical_value_in(fs)
+                    overwriteOutputFiles
                 );
             }
             else if (format == TrajectoryFormat::ASE)
@@ -201,13 +198,12 @@ namespace setup
             }
 
             if (outputFileSettings.get_includeOutputMetadata())
-                if (outputFileSettings.get_includeOutputMetadata())
-                {
-                    const auto timeStep =
-                        _engine.getSettings().timings.getTimeStep();
-                    _engine.getEnergyOutput().writeHeader(timeStep);
-                    mdEngine.getInstantEnergyOutput().writeHeader(timeStep);
-                }
+            {
+                const auto timeStep =
+                    _engine.getSettings().timings.getTimeStep();
+                _engine.getEnergyOutput().writeHeader(timeStep);
+                mdEngine.getInstantEnergyOutput().writeHeader(timeStep);
+            }
 
             if (isRingPolymerMDActivated(
                     _engine.getSettings().generalSettings.getJobtype()
