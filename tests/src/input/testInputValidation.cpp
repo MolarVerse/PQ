@@ -85,7 +85,7 @@ void TestInputValidation::SetUp()
     _settings.thermostatSettings.setFrictionByUser(
         defaults::LANGEVIN_THERMOSTAT_FRICTION
     );
-    _settings.simulationBoxSettings.setInitializeVelocsByUser(
+    _settings.simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::FALSE
     );
 
@@ -311,7 +311,7 @@ TEST_F(TestInputValidation, acceptsEndTemperatureForThermostat)
 TEST_F(TestInputValidation, requiresTemperatureForVelocityInitialization)
 {
     _configureMDJob(JobType::MM_MD);
-    _settings.simulationBoxSettings.setInitializeVelocsByUser(
+    _settings.simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::FORCE
     );
 

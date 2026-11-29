@@ -413,7 +413,7 @@ TEST_F(TestSetup, noDensity)
 TEST_F(TestSetup, testNoBox)
 {
     _engine->get_simulationBox().setTotalMass(6000 * g_per_mol);
-    _settings->simulationBoxSettings.setDensityByUser(
+    _settings->simulationBoxSettings.set_densityByUser(
         1.0 * g_per_mol / angstrom3 / avogadro_constant
     );
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
@@ -444,7 +444,7 @@ TEST_F(TestSetup, testBoxAndDensitySet)
         {10.0 * angstrom, 20.0 * angstrom, 30.0 * angstrom}
     };
     _engine->get_simulationBox().setBox(orthoBox, true);
-    _settings->simulationBoxSettings.setDensityByUser(0.0 * kg_per_litre);
+    _settings->simulationBoxSettings.set_densityByUser(0.0 * kg_per_litre);
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.checkBoxSettings();
 
@@ -672,7 +672,7 @@ TEST_F(TestSetup, testWriteSetupInfo)
 TEST_F(TestSetup, testWriteSetupInfoMaxwellTrueNonZeroVelocities)
 {
     _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
-    _settings->simulationBoxSettings.setInitializeVelocsByUser(
+    _settings->simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::TRUE
     );
     setup::SimulationBoxSetup::setZeroVelocities(false);
@@ -702,7 +702,7 @@ TEST_F(TestSetup, testWriteSetupInfoMaxwellTrueZeroVelocities)
 {
     _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
 
-    _settings->simulationBoxSettings.setInitializeVelocsByUser(
+    _settings->simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::TRUE
     );
     setup::SimulationBoxSetup::setZeroVelocities(true);
@@ -728,7 +728,7 @@ TEST_F(TestSetup, testWriteSetupInfoMaxwellForceNonZeroVelocities)
 {
     _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
 
-    _settings->simulationBoxSettings.setInitializeVelocsByUser(
+    _settings->simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::FORCE
     );
     setup::SimulationBoxSetup::setZeroVelocities(false);
@@ -800,7 +800,7 @@ TEST_F(TestZeroVelocityWarning, AllZeroInitOff)
 
 TEST_F(TestZeroVelocityWarning, SilentWithInitOn)
 {
-    _settings->simulationBoxSettings.setInitializeVelocsByUser(
+    _settings->simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::TRUE
     );
     setup::SimulationBoxSetup::setZeroVelocities(true);

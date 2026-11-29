@@ -212,7 +212,7 @@ TEST(TestWaterModelSettings, FinalizeAddsIntraModelReferenceWithoutInterModel)
     ReferenceSettings referenceSettings;
     settings.finalize(referenceSettings);
 
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::SPC_FW_FILE
     ));
 }
@@ -230,7 +230,7 @@ TEST(TestWaterModelSettings, FinalizeAddsInterModelReferenceWithoutIntraModel)
     ReferenceSettings referenceSettings;
     settings.finalize(referenceSettings);
 
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::TIP3P_FILE
     ));
 }
@@ -248,7 +248,7 @@ TEST(TestWaterModelSettings, FinalizeAddsBothReferencesWhenBothModelsSet)
     ReferenceSettings referenceSettings;
     settings.finalize(referenceSettings);
 
-    const auto &referenceFiles = referenceSettings.getReferenceFileNames();
+    const auto &referenceFiles = referenceSettings.get_referenceFileNames();
     EXPECT_TRUE(referenceFiles.contains(ReferenceFiles::SPC_MTR_FILE));
     EXPECT_TRUE(referenceFiles.contains(ReferenceFiles::TIP3P_MTR_FILE));
 }
@@ -264,7 +264,7 @@ TEST(TestWaterModelSettings, FinalizeAddsNoReferenceWhenNeitherModelSet)
     ReferenceSettings referenceSettings;
     settings.finalize(referenceSettings);
 
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().empty());
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().empty());
 }
 
 namespace
@@ -409,9 +409,9 @@ TEST(TestWaterModelSettings, FinalizeAddsReferenceOfIntraModel)
         ReferenceSettings references;
         settings.finalize(references);
 
-        EXPECT_EQ(references.getReferenceFileNames().size(), 1)
+        EXPECT_EQ(references.get_referenceFileNames().size(), 1)
             << WaterIntraModelMeta::toString(model);
-        EXPECT_TRUE(references.getReferenceFileNames().contains(file))
+        EXPECT_TRUE(references.get_referenceFileNames().contains(file))
             << WaterIntraModelMeta::toString(model);
     }
 }
@@ -441,9 +441,9 @@ TEST(TestWaterModelSettings, FinalizeAddsReferenceOfInterModel)
         ReferenceSettings references;
         settings.finalize(references);
 
-        EXPECT_EQ(references.getReferenceFileNames().size(), 1)
+        EXPECT_EQ(references.get_referenceFileNames().size(), 1)
             << WaterInterModelMeta::toString(model);
-        EXPECT_TRUE(references.getReferenceFileNames().contains(file))
+        EXPECT_TRUE(references.get_referenceFileNames().contains(file))
             << WaterInterModelMeta::toString(model);
     }
 }
@@ -459,12 +459,12 @@ TEST(TestWaterModelSettings, FinalizeCombinesIntraAndInterReferences)
     same.setWaterInterModelByUser(WaterInterModel::TIP3P);
     ReferenceSettings sameReferences;
     same.finalize(sameReferences);
-    EXPECT_EQ(sameReferences.getReferenceFileNames().size(), 1);
+    EXPECT_EQ(sameReferences.get_referenceFileNames().size(), 1);
 
     WaterModelSettings different;
     different.setWaterIntraModelByUser(WaterIntraModel::SPC_FW);
     different.setWaterInterModelByUser(WaterInterModel::TIP3P);
     ReferenceSettings differentReferences;
     different.finalize(differentReferences);
-    EXPECT_EQ(differentReferences.getReferenceFileNames().size(), 2);
+    EXPECT_EQ(differentReferences.get_referenceFileNames().size(), 2);
 }

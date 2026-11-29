@@ -633,9 +633,9 @@ TEST_F(ManostatRegression, stochasticRescalingRefreshesKineticsBeforeReset)
     );
 
     ResetKineticsSettings resetSettings;
-    resetSettings.setFScaleByUser(100);
-    resetSettings.setFResetByUser(1);
-    resetSettings.setFResetAngularByUser(100);
+    resetSettings.set_fScaleByUser(100);
+    resetSettings.set_fResetByUser(1);
+    resetSettings.set_fResetAngularByUser(100);
     kinetics::ResetKinetics reset(resetSettings);
     reset.reset(1, _data, _box, toTemperature(0.0));
     EXPECT_NEAR(

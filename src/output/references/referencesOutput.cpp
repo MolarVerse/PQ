@@ -133,7 +133,7 @@ namespace references
             rendered
         );
         for (const auto &refFileName :
-             _referenceSettings->getReferenceFileNames())
+             _referenceSettings->get_referenceFileNames())
             renderReferenceFile(sourceDirectory / refFileName, rendered);
 
         text = R"(
@@ -150,7 +150,8 @@ namespace references
                 (static_cast<std::string>(ReferenceFiles::PQ_FILE) + ".bib"),
             rendered
         );
-        for (const auto &bibFileName : _referenceSettings->getBibtexFileNames())
+        for (const auto &bibFileName :
+             _referenceSettings->get_bibtexFileNames())
             renderReferenceFile(sourceDirectory / bibFileName, rendered);
 
         std::ofstream output(referenceFileName);

@@ -53,34 +53,17 @@ class ResetKineticsSettings
 
     void finalize(size_t numberOfSteps);
 
-    /***************************
-     * standard setter methods *
-     ***************************/
-
-    void setNScaleByUser(size_t nScale);
-    void setFScaleByUser(size_t fScale);
-    void setNResetByUser(size_t nReset);
-    void setFResetByUser(size_t fReset);
-    void setNResetAngularByUser(size_t nResetAngular);
-    void setFResetAngularByUser(size_t fResetAngular);
-    void setFResetForcesByUser(size_t fResetForces);
-    void setMomentumWarnThresholdByUser(const Percent& threshold);
-
-    /***************************
-     * standard getter methods *
-     ***************************/
-
-    [[nodiscard]] size_t         getNScale() const;
-    [[nodiscard]] size_t         getFScale() const;
-    [[nodiscard]] size_t         getNReset() const;
-    [[nodiscard]] size_t         getFReset() const;
-    [[nodiscard]] size_t         getNResetAngular() const;
-    [[nodiscard]] size_t         getFResetAngular() const;
-    [[nodiscard]] size_t         getFResetForces() const;
-    [[nodiscard]] const Percent& getMomentumWarnThreshold() const;
-
     [[nodiscard]] size_t                getInitialMomentumResetSteps() const;
     [[nodiscard]] std::optional<size_t> getMomentumResetInterval() const;
+
+    SETTING_GETTER_AND_SETTER_BY_USER(_nScale);
+    SETTING_GETTER_AND_SETTER_BY_USER(_fScale);
+    SETTING_GETTER_AND_SETTER_BY_USER(_nReset);
+    SETTING_GETTER_AND_SETTER_BY_USER(_fReset);
+    SETTING_GETTER_AND_SETTER_BY_USER(_nResetAngular);
+    SETTING_GETTER_AND_SETTER_BY_USER(_fResetAngular);
+    SETTING_GETTER_AND_SETTER_BY_USER(_fResetForces);
+    SETTING_GETTER_AND_SETTER_BY_USER(_momentumWarnThreshold);
 };
 
 #endif   // SETTINGS__RESET_KINETICS_SETTINGS_HPP

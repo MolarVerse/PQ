@@ -101,7 +101,7 @@ namespace setup
     void RingPolymerSetup::setupPhysicalData()
     {
         const auto nBeads =
-            _engine.getSettings().ringPolymerSettings.getNumberOfBeads();
+            _engine.getSettings().ringPolymerSettings.get_numberOfBeads();
         _engine.resizeRingPolymerBeadPhysicalData(nBeads);
     }
 
@@ -112,7 +112,7 @@ namespace setup
     void RingPolymerSetup::setupSimulationBox()
     {
         const auto nBeads =
-            _engine.getSettings().ringPolymerSettings.getNumberOfBeads();
+            _engine.getSettings().ringPolymerSettings.get_numberOfBeads();
 
         for (size_t i = 0; i < nBeads; ++i)
         {

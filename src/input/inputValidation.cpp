@@ -295,7 +295,8 @@ namespace input
             }
         }
 
-        if (simBoxSettings.getInitializeVelocities() != InitVelocities::FALSE &&
+        if (simBoxSettings.get_initializeVelocities() !=
+                InitVelocities::FALSE &&
             !targetTempDefined && !startTempDefined && !endTempDefined)
             throw exc::InputFileException(
                 "Initializing velocities requires temp, start_temp, or end_temp"

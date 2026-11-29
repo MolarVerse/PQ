@@ -99,7 +99,7 @@ TEST(ConstraintSettingsTest, FinalizeActivatesShakeForRigidWaterModel)
     settings.finalize(referenceSettings, waterModelSettings);
 
     EXPECT_TRUE(settings.isShakeActivated());
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::RATTLE_FILE
     ));
 }
@@ -120,7 +120,7 @@ TEST(ConstraintSettingsTest, FinalizeDoesNotActivateShakeForFlexibleWaterModel)
     settings.finalize(referenceSettings, waterModelSettings);
 
     EXPECT_FALSE(settings.isShakeActivated());
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().empty());
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().empty());
 }
 
 /**
@@ -139,7 +139,7 @@ TEST(ConstraintSettingsTest, FinalizeAddsRattleReferenceForExplicitShake)
     settings.finalize(referenceSettings, waterModelSettings);
 
     EXPECT_TRUE(settings.isShakeActivated());
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::RATTLE_FILE
     ));
 }
@@ -163,7 +163,7 @@ TEST(ConstraintSettingsTest, FinalizeDoesNotOverrideExplicitShakeDeactivation)
 
     EXPECT_FALSE(settings.isShakeActivated());
     EXPECT_FALSE(settings.isShakeSetBySystem());
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().empty());
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().empty());
 }
 
 /**
