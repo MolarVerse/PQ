@@ -24,16 +24,35 @@
 #define INPUT__TOPOLOGY_FILE_READER__TOPOLOGY_SECTION_HPP
 
 #include <iosfwd>
+#include <mstd/types.hpp>
+#include <mstd/utils.hpp>
 #include <string>
 #include <vector>
 
-namespace engine
+namespace molsys
 {
-    class Engine;   // forward declaration
-}   // namespace engine
+    class SimulationBox;
+}   // namespace molsys
+
+namespace constraints
+{
+    class Constraints;
+}   // namespace constraints
+
+namespace ff
+{
+    class ForceField;
+}   // namespace ff
 
 namespace input::topology
 {
+    struct TopologyProcessData
+    {
+        mstd::Ref<molsys::SimulationBox>    simulationBox;
+        mstd::Ref<constraints::Constraints> constraints;
+        mstd::Ref<ff::ForceField>           forceField;
+    };
+
     /**
      * @class TopologySection
      *
@@ -48,14 +67,18 @@ namespace input::topology
        public:
         virtual ~TopologySection() = default;
 
-        void process(std::vector<std::string> &, engine::Engine &, size_t &);
+        void process(
+            std::vector<std::string> &lineElements,
+            size_t                   &lineNumber,
+            TopologyProcessData      &processData
+        );
 
         virtual std::string keyword() = 0;
 
         virtual void processSection(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
+            size_t                    lineNumber,
+            TopologyProcessData      &processData
         ) = 0;
 
         virtual void endedNormally(
@@ -66,14 +89,8 @@ namespace input::topology
         void setFp(std::ifstream *file);
 
        protected:
-        [[nodiscard]]
-        std::ifstream *_getFilePointer() const;
+        INTERNAL_CONST_GETTER(_fp);
     };
-
-    inline std::ifstream *TopologySection::_getFilePointer() const
-    {
-        return _fp;
-    }
 
 }   // namespace input::topology
 

@@ -28,8 +28,9 @@
 #include <vector>
 
 #include "dihedralForceField.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
+#include "simulationBox.hpp"
 #include "strongTypes.hpp"
 
 namespace input::topology
@@ -47,7 +48,6 @@ namespace input::topology
      * 6. linker marked with a '*' (optional)
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the topology file being processed
      *
      * @throws exc::TopologyException if number of elements in line is
@@ -58,8 +58,8 @@ namespace input::topology
      */
     void DihedralSection::processSection(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
+        size_t                    lineNumber,
+        TopologyProcessData      &data
     )
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
@@ -121,12 +121,12 @@ namespace input::topology
             );
         }
 
-        auto &simBox = engine.get_simulationBox();
+        auto &simBox = data.simulationBox;
 
-        const auto [mol1, idx1] = simBox.findMoleculeByGlobalAtomIndex(atom1);
-        const auto [mol2, idx2] = simBox.findMoleculeByGlobalAtomIndex(atom2);
-        const auto [mol3, idx3] = simBox.findMoleculeByGlobalAtomIndex(atom3);
-        const auto [mol4, idx4] = simBox.findMoleculeByGlobalAtomIndex(atom4);
+        const auto [mol1, idx1] = simBox->findMoleculeByGlobalAtomIndex(atom1);
+        const auto [mol2, idx2] = simBox->findMoleculeByGlobalAtomIndex(atom2);
+        const auto [mol3, idx3] = simBox->findMoleculeByGlobalAtomIndex(atom3);
+        const auto [mol4, idx4] = simBox->findMoleculeByGlobalAtomIndex(atom4);
 
         const auto mols     = {mol1, mol2, mol3, mol4};
         const auto atomIdxs = {idx1, idx2, idx3, idx4};
@@ -134,7 +134,7 @@ namespace input::topology
         auto dihedralFF = ff::DihedralForceField(mols, atomIdxs, dihedralType);
         dihedralFF.setIsLinker(isLinker);
 
-        engine.getForceField()->addDihedral(dihedralFF);
+        data.forceField->addDihedral(dihedralFF);
     }
 
     /**

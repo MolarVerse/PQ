@@ -27,19 +27,19 @@
 
 #include "angleSection.hpp"
 #include "bondSection.hpp"
-#include "constraintSettings.hpp"
 #include "dihedralSection.hpp"
 #include "distanceConstraintsSection.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
-#include "fileSettings.hpp"
-#include "forceFieldSettings.hpp"
 #include "improperDihedralSection.hpp"
 #include "jCouplingSection.hpp"
+#include "logOutput.hpp"
+#include "settings.hpp"
 #include "shakeSection.hpp"
 #include "simulationBox.hpp"
+#include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
 #include "topologyReaderDetail.hpp"
+#include "topologySection.hpp"
 
 namespace input::topology
 {
@@ -80,11 +80,8 @@ namespace input::topology
      * @param filename
      * @param engine
      */
-    TopologyReader::TopologyReader(
-        const std::string &filename,
-        engine::Engine    &engine
-    )
-        : _fileName(filename), _fp(filename), _engine(engine)
+    TopologyReader::TopologyReader(const std::string &filename)
+        : _fileName(filename), _fp(filename)
     {
         _topologySections.push_back(std::make_unique<ShakeSection>());
         _topologySections.push_back(std::make_unique<BondSection>());
@@ -108,7 +105,7 @@ namespace input::topology
      * @throws exc::InputFileException if topology file does not exist
      *
      */
-    void TopologyReader::read()
+    void TopologyReader::read(TopologyProcessData &processData)
     {
         std::string              line;
         std::vector<std::string> lineElements;
@@ -116,7 +113,7 @@ namespace input::topology
 
         // the molecules do not change while the topology is read: every atom
         // index of the file is found by a binary search instead of a walk
-        const detail::AtomIndexLookupGuard lookup(_engine.get_simulationBox());
+        const detail::AtomIndexLookupGuard lookup(processData.simulationBox);
 
         while (getline(_fp, line))
         {
@@ -132,7 +129,7 @@ namespace input::topology
             auto *section = determineSection(lineElements);
             ++lineNumber;
             section->setFp(&_fp);
-            section->process(lineElements, _engine, lineNumber);
+            section->process(lineElements, lineNumber, processData);
         }
     }
 
@@ -169,12 +166,16 @@ namespace input::topology
      *
      * @param engine
      */
-    void readTopologyFile(engine::Engine &engine)
+    void readTopologyFile(
+        const Settings      &settings,
+        TopologyProcessData &processData,
+        out::LogOutput      &logOutput
+    )
     {
-        if (!isNeeded(engine.getSettings()))
+        if (!isNeeded(settings))
             return;
 
-        const auto &fileSettings = engine.getSettings().fileSettings;
+        const auto &fileSettings = settings.fileSettings;
         if (!fileSettings.isTopologyFileNameSetByUser())
             throw exc::InputFileException(
                 "Topology file needed for requested simulation setup"
@@ -183,10 +184,10 @@ namespace input::topology
         const auto filename = fileSettings.get_topologyFile();
 
         out::StdoutOutput::writeRead("Topology File", filename);
-        engine.getLogOutput().writeRead("Topology File", filename);
+        logOutput.writeRead("Topology File", filename);
 
-        TopologyReader topologyReader(filename, engine);
-        topologyReader.read();
+        TopologyReader topologyReader(filename);
+        topologyReader.read(processData);
     }
 
     /**

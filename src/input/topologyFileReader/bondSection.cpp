@@ -27,8 +27,8 @@
 #include <vector>
 
 #include "bondForceField.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
 #include "simulationBox.hpp"
 
 namespace input::topology
@@ -55,8 +55,8 @@ namespace input::topology
      */
     void BondSection::processSection(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
+        size_t                    lineNumber,
+        TopologyProcessData      &data
     )
     {
         if (lineElements.size() != 3 && lineElements.size() != 4)
@@ -107,18 +107,18 @@ namespace input::topology
             );
         }
 
-        auto &simBox = engine.get_simulationBox();
+        auto &simBox = data.simulationBox;
 
         const auto [mol1, atomIdx1] =
-            simBox.findMoleculeByGlobalAtomIndex(atom1);
+            simBox->findMoleculeByGlobalAtomIndex(atom1);
         const auto [mol2, atomIdx2] =
-            simBox.findMoleculeByGlobalAtomIndex(atom2);
+            simBox->findMoleculeByGlobalAtomIndex(atom2);
 
         auto bondFF =
             ff::BondForceField(mol1, mol2, atomIdx1, atomIdx2, bondType);
         bondFF.setIsLinker(isLinker);
 
-        engine.getForceField()->addBond(bondFF);
+        data.forceField->addBond(bondFF);
     }
 
     /**

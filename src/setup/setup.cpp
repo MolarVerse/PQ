@@ -52,6 +52,7 @@
 #include "stdoutOutput.hpp"
 #include "thermostatSetup.hpp"
 #include "topologyReader.hpp"
+#include "topologySection.hpp"
 #include "velocityVerlet.hpp"
 #include "waterModelSettings.hpp"
 #include "waterModelSetup.hpp"
@@ -131,7 +132,19 @@ namespace setup
             engine.getLogOutput()
         );
 
-        input::topology::readTopologyFile(engine);
+        // topology file reading
+        {
+            auto data = input::topology::TopologyProcessData{
+                .simulationBox = engine.get_simulationBox(),
+                .constraints   = engine.get_constraints(),
+                .forceField    = *engine.getForceField()
+            };
+            input::topology::readTopologyFile(
+                settings,
+                data,
+                engine.getLogOutput()
+            );
+        }
 
         input::parameterFile::readParameterFile(
             engine,

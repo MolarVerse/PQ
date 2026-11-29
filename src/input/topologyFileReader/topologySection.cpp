@@ -43,8 +43,8 @@ namespace input::topology
      */
     void TopologySection::process(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                   &lineNumber
+        size_t                   &lineNumber,
+        TopologyProcessData      &processData
     )
     {
         std::string line;
@@ -68,7 +68,7 @@ namespace input::topology
                 break;
             }
 
-            processSection(lineElements, engine, lineNumber);
+            processSection(lineElements, lineNumber, processData);
 
             ++lineNumber;
         }

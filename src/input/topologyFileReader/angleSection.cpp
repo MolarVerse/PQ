@@ -27,8 +27,8 @@
 #include <vector>
 
 #include "angleForceField.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
 #include "simulationBox.hpp"
 
 namespace input::topology
@@ -56,8 +56,8 @@ namespace input::topology
      */
     void AngleSection::processSection(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
+        size_t                    lineNumber,
+        TopologyProcessData      &data
     )
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
@@ -111,14 +111,14 @@ namespace input::topology
             );
         }
 
-        auto &simBox = engine.get_simulationBox();
+        auto &simBox = data.simulationBox;
 
         const auto [molecule1, atomIdx1] =
-            simBox.findMoleculeByGlobalAtomIndex(atom1);
+            simBox->findMoleculeByGlobalAtomIndex(atom1);
         const auto [molecule2, atomIdx2] =
-            simBox.findMoleculeByGlobalAtomIndex(atom2);
+            simBox->findMoleculeByGlobalAtomIndex(atom2);
         const auto [molecule3, atomIdx3] =
-            simBox.findMoleculeByGlobalAtomIndex(atom3);
+            simBox->findMoleculeByGlobalAtomIndex(atom3);
 
         const auto mols        = {molecule2, molecule1, molecule3};
         const auto atomIndices = {atomIdx2, atomIdx1, atomIdx3};
@@ -127,7 +127,7 @@ namespace input::topology
             ff::AngleForceField(mols, atomIndices, angleType);
         angleForceField.setIsLinker(isLinker);
 
-        engine.getForceField()->addAngle(angleForceField);
+        data.forceField->addAngle(angleForceField);
     }
 
     /**
