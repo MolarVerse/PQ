@@ -7,6 +7,7 @@ add_library(output
     aseTrajOutput.cpp
     atomicNumber.cpp
     ulmWriter.cpp
+    jsonObject.cpp
     outputMessages.cpp
 
     energyColumns.cpp
