@@ -416,29 +416,9 @@ namespace engine
      *
      * @return out::TrajectoryOutput&
      */
-    out::TrajectoryOutput &MDEngine::getXyzHybridCenterOutput()
+    out::PlainTrajectoryOutput &MDEngine::getXyzHybridCenterOutput()
     {
         return getEngineOutput().getXyzHybridCenterOutput();
-    }
-
-    /**
-     * @brief get the reference to the vel output
-     *
-     * @return out::TrajectoryOutput&
-     */
-    out::TrajectoryOutput &MDEngine::getVelOutput()
-    {
-        return getEngineOutput().getVelOutput();
-    }
-
-    /**
-     * @brief get the reference to the charge output
-     *
-     * @return out::TrajectoryOutput&
-     */
-    out::TrajectoryOutput &MDEngine::getChargeOutput()
-    {
-        return getEngineOutput().getChargeOutput();
     }
 
     /**

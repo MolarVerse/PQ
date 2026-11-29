@@ -603,7 +603,6 @@ TEST_F(TestSetup, testFullSetup)
 
 TEST_F(TestSetup, testWriteSetupInfo)
 {
-    _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
     auto &simBox = _engine->get_simulationBox();
 
     const auto atom1 = std::make_shared<::molsys::Atom>();
@@ -671,7 +670,6 @@ TEST_F(TestSetup, testWriteSetupInfo)
 
 TEST_F(TestSetup, testWriteSetupInfoMaxwellTrueNonZeroVelocities)
 {
-    _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
     _settings->simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::TRUE
     );
@@ -700,8 +698,6 @@ TEST_F(TestSetup, testWriteSetupInfoMaxwellTrueNonZeroVelocities)
 
 TEST_F(TestSetup, testWriteSetupInfoMaxwellTrueZeroVelocities)
 {
-    _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
-
     _settings->simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::TRUE
     );
@@ -726,8 +722,6 @@ TEST_F(TestSetup, testWriteSetupInfoMaxwellTrueZeroVelocities)
 
 TEST_F(TestSetup, testWriteSetupInfoMaxwellForceNonZeroVelocities)
 {
-    _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
-
     _settings->simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::FORCE
     );
@@ -765,18 +759,19 @@ void TestZeroVelocityWarning::SetUp()
 
 std::string TestZeroVelocityWarning::_writeSetupInfoAndReadLog()
 {
-    _engine->getEngineOutput().getLogOutput().setFilename("zeroVel.log", false);
+    const auto logFileName =
+        _engine->getEngineOutput().getLogOutput().getFilename();
     _settings->fileSettings.set_startFileByUser("input.rst");
 
     setup::SimulationBoxSetup(*_engine).writeSetupInfo();
 
-    std::ifstream     file("zeroVel.log");
+    std::ifstream     file(logFileName);
     std::stringstream content;
     content << file.rdbuf();
     file.close();
 
-    const auto errorCode = std::remove("zeroVel.log");
-    EXPECT_EQ(errorCode, 0) << "Failed to remove file: zeroVel.log";
+    const auto errorCode = std::remove(logFileName.c_str());
+    EXPECT_EQ(errorCode, 0) << "Failed to remove file: " << logFileName;
 
     return content.str();
 }
