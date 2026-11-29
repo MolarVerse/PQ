@@ -84,10 +84,9 @@ inline KeywordFuncs::ParseLine KeywordFuncs::at(
 
     // the keyword decides which key parses the line, whatever the first
     // element of the line is
-    return [inputFileParser, keyword](
-               std::vector<std::string> lineElements,
-               std::size_t              lineNumber
-           )
+    return
+        [inputFileParser,
+         keyword](std::vector<std::string> lineElements, std::size_t lineNumber)
     {
         lineElements[0] = keyword;
         inputFileParser->getRegistry().parseLine(lineElements, lineNumber);

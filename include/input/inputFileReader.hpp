@@ -105,12 +105,12 @@ namespace input
          ******************************/
 
         static void _validateRequiredKeywords(const Settings &settings);
-        void _validateTimings(const Settings &settings) const;
-        void _validateQM(
-            const QMSettings   &qmSettings,
-            const MaceSettings &maceSettings,
-            const DftbSettings &dftbSettings
-        ) const;
+        void        _validateTimings(const Settings &settings) const;
+        void        _validateQM(
+                   const QMSettings   &qmSettings,
+                   const MaceSettings &maceSettings,
+                   const DftbSettings &dftbSettings
+               ) const;
         void _validateThermostat(
             const SimulationBoxSettings &simBoxSettings,
             const ThermostatSettings    &thermostatSettings
