@@ -95,10 +95,14 @@ namespace engine
             {
                 const out::Frame frame{get_simulationBox(), getThermostat()};
 
-                getEngineOutput().writeXyzFile(frame, effStep);
-                getEngineOutput().writeVelFile(frame, effStep);
-                getEngineOutput().writeForceFile(frame, effStep);
-                getEngineOutput().writeChargeFile(frame, effStep);
+                // the centroid text files exist only for plain xyz output
+                if (outputSettings.get_trajFormat() == TrajectoryFormat::XYZ)
+                {
+                    getEngineOutput().writeXyzFile(frame, effStep);
+                    getEngineOutput().writeVelFile(frame, effStep);
+                    getEngineOutput().writeForceFile(frame, effStep);
+                    getEngineOutput().writeChargeFile(frame, effStep);
+                }
                 getEngineOutput().writeRstFile(
                     frame,
                     effStep,

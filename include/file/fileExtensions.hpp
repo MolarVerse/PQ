@@ -20,26 +20,27 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CONFIG__ENUMS__OUTPUT_HPP
-#define CONFIG__ENUMS__OUTPUT_HPP
+#ifndef FILE__FILE_EXTENSIONS_HPP
+#define FILE__FILE_EXTENSIONS_HPP
 
-#include <cstdint>
-#include <mstd/enum.hpp>
+#include <string>
+
+#include "fileInfo.hpp"
 
 /**
- * @brief file format of the MD trajectory (positions, velocities, forces and
- * charges)
+ * @brief struct containing all default file names
+ *
  */
-enum class TrajectoryFormat : std::uint8_t;
+class DefaultFiles
+{
+   public:
+    static constexpr auto prefix = "default";
 
-#define TRAJECTORY_FORMAT_LIST(X) \
-    X(XYZ)                        \
-    X(EXTXYZ)                     \
-    X(H5MD)                       \
-    X(ASE)
+    [[nodiscard]]
+    static std::string getExtension(const FileInfo &file);
 
-MSTD_ENUM(TrajectoryFormat, std::uint8_t, TRAJECTORY_FORMAT_LIST)
+    [[nodiscard]]
+    static std::string getDefaultFileName(const FileInfo &file);
+};
 
-#undef TRAJECTORY_FORMAT_LIST
-
-#endif   // CONFIG__ENUMS__OUTPUT_HPP
+#endif   // FILE__FILE_EXTENSIONS_HPP

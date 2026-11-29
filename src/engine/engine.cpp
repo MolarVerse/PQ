@@ -183,23 +183,13 @@ namespace engine
     }
 
     /**
-     * @brief get the reference to the xyz output
+     * @brief get the trajectory output
      *
-     * @return TrajectoryOutput&
+     * @return out::TrajOutput&
      */
-    out::TrajectoryOutput &Engine::getXyzOutput()
+    out::TrajOutput &Engine::getTrajOutput()
     {
-        return _engineOutput.getXyzOutput();
-    }
-
-    /**
-     * @brief get the reference to the force output
-     *
-     * @return TrajectoryOutput&
-     */
-    out::TrajectoryOutput &Engine::getForceOutput()
-    {
-        return _engineOutput.getForceOutput();
+        return _engineOutput.getTrajOutput();
     }
 
     /**

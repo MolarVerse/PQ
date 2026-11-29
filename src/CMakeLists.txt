@@ -46,6 +46,7 @@ add_subdirectory(opt)
 add_subdirectory(randomNumberGenerator)
 add_subdirectory(hybridConfigurator)
 add_subdirectory(driver)
+add_subdirectory(file)
 
 if(BUILD_WITH_PYTHON_BINDINGS)
     add_subdirectory(python)

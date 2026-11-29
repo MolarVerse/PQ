@@ -29,6 +29,7 @@ target_link_libraries(settings
     PUBLIC
     utilities
     config_headers
+    file
 )
 
 if(BUILD_SHARED_LIBS)

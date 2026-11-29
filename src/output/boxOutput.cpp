@@ -39,12 +39,12 @@ namespace out
      */
     void BoxFileOutput::write(size_t step, const molsys::Box& box)
     {
-        _getFilePointer() << std::format("{:<5}\t", step);
+        _getFilePointerAndOpen() << std::format("{:<5}\t", step);
 
         const auto& boxDimensions =
             box.get_boxDimensions().numerical_value_in(angstrom);
 
-        _getFilePointer() << std::format(
+        _getFilePointerAndOpen() << std::format(
             "{:15.8f}\t{:15.8f}\t{:15.8f}\t",
             boxDimensions[0],
             boxDimensions[1],
@@ -53,13 +53,13 @@ namespace out
 
         const auto& boxAngles = box.getBoxAngles().numerical_value_in(deg);
 
-        _getFilePointer() << std::format(
+        _getFilePointerAndOpen() << std::format(
             "{:15.8f}\t{:15.8f}\t{:15.8f}\n",
             boxAngles[0],
             boxAngles[1],
             boxAngles[2]
         );
 
-        _getFilePointer() << std::flush;
+        _getFilePointerAndOpen() << std::flush;
     }
 }   // namespace out
