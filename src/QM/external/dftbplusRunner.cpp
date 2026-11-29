@@ -202,7 +202,7 @@ namespace QM
         const HybridSettings        &hybridSettings
     )
     {
-        const auto scriptFile = _getExternalQMSettings().getQMScript();
+        const auto scriptFile = _getExternalQMSettings().get_qmScript();
 
         if (!mstd::File(scriptFile).exists())
         {
@@ -266,7 +266,7 @@ namespace QM
             throw exc::QMRunnerException(
                 std::format(
                     "Cannot open {} stress tensor \"{}\"",
-                    QMMethodMeta::toString(_getQMSettings().getQMMethod()),
+                    QMMethodMeta::toString(_getQMSettings().get_qmMethod()),
                     stressFileName
                 )
             );
@@ -281,7 +281,7 @@ namespace QM
             throw exc::QMRunnerException(
                 std::format(
                     "Incomplete {} stress tensor \"{}\"",
-                    QMMethodMeta::toString(_getQMSettings().getQMMethod()),
+                    QMMethodMeta::toString(_getQMSettings().get_qmMethod()),
                     stressFileName
                 )
             );
@@ -297,7 +297,7 @@ namespace QM
                         std::format(
                             "Invalid value in {} stress tensor \"{}\"",
                             QMMethodMeta::toString(
-                                _getQMSettings().getQMMethod()
+                                _getQMSettings().get_qmMethod()
                             ),
                             stressFileName
                         )

@@ -144,7 +144,7 @@ namespace QM
     {
         using enum SmoothingMethod;
 
-        const auto scriptFile = _getExternalQMSettings().getQMScript();
+        const auto scriptFile = _getExternalQMSettings().get_qmScript();
 
         if (!mstd::File(scriptFile).exists())
         {

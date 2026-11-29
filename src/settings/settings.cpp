@@ -152,7 +152,7 @@ void Settings::finalize()
     thermostatSettings.finalize(referenceSettings);
     hybridSettings.finalize(fileSettings, generalSettings.getJobtype());
 
-    const auto& qmMethod = qmSettings.getQMMethod();
+    const auto& qmMethod = qmSettings.get_qmMethod();
 
     switch (qmMethod)
     {

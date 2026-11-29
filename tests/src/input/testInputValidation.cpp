@@ -96,8 +96,8 @@ void TestInputValidation::SetUp()
     );
 
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::NONE);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(false);
-    _settings.fennolSettings.setFennolModelPathByUser("");
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(false);
+    _settings.fennolSettings.set_fennolModelPathByUser("");
 
     _engine = std::make_unique<engine::OptEngine>(_settings);
     _reader = std::make_unique<input::InputFileReader>("input.in", _settings);
@@ -395,7 +395,7 @@ TEST_F(TestInputValidation, rejectsCellListWithoutCoulombCutoff)
 TEST_F(TestInputValidation, rejectsCellListForPureQM)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     _settings.generalSettings.activateCellListByUser();
 
     ASSERT_THROW_MSG(
@@ -491,7 +491,7 @@ TEST_F(TestInputValidation, acceptsDefaultTemperatureRampLength)
 
 TEST_F(TestInputValidation, requiresReplicaCountForRingPolymer)
 {
-    _settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     _configureMDJob(JobType::RING_POLYMER_QM_MD);
 
     ASSERT_THROW_MSG(
@@ -505,7 +505,7 @@ TEST_F(TestInputValidation, acceptsReplicaCountForRingPolymer)
 {
     _configureMDJob(JobType::RING_POLYMER_QM_MD);
     _setKeyword("rpmd_n_replica");
-    _settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
 
     EXPECT_NO_THROW(_reader->validateInputConfiguration(_settings));
 }
@@ -513,7 +513,7 @@ TEST_F(TestInputValidation, acceptsReplicaCountForRingPolymer)
 TEST_F(TestInputValidation, requiresSlaterKosterSetForAseDftbPlus)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::NONE);
 
     ASSERT_THROW_MSG(
@@ -526,7 +526,7 @@ TEST_F(TestInputValidation, requiresSlaterKosterSetForAseDftbPlus)
 TEST_F(TestInputValidation, requiresPathForCustomSlaterKosterParameters)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::CUSTOM);
 
     ASSERT_THROW_MSG(
@@ -539,9 +539,9 @@ TEST_F(TestInputValidation, requiresPathForCustomSlaterKosterParameters)
 TEST_F(TestInputValidation, rejectsHubbardDerivativesWithoutThirdOrder)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::CUSTOM);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(false);
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(false);
     _setKeyword("slakos_path");
     _setKeyword("third_order");
     _setKeyword("hubbard_derivs");
@@ -557,9 +557,9 @@ TEST_F(TestInputValidation, rejectsHubbardDerivativesWithoutThirdOrder)
 TEST_F(TestInputValidation, acceptsHubbardDerivativesWithThirdOrder)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::CUSTOM);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(true);
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(true);
     _setKeyword("slakos_path");
     _setKeyword("third_order");
     _setKeyword("hubbard_derivs");
@@ -570,9 +570,9 @@ TEST_F(TestInputValidation, acceptsHubbardDerivativesWithThirdOrder)
 TEST_F(TestInputValidation, rejectsCustomThirdOrderWithoutHubbardDerivatives)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::CUSTOM);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(true);
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(true);
     _setKeyword("slakos_path");
     _setKeyword("third_order");
 
@@ -588,9 +588,9 @@ TEST_F(TestInputValidation, rejectsCustomThirdOrderWithoutHubbardDerivatives)
 TEST_F(TestInputValidation, rejectsExplicitlyDisabledThreeObThirdOrder)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(false);
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(false);
     _setKeyword("third_order");
     _setKeyword("hubbard_derivs");
 
@@ -605,9 +605,9 @@ TEST_F(TestInputValidation, rejectsExplicitlyDisabledThreeObThirdOrder)
 TEST_F(TestInputValidation, acceptsThreeObDefaultThirdOrder)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(false);
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(false);
     _setKeyword("hubbard_derivs");
 
     EXPECT_NO_THROW(_reader->validateInputConfiguration(_settings));
@@ -617,7 +617,7 @@ TEST_F(TestInputValidation, acceptsThreeObDefaultThirdOrder)
 TEST_F(TestInputValidation, requiresFennolModelPath)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::FENNOL);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
 
     ASSERT_THROW_MSG(
         _reader->validateInputConfiguration(_settings),
@@ -630,7 +630,7 @@ TEST_F(TestInputValidation, requiresFennolModelPath)
 TEST_F(TestInputValidation, acceptsFennolModelPath)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::FENNOL);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
     _setKeyword("fennol_model_path");
 
     EXPECT_NO_THROW(_reader->validateInputConfiguration(_settings));
@@ -639,9 +639,9 @@ TEST_F(TestInputValidation, acceptsFennolModelPath)
 TEST_F(TestInputValidation, rejectsMaceModelForWrongModelType)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::MACE);
-    _settings.maceSettings.setMaceModelTypeByUser(MaceModelType::MACE_OFF);
-    _settings.maceSettings.setMaceModelByUser(MaceModel::MEDIUM_OMAT_0);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _settings.maceSettings.set_maceModelTypeByUser(MaceModelType::MACE_OFF);
+    _settings.maceSettings.set_maceModelByUser(MaceModel::MEDIUM_OMAT_0);
 
     ASSERT_THROW_MSG(
         _reader->validateInputConfiguration(_settings),
@@ -654,9 +654,9 @@ TEST_F(TestInputValidation, rejectsMaceModelForWrongModelType)
 TEST_F(TestInputValidation, acceptsStandardMaceModelForNonMpType)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::MACE);
-    _settings.maceSettings.setMaceModelTypeByUser(MaceModelType::MACE_OFF);
-    _settings.maceSettings.setMaceModelByUser(MaceModel::SMALL);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _settings.maceSettings.set_maceModelTypeByUser(MaceModelType::MACE_OFF);
+    _settings.maceSettings.set_maceModelByUser(MaceModel::SMALL);
 
     EXPECT_NO_THROW(_reader->validateInputConfiguration(_settings));
 }
@@ -664,8 +664,8 @@ TEST_F(TestInputValidation, acceptsStandardMaceModelForNonMpType)
 TEST_F(TestInputValidation, requiresPathForCustomMaceModel)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::MACE);
-    _settings.maceSettings.setMaceModelByUser(MaceModel::CUSTOM);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _settings.maceSettings.set_maceModelByUser(MaceModel::CUSTOM);
 
     ASSERT_THROW_MSG(
         _reader->validateInputConfiguration(_settings),
@@ -678,8 +678,8 @@ TEST_F(TestInputValidation, requiresPathForCustomMaceModel)
 TEST_F(TestInputValidation, rejectsPathForBundledMaceModel)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::MACE);
-    _settings.maceSettings.setMaceModelByUser(MaceModel::MEDIUM_OMAT_0);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _settings.maceSettings.set_maceModelByUser(MaceModel::MEDIUM_OMAT_0);
     _setKeyword("mace_model_path");
 
     ASSERT_THROW_MSG(
@@ -693,8 +693,8 @@ TEST_F(TestInputValidation, rejectsPathForBundledMaceModel)
 TEST_F(TestInputValidation, acceptsValidConditionalKeywords)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::MACE);
-    _settings.maceSettings.setMaceModelByUser(MaceModel::CUSTOM);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _settings.maceSettings.set_maceModelByUser(MaceModel::CUSTOM);
     _settings.manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
     _settings.thermostatSettings.setThermostatTypeByUser(
         ThermostatType::BERENDSEN
