@@ -22,6 +22,7 @@
 
 #include "serialWorker.hpp"
 
+#include <functional>
 #include <iostream>
 #include <utility>
 
@@ -77,7 +78,7 @@ namespace utilities
      *
      * @throw the first exception of an earlier task
      */
-    void SerialWorker::submit(Task task)
+    void SerialWorker::submit(std::move_only_function<void()> task)
     {
         {
             std::unique_lock lock(_mutex);
@@ -128,7 +129,7 @@ namespace utilities
     {
         while (true)
         {
-            Task task;
+            std::move_only_function<void()> task;
 
             {
                 std::unique_lock lock(_mutex);
