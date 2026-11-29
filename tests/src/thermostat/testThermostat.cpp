@@ -586,8 +586,6 @@ TEST_F(TestThermostat, langevinThermostatType)
 
 namespace
 {
-    constexpr size_t nBathAtoms = 2000;
-
     /**
      * @brief a box of non-interacting atoms of mass 12 with zero velocity
      */
@@ -595,7 +593,7 @@ namespace
     {
         auto box = std::make_unique<molsys::SimulationBox>();
 
-        for (size_t i = 0; i < nBathAtoms; ++i)
+        for (size_t i = 0; i < 2000; ++i)
         {
             auto molecule = molsys::Molecule();
             auto atom     = std::make_shared<molsys::Atom>();

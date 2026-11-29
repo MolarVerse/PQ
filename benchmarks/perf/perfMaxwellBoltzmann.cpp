@@ -41,8 +41,6 @@
 #include "perfAlloc.hpp"
 #include "perfBenchSetup.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 1000;
-
 int main()
 {
     GeneralSettings generalSettings;
@@ -57,7 +55,7 @@ int main()
 
     CALLGRIND_ZERO_STATS;
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 1000; ++i)
         maxwellBoltzmann.initializeVelocities(box, targetTemperature);
 
     // read state so the loop cannot be optimized away

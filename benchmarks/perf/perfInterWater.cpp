@@ -55,11 +55,9 @@
 #include "vector3d.hpp"
 #include "waterModelSettings.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 50;
-static constexpr MolType       WATER_TYPE{1};
-static constexpr Distance      CUTOFF                 = 9.0 * angstrom;
-static constexpr auto          HYDROGEN_ATOMIC_NUMBER = AtomNumber{1};
-static constexpr auto          OXYGEN_ATOMIC_NUMBER   = AtomNumber{8};
+static constexpr MolType  WATER_TYPE{1};
+static constexpr Distance CUTOFF                 = 9.0 * angstrom;
+static constexpr auto     HYDROGEN_ATOMIC_NUMBER = AtomNumber{1};
 
 int main()
 {
@@ -121,7 +119,7 @@ int main()
                     "O",
                     oxygen * angstrom,
                     -0.82 * elementary_charge,
-                    OXYGEN_ATOMIC_NUMBER
+                    AtomNumber{8}
                 ));
                 molecule.addAtom(makeAtom(
                     "H",
@@ -193,7 +191,7 @@ int main()
 
     CALLGRIND_ZERO_STATS;
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 50; ++i)
     {
         interWater.calculate(
             simBox,
