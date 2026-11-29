@@ -155,7 +155,12 @@ namespace setup
             settings.potentialSettings
         );
 
-        input::intraNonBondedReader::readIntraNonBondedFile(engine);
+        input::intraNonBondedReader::readIntraNonBondedFile(
+            settings,
+            engine.get_simulationBox(),
+            engine.get_intraNonBonded(),
+            engine.getLogOutput()
+        );
     }
 
     /**

@@ -30,12 +30,15 @@
 #include <string_view>
 #include <vector>
 
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "generalSettings.hpp"
+#include "intraNonBonded.hpp"
 #include "intraNonBondedContainer.hpp"
+#include "logOutput.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
+#include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
 
 namespace input::intraNonBondedReader
@@ -46,13 +49,17 @@ namespace input::intraNonBondedReader
      *
      * @param engine
      */
-    void readIntraNonBondedFile(engine::Engine &engine)
+    void readIntraNonBondedFile(
+        const Settings                 &settings,
+        const molsys::SimulationBox    &simulationBox,
+        intraNonBonded::IntraNonBonded &intraNonBonded,
+        out::LogOutput                 &logOutput
+    )
     {
-        if (!engine.getSettings().generalSettings.isIntraNonBondedActivated())
+        if (!settings.generalSettings.isIntraNonBondedActivated())
             return;
 
-        auto       &log          = engine.getLogOutput();
-        const auto &fileSettings = engine.getSettings().fileSettings;
+        const auto &fileSettings = settings.fileSettings;
 
         if (!fileSettings.isIntraNonBondedFileNameSetByUser())
             throw exc::IntraNonBondedException(
@@ -62,10 +69,10 @@ namespace input::intraNonBondedReader
         const auto filename = fileSettings.get_intraNonBondedFile();
 
         out::StdoutOutput::writeRead("Intra Non-Bonded File", filename);
-        log.writeRead("Intra Non-Bonded File", filename);
+        logOutput.writeRead("Intra Non-Bonded File", filename);
 
-        IntraNonBondedReader reader(filename, engine);
-        reader.read();
+        IntraNonBondedReader reader(filename);
+        reader.read(simulationBox, intraNonBonded);
     }
 
     /**
@@ -75,11 +82,8 @@ namespace input::intraNonBondedReader
      * @param fileName
      * @param engine
      */
-    IntraNonBondedReader::IntraNonBondedReader(
-        const std::string &fileName,
-        engine::Engine    &engine
-    )
-        : _fileName(fileName), _fp(fileName), _engine(engine)
+    IntraNonBondedReader::IntraNonBondedReader(const std::string &fileName)
+        : _fileName(fileName), _fp(fileName)
     {
     }
 
@@ -99,7 +103,10 @@ namespace input::intraNonBondedReader
      * @throws exc::IntraNonBondedException if the molecule type is not
      * found
      */
-    void IntraNonBondedReader::read()
+    void IntraNonBondedReader::read(
+        const molsys::SimulationBox    &simulationBox,
+        intraNonBonded::IntraNonBonded &intraNonBonded
+    )
     {
         std::string line;
 
@@ -114,14 +121,15 @@ namespace input::intraNonBondedReader
                 continue;
             }
 
-            const auto moleculeType = findMoleculeType(lineElements[0]);
+            const auto moleculeType =
+                findMoleculeType(lineElements[0], simulationBox);
 
-            processMolecule(moleculeType);
+            processMolecule(moleculeType, simulationBox, intraNonBonded);
 
             ++_lineNumber;
         }
 
-        checkDuplicates();
+        checkDuplicates(intraNonBonded);
     }
 
     /**
@@ -133,10 +141,12 @@ namespace input::intraNonBondedReader
      * @throws exc::IntraNonBondedException if the molecule type is not
      * found
      */
-    MolType IntraNonBondedReader::findMoleculeType(const std::string &id) const
+    MolType IntraNonBondedReader::findMoleculeType(
+        const std::string           &id,
+        const molsys::SimulationBox &simulationBox
+    ) const
     {
-        auto &simBox            = _engine.get_simulationBox();
-        auto  molTypeFromString = simBox.findMoleculeTypeByString(id);
+        auto molTypeFromString = simulationBox.findMoleculeTypeByString(id);
 
         if (molTypeFromString.has_value())
             return molTypeFromString.value();
@@ -158,7 +168,8 @@ namespace input::intraNonBondedReader
             ));
         }
 
-        const bool molTypeExists = simBox.moleculeTypeExists(molTypeFromSizeT);
+        const bool molTypeExists =
+            simulationBox.moleculeTypeExists(molTypeFromSizeT);
 
         if (molTypeExists)
             return molTypeFromSizeT;
@@ -194,13 +205,16 @@ namespace input::intraNonBondedReader
      * out of range
      * @throws exc::IntraNonBondedException if "END" is not found
      */
-    void IntraNonBondedReader::processMolecule(MolType moleculeType)
+    void IntraNonBondedReader::processMolecule(
+        MolType                         moleculeType,
+        const molsys::SimulationBox    &simulationBox,
+        intraNonBonded::IntraNonBonded &intraNonBonded
+    )
     {
         std::string line;
         auto        endedNormal = false;
 
-        auto &molType =
-            _engine.get_simulationBox().findMoleculeType(moleculeType);
+        const auto &molType = simulationBox.findMoleculeType(moleculeType);
 
         const auto nAtoms = molType.getNumberOfAtoms();
 
@@ -286,7 +300,7 @@ namespace input::intraNonBondedReader
         const auto container =
             intraNonBonded::IntraNonBondedContainer(moleculeType, partners);
 
-        _engine.get_intraNonBonded().addIntraNonBondedContainer(container);
+        intraNonBonded.addIntraNonBondedContainer(container);
     }
 
     /**
@@ -296,9 +310,10 @@ namespace input::intraNonBondedReader
      * defined multiple times
      *
      */
-    void IntraNonBondedReader::checkDuplicates() const
+    void IntraNonBondedReader::checkDuplicates(
+        const intraNonBonded::IntraNonBonded &intraNonBonded
+    ) const
     {
-        const auto &intraNonBonded = _engine.get_intraNonBonded();
         const auto nonBondedCont = intraNonBonded.getIntraNonBondedContainers();
 
         auto transform = [](const auto &container)
