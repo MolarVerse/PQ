@@ -55,7 +55,7 @@ TEST_F(TestTopologySection, processShakeSection)
     shakeSection.setFp(&file);
     size_t lineNumber = 1;
 
-    EXPECT_NO_THROW(shakeSection.process(lineElements, *_engine, lineNumber));
+    EXPECT_NO_THROW(shakeSection.process(lineElements, lineNumber, *_data));
     const auto& constraints = _engine->get_constraints();
 
     EXPECT_EQ(constraints.getBondConstraints().size(), 2);
@@ -113,7 +113,7 @@ TEST_F(TestTopologySection, processShakeSectionIncorrectNumberOfElements)
 
     size_t lineNumber = 0;
     EXPECT_THROW_MSG(
-        shakeSection.process(lineElements, *_engine, lineNumber),
+        shakeSection.process(lineElements, lineNumber, *_data),
         exc::TopologyException,
         "Wrong number of arguments in topology file shake section at line 0 - "
         "number of elements has to be 3 or 4!"
@@ -142,7 +142,7 @@ TEST_F(TestTopologySection, processShakeSectionSameAtomTwice)
     shakeSection.setFp(&file);
     size_t lineNumber = 0;
     EXPECT_THROW_MSG(
-        shakeSection.process(lineElements, *_engine, lineNumber),
+        shakeSection.process(lineElements, lineNumber, *_data),
         exc::TopologyException,
         "Topology file shake section at line 0 - atoms cannot be the same!"
     );
@@ -174,7 +174,7 @@ TEST_F(TestTopologySection, processShakeSectionMissingEnd)
     size_t lineNumber = 0;
 
     EXPECT_THROW_MSG(
-        shakeSection.process(lineElements, *_engine, lineNumber),
+        shakeSection.process(lineElements, lineNumber, *_data),
         exc::TopologyException,
         "Topology file shake section at line 4 - no end of section found!"
     );

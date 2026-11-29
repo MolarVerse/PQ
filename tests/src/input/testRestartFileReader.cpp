@@ -79,12 +79,17 @@ TEST_F(TestRstFileReader, rstFileReading)
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
-    input::molDescriptor::MoldescriptorReader moldescriptor(*_engine);
+    input::molDescriptor::MoldescriptorReader moldescriptor(
+        _settings.fileSettings.get_molDescriptorFile()
+    );
 
     std::string filename = "examples/setup/h2o-qmcf.rst";
     _settings.fileSettings.set_startFileByUser(filename);
 
-    moldescriptor.read();
+    moldescriptor.read(
+        _engine->get_simulationBox(),
+        _settings.forceFieldSettings.isNonCoulombicActive()
+    );
     ASSERT_NO_THROW(
         input::restartFile::readRestartFile(
             _settings,
@@ -148,7 +153,13 @@ TEST_F(TestRstFileReader, writeStepInfoMD)
     _settings.fileSettings.set_startFileByUser("examples/setup/h2o-qmcf.rst");
     const auto _ = std::remove("default.log");
 
-    input::molDescriptor::MoldescriptorReader(*_engine).read();
+    input::molDescriptor::MoldescriptorReader(
+        _settings.fileSettings.get_molDescriptorFile()
+    )
+        .read(
+            _engine->get_simulationBox(),
+            _settings.forceFieldSettings.isNonCoulombicActive()
+        );
     input::restartFile::readRestartFile(
         _settings,
         _engine->get_simulationBox(),
@@ -194,7 +205,13 @@ TEST_F(TestRstFileReader, writeStepInfoOpt)
     _settings.fileSettings.set_startFileByUser("examples/setup/h2o-qmcf.rst");
     const auto _ = std::remove("default.log");
 
-    input::molDescriptor::MoldescriptorReader(*_engine).read();
+    input::molDescriptor::MoldescriptorReader(
+        _settings.fileSettings.get_molDescriptorFile()
+    )
+        .read(
+            _engine->get_simulationBox(),
+            _settings.forceFieldSettings.isNonCoulombicActive()
+        );
     input::restartFile::readRestartFile(
         _settings,
         _engine->get_simulationBox(),
@@ -248,7 +265,13 @@ TEST_F(TestRstFileReader, readsMetaData)
     writeRstFileWithHeader(filename, "!META_DATA version v1.2.3\n");
     _settings.fileSettings.set_startFileByUser(filename);
 
-    input::molDescriptor::MoldescriptorReader(*_engine).read();
+    input::molDescriptor::MoldescriptorReader(
+        _settings.fileSettings.get_molDescriptorFile()
+    )
+        .read(
+            _engine->get_simulationBox(),
+            _settings.forceFieldSettings.isNonCoulombicActive()
+        );
 
     ASSERT_NO_THROW(
         input::restartFile::readRestartFile(
@@ -281,7 +304,13 @@ TEST_F(TestRstFileReader, noMetaDataKeepsVersionInvalid)
     );
     _settings.fileSettings.set_startFileByUser("examples/setup/h2o-qmcf.rst");
 
-    input::molDescriptor::MoldescriptorReader(*_engine).read();
+    input::molDescriptor::MoldescriptorReader(
+        _settings.fileSettings.get_molDescriptorFile()
+    )
+        .read(
+            _engine->get_simulationBox(),
+            _settings.forceFieldSettings.isNonCoulombicActive()
+        );
     input::restartFile::readRestartFile(
         _settings,
         _engine->get_simulationBox(),
@@ -308,7 +337,13 @@ TEST_F(TestRstFileReader, malformedMetaDataThrows)
     writeRstFileWithHeader(filename, "!META_DATA colour red\n");
     _settings.fileSettings.set_startFileByUser(filename);
 
-    input::molDescriptor::MoldescriptorReader(*_engine).read();
+    input::molDescriptor::MoldescriptorReader(
+        _settings.fileSettings.get_molDescriptorFile()
+    )
+        .read(
+            _engine->get_simulationBox(),
+            _settings.forceFieldSettings.isNonCoulombicActive()
+        );
 
     EXPECT_THROW_MSG(
         input::restartFile::readRestartFile(
