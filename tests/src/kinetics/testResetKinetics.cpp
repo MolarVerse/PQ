@@ -212,13 +212,19 @@ namespace
     )
     {
         return testSettings::make<ResetKineticsSettings>()
-            .with(&ResetKineticsSettings::setNScaleByUser, nScale)
-            .with(&ResetKineticsSettings::setFScaleByUser, fScale)
-            .with(&ResetKineticsSettings::setNResetByUser, nReset)
-            .with(&ResetKineticsSettings::setFResetByUser, fReset)
-            .with(&ResetKineticsSettings::setNResetAngularByUser, nResetAngular)
-            .with(&ResetKineticsSettings::setFResetAngularByUser, fResetAngular)
-            .with(&ResetKineticsSettings::setFResetForcesByUser, fResetForces)
+            .with(&ResetKineticsSettings::set_nScaleByUser, nScale)
+            .with(&ResetKineticsSettings::set_fScaleByUser, fScale)
+            .with(&ResetKineticsSettings::set_nResetByUser, nReset)
+            .with(&ResetKineticsSettings::set_fResetByUser, fReset)
+            .with(
+                &ResetKineticsSettings::set_nResetAngularByUser,
+                nResetAngular
+            )
+            .with(
+                &ResetKineticsSettings::set_fResetAngularByUser,
+                fResetAngular
+            )
+            .with(&ResetKineticsSettings::set_fResetForcesByUser, fResetForces)
             .apply([numberOfSteps](auto &config)
                    { config.finalize(numberOfSteps); })
             .build();
@@ -1712,7 +1718,7 @@ TEST(TestResetKinetics, momentumDriftSilentWithZeroThreshold)
     auto  data = makeData(*box);
 
     auto settings = makeSettings(0U, 0U, 0U, 0U, 0U, 0U, 0U, 100U);
-    settings.setMomentumWarnThresholdByUser(0.0 * percent);
+    settings.set_momentumWarnThresholdByUser(0.0 * percent);
     kinetics::ResetKinetics reset{settings};
 
     EXPECT_FALSE(reset.checkMomentumDrift(5U, data, *box).has_value());

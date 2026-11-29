@@ -53,7 +53,7 @@ TEST_F(TestInputFileReader, parseQMMethod)
 
     parseFunc({"qm_prog", "=", "dftbplus"}, 0);
     EXPECT_EQ(settings.qmSettings.get_qmMethod(), DFTBPLUS);
-    EXPECT_TRUE(settings.referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(settings.referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::DFTBPLUS_FILE
     ));
 
@@ -61,7 +61,7 @@ TEST_F(TestInputFileReader, parseQMMethod)
 
     parseFunc({"qm_prog", "=", "pyscf"}, 0);
     EXPECT_EQ(settings.qmSettings.get_qmMethod(), PYSCF);
-    EXPECT_TRUE(settings.referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(settings.referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::PYSCF_FILE
     ));
 
@@ -70,14 +70,14 @@ TEST_F(TestInputFileReader, parseQMMethod)
     parseFunc({"qm_prog", "=", "orca"}, 0);
     EXPECT_EQ(settings.qmSettings.get_qmMethod(), ORCA);
     EXPECT_TRUE(settings.qmSettings.isExternalQMRunner());
-    EXPECT_TRUE(settings.referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(settings.referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::ORCA_FILE
     ));
     _clearParser(parser);
 
     parseFunc({"qm_prog", "=", "turbomole"}, 0);
     EXPECT_EQ(settings.qmSettings.get_qmMethod(), TURBOMOLE);
-    EXPECT_TRUE(settings.referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(settings.referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::TURBOMOLE_FILE
     ));
 
@@ -100,7 +100,7 @@ TEST_F(TestInputFileReader, parseQMMethod)
 
     parseFunc({"qm_prog", "=", "fennol"}, 0);
     EXPECT_EQ(settings.qmSettings.get_qmMethod(), FENNOL);
-    EXPECT_TRUE(settings.referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(settings.referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::FENNOL_FILE
     ));
 
@@ -346,7 +346,7 @@ TEST_F(TestInputFileReader, parseMaceQMMethod)
 
     parser.parseMaceQMMethod("mace");
     EXPECT_EQ(settings.maceSettings.get_maceModelType(), MACE_MP);
-    EXPECT_TRUE(settings.referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(settings.referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::MACEMP_FILE
     ));
 
@@ -355,7 +355,7 @@ TEST_F(TestInputFileReader, parseMaceQMMethod)
 
     parser.parseMaceQMMethod("mace_off");
     EXPECT_EQ(settings.maceSettings.get_maceModelType(), MACE_OFF);
-    EXPECT_TRUE(settings.referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(settings.referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::MACEOFF_FILE
     ));
 
@@ -551,7 +551,7 @@ TEST_F(TestInputFileReader, parseSlakosType)
     parseFunc({"slakos", "=", "3ob"}, 0);
     EXPECT_EQ(settings.dftbSettings.get_slakosType(), SlakosType::THREEOB);
     settings.dftbSettings.finalize(settings.referenceSettings);
-    EXPECT_TRUE(settings.referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(settings.referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::THREEOB_FILE
     ));
 
@@ -560,7 +560,7 @@ TEST_F(TestInputFileReader, parseSlakosType)
     parseFunc({"slakos", "=", "matsci"}, 0);
     EXPECT_EQ(settings.dftbSettings.get_slakosType(), SlakosType::MATSCI);
     settings.dftbSettings.finalize(settings.referenceSettings);
-    EXPECT_TRUE(settings.referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(settings.referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::MATSCI_FILE
     ));
 

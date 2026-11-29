@@ -109,7 +109,6 @@ namespace
         }
 
         out::LogOutput logOutput(fileName);
-        logOutput.setFilename(fileName, false);
         std::forward<Writer>(writer)(logOutput);
         logOutput.close();
 
@@ -135,7 +134,7 @@ TEST_F(TestSetup, setupManostatSkipsNonMDJobs)
 
 TEST_F(TestSetup, setupManostatNone)
 {
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     setup::ManostatSetup manostatSetup(*_mdEngine);
@@ -154,7 +153,7 @@ TEST_F(TestSetup, setupManostatBerendsen)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     // The manostat's concrete type is picked by the factory when the engine
@@ -174,7 +173,7 @@ TEST_F(TestSetup, setupManostatNoneIsotropyDefaultsToIsotropic)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine   mdEngine(*_settings);
@@ -193,7 +192,7 @@ TEST_F(TestSetup, setupManostatSemiIsotropicBerendsen)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -211,7 +210,7 @@ TEST_F(TestSetup, setupManostatAnisotropicBerendsen)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -229,7 +228,7 @@ TEST_F(TestSetup, setupManostatFullAnisotropicBerendsen)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -249,7 +248,7 @@ TEST_F(TestSetup, setupManostatSStochasticRescaling)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -269,7 +268,7 @@ TEST_F(TestSetup, setupManostatSemiIsotropicSStochasticRescaling)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -289,7 +288,7 @@ TEST_F(TestSetup, setupManostatAnisotropicSStochasticRescaling)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -309,7 +308,7 @@ TEST_F(TestSetup, setupManostatFullAnisotropicSStochasticRescaling)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -388,7 +387,7 @@ TEST_F(TestSetup, setupManostatWithFixedAxis)
     _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.2 * ps);
     _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
-    _settings->timings.setNumberOfStepsByUser(100U);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -426,15 +425,15 @@ TEST_F(TestSetup, setupMolecularManostatsWarnForAtomicVirial)
     for (const auto type : types)
     {
         _settings->manostatSettings.set_manostatTypeByUser(type);
-        auto &log = _mdEngine->getLogOutput();
-        log.setFilename("atomic-virial-warning.log", false);
+        auto                &log         = _mdEngine->getLogOutput();
+        const auto           logFileName = log.getFilename();
         setup::ManostatSetup setup(*_mdEngine);
         testing::internal::CaptureStdout();
         EXPECT_NO_THROW(setup.setup());
         const auto output = testing::internal::GetCapturedStdout();
         log.close();
 
-        std::ifstream     file("atomic-virial-warning.log");
+        std::ifstream     file(logFileName);
         std::stringstream logContents;
         logContents << file.rdbuf();
         file.close();
@@ -459,7 +458,7 @@ TEST_F(TestSetup, setupMolecularManostatsWarnForAtomicVirial)
                 EXPECT_NE(text.find("Continuing"), std::string::npos);
             }
         }
-        EXPECT_EQ(std::remove("atomic-virial-warning.log"), 0);
+        EXPECT_EQ(std::remove(logFileName.c_str()), 0);
     }
 }
 
@@ -631,13 +630,12 @@ TEST_F(TestSetup, setupWritesSelectionParametersAndIsotropyInOrder)
         SCOPED_TRACE(static_cast<int>(type));
         _settings->manostatSettings.set_manostatTypeByUser(type);
 
-        const std::string fileName = "manostat-setup-order.log";
+        auto             &log      = _mdEngine->getLogOutput();
+        const std::string fileName = log.getFilename();
         // Remove any existing log file before starting the test to ensure a
         // clean slate. If not present it will simply return a non-zero value,
         // which we ignore here.
-        const auto _   = std::remove(fileName.c_str());
-        auto      &log = _mdEngine->getLogOutput();
-        log.setFilename(fileName, false);
+        const auto _ = std::remove(fileName.c_str());
 
         setup::ManostatSetup setup(*_mdEngine);
         testing::internal::CaptureStdout();

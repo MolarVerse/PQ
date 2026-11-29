@@ -22,10 +22,10 @@
 
 #include <gtest/gtest.h>
 
+#include <cstdio>
 #include <cstdlib>
 #include <filesystem>
 #include <string>
-#include <string_view>
 
 #include "dftbplusRunner.hpp"
 #include "enums/qm.hpp"
@@ -157,7 +157,7 @@ TEST(TestQMSetup, resolvesBundledQMScript)
 TEST(TestQMSetup, setupDftbplus)
 {
     Settings settings;
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
     auto               setupQM = setup::QMSetup(engine, settings);
 
@@ -175,12 +175,15 @@ TEST(TestQMSetup, setupDftbplus)
         "A QM based jobtype was requested but no valid external program via "
         "\"qm_prog\" provided"
     );
+
+    // the log is created by its first write
+    static_cast<void>(std::remove("default.log"));
 }
 
 TEST(TestQMSetup, setupPySCF)
 {
     Settings settings;
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
     auto               setupQM = setup::QMSetup(engine, settings);
 
@@ -198,12 +201,15 @@ TEST(TestQMSetup, setupPySCF)
         "A QM based jobtype was requested but no valid external program via "
         "\"qm_prog\" provided"
     );
+
+    // the log is created by its first write
+    static_cast<void>(std::remove("default.log"));
 }
 
 TEST(TestQMSetup, setupTurbomoleRunner)
 {
     Settings settings;
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
     auto               setupQM = setup::QMSetup(engine, settings);
 
@@ -221,6 +227,9 @@ TEST(TestQMSetup, setupTurbomoleRunner)
         "A QM based jobtype was requested but no valid external program via "
         "\"qm_prog\" provided"
     );
+
+    // the log is created by its first write
+    static_cast<void>(std::remove("default.log"));
 }
 
 TEST(TestQMSetup, setupQMFull)
@@ -232,6 +241,9 @@ TEST(TestQMSetup, setupQMFull)
     settings.generalSettings.setJobtypeByUser(JobType::QM);
     engine::QMMDEngine engine(settings);
     EXPECT_NO_THROW(setup::setupQM(engine));
+
+    // the log is created by its first write
+    static_cast<void>(std::remove("default.log"));
 }
 
 #ifdef WITH_ASE
@@ -239,7 +251,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderNotSet)
 {
     Settings settings;
     settings.generalSettings.setJobtypeByUser(JobType::QM);
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
@@ -253,7 +265,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderSetTrue)
 {
     Settings settings;
     settings.generalSettings.setJobtypeByUser(JobType::QM);
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
@@ -269,7 +281,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderSetFalse)
     // it tests now basically the functionality of settings
     Settings settings;
     settings.generalSettings.setJobtypeByUser(JobType::QM);
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
@@ -284,7 +296,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlusMatsci)
 {
     Settings settings;
     settings.generalSettings.setJobtypeByUser(JobType::QM);
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
@@ -300,7 +312,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlusCustom)
 {
     Settings settings;
     settings.generalSettings.setJobtypeByUser(JobType::QM);
-    settings.timings.setNumberOfStepsByUser(100U);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
@@ -319,7 +331,6 @@ TEST(TestQMSetup, setupQMLoopTimeLimitDefault)
         std::make_unique<engine::QMMDEngine>(settings);
     setup::QMSetup qmSetup(*engine, settings);
 
-    engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     settings.externalQMSettings.set_qmScriptFullPathByUser(
         "path/To/myQMScript"
@@ -352,7 +363,6 @@ TEST(TestQMSetup, setupQMLoopTimeLimitNegative)
         std::make_unique<engine::QMMDEngine>(settings);
     setup::QMSetup qmSetup(*engine, settings);
 
-    engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     settings.externalQMSettings.set_qmScriptFullPathByUser(
         "path/To/myQMScript"
@@ -386,7 +396,6 @@ TEST(TestQMSetup, setupQMLoopTimeLimitZero)
         std::make_unique<engine::QMMDEngine>(settings);
     setup::QMSetup qmSetup(*engine, settings);
 
-    engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     settings.externalQMSettings.set_qmScriptFullPathByUser(
         "path/To/myQMScript"
@@ -420,7 +429,6 @@ TEST(TestQMSetup, setupQMLoopTimeLimitPositive)
         std::make_unique<engine::QMMDEngine>(settings);
     setup::QMSetup qmSetup(*engine, settings);
 
-    engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     settings.externalQMSettings.set_qmScriptFullPathByUser(
         "path/To/myQMScript"
@@ -454,7 +462,6 @@ TEST(TestQMSetup, setupQMRunnerFennol)
         std::make_unique<engine::QMMDEngine>(settings);
     setup::QMSetup _qmSetup(*_engine, settings);
 
-    _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
     settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
     settings.fennolSettings.set_fennolModelPathByUser(
         "path/To/fennol_model.fnx"

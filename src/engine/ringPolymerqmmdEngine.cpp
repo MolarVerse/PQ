@@ -57,7 +57,7 @@ namespace engine
     {
         applyThermostatHalfStep();
 
-        const auto &timeStep = getSettings().timings.getTimeStep();
+        const auto &timeStep = getSettings().timings.get_timeStep();
 
         std::ranges::for_each(
             getRingPolymerBeads(),
@@ -72,7 +72,7 @@ namespace engine
             get_physicalData(),
             calculateTotalSimulationTime(
                 timeStep,
-                getSettings().timings.getStartingTime()
+                getSettings().timings.get_startingTime()
             )
         );
 
@@ -210,7 +210,7 @@ namespace engine
 #ifdef WITH_MPI
     void RingPolymerQMMDEngine::applyThermostatHalfStep()
     {
-        const auto &timeStep = getSettings().timings.getTimeStep();
+        const auto &timeStep = getSettings().timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             if (i % mpi::MPI::getSize() == mpi::MPI::getRank())
@@ -247,7 +247,7 @@ namespace engine
 #else
     void RingPolymerQMMDEngine::applyThermostatHalfStep()
     {
-        const auto &timeStep = getSettings().timings.getTimeStep();
+        const auto &timeStep = getSettings().timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             auto &bead = getRingPolymerBeads()[i];
@@ -273,7 +273,7 @@ namespace engine
 #ifdef WITH_MPI
     void RingPolymerQMMDEngine::applyThermostat()
     {
-        const auto &timeStep = getSettings().timings.getTimeStep();
+        const auto &timeStep = getSettings().timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             if (i % mpi::MPI::getSize() == mpi::MPI::getRank())
@@ -340,7 +340,7 @@ namespace engine
 #else
     void RingPolymerQMMDEngine::applyThermostat()
     {
-        const auto &timeStep = getSettings().timings.getTimeStep();
+        const auto &timeStep = getSettings().timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             auto &bead = getRingPolymerBeads()[i];
@@ -366,7 +366,7 @@ namespace engine
 #ifdef WITH_MPI
     void RingPolymerQMMDEngine::applyManostat()
     {
-        const auto &timeStep = getSettings().timings.getTimeStep();
+        const auto &timeStep = getSettings().timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             if (i % mpi::MPI::getSize() == mpi::MPI::getRank())
@@ -452,7 +452,7 @@ namespace engine
 #else
     void RingPolymerQMMDEngine::applyManostat()
     {
-        const auto &timeStep = getSettings().timings.getTimeStep();
+        const auto &timeStep = getSettings().timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             auto &bead = getRingPolymerBeads()[i];

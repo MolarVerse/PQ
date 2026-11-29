@@ -39,7 +39,7 @@
 TEST_F(TestInputFileReader, parseDensity)
 {
     Settings settings;
-    EXPECT_EQ(settings.simulationBoxSettings.isDensitySetByUser(), false);
+    EXPECT_EQ(settings.simulationBoxSettings.is_densitySetByUser(), false);
     input::SimulationBoxInputParser parser{
         settings.simulationBoxSettings,
         settings.potentialSettings
@@ -50,8 +50,8 @@ TEST_F(TestInputFileReader, parseDensity)
 
     const std::vector<std::string> lineElements = {"density", "=", "1.0"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(settings.simulationBoxSettings.getDensity(), 1.0 * kg_per_litre);
-    EXPECT_EQ(settings.simulationBoxSettings.isDensitySetByUser(), true);
+    EXPECT_EQ(settings.simulationBoxSettings.get_density(), 1.0 * kg_per_litre);
+    EXPECT_EQ(settings.simulationBoxSettings.is_densitySetByUser(), true);
 
     _clearParser(parser);
 
@@ -127,7 +127,7 @@ TEST_F(TestInputFileReader, parseInitVelocities)
     };
     parseFunc(lineElements, 0);
     EXPECT_EQ(
-        settings.simulationBoxSettings.getInitializeVelocities(),
+        settings.simulationBoxSettings.get_initializeVelocities(),
         InitVelocities::TRUE
     );
 
@@ -140,7 +140,7 @@ TEST_F(TestInputFileReader, parseInitVelocities)
     };
     parseFunc(lineElements2, 0);
     EXPECT_EQ(
-        settings.simulationBoxSettings.getInitializeVelocities(),
+        settings.simulationBoxSettings.get_initializeVelocities(),
         InitVelocities::FALSE
     );
 
@@ -153,7 +153,7 @@ TEST_F(TestInputFileReader, parseInitVelocities)
     };
     parseFunc(lineElements3, 0);
     EXPECT_EQ(
-        settings.simulationBoxSettings.getInitializeVelocities(),
+        settings.simulationBoxSettings.get_initializeVelocities(),
         InitVelocities::FORCE
     );
 

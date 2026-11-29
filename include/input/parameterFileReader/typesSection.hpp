@@ -40,29 +40,25 @@ namespace input::parameterFile
      */
     class TypesSection : public ParameterFileSection
     {
-        mstd::Ref<PotentialSettings> _potentialSettings;
-
        public:
-        explicit TypesSection(PotentialSettings &potentialSettings);
-
         [[nodiscard]] std::string keyword() override;
 
         void process(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                   &lineNumber
+            size_t                   &lineNumber,
+            ParamterFileProcessData  &processData
         ) override;
 
         void processSection(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
+            size_t                    lineNumber,
+            ParamterFileProcessData  &processData
         ) override;
 
         void processHeader(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
+            size_t                    lineNumber,
+            ParamterFileProcessData  &processData
         ) override;
     };
 
