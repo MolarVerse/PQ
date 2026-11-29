@@ -25,8 +25,8 @@
 #include <format>
 
 #include "dihedralType.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
 #include "units.hpp"
 
 namespace input::parameterFile
@@ -52,8 +52,9 @@ namespace input::parameterFile
      * @note for the improper dihedral a general ff::DihedralType is used
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
+     * @param processData Reference to the ParamterFileProcessData object used
+     * to store processed parameter file data
      *
      * @throw exc::ParameterFileException if number of elements in line
      * is not 4
@@ -61,8 +62,8 @@ namespace input::parameterFile
      */
     void ImproperDihedralSection::processSection(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
+        size_t                    lineNumber,
+        ParamterFileProcessData  &processData
     )
     {
         if (lineElements.size() != 4)
@@ -105,7 +106,7 @@ namespace input::parameterFile
             }
         );
 
-        engine.getForceField()->addImproperDihedralType(improperType);
+        processData.forceField->addImproperDihedralType(improperType);
     }
 
     /**
@@ -113,8 +114,8 @@ namespace input::parameterFile
      */
     void ImproperDihedralSection::processHeader(
         std::vector<std::string> & /*lineElements*/,
-        engine::Engine & /*engine*/,
-        size_t /*lineNumber*/
+        size_t /*lineNumber*/,
+        ParamterFileProcessData & /*processData*/
     )
     {
         // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/905

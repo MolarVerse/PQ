@@ -24,16 +24,32 @@
 #define INPUT__PARAMETER_FILE_READER__PARAMETER_FILE_SECTION_HPP
 
 #include <iosfwd>
+#include <mstd/types.hpp>
 #include <string>
 #include <vector>
 
-namespace engine
+namespace ff
 {
-    class Engine;   // forward declaration
-}   // namespace engine
+    class ForceField;   // forward declaration
+}   // namespace ff
+
+namespace pot
+{
+    class NonCoulombPotential;   // forward declaration
+}   // namespace pot
+
+class PotentialSettings;   // forward declaration
 
 namespace input::parameterFile
 {
+
+    struct ParamterFileProcessData
+    {
+        mstd::Ref<ff::ForceField>           forceField;
+        mstd::Ref<PotentialSettings>        potentialSettings;
+        mstd::Ref<pot::NonCoulombPotential> nonCoulombPotential;
+    };
+
     /**
      * @class ParameterFileSection
      *
@@ -50,8 +66,8 @@ namespace input::parameterFile
 
         virtual void process(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                   &lineNumber
+            size_t                   &lineNumber,
+            ParamterFileProcessData  &processData
         );
 
         void endedNormally(bool);
@@ -60,14 +76,14 @@ namespace input::parameterFile
 
         virtual void processSection(
             std::vector<std::string> &lineElements,
-            engine::Engine &,
-            size_t lineNumber
+            size_t                    lineNumber,
+            ParamterFileProcessData  &processData
         ) = 0;
 
         virtual void processHeader(
             std::vector<std::string> &lineElements,
-            engine::Engine &,
-            size_t lineNumber
+            size_t                    lineNumber,
+            ParamterFileProcessData  &processData
         ) = 0;
 
         void setFp(std::ifstream *file);

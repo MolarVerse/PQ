@@ -46,42 +46,38 @@ namespace input::parameterFile
      */
     class NonCoulombicsSection : public ParameterFileSection
     {
-        mstd::Ref<PotentialSettings> _potentialSettings;
-
        public:
-        explicit NonCoulombicsSection(PotentialSettings &potentialSettings);
-
         [[nodiscard]] std::string keyword() override;
 
         void processSection(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
+            size_t                    lineNumber,
+            ParamterFileProcessData  &processData
         ) override;
 
         void processHeader(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
+            size_t                    lineNumber,
+            ParamterFileProcessData  &processData
         ) override;
 
-        void processLJ(
+        static void processLJ(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
-        ) const;
+            size_t                    lineNumber,
+            ParamterFileProcessData  &processData
+        );
 
-        void processBuckingham(
+        static void processBuckingham(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
-        ) const;
+            size_t                    lineNumber,
+            ParamterFileProcessData  &processData
+        );
 
-        void processMorse(
+        static void processMorse(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
-        ) const;
+            size_t                    lineNumber,
+            ParamterFileProcessData  &processData
+        );
     };
 
 }   // namespace input::parameterFile
