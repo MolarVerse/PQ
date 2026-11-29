@@ -286,7 +286,7 @@ namespace QM
 
         if (!forceFile.is_open())
         {
-            const auto &qmMethod = qmSettings.getQMMethod();
+            const auto &qmMethod = qmSettings.get_qmMethod();
             throwForceFileException(
                 "Cannot open",
                 forceFileName,
@@ -299,7 +299,7 @@ namespace QM
             throwForceFileException(
                 "Empty",
                 forceFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
@@ -310,7 +310,7 @@ namespace QM
             throwForceFileException(
                 "Cannot read QM energy from",
                 forceFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
@@ -319,7 +319,7 @@ namespace QM
             throwForceFileException(
                 "Invalid QM energy (NaN/Inf) in",
                 forceFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
@@ -334,7 +334,7 @@ namespace QM
                 throwForceFileException(
                     "Incomplete",
                     forceFileName,
-                    QMMethodMeta::toString(qmSettings.getQMMethod())
+                    QMMethodMeta::toString(qmSettings.get_qmMethod())
                 );
             }
 
@@ -345,7 +345,7 @@ namespace QM
                     throwForceFileException(
                         "Invalid QM force component (NaN/Inf) in",
                         forceFileName,
-                        QMMethodMeta::toString(qmSettings.getQMMethod())
+                        QMMethodMeta::toString(qmSettings.get_qmMethod())
                     );
                 }
             }
@@ -357,7 +357,7 @@ namespace QM
 
         forceFile.close();
 
-        if (qmSettings.getRemoveNetForce())
+        if (qmSettings.get_removeNetForce())
             simulationBox.removeNetForce();
     }
 
@@ -388,7 +388,7 @@ namespace QM
             throwChargeFileException(
                 "Cannot open",
                 chargeFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
@@ -397,7 +397,7 @@ namespace QM
             throwChargeFileException(
                 "Empty",
                 chargeFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
@@ -413,7 +413,7 @@ namespace QM
                 throwChargeFileException(
                     "Incomplete",
                     chargeFileName,
-                    QMMethodMeta::toString(qmSettings.getQMMethod())
+                    QMMethodMeta::toString(qmSettings.get_qmMethod())
                 );
             }
             if (!std::isfinite(charge))
@@ -421,7 +421,7 @@ namespace QM
                 throwChargeFileException(
                     "Invalid value in",
                     chargeFileName,
-                    QMMethodMeta::toString(qmSettings.getQMMethod())
+                    QMMethodMeta::toString(qmSettings.get_qmMethod())
                 );
             }
 
@@ -542,7 +542,7 @@ namespace QM
         auto       shell         = std::string("sh");
         auto       shellFlag     = std::string("-c");
         auto       commandString = std::string(command);
-        const auto timeLimit     = _getQMSettings().getQMLoopTimeLimit();
+        const auto timeLimit     = _getQMSettings().get_qmLoopTimeLimit();
 
         const pid_t pid = ::fork();
         if (pid < 0)

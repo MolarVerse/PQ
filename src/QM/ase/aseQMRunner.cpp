@@ -377,7 +377,8 @@ namespace QM
                                            stopToken,
                                            timedOut,
                                            pythonThread,
-                                           _getQMSettings().getQMLoopTimeLimit()
+                                           _getQMSettings().get_qmLoopTimeLimit(
+                                           )
                                        );
                                    }};
 
@@ -498,7 +499,7 @@ namespace QM
             throw;
         }
 
-        if (_getQMSettings().getRemoveNetForce())
+        if (_getQMSettings().get_removeNetForce())
             simulationBox.removeNetForce();
     }
 

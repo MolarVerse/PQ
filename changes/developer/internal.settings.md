@@ -15,3 +15,4 @@
 - add short macros for getter and setters in `OptimizerSettings` 
 - add short macros for getter and setters in `OutputFileSettings` 
 - add short macros for getter and setters in `PotentialSettings` 
+- add short macros for getter and setters in `QMSettings` 

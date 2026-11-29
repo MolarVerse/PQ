@@ -75,7 +75,7 @@ namespace QM
         const HybridSettings & /*hybridSettings*/
     )
     {
-        const auto scriptFileName = _getExternalQMSettings().getQMScript();
+        const auto scriptFileName = _getExternalQMSettings().get_qmScript();
 
         if (!mstd::File(scriptFileName).exists())
         {
