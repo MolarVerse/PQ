@@ -25,12 +25,14 @@
 #include "angleSection.hpp"
 #include "bondSection.hpp"
 #include "dihedralSection.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "improperDihedralSection.hpp"
 #include "jCouplingSection.hpp"
+#include "logOutput.hpp"
 #include "nonCoulombicsSection.hpp"
+#include "settings.hpp"
+#include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
 #include "typesSection.hpp"
 
@@ -44,20 +46,11 @@ namespace input::parameterFile
      * parameter file sections to _parameterFileSections
      *
      * @param filename
-     * @param engine
-     * @param potentialSettings Reference to the PotentialSettings object used
-     * to configure interaction cutoffs and other potential-related parameters
      */
-    ParameterFileReader::ParameterFileReader(
-        const std::string &filename,
-        engine::Engine    &engine,
-        PotentialSettings &potentialSettings
-    )
-        : _fileName(filename), _fp(filename), _engine(engine)
+    ParameterFileReader::ParameterFileReader(const std::string &filename)
+        : _fileName(filename), _fp(filename)
     {
-        _parameterFileSections.push_back(
-            std::make_unique<TypesSection>(potentialSettings)
-        );
+        _parameterFileSections.push_back(std::make_unique<TypesSection>());
         _parameterFileSections.push_back(std::make_unique<BondSection>());
         _parameterFileSections.push_back(std::make_unique<AngleSection>());
         _parameterFileSections.push_back(std::make_unique<DihedralSection>());
@@ -66,7 +59,7 @@ namespace input::parameterFile
         );
         _parameterFileSections.push_back(std::make_unique<JCouplingSection>());
         _parameterFileSections.push_back(
-            std::make_unique<NonCoulombicsSection>(potentialSettings)
+            std::make_unique<NonCoulombicsSection>()
         );
     }
 
@@ -126,7 +119,7 @@ namespace input::parameterFile
      * @throws InputFileException if file was not provided
      * @throws InputFileException if file does not exist
      */
-    void ParameterFileReader::read()
+    void ParameterFileReader::read(ParamterFileProcessData &processData)
     {
         std::string line;
         size_t      lineNumber = 1;
@@ -145,7 +138,7 @@ namespace input::parameterFile
             auto *section = determineSection(lineElements);
             ++lineNumber;
             section->setFp(&_fp);
-            section->process(lineElements, _engine, lineNumber);
+            section->process(lineElements, lineNumber, processData);
 
             deleteSection(section);
         }
@@ -154,16 +147,19 @@ namespace input::parameterFile
     /**
      * @brief constructs a ParameterFileReader and reads parameter file
      *
-     * @param engine
-     * @param potentialSettings Reference to the PotentialSettings object used
-     * to configure interaction cutoffs and other potential-related parameters
+     * @param settings Reference to the Settings object containing simulation
+     * configuration
+     * @param processData Reference to the ParamterFileProcessData object used
+     * to store processed parameter file data
+     * @param logOutput Reference to the LogOutput object used for logging read
+     * operations
      */
     void readParameterFile(
-        engine::Engine    &engine,
-        PotentialSettings &potentialSettings
+        const Settings          &settings,
+        ParamterFileProcessData &processData,
+        out::LogOutput          &logOutput
     )
     {
-        const auto &settings = engine.getSettings();
         if (!settings.forceFieldSettings.isActive())
             return;
 
@@ -175,14 +171,10 @@ namespace input::parameterFile
         const auto filename = settings.fileSettings.get_parameterFile();
 
         out::StdoutOutput::writeRead("Parameter File", filename);
-        engine.getLogOutput().writeRead("Parameter File", filename);
+        logOutput.writeRead("Parameter File", filename);
 
-        ParameterFileReader parameterFileReader(
-            filename,
-            engine,
-            potentialSettings
-        );
-        parameterFileReader.read();
+        ParameterFileReader parameterFileReader(filename);
+        parameterFileReader.read(processData);
     }
 
     /**************************************

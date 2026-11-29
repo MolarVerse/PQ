@@ -47,14 +47,14 @@ namespace input::parameterFile
 
         void processSection(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
+            size_t                    lineNumber,
+            ParamterFileProcessData  &processData
         ) override;
 
         void processHeader(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
+            size_t                    lineNumber,
+            ParamterFileProcessData  &processData
         ) override;
     };
 

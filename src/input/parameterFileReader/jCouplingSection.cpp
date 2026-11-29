@@ -24,8 +24,8 @@
 
 #include <format>
 
-#include "engine.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
 #include "jCouplingType.hpp"
 #include "units.hpp"
 
@@ -70,16 +70,17 @@ namespace input::parameterFile
      * J_0
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
+     * @param processData Reference to the ParamterFileProcessData object used
+     * to store processed parameter file data
      *
      * @throw ParameterFileException if number of elements in line
      * is not 7 or 8
      */
     void JCouplingSection::processSection(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
+        size_t                    lineNumber,
+        ParamterFileProcessData  &processData
     )
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
@@ -136,7 +137,7 @@ namespace input::parameterFile
         jCouplingType.setUpperSymmetry(upperSymmetry);
         jCouplingType.setLowerSymmetry(lowerSymmetry);
 
-        engine.getForceField()->addJCouplingType(jCouplingType);
+        processData.forceField->addJCouplingType(jCouplingType);
     }
 
     /**
@@ -144,8 +145,8 @@ namespace input::parameterFile
      */
     void JCouplingSection::processHeader(
         std::vector<std::string> & /*lineElements*/,
-        engine::Engine & /*engine*/,
-        size_t /*lineNumber*/
+        size_t /*lineNumber*/,
+        ParamterFileProcessData & /*processData*/
     )
     {
         // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/905

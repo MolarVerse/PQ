@@ -42,6 +42,7 @@
 #include "optimizerSetup.hpp"
 #include "outputFilesSetup.hpp"
 #include "parameterFileReader.hpp"
+#include "parameterFileSection.hpp"
 #include "potentialSetup.hpp"
 #include "qmSetup.hpp"
 #include "randomNumberGeneratorSetup.hpp"
@@ -150,10 +151,19 @@ namespace setup
             );
         }
 
-        input::parameterFile::readParameterFile(
-            engine,
-            settings.potentialSettings
-        );
+        {
+            auto processData = input::parameterFile::ParamterFileProcessData{
+                .forceField        = *engine.getForceField(),
+                .potentialSettings = settings.potentialSettings,
+                .nonCoulombPotential =
+                    engine.getPotential()->getNonCoulombPotential()
+            };
+            input::parameterFile::readParameterFile(
+                settings,
+                processData,
+                engine.getLogOutput()
+            );
+        }
 
         input::intraNonBondedReader::readIntraNonBondedFile(engine);
     }
