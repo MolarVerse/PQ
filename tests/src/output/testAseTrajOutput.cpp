@@ -41,45 +41,45 @@
 #include "simulationBox.hpp"
 #include "throwWithMessage.hpp"
 #include "ulmWriter.hpp"
+#include "unit_types.hpp"
 #include "units.hpp"
 #include "vector3d.hpp"
 
 namespace
 {
     // ase.units (CODATA 2014) as read by ASE 3.29
-    constexpr double ASE_FS           = 0.09822694788464063;
     constexpr double ASE_KCAL_PER_MOL = 0.04336410390059322;
     constexpr double TOLERANCE        = 1e-6;
 
     struct AtomData
     {
-        const char   *name;
-        double        mass;
-        linalg::Vec3D position;
-        linalg::Vec3D velocity;
-        linalg::Vec3D force;
-        double        charge;
+        const char *name;
+        Mass        mass;
+        Pos3D       position;
+        Vel3D       velocity;
+        Force3D     force;
+        Charge      charge;
     };
 
     const std::vector<AtomData> ATOMS = {
         {.name     = "O",
-         .mass     = 15.999,
-         .position = {1.0, 2.0, 3.0},
-         .velocity = {0.01, 0.02, 0.03},
-         .force    = {1.0, 2.0, 3.0},
-         .charge   = -0.8},
+         .mass     = 15.999 * g_per_mol,
+         .position = linalg::Vec3D{1.0, 2.0, 3.0} * angstrom,
+         .velocity = linalg::Vec3D{0.01, 0.02, 0.03} * angstrom / fs,
+         .force    = linalg::Vec3D{1.0, 2.0, 3.0} * kcal_per_mol / angstrom,
+         .charge   = -0.8 * elementary_charge},
         {.name     = "H",
-         .mass     = 1.008,
-         .position = {2.0, 2.0, 3.0},
-         .velocity = {-0.01, 0.0, 0.0},
-         .force    = {-1.0, 0.0, 0.0},
-         .charge   = 0.4},
+         .mass     = 1.008 * g_per_mol,
+         .position = linalg::Vec3D{2.0, 2.0, 3.0} * angstrom,
+         .velocity = linalg::Vec3D{-0.01, 0.0, 0.0} * angstrom / fs,
+         .force    = linalg::Vec3D{-1.0, 0.0, 0.0} * kcal_per_mol / angstrom,
+         .charge   = 0.4 * elementary_charge},
         {.name     = "dum",
-         .mass     = 0.0,
-         .position = {1.0, 1.0, 1.0},
-         .velocity = {0.0, 0.0, 0.0},
-         .force    = {0.0, 0.0, 0.0},
-         .charge   = 0.4},
+         .mass     = 0.0 * g_per_mol,
+         .position = linalg::Vec3D{1.0, 1.0, 1.0} * angstrom,
+         .velocity = linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / fs,
+         .force    = linalg::Vec3D{0.0, 0.0, 0.0} * kcal_per_mol / angstrom,
+         .charge   = 0.4 * elementary_charge},
     };
 
     out::Frame makeFrame(std::size_t nAtoms)
@@ -98,11 +98,11 @@ namespace
             const auto &data = ATOMS[index];
             auto        atom = std::make_shared<molsys::Atom>();
             atom->setName(data.name);
-            atom->setMass(data.mass * g_per_mol);
-            atom->setPosition(data.position * angstrom);
-            atom->setVelocity(data.velocity * angstrom / fs);
-            atom->setForce(data.force * kcal_per_mol / angstrom);
-            atom->setPartialCharge(data.charge * elementary_charge);
+            atom->setMass(data.mass);
+            atom->setPosition(data.position);
+            atom->setVelocity(data.velocity);
+            atom->setForce(data.force);
+            atom->setPartialCharge(data.charge);
             molecule.addAtom(atom);
             simulationBox.addAtom(atom);
         }
@@ -250,11 +250,19 @@ TEST(TestAseTrajOutput, writesUlmFramesInAseUnits)
         const auto &atom = ATOMS[atomIndex];
         for (std::size_t dim = 0; dim < 3; ++dim)
         {
-            const auto index    = (3 * atomIndex) + dim;
-            const auto momentum = atom.mass * atom.velocity[dim] / ASE_FS;
-            const auto force    = atom.force[dim] * ASE_KCAL_PER_MOL;
+            const auto index = (3 * atomIndex) + dim;
+            const auto momentum =
+                atom.mass.numerical_value_in(g_per_mol) *
+                atom.velocity[dim].numerical_value_in(angstrom / fs) /
+                0.09822694788464063;   // ase.units.fs
+            const auto force =
+                atom.force[dim].numerical_value_in(kcal_per_mol / angstrom) *
+                ASE_KCAL_PER_MOL;
 
-            EXPECT_DOUBLE_EQ(positions[index], atom.position[dim]);
+            EXPECT_DOUBLE_EQ(
+                positions[index],
+                atom.position[dim].numerical_value_in(angstrom)
+            );
             EXPECT_NEAR(momenta[index], momentum, TOLERANCE);
             EXPECT_NEAR(forces[index], force, TOLERANCE);
         }
