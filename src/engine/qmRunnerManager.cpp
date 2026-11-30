@@ -80,7 +80,7 @@ namespace engine
     {
         using enum QMMethod;
 
-        switch (qmSettings.getQMMethod())
+        switch (qmSettings.get_qmMethod())
         {
             case DFTBPLUS:
                 return std::make_shared<QM::DFTBPlusRunner>(
@@ -206,7 +206,7 @@ namespace engine
     {
 #ifdef WITH_ASE
         const auto xtbMethod =
-            XtbMethodMeta::toString(xtbSettings.getXtbMethod());
+            XtbMethodMeta::toString(xtbSettings.get_xtbMethod());
 
         return std::make_shared<QM::AseXtbRunner>(qmSettings, xtbMethod);
 #else

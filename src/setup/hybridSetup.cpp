@@ -68,7 +68,7 @@ namespace setup
      */
     void HybridSetup::setup()
     {
-        validateQMMethod(_engine.getSettings().qmSettings.getQMMethod());
+        validateQMMethod(_engine.getSettings().qmSettings.get_qmMethod());
         setupInnerRegionCenter();
         setupForcedCoreList();
         setupForcedLayerList();

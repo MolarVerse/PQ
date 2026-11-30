@@ -48,7 +48,7 @@ namespace engine
         get_constraints().applyShakeToPositions(get_simulationBox());
         _evaluate();
 
-        const auto nEpochs = getSettings().timings.getNumberOfSteps();
+        const auto nEpochs = getSettings().timings.get_numberOfSteps();
 
         const auto &outputFileSettings = getSettings().outputFiles;
         writeOutput(
@@ -215,7 +215,7 @@ namespace engine
 
         if (!_converged)
         {
-            const auto nEpochs = getSettings().timings.getNumberOfSteps();
+            const auto nEpochs = getSettings().timings.get_numberOfSteps();
             _learningRateStrategy->updateLearningRate(getStep(), nEpochs);
 
             if (!_learningRateStrategy->getErrorMessages().empty())
@@ -308,7 +308,7 @@ namespace engine
     {
         _writeOutput(
             outputSettings,
-            getSettings().timings.getStartingStepCount()
+            getSettings().timings.get_startingStepCount()
         );
     }
 

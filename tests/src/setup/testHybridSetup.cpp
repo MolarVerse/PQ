@@ -63,7 +63,7 @@ namespace
     )
     {
         settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
-        settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+        settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
         settings.hybridSettings.set_forcedCoreListByUser({});
         settings.hybridSettings.set_forcedLayerListByUser({});
         settings.hybridSettings.set_forcedOuterListByUser({});
@@ -120,7 +120,7 @@ TEST_F(TestSetup, setupHybridConfiguresDefaultCenter)
 TEST_F(TestSetup, setupHybridConfiguresExplicitLists)
 {
     configureValidHybridSettings(*_settings, *_engine);
-    _settings->qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    _settings->qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     _settings->hybridSettings.set_innerRegionCenterByUser({0, 1});
     _settings->hybridSettings.set_forcedCoreListByUser({0});
     _settings->hybridSettings.set_forcedLayerListByUser({1});

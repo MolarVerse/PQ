@@ -129,7 +129,7 @@ namespace input::ringPolymer
 
         RingPolymerRestartFileReader reader(filename, engine);
 
-        reader.read(engine.getSettings().ringPolymerSettings.getNumberOfBeads()
+        reader.read(engine.getSettings().ringPolymerSettings.get_numberOfBeads()
         );
     }
 

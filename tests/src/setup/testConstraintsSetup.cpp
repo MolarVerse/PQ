@@ -274,17 +274,12 @@ TEST_F(TestSetup, constraintsSetupLogsToleranceAndMaxIterOfSettings)
     constraintSettings.set_shakeMaxIterByUser(37);
     constraintSettings.set_rattleMaxIterByUser(41);
 
-    _engine->getEngineOutput().getLogOutput().setFilename(
-        "constraintsSetup.log",
-        true
-    );
-
     setup::ConstraintsSetup constraintsSetup(*_engine);
     constraintsSetup.writeTolerance();
     constraintsSetup.writeMaxIter();
     _engine->getEngineOutput().getLogOutput().close();
 
-    std::ifstream     log("constraintsSetup.log");
+    std::ifstream log(_engine->getEngineOutput().getLogOutput().getFilename());
     const std::string content(
         (std::istreambuf_iterator<char>(log)),
         std::istreambuf_iterator<char>()

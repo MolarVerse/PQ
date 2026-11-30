@@ -41,7 +41,7 @@
 namespace out
 {
     /**
-     * @brief ASE trajectory written to filename once setFilename opens it
+     * @brief ASE trajectory written to filename, opened by the first frame
      *
      * @param filename
      */
@@ -72,7 +72,7 @@ namespace out
 
         if (_writer.getNItems() == 0)
         {
-            _writer.writeHeader(_getFilePointer());
+            _writer.writeHeader(_getFilePointerAndOpen());
             _addSystem(item, frame);
         }
 
@@ -137,7 +137,7 @@ namespace out
         info.addInteger("step", step);
         item.addObject("info", info);
 
-        _writer.writeItem(_getFilePointer(), item.str());
+        _writer.writeItem(_getFilePointerAndOpen(), item.str());
     }
 
     /**
@@ -150,7 +150,9 @@ namespace out
      */
     void AseTrajOutput::_checkFrame(const Frame &frame)
     {
-        if (!_getFilePointer().is_open())
+        // the file is opened by the first frame; once frames were written, a
+        // closed file must not be reopened, as that would truncate it
+        if (_writer.getNItems() > 0 && !_isOpen())
         {
             throw exc::InputFileException(
                 "ASE trajectory is closed - filename = " + getFilename()
@@ -192,7 +194,7 @@ namespace out
         item.addBools("pbc", std::array{true, true, true});
         item.addArray(
             "numbers",
-            _writer.writeArray(_getFilePointer(), _numbers, {_nAtoms})
+            _writer.writeArray(_getFilePointerAndOpen(), _numbers, {_nAtoms})
         );
         _addBuffer(item, "masses", {_nAtoms});
     }
@@ -212,7 +214,7 @@ namespace out
     {
         object.addArray(
             key,
-            _writer.writeArray(_getFilePointer(), _buffer, shape)
+            _writer.writeArray(_getFilePointerAndOpen(), _buffer, shape)
         );
     }
 

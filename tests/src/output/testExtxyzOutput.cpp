@@ -37,7 +37,6 @@
 TEST_F(TestTrajectoryOutput, writeExtxyz)
 {
     out::ExtxyzOutput output{"default.xyz"};
-    output.setFilename("default.xyz", false);
 
     auto frame            = out::Frame{*_simulationBox};
     frame.potentialEnergy = -1.5 * kcal_per_mol;

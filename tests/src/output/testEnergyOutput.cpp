@@ -46,7 +46,6 @@
  */
 TEST_F(TestEnergyOutput, writeHeader)
 {
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->writeHeader(0.5 * fs);
     _energyOutput->close();
 
@@ -67,7 +66,6 @@ TEST_F(TestEnergyOutput, columnHeader)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(1, *_physicalData, *_settings);
     _energyOutput->close();
 
@@ -97,7 +95,6 @@ TEST_F(TestEnergyOutput, columnHeaderOnceAfterMetadata)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->writeHeader(0.5 * fs);
     _energyOutput->write(1, *_physicalData, *_settings);
     _energyOutput->write(2, *_physicalData, *_settings);
@@ -129,17 +126,15 @@ TEST_F(TestEnergyOutput, columnHeaderMatchesDataAndInfo)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
     _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::Z);
-    _settings->thermostatSettings.setThermostatTypeByUser(
+    _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::NOSE_HOOVER
     );
     _settings->constraintSettings.activateDistanceConstraintsByUser();
     _settings->generalSettings.setJobtypeByUser(JobType::QMMM_MD);
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(1, *_physicalData, *_settings);
     _energyOutput->close();
 
-    _infoOutput->setFilename("default.info", false);
     _infoOutput->write(1.0 * ps, *_physicalData, *_settings);
     _infoOutput->close();
 
@@ -223,7 +218,6 @@ TEST_F(TestEnergyOutput, forceFieldNotActive)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
 
@@ -267,7 +261,6 @@ TEST_F(TestEnergyOutput, forceFieldActive)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
 
@@ -313,7 +306,6 @@ TEST_F(TestEnergyOutput, manostatActive)
     _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
 
@@ -359,7 +351,6 @@ TEST_F(TestEnergyOutput, manostatActiveWithFixedAxis)
     _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::Z);
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
 
@@ -405,7 +396,6 @@ TEST_F(TestEnergyOutput, qmActive)
     _settings->generalSettings.setJobtypeByUser(JobType::QM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
 
@@ -446,11 +436,10 @@ TEST_F(TestEnergyOutput, noseHooverActive)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
-    _settings->thermostatSettings.setThermostatTypeByUser(
+    _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::NOSE_HOOVER
     );
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
 
@@ -494,9 +483,10 @@ TEST_F(TestEnergyOutput, qmmmActiveSubtractsQMReferenceEnergy)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings->generalSettings.setJobtypeByUser(JobType::QMMM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
-    _settings->thermostatSettings.setThermostatTypeByUser(ThermostatType::NONE);
+    _settings->thermostatSettings.set_thermostatTypeByUser(
+        ThermostatType::NONE
+    );
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
 

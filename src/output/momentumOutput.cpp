@@ -60,17 +60,17 @@ namespace out
                 g_per_mol * angstrom * angstrom / fs
             );
 
-        _getFilePointer() << std::format("{:10d}\t", step);
-        _getFilePointer() << std::format("{:20.5e}\t", norm(mom));
-        _getFilePointer() << std::format("{:20.5e}\t", mom[0]);
-        _getFilePointer() << std::format("{:20.5e}\t", mom[1]);
-        _getFilePointer() << std::format("{:20.5e}\t", mom[2]);
-        _getFilePointer() << std::format("{:20.5e}\t", norm(angularMom));
-        _getFilePointer() << std::format("{:20.5e}\t", angularMom[0]);
-        _getFilePointer() << std::format("{:20.5e}\t", angularMom[1]);
-        _getFilePointer() << std::format("{:20.5e}\n", angularMom[2]);
+        _getFilePointerAndOpen() << std::format("{:10d}\t", step);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", norm(mom));
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", mom[0]);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", mom[1]);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", mom[2]);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", norm(angularMom));
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", angularMom[0]);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", angularMom[1]);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\n", angularMom[2]);
 
-        _getFilePointer() << std::flush;
+        _getFilePointerAndOpen() << std::flush;
     }
 
 }   // namespace out
