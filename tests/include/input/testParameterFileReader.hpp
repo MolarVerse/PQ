@@ -26,9 +26,11 @@
 #include <gtest/gtest.h>
 
 #include "fileSettings.hpp"
+#include "forceFieldNonCoulomb.hpp"
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
 #include "parameterFileReader.hpp"
+#include "parameterFileSection.hpp"
 
 /**
  * @class TestParameterFileReader
@@ -43,6 +45,7 @@ class TestParameterFileReader : public ::testing::Test
     std::unique_ptr<engine::Engine> _engine;
     std::unique_ptr<input::parameterFile::ParameterFileReader>
         _parameterFileReader;
+    std::unique_ptr<input::parameterFile::ParamterFileProcessData> _processData;
 
     void SetUp() override;
 };
@@ -60,14 +63,24 @@ inline void TestParameterFileReader::SetUp()
     _engine->get_simulationBox().addMolecule(molecule1);
     _engine->get_simulationBox().addMolecule(molecule2);
 
+    // NOTE: the non-coulomb potential has to exist before _processData
+    //       binds a reference to it
+    _engine->getPotential()->makeNonCoulombPotential(
+        pot::ForceFieldNonCoulomb()
+    );
+
     _settings.fileSettings.set_parameterFileByUser(
         "data/parameterFileReader/param.param"
     );
     _parameterFileReader =
         std::make_unique<input::parameterFile::ParameterFileReader>(
-            "data/parameterFileReader/param.param",
-            *_engine,
-            _settings.potentialSettings
+            "data/parameterFileReader/param.param"
+        );
+    _processData =
+        std::make_unique<input::parameterFile::ParamterFileProcessData>(
+            *_engine->getForceField(),
+            _settings.potentialSettings,
+            _engine->getPotential()->getNonCoulombPotential()
         );
 }
 

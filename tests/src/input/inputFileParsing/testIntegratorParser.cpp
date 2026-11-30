@@ -60,7 +60,7 @@ TEST_F(TestInputFileReader, testParseIntegrator)
         _settings.generalSettings.getIntegratorType(),
         IntegratorType::VELOCITY_VERLET
     );
-    EXPECT_TRUE(_settings.referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(_settings.referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::VELOCITY_VERLET_FILE
     ));
 

@@ -45,7 +45,7 @@ TEST_F(TestEnergyOutput, energyColumnsAllActive)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
     _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::Z);
-    _settings->thermostatSettings.setThermostatTypeByUser(
+    _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::NOSE_HOOVER
     );
     _settings->constraintSettings.activateDistanceConstraintsByUser();

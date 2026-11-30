@@ -34,7 +34,7 @@ static constexpr std::uint64_t ITERATIONS = 20;
 int main()
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     return benchQMRunner::run<QM::TurbomoleRunner>(
         settings,
         molsys::Periodicity::NON_PERIODIC,

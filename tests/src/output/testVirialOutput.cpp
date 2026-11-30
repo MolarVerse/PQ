@@ -36,7 +36,6 @@ TEST(TestVirialOutput, writeEmitsStepAndAllNineTensorComponents)
     const std::string path = "default.vir.test";
 
     out::VirialOutput out(path);
-    out.setFilename(path, false);
 
     physicalData::PhysicalData data;
     data.set_virial(
@@ -66,7 +65,6 @@ TEST(TestVirialOutput, writeEmitsOneLinePerCall)
     const std::string path = "default.vir.test";
 
     out::VirialOutput out(path);
-    out.setFilename(path, false);
 
     physicalData::PhysicalData data;
 

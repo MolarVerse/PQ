@@ -24,7 +24,7 @@
 
 #include <cstddef>
 
-#include "defaults.hpp"
+#include "fileInfo.hpp"
 #include "inputKeyAdapter.hpp"
 #include "inputRegistry.hpp"
 #include "keyMetaData.hpp"
@@ -33,6 +33,60 @@
 
 namespace input
 {
+    namespace
+    {
+        /**
+         * @brief Add a file keyword to the parser
+         *
+         * @param metaData The metadata for the key
+         * @param setValue The function to set the value
+         * @param parser The input file parser
+         * @param registry The key registry
+         * @param isRequired Flag indicating whether the key is required
+         * paths
+         *
+         */
+        void addFileKeyword(
+            const KeyMetadata  &metaData,
+            const FileInfo     &fileInfo,
+            auto               &parser,
+            auto               &registry,
+            OutputFileSettings &outputFileSettings
+        )
+        {
+            // fileInfo is captured by value: callers pass the concrete info
+            // structs, which are converted to a temporary FileInfo, so a
+            // reference would dangle once this function returns
+            const auto setValue =
+                [&outputFileSettings, fileInfo](const std::string &value)
+            { outputFileSettings.setFileNameByUser(value, fileInfo); };
+
+            auto keyRegistry = [&, metaData, setValue]()
+            {
+                return KeyRegistry<std::string>{
+                    .metadata = metaData,
+                    .onSet    = setValue
+                };
+            };
+
+            parser.addKeyword(
+                metaData.name,
+                adapt(registry.registerKey(keyRegistry())),
+                false
+            );
+        }
+    }   // namespace
+
+// NOLINTNEXTLINE(cppcoreguidelines-macro-usage)
+#define ADD_FILE_KEYWORD(metaData, fileInfo) \
+    addFileKeyword(                          \
+        metaData,                            \
+        fileInfo,                            \
+        *this,                               \
+        _getRegistry(),                      \
+        *_outputFileSettings                 \
+    )
+
     /**
      * @brief Construct a new Input File Parser Output:: Input File Parser
      * Output object
@@ -98,6 +152,9 @@ namespace input
         addRPMDForceFilenameKeyword();
         addRPMDChargeFilenameKeyword();
         addRPMDEnergyFilenameKeyword();
+
+        addHessianFileKeyword();
+        addHessianInfoFileKeyword();
 
         addOverwriteOutputKeyword();
         addIncludeOutputMetadataKeyword();
@@ -206,7 +263,7 @@ namespace input
         };
 
         const auto setValue = [this](size_t value)
-        { _outputFileSettings->setOutputFrequencyByUser(value); };
+        { _outputFileSettings->set_outputFrequencyByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<size_t>{
@@ -237,9 +294,8 @@ namespace input
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::prefix,
-                .onSet        = setValue,
+                .metadata = metaData,
+                .onSet    = setValue,
             }
         );
 
@@ -259,18 +315,7 @@ namespace input
             .description = "Filename for the log output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_logFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::logFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, LogFile);
     }
 
     /**
@@ -286,18 +331,7 @@ namespace input
             .description = "Filename for the reference output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_refFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::refFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, ReferenceFile);
     }
 
     /**
@@ -313,18 +347,7 @@ namespace input
             .description = "Filename for the info output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_infoFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::infoFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, InfoFile);
     }
 
     /**
@@ -340,18 +363,7 @@ namespace input
             .description = "Filename for the energy output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_energyFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::energyFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, EnergyFile);
     }
 
     /**
@@ -367,18 +379,7 @@ namespace input
             .description = "Filename for the instant energy output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_instEnFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::instEnFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, InstEnFile);
     }
 
     /**
@@ -394,18 +395,7 @@ namespace input
             .description = "Filename for the trajectory output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_trajFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::trajFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, PositionFile);
     }
 
     /**
@@ -421,18 +411,7 @@ namespace input
             .description = "Filename for the hybrid center output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_hybridCenterFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::hybridCenterFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, HybridCenterFile);
     }
 
     /**
@@ -448,18 +427,7 @@ namespace input
             .description = "Filename for the velocity output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_velFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::velFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, VelocityFile);
     }
 
     /**
@@ -475,18 +443,7 @@ namespace input
             .description = "Filename for the force output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_forceFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::forceFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, ForceFile);
     }
 
     /**
@@ -502,18 +459,7 @@ namespace input
             .description = "Filename for the restart output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_rstFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::restartFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, RestartFile);
     }
 
     /**
@@ -529,18 +475,7 @@ namespace input
             .description = "Filename for the charge output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_chargeFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::chargeFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, ChargeFile);
     }
 
     /**
@@ -590,18 +525,7 @@ namespace input
                 "traj_format = extxyz"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_extxyzFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::extxyzFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, ExtXYZFile);
     }
 
     /**
@@ -619,18 +543,7 @@ namespace input
                 "traj_format = h5md"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_h5mdFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::h5mdFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, H5MDFile);
     }
 
     /**
@@ -648,18 +561,7 @@ namespace input
                 "traj_format = ase"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_aseTrajFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::aseTrajFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, ASEFile);
     }
 
     /**
@@ -675,18 +577,7 @@ namespace input
             .description = "Filename for the momentum output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_momFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::momentumFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, MomentumFile);
     }
 
     /**
@@ -702,18 +593,7 @@ namespace input
             .description = "Filename for the stress output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_stressFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::stressFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, StressFile);
     }
 
     /**
@@ -729,18 +609,7 @@ namespace input
             .description = "Filename for the virial output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_virialFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::virialFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, VirialFile);
     }
 
     /**
@@ -756,18 +625,7 @@ namespace input
             .description = "Filename for the box output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_boxFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::boxFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, BoxFile);
     }
 
     /**
@@ -783,18 +641,7 @@ namespace input
             .description = "Filename for the timings output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_timeFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::timingsFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, TimingsFile);
     }
 
     /**
@@ -810,18 +657,7 @@ namespace input
             .description = "Filename for the optimization output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_optFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::optFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, OptimizationFile);
     }
 
     /**
@@ -837,18 +673,7 @@ namespace input
             .description = "Filename for the RPMD restart output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_rpmdRstFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::rpmdRstFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, RpmdRestartFile);
     }
 
     /**
@@ -865,18 +690,7 @@ namespace input
             .description = "Filename for the RPMD trajectory output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_rpmdTrajFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::rpmdTrajFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, RpmdPositionFile);
     }
 
     /**
@@ -892,18 +706,7 @@ namespace input
             .description = "Filename for the RPMD velocity output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_rpmdVelFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::rpmdVelFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, RpmdVelocityFile);
     }
 
     /**
@@ -919,18 +722,7 @@ namespace input
             .description = "Filename for the RPMD force output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_rpmdForceFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::rpmdForceFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, RpmdForceFile);
     }
 
     /**
@@ -946,18 +738,7 @@ namespace input
             .description = "Filename for the RPMD charge output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_rpmdChargeFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::rpmdChargeFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, RpmdChargeFile);
     }
 
     /**
@@ -973,18 +754,40 @@ namespace input
             .description = "Filename for the RPMD energy output"
         };
 
-        const auto setValue = [this](const std::string &value)
-        { _outputFileSettings->set_rpmdEnergyFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{
-                .metadata     = metaData,
-                .defaultValue = DefaultFiles::rpmdEnergyFile,
-                .onSet        = setValue,
-            }
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
+        ADD_FILE_KEYWORD(metaData, RpmdEnergyFile);
     }
+
+    /**
+     * @brief add Hessian file keyword to the input parser
+     *
+     * @details this keyword controls the filename for the Hessian output
+     */
+    void OutputInputParser::addHessianFileKeyword()
+    {
+        const auto metaData = KeyMetadata{
+            .name        = "hessian_file",
+            .title       = "Hessian filename",
+            .description = "Filename for the Hessian output"
+        };
+
+        ADD_FILE_KEYWORD(metaData, HessianFile);
+    }
+
+    /**
+     * @brief add Hessian info file keyword to the input parser
+     *
+     * @details this keyword controls the filename for the Hessian info output
+     */
+    void OutputInputParser::addHessianInfoFileKeyword()
+    {
+        const auto metaData = KeyMetadata{
+            .name        = "hessian_info_file",
+            .title       = "Hessian info filename",
+            .description = "Filename for the Hessian info output"
+        };
+
+        ADD_FILE_KEYWORD(metaData, HessianInfoFile);
+    }
+#undef ADD_FILE_KEYWORD
 
 }   // namespace input

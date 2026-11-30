@@ -77,7 +77,7 @@ namespace benchWaterScaling
     )
     {
         settings.potentialSettings.setCoulombRadiusCutoffByUser(CUTOFF);
-        settings.waterModelSettings.setWaterInterModelByUser(
+        settings.waterModelSettings.set_waterInterModelByUser(
             WaterInterModel::SPC_E
         );
 

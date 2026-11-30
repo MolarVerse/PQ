@@ -40,7 +40,7 @@ TEST_F(TestTopologySection, processSectionDistanceConstraints)
 {
     std::vector<std::string> lineElements = {"1", "2", "1.0", "2.0", "4", "6"};
     input::topology::DistanceConstraintsSection distanceConstraintsSection;
-    distanceConstraintsSection.processSection(lineElements, *_engine, 0);
+    distanceConstraintsSection.processSection(lineElements, 0, *_data);
 
     const auto& constraints           = _engine->get_constraints();
     const auto& distanceConstraint    = constraints.getDistConstraints()[0];
@@ -67,7 +67,7 @@ TEST_F(TestTopologySection, processSectionDistanceConstraints)
     // not enough elements
     lineElements = {"1", "1", "1.0", "2", "1"};
     EXPECT_THROW_MSG(
-        distanceConstraintsSection.processSection(lineElements, *_engine, 0),
+        distanceConstraintsSection.processSection(lineElements, 0, *_data),
         exc::TopologyException,
         "Wrong number of arguments in topology file \"Distance Constraints\" "
         "section at line 0 - number of elements has to be 6!"
@@ -76,7 +76,7 @@ TEST_F(TestTopologySection, processSectionDistanceConstraints)
     // same atom indices
     lineElements = {"1", "1", "1.0", "2", "1", "2"};
     EXPECT_THROW_MSG(
-        distanceConstraintsSection.processSection(lineElements, *_engine, 0),
+        distanceConstraintsSection.processSection(lineElements, 0, *_data),
         exc::TopologyException,
         "Topology file \"Distance Constraints\" at line 0 - atoms cannot be "
         "the same!"
@@ -85,7 +85,7 @@ TEST_F(TestTopologySection, processSectionDistanceConstraints)
     // lower distance greater than upper distance
     lineElements = {"1", "2", "2.0", "1.0", "1", "2"};
     EXPECT_THROW_MSG(
-        distanceConstraintsSection.processSection(lineElements, *_engine, 0),
+        distanceConstraintsSection.processSection(lineElements, 0, *_data),
         exc::TopologyException,
         "Topology file \"Distance Constraints\" at line 0 - lower distance "
         "cannot be greater than upper distance!"

@@ -74,7 +74,7 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](size_t value)
-        { settings.get().setNScaleByUser(value); };
+        { settings.get().set_nScaleByUser(value); };
 
         auto &keyword = _getRegistry().registerKey(
             KeyRegistry<size_t>{
@@ -102,7 +102,7 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](size_t value)
-        { settings.get().setFScaleByUser(value); };
+        { settings.get().set_fScaleByUser(value); };
 
         auto &keyword = _getRegistry().registerKey(
             KeyRegistry<size_t>{
@@ -131,7 +131,7 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](size_t value)
-        { settings.get().setNResetByUser(value); };
+        { settings.get().set_nResetByUser(value); };
 
         auto &keyword = _getRegistry().registerKey(
             KeyRegistry<size_t>{
@@ -159,7 +159,7 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](size_t value)
-        { settings.get().setFResetByUser(value); };
+        { settings.get().set_fResetByUser(value); };
 
         auto &keyword = _getRegistry().registerKey(
             KeyRegistry<size_t>{
@@ -188,7 +188,7 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](size_t value)
-        { settings.get().setNResetAngularByUser(value); };
+        { settings.get().set_nResetAngularByUser(value); };
 
         auto &keyword = _getRegistry().registerKey(
             KeyRegistry<size_t>{
@@ -217,7 +217,7 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](size_t value)
-        { settings.get().setFResetAngularByUser(value); };
+        { settings.get().set_fResetAngularByUser(value); };
 
         auto &keyword = _getRegistry().registerKey(
             KeyRegistry<size_t>{
@@ -245,7 +245,7 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](size_t value)
-        { settings.get().setFResetForcesByUser(value); };
+        { settings.get().set_fResetForcesByUser(value); };
 
         auto &keyword = _getRegistry().registerKey(
             KeyRegistry<size_t>{
@@ -274,7 +274,7 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](double value)
-        { settings.get().setMomentumWarnThresholdByUser(value * one); };
+        { settings.get().set_momentumWarnThresholdByUser(value * one); };
 
         auto &keyword = _getRegistry().registerKey(
             KeyRegistry<double>{

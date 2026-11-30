@@ -43,9 +43,9 @@ namespace
     // the setup logs the target temperature, which is resolved in finalize()
     void finalizeTargetTemperature(Settings &settings)
     {
-        settings.kinetics.setTargetTemperatureByUser(toTemperature(300.0));
-        settings.timings.setNumberOfStepsByUser(100U);
-        settings.kinetics.finalize(settings.timings.getNumberOfSteps());
+        settings.kinetics.set_targetTemperatureByUser(toTemperature(300.0));
+        settings.timings.set_numberOfStepsByUser(100U);
+        settings.kinetics.finalize(settings.timings.get_numberOfSteps());
     }
 }   // namespace
 
@@ -53,17 +53,17 @@ TEST_F(TestSetup, setupThermostatNoThermostat)
 {
     setup::ThermostatSetup thermostatSetup(*_mdEngine);
 
-    _settings->timings.setTimeStepByUser(0.1 * fs);
+    _settings->timings.set_timeStepByUser(0.1 * fs);
     EXPECT_NO_THROW(thermostatSetup.setup());
     EXPECT_EQ(
-        thermostatSetup.getEngine().getThermostat().getThermostatType(),
+        thermostatSetup.getEngine().getThermostat().get_thermostatType(),
         ThermostatType::NONE
     );
 }
 
 TEST_F(TestSetup, setupThermostatBerendsen)
 {
-    _settings->thermostatSettings.setThermostatTypeByUser(
+    _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::BERENDSEN
     );
     finalizeTargetTemperature(*_settings);
@@ -77,7 +77,7 @@ TEST_F(TestSetup, setupThermostatBerendsen)
         );
     EXPECT_EQ(berendsenThermostat.getTau(), 0.1 * 1000 * fs);
 
-    _settings->thermostatSettings.setRelaxationTimeByUser(0.2 * ps);
+    _settings->thermostatSettings.set_relaxationTimeByUser(0.2 * ps);
 
     EXPECT_NO_THROW(thermostatSetup.setup());
 
@@ -92,11 +92,11 @@ TEST_F(TestSetup, setupThermostatVelocityRescaling)
 {
     setup::ThermostatSetup thermostatSetup(*_mdEngine);
 
-    _settings->thermostatSettings.setThermostatTypeByUser(
+    _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::VELOCITY_RESCALING
     );
     finalizeTargetTemperature(*_settings);
-    _settings->thermostatSettings.setRelaxationTimeByUser(0.2 * ps);
+    _settings->thermostatSettings.set_relaxationTimeByUser(0.2 * ps);
     EXPECT_NO_THROW(thermostatSetup.setup());
 
     const auto &velocityRescalingThermostat =
@@ -110,17 +110,17 @@ TEST_F(TestSetup, setupThermostatLangevin)
 {
     setup::ThermostatSetup thermostatSetup(*_mdEngine);
 
-    _settings->thermostatSettings.setThermostatTypeByUser(
+    _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::LANGEVIN
     );
     finalizeTargetTemperature(*_settings);
     EXPECT_NO_THROW(thermostatSetup.setup());
 
     EXPECT_EQ(
-        thermostatSetup.getEngine().getThermostat().getThermostatType(),
+        thermostatSetup.getEngine().getThermostat().get_thermostatType(),
         ThermostatType::LANGEVIN
     );
-    EXPECT_EQ(_settings->thermostatSettings.getFriction(), 1.0e11 * Hz);
+    EXPECT_EQ(_settings->thermostatSettings.get_friction(), 1.0e11 * Hz);
 
     EXPECT_NO_THROW(setup::setupThermostat(*_mdEngine));
 }
@@ -129,11 +129,11 @@ TEST_F(TestSetup, setupThermostatNhChain)
 {
     setup::ThermostatSetup thermostatSetup(*_mdEngine);
 
-    _settings->thermostatSettings.setThermostatTypeByUser(
+    _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::NOSE_HOOVER
     );
     finalizeTargetTemperature(*_settings);
-    _settings->noseHooverSettings.setNoseHooverChainLengthByUser(5);
+    _settings->noseHooverSettings.set_nhChainLengthByUser(5);
     EXPECT_NO_THROW(thermostatSetup.setup());
 
     const auto &noseHooverThermostat =
@@ -153,13 +153,12 @@ namespace
     template <typename Writer>
     std::string readLogWrittenBy(engine::MDEngine &engine, Writer write)
     {
-        const std::string fileName = "thermostatSetup.log";
+        auto &logOutput = engine.getEngineOutput().getLogOutput();
 
-        engine.getEngineOutput().getLogOutput().setFilename(fileName, true);
         write();
-        engine.getEngineOutput().getLogOutput().close();
+        logOutput.close();
 
-        std::ifstream log(fileName);
+        std::ifstream log(logOutput.getFilename());
         return {
             std::istreambuf_iterator<char>(log),
             std::istreambuf_iterator<char>()
@@ -192,7 +191,7 @@ TEST_F(TestSetup, thermostatLogPrintsTheTemperatureUnitOnce)
 TEST_F(TestSetup, langevinLogPrintsTheFrictionInPerPicosecond)
 {
     finalizeTargetTemperature(*_settings);
-    _settings->thermostatSettings.setFrictionByUser(2.0e12 * Hz);
+    _settings->thermostatSettings.set_frictionByUser(2.0e12 * Hz);
     setup::ThermostatSetup thermostatSetup(*_mdEngine);
 
     const auto text = readLogWrittenBy(
@@ -210,7 +209,7 @@ TEST_F(TestSetup, langevinLogPrintsTheFrictionInPerPicosecond)
  */
 TEST_F(TestSetup, temperatureRampLogPrintsTheUnitOnce)
 {
-    _settings->kinetics.setStartTemperatureByUser(toTemperature(100.0));
+    _settings->kinetics.set_startTemperatureByUser(toTemperature(100.0));
     finalizeTargetTemperature(*_settings);
     setup::ThermostatSetup thermostatSetup(*_mdEngine);
 
