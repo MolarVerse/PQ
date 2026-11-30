@@ -157,11 +157,11 @@ TEST(TestFrame, copiesNoseHooverChain)
     const auto simulationBox = makeSimulationBox();
 
     NoseHooverSettings noseHooverSettings;
-    noseHooverSettings.setChiByUser(
+    noseHooverSettings.set_chiByUser(
         {{0, 1.0 * kcal_per_mol * s}, {1, 2.0 * kcal_per_mol * s}}
     );
-    noseHooverSettings.setZetaByUser({{0, 3.0}, {1, 4.0}});
-    noseHooverSettings.setNoseHooverChainLengthByUser(2);
+    noseHooverSettings.set_zetaByUser({{0, 3.0}, {1, 4.0}});
+    noseHooverSettings.set_nhChainLengthByUser(2);
 
     const thermostat::NoseHooverThermostat noseHoover{noseHooverSettings};
 

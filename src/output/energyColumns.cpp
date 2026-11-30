@@ -202,7 +202,7 @@ namespace out
             }
         }
 
-        if (settings.thermostatSettings.getThermostatType() ==
+        if (settings.thermostatSettings.get_thermostatType() ==
             ThermostatType::NOSE_HOOVER)
         {
             _add({

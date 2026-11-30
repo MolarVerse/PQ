@@ -151,6 +151,8 @@ namespace molsys
         [[nodiscard]]
         std::optional<Molecule> findMolecule(MolType moleculeType);
         [[nodiscard]]
+        const MoleculeType& findMoleculeType(MolType molType) const;
+        [[nodiscard]]
         MoleculeType& findMoleculeType(MolType molType);
         [[nodiscard]]
         std::vector<MoleculeType> findNecessaryMoleculeTypes();

@@ -225,7 +225,7 @@ namespace out
     };
 
     /**
-     * @brief without HDF5 there is no file; EngineOutput::openH5mdOutput
+     * @brief without HDF5 there is no file; TrajOutput
      * refuses traj_format = h5md before
      */
     H5mdOutput::H5mdOutput(

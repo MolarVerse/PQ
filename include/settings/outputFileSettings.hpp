@@ -24,10 +24,14 @@
 #define SETTINGS__OUTPUT_FILE_SETTINGS_HPP
 
 #include <cstddef>
+#include <map>
+#include <mstd/file.hpp>
 #include <string>
+#include <vector>
 
-#include "defaults.hpp"
-#include "enums/output.hpp"
+#include "enums/file.hpp"
+#include "enums/jobtype.hpp"
+#include "fileInfo.hpp"
 #include "setting.hpp"
 
 struct TestOutputFileSettings;
@@ -41,6 +45,8 @@ struct TestOutputFileSettings;
 class OutputFileSettings
 {
    private:
+    std::map<FileInfo, Setting<mstd::File, "Output File">> _fileSettings;
+
     Setting<size_t, "Output Frequency"> _outputFrequency{1};
 
     Setting<bool, "Overwrite Output Files">  _overwriteOutputFiles{false};
@@ -51,98 +57,38 @@ class OutputFileSettings
     };
     Setting<std::string, "File Prefix"> _filePrefix;
 
-    Setting<std::string, "Energy File"> _energyFile{DefaultFiles::energyFile};
-    Setting<std::string, "Instant Energy File"> _instEnFile{
-        DefaultFiles::instEnFile
-    };
-    Setting<std::string, "Restart File">  _rstFile{DefaultFiles::restartFile};
-    Setting<std::string, "Momentum File"> _momFile{DefaultFiles::momentumFile};
-    Setting<std::string, "Trajectory File"> _trajFile{DefaultFiles::trajFile};
-    Setting<std::string, "Hybrid Center File"> _hybridCenterFile{
-        DefaultFiles::hybridCenterFile
-    };
-    Setting<std::string, "Velocity File"> _velFile{DefaultFiles::velFile};
-    Setting<std::string, "Force File">    _forceFile{DefaultFiles::forceFile};
-    Setting<std::string, "Charge File">   _chargeFile{DefaultFiles::chargeFile};
-    Setting<std::string, "Extended XYZ File">    _extxyzFile;
-    Setting<std::string, "H5MD File">            _h5mdFile;
-    Setting<std::string, "ASE Trajectory File">  _aseTrajFile;
-    Setting<std::string, "Zarr Trajectory File"> _zarrTrajFile;
-    Setting<std::string, "Log File">       _logFile{DefaultFiles::logFile};
-    Setting<std::string, "Reference File"> _refFile{DefaultFiles::refFile};
-    Setting<std::string, "Info File">      _infoFile{DefaultFiles::infoFile};
-
-    Setting<std::string, "Virial File"> _virialFile{DefaultFiles::virialFile};
-    Setting<std::string, "Stress File"> _stressFile{DefaultFiles::stressFile};
-    Setting<std::string, "Box File">    _boxFile{DefaultFiles::boxFile};
-
-    Setting<std::string, "Optimization File"> _optFile{DefaultFiles::optFile};
-
-    Setting<std::string, "RPMD Restart File"> _rpmdRstFile{
-        DefaultFiles::rpmdRstFile
-    };
-    Setting<std::string, "RPMD Trajectory File"> _rpmdTrajFile{
-        DefaultFiles::rpmdTrajFile
-    };
-    Setting<std::string, "RPMD Velocity File"> _rpmdVelFile{
-        DefaultFiles::rpmdVelFile
-    };
-    Setting<std::string, "RPMD Force File"> _rpmdForceFile{
-        DefaultFiles::rpmdForceFile
-    };
-    Setting<std::string, "RPMD Charge File"> _rpmdChargeFile{
-        DefaultFiles::rpmdChargeFile
-    };
-    Setting<std::string, "RPMD Energy File"> _rpmdEnergyFile{
-        DefaultFiles::rpmdEnergyFile
-    };
-
-    Setting<std::string, "Timings File"> _timeFile{DefaultFiles::timingsFile};
-
    public:
-    void finalize();
+    OutputFileSettings();
+    void finalize(JobType jobType, bool optimizeBeforeHessian);
 
-    void setOutputFrequencyByUser(size_t outputFreq);
-
-    SETTING_GETTER(_outputFrequency);
-
-    SETTING_GETTER_AND_SETTER_BY_USER(_filePrefix);
-    SETTING_GETTER_AND_SETTER_BY_USER(_rstFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_energyFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_instEnFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_momFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_trajFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_hybridCenterFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_velFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_forceFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_chargeFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_extxyzFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_h5mdFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_aseTrajFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_zarrTrajFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_logFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_refFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_infoFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_virialFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_stressFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_boxFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_optFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_rpmdRstFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_rpmdTrajFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_rpmdVelFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_rpmdForceFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_rpmdChargeFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_rpmdEnergyFile);
-    SETTING_GETTER_AND_SETTER_BY_USER(_timeFile);
+    SETTING_GETTER_AND_SETTER_BY_USER(_outputFrequency);
     SETTING_GETTER_AND_SETTER_BY_USER(_overwriteOutputFiles);
     SETTING_GETTER_AND_SETTER_BY_USER(_includeOutputMetadata);
     SETTING_GETTER_AND_SETTER_BY_USER(_asyncOutput);
     SETTING_GETTER_AND_SETTER_BY_USER(_trajFormat);
+    SETTING_GETTER_AND_SETTER_BY_USER(_filePrefix);
+
+    void setFileNameByUser(const std::string &name, const FileInfo &fileInfo);
+
+    [[nodiscard]] std::string getFileName(const FileInfo &fileInfo) const;
 
    private:
     [[nodiscard]] std::string _determineMostCommonPrefix() const;
 
     void _replaceDefaultValues(const std::string &prefix);
+
+    void _throwIfRequiredFileExists(
+        JobType jobType,
+        bool    optimizeBeforeHessian
+    ) const;
+
+    void _register(const FileInfo &fileInfo);
+
+    [[nodiscard]]
+    std::vector<FileInfo> _getRequiredFiles(
+        JobType jobType,
+        bool    optimizeBeforeHessian
+    ) const;
 
     friend struct TestOutputFileSettings;
 };

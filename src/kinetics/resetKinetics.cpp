@@ -71,15 +71,15 @@ namespace kinetics
         auto angularMomentum = physicalData.get_angularMomentum();
         auto temperature     = physicalData.get_temperature();
 
-        auto resetTemp = (step <= _settings->getNScale());
-        resetTemp      = resetTemp || (0 == step % _settings->getFScale());
+        auto resetTemp = (step <= _settings->get_nScale());
+        resetTemp      = resetTemp || (0 == step % _settings->get_fScale());
 
-        auto resetMom = (step <= _settings->getNReset());
-        resetMom      = resetMom || (0 == step % _settings->getFReset());
+        auto resetMom = (step <= _settings->get_nReset());
+        resetMom      = resetMom || (0 == step % _settings->get_fReset());
 
-        auto resetAngular = (step <= _settings->getNResetAngular());
+        auto resetAngular = (step <= _settings->get_nResetAngular());
         resetAngular =
-            resetAngular || (0 == step % _settings->getFResetAngular());
+            resetAngular || (0 == step % _settings->get_fResetAngular());
 
         if (resetTemp)
         {
@@ -229,7 +229,7 @@ namespace kinetics
         molsys::SimulationBox &simulationBox
     ) const
     {
-        if (0 != step % _settings->getFResetForces())
+        if (0 != step % _settings->get_fResetForces())
             return;
 
         const auto forceVector = simulationBox.calculateTotalForceVector();
@@ -260,7 +260,7 @@ namespace kinetics
         const molsys::SimulationBox      &simulationBox
     )
     {
-        const auto threshold = _settings->getMomentumWarnThreshold();
+        const auto threshold = _settings->get_momentumWarnThreshold();
 
         if (_momentumDriftWarned || threshold <= 0.0)
         {

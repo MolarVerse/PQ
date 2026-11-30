@@ -41,8 +41,8 @@
 TEST_F(TestQMSetupAse, setupAseDftbplus3OB)
 {
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(true);
-    _settings.qmSettings.setUseDispersionCorrectionByUser(true);
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(true);
+    _settings.qmSettings.set_useDispersionCorrByUser(true);
     _qmSetup->setupWriteInfo();
 
     std::ifstream file("default.log");
@@ -56,7 +56,7 @@ TEST_F(TestQMSetupAse, setupAseDftbplus3OB)
     getline(file, line);
     std::string skPath{
         __SLAKOS_DIR__ +
-        SlakosTypeMeta::toString(_settings.dftbSettings.getSlakosType()) +
+        SlakosTypeMeta::toString(_settings.dftbSettings.get_slakosType()) +
         "/skfiles/"
     };
     EXPECT_EQ(line, "         sk file path:         " + skPath);
@@ -68,7 +68,7 @@ TEST_F(TestQMSetupAse, setupAseDftbplus3OB)
 
 TEST_F(TestQMSetupAse, setupAseDftbplus3OBno3rdOrder)
 {
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(false);
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(false);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
     _settings.finalize();
     _qmSetup->setupWriteInfo();
@@ -84,7 +84,7 @@ TEST_F(TestQMSetupAse, setupAseDftbplus3OBno3rdOrder)
     getline(file, line);
     std::string skPath{
         __SLAKOS_DIR__ +
-        SlakosTypeMeta::toString(_settings.dftbSettings.getSlakosType()) +
+        SlakosTypeMeta::toString(_settings.dftbSettings.get_slakosType()) +
         "/skfiles/"
     };
     EXPECT_EQ(line, "         sk file path:         " + skPath);
@@ -105,8 +105,8 @@ TEST_F(TestQMSetupAse, setupAseDftbplus3OBno3rdOrder)
 TEST_F(TestQMSetupAse, setupAseDftbplus3OBCustomHubbardDerivs)
 {
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(true);
-    _settings.dftbSettings.setHubbardDerivsByUser({{"H", -0.3}});
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(true);
+    _settings.dftbSettings.set_hubbardDerivsByUser({{"H", -0.3}});
     _qmSetup->setupWriteInfo();
 
     std::ifstream file("default.log");
@@ -120,7 +120,7 @@ TEST_F(TestQMSetupAse, setupAseDftbplus3OBCustomHubbardDerivs)
     getline(file, line);
     std::string skPath{
         __SLAKOS_DIR__ +
-        SlakosTypeMeta::toString(_settings.dftbSettings.getSlakosType()) +
+        SlakosTypeMeta::toString(_settings.dftbSettings.get_slakosType()) +
         "/skfiles/"
     };
     EXPECT_EQ(line, "         sk file path:         " + skPath);
@@ -143,7 +143,7 @@ TEST_F(TestQMSetupAse, setupAseDftbplus3OBCustomHubbardDerivs)
 TEST_F(TestQMSetupAse, setupAseDftbplusMatsci)
 {
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::MATSCI);
-    _settings.qmSettings.setUseDispersionCorrectionByUser(true);
+    _settings.qmSettings.set_useDispersionCorrByUser(true);
     _qmSetup->setupWriteInfo();
 
     std::ifstream file("default.log");
@@ -157,7 +157,7 @@ TEST_F(TestQMSetupAse, setupAseDftbplusMatsci)
     getline(file, line);
     std::string skPath{
         __SLAKOS_DIR__ +
-        SlakosTypeMeta::toString(_settings.dftbSettings.getSlakosType()) +
+        SlakosTypeMeta::toString(_settings.dftbSettings.get_slakosType()) +
         "/skfiles/"
     };
     EXPECT_EQ(line, "         sk file path:         " + skPath);
@@ -194,9 +194,9 @@ TEST_F(TestQMSetupAse, setupAseDftbplusCustom3rdOrder)
 {
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::CUSTOM);
     _settings.dftbSettings.setSlakosPathByUser("custom/path/");
-    _settings.qmSettings.setUseDispersionCorrectionByUser(true);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(true);
-    _settings.dftbSettings.setHubbardDerivsByUser({{"H", -0.3}});
+    _settings.qmSettings.set_useDispersionCorrByUser(true);
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(true);
+    _settings.dftbSettings.set_hubbardDerivsByUser({{"H", -0.3}});
     _qmSetup->setupWriteInfo();
 
     std::ifstream file("default.log");
@@ -252,9 +252,9 @@ class FENNIXCalculator:
     modules["fennol"]     = fennolModule;
     modules["fennol.ase"] = fennolAseModule;
 
-    _settings.qmSettings.setQMMethodByUser(QMMethod::FENNOL);
-    _settings.fennolSettings.setFennolModelPathByUser("model.fnx");
-    _settings.fennolSettings.setUseGPUPreprocessingByUser(false);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
+    _settings.fennolSettings.set_fennolModelPathByUser("model.fnx");
+    _settings.fennolSettings.set_useGPUPreprocessingByUser(false);
     _settings.generalSettings.setFloatingPointTypeByUser(FPType::DOUBLE);
 
     ASSERT_NO_THROW({
@@ -327,11 +327,11 @@ class MACECalculator:
     modules["mace.calculators"] = calculatorsModule;
 
     _settings.generalSettings.setFloatingPointTypeByUser(FPType::DOUBLE);
-    _settings.qmSettings.setUseDispersionCorrectionByUser(true);
-    _settings.maceSettings.setMaceModeByUser(MaceMode::ACCURATE);
-    _settings.maceSettings.setMaceModelPathByUser("model.model");
-    _settings.maceSettings.setMaceModelTypeByUser(MaceModelType::MACE_MP);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::MACE);
+    _settings.qmSettings.set_useDispersionCorrByUser(true);
+    _settings.maceSettings.set_maceModeByUser(MaceMode::ACCURATE);
+    _settings.maceSettings.set_maceModelPathByUser("model.model");
+    _settings.maceSettings.set_maceModelTypeByUser(MaceModelType::MACE_MP);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
     const auto testModelTypeStr =
         TestQMSetupAseUtil::setUseForTesting(_settings);
 
@@ -361,8 +361,8 @@ class MACECalculator:
 
 TEST_F(TestQMSetupAse, setupAseMaceWriteInfoFast)
 {
-    _settings.qmSettings.setQMMethodByUser(QMMethod::MACE);
-    _settings.maceSettings.setMaceModeByUser(MaceMode::FAST);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _settings.maceSettings.set_maceModeByUser(MaceMode::FAST);
     _qmSetup->setupWriteInfo();
 
     std::ifstream file("default.log");

@@ -39,49 +39,9 @@ namespace input
     HessianInputParser::HessianInputParser(HessianSettings &hessianSettings)
         : _hessianSettings(hessianSettings)
     {
-        addHessianFileKey();
-        addHessianInfoFileKey();
         addDisplacementKey();
         addOptimizeBeforeHessianKey();
         addBuilderKey();
-    }
-
-    void HessianInputParser::addHessianFileKey()
-    {
-        const auto metaData = KeyMetadata{
-            .name        = "hessian_file",
-            .title       = "Hessian file",
-            .description = "The output Hessian file"
-        };
-
-        const auto setValue =
-            [_hessianSettings = _hessianSettings](const std::string &value)
-        { _hessianSettings->set_hessianFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{.metadata = metaData, .onSet = setValue}
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
-    }
-
-    void HessianInputParser::addHessianInfoFileKey()
-    {
-        const auto metaData = KeyMetadata{
-            .name        = "hessian_info_file",
-            .title       = "Hessian info file",
-            .description = "The output Hessian info file"
-        };
-
-        const auto setValue =
-            [_hessianSettings = _hessianSettings](const std::string &value)
-        { _hessianSettings->set_hessianInfoFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{.metadata = metaData, .onSet = setValue}
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HessianInputParser::addDisplacementKey()

@@ -53,17 +53,16 @@ inline void TestQMSetupAse::SetUp()
     // environment
     const auto _ = std::remove("default.log");
     _settings.generalSettings.setJobtypeByUser(JobType::QM);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
-    _settings.timings.setNumberOfStepsByUser(100U);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.timings.set_numberOfStepsByUser(100U);
     _engine  = std::make_unique<engine::QMMDEngine>(_settings);
     _qmSetup = std::make_unique<setup::QMSetup>(*_engine, _settings);
-    _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
 }
 
 inline void TestQMSetupAse::TearDown()
 {
-    const auto errorCode = std::remove("default.log");
-    EXPECT_EQ(errorCode, 0) << "Failed to remove file: default.log";
+    // the log is created by its first write, which not every test does
+    static_cast<void>(std::remove("default.log"));
 }
 
 #endif   // TESTS__INCLUDE__SETUP__TEST_QM_SETUP_ASE_HPP

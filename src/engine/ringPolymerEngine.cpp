@@ -66,8 +66,8 @@ namespace engine
     {
         _writeOutput(
             outputSettings,
-            getSettings().timings.getTimeStep(),
-            getSettings().timings.getStartingStepCount()
+            getSettings().timings.get_timeStep(),
+            getSettings().timings.get_startingStepCount()
         );
     }
 
@@ -95,16 +95,20 @@ namespace engine
             {
                 const out::Frame frame{get_simulationBox(), getThermostat()};
 
-                getEngineOutput().writeXyzFile(frame, effStep);
-                getEngineOutput().writeVelFile(frame, effStep);
-                getEngineOutput().writeForceFile(frame, effStep);
-                getEngineOutput().writeChargeFile(frame, effStep);
+                // the centroid text files exist only for plain xyz output
+                if (outputSettings.get_trajFormat() == TrajectoryFormat::XYZ)
+                {
+                    getEngineOutput().writeXyzFile(frame, effStep);
+                    getEngineOutput().writeVelFile(frame, effStep);
+                    getEngineOutput().writeForceFile(frame, effStep);
+                    getEngineOutput().writeChargeFile(frame, effStep);
+                }
                 getEngineOutput().writeRstFile(
                     frame,
                     effStep,
                     calculateTotalSimulationTime(
                         timeStep,
-                        getSettings().timings.getStartingTime()
+                        getSettings().timings.get_startingTime()
                     )
                 );
 
@@ -156,7 +160,7 @@ namespace engine
 
             const auto simTime = calculateTotalSimulationTime(
                 timeStep,
-                getSettings().timings.getStartingTime()
+                getSettings().timings.get_startingTime()
             );
 
 #ifdef WITH_MPI

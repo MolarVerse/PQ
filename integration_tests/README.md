@@ -128,7 +128,7 @@ intermolecular model are the same.
 | `isotropy` semi/anisotropic/full, `fixed_axis`, `compressibility` | partly, Berendsen only: `anisotropic` and `xy` against references, `fixed_axis = z`, and the anisotropic box with the cell list. `full_anisotropic` in QM-MD (also from a box with 90° angles, see the triclinic row below) and its refusal in MM-MD. No: `xz`/`yz`, the other fixed axes, `compressibility`, and the semi-isotropic/anisotropic stochastic manostat. Elsewhere: unit |
 | Virial `molecular` / `atomic` | yes, both, only inside the NPT run (the pressure column of `.en` is compared) |
 | `init_velocities`, `random_seed`, `density`, `floating_point_type` | no. Elsewhere: unit |
-| Reset kinetics (`nscale`, `fscale`, `nreset`, `freset`, angular, forces) | no. Elsewhere: unit |
+| Reset kinetics (`nscale`, `fscale`, `nreset`, `freset`, `nreset_angular`, `freset_angular`) | yes (`cgo`): the temperature is the target temperature and the total or angular momentum is zero in exactly the steps that the keys select (a drifting start file makes the momentum reset visible; the temperature reset also resets the momentum). `freset_forces`: no, the `cgo` forces have no net force to remove. Elsewhere: unit |
 | `remove_net_force`, `dispersion`, `qm_force_dist` | no. Elsewhere: unit |
 
 ### Interactions

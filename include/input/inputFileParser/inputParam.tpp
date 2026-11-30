@@ -346,9 +346,7 @@ namespace input
             return value ? "true" : "false";
         else if constexpr (std::same_as<T, mstd::File>)
             return value.fileName();
-        else if constexpr (std::same_as<
-                               T,
-                               std::unordered_map<std::string, double>>)
+        else if constexpr (requires { typename T::mapped_type; })
         {
             std::string result = "{";
             size_t      count  = 0;
@@ -356,7 +354,13 @@ namespace input
             {
                 if (count != 0)
                     result += ", ";
-                result += std::format("{}: {}", pair.first, pair.second);
+                result += std::format(
+                    "{}: {}",
+                    pair.first,
+                    InputKey<typename T::mapped_type>::_valueToString(
+                        pair.second
+                    )
+                );
                 ++count;
             }
             result += "}";

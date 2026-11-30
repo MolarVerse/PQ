@@ -23,6 +23,8 @@
 #ifndef SETTINGS__REFERENCE_SETTINGS_HPP
 #define SETTINGS__REFERENCE_SETTINGS_HPP
 
+#include <mstd/utils.hpp>
+#include <mstd/utils/members.hpp>
 #include <string>
 #include <unordered_set>
 
@@ -38,8 +40,8 @@ class ReferenceSettings
    public:
     void addReferenceFile(const std::string& referenceFileName);
 
-    const std::unordered_set<std::string>& getReferenceFileNames() const;
-    const std::unordered_set<std::string>& getBibtexFileNames() const;
+    CONST_GETTER(_referenceFileNames)
+    CONST_GETTER(_bibtexFileNames)
 };
 
 struct ReferenceFiles

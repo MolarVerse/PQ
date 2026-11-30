@@ -119,11 +119,10 @@ namespace engine
         [[nodiscard]] out::StdoutOutput  &getStdoutOutput();
         [[nodiscard]] out::TimingsOutput &getTimingsOutput();
 
-        [[nodiscard]] out::TrajectoryOutput &getXyzOutput();
-        [[nodiscard]] out::TrajectoryOutput &getForceOutput();
-        [[nodiscard]] out::InfoOutput       &getInfoOutput();
-        [[nodiscard]] out::EnergyOutput     &getEnergyOutput();
-        [[nodiscard]] out::RstFileOutput    &getRstFileOutput();
+        [[nodiscard]] out::TrajOutput    &getTrajOutput();
+        [[nodiscard]] out::InfoOutput    &getInfoOutput();
+        [[nodiscard]] out::EnergyOutput  &getEnergyOutput();
+        [[nodiscard]] out::RstFileOutput &getRstFileOutput();
 
         /***************************
          * make unique_ptr methods *

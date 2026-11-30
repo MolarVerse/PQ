@@ -138,8 +138,8 @@ QM::AseFennolRunner AseQMRunnerTest::_runner(Settings settings, double delay)
         .attr("FENNIXCalculator")
         .attr("delay") = delay;
 
-    settings.fennolSettings.setFennolModelPathByUser("model.fnx");
-    settings.fennolSettings.setUseGPUPreprocessingByUser(false);
+    settings.fennolSettings.set_fennolModelPathByUser("model.fnx");
+    settings.fennolSettings.set_useGPUPreprocessingByUser(false);
     settings.generalSettings.setFloatingPointTypeByUser(FPType::DOUBLE);
 
     return QM::AseFennolRunner{
@@ -152,8 +152,8 @@ QM::AseFennolRunner AseQMRunnerTest::_runner(Settings settings, double delay)
 TEST_F(AseQMRunnerTest, timeoutInterruptsPythonAndThrows)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::FENNOL);
-    settings.qmSettings.setQMLoopTimeLimitByUser(0.5 * s);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
+    settings.qmSettings.set_qmLoopTimeLimitByUser(0.5 * s);
     auto runner = AseQMRunnerTest::_runner(settings, 10.0);
 
     const auto start = std::chrono::steady_clock::now();
@@ -180,7 +180,7 @@ TEST_F(AseQMRunnerTest, timeoutInterruptsPythonAndThrows)
     );
 
     // the interpreter is usable again
-    settings.qmSettings.setQMLoopTimeLimitByUser(0.0 * s);
+    settings.qmSettings.set_qmLoopTimeLimitByUser(0.0 * s);
     EXPECT_NO_THROW(
         AseQMRunnerTest::_runner(settings, 0.0)
             .run(
@@ -196,8 +196,8 @@ TEST_F(AseQMRunnerTest, timeoutInterruptsPythonAndThrows)
 TEST_F(AseQMRunnerTest, finishedStepWithinTimeLimitDoesNotThrow)
 {
     Settings settings;
-    settings.qmSettings.setQMLoopTimeLimitByUser(10.0 * s);
-    settings.qmSettings.setQMMethodByUser(QMMethod::FENNOL);
+    settings.qmSettings.set_qmLoopTimeLimitByUser(10.0 * s);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
     auto runner = AseQMRunnerTest::_runner(settings, 0.0);
 
     EXPECT_NO_THROW(runner.run(
@@ -217,7 +217,7 @@ namespace
     [[noreturn]] void constructRunnerAndExit()
     {
         Settings settings;
-        settings.qmSettings.setQMMethodByUser(QMMethod::FENNOL);
+        settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
         const auto exitCode = [] { return ::Py_IsInitialized() != 0 ? 0 : 1; };
 
         try

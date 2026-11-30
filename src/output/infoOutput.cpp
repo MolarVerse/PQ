@@ -39,7 +39,7 @@ namespace out
      */
     void InfoOutput::_prepare()
     {
-        _getFilePointer().close();
+        _getFilePointerAndOpen().close();
         _openFile();
         _writeHeader();
     }
@@ -98,9 +98,9 @@ namespace out
             }
         }
 
-        _getFilePointer() << std::format("{:-^89}", "") << "\n\n";
+        _getFilePointerAndOpen() << std::format("{:-^89}", "") << "\n\n";
 
-        _getFilePointer().flush();
+        _getFilePointerAndOpen().flush();
     }
 
     /**
@@ -153,12 +153,12 @@ namespace out
      */
     void InfoOutput::_writeHeader()
     {
-        _getFilePointer() << std::format("{:-^89}", "") << '\n';
+        _getFilePointerAndOpen() << std::format("{:-^89}", "") << '\n';
 
-        _getFilePointer() << '|' << std::format("{:^87}", "PQ info file") << '|'
-                          << '\n';
+        _getFilePointerAndOpen()
+            << '|' << std::format("{:^87}", "PQ info file") << '|' << '\n';
 
-        _getFilePointer() << std::format("{:-^89}", "") << '\n';
+        _getFilePointerAndOpen() << std::format("{:-^89}", "") << '\n';
     }
 
     /**
@@ -174,8 +174,8 @@ namespace out
         const std::string_view &unit
     )
     {
-        _getFilePointer(
-        ) << std::format("|   {:<15} {:15.5f} {:<8} ", name, value, unit);
+        _getFilePointerAndOpen()
+            << std::format("|   {:<15} {:15.5f} {:<8} ", name, value, unit);
     }
 
     /**
@@ -191,7 +191,7 @@ namespace out
         const std::string_view &unit
     )
     {
-        _getFilePointer() << std::format(
+        _getFilePointerAndOpen() << std::format(
             "|   {:<15} {:15d} {:<8} ",
             name,
             static_cast<int>(value),
@@ -213,7 +213,7 @@ namespace out
 
         if (left)
         {
-            _getFilePointer() << std::format(
+            _getFilePointerAndOpen() << std::format(
                 "|   {:<15} {} {:<8} ",
                 column.name,
                 value,
@@ -222,7 +222,7 @@ namespace out
         }
         else
         {
-            _getFilePointer() << std::format(
+            _getFilePointerAndOpen() << std::format(
                 "{:<15} {} {:<8}   |\n",
                 column.name,
                 value,
@@ -237,7 +237,8 @@ namespace out
      */
     void InfoOutput::_writeRight()
     {
-        _getFilePointer() << "                                           |\n";
+        _getFilePointerAndOpen()
+            << "                                           |\n";
     }
 
 }   // namespace out

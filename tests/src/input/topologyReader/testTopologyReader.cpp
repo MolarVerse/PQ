@@ -73,18 +73,21 @@ TEST_F(TestTopologyReader, determineSection)
  */
 TEST_F(TestTopologyReader, read)
 {
-    EXPECT_NO_THROW(_topologyReader->read());
+    EXPECT_NO_THROW(_topologyReader->read(*_data));
 
     _settings.constraintSettings.activateShakeByUser();
-    _topologyReader = std::make_unique<input::topology::TopologyReader>(
-        _settings.fileSettings.get_topologyFile(),
-        *_engine
+    const auto topologyReader = input::topology::TopologyReader(
+        _settings.fileSettings.get_topologyFile()
     );
-    EXPECT_NO_THROW(_topologyReader->read());
+    EXPECT_NO_THROW(_topologyReader->read(*_data));
 
     _settings.fileSettings = FileSettings{};
     EXPECT_THROW_MSG(
-        input::topology::readTopologyFile(*_engine),
+        input::topology::readTopologyFile(
+            _settings,
+            *_data,
+            _engine->getLogOutput()
+        ),
         exc::InputFileException,
         "Topology file needed for requested simulation setup"
     );
@@ -98,5 +101,9 @@ TEST_F(TestTopologyReader, read)
 TEST_F(TestTopologyReader, readTopologyFile)
 {
     _settings.fileSettings.set_topologyFileByUser("topology.top");
-    input::topology::readTopologyFile(*_engine);
+    input::topology::readTopologyFile(
+        _settings,
+        *_data,
+        _engine->getLogOutput()
+    );
 }

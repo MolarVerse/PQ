@@ -196,7 +196,6 @@ TEST(TestAseTrajOutput, writesUlmFramesInAseUnits)
 
     {
         out::AseTrajOutput output{filename};
-        output.setFilename(filename, true);
         output.write(makeFrame(3), 7);
         output.write(makeFrame(3), 8);
         output.close();
@@ -281,7 +280,6 @@ TEST(TestAseTrajOutput, writesNothingBeforeTheFirstFrame)
 
     {
         out::AseTrajOutput output{filename};
-        output.setFilename(filename, true);
     }
 
     EXPECT_TRUE(readFile(filename).empty());
@@ -299,7 +297,6 @@ TEST(TestAseTrajOutput, throwsOnInvalidUse)
 
     {
         out::AseTrajOutput output{filename};
-        output.setFilename(filename, true);
         output.write(makeFrame(3), 0);
 
         EXPECT_THROW_MSG(
@@ -316,13 +313,6 @@ TEST(TestAseTrajOutput, throwsOnInvalidUse)
             "ASE trajectory is closed - filename = " + filename
         );
     }
-
-    out::AseTrajOutput existing{filename};
-    EXPECT_THROW_MSG(
-        existing.setFilename(filename, false),
-        exc::InputFileException,
-        "File already exists - filename = " + filename
-    );
 
     std::filesystem::remove(filename);
 }

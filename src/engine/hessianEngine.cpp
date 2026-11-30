@@ -37,6 +37,7 @@
 #include "evaluator.hpp"
 #include "exceptions.hpp"
 #include "expDecay.hpp"
+#include "fileInfo.hpp"
 #include "frame.hpp"
 #include "generalSettings.hpp"
 #include "globalTimer.hpp"
@@ -192,14 +193,15 @@ namespace engine
          * @brief write the hessian matrix to the file
          *
          * @param hessian
-         * @param hessianSettings
+         * @param outputFileSettings the settings object containing output file
+         * paths
          */
         void writeHessian(
-            const Hessian         &hessian,
-            const HessianSettings &hessianSettings
+            const Hessian            &hessian,
+            const OutputFileSettings &outputFileSettings
         )
         {
-            std::ofstream file(hessianSettings.get_hessianFile());
+            std::ofstream file(outputFileSettings.getFileName(HessianFile));
 
             if (file.fail())
                 throw exc::UserInputException(
@@ -230,13 +232,15 @@ namespace engine
          *
          * @param hessian
          * @param hessianSettings
+         * @param outputFileSettings the settings object containing output file
          */
         void writeHessianInfo(
-            const Hessian         &hessian,
-            const HessianSettings &hessianSettings
+            const Hessian            &hessian,
+            const HessianSettings    &hessianSettings,
+            const OutputFileSettings &outputFileSettings
         )
         {
-            std::ofstream file(hessianSettings.get_hessianInfoFile());
+            std::ofstream file(outputFileSettings.getFileName(HessianInfoFile));
 
             if (file.fail())
                 throw exc::UserInputException(
@@ -244,8 +248,8 @@ namespace engine
                 );
 
             file << "format = pq-hessian-info-v1\n";
-            file << "hessian_file = " << hessianSettings.get_hessianFile()
-                 << '\n';
+            file << "hessian_file = "
+                 << outputFileSettings.getFileName(HessianFile) << '\n';
             file << "hessian_builder = "
                  << HessianBuilderTypeMeta::toString(
                         hessianSettings.get_builder()
@@ -285,8 +289,12 @@ namespace engine
             get_intraNonBonded()
         );
 
-        detail::writeHessian(hessian, hessianSettings);
-        detail::writeHessianInfo(hessian, hessianSettings);
+        detail::writeHessian(hessian, getSettings().outputFiles);
+        detail::writeHessianInfo(
+            hessian,
+            hessianSettings,
+            getSettings().outputFiles
+        );
 
         timings::GlobalTimer::get().stopSimulationTimer();
 
@@ -312,7 +320,7 @@ namespace engine
     {
         _writeOutput(
             outputSettings,
-            getSettings().timings.getStartingStepCount()
+            getSettings().timings.get_startingStepCount()
         );
     }
 
@@ -431,7 +439,7 @@ namespace engine
         const auto &jobType = getSettings().generalSettings.getJobtype();
         writeOutput(jobType, outputFileSettings);
 
-        const auto nSteps = getSettings().timings.getNumberOfSteps();
+        const auto nSteps = getSettings().timings.get_numberOfSteps();
 
         utilities::TerminalProgressBar bar(static_cast<int>(nSteps));
 
@@ -495,7 +503,7 @@ namespace engine
 
         if (!_converged)
         {
-            const auto nSteps = getSettings().timings.getNumberOfSteps();
+            const auto nSteps = getSettings().timings.get_numberOfSteps();
             _learningRateStrategy->updateLearningRate(getStep(), nSteps);
 
             if (!_learningRateStrategy->getErrorMessages().empty())

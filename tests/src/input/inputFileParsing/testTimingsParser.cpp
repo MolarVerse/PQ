@@ -46,7 +46,7 @@ TEST_F(TestInputFileReader, testParseTimestep)
 
     std::vector<std::string> lineElements = {"timestep", "=", "1"};
     timeStepFunc(lineElements, 0);
-    EXPECT_EQ(settings.getTimeStep(), 1.0 * fs);
+    EXPECT_EQ(settings.get_timeStep(), 1.0 * fs);
 
     _clearParser(parser);
 
@@ -91,7 +91,7 @@ TEST_F(TestInputFileReader, testParseNumberOfSteps)
 
     std::vector<std::string> lineElements = {"nstep", "=", "1000"};
     nstepsFunc(lineElements, 0);
-    EXPECT_EQ(settings.getNumberOfSteps(), 1000);
+    EXPECT_EQ(settings.get_numberOfSteps(), 1000);
 
     _clearParser(parser);
 

@@ -89,10 +89,6 @@ std::optional<RigidWaterGeometry> WaterModelSettings::getRigidWaterGeometry(
     std::unreachable();
 }
 
-/********************
- * standard getters *
- ********************/
-
 /**
  * @brief returns whether a water model is set
  *
@@ -119,50 +115,6 @@ bool WaterModelSettings::isInterWaterModelSetAndNotNone() const
 {
     return _waterInterModel.isSetBySomeone() &&
            _waterInterModel.get() != WaterInterModel::NONE;
-}
-
-/**
- * @brief returns the waterIntraModel
- *
- * @return waterIntraModel
- */
-WaterIntraModel WaterModelSettings::getWaterIntraModel() const
-{
-    return _waterIntraModel.get();
-}
-
-/**
- * @brief returns the waterInterModel
- *
- * @return waterInterModel
- */
-WaterInterModel WaterModelSettings::getWaterInterModel() const
-{
-    return _waterInterModel.get();
-}
-
-/********************
- * standard setters *
- ********************/
-
-/**
- * @brief sets the waterIntraModel to enum in settings
- *
- * @param model
- */
-void WaterModelSettings::setWaterIntraModelByUser(WaterIntraModel model)
-{
-    _waterIntraModel.setByUser(model);
-}
-
-/**
- * @brief sets the waterInterModel to enum in settings
- *
- * @param model
- */
-void WaterModelSettings::setWaterInterModelByUser(WaterInterModel model)
-{
-    _waterInterModel.setByUser(model);
 }
 
 /**

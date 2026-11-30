@@ -74,17 +74,22 @@ TEST_F(TestRstFileReader, determineSection)
 TEST_F(TestRstFileReader, rstFileReading)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-    _settings.timings.setTimeStepByUser(0.5 * fs);
-    _settings.timings.setNumberOfStepsByUser(100);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
-    input::molDescriptor::MoldescriptorReader moldescriptor(*_engine);
+    input::molDescriptor::MoldescriptorReader moldescriptor(
+        _settings.fileSettings.get_molDescriptorFile()
+    );
 
     std::string filename = "examples/setup/h2o-qmcf.rst";
     _settings.fileSettings.set_startFileByUser(filename);
 
-    moldescriptor.read();
+    moldescriptor.read(
+        _engine->get_simulationBox(),
+        _settings.forceFieldSettings.isNonCoulombicActive()
+    );
     ASSERT_NO_THROW(
         input::restartFile::readRestartFile(
             _settings,
@@ -101,8 +106,8 @@ TEST_F(TestRstFileReader, rstFileReading)
 TEST_F(TestRstFileReader, startFileWithoutAtomsIsRefused)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-    _settings.timings.setTimeStepByUser(0.5 * fs);
-    _settings.timings.setNumberOfStepsByUser(100);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100);
 
     const std::string filename = "start_file_without_atoms.rst";
 
@@ -139,17 +144,22 @@ TEST_F(TestRstFileReader, startFileWithoutAtomsIsRefused)
 TEST_F(TestRstFileReader, writeStepInfoMD)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-    _settings.timings.setTimeStepByUser(0.5 * fs);
-    _settings.timings.setNumberOfStepsByUser(100);
-    _settings.timings.setStartingTimeByUser(2 * ps);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100);
+    _settings.timings.set_startingTimeByUser(2 * ps);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
     _settings.fileSettings.set_startFileByUser("examples/setup/h2o-qmcf.rst");
     const auto _ = std::remove("default.log");
-    _engine->getLogOutput().setFilename("default.log", false);
 
-    input::molDescriptor::MoldescriptorReader(*_engine).read();
+    input::molDescriptor::MoldescriptorReader(
+        _settings.fileSettings.get_molDescriptorFile()
+    )
+        .read(
+            _engine->get_simulationBox(),
+            _settings.forceFieldSettings.isNonCoulombicActive()
+        );
     input::restartFile::readRestartFile(
         _settings,
         _engine->get_simulationBox(),
@@ -188,15 +198,20 @@ TEST_F(TestRstFileReader, writeStepInfoMD)
 TEST_F(TestRstFileReader, writeStepInfoOpt)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
-    _settings.timings.setNumberOfStepsByUser(100);
+    _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
     _settings.fileSettings.set_startFileByUser("examples/setup/h2o-qmcf.rst");
     const auto _ = std::remove("default.log");
-    _engine->getLogOutput().setFilename("default.log", false);
 
-    input::molDescriptor::MoldescriptorReader(*_engine).read();
+    input::molDescriptor::MoldescriptorReader(
+        _settings.fileSettings.get_molDescriptorFile()
+    )
+        .read(
+            _engine->get_simulationBox(),
+            _settings.forceFieldSettings.isNonCoulombicActive()
+        );
     input::restartFile::readRestartFile(
         _settings,
         _engine->get_simulationBox(),
@@ -240,8 +255,8 @@ namespace
 TEST_F(TestRstFileReader, readsMetaData)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-    _settings.timings.setTimeStepByUser(0.5 * fs);
-    _settings.timings.setNumberOfStepsByUser(100);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
@@ -250,7 +265,13 @@ TEST_F(TestRstFileReader, readsMetaData)
     writeRstFileWithHeader(filename, "!META_DATA version v1.2.3\n");
     _settings.fileSettings.set_startFileByUser(filename);
 
-    input::molDescriptor::MoldescriptorReader(*_engine).read();
+    input::molDescriptor::MoldescriptorReader(
+        _settings.fileSettings.get_molDescriptorFile()
+    )
+        .read(
+            _engine->get_simulationBox(),
+            _settings.forceFieldSettings.isNonCoulombicActive()
+        );
 
     ASSERT_NO_THROW(
         input::restartFile::readRestartFile(
@@ -264,7 +285,7 @@ TEST_F(TestRstFileReader, readsMetaData)
         _settings.generalSettings.getRestartVersion(),
         SemVer::from_string("v1.2.3")
     );
-    EXPECT_EQ(_settings.timings.getStartingStepCount(), 1232);
+    EXPECT_EQ(_settings.timings.get_startingStepCount(), 1232);
 
     ASSERT_TRUE(std::remove(filename.c_str()) == 0);
 }
@@ -276,14 +297,20 @@ TEST_F(TestRstFileReader, readsMetaData)
 TEST_F(TestRstFileReader, noMetaDataKeepsVersionInvalid)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-    _settings.timings.setTimeStepByUser(0.5 * fs);
-    _settings.timings.setNumberOfStepsByUser(100);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
     _settings.fileSettings.set_startFileByUser("examples/setup/h2o-qmcf.rst");
 
-    input::molDescriptor::MoldescriptorReader(*_engine).read();
+    input::molDescriptor::MoldescriptorReader(
+        _settings.fileSettings.get_molDescriptorFile()
+    )
+        .read(
+            _engine->get_simulationBox(),
+            _settings.forceFieldSettings.isNonCoulombicActive()
+        );
     input::restartFile::readRestartFile(
         _settings,
         _engine->get_simulationBox(),
@@ -300,8 +327,8 @@ TEST_F(TestRstFileReader, noMetaDataKeepsVersionInvalid)
 TEST_F(TestRstFileReader, malformedMetaDataThrows)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-    _settings.timings.setTimeStepByUser(0.5 * fs);
-    _settings.timings.setNumberOfStepsByUser(100);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
@@ -310,7 +337,13 @@ TEST_F(TestRstFileReader, malformedMetaDataThrows)
     writeRstFileWithHeader(filename, "!META_DATA colour red\n");
     _settings.fileSettings.set_startFileByUser(filename);
 
-    input::molDescriptor::MoldescriptorReader(*_engine).read();
+    input::molDescriptor::MoldescriptorReader(
+        _settings.fileSettings.get_molDescriptorFile()
+    )
+        .read(
+            _engine->get_simulationBox(),
+            _settings.forceFieldSettings.isNonCoulombicActive()
+        );
 
     EXPECT_THROW_MSG(
         input::restartFile::readRestartFile(

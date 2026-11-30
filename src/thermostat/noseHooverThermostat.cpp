@@ -48,7 +48,7 @@ namespace thermostat
     )
         : _nhSettings(nhSettings)
     {
-        const auto length = nhSettings.getNoseHooverChainLength() + 1;
+        const auto length = nhSettings.get_nhChainLength() + 1;
         _chi.reserve(length);
         _zeta.reserve(length);
 
@@ -57,9 +57,9 @@ namespace thermostat
 
         if (nhSettings.isChiAndZetaSet())
         {
-            for (const auto &[idx, chi] : nhSettings.getChi()) _chi[idx] = chi;
+            for (const auto &[idx, chi] : nhSettings.get_chi()) _chi[idx] = chi;
 
-            for (const auto &[idx, zeta] : nhSettings.getZeta())
+            for (const auto &[idx, zeta] : nhSettings.get_zeta())
                 _zeta[idx] = zeta;
         }
     }
@@ -115,7 +115,7 @@ namespace thermostat
 
         const auto degreesOfFreedom =
             static_cast<double>(simulationBox.getDegreesOfFreedom());
-        const auto couplingFreq = _nhSettings->getNoseHooverCouplingFrequency();
+        const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
         const auto couplingFreqSquared = (couplingFreq * couplingFreq);
 
         auto factor =
@@ -156,7 +156,7 @@ namespace thermostat
         const auto degreesOfFreedom =
             static_cast<double>(simulationBox.getDegreesOfFreedom());
 
-        const auto couplingFreq = _nhSettings->getNoseHooverCouplingFrequency();
+        const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
         const auto couplingFreqSquared = couplingFreq * couplingFreq;
 
         const auto thermalEnergy =
@@ -237,7 +237,7 @@ namespace thermostat
      *
      * @return ThermostatType
      */
-    ThermostatType NoseHooverThermostat::getThermostatType() const
+    ThermostatType NoseHooverThermostat::get_thermostatType() const
     {
         return ThermostatType::NOSE_HOOVER;
     }

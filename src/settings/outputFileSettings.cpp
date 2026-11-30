@@ -24,18 +24,83 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <filesystem>
+#include <mstd/file/file.hpp>
 #include <string>
-#include <vector>
 
-#include "defaults.hpp"
+#include "exceptions.hpp"
+#include "fileExtensions.hpp"
+#include "fileInfo.hpp"
+
+OutputFileSettings::OutputFileSettings()
+{
+    _register(EnergyFile);
+    _register(InstEnFile);
+    _register(RestartFile);
+    _register(MomentumFile);
+    _register(PositionFile);
+    _register(HybridCenterFile);
+    _register(VelocityFile);
+    _register(ForceFile);
+    _register(ChargeFile);
+    _register(LogFile);
+    _register(ReferenceFile);
+    _register(InfoFile);
+    _register(VirialFile);
+    _register(StressFile);
+    _register(BoxFile);
+    _register(OptimizationFile);
+    _register(RpmdRestartFile);
+    _register(RpmdPositionFile);
+    _register(RpmdVelocityFile);
+    _register(RpmdForceFile);
+    _register(RpmdChargeFile);
+    _register(RpmdEnergyFile);
+    _register(TimingsFile);
+    _register(HessianFile);
+    _register(HessianInfoFile);
+    _register(ExtXYZFile);
+    _register(H5MDFile);
+    _register(ASEFile);
+    _register(ZarrFile);
+}
+
+/**
+ * @brief registers a file with the file manager
+ *
+ * @param fileInfo the information about the file to be registered
+ */
+void OutputFileSettings::_register(const FileInfo& fileInfo)
+{
+    if (_fileSettings.contains(fileInfo))
+        throw exc::InternalException("File info already registered");
+
+    _fileSettings.emplace(
+        fileInfo,
+        Setting<mstd::File, "Output File">{
+            mstd::File{DefaultFiles::getDefaultFileName(fileInfo)}
+        }
+    );
+}
 
 /**
  * @brief finalizes the output file settings by determining the file prefix
- *        and replacing default file names with the appropriate prefixed names
+ *        and replacing default file names with the appropriate prefixed
+ *        names; afterwards it checks that no file this run writes exists
+ *        already, unless overwriting is enabled
+ *
+ * @param jobType job type of the run, decides which files are written
+ * @param optimizeBeforeHessian whether a hessian run optimizes first
+ *
+ * @throw exc::InputFileException if a required file exists and output files
+ * must not be overwritten
  */
-void OutputFileSettings::finalize()
+void OutputFileSettings::finalize(JobType jobType, bool optimizeBeforeHessian)
 {
     std::string prefix;
+
+    if (0 == _outputFrequency.get())
+        _outputFrequency.setBySystem(UINT64_MAX);
 
     if (!_filePrefix.isSetByUser())
         prefix = _determineMostCommonPrefix();
@@ -43,26 +108,126 @@ void OutputFileSettings::finalize()
         prefix = _filePrefix.get();
 
     _replaceDefaultValues(prefix);
+
+    _throwIfRequiredFileExists(jobType, optimizeBeforeHessian);
 }
 
 /**
- * @brief Sets the output frequency of the simulation
+ * @brief the output files a run of the given job type writes
  *
- * @param outputFreq
+ * @details the one place that decides whether a file is needed: the
+ * position and force files for every job, the velocity and charge files
+ * for MD with plain xyz output, one extxyz, H5MD, ASE or Zarr file instead
+ * of these four for other MD trajectory formats, and the files of the
+ * hybrid, ring polymer and optimization variants
  *
- * @throw InputFileException if output frequency is negative
+ * @param jobType
+ * @param optimizeBeforeHessian whether a hessian run optimizes first
  *
- * @note
- *  if output frequency is 0, it is set to UINT64_MAX
- *  in order to avoid division by 0 in the output
- *
+ * @return the file infos, each of which has a registered file name
  */
-void OutputFileSettings::setOutputFrequencyByUser(size_t outputFreq)
+std::vector<FileInfo> OutputFileSettings::_getRequiredFiles(
+    JobType jobType,
+    bool    optimizeBeforeHessian
+) const
 {
-    if (0 == outputFreq)
-        _outputFrequency.setByUser(UINT64_MAX);
-    else
-        _outputFrequency.setByUser(outputFreq);
+    std::vector<FileInfo> files = {
+        LogFile,
+        TimingsFile,
+        RestartFile,
+        EnergyFile,
+        InfoFile,
+    };
+
+    const auto isMD   = isMDJobType(jobType);
+    const auto format = _trajFormat.get();
+
+    if (!isMD || format == TrajectoryFormat::XYZ)
+    {
+        files.emplace_back(PositionFile);
+        files.emplace_back(ForceFile);
+    }
+
+    if (isOptJobType(jobType) ||
+        (jobType == JobType::MM_HESSIAN && optimizeBeforeHessian))
+    {
+        files.emplace_back(OptimizationFile);
+    }
+
+    if (!isMD)
+    {
+        return files;
+    }
+
+    files.insert(
+        files.end(),
+        {InstEnFile, MomentumFile, VirialFile, StressFile, BoxFile}
+    );
+
+    switch (format)
+    {
+        case TrajectoryFormat::XYZ:
+            files.emplace_back(VelocityFile);
+            files.emplace_back(ChargeFile);
+            break;
+        case TrajectoryFormat::EXTXYZ: files.emplace_back(ExtXYZFile); break;
+        case TrajectoryFormat::H5MD: files.emplace_back(H5MDFile); break;
+        case TrajectoryFormat::ASE: files.emplace_back(ASEFile); break;
+        case TrajectoryFormat::ZARR: files.emplace_back(ZarrFile); break;
+    }
+
+    if (isHybridJobtype(jobType))
+    {
+        files.emplace_back(HybridCenterFile);
+    }
+
+    if (isRingPolymerMDActivated(jobType))
+    {
+        files.insert(
+            files.end(),
+            {RpmdRestartFile,
+             RpmdPositionFile,
+             RpmdVelocityFile,
+             RpmdForceFile,
+             RpmdChargeFile,
+             RpmdEnergyFile}
+        );
+    }
+
+    return files;
+}
+
+/**
+ * @brief checks that the files of the run do not exist yet
+ *
+ * @param jobType
+ * @param optimizeBeforeHessian
+ *
+ * @throw exc::InputFileException if a required file exists and output files
+ * must not be overwritten
+ */
+void OutputFileSettings::_throwIfRequiredFileExists(
+    JobType jobType,
+    bool    optimizeBeforeHessian
+) const
+{
+    if (_overwriteOutputFiles.get())
+    {
+        return;
+    }
+
+    for (const auto& fileInfo :
+         _getRequiredFiles(jobType, optimizeBeforeHessian))
+    {
+        const auto fileName = getFileName(fileInfo);
+
+        if (std::filesystem::exists(fileName))
+        {
+            throw exc::InputFileException(
+                "File already exists - filename = " + fileName
+            );
+        }
+    }
 }
 
 /**
@@ -72,98 +237,14 @@ void OutputFileSettings::setOutputFrequencyByUser(size_t outputFreq)
  */
 void OutputFileSettings::_replaceDefaultValues(const std::string& prefix)
 {
-    if (!_rstFile.isSetByUser())
-        _rstFile.setBySystem(prefix + ".rst");
-
-    if (!_logFile.isSetByUser())
-        _logFile.setBySystem(prefix + ".log");
-
-    if (!_refFile.isSetByUser())
-        _refFile.setBySystem(prefix + ".ref");
-
-    if (!_trajFile.isSetByUser())
-        _trajFile.setBySystem(prefix + ".xyz");
-
-    if (!_extxyzFile.isSetByUser())
-        _extxyzFile.setBySystem(prefix + ".extxyz");
-
-    if (!_h5mdFile.isSetByUser())
-        _h5mdFile.setBySystem(prefix + ".h5md");
-
-    if (!_aseTrajFile.isSetByUser())
+    for (auto& setting : _fileSettings)
     {
-        _aseTrajFile.setBySystem(prefix + ".ase.traj");
+        if (!setting.second.isSetByUser())
+        {
+            const auto& extension = DefaultFiles::getExtension(setting.first);
+            setting.second.setBySystem(mstd::File{prefix + extension});
+        }
     }
-
-    if (!_zarrTrajFile.isSetByUser())
-    {
-        _zarrTrajFile.setBySystem(prefix + ".traj.zarr");
-    }
-
-    if (!_hybridCenterFile.isSetByUser())
-        _hybridCenterFile.setBySystem(prefix + ".center.xyz");
-
-    if (!_energyFile.isSetByUser())
-        _energyFile.setBySystem(prefix + ".en");
-
-    if (!_instEnFile.isSetByUser())
-        _instEnFile.setBySystem(prefix + ".instant_en");
-
-    if (!_forceFile.isSetByUser())
-        _forceFile.setBySystem(prefix + ".force");
-
-    if (!_velFile.isSetByUser())
-        _velFile.setBySystem(prefix + ".vel");
-
-    if (!_chargeFile.isSetByUser())
-        _chargeFile.setBySystem(prefix + ".chrg");
-
-    if (!_infoFile.isSetByUser())
-        _infoFile.setBySystem(prefix + ".info");
-
-    if (!_momFile.isSetByUser())
-        _momFile.setBySystem(prefix + ".mom");
-
-    if (!_virialFile.isSetByUser())
-        _virialFile.setBySystem(prefix + ".vir");
-
-    if (!_stressFile.isSetByUser())
-        _stressFile.setBySystem(prefix + ".stress");
-
-    if (!_boxFile.isSetByUser())
-        _boxFile.setBySystem(prefix + ".box");
-
-    if (!_optFile.isSetByUser())
-        _optFile.setBySystem(prefix + ".opt");
-
-    /*****************************
-     * ring polymer output files *
-     *****************************/
-
-    if (!_rpmdRstFile.isSetByUser())
-        _rpmdRstFile.setBySystem(prefix + ".rpmd.rst");
-
-    if (!_rpmdTrajFile.isSetByUser())
-        _rpmdTrajFile.setBySystem(prefix + ".rpmd.xyz");
-
-    if (!_rpmdVelFile.isSetByUser())
-        _rpmdVelFile.setBySystem(prefix + ".rpmd.vel");
-
-    if (!_rpmdForceFile.isSetByUser())
-        _rpmdForceFile.setBySystem(prefix + ".rpmd.force");
-
-    if (!_rpmdChargeFile.isSetByUser())
-        _rpmdChargeFile.setBySystem(prefix + ".rpmd.chrg");
-
-    if (!_rpmdEnergyFile.isSetByUser())
-        _rpmdEnergyFile.setBySystem(prefix + ".rpmd.en");
-
-    /********************
-     * the timings file *
-     ********************/
-
-    if (!_timeFile.isSetByUser())
-        _timeFile.setBySystem(prefix + ".timings");
 }
 
 /**
@@ -173,45 +254,17 @@ void OutputFileSettings::_replaceDefaultValues(const std::string& prefix)
  */
 std::string OutputFileSettings::_determineMostCommonPrefix() const
 {
-    std::vector<std::string> fileNames = {
-        _rstFile.get(),       _logFile.get(),        _trajFile.get(),
-        _energyFile.get(),    _instEnFile.get(),     _forceFile.get(),
-        _velFile.get(),       _chargeFile.get(),     _infoFile.get(),
-        _momFile.get(),
-
-        _virialFile.get(),    _stressFile.get(),     _boxFile.get(),
-        _optFile.get(),
-
-        _rpmdRstFile.get(),   _rpmdTrajFile.get(),   _rpmdVelFile.get(),
-        _rpmdForceFile.get(), _rpmdChargeFile.get(),
-
-        _timeFile.get()
-    };
-
-    if (_extxyzFile.isSetByUser())
-        fileNames.push_back(_extxyzFile.get());
-
-    if (_h5mdFile.isSetByUser())
-        fileNames.push_back(_h5mdFile.get());
-
-    if (_aseTrajFile.isSetByUser())
+    std::vector<std::string> fileNames;
+    auto                     removeEnding = [&fileNames](const auto& pair)
     {
-        fileNames.push_back(_aseTrajFile.get());
-    }
-
-    if (_zarrTrajFile.isSetByUser())
-    {
-        fileNames.push_back(_zarrTrajFile.get());
-    }
-
-    auto removeEnding = [](std::string& fileName)
-    {
-        const auto pos = fileName.find_first_of('.');
+        auto       name = pair.second.get().fileName();
+        const auto pos  = name.find_first_of('.');
         if (pos != std::string::npos)
-            fileName.erase(pos);
+            name.erase(pos);
+        fileNames.push_back(name);
     };
 
-    std::ranges::for_each(fileNames, removeEnding);
+    std::ranges::for_each(_fileSettings, removeEnding);
 
     auto uniqueFileNames = fileNames;
 
@@ -240,4 +293,35 @@ std::string OutputFileSettings::_determineMostCommonPrefix() const
     std::ranges::for_each(uniqueFileNames, getHighestOccurrence);
 
     return mostCommonPrefix;
+}
+
+/**
+ * @brief sets the file name
+ *
+ * @param name
+ * @param fileInfo
+ */
+void OutputFileSettings::setFileNameByUser(
+    const std::string& name,
+    const FileInfo&    fileInfo
+)
+{
+    if (!_fileSettings.contains(fileInfo))
+        throw exc::InternalException("File info not registered");
+
+    _fileSettings.at(fileInfo).setByUser(mstd::File{name});
+}
+
+/**
+ * @brief get the file name corresponding to the given FileInfo
+ *
+ * @param fileInfo
+ * @return std::string
+ */
+std::string OutputFileSettings::getFileName(const FileInfo& fileInfo) const
+{
+    if (!_fileSettings.contains(fileInfo))
+        throw exc::InternalException("File info not registered");
+
+    return _fileSettings.at(fileInfo).get().fileName();
 }

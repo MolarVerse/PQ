@@ -77,15 +77,15 @@ void TestInputValidation::SetUp()
         defaults::BERENDSEN_MANOSTAT_RELAX_TIME
     );
 
-    _settings.kinetics.setRampingStepsByUser(0);
-    _settings.kinetics.setRampingFrequencyByUser(1);
-    _settings.thermostatSettings.setRelaxationTimeByUser(
+    _settings.kinetics.set_temperatureRampStepsByUser(0);
+    _settings.kinetics.set_temperatureRampFrequencyByUser(1);
+    _settings.thermostatSettings.set_relaxationTimeByUser(
         defaults::BERENDSEN_THERMOSTAT_RELAX_TIME
     );
-    _settings.thermostatSettings.setFrictionByUser(
+    _settings.thermostatSettings.set_frictionByUser(
         defaults::LANGEVIN_THERMOSTAT_FRICTION
     );
-    _settings.simulationBoxSettings.setInitializeVelocsByUser(
+    _settings.simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::FALSE
     );
 
@@ -97,14 +97,14 @@ void TestInputValidation::SetUp()
     );
 
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::NONE);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(false);
-    _settings.fennolSettings.setFennolModelPathByUser("");
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(false);
+    _settings.fennolSettings.set_fennolModelPathByUser("");
 
     _engine = std::make_unique<engine::OptEngine>(_settings);
     _reader = std::make_unique<input::InputFileReader>("input.in", _settings);
 
-    _settings.timings.setTimeStepByUser(0.5 * fs);
-    _settings.timings.setNumberOfStepsByUser(100U);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100U);
 }
 
 void TestInputValidation::_setKeyword(const std::string &keyword)
@@ -115,7 +115,7 @@ void TestInputValidation::_setKeyword(const std::string &keyword)
 void TestInputValidation::_configureMDJob(JobType jobType)
 {
     _settings.generalSettings.setJobtypeByUser(jobType);
-    _settings.timings.setNumberOfStepsByUser(100U);
+    _settings.timings.set_numberOfStepsByUser(100U);
     _setKeyword("nstep");
     _setKeyword("timestep");
     if (jobType == JobType::QM_MD || jobType == JobType::RING_POLYMER_QM_MD)
@@ -183,7 +183,7 @@ TEST_F(TestInputValidation, hessianWithoutOptimizationRunsWithUnsetTimings)
     _settings.timings = TimingsSettings();
 
     EXPECT_NO_THROW(_finalizeAndValidate());
-    EXPECT_EQ(_settings.timings.getNumberOfSteps(), 0);
+    EXPECT_EQ(_settings.timings.get_numberOfSteps(), 0);
 }
 
 /**
@@ -193,7 +193,7 @@ TEST_F(TestInputValidation, optimizationRunsWithoutTimeStep)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
     _settings.timings = TimingsSettings();
-    _settings.timings.setNumberOfStepsByUser(100U);
+    _settings.timings.set_numberOfStepsByUser(100U);
     _setKeyword("nstep");
 
     EXPECT_NO_THROW(_finalizeAndValidate());
@@ -267,7 +267,7 @@ TEST_F(TestInputValidation, requiresQMProgramForQMJob)
 
 TEST_F(TestInputValidation, requiresTemperatureForThermostat)
 {
-    _settings.thermostatSettings.setThermostatTypeByUser(
+    _settings.thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::BERENDSEN
     );
 
@@ -280,7 +280,7 @@ TEST_F(TestInputValidation, requiresTemperatureForThermostat)
 
 TEST_F(TestInputValidation, rejectsBothThermostatTemperatures)
 {
-    _settings.thermostatSettings.setThermostatTypeByUser(
+    _settings.thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::BERENDSEN
     );
     _setKeyword("temp");
@@ -297,21 +297,21 @@ TEST_F(TestInputValidation, rejectsBothThermostatTemperatures)
 TEST_F(TestInputValidation, acceptsEndTemperatureForThermostat)
 {
     _configureMDJob(JobType::MM_MD);
-    _settings.thermostatSettings.setThermostatTypeByUser(
+    _settings.thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::BERENDSEN
     );
-    _settings.kinetics.setEndTemperatureByUser(toTemperature(300.0));
+    _settings.kinetics.set_endTemperatureByUser(toTemperature(300.0));
     _setKeyword("end_temp");
 
     EXPECT_NO_THROW(_finalizeAndValidate());
-    EXPECT_EQ(_settings.kinetics.getEndTemperature(), toTemperature(300.0));
-    EXPECT_EQ(_settings.kinetics.getStartTemperature(), toTemperature(300.0));
+    EXPECT_EQ(_settings.kinetics.get_endTemperature(), toTemperature(300.0));
+    EXPECT_EQ(_settings.kinetics.get_startTemperature(), toTemperature(300.0));
 }
 
 TEST_F(TestInputValidation, requiresTemperatureForVelocityInitialization)
 {
     _configureMDJob(JobType::MM_MD);
-    _settings.simulationBoxSettings.setInitializeVelocsByUser(
+    _settings.simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::FORCE
     );
 
@@ -325,11 +325,11 @@ TEST_F(TestInputValidation, requiresTemperatureForVelocityInitialization)
 TEST_F(TestInputValidation, rejectsUnstableThermostatRelaxationTime)
 {
     _configureMDJob(JobType::MM_MD);
-    _settings.thermostatSettings.setThermostatTypeByUser(
+    _settings.thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::VELOCITY_RESCALING
     );
-    _settings.kinetics.setTargetTemperatureByUser(toTemperature(300.0));
-    _settings.thermostatSettings.setRelaxationTimeByUser(0.0001 * ps);
+    _settings.kinetics.set_targetTemperatureByUser(toTemperature(300.0));
+    _settings.thermostatSettings.set_relaxationTimeByUser(0.0001 * ps);
     _setKeyword("temp");
 
     ASSERT_THROW_MSG(
@@ -342,11 +342,11 @@ TEST_F(TestInputValidation, rejectsUnstableThermostatRelaxationTime)
 TEST_F(TestInputValidation, rejectsNonFiniteLangevinScale)
 {
     _configureMDJob(JobType::MM_MD);
-    _settings.thermostatSettings.setThermostatTypeByUser(
+    _settings.thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::LANGEVIN
     );
-    _settings.kinetics.setTargetTemperatureByUser(toTemperature(300.0));
-    _settings.thermostatSettings.setFrictionByUser(
+    _settings.kinetics.set_targetTemperatureByUser(toTemperature(300.0));
+    _settings.thermostatSettings.set_frictionByUser(
         std::numeric_limits<Frequency>::max()
     );
     _setKeyword("temp");
@@ -362,11 +362,11 @@ TEST_F(TestInputValidation, rejectsNonFiniteLangevinScale)
 TEST_F(TestInputValidation, rejectsNonFiniteLangevinRampScale)
 {
     _configureMDJob(JobType::MM_MD);
-    _settings.thermostatSettings.setThermostatTypeByUser(
+    _settings.thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::LANGEVIN
     );
-    _settings.kinetics.setTargetTemperatureByUser(toTemperature(300.0));
-    _settings.kinetics.setStartTemperatureByUser(
+    _settings.kinetics.set_targetTemperatureByUser(toTemperature(300.0));
+    _settings.kinetics.set_startTemperatureByUser(
         toTemperature(std::numeric_limits<double>::max())
     );
     _setKeyword("temp");
@@ -396,7 +396,7 @@ TEST_F(TestInputValidation, rejectsCellListWithoutCoulombCutoff)
 TEST_F(TestInputValidation, rejectsCellListForPureQM)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     _settings.generalSettings.activateCellListByUser();
 
     ASSERT_THROW_MSG(
@@ -408,10 +408,10 @@ TEST_F(TestInputValidation, rejectsCellListForPureQM)
 
 TEST_F(TestInputValidation, rejectsZeroTemperatureForNoseHoover)
 {
-    _settings.thermostatSettings.setThermostatTypeByUser(
+    _settings.thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::NOSE_HOOVER
     );
-    _settings.kinetics.setTargetTemperatureByUser(toTemperature(0.0));
+    _settings.kinetics.set_targetTemperatureByUser(toTemperature(0.0));
     _setKeyword("temp");
 
     ASSERT_THROW_MSG(
@@ -423,10 +423,10 @@ TEST_F(TestInputValidation, rejectsZeroTemperatureForNoseHoover)
 
 TEST_F(TestInputValidation, acceptsZeroTemperatureForBerendsen)
 {
-    _settings.thermostatSettings.setThermostatTypeByUser(
+    _settings.thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::BERENDSEN
     );
-    _settings.kinetics.setTargetTemperatureByUser(toTemperature(0.0));
+    _settings.kinetics.set_targetTemperatureByUser(toTemperature(0.0));
     _setKeyword("temp");
 
     EXPECT_NO_THROW(_reader->validateInputConfiguration(_settings));
@@ -435,12 +435,12 @@ TEST_F(TestInputValidation, acceptsZeroTemperatureForBerendsen)
 TEST_F(TestInputValidation, rejectsTemperatureRampLongerThanSimulation)
 {
     _configureMDJob(JobType::MM_MD);
-    _settings.thermostatSettings.setThermostatTypeByUser(
+    _settings.thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::BERENDSEN
     );
-    _settings.kinetics.setRampingStepsByUser(200);
-    _settings.kinetics.setStartTemperatureByUser(toTemperature(100.0));
-    _settings.kinetics.setTargetTemperatureByUser(toTemperature(300.0));
+    _settings.kinetics.set_temperatureRampStepsByUser(200);
+    _settings.kinetics.set_startTemperatureByUser(toTemperature(100.0));
+    _settings.kinetics.set_targetTemperatureByUser(toTemperature(300.0));
 
     _setKeyword("temp");
     _setKeyword("start_temp");
@@ -456,13 +456,13 @@ TEST_F(TestInputValidation, rejectsTemperatureRampLongerThanSimulation)
 TEST_F(TestInputValidation, rejectsTemperatureRampFrequencyAboveRampSteps)
 {
     _configureMDJob(JobType::MM_MD);
-    _settings.thermostatSettings.setThermostatTypeByUser(
+    _settings.thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::BERENDSEN
     );
-    _settings.kinetics.setRampingStepsByUser(2);
-    _settings.kinetics.setRampingFrequencyByUser(4);
-    _settings.kinetics.setStartTemperatureByUser(toTemperature(100.0));
-    _settings.kinetics.setTargetTemperatureByUser(toTemperature(300.0));
+    _settings.kinetics.set_temperatureRampStepsByUser(2);
+    _settings.kinetics.set_temperatureRampFrequencyByUser(4);
+    _settings.kinetics.set_startTemperatureByUser(toTemperature(100.0));
+    _settings.kinetics.set_targetTemperatureByUser(toTemperature(300.0));
 
     _setKeyword("temp");
     _setKeyword("start_temp");
@@ -478,12 +478,12 @@ TEST_F(TestInputValidation, rejectsTemperatureRampFrequencyAboveRampSteps)
 TEST_F(TestInputValidation, acceptsDefaultTemperatureRampLength)
 {
     _configureMDJob(JobType::MM_MD);
-    _settings.thermostatSettings.setThermostatTypeByUser(
+    _settings.thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::BERENDSEN
     );
-    _settings.kinetics.setRampingFrequencyByUser(100);
-    _settings.kinetics.setStartTemperatureByUser(toTemperature(100.0));
-    _settings.kinetics.setTargetTemperatureByUser(toTemperature(300.0));
+    _settings.kinetics.set_temperatureRampFrequencyByUser(100);
+    _settings.kinetics.set_startTemperatureByUser(toTemperature(100.0));
+    _settings.kinetics.set_targetTemperatureByUser(toTemperature(300.0));
     _setKeyword("temp");
     _setKeyword("start_temp");
 
@@ -492,7 +492,7 @@ TEST_F(TestInputValidation, acceptsDefaultTemperatureRampLength)
 
 TEST_F(TestInputValidation, requiresReplicaCountForRingPolymer)
 {
-    _settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     _configureMDJob(JobType::RING_POLYMER_QM_MD);
 
     ASSERT_THROW_MSG(
@@ -506,7 +506,7 @@ TEST_F(TestInputValidation, acceptsReplicaCountForRingPolymer)
 {
     _configureMDJob(JobType::RING_POLYMER_QM_MD);
     _setKeyword("rpmd_n_replica");
-    _settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
 
     EXPECT_NO_THROW(_reader->validateInputConfiguration(_settings));
 }
@@ -514,7 +514,7 @@ TEST_F(TestInputValidation, acceptsReplicaCountForRingPolymer)
 TEST_F(TestInputValidation, requiresSlaterKosterSetForAseDftbPlus)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::NONE);
 
     ASSERT_THROW_MSG(
@@ -527,7 +527,7 @@ TEST_F(TestInputValidation, requiresSlaterKosterSetForAseDftbPlus)
 TEST_F(TestInputValidation, requiresPathForCustomSlaterKosterParameters)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::CUSTOM);
 
     ASSERT_THROW_MSG(
@@ -540,9 +540,9 @@ TEST_F(TestInputValidation, requiresPathForCustomSlaterKosterParameters)
 TEST_F(TestInputValidation, rejectsHubbardDerivativesWithoutThirdOrder)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::CUSTOM);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(false);
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(false);
     _setKeyword("slakos_path");
     _setKeyword("third_order");
     _setKeyword("hubbard_derivs");
@@ -558,9 +558,9 @@ TEST_F(TestInputValidation, rejectsHubbardDerivativesWithoutThirdOrder)
 TEST_F(TestInputValidation, acceptsHubbardDerivativesWithThirdOrder)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::CUSTOM);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(true);
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(true);
     _setKeyword("slakos_path");
     _setKeyword("third_order");
     _setKeyword("hubbard_derivs");
@@ -571,9 +571,9 @@ TEST_F(TestInputValidation, acceptsHubbardDerivativesWithThirdOrder)
 TEST_F(TestInputValidation, rejectsCustomThirdOrderWithoutHubbardDerivatives)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::CUSTOM);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(true);
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(true);
     _setKeyword("slakos_path");
     _setKeyword("third_order");
 
@@ -589,9 +589,9 @@ TEST_F(TestInputValidation, rejectsCustomThirdOrderWithoutHubbardDerivatives)
 TEST_F(TestInputValidation, rejectsExplicitlyDisabledThreeObThirdOrder)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(false);
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(false);
     _setKeyword("third_order");
     _setKeyword("hubbard_derivs");
 
@@ -606,9 +606,9 @@ TEST_F(TestInputValidation, rejectsExplicitlyDisabledThreeObThirdOrder)
 TEST_F(TestInputValidation, acceptsThreeObDefaultThirdOrder)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
-    _settings.dftbSettings.setUseThirdOrderDftbByUser(false);
+    _settings.dftbSettings.set_useThirdOrderDftbByUser(false);
     _setKeyword("hubbard_derivs");
 
     EXPECT_NO_THROW(_reader->validateInputConfiguration(_settings));
@@ -618,7 +618,7 @@ TEST_F(TestInputValidation, acceptsThreeObDefaultThirdOrder)
 TEST_F(TestInputValidation, requiresFennolModelPath)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::FENNOL);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
 
     ASSERT_THROW_MSG(
         _reader->validateInputConfiguration(_settings),
@@ -631,7 +631,7 @@ TEST_F(TestInputValidation, requiresFennolModelPath)
 TEST_F(TestInputValidation, acceptsFennolModelPath)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::FENNOL);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
     _setKeyword("fennol_model_path");
 
     EXPECT_NO_THROW(_reader->validateInputConfiguration(_settings));
@@ -640,9 +640,9 @@ TEST_F(TestInputValidation, acceptsFennolModelPath)
 TEST_F(TestInputValidation, rejectsMaceModelForWrongModelType)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::MACE);
-    _settings.maceSettings.setMaceModelTypeByUser(MaceModelType::MACE_OFF);
-    _settings.maceSettings.setMaceModelByUser(MaceModel::MEDIUM_OMAT_0);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _settings.maceSettings.set_maceModelTypeByUser(MaceModelType::MACE_OFF);
+    _settings.maceSettings.set_maceModelByUser(MaceModel::MEDIUM_OMAT_0);
 
     ASSERT_THROW_MSG(
         _reader->validateInputConfiguration(_settings),
@@ -655,9 +655,9 @@ TEST_F(TestInputValidation, rejectsMaceModelForWrongModelType)
 TEST_F(TestInputValidation, acceptsStandardMaceModelForNonMpType)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::MACE);
-    _settings.maceSettings.setMaceModelTypeByUser(MaceModelType::MACE_OFF);
-    _settings.maceSettings.setMaceModelByUser(MaceModel::SMALL);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _settings.maceSettings.set_maceModelTypeByUser(MaceModelType::MACE_OFF);
+    _settings.maceSettings.set_maceModelByUser(MaceModel::SMALL);
 
     EXPECT_NO_THROW(_reader->validateInputConfiguration(_settings));
 }
@@ -665,8 +665,8 @@ TEST_F(TestInputValidation, acceptsStandardMaceModelForNonMpType)
 TEST_F(TestInputValidation, requiresPathForCustomMaceModel)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::MACE);
-    _settings.maceSettings.setMaceModelByUser(MaceModel::CUSTOM);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _settings.maceSettings.set_maceModelByUser(MaceModel::CUSTOM);
 
     ASSERT_THROW_MSG(
         _reader->validateInputConfiguration(_settings),
@@ -679,8 +679,8 @@ TEST_F(TestInputValidation, requiresPathForCustomMaceModel)
 TEST_F(TestInputValidation, rejectsPathForBundledMaceModel)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::MACE);
-    _settings.maceSettings.setMaceModelByUser(MaceModel::MEDIUM_OMAT_0);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _settings.maceSettings.set_maceModelByUser(MaceModel::MEDIUM_OMAT_0);
     _setKeyword("mace_model_path");
 
     ASSERT_THROW_MSG(
@@ -694,10 +694,10 @@ TEST_F(TestInputValidation, rejectsPathForBundledMaceModel)
 TEST_F(TestInputValidation, acceptsValidConditionalKeywords)
 {
     _configureMDJob(JobType::QM_MD);
-    _settings.qmSettings.setQMMethodByUser(QMMethod::MACE);
-    _settings.maceSettings.setMaceModelByUser(MaceModel::CUSTOM);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _settings.maceSettings.set_maceModelByUser(MaceModel::CUSTOM);
     _settings.manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
-    _settings.thermostatSettings.setThermostatTypeByUser(
+    _settings.thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::BERENDSEN
     );
 
@@ -711,7 +711,7 @@ TEST_F(TestInputValidation, acceptsValidConditionalKeywords)
 TEST_F(TestInputValidation, requiresDecayForConstantDecayOptimization)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
-    _settings.timings.setNumberOfStepsByUser(100U);
+    _settings.timings.set_numberOfStepsByUser(100U);
     _settings.optimizerSettings.set_lRStrategyByUser(
         LearningRate::CONSTANT_DECAY
     );
@@ -728,7 +728,7 @@ TEST_F(TestInputValidation, requiresDecayForConstantDecayOptimization)
 TEST_F(TestInputValidation, acceptsExponentialDecayWithDefaultDecay)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
-    _settings.timings.setNumberOfStepsByUser(100U);
+    _settings.timings.set_numberOfStepsByUser(100U);
     _settings.optimizerSettings.set_lRStrategyByUser(
         LearningRate::EXPONENTIAL_DECAY
     );
@@ -782,7 +782,7 @@ TEST_F(TestInputValidation, acceptsShakeInMD)
 TEST_F(TestInputValidation, acceptsConstantOptimizationWithoutDecay)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
-    _settings.timings.setNumberOfStepsByUser(100U);
+    _settings.timings.set_numberOfStepsByUser(100U);
     _settings.optimizerSettings.set_lRStrategyByUser(LearningRate::CONSTANT);
 
     _setKeyword("nstep");
@@ -793,7 +793,7 @@ TEST_F(TestInputValidation, acceptsConstantOptimizationWithoutDecay)
 TEST_F(TestInputValidation, rejectsUnimplementedLineSearchOptimization)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
-    _settings.timings.setNumberOfStepsByUser(100U);
+    _settings.timings.set_numberOfStepsByUser(100U);
     _settings.optimizerSettings.set_lRStrategyByUser(
         LearningRate::LINESEARCH_WOLFE
     );
@@ -809,7 +809,7 @@ TEST_F(TestInputValidation, rejectsUnimplementedLineSearchOptimization)
 TEST_F(TestInputValidation, rejectsOverlappingLearningRateBounds)
 {
     _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
-    _settings.timings.setNumberOfStepsByUser(100U);
+    _settings.timings.set_numberOfStepsByUser(100U);
     _settings.optimizerSettings.set_lRStrategyByUser(LearningRate::CONSTANT);
     _settings.optimizerSettings.set_minLearningRateByUser(0.5);
     _settings.optimizerSettings.set_maxLearningRateByUser(0.5);
