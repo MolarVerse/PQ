@@ -1,0 +1,1 @@
+- Move `SigintRelease` into `utilities::detail` and define `StaticMatrix3x3::zero` outside its class, so a full devops `cpp_checks` run on dev is clean.
