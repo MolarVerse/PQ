@@ -41,7 +41,8 @@ namespace out
     void EnergyOutput::writeHeader(const Time &timeStep)
     {
         _writeMarker();
-        _getFilePointer() << std::format("# timestep = {}\n", timeStep.in(fs));
+        _getFilePointerAndOpen()
+            << std::format("# timestep = {}\n", timeStep.in(fs));
     }
 
     /**
@@ -70,7 +71,7 @@ namespace out
             _writeColumnHeader(columns);
         }
 
-        auto out = std::ostreambuf_iterator<char>(_getFilePointer());
+        auto out = std::ostreambuf_iterator<char>(_getFilePointerAndOpen());
 
         std::format_to(out, "{:10d}", step);
 
@@ -90,7 +91,7 @@ namespace out
             }
         }
 
-        _getFilePointer() << '\n' << std::flush;
+        _getFilePointerAndOpen() << '\n' << std::flush;
     }
 
     /**
@@ -104,7 +105,7 @@ namespace out
             return;
         }
 
-        _getFilePointer() << energyFileMarker() << '\n';
+        _getFilePointerAndOpen() << energyFileMarker() << '\n';
 
         _markerWritten = true;
     }
@@ -118,7 +119,7 @@ namespace out
     {
         _writeMarker();
 
-        _getFilePointer() << energyFileHeader(columns) << '\n';
+        _getFilePointerAndOpen() << energyFileHeader(columns) << '\n';
 
         _columnHeaderWritten = true;
     }

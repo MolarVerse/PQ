@@ -111,7 +111,7 @@ namespace input
 
         const auto setValue = [this](QMMethod value)
         {
-            _qmSettings->setQMMethodByUser(value);
+            _qmSettings->set_qmMethodByUser(value);
 
             switch (value)
             {
@@ -174,7 +174,7 @@ namespace input
         };
 
         const auto setValue = [this](const std::string &value)
-        { _externalQMSettings->setQMScriptByUser(value); };
+        { _externalQMSettings->set_qmScriptByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<std::string>{
@@ -195,7 +195,7 @@ namespace input
         };
 
         const auto setValue = [this](const std::string &value)
-        { _externalQMSettings->setQMScriptFullPathByUser(value); };
+        { _externalQMSettings->set_qmScriptFullPathByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<std::string>{
@@ -217,7 +217,7 @@ namespace input
         };
 
         const auto setValue = [this](double value)
-        { _qmSettings->setQMLoopTimeLimitByUser(value * s); };
+        { _qmSettings->set_qmLoopTimeLimitByUser(value * s); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<double>{
@@ -238,7 +238,7 @@ namespace input
         };
 
         const auto setValue = [this](bool value)
-        { _qmSettings->setUseDispersionCorrectionByUser(value); };
+        { _qmSettings->set_useDispersionCorrByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<bool>{
@@ -259,7 +259,7 @@ namespace input
         };
 
         const auto setValue = [this](bool value)
-        { _qmSettings->setRemoveNetForceByUser(value); };
+        { _qmSettings->set_removeNetForceByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<bool>{
@@ -280,7 +280,7 @@ namespace input
         };
 
         const auto setValue = [this](MaceModel value)
-        { _maceSettings->setMaceModelByUser(value); };
+        { _maceSettings->set_maceModelByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<MaceModel>{
@@ -301,7 +301,7 @@ namespace input
         };
 
         const auto setValue = [this](MaceMode value)
-        { _maceSettings->setMaceModeByUser(value); };
+        { _maceSettings->set_maceModeByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<MaceMode>{
@@ -322,7 +322,7 @@ namespace input
         };
 
         const auto setValue = [this](const std::string &value)
-        { _maceSettings->setMaceModelPathByUser(value); };
+        { _maceSettings->set_maceModelPathByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<std::string>{
@@ -401,7 +401,7 @@ namespace input
         };
 
         const auto setValue = [this](bool value)
-        { _dftbSettings->setUseThirdOrderDftbByUser(value); };
+        { _dftbSettings->set_useThirdOrderDftbByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<bool>{
@@ -424,7 +424,7 @@ namespace input
 
         const auto setValue =
             [this](const std::unordered_map<std::string, double> &value)
-        { _dftbSettings->setHubbardDerivsByUser(value); };
+        { _dftbSettings->set_hubbardDerivsByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<std::unordered_map<std::string, double>>{
@@ -446,7 +446,7 @@ namespace input
         };
 
         const auto setValue = [this](XtbMethod value)
-        { _xtbSettings->setXtbMethodByUser(value); };
+        { _xtbSettings->set_xtbMethodByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<XtbMethod>{
@@ -467,7 +467,7 @@ namespace input
         };
 
         const auto setValue = [this](const std::string &value)
-        { _fennolSettings->setFennolModelPathByUser(value); };
+        { _fennolSettings->set_fennolModelPathByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<std::string>{
@@ -489,7 +489,7 @@ namespace input
         };
 
         const auto setValue = [this](bool value)
-        { _fennolSettings->setUseGPUPreprocessingByUser(value); };
+        { _fennolSettings->set_useGPUPreprocessingByUser(value); };
 
         auto &key = _getRegistry().registerKey(
             KeyRegistry<bool>{
@@ -554,6 +554,6 @@ namespace input
                 break;
         }
 
-        _maceSettings->setMaceModelTypeByUser(modelTypeOpt.value());
+        _maceSettings->set_maceModelTypeByUser(modelTypeOpt.value());
     }
 }   // namespace input

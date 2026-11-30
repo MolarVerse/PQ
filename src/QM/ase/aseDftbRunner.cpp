@@ -54,9 +54,9 @@ namespace QM
 
             const pybind11::dict calculatorArgs;
 
-            calculatorArgs["slako_dir"] = dftbSettings.getSlakosPath().c_str();
+            calculatorArgs["slako_dir"] = dftbSettings.get_slakosPath().c_str();
 
-            if (qmSettings.useDispersionCorr())
+            if (qmSettings.get_useDispersionCorr())
             {
                 calculatorArgs["Hamiltonian_Dispersion"]            = "DftD3{";
                 calculatorArgs["Hamiltonian_Dispersion_Damping_a1"] = "0.746";
@@ -67,7 +67,7 @@ namespace QM
                 calculatorArgs["Hamiltonian_Dispersion_s8"] = "3.209";
             }
 
-            if (dftbSettings.useThirdOrderDftb())
+            if (dftbSettings.get_useThirdOrderDftb())
             {
                 const auto hubbDerivDict = dftbSettings.getHubbardDerivs();
                 if (!hubbDerivDict.has_value())

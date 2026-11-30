@@ -152,21 +152,21 @@ namespace input
         const DftbSettings& dftbSettings
     ) const
     {
-        if (!qmSettings.isQMMethodSetByUser())
+        if (!qmSettings.is_qmMethodSetByUser())
             throw exc::InputFileException(
                 "QM job selected but the \"qm_prog\" keyword has not been set"
             );
 
-        const auto qmMethod = qmSettings.getQMMethod();
+        const auto qmMethod = qmSettings.get_qmMethod();
 
         if (qmMethod == QMMethod::ASE_DFTBPLUS)
         {
-            if (dftbSettings.getSlakosType() == SlakosType::NONE)
+            if (dftbSettings.get_slakosType() == SlakosType::NONE)
                 throw exc::InputFileException(
                     "ASE-DFTB+ requires slakos to be 3ob, matsci, or custom"
                 );
 
-            if (dftbSettings.getSlakosType() == SlakosType::CUSTOM &&
+            if (dftbSettings.get_slakosType() == SlakosType::CUSTOM &&
                 !getKeywordSet("slakos_path"))
             {
                 throw exc::InputFileException(
@@ -175,9 +175,9 @@ namespace input
                 );
             }
 
-            auto useThirdOrder = dftbSettings.useThirdOrderDftb();
+            auto useThirdOrder = dftbSettings.get_useThirdOrderDftb();
 
-            if (dftbSettings.getSlakosType() == SlakosType::THREEOB &&
+            if (dftbSettings.get_slakosType() == SlakosType::THREEOB &&
                 !getKeywordSet("third_order"))
                 useThirdOrder = true;
 
@@ -190,7 +190,7 @@ namespace input
             }
 
             if (useThirdOrder &&
-                dftbSettings.getSlakosType() != SlakosType::THREEOB &&
+                dftbSettings.get_slakosType() != SlakosType::THREEOB &&
                 !getKeywordSet("hubbard_derivs"))
             {
                 throw exc::InputFileException(
@@ -212,8 +212,8 @@ namespace input
         if (qmMethod != QMMethod::MACE)
             return;
 
-        const auto modelType    = maceSettings.getMaceModelType();
-        const auto model        = maceSettings.getMaceModel();
+        const auto modelType    = maceSettings.get_maceModelType();
+        const auto model        = maceSettings.get_maceModel();
         const auto modelPathSet = getKeywordSet("mace_model_path");
 
         if (modelType != MaceModelType::MACE_MP && model != MaceModel::SMALL &&
@@ -264,7 +264,7 @@ namespace input
         const ThermostatSettings&    thermostatSettings
     ) const
     {
-        const auto thermostatType    = thermostatSettings.getThermostatType();
+        const auto thermostatType    = thermostatSettings.get_thermostatType();
         const auto targetTempDefined = getKeywordSet("temp");
         const auto startTempDefined  = getKeywordSet("start_temp");
         const auto endTempDefined    = getKeywordSet("end_temp");
@@ -295,7 +295,8 @@ namespace input
             }
         }
 
-        if (simBoxSettings.getInitializeVelocities() != InitVelocities::FALSE &&
+        if (simBoxSettings.get_initializeVelocities() !=
+                InitVelocities::FALSE &&
             !targetTempDefined && !startTempDefined && !endTempDefined)
             throw exc::InputFileException(
                 "Initializing velocities requires temp, start_temp, or end_temp"
@@ -331,7 +332,7 @@ namespace input
 
         // only an MD job has a time step
         if (isMDJobType(jobType) &&
-            timings.getTimeStep() > manostatSettings.get_tau())
+            timings.get_timeStep() > manostatSettings.get_tau())
         {
             throw exc::InputFileException(
                 "The timestep must not exceed the manostat relaxation time"

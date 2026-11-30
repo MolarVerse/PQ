@@ -196,17 +196,11 @@ namespace setup
 
             if (moleculeType.getExternalGlobalVDWTypes().size() != nAtoms)
             {
-                throw exc::UserInputException(
+                throw exc::InternalException(
                     std::format(
-                        "Ooooops! Something went wrong. Please check again "
-                        "your "
-                        "input files and please report this issue to the "
-                        "developers via "
-                        "https://github.com/Molarverse/PQ/issues.\n"
-                        "in simulationBoxSetup.cpp: setExternalVDWTypes()\n"
+                        "\nin simulationBoxSetup.cpp: setExternalVDWTypes()\n"
                         "Number of external VDW types ({}) does not match "
-                        "number "
-                        "of atoms ({}) in molecule type {}",
+                        "number of atoms ({}) in molecule type {}",
                         moleculeType.getExternalGlobalVDWTypes().size(),
                         nAtoms,
                         molType.toString()
@@ -343,7 +337,7 @@ namespace setup
         auto &simBox = _engine.get_simulationBox();
 
         const auto isDensitySet =
-            _engine.getSettings().simulationBoxSettings.isDensitySetByUser();
+            _engine.getSettings().simulationBoxSettings.is_densitySetByUser();
         const auto isBoxSet = simBox.wasBoxSetViaStartFile();
 
         if (!isDensitySet && !isBoxSet)
@@ -352,7 +346,7 @@ namespace setup
         if (!isBoxSet)
         {
             simBox.setDensity(
-                _engine.getSettings().simulationBoxSettings.getDensity()
+                _engine.getSettings().simulationBoxSettings.get_density()
             );
             const auto boxDim = simBox.calcBoxDimFromDensity();
             simBox.setBox(molsys::OrthorhombicBox(boxDim), isBoxSet);
@@ -368,7 +362,7 @@ namespace setup
         else
         {
             simBox.setDensity(
-                _engine.getSettings().simulationBoxSettings.getDensity()
+                _engine.getSettings().simulationBoxSettings.get_density()
             );
             const auto volume = simBox.getVolume();
             const auto density =
@@ -445,8 +439,8 @@ namespace setup
     void SimulationBoxSetup::initVelocities()
     {
         const auto initializeVelocities =
-            _engine.getSettings().simulationBoxSettings.getInitializeVelocities(
-            );
+            _engine.getSettings()
+                .simulationBoxSettings.get_initializeVelocities();
         if (initializeVelocities == InitVelocities::FALSE ||
             (initializeVelocities == InitVelocities::TRUE &&
              !getZeroVelocities()))
@@ -457,7 +451,7 @@ namespace setup
         };
         maxwellBoltzmann.initializeVelocities(
             _engine.get_simulationBox(),
-            _engine.getSettings().kinetics.getStartTemperature()
+            _engine.getSettings().kinetics.get_startTemperature()
         );
     }
 
@@ -566,8 +560,8 @@ namespace setup
         log.writeEmptyLine();
 
         const auto initVelocities =
-            _engine.getSettings().simulationBoxSettings.getInitializeVelocities(
-            );
+            _engine.getSettings()
+                .simulationBoxSettings.get_initializeVelocities();
 
         if (initVelocities == InitVelocities::TRUE && !getZeroVelocities())
         {
@@ -582,7 +576,7 @@ namespace setup
         }
 
         const auto startTemperature =
-            _engine.getSettings().kinetics.getStartTemperature();
+            _engine.getSettings().kinetics.get_startTemperature();
 
         const auto jobtype = _engine.getSettings().generalSettings.getJobtype();
 

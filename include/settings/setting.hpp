@@ -27,25 +27,28 @@
 #include <mstd/types.hpp>
 #include <optional>
 
-#define SETTING_DETAIL_CONST_GETTER(fn, member)                              \
-    [[nodiscard]] decltype(auto) fn() const noexcept(noexcept(member.get())) \
-    {                                                                        \
-        return member.get();                                                 \
+#define SETTING_GETTER(name)                 \
+    [[nodiscard]] decltype(auto) get##name() \
+        const noexcept(noexcept(name.get())) \
+    {                                        \
+        return name.get();                   \
     }
 
-#define SETTING_DETAIL_SETTER_BY_USER(fn, member)                             \
-    void fn(                                                                  \
-        ::mstd::detail::getter_t<std::remove_cvref_t<decltype(member.get())>> \
-            value                                                             \
-    ) noexcept(noexcept(member.setByUser(value)))                             \
-    {                                                                         \
-        member.setByUser(value);                                              \
+#define SETTING_SETTER_BY_USER(name)                                        \
+    void set##name##ByUser(                                                 \
+        ::mstd::detail::getter_t<std::remove_cvref_t<decltype(name.get())>> \
+            value                                                           \
+    ) noexcept(noexcept(name.setByUser(value)))                             \
+    {                                                                       \
+        name.setByUser(value);                                              \
     }
 
-#define SETTING_GETTER(name) SETTING_DETAIL_CONST_GETTER(get##name, name)
-
-#define SETTING_SETTER_BY_USER(name) \
-    SETTING_DETAIL_SETTER_BY_USER(set##name##ByUser, name)
+#define SETTING_IS_SET_BY_USER(name)                 \
+    [[nodiscard]] bool is##name##SetByUser()         \
+        const noexcept(noexcept(name.isSetByUser())) \
+    {                                                \
+        return name.isSetByUser();                   \
+    }
 
 #define SETTING_GETTER_AND_SETTER_BY_USER(name) \
     SETTING_GETTER(name)                        \
