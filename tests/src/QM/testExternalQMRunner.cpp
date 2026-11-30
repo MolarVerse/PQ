@@ -315,7 +315,7 @@ void ExternalQMRunnerTest::_setMoleculeChangedZone(bool changed)
 
 void ExternalQMRunnerTest::SetUp()
 {
-    _settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     _runner = std::make_unique<ExternalQMRunnerHarness>(
         _settings.qmSettings,
         _settings.externalQMSettings
@@ -324,7 +324,7 @@ void ExternalQMRunnerTest::SetUp()
         _settings.qmSettings,
         _settings.externalQMSettings
     );
-    _removeNetForce = _settings.qmSettings.getRemoveNetForce();
+    _removeNetForce = _settings.qmSettings.get_removeNetForce();
     _originalPath   = std::filesystem::current_path();
 
     const auto stamp =
@@ -334,8 +334,8 @@ void ExternalQMRunnerTest::SetUp()
     ASSERT_TRUE(std::filesystem::create_directory(_workPath));
     std::filesystem::current_path(_workPath);
 
-    _settings.qmSettings.setRemoveNetForceByUser(false);
-    _settings.qmSettings.setQMLoopTimeLimitByUser(0.0 * s);
+    _settings.qmSettings.set_removeNetForceByUser(false);
+    _settings.qmSettings.set_qmLoopTimeLimitByUser(0.0 * s);
     _settings.generalSettings.setJobtypeByUser(JobType::QM_MD);
 
     auto atom = std::make_shared<molsys::Atom>();
@@ -369,7 +369,7 @@ std::filesystem::path ExternalQMRunnerTest::_configureQuotedScript(
     const auto scriptFile = scriptDirectory / scriptName;
     writeFile(scriptFile.string(), "");
 
-    externalQMSettings.setQMScriptFullPathByUser(scriptFile.string());
+    externalQMSettings.set_qmScriptFullPathByUser(scriptFile.string());
     externalQMSettings.finalize();
 
     return scriptFile;
@@ -408,7 +408,7 @@ TEST_F(ExternalQMRunnerTest, propagatesCommandFailure)
 TEST_F(ExternalQMRunnerTest, quotesDftbCommandArguments)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     auto runner = CommandCaptureRunner<QM::DFTBPlusRunner>(
         settings.qmSettings,
         settings.externalQMSettings
@@ -435,7 +435,7 @@ TEST_F(ExternalQMRunnerTest, quotesDftbCommandArguments)
 TEST_F(ExternalQMRunnerTest, quotesPyscfCommandArguments)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::PYSCF);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
     auto runner = CommandCaptureRunner<QM::PySCFRunner>(
         settings.qmSettings,
         settings.externalQMSettings
@@ -459,7 +459,7 @@ TEST_F(ExternalQMRunnerTest, quotesPyscfCommandArguments)
 TEST_F(ExternalQMRunnerTest, quotesTurbomoleCommandArguments)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     auto runner = CommandCaptureRunner<QM::TurbomoleRunner>(
         settings.qmSettings,
         settings.externalQMSettings
@@ -507,7 +507,7 @@ TEST_F(ExternalQMRunnerTest, rejectsIncompleteForces)
     writeFile(_settings.fileSettings.get_qmForcesTempFile(), "0\n0 0\n");
 
     QMSettings settings;
-    settings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     EXPECT_THROW_MSG(
         _readForceFile(
             _simulationBox,
@@ -525,7 +525,7 @@ TEST_F(ExternalQMRunnerTest, rejectsNonFiniteForces)
     writeFile(_settings.fileSettings.get_qmForcesTempFile(), "0\nnan 0 0\n");
 
     QMSettings settings;
-    settings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     EXPECT_THROW_MSG(
         _readForceFile(
             _simulationBox,
@@ -547,7 +547,7 @@ TEST_F(ExternalQMRunnerTest, rejectsIncompleteCharges)
     writeFile(_settings.fileSettings.get_qmChargesTempFile(), "0\n");
 
     QMSettings settings;
-    settings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     EXPECT_THROW_MSG(
         _readChargeFile(
             _simulationBox,
@@ -564,7 +564,7 @@ TEST_F(ExternalQMRunnerTest, rejectsNonFiniteCharges)
     writeFile(_settings.fileSettings.get_qmChargesTempFile(), "nan\n");
 
     QMSettings settings;
-    settings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     EXPECT_THROW_MSG(
         _readChargeFile(
             _simulationBox,
@@ -655,7 +655,7 @@ TEST_F(ExternalQMRunnerTest, rejectsBiaxialPeriodicity)
 TEST_F(ExternalQMRunnerTest, dftbExecuteRejectsMissingScript)
 {
     const auto scriptDirectory = (_workPath / "no-such-directory").string();
-    _settings.externalQMSettings.setQMScriptFullPathByUser(
+    _settings.externalQMSettings.set_qmScriptFullPathByUser(
         scriptDirectory + "/this-script-does-not-exist.sh"
     );
     _settings.externalQMSettings.finalize();
@@ -678,10 +678,10 @@ TEST_F(ExternalQMRunnerTest, pyscfExecuteRejectsMissingScript)
     const auto scriptDirectory = (_workPath / "no-such-directory").string();
 
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::PYSCF);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
     auto runner =
         QM::PySCFRunner(settings.qmSettings, settings.externalQMSettings);
-    settings.externalQMSettings.setQMScriptFullPathByUser(
+    settings.externalQMSettings.set_qmScriptFullPathByUser(
         scriptDirectory + "/this-script-does-not-exist.py"
     );
     settings.externalQMSettings.finalize();
@@ -703,10 +703,10 @@ TEST_F(ExternalQMRunnerTest, turbomoleExecuteRejectsMissingScript)
     const auto scriptDirectory = (_workPath / "no-such-directory").string();
 
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     auto runner =
         QM::TurbomoleRunner(settings.qmSettings, settings.externalQMSettings);
-    settings.externalQMSettings.setQMScriptFullPathByUser(
+    settings.externalQMSettings.set_qmScriptFullPathByUser(
         scriptDirectory + "/this-script-does-not-exist.sh"
     );
     settings.externalQMSettings.finalize();
@@ -865,7 +865,7 @@ TEST_F(QMWriterTest, dftbCoordsOfAnIsolatedSystemUseTheClusterFlag)
 TEST_F(QMWriterTest, dftbCoordsOfAPeriodicSystemAppendTheCell)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     auto runner =
         PeriodicDftbRunner(settings.qmSettings, settings.externalQMSettings);
 
@@ -915,7 +915,7 @@ TEST_F(QMWriterTest, dftbWithoutPointChargesLeavesNoFile)
 TEST_F(QMWriterTest, dftbEnablesPointChargesOnlyForTheExecutionThatWroteThem)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     auto runner = CommandCaptureRunner<QM::DFTBPlusRunner>(
         settings.qmSettings,
         settings.externalQMSettings
@@ -955,7 +955,7 @@ TEST_F(QMWriterTest, dftbEnablesPointChargesOnlyForTheExecutionThatWroteThem)
 TEST_F(QMWriterTest, turbomoleCoordsAreInBohr)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     auto runner =
         QM::TurbomoleRunner(settings.qmSettings, settings.externalQMSettings);
 
@@ -982,7 +982,7 @@ TEST_F(QMWriterTest, turbomoleCoordsAreInBohr)
 TEST_F(QMWriterTest, turbomolePointChargesAreInBohrAndOnlyTheOuterShells)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     auto runner =
         QM::TurbomoleRunner(settings.qmSettings, settings.externalQMSettings);
     _addPointChargeMolecules();
@@ -1002,7 +1002,7 @@ TEST_F(QMWriterTest, turbomolePointChargesAreInBohrAndOnlyTheOuterShells)
 TEST_F(QMWriterTest, turbomoleWithoutPointChargesLeavesNoFile)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     auto runner =
         QM::TurbomoleRunner(settings.qmSettings, settings.externalQMSettings);
 
@@ -1020,7 +1020,7 @@ TEST_F(QMWriterTest, turbomoleWithoutPointChargesLeavesNoFile)
 TEST_F(QMWriterTest, pyscfCoordsAreAnXyzFile)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::PYSCF);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
     auto runner =
         QM::PySCFRunner(settings.qmSettings, settings.externalQMSettings);
 
@@ -1107,8 +1107,8 @@ namespace
 TEST_F(ExternalQMRunnerTest, timeoutThrowsAndStopsTheQMProcess)
 {
     Settings settings;
-    settings.qmSettings.setQMLoopTimeLimitByUser(1.0 * s);
-    settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    settings.qmSettings.set_qmLoopTimeLimitByUser(1.0 * s);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     auto runner =
         SlowExternalQMRunner{settings.qmSettings, settings.externalQMSettings};
 
@@ -1138,7 +1138,7 @@ TEST_F(ExternalQMRunnerTest, interruptStopsTheQMProcessAndPQ)
     const auto runAndInterrupt = []
     {
         Settings settings;
-        settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+        settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
 
         auto interrupt = std::jthread{
             []
@@ -1170,7 +1170,7 @@ TEST_F(ExternalQMRunnerTest, interruptStopsTheQMProcessAndPQ)
 TEST_F(QMWriterTest, orcaCoordsAreXyzInAngstrom)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::ORCA);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ORCA);
     auto runner =
         QM::OrcaRunner(settings.qmSettings, settings.externalQMSettings);
     _writeCoordsFile(runner, _simulationBox);
@@ -1185,7 +1185,7 @@ TEST_F(QMWriterTest, orcaCoordsAreXyzInAngstrom)
 TEST_F(QMWriterTest, orcaWritesCountChargeAndPositionOnlyForInactiveShells)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::ORCA);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ORCA);
     auto runner =
         QM::OrcaRunner(settings.qmSettings, settings.externalQMSettings);
     _addPointChargeMolecules();
@@ -1204,7 +1204,7 @@ TEST_F(QMWriterTest, orcaWritesCountChargeAndPositionOnlyForInactiveShells)
 TEST_F(QMWriterTest, orcaRemovesStalePointChargesWhenTheShellBecomesEmpty)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::ORCA);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ORCA);
     auto runner =
         QM::OrcaRunner(settings.qmSettings, settings.externalQMSettings);
     writeFile(settings.fileSettings.get_pointChargeFile(), "stale");
@@ -1221,7 +1221,7 @@ TEST_F(QMWriterTest, orcaRemovesStalePointChargesWhenTheShellBecomesEmpty)
 TEST_F(ExternalQMRunnerTest, orcaQuotesArgumentsAndResetsOnlyWhenRequired)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::ORCA);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ORCA);
     auto runner = CommandCaptureRunner<QM::OrcaRunner>(
         settings.qmSettings,
         settings.externalQMSettings
@@ -1280,10 +1280,10 @@ TEST_F(ExternalQMRunnerTest, orcaRejectsMissingScript)
     const auto scriptDirectory = (_workPath / "missing").string();
 
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::ORCA);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ORCA);
     auto runner =
         QM::OrcaRunner(settings.qmSettings, settings.externalQMSettings);
-    settings.externalQMSettings.setQMScriptFullPathByUser(
+    settings.externalQMSettings.set_qmScriptFullPathByUser(
         scriptDirectory + "/orca_rimp2.py"
     );
     settings.externalQMSettings.finalize();

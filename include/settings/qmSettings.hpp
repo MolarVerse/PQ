@@ -57,17 +57,13 @@ class MaceSettings
     static constexpr auto *_testModelTypeStr = "MACECalculator";
 
    public:
-    void setMaceModelByUser(MaceModel model);
-    void setMaceModelTypeByUser(MaceModelType model);
-    void setMaceModeByUser(MaceMode mode);
-    void setMaceModelPathByUser(const std::string &path);
+    SETTING_GETTER_AND_SETTER_BY_USER(_maceModel);
+    SETTING_GETTER_AND_SETTER_BY_USER(_maceModelType);
+    SETTING_GETTER_AND_SETTER_BY_USER(_maceMode);
+    SETTING_GETTER_AND_SETTER_BY_USER(_maceModelPath);
 
-    [[nodiscard]] MaceModel     getMaceModel() const;
-    [[nodiscard]] std::string   getMaceModelName() const;
-    [[nodiscard]] MaceModelType getMaceModelType() const;
-    [[nodiscard]] std::string   getMaceModelTypeName() const;
-    [[nodiscard]] MaceMode      getMaceMode() const;
-    [[nodiscard]] std::string   getMaceModelPath() const;
+    [[nodiscard]] std::string get_maceModelName() const;
+    [[nodiscard]] std::string get_maceModelTypeName() const;
 
     friend struct ::TestQMSetupAseUtil;
 };
@@ -82,15 +78,12 @@ class MaceSettings
 class FennolSettings
 {
    private:
-    Setting<std::string, "FennolModelPath"> _fennolModelPath{""};
-    Setting<bool, "UseGPUPreprocessing">    _useGPUPreprocessing{true};
+    Setting<std::string, "FennolModelPath">  _fennolModelPath{""};
+    Setting<bool, "get_useGPUPreprocessing"> _useGPUPreprocessing{true};
 
    public:
-    void setFennolModelPathByUser(const std::string &path);
-    void setUseGPUPreprocessingByUser(bool use);
-
-    [[nodiscard]] const std::string &getFennolModelPath() const;
-    [[nodiscard]] bool               useGPUPreprocessing() const;
+    SETTING_GETTER_AND_SETTER_BY_USER(_fennolModelPath);
+    SETTING_GETTER_AND_SETTER_BY_USER(_useGPUPreprocessing);
 };
 
 /**
@@ -115,18 +108,16 @@ class DftbSettings
     void setSlakosTypeByUser(SlakosType slakos);
     void setSlakosPathByUser(const std::string &path);
     void setSlakosTypeByUser(SlakosType slakos, bool resolveBuiltInPath);
-    void setUseThirdOrderDftbByUser(bool use);
-    void setHubbardDerivsByUser(
-        const std::unordered_map<std::string, double> &hubbardDerivs
-    );
 
-    [[nodiscard]] SlakosType         getSlakosType() const;
-    [[nodiscard]] const std::string &getSlakosPath() const;
-    [[nodiscard]] bool               useThirdOrderDftb() const;
     [[nodiscard]]
     std::optional<std::unordered_map<std::string, double>> getHubbardDerivs(
     ) const;
-    [[nodiscard]] bool isHubbardDerivsSetByUser() const;
+
+    SETTING_GETTER(_slakosType);
+    SETTING_GETTER(_slakosPath);
+    SETTING_GETTER_AND_SETTER_BY_USER(_useThirdOrderDftb);
+    SETTING_SETTER_BY_USER(_hubbardDerivs);
+    SETTING_IS_SET_BY_USER(_hubbardDerivs);
 };
 
 /**
@@ -143,8 +134,7 @@ class XtbSettings
    public:
     void finalize(ReferenceSettings &referenceSettings);
 
-    void                    setXtbMethodByUser(XtbMethod method);
-    [[nodiscard]] XtbMethod getXtbMethod() const;
+    SETTING_GETTER_AND_SETTER_BY_USER(_xtbMethod);
 };
 
 /**
@@ -163,11 +153,8 @@ class ExternalQMSettings
    public:
     void finalize();
 
-    void setQMScriptByUser(const std::string &script);
-    void setQMScriptFullPathByUser(const std::string &scriptFullPath);
-
-    [[nodiscard]] const std::string &getQMScript() const;
-    [[nodiscard]] const std::string &getQMScriptFullPath() const;
+    SETTING_GETTER_AND_SETTER_BY_USER(_qmScript);
+    SETTING_GETTER_AND_SETTER_BY_USER(_qmScriptFullPath);
 };
 
 /**
@@ -181,7 +168,7 @@ class QMSettings
    private:
     Setting<QMMethod, "QMMethod"> _qmMethod{QMMethod::NONE};
 
-    Setting<bool, "UseDispersionCorrection"> _useDispersionCorrection{false};
+    Setting<bool, "UseDispersionCorrection"> _useDispersionCorr{false};
     Setting<bool, "RemoveNetForce">          _removeNetForce{false};
 
     Setting<TimeMs, "QMLoopTimeLimit"> _qmLoopTimeLimit{
@@ -193,28 +180,12 @@ class QMSettings
 
     [[nodiscard]] bool isExternalQMRunner() const;
 
-    /***************************
-     * standard setter methods *
-     ***************************/
+    SETTING_GETTER_AND_SETTER_BY_USER(_qmMethod);
+    SETTING_GETTER_AND_SETTER_BY_USER(_useDispersionCorr);
+    SETTING_GETTER_AND_SETTER_BY_USER(_removeNetForce);
+    SETTING_GETTER_AND_SETTER_BY_USER(_qmLoopTimeLimit);
 
-    void setQMMethodByUser(QMMethod method);
-
-    void setUseDispersionCorrectionByUser(bool use);
-    void setRemoveNetForceByUser(bool removeNetForce);
-
-    void setQMLoopTimeLimitByUser(const TimeMs &time);
-
-    /***************************
-     * standard getter methods *
-     ***************************/
-
-    [[nodiscard]] QMMethod getQMMethod() const;
-    [[nodiscard]] bool     isQMMethodSetByUser() const;
-
-    [[nodiscard]] bool useDispersionCorr() const;
-    [[nodiscard]] bool getRemoveNetForce() const;
-
-    [[nodiscard]] const TimeMs &getQMLoopTimeLimit() const;
+    SETTING_IS_SET_BY_USER(_qmMethod);
 };
 
 #endif   // SETTINGS__QM_SETTINGS_HPP

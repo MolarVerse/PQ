@@ -973,7 +973,7 @@ TEST(InterWater, BruteForceAndCellListStrategiesExerciseHybridWaterRegions)
         settings.potentialSettings,
         0.0 / angstrom2
     );
-    settings.waterModelSettings.setWaterInterModelByUser(WaterInterModel::SPC);
+    settings.waterModelSettings.set_waterInterModelByUser(WaterInterModel::SPC);
 
     const auto coulomb = std::make_shared<pot::CoulombShiftedPotential>(
         settings.potentialSettings
@@ -1013,7 +1013,7 @@ TEST(InterWater, BruteForceAndCellListStrategiesExerciseHybridWaterRegions)
         settings.potentialSettings
     );
 
-    settings.waterModelSettings.setWaterInterModelByUser(
+    settings.waterModelSettings.set_waterInterModelByUser(
         WaterInterModel::SPC_E
     );
     auto simBoxCellList = makeHybridWaterBox();
@@ -1169,7 +1169,7 @@ namespace
             0.0 / angstrom2
         );
 
-        settings.waterModelSettings.setWaterInterModelByUser(
+        settings.waterModelSettings.set_waterInterModelByUser(
             WaterInterModel::SPC
         );
 
@@ -1530,7 +1530,7 @@ TEST(PotentialStrategies, BruteForceAndCellListGiveTheSameEnergiesAndForces)
     {
         if (withWaterModel)
         {
-            settings.waterModelSettings.setWaterInterModelByUser(
+            settings.waterModelSettings.set_waterInterModelByUser(
                 WaterInterModel::SPC
             );
         }
@@ -1655,7 +1655,7 @@ TEST(PotentialStrategies, HybridRegionsExerciseBruteForceAndCellList)
     EXPECT_NE(bruteForce.clone(), nullptr);
     EXPECT_NE(cellListPotential.clone(), nullptr);
 
-    settings.waterModelSettings.setWaterInterModelByUser(
+    settings.waterModelSettings.set_waterInterModelByUser(
         WaterInterModel::SPC_E
     );
     auto filteredBox      = makeHybridWaterBox();

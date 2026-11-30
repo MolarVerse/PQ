@@ -34,7 +34,7 @@ static constexpr std::uint64_t ITERATIONS = 20;
 int main()
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::PYSCF);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
     return benchQMRunner::run<QM::PySCFRunner>(
         settings,
         molsys::Periodicity::NON_PERIODIC,

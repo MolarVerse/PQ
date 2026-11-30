@@ -1,0 +1,1 @@
+- The dictionary converter of the input parser is generic: `Converter<std::unordered_map<std::string, V>>` parses `key:value,key:value` for every value type `V` that has a `Converter` (double, integers, bool, string, enums); floating point values must still be finite. `hubbard_derivs` keeps its syntax and messages (#1370).

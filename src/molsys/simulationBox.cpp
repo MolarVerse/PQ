@@ -260,6 +260,30 @@ namespace molsys
      *
      * @throw exc::RstFileException if molecule type not found
      */
+    const MoleculeType& SimulationBox::findMoleculeType(MolType molType) const
+    {
+        auto isMoleculeType = [molType](const auto& mol)
+        { return mol.getMoltype() == molType; };
+
+        const auto molecule =
+            std::ranges::find_if(_moleculeTypes, isMoleculeType);
+
+        if (molecule != _moleculeTypes.end())
+            return *molecule;
+
+        throw exc::RstFileException(
+            std::format("Molecule type {} not found", molType.toString())
+        );
+    }
+
+    /**
+     * @brief find moleculeType by moleculeType if size_t
+     *
+     * @param molType
+     * @return Molecule
+     *
+     * @throw exc::RstFileException if molecule type not found
+     */
     MoleculeType& SimulationBox::findMoleculeType(MolType molType)
     {
         auto isMoleculeType = [molType](const auto& mol)

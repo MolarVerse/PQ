@@ -91,9 +91,9 @@ void TestRingPolymerRestartFileReader::SetUp()
 {
     _settings = std::make_unique<Settings>();
     _settings->generalSettings.setJobtypeByUser(JobType::RING_POLYMER_QM_MD);
-    _settings->ringPolymerSettings.setNumberOfBeadsByUser(2);
+    _settings->ringPolymerSettings.set_numberOfBeadsByUser(2);
     _settings->fileSettings.set_rpmdStartFileByUser(FILE_NAME);
-    _settings->timings.setNumberOfStepsByUser(1);
+    _settings->timings.set_numberOfStepsByUser(1);
 
     _settings->finalize();
 
@@ -275,7 +275,6 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
     }
 
     out::RingPolymerRestartFileOutput writer(FILE_NAME);
-    writer.setFilename(FILE_NAME, true);
     writer.write(beads);
     writer.close();
 

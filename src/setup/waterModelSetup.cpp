@@ -123,21 +123,21 @@ namespace setup
 
         const auto waterModelSettings =
             _engine.getSettings().waterModelSettings;
-        if (waterModelSettings.getWaterIntraModel() != WaterIntraModel::NONE)
+        if (waterModelSettings.get_waterIntraModel() != WaterIntraModel::NONE)
             _checkTopologyFile();
 
         const auto geometry = waterModelSettings.getRigidWaterGeometry();
         if (geometry.has_value())
             _shakeSetupForRigidWater(geometry.value());
 
-        if (waterModelSettings.getWaterInterModel() != WaterInterModel::NONE)
+        if (waterModelSettings.get_waterInterModel() != WaterInterModel::NONE)
             _makeInterWater();
 
         _engine.getLogOutput().writeSetupInfo(
             std::format(
                 "Intramolecular water model: {}",
                 WaterIntraModelMeta::toString(
-                    waterModelSettings.getWaterIntraModel()
+                    waterModelSettings.get_waterIntraModel()
                 )
             )
         );
@@ -146,7 +146,7 @@ namespace setup
             std::format(
                 "Intermolecular water model: {}",
                 WaterInterModelMeta::toString(
-                    waterModelSettings.getWaterInterModel()
+                    waterModelSettings.get_waterInterModel()
                 )
             )
         );
@@ -199,7 +199,7 @@ namespace setup
                         _engine.getSettings().fileSettings.get_topologyFile(),
                         bondIndex,
                         WaterIntraModelMeta::toString(
-                            waterModelSettings.getWaterIntraModel()
+                            waterModelSettings.get_waterIntraModel()
                         )
                     )
                 );
@@ -237,7 +237,7 @@ namespace setup
                         _engine.getSettings().fileSettings.get_topologyFile(),
                         angleIndex,
                         WaterIntraModelMeta::toString(
-                            waterModelSettings.getWaterIntraModel()
+                            waterModelSettings.get_waterIntraModel()
                         )
                     )
                 );
@@ -264,7 +264,7 @@ namespace setup
         const auto &waterModelSettings =
             _engine.getSettings().waterModelSettings;
         const auto modelName = WaterInterModelMeta::toString(
-            waterModelSettings.getWaterInterModel()
+            waterModelSettings.get_waterInterModel()
         );
         const auto checkCharge = [&modelName](
                                      const molsys::Molecule &water,
@@ -367,7 +367,7 @@ namespace setup
 
         const auto &waterModelSettings =
             _engine.getSettings().waterModelSettings;
-        const auto intraModel = waterModelSettings.getWaterIntraModel();
+        const auto intraModel = waterModelSettings.get_waterIntraModel();
 
         switch (intraModel)
         {
@@ -426,7 +426,7 @@ namespace setup
         auto state = waterModel::InterWaterState();
 
         const auto model =
-            _engine.getSettings().waterModelSettings.getWaterInterModel();
+            _engine.getSettings().waterModelSettings.get_waterInterModel();
 
         switch (model)
         {

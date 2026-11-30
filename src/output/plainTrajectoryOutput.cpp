@@ -20,7 +20,7 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "trajectoryOutput.hpp"
+#include "plainTrajectoryOutput.hpp"
 
 #include <cstddef>
 #include <format>
@@ -64,14 +64,14 @@ namespace out
     /**
      * @brief write the text buffer to the file and flush
      */
-    void TrajectoryOutput::_flushBuffer()
+    void PlainTrajectoryOutput::_flushBuffer()
     {
         const auto text = _buffer.view();
-        _getFilePointer().write(
+        _getFilePointerAndOpen().write(
             text.data(),
             static_cast<std::streamsize>(text.size())
         );
-        _getFilePointer() << std::flush;
+        _getFilePointerAndOpen() << std::flush;
     }
 
     /**
@@ -79,12 +79,12 @@ namespace out
      *
      * @param frame
      */
-    void TrajectoryOutput::writeHeader(const Frame &frame)
+    void PlainTrajectoryOutput::writeHeader(const Frame &frame)
     {
         const auto &dimensions = frame.box->get_boxDimensions();
         const auto &angles     = frame.box->getBoxAngles();
 
-        _getFilePointer() << std::format(
+        _getFilePointerAndOpen() << std::format(
             "{}  {} {} {}  {} {} {}\n",
             frame.atoms.size(),
             dimensions[0].numerical_value_in(angstrom),
@@ -103,7 +103,7 @@ namespace out
      * @param step
      * @param includeMetadata whether to include metadata in the comment
      */
-    void TrajectoryOutput::writeXyz(
+    void PlainTrajectoryOutput::writeXyz(
         const Frame &frame,
         size_t       step,
         bool         includeMetadata
@@ -133,7 +133,7 @@ namespace out
      * @param includeMetadata whether to include metadata in the comment
      *
      */
-    void TrajectoryOutput::writeHybridCenterXyz(
+    void PlainTrajectoryOutput::writeHybridCenterXyz(
         const configurator::HybridConfigurator &configurator,
         size_t                                  step,
         bool                                    includeMetadata
@@ -144,7 +144,7 @@ namespace out
         constexpr char centerAtomName = defaults::INNER_REGION_CENTER_ATOM_NAME;
 
         // header line
-        _getFilePointer() << numberOfCenterAtoms << '\n';
+        _getFilePointerAndOpen() << numberOfCenterAtoms << '\n';
         _writeComment(step, includeMetadata);
 
         _buffer.clear();
@@ -164,7 +164,7 @@ namespace out
      * @param step
      * @param includeMetadata whether to include metadata in the comment
      */
-    void TrajectoryOutput::writeVelocities(
+    void PlainTrajectoryOutput::writeVelocities(
         const Frame &frame,
         size_t       step,
         bool         includeMetadata
@@ -198,7 +198,7 @@ namespace out
      * @param step
      * @param includeMetadata whether to include metadata in the comment
      */
-    void TrajectoryOutput::writeForces(
+    void PlainTrajectoryOutput::writeForces(
         const Frame &frame,
         size_t       step,
         bool         includeMetadata
@@ -232,7 +232,7 @@ namespace out
      * @param step
      * @param includeMetadata whether to include metadata in the comment
      */
-    void TrajectoryOutput::writeCharges(
+    void PlainTrajectoryOutput::writeCharges(
         const Frame &frame,
         size_t       step,
         bool         includeMetadata

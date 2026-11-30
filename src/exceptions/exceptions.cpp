@@ -20,24 +20,34 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "ringPolymerSettings.hpp"
+#include "exceptions.hpp"
 
-/**
- * @brief set number of beads for ring polymer md
- *
- * @param numberOfBeads
- */
-void RingPolymerSettings::setNumberOfBeadsByUser(size_t numberOfBeads)
+namespace exc
 {
-    _numberOfBeads.setByUser(numberOfBeads);
-}
+    /**
+     * @brief Constructs an InternalException with a message
+     *
+     * Appends a report hint to the provided message.
+     */
+    InternalException::InternalException(std::string_view message)
+        : BaseException(std::string(message) + std::string(_reportHint))
+    {
+    }
 
-/**
- * @brief get number of beads for ring polymer md
- *
- * @return size_t
- */
-size_t RingPolymerSettings::getNumberOfBeads() const
-{
-    return _numberOfBeads.get();
-}
+    /**
+     * @brief Constructs an InternalException with a message and an optional
+     * line number
+     *
+     * Appends a report hint to the provided message.
+     */
+    InternalException::InternalException(
+        std::string_view      message,
+        std::optional<size_t> lineNumber
+    )
+        : BaseException(
+              std::string(message) + std::string(_reportHint),
+              lineNumber
+          )
+    {
+    }
+}   // namespace exc

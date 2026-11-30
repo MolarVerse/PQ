@@ -28,8 +28,8 @@ TEST(TestReferenceSettings, NewlyConstructedHasNoReferenceOrBibtexFiles)
 {
     ReferenceSettings settings;
 
-    EXPECT_TRUE(settings.getReferenceFileNames().empty());
-    EXPECT_TRUE(settings.getBibtexFileNames().empty());
+    EXPECT_TRUE(settings.get_referenceFileNames().empty());
+    EXPECT_TRUE(settings.get_bibtexFileNames().empty());
 }
 
 TEST(TestReferenceSettings, AddReferenceFileAddsBothReferenceAndBibtexEntry)
@@ -39,9 +39,9 @@ TEST(TestReferenceSettings, AddReferenceFileAddsBothReferenceAndBibtexEntry)
     settings.addReferenceFile(ReferenceFiles::PQ_FILE);
 
     EXPECT_TRUE(
-        settings.getReferenceFileNames().contains(ReferenceFiles::PQ_FILE)
+        settings.get_referenceFileNames().contains(ReferenceFiles::PQ_FILE)
     );
-    EXPECT_TRUE(settings.getBibtexFileNames().contains(
+    EXPECT_TRUE(settings.get_bibtexFileNames().contains(
         std::string(ReferenceFiles::PQ_FILE) + ".bib"
     ));
 }
@@ -53,8 +53,8 @@ TEST(TestReferenceSettings, AddReferenceFileIsIdempotent)
     settings.addReferenceFile(ReferenceFiles::BERENDSEN_FILE);
     settings.addReferenceFile(ReferenceFiles::BERENDSEN_FILE);
 
-    EXPECT_EQ(settings.getReferenceFileNames().size(), 1);
-    EXPECT_EQ(settings.getBibtexFileNames().size(), 1);
+    EXPECT_EQ(settings.get_referenceFileNames().size(), 1);
+    EXPECT_EQ(settings.get_bibtexFileNames().size(), 1);
 }
 
 TEST(TestReferenceSettings, AddReferenceFileAccumulatesDistinctFiles)
@@ -65,13 +65,13 @@ TEST(TestReferenceSettings, AddReferenceFileAccumulatesDistinctFiles)
     settings.addReferenceFile(ReferenceFiles::BERENDSEN_FILE);
     settings.addReferenceFile(ReferenceFiles::DFTBPLUS_FILE);
 
-    const auto &referenceFiles = settings.getReferenceFileNames();
+    const auto &referenceFiles = settings.get_referenceFileNames();
     EXPECT_EQ(referenceFiles.size(), 3);
     EXPECT_TRUE(referenceFiles.contains(ReferenceFiles::VELOCITY_VERLET_FILE));
     EXPECT_TRUE(referenceFiles.contains(ReferenceFiles::BERENDSEN_FILE));
     EXPECT_TRUE(referenceFiles.contains(ReferenceFiles::DFTBPLUS_FILE));
 
-    const auto &bibtexFiles = settings.getBibtexFileNames();
+    const auto &bibtexFiles = settings.get_bibtexFileNames();
     EXPECT_EQ(bibtexFiles.size(), 3);
     EXPECT_TRUE(bibtexFiles.contains(
         std::string(ReferenceFiles::VELOCITY_VERLET_FILE) + ".bib"

@@ -52,7 +52,7 @@ TEST_F(TestParameterFileSection, processParameterSection)
     section.setFp(&file);
     size_t lineNumber = 1;
 
-    EXPECT_NO_THROW(section.process(lineElements, *_engine, lineNumber));
+    EXPECT_NO_THROW(section.process(lineElements, lineNumber, *_processData));
 
     EXPECT_EQ(lineNumber, 5);
 }
