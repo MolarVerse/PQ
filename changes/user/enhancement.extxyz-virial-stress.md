@@ -1,1 +1,1 @@
-- The extxyz trajectory (`traj_format = extxyz`) now writes the virial (kcal/mol) and the stress tensor (kcal/(mol Å³)) of every frame as `virial="..."` and `stress="..."` with 9 numbers each, the same values as the .vir and .stress files (#1406).
+- The extxyz trajectory (`traj_format = extxyz`) now writes the virial (kcal/mol) of every frame as `virial="..."` with 9 numbers, the same values as the .vir file; when the QM program returns a stress tensor (ASE based QM, periodic DFTB+) it also writes `stress="..."` in kcal/(mol Å³), the same values as the .stress file (#1406).

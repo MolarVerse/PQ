@@ -26,6 +26,7 @@
 #include <initializer_list>
 #include <ios>
 #include <ostream>
+#include <ranges>
 
 #include "box.hpp"
 #include "frame.hpp"
@@ -48,8 +49,8 @@ namespace out
      * @brief write one frame
      *
      * @details the comment line holds the cell vectors, the step, the
-     * potential energy, virial, stress and units=pq; atoms are written in
-     * molecule order
+     * potential energy, virial, stress (if the forces gave one) and units=pq;
+     * atoms are written in molecule order
      *
      * @param frame
      * @param step
@@ -90,9 +91,13 @@ namespace out
             );
         _buffer.append(" virial=");
         _appendTensor(frame.virial.numerical_value_in(kcal_per_mol));
-        _buffer.append(" stress=");
-        _appendTensor(frame.stress.numerical_value_in(kcal_per_mol / angstrom3)
-        );
+        if (frame.stress)
+        {
+            _buffer.append(" stress=");
+            _appendTensor(
+                frame.stress->numerical_value_in(kcal_per_mol / angstrom3)
+            );
+        }
         _buffer.append(" units=pq\n");
 
         for (const auto &atom : frame.atoms)
@@ -145,19 +150,15 @@ namespace out
      */
     void ExtxyzOutput::_appendTensor(const linalg::tensor3D &tensor)
     {
-        _buffer.put('"');
-        for (std::size_t row = 0; row < 3; ++row)
-        {
-            for (std::size_t col = 0; col < 3; ++col)
-            {
-                if (row + col > 0)
-                {
-                    _buffer.put(' ');
-                }
+        const auto values = tensor.toStdVector();
 
-                _buffer.scientific(tensor[row][col], 0, textFormat::PRECISION);
-            }
+        _buffer.put('"').scientific(values.front(), 0, textFormat::PRECISION);
+
+        for (const double value : values | std::views::drop(1))
+        {
+            _buffer.put(' ').scientific(value, 0, textFormat::PRECISION);
         }
+
         _buffer.put('"');
     }
 

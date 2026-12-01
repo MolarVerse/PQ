@@ -25,6 +25,7 @@
 
 #include <memory>
 #include <mstd/utils/members.hpp>
+#include <optional>
 #include <vector>
 
 #include "enums/virial.hpp"
@@ -108,8 +109,8 @@ namespace physicalData
 
         KineticEnergyVirialTensor _kinEnergyVirialTensor;
 
-        VirialPerMol _virial       = VirialPerMol::zero();
-        Stress       _stressTensor = Stress::zero();
+        VirialPerMol          _virial = VirialPerMol::zero();
+        std::optional<Stress> _stressTensor;
 
         EnergyPerMol _ringPolymerEnergy = EnergyPerMol::zero();
 

@@ -100,3 +100,31 @@ TEST_F(TestTrajectoryOutput, writeExtxyz)
     );
     EXPECT_FALSE(getline(file, line));
 }
+
+/**
+ * @brief MM forces give no stress tensor, so the comment has no stress key
+ *
+ */
+TEST_F(TestTrajectoryOutput, writeExtxyzWithoutStress)
+{
+    out::ExtxyzOutput output{"default.xyz"};
+
+    auto frame   = out::Frame{*_simulationBox};
+    frame.virial = linalg::tensor3D{2.0} * kcal_per_mol;
+
+    output.write(frame, 1);
+    output.close();
+
+    std::ifstream file("default.xyz");
+    std::string   line;
+
+    getline(file, line);
+    getline(file, line);
+    EXPECT_TRUE(line.ends_with(
+        R"(energy=0.0000000000 )"
+        R"(virial="2.00000000e+00 2.00000000e+00 2.00000000e+00 )"
+        R"(2.00000000e+00 2.00000000e+00 2.00000000e+00 )"
+        R"(2.00000000e+00 2.00000000e+00 2.00000000e+00" units=pq)"
+    ));
+    EXPECT_EQ(line.find("stress="), std::string::npos);
+}
