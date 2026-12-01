@@ -48,7 +48,8 @@ namespace out
      * @brief write one frame
      *
      * @details the comment line holds the cell vectors, the step, the
-     * potential energy and units=pq; atoms are written in molecule order
+     * potential energy, virial, stress and units=pq; atoms are written in
+     * molecule order
      *
      * @param frame
      * @param step
@@ -87,6 +88,11 @@ namespace out
                 0,
                 detail::ENERGY_PRECISION
             );
+        _buffer.append(" virial=");
+        _appendTensor(frame.virial.numerical_value_in(kcal_per_mol));
+        _buffer.append(" stress=");
+        _appendTensor(frame.stress.numerical_value_in(kcal_per_mol / angstrom3)
+        );
         _buffer.append(" units=pq\n");
 
         for (const auto &atom : frame.atoms)
@@ -130,6 +136,29 @@ namespace out
             static_cast<std::streamsize>(text.size())
         );
         _getFilePointerAndOpen() << std::flush;
+    }
+
+    /**
+     * @brief append a tensor as 9 quoted numbers in row-major order
+     *
+     * @param tensor
+     */
+    void ExtxyzOutput::_appendTensor(const linalg::tensor3D &tensor)
+    {
+        _buffer.put('"');
+        for (std::size_t row = 0; row < 3; ++row)
+        {
+            for (std::size_t col = 0; col < 3; ++col)
+            {
+                if (row + col > 0)
+                {
+                    _buffer.put(' ');
+                }
+
+                _buffer.scientific(tensor[row][col], 0, textFormat::PRECISION);
+            }
+        }
+        _buffer.put('"');
     }
 
 }   // namespace out

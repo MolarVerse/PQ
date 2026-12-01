@@ -26,6 +26,7 @@
 #include <cstddef>
 
 #include "output.hpp"
+#include "staticMatrix.hpp"
 #include "textBuffer.hpp"
 
 namespace out
@@ -45,6 +46,9 @@ namespace out
         using Output::Output;
 
         void write(const Frame &frame, size_t step);
+
+       private:
+        void _appendTensor(const linalg::tensor3D &tensor);
     };
 
 }   // namespace out

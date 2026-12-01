@@ -69,6 +69,8 @@ namespace out
         std::vector<Atom>            atoms;
         std::vector<ChainLink>       noseHooverChain;
         EnergyPerMol                 potentialEnergy = EnergyPerMol::zero();
+        VirialPerMol                 virial          = VirialPerMol::zero();
+        Stress                       stress          = Stress::zero();
 
         explicit Frame(const molsys::SimulationBox &simulationBox);
         Frame(

@@ -1,0 +1,1 @@
+- The extxyz trajectory (`traj_format = extxyz`) now writes the virial (kcal/mol) and the stress tensor (kcal/(mol Å³)) of every frame as `virial="..."` and `stress="..."` with 9 numbers each, the same values as the .vir and .stress files (#1406).

@@ -1,0 +1,1 @@
+- `out::Frame` carries the virial and stress tensor, `EngineOutput::writeFrame` takes the `PhysicalData` instead of the potential energy, and `ExtxyzOutput` writes both tensors row-major into the comment line (#1406).
