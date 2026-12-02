@@ -26,8 +26,10 @@
 #include <map>
 #include <string>
 
+#include "enums/rstMetaData.hpp"
 #include "exceptions.hpp"
 #include "settings.hpp"
+#include "stringUtilities.hpp"
 #include "thermostatSettings.hpp"
 #include "units/units.hpp"
 
@@ -126,8 +128,11 @@ namespace input::restartFile
     /**
      * @brief returns the keyword of the section
      *
-     * @return std::string "chi"
+     * @return std::string RestartFileNHKeyWord
      */
-    std::string NoseHooverSection::keyword() { return "chi"; }
+    std::string NoseHooverSection::keyword()
+    {
+        return utilities::toLowerCopy(std::string(RestartFileNHKeyWord));
+    }
 
 }   // namespace input::restartFile
