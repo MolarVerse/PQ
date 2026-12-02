@@ -28,7 +28,7 @@
 #include "box.hpp"
 #include "exceptions.hpp"
 #include "qmSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace QM
 {

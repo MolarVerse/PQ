@@ -29,7 +29,7 @@
 #include "lennardJonesPair.hpp"
 #include "morsePair.hpp"
 #include "potentialSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace
 {

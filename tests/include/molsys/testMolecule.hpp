@@ -29,7 +29,7 @@
 
 #include "atom.hpp"
 #include "molecule.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 class TestMolecule : public ::testing::Test
 {

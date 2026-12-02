@@ -29,7 +29,7 @@
 #include "hessianSettings.hpp"
 #include "testInputFileReader.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST_F(TestInputFileReader, parseHessianDisplacement)
 {

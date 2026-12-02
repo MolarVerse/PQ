@@ -32,7 +32,7 @@
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
 #include "thermostat.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 class TestThermostat : public ::testing::Test
 {

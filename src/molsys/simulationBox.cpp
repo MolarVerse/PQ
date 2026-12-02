@@ -30,8 +30,9 @@
 #include "orthorhombicBox.hpp"
 #include "randomNumberGenerator.hpp"
 #include "stlVector.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/temperature.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "vector3d/vector3dClass.hpp"
 
 namespace molsys

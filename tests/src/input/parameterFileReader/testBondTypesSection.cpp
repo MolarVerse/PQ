@@ -30,7 +30,7 @@
 #include "exceptions.hpp"
 #include "testParameterFileSection.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief test bonds section processing one line

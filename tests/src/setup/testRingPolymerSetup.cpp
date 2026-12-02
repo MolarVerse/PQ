@@ -41,8 +41,8 @@
 #include "ringPolymerqmmdEngine.hpp"
 #include "simulationBox.hpp"
 #include "testSetup.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 TEST_F(TestSetup, ringPolymerSetupPhysicalDataResizesBeads)
 {

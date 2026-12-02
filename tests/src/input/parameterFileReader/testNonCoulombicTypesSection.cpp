@@ -34,7 +34,7 @@
 #include "testNonCoulombPairUtils.hpp"
 #include "testParameterFileSection.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST_F(TestParameterFileSection, processSectionLennardJones)
 {

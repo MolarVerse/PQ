@@ -45,7 +45,7 @@
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "strongTypes.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 namespace

@@ -33,7 +33,7 @@
 #include "frame.hpp"
 #include "hybridConfigurator.hpp"
 #include "unitSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 namespace out
@@ -85,9 +85,9 @@ namespace out
         const auto &pqUnits = _get_unitSettings().getPQOutputUnits();
 
         const auto &dimensions =
-            toValue(frame.box->get_boxDimensions(), pqUnits.box);
+            toUnit(frame.box->get_boxDimensions(), pqUnits.box);
 
-        const auto &angles = toValue(frame.box->getBoxAngles(), pqUnits.angle);
+        const auto &angles = toUnit(frame.box->getBoxAngles(), pqUnits.angle);
 
         _getFilePointerAndOpen() << std::format(
             "{}  {} {} {}  {} {} {}\n",
@@ -125,7 +125,7 @@ namespace out
             appendFixedLine(
                 _buffer,
                 atom.name,
-                toValue(pos, _get_unitSettings().getPQOutputUnits().position)
+                toUnit(pos, _get_unitSettings().getPQOutputUnits().position)
             );
         }
 

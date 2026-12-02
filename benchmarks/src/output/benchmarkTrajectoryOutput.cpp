@@ -31,6 +31,7 @@
 #include "frame.hpp"
 #include "plainTrajectoryOutput.hpp"
 #include "simulationBox.hpp"
+#include "unitSettings.hpp"
 
 namespace
 {
@@ -69,7 +70,7 @@ namespace
         const out::Frame frame{simBox};
 
         {
-            out::PlainTrajectoryOutput output{fileName};
+            out::PlainTrajectoryOutput output{fileName, UnitSettings{}};
 
             std::size_t step = 0;
             for (auto _ : state) (output.*write)(frame, ++step, false);

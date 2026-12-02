@@ -29,7 +29,7 @@
 #include "keyRegistry.hpp"
 #include "rangeValidator.hpp"
 #include "resetKineticsSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input
 {

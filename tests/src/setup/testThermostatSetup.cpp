@@ -34,8 +34,8 @@
 #include "thermostatSettings.hpp"
 #include "thermostatSetup.hpp"
 #include "timingsSettings.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "velocityRescalingThermostat.hpp"
 
 namespace

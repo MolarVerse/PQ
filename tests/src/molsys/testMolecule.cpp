@@ -26,7 +26,7 @@
 #include "moleculeType.hpp"
 #include "orthorhombicBox.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST_F(TestMolecule, calculateCenterOfMass)
 {

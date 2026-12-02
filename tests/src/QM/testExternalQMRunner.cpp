@@ -37,8 +37,8 @@
 #include "hybridSettings.hpp"
 #include "orthorhombicBox.hpp"
 #include "settings.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "vector3d/vector3dClass.hpp"
 
 #if !defined(_WIN32)

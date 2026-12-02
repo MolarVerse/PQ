@@ -32,7 +32,8 @@
 #include "orthorhombicBox.hpp"
 #include "plainTrajectoryOutput.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/units.hpp"
 
 /**
  * @class TestTrajectoryOutput
@@ -53,8 +54,10 @@ class TestTrajectoryOutput : public ::testing::Test
 
 inline void TestTrajectoryOutput::SetUp()
 {
-    _trajectoryOutput =
-        std::make_unique<out::PlainTrajectoryOutput>("default.xyz");
+    _trajectoryOutput = std::make_unique<out::PlainTrajectoryOutput>(
+        "default.xyz",
+        UnitSettings{}
+    );
     _simulationBox = std::make_unique<molsys::SimulationBox>();
 
     molsys::OrthorhombicBox orthoBox{

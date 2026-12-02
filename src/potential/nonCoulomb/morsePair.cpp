@@ -24,7 +24,7 @@
 
 #include <cmath>
 
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace pot
 {

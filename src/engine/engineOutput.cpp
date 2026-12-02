@@ -66,15 +66,17 @@ namespace engine
      */
     EngineOutput::EngineOutput(
         const OutputFileSettings &outputFileSettings,
-        const ReferenceSettings  &referenceSettings
+        const ReferenceSettings  &referenceSettings,
+        const UnitSettings       &unitSettings
     )
         : _outputFileSettings(outputFileSettings),
           _energyOutput(outputFileSettings.getFileName(EnergyFile)),
           _instantEnergyOutput(outputFileSettings.getFileName(InstEnFile)),
           _infoOutput(outputFileSettings.getFileName(InfoFile)),
-          _trajOutput(outputFileSettings),
+          _trajOutput(outputFileSettings, unitSettings),
           _xyzHybridCenterOutput(
-              outputFileSettings.getFileName(HybridCenterFile)
+              outputFileSettings.getFileName(HybridCenterFile),
+              unitSettings
           ),
           _rstFileOutput(outputFileSettings.getFileName(RestartFile)),
           _logOutput(outputFileSettings.getFileName(LogFile)),

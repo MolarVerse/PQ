@@ -30,7 +30,7 @@
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
 #include "thermostatSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace thermostat
 {

@@ -27,7 +27,7 @@
 #include <utility>
 
 #include "coulombPotential.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace pot
 {

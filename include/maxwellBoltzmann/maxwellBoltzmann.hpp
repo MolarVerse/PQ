@@ -24,7 +24,8 @@
 #define MAXWELL_BOLTZMANN__MAXWELL_BOLTZMANN_HPP
 
 #include "randomNumberGenerator.hpp"
-#include "unit_types.hpp"
+#include "units/temperature.hpp"
+#include "units/unit_types.hpp"
 
 namespace molsys
 {

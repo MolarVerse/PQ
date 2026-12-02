@@ -36,7 +36,7 @@
 #include "defaults.hpp"
 #include "externalQMScripts.hpp"
 #include "jsonOutput.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "version.hpp"
 
 namespace cli::detail

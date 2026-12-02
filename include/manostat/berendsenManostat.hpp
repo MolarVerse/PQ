@@ -24,7 +24,7 @@
 #define MANOSTAT__BERENDSEN_MANOSTAT_HPP
 
 #include "manostat.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace manostat
 {

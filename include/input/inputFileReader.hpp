@@ -33,7 +33,7 @@
 #include "enums/jobtype.hpp"
 #include "enums/potential.hpp"
 #include "inputFileParser.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace engine
 {

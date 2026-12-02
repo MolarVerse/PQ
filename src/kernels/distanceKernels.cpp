@@ -23,7 +23,7 @@
 #include "distanceKernels.hpp"
 
 #include "simulationBox.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 /**
  * @brief calculate the squared distance between two particles

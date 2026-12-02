@@ -23,7 +23,7 @@
 #include <gtest/gtest.h>
 
 #include "hessianSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST(TestHessianSettings, setFilesAndDisplacement)
 {

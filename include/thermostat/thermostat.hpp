@@ -26,7 +26,8 @@
 #include <string>
 
 #include "enums/thermostat.hpp"
-#include "unit_types.hpp"
+#include "units/temperature.hpp"
+#include "units/unit_types.hpp"
 
 namespace physicalData
 {

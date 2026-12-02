@@ -27,7 +27,7 @@
 #include <mstd/enum.hpp>
 
 #include "setting.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 class ReferenceSettings;
 class WaterModelSettings;

@@ -26,9 +26,7 @@
 #include <cstddef>
 #include <initializer_list>
 #include <span>
-#include <string>
 #include <string_view>
-#include <utility>
 
 #include "atomicNumber.hpp"
 #include "box.hpp"
@@ -36,22 +34,11 @@
 #include "frame.hpp"
 #include "staticMatrix.hpp"
 #include "ulmWriter.hpp"
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/units.hpp"
 
 namespace out
 {
-    /**
-     * @brief ASE trajectory written to filename, opened by the first frame
-     *
-     * @param filename
-     */
-    AseTrajOutput::AseTrajOutput(std::string filename)
-        : Output(std::move(filename))
-    {
-    }
-
-    AseTrajOutput::~AseTrajOutput() = default;
-
     /**
      * @brief append one frame like ase.io.Trajectory.write and flush
      *
@@ -76,11 +63,15 @@ namespace out
             _addSystem(item, frame);
         }
 
+        const auto &units = _get_unitSettings().getAseOutputUnits();
+
         _buffer.clear();
         for (const auto &atom : frame.atoms)
         {
-            const auto position = frame.box->wrapPositionIntoBox(atom.position)
-                                      .numerical_value_in(angstrom);
+            const auto position = toUnit(
+                frame.box->wrapPositionIntoBox(atom.position),
+                units.position
+            );
             _buffer.insert(
                 _buffer.end(),
                 {position[0], position[1], position[2]}
@@ -88,20 +79,19 @@ namespace out
         }
         _addBuffer(item, "positions", {_nAtoms, 3});
 
-        const auto cell = linalg::transpose(frame.box->getBoxMatrix())
-                              .numerical_value_in(angstrom)
-                              .toStdVector();
+        const auto cell =
+            toUnit(linalg::transpose(frame.box->getBoxMatrix()), units.box)
+                .toStdVector();
         item.addMatrix("cell", std::span<const double, ulm::MATRIX_SIZE>{cell});
 
         _buffer.clear();
         for (const auto &atom : frame.atoms)
         {
-            const auto mass = atom.mass.numerical_value_in(g_per_mol);
+            const auto momentum =
+                toUnit(atom.mass * atom.velocity, units.momentum);
             for (std::size_t dim = 0; dim < 3; ++dim)
             {
-                _buffer.push_back(
-                    mass * atom.velocity[dim].numerical_value_in(sqrt(eV / amu))
-                );
+                _buffer.push_back(momentum[dim]);
             }
         }
         _addBuffer(item, "momenta", {_nAtoms, 3});
@@ -124,10 +114,10 @@ namespace out
         _buffer.clear();
         for (const auto &atom : frame.atoms)
         {
+            const auto force = toUnit(atom.force, units.force);
             for (std::size_t dim = 0; dim < 3; ++dim)
             {
-                const auto force = atom.force[dim] / avogadro_constant;
-                _buffer.push_back(force.numerical_value_in(eV / angstrom));
+                _buffer.push_back(force[dim]);
             }
         }
         _addBuffer(calculator, "forces", {_nAtoms, 3});

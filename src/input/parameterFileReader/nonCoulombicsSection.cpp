@@ -34,7 +34,7 @@
 #include "potentialSettings.hpp"
 #include "stringUtilities.hpp"
 #include "strongTypes.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input::parameterFile
 {

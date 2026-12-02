@@ -33,15 +33,14 @@
 
 #include <algorithm>
 #include <cmath>
+#include <format>
 #include <mstd/units.hpp>
+#include <type_traits>
 
+#include "mp-units/systems/si/units.h"
 #include "staticMatrix.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
-
-using Quantity   = mstd::quantity<mstd::units::one>;
-using Quantity3D = linalg::Vector3D<mstd::quantity<mstd::units::one>>;
-using QuantityTensor3D =
-    linalg::StaticMatrix3x3<mstd::quantity<mstd::units::one>>;
 
 using Angle   = mstd::quantity<mstd::units::rad>;
 using Angle3D = linalg::Vector3D<mstd::quantity<mstd::units::rad>>;
@@ -57,11 +56,6 @@ using PressureTensor3D = linalg::StaticMatrix3x3<
     mstd::quantity<mstd::units::pressure[mstd::units::Pa]>>;
 using Compressibility = mstd::quantity<
     mstd::units::compressibility[mstd::units::one / mstd::units::Pa]>;
-
-using Temperature =
-    mstd::units::quantity_point<mstd::units::temperature[mstd::units::K]>;
-using TemperatureDiff =
-    mstd::quantity<mstd::units::temperature[mstd::units::K]>;
 
 using Frequency =
     mstd::units::quantity<mstd::units::frequency[mstd::units::Hz]>;
@@ -186,23 +180,6 @@ using Density = mstd::quantity<mstd::units::kg / mstd::units::litre>;
 
 using Percent = mstd::quantity<mstd::units::percent>;
 
-[[nodiscard]]
-static inline Temperature toTemperature(double temperature)
-{
-    return mstd::units::point<mstd::units::K>(temperature);
-}
-
-[[nodiscard]]
-static inline Temperature scaleAbsTemp(Temperature absTemp, double scalar)
-{
-    return Temperature{absTemp.quantity_from_zero() * scalar};
-}
-
-[[nodiscard]]
-static inline Quantity tempRatio(Temperature absTemp, Temperature refTemp)
-{
-    return absTemp.quantity_from_zero() / refTemp.quantity_from_zero();
-}
 /**
  * @brief angle between two vectors of quantities (e.g. Pos3D x Pos3D)
  *

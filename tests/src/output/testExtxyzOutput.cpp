@@ -28,7 +28,7 @@
 #include "extxyzOutput.hpp"
 #include "frame.hpp"
 #include "testTrajectoryOutput.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief one frame in PQ units with cell, step and energy in the comment
@@ -36,7 +36,8 @@
  */
 TEST_F(TestTrajectoryOutput, writeExtxyz)
 {
-    out::ExtxyzOutput output{"default.xyz"};
+    UnitSettings      unitSettings;
+    out::ExtxyzOutput output{"default.xyz", unitSettings};
 
     auto frame            = out::Frame{*_simulationBox};
     frame.potentialEnergy = -1.5 * kcal_per_mol;

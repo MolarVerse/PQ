@@ -28,7 +28,7 @@
 #include <mstd/units/wave_number.hpp>
 
 #include "enums/convergence.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 /**
  * @brief namespace containing all default values

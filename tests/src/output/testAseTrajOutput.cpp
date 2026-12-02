@@ -41,7 +41,8 @@
 #include "simulationBox.hpp"
 #include "throwWithMessage.hpp"
 #include "ulmWriter.hpp"
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 namespace
@@ -195,7 +196,8 @@ TEST(TestAseTrajOutput, writesUlmFramesInAseUnits)
     const std::string filename = "testAseTrajOutput.ase.traj";
 
     {
-        out::AseTrajOutput output{filename};
+        const UnitSettings unitSettings{};
+        out::AseTrajOutput output{filename, unitSettings};
         output.write(makeFrame(3), 7);
         output.write(makeFrame(3), 8);
         output.close();
@@ -279,7 +281,8 @@ TEST(TestAseTrajOutput, writesNothingBeforeTheFirstFrame)
     const std::string filename = "testAseTrajOutputEmpty.ase.traj";
 
     {
-        out::AseTrajOutput output{filename};
+        const UnitSettings       unitSettings{};
+        const out::AseTrajOutput output{filename, unitSettings};
     }
 
     EXPECT_TRUE(readFile(filename).empty());
@@ -296,7 +299,8 @@ TEST(TestAseTrajOutput, throwsOnInvalidUse)
     const std::string filename = "testAseTrajOutputErrors.ase.traj";
 
     {
-        out::AseTrajOutput output{filename};
+        const UnitSettings unitSettings{};
+        out::AseTrajOutput output{filename, unitSettings};
         output.write(makeFrame(3), 0);
 
         EXPECT_THROW_MSG(

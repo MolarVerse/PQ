@@ -53,7 +53,7 @@
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "topologyReader.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace benchInputReaders
 {

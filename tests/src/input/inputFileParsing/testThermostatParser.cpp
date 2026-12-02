@@ -31,7 +31,7 @@
 #include "thermostatInputParser.hpp"
 #include "thermostatSettings.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests parsing the "temp" command

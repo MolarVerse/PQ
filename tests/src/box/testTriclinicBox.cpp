@@ -28,8 +28,8 @@
 #include "matrixNear.hpp"
 #include "staticMatrix/staticMatrix3x3Class.hpp"
 #include "triclinicBox.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "vectorNear.hpp"
 
 struct TestTriclinicBox

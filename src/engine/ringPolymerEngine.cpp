@@ -32,7 +32,7 @@
 #include "outputFileSettings.hpp"
 #include "physicalData.hpp"
 #include "timingsSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef WITH_MPI
 #include "mpi.hpp"

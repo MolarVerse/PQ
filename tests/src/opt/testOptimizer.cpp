@@ -31,7 +31,7 @@
 #include "simulationBox.hpp"
 #include "steepestDescent.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 namespace

@@ -34,7 +34,7 @@
 #include "qmSettings.hpp"
 #include "referenceSettings.hpp"
 #include "stringUtilities.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input
 {

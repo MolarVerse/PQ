@@ -3,8 +3,9 @@
 
 #include <mstd/units.hpp>
 
-#include "enums/outputQuantities.hpp"
 #include "setting.hpp"
+#include "units/unitVariants.hpp"
+#include "units/unit_types.hpp"
 
 /**
  * @brief Struct representing the output units for position, velocity, and
@@ -15,13 +16,14 @@
  */
 struct OutputUnits
 {
-    PositionUnit box;
-    PositionUnit position;
+    LengthUnit box;
+    LengthUnit position;
 
     VelocityUnit velocity;
     ForceUnit    force;
 
-    AngleUnit angle;
+    AngleUnit    angle;
+    MomentumUnit momentum;
 };
 
 /**
@@ -31,11 +33,60 @@ struct OutputUnits
  * used throughout the simulation unless explicitly overridden.
  */
 constexpr auto PQUnitDefaults = OutputUnits{
-    .box      = PositionUnit::angstrom,
-    .position = PositionUnit::angstrom,
-    .velocity = VelocityUnit::angstrom_per_s,
-    .force    = ForceUnit::kcal_per_mol_per_angstrom,
-    .angle    = AngleUnit::deg
+    .box      = UnitChoice<"Angstrom", mstd::units::angstrom>{},
+    .position = UnitChoice<"Angstrom", mstd::units::angstrom>{},
+    .velocity =
+        UnitChoice<"Angstrom s-1", mstd::units::angstrom / mstd::units::s>{},
+    .force = UnitChoice<
+        "kcal mol-1 Angstrom-1",
+        mstd::units::kcal / mstd::units::mol / mstd::units::angstrom>{},
+    .angle    = UnitChoice<"deg", mstd::units::deg>{},
+    .momentum = UnitChoice<
+        "g mol-1 Angstrom fs-1",
+        mstd::units::g / mstd::units::mol * mstd::units::angstrom /
+            mstd::units::fs>{},
+};
+
+/**
+ * @brief Default output units for ASE trajectory output.
+ *
+ * This constant defines the default units for position, velocity, and force
+ * used specifically for ASE trajectory output unless explicitly overridden.
+ */
+constexpr auto AseUnitDefaults = OutputUnits{
+    .box      = UnitChoice<"Angstrom", mstd::units::angstrom>{},
+    .position = UnitChoice<"Angstrom", mstd::units::angstrom>{},
+    .velocity =
+        UnitChoice<"Angstrom fs-1", mstd::units::angstrom / mstd::units::fs>{},
+    .force = UnitChoice<
+        "eV Angstrom-1",
+        mstd::units::electronvolt / mstd::units::angstrom>{},
+    .angle    = UnitChoice<"deg", mstd::units::deg>{},
+    .momentum = UnitChoice<
+        "sqrt(eV/amu) g mol-1",
+        sqrt(mstd::units::electronvolt / mstd::units::amu) * mstd::units::g /
+            mstd::units::mol>{},
+};
+
+/**
+ * @brief Default output units for H5MD trajectory output.
+ *
+ * This constant defines the default units for position, velocity, and force
+ * used specifically for H5MD trajectory output unless explicitly overridden.
+ */
+constexpr auto H5MDUnitDefaults = OutputUnits{
+    .box      = UnitChoice<"Angstrom", mstd::units::angstrom>{},
+    .position = UnitChoice<"Angstrom", mstd::units::angstrom>{},
+    .velocity =
+        UnitChoice<"Angstrom fs-1", mstd::units::angstrom / mstd::units::fs>{},
+    .force = UnitChoice<
+        "kcal mol-1 Angstrom-1",
+        mstd::units::kcal / mstd::units::mol / mstd::units::angstrom>{},
+    .angle    = UnitChoice<"deg", mstd::units::deg>{},
+    .momentum = UnitChoice<
+        "g mol-1 Angstrom fs-1",
+        mstd::units::g / mstd::units::mol * mstd::units::angstrom /
+            mstd::units::fs>{},
 };
 
 /**
@@ -47,15 +98,23 @@ constexpr auto PQUnitDefaults = OutputUnits{
 class UnitSettings
 {
    private:
-    Setting<OutputUnits> _outputUnits;
+    Setting<OutputUnits, "Output Units"> _outputUnits;
 
-    OutputUnits _pqOutputUnits = PQUnitDefaults;
+    OutputUnits _pqOutputUnits   = PQUnitDefaults;
+    OutputUnits _aseOutputUnits  = AseUnitDefaults;
+    OutputUnits _h5MDOutputUnits = H5MDUnitDefaults;
 
    public:
     SETTING_SETTER_BY_USER(_outputUnits);
 
     [[nodiscard]]
     OutputUnits getPQOutputUnits() const;
+
+    [[nodiscard]]
+    OutputUnits getAseOutputUnits() const;
+
+    [[nodiscard]]
+    OutputUnits getH5MDOutputUnits() const;
 };
 
 #endif   // SETTINGS__UNIT_SETTINGS_HPP

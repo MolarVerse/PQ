@@ -32,7 +32,7 @@
 #include "testRestartFileSection.hpp"
 #include "thermostatSettings.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST_F(TestNoseHooverSection, testKeyword)
 {

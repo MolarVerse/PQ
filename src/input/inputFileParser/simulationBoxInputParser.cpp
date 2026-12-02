@@ -28,7 +28,7 @@
 #include "potentialSettings.hpp"
 #include "rangeValidator.hpp"
 #include "simulationBoxSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input
 {
