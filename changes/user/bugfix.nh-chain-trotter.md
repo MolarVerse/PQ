@@ -1,0 +1,1 @@
+- The Nose-Hoover chain thermostat no longer blows up at a 2 fs time step when the start temperature is far from the target, for example when cooling water from 190 K to 100 K (#1411).

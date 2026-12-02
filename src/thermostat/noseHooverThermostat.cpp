@@ -22,8 +22,10 @@
 
 #include "noseHooverThermostat.hpp"
 
-#include <algorithm>
+#include <cmath>
 #include <cstddef>
+#include <mstd/units.hpp>
+#include <vector>
 
 #include "exceptions.hpp"
 #include "globalTimer.hpp"
@@ -93,50 +95,41 @@ namespace thermostat
     }
 
     /**
-     * @brief applies the Nose-Hoover thermostat on the forces
+     * @brief propagates the chain for the first half of the time step and
+     * scales the velocities
      *
-     * @details the Nose-Hoover thermostat is applied on the forces of the atoms
-     * after force calculation
-     *
-     * @param simulationBox simulation box containing all atoms
-     * @param targetTemperature The target temperature for the system
+     * @param simulationBox simulation box
+     * @param physicalData physical data
+     * @param targetTemperature target temperature
+     * @param timeStep time step
      */
-    void NoseHooverThermostat::applyThermostatOnForces(
-        molsys::SimulationBox &simulationBox,
-        const Temperature     &targetTemperature
+    void NoseHooverThermostat::applyThermostatHalfStep(
+        molsys::SimulationBox      &simulationBox,
+        physicalData::PhysicalData &physicalData,
+        const Temperature          &targetTemperature,
+        const Time                 &timeStep
     )
     {
-        auto _ = scopedTimer(TimerId::Thermostat, "Nose-Hoover - Forces");
+        auto _ = scopedTimer(TimerId::Thermostat, "Nose-Hoover - Half Step");
 
         _requireCoupling(simulationBox, targetTemperature);
 
-        const auto kT_target =
-            targetTemperature.quantity_from_zero() * gas_constant;
-
-        const auto degreesOfFreedom =
-            static_cast<double>(simulationBox.getDegreesOfFreedom());
-        const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
-        const auto couplingFreqSquared = (couplingFreq * couplingFreq);
-
-        auto factor =
-            _chi[0] * couplingFreqSquared / (kT_target * degreesOfFreedom);
-
-        auto applyNoseHoover = [factor](auto &atom)
-        { atom->addForce(-factor * atom->getVelocity() * atom->getMass()); };
-
-        std::ranges::for_each(simulationBox.getAtoms(), applyNoseHoover);
+        _propagateChain(
+            simulationBox,
+            physicalData,
+            targetTemperature,
+            0.5 * timeStep
+        );
     }
 
     /**
-     * @brief applies the Nose-Hoover thermostat on the velocities
+     * @brief propagates the chain for the second half of the time step,
+     * scales the velocities and stores the chain energies
      *
-     * @details the Nose-Hoover thermostat is applied on the velocities of the
-     * atoms after velocity integration
-     *
-     * @param simulationBox simulation box containing all atoms
+     * @param simulationBox simulation box
      * @param physicalData physical data
-     * @param targetTemperature The target temperature for the system
-     * @param timeStep the integration time step used for velocity updates
+     * @param targetTemperature target temperature
+     * @param timeStep time step
      */
     void NoseHooverThermostat::applyThermostat(
         molsys::SimulationBox      &simulationBox,
@@ -149,57 +142,144 @@ namespace thermostat
 
         _requireCoupling(simulationBox, targetTemperature);
 
-        physicalData.calculateTemperature(simulationBox);
+        _propagateChain(
+            simulationBox,
+            physicalData,
+            targetTemperature,
+            0.5 * timeStep
+        );
 
+        physicalData.calculateTemperature(simulationBox);
         setTemperature(physicalData.get_temperature());
 
         const auto degreesOfFreedom =
             static_cast<double>(simulationBox.getDegreesOfFreedom());
-
+        const auto thermalEnergyTarget =
+            targetTemperature.quantity_from_zero() * gas_constant;
         const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
         const auto couplingFreqSquared = couplingFreq * couplingFreq;
 
-        const auto thermalEnergy =
-            getTemperature().quantity_from_zero() * gas_constant;
-        const auto thermalEnergyTarget =
-            targetTemperature.quantity_from_zero() * gas_constant;
-
-        auto chiHelper =
-            (thermalEnergy - thermalEnergyTarget) * degreesOfFreedom;
-        chiHelper -=
-            _chi[0] * _chi[1] / thermalEnergyTarget * couplingFreqSquared;
-
-        _chi[0] += timeStep * chiHelper;
-
-        auto helpRatio = _chi[0] / (thermalEnergyTarget * degreesOfFreedom) *
-                         couplingFreqSquared;
-
-        _zeta[0]   += helpRatio * timeStep;
-        auto ratio  = helpRatio * _chi[0];
-
-        auto energyMomentum = ratio;
+        auto energyMomentum = _chi[0] * _chi[0] * couplingFreqSquared /
+                              (thermalEnergyTarget * degreesOfFreedom);
         auto energyFriction = degreesOfFreedom * _zeta[0];
 
         for (size_t i = 1; i < _chi.size() - 1; ++i)
         {
-            chiHelper  = ratio;
-            chiHelper -= thermalEnergyTarget;
-            chiHelper -= _chi[i] * _chi[i + 1] / thermalEnergyTarget *
-                         couplingFreqSquared;
-
-            _chi[i] += timeStep * chiHelper;
-
-            helpRatio  = _chi[i] / thermalEnergyTarget * couplingFreqSquared;
-            _zeta[i]  += helpRatio * timeStep;
-            ratio      = helpRatio * _chi[i];
-
-            energyMomentum += ratio;
+            energyMomentum +=
+                _chi[i] * _chi[i] * couplingFreqSquared / thermalEnergyTarget;
             energyFriction += _zeta[i];
         }
 
         physicalData.set_noseHooverMomentumEnergy(energyMomentum);
         physicalData.set_noseHooverFrictionEnergy(energyFriction);
     }
+
+    /**
+     * @brief propagates the chain over half a time step and scales the
+     * velocities
+     *
+     * @details Martyna-Tuckerman-Klein Trotter update with three
+     * Suzuki-Yoshida sub-steps (Mol. Phys. 87, 1117 (1996)). The chain
+     * momenta chi couple through exponential factors and the velocities are
+     * scaled, so a large time step or a large distance to the target
+     * temperature cannot make the update diverge. The masses are
+     * N_f kT / omega^2 for the first link and kT / omega^2 for the others.
+     *
+     * @param simulationBox simulation box
+     * @param physicalData physical data
+     * @param targetTemperature target temperature
+     * @param halfStep half of the time step
+     */
+    void NoseHooverThermostat::_propagateChain(
+        molsys::SimulationBox      &simulationBox,
+        physicalData::PhysicalData &physicalData,
+        const Temperature          &targetTemperature,
+        const Time                 &halfStep
+    )
+    {
+        physicalData.calculateTemperature(simulationBox);
+
+        const auto degreesOfFreedom =
+            static_cast<double>(simulationBox.getDegreesOfFreedom());
+        const auto thermalEnergyTarget =
+            targetTemperature.quantity_from_zero() * gas_constant;
+        const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
+        const auto couplingFreqSquared = couplingFreq * couplingFreq;
+        const auto linkMass      = thermalEnergyTarget / couplingFreqSquared;
+        const auto firstLinkMass = degreesOfFreedom * linkMass;
+        const auto length        = _chi.size() - 1;
+
+        EnergyPerMol kineticEnergyTwice =
+            degreesOfFreedom *
+            physicalData.get_temperature().quantity_from_zero() * gas_constant;
+
+        const auto mass = [&](size_t link)
+        { return link == 0 ? firstLinkMass : linkMass; };
+
+        const auto force = [&](size_t link) -> EnergyPerMol
+        {
+            if (link == 0)
+            {
+                return kineticEnergyTwice -
+                       degreesOfFreedom * thermalEnergyTarget;
+            }
+
+            return _chi[link - 1] * _chi[link - 1] / mass(link - 1) -
+                   thermalEnergyTarget;
+        };
+
+        const auto updateLink = [&](size_t link, const Time &subStep)
+        {
+            const auto factor =
+                mstd::exp(-0.25 * subStep * _chi[link + 1] / mass(link + 1));
+
+            _chi[link] = _chi[link] * factor * factor +
+                         0.5 * subStep * force(link) * factor;
+        };
+
+        const double outerWeight = 1.0 / (2.0 - std::cbrt(2.0));
+        const auto   weights     = std::vector<double>{
+            outerWeight,
+            1.0 - (2.0 * outerWeight),
+            outerWeight
+        };
+
+        double velocityScale = 1.0;
+
+        for (const auto weight : weights)
+        {
+            const auto subStep = weight * halfStep;
+
+            _chi[length - 1] += 0.5 * subStep * force(length - 1);
+
+            for (size_t link = length - 1; link-- > 0;)
+            {
+                updateLink(link, subStep);
+            }
+
+            const auto factor   = mstd::exp(-subStep * _chi[0] / mass(0));
+            velocityScale      *= factor;
+            kineticEnergyTwice *= factor * factor;
+
+            for (size_t link = 0; link < length; ++link)
+            {
+                _zeta[link] += subStep * _chi[link] / mass(link);
+            }
+
+            for (size_t link = 0; link + 1 < length; ++link)
+            {
+                updateLink(link, subStep);
+            }
+
+            _chi[length - 1] += 0.5 * subStep * force(length - 1);
+        }
+
+        for (const auto &atom : simulationBox.getAtoms())
+        {
+            atom->setVelocity(velocityScale * atom->getVelocity());
+        }
+    }
+
     /***************************
      *                         *
      * standard getter methods *

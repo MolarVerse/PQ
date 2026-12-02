@@ -1,0 +1,1 @@
+- The Nose-Hoover chain is now propagated with the Martyna-Tuckerman-Klein Trotter scheme (two half steps, three Suzuki-Yoshida sub-steps) and scales the velocities instead of adding a friction force; the Nose-Hoover reference data in `integration_tests/cgo.zip` is regenerated (#1411).
