@@ -779,14 +779,18 @@ TEST_F(TestThermostat, noseHooverStaysFiniteFarFromTarget)
     NoseHooverSettings noseHooverSettings;
     noseHooverSettings.set_nhCouplingFreqByUser(1.0e13 * Hz);
     const auto chis = std::map<size_t, Action>{
-        {0, 100.0 * kcal_per_mol * fs},
-        {1, 1.0 * kcal_per_mol * fs},
-        {2, 1.0 * kcal_per_mol * fs}
+        {0, 0.0 * kcal_per_mol * fs},
+        {1, 0.0 * kcal_per_mol * fs},
+        {2, 0.0 * kcal_per_mol * fs}
     };
     const auto zetas = std::map<size_t, Quantity>{{0, 0.0}, {1, 0.0}, {2, 0.0}};
     noseHooverSettings.set_chiByUser(chis);
     noseHooverSettings.set_zetaByUser(zetas);
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
+
+    // about 180 K, far from the 1 K target
+    for (auto &atom : _simulationBox->getAtoms())
+        atom->setVelocity(linalg::Vec3D(0.01, 0.01, 0.01) * angstrom / fs);
 
     const auto chiBefore  = thermostat.getChi();
     const auto zetaBefore = thermostat.getZeta();
@@ -1015,10 +1019,10 @@ TEST_F(TestThermostat, noseHooverHalfStepMatchesReference)
     const auto dof = static_cast<double>(_simulationBox->getDegreesOfFreedom());
     const auto gasConstant =
         (1.0 * gas_constant).numerical_value_in(kcal_per_mol / K);
-    const auto kT      = gasConstant * targetTemp;
-    const auto freqFs  = freq * 1.0e-15;
-    const auto mass    = dof * kT / (freqFs * freqFs);
-    const auto outer   = 1.0 / (2.0 - std::cbrt(2.0));
+    const auto thermalEnergy = gasConstant * targetTemp;
+    const auto freqFs        = freq * 1.0e-15;
+    const auto mass          = dof * thermalEnergy / (freqFs * freqFs);
+    const auto outer         = 1.0 / (2.0 - std::cbrt(2.0));
     const auto weights = std::vector<double>{outer, 1.0 - (2.0 * outer), outer};
     auto       twiceKinE = dof * gasConstant * startTemp;
     auto       chi       = chiStart;
@@ -1027,13 +1031,13 @@ TEST_F(TestThermostat, noseHooverHalfStepMatchesReference)
 
     for (const auto weight : weights)
     {
-        const auto subStep  = weight * 0.5 * timeStep;
-        chi                += 0.5 * subStep * (twiceKinE - (dof * kT));
-        const auto factor   = std::exp(-subStep * chi / mass);
-        scale              *= factor;
-        twiceKinE          *= factor * factor;
-        zeta               += subStep * chi / mass;
-        chi                += 0.5 * subStep * (twiceKinE - (dof * kT));
+        const auto subStep = weight * 0.5 * timeStep;
+        chi += 0.5 * subStep * (twiceKinE - (dof * thermalEnergy));
+        const auto factor  = std::exp(-subStep * chi / mass);
+        scale             *= factor;
+        twiceKinE         *= factor * factor;
+        zeta              += subStep * chi / mass;
+        chi += 0.5 * subStep * (twiceKinE - (dof * thermalEnergy));
     }
 
     const auto tolerance = 1.0e-10;
