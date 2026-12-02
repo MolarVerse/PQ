@@ -1,0 +1,1 @@
+- Restarting a Nose-Hoover run now reads back the exact `chi` values from the restart file, so a restarted run matches an uninterrupted one (#1414).
