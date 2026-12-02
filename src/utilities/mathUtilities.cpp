@@ -22,6 +22,7 @@
 
 #include "mathUtilities.hpp"
 
+#include "units.hpp"
 #include "vector3d.hpp"
 
 /**
@@ -78,4 +79,28 @@ bool utilities::compare(
 size_t utilities::kroneckerDelta(size_t lhs, size_t rhs)
 {
     return lhs == rhs ? 1 : 0;
+}
+
+/**
+ * @brief Computes the angle difference between two angles, optionally wrapping
+ * the result within [-π, π]
+ *
+ * @param AngleA The first angle
+ * @param AngleB The second angle
+ * @param wrap Whether to wrap the result within [-π, π]
+ * @return Angle The difference between the two angles
+ */
+Angle utilities::angleDifference(
+    const Angle &AngleA,
+    const Angle &AngleB,
+    bool         wrap
+)
+{
+    auto diff = AngleB - AngleA;
+    if (wrap)
+    {
+        while (diff > M_PI * rad) diff -= 2.0 * M_PI * rad;
+        while (diff < -M_PI * rad) diff += 2.0 * M_PI * rad;
+    }
+    return diff;
 }

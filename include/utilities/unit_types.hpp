@@ -156,13 +156,17 @@ using AngularMomentum3D = linalg::Vector3D<AngularMomentum>;
 using ForceConstant = mstd::quantity<
     mstd::units::kcal_per_mol / mstd::units::angstrom / mstd::units::angstrom>;
 
+template <typename Q>
+using ForceConstantFor = mstd::quantity<EnergyPerMol::unit / Q::unit / Q::unit>;
+
 using Hessian = std::vector<std::vector<ForceConstant>>;
 
 using ForceConstantPerTime =
     mstd::quantity<ForceConstant::unit / mstd::units::fs>;
 
-using AngleForceConstant = mstd::quantity<
-    mstd::units::kcal_per_mol / mstd::units::rad / mstd::units::rad>;
+using AngleForce = mstd::quantity<EnergyPerMol::unit / mstd::units::rad>;
+
+using AngleForceConstant = mstd::quantity<AngleForce::unit / mstd::units::rad>;
 
 using MassVelSquared = mstd::quantity<
     mstd::units::g / mstd::units::mol * mstd::units::angstrom *
