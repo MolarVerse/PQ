@@ -26,6 +26,7 @@
 
 #include <cmath>
 #include <memory>
+#include <type_traits>
 #include <vector>
 
 #include "berendsenThermostat.hpp"
@@ -773,33 +774,42 @@ TEST_F(TestThermostat, noseHooverThermostatType)
     EXPECT_EQ(thermostat.get_thermostatType(), ThermostatType::NOSE_HOOVER);
 }
 
-TEST_F(TestThermostat, noseHooverAppliesFiniteForceAndStateUpdates)
+TEST_F(TestThermostat, noseHooverStaysFiniteFarFromTarget)
 {
     NoseHooverSettings noseHooverSettings;
     noseHooverSettings.set_nhCouplingFreqByUser(1.0e13 * Hz);
     const auto chis = std::map<size_t, Action>{
-        {0, 0.1 * kcal_per_mol * s},
-        {1, 0.2 * kcal_per_mol * s},
-        {2, 0.3 * kcal_per_mol * s}
+        {0, 100.0 * kcal_per_mol * fs},
+        {1, 1.0 * kcal_per_mol * fs},
+        {2, 1.0 * kcal_per_mol * fs}
     };
     const auto zetas = std::map<size_t, Quantity>{{0, 0.0}, {1, 0.0}, {2, 0.0}};
     noseHooverSettings.set_chiByUser(chis);
     noseHooverSettings.set_zetaByUser(zetas);
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
 
-    thermostat.applyThermostatOnForces(*_simulationBox, toTemperature(300.0));
-    for (const auto &atom : _simulationBox->getAtoms())
-        for (size_t axis = 0; axis < 3; ++axis)
-            EXPECT_TRUE(isfinite(atom->getForce()[axis]));
-
     const auto chiBefore  = thermostat.getChi();
     const auto zetaBefore = thermostat.getZeta();
-    thermostat.applyThermostat(
-        *_simulationBox,
-        *_data,
-        toTemperature(300.0),
-        0.1 * fs
-    );
+
+    for (size_t step = 0; step < 200; ++step)
+    {
+        thermostat.applyThermostatHalfStep(
+            *_simulationBox,
+            *_data,
+            toTemperature(1.0),
+            2.0 * fs
+        );
+        thermostat.applyThermostat(
+            *_simulationBox,
+            *_data,
+            toTemperature(1.0),
+            2.0 * fs
+        );
+    }
+
+    for (const auto &atom : _simulationBox->getAtoms())
+        for (size_t axis = 0; axis < 3; ++axis)
+            EXPECT_TRUE(isfinite(atom->getVelocity()[axis]));
 
     EXPECT_TRUE(
         std::isfinite(
@@ -974,139 +984,100 @@ TEST_F(TestThermostat, velocityRescalingNoStochasticTermAtEquilibriumLimit)
 }
 
 /**
- * Independent re-implementation of one Nose-Hoover step in SI-time units.
+ * Independent re-implementation of one Trotter half step for a chain of one.
  */
-TEST_F(TestThermostat, noseHooverMatchesReferenceStep)
+TEST_F(TestThermostat, noseHooverHalfStepMatchesReference)
 {
     const auto targetTemp = 300.0;
-    const auto freq       = 1.0;
-    auto       chi        = std::vector<double>{0.1, 0.2, 0.3};
-    auto       zeta       = std::vector<double>{0.0, 0.0, 0.0};
+    const auto freq       = 1.0e13;
+    const auto timeStep   = 1.0;
+    const auto chiStart   = 100.0;
 
     NoseHooverSettings noseHooverSettings;
-    noseHooverSettings.set_nhChainLengthByUser(chi.size() - 1);
+    noseHooverSettings.set_nhChainLengthByUser(1);
     noseHooverSettings.set_nhCouplingFreqByUser(freq * Hz);
-    noseHooverSettings.set_chiByUser(
-        {{0, 0.1 * kcal_per_mol * s},
-         {1, 0.2 * kcal_per_mol * s},
-         {2, 0.3 * kcal_per_mol * s}}
-    );
-    noseHooverSettings.set_zetaByUser({{0, 0.0}, {1, 0.0}, {2, 0.0}});
+    noseHooverSettings.set_chiByUser({{0, chiStart * kcal_per_mol * fs}});
+    noseHooverSettings.set_zetaByUser({{0, 0.0}});
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
 
-    thermostat.applyThermostat(
+    _data->calculateTemperature(*_simulationBox);
+    const auto startTemp =
+        _data->get_temperature().quantity_from_zero().numerical_value_in(K);
+    const auto velocity = _simulationBox->getAtoms()[0]->getVelocity();
+
+    thermostat.applyThermostatHalfStep(
         *_simulationBox,
         *_data,
         toTemperature(targetTemp),
-        0.1 * fs
+        timeStep * fs
     );
 
-    const auto temperature = _data->get_temperature();
     const auto dof = static_cast<double>(_simulationBox->getDegreesOfFreedom());
-    const auto timeStep = 0.1e-15;
-    const auto freq2    = freq * freq;
-    const auto kineticEnergy =
-        (1.0 * gas_constant).numerical_value_in(kcal_per_mol / K) *
-        temperature.quantity_from_zero().numerical_value_in(K);
-    const auto eTar =
-        (1.0 * gas_constant).numerical_value_in(kcal_per_mol / K) * targetTemp;
+    const auto gasConstant =
+        (1.0 * gas_constant).numerical_value_in(kcal_per_mol / K);
+    const auto kT      = gasConstant * targetTemp;
+    const auto freqFs  = freq * 1.0e-15;
+    const auto mass    = dof * kT / (freqFs * freqFs);
+    const auto outer   = 1.0 / (2.0 - std::cbrt(2.0));
+    const auto weights = std::vector<double>{outer, 1.0 - (2.0 * outer), outer};
+    auto       twiceKinE = dof * gasConstant * startTemp;
+    auto       chi       = chiStart;
+    auto       zeta      = 0.0;
+    auto       scale     = 1.0;
 
-    auto chiTemp =
-        ((kineticEnergy - eTar) * dof) - (chi[0] * chi[1] / eTar * freq2);
-    chi[0]      += timeStep * chiTemp;
-    auto helper  = chi[0] / (eTar * dof) * freq2;
-    zeta[0]     += helper * timeStep;
-    auto ratio   = helper * chi[0];
-    auto eMom    = ratio;
-    auto eFri    = dof * zeta[0];
-    for (size_t i = 1; i < chi.size() - 1; ++i)
+    for (const auto weight : weights)
     {
-        chiTemp  = ratio - eTar - (chi[i] * chi[i + 1] / eTar * freq2);
-        chi[i]  += timeStep * chiTemp;
-        helper   = chi[i] / eTar * freq2;
-        zeta[i] += helper * timeStep;
-        ratio    = helper * chi[i];
-        eMom    += ratio;
-        eFri    += zeta[i];
+        const auto subStep  = weight * 0.5 * timeStep;
+        chi                += 0.5 * subStep * (twiceKinE - (dof * kT));
+        const auto factor   = std::exp(-subStep * chi / mass);
+        scale              *= factor;
+        twiceKinE          *= factor * factor;
+        zeta               += subStep * chi / mass;
+        chi                += 0.5 * subStep * (twiceKinE - (dof * kT));
     }
 
-    // the last reference entry is the hidden boundary term
-    ASSERT_EQ(thermostat.getChi().size(), chi.size() - 1);
-    ASSERT_EQ(thermostat.getZeta().size(), zeta.size() - 1);
-    for (size_t i = 0; i < chi.size() - 1; ++i)
+    const auto tolerance = 1.0e-10;
+    ASSERT_EQ(thermostat.getChi().size(), 1);
+    EXPECT_NEAR(
+        thermostat.getChi()[0].numerical_value_in(kcal_per_mol * fs),
+        chi,
+        tolerance * std::abs(chi)
+    );
+    EXPECT_NEAR(
+        thermostat.getZeta()[0].numerical_value_in(one),
+        zeta,
+        tolerance * std::abs(zeta)
+    );
+
+    using VelocityUnit      = std::remove_cvref_t<decltype(velocity[0])>;
+    const auto &newVelocity = _simulationBox->getAtoms()[0]->getVelocity();
+    for (size_t axis = 0; axis < 3; ++axis)
     {
-        EXPECT_DOUBLE_EQ(
-            thermostat.getChi()[i].numerical_value_in(kcal_per_mol * s),
-            chi[i]
-        );
-        EXPECT_DOUBLE_EQ(
-            thermostat.getZeta()[i].numerical_value_in(one),
-            zeta[i]
+        const auto expected =
+            scale * velocity[axis].numerical_value_in(VelocityUnit::unit);
+        EXPECT_NEAR(
+            newVelocity[axis].numerical_value_in(VelocityUnit::unit),
+            expected,
+            tolerance * std::abs(expected)
         );
     }
-    EXPECT_DOUBLE_EQ(
-        _data->get_noseHooverMomentumEnergy().numerical_value_in(kcal_per_mol),
-        eMom
-    );
-    EXPECT_DOUBLE_EQ(
-        _data->get_noseHooverFrictionEnergy().numerical_value_in(one),
-        eFri
-    );
-    EXPECT_EQ(thermostat.getTemperature(), temperature);
 }
 
-TEST_F(TestThermostat, noseHooverForceMatchesReference)
+TEST_F(TestThermostat, noseHooverLeavesForcesUnchanged)
 {
-    const auto targetTemp = 250.0;
-    const auto chi0       = 0.4;
-    const auto freq       = 2.0;
-
     NoseHooverSettings noseHooverSettings;
-    noseHooverSettings.set_nhCouplingFreqByUser(freq * Hz);
-    const auto chis = std::map<size_t, Action>{
-        {0, chi0 * kcal_per_mol * s},
-        {1, 0.2 * kcal_per_mol * s},
-        {2, 0.3 * kcal_per_mol * s}
-    };
-    const auto zetas = std::map<size_t, Quantity>{
-        {0, 0.0 * one},
-        {1, 0.0 * one},
-        {2, 0.0 * one}
-    };
-    noseHooverSettings.set_chiByUser(chis);
-    noseHooverSettings.set_zetaByUser(zetas);
+    noseHooverSettings.set_nhCouplingFreqByUser(1.0e13 * Hz);
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
 
-    for (auto &atom : _simulationBox->getAtoms())
-        atom->setForce(Force3D::zero());
-
-    thermostat.applyThermostatOnForces(
-        *_simulationBox,
-        toTemperature(targetTemp)
-    );
-
-    const auto dof = static_cast<double>(_simulationBox->getDegreesOfFreedom());
-    const auto thermalEnergy =
-        (1.0 * gas_constant).numerical_value_in(kcal_per_mol / K) * targetTemp *
-        kcal_per_mol;
-    const auto factor =
-        (chis.at(0) * (freq * Hz) * (freq * Hz)) / (thermalEnergy * dof);
-
+    auto forcesBefore = std::vector<Force3D>();
     for (const auto &atom : _simulationBox->getAtoms())
-    {
-        for (size_t axis = 0; axis < 3; ++axis)
-        {
-            const auto momentum = atom->getMass() * atom->getVelocity()[axis];
-            const auto expected = -factor * momentum;
+        forcesBefore.push_back(atom->getForce());
 
-            EXPECT_DOUBLE_EQ(
-                atom->getForce()[axis].numerical_value_in(
-                    kcal_per_mol / angstrom
-                ),
-                expected.numerical_value_in(kcal_per_mol / angstrom)
-            );
-        }
-    }
+    thermostat.applyThermostatOnForces(*_simulationBox, toTemperature(250.0));
+
+    const auto &atoms = _simulationBox->getAtoms();
+    for (size_t i = 0; i < atoms.size(); ++i)
+        EXPECT_EQ(atoms[i]->getForce(), forcesBefore[i]);
 }
 
 TEST_F(TestThermostat, noseHooverRejectsNegativeTargetTemperature)

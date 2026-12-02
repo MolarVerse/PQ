@@ -22,7 +22,6 @@
 
 #include "noseHooverThermostat.hpp"
 
-#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <mstd/units.hpp>
@@ -94,7 +93,6 @@ namespace thermostat
 
         _requireDegreesOfFreedom(simulationBox, "the Nose-Hoover thermostat");
     }
-
 
     /**
      * @brief propagates the chain for the first half of the time step and
@@ -207,9 +205,9 @@ namespace thermostat
             targetTemperature.quantity_from_zero() * gas_constant;
         const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
         const auto couplingFreqSquared = couplingFreq * couplingFreq;
-        const auto linkMass            = thermalEnergyTarget / couplingFreqSquared;
-        const auto firstLinkMass       = degreesOfFreedom * linkMass;
-        const auto length              = _chi.size() - 1;
+        const auto linkMass      = thermalEnergyTarget / couplingFreqSquared;
+        const auto firstLinkMass = degreesOfFreedom * linkMass;
+        const auto length        = _chi.size() - 1;
 
         EnergyPerMol kineticEnergyTwice =
             degreesOfFreedom *
@@ -242,7 +240,7 @@ namespace thermostat
         const double outerWeight = 1.0 / (2.0 - std::cbrt(2.0));
         const auto   weights     = std::vector<double>{
             outerWeight,
-            1.0 - 2.0 * outerWeight,
+            1.0 - (2.0 * outerWeight),
             outerWeight
         };
 
@@ -259,7 +257,7 @@ namespace thermostat
                 updateLink(link, subStep);
             }
 
-            const auto factor = mstd::exp(-subStep * _chi[0] / mass(0));
+            const auto factor   = mstd::exp(-subStep * _chi[0] / mass(0));
             velocityScale      *= factor;
             kineticEnergyTwice *= factor * factor;
 
