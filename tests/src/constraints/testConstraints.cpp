@@ -24,10 +24,12 @@
 
 #include <gtest/gtest.h>
 
+#include <cmath>
 #include <cstddef>
 #include <utility>
 #include <vector>
 
+#include "enums/virial.hpp"
 #include "exceptions.hpp"
 #include "gmock/gmock.h"
 #include "testSettings.hpp"
@@ -425,4 +427,161 @@ TEST_F(TestConstraints, applyRattleNotConvergedDeactivated)
     _constraints->calculateConstraintBondRefs(*_box);
 
     EXPECT_NO_THROW(_constraints->applyRattle(*_box));
+}
+
+/**
+ * SHAKE gives atom 1 the impulse dp over half a step, so the atomic virial is
+ * r_12 (x) dp / dt with r_12 the bond vector before SHAKE.
+ */
+TEST_F(TestConstraints, calculateVirialAfterShakeInOneMolecule)
+{
+    const auto settings =
+        testSettings::make<ConstraintSettings>()
+            .with(&ConstraintSettings::set_shakeMaxIterByUser, 1000)
+            .with(&ConstraintSettings::set_shakeToleranceByUser, 1.0e-10)
+            .apply([](auto &config) { config.activateShakeByUser(); })
+            .build();
+    auto simulationBox = _makeDimerBox();
+    auto &molecule     = simulationBox->getMolecules()[0];
+
+    constraints::Constraints constraints(settings);
+    constraints.addBondConstraint(constraints::BondConstraint(
+        &molecule,
+        &molecule,
+        AtomIndex{0},
+        AtomIndex{1},
+        1.0 * angstrom
+    ));
+    constraints.calculateConstraintBondRefs(*simulationBox);
+
+    const auto bondVector =
+        molecule.getAtomPosition(AtomIndex{0}) -
+        molecule.getAtomPosition(AtomIndex{1});
+    const auto velocityBefore = molecule.getAtomVelocity(AtomIndex{0});
+    const auto timeStep       = 2.0 * fs;
+
+    constraints.applyShake(*simulationBox, timeStep);
+
+    const auto impulse = molecule.getAtomMass(AtomIndex{0}) *
+                         (molecule.getAtomVelocity(AtomIndex{0}) -
+                          velocityBefore);
+    auto expected = VirialPerMol::zero();
+    expected += tensorProduct(bondVector, impulse) / timeStep;
+
+    const auto atomic =
+        constraints.calculateVirial(VirialType::ATOMIC, timeStep);
+    const auto molecular =
+        constraints.calculateVirial(VirialType::MOLECULAR, timeStep);
+
+    EXPECT_NE(expected[0][0].numerical_value_in(kcal_per_mol), 0.0);
+
+    for (size_t row = 0; row < 3; ++row)
+    {
+        for (size_t col = 0; col < 3; ++col)
+        {
+            EXPECT_NEAR(
+                atomic[row][col].numerical_value_in(kcal_per_mol),
+                expected[row][col].numerical_value_in(kcal_per_mol),
+                1e-9 * std::abs(expected[0][0].numerical_value_in(kcal_per_mol))
+            );
+            EXPECT_EQ(molecular[row][col].numerical_value_in(kcal_per_mol), 0.0);
+        }
+    }
+}
+
+/**
+ * A bond between two molecules counts for the molecular virial with the
+ * vector between the centers of mass.
+ */
+TEST_F(TestConstraints, calculateVirialAfterShakeBetweenMolecules)
+{
+    const auto settings =
+        testSettings::make<ConstraintSettings>()
+            .with(&ConstraintSettings::set_shakeMaxIterByUser, 1000)
+            .with(&ConstraintSettings::set_shakeToleranceByUser, 1.0e-10)
+            .apply([](auto &config) { config.activateShakeByUser(); })
+            .build();
+    auto  simulationBox = _makeTwoMoleculeDimerBox();
+    auto &molecules     = simulationBox->getMolecules();
+
+    constraints::Constraints constraints(settings);
+    constraints.addBondConstraint(constraints::BondConstraint(
+        &molecules[0],
+        &molecules[1],
+        AtomIndex{0},
+        AtomIndex{0},
+        1.0 * angstrom
+    ));
+    constraints.calculateConstraintBondRefs(*simulationBox);
+
+    const auto centerOfMassVector =
+        molecules[0].getCenterOfMass() - molecules[1].getCenterOfMass();
+    const auto velocityBefore = molecules[0].getAtomVelocity(AtomIndex{0});
+    const auto timeStep       = 2.0 * fs;
+
+    constraints.applyShake(*simulationBox, timeStep);
+
+    const auto impulse = molecules[0].getAtomMass(AtomIndex{0}) *
+                         (molecules[0].getAtomVelocity(AtomIndex{0}) -
+                          velocityBefore);
+    auto expected = VirialPerMol::zero();
+    expected += tensorProduct(centerOfMassVector, impulse) / timeStep;
+
+    const auto molecular =
+        constraints.calculateVirial(VirialType::MOLECULAR, timeStep);
+
+    EXPECT_NE(expected[0][0].numerical_value_in(kcal_per_mol), 0.0);
+
+    for (size_t row = 0; row < 3; ++row)
+    {
+        for (size_t col = 0; col < 3; ++col)
+        {
+            EXPECT_NEAR(
+                molecular[row][col].numerical_value_in(kcal_per_mol),
+                expected[row][col].numerical_value_in(kcal_per_mol),
+                1e-9 * std::abs(expected[0][0].numerical_value_in(kcal_per_mol))
+            );
+        }
+    }
+}
+
+/**
+ * Each step starts from zero: a second SHAKE on a bond that already has its
+ * length adds no virial.
+ */
+TEST_F(TestConstraints, calculateVirialStartsFromZeroEachStep)
+{
+    const auto settings =
+        testSettings::make<ConstraintSettings>()
+            .with(&ConstraintSettings::set_shakeMaxIterByUser, 1000)
+            .with(&ConstraintSettings::set_shakeToleranceByUser, 1.0e-10)
+            .apply([](auto &config) { config.activateShakeByUser(); })
+            .build();
+    auto  simulationBox = _makeDimerBox();
+    auto &molecule      = simulationBox->getMolecules()[0];
+
+    constraints::Constraints constraints(settings);
+    constraints.addBondConstraint(constraints::BondConstraint(
+        &molecule,
+        &molecule,
+        AtomIndex{0},
+        AtomIndex{1},
+        1.0 * angstrom
+    ));
+    constraints.calculateConstraintBondRefs(*simulationBox);
+    constraints.applyShake(*simulationBox, 2.0 * fs);
+
+    constraints.calculateConstraintBondRefs(*simulationBox);
+    constraints.applyShake(*simulationBox, 2.0 * fs);
+
+    const auto atomic =
+        constraints.calculateVirial(VirialType::ATOMIC, 2.0 * fs);
+
+    for (size_t row = 0; row < 3; ++row)
+    {
+        for (size_t col = 0; col < 3; ++col)
+        {
+            EXPECT_EQ(atomic[row][col].numerical_value_in(kcal_per_mol), 0.0);
+        }
+    }
 }
