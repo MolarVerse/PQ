@@ -441,32 +441,33 @@ TEST_F(TestConstraints, calculateVirialAfterShakeInOneMolecule)
             .with(&ConstraintSettings::set_shakeToleranceByUser, 1.0e-10)
             .apply([](auto &config) { config.activateShakeByUser(); })
             .build();
-    auto simulationBox = _makeDimerBox();
-    auto &molecule     = simulationBox->getMolecules()[0];
+    auto  simulationBox = _makeDimerBox();
+    auto &molecule      = simulationBox->getMolecules()[0];
 
     constraints::Constraints constraints(settings);
-    constraints.addBondConstraint(constraints::BondConstraint(
-        &molecule,
-        &molecule,
-        AtomIndex{0},
-        AtomIndex{1},
-        1.0 * angstrom
-    ));
+    constraints.addBondConstraint(
+        constraints::BondConstraint(
+            &molecule,
+            &molecule,
+            AtomIndex{0},
+            AtomIndex{1},
+            1.0 * angstrom
+        )
+    );
     constraints.calculateConstraintBondRefs(*simulationBox);
 
-    const auto bondVector =
-        molecule.getAtomPosition(AtomIndex{0}) -
-        molecule.getAtomPosition(AtomIndex{1});
+    const auto bondVector = molecule.getAtomPosition(AtomIndex{0}) -
+                            molecule.getAtomPosition(AtomIndex{1});
     const auto velocityBefore = molecule.getAtomVelocity(AtomIndex{0});
     const auto timeStep       = 2.0 * fs;
 
     constraints.applyShake(*simulationBox, timeStep);
 
-    const auto impulse = molecule.getAtomMass(AtomIndex{0}) *
-                         (molecule.getAtomVelocity(AtomIndex{0}) -
-                          velocityBefore);
-    auto expected = VirialPerMol::zero();
-    expected += tensorProduct(bondVector, impulse) / timeStep;
+    const auto impulse =
+        molecule.getAtomMass(AtomIndex{0}) *
+        (molecule.getAtomVelocity(AtomIndex{0}) - velocityBefore);
+    auto expected  = VirialPerMol::zero();
+    expected      += tensorProduct(bondVector, impulse) / timeStep;
 
     const auto atomic =
         constraints.calculateVirial(VirialType::ATOMIC, timeStep);
@@ -484,7 +485,10 @@ TEST_F(TestConstraints, calculateVirialAfterShakeInOneMolecule)
                 expected[row][col].numerical_value_in(kcal_per_mol),
                 1e-9 * std::abs(expected[0][0].numerical_value_in(kcal_per_mol))
             );
-            EXPECT_EQ(molecular[row][col].numerical_value_in(kcal_per_mol), 0.0);
+            EXPECT_EQ(
+                molecular[row][col].numerical_value_in(kcal_per_mol),
+                0.0
+            );
         }
     }
 }
@@ -505,13 +509,15 @@ TEST_F(TestConstraints, calculateVirialAfterShakeBetweenMolecules)
     auto &molecules     = simulationBox->getMolecules();
 
     constraints::Constraints constraints(settings);
-    constraints.addBondConstraint(constraints::BondConstraint(
-        &molecules[0],
-        &molecules[1],
-        AtomIndex{0},
-        AtomIndex{0},
-        1.0 * angstrom
-    ));
+    constraints.addBondConstraint(
+        constraints::BondConstraint(
+            molecules.data(),
+            &molecules[1],
+            AtomIndex{0},
+            AtomIndex{0},
+            1.0 * angstrom
+        )
+    );
     constraints.calculateConstraintBondRefs(*simulationBox);
 
     const auto centerOfMassVector =
@@ -521,11 +527,11 @@ TEST_F(TestConstraints, calculateVirialAfterShakeBetweenMolecules)
 
     constraints.applyShake(*simulationBox, timeStep);
 
-    const auto impulse = molecules[0].getAtomMass(AtomIndex{0}) *
-                         (molecules[0].getAtomVelocity(AtomIndex{0}) -
-                          velocityBefore);
-    auto expected = VirialPerMol::zero();
-    expected += tensorProduct(centerOfMassVector, impulse) / timeStep;
+    const auto impulse =
+        molecules[0].getAtomMass(AtomIndex{0}) *
+        (molecules[0].getAtomVelocity(AtomIndex{0}) - velocityBefore);
+    auto expected  = VirialPerMol::zero();
+    expected      += tensorProduct(centerOfMassVector, impulse) / timeStep;
 
     const auto molecular =
         constraints.calculateVirial(VirialType::MOLECULAR, timeStep);
@@ -561,13 +567,15 @@ TEST_F(TestConstraints, calculateVirialStartsFromZeroEachStep)
     auto &molecule      = simulationBox->getMolecules()[0];
 
     constraints::Constraints constraints(settings);
-    constraints.addBondConstraint(constraints::BondConstraint(
-        &molecule,
-        &molecule,
-        AtomIndex{0},
-        AtomIndex{1},
-        1.0 * angstrom
-    ));
+    constraints.addBondConstraint(
+        constraints::BondConstraint(
+            &molecule,
+            &molecule,
+            AtomIndex{0},
+            AtomIndex{1},
+            1.0 * angstrom
+        )
+    );
     constraints.calculateConstraintBondRefs(*simulationBox);
     constraints.applyShake(*simulationBox, 2.0 * fs);
 

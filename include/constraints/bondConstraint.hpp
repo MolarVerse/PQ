@@ -85,8 +85,8 @@ namespace constraints
          * standard getter methods *
          ***************************/
 
-        [[nodiscard]] const Distance &getTargetBondLength() const;
-        [[nodiscard]] const Pos3D    &getShakeDistanceRef() const;
+        [[nodiscard]] const Distance   &getTargetBondLength() const;
+        [[nodiscard]] const Pos3D      &getShakeDistanceRef() const;
         [[nodiscard]] const Momentum3D &getConstraintMomentum() const;
     };
 

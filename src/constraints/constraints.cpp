@@ -26,7 +26,6 @@
 #include <format>
 #include <vector>
 
-#include "atom.hpp"
 #include "constraintSettings.hpp"
 #include "exceptions.hpp"
 #include "globalTimer.hpp"
@@ -402,10 +401,8 @@ namespace constraints
         {
             const auto &momentum = bondConstraint.getConstraintMomentum();
 
-            _atomicImpulseVirial += tensorProduct(
-                bondConstraint.getShakeDistanceRef(),
-                momentum
-            );
+            _atomicImpulseVirial +=
+                tensorProduct(bondConstraint.getShakeDistanceRef(), momentum);
 
             const auto *molecule1 = bondConstraint.get_molecules()[0];
             const auto *molecule2 = bondConstraint.get_molecules()[1];
@@ -452,15 +449,14 @@ namespace constraints
             }
 
             const auto &atoms  = molecule.getAtoms();
-            const auto  origin = useOldPositions
-                                     ? atoms[0]->getPositionOld()
-                                     : atoms[0]->getPosition();
+            const auto  origin = useOldPositions ? atoms[0]->getPositionOld()
+                                                 : atoms[0]->getPosition();
 
             for (const auto &atom : atoms)
             {
-                auto position = useOldPositions ? atom->getPositionOld()
-                                                : atom->getPosition();
-                position -= origin;
+                auto position  = useOldPositions ? atom->getPositionOld()
+                                                 : atom->getPosition();
+                position      -= origin;
                 simulationBox.applyPBC(position);
 
                 const auto momentum =

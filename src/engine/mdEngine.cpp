@@ -172,10 +172,12 @@ namespace engine
 
         get_constraints().applyRattle(get_simulationBox());
 
-        get_physicalData().addVirial(get_constraints().calculateVirial(
-            getSettings().manostatSettings.get_virial(),
-            timeStep
-        ));
+        get_physicalData().addVirial(
+            get_constraints().calculateVirial(
+                getSettings().manostatSettings.get_virial(),
+                timeStep
+            )
+        );
 
         _thermostat->applyThermostat(
             get_simulationBox(),
