@@ -192,10 +192,10 @@ intermolecular model are the same.
 | Feature | Status |
 |---|---|
 | Start file, moldescriptor, GUFF, topology, parameter, intra-nonbonded files | yes (by use) |
-| `output_freq` 1 and 2 | yes. Larger values and 0: no |
+| `output_freq` | yes (`cgo`): 1, 2, 3, 4, 7 against a run that writes every step (frames, rows and the interval averages of the energy and momentum files), and 0 (a dry run: only the log is written). A restart file is the state of the last step that was written |
 | Output files compared: `.xyz .vel .force .chrg .en` | yes |
 | Output files written but **not compared**: `.rst .box .stress .vir .mom .instant_en .info` (content), `.log`, `.timings`, `.ref` | see "What the checks cannot see" |
-| `overwrite_output`, `include_output_metadata`, custom file names | partly: `overwrite_output = on` in the QM tests; the rest no |
+| `overwrite_output`, `include_output_metadata`, `async_output`, custom file names | yes (`cgo`): a second run is refused and leaves the files as they are, `overwrite_output = on` replaces them; the metadata lines in the energy file and the frames; synchronous output gives the same files; renamed output files and the `default.*` names without `file_prefix`. Not: the ring polymer and the other output file keys |
 | Restart from a file that PQ wrote | yes, exactly (byte for byte): MM state, box and Nose-Hoover chain state (NVE, Berendsen NPT, Nose-Hoover chain on `cgo`). No: a restart in the middle of a temperature ramp, with the Langevin thermostat or with the cell list, and QM or QM/MM restarts |
 | Triclinic boxes | yes for QM-MD with DFTB+ (NVE, and a manostat with `full_anisotropic` that changes the angles, `anisotropic` that keeps them). A cubic start box with `full_anisotropic` becomes a box that can change its angles (QM-MD). MM-MD does not support triclinic boxes yet (issue #910); the refusal, also for `full_anisotropic`, is tested. No: ring polymer QM-MD, ASE and the other QM programs, the cell list and `fixed_axis` with a triclinic box |
 | Input errors and validation messages | two (`oh_mm_hessian`: invalid learning rates; a start file without atoms). Elsewhere: unit (`inputFileParser`, `inputValidation`) |
