@@ -439,13 +439,18 @@ TEST_F(TestThermostat, noseHooverRejectsZeroTargetTemperature)
     );
 }
 
-TEST_F(TestThermostat, noseHooverForcesRejectZeroTargetTemperature)
+TEST_F(TestThermostat, noseHooverHalfStepRejectsZeroTargetTemperature)
 {
     const auto nhSettings = noseHooverSettings();
     auto       thermostat = noseHoover(nhSettings);
 
     EXPECT_THROW_MSG(
-        thermostat.applyThermostatOnForces(*_simulationBox, toTemperature(0.0)),
+        thermostat.applyThermostatHalfStep(
+            *_simulationBox,
+            *_data,
+            toTemperature(0.0),
+            0.1 * fs
+        ),
         exc::UserInputException,
         NOSE_HOOVER_ZERO_TARGET
     );
@@ -469,8 +474,12 @@ TEST_F(TestThermostat, noseHooverRejectsZeroDegreesOfFreedom)
         "of freedom."
     );
     EXPECT_THROW_MSG(
-        thermostat
-            .applyThermostatOnForces(*_simulationBox, toTemperature(300.0)),
+        thermostat.applyThermostatHalfStep(
+            *_simulationBox,
+            *_data,
+            toTemperature(300.0),
+            0.1 * fs
+        ),
         exc::UserInputException,
         "Cannot apply the Nose-Hoover thermostat to a system with zero degrees "
         "of freedom."
