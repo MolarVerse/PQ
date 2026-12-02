@@ -131,9 +131,8 @@ TEST_F(TestNoseHooverSection, testProcessSkipsLevelsAboveChainLength)
     _section
         ->process(line4, lineNumber, _settings, _engine->get_simulationBox());
 
-    const auto expectedChi = std::map<size_t, Action>{
-        {0, 0.1 * kcal_per_mol * s}
-    };
+    const auto expectedChi =
+        std::map<size_t, Action>{{0, 0.1 * kcal_per_mol * s}};
     const auto expectedZeta = std::map<size_t, Quantity>{{0, 0.4}};
 
     EXPECT_EQ(nhSettings.get_chi(), expectedChi);
