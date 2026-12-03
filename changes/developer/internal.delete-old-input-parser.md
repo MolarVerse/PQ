@@ -1,0 +1,1 @@
+- Remove the old input parser machinery: `InputFileParser::addKeyword`/`ParseFunc` with its keyword function, required and count maps, the same maps of `InputFileReader`, `InputFileReader::postProcess` and `adapt()`. The reader parses through the `InputRegistry` of the parsers; `jobtype` and `start_file` are checked in `validateInputConfiguration` (#580).

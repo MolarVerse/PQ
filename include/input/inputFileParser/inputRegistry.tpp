@@ -41,7 +41,7 @@ namespace input
     template <typename T>
     InputKey<T> &InputRegistry::registerKey(const KeyRegistry<T> &keyRegistry)
     {
-        const std::string name = keyRegistry.metadata.name;
+        const auto name = normalizeKeyName(keyRegistry.metadata.name);
 
         auto key = std::make_unique<InputKey<T>>(keyRegistry);
 
@@ -53,8 +53,10 @@ namespace input
 
         auto aliases = keyRegistry.metadata.aliases;
 
-        for (const auto &alias : aliases)
+        for (const auto &rawAlias : aliases)
         {
+            const auto alias = normalizeKeyName(rawAlias);
+
             auto aliasKey = std::make_unique<InputKey<T>>(keyRegistry);
             auto [aliasIt, aliasInserted] =
                 _keys.try_emplace(alias, std::move(aliasKey));
@@ -79,7 +81,9 @@ namespace input
     template <typename T>
     const InputKey<T> &InputRegistry::get(const std::string &name) const
     {
-        return dynamic_cast<const InputKey<T> &>(*_keys.at(name));
+        return dynamic_cast<const InputKey<T> &>(
+            *_keys.at(normalizeKeyName(name))
+        );
     }
 
 }   // namespace input

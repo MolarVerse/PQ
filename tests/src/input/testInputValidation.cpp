@@ -23,6 +23,7 @@
 #include <gtest/gtest.h>
 
 #include <limits>
+#include <map>
 #include <memory>
 #include <string>
 
@@ -47,7 +48,11 @@
 class TestInputValidation : public ::testing::Test
 {
    protected:
-    Settings                                _settings;
+    Settings _settings;
+
+    // the reader parses into its own settings, so that marking a keyword as
+    // set does not change the values that a test put into _settings
+    Settings                                _readerSettings;
     std::unique_ptr<engine::OptEngine>      _engine;
     std::unique_ptr<input::InputFileReader> _reader;
 
@@ -101,7 +106,16 @@ void TestInputValidation::SetUp()
     _settings.fennolSettings.set_fennolModelPathByUser("");
 
     _engine = std::make_unique<engine::OptEngine>(_settings);
-    _reader = std::make_unique<input::InputFileReader>("input.in", _settings);
+    _reader = std::make_unique<input::InputFileReader>(
+        "input.in",
+        _readerSettings,
+        false,
+        false
+    );
+
+    _readerSettings.dftbSettings.setSlakosTypeByUser(SlakosType::CUSTOM);
+
+    _settings.fileSettings.set_startFileByUser("start.rst");
 
     _settings.timings.set_timeStepByUser(0.5 * fs);
     _settings.timings.set_numberOfStepsByUser(100U);
@@ -109,7 +123,24 @@ void TestInputValidation::SetUp()
 
 void TestInputValidation::_setKeyword(const std::string &keyword)
 {
-    _reader->setKeywordCount(keyword, 1);
+    // a valid value for every keyword that the tests mark as set
+    static const std::map<std::string, std::string> validValues = {
+        {"end_temp", "300.0"},
+        {"fennol_model_path", "model"},
+        {"hubbard_derivs", "H:1.0"},
+        {"mace_model_path", "model"},
+        {"nstep", "100"},
+        {"pressure", "1.0"},
+        {"qm_prog", "dftbplus"},
+        {"rpmd_n_replica", "4"},
+        {"slakos_path", "slakos"},
+        {"start_temp", "300.0"},
+        {"temp", "300.0"},
+        {"third_order", "on"},
+        {"timestep", "0.5"},
+    };
+
+    _reader->process({keyword, "=", validValues.at(keyword)});
 }
 
 void TestInputValidation::_configureMDJob(JobType jobType)

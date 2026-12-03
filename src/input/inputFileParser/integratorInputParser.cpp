@@ -26,7 +26,6 @@
 
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "referenceSettings.hpp"
@@ -39,8 +38,7 @@ namespace input
      * @brief Construct a new Input File Parser Integrator:: Input File Parser
      * Integrator object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) integrator "<string>"
+     * @details following keywords are registered: 1) integrator "<string>"
      */
     IntegratorInputParser::IntegratorInputParser(
         ReferenceSettings& referenceSettings,
@@ -85,14 +83,12 @@ namespace input
             );
         };
 
-        auto& key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<IntegratorType>{
                 .metadata     = metaData,
                 .defaultValue = IntegratorType::VELOCITY_VERLET,
                 .onSet        = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 }   // namespace input

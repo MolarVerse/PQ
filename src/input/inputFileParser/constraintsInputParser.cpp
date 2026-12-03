@@ -27,7 +27,6 @@
 
 #include "constraintSettings.hpp"
 #include "enums/shake.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "rangeValidator.hpp"
@@ -40,8 +39,7 @@ namespace input
      * @brief Construct a new Input File Parser Constraints:: Input File Parser
      * Constraints object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) shake "<on/off>" 2)
+     * @details following keywords are registered: 1) shake "<on/off>" 2)
      * shake-tolerance "<double>" 3) shake-iter "<size_t>" 4) rattle-iter
      * "<size_t>" 5) rattle-tolerance "<double>"
      *
@@ -106,15 +104,13 @@ namespace input
             }
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<ShakeType>{
                 .metadata     = metaData,
                 .defaultValue = defaultValue,
                 .onSet        = setValue
             }
         );
-
-        addKeyword("shake", adapt(key), false);
     }
 
     /**
@@ -140,7 +136,7 @@ namespace input
         const auto setValue = [this](auto value)
         { _constraintSettings->set_shakeToleranceByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata     = metaData,
                 .defaultValue = defaultValue,
@@ -148,8 +144,6 @@ namespace input
                 .validators   = {makeShared(rangeValidator)}
             }
         );
-
-        addKeyword("shake-tolerance", adapt(key), false);
     }
 
     /**
@@ -173,7 +167,7 @@ namespace input
         const auto setValue = [this](auto value)
         { _constraintSettings->set_shakeMaxIterByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata     = metaData,
                 .defaultValue = defaultValue,
@@ -181,8 +175,6 @@ namespace input
                 .validators   = {makeShared(rangeValidator)}
             }
         );
-
-        addKeyword("shake-iter", adapt(key), false);
     }
 
     /**
@@ -213,7 +205,7 @@ namespace input
             );
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata     = metaData,
                 .defaultValue = defaultValue,
@@ -221,8 +213,6 @@ namespace input
                 .validators   = {makeShared(rangeValidator)}
             }
         );
-
-        addKeyword("rattle-tolerance", adapt(key), false);
     }
 
     /**
@@ -246,7 +236,7 @@ namespace input
         const auto setValue = [this](auto value)
         { _constraintSettings->set_rattleMaxIterByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata     = metaData,
                 .defaultValue = defaultValue,
@@ -254,8 +244,6 @@ namespace input
                 .validators   = {makeShared(rangeValidator)}
             }
         );
-
-        addKeyword("rattle-iter", adapt(key), false);
     }
 
     /**
@@ -281,7 +269,7 @@ namespace input
         const auto setValue = [this](auto value)
         { _constraintSettings->set_mshakeToleranceByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata     = metaData,
                 .defaultValue = defaultValue,
@@ -289,8 +277,6 @@ namespace input
                 .validators   = {makeShared(rangeValidator)}
             }
         );
-
-        addKeyword("mshake-tolerance", adapt(key), false);
     }
 
     /**
@@ -352,7 +338,7 @@ namespace input
         const auto setValue = [this](auto value)
         { _constraintSettings->set_mshakeMaxIterByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata     = metaData,
                 .defaultValue = defaultValue,
@@ -360,8 +346,6 @@ namespace input
                 .validators   = {makeShared(rangeValidator)}
             }
         );
-
-        addKeyword("mshake-iter", adapt(key), false);
     }
 
     /**
@@ -387,15 +371,13 @@ namespace input
                 _constraintSettings->deactivateDistanceConstraintsByUser();
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<bool>{
                 .metadata     = metaData,
                 .defaultValue = defaultValue,
                 .onSet        = setValue
             }
         );
-
-        addKeyword("distance-constraints", adapt(key), false);
     }
 
 }   // namespace input

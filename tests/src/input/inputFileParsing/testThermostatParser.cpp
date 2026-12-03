@@ -49,7 +49,7 @@ TEST_F(TestInputFileReader, testParseTemperature)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("temp"));
     const auto& parseFunc = funcMap.at("temp");
 
@@ -94,7 +94,7 @@ TEST_F(TestInputFileReader, testParseRelaxationTime)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("t_relaxation"));
     const auto& parseFunc = funcMap.at("t_relaxation");
 
@@ -140,7 +140,7 @@ TEST_F(TestInputFileReader, testParseThermostat)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("thermostat"));
     const auto& parseFunc = funcMap.at("thermostat");
 
@@ -219,7 +219,7 @@ TEST_F(TestInputFileReader, testParseFriction)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("friction"));
     const auto& parseFunc = funcMap.at("friction");
 
@@ -255,7 +255,7 @@ TEST_F(TestInputFileReader, testParseChainLength)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("nh_chain_length"));
     const auto& parseFunc = funcMap.at("nh_chain_length");
 
@@ -299,7 +299,7 @@ TEST_F(TestInputFileReader, testParseCouplingFrequency)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("coupling_frequency"));
     const auto& parseFunc = funcMap.at("coupling_frequency");
 
@@ -338,7 +338,7 @@ TEST_F(TestInputFileReader, testParseTemperatureRampSteps)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("temp_ramp_steps"));
     const auto& parseFunc = funcMap.at("temp_ramp_steps");
 
@@ -373,7 +373,7 @@ TEST_F(TestInputFileReader, testParseTemperatureRampFrequency)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("temp_ramp_frequency"));
     const auto& parseFunc = funcMap.at("temp_ramp_frequency");
 
@@ -419,7 +419,7 @@ TEST_F(TestInputFileReader, testParseStartTemperature)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("start_temp"));
     const auto& parseFunc = funcMap.at("start_temp");
 
@@ -460,7 +460,7 @@ TEST_F(TestInputFileReader, testParseEndTemperature)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("end_temp"));
     const auto& parseFunc = funcMap.at("end_temp");
 
