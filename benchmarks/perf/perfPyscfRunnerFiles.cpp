@@ -23,13 +23,9 @@
 // Fixed-work benchmark of the PySCF runner file handling (coordinates, point
 // charges, results) without a QM program. See perfQMRunner.hpp.
 
-#include <cstdint>
-
 #include "perfQMRunner.hpp"
 #include "pyscfRunner.hpp"
 #include "settings.hpp"
-
-static constexpr std::uint64_t ITERATIONS = 20;
 
 int main()
 {
@@ -38,6 +34,6 @@ int main()
     return benchQMRunner::run<QM::PySCFRunner>(
         settings,
         molsys::Periodicity::NON_PERIODIC,
-        ITERATIONS
+        20
     );
 }

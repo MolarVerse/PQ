@@ -44,8 +44,6 @@
 #include "guffPair.hpp"
 #include "perfAlloc.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 20000;
-
 int main()
 {
     std::array<double, defaults::NUM_GUFF_COEFFICIENTS> dense{};
@@ -74,7 +72,7 @@ int main()
     CALLGRIND_ZERO_STATS;
 
     double sink = 0.0;
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 20000; ++i)
     {
         const double distance =
             1.0 + (static_cast<double>(i & 255U) * 0.03);   // within cutoff

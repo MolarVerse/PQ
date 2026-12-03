@@ -587,9 +587,10 @@ TEST(TestInputRegistry, unknownKeyThrows)
  */
 TEST(TestInputParam, mapConverterParsesKeyValuePairs)
 {
-    using Map = std::unordered_map<std::string, double>;
+    using MapConverter =
+        input::Converter<std::unordered_map<std::string, double>>;
 
-    const auto parsed = input::Converter<Map>::tryParse("C:0.5,H:-1.25e-1,O:3");
+    const auto parsed = MapConverter::tryParse("C:0.5,H:-1.25e-1,O:3");
 
     ASSERT_TRUE(parsed.has_value());
     EXPECT_EQ(parsed->size(), 3);
@@ -597,12 +598,12 @@ TEST(TestInputParam, mapConverterParsesKeyValuePairs)
     EXPECT_DOUBLE_EQ(parsed->at("H"), -0.125);
     EXPECT_DOUBLE_EQ(parsed->at("O"), 3.0);
 
-    const auto single = input::Converter<Map>::tryParse("N:2");
+    const auto single = MapConverter::tryParse("N:2");
     ASSERT_TRUE(single.has_value());
     EXPECT_EQ(single->size(), 1);
 
     // the last value of a repeated key wins
-    const auto repeated = input::Converter<Map>::tryParse("C:1,C:2");
+    const auto repeated = MapConverter::tryParse("C:1,C:2");
     ASSERT_TRUE(repeated.has_value());
     EXPECT_DOUBLE_EQ(repeated->at("C"), 2.0);
 }
@@ -612,7 +613,8 @@ TEST(TestInputParam, mapConverterParsesKeyValuePairs)
  */
 TEST(TestInputParam, mapConverterRejectsMalformedPairs)
 {
-    using Map = std::unordered_map<std::string, double>;
+    using MapConverter =
+        input::Converter<std::unordered_map<std::string, double>>;
 
     for (const std::string raw :
          {"C",              // no separator
@@ -627,7 +629,7 @@ TEST(TestInputParam, mapConverterRejectsMalformedPairs)
           "C:1,H",          // second pair malformed
           "C:1,:2"})        // second pair has no key
     {
-        EXPECT_FALSE(input::Converter<Map>::tryParse(raw).has_value()) << raw;
+        EXPECT_FALSE(MapConverter::tryParse(raw).has_value()) << raw;
     }
 }
 
@@ -636,10 +638,11 @@ TEST(TestInputParam, mapConverterRejectsMalformedPairs)
  */
 TEST(TestInputParam, mapConverterDescribesItsDomain)
 {
-    using Map = std::unordered_map<std::string, double>;
+    using MapConverter =
+        input::Converter<std::unordered_map<std::string, double>>;
 
     EXPECT_EQ(
-        input::Converter<Map>::describeDomain({}),
+        MapConverter::describeDomain({}),
         "Value must be a comma-separated list of key:value pairs, where the "
         "key is a string and the value is a double."
     );
@@ -668,8 +671,9 @@ TEST(TestInputParam, dictionaryConverterParsesOtherValueTypes)
     EXPECT_TRUE(booleans->at("a"));
     EXPECT_FALSE(booleans->at("b"));
 
-    using Strings      = std::unordered_map<std::string, std::string>;
-    const auto strings = input::Converter<Strings>::tryParse("a:x,b:y");
+    using StringsConverter =
+        input::Converter<std::unordered_map<std::string, std::string>>;
+    const auto strings = StringsConverter::tryParse("a:x,b:y");
     ASSERT_TRUE(strings.has_value());
     EXPECT_EQ(strings->at("a"), "x");
     EXPECT_EQ(strings->at("b"), "y");
@@ -687,15 +691,16 @@ TEST(TestInputParam, dictionaryConverterParsesOtherValueTypes)
  */
 TEST(TestInputParam, dictionaryConverterRejectsInvalidValues)
 {
-    using Integers = std::unordered_map<std::string, int>;
+    using IntegersConverter =
+        input::Converter<std::unordered_map<std::string, int>>;
     for (const std::string raw : {"a:1.5", "a:x", "a:1,b:", "a", ":1", "a:1:2"})
     {
-        EXPECT_FALSE(input::Converter<Integers>::tryParse(raw).has_value())
-            << raw;
+        EXPECT_FALSE(IntegersConverter::tryParse(raw).has_value()) << raw;
     }
 
-    using Booleans = std::unordered_map<std::string, bool>;
-    EXPECT_FALSE(input::Converter<Booleans>::tryParse("a:maybe").has_value());
+    using BooleansConverter =
+        input::Converter<std::unordered_map<std::string, bool>>;
+    EXPECT_FALSE(BooleansConverter::tryParse("a:maybe").has_value());
 
     using Enums = std::unordered_map<std::string, TestJobType>;
     EXPECT_FALSE(input::Converter<Enums>::tryParse("a:bogus").has_value());
@@ -706,16 +711,18 @@ TEST(TestInputParam, dictionaryConverterRejectsInvalidValues)
  */
 TEST(TestInputParam, dictionaryConverterDescribesTheValueType)
 {
-    using Strings  = std::unordered_map<std::string, std::string>;
-    using Integers = std::unordered_map<std::string, int>;
+    using StringsConverter =
+        input::Converter<std::unordered_map<std::string, std::string>>;
+    using IntegersConverter =
+        input::Converter<std::unordered_map<std::string, int>>;
 
     EXPECT_EQ(
-        input::Converter<Strings>::describeDomain({}),
+        StringsConverter::describeDomain({}),
         "Value must be a comma-separated list of key:value pairs, where the "
         "key is a string and the value is a string."
     );
     EXPECT_EQ(
-        input::Converter<Integers>::describeDomain({}),
+        IntegersConverter::describeDomain({}),
         "Value must be a comma-separated list of key:value pairs, where the "
         "key is a string and the value must satisfy: " +
             input::Converter<int>::describeDomain({})
@@ -728,17 +735,24 @@ TEST(TestInputParam, dictionaryConverterDescribesTheValueType)
  */
 TEST(TestInputRegistry, dictionaryKeyOfIntegers)
 {
-    using Dictionary = std::unordered_map<std::string, int>;
+    using IntegersKey =
+        input::KeyRegistry<std::unordered_map<std::string, int>>;
+    using IntegersConverter =
+        input::Converter<std::unordered_map<std::string, int>>;
 
     input::InputRegistry registry;
-    auto &key = registry.registerKey<Dictionary>(input::KeyRegistry<Dictionary>{
-        .metadata = input::KeyMetadata{
-            .name        = "counts",
-            .title       = "Counts",
-            .description = "",
-            .unit        = ""
+
+    auto &key = registry.registerKey(
+        IntegersKey{
+            .metadata =
+                input::KeyMetadata{
+                    .name        = "counts",
+                    .title       = "Counts",
+                    .description = "",
+                    .unit        = ""
+                }
         }
-    });
+    );
 
     registry.parseLine({"counts", "=", "C:4,H:1"}, 1);
 
@@ -751,7 +765,7 @@ TEST(TestInputRegistry, dictionaryKeyOfIntegers)
         exc::InputFileException,
         "Invalid value \"C:four\" for key \"counts\" at line 2 in input "
         "file. " +
-            input::Converter<Dictionary>::describeDomain({})
+            IntegersConverter::describeDomain({})
     );
 }
 

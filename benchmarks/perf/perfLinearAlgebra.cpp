@@ -38,8 +38,6 @@
 #include "staticMatrix.hpp"
 #include "vector3d.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 20000;
-
 int main()
 {
     const linalg::Vec3D vec1{1.1, 2.2, 3.3};
@@ -57,7 +55,7 @@ int main()
     CALLGRIND_ZERO_STATS;
 
     double sink = 0.0;
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 20000; ++i)
     {
         const double scale = 1.0 + (static_cast<double>(i & 255U) * 0.01);
         const linalg::Vec3D vec1Scaled = vec1 * scale;

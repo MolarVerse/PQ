@@ -90,7 +90,7 @@ namespace opt
 
        protected:
         [[nodiscard]]
-        double _get_initialLearningRate() const;
+        double _getInitialLearningRate() const;
 
         [[nodiscard]]
         size_t _getFrequency() const;

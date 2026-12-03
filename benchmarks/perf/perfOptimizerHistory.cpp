@@ -24,7 +24,6 @@
 // forces and positions into the history, RMS and maximum force, and the
 // convergence check.
 
-#include <cstddef>
 #include <cstdint>
 #include <format>
 #include <iostream>
@@ -42,13 +41,9 @@
 #include "physicalData.hpp"
 #include "steepestDescent.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 200;
-static constexpr std::size_t   ATOMS      = 4096;
-static constexpr std::size_t   PER_SIDE   = 16;
-
 int main()
 {
-    const auto box          = benchOptimizers::makeBox(ATOMS, PER_SIDE);
+    const auto box          = benchOptimizers::makeBox(4096, 16);
     auto       physicalData = physicalData::PhysicalData{};
 
     opt::SteepestDescent optimizer;
@@ -60,7 +55,7 @@ int main()
     CALLGRIND_ZERO_STATS;
 
     auto converged = 0U;
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 200; ++i)
     {
         physicalData.set_kineticEnergy(
             1.0 / static_cast<double>(i + 1) * kcal_per_mol

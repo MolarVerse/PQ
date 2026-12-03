@@ -63,7 +63,7 @@ namespace opt
 
         virtual void update(double, size_t, molsys::SimulationBox&) = 0;
         [[nodiscard]]
-        virtual size_t maxHistoryLength() const = 0;
+        virtual size_t getMaxHistoryLength() const = 0;
 
         void updateHistory(
             const EnergyPerMol&          totalEnergy,
