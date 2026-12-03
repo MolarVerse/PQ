@@ -305,7 +305,7 @@ namespace input
         const auto setValue = [this](auto value)
         { _constraintSettings->set_optRattleTimeStepByUser(value * fs); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata     = metaData,
                 .defaultValue = defaultValue,
@@ -313,8 +313,6 @@ namespace input
                 .validators   = {makeShared(rangeValidator)}
             }
         );
-
-        addKeyword("opt-rattle-timestep", adapt(key), false);
     }
 
     /**

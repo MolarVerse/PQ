@@ -259,7 +259,7 @@ TEST_F(TestInputFileReader, testParseOptRattleTimeStep)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("opt_rattle_timestep"));
     const auto &parseFunc = funcMap.at("opt_rattle_timestep");
 
