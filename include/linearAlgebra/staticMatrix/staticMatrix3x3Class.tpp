@@ -49,6 +49,22 @@ namespace linalg
     }
 
     /**
+     * @brief matrix with all elements zero
+     *
+     * @tparam T
+     * @return StaticMatrix3x3<T>
+     */
+    template <typename T>
+    StaticMatrix3x3<T> StaticMatrix3x3<T>::zero()
+    {
+        return StaticMatrix3x3(
+            Vector3D<T>::zero(),
+            Vector3D<T>::zero(),
+            Vector3D<T>::zero()
+        );
+    }
+
+    /**
      * @brief Construct a new Static Matrix 3x 3< T>:: Static Matrix 3x 3 object
      *
      * @tparam T
