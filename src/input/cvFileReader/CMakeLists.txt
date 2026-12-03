@@ -1,0 +1,22 @@
+
+add_library(cvFileReader
+    cvFileReader.cpp
+    cvSection.cpp
+)
+
+target_include_directories(cvFileReader
+    PUBLIC
+    ${PROJECT_SOURCE_DIR}/include
+)
+
+target_link_libraries(cvFileReader
+    PUBLIC
+    settings
+    cvs
+)
+
+install(TARGETS cvFileReader
+    DESTINATION lib
+)
+
+target_precompile_headers(cvFileReader REUSE_FROM pq_pch)
