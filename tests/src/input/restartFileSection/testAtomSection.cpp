@@ -108,7 +108,7 @@ TEST_F(TestAtomSection, notEnoughElementsInLine)
 
     auto molecule = molsys::MoleculeType(MolType{1});
     molecule.setNumberOfAtoms(3);
-    _engine->get_simulationBox().getMoleculeTypes().push_back(molecule);
+    _engine->get_simulationBox().get_moleculeTypes().push_back(molecule);
 
     std::ifstream file(filename);
     _section->setFilePointer(&file);
@@ -154,7 +154,7 @@ TEST_F(TestAtomSection, numberOfArgumentsWithinMolecule)
 
     auto molecule = molsys::MoleculeType(MolType{1});
     molecule.setNumberOfAtoms(3);
-    _engine->get_simulationBox().getMoleculeTypes().push_back(molecule);
+    _engine->get_simulationBox().get_moleculeTypes().push_back(molecule);
 
     std::ifstream file(filename);
     _section->setFilePointer(&file);

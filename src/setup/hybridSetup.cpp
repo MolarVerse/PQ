@@ -300,7 +300,7 @@ namespace setup
         { return moleculeType.hasQMReferenceEnergy(); };
 
         const auto usesReferences =
-            std::ranges::any_of(simBox.getMoleculeTypes(), hasReference);
+            std::ranges::any_of(simBox.get_moleculeTypes(), hasReference);
 
         if (usesReferences && simBox.moleculeTypeExists(MolType{0}))
         {

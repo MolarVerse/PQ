@@ -25,22 +25,37 @@
 
 #include <cstddef>
 #include <string>
-#include <string_view>
 #include <vector>
 
 #include "defaults.hpp"
+#include "enums/potential.hpp"
 #include "strongTypes.hpp"
 
-namespace engine
+namespace molsys
 {
-    class Engine;   // forward declaration
-}   // namespace engine
+    class SimulationBox;   // forward declaration
+}   // namespace molsys
+
+namespace pot
+{
+    class GuffNonCoulomb;   // forward declaration
+}   // namespace pot
+
+namespace out
+{
+    class LogOutput;   // forward declaration
+}   // namespace out
 
 struct Settings;
 
 namespace input::guffdat
 {
-    void               readGuffDat(engine::Engine &);
+    void readGuffDat(
+        const Settings        &settings,
+        molsys::SimulationBox &simulationBox,
+        pot::GuffNonCoulomb   &guffNonCoulomb,
+        out::LogOutput        &logOutput
+    );
     [[nodiscard]] bool isNeeded(const Settings &settings);
 
     /**
@@ -59,66 +74,99 @@ namespace input::guffdat
             _guffCoulombCoeffs;
         std::vector<std::vector<std::vector<std::vector<bool>>>> _isGuffPairSet;
 
-        engine::Engine &_engine;
-
        public:
-        explicit GuffDatReader(engine::Engine &engine);
+        explicit GuffDatReader(std::string filename);
 
-        void setupGuffMaps();
-        void parseLine(const std::vector<std::string> &lineCommands);
-        void read();
-        void postProcessSetup();
-        void calculatePartialCharges();
-        void checkPartialCharges();
-        void checkNecessaryGuffPairs();
-        bool bothMoltypesAreWaterType(MolType molType1, MolType molType2);
-        void addNonCoulombPair(
+        void setupGuffMaps(
+            const molsys::SimulationBox &simulationBox,
+            pot::GuffNonCoulomb         &guffNonCoulomb
+        );
+        void parseLine(
+            const std::vector<std::string> &lineCommands,
+            const molsys::SimulationBox    &simulationBox,
+            const Distance                 &nonCoulombicCutoff,
+            pot::GuffNonCoulomb            &guffNonCoulomb,
+            NonCoulombType                  nonCoulombType,
+            bool                            isInterWaterModelSet
+        );
+        void read(
+            const molsys::SimulationBox &simulationBox,
+            const Distance              &nonCoulombicCutoff,
+            pot::GuffNonCoulomb         &guffNonCoulomb,
+            NonCoulombType               nonCoulombType,
+            bool                         isInterWaterModelSet
+        );
+        void postProcessSetup(
+            molsys::SimulationBox &simulationBox,
+            bool                   isInterWaterModelSet
+        );
+        void calculatePartialCharges(molsys::SimulationBox &simulationBox);
+        void checkPartialCharges(
+            const molsys::SimulationBox &simulationBox,
+            bool                         isInterWaterModelSet
+        );
+        void checkNecessaryGuffPairs(
+            const molsys::SimulationBox &simulationBox,
+            bool                         isInterWaterModelSet
+        );
+        static bool bothMoltypesAreWaterType(
+            MolType                      molType1,
+            MolType                      molType2,
+            const molsys::SimulationBox &simulationBox,
+            bool                         isInterWaterModelSet
+        );
+        static void addNonCoulombPair(
             MolType                    molType1,
             MolType                    molType2,
             AtomType                   atomType1,
             AtomType                   atomType2,
             const std::vector<double> &coefficients,
-            const Distance            &rncCutoff
+            const Distance            &rncCutoff,
+            pot::GuffNonCoulomb       &guffNonCoulomb,
+            NonCoulombType             nonCoulombType
         );
-        void addLennardJonesPair(
+        static void addLennardJonesPair(
             MolType                    molType1,
             MolType                    molType2,
             AtomType                   atomType1,
             AtomType                   atomType2,
             const std::vector<double> &coefficients,
-            const Distance            &rncCutoff
+            const Distance            &rncCutoff,
+            pot::GuffNonCoulomb       &guffNonCoulomb
         );
-        void addBuckinghamPair(
+        static void addBuckinghamPair(
             MolType                    molType1,
             MolType                    molType2,
             AtomType                   atomType1,
             AtomType                   atomType2,
             const std::vector<double> &coefficients,
-            const Distance            &rncCutoff
+            const Distance            &rncCutoff,
+            pot::GuffNonCoulomb       &guffNonCoulomb
         );
-        void addMorsePair(
+        static void addMorsePair(
             MolType                    molType1,
             MolType                    molType2,
             AtomType                   atomType1,
             AtomType                   atomType2,
             const std::vector<double> &coefficients,
-            const Distance            &rncCutoff
+            const Distance            &rncCutoff,
+            pot::GuffNonCoulomb       &guffNonCoulomb
         );
-        void addGuffPair(
+        static void addGuffPair(
             MolType  molType1,
             MolType  molType2,
             AtomType atomType1,
             AtomType atomType2,
             const std::array<double, defaults::NUM_GUFF_COEFFICIENTS>
-                           &coefficients,
-            const Distance &rncCutoff
+                                &coefficients,
+            const Distance      &rncCutoff,
+            pot::GuffNonCoulomb &guffNonCoulomb
         );
 
         /********************
          * standard setters *
          ********************/
 
-        void setFilename(const std::string_view &filename);
         void setGuffCoulombCoefficients(
             MolType                   molType1,
             MolType                   molType2,

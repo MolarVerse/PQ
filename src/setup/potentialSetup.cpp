@@ -92,20 +92,19 @@ namespace setup
     }
 
     /**
-     * @brief wrapper to create the non-Coulomb potential of the correct
-     * concrete type before any files are read
+     * @brief creates a non-Coulomb potential based on the current force field
+     * settings
      *
-     * @details the parameter file reader needs to dynamic_cast the
-     * non-Coulomb potential to ForceFieldNonCoulomb while reading the
-     * NONCOULOMBICS section, so the potential has to already have its
-     * final concrete type by the time readFiles() runs.
-     *
-     * @param engine
+     * @param settings
+     * @return std::unique_ptr<pot::NonCoulombPotential>
      */
-    void setupNonCoulombPotentialType(engine::Engine &engine)
+    std::unique_ptr<pot::NonCoulombPotential> PotentialSetup::
+        makeNonCoulombPotential(const ForceFieldSettings &settings)
     {
-        PotentialSetup potentialSetup(engine);
-        potentialSetup.setupNonCoulomb();
+        if (settings.isNonCoulombicActive())
+            return std::make_unique<pot::ForceFieldNonCoulomb>();
+
+        return std::make_unique<pot::GuffNonCoulomb>();
     }
 
     /**
