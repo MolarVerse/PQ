@@ -90,6 +90,8 @@ namespace constraints
             const Time            &timeStep
         );
         void applyRattle(molsys::SimulationBox &simulationBox);
+        void applyShakeToPositions(molsys::SimulationBox &simulationBox);
+        void projectForces(molsys::SimulationBox &simulationBox);
         void applyDistanceConstraints(
             const molsys::SimulationBox &,
             physicalData::PhysicalData &,

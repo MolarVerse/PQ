@@ -31,9 +31,7 @@
  * optimization flag, and Hessian builder type.
  */
 HessianSettings::HessianSettings()
-    : _hessianFile(DefaultFiles::hessianFile),
-      _hessianInfoFile(DefaultFiles::hessianInfoFile),
-      _displacement(defaults::HESSIAN_DISPLACEMENT_DEFAULT),
+    : _displacement(defaults::HESSIAN_DISPLACEMENT_DEFAULT),
       _optimizeBeforeHessian(defaults::HESSIAN_OPTIMIZE_DEFAULT),
       _builder(HessianBuilderType::CENTRAL)
 {

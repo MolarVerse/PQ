@@ -31,47 +31,6 @@
 #include "unit_types.hpp"
 
 /**
- * @brief struct containing all default file names
- *
- */
-struct DefaultFiles
-{
-    static constexpr auto prefix = "default";
-
-    static constexpr auto restartFile      = "default.rst";
-    static constexpr auto energyFile       = "default.en";
-    static constexpr auto instEnFile       = "default.instant_en";
-    static constexpr auto momentumFile     = "default.mom";
-    static constexpr auto trajFile         = "default.xyz";
-    static constexpr auto hybridCenterFile = "default.center.xyz";
-    static constexpr auto velFile          = "default.vel";
-    static constexpr auto forceFile        = "default.force";
-    static constexpr auto chargeFile       = "default.charge";
-    static constexpr auto extxyzFile       = "default.extxyz";
-    static constexpr auto h5mdFile         = "default.h5md";
-    static constexpr auto aseTrajFile      = "default.ase.traj";
-    static constexpr auto logFile          = "default.log";
-    static constexpr auto stdoutFile       = "default.stdout";
-    static constexpr auto refFile          = "default.ref";
-    static constexpr auto infoFile         = "default.info";
-    static constexpr auto virialFile       = "default.vir";
-    static constexpr auto stressFile       = "default.stress";
-    static constexpr auto boxFile          = "default.box";
-    static constexpr auto optFile          = "default.opt";
-    static constexpr auto timingsFile      = "default.timings";
-
-    static constexpr auto rpmdRstFile    = "default.rpmd.rst";
-    static constexpr auto rpmdTrajFile   = "default.rpmd.xyz";
-    static constexpr auto rpmdVelFile    = "default.rpmd.vel";
-    static constexpr auto rpmdForceFile  = "default.rpmd.force";
-    static constexpr auto rpmdChargeFile = "default.rpmd.charge";
-    static constexpr auto rpmdEnergyFile = "default.rpmd.en";
-
-    static constexpr auto hessianFile     = "default.hessian";
-    static constexpr auto hessianInfoFile = "default.hessian.info";
-};
-
-/**
  * @brief namespace containing all default values
  *
  */
@@ -116,6 +75,11 @@ namespace defaults
     static constexpr MassPerTime RATTLE_TOLERANCE_DEFAULT =
         1e-8 * mstd::units::g / mstd::units::mol / mstd::units::ps;
     static constexpr double MSHAKE_TOLERANCE_DEFAULT = 1e-8;
+
+    static constexpr size_t SHAKE_MAX_ITER_OPT_DEFAULT  = 1000;
+    static constexpr size_t RATTLE_MAX_ITER_OPT_DEFAULT = 1000;
+
+    static constexpr Time OPT_RATTLE_TIME_STEP_DEFAULT = 1.0 * mstd::units::fs;
 
     static constexpr bool CELL_LIST_IS_ACTIVE_DEFAULT =
         false;   // default is brute force routine

@@ -28,49 +28,52 @@
 TEST(ThermostatSettingsTest, SetThermostatTypeTest)
 {
     ThermostatSettings thermostatSettings;
-    thermostatSettings.setThermostatTypeByUser(ThermostatType::BERENDSEN);
+    thermostatSettings.set_thermostatTypeByUser(ThermostatType::BERENDSEN);
     EXPECT_EQ(
-        thermostatSettings.getThermostatType(),
+        thermostatSettings.get_thermostatType(),
         ThermostatType::BERENDSEN
     );
     EXPECT_EQ(
-        ThermostatTypeMeta::toString(thermostatSettings.getThermostatType()),
+        ThermostatTypeMeta::toString(thermostatSettings.get_thermostatType()),
         "BERENDSEN"
     );
 
-    thermostatSettings.setThermostatTypeByUser(ThermostatType::NONE);
-    EXPECT_EQ(thermostatSettings.getThermostatType(), ThermostatType::NONE);
+    thermostatSettings.set_thermostatTypeByUser(ThermostatType::NONE);
+    EXPECT_EQ(thermostatSettings.get_thermostatType(), ThermostatType::NONE);
     EXPECT_EQ(
-        ThermostatTypeMeta::toString(thermostatSettings.getThermostatType()),
+        ThermostatTypeMeta::toString(thermostatSettings.get_thermostatType()),
         "NONE"
     );
 
-    thermostatSettings.setThermostatTypeByUser(ThermostatType::LANGEVIN);
-    EXPECT_EQ(thermostatSettings.getThermostatType(), ThermostatType::LANGEVIN);
+    thermostatSettings.set_thermostatTypeByUser(ThermostatType::LANGEVIN);
     EXPECT_EQ(
-        ThermostatTypeMeta::toString(thermostatSettings.getThermostatType()),
+        thermostatSettings.get_thermostatType(),
+        ThermostatType::LANGEVIN
+    );
+    EXPECT_EQ(
+        ThermostatTypeMeta::toString(thermostatSettings.get_thermostatType()),
         "LANGEVIN"
     );
 
-    thermostatSettings.setThermostatTypeByUser(ThermostatType::NOSE_HOOVER);
+    thermostatSettings.set_thermostatTypeByUser(ThermostatType::NOSE_HOOVER);
     EXPECT_EQ(
-        thermostatSettings.getThermostatType(),
+        thermostatSettings.get_thermostatType(),
         ThermostatType::NOSE_HOOVER
     );
     EXPECT_EQ(
-        ThermostatTypeMeta::toString(thermostatSettings.getThermostatType()),
+        ThermostatTypeMeta::toString(thermostatSettings.get_thermostatType()),
         "NOSE_HOOVER"
     );
 
-    thermostatSettings.setThermostatTypeByUser(
+    thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::VELOCITY_RESCALING
     );
     EXPECT_EQ(
-        thermostatSettings.getThermostatType(),
+        thermostatSettings.get_thermostatType(),
         ThermostatType::VELOCITY_RESCALING
     );
     EXPECT_EQ(
-        ThermostatTypeMeta::toString(thermostatSettings.getThermostatType()),
+        ThermostatTypeMeta::toString(thermostatSettings.get_thermostatType()),
         "VELOCITY_RESCALING"
     );
 }

@@ -36,6 +36,8 @@
 #include <fstream>
 #include <iostream>
 
+#include "topologySection.hpp"
+
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
 #else
@@ -132,7 +134,7 @@ namespace benchInputReaders
 
         Settings settings;
         settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-        settings.timings.setTimeStepByUser(0.5 * fs);
+        settings.timings.set_timeStepByUser(0.5 * fs);
         settings.fileSettings.set_molDescriptorFileByUser(
             (directory / "moldescriptor.dat").string()
         );
@@ -151,10 +153,16 @@ namespace benchInputReaders
 
         CALLGRIND_ZERO_STATS;
 
+        engine::MMMDEngine engine(settings);
+
+        auto data = input::topology::TopologyProcessData(
+            engine.get_simulationBox(),
+            engine.get_constraints(),
+            *engine.getForceField()
+        );
+
         for (std::uint64_t i = 0; i < iterations; ++i)
         {
-            engine::MMMDEngine engine(settings);
-
             input::molDescriptor::MoldescriptorReader moldescriptor(
                 settings.fileSettings.get_molDescriptorFile()
             );
@@ -167,7 +175,11 @@ namespace benchInputReaders
                 engine.get_simulationBox(),
                 engine.getLogOutput()
             );
-            input::topology::readTopologyFile(engine);
+            input::topology::readTopologyFile(
+                settings,
+                data,
+                engine.getLogOutput()
+            );
 
             atoms = engine.get_simulationBox().getNumberOfAtoms();
         }

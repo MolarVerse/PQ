@@ -80,7 +80,7 @@ namespace out
     )
         : Frame(simulationBox)
     {
-        if (thermostat.getThermostatType() != ThermostatType::NOSE_HOOVER)
+        if (thermostat.get_thermostatType() != ThermostatType::NOSE_HOOVER)
             return;
 
         const auto &noseHoover =

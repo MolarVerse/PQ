@@ -38,13 +38,14 @@ namespace input::topology
      * checks if the "end" keyword was found.
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the topology file being processed
+     * @param processData Reference to the TopologyProcessData object that holds
+     * the simulation box, constraints, and force field information.
      */
     void TopologySection::process(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                   &lineNumber
+        size_t                   &lineNumber,
+        TopologyProcessData      &processData
     )
     {
         std::string line;
@@ -68,7 +69,7 @@ namespace input::topology
                 break;
             }
 
-            processSection(lineElements, engine, lineNumber);
+            processSection(lineElements, lineNumber, processData);
 
             ++lineNumber;
         }

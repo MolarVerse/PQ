@@ -29,44 +29,50 @@
 #include <string_view>
 #include <vector>
 
-#include "parameterFileSection.hpp"
-
 namespace engine
 {
     class Engine;   // forward declaration
 }   // namespace engine
 
+namespace out
+{
+    class LogOutput;   // forward declaration
+}   // namespace out
+
 class PotentialSettings;   // forward declaration
+struct Settings;           // forward declaration
 
 namespace input::parameterFile
 {
-    void readParameterFile(engine::Engine &, PotentialSettings &);
+    class ParameterFileSection;       // forward declaration
+    struct ParamterFileProcessData;   // forward declaration
+
+    void readParameterFile(
+        const Settings          &settings,
+        ParamterFileProcessData &processData,
+        out::LogOutput          &logOutput
+    );
 
     /**
-     * @class ParameterReader
+     * @class ParameterFileReader
      *
-     * @brief reads parameter file and sets settings
+     * @brief reads parameter file and sets the corresponding settings
      *
      */
     class ParameterFileReader
     {
        private:
-        std::string     _fileName;
-        std::ifstream   _fp;
-        engine::Engine &_engine;
+        std::string   _fileName;
+        std::ifstream _fp;
 
         std::vector<std::unique_ptr<ParameterFileSection>>
             _parameterFileSections;
 
        public:
-        ParameterFileReader(
-            const std::string &filename,
-            engine::Engine    &engine,
-            PotentialSettings &potentialSettings
-        );
+        explicit ParameterFileReader(const std::string &filename);
         ~ParameterFileReader();
 
-        void read();
+        void read(ParamterFileProcessData &processData);
         void deleteSection(const ParameterFileSection *section);
 
         [[nodiscard]] ParameterFileSection *determineSection(

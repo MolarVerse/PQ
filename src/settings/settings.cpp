@@ -51,14 +51,15 @@ namespace
         const GeneralSettings&    generalSettings
     )
     {
-        const auto thermostatType = thermostatSettings.getThermostatType();
-        const auto hasRamp        = kinetics.isStartTemperatureSet();
+        const auto thermostatType = thermostatSettings.get_thermostatType();
+        const auto hasRamp        = kinetics.is_startTemperatureSetByUser();
 
         if (isMDJobType(generalSettings.getJobtype()) &&
             (thermostatType == ThermostatType::BERENDSEN ||
              thermostatType == ThermostatType::VELOCITY_RESCALING))
         {
-            if (timings.getTimeStep() > thermostatSettings.getRelaxationTime())
+            if (timings.get_timeStep() >
+                thermostatSettings.get_relaxationTime())
             {
                 throw exc::InputFileException(
                     "The timestep must not exceed the thermostat relaxation "
@@ -69,17 +70,17 @@ namespace
 
         if (thermostatType == ThermostatType::LANGEVIN)
         {
-            auto maxTemperature = kinetics.getEndTemperature();
+            auto maxTemperature = kinetics.get_endTemperature();
 
             if (hasRamp)
             {
                 maxTemperature =
-                    mstd::max(maxTemperature, kinetics.getStartTemperature());
+                    mstd::max(maxTemperature, kinetics.get_startTemperature());
             }
 
-            const auto sigmaSquared = 4.0 * thermostatSettings.getFriction() *
+            const auto sigmaSquared = 4.0 * thermostatSettings.get_friction() *
                                       maxTemperature.quantity_from_zero() /
-                                      timings.getTimeStep();
+                                      timings.get_timeStep();
 
             if (!isfinite(sigmaSquared))
             {
@@ -92,13 +93,13 @@ namespace
 
         if (thermostatType == ThermostatType::NOSE_HOOVER)
         {
-            if (kinetics.getEndTemperature() <= Temperature::zero())
+            if (kinetics.get_endTemperature() <= Temperature::zero())
                 throw exc::InputFileException(
                     "Nose-Hoover target temperature must be greater than zero"
                 );
 
             if (hasRamp &&
-                kinetics.getStartTemperature() <= Temperature::zero())
+                kinetics.get_startTemperature() <= Temperature::zero())
                 throw exc::InputFileException(
                     "Nose-Hoover start temperature must be greater than zero"
                 );
@@ -107,8 +108,8 @@ namespace
         if (!hasRamp)
             return;
 
-        const auto totalSteps = timings.getNumberOfSteps();
-        const auto rampSteps  = kinetics.getRampingSteps();
+        const auto totalSteps = timings.get_numberOfSteps();
+        const auto rampSteps  = kinetics.get_temperatureRampSteps();
 
         if (rampSteps > totalSteps)
         {
@@ -123,7 +124,7 @@ namespace
         }
 
         const auto effectiveRampSteps = rampSteps == 0 ? totalSteps : rampSteps;
-        const auto frequency          = kinetics.getRampingFrequency();
+        const auto frequency          = kinetics.get_temperatureRampFrequency();
 
         if (frequency > effectiveRampSteps)
         {
@@ -139,12 +140,10 @@ namespace
     }
 
     /**
-     * @brief rejects constraints in geometry optimizations
+     * @brief rejects the constraints that geometry optimizations do not apply
      *
-     * @details the optimizer does not apply them, so the run would silently
-     * ignore them; a rigid water model turns SHAKE on in finalize()
-     *
-     * @throws exc::InputFileException if mm-opt has any constraint active
+     * @throws exc::InputFileException if mm-opt has distance constraints
+     * active
      */
     void validateOptConstraints(
         const ConstraintSettings& constraintSettings,
@@ -153,16 +152,18 @@ namespace
     {
         const auto jobType = generalSettings.getJobtype();
 
-        if (!isOptJobType(jobType) || !constraintSettings.isActive())
+        const auto unsupported =
+            constraintSettings.isDistanceConstraintsActivated();
+
+        if (!isOptJobType(jobType) || !unsupported)
         {
             return;
         }
 
         throw exc::InputFileException(
             std::format(
-                "Job type {} does not apply SHAKE, M-SHAKE or distance "
-                "constraints. Set shake = off and distance-constraints = off "
-                "(a rigid water model also turns SHAKE on).",
+                "Job type {} does not apply distance constraints. Set "
+                "distance-constraints = off.",
                 JobTypeMeta::toString(jobType)
             )
         );
@@ -174,13 +175,20 @@ namespace
  */
 void Settings::finalize()
 {
-    kinetics.finalize(timings.getNumberOfSteps());
+    kinetics.finalize(timings.get_numberOfSteps());
     potentialSettings.finalize(generalSettings.getJobtype());
-    resetKinetics.finalize(timings.getNumberOfSteps());
+    resetKinetics.finalize(timings.get_numberOfSteps());
     manostatSettings.finalize(referenceSettings);
-    outputFiles.finalize();
+    outputFiles.finalize(
+        generalSettings.getJobtype(),
+        hessianSettings.get_optimizeBeforeHessian()
+    );
     waterModelSettings.finalize(referenceSettings);
-    constraintSettings.finalize(referenceSettings, waterModelSettings);
+    constraintSettings.finalize(
+        referenceSettings,
+        waterModelSettings,
+        generalSettings.getJobtype()
+    );
     thermostatSettings.finalize(referenceSettings);
     hybridSettings.finalize(fileSettings, generalSettings.getJobtype());
 

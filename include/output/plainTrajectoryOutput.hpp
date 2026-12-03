@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef OUTPUT__TRAJECTORY_OUTPUT_HPP
-#define OUTPUT__TRAJECTORY_OUTPUT_HPP
+#ifndef OUTPUT__PLAIN_TRAJECTORY_OUTPUT_HPP
+#define OUTPUT__PLAIN_TRAJECTORY_OUTPUT_HPP
 
 #include <cstddef>
 
@@ -39,12 +39,12 @@ namespace out
     struct Frame;   // forward declaration
 
     /**
-     * @brief TrajectoryOutput inherits from Output
+     * @brief PlainTrajectoryOutput inherits from Output
      *
      * @details Output for xyz, vel, force, charges files
      *
      */
-    class TrajectoryOutput : public Output
+    class PlainTrajectoryOutput : public Output
     {
        private:
         TextBuffer _buffer;
@@ -77,4 +77,4 @@ namespace out
 
 }   // namespace out
 
-#endif   // OUTPUT__TRAJECTORY_OUTPUT_HPP
+#endif   // OUTPUT__PLAIN_TRAJECTORY_OUTPUT_HPP

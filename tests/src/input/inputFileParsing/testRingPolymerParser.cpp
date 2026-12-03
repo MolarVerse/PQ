@@ -52,7 +52,7 @@ TEST_F(TestInputFileReader, testParseNumberOfReplicas)
     std::vector<std::string> lineElements = {"rpmd_n_replica", "=", "10"};
     parseFunc(lineElements, 0);
 
-    EXPECT_EQ(ringPolymerSettings.getNumberOfBeads(), 10);
+    EXPECT_EQ(ringPolymerSettings.get_numberOfBeads(), 10);
 
     _clearParser(parser);
 

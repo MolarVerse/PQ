@@ -29,14 +29,25 @@
 #include <string_view>
 #include <vector>
 
-#include "topologySection.hpp"
-
 struct Settings;
+
+namespace out
+{
+    class LogOutput;
+}   // namespace out
 
 namespace input::topology
 {
-    void               readTopologyFile(engine::Engine &);
-    [[nodiscard]] bool isNeeded(const Settings &);
+    class TopologySection;
+    struct TopologyProcessData;
+
+    void readTopologyFile(
+        const Settings      &settings,
+        TopologyProcessData &processData,
+        out::LogOutput      &logOutput
+    );
+
+    [[nodiscard]] bool isNeeded(const Settings &settings);
 
     /**
      * @class TopologyReader
@@ -47,16 +58,16 @@ namespace input::topology
     class TopologyReader
     {
        private:
-        std::string     _fileName;
-        std::ifstream   _fp;
-        engine::Engine &_engine;
+        std::string   _fileName;
+        std::ifstream _fp;
 
         std::vector<std::unique_ptr<TopologySection>> _topologySections;
 
        public:
-        TopologyReader(const std::string &filename, engine::Engine &engine);
+        explicit TopologyReader(const std::string &filename);
 
-        void                           read();
+        void read(TopologyProcessData &processData);
+
         [[nodiscard]] TopologySection *determineSection(
             const std::vector<std::string> &
         );

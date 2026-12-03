@@ -78,6 +78,9 @@ namespace input
         void addRPMDForceFilenameKeyword();
         void addRPMDChargeFilenameKeyword();
         void addRPMDEnergyFilenameKeyword();
+
+        void addHessianFileKeyword();
+        void addHessianInfoFileKeyword();
     };
 
 }   // namespace input

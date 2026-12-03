@@ -69,7 +69,7 @@ namespace out
             {
                 const auto &[chi, zeta] = chain[i];
 
-                buffer << "chi "
+                buffer << RestartFileNHKeyWord << " "
                        << std::format(
                               "{:2d}\t{}\t{}",
                               i + 1,
@@ -126,7 +126,7 @@ namespace out
 
         _writeMetaData(buffer);
 
-        buffer << "Step " << step;
+        buffer << RestartFileStepKeyword << " " << step;
         if (finalTime.has_value())
         {
             // std::format keeps every digit, so the time reads back exactly
@@ -141,7 +141,8 @@ namespace out
         // double; the stream operator of Vector3D keeps 6 digits only, which
         // changes the box of a restarted run
         buffer << std::format(
-            "Box   {}  {}\n",
+            "{}   {}  {}\n",
+            RestartFileBoxKeyWord,
             frame.box->get_boxDimensions().numerical_value_in(angstrom),
             frame.box->getBoxAngles().numerical_value_in(deg)
         );

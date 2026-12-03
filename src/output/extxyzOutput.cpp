@@ -118,11 +118,11 @@ namespace out
         }
 
         const auto text = _buffer.view();
-        _getFilePointer().write(
+        _getFilePointerAndOpen().write(
             text.data(),
             static_cast<std::streamsize>(text.size())
         );
-        _getFilePointer() << std::flush;
+        _getFilePointerAndOpen() << std::flush;
     }
 
 }   // namespace out

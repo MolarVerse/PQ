@@ -53,7 +53,7 @@ int main()
     const auto targetTemperature = toTemperature(300.0);
     benchSetup::scaleVelocitiesToTemperature(box, targetTemperature);
     NoseHooverSettings nhSettings;
-    nhSettings.setNoseHooverCouplingFrequencyByUser(1.0 * Hz);
+    nhSettings.set_nhCouplingFreqByUser(1.0 * Hz);
     const auto chiValues = std::map<size_t, Action>{
         {0, 0.1 * kcal_per_mol * s},
         {1, 0.2 * kcal_per_mol * s},
@@ -61,8 +61,8 @@ int main()
     };
     const auto zetaValues =
         std::map<size_t, Quantity>{{0, 0.0}, {1, 0.0}, {2, 0.0}};
-    nhSettings.setChiByUser(chiValues);
-    nhSettings.setZetaByUser(zetaValues);
+    nhSettings.set_chiByUser(chiValues);
+    nhSettings.set_zetaByUser(zetaValues);
     auto thermostat = thermostat::NoseHooverThermostat(nhSettings);
 
     perfAllocBegin();
