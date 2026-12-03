@@ -44,14 +44,17 @@ namespace utilities
      */
     class SerialWorker
     {
+       public:
+        using Task = std::move_only_function<void()>;
+
        private:
-        std::size_t                                 _capacity;
-        std::mutex                                  _mutex;
-        std::condition_variable                     _changed;
-        std::deque<std::move_only_function<void()>> _tasks;
-        bool                                        _running  = false;
-        bool                                        _stopping = false;
-        std::exception_ptr                          _error;
+        std::size_t             _capacity;
+        std::mutex              _mutex;
+        std::condition_variable _changed;
+        std::deque<Task>        _tasks;
+        bool                    _running  = false;
+        bool                    _stopping = false;
+        std::exception_ptr      _error;
 
         // last member: started after and joined before the state above
         std::jthread _thread;
@@ -63,7 +66,7 @@ namespace utilities
         MSTD_NO_COPY(SerialWorker);
         MSTD_NO_MOVE(SerialWorker);
 
-        void submit(std::move_only_function<void()> task);
+        void submit(Task task);
         void wait();
 
        private:

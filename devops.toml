@@ -110,8 +110,12 @@ exclude_paths = ["tests/", "benchmarks/"]
 exclude_paths = ["include/utilities/units.hpp"]
 
 [cpp.ast_check_config.noTrivialTypeAlias]
-# callback type of every parser's keyword map
-allowed_names = ["input::InputFileParser::ParseFunc"]
+# callable types keep their alias
+allowed_names = [
+    "input::InputFileParser::ParseFunc",
+    "utilities::SerialWorker::Task",
+    "perfAllocBegin::Begin",
+]
 
 [cpp.ast_check_config.noPlainDoubleQuantity]
 # dihedral multiplicity; J-coupling force constant has no unit until #904
