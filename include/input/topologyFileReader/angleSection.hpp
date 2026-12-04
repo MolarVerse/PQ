@@ -25,12 +25,7 @@
 
 #include <string>
 
-#include "topologySection.hpp"
-
-namespace engine
-{
-    class Engine;   // forward declaration
-}   // namespace engine
+#include "topologyFileForceFieldSection.hpp"
 
 namespace input::topology
 {
@@ -40,18 +35,22 @@ namespace input::topology
      * @brief reads angle section of topology file
      *
      */
-    class AngleSection : public TopologySection
+    class AngleSection : public TopologyFileForceFieldSection
     {
+       private:
+        static constexpr const auto* _title = "angles";
+
        public:
-        void processSection(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            TopologyProcessData      &processData
-        ) override;
+        using TopologyFileForceFieldSection::TopologyFileForceFieldSection;
 
-        [[nodiscard]] std::string keyword() override;
+        [[nodiscard]] std::string        getTitle() const override;
+        [[nodiscard]] static std::string getTitleStatic();
 
-        void endedNormally(bool endedNormal, size_t lineNumber) const override;
+       private:
+        void _processSection(
+            const std::vector<std::string>& lineElements,
+            size_t                          lineNumber
+        ) const override;
     };
 }   // namespace input::topology
 

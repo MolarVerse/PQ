@@ -29,6 +29,7 @@
 #include "engine.hpp"
 #include "exceptions.hpp"
 #include "strongTypes.hpp"
+#include "testBeginEnd.hpp"
 #include "testTopologySection.hpp"
 #include "throwWithMessage.hpp"
 
@@ -39,8 +40,12 @@
 TEST_F(TestTopologySection, processSectionDihedral)
 {
     std::vector<std::string>         lineElements = {"1", "2", "3", "4", "7"};
-    input::topology::DihedralSection dihedralSection;
-    dihedralSection.processSection(lineElements, 0, *_data);
+    input::topology::DihedralSection dihedralSection{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        *_engine->getForceField(),
+    };
+    TestBeginEndSectionUtils::processSection(dihedralSection, lineElements, 0);
 
     const auto &dihedrals = _engine->getForceField()->getDihedrals();
     const auto &molecules = _engine->get_simulationBox().getMolecules();
@@ -58,12 +63,16 @@ TEST_F(TestTopologySection, processSectionDihedral)
     EXPECT_EQ(dihedrals[0].isLinker(), false);
 
     lineElements = {"1", "2", "3", "4", "7", "*"};
-    dihedralSection.processSection(lineElements, 0, *_data);
+    TestBeginEndSectionUtils::processSection(dihedralSection, lineElements, 0);
     EXPECT_EQ(dihedrals[1].isLinker(), true);
 
     lineElements = {"1", "1", "2", "3", "4"};
     EXPECT_THROW_MSG(
-        dihedralSection.processSection(lineElements, 0, *_data),
+        TestBeginEndSectionUtils::processSection(
+            dihedralSection,
+            lineElements,
+            0
+        ),
         exc::TopologyException,
         "Topology file dihedral section at line 0 - atoms cannot be the "
         "same!"
@@ -71,7 +80,11 @@ TEST_F(TestTopologySection, processSectionDihedral)
 
     lineElements = {"1", "2", "7"};
     EXPECT_THROW_MSG(
-        dihedralSection.processSection(lineElements, 0, *_data),
+        TestBeginEndSectionUtils::processSection(
+            dihedralSection,
+            lineElements,
+            0
+        ),
         exc::TopologyException,
         "Wrong number of arguments in topology file dihedral section at "
         "line 0 - number of elements has to be 5 or 6!"
@@ -79,7 +92,11 @@ TEST_F(TestTopologySection, processSectionDihedral)
 
     lineElements = {"1", "2", "3", "4", "7", "#"};
     EXPECT_THROW_MSG(
-        dihedralSection.processSection(lineElements, 0, *_data),
+        TestBeginEndSectionUtils::processSection(
+            dihedralSection,
+            lineElements,
+            0
+        ),
         exc::TopologyException,
         "Sixth entry in topology file in dihedral section has to be a '*' or "
         "empty at line 0!"
@@ -92,11 +109,18 @@ TEST_F(TestTopologySection, processSectionDihedral)
  */
 TEST_F(TestTopologySection, endedNormallyDihedral)
 {
-    input::topology::DihedralSection dihedralSection;
+    input::topology::DihedralSection dihedralSection{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        *_engine->getForceField()
+    };
     EXPECT_THROW_MSG(
-        dihedralSection.endedNormally(false, 0),
+        TestBeginEndSectionUtils::endedNormally(dihedralSection, false),
         exc::TopologyException,
-        "Topology file dihedral section at line 0 - no end of section found!"
+        "Section dihedrals section ended abnormally in file " +
+            _settings.fileSettings.get_topologyFile() + "!"
     );
-    EXPECT_NO_THROW(dihedralSection.endedNormally(true, 0));
+    EXPECT_NO_THROW(
+        TestBeginEndSectionUtils::endedNormally(dihedralSection, true)
+    );
 }

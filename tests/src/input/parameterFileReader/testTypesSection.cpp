@@ -22,6 +22,7 @@
 
 #include <gtest/gtest.h>
 
+#include <fstream>
 #include <string>
 #include <vector>
 
@@ -43,8 +44,9 @@ TEST_F(TestParameterFileSection, processSectionTypes)
         _settings.fileSettings.get_parameterFile(),
         _settings.potentialSettings
     };
-    size_t lineNumber = 0;
-    TestParameterFileSectionUtils::processSection(
+    size_t     lineNumber = 0;
+    const auto fileName   = _settings.fileSettings.get_parameterFile();
+    TestBeginEndSectionUtils::processHeader(
         typesSection,
         lineElements,
         lineNumber
@@ -54,64 +56,62 @@ TEST_F(TestParameterFileSection, processSectionTypes)
 
     lineElements = {"1", "2", "1.0", "0", "s", "f", "0.23"};
     EXPECT_THROW_MSG(
-        TestParameterFileSectionUtils::processSection(
+        TestBeginEndSectionUtils::processHeader(
             typesSection,
             lineElements,
             lineNumber
         ),
         exc::ParameterFileException,
-        "Wrong number of arguments in parameter file types section at line 0 - "
-        "number of elements has to be 8!"
+        "Wrong number of arguments in parameter file \"" + fileName +
+            "\" types section at line 0 - number of elements has to be 8!"
     );
 
     lineElements = {"1", "2", "1.0", "0", "s", "f", "0.23", "1.01"};
     EXPECT_THROW_MSG(
-        TestParameterFileSectionUtils::processSection(
+        TestBeginEndSectionUtils::processHeader(
             typesSection,
             lineElements,
             lineNumber
         ),
         exc::ParameterFileException,
-        "Wrong scaleVanDerWaals in parameter file types section at line 0 - "
-        "has to be between 0 and 1!"
+        "Wrong scaleVanDerWaals in parameter file \"" + fileName +
+            "\" types section at line 0 - has to be between 0 and 1!"
     );
 
     lineElements = {"1", "2", "1.0", "0", "s", "f", "1.23", "0.01"};
     EXPECT_THROW_MSG(
-        TestParameterFileSectionUtils::processSection(
+        TestBeginEndSectionUtils::processHeader(
             typesSection,
             lineElements,
             lineNumber
         ),
         exc::ParameterFileException,
-        "Wrong scaleCoulomb in parameter file types section at line 0 - has to "
-        "be "
-        "between 0 and 1!"
+        "Wrong scaleCoulomb in parameter file \"" + fileName +
+            "\" types section at line 0 - has to be between 0 and 1!"
     );
 
     lineElements = {"1", "2", "1.0", "0", "s", "f", "-0.23", "0.01"};
     EXPECT_THROW_MSG(
-        TestParameterFileSectionUtils::processSection(
+        TestBeginEndSectionUtils::processHeader(
             typesSection,
             lineElements,
             lineNumber
         ),
         exc::ParameterFileException,
-        "Wrong scaleCoulomb in parameter file types section at line 0 - has to "
-        "be "
-        "between 0 and 1!"
+        "Wrong scaleCoulomb in parameter file \"" + fileName +
+            "\" types section at line 0 - has to be between 0 and 1!"
     );
 
     lineElements = {"1", "2", "1.0", "0", "s", "f", "0.23", "-0.01"};
     EXPECT_THROW_MSG(
-        TestParameterFileSectionUtils::processSection(
+        TestBeginEndSectionUtils::processHeader(
             typesSection,
             lineElements,
             lineNumber
         ),
         exc::ParameterFileException,
-        "Wrong scaleVanDerWaals in parameter file types section at line 0 - "
-        "has to be between 0 and 1!"
+        "Wrong scaleVanDerWaals in parameter file \"" + fileName +
+            "\" types section at line 0 - has to be between 0 and 1!"
     );
 }
 
@@ -122,32 +122,56 @@ TEST_F(TestParameterFileSection, endedNormallyTypes)
         _settings.potentialSettings
     );
     ASSERT_NO_THROW(
-        TestParameterFileSectionUtils::endedNormally(typesSection, true)
+        TestBeginEndSectionUtils::endedNormally(typesSection, true)
     );
 
     ASSERT_THROW_MSG(
-        TestParameterFileSectionUtils::endedNormally(typesSection, false),
+        TestBeginEndSectionUtils::endedNormally(typesSection, false),
         exc::ParameterFileException,
-        "Parameter file types section ended abnormally!"
+        "Section types section ended abnormally in file " +
+            _settings.fileSettings.get_parameterFile() + "!"
     );
 }
 
 /**
- * @brief just a dummy test for processHeader of types section as it is not used
- *
+ * @brief the types section is header only: all data is on the header line,
+ * so process() must neither read from the file nor advance the line number
  */
-TEST_F(TestParameterFileSection, dummyHeaderTest)
+TEST_F(TestParameterFileSection, typesSectionIsHeaderOnly)
 {
     auto typesSection = input::parameterFile::TypesSection(
         _settings.fileSettings.get_parameterFile(),
         _settings.potentialSettings
     );
-    auto lineElements = std::vector<std::string>({"dummy"});
-    EXPECT_NO_THROW(
-        TestParameterFileSectionUtils::processHeader(
-            typesSection,
-            lineElements,
-            0
-        )
+
+    {
+        std::ofstream outputStream(_parameterFileName.c_str());
+        outputStream << "bonds\n1 2 3\nend\n";
+    }
+
+    std::fstream file(_parameterFileName.c_str());
+    const auto   positionBefore = file.tellg();
+
+    const std::vector<std::string> lineElements =
+        {"1", "2", "1.0", "0", "s", "f", "0.23", "0.99"};
+    size_t lineNumber = 7;
+
+    EXPECT_NO_THROW(typesSection.process(lineElements, lineNumber, file));
+
+    EXPECT_EQ(lineNumber, 7);
+    EXPECT_EQ(file.tellg(), positionBefore);
+    EXPECT_EQ(_settings.potentialSettings.get_scale14Coulomb(), 0.23);
+    EXPECT_EQ(_settings.potentialSettings.get_scale14VDW(), 0.99);
+}
+
+/**
+ * @brief the title of the types section is "types"
+ */
+TEST_F(TestParameterFileSection, typesSectionTitle)
+{
+    const auto typesSection = input::parameterFile::TypesSection(
+        _settings.fileSettings.get_parameterFile(),
+        _settings.potentialSettings
     );
+    EXPECT_EQ(typesSection.getTitle(), "types");
 }

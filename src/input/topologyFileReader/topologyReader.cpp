@@ -23,12 +23,12 @@
 #include "topologyReader.hpp"
 
 #include <string>
-#include <vector>
 
 #include "angleSection.hpp"
 #include "bondSection.hpp"
 #include "dihedralSection.hpp"
 #include "distanceConstraintsSection.hpp"
+#include "exceptionTypes.hpp"
 #include "exceptions.hpp"
 #include "improperDihedralSection.hpp"
 #include "jCouplingSection.hpp"
@@ -37,9 +37,7 @@
 #include "shakeSection.hpp"
 #include "simulationBox.hpp"
 #include "stdoutOutput.hpp"
-#include "stringUtilities.hpp"
 #include "topologyReaderDetail.hpp"
-#include "topologySection.hpp"
 
 namespace input::topology
 {
@@ -79,20 +77,70 @@ namespace input::topology
      *
      * @param filename
      */
-    TopologyReader::TopologyReader(const std::string &filename)
-        : _fileName(filename), _fp(filename)
+    TopologyReader::TopologyReader(
+        const std::string        &filename,
+        molsys::SimulationBox    &simBox,
+        ff::ForceField           *forceField,
+        constraints::Constraints *constraints
+    )
+        : BeginEndReader<ExceptionType::TopologyError>(filename),
+          _simBox(simBox)
     {
-        _topologySections.push_back(std::make_unique<ShakeSection>());
-        _topologySections.push_back(std::make_unique<BondSection>());
-        _topologySections.push_back(std::make_unique<AngleSection>());
-        _topologySections.push_back(std::make_unique<DihedralSection>());
-        _topologySections.push_back(
-            std::make_unique<ImproperDihedralSection>()
-        );
-        _topologySections.push_back(
-            std::make_unique<DistanceConstraintsSection>()
-        );
-        _topologySections.push_back(std::make_unique<JCouplingSection>());
+        if (forceField != nullptr)
+        {
+            _addSection(
+                std::make_unique<BondSection>(filename, simBox, *forceField)
+            );
+            _addSection(
+                std::make_unique<AngleSection>(filename, simBox, *forceField)
+            );
+            _addSection(
+                std::make_unique<DihedralSection>(filename, simBox, *forceField)
+            );
+            _addSection(
+                std::make_unique<ImproperDihedralSection>(
+                    filename,
+                    simBox,
+                    *forceField
+                )
+            );
+            _addSection(
+                std::make_unique<JCouplingSection>(
+                    filename,
+                    simBox,
+                    *forceField
+                )
+            );
+        }
+        else
+        {
+            _addPossibleSectionName(BondSection::getTitleStatic());
+            _addPossibleSectionName(AngleSection::getTitleStatic());
+            _addPossibleSectionName(DihedralSection::getTitleStatic());
+            _addPossibleSectionName(ImproperDihedralSection::getTitleStatic());
+            _addPossibleSectionName(JCouplingSection::getTitleStatic());
+        }
+
+        if (constraints != nullptr)
+        {
+            _addSection(
+                std::make_unique<ShakeSection>(filename, simBox, *constraints)
+            );
+            _addSection(
+                std::make_unique<DistanceConstraintsSection>(
+                    filename,
+                    simBox,
+                    *constraints
+                )
+            );
+        }
+        else
+        {
+            _addPossibleSectionName(ShakeSection::getTitleStatic());
+            _addPossibleSectionName(
+                DistanceConstraintsSection::getTitleStatic()
+            );
+        }
     }
 
     /**
@@ -104,60 +152,13 @@ namespace input::topology
      * @throws exc::InputFileException if topology file does not exist
      *
      */
-    void TopologyReader::read(TopologyProcessData &processData)
+    void TopologyReader::read()
     {
-        std::string              line;
-        std::vector<std::string> lineElements;
-        size_t                   lineNumber = 1;
-
         // the molecules do not change while the topology is read: every atom
         // index of the file is found by a binary search instead of a walk
-        const detail::AtomIndexLookupGuard lookup(processData.simulationBox);
+        const detail::AtomIndexLookupGuard lookup(_simBox);
 
-        while (getline(_fp, line))
-        {
-            line         = utilities::removeComments(line, "#");
-            lineElements = utilities::splitString(line);
-
-            if (lineElements.empty())
-            {
-                ++lineNumber;
-                continue;
-            }
-
-            auto *section = determineSection(lineElements);
-            ++lineNumber;
-            section->setFp(&_fp);
-            section->process(lineElements, lineNumber, processData);
-        }
-    }
-
-    /**
-     * @brief determines which section of the topology file the header line
-     * belongs to
-     *
-     * @param lineElements
-     * @return TopologySection*
-     *
-     * @throws TopologyException if keyword is unknown or already
-     * parsed
-     */
-    TopologySection *TopologyReader::determineSection(
-        const std::vector<std::string> &lineElements
-    )
-    {
-        const auto iterStart = _topologySections.begin();
-        const auto iterEnd   = _topologySections.end();
-
-        for (auto section = iterStart; section != iterEnd; ++section)
-            if ((*section)->keyword() ==
-                utilities::toLowerAndReplaceDashesCopy(lineElements[0]))
-                return (*section).get();
-
-        throw exc::TopologyException(
-            "Unknown or already parsed keyword \"" + lineElements[0] +
-            "\" in topology file"
-        );
+        BeginEndReader<ExceptionType::TopologyError>::read();
     }
 
     /**
@@ -171,9 +172,11 @@ namespace input::topology
      * @param logOutput Reference to the LogOutput object for logging messages.
      */
     void readTopologyFile(
-        const Settings      &settings,
-        TopologyProcessData &processData,
-        out::LogOutput      &logOutput
+        const Settings           &settings,
+        molsys::SimulationBox    &simBox,
+        ff::ForceField           *forceField,
+        constraints::Constraints *constraints,
+        out::LogOutput           &logOutput
     )
     {
         if (!isNeeded(settings))
@@ -190,8 +193,9 @@ namespace input::topology
         out::StdoutOutput::writeRead("Topology File", filename);
         logOutput.writeRead("Topology File", filename);
 
-        TopologyReader topologyReader(filename);
-        topologyReader.read(processData);
+        TopologyReader
+            topologyReader(filename, simBox, forceField, constraints);
+        topologyReader.read();
     }
 
     /**
@@ -211,16 +215,6 @@ namespace input::topology
             return true;
 
         return false;
-    }
-
-    /**
-     * @brief sets filename
-     *
-     * @param filename
-     */
-    void TopologyReader::setFilename(const std::string_view &filename)
-    {
-        _fileName = filename;
     }
 
 }   // namespace input::topology

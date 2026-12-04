@@ -43,7 +43,7 @@ TEST_F(TestParameterFileSection, processSectionImproperDihedral)
         _settings.fileSettings.get_parameterFile(),
         *_engine->getForceField()
     );
-    TestParameterFileSectionUtils::processSection(
+    TestBeginEndSectionUtils::processSection(
         improperDihedralSection,
         lineElements,
         0
@@ -66,7 +66,7 @@ TEST_F(TestParameterFileSection, processSectionImproperDihedral)
 
     lineElements = {"1", "2", "1.0", "0", "2"};
     EXPECT_THROW_MSG(
-        TestParameterFileSectionUtils::processSection(
+        TestBeginEndSectionUtils::processSection(
             improperDihedralSection,
             lineElements,
             0
@@ -78,7 +78,7 @@ TEST_F(TestParameterFileSection, processSectionImproperDihedral)
 
     lineElements = {"1", "2", "-1.0", "3"};
     EXPECT_THROW_MSG(
-        TestParameterFileSectionUtils::processSection(
+        TestBeginEndSectionUtils::processSection(
             improperDihedralSection,
             lineElements,
             0
@@ -97,18 +97,13 @@ TEST_F(TestParameterFileSection, endedNormallyDihedral)
             *_engine->getForceField()
         );
     ASSERT_NO_THROW(
-        TestParameterFileSectionUtils::endedNormally(
-            improperDihedralSection,
-            true
-        )
+        TestBeginEndSectionUtils::endedNormally(improperDihedralSection, true)
     );
 
     ASSERT_THROW_MSG(
-        TestParameterFileSectionUtils::endedNormally(
-            improperDihedralSection,
-            false
-        ),
+        TestBeginEndSectionUtils::endedNormally(improperDihedralSection, false),
         exc::ParameterFileException,
-        "Parameter file impropers section ended abnormally!"
+        "Section impropers section ended abnormally in file " +
+            _settings.fileSettings.get_parameterFile() + "!"
     );
 }

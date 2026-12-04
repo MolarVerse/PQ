@@ -31,7 +31,6 @@
 
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
-#include "topologySection.hpp"
 
 /**
  * @class TestTopologySection
@@ -45,7 +44,6 @@ class TestTopologySection : public ::testing::Test
     Settings                        _settings;
     std::unique_ptr<engine::Engine> _engine;
     std::string                     _topologyFileName = "shake.top";
-    std::unique_ptr<input::topology::TopologyProcessData> _data;
 
     void SetUp() override;
 
@@ -77,13 +75,9 @@ inline void TestTopologySection::SetUp()
     _engine->get_simulationBox().addMolecule(molecule1);
     _engine->get_simulationBox().addMolecule(molecule2);
 
-    _data = std::make_unique<input::topology::TopologyProcessData>(
-        input::topology::TopologyProcessData{
-            .simulationBox = _engine->get_simulationBox(),
-            .constraints   = _engine->get_constraints(),
-            .forceField    = *_engine->getForceField()
-        }
-    );
+    // NOTE: the sections take the file name for their error messages,
+    //       reading an unset topology file name throws
+    _settings.fileSettings.set_topologyFileByUser(_topologyFileName);
 }
 
 inline void TestTopologySection::TearDown()

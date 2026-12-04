@@ -36,7 +36,7 @@
 #include "throwWithMessage.hpp"
 #include "units.hpp"
 
-struct TestNonCoulombicsSectionUtils : public TestParameterFileSectionUtils
+struct TestNonCoulombicsSectionUtils : public TestBeginEndSectionUtils
 {
     static void processLJ(
         input::parameterFile::NonCoulombicsSection &section,
@@ -347,8 +347,8 @@ TEST_F(TestParameterFileSection, processHeader)
             0
         ),
         exc::ParameterFileException,
-        "Invalid type of nonCoulombic in parameter file nonCoulombic section "
-        "at line 0 - has to be lj, buckingham or morse!"
+        "Invalid type of nonCoulombic in parameter file \"dummyFileName\" "
+        "nonCoulombic section at line 0 - has to be lj, buckingham or morse!"
     );
 }
 
@@ -449,6 +449,6 @@ TEST_F(TestParameterFileSection, endedNormallyNonCoulombic)
             false
         ),
         exc::ParameterFileException,
-        "Parameter file noncoulombics section ended abnormally!"
+        "Section noncoulombics section ended abnormally in file dummyFileName!"
     );
 }

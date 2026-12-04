@@ -8,7 +8,7 @@
 
 #include "exceptionTypes.hpp"
 
-struct TestParameterFileReaderUtils;
+struct TestBeginEndReaderUtils;
 
 namespace input
 {
@@ -42,7 +42,7 @@ namespace input
             const std::vector<std::string> &lineElements
         );
 
-        friend struct ::TestParameterFileReaderUtils;
+        friend struct ::TestBeginEndReaderUtils;
     };
 }   // namespace input
 

@@ -55,7 +55,6 @@
 #include "stdoutOutput.hpp"
 #include "thermostatSetup.hpp"
 #include "topologyReader.hpp"
-#include "topologySection.hpp"
 #include "velocityVerlet.hpp"
 #include "waterModelSettings.hpp"
 #include "waterModelSetup.hpp"
@@ -160,12 +159,13 @@ namespace setup
 
         // topology file reading
         {
-            auto data = input::topology::TopologyProcessData{
-                .simulationBox = simulationBox,
-                .constraints   = constraints,
-                .forceField    = forceField
-            };
-            input::topology::readTopologyFile(settings, data, logOutput);
+            input::topology::readTopologyFile(
+                settings,
+                simulationBox,
+                &forceField,
+                &constraints,
+                logOutput
+            );
         }
 
         // parameter file reading and processing for non-coulomb potential

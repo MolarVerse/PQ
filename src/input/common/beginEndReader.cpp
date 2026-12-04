@@ -180,5 +180,7 @@ namespace input
     }
 
     template class BeginEndReader<ExceptionType::ParameterFileError>;
+    template class BeginEndReader<ExceptionType::TopologyError>;
+    template class BeginEndReader<ExceptionType::InternalError>;
 
 }   // namespace input

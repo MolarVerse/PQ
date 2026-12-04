@@ -8,7 +8,7 @@
 
 #include "exceptionTypes.hpp"
 
-struct TestParameterFileSectionUtils;
+struct TestBeginEndSectionUtils;
 
 namespace input
 {
@@ -57,7 +57,7 @@ namespace input
 
         INTERNAL_CONST_GETTER(_fileName);
 
-        friend struct ::TestParameterFileSectionUtils;
+        friend struct ::TestBeginEndSectionUtils;
 
        private:
         void _endedNormally(bool endedNormally) const;

@@ -25,6 +25,10 @@
 
 #include <gtest/gtest.h>
 
+#include <memory>
+#include <string>
+#include <vector>
+
 #include "exceptionTypes.hpp"
 #include "fileSettings.hpp"
 #include "forceFieldNonCoulomb.hpp"
@@ -84,15 +88,32 @@ inline void TestParameterFileReader::SetUp()
         );
 }
 
-struct TestParameterFileReaderUtils
+struct TestBeginEndReaderUtils
 {
-    static std::vector<std::unique_ptr<
-        input::BeginEndSection<ExceptionType::ParameterFileError>>>
+    static const std::vector<std::unique_ptr<
+        input::BeginEndSection<ExceptionType::ParameterFileError>>> &
     getSections(
         input::BeginEndReader<ExceptionType::ParameterFileError> &reader
     )
     {
-        return std::move(reader._sections);
+        return reader._sections;
+    }
+
+    static void addSection(
+        input::BeginEndReader<ExceptionType::ParameterFileError> &reader,
+        std::unique_ptr<
+            input::BeginEndSection<ExceptionType::ParameterFileError>> section
+    )
+    {
+        reader._addSection(std::move(section));
+    }
+
+    static void addPossibleSectionName(
+        input::BeginEndReader<ExceptionType::ParameterFileError> &reader,
+        const std::string                                        &sectionName
+    )
+    {
+        reader._addPossibleSectionName(sectionName);
     }
 
     static input::BeginEndSection<ExceptionType::ParameterFileError> *determineSection(

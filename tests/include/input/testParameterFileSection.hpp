@@ -69,6 +69,10 @@ inline void TestParameterFileSection::SetUp()
     _engine->getPotential()->makeNonCoulombPotential(
         pot::ForceFieldNonCoulomb()
     );
+
+    // NOTE: the sections take the file name for their error messages,
+    //       reading an unset parameter file name throws
+    _settings.fileSettings.set_parameterFileByUser(_parameterFileName);
 }
 
 inline void TestParameterFileSection::TearDown()
@@ -76,7 +80,7 @@ inline void TestParameterFileSection::TearDown()
     static_cast<void>(std::filesystem::remove(_parameterFileName));
 }
 
-struct TestParameterFileSectionUtils
+struct TestBeginEndSectionUtils
 {
     static void processSection(
         input::BeginEndSection<ExceptionType::ParameterFileError> &section,

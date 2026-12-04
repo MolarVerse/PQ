@@ -49,6 +49,7 @@ if(${BUILD_WITH_GCOVR})
     )
 endif()
 
+add_subdirectory(common)
 add_subdirectory(inputFileParsing)
 add_subdirectory(topologyReader)
 add_subdirectory(parameterFileReader)

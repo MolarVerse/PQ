@@ -43,11 +43,7 @@ TEST_F(TestParameterFileSection, processSectionDihedral)
         _settings.fileSettings.get_parameterFile(),
         *_engine->getForceField()
     );
-    TestParameterFileSectionUtils::processSection(
-        dihedralSection,
-        lineElements,
-        0
-    );
+    TestBeginEndSectionUtils::processSection(dihedralSection, lineElements, 0);
 
     const auto &dihedralTypes = _engine->getForceField()->getDihedralTypes();
 
@@ -59,7 +55,7 @@ TEST_F(TestParameterFileSection, processSectionDihedral)
 
     lineElements = {"1", "2", "1.0", "0", "2"};
     EXPECT_THROW_MSG(
-        TestParameterFileSectionUtils::processSection(
+        TestBeginEndSectionUtils::processSection(
             dihedralSection,
             lineElements,
             0
@@ -71,7 +67,7 @@ TEST_F(TestParameterFileSection, processSectionDihedral)
 
     lineElements = {"1", "2", "-1.0", "3"};
     EXPECT_THROW_MSG(
-        TestParameterFileSectionUtils::processSection(
+        TestBeginEndSectionUtils::processSection(
             dihedralSection,
             lineElements,
             0
@@ -89,12 +85,13 @@ TEST_F(TestParameterFileSection, endedNormallyDihedral)
         *_engine->getForceField()
     );
     ASSERT_NO_THROW(
-        TestParameterFileSectionUtils::endedNormally(dihedralSection, true)
+        TestBeginEndSectionUtils::endedNormally(dihedralSection, true)
     );
 
     ASSERT_THROW_MSG(
-        TestParameterFileSectionUtils::endedNormally(dihedralSection, false),
+        TestBeginEndSectionUtils::endedNormally(dihedralSection, false),
         exc::ParameterFileException,
-        "Parameter file dihedrals section ended abnormally!"
+        "Section dihedrals section ended abnormally in file " +
+            _settings.fileSettings.get_parameterFile() + "!"
     );
 }
