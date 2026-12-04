@@ -39,8 +39,15 @@
 TEST_F(TestParameterFileSection, processSectionImproperDihedral)
 {
     std::vector<std::string> lineElements = {"0", "1.22", "234.3", "324.3"};
-    input::parameterFile::ImproperDihedralSection improperDihedralSection;
-    improperDihedralSection.processSection(lineElements, 0, *_processData);
+    input::parameterFile::ImproperDihedralSection improperDihedralSection(
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    );
+    TestParameterFileSectionUtils::processSection(
+        improperDihedralSection,
+        lineElements,
+        0
+    );
 
     const auto &improperDihedralTypes =
         _engine->getForceField()->getImproperTypes();
@@ -59,7 +66,11 @@ TEST_F(TestParameterFileSection, processSectionImproperDihedral)
 
     lineElements = {"1", "2", "1.0", "0", "2"};
     EXPECT_THROW_MSG(
-        improperDihedralSection.processSection(lineElements, 0, *_processData),
+        TestParameterFileSectionUtils::processSection(
+            improperDihedralSection,
+            lineElements,
+            0
+        ),
         exc::ParameterFileException,
         "Wrong number of arguments in parameter file improper section at line "
         "0 - number of elements has to be 4!"
@@ -67,7 +78,11 @@ TEST_F(TestParameterFileSection, processSectionImproperDihedral)
 
     lineElements = {"1", "2", "-1.0", "3"};
     EXPECT_THROW_MSG(
-        improperDihedralSection.processSection(lineElements, 0, *_processData),
+        TestParameterFileSectionUtils::processSection(
+            improperDihedralSection,
+            lineElements,
+            0
+        ),
         exc::ParameterFileException,
         "Parameter file improper section at line 0 - periodicity has to be "
         "positive!"
@@ -77,11 +92,22 @@ TEST_F(TestParameterFileSection, processSectionImproperDihedral)
 TEST_F(TestParameterFileSection, endedNormallyDihedral)
 {
     auto improperDihedralSection =
-        input::parameterFile::ImproperDihedralSection();
-    ASSERT_NO_THROW(improperDihedralSection.endedNormally(true));
+        input::parameterFile::ImproperDihedralSection(
+            _settings.fileSettings.get_parameterFile(),
+            *_engine->getForceField()
+        );
+    ASSERT_NO_THROW(
+        TestParameterFileSectionUtils::endedNormally(
+            improperDihedralSection,
+            true
+        )
+    );
 
     ASSERT_THROW_MSG(
-        improperDihedralSection.endedNormally(false),
+        TestParameterFileSectionUtils::endedNormally(
+            improperDihedralSection,
+            false
+        ),
         exc::ParameterFileException,
         "Parameter file impropers section ended abnormally!"
     );

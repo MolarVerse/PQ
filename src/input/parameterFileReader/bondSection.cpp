@@ -23,6 +23,7 @@
 #include "bondSection.hpp"
 
 #include <format>
+#include <utility>
 
 #include "bondType.hpp"
 #include "exceptions.hpp"
@@ -31,13 +32,32 @@
 
 namespace input::parameterFile
 {
+    /**
+     * @brief constructs a BondSection object with the given force field
+     *
+     * @param forceField Reference to the force field object where bond types
+     * will be added
+     */
+    BondSection::BondSection(std::string fileName, ff::ForceField &forceField)
+        : BeginEndSection<ExceptionType::ParameterFileError>(std::move(fileName)
+          ),
+          _forceField(forceField)
+    {
+    }
 
     /**
      * @brief returns the keyword of the bond section
      *
      * @return "bonds"
      */
-    std::string BondSection::keyword() { return "bonds"; }
+    std::string BondSection::getTitle() const { return _title; }
+
+    /**
+     * @brief returns the keyword of the bond section (static version)
+     *
+     * @return "bonds"
+     */
+    std::string BondSection::getTitleStatic() { return _title; }
 
     /**
      * @brief processes one line of the bond section of the parameter file and
@@ -57,11 +77,10 @@ namespace input::parameterFile
      * @throw exc::ParameterFileException if equilibrium distance is
      * negative
      */
-    void BondSection::processSection(
-        std::vector<std::string> &lineElements,
-        size_t                    lineNumber,
-        ParamterFileProcessData  &processData
-    )
+    void BondSection::_processSection(
+        const std::vector<std::string> &lineElements,
+        size_t                          lineNumber
+    ) const
     {
         if (lineElements.size() != 3)
         {
@@ -100,20 +119,7 @@ namespace input::parameterFile
             }
         );
 
-        processData.forceField->addBondType(bondType);
-    }
-
-    /**
-     * @brief processes the header of the section, not implemented yet
-     */
-    void BondSection::processHeader(
-        std::vector<std::string> & /*lineElements*/,
-        size_t /*lineNumber*/,
-        ParamterFileProcessData & /*processData*/
-    )
-    {
-        // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/905
-        // implement processHeader
+        _forceField->addBondType(bondType);
     }
 
 }   // namespace input::parameterFile

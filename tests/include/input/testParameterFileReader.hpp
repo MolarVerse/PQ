@@ -25,12 +25,14 @@
 
 #include <gtest/gtest.h>
 
+#include "exceptionTypes.hpp"
 #include "fileSettings.hpp"
 #include "forceFieldNonCoulomb.hpp"
+#include "input/common/beginEndReader.hpp"
+#include "input/common/beginEndSection.hpp"
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
 #include "parameterFileReader.hpp"
-#include "parameterFileSection.hpp"
 
 /**
  * @class TestParameterFileReader
@@ -45,7 +47,6 @@ class TestParameterFileReader : public ::testing::Test
     std::unique_ptr<engine::Engine> _engine;
     std::unique_ptr<input::parameterFile::ParameterFileReader>
         _parameterFileReader;
-    std::unique_ptr<input::parameterFile::ParamterFileProcessData> _processData;
 
     void SetUp() override;
 };
@@ -74,14 +75,41 @@ inline void TestParameterFileReader::SetUp()
     );
     _parameterFileReader =
         std::make_unique<input::parameterFile::ParameterFileReader>(
-            "data/parameterFileReader/param.param"
-        );
-    _processData =
-        std::make_unique<input::parameterFile::ParamterFileProcessData>(
-            *_engine->getForceField(),
+            "data/parameterFileReader/param.param",
             _settings.potentialSettings,
-            _engine->getPotential()->getNonCoulombPotential()
+            dynamic_cast<pot::ForceFieldNonCoulomb *>(
+                &_engine->getPotential()->getNonCoulombPotential()
+            ),
+            _engine->getForceField().get()
         );
 }
+
+struct TestParameterFileReaderUtils
+{
+    static std::vector<std::unique_ptr<
+        input::BeginEndSection<ExceptionType::ParameterFileError>>>
+    getSections(
+        input::BeginEndReader<ExceptionType::ParameterFileError> &reader
+    )
+    {
+        return std::move(reader._sections);
+    }
+
+    static input::BeginEndSection<ExceptionType::ParameterFileError> *determineSection(
+        input::BeginEndReader<ExceptionType::ParameterFileError> &reader,
+        const std::vector<std::string>                           &keywords
+    )
+    {
+        return reader._determineSection(keywords);
+    }
+
+    static void deleteSection(
+        input::BeginEndReader<ExceptionType::ParameterFileError>  &reader,
+        input::BeginEndSection<ExceptionType::ParameterFileError> *section
+    )
+    {
+        reader._deleteSection(section);
+    }
+};
 
 #endif   // TESTS__INCLUDE__INPUT__TEST_PARAMETER_FILE_READER_HPP

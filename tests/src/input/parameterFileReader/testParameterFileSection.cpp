@@ -33,7 +33,10 @@
  */
 TEST_F(TestParameterFileSection, processParameterSection)
 {
-    input::parameterFile::BondSection section;
+    input::parameterFile::BondSection section{
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    };
 
     std::ofstream outputStream(_parameterFileName.c_str());
 
@@ -45,14 +48,13 @@ TEST_F(TestParameterFileSection, processParameterSection)
 
     outputStream.close();
 
-    auto          lineElements = std::vector{std::string("")};
-    std::ifstream file(_parameterFileName.c_str());
+    auto         lineElements = std::vector{std::string("")};
+    std::fstream file(_parameterFileName.c_str());
     getline(file, lineElements[0]);
 
-    section.setFp(&file);
     size_t lineNumber = 1;
 
-    EXPECT_NO_THROW(section.process(lineElements, lineNumber, *_processData));
+    EXPECT_NO_THROW(section.process(lineElements, lineNumber, file));
 
     EXPECT_EQ(lineNumber, 5);
 }

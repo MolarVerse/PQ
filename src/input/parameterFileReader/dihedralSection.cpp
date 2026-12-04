@@ -31,13 +31,35 @@
 
 namespace input::parameterFile
 {
+    /**
+     * @brief constructs a DihedralSection with the given force field
+     *
+     * @param forceField pointer to the force field to which dihedral types will
+     * be added
+     */
+    DihedralSection::DihedralSection(
+        std::string     fileName,
+        ff::ForceField &forceField
+    )
+        : BeginEndSection<ExceptionType::ParameterFileError>(std::move(fileName)
+          ),
+          _forceField(forceField)
+    {
+    }
 
     /**
      * @brief returns the keyword of the dihedral section
      *
      * @return "dihedrals"
      */
-    std::string DihedralSection::keyword() { return "dihedrals"; }
+    std::string DihedralSection::getTitle() const { return _title; }
+
+    /**
+     * @brief returns the keyword of the dihedral section (static version)
+     *
+     * @return "dihedrals"
+     */
+    std::string DihedralSection::getTitleStatic() { return _title; }
 
     /**
      * @brief processes one line of the dihedral section of the parameter file
@@ -51,18 +73,15 @@ namespace input::parameterFile
      *
      * @param lineElements
      * @param lineNumber the line number in the parameter file being processed
-     * @param processData Reference to the ParamterFileProcessData object used
-     * to store processed parameter file data
      *
      * @throw exc::ParameterFileException if number of elements in line
      * is not 4
      * @throw exc::ParameterFileException if periodicity is negative
      */
-    void DihedralSection::processSection(
-        std::vector<std::string> &lineElements,
-        size_t                    lineNumber,
-        ParamterFileProcessData  &processData
-    )
+    void DihedralSection::_processSection(
+        const std::vector<std::string> &lineElements,
+        size_t                          lineNumber
+    ) const
     {
         if (lineElements.size() != 4)
         {
@@ -100,20 +119,7 @@ namespace input::parameterFile
             }
         );
 
-        processData.forceField->addDihedralType(dihedralType);
-    }
-
-    /**
-     * @brief processes the header of the section, not implemented yet
-     */
-    void DihedralSection::processHeader(
-        std::vector<std::string> & /*lineElements*/,
-        size_t /*lineNumber*/,
-        ParamterFileProcessData & /*processData*/
-    )
-    {
-        // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/905
-        // implement processHeader
+        _forceField->addDihedralType(dihedralType);
     }
 
 }   // namespace input::parameterFile

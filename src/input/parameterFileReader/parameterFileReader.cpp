@@ -28,12 +28,12 @@
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "improperDihedralSection.hpp"
+#include "input/common/beginEndReader.hpp"
 #include "jCouplingSection.hpp"
 #include "logOutput.hpp"
 #include "nonCoulombicsSection.hpp"
 #include "settings.hpp"
 #include "stdoutOutput.hpp"
-#include "stringUtilities.hpp"
 #include "typesSection.hpp"
 
 namespace input::parameterFile
@@ -47,100 +47,53 @@ namespace input::parameterFile
      *
      * @param filename
      */
-    ParameterFileReader::ParameterFileReader(const std::string &filename)
-        : _fileName(filename), _fp(filename)
-    {
-        _parameterFileSections.push_back(std::make_unique<TypesSection>());
-        _parameterFileSections.push_back(std::make_unique<BondSection>());
-        _parameterFileSections.push_back(std::make_unique<AngleSection>());
-        _parameterFileSections.push_back(std::make_unique<DihedralSection>());
-        _parameterFileSections.push_back(
-            std::make_unique<ImproperDihedralSection>()
-        );
-        _parameterFileSections.push_back(std::make_unique<JCouplingSection>());
-        _parameterFileSections.push_back(
-            std::make_unique<NonCoulombicsSection>()
-        );
-    }
-
-    ParameterFileReader::~ParameterFileReader() = default;
-
-    /**
-     * @brief determines which section of the parameter file the header line
-     * belongs to
-     *
-     * @param lineElements
-     * @return ParameterFileSection*
-     *
-     * @throws exc::ParameterFileException if unknown or already parsed
-     * keyword
-     */
-    ParameterFileSection *ParameterFileReader::determineSection(
-        const std::vector<std::string> &lineElements
+    ParameterFileReader::ParameterFileReader(
+        const std::string         &filename,
+        PotentialSettings         &potentialSettings,
+        pot::ForceFieldNonCoulomb *forceFieldNonCoulomb,
+        ff::ForceField            *forceField
     )
+        : BeginEndReader<ExceptionType::ParameterFileError>(filename)
     {
-        const auto iterStart = _parameterFileSections.begin();
-        const auto iterEnd   = _parameterFileSections.end();
-
-        for (auto section = iterStart; section != iterEnd; ++section)
-            if ((*section)->keyword() ==
-                utilities::toLowerAndReplaceDashesCopy(lineElements[0]))
-                return (*section).get();
-
-        throw exc::ParameterFileException(
-            "Unknown or already parsed keyword \"" + lineElements[0] +
-            "\" in parameter file"
+        _addSection(
+            std::make_unique<TypesSection>(filename, potentialSettings)
         );
-    }
-
-    /**
-     * @brief deletes section from _parameterFileSections
-     *
-     * @param section
-     */
-    void ParameterFileReader::deleteSection(const ParameterFileSection *section)
-    {
-        auto sectionIsEqual = [section](auto &sectionUniquePtr)
-        { return sectionUniquePtr.get() == section; };
-
-        const auto result =
-            std::ranges::find_if(_parameterFileSections, sectionIsEqual);
-        _parameterFileSections.erase(result);
-    }
-
-    /**
-     * @brief reads parameter file
-     *
-     * @details Reads parameter file and according to the first word of the
-     * line, the corresponding section is called and then the line is processed.
-     * After processing the line, the section is deleted from
-     * _parameterFileSections.
-     *
-     * @throws InputFileException if file was not provided
-     * @throws InputFileException if file does not exist
-     */
-    void ParameterFileReader::read(ParamterFileProcessData &processData)
-    {
-        std::string line;
-        size_t      lineNumber = 1;
-
-        while (getline(_fp, line))
+        if (forceField != nullptr)
         {
-            line              = utilities::removeComments(line, "#");
-            auto lineElements = utilities::splitString(line);
+            _addSection(std::make_unique<BondSection>(filename, *forceField));
+            _addSection(std::make_unique<AngleSection>(filename, *forceField));
+            _addSection(
+                std::make_unique<DihedralSection>(filename, *forceField)
+            );
+            _addSection(
+                std::make_unique<ImproperDihedralSection>(filename, *forceField)
+            );
+            _addSection(
+                std::make_unique<JCouplingSection>(filename, *forceField)
+            );
+        }
+        else
+        {
+            _addPossibleSectionName(BondSection::getTitleStatic());
+            _addPossibleSectionName(AngleSection::getTitleStatic());
+            _addPossibleSectionName(DihedralSection::getTitleStatic());
+            _addPossibleSectionName(ImproperDihedralSection::getTitleStatic());
+            _addPossibleSectionName(JCouplingSection::getTitleStatic());
+        }
 
-            if (lineElements.empty())
-            {
-                ++lineNumber;
-                continue;
-            }
-
-            auto *section = determineSection(lineElements);
-            ++lineNumber;
-            section->setFp(&_fp);
-            section->process(lineElements, lineNumber, processData);
-
-            deleteSection(section);
+        if (forceFieldNonCoulomb != nullptr)
+        {
+            _addSection(
+                std::make_unique<NonCoulombicsSection>(
+                    filename,
+                    potentialSettings,
+                    *forceFieldNonCoulomb
+                )
+            );
+        }
+        else
+        {
+            _addPossibleSectionName(NonCoulombicsSection::getTitleStatic());
         }
     }
 
@@ -155,9 +108,10 @@ namespace input::parameterFile
      * operations
      */
     void readParameterFile(
-        const Settings          &settings,
-        ParamterFileProcessData &processData,
-        out::LogOutput          &logOutput
+        Settings                  &settings,
+        pot::ForceFieldNonCoulomb *forceFieldNonCoulomb,
+        ff::ForceField            *forceField,
+        out::LogOutput            &logOutput
     )
     {
         if (!settings.forceFieldSettings.isActive())
@@ -173,45 +127,13 @@ namespace input::parameterFile
         out::StdoutOutput::writeRead("Parameter File", filename);
         logOutput.writeRead("Parameter File", filename);
 
-        ParameterFileReader parameterFileReader(filename);
-        parameterFileReader.read(processData);
-    }
-
-    /**************************************
-     *                                    *
-     * standard getter and setter methods *
-     *                                    *
-     **************************************/
-
-    /**
-     * @brief set filename of parameter file
-     *
-     * @param filename
-     */
-    void ParameterFileReader::setFilename(const std::string_view &filename)
-    {
-        _fileName = filename;
-    }
-
-    /**
-     * @brief get parameter file sections
-     *
-     * @return std::vector<std::unique_ptr<ParameterFileSection>>&
-     */
-    std::vector<std::unique_ptr<ParameterFileSection>> &ParameterFileReader::
-        getParameterFileSections()
-    {
-        return _parameterFileSections;
-    }
-
-    /**
-     * @brief get filename of parameter file
-     *
-     * @return const std::string&
-     */
-    const std::string &ParameterFileReader::getFilename() const
-    {
-        return _fileName;
+        ParameterFileReader parameterFileReader(
+            filename,
+            settings.potentialSettings,
+            forceFieldNonCoulomb,
+            forceField
+        );
+        parameterFileReader.read();
     }
 
 }   // namespace input::parameterFile

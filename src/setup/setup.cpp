@@ -28,6 +28,7 @@
 #include "constraintsSetup.hpp"
 #include "engine.hpp"
 #include "forceFieldClass.hpp"
+#include "forceFieldNonCoulomb.hpp"
 #include "forceFieldSettings.hpp"
 #include "forceFieldSetup.hpp"
 #include "generalSettings.hpp"
@@ -44,7 +45,6 @@
 #include "optimizerSetup.hpp"
 #include "outputFilesSetup.hpp"
 #include "parameterFileReader.hpp"
-#include "parameterFileSection.hpp"
 #include "potentialSetup.hpp"
 #include "qmSetup.hpp"
 #include "randomNumberGeneratorSetup.hpp"
@@ -171,14 +171,17 @@ namespace setup
         // parameter file reading and processing for non-coulomb potential
         // settings
         {
-            auto processData = input::parameterFile::ParamterFileProcessData{
-                .forceField          = forceField,
-                .potentialSettings   = settings.potentialSettings,
-                .nonCoulombPotential = nonCoulombPotential
-            };
+            // should be removed at some point
+            pot::ForceFieldNonCoulomb* ffPot = nullptr;
+            if (auto* ffPot_ = dynamic_cast<pot::ForceFieldNonCoulomb*>(
+                    &nonCoulombPotential
+                ))
+                ffPot = ffPot_;
+
             input::parameterFile::readParameterFile(
                 settings,
-                processData,
+                ffPot,
+                &forceField,
                 logOutput
             );
         }

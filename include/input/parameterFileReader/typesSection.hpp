@@ -26,7 +26,8 @@
 #include <mstd/types.hpp>
 #include <string>
 
-#include "parameterFileSection.hpp"
+#include "exceptionTypes.hpp"
+#include "input/common/beginEndSection.hpp"
 
 class PotentialSettings;
 
@@ -38,28 +39,32 @@ namespace input::parameterFile
      * @brief reads types line section of parameter file
      *
      */
-    class TypesSection : public ParameterFileSection
+    class TypesSection
+        : public BeginEndSection<ExceptionType::ParameterFileError>
     {
+       private:
+        mstd::Ref<PotentialSettings> _potentialSettings;
+
        public:
-        [[nodiscard]] std::string keyword() override;
+        TypesSection(
+            std::string        fileName,
+            PotentialSettings &potentialSettings
+        );
 
-        void process(
-            std::vector<std::string> &lineElements,
-            size_t                   &lineNumber,
-            ParamterFileProcessData  &processData
-        ) override;
+        [[nodiscard]]
+        std::string getTitle() const override;
 
-        void processSection(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            ParamterFileProcessData  &processData
-        ) override;
+       private:
+        void _processHeader(
+            const std::vector<std::string> &lineElements,
+            size_t                          lineNumber
+        ) const override;
 
-        void processHeader(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            ParamterFileProcessData  &processData
-        ) override;
+        [[nodiscard]]
+        bool _isHeaderOnly() const override
+        {
+            return true;
+        }
     };
 
 }   // namespace input::parameterFile

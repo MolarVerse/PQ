@@ -39,8 +39,15 @@
 TEST_F(TestParameterFileSection, processSectionAngle)
 {
     std::vector<std::string>           lineElements = {"0", "1.22", "234.3"};
-    input::parameterFile::AngleSection angleSection;
-    angleSection.processSection(lineElements, 0, *_processData);
+    input::parameterFile::AngleSection angleSection{
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    };
+    TestParameterFileSectionUtils::processSection(
+        angleSection,
+        lineElements,
+        0
+    );
 
     const auto &angleTypes = _engine->getForceField()->getAngleTypes();
 
@@ -54,7 +61,11 @@ TEST_F(TestParameterFileSection, processSectionAngle)
 
     lineElements = {"1", "2", "1.0", "0"};
     EXPECT_THROW_MSG(
-        angleSection.processSection(lineElements, 0, *_processData),
+        TestParameterFileSectionUtils::processSection(
+            angleSection,
+            lineElements,
+            0
+        ),
         exc::ParameterFileException,
         "Wrong number of arguments in parameter file angle section at line 0 - "
         "number of elements has to be 3!"
@@ -63,11 +74,16 @@ TEST_F(TestParameterFileSection, processSectionAngle)
 
 TEST_F(TestParameterFileSection, endedNormallyAngle)
 {
-    auto angleSection = input::parameterFile::AngleSection();
-    ASSERT_NO_THROW(angleSection.endedNormally(true));
+    auto angleSection = input::parameterFile::AngleSection(
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    );
+    ASSERT_NO_THROW(
+        TestParameterFileSectionUtils::endedNormally(angleSection, true)
+    );
 
     ASSERT_THROW_MSG(
-        angleSection.endedNormally(false),
+        TestParameterFileSectionUtils::endedNormally(angleSection, false),
         exc::ParameterFileException,
         "Parameter file angles section ended abnormally!"
     );

@@ -29,10 +29,11 @@
 #include <memory>
 #include <string>
 
+#include "exceptionTypes.hpp"
 #include "forceFieldNonCoulomb.hpp"
+#include "input/common/beginEndSection.hpp"
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
-#include "parameterFileSection.hpp"
 
 /**
  * @class TestParameterFileSection
@@ -46,7 +47,6 @@ class TestParameterFileSection : public ::testing::Test
     Settings                        _settings;
     std::unique_ptr<engine::Engine> _engine;
     std::string                     _parameterFileName = "param.param";
-    std::unique_ptr<input::parameterFile::ParamterFileProcessData> _processData;
 
     void SetUp() override;
 
@@ -69,18 +69,40 @@ inline void TestParameterFileSection::SetUp()
     _engine->getPotential()->makeNonCoulombPotential(
         pot::ForceFieldNonCoulomb()
     );
-
-    _processData =
-        std::make_unique<input::parameterFile::ParamterFileProcessData>(
-            *_engine->getForceField(),
-            _settings.potentialSettings,
-            _engine->getPotential()->getNonCoulombPotential()
-        );
 }
 
 inline void TestParameterFileSection::TearDown()
 {
     static_cast<void>(std::filesystem::remove(_parameterFileName));
 }
+
+struct TestParameterFileSectionUtils
+{
+    static void processSection(
+        input::BeginEndSection<ExceptionType::ParameterFileError> &section,
+        const std::vector<std::string>                            &lineElements,
+        size_t                                                     lineNumber
+    )
+    {
+        section._processSection(lineElements, lineNumber);
+    }
+
+    static void processHeader(
+        input::BeginEndSection<ExceptionType::ParameterFileError> &section,
+        const std::vector<std::string>                            &lineElements,
+        size_t                                                     lineNumber
+    )
+    {
+        section._processHeader(lineElements, lineNumber);
+    }
+
+    static void endedNormally(
+        input::BeginEndSection<ExceptionType::ParameterFileError> &section,
+        bool                                                       endedNormally
+    )
+    {
+        section._endedNormally(endedNormally);
+    }
+};
 
 #endif   // TESTS__INCLUDE__INPUT__TEST_PARAMETER_FILE_SECTION_HPP
