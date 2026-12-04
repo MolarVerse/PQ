@@ -42,7 +42,6 @@
 #include "throwWithMessage.hpp"
 #include "ulmWriter.hpp"
 #include "unitSettings.hpp"
-#include "unit_types.hpp"
 #include "units/units.hpp"
 #include "vector3d.hpp"
 

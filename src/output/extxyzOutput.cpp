@@ -53,10 +53,6 @@ namespace out
         constexpr int         latticePrecision = 8;
         constexpr int         energyPrecision  = 10;
 
-        constexpr std::size_t velocityWidth    = 20;
-        constexpr int         latticePrecision = 8;
-        constexpr int         energyPrecision  = 10;
-
         const auto &units = _get_unitSettings().getPQOutputUnits();
 
         const auto matrix = toUnit(frame.box->getBoxMatrix(), units.box);

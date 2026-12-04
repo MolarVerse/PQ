@@ -168,7 +168,7 @@ static inline linalg::Vec3D toUnit(
             else if constexpr (Choice::name == "eV Angstrom-1")
             {
                 // eV is per particle -> remove the mol
-                return (forces / avogadro_constant)
+                return (forces / mstd::units::avogadro_constant)
                     .numerical_value_in(Choice::unit);
             }
             else
