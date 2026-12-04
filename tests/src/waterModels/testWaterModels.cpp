@@ -862,7 +862,7 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
 TEST(InterWater, NonOxygenOnlyStateInitializesEveryPair)
 {
     Settings settings;
-    settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
+    settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(kCutoff);
     settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
 
     auto oxygenOxygen = std::make_unique<pot::LennardJonesPair>(
@@ -961,6 +961,7 @@ TEST(InterWater, BruteForceAndCellListStrategiesExerciseHybridWaterRegions)
 {
     Settings settings;
     settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
+    settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(kCutoff);
     settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
     settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
     settings.hybridSettings.set_useQMChargesByUser(true);
@@ -1160,6 +1161,9 @@ namespace
         const HybridSettings hybridSettings;
         settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
         settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
+        settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(
+            kCutoff
+        );
         PotentialSettingsUtils::setEnergyCutoff(
             settings.potentialSettings,
             0.0 / angstrom
