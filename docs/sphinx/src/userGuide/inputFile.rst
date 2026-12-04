@@ -1628,11 +1628,7 @@ NonCoulombRadiusCutoff
 
     rnoncoulomb = {double} :math:`\mathrm{\mathring{A}}` -> :ref:`rcoulomb <radialCoulombCutoffKey>`
 
-With the ``rnoncoulomb`` keyword the user can specify the cutoff radius for non-coulomb interactions between water type molecules.
-
-.. Note::
-
-    This keyword is only considered if usage of an intermolecular water model is requested.
+With the ``rnoncoulomb`` keyword the user can specify the cutoff radius for non-coulomb interactions.
 
 .. centered:: *default value* = the value of :ref:`rcoulomb <radialCoulombCutoffKey>`
 
