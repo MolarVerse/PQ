@@ -25,7 +25,6 @@
 #include <algorithm>
 #include <format>
 #include <fstream>
-#include <map>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -41,6 +40,7 @@
 #include "generalInputParser.hpp"
 #include "hessianInputParser.hpp"
 #include "hybridInputParser.hpp"
+#include "inputRegistry.hpp"
 #include "integratorInputParser.hpp"
 #include "manostatInputParser.hpp"
 #include "optInputParser.hpp"
@@ -80,9 +80,7 @@ namespace input
     /**
      * @brief Construct a new Input File Reader:: Input File Reader object
      *
-     * @details adds all parsers to the _parsers vector and calls addKeywords()
-     * to add all keywords to the _keywordFuncMap, _keywordRequiredMap and
-     * _keywordCountMap
+     * @details adds all parsers to the _parsers vector
      *
      * @param fileName
      * @param settings
@@ -98,9 +96,7 @@ namespace input
     /**
      * @brief Construct a new Input File Reader:: Input File Reader object
      *
-     * @details adds all parsers to the _parsers vector and calls addKeywords()
-     * to add all keywords to the _keywordFuncMap, _keywordRequiredMap and
-     * _keywordCountMap
+     * @details adds all parsers to the _parsers vector
      *
      * @param fileName
      * @param settings
@@ -208,53 +204,13 @@ namespace input
                 settings.externalQMSettings
             )
         );
-
-        addKeywords();
-    }
-
-    /**
-     * @brief collects all the keywords from all the parsers
-     *
-     * @details inserts all keywords maps from all parsers into a
-     * single map inserts all keywords-required maps from all parsers into a
-     * single map inserts all keywords-count maps from all parsers into a single
-     * map
-     *
-     */
-    void InputFileReader::addKeywords()
-    {
-        auto addKeyword = [&](const auto &parser)
-        {
-            const auto keywordRequiredMap = parser->getKeywordRequiredMap();
-            const auto keywordFuncMap     = parser->getKeywordFuncMap();
-            const auto keywordCountMap    = parser->getKeywordCountMap();
-
-            _keywordRequiredMap.insert(
-                keywordRequiredMap.begin(),
-                keywordRequiredMap.end()
-            );
-
-            _keywordFuncMap.insert(
-                keywordFuncMap.begin(),
-                keywordFuncMap.end()
-            );
-            _keywordCountMap.insert(
-                keywordCountMap.begin(),
-                keywordCountMap.end()
-            );
-
-            for (const auto &[keyword, _] : keywordCountMap)
-                _keywordSetMap[keyword] = false;
-        };
-
-        std::ranges::for_each(_parsers, addKeyword);
     }
 
     /**
      * @brief process command
      *
-     * @details Checks if keyword is in _keywordFuncMap, calls the corresponding
-     * function and increments the keyword count.
+     * @details finds the parser that registered the keyword and lets its
+     * registry parse the line
      *
      * @param lineElements
      *
@@ -263,10 +219,11 @@ namespace input
     void InputFileReader::process(const std::vector<std::string> &lineElements)
     {
         const auto &original_keyword = lineElements[0];
-        const auto  keyword =
-            utilities::toLowerAndReplaceDashesCopy(original_keyword);
+        const auto  keyword          = normalizeKeyName(original_keyword);
 
-        if (!_keywordFuncMap.contains(keyword))
+        auto *parser = _findParser(keyword);
+
+        if (parser == nullptr)
         {
             throw exc::InputFileException(
                 std::format(
@@ -277,11 +234,9 @@ namespace input
             );
         }
 
-        InputFileParser::ParseFunc parserFunc = _keywordFuncMap[keyword];
-
         try
         {
-            parserFunc(lineElements, _lineNumber);
+            parser->getRegistry().parseLine(lineElements, _lineNumber);
         }
         catch (exc::PQException &exception)
         {
@@ -310,9 +265,6 @@ namespace input
                 _lineNumber
             );
         }
-
-        ++_keywordCountMap[keyword];
-        _keywordSetMap[keyword] = true;
     }
 
     /**
@@ -373,7 +325,7 @@ namespace input
 
     /**
      * @brief wrapper function to construct InputFileReader and call read() and
-     * postProcess()
+     * validateInputConfiguration()
      *
      * @param fileName
      * @param settings
@@ -388,34 +340,7 @@ namespace input
 
         InputFileReader inputFileReader(fileName, settings);
         inputFileReader.read();
-        inputFileReader.postProcess();
         inputFileReader.validateInputConfiguration(settings);
-    }
-
-    /**
-     * @brief checking keywords set in input file and collects
-     *
-     * @throw exc::InputFileException if keyword is required but not found
-     * @throw exc::InputFileException if keyword is found multiple times
-     */
-    void InputFileReader::postProcess()
-    {
-        auto checkKeyWordCount = [this](const auto &keyWordCountElement)
-        {
-            const auto &[keyword, count] = keyWordCountElement;
-
-            if (_keywordRequiredMap[keyword] && (0 == count))
-                throw exc::InputFileException(
-                    "Missing keyword \"" + keyword + "\" in input file"
-                );
-
-            if (count > 1)
-                throw exc::InputFileException(
-                    "Multiple keywords \"" + keyword + "\" in input file"
-                );
-        };
-
-        std::ranges::for_each(_keywordCountMap, checkKeyWordCount);
     }
 
     /**
@@ -464,41 +389,6 @@ namespace input
     }
 
     /**
-     * @brief sets the keyword count
-     *
-     * @param keyword
-     * @param count
-     */
-    void InputFileReader::setKeywordCount(
-        const std::string &keyword,
-        size_t             count
-    )
-    {
-        _keywordCountMap[keyword] = count;
-        _keywordSetMap[keyword]   = (count > 0);
-    }
-
-    /***************************
-     *                         *
-     * standard getter methods *
-     *                         *
-     ***************************/
-
-    /**
-     * @brief get the keyword count
-     *
-     * @param keyword
-     * @return size_t
-     */
-    size_t InputFileReader::getKeywordCount(const std::string &keyword) const
-    {
-        if (!_keywordCountMap.contains(keyword))
-            return 0;
-
-        return _keywordCountMap.at(keyword);
-    }
-
-    /**
      * @brief get whether the keyword has been set in input
      *
      * @param keyword
@@ -506,65 +396,48 @@ namespace input
      */
     bool InputFileReader::getKeywordSet(const std::string &keyword) const
     {
-        if (!_keywordSetMap.contains(keyword))
-            return false;
+        const auto *parser = _findParser(normalizeKeyName(keyword));
 
-        return _keywordSetMap.at(keyword);
+        return parser != nullptr && parser->getRegistry().isSet(keyword);
     }
 
     /**
-     * @brief get the keyword required
+     * @brief get all keywords that the parsers registered
      *
-     * @param keyword
-     * @return bool
+     * @return the normalized keywords, sorted
      */
-    bool InputFileReader::getKeywordRequired(const std::string &keyword) const
+    std::vector<std::string> InputFileReader::getKeywords() const
     {
-        if (!_keywordRequiredMap.contains(keyword))
-            return false;
+        std::vector<std::string> keywords;
 
-        return _keywordRequiredMap.at(keyword);
+        for (const auto &parser : _parsers)
+        {
+            const auto names = parser->getRegistry().keys();
+            keywords.insert(keywords.end(), names.begin(), names.end());
+        }
+
+        std::ranges::sort(keywords);
+
+        return keywords;
     }
 
     /**
-     * @brief get the keyword count map
+     * @brief find the parser that registered a keyword
      *
-     * @return std::map<std::string, size_t>
+     * @param keyword the normalized keyword
+     * @return the parser, nullptr if no parser knows the keyword
      */
-    std::map<std::string, size_t> InputFileReader::getKeywordCountMap() const
+    InputFileParser *InputFileReader::_findParser(
+        const std::string &keyword
+    ) const
     {
-        return _keywordCountMap;
-    }
+        const auto parser = std::ranges::find_if(
+            _parsers,
+            [&keyword](const auto &candidate)
+            { return candidate->getRegistry().contains(keyword); }
+        );
 
-    /**
-     * @brief get the keyword set map
-     *
-     * @return std::map<std::string, bool>
-     */
-    std::map<std::string, bool> InputFileReader::getKeywordSetMap() const
-    {
-        return _keywordSetMap;
-    }
-
-    /**
-     * @brief get the keyword required map
-     *
-     * @return std::map<std::string, bool>
-     */
-    std::map<std::string, bool> InputFileReader::getKeywordRequiredMap() const
-    {
-        return _keywordRequiredMap;
-    }
-
-    /**
-     * @brief get the keyword function map
-     *
-     * @return std::map<std::string, InputFileParser::ParseFunc>
-     */
-    std::map<std::string, InputFileParser::ParseFunc> InputFileReader::
-        getKeywordFuncMap() const
-    {
-        return _keywordFuncMap;
+        return parser == _parsers.end() ? nullptr : parser->get();
     }
 
 }   // namespace input

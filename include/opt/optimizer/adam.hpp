@@ -53,7 +53,7 @@ namespace opt
         Adam();
         ~Adam() override;
 
-        [[nodiscard]] size_t maxHistoryLength() const override;
+        [[nodiscard]] size_t getMaxHistoryLength() const override;
 
         void update(
             double                 learningRate,

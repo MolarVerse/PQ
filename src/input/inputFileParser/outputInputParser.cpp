@@ -25,7 +25,6 @@
 #include <cstddef>
 
 #include "fileInfo.hpp"
-#include "inputKeyAdapter.hpp"
 #include "inputRegistry.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
@@ -40,16 +39,13 @@ namespace input
          *
          * @param metaData The metadata for the key
          * @param setValue The function to set the value
-         * @param parser The input file parser
          * @param registry The key registry
-         * @param isRequired Flag indicating whether the key is required
-         * paths
+         * @param outputFileSettings The output file settings
          *
          */
         void addFileKeyword(
             const KeyMetadata  &metaData,
             const FileInfo     &fileInfo,
-            auto               &parser,
             auto               &registry,
             OutputFileSettings &outputFileSettings
         )
@@ -69,30 +65,19 @@ namespace input
                 };
             };
 
-            parser.addKeyword(
-                metaData.name,
-                adapt(registry.registerKey(keyRegistry())),
-                false
-            );
+            registry.registerKey(keyRegistry());
         }
     }   // namespace
 
 // NOLINTNEXTLINE(cppcoreguidelines-macro-usage)
 #define ADD_FILE_KEYWORD(metaData, fileInfo) \
-    addFileKeyword(                          \
-        metaData,                            \
-        fileInfo,                            \
-        *this,                               \
-        _getRegistry(),                      \
-        *_outputFileSettings                 \
-    )
+    addFileKeyword(metaData, fileInfo, getRegistry(), *_outputFileSettings)
 
     /**
      * @brief Construct a new Input File Parser Output:: Input File Parser
      * Output object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap:
+     * @details following keywords are registered:
      * 1)  output_freq "<size_t>"
      * 2)  file_prefix "<string>"
      * 3)  output_file "<string>"
@@ -179,15 +164,13 @@ namespace input
         const auto setValue = [this](bool value)
         { _outputFileSettings->set_overwriteOutputFilesByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<bool>{
                 .metadata     = metaData,
                 .defaultValue = false,
                 .onSet        = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -207,15 +190,13 @@ namespace input
         const auto setValue = [this](bool value)
         { _outputFileSettings->set_includeOutputMetadataByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<bool>{
                 .metadata     = metaData,
                 .defaultValue = false,
                 .onSet        = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -237,15 +218,13 @@ namespace input
         const auto setValue = [this](bool value)
         { _outputFileSettings->set_asyncOutputByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<bool>{
                 .metadata     = metaData,
                 .defaultValue = true,
                 .onSet        = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -265,15 +244,13 @@ namespace input
         const auto setValue = [this](size_t value)
         { _outputFileSettings->set_outputFrequencyByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata     = metaData,
                 .defaultValue = 1,
                 .onSet        = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -292,14 +269,12 @@ namespace input
         const auto setValue = [this](const std::string &value)
         { _outputFileSettings->set_filePrefixByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<std::string>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -499,15 +474,13 @@ namespace input
         const auto setValue = [this](TrajectoryFormat value)
         { _outputFileSettings->set_trajFormatByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<TrajectoryFormat>{
                 .metadata     = metaData,
                 .defaultValue = TrajectoryFormat::XYZ,
                 .onSet        = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**

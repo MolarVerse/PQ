@@ -42,7 +42,7 @@ TEST_F(TestInputFileReader, JobType)
 {
     GeneralSettings           generalSettings;
     input::GeneralInputParser parser(generalSettings);
-    const auto&               funcMap = parser.getKeywordFuncMap();
+    const auto&               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("jobtype"));
     const auto& parseFunc = funcMap.at("jobtype");
 
@@ -106,7 +106,7 @@ TEST_F(TestInputFileReader, parseFloatingPointType)
 {
     GeneralSettings           generalSettings;
     input::GeneralInputParser parser{generalSettings};
-    const auto                funcMap = parser.getKeywordFuncMap();
+    const auto                funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("floating_point_type"));
     const auto& parseFunc = funcMap.at("floating_point_type");
 
@@ -143,7 +143,7 @@ TEST_F(TestInputFileReader, parseRandomSeed)
 {
     GeneralSettings           generalSettings;
     input::GeneralInputParser parser{generalSettings};
-    const auto                funcMap = parser.getKeywordFuncMap();
+    const auto                funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("random_seed"));
     const auto& parseFunc = funcMap.at("random_seed");
 

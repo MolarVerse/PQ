@@ -206,7 +206,6 @@ class ExternalQMRunnerTest : public testing::Test
     std::unique_ptr<QM::DFTBPlusRunner>      _dftbRunner;
 
     bool        _removeNetForce;
-    double      _timeLimit;
     std::string _dftbFile;
 
     static void _readForceFile(

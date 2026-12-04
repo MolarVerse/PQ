@@ -26,6 +26,7 @@
 #include "enums/jobtype.hpp"
 #include "enums/qm.hpp"
 #include "exceptions.hpp"
+#include "fileSettings.hpp"
 #include "generalSettings.hpp"
 #include "hessianSettings.hpp"
 #include "inputFileReader.hpp"
@@ -74,6 +75,7 @@ namespace input
         const Settings& settings
     ) const
     {
+        _validateRequiredKeywords(settings);
         _validateTimings(settings);
         validateOptimizer(settings);
 
@@ -100,6 +102,28 @@ namespace input
             settings.potentialSettings.get_coulombLRType()
         );
         _validateRingPolymer(settings.generalSettings.getJobtype());
+    }
+
+    /**
+     * @brief validates the keywords that every input file needs
+     *
+     * @throws exc::InputFileException if `jobtype` or `start_file` is missing
+     */
+    void InputFileReader::_validateRequiredKeywords(const Settings& settings)
+    {
+        if (!settings.generalSettings.isJobtypeSetByUser())
+        {
+            throw exc::InputFileException(
+                "Missing keyword \"jobtype\" in input file"
+            );
+        }
+
+        if (!settings.fileSettings.isStartFileNameSetByUser())
+        {
+            throw exc::InputFileException(
+                "Missing keyword \"start_file\" in input file"
+            );
+        }
     }
 
     /**

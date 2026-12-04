@@ -48,7 +48,7 @@ namespace opt
         _rmsForceHistory.push_back(rmsForce);
         _maxForceHistory.push_back(maxForce);
 
-        if (_energyHistory.size() > maxHistoryLength())
+        if (_energyHistory.size() > getMaxHistoryLength())
         {
             _energyHistory.pop_front();
             _forceHistory.pop_front();

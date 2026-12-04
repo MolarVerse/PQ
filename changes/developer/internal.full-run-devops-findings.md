@@ -1,0 +1,1 @@
+- Move `SigintRelease` into `utilities::detail`, define `StaticMatrix3x3::zero` outside its class and fix a forbidden `CutOff` spelling, so a full devops `cpp_checks` run on dev is clean.

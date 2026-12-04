@@ -42,7 +42,7 @@ TEST_F(TestInputFileReader, testParseOutputFreq)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("output_freq"));
     const auto &parseFunc = funcMap.at("output_freq");
 
@@ -70,7 +70,7 @@ TEST_F(TestInputFileReader, testParseFilePrefix)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("file_prefix"));
     const auto &parseFunc = funcMap.at("file_prefix");
 
@@ -92,7 +92,7 @@ TEST_F(TestInputFileReader, testParseLogFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("output_file"));
     const auto &parseFunc = funcMap.at("output_file");
 
@@ -110,7 +110,7 @@ TEST_F(TestInputFileReader, testParseInfoFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("info_file"));
     const auto &parseFunc = funcMap.at("info_file");
 
@@ -128,7 +128,7 @@ TEST_F(TestInputFileReader, testParseEnergyFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("energy_file"));
     const auto &parseFunc = funcMap.at("energy_file");
 
@@ -146,7 +146,7 @@ TEST_F(TestInputFileReader, testParseInstantEnergyFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("instant_energy_file"));
     const auto &parseFunc = funcMap.at("instant_energy_file");
 
@@ -168,7 +168,7 @@ TEST_F(TestInputFileReader, testParseTrajectoryFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("traj_file"));
     const auto &parseFunc = funcMap.at("traj_file");
 
@@ -186,7 +186,7 @@ TEST_F(TestInputFileReader, testParseHybridCenterFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("hybrid_center_file"));
     const auto &parseFunc = funcMap.at("hybrid_center_file");
 
@@ -208,7 +208,7 @@ TEST_F(TestInputFileReader, testVelocityFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("vel_file"));
     const auto &parseFunc = funcMap.at("vel_file");
 
@@ -226,7 +226,7 @@ TEST_F(TestInputFileReader, testForceFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("force_file"));
     const auto &parseFunc = funcMap.at("force_file");
 
@@ -244,7 +244,7 @@ TEST_F(TestInputFileReader, testParseRestartFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("restart_file"));
     const auto &parseFunc = funcMap.at("restart_file");
 
@@ -262,7 +262,7 @@ TEST_F(TestInputFileReader, testChargeFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("charge_file"));
     const auto &parseFunc = funcMap.at("charge_file");
 
@@ -280,7 +280,7 @@ TEST_F(TestInputFileReader, testExtxyzFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("extxyz_file"));
 
     const auto &parseFunc = funcMap.at("extxyz_file");
@@ -299,7 +299,7 @@ TEST_F(TestInputFileReader, testH5mdFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("h5md_file"));
 
     const auto &parseFunc = funcMap.at("h5md_file");
@@ -318,7 +318,7 @@ TEST_F(TestInputFileReader, testAseTrajFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("ase_traj_file"));
 
     const auto &parseFunc = funcMap.at("ase_traj_file");
@@ -337,7 +337,7 @@ TEST_F(TestInputFileReader, testTrajectoryFormat)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("traj_format"));
 
     const auto &parseFunc = funcMap.at("traj_format");
@@ -350,14 +350,14 @@ TEST_F(TestInputFileReader, testTrajectoryFormat)
     OutputFileSettings       h5mdSettings;
     input::OutputInputParser h5mdParser(h5mdSettings);
     lineElements = {"traj_format", "=", "h5md"};
-    h5mdParser.getKeywordFuncMap().at("traj_format")(lineElements, 0);
+    keywordFuncs(h5mdParser).at("traj_format")(lineElements, 0);
     EXPECT_EQ(h5mdSettings.get_trajFormat(), TrajectoryFormat::H5MD);
     EXPECT_EQ(h5mdSettings.get_trajFormat(), TrajectoryFormat::H5MD);
 
     OutputFileSettings       aseSettings;
     input::OutputInputParser aseParser(aseSettings);
     lineElements = {"traj_format", "=", "ase"};
-    aseParser.getKeywordFuncMap().at("traj_format")(lineElements, 0);
+    keywordFuncs(aseParser).at("traj_format")(lineElements, 0);
     EXPECT_EQ(aseSettings.get_trajFormat(), TrajectoryFormat::ASE);
     EXPECT_EQ(aseSettings.get_trajFormat(), TrajectoryFormat::ASE);
 }
@@ -370,7 +370,7 @@ TEST_F(TestInputFileReader, testMomentumFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("momentum_file"));
     const auto &parseFunc = funcMap.at("momentum_file");
 
@@ -392,7 +392,7 @@ TEST_F(TestInputFileReader, testVirialFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("virial_file"));
     const auto &parseFunc = funcMap.at("virial_file");
 
@@ -414,7 +414,7 @@ TEST_F(TestInputFileReader, testStressFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("stress_file"));
     const auto &parseFunc = funcMap.at("stress_file");
 
@@ -436,7 +436,7 @@ TEST_F(TestInputFileReader, testBoxFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("box_file"));
     const auto &parseFunc = funcMap.at("box_file");
 
@@ -454,7 +454,7 @@ TEST_F(TestInputFileReader, testTimingsFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("timings_file"));
     const auto &parseFunc = funcMap.at("timings_file");
 
@@ -476,7 +476,7 @@ TEST_F(TestInputFileReader, testRPMDTrajectoryFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rpmd_traj_file"));
     const auto &parseFunc = funcMap.at("rpmd_traj_file");
 
@@ -498,7 +498,7 @@ TEST_F(TestInputFileReader, testRPMDRestartFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rpmd_restart_file"));
     const auto &parseFunc = funcMap.at("rpmd_restart_file");
 
@@ -520,7 +520,7 @@ TEST_F(TestInputFileReader, testRPMDEnergyFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rpmd_energy_file"));
     const auto &parseFunc = funcMap.at("rpmd_energy_file");
 
@@ -542,7 +542,7 @@ TEST_F(TestInputFileReader, testRPMDForceFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rpmd_force_file"));
     const auto &parseFunc = funcMap.at("rpmd_force_file");
 
@@ -564,7 +564,7 @@ TEST_F(TestInputFileReader, testRPMDChargeFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rpmd_charge_file"));
     const auto &parseFunc = funcMap.at("rpmd_charge_file");
 
@@ -586,7 +586,7 @@ TEST_F(TestInputFileReader, testRPMDVelocityFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rpmd_vel_file"));
     const auto &parseFunc = funcMap.at("rpmd_vel_file");
 
@@ -610,7 +610,7 @@ TEST_F(TestInputFileReader, parseOverwriteOutput)
     EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
     EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("overwrite_output"));
     const auto &parseFunc = funcMap.at("overwrite_output");
 
@@ -668,7 +668,7 @@ TEST_F(TestInputFileReader, parseIncludeOutputMetadata)
     EXPECT_FALSE(outputFileSettings.get_includeOutputMetadata());
     EXPECT_FALSE(outputFileSettings.get_includeOutputMetadata());
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("include_output_metadata"));
     const auto &parseFunc = funcMap.at("include_output_metadata");
 
@@ -702,7 +702,7 @@ TEST_F(TestInputFileReader, parseAsyncOutput)
     EXPECT_TRUE(outputFileSettings.get_asyncOutput());
     EXPECT_TRUE(outputFileSettings.get_asyncOutput());
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("async_output"));
     const auto &parseFunc = funcMap.at("async_output");
 
@@ -725,7 +725,7 @@ TEST_F(TestInputFileReader, testReferenceFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("reference_file"));
     const auto &parseFunc = funcMap.at("reference_file");
 
@@ -747,7 +747,7 @@ TEST_F(TestInputFileReader, testOptFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("opt_file"));
     const auto &parseFunc = funcMap.at("opt_file");
 
@@ -761,7 +761,7 @@ TEST_F(TestInputFileReader, testHessianFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("hessian_file"));
     const auto &parseFunc = funcMap.at("hessian_file");
 
@@ -779,7 +779,7 @@ TEST_F(TestInputFileReader, testHessianInfoFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("hessian_info_file"));
     const auto &parseFunc = funcMap.at("hessian_info_file");
 
