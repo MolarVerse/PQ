@@ -60,6 +60,9 @@ void PotentialSettings::finalize(JobType jobType)
 {
     if (isQMOnlyJobtype(jobType))
         _coulombConfig = CoulombPotentialConfig(Distance::zero());
+
+    if (!_nonCoulombRadiusCutoff.isSetByUser())
+        _nonCoulombRadiusCutoff.setBySystem(get_coulombRadiusCutoff());
 }
 
 /**
@@ -72,14 +75,4 @@ void PotentialSettings::setCoulombRadiusCutoffByUser(
 )
 {
     _coulombConfig = CoulombPotentialConfig(coulombRadiusCutoff);
-}
-
-/**
- * @brief check if the non-Coulomb radius cut off was set by the user
- *
- * @return true if set by user, false otherwise
- */
-bool PotentialSettings::isNonCoulombRadiusCutoffSetByUser() const
-{
-    return _nonCoulombRadiusCutoff.isSetByUser();
 }
