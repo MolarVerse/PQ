@@ -156,7 +156,7 @@ intermolecular model are the same.
 | SHAKE / RATTLE (topology `SHAKE` section) | yes (`chig`), with tolerances `1e-3` / `1e9` that are loose on purpose |
 | Rigid water through the water models (`shake-iter`, `rattle-iter`) | yes (`qm-mm` hotspot tests) |
 | M-SHAKE (`mshake_file`, `shake = mshake`) | yes (`mshake`: reference, bond lengths and bond velocities). Not: M-SHAKE with other molecules than TIP3P water, with a manostat or with the force field. Elsewhere: regression (SHAKE vs M-SHAKE give the same trajectory), unit, example |
-| Distance constraints (`DIST_CONSTRAINTS`) | no. Elsewhere: unit |
+| Distance constraints (`DIST_CONSTRAINTS`) | yes (`distance_constraints`): flat-bottom restraints on one O-H pair, every written frame and both restraint energies against a model of the run (from outside either bound, constant and growing force constants), nothing happens between the bounds, off by default, invalid lines refused. Not: several constraints, constraints across molecules, with a thermostat or manostat, in QM-MD; in mm-opt they are refused |
 
 ### QM programs and hybrid QM/MM
 

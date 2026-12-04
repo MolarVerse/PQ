@@ -1,0 +1,1 @@
+- Add integration tests for the distance constraints in MM-MD: a two-atom system with only a `DIST_CONSTRAINTS` restraint is compared with a model of the run (every frame and both restraint energies), for restraints from outside either bound and a constant or growing force constant; nothing happens between the bounds, they are off by default and invalid lines are refused.
