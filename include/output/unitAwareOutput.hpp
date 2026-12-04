@@ -44,19 +44,12 @@ namespace out
     class UnitAwareOutput : public Output
     {
        private:
-        /// unit settings the output is written in
         mstd::ConstRef<UnitSettings> _unitSettings;
 
        public:
-        /**
-         * @param filename name of the output file
-         * @param unitSettings unit settings, only referenced, so they must
-         * outlive the output
-         */
         UnitAwareOutput(std::string filename, const UnitSettings& unitSettings);
 
        protected:
-        /// getter for the referenced unit settings
         INTERNAL_CONST_MSTD_CONST_REF_GETTER(_unitSettings);
     };
 }   // namespace out
