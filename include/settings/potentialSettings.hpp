@@ -97,7 +97,6 @@ class PotentialSettings
     void setCoulombRadiusCutoffByUser(const Pos& coulombRadiusCutoff);
 
     [[nodiscard]] const Distance& get_coulombRadiusCutoff() const;
-    [[nodiscard]] bool            isNonCoulombRadiusCutoffSetByUser() const;
 
     friend struct ::PotentialSettingsUtils;
 };
