@@ -47,7 +47,7 @@ TEST_F(TestInputFileReader, parseQMMethod)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("qm_prog"));
     const auto& parseFunc = funcMap.at("qm_prog");
 
@@ -160,7 +160,7 @@ TEST_F(TestInputFileReader, parseQMScript)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("qm_script"));
     const auto& parseFunc = funcMap.at("qm_script");
     parseFunc({"qm_script", "=", "script.sh"}, 0);
@@ -180,7 +180,7 @@ TEST_F(TestInputFileReader, parseQMScriptFullPath)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("qm_script_full_path"));
     const auto& parseFunc = funcMap.at("qm_script_full_path");
     parseFunc({"qm_script_full_path", "=", "/path/to/QM/Script.sh"}, 0);
@@ -203,7 +203,7 @@ TEST_F(TestInputFileReader, parseQMLoopTimeLimit)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("qm_loop_time_limit"));
     const auto& parseFunc = funcMap.at("qm_loop_time_limit");
     parseFunc({"qm_loop_time_limit", "=", "10"}, 0);
@@ -229,7 +229,7 @@ TEST_F(TestInputFileReader, parseDispersion)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("dispersion"));
     const auto& parseFunc = funcMap.at("dispersion");
 
@@ -285,7 +285,7 @@ TEST_F(TestInputFileReader, parseRemoveNetForce)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("remove_net_force"));
     const auto& parseFunc = funcMap.at("remove_net_force");
 
@@ -394,7 +394,7 @@ TEST_F(TestInputFileReader, parseMaceModel)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("mace_model"));
     const auto& parseFunc = funcMap.at("mace_model");
 
@@ -483,7 +483,7 @@ TEST_F(TestInputFileReader, parseMaceMode)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("mace_mode"));
     const auto& parseFunc = funcMap.at("mace_mode");
 
@@ -518,7 +518,7 @@ TEST_F(TestInputFileReader, parseMaceModelPath)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("mace_model_path"));
     const auto& parseFunc = funcMap.at("mace_model_path");
 
@@ -543,7 +543,7 @@ TEST_F(TestInputFileReader, parseSlakosType)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("slakos"));
     const auto& parseFunc = funcMap.at("slakos");
 
@@ -614,7 +614,7 @@ TEST_F(TestInputFileReader, parseSlakosTypeThirdOrder)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("slakos"));
     const auto& slakosParseFunc = funcMap.at("slakos");
     ASSERT_TRUE(funcMap.contains("third_order"));
@@ -637,7 +637,7 @@ TEST_F(TestInputFileReader, parseSlakosTypeThirdOrder)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    auto funcMap2 = parser2.getKeywordFuncMap();
+    auto funcMap2 = keywordFuncs(parser2);
     ASSERT_TRUE(funcMap2.contains("slakos"));
     const auto& slakosParseFunc2 = funcMap2.at("slakos");
     ASSERT_TRUE(funcMap2.contains("third_order"));
@@ -665,7 +665,7 @@ TEST_F(TestInputFileReader, parseSlakosPath)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("slakos"));
     const auto& slakosParseFunc = funcMap.at("slakos");
     ASSERT_TRUE(funcMap.contains("slakos_path"));
@@ -690,7 +690,7 @@ TEST_F(TestInputFileReader, parseThirdOrder)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("third_order"));
     const auto& thirdOrderParseFunc = funcMap.at("third_order");
 
@@ -745,7 +745,7 @@ TEST_F(TestInputFileReader, parseHubbardDerivs)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("hubbard_derivs"));
     const auto& hubbardDerivsParseFunc = funcMap.at("hubbard_derivs");
 
@@ -802,7 +802,7 @@ TEST_F(TestInputFileReader, parseXtbMethod)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("xtb_method"));
     const auto& xtbMethodParseFunc = funcMap.at("xtb_method");
 
@@ -846,7 +846,7 @@ TEST_F(TestInputFileReader, parseFennolModelPath)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("fennol_model_path"));
     const auto& fennolModelPathParseFunc = funcMap.at("fennol_model_path");
 
@@ -877,7 +877,7 @@ TEST_F(TestInputFileReader, parseGPUPreprocessing)
         settings.xtbSettings,
         settings.externalQMSettings
     );
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("gpu_preprocessing"));
     const auto& gpuPreprocessingParseFunc = funcMap.at("gpu_preprocessing");
 
@@ -904,9 +904,9 @@ TEST_F(TestInputFileReader, processFennolKeywords)
 {
     _inputFileReader->process({"fennol-model-path", "=", "model.fnx"});
     EXPECT_EQ(_settings.fennolSettings.get_fennolModelPath(), "model.fnx");
-    EXPECT_EQ(_inputFileReader->getKeywordCount("fennol_model_path"), 1);
+    EXPECT_TRUE(_inputFileReader->getKeywordSet("fennol_model_path"));
 
     _inputFileReader->process({"GPU-Preprocessing", "=", "off"});
     EXPECT_EQ(_settings.fennolSettings.get_useGPUPreprocessing(), false);
-    EXPECT_EQ(_inputFileReader->getKeywordCount("gpu_preprocessing"), 1);
+    EXPECT_TRUE(_inputFileReader->getKeywordSet("gpu_preprocessing"));
 }

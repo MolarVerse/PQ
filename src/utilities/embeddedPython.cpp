@@ -37,37 +37,17 @@
 #include <pthread.h>
 
 #include <csignal>
-#include <mstd/utils.hpp>
 
+#include "embeddedPythonDetail.hpp"
 #include "interrupt.hpp"
 #endif
 
 #if !defined(_WIN32)
-namespace
+namespace utilities::detail
 {
-    /**
-     * @brief hands SIGINT to Python while it starts and gives it back to PQ
-     *
-     * @details Python installs its handler only over SIG_DFL, so PQ's handler
-     * is reset and SIGINT blocked until the guard ends
-     */
-    class SigintRelease
-    {
-       private:
-        bool     _released = false;
-        sigset_t _oldMask{};
-
-       public:
-        SigintRelease();
-        ~SigintRelease();
-
-        MSTD_NO_COPY(SigintRelease);
-        MSTD_NO_MOVE(SigintRelease);
-    };
-
     SigintRelease::SigintRelease()
     {
-        if (!utilities::isInterruptHandlerInstalled())
+        if (!isInterruptHandlerInstalled())
         {
             return;
         }
@@ -84,11 +64,11 @@ namespace
     {
         if (_released)
         {
-            utilities::installInterruptHandler();
+            installInterruptHandler();
             ::pthread_sigmask(SIG_SETMASK, &_oldMask, nullptr);
         }
     }
-}   // namespace
+}   // namespace utilities::detail
 #endif
 
 namespace utilities
@@ -168,7 +148,7 @@ namespace utilities
         }
 
 #if !defined(_WIN32)
-        const SigintRelease sigintRelease;
+        const detail::SigintRelease sigintRelease;
 #endif
         pybind11::initialize_interpreter(&config);
     }

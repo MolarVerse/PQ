@@ -1,0 +1,1 @@
+- Turn on the devops `noTrivialTypeAlias`, `noUnitAlias`, `noSingleUseConstexpr`, `noPlainDoubleQuantity` and `consistentGetterPrefix` checks and fix the existing code to pass them.

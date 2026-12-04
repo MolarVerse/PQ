@@ -47,7 +47,7 @@ TEST_F(TestInputFileReader, testParseForceField)
         settings.forceFieldSettings,
         settings.potentialSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("force_field"));
     const auto& parseFunc = funcMap.at("force_field");
 
@@ -100,7 +100,7 @@ TEST_F(TestInputFileReader, testParseNonCoulombType)
         settings.forceFieldSettings,
         settings.potentialSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("noncoulomb"));
     const auto& parseNonCoulombFunc = funcMap.at("noncoulomb");
 

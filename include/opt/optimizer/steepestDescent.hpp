@@ -42,7 +42,7 @@ namespace opt
         SteepestDescent()           = default;
         ~SteepestDescent() override = default;
 
-        [[nodiscard]] size_t maxHistoryLength() const override;
+        [[nodiscard]] size_t getMaxHistoryLength() const override;
 
         void update(
             double learningRate,

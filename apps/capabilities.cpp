@@ -41,13 +41,9 @@
 
 namespace cli::detail
 {
-    constexpr bool withAse             = PQ_BUILD_WITH_ASE;
-    constexpr bool withMpi             = PQ_BUILD_WITH_MPI;
-    constexpr bool withPythonBindings  = PQ_BUILD_WITH_PYTHON_BINDINGS;
-    constexpr bool withPythonEmbedding = PQ_BUILD_WITH_PYTHON_EMBEDDING;
-    constexpr bool sharedBuild         = PQ_BUILD_SHARED;
-    constexpr bool staticBuild         = PQ_BUILD_STATIC;
-    constexpr bool withSingularity     = PQ_BUILD_WITH_SINGULARITY;
+    constexpr bool withAse         = PQ_BUILD_WITH_ASE;
+    constexpr bool staticBuild     = PQ_BUILD_STATIC;
+    constexpr bool withSingularity = PQ_BUILD_WITH_SINGULARITY;
 
     void writeStringArray(
         cli::JsonWriter                        &json,
@@ -81,10 +77,10 @@ namespace cli::detail
     {
         json.beginObject("build");
         json.value("ase", withAse);
-        json.value("mpi", withMpi);
-        json.value("python_bindings", withPythonBindings);
-        json.value("python_embedding", withPythonEmbedding);
-        json.value("shared", sharedBuild);
+        json.value("mpi", PQ_BUILD_WITH_MPI);
+        json.value("python_bindings", PQ_BUILD_WITH_PYTHON_BINDINGS);
+        json.value("python_embedding", PQ_BUILD_WITH_PYTHON_EMBEDDING);
+        json.value("shared", PQ_BUILD_SHARED);
         json.value("static", staticBuild);
         json.value("singularity", withSingularity);
         json.endObject();

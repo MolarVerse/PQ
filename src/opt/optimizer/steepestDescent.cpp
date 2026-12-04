@@ -33,7 +33,7 @@ namespace opt
      *
      * @return size_t
      */
-    size_t SteepestDescent::maxHistoryLength() const
+    size_t SteepestDescent::getMaxHistoryLength() const
     {
         return _maxHistoryLength;
     }

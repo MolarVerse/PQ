@@ -23,12 +23,6 @@
 // Scaling benchmark: reading the input files of 1600 water molecules. See
 // perfInputReaders.hpp.
 
-#include <cstddef>
-#include <cstdint>
-
 #include "perfInputReaders.hpp"
 
-static constexpr std::size_t   MOLECULES  = 1600;
-static constexpr std::uint64_t ITERATIONS = 1;
-
-int main() { return benchInputReaders::run(MOLECULES, ITERATIONS); }
+int main() { return benchInputReaders::run(1600, 1); }

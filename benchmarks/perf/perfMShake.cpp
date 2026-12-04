@@ -52,12 +52,8 @@
 #include "strongTypes.hpp"
 #include "vector3d.hpp"
 
-static constexpr std::uint64_t ITERATIONS     = 1000;
-static constexpr std::size_t   N_MOLECULES    = 100;
-static constexpr std::size_t   PER_SIDE       = 5;
-static constexpr double        SPACING        = 8.0;
-static constexpr std::size_t   MAX_ITERATIONS = 100;
-static constexpr double        TOLERANCE      = 1.0e-8;
+static constexpr std::size_t PER_SIDE = 5;
+static constexpr double      SPACING  = 8.0;
 
 int main()
 {
@@ -97,7 +93,7 @@ int main()
     };
     box.setBox(orthoBox, false);
 
-    for (std::size_t molecule = 0; molecule < N_MOLECULES; ++molecule)
+    for (std::size_t molecule = 0; molecule < 100; ++molecule)
     {
         const auto column = molecule % PER_SIDE;
         const auto row    = (molecule / PER_SIDE) % PER_SIDE;
@@ -132,7 +128,7 @@ int main()
     perfAllocBegin();
     CALLGRIND_ZERO_STATS;
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 1000; ++i)
     {
         // without this the geometry is satisfied after the first call
         for (auto &molecule : box.getMolecules())
@@ -143,7 +139,7 @@ int main()
             atom.setPosition(pos);
         }
 
-        mShake.applyMShake(box, MAX_ITERATIONS, TOLERANCE, timeStep);
+        mShake.applyMShake(box, 100, 1.0e-8, timeStep);
         mShake.applyMRattle(box);
     }
 

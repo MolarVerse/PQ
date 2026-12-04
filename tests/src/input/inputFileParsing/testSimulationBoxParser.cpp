@@ -44,7 +44,7 @@ TEST_F(TestInputFileReader, parseDensity)
         settings.simulationBoxSettings,
         settings.potentialSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("density"));
     const auto& parseFunc = funcMap.at("density");
 
@@ -87,7 +87,7 @@ TEST_F(TestInputFileReader, parseCoulombRadius)
         settings.simulationBoxSettings,
         settings.potentialSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rcoulomb"));
     const auto& parseFunc = funcMap.at("rcoulomb");
 
@@ -116,7 +116,7 @@ TEST_F(TestInputFileReader, parseInitVelocities)
         settings.simulationBoxSettings,
         settings.potentialSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("init_velocities"));
     const auto& parseFunc = funcMap.at("init_velocities");
 
