@@ -1,0 +1,1 @@
+- Add integration tests for `init_velocities`, `random_seed` and `density` on the cgo system: velocities drawn at exactly the target temperature, the velocities of the start file kept or replaced, the 0 K start with its warning, reproducible runs with a seed, and the cubic box inferred from the density.
