@@ -29,8 +29,7 @@
 #include "potentialSettings.hpp"
 #include "throwWithMessage.hpp"
 #include "unit_types.hpp"
-
-using mstd::units::angstrom;
+#include "units.hpp"
 
 /**
  * @brief tests the default values after construction
