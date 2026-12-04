@@ -5,7 +5,6 @@
 
 #include "setting.hpp"
 #include "units/unitVariants.hpp"
-#include "units/unit_types.hpp"
 
 /**
  * @brief Struct representing the output units for position, velocity, and

@@ -33,13 +33,10 @@
 
 #include <algorithm>
 #include <cmath>
-#include <format>
 #include <mstd/units.hpp>
-#include <type_traits>
 
 #include "mp-units/systems/si/units.h"
 #include "staticMatrix.hpp"
-#include "units/units.hpp"
 #include "vector3d.hpp"
 
 using Angle   = mstd::quantity<mstd::units::rad>;

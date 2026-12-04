@@ -26,9 +26,18 @@ struct UnitChoice
     static constexpr auto             unit = Unit;
 };
 
+/**
+ * @brief Variant type representing a selectable unit from multiple choices.
+ *
+ * @tparam Choice The types of unit choices that can be selected.
+ */
 template <typename... Choice>
 using UnitVariant = std::variant<Choice...>;
 
+/**
+ * @brief Type alias for a length unit variant, representing selectable length
+ * units.
+ */
 using LengthUnit = UnitVariant<
     UnitChoice<"Angstrom", mstd::units::angstrom>,
     UnitChoice<"nm", mstd::units::nm>,
@@ -36,10 +45,18 @@ using LengthUnit = UnitVariant<
     UnitChoice<"m", mstd::units::metre>,
     UnitChoice<"Bohr", mstd::units::bohr>>;
 
+/**
+ * @brief Type alias for a velocity unit variant, representing selectable
+ * velocity units.
+ */
 using VelocityUnit = UnitVariant<
     UnitChoice<"Angstrom s-1", mstd::units::angstrom / mstd::units::s>,
     UnitChoice<"Angstrom fs-1", mstd::units::angstrom / mstd::units::fs>>;
 
+/**
+ * @brief Type alias for a force unit variant, representing selectable force
+ * units.
+ */
 using ForceUnit = UnitVariant<
     UnitChoice<
         "kcal mol-1 Angstrom-1",
@@ -48,10 +65,18 @@ using ForceUnit = UnitVariant<
         "eV Angstrom-1",
         mstd::units::electronvolt / mstd::units::angstrom>>;
 
+/**
+ * @brief Type alias for an angle unit variant, representing selectable angle
+ * units.
+ */
 using AngleUnit = UnitVariant<
     UnitChoice<"deg", mstd::units::deg>,
     UnitChoice<"rad", mstd::units::rad>>;
 
+/**
+ * @brief Type alias for a momentum unit variant, representing selectable
+ * momentum units.
+ */
 using MomentumUnit = UnitVariant<
     UnitChoice<
         "sqrt(eV/amu) g mol-1",
@@ -62,13 +87,27 @@ using MomentumUnit = UnitVariant<
         mstd::units::g / mstd::units::mol * mstd::units::angstrom /
             mstd::units::fs>>;
 
-template <typename... C>
-std::string unitLabel(const std::variant<C...> &choice, UnitLabelStyle style)
+/**
+ * @brief Returns the label of the selected unit based on the specified style.
+ *
+ * @tparam Choice The type of the unit choice variant, typically a UnitVariant
+ * containing multiple UnitChoice types.
+ * @param choice The selected unit choice variant.
+ * @param style The style in which to return the unit label (e.g., H5MD, Input,
+ * Symbol).
+ * @return std::string The label of the selected unit based on the specified
+ * style.
+ */
+template <typename... Choice>
+std::string unitLabel(
+    const std::variant<Choice...> &choice,
+    UnitLabelStyle                 style
+)
 {
     return std::visit(
-        [style](auto c) -> std::string
+        [style](auto choice_) -> std::string
         {
-            using T = decltype(c);
+            using T = decltype(choice_);
 
             switch (style)
             {
@@ -84,15 +123,33 @@ std::string unitLabel(const std::variant<C...> &choice, UnitLabelStyle style)
     );
 }
 
-template <typename Quantity, typename... C>
-auto toUnit(const Quantity &q, const std::variant<C...> &choice)
+/**
+ * @brief Converts a quantity to the specified unit choice.
+ *
+ * @tparam Quantity The type of the quantity to convert.
+ * @tparam Choice The types of unit choices that can be selected.
+ * @param quantity The quantity to convert.
+ * @param choice The selected unit choice variant.
+ * @return The numerical value of the quantity in the specified unit.
+ */
+template <typename Quantity, typename... Choice>
+auto toUnit(const Quantity &quantity, const std::variant<Choice...> &choice)
 {
     return std::visit(
-        [&](auto c) { return q.numerical_value_in(decltype(c)::unit); },
+        [&](auto choice_)
+        { return quantity.numerical_value_in(decltype(choice_)::unit); },
         choice
     );
 }
 
+/**
+ * @brief Converts a 3D force vector to the specified force unit.
+ *
+ * @param forces The 3D force vector to convert.
+ * @param inputUnit The selected force unit variant.
+ * @return linalg::Vec3D The numerical value of the force vector in the
+ * specified unit.
+ */
 static inline linalg::Vec3D toUnit(
     const Force3D   &forces,
     const ForceUnit &inputUnit

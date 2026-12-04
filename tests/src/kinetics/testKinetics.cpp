@@ -26,7 +26,6 @@
 #include "kinetics.hpp"
 #include "thermostatSettings.hpp"
 #include "throwWithMessage.hpp"
-#include "units/unit_types.hpp"
 #include "units/units.hpp"
 
 namespace

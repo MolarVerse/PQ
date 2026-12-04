@@ -37,7 +37,6 @@
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "outputFileSettings.hpp"
-#include "referenceSettings.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "thermostat.hpp"
