@@ -44,6 +44,8 @@
 class TestTrajectoryOutput : public ::testing::Test
 {
    protected:
+    // the outputs only keep a reference, so the settings must outlive them
+    UnitSettings                                _unitSettings;
     std::unique_ptr<out::PlainTrajectoryOutput> _trajectoryOutput;
     std::unique_ptr<molsys::SimulationBox>      _simulationBox;
 
@@ -56,7 +58,7 @@ inline void TestTrajectoryOutput::SetUp()
 {
     _trajectoryOutput = std::make_unique<out::PlainTrajectoryOutput>(
         "default.xyz",
-        UnitSettings{}
+        _unitSettings
     );
     _simulationBox = std::make_unique<molsys::SimulationBox>();
 

@@ -37,6 +37,8 @@ namespace out
      * @brief Construct a new Traj Output object based on the provided settings.
      *
      * @param settings
+     * @param unitSettings units of the trajectory files, only referenced, so
+     * they must outlive this object
      */
     TrajOutput::TrajOutput(
         const OutputFileSettings& settings,

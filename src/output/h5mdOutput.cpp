@@ -108,7 +108,7 @@ namespace out
      *
      * @param filename
      * @param overwrite whether an existing file may be replaced
-     * @param timeStepInFs
+     * @param unitSettings units of the written datasets, only referenced
      */
     H5mdOutput::Impl::Impl(
         const std::string  &filename,
@@ -296,15 +296,16 @@ namespace out
         );
 
         const auto &atoms = frame.atoms;
+        const auto &units = unitSettings->getH5MDOutputUnits();
         appendVectors(
             *position,
             stepValue,
             time.numerical_value_in(fs),
-            [&](std::size_t atomIndex)
+            [&, positionUnit = units.position](std::size_t atomIndex)
             {
                 return toUnit(
                     frame.box->wrapPositionIntoBox(atoms[atomIndex].position),
-                    unitSettings->getH5MDOutputUnits().position
+                    positionUnit
                 );
             }
         );
@@ -312,25 +313,15 @@ namespace out
             *velocity,
             stepValue,
             time.numerical_value_in(fs),
-            [&](std::size_t atomIndex)
-            {
-                return toUnit(
-                    atoms[atomIndex].velocity,
-                    unitSettings->getH5MDOutputUnits().velocity
-                );
-            }
+            [&, velocityUnit = units.velocity](std::size_t atomIndex)
+            { return toUnit(atoms[atomIndex].velocity, velocityUnit); }
         );
         appendVectors(
             *force,
             stepValue,
             time.numerical_value_in(fs),
-            [&](std::size_t atomIndex)
-            {
-                return toUnit(
-                    atoms[atomIndex].force,
-                    unitSettings->getH5MDOutputUnits().force
-                );
-            }
+            [&, forceUnit = units.force](std::size_t atomIndex)
+            { return toUnit(atoms[atomIndex].force, forceUnit); }
         );
 
         for (std::size_t atomIndex = 0; atomIndex < nAtoms; ++atomIndex)
@@ -361,7 +352,7 @@ namespace out
      *
      * @param filename
      * @param overwrite whether an existing file may be replaced
-     * @param timeStep in fs, for the time of each frame
+     * @param unitSettings units of the written datasets, only referenced
      *
      * @throw InputFileException if the file exists and overwrite is false
      */

@@ -63,6 +63,11 @@ namespace engine
 
     /**
      * @brief constructor
+     *
+     * @param outputFileSettings
+     * @param referenceSettings
+     * @param unitSettings units of the output files, only referenced, so they
+     * must outlive the output
      */
     EngineOutput::EngineOutput(
         const OutputFileSettings &outputFileSettings,

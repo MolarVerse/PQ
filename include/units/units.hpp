@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef UTILITIES__UNITS_HPP
-#define UTILITIES__UNITS_HPP
+#ifndef UNITS__UNITS_HPP
+#define UNITS__UNITS_HPP
 
 /// NOTE FOR DEVELOPERS
 /// This header provides convenient type aliases for commonly used angular
@@ -102,4 +102,4 @@ inline constexpr auto coulomb_prefactor =
     (4.0 * std::numbers::pi);
 
 // NOLINTEND(readability-identifier-length)
-#endif   // UTILITIES__UNITS_HPP
+#endif   // UNITS__UNITS_HPP

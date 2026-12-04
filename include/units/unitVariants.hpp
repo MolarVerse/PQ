@@ -1,3 +1,25 @@
+/*****************************************************************************
+<GPL_HEADER>
+
+    PQ
+    Copyright (C) 2023-now  Jakob Gamper
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+<GPL_HEADER>
+******************************************************************************/
+
 #ifndef UNITS__UNIT_VARIANTS_HPP
 #define UNITS__UNIT_VARIANTS_HPP
 
@@ -13,17 +35,21 @@
 /**
  * @brief one selectable unit
  *
- * Name: accepted input spelling, corresponds to the Name template parameter
- * Unit: unit used for the conversion, corresponds to the Unit template
- * parameter H5md: text for H5MD files, corresponds to the H5md template
- * parameter, defaults to Name
+ * @tparam Name accepted input spelling
+ * @tparam Unit unit used for the conversion
+ * @tparam H5md text for H5MD files, defaults to Name
  */
 template <mstd::Tag Name, auto Unit, mstd::Tag H5md = Name>
 struct UnitChoice
 {
+    /// accepted input spelling of the unit
     static constexpr std::string_view name{Name.view()};
+
+    /// text written to the unit attribute of H5MD files
     static constexpr std::string_view h5mdLabel{H5md.view()};
-    static constexpr auto             unit = Unit;
+
+    /// unit used for the numerical conversion
+    static constexpr auto unit = Unit;
 };
 
 /**
@@ -150,10 +176,7 @@ auto toUnit(const Quantity &quantity, const std::variant<Choice...> &choice)
  * @return linalg::Vec3D The numerical value of the force vector in the
  * specified unit.
  */
-static inline linalg::Vec3D toUnit(
-    const Force3D   &forces,
-    const ForceUnit &inputUnit
-)
+inline linalg::Vec3D toUnit(const Force3D &forces, const ForceUnit &inputUnit)
 {
     return std::visit(
         [&](auto choice) -> linalg::Vec3D

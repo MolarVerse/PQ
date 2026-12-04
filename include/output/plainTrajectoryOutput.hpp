@@ -39,7 +39,7 @@ namespace out
     struct Frame;   // forward declaration
 
     /**
-     * @brief PlainTrajectoryOutput inherits from Output
+     * @brief PlainTrajectoryOutput inherits from UnitAwareOutput
      *
      * @details Output for xyz, vel, force, charges files
      *

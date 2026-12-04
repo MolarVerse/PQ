@@ -1,3 +1,25 @@
+/*****************************************************************************
+<GPL_HEADER>
+
+    PQ
+    Copyright (C) 2023-now  Jakob Gamper
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+<GPL_HEADER>
+******************************************************************************/
+
 #ifndef SETTINGS__UNIT_SETTINGS_HPP
 #define SETTINGS__UNIT_SETTINGS_HPP
 
@@ -7,21 +29,30 @@
 #include "units/unitVariants.hpp"
 
 /**
- * @brief Struct representing the output units for position, velocity, and
- * force.
+ * @brief Struct representing the output units for box, position, velocity,
+ * force, angle and momentum.
  *
- * This struct is used to define the default units for output quantities in the
+ * This struct is used to define the units of output quantities in the
  * simulation.
  */
 struct OutputUnits
 {
+    /// unit of the box edges and box dimensions
     LengthUnit box;
+
+    /// unit of the atom positions
     LengthUnit position;
 
+    /// unit of the atom velocities
     VelocityUnit velocity;
-    ForceUnit    force;
 
-    AngleUnit    angle;
+    /// unit of the atom forces
+    ForceUnit force;
+
+    /// unit of the box angles
+    AngleUnit angle;
+
+    /// unit of the atom momenta (mass times velocity)
     MomentumUnit momentum;
 };
 
@@ -97,21 +128,31 @@ constexpr auto H5MDUnitDefaults = OutputUnits{
 class UnitSettings
 {
    private:
+    /// output units chosen by the user, used for all output formats
     Setting<OutputUnits, "Output Units"> _outputUnits;
 
-    OutputUnits _pqOutputUnits   = PQUnitDefaults;
-    OutputUnits _aseOutputUnits  = AseUnitDefaults;
+    /// defaults for the plain PQ output files (xyz, extxyz, ...)
+    OutputUnits _pqOutputUnits = PQUnitDefaults;
+
+    /// defaults for the ASE trajectory
+    OutputUnits _aseOutputUnits = AseUnitDefaults;
+
+    /// defaults for the H5MD trajectory
     OutputUnits _h5MDOutputUnits = H5MDUnitDefaults;
 
    public:
+    /// set_outputUnitsByUser: set the output units for all output formats
     SETTING_SETTER_BY_USER(_outputUnits);
 
+    /// output units of the plain PQ files (user choice or PQ defaults)
     [[nodiscard]]
     OutputUnits getPQOutputUnits() const;
 
+    /// output units of the ASE trajectory (user choice or ASE defaults)
     [[nodiscard]]
     OutputUnits getAseOutputUnits() const;
 
+    /// output units of the H5MD file (user choice or H5MD defaults)
     [[nodiscard]]
     OutputUnits getH5MDOutputUnits() const;
 };

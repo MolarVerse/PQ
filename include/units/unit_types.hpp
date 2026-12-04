@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef UTILITIES__UNIT_TYPES_HPP
-#define UTILITIES__UNIT_TYPES_HPP
+#ifndef UNITS__UNIT_TYPES_HPP
+#define UNITS__UNIT_TYPES_HPP
 
 /// NOTE FOR DEVELOPERS
 /// This header defines type aliases for commonly used unit types in the
@@ -195,4 +195,4 @@ static inline Angle angle(const U &lhs, const U &rhs)
     return std::acos(std::clamp(cosine, -1.0, 1.0)) * mstd::units::rad;
 }
 
-#endif   // UTILITIES__UNIT_TYPES_HPP
+#endif   // UNITS__UNIT_TYPES_HPP
