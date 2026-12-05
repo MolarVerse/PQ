@@ -153,7 +153,7 @@ TEST_F(TestThermostat, velocityRescalingThermostatType)
     auto            thermostat =
         thermostat::VelocityRescalingThermostat(100.0 * fs, generalSettings);
     EXPECT_EQ(
-        thermostat.get_thermostatType(),
+        thermostat.getThermostatType(),
         ThermostatType::VELOCITY_RESCALING
     );
 }
@@ -581,7 +581,7 @@ TEST_F(TestThermostat, langevinThermostatType)
 {
     GeneralSettings generalSettings;
     auto langevin = thermostat::LangevinThermostat(0.1 / s, generalSettings);
-    EXPECT_EQ(langevin.get_thermostatType(), ThermostatType::LANGEVIN);
+    EXPECT_EQ(langevin.getThermostatType(), ThermostatType::LANGEVIN);
 }
 
 namespace
@@ -759,7 +759,7 @@ TEST_F(TestThermostat, noseHooverThermostatType)
     NoseHooverSettings noseHooverSettings;
     noseHooverSettings.set_nhCouplingFreqByUser(1.0e13 * Hz);
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
-    EXPECT_EQ(thermostat.get_thermostatType(), ThermostatType::NOSE_HOOVER);
+    EXPECT_EQ(thermostat.getThermostatType(), ThermostatType::NOSE_HOOVER);
 }
 
 TEST_F(TestThermostat, noseHooverAppliesFiniteForceAndStateUpdates)
