@@ -30,6 +30,7 @@
 #include "h5mdOutput.hpp"
 #include "outputFileSettings.hpp"
 #include "plainTrajectoryOutput.hpp"
+#include "zarrOutput.hpp"
 
 namespace out
 {
@@ -87,6 +88,12 @@ namespace out
                     settings.getFileName(ASEFile)
                 );
                 break;
+            case TrajectoryFormat::ZARR:
+                _zarrOutput = std::make_unique<ZarrOutput>(
+                    settings.getFileName(ZarrFile),
+                    settings.get_overwriteOutputFiles()
+                );
+                break;
         }
     }
 
@@ -125,6 +132,16 @@ namespace out
         else if (_aseTrajOutput)
         {
             _aseTrajOutput->write(frame, step);
+        }
+        else if (_zarrOutput)
+        {
+            if (!finalTime.has_value())
+            {
+                throw std::runtime_error(
+                    "Final time must be provided for Zarr output"
+                );
+            }
+            _zarrOutput->write(frame, step, *finalTime);
         }
         else
         {
@@ -196,7 +213,8 @@ namespace out
     }
 
     /**
-     * @brief close all plain trajectory files
+     * @brief close all plain trajectory files and write the last frames of
+     * the Zarr store
      */
     void TrajOutput::close()
     {
@@ -204,5 +222,10 @@ namespace out
         _velocityOutput->close();
         _forceOutput->close();
         _chargeOutput->close();
+
+        if (_zarrOutput)
+        {
+            _zarrOutput->close();
+        }
     }
 }   // namespace out

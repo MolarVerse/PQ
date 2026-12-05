@@ -23,11 +23,17 @@
 #include "hdf5Wrapper.hpp"
 
 #include <algorithm>
+#include <cstdint>
 #include <functional>
 #include <numeric>
+#include <span>
+#include <string>
 #include <utility>
+#include <variant>
+#include <vector>
 
 #include "exceptions.hpp"
+#include "h5mdLayout.hpp"
 
 namespace out::hdf5
 {
@@ -349,6 +355,82 @@ namespace out::hdf5
     }
 
     /**
+     * @brief write the attributes of an H5MD group or series
+     *
+     * @param object group or dataset
+     * @param attributes
+     */
+    void writeAttributes(
+        hid_t                               object,
+        const std::vector<h5md::Attribute> &attributes
+    )
+    {
+        for (const auto &attribute : attributes)
+        {
+            const std::string name{attribute.name};
+
+            if (const auto *integers =
+                    std::get_if<std::vector<int>>(&attribute.value))
+            {
+                writeAttribute(object, name, *integers);
+            }
+            else if (const auto *text =
+                         std::get_if<std::string>(&attribute.value))
+            {
+                writeAttribute(object, name, *text);
+            }
+            else
+            {
+                writeAttribute(
+                    object,
+                    name,
+                    std::get<std::vector<std::string>>(attribute.value)
+                );
+            }
+        }
+    }
+
+    /**
+     * @brief write a fixed dataset of an H5MD group
+     *
+     * @param parent file or group
+     * @param name
+     * @param values
+     */
+    void writeDataset(
+        hid_t                                                           parent,
+        const std::string                                              &name,
+        const std::variant<std::vector<int>, std::vector<std::string>> &values
+    )
+    {
+        if (const auto *integers = std::get_if<std::vector<int>>(&values))
+        {
+            writeDataset(parent, name, *integers);
+        }
+        else
+        {
+            writeDataset(
+                parent,
+                name,
+                std::get<std::vector<std::string>>(values)
+            );
+        }
+    }
+
+    /**
+     * @brief little endian HDF5 file type of an H5MD precision
+     *
+     * @param precision
+     *
+     * @return hid_t
+     */
+    hid_t fileType(h5md::Precision precision)
+    {
+        return precision == h5md::Precision::FLOAT32 ? H5T_IEEE_F32LE
+                                                     : H5T_IEEE_F64LE;
+    }
+
+    /**
      * @brief create an empty dataset with an unlimited frame axis
      *
      * @details one chunk holds about CHUNK_BYTES; a partly written chunk
@@ -526,26 +608,36 @@ namespace out::hdf5
      * @brief create the element group with its step, time and value series
      *
      * @param parent file or group
-     * @param name
+     * @param name path of the element group from parent
+     * @param series names and attributes of the series
      * @param fileType HDF5 type of the values in the file
      * @param frameShape shape of one value, empty for a scalar
-     * @param unit unit attribute of the values
      */
-    template <typename T>
-    Element<T>::Element(
-        hid_t              parent,
-        const std::string &name,
-        hid_t              fileType,
-        Shape              frameShape,
-        const std::string &unit
+    Element::Element(
+        hid_t                      parent,
+        const std::string         &name,
+        const h5md::ElementSeries &series,
+        hid_t                      fileType,
+        Shape                      frameShape
     )
         : _group(createGroup(parent, name)),
-          _step(_group.get(), "step", H5T_STD_I64LE, {}),
-          _time(_group.get(), "time", H5T_IEEE_F64LE, {}),
-          _value(_group.get(), "value", fileType, std::move(frameShape))
+          _step(_group.get(), std::string{series.step.name}, H5T_STD_I64LE, {}),
+          _time(
+              _group.get(),
+              std::string{series.time.name},
+              H5T_IEEE_F64LE,
+              {}
+          ),
+          _value(
+              _group.get(),
+              std::string{series.value.name},
+              fileType,
+              std::move(frameShape)
+          )
     {
-        writeAttribute(_time.get(), "unit", std::string{"fs"});
-        writeAttribute(_value.get(), "unit", unit);
+        writeAttributes(_step.get(), series.step.attributes);
+        writeAttributes(_time.get(), series.time.attributes);
+        writeAttributes(_value.get(), series.value.attributes);
     }
 
     /**
@@ -555,11 +647,10 @@ namespace out::hdf5
      * @param time in fs
      * @param value
      */
-    template <typename T>
-    void Element<T>::append(
-        std::int64_t       step,
-        double             time,
-        std::span<const T> value
+    void Element::append(
+        std::int64_t            step,
+        double                  time,
+        std::span<const double> value
     )
     {
         _step.append(std::span{&step, 1});
@@ -570,7 +661,5 @@ namespace out::hdf5
     template class Series<std::int64_t>;
     template class Series<float>;
     template class Series<double>;
-    template class Element<float>;
-    template class Element<double>;
 
 }   // namespace out::hdf5

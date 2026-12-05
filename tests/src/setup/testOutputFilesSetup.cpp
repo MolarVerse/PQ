@@ -224,6 +224,36 @@ TEST_F(TestSetup, h5mdTrajectoryNeedsHdf5)
     cleanupPrefix();
 }
 
+TEST_F(TestSetup, setupOutputFilesMDPathZarrReplacesTrajectoryFiles)
+{
+    cleanupPrefix();
+    const std::string store = std::string(PREFIX) + ".traj.zarr";
+    std::filesystem::remove_all(store);
+
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->outputFiles.set_trajFormatByUser(TrajectoryFormat::ZARR);
+    _settings->timings.set_numberOfStepsByUser(100U);
+    _settings->finalize();
+
+    {
+        engine::MMMDEngine      mdEngine(*_settings);
+        setup::OutputFilesSetup setup(mdEngine);
+        EXPECT_NO_THROW(setup.setup());
+
+        EXPECT_TRUE(std::filesystem::exists(store + "/zarr.json"));
+
+        const std::string prefix = PREFIX;
+        for (const auto *suffix : {".xyz", ".vel", ".force", ".chrg"})
+        {
+            EXPECT_FALSE(std::filesystem::exists(prefix + suffix)) << suffix;
+        }
+    }
+
+    std::filesystem::remove_all(store);
+    cleanupPrefix();
+}
+
 TEST_F(TestSetup, setupOutputFilesRPMDPathRunsWithoutThrowing)
 {
     cleanupPrefix();

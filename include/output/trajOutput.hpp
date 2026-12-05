@@ -38,6 +38,7 @@ namespace out
     class ExtxyzOutput;
     class H5mdOutput;
     class AseTrajOutput;
+    class ZarrOutput;
     struct Frame;
 
     /**
@@ -45,10 +46,10 @@ namespace out
      * provided settings.
      *
      * @details The trajectory format selects what writeFrame writes: the
-     * plain position, velocity, force and charge files, or one extxyz, H5MD
-     * or ASE file. The plain files are always available for jobs that write
-     * text trajectories independent of the format (optimization, hessian);
-     * files are only created when the first frame is written.
+     * plain position, velocity, force and charge files, or one extxyz, H5MD,
+     * ASE or Zarr file. The plain files are always available for jobs that
+     * write text trajectories independent of the format (optimization,
+     * hessian); files are only created when the first frame is written.
      */
     class TrajOutput
     {
@@ -61,6 +62,7 @@ namespace out
         std::unique_ptr<ExtxyzOutput>  _extxyzOutput;
         std::unique_ptr<H5mdOutput>    _h5mdOutput;
         std::unique_ptr<AseTrajOutput> _aseTrajOutput;
+        std::unique_ptr<ZarrOutput>    _zarrOutput;
 
        public:
         explicit TrajOutput(const OutputFileSettings& settings);
