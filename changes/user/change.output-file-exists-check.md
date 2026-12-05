@@ -1,1 +1,0 @@
-- the check for already existing output files now runs when the input is processed, before the setup starts, and covers exactly the files the job writes; output files are created when the first data is written
