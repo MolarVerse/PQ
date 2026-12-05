@@ -223,7 +223,7 @@ namespace waterModel
     ) const
     {
         const auto radialCutoff =
-            potentialSettings.get_nonCoulombRadiusCutoff();
+            potentialSettings.get_nonCoulombRadiusCutoffWater();
 
         const auto setCutoff = [radialCutoff](const auto &nonCoulombPair)
         {
