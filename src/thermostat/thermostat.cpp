@@ -104,7 +104,7 @@ namespace thermostat
      *
      * @return ThermostatType
      */
-    ThermostatType Thermostat::get_thermostatType() const
+    ThermostatType Thermostat::getThermostatType() const
     {
         return ThermostatType::NONE;
     }

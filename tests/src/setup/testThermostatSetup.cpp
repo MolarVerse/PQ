@@ -55,7 +55,7 @@ TEST_F(TestSetup, setupThermostatNoThermostat)
     _settings->timings.set_timeStepByUser(0.1 * fs);
     EXPECT_NO_THROW(thermostatSetup.setup());
     EXPECT_EQ(
-        thermostatSetup.getEngine().getThermostat().get_thermostatType(),
+        thermostatSetup.getEngine().getThermostat().getThermostatType(),
         ThermostatType::NONE
     );
 }
@@ -116,7 +116,7 @@ TEST_F(TestSetup, setupThermostatLangevin)
     EXPECT_NO_THROW(thermostatSetup.setup());
 
     EXPECT_EQ(
-        thermostatSetup.getEngine().getThermostat().get_thermostatType(),
+        thermostatSetup.getEngine().getThermostat().getThermostatType(),
         ThermostatType::LANGEVIN
     );
     EXPECT_EQ(_settings->thermostatSettings.get_friction(), 1.0e11 * Hz);

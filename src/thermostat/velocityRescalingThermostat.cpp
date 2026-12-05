@@ -146,7 +146,7 @@ namespace thermostat
      *
      * @return ThermostatType
      */
-    ThermostatType VelocityRescalingThermostat::get_thermostatType() const
+    ThermostatType VelocityRescalingThermostat::getThermostatType() const
     {
         return ThermostatType::VELOCITY_RESCALING;
     }

@@ -127,7 +127,8 @@ intermolecular model are the same.
 | Manostat stochastic rescaling | partly: reproducibility with `random_seed`, with a temperature ramp, and an effect on the box; no reference values and no check that the pressure is reached. Elsewhere: unit |
 | `isotropy` semi/anisotropic/full, `fixed_axis`, `compressibility` | partly, Berendsen only: `anisotropic` and `xy` against references, `fixed_axis = z`, and the anisotropic box with the cell list. `full_anisotropic` in QM-MD (also from a box with 90° angles, see the triclinic row below) and its refusal in MM-MD. No: `xz`/`yz`, the other fixed axes, `compressibility`, and the semi-isotropic/anisotropic stochastic manostat. Elsewhere: unit |
 | Virial `molecular` / `atomic` | yes, both, only inside the NPT run (the pressure column of `.en` is compared) |
-| `init_velocities`, `random_seed`, `density`, `floating_point_type` | no. Elsewhere: unit |
+| `init_velocities`, `random_seed`, `density` | yes (`cgo`): `true` draws velocities only for a start file without any (exactly the target temperature) and keeps those of the file otherwise, `force` always draws, no `init_velocities` starts at 0 K with the warning; the same seed gives the same run bit for bit, another seed or none another run; `density` gives the cubic box of the total mass and is ignored with a box in the start file. Not: the distribution of the drawn velocities |
+| `floating_point_type` | no. Elsewhere: unit |
 | Reset kinetics (`nscale`, `fscale`, `nreset`, `freset`, `nreset_angular`, `freset_angular`) | yes (`cgo`): the temperature is the target temperature and the total or angular momentum is zero in exactly the steps that the keys select (a drifting start file makes the momentum reset visible; the temperature reset also resets the momentum). `freset_forces`: no, the `cgo` forces have no net force to remove. Elsewhere: unit |
 | `remove_net_force`, `dispersion`, `qm_force_dist` | no. Elsewhere: unit |
 
@@ -137,10 +138,10 @@ intermolecular model are the same.
 |---|---|
 | Wolf long range | yes (`cgo`, `chig`) |
 | Default Coulomb treatment (no `long_range`) | yes, in the QM/MM and QM tests |
-| Reaction field, shifted long range | no. Elsewhere: unit, perf benchmark |
+| Reaction field, shifted long range | yes (`pair_potentials`): energy and force of a charge pair against the formulas, with the shifted potential (`long_range = none`), the reaction field (`rf_epsilon` 80 and 5) and the Wolf summation (`wolf_param` 0.25 and 0.4), at two cutoffs and beyond them. Not: the cell list, a system with more than a pair. Elsewhere: unit, perf benchmark |
 | Non-Coulomb Buckingham via GUFF file | yes (`cgo`) |
 | Non-Coulomb LJ from the parameter file | yes (`chig`, through `force-field = on`) |
-| Non-Coulomb Morse, LJ 9-12, other GUFF mixtures | no. Elsewhere: unit |
+| Non-Coulomb Morse (parameter file), LJ 9-12, other GUFF mixtures | Morse: yes (`pair_potentials`, with `LJ` and `BUCKINGHAM` of the parameter file: energy and force of a pair against the formulas, shifted at the global cutoff and at the cutoff of the pair). No: LJ 9-12 and other GUFF mixtures. Elsewhere: unit |
 | Force field bonded terms: bonds, angles, dihedrals, impropers | yes (`chig`; bonds and angles also `qm-mm`) |
 | Linker `*` entries | yes (`chig`, 191 entries; none in `qm-mm`) |
 | J-coupling terms | no, and the term is not part of the force calculation yet (issue #904) |
@@ -156,7 +157,7 @@ intermolecular model are the same.
 | SHAKE / RATTLE (topology `SHAKE` section) | yes (`chig`), with tolerances `1e-3` / `1e9` that are loose on purpose |
 | Rigid water through the water models (`shake-iter`, `rattle-iter`) | yes (`qm-mm` hotspot tests) |
 | M-SHAKE (`mshake_file`, `shake = mshake`) | yes (`mshake`: reference, bond lengths and bond velocities). Not: M-SHAKE with other molecules than TIP3P water, with a manostat or with the force field. Elsewhere: regression (SHAKE vs M-SHAKE give the same trajectory), unit, example |
-| Distance constraints (`DIST_CONSTRAINTS`) | no. Elsewhere: unit |
+| Distance constraints (`DIST_CONSTRAINTS`) | yes (`distance_constraints`): flat-bottom restraints on one O-H pair, every written frame and both restraint energies against a model of the run (from outside either bound, constant and growing force constants), nothing happens between the bounds, off by default, invalid lines refused. Not: several constraints, constraints across molecules, with a thermostat or manostat, in QM-MD; in mm-opt they are refused |
 
 ### QM programs and hybrid QM/MM
 

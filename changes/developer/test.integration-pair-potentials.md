@@ -1,0 +1,1 @@
+- Add integration tests for the pair potentials of the force field mode: one charged pair at rest is compared with the formulas for the shifted, reaction field and Wolf Coulomb potentials and the LJ, Buckingham and Morse pairs of the parameter file (energies and forces, inside and beyond the cutoff).

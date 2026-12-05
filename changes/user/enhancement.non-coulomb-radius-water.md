@@ -1,0 +1,1 @@
+- New `rnoncoulomb_water` keyword to set the non-Coulomb cutoff radius of the intermolecular water models separately; it defaults to `rnoncoulomb`.

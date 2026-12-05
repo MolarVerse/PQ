@@ -80,7 +80,7 @@ namespace thermostat
         );
 
         [[nodiscard]]
-        virtual ThermostatType get_thermostatType() const;
+        virtual ThermostatType getThermostatType() const;
 
         CONST_GETTER_SETTER(_temperature);
 

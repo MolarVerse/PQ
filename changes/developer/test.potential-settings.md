@@ -1,0 +1,1 @@
+- Add a complete unit test suite for `PotentialSettings`, including `finalize` for the non-Coulomb and water cutoff radii.

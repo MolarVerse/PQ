@@ -127,6 +127,7 @@ momentum_warn_threshold      false      0.01
 
 rcoulomb                     false      12.0
 rnoncoulomb                  false      12.0
+rnoncoulomb_water            false      12.0
 density                      false      1.0
 init_velocities              false      true
 

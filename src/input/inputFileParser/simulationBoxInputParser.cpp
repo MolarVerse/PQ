@@ -53,6 +53,7 @@ namespace input
     {
         addCoulombRadiusKey();
         addNonCoulombRadiusKey();
+        addNonCoulombRadiusWaterKey();
         addDensityKey();
         addInitializeVelocitiesKey();
     }
@@ -98,6 +99,37 @@ namespace input
         const auto setValue = [this](double value)
         {
             _potentialSettings->set_nonCoulombRadiusCutoffByUser(
+                value * angstrom
+            );
+        };
+
+        getRegistry().registerKey(
+            KeyRegistry<double>{
+                .metadata   = metaData,
+                .onSet      = setValue,
+                .validators = {makeShared(PositiveGTDoubleValidator)}
+            }
+        );
+    }
+
+    /**
+     * @brief adds the non-coulomb radius key for water models to the key
+     * registry
+     */
+    void SimulationBoxInputParser::addNonCoulombRadiusWaterKey()
+    {
+        const auto metaData = KeyMetadata{
+            .name  = "rnoncoulomb_water",
+            .title = "Non-Coulomb cutoff radius for water models",
+            .description =
+                "Specifies the cutoff radius for Non-Coulomb interactions in "
+                "water models",
+            .unit = "angstrom"
+        };
+
+        const auto setValue = [this](double value)
+        {
+            _potentialSettings->set_nonCoulombRadiusCutoffWaterByUser(
                 value * angstrom
             );
         };

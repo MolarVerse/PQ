@@ -127,6 +127,16 @@ if(BUILD_WITH_TESTS)
   set_property(TEST testPQCli PROPERTY LABELS input)
 
   add_test(
+    NAME testPQGitVersion
+    COMMAND
+      ${CMAKE_COMMAND}
+      -DPQ_GIT_VERSION_FILE=${PROJECT_SOURCE_DIR}/.cmake/pqGitVersion.cmake
+      -DGIT_VERSION_WORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/pq-git-version
+      -P ${PROJECT_SOURCE_DIR}/tests/cmake/testPQGitVersion.cmake
+  )
+  set_property(TEST testPQGitVersion PROPERTY LABELS input)
+
+  add_test(
     NAME testPQValidation
     COMMAND
       ${CMAKE_COMMAND}

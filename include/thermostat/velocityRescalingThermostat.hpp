@@ -67,7 +67,7 @@ namespace thermostat
         void setTau(const Time &tau);
 
         [[nodiscard]]
-        ThermostatType get_thermostatType() const override;
+        ThermostatType getThermostatType() const override;
 
         [[nodiscard]] const Time &getTau() const;
     };

@@ -83,7 +83,7 @@ namespace thermostat
          ***************************/
 
         [[nodiscard]]
-        ThermostatType get_thermostatType() const override;
+        ThermostatType getThermostatType() const override;
     };
 
 }   // namespace thermostat
