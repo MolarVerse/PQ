@@ -47,19 +47,16 @@ namespace input::topology
      *
      * @param lineElements
      * @param lineNumber the line number in the topology file being processed
-     * @param data Reference to the TopologyProcessData object that holds the
-     * simulation box, constraints, and force field information.
      *
      * @throws TopologyException if number of elements in line
      is not 5
      * @throws TopologyException if atom indices are the same
      (=same atoms)
      */
-    void JCouplingSection::processSection(
-        std::vector<std::string> &lineElements,
-        size_t                    lineNumber,
-        TopologyProcessData      &data
-    )
+    void JCouplingSection::_processSection(
+        const std::vector<std::string>& lineElements,
+        size_t                          lineNumber
+    ) const
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
         if (lineElements.size() != 5)
@@ -96,16 +93,16 @@ namespace input::topology
         }
         // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
-        auto &simBox = data.simulationBox;
+        auto& simBox = _get_simulationBox();
 
         const auto [molecule1, idx1] =
-            simBox->findMoleculeByGlobalAtomIndex(atom1);
+            simBox.findMoleculeByGlobalAtomIndex(atom1);
         const auto [molecule2, idx2] =
-            simBox->findMoleculeByGlobalAtomIndex(atom2);
+            simBox.findMoleculeByGlobalAtomIndex(atom2);
         const auto [molecule3, idx3] =
-            simBox->findMoleculeByGlobalAtomIndex(atom3);
+            simBox.findMoleculeByGlobalAtomIndex(atom3);
         const auto [molecule4, idx4] =
-            simBox->findMoleculeByGlobalAtomIndex(atom4);
+            simBox.findMoleculeByGlobalAtomIndex(atom4);
 
         const auto mols     = {molecule1, molecule2, molecule3, molecule4};
         const auto atomIdxs = {idx1, idx2, idx3, idx4};
@@ -113,7 +110,7 @@ namespace input::topology
         auto jCouplingFF =
             ff::JCouplingForceField(mols, atomIdxs, dihedralType);
 
-        data.forceField->addJCoupling(jCouplingFF);
+        _get_forceField().addJCoupling(jCouplingFF);
     }
 
     /**
@@ -121,31 +118,13 @@ namespace input::topology
      *
      * @return "j-couplings"
      */
-    std::string JCouplingSection::keyword() { return "j_couplings"; }
+    std::string JCouplingSection::getTitle() const { return _title; }
 
     /**
-     * @brief checks if j-coupling section ends normally
+     * @brief returns the static keyword of the j-coupling section
      *
-     * @param endedNormal
-     * @param lineNumber the line number in the topology file being processed
-     *
-     * @throws TopologyException if endedNormal is false
+     * @return "j-couplings"
      */
-    void JCouplingSection::endedNormally(
-        bool   endedNormal,
-        size_t lineNumber
-    ) const
-    {
-        if (!endedNormal)
-        {
-            throw exc::TopologyException(
-                std::format(
-                    "Topology file j-coupling section at line {} "
-                    "- no end of section found!",
-                    lineNumber
-                )
-            );
-        }
-    }
+    std::string JCouplingSection::getTitleStatic() { return _title; }
 
 }   // namespace input::topology

@@ -25,7 +25,7 @@
 
 #include <string>
 
-#include "topologySection.hpp"
+#include "topologyFileForceFieldSection.hpp"
 
 namespace input::topology
 {
@@ -35,17 +35,22 @@ namespace input::topology
      * @brief reads bond section of topology file
      *
      */
-    class BondSection : public TopologySection
+    class BondSection : public TopologyFileForceFieldSection
     {
-       public:
-        void processSection(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            TopologyProcessData      &processData
-        ) override;
+       private:
+        static constexpr const auto* _title = "bonds";
 
-        [[nodiscard]] std::string keyword() override;
-        void endedNormally(bool endedNormal, size_t lineNumber) const override;
+       public:
+        using TopologyFileForceFieldSection::TopologyFileForceFieldSection;
+
+        [[nodiscard]] std::string        getTitle() const override;
+        [[nodiscard]] static std::string getTitleStatic();
+
+       private:
+        void _processSection(
+            const std::vector<std::string>& lineElements,
+            size_t                          lineNumber
+        ) const override;
     };
 }   // namespace input::topology
 

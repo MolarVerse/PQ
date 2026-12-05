@@ -45,8 +45,6 @@ namespace input::topology
      *
      * @param lineElements
      * @param lineNumber the line number in the topology file being processed
-     * @param data Reference to the TopologyProcessData object that holds the
-     * simulation box, constraints, and force field information.
      *
      * @throws exc::TopologyException if number of elements in line is
      * not 3 or 4
@@ -54,11 +52,10 @@ namespace input::topology
      * (=same atoms)
      * @throws exc::TopologyException if forth element is not a '*'
      */
-    void BondSection::processSection(
-        std::vector<std::string> &lineElements,
-        size_t                    lineNumber,
-        TopologyProcessData      &data
-    )
+    void BondSection::_processSection(
+        const std::vector<std::string> &lineElements,
+        size_t                          lineNumber
+    ) const
     {
         if (lineElements.size() != 3 && lineElements.size() != 4)
         {
@@ -108,18 +105,18 @@ namespace input::topology
             );
         }
 
-        auto &simBox = data.simulationBox;
+        auto &simBox = _get_simulationBox();
 
         const auto [mol1, atomIdx1] =
-            simBox->findMoleculeByGlobalAtomIndex(atom1);
+            simBox.findMoleculeByGlobalAtomIndex(atom1);
         const auto [mol2, atomIdx2] =
-            simBox->findMoleculeByGlobalAtomIndex(atom2);
+            simBox.findMoleculeByGlobalAtomIndex(atom2);
 
         auto bondFF =
             ff::BondForceField(mol1, mol2, atomIdx1, atomIdx2, bondType);
         bondFF.setIsLinker(isLinker);
 
-        data.forceField->addBond(bondFF);
+        _get_forceField().addBond(bondFF);
     }
 
     /**
@@ -127,28 +124,13 @@ namespace input::topology
      *
      * @return "bonds"
      */
-    std::string BondSection::keyword() { return "bonds"; }
+    std::string BondSection::getTitle() const { return _title; }
 
     /**
-     * @brief checks if bond sections ends normally
+     * @brief returns the static keyword of the bond section
      *
-     * @param endedNormal
-     * @param lineNumber the line number in the topology file being processed
-     *
-     * @throws exc::TopologyException if endedNormal is false
+     * @return "bonds"
      */
-    void BondSection::endedNormally(bool endedNormal, size_t lineNumber) const
-    {
-        if (!endedNormal)
-        {
-            throw exc::TopologyException(
-                std::format(
-                    "Topology file bond section at line {} - no end of section "
-                    "found!",
-                    lineNumber
-                )
-            );
-        }
-    }
+    std::string BondSection::getTitleStatic() { return _title; }
 
 }   // namespace input::topology

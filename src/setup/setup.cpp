@@ -28,6 +28,7 @@
 #include "constraintsSetup.hpp"
 #include "engine.hpp"
 #include "forceFieldClass.hpp"
+#include "forceFieldNonCoulomb.hpp"
 #include "forceFieldSettings.hpp"
 #include "forceFieldSetup.hpp"
 #include "generalSettings.hpp"
@@ -44,7 +45,6 @@
 #include "optimizerSetup.hpp"
 #include "outputFilesSetup.hpp"
 #include "parameterFileReader.hpp"
-#include "parameterFileSection.hpp"
 #include "potentialSetup.hpp"
 #include "qmSetup.hpp"
 #include "randomNumberGeneratorSetup.hpp"
@@ -55,7 +55,6 @@
 #include "stdoutOutput.hpp"
 #include "thermostatSetup.hpp"
 #include "topologyReader.hpp"
-#include "topologySection.hpp"
 #include "velocityVerlet.hpp"
 #include "waterModelSettings.hpp"
 #include "waterModelSetup.hpp"
@@ -160,25 +159,29 @@ namespace setup
 
         // topology file reading
         {
-            auto data = input::topology::TopologyProcessData{
-                .simulationBox = simulationBox,
-                .constraints   = constraints,
-                .forceField    = forceField
-            };
-            input::topology::readTopologyFile(settings, data, logOutput);
+            input::topology::readTopologyFile(
+                settings,
+                simulationBox,
+                &forceField,
+                &constraints,
+                logOutput
+            );
         }
 
         // parameter file reading and processing for non-coulomb potential
         // settings
         {
-            auto processData = input::parameterFile::ParamterFileProcessData{
-                .forceField          = forceField,
-                .potentialSettings   = settings.potentialSettings,
-                .nonCoulombPotential = nonCoulombPotential
-            };
+            // should be removed at some point
+            pot::ForceFieldNonCoulomb* ffPot = nullptr;
+            if (auto* ffPot_ = dynamic_cast<pot::ForceFieldNonCoulomb*>(
+                    &nonCoulombPotential
+                ))
+                ffPot = ffPot_;
+
             input::parameterFile::readParameterFile(
                 settings,
-                processData,
+                ffPot,
+                &forceField,
                 logOutput
             );
         }
