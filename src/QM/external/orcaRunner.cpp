@@ -35,6 +35,7 @@
 #include "qmSettings.hpp"
 #include "simulationBox.hpp"
 #include "stringUtilities.hpp"
+#include "units.hpp"
 
 namespace QM
 {
@@ -48,10 +49,10 @@ namespace QM
     )
     {
         auto file = std::ofstream("orca_coord.xyz");
-        file << simulationBox.getNumberOfQMAtoms() << "\n\n";
-        for (const auto &atom : simulationBox.getQMAtoms())
+        file << simulationBox.getNumberOfActiveAtoms() << "\n\n";
+        for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            const auto pos = atom->getPosition();
+            const auto pos = atom->getPosition().numerical_value_in(angstrom);
             file << std::format(
                 "{} {:.12f} {:.12f} {:.12f}\n",
                 atom->getName(),
@@ -88,10 +89,14 @@ namespace QM
             {
                 for (const auto &atom : mol.getAtoms())
                 {
-                    const auto pos = atom->getPosition();
+                    const auto pos =
+                        atom->getPosition().numerical_value_in(angstrom);
+
                     body << std::format(
                         "{:.12f} {:.12f} {:.12f} {:.12f}\n",
-                        atom->getPartialCharge(),
+                        atom->getPartialCharge().numerical_value_in(
+                            elementary_charge
+                        ),
                         pos[0],
                         pos[1],
                         pos[2]
@@ -120,15 +125,17 @@ namespace QM
      * conditions
      * @param fileSettings the file settings containing the ORCA and point
      * charge file names
+     * @param hybridSettings the hybrid settings containing the smoothing method
      */
     void OrcaRunner::execute(
         const molsys::SimulationBox &simulationBox,
-        const FileSettings          &fileSettings
+        const FileSettings          &fileSettings,
+        const HybridSettings        &hybridSettings
     )
     {
         using enum SmoothingMethod;
 
-        const auto scriptFile = _getExternalQMSettings().getQMScript();
+        const auto scriptFile = _getExternalQMSettings().get_qmScript();
 
         if (!mstd::File(scriptFile).exists())
         {
@@ -145,7 +152,7 @@ namespace QM
             configurator::HybridConfigurator::getMoleculeChangedZone();
 
         // TODO(ape): https://github.com/MolarVerse/PQ/issues/200
-        if (settings::HybridSettings::getSmoothingMethod() == EXACT)
+        if (hybridSettings.get_smoothing() == EXACT)
             molChangedZone = true;
 
         const auto reset           = molChangedZone || _isFirstExecution;
@@ -157,8 +164,8 @@ namespace QM
             charge,
             reset ? 1 : 0,
             usePointCharges,
-            utilities::shellQuote(fileSettings.getOrcaFileName()),
-            utilities::shellQuote(fileSettings.getPointChargeFileName())
+            utilities::shellQuote(fileSettings.get_orcaFile()),
+            utilities::shellQuote(fileSettings.get_pointChargeFile())
         );
         _executeCommand(command, "ORCA");
 

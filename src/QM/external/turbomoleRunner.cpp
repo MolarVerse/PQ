@@ -28,7 +28,6 @@
 #include <mstd/file.hpp>
 #include <string>
 
-#include "constants.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "hybridConfigurator.hpp"
@@ -36,6 +35,7 @@
 #include "qmSettings.hpp"
 #include "simulationBox.hpp"
 #include "stringUtilities.hpp"
+#include "units.hpp"
 
 namespace QM
 {
@@ -54,9 +54,9 @@ namespace QM
 
         coordsFile << "$coord\n";
 
-        for (const auto &atom : simulationBox.getQMAtoms())
+        for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            const auto pos = atom->getPosition() * ANGSTROM_TO_BOHR;
+            const auto pos = atom->getPosition().numerical_value_in(bohr);
 
             coordsFile << std::format(
                 "   {:16.12f}   {:16.12f}   {:16.12f}   {}\n",
@@ -99,13 +99,16 @@ namespace QM
             {
                 for (const auto &atom : mol.getAtoms())
                 {
-                    const auto pos = atom->getPosition() * ANGSTROM_TO_BOHR;
+                    const auto pos =
+                        atom->getPosition().numerical_value_in(bohr);
                     pcFile << std::format(
                         "{:16.12f}\t{:16.12f}\t{:16.12f}\t{:16.12f}\n",
                         pos[0],
                         pos[1],
                         pos[2],
-                        atom->getPartialCharge()
+                        atom->getPartialCharge().numerical_value_in(
+                            elementary_charge
+                        )
                     );
                     _usePointCharges = true;
                 }
@@ -124,6 +127,9 @@ namespace QM
      * conditions
      * @param fileSettings Object containing file paths and settings required
      * for the execution of the external QM program.
+     * @param hybridSettings The hybrid settings of the system, which may
+     * influence the execution of the QM script, particularly in the context of
+     * hybrid QM/MM simulations.
      *
      * @throws exc::QMRunnerException if the external QM program cannot be
      * executed successfully, or if required input files are missing or
@@ -132,12 +138,13 @@ namespace QM
      */
     void TurbomoleRunner::execute(
         const molsys::SimulationBox &simulationBox,
-        const FileSettings          &fileSettings
+        const FileSettings          &fileSettings,
+        const HybridSettings        &hybridSettings
     )
     {
         using enum SmoothingMethod;
 
-        const auto scriptFile = _getExternalQMSettings().getQMScript();
+        const auto scriptFile = _getExternalQMSettings().get_qmScript();
 
         if (!mstd::File(scriptFile).exists())
         {
@@ -154,7 +161,7 @@ namespace QM
             configurator::HybridConfigurator::getMoleculeChangedZone();
 
         // TODO(ape): https://github.com/MolarVerse/PQ/issues/200
-        if (settings::HybridSettings::getSmoothingMethod() == EXACT)
+        if (hybridSettings.get_smoothing() == EXACT)
             molChangedZone = true;
 
         const auto runTMDefine = molChangedZone || _isFirstExecution ? 1 : 0;
@@ -166,8 +173,8 @@ namespace QM
             charge,
             runTMDefine,
             usePointCharges,
-            utilities::shellQuote(fileSettings.getTMFileName()),
-            utilities::shellQuote(fileSettings.getPointChargeFileName())
+            utilities::shellQuote(fileSettings.get_tmFile()),
+            utilities::shellQuote(fileSettings.get_pointChargeFile())
         );
         _executeCommand(command, "Turbomole");
 

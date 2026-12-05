@@ -35,6 +35,7 @@
 #include "constants.hpp"
 #include "defaults.hpp"
 #include "engine.hpp"
+#include "enums/potential.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "forceFieldSettings.hpp"
@@ -48,6 +49,8 @@
 #include "potentialSettings.hpp"
 #include "simulationBox.hpp"
 #include "stringUtilities.hpp"
+#include "unit_types.hpp"
+#include "units.hpp"
 #include "waterModelSettings.hpp"
 
 namespace input::guffdat
@@ -69,7 +72,7 @@ namespace input::guffdat
             return;
 
         const auto &guffdatFileName =
-            engine.getSettings().fileSettings.getGuffDatFileName();
+            engine.getSettings().fileSettings.get_guffDatFile();
 
         out::StdoutOutput::writeRead("Guffdat File", guffdatFileName);
         engine.getLogOutput().writeRead("Guffdat File", guffdatFileName);
@@ -92,7 +95,7 @@ namespace input::guffdat
      */
     bool isNeeded(const Settings &settings)
     {
-        if (!settings::GeneralSettings::isMMActivated())
+        if (!isMMActivated(settings.generalSettings.getJobtype()))
             return false;
 
         if (settings.forceFieldSettings.isNonCoulombicActive())
@@ -108,7 +111,7 @@ namespace input::guffdat
      */
     GuffDatReader::GuffDatReader(engine::Engine &engine) : _engine(engine)
     {
-        _fileName = _engine.getSettings().fileSettings.getGuffDatFileName();
+        _fileName = _engine.getSettings().fileSettings.get_guffDatFile();
     }
 
     /**
@@ -165,7 +168,7 @@ namespace input::guffdat
      */
     void GuffDatReader::setupGuffMaps()
     {
-        auto        &simBox    = _engine.getSimulationBox();
+        auto        &simBox    = _engine.get_simulationBox();
         const size_t nMolTypes = simBox.getMoleculeTypes().size();
 
         auto &guffNonCoulomb = dynamic_cast<pot::GuffNonCoulomb &>(
@@ -238,7 +241,7 @@ namespace input::guffdat
         const MolType moltype1{stoul(lineCommands[0])};
         const MolType moltype2{stoul(lineCommands[2])};
 
-        auto &simBox = _engine.getSimulationBox();
+        auto &simBox = _engine.get_simulationBox();
 
         if (bothMoltypesAreWaterType(moltype1, moltype2))
             return;
@@ -277,13 +280,15 @@ namespace input::guffdat
             );
         }
 
-        double rncCutOff = stod(lineCommands[4]);
+        Distance rncCutoff = stod(lineCommands[4]) * angstrom;
 
-        if (rncCutOff < 0.0)
-            rncCutOff = settings::PotentialSettings::getCoulombRadiusCutOff();
+        if (rncCutoff < 0.0)
+            rncCutoff = _engine.getSettings()
+                            .potentialSettings.get_nonCoulombRadiusCutoff();
 
         constexpr auto coulombCoeffIndex = 5;
-        const double   coulombCoeff = stod(lineCommands[coulombCoeffIndex]);
+        const auto     coulombCoeff =
+            stod(lineCommands[coulombCoeffIndex]) * kcal_per_mol * angstrom;
         std::vector<double> guffCoefficients;
 
         std::ranges::for_each(
@@ -308,7 +313,7 @@ namespace input::guffdat
             atomType1,
             atomType2,
             guffCoefficients,
-            rncCutOff
+            rncCutoff
         );
     }
 
@@ -321,7 +326,7 @@ namespace input::guffdat
      * @param atomType1
      * @param atomType2
      * @param coefficients
-     * @param rncCutOff
+     * @param rncCutoff
      *
      * @throws exc::UserInputException if nonCoulombic type is invalid
      */
@@ -331,13 +336,12 @@ namespace input::guffdat
         AtomType                   atomType1,
         AtomType                   atomType2,
         const std::vector<double> &coefficients,
-        double                     rncCutOff
+        const Distance            &rncCutoff
     )
     {
-        using enum NonCoulombType;
-        switch (settings::PotentialSettings::getNonCoulombType())
+        switch (_engine.getSettings().potentialSettings.get_nonCoulombType())
         {
-            case LJ:
+            case NonCoulombType::LJ:
             {
                 addLennardJonesPair(
                     molType1,
@@ -345,11 +349,11 @@ namespace input::guffdat
                     atomType1,
                     atomType2,
                     coefficients,
-                    rncCutOff
+                    rncCutoff
                 );
                 break;
             }
-            case BUCKINGHAM:
+            case NonCoulombType::BUCKINGHAM:
             {
                 addBuckinghamPair(
                     molType1,
@@ -357,11 +361,11 @@ namespace input::guffdat
                     atomType1,
                     atomType2,
                     coefficients,
-                    rncCutOff
+                    rncCutoff
                 );
                 break;
             }
-            case MORSE:
+            case NonCoulombType::MORSE:
             {
                 addMorsePair(
                     molType1,
@@ -369,11 +373,11 @@ namespace input::guffdat
                     atomType1,
                     atomType2,
                     coefficients,
-                    rncCutOff
+                    rncCutoff
                 );
                 break;
             }
-            case GUFF:
+            case NonCoulombType::GUFF:
             {
                 std::array<double, defaults::NUM_GUFF_COEFFICIENTS> coeffs;
                 for (size_t i = 0; i < coefficients.size(); ++i)
@@ -385,18 +389,19 @@ namespace input::guffdat
                     atomType1,
                     atomType2,
                     coeffs,
-                    rncCutOff
+                    rncCutoff
                 );
                 break;
             }
-            case LJ_9_12:
-            case NONE:
+            case NonCoulombType::LJ_9_12:
+            case NonCoulombType::NONE:
             {
                 throw exc::UserInputException(
                     std::format(
                         "Invalid nonCoulombic type {} given",
                         NonCoulombTypeMeta::toString(
-                            settings::PotentialSettings::getNonCoulombType()
+                            _engine.getSettings()
+                                .potentialSettings.get_nonCoulombType()
                         )
                     )
                 );
@@ -414,7 +419,7 @@ namespace input::guffdat
      * @param atomType1
      * @param atomType2
      * @param coefficients
-     * @param rncCutOff
+     * @param rncCutoff
      */
     void GuffDatReader::addLennardJonesPair(
         MolType                    molType1,
@@ -422,25 +427,27 @@ namespace input::guffdat
         AtomType                   atomType1,
         AtomType                   atomType2,
         const std::vector<double> &coefficients,
-        double                     rncCutOff
+        const Distance            &rncCutoff
     )
     {
         auto &guffNonCoulomb = dynamic_cast<pot::GuffNonCoulomb &>(
             _engine.getPotential()->getNonCoulombPotential()
         );
 
-        const auto params =
-            LJParams{.c6 = coefficients[0], .c12 = coefficients[2]};
-        const auto LJPair = pot::LennardJonesPair(rncCutOff, params);
+        const auto params = LJParams{
+            .c6  = coefficients[0] * kcal_per_mol * angstrom6,
+            .c12 = coefficients[2] * kcal_per_mol * angstrom12
+        };
+        const auto LJPair = pot::LennardJonesPair(rncCutoff, params);
 
-        const auto [eCutOff, fCutOff] = LJPair.calculate(rncCutOff);
+        const auto [eCutoff, fCutoff] = LJPair.calculate(rncCutoff);
 
         guffNonCoulomb.setGuffNonCoulPair(
             {molType1, molType2, atomType1, atomType2},
             std::make_shared<pot::LennardJonesPair>(
-                rncCutOff,
-                eCutOff,
-                fCutOff,
+                rncCutoff,
+                eCutoff,
+                fCutoff,
                 params
             )
         );
@@ -448,9 +455,9 @@ namespace input::guffdat
         guffNonCoulomb.setGuffNonCoulPair(
             {molType2, molType1, atomType2, atomType1},
             std::make_shared<pot::LennardJonesPair>(
-                rncCutOff,
-                eCutOff,
-                fCutOff,
+                rncCutoff,
+                eCutoff,
+                fCutoff,
                 params
             )
         );
@@ -466,7 +473,7 @@ namespace input::guffdat
      * @param atomType1
      * @param atomType2
      * @param coefficients
-     * @param rncCutOff
+     * @param rncCutoff
      */
     void GuffDatReader::addBuckinghamPair(
         MolType                    molType1,
@@ -474,7 +481,7 @@ namespace input::guffdat
         AtomType                   atomType1,
         AtomType                   atomType2,
         const std::vector<double> &coefficients,
-        double                     rncCutOff
+        const Distance            &rncCutoff
     )
     {
         auto &guffNonCoulomb = dynamic_cast<pot::GuffNonCoulomb &>(
@@ -482,19 +489,19 @@ namespace input::guffdat
         );
 
         const auto params = BuckinghamParams{
-            .scaling = coefficients[0],
-            .dRho    = coefficients[1],
-            .c6      = coefficients[2]
+            .scaling = coefficients[0] * kcal_per_mol,
+            .dRho    = coefficients[1] / angstrom,
+            .c6      = coefficients[2] * kcal_per_mol * angstrom6
         };
-        const auto buckPair           = pot::BuckinghamPair(rncCutOff, params);
-        const auto [eCutOff, fCutOff] = buckPair.calculate(rncCutOff);
+        const auto buckPair           = pot::BuckinghamPair(rncCutoff, params);
+        const auto [eCutoff, fCutoff] = buckPair.calculate(rncCutoff);
 
         guffNonCoulomb.setGuffNonCoulPair(
             {molType1, molType2, atomType1, atomType2},
             std::make_shared<pot::BuckinghamPair>(
-                rncCutOff,
-                eCutOff,
-                fCutOff,
+                rncCutoff,
+                eCutoff,
+                fCutoff,
                 params
             )
         );
@@ -502,9 +509,9 @@ namespace input::guffdat
         guffNonCoulomb.setGuffNonCoulPair(
             {molType2, molType1, atomType2, atomType1},
             std::make_shared<pot::BuckinghamPair>(
-                rncCutOff,
-                eCutOff,
-                fCutOff,
+                rncCutoff,
+                eCutoff,
+                fCutoff,
                 params
             )
         );
@@ -521,7 +528,7 @@ namespace input::guffdat
      * @param atomType1
      * @param atomType2
      * @param coefficients
-     * @param rncCutOff
+     * @param rncCutoff
      */
     void GuffDatReader::addMorsePair(
         MolType                    molType1,
@@ -529,7 +536,7 @@ namespace input::guffdat
         AtomType                   atomType1,
         AtomType                   atomType2,
         const std::vector<double> &coefficients,
-        const double               rncCutOff
+        const Distance            &rncCutoff
     )
     {
         auto &guffNonCoulomb = dynamic_cast<pot::GuffNonCoulomb &>(
@@ -537,20 +544,20 @@ namespace input::guffdat
         );
 
         const auto params = MorseParams{
-            .dissociationEnergy  = coefficients[0],
-            .wellWidth           = coefficients[1],
-            .equilibriumDistance = coefficients[2]
+            .dissociationEnergy  = coefficients[0] * kcal_per_mol,
+            .wellWidth           = coefficients[1] / angstrom,
+            .equilibriumDistance = coefficients[2] * angstrom
         };
 
-        const auto morsePair          = pot::MorsePair(rncCutOff, params);
-        const auto [eCutOff, fCutOff] = morsePair.calculate(rncCutOff);
+        const auto morsePair          = pot::MorsePair(rncCutoff, params);
+        const auto [eCutoff, fCutoff] = morsePair.calculate(rncCutoff);
 
         guffNonCoulomb.setGuffNonCoulPair(
             {molType1, molType2, atomType1, atomType2},
             std::make_shared<pot::MorsePair>(
-                rncCutOff,
-                eCutOff,
-                fCutOff,
+                rncCutoff,
+                eCutoff,
+                fCutoff,
                 params
             )
         );
@@ -563,9 +570,9 @@ namespace input::guffdat
                 atomType1,
             },
             std::make_shared<pot::MorsePair>(
-                rncCutOff,
-                eCutOff,
-                fCutOff,
+                rncCutoff,
+                eCutoff,
+                fCutoff,
                 params
             )
         );
@@ -579,7 +586,7 @@ namespace input::guffdat
      * @param atomType1
      * @param atomType2
      * @param coefficients
-     * @param rncCutOff
+     * @param rncCutoff
      */
     void GuffDatReader::addGuffPair(
         MolType                                                    molType1,
@@ -587,22 +594,22 @@ namespace input::guffdat
         AtomType                                                   atomType1,
         AtomType                                                   atomType2,
         const std::array<double, defaults::NUM_GUFF_COEFFICIENTS> &coefficients,
-        double                                                     rncCutOff
+        const Distance                                            &rncCutoff
     )
     {
         auto &guffNonCoulomb = dynamic_cast<pot::GuffNonCoulomb &>(
             _engine.getPotential()->getNonCoulombPotential()
         );
 
-        const auto guffPair           = pot::GuffPair(rncCutOff, coefficients);
-        const auto [eCutOff, fCutOff] = guffPair.calculate(rncCutOff);
+        const auto guffPair           = pot::GuffPair(rncCutoff, coefficients);
+        const auto [eCutoff, fCutoff] = guffPair.calculate(rncCutoff);
 
         guffNonCoulomb.setGuffNonCoulPair(
             {molType1, molType2, atomType1, atomType2},
             std::make_shared<pot::GuffPair>(
-                rncCutOff,
-                eCutOff,
-                fCutOff,
+                rncCutoff,
+                eCutoff,
+                fCutoff,
                 coefficients
             )
         );
@@ -610,9 +617,9 @@ namespace input::guffdat
         guffNonCoulomb.setGuffNonCoulPair(
             {molType2, molType1, atomType2, atomType1},
             std::make_shared<pot::GuffPair>(
-                rncCutOff,
-                eCutOff,
-                fCutOff,
+                rncCutoff,
+                eCutoff,
+                fCutoff,
                 coefficients
             )
         );
@@ -632,7 +639,7 @@ namespace input::guffdat
     {
         checkNecessaryGuffPairs();
         calculatePartialCharges();
-        _engine.getSimulationBox()
+        _engine.get_simulationBox()
             .setPartialChargesOfMoleculesFromMoleculeTypes();
 
         checkPartialCharges();
@@ -653,7 +660,7 @@ namespace input::guffdat
      */
     void GuffDatReader::calculatePartialCharges()
     {
-        auto      &simBox    = _engine.getSimulationBox();
+        auto      &simBox    = _engine.get_simulationBox();
         const auto nMolTypes = simBox.getMoleculeTypes().size();
         const auto waterType = simBox.getWaterType();
 
@@ -673,8 +680,8 @@ namespace input::guffdat
                 const auto coulombCoeff =
                     _guffCoulombCoeffs[i][i][atomType.get()][atomType.get()];
 
-                const auto prefactor     = coulombCoeff / COULOMB_PREFACTOR;
-                const auto prefactorSqrt = ::sqrt(prefactor);
+                const auto prefactor     = coulombCoeff / coulomb_prefactor;
+                const auto prefactorSqrt = mstd::sqrt(prefactor);
                 const auto prefactorSign =
                     utilities::sign(moleculeType->getPartialCharge(j));
                 const auto partialCharge = prefactorSqrt * prefactorSign;
@@ -699,7 +706,7 @@ namespace input::guffdat
      */
     void GuffDatReader::checkPartialCharges()
     {
-        auto      &simBox    = _engine.getSimulationBox();
+        auto      &simBox    = _engine.get_simulationBox();
         const auto nMolTypes = simBox.getMoleculeTypes().size();
 
         for (size_t i = 0; i < nMolTypes; ++i)
@@ -748,7 +755,7 @@ namespace input::guffdat
                         const auto chargeSquared =
                             partialCharge1 * partialCharge2;
                         const auto prefactor =
-                            chargeSquared * COULOMB_PREFACTOR;
+                            chargeSquared * coulomb_prefactor;
 
                         if (!utilities::compare(
                                 prefactor,
@@ -759,17 +766,14 @@ namespace input::guffdat
                             throw exc::GuffDatException(
                                 std::format(
                                     "Invalid coulomb coefficient guff file for "
-                                    "molecule "
-                                    "types {} and {} and the {}. and the {}. "
-                                    "atom "
-                                    "type. The coulomb "
-                                    "coefficient should "
-                                    "be {} but is {}",
+                                    "molecule types {} and {} and the {}. and "
+                                    "the {}. atom type. The coulomb "
+                                    "coefficient should be {} but is {}",
                                     i + 1,
                                     j + 1,
                                     k.get() + 1,
                                     l.get() + 1,
-                                    prefactor,
+                                    prefactor.in(kcal_per_mol * angstrom),
                                     coeff
                                 )
                             );
@@ -793,7 +797,7 @@ namespace input::guffdat
      */
     void GuffDatReader::checkNecessaryGuffPairs()
     {
-        auto      &simBox                 = _engine.getSimulationBox();
+        auto      &simBox                 = _engine.get_simulationBox();
         const auto necessaryMoleculeTypes = simBox.findNecessaryMoleculeTypes();
 
         for (const auto &moleculeType1 : necessaryMoleculeTypes)
@@ -863,7 +867,7 @@ namespace input::guffdat
         MolType molType2
     )
     {
-        auto      &simBox    = _engine.getSimulationBox();
+        auto      &simBox    = _engine.get_simulationBox();
         const auto waterType = simBox.getWaterType();
 
         const auto isInterWaterModelSet =
@@ -900,11 +904,11 @@ namespace input::guffdat
      * @param coefficient
      */
     void GuffDatReader::setGuffCoulombCoefficients(
-        MolType      molType1,
-        MolType      molType2,
-        AtomType     atomType1,
-        AtomType     atomType2,
-        const double coefficient
+        MolType                   molType1,
+        MolType                   molType2,
+        AtomType                  atomType1,
+        AtomType                  atomType2,
+        const EnergyLengthPerMol &coefficient
     )
     {
         _guffCoulombCoeffs[molType1.get()][molType2.get()][atomType1.get()]
@@ -921,11 +925,11 @@ namespace input::guffdat
      * @param isSet
      */
     void GuffDatReader::setIsGuffPairSet(
-        MolType    molType1,
-        MolType    molType2,
-        AtomType   atomType1,
-        AtomType   atomType2,
-        const bool isSet
+        MolType  molType1,
+        MolType  molType2,
+        AtomType atomType1,
+        AtomType atomType2,
+        bool     isSet
     )
     {
         _isGuffPairSet[molType1.get()][molType2.get()][atomType1.get()]
@@ -941,9 +945,10 @@ namespace input::guffdat
     /**
      * @brief Get the Guff Coulomb Coefficients object
      *
-     * @return std::vector<std::vector<std::vector<std::vector<double>>>>&
+     * @return
+     * std::vector<std::vector<std::vector<std::vector<EnergyLengthPerMol>>>>&
      */
-    std::vector<std::vector<std::vector<std::vector<double>>>> &GuffDatReader::
+    std::vector<std::vector<std::vector<std::vector<EnergyLengthPerMol>>>> &GuffDatReader::
         getGuffCoulombCoefficients()
     {
         return _guffCoulombCoeffs;

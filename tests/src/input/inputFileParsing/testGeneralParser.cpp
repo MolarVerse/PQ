@@ -22,7 +22,6 @@
 
 #include <gtest/gtest.h>
 
-#include <format>
 #include <string>
 #include <vector>
 
@@ -41,95 +40,61 @@
  */
 TEST_F(TestInputFileReader, JobType)
 {
-    input::GeneralInputParser parser;
-    std::vector<std::string>  lineElements = {"jobtype", "=", "mm-md"};
-    input::GeneralInputParser::parseJobTypeForEngine(lineElements, 0);
-    EXPECT_EQ(settings::GeneralSettings::getJobtype(), JobType::MM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMMActivated(), true);
+    GeneralSettings           generalSettings;
+    input::GeneralInputParser parser(generalSettings);
+    const auto&               funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("jobtype"));
+    const auto& parseFunc = funcMap.at("jobtype");
+
+    std::vector<std::string> lineElements = {"jobtype", "=", "mm-md"};
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(generalSettings.getJobtype(), JobType::MM_MD);
+    EXPECT_EQ(isMMActivated(generalSettings.getJobtype()), true);
+
+    _clearParser(parser);
 
     lineElements = {"jobtype", "=", "qm-md"};
-    input::GeneralInputParser::parseJobTypeForEngine(lineElements, 0);
-    EXPECT_EQ(settings::GeneralSettings::getJobtype(), JobType::QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isQMActivated(), true);
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(generalSettings.getJobtype(), JobType::QM_MD);
+    EXPECT_EQ(isQMActivated(generalSettings.getJobtype()), true);
+
+    _clearParser(parser);
 
     lineElements = {"jobtype", "=", "qm-rpmd"};
-    input::GeneralInputParser::parseJobTypeForEngine(lineElements, 0);
-    EXPECT_EQ(
-        settings::GeneralSettings::getJobtype(),
-        JobType::RING_POLYMER_QM_MD
-    );
-    EXPECT_EQ(settings::GeneralSettings::isQMActivated(), true);
-    EXPECT_EQ(settings::GeneralSettings::isRingPolymerMDActivated(), true);
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(generalSettings.getJobtype(), JobType::RING_POLYMER_QM_MD);
+    EXPECT_EQ(isQMActivated(generalSettings.getJobtype()), true);
+    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.getJobtype()), true);
+
+    _clearParser(parser);
 
     lineElements = {"jobtype", "=", "mm-opt"};
-    input::GeneralInputParser::parseJobTypeForEngine(lineElements, 0);
-    EXPECT_EQ(settings::GeneralSettings::getJobtype(), JobType::MM_OPT);
-    EXPECT_EQ(settings::GeneralSettings::isOptJobType(), true);
-    EXPECT_EQ(settings::GeneralSettings::isMMActivated(), true);
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(generalSettings.getJobtype(), JobType::MM_OPT);
+    EXPECT_EQ(isOptJobType(generalSettings.getJobtype()), true);
+    EXPECT_EQ(isMMActivated(generalSettings.getJobtype()), true);
+
+    _clearParser(parser);
 
     lineElements = {"jobtype", "=", "mm-hessian"};
-    input::GeneralInputParser::parseJobTypeForEngine(lineElements, 0);
-    EXPECT_EQ(settings::GeneralSettings::getJobtype(), JobType::MM_HESSIAN);
-    EXPECT_EQ(settings::GeneralSettings::isMMActivated(), true);
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(generalSettings.getJobtype(), JobType::MM_HESSIAN);
+    EXPECT_EQ(isMMActivated(generalSettings.getJobtype()), true);
+
+    _clearParser(parser);
 
     lineElements = {"jobtype", "=", "notValid"};
     EXPECT_THROW_MSG(
-        input::GeneralInputParser::parseJobTypeForEngine(lineElements, 0),
+        parseFunc(lineElements, 0),
         exc::InputFileException,
-        "Invalid jobtype \"notValid\" in input file - possible values are:\n"
+        "Invalid value \"notValid\" for key \"jobtype\" at line 0 in input "
+        "file: Invalid job type specified - possible values are:\n"
         "- mm-opt\n"
         "- mm-hessian\n"
         "- mm-md\n"
         "- qm-md\n"
         "- qm-rpmd\n"
         "- qmmm-md\n"
-    );
-
-    EXPECT_NO_THROW(parser.parseJobType(lineElements, 0));
-
-    settings::GeneralSettings::setIsRingPolymerMDActivated(true);
-    settings::GeneralSettings::setJobtype(JobType::NONE);
-    EXPECT_FALSE(settings::GeneralSettings::isRingPolymerMDActivated());
-    EXPECT_EQ(JobTypeMeta::toString(JobType::NONE), "NONE");
-}
-
-/**
- * @brief tests parsing the "dim" command
- *
- */
-TEST_F(TestInputFileReader, parseDimensionality)
-{
-    input::GeneralInputParser parser;
-    std::vector<std::string>  lineElements = {"dim", "=", "3"};
-    input::GeneralInputParser::parseDimensionality(lineElements, 0);
-    EXPECT_EQ(settings::GeneralSettings::getDimensionality(), 3);
-
-    lineElements = {"dim", "=", "3D"};
-    input::GeneralInputParser::parseDimensionality(lineElements, 0);
-    EXPECT_EQ(settings::GeneralSettings::getDimensionality(), 3);
-
-    lineElements = {"dim", "=", "2"};
-    EXPECT_THROW_MSG(
-        parser.parseDimensionality(lineElements, 0),
-        exc::InputFileException,
-        "Invalid dimensionality \"2\" in input file\n"
-        "Possible values are: 3, 3d"
-    );
-
-    lineElements = {"dim", "=", "1"};
-    EXPECT_THROW_MSG(
-        parser.parseDimensionality(lineElements, 0),
-        exc::InputFileException,
-        "Invalid dimensionality \"1\" in input file\n"
-        "Possible values are: 3, 3d"
-    );
-
-    lineElements = {"dim", "=", "0"};
-    EXPECT_THROW_MSG(
-        parser.parseDimensionality(lineElements, 0),
-        exc::InputFileException,
-        "Invalid dimensionality \"0\" in input file\n"
-        "Possible values are: 3, 3d"
     );
 }
 
@@ -139,8 +104,9 @@ TEST_F(TestInputFileReader, parseDimensionality)
  */
 TEST_F(TestInputFileReader, parseFloatingPointType)
 {
-    input::GeneralInputParser parser;
-    const auto                funcMap = parser.getKeywordFuncMap();
+    GeneralSettings           generalSettings;
+    input::GeneralInputParser parser{generalSettings};
+    const auto                funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("floating_point_type"));
     const auto& parseFunc = funcMap.at("floating_point_type");
 
@@ -150,16 +116,13 @@ TEST_F(TestInputFileReader, parseFloatingPointType)
         "float"
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(settings::GeneralSettings::getFloatingPointType(), FPType::FLOAT);
+    EXPECT_EQ(generalSettings.getFloatingPointType(), FPType::FLOAT);
 
     _clearParser(parser);
 
     lineElements = {"floating_point_type", "=", "double"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(
-        settings::GeneralSettings::getFloatingPointType(),
-        FPType::DOUBLE
-    );
+    EXPECT_EQ(generalSettings.getFloatingPointType(), FPType::DOUBLE);
 
     _clearParser(parser);
 
@@ -178,25 +141,35 @@ TEST_F(TestInputFileReader, parseFloatingPointType)
  */
 TEST_F(TestInputFileReader, parseRandomSeed)
 {
-    input::GeneralInputParser parser;
+    GeneralSettings           generalSettings;
+    input::GeneralInputParser parser{generalSettings};
+    const auto                funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("random_seed"));
+    const auto& parseFunc = funcMap.at("random_seed");
 
     std::vector<std::string> lineElements = {"random_seed", "=", "0"};
-    input::GeneralInputParser::parseRandomSeed(lineElements, 0);
-    EXPECT_EQ(settings::GeneralSettings::isRandomSeedSet(), true);
-    EXPECT_EQ(settings::GeneralSettings::getRandomSeed(), 0);
-    settings::GeneralSettings::setIsRandomSeedSet(false);
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(generalSettings.isRandomSeedSetByUser(), true);
+    EXPECT_EQ(generalSettings.getRandomSeed(), 0);
+    generalSettings = GeneralSettings{};
+
+    _clearParser(parser);
 
     lineElements = {"random_seed", "=", "+73"};
-    input::GeneralInputParser::parseRandomSeed(lineElements, 0);
-    EXPECT_EQ(settings::GeneralSettings::isRandomSeedSet(), true);
-    EXPECT_EQ(settings::GeneralSettings::getRandomSeed(), 73);
-    settings::GeneralSettings::setIsRandomSeedSet(false);
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(generalSettings.isRandomSeedSetByUser(), true);
+    EXPECT_EQ(generalSettings.getRandomSeed(), 73);
+    generalSettings = GeneralSettings{};
+
+    _clearParser(parser);
 
     lineElements = {"random_seed", "=", std::to_string(UINT32_MAX)};
-    input::GeneralInputParser::parseRandomSeed(lineElements, 0);
-    EXPECT_EQ(settings::GeneralSettings::isRandomSeedSet(), true);
-    EXPECT_EQ(settings::GeneralSettings::getRandomSeed(), UINT32_MAX);
-    settings::GeneralSettings::setIsRandomSeedSet(false);
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(generalSettings.isRandomSeedSetByUser(), true);
+    EXPECT_EQ(generalSettings.getRandomSeed(), UINT32_MAX);
+    generalSettings = GeneralSettings{};
+
+    _clearParser(parser);
 
     lineElements = {
         "random_seed",
@@ -204,79 +177,69 @@ TEST_F(TestInputFileReader, parseRandomSeed)
         std::to_string(static_cast<std::int64_t>(UINT32_MAX) + 1)
     };
     EXPECT_THROW_MSG(
-        parser.parseRandomSeed(lineElements, 0),
+        parseFunc(lineElements, 0),
         exc::InputFileException,
-        std::format(
-            "Random seed value \"{}\" is out of range.\n"
-            "Must be an integer between \"0\" and \"{}\" (inclusive)",
-            static_cast<std::int64_t>(UINT32_MAX) + 1,
-            UINT32_MAX
-        )
+        "Invalid value \"4294967296\" for key \"random_seed\" at line 0 in "
+        "input file: failed validation with message Value must be between 0 "
+        "and 4294967295"
     );
-    EXPECT_EQ(settings::GeneralSettings::isRandomSeedSet(), false);
+    EXPECT_EQ(generalSettings.isRandomSeedSetByUser(), false);
+
+    _clearParser(parser);
 
     lineElements = {"random_seed", "=", "-1"};
     EXPECT_THROW_MSG(
-        parser.parseRandomSeed(lineElements, 0),
+        parseFunc(lineElements, 0),
         exc::InputFileException,
-        std::format(
-            "Random seed value \"{}\" is out of range.\n"
-            "Must be an integer between \"0\" and \"{}\" (inclusive)",
-            -1,
-            UINT32_MAX
-        )
+        "Invalid value \"-1\" for key \"random_seed\" at line 0 in input file. "
+        "Value must be a positive integer"
     );
-    EXPECT_EQ(settings::GeneralSettings::isRandomSeedSet(), false);
+    EXPECT_EQ(generalSettings.isRandomSeedSetByUser(), false);
+
+    _clearParser(parser);
 
     lineElements = {"random_seed", "=", "seed"};
     EXPECT_THROW_MSG(
-        parser.parseRandomSeed(lineElements, 0),
+        parseFunc(lineElements, 0),
         exc::InputFileException,
-        std::format(
-            "Random seed value \"{}\" is invalid.\n"
-            "Must be an integer between \"0\" and \"{}\" (inclusive)",
-            "seed",
-            UINT32_MAX
-        )
+        "Invalid value \"seed\" for key \"random_seed\" at line 0 in input "
+        "file. "
+        "Value must be a positive integer"
     );
-    EXPECT_EQ(settings::GeneralSettings::isRandomSeedSet(), false);
+    EXPECT_EQ(generalSettings.isRandomSeedSetByUser(), false);
+
+    _clearParser(parser);
 
     lineElements = {"random_seed", "=", "3.14159"};
     EXPECT_THROW_MSG(
-        parser.parseRandomSeed(lineElements, 0),
+        parseFunc(lineElements, 0),
         exc::InputFileException,
-        std::format(
-            "Random seed value \"{}\" is invalid.\n"
-            "Must be an integer between \"0\" and \"{}\" (inclusive)",
-            3.14159,
-            UINT32_MAX
-        )
+        "Invalid value \"3.14159\" for key \"random_seed\" at line 0 in input "
+        "file. "
+        "Value must be a positive integer"
     );
-    EXPECT_EQ(settings::GeneralSettings::isRandomSeedSet(), false);
+    EXPECT_EQ(generalSettings.isRandomSeedSetByUser(), false);
+
+    _clearParser(parser);
 
     lineElements = {"random_seed", "=", "1e3"};
     EXPECT_THROW_MSG(
-        parser.parseRandomSeed(lineElements, 0),
+        parseFunc(lineElements, 0),
         exc::InputFileException,
-        std::format(
-            "Random seed value \"{}\" is invalid.\n"
-            "Must be an integer between \"0\" and \"{}\" (inclusive)",
-            "1e3",
-            UINT32_MAX
-        )
+        "Invalid value \"1e3\" for key \"random_seed\" at line 0 in input "
+        "file. "
+        "Value must be a positive integer"
     );
-    EXPECT_EQ(settings::GeneralSettings::isRandomSeedSet(), false);
+    EXPECT_EQ(generalSettings.isRandomSeedSetByUser(), false);
+
+    _clearParser(parser);
 
     lineElements = {"random_seed", "=", "+"};
     EXPECT_THROW_MSG(
-        parser.parseRandomSeed(lineElements, 0),
+        parseFunc(lineElements, 0),
         exc::InputFileException,
-        std::format(
-            "Random seed value \"{}\" is invalid.\n"
-            "Must be an integer between \"0\" and \"{}\" (inclusive)",
-            "+",
-            UINT32_MAX
-        )
+        "Invalid value \"+\" for key \"random_seed\" at line 0 in input file. "
+        "Value must be a positive integer"
     );
-    EXPECT_EQ(settings::GeneralSettings::isRandomSeedSet(), false);
+    EXPECT_EQ(generalSettings.isRandomSeedSetByUser(), false);
 }

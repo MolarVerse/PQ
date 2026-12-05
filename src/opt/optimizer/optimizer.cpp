@@ -22,8 +22,6 @@
 
 #include "optimizer.hpp"
 
-#include <memory>
-
 #include "exceptions.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
@@ -32,45 +30,25 @@ namespace opt
 {
 
     /**
-     * @brief Implementation struct for the Optimizer class (PIMPL idiom)
-     *
-     */
-    struct Optimizer::Impl
-    {
-        std::shared_ptr<molsys::SimulationBox>      simulationBox;
-        std::shared_ptr<physicalData::PhysicalData> physicalData;
-        std::shared_ptr<physicalData::PhysicalData> physicalDataOld;
-    };
-
-    /**
-     * @brief Construct a new Optimizer object
-     *
-     * @param nEpochs
-     */
-    Optimizer::Optimizer(size_t nEpochs)
-        : _nEpochs(nEpochs), _impl(std::make_unique<Impl>())
-    {
-    }
-
-    Optimizer::~Optimizer() = default;
-
-    /**
      * @brief update the optimizer history
      *
      */
-    void Optimizer::updateHistory()
+    void Optimizer::updateHistory(
+        const EnergyPerMol&          totalEnergy,
+        const molsys::SimulationBox& simulationBox
+    )
     {
-        _energyHistory.push_back(_impl->physicalData->getTotalEnergy());
-        _forceHistory.push_back(_impl->simulationBox->getForces());
-        _positionHistory.push_back(_impl->simulationBox->getPositions());
+        _energyHistory.push_back(totalEnergy);
+        _forceHistory.push_back(simulationBox.getForces());
+        _positionHistory.push_back(simulationBox.getPositions());
 
-        const auto rmsForce = rms(_impl->simulationBox->getForces());
-        const auto maxForce = max(_impl->simulationBox->getForces());
+        const auto rmsForce = rms(simulationBox.getForces());
+        const auto maxForce = max(simulationBox.getForces());
 
         _rmsForceHistory.push_back(rmsForce);
         _maxForceHistory.push_back(maxForce);
 
-        if (_energyHistory.size() > maxHistoryLength())
+        if (_energyHistory.size() > getMaxHistoryLength())
         {
             _energyHistory.pop_front();
             _forceHistory.pop_front();
@@ -87,11 +65,11 @@ namespace opt
      */
     bool Optimizer::hasConverged()
     {
-        const auto energyOld = getEnergy(-2);
-        const auto energyNew = getEnergy(-1);
+        const auto& energyOld = getEnergy(-2);
+        const auto& energyNew = getEnergy(-1);
 
-        const auto rmsForceNew = getRMSForce(-1);
-        const auto maxForceNew = getMaxForce(-1);
+        const auto& rmsForceNew = getRMSForce(-1);
+        const auto& maxForceNew = getMaxForce(-1);
 
         _convergence.calcEnergyConvergence(energyOld, energyNew);
         _convergence.calcForceConvergence(maxForceNew, rmsForceNew);
@@ -115,54 +93,11 @@ namespace opt
         _convergence = convergence;
     }
 
-    /**
-     * @brief set simulation box shared pointer
-     *
-     * @param simulationBox
-     */
-    void Optimizer::setSimulationBox(
-        const std::shared_ptr<molsys::SimulationBox> &simulationBox
-    )
-    {
-        _impl->simulationBox = simulationBox;
-    }
-
-    /**
-     * @brief set physical data shared pointer
-     *
-     * @param physicalData
-     */
-    void Optimizer::setPhysicalData(
-        const std::shared_ptr<physicalData::PhysicalData> &physicalData
-    )
-    {
-        _impl->physicalData = physicalData;
-    }
-
-    /**
-     * @brief set old physical data shared pointer
-     *
-     * @param physicalData
-     */
-    void Optimizer::setPhysicalDataOld(
-        const std::shared_ptr<physicalData::PhysicalData> &physicalData
-    )
-    {
-        _impl->physicalDataOld = physicalData;
-    }
-
     /***************************
      *                         *
      * standard getter methods *
      *                         *
      ***************************/
-
-    /**
-     * @brief get the number of epochs
-     *
-     * @return size_t
-     */
-    size_t Optimizer::getNEpochs() const { return _nEpochs; }
 
     /**
      * @brief get history index
@@ -188,9 +123,12 @@ namespace opt
     /**
      * @brief get the last energy in the history
      *
-     * @return double
+     * @return const EnergyPerMol&
      */
-    double Optimizer::getEnergy() const { return _energyHistory.back(); }
+    const EnergyPerMol& Optimizer::getEnergy() const
+    {
+        return _energyHistory.back();
+    }
 
     /**
      * @brief get the energy in history with negative index offset
@@ -198,7 +136,7 @@ namespace opt
      * @param offset
      *
      */
-    double Optimizer::getEnergy(int offset) const
+    const EnergyPerMol& Optimizer::getEnergy(int offset) const
     {
         const auto index = getHistoryIndex(offset);
 
@@ -208,9 +146,12 @@ namespace opt
     /**
      * @brief get the last RMS force in the history
      *
-     * @return double
+     * @return const Force&
      */
-    double Optimizer::getRMSForce() const { return _rmsForceHistory.back(); }
+    const Force& Optimizer::getRMSForce() const
+    {
+        return _rmsForceHistory.back();
+    }
 
     /**
      * @brief get the RMS force in history with negative index offset
@@ -218,7 +159,7 @@ namespace opt
      * @param offset
      *
      */
-    double Optimizer::getRMSForce(int offset) const
+    const Force& Optimizer::getRMSForce(int offset) const
     {
         const auto index = getHistoryIndex(offset);
 
@@ -228,9 +169,12 @@ namespace opt
     /**
      * @brief get the last max force in the history
      *
-     * @return double
+     * @return const Force&
      */
-    double Optimizer::getMaxForce() const { return _maxForceHistory.back(); }
+    const Force& Optimizer::getMaxForce() const
+    {
+        return _maxForceHistory.back();
+    }
 
     /**
      * @brief get the max force in history with negative index offset
@@ -238,7 +182,7 @@ namespace opt
      * @param offset
      *
      */
-    double Optimizer::getMaxForce(int offset) const
+    const Force& Optimizer::getMaxForce(int offset) const
     {
         const auto index = getHistoryIndex(offset);
 
@@ -248,9 +192,9 @@ namespace opt
     /**
      * @brief get the last force in the history
      *
-     * @return std::vector<pq::Vec3D>
+     * @return const std::vector<Force3D>&
      */
-    std::vector<linalg::Vec3D> Optimizer::getForces() const
+    const std::vector<Force3D>& Optimizer::getForces() const
     {
         return _forceHistory.back();
     }
@@ -261,7 +205,7 @@ namespace opt
      * @param offset
      *
      */
-    std::vector<linalg::Vec3D> Optimizer::getForces(int offset) const
+    const std::vector<Force3D>& Optimizer::getForces(int offset) const
     {
         const auto index = getHistoryIndex(offset);
 
@@ -271,9 +215,9 @@ namespace opt
     /**
      * @brief get the last position in the history
      *
-     * @return std::vector<pq::Vec3D>
+     * @return const std::vector<Pos3D>&
      */
-    std::vector<linalg::Vec3D> Optimizer::getPositions() const
+    const std::vector<Pos3D>& Optimizer::getPositions() const
     {
         return _positionHistory.back();
     }
@@ -281,10 +225,12 @@ namespace opt
     /**
      * @brief get the position in history with negative index offset
      *
-     * @param offset
+     * @param offset negative index offset to access historical positions
      *
+     * @return const std::vector<Pos3D>& the positions corresponding to the
+     * specified offset in the history
      */
-    std::vector<linalg::Vec3D> Optimizer::getPositions(int offset) const
+    const std::vector<Pos3D>& Optimizer::getPositions(int offset) const
     {
         const auto index = getHistoryIndex(offset);
 
@@ -303,16 +249,6 @@ namespace opt
      *
      * @return opt::Convergence
      */
-    Convergence &Optimizer::getConvergence() { return _convergence; }
-
-    /**
-     * @brief get the simulation box member
-     *
-     * @return SimulationBox&
-     */
-    molsys::SimulationBox &Optimizer::_getSimulationBox() const
-    {
-        return *_impl->simulationBox;
-    }
+    Convergence& Optimizer::getConvergence() { return _convergence; }
 
 }   // namespace opt

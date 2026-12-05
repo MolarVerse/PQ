@@ -24,8 +24,13 @@
 #define OUTPUT__RST_FILE_OUTPUT_HPP
 
 #include <cstddef>
+#include <optional>
 
 #include "output.hpp"
+#include "textBuffer.hpp"
+#include "unit_types.hpp"
+
+class GeneralSettings;
 
 namespace out
 {
@@ -39,10 +44,20 @@ namespace out
      */
     class RstFileOutput : public Output
     {
+       private:
+        TextBuffer _buffer;
+
        public:
         using Output::Output;
 
-        void write(const Frame &, size_t);
+        void write(
+            const Frame        &frame,
+            size_t              step,
+            std::optional<Time> finalTime
+        );
+
+       private:
+        static void _writeMetaData(std::ostringstream &buffer);
     };
 
 }   // namespace out

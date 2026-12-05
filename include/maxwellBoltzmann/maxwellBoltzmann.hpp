@@ -24,6 +24,7 @@
 #define MAXWELL_BOLTZMANN__MAXWELL_BOLTZMANN_HPP
 
 #include "randomNumberGenerator.hpp"
+#include "unit_types.hpp"
 
 namespace molsys
 {
@@ -45,10 +46,15 @@ namespace maxwellBoltzmann
     class MaxwellBoltzmann
     {
        private:
-        rng::RandomNumberGenerator _randomNumberGenerator;
+        rng::RandomNumberGenerator _rng;
 
        public:
-        void initializeVelocities(molsys::SimulationBox &);
+        explicit MaxwellBoltzmann(const GeneralSettings &generalSettings);
+
+        void initializeVelocities(
+            molsys::SimulationBox &simulationBox,
+            const Temperature     &targetTemperature
+        );
     };
 }   // namespace maxwellBoltzmann
 

@@ -36,6 +36,8 @@
 #include <fstream>
 #include <iostream>
 
+#include "topologySection.hpp"
+
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
 #else
@@ -51,12 +53,13 @@
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "topologyReader.hpp"
+#include "units.hpp"
 
 namespace benchInputReaders
 {
     inline void writeFiles(
         const std::filesystem::path &directory,
-        const std::size_t            molecules
+        std::size_t                  molecules
     )
     {
         std::ofstream(directory / "moldescriptor.dat")
@@ -120,7 +123,7 @@ namespace benchInputReaders
         topology << "END\n";
     }
 
-    inline int run(const std::size_t molecules, const std::uint64_t iterations)
+    inline int run(std::size_t molecules, std::uint64_t iterations)
     {
         const auto directory =
             std::filesystem::temp_directory_path() /
@@ -130,17 +133,19 @@ namespace benchInputReaders
         writeFiles(directory, molecules);
 
         Settings settings;
-        settings.fileSettings.setMolDescriptorFileNameByUser(
+        settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+        settings.timings.set_timeStepByUser(0.5 * fs);
+        settings.fileSettings.set_molDescriptorFileByUser(
             (directory / "moldescriptor.dat").string()
         );
-        settings.fileSettings.setStartFileNameByUser(
+        settings.fileSettings.set_startFileByUser(
             (directory / "input.rst").string()
         );
-        settings.fileSettings.setTopologyFileNameByUser(
+        settings.fileSettings.set_topologyFileByUser(
             (directory / "topology.top").string()
         );
 
-        settings.forceFieldSettings.setTypeByUser(ForceFieldType::BONDED);
+        settings.forceFieldSettings.set_typeByUser(ForceFieldType::BONDED);
 
         std::size_t atoms = 0;
 
@@ -148,19 +153,35 @@ namespace benchInputReaders
 
         CALLGRIND_ZERO_STATS;
 
+        engine::MMMDEngine engine(settings);
+
+        auto data = input::topology::TopologyProcessData(
+            engine.get_simulationBox(),
+            engine.get_constraints(),
+            *engine.getForceField()
+        );
+
         for (std::uint64_t i = 0; i < iterations; ++i)
         {
-            engine::MMMDEngine engine(settings);
-
-            input::molDescriptor::MoldescriptorReader moldescriptor(engine);
-            moldescriptor.read();
-            input::restartFile::readRestartFile(
-                engine,
-                settings.noseHooverSettings
+            input::molDescriptor::MoldescriptorReader moldescriptor(
+                settings.fileSettings.get_molDescriptorFile()
             );
-            input::topology::readTopologyFile(engine);
+            moldescriptor.read(
+                engine.get_simulationBox(),
+                settings.forceFieldSettings.isNonCoulombicActive()
+            );
+            input::restartFile::readRestartFile(
+                settings,
+                engine.get_simulationBox(),
+                engine.getLogOutput()
+            );
+            input::topology::readTopologyFile(
+                settings,
+                data,
+                engine.getLogOutput()
+            );
 
-            atoms = engine.getSimulationBox().getNumberOfAtoms();
+            atoms = engine.get_simulationBox().getNumberOfAtoms();
         }
 
         std::filesystem::remove_all(directory);

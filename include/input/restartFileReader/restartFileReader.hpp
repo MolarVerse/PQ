@@ -25,6 +25,7 @@
 
 #include <fstream>
 #include <memory>
+#include <mstd/types.hpp>
 #include <string>
 #include <vector>
 
@@ -33,13 +34,28 @@ namespace engine
     class Engine;   // forward declaration
 }   // namespace engine
 
-class NoseHooverSettings;   // forward declaration
+struct Settings;         // forward declaration
+class GeneralSettings;   // forward declaration
+
+namespace molsys
+{
+    class SimulationBox;   // forward declaration
+}   // namespace molsys
+
+namespace out
+{
+    class LogOutput;   // forward declaration
+}   // namespace out
 
 namespace input::restartFile
 {
     class RestartFileSection;   // forward declaration
 
-    void readRestartFile(engine::Engine &, NoseHooverSettings &);
+    void readRestartFile(
+        Settings              &settings,
+        molsys::SimulationBox &simulationBox,
+        out::LogOutput        &logOutput
+    );
 
     /**
      * @class RestartFileReader
@@ -52,21 +68,26 @@ namespace input::restartFile
        private:
         const std::string _fileName;
         std::ifstream     _fp;
-        engine::Engine   &_engine;
 
         std::unique_ptr<RestartFileSection>              _atomSection;
         std::vector<std::unique_ptr<RestartFileSection>> _sections;
 
        public:
-        RestartFileReader(
-            const std::string &,
-            engine::Engine &,
-            NoseHooverSettings &
-        );
+        explicit RestartFileReader(const std::string &filename);
 
-        void                read();
+        void read(
+            Settings              &settings,
+            molsys::SimulationBox &simulationBox,
+            out::LogOutput        &logOutput
+        );
         RestartFileSection *determineSection(
             std::vector<std::string> &lineElements
+        );
+
+       private:
+        static void _writeStepInfo(
+            const Settings &settings,
+            out::LogOutput &logOutput
         );
     };
 

@@ -29,7 +29,6 @@
 #include "mathUtilities.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
-#include "timingsSettings.hpp"
 #include "unit_types.hpp"
 #include "units.hpp"
 
@@ -40,45 +39,17 @@ namespace thermostat
      * @brief Construct a new Velocity Rescaling Thermostat:: Velocity Rescaling
      * Thermostat object
      *
-     * @param targetTemp
-     * @param tau
+     * @param tau The relaxation time for the velocity rescaling thermostat
+     * @param generalSettings The general settings object containing relevant
+     * configuration for the simulation, including random number generator
+     * settings.
      */
     VelocityRescalingThermostat::VelocityRescalingThermostat(
-        const Temperature &targetTemp,
-        const Time        &tau
+        const Time            &tau,
+        const GeneralSettings &generalSettings
     )
-        : Thermostat(targetTemp), _tau(tau)
+        : _rng(rng::RandomNumberGenerator::create(generalSettings)), _tau(tau)
     {
-    }
-
-    /**
-     * @brief Copy constructor for Velocity Rescaling Thermostat
-     *
-     * @param other
-     */
-    VelocityRescalingThermostat::VelocityRescalingThermostat(
-        const VelocityRescalingThermostat &other
-    )
-        : Thermostat(other), _tau(other._tau)
-    {
-    }
-
-    /**
-     * @brief Copy assignment operator for Velocity Rescaling Thermostat
-     *
-     * @param other
-     * @return VelocityRescalingThermostat&
-     */
-    VelocityRescalingThermostat &VelocityRescalingThermostat::operator=(
-        const VelocityRescalingThermostat &other
-    )
-    {
-        if (this != &other)
-        {
-            Thermostat::operator=(other);
-            _tau = other._tau;
-        }
-        return *this;
     }
 
     /**
@@ -87,10 +58,14 @@ namespace thermostat
      *
      * @param simulationBox
      * @param physicalData
+     * @param targetTemperature The target temperature for the system
+     * @param timeStep the integration time step used for velocity updates
      */
     void VelocityRescalingThermostat::applyThermostat(
         molsys::SimulationBox      &simulationBox,
-        physicalData::PhysicalData &physicalData
+        physicalData::PhysicalData &physicalData,
+        const Temperature          &targetTemperature,
+        const Time                 &timeStep
     )
     {
         auto _ = scopedTimer(TimerId::Thermostat, "Velocity Rescaling");
@@ -99,12 +74,12 @@ namespace thermostat
 
         physicalData.calculateTemperature(simulationBox);
 
-        const auto temp = physicalData.getTemperature();
+        const auto temp = physicalData.get_temperature();
         setTemperature(temp);
 
         if (utilities::isZero(getTemperature().quantity_from_zero()))
         {
-            if (utilities::isZero(getTargetTemperature().quantity_from_zero()))
+            if (utilities::isZero(targetTemperature.quantity_from_zero()))
                 return;
 
             throw exc::UserInputException(
@@ -114,9 +89,8 @@ namespace thermostat
             );
         }
 
-        const auto timeStep  = settings::TimingsSettings::getTimeStep();
         const auto timeRatio = static_cast<double>(timeStep / _tau);
-        const auto tempRatio = getTargetTemperature().quantity_from_zero() /
+        const auto tempRatio = targetTemperature.quantity_from_zero() /
                                getTemperature().quantity_from_zero();
         const auto dof =
             static_cast<double>(simulationBox.getDegreesOfFreedom());
@@ -127,7 +101,7 @@ namespace thermostat
         const auto rescalingFactor =
             2.0 * ::sqrt(timeRatio * tempRatio.numerical_value_in(one) / dof);
 
-        auto random = _randomNumberGenerator.getNormalDistribution(0.0, 1.0);
+        auto random = _rng.getNormalDistribution(0.0, 1.0);
 
         lambda += rescalingFactor * random;
 
@@ -137,7 +111,7 @@ namespace thermostat
         while (lambda < 0.0)
         {
             lambda -= rescalingFactor * random;
-            random  = _randomNumberGenerator.getNormalDistribution(0.0, 1.0);
+            random  = _rng.getNormalDistribution(0.0, 1.0);
             lambda += rescalingFactor * random;
         }
 
@@ -151,7 +125,7 @@ namespace thermostat
             berendsenFactor
         };
 
-        physicalData.setTemperature(temperature);
+        physicalData.set_temperature(temperature);
     }
 
     /**
@@ -172,7 +146,7 @@ namespace thermostat
      *
      * @return ThermostatType
      */
-    ThermostatType VelocityRescalingThermostat::getThermostatType() const
+    ThermostatType VelocityRescalingThermostat::get_thermostatType() const
     {
         return ThermostatType::VELOCITY_RESCALING;
     }

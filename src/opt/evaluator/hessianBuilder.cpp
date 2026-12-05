@@ -30,6 +30,7 @@
 #include "evaluator.hpp"
 #include "exceptions.hpp"
 #include "interrupt.hpp"
+#include "unit_types.hpp"
 
 namespace opt
 {
@@ -46,7 +47,7 @@ namespace opt
         void displaceCoordinate(
             molsys::SimulationBox &simulationBox,
             size_t                 coordinateIndex,
-            double                 displacement
+            const Pos             &displacement
         )
         {
             const auto atomIndex = coordinateIndex / 3;
@@ -59,47 +60,26 @@ namespace opt
         }
 
         /**
-         * @brief flatten the forces of the simulation box into a 1D vector
-         *
-         * @param simulationBox
-         * @return std::vector<double>
-         */
-        std::vector<double> flattenForces(
-            const molsys::SimulationBox &simulationBox
-        )
-        {
-            std::vector<double> flattenedForces;
-            flattenedForces.reserve(3 * simulationBox.getNumberOfAtoms());
-
-            for (const auto &force : simulationBox.getForces())
-            {
-                flattenedForces.push_back(force[0]);
-                flattenedForces.push_back(force[1]);
-                flattenedForces.push_back(force[2]);
-            }
-
-            return flattenedForces;
-        }
-
-        /**
          * @brief Construct a new Central Force Difference Hessian Builder::
          * Central Force Difference Hessian Builder object
          *
          * @param displacement
          */
         [[nodiscard]]
-        std::vector<double> evaluateForces(
-            Evaluator             &evaluator,
-            molsys::SimulationBox &simulationBox,
-            size_t                 coordinateIndex,
-            double                 displacement
+        std::vector<Force> evaluateForces(
+            Evaluator                      &evaluator,
+            molsys::SimulationBox          &simulationBox,
+            physicalData::PhysicalData     &physicalData,
+            intraNonBonded::IntraNonBonded &intraNonBonded,
+            size_t                          coordinateIndex,
+            const Pos                      &displacement
         )
         {
             utilities::throwIfInterrupted();
 
             displaceCoordinate(simulationBox, coordinateIndex, displacement);
-            evaluator.evaluate();
-            const auto forces = flattenForces(simulationBox);
+            evaluator.evaluate(physicalData, simulationBox, intraNonBonded);
+            const auto forces = simulationBox.flattenForces();
             displaceCoordinate(simulationBox, coordinateIndex, -displacement);
 
             return forces;
@@ -113,7 +93,7 @@ namespace opt
      * @param displacement
      */
     ForceDifferenceHessianBuilder::ForceDifferenceHessianBuilder(
-        double displacement
+        const Pos &displacement
     )
         : _displacement(displacement)
     {
@@ -126,8 +106,8 @@ namespace opt
      * @param positions
      */
     void ForceDifferenceHessianBuilder::_restorePositions(
-        molsys::SimulationBox            &simulationBox,
-        const std::vector<linalg::Vec3D> &positions
+        molsys::SimulationBox    &simulationBox,
+        const std::vector<Pos3D> &positions
     )
     {
         for (size_t atomIndex = 0; atomIndex < positions.size(); ++atomIndex)
@@ -139,7 +119,7 @@ namespace opt
      *
      * @param hessian
      */
-    void ForceDifferenceHessianBuilder::symmetrize(HessianMatrix &hessian)
+    void ForceDifferenceHessianBuilder::symmetrize(Hessian &hessian)
     {
         for (size_t row = 0; row < hessian.size(); ++row)
         {
@@ -159,16 +139,23 @@ namespace opt
      *
      * @param evaluator
      * @param simulationBox
+     * @param physicalData
+     * @param intraNonBonded
      */
-    HessianMatrix CentralForceDifferenceHessianBuilder::build(
-        Evaluator             &evaluator,
-        molsys::SimulationBox &simulationBox
+    Hessian CentralForceDifferenceHessianBuilder::build(
+        Evaluator                      &evaluator,
+        molsys::SimulationBox          &simulationBox,
+        physicalData::PhysicalData     &physicalData,
+        intraNonBonded::IntraNonBonded &intraNonBonded
     ) const
     {
         const auto numberOfCoordinates = 3 * simulationBox.getNumberOfAtoms();
-        auto       hessian             = HessianMatrix(
+        auto       hessian             = Hessian(
             numberOfCoordinates,
-            std::vector<double>(numberOfCoordinates, 0.0)
+            std::vector<ForceConstant>(
+                numberOfCoordinates,
+                ForceConstant::zero()
+            )
         );
 
         const auto originalPositions = simulationBox.getPositions();
@@ -176,10 +163,22 @@ namespace opt
 
         for (size_t col = 0; col < numberOfCoordinates; ++col)
         {
-            const auto fPlus =
-                evaluateForces(evaluator, simulationBox, col, displacement);
-            const auto fMinus =
-                evaluateForces(evaluator, simulationBox, col, -displacement);
+            const auto fPlus = evaluateForces(
+                evaluator,
+                simulationBox,
+                physicalData,
+                intraNonBonded,
+                col,
+                displacement
+            );
+            const auto fMinus = evaluateForces(
+                evaluator,
+                simulationBox,
+                physicalData,
+                intraNonBonded,
+                col,
+                -displacement
+            );
 
             for (size_t row = 0; row < numberOfCoordinates; ++row)
                 hessian[row][col] =
@@ -188,7 +187,7 @@ namespace opt
             _restorePositions(simulationBox, originalPositions);
         }
 
-        evaluator.evaluate();
+        evaluator.evaluate(physicalData, simulationBox, intraNonBonded);
         symmetrize(hessian);
 
         return hessian;
@@ -200,28 +199,42 @@ namespace opt
      *
      * @param evaluator
      * @param simulationBox
+     * @param physicalData
+     * @param intraNonBonded The intra-non-bonded interactions to be considered
+     * during the Hessian evaluation.
      */
-    HessianMatrix ForwardForceDifferenceHessianBuilder::build(
-        Evaluator             &evaluator,
-        molsys::SimulationBox &simulationBox
+    Hessian ForwardForceDifferenceHessianBuilder::build(
+        Evaluator                      &evaluator,
+        molsys::SimulationBox          &simulationBox,
+        physicalData::PhysicalData     &physicalData,
+        intraNonBonded::IntraNonBonded &intraNonBonded
     ) const
     {
         const auto numberOfCoordinates = 3 * simulationBox.getNumberOfAtoms();
-        auto       hessian             = HessianMatrix(
+        auto       hessian             = Hessian(
             numberOfCoordinates,
-            std::vector<double>(numberOfCoordinates, 0.0)
+            std::vector<ForceConstant>(
+                numberOfCoordinates,
+                ForceConstant::zero()
+            )
         );
 
         const auto originalPositions = simulationBox.getPositions();
-        evaluator.evaluate();
-        const auto forces0 = flattenForces(simulationBox);
+        evaluator.evaluate(physicalData, simulationBox, intraNonBonded);
+        const auto forces0 = simulationBox.flattenForces();
 
         const auto displacement = _getDisplacement();
 
         for (size_t col = 0; col < numberOfCoordinates; ++col)
         {
-            const auto fPlus =
-                evaluateForces(evaluator, simulationBox, col, displacement);
+            const auto fPlus = evaluateForces(
+                evaluator,
+                simulationBox,
+                physicalData,
+                intraNonBonded,
+                col,
+                displacement
+            );
 
             for (size_t row = 0; row < numberOfCoordinates; ++row)
                 hessian[row][col] = -(fPlus[row] - forces0[row]) / displacement;
@@ -229,7 +242,7 @@ namespace opt
             _restorePositions(simulationBox, originalPositions);
         }
 
-        evaluator.evaluate();
+        evaluator.evaluate(physicalData, simulationBox, intraNonBonded);
         symmetrize(hessian);
 
         return hessian;
@@ -241,16 +254,24 @@ namespace opt
      *
      * @param evaluator
      * @param simulationBox
+     * @param physicalData
+     * @param intraNonBonded The intra-non-bonded interactions to be considered
+     * during the Hessian evaluation.
      */
-    HessianMatrix FivePointForceDifferenceHessianBuilder::build(
-        Evaluator             &evaluator,
-        molsys::SimulationBox &simulationBox
+    Hessian FivePointForceDifferenceHessianBuilder::build(
+        Evaluator                      &evaluator,
+        molsys::SimulationBox          &simulationBox,
+        physicalData::PhysicalData     &physicalData,
+        intraNonBonded::IntraNonBonded &intraNonBonded
     ) const
     {
         const auto numberOfCoordinates = 3 * simulationBox.getNumberOfAtoms();
-        auto       hessian             = HessianMatrix(
+        auto       hessian             = Hessian(
             numberOfCoordinates,
-            std::vector<double>(numberOfCoordinates, 0.0)
+            std::vector<ForceConstant>(
+                numberOfCoordinates,
+                ForceConstant::zero()
+            )
         );
 
         const auto originalPositions = simulationBox.getPositions();
@@ -259,19 +280,35 @@ namespace opt
 
         for (size_t col = 0; col < numberOfCoordinates; ++col)
         {
-            const auto fPlus =
-                evaluateForces(evaluator, simulationBox, col, displacement);
-            const auto fMinus =
-                evaluateForces(evaluator, simulationBox, col, -displacement);
+            const auto fPlus = evaluateForces(
+                evaluator,
+                simulationBox,
+                physicalData,
+                intraNonBonded,
+                col,
+                displacement
+            );
+            const auto fMinus = evaluateForces(
+                evaluator,
+                simulationBox,
+                physicalData,
+                intraNonBonded,
+                col,
+                -displacement
+            );
             const auto fPlus2 = evaluateForces(
                 evaluator,
                 simulationBox,
+                physicalData,
+                intraNonBonded,
                 col,
                 2.0 * displacement
             );
             const auto fMinus2 = evaluateForces(
                 evaluator,
                 simulationBox,
+                physicalData,
+                intraNonBonded,
                 col,
                 -2.0 * displacement
             );
@@ -288,7 +325,7 @@ namespace opt
             _restorePositions(simulationBox, originalPositions);
         }
 
-        evaluator.evaluate();
+        evaluator.evaluate(physicalData, simulationBox, intraNonBonded);
         symmetrize(hessian);
 
         return hessian;
@@ -298,9 +335,11 @@ namespace opt
      * @brief Construct a new Analytic Hessian Builder:: Analytic Hessian
      * Builder object
      */
-    HessianMatrix AnalyticHessianBuilder::build(
+    Hessian AnalyticHessianBuilder::build(
         Evaluator &evaluator,
-        molsys::SimulationBox & /*simulationBox*/
+        molsys::SimulationBox & /*simulationBox*/,
+        physicalData::PhysicalData & /*physicalData*/,
+        intraNonBonded::IntraNonBonded & /*intraNonBonded*/
     ) const
     {
         if (!evaluator.supportsAnalyticHessian())
@@ -324,7 +363,7 @@ namespace opt
      */
     std::shared_ptr<HessianBuilder> makeHessianBuilder(
         HessianBuilderType builder,
-        double             displacement
+        const Pos         &displacement
     )
     {
         switch (builder)
@@ -352,9 +391,9 @@ namespace opt
     /**
      * @brief Get the displacement used in the ForceDifferenceHessianBuilder
      *
-     * @return double The displacement value
+     * @return Pos
      */
-    double ForceDifferenceHessianBuilder::_getDisplacement() const
+    Pos ForceDifferenceHessianBuilder::_getDisplacement() const
     {
         return _displacement;
     }

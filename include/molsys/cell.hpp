@@ -52,11 +52,13 @@ namespace molsys
         std::vector<size_t>              _inactiveNonCoreMoleculeIndices;
         std::vector<size_t>              _waterMoleculeIndices;
 
-        linalg::Vec3D   _lowerBoundary = {0, 0, 0};
-        linalg::Vec3D   _upperBoundary = {0, 0, 0};
-        linalg::Vec3Dul _cellIndex     = {0, 0, 0};
+        Pos3D           _lowerBoundary;
+        Pos3D           _upperBoundary;
+        linalg::Vec3Dul _cellIndex = {0, 0, 0};
 
        public:
+        Cell();
+
         void clearMolecules();
         void clearAtoms();
 
@@ -76,14 +78,11 @@ namespace molsys
 
         [[nodiscard]] size_t                 getNumberOfMolecules() const;
         [[nodiscard]] size_t                 getNumberOfNeighbourCells() const;
-        [[nodiscard]] const linalg::Vec3D   &getLowerBoundary() const;
-        [[nodiscard]] const linalg::Vec3D   &getUpperBoundary() const;
+        [[nodiscard]] const Pos3D           &getLowerBoundary() const;
+        [[nodiscard]] const Pos3D           &getUpperBoundary() const;
         [[nodiscard]] const linalg::Vec3Dul &getCellIndex() const;
 
-        [[nodiscard]] Molecule *getMolecule(size_t index) const
-        {
-            return _molecules[index];
-        }
+        [[nodiscard]] Molecule *getMolecule(size_t index) const;
         [[nodiscard]] const std::vector<Molecule *> &getMolecules() const;
         [[nodiscard]] std::vector<Molecule *>       &getMolecules();
 
@@ -91,10 +90,7 @@ namespace molsys
         [[nodiscard]] const std::vector<Cell *> &getNeighbourCells() const;
 
         [[nodiscard]]
-        const std::vector<Atom *> &getAtoms(size_t molIndex) const
-        {
-            return _atoms[molIndex];
-        }
+        const std::vector<Atom *> &getAtoms(size_t molIndex) const;
 
         [[nodiscard]] const std::vector<size_t> &getCoreMoleculeIndices() const;
         [[nodiscard]] const std::vector<size_t> &getSmoothingMoleculeIndices(
@@ -112,10 +108,20 @@ namespace molsys
          * standard setter methods *
          ***************************/
 
-        void setLowerBoundary(const linalg::Vec3D &lowerBoundary);
-        void setUpperBoundary(const linalg::Vec3D &upperBoundary);
+        void setLowerBoundary(const Pos3D &lowerBoundary);
+        void setUpperBoundary(const Pos3D &upperBoundary);
         void setCellIndex(const linalg::Vec3Dul &cellIndex);
     };
+
+    inline Molecule *Cell::getMolecule(size_t index) const
+    {
+        return _molecules[index];
+    }
+
+    inline const std::vector<Atom *> &Cell::getAtoms(size_t molIndex) const
+    {
+        return _atoms[molIndex];
+    }
 
 }   // namespace molsys
 

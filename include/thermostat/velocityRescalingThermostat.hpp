@@ -23,6 +23,8 @@
 #ifndef THERMOSTAT__VELOCITY_RESCALING_THERMOSTAT_HPP
 #define THERMOSTAT__VELOCITY_RESCALING_THERMOSTAT_HPP
 
+#include <mstd/utils.hpp>
+
 #include "randomNumberGenerator.hpp"
 #include "thermostat.hpp"
 #include "unit_types.hpp"
@@ -44,35 +46,28 @@ namespace thermostat
     class VelocityRescalingThermostat : public Thermostat
     {
        private:
-        rng::RandomNumberGenerator _randomNumberGenerator;
+        rng::RandomNumberGenerator _rng;
 
         Time _tau;
 
        public:
-        VelocityRescalingThermostat() = default;
-        explicit VelocityRescalingThermostat(const Temperature &, const Time &);
-        ~VelocityRescalingThermostat() override = default;
-
-        // copy constructor and copy assignment needed for random number
-        // generator
-        VelocityRescalingThermostat(const VelocityRescalingThermostat &);
-        VelocityRescalingThermostat &operator=(
-            const VelocityRescalingThermostat &
+        explicit VelocityRescalingThermostat(
+            const Time &,
+            const GeneralSettings &
         );
-        VelocityRescalingThermostat(VelocityRescalingThermostat &&) noexcept =
-            delete;
-        VelocityRescalingThermostat &operator=(VelocityRescalingThermostat &&
-        ) noexcept = delete;
+        ~VelocityRescalingThermostat() override = default;
 
         void applyThermostat(
             molsys::SimulationBox      &simulationBox,
-            physicalData::PhysicalData &physicalData
+            physicalData::PhysicalData &physicalData,
+            const Temperature          &targetTemperature,
+            const Time                 &timeStep
         ) override;
 
         void setTau(const Time &tau);
 
         [[nodiscard]]
-        ThermostatType getThermostatType() const override;
+        ThermostatType get_thermostatType() const override;
 
         [[nodiscard]] const Time &getTau() const;
     };

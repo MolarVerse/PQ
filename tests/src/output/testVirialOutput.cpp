@@ -27,6 +27,7 @@
 
 #include "physicalData.hpp"
 #include "testOutputBase.hpp"
+#include "units.hpp"
 #include "vector3d.hpp"
 #include "virialOutput.hpp"
 
@@ -35,15 +36,15 @@ TEST(TestVirialOutput, writeEmitsStepAndAllNineTensorComponents)
     const std::string path = "default.vir.test";
 
     out::VirialOutput out(path);
-    out.setFilename(path, false);
 
     physicalData::PhysicalData data;
-    data.setVirial(
+    data.set_virial(
         linalg::tensor3D{
             linalg::Vec3D{0.1, 0.2, 0.3},
             linalg::Vec3D{0.4, 0.5, 0.6},
             linalg::Vec3D{0.7, 0.8, 0.9}
-        }
+        } *
+        kcal_per_mol
     );
 
     out.write(42, data);
@@ -64,7 +65,6 @@ TEST(TestVirialOutput, writeEmitsOneLinePerCall)
     const std::string path = "default.vir.test";
 
     out::VirialOutput out(path);
-    out.setFilename(path, false);
 
     physicalData::PhysicalData data;
 

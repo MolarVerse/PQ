@@ -56,27 +56,42 @@ namespace
         static void writeManostatSelection(
             out::LogOutput         &logOutput,
             const ManostatSettings &settings
-        )
-        {
-            _writeManostatSelection(logOutput, settings);
-        }
+        );
 
         static void writeBerendsenSetup(
             out::LogOutput         &logOutput,
             const ManostatSettings &settings
-        )
-        {
-            _writeBerendsenSetup(logOutput, settings);
-        }
+        );
 
         static void writeIsotropy(
             out::LogOutput         &logOutput,
             const ManostatSettings &settings
-        )
-        {
-            _writeIsotropy(logOutput, settings);
-        }
+        );
     };
+
+    void TestableManostatSetup::writeManostatSelection(
+        out::LogOutput         &logOutput,
+        const ManostatSettings &settings
+    )
+    {
+        _writeManostatSelection(logOutput, settings);
+    }
+
+    void TestableManostatSetup::writeBerendsenSetup(
+        out::LogOutput         &logOutput,
+        const ManostatSettings &settings
+    )
+    {
+        _writeBerendsenSetup(logOutput, settings);
+    }
+
+    void TestableManostatSetup::writeIsotropy(
+        out::LogOutput         &logOutput,
+        const ManostatSettings &settings
+    )
+    {
+        _writeIsotropy(logOutput, settings);
+    }
 
     /**
      * @brief what a write function puts into a real log file, line by line
@@ -94,7 +109,6 @@ namespace
         }
 
         out::LogOutput logOutput(fileName);
-        logOutput.setFilename(fileName, false);
         std::forward<Writer>(writer)(logOutput);
         logOutput.close();
 
@@ -113,34 +127,33 @@ namespace
 
 TEST_F(TestSetup, setupManostatSkipsNonMDJobs)
 {
-    const auto jobType = settings::GeneralSettings::getJobtype();
-    settings::GeneralSettings::setJobtype(JobType::MM_OPT);
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_OPT);
 
     EXPECT_NO_THROW(setup::setupManostat(*_engine));
-
-    settings::GeneralSettings::setJobtype(jobType);
 }
 
 TEST_F(TestSetup, setupManostatNone)
 {
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     setup::ManostatSetup manostatSetup(*_mdEngine);
     manostatSetup.setup();
 
     EXPECT_EQ(
-        _settings->manostatSettings.getManostatType(),
+        _settings->manostatSettings.get_manostatType(),
         ManostatType::NONE
     );
 }
 
 TEST_F(TestSetup, setupManostatBerendsen)
 {
-    _settings->manostatSettings.setManostatTypeByUser(ManostatType::BERENDSEN);
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::ISOTROPIC);
-    _settings->manostatSettings.setTargetPressureByUser(300.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.2 * ps);
-    _settings->manostatSettings.setCompressibilityByUser(4.0 * per_bar);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::ISOTROPIC);
+    _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.2 * ps);
+    _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     // The manostat's concrete type is picked by the factory when the engine
@@ -155,11 +168,12 @@ TEST_F(TestSetup, setupManostatBerendsen)
 
 TEST_F(TestSetup, setupManostatNoneIsotropyDefaultsToIsotropic)
 {
-    _settings->manostatSettings.setManostatTypeByUser(ManostatType::BERENDSEN);
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::ISOTROPIC);
-    _settings->manostatSettings.setTargetPressureByUser(300.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.2 * ps);
-    _settings->manostatSettings.setCompressibilityByUser(4.0 * per_bar);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::ISOTROPIC);
+    _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.2 * ps);
+    _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine   mdEngine(*_settings);
@@ -173,11 +187,12 @@ TEST_F(TestSetup, setupManostatNoneIsotropyDefaultsToIsotropic)
 
 TEST_F(TestSetup, setupManostatSemiIsotropicBerendsen)
 {
-    _settings->manostatSettings.setManostatTypeByUser(ManostatType::BERENDSEN);
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::SEMI_ISOTROPIC_XY);
-    _settings->manostatSettings.setTargetPressureByUser(300.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.2 * ps);
-    _settings->manostatSettings.setCompressibilityByUser(4.0 * per_bar);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::SEMI_ISOTROPIC_XY);
+    _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.2 * ps);
+    _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -190,11 +205,12 @@ TEST_F(TestSetup, setupManostatSemiIsotropicBerendsen)
 
 TEST_F(TestSetup, setupManostatAnisotropicBerendsen)
 {
-    _settings->manostatSettings.setManostatTypeByUser(ManostatType::BERENDSEN);
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::ANISOTROPIC);
-    _settings->manostatSettings.setTargetPressureByUser(300.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.2 * ps);
-    _settings->manostatSettings.setCompressibilityByUser(4.0 * per_bar);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::ANISOTROPIC);
+    _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.2 * ps);
+    _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -207,11 +223,12 @@ TEST_F(TestSetup, setupManostatAnisotropicBerendsen)
 
 TEST_F(TestSetup, setupManostatFullAnisotropicBerendsen)
 {
-    _settings->manostatSettings.setManostatTypeByUser(ManostatType::BERENDSEN);
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::FULL_ANISOTROPIC);
-    _settings->manostatSettings.setTargetPressureByUser(300.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.2 * ps);
-    _settings->manostatSettings.setCompressibilityByUser(4.0 * per_bar);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::FULL_ANISOTROPIC);
+    _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.2 * ps);
+    _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -224,13 +241,14 @@ TEST_F(TestSetup, setupManostatFullAnisotropicBerendsen)
 
 TEST_F(TestSetup, setupManostatSStochasticRescaling)
 {
-    _settings->manostatSettings.setManostatTypeByUser(
+    _settings->manostatSettings.set_manostatTypeByUser(
         ManostatType::STOCHASTIC_RESCALING
     );
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::ISOTROPIC);
-    _settings->manostatSettings.setTargetPressureByUser(300.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.2 * ps);
-    _settings->manostatSettings.setCompressibilityByUser(4.0 * per_bar);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::ISOTROPIC);
+    _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.2 * ps);
+    _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -243,13 +261,14 @@ TEST_F(TestSetup, setupManostatSStochasticRescaling)
 
 TEST_F(TestSetup, setupManostatSemiIsotropicSStochasticRescaling)
 {
-    _settings->manostatSettings.setManostatTypeByUser(
+    _settings->manostatSettings.set_manostatTypeByUser(
         ManostatType::STOCHASTIC_RESCALING
     );
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::SEMI_ISOTROPIC_XY);
-    _settings->manostatSettings.setTargetPressureByUser(300.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.2 * ps);
-    _settings->manostatSettings.setCompressibilityByUser(4.0 * per_bar);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::SEMI_ISOTROPIC_XY);
+    _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.2 * ps);
+    _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -262,13 +281,14 @@ TEST_F(TestSetup, setupManostatSemiIsotropicSStochasticRescaling)
 
 TEST_F(TestSetup, setupManostatAnisotropicSStochasticRescaling)
 {
-    _settings->manostatSettings.setManostatTypeByUser(
+    _settings->manostatSettings.set_manostatTypeByUser(
         ManostatType::STOCHASTIC_RESCALING
     );
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::ANISOTROPIC);
-    _settings->manostatSettings.setTargetPressureByUser(300.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.2 * ps);
-    _settings->manostatSettings.setCompressibilityByUser(4.0 * per_bar);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::ANISOTROPIC);
+    _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.2 * ps);
+    _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -281,13 +301,14 @@ TEST_F(TestSetup, setupManostatAnisotropicSStochasticRescaling)
 
 TEST_F(TestSetup, setupManostatFullAnisotropicSStochasticRescaling)
 {
-    _settings->manostatSettings.setManostatTypeByUser(
+    _settings->manostatSettings.set_manostatTypeByUser(
         ManostatType::STOCHASTIC_RESCALING
     );
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::FULL_ANISOTROPIC);
-    _settings->manostatSettings.setTargetPressureByUser(300.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.2 * ps);
-    _settings->manostatSettings.setCompressibilityByUser(4.0 * per_bar);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::FULL_ANISOTROPIC);
+    _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.2 * ps);
+    _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -300,19 +321,19 @@ TEST_F(TestSetup, setupManostatFullAnisotropicSStochasticRescaling)
 
 TEST_F(TestSetup, validateIsotropyFixedAxisCombinationSemiIsotropic)
 {
-    _settings->manostatSettings.setManostatTypeByUser(ManostatType::BERENDSEN);
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::SEMI_ISOTROPIC_XY);
-    _settings->manostatSettings.setTargetPressureByUser(300.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.2 * ps);
-    _settings->manostatSettings.setCompressibilityByUser(4.0 * per_bar);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::SEMI_ISOTROPIC_XY);
+    _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.2 * ps);
+    _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
 
     // Fixing Z (anisotropic axis) is allowed
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::Z);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::Z);
     setup::ManostatSetup manostatSetup(*_mdEngine);
     EXPECT_NO_THROW(manostatSetup.setup());
 
     // Fixing X or Y or XY should throw
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::X);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::X);
     EXPECT_THROW_MSG(
         manostatSetup.setup(),
         exc::UserInputException,
@@ -320,7 +341,7 @@ TEST_F(TestSetup, validateIsotropyFixedAxisCombinationSemiIsotropic)
         "allows fixing the anisotropic axis or none."
     );
 
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::XY);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::XY);
     EXPECT_THROW_MSG(
         manostatSetup.setup(),
         exc::UserInputException,
@@ -328,14 +349,14 @@ TEST_F(TestSetup, validateIsotropyFixedAxisCombinationSemiIsotropic)
         "allows fixing the anisotropic axis or none."
     );
 
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::NONE);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);
 }
 
 TEST_F(TestSetup, validateFixedAxisThrowsWhenAllAxesFixedWithManostat)
 {
-    _settings->manostatSettings.setManostatTypeByUser(ManostatType::BERENDSEN);
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::ISOTROPIC);
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::ALL);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::ISOTROPIC);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::ALL);
 
     setup::ManostatSetup manostatSetup(*_mdEngine);
     EXPECT_THROW_MSG(
@@ -345,7 +366,7 @@ TEST_F(TestSetup, validateFixedAxisThrowsWhenAllAxesFixedWithManostat)
         "manostat is selected."
     );
 
-    _settings->manostatSettings.setManostatTypeByUser(
+    _settings->manostatSettings.set_manostatTypeByUser(
         ManostatType::STOCHASTIC_RESCALING
     );
     EXPECT_THROW_MSG(
@@ -355,17 +376,18 @@ TEST_F(TestSetup, validateFixedAxisThrowsWhenAllAxesFixedWithManostat)
         "manostat is selected."
     );
 
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::NONE);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);
 }
 
 TEST_F(TestSetup, setupManostatWithFixedAxis)
 {
-    _settings->manostatSettings.setManostatTypeByUser(ManostatType::BERENDSEN);
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::ISOTROPIC);
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::XY);
-    _settings->manostatSettings.setTargetPressureByUser(300.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.2 * ps);
-    _settings->manostatSettings.setCompressibilityByUser(4.0 * per_bar);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::ISOTROPIC);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::XY);
+    _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.2 * ps);
+    _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
@@ -375,7 +397,7 @@ TEST_F(TestSetup, setupManostatWithFixedAxis)
     EXPECT_NO_THROW((void
     ) dynamic_cast<const manostat::BerendsenManostat &>(manostat));
 
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::NONE);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);
 }
 
 TEST_F(TestSetup, setupMolecularManostatsWarnForAtomicVirial)
@@ -384,16 +406,16 @@ TEST_F(TestSetup, setupMolecularManostatsWarnForAtomicVirial)
     for (size_t i = 0; i < 2; ++i)
     {
         auto atom = std::make_shared<molsys::Atom>();
-        atom->setMass(1.0);
+        atom->setMass(1.0 * g_per_mol);
         molecule.addAtom(atom);
     }
-    _mdEngine->getSimulationBox().addMolecule(molecule);
-    settings::GeneralSettings::setVirialType(VirialType::ATOMIC);
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::ISOTROPIC);
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::NONE);
-    _settings->manostatSettings.setTargetPressureByUser(300.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.2 * ps);
-    _settings->manostatSettings.setCompressibilityByUser(4.0 * per_bar);
+    _mdEngine->get_simulationBox().addMolecule(molecule);
+    _settings->manostatSettings.set_virialByUser(VirialType::ATOMIC);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::ISOTROPIC);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);
+    _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.2 * ps);
+    _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
     _settings->manostatSettings.finalize(_settings->referenceSettings);
     const auto types = std::array{
         ManostatType::BERENDSEN,
@@ -402,16 +424,16 @@ TEST_F(TestSetup, setupMolecularManostatsWarnForAtomicVirial)
     };
     for (const auto type : types)
     {
-        _settings->manostatSettings.setManostatTypeByUser(type);
-        auto &log = _mdEngine->getLogOutput();
-        log.setFilename("atomic-virial-warning.log", false);
+        _settings->manostatSettings.set_manostatTypeByUser(type);
+        auto                &log         = _mdEngine->getLogOutput();
+        const auto           logFileName = log.getFilename();
         setup::ManostatSetup setup(*_mdEngine);
         testing::internal::CaptureStdout();
         EXPECT_NO_THROW(setup.setup());
         const auto output = testing::internal::GetCapturedStdout();
         log.close();
 
-        std::ifstream     file("atomic-virial-warning.log");
+        std::ifstream     file(logFileName);
         std::stringstream logContents;
         logContents << file.rdbuf();
         file.close();
@@ -436,9 +458,8 @@ TEST_F(TestSetup, setupMolecularManostatsWarnForAtomicVirial)
                 EXPECT_NE(text.find("Continuing"), std::string::npos);
             }
         }
-        EXPECT_EQ(std::remove("atomic-virial-warning.log"), 0);
+        EXPECT_EQ(std::remove(logFileName.c_str()), 0);
     }
-    settings::GeneralSettings::setVirialType(VirialType::MOLECULAR);
 }
 
 /* ---------- what the setup writes into the log ---------- */
@@ -456,7 +477,7 @@ TEST(TestManostatSetupOutput, selectionNamesTheManostat)
     {
         SCOPED_TRACE(text);
         ManostatSettings settings;
-        settings.setManostatTypeByUser(type);
+        settings.set_manostatTypeByUser(type);
 
         const auto lines = writtenLines(
             [&settings](auto &log)
@@ -470,9 +491,9 @@ TEST(TestManostatSetupOutput, selectionNamesTheManostat)
 TEST(TestManostatSetupOutput, berendsenSetupWritesPressureTauAndCompressibility)
 {
     ManostatSettings settings;
-    settings.setTargetPressureByUser(300.0 * bar);
-    settings.setTauByUser(0.2 * ps);
-    settings.setCompressibilityByUser(4.0 * per_bar);
+    settings.set_targetPressureByUser(300.0 * bar);
+    settings.set_tauByUser(0.2 * ps);
+    settings.set_compressibilityByUser(4.0 * per_bar);
 
     const auto lines = writtenLines(
         [&settings](auto &log)
@@ -493,8 +514,8 @@ TEST(TestManostatSetupOutput, berendsenSetupWritesPressureTauAndCompressibility)
 TEST(TestManostatSetupOutput, relaxationTimeIsWrittenInPicosecondsForAnyUnit)
 {
     ManostatSettings settings;
-    settings.setTargetPressureByUser(1.0 * bar);
-    settings.setTauByUser(500.0 * fs);
+    settings.set_targetPressureByUser(1.0 * bar);
+    settings.set_tauByUser(500.0 * fs);
 
     const auto lines = writtenLines(
         [&settings](auto &log)
@@ -517,7 +538,7 @@ TEST(TestManostatSetupOutput, isotropyWritesOneLineForTheSimpleModes)
     {
         SCOPED_TRACE(text);
         ManostatSettings settings;
-        settings.setIsotropyByUser(isotropy);
+        settings.set_isotropyByUser(isotropy);
 
         const auto lines = writtenLines(
             [&settings](auto &log)
@@ -553,7 +574,7 @@ TEST(TestManostatSetupOutput, semiIsotropicNamesTheAnisotropicAndIsotropicAxes)
     {
         SCOPED_TRACE(isotropicAxes);
         ManostatSettings settings;
-        settings.setIsotropyByUser(isotropy);
+        settings.set_isotropyByUser(isotropy);
 
         const auto lines = writtenLines(
             [&settings](auto &log)
@@ -574,11 +595,11 @@ TEST(TestManostatSetupOutput, semiIsotropicNamesTheAnisotropicAndIsotropicAxes)
 
 TEST_F(TestSetup, setupWritesSelectionParametersAndIsotropyInOrder)
 {
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::ISOTROPIC);
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::NONE);
-    _settings->manostatSettings.setTargetPressureByUser(300.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.2 * ps);
-    _settings->manostatSettings.setCompressibilityByUser(4.0 * per_bar);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::ISOTROPIC);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);
+    _settings->manostatSettings.set_targetPressureByUser(300.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.2 * ps);
+    _settings->manostatSettings.set_compressibilityByUser(4.0 * per_bar);
     _settings->manostatSettings.finalize(_settings->referenceSettings);
 
     const auto expectedByType =
@@ -607,15 +628,14 @@ TEST_F(TestSetup, setupWritesSelectionParametersAndIsotropyInOrder)
     for (const auto &[type, expected] : expectedByType)
     {
         SCOPED_TRACE(static_cast<int>(type));
-        _settings->manostatSettings.setManostatTypeByUser(type);
+        _settings->manostatSettings.set_manostatTypeByUser(type);
 
-        const std::string fileName = "manostat-setup-order.log";
+        auto             &log      = _mdEngine->getLogOutput();
+        const std::string fileName = log.getFilename();
         // Remove any existing log file before starting the test to ensure a
         // clean slate. If not present it will simply return a non-zero value,
         // which we ignore here.
-        const auto _   = std::remove(fileName.c_str());
-        auto      &log = _mdEngine->getLogOutput();
-        log.setFilename(fileName, false);
+        const auto _ = std::remove(fileName.c_str());
 
         setup::ManostatSetup setup(*_mdEngine);
         testing::internal::CaptureStdout();

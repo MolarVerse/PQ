@@ -26,20 +26,9 @@
 #include "globalTimer.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
-#include "thermostatSettings.hpp"
 
 namespace thermostat
 {
-
-    /**
-     * @brief Construct a new Thermostat:: Thermostat object
-     *
-     * @param targetTemperature
-     */
-    Thermostat::Thermostat(const Temperature &targetTemperature)
-        : _targetTemperature(targetTemperature)
-    {
-    }
 
     /**
      * @brief throw if the system has no degrees of freedom
@@ -73,10 +62,14 @@ namespace thermostat
      *
      * @param simulationBox
      * @param physicalData
+     * @param targetTemperature The target temperature for the system
+     * @param timeStep the integration time step used for velocity updates
      */
     void Thermostat::applyThermostat(
         molsys::SimulationBox      &simulationBox,
-        physicalData::PhysicalData &physicalData
+        physicalData::PhysicalData &physicalData,
+        const Temperature & /*targetTemperature*/,
+        const Time & /*timeStep*/
     )
     {
         auto _ = scopedTimer(TimerId::Thermostat, "Calc Temperature");
@@ -85,39 +78,25 @@ namespace thermostat
     }
 
     /**
-     * @brief Apply temperature ramping
-     *
+     * @brief apply thermostat on forces - base class does nothing
      */
-    void Thermostat::applyTemperatureRamping()
+    void Thermostat::applyThermostatOnForces(
+        molsys::SimulationBox & /*simulationBox*/,
+        const Temperature & /*targetTemperature*/
+    )
     {
-        const auto stepsLeft = _rampingStepsLeft;
-
-        if (stepsLeft > 0 && (stepsLeft - 1) % _rampingFrequency == 0)
-        {
-            const auto newTargetTemperature =
-                _targetTemperature + _temperatureIncrease;
-            setTargetTemperature(newTargetTemperature);
-            ThermostatSettings::setActualTargetTemperature(_targetTemperature);
-        }
-
-        if (_rampingStepsLeft > 0)
-            --_rampingStepsLeft;
     }
 
-    /***************************
-     *                         *
-     * standard setter methods *
-     *                         *
-     ***************************/
-
     /**
-     * @brief set target temperature
-     *
-     * @param targetTemperature
+     * @brief apply thermostat half step - base class does nothing
      */
-    void Thermostat::setTargetTemperature(const Temperature &targetTemperature)
+    void Thermostat::applyThermostatHalfStep(
+        molsys::SimulationBox & /*simulationBox*/,
+        physicalData::PhysicalData & /*physicalData*/,
+        const Temperature & /*targetTemperature*/,
+        const Time & /*timeStep*/
+    )
     {
-        _targetTemperature = targetTemperature;
     }
 
     /**
@@ -128,38 +107,6 @@ namespace thermostat
     void Thermostat::setTemperature(const Temperature &temperature)
     {
         _temperature = temperature;
-    }
-
-    /**
-     * @brief set temperature increase
-     *
-     * @param temperatureIncrease in Kelvin
-     */
-    void Thermostat::setTemperatureIncrease(
-        const TemperatureDiff &temperatureIncrease
-    )
-    {
-        _temperatureIncrease = temperatureIncrease;
-    }
-
-    /**
-     * @brief set temperature ramping steps
-     *
-     * @param steps
-     */
-    void Thermostat::setTemperatureRampingSteps(size_t steps)
-    {
-        _rampingStepsLeft = steps;
-    }
-
-    /**
-     * @brief set temperature ramping frequency
-     *
-     * @param frequency
-     */
-    void Thermostat::setTemperatureRampingFrequency(size_t frequency)
-    {
-        _rampingFrequency = frequency;
     }
 
     /***************************
@@ -179,44 +126,11 @@ namespace thermostat
     }
 
     /**
-     * @brief get target temperature
-     *
-     * @return const Temperature&
-     */
-    const Temperature &Thermostat::getTargetTemperature() const
-    {
-        return _targetTemperature;
-    }
-
-    /**
-     * @brief get temperature increase
-     *
-     * @return const TemperatureDiff&
-     */
-    const TemperatureDiff &Thermostat::getTemperatureIncrease() const
-    {
-        return _temperatureIncrease;
-    }
-
-    /**
-     * @brief get ramping steps left
-     *
-     * @return size_t
-     */
-    size_t Thermostat::getRampingStepsLeft() const { return _rampingStepsLeft; }
-
-    /**
-     * @brief get ramping frequency
-     *
-     * @return size_t
-     */
-    size_t Thermostat::getRampingFrequency() const { return _rampingFrequency; }
-    /**
      * @brief get the ThermostatType
      *
      * @return ThermostatType
      */
-    ThermostatType Thermostat::getThermostatType() const
+    ThermostatType Thermostat::get_thermostatType() const
     {
         return ThermostatType::NONE;
     }

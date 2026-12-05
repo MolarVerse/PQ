@@ -30,6 +30,7 @@
 #include "exceptions.hpp"
 #include "testInputFileReader.hpp"
 #include "throwWithMessage.hpp"
+#include "units.hpp"
 
 /**
  * @brief tests parsing the "shake" command
@@ -42,7 +43,7 @@ TEST_F(TestInputFileReader, testParseShakeActivated)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("shake"));
     const auto &parseFunc = funcMap.at("shake");
 
@@ -98,13 +99,13 @@ TEST_F(TestInputFileReader, testParseShakeTolerance)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("shake_tolerance"));
     const auto &parseFunc = funcMap.at("shake_tolerance");
 
     std::vector<std::string> lineElements = {"shake-tolerance", "=", "0.0001"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(constraintSettings.getShakeTolerance(), 0.0001);
+    EXPECT_EQ(constraintSettings.get_shakeTolerance(), 0.0001);
 
     _clearParser(parser);
 
@@ -138,13 +139,13 @@ TEST_F(TestInputFileReader, testParseShakeIteration)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("shake_iter"));
     const auto &parseFunc = funcMap.at("shake_iter");
 
     std::vector<std::string> lineElements = {"shake-iter", "=", "100"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(constraintSettings.getShakeMaxIter(), 100);
+    EXPECT_EQ(constraintSettings.get_shakeMaxIter(), 100);
 
     _clearParser(parser);
 
@@ -178,13 +179,13 @@ TEST_F(TestInputFileReader, testParseRattleTolerance)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rattle_tolerance"));
     const auto &parseFunc = funcMap.at("rattle_tolerance");
 
     std::vector<std::string> lineElements = {"rattle-tolerance", "=", "0.0001"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(constraintSettings.getRattleTolerance(), 0.0001);
+    EXPECT_EQ(constraintSettings.get_rattleTolerance(), 0.0001 * g_per_mol / s);
 
     _clearParser(parser);
 
@@ -218,13 +219,13 @@ TEST_F(TestInputFileReader, testParseRattleIteration)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rattle_iter"));
     const auto &parseFunc = funcMap.at("rattle_iter");
 
     std::vector<std::string> lineElements = {"rattle-iter", "=", "100"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(constraintSettings.getRattleMaxIter(), 100);
+    EXPECT_EQ(constraintSettings.get_rattleMaxIter(), 100);
 
     _clearParser(parser);
 
@@ -249,6 +250,36 @@ TEST_F(TestInputFileReader, testParseRattleIteration)
 }
 
 /**
+ * @brief tests parsing the "opt-rattle-timestep" command
+ *
+ * @details if the time step is not positive, throws inputFileException
+ *
+ */
+TEST_F(TestInputFileReader, testParseOptRattleTimeStep)
+{
+    ConstraintSettings            constraintSettings;
+    input::ConstraintsInputParser parser{constraintSettings};
+    const auto                    funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("opt_rattle_timestep"));
+    const auto &parseFunc = funcMap.at("opt_rattle_timestep");
+
+    std::vector<std::string> lineElements = {"opt-rattle-timestep", "=", "0.5"};
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(constraintSettings.get_optRattleTimeStep(), 0.5 * fs);
+
+    _clearParser(parser);
+
+    lineElements = {"opt-rattle-timestep", "=", "0"};
+    EXPECT_THROW_MSG(
+        parseFunc(lineElements, 0),
+        exc::InputFileException,
+        "Invalid value \"0\" for key \"opt-rattle-timestep\" at line 0 in "
+        "input file: failed validation with message Value must be greater than "
+        "0"
+    );
+}
+
+/**
  * @brief tests parsing the "mshake-tolerance" command
  *
  * @details if the tolerance is negative, throws inputFileException
@@ -258,13 +289,13 @@ TEST_F(TestInputFileReader, testParseMShakeTolerance)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("mshake_tolerance"));
     const auto &parseFunc = funcMap.at("mshake_tolerance");
 
     std::vector<std::string> lineElements = {"mshake-tolerance", "=", "0.01"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(constraintSettings.getMShakeTolerance(), 0.01);
+    EXPECT_EQ(constraintSettings.get_mshakeTolerance(), 0.01);
 
     _clearParser(parser);
 
@@ -298,13 +329,13 @@ TEST_F(TestInputFileReader, testParseMShakeIteration)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("mshake_iter"));
     const auto &parseFunc = funcMap.at("mshake_iter");
 
     std::vector<std::string> lineElements = {"mshake-iter", "=", "73"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(constraintSettings.getMShakeMaxIter(), 73);
+    EXPECT_EQ(constraintSettings.get_mshakeMaxIter(), 73);
 
     _clearParser(parser);
 
@@ -336,7 +367,7 @@ TEST_F(TestInputFileReader, testParseDistanceConstraintsActivated)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("distance_constraints"));
     const auto &parseFunc = funcMap.at("distance_constraints");
 

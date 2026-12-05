@@ -23,9 +23,12 @@
 #ifndef INPUT__RESTART_FILE_READER__STEP_COUNT_SECTION_HPP
 #define INPUT__RESTART_FILE_READER__STEP_COUNT_SECTION_HPP
 
+#include <mstd/types.hpp>
 #include <string>
 
 #include "restartFileSection.hpp"
+
+class TimingsSettings;
 
 namespace input::restartFile
 {
@@ -40,12 +43,12 @@ namespace input::restartFile
        public:
         void process(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                   &lineNumber
+            size_t                   &lineNumber,
+            Settings                 &settings,
+            molsys::SimulationBox    &simulationBox
         ) override;
 
         [[nodiscard]] std::string keyword() override;
-        [[nodiscard]] bool        isHeader() override;
     };
 
 }   // namespace input::restartFile

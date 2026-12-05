@@ -95,17 +95,17 @@ namespace pot
      */
     void ForceFieldNonCoulomb::setupNonCoulombicCutoffs()
     {
-        auto setEnergyAndForceCutOff = [](auto &nonCoulombPair)
+        auto setEnergyAndForceCutoff = [](auto &nonCoulombPair)
         {
             const auto radialCutoff = nonCoulombPair->get_radialCutoff();
             const auto &[energy, force] =
                 nonCoulombPair->calculate(radialCutoff);
 
-            nonCoulombPair->setEnergyCutOff(energy);
-            nonCoulombPair->setForceCutOff(force);
+            nonCoulombPair->set_energyCutoff(energy);
+            nonCoulombPair->set_forceCutoff(force);
         };
 
-        std::ranges::for_each(_nonCoulPairsVec, setEnergyAndForceCutOff);
+        std::ranges::for_each(_nonCoulPairsVec, setEnergyAndForceCutoff);
     }
 
     /**

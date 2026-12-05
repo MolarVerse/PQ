@@ -30,7 +30,6 @@
 #include "constant.hpp"
 #include "constantDecay.hpp"
 #include "convergenceSettings.hpp"
-#include "defaults.hpp"
 #include "engine.hpp"
 #include "enums/convergence.hpp"
 #include "expDecay.hpp"
@@ -39,7 +38,7 @@
 #include "optEngine.hpp"
 #include "optimizerSettings.hpp"
 #include "steepestDescent.hpp"
-#include "timingsSettings.hpp"
+#include "units.hpp"
 
 namespace setup
 {
@@ -51,7 +50,7 @@ namespace setup
      */
     void setupOptimizer(engine::Engine &engine)
     {
-        if (!settings::GeneralSettings::isOptJobType())
+        if (!isOptJobType(engine.getSettings().generalSettings.getJobtype()))
             return;
 
         out::StdoutOutput::writeSetup("Optimizer");
@@ -102,10 +101,9 @@ namespace setup
      */
     std::shared_ptr<opt::Optimizer> OptimizerSetup::setupEmptyOptimizer()
     {
-        const auto nEpochs = settings::TimingsSettings::getNumberOfSteps();
-        const auto simBox  = _optEngine.getSimulationBox();
+        const auto simBox = _optEngine.get_simulationBox();
         const auto optimizerType =
-            _optEngine.getSettings().optimizerSettings.getOptimizer();
+            _optEngine.getSettings().optimizerSettings.get_optimizer();
 
         std::shared_ptr<opt::Optimizer> optimizer;
 
@@ -115,14 +113,14 @@ namespace setup
 
             case STEEPEST_DESCENT:
             {
-                optimizer = std::make_shared<opt::SteepestDescent>(nEpochs);
+                optimizer = std::make_shared<opt::SteepestDescent>();
                 break;
             }
 
             case ADAM:
             {
                 const auto nAtoms = simBox.getNumberOfAtoms();
-                optimizer = std::make_shared<opt::Adam>(nEpochs, nAtoms);
+                optimizer         = std::make_shared<opt::Adam>(nAtoms);
                 break;
             }
         }
@@ -137,10 +135,6 @@ namespace setup
             );
         }
 
-        optimizer->setSimulationBox(_optEngine.getSharedSimulationBox());
-        optimizer->setPhysicalData(_optEngine.getSharedPhysicalData());
-        optimizer->setPhysicalDataOld(_optEngine.getSharedPhysicalDataOld());
-
         return optimizer;
     }
 
@@ -153,8 +147,8 @@ namespace setup
     {
         const auto optimizerSettings =
             _optEngine.getSettings().optimizerSettings;
-        const auto alpha_0    = optimizerSettings.getInitialLearningRate();
-        const auto lrStrategy = optimizerSettings.getLearningRateStrategy();
+        const auto alpha_0    = optimizerSettings.get_initialLearningRate();
+        const auto lrStrategy = optimizerSettings.get_lRStrategy();
 
         optimizerSettings.validateLearningRateStrategy();
 
@@ -168,8 +162,9 @@ namespace setup
             case CONSTANT_DECAY:
             {
                 const auto alphaDecayValue =
-                    optimizerSettings.getLearningRateDecay();
-                const auto alphaFreq = optimizerSettings.getLRUpdateFrequency();
+                    optimizerSettings.get_learningRateDecay();
+                const auto alphaFreq =
+                    optimizerSettings.get_lRupdateFrequency();
 
                 return std::make_shared<opt::ConstantDecayLRStrategy>(
                     alpha_0,
@@ -181,8 +176,9 @@ namespace setup
             case EXPONENTIAL_DECAY:
             {
                 const auto alphaDecayValue =
-                    optimizerSettings.getLearningRateDecay();
-                const auto alphaFreq = optimizerSettings.getLRUpdateFrequency();
+                    optimizerSettings.get_learningRateDecay();
+                const auto alphaFreq =
+                    optimizerSettings.get_lRupdateFrequency();
 
                 return std::make_shared<opt::ExpDecayLR>(
                     alpha_0,
@@ -208,7 +204,7 @@ namespace setup
     {
         const auto optimizerSettings =
             _optEngine.getSettings().optimizerSettings;
-        const auto minLR = optimizerSettings.getMinLearningRate();
+        const auto minLR = optimizerSettings.get_minLearningRate();
         const auto maxLR = optimizerSettings.getMaxLearningRate();
 
         optimizerSettings.validateLearningRateBounds();
@@ -225,7 +221,7 @@ namespace setup
     {
         std::shared_ptr<opt::Evaluator> evaluator;
 
-        if (settings::GeneralSettings::getJobtype() == JobType::MM_OPT)
+        if (isOptJobType(_optEngine.getSettings().generalSettings.getJobtype()))
         {
             evaluator =
                 std::make_shared<opt::MMEvaluator>(_optEngine.getSettings());
@@ -239,14 +235,8 @@ namespace setup
         }
 
         evaluator->setCellList(_optEngine.getCellList());
-        evaluator->setSimulationBox(_optEngine.getSharedSimulationBox());
         evaluator->setPotential(_optEngine.getPotential());
         evaluator->setForceField(_optEngine.getForceField());
-        evaluator->setConstraints(_optEngine.getConstraints());
-        evaluator->setIntraNonBonded(_optEngine.getIntraNonBonded());
-        evaluator->setSimulationBox(_optEngine.getSharedSimulationBox());
-        evaluator->setPhysicalData(_optEngine.getSharedPhysicalData());
-        evaluator->setPhysicalDataOld(_optEngine.getSharedPhysicalDataOld());
 
         return evaluator;
     }
@@ -261,40 +251,21 @@ namespace setup
     ) const
     {
         const auto &convSettings   = _optEngine.getSettings().convSettings;
-        const auto  energyStrategy = convSettings.getEnConvStrategy();
+        const auto  energyStrategy = convSettings.get_energyConvStrategy();
 
-        const auto useEnergyOptional   = convSettings.getUseEnergyConv();
-        const auto useMaxForceOptional = convSettings.getUseMaxForceConv();
-        const auto useRMSForceOptional = convSettings.getUseRMSForceConv();
+        const auto useEnergy   = convSettings.getUseEnergyConv();
+        const auto useMaxForce = convSettings.getUseMaxForceConv();
+        const auto useRMSForce = convSettings.getUseRMSForceConv();
 
-        const auto energyOptional    = convSettings.getEnergyConv();
-        const auto absEnergyOptional = convSettings.getAbsEnergyConv();
-        const auto relEnergyOptional = convSettings.getRelEnergyConv();
-        const auto forceOptional     = convSettings.getForceConv();
-        const auto maxForceOptional  = convSettings.getMaxForceConv();
-        const auto rmsForceOptional  = convSettings.getRMSForceConv();
-
-        const auto defaultRelEnergy = defaults::REL_ENERGY_CONV_DEFAULT;
-        const auto defaultAbsEnergy = defaults::ABS_ENERGY_CONV_DEFAULT;
-        const auto defaultMaxForce  = defaults::MAX_FORCE_CONV_DEFAULT;
-        const auto defaultRMSForce  = defaults::RMS_FORCE_CONV_DEFAULT;
-
-        auto relEnergy = energyOptional.value_or(defaultRelEnergy);
-        auto absEnergy = energyOptional.value_or(defaultAbsEnergy);
-
-        relEnergy = relEnergyOptional.value_or(relEnergy);
-        absEnergy = absEnergyOptional.value_or(absEnergy);
-
-        auto maxForce = forceOptional.value_or(defaultMaxForce);
-        auto rmsForce = forceOptional.value_or(defaultRMSForce);
-
-        maxForce = maxForceOptional.value_or(maxForce);
-        rmsForce = rmsForceOptional.value_or(rmsForce);
+        const auto absEnergy = convSettings.get_absEnergyConv();
+        const auto relEnergy = convSettings.get_relEnergyConv();
+        const auto maxForce  = convSettings.get_maxForceConv();
+        const auto rmsForce  = convSettings.get_rmsForceConv();
 
         const opt::Convergence convergence(
-            useEnergyOptional,
-            useMaxForceOptional,
-            useRMSForceOptional,
+            useEnergy,
+            useMaxForce,
+            useRMSForce,
             relEnergy,
             absEnergy,
             maxForce,
@@ -313,10 +284,10 @@ namespace setup
     {
         const auto optimizerSettings =
             _optEngine.getSettings().optimizerSettings;
-        const auto optimizer  = optimizerSettings.getOptimizer();
-        const auto lrStrategy = optimizerSettings.getLearningRateStrategy();
+        const auto optimizer  = optimizerSettings.get_optimizer();
+        const auto lrStrategy = optimizerSettings.get_lRStrategy();
 
-        const auto &convergence  = _optEngine.getOptimizer().getConvergence();
+        const auto &convergence  = _optEngine.get_optimizer().getConvergence();
         const auto  convStrategy = convergence.getEnConvStrategy();
 
         const auto isEnergyConvEnabled   = convergence.isEnergyConvEnabled();
@@ -328,10 +299,20 @@ namespace setup
         const auto maxForceConv  = convergence.getAbsMaxForceConvThreshold();
         const auto rmsForceConv  = convergence.getAbsRMSForceConvThreshold();
 
-        auto relEnergyConvStr = std::format("{:.2e}", relEnergyConv);
-        auto absEnergyConvStr = std::format("{:.2e}", absEnergyConv);
-        auto maxForceConvStr  = std::format("{:.2e}", maxForceConv);
-        auto rmsForceConvStr  = std::format("{:.2e}", rmsForceConv);
+        auto relEnergyConvStr =
+            std::format("{:.2e}", relEnergyConv.numerical_value_in(one));
+        auto absEnergyConvStr = std::format(
+            "{:.2e}",
+            absEnergyConv.numerical_value_in(kcal_per_mol)
+        );
+        auto maxForceConvStr = std::format(
+            "{:.2e}",
+            maxForceConv.numerical_value_in(kcal_per_mol / angstrom)
+        );
+        auto rmsForceConvStr = std::format(
+            "{:.2e}",
+            rmsForceConv.numerical_value_in(kcal_per_mol / angstrom)
+        );
 
         using enum ConvStrategy;
 
@@ -353,8 +334,8 @@ namespace setup
         if (!isRMSForceConvEnabled)
             rmsForceConvStr = "disabled";
 
-        const auto initialLR = optimizerSettings.getInitialLearningRate();
-        const auto lrFreq    = optimizerSettings.getLRUpdateFrequency();
+        const auto initialLR = optimizerSettings.get_initialLearningRate();
+        const auto lrFreq    = optimizerSettings.get_lRupdateFrequency();
 
         using enum LearningRate;
 
@@ -362,7 +343,7 @@ namespace setup
 
         if (lrStrategy == CONSTANT_DECAY || lrStrategy == EXPONENTIAL_DECAY)
         {
-            const auto decay = optimizerSettings.getLearningRateDecay();
+            const auto decay = optimizerSettings.get_learningRateDecay();
             decayLRStr       = std::format("{:.2e}", decay);
         }
 
@@ -382,7 +363,7 @@ namespace setup
         const auto decayLRMsg =
             std::format("Learning rate decay factor:  {}", decayLRStr);
 
-        const auto convStratMsg = std::format(
+        const auto convStrategyMsg = std::format(
             "Convergence strategy:        {}",
             ConvStrategyMeta::toString(convStrategy)
         );
@@ -408,7 +389,7 @@ namespace setup
 
         logOutput.writeEmptyLine();
 
-        logOutput.writeSetupInfo(convStratMsg);
+        logOutput.writeSetupInfo(convStrategyMsg);
         logOutput.writeSetupInfo(energyConvMsg);
         logOutput.writeSetupInfo(absEnergyMsg);
         logOutput.writeSetupInfo(maxForceMsg);

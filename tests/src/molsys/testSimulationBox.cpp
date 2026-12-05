@@ -34,9 +34,10 @@
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "orthorhombicBox.hpp"
-#include "potentialSettings.hpp"
 #include "strongTypes.hpp"
 #include "throwWithMessage.hpp"
+#include "units.hpp"
+#include "vector3d.hpp"
 #include "vectorNear.hpp"
 
 /**
@@ -66,7 +67,11 @@ TEST_F(TestSimulationBox, calculateTotalForce)
 {
     auto totalForce = _simulationBox->calculateTotalForce();
 
-    EXPECT_NEAR(totalForce, 1.7320508075688772, 1e-8);
+    EXPECT_NEAR(
+        totalForce.numerical_value_in(kcal_per_mol / angstrom),
+        1.7320508075688772,
+        1e-8
+    );
 }
 
 /**
@@ -77,7 +82,10 @@ TEST_F(TestSimulationBox, calculateTotalForceVector)
 {
     auto totalForceVector = _simulationBox->calculateTotalForceVector();
 
-    EXPECT_EQ(totalForceVector, linalg::Vec3D({1.0, 1.0, 1.0}));
+    EXPECT_EQ(
+        totalForceVector,
+        linalg::Vec3D({1.0, 1.0, 1.0}) * (kcal_per_mol / angstrom)
+    );
 }
 
 /**
@@ -90,8 +98,14 @@ TEST_F(TestSimulationBox, centerOfMassOfMolecules)
 
     auto molecules = _simulationBox->getMolecules();
 
-    EXPECT_EQ(molecules[0].getCenterOfMass(), linalg::Vec3D(1 / 3.0, 0.5, 0.0));
-    EXPECT_EQ(molecules[1].getCenterOfMass(), linalg::Vec3D(2 / 3.0, 0.0, 0.0));
+    EXPECT_EQ(
+        molecules[0].getCenterOfMass(),
+        linalg::Vec3D(1 / 3.0, 0.5, 0.0) * angstrom
+    );
+    EXPECT_EQ(
+        molecules[1].getCenterOfMass(),
+        linalg::Vec3D(2 / 3.0, 0.0, 0.0) * angstrom
+    );
 }
 
 /**
@@ -209,9 +223,9 @@ TEST(TestSimulationBoxAtomIndexLookup, sameResultAsTheWalkForManyMolecules)
     molsys::SimulationBox box;
 
     size_t totalAtoms = 0;
-    for (size_t mol = 0; mol < 300; ++mol)
+    for (size_t molIndex = 0; molIndex < 300; ++molIndex)
     {
-        const size_t nAtoms = ((mol * 7) + (mol / 3)) % 6;
+        const size_t nAtoms = ((molIndex * 7) + (molIndex / 3)) % 6;
 
         molsys::Molecule molecule;
         molecule.setMoltype(MolType{1});
@@ -286,7 +300,7 @@ TEST(TestSimulationBoxAtomIndexLookup, staleOrClearedTableIsIgnored)
 {
     molsys::SimulationBox box;
 
-    const auto addMolecule = [&box](const size_t nAtoms)
+    const auto addMolecule = [&box](size_t nAtoms)
     {
         molsys::Molecule molecule;
         molecule.setMoltype(MolType{1});
@@ -355,40 +369,58 @@ TEST_F(TestSimulationBox, findNecessaryMoleculeTypes)
  */
 TEST_F(TestSimulationBox, checkCoulombRadiusCutoff)
 {
-    settings::PotentialSettings::setCoulombRadiusCutOff(1.0);
+    const auto coulombRadiusCutoff = 1.0 * angstrom;
 
-    molsys::OrthorhombicBox orthoBox1{{1.99, 10.0, 10.0}};
+    molsys::OrthorhombicBox orthoBox1{
+        {1.99 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+    };
     _simulationBox->setBox(orthoBox1, false);
 
     EXPECT_THROW_MSG(
-        _simulationBox->checkCoulRadiusCutOff(ExceptionType::UserInputError),
+        _simulationBox->checkCoulRadiusCutoff(
+            ExceptionType::UserInputError,
+            coulombRadiusCutoff
+        ),
         exc::UserInputException,
         "Coulomb radius cut off is larger than half of the minimal box "
         "dimension"
     );
 
     EXPECT_THROW_MSG(
-        _simulationBox->checkCoulRadiusCutOff(ExceptionType::ManostatError),
+        _simulationBox->checkCoulRadiusCutoff(
+            ExceptionType::ManostatError,
+            coulombRadiusCutoff
+        ),
         exc::ManostatException,
         "Coulomb radius cut off is larger than half of the minimal box "
         "dimension"
     );
 
-    molsys::OrthorhombicBox orthoBox2{{10.0, 1.99, 10.0}};
+    molsys::OrthorhombicBox orthoBox2{
+        {10.0 * angstrom, 1.99 * angstrom, 10.0 * angstrom}
+    };
     _simulationBox->setBox(orthoBox2, false);
 
     EXPECT_THROW_MSG(
-        _simulationBox->checkCoulRadiusCutOff(ExceptionType::UserInputError),
+        _simulationBox->checkCoulRadiusCutoff(
+            ExceptionType::UserInputError,
+            coulombRadiusCutoff
+        ),
         exc::UserInputException,
         "Coulomb radius cut off is larger than half of the minimal box "
         "dimension"
     );
 
-    molsys::OrthorhombicBox orthoBox3{{10.0, 10.0, 1.99}};
+    molsys::OrthorhombicBox orthoBox3{
+        {10.0 * angstrom, 10.0 * angstrom, 1.99 * angstrom}
+    };
     _simulationBox->setBox(orthoBox3, false);
 
     EXPECT_THROW_MSG(
-        _simulationBox->checkCoulRadiusCutOff(ExceptionType::UserInputError),
+        _simulationBox->checkCoulRadiusCutoff(
+            ExceptionType::UserInputError,
+            coulombRadiusCutoff
+        ),
         exc::UserInputException,
         "Coulomb radius cut off is larger than half of the minimal box "
         "dimension"
@@ -480,8 +512,14 @@ TEST_F(TestSimulationBox, setPartialChargesOfMoleculesFromMoleculeTypes)
     molsys::MoleculeType  molecule1(MolType{1});
     molsys::MoleculeType  molecule2(MolType{2});
 
-    molecule1.setPartialCharges({0.1, 0.2, 0.3});
-    molecule2.setPartialCharges({0.4, 0.5});
+    molecule1.setPartialCharges(
+        {0.1 * elementary_charge,
+         0.2 * elementary_charge,
+         0.3 * elementary_charge}
+    );
+    molecule2.setPartialCharges(
+        {0.4 * elementary_charge, 0.5 * elementary_charge}
+    );
 
     const auto atom1 = std::make_shared<molsys::Atom>();
     const auto atom2 = std::make_shared<molsys::Atom>();
@@ -555,24 +593,35 @@ TEST_F(
  */
 TEST_F(TestSimulationBox, removeNetForce)
 {
-    const auto jobtype = settings::GeneralSettings::getJobtype();
-    settings::GeneralSettings::setJobtype(JobType::QM_MD);
-
     molsys::SimulationBox simBox;
     auto                  atom1 = molsys::Atom();
     auto                  atom2 = molsys::Atom();
     auto                  atom3 = molsys::Atom();
 
-    atom1.setForce({3.0, 1.0, 0.0});
-    atom2.setForce({2.0, 4.0, -2.0});
-    atom3.setForce({1.0, 4.0, 2.0});
+    atom1.setForce(
+        {3.0 * kcal_per_mol / angstrom,
+         1.0 * kcal_per_mol / angstrom,
+         0.0 * kcal_per_mol / angstrom}
+    );
+    atom2.setForce(
+        {2.0 * kcal_per_mol / angstrom,
+         4.0 * kcal_per_mol / angstrom,
+         -2.0 * kcal_per_mol / angstrom}
+    );
+    atom3.setForce(
+        {1.0 * kcal_per_mol / angstrom,
+         4.0 * kcal_per_mol / angstrom,
+         2.0 * kcal_per_mol / angstrom}
+    );
 
     simBox.addAtom(std::make_shared<molsys::Atom>(atom1));
     simBox.addAtom(std::make_shared<molsys::Atom>(atom2));
     simBox.addAtom(std::make_shared<molsys::Atom>(atom3));
 
     EXPECT_VECTOR_NEAR(
-        simBox.calculateTotalForceVector(),
+        simBox.calculateTotalForceVector().numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
         linalg::Vec3D({6.0, 9.0, 0.0}),
         1e-10
     );
@@ -580,25 +629,32 @@ TEST_F(TestSimulationBox, removeNetForce)
     simBox.removeNetForce();
 
     EXPECT_VECTOR_NEAR(
-        simBox.calculateTotalForceVector(),
+        simBox.calculateTotalForceVector().numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
         linalg::Vec3D({0.0, 0.0, 0.0}),
         1e-10
     );
 
     EXPECT_VECTOR_NEAR(
-        simBox.getAtom(0).getForce(),
+        simBox.getAtom(0).getForce().numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
         linalg::Vec3D({1.0, -2.0, 0.0}),
         1e-10
     );
 
-    settings::GeneralSettings::setJobtype(jobtype);
     EXPECT_VECTOR_NEAR(
-        simBox.getAtom(1).getForce(),
+        simBox.getAtom(1).getForce().numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
         linalg::Vec3D({0.0, 1.0, -2.0}),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
-        simBox.getAtom(2).getForce(),
+        simBox.getAtom(2).getForce().numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
         linalg::Vec3D({-1.0, 1.0, 2.0}),
         1e-10
     );
@@ -610,14 +666,22 @@ TEST_F(TestSimulationBox, removeNetForce)
  */
 TEST_F(TestSimulationBox, updateOldPositions)
 {
-    _simulationBox->getAtoms()[0]->setPositionOld({9.0, 9.0, 9.0});
-    _simulationBox->getAtoms()[1]->setPositionOld({9.0, 9.0, 9.0});
+    _simulationBox->getAtoms()[0]->setPositionOld(
+        linalg::Vec3D{9.0, 9.0, 9.0} * angstrom
+    );
+    _simulationBox->getAtoms()[1]->setPositionOld(
+        linalg::Vec3D{9.0, 9.0, 9.0} * angstrom
+    );
 
     _simulationBox->updateOldPositions();
 
     for (const auto &atom : _simulationBox->getAtoms())
     {
-        EXPECT_VECTOR_NEAR(atom->getPositionOld(), atom->getPosition(), 1e-10);
+        EXPECT_VECTOR_NEAR(
+            atom->getPositionOld().numerical_value_in(angstrom),
+            atom->getPosition().numerical_value_in(angstrom),
+            1e-10
+        );
     }
 }
 
@@ -641,17 +705,6 @@ TEST_F(TestSimulationBox, copyOwnsIndependentAtoms)
 
 TEST_F(TestSimulationBox, validatesHybridIndexLists)
 {
-    _simulationBox->addInnerRegionCenterAtoms({0, 4});
-    EXPECT_EQ(
-        _simulationBox->getInnerRegionCenterAtomIndices(),
-        std::vector<size_t>({0, 4})
-    );
-    EXPECT_THROW_MSG(
-        _simulationBox->addInnerRegionCenterAtoms({5}),
-        exc::UserInputException,
-        "Inner region center atom index 5 out of range"
-    );
-
     _simulationBox->setupForcedOuterMolecules({0});
     EXPECT_TRUE(_simulationBox->getMolecule(0).isForcedOuter());
     EXPECT_THROW_MSG(
@@ -775,46 +828,67 @@ TEST_F(TestSimulationBox, forceMetricsAndAtomStateUpdates)
     for (auto &atom : _simulationBox->getAtoms())
     {
         const auto value = static_cast<double>(index++);
-        atom->setVelocity({value, 0.0, 0.0});
-        atom->setForce({value, -value, 0.0});
-        atom->setForceInner({value, 0.0, 0.0});
-        atom->setForceOuter({0.0, value, 0.0});
-        atom->setQMCharge(value);
+        atom->setVelocity(linalg::Vec3D{value, 0.0, 0.0} * angstrom / s);
+        atom->setForce(
+            {value * kcal_per_mol / angstrom,
+             -value * kcal_per_mol / angstrom,
+             0.0 * kcal_per_mol / angstrom}
+        );
+        atom->setForceInner(
+            {value * kcal_per_mol / angstrom,
+             0.0 * kcal_per_mol / angstrom,
+             0.0 * kcal_per_mol / angstrom}
+        );
+        atom->setForceOuter(
+            {0.0 * kcal_per_mol / angstrom,
+             value * kcal_per_mol / angstrom,
+             0.0 * kcal_per_mol / angstrom}
+        );
+        atom->setQMCharge(value * elementary_charge);
     }
 
     _simulationBox->updateOldVelocities();
     _simulationBox->updateOldForces();
 
-    EXPECT_GT(_simulationBox->calculateRMSForce(), 0.0);
-    EXPECT_GT(_simulationBox->calculateMaxForce(), 0.0);
-    EXPECT_GT(_simulationBox->calculateRMSForceOld(), 0.0);
-    EXPECT_GT(_simulationBox->calculateMaxForceOld(), 0.0);
+    EXPECT_GT(_simulationBox->calculateRMSForce(), Force::zero());
+    EXPECT_GT(_simulationBox->calculateMaxForce(), Force::zero());
+    EXPECT_GT(_simulationBox->calculateRMSForceOld(), Force::zero());
+    EXPECT_GT(_simulationBox->calculateMaxForceOld(), Force::zero());
 
     _simulationBox->resetForcesInner();
     _simulationBox->resetForcesOuter();
     _simulationBox->resetQMCharges();
     for (const auto &atom : _simulationBox->getAtoms())
     {
-        EXPECT_EQ(atom->getForceInner(), Vec3D{});
-        EXPECT_EQ(atom->getForceOuter(), Vec3D{});
+        EXPECT_EQ(atom->getForceInner(), Force3D::zero());
+        EXPECT_EQ(atom->getForceOuter(), Force3D::zero());
         EXPECT_FALSE(atom->getQMCharge().has_value());
     }
 
     for (auto &atom : _simulationBox->getAtoms())
     {
-        atom->setForceInner({1.0, 0.0, 0.0});
-        atom->setForceOuter({0.0, 1.0, 0.0});
+        atom->setForceInner(
+            {1.0 * kcal_per_mol / angstrom,
+             0.0 * kcal_per_mol / angstrom,
+             0.0 * kcal_per_mol / angstrom}
+        );
+        atom->setForceOuter(
+            {0.0 * kcal_per_mol / angstrom,
+             1.0 * kcal_per_mol / angstrom,
+             0.0 * kcal_per_mol / angstrom}
+        );
     }
     _simulationBox->resetAllForces();
     for (const auto &atom : _simulationBox->getAtoms())
     {
-        EXPECT_EQ(atom->getForce(), Vec3D{});
-        EXPECT_EQ(atom->getForceInner(), Vec3D{});
-        EXPECT_EQ(atom->getForceOuter(), Vec3D{});
+        EXPECT_EQ(atom->getForce(), Force3D::zero());
+        EXPECT_EQ(atom->getForceInner(), Force3D::zero());
+        EXPECT_EQ(atom->getForceOuter(), Force3D::zero());
     }
 
-    const auto firstPosition = _simulationBox->getAtom(0).getPosition();
-    _simulationBox->initPositions(0.0);
+    const auto      firstPosition = _simulationBox->getAtom(0).getPosition();
+    GeneralSettings generalSettings;
+    _simulationBox->initPositions(0.0, generalSettings);
     EXPECT_EQ(_simulationBox->getAtom(0).getPosition(), firstPosition);
 }
 
@@ -831,16 +905,21 @@ TEST_F(TestSimulationBox, activeChargeAndEmptyForceRemoval)
 
 TEST_F(TestSimulationBox, removeNetForceTouchesOnlyQMAtoms)
 {
-    const auto jobtype = settings::GeneralSettings::getJobtype();
-    settings::GeneralSettings::setJobtype(JobType::QMMM_MD);
-
     molsys::SimulationBox simBox;
     auto                  qmAtom1 = std::make_shared<molsys::Atom>();
     auto                  qmAtom2 = std::make_shared<molsys::Atom>();
     auto                  mmAtom  = std::make_shared<molsys::Atom>();
 
-    qmAtom1->setForce({3.0, 0.0, 0.0});
-    qmAtom2->setForce({1.0, 0.0, 0.0});
+    qmAtom1->setForce(
+        {3.0 * kcal_per_mol / angstrom,
+         0.0 * kcal_per_mol / angstrom,
+         0.0 * kcal_per_mol / angstrom}
+    );
+    qmAtom2->setForce(
+        {1.0 * kcal_per_mol / angstrom,
+         0.0 * kcal_per_mol / angstrom,
+         0.0 * kcal_per_mol / angstrom}
+    );
     mmAtom->setActive(false);
 
     simBox.addAtom(qmAtom1);
@@ -850,20 +929,18 @@ TEST_F(TestSimulationBox, removeNetForceTouchesOnlyQMAtoms)
     simBox.removeNetForce();
 
     EXPECT_VECTOR_NEAR(
-        qmAtom1->getForce(),
+        qmAtom1->getForce().numerical_value_in(kcal_per_mol / angstrom),
         linalg::Vec3D({1.0, 0.0, 0.0}),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
-        qmAtom2->getForce(),
+        qmAtom2->getForce().numerical_value_in(kcal_per_mol / angstrom),
         linalg::Vec3D({-1.0, 0.0, 0.0}),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
-        mmAtom->getForce(),
+        mmAtom->getForce().numerical_value_in(kcal_per_mol / angstrom),
         linalg::Vec3D({0.0, 0.0, 0.0}),
         1e-10
     );
-
-    settings::GeneralSettings::setJobtype(jobtype);
 }

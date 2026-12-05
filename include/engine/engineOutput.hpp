@@ -29,12 +29,16 @@
 #include <optional>
 #include <vector>
 
+#include "aseTrajOutput.hpp"
 #include "boxOutput.hpp"
 #include "energyOutput.hpp"
+#include "extxyzOutput.hpp"
+#include "h5mdOutput.hpp"
 #include "infoOutput.hpp"
 #include "logOutput.hpp"
 #include "momentumOutput.hpp"
 #include "optOutput.hpp"
+#include "plainTrajectoryOutput.hpp"
 #include "referencesOutput.hpp"
 #include "ringPolymerEnergyOutput.hpp"
 #include "ringPolymerRestartFileOutput.hpp"
@@ -44,7 +48,7 @@
 #include "stdoutOutput.hpp"
 #include "stressOutput.hpp"
 #include "timingsOutput.hpp"
-#include "trajectoryOutput.hpp"
+#include "trajOutput.hpp"
 #include "virialOutput.hpp"
 
 namespace configurator
@@ -77,35 +81,32 @@ namespace engine
        private:
         mstd::ConstRef<OutputFileSettings> _outputFileSettings;
 
-        std::unique_ptr<out::EnergyOutput> _energyOutput;
-        std::unique_ptr<out::EnergyOutput> _instantEnergyOutput;
-        std::unique_ptr<out::InfoOutput>   _infoOutput;
+        out::EnergyOutput _energyOutput;
+        out::EnergyOutput _instantEnergyOutput;
+        out::InfoOutput   _infoOutput;
+        out::TrajOutput   _trajOutput;
 
-        std::unique_ptr<out::TrajectoryOutput> _xyzOutput;
-        std::unique_ptr<out::TrajectoryOutput> _xyzHybridCenterOutput;
-        std::unique_ptr<out::TrajectoryOutput> _velOutput;
-        std::unique_ptr<out::TrajectoryOutput> _forceOutput;
-        std::unique_ptr<out::TrajectoryOutput> _chargeOutput;
-        std::unique_ptr<out::RstFileOutput>    _rstFileOutput;
+        out::PlainTrajectoryOutput _xyzHybridCenterOutput;
+        out::RstFileOutput         _rstFileOutput;
 
-        std::unique_ptr<out::LogOutput>    _logOutput;
-        std::unique_ptr<out::StdoutOutput> _stdoutOutput;
+        out::LogOutput    _logOutput;
+        out::StdoutOutput _stdoutOutput;
 
-        std::unique_ptr<out::MomentumOutput> _momentumOutput;
-        std::unique_ptr<out::VirialOutput>   _virialOutput;
-        std::unique_ptr<out::StressOutput>   _stressOutput;
-        std::unique_ptr<out::BoxFileOutput>  _boxFileOutput;
+        out::MomentumOutput _momentumOutput;
+        out::VirialOutput   _virialOutput;
+        out::StressOutput   _stressOutput;
+        out::BoxFileOutput  _boxFileOutput;
 
-        std::unique_ptr<out::OptOutput> _optOutput;
+        out::OptOutput _optOutput;
 
-        std::unique_ptr<out::RingPolymerRestartFileOutput> _rpmdRstFileOutput;
-        std::unique_ptr<out::RingPolymerTrajectoryOutput>  _rpmdXyzOutput;
-        std::unique_ptr<out::RingPolymerTrajectoryOutput>  _rpmdVelOutput;
-        std::unique_ptr<out::RingPolymerTrajectoryOutput>  _rpmdForceOutput;
-        std::unique_ptr<out::RingPolymerTrajectoryOutput>  _rpmdChargeOutput;
-        std::unique_ptr<out::RingPolymerEnergyOutput>      _rpmdEnergyOutput;
+        out::RingPolymerRestartFileOutput _rpmdRstFileOutput;
+        out::RingPolymerTrajectoryOutput  _rpmdXyzOutput;
+        out::RingPolymerTrajectoryOutput  _rpmdVelOutput;
+        out::RingPolymerTrajectoryOutput  _rpmdForceOutput;
+        out::RingPolymerTrajectoryOutput  _rpmdChargeOutput;
+        out::RingPolymerEnergyOutput      _rpmdEnergyOutput;
 
-        std::unique_ptr<out::TimingsOutput> _timingsOutput;
+        out::TimingsOutput _timingsOutput;
 
         references::ReferencesOutput _referencesOutput;
 
@@ -143,11 +144,13 @@ namespace engine
         void writeVelFile(const out::Frame &, size_t);
         void writeForceFile(const out::Frame &, size_t);
         void writeChargeFile(const out::Frame &, size_t);
-        void writeRstFile(const out::Frame &, size_t);
+        void writeRstFile(const out::Frame &, size_t, const Time &finalTime);
         void writeFrame(
             const molsys::SimulationBox &,
             const thermostat::Thermostat &,
-            size_t
+            size_t                     step,
+            const EnergyPerMol        &potentialEnergy,
+            const std::optional<Time> &finalTime
         );
         void waitForFrames();
 
@@ -192,15 +195,12 @@ namespace engine
          * standard getter methods *
          ***************************/
 
-        [[nodiscard]] out::EnergyOutput     &getEnergyOutput();
-        [[nodiscard]] out::EnergyOutput     &getInstantEnergyOutput();
-        [[nodiscard]] out::TrajectoryOutput &getXyzOutput();
-        [[nodiscard]] out::TrajectoryOutput &getXyzHybridCenterOutput();
-        [[nodiscard]] out::TrajectoryOutput &getVelOutput();
-        [[nodiscard]] out::TrajectoryOutput &getForceOutput();
-        [[nodiscard]] out::TrajectoryOutput &getChargeOutput();
-        [[nodiscard]] out::RstFileOutput    &getRstFileOutput();
-        [[nodiscard]] out::InfoOutput       &getInfoOutput();
+        [[nodiscard]] out::EnergyOutput          &getEnergyOutput();
+        [[nodiscard]] out::EnergyOutput          &getInstantEnergyOutput();
+        [[nodiscard]] out::TrajOutput            &getTrajOutput();
+        [[nodiscard]] out::PlainTrajectoryOutput &getXyzHybridCenterOutput();
+        [[nodiscard]] out::RstFileOutput         &getRstFileOutput();
+        [[nodiscard]] out::InfoOutput            &getInfoOutput();
 
         [[nodiscard]] out::LogOutput    &getLogOutput();
         [[nodiscard]] out::StdoutOutput &getStdoutOutput();
@@ -229,7 +229,12 @@ namespace engine
 
        private:
         void _startFrameWriter(std::size_t nAtoms);
-        void _writeFrame(const out::Frame &, size_t step, bool metadata);
+        void _writeFrame(
+            const out::Frame          &frame,
+            size_t                     step,
+            bool                       metadata,
+            const std::optional<Time> &finalTime
+        );
     };
 
 }   // namespace engine

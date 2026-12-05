@@ -24,13 +24,15 @@
 
 #include <format>
 
-#include "constants.hpp"
+#include "constraintSettings.hpp"
+#include "constraints.hpp"
 #include "exceptions.hpp"
 #include "frame.hpp"
 #include "globalTimer.hpp"
 #include "interrupt.hpp"
 #include "outputFileSettings.hpp"
-#include "progressbar.hpp"
+#include "simulationBox.hpp"
+#include "terminalProgressBar.hpp"
 #include "timingsSettings.hpp"
 
 namespace engine
@@ -41,17 +43,21 @@ namespace engine
      */
     void OptEngine::run()
     {
-        _evaluator->evaluate();
-        _optimizer->updateHistory();
+        get_simulationBox().updateOldPositions();
+        get_constraints().applyShakeToPositions(get_simulationBox());
+        _evaluate();
 
-        _setNSteps(_optimizer->getNEpochs());
+        const auto nEpochs = getSettings().timings.get_numberOfSteps();
 
         const auto &outputFileSettings = getSettings().outputFiles;
-        writeOutput(outputFileSettings);
+        writeOutput(
+            getSettings().generalSettings.getJobtype(),
+            outputFileSettings
+        );
 
-        progressbar bar(static_cast<int>(_getNSteps()), true, std::cout);
+        utilities::TerminalProgressBar bar(static_cast<int>(nEpochs));
 
-        for (size_t i = 0; i < _getNSteps(); ++i)
+        for (size_t i = 0; i < nEpochs; ++i)
         {
             utilities::throwIfInterrupted();
 
@@ -59,25 +65,34 @@ namespace engine
 
             takeStep();
 
-            if (_converged || _optStopped)
+            if (_optStopped)
+            {
                 break;
+            }
 
-            writeOutput(outputFileSettings);
+            writeOutput(
+                getSettings().generalSettings.getJobtype(),
+                outputFileSettings
+            );
             deleteTmpFiles();
+
+            if (_converged)
+            {
+                break;
+            }
         }
 
-        throwOnFailure(
-            _converged,
+        throwIfStopped(
             _optStopped,
             getStep(),
-            _optimizer->getNEpochs(),
+            nEpochs,
             _learningRateStrategy->getErrorMessages()
         );
 
         timings::GlobalTimer::get().stopSimulationTimer();
 
         const auto elapsedTime =
-            timings::GlobalTimer::get().calculateElapsedTime() * MS_TO_S;
+            timings::GlobalTimer::get().calculateElapsedTime();
 
         getEngineOutput().writeTimingsFile();
 
@@ -92,6 +107,50 @@ namespace engine
             getLogOutput().writeEndedNormally(elapsedTime);
             out::StdoutOutput::writeEndedNormally(elapsedTime);
         }
+        else
+        {
+            const auto msg = notConvergedMessage(nEpochs);
+
+            getLogOutput().writeOptWarning(msg);
+            out::StdoutOutput::writeOptWarning(msg);
+        }
+    }
+
+    /**
+     * @brief throw if the learning rate strategy stopped the optimization
+     *
+     * @param optStopped whether the learning rate strategy stopped the run
+     * @param step the step at which the run ended
+     * @param nEpochs the maximum number of epochs
+     * @param errorMessages the errors of the learning rate strategy
+     *
+     * @throw exc::OptException listing the errors if the run was stopped
+     */
+    void OptEngine::throwIfStopped(
+        bool                            optStopped,
+        size_t                          step,
+        size_t                          nEpochs,
+        const std::vector<std::string> &errorMessages
+    )
+    {
+        if (!optStopped)
+        {
+            return;
+        }
+
+        auto msg = std::format(
+            "Optimizer stopped after {} epochs out of {}. The following "
+            "error messages were raised:\n",
+            step,
+            nEpochs
+        );
+
+        for (size_t i = 0; i < errorMessages.size(); ++i)
+        {
+            msg += std::format("{}) {}\n", i + 1, errorMessages[i]);
+        }
+
+        throw exc::OptException(msg);
     }
 
     /**
@@ -114,31 +173,27 @@ namespace engine
         const std::vector<std::string> &errorMessages
     )
     {
-        if (optStopped)
-        {
-            auto msg = std::format(
-                "Optimizer stopped after {} epochs out of {}. The following "
-                "error "
-                "messages were raised:\n",
-                step,
-                nEpochs
-            );
-
-            for (size_t i = 0; i < errorMessages.size(); ++i)
-                msg += std::format("{}) {}\n", i + 1, errorMessages[i]);
-
-            throw exc::OptException(msg);
-        }
+        throwIfStopped(optStopped, step, nEpochs, errorMessages);
 
         if (!converged)
         {
-            throw exc::OptException(
-                std::format(
-                    "Optimizer did not converge after {} epochs.",
-                    nEpochs
-                )
-            );
+            throw exc::OptException(notConvergedMessage(nEpochs));
         }
+    }
+
+    /**
+     * @brief the message for a run that reached nEpochs without converging
+     *
+     * @param nEpochs the maximum number of epochs
+     *
+     * @return std::string
+     */
+    std::string OptEngine::notConvergedMessage(size_t nEpochs)
+    {
+        return std::format(
+            "Optimizer did not converge after {} epochs.",
+            nEpochs
+        );
     }
 
     /**
@@ -146,17 +201,21 @@ namespace engine
      */
     void OptEngine::takeStep()
     {
-        _optimizer->update(_learningRateStrategy->getLearningRate(), getStep());
+        _optimizer->update(
+            _learningRateStrategy->getLearningRate(),
+            getStep(),
+            get_simulationBox()
+        );
+        get_constraints().applyShakeToPositions(get_simulationBox());
 
-        _evaluator->evaluate();
-
-        _optimizer->updateHistory();
+        _evaluate();
 
         _converged = _optimizer->hasConverged();
 
         if (!_converged)
         {
-            _learningRateStrategy->updateLearningRate(getStep(), _getNSteps());
+            const auto nEpochs = getSettings().timings.get_numberOfSteps();
+            _learningRateStrategy->updateLearningRate(getStep(), nEpochs);
 
             if (!_learningRateStrategy->getErrorMessages().empty())
                 _optStopped = true;
@@ -169,7 +228,7 @@ namespace engine
                     "Updating learning rate did raise "
                     "the following warnings in epoch {} out of {}:",
                     getStep(),
-                    _optimizer->getNEpochs()
+                    nEpochs
                 );
                 getLogOutput().writeOptWarning(headerMessage);
                 out::StdoutOutput::writeOptWarning(headerMessage);
@@ -186,39 +245,72 @@ namespace engine
     }
 
     /**
+     * @brief evaluate the forces and add the energy to the optimizer history
+     *
+     * @details with SHAKE or M-SHAKE the forces are projected onto the
+     * constraint surface, so the convergence checks see the constrained forces
+     */
+    void OptEngine::_evaluate()
+    {
+        _evaluator->evaluate(
+            get_physicalData(),
+            get_simulationBox(),
+            get_intraNonBonded()
+        );
+
+        if (getSettings().constraintSettings.isShakeLikeActive())
+        {
+            get_constraints().calculateConstraintBondRefs(get_simulationBox());
+            get_constraints().projectForces(get_simulationBox());
+        }
+
+        _optimizer->updateHistory(
+            get_physicalData().getTotalEnergy(),
+            get_simulationBox()
+        );
+    }
+
+    /**
      * @brief Writes output files.
      *
      * @details output files are written if the step is a multiple of the output
      * frequency.
      *
      */
-    void OptEngine::writeOutput(const OutputFileSettings &outputSettings)
+    void OptEngine::writeOutput(
+        JobType /*jobType*/,
+        const OutputFileSettings &outputSettings
+    )
     {
-        const auto outputFreq = outputSettings.getOutputFrequency();
-        const auto step0      = settings::TimingsSettings::getStepCount();
-        const auto effStep    = getStep() + step0;
+        _writeOutput(
+            outputSettings,
+            getSettings().timings.get_startingStepCount()
+        );
+    }
+
+    /**
+     * @brief Writes output files.
+     *
+     * @details output files are written if the step is a multiple of the output
+     * frequency.
+     *
+     */
+    void OptEngine::_writeOutput(
+        const OutputFileSettings &outputSettings,
+        size_t                    startingStepCount
+    )
+    {
+        const auto outputFreq = outputSettings.get_outputFrequency();
+        const auto effStep    = getStep() + startingStepCount;
 
         if (0 == getStep() % outputFreq)
         {
-            const out::Frame frame{getSimulationBox()};
+            const out::Frame frame{get_simulationBox()};
 
             getEngineOutput().writeXyzFile(frame, effStep);
             getEngineOutput().writeForceFile(frame, effStep);
-            getEngineOutput().writeOptRstFile(getSimulationBox(), effStep);
+            getEngineOutput().writeOptRstFile(get_simulationBox(), effStep);
             getEngineOutput().writeOptFile(getStep(), *_optimizer);
-
-            // getEngineOutput().writeVirialFile(
-            //     effStep,
-            //     getPhysicalData()
-            // );   // use physicalData instead of averagePhysicalData
-
-            // getEngineOutput().writeStressFile(
-            //     effStep,
-            //     getPhysicalData()
-            // );   // use physicalData instead of averagePhysicalData
-
-            // getEngineOutput().writeBoxFile(effStep,
-            // _simulationBox->getBox());
         }
 
         // NOTE:
@@ -229,14 +321,14 @@ namespace engine
         // problem - could also be a feature and not a bug
         timings::GlobalTimer::get().stopAndRestartSimulationTimer();
 
-        getPhysicalData().setLoopTime(
+        get_physicalData().set_loopTime(
             timings::GlobalTimer::get().calculateLoopTime()
         );
-        getAveragePhysicalData().updateAverages(getPhysicalData());
+        get_averagePhysicalData().updateAverages(get_physicalData());
 
         if (0 == getStep() % outputFreq)
         {
-            getAveragePhysicalData().makeAverages(
+            get_averagePhysicalData().makeAverages(
                 static_cast<double>(outputFreq)
             );
 
@@ -244,19 +336,19 @@ namespace engine
 
             getEngineOutput().writeEnergyFile(
                 effStep,
-                getAveragePhysicalData(),
+                get_averagePhysicalData(),
                 getSettings()
             );
             getEngineOutput().getInfoOutput().write(
                 effStepDouble,
-                getAveragePhysicalData(),
+                get_averagePhysicalData(),
                 getSettings()
             );
 
-            getAveragePhysicalData() = physicalData::PhysicalData();
+            get_averagePhysicalData() = physicalData::PhysicalData();
         }
 
-        getPhysicalData().reset();
+        get_physicalData().reset();
     }
 
     /***************************
@@ -311,7 +403,7 @@ namespace engine
      * @brief get the optimizer
      *
      */
-    opt::Optimizer &OptEngine::getOptimizer() { return *_optimizer; }
+    opt::Optimizer &OptEngine::get_optimizer() { return *_optimizer; }
 
     /**
      * @brief get the learning rate strategy
@@ -369,27 +461,6 @@ namespace engine
     std::shared_ptr<opt::Evaluator> OptEngine::getSharedEvaluator()
     {
         return _evaluator;
-    }
-
-    /**
-     * @brief get the old physical data reference
-     *
-     * @return PhysicalData&
-     */
-    physicalData::PhysicalData &OptEngine::getPhysicalDataOld()
-    {
-        return *_physicalDataOld;
-    }
-
-    /**
-     * @brief get the shared old physical data reference
-     *
-     * @return SharedPhysicalData&
-     */
-    std::shared_ptr<physicalData::PhysicalData> OptEngine::
-        getSharedPhysicalDataOld()
-    {
-        return _physicalDataOld;
     }
 
     /**

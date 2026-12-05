@@ -39,6 +39,7 @@ namespace physicalData
 }   // namespace physicalData
 
 class ManostatSettings;   // forward declaration
+class GeneralSettings;    // forward declaration for GeneralSettings
 
 namespace manostat
 {
@@ -66,15 +67,19 @@ namespace manostat
 
         virtual void applyManostat(
             molsys::SimulationBox &,
-            physicalData::PhysicalData &
+            physicalData::PhysicalData &,
+            const Temperature &targetTemperature,
+            const Time        &timeStep,
+            const Distance    &coulombRadiusCutoff
         );
 
         static void rotateMu(QuantityTensor3D &mu);
 
        protected:
         static void _validateScaling(
-            const molsys::SimulationBox &,
-            const QuantityTensor3D &
+            const molsys::SimulationBox &simulationBox,
+            const QuantityTensor3D      &mu,
+            const Distance              &coulombRadiusCutoff
         );
 
         [[nodiscard]]
@@ -96,7 +101,11 @@ namespace manostat
         const ManostatSettings &_getSettings() const;
 
        private:
-        static void _validateCandidate(molsys::Box &, const QuantityTensor3D &);
+        static void _validateCandidate(
+            molsys::Box            &candidate,
+            const QuantityTensor3D &mu,
+            const Distance         &coulombRadiusCutoff
+        );
     };
 
 }   // namespace manostat

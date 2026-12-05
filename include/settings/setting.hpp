@@ -23,8 +23,36 @@
 #ifndef SETTINGS__SETTING_HPP
 #define SETTINGS__SETTING_HPP
 
+#include <cstdint>
 #include <mstd/types.hpp>
 #include <optional>
+
+#define SETTING_GETTER(name)                 \
+    [[nodiscard]] decltype(auto) get##name() \
+        const noexcept(noexcept(name.get())) \
+    {                                        \
+        return name.get();                   \
+    }
+
+#define SETTING_SETTER_BY_USER(name)                                        \
+    void set##name##ByUser(                                                 \
+        ::mstd::detail::getter_t<std::remove_cvref_t<decltype(name.get())>> \
+            value                                                           \
+    ) noexcept(noexcept(name.setByUser(value)))                             \
+    {                                                                       \
+        name.setByUser(value);                                              \
+    }
+
+#define SETTING_IS_SET_BY_USER(name)                 \
+    [[nodiscard]] bool is##name##SetByUser()         \
+        const noexcept(noexcept(name.isSetByUser())) \
+    {                                                \
+        return name.isSetByUser();                   \
+    }
+
+#define SETTING_GETTER_AND_SETTER_BY_USER(name) \
+    SETTING_GETTER(name)                        \
+    SETTING_SETTER_BY_USER(name)
 
 /**
  * @brief A template class representing a configurable setting.
@@ -35,7 +63,7 @@
  * generate meaningful error messages when the setting is not set and no default
  * is available.
  */
-template <typename T, mstd::Tag Name = mstd::Tag("Settings")>
+template <typename T, mstd::Tag Name>
 class Setting
 {
    public:

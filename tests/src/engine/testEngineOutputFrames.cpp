@@ -23,6 +23,8 @@
 #include <gtest/gtest.h>
 
 #include <cstddef>
+#include <cstdint>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <memory>
@@ -31,12 +33,16 @@
 
 #include "atom.hpp"
 #include "engineOutput.hpp"
+#include "enums/rstMetaData.hpp"
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "outputFileSettings.hpp"
 #include "referenceSettings.hpp"
 #include "simulationBox.hpp"
 #include "thermostat.hpp"
+#include "units.hpp"
+#include "vector3d.hpp"
+#include "version.hpp"
 
 namespace
 {
@@ -44,7 +50,9 @@ namespace
     {
         molsys::SimulationBox simulationBox;
         simulationBox.setBox(
-            molsys::OrthorhombicBox{{10.0, 10.0, 10.0}},
+            molsys::OrthorhombicBox{
+                {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+            },
             false
         );
 
@@ -55,9 +63,13 @@ namespace
             auto       atom = std::make_shared<molsys::Atom>();
             const auto x    = static_cast<double>(i) + 1.0;
             atom->setName(i == 0 ? "O" : "H");
-            atom->setPosition({x, 2.0 * x, 3.0 * x});
-            atom->setVelocity({0.1 * x, 0.0, 0.0});
-            atom->setForce({0.0, -x, 0.0});
+            atom->setPosition(
+                {x * angstrom, 2.0 * x * angstrom, 3.0 * x * angstrom}
+            );
+            atom->setVelocity(linalg::Vec3D{0.1 * x, 0.0, 0.0} * angstrom / s);
+            atom->setForce(
+                linalg::Vec3D{0.0, -x, 0.0} * kcal_per_mol / angstrom
+            );
             molecule.addAtom(atom);
             simulationBox.addAtom(atom);
         }
@@ -75,39 +87,52 @@ namespace
         return content.str();
     }
 
-    // writes 3 frames with async output on or off; returns the files' content
-    std::string writeFrames(const bool async)
+    // writes 3 frames with async output on or off, as xyz files or one
+    // extxyz file; returns the files' content
+    std::string writeFrames(bool async, bool extxyz)
     {
         const std::string prefix =
-            async ? "engineOutputAsync" : "engineOutputSync";
+            std::string(async ? "engineOutputAsync" : "engineOutputSync") +
+            (extxyz ? "Ext" : "");
 
         OutputFileSettings outputFileSettings;
-        outputFileSettings.setAsyncOutputByUser(async);
+        outputFileSettings.set_asyncOutputByUser(async);
+        outputFileSettings.set_filePrefixByUser(prefix);
+        outputFileSettings.set_overwriteOutputFilesByUser(true);
+        outputFileSettings.set_trajFormatByUser(
+            extxyz ? TrajectoryFormat::EXTXYZ : TrajectoryFormat::XYZ
+        );
+        outputFileSettings.finalize(JobType::MM_MD, true);
         const ReferenceSettings referenceSettings;
 
         std::string content;
 
         {
             engine::EngineOutput output{outputFileSettings, referenceSettings};
-            output.getXyzOutput().setFilename(prefix + ".xyz", true);
-            output.getVelOutput().setFilename(prefix + ".vel", true);
-            output.getForceOutput().setFilename(prefix + ".force", true);
-            output.getChargeOutput().setFilename(prefix + ".chrg", true);
-            output.getRstFileOutput().setFilename(prefix + ".rst", true);
 
             const auto                   simulationBox = makeSimulationBox();
             const thermostat::Thermostat thermostat{};
 
             for (std::size_t step = 1; step <= 3; ++step)
-                output.writeFrame(simulationBox, thermostat, step);
+            {
+                output.writeFrame(
+                    simulationBox,
+                    thermostat,
+                    step,
+                    -1.5 * static_cast<double>(step) * kcal_per_mol,
+                    100 * fs
+                );
+            }
 
             output.waitForFrames();
         }
 
-        for (const auto *suffix : {".xyz", ".vel", ".force", ".chrg", ".rst"})
+        for (const auto *suffix :
+             {".xyz", ".vel", ".force", ".chrg", ".rst", ".extxyz"})
         {
-            content += readFile(prefix + suffix);
-            std::filesystem::remove(prefix + suffix);
+            const auto name  = prefix + suffix;
+            content         += std::string(suffix) + ":" + readFile(name);
+            std::filesystem::remove(name);
         }
 
         return content;
@@ -116,10 +141,80 @@ namespace
 
 TEST(TestEngineOutputFrames, asyncAndSyncWriteTheSameFiles)
 {
-    const auto sync = writeFrames(false);
+    for (const bool extxyz : {false, true})
+    {
+        const auto sync = writeFrames(false, extxyz);
 
-    EXPECT_FALSE(sync.empty());
-    EXPECT_EQ(writeFrames(true), sync);
+        EXPECT_FALSE(sync.empty());
+        EXPECT_EQ(writeFrames(true, extxyz), sync);
+    }
+}
+
+TEST(TestEngineOutputFrames, extxyzReplacesTheXyzFiles)
+{
+    const auto content = writeFrames(false, true);
+
+    // the xyz, vel, force and chrg files are never created, so they read as
+    // empty and are followed by the restart file, which starts with its
+    // metadata line
+    EXPECT_NE(
+        content.find(
+            std::string(".xyz:.vel:.force:.chrg:.rst:") +
+            RestartFileMetaDataKeyWord + " " +
+            RestartFileMetaDataMeta::toString(RestartFileMetaData::Version) +
+            " " + CURRENT_VERSION.to_string() + "\nStep"
+        ),
+        std::string::npos
+    );
+    EXPECT_NE(content.find("units=pq"), std::string::npos);
+}
+
+TEST(TestEngineOutputFrames, aseTrajReplacesTheXyzFiles)
+{
+    const std::string prefix = "engineOutputAse";
+
+    OutputFileSettings outputFileSettings;
+    outputFileSettings.set_asyncOutputByUser(false);
+    outputFileSettings.set_filePrefixByUser(prefix);
+    outputFileSettings.set_overwriteOutputFilesByUser(true);
+    outputFileSettings.set_trajFormatByUser(TrajectoryFormat::ASE);
+    outputFileSettings.finalize(JobType::MM_MD, true);
+    const ReferenceSettings referenceSettings;
+
+    {
+        engine::EngineOutput output{outputFileSettings, referenceSettings};
+
+        const auto                   simulationBox = makeSimulationBox();
+        const thermostat::Thermostat thermostat{};
+
+        for (std::size_t step = 1; step <= 3; ++step)
+        {
+            output.writeFrame(
+                simulationBox,
+                thermostat,
+                step,
+                -1.5 * kcal_per_mol,
+                100 * fs
+            );
+        }
+
+        output.waitForFrames();
+    }
+
+    const auto   content = readFile(prefix + ".ase.traj");
+    std::int64_t nItems  = 0;
+    std::memcpy(&nItems, content.substr(32, 8).data(), sizeof(nItems));
+
+    EXPECT_EQ(nItems, 3);
+    EXPECT_NE(content.find(R"("info": {"step": 3}})"), std::string::npos);
+
+    for (const auto *suffix : {".xyz", ".vel", ".force", ".chrg"})
+    {
+        EXPECT_FALSE(std::filesystem::exists(prefix + suffix)) << suffix;
+    }
+
+    std::filesystem::remove(prefix + ".ase.traj");
+    std::filesystem::remove(prefix + ".rst");
 }
 
 TEST(TestEngineOutputFrames, asyncOutputFitsInHalfOfTheMemory)

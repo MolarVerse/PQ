@@ -28,6 +28,7 @@
 #include "engine.hpp"
 #include "hybridConfigurator.hpp"
 #include "integrator.hpp"
+#include "kinetics.hpp"
 #include "manostat.hpp"
 #include "momentumOutput.hpp"
 #include "outputFileSettings.hpp"
@@ -37,7 +38,6 @@
 #include "ringPolymerTrajectoryOutput.hpp"
 #include "stressOutput.hpp"
 #include "thermostat.hpp"
-#include "trajectoryOutput.hpp"
 #include "virialOutput.hpp"
 
 namespace engine
@@ -50,8 +50,9 @@ namespace engine
     class MDEngine : public Engine
     {
        private:
-        resetKinetics::ResetKinetics     _resetKinetics;
-        configurator::HybridConfigurator _configurator{};
+        kinetics::ResetKinetics          _resetKinetics;
+        kinetics::Kinetics               _kinetics;
+        configurator::HybridConfigurator _configurator;
 
         std::unique_ptr<integrator::Integrator> _integrator;
         std::unique_ptr<thermostat::Thermostat> _thermostat;
@@ -62,7 +63,16 @@ namespace engine
         ~MDEngine() override = default;
 
         void run() override;
-        void writeOutput(const OutputFileSettings &outputSettings) override;
+        void writeOutput(
+            JobType                   jobType,
+            const OutputFileSettings &outputSettings
+        ) override;
+        void writeOutput(
+            JobType                   jobType,
+            const OutputFileSettings &outputSettings,
+            const Time               &timeStep,
+            size_t                    startingStepCount
+        );
         virtual void takeStep();
 
         void takeStepBeforeForces();
@@ -77,27 +87,23 @@ namespace engine
 
         template <typename T>
         void makeIntegrator(T integrator);
-        template <typename T>
-        void makeThermostat(T thermostat);
-        template <typename T>
-        void makeManostat(T manostat);
+        template <typename T, typename... Args>
+        void makeThermostat(Args &&...args);
 
         /***************************
          * standard getter methods *
          ***************************/
 
-        [[nodiscard]] resetKinetics::ResetKinetics &getResetKinetics();
-        [[nodiscard]] integrator::Integrator       &getIntegrator();
-        [[nodiscard]] thermostat::Thermostat       &getThermostat();
-        [[nodiscard]] manostat::Manostat           &getManostat();
-        [[nodiscard]] out::EnergyOutput            &getInstantEnergyOutput();
-        [[nodiscard]] out::MomentumOutput          &getMomentumOutput();
-        [[nodiscard]] out::TrajectoryOutput        &getXyzHybridCenterOutput();
-        [[nodiscard]] out::TrajectoryOutput        &getVelOutput();
-        [[nodiscard]] out::TrajectoryOutput        &getChargeOutput();
-        [[nodiscard]] out::VirialOutput            &getVirialOutput();
-        [[nodiscard]] out::StressOutput            &getStressOutput();
-        [[nodiscard]] out::BoxFileOutput           &getBoxFileOutput();
+        [[nodiscard]] kinetics::ResetKinetics    &getResetKinetics();
+        [[nodiscard]] integrator::Integrator     &getIntegrator();
+        [[nodiscard]] thermostat::Thermostat     &getThermostat();
+        [[nodiscard]] manostat::Manostat         &getManostat();
+        [[nodiscard]] out::EnergyOutput          &getInstantEnergyOutput();
+        [[nodiscard]] out::MomentumOutput        &getMomentumOutput();
+        [[nodiscard]] out::PlainTrajectoryOutput &getXyzHybridCenterOutput();
+        [[nodiscard]] out::VirialOutput          &getVirialOutput();
+        [[nodiscard]] out::StressOutput          &getStressOutput();
+        [[nodiscard]] out::BoxFileOutput         &getBoxFileOutput();
 
         [[nodiscard]]
         out::RingPolymerRestartFileOutput &getRingPolymerRstFileOutput();
@@ -116,7 +122,11 @@ namespace engine
         [[nodiscard]]
         configurator::HybridConfigurator &_getHybridConfigurator();
         [[nodiscard]]
-        configurator::HybridConfigurator const &_getHybridConfigurator() const;
+        const configurator::HybridConfigurator &_getHybridConfigurator() const;
+        [[nodiscard]]
+        kinetics::Kinetics &_getKinetics();
+        [[nodiscard]]
+        const kinetics::Kinetics &_getKinetics() const;
     };
 }   // namespace engine
 

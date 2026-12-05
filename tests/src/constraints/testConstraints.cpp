@@ -24,11 +24,19 @@
 
 #include <gtest/gtest.h>
 
+#include <cstddef>
+#include <memory>
+#include <numbers>
+#include <utility>
+#include <vector>
+
 #include "exceptions.hpp"
 #include "gmock/gmock.h"
+#include "mShakeReference.hpp"
+#include "moleculeType.hpp"
 #include "testSettings.hpp"
 #include "throwWithMessage.hpp"
-#include "timingsSettings.hpp"
+#include "unit_types.hpp"
 #include "units.hpp"
 
 /**
@@ -40,11 +48,11 @@ TEST_F(TestConstraints, calcRefBondLengths)
     _constraints->calculateConstraintBondRefs(*_box);
     EXPECT_EQ(
         _constraints->getBondConstraints()[0].getShakeDistanceRef(),
-        linalg::Vec3D(0.0, -1.0, -2.0)
+        linalg::Vec3D(0.0, -1.0, -2.0) * angstrom
     );
     EXPECT_EQ(
         _constraints->getBondConstraints()[1].getShakeDistanceRef(),
-        linalg::Vec3D(1.0, -2.0, -3.0)
+        linalg::Vec3D(1.0, -2.0, -3.0) * angstrom
     );
 }
 
@@ -56,21 +64,19 @@ TEST_F(TestConstraints, applyShakeConverged)
 {
     const auto settings =
         testSettings::make<ConstraintSettings>()
-            .with(&ConstraintSettings::setShakeMaxIterByUser, 1000)
-            .with(&ConstraintSettings::setShakeToleranceByUser, 1.0e-8)
+            .with(&ConstraintSettings::set_shakeMaxIterByUser, 1000)
+            .with(&ConstraintSettings::set_shakeToleranceByUser, 1.0e-8)
             .apply([](auto &config) { config.activateShakeByUser(); })
             .build();
     constraints::Constraints constraints(settings);
     _addDefaultBondConstraints(constraints);
     constraints.calculateConstraintBondRefs(*_box);
 
-    settings::TimingsSettings::setTimeStep(2.0 * fs);
+    EXPECT_NO_THROW(constraints.applyShake(*_box, 2.0 * fs));
 
-    EXPECT_NO_THROW(constraints.applyShake(*_box));
-
-    const auto mol = _box->getMolecules()[0];
+    const auto molecule = _box->getMolecules()[0];
     EXPECT_THAT(
-        mol.getAtomPosition(AtomIndex{0}),
+        molecule.getAtomPosition(AtomIndex{0}).numerical_value_in(angstrom),
         testing::ElementsAre(
             testing::DoubleNear(1.0, 1e-5),
             testing::DoubleNear(1.23167, 1e-5),
@@ -78,7 +84,7 @@ TEST_F(TestConstraints, applyShakeConverged)
         )
     );
     EXPECT_THAT(
-        mol.getAtomPosition(AtomIndex{1}),
+        molecule.getAtomPosition(AtomIndex{1}).numerical_value_in(angstrom),
         testing::ElementsAre(
             testing::DoubleNear(1.0, 1e-5),
             testing::DoubleNear(1.76833, 1e-5),
@@ -87,7 +93,7 @@ TEST_F(TestConstraints, applyShakeConverged)
     );
 
     EXPECT_THAT(
-        mol.getAtomVelocity(AtomIndex{0}),
+        molecule.getAtomVelocity(AtomIndex{0}).numerical_value_in(angstrom / s),
         testing::ElementsAre(
             testing::DoubleNear(0.0, 1e10),
             testing::DoubleNear(1.15836e14, 1e10),
@@ -95,13 +101,297 @@ TEST_F(TestConstraints, applyShakeConverged)
         )
     );
     EXPECT_THAT(
-        mol.getAtomVelocity(AtomIndex{1}),
+        molecule.getAtomVelocity(AtomIndex{1}).numerical_value_in(angstrom / s),
         testing::ElementsAre(
             testing::DoubleNear(1.0, 1e10),
             testing::DoubleNear(1.0 - 1.15836e14, 1e10),
             testing::DoubleNear(1.0 - 2.31672e14, 1e10)
         )
     );
+}
+
+TEST_F(TestConstraints, applyShakeToPositionsKeepsVelocities)
+{
+    const auto settings =
+        testSettings::make<ConstraintSettings>()
+            .apply([](auto &config) { config.activateShakeByUser(); })
+            .build();
+    constraints::Constraints constraints(settings);
+
+    auto  simulationBox = _makeDimerBox();
+    auto *molecule      = simulationBox->getMolecules().data();
+    constraints.addBondConstraint(
+        constraints::BondConstraint(
+            molecule,
+            molecule,
+            AtomIndex{0},
+            AtomIndex{1},
+            1.0 * angstrom
+        )
+    );
+    constraints.calculateConstraintBondRefs(*simulationBox);
+
+    constraints.applyShakeToPositions(*simulationBox);
+
+    const auto distance = norm(
+        molecule->getAtomPosition(AtomIndex{1}) -
+        molecule->getAtomPosition(AtomIndex{0})
+    );
+    EXPECT_NEAR(distance.numerical_value_in(angstrom), 1.0, 1e-7);
+
+    for (const auto &atom : simulationBox->getAtoms())
+    {
+        EXPECT_THAT(
+            atom->getVelocity().numerical_value_in(angstrom / s),
+            testing::ElementsAre(5.0, 5.0, 5.0)
+        );
+    }
+}
+
+TEST_F(TestConstraints, projectForcesRemovesTheBondComponent)
+{
+    const auto settings =
+        testSettings::make<ConstraintSettings>()
+            .apply([](auto &config) { config.activateShakeByUser(); })
+            .build();
+    constraints::Constraints constraints(settings);
+
+    auto  simulationBox = _makeDimerBox();
+    auto *molecule      = simulationBox->getMolecules().data();
+    constraints.addBondConstraint(
+        constraints::BondConstraint(
+            molecule,
+            molecule,
+            AtomIndex{0},
+            AtomIndex{1},
+            1.1 * angstrom
+        )
+    );
+    constraints.calculateConstraintBondRefs(*simulationBox);
+
+    auto &atoms = simulationBox->getAtoms();
+    atoms[0]->setForce(linalg::Vec3D(4.0, 2.0, 0.0) * kcal_per_mol / angstrom);
+    atoms[1]->setForce(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+
+    constraints.projectForces(*simulationBox);
+
+    // the bond direction keeps the force that moves both atoms together
+    EXPECT_THAT(
+        atoms[0]->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        testing::ElementsAre(
+            testing::DoubleNear(1.0, 1e-9),
+            testing::DoubleNear(2.0, 1e-9),
+            testing::DoubleNear(0.0, 1e-9)
+        )
+    );
+    EXPECT_THAT(
+        atoms[1]->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        testing::ElementsAre(
+            testing::DoubleNear(3.0, 1e-9),
+            testing::DoubleNear(0.0, 1e-9),
+            testing::DoubleNear(0.0, 1e-9)
+        )
+    );
+
+    for (const auto &atom : atoms)
+    {
+        EXPECT_THAT(
+            atom->getVelocity().numerical_value_in(angstrom / s),
+            testing::ElementsAre(5.0, 5.0, 5.0)
+        );
+    }
+}
+
+TEST_F(TestConstraints, projectForcesWithMShakeKeepsTheMoleculeRigid)
+{
+    const auto settings =
+        testSettings::make<ConstraintSettings>()
+            .apply([](auto &config) { config.activateMShakeByUser(); })
+            .build();
+    constraints::Constraints constraints(settings);
+
+    const auto positions = std::vector<Pos3D>{
+        linalg::Vec3D{0.0, 0.0, 0.0} * angstrom,
+        linalg::Vec3D{1.0, 0.0, 0.0} * angstrom,
+        linalg::Vec3D{0.5, std::numbers::sqrt3 / 2.0, 0.0} * angstrom
+    };
+
+    auto moltype = molsys::MoleculeType();
+    moltype.setMoltype(MolType{1});
+    moltype.setNumberOfAtoms(3);
+
+    auto refAtoms = std::vector<molsys::Atom>(3);
+    auto molecule = molsys::Molecule();
+    molecule.setMoltype(MolType{1});
+
+    for (size_t index = 0; index < positions.size(); ++index)
+    {
+        refAtoms[index].setName("H");
+        refAtoms[index].setPosition(positions[index]);
+
+        auto atom = std::make_shared<molsys::Atom>();
+        atom->setName("H");
+        atom->initMass();
+        atom->setPosition(positions[index]);
+        atom->setVelocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
+        molecule.addAtom(atom);
+    }
+
+    auto mShakeRef = constraints::MShakeReference();
+    mShakeRef.setMoleculeType(moltype);
+    mShakeRef.setAtoms(refAtoms);
+    constraints.addMShakeReference(mShakeRef);
+    constraints.initMShake();
+
+    auto simulationBox = molsys::SimulationBox();
+    simulationBox.setBox(
+        molsys::OrthorhombicBox{
+            {100.0 * angstrom, 100.0 * angstrom, 100.0 * angstrom}
+        },
+        false
+    );
+    simulationBox.addMolecule(molecule);
+
+    auto &atoms = simulationBox.getMolecules()[0].getAtoms();
+    atoms[0]->setForce(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    atoms[1]->setForce(Force3D::zero());
+    atoms[2]->setForce(Force3D::zero());
+    for (const auto &atom : atoms)
+    {
+        simulationBox.addAtom(atom);
+    }
+
+    constraints.projectForces(simulationBox);
+
+    auto totalForce = Force3D::zero();
+    for (size_t first = 0; first < atoms.size(); ++first)
+    {
+        totalForce += atoms[first]->getForce();
+
+        for (size_t second = first + 1; second < atoms.size(); ++second)
+        {
+            const auto dForce =
+                atoms[first]->getForce() - atoms[second]->getForce();
+            const auto bond = positions[first] - positions[second];
+
+            EXPECT_NEAR(
+                dot(dForce, bond).numerical_value_in(kcal_per_mol),
+                0.0,
+                1e-9
+            );
+        }
+    }
+
+    EXPECT_THAT(
+        totalForce.numerical_value_in(kcal_per_mol / angstrom),
+        testing::ElementsAre(
+            testing::DoubleNear(1.0, 1e-9),
+            testing::DoubleNear(0.0, 1e-9),
+            testing::DoubleNear(0.0, 1e-9)
+        )
+    );
+
+    EXPECT_THAT(
+        atoms[1]->getVelocity().numerical_value_in(angstrom / s),
+        testing::ElementsAre(5.0, 5.0, 5.0)
+    );
+}
+
+TEST_F(TestConstraints, projectForcesWithoutShakeKeepsTheForces)
+{
+    const auto settings = testSettings::make<ConstraintSettings>().build();
+    constraints::Constraints constraints(settings);
+
+    auto  simulationBox = _makeDimerBox();
+    auto &atoms         = simulationBox->getAtoms();
+    atoms[0]->setForce(linalg::Vec3D(4.0, 2.0, 0.0) * kcal_per_mol / angstrom);
+
+    constraints.projectForces(*simulationBox);
+    constraints.applyShakeToPositions(*simulationBox);
+
+    EXPECT_THAT(
+        atoms[0]->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        testing::ElementsAre(4.0, 2.0, 0.0)
+    );
+    EXPECT_THAT(
+        atoms[1]->getPosition().numerical_value_in(angstrom),
+        testing::ElementsAre(2.1, 1.0, 1.0)
+    );
+}
+
+TEST_F(TestConstraints, applyShakeToPositionsConvergesOnAWideTriangle)
+{
+    const auto mdSettings =
+        testSettings::make<ConstraintSettings>()
+            .apply([](auto &config) { config.activateShakeByUser(); })
+            .build();
+    const auto optSettings = _makeOptShakeSettings();
+
+    const auto displace = [](molsys::SimulationBox &simulationBox)
+    {
+        auto &atoms = simulationBox.getAtoms();
+        atoms[1]->addPosition(linalg::Vec3D(0.01, 0.0, 0.0) * angstrom);
+        atoms[2]->addPosition(linalg::Vec3D(0.0, 0.01, 0.0) * angstrom);
+    };
+
+    constraints::Constraints mdConstraints(mdSettings);
+    auto                     mdBox = _makeWideTriangleBox(mdConstraints);
+    displace(*mdBox);
+
+    EXPECT_THROW_MSG(
+        mdConstraints.applyShakeToPositions(*mdBox),
+        exc::ShakeException,
+        "Shake algorithm did not converge for 3 bonds."
+    );
+
+    constraints::Constraints optConstraints(optSettings);
+    auto                     optBox = _makeWideTriangleBox(optConstraints);
+    displace(*optBox);
+
+    EXPECT_NO_THROW(optConstraints.applyShakeToPositions(*optBox));
+
+    for (const auto &bond : optConstraints.getBondConstraints())
+    {
+        EXPECT_NEAR(
+            bond.calculateDistanceDelta(*optBox).numerical_value_in(angstrom2),
+            0.0,
+            1e-6
+        );
+    }
+}
+
+TEST_F(TestConstraints, projectForcesConvergesOnAWideTriangle)
+{
+    const auto optSettings = _makeOptShakeSettings();
+
+    constraints::Constraints optConstraints(optSettings);
+    auto  simulationBox = _makeWideTriangleBox(optConstraints);
+    auto &atoms         = simulationBox->getAtoms();
+    atoms[1]->setForce(
+        linalg::Vec3D(100.0, 0.0, 0.0) * kcal_per_mol / angstrom
+    );
+    atoms[2]->setForce(
+        linalg::Vec3D(0.0, 100.0, 0.0) * kcal_per_mol / angstrom
+    );
+
+    EXPECT_NO_THROW(optConstraints.projectForces(*simulationBox));
+
+    for (const auto &[first, second] :
+         std::vector<std::pair<size_t, size_t>>{{0, 1}, {0, 2}, {1, 2}})
+    {
+        const auto dAccel =
+            atoms[first]->getForce() / atoms[first]->getMass() -
+            atoms[second]->getForce() / atoms[second]->getMass();
+        const auto bondVector =
+            atoms[first]->getPosition() - atoms[second]->getPosition();
+
+        EXPECT_NEAR(
+            dot(dAccel, bondVector)
+                .numerical_value_in(kcal_per_mol / g_per_mol),
+            0.0,
+            1e-5
+        );
+    }
 }
 
 /**
@@ -113,18 +403,16 @@ TEST_F(TestConstraints, applyShakeNotConverged)
 {
     const auto settings =
         testSettings::make<ConstraintSettings>()
-            .with(&ConstraintSettings::setShakeMaxIterByUser, 10)
-            .with(&ConstraintSettings::setShakeToleranceByUser, 0.0)
+            .with(&ConstraintSettings::set_shakeMaxIterByUser, 10)
+            .with(&ConstraintSettings::set_shakeToleranceByUser, 0.0)
             .apply([](auto &config) { config.activateShakeByUser(); })
             .build();
     constraints::Constraints constraints(settings);
     _addDefaultBondConstraints(constraints);
     constraints.calculateConstraintBondRefs(*_box);
 
-    settings::TimingsSettings::setTimeStep(2.0 * fs);
-
     EXPECT_THROW_MSG(
-        constraints.applyShake(*_box),
+        constraints.applyShake(*_box, 2.0 * fs),
         exc::ShakeException,
         "Shake algorithm did not converge for 2 bonds."
     );
@@ -139,16 +427,14 @@ TEST_F(TestConstraints, applyShakeNotConvergedDeactivated)
 {
     const auto settings =
         testSettings::make<ConstraintSettings>()
-            .with(&ConstraintSettings::setShakeMaxIterByUser, 10)
-            .with(&ConstraintSettings::setShakeToleranceByUser, 0.0)
+            .with(&ConstraintSettings::set_shakeMaxIterByUser, 10)
+            .with(&ConstraintSettings::set_shakeToleranceByUser, 0.0)
             .build();
     _constraints = std::make_unique<constraints::Constraints>(settings);
     _addDefaultBondConstraints(*_constraints);
     _constraints->calculateConstraintBondRefs(*_box);
 
-    settings::TimingsSettings::setTimeStep(2.0 * fs);
-
-    EXPECT_NO_THROW(_constraints->applyShake(*_box));
+    EXPECT_NO_THROW(_constraints->applyShake(*_box, 2.0 * fs));
 }
 
 /**
@@ -159,8 +445,11 @@ TEST_F(TestConstraints, applyRattleConverged)
 {
     const auto settings =
         testSettings::make<ConstraintSettings>()
-            .with(&ConstraintSettings::setRattleMaxIterByUser, 1000)
-            .with(&ConstraintSettings::setRattleToleranceByUser, 1.0e-4)
+            .with(&ConstraintSettings::set_rattleMaxIterByUser, 1000)
+            .with(
+                &ConstraintSettings::set_rattleToleranceByUser,
+                1.0e-4 * g_per_mol / s
+            )
             .apply([](auto &config) { config.activateShakeByUser(); })
             .build();
     _constraints = std::make_unique<constraints::Constraints>(settings);
@@ -169,9 +458,9 @@ TEST_F(TestConstraints, applyRattleConverged)
 
     EXPECT_NO_THROW(_constraints->applyRattle(*_box));
 
-    const auto mol = _box->getMolecules()[0];
+    const auto molecule = _box->getMolecules()[0];
     EXPECT_THAT(
-        mol.getAtomVelocity(AtomIndex{0}),
+        molecule.getAtomVelocity(AtomIndex{0}).numerical_value_in(angstrom / s),
         testing::ElementsAre(
             testing::DoubleNear(0.0, 1e-5),
             testing::DoubleNear(0.3, 1e-5),
@@ -179,7 +468,7 @@ TEST_F(TestConstraints, applyRattleConverged)
         )
     );
     EXPECT_THAT(
-        mol.getAtomVelocity(AtomIndex{1}),
+        molecule.getAtomVelocity(AtomIndex{1}).numerical_value_in(angstrom / s),
         testing::ElementsAre(
             testing::DoubleNear(1.0, 1e-5),
             testing::DoubleNear(0.7, 1e-5),
@@ -197,8 +486,11 @@ TEST_F(TestConstraints, applyRattleNotConverged)
 {
     const auto settings =
         testSettings::make<ConstraintSettings>()
-            .with(&ConstraintSettings::setRattleMaxIterByUser, 10)
-            .with(&ConstraintSettings::setRattleToleranceByUser, 0.0)
+            .with(&ConstraintSettings::set_rattleMaxIterByUser, 10)
+            .with(
+                &ConstraintSettings::set_rattleToleranceByUser,
+                MassPerTime::zero()
+            )
             .apply([](auto &config) { config.activateShakeByUser(); })
             .build();
     _constraints = std::make_unique<constraints::Constraints>(settings);
@@ -221,8 +513,11 @@ TEST_F(TestConstraints, applyRattleNotConvergedDeactivated)
 {
     const auto settings =
         testSettings::make<ConstraintSettings>()
-            .with(&ConstraintSettings::setRattleMaxIterByUser, 10)
-            .with(&ConstraintSettings::setRattleToleranceByUser, 0.0)
+            .with(&ConstraintSettings::set_rattleMaxIterByUser, 10)
+            .with(
+                &ConstraintSettings::set_rattleToleranceByUser,
+                MassPerTime::zero()
+            )
             .build();
     _constraints = std::make_unique<constraints::Constraints>(settings);
     _addDefaultBondConstraints(*_constraints);

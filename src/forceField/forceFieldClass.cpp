@@ -27,9 +27,19 @@
 
 #include "dihedralType.hpp"
 #include "exceptions.hpp"
+#include "hybridSettings.hpp"
 
 namespace ff
 {
+    /**
+     * @brief Construct a new Force Field object with the given hybrid settings.
+     *
+     * @param hybridSettings Hybrid settings to be used by the force field.
+     */
+    ForceField::ForceField(const HybridSettings &hybridSettings)
+        : _hybridSettings(hybridSettings)
+    {
+    }
 
     /**
      * @brief clones the force field
@@ -49,7 +59,7 @@ namespace ff
      *
      * @throws exc::TopologyException if bond type with id not found
      */
-    const BondType &ForceField::findBondTypeById(const BondId id) const
+    const BondType &ForceField::findBondTypeById(BondId id) const
     {
         auto isBondId = [id](const BondType &bondType)
         { return bondType.getId() == id; };
@@ -72,7 +82,7 @@ namespace ff
      *
      * @throws exc::TopologyException if angle type with id not found
      */
-    const AngleType &ForceField::findAngleTypeById(const AngleId id) const
+    const AngleType &ForceField::findAngleTypeById(AngleId id) const
     {
         auto isAngleId = [id](const AngleType &angleType)
         { return angleType.getId() == id; };
@@ -95,9 +105,7 @@ namespace ff
      *
      * @throws exc::TopologyException if dihedral type with id not found
      */
-    const DihedralType &ForceField::findDihedralTypeById(
-        const DihedralId id
-    ) const
+    const DihedralType &ForceField::findDihedralTypeById(DihedralId id) const
     {
         auto isDihedralId = [id](const DihedralType &dihedralType)
         { return dihedralType.getId() == id; };
@@ -122,9 +130,7 @@ namespace ff
      * @throws exc::TopologyException if improper dihedral type with id
      * not found
      */
-    const DihedralType &ForceField::findImproperTypeById(
-        const DihedralId id
-    ) const
+    const DihedralType &ForceField::findImproperTypeById(DihedralId id) const
     {
         auto isImproperId = [id](const DihedralType &dihedralType)
         { return dihedralType.getId() == id; };
@@ -152,16 +158,13 @@ namespace ff
      * @throws exc::TopologyException if j-coupling type with id not
      * found
      */
-    const JCouplingType &ForceField::findJCouplingTypeById(
-        const size_t id
-    ) const
+    const JCouplingType &ForceField::findJCouplingTypeById(size_t id) const
     {
         auto isJCouplingId = [id](const JCouplingType &jCouplingType)
         { return jCouplingType.getId() == id; };
 
-        auto       jCouplings = _jCouplingTypes;
         const auto jCouplingType =
-            std::ranges::find_if(jCouplings, isJCouplingId);
+            std::ranges::find_if(_jCouplingTypes, isJCouplingId);
 
         if (jCouplingType != _jCouplingTypes.end())
             return *jCouplingType;
@@ -180,16 +183,34 @@ namespace ff
      *
      * @param simulationBox
      * @param physicalData
+     * @param potentialSettings the settings for the potential calculations
      */
     void ForceField::calculateBondedInteractions(
         const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData
+        physicalData::PhysicalData  &physicalData,
+        const PotentialSettings     &potentialSettings
     )
     {
-        calculateBondInteractions(simulationBox, physicalData);
-        calculateAngleInteractions(simulationBox, physicalData);
-        calculateDihedralInteractions(simulationBox, physicalData);
-        calculateImproperDihedralInteractions(simulationBox, physicalData);
+        calculateBondInteractions(
+            simulationBox,
+            physicalData,
+            potentialSettings
+        );
+        calculateAngleInteractions(
+            simulationBox,
+            physicalData,
+            potentialSettings
+        );
+        calculateDihedralInteractions(
+            simulationBox,
+            physicalData,
+            potentialSettings
+        );
+        calculateImproperDihedralInteractions(
+            simulationBox,
+            physicalData,
+            potentialSettings
+        );
     }
 
     /**
@@ -197,20 +218,26 @@ namespace ff
      *
      * @param simulationBox
      * @param physicalData
+     * @param potentialSettings the settings for the potential calculations
      */
     void ForceField::calculateBondInteractions(
         const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData
+        physicalData::PhysicalData  &physicalData,
+        const PotentialSettings     &potentialSettings
     )
     {
-        auto calculateBondInteraction =
-            [&simulationBox, &physicalData, this](auto &bond)
+        auto calculateBondInteraction = [&simulationBox,
+                                         &physicalData,
+                                         &potentialSettings,
+                                         this](auto &bond)
         {
             bond.calculateEnergyAndForces(
                 simulationBox,
                 physicalData,
                 *_coulombPotential,
-                *_nonCoulombPot
+                *_nonCoulombPot,
+                _hybridSettings->get_smoothing(),
+                potentialSettings
             );
         };
 
@@ -222,23 +249,28 @@ namespace ff
      *
      * @param simulationBox
      * @param physicalData
+     * @param potentialSettings the settings for the potential calculations
      */
     void ForceField::calculateAngleInteractions(
         const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData
+        physicalData::PhysicalData  &physicalData,
+        const PotentialSettings     &potentialSettings
     )
     {
-        auto calculateAngleInteraction =
-            [&simulationBox, &physicalData, this](auto &angle)
+        auto calculateAngleInteraction = [&simulationBox,
+                                          &physicalData,
+                                          &potentialSettings,
+                                          this](auto &angle)
         {
             angle.calculateEnergyAndForces(
                 simulationBox,
                 physicalData,
                 *_coulombPotential,
-                *_nonCoulombPot
+                *_nonCoulombPot,
+                _hybridSettings->get_smoothing(),
+                potentialSettings
             );
         };
-
         std::ranges::for_each(_angles, calculateAngleInteraction);
     }
 
@@ -249,21 +281,27 @@ namespace ff
      *
      * @param simulationBox
      * @param physicalData
+     * @param potentialSettings the settings for the potential calculations
      */
     void ForceField::calculateDihedralInteractions(
         const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData
+        physicalData::PhysicalData  &physicalData,
+        const PotentialSettings     &potentialSettings
     )
     {
-        auto calculateDihedralInteraction =
-            [&simulationBox, &physicalData, this](auto &dihedral)
+        auto calculateDihedralInteraction = [&simulationBox,
+                                             &physicalData,
+                                             &potentialSettings,
+                                             this](auto &dihedral)
         {
             dihedral.calculateEnergyAndForces(
                 simulationBox,
                 physicalData,
                 false,
                 *_coulombPotential,
-                *_nonCoulombPot
+                *_nonCoulombPot,
+                _hybridSettings->get_smoothing(),
+                potentialSettings
             );
         };
 
@@ -277,21 +315,27 @@ namespace ff
      *
      * @param simulationBox
      * @param physicalData
+     * @param potentialSettings the settings for the potential calculations
      */
     void ForceField::calculateImproperDihedralInteractions(
         const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData
+        physicalData::PhysicalData  &physicalData,
+        const PotentialSettings     &potentialSettings
     )
     {
-        auto calculateImproperDihedralInteraction =
-            [&simulationBox, &physicalData, this](auto &dihedral)
+        auto calculateImproperDihedralInteraction = [&simulationBox,
+                                                     &physicalData,
+                                                     &potentialSettings,
+                                                     this](auto &dihedral)
         {
             dihedral.calculateEnergyAndForces(
                 simulationBox,
                 physicalData,
                 true,
                 *_coulombPotential,
-                *_nonCoulombPot
+                *_nonCoulombPot,
+                _hybridSettings->get_smoothing(),
+                potentialSettings
             );
         };
 
@@ -307,7 +351,8 @@ namespace ff
      */
     void ForceField::calculateJCouplingInteractions(
         const molsys::SimulationBox & /*simulationBox*/,
-        physicalData::PhysicalData & /*physicalData*/
+        physicalData::PhysicalData & /*physicalData*/,
+        const PotentialSettings & /*potentialSettings*/
     )
     {
         if (!_jCouplings.empty())

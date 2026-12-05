@@ -29,7 +29,9 @@
 #include <format>
 #include <iostream>
 
+#include "settings.hpp"
 #include "strongTypes.hpp"
+#include "unit_types.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -42,56 +44,58 @@
 #include "intraNonBondedMap.hpp"
 #include "perfAlloc.hpp"
 #include "perfBenchSetup.hpp"
-#include "physicalData.hpp"
 #include "potentialSettings.hpp"
 #include "simulationBox.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 20000;
-
 int main()
 {
+    Settings settings;
+    settings.potentialSettings.setCoulombRadiusCutoffByUser(10.0 * angstrom);
     auto molecule            = benchSetup::makeMolecule({.nAtoms = 2});
     auto nonCoulombPotential = benchSetup::makeNonCoulomb();
-    auto coulombPotential    = pot::CoulombShiftedPotential(10.0);
+    auto coulombPotential =
+        pot::CoulombShiftedPotential(settings.potentialSettings);
 
-    settings::PotentialSettings::setScale14Coulomb(0.75);
-    settings::PotentialSettings::setScale14VanDerWaals(0.75);
+    settings.potentialSettings.set_scale14CoulombByUser(0.75);
+    settings.potentialSettings.set_scale14VDWByUser(0.75);
 
-    auto intraNonBondedType =
-        intraNonBonded::IntraNonBondedContainer(MolType{0}, {{-1}});
+    auto intraNonBondedType = intraNonBonded::IntraNonBondedContainer(
+        MolType{0},
+        {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+    );
     auto intraNonBondedMap =
         intraNonBonded::IntraNonBondedMap(&molecule, &intraNonBondedType);
 
     auto simulationBox = molsys::SimulationBox();
 
-    molsys::OrthorhombicBox orthoBox{{10.0, 10.0, 10.0}};
+    molsys::OrthorhombicBox orthoBox{
+        {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+    };
     simulationBox.setBox(orthoBox, false);
 
-    auto physicalData = physicalData::PhysicalData();
-
     const auto& box     = simulationBox.getBoxDimensions();
-    const auto  atomIdx = intraNonBondedType.getAtomIndices()[0][0];
+    const auto& partner = intraNonBondedType.getPartners()[0][0];
 
     perfAllocBegin();
 
     CALLGRIND_ZERO_STATS;
 
-    double sink = 0.0;
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    EnergyPerMol sink = EnergyPerMol::zero();
+    for (std::uint64_t i = 0; i < 20000; ++i)
     {
         const auto [coulombEnergy, nonCoulombEnergy] =
             intraNonBondedMap.calculateSingleInteraction(
                 AtomIndex{0},
-                atomIdx,
+                partner,
                 box,
-                physicalData,
                 &coulombPotential,
-                &nonCoulombPotential
+                &nonCoulombPotential,
+                settings.potentialSettings
             );
 
         sink += coulombEnergy + nonCoulombEnergy;
     }
 
-    std::cout << std::format("{:.6f}\n", sink);
+    std::cout << std::format("{:.6f}\n", sink.numerical_value_in(kcal_per_mol));
     return 0;
 }

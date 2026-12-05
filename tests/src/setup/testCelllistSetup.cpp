@@ -30,6 +30,7 @@
 #include "potentialSettings.hpp"
 #include "testSetup.hpp"
 #include "testUtils.hpp"
+#include "units.hpp"
 
 /**
  * @brief test the setup cell list function after parsing input
@@ -42,11 +43,13 @@ TEST_F(TestSetup, setupCellList)
 
     test::checkType(_engine->getPotential(), typeid(pot::PotentialBruteForce));
 
-    settings::PotentialSettings::setCoulombRadiusCutOff(4.0);
-    settings::GeneralSettings::activateCellList();
+    _settings->potentialSettings.setCoulombRadiusCutoffByUser(4.0 * angstrom);
+    _settings->generalSettings.activateCellListByUser();
 
-    molsys::OrthorhombicBox orthoBox{{15.0, 15.0, 15.0}};
-    _engine->getSimulationBox().setBox(orthoBox, false);
+    molsys::OrthorhombicBox orthoBox{
+        {15.0 * angstrom, 15.0 * angstrom, 15.0 * angstrom}
+    };
+    _engine->get_simulationBox().setBox(orthoBox, false);
     _engine->getCellList().setNumberOfCells(3);
     cellListSetup.setup();
 

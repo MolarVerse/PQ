@@ -30,15 +30,31 @@
 
 #include "strongTypes.hpp"
 
-namespace engine
+namespace molsys
 {
-    class Engine;   // forward declaration
-}   // namespace engine
+    class SimulationBox;   // forward declaration
+}   // namespace molsys
+
+namespace intraNonBonded
+{
+    class IntraNonBonded;
+}   // namespace intraNonBonded
+
+struct Settings;   // forward declaration
+
+namespace out
+{
+    class LogOutput;   // forward declaration
+}   // namespace out
 
 namespace input::intraNonBondedReader
 {
-    void               readIntraNonBondedFile(engine::Engine &);
-    [[nodiscard]] bool isNeeded();
+    void readIntraNonBondedFile(
+        const Settings                 &settings,
+        const molsys::SimulationBox    &simulationBox,
+        intraNonBonded::IntraNonBonded &intraNonBonded,
+        out::LogOutput                 &logOutput
+    );
 
     /**
      * @class IntraNonBondedReader
@@ -54,19 +70,26 @@ namespace input::intraNonBondedReader
 
         size_t _lineNumber = 1;
 
-        engine::Engine &_engine;
-
        public:
-        IntraNonBondedReader(
-            const std::string &fileName,
-            engine::Engine    &engine
-        );
+        explicit IntraNonBondedReader(const std::string &fileName);
 
-        void read();
-        void processMolecule(MolType moleculeType);
-        void checkDuplicates() const;
+        void read(
+            const molsys::SimulationBox    &simulationBox,
+            intraNonBonded::IntraNonBonded &intraNonBonded
+        );
+        void processMolecule(
+            MolType                         moleculeType,
+            const molsys::SimulationBox    &simulationBox,
+            intraNonBonded::IntraNonBonded &intraNonBonded
+        );
+        void checkDuplicates(
+            const intraNonBonded::IntraNonBonded &intraNonBonded
+        ) const;
         [[nodiscard]]
-        MolType findMoleculeType(const std::string &) const;
+        MolType findMoleculeType(
+            const std::string           &id,
+            const molsys::SimulationBox &simulationBox
+        ) const;
 
         void setFileName(const std::string_view &fileName);
         void reInitializeFp();

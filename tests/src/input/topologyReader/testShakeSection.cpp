@@ -30,6 +30,7 @@
 #include "shakeSection.hpp"
 #include "testTopologySection.hpp"
 #include "throwWithMessage.hpp"
+#include "units.hpp"
 
 /**
  * @brief test shake section processing one line
@@ -39,32 +40,32 @@ TEST_F(TestTopologySection, processSectionShake)
 {
     std::vector<std::string>      lineElements = {"1", "2", "1.0", "0"};
     input::topology::ShakeSection shakeSection;
-    shakeSection.processSection(lineElements, *_engine, 0);
+    shakeSection.processSection(lineElements, 0, *_data);
 
-    const auto& constraints = _engine->getConstraints();
+    const auto& constraints = _engine->get_constraints();
 
-    EXPECT_EQ(constraints->getBondConstraints().size(), 1);
+    EXPECT_EQ(constraints.getBondConstraints().size(), 1);
 
-    const auto& bondConstraint0 = constraints->getBondConstraints()[0];
+    const auto& bondConstraint0 = constraints.getBondConstraints()[0];
     const auto& molecules       = bondConstraint0.get_molecules();
     const auto& atomIndices     = bondConstraint0.get_atomIndices();
 
-    EXPECT_EQ(molecules[0], _engine->getSimulationBox().getMolecules().data());
-    EXPECT_EQ(molecules[1], &(_engine->getSimulationBox().getMolecules()[1]));
+    EXPECT_EQ(molecules[0], _engine->get_simulationBox().getMolecules().data());
+    EXPECT_EQ(molecules[1], &(_engine->get_simulationBox().getMolecules()[1]));
     EXPECT_EQ(atomIndices[0], AtomIndex{0});
     EXPECT_EQ(atomIndices[1], AtomIndex{0});
-    EXPECT_EQ(bondConstraint0.getTargetBondLength(), 1.0);
+    EXPECT_EQ(bondConstraint0.getTargetBondLength(), 1.0 * angstrom);
 
     lineElements = {"1", "1", "1.0", "0"};
     EXPECT_THROW_MSG(
-        shakeSection.processSection(lineElements, *_engine, 0),
+        shakeSection.processSection(lineElements, 0, *_data),
         exc::TopologyException,
         "Topology file shake section at line 0 - atoms cannot be the same!"
     );
 
     lineElements = {"1", "1", "1.0", "0", "1"};
     EXPECT_THROW_MSG(
-        shakeSection.processSection(lineElements, *_engine, 0),
+        shakeSection.processSection(lineElements, 0, *_data),
         exc::TopologyException,
         "Wrong number of arguments in topology file shake section at line 0 - "
         "number of elements has to be 3 or 4!"

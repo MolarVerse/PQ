@@ -48,34 +48,25 @@
 #include "mathUtilities.hpp"
 #include "qmSettings.hpp"
 #include "thermostatSettings.hpp"
+#include "validationDetail.hpp"
 
-namespace
+namespace cli::detail
 {
-    class ScopedStreamRedirect
+    ScopedStreamRedirect::ScopedStreamRedirect(
+        std::ostream   &stream,
+        std::streambuf *replacement
+    )
+        : _stream(stream), _original(stream.rdbuf(replacement))
     {
-       private:
-        std::ostream   &_stream;
-        std::streambuf *_original;
+    }
 
-       public:
-        ScopedStreamRedirect(std::ostream &stream, std::streambuf *replacement)
-            : _stream(stream), _original(stream.rdbuf(replacement))
-        {
-        }
-
-        ScopedStreamRedirect(const ScopedStreamRedirect &)            = delete;
-        ScopedStreamRedirect &operator=(const ScopedStreamRedirect &) = delete;
-        ScopedStreamRedirect(ScopedStreamRedirect &&)                 = delete;
-        ScopedStreamRedirect &operator=(ScopedStreamRedirect &&)      = delete;
-
-        ~ScopedStreamRedirect() { _stream.rdbuf(_original); }
-    };
+    ScopedStreamRedirect::~ScopedStreamRedirect() { _stream.rdbuf(_original); }
 
     cli::ValidationResult invalidResult(
-        const std::string_view      inputFile,
-        const std::string_view      message,
-        const std::optional<size_t> lineNumber,
-        const ValidationScope       scope
+        std::string_view      inputFile,
+        std::string_view      message,
+        std::optional<size_t> lineNumber,
+        ValidationScope       scope
     )
     {
         return {
@@ -92,7 +83,7 @@ namespace
 
     void requireFile(
         const std::filesystem::path &fileName,
-        const std::string_view       description
+        std::string_view             description
     )
     {
         if (!std::filesystem::is_regular_file(fileName))
@@ -109,7 +100,7 @@ namespace
 
     void requireDirectory(
         const std::filesystem::path &directoryName,
-        const std::string_view       description
+        std::string_view             description
     )
     {
         if (!std::filesystem::is_directory(directoryName))
@@ -124,16 +115,10 @@ namespace
         }
     }
 
-    bool isRemoteResource(const std::string_view value)
+    bool isRemoteResource(std::string_view value)
     {
         return value.starts_with("https://") || value.starts_with("http://");
     }
-
-    struct Files
-    {
-        std::filesystem::path installedRelativePath;
-        std::filesystem::path buildPath;
-    };
 
     std::filesystem::path runtimeAssetPath(const Files &files)
     {
@@ -151,7 +136,7 @@ namespace
         return utilities::installedDataPath(files.installedRelativePath);
     }
 
-    std::filesystem::path bundledQMScriptPath(const std::string_view script)
+    std::filesystem::path bundledQMScriptPath(std::string_view script)
     {
         return runtimeAssetPath(
             Files{
@@ -163,7 +148,7 @@ namespace
         );
     }
 
-    std::filesystem::path bundledSlakosPath(const SlakosType type)
+    std::filesystem::path bundledSlakosPath(SlakosType type)
     {
         const auto name = SlakosTypeMeta::toString(type);
 
@@ -179,15 +164,15 @@ namespace
 
     void validateExternalQMScriptSelection(
         const QMSettings         &qmSettings,
-        const ExternalQMSettings &externalQMSettings
+        const ExternalQMSettings &externalQMSettings,
+        JobType                   jobType
     )
     {
-        if (!settings::GeneralSettings::isQMActivated() ||
-            !qmSettings.isExternalQMRunner())
+        if (!isQMActivated(jobType) || !qmSettings.isExternalQMRunner())
             return;
 
-        const auto &script         = externalQMSettings.getQMScript();
-        const auto &fullPathScript = externalQMSettings.getQMScriptFullPath();
+        const auto &script         = externalQMSettings.get_qmScript();
+        const auto &fullPathScript = externalQMSettings.get_qmScriptFullPath();
 
         if (script.empty() && fullPathScript.empty())
         {
@@ -206,13 +191,13 @@ namespace
         }
 
         if (!script.empty() &&
-            !cli::isExternalQMScript(qmSettings.getQMMethod(), script))
+            !cli::isExternalQMScript(qmSettings.get_qmMethod(), script))
         {
             throw exc::InputFileException(
                 std::format(
                     "Bundled QM script \"{}\" is not available for {}",
                     script,
-                    cli::externalQMProgramName(qmSettings.getQMMethod())
+                    cli::externalQMProgramName(qmSettings.get_qmMethod())
                 )
             );
         }
@@ -220,15 +205,15 @@ namespace
 
     void validateInstalledExternalQMScript(
         const QMSettings         &qmSettings,
-        const ExternalQMSettings &externalQMSettings
+        const ExternalQMSettings &externalQMSettings,
+        JobType                   jobType
     )
     {
-        if (!settings::GeneralSettings::isQMActivated() ||
-            !qmSettings.isExternalQMRunner())
+        if (!isQMActivated(jobType) || !qmSettings.isExternalQMRunner())
             return;
 
-        const auto &script         = externalQMSettings.getQMScript();
-        const auto &fullPathScript = externalQMSettings.getQMScriptFullPath();
+        const auto &script         = externalQMSettings.get_qmScript();
+        const auto &fullPathScript = externalQMSettings.get_qmScriptFullPath();
 
         // NOTE: these compile flags seem redundant with certain cmake
         // configurations, but are necessary for some build configurations (e.g.
@@ -254,7 +239,7 @@ namespace
 
         requireFile(bundledQMScriptPath(script), "Bundled QM script");
 
-        const auto scripts  = cli::externalQMScripts(qmSettings.getQMMethod());
+        const auto scripts  = cli::externalQMScripts(qmSettings.get_qmMethod());
         const auto selected = std::ranges::find_if(
             scripts,
             [&script](const auto &candidate)
@@ -304,18 +289,19 @@ namespace
 
         validateExternalQMScriptSelection(
             settings.qmSettings,
-            settings.externalQMSettings
+            settings.externalQMSettings,
+            settings.generalSettings.getJobtype()
         );
     }
 
     void validateEffectiveFiles(const Settings &settings)
     {
-        requireFile(settings.fileSettings.getStartFileName(), "Start file");
+        requireFile(settings.fileSettings.get_startFile(), "Start file");
 
         if (settings.fileSettings.isRingPolymerStartFileNameSetByUser())
         {
             requireFile(
-                settings.fileSettings.getRingPolymerStartFileName(),
+                settings.fileSettings.get_rpmdStartFile(),
                 "Ring-polymer start file"
             );
         }
@@ -323,34 +309,31 @@ namespace
         if (settings.fileSettings.isIntraNonBondedFileNameSetByUser())
         {
             requireFile(
-                settings.fileSettings.getIntraNonBondedFileName(),
+                settings.fileSettings.get_intraNonBondedFile(),
                 "Intra non-bonded file"
             );
         }
 
-        if (settings::GeneralSettings::isMMActivated() ||
-            settings.manostatSettings.getManostatType() != ManostatType::NONE)
+        if (isMMActivated(settings.generalSettings.getJobtype()) ||
+            settings.manostatSettings.get_manostatType() != ManostatType::NONE)
         {
             requireFile(
-                settings.fileSettings.getMolDescriptorFileName(),
+                settings.fileSettings.get_molDescriptorFile(),
                 "Moldescriptor file"
             );
         }
 
-        if (settings::GeneralSettings::isMMActivated() &&
+        if (isMMActivated(settings.generalSettings.getJobtype()) &&
             !settings.forceFieldSettings.isNonCoulombicActive())
         {
-            requireFile(
-                settings.fileSettings.getGuffDatFileName(),
-                "Guff file"
-            );
+            requireFile(settings.fileSettings.get_guffDatFile(), "Guff file");
         }
 
         if (settings.constraintSettings.isActive() ||
             settings.forceFieldSettings.isActive())
         {
             requireFile(
-                settings.fileSettings.getTopologyFileName(),
+                settings.fileSettings.get_topologyFile(),
                 "Topology file"
             );
         }
@@ -358,40 +341,37 @@ namespace
         if (settings.forceFieldSettings.isActive())
         {
             requireFile(
-                settings.fileSettings.getParameterFileName(),
+                settings.fileSettings.get_parameterFile(),
                 "Parameter file"
             );
         }
 
         if (settings.fileSettings.isMShakeFileNameSetByUser())
         {
-            requireFile(
-                settings.fileSettings.getMShakeFileName(),
-                "M-SHAKE file"
-            );
+            requireFile(settings.fileSettings.get_mShakeFile(), "M-SHAKE file");
         }
 
-        if (!settings::GeneralSettings::isQMActivated())
+        if (!isQMActivated(settings.generalSettings.getJobtype()))
             return;
 
-        const auto method = settings.qmSettings.getQMMethod();
+        const auto method = settings.qmSettings.get_qmMethod();
 
         if (method == QMMethod::DFTBPLUS)
         {
             requireFile(
-                settings.fileSettings.getDFTBFileName(),
+                settings.fileSettings.get_dftbFile(),
                 "DFTB setup file"
             );
         }
 
         if (method == QMMethod::ASE_DFTBPLUS &&
-            settings.dftbSettings.getSlakosType() != SlakosType::NONE)
+            settings.dftbSettings.get_slakosType() != SlakosType::NONE)
         {
-            const auto slakosType = settings.dftbSettings.getSlakosType();
+            const auto slakosType = settings.dftbSettings.get_slakosType();
             if (slakosType == SlakosType::CUSTOM)
             {
                 requireDirectory(
-                    settings.dftbSettings.getSlakosPath(),
+                    settings.dftbSettings.get_slakosPath(),
                     "Slater-Koster directory"
                 );
             }
@@ -407,39 +387,42 @@ namespace
         if (method == QMMethod::FENNOL)
         {
             requireFile(
-                settings.fennolSettings.getFennolModelPath(),
+                settings.fennolSettings.get_fennolModelPath(),
                 "FeNNol model file"
             );
         }
 
         if (method == QMMethod::MACE &&
-            settings.maceSettings.getMaceModel() == MaceModel::CUSTOM)
+            settings.maceSettings.get_maceModel() == MaceModel::CUSTOM)
         {
-            const auto modelPath = settings.maceSettings.getMaceModelPath();
+            const auto modelPath = settings.maceSettings.get_maceModelPath();
             if (!isRemoteResource(modelPath))
                 requireFile(modelPath, "MACE model file");
         }
 
-        if (settings.qmSettings.getQMMethod() == QMMethod::ORCA)
+        if (isQMActivated(settings.generalSettings.getJobtype()) &&
+            settings.qmSettings.get_qmMethod() == QMMethod::ORCA)
         {
-            requireFile(
-                settings.fileSettings.getOrcaFileName(),
-                "ORCA template"
-            );
+            requireFile(settings.fileSettings.get_orcaFile(), "ORCA template");
         }
 
         validateInstalledExternalQMScript(
             settings.qmSettings,
-            settings.externalQMSettings
+            settings.externalQMSettings,
+            settings.generalSettings.getJobtype()
         );
     }
 
-    void validateCompiledCapabilities(const QMSettings &qmSettings)
+    void validateCompiledCapabilities(
+        const QMSettings &qmSettings,
+        JobType           jobType
+    )
     {
-        if (PQ_BUILD_WITH_ASE || !settings::GeneralSettings::isQMActivated())
+        if (PQ_BUILD_WITH_ASE || !isQMActivated(jobType) ||
+            jobType == JobType::MM_OPT)
             return;
 
-        const auto method = qmSettings.getQMMethod();
+        const auto method = qmSettings.get_qmMethod();
         if (method == QMMethod::ASE_DFTBPLUS || method == QMMethod::ASE_XTB ||
             method == QMMethod::FENNOL || method == QMMethod::MACE)
         {
@@ -469,11 +452,9 @@ namespace
                  std::nullopt}
             );
         }
-        if (settings.thermostatSettings.getThermostatType() ==
+        if (settings.thermostatSettings.get_thermostatType() ==
                 ThermostatType::NOSE_HOOVER &&
-            utilities::isZero(
-                settings.noseHooverSettings.getNoseHooverCouplingFrequency()
-            ))
+            utilities::isZero(settings.noseHooverSettings.get_nhCouplingFreq()))
         {
             result.diagnostics.push_back(
                 {cli::ValidationSeverity::WARNING,
@@ -483,9 +464,9 @@ namespace
             );
         }
 
-        if (settings.thermostatSettings.getThermostatType() ==
+        if (settings.thermostatSettings.get_thermostatType() ==
                 ThermostatType::LANGEVIN &&
-            utilities::isZero(ThermostatSettings::getFriction()))
+            utilities::isZero(settings.thermostatSettings.get_friction()))
         {
             result.diagnostics.push_back(
                 {cli::ValidationSeverity::WARNING,
@@ -495,17 +476,17 @@ namespace
         }
     }
 
-    std::string_view string(const cli::ValidationSeverity severity)
+    std::string_view string(cli::ValidationSeverity severity)
     {
         return severity == cli::ValidationSeverity::WARNING ? "warning"
                                                             : "error";
     }
 
-    std::string_view string(const ValidationScope scope)
+    std::string_view string(ValidationScope scope)
     {
         return scope == ValidationScope::PORTABLE ? "portable" : "installed";
     }
-}   // namespace
+}   // namespace cli::detail
 
 cli::ValidationResult cli::validateInputFile(std::string_view inputFile)
 {
@@ -513,20 +494,18 @@ cli::ValidationResult cli::validateInputFile(std::string_view inputFile)
 }
 
 cli::ValidationResult cli::validateInputFile(
-    const std::string_view inputFile,
-    const ValidationScope  scope
+    std::string_view inputFile,
+    ValidationScope  scope
 )
 {
     auto engine = std::unique_ptr<engine::Engine>();
 
-    std::ostringstream   parserOutput;
-    ScopedStreamRedirect redirect(std::cout, parserOutput.rdbuf());
+    std::ostringstream           parserOutput;
+    detail::ScopedStreamRedirect redirect(std::cout, parserOutput.rdbuf());
 
     try
     {
-        Settings   settings;
-        const auto _ = input::readJobType(std::string(inputFile));
-
+        Settings               settings;
         input::InputFileReader reader(
             inputFile,
             settings,
@@ -534,13 +513,19 @@ cli::ValidationResult cli::validateInputFile(
             false
         );
         reader.read();
-        reader.postProcess();
         reader.validateInputConfiguration(settings);
-        validateInputDependencies(settings);
+        // only the kinetics are resolved here: a full Settings::finalize()
+        // would also rewrite e.g. the qm_script into its full path
+        settings.kinetics.finalize(settings.timings.get_numberOfSteps());
+        settings.validate();
+        detail::validateInputDependencies(settings);
         if (scope == ValidationScope::INSTALLED)
         {
-            validateCompiledCapabilities(settings.qmSettings);
-            validateEffectiveFiles(settings);
+            detail::validateCompiledCapabilities(
+                settings.qmSettings,
+                settings.generalSettings.getJobtype()
+            );
+            detail::validateEffectiveFiles(settings);
         }
 
         auto result = ValidationResult{
@@ -549,12 +534,12 @@ cli::ValidationResult cli::validateInputFile(
             .scope       = scope,
             .diagnostics = {}
         };
-        appendWarnings(reader, result, settings);
+        detail::appendWarnings(reader, result, settings);
         return result;
     }
     catch (const exc::PQException &exception)
     {
-        return invalidResult(
+        return detail::invalidResult(
             inputFile,
             exception.getMessage(),
             exception.getLineNumber(),
@@ -574,13 +559,13 @@ void cli::writeValidationJson(
     json.value("schema_version", 1);
     json.value("valid", result.valid);
     json.value("input", result.inputFile);
-    json.value("scope", string(result.scope));
+    json.value("scope", detail::string(result.scope));
     json.beginArray("diagnostics");
 
     for (const auto &diagnostic : result.diagnostics)
     {
         json.beginObject();
-        json.value("severity", string(diagnostic.severity));
+        json.value("severity", detail::string(diagnostic.severity));
         json.value("message", diagnostic.message);
         json.value("file", result.inputFile);
         if (diagnostic.lineNumber.has_value())

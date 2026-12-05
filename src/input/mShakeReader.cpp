@@ -30,6 +30,7 @@
 #include "fileSettings.hpp"
 #include "mShakeReference.hpp"
 #include "stringUtilities.hpp"
+#include "units.hpp"
 
 namespace input::mShake
 {
@@ -46,7 +47,7 @@ namespace input::mShake
         if (!fileSettings.isMShakeFileNameSetByUser())
             throw exc::MShakeFileException("MShake file name not set by user");
 
-        MShakeReader mShakeReader(engine, fileSettings.getMShakeFileName());
+        MShakeReader mShakeReader(engine, fileSettings.get_mShakeFile());
         mShakeReader.read();
     }
 
@@ -98,7 +99,7 @@ namespace input::mShake
 
             processAtomLines(atomLines, mShakeReference);
 
-            _engine.getConstraints()->addMShakeReference(mShakeReference);
+            _engine.get_constraints().addMShakeReference(mShakeReference);
         }
     }
 
@@ -139,7 +140,7 @@ namespace input::mShake
                 const auto molType = std::stoi(configElements[2]);
                 try
                 {
-                    auto  simBox       = _engine.getSimulationBox();
+                    auto  simBox       = _engine.get_simulationBox();
                     auto &moleculeType = simBox.findMoleculeType(
                         MolType{static_cast<size_t>(molType)}
                     );
@@ -224,9 +225,9 @@ namespace input::mShake
             }
 
             const auto &atomName = lineElements[0];
-            const auto  x        = std::stod(lineElements[1]);
-            const auto  y        = std::stod(lineElements[2]);
-            const auto  z        = std::stod(lineElements[3]);
+            const auto  x        = std::stod(lineElements[1]) * angstrom;
+            const auto  y        = std::stod(lineElements[2]) * angstrom;
+            const auto  z        = std::stod(lineElements[3]) * angstrom;
 
             molsys::Atom atom{};
 

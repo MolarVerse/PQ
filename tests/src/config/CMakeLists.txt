@@ -1,5 +1,6 @@
 set(source_files
-    testConstants.cpp
+    testDeprecations.cpp
+    testVersion.cpp
 )
 
 foreach(source_file ${source_files})
@@ -11,10 +12,10 @@ foreach(source_file ${source_files})
     )
     target_link_libraries(${test_name}
         PRIVATE
+        config_headers
         gtest
         gmock
         pq_test_main
-        config_headers
     )
     add_test_with_gcda_cleanup(${test_name} ${test_name})
     target_precompile_headers(${test_name} REUSE_FROM pq_test_pch)

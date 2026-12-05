@@ -27,16 +27,20 @@
 #include "convergenceSettings.hpp"
 #include "fileSettings.hpp"
 #include "forceFieldSettings.hpp"
+#include "generalSettings.hpp"
 #include "hessianSettings.hpp"
+#include "hybridSettings.hpp"
 #include "manostatSettings.hpp"
 #include "optimizerSettings.hpp"
 #include "outputFileSettings.hpp"
+#include "potentialSettings.hpp"
 #include "qmSettings.hpp"
 #include "referenceSettings.hpp"
 #include "resetKineticsSettings.hpp"
 #include "ringPolymerSettings.hpp"
 #include "simulationBoxSettings.hpp"
 #include "thermostatSettings.hpp"
+#include "timingsSettings.hpp"
 #include "waterModelSettings.hpp"
 
 /**
@@ -44,7 +48,13 @@
  */
 struct Settings
 {
+    GeneralSettings generalSettings;
+    TimingsSettings timings;
+
     ResetKineticsSettings resetKinetics;
+    KineticsSettings      kinetics;
+    ThermostatSettings    thermostatSettings;
+
     SimulationBoxSettings simulationBoxSettings;
     HessianSettings       hessianSettings;
     RingPolymerSettings   ringPolymerSettings;
@@ -62,11 +72,14 @@ struct Settings
     FennolSettings        fennolSettings;
     DftbSettings          dftbSettings;
     XtbSettings           xtbSettings;
-    ThermostatSettings    thermostatSettings;
     NoseHooverSettings    noseHooverSettings;
     ExternalQMSettings    externalQMSettings;
+    HybridSettings        hybridSettings;
+
+    PotentialSettings potentialSettings;
 
     void finalize();
+    void validate() const;
 };
 
 #endif   // SETTINGS__SETTINGS_HPP

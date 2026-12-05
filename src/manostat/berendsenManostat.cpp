@@ -30,7 +30,6 @@
 #include "manostatSettings.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
-#include "timingsSettings.hpp"
 #include "unit_types.hpp"
 #include "units.hpp"
 #include "vector3d.hpp"
@@ -43,12 +42,12 @@ namespace manostat
      * @return Compressibility
      */
     Compressibility BerendsenManostat::_calcPreFactor(
-        const ManostatSettings &settings
+        const ManostatSettings &settings,
+        const Time             &timeStep
     )
     {
-        const auto compressibility = settings.getCompressibility();
-        const auto tau             = settings.getTau();
-        const auto timeStep        = settings::TimingsSettings::getTimeStep();
+        const auto compressibility = settings.get_compressibility();
+        const auto tau             = settings.get_tau();
 
         return compressibility * timeStep / tau;
     }
@@ -58,19 +57,26 @@ namespace manostat
      *
      * @param simulationBox
      * @param physicalData
+     * @param targetTemperature The target temperature for the system
+     * @param timeStep the integration time step used for velocity updates
+     * @param coulombRadiusCutoff The Coulomb radius cut-off distance used to
+     * check for interactions beyond the specified cut-off
      */
     void BerendsenManostat::applyManostat(
         molsys::SimulationBox      &simulationBox,
-        physicalData::PhysicalData &physicalData
+        physicalData::PhysicalData &physicalData,
+        const Temperature & /*targetTemperature*/,
+        const Time     &timeStep,
+        const Distance &coulombRadiusCutoff
     )
     {
         auto _ = scopedTimer(TimerId::Manostat, "Berendsen");
 
         calculatePressure(simulationBox, physicalData);
 
-        const auto mu = calculateMu();
+        const auto mu = calculateMu(timeStep);
 
-        _validateScaling(simulationBox, mu);
+        _validateScaling(simulationBox, mu, coulombRadiusCutoff);
 
         // Reconstruction temporarily unwraps atoms. Molecule::scale() below
         // wraps every position into the resized box.
@@ -88,10 +94,13 @@ namespace manostat
         const auto  muSimSpace = _toSimSpaceScaling(mu, box);
 
         simulationBox.scaleBox(mu);
-        simulationBox.checkCoulRadiusCutOff(ExceptionType::ManostatError);
+        simulationBox.checkCoulRadiusCutoff(
+            ExceptionType::ManostatError,
+            coulombRadiusCutoff
+        );
 
-        physicalData.setVolume(simulationBox.getVolume());
-        physicalData.setDensity(simulationBox.getDensity());
+        physicalData.set_volume(simulationBox.getVolume());
+        physicalData.set_density(simulationBox.getDensity());
 
         auto scaleMolecule = [&muSimSpace, &box](auto &molecule)
         { molecule.scale(muSimSpace, box); };
@@ -107,15 +116,15 @@ namespace manostat
      *
      * @return linalg::tensor3D
      */
-    QuantityTensor3D BerendsenManostat::calculateMu() const
+    QuantityTensor3D BerendsenManostat::calculateMu(const Time &timeStep) const
     {
         const auto &settings  = _getSettings();
-        const auto &fixedAxis = settings.getFixedAxis();
+        const auto &fixedAxis = settings.get_fixedAxis();
 
         if (fixedAxis == FixedAxis::ALL)
             return linalg::diagonalMatrix(linalg::Vec3D{1.0, 1.0, 1.0});
 
-        const auto preFactor = _calcPreFactor(settings);
+        const auto preFactor = _calcPreFactor(settings, timeStep);
         const auto p_xyz     = diagonal(_getPressureTensor());
 
         double   numFree = 0;
@@ -132,7 +141,7 @@ namespace manostat
 
         p_avg /= numFree;
 
-        const auto deltaP = settings.getTargetPressure() - p_avg;
+        const auto deltaP = settings.get_targetPressure() - p_avg;
 
         double mu_scaled = mstd::pow(1.0 - (preFactor * deltaP), 1.0 / numFree);
 
@@ -155,11 +164,13 @@ namespace manostat
      *
      * @return linalg::tensor3D
      */
-    QuantityTensor3D SemiIsotropicBerendsenManostat::calculateMu() const
+    QuantityTensor3D SemiIsotropicBerendsenManostat::calculateMu(
+        const Time &timeStep
+    ) const
     {
         const auto &settings        = _getSettings();
         const auto  p_xyz           = diagonal(_getPressureTensor());
-        const auto  isotropy        = settings.getIsotropy();
+        const auto  isotropy        = settings.get_isotropy();
         const auto  anisotropicAxis = get2DAnisotropicAxis(isotropy);
         const auto  isotropicAxes   = get2DIsotropicAxes(isotropy);
         const auto  p_x             = p_xyz[isotropicAxes[0]];
@@ -167,11 +178,11 @@ namespace manostat
         const auto  p_xy            = (p_x + p_y) / 2.0;
         const auto  p_z             = p_xyz[anisotropicAxis];
 
-        const auto &fixedAxis = settings.getFixedAxis();
+        const auto &fixedAxis = settings.get_fixedAxis();
         const auto  dimension = 3.0 - toDim(fixedAxis);
-        const auto  preFactor = _calcPreFactor(settings) / dimension;
+        const auto  preFactor = _calcPreFactor(settings, timeStep) / dimension;
 
-        const auto targetPressure = settings.getTargetPressure();
+        const auto targetPressure = settings.get_targetPressure();
         const auto pressureFactor = preFactor * (targetPressure - p_xy);
 
         Quantity3D mu;
@@ -197,14 +208,16 @@ namespace manostat
      *
      * @return linalg::tensor3D
      */
-    QuantityTensor3D AnisotropicBerendsenManostat::calculateMu() const
+    QuantityTensor3D AnisotropicBerendsenManostat::calculateMu(
+        const Time &timeStep
+    ) const
     {
         const auto &settings       = _getSettings();
         const auto  pxyz           = diagonal(_getPressureTensor());
-        const auto  targetPressure = settings.getTargetPressure();
-        const auto  fixedAxis      = settings.getFixedAxis();
+        const auto  targetPressure = settings.get_targetPressure();
+        const auto  fixedAxis      = settings.get_fixedAxis();
         const auto  dimension      = 3.0 - toDim(fixedAxis);
-        const auto  preFactor      = _calcPreFactor(settings) / dimension;
+        const auto  preFactor = _calcPreFactor(settings, timeStep) / dimension;
 
         auto mu = 1.0 - ((Pressure3D{targetPressure} - pxyz) * preFactor);
 
@@ -226,14 +239,16 @@ namespace manostat
      *
      * @return linalg::tensor3D
      */
-    QuantityTensor3D FullAnisotropicBerendsenManostat::calculateMu() const
+    QuantityTensor3D FullAnisotropicBerendsenManostat::calculateMu(
+        const Time &timeStep
+    ) const
     {
         const auto &settings = _getSettings();
         const auto  pTarget =
-            linalg::diagonalMatrix(settings.getTargetPressure());
-        const auto            &fixedAxis = settings.getFixedAxis();
-        const auto             dimension = 3.0 - toDim(fixedAxis);
-        const auto             preFactor = _calcPreFactor(settings) / dimension;
+            linalg::diagonalMatrix(settings.get_targetPressure());
+        const auto &fixedAxis = settings.get_fixedAxis();
+        const auto  dimension = 3.0 - toDim(fixedAxis);
+        const auto  preFactor = _calcPreFactor(settings, timeStep) / dimension;
         const QuantityTensor3D kronecker =
             linalg::kroneckerDeltaMatrix<double>();
 

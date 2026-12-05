@@ -22,10 +22,10 @@
 
 #include <gtest/gtest.h>
 
+#include <cstdio>
 #include <cstdlib>
 #include <filesystem>
 #include <string>
-#include <string_view>
 
 #include "dftbplusRunner.hpp"
 #include "enums/qm.hpp"
@@ -51,43 +51,69 @@ namespace
         explicit DefaultExternalQMRunner(
             const QMSettings         &qmSettings,
             const ExternalQMSettings &externalQMSettings
-        )
-            : QM::ExternalQMRunner(qmSettings, externalQMSettings)
-        {
-        }
+        );
 
         void execute(
             const molsys::SimulationBox & /*simBox*/,
-            const FileSettings & /*fileSettings*/
-        ) override
-        {
-        }
+            const FileSettings & /*fileSettings*/,
+            const HybridSettings & /*hybridSettings*/
+        ) override;
 
         // the optional hooks are protected -> expose the base defaults
-        void callWritePointChargeFile(molsys::SimulationBox &simulationBox)
-        {
-            _writePointChargeFile(simulationBox, "point_charges");
-        }
+        void callWritePointChargeFile(molsys::SimulationBox &simulationBox);
 
         void callReadStressTensor(
             molsys::Box                &box,
             physicalData::PhysicalData &physicalData
-        )
-        {
-            _readStressTensor(box, physicalData, "stress_tensor");
-        }
+        );
 
        protected:
-        void _writeCoordsFile(const molsys::SimulationBox & /*simBox*/) override
-        {
-        }
+        void _writeCoordsFile(
+            const molsys::SimulationBox & /*simBox*/
+        ) override;
     };
+
+    DefaultExternalQMRunner::DefaultExternalQMRunner(
+        const QMSettings         &qmSettings,
+        const ExternalQMSettings &externalQMSettings
+    )
+        : QM::ExternalQMRunner(qmSettings, externalQMSettings)
+    {
+    }
+
+    void DefaultExternalQMRunner::execute(
+        const molsys::SimulationBox & /*simBox*/,
+        const FileSettings & /*fileSettings*/,
+        const HybridSettings & /*hybridSettings*/
+    )
+    {
+    }
+
+    void DefaultExternalQMRunner::callWritePointChargeFile(
+        molsys::SimulationBox &simulationBox
+    )
+    {
+        _writePointChargeFile(simulationBox, "point_charges");
+    }
+
+    void DefaultExternalQMRunner::callReadStressTensor(
+        molsys::Box                &box,
+        physicalData::PhysicalData &physicalData
+    )
+    {
+        _readStressTensor(box, physicalData, "stress_tensor");
+    }
+
+    void DefaultExternalQMRunner::
+        _writeCoordsFile(const molsys::SimulationBox & /*simBox*/)
+    {
+    }
 
     // the full path variant is valid for all build types (including
     // singularity and static builds)
     void setBuildCompatibleQMScript(ExternalQMSettings &externalQMSettings)
     {
-        externalQMSettings.setQMScriptFullPathByUser("test");
+        externalQMSettings.set_qmScriptFullPathByUser("test");
         externalQMSettings.finalize();
     }
 
@@ -107,10 +133,14 @@ TEST(TestQMSetup, defaultExternalRunnerHooksAreOptional)
 
 TEST(TestQMSetup, resolvesBundledQMScript)
 {
+#ifdef PQ_TEST_NO_BUNDLED_SCRIPTS
+    GTEST_SKIP() << "static and Singularity builds need qm_script_full_path";
+#endif
+
     ExternalQMSettings externalQMSettings;
-    externalQMSettings.setQMScriptByUser("pyscf_hf.py");
+    externalQMSettings.set_qmScriptByUser("pyscf_hf.py");
     externalQMSettings.finalize();
-    const auto script = externalQMSettings.getQMScript();
+    const auto script = externalQMSettings.get_qmScript();
 
     EXPECT_EQ(std::filesystem::path(script).filename(), "pyscf_hf.py");
     EXPECT_TRUE(std::filesystem::is_regular_file(script));
@@ -126,25 +156,18 @@ TEST(TestQMSetup, resolvesBundledQMScript)
 
 TEST(TestQMSetup, setupDftbplus)
 {
-    Settings           settings;
+    Settings settings;
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
-    auto               setupQM = setup::QMSetup(
-        engine,
-        settings.qmSettings,
-        settings.maceSettings,
-        settings.fennolSettings,
-        settings.dftbSettings,
-        settings.xtbSettings,
-        settings.externalQMSettings
-    );
+    auto               setupQM = setup::QMSetup(engine, settings);
 
-    settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     setBuildCompatibleQMScript(settings.externalQMSettings);
     setupQM.setup();
 
     test::checkType(*engine.getQMRunner(), typeid(QM::DFTBPlusRunner));
 
-    settings.qmSettings.setQMMethodByUser(QMMethod::NONE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::NONE);
 
     ASSERT_THROW_MSG(
         setupQM.setup(),
@@ -152,29 +175,25 @@ TEST(TestQMSetup, setupDftbplus)
         "A QM based jobtype was requested but no valid external program via "
         "\"qm_prog\" provided"
     );
+
+    // the log is created by its first write
+    static_cast<void>(std::remove("default.log"));
 }
 
 TEST(TestQMSetup, setupPySCF)
 {
-    Settings           settings;
+    Settings settings;
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
-    auto               setupQM = setup::QMSetup(
-        engine,
-        settings.qmSettings,
-        settings.maceSettings,
-        settings.fennolSettings,
-        settings.dftbSettings,
-        settings.xtbSettings,
-        settings.externalQMSettings
-    );
+    auto               setupQM = setup::QMSetup(engine, settings);
 
-    settings.qmSettings.setQMMethodByUser(QMMethod::PYSCF);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
     setBuildCompatibleQMScript(settings.externalQMSettings);
     setupQM.setup();
 
     test::checkType(*engine.getQMRunner(), typeid(QM::PySCFRunner));
 
-    settings.qmSettings.setQMMethodByUser(QMMethod::NONE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::NONE);
 
     ASSERT_THROW_MSG(
         setupQM.setup(),
@@ -182,29 +201,25 @@ TEST(TestQMSetup, setupPySCF)
         "A QM based jobtype was requested but no valid external program via "
         "\"qm_prog\" provided"
     );
+
+    // the log is created by its first write
+    static_cast<void>(std::remove("default.log"));
 }
 
 TEST(TestQMSetup, setupTurbomoleRunner)
 {
-    Settings           settings;
+    Settings settings;
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
-    auto               setupQM = setup::QMSetup(
-        engine,
-        settings.qmSettings,
-        settings.maceSettings,
-        settings.fennolSettings,
-        settings.dftbSettings,
-        settings.xtbSettings,
-        settings.externalQMSettings
-    );
+    auto               setupQM = setup::QMSetup(engine, settings);
 
-    settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     setBuildCompatibleQMScript(settings.externalQMSettings);
     setupQM.setup();
 
     test::checkType(*engine.getQMRunner(), typeid(QM::TurbomoleRunner));
 
-    settings.qmSettings.setQMMethodByUser(QMMethod::NONE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::NONE);
 
     ASSERT_THROW_MSG(
         setupQM.setup(),
@@ -212,104 +227,114 @@ TEST(TestQMSetup, setupTurbomoleRunner)
         "A QM based jobtype was requested but no valid external program via "
         "\"qm_prog\" provided"
     );
+
+    // the log is created by its first write
+    static_cast<void>(std::remove("default.log"));
 }
 
 TEST(TestQMSetup, setupQMFull)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     setBuildCompatibleQMScript(settings.externalQMSettings);
 
+    settings.generalSettings.setJobtypeByUser(JobType::QM);
     engine::QMMDEngine engine(settings);
     EXPECT_NO_THROW(setup::setupQM(engine));
+
+    // the log is created by its first write
+    static_cast<void>(std::remove("default.log"));
 }
 
 #ifdef WITH_ASE
 TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderNotSet)
 {
-    Settings           settings;
+    Settings settings;
+    settings.generalSettings.setJobtypeByUser(JobType::QM);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
-    settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     settings.dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
     settings.finalize();
 
-    EXPECT_EQ(settings.dftbSettings.useThirdOrderDftb(), true);
+    EXPECT_EQ(settings.dftbSettings.get_useThirdOrderDftb(), true);
 }
 
 TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderSetTrue)
 {
-    Settings           settings;
+    Settings settings;
+    settings.generalSettings.setJobtypeByUser(JobType::QM);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
-    settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     settings.dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
-    settings.dftbSettings.setUseThirdOrderDftbByUser(true);
     settings.finalize();
 
-    EXPECT_EQ(settings.dftbSettings.useThirdOrderDftb(), true);
+    EXPECT_EQ(settings.dftbSettings.get_useThirdOrderDftb(), true);
 }
 
 TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderSetFalse)
 {
     // this test has nothing to do with the current setup approach
     // it tests now basically the functionality of settings
-    Settings           settings;
+    Settings settings;
+    settings.generalSettings.setJobtypeByUser(JobType::QM);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
-    settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     settings.dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
-    settings.dftbSettings.setUseThirdOrderDftbByUser(false);
+    settings.dftbSettings.set_useThirdOrderDftbByUser(false);
     settings.finalize();
 
-    EXPECT_EQ(settings.dftbSettings.useThirdOrderDftb(), false);
+    EXPECT_EQ(settings.dftbSettings.get_useThirdOrderDftb(), false);
 }
 
 TEST(TestQMSetup, setupQMMethodAseDftbPlusMatsci)
 {
-    Settings           settings;
+    Settings settings;
+    settings.generalSettings.setJobtypeByUser(JobType::QM);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
-    settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     settings.dftbSettings.setSlakosTypeByUser(SlakosType::MATSCI);
-    settings.dftbSettings.setUseThirdOrderDftbByUser(false);
+    settings.dftbSettings.set_useThirdOrderDftbByUser(false);
     settings.finalize();
 
-    EXPECT_EQ(settings.dftbSettings.useThirdOrderDftb(), false);
+    EXPECT_EQ(settings.dftbSettings.get_useThirdOrderDftb(), false);
 }
 #endif
 
 TEST(TestQMSetup, setupQMMethodAseDftbPlusCustom)
 {
-    Settings           settings;
+    Settings settings;
+    settings.generalSettings.setJobtypeByUser(JobType::QM);
+    settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
-    settings.qmSettings.setQMMethodByUser(QMMethod::ASE_DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     settings.dftbSettings.setSlakosTypeByUser(SlakosType::CUSTOM);
-    settings.dftbSettings.setUseThirdOrderDftbByUser(false);
+    settings.dftbSettings.set_useThirdOrderDftbByUser(false);
     settings.finalize();
 
-    EXPECT_EQ(settings.dftbSettings.useThirdOrderDftb(), false);
+    EXPECT_EQ(settings.dftbSettings.get_useThirdOrderDftb(), false);
 }
 
 TEST(TestQMSetup, setupQMLoopTimeLimitDefault)
 {
-    Settings                            settings;
+    Settings settings;
+    settings.generalSettings.setJobtypeByUser(JobType::QM);
     std::unique_ptr<engine::QMMDEngine> engine =
         std::make_unique<engine::QMMDEngine>(settings);
-    setup::QMSetup qmSetup(
-        *engine,
-        settings.qmSettings,
-        settings.maceSettings,
-        settings.fennolSettings,
-        settings.dftbSettings,
-        settings.xtbSettings,
-        settings.externalQMSettings
-    );
+    setup::QMSetup qmSetup(*engine, settings);
 
-    engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
-    settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
-    settings.externalQMSettings.setQMScriptFullPathByUser("path/To/myQMScript");
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
+    settings.externalQMSettings.set_qmScriptFullPathByUser(
+        "path/To/myQMScript"
+    );
     settings.externalQMSettings.finalize();
 
     qmSetup.setupWriteInfo();
@@ -336,21 +361,14 @@ TEST(TestQMSetup, setupQMLoopTimeLimitNegative)
     Settings                            settings;
     std::unique_ptr<engine::QMMDEngine> engine =
         std::make_unique<engine::QMMDEngine>(settings);
-    setup::QMSetup qmSetup(
-        *engine,
-        settings.qmSettings,
-        settings.maceSettings,
-        settings.fennolSettings,
-        settings.dftbSettings,
-        settings.xtbSettings,
-        settings.externalQMSettings
-    );
+    setup::QMSetup qmSetup(*engine, settings);
 
-    engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
-    settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
-    settings.externalQMSettings.setQMScriptFullPathByUser("path/To/myQMScript");
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
+    settings.externalQMSettings.set_qmScriptFullPathByUser(
+        "path/To/myQMScript"
+    );
     settings.externalQMSettings.finalize();
-    settings.qmSettings.setQMLoopTimeLimitByUser(-1.2 * s);
+    settings.qmSettings.set_qmLoopTimeLimitByUser(-1.2 * s);
 
     qmSetup.setupWriteInfo();
 
@@ -376,21 +394,14 @@ TEST(TestQMSetup, setupQMLoopTimeLimitZero)
     Settings                            settings;
     std::unique_ptr<engine::QMMDEngine> engine =
         std::make_unique<engine::QMMDEngine>(settings);
-    setup::QMSetup qmSetup(
-        *engine,
-        settings.qmSettings,
-        settings.maceSettings,
-        settings.fennolSettings,
-        settings.dftbSettings,
-        settings.xtbSettings,
-        settings.externalQMSettings
-    );
+    setup::QMSetup qmSetup(*engine, settings);
 
-    engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
-    settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
-    settings.externalQMSettings.setQMScriptFullPathByUser("path/To/myQMScript");
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
+    settings.externalQMSettings.set_qmScriptFullPathByUser(
+        "path/To/myQMScript"
+    );
     settings.externalQMSettings.finalize();
-    settings.qmSettings.setQMLoopTimeLimitByUser(0 * s);
+    settings.qmSettings.set_qmLoopTimeLimitByUser(0 * s);
 
     qmSetup.setupWriteInfo();
 
@@ -416,21 +427,14 @@ TEST(TestQMSetup, setupQMLoopTimeLimitPositive)
     Settings                            settings;
     std::unique_ptr<engine::QMMDEngine> engine =
         std::make_unique<engine::QMMDEngine>(settings);
-    setup::QMSetup qmSetup(
-        *engine,
-        settings.qmSettings,
-        settings.maceSettings,
-        settings.fennolSettings,
-        settings.dftbSettings,
-        settings.xtbSettings,
-        settings.externalQMSettings
-    );
+    setup::QMSetup qmSetup(*engine, settings);
 
-    engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
-    settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
-    settings.externalQMSettings.setQMScriptFullPathByUser("path/To/myQMScript");
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
+    settings.externalQMSettings.set_qmScriptFullPathByUser(
+        "path/To/myQMScript"
+    );
     settings.externalQMSettings.finalize();
-    settings.qmSettings.setQMLoopTimeLimitByUser(3.14 * s);
+    settings.qmSettings.set_qmLoopTimeLimitByUser(3.14 * s);
 
     qmSetup.setupWriteInfo();
 
@@ -456,23 +460,14 @@ TEST(TestQMSetup, setupQMRunnerFennol)
     Settings                            settings;
     std::unique_ptr<engine::QMMDEngine> _engine =
         std::make_unique<engine::QMMDEngine>(settings);
-    setup::QMSetup _qmSetup(
-        *_engine,
-        settings.qmSettings,
-        settings.maceSettings,
-        settings.fennolSettings,
-        settings.dftbSettings,
-        settings.xtbSettings,
-        settings.externalQMSettings
-    );
+    setup::QMSetup _qmSetup(*_engine, settings);
 
-    _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
-    settings.qmSettings.setQMMethodByUser(QMMethod::FENNOL);
-    settings.fennolSettings.setFennolModelPathByUser(
+    settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
+    settings.fennolSettings.set_fennolModelPathByUser(
         "path/To/fennol_model.fnx"
     );
-    settings.fennolSettings.setUseGPUPreprocessingByUser(false);
-    settings::GeneralSettings::setFloatingPointType(FPType::FLOAT);
+    settings.fennolSettings.set_useGPUPreprocessingByUser(false);
+    settings.generalSettings.setFloatingPointTypeByUser(FPType::FLOAT);
 
     _qmSetup.setupWriteInfo();
 

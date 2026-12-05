@@ -24,10 +24,11 @@
 
 #include <format>
 
+#include "constraints.hpp"
 #include "distanceConstraint.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "simulationBox.hpp"
+#include "units.hpp"
 
 namespace input::topology
 {
@@ -45,8 +46,9 @@ namespace input::topology
      * 6. dk/dt
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the topology file being processed
+     * @param data Reference to the TopologyProcessData object that holds the
+     * simulation box, constraints, and force field information.
      *
      * @throws exc::TopologyException if number of elements in line is
      * not 4
@@ -57,8 +59,8 @@ namespace input::topology
      */
     void DistanceConstraintsSection::processSection(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
+        size_t                    lineNumber,
+        TopologyProcessData      &data
     )
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
@@ -68,20 +70,20 @@ namespace input::topology
                 std::format(
                     "Wrong number of arguments in topology file \"Distance "
                     "Constraints\" section at line {} - number of elements has "
-                    "to "
-                    "be "
-                    "6!",
+                    "to be 6!",
                     lineNumber
                 )
             );
         }
 
-        auto atom1             = stoul(lineElements[0]);
-        auto atom2             = stoul(lineElements[1]);
-        auto lowerDistance     = stod(lineElements[2]);
-        auto upperDistance     = stod(lineElements[3]);
-        auto springConstant    = stod(lineElements[4]);
-        auto dSpringConstantDt = stod(lineElements[5]);
+        const auto atom1         = stoul(lineElements[0]);
+        const auto atom2         = stoul(lineElements[1]);
+        const auto lowerDistance = stod(lineElements[2]) * angstrom;
+        const auto upperDistance = stod(lineElements[3]) * angstrom;
+        const auto springConstant =
+            stod(lineElements[4]) * kcal_per_mol / (angstrom * angstrom);
+        const auto dSpringConstantDt =
+            stod(lineElements[5]) * kcal_per_mol / (angstrom * angstrom * fs);
         // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
         if (atom1 == atom2)
@@ -108,12 +110,12 @@ namespace input::topology
             );
         }
 
-        auto &simBox = engine.getSimulationBox();
+        auto &simBox = data.simulationBox;
 
         const auto [molecule1, atomIndex1] =
-            simBox.findMoleculeByGlobalAtomIndex(atom1);
+            simBox->findMoleculeByGlobalAtomIndex(atom1);
         const auto [molecule2, atomIndex2] =
-            simBox.findMoleculeByGlobalAtomIndex(atom2);
+            simBox->findMoleculeByGlobalAtomIndex(atom2);
 
         auto distanceConstraint = constraints::DistanceConstraint(
             molecule1,
@@ -126,7 +128,7 @@ namespace input::topology
             dSpringConstantDt
         );
 
-        engine.getConstraints()->addDistanceConstraint(distanceConstraint);
+        data.constraints->addDistanceConstraint(distanceConstraint);
     }
 
     /**

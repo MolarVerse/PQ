@@ -27,9 +27,10 @@
 #include <string>
 #include <vector>
 
-#include "engine.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
 #include "jCouplingForceField.hpp"
+#include "simulationBox.hpp"
 
 namespace input::topology
 {
@@ -45,8 +46,9 @@ namespace input::topology
      * 5. j-coupling type
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the topology file being processed
+     * @param data Reference to the TopologyProcessData object that holds the
+     * simulation box, constraints, and force field information.
      *
      * @throws TopologyException if number of elements in line
      is not 5
@@ -55,8 +57,8 @@ namespace input::topology
      */
     void JCouplingSection::processSection(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
+        size_t                    lineNumber,
+        TopologyProcessData      &data
     )
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
@@ -94,16 +96,16 @@ namespace input::topology
         }
         // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
-        auto &simBox = engine.getSimulationBox();
+        auto &simBox = data.simulationBox;
 
         const auto [molecule1, idx1] =
-            simBox.findMoleculeByGlobalAtomIndex(atom1);
+            simBox->findMoleculeByGlobalAtomIndex(atom1);
         const auto [molecule2, idx2] =
-            simBox.findMoleculeByGlobalAtomIndex(atom2);
+            simBox->findMoleculeByGlobalAtomIndex(atom2);
         const auto [molecule3, idx3] =
-            simBox.findMoleculeByGlobalAtomIndex(atom3);
+            simBox->findMoleculeByGlobalAtomIndex(atom3);
         const auto [molecule4, idx4] =
-            simBox.findMoleculeByGlobalAtomIndex(atom4);
+            simBox->findMoleculeByGlobalAtomIndex(atom4);
 
         const auto mols     = {molecule1, molecule2, molecule3, molecule4};
         const auto atomIdxs = {idx1, idx2, idx3, idx4};
@@ -111,7 +113,7 @@ namespace input::topology
         auto jCouplingFF =
             ff::JCouplingForceField(mols, atomIdxs, dihedralType);
 
-        engine.getForceField()->addJCoupling(jCouplingFF);
+        data.forceField->addJCoupling(jCouplingFF);
     }
 
     /**

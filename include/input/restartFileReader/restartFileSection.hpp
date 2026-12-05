@@ -27,10 +27,12 @@
 #include <string>
 #include <vector>
 
-namespace engine
+struct Settings;   // forward declaration
+
+namespace molsys
 {
-    class Engine;   // forward declaration
-}   // namespace engine
+    class SimulationBox;   // forward declaration
+}   // namespace molsys
 
 namespace input::restartFile
 {
@@ -48,19 +50,29 @@ namespace input::restartFile
        public:
         virtual ~RestartFileSection() = default;
 
-        virtual std::string keyword()  = 0;
-        virtual bool        isHeader() = 0;
+        virtual std::string keyword() = 0;
         virtual void        process(
                    std::vector<std::string> &lineElements,
-                   engine::Engine           &engine,
-                   size_t                   &lineNumber
+                   size_t                   &lineNumber,
+                   Settings                 &settings,
+                   molsys::SimulationBox    &simulationBox
                ) = 0;
 
-        void setFilePointer(std::ifstream *file) { _fp = file; }
+        void setFilePointer(std::ifstream *file);
 
        protected:
-        [[nodiscard]] std::ifstream *_getFilePointer() const { return _fp; }
+        [[nodiscard]] std::ifstream *_getFilePointer() const;
     };
+
+    inline void RestartFileSection::setFilePointer(std::ifstream *file)
+    {
+        _fp = file;
+    }
+
+    inline std::ifstream *RestartFileSection::_getFilePointer() const
+    {
+        return _fp;
+    }
 
 }   // namespace input::restartFile
 

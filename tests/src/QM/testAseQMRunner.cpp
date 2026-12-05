@@ -25,6 +25,8 @@
 #include <pybind11/embed.h>
 
 #include <chrono>
+#include <cstdlib>
+#include <exception>
 #include <memory>
 
 #include "aseFennolRunner.hpp"
@@ -40,6 +42,49 @@
 
 namespace
 {
+    // pybind11 types are hidden, so they cannot be fixture members.
+    // numpy cannot be re-imported after Py_Finalize: one interpreter per suite
+    struct Python
+    {
+        static inline std::unique_ptr<pybind11::scoped_interpreter> guard;
+    };
+
+}   // namespace
+
+class AseQMRunnerTest : public ::testing::Test
+{
+   protected:
+    molsys::SimulationBox      _simulationBox;
+    physicalData::PhysicalData _physicalData;
+
+   public:
+    static void SetUpTestSuite();
+
+    static void TearDownTestSuite();
+
+   protected:
+    void SetUp() override;
+
+    static QM::AseFennolRunner _runner(Settings settings, double delay);
+};
+
+void AseQMRunnerTest::SetUpTestSuite()
+{
+    Python::guard = std::make_unique<pybind11::scoped_interpreter>();
+}
+
+void AseQMRunnerTest::TearDownTestSuite() { Python::guard.reset(); }
+
+void AseQMRunnerTest::SetUp()
+{
+    const auto types = pybind11::module_::import("types");
+    const auto sys   = pybind11::module_::import("sys");
+
+    auto aseModule             = types.attr("ModuleType")("ase");
+    auto aseAtoms              = types.attr("ModuleType")("ase.atoms");
+    aseModule.attr("__path__") = pybind11::list();
+    aseModule.attr("atoms")    = aseAtoms;
+
     // stand-ins for ase.atoms and fennol.ase: the force call takes
     // FENNIXCalculator.delay seconds
     constexpr auto fakeAseAtoms = R"py(
@@ -70,81 +115,46 @@ class FENNIXCalculator:
         pass
 )py";
 
-    // pybind11 types are hidden, so they cannot be fixture members.
-    // numpy cannot be re-imported after Py_Finalize: one interpreter per suite
-    struct Python
-    {
-        static inline std::unique_ptr<pybind11::scoped_interpreter> guard;
-    };
+    pybind11::exec(fakeAseAtoms, aseAtoms.attr("__dict__"));
 
-}   // namespace
+    auto fennolModule             = types.attr("ModuleType")("fennol");
+    fennolModule.attr("__path__") = pybind11::list();
+    fennolModule.attr("ase")      = aseAtoms;
 
-class AseQMRunnerTest : public ::testing::Test
+    sys.attr("modules")["ase"]        = aseModule;
+    sys.attr("modules")["ase.atoms"]  = aseAtoms;
+    sys.attr("modules")["fennol"]     = fennolModule;
+    sys.attr("modules")["fennol.ase"] = aseAtoms;
+
+    constexpr auto          boxEdge = 10.0 * angstrom;
+    molsys::OrthorhombicBox box{{boxEdge, boxEdge, boxEdge}};
+    _simulationBox.setBox(box, false);
+}
+
+QM::AseFennolRunner AseQMRunnerTest::_runner(Settings settings, double delay)
 {
-   protected:
-    molsys::SimulationBox      _simulationBox;
-    physicalData::PhysicalData _physicalData;
+    pybind11::module_::import("sys")
+        .attr("modules")["ase.atoms"]
+        .attr("FENNIXCalculator")
+        .attr("delay") = delay;
 
-   public:
-    static void SetUpTestSuite()
-    {
-        Python::guard = std::make_unique<pybind11::scoped_interpreter>();
-    }
+    settings.fennolSettings.set_fennolModelPathByUser("model.fnx");
+    settings.fennolSettings.set_useGPUPreprocessingByUser(false);
+    settings.generalSettings.setFloatingPointTypeByUser(FPType::DOUBLE);
 
-    static void TearDownTestSuite() { Python::guard.reset(); }
-
-   protected:
-    void SetUp() override
-    {
-        const auto types = pybind11::module_::import("types");
-        const auto sys   = pybind11::module_::import("sys");
-
-        auto aseModule             = types.attr("ModuleType")("ase");
-        auto aseAtoms              = types.attr("ModuleType")("ase.atoms");
-        aseModule.attr("__path__") = pybind11::list();
-        aseModule.attr("atoms")    = aseAtoms;
-
-        pybind11::exec(fakeAseAtoms, aseAtoms.attr("__dict__"));
-
-        auto fennolModule             = types.attr("ModuleType")("fennol");
-        fennolModule.attr("__path__") = pybind11::list();
-        fennolModule.attr("ase")      = aseAtoms;
-
-        sys.attr("modules")["ase"]        = aseModule;
-        sys.attr("modules")["ase.atoms"]  = aseAtoms;
-        sys.attr("modules")["fennol"]     = fennolModule;
-        sys.attr("modules")["fennol.ase"] = aseAtoms;
-
-        constexpr auto          boxEdge = 10.0;
-        molsys::OrthorhombicBox box{{boxEdge, boxEdge, boxEdge}};
-        _simulationBox.setBox(box, false);
-    }
-
-    static QM::AseFennolRunner _runner(
-        const QMSettings &settings,
-        const double      delay
-    )
-    {
-        pybind11::module_::import("sys")
-            .attr("modules")["ase.atoms"]
-            .attr("FENNIXCalculator")
-            .attr("delay") = delay;
-
-        FennolSettings fennolSettings;
-        fennolSettings.setFennolModelPathByUser("model.fnx");
-        fennolSettings.setUseGPUPreprocessingByUser(false);
-        settings::GeneralSettings::setFloatingPointType(FPType::DOUBLE);
-
-        return QM::AseFennolRunner{settings, fennolSettings};
-    }
-};
+    return QM::AseFennolRunner{
+        settings.qmSettings,
+        settings.fennolSettings,
+        settings.generalSettings
+    };
+}
 
 TEST_F(AseQMRunnerTest, timeoutInterruptsPythonAndThrows)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::FENNOL);
-    settings.qmSettings.setQMLoopTimeLimitByUser(0.5 * s);
-    auto runner = AseQMRunnerTest::_runner(settings.qmSettings, 10.0);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
+    settings.qmSettings.set_qmLoopTimeLimitByUser(0.5 * s);
+    auto runner = AseQMRunnerTest::_runner(settings, 10.0);
 
     const auto start = std::chrono::steady_clock::now();
 
@@ -154,7 +164,8 @@ TEST_F(AseQMRunnerTest, timeoutInterruptsPythonAndThrows)
             _simulationBox,
             _physicalData,
             molsys::Periodicity::XYZ,
-            settings.fileSettings
+            settings.fileSettings,
+            settings.hybridSettings
         );
         FAIL() << "Expected the QM timeout to throw";
     }
@@ -169,14 +180,15 @@ TEST_F(AseQMRunnerTest, timeoutInterruptsPythonAndThrows)
     );
 
     // the interpreter is usable again
-    settings.qmSettings.setQMLoopTimeLimitByUser(0.0 * s);
+    settings.qmSettings.set_qmLoopTimeLimitByUser(0.0 * s);
     EXPECT_NO_THROW(
-        AseQMRunnerTest::_runner(settings.qmSettings, 0.0)
+        AseQMRunnerTest::_runner(settings, 0.0)
             .run(
                 _simulationBox,
                 _physicalData,
                 molsys::Periodicity::XYZ,
-                settings.fileSettings
+                settings.fileSettings,
+                settings.hybridSettings
             )
     );
 }
@@ -184,14 +196,50 @@ TEST_F(AseQMRunnerTest, timeoutInterruptsPythonAndThrows)
 TEST_F(AseQMRunnerTest, finishedStepWithinTimeLimitDoesNotThrow)
 {
     Settings settings;
-    settings.qmSettings.setQMLoopTimeLimitByUser(10.0 * s);
-    settings.qmSettings.setQMMethodByUser(QMMethod::FENNOL);
-    auto runner = AseQMRunnerTest::_runner(settings.qmSettings, 0.0);
+    settings.qmSettings.set_qmLoopTimeLimitByUser(10.0 * s);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
+    auto runner = AseQMRunnerTest::_runner(settings, 0.0);
 
     EXPECT_NO_THROW(runner.run(
         _simulationBox,
         _physicalData,
         molsys::Periodicity::XYZ,
-        settings.fileSettings
+        settings.fileSettings,
+        settings.hybridSettings
     ));
+}
+
+namespace
+{
+    /**
+     * @brief exit code 0 if building a runner started Python
+     */
+    [[noreturn]] void constructRunnerAndExit()
+    {
+        Settings settings;
+        settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
+        const auto exitCode = [] { return ::Py_IsInitialized() != 0 ? 0 : 1; };
+
+        try
+        {
+            const QM::AseFennolRunner runner(
+                settings.qmSettings,
+                settings.fennolSettings,
+                settings.generalSettings
+            );
+        }
+        catch (const std::exception &)
+        {
+            // ase or fennol may be missing
+            std::exit(exitCode());
+        }
+
+        std::exit(exitCode());
+    }
+}   // namespace
+
+// death tests run first, in a child process without an interpreter
+TEST(AseQMRunnerDeathTest, constructorStartsPython)
+{
+    EXPECT_EXIT(constructRunnerAndExit(), testing::ExitedWithCode(0), "");
 }

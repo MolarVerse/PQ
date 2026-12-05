@@ -34,9 +34,9 @@
 #include "exceptions.hpp"
 #include "hybridSettings.hpp"
 #include "inputConverter.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyRegistry.hpp"
 #include "rangeValidator.hpp"
+#include "units.hpp"
 
 namespace input
 {
@@ -62,7 +62,7 @@ namespace input
         /**
          * @brief error message for an invalid forced-list value
          */
-        std::string moleculeIndexError(const std::string_view key)
+        std::string moleculeIndexError(std::string_view key)
         {
             return std::format(
                 "{} takes molecule indices, e.g. 0,2-4 (the selection grammar "
@@ -75,12 +75,12 @@ namespace input
     /**
      * @brief Construct a new HybridInputParser:: HybridInputParser object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) qm_prog "<string>" 2)
+     * @details following keywords are registered: 1) qm_prog "<string>" 2)
      * qm_script
      * "<string>"
      */
-    HybridInputParser::HybridInputParser()
+    HybridInputParser::HybridInputParser(HybridSettings &hybridSettings)
+        : _hybridSettings(hybridSettings)
     {
         addInnerRegionCenterKey();
         addForcedCoreListKey();
@@ -104,12 +104,12 @@ namespace input
                 "calculations",
         };
 
-        const auto setValue = [](const SelectionTag &selection)
+        const auto setValue = [this](const SelectionTag &selection)
         {
             if (selection.expression.has_value())
             {
-                settings::HybridSettings::setInnerRegionCenterExpression(
-                    *selection.expression
+                _hybridSettings->set_innerRegionCenterExpression(
+                    selection.expression
                 );
                 return;
             }
@@ -131,17 +131,15 @@ namespace input
                 convertedIndices.push_back(static_cast<size_t>(index));
             }
 
-            settings::HybridSettings::setInnerRegionCenter(convertedIndices);
+            _hybridSettings->set_innerRegionCenterByUser(convertedIndices);
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<SelectionTag>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addForcedCoreListKey()
@@ -155,18 +153,16 @@ namespace input
             .errorMessage = moleculeIndexError("forced_core_list"),
         };
 
-        const auto setValue = [](const SelectionTag &selection)
-        { settings::HybridSettings::setForcedCoreList(selection.indices); };
+        const auto setValue = [this](const SelectionTag &selection)
+        { _hybridSettings->set_forcedCoreListByUser(selection.indices); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<SelectionTag>{
                 .metadata     = metaData,
                 .customParser = parseMoleculeIndices,
                 .onSet        = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addForcedLayerListKey()
@@ -180,18 +176,16 @@ namespace input
             .errorMessage = moleculeIndexError("forced_layer_list"),
         };
 
-        const auto setValue = [](const SelectionTag &selection)
-        { settings::HybridSettings::setForcedLayerList(selection.indices); };
+        const auto setValue = [this](const SelectionTag &selection)
+        { _hybridSettings->set_forcedLayerListByUser(selection.indices); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<SelectionTag>{
                 .metadata     = metaData,
                 .customParser = parseMoleculeIndices,
                 .onSet        = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addForcedOuterListKey()
@@ -205,18 +199,16 @@ namespace input
             .errorMessage = moleculeIndexError("forced_outer_list"),
         };
 
-        const auto setValue = [](const SelectionTag &selection)
-        { settings::HybridSettings::setForcedOuterList(selection.indices); };
+        const auto setValue = [this](const SelectionTag &selection)
+        { _hybridSettings->set_forcedOuterListByUser(selection.indices); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<SelectionTag>{
                 .metadata     = metaData,
                 .customParser = parseMoleculeIndices,
                 .onSet        = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addUseQMChargesKey()
@@ -229,27 +221,25 @@ namespace input
                 "calculations",
         };
 
-        const auto setValue = [](QMCharges value)
+        const auto setValue = [this](QMCharges value)
         {
             switch (value)
             {
                 case QMCharges::QM:
-                    settings::HybridSettings::setUseQMCharges(true);
+                    _hybridSettings->set_useQMChargesByUser(true);
                     break;
                 case QMCharges::MM:
-                    settings::HybridSettings::setUseQMCharges(false);
+                    _hybridSettings->set_useQMChargesByUser(false);
                     break;
             }
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<QMCharges>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addCoreRadiusKey()
@@ -258,20 +248,19 @@ namespace input
             .name        = "core_radius",
             .title       = "Core Radius",
             .description = "Specifies the core radius in hybrid calculations",
+            .unit        = "angstrom"
         };
 
-        const auto setValue = [](double value)
-        { settings::HybridSettings::setCoreRadius(value); };
+        const auto setValue = [this](double value)
+        { _hybridSettings->set_coreRadiusByUser(value * angstrom); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addLayerRadiusKey()
@@ -280,20 +269,19 @@ namespace input
             .name        = "layer_radius",
             .title       = "Layer Radius",
             .description = "Specifies the layer radius in hybrid calculations",
+            .unit        = "angstrom"
         };
 
-        const auto setValue = [](double value)
-        { settings::HybridSettings::setLayerRadius(value); };
+        const auto setValue = [this](double value)
+        { _hybridSettings->set_layerRadiusByUser(value * angstrom); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addSmoothingRegionThicknessKey()
@@ -304,20 +292,23 @@ namespace input
             .description =
                 "Specifies the smoothing region thickness in hybrid "
                 "calculations",
+            .unit = "angstrom"
         };
 
-        const auto setValue = [](double value)
-        { settings::HybridSettings::setSmoothingRegionThickness(value); };
+        const auto setValue = [this](double value)
+        {
+            _hybridSettings->set_smoothingRegionThicknessByUser(
+                value * angstrom
+            );
+        };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addPointChargeThicknessKey()
@@ -327,20 +318,19 @@ namespace input
             .title = "Point Charge Thickness",
             .description =
                 "Specifies the point charge thickness in hybrid calculations",
+            .unit = "angstrom"
         };
 
-        const auto setValue = [](double value)
-        { settings::HybridSettings::setPointChargeThickness(value); };
+        const auto setValue = [this](double value)
+        { _hybridSettings->set_pointChargeThicknessByUser(value * angstrom); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HybridInputParser::addSmoothingMethodKey()
@@ -352,17 +342,15 @@ namespace input
                 "Specifies the smoothing method in hybrid calculations",
         };
 
-        const auto setValue = [](SmoothingMethod value)
-        { settings::HybridSettings::setSmoothingMethod(value); };
+        const auto setValue = [this](SmoothingMethod value)
+        { _hybridSettings->set_smoothingByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<SmoothingMethod>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -380,17 +368,15 @@ namespace input
                 "calculations",
         };
 
-        const auto setValue = [](QMForceDist value)
-        { settings::HybridSettings::setQMForceDist(value); };
+        const auto setValue = [this](QMForceDist value)
+        { _hybridSettings->set_qmForceDistByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<QMForceDist>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
 }   // namespace input

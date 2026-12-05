@@ -36,12 +36,10 @@
 class RingPolymerSettings
 {
    private:
-    Setting<size_t> _numberOfBeads;
+    Setting<size_t, "Number of Beads"> _numberOfBeads;
 
    public:
-    void setNumberOfBeadsByUser(size_t numberOfBeads);
-
-    [[nodiscard]] size_t getNumberOfBeads() const;
+    SETTING_GETTER_AND_SETTER_BY_USER(_numberOfBeads);
 };
 
 #endif   // SETTINGS__RING_POLYMER_SETTINGS_HPP

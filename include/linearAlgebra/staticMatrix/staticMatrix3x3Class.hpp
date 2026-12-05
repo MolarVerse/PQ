@@ -55,6 +55,8 @@ namespace linalg
        public:
         StaticMatrix3x3() = default;
 
+        [[nodiscard]] static StaticMatrix3x3 zero();
+
         explicit StaticMatrix3x3(const Vector3D<Vector3D<T>> &data);
         explicit StaticMatrix3x3(const Vector3D<Vector3D<T>> &&data);
         explicit StaticMatrix3x3(

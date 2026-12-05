@@ -23,6 +23,8 @@
 #ifndef UTILITIES__SINGLETON_HPP
 #define UTILITIES__SINGLETON_HPP
 
+#include <mstd/utils.hpp>
+
 /**
  * @brief Singleton class template.
  *
@@ -37,20 +39,21 @@ template <typename T>
 class Singleton
 {
    public:
-    static T& get()
-    {
-        static T instance;
-        return instance;
-    }
+    static T& get();
 
-    Singleton(const Singleton&)            = delete;
-    Singleton& operator=(const Singleton&) = delete;
-    Singleton(Singleton&&)                 = delete;
-    Singleton& operator=(Singleton&&)      = delete;
+    MSTD_NO_COPY(Singleton);
+    MSTD_NO_MOVE(Singleton);
 
    protected:
     Singleton()  = default;
     ~Singleton() = default;
 };
+
+template <typename T>
+T& Singleton<T>::get()
+{
+    static T instance;
+    return instance;
+}
 
 #endif   // UTILITIES__SINGLETON_HPP

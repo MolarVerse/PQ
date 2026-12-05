@@ -24,8 +24,10 @@
 #define SETTINGS__RESET_KINETICS_SETTINGS_HPP
 
 #include <cstddef>
+#include <optional>
 
 #include "setting.hpp"
+#include "unit_types.hpp"
 
 /**
  * @class ResetKineticsSettings
@@ -36,42 +38,32 @@
 class ResetKineticsSettings
 {
    private:
-    Setting<size_t> _nScale;
-    Setting<size_t> _fScale;
-    Setting<size_t> _nReset;
-    Setting<size_t> _fReset;
-    Setting<size_t> _nResetAngular;
-    Setting<size_t> _fResetAngular;
-    Setting<size_t> _fResetForces;
+    Setting<size_t, "Number of initial temperature scaling steps"> _nScale;
+    Setting<size_t, "Frequency of temperaturescaling steps">       _fScale;
+    Setting<size_t, "Number of initial momentum reset steps">      _nReset;
+    Setting<size_t, "Frequency of momentum reset steps">           _fReset;
+    Setting<size_t, "Number of initial angular momentum reset steps">
+                                                                 _nResetAngular;
+    Setting<size_t, "Frequency of angular momentum reset steps"> _fResetAngular;
+    Setting<size_t, "Frequency of force reset steps">            _fResetForces;
+    Setting<Percent, "Momentum warning threshold"> _momentumWarnThreshold;
 
    public:
     ResetKineticsSettings();
 
-    void finalize();
+    void finalize(size_t numberOfSteps);
 
-    /***************************
-     * standard setter methods *
-     ***************************/
+    [[nodiscard]] size_t                getInitialMomentumResetSteps() const;
+    [[nodiscard]] std::optional<size_t> getMomentumResetInterval() const;
 
-    void setNScaleByUser(size_t nScale);
-    void setFScaleByUser(size_t fScale);
-    void setNResetByUser(size_t nReset);
-    void setFResetByUser(size_t fReset);
-    void setNResetAngularByUser(size_t nResetAngular);
-    void setFResetAngularByUser(size_t fResetAngular);
-    void setFResetForcesByUser(size_t fResetForces);
-
-    /***************************
-     * standard getter methods *
-     ***************************/
-
-    [[nodiscard]] size_t getNScale() const;
-    [[nodiscard]] size_t getFScale() const;
-    [[nodiscard]] size_t getNReset() const;
-    [[nodiscard]] size_t getFReset() const;
-    [[nodiscard]] size_t getNResetAngular() const;
-    [[nodiscard]] size_t getFResetAngular() const;
-    [[nodiscard]] size_t getFResetForces() const;
+    SETTING_GETTER_AND_SETTER_BY_USER(_nScale);
+    SETTING_GETTER_AND_SETTER_BY_USER(_fScale);
+    SETTING_GETTER_AND_SETTER_BY_USER(_nReset);
+    SETTING_GETTER_AND_SETTER_BY_USER(_fReset);
+    SETTING_GETTER_AND_SETTER_BY_USER(_nResetAngular);
+    SETTING_GETTER_AND_SETTER_BY_USER(_fResetAngular);
+    SETTING_GETTER_AND_SETTER_BY_USER(_fResetForces);
+    SETTING_GETTER_AND_SETTER_BY_USER(_momentumWarnThreshold);
 };
 
 #endif   // SETTINGS__RESET_KINETICS_SETTINGS_HPP

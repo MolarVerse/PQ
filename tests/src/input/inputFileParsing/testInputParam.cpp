@@ -22,12 +22,16 @@
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <cstdint>
 #include <mstd/enum.hpp>
+#include <sstream>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include "exceptions.hpp"
+#include "inputConverter.hpp"
 #include "inputParam.hpp"
 #include "inputRegistry.hpp"
 #include "throwWithMessage.hpp"
@@ -40,6 +44,33 @@
     X(qm)                \
     X(md)
 MSTD_ENUM(TestJobType, std::uint8_t, TESTENUM_LIST);
+
+// A second test enum with aliases for two of its values and a name that
+// overrides an enumerator (as SlakosType does with "3ob").
+// NOLINTNEXTLINE(cppcoreguidelines-macro-usage)
+#define TESTALIASED_LIST(X) \
+    X(NONE)                 \
+    X(THREEOB)              \
+    X(VERLET)               \
+    X(OTHER)
+MSTD_ENUM(TestAliased, std::uint8_t, TESTALIASED_LIST);
+
+template <>
+struct mstd::EnumAliases<TestAliased>
+{
+    static constexpr auto value = mstd::makeAliases<TestAliased>(
+        {{"v_verlet", TestAliased::VERLET},
+         {"VV", TestAliased::VERLET},
+         {"nada", TestAliased::NONE}}
+    );
+};
+
+template <>
+struct mstd::EnumNames<TestAliased>
+{
+    static constexpr auto value =
+        mstd::makeNames<TestAliased>({{TestAliased::THREEOB, "3ob"}});
+};
 
 /**
  * @brief tests Converter<double>::tryParse
@@ -86,6 +117,121 @@ TEST(TestConverter, tryParseEnum)
     EXPECT_EQ(input::Converter<TestJobType>::tryParse("mm"), TestJobType::mm);
     EXPECT_EQ(input::Converter<TestJobType>::tryParse("qm"), TestJobType::qm);
     EXPECT_EQ(input::Converter<TestJobType>::tryParse("bogus"), std::nullopt);
+}
+
+/**
+ * @brief the aliases of a value are listed in parentheses behind its name, the
+ * enumerator that a name overrides is one of them
+ *
+ */
+TEST(TestConverter, describeDomainGroupsTheAliasesOfAValue)
+{
+    EXPECT_EQ(
+        input::Converter<TestAliased>::describeDomain({}),
+        "Allowed values: none (nada), 3ob (threeob), verlet (v_verlet, vv), "
+        "other"
+    );
+}
+
+/**
+ * @brief an enum without aliases is a plain list
+ *
+ */
+TEST(TestConverter, describeDomainWithoutAliasesIsAPlainList)
+{
+    EXPECT_EQ(
+        input::Converter<TestJobType>::describeDomain({}),
+        "Allowed values: mm, qm, md"
+    );
+}
+
+/**
+ * @brief a value that is not allowed disappears with its aliases
+ *
+ */
+TEST(TestConverter, describeDomainLeavesOutValuesThatAreNotAllowed)
+{
+    EXPECT_EQ(
+        input::Converter<TestAliased>::describeDomain({TestAliased::VERLET}),
+        "Allowed values: none (nada), 3ob (threeob), other"
+    );
+}
+
+/**
+ * @brief every spelling that the message lists is accepted by the parser, and
+ * the message lists every accepted spelling
+ *
+ */
+TEST(TestConverter, describeDomainListsExactlyTheAcceptedSpellings)
+{
+    const auto message = input::Converter<TestAliased>::describeDomain({});
+
+    auto text = message.substr(std::string("Allowed values: ").size());
+    for (const char separator : {'(', ')', ','})
+        std::ranges::replace(text, separator, ' ');
+
+    std::istringstream stream(text);
+    std::string        spelling;
+    size_t             count = 0;
+
+    while (stream >> spelling)
+    {
+        EXPECT_TRUE(input::Converter<TestAliased>::tryParse(spelling))
+            << spelling;
+        ++count;
+    }
+
+    // 4 values, 1 overridden name, 3 aliases
+    EXPECT_EQ(count, 4 + 1 + 3);
+}
+
+/**
+ * @brief the messages for numbers say what is expected instead of a
+ * placeholder
+ *
+ */
+TEST(TestConverter, describeDomainOfNumbers)
+{
+    EXPECT_EQ(
+        input::Converter<double>::describeDomain({}),
+        "Value must be a number"
+    );
+    EXPECT_EQ(
+        input::Converter<double>::describeDomain({0.0, 2.5}),
+        "Value must be a number, not allowed: 0, not allowed: 2.5"
+    );
+    EXPECT_EQ(
+        input::Converter<int>::describeDomain({}),
+        "Value must be an integer"
+    );
+    EXPECT_EQ(
+        input::Converter<int>::describeDomain({-1}),
+        "Value must be an integer, not allowed: -1"
+    );
+}
+
+/**
+ * @brief a value of the wrong type for a double key gets the same message
+ *
+ */
+TEST(TestInputKey, invalidDoubleSaysWhatIsExpected)
+{
+    input::InputRegistry registry;
+    registry.registerKey<double>(input::KeyRegistry<double>{
+        .metadata = input::KeyMetadata{
+            .name        = "tau",
+            .title       = "Tau",
+            .description = "",
+            .unit        = ""
+        }
+    });
+
+    EXPECT_THROW_MSG(
+        registry.parseLine({"tau", "=", "abc"}, 3),
+        exc::InputFileException,
+        "Invalid value \"abc\" for key \"tau\" at line 3 in input file. "
+        "Value must be a number"
+    );
 }
 
 /**
@@ -220,7 +366,8 @@ TEST(TestInputKey, customErrorMessageOverridesGenerated)
     EXPECT_THROW_MSG(
         key.parse({"jobtype", "=", "bogus"}, 4),
         exc::InputFileException,
-        "Unrecognized job type at line 4 in input file"
+        "Invalid value \"bogus\" for key \"jobtype\" at line 4 in input file: "
+        "Unrecognized job type"
     );
 }
 
@@ -432,4 +579,235 @@ TEST(TestInputRegistry, unknownKeyThrows)
         exc::InputFileException,
         "Unknown key \"bogus_key\" at line 5 in input file"
     );
+}
+
+/**
+ * @brief tests Converter<std::unordered_map<std::string, double>>::tryParse
+ * with a valid list of key:value pairs
+ */
+TEST(TestInputParam, mapConverterParsesKeyValuePairs)
+{
+    using MapConverter =
+        input::Converter<std::unordered_map<std::string, double>>;
+
+    const auto parsed = MapConverter::tryParse("C:0.5,H:-1.25e-1,O:3");
+
+    ASSERT_TRUE(parsed.has_value());
+    EXPECT_EQ(parsed->size(), 3);
+    EXPECT_DOUBLE_EQ(parsed->at("C"), 0.5);
+    EXPECT_DOUBLE_EQ(parsed->at("H"), -0.125);
+    EXPECT_DOUBLE_EQ(parsed->at("O"), 3.0);
+
+    const auto single = MapConverter::tryParse("N:2");
+    ASSERT_TRUE(single.has_value());
+    EXPECT_EQ(single->size(), 1);
+
+    // the last value of a repeated key wins
+    const auto repeated = MapConverter::tryParse("C:1,C:2");
+    ASSERT_TRUE(repeated.has_value());
+    EXPECT_DOUBLE_EQ(repeated->at("C"), 2.0);
+}
+
+/**
+ * @brief every malformed pair is rejected
+ */
+TEST(TestInputParam, mapConverterRejectsMalformedPairs)
+{
+    using MapConverter =
+        input::Converter<std::unordered_map<std::string, double>>;
+
+    for (const std::string raw :
+         {"C",              // no separator
+          ":1.0",           // empty key
+          "C:",             // empty value
+          "C:1:2",          // second separator
+          "C:one",          // not a number
+          "C:1.5garbage",   // trailing characters
+          "C:inf",          // not finite
+          "C:nan",          // not finite
+          "C:1e999",        // out of range
+          "C:1,H",          // second pair malformed
+          "C:1,:2"})        // second pair has no key
+    {
+        EXPECT_FALSE(MapConverter::tryParse(raw).has_value()) << raw;
+    }
+}
+
+/**
+ * @brief the domain of the map converter is described for the error message
+ */
+TEST(TestInputParam, mapConverterDescribesItsDomain)
+{
+    using MapConverter =
+        input::Converter<std::unordered_map<std::string, double>>;
+
+    EXPECT_EQ(
+        MapConverter::describeDomain({}),
+        "Value must be a comma-separated list of key:value pairs, where the "
+        "key is a string and the value is a double."
+    );
+}
+
+/**
+ * @brief the values of a dictionary are parsed by the converter of the value
+ * type, so a dictionary of integers, booleans, strings or enums works as well
+ */
+TEST(TestInputParam, dictionaryConverterParsesOtherValueTypes)
+{
+    const auto integers =
+        input::Converter<std::unordered_map<std::string, int>>::tryParse(
+            "a:1,b:-2"
+        );
+    ASSERT_TRUE(integers.has_value());
+    EXPECT_EQ(integers->size(), 2);
+    EXPECT_EQ(integers->at("a"), 1);
+    EXPECT_EQ(integers->at("b"), -2);
+
+    const auto booleans =
+        input::Converter<std::unordered_map<std::string, bool>>::tryParse(
+            "a:on,b:no"
+        );
+    ASSERT_TRUE(booleans.has_value());
+    EXPECT_TRUE(booleans->at("a"));
+    EXPECT_FALSE(booleans->at("b"));
+
+    using StringsConverter =
+        input::Converter<std::unordered_map<std::string, std::string>>;
+    const auto strings = StringsConverter::tryParse("a:x,b:y");
+    ASSERT_TRUE(strings.has_value());
+    EXPECT_EQ(strings->at("a"), "x");
+    EXPECT_EQ(strings->at("b"), "y");
+
+    using Enums      = std::unordered_map<std::string, TestJobType>;
+    const auto enums = input::Converter<Enums>::tryParse("a:mm,b:qm");
+    ASSERT_TRUE(enums.has_value());
+    EXPECT_EQ(enums->at("a"), TestJobType::mm);
+    EXPECT_EQ(enums->at("b"), TestJobType::qm);
+}
+
+/**
+ * @brief a value that the converter of the value type rejects makes the whole
+ * dictionary invalid
+ */
+TEST(TestInputParam, dictionaryConverterRejectsInvalidValues)
+{
+    using IntegersConverter =
+        input::Converter<std::unordered_map<std::string, int>>;
+    for (const std::string raw : {"a:1.5", "a:x", "a:1,b:", "a", ":1", "a:1:2"})
+    {
+        EXPECT_FALSE(IntegersConverter::tryParse(raw).has_value()) << raw;
+    }
+
+    using BooleansConverter =
+        input::Converter<std::unordered_map<std::string, bool>>;
+    EXPECT_FALSE(BooleansConverter::tryParse("a:maybe").has_value());
+
+    using Enums = std::unordered_map<std::string, TestJobType>;
+    EXPECT_FALSE(input::Converter<Enums>::tryParse("a:bogus").has_value());
+}
+
+/**
+ * @brief the domain of a dictionary names the value type
+ */
+TEST(TestInputParam, dictionaryConverterDescribesTheValueType)
+{
+    using StringsConverter =
+        input::Converter<std::unordered_map<std::string, std::string>>;
+    using IntegersConverter =
+        input::Converter<std::unordered_map<std::string, int>>;
+
+    EXPECT_EQ(
+        StringsConverter::describeDomain({}),
+        "Value must be a comma-separated list of key:value pairs, where the "
+        "key is a string and the value is a string."
+    );
+    EXPECT_EQ(
+        IntegersConverter::describeDomain({}),
+        "Value must be a comma-separated list of key:value pairs, where the "
+        "key is a string and the value must satisfy: " +
+            input::Converter<int>::describeDomain({})
+    );
+}
+
+/**
+ * @brief a key with a dictionary of integers is parsed and described like any
+ * other key
+ */
+TEST(TestInputRegistry, dictionaryKeyOfIntegers)
+{
+    using IntegersKey =
+        input::KeyRegistry<std::unordered_map<std::string, int>>;
+    using IntegersConverter =
+        input::Converter<std::unordered_map<std::string, int>>;
+
+    input::InputRegistry registry;
+
+    auto &key = registry.registerKey(
+        IntegersKey{
+            .metadata =
+                input::KeyMetadata{
+                    .name        = "counts",
+                    .title       = "Counts",
+                    .description = "",
+                    .unit        = ""
+                }
+        }
+    );
+
+    registry.parseLine({"counts", "=", "C:4,H:1"}, 1);
+
+    EXPECT_EQ(key.value().size(), 2);
+    EXPECT_EQ(key.value().at("C"), 4);
+    EXPECT_EQ(key.value().at("H"), 1);
+
+    EXPECT_THROW_MSG(
+        registry.parseLine({"counts", "=", "C:four"}, 2),
+        exc::InputFileException,
+        "Invalid value \"C:four\" for key \"counts\" at line 2 in input "
+        "file. " +
+            IntegersConverter::describeDomain({})
+    );
+}
+
+/**
+ * @brief keys are registered and looked up under their normalized name, so a
+ * key declared with dashes is found with "_" and in any case, and a deprecated
+ * key is known to the registry and reported when it is used
+ */
+TEST(TestInputRegistry, keysAreLookedUpByTheirNormalizedName)
+{
+    input::InputRegistry registry;
+
+    auto &key = registry.registerKey<double>(input::KeyRegistry<double>{
+        .metadata = input::KeyMetadata{
+            .name        = "cell-width",
+            .title       = "Cell width",
+            .description = "",
+            .unit        = ""
+        }
+    });
+    registry.registerDeprecatedKey(
+        input::DeprecatedInputKey("old-key", "Use cell-width instead.")
+    );
+
+    EXPECT_TRUE(registry.contains("cell_width"));
+    EXPECT_TRUE(registry.contains("Cell-Width"));
+    EXPECT_TRUE(registry.contains("old_key"));
+    EXPECT_FALSE(registry.contains("bogus"));
+
+    EXPECT_FALSE(registry.isSet("cell_width"));
+    registry.parseLine({"Cell-Width", "=", "2.5"}, 1);
+    EXPECT_TRUE(registry.isSet("cell-width"));
+    EXPECT_EQ(key.value(), 2.5);
+
+    // a deprecated key is never "set": using it throws
+    EXPECT_FALSE(registry.isSet("old_key"));
+    EXPECT_THROW_MSG(
+        registry.parseLine({"old-key", "=", "1"}, 7),
+        exc::InputFileException,
+        "Deprecated key 'old-key' used at line 7.\nUse cell-width instead."
+    );
+
+    const std::vector<std::string> expected = {"cell_width", "old_key"};
+    EXPECT_EQ(registry.keys(), expected);
 }

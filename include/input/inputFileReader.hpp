@@ -24,27 +24,26 @@
 #define INPUT__INPUT_FILE_READER_HPP
 
 #include <cstddef>
-#include <map>
 #include <memory>
 #include <string>
 #include <string_view>
 #include <vector>
 
 #include "enums/jobtype.hpp"
+#include "enums/potential.hpp"
 #include "inputFileParser.hpp"
-
-namespace engine
-{
-    class Engine;   // forward declaration
-}   // namespace engine
+#include "unit_types.hpp"
 
 struct Settings;               // forward declaration
 class SimulationBoxSettings;   // forward declaration
 class ManostatSettings;        // forward declaration
+class TimingsSettings;         // forward declaration
 class QMSettings;              // forward declaration
 class MaceSettings;            // forward declaration
 class DftbSettings;            // forward declaration
 class ThermostatSettings;      // forward declaration
+class KineticsSettings;        // forward declaration
+class GeneralSettings;         // forward declaration
 
 /**
  * @brief namespace for reading input files
@@ -52,10 +51,8 @@ class ThermostatSettings;      // forward declaration
  */
 namespace input
 {
-    [[nodiscard]]
-    JobType readJobType(const std::string &fileName);
-    void    readInputFile(const std::string_view &fileName, Settings &settings);
-    void    processEqualSign(std::string &command, size_t lineNumber);
+    void readInputFile(const std::string_view &fileName, Settings &settings);
+    void processEqualSign(std::string &command, size_t lineNumber);
 
     /**
      * @class InputFileReader
@@ -67,11 +64,6 @@ namespace input
     {
        private:
         std::string _fileName;
-
-        std::map<std::string, InputFileParser::ParseFunc> _keywordFuncMap;
-        std::map<std::string, size_t>                     _keywordCountMap;
-        std::map<std::string, bool>                       _keywordRequiredMap;
-        std::map<std::string, bool>                       _keywordSetMap;
 
         std::vector<std::unique_ptr<InputFileParser>> _parsers;
 
@@ -90,9 +82,7 @@ namespace input
         );
 
         void read();
-        void addKeywords();
         void process(const std::vector<std::string> &lineElements);
-        void postProcess();
         void validateInputConfiguration(const Settings &settings) const;
 
         /***************************
@@ -100,41 +90,48 @@ namespace input
          ***************************/
 
         void setFilename(std::string_view fileName);
-        void setKeywordCount(const std::string &keyword, size_t count);
 
         /***************************
          * standard getter methods *
          ***************************/
 
-        [[nodiscard]] size_t getKeywordCount(const std::string &keyword) const;
-        [[nodiscard]] bool   getKeywordSet(const std::string &keyword) const;
-        [[nodiscard]] bool getKeywordRequired(const std::string &keyword) const;
+        [[nodiscard]] bool getKeywordSet(const std::string &keyword) const;
 
-        [[nodiscard]] std::map<std::string, size_t> getKeywordCountMap() const;
-        [[nodiscard]] std::map<std::string, bool>   getKeywordSetMap() const;
-        [[nodiscard]] std::map<std::string, bool> getKeywordRequiredMap() const;
-        [[nodiscard]] std::map<std::string, InputFileParser::ParseFunc> getKeywordFuncMap(
-        ) const;
+        [[nodiscard]] std::vector<std::string> getKeywords() const;
 
        private:
         /******************************
          * input validation functions *
          ******************************/
 
-        void _validateTimings(const Settings &settings) const;
-        void _validateQM(
-            const QMSettings   &qmSettings,
-            const MaceSettings &maceSettings,
-            const DftbSettings &dftbSettings
-        ) const;
+        static void _validateRequiredKeywords(const Settings &settings);
+        void        _validateTimings(const Settings &settings) const;
+        void        _validateQM(
+                   const QMSettings   &qmSettings,
+                   const MaceSettings &maceSettings,
+                   const DftbSettings &dftbSettings
+               ) const;
         void _validateThermostat(
             const SimulationBoxSettings &simBoxSettings,
             const ThermostatSettings    &thermostatSettings
         ) const;
-        void _validateManostat(const ManostatSettings &manostatSettings) const;
-        void _validateReactionFieldCoulomb() const;
-        void _validateRingPolymer() const;
-        static void _validateCellList();
+        void _validateManostat(
+            const ManostatSettings &manostatSettings,
+            const TimingsSettings  &timings,
+            JobType                 jobType
+        ) const;
+        void _validateReactionFieldCoulomb(
+            CoulombLongRangeType longRangeCorrection
+        ) const;
+        void _validateRingPolymer(JobType jobtype) const;
+        [[nodiscard]]
+        InputFileParser *_findParser(const std::string &keyword) const;
+
+        static void _validateCellList(
+            const Distance        &coulombRadiusCutoff,
+            JobType                jobType,
+            const GeneralSettings &generalSettings
+        );
     };
 
 }   // namespace input

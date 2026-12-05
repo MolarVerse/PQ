@@ -29,7 +29,6 @@
 #include "constraints.hpp"
 #include "enums/virial.hpp"
 #include "forceFieldClass.hpp"
-#include "generalSettings.hpp"
 #include "intraNonBonded.hpp"
 #include "mmEvaluator.hpp"
 #include "molecule.hpp"
@@ -38,6 +37,7 @@
 #include "potentialBruteForce.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
+#include "units.hpp"
 
 namespace
 {
@@ -45,10 +45,12 @@ namespace
     // evaluate() to walk through all of its calls without throwing.
     void wireUp(opt::MMEvaluator& eval, molsys::CellList& cellList)
     {
-        auto box = std::make_shared<molsys::SimulationBox>();
+        molsys::SimulationBox box;
 
-        molsys::OrthorhombicBox orthoBox{{10.0, 10.0, 10.0}};
-        box->setBox(orthoBox, false);
+        molsys::OrthorhombicBox orthoBox{
+            {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+        };
+        box.setBox(orthoBox, false);
 
         // One molecule with two atoms so the brute-force inter-molecular loop
         // simply has no pairs to iterate.
@@ -56,39 +58,30 @@ namespace
 
         auto atom1 = std::make_shared<molsys::Atom>();
         auto atom2 = std::make_shared<molsys::Atom>();
-        atom1->setPosition(linalg::Vec3D(0.0, 0.0, 0.0));
-        atom2->setPosition(linalg::Vec3D(1.0, 1.0, 1.0));
-        atom1->setForce(linalg::Vec3D(0.5, 0.0, 0.0));
-        atom2->setForce(linalg::Vec3D(0.0, 0.5, 0.0));
-        atom1->setMass(1.0);
-        atom2->setMass(1.0);
+        atom1->setPosition(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
+        atom2->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+        atom1->setForce(linalg::Vec3D(0.5, 0.0, 0.0) * kcal_per_mol / angstrom);
+        atom2->setForce(linalg::Vec3D(0.0, 0.5, 0.0) * kcal_per_mol / angstrom);
+        atom1->setMass(1.0 * g_per_mol);
+        atom2->setMass(1.0 * g_per_mol);
 
         mol.addAtom(atom1);
         mol.addAtom(atom2);
 
-        box->addMolecule(mol);
-        box->addAtom(atom1);
-        box->addAtom(atom2);
+        box.addMolecule(mol);
+        box.addAtom(atom1);
+        box.addAtom(atom2);
 
-        eval.setSimulationBox(box);
         eval.setCellList(cellList);
-        eval.setPotential(std::make_shared<pot::PotentialBruteForce>());
-        eval.setPhysicalData(std::make_shared<physicalData::PhysicalData>());
-        eval.setPhysicalDataOld(std::make_shared<physicalData::PhysicalData>());
-        eval.setForceField(std::make_shared<ff::ForceField>());
-        eval.setIntraNonBonded(
-
-            std::make_shared<intraNonBonded::IntraNonBonded>()
-
-        );
         Settings settings;
-        eval.setConstraints(
-            std::make_shared<constraints::Constraints>(
-                settings.constraintSettings
-            )
+        eval.setPotential(
+            std::make_shared<pot::PotentialBruteForce>(settings.hybridSettings)
+        );
+        eval.setForceField(
+            std::make_shared<ff::ForceField>(settings.hybridSettings)
         );
 
-        settings::GeneralSettings::setVirialType(VirialType::MOLECULAR);
+        settings.manostatSettings.set_virialByUser(VirialType::MOLECULAR);
     }
 }   // namespace
 
@@ -103,11 +96,14 @@ TEST(TestMMEvaluator, cloneProducesMMEvaluatorInstance)
 
 TEST(TestMMEvaluator, evaluateRunsWithMinimalDependencies)
 {
-    Settings         settings;
-    opt::MMEvaluator eval{settings};
-    molsys::CellList cellList;
+    Settings                   settings;
+    physicalData::PhysicalData physicalData;
+    opt::MMEvaluator           eval{settings};
+    molsys::CellList           cellList;
     wireUp(eval, cellList);
-    EXPECT_NO_THROW(eval.evaluate());
+    molsys::SimulationBox          box;
+    intraNonBonded::IntraNonBonded intraNonBonded;
+    EXPECT_NO_THROW(eval.evaluate(physicalData, box, intraNonBonded));
 }
 
 TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
@@ -120,47 +116,48 @@ TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
     molsys::CellList cellList;
     wireUp(eval, cellList);
 
-    // Borrow the wired-up simulation box back from a fresh setup by re-wiring
-    // a second evaluator on the same shared structures isn't trivial, so test
-    // the post-condition via the evaluator's own evaluate() exit state.
-    eval.evaluate();
+    physicalData::PhysicalData     physicalData;
+    intraNonBonded::IntraNonBonded intraNonBonded;
 
     // We can't reach the box pointer through opt::MMEvaluator's public API, so
     // re-wire a fresh evaluator with a known shared box and check the box.
-    auto box = std::make_shared<molsys::SimulationBox>();
+    molsys::SimulationBox box;
 
-    molsys::OrthorhombicBox orthoBox{{10.0, 10.0, 10.0}};
-    box->setBox(orthoBox, false);
+    // Borrow the wired-up simulation box back from a fresh setup by re-wiring
+    // a second evaluator on the same shared structures isn't trivial, so test
+    // the post-condition via the evaluator's own evaluate() exit state.
+    eval.evaluate(physicalData, box, intraNonBonded);
 
-    auto mol = molsys::Molecule();
+    molsys::OrthorhombicBox orthoBox{
+        {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+    };
+    box.setBox(orthoBox, false);
+
+    auto molecule = molsys::Molecule();
 
     auto atom = std::make_shared<molsys::Atom>();
-    atom->setPosition(linalg::Vec3D(0.0, 0.0, 0.0));
-    atom->setForce(linalg::Vec3D(7.0, 7.0, 7.0));
-    atom->setMass(1.0);
-    mol.addAtom(atom);
+    atom->setPosition(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
+    atom->setForce(linalg::Vec3D(7.0, 7.0, 7.0) * kcal_per_mol / angstrom);
+    atom->setMass(1.0 * g_per_mol);
+    molecule.addAtom(atom);
 
-    box->addMolecule(mol);
-    box->addAtom(atom);
+    box.addMolecule(molecule);
+    box.addAtom(atom);
 
     Settings         settings2;
     opt::MMEvaluator eval2{settings2};
     molsys::CellList cellList2;
-    eval2.setSimulationBox(box);
     eval2.setCellList(cellList2);
-    eval2.setPotential(std::make_shared<pot::PotentialBruteForce>());
-    eval2.setPhysicalData(std::make_shared<physicalData::PhysicalData>());
-    eval2.setPhysicalDataOld(std::make_shared<physicalData::PhysicalData>());
-    eval2.setForceField(std::make_shared<ff::ForceField>());
-    eval2.setIntraNonBonded(std::make_shared<intraNonBonded::IntraNonBonded>());
-    ConstraintSettings constraintSettings;
-    eval2.setConstraints(
-        std::make_shared<constraints::Constraints>(constraintSettings)
+    eval2.setPotential(
+        std::make_shared<pot::PotentialBruteForce>(settings.hybridSettings)
+    );
+    eval2.setForceField(
+        std::make_shared<ff::ForceField>(settings.hybridSettings)
     );
 
-    settings::GeneralSettings::setVirialType(VirialType::MOLECULAR);
+    settings.manostatSettings.set_virialByUser(VirialType::MOLECULAR);
 
-    eval2.evaluate();
+    eval2.evaluate(physicalData, box, intraNonBonded);
 
-    EXPECT_EQ(box->getAtoms()[0]->getForce(), linalg::Vec3D(0.0, 0.0, 0.0));
+    EXPECT_EQ(box.getAtoms()[0]->getForce(), Force3D::zero());
 }

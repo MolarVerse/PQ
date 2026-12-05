@@ -17,23 +17,33 @@ Legend used below: **yes** = a test runs it and compares the result; **partly** 
 setting that leaves relevant variants open (the note says which); **no** = no integration test.
 "Elsewhere" names the other place that exercises it: **unit** = `tests/src` (GoogleTest),
 **regression** = `tests/regression` (ctest, runs in every build job), **example** = `examples/`
-(documentation inputs; only `oh_mm_hessian` is also run here).
+(documentation inputs; only `oh_mm_hessian` and `h2o_mm` are also run here).
 
 ## How the tests work
 
 - `pytest integration_tests` from the repository root, with `build/apps/PQ` built (Release).
+  Set `PQ_BUILD_DIR` (e.g. `PQ_BUILD_DIR=.build pytest integration_tests`) to use a different build
+  directory than `build`; `os.path.join` makes an absolute path work too.
   CI runs them in the Release jobs on x86_64 and arm (`ci_build.yml`), in a conda environment with
   `dftbplus`, `xtb`, `pyscf==2.9.0`, `fennol`, `jax`, `ase` and `pqanalysis`.
 - Test data lives in `<name>.zip` next to the test directory (extracted once into `.zip_cache/`);
   each test copies it into `tmpdir/`, runs `PQ`, and asserts that `stderr` is empty.
-- `analysis.check_pq_output(prefix, folder, ref_folder="ref_data")` compares with the reference:
+- `analysis.check_pq_output(prefix, folder, ref_folder="ref_data", force_atol=0.0)` compares with the reference:
   the **trajectory** (`.xyz`), **velocities** (`.vel`), **forces** (`.force`), **charges**
   (`.chrg`) with `isclose`, and the **energy file** (`.en`, all columns except the last two, which
   are the momentum and the loop time as far as I can tell) plus its column description.
   The reference files are named `ref_data*` inside each zip; a test variant uses its own
-  `ref_data_<variant>` directory.
+  `ref_data_<variant>` directory. Tests that use dftb+ pass `force_atol=DFTB_FORCE_ATOL`, an
+  absolute tolerance for its noisy forces; all other tests compare forces with the relative one only.
+- A failing test says what went wrong. If `PQ` exits with a non-zero status, `execute_pq` fails with
+  the command, the exit status, the end of stdout (where PQ prints its error) and stderr. If a file
+  differs from its reference, `check_pq_output` names the file and reports the worst value (frame,
+  atom, column, both values), how many values are out of tolerance, and which frame headers (the
+  box) differ. The messages are made in `diagnostics.py`, which has unit tests in
+  `scripts/tests/test_integration_diagnostics.py`.
 - `oh_mm_hessian` does not use reference data: it checks that the Hessian file is a finite
-  6 x 6 matrix, the info file, and the error message of one invalid input.
+  6 x 6 matrix, the info file, and the error message of one invalid input (its Hessian is the zero
+  matrix). `hessian_bond` checks the values against the analytic Hessian of a harmonic bond.
 - Runs are **2 to 10 steps** long. These tests find "the output changed", not "the physics is right
   over a long run".
 
@@ -46,8 +56,25 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `cgo` `test_cgo_NPT` | `run-01_NPT.in` | `mm-md` | same | Berendsen thermostat + Berendsen manostat (isotropic), molecular virial, `output_freq = 2` |
 | `cgo` `test_cgo_atomic_virial` | `run-01_atomic_virial.in` | `mm-md` | same | the NPT run with `virial = atomic` |
 | `cgo` `test_cgo_temperature_ramp` | `run-01_temp_ramp.in` | `mm-md` | same | Berendsen thermostat with `start_temp`, `temp_ramp_steps`, `temp_ramp_frequency`; also checks the ramp lines of the log |
+| `cgo` `test_cgo_nose_hoover_ramp` | `run-01_nose_hoover.in` | `mm-md` | same | Nose-Hoover chain (length 3, `coupling_frequency = 3000`) with a ramp from 900 to 998.15 K; deterministic, compared with `ref_data_nose_hoover`; fails on NaN (a chain driven far from the system temperature, e.g. a ramp start of 600 K, blows up) |
+| `cgo` `test_cgo_stochastic_thermostat_follows_the_seed` (2 tests) | `run-01.in` with `velocity_rescaling` or `langevin` and `random_seed` | `mm-md` | same | no reference (stochastic): the same seed gives the same xyz/vel/force/energies bit for bit, another seed another run, and the thermostat changes the run compared with NVE |
+| `cgo` `test_cgo_berendsen_manostat_isotropy` (2 tests) | `run-01_NPT_anisotropic.in`, `run-01_NPT_xy.in` | `mm-md` | same | the NPT run with a manostat relaxation time of 0.1 ps and `isotropy = anisotropic` or `xy` (semi-isotropic); compared with `ref_data_NPT_anisotropic` / `ref_data_NPT_xy` (the box is in every frame header); fails on NaN |
+| `cgo` `test_cgo_anisotropic_manostat_keeps_a_fixed_axis` | the anisotropic NPT run with `fixed_axis = z` | `mm-md` | same | z stays at 27.44205774 in every frame, x moves by more than 1e-3, and without the fixed axis z moves (no reference) |
+| `cgo` `test_cgo_anisotropic_manostat_with_the_cell_list` (2 tests) | the anisotropic NPT run with `cell-list = on`, with the default and with `cell-number = 16` | `mm-md` | same | three different, differently moving box lengths; must equal the brute-force reference `ref_data_NPT_anisotropic` |
+| `cgo` `test_cgo_stochastic_manostat_follows_the_seed` | NPT run with `manostat = stochastic_rescaling`, `random_seed` and a temperature ramp (900 to 998.15 K) | `mm-md` | same | no reference (stochastic): the same seed gives the same xyz/vel/force/box/energies bit for bit, another seed another box, and the ramp changes the run |
+| `cgo` `test_cgo_NPT_cellList` | `run-01_NPT.in` with `cell-list = on` | `mm-md` | same | the NPT run with the cell list against the brute-force NPT reference (`ref_data_NPT`); the box hardly moves (0.01 %) |
+| `cgo` `test_cgo_NPT_cellList_follows_a_moving_box` | `run-01_NPT.in` with `cell-list = on; cell-number = 16` and a manostat relaxation time of 0.1 ps | `mm-md` | same | the box moves between 26.6 and 31.4 Angstrom in 10 steps and the neighbour cell count changes from 6 to 7; every frame (xyz, vel, force), the box and the energies must equal the same run without the cell list (no reference data) |
+| `cgo` `test_cgo_restart_round_trip` (3 tests) | `run-01.in` (NVE), `run-01_NPT.in`, `run-01.in` with a Nose-Hoover chain | `mm-md` | same | a 10-step run against 5 steps plus 5 more from the `.rst` the first part wrote; the final `.rst` and the last frames of `.xyz`, `.vel` and `.force` must be **identical to the byte** (the restart file keeps every digit), and the step counter, the box and the chain levels are checked. Builds its three inputs from the existing ones, no reference data |
 | `chig` `test_chig` | `run-01.in` | `mm-md` | chignolin in water, 7382 atoms, 10 steps of 0.5 fs | `force-field = on` (bonds, angles, dihedrals, impropers, LJ from the parameter file, topology with 191 linker `*` entries), intra-nonbonded file, SHAKE/RATTLE, Wolf |
+| `chig` `test_chig_cell_list_equals_brute_force` (2 tests) | `run-01.in` with `rcoulomb = 10`, 5 steps, with and without `cell-list = on` (7 and 9 cells) | `mm-md` | same | force field, topology, intra non-bonded file, SHAKE and Wolf with the cell list; the runs must agree (no reference); the reference run's cutoff of 20 Å cannot be used because the cell list needs a box of at least twice the cutoff, the box is 40 to 43 Å |
+| `mshake` `test_mshake_water` | `run-01.in` | `mm-md` | 2000 TIP3P waters (6000 atoms), box 39.4 Å, 10 steps, Berendsen thermostat, `output_freq = 5` | `shake = mshake` with `mshake_file` (the `h2o_mm-mshake` example, with a deterministic thermostat); compared with `ref_data`, and independently every water keeps its O-H and H-H distances (2e-8 Å off) and has no relative velocity along a bond (3e-7 of its size) in every frame |
 | `dftbplus` | `run-01.in` | `qm-md` | 9 atoms, 100 Å box, 2 steps | external DFTB+ runner with the periodic-stress script and a custom `dftb_file` |
+| `dftbplus` `test_dftbplus_triclinic_box` | `run-01_triclinic.in` | `qm-md` | 9 atoms, triclinic box 9 x 10 x 11 Å with angles 75, 80, 70°, 2 steps | NVE; compared with `ref_data_triclinic`, and the lattice written for DFTB+ (`geom.gen`) must have exactly these lengths and angles; the box is small so that the periodic images interact |
+| `dftbplus` `test_dftbplus_triclinic_box_full_anisotropic_manostat` | `run-01_triclinic_npt.in` | `qm-md` | same, 6 steps | Berendsen thermostat + Berendsen manostat with `isotropy = full_anisotropic` (DFTB+ stress): all three angles and lengths change; compared with `ref_data_triclinic_npt` |
+| `dftbplus` `test_dftbplus_triclinic_box_anisotropic_manostat_keeps_the_angles` | the NPT input with `isotropy = anisotropic` | `qm-md` | same | the angles stay at 75, 80, 70° in every frame and the lengths move (no reference) |
+| `dftbplus` `test_dftbplus_full_anisotropic_manostat_from_a_box_with_right_angles` | the NPT input with a start box without angles (`Box 9 10 11`) and `isotropy = full_anisotropic` | `qm-md` | same | the angles must change from 90° (issue #1297: the box used to stay orthorhombic and only the molecules were sheared) |
+| `cgo` `test_mm_md_refuses_a_full_anisotropic_manostat` | `run-01_NPT_anisotropic.in` with `isotropy = full_anisotropic` | `mm-md` | cgo | PQ exits with "isotropy = full_anisotropic needs a triclinic box" (issue #1297; used to explode the box silently); to be replaced when MM-MD supports triclinic boxes (issue #910) |
+| `cgo` `test_mm_md_refuses_a_triclinic_box` | `run-01.in` with a triclinic `Box` line in the start file | `mm-md` | cgo | PQ exits with "Triclinic box is only supported for QM-MD and RP-QM-MD" (issue #910); has to be replaced by a real test when MM-MD supports triclinic boxes |
 | `ase-dftbplus` | `run-01.in` | `qm-md` | 9 atoms, 2 steps | ASE DFTB+ with the `3ob` Slater-Koster set |
 | `ase-xtb` | `run-01.in` | `qm-md` | 9 atoms, 2 steps | ASE xTB, GFN2 |
 | `pyscf` | `run-01.in` | `qm-md` | 9 atoms, 2 steps | PySCF runner with the Hartree-Fock script |
@@ -55,6 +82,18 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `mace` (2 inputs) | `run-01.in`, `run-02.in` | `qm-md` | 9 atoms, 2 steps | MACE-OFF and MACE-MP, small model. **Skipped in CI** (needs `torch`, `mace` and a CUDA device) |
 | `qm-mm/*` (8 tests) | `run-01.in` in 8 directories | `qmmm-md` | one K ion + 2000 waters (6001 atoms), box 39 Å, 2 steps | DFTB+ as QM program, Berendsen thermostat; the 8 = smoothing `hotspot`/`exact` x `brute_force`/`cell_list` x (`force-field = bonded` with topology \| `force-field = off` with a water model) |
 | `oh_mm_hessian` (4 tests) | `run-01.in`, `run-02-no-opt.in` | `mm-hessian` | 2 atoms | optimisation then Hessian, Hessian alone, with and without `max-learning-rate`, and the error for a minimum learning rate not below the maximum |
+| `oh_mm_hessian` `test_start_file_without_atoms` (13 tests) | `mm-md`, `mm-md` with the Nose-Hoover chain, `mm-opt` and `mm-hessian` with a start file that has a box only, is empty or has only a comment | `mm-md`, `mm-opt`, `mm-hessian` | no atoms | PQ exits with status 1 and `Start file "..." contains no atoms` (issue #1238; before: zeros, a segmentation fault in `mm-opt`, NaN in the restart file with the Nose-Hoover chain); and the example start file is still accepted |
+| `mm_without_python` | `examples/h2o_mm/run-01.in`, 5 steps | `mm-md` | water | `PATH` without any Python: an MM run must not start the embedded Python, stderr stays empty (#1264) |
+| `hessian_bond` `test_numerical_hessian_equals_the_analytic_one` (6 tests) | `run.in` with `hessian_builder` central, forward, five_point and a stretched or an equilibrium start file | `mm-hessian` | one tilted O-H bond (harmonic, k = 500, r0 = 1 Å), `force-field = bonded` | the Hessian equals the analytic `k (u u^T + (1 - r0/r)(1 - u u^T))` blocks within the error of each stencil (central 4e-5, forward 0.1, five point 6e-11 at a displacement of 0.001 Å; the stretched bond must also not be *more* accurate than its stencil allows); symmetric; shifting both atoms costs no energy (except forward) |
+| `hessian_bond` `test_central_hessian_error_follows_the_displacement` | displacement 0.001 and 0.002 | `mm-hessian` | same | the central error grows as the displacement squared (ratio 3 to 5) |
+| `hessian_bond` `test_hessian_info_file_describes_the_run` | five_point | `mm-hessian` | same | builder, displacement, definition (-dF_i/dx_j) and unit (kcal/mol/Å²) of the info file |
+| `hessian_bond` `test_analytic_builder_is_refused_for_the_mm_evaluator` | `hessian_builder = analytic` | `mm-hessian` | same | "The selected evaluator does not support analytic Hessians" |
+| `optimizer` `test_steepest_descent_with_a_constant_learning_rate` | `opt.in` (template in the test): `mm-opt`, steepest descent, `initial-learning-rate = 5e-4` | `mm-opt` | the `hessian_bond` O-H bond stretched to 1.65 Å (harmonic, k = 500, r0 = 1 Å) | every written frame and every row of the `.opt` file (energy change, relative change, largest force component, RMS force) equals a Python model of the optimiser; the distance error halves with every update; the run converges (RMS force below 5) at the epoch of the model |
+| `optimizer` `test_steepest_descent_with_an_exponential_decay` | `learning-rate-strategy = exponential-decay`, `learning-rate-decay = 2` | `mm-opt` | same | the same comparison with `lr0 * exp(-decay * step / nstep)` |
+| `optimizer` `test_steepest_descent_with_a_constant_decay` (2 tests) | `constant-decay`, `learning-rate-decay = 3e-5`, `learning-rate-update-freq` 1 and 2 | `mm-opt` | same | the same with `lr - decay` after every `update-freq` steps |
+| `optimizer` `test_the_minimum_learning_rate_stops_a_decay` | `constant-decay` with `min-learning-rate = 2e-4` | `mm-opt` | same | the learning rate stays at the minimum, with the warning in the log |
+| `optimizer` `test_adam` | `optimizer = adam`, `initial-learning-rate = 0.01`, `nstep = 40` | `mm-opt` | same | 23 updates of Adam (beta 0.9 and 0.999, epsilon 1e-8, first step 1) equal the Python model; the first update moves every coordinate by the learning rate |
+| `optimizer` `test_an_optimisation_that_does_not_converge_fails_with_the_epochs` | `nstep = 3`, a threshold that is not reached | `mm-opt` | same | exit status 1 and "Optimizer did not converge after 3 epochs" |
 
 Each water model appears in exactly one QM/MM test, so it is always combined with one particular
 smoothing method and neighbour search: `spc_fw` (exact, brute force), `spc-mtr` (exact, cell
@@ -70,8 +109,8 @@ intermolecular model are the same.
 | `mm-md` | yes (`cgo`, `chig`) |
 | `qm-md` | yes, DFTB+, ASE DFTB+, ASE xTB, PySCF, FeNNol (MACE skipped) |
 | `qmmm-md` | partly: DFTB+ only, 2 steps, no zone changes (see coupling section) |
-| `mm-opt` | no. Elsewhere: unit (`tests/src/opt`) |
-| `mm-hessian` | partly: 2 atoms, central differences only; values are not compared |
+| `mm-opt` | yes for a harmonic bond (`optimizer`: steepest descent and Adam against a Python model, 7 to 23 updates). Not: more than 2 atoms, other force field terms, periodic images. Elsewhere: unit (`tests/src/opt`) |
+| `mm-hessian` | yes for a harmonic bond (`hessian_bond`: values against the analytic Hessian); `oh_mm_hessian` only checks the shape (its two atoms do not interact, the Hessian is the zero matrix). Not: angles, dihedrals, non-bonded forces, periodic images, more than 2 atoms |
 | `qm-rpmd` (ring polymer) | no. Elsewhere: regression (`qm-rpmd-mpi-smoke`, MPI build, one smoke step), example |
 
 ### Integrator, thermostat, ramp, manostat, kinetics
@@ -80,15 +119,17 @@ intermolecular model are the same.
 |---|---|
 | Velocity Verlet (the only integrator) | yes |
 | Thermostat Berendsen | yes (`cgo` NPT/ramp, all `qm-mm`) |
-| Thermostat velocity rescaling, Langevin, Nose-Hoover chain | no. Elsewhere: unit, perf benchmarks |
-| Temperature ramp (`start_temp`, `temp_ramp_steps`, `temp_ramp_frequency`) | yes, with Berendsen (see coupling section for the other thermostats) |
+| Thermostat Nose-Hoover chain | yes (`cgo`, with a ramp, against a reference; also the restart test) |
+| Thermostat velocity rescaling, Langevin | partly: reproducibility with `random_seed` and an effect on the run, no reference values and no check that the temperature is reached (see stochastic features). Elsewhere: unit, perf benchmarks |
+| Temperature ramp (`start_temp`, `temp_ramp_steps`, `temp_ramp_frequency`) | yes, with Berendsen and with the Nose-Hoover chain (see coupling section for the others) |
 | `end_temp` as synonym of `temp` | no. Elsewhere: unit |
 | Manostat Berendsen, isotropic | yes (`cgo` NPT) |
-| Manostat stochastic rescaling | no. Elsewhere: unit |
-| `isotropy` semi/anisotropic/full, `fixed_axis`, `compressibility` | no. Elsewhere: unit |
+| Manostat stochastic rescaling | partly: reproducibility with `random_seed`, with a temperature ramp, and an effect on the box; no reference values and no check that the pressure is reached. Elsewhere: unit |
+| `isotropy` semi/anisotropic/full, `fixed_axis`, `compressibility` | partly, Berendsen only: `anisotropic` and `xy` against references, `fixed_axis = z`, and the anisotropic box with the cell list. `full_anisotropic` in QM-MD (also from a box with 90° angles, see the triclinic row below) and its refusal in MM-MD. No: `xz`/`yz`, the other fixed axes, `compressibility`, and the semi-isotropic/anisotropic stochastic manostat. Elsewhere: unit |
 | Virial `molecular` / `atomic` | yes, both, only inside the NPT run (the pressure column of `.en` is compared) |
-| `init_velocities`, `random_seed`, `density`, `floating_point_type` | no. Elsewhere: unit |
-| Reset kinetics (`nscale`, `fscale`, `nreset`, `freset`, angular, forces) | no. Elsewhere: unit |
+| `init_velocities`, `random_seed`, `density` | yes (`cgo`): `true` draws velocities only for a start file without any (exactly the target temperature) and keeps those of the file otherwise, `force` always draws, no `init_velocities` starts at 0 K with the warning; the same seed gives the same run bit for bit, another seed or none another run; `density` gives the cubic box of the total mass and is ignored with a box in the start file. Not: the distribution of the drawn velocities |
+| `floating_point_type` | no. Elsewhere: unit |
+| Reset kinetics (`nscale`, `fscale`, `nreset`, `freset`, `nreset_angular`, `freset_angular`) | yes (`cgo`): the temperature is the target temperature and the total or angular momentum is zero in exactly the steps that the keys select (a drifting start file makes the momentum reset visible; the temperature reset also resets the momentum). `freset_forces`: no, the `cgo` forces have no net force to remove. Elsewhere: unit |
 | `remove_net_force`, `dispersion`, `qm_force_dist` | no. Elsewhere: unit |
 
 ### Interactions
@@ -97,15 +138,15 @@ intermolecular model are the same.
 |---|---|
 | Wolf long range | yes (`cgo`, `chig`) |
 | Default Coulomb treatment (no `long_range`) | yes, in the QM/MM and QM tests |
-| Reaction field, shifted long range | no. Elsewhere: unit, perf benchmark |
+| Reaction field, shifted long range | yes (`pair_potentials`): energy and force of a charge pair against the formulas, with the shifted potential (`long_range = none`), the reaction field (`rf_epsilon` 80 and 5) and the Wolf summation (`wolf_param` 0.25 and 0.4), at two cutoffs and beyond them. Not: the cell list, a system with more than a pair. Elsewhere: unit, perf benchmark |
 | Non-Coulomb Buckingham via GUFF file | yes (`cgo`) |
 | Non-Coulomb LJ from the parameter file | yes (`chig`, through `force-field = on`) |
-| Non-Coulomb Morse, LJ 9-12, other GUFF mixtures | no. Elsewhere: unit |
+| Non-Coulomb Morse (parameter file), LJ 9-12, other GUFF mixtures | Morse: yes (`pair_potentials`, with `LJ` and `BUCKINGHAM` of the parameter file: energy and force of a pair against the formulas, shifted at the global cutoff and at the cutoff of the pair). No: LJ 9-12 and other GUFF mixtures. Elsewhere: unit |
 | Force field bonded terms: bonds, angles, dihedrals, impropers | yes (`chig`; bonds and angles also `qm-mm`) |
 | Linker `*` entries | yes (`chig`, 191 entries; none in `qm-mm`) |
 | J-coupling terms | no, and the term is not part of the force calculation yet (issue #904) |
 | Intra-nonbonded file | yes (`chig`) |
-| Cell list | yes in NVE (`cgo`), with the water models and the hybrid code (`qm-mm`); **not with a manostat** (see coupling) |
+| Cell list | yes in NVE (`cgo`), with a Berendsen manostat that moves the box (`cgo`), with the water models and the hybrid code (`qm-mm`); with the force field, topology and SHAKE (`chig`, against brute force at a 10 Å cutoff) |
 | Brute force neighbours | yes |
 | Water models | partly: `spc_fw`, `spc-mtr`, `tip3p`, `spc_e`, only in QM/MM. No: `spc`, `qspc_fw`, `spc_dc`, `h2o_dc`, `opc3`, `tip3p_mtr`, and no pure-MM water run |
 
@@ -115,8 +156,8 @@ intermolecular model are the same.
 |---|---|
 | SHAKE / RATTLE (topology `SHAKE` section) | yes (`chig`), with tolerances `1e-3` / `1e9` that are loose on purpose |
 | Rigid water through the water models (`shake-iter`, `rattle-iter`) | yes (`qm-mm` hotspot tests) |
-| M-SHAKE (`mshake_file`, `shake = mshake`) | no. Elsewhere: regression (SHAKE vs M-SHAKE give the same trajectory), unit, example |
-| Distance constraints (`DIST_CONSTRAINTS`) | no. Elsewhere: unit |
+| M-SHAKE (`mshake_file`, `shake = mshake`) | yes (`mshake`: reference, bond lengths and bond velocities). Not: M-SHAKE with other molecules than TIP3P water, with a manostat or with the force field. Elsewhere: regression (SHAKE vs M-SHAKE give the same trajectory), unit, example |
+| Distance constraints (`DIST_CONSTRAINTS`) | yes (`distance_constraints`): flat-bottom restraints on one O-H pair, every written frame and both restraint energies against a model of the run (from outside either bound, constant and growing force constants), nothing happens between the bounds, off by default, invalid lines refused. Not: several constraints, constraints across molecules, with a thermostat or manostat, in QM-MD; in mm-opt they are refused |
 
 ### QM programs and hybrid QM/MM
 
@@ -139,12 +180,12 @@ intermolecular model are the same.
 
 | Feature | Status |
 |---|---|
-| Steepest descent, constant learning rate | partly: `nstep = 1`, energy and force thresholds of `1e10`, so the first convergence check ends it |
-| Adam, decaying/exponential/line-search learning rates | no. Elsewhere: unit |
-| Convergence strategies and thresholds | no. Elsewhere: unit |
+| Steepest descent, constant learning rate | yes (7 updates against the model; also `nstep = 1` in `oh_mm_hessian`) |
+| Adam, exponential decay and constant decay (with frequency and `min-learning-rate`) | yes (against the model). Line search: no. Elsewhere: unit |
+| Convergence strategies and thresholds | partly: the RMS force threshold (the run ends at the epoch of the model) and the failure when it is not reached; the energy and max force thresholds are set so they never decide. Elsewhere: unit |
 | `max-learning-rate` | yes, with and without, plus the error message |
-| Hessian builder `central` | yes (shape and finiteness only) |
-| Hessian builders forward, five-point, analytic | no. Elsewhere: unit |
+| Hessian builder `central` | yes (values against the analytic Hessian, error order checked) |
+| Hessian builders forward, five-point | yes (same). Analytic: refused for the MM evaluator (tested). Elsewhere: unit |
 | `optimize_before_hessian = false` | yes |
 
 ### Input, output and restart
@@ -152,13 +193,13 @@ intermolecular model are the same.
 | Feature | Status |
 |---|---|
 | Start file, moldescriptor, GUFF, topology, parameter, intra-nonbonded files | yes (by use) |
-| `output_freq` 1 and 2 | yes. Larger values and 0: no |
+| `output_freq` | yes (`cgo`): 1, 2, 3, 4, 7 against a run that writes every step (frames, rows and the interval averages of the energy and momentum files), and 0 (a dry run: only the log is written). A restart file is the state of the last step that was written |
 | Output files compared: `.xyz .vel .force .chrg .en` | yes |
 | Output files written but **not compared**: `.rst .box .stress .vir .mom .instant_en .info` (content), `.log`, `.timings`, `.ref` | see "What the checks cannot see" |
-| `overwrite_output`, `include_output_metadata`, custom file names | partly: `overwrite_output = on` in the QM tests; the rest no |
-| **Restart from a file that PQ wrote** | **no** (the start files are hand-made or from older tools) |
-| Triclinic boxes | no (not supported for MM-MD yet, issue #910); all start files are orthorhombic |
-| Input errors and validation messages | one (`oh_mm_hessian`). Elsewhere: unit (`inputFileParser`, `inputValidation`) |
+| `overwrite_output`, `include_output_metadata`, `async_output`, custom file names | yes (`cgo`): a second run is refused and leaves the files as they are, `overwrite_output = on` replaces them; the metadata lines in the energy file and the frames; synchronous output gives the same files; renamed output files and the `default.*` names without `file_prefix`. Not: the ring polymer and the other output file keys |
+| Restart from a file that PQ wrote | yes, exactly (byte for byte): MM state, box and Nose-Hoover chain state (NVE, Berendsen NPT, Nose-Hoover chain on `cgo`). No: a restart in the middle of a temperature ramp, with the Langevin thermostat or with the cell list, and QM or QM/MM restarts |
+| Triclinic boxes | yes for QM-MD with DFTB+ (NVE, and a manostat with `full_anisotropic` that changes the angles, `anisotropic` that keeps them). A cubic start box with `full_anisotropic` becomes a box that can change its angles (QM-MD). MM-MD does not support triclinic boxes yet (issue #910); the refusal, also for `full_anisotropic`, is tested. No: ring polymer QM-MD, ASE and the other QM programs, the cell list and `fixed_axis` with a triclinic box |
+| Input errors and validation messages | two (`oh_mm_hessian`: invalid learning rates; a start file without atoms). Elsewhere: unit (`inputFileParser`, `inputValidation`) |
 | Command line (arguments, `--version`, missing file) | no. Elsewhere: unit (`testPQCli`) |
 
 ## Feature coupling: which coverage carries over and which does not
@@ -175,16 +216,23 @@ The thermostats read the first; the **stochastic rescaling manostat, reset kinet
 Maxwell-Boltzmann velocities read the second**. So Berendsen covers the writer and one reader of
 the first value. A ramp test per thermostat is not needed for the ramp itself, but Nose-Hoover
 (chain state) and Langevin (noise) have internal state that the Berendsen test cannot reveal; they
-need their *own* integration test, with or without a ramp. The readers of the global value are
+need their *own* integration test, with or without a ramp. Nose-Hoover now has one (with a ramp);
+Langevin and velocity rescaling only the seed test. The readers of the global value are
 exercised by none.
 
-**Neighbour search x manostat (does not carry over).** The cell list is covered in NVE, the
-manostat with brute force. A manostat changes the box every step, so the cells have to be resized
-or rebuilt; no test runs both.
+**Neighbour search x manostat (covered for the Berendsen manostat).** A manostat changes the box
+every step, so the cells have to be rebuilt. `test_cgo_NPT_cellList_follows_a_moving_box` runs a
+box that moves by 15 % and crosses the point where the number of neighbouring cells changes, and
+compares with brute force. With the default 7 cells that number never changes in this run and a
+stale cell layout would still give the right result, so the cell number matters for this test. The
+anisotropic Berendsen manostat (three different box lengths) is covered with the cell list; the
+stochastic rescaling manostat is not.
 
 **Neighbour search x everything that builds pair lists.** The cell list is covered for `cgo`
-(Buckingham/GUFF/Wolf) and for the water models and hybrid code in `qm-mm`, but **not with a force
-field, topology, linker entries or SHAKE** (`chig` is brute force only).
+(Buckingham/GUFF/Wolf), for the water models and hybrid code in `qm-mm`, and for `chig` (force
+field, topology, intra non-bonded file, SHAKE, Wolf, at a 10 Å cutoff), but **not with linker
+entries**, and the 20 Å cutoff of the `chig` reference run cannot use the cell list at all (it needs
+a box of at least twice the cutoff).
 
 **QM x MM (does not carry over).** QM-only runs cover every QM program; MM-only runs cover the
 force field. A QM/MM run adds code that neither exercises: zone assignment and smoothing factors,
@@ -198,15 +246,18 @@ covered, each in one fixed combination, and always with identical intra/inter mo
 depends on the pair (model, smoothing) or (intra model, inter model) would not show.
 
 **Force field x shake x long range (one combination).** `chig` is the only run with the force
-field and SHAKE together, and with Wolf; the bonded-only QM/MM runs use no SHAKE.
+field and SHAKE together, and with Wolf (compared with a reference and, at a 10 Å cutoff, with the
+cell list); the bonded-only QM/MM runs use no SHAKE.
 
 **Thermostat x manostat x virial.** One thermostat with one manostat and both virial types. The
-stochastic manostat additionally reads the thermostat target (see ramp), the anisotropic variants
-change the cell differently; none of that is exercised.
+stochastic manostat additionally reads the thermostat target (see ramp): it now runs with a ramp
+(seed test), but there is no reference and no check of the pressure; the anisotropic variants are
+run with the Berendsen thermostat only.
 
 **Job type x output.** The trajectory writers are shared by MD and optimisation, but the optimiser
-and Hessian engines write different files (`.opt`, `.hessian`); only shape and finiteness of the
-Hessian are checked, so a wrong Hessian would pass.
+and Hessian engines write different files (`.opt`, `.hessian`). The Hessian of a harmonic bond is
+checked against the analytic one; angles, dihedrals and non-bonded forces are not, and
+`oh_mm_hessian` only checks shape and finiteness.
 
 ## What the checks cannot see
 
@@ -216,7 +267,7 @@ Hessian are checked, so a wrong Hessian would pass.
   statistics) is not.
 - **Unchecked outputs.** Restart, box, stress, virial, momentum and instant-energy files and the
   log/timings files are written but not compared, so an error only in one of them passes. The
-  `.rst` file is the most important: it is never read back.
+  `.rst` file is only checked indirectly, by the restart round trip.
 - **Tolerance.** `isclose` defaults hide differences below its tolerances, and the last two energy
   columns are skipped on purpose.
 - **Only the final state of a short run.** Intermediate frames are compared only when
@@ -237,7 +288,9 @@ Hessian are checked, so a wrong Hessian would pass.
   They can be made reproducible with `random_seed`, but the reference would depend on the random
   number generator of the standard library, so it is fragile across toolchains. Better covered by
   *statistical* tests (average temperature within a tolerance over a longer run), which do not fit
-  a 10-step reference test.
+  a 10-step reference test. What is covered: Langevin and velocity rescaling are run with a fixed
+  `random_seed` and must reproduce themselves exactly (and differ for another seed); the
+  statistical test is still missing.
 - **Long-run physics** (RDF, diffusion, energy conservation over thousands of steps) and
   performance. These belong in a nightly job and in the perf gate, not here.
 - **Other platforms and build types** (Windows, macOS, Debug, static/LTO builds, Singularity
@@ -248,24 +301,20 @@ Hessian are checked, so a wrong Hessian would pass.
 In rough order of value for the cost; each is a **new variant** of an existing cheap test (the
 `cgo` pattern below), so existing references stay untouched.
 
-1. **Restart round trip**: run 5 steps, then start from the `.rst` PQ wrote and run 5 more; the
-   result must match a 10-step run. Covers restart writing *and* reading, the step counter and
-   (with Nose-Hoover) the chain state.
-2. **Cell list + manostat** (`cgo` NPT with `cell-list = on`): the box changes while the cells are
-   in use.
-3. **Nose-Hoover, Langevin and velocity-rescaling** thermostats on `cgo` (one variant each, the
-   Nose-Hoover one with a ramp since it keeps internal state).
-4. **Stochastic rescaling manostat** and one **anisotropic** variant, with the ramp (they read the
-   global target).
-5. **QM/MM that moves a molecule across a zone**: a start file with a molecule next to a boundary,
+1. **Statistical test of the Langevin and velocity-rescaling thermostats** (average temperature
+   within a tolerance over a longer run); the seed tests only prove reproducibility.
+2. The remaining isotropies and fixed axes (`xz`, `yz`, the other `fixed_axis` values,
+   `compressibility`), a triclinic box with the ring polymer or the ASE runner, and a statistical
+   test of the stochastic rescaling manostat (average pressure).
+3. **QM/MM that moves a molecule across a zone**: a start file with a molecule next to a boundary,
    or more steps, plus a non-zero `core_radius` and a `forced_*_list`.
-6. **M-SHAKE** on a rigid-water system, and **cell list with the force field and SHAKE** on `chig`.
-7. **Water models** in a pure MM run, and the remaining models with different intra/inter pairs.
-8. **Comparison of the other outputs** (`.rst`, `.box`, `.stress`, `.vir`, `.mom`) in
+4. M-SHAKE with other molecules than TIP3P water, with a manostat, or with the force field.
+5. **Water models** in a pure MM run, and the remaining models with different intra/inter pairs.
+6. **Comparison of the other outputs** (`.rst`, `.box`, `.stress`, `.vir`, `.mom`) in
    `check_pq_output`, which costs nothing but reference size.
-9. **A value check for the Hessian** (analytic result for a harmonic OH bond) instead of shape
-   only, and the other Hessian builders.
-10. **`mm-opt` and `Adam`/decaying learning rates** with a real number of optimisation steps.
+7. The Hessian of angles, dihedrals and non-bonded forces (analytic or against forces), and the
+   Hessian after `optimize_before_hessian = true`.
+8. The convergence strategies (`rigorous`, `loose`, `absolute`, `relative`) and the max force and energy thresholds, an optimisation of more than 2 atoms, and the written converged geometry (issue #1323: it is not written yet).
 
 ## Adding a test
 

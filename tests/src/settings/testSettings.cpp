@@ -34,301 +34,222 @@ TEST(TestSettings, stringJobtypeTest)
         "RING_POLYMER_QM_MD"
     );
     EXPECT_EQ(JobTypeMeta::toString(JobType::MM_OPT), "MM_OPT");
-    EXPECT_EQ(JobTypeMeta::toString(JobType::NONE), "NONE");
 }
 
 TEST(TestSettings, setJobtypeTest)
 {
     using enum JobType;
 
-    settings::GeneralSettings::setJobtype(MM_MD);
-    EXPECT_EQ(settings::GeneralSettings::getJobtype(), MM_MD);
+    GeneralSettings generalSettings;
+    generalSettings.setJobtypeByUser(MM_MD);
+    EXPECT_EQ(generalSettings.getJobtype(), MM_MD);
 
-    settings::GeneralSettings::setJobtype(QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::getJobtype(), QM_MD);
+    generalSettings.setJobtypeByUser(QM_MD);
+    EXPECT_EQ(generalSettings.getJobtype(), QM_MD);
 
-    settings::GeneralSettings::setJobtype(RING_POLYMER_QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::getJobtype(), RING_POLYMER_QM_MD);
+    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(generalSettings.getJobtype(), RING_POLYMER_QM_MD);
 
-    settings::GeneralSettings::setJobtype(QMMM_MD);
-    EXPECT_EQ(settings::GeneralSettings::getJobtype(), QMMM_MD);
+    generalSettings.setJobtypeByUser(QMMM_MD);
+    EXPECT_EQ(generalSettings.getJobtype(), QMMM_MD);
 
-    settings::GeneralSettings::setJobtype(MM_OPT);
-    EXPECT_EQ(settings::GeneralSettings::getJobtype(), MM_OPT);
-
-    settings::GeneralSettings::setJobtype(NONE);
-    EXPECT_EQ(settings::GeneralSettings::getJobtype(), NONE);
+    generalSettings.setJobtypeByUser(MM_OPT);
+    EXPECT_EQ(generalSettings.getJobtype(), MM_OPT);
 }
 
 TEST(TestSettings, setFloatingPointTypeTest)
 {
     using enum FPType;
 
-    settings::GeneralSettings::setFloatingPointType(FLOAT);
-    EXPECT_EQ(settings::GeneralSettings::getFloatingPointType(), FLOAT);
+    GeneralSettings generalSettings;
+    generalSettings.setFloatingPointTypeByUser(FLOAT);
+    EXPECT_EQ(generalSettings.getFloatingPointType(), FLOAT);
 
-    settings::GeneralSettings::setFloatingPointType(DOUBLE);
-    EXPECT_EQ(settings::GeneralSettings::getFloatingPointType(), DOUBLE);
+    generalSettings.setFloatingPointTypeByUser(DOUBLE);
+    EXPECT_EQ(generalSettings.getFloatingPointType(), DOUBLE);
 
-    settings::GeneralSettings::setFloatingPointType(FLOAT);
-    EXPECT_EQ(
-        settings::GeneralSettings::getFloatingPointPybindString(),
-        "float32"
-    );
+    generalSettings.setFloatingPointTypeByUser(FLOAT);
+    EXPECT_EQ(generalSettings.getFloatingPointPybindString(), "float32");
 
-    settings::GeneralSettings::setFloatingPointType(DOUBLE);
-    EXPECT_EQ(
-        settings::GeneralSettings::getFloatingPointPybindString(),
-        "float64"
-    );
+    generalSettings.setFloatingPointTypeByUser(DOUBLE);
+    EXPECT_EQ(generalSettings.getFloatingPointPybindString(), "float64");
 }
 
 TEST(TestSettings, setRandomSeedTest)
 {
-    settings::GeneralSettings::setRandomSeed(73);
-    EXPECT_EQ(settings::GeneralSettings::getRandomSeed(), 73);
+    GeneralSettings generalSettings;
+    generalSettings.setRandomSeedByUser(73);
+    EXPECT_EQ(generalSettings.getRandomSeed(), 73);
 }
 
 TEST(TestSettings, setIsRandomSeedTest)
 {
-    settings::GeneralSettings::setIsRandomSeedSet(true);
-    EXPECT_EQ(settings::GeneralSettings::isRandomSeedSet(), true);
+    GeneralSettings generalSettings;
+    generalSettings.setRandomSeedByUser(73);
+    EXPECT_EQ(generalSettings.isRandomSeedSetByUser(), true);
 
-    settings::GeneralSettings::setIsRandomSeedSet(false);
-    EXPECT_EQ(settings::GeneralSettings::isRandomSeedSet(), false);
-}
-
-TEST(TestSettings, setIsRingPolymerMDActivatedTest)
-{
-    settings::GeneralSettings::setIsRingPolymerMDActivated(true);
-    EXPECT_EQ(settings::GeneralSettings::isRingPolymerMDActivated(), true);
-
-    settings::GeneralSettings::setIsRingPolymerMDActivated(false);
-    EXPECT_EQ(settings::GeneralSettings::isRingPolymerMDActivated(), false);
-}
-
-TEST(TestSettings, setDimensionalityTest)
-{
-    settings::GeneralSettings::setDimensionality(3);
-    EXPECT_EQ(settings::GeneralSettings::getDimensionality(), 3);
+    // There is no direct method to unset the random seed, so we simulate by
+    // creating a new instance
+    GeneralSettings generalSettings2;
+    EXPECT_EQ(generalSettings2.isRandomSeedSetByUser(), false);
 }
 
 TEST(TestSettings, isQMOnlyJobtypeTest)
 {
     using enum JobType;
-    settings::GeneralSettings::setJobtype(MM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isQMOnlyJobtype(), false);
+    GeneralSettings generalSettings;
+    generalSettings.setJobtypeByUser(MM_MD);
+    EXPECT_EQ(isQMOnlyJobtype(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isQMOnlyJobtype(), true);
+    generalSettings.setJobtypeByUser(QM_MD);
+    EXPECT_EQ(isQMOnlyJobtype(generalSettings.getJobtype()), true);
 
-    settings::GeneralSettings::setJobtype(RING_POLYMER_QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isQMOnlyJobtype(), true);
+    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isQMOnlyJobtype(generalSettings.getJobtype()), true);
 
-    settings::GeneralSettings::setJobtype(QMMM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isQMOnlyJobtype(), false);
+    generalSettings.setJobtypeByUser(QMMM_MD);
+    EXPECT_EQ(isQMOnlyJobtype(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(MM_OPT);
-    EXPECT_EQ(settings::GeneralSettings::isQMOnlyJobtype(), false);
-
-    settings::GeneralSettings::setJobtype(NONE);
-    EXPECT_EQ(settings::GeneralSettings::isQMOnlyJobtype(), false);
+    generalSettings.setJobtypeByUser(MM_OPT);
+    EXPECT_EQ(isQMOnlyJobtype(generalSettings.getJobtype()), false);
 }
 
 TEST(TestSettings, isMMOnlyJobtypeTest)
 {
     using enum JobType;
-    settings::GeneralSettings::setJobtype(MM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMMOnlyJobtype(), true);
+    GeneralSettings generalSettings;
+    generalSettings.setJobtypeByUser(MM_MD);
+    EXPECT_EQ(isMMOnlyJobtype(generalSettings.getJobtype()), true);
 
-    settings::GeneralSettings::setJobtype(QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMMOnlyJobtype(), false);
+    generalSettings.setJobtypeByUser(QM_MD);
+    EXPECT_EQ(isMMOnlyJobtype(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(RING_POLYMER_QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMMOnlyJobtype(), false);
+    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isMMOnlyJobtype(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(QMMM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMMOnlyJobtype(), false);
+    generalSettings.setJobtypeByUser(QMMM_MD);
+    EXPECT_EQ(isMMOnlyJobtype(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(MM_OPT);
-    EXPECT_EQ(settings::GeneralSettings::isMMOnlyJobtype(), false);
-
-    settings::GeneralSettings::setJobtype(NONE);
-    EXPECT_EQ(settings::GeneralSettings::isMMOnlyJobtype(), false);
+    generalSettings.setJobtypeByUser(MM_OPT);
+    EXPECT_EQ(isMMOnlyJobtype(generalSettings.getJobtype()), true);
 }
 
 TEST(TestSettings, isHybridJobtypeTest)
 {
     using enum JobType;
-    settings::GeneralSettings::setJobtype(MM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isHybridJobtype(), false);
+    GeneralSettings generalSettings;
+    generalSettings.setJobtypeByUser(MM_MD);
+    EXPECT_EQ(isHybridJobtype(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isHybridJobtype(), false);
+    generalSettings.setJobtypeByUser(QM_MD);
+    EXPECT_EQ(isHybridJobtype(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(RING_POLYMER_QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isHybridJobtype(), false);
+    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isHybridJobtype(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(QMMM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isHybridJobtype(), true);
+    generalSettings.setJobtypeByUser(QMMM_MD);
+    EXPECT_EQ(isHybridJobtype(generalSettings.getJobtype()), true);
 
-    settings::GeneralSettings::setJobtype(MM_OPT);
-    EXPECT_EQ(settings::GeneralSettings::isHybridJobtype(), false);
-
-    settings::GeneralSettings::setJobtype(NONE);
-    EXPECT_EQ(settings::GeneralSettings::isHybridJobtype(), false);
+    generalSettings.setJobtypeByUser(MM_OPT);
+    EXPECT_EQ(isHybridJobtype(generalSettings.getJobtype()), false);
 }
 
 TEST(TestSettings, isMDJobtypeTest)
 {
     using enum JobType;
-    settings::GeneralSettings::setJobtype(MM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMDJobType(), true);
+    GeneralSettings generalSettings;
+    generalSettings.setJobtypeByUser(MM_MD);
+    EXPECT_EQ(isMDJobType(generalSettings.getJobtype()), true);
 
-    settings::GeneralSettings::setJobtype(QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMDJobType(), true);
+    generalSettings.setJobtypeByUser(QM_MD);
+    EXPECT_EQ(isMDJobType(generalSettings.getJobtype()), true);
 
-    settings::GeneralSettings::setJobtype(RING_POLYMER_QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMDJobType(), true);
+    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isMDJobType(generalSettings.getJobtype()), true);
 
-    settings::GeneralSettings::setJobtype(QMMM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMDJobType(), true);
+    generalSettings.setJobtypeByUser(QMMM_MD);
+    EXPECT_EQ(isMDJobType(generalSettings.getJobtype()), true);
 
-    settings::GeneralSettings::setJobtype(MM_OPT);
-    EXPECT_EQ(settings::GeneralSettings::isMDJobType(), false);
-
-    settings::GeneralSettings::setJobtype(NONE);
-    EXPECT_EQ(settings::GeneralSettings::isMDJobType(), false);
+    generalSettings.setJobtypeByUser(MM_OPT);
+    EXPECT_EQ(isMDJobType(generalSettings.getJobtype()), false);
 }
 
 TEST(TestSettings, isOptJobtypeTest)
 {
     using enum JobType;
-    settings::GeneralSettings::setJobtype(MM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isOptJobType(), false);
+    GeneralSettings generalSettings;
+    generalSettings.setJobtypeByUser(MM_MD);
+    EXPECT_EQ(isOptJobType(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isOptJobType(), false);
+    generalSettings.setJobtypeByUser(QM_MD);
+    EXPECT_EQ(isOptJobType(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(RING_POLYMER_QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isOptJobType(), false);
+    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isOptJobType(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(QMMM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isOptJobType(), false);
+    generalSettings.setJobtypeByUser(QMMM_MD);
+    EXPECT_EQ(isOptJobType(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(MM_OPT);
-    EXPECT_EQ(settings::GeneralSettings::isOptJobType(), true);
-
-    settings::GeneralSettings::setJobtype(NONE);
-    EXPECT_EQ(settings::GeneralSettings::isOptJobType(), false);
+    generalSettings.setJobtypeByUser(MM_OPT);
+    EXPECT_EQ(isOptJobType(generalSettings.getJobtype()), true);
 }
 
 TEST(TestSettings, isMMActivatedTest)
 {
     using enum JobType;
-    settings::GeneralSettings::setJobtype(MM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMMActivated(), true);
+    GeneralSettings generalSettings;
+    generalSettings.setJobtypeByUser(MM_MD);
+    EXPECT_EQ(isMMActivated(generalSettings.getJobtype()), true);
 
-    settings::GeneralSettings::setJobtype(QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMMActivated(), false);
+    generalSettings.setJobtypeByUser(QM_MD);
+    EXPECT_EQ(isMMActivated(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(RING_POLYMER_QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMMActivated(), false);
+    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isMMActivated(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(QMMM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMMActivated(), true);
+    generalSettings.setJobtypeByUser(QMMM_MD);
+    EXPECT_EQ(isMMActivated(generalSettings.getJobtype()), true);
 
-    settings::GeneralSettings::setJobtype(MM_OPT);
-    EXPECT_EQ(settings::GeneralSettings::isMMActivated(), true);
-
-    settings::GeneralSettings::setJobtype(NONE);
-    EXPECT_EQ(settings::GeneralSettings::isMMActivated(), false);
+    generalSettings.setJobtypeByUser(MM_OPT);
+    EXPECT_EQ(isMMActivated(generalSettings.getJobtype()), true);
 }
 
 TEST(TestSettings, isQMActivatedTest)
 {
     using enum JobType;
-    settings::GeneralSettings::setJobtype(MM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isQMActivated(), false);
+    GeneralSettings generalSettings;
+    generalSettings.setJobtypeByUser(MM_MD);
+    EXPECT_EQ(isQMActivated(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isQMActivated(), true);
+    generalSettings.setJobtypeByUser(QM_MD);
+    EXPECT_EQ(isQMActivated(generalSettings.getJobtype()), true);
 
-    settings::GeneralSettings::setJobtype(RING_POLYMER_QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isQMActivated(), true);
+    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isQMActivated(generalSettings.getJobtype()), true);
 
-    settings::GeneralSettings::setJobtype(QMMM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isQMActivated(), true);
+    generalSettings.setJobtypeByUser(QMMM_MD);
+    EXPECT_EQ(isQMActivated(generalSettings.getJobtype()), true);
 
-    settings::GeneralSettings::setJobtype(MM_OPT);
-    EXPECT_EQ(settings::GeneralSettings::isQMActivated(), false);
-
-    settings::GeneralSettings::setJobtype(NONE);
-    EXPECT_EQ(settings::GeneralSettings::isQMActivated(), false);
-}
-
-TEST(TestSettings, isQMOnlyActivatedTest)
-{
-    using enum JobType;
-    settings::GeneralSettings::setJobtype(MM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isQMOnlyActivated(), false);
-
-    settings::GeneralSettings::setJobtype(QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isQMOnlyActivated(), true);
-
-    settings::GeneralSettings::setJobtype(RING_POLYMER_QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isQMOnlyActivated(), true);
-
-    settings::GeneralSettings::setJobtype(QMMM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isQMOnlyActivated(), false);
-
-    settings::GeneralSettings::setJobtype(MM_OPT);
-    EXPECT_EQ(settings::GeneralSettings::isQMOnlyActivated(), false);
-
-    settings::GeneralSettings::setJobtype(NONE);
-    EXPECT_EQ(settings::GeneralSettings::isQMOnlyActivated(), false);
-}
-
-TEST(TestSettings, isMMOnlyActivatedTest)
-{
-    using enum JobType;
-    settings::GeneralSettings::setJobtype(MM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMMOnlyActivated(), true);
-
-    settings::GeneralSettings::setJobtype(QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMMOnlyActivated(), false);
-
-    settings::GeneralSettings::setJobtype(RING_POLYMER_QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMMOnlyActivated(), false);
-
-    settings::GeneralSettings::setJobtype(QMMM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isMMOnlyActivated(), false);
-
-    settings::GeneralSettings::setJobtype(MM_OPT);
-    EXPECT_EQ(settings::GeneralSettings::isMMOnlyActivated(), true);
-
-    settings::GeneralSettings::setJobtype(NONE);
-    EXPECT_EQ(settings::GeneralSettings::isMMOnlyActivated(), false);
+    generalSettings.setJobtypeByUser(MM_OPT);
+    EXPECT_EQ(isQMActivated(generalSettings.getJobtype()), false);
 }
 
 TEST(TestSettings, isRingPolymerMDActivatedTest)
 {
     using enum JobType;
-    settings::GeneralSettings::setJobtype(MM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isRingPolymerMDActivated(), false);
+    GeneralSettings generalSettings;
+    generalSettings.setJobtypeByUser(MM_MD);
+    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isRingPolymerMDActivated(), false);
+    generalSettings.setJobtypeByUser(QM_MD);
+    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(RING_POLYMER_QM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isRingPolymerMDActivated(), true);
+    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.getJobtype()), true);
 
-    settings::GeneralSettings::setJobtype(QMMM_MD);
-    EXPECT_EQ(settings::GeneralSettings::isRingPolymerMDActivated(), false);
+    generalSettings.setJobtypeByUser(QMMM_MD);
+    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.getJobtype()), false);
 
-    settings::GeneralSettings::setJobtype(MM_OPT);
-    EXPECT_EQ(settings::GeneralSettings::isRingPolymerMDActivated(), false);
-
-    settings::GeneralSettings::setJobtype(NONE);
-    EXPECT_EQ(settings::GeneralSettings::isRingPolymerMDActivated(), false);
+    generalSettings.setJobtypeByUser(MM_OPT);
+    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.getJobtype()), false);
 }

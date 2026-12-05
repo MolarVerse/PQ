@@ -26,7 +26,6 @@
 
 #include "fileSettings.hpp"
 #include "generalSettings.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyRegistry.hpp"
 
 namespace input
@@ -40,28 +39,19 @@ namespace input
          * @tparam T The type of the file
          * @param metaData The metadata for the key
          * @param setValue The function to set the value
-         * @param parser The input file parser
          * @param registry The key registry
-         * @param isRequired Flag indicating whether the key is required
          */
         template <typename T>
         void addFileKeywordImpl(
             const KeyMetadata &metaData,
             const auto        &setValue,
-            auto              &parser,
-            auto              &registry,
-            bool               isRequired
+            auto              &registry
         )
         {
             auto keyRegistry = [&, metaData, setValue]<typename U>()
             { return KeyRegistry<U>{.metadata = metaData, .onSet = setValue}; };
 
-            parser.addKeyword(
-                metaData.name,
-                adapt(registry.registerKey(keyRegistry.template operator()<T>())
-                ),
-                isRequired
-            );
+            registry.registerKey(keyRegistry.template operator()<T>());
         }
 
         /**
@@ -70,9 +60,7 @@ namespace input
          *
          * @param metaData The metadata for the key
          * @param setValue The function to set the value
-         * @param parser The input file parser
          * @param registry The key registry
-         * @param isRequired Flag indicating whether the key is required
          * @param validateFilePaths Flag indicating whether to validate file
          * paths
          *
@@ -80,31 +68,17 @@ namespace input
         void addFileKeyword(
             const KeyMetadata &metaData,
             const auto        &setValue,
-            auto              &parser,
             auto              &registry,
-            bool               isRequired,
             bool               validateFilePaths
         )
         {
             if (!validateFilePaths)
             {
-                addFileKeywordImpl<std::string>(
-                    metaData,
-                    setValue,
-                    parser,
-                    registry,
-                    isRequired
-                );
+                addFileKeywordImpl<std::string>(metaData, setValue, registry);
             }
             else
             {
-                addFileKeywordImpl<mstd::File>(
-                    metaData,
-                    setValue,
-                    parser,
-                    registry,
-                    isRequired
-                );
+                addFileKeywordImpl<mstd::File>(metaData, setValue, registry);
             }
         }
     }   // namespace
@@ -113,11 +87,10 @@ namespace input
      * @brief Construct a new Input File Parser Non Coulomb Type:: Input File
      * Parser Non Coulomb Type object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) intra-nonBonded_file
+     * @details following keywords are registered: 1) intra-nonBonded_file
      * "<string>" 2) topology_file "<string>" 3) parameter_file "<string>" 4)
      * start_file
-     * "<string>" (required) 5) rpmd_start_file "<string>" 6) moldescriptor_file
+     * "<string>" 5) rpmd_start_file "<string>" 6) moldescriptor_file
      * "<string>" 7) guff_path "<string>" (deprecated) 8) guff_file "<string>"
      * 9) mshake_file "<string>" 10) dftb_file "<string>" 11) turbomole_file
      * "<string>"
@@ -125,13 +98,19 @@ namespace input
      * @param validateFilePaths Flag indicating whether to validate file paths
      * @param fileSettings Reference to the FileSettings object to be used for
      * storing file names and managing the state of which files have been set.
+     * @param generalSettings Reference to the GeneralSettings object to be used
+     * for configuring general computational resources and execution
+     * preferences.
      *
      */
     FilesInputParser::FilesInputParser(
-        bool          validateFilePaths,
-        FileSettings &fileSettings
+        bool             validateFilePaths,
+        FileSettings    &fileSettings,
+        GeneralSettings &generalSettings
     )
-        : _validateFilePaths(validateFilePaths), _fileSettings(fileSettings)
+        : _validateFilePaths(validateFilePaths),
+          _fileSettings(fileSettings),
+          _generalSettings(generalSettings)
     {
         addIntraNonBondedFileKey();
         addTopologyFileKey();
@@ -162,23 +141,15 @@ namespace input
 
         const auto setValue = [this]<typename T>(const T &value) -> void
         {
-            settings::GeneralSettings::activateIntraNonBonded();
+            _generalSettings->activateIntraNonBondedByUser();
 
             if constexpr (std::is_same_v<T, std::string>)
-                _fileSettings->setIntraNonBondedFileNameByUser(value);
+                _fileSettings->set_intraNonBondedFileByUser(value);
             else
-                _fileSettings->setIntraNonBondedFileNameByUser(value.fileName()
-                );
+                _fileSettings->set_intraNonBondedFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -197,19 +168,12 @@ namespace input
         const auto setValue = [this]<typename T>(const T &value) -> void
         {
             if constexpr (std::is_same_v<T, std::string>)
-                _fileSettings->setTopologyFileNameByUser(value);
+                _fileSettings->set_topologyFileByUser(value);
             else
-                _fileSettings->setTopologyFileNameByUser(value.fileName());
+                _fileSettings->set_topologyFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -228,19 +192,12 @@ namespace input
         const auto setValue = [this]<typename T>(const T &value) -> void
         {
             if constexpr (std::is_same_v<T, std::string>)
-                _fileSettings->setParameterFileNameByUser(value);
+                _fileSettings->set_parameterFileByUser(value);
             else
-                _fileSettings->setParameterFileNameByUser(value.fileName());
+                _fileSettings->set_parameterFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -261,19 +218,12 @@ namespace input
         const auto setValue = [this]<typename T>(const T &value) -> void
         {
             if constexpr (std::is_same_v<T, std::string>)
-                _fileSettings->setStartFileNameByUser(value);
+                _fileSettings->set_startFileByUser(value);
             else
-                _fileSettings->setStartFileNameByUser(value.fileName());
+                _fileSettings->set_startFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            true,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -295,22 +245,15 @@ namespace input
         const auto setValue = [this]<typename T>(const T &value) -> void
         {
             if constexpr (std::is_same_v<T, std::string>)
-                _fileSettings->setRingPolymerStartFileNameByUser(value);
+                _fileSettings->set_rpmdStartFileByUser(value);
             else
             {
                 const auto &name = value.fileName();
-                _fileSettings->setRingPolymerStartFileNameByUser(name);
+                _fileSettings->set_rpmdStartFileByUser(name);
             }
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -331,19 +274,12 @@ namespace input
         const auto setValue = [this]<typename T>(const T &value) -> void
         {
             if constexpr (std::is_same_v<T, std::string>)
-                _fileSettings->setMolDescriptorFileNameByUser(value);
+                _fileSettings->set_molDescriptorFileByUser(value);
             else
-                _fileSettings->setMolDescriptorFileNameByUser(value.fileName());
+                _fileSettings->set_molDescriptorFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -364,19 +300,12 @@ namespace input
         const auto setValue = [this]<typename T>(const T &value) -> void
         {
             if constexpr (std::is_same_v<T, std::string>)
-                _fileSettings->setGuffDatFileNameByUser(value);
+                _fileSettings->set_guffDatFileByUser(value);
             else
-                _fileSettings->setGuffDatFileNameByUser(value.fileName());
+                _fileSettings->set_guffDatFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -397,19 +326,12 @@ namespace input
         const auto setValue = [this]<typename T>(const T &value) -> void
         {
             if constexpr (std::is_same_v<T, std::string>)
-                _fileSettings->setMShakeFileNameByUser(value);
+                _fileSettings->set_mShakeFileByUser(value);
             else
-                _fileSettings->setMShakeFileNameByUser(value.fileName());
+                _fileSettings->set_mShakeFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -430,19 +352,12 @@ namespace input
         const auto setValue = [this]<typename T>(const T &value) -> void
         {
             if constexpr (std::is_same_v<T, std::string>)
-                _fileSettings->setDFTBFileNameByUser(value);
+                _fileSettings->set_dftbFileByUser(value);
             else
-                _fileSettings->setDFTBFileNameByUser(value.fileName());
+                _fileSettings->set_dftbFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -463,19 +378,12 @@ namespace input
         const auto setValue = [this]<typename T>(const T &value) -> void
         {
             if constexpr (std::is_same_v<T, std::string>)
-                _fileSettings->setTMFileNameByUser(value);
+                _fileSettings->set_tmFileByUser(value);
             else
-                _fileSettings->setTMFileNameByUser(value.fileName());
+                _fileSettings->set_tmFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -496,19 +404,12 @@ namespace input
         const auto setValue = [this]<typename T>(const T &value) -> void
         {
             if constexpr (std::is_same_v<T, std::string>)
-                _fileSettings->setOrcaFileNameByUser(value);
+                _fileSettings->set_orcaFileByUser(value);
             else
-                _fileSettings->setOrcaFileNameByUser(value.fileName());
+                _fileSettings->set_orcaFileByUser(value.fileName());
         };
 
-        addFileKeyword(
-            metaData,
-            setValue,
-            *this,
-            _getRegistry(),
-            false,
-            _validateFilePaths
-        );
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
     /**
@@ -526,9 +427,7 @@ namespace input
             "instead."
         );
 
-        _getRegistry().registerDeprecatedKey(deprecatedKey);
-
-        addKeyword(deprecatedKey.getKey(), adapt(deprecatedKey), false);
+        getRegistry().registerDeprecatedKey(deprecatedKey);
     }
 
 }   // namespace input

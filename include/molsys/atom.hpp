@@ -28,6 +28,7 @@
 #include <string_view>
 
 #include "strongTypes.hpp"
+#include "unit_types.hpp"
 #include "vector3d.hpp"
 
 namespace molsys
@@ -55,21 +56,21 @@ namespace molsys
         bool _isActive = true;
 
         AtomNumber            _atomicNumber;
-        double                _mass;
-        double                _partialCharge;
-        std::optional<double> _qmCharge;
+        Mass                  _mass;
+        Charge                _partialCharge;
+        std::optional<Charge> _qmCharge;
 
-        linalg::Vec3D _position;
-        linalg::Vec3D _positionOld;
+        Pos3D _position;
+        Pos3D _positionOld;
 
-        linalg::Vec3D _velocity;
-        linalg::Vec3D _velocityOld;
+        Vel3D _velocity;
+        Vel3D _velocityOld;
 
-        linalg::Vec3D _force;
-        linalg::Vec3D _forceOld;
-        linalg::Vec3D _forceInner;
-        linalg::Vec3D _forceOuter;
-        linalg::Vec3D _shiftForce;
+        Force3D      _force;
+        Force3D      _forceOld;
+        Force3D      _forceInner;
+        Force3D      _forceOuter;
+        ShiftForce3D _shiftForce;
 
        public:
         Atom() = default;
@@ -93,26 +94,20 @@ namespace molsys
          * standard adder methods *
          **************************/
 
-        void addPosition(const linalg::Vec3D &position);
-        void addVelocity(const linalg::Vec3D &velocity);
-        void addForce(const linalg::Vec3D &force) { _force += force; }
-        void addForce(double, double, double);
-        void addForceInner(const linalg::Vec3D &force);
-        void addForceOuter(const linalg::Vec3D &force);
-        void addShiftForce(const linalg::Vec3D &shiftForce)
-        {
-            _shiftForce += shiftForce;
-        }
+        void addPosition(const Pos3D &position);
+        void addVelocity(const Vel3D &velocity);
+        void addForce(const Force3D &force);
+        void addForceInner(const Force3D &force);
+        void addForceOuter(const Force3D &force);
+        void addShiftForce(const ShiftForce3D &shiftForce);
 
         /***************************
          * standard getter methods *
          ***************************/
 
         [[nodiscard]] bool isActive() const;
-        [[nodiscard]] bool isQMAtom() const;
-        [[nodiscard]] bool isMMAtom() const;
 
-        [[nodiscard]] const std::string &getName() const { return _name; }
+        [[nodiscard]] const std::string &getName() const;
         [[nodiscard]] std::string        getAtomTypeName() const;
 
         [[nodiscard]] ExtAtomType getExternalAtomType() const;
@@ -121,27 +116,20 @@ namespace molsys
         [[nodiscard]] ExtVdwType getExternalGlobalVDWType() const;
         [[nodiscard]] VdwType    getInternalGlobalVDWType() const;
 
-        [[nodiscard]]
-        AtomNumber getAtomicNumber() const
-        {
-            return _atomicNumber;
-        }
+        [[nodiscard]] AtomNumber getAtomicNumber() const;
 
-        [[nodiscard]] double getMass() const;
-        [[nodiscard]] double getPartialCharge() const { return _partialCharge; }
-        [[nodiscard]] std::optional<double> getQMCharge() const;
+        [[nodiscard]] const Mass                  &getMass() const;
+        [[nodiscard]] const Charge                &getPartialCharge() const;
+        [[nodiscard]] const std::optional<Charge> &getQMCharge() const;
 
-        [[nodiscard]] const linalg::Vec3D &getPosition() const
-        {
-            return _position;
-        }
-        [[nodiscard]] linalg::Vec3D getPositionOld() const;
-        [[nodiscard]] linalg::Vec3D getVelocity() const;
-        [[nodiscard]] linalg::Vec3D getForce() const;
-        [[nodiscard]] linalg::Vec3D getForceOld() const;
-        [[nodiscard]] linalg::Vec3D getForceInner() const;
-        [[nodiscard]] linalg::Vec3D getForceOuter() const;
-        [[nodiscard]] linalg::Vec3D getShiftForce() const;
+        [[nodiscard]] const Pos3D        &getPosition() const;
+        [[nodiscard]] const Pos3D        &getPositionOld() const;
+        [[nodiscard]] const Vel3D        &getVelocity() const;
+        [[nodiscard]] const Force3D      &getForce() const;
+        [[nodiscard]] const Force3D      &getForceOld() const;
+        [[nodiscard]] const Force3D      &getForceInner() const;
+        [[nodiscard]] const Force3D      &getForceOuter() const;
+        [[nodiscard]] const ShiftForce3D &getShiftForce() const;
 
         /***************************
          * standard setter methods *
@@ -153,25 +141,25 @@ namespace molsys
         void setAtomTypeName(const std::string_view &atomTypeName);
         void setAtomicNumber(AtomNumber atomicNumber);
 
-        void setMass(double mass);
-        void setPartialCharge(double partialCharge);
-        void setQMCharge(double charge);
+        void setMass(const Mass &mass);
+        void setPartialCharge(const Charge &partialCharge);
+        void setQMCharge(const Charge &charge);
 
         void setAtomType(AtomType atomType);
         void setExternalAtomType(ExtAtomType externalAtomType);
         void setExternalGlobalVDWType(ExtVdwType externalGlobalVDWType);
         void setInternalGlobalVDWType(VdwType internalGlobalVDWType);
 
-        void setPosition(const linalg::Vec3D &position);
-        void setVelocity(const linalg::Vec3D &velocity);
-        void setForce(const linalg::Vec3D &force);
-        void setForceInner(const linalg::Vec3D &force);
-        void setForceOuter(const linalg::Vec3D &force);
-        void setShiftForce(const linalg::Vec3D &shiftForce);
+        void setPosition(const Pos3D &position);
+        void setVelocity(const Vel3D &velocity);
+        void setForce(const Force3D &force);
+        void setForceInner(const Force3D &force);
+        void setForceOuter(const Force3D &force);
+        void setShiftForce(const ShiftForce3D &shiftForce);
 
-        void setPositionOld(const linalg::Vec3D &positionOld);
-        void setVelocityOld(const linalg::Vec3D &velocityOld);
-        void setForceOld(const linalg::Vec3D &forceOld);
+        void setPositionOld(const Pos3D &positionOld);
+        void setVelocityOld(const Vel3D &velocityOld);
+        void setForceOld(const Force3D &forceOld);
 
         void setForceToZero();
         void setInnerForceToZero();
@@ -179,6 +167,24 @@ namespace molsys
 
         void resetQMCharge();
     };
+
+    inline void Atom::addForce(const Force3D &force) { _force += force; }
+
+    inline void Atom::addShiftForce(const ShiftForce3D &shiftForce)
+    {
+        _shiftForce += shiftForce;
+    }
+
+    inline const std::string &Atom::getName() const { return _name; }
+
+    inline AtomNumber Atom::getAtomicNumber() const { return _atomicNumber; }
+
+    inline const Charge &Atom::getPartialCharge() const
+    {
+        return _partialCharge;
+    }
+
+    inline const Pos3D &Atom::getPosition() const { return _position; }
 }   // namespace molsys
 
 #endif   // MOLSYS__ATOM_HPP

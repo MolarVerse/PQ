@@ -47,7 +47,9 @@ namespace setup
      */
     void setupRingPolymer(engine::Engine &engine)
     {
-        if (!settings::GeneralSettings::isRingPolymerMDActivated())
+        if (!isRingPolymerMDActivated(
+                engine.getSettings().generalSettings.getJobtype()
+            ))
         {
 #ifdef WITH_MPI
             if (mpi::MPI::getSize() > 1)
@@ -99,7 +101,7 @@ namespace setup
     void RingPolymerSetup::setupPhysicalData()
     {
         const auto nBeads =
-            _engine.getSettings().ringPolymerSettings.getNumberOfBeads();
+            _engine.getSettings().ringPolymerSettings.get_numberOfBeads();
         _engine.resizeRingPolymerBeadPhysicalData(nBeads);
     }
 
@@ -110,12 +112,12 @@ namespace setup
     void RingPolymerSetup::setupSimulationBox()
     {
         const auto nBeads =
-            _engine.getSettings().ringPolymerSettings.getNumberOfBeads();
+            _engine.getSettings().ringPolymerSettings.get_numberOfBeads();
 
         for (size_t i = 0; i < nBeads; ++i)
         {
             molsys::SimulationBox bead;
-            bead.copy(_engine.getSimulationBox());
+            bead.copy(_engine.get_simulationBox());
 
             _engine.addRingPolymerBead(bead);
         }
@@ -136,7 +138,7 @@ namespace setup
         {
             auto             &log  = _engine.getLogOutput();
             const auto *const msg  = "Reading ring polymer restart file: ";
-            const auto       &file = fileSettings.getRingPolymerStartFileName();
+            const auto       &file = fileSettings.get_rpmdStartFile();
 
             log.writeRead(msg, file);
             out::StdoutOutput::writeRead(msg, file);
@@ -155,11 +157,17 @@ namespace setup
      */
     void RingPolymerSetup::initializeVelocitiesOfBeads()
     {
-        auto initVelocities = [](auto &bead)
-        {
-            maxwellBoltzmann::MaxwellBoltzmann maxwellBoltzmann;
-            maxwellBoltzmann.initializeVelocities(bead);
+        // one generator for all beads: a generator per bead would be seeded
+        // with the same user seed and give every bead the same velocities
+        maxwellBoltzmann::MaxwellBoltzmann maxwellBoltzmann{
+            _engine.getSettings().generalSettings
         };
+
+        const auto &startTemperature =
+            _engine.getSettings().kinetics.get_startTemperature();
+
+        auto initVelocities = [&maxwellBoltzmann, &startTemperature](auto &bead)
+        { maxwellBoltzmann.initializeVelocities(bead, startTemperature); };
 
         std::ranges::for_each(_engine.getRingPolymerBeads(), initVelocities);
     }

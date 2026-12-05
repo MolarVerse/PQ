@@ -35,7 +35,7 @@
  * @brief tests parsing the "rpmd_n_replica" command
  *
  * @details if the number of replicas is lower than 2 it throws
- * inputFileException. Dispatches through getKeywordFuncMap(), the same
+ * inputFileException. Dispatches through the registry of the parser, the same
  * path InputFileReader::process uses in production, since the migrated
  * parser no longer exposes parseNumberOfBeads as a standalone method --
  * parsing now lives in the registered InputKey<size_t> itself.
@@ -45,14 +45,14 @@ TEST_F(TestInputFileReader, testParseNumberOfReplicas)
 {
     RingPolymerSettings           ringPolymerSettings;
     input::RingPolymerInputParser parser(ringPolymerSettings);
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rpmd_n_replica"));
     const auto &parseFunc = funcMap.at("rpmd_n_replica");
 
     std::vector<std::string> lineElements = {"rpmd_n_replica", "=", "10"};
     parseFunc(lineElements, 0);
 
-    EXPECT_EQ(ringPolymerSettings.getNumberOfBeads(), 10);
+    EXPECT_EQ(ringPolymerSettings.get_numberOfBeads(), 10);
 
     _clearParser(parser);
 
@@ -83,7 +83,7 @@ TEST_F(TestInputFileReader, testParseNumberOfReplicasInvalidSyntax)
 {
     RingPolymerSettings           ringPolymerSettings;
     input::RingPolymerInputParser parser(ringPolymerSettings);
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rpmd_n_replica"));
     const auto &parseFunc = funcMap.at("rpmd_n_replica");
 

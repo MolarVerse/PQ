@@ -31,11 +31,13 @@
 #include "coulombShiftedPotential.hpp"
 #include "forceFieldNonCoulomb.hpp"
 #include "gmock/gmock.h"
+#include "hybridSettings.hpp"
 #include "lennardJonesPair.hpp"
 #include "matrix.hpp"
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "physicalData.hpp"
+#include "potentialSettings.hpp"
 #include "simulationBox.hpp"
 #include "strongTypes.hpp"
 #include "units.hpp"
@@ -51,19 +53,27 @@ class TestBondForceField : public TestNonCoulombPotentialFF
 
 TEST_F(TestBondForceField, calculateEnergyAndForces)
 {
-    auto box = molsys::SimulationBox();
+    const HybridSettings hybridSettings;
+    auto                 box = molsys::SimulationBox();
 
-    molsys::OrthorhombicBox orthoBox{{10.0, 10.0, 10.0}};
+    molsys::OrthorhombicBox orthoBox{
+        {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+    };
     box.setBox(orthoBox, false);
 
+    PotentialSettings potentialSettings;
+    potentialSettings.setCoulombRadiusCutoffByUser(10.0 * angstrom);
     auto physicalData     = physicalData::PhysicalData();
-    auto coulombPotential = pot::CoulombShiftedPotential(10.0);
+    auto coulombPotential = pot::CoulombShiftedPotential(potentialSettings);
 
     auto nonCoulombPair = pot::LennardJonesPair(
         ExtVdwType(0),
         ExtVdwType(1),
-        5.0,
-        LJParams{.c6 = 2.0, .c12 = 4.0}
+        5.0 * angstrom,
+        LJParams{
+            .c6  = 2.0 * kcal_per_mol * angstrom6,
+            .c12 = 4.0 * kcal_per_mol * angstrom12
+        }
     );
     _setNonCoulombPairsMatrix(
         linalg::Matrix<std::shared_ptr<pot::NonCoulombPair>>(2, 2)
@@ -77,16 +87,16 @@ TEST_F(TestBondForceField, calculateEnergyAndForces)
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
 
-    atom1->setPosition({0.0, 0.0, 0.0});
-    atom2->setPosition({1.0, 2.0, 3.0});
-    atom1->setForce({0.0, 0.0, 0.0});
-    atom2->setForce({0.0, 0.0, 0.0});
+    atom1->setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom2->setPosition(linalg::Vec3D{1.0, 2.0, 3.0} * angstrom);
+    atom1->setForce(Force3D::zero());
+    atom2->setForce(Force3D::zero());
     atom1->setInternalGlobalVDWType(VdwType{0});
     atom2->setInternalGlobalVDWType(VdwType{1});
     atom1->setAtomType(AtomType{0});
     atom2->setAtomType(AtomType{1});
-    atom1->setPartialCharge(1.0);
-    atom2->setPartialCharge(-0.5);
+    atom1->setPartialCharge(1.0 * elementary_charge);
+    atom2->setPartialCharge(-0.5 * elementary_charge);
 
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
@@ -110,29 +120,75 @@ TEST_F(TestBondForceField, calculateEnergyAndForces)
         box,
         physicalData,
         coulombPotential,
-        *_nonCoulombPotential
+        *_nonCoulombPotential,
+        hybridSettings.get_smoothing(),
+        potentialSettings
     );
 
     auto force =
         (::sqrt(14) - 1.2) * 3.0 / ::sqrt(14) * linalg::Vec3D(1.0, 2.0, 3.0);
 
     EXPECT_NEAR(
-        physicalData.getBondEnergy(),
+        physicalData.get_bondEnergy().numerical_value_in(kcal_per_mol),
         (::sqrt(14) - 1.2) * (::sqrt(14) - 1.2) * 3.0 / 2.0,
         1e-6
     );
-    EXPECT_NEAR(molecule.getAtomForce(AtomIndex{0})[0], force[0], 1e-6);
-    EXPECT_NEAR(molecule.getAtomForce(AtomIndex{0})[1], force[1], 1e-6);
-    EXPECT_NEAR(molecule.getAtomForce(AtomIndex{0})[2], force[2], 1e-6);
-    EXPECT_NEAR(molecule.getAtomForce(AtomIndex{1})[0], -force[0], 1e-6);
-    EXPECT_NEAR(molecule.getAtomForce(AtomIndex{1})[1], -force[1], 1e-6);
-    EXPECT_NEAR(molecule.getAtomForce(AtomIndex{1})[2], -force[2], 1e-6);
-    EXPECT_NEAR(physicalData.getCoulombEnergy(), 0.0, 1e-6);
-    EXPECT_NEAR(physicalData.getNonCoulombEnergy(), 0.0, 1e-6);
+    EXPECT_NEAR(
+        molecule.getAtomForce(AtomIndex{0})[0].numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
+        force[0],
+        1e-6
+    );
+    EXPECT_NEAR(
+        molecule.getAtomForce(AtomIndex{0})[1].numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
+        force[1],
+        1e-6
+    );
+    EXPECT_NEAR(
+        molecule.getAtomForce(AtomIndex{0})[2].numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
+        force[2],
+        1e-6
+    );
+    EXPECT_NEAR(
+        molecule.getAtomForce(AtomIndex{1})[0].numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
+        -force[0],
+        1e-6
+    );
+    EXPECT_NEAR(
+        molecule.getAtomForce(AtomIndex{1})[1].numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
+        -force[1],
+        1e-6
+    );
+    EXPECT_NEAR(
+        molecule.getAtomForce(AtomIndex{1})[2].numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
+        -force[2],
+        1e-6
+    );
+    EXPECT_NEAR(
+        physicalData.get_coulombEnergy().numerical_value_in(kcal_per_mol),
+        0.0,
+        1e-6
+    );
+    EXPECT_NEAR(
+        physicalData.get_nonCoulombEnergy().numerical_value_in(kcal_per_mol),
+        0.0,
+        1e-6
+    );
 
     auto virial = force * linalg::Vec3D{-1.0, -2.0, -3.0};
     EXPECT_THAT(
-        diagonal(physicalData.getVirial()),
+        diagonal(physicalData.get_virial()).numerical_value_in(kcal_per_mol),
         testing::ElementsAre(
             testing::DoubleNear(virial[0], 1e-6),
             testing::DoubleNear(virial[1], 1e-6),
@@ -140,8 +196,8 @@ TEST_F(TestBondForceField, calculateEnergyAndForces)
         )
     );
 
-    molecule.setAtomForce(0, {0.0, 0.0, 0.0});
-    molecule.setAtomForce(1, {0.0, 0.0, 0.0});
+    molecule.setAtomForce(AtomIndex{0}, Force3D::zero());
+    molecule.setAtomForce(AtomIndex{1}, Force3D::zero());
     physicalData.reset();
 
     bondForceField.setIsLinker(true);
@@ -150,32 +206,74 @@ TEST_F(TestBondForceField, calculateEnergyAndForces)
         box,
         physicalData,
         coulombPotential,
-        *_nonCoulombPotential
+        *_nonCoulombPotential,
+        hybridSettings.get_smoothing(),
+        potentialSettings
     );
 
     force = {-0.68765171383567736, -1.3753034276713547, -2.062955141507032};
 
     EXPECT_NEAR(
-        physicalData.getBondEnergy(),
+        physicalData.get_bondEnergy().numerical_value_in(kcal_per_mol),
         (::sqrt(14) - 1.2) * (::sqrt(14) - 1.2) * 3.0 / 2.0,
         1e-6
     );
-    EXPECT_NEAR(molecule.getAtomForce(AtomIndex{0})[0], force[0], 1e-6);
-    EXPECT_NEAR(molecule.getAtomForce(AtomIndex{0})[1], force[1], 1e-6);
-    EXPECT_NEAR(molecule.getAtomForce(AtomIndex{0})[2], force[2], 1e-6);
-    EXPECT_NEAR(molecule.getAtomForce(AtomIndex{1})[0], -force[0], 1e-6);
-    EXPECT_NEAR(molecule.getAtomForce(AtomIndex{1})[1], -force[1], 1e-6);
-    EXPECT_NEAR(molecule.getAtomForce(AtomIndex{1})[2], -force[2], 1e-6);
-    EXPECT_NEAR(physicalData.getCoulombEnergy(), 17.379852093794977, 1e-6);
     EXPECT_NEAR(
-        physicalData.getNonCoulombEnergy(),
+        molecule.getAtomForce(AtomIndex{0})[0].numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
+        force[0],
+        1e-6
+    );
+    EXPECT_NEAR(
+        molecule.getAtomForce(AtomIndex{0})[1].numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
+        force[1],
+        1e-6
+    );
+    EXPECT_NEAR(
+        molecule.getAtomForce(AtomIndex{0})[2].numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
+        force[2],
+        1e-6
+    );
+    EXPECT_NEAR(
+        molecule.getAtomForce(AtomIndex{1})[0].numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
+        -force[0],
+        1e-6
+    );
+    EXPECT_NEAR(
+        molecule.getAtomForce(AtomIndex{1})[1].numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
+        -force[1],
+        1e-6
+    );
+    EXPECT_NEAR(
+        molecule.getAtomForce(AtomIndex{1})[2].numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
+        -force[2],
+        1e-6
+    );
+    EXPECT_NEAR(
+        physicalData.get_coulombEnergy().numerical_value_in(kcal_per_mol),
+        17.379852093794977,
+        1e-6
+    );
+    EXPECT_NEAR(
+        physicalData.get_nonCoulombEnergy().numerical_value_in(kcal_per_mol),
         -0.00072939421499545261,
         1e-6
     );
 
     virial = force * linalg::Vec3D{-1.0, -2.0, -3.0};
     EXPECT_THAT(
-        diagonal(physicalData.getVirial()),
+        diagonal(physicalData.get_virial()).numerical_value_in(kcal_per_mol),
         testing::ElementsAre(
             testing::DoubleNear(virial[0], 1e-6),
             testing::DoubleNear(virial[1], 1e-6),

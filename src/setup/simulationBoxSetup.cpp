@@ -32,11 +32,11 @@
 
 #include "atom.hpp"
 #include "atomNumberMap.hpp"
-#include "constants/conversionFactors.hpp"
 #include "engine.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "forceFieldSettings.hpp"
+#include "generalSettings.hpp"
 #include "logOutput.hpp"
 #include "maxwellBoltzmann.hpp"
 #include "molecule.hpp"
@@ -48,7 +48,9 @@
 #include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
 #include "strongTypes.hpp"
-#include "vector3d.hpp"
+#include "thermostatSettings.hpp"
+#include "unit_types.hpp"
+#include "units.hpp"
 
 namespace setup
 {
@@ -93,7 +95,7 @@ namespace setup
         setAtomicNumbers();
         calculateTotalCharge();
 
-        auto &simBox = _engine.getSimulationBox();
+        auto &simBox = _engine.get_simulationBox();
 
         simBox.calculateTotalMass();
 
@@ -115,7 +117,7 @@ namespace setup
      */
     void SimulationBoxSetup::setAtomNames()
     {
-        auto &simBox = _engine.getSimulationBox();
+        auto &simBox = _engine.get_simulationBox();
 
         auto setAtomNamesOfMolecule = [&simBox](auto &molecule)
         {
@@ -150,7 +152,7 @@ namespace setup
      */
     void SimulationBoxSetup::setAtomTypes()
     {
-        auto &simBox = _engine.getSimulationBox();
+        auto &simBox = _engine.get_simulationBox();
 
         auto setAtomTypesOfMolecule = [&simBox](auto &molecule)
         {
@@ -180,7 +182,7 @@ namespace setup
      */
     void SimulationBoxSetup::setExternalVDWTypes()
     {
-        auto &simBox = _engine.getSimulationBox();
+        auto &simBox = _engine.get_simulationBox();
 
         auto setExternalVDWTypesOfMolecule = [&simBox](auto &molecule)
         {
@@ -194,17 +196,11 @@ namespace setup
 
             if (moleculeType.getExternalGlobalVDWTypes().size() != nAtoms)
             {
-                throw exc::UserInputException(
+                throw exc::InternalException(
                     std::format(
-                        "Ooooops! Something went wrong. Please check again "
-                        "your "
-                        "input files and please report this issue to the "
-                        "developers via "
-                        "https://github.com/Molarverse/PQ/issues.\n"
-                        "in simulationBoxSetup.cpp: setExternalVDWTypes()\n"
+                        "\nin simulationBoxSetup.cpp: setExternalVDWTypes()\n"
                         "Number of external VDW types ({}) does not match "
-                        "number "
-                        "of atoms ({}) in molecule type {}",
+                        "number of atoms ({}) in molecule type {}",
                         moleculeType.getExternalGlobalVDWTypes().size(),
                         nAtoms,
                         molType.toString()
@@ -232,7 +228,7 @@ namespace setup
      */
     void SimulationBoxSetup::setPartialCharges()
     {
-        auto &simBox = _engine.getSimulationBox();
+        auto &simBox = _engine.get_simulationBox();
 
         auto setPartialChargesOfMolecule = [&simBox](auto &molecule)
         {
@@ -270,7 +266,7 @@ namespace setup
             for (auto &atom : molecule.getAtoms()) atom->initMass();
         };
 
-        auto &molecules = _engine.getSimulationBox().getMolecules();
+        auto &molecules = _engine.get_simulationBox().getMolecules();
         std::ranges::for_each(molecules, setAtomMasses);
     }
 
@@ -300,7 +296,7 @@ namespace setup
             }
         };
 
-        auto &molecules = _engine.getSimulationBox().getMolecules();
+        auto &molecules = _engine.get_simulationBox().getMolecules();
         std::ranges::for_each(molecules, setAtomicNumbers);
     }
 
@@ -309,18 +305,19 @@ namespace setup
      */
     void SimulationBoxSetup::calculateTotalCharge()
     {
-        double totalCharge = 0.0;
+        Charge totalCharge = Charge::zero();
 
         auto calcMolCharge = [&totalCharge](const ::molsys::Molecule &mol)
         {
             const auto &charges = mol.getPartialCharges();
-            totalCharge += std::accumulate(charges.begin(), charges.end(), 0.0);
+            totalCharge +=
+                std::accumulate(charges.begin(), charges.end(), Charge::zero());
         };
 
-        auto &molecules = _engine.getSimulationBox().getMolecules();
+        auto &molecules = _engine.get_simulationBox().getMolecules();
         std::ranges::for_each(molecules, calcMolCharge);
 
-        _engine.getSimulationBox().setTotalCharge(totalCharge);
+        _engine.get_simulationBox().setTotalCharge(totalCharge);
     }
 
     /**
@@ -337,10 +334,10 @@ namespace setup
      */
     void SimulationBoxSetup::checkBoxSettings()
     {
-        auto &simBox = _engine.getSimulationBox();
+        auto &simBox = _engine.get_simulationBox();
 
         const auto isDensitySet =
-            _engine.getSettings().simulationBoxSettings.isDensitySetByUser();
+            _engine.getSettings().simulationBoxSettings.is_densitySetByUser();
         const auto isBoxSet = simBox.wasBoxSetViaStartFile();
 
         if (!isDensitySet && !isBoxSet)
@@ -349,7 +346,7 @@ namespace setup
         if (!isBoxSet)
         {
             simBox.setDensity(
-                _engine.getSettings().simulationBoxSettings.getDensity()
+                _engine.getSettings().simulationBoxSettings.get_density()
             );
             const auto boxDim = simBox.calcBoxDimFromDensity();
             simBox.setBox(molsys::OrthorhombicBox(boxDim), isBoxSet);
@@ -358,18 +355,18 @@ namespace setup
         {
             const auto volume = simBox.getVolume();
             const auto density =
-                simBox.getTotalMass() / volume * AMU_PER_ANGSTROM3_TO_KG_PER_L;
+                simBox.getTotalMass() / volume / avogadro_constant;
 
             simBox.setDensity(density);
         }
         else
         {
             simBox.setDensity(
-                _engine.getSettings().simulationBoxSettings.getDensity()
+                _engine.getSettings().simulationBoxSettings.get_density()
             );
-            const auto volume     = simBox.getVolume();
-            const auto convFactor = AMU_PER_ANGSTROM3_TO_KG_PER_L;
-            const auto density    = simBox.getTotalMass() / volume * convFactor;
+            const auto volume = simBox.getVolume();
+            const auto density =
+                simBox.getTotalMass() / volume / avogadro_constant;
 
             simBox.setDensity(density);
 
@@ -377,8 +374,8 @@ namespace setup
             out::StdoutOutput::writeDensityWarning();
         }
 
-        _engine.getPhysicalData().setVolume(simBox.getVolume());
-        _engine.getPhysicalData().setDensity(simBox.getDensity());
+        _engine.get_physicalData().set_volume(simBox.getVolume());
+        _engine.get_physicalData().set_density(simBox.getDensity());
     }
 
     /**
@@ -390,9 +387,9 @@ namespace setup
      */
     void SimulationBoxSetup::checkRcCutoff()
     {
-        const auto &simBox = _engine.getSimulationBox();
+        const auto &simBox = _engine.get_simulationBox();
         const auto  coulombCutoff =
-            settings::PotentialSettings::getCoulombRadiusCutOff();
+            _engine.getSettings().potentialSettings.get_coulombRadiusCutoff();
         const auto minDim = simBox.getMinimalBoxDimension();
 
         if (coulombCutoff > minDim / 2.0)
@@ -400,8 +397,7 @@ namespace setup
             throw exc::InputFileException(
                 std::format(
                     "Rc cutoff is larger than half of the minimal box "
-                    "dimension of "
-                    "{} Angstrom.",
+                    "dimension of {}.",
                     minDim
                 )
             );
@@ -416,17 +412,17 @@ namespace setup
      */
     void SimulationBoxSetup::checkZeroVelocities()
     {
-        constexpr double epsilon    = 1e-10;
-        auto            &simBox     = _engine.getSimulationBox();
-        const auto       velocities = simBox.getVelocities();
+        constexpr auto epsilon    = 1e-10 * angstrom / s;
+        auto          &simBox     = _engine.get_simulationBox();
+        const auto     velocities = simBox.getVelocities();
 
         if ((std::ranges::any_of(
                 velocities,
                 [epsilon](const auto &vel)
                 {
-                    return std::abs(vel[0]) > epsilon ||
-                           std::abs(vel[1]) > epsilon ||
-                           std::abs(vel[2]) > epsilon;
+                    return mstd::abs(vel[0]) > epsilon ||
+                           mstd::abs(vel[1]) > epsilon ||
+                           mstd::abs(vel[2]) > epsilon;
                 }
             )))
             setZeroVelocities(false);
@@ -443,15 +439,20 @@ namespace setup
     void SimulationBoxSetup::initVelocities()
     {
         const auto initializeVelocities =
-            _engine.getSettings().simulationBoxSettings.getInitializeVelocities(
-            );
+            _engine.getSettings()
+                .simulationBoxSettings.get_initializeVelocities();
         if (initializeVelocities == InitVelocities::FALSE ||
             (initializeVelocities == InitVelocities::TRUE &&
              !getZeroVelocities()))
             return;
 
-        maxwellBoltzmann::MaxwellBoltzmann maxwellBoltzmann;
-        maxwellBoltzmann.initializeVelocities(_engine.getSimulationBox());
+        maxwellBoltzmann::MaxwellBoltzmann maxwellBoltzmann{
+            _engine.getSettings().generalSettings
+        };
+        maxwellBoltzmann.initializeVelocities(
+            _engine.get_simulationBox(),
+            _engine.getSettings().kinetics.get_startTemperature()
+        );
     }
 
     /**
@@ -461,7 +462,7 @@ namespace setup
     void SimulationBoxSetup::writeSetupInfo() const
     {
         auto &log    = _engine.getLogOutput();
-        auto &simBox = _engine.getSimulationBox();
+        auto &simBox = _engine.get_simulationBox();
 
         const auto nAtoms = simBox.getNumberOfAtoms();
         const auto mass   = simBox.getTotalMass();
@@ -470,19 +471,33 @@ namespace setup
 
         log.writeSetupInfo(std::format("number of atoms:   {:8d}", nAtoms));
         log.writeSetupInfo(
-            std::format("total mass:        {:14.5f} g/mol", mass)
+            std::format(
+                "total mass:        {:14.5f} g/mol",
+                mass.numerical_value_in(g_per_mol)   // amu matches g/mol
+            )
         );
-        log.writeSetupInfo(std::format("total charge:      {:14.5f}", charge));
+        log.writeSetupInfo(
+            std::format(
+                "total charge:      {:14.5f}",
+                charge.numerical_value_in(elementary_charge)
+            )
+        );
         log.writeSetupInfo(std::format("unconstrained DOF: {:8d}", dof));
         log.writeEmptyLine();
 
-        const auto density = simBox.getDensity();
-        const auto volume  = simBox.getVolume();
-        const auto volumeStr =
-            std::format("{:14.5f} {}³", volume, out::ANGSTROM);
+        const auto density   = simBox.getDensity();
+        const auto volume    = simBox.getVolume();
+        const auto volumeStr = std::format(
+            "{:14.5f} {}³",
+            volume.numerical_value_in(angstrom * angstrom * angstrom),
+            out::ANGSTROM
+        );
 
         log.writeSetupInfo(
-            std::format("density:         {:14.5f} kg/L", density)
+            std::format(
+                "density:         {:14.5f} kg/L",
+                density.numerical_value_in(kg_per_litre)
+            )
         );
         log.writeSetupInfo(std::format("volume:          {}", volumeStr));
         log.writeEmptyLine();
@@ -491,17 +506,32 @@ namespace setup
         const auto boxB = simBox.getBoxDimensions()[1];
         const auto boxC = simBox.getBoxDimensions()[2];
 
-        const auto boxAStr = std::format("{:14.5f} {}", boxA, out::ANGSTROM);
-        const auto boxBStr = std::format("{:14.5f} {}", boxB, out::ANGSTROM);
-        const auto boxCstr = std::format("{:14.5f} {}", boxC, out::ANGSTROM);
+        const auto boxAStr = std::format(
+            "{:14.5f} {}",
+            boxA.numerical_value_in(angstrom),
+            out::ANGSTROM
+        );
+        const auto boxBStr = std::format(
+            "{:14.5f} {}",
+            boxB.numerical_value_in(angstrom),
+            out::ANGSTROM
+        );
+        const auto boxCstr = std::format(
+            "{:14.5f} {}",
+            boxC.numerical_value_in(angstrom),
+            out::ANGSTROM
+        );
 
         const auto alpha = simBox.getBoxAngles()[0];
         const auto beta  = simBox.getBoxAngles()[1];
         const auto gamma = simBox.getBoxAngles()[2];
 
-        const auto alphaStr = std::format("{:14.5f}°", alpha);
-        const auto betaStr  = std::format("{:14.5f}°", beta);
-        const auto gammaStr = std::format("{:14.5f}°", gamma);
+        const auto alphaStr =
+            std::format("{:14.5f}°", alpha.numerical_value_in(deg));
+        const auto betaStr =
+            std::format("{:14.5f}°", beta.numerical_value_in(deg));
+        const auto gammaStr =
+            std::format("{:14.5f}°", gamma.numerical_value_in(deg));
 
         log.writeSetupInfo(
             std::format("box dimensions:  {} {} {}", boxAStr, boxBStr, boxCstr)
@@ -517,9 +547,12 @@ namespace setup
         log.writeEmptyLine();
 
         const auto coulombCutoff =
-            settings::PotentialSettings::getCoulombRadiusCutOff();
-        const auto coulombCutoffStr =
-            std::format("{:14.5f} {}", coulombCutoff, out::ANGSTROM);
+            _engine.getSettings().potentialSettings.get_coulombRadiusCutoff();
+        const auto coulombCutoffStr = std::format(
+            "{:14.5f} {}",
+            coulombCutoff.numerical_value_in(angstrom),
+            out::ANGSTROM
+        );
 
         log.writeSetupInfo(
             std::format("coulomb cutoff:  {}", coulombCutoffStr)
@@ -527,8 +560,8 @@ namespace setup
         log.writeEmptyLine();
 
         const auto initVelocities =
-            _engine.getSettings().simulationBoxSettings.getInitializeVelocities(
-            );
+            _engine.getSettings()
+                .simulationBoxSettings.get_initializeVelocities();
 
         if (initVelocities == InitVelocities::TRUE && !getZeroVelocities())
         {
@@ -537,7 +570,29 @@ namespace setup
                 std::format(
                     "Ignoring 'init_velocities' because non-zero velocities in "
                     "\"{}\"",
-                    _engine.getSettings().fileSettings.getStartFileName()
+                    _engine.getSettings().fileSettings.get_startFile()
+                )
+            );
+        }
+
+        const auto startTemperature =
+            _engine.getSettings().kinetics.get_startTemperature();
+
+        const auto jobtype = _engine.getSettings().generalSettings.getJobtype();
+
+        // ring polymer beads get Maxwell-Boltzmann velocities on their own
+        if (initVelocities == InitVelocities::FALSE && getZeroVelocities() &&
+            startTemperature > Temperature::zero() && isMDJobType(jobtype) &&
+            !isRingPolymerMDActivated(jobtype))
+        {
+            _writeSetupWarning(
+                log,
+                std::format(
+                    "All velocities in \"{}\" are zero: the MD starts at 0 K. "
+                    "Set 'init_velocities = true' to draw them from a "
+                    "Maxwell-Boltzmann distribution; 'start_temp' only starts "
+                    "the temperature ramp",
+                    _engine.getSettings().fileSettings.get_startFile()
                 )
             );
         }
@@ -554,7 +609,7 @@ namespace setup
             log.writeSetupInfo(
                 std::format(
                     "velocities taken from start file \"{}\"",
-                    _engine.getSettings().fileSettings.getStartFileName()
+                    _engine.getSettings().fileSettings.get_startFile()
                 )
             );
         }

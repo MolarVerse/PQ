@@ -22,7 +22,6 @@
 
 #include <gtest/gtest.h>
 
-#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <memory>
@@ -39,10 +38,11 @@
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "guffNonCoulomb.hpp"
+#include "hybridConfigurator.hpp"
 #include "hybridSettings.hpp"
 #include "interWater.hpp"
 #include "interWaterKernels.tpp"   // IWYU pragma: keep -- for template specialization
-#include "interWaterParamters.hpp"
+#include "interWaterParameters.hpp"
 #include "lennardJonesPair.hpp"
 #include "mTRIntraWater.hpp"
 #include "molecule.hpp"
@@ -52,29 +52,33 @@
 #include "potentialBruteForce.hpp"
 #include "potentialCellList.hpp"
 #include "potentialSettings.hpp"
+#include "privateHelper/potentialSettingsUtils.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "strongTypes.hpp"
+#include "unit_types.hpp"
+#include "units.hpp"
 #include "waterModelSettings.hpp"
 
 namespace
 {
     constexpr MolType kWaterType{1};
-    constexpr double  kCutOff = 4.0;
+    constexpr auto    kCutoff = 4.0 * angstrom;
 
     struct WaterGeometry
     {
-        double oh1;
-        double oh2;
-        double angle;
+        Distance oh1;
+        Distance oh2;
+        Angle    angle;
     };
 
     void addWater(
-        molsys::SimulationBox   &simulationBox,
-        const linalg::Vec3D     &origin,
-        const WaterGeometry     &geometry,
-        const molsys::HybridZone zone,
-        const bool               active,
-        MolType                  molType
+        molsys::SimulationBox &simulationBox,
+        const Pos3D           &origin,
+        const WaterGeometry   &geometry,
+        molsys::HybridZone     zone,
+        bool                   active,
+        MolType                molType
     )
     {
         const auto oxygen    = std::make_shared<molsys::Atom>();
@@ -82,30 +86,32 @@ namespace
         const auto hydrogen2 = std::make_shared<molsys::Atom>();
 
         oxygen->setAtomicNumber(AtomNumber{8});
-        oxygen->setPartialCharge(-0.82);
-        oxygen->setQMCharge(-0.9);
+        oxygen->setPartialCharge(-0.82 * elementary_charge);
+        oxygen->setQMCharge(-0.9 * elementary_charge);
         oxygen->setPosition(origin);
         oxygen->setAtomType(AtomType{0});
         oxygen->setInternalGlobalVDWType(VdwType{0});
         oxygen->setForceToZero();
 
         hydrogen1->setAtomicNumber(AtomNumber{1});
-        hydrogen1->setPartialCharge(0.41);
-        hydrogen1->setQMCharge(0.45);
-        hydrogen1->setPosition(origin + linalg::Vec3D{geometry.oh1, 0.0, 0.0});
+        hydrogen1->setPartialCharge(0.41 * elementary_charge);
+        hydrogen1->setQMCharge(0.45 * elementary_charge);
+        hydrogen1->setPosition(
+            origin + Pos3D{geometry.oh1, 0.0 * angstrom, 0.0 * angstrom}
+        );
         hydrogen1->setAtomType(AtomType{1});
         hydrogen1->setInternalGlobalVDWType(VdwType{0});
         hydrogen1->setForceToZero();
 
         hydrogen2->setAtomicNumber(AtomNumber{1});
-        hydrogen2->setPartialCharge(0.41);
-        hydrogen2->setQMCharge(0.45);
+        hydrogen2->setPartialCharge(0.41 * elementary_charge);
+        hydrogen2->setQMCharge(0.45 * elementary_charge);
         hydrogen2->setPosition(
             origin +
-            linalg::Vec3D{
-                geometry.oh2 * std::cos(geometry.angle),
-                geometry.oh2 * std::sin(geometry.angle),
-                0.0
+            Pos3D{
+                geometry.oh2 * mstd::cos(geometry.angle),
+                geometry.oh2 * mstd::sin(geometry.angle),
+                0.0 * angstrom
             }
         );
         hydrogen2->setAtomType(AtomType{1});
@@ -130,21 +136,21 @@ namespace
     }
 
     void addWater(
-        molsys::SimulationBox   &simulationBox,
-        const linalg::Vec3D     &origin,
-        const WaterGeometry     &geometry,
-        const molsys::HybridZone zone
+        molsys::SimulationBox &simulationBox,
+        const Pos3D           &origin,
+        const WaterGeometry   &geometry,
+        molsys::HybridZone     zone
     )
     {
         addWater(simulationBox, origin, geometry, zone, true, kWaterType);
     }
 
     void addWater(
-        molsys::SimulationBox   &simulationBox,
-        const linalg::Vec3D     &origin,
-        const WaterGeometry     &geometry,
-        const molsys::HybridZone zone,
-        bool                     active
+        molsys::SimulationBox &simulationBox,
+        const Pos3D           &origin,
+        const WaterGeometry   &geometry,
+        molsys::HybridZone     zone,
+        bool                   active
     )
     {
         addWater(simulationBox, origin, geometry, zone, active, kWaterType);
@@ -154,12 +160,14 @@ namespace
     {
         molsys::SimulationBox simBox;
 
-        molsys::OrthorhombicBox orthoBox{{20.0, 20.0, 20.0}};
+        molsys::OrthorhombicBox orthoBox{
+            {20.0 * angstrom, 20.0 * angstrom, 20.0 * angstrom}
+        };
         simBox.setBox(orthoBox, false);
         simBox.setWaterType(kWaterType);
         addWater(
             simBox,
-            {0.0, 0.0, 0.0},
+            linalg::Vec3D{0.0, 0.0, 0.0} * angstrom,
             geometry,
             molsys::HybridZone::SMOOTHING
         );
@@ -182,12 +190,24 @@ namespace
                                 mol.getAtomForce(AtomIndex{1}) +
                                 mol.getAtomForce(AtomIndex{2});
 
-        EXPECT_NEAR(totalForce[0], 0.0, 1.0e-12);
-        EXPECT_NEAR(totalForce[1], 0.0, 1.0e-12);
-        EXPECT_NEAR(totalForce[2], 0.0, 1.0e-12);
-        EXPECT_TRUE(std::isfinite(data.getBondEnergy()));
-        EXPECT_TRUE(std::isfinite(data.getAngleEnergy()));
-        EXPECT_GT(data.getBondEnergy(), 0.0);
+        EXPECT_NEAR(
+            totalForce[0].numerical_value_in(kcal_per_mol / angstrom),
+            0.0,
+            1.0e-12
+        );
+        EXPECT_NEAR(
+            totalForce[1].numerical_value_in(kcal_per_mol / angstrom),
+            0.0,
+            1.0e-12
+        );
+        EXPECT_NEAR(
+            totalForce[2].numerical_value_in(kcal_per_mol / angstrom),
+            0.0,
+            1.0e-12
+        );
+        EXPECT_TRUE(isfinite(data.get_bondEnergy()));
+        EXPECT_TRUE(isfinite(data.get_angleEnergy()));
+        EXPECT_GT(data.get_bondEnergy(), 0.0 * kcal_per_mol);
     }
 
     /**
@@ -206,26 +226,32 @@ namespace
         model.calculate(simBox, data);
 
         const auto mol     = simBox.getMolecule(0);
-        auto       total   = linalg::Vec3D{0.0, 0.0, 0.0};
-        auto       biggest = 1.0;
+        Force3D    total   = Force3D::zero();
+        Force      biggest = 1.0 * kcal_per_mol / angstrom;
 
         for (std::size_t atom = 0; atom < 3; ++atom)
         {
-            const auto force = mol.getAtomForce(AtomIndex{atom});
+            const auto &force = mol.getAtomForce(AtomIndex{atom});
             for (std::size_t axis = 0; axis < 3; ++axis)
             {
-                EXPECT_TRUE(std::isfinite(force[axis]))
+                EXPECT_TRUE(isfinite(force[axis]))
                     << "atom " << atom << " axis " << axis;
-                biggest = std::max(biggest, std::fabs(force[axis]));
+                biggest = max(biggest, mstd::fabs(force[axis]));
             }
             total += force;
         }
 
         for (std::size_t axis = 0; axis < 3; ++axis)
-            EXPECT_NEAR(total[axis], 0.0, 1.0e-9 * biggest);
+        {
+            EXPECT_NEAR(
+                total[axis].numerical_value_in(kcal_per_mol / angstrom),
+                0.0,
+                1.0e-9 * biggest.numerical_value_in(kcal_per_mol / angstrom)
+            );
+        }
 
-        EXPECT_TRUE(std::isfinite(data.getBondEnergy()));
-        EXPECT_TRUE(std::isfinite(data.getAngleEnergy()));
+        EXPECT_TRUE(isfinite(data.get_bondEnergy()));
+        EXPECT_TRUE(isfinite(data.get_angleEnergy()));
     }
 
     /**
@@ -277,8 +303,11 @@ namespace
         }
 
         const auto pair = std::make_shared<pot::LennardJonesPair>(
-            kCutOff,
-            LJParams{.c6 = -1.0, .c12 = 1.0}
+            kCutoff,
+            LJParams{
+                .c6  = -1.0 * kcal_per_mol * angstrom6,
+                .c12 = 1.0 * kcal_per_mol * angstrom12
+            }
         );
 
         for (MolType mol1{1}; mol1.get() <= 2; ++mol1)
@@ -304,80 +333,133 @@ namespace
     class ExposedInterWaterStrategy : public waterModel::InterWaterStrategy
     {
        public:
+        using waterModel::InterWaterStrategy::InterWaterStrategy;
         void calculate(
             const waterModel::InterWaterState & /*state*/,
             molsys::SimulationBox & /*simBox*/,
             physicalData::PhysicalData & /*data*/,
             const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
-            const molsys::CellList & /*cellList*/
-        ) override
-        {
-        }
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings & /*potentialSettings*/
+        ) override;
 
         void calculateCoreToOuterForces(
             const waterModel::InterWaterState & /*state*/,
             molsys::SimulationBox & /*simBox*/,
             physicalData::PhysicalData & /*data*/,
             const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
-            const molsys::CellList & /*cellList*/
-        ) override
-        {
-        }
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings & /*potentialSettings*/
+        ) override;
 
         void calculateLayerToOuterForces(
             const waterModel::InterWaterState & /*state*/,
             molsys::SimulationBox & /*simBox*/,
             physicalData::PhysicalData & /*data*/,
             const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
-            const molsys::CellList & /*cellList*/
-        ) override
-        {
-        }
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings & /*potentialSettings*/
+        ) override;
 
         void calculateOuterToOuterForces(
             const waterModel::InterWaterState & /*state*/,
             molsys::SimulationBox & /*simBox*/,
             physicalData::PhysicalData & /*data*/,
             const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
-            const molsys::CellList & /*cellList*/
-        ) override
-        {
-        }
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings & /*potentialSettings*/
+        ) override;
 
         void calculateHotspotSmoothingMMForces(
             const waterModel::InterWaterState & /*state*/,
             molsys::SimulationBox & /*simBox*/,
             physicalData::PhysicalData & /*data*/,
             const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
-            const molsys::CellList & /*cellList*/
-        ) override
-        {
-        }
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings & /*potentialSettings*/
+        ) override;
     };
+
+    void ExposedInterWaterStrategy::calculate(
+        const waterModel::InterWaterState & /*state*/,
+        molsys::SimulationBox & /*simBox*/,
+        physicalData::PhysicalData & /*data*/,
+        const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+        const molsys::CellList & /*cellList*/,
+        const PotentialSettings & /*potentialSettings*/
+    )
+    {
+    }
+
+    void ExposedInterWaterStrategy::calculateCoreToOuterForces(
+        const waterModel::InterWaterState & /*state*/,
+        molsys::SimulationBox & /*simBox*/,
+        physicalData::PhysicalData & /*data*/,
+        const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+        const molsys::CellList & /*cellList*/,
+        const PotentialSettings & /*potentialSettings*/
+    )
+    {
+    }
+
+    void ExposedInterWaterStrategy::calculateLayerToOuterForces(
+        const waterModel::InterWaterState & /*state*/,
+        molsys::SimulationBox & /*simBox*/,
+        physicalData::PhysicalData & /*data*/,
+        const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+        const molsys::CellList & /*cellList*/,
+        const PotentialSettings & /*potentialSettings*/
+    )
+    {
+    }
+
+    void ExposedInterWaterStrategy::calculateOuterToOuterForces(
+        const waterModel::InterWaterState & /*state*/,
+        molsys::SimulationBox & /*simBox*/,
+        physicalData::PhysicalData & /*data*/,
+        const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+        const molsys::CellList & /*cellList*/,
+        const PotentialSettings & /*potentialSettings*/
+    )
+    {
+    }
+
+    void ExposedInterWaterStrategy::calculateHotspotSmoothingMMForces(
+        const waterModel::InterWaterState & /*state*/,
+        molsys::SimulationBox & /*simBox*/,
+        physicalData::PhysicalData & /*data*/,
+        const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+        const molsys::CellList & /*cellList*/,
+        const PotentialSettings & /*potentialSettings*/
+    )
+    {
+    }
 
     molsys::SimulationBox makeHybridWaterBox()
     {
         constexpr WaterGeometry geometry{
-            .oh1   = 0.96,
-            .oh2   = 0.98,
-            .angle = 1.82
+            .oh1   = 0.96 * angstrom,
+            .oh2   = 0.98 * angstrom,
+            .angle = 1.82 * rad
         };
 
         molsys::SimulationBox   simBox;
-        molsys::OrthorhombicBox orthoBox{{15.0, 15.0, 15.0}};
+        molsys::OrthorhombicBox orthoBox{
+            {15.0 * angstrom, 15.0 * angstrom, 15.0 * angstrom}
+        };
         simBox.setBox(orthoBox, false);
         simBox.setWaterType(kWaterType);
 
         addWater(
             simBox,
-            {-5.8, -5.5, -5.5},
+            linalg::Vec3D{-5.8, -5.5, -5.5} * angstrom,
             geometry,
             molsys::HybridZone::CORE,
             false
         );
         addWater(
             simBox,
-            {-5.2, -3.5, -5.5},
+            linalg::Vec3D{-5.2, -3.5, -5.5} * angstrom,
             geometry,
             molsys::HybridZone::CORE,
             false,
@@ -385,14 +467,14 @@ namespace
         );
         addWater(
             simBox,
-            {-4.2, -5.2, -5.2},
+            linalg::Vec3D{-4.2, -5.2, -5.2} * angstrom,
             geometry,
             molsys::HybridZone::LAYER,
             false
         );
         addWater(
             simBox,
-            {-3.8, -3.2, -5.2},
+            linalg::Vec3D{-3.8, -3.2, -5.2} * angstrom,
             geometry,
             molsys::HybridZone::LAYER,
             false,
@@ -400,19 +482,19 @@ namespace
         );
         addWater(
             simBox,
-            {-1.8, -5.0, -5.0},
+            linalg::Vec3D{-1.8, -5.0, -5.0} * angstrom,
             geometry,
             molsys::HybridZone::SMOOTHING
         );
         addWater(
             simBox,
-            {-0.2, -4.8, -4.8},
+            linalg::Vec3D{-0.2, -4.8, -4.8} * angstrom,
             geometry,
             molsys::HybridZone::SMOOTHING
         );
         addWater(
             simBox,
-            {-1.0, -3.0, -5.0},
+            linalg::Vec3D{-1.0, -3.0, -5.0} * angstrom,
             geometry,
             molsys::HybridZone::SMOOTHING,
             true,
@@ -420,13 +502,13 @@ namespace
         );
         addWater(
             simBox,
-            {1.5, -4.6, -4.6},
+            linalg::Vec3D{1.5, -4.6, -4.6} * angstrom,
             geometry,
             molsys::HybridZone::OUTER
         );
         addWater(
             simBox,
-            {-3.5, -3.5, -3.5},
+            linalg::Vec3D{-3.5, -3.5, -3.5} * angstrom,
             geometry,
             molsys::HybridZone::OUTER,
             true,
@@ -437,19 +519,23 @@ namespace
     }
 
     molsys::CellList makeCellList(
-        molsys::SimulationBox    &simulationBox,
-        const WaterModelSettings &waterModelSettings
+        molsys::SimulationBox &simulationBox,
+        Settings              &settings
     )
     {
-        settings::GeneralSettings::activateCellList();
+        settings.generalSettings.activateCellListByUser();
 
         molsys::CellList cellList;
         cellList.setNumberOfCells(3);
         cellList.resizeCells();
-        cellList.setup(simulationBox);
-        cellList.updateCellList(simulationBox);
+        cellList.setup(simulationBox, kCutoff);
+        cellList
+            .updateCellList(simulationBox, kCutoff, settings.generalSettings);
         cellList.assignMoleculeHybridZoneIndices();
-        cellList.assignWaterMoleculeIndices(simulationBox, waterModelSettings);
+        cellList.assignWaterMoleculeIndices(
+            simulationBox,
+            settings.waterModelSettings
+        );
         return cellList;
     }
 
@@ -463,73 +549,89 @@ namespace
 
 TEST(IntraWater, FlexibleSpcModelsProduceFiniteConservativeForces)
 {
-    settings::HybridSettings::setSmoothingMethod(SmoothingMethod::HOTSPOT);
+    HybridSettings hybridSettings;
+    hybridSettings.set_smoothingByUser(SmoothingMethod::HOTSPOT);
 
-    waterModel::SPCFwIntraWater spcFw;
+    waterModel::SPCFwIntraWater spcFw{hybridSettings};
     expectIntraModelConservesForce(
         spcFw,
-        {.oh1   = spcFw.getEqOHDistance() + 0.04,
-         .oh2   = spcFw.getEqOHDistance() - 0.03,
-         .angle = spcFw.getEqHOHAngle() + 0.05}
+        {.oh1   = spcFw.getEqOHDistance() + 0.04 * angstrom,
+         .oh2   = spcFw.getEqOHDistance() - 0.03 * angstrom,
+         .angle = spcFw.getEqHOHAngle() + 0.05 * rad}
     );
 
-    waterModel::qSPCFwIntraWater qSpcFw;
+    waterModel::qSPCFwIntraWater qSpcFw{hybridSettings};
     expectIntraModelConservesForce(
         qSpcFw,
-        {.oh1   = qSpcFw.getEqOHDistance() + 0.03,
-         .oh2   = qSpcFw.getEqOHDistance() - 0.02,
-         .angle = qSpcFw.getEqHOHAngle() - 0.04}
+        {.oh1   = qSpcFw.getEqOHDistance() + 0.03 * angstrom,
+         .oh2   = qSpcFw.getEqOHDistance() - 0.02 * angstrom,
+         .angle = qSpcFw.getEqHOHAngle() - 0.04 * rad}
     );
 }
 
 TEST(IntraWater, MtrModelsProduceFiniteConservativeForces)
 {
-    waterModel::SPCMTRIntraWater spcMtr;
-    settings::HybridSettings::setSmoothingMethod(SmoothingMethod::HOTSPOT);
+    HybridSettings hybridSettings;
+    hybridSettings.set_smoothingByUser(SmoothingMethod::HOTSPOT);
+
+    waterModel::SPCMTRIntraWater spcMtr{hybridSettings};
     expectIntraModelConservesForce(
         spcMtr,
-        {.oh1 = 1.04, .oh2 = 0.97, .angle = 1.88}
+        {.oh1 = 1.04 * angstrom, .oh2 = 0.97 * angstrom, .angle = 1.88 * rad}
     );
-    EXPECT_DOUBLE_EQ(spcMtr.getEqOHDistance(), 1.0);
-    EXPECT_DOUBLE_EQ(spcMtr.getEqHHDistance(), 1.632993162);
+    EXPECT_DOUBLE_EQ(
+        spcMtr.getEqOHDistance().numerical_value_in(angstrom),
+        1.0
+    );
+    EXPECT_DOUBLE_EQ(
+        spcMtr.getEqHHDistance().numerical_value_in(angstrom),
+        1.632993162
+    );
 
-    waterModel::TIP3PMTRIntraWater tip3pMtr;
-    settings::HybridSettings::setSmoothingMethod(SmoothingMethod::EXACT);
+    waterModel::TIP3PMTRIntraWater tip3pMtr{hybridSettings};
+    hybridSettings.set_smoothingByUser(SmoothingMethod::EXACT);
     expectIntraModelConservesForce(
         tip3pMtr,
-        {.oh1 = 1.00, .oh2 = 0.93, .angle = 1.82}
+        {.oh1 = 1.00 * angstrom, .oh2 = 0.93 * angstrom, .angle = 1.82 * rad}
     );
-    EXPECT_DOUBLE_EQ(tip3pMtr.getEqOHDistance(), 0.9572);
-    EXPECT_DOUBLE_EQ(tip3pMtr.getEqHHDistance(), 1.5139);
+    EXPECT_DOUBLE_EQ(
+        tip3pMtr.getEqOHDistance().numerical_value_in(angstrom),
+        0.9572
+    );
+    EXPECT_DOUBLE_EQ(
+        tip3pMtr.getEqHHDistance().numerical_value_in(angstrom),
+        1.5139
+    );
 }
 
 TEST(IntraWater, SpcModelsRejectDegenerateGeometry)
 {
-    settings::HybridSettings::setSmoothingMethod(SmoothingMethod::HOTSPOT);
+    HybridSettings hybridSettings;
+    hybridSettings.set_smoothingByUser(SmoothingMethod::HOTSPOT);
 
-    waterModel::SPCFwIntraWater  spcFw;
-    waterModel::qSPCFwIntraWater qSpcFw;
+    waterModel::SPCFwIntraWater  spcFw{hybridSettings};
+    waterModel::qSPCFwIntraWater qSpcFw{hybridSettings};
 
     // a hydrogen on top of the oxygen: the bond force divides by a zero
     // distance
     expectDegenerateGeometryThrows(
         spcFw,
-        {.oh1 = 0.0, .oh2 = 1.0, .angle = 1.9},
+        {.oh1 = 0.0 * angstrom, .oh2 = 1.0 * angstrom, .angle = 1.9 * rad},
         "O-H1 distance"
     );
     expectDegenerateGeometryThrows(
         spcFw,
-        {.oh1 = 1.0, .oh2 = 0.0, .angle = 1.9},
+        {.oh1 = 1.0 * angstrom, .oh2 = 0.0 * angstrom, .angle = 1.9 * rad},
         "O-H2 distance"
     );
     expectDegenerateGeometryThrows(
         qSpcFw,
-        {.oh1 = 0.0, .oh2 = 1.0, .angle = 1.9},
+        {.oh1 = 0.0 * angstrom, .oh2 = 1.0 * angstrom, .angle = 1.9 * rad},
         "O-H1 distance"
     );
     expectDegenerateGeometryThrows(
         qSpcFw,
-        {.oh1 = 1.0, .oh2 = 0.0, .angle = 1.9},
+        {.oh1 = 1.0 * angstrom, .oh2 = 0.0 * angstrom, .angle = 1.9 * rad},
         "O-H2 distance"
     );
 
@@ -537,228 +639,252 @@ TEST(IntraWater, SpcModelsRejectDegenerateGeometry)
     // different bond lengths): the angle force divides by sin(angle) = 0
     expectDegenerateGeometryThrows(
         spcFw,
-        {.oh1 = 1.0, .oh2 = 1.0, .angle = 0.0},
+        {.oh1 = 1.0 * angstrom, .oh2 = 1.0 * angstrom, .angle = 0.0 * rad},
         "H-O-H angle"
     );
     expectDegenerateGeometryThrows(
         spcFw,
-        {.oh1 = 1.0, .oh2 = 0.5, .angle = 0.0},
+        {.oh1 = 1.0 * angstrom, .oh2 = 0.5 * angstrom, .angle = 0.0 * rad},
         "H-O-H angle"
     );
     expectDegenerateGeometryThrows(
         qSpcFw,
-        {.oh1 = 1.0, .oh2 = 1.0, .angle = 0.0},
+        {.oh1 = 1.0 * angstrom, .oh2 = 1.0 * angstrom, .angle = 0.0 * rad},
         "H-O-H angle"
     );
 }
 
 TEST(IntraWater, SpcModelsStayFiniteNextToTheDegenerateGeometries)
 {
-    settings::HybridSettings::setSmoothingMethod(SmoothingMethod::HOTSPOT);
+    HybridSettings hybridSettings;
+    hybridSettings.set_smoothingByUser(SmoothingMethod::HOTSPOT);
 
     // a linear molecule is not degenerate: sin(pi) does not vanish in floating
     // point and the cross product is exactly zero
-    waterModel::SPCFwIntraWater spcFw;
+    waterModel::SPCFwIntraWater spcFw{hybridSettings};
     expectFiniteAndConservative(
         spcFw,
-        {.oh1 = 1.04, .oh2 = 0.97, .angle = std::numbers::pi}
+        {.oh1   = 1.04 * angstrom,
+         .oh2   = 0.97 * angstrom,
+         .angle = std::numbers::pi * rad}
     );
 
     // a tiny but non-zero angle and a very short bond are finite as well
     expectFiniteAndConservative(
         spcFw,
-        {.oh1 = 1.04, .oh2 = 0.97, .angle = 1.0e-6}
+        {.oh1 = 1.04 * angstrom, .oh2 = 0.97 * angstrom, .angle = 1.0e-6 * rad}
     );
     expectFiniteAndConservative(
         spcFw,
-        {.oh1 = 1.0e-6, .oh2 = 0.97, .angle = 1.9}
+        {.oh1 = 1.0e-6 * angstrom, .oh2 = 0.97 * angstrom, .angle = 1.9 * rad}
     );
 }
 
 TEST(IntraWater, MtrModelsRejectDegenerateGeometry)
 {
-    settings::HybridSettings::setSmoothingMethod(SmoothingMethod::HOTSPOT);
+    HybridSettings hybridSettings;
+    hybridSettings.set_smoothingByUser(SmoothingMethod::HOTSPOT);
 
-    waterModel::SPCMTRIntraWater   spcMtr;
-    waterModel::TIP3PMTRIntraWater tip3pMtr;
+    waterModel::SPCMTRIntraWater   spcMtr{hybridSettings};
+    waterModel::TIP3PMTRIntraWater tip3pMtr{hybridSettings};
 
     expectDegenerateGeometryThrows(
         spcMtr,
-        {.oh1 = 0.0, .oh2 = 1.0, .angle = 1.9},
+        {.oh1 = 0.0 * angstrom, .oh2 = 1.0 * angstrom, .angle = 1.9 * rad},
         "O-H1 distance"
     );
     expectDegenerateGeometryThrows(
         spcMtr,
-        {.oh1 = 1.0, .oh2 = 0.0, .angle = 1.9},
+        {.oh1 = 1.0 * angstrom, .oh2 = 0.0 * angstrom, .angle = 1.9 * rad},
         "O-H2 distance"
     );
     expectDegenerateGeometryThrows(
         tip3pMtr,
-        {.oh1 = 0.0, .oh2 = 1.0, .angle = 1.9},
+        {.oh1 = 0.0 * angstrom, .oh2 = 1.0 * angstrom, .angle = 1.9 * rad},
         "O-H1 distance"
     );
     expectDegenerateGeometryThrows(
         tip3pMtr,
-        {.oh1 = 1.0, .oh2 = 0.0, .angle = 1.9},
+        {.oh1 = 1.0 * angstrom, .oh2 = 0.0 * angstrom, .angle = 1.9 * rad},
         "O-H2 distance"
     );
 
     // equal bond lengths and angle 0 put the two hydrogens on top of each other
     expectDegenerateGeometryThrows(
         spcMtr,
-        {.oh1 = 1.0, .oh2 = 1.0, .angle = 0.0},
+        {.oh1 = 1.0 * angstrom, .oh2 = 1.0 * angstrom, .angle = 0.0 * rad},
         "H-H distance"
     );
     expectDegenerateGeometryThrows(
         tip3pMtr,
-        {.oh1 = 0.9, .oh2 = 0.9, .angle = 0.0},
+        {.oh1 = 0.9 * angstrom, .oh2 = 0.9 * angstrom, .angle = 0.0 * rad},
         "H-H distance"
     );
 }
 
 TEST(IntraWater, MtrModelsStayFiniteNextToTheDegenerateGeometries)
 {
-    settings::HybridSettings::setSmoothingMethod(SmoothingMethod::HOTSPOT);
+    HybridSettings hybridSettings;
+    hybridSettings.set_smoothingByUser(SmoothingMethod::HOTSPOT);
 
-    waterModel::SPCMTRIntraWater spcMtr;
+    waterModel::SPCMTRIntraWater spcMtr{hybridSettings};
 
     // angle 0 with different bond lengths: the hydrogens are apart (no divisor
     // vanishes)
     expectFiniteAndConservative(
         spcMtr,
-        {.oh1 = 1.04, .oh2 = 0.97, .angle = 0.0}
+        {.oh1 = 1.04 * angstrom, .oh2 = 0.97 * angstrom, .angle = 0.0 * rad}
     );
     // a linear molecule
     expectFiniteAndConservative(
         spcMtr,
-        {.oh1 = 1.04, .oh2 = 0.97, .angle = std::numbers::pi}
+        {.oh1   = 1.04 * angstrom,
+         .oh2   = 0.97 * angstrom,
+         .angle = std::numbers::pi * rad}
     );
 }
 
 TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
 {
-    settings::PotentialSettings::setCoulombRadiusCutOff(kCutOff);
-    pot::CoulombPotential::setCoulombRadiusCutOff(kCutOff);
-    pot::CoulombPotential::setCoulombEnergyCutOff(0.0);
-    pot::CoulombPotential::setCoulombForceCutOff(0.0);
+    PotentialSettings potentialSettings;
+    potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
+    PotentialSettingsUtils::setEnergyCutoff(potentialSettings, 0.0 / angstrom);
+    PotentialSettingsUtils::setForceCutoff(potentialSettings, 0.0 / angstrom2);
 
     molsys::SimulationBox   simBox;
-    molsys::OrthorhombicBox orthoBox{{15.0, 15.0, 15.0}};
+    molsys::OrthorhombicBox orthoBox{
+        {15.0 * angstrom, 15.0 * angstrom, 15.0 * angstrom}
+    };
     simBox.setBox(orthoBox, false);
 
     molsys::Atom atom1;
-    atom1.setPosition({0.0, 0.0, 0.0});
-    atom1.setPartialCharge(-0.8);
-    atom1.setQMCharge(-0.9);
+    atom1.setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom1.setPartialCharge(-0.8 * elementary_charge);
+    atom1.setQMCharge(-0.9 * elementary_charge);
     atom1.setForceToZero();
 
     molsys::Atom atom2;
-    atom2.setPosition({1.2, 0.1, 0.0});
-    atom2.setPartialCharge(0.4);
-    atom2.setQMCharge(0.45);
+    atom2.setPosition(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
+    atom2.setPartialCharge(0.4 * elementary_charge);
+    atom2.setQMCharge(0.45 * elementary_charge);
     atom2.setForceToZero();
 
     const auto coulomb =
-        std::make_shared<pot::CoulombShiftedPotential>(kCutOff);
+        std::make_shared<pot::CoulombShiftedPotential>(potentialSettings);
     const pot::LennardJonesPair nonCoulomb(
-        kCutOff,
-        LJParams{.c6 = -1.0, .c12 = 1.0}
+        kCutoff,
+        LJParams{
+            .c6  = -1.0 * kcal_per_mol * angstrom6,
+            .c12 = 1.0 * kcal_per_mol * angstrom12
+        }
     );
-    ExposedInterWaterStrategy strategy;
 
-    EXPECT_DOUBLE_EQ(nonCoulomb.get_radialCutoff(), kCutOff);
+    HybridSettings            hybridSettings;
+    ExposedInterWaterStrategy strategy{hybridSettings};
 
-    double coulombEnergy    = 0.0;
-    double nonCoulombEnergy = 0.0;
+    EXPECT_DOUBLE_EQ(
+        nonCoulomb.get_radialCutoff().numerical_value_in(angstrom),
+        kCutoff.numerical_value_in(angstrom)
+    );
+
+    EnergyPerMol coulombEnergy    = EnergyPerMol::zero();
+    EnergyPerMol nonCoulombEnergy = EnergyPerMol::zero();
     strategy.calculateSingleInteraction<pot::MMChargeTag, pot::MMChargeTag>(
         atom1,
         atom2,
         coulomb,
-        kCutOff * kCutOff,
+        kCutoff * kCutoff,
         simBox.getBox(),
         nonCoulomb,
         coulombEnergy,
         nonCoulombEnergy
     );
 
-    EXPECT_NE(coulombEnergy, 0.0);
-    EXPECT_NE(nonCoulombEnergy, 0.0);
+    EXPECT_NE(coulombEnergy, EnergyPerMol::zero());
+    EXPECT_NE(nonCoulombEnergy, EnergyPerMol::zero());
     EXPECT_EQ(atom1.getForce(), -atom2.getForce());
 
     atom1.setForceToZero();
     atom2.setForceToZero();
-    settings::HybridSettings::setUseQMCharges(true);
-    coulombEnergy = 0.0;
+    hybridSettings.set_useQMChargesByUser(true);
+    coulombEnergy = EnergyPerMol::zero();
     strategy
         .calculateSingleCoulombInteraction<pot::QMChargeTag, pot::MMChargeTag>(
             atom1,
             atom2,
             coulomb,
-            kCutOff * kCutOff,
+            kCutoff * kCutoff,
             simBox.getBox(),
             coulombEnergy
         );
-    EXPECT_NE(coulombEnergy, 0.0);
+    EXPECT_NE(coulombEnergy, EnergyPerMol::zero());
     EXPECT_EQ(atom1.getForce(), -atom2.getForce());
-    EXPECT_DOUBLE_EQ(strategy.getPartialCharge<pot::QMChargeTag>(atom1), -0.9);
+    EXPECT_DOUBLE_EQ(
+        strategy.getPartialCharge<pot::QMChargeTag>(atom1).numerical_value_in(
+            elementary_charge
+        ),
+        -0.9
+    );
 
     atom1.setForceToZero();
     atom2.setForceToZero();
-    coulombEnergy    = 0.0;
-    nonCoulombEnergy = 0.0;
+    coulombEnergy    = EnergyPerMol::zero();
+    nonCoulombEnergy = EnergyPerMol::zero();
     strategy
         .calculateSingleInteractionOneWay<pot::MMChargeTag, pot::QMChargeTag>(
             atom1,
             atom2,
             coulomb,
-            kCutOff * kCutOff,
+            kCutoff * kCutoff,
             simBox.getBox(),
             nonCoulomb,
             coulombEnergy,
             nonCoulombEnergy
         );
-    EXPECT_NE(atom1.getForce(), linalg::Vec3D{});
-    EXPECT_EQ(atom2.getForce(), linalg::Vec3D{});
+    EXPECT_NE(atom1.getForce(), Force3D::zero());
+    EXPECT_EQ(atom2.getForce(), Force3D::zero());
 
-    settings::HybridSettings::setUseQMCharges(false);
-    EXPECT_DOUBLE_EQ(strategy.getPartialCharge<pot::QMChargeTag>(atom1), -0.8);
-    EXPECT_DOUBLE_EQ(strategy.getPartialCharge<pot::MMChargeTag>(atom2), 0.4);
-}
-
-TEST(InterWater, DefaultStrategyIsInert)
-{
-    molsys::SimulationBox      simBox;
-    physicalData::PhysicalData data;
-    molsys::CellList           cellList;
-    const auto                 coulomb =
-        std::make_shared<pot::CoulombShiftedPotential>(kCutOff);
-
-    waterModel::InterWater interWater;
-    interWater.calculate(simBox, data, coulomb, cellList);
-    interWater.calculateQMMMForces(simBox, data, coulomb, cellList);
-    interWater
-        .calculateHotspotSmoothingMMForces(simBox, data, coulomb, cellList);
-
-    EXPECT_DOUBLE_EQ(data.getCoulombEnergy(), 0.0);
-    EXPECT_DOUBLE_EQ(data.getNonCoulombEnergy(), 0.0);
+    hybridSettings.set_useQMChargesByUser(false);
+    EXPECT_DOUBLE_EQ(
+        strategy.getPartialCharge<pot::QMChargeTag>(atom1).numerical_value_in(
+            elementary_charge
+        ),
+        -0.8
+    );
+    EXPECT_DOUBLE_EQ(
+        strategy.getPartialCharge<pot::MMChargeTag>(atom2).numerical_value_in(
+            elementary_charge
+        ),
+        0.4
+    );
 }
 
 TEST(InterWater, NonOxygenOnlyStateInitializesEveryPair)
 {
-    settings::PotentialSettings::setCoulombRadiusCutOff(kCutOff);
-    settings::PotentialSettings::setNonCoulombRadiusCutOff(kCutOff);
+    Settings settings;
+    settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(kCutoff);
+    settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
 
     auto oxygenOxygen = std::make_unique<pot::LennardJonesPair>(
-        kCutOff,
-        LJParams{.c6 = -1.0, .c12 = 1.0}
+        kCutoff,
+        LJParams{
+            .c6  = -1.0 * kcal_per_mol * angstrom6,
+            .c12 = 1.0 * kcal_per_mol * angstrom12
+        }
     );
     auto oxygenHydrogen = std::make_unique<pot::LennardJonesPair>(
-        kCutOff,
-        LJParams{.c6 = -1.0, .c12 = 1.0}
+        kCutoff,
+        LJParams{
+            .c6  = -1.0 * kcal_per_mol * angstrom6,
+            .c12 = 1.0 * kcal_per_mol * angstrom12
+        }
     );
     auto hydrogenHydrogen = std::make_unique<pot::LennardJonesPair>(
-        kCutOff,
-        LJParams{.c6 = -1.0, .c12 = 1.0}
+        kCutoff,
+        LJParams{
+            .c6  = -1.0 * kcal_per_mol * angstrom6,
+            .c12 = 1.0 * kcal_per_mol * angstrom12
+        }
     );
     const auto *oxygenOxygenView     = oxygenOxygen.get();
     const auto *oxygenHydrogenView   = oxygenHydrogen.get();
@@ -770,110 +896,528 @@ TEST(InterWater, NonOxygenOnlyStateInitializesEveryPair)
     state.nonCoulombPairOH     = std::move(oxygenHydrogen);
     state.nonCoulombPairHH     = std::move(hydrogenHydrogen);
 
+    HybridSettings         hybridSettings;
     waterModel::InterWater interWater(
         std::move(state),
-        std::make_unique<waterModel::InterWaterStrategyNull>()
+        std::make_unique<waterModel::InterWaterStrategyBruteForce>(
+            hybridSettings
+        ),
+        settings.potentialSettings
     );
     waterModel::InterWater nullPairs(
         waterModel::InterWaterState{},
-        std::make_unique<waterModel::InterWaterStrategyNull>()
+        std::make_unique<waterModel::InterWaterStrategyCellList>(hybridSettings
+        ),
+        settings.potentialSettings
     );
     molsys::SimulationBox      simBox;
     physicalData::PhysicalData physicalData;
     molsys::CellList           cellList;
-    const auto                 coulomb =
-        std::make_shared<pot::CoulombShiftedPotential>(kCutOff);
+    const auto coulomb = std::make_shared<pot::CoulombShiftedPotential>(
+        settings.potentialSettings
+    );
 
-    interWater.calculate(simBox, physicalData, coulomb, cellList);
-    nullPairs.calculate(simBox, physicalData, coulomb, cellList);
+    interWater.calculate(
+        simBox,
+        physicalData,
+        coulomb,
+        cellList,
+        settings.potentialSettings
+    );
+    nullPairs.calculate(
+        simBox,
+        physicalData,
+        coulomb,
+        cellList,
+        settings.potentialSettings
+    );
 
-    EXPECT_DOUBLE_EQ(oxygenOxygenView->get_radialCutoff(), kCutOff);
-    EXPECT_DOUBLE_EQ(oxygenHydrogenView->get_radialCutoff(), kCutOff);
-    EXPECT_DOUBLE_EQ(hydrogenHydrogenView->get_radialCutoff(), kCutOff);
-    EXPECT_TRUE(std::isfinite(oxygenOxygenView->get_energyCutoff()));
-    EXPECT_TRUE(std::isfinite(oxygenHydrogenView->get_energyCutoff()));
-    EXPECT_TRUE(std::isfinite(hydrogenHydrogenView->get_energyCutoff()));
-    EXPECT_DOUBLE_EQ(physicalData.getCoulombEnergy(), 0.0);
-    EXPECT_DOUBLE_EQ(physicalData.getNonCoulombEnergy(), 0.0);
+    EXPECT_DOUBLE_EQ(
+        oxygenOxygenView->get_radialCutoff().numerical_value_in(angstrom),
+        kCutoff.numerical_value_in(angstrom)
+    );
+    EXPECT_DOUBLE_EQ(
+        oxygenHydrogenView->get_radialCutoff().numerical_value_in(angstrom),
+        kCutoff.numerical_value_in(angstrom)
+    );
+    EXPECT_DOUBLE_EQ(
+        hydrogenHydrogenView->get_radialCutoff().numerical_value_in(angstrom),
+        kCutoff.numerical_value_in(angstrom)
+    );
+    EXPECT_TRUE(isfinite(oxygenOxygenView->get_energyCutoff()));
+    EXPECT_TRUE(isfinite(oxygenHydrogenView->get_energyCutoff()));
+    EXPECT_TRUE(isfinite(hydrogenHydrogenView->get_energyCutoff()));
+    EXPECT_DOUBLE_EQ(
+        physicalData.get_coulombEnergy().numerical_value_in(kcal_per_mol),
+        0.0
+    );
+    EXPECT_DOUBLE_EQ(
+        physicalData.get_nonCoulombEnergy().numerical_value_in(kcal_per_mol),
+        0.0
+    );
+}
+
+TEST(InterWater, UsesWaterSpecificNonCoulombCutoffRadius)
+{
+    const Distance generalCutoff = kCutoff;
+    const Distance waterCutoff   = 0.5 * kCutoff;
+
+    Settings settings;
+    settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
+    settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(generalCutoff);
+    settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(
+        waterCutoff
+    );
+
+    const LJParams params{
+        .c6  = -1.0 * kcal_per_mol * angstrom6,
+        .c12 = 1.0 * kcal_per_mol * angstrom12
+    };
+
+    auto oxygenOxygen =
+        std::make_unique<pot::LennardJonesPair>(generalCutoff, params);
+    auto oxygenHydrogen =
+        std::make_unique<pot::LennardJonesPair>(generalCutoff, params);
+    const auto *oxygenOxygenView   = oxygenOxygen.get();
+    const auto *oxygenHydrogenView = oxygenHydrogen.get();
+
+    waterModel::InterWaterState state;
+    state.oxygenOnlyNonCoulomb = true;
+    state.nonCoulombPairOO     = std::move(oxygenOxygen);
+    state.nonCoulombPairOH     = std::move(oxygenHydrogen);
+
+    HybridSettings         hybridSettings;
+    waterModel::InterWater interWater(
+        std::move(state),
+        std::make_unique<waterModel::InterWaterStrategyBruteForce>(
+            hybridSettings
+        ),
+        settings.potentialSettings
+    );
+    molsys::SimulationBox      simBox;
+    physicalData::PhysicalData physicalData;
+    molsys::CellList           cellList;
+    const auto coulomb = std::make_shared<pot::CoulombShiftedPotential>(
+        settings.potentialSettings
+    );
+
+    interWater.calculate(
+        simBox,
+        physicalData,
+        coulomb,
+        cellList,
+        settings.potentialSettings
+    );
+
+    // the oxygen-oxygen pair follows the water specific radius ...
+    EXPECT_DOUBLE_EQ(
+        oxygenOxygenView->get_radialCutoff().numerical_value_in(angstrom),
+        waterCutoff.numerical_value_in(angstrom)
+    );
+    // ... and not the general non-Coulomb radius
+    EXPECT_NE(
+        oxygenOxygenView->get_radialCutoff().numerical_value_in(angstrom),
+        generalCutoff.numerical_value_in(angstrom)
+    );
+    // pairs that are not updated in oxygen-only mode keep their cutoff
+    EXPECT_DOUBLE_EQ(
+        oxygenHydrogenView->get_radialCutoff().numerical_value_in(angstrom),
+        generalCutoff.numerical_value_in(angstrom)
+    );
 }
 
 TEST(InterWater, BruteForceAndCellListStrategiesExerciseHybridWaterRegions)
 {
-    settings::GeneralSettings::setJobtype(JobType::QMMM_MD);
-    settings::HybridSettings::setUseQMCharges(true);
-    settings::PotentialSettings::setCoulombRadiusCutOff(kCutOff);
-    settings::PotentialSettings::setNonCoulombRadiusCutOff(kCutOff);
-    pot::CoulombPotential::setCoulombRadiusCutOff(kCutOff);
-    pot::CoulombPotential::setCoulombEnergyCutOff(0.0);
-    pot::CoulombPotential::setCoulombForceCutOff(0.0);
-    WaterModelSettings waterModelSettings;
-    waterModelSettings.setWaterInterModelByUser(WaterInterModel::SPC);
+    Settings settings;
+    settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
+    settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(kCutoff);
+    settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
+    settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+    settings.hybridSettings.set_useQMChargesByUser(true);
+    settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
+    PotentialSettingsUtils::setEnergyCutoff(
+        settings.potentialSettings,
+        0.0 / angstrom
+    );
+    PotentialSettingsUtils::setForceCutoff(
+        settings.potentialSettings,
+        0.0 / angstrom2
+    );
+    settings.waterModelSettings.set_waterInterModelByUser(WaterInterModel::SPC);
 
-    const auto coulomb =
-        std::make_shared<pot::CoulombShiftedPotential>(kCutOff);
+    const auto coulomb = std::make_shared<pot::CoulombShiftedPotential>(
+        settings.potentialSettings
+    );
 
     auto                       simBoxBruteForce = makeHybridWaterBox();
     molsys::CellList           unusedCellList;
     physicalData::PhysicalData bruteForceData;
     waterModel::InterWater     bruteForce(
         waterModel::makeInterWaterState<waterModel::SPCInterParam>(),
-        std::make_unique<waterModel::InterWaterStrategyBruteForce>()
+        std::make_unique<waterModel::InterWaterStrategyBruteForce>(
+            settings.hybridSettings
+        ),
+        settings.potentialSettings
     );
 
-    bruteForce
-        .calculate(simBoxBruteForce, bruteForceData, coulomb, unusedCellList);
+    bruteForce.calculate(
+        simBoxBruteForce,
+        bruteForceData,
+        coulomb,
+        unusedCellList,
+        settings.potentialSettings
+    );
     resetForces(simBoxBruteForce);
     bruteForce.calculateQMMMForces(
         simBoxBruteForce,
         bruteForceData,
         coulomb,
-        unusedCellList
+        unusedCellList,
+        settings.potentialSettings
     );
     bruteForce.calculateHotspotSmoothingMMForces(
         simBoxBruteForce,
         bruteForceData,
         coulomb,
-        unusedCellList
+        unusedCellList,
+        settings.potentialSettings
     );
 
-    waterModelSettings.setWaterInterModelByUser(WaterInterModel::SPC_E);
+    settings.waterModelSettings.set_waterInterModelByUser(
+        WaterInterModel::SPC_E
+    );
     auto simBoxCellList = makeHybridWaterBox();
-    auto cellList       = makeCellList(simBoxCellList, waterModelSettings);
+    auto cellList       = makeCellList(simBoxCellList, settings);
     physicalData::PhysicalData cellListData;
     waterModel::InterWater     cellListWater(
         waterModel::makeInterWaterState<waterModel::SPCEInterParam>(),
-        std::make_unique<waterModel::InterWaterStrategyCellList>()
+        std::make_unique<waterModel::InterWaterStrategyCellList>(
+            settings.hybridSettings
+        ),
+        settings.potentialSettings
     );
 
-    cellListWater.calculate(simBoxCellList, cellListData, coulomb, cellList);
+    cellListWater.calculate(
+        simBoxCellList,
+        cellListData,
+        coulomb,
+        cellList,
+        settings.potentialSettings
+    );
     resetForces(simBoxCellList);
-    cellListWater
-        .calculateQMMMForces(simBoxCellList, cellListData, coulomb, cellList);
+    cellListWater.calculateQMMMForces(
+        simBoxCellList,
+        cellListData,
+        coulomb,
+        cellList,
+        settings.potentialSettings
+    );
     cellListWater.calculateHotspotSmoothingMMForces(
         simBoxCellList,
         cellListData,
         coulomb,
-        cellList
+        cellList,
+        settings.potentialSettings
     );
 
-    EXPECT_TRUE(std::isfinite(bruteForceData.getCoulombEnergy()));
-    EXPECT_TRUE(std::isfinite(bruteForceData.getNonCoulombEnergy()));
-    EXPECT_TRUE(std::isfinite(cellListData.getCoulombEnergy()));
-    EXPECT_TRUE(std::isfinite(cellListData.getNonCoulombEnergy()));
+    EXPECT_TRUE(isfinite(bruteForceData.get_coulombEnergy()));
+    EXPECT_TRUE(isfinite(bruteForceData.get_nonCoulombEnergy()));
+    EXPECT_TRUE(isfinite(cellListData.get_coulombEnergy()));
+    EXPECT_TRUE(isfinite(cellListData.get_nonCoulombEnergy()));
+}
+
+namespace
+{
+    /**
+     * @brief 64 waters on a jittered 4x4x4 grid that fills the periodic box,
+     * so that pairs sit in different cells and across the periodic boundary;
+     * the hybrid zones cycle through all four types, the core and layer waters
+     * are not active; with mixMolTypes every third molecule has moltype 2
+     */
+    molsys::SimulationBox makeSpreadWaterBox(bool mixMolTypes)
+    {
+        constexpr WaterGeometry geometry{
+            .oh1   = 0.96 * angstrom,
+            .oh2   = 0.98 * angstrom,
+            .angle = 1.82 * rad
+        };
+
+        constexpr int  perAxis = 4;
+        constexpr auto length  = 15.0 * angstrom;
+        constexpr auto spacing = length / perAxis;
+
+        molsys::SimulationBox   simBox;
+        molsys::OrthorhombicBox orthoBox{{length, length, length}};
+        simBox.setBox(orthoBox, false);
+        simBox.setWaterType(kWaterType);
+
+        const std::array zones = {
+            molsys::HybridZone::CORE,
+            molsys::HybridZone::LAYER,
+            molsys::HybridZone::SMOOTHING,
+            molsys::HybridZone::OUTER
+        };
+
+        int index = 0;
+        for (int ix = 0; ix < perAxis; ++ix)
+        {
+            for (int iy = 0; iy < perAxis; ++iy)
+            {
+                for (int iz = 0; iz < perAxis; ++iz)
+                {
+                    const auto jitter = [index](double phase)
+                    { return 0.4 * std::sin((7.0 * index) + phase); };
+
+                    const Pos3D origin = {
+                        (-0.5 * length) + (spacing * (ix + 0.5)) +
+                            jitter(0.0) * angstrom,
+                        (-0.5 * length) + (spacing * (iy + 0.5)) +
+                            jitter(1.0) * angstrom,
+                        (-0.5 * length) + (spacing * (iz + 0.5)) +
+                            jitter(2.0) * angstrom
+                    };
+
+                    const auto zone = zones.at(static_cast<size_t>(index) % 4);
+                    const auto active = zone == molsys::HybridZone::SMOOTHING ||
+                                        zone == molsys::HybridZone::OUTER;
+
+                    const auto molType = (mixMolTypes && index % 3 == 0)
+                                             ? MolType{2}
+                                             : kWaterType;
+
+                    addWater(simBox, origin, geometry, zone, active, molType);
+                    ++index;
+                }
+            }
+        }
+
+        return simBox;
+    }
+}   // namespace
+
+namespace
+{
+    struct StrategyResult
+    {
+        EnergyPerMol         coulombEnergy{};
+        EnergyPerMol         nonCoulombEnergy{};
+        std::vector<Force3D> forces;
+    };
+
+    std::vector<Force3D> collectForces(molsys::SimulationBox &simulationBox)
+    {
+        auto forces = std::vector<Force3D>();
+
+        for (const auto &molecule : simulationBox.getMolecules())
+        {
+            for (const auto &atom : molecule.getAtoms())
+            {
+                forces.push_back(atom->getForce());
+            }
+        }
+
+        return forces;
+    }
+
+    /**
+     * @brief runs one inter water strategy over the hybrid water box and
+     * returns the energies and the forces after the given stage
+     */
+    template <typename Strategy>
+    StrategyResult runInterWater(int stage, bool spread, Settings settings)
+    {
+        settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+        const HybridSettings hybridSettings;
+        settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
+        settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
+        settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(
+            kCutoff
+        );
+        PotentialSettingsUtils::setEnergyCutoff(
+            settings.potentialSettings,
+            0.0 / angstrom
+        );
+        PotentialSettingsUtils::setForceCutoff(
+            settings.potentialSettings,
+            0.0 / angstrom2
+        );
+
+        settings.waterModelSettings.set_waterInterModelByUser(
+            WaterInterModel::SPC
+        );
+
+        const auto coulomb = std::make_shared<pot::CoulombShiftedPotential>(
+            settings.potentialSettings
+        );
+
+        auto simulationBox =
+            spread ? makeSpreadWaterBox(false) : makeHybridWaterBox();
+        molsys::CellList           cellList;
+        physicalData::PhysicalData physicalData;
+
+        if constexpr (std::is_same_v<
+                          Strategy,
+                          waterModel::InterWaterStrategyCellList>)
+        {
+            cellList = makeCellList(simulationBox, settings);
+        }
+
+        waterModel::InterWater water(
+            waterModel::makeInterWaterState<waterModel::SPCInterParam>(),
+            std::make_unique<Strategy>(hybridSettings),
+            settings.potentialSettings
+        );
+
+        water.calculate(
+            simulationBox,
+            physicalData,
+            coulomb,
+            cellList,
+            settings.potentialSettings
+        );
+
+        if (stage >= 1)
+        {
+            resetForces(simulationBox);
+            water.calculateQMMMForces(
+                simulationBox,
+                physicalData,
+                coulomb,
+                cellList,
+                settings.potentialSettings
+            );
+        }
+
+        if (stage >= 2)
+        {
+            water.calculateHotspotSmoothingMMForces(
+                simulationBox,
+                physicalData,
+                coulomb,
+                cellList,
+                settings.potentialSettings
+            );
+        }
+
+        return {
+            .coulombEnergy    = physicalData.get_coulombEnergy(),
+            .nonCoulombEnergy = physicalData.get_nonCoulombEnergy(),
+            .forces           = collectForces(simulationBox)
+        };
+    }
+
+    void expectSameResult(
+        const StrategyResult &bruteForce,
+        const StrategyResult &cellList,
+        const std::string    &stage
+    )
+    {
+        EXPECT_NEAR(
+            bruteForce.coulombEnergy.numerical_value_in(kcal_per_mol),
+            cellList.coulombEnergy.numerical_value_in(kcal_per_mol),
+            1e-9
+        ) << stage;
+        EXPECT_NEAR(
+            bruteForce.nonCoulombEnergy.numerical_value_in(kcal_per_mol),
+            cellList.nonCoulombEnergy.numerical_value_in(kcal_per_mol),
+            1e-9
+        ) << stage;
+
+        ASSERT_EQ(bruteForce.forces.size(), cellList.forces.size()) << stage;
+
+        for (size_t i = 0; i < bruteForce.forces.size(); ++i)
+        {
+            for (size_t axis = 0; axis < 3; ++axis)
+            {
+                EXPECT_NEAR(
+                    bruteForce.forces[i][axis].numerical_value_in(
+                        kcal_per_mol / angstrom
+                    ),
+                    cellList.forces[i][axis].numerical_value_in(
+                        kcal_per_mol / angstrom
+                    ),
+                    1e-8
+                ) << stage
+                  << ", atom " << i << ", axis " << axis;
+            }
+        }
+    }
+}   // namespace
+
+/**
+ * @brief with the same water model the brute force and the cell list strategy
+ * must give the same energies and forces, for the water-water interaction, the
+ * QM/MM forces and the hotspot smoothing forces
+ */
+TEST(InterWater, BruteForceAndCellListGiveTheSameEnergiesAndForces)
+{
+    const std::array<std::pair<int, std::string>, 3> stages = {
+        std::pair{0, std::string("water-water")},
+        std::pair{1, std::string("QM/MM forces")},
+        std::pair{2, std::string("hotspot smoothing")},
+    };
+
+    Settings settings;
+    // the small box has all waters in one or two cells; the spread box has
+    // pairs in neighbouring cells and across the periodic boundary
+    for (const auto spread : {false, true})
+    {
+        for (const auto &[stage, stageName] : stages)
+        {
+            const auto name =
+                std::string(spread ? "spread box, " : "small box, ") +
+                stageName;
+
+            const auto bruteForce =
+                runInterWater<waterModel::InterWaterStrategyBruteForce>(
+                    stage,
+                    spread,
+                    settings
+                );
+            const auto cellList =
+                runInterWater<waterModel::InterWaterStrategyCellList>(
+                    stage,
+                    spread,
+                    settings
+                );
+
+            // the comparison is only meaningful if the waters interact
+            EXPECT_NE(bruteForce.coulombEnergy, EnergyPerMol::zero()) << name;
+            EXPECT_NE(bruteForce.nonCoulombEnergy, EnergyPerMol::zero())
+                << name;
+
+            Force largestForce = Force::zero();
+            for (const auto &force : bruteForce.forces)
+            {
+                largestForce = mstd::max(largestForce, mstd::abs(force[0]));
+            }
+            EXPECT_GT(
+                largestForce.numerical_value_in(kcal_per_mol / angstrom),
+                1e-3
+            ) << name;
+
+            expectSameResult(bruteForce, cellList, name);
+        }
+    }
 }
 
 TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
 {
-    settings::PotentialSettings::setCoulombRadiusCutOff(kCutOff);
-    pot::CoulombPotential::setCoulombRadiusCutOff(kCutOff);
-    pot::CoulombPotential::setCoulombEnergyCutOff(0.0);
-    pot::CoulombPotential::setCoulombForceCutOff(0.0);
+    PotentialSettings potentialSettings;
+    potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
+    PotentialSettingsUtils::setEnergyCutoff(potentialSettings, 0.0 / angstrom);
+    PotentialSettingsUtils::setForceCutoff(potentialSettings, 0.0 / angstrom2);
 
-    pot::PotentialBruteForce potential;
-    potential.makeCoulombPotential(pot::CoulombShiftedPotential(kCutOff));
+    HybridSettings           hybridSettings;
+    pot::PotentialBruteForce potential{hybridSettings};
+    potential.makeCoulombPotential(
+        pot::CoulombShiftedPotential(potentialSettings)
+    );
     potential.setNonCoulombPotential(makeNonCoulombPotential());
 
-    molsys::OrthorhombicBox box({15.0, 15.0, 15.0});
+    molsys::OrthorhombicBox box(
+        {15.0 * angstrom, 15.0 * angstrom, 15.0 * angstrom}
+    );
 
     molsys::Molecule mol1;
     mol1.setMoltype(MolType{1});
@@ -881,86 +1425,276 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
     mol2.setMoltype(MolType{2});
 
     molsys::Atom atom1;
-    atom1.setPosition({0.0, 0.0, 0.0});
-    atom1.setPartialCharge(-0.8);
-    atom1.setQMCharge(-0.9);
+    atom1.setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom1.setPartialCharge(-0.8 * elementary_charge);
+    atom1.setQMCharge(-0.9 * elementary_charge);
     atom1.setAtomType(AtomType{0});
     atom1.setInternalGlobalVDWType(VdwType{0});
     atom1.setForceToZero();
 
     molsys::Atom atom2;
-    atom2.setPosition({1.2, 0.1, 0.0});
-    atom2.setPartialCharge(0.4);
+    atom2.setPosition(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
+    atom2.setPartialCharge(0.4 * elementary_charge);
     atom2.setAtomType(AtomType{0});
     atom2.setInternalGlobalVDWType(VdwType{0});
     atom2.setForceToZero();
 
-    settings::HybridSettings::setUseQMCharges(true);
+    hybridSettings.set_useQMChargesByUser(true);
     const auto coulombEnergy = potential.calculateSingleCoulombInteraction<
         pot::QMChargeTag,
-        pot::MMChargeTag>(box, atom1, atom2);
-    EXPECT_NE(coulombEnergy, 0.0);
+        pot::MMChargeTag>(
+        box,
+        atom1,
+        atom2,
+        potentialSettings.get_coulombConfig()
+    );
+    EXPECT_NE(coulombEnergy, EnergyPerMol::zero());
     EXPECT_EQ(atom1.getForce(), -atom2.getForce());
 
     atom1.setForceToZero();
     atom2.setForceToZero();
     const auto energies = potential.calculateSingleInteractionOneWay<
         pot::QMChargeTag,
-        pot::MMChargeTag>(box, mol1, mol2, atom1, atom2);
-    EXPECT_NE(energies.first, 0.0);
-    EXPECT_NE(energies.second, 0.0);
-    EXPECT_NE(atom1.getForce(), linalg::Vec3D{});
-    EXPECT_EQ(atom2.getForce(), linalg::Vec3D{});
+        pot::MMChargeTag>(
+        box,
+        mol1,
+        mol2,
+        atom1,
+        atom2,
+        potentialSettings.get_coulombConfig()
+    );
+    EXPECT_NE(energies.first, EnergyPerMol::zero());
+    EXPECT_NE(energies.second, EnergyPerMol::zero());
+    EXPECT_NE(atom1.getForce(), Force3D::zero());
+    EXPECT_EQ(atom2.getForce(), Force3D::zero());
 
-    settings::HybridSettings::setUseQMCharges(false);
-    EXPECT_DOUBLE_EQ(potential.getPartialCharge<pot::QMChargeTag>(atom1), -0.8);
-    EXPECT_DOUBLE_EQ(potential.getPartialCharge<pot::MMChargeTag>(atom2), 0.4);
+    hybridSettings.set_useQMChargesByUser(false);
+    EXPECT_DOUBLE_EQ(
+        potential.getPartialCharge<pot::QMChargeTag>(atom1).numerical_value_in(
+            elementary_charge
+        ),
+        -0.8
+    );
+    EXPECT_DOUBLE_EQ(
+        potential.getPartialCharge<pot::MMChargeTag>(atom2).numerical_value_in(
+            elementary_charge
+        ),
+        0.4
+    );
+}
+
+namespace
+{
+    /**
+     * @brief runs the brute force or the cell list potential over the spread
+     * box in the order of the QM/MM engine and returns the energies and forces
+     * after the given stage
+     *
+     * @details the MM forces are calculated with every molecule active; for
+     * the QM/MM stages the outer molecules are deactivated and the activation
+     * is toggled (inner molecules inactive, outer ones active), and the cell
+     * list indices are assigned again, as in QMMMMDEngine
+     */
+    template <typename Strategy>
+    StrategyResult runPotential(int stage, Settings settings)
+    {
+        settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+        const HybridSettings hybridSettings;
+        settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
+        settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
+        settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
+        PotentialSettingsUtils::setEnergyCutoff(
+            settings.potentialSettings,
+            0.0 / angstrom
+        );
+        PotentialSettingsUtils::setForceCutoff(
+            settings.potentialSettings,
+            0.0 / angstrom2
+        );
+
+        auto simulationBox = makeSpreadWaterBox(true);
+        configurator::HybridConfigurator::activateMolecules(simulationBox);
+
+        molsys::CellList           cellList;
+        physicalData::PhysicalData physicalData;
+
+        if constexpr (std::is_same_v<Strategy, pot::PotentialCellList>)
+        {
+            cellList = makeCellList(simulationBox, settings);
+        }
+
+        Strategy potential(hybridSettings);
+        potential.makeCoulombPotential(
+            pot::CoulombShiftedPotential(settings.potentialSettings)
+        );
+        potential.setNonCoulombPotential(makeNonCoulombPotential());
+
+        potential.calculateForces(
+            simulationBox,
+            physicalData,
+            cellList,
+            settings.waterModelSettings,
+            settings.potentialSettings
+        );
+
+        if (stage >= 1)
+        {
+            configurator::HybridConfigurator::deactivateOuterMolecules(
+                simulationBox
+            );
+            configurator::HybridConfigurator::toggleMoleculeActivation(
+                simulationBox
+            );
+
+            if constexpr (std::is_same_v<Strategy, pot::PotentialCellList>)
+            {
+                cellList.assignMoleculeHybridZoneIndices();
+                cellList.assignWaterMoleculeIndices(
+                    simulationBox,
+                    settings.waterModelSettings
+                );
+            }
+
+            resetForces(simulationBox);
+            potential.calculateQMMMForces(
+                simulationBox,
+                physicalData,
+                cellList,
+                settings.waterModelSettings,
+                settings.potentialSettings
+            );
+        }
+
+        if (stage >= 2)
+        {
+            potential.calculateHotspotSmoothingMMForces(
+                simulationBox,
+                physicalData,
+                cellList,
+                settings.waterModelSettings,
+                settings.potentialSettings
+            );
+        }
+
+        return {
+            .coulombEnergy    = physicalData.get_coulombEnergy(),
+            .nonCoulombEnergy = physicalData.get_nonCoulombEnergy(),
+            .forces           = collectForces(simulationBox)
+        };
+    }
+}   // namespace
+
+/**
+ * @brief the brute force and the cell list potential must give the same
+ * energies and forces on a box that fills the periodic cell, with and without
+ * an intermolecular water model (which skips the water-water pairs), for the
+ * MM forces, the QM/MM forces and the hotspot smoothing forces
+ */
+TEST(PotentialStrategies, BruteForceAndCellListGiveTheSameEnergiesAndForces)
+{
+    const std::array<std::pair<int, std::string>, 3> stages = {
+        std::pair{0, std::string("MM forces")},
+        std::pair{1, std::string("QM/MM forces")},
+        std::pair{2, std::string("hotspot smoothing")},
+    };
+
+    Settings settings;
+    for (const auto withWaterModel : {false, true})
+    {
+        if (withWaterModel)
+        {
+            settings.waterModelSettings.set_waterInterModelByUser(
+                WaterInterModel::SPC
+            );
+        }
+
+        for (const auto &[stage, stageName] : stages)
+        {
+            const auto name =
+                std::string(
+                    withWaterModel ? "water model, " : "no water model, "
+                ) +
+                stageName;
+
+            const auto bruteForce =
+                runPotential<pot::PotentialBruteForce>(stage, settings);
+            const auto cellList =
+                runPotential<pot::PotentialCellList>(stage, settings);
+
+            EXPECT_NE(bruteForce.coulombEnergy, EnergyPerMol::zero()) << name;
+            EXPECT_NE(bruteForce.nonCoulombEnergy, EnergyPerMol::zero())
+                << name;
+
+            Force largestForce = Force::zero();
+            for (const auto &force : bruteForce.forces)
+            {
+                largestForce = mstd::max(largestForce, mstd::abs(force[0]));
+            }
+            EXPECT_GT(
+                largestForce.numerical_value_in(kcal_per_mol / angstrom),
+                1e-3
+            ) << name;
+
+            expectSameResult(bruteForce, cellList, name);
+        }
+    }
 }
 
 TEST(PotentialStrategies, HybridRegionsExerciseBruteForceAndCellList)
 {
-    settings::GeneralSettings::setJobtype(JobType::QMMM_MD);
-    settings::HybridSettings::setUseQMCharges(true);
-    settings::PotentialSettings::setCoulombRadiusCutOff(kCutOff);
-    settings::PotentialSettings::setNonCoulombRadiusCutOff(kCutOff);
-    pot::CoulombPotential::setCoulombRadiusCutOff(kCutOff);
-    pot::CoulombPotential::setCoulombEnergyCutOff(0.0);
-    pot::CoulombPotential::setCoulombForceCutOff(0.0);
-    WaterModelSettings waterModelSettings;
+    Settings settings;
+    settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
+    settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+    HybridSettings hybridSettings;
+    hybridSettings.set_useQMChargesByUser(true);
+    settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
+    PotentialSettingsUtils::setEnergyCutoff(
+        settings.potentialSettings,
+        0.0 / angstrom
+    );
+    PotentialSettingsUtils::setForceCutoff(
+        settings.potentialSettings,
+        0.0 / angstrom2
+    );
 
     auto                       simBoxBruteForce = makeHybridWaterBox();
     molsys::CellList           unusedCellList;
     physicalData::PhysicalData bruteForceData;
-    pot::PotentialBruteForce   bruteForce;
-    bruteForce.makeCoulombPotential(pot::CoulombShiftedPotential(kCutOff));
+    pot::PotentialBruteForce   bruteForce{hybridSettings};
+    bruteForce.makeCoulombPotential(
+        pot::CoulombShiftedPotential(settings.potentialSettings)
+    );
     bruteForce.setNonCoulombPotential(makeNonCoulombPotential());
 
     bruteForce.calculateForces(
         simBoxBruteForce,
         bruteForceData,
         unusedCellList,
-        waterModelSettings
+        settings.waterModelSettings,
+        settings.potentialSettings
     );
     resetForces(simBoxBruteForce);
     bruteForce.calculateQMMMForces(
         simBoxBruteForce,
         bruteForceData,
         unusedCellList,
-        waterModelSettings
+        settings.waterModelSettings,
+        settings.potentialSettings
     );
     bruteForce.calculateHotspotSmoothingMMForces(
         simBoxBruteForce,
         bruteForceData,
         unusedCellList,
-        waterModelSettings
+        settings.waterModelSettings,
+        settings.potentialSettings
     );
 
     auto simBoxCellList = makeHybridWaterBox();
-    auto cellList       = makeCellList(simBoxCellList, waterModelSettings);
+    auto cellList       = makeCellList(simBoxCellList, settings);
     physicalData::PhysicalData cellListData;
-    pot::PotentialCellList     cellListPotential;
+    pot::PotentialCellList     cellListPotential{hybridSettings};
     cellListPotential.makeCoulombPotential(
-        pot::CoulombShiftedPotential(kCutOff)
+        pot::CoulombShiftedPotential(settings.potentialSettings)
     );
     cellListPotential.setNonCoulombPotential(makeNonCoulombPotential());
 
@@ -968,68 +1702,86 @@ TEST(PotentialStrategies, HybridRegionsExerciseBruteForceAndCellList)
         simBoxCellList,
         cellListData,
         cellList,
-        waterModelSettings
+        settings.waterModelSettings,
+        settings.potentialSettings
     );
     resetForces(simBoxCellList);
     cellListPotential.calculateQMMMForces(
         simBoxCellList,
         cellListData,
         cellList,
-        waterModelSettings
+        settings.waterModelSettings,
+        settings.potentialSettings
     );
     cellListPotential.calculateHotspotSmoothingMMForces(
         simBoxCellList,
         cellListData,
         cellList,
-        waterModelSettings
+        settings.waterModelSettings,
+        settings.potentialSettings
     );
 
-    EXPECT_TRUE(std::isfinite(bruteForceData.getCoulombEnergy()));
-    EXPECT_TRUE(std::isfinite(bruteForceData.getNonCoulombEnergy()));
-    EXPECT_TRUE(std::isfinite(cellListData.getCoulombEnergy()));
-    EXPECT_TRUE(std::isfinite(cellListData.getNonCoulombEnergy()));
+    EXPECT_TRUE(isfinite(bruteForceData.get_coulombEnergy()));
+    EXPECT_TRUE(isfinite(bruteForceData.get_nonCoulombEnergy()));
+    EXPECT_TRUE(isfinite(cellListData.get_coulombEnergy()));
+    EXPECT_TRUE(isfinite(cellListData.get_nonCoulombEnergy()));
     EXPECT_NE(bruteForce.clone(), nullptr);
     EXPECT_NE(cellListPotential.clone(), nullptr);
 
-    waterModelSettings.setWaterInterModelByUser(WaterInterModel::SPC_E);
+    settings.waterModelSettings.set_waterInterModelByUser(
+        WaterInterModel::SPC_E
+    );
     auto filteredBox      = makeHybridWaterBox();
-    auto filteredCellList = makeCellList(filteredBox, waterModelSettings);
+    auto filteredCellList = makeCellList(filteredBox, settings);
     physicalData::PhysicalData filteredData;
     cellListPotential.calculateQMMMForces(
         filteredBox,
         filteredData,
         filteredCellList,
-        waterModelSettings
+        settings.waterModelSettings,
+        settings.potentialSettings
     );
     cellListPotential.calculateHotspotSmoothingMMForces(
         filteredBox,
         filteredData,
         filteredCellList,
-        waterModelSettings
+        settings.waterModelSettings,
+        settings.potentialSettings
     );
 
-    EXPECT_TRUE(std::isfinite(filteredData.getCoulombEnergy()));
-    EXPECT_TRUE(std::isfinite(filteredData.getNonCoulombEnergy()));
+    EXPECT_TRUE(isfinite(filteredData.get_coulombEnergy()));
+    EXPECT_TRUE(isfinite(filteredData.get_nonCoulombEnergy()));
 }
 
 TEST(SimulationBoxViews, ConstAndMutableWaterViewsFilterCorrectly)
 {
-    constexpr WaterGeometry geometry{.oh1 = 0.96, .oh2 = 0.96, .angle = 1.82};
+    constexpr WaterGeometry geometry{
+        .oh1   = 0.96 * angstrom,
+        .oh2   = 0.96 * angstrom,
+        .angle = 1.82 * rad
+    };
     molsys::SimulationBox   simBox;
-    molsys::OrthorhombicBox orthoBox{{15.0, 15.0, 15.0}};
+    molsys::OrthorhombicBox orthoBox{
+        {15.0 * angstrom, 15.0 * angstrom, 15.0 * angstrom}
+    };
     simBox.setBox(orthoBox, false);
     simBox.setWaterType(kWaterType);
-    addWater(simBox, {-2.0, 0.0, 0.0}, geometry, molsys::HybridZone::OUTER);
     addWater(
         simBox,
-        {0.0, 0.0, 0.0},
+        linalg::Vec3D{-2.0, 0.0, 0.0} * angstrom,
+        geometry,
+        molsys::HybridZone::OUTER
+    );
+    addWater(
+        simBox,
+        linalg::Vec3D{0.0, 0.0, 0.0} * angstrom,
         geometry,
         molsys::HybridZone::CORE,
         false
     );
     addWater(
         simBox,
-        {2.0, 0.0, 0.0},
+        linalg::Vec3D{2.0, 0.0, 0.0} * angstrom,
         geometry,
         molsys::HybridZone::OUTER,
         true,

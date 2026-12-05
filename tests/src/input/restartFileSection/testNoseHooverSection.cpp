@@ -32,15 +32,11 @@
 #include "testRestartFileSection.hpp"
 #include "thermostatSettings.hpp"
 #include "throwWithMessage.hpp"
+#include "units.hpp"
 
 TEST_F(TestNoseHooverSection, testKeyword)
 {
     EXPECT_EQ(_section->keyword(), "chi");
-}
-
-TEST_F(TestNoseHooverSection, testIsHeader)
-{
-    EXPECT_TRUE(_section->isHeader());
 }
 
 TEST_F(TestNoseHooverSection, testNumberOfArguments)
@@ -52,7 +48,12 @@ TEST_F(TestNoseHooverSection, testNumberOfArguments)
         {
             auto line = std::vector<std::string>(i);
             EXPECT_THROW_MSG(
-                _section->process(line, *_engine, lineNumber),
+                _section->process(
+                    line,
+                    lineNumber,
+                    _settings,
+                    _engine->get_simulationBox()
+                ),
                 exc::RstFileException,
                 "Error not enough arguments in line 0 for a chi entry of the "
                 "nose hoover thermostat"
@@ -67,35 +68,46 @@ TEST_F(TestNoseHooverSection, testNumberOfArguments)
 TEST_F(TestNoseHooverSection, testProcessConvertsToZeroBasedIndices)
 {
     auto &nhSettings = _settings.noseHooverSettings;
-    nhSettings.setNoseHooverChainLengthByUser(3);
+    nhSettings.set_nhChainLengthByUser(3);
 
     size_t lineNumber = 0;
 
     std::vector<std::string> line1 = {"chi", "1", "0.1", "0.4"};
     std::vector<std::string> line2 = {"chi", "2", "0.2", "0.5"};
     std::vector<std::string> line3 = {"chi", "3", "0.3", "0.6"};
-    _section->process(line1, *_engine, lineNumber);
-    _section->process(line2, *_engine, lineNumber);
-    _section->process(line3, *_engine, lineNumber);
+    _section
+        ->process(line1, lineNumber, _settings, _engine->get_simulationBox());
+    _section
+        ->process(line2, lineNumber, _settings, _engine->get_simulationBox());
+    _section
+        ->process(line3, lineNumber, _settings, _engine->get_simulationBox());
 
-    const auto expectedChi =
-        std::map<size_t, double>{{0, 0.1}, {1, 0.2}, {2, 0.3}};
+    const auto expectedChi = std::map<size_t, Action>{
+        {0, 0.1 * kcal_per_mol * s},
+        {1, 0.2 * kcal_per_mol * s},
+        {2, 0.3 * kcal_per_mol * s}
+    };
     const auto expectedZeta =
-        std::map<size_t, double>{{0, 0.4}, {1, 0.5}, {2, 0.6}};
+        std::map<size_t, Quantity>{{0, 0.4}, {1, 0.5}, {2, 0.6}};
 
-    EXPECT_EQ(nhSettings.getChi(), expectedChi);
-    EXPECT_EQ(nhSettings.getZeta(), expectedZeta);
+    EXPECT_EQ(nhSettings.get_chi(), expectedChi);
+    EXPECT_EQ(nhSettings.get_zeta(), expectedZeta);
 }
 
 TEST_F(TestNoseHooverSection, testProcessRejectsZeroIndex)
 {
-    _settings.noseHooverSettings.setNoseHooverChainLengthByUser(3);
+    _settings.noseHooverSettings.set_nhChainLengthByUser(3);
 
     size_t                   lineNumber = 0;
     std::vector<std::string> line       = {"chi", "0", "0.1", "0.4"};
 
     EXPECT_THROW_MSG(
-        _section->process(line, *_engine, lineNumber),
+        _section->process(
+            line,
+            lineNumber,
+            _settings,
+            _engine->get_simulationBox()
+        ),
         exc::RstFileException,
         "Error in line 0 in restart file; chi index cannot be zero"
     );
@@ -103,13 +115,18 @@ TEST_F(TestNoseHooverSection, testProcessRejectsZeroIndex)
 
 TEST_F(TestNoseHooverSection, testProcessRejectsIndexLargerThanChainLength)
 {
-    _settings.noseHooverSettings.setNoseHooverChainLengthByUser(3);
+    _settings.noseHooverSettings.set_nhChainLengthByUser(3);
 
     size_t                   lineNumber = 0;
     std::vector<std::string> line       = {"chi", "4", "0.1", "0.4"};
 
     EXPECT_THROW_MSG(
-        _section->process(line, *_engine, lineNumber),
+        _section->process(
+            line,
+            lineNumber,
+            _settings,
+            _engine->get_simulationBox()
+        ),
         exc::RstFileException,
         "Chi index 4 is larger than the number of nose hoover chains 3"
     );
@@ -117,15 +134,21 @@ TEST_F(TestNoseHooverSection, testProcessRejectsIndexLargerThanChainLength)
 
 TEST_F(TestNoseHooverSection, testProcessRejectsDuplicateIndex)
 {
-    _settings.noseHooverSettings.setNoseHooverChainLengthByUser(3);
+    _settings.noseHooverSettings.set_nhChainLengthByUser(3);
 
     size_t                   lineNumber = 0;
     std::vector<std::string> line       = {"chi", "1", "0.1", "0.4"};
 
-    _section->process(line, *_engine, lineNumber);
+    _section
+        ->process(line, lineNumber, _settings, _engine->get_simulationBox());
 
     EXPECT_THROW_MSG(
-        _section->process(line, *_engine, lineNumber),
+        _section->process(
+            line,
+            lineNumber,
+            _settings,
+            _engine->get_simulationBox()
+        ),
         exc::RstFileException,
         "Error in line 0 in restart file; chi or zeta entry already exists"
     );

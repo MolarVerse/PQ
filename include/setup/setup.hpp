@@ -23,17 +23,50 @@
 #ifndef SETUP__SETUP_HPP
 #define SETUP__SETUP_HPP
 
+#include "enums/jobtype.hpp"
 namespace engine
 {
     class Engine;   // forward declaration
 }   // namespace engine
 
-class ReferenceSettings;
-class NoseHooverSettings;
+struct Settings;
+
 namespace timings
 {
     class Timer;   // forward declaration
 }   // namespace timings
+
+namespace out
+{
+    class LogOutput;   // forward declaration
+}   // namespace out
+
+struct Settings;
+
+namespace molsys
+{
+    class SimulationBox;   // forward declaration
+}   // namespace molsys
+
+namespace constraints
+{
+    class Constraints;   // forward declaration
+}   // namespace constraints
+
+namespace ff
+{
+    class ForceField;   // forward declaration
+}   // namespace ff
+
+namespace pot
+{
+    class NonCoulombPotential;   // forward declaration
+}   // namespace pot
+
+namespace intraNonBonded
+{
+    class IntraNonBonded;   // forward declaration
+}   // namespace intraNonBonded
 
 /**
  * @namespace setup
@@ -46,16 +79,23 @@ namespace timings
  */
 namespace setup
 {
-    void setupRequestedJob(
-        engine::Engine     &engine,
-        NoseHooverSettings &nhSettings
-    );
+    void setupRequestedJob(engine::Engine& engine, Settings& settings);
 
     void startSetup();
-    void endSetup(engine::Engine &);
+    void endSetup(engine::Engine&);
 
-    void readFiles(engine::Engine &, NoseHooverSettings &);
-    void setupEngine(engine::Engine &);
+    void readFiles(
+        Settings&                       settings,
+        molsys::SimulationBox&          simulationBox,
+        constraints::Constraints&       constraints,
+        ff::ForceField&                 forceField,
+        out::LogOutput&                 logOutput,
+        pot::NonCoulombPotential&       nonCoulombPotential,
+        intraNonBonded::IntraNonBonded& intraNonBonded
+    );
+    void setupEngine(engine::Engine&);
+
+    void writeEngineSetupInfo(out::LogOutput& logOutput, JobType jobType);
 }   // namespace setup
 
 #endif   // SETUP__SETUP_HPP

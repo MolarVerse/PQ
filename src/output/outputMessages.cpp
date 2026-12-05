@@ -27,6 +27,9 @@
 #include <string>
 
 #include "systemInfo.hpp"
+#include "unit_types.hpp"
+#include "units.hpp"
+#include "version.hpp"
 
 namespace out
 {
@@ -39,6 +42,7 @@ namespace out
     std::string header()
     {
         std::stringstream header_title;
+        const auto       &version = CURRENT_VERSION.to_string();
 
         header_title << R"(
 ************************************************************************
@@ -69,7 +73,7 @@ namespace out
                      << '\n';
 
         header_title << '\n';
-        header_title << OUTPUT << "Version:       " << sysinfo::VERSION << '\n';
+        header_title << OUTPUT << "Version:       " << version << '\n';
         header_title << OUTPUT << "Compile date:  " << sysinfo::COMPILE_DATE
                      << '\n';
 
@@ -105,12 +109,12 @@ namespace out
      * @param elapsedTime
      * @return string
      */
-    std::string elapsedTimeMessage(double elapsedTime)
+    std::string elapsedTimeMessage(const Time &elapsedTime)
     {
         return std::format(
             "\n\n{}Elapsed time = {:.5f} s\n",
             OUTPUT,
-            elapsedTime
+            elapsedTime.numerical_value_in(s)
         );
     }
 

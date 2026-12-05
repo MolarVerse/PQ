@@ -28,22 +28,24 @@
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
 #include "steepestDescent.hpp"
+#include "unit_types.hpp"
+#include "units.hpp"
 #include "vector3d.hpp"
 
 namespace
 {
-    std::shared_ptr<molsys::SimulationBox> makeBoxWithTwoAtoms(
-        const linalg::Vec3D &pos0,
-        const linalg::Vec3D &pos1,
-        const linalg::Vec3D &force0,
-        const linalg::Vec3D &force1,
-        const linalg::Vec3D &boxDims
+    molsys::SimulationBox makeBoxWithTwoAtoms(
+        const Pos3D   &pos0,
+        const Pos3D   &pos1,
+        const Force3D &force0,
+        const Force3D &force1,
+        const Pos3D   &boxDims
     )
     {
-        auto box = std::make_shared<molsys::SimulationBox>();
+        molsys::SimulationBox box;
 
         molsys::OrthorhombicBox orthoBox{boxDims};
-        box->setBox(orthoBox, false);
+        box.setBox(orthoBox, false);
 
         auto atom1 = std::make_shared<molsys::Atom>();
         auto atom2 = std::make_shared<molsys::Atom>();
@@ -52,17 +54,17 @@ namespace
         atom1->setForce(force0);
         atom2->setForce(force1);
 
-        box->addAtom(atom1);
-        box->addAtom(atom2);
+        box.addAtom(atom1);
+        box.addAtom(atom2);
 
         return box;
     }
 
-    std::shared_ptr<molsys::SimulationBox> makeBoxWithTwoAtoms(
-        const linalg::Vec3D &pos0,
-        const linalg::Vec3D &pos1,
-        const linalg::Vec3D &force0,
-        const linalg::Vec3D &force1
+    molsys::SimulationBox makeBoxWithTwoAtoms(
+        const Pos3D   &pos0,
+        const Pos3D   &pos1,
+        const Force3D &force0,
+        const Force3D &force1
     )
     {
         return makeBoxWithTwoAtoms(
@@ -70,7 +72,7 @@ namespace
             pos1,
             force0,
             force1,
-            {100.0, 100.0, 100.0}
+            {100.0 * angstrom, 100.0 * angstrom, 100.0 * angstrom}
         );
     }
 }   // namespace
@@ -80,41 +82,44 @@ namespace
 TEST(TestSteepestDescent, updateMovesAtomsByLearningRateTimesForce)
 {
     auto box = makeBoxWithTwoAtoms(
-        {0.0, 0.0, 0.0},
-        {1.0, 2.0, 3.0},
-        {0.5, 1.0, -1.0},
-        {-0.2, 0.3, 0.7}
+        linalg::Vec3D{0.0, 0.0, 0.0} * angstrom,
+        linalg::Vec3D{1.0, 2.0, 3.0} * angstrom,
+        {0.5 * kcal_per_mol / angstrom,
+         1.0 * kcal_per_mol / angstrom,
+         -1.0 * kcal_per_mol / angstrom},
+        {-0.2 * kcal_per_mol / angstrom,
+         0.3 * kcal_per_mol / angstrom,
+         0.7 * kcal_per_mol / angstrom}
     );
 
-    opt::SteepestDescent opt(1U);
-    opt.setSimulationBox(box);
+    opt::SteepestDescent opt;
 
     const auto learningRate = 0.1;
-    opt.update(learningRate, 1U);
+    opt.update(learningRate, 1U, box);
 
     EXPECT_DOUBLE_EQ(
-        box->getAtoms()[0]->getPosition()[0],
+        box.getAtoms()[0]->getPosition()[0].numerical_value_in(angstrom),
         0.0 + (learningRate * 0.5)
     );
     EXPECT_DOUBLE_EQ(
-        box->getAtoms()[0]->getPosition()[1],
+        box.getAtoms()[0]->getPosition()[1].numerical_value_in(angstrom),
         0.0 + (learningRate * 1.0)
     );
     EXPECT_DOUBLE_EQ(
-        box->getAtoms()[0]->getPosition()[2],
+        box.getAtoms()[0]->getPosition()[2].numerical_value_in(angstrom),
         0.0 + (learningRate * -1.0)
     );
 
     EXPECT_DOUBLE_EQ(
-        box->getAtoms()[1]->getPosition()[0],
+        box.getAtoms()[1]->getPosition()[0].numerical_value_in(angstrom),
         1.0 + (learningRate * -0.2)
     );
     EXPECT_DOUBLE_EQ(
-        box->getAtoms()[1]->getPosition()[1],
+        box.getAtoms()[1]->getPosition()[1].numerical_value_in(angstrom),
         2.0 + (learningRate * 0.3)
     );
     EXPECT_DOUBLE_EQ(
-        box->getAtoms()[1]->getPosition()[2],
+        box.getAtoms()[1]->getPosition()[2].numerical_value_in(angstrom),
         3.0 + (learningRate * 0.7)
     );
 }
@@ -122,23 +127,26 @@ TEST(TestSteepestDescent, updateMovesAtomsByLearningRateTimesForce)
 TEST(TestSteepestDescent, updateStoresOldPosition)
 {
     auto box = makeBoxWithTwoAtoms(
-        {1.0, 2.0, 3.0},
-        {4.0, 5.0, 6.0},
-        {0.1, 0.1, 0.1},
-        {0.2, 0.2, 0.2}
+        linalg::Vec3D{1.0, 2.0, 3.0} * angstrom,
+        linalg::Vec3D{4.0, 5.0, 6.0} * angstrom,
+        {0.1 * kcal_per_mol / angstrom,
+         0.1 * kcal_per_mol / angstrom,
+         0.1 * kcal_per_mol / angstrom},
+        {0.2 * kcal_per_mol / angstrom,
+         0.2 * kcal_per_mol / angstrom,
+         0.2 * kcal_per_mol / angstrom}
     );
 
-    opt::SteepestDescent opt(1U);
-    opt.setSimulationBox(box);
-    opt.update(0.05, 1U);
+    opt::SteepestDescent opt;
+    opt.update(0.05, 1U, box);
 
     EXPECT_EQ(
-        box->getAtoms()[0]->getPositionOld(),
-        linalg::Vec3D(1.0, 2.0, 3.0)
+        box.getAtoms()[0]->getPositionOld(),
+        linalg::Vec3D(1.0, 2.0, 3.0) * angstrom
     );
     EXPECT_EQ(
-        box->getAtoms()[1]->getPositionOld(),
-        linalg::Vec3D(4.0, 5.0, 6.0)
+        box.getAtoms()[1]->getPositionOld(),
+        linalg::Vec3D(4.0, 5.0, 6.0) * angstrom
     );
 }
 
@@ -147,33 +155,48 @@ TEST(TestSteepestDescent, updateAppliesPBCToNewPosition)
     // pos + lr * force = 9.0 + 1.0 * 2.0 = 11.0. With a 10.0 box the
     // minimum-image wrap should pull it back to 1.0.
     auto box = makeBoxWithTwoAtoms(
-        {9.0, 0.0, 0.0},
-        {0.0, 0.0, 0.0},
-        {2.0, 0.0, 0.0},
-        {0.0, 0.0, 0.0},
-        {10.0, 10.0, 10.0}
+        linalg::Vec3D{9.0, 0.0, 0.0} * angstrom,
+        linalg::Vec3D{0.0, 0.0, 0.0} * angstrom,
+        {2.0 * kcal_per_mol / angstrom,
+         0.0 * kcal_per_mol / angstrom,
+         0.0 * kcal_per_mol / angstrom},
+        {0.0 * kcal_per_mol / angstrom,
+         0.0 * kcal_per_mol / angstrom,
+         0.0 * kcal_per_mol / angstrom},
+        {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
     );
 
-    opt::SteepestDescent opt(1U);
-    opt.setSimulationBox(box);
-    opt.update(1.0, 1U);
+    opt::SteepestDescent opt;
+    opt.update(1.0, 1U, box);
 
-    EXPECT_DOUBLE_EQ(box->getAtoms()[0]->getPosition()[0], 1.0);
+    EXPECT_DOUBLE_EQ(
+        box.getAtoms()[0]->getPosition()[0].numerical_value_in(angstrom),
+        1.0
+    );
 }
 
 TEST(TestSteepestDescent, updateIsNoOpWithZeroLearningRate)
 {
     auto box = makeBoxWithTwoAtoms(
-        {1.0, 2.0, 3.0},
-        {4.0, 5.0, 6.0},
-        {1.0, 1.0, 1.0},
-        {1.0, 1.0, 1.0}
+        linalg::Vec3D{1.0, 2.0, 3.0} * angstrom,
+        linalg::Vec3D{4.0, 5.0, 6.0} * angstrom,
+        {1.0 * kcal_per_mol / angstrom,
+         1.0 * kcal_per_mol / angstrom,
+         1.0 * kcal_per_mol / angstrom},
+        {1.0 * kcal_per_mol / angstrom,
+         1.0 * kcal_per_mol / angstrom,
+         1.0 * kcal_per_mol / angstrom}
     );
 
-    opt::SteepestDescent opt(1U);
-    opt.setSimulationBox(box);
-    opt.update(0.0, 1U);
+    opt::SteepestDescent opt;
+    opt.update(0.0, 1U, box);
 
-    EXPECT_EQ(box->getAtoms()[0]->getPosition(), linalg::Vec3D(1.0, 2.0, 3.0));
-    EXPECT_EQ(box->getAtoms()[1]->getPosition(), linalg::Vec3D(4.0, 5.0, 6.0));
+    EXPECT_EQ(
+        box.getAtoms()[0]->getPosition(),
+        linalg::Vec3D(1.0, 2.0, 3.0) * angstrom
+    );
+    EXPECT_EQ(
+        box.getAtoms()[1]->getPosition(),
+        linalg::Vec3D(4.0, 5.0, 6.0) * angstrom
+    );
 }

@@ -26,9 +26,11 @@
 #include <gtest/gtest.h>
 
 #include "fileSettings.hpp"
+#include "forceFieldNonCoulomb.hpp"
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
 #include "parameterFileReader.hpp"
+#include "parameterFileSection.hpp"
 
 /**
  * @class TestParameterFileReader
@@ -43,29 +45,53 @@ class TestParameterFileReader : public ::testing::Test
     std::unique_ptr<engine::Engine> _engine;
     std::unique_ptr<input::parameterFile::ParameterFileReader>
         _parameterFileReader;
+    std::unique_ptr<input::parameterFile::ParamterFileProcessData> _processData;
 
-    void SetUp() override
-    {
-        auto molecule1 = molsys::Molecule();
-        auto molecule2 = molsys::Molecule();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-        // NOTE: use dummy engine for testing
-        //       this is implemented by base class Engine
-        //       and works therefore for all derived classes
-        _engine = std::make_unique<engine::MMMDEngine>(_settings);
+inline void TestParameterFileReader::SetUp()
+{
+    static_cast<void>(std::remove("default.log"));
+    auto molecule1 = molsys::Molecule();
+    auto molecule2 = molsys::Molecule();
 
-        _engine->getSimulationBox().addMolecule(molecule1);
-        _engine->getSimulationBox().addMolecule(molecule2);
+    // NOTE: use dummy engine for testing
+    //       this is implemented by base class Engine
+    //       and works therefore for all derived classes
+    _engine = std::make_unique<engine::MMMDEngine>(_settings);
 
-        _settings.fileSettings.setParameterFileNameByUser(
+    _engine->get_simulationBox().addMolecule(molecule1);
+    _engine->get_simulationBox().addMolecule(molecule2);
+
+    // NOTE: the non-coulomb potential has to exist before _processData
+    //       binds a reference to it
+    _engine->getPotential()->makeNonCoulombPotential(
+        pot::ForceFieldNonCoulomb()
+    );
+
+    _settings.fileSettings.set_parameterFileByUser(
+        "data/parameterFileReader/param.param"
+    );
+    _parameterFileReader =
+        std::make_unique<input::parameterFile::ParameterFileReader>(
             "data/parameterFileReader/param.param"
         );
-        _parameterFileReader =
-            std::make_unique<input::parameterFile::ParameterFileReader>(
-                "data/parameterFileReader/param.param",
-                *_engine
-            );
-    }
-};
+    _processData =
+        std::make_unique<input::parameterFile::ParamterFileProcessData>(
+            *_engine->getForceField(),
+            _settings.potentialSettings,
+            _engine->getPotential()->getNonCoulombPotential()
+        );
+
+    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.finalize();
+}
+
+inline void TestParameterFileReader::TearDown()
+{
+    static_cast<void>(std::remove("default.log"));
+}
 
 #endif   // TESTS__INCLUDE__INPUT__TEST_PARAMETER_FILE_READER_HPP

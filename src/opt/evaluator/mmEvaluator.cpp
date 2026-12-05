@@ -22,6 +22,7 @@
 
 #include "mmEvaluator.hpp"
 
+#include "intraNonBonded.hpp"
 #include "settings.hpp"
 
 namespace opt
@@ -40,48 +41,40 @@ namespace opt
      * @brief update forces
      *
      */
-    void MMEvaluator::evaluate()
+    void MMEvaluator::evaluate(
+        physicalData::PhysicalData&     physicalData,
+        molsys::SimulationBox&          simulationBox,
+        intraNonBonded::IntraNonBonded& intraNonBonded
+    )
     {
-        _getPhysicalDataOld().copy(_getPhysicalData());
+        simulationBox.updateOldForces();
+        simulationBox.resetForces();
 
-        _getSimulationBox().updateOldForces();
-        _getSimulationBox().resetForces();
-
-        // _constraints->applyShake(_simulationBox);
-
-        _getCellList().updateCellList(_getSimulationBox());
+        _getCellList().updateCellList(
+            simulationBox,
+            _getSettings().potentialSettings.get_coulombRadiusCutoff(),
+            _getSettings().generalSettings
+        );
 
         _getPotential().calculateForces(
-            _getSimulationBox(),
-            _getPhysicalData(),
+            simulationBox,
+            physicalData,
             _getCellList(),
-            _getSettings().waterModelSettings
+            _getSettings().waterModelSettings,
+            _getSettings().potentialSettings
         );
 
-        _getIntraNonBonded().calculate(_getSimulationBox(), _getPhysicalData());
-
-        // const auto virial =
-        // virial::Virial::calculateVirial(_getSimulationBox());
-        // _physicalData->setVirial(virial);
+        intraNonBonded.calculate(
+            simulationBox,
+            physicalData,
+            _getSettings().potentialSettings
+        );
 
         _getForceField().calculateBondedInteractions(
-            _getSimulationBox(),
-            _getPhysicalData()
+            simulationBox,
+            physicalData,
+            _getSettings().potentialSettings
         );
-
-        // _constraints->applyDistanceConstraints(
-        //     _simulationBox,
-        //     _physicalData,
-        //     calculateTotalSimulationTime()
-        // );
-
-        // _constraints.calculateConstraintBondRefs(_simulationBox);
-
-        // const auto virialCorrection =
-        // virial::Virial::intraMolecularVirialCorrection(_getSimulationBox());
-        // _physicalData->addVirial(virialCorrection);
-
-        // _constraints.applyRattle(_simulationBox);
     }
 
 }   // namespace opt

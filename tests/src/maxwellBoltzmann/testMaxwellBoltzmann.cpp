@@ -25,6 +25,8 @@
 #include <cmath>
 #include <cstddef>
 #include <memory>
+#include <mstd/types.hpp>
+#include <mstd/utils.hpp>
 #include <string>
 #include <vector>
 
@@ -33,7 +35,6 @@
 #include "generalSettings.hpp"
 #include "maxwellBoltzmann.hpp"
 #include "simulationBox.hpp"
-#include "thermostatSettings.hpp"
 #include "throwWithMessage.hpp"
 #include "unit_types.hpp"
 #include "units.hpp"
@@ -48,9 +49,14 @@ namespace
     {
         auto *box = new molsys::SimulationBox();
 
-        const std::vector<double> masses{1.0, 12.0, 14.0, 16.0};
+        const std::vector<Mass> masses{
+            1.0 * g_per_mol,
+            12.0 * g_per_mol,
+            14.0 * g_per_mol,
+            16.0 * g_per_mol
+        };
 
-        auto totalMass = 0.0;
+        Mass totalMass = Mass::zero();
         for (size_t i = 0; i < 27; ++i)
         {
             const auto x      = static_cast<double>(i % 3);
@@ -66,9 +72,10 @@ namespace
                     (1.5 * x) + scalar,
                     (1.5 * y) - scalar,
                     (1.5 * z) + (0.5 * scalar)
-                )
+                ) *
+                angstrom
             );
-            atom->setVelocity(linalg::Vec3D(0.0, 0.0, 0.0));
+            atom->setVelocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
 
             totalMass += atom->getMass();
             box->addAtom(atom);
@@ -84,46 +91,50 @@ namespace
     // fixes the random seed for the lifetime of the guard
     struct SeedGuard
     {
-        SeedGuard(SeedGuard &&)            = delete;
-        SeedGuard &operator=(SeedGuard &&) = delete;
-        explicit SeedGuard(uint_fast32_t seed)
-        {
-            settings::GeneralSettings::setRandomSeed(seed);
-            settings::GeneralSettings::setIsRandomSeedSet(true);
-        }
+        mstd::Ref<GeneralSettings> generalSettings;
+        MSTD_NO_MOVE(SeedGuard);
+        explicit SeedGuard(
+            GeneralSettings &generalSettings,
+            uint_fast32_t    seed
+        );
 
-        ~SeedGuard() { settings::GeneralSettings::setIsRandomSeedSet(false); }
+        ~SeedGuard();
 
-        SeedGuard(const SeedGuard &)            = delete;
-        SeedGuard &operator=(const SeedGuard &) = delete;
+        MSTD_NO_COPY(SeedGuard);
     };
 
-    std::vector<linalg::Vec3D> velocitiesOf(
-        molsys::SimulationBox &simulationBox
-    )
+    SeedGuard::SeedGuard(GeneralSettings &generalSettings_, uint_fast32_t seed)
+        : generalSettings(generalSettings_)
     {
-        std::vector<linalg::Vec3D> velocities;
+        generalSettings->setRandomSeedByUser(seed);
+    }
+
+    SeedGuard::~SeedGuard() { *generalSettings = GeneralSettings{}; }
+
+    std::vector<Vel3D> velocitiesOf(molsys::SimulationBox &simulationBox)
+    {
+        std::vector<Vel3D> velocities;
         for (const auto &atom : simulationBox.getAtoms())
             velocities.push_back(atom->getVelocity());
         return velocities;
     }
 
     // sum of |m v| - natural scale of the total linear momentum
-    double momentumScale(molsys::SimulationBox &simulationBox)
+    Momentum momentumScale(molsys::SimulationBox &simulationBox)
     {
-        auto scale = 0.0;
+        Momentum scale = Momentum::zero();
         for (const auto &atom : simulationBox.getAtoms())
             scale += atom->getMass() * norm(atom->getVelocity());
         return scale;
     }
 
     // sum of |m (r - R)| |v| - natural scale of the total angular momentum
-    double angularMomentumScale(molsys::SimulationBox &simulationBox)
+    AngularMomentum angularMomentumScale(molsys::SimulationBox &simulationBox)
     {
         simulationBox.calculateCenterOfMass();
         const auto centerOfMass = simulationBox.getCenterOfMass();
 
-        auto scale = 0.0;
+        AngularMomentum scale = AngularMomentum::zero();
         for (const auto &atom : simulationBox.getAtoms())
         {
             const auto relativePosition = atom->getPosition() - centerOfMass;
@@ -133,7 +144,7 @@ namespace
         return scale;
     }
 
-    linalg::Vec3D angularMomentumOf(molsys::SimulationBox &simulationBox)
+    AngularMomentum3D angularMomentumOf(molsys::SimulationBox &simulationBox)
     {
         simulationBox.calculateCenterOfMass();
         return simulationBox.calculateAngularMomentum(
@@ -144,33 +155,49 @@ namespace
 
 TEST(TestMaxwellBoltzmann, initializeVelocitiesRemovesLinearMomentum)
 {
-    ThermostatSettings::setTargetTemperature(toTemperature(300.0));
-
-    auto *box = makeBox();
-    maxwellBoltzmann::MaxwellBoltzmann().initializeVelocities(*box);
+    auto           *box = makeBox();
+    GeneralSettings generalSettings;
+    maxwellBoltzmann::MaxwellBoltzmann(generalSettings)
+        .initializeVelocities(*box, toTemperature(300.0));
 
     const auto momentum = box->calculateMomentum();
     const auto scale    = momentumScale(*box);
-    ASSERT_GT(scale, 0.0);
+    ASSERT_GT(scale, Momentum::zero());
 
-    for (size_t i = 0; i < 3; ++i) EXPECT_NEAR(momentum[i], 0.0, 1e-10 * scale);
+    for (size_t i = 0; i < 3; ++i)
+    {
+        EXPECT_NEAR(
+            momentum[i].numerical_value_in(g_per_mol * angstrom / s),
+            0.0,
+            1e-10 * scale.numerical_value_in(g_per_mol * angstrom / s)
+        );
+    }
 
     delete box;
 }
 
 TEST(TestMaxwellBoltzmann, initializeVelocitiesRemovesAngularMomentum)
 {
-    ThermostatSettings::setTargetTemperature(toTemperature(300.0));
-
-    auto *box = makeBox();
-    maxwellBoltzmann::MaxwellBoltzmann().initializeVelocities(*box);
+    auto           *box = makeBox();
+    GeneralSettings generalSettings;
+    maxwellBoltzmann::MaxwellBoltzmann(generalSettings)
+        .initializeVelocities(*box, toTemperature(300.0));
 
     const auto angularMomentum = angularMomentumOf(*box);
     const auto scale           = angularMomentumScale(*box);
-    ASSERT_GT(scale, 0.0);
+    ASSERT_GT(scale, AngularMomentum::zero());
 
     for (size_t i = 0; i < 3; ++i)
-        EXPECT_NEAR(angularMomentum[i], 0.0, 1e-10 * scale);
+    {
+        EXPECT_NEAR(
+            angularMomentum[i].numerical_value_in(
+                g_per_mol * angstrom * angstrom / s
+            ),
+            0.0,
+            1e-10 *
+                scale.numerical_value_in(g_per_mol * angstrom * angstrom / s)
+        );
+    }
 
     delete box;
 }
@@ -181,10 +208,10 @@ TEST(TestMaxwellBoltzmann, initializeVelocitiesReachesTargetTemperature)
     {
         SCOPED_TRACE("target temperature " + std::to_string(target));
 
-        ThermostatSettings::setTargetTemperature(toTemperature(target));
-
-        auto *box = makeBox();
-        maxwellBoltzmann::MaxwellBoltzmann().initializeVelocities(*box);
+        auto           *box = makeBox();
+        GeneralSettings generalSettings;
+        maxwellBoltzmann::MaxwellBoltzmann(generalSettings)
+            .initializeVelocities(*box, toTemperature(target));
 
         // temperature is rescaled last and rescaling does not reintroduce
         // any linear or angular momentum
@@ -202,17 +229,17 @@ TEST(TestMaxwellBoltzmann, initializeVelocitiesReachesTargetTemperature)
 
 TEST(TestMaxwellBoltzmann, initializeVelocitiesSatisfiesAllConstraintsTogether)
 {
-    ThermostatSettings::setTargetTemperature(toTemperature(300.0));
-
     // different random numbers must never break the ordering
     // momentum -> angular momentum -> temperature
     for (uint_fast32_t seed = 1; seed <= 25; ++seed)
     {
         SCOPED_TRACE("seed " + std::to_string(seed));
-        const SeedGuard guard(seed);
+        GeneralSettings generalSettings;
+        const SeedGuard guard(generalSettings, seed);
 
         auto *box = makeBox();
-        maxwellBoltzmann::MaxwellBoltzmann().initializeVelocities(*box);
+        maxwellBoltzmann::MaxwellBoltzmann(generalSettings)
+            .initializeVelocities(*box, toTemperature(300.0));
 
         const auto momentum        = box->calculateMomentum();
         const auto angularMomentum = angularMomentumOf(*box);
@@ -221,8 +248,20 @@ TEST(TestMaxwellBoltzmann, initializeVelocitiesSatisfiesAllConstraintsTogether)
 
         for (size_t i = 0; i < 3; ++i)
         {
-            EXPECT_NEAR(momentum[i], 0.0, 1e-10 * pScale);
-            EXPECT_NEAR(angularMomentum[i], 0.0, 1e-10 * lScale);
+            EXPECT_NEAR(
+                momentum[i].numerical_value_in(g_per_mol * angstrom / s),
+                0.0,
+                1e-10 * pScale.numerical_value_in(g_per_mol * angstrom / s)
+            );
+            EXPECT_NEAR(
+                angularMomentum[i].numerical_value_in(
+                    g_per_mol * angstrom * angstrom / s
+                ),
+                0.0,
+                1e-10 * lScale.numerical_value_in(
+                            g_per_mol * angstrom * angstrom / s
+                        )
+            );
         }
         EXPECT_NEAR(
             box->calculateTemperature().quantity_from_zero().numerical_value_in(
@@ -238,16 +277,16 @@ TEST(TestMaxwellBoltzmann, initializeVelocitiesSatisfiesAllConstraintsTogether)
 
 TEST(TestMaxwellBoltzmann, initializeVelocitiesGivesFiniteNonZeroVelocities)
 {
-    ThermostatSettings::setTargetTemperature(toTemperature(300.0));
-
-    auto *box = makeBox();
-    maxwellBoltzmann::MaxwellBoltzmann().initializeVelocities(*box);
+    auto           *box = makeBox();
+    GeneralSettings generalSettings;
+    maxwellBoltzmann::MaxwellBoltzmann(generalSettings)
+        .initializeVelocities(*box, toTemperature(300.0));
 
     for (const auto &atom : box->getAtoms())
     {
         const auto velocity = atom->getVelocity();
-        EXPECT_GT(norm(velocity), 0.0);
-        for (size_t i = 0; i < 3; ++i) EXPECT_TRUE(std::isfinite(velocity[i]));
+        EXPECT_GT(norm(velocity), 0.0 * angstrom / s);
+        for (size_t i = 0; i < 3; ++i) EXPECT_TRUE(isfinite(velocity[i]));
     }
 
     delete box;
@@ -258,12 +297,12 @@ TEST(
     initializeVelocitiesLeavesPositionsAndMassesUntouched
 )
 {
-    ThermostatSettings::setTargetTemperature(toTemperature(300.0));
-
     auto *reference = makeBox();
     auto *box       = makeBox();
 
-    maxwellBoltzmann::MaxwellBoltzmann().initializeVelocities(*box);
+    GeneralSettings generalSettings;
+    maxwellBoltzmann::MaxwellBoltzmann(generalSettings)
+        .initializeVelocities(*box, toTemperature(300.0));
 
     ASSERT_EQ(box->getNumberOfAtoms(), reference->getNumberOfAtoms());
     for (size_t i = 0; i < box->getNumberOfAtoms(); ++i)
@@ -272,12 +311,12 @@ TEST(
             box->getAtoms()[i]->getPosition(),
             reference->getAtoms()[i]->getPosition()
         );
-        EXPECT_DOUBLE_EQ(
+        EXPECT_EQ(
             box->getAtoms()[i]->getMass(),
             reference->getAtoms()[i]->getMass()
         );
     }
-    EXPECT_DOUBLE_EQ(box->getTotalMass(), reference->getTotalMass());
+    EXPECT_EQ(box->getTotalMass(), reference->getTotalMass());
 
     delete reference;
     delete box;
@@ -285,30 +324,32 @@ TEST(
 
 TEST(TestMaxwellBoltzmann, initializeVelocitiesIsReproducibleForFixedSeed)
 {
-    ThermostatSettings::setTargetTemperature(toTemperature(300.0));
+    std::vector<Vel3D> first;
+    std::vector<Vel3D> second;
+    std::vector<Vel3D> other;
 
-    std::vector<linalg::Vec3D> first;
-    std::vector<linalg::Vec3D> second;
-    std::vector<linalg::Vec3D> other;
-
+    GeneralSettings generalSettings;
     {
-        const SeedGuard guard(4711);
+        const SeedGuard guard(generalSettings, 4711);
         auto           *box = makeBox();
-        maxwellBoltzmann::MaxwellBoltzmann().initializeVelocities(*box);
+        maxwellBoltzmann::MaxwellBoltzmann(generalSettings)
+            .initializeVelocities(*box, toTemperature(300.0));
         first = velocitiesOf(*box);
         delete box;
     }
     {
-        const SeedGuard guard(4711);
+        const SeedGuard guard(generalSettings, 4711);
         auto           *box = makeBox();
-        maxwellBoltzmann::MaxwellBoltzmann().initializeVelocities(*box);
+        maxwellBoltzmann::MaxwellBoltzmann(generalSettings)
+            .initializeVelocities(*box, toTemperature(300.0));
         second = velocitiesOf(*box);
         delete box;
     }
     {
-        const SeedGuard guard(4712);
+        const SeedGuard guard(generalSettings, 4712);
         auto           *box = makeBox();
-        maxwellBoltzmann::MaxwellBoltzmann().initializeVelocities(*box);
+        maxwellBoltzmann::MaxwellBoltzmann(generalSettings)
+            .initializeVelocities(*box, toTemperature(300.0));
         other = velocitiesOf(*box);
         delete box;
     }
@@ -319,14 +360,12 @@ TEST(TestMaxwellBoltzmann, initializeVelocitiesIsReproducibleForFixedSeed)
 
 TEST(TestMaxwellBoltzmann, initializeVelocitiesForZeroTargetTemperatureThrows)
 {
-    // a zero target temperature generates only zero velocities, which cannot
-    // be rescaled to a (zero) target - the final temperature reset rejects it
-    ThermostatSettings::setTargetTemperature(toTemperature(0.0));
-
-    auto *box = makeBox();
+    GeneralSettings generalSettings;
+    auto           *box = makeBox();
 
     EXPECT_THROW_MSG(
-        maxwellBoltzmann::MaxwellBoltzmann().initializeVelocities(*box),
+        maxwellBoltzmann::MaxwellBoltzmann(generalSettings)
+            .initializeVelocities(*box, toTemperature(0.0)),
         exc::UserInputException,
         "Cannot rescale a zero-temperature system. Initialize velocities first."
     );

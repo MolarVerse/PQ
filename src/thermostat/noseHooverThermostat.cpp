@@ -25,14 +25,11 @@
 #include <algorithm>
 #include <cstddef>
 
-#include "constants/conversionFactors.hpp"
-#include "constants/internalConversionFactors.hpp"
 #include "exceptions.hpp"
 #include "globalTimer.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
 #include "thermostatSettings.hpp"
-#include "timingsSettings.hpp"
 #include "units.hpp"
 
 namespace thermostat
@@ -42,18 +39,16 @@ namespace thermostat
      * @brief Construct a new Nose Hoover Thermostat:: Nose Hoover Thermostat
      * object
      *
-     * @param targetTemp
      * @param nhSettings Reference to the NoseHooverSettings object containing
      * the Nose-Hoover chain parameters such as chi, zeta, and coupling
      * frequency.
      */
     NoseHooverThermostat::NoseHooverThermostat(
-        const NoseHooverSettings &nhSettings,
-        const Temperature        &targetTemp
+        const NoseHooverSettings &nhSettings
     )
-        : Thermostat(targetTemp), _nhSettings(nhSettings)
+        : _nhSettings(nhSettings)
     {
-        const auto length = nhSettings.getNoseHooverChainLength() + 1;
+        const auto length = nhSettings.get_nhChainLength() + 1;
         _chi.reserve(length);
         _zeta.reserve(length);
 
@@ -62,9 +57,9 @@ namespace thermostat
 
         if (nhSettings.isChiAndZetaSet())
         {
-            for (const auto &[idx, chi] : nhSettings.getChi()) _chi[idx] = chi;
+            for (const auto &[idx, chi] : nhSettings.get_chi()) _chi[idx] = chi;
 
-            for (const auto &[idx, zeta] : nhSettings.getZeta())
+            for (const auto &[idx, zeta] : nhSettings.get_zeta())
                 _zeta[idx] = zeta;
         }
     }
@@ -76,15 +71,17 @@ namespace thermostat
      * and by the degrees of freedom
      *
      * @param simulationBox
+     * @param targetTemperature The target temperature for the system
      *
      * @throw exc::UserInputException for a zero target temperature or zero
      * degrees of freedom
      */
     void NoseHooverThermostat::_requireCoupling(
-        const molsys::SimulationBox &simulationBox
-    ) const
+        const molsys::SimulationBox &simulationBox,
+        const Temperature           &targetTemperature
+    )
     {
-        if (getTargetTemperature().quantity_from_zero() <= 0.0)
+        if (targetTemperature.quantity_from_zero() <= 0.0)
         {
             throw exc::UserInputException(
                 "Cannot apply the Nose-Hoover thermostat with a target "
@@ -101,30 +98,28 @@ namespace thermostat
      * @details the Nose-Hoover thermostat is applied on the forces of the atoms
      * after force calculation
      *
-     * @param simulationBox simulation box
+     * @param simulationBox simulation box containing all atoms
+     * @param targetTemperature The target temperature for the system
      */
     void NoseHooverThermostat::applyThermostatOnForces(
-        molsys::SimulationBox &simulationBox
+        molsys::SimulationBox &simulationBox,
+        const Temperature     &targetTemperature
     )
     {
         auto _ = scopedTimer(TimerId::Thermostat, "Nose-Hoover - Forces");
 
-        _requireCoupling(simulationBox);
+        _requireCoupling(simulationBox, targetTemperature);
 
-        const auto boltzmannConstant = BOLTZMANN_CONSTANT_IN_KCAL_PER_MOL;
         const auto kT_target =
-            boltzmannConstant *
-            getTargetTemperature().quantity_from_zero().numerical_value_in(K);
+            targetTemperature.quantity_from_zero() * gas_constant;
 
         const auto degreesOfFreedom =
             static_cast<double>(simulationBox.getDegreesOfFreedom());
-        const auto couplingFreq = _nhSettings->getNoseHooverCouplingFrequency();
-        const auto couplingFreqSquared =
-            (couplingFreq * couplingFreq).numerical_value_in(Hz * Hz);
+        const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
+        const auto couplingFreqSquared = (couplingFreq * couplingFreq);
 
-        auto factor  = _chi[0] * couplingFreqSquared;
-        factor      /= (kT_target * degreesOfFreedom);
-        factor      *= MOMENTUM_TO_FORCE;
+        auto factor =
+            _chi[0] * couplingFreqSquared / (kT_target * degreesOfFreedom);
 
         auto applyNoseHoover = [factor](auto &atom)
         { atom->addForce(-factor * atom->getVelocity() * atom->getMass()); };
@@ -138,48 +133,48 @@ namespace thermostat
      * @details the Nose-Hoover thermostat is applied on the velocities of the
      * atoms after velocity integration
      *
-     * @param simulationBox simulation box
+     * @param simulationBox simulation box containing all atoms
      * @param physicalData physical data
+     * @param targetTemperature The target temperature for the system
+     * @param timeStep the integration time step used for velocity updates
      */
     void NoseHooverThermostat::applyThermostat(
         molsys::SimulationBox      &simulationBox,
-        physicalData::PhysicalData &physicalData
+        physicalData::PhysicalData &physicalData,
+        const Temperature          &targetTemperature,
+        const Time                 &timeStep
     )
     {
         auto _ = scopedTimer(TimerId::Thermostat, "Nose-Hoover - Velocities");
 
-        _requireCoupling(simulationBox);
+        _requireCoupling(simulationBox, targetTemperature);
 
         physicalData.calculateTemperature(simulationBox);
 
-        setTemperature(physicalData.getTemperature());
+        setTemperature(physicalData.get_temperature());
 
         const auto degreesOfFreedom =
             static_cast<double>(simulationBox.getDegreesOfFreedom());
 
-        const auto couplingFreq = _nhSettings->getNoseHooverCouplingFrequency();
-        const auto couplingFreqSquared =
-            (couplingFreq * couplingFreq).numerical_value_in(Hz * Hz);
-        const auto timestep =
-            settings::TimingsSettings::getTimeStep().numerical_value_in(s);
-        const auto boltzmannConstant = BOLTZMANN_CONSTANT_IN_KCAL_PER_MOL;
+        const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
+        const auto couplingFreqSquared = couplingFreq * couplingFreq;
 
         const auto thermalEnergy =
-            boltzmannConstant *
-            getTemperature().quantity_from_zero().numerical_value_in(K);
+            getTemperature().quantity_from_zero() * gas_constant;
         const auto thermalEnergyTarget =
-            boltzmannConstant *
-            getTargetTemperature().quantity_from_zero().numerical_value_in(K);
+            targetTemperature.quantity_from_zero() * gas_constant;
 
-        auto chi = (thermalEnergy - thermalEnergyTarget) * degreesOfFreedom;
-        chi -= _chi[0] * _chi[1] / thermalEnergyTarget * couplingFreqSquared;
+        auto chiHelper =
+            (thermalEnergy - thermalEnergyTarget) * degreesOfFreedom;
+        chiHelper -=
+            _chi[0] * _chi[1] / thermalEnergyTarget * couplingFreqSquared;
 
-        _chi[0] += timestep * chi;
+        _chi[0] += timeStep * chiHelper;
 
         auto helpRatio = _chi[0] / (thermalEnergyTarget * degreesOfFreedom) *
                          couplingFreqSquared;
 
-        _zeta[0]   += helpRatio * timestep;
+        _zeta[0]   += helpRatio * timeStep;
         auto ratio  = helpRatio * _chi[0];
 
         auto energyMomentum = ratio;
@@ -187,23 +182,23 @@ namespace thermostat
 
         for (size_t i = 1; i < _chi.size() - 1; ++i)
         {
-            chi  = ratio;
-            chi -= thermalEnergyTarget;
-            chi -= _chi[i] * _chi[i + 1] / thermalEnergyTarget *
-                   couplingFreqSquared;
+            chiHelper  = ratio;
+            chiHelper -= thermalEnergyTarget;
+            chiHelper -= _chi[i] * _chi[i + 1] / thermalEnergyTarget *
+                         couplingFreqSquared;
 
-            _chi[i] += timestep * chi;
+            _chi[i] += timeStep * chiHelper;
 
             helpRatio  = _chi[i] / thermalEnergyTarget * couplingFreqSquared;
-            _zeta[i]  += helpRatio * timestep;
+            _zeta[i]  += helpRatio * timeStep;
             ratio      = helpRatio * _chi[i];
 
             energyMomentum += ratio;
             energyFriction += _zeta[i];
         }
 
-        physicalData.setNoseHooverMomentumEnergy(energyMomentum);
-        physicalData.setNoseHooverFrictionEnergy(energyFriction);
+        physicalData.set_noseHooverMomentumEnergy(energyMomentum);
+        physicalData.set_noseHooverFrictionEnergy(energyFriction);
     }
     /***************************
      *                         *
@@ -217,9 +212,9 @@ namespace thermostat
      * @details only the real chain links are returned, not the internal zero
      * boundary term
      *
-     * @return std::vector<double>
+     * @return std::vector<Action>
      */
-    std::vector<double> NoseHooverThermostat::getChi() const
+    std::vector<Action> NoseHooverThermostat::getChi() const
     {
         return {_chi.begin(), _chi.end() - 1};
     }
@@ -230,9 +225,9 @@ namespace thermostat
      * @details only the real chain links are returned, not the internal
      * boundary term
      *
-     * @return std::vector<double>
+     * @return std::vector<Quantity>
      */
-    std::vector<double> NoseHooverThermostat::getZeta() const
+    std::vector<Quantity> NoseHooverThermostat::getZeta() const
     {
         return {_zeta.begin(), _zeta.end() - 1};
     }
@@ -242,7 +237,7 @@ namespace thermostat
      *
      * @return ThermostatType
      */
-    ThermostatType NoseHooverThermostat::getThermostatType() const
+    ThermostatType NoseHooverThermostat::get_thermostatType() const
     {
         return ThermostatType::NOSE_HOOVER;
     }

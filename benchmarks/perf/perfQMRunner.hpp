@@ -41,6 +41,7 @@
 #include <string_view>
 #include <vector>
 
+#include "settings.hpp"
 #include "units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
@@ -82,38 +83,52 @@ namespace benchQMRunner
             const ExternalQMSettings &externalQMSettings,
             const FileSettings       &fileSettings,
             std::filesystem::path     directory
-        )
-            : Runner(qmSettings, externalQMSettings),
-              _directory(std::move(directory)),
-              _fileSettings(fileSettings)
-        {
-        }
+        );
 
        protected:
         void _executeCommand(
-            const std::string_view /*command*/,
-            const std::string_view /*program*/
-        ) const override
-        {
-            constexpr auto overwrite =
-                std::filesystem::copy_options::overwrite_existing;
-            std::filesystem::copy_file(
-                _directory / "forces.canned",
-                _fileSettings.getQMForcesTempFileName(),
-                overwrite
-            );
-            std::filesystem::copy_file(
-                _directory / "charges.canned",
-                _fileSettings.getQMChargesTempFileName(),
-                overwrite
-            );
-            std::filesystem::copy_file(
-                _directory / "stress.canned",
-                _fileSettings.getStressTensorTempFileName(),
-                overwrite
-            );
-        }
+            std::string_view command,
+            std::string_view program
+        ) const override;
     };
+
+    template <typename Runner>
+    CannedResultsRunner<Runner>::CannedResultsRunner(
+        const QMSettings         &qmSettings,
+        const ExternalQMSettings &externalQMSettings,
+        const FileSettings       &fileSettings,
+        std::filesystem::path     directory
+    )
+        : Runner(qmSettings, externalQMSettings),
+          _directory(std::move(directory)),
+          _fileSettings(fileSettings)
+    {
+    }
+
+    template <typename Runner>
+    void CannedResultsRunner<Runner>::_executeCommand(
+        std::string_view /*command*/,
+        std::string_view /*program*/
+    ) const
+    {
+        constexpr auto overwrite =
+            std::filesystem::copy_options::overwrite_existing;
+        std::filesystem::copy_file(
+            _directory / "forces.canned",
+            _fileSettings.get_qmForcesTempFile(),
+            overwrite
+        );
+        std::filesystem::copy_file(
+            _directory / "charges.canned",
+            _fileSettings.get_qmChargesTempFile(),
+            overwrite
+        );
+        std::filesystem::copy_file(
+            _directory / "stress.canned",
+            _fileSettings.get_stressTensorTempFile(),
+            overwrite
+        );
+    }
 
     inline void writeCannedResults(const std::filesystem::path &directory)
     {
@@ -142,7 +157,7 @@ namespace benchQMRunner
 
     inline void buildBox(molsys::SimulationBox &simulationBox)
     {
-        const auto length = SPACING * static_cast<double>(PER_SIDE);
+        const auto length = SPACING * static_cast<double>(PER_SIDE) * angstrom;
         molsys::OrthorhombicBox orthoBox{{length, length, length}};
         simulationBox.setBox(orthoBox, false);
 
@@ -172,8 +187,11 @@ namespace benchQMRunner
             {
                 auto atom = std::make_shared<molsys::Atom>();
                 atom->setName(names.at(i));
-                atom->setPosition(origin + offset.at(i));
-                atom->setPartialCharge((i == 0) ? -0.82 : 0.41);
+                atom->setPosition((origin + offset.at(i)) * angstrom);
+                atom->setPartialCharge(
+                    (i == 0) ? -0.82 * elementary_charge
+                             : 0.41 * elementary_charge
+                );
                 molecule.addAtom(atom);
                 simulationBox.addAtom(atom);
             }
@@ -195,17 +213,16 @@ namespace benchQMRunner
 
     template <typename Runner>
     inline int run(
-        QMSettings               &qmSettings,
-        const molsys::Periodicity periodicity,
-        const std::uint64_t       iterations,
-        FileSettings             &fileSettings
+        Settings            settings,
+        molsys::Periodicity periodicity,
+        std::uint64_t       iterations
     )
     {
         const auto directory =
             std::filesystem::temp_directory_path() /
             std::format(
                 "pq_perf_qm_runner_{}",
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(settings.qmSettings.get_qmMethod())
             );
         std::filesystem::remove_all(directory);
         std::filesystem::create_directories(directory);
@@ -215,12 +232,16 @@ namespace benchQMRunner
         const auto original = std::filesystem::current_path();
         std::filesystem::current_path(directory);
 
-        settings::GeneralSettings::setJobtype(JobType::QMMM_MD);
-        qmSettings.setRemoveNetForceByUser(true);
-        qmSettings.setQMLoopTimeLimitByUser(0.0 * s);
+        settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+        settings.hybridSettings.finalize(
+            settings.fileSettings,
+            settings.generalSettings.getJobtype()
+        );
+        settings.qmSettings.set_removeNetForceByUser(true);
+        settings.qmSettings.set_qmLoopTimeLimitByUser(0.0 * s);
 
         ExternalQMSettings externalQMSettings;
-        externalQMSettings.setQMScriptFullPathByUser(
+        externalQMSettings.set_qmScriptFullPathByUser(
             (directory / "script.sh").string()
         );
         externalQMSettings.finalize();
@@ -228,8 +249,12 @@ namespace benchQMRunner
         molsys::SimulationBox simulationBox;
         buildBox(simulationBox);
 
-        CannedResultsRunner<Runner>
-             runner(qmSettings, externalQMSettings, fileSettings, directory);
+        CannedResultsRunner<Runner> runner(
+            settings.qmSettings,
+            externalQMSettings,
+            settings.fileSettings,
+            directory
+        );
         auto physicalData = physicalData::PhysicalData();
 
         perfAllocBegin();
@@ -237,13 +262,24 @@ namespace benchQMRunner
         CALLGRIND_ZERO_STATS;
 
         for (std::uint64_t i = 0; i < iterations; ++i)
-            runner.run(simulationBox, physicalData, periodicity, fileSettings);
+        {
+            runner.run(
+                simulationBox,
+                physicalData,
+                periodicity,
+                settings.fileSettings,
+                settings.hybridSettings
+            );
+        }
 
         std::filesystem::current_path(original);
         std::filesystem::remove_all(directory);
 
         // read state so the loop cannot be optimized away
-        std::cout << std::format("{:.6f}\n", physicalData.getQMEnergy());
+        std::cout << std::format(
+            "{:.6f}\n",
+            physicalData.get_qmEnergy().numerical_value_in(kcal_per_mol)
+        );
         return 0;
     }
 }   // namespace benchQMRunner

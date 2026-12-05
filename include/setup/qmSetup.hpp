@@ -32,7 +32,7 @@ namespace engine
     class QMMDEngine;   // forward declaration
 }   // namespace engine
 
-class ReferenceSettings;
+struct Settings;
 struct TestQMSetupUtils;
 
 namespace setup
@@ -48,29 +48,18 @@ namespace setup
     class QMSetup
     {
        private:
-        engine::QMCapableEngine           &_qmCapableEngine;
-        mstd::ConstRef<QMSettings>         _qmSettings;
-        mstd::ConstRef<MaceSettings>       _maceSettings;
-        mstd::ConstRef<FennolSettings>     _fennolSettings;
-        mstd::ConstRef<DftbSettings>       _dftbSettings;
-        mstd::ConstRef<XtbSettings>        _xtbSettings;
-        mstd::ConstRef<ExternalQMSettings> _externalQMSettings;
+        engine::QMCapableEngine &_qmCapableEngine;
+        mstd::ConstRef<Settings> _settings;
 
        public:
         explicit QMSetup(
-            engine::QMCapableEngine  &qmCapableEngine,
-            const QMSettings         &qmSettings,
-            const MaceSettings       &maceSettings,
-            const FennolSettings     &fennolSettings,
-            const DftbSettings       &dftbSettings,
-            const XtbSettings        &xtbSettings,
-            const ExternalQMSettings &externalQMSettings
+            engine::QMCapableEngine &qmCapableEngine,
+            const Settings          &settings
         );
 
-        void        setup();
-        void        setupQMMethod();
-        static void setupCoulombRadiusCutOff();
-        void        setupWriteInfo() const;
+        void setup();
+        void setupQMMethod();
+        void setupWriteInfo() const;
 
         friend struct ::TestQMSetupUtils;
     };

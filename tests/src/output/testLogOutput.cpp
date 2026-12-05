@@ -28,6 +28,7 @@
 
 #include "outputMessages.hpp"
 #include "systemInfo.hpp"
+#include "units.hpp"
 
 /**
  * @brief tests writing header to log file
@@ -35,7 +36,6 @@
  */
 TEST_F(TestLogOutput, writeHeader)
 {
-    _logOutput->setFilename("default.log", false);
     _logOutput->writeHeader();
     _logOutput->close();
     std::ifstream file("default.log");
@@ -126,8 +126,7 @@ TEST_F(TestLogOutput, writeHeader)
  */
 TEST_F(TestLogOutput, writeEndedNormally)
 {
-    _logOutput->setFilename("default.log", false);
-    _logOutput->writeEndedNormally(0.1);
+    _logOutput->writeEndedNormally(0.1 * s);
     _logOutput->close();
     std::ifstream file("default.log");
     std::string   line;
@@ -178,7 +177,6 @@ TEST_F(TestLogOutput, writeEndedNormally)
  */
 TEST_F(TestLogOutput, writeDensityWarning)
 {
-    _logOutput->setFilename("default.log", false);
     _logOutput->writeDensityWarning();
     _logOutput->close();
     std::ifstream file("default.log");
@@ -196,8 +194,7 @@ TEST_F(TestLogOutput, writeDensityWarning)
  */
 TEST_F(TestLogOutput, writeInitialMomentum)
 {
-    _logOutput->setFilename("default.log", false);
-    _logOutput->writeInitialMomentum(0.1);
+    _logOutput->writeInitialMomentum(0.1 * g_per_mol * angstrom / fs);
     _logOutput->close();
     std::ifstream file("default.log");
     std::string   line;
@@ -218,7 +215,6 @@ TEST_F(TestLogOutput, writeInitialMomentum)
  */
 TEST_F(TestLogOutput, TestwriteSetupWarning)
 {
-    _logOutput->setFilename("default.log", false);
     _logOutput->writeSetupWarning("This is a warning message.");
     _logOutput->close();
     std::ifstream file("default.log");
@@ -237,7 +233,6 @@ TEST_F(TestLogOutput, TestAddAndFlushQueuedWarnings)
     _logOutput->queueWarning("This keyword is deprecated and will be removed.");
     _logOutput->queueWarning("Combining these two methods is discouraged.");
 
-    _logOutput->setFilename("default.log", false);
     _logOutput->flushQueuedWarnings();
     _logOutput->close();
     std::ifstream file("default.log");

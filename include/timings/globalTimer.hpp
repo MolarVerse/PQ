@@ -36,8 +36,8 @@ namespace timings
         std::array<Timer, TimerIdMeta::size> _timers{};
 
        public:
-        [[nodiscard]] double calculateLoopTime() const;
-        [[nodiscard]] double calculateElapsedTime() const;
+        [[nodiscard]] Time calculateLoopTime() const;
+        [[nodiscard]] Time calculateElapsedTime() const;
 
         [[nodiscard]] std::vector<Timer> sortTimers() const;
 
@@ -54,8 +54,7 @@ namespace timings
         [[nodiscard]] Timer       &_getSimulationTimer();
         [[nodiscard]] const Timer &_getSimulationTimer() const;
 
-        [[nodiscard]] Timer       &_getTimer(TimerId id);
-        [[nodiscard]] const Timer &_getTimer(TimerId id) const;
+        [[nodiscard]] Timer &_getTimer(TimerId id);
     };
 }   // namespace timings
 

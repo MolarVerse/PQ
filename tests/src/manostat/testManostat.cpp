@@ -27,21 +27,25 @@
 
 #include "atom.hpp"
 #include "berendsenManostat.hpp"
-#include "constants/internalConversionFactors.hpp"
 #include "enums/manostat.hpp"
 #include "exceptions.hpp"
-#include "generalSettings.hpp"
 #include "manostatSettings.hpp"
 #include "mathUtilities.hpp"
 #include "molecule.hpp"
-#include "potentialSettings.hpp"
 #include "stochasticRescalingManostat.hpp"
-#include "thermostatSettings.hpp"
 #include "throwWithMessage.hpp"
-#include "timingsSettings.hpp"
 #include "triclinicBox.hpp"
 #include "unit_types.hpp"
 #include "units.hpp"
+#include "vector3d/vector3dClass.hpp"
+
+namespace
+{
+    // pressure in bar corresponding to 1 kcal/mol/A^3
+    const double PRESSURE_FACTOR =
+        (1.0 * kcal_per_mol / angstrom3 / avogadro_constant)
+            .numerical_value_in(bar);
+}   // namespace
 
 class TestableSimSpaceScalingManostat : public manostat::BerendsenManostat
 {
@@ -51,11 +55,16 @@ class TestableSimSpaceScalingManostat : public manostat::BerendsenManostat
     static QuantityTensor3D toSimSpaceScaling(
         const linalg::tensor3D& scalingTensor,
         const molsys::Box&      box
-    )
-    {
-        return _toSimSpaceScaling(scalingTensor, box);
-    }
+    );
 };
+
+QuantityTensor3D TestableSimSpaceScalingManostat::toSimSpaceScaling(
+    const linalg::tensor3D& scalingTensor,
+    const molsys::Box&      box
+)
+{
+    return _toSimSpaceScaling(scalingTensor, box);
+}
 
 class TestableStochasticRescalingManostat
     : public manostat::StochasticRescalingManostat
@@ -63,12 +72,21 @@ class TestableStochasticRescalingManostat
    public:
     using StochasticRescalingManostat::StochasticRescalingManostat;
 
-    void setPressure(const Pressure pressure) { _setPressure(pressure); }
-    void setPressureTensor(const PressureTensor3D& pTensor)
-    {
-        _setPressureTensor(pTensor);
-    }
+    void setPressure(Pressure pressure);
+    void setPressureTensor(const PressureTensor3D& pTensor);
 };
+
+void TestableStochasticRescalingManostat::setPressure(Pressure pressure)
+{
+    _setPressure(pressure);
+}
+
+void TestableStochasticRescalingManostat::setPressureTensor(
+    const PressureTensor3D& pTensor
+)
+{
+    _setPressureTensor(pTensor);
+}
 
 class TestableAnisotropicStochasticRescalingManostat
     : public manostat::AnisotropicStochasticRescalingManostat
@@ -77,11 +95,15 @@ class TestableAnisotropicStochasticRescalingManostat
     using AnisotropicStochasticRescalingManostat::
         AnisotropicStochasticRescalingManostat;
 
-    void setPressureTensor(const PressureTensor3D& pTensor)
-    {
-        _setPressureTensor(pTensor);
-    }
+    void setPressureTensor(const PressureTensor3D& pTensor);
 };
+
+void TestableAnisotropicStochasticRescalingManostat::setPressureTensor(
+    const PressureTensor3D& pTensor
+)
+{
+    _setPressureTensor(pTensor);
+}
 
 class TestableSemiIsotropicStochasticRescalingManostat
     : public manostat::SemiIsotropicStochasticRescalingManostat
@@ -90,11 +112,15 @@ class TestableSemiIsotropicStochasticRescalingManostat
     using SemiIsotropicStochasticRescalingManostat::
         SemiIsotropicStochasticRescalingManostat;
 
-    void setPressureTensor(const PressureTensor3D& pTensor)
-    {
-        _setPressureTensor(pTensor);
-    }
+    void setPressureTensor(const PressureTensor3D& pTensor);
 };
+
+void TestableSemiIsotropicStochasticRescalingManostat::setPressureTensor(
+    const PressureTensor3D& pTensor
+)
+{
+    _setPressureTensor(pTensor);
+}
 
 class TestableFullAnisotropicStochasticRescalingManostat
     : public manostat::FullAnisotropicStochasticRescalingManostat
@@ -103,22 +129,30 @@ class TestableFullAnisotropicStochasticRescalingManostat
     using FullAnisotropicStochasticRescalingManostat::
         FullAnisotropicStochasticRescalingManostat;
 
-    void setPressureTensor(const PressureTensor3D& pTensor)
-    {
-        _setPressureTensor(pTensor);
-    }
+    void setPressureTensor(const PressureTensor3D& pTensor);
 };
+
+void TestableFullAnisotropicStochasticRescalingManostat::setPressureTensor(
+    const PressureTensor3D& pTensor
+)
+{
+    _setPressureTensor(pTensor);
+}
 
 class TestableBerendsenManostat : public manostat::BerendsenManostat
 {
    public:
     using BerendsenManostat::BerendsenManostat;
 
-    void setPressureTensor(const PressureTensor3D& pTensor)
-    {
-        _setPressureTensor(pTensor);
-    }
+    void setPressureTensor(const PressureTensor3D& pTensor);
 };
+
+void TestableBerendsenManostat::setPressureTensor(
+    const PressureTensor3D& pTensor
+)
+{
+    _setPressureTensor(pTensor);
+}
 
 class TestableSemiIsotropicBerendsenManostat
     : public manostat::SemiIsotropicBerendsenManostat
@@ -126,11 +160,15 @@ class TestableSemiIsotropicBerendsenManostat
    public:
     using SemiIsotropicBerendsenManostat::SemiIsotropicBerendsenManostat;
 
-    void setPressureTensor(const PressureTensor3D& pTensor)
-    {
-        _setPressureTensor(pTensor);
-    }
+    void setPressureTensor(const PressureTensor3D& pTensor);
 };
+
+void TestableSemiIsotropicBerendsenManostat::setPressureTensor(
+    const PressureTensor3D& pTensor
+)
+{
+    _setPressureTensor(pTensor);
+}
 
 class TestableAnisotropicBerendsenManostat
     : public manostat::AnisotropicBerendsenManostat
@@ -138,11 +176,15 @@ class TestableAnisotropicBerendsenManostat
    public:
     using AnisotropicBerendsenManostat::AnisotropicBerendsenManostat;
 
-    void setPressureTensor(const PressureTensor3D& pTensor)
-    {
-        _setPressureTensor(pTensor);
-    }
+    void setPressureTensor(const PressureTensor3D& pTensor);
 };
+
+void TestableAnisotropicBerendsenManostat::setPressureTensor(
+    const PressureTensor3D& pTensor
+)
+{
+    _setPressureTensor(pTensor);
+}
 
 class TestableFullAnisotropicBerendsenManostat
     : public manostat::FullAnisotropicBerendsenManostat
@@ -150,11 +192,15 @@ class TestableFullAnisotropicBerendsenManostat
    public:
     using FullAnisotropicBerendsenManostat::FullAnisotropicBerendsenManostat;
 
-    void setPressureTensor(const PressureTensor3D& pTensor)
-    {
-        _setPressureTensor(pTensor);
-    }
+    void setPressureTensor(const PressureTensor3D& pTensor);
 };
+
+void TestableFullAnisotropicBerendsenManostat::setPressureTensor(
+    const PressureTensor3D& pTensor
+)
+{
+    _setPressureTensor(pTensor);
+}
 
 namespace
 {
@@ -164,28 +210,27 @@ namespace
         physicalData::PhysicalData& physicalData
     )
     {
-        settings::PotentialSettings::setCoulombRadiusCutOff(4.0);
-        settings::TimingsSettings::setTimeStep(1.0 * fs);
-
-        molsys::OrthorhombicBox orthoBox{{10.0, 10.0, 10.0}};
+        molsys::OrthorhombicBox orthoBox{
+            {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+        };
         simulationBox.setBox(orthoBox, false);
-        simulationBox.setTotalMass(2.0);
+        simulationBox.setTotalMass(2.0 * g_per_mol);
 
-        physicalData.setVirial(diagonalMatrix(linalg::Vec3D(0.0)));
+        physicalData.set_virial(VirialPerMol::zero());
         physicalData.setKineticEnergyMolecularVector(
-            diagonalMatrix(linalg::Vec3D(0.0))
+            diagonalMatrix(linalg::Vec3D(0.0)) * kcal_per_mol
         );
         physicalData.setKineticEnergyAtomicVector(
-            diagonalMatrix(linalg::Vec3D(0.0))
+            diagonalMatrix(linalg::Vec3D(0.0)) * kcal_per_mol
         );
 
         auto atom1 = std::make_shared<molsys::Atom>();
         auto atom2 = std::make_shared<molsys::Atom>();
 
-        atom1->setPosition({4.95, 0.0, 0.0});
-        atom2->setPosition({-4.85, 0.0, 0.0});
-        atom1->setMass(1.0);
-        atom2->setMass(1.0);
+        atom1->setPosition(linalg::Vec3D{4.95, 0.0, 0.0} * angstrom);
+        atom2->setPosition(linalg::Vec3D{-4.85, 0.0, 0.0} * angstrom);
+        atom1->setMass(1.0 * g_per_mol);
+        atom2->setMass(1.0 * g_per_mol);
 
         auto molecule = molsys::Molecule();
         molecule.addAtom(atom1);
@@ -197,12 +242,13 @@ namespace
         simulationBox.addMolecule(molecule);
     }
 
-    linalg::Vec3D getMinimumImageDistance(molsys::SimulationBox& simulationBox)
+    Pos3D getMinimumImageDistance(molsys::SimulationBox& simulationBox)
     {
         const auto mol = simulationBox.getMolecule(0);
 
-        auto dPosition = mol.getAtomPosition(AtomIndex{1}) -
-                         mol.getAtomPosition(AtomIndex{0});
+        auto dPosition =
+            (mol.getAtomPosition(AtomIndex{1}) -
+             mol.getAtomPosition(AtomIndex{0}));
         simulationBox.applyPBC(dPosition);
 
         return dPosition;
@@ -217,24 +263,34 @@ namespace
         const auto centerOfMass =
             simulationBox.getMolecule(0).getCenterOfMass();
 
-        EXPECT_NEAR(simulationBox.getBoxDimensions()[0], 9.8, 1e-12);
-        EXPECT_NEAR(centerOfMass[0], -4.851, 1e-12);
-        EXPECT_NEAR(centerOfMass[1], 0.0, 1e-12);
-        EXPECT_NEAR(centerOfMass[2], 0.0, 1e-12);
-        EXPECT_NEAR(dPosition[0], 0.2, 1e-12);
-        EXPECT_NEAR(dPosition[1], 0.0, 1e-12);
-        EXPECT_NEAR(dPosition[2], 0.0, 1e-12);
+        EXPECT_NEAR(
+            simulationBox.getBoxDimensions()[0].numerical_value_in(angstrom),
+            9.8,
+            1e-12
+        );
+        EXPECT_NEAR(
+            centerOfMass[0].numerical_value_in(angstrom),
+            -4.851,
+            1e-12
+        );
+        EXPECT_NEAR(centerOfMass[1].numerical_value_in(angstrom), 0.0, 1e-12);
+        EXPECT_NEAR(centerOfMass[2].numerical_value_in(angstrom), 0.0, 1e-12);
+        EXPECT_NEAR(dPosition[0].numerical_value_in(angstrom), 0.2, 1e-12);
+        EXPECT_NEAR(dPosition[1].numerical_value_in(angstrom), 0.0, 1e-12);
+        EXPECT_NEAR(dPosition[2].numerical_value_in(angstrom), 0.0, 1e-12);
 
         for (AtomIndex atomIndex{0}; atomIndex.get() < 2; ++atomIndex)
         {
             for (size_t axis = 0; axis < 3; ++axis)
             {
-                const auto coordinate =
-                    simulationBox.getMolecule(0).getAtomPosition(
-                        atomIndex
-                    )[axis];
+                const auto coordinate = simulationBox.getMolecule(0)
+                                            .getAtomPosition(atomIndex)[axis]
+                                            .numerical_value_in(angstrom);
                 const auto halfBoxLength =
-                    simulationBox.getBoxDimensions()[axis] / 2.0;
+                    simulationBox.getBoxDimensions()[axis].numerical_value_in(
+                        angstrom
+                    ) /
+                    2.0;
 
                 EXPECT_GE(coordinate, -halfBoxLength);
                 EXPECT_LT(coordinate, halfBoxLength);
@@ -242,15 +298,16 @@ namespace
         }
     }
 
-    double getMinimumImageDistance(
+    Distance getMinimumImageDistance(
         molsys::SimulationBox& simulationBox,
-        const size_t           moleculeIndex
+        size_t                 moleculeIndex
     )
     {
         const auto mol = simulationBox.getMolecule(moleculeIndex);
 
-        auto dPosition = mol.getAtomPosition(AtomIndex{1}) -
-                         mol.getAtomPosition(AtomIndex{0});
+        auto dPosition =
+            (mol.getAtomPosition(AtomIndex{1}) -
+             mol.getAtomPosition(AtomIndex{0}));
 
         simulationBox.applyPBC(dPosition);
 
@@ -267,18 +324,18 @@ TEST_F(TestManostat, CalculatePressure)
     _manostat->calculatePressure(*_box, *_data);
 
     EXPECT_DOUBLE_EQ(
-        _data->getPressure().numerical_value_in(bar),
+        _data->get_pressure().numerical_value_in(bar),
         3.0 * PRESSURE_FACTOR
     );
     EXPECT_DOUBLE_EQ(
-        _data->getCoupledPressure().numerical_value_in(bar),
+        _data->get_coupledPressure().numerical_value_in(bar),
         3.0 * PRESSURE_FACTOR
     );
 }
 
 TEST_F(TestManostat, CalculatePressureWithFixedAxis)
 {
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::Z);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::Z);
 
     // _data has kinEnergyMolecular = diag(1, 2, 3), virial = diag(1, 2, 3)
     // 2 * kin + vir = diag(3, 6, 9) / volume(2.0) = diag(1.5, 3.0, 4.5) *
@@ -287,23 +344,23 @@ TEST_F(TestManostat, CalculatePressureWithFixedAxis)
     _manostat->calculatePressure(*_box, *_data);
 
     EXPECT_DOUBLE_EQ(
-        _data->getPressure().numerical_value_in(bar),
+        _data->get_pressure().numerical_value_in(bar),
         3.0 * PRESSURE_FACTOR
     );
     EXPECT_DOUBLE_EQ(
-        _data->getCoupledPressure().numerical_value_in(bar),
+        _data->get_coupledPressure().numerical_value_in(bar),
         2.25 * PRESSURE_FACTOR
     );
 
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::ALL);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::ALL);
     _manostat->calculatePressure(*_box, *_data);
 
     EXPECT_DOUBLE_EQ(
-        _data->getCoupledPressure().numerical_value_in(bar),
+        _data->get_coupledPressure().numerical_value_in(bar),
         3.0 * PRESSURE_FACTOR
     );
 
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::NONE);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);
 }
 
 /**
@@ -312,16 +369,13 @@ TEST_F(TestManostat, CalculatePressureWithFixedAxis)
  */
 TEST_F(TestManostat, ChangeVirialToAtomic)
 {
-    settings::GeneralSettings::setVirialType(VirialType::ATOMIC);
+    _settings->manostatSettings.set_virialByUser(VirialType::ATOMIC);
     _manostat->calculatePressure(*_box, *_data);
 
     EXPECT_DOUBLE_EQ(
-        _data->getPressure().numerical_value_in(bar),
+        _data->get_pressure().numerical_value_in(bar),
         2.0 * PRESSURE_FACTOR
     );
-
-    // set virial type back to molecular for other tests
-    settings::GeneralSettings::setVirialType(VirialType::MOLECULAR);
 }
 
 /**
@@ -330,22 +384,22 @@ TEST_F(TestManostat, ChangeVirialToAtomic)
  */
 TEST_F(TestManostat, testApplyBerendsenManostat)
 {
-    settings::PotentialSettings::setCoulombRadiusCutOff(0.99);
-    molsys::OrthorhombicBox orthoBox{{2.0, 2.0, 2.0}};
+    molsys::OrthorhombicBox orthoBox{
+        {2.0 * angstrom, 2.0 * angstrom, 2.0 * angstrom}
+    };
     _box->setBox(orthoBox, false);
     const auto boxOld = _box->getBoxDimensions();
 
     auto       molecule = molsys::Molecule();
     const auto atom     = std::make_shared<molsys::Atom>();
-    atom->setPosition({1.0, 0.0, 0.0});
+    atom->setPosition(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
     molecule.addAtom(atom);
-    molecule.setCenterOfMass({1.0, 0.0, 0.0});
+    molecule.setCenterOfMass({1.0 * angstrom, 0.0 * angstrom, 0.0 * angstrom});
 
     _box->addMolecule(molecule);
 
-    settings::TimingsSettings::setTimeStep(0.5 * fs);
-    _settings->manostatSettings.setTauByUser(0.1 * fs);
-    _settings->manostatSettings.setCompressibilityByUser(4.5 * per_bar);
+    _settings->manostatSettings.set_tauByUser(0.1 * fs);
+    _settings->manostatSettings.set_compressibilityByUser(4.5 * per_bar);
     _manostat = std::make_unique<manostat::BerendsenManostat>(
         _settings->manostatSettings
     );
@@ -356,20 +410,40 @@ TEST_F(TestManostat, testApplyBerendsenManostat)
             1.0 / 3.0
         )
     );
-
-    _manostat->applyManostat(*_box, *_data);
+    const auto timeStep = 0.5 * fs;
+    _manostat->applyManostat(
+        *_box,
+        *_data,
+        toTemperature(0.0),
+        timeStep,
+        0.99 * angstrom
+    );
     auto boxNew = _box->getBoxDimensions();
 
     EXPECT_DOUBLE_EQ(
-        _data->getPressure().numerical_value_in(bar),
+        _data->get_pressure().numerical_value_in(bar),
         0.75 * PRESSURE_FACTOR
     );
-    EXPECT_NEAR(boxNew[0], (boxOld * scaleFactors)[0], 1e-8);
-    EXPECT_NEAR(boxNew[1], (boxOld * scaleFactors)[1], 1e-8);
-    EXPECT_NEAR(boxNew[2], (boxOld * scaleFactors)[2], 1e-8);
+    EXPECT_NEAR(
+        boxNew[0].numerical_value_in(angstrom),
+        (boxOld * scaleFactors)[0].numerical_value_in(angstrom),
+        1e-8
+    );
+    EXPECT_NEAR(
+        boxNew[1].numerical_value_in(angstrom),
+        (boxOld * scaleFactors)[1].numerical_value_in(angstrom),
+        1e-8
+    );
+    EXPECT_NEAR(
+        boxNew[2].numerical_value_in(angstrom),
+        (boxOld * scaleFactors)[2].numerical_value_in(angstrom),
+        1e-8
+    );
     EXPECT_TRUE(
         utilities::compare(
-            _box->getMolecule(0).getAtomPosition(AtomIndex{0}),
+            _box->getMolecule(0)
+                .getAtomPosition(AtomIndex{0})
+                .numerical_value_in(angstrom),
             linalg::Vec3D(1.0, 0.0, 0.0) * scaleFactors,
             1e-9
         )
@@ -384,11 +458,18 @@ TEST_F(TestManostat, testApplyBerendsenManostatPreservesCutMoleculeGeometry)
 {
     setupCutMolecule(*_box, *_data);
 
-    _settings->manostatSettings.setCompressibilityByUser(0.058808 * per_bar);
+    _settings->manostatSettings.set_compressibilityByUser(0.058808 * per_bar);
     auto manostat = std::make_unique<manostat::BerendsenManostat>(
         _settings->manostatSettings
     );
-    manostat->applyManostat(*_box, *_data);
+    const auto timeStep = 1.0 * fs;
+    manostat->applyManostat(
+        *_box,
+        *_data,
+        toTemperature(0.0),
+        timeStep,
+        4.0 * angstrom
+    );
 
     expectCutMoleculeScaled(*_box);
 }
@@ -403,15 +484,24 @@ TEST_F(
 )
 {
     setupCutMolecule(*_box, *_data);
-    ThermostatSettings::setActualTargetTemperature(toTemperature(0.0));
 
-    _settings->manostatSettings.setTargetPressureByUser(
+    _settings->manostatSettings.set_targetPressureByUser(
         -3.0 * ::log(0.98) * bar
     );
-    _settings->manostatSettings.setCompressibilityByUser(1.0 * per_bar);
-    auto manostat =
-        manostat::StochasticRescalingManostat(_settings->manostatSettings);
-    manostat.applyManostat(*_box, *_data);
+    _settings->manostatSettings.set_compressibilityByUser(1.0 * per_bar);
+    auto manostat = manostat::StochasticRescalingManostat(
+        _settings->manostatSettings,
+        _settings->generalSettings
+    );
+
+    const auto timeStep = 1.0 * fs;
+    manostat.applyManostat(
+        *_box,
+        *_data,
+        toTemperature(0.0),
+        timeStep,
+        4.0 * angstrom
+    );
 
     expectCutMoleculeScaled(*_box);
 }
@@ -422,15 +512,14 @@ TEST_F(
 )
 {
     setupCutMolecule(*_box, *_data);
-    ThermostatSettings::setActualTargetTemperature(toTemperature(0.0));
 
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
 
-    atom1->setPosition({-1.0, 0.0, 0.0});
-    atom2->setPosition({-0.8, 0.0, 0.0});
-    atom1->setMass(1.0);
-    atom2->setMass(1.0);
+    atom1->setPosition(linalg::Vec3D{-1.0, 0.0, 0.0} * angstrom);
+    atom2->setPosition(linalg::Vec3D{-0.8, 0.0, 0.0} * angstrom);
+    atom1->setMass(1.0 * g_per_mol);
+    atom2->setMass(1.0 * g_per_mol);
 
     auto molecule = molsys::Molecule();
     molecule.addAtom(atom1);
@@ -440,22 +529,35 @@ TEST_F(
     _box->addAtom(atom1);
     _box->addAtom(atom2);
     _box->addMolecule(molecule);
-    _box->setTotalMass(4.0);
+    _box->setTotalMass(4.0 * g_per_mol);
 
-    _settings->manostatSettings.setTargetPressureByUser(
+    _settings->manostatSettings.set_targetPressureByUser(
         -3.0 * ::log(0.98) * bar
     );
-    _settings->manostatSettings.setCompressibilityByUser(1.0 * per_bar);
-    auto manostat =
-        manostat::StochasticRescalingManostat(_settings->manostatSettings);
-    manostat.applyManostat(*_box, *_data);
+    _settings->manostatSettings.set_compressibilityByUser(1.0 * per_bar);
+    auto manostat = manostat::StochasticRescalingManostat(
+        _settings->manostatSettings,
+        _settings->generalSettings
+    );
+    const auto timeStep = 1.0 * fs;
+    manostat.applyManostat(
+        *_box,
+        *_data,
+        toTemperature(0.0),
+        timeStep,
+        4.0 * angstrom
+    );
 
     const auto cutDistance    = getMinimumImageDistance(*_box, 0);
     const auto insideDistance = getMinimumImageDistance(*_box, 1);
 
-    EXPECT_NEAR(cutDistance, 0.2, 1e-12);
-    EXPECT_NEAR(insideDistance, 0.2, 1e-12);
-    EXPECT_NEAR(cutDistance, insideDistance, 1e-12);
+    EXPECT_NEAR(cutDistance.numerical_value_in(angstrom), 0.2, 1e-12);
+    EXPECT_NEAR(insideDistance.numerical_value_in(angstrom), 0.2, 1e-12);
+    EXPECT_NEAR(
+        cutDistance.numerical_value_in(angstrom),
+        insideDistance.numerical_value_in(angstrom),
+        1e-12
+    );
 }
 
 /**
@@ -468,21 +570,28 @@ TEST_F(
     testApplyBerendsenManostatCutoffLargerThanHalfOfMinimumBoxDimension
 )
 {
-    settings::PotentialSettings::setCoulombRadiusCutOff(10.0);
-    molsys::OrthorhombicBox orthoBox{{2.0, 2.0, 2.0}};
+    molsys::OrthorhombicBox orthoBox{
+        {2.0 * angstrom, 2.0 * angstrom, 2.0 * angstrom}
+    };
     _box->setBox(orthoBox, false);
 
     _manostat->calculatePressure(*_box, *_data);
-    settings::TimingsSettings::setTimeStep(0.5 * fs);
-    _settings->manostatSettings.setTargetPressureByUser(_data->getPressure());
-    _settings->manostatSettings.setTauByUser(0.1 * fs);
-    _settings->manostatSettings.setCompressibilityByUser(4.5 * per_bar);
+    const auto timeStep = 0.5 * fs;
+    _settings->manostatSettings.set_targetPressureByUser(_data->get_pressure());
+    _settings->manostatSettings.set_tauByUser(0.1 * fs);
+    _settings->manostatSettings.set_compressibilityByUser(4.5 * per_bar);
     _manostat = std::make_unique<manostat::BerendsenManostat>(
         _settings->manostatSettings
     );
 
     EXPECT_THROW_MSG(
-        _manostat->applyManostat(*_box, *_data),
+        _manostat->applyManostat(
+            *_box,
+            *_data,
+            toTemperature(0.0),
+            timeStep,
+            10.0 * angstrom
+        ),
         exc::ManostatException,
         "Coulomb radius cut off is larger than half of the minimal box "
         "dimension"
@@ -495,28 +604,38 @@ TEST_F(
  */
 TEST_F(TestManostat, applyNoneManostat)
 {
-    _manostat->applyManostat(*_box, *_data);
+    const auto timeStep = 1.0 * fs;
+    _manostat->applyManostat(
+        *_box,
+        *_data,
+        toTemperature(0.0),
+        timeStep,
+        12.5 * angstrom
+    );
 
     EXPECT_DOUBLE_EQ(
-        _data->getPressure().numerical_value_in(bar),
+        _data->get_pressure().numerical_value_in(bar),
         3.0 * PRESSURE_FACTOR
     );
 }
 
 TEST_F(TestManostat, stochasticRescalingMuUsesLengthScaling)
 {
-    ThermostatSettings::setActualTargetTemperature(toTemperature(0.0));
-    settings::TimingsSettings::setTimeStep(0.5 * fs);
+    const auto timeStep = 0.5 * fs;
 
-    _settings->manostatSettings.setTargetPressureByUser(7.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.25 * fs);
-    _settings->manostatSettings.setCompressibilityByUser(0.12 * per_bar);
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::NONE);
-    auto manostat =
-        TestableStochasticRescalingManostat(_settings->manostatSettings);
+    _settings->manostatSettings.set_targetPressureByUser(7.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.25 * fs);
+    _settings->manostatSettings.set_compressibilityByUser(0.12 * per_bar);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);
+    auto manostat = TestableStochasticRescalingManostat(
+        _settings->manostatSettings,
+        _settings->generalSettings
+    );
     manostat.setPressure(1.0 * bar);
 
-    const auto mu       = manostat.calculateMu(10.0).numerical_value_in(one);
+    const auto mu =
+        manostat.calculateMu(10.0 * angstrom3, toTemperature(0.0), timeStep)
+            .numerical_value_in(one);
     const auto expected = ::exp(-(0.12 * 0.5 / 0.25) * (7.0 - 1.0) / 3.0);
 
     EXPECT_DOUBLE_EQ(mu[0][0], expected);
@@ -526,67 +645,78 @@ TEST_F(TestManostat, stochasticRescalingMuUsesLengthScaling)
 
 TEST_F(TestManostat, stochasticRescalingPreservesInternalMolecularVelocities)
 {
-    _settings->manostatSettings.setIsotropyByUser(Isotropy::ISOTROPIC);
-    settings::PotentialSettings::setCoulombRadiusCutOff(0.49);
-    ThermostatSettings::setActualTargetTemperature(toTemperature(0.0));
-    settings::TimingsSettings::setTimeStep(0.5 * fs);
+    _settings->manostatSettings.set_isotropyByUser(Isotropy::ISOTROPIC);
+    const auto timeStep = 0.5 * fs;
 
-    molsys::OrthorhombicBox orthoBox{{10.0, 10.0, 10.0}};
+    molsys::OrthorhombicBox orthoBox{
+        {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+    };
     _box->setBox(orthoBox, false);
 
-    _data->setVirial(linalg::tensor3D(0.0));
-    _data->setKineticEnergyMolecularVector(linalg::tensor3D(0.0));
+    _data->set_virial(VirialPerMol::zero());
+    _data->setKineticEnergyMolecularVector(VirialPerMol::zero());
 
     auto molecule = molsys::Molecule();
 
-    const auto addAtom = [this, &molecule](
-                             const linalg::Vec3D& position,
-                             const linalg::Vec3D& velocity
-                         )
+    const auto addAtom =
+        [this, &molecule](const Pos3D& position, const Vel3D& velocity)
     {
         auto atom = std::make_shared<molsys::Atom>();
-        atom->setMass(1.0);
+        atom->setMass(1.0 * g_per_mol);
         atom->setPosition(position);
         atom->setVelocity(velocity);
         molecule.addAtom(atom);
         _box->addAtom(atom);
     };
 
-    addAtom({1.0, 0.0, 0.0}, {2.0, 0.0, 0.0});
-    addAtom({2.0, 0.0, 0.0}, {4.0, 0.0, 0.0});
+    addAtom(
+        linalg::Vec3D{1.0, 0.0, 0.0} * angstrom,
+        linalg::Vec3D{2.0, 0.0, 0.0} * angstrom / s
+    );
+    addAtom(
+        linalg::Vec3D{2.0, 0.0, 0.0} * angstrom,
+        linalg::Vec3D{4.0, 0.0, 0.0} * angstrom / s
+    );
 
     molecule.calculateCenterOfMass(_box->getBox());
     _box->addMolecule(molecule);
 
-    _settings->manostatSettings.setTargetPressureByUser(7.0 * bar);
-    _settings->manostatSettings.setTauByUser(0.25 * fs);
-    _settings->manostatSettings.setCompressibilityByUser(0.12 * per_bar);
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::NONE);
+    _settings->manostatSettings.set_targetPressureByUser(7.0 * bar);
+    _settings->manostatSettings.set_tauByUser(0.25 * fs);
+    _settings->manostatSettings.set_compressibilityByUser(0.12 * per_bar);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);
     _manostat = std::make_unique<manostat::StochasticRescalingManostat>(
-        _settings->manostatSettings
+        _settings->manostatSettings,
+        _settings->generalSettings
     );
 
     const auto mu = ::exp(-(0.12 * 0.5 / 0.25) * (7.0 - 0.0) / 3.0);
     const auto expectedCenterOfMassVelocity = linalg::Vec3D(3.0 / mu, 0.0, 0.0);
     const auto expectedRelativeVelocity     = linalg::Vec3D(2.0, 0.0, 0.0);
 
-    _manostat->applyManostat(*_box, *_data);
+    _manostat->applyManostat(
+        *_box,
+        *_data,
+        toTemperature(0.0),
+        timeStep,
+        0.49 * angstrom
+    );
 
-    const auto mol                  = _box->getMolecule(0);
-    const auto velocity0            = mol.getAtomVelocity(AtomIndex{0});
-    const auto velocity1            = mol.getAtomVelocity(AtomIndex{1});
+    const auto molecule2            = _box->getMolecule(0);
+    const auto velocity0            = molecule2.getAtomVelocity(AtomIndex{0});
+    const auto velocity1            = molecule2.getAtomVelocity(AtomIndex{1});
     const auto centerOfMassVelocity = (velocity0 + velocity1) / 2.0;
 
     EXPECT_TRUE(
         utilities::compare(
-            centerOfMassVelocity,
+            centerOfMassVelocity.numerical_value_in(angstrom / s),
             expectedCenterOfMassVelocity,
             1e-12
         )
     );
     EXPECT_TRUE(
         utilities::compare(
-            velocity1 - velocity0,
+            (velocity1 - velocity0).numerical_value_in(angstrom / s),
             expectedRelativeVelocity,
             1e-12
         )
@@ -620,21 +750,21 @@ TEST_F(TestManostat, testRotateMu)
 
 TEST_F(TestManostat, berendsenFixedAxesMu)
 {
-    settings::TimingsSettings::setTimeStep(0.5 * fs);
+    const auto timeStep = 0.5 * fs;
 
     // 1 fixed axis: X
     {
         ManostatSettings localSettings;
-        localSettings.setTargetPressureByUser(1.0 * bar);
-        localSettings.setTauByUser(0.5 * fs);
-        localSettings.setCompressibilityByUser(0.2 * per_bar);
-        localSettings.setFixedAxisByUser(FixedAxis::X);
+        localSettings.set_targetPressureByUser(1.0 * bar);
+        localSettings.set_tauByUser(0.5 * fs);
+        localSettings.set_compressibilityByUser(0.2 * per_bar);
+        localSettings.set_fixedAxisByUser(FixedAxis::X);
         auto manostat = TestableBerendsenManostat(localSettings);
         manostat.setPressureTensor(
             diagonalMatrix(linalg::Vec3D(2.0, 3.0, 4.0)) * bar
         );
 
-        const auto mu = manostat.calculateMu().numerical_value_in(one);
+        const auto mu = manostat.calculateMu(timeStep).numerical_value_in(one);
         EXPECT_DOUBLE_EQ(mu[0][0], 1.0);
         EXPECT_DOUBLE_EQ(mu[1][1], ::sqrt(1.5));
         EXPECT_DOUBLE_EQ(mu[2][2], ::sqrt(1.5));
@@ -643,16 +773,16 @@ TEST_F(TestManostat, berendsenFixedAxesMu)
     // 2 fixed axes: XY
     {
         ManostatSettings localSettings;
-        localSettings.setTargetPressureByUser(1.0 * bar);
-        localSettings.setTauByUser(0.5 * fs);
-        localSettings.setCompressibilityByUser(0.2 * per_bar);
-        localSettings.setFixedAxisByUser(FixedAxis::XY);
+        localSettings.set_targetPressureByUser(1.0 * bar);
+        localSettings.set_tauByUser(0.5 * fs);
+        localSettings.set_compressibilityByUser(0.2 * per_bar);
+        localSettings.set_fixedAxisByUser(FixedAxis::XY);
         auto manostat = TestableBerendsenManostat(localSettings);
         manostat.setPressureTensor(
             diagonalMatrix(linalg::Vec3D(2.0, 3.0, 4.0)) * bar
         );
 
-        const auto mu = manostat.calculateMu().numerical_value_in(one);
+        const auto mu = manostat.calculateMu(timeStep).numerical_value_in(one);
         EXPECT_DOUBLE_EQ(mu[0][0], 1.0);
         EXPECT_DOUBLE_EQ(mu[1][1], 1.0);
         EXPECT_DOUBLE_EQ(mu[2][2], 1.6);
@@ -661,16 +791,16 @@ TEST_F(TestManostat, berendsenFixedAxesMu)
     // All fixed axes
     {
         ManostatSettings localSettings;
-        localSettings.setTargetPressureByUser(1.0 * bar);
-        localSettings.setTauByUser(0.5 * fs);
-        localSettings.setCompressibilityByUser(0.2 * per_bar);
-        localSettings.setFixedAxisByUser(FixedAxis::ALL);
+        localSettings.set_targetPressureByUser(1.0 * bar);
+        localSettings.set_tauByUser(0.5 * fs);
+        localSettings.set_compressibilityByUser(0.2 * per_bar);
+        localSettings.set_fixedAxisByUser(FixedAxis::ALL);
         auto manostat = TestableBerendsenManostat(localSettings);
         manostat.setPressureTensor(
             diagonalMatrix(linalg::Vec3D(2.0, 3.0, 4.0)) * bar
         );
 
-        const auto mu = manostat.calculateMu().numerical_value_in(one);
+        const auto mu = manostat.calculateMu(timeStep).numerical_value_in(one);
         EXPECT_DOUBLE_EQ(mu[0][0], 1.0);
         EXPECT_DOUBLE_EQ(mu[1][1], 1.0);
         EXPECT_DOUBLE_EQ(mu[2][2], 1.0);
@@ -679,19 +809,17 @@ TEST_F(TestManostat, berendsenFixedAxesMu)
 
 TEST_F(TestManostat, anisotropicBerendsenFixedAxesMu)
 {
-    settings::TimingsSettings::setTimeStep(0.5 * fs);
-
     ManostatSettings localSettings;
-    localSettings.setTargetPressureByUser(1.0 * bar);
-    localSettings.setTauByUser(0.5 * fs);
-    localSettings.setCompressibilityByUser(0.2 * per_bar);
-    localSettings.setFixedAxisByUser(FixedAxis::XZ);
+    localSettings.set_targetPressureByUser(1.0 * bar);
+    localSettings.set_tauByUser(0.5 * fs);
+    localSettings.set_compressibilityByUser(0.2 * per_bar);
+    localSettings.set_fixedAxisByUser(FixedAxis::XZ);
     auto manostat = TestableAnisotropicBerendsenManostat(localSettings);
     manostat.setPressureTensor(
         diagonalMatrix(linalg::Vec3D(2.0, 3.0, 4.0)) * bar
     );
 
-    const auto mu = manostat.calculateMu().numerical_value_in(one);
+    const auto mu = manostat.calculateMu(0.5 * fs).numerical_value_in(one);
     EXPECT_DOUBLE_EQ(mu[0][0], 1.0);
     EXPECT_DOUBLE_EQ(mu[1][1], 1.4);
     EXPECT_DOUBLE_EQ(mu[2][2], 1.0);
@@ -699,19 +827,19 @@ TEST_F(TestManostat, anisotropicBerendsenFixedAxesMu)
 
 TEST_F(TestManostat, fullAnisotropicBerendsenFixedAxesMu)
 {
-    settings::TimingsSettings::setTimeStep(0.5 * fs);
+    const auto timeStep = 0.5 * fs;
 
     ManostatSettings localSettings;
-    localSettings.setTargetPressureByUser(1.0 * bar);
-    localSettings.setTauByUser(0.5 * fs);
-    localSettings.setCompressibilityByUser(0.2 * per_bar);
-    localSettings.setFixedAxisByUser(FixedAxis::Y);
+    localSettings.set_targetPressureByUser(1.0 * bar);
+    localSettings.set_tauByUser(0.5 * fs);
+    localSettings.set_compressibilityByUser(0.2 * per_bar);
+    localSettings.set_fixedAxisByUser(FixedAxis::Y);
     auto manostat = TestableFullAnisotropicBerendsenManostat(localSettings);
     const auto pTensor =
         linalg::tensor3D({{2.0, 0.5, 0.1}, {0.5, 3.0, 0.2}, {0.1, 0.2, 4.0}});
     manostat.setPressureTensor(pTensor * bar);
 
-    const auto mu = manostat.calculateMu().numerical_value_in(one);
+    const auto mu = manostat.calculateMu(timeStep).numerical_value_in(one);
     // Y row and column should be zeroed except diagonal which is 1.0
     EXPECT_DOUBLE_EQ(mu[1][0], 0.0);
     EXPECT_DOUBLE_EQ(mu[1][1], 1.0);
@@ -722,22 +850,28 @@ TEST_F(TestManostat, fullAnisotropicBerendsenFixedAxesMu)
 
 TEST_F(TestManostat, stochasticRescalingFixedAxesMu)
 {
-    ThermostatSettings::setActualTargetTemperature(toTemperature(0.0));
-    settings::TimingsSettings::setTimeStep(0.5 * fs);
+    const auto timeStep = 0.5 * fs;
 
     // 1 fixed axis: Z
     {
         ManostatSettings localSettings;
-        localSettings.setTargetPressureByUser(7.0 * bar);
-        localSettings.setTauByUser(0.25 * fs);
-        localSettings.setCompressibilityByUser(0.12 * per_bar);
-        localSettings.setFixedAxisByUser(FixedAxis::Z);
-        auto manostat = TestableStochasticRescalingManostat(localSettings);
+        localSettings.set_targetPressureByUser(7.0 * bar);
+        localSettings.set_tauByUser(0.25 * fs);
+        localSettings.set_compressibilityByUser(0.12 * per_bar);
+        localSettings.set_fixedAxisByUser(FixedAxis::Z);
+        auto manostat = TestableStochasticRescalingManostat(
+            localSettings,
+            _settings->generalSettings
+        );
         manostat.setPressureTensor(
             diagonalMatrix(linalg::Vec3D(1.0, 2.0, 3.0)) * bar
         );
 
-        const auto mu = manostat.calculateMu(10.0).numerical_value_in(one);
+        const auto volume =
+            1.0 * angstrom3;   // Assuming a unit volume for the test
+        const auto mu =
+            manostat.calculateMu(volume, toTemperature(0.0), timeStep)
+                .numerical_value_in(one);
         const auto expected = ::exp(-(0.12 * 0.5 / 0.25) * (7.0 - 1.5) / 2.0);
 
         EXPECT_DOUBLE_EQ(mu[0][0], expected);
@@ -748,16 +882,23 @@ TEST_F(TestManostat, stochasticRescalingFixedAxesMu)
     // 2 fixed axes: XY
     {
         ManostatSettings localSettings;
-        localSettings.setTargetPressureByUser(7.0 * bar);
-        localSettings.setTauByUser(0.25 * fs);
-        localSettings.setCompressibilityByUser(0.12 * per_bar);
-        localSettings.setFixedAxisByUser(FixedAxis::XY);
-        auto manostat = TestableStochasticRescalingManostat(localSettings);
+        localSettings.set_targetPressureByUser(7.0 * bar);
+        localSettings.set_tauByUser(0.25 * fs);
+        localSettings.set_compressibilityByUser(0.12 * per_bar);
+        localSettings.set_fixedAxisByUser(FixedAxis::XY);
+        auto manostat = TestableStochasticRescalingManostat(
+            localSettings,
+            _settings->generalSettings
+        );
         manostat.setPressureTensor(
             diagonalMatrix(linalg::Vec3D(1.0, 2.0, 3.0)) * bar
         );
 
-        const auto mu = manostat.calculateMu(10.0).numerical_value_in(one);
+        const auto volume =
+            1.0 * angstrom3;   // Assuming a unit volume for the test
+        const auto mu =
+            manostat.calculateMu(volume, toTemperature(0.0), timeStep)
+                .numerical_value_in(one);
         const auto expected = ::exp(-(0.12 * 0.5 / 0.25) * (7.0 - 3.0) / 1.0);
 
         EXPECT_DOUBLE_EQ(mu[0][0], 1.0);
@@ -768,16 +909,23 @@ TEST_F(TestManostat, stochasticRescalingFixedAxesMu)
     // All fixed axes
     {
         ManostatSettings localSettings;
-        localSettings.setTargetPressureByUser(7.0 * bar);
-        localSettings.setTauByUser(0.25 * fs);
-        localSettings.setCompressibilityByUser(0.12 * per_bar);
-        localSettings.setFixedAxisByUser(FixedAxis::ALL);
-        auto manostat = TestableStochasticRescalingManostat(localSettings);
+        localSettings.set_targetPressureByUser(7.0 * bar);
+        localSettings.set_tauByUser(0.25 * fs);
+        localSettings.set_compressibilityByUser(0.12 * per_bar);
+        localSettings.set_fixedAxisByUser(FixedAxis::ALL);
+        auto manostat = TestableStochasticRescalingManostat(
+            localSettings,
+            _settings->generalSettings
+        );
         manostat.setPressureTensor(
             diagonalMatrix(linalg::Vec3D(1.0, 2.0, 3.0)) * bar
         );
 
-        const auto mu = manostat.calculateMu(10.0).numerical_value_in(one);
+        const auto volume =
+            1.0 * angstrom3;   // Assuming a unit volume for the test
+        const auto mu =
+            manostat.calculateMu(volume, toTemperature(0.0), timeStep)
+                .numerical_value_in(one);
 
         EXPECT_DOUBLE_EQ(mu[0][0], 1.0);
         EXPECT_DOUBLE_EQ(mu[1][1], 1.0);
@@ -787,21 +935,25 @@ TEST_F(TestManostat, stochasticRescalingFixedAxesMu)
 
 TEST_F(TestManostat, anisotropicStochasticRescalingFixedAxesMu)
 {
-    ThermostatSettings::setActualTargetTemperature(toTemperature(0.0));
-    settings::TimingsSettings::setTimeStep(0.5 * fs);
+    const auto timeStep = 0.5 * fs;
 
     ManostatSettings localSettings;
-    localSettings.setTargetPressureByUser(7.0 * bar);
-    localSettings.setTauByUser(0.25 * fs);
-    localSettings.setCompressibilityByUser(0.12 * per_bar);
-    localSettings.setFixedAxisByUser(FixedAxis::YZ);
-    auto manostat =
-        TestableAnisotropicStochasticRescalingManostat(localSettings);
+    localSettings.set_targetPressureByUser(7.0 * bar);
+    localSettings.set_tauByUser(0.25 * fs);
+    localSettings.set_compressibilityByUser(0.12 * per_bar);
+    localSettings.set_fixedAxisByUser(FixedAxis::YZ);
+    auto manostat = TestableAnisotropicStochasticRescalingManostat(
+        localSettings,
+        _settings->generalSettings
+    );
     manostat.setPressureTensor(
         diagonalMatrix(linalg::Vec3D(1.0, 2.0, 3.0)) * bar
     );
 
-    const auto mu       = manostat.calculateMu(10.0).numerical_value_in(one);
+    const auto volume =
+        1.0 * angstrom3;   // Assuming a unit volume for the test
+    const auto mu = manostat.calculateMu(volume, toTemperature(0.0), timeStep)
+                        .numerical_value_in(one);
     const auto expected = ::exp(-(0.12 * 0.5 / 0.25) * (7.0 - 1.0) / 3.0);
 
     EXPECT_DOUBLE_EQ(mu[0][0], expected);
@@ -811,21 +963,25 @@ TEST_F(TestManostat, anisotropicStochasticRescalingFixedAxesMu)
 
 TEST_F(TestManostat, fullAnisotropicStochasticRescalingFixedAxesMu)
 {
-    ThermostatSettings::setActualTargetTemperature(toTemperature(0.0));
-    settings::TimingsSettings::setTimeStep(0.5 * fs);
+    const auto timeStep = 1.0 * fs;
 
     ManostatSettings localSettings;
-    localSettings.setTargetPressureByUser(7.0 * bar);
-    localSettings.setTauByUser(0.25 * fs);
-    localSettings.setCompressibilityByUser(0.12 * per_bar);
-    localSettings.setFixedAxisByUser(FixedAxis::X);
-    auto manostat =
-        TestableFullAnisotropicStochasticRescalingManostat(localSettings);
+    localSettings.set_targetPressureByUser(7.0 * bar);
+    localSettings.set_tauByUser(0.25 * fs);
+    localSettings.set_compressibilityByUser(0.12 * per_bar);
+    localSettings.set_fixedAxisByUser(FixedAxis::X);
+    auto manostat = TestableFullAnisotropicStochasticRescalingManostat(
+        localSettings,
+        _settings->generalSettings
+    );
     const auto pTensor =
         linalg::tensor3D({{1.0, 0.2, 0.3}, {0.2, 2.0, 0.4}, {0.3, 0.4, 3.0}});
     manostat.setPressureTensor(pTensor * bar);
 
-    const auto mu = manostat.calculateMu(10.0).numerical_value_in(one);
+    const auto volume =
+        1.0 * angstrom3;   // Assuming a unit volume for the test
+    const auto mu = manostat.calculateMu(volume, toTemperature(0.0), timeStep)
+                        .numerical_value_in(one);
     EXPECT_DOUBLE_EQ(mu[0][0], 1.0);
     EXPECT_DOUBLE_EQ(mu[0][1], 0.0);
     EXPECT_DOUBLE_EQ(mu[0][2], 0.0);
@@ -835,21 +991,21 @@ TEST_F(TestManostat, fullAnisotropicStochasticRescalingFixedAxesMu)
 
 TEST_F(TestManostat, semiIsotropicBerendsenFixedAnisotropicAxisMu)
 {
-    settings::TimingsSettings::setTimeStep(0.5 * fs);
+    const auto timeStep = 0.5 * fs;
 
     // xy isotropic (axes 0, 1), z anisotropic (axis 2) with Z fixed
     ManostatSettings localSettings;
-    localSettings.setTargetPressureByUser(1.0 * bar);
-    localSettings.setTauByUser(0.5 * fs);
-    localSettings.setCompressibilityByUser(0.2 * per_bar);
-    localSettings.setIsotropyByUser(Isotropy::SEMI_ISOTROPIC_XY);
-    localSettings.setFixedAxisByUser(FixedAxis::Z);
+    localSettings.set_targetPressureByUser(1.0 * bar);
+    localSettings.set_tauByUser(0.5 * fs);
+    localSettings.set_compressibilityByUser(0.2 * per_bar);
+    localSettings.set_isotropyByUser(Isotropy::SEMI_ISOTROPIC_XY);
+    localSettings.set_fixedAxisByUser(FixedAxis::Z);
     auto manostat = TestableSemiIsotropicBerendsenManostat(localSettings);
     manostat.setPressureTensor(
         diagonalMatrix(linalg::Vec3D(2.0, 4.0, 5.0)) * bar
     );
 
-    const auto mu = manostat.calculateMu().numerical_value_in(one);
+    const auto mu = manostat.calculateMu(timeStep).numerical_value_in(one);
     // xy avg = 3.0, mu_xy = sqrt(1 - 0.2 * 0.5 / 0.5 * (1.0 - 3.0)) = sqrt(1.4)
     EXPECT_DOUBLE_EQ(mu[0][0], ::sqrt(1.4));
     EXPECT_DOUBLE_EQ(mu[1][1], ::sqrt(1.4));
@@ -858,23 +1014,27 @@ TEST_F(TestManostat, semiIsotropicBerendsenFixedAnisotropicAxisMu)
 
 TEST_F(TestManostat, semiIsotropicStochasticRescalingFixedAnisotropicAxisMu)
 {
-    ThermostatSettings::setActualTargetTemperature(toTemperature(0.0));
-    settings::TimingsSettings::setTimeStep(0.5 * fs);
+    const auto timeStep = 0.5 * fs;
 
     // xz isotropic (axes 0, 2), y anisotropic (axis 1) with Y fixed
     ManostatSettings localSettings;
-    localSettings.setTargetPressureByUser(7.0 * bar);
-    localSettings.setTauByUser(0.25 * fs);
-    localSettings.setCompressibilityByUser(0.12 * per_bar);
-    localSettings.setIsotropyByUser(Isotropy::SEMI_ISOTROPIC_XZ);
-    localSettings.setFixedAxisByUser(FixedAxis::Y);
-    auto manostat =
-        TestableSemiIsotropicStochasticRescalingManostat(localSettings);
+    localSettings.set_targetPressureByUser(7.0 * bar);
+    localSettings.set_tauByUser(0.25 * fs);
+    localSettings.set_compressibilityByUser(0.12 * per_bar);
+    localSettings.set_isotropyByUser(Isotropy::SEMI_ISOTROPIC_XZ);
+    localSettings.set_fixedAxisByUser(FixedAxis::Y);
+    auto manostat = TestableSemiIsotropicStochasticRescalingManostat(
+        localSettings,
+        _settings->generalSettings
+    );
     manostat.setPressureTensor(
         diagonalMatrix(linalg::Vec3D(1.0, 5.0, 3.0)) * bar
     );
 
-    const auto mu = manostat.calculateMu(10.0).numerical_value_in(one);
+    const auto volume =
+        1.0 * angstrom3;   // Assuming a unit volume for the test
+    const auto mu = manostat.calculateMu(volume, toTemperature(0.0), timeStep)
+                        .numerical_value_in(one);
     // xz avg = 2.0, deltaPxy = 7.0 - 2.0 = 5.0
     const auto expected_xz = ::exp(-(0.12 * 0.5 / 0.25) * 5.0 / 3.0);
 
@@ -889,7 +1049,9 @@ TEST_F(TestManostat, semiIsotropicStochasticRescalingFixedAnisotropicAxisMu)
 TEST_F(TestManostat, toSimSpaceScalingOrthorhombicIsIdentityTransform)
 {
     const auto mu = linalg::diagonalMatrix(linalg::Vec3D{0.9, 1.0, 1.1});
-    const molsys::OrthorhombicBox box{{10.0, 11.0, 12.0}};
+    const molsys::OrthorhombicBox box{
+        {10.0 * angstrom, 11.0 * angstrom, 12.0 * angstrom}
+    };
 
     const auto result =
         TestableSimSpaceScalingManostat::toSimSpaceScaling(mu, box);
@@ -908,7 +1070,11 @@ TEST_F(TestManostat, toSimSpaceScalingFullAnisotropicIsIdentityTransform)
         {0.0, 1.1, 0.2},
         {0.0, 0.0, 0.9}
     );
-    const molsys::TriclinicBox box{{4.0, 5.0, 6.0}, {80.0, 75.0, 70.0}, true};
+    const molsys::TriclinicBox box{
+        {4.0 * angstrom, 5.0 * angstrom, 6.0 * angstrom},
+        linalg::Vec3D{80.0, 75.0, 70.0} * deg,
+        true
+    };
 
     const auto result =
         TestableSimSpaceScalingManostat::toSimSpaceScaling(mu, box);
@@ -923,7 +1089,11 @@ TEST_F(TestManostat, toSimSpaceScalingFullAnisotropicIsIdentityTransform)
 TEST_F(TestManostat, toSimSpaceScalingTriclinicFixedAngles)
 {
     const auto mu = linalg::diagonalMatrix(linalg::Vec3D{0.9, 1.0, 1.1});
-    const molsys::TriclinicBox box{{4.0, 5.0, 6.0}, {80.0, 75.0, 70.0}, false};
+    const molsys::TriclinicBox box{
+        {4.0 * angstrom, 5.0 * angstrom, 6.0 * angstrom},
+        linalg::Vec3D{80.0, 75.0, 70.0} * deg,
+        false
+    };
 
     const auto muSim =
         TestableSimSpaceScalingManostat::toSimSpaceScaling(mu, box)
@@ -933,7 +1103,13 @@ TEST_F(TestManostat, toSimSpaceScalingTriclinicFixedAngles)
     const auto          expected = box.getBoxMatrix() * (mu * vector);
     const auto          result   = muSim * (box.getBoxMatrix() * vector);
 
-    EXPECT_TRUE(utilities::compare(result, expected, 1e-12));
+    EXPECT_TRUE(
+        utilities::compare(
+            result.numerical_value_in(angstrom),
+            expected.numerical_value_in(angstrom),
+            1e-12
+        )
+    );
 
     // isotropic scaling is invariant under the transformation
     const auto isotropic = linalg::diagonalMatrix(linalg::Vec3D{0.95});

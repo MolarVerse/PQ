@@ -47,6 +47,7 @@ namespace input
         void addOverwriteOutputKeyword();
         void addIncludeOutputMetadataKeyword();
         void addAsyncOutputKeyword();
+        void addTrajectoryFormatKeyword();
         void addOutputFrequencyKeyword();
         void addFilePrefixKeyword();
 
@@ -61,6 +62,9 @@ namespace input
         void addForceFilenameKeyword();
         void addRestartFilenameKeyword();
         void addChargeFilenameKeyword();
+        void addExtxyzFilenameKeyword();
+        void addH5mdFilenameKeyword();
+        void addAseTrajFilenameKeyword();
         void addMomentumFilenameKeyword();
         void addVirialFilenameKeyword();
         void addStressFilenameKeyword();
@@ -74,6 +78,9 @@ namespace input
         void addRPMDForceFilenameKeyword();
         void addRPMDChargeFilenameKeyword();
         void addRPMDEnergyFilenameKeyword();
+
+        void addHessianFileKeyword();
+        void addHessianInfoFileKeyword();
     };
 
 }   // namespace input

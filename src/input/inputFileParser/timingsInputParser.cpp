@@ -22,7 +22,6 @@
 
 #include "timingsInputParser.hpp"
 
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "rangeValidator.hpp"
@@ -35,11 +34,11 @@ namespace input
     /**
      * @brief Construct a new Input File Parser Timings object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) timestep "<double>"
+     * @details following keywords are registered: 1) timestep "<double>"
      * (required) 2) nstep "<size_t>" (required)
      */
-    TimingsInputParser::TimingsInputParser()
+    TimingsInputParser::TimingsInputParser(TimingsSettings &settings)
+        : _timingsSettings(settings)
     {
         addTimeStep();
         addNumberOfSteps();
@@ -63,18 +62,16 @@ namespace input
 
         const RangeValidator<double, Greater::GT> validator{0.0, std::nullopt};
 
-        const auto setTimeStep = [&](double value)
-        { settings::TimingsSettings::setTimeStep(value * fs); };
+        const auto setTimeStep = [this](double value)
+        { _timingsSettings->set_timeStepByUser(value * fs); };
 
-        auto &timeStep = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setTimeStep,
                 .validators = {makeShared(validator)}
             }
         );
-
-        addKeyword(std::string("timestep"), adapt(timeStep), false);
     }
 
     /**
@@ -94,22 +91,20 @@ namespace input
 
         const RangeValidator<int> validator{1, std::nullopt};
 
-        const auto setNumberOfSteps = [&](int value)
+        const auto setNumberOfSteps = [this](int value)
         {
-            settings::TimingsSettings::setNumberOfSteps(
+            _timingsSettings->set_numberOfStepsByUser(
                 static_cast<size_t>(value)
             );
         };
 
-        auto &numberOfSteps = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<int>{
                 .metadata   = metaData,
                 .onSet      = setNumberOfSteps,
                 .validators = {makeShared(validator)}
             }
         );
-
-        addKeyword(std::string("nstep"), adapt(numberOfSteps), false);
     }
 
 }   // namespace input

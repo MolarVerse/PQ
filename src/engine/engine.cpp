@@ -31,7 +31,6 @@
 #include "potentialBruteForce.hpp"
 #include "settings.hpp"
 #include "stdoutOutput.hpp"
-#include "timingsSettings.hpp"
 
 namespace engine
 {
@@ -54,13 +53,17 @@ namespace engine
      */
     Engine::Engine(const Settings &settings)
         : _engineOutput(settings.outputFiles, settings.referenceSettings),
-          _potential{std::make_shared<pot::PotentialBruteForce>()},
-          _physicalData{std::make_shared<physicalData::PhysicalData>()},
-          _simulationBox{std::make_shared<molsys::SimulationBox>()},
-          _intraNonBonded{std::make_shared<intraNonBonded::IntraNonBonded>()},
-          _forceField{std::make_shared<ff::ForceField>()},
-          _constraints{std::make_shared<constraints::Constraints>(
-              settings.constraintSettings
+          _constraints{settings.constraintSettings},
+          _intraWater{
+              std::make_unique<waterModel::IntraWater>(settings.hybridSettings)
+          },
+          _interWater{
+              std::make_unique<waterModel::InterWater>(settings.hybridSettings)
+          },
+          _potential{std::make_shared<pot::PotentialBruteForce>(
+              settings.hybridSettings
+          )},
+          _forceField{std::make_shared<ff::ForceField>(settings.hybridSettings
           )},
           _settings{settings},
           _impl{std::make_unique<Impl>()}
@@ -74,13 +77,12 @@ namespace engine
      *
      * @return Time
      */
-    Time Engine::calculateTotalSimulationTime() const
+    Time Engine::calculateTotalSimulationTime(
+        const Time &timeStep,
+        const Time &startingTime
+    ) const
     {
-        const auto step0    = settings::TimingsSettings::getStepCount();
-        const auto timeStep = settings::TimingsSettings::getTimeStep();
-        const auto effStep  = _step + step0;
-
-        return static_cast<double>(effStep) * timeStep;
+        return _step * timeStep + startingTime;
     }
 
     /**
@@ -96,50 +98,10 @@ namespace engine
 
         const auto &fileSettings = getSettings().fileSettings;
 
-        remove(fileSettings.getQMForcesTempFileName());
-        remove(fileSettings.getQMChargesTempFileName());
-        remove(fileSettings.getStressTensorTempFileName());
-        remove(fileSettings.getPointChargeFileName());
-    }
-
-    /**
-     * @brief get the reference to the simulation box
-     *
-     * @return SimulationBox&
-     */
-    molsys::SimulationBox &Engine::getSimulationBox()
-    {
-        return *_simulationBox;
-    }
-
-    /**
-     * @brief get the reference to the simulation box (const)
-     *
-     * @return const SimulationBox&
-     */
-    const molsys::SimulationBox &Engine::getSimulationBox() const
-    {
-        return *_simulationBox;
-    }
-
-    /**
-     * @brief get the reference to the physical data
-     *
-     * @return physicalData::PhysicalData&
-     */
-    physicalData::PhysicalData &Engine::getPhysicalData()
-    {
-        return *_physicalData;
-    }
-
-    /**
-     * @brief get the reference to the average physical data
-     *
-     * @return physicalData::PhysicalData&
-     */
-    physicalData::PhysicalData &Engine::getAveragePhysicalData()
-    {
-        return _averagePhysicalData;
+        remove(fileSettings.get_qmForcesTempFile());
+        remove(fileSettings.get_qmChargesTempFile());
+        remove(fileSettings.get_stressTensorTempFile());
+        remove(fileSettings.get_pointChargeFile());
     }
 
     /**
@@ -153,17 +115,6 @@ namespace engine
     }
 
     /**
-     * @brief get the reference to the intra non bonded interactions
-     *
-     * @return const std::shared_ptr<intraNonBonded::IntraNonBonded>&
-     */
-    const std::shared_ptr<intraNonBonded::IntraNonBonded> &Engine::
-        getIntraNonBonded() const
-    {
-        return _intraNonBonded;
-    }
-
-    /**
      * @brief get the reference to the potential
      *
      * @return const Potential&
@@ -172,27 +123,6 @@ namespace engine
     {
         return _potential;
     }
-
-    /**
-     * @brief get the pointer to the simulation box
-     *
-     * @return SimulationBox*
-     */
-    molsys::SimulationBox *Engine::getSimulationBoxPtr()
-    {
-        return _simulationBox.get();
-    }
-
-    /**
-     * @brief get the pointer to the physical data
-     *
-     * @return physicalData::PhysicalData*
-     */
-    physicalData::PhysicalData *Engine::getPhysicalDataPtr()
-    {
-        return _physicalData.get();
-    }
-
     /**
      * @brief set the inter-water interactions handler
      *
@@ -253,23 +183,13 @@ namespace engine
     }
 
     /**
-     * @brief get the reference to the xyz output
+     * @brief get the trajectory output
      *
-     * @return TrajectoryOutput&
+     * @return out::TrajOutput&
      */
-    out::TrajectoryOutput &Engine::getXyzOutput()
+    out::TrajOutput &Engine::getTrajOutput()
     {
-        return _engineOutput.getXyzOutput();
-    }
-
-    /**
-     * @brief get the reference to the force output
-     *
-     * @return TrajectoryOutput&
-     */
-    out::TrajectoryOutput &Engine::getForceOutput()
-    {
-        return _engineOutput.getForceOutput();
+        return _engineOutput.getTrajOutput();
     }
 
     /**
@@ -299,28 +219,6 @@ namespace engine
      ******************************/
 
     /**
-     * @brief get the shared pointer to the simulation box
-     *
-     * @return std::shared_ptr<SimulationBox>
-     */
-    std::shared_ptr<molsys::SimulationBox> Engine::getSharedSimulationBox(
-    ) const
-    {
-        return _simulationBox;
-    }
-
-    /**
-     * @brief get the shared pointer to the physical data
-     *
-     * @return std::shared_ptr<PhysicalData>
-     */
-    std::shared_ptr<physicalData::PhysicalData> Engine::getSharedPhysicalData(
-    ) const
-    {
-        return _physicalData;
-    }
-
-    /**
      * @brief get the shared pointer to the cell list
      *
      * @return const molsys::CellList&
@@ -336,65 +234,6 @@ namespace engine
      * @return molsys::CellList&
      */
     molsys::CellList &Engine::getCellList() { return _impl->cellList; }
-
-    /**
-     * @brief get the shared pointer to the constraints
-     *
-     * @return const std::shared_ptr<Constraints>&
-     */
-    const std::shared_ptr<constraints::Constraints> &Engine::getConstraints(
-    ) const
-    {
-        return _constraints;
-    }
-
-    /**
-     * @brief get the reference to the inter water model
-     *
-     * @return waterModel::InterWater&
-     */
-    waterModel::InterWater &Engine::_getInterWater() { return *_interWater; }
-
-    /**
-     * @brief get the reference to the inter water model (const)
-     *
-     * @return const waterModel::InterWater&
-     */
-    const waterModel::InterWater &Engine::_getInterWater() const
-    {
-        return *_interWater;
-    }
-
-    /**
-     * @brief get the reference to the intra water model
-     *
-     * @return waterModel::IntraWater&
-     */
-    waterModel::IntraWater &Engine::_getIntraWater() { return *_intraWater; }
-
-    /**
-     * @brief get the reference to the intra water model (const)
-     *
-     * @return const waterModel::IntraWater&
-     */
-    const waterModel::IntraWater &Engine::_getIntraWater() const
-    {
-        return *_intraWater;
-    }
-
-    /**
-     * @brief get the number of steps
-     *
-     * @return size_t
-     */
-    size_t Engine::_getNSteps() const { return _nSteps; }
-
-    /**
-     * @brief set the number of steps
-     *
-     * @param nSteps
-     */
-    void Engine::_setNSteps(size_t nSteps) { _nSteps = nSteps; }
 
     /**
      * @brief set the current step

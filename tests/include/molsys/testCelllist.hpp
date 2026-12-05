@@ -29,8 +29,8 @@
 
 #include "celllist.hpp"
 #include "orthorhombicBox.hpp"
-#include "potentialSettings.hpp"
 #include "simulationBox.hpp"
+#include "units.hpp"
 
 class TestCellList : public ::testing::Test
 {
@@ -38,19 +38,22 @@ class TestCellList : public ::testing::Test
     std::unique_ptr<molsys::CellList>      _cellList;
     std::unique_ptr<molsys::SimulationBox> _simulationBox;
 
-    void SetUp() override
-    {
-        _cellList = std::make_unique<molsys::CellList>();
-        _cellList->setNumberOfCells(2);
-        _cellList->setNumberOfNeighbourCells(1);
-        _cellList->resizeCells();
-
-        _simulationBox = std::make_unique<molsys::SimulationBox>();
-
-        molsys::OrthorhombicBox orthoBox{{10.0, 10.0, 10.0}};
-        _simulationBox->setBox(orthoBox, false);
-        settings::PotentialSettings::setCoulombRadiusCutOff(1.5);
-    }
+    void SetUp() override;
 };
+
+inline void TestCellList::SetUp()
+{
+    _cellList = std::make_unique<molsys::CellList>();
+    _cellList->setNumberOfCells(2);
+    _cellList->setNumberOfNeighbourCells(1);
+    _cellList->resizeCells();
+
+    _simulationBox = std::make_unique<molsys::SimulationBox>();
+
+    molsys::OrthorhombicBox orthoBox{
+        {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+    };
+    _simulationBox->setBox(orthoBox, false);
+}
 
 #endif   // TESTS__INCLUDE__MOLSYS__TEST_CELLLIST_HPP

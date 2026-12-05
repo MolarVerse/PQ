@@ -29,12 +29,15 @@
 #include <vector>
 
 #include "constants.hpp"
-#include "engine.hpp"
+#include "enums/rstMetaData.hpp"
 #include "exceptions.hpp"
-#include "generalSettings.hpp"
 #include "mathUtilities.hpp"
 #include "orthorhombicBox.hpp"
+#include "settings.hpp"
+#include "simulationBox.hpp"
+#include "stringUtilities.hpp"
 #include "triclinicBox.hpp"
+#include "units.hpp"
 
 namespace input::restartFile
 {
@@ -48,8 +51,11 @@ namespace input::restartFile
      * dimensions, the next 3 elements are the box angles.
      *
      * @param lineElements all elements of the line
-     * @param engine object containing the engine
      * @param lineNumber the line number in the rst file being processed
+     * @param settings the simulation settings (currently unused in this
+     * function)
+     * @param simulationBox the simulation box to which the box dimensions and
+     * angles are applied
      *
      * @throws exc::RstFileException if the number of elements in the
      * line is not 4 or 7
@@ -60,8 +66,9 @@ namespace input::restartFile
      */
     void BoxSection::process(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                   &lineNumber
+        size_t                   &lineNumber,
+        Settings                 &settings,
+        molsys::SimulationBox    &simulationBox
     )
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
@@ -75,33 +82,31 @@ namespace input::restartFile
             );
         }
 
-        const auto boxDimensions = linalg::Vec3D{
-            stod(lineElements[1]),
-            stod(lineElements[2]),
-            stod(lineElements[3])
+        const auto boxDimensions = Pos3D{
+            stod(lineElements[1]) * angstrom,
+            stod(lineElements[2]) * angstrom,
+            stod(lineElements[3]) * angstrom
         };
         // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
-        auto checkPositive = [](const double dimension)
-        { return dimension < 0.0; };
+        auto checkPositive = [](auto dimension) { return dimension < 0.0; };
 
         if (std::ranges::any_of(boxDimensions, checkPositive))
             throw exc::RstFileException("All box dimensions must be positive");
 
-        constexpr auto defaultAngle = 90.0;
-        auto           boxAngles =
-            linalg::Vec3D{defaultAngle, defaultAngle, defaultAngle};
+        constexpr Angle defaultAngle = NINETY_DEG;
+        auto boxAngles = Angle3D{defaultAngle, defaultAngle, defaultAngle};
 
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
         if (7 == lineElements.size())
         {
-            boxAngles = linalg::Vec3D{
-                stod(lineElements[4]),
-                stod(lineElements[5]),
-                stod(lineElements[6])
+            boxAngles = Angle3D{
+                stod(lineElements[4]) * deg,
+                stod(lineElements[5]) * deg,
+                stod(lineElements[6]) * deg
             };
 
-            auto checkAngles = [](const double angle)
+            auto checkAngles = [defaultAngle](Angle angle)
             { return angle < 0.0 || angle > 2.0 * defaultAngle; };
 
             if (std::ranges::any_of(boxAngles, checkAngles))
@@ -111,31 +116,53 @@ namespace input::restartFile
         }
         // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
-        if (!utilities::compare(
-                boxAngles,
-                linalg::Vec3D{defaultAngle, defaultAngle, defaultAngle},
-                TRICLINIC_BOX_ANGLE_THRESHOLD
-            ))
-        {
-            bool isFullIsotropic =
-                engine.getSettings().manostatSettings.getIsotropy() ==
-                Isotropy::FULL_ANISOTROPIC;
-            molsys::TriclinicBox box{boxDimensions, boxAngles, isFullIsotropic};
-            engine.getSimulationBox().setBox(box, true);
+        const auto hasTriclinicAngles = !utilities::compare(
+            boxAngles,
+            Angle3D{defaultAngle, defaultAngle, defaultAngle},
+            TRICLINIC_BOX_ANGLE_THRESHOLD
+        );
 
-            const auto jobType = settings::GeneralSettings::getJobtype();
+        const auto &manostatSettings = settings.manostatSettings;
+        const bool  isFullAnisotropic =
+            manostatSettings.get_isotropy() == Isotropy::FULL_ANISOTROPIC;
+
+        // A manostat with full anisotropic coupling shears the box, so it needs
+        // a box that may change its angles, also if it starts with 90 degrees:
+        // an orthorhombic box would take only the diagonal of the scaling while
+        // the molecules are scaled with all of it.
+        const bool needsShearableBox =
+            isFullAnisotropic &&
+            manostatSettings.get_manostatType() != ManostatType::NONE;
+
+        if (hasTriclinicAngles || needsShearableBox)
+        {
+            const auto jobType = settings.generalSettings.getJobtype();
 
             // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/910
             if (jobType != JobType::QM_MD &&
                 jobType != JobType::RING_POLYMER_QM_MD)
+            {
                 throw exc::InputFileException(
-                    "Triclinic box is only supported for QM-MD and RP-QM-MD"
+                    hasTriclinicAngles
+                        ? "Triclinic box is only supported for QM-MD and "
+                          "RP-QM-MD"
+                        : "isotropy = full_anisotropic needs a triclinic box "
+                          "(it changes the box angles), which is only "
+                          "supported for QM-MD and RP-QM-MD"
                 );
+            }
+
+            molsys::TriclinicBox box{
+                boxDimensions,
+                boxAngles,
+                isFullAnisotropic
+            };
+            simulationBox.setBox(box, true);
         }
         else
         {
             molsys::OrthorhombicBox box(boxDimensions);
-            engine.getSimulationBox().setBox(box, true);
+            simulationBox.setBox(box, true);
         }
     }
 
@@ -144,13 +171,9 @@ namespace input::restartFile
      *
      * @return std::string
      */
-    std::string BoxSection::keyword() { return "box"; }
-
-    /**
-     * @brief returns if the box section is a header
-     *
-     * @return true
-     */
-    bool BoxSection::isHeader() { return true; }
+    std::string BoxSection::keyword()
+    {
+        return utilities::toLowerCopy(std::string(RestartFileBoxKeyWord));
+    }
 
 }   // namespace input::restartFile

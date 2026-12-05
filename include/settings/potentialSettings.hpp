@@ -24,71 +24,94 @@
 #define SETTINGS__POTENTIAL_SETTINGS_HPP
 
 #include <mstd/enum.hpp>
-#include <optional>
+#include <mstd/utils/members.hpp>
 
 #include "defaults.hpp"
+#include "enums/jobtype.hpp"
 #include "enums/potential.hpp"
+#include "setting.hpp"
+#include "unit_types.hpp"
 
-namespace settings
+/**
+ * @struct CoulombPotentialConfig
+ *
+ * @brief Configuration structure for Coulomb potential parameters
+ *
+ */
+struct CoulombPotentialConfig
 {
-    /**
-     * @class PotentialSettings
-     *
-     * @brief static class to store settings of the potential
-     *
-     */
-    class PotentialSettings
-    {
-       private:
-        static inline CoulombLongRangeType _coulombLRType =
-            CoulombLongRangeType::SHIFTED;
-        static inline NonCoulombType _nonCoulombType = NonCoulombType::GUFF;
+    Distance           cutoff;
+    DistanceSquared    cutoffSquared;
+    InvDistance        energyCutoff;
+    InvDistanceSquared forceCutoff;
+    InvDistanceCubed   invCubeCutoff;
 
-        static inline double _coulombRadiusCutOff =
-            defaults::COULOMB_CUT_OFF_DEFAULT;
-        static inline std::optional<double> _nonCoulombRadiusCutOff;
-        static inline double                _scale14Coulomb =
-            defaults::SCALE_14_COULOMB_DEFAULT;
-        static inline double _scale14VanDerWaals =
-            defaults::SCALE_14_VAN_DER_WAALS_DEFAULT;
+    explicit CoulombPotentialConfig(const Distance& cutoff_);
+};
 
-        static inline double _wolfParameter = defaults::WOLF_PARAM_DEFAULT;
-        static inline double _reactionFieldEpsilon =
-            defaults::RF_EPSILON_DEFAULT;
+struct PotentialSettingsUtils;
 
-       public:
-        PotentialSettings()  = default;
-        ~PotentialSettings() = default;
+/**
+ * @class PotentialSettings
+ *
+ * @brief static class to store settings of the potential
+ *
+ */
+class PotentialSettings
+{
+   private:
+    Setting<CoulombLongRangeType, "Coulomb long range type"> _coulombLRType;
+    Setting<NonCoulombType, "Non coulomb type">              _nonCoulombType;
 
-        /********************
-         * standard setters *
-         ********************/
+    Setting<Distance, "Non coulomb radius cut off"> _nonCoulombRadiusCutoff;
+    Setting<Distance, "Non coulomb radius cut off for water models">
+        _nonCoulombRadiusCutoffWater;
 
-        static void setNonCoulombType(NonCoulombType type);
-        static void setCoulombLongRangeType(CoulombLongRangeType type);
-
-        static void setCoulombRadiusCutOff(double coulombRadiusCutOff);
-        static void setNonCoulombRadiusCutOff(double nonCoulombRadiusCutOff);
-        static void setScale14Coulomb(double scale14Coulomb);
-        static void setScale14VanDerWaals(double scale14VanDerWaals);
-        static void setReactionFieldEpsilon(double epsilon);
-        static void setWolfParameter(double wolfParameter);
-
-        /********************
-         * standard getters *
-         ********************/
-
-        [[nodiscard]] static CoulombLongRangeType getCoulombLongRangeType();
-        [[nodiscard]] static NonCoulombType       getNonCoulombType();
-
-        [[nodiscard]] static double                getCoulombRadiusCutOff();
-        [[nodiscard]] static std::optional<double> getNonCoulombRadiusCutOff();
-        [[nodiscard]] static double                getScale14Coulomb();
-        [[nodiscard]] static double                getScale14VDW();
-        [[nodiscard]] static double                getReactionFieldEpsilon();
-        [[nodiscard]] static double                getWolfParameter();
+    Setting<double, "Scale 1-4 Coulomb"> _scale14Coulomb{
+        defaults::SCALE_14_COULOMB_DEFAULT
+    };
+    Setting<double, "Scale 1-4 Van der Waals"> _scale14VDW{
+        defaults::SCALE_14_VAN_DER_WAALS_DEFAULT
     };
 
-}   // namespace settings
+    Setting<InvDistance, "Wolf parameter"> _wolfParameter{
+        defaults::WOLF_PARAM_DEFAULT
+    };
+    Setting<double, "Reaction field epsilon"> _reactionFieldEpsilon{
+        defaults::RF_EPSILON_DEFAULT
+    };
+
+    CoulombPotentialConfig _coulombConfig;
+
+   public:
+    PotentialSettings();
+    void finalize(JobType jobType);
+
+    CONST_GETTER(_coulombConfig);
+    SETTING_GETTER_AND_SETTER_BY_USER(_coulombLRType);
+    SETTING_GETTER_AND_SETTER_BY_USER(_nonCoulombType);
+    SETTING_GETTER_AND_SETTER_BY_USER(_nonCoulombRadiusCutoff);
+    SETTING_GETTER_AND_SETTER_BY_USER(_nonCoulombRadiusCutoffWater);
+    SETTING_GETTER_AND_SETTER_BY_USER(_scale14Coulomb);
+    SETTING_GETTER_AND_SETTER_BY_USER(_scale14VDW);
+    SETTING_GETTER_AND_SETTER_BY_USER(_wolfParameter);
+    SETTING_GETTER_AND_SETTER_BY_USER(_reactionFieldEpsilon);
+
+    void setCoulombRadiusCutoffByUser(const Pos& coulombRadiusCutoff);
+
+    [[nodiscard]] const Distance& get_coulombRadiusCutoff() const;
+
+    friend struct ::PotentialSettingsUtils;
+};
+
+/**
+ * @brief get the Coulomb radius cut off
+ *
+ * @return const Distance&
+ */
+inline const Distance& PotentialSettings::get_coulombRadiusCutoff() const
+{
+    return _coulombConfig.cutoff;
+}
 
 #endif   // SETTINGS__POTENTIAL_SETTINGS_HPP

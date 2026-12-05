@@ -26,7 +26,6 @@
 
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "referenceSettings.hpp"
@@ -39,13 +38,14 @@ namespace input
      * @brief Construct a new Input File Parser Integrator:: Input File Parser
      * Integrator object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) integrator "<string>"
+     * @details following keywords are registered: 1) integrator "<string>"
      */
     IntegratorInputParser::IntegratorInputParser(
-        ReferenceSettings& referenceSettings
+        ReferenceSettings& referenceSettings,
+        GeneralSettings&   generalSettings
     )
-        : _referenceSettings(referenceSettings)
+        : _referenceSettings(referenceSettings),
+          _generalSettings(generalSettings)
     {
         addIntegratorKey();
     }
@@ -68,7 +68,7 @@ namespace input
         const auto setValue = [this](IntegratorType integratorType)
         {
             // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/908
-            if (!settings::GeneralSettings::isMDJobType())
+            if (!isMDJobType(_generalSettings->getJobtype()))
             {
                 throw exc::InputFileException(
                     std::format(
@@ -77,20 +77,18 @@ namespace input
                 );
             }
 
-            settings::GeneralSettings::setIntegratorType(integratorType);
+            _generalSettings->setIntegratorTypeByUser(integratorType);
             _referenceSettings->addReferenceFile(
                 ReferenceFiles::VELOCITY_VERLET_FILE
             );
         };
 
-        auto& key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<IntegratorType>{
                 .metadata     = metaData,
                 .defaultValue = IntegratorType::VELOCITY_VERLET,
                 .onSet        = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 }   // namespace input

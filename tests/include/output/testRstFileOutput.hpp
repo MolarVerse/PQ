@@ -25,13 +25,18 @@
 
 #include <gtest/gtest.h>
 
+#include <fstream>
 #include <memory>
+#include <string>
 
 #include "atom.hpp"
+#include "enums/rstMetaData.hpp"
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "rstFileOutput.hpp"
 #include "simulationBox.hpp"
+#include "units.hpp"
+#include "version.hpp"
 
 /**
  * @class TestRstFileOutput
@@ -45,54 +50,79 @@ class TestRstFileOutput : public ::testing::Test
     std::unique_ptr<out::RstFileOutput>    _rstFileOutput;
     std::unique_ptr<molsys::SimulationBox> _simulationBox;
 
-    void SetUp() override
-    {
-        _rstFileOutput = std::make_unique<out::RstFileOutput>("default.rst");
-        _simulationBox = std::make_unique<molsys::SimulationBox>();
+    void SetUp() override;
 
-        molsys::OrthorhombicBox orthoBox{{10.0, 10.0, 10.0}};
-        _simulationBox->setBox(orthoBox, false);
+    void TearDown() override;
 
-        auto molecule1 = molsys::Molecule();
-
-        auto atom1 = std::make_shared<molsys::Atom>();
-        auto atom2 = std::make_shared<molsys::Atom>();
-
-        atom1->setPosition(linalg::Vec3D(1.0, 1.0, 1.0));
-        atom2->setPosition(linalg::Vec3D(1.0, 2.0, 3.0));
-        atom1->setForce(linalg::Vec3D(1.0, 1.0, 1.0));
-        atom2->setForce(linalg::Vec3D(2.0, 3.0, 4.0));
-        atom1->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0));
-        atom2->setVelocity(linalg::Vec3D(3.0, 4.0, 5.0));
-        atom1->setName("H");
-        atom2->setName("O");
-        atom1->setPartialCharge(1.0);
-        atom2->setPartialCharge(-1.0);
-        molecule1.setMoltype(MolType{1});
-        molecule1.addAtom(atom1);
-        molecule1.addAtom(atom2);
-
-        auto molecule2 = molsys::Molecule();
-
-        auto atom3 = std::make_shared<molsys::Atom>();
-
-        atom3->setPosition(linalg::Vec3D(1.0, 1.0, 1.0));
-        atom3->setForce(linalg::Vec3D(1.0, 1.0, 1.0));
-        atom3->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0));
-        atom3->setName("Ar");
-        atom3->setPartialCharge(0.0);
-        molecule2.setMoltype(MolType{2});
-        molecule2.addAtom(atom3);
-
-        _simulationBox->addMolecule(molecule1);
-        _simulationBox->addMolecule(molecule2);
-    }
-
-    void TearDown() override
-    {
-        const auto errorCode = std::remove("default.rst");
-        EXPECT_EQ(errorCode, 0) << "Failed to remove file: default.rst";
-    }
+    [[nodiscard]] static std::string _expectedMetaDataLine();
+    static void                      _skipMetaData(std::ifstream &file);
 };
+
+inline void TestRstFileOutput::SetUp()
+{
+    _rstFileOutput = std::make_unique<out::RstFileOutput>("default.rst");
+    _simulationBox = std::make_unique<molsys::SimulationBox>();
+
+    molsys::OrthorhombicBox orthoBox{
+        {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+    };
+    _simulationBox->setBox(orthoBox, false);
+
+    auto molecule1 = molsys::Molecule();
+
+    auto atom1 = std::make_shared<molsys::Atom>();
+    auto atom2 = std::make_shared<molsys::Atom>();
+
+    atom1->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom2->setPosition(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    atom1->setForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
+    atom2->setForce(linalg::Vec3D(2.0, 3.0, 4.0) * kcal_per_mol / angstrom);
+    atom1->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
+    atom2->setVelocity(linalg::Vec3D(3.0, 4.0, 5.0) * angstrom / s);
+    atom1->setName("H");
+    atom2->setName("O");
+    atom1->setPartialCharge(1.0 * elementary_charge);
+    atom2->setPartialCharge(-1.0 * elementary_charge);
+    molecule1.setMoltype(MolType{1});
+    molecule1.addAtom(atom1);
+    molecule1.addAtom(atom2);
+
+    auto molecule2 = molsys::Molecule();
+
+    auto atom3 = std::make_shared<molsys::Atom>();
+
+    atom3->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom3->setForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
+    atom3->setVelocity(Vel::zero() + 1 * angstrom / s);
+    atom3->setName("Ar");
+    atom3->setPartialCharge(0.0 * elementary_charge);
+    molecule2.setMoltype(MolType{2});
+    molecule2.addAtom(atom3);
+
+    _simulationBox->addMolecule(molecule1);
+    _simulationBox->addMolecule(molecule2);
+}
+
+inline std::string TestRstFileOutput::_expectedMetaDataLine()
+{
+    const auto key =
+        RestartFileMetaDataMeta::toString(RestartFileMetaData::Version);
+
+    return std::string(RestartFileMetaDataKeyWord) + " " + std::string(key) +
+           " " + CURRENT_VERSION.to_string();
+}
+
+inline void TestRstFileOutput::_skipMetaData(std::ifstream &file)
+{
+    std::string line;
+    getline(file, line);
+    EXPECT_EQ(line, _expectedMetaDataLine());
+}
+
+inline void TestRstFileOutput::TearDown()
+{
+    const auto errorCode = std::remove("default.rst");
+    EXPECT_EQ(errorCode, 0) << "Failed to remove file: default.rst";
+}
 
 #endif   // TESTS__INCLUDE__OUTPUT__TEST_RST_FILE_OUTPUT_HPP

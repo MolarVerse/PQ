@@ -54,313 +54,94 @@ void ThermostatSettings::finalize(ReferenceSettings& referenceSettings)
     }
 }
 
-/***************************
- *                         *
- * standard setter methods *
- *                         *
- ***************************/
-
 /**
- * @brief sets the thermostatType to enum in settings
+ * @brief Finalize the kinetics settings by resolving dependent values
  *
- * @param thermostatType
+ * @param numberOfSteps The total number of simulation steps
  */
-void ThermostatSettings::setThermostatTypeByUser(ThermostatType thermostatType)
+void KineticsSettings::finalize(size_t numberOfSteps)
 {
-    _thermostatType.setByUser(thermostatType);
-}
+    if (_endTemperature.isSetByUser() && _targetTemperature.isSetByUser())
+    {
+        throw exc::InputFileException(
+            "Both end temperature and target temperature are set by the user. "
+            "Only one should be defined."
+        );
+    }
 
-/**
- * @brief set the nose hoover chain length
- *
- * @param length
- */
-void NoseHooverSettings::setNoseHooverChainLengthByUser(size_t length)
-{
-    _nhChainLength.setByUser(length);
-}
+    // jobs without a thermostat need no temperature. Whether one is required
+    // is checked by the input file reader, which knows the thermostat type.
 
-/**
- * @brief set the temperature ramp steps
- *
- * @param steps
- */
-void ThermostatSettings::setTemperatureRampSteps(size_t steps)
-{
-    _temperatureRampSteps = steps;
-}
+    if (_endTemperature.isSetByUser() && !_targetTemperature.isSetByUser())
+    {
+        _targetTemperature.setBySystem(_endTemperature.get());
+    }
 
-/**
- * @brief set the temperature ramp frequency
- *
- * @param frequency
- */
-void ThermostatSettings::setTemperatureRampFrequency(size_t frequency)
-{
-    _temperatureRampFrequency = frequency;
-}
+    if (!_endTemperature.isSetByUser() && _targetTemperature.isSetByUser())
+    {
+        _endTemperature.setBySystem(_targetTemperature.get());
+    }
 
-/**
- * @brief set the temperature set
- *
- * @param temperatureSet
- */
-void ThermostatSettings::setTemperatureSet(bool temperatureSet)
-{
-    _isTemperatureSet = temperatureSet;
-}
+    /*************************************************************************
+     * If the start temperature is defined, the temperature ramp is enabled.
+     **
+     *************************************************************************/
 
-/**
- * @brief set the start temperature set
- *
- * @param startTemperatureSet
- */
-void ThermostatSettings::setStartTemperatureSet(bool startTemperatureSet)
-{
-    _isStartTemperatureSet = startTemperatureSet;
-}
+    if (!_startTemperature.isSetByUser())
+    {
+        // no ramp: the target temperature is the end temperature from the start
+        if (_endTemperature.isSetBySomeone())
+            _startTemperature.setBySystem(_endTemperature.get());
 
-/**
- * @brief set the end temperature set
- *
- * @param endTemperatureSet
- */
-void ThermostatSettings::setEndTemperatureSet(bool endTemperatureSet)
-{
-    _isEndTemperatureSet = endTemperatureSet;
-}
+        return;
+    }
 
-/**
- * @brief set the target temperature
- *
- * @param targetTemperature
- */
-void ThermostatSettings::setTargetTemperature(
-    const Temperature& targetTemperature
-)
-{
-    _targetTemperature = targetTemperature;
-    setTemperatureSet(true);
-    setActualTargetTemperature(targetTemperature);
-}
+    if (!_endTemperature.isSetBySomeone())
+    {
+        throw exc::InputFileException(
+            "A start temperature requires an end temperature or a target "
+            "temperature to be defined"
+        );
+    }
 
-/**
- * @brief set the actual target temperature
- *
- * @param actualTargetTemperature
- */
-void ThermostatSettings::setActualTargetTemperature(
-    const Temperature& actualTargetTemperature
-)
-{
-    _actualTargetTemperature = actualTargetTemperature;
-}
+    /*************************************************************
+     * If steps is 0, set the steps to the total number of steps *
+     *************************************************************/
 
-/**
- * @brief set the start temperature
- *
- * @param startTemperature
- */
-void ThermostatSettings::setStartTemperature(
-    const Temperature& startTemperature
-)
-{
-    _startTemperature = startTemperature;
-    setStartTemperatureSet(true);
-}
+    auto       steps             = _temperatureRampSteps.get();
+    const auto useFullSimulation = steps == 0;
 
-/**
- * @brief set the end temperature
- *
- * @param endTemperature
- */
-void ThermostatSettings::setEndTemperature(const Temperature& endTemperature)
-{
-    _endTemperature = endTemperature;
-    setEndTemperatureSet(true);
-}
+    if (useFullSimulation)
+        steps = numberOfSteps;
 
-/**
- * @brief set the relaxation time
- *
- * @param relaxationTime
- */
-void ThermostatSettings::setRelaxationTime(const Time& relaxationTime)
-{
-    _relaxationTime = relaxationTime;
-}
+    if (steps == 0)
+        throw exc::InputFileException(
+            "Temperature ramp requires at least one simulation step"
+        );
 
-/**
- * @brief set the friction
- *
- * @param friction
- */
-void ThermostatSettings::setFriction(double friction) { _friction = friction; }
+    const auto frequency = _temperatureRampFrequency.get();
 
-/**
- * @brief set the nose hoover coupling frequency
- *
- * @param frequency
- */
-void NoseHooverSettings::setNoseHooverCouplingFrequencyByUser(
-    const Frequency& frequency
-)
-{
-    _nhCouplingFreq.setByUser(frequency);
-}
+    if (frequency == 0)
+        throw exc::InputFileException(
+            "Temperature ramp frequency must be greater than zero"
+        );
 
-/***************************
- *                         *
- * standard getter methods *
- *                         *
- ***************************/
+    if (useFullSimulation)
+        _temperatureRampSteps.setBySystem(steps);
 
-/**
- * @brief get the nose hoover chain length
- *
- * @return size_t
- */
-size_t NoseHooverSettings::getNoseHooverChainLength() const
-{
-    return _nhChainLength.get();
-}
+    /*************************************************************
+     * resetting the target temperature to the start temperature *
+     *************************************************************/
 
-/**
- * @brief get the temperature ramp steps
- *
- * @return size_t
- */
-size_t ThermostatSettings::getTemperatureRampSteps()
-{
-    return _temperatureRampSteps;
-}
+    const auto startTemp = _startTemperature.get();
 
-/**
- * @brief get the temperature ramp frequency
- *
- * @return size_t
- */
-size_t ThermostatSettings::getTemperatureRampFrequency()
-{
-    return _temperatureRampFrequency;
-}
+    const auto targetTemp   = _targetTemperature.get();
+    const auto tempDelta    = targetTemp - startTemp;
+    const auto remainder    = steps % frequency == 0 ? 0U : 1U;
+    const auto updates      = (steps / frequency) + remainder;
+    const auto tempIncrease = tempDelta / static_cast<double>(updates);
 
-/**
- * @brief get the thermostat type
- *
- * @return ThermostatType
- */
-ThermostatType ThermostatSettings::getThermostatType() const
-{
-    return _thermostatType.get();
-}
-
-/**
- * @brief is the temperature set
- *
- * @return bool
- */
-bool ThermostatSettings::isTemperatureSet() { return _isTemperatureSet; }
-
-/**
- * @brief is the start temperature set
- *
- * @return bool
- */
-bool ThermostatSettings::isStartTemperatureSet()
-{
-    return _isStartTemperatureSet;
-}
-
-/**
- * @brief is the end temperature set
- *
- * @return bool
- */
-bool ThermostatSettings::isEndTemperatureSet() { return _isEndTemperatureSet; }
-
-/**
- * @brief get the target temperature
- *
- * @return const Temperature&
- */
-const Temperature& ThermostatSettings::getTargetTemperature()
-{
-    return _targetTemperature;
-}
-
-/**
- * @brief get the actual target temperature
- *
- * @return const Temperature&
- */
-const Temperature& ThermostatSettings::getActualTargetTemperature()
-{
-    return _actualTargetTemperature;
-}
-
-/**
- * @brief get the start temperature
- *
- * @return const Temperature&
- */
-const Temperature& ThermostatSettings::getStartTemperature()
-{
-    return _startTemperature;
-}
-
-/**
- * @brief get the end temperature
- *
- * @return const Temperature&
- */
-const Temperature& ThermostatSettings::getEndTemperature()
-{
-    return _endTemperature;
-}
-
-/**
- * @brief get the relaxation time
- *
- * @return const Time&
- */
-const Time& ThermostatSettings::getRelaxationTime() { return _relaxationTime; }
-
-/**
- * @brief get the friction
- *
- * @return double
- */
-double ThermostatSettings::getFriction() { return _friction; }
-
-/**
- * @brief get the nose hoover coupling frequency
- *
- * @return const Frequency&
- */
-const Frequency& NoseHooverSettings::getNoseHooverCouplingFrequency() const
-{
-    return _nhCouplingFreq.get();
-}
-
-/**
- * @brief get chi
- *
- * @return std::map<size_t, double>
- */
-const std::map<size_t, double>& NoseHooverSettings::getChi() const
-{
-    return _chi.get();
-}
-
-/**
- * @brief get zeta
- *
- * @return std::map<size_t, double>
- */
-const std::map<size_t, double>& NoseHooverSettings::getZeta() const
-{
-    return _zeta.get();
+    _temperatureIncrease.setBySystem(tempIncrease);
 }
 
 /**
@@ -371,24 +152,4 @@ const std::map<size_t, double>& NoseHooverSettings::getZeta() const
 bool NoseHooverSettings::isChiAndZetaSet() const
 {
     return _chi.isSetBySomeone() && _zeta.isSetBySomeone();
-}
-
-/**
- * @brief set chi by user
- *
- * @param chi the chi values to set
- */
-void NoseHooverSettings::setChiByUser(const std::map<size_t, double>& chi)
-{
-    _chi.setByUser(chi);
-}
-
-/**
- * @brief set zeta by user
- *
- * @param zeta the zeta values to set
- */
-void NoseHooverSettings::setZetaByUser(const std::map<size_t, double>& zeta)
-{
-    _zeta.setByUser(zeta);
 }

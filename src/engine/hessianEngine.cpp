@@ -31,18 +31,18 @@
 #include "adam.hpp"
 #include "constant.hpp"
 #include "constantDecay.hpp"
-#include "constants.hpp"
 #include "convergenceSettings.hpp"
-#include "defaults.hpp"
 #include "enums/hessian.hpp"
 #include "enums/optimizer.hpp"
 #include "evaluator.hpp"
 #include "exceptions.hpp"
 #include "expDecay.hpp"
+#include "fileInfo.hpp"
 #include "frame.hpp"
 #include "generalSettings.hpp"
 #include "globalTimer.hpp"
 #include "hessianBuilder.hpp"
+#include "hessianEngineDetail.hpp"
 #include "hessianSettings.hpp"
 #include "interrupt.hpp"
 #include "logOutput.hpp"
@@ -52,44 +52,45 @@
 #include "optimizerSettings.hpp"
 #include "outputFileSettings.hpp"
 #include "physicalData.hpp"
-#include "progressbar.hpp"
 #include "stdoutOutput.hpp"
 #include "steepestDescent.hpp"
+#include "terminalProgressBar.hpp"
 #include "timingsSettings.hpp"
+#include "units.hpp"
 
 namespace engine
 {
 
-    namespace
+    namespace detail
     {
         /**
-         * @brief write the hessian matrix to a file
+         * @brief setup the hessian builder based on user input
          *
-         * @param hessian
+         * @param hessianSettings
+         * @return std::shared_ptr<opt::HessianBuilder>
          */
-        [[nodiscard]]
         std::shared_ptr<opt::HessianBuilder> setupHessianBuilder(
             const HessianSettings &hessianSettings
         )
         {
             return opt::makeHessianBuilder(
-                hessianSettings.getBuilder(),
-                hessianSettings.getDisplacement()
+                hessianSettings.get_builder(),
+                hessianSettings.get_displacement()
             );
         }
 
         /**
          * @brief setup the learning rate strategy based on user input
          *
+         * @param settings
          * @return std::shared_ptr<opt::LearningRateStrategy>
          */
-        [[nodiscard]]
         std::shared_ptr<opt::LearningRateStrategy> setupLearningRateStrategy(
             const OptimizerSettings &settings
         )
         {
-            const auto alpha0     = settings.getInitialLearningRate();
-            const auto lrStrategy = settings.getLearningRateStrategy();
+            const auto alpha0     = settings.get_initialLearningRate();
+            const auto lrStrategy = settings.get_lRStrategy();
 
             settings.validateLearningRateStrategy();
 
@@ -102,22 +103,22 @@ namespace engine
 
                 case CONSTANT_DECAY:
                 {
-                    const auto alphaFreq = settings.getLRUpdateFrequency();
+                    const auto alphaFreq = settings.get_lRupdateFrequency();
 
                     return std::make_shared<opt::ConstantDecayLRStrategy>(
                         alpha0,
-                        settings.getLearningRateDecay(),
+                        settings.get_learningRateDecay(),
                         alphaFreq
                     );
                 }
 
                 case EXPONENTIAL_DECAY:
                 {
-                    const auto alphaFreq = settings.getLRUpdateFrequency();
+                    const auto alphaFreq = settings.get_lRupdateFrequency();
 
                     return std::make_shared<opt::ExpDecayLR>(
                         alpha0,
-                        settings.getLearningRateDecay(),
+                        settings.get_learningRateDecay(),
                         alphaFreq
                     );
                 }
@@ -136,13 +137,14 @@ namespace engine
          * strategy
          *
          * @param learningRate
+         * @param settings
          */
         void setupMinMaxLearningRate(
             std::shared_ptr<opt::LearningRateStrategy> &learningRate,
             const OptimizerSettings                    &settings
         )
         {
-            const auto minLR = settings.getMinLearningRate();
+            const auto minLR = settings.get_minLearningRate();
             const auto maxLR = settings.getMaxLearningRate();
 
             settings.validateLearningRateBounds();
@@ -155,40 +157,23 @@ namespace engine
          * @brief setup the convergence criteria for the optimizer
          *
          * @param optimizer
+         * @param settings
          */
         void setupConvergence(
             std::shared_ptr<opt::Optimizer> &optimizer,
             const ConvSettings              &settings
         )
         {
-            const auto energyStrategy = settings.getEnConvStrategy();
+            const auto energyStrategy = settings.get_energyConvStrategy();
 
             const auto useEnergyOptional   = settings.getUseEnergyConv();
             const auto useMaxForceOptional = settings.getUseMaxForceConv();
             const auto useRMSForceOptional = settings.getUseRMSForceConv();
 
-            const auto energyOptional    = settings.getEnergyConv();
-            const auto absEnergyOptional = settings.getAbsEnergyConv();
-            const auto relEnergyOptional = settings.getRelEnergyConv();
-            const auto forceOptional     = settings.getForceConv();
-            const auto maxForceOptional  = settings.getMaxForceConv();
-            const auto rmsForceOptional  = settings.getRMSForceConv();
-
-            auto relEnergy =
-                energyOptional.value_or(defaults::REL_ENERGY_CONV_DEFAULT);
-            auto absEnergy =
-                energyOptional.value_or(defaults::ABS_ENERGY_CONV_DEFAULT);
-
-            relEnergy = relEnergyOptional.value_or(relEnergy);
-            absEnergy = absEnergyOptional.value_or(absEnergy);
-
-            auto maxForce =
-                forceOptional.value_or(defaults::MAX_FORCE_CONV_DEFAULT);
-            auto rmsForce =
-                forceOptional.value_or(defaults::RMS_FORCE_CONV_DEFAULT);
-
-            maxForce = maxForceOptional.value_or(maxForce);
-            rmsForce = rmsForceOptional.value_or(rmsForce);
+            const auto absEnergy = settings.get_absEnergyConv();
+            const auto relEnergy = settings.get_relEnergyConv();
+            const auto maxForce  = settings.get_maxForceConv();
+            const auto rmsForce  = settings.get_rmsForceConv();
 
             const opt::Convergence convergence(
                 useEnergyOptional,
@@ -206,13 +191,17 @@ namespace engine
 
         /**
          * @brief write the hessian matrix to the file
+         *
+         * @param hessian
+         * @param outputFileSettings the settings object containing output file
+         * paths
          */
         void writeHessian(
-            const opt::HessianMatrix &hessian,
-            const HessianSettings    &hessianSettings
+            const Hessian            &hessian,
+            const OutputFileSettings &outputFileSettings
         )
         {
-            std::ofstream file(hessianSettings.getHessianFile());
+            std::ofstream file(outputFileSettings.getFileName(HessianFile));
 
             if (file.fail())
                 throw exc::UserInputException(
@@ -229,7 +218,9 @@ namespace engine
                     if (col != 0)
                         file << ' ';
 
-                    file << row[col];
+                    file << row[col].numerical_value_in(
+                        kcal_per_mol / angstrom2
+                    );
                 }
 
                 file << '\n';
@@ -240,13 +231,16 @@ namespace engine
          * @brief write the hessian info file
          *
          * @param hessian
+         * @param hessianSettings
+         * @param outputFileSettings the settings object containing output file
          */
         void writeHessianInfo(
-            const opt::HessianMatrix &hessian,
-            const HessianSettings    &hessianSettings
+            const Hessian            &hessian,
+            const HessianSettings    &hessianSettings,
+            const OutputFileSettings &outputFileSettings
         )
         {
-            std::ofstream file(hessianSettings.getHessianInfoFile());
+            std::ofstream file(outputFileSettings.getFileName(HessianInfoFile));
 
             if (file.fail())
                 throw exc::UserInputException(
@@ -254,42 +248,53 @@ namespace engine
                 );
 
             file << "format = pq-hessian-info-v1\n";
-            file << "hessian_file = " << hessianSettings.getHessianFile()
-                 << '\n';
+            file << "hessian_file = "
+                 << outputFileSettings.getFileName(HessianFile) << '\n';
             file << "hessian_builder = "
-                 << HessianBuilderTypeMeta::toString(hessianSettings.getBuilder(
-                    ))
+                 << HessianBuilderTypeMeta::toString(
+                        hessianSettings.get_builder()
+                    )
                  << '\n';
             file << "optimize_before_hessian = "
-                 << (hessianSettings.optimizeBeforeHessian() ? "true" : "false")
+                 << (hessianSettings.get_optimizeBeforeHessian() ? "true"
+                                                                 : "false")
                  << '\n';
             file << "hessian_displacement = "
-                 << hessianSettings.getDisplacement() << '\n';
+                 << hessianSettings.get_displacement() << '\n';
             file << "hessian_definition = -dF_i/dx_j\n";
             file << "hessian_unit = kcal_mol-1_angstrom-2\n";
             file << "rows = " << hessian.size() << '\n';
             file << "columns = " << (hessian.empty() ? 0 : hessian[0].size())
                  << '\n';
         }
-    }   // namespace
+    }   // namespace detail
 
     void HessianEngine::run()
     {
         auto        evaluator       = _setupEvaluator();
         const auto &hessianSettings = getSettings().hessianSettings;
 
-        if (hessianSettings.optimizeBeforeHessian())
+        if (hessianSettings.get_optimizeBeforeHessian())
         {
             _setupOptimization(evaluator);
             _runOptimization();
         }
 
-        auto builder = setupHessianBuilder(hessianSettings);
+        auto builder = detail::setupHessianBuilder(hessianSettings);
 
-        const auto hessian = builder->build(*evaluator, getSimulationBox());
+        const auto hessian = builder->build(
+            *evaluator,
+            get_simulationBox(),
+            get_physicalData(),
+            get_intraNonBonded()
+        );
 
-        writeHessian(hessian, hessianSettings);
-        writeHessianInfo(hessian, hessianSettings);
+        detail::writeHessian(hessian, getSettings().outputFiles);
+        detail::writeHessianInfo(
+            hessian,
+            hessianSettings,
+            getSettings().outputFiles
+        );
 
         timings::GlobalTimer::get().stopSimulationTimer();
 
@@ -297,7 +302,7 @@ namespace engine
         getEngineOutput().writeTimingsFile();
 
         const auto elapsedTime =
-            timings::GlobalTimer::get().calculateElapsedTime() * MS_TO_S;
+            timings::GlobalTimer::get().calculateElapsedTime();
 
         getEngineOutput().getLogOutput().writeEndedNormally(elapsedTime);
         out::StdoutOutput::writeEndedNormally(elapsedTime);
@@ -308,59 +313,77 @@ namespace engine
      *
      * @param outputSettings The settings for output files.
      */
-    void HessianEngine::writeOutput(const OutputFileSettings &outputSettings)
+    void HessianEngine::writeOutput(
+        JobType /*jobType*/,
+        const OutputFileSettings &outputSettings
+    )
     {
-        const auto outputFreq = outputSettings.getOutputFrequency();
-        const auto step0      = settings::TimingsSettings::getStepCount();
-        const auto effStep    = getStep() + step0;
+        _writeOutput(
+            outputSettings,
+            getSettings().timings.get_startingStepCount()
+        );
+    }
+
+    /**
+     * @brief Writes output files for the Hessian engine.
+     *
+     * @param outputSettings The settings for output files.
+     * @param startingStepCount The step count from which to start writing
+     * output files.
+     */
+    void HessianEngine::_writeOutput(
+        const OutputFileSettings &outputSettings,
+        size_t                    startingStepCount
+    )
+    {
+        const auto outputFreq = outputSettings.get_outputFrequency();
+        const auto effStep    = getStep() + startingStepCount;
 
         if (0 == getStep() % outputFreq)
         {
-            const out::Frame frame{getSimulationBox()};
+            const out::Frame frame{get_simulationBox()};
 
             getEngineOutput().writeXyzFile(frame, effStep);
             getEngineOutput().writeForceFile(frame, effStep);
-            getEngineOutput().writeOptRstFile(getSimulationBox(), effStep);
+            getEngineOutput().writeOptRstFile(get_simulationBox(), effStep);
             getEngineOutput().writeOptFile(getStep(), *_optimizer);
         }
 
         timings::GlobalTimer::get().stopAndRestartSimulationTimer();
 
-        getPhysicalData().setLoopTime(
+        auto &physicalData        = get_physicalData();
+        auto &averagePhysicalData = get_averagePhysicalData();
+
+        physicalData.set_loopTime(
             timings::GlobalTimer::get().calculateLoopTime()
         );
-        getAveragePhysicalData().updateAverages(getPhysicalData());
+        averagePhysicalData.updateAverages(physicalData);
 
         if (0 == getStep() % outputFreq)
         {
-            getAveragePhysicalData().makeAverages(
-                static_cast<double>(outputFreq)
-            );
+            averagePhysicalData.makeAverages(static_cast<double>(outputFreq));
 
             const auto effStepDouble = static_cast<double>(effStep);
 
-            getEngineOutput().writeEnergyFile(
-                effStep,
-                getAveragePhysicalData(),
-                getSettings()
-            );
+            getEngineOutput()
+                .writeEnergyFile(effStep, averagePhysicalData, getSettings());
             getEngineOutput().getInfoOutput().write(
                 effStepDouble,
-                getAveragePhysicalData(),
+                averagePhysicalData,
                 getSettings()
             );
 
-            getAveragePhysicalData() = physicalData::PhysicalData();
+            averagePhysicalData = physicalData::PhysicalData();
         }
 
-        getPhysicalData().reset();
+        physicalData.reset();
     }
 
     std::shared_ptr<opt::Evaluator> HessianEngine::_setupEvaluator()
     {
         std::shared_ptr<opt::Evaluator> evaluator;
 
-        if (settings::GeneralSettings::getJobtype() == JobType::MM_HESSIAN)
+        if (getSettings().generalSettings.getJobtype() == JobType::MM_HESSIAN)
             evaluator = std::make_shared<opt::MMEvaluator>(getSettings());
 
         else
@@ -369,13 +392,8 @@ namespace engine
             );
 
         evaluator->setCellList(getCellList());
-        evaluator->setSimulationBox(getSharedSimulationBox());
         evaluator->setPotential(getPotential());
         evaluator->setForceField(getForceField());
-        evaluator->setConstraints(getConstraints());
-        evaluator->setIntraNonBonded(getIntraNonBonded());
-        evaluator->setPhysicalData(getSharedPhysicalData());
-        evaluator->setPhysicalDataOld(getSharedPhysicalDataOld());
 
         return evaluator;
     }
@@ -386,11 +404,15 @@ namespace engine
     {
         const auto optimizerSettings = getSettings().optimizerSettings;
         _evaluator                   = evaluator;
-        _learningRateStrategy = setupLearningRateStrategy(optimizerSettings);
-        _optimizer            = _setupEmptyOptimizer();
+        _learningRateStrategy =
+            detail::setupLearningRateStrategy(optimizerSettings);
+        _optimizer = _setupEmptyOptimizer();
 
-        setupConvergence(_optimizer, getSettings().convSettings);
-        setupMinMaxLearningRate(_learningRateStrategy, optimizerSettings);
+        detail::setupConvergence(_optimizer, getSettings().convSettings);
+        detail::setupMinMaxLearningRate(
+            _learningRateStrategy,
+            optimizerSettings
+        );
 
         _learningRateStrategy->setEvaluator(evaluator);
         _learningRateStrategy->setOptimizer(_optimizer);
@@ -403,16 +425,25 @@ namespace engine
         _converged  = false;
         _optStopped = false;
 
-        _evaluator->evaluate();
-        _optimizer->updateHistory();
+        _evaluator->evaluate(
+            get_physicalData(),
+            get_simulationBox(),
+            get_intraNonBonded()
+        );
+        _optimizer->updateHistory(
+            get_physicalData().getTotalEnergy(),
+            get_simulationBox()
+        );
 
-        _setNSteps(_optimizer->getNEpochs());
+        const auto &outputFileSettings = getSettings().outputFiles;
+        const auto &jobType = getSettings().generalSettings.getJobtype();
+        writeOutput(jobType, outputFileSettings);
 
-        writeOutput(getSettings().outputFiles);
+        const auto nSteps = getSettings().timings.get_numberOfSteps();
 
-        progressbar bar(static_cast<int>(_getNSteps()), true, std::cout);
+        utilities::TerminalProgressBar bar(static_cast<int>(nSteps));
 
-        for (size_t i = 0; i < _getNSteps(); ++i)
+        for (size_t i = 0; i < nSteps; ++i)
         {
             utilities::throwIfInterrupted();
 
@@ -420,18 +451,25 @@ namespace engine
 
             _takeOptimizationStep();
 
-            if (_converged || _optStopped)
+            if (_optStopped)
+            {
                 break;
+            }
 
-            writeOutput(getSettings().outputFiles);
+            writeOutput(jobType, outputFileSettings);
             deleteTmpFiles();
+
+            if (_converged)
+            {
+                break;
+            }
         }
 
         OptEngine::throwOnFailure(
             _converged,
             _optStopped,
             getStep(),
-            _optimizer->getNEpochs(),
+            nSteps,
             _learningRateStrategy->getErrorMessages()
         );
 
@@ -444,17 +482,29 @@ namespace engine
 
     void HessianEngine::_takeOptimizationStep()
     {
-        _optimizer->update(_learningRateStrategy->getLearningRate(), getStep());
+        _optimizer->update(
+            _learningRateStrategy->getLearningRate(),
+            getStep(),
+            get_simulationBox()
+        );
 
-        _evaluator->evaluate();
+        _evaluator->evaluate(
+            get_physicalData(),
+            get_simulationBox(),
+            get_intraNonBonded()
+        );
 
-        _optimizer->updateHistory();
+        _optimizer->updateHistory(
+            get_physicalData().getTotalEnergy(),
+            get_simulationBox()
+        );
 
         _converged = _optimizer->hasConverged();
 
         if (!_converged)
         {
-            _learningRateStrategy->updateLearningRate(getStep(), _getNSteps());
+            const auto nSteps = getSettings().timings.get_numberOfSteps();
+            _learningRateStrategy->updateLearningRate(getStep(), nSteps);
 
             if (!_learningRateStrategy->getErrorMessages().empty())
                 _optStopped = true;
@@ -467,7 +517,7 @@ namespace engine
                     "Updating learning rate did raise "
                     "the following warnings in epoch {} out of {}:",
                     getStep(),
-                    _optimizer->getNEpochs()
+                    nSteps
                 );
                 getLogOutput().writeOptWarning(headerMessage);
                 out::StdoutOutput::writeOptWarning(headerMessage);
@@ -485,9 +535,8 @@ namespace engine
 
     std::shared_ptr<opt::Optimizer> HessianEngine::_setupEmptyOptimizer()
     {
-        const auto nEpochs = settings::TimingsSettings::getNumberOfSteps();
         const auto optimizerType =
-            getSettings().optimizerSettings.getOptimizer();
+            getSettings().optimizerSettings.get_optimizer();
 
         std::shared_ptr<opt::Optimizer> optimizer;
 
@@ -497,14 +546,14 @@ namespace engine
 
             case STEEPEST_DESCENT:
             {
-                optimizer = std::make_shared<opt::SteepestDescent>(nEpochs);
+                optimizer = std::make_shared<opt::SteepestDescent>();
                 break;
             }
 
             case ADAM:
             {
-                const auto nAtoms = getSimulationBox().getNumberOfAtoms();
-                optimizer = std::make_shared<opt::Adam>(nEpochs, nAtoms);
+                const auto nAtoms = get_simulationBox().getNumberOfAtoms();
+                optimizer         = std::make_shared<opt::Adam>(nAtoms);
                 break;
             }
         }
@@ -519,10 +568,6 @@ namespace engine
             );
         }
 
-        optimizer->setSimulationBox(getSharedSimulationBox());
-        optimizer->setPhysicalData(getSharedPhysicalData());
-        optimizer->setPhysicalDataOld(getSharedPhysicalDataOld());
-
         return optimizer;
     }
 
@@ -531,15 +576,16 @@ namespace engine
         getEngineOutput().getLogOutput().writeSetupInfo(
             std::format(
                 "Optimize before Hessian:    {}",
-                getSettings().hessianSettings.optimizeBeforeHessian() ? "true"
-                                                                      : "false"
+                getSettings().hessianSettings.get_optimizeBeforeHessian()
+                    ? "true"
+                    : "false"
             )
         );
         getEngineOutput().getLogOutput().writeSetupInfo(
             std::format(
                 "Optimizer:                  {}",
                 OptimizerTypeMeta::toString(
-                    getSettings().optimizerSettings.getOptimizer()
+                    getSettings().optimizerSettings.get_optimizer()
                 )
             )
         );
@@ -547,7 +593,7 @@ namespace engine
             std::format(
                 "Learning rate strategy:     {}",
                 LearningRateMeta::toString(
-                    getSettings().optimizerSettings.getLearningRateStrategy()
+                    getSettings().optimizerSettings.get_lRStrategy()
                 )
             )
         );

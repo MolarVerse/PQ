@@ -24,22 +24,17 @@
 // (coordinates, point charges, results) without a QM program. See
 // perfQMRunner.hpp.
 
-#include <cstdint>
-
 #include "dftbplusRunner.hpp"
 #include "perfQMRunner.hpp"
 #include "settings.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 20;
-
 int main()
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     return benchQMRunner::run<QM::DFTBPlusRunner>(
-        settings.qmSettings,
+        settings,
         molsys::Periodicity::XYZ,
-        ITERATIONS,
-        settings.fileSettings
+        20
     );
 }

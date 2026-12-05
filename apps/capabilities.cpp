@@ -32,36 +32,23 @@
 #include <ostream>
 #include <string_view>
 
-#include "constants/conversionFactors.hpp"
+#include "capabilitiesDetail.hpp"
 #include "defaults.hpp"
 #include "externalQMScripts.hpp"
 #include "jsonOutput.hpp"
-#include "systemInfo.hpp"
 #include "units.hpp"
+#include "version.hpp"
 
-namespace
+namespace cli::detail
 {
-    constexpr bool withAse             = PQ_BUILD_WITH_ASE;
-    constexpr bool withMpi             = PQ_BUILD_WITH_MPI;
-    constexpr bool withPythonBindings  = PQ_BUILD_WITH_PYTHON_BINDINGS;
-    constexpr bool withPythonEmbedding = PQ_BUILD_WITH_PYTHON_EMBEDDING;
-    constexpr bool sharedBuild         = PQ_BUILD_SHARED;
-    constexpr bool staticBuild         = PQ_BUILD_STATIC;
-    constexpr bool withSingularity     = PQ_BUILD_WITH_SINGULARITY;
-
-    /**
-     * @brief Represents a parameter in the PQ input schema.
-     */
-    struct JsonParam
-    {
-        std::string_view name;
-        std::string_view type;
-    };
+    constexpr bool withAse         = PQ_BUILD_WITH_ASE;
+    constexpr bool staticBuild     = PQ_BUILD_STATIC;
+    constexpr bool withSingularity = PQ_BUILD_WITH_SINGULARITY;
 
     void writeStringArray(
-        cli::JsonWriter                              &json,
-        const std::string_view                        key,
-        const std::initializer_list<std::string_view> values
+        cli::JsonWriter                        &json,
+        std::string_view                        key,
+        std::initializer_list<std::string_view> values
     )
     {
         json.beginArray(key);
@@ -70,9 +57,9 @@ namespace
     }
 
     void beginParameter(
-        cli::JsonWriter       &json,
-        const JsonParam       &param,
-        const std::string_view unit
+        cli::JsonWriter &json,
+        const JsonParam &param,
+        std::string_view unit
     )
     {
         json.beginObject(param.name);
@@ -90,10 +77,10 @@ namespace
     {
         json.beginObject("build");
         json.value("ase", withAse);
-        json.value("mpi", withMpi);
-        json.value("python_bindings", withPythonBindings);
-        json.value("python_embedding", withPythonEmbedding);
-        json.value("shared", sharedBuild);
+        json.value("mpi", PQ_BUILD_WITH_MPI);
+        json.value("python_bindings", PQ_BUILD_WITH_PYTHON_BINDINGS);
+        json.value("python_embedding", PQ_BUILD_WITH_PYTHON_EMBEDDING);
+        json.value("shared", PQ_BUILD_SHARED);
         json.value("static", staticBuild);
         json.value("singularity", withSingularity);
         json.endObject();
@@ -232,10 +219,10 @@ namespace
             "ps"
         );
         json.value("exclusive_minimum", 0);
-        json.value("maximum", std::numeric_limits<double>::max() / PS_TO_FS);
+        json.value("maximum", std::numeric_limits<double>::max());
         json.beginObject("minimum_from");
         json.value("parameter", "timestep");
-        json.value("factor", FS_TO_PS);
+        json.value("factor", (1.0 * fs).numerical_value_in(ps));
         json.endObject();
         json.value(
             "default",
@@ -256,8 +243,7 @@ namespace
         );
         json.value(
             "default",
-            defaults::LANGEVIN_THERMOSTAT_FRICTION /
-                defaults::MAX_FRICTION_CONVERSION
+            defaults::LANGEVIN_THERMOSTAT_FRICTION.numerical_value_in(one / ps)
         );
         json.endObject();
 
@@ -276,10 +262,7 @@ namespace
             "cm^-1"
         );
         json.value("minimum", 0);
-        json.value(
-            "maximum",
-            std::sqrt(std::numeric_limits<double>::max()) / PER_CM_TO_HZ
-        );
+        json.value("maximum", std::sqrt(std::numeric_limits<double>::max()));
         json.value(
             "default",
             mstd::toWavenumber(defaults::NH_COUPLING_FREQ)
@@ -300,10 +283,10 @@ namespace
             "ps"
         );
         json.value("exclusive_minimum", 0);
-        json.value("maximum", std::numeric_limits<double>::max() / PS_TO_FS);
+        json.value("maximum", std::numeric_limits<double>::max());
         json.beginObject("minimum_from");
         json.value("parameter", "timestep");
-        json.value("factor", FS_TO_PS);
+        json.value("factor", (1.0 * fs).numerical_value_in(ps));
         json.endObject();
         json.value(
             "default",
@@ -337,7 +320,10 @@ namespace
             "angstrom"
         );
         json.value("minimum", 0);
-        json.value("default", defaults::COULOMB_CUT_OFF_DEFAULT);
+        json.value(
+            "default",
+            defaults::COULOMB_CUT_OFF_DEFAULT.numerical_value_in(angstrom)
+        );
         json.endObject();
 
         json.endObject();
@@ -390,7 +376,7 @@ namespace
         writeParameters(json);
         json.endObject();
     }
-}   // namespace
+}   // namespace cli::detail
 
 /**
  * @brief Writes the versioned machine-readable PQ capabilities.
@@ -407,10 +393,10 @@ void cli::writeCapabilities(std::ostream &output)
     json.beginObject();
     json.value("schema", "pq.capabilities");
     json.value("schema_version", 2);
-    json.value("version", sysinfo::VERSION);
-    writeBuildCapabilities(json);
-    writeCliCapabilities(json);
-    writeInputCapabilities(json);
+    json.value("version", CURRENT_VERSION.to_string());
+    detail::writeBuildCapabilities(json);
+    detail::writeCliCapabilities(json);
+    detail::writeInputCapabilities(json);
     json.endObject();
     output << '\n';
 

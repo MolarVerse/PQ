@@ -26,35 +26,33 @@
 #include <map>
 #include <string>
 
+#include "enums/rstMetaData.hpp"
 #include "exceptions.hpp"
+#include "settings.hpp"
+#include "stringUtilities.hpp"
 #include "thermostatSettings.hpp"
+#include "units.hpp"
 
 namespace input::restartFile
 {
-
-    /**
-     * @brief Constructor for NoseHooverSection
-     *
-     * @param noseHooverSettings Reference to the NoseHooverSettings object
-     */
-    NoseHooverSection::NoseHooverSection(NoseHooverSettings &noseHooverSettings)
-        : _noseHooverSettings(noseHooverSettings)
-    {
-    }
 
     /**
      * @brief checks the number of arguments in the line
      *
      * @param lineElements all elements of the line
      * @param lineNumber the line number in the rst file being processed
+     * @param settings the simulation settings
+     * @param simulationBox the simulation box (currently unused in this
+     * function)
      *
      * @throws exc::RstFileException if the number of arguments is not
      * correct
      */
     void NoseHooverSection::process(
         std::vector<std::string> &lineElements,
-        engine::Engine & /*engine*/,
-        size_t &lineNumber
+        size_t                   &lineNumber,
+        Settings                 &settings,
+        molsys::SimulationBox & /*simulationBox*/
     )
     {
         if (4 != lineElements.size())
@@ -71,17 +69,19 @@ namespace input::restartFile
         }
 
         const auto idx  = stoul(lineElements[1]);
-        const auto chi  = stod(lineElements[2]);
+        const auto chi  = stod(lineElements[2]) * kcal_per_mol * s;
         const auto zeta = stod(lineElements[3]);
 
-        if (idx > _noseHooverSettings->getNoseHooverChainLength())
+        auto &nhSettings = settings.noseHooverSettings;
+
+        if (idx > nhSettings.get_nhChainLength())
         {
             throw exc::RstFileException(
                 std::format(
                     "Chi index {} is larger than the number of nose hoover "
                     "chains {}",
                     idx,
-                    _noseHooverSettings->getNoseHooverChainLength()
+                    nhSettings.get_nhChainLength()
                 )
             );
         }
@@ -98,13 +98,13 @@ namespace input::restartFile
         }
 
         // the maps do not exist before the first chi line has been read
-        auto chis  = std::map<size_t, double>();
-        auto zetas = std::map<size_t, double>();
+        auto chis  = std::map<size_t, Action>();
+        auto zetas = std::map<size_t, Quantity>();
 
-        if (_noseHooverSettings->isChiAndZetaSet())
+        if (nhSettings.isChiAndZetaSet())
         {
-            chis  = _noseHooverSettings->getChi();
-            zetas = _noseHooverSettings->getZeta();
+            chis  = nhSettings.get_chi();
+            zetas = nhSettings.get_zeta();
         }
 
         auto [iterChi, chiIsInserted]   = chis.try_emplace(idx - 1, chi);
@@ -121,22 +121,18 @@ namespace input::restartFile
             );
         }
 
-        _noseHooverSettings->setChiByUser(chis);
-        _noseHooverSettings->setZetaByUser(zetas);
+        nhSettings.set_chiByUser(chis);
+        nhSettings.set_zetaByUser(zetas);
     }
 
     /**
      * @brief returns the keyword of the section
      *
-     * @return std::string "chi"
+     * @return std::string RestartFileNHKeyWord
      */
-    std::string NoseHooverSection::keyword() { return "chi"; }
-
-    /**
-     * @brief returns if the section is a header
-     *
-     * @return bool true
-     */
-    bool NoseHooverSection::isHeader() { return true; }
+    std::string NoseHooverSection::keyword()
+    {
+        return utilities::toLowerCopy(std::string(RestartFileNHKeyWord));
+    }
 
 }   // namespace input::restartFile

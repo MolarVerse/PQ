@@ -31,6 +31,58 @@ every frame in the following format:
 
 The lattice parameters are given in units of Å and the angles are given in units of degrees.
 
+.. _extxyzFile:
+
+*******************
+Extended XYZ File
+*******************
+
+**File Type:** ``.extxyz`` (written instead of the xyz, velocity, force and charge files if :ref:`trajformatkey` is ``extxyz``)
+
+Stores positions, velocities, forces and charges of every atom for every frame in the extended xyz format:
+
+    | **line 1:** n_atoms
+    | **line 2:** ``Lattice="ax ay az bx by bz cx cy cz" Properties=species:S:1:pos:R:3:vel:R:3:forces:R:3:charge:R:1 pbc="T T T" step=step_number energy=potential_energy units=pq``
+    | **line 3 to (n_atoms + 2):** atom_type_name x y z vx vy vz fx fy fz charge
+
+``energy`` is the potential energy of the frame (total energy without kinetic energy), as ASE and NEP expect. All values are in PQ units, marked by ``units=pq``: Å, Å/s, kcal/(mol Å), *e* and kcal/mol. ASE, MACE, FeNNol and GPUMD NEP expect eV, so convert the file with PQAnalysis before training.
+
+.. _h5mdFile:
+
+**********
+H5MD File
+**********
+
+**File Type:** ``.h5md`` (written instead of the xyz, velocity, force and charge files if :ref:`trajformatkey` is ``h5md``; needs PQ built with ``-DBUILD_WITH_HDF5=ON``)
+
+Stores every frame in the `H5MD <https://www.nongnu.org/h5md/>`_ format (HDF5, version 1.1), compressed with shuffle and deflate, which every HDF5 reader can open:
+
+    - ``/particles/all/position``, ``velocity``, ``force`` and ``charge``: ``step``, ``time`` and ``value`` (single precision)
+    - ``/particles/all/box/edges``: the box vectors of every frame, as rows of a 3x3 matrix
+    - ``/particles/all/species``: atomic numbers, 0 for atoms without element (dummy atoms)
+    - ``/observables/potential_energy``: the potential energy of every frame
+    - ``/parameters/atom_names``: the PQ atom names
+
+Every ``value`` dataset has a ``unit`` attribute. The values are in PQ units (Å, kcal/(mol Å), *e* and kcal/mol), except velocities, which are in Å/fs as H5MD readers like MDAnalysis expect; times are in fs.
+
+.. _aseTrajFile:
+
+*******************
+ASE Trajectory File
+*******************
+
+**File Type:** ``.ase.traj`` (written instead of the xyz, velocity, force and charge files if :ref:`trajformatkey` is ``ase``)
+
+Stores every frame as an `ASE <https://wiki.fysik.dtu.dk/ase/>`_ trajectory (ULM format of ASE 3.29), which ``ase.io.read("default.ase.traj", index=":")`` reads without PQ:
+
+    - positions (wrapped into the box), cell (box vectors as rows), pbc and momenta
+    - atomic numbers (0 for atoms without element) and masses, written once in the first frame
+    - charges as initial charges
+    - potential energy and forces as single point calculator results
+    - the MD step in ``atoms.info["step"]``
+
+All values are in ASE units: Å, eV, eV/Å, amu, *e* and momenta in amu Å per ASE time unit, so ``atoms.get_velocities()`` gives velocities in Å per ASE time unit (multiply by ``ase.units.fs`` for Å/fs).
+
 .. _chargeFile:
 
 ************
@@ -57,8 +109,19 @@ Energy File
 
 **File Type:** ``.en``
 
-If :ref:`includeoutputmetadatakey` is enabled, the file starts with a
-``# timestep = <value> fs`` comment. By default, the first line remains numeric.
+The file starts with a header that names every column and its unit, in the
+same order as the data. gnuplot, xmgrace and ``numpy.loadtxt`` skip it as a
+comment. Example:
+
+.. code-block:: text
+
+    # PQ energy file v1.1.0
+    #STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] ...
+             2    259.990188447136   51890.577284595995   -5865.403297836899 ...
+             4    436.120780915806   10090.942289750119   -6539.564395075573 ...
+
+If :ref:`includeoutputmetadatakey` is enabled, a ``# timestep = <value> fs``
+line follows the first line.
 
 Stores information about the energy and various other quantities of the system for every frame in the following format:
 
@@ -223,15 +286,23 @@ Restart File
 
 Stores the coordinates, velocities, and forces of each atom for the last performed simulation step in the following format:
     
-    | **line 1:** "Step" step_number
+    | **line 1:** "Step" step_number ["Simulation_Time" time_in_ps]
     | **line 2:** "Box" *a* *b* *c* *α* *β* *γ*
     | **line 3 to (n_atoms + 2):** element running_index moltype *x* *y* *z* *v*:sub:`x` *v*:sub:`y` *v*:sub:`z` *F*:sub:`x` *F*:sub:`y` *F*:sub:`z`
 
-The first line contains the string "Step" followed by the total number of performed simulation steps. The second line starts with the string 
+The first line contains the string "Step" followed by the total number of performed simulation steps. For molecular dynamics runs it is
+continued by the string "Simulation_Time" and the total simulation time in ps accumulated over all previous steps, e.g. ``Step 100 Simulation_Time 2``.
+This time is needed to restart correctly if the time step changed during the course of a simulation. If it is missing in a restart file with a
+non-zero step count, PQ assumes that all previous steps used the current time step and writes a warning. The second line starts with the string 
 "Box" followed by the parameters *a*, *b*, *c*, *α*, *β*, and *γ*, which denote the parameters of the simulation box in units of Å and degrees. 
 The following lines contain the element symbol, a running index just for human readability, the moltype the atom belongs to according to the 
 :ref:`moldescriptorFile` setup file, the Cartesian coordinates in Å, the velocities in :math:`\frac{\text{Å}}{\text{s}}`, and the forces in 
 :math:`\frac{\text{kcal}}{\text{mol Å}}` for each atom in the system. The moltype value is set to 0 if no :ref:`moldescriptorFile` file is used.
+
+Every number is written with the fewest digits that read back as exactly the same value (for example ``0.1``, not ``0.10000000000000001``),
+so the coordinates, velocities, forces, box and Nose Hoover chain are restored without any loss when a simulation is continued from
+a restart file. State that the file does not contain (for example the random numbers of the Langevin thermostat) is not restored.
+Values smaller than :math:`2.2 \cdot 10^{-308}` in magnitude (subnormal numbers) are written as 0.
 
 .. note::
 

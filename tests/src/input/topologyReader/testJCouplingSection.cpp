@@ -53,7 +53,7 @@ TEST_F(TestTopologySection, jCouplingSectionProcessFiveElements)
     input::topology::JCouplingSection section;
     // atom1, atom2, atom3, atom4, type
     std::vector<std::string> lineElements = {"1", "2", "3", "4", "9"};
-    section.processSection(lineElements, *_engine, 0);
+    section.processSection(lineElements, 0, *_data);
 
     const auto &jCouplings = _engine->getForceField()->getJCouplings();
     ASSERT_EQ(jCouplings.size(), 1U);
@@ -61,7 +61,7 @@ TEST_F(TestTopologySection, jCouplingSectionProcessFiveElements)
     const auto molecules = jCouplings.front().get_molecules();
     ASSERT_EQ(molecules.size(), 4U);
 
-    auto &simBox = _engine->getSimulationBox();
+    auto &simBox = _engine->get_simulationBox();
     EXPECT_EQ(molecules[0], &simBox.getMolecule(0));
     EXPECT_EQ(molecules[1], &simBox.getMolecule(1));
     EXPECT_EQ(molecules[2], &simBox.getMolecule(1));
@@ -73,7 +73,7 @@ TEST_F(TestTopologySection, jCouplingSectionThrowsOnWrongElementCount)
     input::topology::JCouplingSection section;
     std::vector<std::string>          lineElements = {"1", "2", "3"};
     EXPECT_THROW_MSG(
-        section.processSection(lineElements, *_engine, 0),
+        section.processSection(lineElements, 0, *_data),
         exc::TopologyException,
         "Wrong number of arguments in topology file j-coupling section at line "
         "0 - number of elements has to be 5!"
@@ -81,7 +81,7 @@ TEST_F(TestTopologySection, jCouplingSectionThrowsOnWrongElementCount)
 
     lineElements = {"1", "2", "3", "4", "9", "extra"};
     EXPECT_THROW_MSG(
-        section.processSection(lineElements, *_engine, 0),
+        section.processSection(lineElements, 0, *_data),
         exc::TopologyException,
         "Wrong number of arguments in topology file j-coupling section at line "
         "0 - number of elements has to be 5!"
@@ -94,7 +94,7 @@ TEST_F(TestTopologySection, jCouplingSectionThrowsOnDuplicateAtomIndices)
     // atom1 == atom2 — unique check should fire.
     std::vector<std::string> lineElements = {"1", "1", "2", "3", "9"};
     EXPECT_THROW_MSG(
-        section.processSection(lineElements, *_engine, 0),
+        section.processSection(lineElements, 0, *_data),
         exc::TopologyException,
         "Topology file j-coupling section at line 0 - atoms cannot be the same!"
     );

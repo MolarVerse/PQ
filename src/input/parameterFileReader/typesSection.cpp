@@ -42,16 +42,17 @@ namespace input::parameterFile
      * just forwards the call to processSection.
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
+     * @param processData Reference to the ParamterFileProcessData object used
+     * to store processed parameter file data
      */
     void TypesSection::process(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                   &lineNumber
+        size_t                   &lineNumber,
+        ParamterFileProcessData  &processData
     )
     {
-        processSection(lineElements, engine, lineNumber);
+        processSection(lineElements, lineNumber, processData);
     }
 
     /**
@@ -64,8 +65,9 @@ namespace input::parameterFile
      * scaleCoulomb 8) scaleVanDerWaals
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
+     * @param processData Reference to the ParamterFileProcessData object used
+     * to store processed parameter file data
      *
      * @throw exc::ParameterFileException if number of elements in line
      * is not 8
@@ -76,8 +78,8 @@ namespace input::parameterFile
      */
     void TypesSection::processSection(
         std::vector<std::string> &lineElements,
-        engine::Engine & /*engine*/,
-        size_t lineNumber
+        size_t                    lineNumber,
+        ParamterFileProcessData  &processData
     )
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
@@ -123,8 +125,21 @@ namespace input::parameterFile
             );
         }
 
-        settings::PotentialSettings::setScale14Coulomb(scaleCoulomb);
-        settings::PotentialSettings::setScale14VanDerWaals(scaleVanDerWaals);
+        processData.potentialSettings->set_scale14CoulombByUser(scaleCoulomb);
+        processData.potentialSettings->set_scale14VDWByUser(scaleVanDerWaals);
+    }
+
+    /**
+     * @brief processes the header of the section, not implemented yet
+     */
+    void TypesSection::processHeader(
+        std::vector<std::string> & /*lineElements*/,
+        size_t /*lineNumber*/,
+        ParamterFileProcessData & /*processData*/
+    )
+    {
+        // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/905
+        // implement processHeader
     }
 
 }   // namespace input::parameterFile

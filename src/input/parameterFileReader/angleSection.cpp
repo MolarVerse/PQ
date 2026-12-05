@@ -25,8 +25,8 @@
 #include <format>
 
 #include "angleType.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
 #include "units.hpp"
 
 namespace input::parameterFile
@@ -49,16 +49,17 @@ namespace input::parameterFile
      * 3. forceConstant
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
+     * @param processData Reference to the ParamterFileProcessData object used
+     * to store processed parameter file data
      *
      * @throw exc::ParameterFileException if number of elements in line
      * is not 3
      */
     void AngleSection::processSection(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
+        size_t                    lineNumber,
+        ParamterFileProcessData  &processData
     )
     {
         if (lineElements.size() != 3)
@@ -86,7 +87,20 @@ namespace input::parameterFile
             }
         );
 
-        engine.getForceField()->addAngleType(angleType);
+        processData.forceField->addAngleType(angleType);
+    }
+
+    /**
+     * @brief processes the header of the section, not implemented yet
+     */
+    void AngleSection::processHeader(
+        std::vector<std::string> & /*lineElements*/,
+        size_t /*lineNumber*/,
+        ParamterFileProcessData & /*processData*/
+    )
+    {
+        // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/905
+        // implement processHeader
     }
 
 }   // namespace input::parameterFile

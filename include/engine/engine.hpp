@@ -26,6 +26,7 @@
 #include <cstddef>
 #include <memory>
 #include <mstd/types.hpp>
+#include <mstd/utils/members.hpp>
 
 #include "constraints.hpp"
 #include "engineOutput.hpp"
@@ -51,24 +52,21 @@ namespace engine
     class Engine
     {
        private:
-        size_t _step   = 1;
-        size_t _nSteps = 0;
+        size_t _step = 1;
 
         EngineOutput _engineOutput;
 
-        physicalData::PhysicalData _averagePhysicalData;
+        physicalData::PhysicalData     _averagePhysicalData;
+        physicalData::PhysicalData     _physicalData;
+        molsys::SimulationBox          _simulationBox;
+        constraints::Constraints       _constraints;
+        intraNonBonded::IntraNonBonded _intraNonBonded;
 
-        std::shared_ptr<pot::Potential>                 _potential;
-        std::shared_ptr<physicalData::PhysicalData>     _physicalData;
-        std::shared_ptr<molsys::SimulationBox>          _simulationBox;
-        std::shared_ptr<intraNonBonded::IntraNonBonded> _intraNonBonded;
-        std::shared_ptr<ff::ForceField>                 _forceField;
-        std::shared_ptr<constraints::Constraints>       _constraints;
+        std::unique_ptr<waterModel::IntraWater> _intraWater;
+        std::unique_ptr<waterModel::InterWater> _interWater;
 
-        std::unique_ptr<waterModel::IntraWater> _intraWater =
-            std::make_unique<waterModel::IntraWater>();
-        std::unique_ptr<waterModel::InterWater> _interWater =
-            std::make_unique<waterModel::InterWater>();
+        std::shared_ptr<pot::Potential> _potential;
+        std::shared_ptr<ff::ForceField> _forceField;
 
         mstd::ConstRef<Settings> _settings;
 
@@ -79,34 +77,36 @@ namespace engine
         explicit Engine(const Settings &settings);
         virtual ~Engine();
 
-        virtual void run()                                                 = 0;
-        virtual void writeOutput(const OutputFileSettings &outputSettings) = 0;
-        void         deleteTmpFiles() const;
+        virtual void run() = 0;
+        virtual void writeOutput(
+            JobType /*jobType*/,
+            const OutputFileSettings &outputSettings
+        ) = 0;
+        void deleteTmpFiles() const;
 
-        [[nodiscard]] Time calculateTotalSimulationTime() const;
+        [[nodiscard]]
+        Time calculateTotalSimulationTime(
+            const Time &timeStep,
+            const Time &startingTime
+        ) const;
 
         /***************************
          * standard getter methods *
          ***************************/
 
-        [[nodiscard]]
-        const molsys::CellList &getCellList() const;
-        [[nodiscard]]
-        molsys::CellList &getCellList();
-        [[nodiscard]]
-        const std::shared_ptr<constraints::Constraints> &getConstraints() const;
-        [[nodiscard]]
-        const std::shared_ptr<
-            intraNonBonded::IntraNonBonded> &getIntraNonBonded() const;
+        GETTER(_physicalData);
+        GETTER(_averagePhysicalData);
+
+        GETTER(_simulationBox);
+        GETTER(_constraints);
+        GETTER(_intraNonBonded);
+
+        [[nodiscard]] const molsys::CellList &getCellList() const;
+        [[nodiscard]] molsys::CellList       &getCellList();
         [[nodiscard]]
         const std::shared_ptr<ff::ForceField> &getForceField() const;
         [[nodiscard]]
         const std::shared_ptr<pot::Potential> &getPotential() const;
-
-        [[nodiscard]] molsys::SimulationBox       &getSimulationBox();
-        [[nodiscard]] const molsys::SimulationBox &getSimulationBox() const;
-        [[nodiscard]] physicalData::PhysicalData  &getPhysicalData();
-        [[nodiscard]] physicalData::PhysicalData  &getAveragePhysicalData();
 
         [[nodiscard]] const Settings &getSettings() const;
 
@@ -119,28 +119,10 @@ namespace engine
         [[nodiscard]] out::StdoutOutput  &getStdoutOutput();
         [[nodiscard]] out::TimingsOutput &getTimingsOutput();
 
-        [[nodiscard]] out::TrajectoryOutput &getXyzOutput();
-        [[nodiscard]] out::TrajectoryOutput &getForceOutput();
-        [[nodiscard]] out::InfoOutput       &getInfoOutput();
-        [[nodiscard]] out::EnergyOutput     &getEnergyOutput();
-        [[nodiscard]] out::RstFileOutput    &getRstFileOutput();
-
-        /***********************
-         * get pointer methods *
-         ***********************/
-
-        [[nodiscard]] molsys::SimulationBox      *getSimulationBoxPtr();
-        [[nodiscard]] physicalData::PhysicalData *getPhysicalDataPtr();
-
-        /******************************
-         * get shared pointer methods *
-         ******************************/
-
-        [[nodiscard]]
-        std::shared_ptr<molsys::SimulationBox> getSharedSimulationBox() const;
-        [[nodiscard]]
-        std::shared_ptr<physicalData::PhysicalData> getSharedPhysicalData(
-        ) const;
+        [[nodiscard]] out::TrajOutput    &getTrajOutput();
+        [[nodiscard]] out::InfoOutput    &getInfoOutput();
+        [[nodiscard]] out::EnergyOutput  &getEnergyOutput();
+        [[nodiscard]] out::RstFileOutput &getRstFileOutput();
 
         /***************************
          * make unique_ptr methods *
@@ -155,25 +137,18 @@ namespace engine
          * standard getters and setters *
          ********************************/
 
-        [[nodiscard]] size_t getStep() const { return _step; }
+        [[nodiscard]] size_t getStep() const;
 
         void setInterWater(std::unique_ptr<waterModel::InterWater> interWater);
 
        protected:
-        [[nodiscard]]
-        waterModel::InterWater &_getInterWater();
-        [[nodiscard]]
-        const waterModel::InterWater &_getInterWater() const;
+        INTERNAL_GETTER_FROM_PTR(_intraWater);
+        INTERNAL_GETTER_FROM_PTR(_interWater);
 
-        [[nodiscard]]
-        waterModel::IntraWater &_getIntraWater();
-        [[nodiscard]]
-        const waterModel::IntraWater &_getIntraWater() const;
-
-        [[nodiscard]] size_t _getNSteps() const;
-        void                 _setNSteps(size_t nSteps);
-        void                 _setStep(size_t step);
+        void _setStep(size_t step);
     };
+
+    inline size_t Engine::getStep() const { return _step; }
 }   // namespace engine
 
 #ifndef ENGINE__ENGINE_TPP

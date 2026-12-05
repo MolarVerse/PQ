@@ -23,11 +23,10 @@
 // Scaling benchmark: cell list update and inter-water forces for 512 water
 // molecules (8^3 grid). See perfWaterScaling.hpp.
 
-#include <cstdint>
-
 #include "perfWaterScaling.hpp"
 
-static constexpr std::size_t   PER_SIDE   = 8;
-static constexpr std::uint64_t ITERATIONS = 10;
-
-int main() { return benchWaterScaling::run(PER_SIDE, ITERATIONS); }
+int main()
+{
+    Settings settings;
+    return benchWaterScaling::run(8, 10, settings);
+}

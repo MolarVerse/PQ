@@ -27,6 +27,9 @@
 #include <format>
 #include <iostream>
 
+#include "settings.hpp"
+#include "units.hpp"
+
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
 #else
@@ -36,25 +39,28 @@
 #include "coulombReactionField.hpp"
 #include "perfAlloc.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 20000;
-
 int main()
 {
-    const auto reactionField = pot::CoulombReactionField(9.0, 78.0);
+    Settings settings;
+    settings.potentialSettings.setCoulombRadiusCutoffByUser(9.0 * angstrom);
+    const auto reactionField =
+        pot::CoulombReactionField(settings.potentialSettings, 78.0);
 
     perfAllocBegin();
 
     CALLGRIND_ZERO_STATS;
 
     double sink = 0.0;
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 20000; ++i)
     {
         const double distance =
             1.0 + (static_cast<double>(i & 255U) * 0.03);   // within cutoff
-        const double chargeProduct = 0.5 * -0.5;
+        const auto chargeProduct =
+            0.5 * -0.5 * elementary_charge * elementary_charge;
         const auto [energy, force] =
-            reactionField.calculate(distance, chargeProduct);
-        sink += energy + force;
+            reactionField.calculate(distance * angstrom, chargeProduct);
+        sink += energy.numerical_value_in(kcal_per_mol) +
+                force.numerical_value_in(kcal_per_mol / angstrom);
     }
 
     std::cout << std::format("{:.6f}\n", sink);

@@ -27,6 +27,7 @@
 
 #include "frame.hpp"
 #include "hybridConfigurator.hpp"
+#include "hybridSettings.hpp"
 
 /**
  * @brief Test the writeXyz method
@@ -34,7 +35,6 @@
  */
 TEST_F(TestTrajectoryOutput, writeXyz)
 {
-    _trajectoryOutput->setFilename("default.xyz", false);
     _trajectoryOutput->writeXyz(out::Frame{*_simulationBox}, 1, false);
     _trajectoryOutput->close();
     std::ifstream file("default.xyz");
@@ -52,12 +52,31 @@ TEST_F(TestTrajectoryOutput, writeXyz)
 }
 
 /**
+ * @brief The box in the header is written exactly, not with 6 digits
+ *
+ */
+TEST_F(TestTrajectoryOutput, writeHeaderBoxIsExact)
+{
+    molsys::OrthorhombicBox orthoBox{
+        {27.44205774 * angstrom, 27.44205774 * angstrom, 27.44205774 * angstrom}
+    };
+    _simulationBox->setBox(orthoBox, false);
+
+    _trajectoryOutput->writeXyz(out::Frame{*_simulationBox}, 1, false);
+    _trajectoryOutput->close();
+    std::ifstream file("default.xyz");
+    std::string   line;
+    getline(file, line);
+
+    EXPECT_EQ(line, "3  27.44205774 27.44205774 27.44205774  90 90 90");
+}
+
+/**
  * @brief Test optional step metadata in the xyz comment line
  *
  */
 TEST_F(TestTrajectoryOutput, writeXyzMetadata)
 {
-    _trajectoryOutput->setFilename("default.xyz", false);
     _trajectoryOutput->writeXyz(out::Frame{*_simulationBox}, 42, true);
     _trajectoryOutput->close();
 
@@ -74,13 +93,13 @@ TEST_F(TestTrajectoryOutput, writeXyzMetadata)
  */
 TEST_F(TestTrajectoryOutput, writeHybridCenterXyz)
 {
-    configurator::HybridConfigurator hybridConfigurator;
+    HybridSettings                   hybridSettings;
+    configurator::HybridConfigurator hybridConfigurator{hybridSettings};
 
-    _simulationBox->getAtom(1).setMass(1.0);
-    _simulationBox->addInnerRegionCenterAtoms({1});
+    _simulationBox->getAtom(1).setMass(1.0 * g_per_mol);
+    hybridSettings.set_innerRegionCenterByUser({1});
     hybridConfigurator.calculateInnerRegionCenter(*_simulationBox);
 
-    _trajectoryOutput->setFilename("default.xyz", false);
     _trajectoryOutput->writeHybridCenterXyz(hybridConfigurator, 7, false);
     _trajectoryOutput->close();
 
@@ -100,13 +119,13 @@ TEST_F(TestTrajectoryOutput, writeHybridCenterXyz)
  */
 TEST_F(TestTrajectoryOutput, writeHybridCenterXyzMetadata)
 {
-    configurator::HybridConfigurator hybridConfigurator;
+    HybridSettings                   hybridSettings;
+    configurator::HybridConfigurator hybridConfigurator{hybridSettings};
 
-    _simulationBox->getAtom(1).setMass(1.0);
-    _simulationBox->addInnerRegionCenterAtoms({1});
+    _simulationBox->getAtom(1).setMass(1.0 * g_per_mol);
+    hybridSettings.set_innerRegionCenterByUser({1});
     hybridConfigurator.calculateInnerRegionCenter(*_simulationBox);
 
-    _trajectoryOutput->setFilename("default.xyz", false);
     _trajectoryOutput->writeHybridCenterXyz(hybridConfigurator, 42, true);
     _trajectoryOutput->close();
 
@@ -123,7 +142,6 @@ TEST_F(TestTrajectoryOutput, writeHybridCenterXyzMetadata)
  */
 TEST_F(TestTrajectoryOutput, writeVelocities)
 {
-    _trajectoryOutput->setFilename("default.xyz", false);
     _trajectoryOutput->writeVelocities(out::Frame{*_simulationBox}, 1, false);
     _trajectoryOutput->close();
     std::ifstream file("default.xyz");
@@ -158,7 +176,6 @@ TEST_F(TestTrajectoryOutput, writeVelocities)
  */
 TEST_F(TestTrajectoryOutput, writeForces)
 {
-    _trajectoryOutput->setFilename("default.xyz", false);
     _trajectoryOutput->writeForces(out::Frame{*_simulationBox}, 1, false);
     _trajectoryOutput->close();
     std::ifstream file("default.xyz");
@@ -181,7 +198,6 @@ TEST_F(TestTrajectoryOutput, writeForces)
  */
 TEST_F(TestTrajectoryOutput, writeForcesMetadata)
 {
-    _trajectoryOutput->setFilename("default.xyz", false);
     _trajectoryOutput->writeForces(out::Frame{*_simulationBox}, 42, true);
     _trajectoryOutput->close();
 
@@ -198,7 +214,6 @@ TEST_F(TestTrajectoryOutput, writeForcesMetadata)
  */
 TEST_F(TestTrajectoryOutput, writeCharges)
 {
-    _trajectoryOutput->setFilename("default.xyz", false);
     _trajectoryOutput->writeCharges(out::Frame{*_simulationBox}, 1, false);
     _trajectoryOutput->close();
     std::ifstream file("default.xyz");

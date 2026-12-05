@@ -39,14 +39,16 @@ namespace opt
         constexpr static size_t _maxHistoryLength = 2;
 
        public:
-        explicit SteepestDescent(size_t nEpochs);
-
         SteepestDescent()           = default;
         ~SteepestDescent() override = default;
 
-        [[nodiscard]] size_t maxHistoryLength() const override;
+        [[nodiscard]] size_t getMaxHistoryLength() const override;
 
-        void update(double learningRate, size_t /*step*/) override;
+        void update(
+            double learningRate,
+            size_t /*step*/,
+            molsys::SimulationBox& simulationBox
+        ) override;
     };
 
 }   // namespace opt

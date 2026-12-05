@@ -38,133 +38,15 @@ ConvSettings::ConvSettings()
 {
 }
 
-/***************************
- *                         *
- * standard setter methods *
- *                         *
- ***************************/
-
 /**
- * @brief set energy convergence
+ * @brief check if any convergence threshold was explicitly set by the user
  *
- * @details this method is used to set both the energy convergence for the
- * absolute and relative convergence
- *
- * @param energyConv
+ * @return bool
  */
-void ConvSettings::setEnergyConvByUser(double energyConv)
+bool ConvSettings::_anyConvergenceSetByUser() const
 {
-    _energyConv.setByUser(energyConv);
-}
-
-/**
- * @brief set relative energy convergence
- *
- * @param relEnergyConv
- */
-void ConvSettings::setRelEnergyConvByUser(double relEnergyConv)
-{
-    _relEnergyConv.setByUser(relEnergyConv);
-}
-
-/**
- * @brief set absolute energy convergence
- *
- * @param absEnergyConv
- */
-void ConvSettings::setAbsEnergyConvByUser(double absEnergyConv)
-{
-    _absEnergyConv.setByUser(absEnergyConv);
-}
-
-/**
- * @brief set force convergence
- *
- * @details this method is used to set both the force convergence for the
- * absolute and relative convergence as well as to set them both for the
- * max force and the rms force convergence
- *
- * @param forceConv
- */
-void ConvSettings::setForceConvByUser(double forceConv)
-{
-    _forceConv.setByUser(forceConv);
-}
-
-/**
- * @brief set max force convergence
- *
- * @details this method is used to set the max force convergence
- * for the absolute and relative convergence
- *
- * @param maxForceConv
- */
-void ConvSettings::setMaxForceConvByUser(double maxForceConv)
-{
-    _maxForceConv.setByUser(maxForceConv);
-}
-
-/**
- * @brief set relative max force convergence
- *
- * @details this method is used to set the rms force convergence
- * for the absolute and relative convergence
- *
- * @param rmsForceConv
- */
-void ConvSettings::setRMSForceConvByUser(double rmsForceConv)
-{
-    _rmsForceConv.setByUser(rmsForceConv);
-}
-
-/**
- * @brief set use energy convergence
- *
- * @param useEnergyConvergence
- */
-void ConvSettings::setUseEnergyConvByUser(bool useEnergyConvergence)
-{
-    _useEnergyConv.setByUser(useEnergyConvergence);
-}
-
-/**
- * @brief set use force convergence
- *
- * @param useForceConvergence
- */
-void ConvSettings::setUseForceConvByUser(bool useForceConvergence)
-{
-    _useForceConv.setByUser(useForceConvergence);
-}
-
-/**
- * @brief set use max force convergence
- *
- * @param useMaxForceConvergence
- */
-void ConvSettings::setUseMaxForceConvByUser(bool useMaxForceConvergence)
-{
-    _useMaxForceConv.setByUser(useMaxForceConvergence);
-}
-
-/**
- * @brief set use rms force convergence
- *
- * @param useRMSForceConvergence
- */
-void ConvSettings::setUseRMSForceConvByUser(bool useRMSForceConvergence)
-{
-    _useRMSForceConv.setByUser(useRMSForceConvergence);
-}
-
-/**
- * @brief set energy convergence strategy
- *
- * @param strategy
- */
-void ConvSettings::setEnergyConvStrategyByUser(ConvStrategy strategy)
-{
-    _energyConvStrategy.setByUser(strategy);
+    return _relEnergyConv.isSetByUser() || _absEnergyConv.isSetByUser() ||
+           _maxForceConv.isSetByUser() || _rmsForceConv.isSetByUser();
 }
 
 /***************************
@@ -174,117 +56,81 @@ void ConvSettings::setEnergyConvStrategyByUser(ConvStrategy strategy)
  ***************************/
 
 /**
- * @brief get energy convergence
- *
- * @return std::optional<double>
- */
-std::optional<double> ConvSettings::getEnergyConv() const
-{
-    if (!_energyConv.isSetBySomeone())
-        return std::nullopt;
-
-    return _energyConv.get();
-}
-
-/**
- * @brief get relative energy convergence
- *
- * @return std::optional<double>
- */
-std::optional<double> ConvSettings::getRelEnergyConv() const
-{
-    if (!_relEnergyConv.isSetBySomeone())
-        return std::nullopt;
-
-    return _relEnergyConv.get();
-}
-
-/**
- * @brief get absolute energy convergence
- *
- * @return std::optional<double>
- */
-std::optional<double> ConvSettings::getAbsEnergyConv() const
-{
-    if (!_absEnergyConv.isSetBySomeone())
-        return std::nullopt;
-
-    return _absEnergyConv.get();
-}
-
-/**
- * @brief get force convergence
- *
- * @return std::optional<double>
- */
-std::optional<double> ConvSettings::getForceConv() const
-{
-    if (!_forceConv.isSetBySomeone())
-        return std::nullopt;
-
-    return _forceConv.get();
-}
-
-/**
- * @brief get max force convergence
- *
- * @return std::optional<double>
- */
-std::optional<double> ConvSettings::getMaxForceConv() const
-{
-    if (!_maxForceConv.isSetBySomeone())
-        return std::nullopt;
-
-    return _maxForceConv.get();
-}
-
-/**
- * @brief get rms force convergence
- *
- * @return std::optional<double>
- */
-std::optional<double> ConvSettings::getRMSForceConv() const
-{
-    if (!_rmsForceConv.isSetBySomeone())
-        return std::nullopt;
-
-    return _rmsForceConv.get();
-}
-
-/**
  * @brief get use energy convergence
  *
  * @return bool
  */
-bool ConvSettings::getUseEnergyConv() const { return _useEnergyConv.get(); }
+bool ConvSettings::getUseEnergyConv() const
+{
+    if (_useEnergyConv.isSetBySomeone())
+        return _useEnergyConv.get();
+
+    if (_relEnergyConv.isSetByUser() || _absEnergyConv.isSetByUser())
+        return true;
+
+    // some other criterion was requested explicitly -> only use those
+    if (_anyConvergenceSetByUser())
+        return false;
+
+    return _useEnergyConv.get();   // nothing specified -> default
+}
 
 /**
  * @brief get use force convergence
  *
  * @return bool
  */
-bool ConvSettings::getUseForceConv() const { return _useForceConv.get(); }
+bool ConvSettings::getUseForceConv() const
+{
+    if (_useForceConv.isSetBySomeone())
+        return _useForceConv.get();
+
+    if (_maxForceConv.isSetByUser() || _rmsForceConv.isSetByUser())
+        return true;
+
+    // some other criterion was requested explicitly -> only use those
+    if (_anyConvergenceSetByUser())
+        return false;
+
+    return _useForceConv.get();   // nothing specified -> default
+}
 
 /**
  * @brief get use max force convergence
  *
  * @return bool
  */
-bool ConvSettings::getUseMaxForceConv() const { return _useMaxForceConv.get(); }
+bool ConvSettings::getUseMaxForceConv() const
+{
+    if (_useMaxForceConv.isSetBySomeone())
+        return _useMaxForceConv.get();
+
+    if (_maxForceConv.isSetByUser())
+        return true;
+
+    // some other criterion was requested explicitly -> only use those
+    if (_anyConvergenceSetByUser())
+        return false;
+
+    return _useMaxForceConv.get();   // nothing specified -> default
+}
 
 /**
  * @brief get use rms force convergence
  *
  * @return bool
  */
-bool ConvSettings::getUseRMSForceConv() const { return _useRMSForceConv.get(); }
-
-/**
- * @brief get energy convergence strategy
- *
- * @return ConvStrategy
- */
-ConvStrategy ConvSettings::getEnConvStrategy() const
+bool ConvSettings::getUseRMSForceConv() const
 {
-    return _energyConvStrategy.get();
+    if (_useRMSForceConv.isSetBySomeone())
+        return _useRMSForceConv.get();
+
+    if (_rmsForceConv.isSetByUser())
+        return true;
+
+    // some other criterion was requested explicitly -> only use those
+    if (_anyConvergenceSetByUser())
+        return false;
+
+    return _useRMSForceConv.get();   // nothing specified -> default
 }

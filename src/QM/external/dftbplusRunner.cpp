@@ -34,7 +34,6 @@
 #include <string>
 
 #include "box.hpp"
-#include "constants.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "hybridConfigurator.hpp"
@@ -43,6 +42,7 @@
 #include "qmSettings.hpp"
 #include "simulationBox.hpp"
 #include "stringUtilities.hpp"
+#include "units.hpp"
 
 namespace QM
 {
@@ -62,21 +62,21 @@ namespace QM
         const std::string fileName = "coords";
         std::ofstream     coordsFile(fileName);
 
-        coordsFile << simulationBox.getNumberOfQMAtoms();
+        coordsFile << simulationBox.getNumberOfActiveAtoms();
         coordsFile << "  "
                    << (_getPeriodicity() == molsys::Periodicity::NON_PERIODIC
                            ? 'C'
                            : 'S')
                    << '\n';
 
-        const auto uniqueAtomNames = simulationBox.getUniqueQMAtomNames();
+        const auto uniqueAtomNames = simulationBox.getUniqueActiveAtomNames();
 
         for (const auto &atomName : uniqueAtomNames)
             coordsFile << atomName << "  ";
         coordsFile << "\n";
 
         size_t atomIndex = 1;
-        for (const auto &atom : simulationBox.getQMAtoms())
+        for (const auto &atom : simulationBox.getActiveAtoms())
         {
             const auto iter   = find(uniqueAtomNames, atom->getName());
             const auto atomId = distance(uniqueAtomNames.begin(), iter) + 1;
@@ -85,9 +85,9 @@ namespace QM
                 "{:5d} {:5d}\t{:16.12f}\t{:16.12f}\t{:16.12f}\n",
                 atomIndex,
                 atomId,
-                atom->getPosition()[0],
-                atom->getPosition()[1],
-                atom->getPosition()[2]
+                atom->getPosition()[0].numerical_value_in(angstrom),
+                atom->getPosition()[1].numerical_value_in(angstrom),
+                atom->getPosition()[2].numerical_value_in(angstrom)
             );
             ++atomIndex;
         }
@@ -109,25 +109,25 @@ namespace QM
             coordsFile << std::format(
                 "{:11}\t{:16.12f}\t{:16.12f}\t{:16.12f}\n",
                 "",
-                boxMatrix[0][0],
-                boxMatrix[1][0],
-                boxMatrix[2][0]
+                boxMatrix[0][0].numerical_value_in(angstrom),
+                boxMatrix[1][0].numerical_value_in(angstrom),
+                boxMatrix[2][0].numerical_value_in(angstrom)
             );
 
             coordsFile << std::format(
                 "{:11}\t{:16.12f}\t{:16.12f}\t{:16.12f}\n",
                 "",
-                boxMatrix[0][1],
-                boxMatrix[1][1],
-                boxMatrix[2][1]
+                boxMatrix[0][1].numerical_value_in(angstrom),
+                boxMatrix[1][1].numerical_value_in(angstrom),
+                boxMatrix[2][1].numerical_value_in(angstrom)
             );
 
             coordsFile << std::format(
                 "{:11}\t{:16.12f}\t{:16.12f}\t{:16.12f}\n",
                 "",
-                boxMatrix[0][2],
-                boxMatrix[1][2],
-                boxMatrix[2][2]
+                boxMatrix[0][2].numerical_value_in(angstrom),
+                boxMatrix[1][2].numerical_value_in(angstrom),
+                boxMatrix[2][2].numerical_value_in(angstrom)
             );
         }
 
@@ -168,10 +168,12 @@ namespace QM
                 {
                     pcFile << std::format(
                         "{:16.12f}\t{:16.12f}\t{:16.12f}\t{:16.12f}\n",
-                        atom->getPosition()[0],
-                        atom->getPosition()[1],
-                        atom->getPosition()[2],
-                        atom->getPartialCharge()
+                        atom->getPosition()[0].numerical_value_in(angstrom),
+                        atom->getPosition()[1].numerical_value_in(angstrom),
+                        atom->getPosition()[2].numerical_value_in(angstrom),
+                        atom->getPartialCharge().numerical_value_in(
+                            elementary_charge
+                        )
                     );
                     _usePointCharges = true;
                 }
@@ -189,14 +191,18 @@ namespace QM
      * @param simulationBox Simulation box containing molecules and atoms.
      * @param fileSettings Object containing file paths and settings required
      * for the execution of the external QM program.
+     * @param hybridSettings The hybrid settings of the system, which may
+     * influence the execution of the QM script, particularly in the context of
+     * hybrid QM/MM simulations.
      *
      */
     void DFTBPlusRunner::execute(
         const molsys::SimulationBox &simulationBox,
-        const FileSettings          &fileSettings
+        const FileSettings          &fileSettings,
+        const HybridSettings        &hybridSettings
     )
     {
-        const auto scriptFile = _getExternalQMSettings().getQMScript();
+        const auto scriptFile = _getExternalQMSettings().get_qmScript();
 
         if (!mstd::File(scriptFile).exists())
         {
@@ -214,8 +220,7 @@ namespace QM
             configurator::HybridConfigurator::getMoleculeChangedZone();
 
         // TODO(ape): https://github.com/MolarVerse/PQ/issues/200
-        if (settings::HybridSettings::getSmoothingMethod() ==
-            SmoothingMethod::EXACT)
+        if (hybridSettings.get_smoothing() == SmoothingMethod::EXACT)
             molChangedZone = true;
 
         const auto readChargesBin =
@@ -228,8 +233,8 @@ namespace QM
             charge,
             readChargesBin,
             usePointCharges,
-            utilities::shellQuote(fileSettings.getDFTBFileName()),
-            utilities::shellQuote(fileSettings.getPointChargeFileName())
+            utilities::shellQuote(fileSettings.get_dftbFile()),
+            utilities::shellQuote(fileSettings.get_pointChargeFile())
         );
         _executeCommand(command, "DFTB+");
 
@@ -261,7 +266,7 @@ namespace QM
             throw exc::QMRunnerException(
                 std::format(
                     "Cannot open {} stress tensor \"{}\"",
-                    QMMethodMeta::toString(_getQMSettings().getQMMethod()),
+                    QMMethodMeta::toString(_getQMSettings().get_qmMethod()),
                     stressFileName
                 )
             );
@@ -276,7 +281,7 @@ namespace QM
             throw exc::QMRunnerException(
                 std::format(
                     "Incomplete {} stress tensor \"{}\"",
-                    QMMethodMeta::toString(_getQMSettings().getQMMethod()),
+                    QMMethodMeta::toString(_getQMSettings().get_qmMethod()),
                     stressFileName
                 )
             );
@@ -292,7 +297,7 @@ namespace QM
                         std::format(
                             "Invalid value in {} stress tensor \"{}\"",
                             QMMethodMeta::toString(
-                                _getQMSettings().getQMMethod()
+                                _getQMSettings().get_qmMethod()
                             ),
                             stressFileName
                         )
@@ -301,11 +306,10 @@ namespace QM
             }
         }
 
-        const auto conversion = HARTREE_PER_BOHR3_TO_KCAL_PER_MOL_PER_ANGSTROM3;
-        stress                = stress * conversion;
-        const auto virial     = stress * box.getVolume();
+        const Stress stress_ = stress * hartree / bohr3 * avogadro_constant;
+        const auto   virial  = stress_ * box.getVolume();
 
-        physicalData.setStressTensor(stress);
+        physicalData.set_stressTensor(stress_);
         physicalData.addVirial(virial);
 
         stressFile.close();

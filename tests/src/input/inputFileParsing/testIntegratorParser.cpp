@@ -41,21 +41,26 @@
  */
 TEST_F(TestInputFileReader, testParseIntegrator)
 {
-    ReferenceSettings            referenceSettings;
-    input::IntegratorInputParser parser(referenceSettings);
-    const auto                   funcMap = parser.getKeywordFuncMap();
+    // NOTE: this is only used because of this nonsense requirement in the input
+    // file parse after all of the reworks this can be removed (HOPEFULLY)
+    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    input::IntegratorInputParser parser(
+        _settings.referenceSettings,
+        _settings.generalSettings
+    );
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("integrator"));
     const auto &parseFunc = funcMap.at("integrator");
 
-    settings::GeneralSettings::setIntegratorType(IntegratorType::NONE);
+    _settings.generalSettings.setIntegratorTypeByUser(IntegratorType::NONE);
 
     std::vector<std::string> lineElements = {"integrator", "=", "v-verlet"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(
-        settings::GeneralSettings::getIntegratorType(),
+        _settings.generalSettings.getIntegratorType(),
         IntegratorType::VELOCITY_VERLET
     );
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(_settings.referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::VELOCITY_VERLET_FILE
     ));
 
@@ -66,6 +71,6 @@ TEST_F(TestInputFileReader, testParseIntegrator)
         parseFunc(lineElements, 0),
         exc::InputFileException,
         "Invalid value \"notValid\" for key \"integrator\" at line 0 in input "
-        "file. Allowed values: none, velocity_verlet, v_verlet"
+        "file. Allowed values: none, velocity_verlet (v_verlet)"
     );
 }

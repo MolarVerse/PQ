@@ -22,9 +22,12 @@
 
 #include "setup.hpp"
 
+#include <format>
+
 #include "celllistSetup.hpp"
 #include "constraintsSetup.hpp"
 #include "engine.hpp"
+#include "forceFieldClass.hpp"
 #include "forceFieldSettings.hpp"
 #include "forceFieldSetup.hpp"
 #include "generalSettings.hpp"
@@ -34,11 +37,14 @@
 #include "inputFileReader.hpp"
 #include "intraNonBondedReader.hpp"
 #include "intraNonBondedSetup.hpp"
+#include "logOutput.hpp"
 #include "manostatSetup.hpp"
 #include "moldescriptorReader.hpp"
+#include "nonCoulombPotential.hpp"
 #include "optimizerSetup.hpp"
 #include "outputFilesSetup.hpp"
 #include "parameterFileReader.hpp"
+#include "parameterFileSection.hpp"
 #include "potentialSetup.hpp"
 #include "qmSetup.hpp"
 #include "randomNumberGeneratorSetup.hpp"
@@ -46,8 +52,10 @@
 #include "restartFileReader.hpp"
 #include "ringPolymerSetup.hpp"
 #include "simulationBoxSetup.hpp"
+#include "stdoutOutput.hpp"
 #include "thermostatSetup.hpp"
 #include "topologyReader.hpp"
+#include "topologySection.hpp"
 #include "velocityVerlet.hpp"
 #include "waterModelSettings.hpp"
 #include "waterModelSetup.hpp"
@@ -59,27 +67,38 @@ namespace setup
      * @brief setup the engine
      *
      * @param engine The engine to set up.
-     * @param nhSettings Reference to the NoseHooverSettings object used to
-     * configure the thermostat if applicable.
+     * @param settings Reference to the Settings object containing all the
+     * necessary configuration for the simulation, including Nose-Hoover,
+     * timings, and potential settings.
      */
-    void setupRequestedJob(
-        engine::Engine&     engine,
-        NoseHooverSettings& nhSettings
-    )
+    void setupRequestedJob(engine::Engine& engine, Settings& settings)
     {
         auto _ = scopedTimer(TimerId::Setup, "TotalSetup");
 
         startSetup();
 
+        setupOutputFiles(engine);
+
+        writeEngineSetupInfo(
+            engine.getLogOutput(),
+            engine.getSettings().generalSettings.getJobtype()
+        );
+
         // needs to happen before readFiles(): the parameter file reader
         // dynamic_casts the non-Coulomb potential to its concrete type
         // while parsing the NONCOULOMBICS section
-        if (settings::GeneralSettings::isMMActivated())
+        if (isMMActivated(engine.getSettings().generalSettings.getJobtype()))
             setupNonCoulombPotentialType(engine);
 
-        setupOutputFiles(engine);
-
-        readFiles(engine, nhSettings);
+        readFiles(
+            settings,
+            engine.get_simulationBox(),
+            engine.get_constraints(),
+            *engine.getForceField(),
+            engine.getLogOutput(),
+            engine.getPotential()->getNonCoulombPotential(),
+            engine.get_intraNonBonded()
+        );
 
         setupEngine(engine);
 
@@ -109,21 +128,67 @@ namespace setup
     /**
      * @brief reads all the files needed for the simulation
      *
-     * @param engine
-     * @param nhSettings Nose-Hoover thermostat settings object used to
-     * configure the thermostat if applicable.
+     * @param settings Reference to the Settings object containing all the
+     * necessary configuration for the simulation, including Nose-Hoover,
+     * timings, and potential settings.
+     * @param simulationBox the simulation box that is filled from the files
+     * @param constraints the constraints that are read from the files
+     * @param forceField the force field that is read from the files
+     * @param logOutput the log output the reading is reported to
+     * @param nonCoulombPotential the non Coulomb potential that is read from
+     * the files
+     * @param intraNonBonded the intra non bonded interactions that are read
+     * from the files
      */
-    void readFiles(engine::Engine& engine, NoseHooverSettings& nhSettings)
+    void readFiles(
+        Settings&                       settings,
+        molsys::SimulationBox&          simulationBox,
+        constraints::Constraints&       constraints,
+        ff::ForceField&                 forceField,
+        out::LogOutput&                 logOutput,
+        pot::NonCoulombPotential&       nonCoulombPotential,
+        intraNonBonded::IntraNonBonded& intraNonBonded
+    )
     {
-        input::molDescriptor::readMolDescriptor(engine);
+        input::molDescriptor::readMolDescriptor(
+            simulationBox,
+            settings,
+            logOutput
+        );
 
-        input::restartFile::readRestartFile(engine, nhSettings);
+        input::restartFile::readRestartFile(settings, simulationBox, logOutput);
 
-        input::topology::readTopologyFile(engine);
+        // topology file reading
+        {
+            auto data = input::topology::TopologyProcessData{
+                .simulationBox = simulationBox,
+                .constraints   = constraints,
+                .forceField    = forceField
+            };
+            input::topology::readTopologyFile(settings, data, logOutput);
+        }
 
-        input::parameterFile::readParameterFile(engine);
+        // parameter file reading and processing for non-coulomb potential
+        // settings
+        {
+            auto processData = input::parameterFile::ParamterFileProcessData{
+                .forceField          = forceField,
+                .potentialSettings   = settings.potentialSettings,
+                .nonCoulombPotential = nonCoulombPotential
+            };
+            input::parameterFile::readParameterFile(
+                settings,
+                processData,
+                logOutput
+            );
+        }
 
-        input::intraNonBondedReader::readIntraNonBondedFile(engine);
+        input::intraNonBondedReader::readIntraNonBondedFile(
+            settings,
+            simulationBox,
+            intraNonBonded,
+            logOutput
+        );
     }
 
     /**
@@ -133,13 +198,15 @@ namespace setup
      */
     void setupEngine(engine::Engine& engine)
     {
-        const auto& settings = engine.getSettings();
-        if (settings::GeneralSettings::isQMActivated())
+        const auto& settings        = engine.getSettings();
+        const auto& generalSettings = settings.generalSettings;
+
+        if (isQMActivated(generalSettings.getJobtype()))
             setupQM(engine);
 
-        if (settings::GeneralSettings::isMDJobType())
+        if (isMDJobType(generalSettings.getJobtype()))
         {
-            switch (settings::GeneralSettings::getIntegratorType())
+            switch (generalSettings.getIntegratorType())
             {
                 case IntegratorType::VELOCITY_VERLET:
                 {
@@ -164,14 +231,14 @@ namespace setup
 
         setupCellList(engine);
 
-        if (settings::GeneralSettings::isMDJobType())
+        if (isMDJobType(engine.getSettings().generalSettings.getJobtype()))
         {
             setupThermostat(engine);
 
             setupManostat(engine);
         }
 
-        if (settings::GeneralSettings::isMMActivated())
+        if (isMMActivated(engine.getSettings().generalSettings.getJobtype()))
         {
             setupPotential(engine);
 
@@ -186,16 +253,36 @@ namespace setup
 
         setupConstraints(engine);
 
-        if (settings::GeneralSettings::isMDJobType())
+        if (isMDJobType(engine.getSettings().generalSettings.getJobtype()))
             setupRingPolymer(engine);
 
-        if (settings::GeneralSettings::isHybridJobtype())
+        if (isHybridJobtype(engine.getSettings().generalSettings.getJobtype()))
             setupHybrid(engine);
 
-        if (settings::GeneralSettings::isOptJobType())
+        if (isOptJobType(engine.getSettings().generalSettings.getJobtype()))
             setupOptimizer(engine);
 
         engine.getLogOutput().flushQueuedWarnings();
+    }
+
+    /**
+     * @brief Writes the engine setup information to the log output.
+     *
+     * This function logs the general engine setup information, including
+     * the time step, starting step count, and the total number of steps.
+     *
+     * @param logOutput The log output object to which the engine setup
+     * information will be written.
+     * @param jobType The type of job for which the engine is being set up.
+     */
+    void writeEngineSetupInfo(out::LogOutput& logOutput, JobType jobType)
+    {
+        const auto msg = std::format(
+            "Engine for jobtype: {}",
+            JobTypeMeta::toString(jobType)
+        );
+        logOutput.writeSetup(msg);
+        out::StdoutOutput::writeSetup(msg);
     }
 
 }   // namespace setup

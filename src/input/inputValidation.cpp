@@ -23,9 +23,10 @@
 #include <cmath>
 #include <format>
 
-#include "constants/conversionFactors.hpp"
+#include "enums/jobtype.hpp"
 #include "enums/qm.hpp"
 #include "exceptions.hpp"
+#include "fileSettings.hpp"
 #include "generalSettings.hpp"
 #include "hessianSettings.hpp"
 #include "inputFileReader.hpp"
@@ -36,9 +37,6 @@
 #include "settings.hpp"
 #include "simulationBoxSettings.hpp"
 #include "thermostatSettings.hpp"
-#include "timingsSettings.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
 
 namespace input
 {
@@ -53,11 +51,11 @@ namespace input
          */
         void validateOptimizer(const Settings& settings)
         {
-            const auto optimizerActive =
-                settings::GeneralSettings::isOptJobType() ||
-                (settings::GeneralSettings::getJobtype() ==
-                     JobType::MM_HESSIAN &&
-                 settings.hessianSettings.optimizeBeforeHessian());
+            const auto& jobType = settings.generalSettings.getJobtype();
+            const auto  optimizerActive =
+                isOptJobType(jobType) ||
+                (jobType == JobType::MM_HESSIAN &&
+                 settings.hessianSettings.get_optimizeBeforeHessian());
 
             if (!optimizerActive)
                 return;
@@ -77,21 +75,55 @@ namespace input
         const Settings& settings
     ) const
     {
+        _validateRequiredKeywords(settings);
         _validateTimings(settings);
         validateOptimizer(settings);
-        _validateQM(
-            settings.qmSettings,
-            settings.maceSettings,
-            settings.dftbSettings
-        );
+
+        const auto& jobType = settings.generalSettings.getJobtype();
+        if (isQMActivated(jobType))
+        {
+            _validateQM(
+                settings.qmSettings,
+                settings.maceSettings,
+                settings.dftbSettings
+            );
+        }
         _validateThermostat(
             settings.simulationBoxSettings,
             settings.thermostatSettings
         );
-        _validateManostat(settings.manostatSettings);
-        _validateCellList();
-        _validateReactionFieldCoulomb();
-        _validateRingPolymer();
+        _validateManostat(settings.manostatSettings, settings.timings, jobType);
+        _validateCellList(
+            settings.potentialSettings.get_coulombRadiusCutoff(),
+            jobType,
+            settings.generalSettings
+        );
+        _validateReactionFieldCoulomb(
+            settings.potentialSettings.get_coulombLRType()
+        );
+        _validateRingPolymer(settings.generalSettings.getJobtype());
+    }
+
+    /**
+     * @brief validates the keywords that every input file needs
+     *
+     * @throws exc::InputFileException if `jobtype` or `start_file` is missing
+     */
+    void InputFileReader::_validateRequiredKeywords(const Settings& settings)
+    {
+        if (!settings.generalSettings.isJobtypeSetByUser())
+        {
+            throw exc::InputFileException(
+                "Missing keyword \"jobtype\" in input file"
+            );
+        }
+
+        if (!settings.fileSettings.isStartFileNameSetByUser())
+        {
+            throw exc::InputFileException(
+                "Missing keyword \"start_file\" in input file"
+            );
+        }
     }
 
     /**
@@ -104,12 +136,11 @@ namespace input
     {
         using enum JobType;
 
-        const auto jobType = settings::GeneralSettings::getJobtype();
+        const auto jobType = settings.generalSettings.getJobtype();
         const auto requiresNumberOfSteps =
-            settings::GeneralSettings::isMDJobType() ||
-            settings::GeneralSettings::isOptJobType() ||
+            isMDJobType(jobType) || isOptJobType(jobType) ||
             (jobType == MM_HESSIAN &&
-             settings.hessianSettings.optimizeBeforeHessian());
+             settings.hessianSettings.get_optimizeBeforeHessian());
 
         if (requiresNumberOfSteps && !getKeywordSet("nstep"))
         {
@@ -121,8 +152,7 @@ namespace input
             );
         }
 
-        if (settings::GeneralSettings::isMDJobType() &&
-            !getKeywordSet("timestep"))
+        if (isMDJobType(jobType) && !getKeywordSet("timestep"))
         {
             throw exc::UserInputException(
                 std::format(
@@ -141,29 +171,26 @@ namespace input
      * or incompatible keywords
      */
     void InputFileReader::_validateQM(
-        const QMSettings&   settings,
+        const QMSettings&   qmSettings,
         const MaceSettings& maceSettings,
         const DftbSettings& dftbSettings
     ) const
     {
-        if (!settings::GeneralSettings::isQMActivated())
-            return;
-
-        if (!settings.isQMMethodSetByUser())
+        if (!qmSettings.is_qmMethodSetByUser())
             throw exc::InputFileException(
                 "QM job selected but the \"qm_prog\" keyword has not been set"
             );
 
-        const auto qmMethod = settings.getQMMethod();
+        const auto qmMethod = qmSettings.get_qmMethod();
 
         if (qmMethod == QMMethod::ASE_DFTBPLUS)
         {
-            if (dftbSettings.getSlakosType() == SlakosType::NONE)
+            if (dftbSettings.get_slakosType() == SlakosType::NONE)
                 throw exc::InputFileException(
                     "ASE-DFTB+ requires slakos to be 3ob, matsci, or custom"
                 );
 
-            if (dftbSettings.getSlakosType() == SlakosType::CUSTOM &&
+            if (dftbSettings.get_slakosType() == SlakosType::CUSTOM &&
                 !getKeywordSet("slakos_path"))
             {
                 throw exc::InputFileException(
@@ -172,9 +199,9 @@ namespace input
                 );
             }
 
-            auto useThirdOrder = dftbSettings.useThirdOrderDftb();
+            auto useThirdOrder = dftbSettings.get_useThirdOrderDftb();
 
-            if (dftbSettings.getSlakosType() == SlakosType::THREEOB &&
+            if (dftbSettings.get_slakosType() == SlakosType::THREEOB &&
                 !getKeywordSet("third_order"))
                 useThirdOrder = true;
 
@@ -187,7 +214,7 @@ namespace input
             }
 
             if (useThirdOrder &&
-                dftbSettings.getSlakosType() != SlakosType::THREEOB &&
+                dftbSettings.get_slakosType() != SlakosType::THREEOB &&
                 !getKeywordSet("hubbard_derivs"))
             {
                 throw exc::InputFileException(
@@ -209,8 +236,8 @@ namespace input
         if (qmMethod != QMMethod::MACE)
             return;
 
-        const auto modelType    = maceSettings.getMaceModelType();
-        const auto model        = maceSettings.getMaceModel();
+        const auto modelType    = maceSettings.get_maceModelType();
+        const auto model        = maceSettings.get_maceModel();
         const auto modelPathSet = getKeywordSet("mace_model_path");
 
         if (modelType != MaceModelType::MACE_MP && model != MaceModel::SMALL &&
@@ -250,15 +277,18 @@ namespace input
     /**
      * @brief validates thermostat keyword dependencies
      *
-     * @throws exc::InputFileException if temperature keywords are missing,
-     * contradictory, or define an invalid ramp
+     * @details only checks which keywords were given. Checks on the resolved
+     * values are done in Settings::validate() after Settings::finalize().
+     *
+     * @throws exc::InputFileException if temperature keywords are missing or
+     * contradictory
      */
     void InputFileReader::_validateThermostat(
         const SimulationBoxSettings& simBoxSettings,
         const ThermostatSettings&    thermostatSettings
     ) const
     {
-        const auto thermostatType    = thermostatSettings.getThermostatType();
+        const auto thermostatType    = thermostatSettings.get_thermostatType();
         const auto targetTempDefined = getKeywordSet("temp");
         const auto startTempDefined  = getKeywordSet("start_temp");
         const auto endTempDefined    = getKeywordSet("end_temp");
@@ -289,124 +319,12 @@ namespace input
             }
         }
 
-        if (simBoxSettings.getInitializeVelocities() != InitVelocities::FALSE &&
+        if (simBoxSettings.get_initializeVelocities() !=
+                InitVelocities::FALSE &&
             !targetTempDefined && !startTempDefined && !endTempDefined)
             throw exc::InputFileException(
                 "Initializing velocities requires temp, start_temp, or end_temp"
             );
-
-        if (settings::GeneralSettings::isMDJobType() &&
-            (thermostatType == ThermostatType::BERENDSEN ||
-             thermostatType == ThermostatType::VELOCITY_RESCALING))
-        {
-            if (settings::TimingsSettings::getTimeStep() >
-                ThermostatSettings::getRelaxationTime())
-            {
-                throw exc::InputFileException(
-                    "The timestep must not exceed the thermostat relaxation "
-                    "time"
-                );
-            }
-        }
-
-        if (thermostatType == ThermostatType::LANGEVIN)
-        {
-            Temperature maxTemperature = Temperature::zero();
-
-            if (targetTempDefined)
-            {
-                maxTemperature = mstd::max(
-                    maxTemperature,
-                    ThermostatSettings::getTargetTemperature()
-                );
-            }
-            if (startTempDefined)
-            {
-                maxTemperature = mstd::max(
-                    maxTemperature,
-                    ThermostatSettings::getStartTemperature()
-                );
-            }
-            if (endTempDefined)
-            {
-                maxTemperature = mstd::max(
-                    maxTemperature,
-                    ThermostatSettings::getEndTemperature()
-                );
-            }
-
-            const auto unitConversion = M2_TO_ANGSTROM2 * KG_TO_GRAM / FS_TO_S;
-            const auto conversionFactor =
-                UNIVERSAL_GAS_CONSTANT * unitConversion;
-            const auto sigmaSquared =
-                4.0 * ThermostatSettings::getFriction() * conversionFactor *
-                maxTemperature.quantity_from_zero().numerical_value_in(K) /
-                settings::TimingsSettings::getTimeStep().numerical_value_in(fs);
-
-            if (!std::isfinite(sigmaSquared))
-            {
-                throw exc::InputFileException(
-                    "Langevin thermostat parameters produce a non-finite "
-                    "random-force scale"
-                );
-            }
-        }
-
-        if (thermostatType == ThermostatType::NOSE_HOOVER)
-        {
-            if (targetTempDefined && ThermostatSettings::getTargetTemperature(
-                                     ) <= Temperature::zero())
-                throw exc::InputFileException(
-                    "Nose-Hoover target temperature must be greater than zero"
-                );
-
-            if (endTempDefined &&
-                ThermostatSettings::getEndTemperature() <= Temperature::zero())
-                throw exc::InputFileException(
-                    "Nose-Hoover end temperature must be greater than zero"
-                );
-
-            if (startTempDefined && ThermostatSettings::getStartTemperature() <=
-                                        Temperature::zero())
-                throw exc::InputFileException(
-                    "Nose-Hoover start temperature must be greater than zero"
-                );
-        }
-
-        if (!startTempDefined)
-            return;
-
-        const auto totalSteps = settings::TimingsSettings::getNumberOfSteps();
-        const auto rampSteps  = ThermostatSettings::getTemperatureRampSteps();
-
-        if (rampSteps > totalSteps)
-        {
-            throw exc::InputFileException(
-                std::format(
-                    "Number of total simulation steps {} is smaller than the "
-                    "number of temperature ramping steps {}",
-                    totalSteps,
-                    rampSteps
-                )
-            );
-        }
-
-        const auto effectiveRampSteps = rampSteps == 0 ? totalSteps : rampSteps;
-        const auto frequency =
-            ThermostatSettings::getTemperatureRampFrequency();
-
-        if (frequency > effectiveRampSteps)
-        {
-            throw exc::InputFileException(
-                std::format(
-                    "Temperature ramp frequency {} is larger than the number "
-                    "of "
-                    "ramping steps {}",
-                    frequency,
-                    effectiveRampSteps
-                )
-            );
-        }
     }
 
     /**
@@ -416,10 +334,12 @@ namespace input
      * `pressure`
      */
     void InputFileReader::_validateManostat(
-        const ManostatSettings& manostatSettings
+        const ManostatSettings& manostatSettings,
+        const TimingsSettings&  timings,
+        JobType                 jobType
     ) const
     {
-        const auto manostatType = manostatSettings.getManostatType();
+        const auto manostatType = manostatSettings.get_manostatType();
 
         if (manostatType == ManostatType::NONE)
             return;
@@ -434,11 +354,14 @@ namespace input
             );
         }
 
-        if (settings::TimingsSettings::getTimeStep() >
-            manostatSettings.getTau())
+        // only an MD job has a time step
+        if (isMDJobType(jobType) &&
+            timings.get_timeStep() > manostatSettings.get_tau())
+        {
             throw exc::InputFileException(
                 "The timestep must not exceed the manostat relaxation time"
             );
+        }
     }
 
     /**
@@ -447,17 +370,21 @@ namespace input
      * @throws exc::InputFileException if an active cell list is incompatible
      * with the selected potential
      */
-    void InputFileReader::_validateCellList()
+    void InputFileReader::_validateCellList(
+        const Distance&        coulombRadiusCutoff,
+        JobType                jobType,
+        const GeneralSettings& generalSettings
+    )
     {
-        if (!settings::GeneralSettings::isCellListActivated())
+        if (!generalSettings.isCellListActivated())
             return;
 
-        if (settings::GeneralSettings::isQMOnlyActivated())
+        if (isQMOnlyJobtype(jobType))
             throw exc::InputFileException(
                 "Cell lists are not available for pure QM simulations"
             );
 
-        if (settings::PotentialSettings::getCoulombRadiusCutOff() <= 0.0)
+        if (coulombRadiusCutoff <= Distance::zero())
             throw exc::InputFileException(
                 "An active cell list requires rcoulomb to be greater than zero"
             );
@@ -471,12 +398,11 @@ namespace input
      * correction is selected but `rf_epsilon` is missing in the current input
      * file
      */
-    void InputFileReader::_validateReactionFieldCoulomb() const
+    void InputFileReader::_validateReactionFieldCoulomb(
+        CoulombLongRangeType longRangeCorrection
+    ) const
     {
         using enum CoulombLongRangeType;
-
-        const auto longRangeCorrection =
-            settings::PotentialSettings::getCoulombLongRangeType();
 
         if (longRangeCorrection == REACTION_FIELD &&
             !getKeywordSet("rf_epsilon"))
@@ -496,9 +422,9 @@ namespace input
      * @throws exc::InputFileException if a ring-polymer job omits
      * `rpmd_n_replica`
      */
-    void InputFileReader::_validateRingPolymer() const
+    void InputFileReader::_validateRingPolymer(JobType jobtype) const
     {
-        if (settings::GeneralSettings::isRingPolymerMDActivated() &&
+        if (isRingPolymerMDActivated(jobtype) &&
             !getKeywordSet("rpmd_n_replica"))
             throw exc::InputFileException(
                 "Number of beads not set for ring polymer simulation"

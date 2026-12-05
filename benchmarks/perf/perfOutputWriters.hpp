@@ -51,29 +51,27 @@
 #include "berendsenThermostat.hpp"
 #include "energyOutput.hpp"
 #include "frame.hpp"
-#include "generalSettings.hpp"
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "perfAlloc.hpp"
 #include "physicalData.hpp"
+#include "plainTrajectoryOutput.hpp"
 #include "rstFileOutput.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
-#include "trajectoryOutput.hpp"
 #include "vector3d.hpp"
 
 namespace benchOutputWriters
 {
     inline constexpr double SPACING = 3.1;
 
-    inline int run(const std::size_t molecules, const std::uint64_t iterations)
+    inline int run(std::size_t molecules, std::uint64_t iterations)
     {
-        settings::GeneralSettings::setJobtype(JobType::MM_MD);
-
         const auto perSide = static_cast<std::size_t>(
             std::ceil(std::cbrt(static_cast<double>(molecules)))
         );
-        const double boxLength = SPACING * static_cast<double>(perSide);
+        const auto boxLength =
+            SPACING * static_cast<double>(perSide) * angstrom;
 
         molsys::SimulationBox   simBox;
         molsys::OrthorhombicBox orthoBox{{boxLength, boxLength, boxLength}};
@@ -107,10 +105,19 @@ namespace benchOutputWriters
                 const auto offset = static_cast<double>(mol % 7) * 0.001;
                 auto       atom   = std::make_shared<molsys::Atom>();
                 atom->setName(names.at(i));
-                atom->setPosition(origin + shift.at(i));
-                atom->setVelocity({0.01 + offset, -0.02, 0.005 * index});
-                atom->setForce({1.5 - offset, 0.25 * index, -0.75});
-                atom->setPartialCharge(i == 0 ? -0.82 : 0.41);
+                atom->setPosition((origin + shift.at(i)) * angstrom);
+                atom->setVelocity(
+                    linalg::Vec3D{0.01 + offset, -0.02, 0.005 * index} *
+                    angstrom / s
+                );
+                atom->setForce(
+                    linalg::Vec3D{1.5 - offset, 0.25 * index, -0.75} *
+                    kcal_per_mol / angstrom
+                );
+                atom->setPartialCharge(
+                    i == 0 ? -0.82 * elementary_charge
+                           : 0.41 * elementary_charge
+                );
                 molecule.addAtom(atom);
                 simBox.addAtom(atom);
             }
@@ -127,28 +134,22 @@ namespace benchOutputWriters
         const auto path = [&directory](const std::string &name)
         { return (directory / name).string(); };
 
-        out::TrajectoryOutput xyz{path("traj.xyz")};
-        out::TrajectoryOutput vel{path("traj.vel")};
-        out::TrajectoryOutput force{path("traj.force")};
-        out::TrajectoryOutput charge{path("traj.chg")};
-        out::RstFileOutput    restart{path("traj.rst")};
-        out::EnergyOutput     energy{path("traj.en")};
-        for (auto *file : {&xyz, &vel, &force, &charge})
-            file->setFilename(file->getFilename(), true);
-        restart.setFilename(restart.getFilename(), true);
-        energy.setFilename(energy.getFilename(), true);
+        out::PlainTrajectoryOutput xyz{path("traj.xyz")};
+        out::PlainTrajectoryOutput vel{path("traj.vel")};
+        out::PlainTrajectoryOutput force{path("traj.force")};
+        out::PlainTrajectoryOutput charge{path("traj.chg")};
+        out::RstFileOutput         restart{path("traj.rst")};
+        out::EnergyOutput          energy{path("traj.en")};
 
-        thermostat::BerendsenThermostat thermostat(
-            mstd::units::point<K>(300.0),
-            0.1 * fs
-        );
+        thermostat::BerendsenThermostat thermostat(0.1 * fs);
         auto physicalData = physicalData::PhysicalData();
-        physicalData.setTemperature(toTemperature(300.0));
-        physicalData.setPressure(1.0 * bar);
-        physicalData.setKineticEnergy(12.5);
-        physicalData.setCoulombEnergy(-34.5);
-        physicalData.setNonCoulombEnergy(7.25);
+        physicalData.set_temperature(toTemperature(300.0));
+        physicalData.set_pressure(1.0 * bar);
+        physicalData.set_kineticEnergy(12.5 * kcal_per_mol);
+        physicalData.set_coulombEnergy(-34.5 * kcal_per_mol);
+        physicalData.set_nonCoulombEnergy(7.25 * kcal_per_mol);
         Settings settings;
+        settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
 
         perfAllocBegin();
 
@@ -162,7 +163,7 @@ namespace benchOutputWriters
             vel.writeVelocities(frame, i, true);
             force.writeForces(frame, i, true);
             charge.writeCharges(frame, i, true);
-            restart.write(frame, i);
+            restart.write(frame, i, 100 * fs);
             energy.write(i, physicalData, settings);
         }
 

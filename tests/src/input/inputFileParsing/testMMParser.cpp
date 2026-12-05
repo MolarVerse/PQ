@@ -44,9 +44,10 @@ TEST_F(TestInputFileReader, testParseForceField)
     Settings             settings;
     input::MMInputParser parser{
         settings.waterModelSettings,
-        settings.forceFieldSettings
+        settings.forceFieldSettings,
+        settings.potentialSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("force_field"));
     const auto& parseFunc = funcMap.at("force_field");
 
@@ -55,7 +56,7 @@ TEST_F(TestInputFileReader, testParseForceField)
     EXPECT_TRUE(settings.forceFieldSettings.isActive());
     EXPECT_TRUE(settings.forceFieldSettings.isNonCoulombicActive());
 
-    settings.forceFieldSettings.setTypeByUser(ForceFieldType::OFF);
+    settings.forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _clearParser(parser);
 
     lineElements = {"force-field", "=", "off"};
@@ -63,7 +64,7 @@ TEST_F(TestInputFileReader, testParseForceField)
     EXPECT_FALSE(settings.forceFieldSettings.isActive());
     EXPECT_FALSE(settings.forceFieldSettings.isNonCoulombicActive());
 
-    settings.forceFieldSettings.setTypeByUser(ForceFieldType::OFF);
+    settings.forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _clearParser(parser);
 
     lineElements = {"force-field", "=", "bonded"};
@@ -71,7 +72,7 @@ TEST_F(TestInputFileReader, testParseForceField)
     EXPECT_TRUE(settings.forceFieldSettings.isActive());
     EXPECT_FALSE(settings.forceFieldSettings.isNonCoulombicActive());
 
-    settings.forceFieldSettings.setTypeByUser(ForceFieldType::OFF);
+    settings.forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _clearParser(parser);
 
     lineElements = {"forceField", "=", "notValid"};
@@ -96,16 +97,17 @@ TEST_F(TestInputFileReader, testParseNonCoulombType)
 
     input::MMInputParser parser{
         settings.waterModelSettings,
-        settings.forceFieldSettings
+        settings.forceFieldSettings,
+        settings.potentialSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("noncoulomb"));
     const auto& parseNonCoulombFunc = funcMap.at("noncoulomb");
 
     std::vector<std::string> lineElements = {"noncoulomb", "=", "guff"};
     parseNonCoulombFunc(lineElements, 0);
     EXPECT_EQ(
-        settings::PotentialSettings::getNonCoulombType(),
+        settings.potentialSettings.get_nonCoulombType(),
         NonCoulombType::GUFF
     );
 
@@ -114,7 +116,7 @@ TEST_F(TestInputFileReader, testParseNonCoulombType)
     lineElements = {"noncoulomb", "=", "lj"};
     parseNonCoulombFunc(lineElements, 0);
     EXPECT_EQ(
-        settings::PotentialSettings::getNonCoulombType(),
+        settings.potentialSettings.get_nonCoulombType(),
         NonCoulombType::LJ
     );
 
@@ -123,7 +125,7 @@ TEST_F(TestInputFileReader, testParseNonCoulombType)
     lineElements = {"noncoulomb", "=", "buck"};
     parseNonCoulombFunc(lineElements, 0);
     EXPECT_EQ(
-        settings::PotentialSettings::getNonCoulombType(),
+        settings.potentialSettings.get_nonCoulombType(),
         NonCoulombType::BUCKINGHAM
     );
 
@@ -132,7 +134,7 @@ TEST_F(TestInputFileReader, testParseNonCoulombType)
     lineElements = {"noncoulomb", "=", "morse"};
     parseNonCoulombFunc(lineElements, 0);
     EXPECT_EQ(
-        settings::PotentialSettings::getNonCoulombType(),
+        settings.potentialSettings.get_nonCoulombType(),
         NonCoulombType::MORSE
     );
 
@@ -143,6 +145,6 @@ TEST_F(TestInputFileReader, testParseNonCoulombType)
         parseNonCoulombFunc(lineElements, 0),
         exc::InputFileException,
         "Invalid value \"notValid\" for key \"noncoulomb\" at line 0 in input "
-        "file. Allowed values: none, lj, buckingham, morse, guff, buck"
+        "file. Allowed values: none, lj, buckingham (buck), morse, guff"
     );
 }

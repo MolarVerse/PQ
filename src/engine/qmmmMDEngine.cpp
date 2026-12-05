@@ -35,7 +35,10 @@
 #include "generalSettings.hpp"
 #include "hybridSettings.hpp"
 #include "intraNonBondedMap.hpp"
+#include "mdEngine.hpp"
 #include "molecule.hpp"
+#include "randomNumberGenerator.hpp"
+#include "units.hpp"
 #include "vector3d.hpp"
 #include "virial.hpp"
 
@@ -54,7 +57,7 @@ namespace engine
          * molecule.
          *
          * @details Weights are computed from center-of-mass distance using
-         * weightingRadius = 2 * HybridSettings::getLayerRadius(). For x = d/R
+         * weightingRadius = 2 * the layer radius. For x = d/R
          * and x < 1, the switch is S(x)=1-10x^3+15x^4-6x^5; otherwise the
          * weight is 0. The returned values are unnormalized and normalized by
          * the caller.
@@ -62,15 +65,15 @@ namespace engine
         std::vector<double> getDistanceWeights(
             const molsys::Molecule &smoothingMol,
             const std::vector<std::reference_wrapper<molsys::Molecule>>
-                &recipientMolecules
+                           &recipientMolecules,
+            const Distance &layerRadius
         )
         {
-            const auto weightingRadius =
-                2.0 * settings::HybridSettings::getLayerRadius();
+            const auto          weightingRadius = 2.0 * layerRadius;
             std::vector<double> weights;
             weights.reserve(recipientMolecules.size());
 
-            const auto       smoothingCOM = smoothingMol.getCenterOfMass();
+            const auto      &smoothingCOM = smoothingMol.getCenterOfMass();
             constexpr double x3Coeff      = 10.0;
             constexpr double x4Coeff      = 15.0;
             constexpr double x5Coeff      = 6.0;
@@ -82,12 +85,12 @@ namespace engine
 
                 const auto distance = linalg::norm(delta);
 
-                auto switchedWeight = 0.0;
+                Quantity switchedWeight = 0.0;
                 if (weightingRadius > 0.0)
                 {
                     const auto x = distance / weightingRadius;
 
-                    if (x < 1)
+                    if (x < 1.0)
                     {
                         const auto x_3 = x * x * x;
                         const auto x_4 = x_3 * x;
@@ -98,7 +101,7 @@ namespace engine
                     }
                 }
 
-                weights.push_back(switchedWeight);
+                weights.push_back(switchedWeight.numerical_value_in(one));
             }
 
             return weights;
@@ -106,24 +109,44 @@ namespace engine
     }   // namespace
 
     /**
+     * @brief Construct a new QMMMMDEngine object
+     *
+     * @param settings The simulation settings used to configure the engine
+     *
+     * @details This constructor initializes the QMMMMDEngine with the
+     * provided settings and sets up the random number generator based on
+     * the general settings.
+     */
+    QMMMMDEngine::QMMMMDEngine(const Settings &settings)
+        : MDEngine(settings),
+          HybridMDEngine(settings),
+          _rng(rng::RandomNumberGenerator::create(settings.generalSettings))
+    {
+    }
+
+    /**
      * @brief calculate QM/MM forces
      *
      */
     void QMMMMDEngine::calculateForces()
     {
-        _getHybridConfigurator().calculateInnerRegionCenter(getSimulationBox());
+        _getHybridConfigurator().calculateInnerRegionCenter(
+            get_simulationBox()
+        );
         _getHybridConfigurator().shiftAtomsToInnerRegionCenter(
-            getSimulationBox()
+            get_simulationBox()
         );
-        configurator::HybridConfigurator::assignHybridZones(getSimulationBox());
+        _getHybridConfigurator().assignHybridZones(get_simulationBox());
         _moltypeCheck();
-        configurator::HybridConfigurator::calculateSmoothingFactors(
-            getSimulationBox()
+        _getHybridConfigurator().calculateSmoothingFactors(get_simulationBox());
+        getCellList().updateCellList(
+            get_simulationBox(),
+            getSettings().potentialSettings.get_coulombRadiusCutoff(),
+            getSettings().generalSettings
         );
-        getCellList().updateCellList(getSimulationBox());
-        getPhysicalDataPtr()->setNumberOfSmoothingMolecules(
+        get_physicalData().set_numberOfSmoothingMol(
             static_cast<double>(std::ranges::distance(
-                getSimulationBox().getMoleculesInsideZone(
+                get_simulationBox().getMoleculesInsideZone(
                     molsys::HybridZone::SMOOTHING
                 )
             ))
@@ -133,7 +156,7 @@ namespace engine
 
         _combineInnerOuterForces();
         _getHybridConfigurator().shiftAtomsBackToInitialPositions(
-            getSimulationBox()
+            get_simulationBox()
         );
     }
 
@@ -156,7 +179,7 @@ namespace engine
         using enum SmoothingMethod;
 
         const auto &smoothingMethod =
-            settings::HybridSettings::getSmoothingMethod();
+            getSettings().hybridSettings.get_smoothing();
 
         switch (smoothingMethod)
         {
@@ -180,11 +203,11 @@ namespace engine
         using enum molsys::Periodicity;
         using std::ranges::distance;
 
-        linalg::tensor3D virial     = {0.0};
-        auto             numQMAtoms = 0.0;
-        auto            &atoms      = getSimulationBox().getAtoms();
-        const auto       nSmMol     = static_cast<size_t>(distance(
-            getSimulationBox().getMoleculesInsideZone(
+        VirialPerMol virial     = VirialPerMol::zero();
+        auto         numQMAtoms = 0.0;
+        auto        &atoms      = get_simulationBox().getAtoms();
+        const auto   nSmMol     = static_cast<size_t>(distance(
+            get_simulationBox().getMoleculesInsideZone(
                 molsys::HybridZone::SMOOTHING
             )
         ));
@@ -205,106 +228,122 @@ namespace engine
             // and QM virial contribution and the number of QM atoms for
             // this combination
             configurator::HybridConfigurator::activateMolecules(
-                getSimulationBox()
+                get_simulationBox()
             );
             configurator::HybridConfigurator::deactivateOuterMolecules(
-                getSimulationBox()
+                get_simulationBox()
             );
             configurator::HybridConfigurator::deactivateSmoothingMolecules(
                 inactiveSmMol,
-                getSimulationBox()
+                get_simulationBox()
             );
 
             numQMAtoms +=
-                static_cast<double>(getSimulationBox().getNumberOfQMAtoms()) *
+                static_cast<double>(get_simulationBox().getNumberOfActiveAtoms()
+                ) *
                 globalSmF;
 
             // to not carry over qm_charges of atoms which are not qm
             // anymore
-            getSimulationBox().resetQMCharges();
+            get_simulationBox().resetQMCharges();
 
             getQMRunner()->run(
-                getSimulationBox(),
-                getPhysicalData(),
+                get_simulationBox(),
+                get_physicalData(),
                 NON_PERIODIC,
-                getSettings().fileSettings
+                getSettings().fileSettings,
+                getSettings().hybridSettings
             );
             _calculateQMReferenceEnergy();
 
-            virial += virial::calculateQMVirial(getSimulationBox()) * globalSmF;
             virial +=
-                virial::intraMolecularVirialCorrection(getSimulationBox()) *
-                globalSmF;
+                virial::calculateQMVirial(get_simulationBox()) * globalSmF;
+            virial += virial::intraMolecularVirialCorrection(
+                          get_simulationBox(),
+                          getSettings().manostatSettings
+                      ) *
+                      globalSmF;
             _addScaledCurrentForcesToInnerAndReset(atoms, globalSmF);
 
             // STEP 3: Setup and run MM calculation, accumulate MM forces
             // and MM virial contribution
             configurator::HybridConfigurator::toggleMoleculeActivation(
-                getSimulationBox()
+                get_simulationBox()
             );
 
-            if (settings::GeneralSettings::isCellListActivated())
+            if (getSettings().generalSettings.isCellListActivated())
             {
                 getCellList().assignMoleculeHybridZoneIndices();
                 getCellList().assignWaterMoleculeIndices(
-                    getSimulationBox(),
+                    get_simulationBox(),
                     getSettings().waterModelSettings
                 );
             }
 
             getPotential()->calculateQMMMForces(
-                getSimulationBox(),
-                getPhysicalData(),
+                get_simulationBox(),
+                get_physicalData(),
                 getCellList(),
-                getSettings().waterModelSettings
+                getSettings().waterModelSettings,
+                getSettings().potentialSettings
             );
 
-            _getInterWater().calculateQMMMForces(
-                getSimulationBox(),
-                getPhysicalData(),
+            _get_interWater().calculateQMMMForces(
+                get_simulationBox(),
+                get_physicalData(),
                 getPotential()->getCoulombPotSharedPtr(),
-                getCellList()
+                getCellList(),
+                getSettings().potentialSettings
             );
 
-            getIntraNonBonded()->calculate(
-                getSimulationBox(),
-                getPhysicalData()
+            get_intraNonBonded().calculate(
+                get_simulationBox(),
+                get_physicalData(),
+                getSettings().potentialSettings
             );
 
-            virial += virial::calculateVirial(getSimulationBox()) * globalSmF;
-            virial +=
-                virial::intraMolecularVirialCorrection(getSimulationBox()) *
-                globalSmF;
+            virial += virial::calculateVirial(get_simulationBox()) * globalSmF;
+            virial += virial::intraMolecularVirialCorrection(
+                          get_simulationBox(),
+                          getSettings().manostatSettings
+                      ) *
+                      globalSmF;
             _addScaledCurrentForcesToOuterAndReset(atoms, globalSmF);
 
             // bonded interactions directly add to physical data virial
-            getPhysicalDataPtr()->setVirial({0.0});
+            get_physicalData().set_virial(VirialPerMol::zero());
 
             getForceField()->calculateBondedInteractions(
-                getSimulationBox(),
-                getPhysicalData()
+                get_simulationBox(),
+                get_physicalData(),
+                getSettings().potentialSettings
             );
 
-            _getIntraWater().calculate(getSimulationBox(), getPhysicalData());
+            _get_intraWater().calculate(
+                get_simulationBox(),
+                get_physicalData()
+            );
 
-            virial += getPhysicalDataPtr()->getVirial() * globalSmF;
-            virial +=
-                virial::intraMolecularVirialCorrection(getSimulationBox()) *
-                globalSmF;
+            virial += get_physicalData().get_virial() * globalSmF;
+            virial += virial::intraMolecularVirialCorrection(
+                          get_simulationBox(),
+                          getSettings().manostatSettings
+                      ) *
+                      globalSmF;
             _addScaledCurrentForcesToOuterAndReset(atoms, globalSmF);
 
             // STEP 4: Scale and accumulate hybrid energies and delete temp
             // files --> following configs cannot continue if the QM calc
             // fails
             _scaleAndAccumulateEnergies(globalSmF);
-            getPhysicalDataPtr()->resetEnergies();
+            get_physicalData().resetEnergies();
             deleteTmpFiles();
         }
 
         // STEP 5: Set energies, virial and numQMAtoms to accumulated values
         _moveEnergiesToPhysicalData();
-        getPhysicalDataPtr()->setVirial(virial);
-        getPhysicalDataPtr()->setNumberOfQMAtoms(numQMAtoms);
+        get_physicalData().set_virial(virial);
+        get_physicalData().set_nQMAtoms(numQMAtoms);
     }
 
     /**
@@ -326,122 +365,149 @@ namespace engine
     {
         using enum molsys::Periodicity;
 
-        auto            &atoms  = getSimulationBox().getAtoms();
-        linalg::tensor3D virial = {0.0};
+        auto        &atoms  = get_simulationBox().getAtoms();
+        VirialPerMol virial = VirialPerMol::zero();
 
         // Set number of QM atoms in physical data for output purposes
         _setNumberOfQMAtoms();
 
         // STEP 1: Setup and run QM calculation, scale forces of smoothing
         // molecules with smF
-        configurator::HybridConfigurator::activateMolecules(getSimulationBox());
+        configurator::HybridConfigurator::activateMolecules(
+            get_simulationBox()
+        );
         configurator::HybridConfigurator::deactivateOuterMolecules(
-            getSimulationBox()
+            get_simulationBox()
         );
 
         getQMRunner()->run(
-            getSimulationBox(),
-            getPhysicalData(),
+            get_simulationBox(),
+            get_physicalData(),
             NON_PERIODIC,
-            getSettings().fileSettings
+            getSettings().fileSettings,
+            getSettings().hybridSettings
         );
         _calculateQMReferenceEnergy();
 
         _scaleSmoothingMoleculeForcesInner();
-        virial += virial::calculateQMVirial(getSimulationBox());
-        virial += virial::intraMolecularVirialCorrection(getSimulationBox());
+        virial += virial::calculateQMVirial(get_simulationBox());
+        virial += virial::intraMolecularVirialCorrection(
+            get_simulationBox(),
+            getSettings().manostatSettings
+        );
         _addCurrentForcesToInnerAndReset(atoms);
 
         // STEP 2: Setup and run inter-nonbonded calculation between
         // MM-MM , CORE-MM , LAYER+SMOOTHING-MM and scale forces of
         // smoothing molecules with smF
         configurator::HybridConfigurator::toggleMoleculeActivation(
-            getSimulationBox()
+            get_simulationBox()
         );
 
-        if (settings::GeneralSettings::isCellListActivated())
+        if (getSettings().generalSettings.isCellListActivated())
         {
             getCellList().assignMoleculeHybridZoneIndices();
             getCellList().assignWaterMoleculeIndices(
-                getSimulationBox(),
+                get_simulationBox(),
                 getSettings().waterModelSettings
             );
         }
 
         getPotential()->calculateQMMMForces(
-            getSimulationBox(),
-            getPhysicalData(),
+            get_simulationBox(),
+            get_physicalData(),
             getCellList(),
-            getSettings().waterModelSettings
+            getSettings().waterModelSettings,
+            getSettings().potentialSettings
         );
 
-        _getInterWater().calculateQMMMForces(
-            getSimulationBox(),
-            getPhysicalData(),
+        _get_interWater().calculateQMMMForces(
+            get_simulationBox(),
+            get_physicalData(),
             getPotential()->getCoulombPotSharedPtr(),
-            getCellList()
+            getCellList(),
+            getSettings().potentialSettings
         );
 
         _scaleSmoothingMoleculeForcesInner();
-        virial += virial::calculateVirial(getSimulationBox());
-        virial += virial::intraMolecularVirialCorrection(getSimulationBox());
+        virial += virial::calculateVirial(get_simulationBox());
+        virial += virial::intraMolecularVirialCorrection(
+            get_simulationBox(),
+            getSettings().manostatSettings
+        );
         _addCurrentForcesToOuterAndReset(atoms);
 
         // STEP 3: Calculate inter-nonbonded forces between SMOOTHING
         // molecules and scale forces of smoothing molecules with (1 - smF)
 
         getPotential()->calculateHotspotSmoothingMMForces(
-            getSimulationBox(),
-            getPhysicalData(),
+            get_simulationBox(),
+            get_physicalData(),
             getCellList(),
-            getSettings().waterModelSettings
+            getSettings().waterModelSettings,
+            getSettings().potentialSettings
         );
 
-        _getInterWater().calculateHotspotSmoothingMMForces(
-            getSimulationBox(),
-            getPhysicalData(),
+        _get_interWater().calculateHotspotSmoothingMMForces(
+            get_simulationBox(),
+            get_physicalData(),
             getPotential()->getCoulombPotSharedPtr(),
-            getCellList()
+            getCellList(),
+            getSettings().potentialSettings
         );
 
         _scaleSmoothingMoleculeForcesOuter();
-        virial += virial::calculateVirial(getSimulationBox());
-        virial += virial::intraMolecularVirialCorrection(getSimulationBox());
+        virial += virial::calculateVirial(get_simulationBox());
+        virial += virial::intraMolecularVirialCorrection(
+            get_simulationBox(),
+            getSettings().manostatSettings
+        );
         _addCurrentForcesToOuterAndReset(atoms);
 
         // STEP 4: Setup and run intra-nonbonded calculation and scale
         // forces of smoothing molecules with (1 - smF)
 
         configurator::HybridConfigurator::activateSmoothingMolecules(
-            getSimulationBox()
+            get_simulationBox()
         );
 
-        getIntraNonBonded()->calculate(getSimulationBox(), getPhysicalData());
+        get_intraNonBonded().calculate(
+            get_simulationBox(),
+            get_physicalData(),
+            getSettings().potentialSettings
+        );
 
         _scaleSmoothingMoleculeForcesOuter();
-        virial += virial::calculateVirial(getSimulationBox());
-        virial += virial::intraMolecularVirialCorrection(getSimulationBox());
+        virial += virial::calculateVirial(get_simulationBox());
+        virial += virial::intraMolecularVirialCorrection(
+            get_simulationBox(),
+            getSettings().manostatSettings
+        );
         _addCurrentForcesToOuterAndReset(atoms);
 
         // STEP 5: Run intra-bonded calculation and scale forces of
         // smoothing molecules with (1 - smF)
 
         // bonded interactions directly add to physical data virial
-        getPhysicalDataPtr()->setVirial({0.0});
+        get_physicalData().set_virial(VirialPerMol::zero());
 
         getForceField()->calculateBondedInteractions(
-            getSimulationBox(),
-            getPhysicalData()
+            get_simulationBox(),
+            get_physicalData(),
+            getSettings().potentialSettings
         );
 
-        _getIntraWater().calculate(getSimulationBox(), getPhysicalData());
+        _get_intraWater().calculate(get_simulationBox(), get_physicalData());
 
         _scaleSmoothingMoleculeForcesOuter();
-        virial += getPhysicalDataPtr()->getVirial();
-        virial += virial::intraMolecularVirialCorrection(getSimulationBox());
+        virial += get_physicalData().get_virial();
+        virial += virial::intraMolecularVirialCorrection(
+            get_simulationBox(),
+            getSettings().manostatSettings
+        );
         _addCurrentForcesToOuterAndReset(atoms);
 
-        getPhysicalDataPtr()->setVirial(virial);
+        get_physicalData().set_virial(virial);
     }
 
     /**
@@ -455,13 +521,17 @@ namespace engine
      */
     void QMMMMDEngine::_setNumberOfQMAtoms()
     {
-        configurator::HybridConfigurator::activateMolecules(getSimulationBox());
-        configurator::HybridConfigurator::deactivateOuterMolecules(
-            getSimulationBox()
+        configurator::HybridConfigurator::activateMolecules(
+            get_simulationBox()
         );
-        const auto nQMAtoms = getSimulationBox().getNumberOfQMAtoms();
-        getPhysicalDataPtr()->setNumberOfQMAtoms(static_cast<double>(nQMAtoms));
-        configurator::HybridConfigurator::activateMolecules(getSimulationBox());
+        configurator::HybridConfigurator::deactivateOuterMolecules(
+            get_simulationBox()
+        );
+        const auto nQMAtoms = get_simulationBox().getNumberOfActiveAtoms();
+        get_physicalData().set_nQMAtoms(static_cast<double>(nQMAtoms));
+        configurator::HybridConfigurator::activateMolecules(
+            get_simulationBox()
+        );
     }
 
     /**
@@ -475,9 +545,9 @@ namespace engine
      */
     void QMMMMDEngine::_calculateQMReferenceEnergy()
     {
-        auto &simBox          = getSimulationBox();
-        auto &moleculeTypes   = simBox.getMoleculeTypes();
-        auto  referenceEnergy = 0.0;
+        auto        &simBox          = get_simulationBox();
+        auto        &moleculeTypes   = simBox.getMoleculeTypes();
+        EnergyPerMol referenceEnergy = EnergyPerMol::zero();
 
         for (const auto &mol : simBox.getMolecules())
         {
@@ -498,7 +568,7 @@ namespace engine
             }
         }
 
-        getPhysicalDataPtr()->setQMReferenceEnergy(referenceEnergy);
+        get_physicalData().set_qmReferenceEnergy(referenceEnergy);
     }
 
     /**
@@ -514,7 +584,7 @@ namespace engine
     void QMMMMDEngine::_moltypeCheck()
     {
         size_t count = 0;
-        for (const auto &mol : getSimulationBox().getMolecules())
+        for (const auto &mol : get_simulationBox().getMolecules())
         {
             if (mol.getMoltype() == MolType{0} &&
                 mol.getHybridZone() != molsys::HybridZone::CORE)
@@ -534,7 +604,7 @@ namespace engine
 
     /**
      * @brief Scale current PhysicalData energies and add them to the
-     * internal QM/MM PhyscialData object. Used for the exact smoothing
+     * internal QM/MM PhysicalData object. Used for the exact smoothing
      * method.
      *
      * @param globalSmF Global smoothing factor for the current
@@ -543,36 +613,36 @@ namespace engine
     void QMMMMDEngine::_scaleAndAccumulateEnergies(double globalSmF)
     {
         _qmmmPhysicalData.addQMEnergy(
-            getPhysicalDataPtr()->getQMEnergy() * globalSmF
+            get_physicalData().get_qmEnergy() * globalSmF
         );
         _qmmmPhysicalData.addQMReferenceEnergy(
-            getPhysicalDataPtr()->getQMReferenceEnergy() * globalSmF
+            get_physicalData().get_qmReferenceEnergy() * globalSmF
         );
         _qmmmPhysicalData.addCoulombEnergy(
-            getPhysicalDataPtr()->getCoulombEnergy() * globalSmF
+            get_physicalData().get_coulombEnergy() * globalSmF
         );
         _qmmmPhysicalData.addNonCoulombEnergy(
-            getPhysicalDataPtr()->getNonCoulombEnergy() * globalSmF
+            get_physicalData().get_nonCoulombEnergy() * globalSmF
         );
         _qmmmPhysicalData.addBondEnergy(
-            getPhysicalDataPtr()->getBondEnergy() * globalSmF
+            get_physicalData().get_bondEnergy() * globalSmF
         );
         _qmmmPhysicalData.addAngleEnergy(
-            getPhysicalDataPtr()->getAngleEnergy() * globalSmF
+            get_physicalData().get_angleEnergy() * globalSmF
         );
         _qmmmPhysicalData.addDihedralEnergy(
-            getPhysicalDataPtr()->getDihedralEnergy() * globalSmF
+            get_physicalData().get_dihedralEnergy() * globalSmF
         );
         _qmmmPhysicalData.addImproperEnergy(
-            getPhysicalDataPtr()->getImproperEnergy() * globalSmF
+            get_physicalData().get_improperEnergy() * globalSmF
         );
-        _qmmmPhysicalData.setIntraCoulombEnergy(
-            _qmmmPhysicalData.getIntraCoulombEnergy() +
-            (getPhysicalDataPtr()->getIntraCoulombEnergy() * globalSmF)
+        _qmmmPhysicalData.set_intraCoulombEnergy(
+            _qmmmPhysicalData.get_intraCoulombEnergy() +
+            (get_physicalData().get_intraCoulombEnergy() * globalSmF)
         );
-        _qmmmPhysicalData.setIntraNonCoulombEnergy(
-            _qmmmPhysicalData.getIntraNonCoulombEnergy() +
-            (getPhysicalDataPtr()->getIntraNonCoulombEnergy() * globalSmF)
+        _qmmmPhysicalData.set_intraNonCoulombEnergy(
+            _qmmmPhysicalData.get_intraNonCoulombEnergy() +
+            (get_physicalData().get_intraNonCoulombEnergy() * globalSmF)
         );
     }
 
@@ -583,30 +653,29 @@ namespace engine
      */
     void QMMMMDEngine::_moveEnergiesToPhysicalData()
     {
-        getPhysicalDataPtr()->setQMEnergy(_qmmmPhysicalData.getQMEnergy());
-        getPhysicalDataPtr()->setQMReferenceEnergy(
-            _qmmmPhysicalData.getQMReferenceEnergy()
+        get_physicalData().set_qmEnergy(_qmmmPhysicalData.get_qmEnergy());
+        get_physicalData().set_qmReferenceEnergy(
+            _qmmmPhysicalData.get_qmReferenceEnergy()
         );
-        getPhysicalDataPtr()->setCoulombEnergy(
-            _qmmmPhysicalData.getCoulombEnergy()
+        get_physicalData().set_coulombEnergy(
+            _qmmmPhysicalData.get_coulombEnergy()
         );
-        getPhysicalDataPtr()->setNonCoulombEnergy(
-            _qmmmPhysicalData.getNonCoulombEnergy()
+        get_physicalData().set_nonCoulombEnergy(
+            _qmmmPhysicalData.get_nonCoulombEnergy()
         );
-        getPhysicalDataPtr()->setBondEnergy(_qmmmPhysicalData.getBondEnergy());
-        getPhysicalDataPtr()->setAngleEnergy(_qmmmPhysicalData.getAngleEnergy()
+        get_physicalData().set_bondEnergy(_qmmmPhysicalData.get_bondEnergy());
+        get_physicalData().set_angleEnergy(_qmmmPhysicalData.get_angleEnergy());
+        get_physicalData().set_dihedralEnergy(
+            _qmmmPhysicalData.get_dihedralEnergy()
         );
-        getPhysicalDataPtr()->setDihedralEnergy(
-            _qmmmPhysicalData.getDihedralEnergy()
+        get_physicalData().set_improperEnergy(
+            _qmmmPhysicalData.get_improperEnergy()
         );
-        getPhysicalDataPtr()->setImproperEnergy(
-            _qmmmPhysicalData.getImproperEnergy()
+        get_physicalData().set_intraCoulombEnergy(
+            _qmmmPhysicalData.get_intraCoulombEnergy()
         );
-        getPhysicalDataPtr()->setIntraCoulombEnergy(
-            _qmmmPhysicalData.getIntraCoulombEnergy()
-        );
-        getPhysicalDataPtr()->setIntraNonCoulombEnergy(
-            _qmmmPhysicalData.getIntraNonCoulombEnergy()
+        get_physicalData().set_intraNonCoulombEnergy(
+            _qmmmPhysicalData.get_intraNonCoulombEnergy()
         );
 
         _qmmmPhysicalData.reset();
@@ -618,7 +687,7 @@ namespace engine
      * issue #1012 https://github.com/MolarVerse/PQ/issues/1012
      *
      * @details Selects the redistribution strategy configured via
-     * HybridSettings::getQMForceDist().
+     * hybridSettings.getQMForceDist().
      * - EQUAL: redistribute each smoothing-molecule deficit equally to
      *   CORE/LAYER molecules, then split by atomic mass within each
      * molecule.
@@ -637,16 +706,16 @@ namespace engine
      */
     void QMMMMDEngine::_distributeSmoothingMolQMForces()
     {
-        const auto type = settings::HybridSettings::getQMForceDist();
+        const auto type = getSettings().hybridSettings.get_qmForceDist();
         std::vector<std::reference_wrapper<molsys::Molecule>>
             recipientMolecules;
 
-        for (auto &mol : getSimulationBox().getMoleculesInsideZone(
+        for (auto &mol : get_simulationBox().getMoleculesInsideZone(
                  molsys::HybridZone::CORE
              ))
             recipientMolecules.emplace_back(mol);
 
-        for (auto &mol : getSimulationBox().getMoleculesInsideZone(
+        for (auto &mol : get_simulationBox().getMoleculesInsideZone(
                  molsys::HybridZone::LAYER
              ))
             recipientMolecules.emplace_back(mol);
@@ -659,13 +728,14 @@ namespace engine
             );
         }
 
-        for (auto &smoothingMol : getSimulationBox().getMoleculesInsideZone(
+        for (auto &smoothingMol : get_simulationBox().getMoleculesInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {
-            const auto smF = smoothingMol.getSmoothingFactor();
+            const auto smF =
+                smoothingMol.getSmoothingFactor().numerical_value_in(one);
 
-            auto deficitForce = linalg::Vec3D{0.0};
+            auto deficitForce = Force3D::zero();
             for (auto &atom : smoothingMol.getAtoms())
             {
                 deficitForce += atom->getForce() * (1 - smF);
@@ -685,8 +755,11 @@ namespace engine
                     weights = _getRandomWeights(recipientMolecules);
                     break;
                 case DISTANCE_WEIGHTED:
-                    weights =
-                        getDistanceWeights(smoothingMol, recipientMolecules);
+                    weights = getDistanceWeights(
+                        smoothingMol,
+                        recipientMolecules,
+                        getSettings().hybridSettings.get_layerRadius()
+                    );
                     break;
             }
 
@@ -714,7 +787,9 @@ namespace engine
                 for (auto &atom : recipientMol.getAtoms())
                 {
                     const auto massFraction = atom->getMass() / molMass;
-                    atom->addForce(molShare * massFraction);
+                    atom->addForce(
+                        molShare * massFraction.numerical_value_in(one)
+                    );
                 }
             }
         }
