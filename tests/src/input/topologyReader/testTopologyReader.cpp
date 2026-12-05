@@ -243,7 +243,7 @@ TEST_F(TestTopologyReader, determineSectionNotAvailable)
         _engine->getForceField().get(),
         nullptr
     );
-    for (const auto *title : {"shake", "distance_constraints"})
+    for (const auto *title : {"shake", "dist_constraints"})
     {
         EXPECT_THROW_MSG(
             [[maybe_unused]] const auto dummy =

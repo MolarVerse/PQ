@@ -131,7 +131,7 @@ TEST_F(TestTopologySection, endedNormallyDistanceConstraints)
             false
         ),
         exc::TopologyException,
-        "Section distance_constraints section ended abnormally in file " +
+        "Section dist_constraints section ended abnormally in file " +
             _settings.fileSettings.get_topologyFile() + "!"
     );
     EXPECT_NO_THROW(

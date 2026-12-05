@@ -44,7 +44,7 @@ namespace input::topology
     class DistanceConstraintsSection : public TopologyFileConstraintsSection
     {
        private:
-        static constexpr const auto* _title = "distance_constraints";
+        static constexpr const auto* _title = "dist_constraints";
 
        public:
         using TopologyFileConstraintsSection::TopologyFileConstraintsSection;
