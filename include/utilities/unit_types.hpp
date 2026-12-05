@@ -78,11 +78,11 @@ using C6           = mstd::quantity<EnergyPerMol::unit * DistanceSixth::unit>;
 using C12          = mstd::quantity<EnergyPerMol::unit * DistanceTwelfth::unit>;
 using Virial       = linalg::StaticMatrix3x3<Energy>;
 using VirialPerMol = linalg::StaticMatrix3x3<EnergyPerMol>;
-using Action       = mstd::quantity<EnergyPerMol::unit * Time::unit>;
+using Action       = mstd::quantity<EnergyPerMol::unit * mstd::units::s>;
 
 using Mass = mstd::quantity<mstd::units::g / mstd::units::mol>;
 
-// TODO: make Distance and Pos incompatible
+// TODO(97gamjak): make Distance and Pos incompatible
 using InvDistance = mstd::quantity<mstd::units::one / mstd::units::angstrom>;
 using DistanceSquared =
     mstd::quantity<mstd::units::angstrom * mstd::units::angstrom>;
