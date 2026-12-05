@@ -64,11 +64,11 @@ class DummySection : public TestSection<T>
 
     DummySection(
         const std::string        &fileName,
-        std::string               title,
-        std::vector<std::string> *log,
-        bool                      headerOnly,
-        bool                      overrideHeader,
-        bool                      overrideSection
+        std::string               sectionTitle,
+        std::vector<std::string> *logLines,
+        bool                      isHeaderOnly,
+        bool                      overridesHeader,
+        bool                      overridesSection
     );
 
     [[nodiscard]]
@@ -98,18 +98,18 @@ class DummySection : public TestSection<T>
 template <ExceptionType T>
 DummySection<T>::DummySection(
     const std::string        &fileName,
-    std::string               title,
-    std::vector<std::string> *log,
-    bool                      headerOnly,
-    bool                      overrideHeader,
-    bool                      overrideSection
+    std::string               sectionTitle,
+    std::vector<std::string> *logLines,
+    bool                      isHeaderOnly,
+    bool                      overridesHeader,
+    bool                      overridesSection
 )
     : TestSection<T>(fileName),
-      title(std::move(title)),
-      log(log),
-      headerOnly(headerOnly),
-      overrideHeader(overrideHeader),
-      overrideSection(overrideSection)
+      title(std::move(sectionTitle)),
+      log(logLines),
+      headerOnly(isHeaderOnly),
+      overrideHeader(overridesHeader),
+      overrideSection(overridesSection)
 {
 }
 
