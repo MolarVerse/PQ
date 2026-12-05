@@ -148,9 +148,9 @@ namespace engine
         void writeFrame(
             const molsys::SimulationBox &,
             const thermostat::Thermostat &,
-            size_t                     step,
-            const EnergyPerMol        &potentialEnergy,
-            const std::optional<Time> &finalTime
+            size_t                            step,
+            const physicalData::PhysicalData &physicalData,
+            const std::optional<Time>        &finalTime
         );
         void waitForFrames();
 

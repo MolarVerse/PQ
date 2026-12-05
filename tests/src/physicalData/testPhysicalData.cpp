@@ -245,6 +245,9 @@ TEST_F(TestPhysicalData, reset)
     _physicalData->set_virial(
         diagonalMatrix(linalg::Vec3D(1.0, 1.0, 1.0)) * kcal_per_mol
     );
+    _physicalData->set_stressTensor(
+        linalg::tensor3D(1.0) * kcal_per_mol / angstrom3
+    );
     _physicalData->set_qmEnergy(1.0 * kcal_per_mol);
     _physicalData->set_qmReferenceEnergy(1.0 * kcal_per_mol);
 
@@ -274,6 +277,7 @@ TEST_F(TestPhysicalData, reset)
         _physicalData->get_virial(),
         linalg::tensor3D(0.0) * kcal_per_mol
     );
+    EXPECT_FALSE(_physicalData->get_stressTensor().has_value());
     EXPECT_EQ(_physicalData->get_qmEnergy(), 0.0 * kcal_per_mol);
     EXPECT_EQ(_physicalData->get_qmReferenceEnergy(), 0.0 * kcal_per_mol);
 }
@@ -474,7 +478,6 @@ TEST_F(TestPhysicalData, defaultConstructedIsZero)
         for (size_t j = 0; j < 3; ++j)
         {
             EXPECT_EQ(data->get_virial()[i][j], VirialPerMol::zero());
-            EXPECT_EQ(data->get_stressTensor()[i][j], Stress::zero());
             EXPECT_EQ(
                 data->getKinEnergyAtomTensor()[i][j],
                 EnergyPerMol::zero()
@@ -485,6 +488,8 @@ TEST_F(TestPhysicalData, defaultConstructedIsZero)
             );
         }
     }
+
+    EXPECT_FALSE(data->get_stressTensor().has_value());
 
     data->~PhysicalData();
 }

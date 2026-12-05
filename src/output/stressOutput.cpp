@@ -53,9 +53,9 @@ namespace out
         const physicalData::PhysicalData &physicalData
     )
     {
-        const auto &stress = physicalData.get_stressTensor().numerical_value_in(
-            kcal_per_mol / angstrom3
-        );
+        const auto stress = physicalData.get_stressTensor()
+                                .value_or(Stress::zero())
+                                .numerical_value_in(kcal_per_mol / angstrom3);
 
         _getFilePointerAndOpen() << std::format("{:10d}\t", step);
         _getFilePointerAndOpen() << std::format("{:20.5e}\t", stress[0][0]);

@@ -269,8 +269,8 @@ namespace physicalData
         _lowerDistanceConstraints = EnergyPerMol::zero();
         _upperDistanceConstraints = EnergyPerMol::zero();
 
-        _virial       = VirialPerMol::zero();
-        _stressTensor = Stress::zero();
+        _virial = VirialPerMol::zero();
+        _stressTensor.reset();
 
         _ringPolymerEnergy = EnergyPerMol::zero();
 
