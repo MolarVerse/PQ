@@ -90,7 +90,7 @@ namespace thermostat
         [[nodiscard]] const Temperature &getTemperature() const;
 
         [[nodiscard]]
-        virtual ThermostatType get_thermostatType() const;
+        virtual ThermostatType getThermostatType() const;
 
        protected:
         static void _requireDegreesOfFreedom(

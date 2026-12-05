@@ -174,7 +174,7 @@ namespace thermostat
      *
      * @return ThermostatType
      */
-    ThermostatType LangevinThermostat::get_thermostatType() const
+    ThermostatType LangevinThermostat::getThermostatType() const
     {
         return ThermostatType::LANGEVIN;
     }
