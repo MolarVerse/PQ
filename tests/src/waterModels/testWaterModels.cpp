@@ -862,7 +862,7 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
 TEST(InterWater, NonOxygenOnlyStateInitializesEveryPair)
 {
     Settings settings;
-    settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
+    settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(kCutoff);
     settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
 
     auto oxygenOxygen = std::make_unique<pot::LennardJonesPair>(
@@ -957,10 +957,80 @@ TEST(InterWater, NonOxygenOnlyStateInitializesEveryPair)
     );
 }
 
+TEST(InterWater, UsesWaterSpecificNonCoulombCutoffRadius)
+{
+    const Distance generalCutoff = kCutoff;
+    const Distance waterCutoff   = 0.5 * kCutoff;
+
+    Settings settings;
+    settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
+    settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(generalCutoff);
+    settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(
+        waterCutoff
+    );
+
+    const LJParams params{
+        .c6  = -1.0 * kcal_per_mol * angstrom6,
+        .c12 = 1.0 * kcal_per_mol * angstrom12
+    };
+
+    auto oxygenOxygen =
+        std::make_unique<pot::LennardJonesPair>(generalCutoff, params);
+    auto oxygenHydrogen =
+        std::make_unique<pot::LennardJonesPair>(generalCutoff, params);
+    const auto *oxygenOxygenView   = oxygenOxygen.get();
+    const auto *oxygenHydrogenView = oxygenHydrogen.get();
+
+    waterModel::InterWaterState state;
+    state.oxygenOnlyNonCoulomb = true;
+    state.nonCoulombPairOO     = std::move(oxygenOxygen);
+    state.nonCoulombPairOH     = std::move(oxygenHydrogen);
+
+    HybridSettings         hybridSettings;
+    waterModel::InterWater interWater(
+        std::move(state),
+        std::make_unique<waterModel::InterWaterStrategyBruteForce>(
+            hybridSettings
+        ),
+        settings.potentialSettings
+    );
+    molsys::SimulationBox      simBox;
+    physicalData::PhysicalData physicalData;
+    molsys::CellList           cellList;
+    const auto coulomb = std::make_shared<pot::CoulombShiftedPotential>(
+        settings.potentialSettings
+    );
+
+    interWater.calculate(
+        simBox,
+        physicalData,
+        coulomb,
+        cellList,
+        settings.potentialSettings
+    );
+
+    // the oxygen-oxygen pair follows the water specific radius ...
+    EXPECT_DOUBLE_EQ(
+        oxygenOxygenView->get_radialCutoff().numerical_value_in(angstrom),
+        waterCutoff.numerical_value_in(angstrom)
+    );
+    // ... and not the general non-Coulomb radius
+    EXPECT_NE(
+        oxygenOxygenView->get_radialCutoff().numerical_value_in(angstrom),
+        generalCutoff.numerical_value_in(angstrom)
+    );
+    // pairs that are not updated in oxygen-only mode keep their cutoff
+    EXPECT_DOUBLE_EQ(
+        oxygenHydrogenView->get_radialCutoff().numerical_value_in(angstrom),
+        generalCutoff.numerical_value_in(angstrom)
+    );
+}
+
 TEST(InterWater, BruteForceAndCellListStrategiesExerciseHybridWaterRegions)
 {
     Settings settings;
     settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
+    settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(kCutoff);
     settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
     settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
     settings.hybridSettings.set_useQMChargesByUser(true);
@@ -1160,6 +1230,9 @@ namespace
         const HybridSettings hybridSettings;
         settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
         settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
+        settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(
+            kCutoff
+        );
         PotentialSettingsUtils::setEnergyCutoff(
             settings.potentialSettings,
             0.0 / angstrom

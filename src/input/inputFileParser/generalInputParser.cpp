@@ -27,7 +27,6 @@
 
 #include "enums/general.hpp"
 #include "generalSettings.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "keyValidatorBase.hpp"
@@ -41,8 +40,7 @@ namespace input
      * @brief Construct a new Input File Parser General:: Input File Parser
      * General object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) jobtype "<string>"
+     * @details following keywords are registered: 1) jobtype "<string>"
      * (required)
      *
      */
@@ -78,11 +76,9 @@ namespace input
         const auto setValue = [this](JobType jobType)
         { _generalSettings->setJobtypeByUser(jobType); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<JobType>{.metadata = metaData, .onSet = setValue}
         );
-
-        addKeyword(metaData.name, adapt(key), true);
     }
 
     void GeneralInputParser::addDimensionalityKey()
@@ -122,15 +118,13 @@ namespace input
             // even be used wrong -- key will be removed with version 2.0.0
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata     = metaData,
                 .customParser = customParser,
                 .onSet        = setValue
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void GeneralInputParser::addFloatingPointTypeKey()
@@ -147,11 +141,9 @@ namespace input
         const auto setValue = [this](FPType value)
         { _generalSettings->setFloatingPointTypeByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<FPType>{.metadata = metaData, .onSet = setValue}
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void GeneralInputParser::addRandomSeedKey()
@@ -170,15 +162,13 @@ namespace input
             std::numeric_limits<std::uint32_t>::max()
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<std::uint_fast32_t>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(validator)},
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
 }   // namespace input

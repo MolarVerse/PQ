@@ -216,11 +216,11 @@ namespace input::parameterFile
             cutoff = stod(lineElements[4]) * angstrom;
         // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
-        const auto coulombCutoff =
-            _potentialSettings->get_coulombRadiusCutoff();
+        const auto nonCoulombCutoff =
+            _potentialSettings->get_nonCoulombRadiusCutoff();
 
         if (cutoff < 0.0)
-            cutoff = coulombCutoff;
+            cutoff = nonCoulombCutoff;
 
         auto &pot       = _nonCoulombPotential.get();
         auto &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(pot);
@@ -290,11 +290,11 @@ namespace input::parameterFile
             cutoff = stod(lineElements[5]) * angstrom;
         // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
-        const auto coulombCutoff =
-            _potentialSettings->get_coulombRadiusCutoff();
+        const auto nonCoulombCutoff =
+            _potentialSettings->get_nonCoulombRadiusCutoff();
 
         if (cutoff < 0.0)
-            cutoff = coulombCutoff;
+            cutoff = nonCoulombCutoff;
 
         auto      &pot       = _nonCoulombPotential.get();
         auto      &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(pot);
@@ -364,11 +364,11 @@ namespace input::parameterFile
             cutoff = stod(lineElements[5]) * angstrom;
         // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
-        const auto coulombCutoff =
-            _potentialSettings->get_coulombRadiusCutoff();
+        const auto nonCoulombCutoff =
+            _potentialSettings->get_nonCoulombRadiusCutoff();
 
         if (cutoff < 0.0)
-            cutoff = coulombCutoff;
+            cutoff = nonCoulombCutoff;
 
         auto &pot       = _nonCoulombPotential.get();
         auto &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(pot);

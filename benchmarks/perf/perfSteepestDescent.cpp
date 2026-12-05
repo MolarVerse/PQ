@@ -23,7 +23,6 @@
 // Fixed-work benchmark of the steepest descent update step on a box of
 // atoms: move every atom along its force and wrap it into the box.
 
-#include <cstddef>
 #include <cstdint>
 #include <format>
 #include <iostream>
@@ -40,21 +39,16 @@
 #include "perfOptimizers.hpp"
 #include "steepestDescent.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 200;
-static constexpr std::size_t   ATOMS      = 4096;
-static constexpr std::size_t   PER_SIDE   = 16;
-
 int main()
 {
-    auto box = benchOptimizers::makeBox(ATOMS, PER_SIDE);
+    auto box = benchOptimizers::makeBox(4096, 16);
 
     opt::SteepestDescent optimizer;
 
     perfAllocBegin();
     CALLGRIND_ZERO_STATS;
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
-        optimizer.update(0.001, i, box);
+    for (std::uint64_t i = 0; i < 200; ++i) optimizer.update(0.001, i, box);
 
     std::cout << std::format(
         "{:.6f}\n",

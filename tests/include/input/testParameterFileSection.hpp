@@ -71,6 +71,9 @@ inline void TestParameterFileSection::SetUp()
     // NOTE: the sections take the file name for their error messages,
     //       reading an unset parameter file name throws
     _settings.fileSettings.set_parameterFileByUser(_parameterFileName);
+
+    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.finalize();
 }
 
 inline void TestParameterFileSection::TearDown()

@@ -55,6 +55,7 @@ inline void TestSetup::SetUp()
     _mdEngine = std::make_unique<engine::MMMDEngine>(*_settings);
 
     _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->finalize();
 }
 
 /**

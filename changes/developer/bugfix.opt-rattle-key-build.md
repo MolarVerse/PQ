@@ -1,0 +1,1 @@
+- Fix the build of `dev`: the `opt-rattle-timestep` key and its test used `addKeyword` and `getKeywordFuncMap`, which the input parser cleanup removed; the key is registered in the `InputRegistry` only.

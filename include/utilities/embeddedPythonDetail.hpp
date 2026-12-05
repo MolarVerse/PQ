@@ -20,19 +20,35 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef INPUT__INPUT_FILE_PARSER__INPUT_KEY_ADAPTER_HPP
-#define INPUT__INPUT_FILE_PARSER__INPUT_KEY_ADAPTER_HPP
+#ifndef UTILITIES__EMBEDDED_PYTHON_DETAIL_HPP
+#define UTILITIES__EMBEDDED_PYTHON_DETAIL_HPP
 
-#include "inputFileParser.hpp"
+#if !defined(_WIN32)
+#include <csignal>
+#include <mstd/utils.hpp>
 
-namespace input
+namespace utilities::detail
 {
-    [[nodiscard]]
-    InputFileParser::ParseFunc adapt(InputKeyBase &key);
+    /**
+     * @brief hands SIGINT to Python while it starts and gives it back to PQ
+     *
+     * @details Python installs its handler only over SIG_DFL, so PQ's handler
+     * is reset and SIGINT blocked until the guard ends
+     */
+    class SigintRelease
+    {
+       private:
+        bool     _released = false;
+        sigset_t _oldMask{};
 
-    [[nodiscard]]
-    InputFileParser::ParseFunc adapt(const DeprecatedInputKey &deprecatedKey);
+       public:
+        SigintRelease();
+        ~SigintRelease();
 
-}   // namespace input
+        MSTD_NO_COPY(SigintRelease);
+        MSTD_NO_MOVE(SigintRelease);
+    };
+}   // namespace utilities::detail
+#endif
 
-#endif   // INPUT__INPUT_FILE_PARSER__INPUT_KEY_ADAPTER_HPP
+#endif   // UTILITIES__EMBEDDED_PYTHON_DETAIL_HPP

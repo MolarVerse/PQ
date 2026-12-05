@@ -22,7 +22,6 @@
 
 #include "ringPolymerInputParser.hpp"
 
-#include "inputKeyAdapter.hpp"
 #include "keyRegistry.hpp"
 #include "rangeValidator.hpp"
 #include "ringPolymerSettings.hpp"
@@ -61,14 +60,11 @@ namespace input
         const auto setValue = [this](const size_t &nBeads)
         { _ringPolymerSettings->set_numberOfBeadsByUser(nBeads); };
 
-        auto &numberOfBeadsKey =
-            _getRegistry().registerKey<size_t>(KeyRegistry<size_t>{
-                .metadata   = metaData,
-                .onSet      = setValue,
-                .validators = {makeShared(rangeValidator)}
-            });
-
-        addKeyword("rpmd_n_replica", adapt(numberOfBeadsKey), false);
+        getRegistry().registerKey<size_t>(KeyRegistry<size_t>{
+            .metadata   = metaData,
+            .onSet      = setValue,
+            .validators = {makeShared(rangeValidator)}
+        });
     }
 
 }   // namespace input

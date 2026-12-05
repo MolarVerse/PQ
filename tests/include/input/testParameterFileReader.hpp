@@ -49,10 +49,12 @@ class TestParameterFileReader : public ::testing::Test
         _parameterFileReader;
 
     void SetUp() override;
+    void TearDown() override;
 };
 
 inline void TestParameterFileReader::SetUp()
 {
+    static_cast<void>(std::remove("default.log"));
     auto molecule1 = molsys::Molecule();
     auto molecule2 = molsys::Molecule();
 
@@ -82,6 +84,14 @@ inline void TestParameterFileReader::SetUp()
             ),
             _engine->getForceField().get()
         );
+
+    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.finalize();
+}
+
+inline void TestParameterFileReader::TearDown()
+{
+    static_cast<void>(std::remove("default.log"));
 }
 
 #endif   // TESTS__INCLUDE__INPUT__TEST_PARAMETER_FILE_READER_HPP

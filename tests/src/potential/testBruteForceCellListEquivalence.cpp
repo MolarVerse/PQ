@@ -53,13 +53,12 @@ namespace
 
     // Box / cell layout is chosen so that the periodic neighbour offsets do not
     // alias the same physical cell: with nNeighbour = ceil(cutoff / cellSize)
-    // we must have kCellsPerSide >= 2 * nNeighbour + 1. Here cellSize = 5 and
-    // cutoff = 4 yield nNeighbour = 1, so kCellsPerSide = 3 is sufficient and
+    // we must have cellsPerSide >= 2 * nNeighbour + 1. Here cellSize = 5 and
+    // cutoff = 4 yield nNeighbour = 1, so 3 cells per side are sufficient and
     // the half-neighbour list in molsys::CellList visits each cell pair exactly
     // once.
     constexpr Distance kBoxEdge        = 15.0 * angstrom;
     constexpr Distance kCoulombCutoff  = 4.0 * angstrom;
-    constexpr size_t   kCellsPerSide   = 3;
     constexpr double   kForceTolerance = 1.0e-10;
 
     struct Placement
@@ -236,7 +235,7 @@ TEST(PotentialEquivalence, BruteForceMatchesCellList)
     settings.generalSettings.activateCellListByUser();
 
     molsys::CellList cellList;
-    cellList.setNumberOfCells(kCellsPerSide);
+    cellList.setNumberOfCells(3);
     cellList.resizeCells();
     cellList.setup(
         simBoxCL,

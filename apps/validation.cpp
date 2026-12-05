@@ -513,7 +513,6 @@ cli::ValidationResult cli::validateInputFile(
             false
         );
         reader.read();
-        reader.postProcess();
         reader.validateInputConfiguration(settings);
         // only the kinetics are resolved here: a full Settings::finalize()
         // would also rewrite e.g. the qm_script into its full path

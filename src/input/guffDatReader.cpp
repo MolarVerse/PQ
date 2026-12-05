@@ -283,9 +283,8 @@ namespace input::guffdat
         Distance rncCutoff = stod(lineCommands[4]) * angstrom;
 
         if (rncCutoff < 0.0)
-            rncCutoff =
-                _engine.getSettings().potentialSettings.get_coulombRadiusCutoff(
-                );
+            rncCutoff = _engine.getSettings()
+                            .potentialSettings.get_nonCoulombRadiusCutoff();
 
         constexpr auto coulombCoeffIndex = 5;
         const auto     coulombCoeff =
