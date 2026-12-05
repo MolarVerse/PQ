@@ -138,10 +138,10 @@ intermolecular model are the same.
 |---|---|
 | Wolf long range | yes (`cgo`, `chig`) |
 | Default Coulomb treatment (no `long_range`) | yes, in the QM/MM and QM tests |
-| Reaction field, shifted long range | no. Elsewhere: unit, perf benchmark |
+| Reaction field, shifted long range | yes (`pair_potentials`): energy and force of a charge pair against the formulas, with the shifted potential (`long_range = none`), the reaction field (`rf_epsilon` 80 and 5) and the Wolf summation (`wolf_param` 0.25 and 0.4), at two cutoffs and beyond them. Not: the cell list, a system with more than a pair. Elsewhere: unit, perf benchmark |
 | Non-Coulomb Buckingham via GUFF file | yes (`cgo`) |
 | Non-Coulomb LJ from the parameter file | yes (`chig`, through `force-field = on`) |
-| Non-Coulomb Morse, LJ 9-12, other GUFF mixtures | no. Elsewhere: unit |
+| Non-Coulomb Morse (parameter file), LJ 9-12, other GUFF mixtures | Morse: yes (`pair_potentials`, with `LJ` and `BUCKINGHAM` of the parameter file: energy and force of a pair against the formulas, shifted at the global cutoff and at the cutoff of the pair). No: LJ 9-12 and other GUFF mixtures. Elsewhere: unit |
 | Force field bonded terms: bonds, angles, dihedrals, impropers | yes (`chig`; bonds and angles also `qm-mm`) |
 | Linker `*` entries | yes (`chig`, 191 entries; none in `qm-mm`) |
 | J-coupling terms | no, and the term is not part of the force calculation yet (issue #904) |
@@ -157,7 +157,7 @@ intermolecular model are the same.
 | SHAKE / RATTLE (topology `SHAKE` section) | yes (`chig`), with tolerances `1e-3` / `1e9` that are loose on purpose |
 | Rigid water through the water models (`shake-iter`, `rattle-iter`) | yes (`qm-mm` hotspot tests) |
 | M-SHAKE (`mshake_file`, `shake = mshake`) | yes (`mshake`: reference, bond lengths and bond velocities). Not: M-SHAKE with other molecules than TIP3P water, with a manostat or with the force field. Elsewhere: regression (SHAKE vs M-SHAKE give the same trajectory), unit, example |
-| Distance constraints (`DIST_CONSTRAINTS`) | no. Elsewhere: unit |
+| Distance constraints (`DIST_CONSTRAINTS`) | yes (`distance_constraints`): flat-bottom restraints on one O-H pair, every written frame and both restraint energies against a model of the run (from outside either bound, constant and growing force constants), nothing happens between the bounds, off by default, invalid lines refused. Not: several constraints, constraints across molecules, with a thermostat or manostat, in QM-MD; in mm-opt they are refused |
 
 ### QM programs and hybrid QM/MM
 

@@ -112,7 +112,7 @@ namespace thermostat
      *
      * @return ThermostatType
      */
-    ThermostatType BerendsenThermostat::get_thermostatType() const
+    ThermostatType BerendsenThermostat::getThermostatType() const
     {
         return ThermostatType::BERENDSEN;
     }

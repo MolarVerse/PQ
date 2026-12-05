@@ -1,0 +1,1 @@
+- Archive each published release as a new version of the Zenodo record with `scripts/zenodo_archive.py`; `Zenodo Archive` can also be run by hand for missed releases.
