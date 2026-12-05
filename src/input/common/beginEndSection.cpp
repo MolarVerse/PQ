@@ -122,9 +122,6 @@ namespace input
      * @param lineElements Elements of the current line
      * @param lineNumber Current line number
      *
-     * @return false implies that this is not a header only section
-     * @return true implies that this is a header only section
-     *
      * @throws exc::CriticalException<Exception> if the expected section is not
      * found
      */
