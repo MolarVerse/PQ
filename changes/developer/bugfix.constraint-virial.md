@@ -1,0 +1,1 @@
+- `BondConstraint` keeps the momentum SHAKE/RATTLE give its atoms, `Constraints` turns it and the M-SHAKE velocity change into an impulse virial, and `MDEngine::takeStepAfterForces` adds `Constraints::calculateVirial` after RATTLE; `regression_constraint_virial` compares the atomic and molecular pressure of rigid water (#1410).

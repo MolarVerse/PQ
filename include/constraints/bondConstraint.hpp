@@ -42,8 +42,9 @@ namespace constraints
     class BondConstraint : public connectivity::Bond
     {
        private:
-        Distance _targetBondLength;
-        Pos3D    _shakeDistanceRef;
+        Distance   _targetBondLength;
+        Pos3D      _shakeDistanceRef;
+        Momentum3D _constraintMomentum = Momentum3D::zero();
 
        public:
         BondConstraint(
@@ -78,13 +79,15 @@ namespace constraints
          ***************************/
 
         void setShakeDistanceRef(const Pos3D &shakeDistanceRef);
+        void resetConstraintMomentum();
 
         /***************************
          * standard getter methods *
          ***************************/
 
-        [[nodiscard]] const Distance &getTargetBondLength() const;
-        [[nodiscard]] const Pos3D    &getShakeDistanceRef() const;
+        [[nodiscard]] const Distance   &getTargetBondLength() const;
+        [[nodiscard]] const Pos3D      &getShakeDistanceRef() const;
+        [[nodiscard]] const Momentum3D &getConstraintMomentum() const;
     };
 
 }   // namespace constraints

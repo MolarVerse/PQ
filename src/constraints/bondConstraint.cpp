@@ -166,6 +166,8 @@ namespace constraints
 
             const auto dVelocity = dPosition / timeStep;
 
+            _constraintMomentum += dVelocity;
+
             molecule1->addAtomVelocity(
                 get_atomIndices()[0],
                 +invMass1 * dVelocity
@@ -222,6 +224,8 @@ namespace constraints
         {
             const auto dVelocity = delta * _shakeDistanceRef;
 
+            _constraintMomentum += dVelocity;
+
             const auto invMass1 =
                 1 / get_molecules()[0]->getAtomMass(get_atomIndices()[0]);
             const auto invMass2 =
@@ -245,6 +249,15 @@ namespace constraints
     /***************************
      * standard setter methods *
      ***************************/
+
+    /**
+     * @brief sets the momentum that SHAKE and RATTLE gave the first atom to
+     * zero
+     */
+    void BondConstraint::resetConstraintMomentum()
+    {
+        _constraintMomentum = Momentum3D::zero();
+    }
 
     /**
      * @brief set the shake distance reference
@@ -280,6 +293,17 @@ namespace constraints
     const Pos3D &BondConstraint::getShakeDistanceRef() const
     {
         return _shakeDistanceRef;
+    }
+
+    /**
+     * @brief get the momentum that SHAKE and RATTLE gave the first atom since
+     * the last reset; the second atom got the opposite momentum
+     *
+     * @return const Momentum3D&
+     */
+    const Momentum3D &BondConstraint::getConstraintMomentum() const
+    {
+        return _constraintMomentum;
     }
 
 }   // namespace constraints
