@@ -60,9 +60,10 @@ namespace thermostat
 
         physicalData.calculateTemperature(simulationBox);
 
-        setTemperature(physicalData.get_temperature());
+        const auto temp = physicalData.get_temperature();
+        set_temperature(temp);
 
-        if (utilities::isZero(getTemperature().quantity_from_zero()))
+        if (utilities::isZero(temp.quantity_from_zero()))
         {
             if (utilities::isZero(targetTemperature.quantity_from_zero()))
                 return;
@@ -75,8 +76,8 @@ namespace thermostat
         }
 
         const auto timeRatio = static_cast<double>(timeStep / _tau);
-        const auto tempRatio = targetTemperature.quantity_from_zero() /
-                               getTemperature().quantity_from_zero();
+        const auto tempRatio =
+            targetTemperature.quantity_from_zero() / temp.quantity_from_zero();
 
         const auto berendsenFactor = ::sqrt(
             1.0 + (timeRatio * (tempRatio - 1.0)).numerical_value_in(one)
@@ -87,7 +88,7 @@ namespace thermostat
 
         physicalData.set_temperature(
             Temperature{
-                getTemperature().quantity_from_zero() * berendsenFactor *
+                get_temperature().quantity_from_zero() * berendsenFactor *
                 berendsenFactor
             }
         );

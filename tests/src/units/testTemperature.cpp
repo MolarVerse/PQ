@@ -27,7 +27,7 @@
 namespace
 {
     constexpr double TOLERANCE = 1e-12;
-}
+}   // anonymous namespace
 
 /**
  * @brief a number in Kelvin becomes an absolute temperature

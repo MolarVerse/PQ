@@ -805,8 +805,8 @@ TEST_F(TestThermostat, noseHooverAppliesFiniteForceAndStateUpdates)
 
 TEST_F(TestThermostat, temperatureSetterGetter)
 {
-    _thermostat->setTemperature(mstd::units::point<K>(123.0));
-    EXPECT_EQ(_thermostat->getTemperature(), mstd::units::point<K>(123.0));
+    _thermostat->set_temperature(mstd::units::point<K>(123.0));
+    EXPECT_EQ(_thermostat->get_temperature(), mstd::units::point<K>(123.0));
 }
 
 TEST_F(TestThermostat, berendsenStoresMeasuredTemperature)
@@ -823,7 +823,7 @@ TEST_F(TestThermostat, berendsenStoresMeasuredTemperature)
         0.1 * fs
     );
 
-    EXPECT_EQ(_thermostat->getTemperature(), oldTemperature);
+    EXPECT_EQ(_thermostat->get_temperature(), oldTemperature);
 }
 
 TEST_F(TestThermostat, berendsenScalesVelocitiesBySqrtOfTemperatureRatio)
@@ -936,7 +936,7 @@ TEST_F(TestThermostat, velocityRescalingLambdaStatistics)
 
     EXPECT_NEAR(mean, expectedMean, 5.0 * expectedStd / std::sqrt(nSamples));
     EXPECT_NEAR(std::sqrt(var), expectedStd, 0.1 * expectedStd);
-    EXPECT_EQ(thermostat.getTemperature(), temperature);
+    EXPECT_EQ(thermostat.get_temperature(), temperature);
 }
 
 TEST_F(TestThermostat, velocityRescalingNoStochasticTermAtEquilibriumLimit)
@@ -1041,7 +1041,7 @@ TEST_F(TestThermostat, noseHooverMatchesReferenceStep)
         _data->get_noseHooverFrictionEnergy().numerical_value_in(one),
         eFri
     );
-    EXPECT_EQ(thermostat.getTemperature(), temperature);
+    EXPECT_EQ(thermostat.get_temperature(), temperature);
 }
 
 TEST_F(TestThermostat, noseHooverForceMatchesReference)

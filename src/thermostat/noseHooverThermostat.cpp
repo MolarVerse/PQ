@@ -151,7 +151,7 @@ namespace thermostat
 
         physicalData.calculateTemperature(simulationBox);
 
-        setTemperature(physicalData.get_temperature());
+        set_temperature(physicalData.get_temperature());
 
         const auto degreesOfFreedom =
             static_cast<double>(simulationBox.getDegreesOfFreedom());
@@ -160,7 +160,7 @@ namespace thermostat
         const auto couplingFreqSquared = couplingFreq * couplingFreq;
 
         const auto thermalEnergy =
-            getTemperature().quantity_from_zero() * gas_constant;
+            get_temperature().quantity_from_zero() * gas_constant;
         const auto thermalEnergyTarget =
             targetTemperature.quantity_from_zero() * gas_constant;
 

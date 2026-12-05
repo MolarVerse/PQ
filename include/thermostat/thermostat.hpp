@@ -23,6 +23,7 @@
 #ifndef THERMOSTAT__THERMOSTAT_HPP
 #define THERMOSTAT__THERMOSTAT_HPP
 
+#include <mstd/utils/members.hpp>
 #include <string>
 
 #include "enums/thermostat.hpp"
@@ -78,20 +79,10 @@ namespace thermostat
             const Time                 &timeStep
         );
 
-        /***************************
-         * standard setter methods *
-         ***************************/
-
-        void setTemperature(const Temperature &temperature);
-
-        /***************************
-         * standard getter methods *
-         ***************************/
-
-        [[nodiscard]] const Temperature &getTemperature() const;
-
         [[nodiscard]]
         virtual ThermostatType get_thermostatType() const;
+
+        CONST_GETTER_SETTER(_temperature);
 
        protected:
         static void _requireDegreesOfFreedom(

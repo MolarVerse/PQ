@@ -35,7 +35,6 @@
 #include <cmath>
 #include <mstd/units.hpp>
 
-#include "mp-units/systems/si/units.h"
 #include "staticMatrix.hpp"
 #include "vector3d.hpp"
 
@@ -73,7 +72,7 @@ using Action       = mstd::quantity<EnergyPerMol::unit * Time::unit>;
 
 using Mass = mstd::quantity<mstd::units::g / mstd::units::mol>;
 
-// TODO: make Distance and Pos incompatible
+// TODO(97gamjak): make Distance and Pos incompatible
 using InvDistance = mstd::quantity<mstd::units::one / mstd::units::angstrom>;
 using DistanceSquared =
     mstd::quantity<mstd::units::angstrom * mstd::units::angstrom>;
