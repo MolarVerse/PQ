@@ -222,8 +222,7 @@ namespace input::parameterFile
         if (cutoff < 0.0)
             cutoff = nonCoulombCutoff;
 
-        auto &pot       = _nonCoulombPotential.get();
-        auto &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(pot);
+        auto &potential = _nonCoulombPotential.get();
 
         const auto params = LJParams{
             .c6  = c6 * kcal_per_mol * angstrom6,
@@ -296,8 +295,7 @@ namespace input::parameterFile
         if (cutoff < 0.0)
             cutoff = nonCoulombCutoff;
 
-        auto      &pot       = _nonCoulombPotential.get();
-        auto      &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(pot);
+        auto      &potential = _nonCoulombPotential.get();
         const auto params    = BuckinghamParams{
                .scaling = scale * kcal_per_mol,
                .dRho    = dRho,
@@ -370,8 +368,7 @@ namespace input::parameterFile
         if (cutoff < 0.0)
             cutoff = nonCoulombCutoff;
 
-        auto &pot       = _nonCoulombPotential.get();
-        auto &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(pot);
+        auto &potential = _nonCoulombPotential.get();
 
         const auto params = MorseParams{
             .dissociationEnergy  = dissociationEnergy * kcal_per_mol,
