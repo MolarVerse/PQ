@@ -81,7 +81,7 @@ namespace out
 
         std::vector<float> buffer;
 
-        Impl(const std::string &filename, bool overwrite);
+        Impl(const std::string &fileName, bool overwrite);
 
         void init(const Frame &frame);
         void write(const Frame &frame, std::size_t step, const Time &time);
@@ -98,14 +98,14 @@ namespace out
     /**
      * @brief create the file and write the H5MD header
      *
-     * @param filename
+     * @param fileName
      * @param overwrite whether an existing file may be replaced
      * @param timeStepInFs
      */
-    H5mdOutput::Impl::Impl(const std::string &filename, bool overwrite)
+    H5mdOutput::Impl::Impl(const std::string &fileName, bool overwrite)
         : file(
               H5Fcreate(
-                  filename.c_str(),
+                  fileName.c_str(),
                   overwrite ? H5F_ACC_TRUNC : H5F_ACC_EXCL,
                   H5P_DEFAULT,
                   H5P_DEFAULT
@@ -338,22 +338,22 @@ namespace out
     /**
      * @brief create the H5MD file
      *
-     * @param filename
+     * @param fileName
      * @param overwrite whether an existing file may be replaced
      * @param timeStep in fs, for the time of each frame
      *
      * @throw InputFileException if the file exists and overwrite is false
      */
-    H5mdOutput::H5mdOutput(const std::string &filename, bool overwrite)
+    H5mdOutput::H5mdOutput(const std::string &fileName, bool overwrite)
     {
-        if (!overwrite && std::filesystem::exists(filename))
+        if (!overwrite && std::filesystem::exists(fileName))
         {
             throw exc::InputFileException(
-                "File already exists - filename = " + filename
+                "File already exists - fileName = " + fileName
             );
         }
 
-        _impl = std::make_unique<Impl>(filename, overwrite);
+        _impl = std::make_unique<Impl>(fileName, overwrite);
     }
 
     /**
@@ -382,7 +382,7 @@ namespace out
      * refuses traj_format = h5md before
      */
     H5mdOutput::H5mdOutput(
-        const std::string & /*filename*/,
+        const std::string & /*fileName*/,
         bool /*overwrite*/
     )
     {

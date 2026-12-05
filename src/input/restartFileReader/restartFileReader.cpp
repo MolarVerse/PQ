@@ -46,16 +46,16 @@ namespace input::restartFile
      * @brief Construct a new Rst File Reader:: Rst File Reader object
      *
      * @details The constructor initializes the sections of the .rst file and
-     * pushes them into a vector. It also sets the filename and the engine
-     * object and with the filename it opens the file in the ifstream object
+     * pushes them into a vector. It also sets the fileName and the engine
+     * object and with the fileName it opens the file in the ifstream object
      * _fp.
      *
      *
-     * @param filename
+     * @param fileName
      */
-    RestartFileReader::RestartFileReader(const std::string &filename)
-        : _fileName(filename),
-          _fp(filename),
+    RestartFileReader::RestartFileReader(const std::string &fileName)
+        : _fileName(fileName),
+          _fp(fileName),
           _atomSection(std::make_unique<AtomSection>())
     {
         _sections.push_back(std::make_unique<BoxSection>());
@@ -186,12 +186,12 @@ namespace input::restartFile
                 "\"start_file\" not set in input file"
             );
 
-        const auto filename = settings.fileSettings.get_startFile();
+        const auto fileName = settings.fileSettings.get_startFile();
 
-        out::StdoutOutput::writeRead("Start File", filename);
-        logOutput.writeRead("Start File", filename);
+        out::StdoutOutput::writeRead("Start File", fileName);
+        logOutput.writeRead("Start File", fileName);
 
-        RestartFileReader rstFileReader(filename);
+        RestartFileReader rstFileReader(fileName);
         rstFileReader.read(settings, simulationBox, logOutput);
     }
 

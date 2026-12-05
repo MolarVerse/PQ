@@ -47,7 +47,7 @@ namespace out
         std::unique_ptr<Impl> _impl;
 
        public:
-        H5mdOutput(const std::string &filename, bool overwrite);
+        H5mdOutput(const std::string &fileName, bool overwrite);
         ~H5mdOutput();
 
         MSTD_NO_COPY(H5mdOutput)

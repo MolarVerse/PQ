@@ -25,8 +25,8 @@
 
 #include <fstream>
 #include <memory>
+#include <mstd/utils/members.hpp>
 #include <string>
-#include <string_view>
 #include <vector>
 
 namespace engine
@@ -69,7 +69,7 @@ namespace input::parameterFile
             _parameterFileSections;
 
        public:
-        explicit ParameterFileReader(const std::string &filename);
+        explicit ParameterFileReader(const std::string &fileName);
         ~ParameterFileReader();
 
         void read(ParamterFileProcessData &processData);
@@ -79,16 +79,9 @@ namespace input::parameterFile
             const std::vector<std::string> &lineElements
         );
 
-        /**************************************
-         * standard getter and setter methods *
-         **************************************/
-
-        void setFilename(const std::string_view &filename);
-
         [[nodiscard]]
         std::vector<
             std::unique_ptr<ParameterFileSection>> &getParameterFileSections();
-        [[nodiscard]] const std::string            &getFilename() const;
     };
 
 }   // namespace input::parameterFile

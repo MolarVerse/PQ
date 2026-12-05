@@ -268,17 +268,3 @@ TEST_F(TestParameterFileReader, nameNotSetButNotNeeded)
         )
     );
 }
-
-/**
- * @brief tests setFilename and getFilename getter/setter
- */
-TEST_F(TestParameterFileReader, setAndGetFilename)
-{
-    EXPECT_EQ(
-        _parameterFileReader->getFilename(),
-        "data/parameterFileReader/param.param"
-    );
-
-    _parameterFileReader->setFilename("newFileName.param");
-    EXPECT_EQ(_parameterFileReader->getFilename(), "newFileName.param");
-}

@@ -52,7 +52,7 @@ namespace out
         std::size_t               _nAtoms = 0;
 
        public:
-        explicit AseTrajOutput(std::string filename);
+        explicit AseTrajOutput(std::string fileName);
         ~AseTrajOutput();
 
         MSTD_NO_COPY(AseTrajOutput)

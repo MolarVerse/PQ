@@ -95,7 +95,7 @@ TEST(TestH5mdOutput, writesOnlyWithHdf5)
     EXPECT_THROW_MSG(
         out::H5mdOutput(filename, false),
         exc::InputFileException,
-        "File already exists - filename = " + filename
+        "File already exists - fileName = " + filename
     );
 
     std::filesystem::remove(filename);

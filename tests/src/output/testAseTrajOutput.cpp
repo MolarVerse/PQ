@@ -318,7 +318,7 @@ TEST(TestAseTrajOutput, throwsOnInvalidUse)
         EXPECT_THROW_MSG(
             output.write(makeFrame(3), 2),
             exc::InputFileException,
-            "ASE trajectory is closed - filename = " + filename
+            "ASE trajectory is closed - fileName = " + filename
         );
     }
 

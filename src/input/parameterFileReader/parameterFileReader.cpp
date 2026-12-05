@@ -42,13 +42,13 @@ namespace input::parameterFile
     /**
      * @brief constructor
      *
-     * @details initializes file pointer _fp with filename and adds all
+     * @details initializes file pointer _fp with fileName and adds all
      * parameter file sections to _parameterFileSections
      *
-     * @param filename
+     * @param fileName
      */
-    ParameterFileReader::ParameterFileReader(const std::string &filename)
-        : _fileName(filename), _fp(filename)
+    ParameterFileReader::ParameterFileReader(const std::string &fileName)
+        : _fileName(fileName), _fp(fileName)
     {
         _parameterFileSections.push_back(std::make_unique<TypesSection>());
         _parameterFileSections.push_back(std::make_unique<BondSection>());
@@ -168,12 +168,12 @@ namespace input::parameterFile
                 "Parameter file needed for requested simulation setup"
             );
 
-        const auto filename = settings.fileSettings.get_parameterFile();
+        const auto fileName = settings.fileSettings.get_parameterFile();
 
-        out::StdoutOutput::writeRead("Parameter File", filename);
-        logOutput.writeRead("Parameter File", filename);
+        out::StdoutOutput::writeRead("Parameter File", fileName);
+        logOutput.writeRead("Parameter File", fileName);
 
-        ParameterFileReader parameterFileReader(filename);
+        ParameterFileReader parameterFileReader(fileName);
         parameterFileReader.read(processData);
     }
 
@@ -184,16 +184,6 @@ namespace input::parameterFile
      **************************************/
 
     /**
-     * @brief set filename of parameter file
-     *
-     * @param filename
-     */
-    void ParameterFileReader::setFilename(const std::string_view &filename)
-    {
-        _fileName = filename;
-    }
-
-    /**
      * @brief get parameter file sections
      *
      * @return std::vector<std::unique_ptr<ParameterFileSection>>&
@@ -202,16 +192,6 @@ namespace input::parameterFile
         getParameterFileSections()
     {
         return _parameterFileSections;
-    }
-
-    /**
-     * @brief get filename of parameter file
-     *
-     * @return const std::string&
-     */
-    const std::string &ParameterFileReader::getFilename() const
-    {
-        return _fileName;
     }
 
 }   // namespace input::parameterFile

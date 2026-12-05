@@ -354,7 +354,7 @@ TEST(TestOutputSettings, finalizeThrowsIfRequiredFileExists)
     EXPECT_THROW_MSG(
         settings.finalize(JobType::MM_MD, true),
         exc::InputFileException,
-        "File already exists - filename = " + existing
+        "File already exists - file name = " + existing
     );
 
     settings.set_overwriteOutputFilesByUser(true);

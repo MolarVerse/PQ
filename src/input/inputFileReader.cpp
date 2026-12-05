@@ -379,16 +379,6 @@ namespace input
      ***************************/
 
     /**
-     * @brief sets the input file name
-     *
-     * @param fileName
-     */
-    void InputFileReader::setFilename(std::string_view fileName)
-    {
-        _fileName = fileName;
-    }
-
-    /**
      * @brief get whether the keyword has been set in input
      *
      * @param keyword

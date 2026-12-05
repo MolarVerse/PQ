@@ -26,7 +26,6 @@
 #include <fstream>
 #include <memory>
 #include <string>
-#include <string_view>
 #include <vector>
 
 struct Settings;
@@ -64,15 +63,13 @@ namespace input::topology
         std::vector<std::unique_ptr<TopologySection>> _topologySections;
 
        public:
-        explicit TopologyReader(const std::string &filename);
+        explicit TopologyReader(const std::string &fileName);
 
         void read(TopologyProcessData &processData);
 
         [[nodiscard]] TopologySection *determineSection(
             const std::vector<std::string> &
         );
-
-        void setFilename(const std::string_view &filename);
     };
 
 }   // namespace input::topology

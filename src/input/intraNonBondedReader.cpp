@@ -71,12 +71,12 @@ namespace input::intraNonBondedReader
                 "Intra non bonded file not provided by the user"
             );
 
-        const auto filename = fileSettings.get_intraNonBondedFile();
+        const auto fileName = fileSettings.get_intraNonBondedFile();
 
-        out::StdoutOutput::writeRead("Intra Non-Bonded File", filename);
-        logOutput.writeRead("Intra Non-Bonded File", filename);
+        out::StdoutOutput::writeRead("Intra Non-Bonded File", fileName);
+        logOutput.writeRead("Intra Non-Bonded File", fileName);
 
-        IntraNonBondedReader reader(filename);
+        IntraNonBondedReader reader(fileName);
         reader.read(simulationBox, intraNonBonded);
     }
 
@@ -272,8 +272,7 @@ namespace input::intraNonBondedReader
                 {
                     throw exc::IntraNonBondedException(format(
                         "ERROR: atom index '{}' in line {} in file '{}' is out "
-                        "of "
-                        "range",
+                        "of range",
                         lineElement,
                         _lineNumber,
                         _fileName

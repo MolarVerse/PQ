@@ -41,12 +41,12 @@
 namespace out
 {
     /**
-     * @brief ASE trajectory written to filename, opened by the first frame
+     * @brief ASE trajectory written to fileName, opened by the first frame
      *
-     * @param filename
+     * @param fileName
      */
-    AseTrajOutput::AseTrajOutput(std::string filename)
-        : Output(std::move(filename))
+    AseTrajOutput::AseTrajOutput(std::string fileName)
+        : Output(std::move(fileName))
     {
     }
 
@@ -155,7 +155,7 @@ namespace out
         if (_writer.getNItems() > 0 && !_isOpen())
         {
             throw exc::InputFileException(
-                "ASE trajectory is closed - filename = " + getFilename()
+                "ASE trajectory is closed - fileName = " + get_fileName()
             );
         }
 

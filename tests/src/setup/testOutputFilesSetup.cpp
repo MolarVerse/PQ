@@ -81,11 +81,11 @@ TEST_F(TestSetup, setupOutputFilesOptJobUsesPrefixedFilesAndWritesLogHeader)
     optEngine.getLogOutput().close();
 
     EXPECT_EQ(
-        optEngine.getLogOutput().getFilename(),
+        optEngine.getLogOutput().get_fileName(),
         std::string(PREFIX) + ".log"
     );
     EXPECT_EQ(
-        optEngine.getOptOutput().getFilename(),
+        optEngine.getOptOutput().get_fileName(),
         std::string(PREFIX) + ".opt"
     );
     EXPECT_TRUE(std::filesystem::exists(std::string(PREFIX) + ".log"));
@@ -107,7 +107,7 @@ TEST_F(TestSetup, setupOutputFilesHybridPathAssignsCenterFile)
     EXPECT_NO_THROW(setup.setup());
 
     EXPECT_EQ(
-        mdEngine.getXyzHybridCenterOutput().getFilename(),
+        mdEngine.getXyzHybridCenterOutput().get_fileName(),
         std::string(PREFIX) + ".center.xyz"
     );
 
@@ -250,7 +250,7 @@ TEST_F(TestSetup, writeEngineSetupInfo)
     setup::writeEngineSetupInfo(logOutput, JobType::MM_MD);
     logOutput.close();
 
-    const auto    fileName = logOutput.getFilename();
+    const auto    fileName = logOutput.get_fileName();
     std::ifstream file(fileName);
     std::string   line;
     getline(file, line);

@@ -138,7 +138,8 @@ TEST_F(TestInputFileReader, testRequiredKeywordsAreChecked)
 TEST_F(TestInputFileReader, testReadFileNotFound)
 {
     std::string filename = "data/inputFileReader/inputFileNotFound.txt";
-    _inputFileReader->setFilename(filename);
+    _inputFileReader =
+        std::make_unique<input::InputFileReader>(filename, _settings);
     ASSERT_THROW_MSG(
         _inputFileReader->read(),
         exc::InputFileException,

@@ -74,13 +74,13 @@ namespace input::topology
     /**
      * @brief constructor
      *
-     * @details Sets filename and engine - also initializes the file pointer
+     * @details Sets fileName and engine - also initializes the file pointer
      * _fp. Then all possible topology sections are added to _topologySections.
      *
-     * @param filename
+     * @param fileName
      */
-    TopologyReader::TopologyReader(const std::string &filename)
-        : _fileName(filename), _fp(filename)
+    TopologyReader::TopologyReader(const std::string &fileName)
+        : _fileName(fileName), _fp(fileName)
     {
         _topologySections.push_back(std::make_unique<ShakeSection>());
         _topologySections.push_back(std::make_unique<BondSection>());
@@ -185,12 +185,12 @@ namespace input::topology
                 "Topology file needed for requested simulation setup"
             );
 
-        const auto filename = fileSettings.get_topologyFile();
+        const auto fileName = fileSettings.get_topologyFile();
 
-        out::StdoutOutput::writeRead("Topology File", filename);
-        logOutput.writeRead("Topology File", filename);
+        out::StdoutOutput::writeRead("Topology File", fileName);
+        logOutput.writeRead("Topology File", fileName);
 
-        TopologyReader topologyReader(filename);
+        TopologyReader topologyReader(fileName);
         topologyReader.read(processData);
     }
 
@@ -211,16 +211,6 @@ namespace input::topology
             return true;
 
         return false;
-    }
-
-    /**
-     * @brief sets filename
-     *
-     * @param filename
-     */
-    void TopologyReader::setFilename(const std::string_view &filename)
-    {
-        _fileName = filename;
     }
 
 }   // namespace input::topology

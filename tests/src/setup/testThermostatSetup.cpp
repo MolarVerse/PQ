@@ -158,7 +158,7 @@ namespace
         write();
         logOutput.close();
 
-        std::ifstream log(logOutput.getFilename());
+        std::ifstream log(logOutput.get_fileName());
         return {
             std::istreambuf_iterator<char>(log),
             std::istreambuf_iterator<char>()
