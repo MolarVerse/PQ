@@ -107,7 +107,7 @@ exclude_paths = ["tests/", "benchmarks/"]
 
 [cpp.ast_check_config.noUnitAlias]
 # defines the project's unit names
-exclude_paths = ["include/utilities/units.hpp"]
+exclude_paths = ["include/units/units.hpp"]
 
 [cpp.ast_check_config.noTrivialTypeAlias]
 # callable types keep their alias
