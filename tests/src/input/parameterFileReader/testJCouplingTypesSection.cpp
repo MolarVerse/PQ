@@ -28,6 +28,7 @@
 #include "engine.hpp"
 #include "exceptions.hpp"
 #include "jCouplingSection.hpp"
+#include "testBeginEnd.hpp"
 #include "testParameterFileSection.hpp"
 #include "throwWithMessage.hpp"
 

@@ -37,6 +37,7 @@
 #include "jCouplingSection.hpp"
 #include "nonCoulombicsSection.hpp"
 #include "parameterFileReader.hpp"
+#include "testBeginEnd.hpp"
 #include "throwWithMessage.hpp"
 #include "typesSection.hpp"
 
@@ -426,7 +427,9 @@ TEST_F(TestParameterFileReader, readParameterFile)
 
     const auto &remaining =
         TestBeginEndReaderUtils::getSections(*_parameterFileReader);
+
     std::vector<std::string> remainingTitles;
+    remainingTitles.reserve(remaining.size());
     for (const auto &section : remaining)
     {
         remainingTitles.push_back(section->getTitle());

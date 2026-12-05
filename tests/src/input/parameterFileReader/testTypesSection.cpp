@@ -28,6 +28,7 @@
 
 #include "exceptions.hpp"
 #include "potentialSettings.hpp"
+#include "testBeginEnd.hpp"
 #include "testParameterFileSection.hpp"
 #include "throwWithMessage.hpp"
 #include "typesSection.hpp"

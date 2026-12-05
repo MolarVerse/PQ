@@ -29,6 +29,7 @@
 #include <fstream>
 #include <memory>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 #include "exceptionTypes.hpp"
@@ -64,10 +65,10 @@ class DummySection : public TestSection<T>
     DummySection(
         const std::string        &fileName,
         std::string               title,
-        std::vector<std::string> *log             = nullptr,
-        bool                      headerOnly      = false,
-        bool                      overrideHeader  = true,
-        bool                      overrideSection = true
+        std::vector<std::string> *log,
+        bool                      headerOnly,
+        bool                      overrideHeader,
+        bool                      overrideSection
     );
 
     [[nodiscard]]
@@ -208,8 +209,8 @@ struct TestBeginEndReaderUtils
 
     template <ExceptionType T>
     static void addSection(
-        input::BeginEndReader<T>       &reader,
-        std::unique_ptr<TestSection<T>> section
+        input::BeginEndReader<T>                             &reader,
+        std::type_identity_t<std::unique_ptr<TestSection<T>>> section
     );
 
     template <ExceptionType T>
@@ -240,8 +241,8 @@ const std::vector<std::unique_ptr<TestSection<T>>> &TestBeginEndReaderUtils::
 
 template <ExceptionType T>
 void TestBeginEndReaderUtils::addSection(
-    input::BeginEndReader<T>       &reader,
-    std::unique_ptr<TestSection<T>> section
+    input::BeginEndReader<T>                             &reader,
+    std::type_identity_t<std::unique_ptr<TestSection<T>>> section
 )
 {
     reader._addSection(std::move(section));

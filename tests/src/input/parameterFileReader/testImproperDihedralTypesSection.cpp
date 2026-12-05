@@ -28,6 +28,7 @@
 #include "engine.hpp"
 #include "exceptions.hpp"
 #include "improperDihedralSection.hpp"
+#include "testBeginEnd.hpp"
 #include "testParameterFileSection.hpp"
 #include "throwWithMessage.hpp"
 #include "units.hpp"

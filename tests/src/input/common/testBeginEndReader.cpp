@@ -40,14 +40,16 @@ namespace
         const std::string &fileName,
         const std::string &title,
         Log               *log,
-        bool               headerOnly = false
+        bool               headerOnly
     )
     {
         return std::make_unique<DummySection<E>>(
             fileName,
             title,
             log,
-            headerOnly
+            headerOnly,
+            true,
+            true
         );
     }
 
@@ -80,11 +82,21 @@ TEST_F(TestBeginEndFile, addSection)
 
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "first", nullptr)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "first",
+            nullptr,
+            false
+        )
     );
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "second", nullptr)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "second",
+            nullptr,
+            false
+        )
     );
 
     const auto &sections = TestBeginEndReaderUtils::getSections(reader);
@@ -101,7 +113,12 @@ TEST_F(TestBeginEndFile, addSectionDuplicate)
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "first", nullptr)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "first",
+            nullptr,
+            false
+        )
     );
 
     expectInternalException(
@@ -112,7 +129,8 @@ TEST_F(TestBeginEndFile, addSectionDuplicate)
                 makeSection<ExceptionType::InternalError>(
                     _fileName,
                     "first",
-                    nullptr
+                    nullptr,
+                    false
                 )
             );
         },
@@ -140,7 +158,8 @@ TEST_F(TestBeginEndFile, addSectionAfterPossibleSectionName)
                 makeSection<ExceptionType::InternalError>(
                     _fileName,
                     "first",
-                    nullptr
+                    nullptr,
+                    false
                 )
             );
         },
@@ -157,7 +176,12 @@ TEST_F(TestBeginEndFile, addPossibleSectionNameDuplicate)
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "first", nullptr)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "first",
+            nullptr,
+            false
+        )
     );
 
     EXPECT_NO_THROW(
@@ -185,14 +209,20 @@ TEST_F(TestBeginEndFile, determineSection)
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "first", nullptr)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "first",
+            nullptr,
+            false
+        )
     );
     TestBeginEndReaderUtils::addSection(
         reader,
         makeSection<ExceptionType::InternalError>(
             _fileName,
             "with_underscore",
-            nullptr
+            nullptr,
+            false
         )
     );
 
@@ -216,7 +246,12 @@ TEST_F(TestBeginEndFile, determineSectionErrors)
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "first", nullptr)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "first",
+            nullptr,
+            false
+        )
     );
     TestBeginEndReaderUtils::addPossibleSectionName(reader, "possible");
 
@@ -258,15 +293,30 @@ TEST_F(TestBeginEndFile, deleteSection)
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "first", nullptr)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "first",
+            nullptr,
+            false
+        )
     );
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "second", nullptr)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "second",
+            nullptr,
+            false
+        )
     );
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "third", nullptr)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "third",
+            nullptr,
+            false
+        )
     );
 
     auto *section =
@@ -291,7 +341,8 @@ TEST_F(TestBeginEndFile, readFileDoesNotExist)
         makeSection<ExceptionType::InternalError>(
             "doesNotExist.txt",
             "first",
-            nullptr
+            nullptr,
+            false
         )
     );
 
@@ -311,7 +362,12 @@ TEST_F(TestBeginEndFile, readEmptyAndCommentOnlyFile)
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "first", &log)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "first",
+            &log,
+            false
+        )
     );
 
     EXPECT_NO_THROW(reader.read());
@@ -342,15 +398,30 @@ TEST_F(TestBeginEndFile, readProcessesSectionsInFileOrder)
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "first", &log)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "first",
+            &log,
+            false
+        )
     );
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "second", &log)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "second",
+            &log,
+            false
+        )
     );
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "third", &log)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "third",
+            &log,
+            false
+        )
     );
 
     EXPECT_NO_THROW(reader.read());
@@ -396,7 +467,12 @@ TEST_F(TestBeginEndFile, readHeaderOnlySection)
     );
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "multi", &log)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "multi",
+            &log,
+            false
+        )
     );
 
     EXPECT_NO_THROW(reader.read());
@@ -422,7 +498,12 @@ TEST_F(TestBeginEndFile, readDuplicateSection)
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "first", &log)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "first",
+            &log,
+            false
+        )
     );
 
     EXPECT_THROW_MSG(
@@ -447,7 +528,12 @@ TEST_F(TestBeginEndFile, readUnknownSection)
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "first", nullptr)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "first",
+            nullptr,
+            false
+        )
     );
 
     EXPECT_THROW_MSG(
@@ -487,7 +573,12 @@ TEST_F(TestBeginEndFile, readSectionWithoutEnd)
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addSection(
         reader,
-        makeSection<ExceptionType::InternalError>(_fileName, "first", nullptr)
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "first",
+            nullptr,
+            false
+        )
     );
 
     EXPECT_THROW_MSG(

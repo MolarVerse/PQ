@@ -27,13 +27,9 @@
 
 #include <memory>
 #include <string>
-#include <vector>
 
-#include "exceptionTypes.hpp"
 #include "fileSettings.hpp"
 #include "forceFieldNonCoulomb.hpp"
-#include "input/common/beginEndReader.hpp"
-#include "input/common/beginEndSection.hpp"
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
 #include "parameterFileReader.hpp"
@@ -87,50 +83,5 @@ inline void TestParameterFileReader::SetUp()
             _engine->getForceField().get()
         );
 }
-
-struct TestBeginEndReaderUtils
-{
-    static const std::vector<std::unique_ptr<
-        input::BeginEndSection<ExceptionType::ParameterFileError>>> &
-    getSections(
-        input::BeginEndReader<ExceptionType::ParameterFileError> &reader
-    )
-    {
-        return reader._sections;
-    }
-
-    static void addSection(
-        input::BeginEndReader<ExceptionType::ParameterFileError> &reader,
-        std::unique_ptr<
-            input::BeginEndSection<ExceptionType::ParameterFileError>> section
-    )
-    {
-        reader._addSection(std::move(section));
-    }
-
-    static void addPossibleSectionName(
-        input::BeginEndReader<ExceptionType::ParameterFileError> &reader,
-        const std::string                                        &sectionName
-    )
-    {
-        reader._addPossibleSectionName(sectionName);
-    }
-
-    static input::BeginEndSection<ExceptionType::ParameterFileError> *determineSection(
-        input::BeginEndReader<ExceptionType::ParameterFileError> &reader,
-        const std::vector<std::string>                           &keywords
-    )
-    {
-        return reader._determineSection(keywords);
-    }
-
-    static void deleteSection(
-        input::BeginEndReader<ExceptionType::ParameterFileError>  &reader,
-        input::BeginEndSection<ExceptionType::ParameterFileError> *section
-    )
-    {
-        reader._deleteSection(section);
-    }
-};
 
 #endif   // TESTS__INCLUDE__INPUT__TEST_PARAMETER_FILE_READER_HPP

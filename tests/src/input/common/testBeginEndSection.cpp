@@ -153,7 +153,8 @@ TEST_F(TestBeginEndFile, baseProcessSection)
  */
 TEST_F(TestBeginEndFile, endedNormally)
 {
-    DummySection<ExceptionType::InternalError> section(_fileName, "dummy");
+    DummySection<ExceptionType::InternalError>
+        section(_fileName, "dummy", nullptr, false, true, true);
 
     EXPECT_NO_THROW(TestBeginEndSectionUtils::endedNormally(section, true));
     EXPECT_THROW_MSG(
@@ -179,12 +180,9 @@ TEST_F(TestBeginEndFile, processSkipsCommentsAndBlankLines)
         "should not be read\n"
     );
 
-    std::vector<std::string>                   log;
-    DummySection<ExceptionType::InternalError> section(
-        _fileName,
-        "dummy",
-        &log
-    );
+    std::vector<std::string> log;
+    DummySection<ExceptionType::InternalError>
+        section(_fileName, "dummy", &log, false, true, true);
 
     std::fstream file(_fileName.c_str());
     const auto   header = readHeader(file);
@@ -215,12 +213,9 @@ TEST_F(TestBeginEndFile, processWithoutEnd)
 {
     _write("dummy\n1 2\n");
 
-    std::vector<std::string>                   log;
-    DummySection<ExceptionType::InternalError> section(
-        _fileName,
-        "dummy",
-        &log
-    );
+    std::vector<std::string> log;
+    DummySection<ExceptionType::InternalError>
+        section(_fileName, "dummy", &log, false, true, true);
 
     std::fstream file(_fileName.c_str());
     const auto   header = readHeader(file);
@@ -244,7 +239,7 @@ TEST_F(TestBeginEndFile, processHeaderOnlySection)
 
     std::vector<std::string> log;
     DummySection<ExceptionType::InternalError>
-        section(_fileName, "dummy", &log, true);
+        section(_fileName, "dummy", &log, true, true, true);
 
     std::fstream file(_fileName.c_str());
     const auto   header         = readHeader(file);

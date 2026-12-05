@@ -36,10 +36,11 @@
 #include "improperDihedralSection.hpp"
 #include "input/common/beginEndSection.hpp"
 #include "jCouplingSection.hpp"
+#include "testBeginEnd.hpp"
 #include "throwWithMessage.hpp"
 
 /**
- * @brief tests full process function TODO: think of a clever way to test this
+ * @brief tests full process function
  *
  */
 TEST_F(TestParameterFileSection, processParameterSection)

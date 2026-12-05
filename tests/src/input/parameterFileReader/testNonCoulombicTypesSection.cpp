@@ -31,6 +31,7 @@
 #include "nonCoulombicsSection.hpp"
 #include "potentialSettings.hpp"
 #include "strongTypes.hpp"
+#include "testBeginEnd.hpp"
 #include "testNonCoulombPairUtils.hpp"
 #include "testParameterFileSection.hpp"
 #include "throwWithMessage.hpp"
@@ -42,27 +43,45 @@ struct TestNonCoulombicsSectionUtils : public TestBeginEndSectionUtils
         input::parameterFile::NonCoulombicsSection &section,
         const std::vector<std::string>             &lineElements,
         size_t                                      lineNumber
-    )
-    {
-        section._processLJ(lineElements, lineNumber);
-    }
+    );
+
     static void processBuckingham(
         input::parameterFile::NonCoulombicsSection &section,
         const std::vector<std::string>             &lineElements,
         size_t                                      lineNumber
-    )
-    {
-        section._processBuckingham(lineElements, lineNumber);
-    }
+    );
+
     static void processMorse(
         input::parameterFile::NonCoulombicsSection &section,
         const std::vector<std::string>             &lineElements,
         size_t                                      lineNumber
-    )
-    {
-        section._processMorse(lineElements, lineNumber);
-    }
+    );
 };
+
+void TestNonCoulombicsSectionUtils::processLJ(
+    input::parameterFile::NonCoulombicsSection &section,
+    const std::vector<std::string>             &lineElements,
+    size_t                                      lineNumber
+)
+{
+    section._processLJ(lineElements, lineNumber);
+}
+void TestNonCoulombicsSectionUtils::processBuckingham(
+    input::parameterFile::NonCoulombicsSection &section,
+    const std::vector<std::string>             &lineElements,
+    size_t                                      lineNumber
+)
+{
+    section._processBuckingham(lineElements, lineNumber);
+}
+void TestNonCoulombicsSectionUtils::processMorse(
+    input::parameterFile::NonCoulombicsSection &section,
+    const std::vector<std::string>             &lineElements,
+    size_t                                      lineNumber
+)
+{
+    section._processMorse(lineElements, lineNumber);
+}
 
 TEST_F(TestParameterFileSection, processSectionLennardJones)
 {

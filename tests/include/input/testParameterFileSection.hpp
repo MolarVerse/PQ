@@ -29,9 +29,7 @@
 #include <memory>
 #include <string>
 
-#include "exceptionTypes.hpp"
 #include "forceFieldNonCoulomb.hpp"
-#include "input/common/beginEndSection.hpp"
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
 
@@ -79,34 +77,5 @@ inline void TestParameterFileSection::TearDown()
 {
     static_cast<void>(std::filesystem::remove(_parameterFileName));
 }
-
-struct TestBeginEndSectionUtils
-{
-    static void processSection(
-        input::BeginEndSection<ExceptionType::ParameterFileError> &section,
-        const std::vector<std::string>                            &lineElements,
-        size_t                                                     lineNumber
-    )
-    {
-        section._processSection(lineElements, lineNumber);
-    }
-
-    static void processHeader(
-        input::BeginEndSection<ExceptionType::ParameterFileError> &section,
-        const std::vector<std::string>                            &lineElements,
-        size_t                                                     lineNumber
-    )
-    {
-        section._processHeader(lineElements, lineNumber);
-    }
-
-    static void endedNormally(
-        input::BeginEndSection<ExceptionType::ParameterFileError> &section,
-        bool                                                       endedNormally
-    )
-    {
-        section._endedNormally(endedNormally);
-    }
-};
 
 #endif   // TESTS__INCLUDE__INPUT__TEST_PARAMETER_FILE_SECTION_HPP
