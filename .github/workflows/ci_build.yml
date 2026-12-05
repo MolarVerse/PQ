@@ -473,7 +473,8 @@ jobs:
             -DFETCHCONTENT_SOURCE_DIR_EIGEN="$HOME/eigen-src"
           cmake --build build --parallel "$(nproc)" --target PQ \
             testH5mdOutput testH5mdOutputContent testHdf5Wrapper testOutputFilesSetup \
-            testOutputParser testOutputFileSettings testEngineOutputFrames
+            testOutputParser testOutputFileSettings testEngineOutputFrames \
+            testH5mdLayout
 
       - name: Run the H5MD tests
         run: >-
