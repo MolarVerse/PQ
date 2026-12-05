@@ -42,7 +42,7 @@
 #include <vector>
 
 #include "settings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>

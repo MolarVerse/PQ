@@ -29,7 +29,7 @@
 #include "physicalData.hpp"
 #include "ringPolymerEnergyOutput.hpp"
 #include "testOutputBase.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 class TestRingPolymerEnergyOutput : public testing::Test
 {

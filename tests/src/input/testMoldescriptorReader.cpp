@@ -34,7 +34,7 @@
 #include "simulationBox.hpp"
 #include "testMoldesctripotReader.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests constructor of input::molDescriptor::MoldescriptorReader

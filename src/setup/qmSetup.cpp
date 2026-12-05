@@ -33,7 +33,7 @@
 #include "qmCapableEngine.hpp"
 #include "qmSettings.hpp"
 #include "stdoutOutput.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace setup
 {

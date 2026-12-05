@@ -37,7 +37,7 @@
 #include "moleculeType.hpp"
 #include "potentialBruteForce.hpp"
 #include "potentialSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @class TestGuffDatReader

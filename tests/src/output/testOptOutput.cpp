@@ -29,7 +29,7 @@
 #include "optOutput.hpp"
 #include "steepestDescent.hpp"
 #include "testOutputBase.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST(TestOptOutput, writeProducesStepAndAllConvergenceColumns)
 {

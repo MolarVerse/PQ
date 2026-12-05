@@ -31,7 +31,7 @@
 
 #include "settings.hpp"
 #include "strongTypes.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>

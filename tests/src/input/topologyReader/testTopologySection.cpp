@@ -28,7 +28,7 @@
 #include "exceptions.hpp"
 #include "shakeSection.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests full process function
