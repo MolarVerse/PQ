@@ -200,7 +200,7 @@ TEST_F(TestTopologyReader, determineAllSections)
     check("impropers", typeid(input::topology::ImproperDihedralSection));
     check("j-couplings", typeid(input::topology::JCouplingSection));
     check(
-        "Distance-Constraints",
+        "Dist-Constraints",
         typeid(input::topology::DistanceConstraintsSection)
     );
 }
