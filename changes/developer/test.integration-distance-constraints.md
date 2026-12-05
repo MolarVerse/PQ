@@ -1,0 +1,1 @@
+- Add integration tests for the distance constraints in MM-MD: one O-H pair with a `DIST_CONSTRAINTS` restraint is compared with a model of the run (frames and both restraint energies); also nothing between the bounds, off by default and invalid lines refused.
