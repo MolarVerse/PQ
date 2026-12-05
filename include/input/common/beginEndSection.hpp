@@ -50,10 +50,7 @@ namespace input
         ) const;
 
         [[nodiscard]]
-        virtual bool _isHeaderOnly() const
-        {
-            return false;
-        }
+        virtual bool _isHeaderOnly() const;
 
         INTERNAL_CONST_GETTER(_fileName);
 

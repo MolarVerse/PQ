@@ -61,10 +61,7 @@ namespace input::parameterFile
         ) const override;
 
         [[nodiscard]]
-        bool _isHeaderOnly() const override
-        {
-            return true;
-        }
+        bool _isHeaderOnly() const override;
     };
 
 }   // namespace input::parameterFile

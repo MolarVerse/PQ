@@ -91,7 +91,7 @@ TEST(FileSettingsTest, CollectiveVariablesFileNotSet)
 {
     const FileSettings settings;
     EXPECT_THROW_MSG(
-        [[maybe_unused]] const auto dummy = settings.get_cvFile(),
+        static_cast<void>(settings.get_cvFile()),
         exc::SettingsException,
         "CollectiveVariablesFile: Setting value is not set and no default is "
         "available."

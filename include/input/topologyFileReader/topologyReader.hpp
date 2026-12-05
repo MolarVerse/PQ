@@ -57,7 +57,7 @@ namespace input::topology
 
     void readTopologyFile(
         const Settings           &settings,
-        molsys::SimulationBox    &simBox,
+        molsys::SimulationBox    &simulationBox,
         ff::ForceField           *forceField,
         constraints::Constraints *constraints,
         out::LogOutput           &logOutput
@@ -79,7 +79,7 @@ namespace input::topology
        public:
         explicit TopologyReader(
             const std::string        &filename,
-            molsys::SimulationBox    &simBox,
+            molsys::SimulationBox    &simulationBox,
             ff::ForceField           *forceField,
             constraints::Constraints *constraints
         );

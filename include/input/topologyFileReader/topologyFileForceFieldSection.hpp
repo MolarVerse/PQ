@@ -34,7 +34,7 @@ namespace input::topology
        public:
         TopologyFileForceFieldSection(
             std::string            fileName,
-            molsys::SimulationBox &simBox,
+            molsys::SimulationBox &simulationBox,
             ff::ForceField        &forceField
         );
 

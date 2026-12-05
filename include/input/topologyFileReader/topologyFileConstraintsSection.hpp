@@ -34,7 +34,7 @@ namespace input::topology
        public:
         TopologyFileConstraintsSection(
             std::string               fileName,
-            molsys::SimulationBox    &simBox,
+            molsys::SimulationBox    &simulationBox,
             constraints::Constraints &constraints
         );
 

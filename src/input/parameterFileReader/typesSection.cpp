@@ -124,4 +124,11 @@ namespace input::parameterFile
         _potentialSettings->set_scale14VDWByUser(scaleVanDerWaals);
     }
 
+    /**
+     * @brief Indicates whether the section is header only
+     *
+     * @return true if the section is header only, false otherwise
+     */
+    bool TypesSection::_isHeaderOnly() const { return true; }
+
 }   // namespace input::parameterFile

@@ -133,6 +133,17 @@ namespace input
         }
     }
 
+    /**
+     * @brief Indicates whether the section is header only
+     *
+     * @return true if the section is header only, false otherwise
+     */
+    template <ExceptionType Exception>
+    bool BeginEndSection<Exception>::_isHeaderOnly() const
+    {
+        return false;
+    }
+
     template class BeginEndSection<ExceptionType::ParameterFileError>;
     template class BeginEndSection<ExceptionType::TopologyError>;
     template class BeginEndSection<ExceptionType::InternalError>;

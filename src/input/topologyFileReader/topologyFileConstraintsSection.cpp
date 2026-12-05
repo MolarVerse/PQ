@@ -8,16 +8,16 @@ namespace input::topology
      * @brief Constructor for TopologyFileConstraintsSection class
      *
      * @param fileName Name of the topology file
-     * @param simBox Reference to the simulation box
+     * @param simulationBox Reference to the simulation box
      * @param constraints Reference to the constraints
      */
     TopologyFileConstraintsSection::TopologyFileConstraintsSection(
         std::string               fileName,
-        molsys::SimulationBox    &simBox,
+        molsys::SimulationBox    &simulationBox,
         constraints::Constraints &constraints
     )
         : BeginEndSection<ExceptionType::TopologyError>(std::move(fileName)),
-          _simulationBox(simBox),
+          _simulationBox(simulationBox),
           _constraints(constraints)
     {
     }

@@ -68,74 +68,110 @@ class DummySection : public TestSection<T>
         bool                      headerOnly      = false,
         bool                      overrideHeader  = true,
         bool                      overrideSection = true
-    )
-        : TestSection<T>(fileName),
-          title(std::move(title)),
-          log(log),
-          headerOnly(headerOnly),
-          overrideHeader(overrideHeader),
-          overrideSection(overrideSection)
-    {
-    }
+    );
 
     [[nodiscard]]
-    std::string getTitle() const override
-    {
-        return title;
-    }
+    std::string getTitle() const override;
 
    protected:
     [[nodiscard]]
-    bool _isHeaderOnly() const override
-    {
-        return headerOnly;
-    }
+    bool _isHeaderOnly() const override;
 
     void _processHeader(
         const std::vector<std::string> &lineElements,
         size_t                          lineNumber
-    ) const override
-    {
-        if (!overrideHeader)
-        {
-            TestSection<T>::_processHeader(lineElements, lineNumber);
-            return;
-        }
-        _log("header", lineElements);
-    }
+    ) const override;
 
     void _processSection(
         const std::vector<std::string> &lineElements,
         size_t                          lineNumber
-    ) const override
-    {
-        if (!overrideSection)
-        {
-            TestSection<T>::_processSection(lineElements, lineNumber);
-            return;
-        }
-        _log("line", lineElements);
-    }
+    ) const override;
 
    private:
     void _log(
         const std::string              &kind,
         const std::vector<std::string> &lineElements
-    ) const
-    {
-        if (log == nullptr)
-        {
-            return;
-        }
-
-        auto entry = title + ":" + kind + ":";
-        for (const auto &element : lineElements)
-        {
-            entry += " " + element;
-        }
-        log->push_back(entry);
-    }
+    ) const;
 };
+
+template <ExceptionType T>
+DummySection<T>::DummySection(
+    const std::string        &fileName,
+    std::string               title,
+    std::vector<std::string> *log,
+    bool                      headerOnly,
+    bool                      overrideHeader,
+    bool                      overrideSection
+)
+    : TestSection<T>(fileName),
+      title(std::move(title)),
+      log(log),
+      headerOnly(headerOnly),
+      overrideHeader(overrideHeader),
+      overrideSection(overrideSection)
+{
+}
+
+template <ExceptionType T>
+[[nodiscard]]
+std::string DummySection<T>::getTitle() const
+{
+    return title;
+}
+
+template <ExceptionType T>
+[[nodiscard]]
+bool DummySection<T>::_isHeaderOnly() const
+{
+    return headerOnly;
+}
+
+template <ExceptionType T>
+void DummySection<T>::_processHeader(
+    const std::vector<std::string> &lineElements,
+    size_t                          lineNumber
+) const
+{
+    if (!overrideHeader)
+    {
+        TestSection<T>::_processHeader(lineElements, lineNumber);
+        return;
+    }
+    _log("header", lineElements);
+}
+
+template <ExceptionType T>
+void DummySection<T>::_processSection(
+    const std::vector<std::string> &lineElements,
+    size_t                          lineNumber
+) const
+{
+    if (!overrideSection)
+    {
+        TestSection<T>::_processSection(lineElements, lineNumber);
+        return;
+    }
+    _log("line", lineElements);
+}
+
+template <ExceptionType T>
+void DummySection<T>::_log(
+    const std::string              &kind,
+    const std::vector<std::string> &lineElements
+) const
+{
+    if (log == nullptr)
+    {
+        return;
+    }
+
+    auto entry = title + ":" + kind + ":";
+    for (const auto &element : lineElements)
+    {
+        entry += " " + element;
+    }
+    log->push_back(entry);
+}
 
 /**
  * @class TestBeginEndFile
@@ -147,64 +183,96 @@ class TestBeginEndFile : public ::testing::Test
    protected:
     std::string _fileName = "beginEndTest.txt";
 
-    void TearDown() override
-    {
-        static_cast<void>(std::filesystem::remove(_fileName));
-    }
+    void TearDown() override;
 
-    void _write(const std::string &content) const
-    {
-        std::ofstream outputStream(_fileName.c_str());
-        outputStream << content;
-    }
+    void _write(const std::string &content) const;
 };
+
+inline void TestBeginEndFile::TearDown()
+{
+    static_cast<void>(std::filesystem::remove(_fileName));
+}
+
+inline void TestBeginEndFile::_write(const std::string &content) const
+{
+    std::ofstream outputStream(_fileName.c_str());
+    outputStream << content;
+}
 
 struct TestBeginEndReaderUtils
 {
     template <ExceptionType T>
     static const std::vector<std::unique_ptr<TestSection<T>>> &getSections(
         input::BeginEndReader<T> &reader
-    )
-    {
-        return reader._sections;
-    }
+    );
 
     template <ExceptionType T>
     static void addSection(
         input::BeginEndReader<T>       &reader,
         std::unique_ptr<TestSection<T>> section
-    )
-    {
-        reader._addSection(std::move(section));
-    }
+    );
 
     template <ExceptionType T>
     static void addPossibleSectionName(
         input::BeginEndReader<T> &reader,
         const std::string        &sectionName
-    )
-    {
-        reader._addPossibleSectionName(sectionName);
-    }
+    );
 
     template <ExceptionType T>
     static TestSection<T> *determineSection(
         input::BeginEndReader<T>       &reader,
         const std::vector<std::string> &keywords
-    )
-    {
-        return reader._determineSection(keywords);
-    }
+    );
 
     template <ExceptionType T>
     static void deleteSection(
         input::BeginEndReader<T> &reader,
         const TestSection<T>     *section
-    )
-    {
-        reader._deleteSection(section);
-    }
+    );
 };
+
+template <ExceptionType T>
+const std::vector<std::unique_ptr<TestSection<T>>> &TestBeginEndReaderUtils::
+    getSections(input::BeginEndReader<T> &reader)
+{
+    return reader._sections;
+}
+
+template <ExceptionType T>
+void TestBeginEndReaderUtils::addSection(
+    input::BeginEndReader<T>       &reader,
+    std::unique_ptr<TestSection<T>> section
+)
+{
+    reader._addSection(std::move(section));
+}
+
+template <ExceptionType T>
+void TestBeginEndReaderUtils::addPossibleSectionName(
+    input::BeginEndReader<T> &reader,
+    const std::string        &sectionName
+)
+{
+    reader._addPossibleSectionName(sectionName);
+}
+
+template <ExceptionType T>
+TestSection<T> *TestBeginEndReaderUtils::determineSection(
+    input::BeginEndReader<T>       &reader,
+    const std::vector<std::string> &keywords
+)
+{
+    return reader._determineSection(keywords);
+}
+
+template <ExceptionType T>
+void TestBeginEndReaderUtils::deleteSection(
+    input::BeginEndReader<T> &reader,
+    const TestSection<T>     *section
+)
+{
+    reader._deleteSection(section);
+}
 
 struct TestBeginEndSectionUtils
 {
@@ -213,26 +281,46 @@ struct TestBeginEndSectionUtils
         TestSection<T>                 &section,
         const std::vector<std::string> &lineElements,
         size_t                          lineNumber
-    )
-    {
-        section._processSection(lineElements, lineNumber);
-    }
+    );
 
     template <ExceptionType T>
     static void processHeader(
         TestSection<T>                 &section,
         const std::vector<std::string> &lineElements,
         size_t                          lineNumber
-    )
-    {
-        section._processHeader(lineElements, lineNumber);
-    }
+    );
 
     template <ExceptionType T>
-    static void endedNormally(TestSection<T> &section, bool endedNormally)
-    {
-        section._endedNormally(endedNormally);
-    }
+    static void endedNormally(TestSection<T> &section, bool endedNormally);
 };
+
+template <ExceptionType T>
+void TestBeginEndSectionUtils::processSection(
+    TestSection<T>                 &section,
+    const std::vector<std::string> &lineElements,
+    size_t                          lineNumber
+)
+{
+    section._processSection(lineElements, lineNumber);
+}
+
+template <ExceptionType T>
+void TestBeginEndSectionUtils::processHeader(
+    TestSection<T>                 &section,
+    const std::vector<std::string> &lineElements,
+    size_t                          lineNumber
+)
+{
+    section._processHeader(lineElements, lineNumber);
+}
+
+template <ExceptionType T>
+void TestBeginEndSectionUtils::endedNormally(
+    TestSection<T> &section,
+    bool            endedNormally
+)
+{
+    section._endedNormally(endedNormally);
+}
 
 #endif   // TESTS__INCLUDE__INPUT__TEST_BEGIN_END_HPP
