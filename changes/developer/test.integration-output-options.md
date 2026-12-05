@@ -1,1 +1,0 @@
-- Add integration tests for the output options on the cgo system: `output_freq` (every n-th step, the interval averages of the energy and momentum files, the dry run with 0), `overwrite_output`, custom and default file names, `include_output_metadata` and `async_output`, each compared with a plain run of the same input.
