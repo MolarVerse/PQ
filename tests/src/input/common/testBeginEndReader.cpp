@@ -33,14 +33,12 @@
 
 namespace
 {
-    using Log = std::vector<std::string>;
-
     template <ExceptionType E>
     std::unique_ptr<TestSection<E>> makeSection(
-        const std::string &fileName,
-        const std::string &title,
-        Log               *log,
-        bool               headerOnly
+        const std::string        &fileName,
+        const std::string        &title,
+        std::vector<std::string> *log,
+        bool                      headerOnly
     )
     {
         return std::make_unique<DummySection<E>>(
@@ -358,7 +356,7 @@ TEST_F(TestBeginEndFile, readEmptyAndCommentOnlyFile)
 {
     _write("\n   \n# only a comment\n  # another one\n");
 
-    Log                                      log;
+    std::vector<std::string>                 log;
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addSection(
         reader,
@@ -394,7 +392,7 @@ TEST_F(TestBeginEndFile, readProcessesSectionsInFileOrder)
         "end\n"
     );
 
-    Log                                      log;
+    std::vector<std::string>                 log;
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addSection(
         reader,
@@ -454,7 +452,7 @@ TEST_F(TestBeginEndFile, readHeaderOnlySection)
         "end\n"
     );
 
-    Log                                      log;
+    std::vector<std::string>                 log;
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addSection(
         reader,
@@ -494,7 +492,7 @@ TEST_F(TestBeginEndFile, readDuplicateSection)
 {
     _write("first\n1\nend\nfirst\n2\nend\n");
 
-    Log                                      log;
+    std::vector<std::string>                 log;
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addSection(
         reader,

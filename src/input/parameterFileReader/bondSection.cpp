@@ -35,6 +35,7 @@ namespace input::parameterFile
     /**
      * @brief constructs a BondSection object with the given force field
      *
+     * @param fileName Name of the parameter file being processed
      * @param forceField Reference to the force field object where bond types
      * will be added
      */
@@ -70,8 +71,6 @@ namespace input::parameterFile
      *
      * @param lineElements
      * @param lineNumber the line number in the parameter file being processed
-     * @param processData Reference to the ParamterFileProcessData object used
-     * to store processed parameter file data
      *
      * is not 3
      * @throw exc::ParameterFileException if equilibrium distance is

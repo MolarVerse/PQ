@@ -84,8 +84,8 @@ namespace input
      */
     template <ExceptionType Exception>
     void BeginEndSection<Exception>::_processSection(
-        const std::vector<std::string> & /*lineElements*/,
-        size_t /*lineNumber*/
+        [[maybe_unused]] const std::vector<std::string> &lineElements,
+        [[maybe_unused]] size_t                          lineNumber
     ) const
     {
         if (!_isHeaderOnly())
@@ -101,7 +101,6 @@ namespace input
      * @brief Throws a critical exception if the section did not end normally
      *
      * @param endedNormally Indicates whether the section ended normally
-     * @param fileName Name of the file being processed
      *
      * @throws exc::CriticalException<Exception> if the section ended abnormally
      */
@@ -122,7 +121,6 @@ namespace input
      *
      * @param lineElements Elements of the current line
      * @param lineNumber Current line number
-     * @param fileName Name of the file being processed
      *
      * @return false implies that this is not a header only section
      * @return true implies that this is a header only section

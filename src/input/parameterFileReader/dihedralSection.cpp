@@ -34,6 +34,7 @@ namespace input::parameterFile
     /**
      * @brief constructs a DihedralSection with the given force field
      *
+     * @param fileName Name of the parameter file being processed
      * @param forceField pointer to the force field to which dihedral types will
      * be added
      */

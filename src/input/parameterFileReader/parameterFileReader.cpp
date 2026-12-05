@@ -45,7 +45,14 @@ namespace input::parameterFile
      * @details initializes file pointer _fp with filename and adds all
      * parameter file sections to _parameterFileSections
      *
-     * @param filename
+     * @param filename Name of the parameter file
+     * @param potentialSettings Settings that the types section writes to
+     * @param forceFieldNonCoulomb Non Coulomb potential that the non coulombics
+     * section fills; if it is a null pointer the section is only accepted and
+     * not read
+     * @param forceField Force field that the bond, angle, dihedral, improper
+     * dihedral and J coupling sections fill; if it is a null pointer these
+     * sections are only accepted and not read
      */
     ParameterFileReader::ParameterFileReader(
         const std::string         &filename,
@@ -102,8 +109,10 @@ namespace input::parameterFile
      *
      * @param settings Reference to the Settings object containing simulation
      * configuration
-     * @param processData Reference to the ParamterFileProcessData object used
-     * to store processed parameter file data
+     * @param forceFieldNonCoulomb Non Coulomb potential that the file fills, a
+     * null pointer if it is not needed
+     * @param forceField Force field that the file fills, a null pointer if it
+     * is not needed
      * @param logOutput Reference to the LogOutput object used for logging read
      * operations
      */

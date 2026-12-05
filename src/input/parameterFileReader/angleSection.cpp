@@ -71,8 +71,6 @@ namespace input::parameterFile
      *
      * @param lineElements
      * @param lineNumber the line number in the parameter file being processed
-     * @param processData Reference to the ParamterFileProcessData object used
-     * to store processed parameter file data
      *
      * @throw exc::ParameterFileException if number of elements in line
      * is not 3

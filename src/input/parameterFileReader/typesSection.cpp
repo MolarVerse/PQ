@@ -34,6 +34,7 @@ namespace input::parameterFile
      * @brief Constructs a TypesSection with the given PotentialSettings
      * reference
      *
+     * @param fileName Name of the parameter file being processed
      * @param potentialSettings Reference to the PotentialSettings object
      */
     TypesSection::TypesSection(
@@ -65,7 +66,6 @@ namespace input::parameterFile
      * @param lineElements
      * @param lineNumber the line number in the parameter file being processed
      * to store processed parameter file data
-     * @param fileName the name of the parameter file being processed
      *
      * @throw exc::ParameterFileException if number of elements in line
      * is not 8
