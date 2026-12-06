@@ -31,13 +31,35 @@
 
 namespace input::parameterFile
 {
+    /**
+     * @brief constructs a JCouplingSection object
+     *
+     * @param fileName the name of the parameter file
+     * @param forceField reference to the ForceFieldClass object
+     */
+    JCouplingSection::JCouplingSection(
+        std::string     fileName,
+        ff::ForceField &forceField
+    )
+        : BeginEndSection<ExceptionType::ParameterFileError>(std::move(fileName)
+          ),
+          _forceField(forceField)
+    {
+    }
 
     /**
      * @brief returns the keyword of the j-coupling section
      *
      * @return "j-couplings"
      */
-    std::string JCouplingSection::keyword() { return "j_couplings"; }
+    std::string JCouplingSection::getTitle() const { return _title; }
+
+    /**
+     * @brief returns the keyword of the j-coupling section (static version)
+     *
+     * @return "j_couplings"
+     */
+    std::string JCouplingSection::getTitleStatic() { return _title; }
 
     /**
      * @brief processes one line of the j-coupling section of the parameter file
@@ -71,17 +93,14 @@ namespace input::parameterFile
      *
      * @param lineElements
      * @param lineNumber the line number in the parameter file being processed
-     * @param processData Reference to the ParamterFileProcessData object used
-     * to store processed parameter file data
      *
      * @throw ParameterFileException if number of elements in line
      * is not 7 or 8
      */
-    void JCouplingSection::processSection(
-        std::vector<std::string> &lineElements,
-        size_t                    lineNumber,
-        ParamterFileProcessData  &processData
-    )
+    void JCouplingSection::_processSection(
+        const std::vector<std::string> &lineElements,
+        size_t                          lineNumber
+    ) const
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
         if (lineElements.size() != 7 && lineElements.size() != 8)
@@ -137,20 +156,7 @@ namespace input::parameterFile
         jCouplingType.setUpperSymmetry(upperSymmetry);
         jCouplingType.setLowerSymmetry(lowerSymmetry);
 
-        processData.forceField->addJCouplingType(jCouplingType);
-    }
-
-    /**
-     * @brief processes the header of the section, not implemented yet
-     */
-    void JCouplingSection::processHeader(
-        std::vector<std::string> & /*lineElements*/,
-        size_t /*lineNumber*/,
-        ParamterFileProcessData & /*processData*/
-    )
-    {
-        // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/905
-        // implement processHeader
+        _forceField->addJCouplingType(jCouplingType);
     }
 
 }   // namespace input::parameterFile

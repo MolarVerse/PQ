@@ -49,8 +49,6 @@ namespace input::topology
      *
      * @param lineElements
      * @param lineNumber the line number in the topology file being processed
-     * @param data Reference to the TopologyProcessData object that holds the
-     * simulation box, constraints, and force field information.
      *
      * @throws exc::TopologyException if number of elements in line is
      * not 5 or 6
@@ -58,11 +56,10 @@ namespace input::topology
      * (=same atoms)
      * @throws exc::TopologyException if sixth element is not a '*'
      */
-    void DihedralSection::processSection(
-        std::vector<std::string> &lineElements,
-        size_t                    lineNumber,
-        TopologyProcessData      &data
-    )
+    void DihedralSection::_processSection(
+        const std::vector<std::string> &lineElements,
+        size_t                          lineNumber
+    ) const
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
         if (lineElements.size() != 5 && lineElements.size() != 6)
@@ -123,12 +120,12 @@ namespace input::topology
             );
         }
 
-        auto &simBox = data.simulationBox;
+        auto &simBox = _get_simulationBox();
 
-        const auto [mol1, idx1] = simBox->findMoleculeByGlobalAtomIndex(atom1);
-        const auto [mol2, idx2] = simBox->findMoleculeByGlobalAtomIndex(atom2);
-        const auto [mol3, idx3] = simBox->findMoleculeByGlobalAtomIndex(atom3);
-        const auto [mol4, idx4] = simBox->findMoleculeByGlobalAtomIndex(atom4);
+        const auto [mol1, idx1] = simBox.findMoleculeByGlobalAtomIndex(atom1);
+        const auto [mol2, idx2] = simBox.findMoleculeByGlobalAtomIndex(atom2);
+        const auto [mol3, idx3] = simBox.findMoleculeByGlobalAtomIndex(atom3);
+        const auto [mol4, idx4] = simBox.findMoleculeByGlobalAtomIndex(atom4);
 
         const auto mols     = {mol1, mol2, mol3, mol4};
         const auto atomIdxs = {idx1, idx2, idx3, idx4};
@@ -136,7 +133,7 @@ namespace input::topology
         auto dihedralFF = ff::DihedralForceField(mols, atomIdxs, dihedralType);
         dihedralFF.setIsLinker(isLinker);
 
-        data.forceField->addDihedral(dihedralFF);
+        _get_forceField().addDihedral(dihedralFF);
     }
 
     /**
@@ -144,32 +141,13 @@ namespace input::topology
      *
      * @return "dihedrals"
      */
-    std::string DihedralSection::keyword() { return "dihedrals"; }
+    std::string DihedralSection::getTitle() const { return _title; }
 
     /**
-     * @brief checks if dihedral sections ends normally
+     * @brief returns the static keyword of the dihedral section
      *
-     * @param endedNormal
-     * @param lineNumber the line number in the topology file being processed
-     *
-     * @throws exc::TopologyException if endedNormal is false
+     * @return "dihedrals"
      */
-    void DihedralSection::endedNormally(
-        bool   endedNormal,
-        size_t lineNumber
-    ) const
-    {
-        if (!endedNormal)
-        {
-            throw exc::TopologyException(
-                std::format(
-                    "Topology file dihedral section at line {} - no end of "
-                    "section "
-                    "found!",
-                    lineNumber
-                )
-            );
-        }
-    }
+    std::string DihedralSection::getTitleStatic() { return _title; }
 
 }   // namespace input::topology

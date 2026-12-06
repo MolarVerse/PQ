@@ -25,12 +25,14 @@
 
 #include <gtest/gtest.h>
 
+#include <memory>
+#include <string>
+
 #include "fileSettings.hpp"
 #include "forceFieldNonCoulomb.hpp"
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
 #include "parameterFileReader.hpp"
-#include "parameterFileSection.hpp"
 
 /**
  * @class TestParameterFileReader
@@ -45,7 +47,6 @@ class TestParameterFileReader : public ::testing::Test
     std::unique_ptr<engine::Engine> _engine;
     std::unique_ptr<input::parameterFile::ParameterFileReader>
         _parameterFileReader;
-    std::unique_ptr<input::parameterFile::ParamterFileProcessData> _processData;
 
     void SetUp() override;
     void TearDown() override;
@@ -76,13 +77,12 @@ inline void TestParameterFileReader::SetUp()
     );
     _parameterFileReader =
         std::make_unique<input::parameterFile::ParameterFileReader>(
-            "data/parameterFileReader/param.param"
-        );
-    _processData =
-        std::make_unique<input::parameterFile::ParamterFileProcessData>(
-            *_engine->getForceField(),
+            "data/parameterFileReader/param.param",
             _settings.potentialSettings,
-            _engine->getPotential()->getNonCoulombPotential()
+            dynamic_cast<pot::ForceFieldNonCoulomb *>(
+                &_engine->getPotential()->getNonCoulombPotential()
+            ),
+            _engine->getForceField().get()
         );
 
     _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
