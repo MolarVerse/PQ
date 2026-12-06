@@ -36,6 +36,7 @@
     X(GuffDatError)                \
     X(TopologyError)               \
     X(ParameterFileError)          \
+    X(CVFileError)                 \
     X(ManostatError)               \
     X(IntraNonBondedError)         \
     X(ShakeError)                  \

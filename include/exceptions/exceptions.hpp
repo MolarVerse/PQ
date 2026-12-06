@@ -50,6 +50,8 @@ namespace exc
     using ParameterFileException =
         CriticalException<ExceptionType::ParameterFileError>;
 
+    using CVFileException = CriticalException<ExceptionType::CVFileError>;
+
     using ManostatException = CriticalException<ExceptionType::ManostatError>;
 
     using IntraNonBondedException =

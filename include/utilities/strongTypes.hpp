@@ -158,7 +158,7 @@ inline std::string CVLabelTag::toString(const size_t &value)
     return std::format("CVLabel({})", value);
 }
 
-using CVLabel = StrongSizeT<struct CVLabelTag>;
+using CVLabel = StrongString<struct CVLabelTag>;
 
 /**
  * @struct LJParams

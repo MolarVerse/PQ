@@ -1,28 +1,13 @@
 #ifndef CVS__CV__CV_REGISTRY_HPP
 #define CVS__CV__CV_REGISTRY_HPP
 
-#include "cvs/cv/collectiveVariable.hpp"
+#include <unordered_map>
+
+#include "cvs/cv/cvSpec.hpp"
 #include "strongTypes.hpp"
 
 namespace cv
 {
-    /// owning pointer to a CV with value type Q
-    template <typename Q>
-    using CVPtr = std::unique_ptr<CollectiveVariable<Q>>;
-
-    /// a CV of any value type
-    using AnyCV = std::variant<CVPtr<Distance>, CVPtr<Angle>>;
-
-    /**
-     * @brief all CVs of a run, keyed by label
-     *
-     * @details sole owner of the CVs. Biases and the output only observe
-     * them (mstd::ConstRef), so the registry has to outlive everything that
-     * refers to it. unordered_map is node based: references to its elements
-     * stay valid when more CVs are inserted.
-     */
-    using CVRegistry = std::unordered_map<CVLabel, AnyCV>;
-
     /**
      * @brief manager for CV specifications
      *
@@ -33,15 +18,15 @@ namespace cv
     class CVSpecManager
     {
        private:
-        std::unordered_map<CVLabel, AnyCV> specs;
+        std::unordered_map<CVLabel, CVSpec> specs;
 
        public:
-        void addCVSpec(const CVLabel &label, AnyCV spec)
+        void addCVSpec(CVSpec spec)
         {
-            specs.emplace(label, std::move(spec));
+            specs.emplace(spec.label, std::move(spec));
         }
 
-        const AnyCV &getCVSpec(const CVLabel &label) const
+        const CVSpec &getCVSpec(const CVLabel &label) const
         {
             return specs.at(label);
         }

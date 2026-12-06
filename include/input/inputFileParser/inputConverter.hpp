@@ -24,7 +24,6 @@
 #define INPUT__INPUT_FILE_PARSER__INPUT_CONVERTER_HPP
 
 #include <concepts>
-#include <cstdint>
 #include <map>
 #include <mstd/file.hpp>
 #include <mstd/type_traits.hpp>
@@ -33,6 +32,8 @@
 #include <string_view>
 #include <unordered_map>
 #include <vector>
+
+#include "selection.hpp"
 
 class TestInputFileReader;   // forward declaration
 
@@ -262,32 +263,6 @@ namespace input
         static std::string describeDomain(
             const std::vector<Dictionary> &notAllowed
         );
-    };
-
-    /**
-     * @brief Tag type for selections
-     *
-     */
-    struct SelectionTag
-    {
-        std::vector<int> indices;
-
-        /// set if the selection grammar is used: the expression can only be
-        /// resolved once the start/moldescriptor files are known (finalize)
-        std::optional<std::string> expression = std::nullopt;
-    };
-
-    enum class SelectionError : std::uint8_t
-    {
-        None,
-        NeedsPython,
-        InvalidStartIndex,
-        OutOfRangeStartIndex,
-        InvalidEndIndex,
-        OutOfRangeEndIndex,
-        InvalidAtomIndex,
-        OutOfRangeAtomIndex,
-        EmptySelection
     };
 
     /**

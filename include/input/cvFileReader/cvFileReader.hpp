@@ -1,8 +1,8 @@
 #ifndef INPUT__CV_FILE_READER__CV_FILE_READER_HPP
 #define INPUT__CV_FILE_READER__CV_FILE_READER_HPP
 
-#include <fstream>
-#include <string>
+#include "exceptionTypes.hpp"
+#include "input/common/beginEndReader.hpp"
 
 namespace cv
 {
@@ -13,26 +13,10 @@ namespace input::cv
 {
     class CVFileSection;
 
-    class CVFileReader
+    class CVFileReader : public BeginEndReader<ExceptionType::CVFileError>
     {
-       private:
-        std::string   _filename;
-        std::ifstream _fp;
-
-        std::vector<std::unique_ptr<CVFileSection>> _sections;
-
        public:
-        explicit CVFileReader(std::string filename);
-        ~CVFileReader();
-
-        void read(::cv::CVSpecManager &registry);
-
-        [[nodiscard]]
-        CVFileSection *determineSection(
-            const std::vector<std::string> &lineElements
-        );
-
-        void deleteSection(const CVFileSection *section);
+        CVFileReader(std::string filename);
     };
 }   // namespace input::cv
 

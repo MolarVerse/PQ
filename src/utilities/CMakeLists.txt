@@ -5,6 +5,7 @@ add_library(utilities
     strongTypes.cpp
     systemMemory.cpp
     terminalProgressBar.cpp
+    selection.cpp
 )
 
 target_include_directories(utilities
@@ -12,6 +13,7 @@ target_include_directories(utilities
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${PROJECT_SOURCE_DIR}/include/utilities
     ${PROJECT_SOURCE_DIR}/external/progressbar/include
+    ${PROJECT_SOURCE_DIR}/include/enums
 )
 
 target_link_libraries(utilities

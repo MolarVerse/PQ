@@ -28,6 +28,7 @@
 #include <string>
 #include <vector>
 
+#include "enums/cv.hpp"
 #include "unit_types.hpp"
 
 namespace molsys
