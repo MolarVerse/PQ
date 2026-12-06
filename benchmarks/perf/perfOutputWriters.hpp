@@ -149,7 +149,7 @@ namespace benchOutputWriters
         physicalData.set_coulombEnergy(-34.5 * kcal_per_mol);
         physicalData.set_nonCoulombEnergy(7.25 * kcal_per_mol);
         Settings settings;
-        settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+        settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
         perfAllocBegin();
 

@@ -36,8 +36,6 @@
 #include <fstream>
 #include <iostream>
 
-#include "topologySection.hpp"
-
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
 #else
@@ -133,7 +131,7 @@ namespace benchInputReaders
         writeFiles(directory, molecules);
 
         Settings settings;
-        settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+        settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
         settings.timings.set_timeStepByUser(0.5 * fs);
         settings.fileSettings.set_molDescriptorFileByUser(
             (directory / "moldescriptor.dat").string()
@@ -155,12 +153,6 @@ namespace benchInputReaders
 
         engine::MMMDEngine engine(settings);
 
-        auto data = input::topology::TopologyProcessData(
-            engine.get_simulationBox(),
-            engine.get_constraints(),
-            *engine.getForceField()
-        );
-
         for (std::uint64_t i = 0; i < iterations; ++i)
         {
             input::molDescriptor::MoldescriptorReader moldescriptor(
@@ -177,7 +169,9 @@ namespace benchInputReaders
             );
             input::topology::readTopologyFile(
                 settings,
-                data,
+                engine.get_simulationBox(),
+                engine.getForceField().get(),
+                &engine.get_constraints(),
                 engine.getLogOutput()
             );
 

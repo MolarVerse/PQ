@@ -145,10 +145,7 @@ namespace input
             std::make_unique<HessianInputParser>(settings.hessianSettings)
         );
         _parsers.push_back(
-            std::make_unique<IntegratorInputParser>(
-                settings.referenceSettings,
-                settings.generalSettings
-            )
+            std::make_unique<IntegratorInputParser>(settings.generalSettings)
         );
         _parsers.push_back(
             std::make_unique<ManostatInputParser>(settings.manostatSettings)

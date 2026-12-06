@@ -1,7 +1,6 @@
 
 add_library(topologyFileReader
     topologyReader.cpp
-    topologySection.cpp
     shakeSection.cpp
     bondSection.cpp
     angleSection.cpp
@@ -9,6 +8,9 @@ add_library(topologyFileReader
     improperDihedralSection.cpp
     jCouplingSection.cpp
     distanceConstraintsSection.cpp
+
+    topologyFileForceFieldSection.cpp
+    topologyFileConstraintsSection.cpp
 )
 
 target_include_directories(topologyFileReader
@@ -21,6 +23,7 @@ target_link_libraries(topologyFileReader
     forceField
     constraints
     engine
+    commonInput
 )
 
 install(TARGETS topologyFileReader

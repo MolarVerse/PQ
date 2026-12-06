@@ -52,7 +52,7 @@ namespace engine
 
         const auto &outputFileSettings = getSettings().outputFiles;
         writeOutput(
-            getSettings().generalSettings.getJobtype(),
+            getSettings().generalSettings.get_jobType(),
             outputFileSettings
         );
 
@@ -72,7 +72,7 @@ namespace engine
             }
 
             writeOutput(
-                getSettings().generalSettings.getJobtype(),
+                getSettings().generalSettings.get_jobType(),
                 outputFileSettings
             );
             deleteTmpFiles();

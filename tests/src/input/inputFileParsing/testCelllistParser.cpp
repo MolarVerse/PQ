@@ -82,7 +82,7 @@ TEST_F(TestInputFileReader, numberOfCells)
 
     std::vector<std::string> lineElements = {"cell-number", "=", "3"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(generalSettings.getNumberOfCells(), 3);
+    EXPECT_EQ(generalSettings.get_numberOfCells(), 3);
 
     _clearParser(parser);
 

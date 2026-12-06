@@ -47,19 +47,16 @@ namespace input::topology
      *
      * @param lineElements
      * @param lineNumber the line number in the topology file being processed
-     * @param data Reference to the TopologyProcessData object that holds the
-     * simulation box, constraints, and force field information.
      *
      * @throws TopologyException if number of elements in line is
      * not 5
      * @throws TopologyException if atom indices are the same
      * (=same atoms)
      */
-    void ImproperDihedralSection::processSection(
-        std::vector<std::string> &lineElements,
-        size_t                    lineNumber,
-        TopologyProcessData      &data
-    )
+    void ImproperDihedralSection::_processSection(
+        const std::vector<std::string> &lineElements,
+        size_t                          lineNumber
+    ) const
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
         if (lineElements.size() != 5)
@@ -100,12 +97,12 @@ namespace input::topology
             );
         }
 
-        auto &simBox = data.simulationBox;
+        auto &simBox = _get_simulationBox();
 
-        const auto [mol1, idx1] = simBox->findMoleculeByGlobalAtomIndex(atom1);
-        const auto [mol2, idx2] = simBox->findMoleculeByGlobalAtomIndex(atom2);
-        const auto [mol3, idx3] = simBox->findMoleculeByGlobalAtomIndex(atom3);
-        const auto [mol4, idx4] = simBox->findMoleculeByGlobalAtomIndex(atom4);
+        const auto [mol1, idx1] = simBox.findMoleculeByGlobalAtomIndex(atom1);
+        const auto [mol2, idx2] = simBox.findMoleculeByGlobalAtomIndex(atom2);
+        const auto [mol3, idx3] = simBox.findMoleculeByGlobalAtomIndex(atom3);
+        const auto [mol4, idx4] = simBox.findMoleculeByGlobalAtomIndex(atom4);
 
         const auto mols     = {mol1, mol2, mol3, mol4};
         const auto atomIdxs = {idx1, idx2, idx3, idx4};
@@ -113,7 +110,7 @@ namespace input::topology
         auto improperFF =
             ff::DihedralForceField(mols, atomIdxs, improperDihedralType);
 
-        data.forceField->addImproperDihedral(improperFF);
+        _get_forceField().addImproperDihedral(improperFF);
     }
 
     /**
@@ -121,33 +118,13 @@ namespace input::topology
      *
      * @return "impropers"
      */
-    std::string ImproperDihedralSection::keyword() { return "impropers"; }
+    std::string ImproperDihedralSection::getTitle() const { return _title; }
 
     /**
-     * @brief checks if improper dihedral sections ends normally
+     * @brief returns the static keyword of the improper dihedral section
      *
-     * @param endedNormal
-     * @param lineNumber the line number in the topology file being processed
-     *
-     * @throws TopologyException if endedNormal is false
+     * @return "impropers"
      */
-    void ImproperDihedralSection::endedNormally(
-        bool   endedNormal,
-        size_t lineNumber
-    ) const
-    {
-        if (!endedNormal)
-        {
-            throw exc::TopologyException(
-                std::format(
-                    "Topology file improper dihedral section at line {} - no "
-                    "end "
-                    "of "
-                    "section found!",
-                    lineNumber
-                )
-            );
-        }
-    }
+    std::string ImproperDihedralSection::getTitleStatic() { return _title; }
 
 }   // namespace input::topology

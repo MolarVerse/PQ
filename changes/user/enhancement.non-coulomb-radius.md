@@ -1,1 +1,0 @@
-- The `rnoncoulomb` keyword now sets the non-Coulomb cutoff radius for all non-Coulomb interactions, not only for intermolecular water models; it defaults to `rcoulomb`. Parameter file and guff.dat entries without an explicit cutoff use this value.

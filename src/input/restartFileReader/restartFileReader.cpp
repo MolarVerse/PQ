@@ -38,6 +38,7 @@
 #include "stepCountSection.hpp"
 #include "stringUtilities.hpp"
 #include "units.hpp"
+#include "version.hpp"
 
 namespace input::restartFile
 {
@@ -114,6 +115,25 @@ namespace input::restartFile
             ++lineNumber;
         }
 
+        _finalize(settings, simulationBox, logOutput);
+    }
+
+    void RestartFileReader::_finalize(
+        Settings                    &settings,
+        const molsys::SimulationBox &simulationBox,
+        out::LogOutput              &logOutput
+    ) const
+    {
+        _integrityCheck(settings, simulationBox, logOutput);
+        _writeInfo(settings, logOutput);
+    }
+
+    void RestartFileReader::_integrityCheck(
+        Settings                    &settings,
+        const molsys::SimulationBox &simulationBox,
+        out::LogOutput              &logOutput
+    ) const
+    {
         if (simulationBox.getNumberOfAtoms() == 0)
         {
             throw exc::RstFileException(
@@ -127,7 +147,7 @@ namespace input::restartFile
 
         const auto stepCount = settings.timings.get_startingStepCount();
 
-        if (isMDJobType(settings.generalSettings.getJobtype()))
+        if (isMDJobType(settings.generalSettings.get_jobType()))
         {
             if (stepCount == 0 && !settings.timings.isStartingTimeSet())
             {
@@ -167,7 +187,41 @@ namespace input::restartFile
             }
         }
 
-        _writeStepInfo(settings, logOutput);
+        const auto &restartVersion =
+            settings.generalSettings.get_restartVersion();
+        if (!settings.generalSettings.get_ignoreRestartVersionMismatch() &&
+            isValid(CURRENT_VERSION) && isValid(restartVersion))
+        {
+            if (CURRENT_VERSION > restartVersion)
+            {
+                const auto message = std::format(
+                    "Restart file version mismatch: current version ({}) is "
+                    "greater than the restart file version ({}). Please read "
+                    "the changelog and ensure compatibility before proceeding. "
+                    "This warning can be silenced by setting the "
+                    "\"ignore_restart_version_mismatch\" key to true in the "
+                    "input file.",
+                    CURRENT_VERSION.to_string(),
+                    restartVersion.to_string()
+                );
+                logOutput.writeSetupWarning(message);
+                out::StdoutOutput::writeSetupWarning(message);
+            }
+            else if (CURRENT_VERSION < restartVersion)
+            {
+                const auto message = std::format(
+                    "Restart file version mismatch: current version ({}) is "
+                    "less than the restart file version ({}). This may "
+                    "indicate that the restart file was created with a newer "
+                    "version of the software. This error can be ignored by "
+                    "setting the \"ignore_restart_version_mismatch\" key to "
+                    "true in the input file.",
+                    CURRENT_VERSION.to_string(),
+                    restartVersion.to_string()
+                );
+                throw exc::InputFileException(message);
+            }
+        }
     }
 
     /**
@@ -199,12 +253,21 @@ namespace input::restartFile
      * @brief writes the step information to the log file
      *
      */
-    void RestartFileReader::_writeStepInfo(
+    void RestartFileReader::_writeInfo(
         const Settings &settings,
         out::LogOutput &logOutput
     )
     {
-        const auto &jobType = settings.generalSettings.getJobtype();
+        const auto &rstVersion = settings.generalSettings.get_restartVersion();
+
+        if (isValid(rstVersion))
+        {
+            const auto msg =
+                std::format("Restart File Version: {}", rstVersion.to_string());
+            logOutput.writeSetupInfo(msg);
+        }
+
+        const auto &jobType = settings.generalSettings.get_jobType();
 
         if (isMDJobType(jobType))
         {

@@ -85,7 +85,17 @@ namespace input::restartFile
         );
 
        private:
-        static void _writeStepInfo(
+        void _finalize(
+            Settings                    &settings,
+            const molsys::SimulationBox &simulationBox,
+            out::LogOutput              &logOutput
+        ) const;
+        void _integrityCheck(
+            Settings                    &settings,
+            const molsys::SimulationBox &simulationBox,
+            out::LogOutput              &logOutput
+        ) const;
+        static void _writeInfo(
             const Settings &settings,
             out::LogOutput &logOutput
         );

@@ -176,6 +176,26 @@ With the ``random_seed`` keyword the user can provide a seed for all random even
 .. Danger::
     This keyword should be used only for reproducibility purposes.
 
+.. _ignoreRestartVersionMismatchKey:
+
+Ignore Restart Version Mismatch
+===============================
+
+.. admonition:: Key
+    :class: tip
+
+    ignore_restart_version_mismatch = {bool} -> false
+
+If the :ref:`restartFile` contains the version of PQ that wrote it (in its ``!META_DATA`` line), PQ compares it with its own version while reading the file:
+
+   1. **restart file older than PQ** - PQ prints a warning (to the log file and to stdout) asking the user to read the changelog and to make sure the restart file is still compatible.
+
+   2. **restart file newer than PQ** - the restart file was probably written by a newer version of PQ and PQ stops with an error.
+
+   3. **same version** or **no version information in the restart file** - nothing happens.
+
+Only ``major.minor.patch`` decides the order; the commit hash of a development build is ignored. With ``ignore_restart_version_mismatch = true`` neither the warning nor the error is raised. The version of the restart file is written to the setup section of the log file.
+
 .. _virialKey:
 
 Virial

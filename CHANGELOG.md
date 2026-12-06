@@ -7,6 +7,65 @@ implementation changes are documented in
 ## Next Release
 
 <!-- insertion marker -->
+## [v1.2.0](https://github.com/MolarVerse/PQ/releases/tag/v1.2.0) - 2026-12-05
+
+### New Features
+
+- New `traj_format = ase`: MD runs write one ASE trajectory file (`default.ase.traj`, key `ase_traj_file`) in ASE units, which `ase.io.read` opens directly; no Python or ASE needed in PQ (#1309).
+- Add a Python version of the DFTB+ script, `dftbplus_periodic_stress.py`. It writes the same files as the Perl script `dftbplus_periodic_stress`, which stays available.
+- `.en` and `.instant_en` files now start with a header that names every column and its unit (#1250).
+- New `traj_format = extxyz` option: MD runs write positions, velocities, forces and charges into one extended xyz file (in PQ units) instead of the four .xyz, .vel, .force and .chrg files. The file name follows `file_prefix` or can be set with `extxyz_file` (#1201).
+- New `traj_format = h5md`: MD runs write positions, velocities, forces, charges, box and potential energy into one compressed H5MD (HDF5) file, about 6 times smaller than the text files. Needs PQ built with `-DBUILD_WITH_HDF5=ON` (#1217).
+- Error messages for an invalid input value list the aliases of a value in parentheses behind its name (`thermostat`: `nose_hoover (nh_chain)`), including the original name of a value with another name (`3ob (threeob)`); invalid numbers now say `Value must be a number` or `an integer` instead of ending in a stray `<value>`.
+- `mm-opt` now supports `shake = mshake`, for example to optimize rigid water (#1321).
+- `mm-opt` now supports `shake = on`, also on all three distances of a water; the new `opt-rattle-timestep` (default 1 fs) sets how tightly the forces are projected (#1320, #1330).
+- MD runs warn once when the total momentum drifts above `momentum_warn_threshold` (default 0.01 of the thermal velocity, 0 disables it) and say which `freset` setting fixes it (#1251).
+- New `rnoncoulomb_water` keyword to set the non-Coulomb cutoff radius of the intermolecular water models separately; it defaults to `rnoncoulomb`.
+- The `rnoncoulomb` keyword now sets the non-Coulomb cutoff radius for all non-Coulomb interactions, not only for intermolecular water models; it defaults to `rcoulomb`. Parameter file and guff.dat entries without an explicit cutoff use this value.
+- Restart files now start with a `!META_DATA version <PQ version>` line that records the PQ version that wrote them; the line is read back when restarting. Restart files written with this version cannot be read by older PQ versions.
+
+### Changes
+
+- the check for already existing output files now runs when the input is processed, before the setup starts, and covers exactly the files the job writes; output files are created when the first data is written
+- Write the restart file with every digit (positions, velocities, forces and the Nose-Hoover chain state with the fewest digits that read back as the same number), so a run continued from a restart file is no longer perturbed by rounding; the file is about 15% larger.
+- A `start_temp` given without `temp` or `end_temp` now fails with a clear error message.
+
+### Bug Fixes
+
+- Fix the `amyloid-classical` example, which blew up after a few steps because its water molecules had no intramolecular terms; they are now kept rigid with M-SHAKE (new `mshake.top`).
+- Fix the `full_anisotropic` manostat with a start box of 90° angles: the box now becomes a triclinic box that can change its angles (QM-MD, RP-QM-MD) instead of growing without bound in MM runs; MM-MD, which has no triclinic boxes yet, refuses `full_anisotropic` with an error.
+- Fix partner atom 1 marked as `-1` in the intra non-bonded file losing its 1-4 scaling (#1255).
+- Fix the `.log` file missing the time step, the starting step count and the number of steps (the maximum number of optimization steps for optimizer jobs); they are now written to the setup section, together with the job type of the engine.
+- The `mm-hessian` pre-optimization now writes its converged final step, so the last `.rst` is the geometry of the Hessian (#1336).
+- `mm-opt` now runs with the default `exponential-decay` learning rate, prints a warning and exits with code 0 when it does not converge within `nstep`, and stops with an error when distance constraints are on, as it never applied them (#1263, #1300).
+- `mm-opt` now writes its converged final step, so the last `.rst` is the optimized geometry (#1338).
+- Fix the setup log line "Number of M-SHAKE molecules", which printed the number of M-SHAKE bonds (9 for 3 waters). The log now also lists the M-SHAKE bonds.
+- The progress bar is shown only when stdout is a terminal; redirected output no longer fills with backspaces (#1291).
+- PQ no longer prints "Could not find platform dependent libraries <exec_prefix>"; MM runs do not start Python at all (#1264).
+- PQ now stops with a clear error instead of crashing when a Python selection fails: it names the step and shows Python's error, and asks to install PQAnalysis only when PQAnalysis itself is missing (#1334).
+- Fix the restart file: the box was written with 6 digits (e.g. `27.4421` for `27.44205774`), so a restarted simulation started in a slightly different box than the one it was stopped in; it is now written without losing digits.
+- Fix the total simulation time after a restart: the time is no longer derived from the step count and the current time step alone, which was wrong if the time step changed between runs. Restart files now store `Simulation_Time` (in ps) after the step count; if it is missing for a non-zero step count, PQ warns and assumes a constant time step.
+- Fix ring polymer MD with a fixed `random_seed`: all beads started with identical velocities; every bead now gets its own Maxwell-Boltzmann velocities and the run stays reproducible for a given seed.
+- Fix the setup section of the `.log` file, which always showed `0` for the SHAKE and RATTLE tolerances and maximum numbers of iterations instead of the values in use.
+- A start file without atoms is refused with `Start file "..." contains no atoms` for every job type. Before, `mm-opt` crashed with a segmentation fault, the Nose-Hoover chain wrote NaN into the restart file, and the thermostats stopped with a misleading message about a zero-temperature system.
+- Fix the Langevin friction in the setup section of the `.log` file: it was printed in the wrong unit (internal 1/s labelled as 1/ps).
+- The box in the header of every frame of the `.xyz`, `.vel`, `.force` and `.chrg` trajectory files (also for ring polymer runs) is written with full precision instead of 6 significant digits, so box fluctuations of NPT runs are no longer rounded to 1e-4 Angstrom.
+- MD now warns when all start velocities are zero, `init_velocities` is off and `start_temp` is above 0 K (#1261).
+
+### Performance
+
+- Writing trajectory (xyz, vel, force, chrg) and restart files is about 60 % faster; the files are unchanged (#1158).
+- The inter-molecular water forces with the cell list run about 20 % fewer instructions; results are unchanged (#1304).
+
+### Documentation
+
+- List all example folders in the examples chapter of the user guide (added h2o_mm-mshake, mof-5_fennol, oh_mm_hessian, orca and potassium_water_qmmm).
+- Fix the user guide: the restart file keyword is `restart_file` (it was documented as `rst_file`, which PQ rejects), and document `opt_file`, `min-learning-rate`, `max-learning-rate` and `learning-rate-update-freq`.
+
+### Deprecations
+
+- the key `ndim` is now deprecated and will be removed with version `2.0.0`
+
 ## [v1.1.0](https://github.com/MolarVerse/PQ/releases/tag/v1.1.0) - 2026-11-14
 
 ### New Features
@@ -18,7 +77,6 @@ implementation changes are documented in
 
 - The restart files (also for ring polymer MD) are written to a temporary file and then renamed, so a crash or kill while writing no longer leaves a broken restart file.
 - `inner_region_center` selections using the selection grammar (e.g. `resname SOL`) no longer depend on the position of `start_file`/`moldescriptor_file` in the input file; they are resolved after the whole input file has been read.
-- Fix undefined behaviour when the input file parsers are destroyed: the base class InputFileParser had no virtual destructor but the parsers are owned through a pointer to it (valgrind: mismatched new/delete size).
 - `cmake --install` now also installs `libconfig_headers.so`, so an installed `PQ` starts without a missing-library error.
 - Fix the `malondialdehyde_tm-rpmd` example, which referred to the removed Turbomole script `turbomole_rimp2` instead of `turbomole_ricc2`.
 - Turbomole drivers now stop with an error when no SCF energy is found, instead of passing an empty energy to PQ.

@@ -1,0 +1,1 @@
+- add `BeginEndReader` and `BeginEndSection` as common base classes for files made of sections that end with `END`; the parameter file reader and the topology file reader and all their sections are built on them, `ParameterFileSection` is removed (#1429).

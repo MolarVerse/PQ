@@ -22,12 +22,15 @@
 
 #include "testRestartFileReader.hpp"
 
+#include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
 #include <cstdio>
 #include <filesystem>
+#include <format>
 #include <fstream>
 #include <string>
+#include <tuple>
 #include <vector>
 
 #include "exceptions.hpp"
@@ -73,7 +76,7 @@ TEST_F(TestRstFileReader, determineSection)
  */
 TEST_F(TestRstFileReader, rstFileReading)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.timings.set_timeStepByUser(0.5 * fs);
     _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
@@ -105,7 +108,7 @@ TEST_F(TestRstFileReader, rstFileReading)
  */
 TEST_F(TestRstFileReader, startFileWithoutAtomsIsRefused)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.timings.set_timeStepByUser(0.5 * fs);
     _settings.timings.set_numberOfStepsByUser(100);
 
@@ -143,7 +146,7 @@ TEST_F(TestRstFileReader, startFileWithoutAtomsIsRefused)
  */
 TEST_F(TestRstFileReader, writeStepInfoMD)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.timings.set_timeStepByUser(0.5 * fs);
     _settings.timings.set_numberOfStepsByUser(100);
     _settings.timings.set_startingTimeByUser(2 * ps);
@@ -197,7 +200,7 @@ TEST_F(TestRstFileReader, writeStepInfoMD)
  */
 TEST_F(TestRstFileReader, writeStepInfoOpt)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
@@ -254,7 +257,7 @@ namespace
  */
 TEST_F(TestRstFileReader, readsMetaData)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.timings.set_timeStepByUser(0.5 * fs);
     _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
@@ -262,7 +265,7 @@ TEST_F(TestRstFileReader, readsMetaData)
     );
 
     const std::string fileName = "metaDataTest.rst";
-    writeRstFileWithHeader(fileName, "!META_DATA version v1.2.3\n");
+    writeRstFileWithHeader(fileName, "!META_DATA version v0.0.1\n");
     _settings.fileSettings.set_startFileByUser(fileName);
 
     input::molDescriptor::MoldescriptorReader(
@@ -282,12 +285,396 @@ TEST_F(TestRstFileReader, readsMetaData)
     );
 
     EXPECT_EQ(
-        _settings.generalSettings.getRestartVersion(),
-        SemVer::from_string("v1.2.3")
+        _settings.generalSettings.get_restartVersion(),
+        SemVer::from_string("v0.0.1")
     );
     EXPECT_EQ(_settings.timings.get_startingStepCount(), 1232);
 
     ASSERT_TRUE(std::remove(fileName.c_str()) == 0);
+}
+
+namespace
+{
+    constexpr auto *MISMATCH_TEXT = "Restart file version mismatch";
+
+    // reads a restart file with the given restart version in its metadata and
+    // returns everything that was written to stdout while reading
+    std::string readWithRestartVersion(
+        Settings          &settings,
+        engine::Engine    &engine,
+        const std::string &version
+    )
+    {
+        settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+        settings.timings.set_timeStepByUser(0.5 * fs);
+        settings.timings.set_numberOfStepsByUser(100);
+        settings.fileSettings.set_molDescriptorFileByUser(
+            "examples/setup/moldescriptor.dat"
+        );
+
+        const std::string filename = "restartVersionTest.rst";
+        writeRstFileWithHeader(
+            filename,
+            "!META_DATA version " + version + "\n"
+        );
+        settings.fileSettings.set_startFileByUser(filename);
+
+        input::molDescriptor::MoldescriptorReader(
+            settings.fileSettings.get_molDescriptorFile()
+        )
+            .read(
+                engine.get_simulationBox(),
+                settings.forceFieldSettings.isNonCoulombicActive()
+            );
+
+        testing::internal::CaptureStdout();
+        try
+        {
+            input::restartFile::readRestartFile(
+                settings,
+                engine.get_simulationBox(),
+                engine.getLogOutput()
+            );
+        }
+        catch (...)
+        {
+            std::ignore = testing::internal::GetCapturedStdout();
+            static_cast<void>(std::remove(filename.c_str()));
+            throw;
+        }
+        const auto output = testing::internal::GetCapturedStdout();
+
+        static_cast<void>(std::remove(filename.c_str()));
+        return output;
+    }
+
+    // version string with the same major.minor.patch as the current version
+    std::string currentBaseVersion()
+    {
+        const auto base = CURRENT_VERSION.base();
+        return std::format("v{}.{}.{}", base.major, base.minor, base.patch);
+    }
+}   // namespace
+
+/**
+ * @brief a restart file written by an older version only gives a warning
+ *
+ */
+TEST_F(TestRstFileReader, olderRestartVersionWarns)
+{
+    std::string output;
+    ASSERT_NO_THROW(
+        output = readWithRestartVersion(_settings, *_engine, "v0.0.1")
+    );
+
+    EXPECT_THAT(
+        output,
+        ::testing::HasSubstr(
+            std::format(
+                "{}: current version ({}) is greater than the restart file "
+                "version (v0.0.1)",
+                MISMATCH_TEXT,
+                CURRENT_VERSION.to_string()
+            )
+        )
+    );
+    EXPECT_THAT(
+        output,
+        ::testing::HasSubstr("ignore_restart_version_mismatch")
+    );
+}
+
+/**
+ * @brief a restart file written by a newer version cannot be read
+ *
+ */
+TEST_F(TestRstFileReader, newerRestartVersionThrows)
+{
+    EXPECT_THROW_MSG(
+        readWithRestartVersion(_settings, *_engine, "v999.0.0"),
+        exc::InputFileException,
+        std::format(
+            "{}: current version ({}) is less than the restart file version "
+            "(v999.0.0). This may indicate that the restart file was created "
+            "with a newer version of the software. This error can be ignored "
+            "by setting the \"ignore_restart_version_mismatch\" key to true "
+            "in the input file.",
+            MISMATCH_TEXT,
+            CURRENT_VERSION.to_string()
+        )
+    );
+}
+
+/**
+ * @brief with ignore_restart_version_mismatch neither the warning nor the
+ * error is raised
+ *
+ */
+TEST_F(TestRstFileReader, ignoreRestartVersionMismatch)
+{
+    EXPECT_FALSE(_settings.generalSettings.get_ignoreRestartVersionMismatch());
+    _settings.generalSettings.set_ignoreRestartVersionMismatchByUser(true);
+
+    std::string output;
+    ASSERT_NO_THROW(
+        output = readWithRestartVersion(_settings, *_engine, "v999.0.0")
+    );
+    EXPECT_THAT(output, ::testing::Not(::testing::HasSubstr(MISMATCH_TEXT)));
+}
+
+/**
+ * @brief with ignore_restart_version_mismatch an older version is not warned
+ *
+ */
+TEST_F(TestRstFileReader, ignoreRestartVersionMismatchOlder)
+{
+    _settings.generalSettings.set_ignoreRestartVersionMismatchByUser(true);
+
+    std::string output;
+    ASSERT_NO_THROW(
+        output = readWithRestartVersion(_settings, *_engine, "v0.0.1")
+    );
+    EXPECT_THAT(output, ::testing::Not(::testing::HasSubstr(MISMATCH_TEXT)));
+}
+
+/**
+ * @brief the same version (the hash does not take part in the ordering)
+ * neither warns nor throws
+ *
+ */
+TEST_F(TestRstFileReader, sameRestartVersionIsSilent)
+{
+    std::string output;
+    ASSERT_NO_THROW(
+        output =
+            readWithRestartVersion(_settings, *_engine, currentBaseVersion())
+    );
+    EXPECT_THAT(output, ::testing::Not(::testing::HasSubstr(MISMATCH_TEXT)));
+}
+
+/**
+ * @brief a restart file without version information is never compared
+ *
+ */
+TEST_F(TestRstFileReader, noRestartVersionIsSilent)
+{
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100);
+    _settings.fileSettings.set_molDescriptorFileByUser(
+        "examples/setup/moldescriptor.dat"
+    );
+    _settings.fileSettings.set_startFileByUser("examples/setup/h2o-qmcf.rst");
+
+    input::molDescriptor::MoldescriptorReader(
+        _settings.fileSettings.get_molDescriptorFile()
+    )
+        .read(
+            _engine->get_simulationBox(),
+            _settings.forceFieldSettings.isNonCoulombicActive()
+        );
+
+    testing::internal::CaptureStdout();
+    input::restartFile::readRestartFile(
+        _settings,
+        _engine->get_simulationBox(),
+        _engine->getLogOutput()
+    );
+    const auto output = testing::internal::GetCapturedStdout();
+
+    EXPECT_THAT(output, ::testing::Not(::testing::HasSubstr(MISMATCH_TEXT)));
+}
+
+namespace
+{
+    constexpr auto *MISMATCH_TEXT = "Restart file version mismatch";
+
+    // reads a restart file with the given restart version in its metadata and
+    // returns everything that was written to stdout while reading
+    std::string readWithRestartVersion(
+        Settings          &settings,
+        engine::Engine    &engine,
+        const std::string &version
+    )
+    {
+        settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+        settings.timings.set_timeStepByUser(0.5 * fs);
+        settings.timings.set_numberOfStepsByUser(100);
+        settings.fileSettings.set_molDescriptorFileByUser(
+            "examples/setup/moldescriptor.dat"
+        );
+
+        const std::string filename = "restartVersionTest.rst";
+        writeRstFileWithHeader(
+            filename,
+            "!META_DATA version " + version + "\n"
+        );
+        settings.fileSettings.set_startFileByUser(filename);
+
+        input::molDescriptor::MoldescriptorReader(
+            settings.fileSettings.get_molDescriptorFile()
+        )
+            .read(
+                engine.get_simulationBox(),
+                settings.forceFieldSettings.isNonCoulombicActive()
+            );
+
+        testing::internal::CaptureStdout();
+        try
+        {
+            input::restartFile::readRestartFile(
+                settings,
+                engine.get_simulationBox(),
+                engine.getLogOutput()
+            );
+        }
+        catch (...)
+        {
+            std::ignore = testing::internal::GetCapturedStdout();
+            static_cast<void>(std::remove(filename.c_str()));
+            throw;
+        }
+        const auto output = testing::internal::GetCapturedStdout();
+
+        static_cast<void>(std::remove(filename.c_str()));
+        return output;
+    }
+
+    // version string with the same major.minor.patch as the current version
+    std::string currentBaseVersion()
+    {
+        const auto base = CURRENT_VERSION.base();
+        return std::format("v{}.{}.{}", base.major, base.minor, base.patch);
+    }
+}   // namespace
+
+/**
+ * @brief a restart file written by an older version only gives a warning
+ *
+ */
+TEST_F(TestRstFileReader, olderRestartVersionWarns)
+{
+    std::string output;
+    ASSERT_NO_THROW(
+        output = readWithRestartVersion(_settings, *_engine, "v0.0.1")
+    );
+
+    EXPECT_THAT(
+        output,
+        ::testing::HasSubstr(
+            std::format(
+                "{}: current version ({}) is greater than the restart file "
+                "version (v0.0.1)",
+                MISMATCH_TEXT,
+                CURRENT_VERSION.to_string()
+            )
+        )
+    );
+    EXPECT_THAT(
+        output,
+        ::testing::HasSubstr("ignore_restart_version_mismatch")
+    );
+}
+
+/**
+ * @brief a restart file written by a newer version cannot be read
+ *
+ */
+TEST_F(TestRstFileReader, newerRestartVersionThrows)
+{
+    EXPECT_THROW_MSG(
+        readWithRestartVersion(_settings, *_engine, "v999.0.0"),
+        exc::InputFileException,
+        std::format(
+            "{}: current version ({}) is less than the restart file version "
+            "(v999.0.0). This may indicate that the restart file was created "
+            "with a newer version of the software. This error can be ignored "
+            "by setting the \"ignore_restart_version_mismatch\" key to true "
+            "in the input file.",
+            MISMATCH_TEXT,
+            CURRENT_VERSION.to_string()
+        )
+    );
+}
+
+/**
+ * @brief with ignore_restart_version_mismatch neither the warning nor the
+ * error is raised
+ *
+ */
+TEST_F(TestRstFileReader, ignoreRestartVersionMismatch)
+{
+    EXPECT_FALSE(_settings.generalSettings.get_ignoreRestartVersionMismatch());
+    _settings.generalSettings.set_ignoreRestartVersionMismatchByUser(true);
+
+    std::string output;
+    ASSERT_NO_THROW(
+        output = readWithRestartVersion(_settings, *_engine, "v999.0.0")
+    );
+    EXPECT_THAT(output, ::testing::Not(::testing::HasSubstr(MISMATCH_TEXT)));
+}
+
+/**
+ * @brief with ignore_restart_version_mismatch an older version is not warned
+ *
+ */
+TEST_F(TestRstFileReader, ignoreRestartVersionMismatchOlder)
+{
+    _settings.generalSettings.set_ignoreRestartVersionMismatchByUser(true);
+
+    std::string output;
+    ASSERT_NO_THROW(
+        output = readWithRestartVersion(_settings, *_engine, "v0.0.1")
+    );
+    EXPECT_THAT(output, ::testing::Not(::testing::HasSubstr(MISMATCH_TEXT)));
+}
+
+/**
+ * @brief the same version (the hash does not take part in the ordering)
+ * neither warns nor throws
+ *
+ */
+TEST_F(TestRstFileReader, sameRestartVersionIsSilent)
+{
+    std::string output;
+    ASSERT_NO_THROW(
+        output =
+            readWithRestartVersion(_settings, *_engine, currentBaseVersion())
+    );
+    EXPECT_THAT(output, ::testing::Not(::testing::HasSubstr(MISMATCH_TEXT)));
+}
+
+/**
+ * @brief a restart file without version information is never compared
+ *
+ */
+TEST_F(TestRstFileReader, noRestartVersionIsSilent)
+{
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    _settings.timings.set_timeStepByUser(0.5 * fs);
+    _settings.timings.set_numberOfStepsByUser(100);
+    _settings.fileSettings.set_molDescriptorFileByUser(
+        "examples/setup/moldescriptor.dat"
+    );
+    _settings.fileSettings.set_startFileByUser("examples/setup/h2o-qmcf.rst");
+
+    input::molDescriptor::MoldescriptorReader(
+        _settings.fileSettings.get_molDescriptorFile()
+    )
+        .read(
+            _engine->get_simulationBox(),
+            _settings.forceFieldSettings.isNonCoulombicActive()
+        );
+
+    testing::internal::CaptureStdout();
+    input::restartFile::readRestartFile(
+        _settings,
+        _engine->get_simulationBox(),
+        _engine->getLogOutput()
+    );
+    const auto output = testing::internal::GetCapturedStdout();
+
+    EXPECT_THAT(output, ::testing::Not(::testing::HasSubstr(MISMATCH_TEXT)));
 }
 
 /**
@@ -296,7 +683,7 @@ TEST_F(TestRstFileReader, readsMetaData)
  */
 TEST_F(TestRstFileReader, noMetaDataKeepsVersionInvalid)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.timings.set_timeStepByUser(0.5 * fs);
     _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
@@ -317,7 +704,7 @@ TEST_F(TestRstFileReader, noMetaDataKeepsVersionInvalid)
         _engine->getLogOutput()
     );
 
-    EXPECT_FALSE(isValid(_settings.generalSettings.getRestartVersion()));
+    EXPECT_FALSE(isValid(_settings.generalSettings.get_restartVersion()));
 }
 
 /**
@@ -326,7 +713,7 @@ TEST_F(TestRstFileReader, noMetaDataKeepsVersionInvalid)
  */
 TEST_F(TestRstFileReader, malformedMetaDataThrows)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.timings.set_timeStepByUser(0.5 * fs);
     _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
