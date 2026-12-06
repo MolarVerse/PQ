@@ -33,7 +33,7 @@
 #include <string>
 #include <vector>
 
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>

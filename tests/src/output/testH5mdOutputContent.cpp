@@ -21,7 +21,8 @@
 ******************************************************************************/
 
 // only built with BUILD_WITH_HDF5; empty for tools without the HDF5 headers
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/units.hpp"
 #if __has_include(<hdf5.h>)
 
 #include <gtest/gtest.h>
@@ -144,7 +145,8 @@ TEST(TestH5mdOutputContent, writesH5mdLayout)
     std::filesystem::remove(fileName);
 
     {
-        out::H5mdOutput output{fileName, false};
+        UnitSettings    unitSettings;
+        out::H5mdOutput output{fileName, false, unitSettings};
         output.write(makeFrame(-1.5), 10, 0.5 * fs * 10);
         output.write(makeFrame(-2.5), 20, 0.5 * fs * 20);
     }

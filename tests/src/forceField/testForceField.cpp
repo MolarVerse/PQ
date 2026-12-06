@@ -48,7 +48,7 @@
 #include "simulationBox.hpp"
 #include "strongTypes.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "vector3d/vector3dClass.hpp"
 
 namespace pot

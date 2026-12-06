@@ -43,8 +43,8 @@
 #include "thermostat.hpp"
 #include "thermostatSettings.hpp"
 #include "throwWithMessage.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests writing the restart file

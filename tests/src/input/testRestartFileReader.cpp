@@ -41,7 +41,7 @@
 #include "restartFileSection.hpp"
 #include "throwWithMessage.hpp"
 #include "timingsSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "version.hpp"
 
 /**
@@ -312,12 +312,12 @@ namespace
             "examples/setup/moldescriptor.dat"
         );
 
-        const std::string filename = "restartVersionTest.rst";
+        const std::string fileName = "restartVersionTest.rst";
         writeRstFileWithHeader(
-            filename,
+            fileName,
             "!META_DATA version " + version + "\n"
         );
-        settings.fileSettings.set_startFileByUser(filename);
+        settings.fileSettings.set_startFileByUser(fileName);
 
         input::molDescriptor::MoldescriptorReader(
             settings.fileSettings.get_molDescriptorFile()
@@ -339,12 +339,12 @@ namespace
         catch (...)
         {
             std::ignore = testing::internal::GetCapturedStdout();
-            static_cast<void>(std::remove(filename.c_str()));
+            static_cast<void>(std::remove(fileName.c_str()));
             throw;
         }
         const auto output = testing::internal::GetCapturedStdout();
 
-        static_cast<void>(std::remove(filename.c_str()));
+        static_cast<void>(std::remove(fileName.c_str()));
         return output;
     }
 

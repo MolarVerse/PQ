@@ -40,7 +40,7 @@
 #include "potentialSettings.hpp"
 #include "simulationBox.hpp"
 #include "strongTypes.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace pot
 {

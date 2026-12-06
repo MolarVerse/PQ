@@ -31,8 +31,7 @@
 #include "keyRegistry.hpp"
 #include "rangeValidator.hpp"
 #include "thermostatSettings.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input
 {

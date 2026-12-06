@@ -52,6 +52,47 @@ TEST_F(TestTrajectoryOutput, writeXyz)
 }
 
 /**
+ * @brief box, angles and positions follow the configured units
+ *
+ */
+TEST_F(TestTrajectoryOutput, writeXyzWithUserUnits)
+{
+    _unitSettings.set_outputUnitsByUser(
+        OutputUnits{
+            .box      = UnitChoice<"nm", mstd::units::nm>{},
+            .position = UnitChoice<"nm", mstd::units::nm>{},
+            .velocity = UnitChoice<
+                "Angstrom s-1",
+                mstd::units::angstrom / mstd::units::s>{},
+            .force = UnitChoice<
+                "kcal mol-1 Angstrom-1",
+                mstd::units::kcal / mstd::units::mol / mstd::units::angstrom>{},
+            .angle    = UnitChoice<"rad", mstd::units::rad>{},
+            .momentum = UnitChoice<
+                "g mol-1 Angstrom fs-1",
+                mstd::units::g / mstd::units::mol * mstd::units::angstrom /
+                    mstd::units::fs>{},
+        }
+    );
+
+    _trajectoryOutput->writeXyz(out::Frame{*_simulationBox}, 1, false);
+    _trajectoryOutput->close();
+
+    std::ifstream file("default.xyz");
+    std::string   line;
+    getline(file, line);
+    EXPECT_EQ(
+        line,
+        "3  1 1 1  1.5707963267948966 1.5707963267948966 1.5707963267948966"
+    );
+    getline(file, line);
+    getline(file, line);
+    EXPECT_EQ(line, "H    \t     0.10000000\t     0.10000000\t     0.10000000");
+    getline(file, line);
+    EXPECT_EQ(line, "O    \t     0.10000000\t     0.20000000\t     0.30000000");
+}
+
+/**
  * @brief The box in the header is written exactly, not with 6 digits
  *
  */

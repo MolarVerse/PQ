@@ -81,47 +81,47 @@ namespace input::topology
      * @param constraints Pointer to the constraints (can be nullptr)
      */
     TopologyReader::TopologyReader(
-        const std::string        &filename,
+        const std::string        &fileName,
         molsys::SimulationBox    &simulationBox,
         ff::ForceField           *forceField,
         constraints::Constraints *constraints
     )
-        : BeginEndReader<ExceptionType::TopologyError>(filename),
+        : BeginEndReader<ExceptionType::TopologyError>(fileName),
           _simBox(simulationBox)
     {
         if (forceField != nullptr)
         {
             _addSection(
                 std::make_unique<BondSection>(
-                    filename,
+                    fileName,
                     simulationBox,
                     *forceField
                 )
             );
             _addSection(
                 std::make_unique<AngleSection>(
-                    filename,
+                    fileName,
                     simulationBox,
                     *forceField
                 )
             );
             _addSection(
                 std::make_unique<DihedralSection>(
-                    filename,
+                    fileName,
                     simulationBox,
                     *forceField
                 )
             );
             _addSection(
                 std::make_unique<ImproperDihedralSection>(
-                    filename,
+                    fileName,
                     simulationBox,
                     *forceField
                 )
             );
             _addSection(
                 std::make_unique<JCouplingSection>(
-                    filename,
+                    fileName,
                     simulationBox,
                     *forceField
                 )
@@ -140,14 +140,14 @@ namespace input::topology
         {
             _addSection(
                 std::make_unique<ShakeSection>(
-                    filename,
+                    fileName,
                     simulationBox,
                     *constraints
                 )
             );
             _addSection(
                 std::make_unique<DistanceConstraintsSection>(
-                    filename,
+                    fileName,
                     simulationBox,
                     *constraints
                 )

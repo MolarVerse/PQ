@@ -24,7 +24,7 @@
 
 #include <gtest/gtest.h>
 
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests calculateTotalSimulationTime with a fresh engine (step 1,

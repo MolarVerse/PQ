@@ -26,7 +26,9 @@
 #include "generalSettings.hpp"
 #include "manostat.hpp"
 #include "randomNumberGenerator.hpp"
-#include "unit_types.hpp"
+#include "units/quantity.hpp"
+#include "units/temperature.hpp"
+#include "units/unit_types.hpp"
 
 namespace manostat
 {
@@ -55,8 +57,8 @@ namespace manostat
             const Distance             &coulombRadiusCutoff
         ) override;
 
-        [[nodiscard]] virtual QuantityTensor3D calculateMu(
-
+        [[nodiscard]]
+        virtual QuantityTensor3D calculateMu(
             const Volume      &volume,
             const Temperature &targetTemperature,
             const Time        &timeStep

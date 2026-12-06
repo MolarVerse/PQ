@@ -28,7 +28,7 @@
 #include "bondType.hpp"
 #include "exceptions.hpp"
 #include "forceFieldClass.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input::parameterFile
 {

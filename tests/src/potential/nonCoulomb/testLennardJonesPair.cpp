@@ -26,7 +26,7 @@
 #include <vector>
 
 #include "lennardJonesPair.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests the equals operator of LennardJonesPair

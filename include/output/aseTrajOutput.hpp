@@ -26,12 +26,11 @@
 #include <cstddef>
 #include <cstdint>
 #include <mstd/utils.hpp>
-#include <string>
 #include <string_view>
 #include <vector>
 
-#include "output.hpp"
 #include "ulmWriter.hpp"
+#include "unitAwareOutput.hpp"
 
 namespace out
 {
@@ -43,7 +42,7 @@ namespace out
      *
      * @details readable with ase.io.read without PQ
      */
-    class AseTrajOutput : public Output
+    class AseTrajOutput : public UnitAwareOutput
     {
        private:
         ulm::Writer               _writer;
@@ -52,11 +51,7 @@ namespace out
         std::size_t               _nAtoms = 0;
 
        public:
-        explicit AseTrajOutput(std::string fileName);
-        ~AseTrajOutput();
-
-        MSTD_NO_COPY(AseTrajOutput)
-        MSTD_NO_MOVE(AseTrajOutput)
+        using UnitAwareOutput::UnitAwareOutput;
 
         void write(const Frame &frame, size_t step);
 

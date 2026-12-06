@@ -56,7 +56,7 @@
 #include "steepestDescent.hpp"
 #include "terminalProgressBar.hpp"
 #include "timingsSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace engine
 {
