@@ -185,14 +185,9 @@ TEST_F(TestParameterFileReader, constructorWithoutForceFieldAndNonCoulomb)
           "j_couplings",
           "noncoulombics"})
     {
-        EXPECT_THROW_MSG(
-            [[maybe_unused]] const auto dummy =
-                TestBeginEndReaderUtils::determineSection(reader, {title}),
-            exc::ParameterFileException,
-            "Section with title \"" + std::string(title) +
-                "\" is a valid Section for file "
-                "\"data/parameterFileReader/param.param\", but with the "
-                "current configuration it cannot be used"
+        EXPECT_EQ(
+            TestBeginEndReaderUtils::determineSection(reader, {title}),
+            nullptr
         );
     }
 
@@ -219,16 +214,9 @@ TEST_F(TestParameterFileReader, constructorOnlyForceField)
     );
 
     EXPECT_EQ(TestBeginEndReaderUtils::getSections(reader).size(), 6);
-    EXPECT_THROW_MSG(
-        [[maybe_unused]] const auto dummy =
-            TestBeginEndReaderUtils::determineSection(
-                reader,
-                {"noncoulombics"}
-            ),
-        exc::ParameterFileException,
-        "Section with title \"noncoulombics\" is a valid Section for file "
-        "\"data/parameterFileReader/param.param\", but with the current "
-        "configuration it cannot be used"
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::determineSection(reader, {"noncoulombics"}),
+        nullptr
     );
 }
 
@@ -248,19 +236,15 @@ TEST_F(TestParameterFileReader, constructorOnlyNonCoulomb)
     );
 
     EXPECT_EQ(TestBeginEndReaderUtils::getSections(reader).size(), 2);
-    EXPECT_THROW_MSG(
-        [[maybe_unused]] const auto dummy =
-            TestBeginEndReaderUtils::determineSection(reader, {"bonds"}),
-        exc::ParameterFileException,
-        "Section with title \"bonds\" is a valid Section for file "
-        "\"data/parameterFileReader/param.param\", but with the current "
-        "configuration it cannot be used"
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::determineSection(reader, {"bonds"}),
+        nullptr
     );
 }
 
 /**
  * @brief reading a file that contains a section that cannot be used with the
- * current configuration throws
+ * current configuration is skipped with a warning
  */
 TEST_F(TestParameterFileReader, readParameterFileUnusableSection)
 {
@@ -270,13 +254,7 @@ TEST_F(TestParameterFileReader, readParameterFileUnusableSection)
         nullptr,
         nullptr
     );
-    EXPECT_THROW_MSG(
-        reader.read(),
-        exc::ParameterFileException,
-        "Section with title \"BONDS\" is a valid Section for file "
-        "\"data/parameterFileReader/param.param\", but with the current "
-        "configuration it cannot be used"
-    );
+    EXPECT_NO_THROW(reader.read());
 }
 
 /**
@@ -602,13 +580,9 @@ TEST_F(TestParameterFileReader, addPossibleSectionName)
     EXPECT_NO_THROW(
         TestBeginEndReaderUtils::addPossibleSectionName(reader, "cv")
     );
-    EXPECT_THROW_MSG(
-        [[maybe_unused]] const auto dummy =
-            TestBeginEndReaderUtils::determineSection(reader, {"cv"}),
-        exc::ParameterFileException,
-        "Section with title \"cv\" is a valid Section for file "
-        "\"data/parameterFileReader/param.param\", but with the current "
-        "configuration it cannot be used"
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::determineSection(reader, {"cv"}),
+        nullptr
     );
 
     for (const auto *name : {"cv", "bonds", "types"})
@@ -634,7 +608,7 @@ TEST_F(TestParameterFileReader, addPossibleSectionName)
 
 /**
  * @brief the free function builds the reader without force field and
- * non-coulomb potential if none are given, so bonded sections cannot be used
+ * non-coulomb potential if none are given, so bonded sections are skipped
  */
 TEST_F(TestParameterFileReader, readParameterFileFreeFunctionWithoutPointers)
 {
@@ -642,16 +616,12 @@ TEST_F(TestParameterFileReader, readParameterFileFreeFunctionWithoutPointers)
     _settings.fileSettings.set_parameterFileByUser(
         "data/parameterFileReader/param.param"
     );
-    EXPECT_THROW_MSG(
+    EXPECT_NO_THROW(
         input::parameterFile::readParameterFile(
             _settings,
             nullptr,
             nullptr,
             _engine->getLogOutput()
-        ),
-        exc::ParameterFileException,
-        "Section with title \"BONDS\" is a valid Section for file "
-        "\"data/parameterFileReader/param.param\", but with the current "
-        "configuration it cannot be used"
+        )
     );
 }

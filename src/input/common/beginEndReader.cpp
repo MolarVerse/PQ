@@ -50,10 +50,10 @@ namespace input
      * belongs to
      *
      * @param lineElements
-     * @return ParameterFileSection*
+     * @return the section, or nullptr (after a setup warning) if the section
+     * is valid for the file but cannot be used with the current configuration
      *
-     * @throws exc::ParameterFileException if unknown or already parsed
-     * keyword
+     * @throws exc::CriticalException if unknown or already parsed keyword
      */
     template <ExceptionType Exception>
     BeginEndSection<Exception> *BeginEndReader<Exception>::_determineSection(
@@ -133,8 +133,24 @@ namespace input
 
             auto *section = _determineSection(lineElements);
             ++lineNumber;
+
             if (section == nullptr)
+            {
+                // section is valid but not used: skip its body up to "end"
+                while (getline(filePointer, line))
+                {
+                    ++lineNumber;
+                    line = utilities::removeComments(line, "#");
+                    const auto elements = utilities::splitString(line);
+
+                    if (!elements.empty() &&
+                        utilities::toLowerCopy(elements[0]) == "end")
+                    {
+                        break;
+                    }
+                }
                 continue;
+            }
 
             section->process(lineElements, lineNumber, filePointer);
 

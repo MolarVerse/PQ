@@ -260,14 +260,9 @@ TEST_F(TestBeginEndFile, determineSectionErrors)
         "Unknown section \"nope\" in file \"" + _fileName + "\""
     );
 
-    EXPECT_THROW_MSG(
-        [[maybe_unused]] const auto dummy =
-            TestBeginEndReaderUtils::determineSection(reader, {"Possible"}),
-        exc::CriticalException<ExceptionType::InternalError>,
-        "Section with title \"Possible\" is a valid Section for file \"" +
-            _fileName +
-            "\", but with the current configuration it cannot be "
-            "used"
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::determineSection(reader, {"Possible"}),
+        nullptr
     );
 
     auto *section =
@@ -542,22 +537,30 @@ TEST_F(TestBeginEndFile, readUnknownSection)
 }
 
 /**
- * @brief a keyword that is only a possible section name cannot be read
+ * @brief a keyword that is only a possible section name is skipped including
+ * its body, the following sections are still read
  */
 TEST_F(TestBeginEndFile, readUnusableSection)
 {
-    _write("possible\n1\nend\n");
+    _write("possible\n1\n2 3\nend\nfirst\n4\nend\n");
 
+    std::vector<std::string>                 log;
     TestReader<ExceptionType::InternalError> reader(_fileName);
     TestBeginEndReaderUtils::addPossibleSectionName(reader, "possible");
+    TestBeginEndReaderUtils::addSection(
+        reader,
+        makeSection<ExceptionType::InternalError>(
+            _fileName,
+            "first",
+            &log,
+            false
+        )
+    );
 
-    EXPECT_THROW_MSG(
-        reader.read(),
-        exc::CriticalException<ExceptionType::InternalError>,
-        "Section with title \"possible\" is a valid Section for file \"" +
-            _fileName +
-            "\", but with the current configuration it cannot be "
-            "used"
+    EXPECT_NO_THROW(reader.read());
+    EXPECT_THAT(
+        log,
+        ::testing::ElementsAre("first:header: first", "first:line: 4")
     );
 }
 

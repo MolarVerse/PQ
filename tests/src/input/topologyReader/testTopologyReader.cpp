@@ -134,13 +134,6 @@ TEST_F(TestTopologyReader, readTopologyFile)
 namespace
 {
     constexpr auto *TOPOLOGY_FILE = "data/topologyReader/topology.top";
-
-    std::string notUsable(const std::string &title)
-    {
-        return "Section with title \"" + title +
-               "\" is a valid Section for file \"" + TOPOLOGY_FILE +
-               "\", but with the current configuration it cannot be used";
-    }
 }   // namespace
 
 /**
@@ -222,14 +215,9 @@ TEST_F(TestTopologyReader, determineSectionNotAvailable)
     for (const auto *title :
          {"bonds", "angles", "dihedrals", "impropers", "j_couplings"})
     {
-        EXPECT_THROW_MSG(
-            [[maybe_unused]] const auto dummy =
-                TestBeginEndReaderUtils::determineSection(
-                    noForceField,
-                    {title}
-                ),
-            exc::TopologyException,
-            notUsable(title)
+        EXPECT_EQ(
+            TestBeginEndReaderUtils::determineSection(noForceField, {title}),
+            nullptr
         );
     }
     EXPECT_NO_THROW(
@@ -245,20 +233,15 @@ TEST_F(TestTopologyReader, determineSectionNotAvailable)
     );
     for (const auto *title : {"shake", "dist_constraints"})
     {
-        EXPECT_THROW_MSG(
-            [[maybe_unused]] const auto dummy =
-                TestBeginEndReaderUtils::determineSection(
-                    noConstraints,
-                    {title}
-                ),
-            exc::TopologyException,
-            notUsable(title)
+        EXPECT_EQ(
+            TestBeginEndReaderUtils::determineSection(noConstraints, {title}),
+            nullptr
         );
     }
 }
 
 /**
- * @brief a section in the file that cannot be used throws when reading
+ * @brief a section in the file that cannot be used is skipped when reading
  */
 TEST_F(TestTopologyReader, readSectionNotAvailable)
 {
@@ -268,7 +251,7 @@ TEST_F(TestTopologyReader, readSectionNotAvailable)
         _engine->getForceField().get(),
         nullptr
     );
-    EXPECT_THROW_MSG(reader.read(), exc::TopologyException, notUsable("SHAKE"));
+    EXPECT_NO_THROW(reader.read());
 }
 
 /**
