@@ -113,6 +113,11 @@ using MomentumUnit = UnitVariant<
         mstd::units::g / mstd::units::mol * mstd::units::angstrom /
             mstd::units::fs>>;
 
+using AngularMomentumUnit = UnitVariant<UnitChoice<
+    "g mol-1 Angstrom2 fs-1",
+    mstd::units::g / mstd::units::mol * mstd::units::angstrom *
+        mstd::units::angstrom / mstd::units::fs>>;
+
 /**
  * @brief Returns the label of the selected unit based on the specified style.
  *

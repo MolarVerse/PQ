@@ -25,7 +25,7 @@
 #include <format>
 
 #include "physicalData.hpp"
-#include "units/units.hpp"
+#include "unitSettings.hpp"
 
 namespace out
 {
@@ -51,14 +51,11 @@ namespace out
         const physicalData::PhysicalData &physicalData
     )
     {
-        const auto mom = physicalData.get_momentum().numerical_value_in(
-            g_per_mol * angstrom / fs
-        );
+        const auto units = _get_unitSettings().getPQOutputUnits();
+        const auto mom   = toUnit(physicalData.get_momentum(), units.momentum);
 
         const auto angularMom =
-            physicalData.get_angularMomentum().numerical_value_in(
-                g_per_mol * angstrom * angstrom / fs
-            );
+            toUnit(physicalData.get_angularMomentum(), units.angularMomentum);
 
         _getFilePointerAndOpen() << std::format("{:10d}\t", step);
         _getFilePointerAndOpen() << std::format("{:20.5e}\t", norm(mom));
