@@ -27,6 +27,7 @@
 #include <cstdint>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 
 /**
@@ -55,6 +56,9 @@ namespace utilities
     double             stringToFiniteDouble(const std::string &);
 
     bool keywordToBool(const std::vector<std::string> &);
+
+    template <typename K, typename V>
+    std::string toString(const std::unordered_map<K, V> &unordered_map);
 
 }   // namespace utilities
 

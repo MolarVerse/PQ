@@ -284,12 +284,6 @@ namespace input
 
         [[nodiscard]]
         std::string describeDomain(const std::vector<SelectionTag> &notAllowed);
-
-       private:
-        [[nodiscard]]
-        std::optional<std::vector<int>> _parseSelectionNoPython(
-            const std::string &selection
-        );
     };
 
 }   // namespace input

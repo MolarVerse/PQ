@@ -7,6 +7,7 @@
 #include "cvs/cv/cvUtils.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
+#include "input/cvFileReader/utils.hpp"
 #include "selection.hpp"
 #include "stringUtilities.hpp"
 #include "strongTypes.hpp"
@@ -43,78 +44,33 @@ namespace input::cv
         }
         const auto type = typeOptional.value();
 
-        std::vector<std::string> clearedElements;
-        for (size_t i = 2; i < lineElements.size(); ++i)
-            clearedElements.push_back(lineElements[i]);
+        const auto keyValueMap = parseKeyValueLine(
+            std::vector<std::string>(
+                lineElements.begin() + 2,
+                lineElements.end()
+            ),
+            lineNumber
+        );
 
         switch (type)
         {
             case CVType::Angle:
             case CVType::Distance:
             case CVType::Dihedral:
-                _registerAtomicCV(clearedElements, lineNumber, type, label);
+                _registerAtomicCV(keyValueMap, lineNumber, type, label);
                 break;
         }
     }
 
-    std::string CVSection::_parseKey(
-        std::vector<std::string> &lineElements,
-        size_t                    lineNumber,
-        const std::string        &key,
-        CVType                    type
-    )
-    {
-        const auto iter = std::ranges::find_if(
-            lineElements,
-            [&](const std::string &token)
-            {
-                const auto equalPos = token.find('=');
-                return equalPos != std::string::npos &&
-                       utilities::toLowerAndReplaceDashesCopy(
-                           token.substr(0, equalPos)
-                       ) == key;
-            }
-        );
-
-        if (iter == lineElements.end())
-        {
-            throw exc::CVFileException(
-                std::format(
-                    "Line {} does not contain the key '{}' which is needed for "
-                    "CV type {}",
-                    lineNumber,
-                    std::string(key),
-                    CVTypeMeta::toString(type)
-                )
-            );
-        }
-
-        auto value = iter->substr(iter->find('=') + 1);
-        lineElements.erase(iter);
-
-        if (value.empty())
-        {
-            throw exc::CVFileException(
-                std::format(
-                    "Line {}: key '{}' has no value",
-                    lineNumber,
-                    std::string(key)
-                )
-            );
-        }
-
-        return value;
-    }
-
     void CVSection::_registerAtomicCV(
-        std::vector<std::string> &lineElements,
-        size_t                    lineNumber,
-        CVType                    type,
-        const CVLabel            &label
+        std::unordered_map<std::string, std::string> keyValueMap,
+        size_t                                       lineNumber,
+        CVType                                       type,
+        const CVLabel                               &label
     ) const
     {
         const auto atomIndices =
-            _parseAtomIndices(lineElements, lineNumber, type);
+            _parseAtomIndices(keyValueMap, lineNumber, type);
 
         if (atomIndices.size() != ::cv::getNumberOfAtoms(type))
         {
@@ -150,23 +106,17 @@ namespace input::cv
             }
         }
 
-        if (!lineElements.empty())
+        if (!keyValueMap.empty())
         {
             throw exc::CVFileException(
                 std::format(
-                    "Line {} contains extra elements after parsing atom "
-                    "indices for CV type {}. Extra elements are:",
+                    "Line {}: unexpected keys found in CV specification: {}",
                     lineNumber,
-                    CVTypeMeta::toString(type),
-                    mstd::join(lineElements, ", ")
+                    utilities::toString(keyValueMap)
                 )
             );
         }
 
-        // At this point, all line elements have been successfully parsed and
-        // validated. The function has ensured that the correct number of atom
-        // indices are present and that there are no extra elements remaining in
-        // the line.
         ::cv::CVSpec spec{
             .label       = label,
             .type        = type,
@@ -176,14 +126,25 @@ namespace input::cv
     }
 
     std::vector<AtomIndex> CVSection::_parseAtomIndices(
-        std::vector<std::string> &lineElements,
-        size_t                    lineNumber,
-        CVType                    type
+        std::unordered_map<std::string, std::string> &keyValueMap,
+        size_t                                        lineNumber,
+        CVType                                        type
     )
     {
-        const auto atomsValue =
-            _parseKey(lineElements, lineNumber, "atoms", type);
-        const auto selection = utilities::parseIndexList(atomsValue);
+        const auto *key = "atoms";
+        if (!keyValueMap.contains(key))
+        {
+            throw exc::CVFileException(
+                std::format(
+                    "Line {}: missing required key '{}' for CV type {}",
+                    lineNumber,
+                    key,
+                    CVTypeMeta::toString(type)
+                )
+            );
+        }
+        const auto atomsValue = keyValueMap.at(key);
+        const auto selection  = utilities::parseIndexList(atomsValue);
 
         if (selection.error != SelectionError::None)
         {
@@ -220,6 +181,7 @@ namespace input::cv
             atomIndices.emplace_back(static_cast<size_t>(index) - 1);
         }
 
+        keyValueMap.erase(key);
         return atomIndices;
     }
 

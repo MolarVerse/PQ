@@ -33,25 +33,17 @@ namespace input::cv
         ) const override;
 
         void _registerAtomicCV(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            CVType                    type,
-            const CVLabel            &label
+            std::unordered_map<std::string, std::string> keyValueMap,
+            size_t                                       lineNumber,
+            CVType                                       type,
+            const CVLabel                               &label
         ) const;
 
         [[nodiscard]]
-        static std::string _parseKey(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            const std::string        &key,
-            CVType                    type
-        );
-
-        [[nodiscard]]
         static std::vector<AtomIndex> _parseAtomIndices(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            CVType                    type
+            std::unordered_map<std::string, std::string> &keyValueMap,
+            size_t                                        lineNumber,
+            CVType                                        type
         );
     };
 }   // namespace input::cv

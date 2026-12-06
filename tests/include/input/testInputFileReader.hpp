@@ -28,6 +28,7 @@
 #include <cstddef>
 #include <cstdio>
 #include <functional>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -159,7 +160,15 @@ inline auto TestInputFileReader::_parseSelectionNoPython(
     const std::string              &key
 )
 {
-    return converter._parseSelectionNoPython(key);
+    const auto selection = utilities::parseIndexListNoPython(key);
+
+    if (selection.error != SelectionError::None)
+    {
+        converter._selectionError = selection.error;
+        return std::optional<std::vector<int>>{std::nullopt};
+    }
+
+    return std::optional<std::vector<int>>{selection.indices};
 }
 
 #endif

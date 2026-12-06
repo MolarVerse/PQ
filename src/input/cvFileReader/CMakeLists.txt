@@ -2,6 +2,8 @@
 add_library(cvFileReader
     cvFileReader.cpp
     cvSection.cpp
+    biasSection.cpp
+    utils.cpp
 )
 
 target_include_directories(cvFileReader
