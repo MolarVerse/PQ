@@ -28,7 +28,7 @@
 #include "boxOutput.hpp"
 #include "orthorhombicBox.hpp"
 #include "testOutputBase.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 TEST(TestBoxFileOutput, writeEmitsStepAndDimensionsAndAngles)
@@ -36,7 +36,6 @@ TEST(TestBoxFileOutput, writeEmitsStepAndDimensionsAndAngles)
     const std::string path = "default.box.test";
 
     out::BoxFileOutput out(path);
-    out.setFilename(path, false);
 
     molsys::OrthorhombicBox box(
         {10.0 * angstrom, 20.0 * angstrom, 30.0 * angstrom}
@@ -62,7 +61,6 @@ TEST(TestBoxFileOutput, writeOneLinePerCall)
     const std::string path = "default.box.test";
 
     out::BoxFileOutput out(path);
-    out.setFilename(path, false);
 
     molsys::OrthorhombicBox box(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
 

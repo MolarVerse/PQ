@@ -52,7 +52,11 @@ namespace engine
      * cell list, intra-non-bonded handler, force field, and constraints.
      */
     Engine::Engine(const Settings &settings)
-        : _engineOutput(settings.outputFiles, settings.referenceSettings),
+        : _engineOutput(
+              settings.outputFiles,
+              settings.referenceSettings,
+              settings.unitSettings
+          ),
           _constraints{settings.constraintSettings},
           _intraWater{
               std::make_unique<waterModel::IntraWater>(settings.hybridSettings)
@@ -183,23 +187,13 @@ namespace engine
     }
 
     /**
-     * @brief get the reference to the xyz output
+     * @brief get the trajectory output
      *
-     * @return TrajectoryOutput&
+     * @return out::TrajOutput&
      */
-    out::TrajectoryOutput &Engine::getXyzOutput()
+    out::TrajOutput &Engine::getTrajOutput()
     {
-        return _engineOutput.getXyzOutput();
-    }
-
-    /**
-     * @brief get the reference to the force output
-     *
-     * @return TrajectoryOutput&
-     */
-    out::TrajectoryOutput &Engine::getForceOutput()
-    {
-        return _engineOutput.getForceOutput();
+        return _engineOutput.getTrajOutput();
     }
 
     /**

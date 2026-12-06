@@ -37,10 +37,10 @@
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "outputFileSettings.hpp"
-#include "referenceSettings.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "thermostat.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 #include "version.hpp"
 
@@ -95,27 +95,23 @@ namespace
             std::string(async ? "engineOutputAsync" : "engineOutputSync") +
             (extxyz ? "Ext" : "");
 
-        OutputFileSettings outputFileSettings;
-        outputFileSettings.set_asyncOutputByUser(async);
-        const ReferenceSettings referenceSettings;
+        Settings settings;
+        settings.outputFiles.set_asyncOutputByUser(async);
+        settings.outputFiles.set_filePrefixByUser(prefix);
+        settings.outputFiles.set_overwriteOutputFilesByUser(true);
+        settings.outputFiles.set_trajFormatByUser(
+            extxyz ? TrajectoryFormat::EXTXYZ : TrajectoryFormat::XYZ
+        );
+        settings.outputFiles.finalize(JobType::MM_MD, true);
 
         std::string content;
 
         {
-            engine::EngineOutput output{outputFileSettings, referenceSettings};
-            output.getRstFileOutput().setFilename(prefix + ".rst", true);
-
-            if (extxyz)
-            {
-                output.openExtxyzOutput(prefix + ".extxyz", true);
-            }
-            else
-            {
-                output.getXyzOutput().setFilename(prefix + ".xyz", true);
-                output.getVelOutput().setFilename(prefix + ".vel", true);
-                output.getForceOutput().setFilename(prefix + ".force", true);
-                output.getChargeOutput().setFilename(prefix + ".chrg", true);
-            }
+            engine::EngineOutput output{
+                settings.outputFiles,
+                settings.referenceSettings,
+                settings.unitSettings
+            };
 
             const auto                   simulationBox = makeSimulationBox();
             const thermostat::Thermostat thermostat{};
@@ -161,8 +157,9 @@ TEST(TestEngineOutputFrames, extxyzReplacesTheXyzFiles)
 {
     const auto content = writeFrames(false, true);
 
-    // the empty xyz, vel, force and chrg files are followed by the restart
-    // file, which starts with its metadata line
+    // the xyz, vel, force and chrg files are never created, so they read as
+    // empty and are followed by the restart file, which starts with its
+    // metadata line
     EXPECT_NE(
         content.find(
             std::string(".xyz:.vel:.force:.chrg:.rst:") +
@@ -179,14 +176,19 @@ TEST(TestEngineOutputFrames, aseTrajReplacesTheXyzFiles)
 {
     const std::string prefix = "engineOutputAse";
 
-    OutputFileSettings outputFileSettings;
-    outputFileSettings.set_asyncOutputByUser(false);
-    const ReferenceSettings referenceSettings;
+    Settings settings;
+    settings.outputFiles.set_asyncOutputByUser(false);
+    settings.outputFiles.set_filePrefixByUser(prefix);
+    settings.outputFiles.set_overwriteOutputFilesByUser(true);
+    settings.outputFiles.set_trajFormatByUser(TrajectoryFormat::ASE);
+    settings.outputFiles.finalize(JobType::MM_MD, true);
 
     {
-        engine::EngineOutput output{outputFileSettings, referenceSettings};
-        output.getRstFileOutput().setFilename(prefix + ".rst", true);
-        output.openAseTrajOutput(prefix + ".ase.traj", true);
+        engine::EngineOutput output{
+            settings.outputFiles,
+            settings.referenceSettings,
+            settings.unitSettings
+        };
 
         const auto                   simulationBox = makeSimulationBox();
         const thermostat::Thermostat thermostat{};

@@ -32,33 +32,39 @@ namespace out
 {
 
     /**
-     * @brief Sets the filename of the output file
+     * @brief Construct a new Output object
      *
-     * @param filename
-     * @param overwriteOutputFiles
-     *
-     * @throw InputFileException if filename is empty
-     * @throw InputFileException if file already exists
-     * and output should not be overwritten
+     * @param fileName name of the output file
      */
-    void Output::setFilename(
-        const std::string_view &filename,
-        bool                    overwriteOutputFiles
-    )
+    Output::Output(std::string fileName) : _fileName(std::move(fileName)) {}
+
+    /**
+     * @brief Destroy the Output object
+     *
+     * Closes the output file if it is open.
+     */
+    Output::~Output() { close(); }
+
+    /**
+     * @brief Get the file pointer and open the file if it is not already open
+     *
+     * @return reference to the file pointer
+     *
+     * @throw InputFileException if the file cannot be opened
+     */
+    std::ofstream &Output::_getFilePointerAndOpen()
     {
-        _fileName = filename;
-
-        if (_fileName.empty())
-            throw exc::InputFileException("Filename cannot be empty");
-
-        if (const std::ifstream file(_fileName.c_str());
-            file.good() && !overwriteOutputFiles)
-            throw exc::InputFileException(
-                "File already exists - filename = " + std::string(_fileName)
-            );
-
-        _openFile();
+        if (!_fp.is_open())
+            _openFile();
+        return _fp;
     }
+
+    /**
+     * @brief whether the output file is currently open
+     *
+     * @return true if the file is open
+     */
+    bool Output::_isOpen() const { return _fp.is_open(); }
 
     /**
      * @brief Opens the output file
@@ -72,7 +78,7 @@ namespace out
 
         if (!_fp.is_open())
             throw exc::InputFileException(
-                "Could not open file - filename = " + _fileName
+                "Could not open file - fileName = " + _fileName
             );
     }
 
@@ -100,7 +106,7 @@ namespace out
 
             if (!tmp)
                 throw exc::InputFileException(
-                    "Could not write file - filename = " + tmpName
+                    "Could not write file - fileName = " + tmpName
                 );
         }
 
@@ -167,12 +173,5 @@ namespace out
      *
      */
     void Output::close() { _fp.close(); }
-
-    /**
-     * @brief get filename
-     *
-     * @return string
-     */
-    std::string Output::getFilename() const { return _fileName; }
 
 }   // namespace out

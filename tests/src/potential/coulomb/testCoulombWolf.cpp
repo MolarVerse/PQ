@@ -26,7 +26,7 @@
 
 #include "coulombWolf.hpp"
 #include "settings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests calculation of Coulomb potential with wolf long-range correction

@@ -25,6 +25,7 @@ foreach(source_file ${source_files})
         gmock
         testUtils
         pq_test_main
+        commonInput
     )
     add_test_with_gcda_cleanup(${test_name} ${test_name})
     target_precompile_headers(${test_name} REUSE_FROM pq_test_pch)

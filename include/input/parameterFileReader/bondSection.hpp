@@ -23,14 +23,16 @@
 #ifndef INPUT__PARAMETER_FILE_READER__BOND_SECTION_HPP
 #define INPUT__PARAMETER_FILE_READER__BOND_SECTION_HPP
 
+#include <mstd/types.hpp>
 #include <string>
 
-#include "parameterFileSection.hpp"
+#include "exceptionTypes.hpp"
+#include "input/common/beginEndSection.hpp"
 
-namespace engine
+namespace ff
 {
-    class Engine;   // forward declaration
-}   // namespace engine
+    class ForceField;   // forward declaration
+}   // namespace ff
 
 namespace input::parameterFile
 {
@@ -40,22 +42,27 @@ namespace input::parameterFile
      * @brief reads bond section of parameter file
      *
      */
-    class BondSection : public ParameterFileSection
+    class BondSection
+        : public BeginEndSection<ExceptionType::ParameterFileError>
     {
+       private:
+        static constexpr auto    *_title = "bonds";
+        mstd::Ref<ff::ForceField> _forceField;
+
        public:
-        [[nodiscard]] std::string keyword() override;
+        BondSection(std::string fileName, ff::ForceField &forceField);
 
-        void processSection(
-            std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
-        ) override;
+        [[nodiscard]]
+        std::string getTitle() const override;
 
-        void processHeader(
-            std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
-        ) override;
+        [[nodiscard]]
+        static std::string getTitleStatic();
+
+       private:
+        void _processSection(
+            const std::vector<std::string> &lineElements,
+            size_t                          lineNumber
+        ) const override;
     };
 
 }   // namespace input::parameterFile

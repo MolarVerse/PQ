@@ -30,8 +30,10 @@
 #include "atomicNumber.hpp"
 #include "box.hpp"
 #include "frame.hpp"
+#include "enums/units.hpp"
 #include "staticMatrix.hpp"
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/units.hpp"
 #include "version.hpp"
 
 namespace out::h5md
@@ -79,65 +81,88 @@ namespace out::h5md
     }
 
     /**
-     * @brief box vectors as rows in Angstrom
+     * @brief box vectors as rows
      *
      * @param frame
+     * @param outputUnits
      * @param values
      */
-    void boxEdges(const Frame &frame, std::vector<double> &values)
+    void boxEdges(
+        const Frame         &frame,
+        const OutputUnits   &outputUnits,
+        std::vector<double> &values
+    )
     {
-        values = linalg::transpose(frame.box->getBoxMatrix())
-                     .numerical_value_in(angstrom)
+        values = toUnit(
+                     linalg::transpose(frame.box->getBoxMatrix()),
+                     outputUnits.box
+        )
                      .toStdVector();
     }
 
     /**
-     * @brief positions wrapped into the box in Angstrom
+     * @brief positions wrapped into the box
      *
      * @param frame
+     * @param outputUnits
      * @param values
      */
-    void positions(const Frame &frame, std::vector<double> &values)
+    void positions(
+        const Frame         &frame,
+        const OutputUnits   &outputUnits,
+        std::vector<double> &values
+    )
     {
         values.clear();
         for (const auto &atom : frame.atoms)
         {
-            const auto position = frame.box->wrapPositionIntoBox(atom.position)
-                                      .numerical_value_in(angstrom);
+            const auto position = toUnit(
+                frame.box->wrapPositionIntoBox(atom.position),
+                outputUnits.position
+            );
             values.insert(values.end(), position.begin(), position.end());
         }
     }
 
     /**
-     * @brief velocities in Angstrom fs-1
+     * @brief velocities
      *
      * @param frame
+     * @param outputUnits
      * @param values
      */
-    void velocities(const Frame &frame, std::vector<double> &values)
+    void velocities(
+        const Frame         &frame,
+        const OutputUnits   &outputUnits,
+        std::vector<double> &values
+    )
     {
         values.clear();
         for (const auto &atom : frame.atoms)
         {
             const auto velocity =
-                atom.velocity.numerical_value_in(angstrom / fs);
+                toUnit(atom.velocity, outputUnits.velocity);
             values.insert(values.end(), velocity.begin(), velocity.end());
         }
     }
 
     /**
-     * @brief forces in kcal mol-1 Angstrom-1
+     * @brief forces
      *
      * @param frame
+     * @param outputUnits
      * @param values
      */
-    void forces(const Frame &frame, std::vector<double> &values)
+    void forces(
+        const Frame         &frame,
+        const OutputUnits   &outputUnits,
+        std::vector<double> &values
+    )
     {
         values.clear();
         for (const auto &atom : frame.atoms)
         {
-            const auto force =
-                atom.force.numerical_value_in(kcal_per_mol / angstrom);
+            const auto force = toUnit(atom.force, outputUnits.force);
             values.insert(values.end(), force.begin(), force.end());
         }
     }
@@ -148,7 +173,11 @@ namespace out::h5md
      * @param frame
      * @param values
      */
-    void charges(const Frame &frame, std::vector<double> &values)
+    void charges(
+        const Frame &frame,
+        const OutputUnits & /*outputUnits*/,
+        std::vector<double> &values
+    )
     {
         values.clear();
         for (const auto &atom : frame.atoms)
@@ -163,7 +192,11 @@ namespace out::h5md
      * @param frame
      * @param values
      */
-    void potentialEnergy(const Frame &frame, std::vector<double> &values)
+    void potentialEnergy(
+        const Frame &frame,
+        const OutputUnits & /*outputUnits*/,
+        std::vector<double> &values
+    )
     {
         values.assign(
             1,
@@ -202,9 +235,11 @@ namespace out::h5md
     /**
      * @brief groups written with the first frame, parents before children
      *
+     * @param outputUnits units of box, positions, velocities and forces
+     *
      * @return std::vector<Group>
      */
-    std::vector<Group> frameGroups()
+    std::vector<Group> frameGroups(const OutputUnits &outputUnits)
     {
         return {
             {.path       = "particles",
@@ -216,19 +251,19 @@ namespace out::h5md
              .datasets   = {{.name = "species", .read = species}},
              .elements =
                  {{.name        = "position",
-                   .unit        = "Angstrom",
+                   .unit = unitLabel(outputUnits.position, UnitLabelStyle::H5MD),
                    .precision   = Precision::FLOAT32,
                    .perAtom     = true,
                    .spatialAxes = 1,
                    .fill        = positions},
                   {.name        = "velocity",
-                   .unit        = "Angstrom fs-1",
+                   .unit = unitLabel(outputUnits.velocity, UnitLabelStyle::H5MD),
                    .precision   = Precision::FLOAT32,
                    .perAtom     = true,
                    .spatialAxes = 1,
                    .fill        = velocities},
                   {.name        = "force",
-                   .unit        = "kcal mol-1 Angstrom-1",
+                   .unit = unitLabel(outputUnits.force, UnitLabelStyle::H5MD),
                    .precision   = Precision::FLOAT32,
                    .perAtom     = true,
                    .spatialAxes = 1,
@@ -247,7 +282,7 @@ namespace out::h5md
              .datasets = {},
              .elements =
                  {{.name        = "edges",
-                   .unit        = "Angstrom",
+                   .unit = unitLabel(outputUnits.box, UnitLabelStyle::H5MD),
                    .precision   = Precision::FLOAT64,
                    .perAtom     = false,
                    .spatialAxes = 2,
@@ -288,7 +323,7 @@ namespace out::h5md
             .value = {
                 .name       = "value",
                 .attributes = {
-                    {.name = unit, .value = std::string{element.unit}}
+                    {.name = unit, .value = element.unit}
                 }
             },
         };

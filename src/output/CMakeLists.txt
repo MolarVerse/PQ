@@ -14,11 +14,12 @@ add_library(output
     energyColumns.cpp
     energyOutput.cpp
     infoOutput.cpp
-    trajectoryOutput.cpp
+    trajOutput.cpp
     logOutput.cpp
     stdoutOutput.cpp
     rstFileOutput.cpp
     momentumOutput.cpp
+    plainTrajectoryOutput.cpp
 
     virialOutput.cpp
     stressOutput.cpp
@@ -31,6 +32,7 @@ add_library(output
     optOutput.cpp
 
     timingsOutput.cpp
+    unitAwareOutput.cpp
 )
 
 target_include_directories(output

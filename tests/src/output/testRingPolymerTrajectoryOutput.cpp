@@ -39,7 +39,6 @@ TEST_F(TestRingPolymerTrajectoryOutput, writeHeaderBoxIsExact)
         bead.setBox(orthoBox, false);
     }
 
-    _trajectoryOutput->setFilename("default.rpmd.xyz", false);
     _trajectoryOutput->writeXyz(_beads, 1, false);
     _trajectoryOutput->close();
     std::ifstream file("default.rpmd.xyz");
@@ -55,7 +54,6 @@ TEST_F(TestRingPolymerTrajectoryOutput, writeHeaderBoxIsExact)
  */
 TEST_F(TestRingPolymerTrajectoryOutput, writeXyz)
 {
-    _trajectoryOutput->setFilename("default.rpmd.xyz", false);
     _trajectoryOutput->writeXyz(_beads, 1, false);
     _trajectoryOutput->close();
     std::ifstream file("default.rpmd.xyz");
@@ -102,7 +100,6 @@ TEST_F(TestRingPolymerTrajectoryOutput, writeXyz)
  */
 TEST_F(TestRingPolymerTrajectoryOutput, writeXyzMetadata)
 {
-    _trajectoryOutput->setFilename("default.rpmd.xyz", false);
     _trajectoryOutput->writeXyz(_beads, 42, true);
     _trajectoryOutput->close();
 
@@ -119,7 +116,6 @@ TEST_F(TestRingPolymerTrajectoryOutput, writeXyzMetadata)
  */
 TEST_F(TestRingPolymerTrajectoryOutput, writeVelocities)
 {
-    _trajectoryOutput->setFilename("default.rpmd.xyz", false);
     _trajectoryOutput->writeVelocities(_beads, 1, false);
     _trajectoryOutput->close();
     std::ifstream file("default.rpmd.xyz");
@@ -172,7 +168,6 @@ TEST_F(TestRingPolymerTrajectoryOutput, writeVelocities)
  */
 TEST_F(TestRingPolymerTrajectoryOutput, writeForces)
 {
-    _trajectoryOutput->setFilename("default.rpmd.xyz", true);
     _trajectoryOutput->writeForces(_beads, 1, false);
     _trajectoryOutput->close();
     std::ifstream file("default.rpmd.xyz");
@@ -219,7 +214,6 @@ TEST_F(TestRingPolymerTrajectoryOutput, writeForces)
  */
 TEST_F(TestRingPolymerTrajectoryOutput, writeForcesMetadata)
 {
-    _trajectoryOutput->setFilename("default.rpmd.xyz", false);
     _trajectoryOutput->writeForces(_beads, 42, true);
     _trajectoryOutput->close();
 
@@ -236,7 +230,6 @@ TEST_F(TestRingPolymerTrajectoryOutput, writeForcesMetadata)
  */
 TEST_F(TestRingPolymerTrajectoryOutput, writeCharges)
 {
-    _trajectoryOutput->setFilename("default.rpmd.xyz", false);
     _trajectoryOutput->writeCharges(_beads, 1, false);
     _trajectoryOutput->close();
     std::ifstream file("default.rpmd.xyz");

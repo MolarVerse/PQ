@@ -25,6 +25,7 @@
 
 #include <gtest/gtest.h>
 
+#include <cstdio>
 #include <memory>
 
 #include "engine.hpp"
@@ -40,6 +41,7 @@ class TestSetup : public ::testing::Test
     std::unique_ptr<engine::MDEngine> _mdEngine;
 
     void SetUp() override;
+    void TearDown() override;
 };
 
 inline void TestSetup::SetUp()
@@ -52,7 +54,17 @@ inline void TestSetup::SetUp()
     _engine   = std::make_unique<engine::OptEngine>(*_settings);
     _mdEngine = std::make_unique<engine::MMMDEngine>(*_settings);
 
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    _settings->finalize();
+}
+
+/**
+ * @brief the log is created by the first write, also in tests that never set
+ * up the output files, and Settings::finalize() refuses to run if it exists
+ */
+inline void TestSetup::TearDown()
+{
+    static_cast<void>(std::remove("default.log"));
 }
 
 #endif

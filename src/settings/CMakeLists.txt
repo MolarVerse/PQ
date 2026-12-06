@@ -1,4 +1,5 @@
 add_library(settings
+    settings.cpp
     generalSettings.cpp
     simulationBoxSettings.cpp
     manostatSettings.cpp
@@ -10,16 +11,14 @@ add_library(settings
     timingsSettings.cpp
     forceFieldSettings.cpp
     qmSettings.cpp
-    ringPolymerSettings.cpp
     outputFileSettings.cpp
     optimizerSettings.cpp
     convergenceSettings.cpp
     waterModelSettings.cpp
     hessianSettings.cpp
-
-    settings.cpp
     resetKineticsSettings.cpp
     referenceSettings.cpp
+    unitSettings.cpp
 )
 
 target_include_directories(settings
@@ -31,6 +30,7 @@ target_link_libraries(settings
     PUBLIC
     utilities
     config_headers
+    file
 )
 
 if(BUILD_SHARED_LIBS)

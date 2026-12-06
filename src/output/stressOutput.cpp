@@ -25,7 +25,7 @@
 #include <format>
 
 #include "physicalData.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace out
 {
@@ -57,18 +57,18 @@ namespace out
             kcal_per_mol / angstrom3
         );
 
-        _getFilePointer() << std::format("{:10d}\t", step);
-        _getFilePointer() << std::format("{:20.5e}\t", stress[0][0]);
-        _getFilePointer() << std::format("{:20.5e}\t", stress[0][1]);
-        _getFilePointer() << std::format("{:20.5e}\t", stress[0][2]);
-        _getFilePointer() << std::format("{:20.5e}\t", stress[1][0]);
-        _getFilePointer() << std::format("{:20.5e}\t", stress[1][1]);
-        _getFilePointer() << std::format("{:20.5e}\t", stress[1][2]);
-        _getFilePointer() << std::format("{:20.5e}\t", stress[2][0]);
-        _getFilePointer() << std::format("{:20.5e}\t", stress[2][1]);
-        _getFilePointer() << std::format("{:20.5e}\n", stress[2][2]);
+        _getFilePointerAndOpen() << std::format("{:10d}\t", step);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", stress[0][0]);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", stress[0][1]);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", stress[0][2]);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", stress[1][0]);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", stress[1][1]);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", stress[1][2]);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", stress[2][0]);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\t", stress[2][1]);
+        _getFilePointerAndOpen() << std::format("{:20.5e}\n", stress[2][2]);
 
-        _getFilePointer() << std::flush;
+        _getFilePointerAndOpen() << std::flush;
     }
 
 }   // namespace out

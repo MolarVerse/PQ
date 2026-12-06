@@ -28,7 +28,7 @@
 #include <format>
 #include <iostream>
 
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -57,13 +57,13 @@ int main()
 
     // step <= n is always true here, so every reset runs in every iteration
     ResetKineticsSettings settings;
-    settings.setNScaleByUser(ITERATIONS);
-    settings.setFScaleByUser(1);
-    settings.setNResetByUser(ITERATIONS);
-    settings.setFResetByUser(1);
-    settings.setNResetAngularByUser(ITERATIONS);
-    settings.setFResetAngularByUser(1);
-    settings.setFResetForcesByUser(1);
+    settings.set_nScaleByUser(ITERATIONS);
+    settings.set_fScaleByUser(1);
+    settings.set_nResetByUser(ITERATIONS);
+    settings.set_fResetByUser(1);
+    settings.set_nResetAngularByUser(ITERATIONS);
+    settings.set_fResetAngularByUser(1);
+    settings.set_fResetForcesByUser(1);
     const auto resetKinetics = kinetics::ResetKinetics(settings);
 
     perfAllocBegin();

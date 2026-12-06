@@ -56,8 +56,8 @@
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "strongTypes.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "waterModelSettings.hpp"
 
 namespace
@@ -862,7 +862,7 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
 TEST(InterWater, NonOxygenOnlyStateInitializesEveryPair)
 {
     Settings settings;
-    settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
+    settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(kCutoff);
     settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
 
     auto oxygenOxygen = std::make_unique<pot::LennardJonesPair>(
@@ -957,12 +957,82 @@ TEST(InterWater, NonOxygenOnlyStateInitializesEveryPair)
     );
 }
 
+TEST(InterWater, UsesWaterSpecificNonCoulombCutoffRadius)
+{
+    const Distance generalCutoff = kCutoff;
+    const Distance waterCutoff   = 0.5 * kCutoff;
+
+    Settings settings;
+    settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
+    settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(generalCutoff);
+    settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(
+        waterCutoff
+    );
+
+    const LJParams params{
+        .c6  = -1.0 * kcal_per_mol * angstrom6,
+        .c12 = 1.0 * kcal_per_mol * angstrom12
+    };
+
+    auto oxygenOxygen =
+        std::make_unique<pot::LennardJonesPair>(generalCutoff, params);
+    auto oxygenHydrogen =
+        std::make_unique<pot::LennardJonesPair>(generalCutoff, params);
+    const auto *oxygenOxygenView   = oxygenOxygen.get();
+    const auto *oxygenHydrogenView = oxygenHydrogen.get();
+
+    waterModel::InterWaterState state;
+    state.oxygenOnlyNonCoulomb = true;
+    state.nonCoulombPairOO     = std::move(oxygenOxygen);
+    state.nonCoulombPairOH     = std::move(oxygenHydrogen);
+
+    HybridSettings         hybridSettings;
+    waterModel::InterWater interWater(
+        std::move(state),
+        std::make_unique<waterModel::InterWaterStrategyBruteForce>(
+            hybridSettings
+        ),
+        settings.potentialSettings
+    );
+    molsys::SimulationBox      simBox;
+    physicalData::PhysicalData physicalData;
+    molsys::CellList           cellList;
+    const auto coulomb = std::make_shared<pot::CoulombShiftedPotential>(
+        settings.potentialSettings
+    );
+
+    interWater.calculate(
+        simBox,
+        physicalData,
+        coulomb,
+        cellList,
+        settings.potentialSettings
+    );
+
+    // the oxygen-oxygen pair follows the water specific radius ...
+    EXPECT_DOUBLE_EQ(
+        oxygenOxygenView->get_radialCutoff().numerical_value_in(angstrom),
+        waterCutoff.numerical_value_in(angstrom)
+    );
+    // ... and not the general non-Coulomb radius
+    EXPECT_NE(
+        oxygenOxygenView->get_radialCutoff().numerical_value_in(angstrom),
+        generalCutoff.numerical_value_in(angstrom)
+    );
+    // pairs that are not updated in oxygen-only mode keep their cutoff
+    EXPECT_DOUBLE_EQ(
+        oxygenHydrogenView->get_radialCutoff().numerical_value_in(angstrom),
+        generalCutoff.numerical_value_in(angstrom)
+    );
+}
+
 TEST(InterWater, BruteForceAndCellListStrategiesExerciseHybridWaterRegions)
 {
     Settings settings;
     settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
+    settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(kCutoff);
     settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
-    settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+    settings.generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
     settings.hybridSettings.set_useQMChargesByUser(true);
     settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
     PotentialSettingsUtils::setEnergyCutoff(
@@ -973,7 +1043,7 @@ TEST(InterWater, BruteForceAndCellListStrategiesExerciseHybridWaterRegions)
         settings.potentialSettings,
         0.0 / angstrom2
     );
-    settings.waterModelSettings.setWaterInterModelByUser(WaterInterModel::SPC);
+    settings.waterModelSettings.set_waterInterModelByUser(WaterInterModel::SPC);
 
     const auto coulomb = std::make_shared<pot::CoulombShiftedPotential>(
         settings.potentialSettings
@@ -1013,7 +1083,7 @@ TEST(InterWater, BruteForceAndCellListStrategiesExerciseHybridWaterRegions)
         settings.potentialSettings
     );
 
-    settings.waterModelSettings.setWaterInterModelByUser(
+    settings.waterModelSettings.set_waterInterModelByUser(
         WaterInterModel::SPC_E
     );
     auto simBoxCellList = makeHybridWaterBox();
@@ -1156,10 +1226,13 @@ namespace
     template <typename Strategy>
     StrategyResult runInterWater(int stage, bool spread, Settings settings)
     {
-        settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+        settings.generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
         const HybridSettings hybridSettings;
         settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
         settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
+        settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(
+            kCutoff
+        );
         PotentialSettingsUtils::setEnergyCutoff(
             settings.potentialSettings,
             0.0 / angstrom
@@ -1169,7 +1242,7 @@ namespace
             0.0 / angstrom2
         );
 
-        settings.waterModelSettings.setWaterInterModelByUser(
+        settings.waterModelSettings.set_waterInterModelByUser(
             WaterInterModel::SPC
         );
 
@@ -1425,7 +1498,7 @@ namespace
     template <typename Strategy>
     StrategyResult runPotential(int stage, Settings settings)
     {
-        settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+        settings.generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
         const HybridSettings hybridSettings;
         settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
         settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
@@ -1530,7 +1603,7 @@ TEST(PotentialStrategies, BruteForceAndCellListGiveTheSameEnergiesAndForces)
     {
         if (withWaterModel)
         {
-            settings.waterModelSettings.setWaterInterModelByUser(
+            settings.waterModelSettings.set_waterInterModelByUser(
                 WaterInterModel::SPC
             );
         }
@@ -1571,7 +1644,7 @@ TEST(PotentialStrategies, HybridRegionsExerciseBruteForceAndCellList)
 {
     Settings settings;
     settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
-    settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+    settings.generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
     HybridSettings hybridSettings;
     hybridSettings.set_useQMChargesByUser(true);
     settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
@@ -1655,7 +1728,7 @@ TEST(PotentialStrategies, HybridRegionsExerciseBruteForceAndCellList)
     EXPECT_NE(bruteForce.clone(), nullptr);
     EXPECT_NE(cellListPotential.clone(), nullptr);
 
-    settings.waterModelSettings.setWaterInterModelByUser(
+    settings.waterModelSettings.set_waterInterModelByUser(
         WaterInterModel::SPC_E
     );
     auto filteredBox      = makeHybridWaterBox();

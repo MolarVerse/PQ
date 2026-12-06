@@ -49,8 +49,8 @@
 #include "stringUtilities.hpp"
 #include "strongTypes.hpp"
 #include "thermostatSettings.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 namespace setup
 {
@@ -337,7 +337,7 @@ namespace setup
         auto &simBox = _engine.get_simulationBox();
 
         const auto isDensitySet =
-            _engine.getSettings().simulationBoxSettings.isDensitySetByUser();
+            _engine.getSettings().simulationBoxSettings.is_densitySetByUser();
         const auto isBoxSet = simBox.wasBoxSetViaStartFile();
 
         if (!isDensitySet && !isBoxSet)
@@ -346,7 +346,7 @@ namespace setup
         if (!isBoxSet)
         {
             simBox.setDensity(
-                _engine.getSettings().simulationBoxSettings.getDensity()
+                _engine.getSettings().simulationBoxSettings.get_density()
             );
             const auto boxDim = simBox.calcBoxDimFromDensity();
             simBox.setBox(molsys::OrthorhombicBox(boxDim), isBoxSet);
@@ -362,7 +362,7 @@ namespace setup
         else
         {
             simBox.setDensity(
-                _engine.getSettings().simulationBoxSettings.getDensity()
+                _engine.getSettings().simulationBoxSettings.get_density()
             );
             const auto volume = simBox.getVolume();
             const auto density =
@@ -439,8 +439,8 @@ namespace setup
     void SimulationBoxSetup::initVelocities()
     {
         const auto initializeVelocities =
-            _engine.getSettings().simulationBoxSettings.getInitializeVelocities(
-            );
+            _engine.getSettings()
+                .simulationBoxSettings.get_initializeVelocities();
         if (initializeVelocities == InitVelocities::FALSE ||
             (initializeVelocities == InitVelocities::TRUE &&
              !getZeroVelocities()))
@@ -451,7 +451,7 @@ namespace setup
         };
         maxwellBoltzmann.initializeVelocities(
             _engine.get_simulationBox(),
-            _engine.getSettings().kinetics.getStartTemperature()
+            _engine.getSettings().kinetics.get_startTemperature()
         );
     }
 
@@ -560,8 +560,8 @@ namespace setup
         log.writeEmptyLine();
 
         const auto initVelocities =
-            _engine.getSettings().simulationBoxSettings.getInitializeVelocities(
-            );
+            _engine.getSettings()
+                .simulationBoxSettings.get_initializeVelocities();
 
         if (initVelocities == InitVelocities::TRUE && !getZeroVelocities())
         {
@@ -576,9 +576,10 @@ namespace setup
         }
 
         const auto startTemperature =
-            _engine.getSettings().kinetics.getStartTemperature();
+            _engine.getSettings().kinetics.get_startTemperature();
 
-        const auto jobtype = _engine.getSettings().generalSettings.getJobtype();
+        const auto jobtype =
+            _engine.getSettings().generalSettings.get_jobType();
 
         // ring polymer beads get Maxwell-Boltzmann velocities on their own
         if (initVelocities == InitVelocities::FALSE && getZeroVelocities() &&

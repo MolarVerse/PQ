@@ -23,13 +23,7 @@
 #ifndef INPUT__TOPOLOGY_FILE_READER__DIHEDRAL_SECTION_HPP
 #define INPUT__TOPOLOGY_FILE_READER__DIHEDRAL_SECTION_HPP
 
-#include "topologySection.hpp"
-
-namespace engine
-{
-    class Engine;   // forward declaration
-}   // namespace engine
-
+#include "topologyFileForceFieldSection.hpp"
 namespace input::topology
 {
     /**
@@ -38,17 +32,22 @@ namespace input::topology
      * @brief reads dihedral section of topology file
      *
      */
-    class DihedralSection : public TopologySection
+    class DihedralSection : public TopologyFileForceFieldSection
     {
-       public:
-        void processSection(
-            std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
-        ) override;
+       private:
+        static constexpr const auto* _title = "dihedrals";
 
-        [[nodiscard]] std::string keyword() override;
-        void endedNormally(bool endedNormal, size_t lineNumber) const override;
+       public:
+        using TopologyFileForceFieldSection::TopologyFileForceFieldSection;
+
+        [[nodiscard]] std::string        getTitle() const override;
+        [[nodiscard]] static std::string getTitleStatic();
+
+       private:
+        void _processSection(
+            const std::vector<std::string>& lineElements,
+            size_t                          lineNumber
+        ) const override;
     };
 }   // namespace input::topology
 

@@ -36,49 +36,43 @@ struct TestOutputUtils
 void TestOutputUtils::openFile(out::Output &output) { output._openFile(); }
 
 /**
- * @brief tests setting output filename
+ * @brief tests that the file is opened with the first write, not the
+ * construction
  *
  */
-TEST(TestOutput, testSpecialSetFilename)
+TEST(TestOutput, testFileIsOpenedLazily)
 {
-    auto output = out::Output("default.log");
+    const std::string testFileName = "test_output.txt";
+    std::filesystem::remove(testFileName);
 
-    EXPECT_THROW_MSG(
-        output.setFilename("", false),
-        exc::InputFileException,
-        "Filename cannot be empty"
-    );
+    auto output = out::Output(testFileName);
 
+    EXPECT_EQ(output.get_fileName(), testFileName);
+    EXPECT_FALSE(std::filesystem::exists(testFileName));
+
+    EXPECT_NO_THROW(TestOutputUtils::openFile(output));
+    EXPECT_TRUE(std::filesystem::exists(testFileName));
+
+    EXPECT_NO_THROW(output.close());
+    std::filesystem::remove(testFileName);
+}
+
+/**
+ * @brief tests that a file that cannot be opened is reported
+ *
+ */
+TEST(TestOutput, testSpecialOpenFile)
+{
     const std::string testDirName = "test_output_dir";
     std::filesystem::create_directory(testDirName);
 
-    EXPECT_THROW_MSG(
-        output.setFilename(testDirName, false),
-        exc::InputFileException,
-        std::format("File already exists - filename = {}", testDirName)
-    );
+    auto output = out::Output(testDirName);
 
     EXPECT_THROW_MSG(
         TestOutputUtils::openFile(output),
         exc::InputFileException,
-        std::format("Could not open file - filename = {}", testDirName)
+        std::format("Could not open file - fileName = {}", testDirName)
     );
 
     std::filesystem::remove(testDirName);
-
-    const std::string testFileName = "test_output.txt";
-    std::ofstream     testFile(testFileName);
-    testFile.close();
-
-    EXPECT_THROW_MSG(
-        output.setFilename(testFileName, false),
-        exc::InputFileException,
-        std::format("File already exists - filename = {}", testFileName)
-    );
-
-    EXPECT_NO_THROW(output.setFilename(testFileName, true));
-    EXPECT_NO_THROW(output.close());
-    EXPECT_EQ(output.getFilename(), testFileName);
-
-    std::filesystem::remove(testFileName);
 }

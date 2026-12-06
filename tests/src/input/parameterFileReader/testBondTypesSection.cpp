@@ -28,9 +28,10 @@
 #include "bondSection.hpp"
 #include "engine.hpp"
 #include "exceptions.hpp"
+#include "testBeginEnd.hpp"
 #include "testParameterFileSection.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief test bonds section processing one line
@@ -39,8 +40,11 @@
 TEST_F(TestParameterFileSection, processSectionBonds)
 {
     std::vector<std::string>          lineElements = {"0", "1.22", "234.3"};
-    input::parameterFile::BondSection bondSection;
-    bondSection.processSection(lineElements, *_engine, 0);
+    input::parameterFile::BondSection bondSection{
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    };
+    TestBeginEndSectionUtils::processSection(bondSection, lineElements, 0);
     const auto &bondTypes = _engine->getForceField()->getBondTypes();
     EXPECT_EQ(bondTypes.size(), 1);
     EXPECT_EQ(bondTypes[0].getId(), BondId{0});
@@ -52,7 +56,7 @@ TEST_F(TestParameterFileSection, processSectionBonds)
 
     lineElements = {"1", "2", "1.0", "0"};
     EXPECT_THROW_MSG(
-        bondSection.processSection(lineElements, *_engine, 0),
+        TestBeginEndSectionUtils::processSection(bondSection, lineElements, 0),
         exc::ParameterFileException,
         "Wrong number of arguments in parameter file bond section at line 0 - "
         "number of elements has to be 3!"
@@ -60,7 +64,7 @@ TEST_F(TestParameterFileSection, processSectionBonds)
 
     lineElements = {"1", "-2", "1.0"};
     EXPECT_THROW_MSG(
-        bondSection.processSection(lineElements, *_engine, 0),
+        TestBeginEndSectionUtils::processSection(bondSection, lineElements, 0),
         exc::ParameterFileException,
         "Parameter file bond section at line 0 - equilibrium distance has to "
         "be positive!"
@@ -69,12 +73,16 @@ TEST_F(TestParameterFileSection, processSectionBonds)
 
 TEST_F(TestParameterFileSection, endedNormallyBonds)
 {
-    auto bondSection = input::parameterFile::BondSection();
-    ASSERT_NO_THROW(bondSection.endedNormally(true));
+    auto bondSection = input::parameterFile::BondSection{
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    };
+    ASSERT_NO_THROW(TestBeginEndSectionUtils::endedNormally(bondSection, true));
 
     ASSERT_THROW_MSG(
-        bondSection.endedNormally(false),
+        TestBeginEndSectionUtils::endedNormally(bondSection, false),
         exc::ParameterFileException,
-        "Parameter file bonds section ended abnormally!"
+        "Section bonds section ended abnormally in file " +
+            _settings.fileSettings.get_parameterFile() + "!"
     );
 }

@@ -29,6 +29,7 @@
 #include "engine.hpp"
 #include "exceptions.hpp"
 #include "strongTypes.hpp"
+#include "testBeginEnd.hpp"
 #include "testTopologySection.hpp"
 #include "throwWithMessage.hpp"
 
@@ -39,8 +40,12 @@
 TEST_F(TestTopologySection, processSectionAngle)
 {
     std::vector<std::string>      lineElements = {"2", "1", "3", "7"};
-    input::topology::AngleSection angleSection;
-    angleSection.processSection(lineElements, *_engine, 0);
+    input::topology::AngleSection angleSection{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        *_engine->getForceField()
+    };
+    TestBeginEndSectionUtils::processSection(angleSection, lineElements, 0);
 
     const auto& angles = _engine->getForceField()->getAngles();
     const auto& simBox = _engine->get_simulationBox();
@@ -56,19 +61,19 @@ TEST_F(TestTopologySection, processSectionAngle)
     EXPECT_EQ(angles[0].isLinker(), false);
 
     lineElements = {"2", "1", "3", "7", "*"};
-    angleSection.processSection(lineElements, *_engine, 0);
+    TestBeginEndSectionUtils::processSection(angleSection, lineElements, 0);
     EXPECT_EQ(angles[1].isLinker(), true);
 
     lineElements = {"1", "1", "2", "3"};
     EXPECT_THROW_MSG(
-        angleSection.processSection(lineElements, *_engine, 0),
+        TestBeginEndSectionUtils::processSection(angleSection, lineElements, 0),
         exc::TopologyException,
         "Topology file angle section at line 0 - atoms cannot be the same!"
     );
 
     lineElements = {"1", "2", "7"};
     EXPECT_THROW_MSG(
-        angleSection.processSection(lineElements, *_engine, 0),
+        TestBeginEndSectionUtils::processSection(angleSection, lineElements, 0),
         exc::TopologyException,
         "Wrong number of arguments in topology file angle section at line 0 - "
         "number of elements has to be 4 or 5!"
@@ -76,7 +81,7 @@ TEST_F(TestTopologySection, processSectionAngle)
 
     lineElements = {"1", "2", "3", "7", "#"};
     EXPECT_THROW_MSG(
-        angleSection.processSection(lineElements, *_engine, 0),
+        TestBeginEndSectionUtils::processSection(angleSection, lineElements, 0),
         exc::TopologyException,
         "Fifth entry in topology file in angle section has to be a '*' or "
         "empty at line 0!"
@@ -89,11 +94,18 @@ TEST_F(TestTopologySection, processSectionAngle)
  */
 TEST_F(TestTopologySection, endedNormallyAngle)
 {
-    input::topology::AngleSection angleSection;
+    input::topology::AngleSection angleSection{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        *_engine->getForceField()
+    };
     EXPECT_THROW_MSG(
-        angleSection.endedNormally(false, 0),
+        TestBeginEndSectionUtils::endedNormally(angleSection, false),
         exc::TopologyException,
-        "Topology file angle section at line 0 - no end of section found!"
+        "Section angles section ended abnormally in file " +
+            _settings.fileSettings.get_topologyFile() + "!"
     );
-    EXPECT_NO_THROW(angleSection.endedNormally(true, 0));
+    EXPECT_NO_THROW(
+        TestBeginEndSectionUtils::endedNormally(angleSection, true)
+    );
 }

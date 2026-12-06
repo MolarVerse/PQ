@@ -26,6 +26,7 @@
 #include <gtest/gtest.h>
 
 #include <filesystem>
+#include <memory>
 #include <string>
 
 #include "mmmdEngine.hpp"
@@ -73,6 +74,10 @@ inline void TestTopologySection::SetUp()
 
     _engine->get_simulationBox().addMolecule(molecule1);
     _engine->get_simulationBox().addMolecule(molecule2);
+
+    // NOTE: the sections take the file name for their error messages,
+    //       reading an unset topology file name throws
+    _settings.fileSettings.set_topologyFileByUser(_topologyFileName);
 }
 
 inline void TestTopologySection::TearDown()

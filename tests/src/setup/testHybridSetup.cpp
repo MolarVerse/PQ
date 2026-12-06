@@ -37,7 +37,7 @@
 #include "qmSettings.hpp"
 #include "testSetup.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace
 {
@@ -62,8 +62,8 @@ namespace
         engine::Engine &engine
     )
     {
-        settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
-        settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+        settings.generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
+        settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
         settings.hybridSettings.set_forcedCoreListByUser({});
         settings.hybridSettings.set_forcedLayerListByUser({});
         settings.hybridSettings.set_forcedOuterListByUser({});
@@ -88,7 +88,7 @@ namespace
 TEST_F(TestSetup, setupHybridIsNoOpWhenQMMMNotActive)
 {
     // not QMMM_MD
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     EXPECT_NO_THROW(setup::setupHybrid(*_engine));
 }
 
@@ -120,7 +120,7 @@ TEST_F(TestSetup, setupHybridConfiguresDefaultCenter)
 TEST_F(TestSetup, setupHybridConfiguresExplicitLists)
 {
     configureValidHybridSettings(*_settings, *_engine);
-    _settings->qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    _settings->qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     _settings->hybridSettings.set_innerRegionCenterByUser({0, 1});
     _settings->hybridSettings.set_forcedCoreListByUser({0});
     _settings->hybridSettings.set_forcedLayerListByUser({1});

@@ -25,7 +25,7 @@
 #include <cmath>
 
 #include "guffPair.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests the calculation of the energy and force of a GuffPair

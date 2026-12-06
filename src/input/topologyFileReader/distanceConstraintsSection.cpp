@@ -24,11 +24,11 @@
 
 #include <format>
 
+#include "constraints.hpp"
 #include "distanceConstraint.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input::topology
 {
@@ -46,7 +46,6 @@ namespace input::topology
      * 6. dk/dt
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the topology file being processed
      *
      * @throws exc::TopologyException if number of elements in line is
@@ -56,11 +55,10 @@ namespace input::topology
      * @throws exc::TopologyException if lower distance is greater than
      * upper distance
      */
-    void DistanceConstraintsSection::processSection(
-        std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
-    )
+    void DistanceConstraintsSection::_processSection(
+        const std::vector<std::string> &lineElements,
+        size_t                          lineNumber
+    ) const
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
         if (lineElements.size() != 6)
@@ -109,7 +107,7 @@ namespace input::topology
             );
         }
 
-        auto &simBox = engine.get_simulationBox();
+        auto &simBox = _get_simulationBox();
 
         const auto [molecule1, atomIndex1] =
             simBox.findMoleculeByGlobalAtomIndex(atom1);
@@ -127,7 +125,7 @@ namespace input::topology
             dSpringConstantDt
         );
 
-        engine.get_constraints().addDistanceConstraint(distanceConstraint);
+        _get_constraints().addDistanceConstraint(distanceConstraint);
     }
 
     /**
@@ -135,36 +133,13 @@ namespace input::topology
      *
      * @return "dist_constraints"
      */
-    std::string DistanceConstraintsSection::keyword()
-    {
-        return "dist_constraints";
-    }
+    std::string DistanceConstraintsSection::getTitle() const { return _title; }
 
     /**
-     * @brief checks if distance constraints sections ends normally
+     * @brief returns the static keyword of the distance constraints section
      *
-     * @param endedNormal
-     * @param lineNumber the line number in the topology file being processed
-     *
-     * @throws exc::TopologyException if endedNormal is false
+     * @return "dist_constraints"
      */
-    void DistanceConstraintsSection::endedNormally(
-        bool   endedNormal,
-        size_t lineNumber
-    ) const
-    {
-        if (!endedNormal)
-        {
-            throw exc::TopologyException(
-                std::format(
-                    "Topology file error in \"Distance Constraints\" section "
-                    "at "
-                    "line "
-                    "{} - no end of section found!",
-                    lineNumber
-                )
-            );
-        }
-    }
+    std::string DistanceConstraintsSection::getTitleStatic() { return _title; }
 
 }   // namespace input::topology

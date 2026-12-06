@@ -26,6 +26,7 @@
 #include "enums/jobtype.hpp"
 #include "enums/qm.hpp"
 #include "exceptions.hpp"
+#include "fileSettings.hpp"
 #include "generalSettings.hpp"
 #include "hessianSettings.hpp"
 #include "inputFileReader.hpp"
@@ -50,7 +51,7 @@ namespace input
          */
         void validateOptimizer(const Settings& settings)
         {
-            const auto& jobType = settings.generalSettings.getJobtype();
+            const auto& jobType = settings.generalSettings.get_jobType();
             const auto  optimizerActive =
                 isOptJobType(jobType) ||
                 (jobType == JobType::MM_HESSIAN &&
@@ -74,10 +75,11 @@ namespace input
         const Settings& settings
     ) const
     {
+        _validateRequiredKeywords(settings);
         _validateTimings(settings);
         validateOptimizer(settings);
 
-        const auto& jobType = settings.generalSettings.getJobtype();
+        const auto& jobType = settings.generalSettings.get_jobType();
         if (isQMActivated(jobType))
         {
             _validateQM(
@@ -99,7 +101,29 @@ namespace input
         _validateReactionFieldCoulomb(
             settings.potentialSettings.get_coulombLRType()
         );
-        _validateRingPolymer(settings.generalSettings.getJobtype());
+        _validateRingPolymer(settings.generalSettings.get_jobType());
+    }
+
+    /**
+     * @brief validates the keywords that every input file needs
+     *
+     * @throws exc::InputFileException if `jobtype` or `start_file` is missing
+     */
+    void InputFileReader::_validateRequiredKeywords(const Settings& settings)
+    {
+        if (!settings.generalSettings.is_jobTypeSetByUser())
+        {
+            throw exc::InputFileException(
+                "Missing keyword \"jobtype\" in input file"
+            );
+        }
+
+        if (!settings.fileSettings.isStartFileNameSetByUser())
+        {
+            throw exc::InputFileException(
+                "Missing keyword \"start_file\" in input file"
+            );
+        }
     }
 
     /**
@@ -112,7 +136,7 @@ namespace input
     {
         using enum JobType;
 
-        const auto jobType = settings.generalSettings.getJobtype();
+        const auto jobType = settings.generalSettings.get_jobType();
         const auto requiresNumberOfSteps =
             isMDJobType(jobType) || isOptJobType(jobType) ||
             (jobType == MM_HESSIAN &&
@@ -152,21 +176,21 @@ namespace input
         const DftbSettings& dftbSettings
     ) const
     {
-        if (!qmSettings.isQMMethodSetByUser())
+        if (!qmSettings.is_qmMethodSetByUser())
             throw exc::InputFileException(
                 "QM job selected but the \"qm_prog\" keyword has not been set"
             );
 
-        const auto qmMethod = qmSettings.getQMMethod();
+        const auto qmMethod = qmSettings.get_qmMethod();
 
         if (qmMethod == QMMethod::ASE_DFTBPLUS)
         {
-            if (dftbSettings.getSlakosType() == SlakosType::NONE)
+            if (dftbSettings.get_slakosType() == SlakosType::NONE)
                 throw exc::InputFileException(
                     "ASE-DFTB+ requires slakos to be 3ob, matsci, or custom"
                 );
 
-            if (dftbSettings.getSlakosType() == SlakosType::CUSTOM &&
+            if (dftbSettings.get_slakosType() == SlakosType::CUSTOM &&
                 !getKeywordSet("slakos_path"))
             {
                 throw exc::InputFileException(
@@ -175,9 +199,9 @@ namespace input
                 );
             }
 
-            auto useThirdOrder = dftbSettings.useThirdOrderDftb();
+            auto useThirdOrder = dftbSettings.get_useThirdOrderDftb();
 
-            if (dftbSettings.getSlakosType() == SlakosType::THREEOB &&
+            if (dftbSettings.get_slakosType() == SlakosType::THREEOB &&
                 !getKeywordSet("third_order"))
                 useThirdOrder = true;
 
@@ -190,7 +214,7 @@ namespace input
             }
 
             if (useThirdOrder &&
-                dftbSettings.getSlakosType() != SlakosType::THREEOB &&
+                dftbSettings.get_slakosType() != SlakosType::THREEOB &&
                 !getKeywordSet("hubbard_derivs"))
             {
                 throw exc::InputFileException(
@@ -212,8 +236,8 @@ namespace input
         if (qmMethod != QMMethod::MACE)
             return;
 
-        const auto modelType    = maceSettings.getMaceModelType();
-        const auto model        = maceSettings.getMaceModel();
+        const auto modelType    = maceSettings.get_maceModelType();
+        const auto model        = maceSettings.get_maceModel();
         const auto modelPathSet = getKeywordSet("mace_model_path");
 
         if (modelType != MaceModelType::MACE_MP && model != MaceModel::SMALL &&
@@ -264,7 +288,7 @@ namespace input
         const ThermostatSettings&    thermostatSettings
     ) const
     {
-        const auto thermostatType    = thermostatSettings.getThermostatType();
+        const auto thermostatType    = thermostatSettings.get_thermostatType();
         const auto targetTempDefined = getKeywordSet("temp");
         const auto startTempDefined  = getKeywordSet("start_temp");
         const auto endTempDefined    = getKeywordSet("end_temp");
@@ -295,7 +319,8 @@ namespace input
             }
         }
 
-        if (simBoxSettings.getInitializeVelocities() != InitVelocities::FALSE &&
+        if (simBoxSettings.get_initializeVelocities() !=
+                InitVelocities::FALSE &&
             !targetTempDefined && !startTempDefined && !endTempDefined)
             throw exc::InputFileException(
                 "Initializing velocities requires temp, start_temp, or end_temp"
@@ -331,7 +356,7 @@ namespace input
 
         // only an MD job has a time step
         if (isMDJobType(jobType) &&
-            timings.getTimeStep() > manostatSettings.get_tau())
+            timings.get_timeStep() > manostatSettings.get_tau())
         {
             throw exc::InputFileException(
                 "The timestep must not exceed the manostat relaxation time"

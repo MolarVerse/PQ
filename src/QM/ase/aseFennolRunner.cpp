@@ -60,11 +60,11 @@ namespace QM
             const pybind11::dict calculatorArgs;
 
             calculatorArgs["model"] =
-                fennolSettings.getFennolModelPath().c_str();
+                fennolSettings.get_fennolModelPath().c_str();
             calculatorArgs["gpu_preprocessing"] =
-                pybind11::bool_(fennolSettings.useGPUPreprocessing());
+                pybind11::bool_(fennolSettings.get_useGPUPreprocessing());
             calculatorArgs["use_float64"] = pybind11::bool_(
-                generalSettings.getFloatingPointType() == FPType::DOUBLE
+                generalSettings.get_floatingPointType() == FPType::DOUBLE
             );
 
             _setAseCalculator(

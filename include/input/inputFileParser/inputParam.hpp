@@ -82,6 +82,9 @@ namespace input
         void                                  clearValue() override;
 
        private:
+        template <typename U>
+        friend class InputKey;
+
         [[nodiscard]]
         static std::string _valueToString(const T &value);
     };

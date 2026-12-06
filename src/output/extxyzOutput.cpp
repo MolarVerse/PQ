@@ -29,21 +29,11 @@
 
 #include "box.hpp"
 #include "frame.hpp"
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/units.hpp"
 
 namespace out
 {
-    namespace detail
-    {
-        constexpr std::size_t EXTXYZ_VEL_WIDTH  = 20;
-        constexpr int         LATTICE_PRECISION = 8;
-        constexpr int         ENERGY_PRECISION  = 10;
-
-        constexpr auto PROPERTIES =
-            "species:S:1:pos:R:3:vel:R:3:forces:R:3:charge:R:1";
-
-    }   // namespace detail
-
     /**
      * @brief write one frame
      *
@@ -59,8 +49,13 @@ namespace out
         using textFormat::NAME_WIDTH;
         using textFormat::PRECISION;
 
-        const auto matrix =
-            frame.box->getBoxMatrix().numerical_value_in(angstrom);
+        constexpr std::size_t velocityWidth    = 20;
+        constexpr int         latticePrecision = 8;
+        constexpr int         energyPrecision  = 10;
+
+        const auto &units = _get_unitSettings().getPQOutputUnits();
+
+        const auto matrix = toUnit(frame.box->getBoxMatrix(), units.box);
 
         _buffer.clear();
         _buffer.left(frame.atoms.size(), 0).put('\n');
@@ -75,24 +70,27 @@ namespace out
                     _buffer.put(' ');
                 }
 
-                _buffer.fixed(matrix[i][vector], 0, detail::LATTICE_PRECISION);
+                _buffer.fixed(matrix[i][vector], 0, latticePrecision);
             }
         }
 
-        _buffer.append("\" Properties=").append(detail::PROPERTIES);
+        _buffer.append("\" Properties=")
+            .append("species:S:1:pos:R:3:vel:R:3:forces:R:3:charge:R:1");
         _buffer.append(" pbc=\"T T T\" step=").left(step, 0);
         _buffer.append(" energy=")
             .fixed(
                 frame.potentialEnergy.numerical_value_in(kcal_per_mol),
                 0,
-                detail::ENERGY_PRECISION
+                energyPrecision
             );
         _buffer.append(" units=pq\n");
 
         for (const auto &atom : frame.atoms)
         {
-            const auto pos = frame.box->wrapPositionIntoBox(atom.position)
-                                 .numerical_value_in(angstrom);
+            const auto pos = toUnit(
+                frame.box->wrapPositionIntoBox(atom.position),
+                units.position
+            );
 
             _buffer.left(atom.name, NAME_WIDTH);
 
@@ -101,14 +99,12 @@ namespace out
                 _buffer.put(' ').fixed(value, FIXED_WIDTH, PRECISION);
             }
 
-            const auto vel = atom.velocity.numerical_value_in(angstrom / s);
-            const auto force =
-                atom.force.numerical_value_in(kcal_per_mol / angstrom);
+            const auto vel   = toUnit(atom.velocity, units.velocity);
+            const auto force = toUnit(atom.force, units.force);
 
             for (const double value : {vel[0], vel[1], vel[2]})
             {
-                _buffer.put(' ')
-                    .scientific(value, detail::EXTXYZ_VEL_WIDTH, PRECISION);
+                _buffer.put(' ').scientific(value, velocityWidth, PRECISION);
             }
 
             for (const double value : {force[0], force[1], force[2]})
@@ -125,11 +121,11 @@ namespace out
         }
 
         const auto text = _buffer.view();
-        _getFilePointer().write(
+        _getFilePointerAndOpen().write(
             text.data(),
             static_cast<std::streamsize>(text.size())
         );
-        _getFilePointer() << std::flush;
+        _getFilePointerAndOpen() << std::flush;
     }
 
 }   // namespace out

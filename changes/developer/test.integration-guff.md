@@ -1,0 +1,1 @@
+- Add integration tests for the general GUFF formula: one charged pair at rest is compared with the formula for every kind of term and all together, and with the closed forms of Lennard-Jones, Lennard-Jones 9-12, Buckingham and Morse for the coefficients that express them (energies and forces, inside and beyond the cutoff).

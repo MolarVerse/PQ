@@ -29,14 +29,13 @@
 #include "optOutput.hpp"
 #include "steepestDescent.hpp"
 #include "testOutputBase.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST(TestOptOutput, writeProducesStepAndAllConvergenceColumns)
 {
     const std::string path = "default.opt.test";
 
     out::OptOutput out(path);
-    out.setFilename(path, false);
 
     opt::SteepestDescent opt;
     opt::Convergence     conv(
@@ -75,7 +74,6 @@ TEST(TestOptOutput, writeAbsoluteStrategyZeroesOutRelativeFlag)
     const std::string path = "default.opt.test";
 
     out::OptOutput out(path);
-    out.setFilename(path, false);
 
     opt::SteepestDescent opt;
     opt::Convergence     conv(
@@ -114,7 +112,6 @@ TEST(TestOptOutput, writeRelativeStrategyZeroesOutAbsoluteFlag)
     const std::string path = "default.opt.test";
 
     out::OptOutput out(path);
-    out.setFilename(path, false);
 
     opt::SteepestDescent opt;
     opt::Convergence     conv(
@@ -151,7 +148,6 @@ TEST(TestOptOutput, writeRespectsDisabledEnergyConv)
     const std::string path = "default.opt.test";
 
     out::OptOutput out(path);
-    out.setFilename(path, false);
 
     opt::SteepestDescent opt;
     opt::Convergence     conv(

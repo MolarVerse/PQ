@@ -31,7 +31,7 @@
 #include "qmSettings.hpp"
 #include "simulationBox.hpp"
 #include "stringUtilities.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace QM
 {
@@ -75,7 +75,7 @@ namespace QM
         const HybridSettings & /*hybridSettings*/
     )
     {
-        const auto scriptFileName = _getExternalQMSettings().getQMScript();
+        const auto scriptFileName = _getExternalQMSettings().get_qmScript();
 
         if (!mstd::File(scriptFileName).exists())
         {

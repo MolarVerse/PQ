@@ -42,7 +42,7 @@
 #include <vector>
 
 #include "settings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -222,7 +222,7 @@ namespace benchQMRunner
             std::filesystem::temp_directory_path() /
             std::format(
                 "pq_perf_qm_runner_{}",
-                QMMethodMeta::toString(settings.qmSettings.getQMMethod())
+                QMMethodMeta::toString(settings.qmSettings.get_qmMethod())
             );
         std::filesystem::remove_all(directory);
         std::filesystem::create_directories(directory);
@@ -232,16 +232,16 @@ namespace benchQMRunner
         const auto original = std::filesystem::current_path();
         std::filesystem::current_path(directory);
 
-        settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+        settings.generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
         settings.hybridSettings.finalize(
             settings.fileSettings,
-            settings.generalSettings.getJobtype()
+            settings.generalSettings.get_jobType()
         );
-        settings.qmSettings.setRemoveNetForceByUser(true);
-        settings.qmSettings.setQMLoopTimeLimitByUser(0.0 * s);
+        settings.qmSettings.set_removeNetForceByUser(true);
+        settings.qmSettings.set_qmLoopTimeLimitByUser(0.0 * s);
 
         ExternalQMSettings externalQMSettings;
-        externalQMSettings.setQMScriptFullPathByUser(
+        externalQMSettings.set_qmScriptFullPathByUser(
             (directory / "script.sh").string()
         );
         externalQMSettings.finalize();

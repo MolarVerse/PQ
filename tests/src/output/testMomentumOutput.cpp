@@ -28,7 +28,7 @@
 #include "momentumOutput.hpp"
 #include "physicalData.hpp"
 #include "testEnergyOutput.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 /**
@@ -44,7 +44,6 @@ TEST_F(TestEnergyOutput, writeMomentumFile)
         linalg::Vec3D(4.0, 0.0, 3.0) * g_per_mol * angstrom * angstrom / fs
     );
 
-    _momentumOutput->setFilename("default.mom", false);
     _momentumOutput->write(100, *_physicalData);
     _momentumOutput->close();
 

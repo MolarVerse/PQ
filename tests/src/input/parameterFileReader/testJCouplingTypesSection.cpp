@@ -28,22 +28,29 @@
 #include "engine.hpp"
 #include "exceptions.hpp"
 #include "jCouplingSection.hpp"
+#include "testBeginEnd.hpp"
 #include "testParameterFileSection.hpp"
 #include "throwWithMessage.hpp"
 
 TEST_F(TestParameterFileSection, jCouplingSectionKeyword)
 {
-    input::parameterFile::JCouplingSection section;
-    EXPECT_EQ(section.keyword(), "j_couplings");
+    input::parameterFile::JCouplingSection section{
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    };
+    EXPECT_EQ(section.getTitle(), "j_couplings");
 }
 
 TEST_F(TestParameterFileSection, jCouplingSectionProcessSevenElements)
 {
-    input::parameterFile::JCouplingSection section;
+    input::parameterFile::JCouplingSection section{
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    };
     // id, J0, fc, a, b, c, phase
     std::vector<std::string> lineElements =
         {"7", "1.0", "2.0", "3.0", "4.0", "5.0", "30.0"};
-    section.processSection(lineElements, *_engine, 0);
+    TestBeginEndSectionUtils::processSection(section, lineElements, 0);
 
     const auto &types = _engine->getForceField()->getJCouplTypes();
     ASSERT_EQ(types.size(), 1U);
@@ -57,35 +64,53 @@ TEST_F(TestParameterFileSection, jCouplingSectionProcessSevenElements)
 
 TEST_F(TestParameterFileSection, jCouplingSectionAcceptsZeroSymmetry)
 {
-    input::parameterFile::JCouplingSection section;
-    std::vector<std::string>               lineElements =
+    input::parameterFile::JCouplingSection section{
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    };
+    std::vector<std::string> lineElements =
         {"1", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0"};
-    EXPECT_NO_THROW(section.processSection(lineElements, *_engine, 0));
+    EXPECT_NO_THROW(
+        TestBeginEndSectionUtils::processSection(section, lineElements, 0)
+    );
     EXPECT_EQ(_engine->getForceField()->getJCouplTypes().size(), 1U);
 }
 
 TEST_F(TestParameterFileSection, jCouplingSectionAcceptsPlusSymmetry)
 {
-    input::parameterFile::JCouplingSection section;
-    std::vector<std::string>               lineElements =
+    input::parameterFile::JCouplingSection section{
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    };
+    std::vector<std::string> lineElements =
         {"2", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "+"};
-    EXPECT_NO_THROW(section.processSection(lineElements, *_engine, 0));
+    EXPECT_NO_THROW(
+        TestBeginEndSectionUtils::processSection(section, lineElements, 0)
+    );
 }
 
 TEST_F(TestParameterFileSection, jCouplingSectionAcceptsMinusSymmetry)
 {
-    input::parameterFile::JCouplingSection section;
-    std::vector<std::string>               lineElements =
+    input::parameterFile::JCouplingSection section{
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    };
+    std::vector<std::string> lineElements =
         {"3", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "-"};
-    EXPECT_NO_THROW(section.processSection(lineElements, *_engine, 0));
+    EXPECT_NO_THROW(
+        TestBeginEndSectionUtils::processSection(section, lineElements, 0)
+    );
 }
 
 TEST_F(TestParameterFileSection, jCouplingSectionThrowsOnTooFewElements)
 {
-    input::parameterFile::JCouplingSection section;
-    std::vector<std::string>               lineElements = {"1", "2", "3"};
+    input::parameterFile::JCouplingSection section{
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    };
+    std::vector<std::string> lineElements = {"1", "2", "3"};
     EXPECT_THROW_MSG(
-        section.processSection(lineElements, *_engine, 0),
+        TestBeginEndSectionUtils::processSection(section, lineElements, 0),
         exc::ParameterFileException,
         "Wrong number of arguments in parameter file j-coupling section at "
         "line 0 - number of elements has to be 7 or 8!"
@@ -94,11 +119,14 @@ TEST_F(TestParameterFileSection, jCouplingSectionThrowsOnTooFewElements)
 
 TEST_F(TestParameterFileSection, jCouplingSectionThrowsOnTooManyElements)
 {
-    input::parameterFile::JCouplingSection section;
-    std::vector<std::string>               lineElements =
+    input::parameterFile::JCouplingSection section{
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    };
+    std::vector<std::string> lineElements =
         {"1", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "+", "extra"};
     EXPECT_THROW_MSG(
-        section.processSection(lineElements, *_engine, 0),
+        TestBeginEndSectionUtils::processSection(section, lineElements, 0),
         exc::ParameterFileException,
         "Wrong number of arguments in parameter file j-coupling section at "
         "line 0 - number of elements has to be 7 or 8!"

@@ -28,32 +28,46 @@
 #include "engine.hpp"
 #include "exceptions.hpp"
 #include "jCouplingSection.hpp"
+#include "testBeginEnd.hpp"
 #include "testTopologySection.hpp"
 #include "throwWithMessage.hpp"
 
 TEST_F(TestTopologySection, jCouplingSectionKeyword)
 {
-    input::topology::JCouplingSection section;
-    EXPECT_EQ(section.keyword(), "j_couplings");
+    input::topology::JCouplingSection section{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        *_engine->getForceField()
+    };
+    EXPECT_EQ(section.getTitle(), "j_couplings");
 }
 
 TEST_F(TestTopologySection, jCouplingSectionEndedNormally)
 {
-    input::topology::JCouplingSection section;
-    EXPECT_NO_THROW(section.endedNormally(true, 0));
+    input::topology::JCouplingSection section{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        *_engine->getForceField()
+    };
+    EXPECT_NO_THROW(TestBeginEndSectionUtils::endedNormally(section, true));
     EXPECT_THROW_MSG(
-        section.endedNormally(false, 0),
+        TestBeginEndSectionUtils::endedNormally(section, false),
         exc::TopologyException,
-        "Topology file j-coupling section at line 0 - no end of section found!"
+        "Section j_couplings section ended abnormally in file " +
+            _settings.fileSettings.get_topologyFile() + "!"
     );
 }
 
 TEST_F(TestTopologySection, jCouplingSectionProcessFiveElements)
 {
-    input::topology::JCouplingSection section;
+    input::topology::JCouplingSection section{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        *_engine->getForceField()
+    };
     // atom1, atom2, atom3, atom4, type
     std::vector<std::string> lineElements = {"1", "2", "3", "4", "9"};
-    section.processSection(lineElements, *_engine, 0);
+    TestBeginEndSectionUtils::processSection(section, lineElements, 0);
 
     const auto &jCouplings = _engine->getForceField()->getJCouplings();
     ASSERT_EQ(jCouplings.size(), 1U);
@@ -70,10 +84,14 @@ TEST_F(TestTopologySection, jCouplingSectionProcessFiveElements)
 
 TEST_F(TestTopologySection, jCouplingSectionThrowsOnWrongElementCount)
 {
-    input::topology::JCouplingSection section;
-    std::vector<std::string>          lineElements = {"1", "2", "3"};
+    input::topology::JCouplingSection section{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        *_engine->getForceField()
+    };
+    std::vector<std::string> lineElements = {"1", "2", "3"};
     EXPECT_THROW_MSG(
-        section.processSection(lineElements, *_engine, 0),
+        TestBeginEndSectionUtils::processSection(section, lineElements, 0),
         exc::TopologyException,
         "Wrong number of arguments in topology file j-coupling section at line "
         "0 - number of elements has to be 5!"
@@ -81,7 +99,7 @@ TEST_F(TestTopologySection, jCouplingSectionThrowsOnWrongElementCount)
 
     lineElements = {"1", "2", "3", "4", "9", "extra"};
     EXPECT_THROW_MSG(
-        section.processSection(lineElements, *_engine, 0),
+        TestBeginEndSectionUtils::processSection(section, lineElements, 0),
         exc::TopologyException,
         "Wrong number of arguments in topology file j-coupling section at line "
         "0 - number of elements has to be 5!"
@@ -90,11 +108,15 @@ TEST_F(TestTopologySection, jCouplingSectionThrowsOnWrongElementCount)
 
 TEST_F(TestTopologySection, jCouplingSectionThrowsOnDuplicateAtomIndices)
 {
-    input::topology::JCouplingSection section;
+    input::topology::JCouplingSection section{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        *_engine->getForceField()
+    };
     // atom1 == atom2 — unique check should fire.
     std::vector<std::string> lineElements = {"1", "1", "2", "3", "9"};
     EXPECT_THROW_MSG(
-        section.processSection(lineElements, *_engine, 0),
+        TestBeginEndSectionUtils::processSection(section, lineElements, 0),
         exc::TopologyException,
         "Topology file j-coupling section at line 0 - atoms cannot be the same!"
     );

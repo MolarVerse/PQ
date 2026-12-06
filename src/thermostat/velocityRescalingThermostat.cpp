@@ -29,8 +29,8 @@
 #include "mathUtilities.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 namespace thermostat
 {
@@ -75,9 +75,9 @@ namespace thermostat
         physicalData.calculateTemperature(simulationBox);
 
         const auto temp = physicalData.get_temperature();
-        setTemperature(temp);
+        set_temperature(temp);
 
-        if (utilities::isZero(getTemperature().quantity_from_zero()))
+        if (utilities::isZero(temp.quantity_from_zero()))
         {
             if (utilities::isZero(targetTemperature.quantity_from_zero()))
                 return;
@@ -90,8 +90,8 @@ namespace thermostat
         }
 
         const auto timeRatio = static_cast<double>(timeStep / _tau);
-        const auto tempRatio = targetTemperature.quantity_from_zero() /
-                               getTemperature().quantity_from_zero();
+        const auto tempRatio =
+            targetTemperature.quantity_from_zero() / temp.quantity_from_zero();
         const auto dof =
             static_cast<double>(simulationBox.getDegreesOfFreedom());
 
@@ -121,7 +121,7 @@ namespace thermostat
             atom->scaleVelocity(berendsenFactor);
 
         const Temperature temperature{
-            getTemperature().quantity_from_zero() * berendsenFactor *
+            get_temperature().quantity_from_zero() * berendsenFactor *
             berendsenFactor
         };
 

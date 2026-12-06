@@ -39,7 +39,7 @@
 #include "strongTypes.hpp"
 #include "testSetup.hpp"
 #include "throwWithMessage.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 #include "waterModelSettings.hpp"
 #include "waterModelSetup.hpp"
 
@@ -91,14 +91,14 @@ namespace
         engine.get_simulationBox().getMolecule(0).setPartialCharges(
             {state.oxygenCharge, state.hydrogenCharge, state.hydrogenCharge}
         );
-        settings.waterModelSettings.setWaterInterModelByUser(model);
+        settings.waterModelSettings.set_waterInterModelByUser(model);
         setup::WaterModelSetup(engine).setup();
     }
 
     void configureNoInterModel(Settings &settings)
     {
-        settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-        settings.waterModelSettings.setWaterInterModelByUser(
+        settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+        settings.waterModelSettings.set_waterInterModelByUser(
             WaterInterModel::NONE
         );
     }
@@ -108,7 +108,7 @@ namespace
 TEST_F(TestSetup, waterModelSetupCoversAllIntermolecularModels)
 {
     configureNoInterModel(*_settings);
-    _settings->waterModelSettings.setWaterIntraModelByUser(
+    _settings->waterModelSettings.set_waterIntraModelByUser(
         WaterIntraModel::NONE
     );
     addWaterSystem(*_mdEngine);
@@ -186,12 +186,12 @@ TEST_F(TestSetup, waterModelSetupCoversAllIntramolecularModels)
         WaterIntraModel::NONE,
     };
 
-    _settings->waterModelSettings.setWaterIntraModelByUser(models.front());
+    _settings->waterModelSettings.set_waterIntraModelByUser(models.front());
     setup::setupWaterModel(*_mdEngine);
 
     for (size_t i = 1; i < models.size(); ++i)
     {
-        _settings->waterModelSettings.setWaterIntraModelByUser(models.at(i));
+        _settings->waterModelSettings.set_waterIntraModelByUser(models.at(i));
         setup::WaterModelSetup(*_mdEngine).setup();
     }
 
@@ -202,7 +202,7 @@ TEST_F(TestSetup, waterModelSetupCoversAllIntramolecularModels)
 TEST_F(TestSetup, waterModelSetupRejectsMissingWaterType)
 {
     configureNoInterModel(*_settings);
-    _settings->waterModelSettings.setWaterIntraModelByUser(
+    _settings->waterModelSettings.set_waterIntraModelByUser(
         WaterIntraModel::NONE
     );
     EXPECT_THROW_MSG(
@@ -218,7 +218,7 @@ TEST_F(TestSetup, waterModelSetupRejectsMissingWaterType)
 TEST_F(TestSetup, waterModelSetupRejectsInvalidAtomOrder)
 {
     configureNoInterModel(*_settings);
-    _settings->waterModelSettings.setWaterIntraModelByUser(
+    _settings->waterModelSettings.set_waterIntraModelByUser(
         WaterIntraModel::NONE
     );
     addWaterSystem(*_mdEngine, {"H", "O", "H"});
@@ -235,11 +235,11 @@ TEST_F(TestSetup, waterModelSetupRejectsInvalidAtomOrder)
 TEST_F(TestSetup, waterModelSetupRejectsQmOnlyJobs)
 {
     configureNoInterModel(*_settings);
-    _settings->waterModelSettings.setWaterIntraModelByUser(
+    _settings->waterModelSettings.set_waterIntraModelByUser(
         WaterIntraModel::NONE
     );
     addWaterSystem(*_mdEngine);
-    _settings->generalSettings.setJobtypeByUser(JobType::QM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
     EXPECT_THROW_MSG(
 
         setup::WaterModelSetup(*_mdEngine).setup(),
@@ -253,10 +253,10 @@ TEST_F(TestSetup, waterModelSetupRejectsQmOnlyJobs)
 TEST_F(TestSetup, waterModelSetupRejectsMismatchedCharges)
 {
     configureNoInterModel(*_settings);
-    _settings->waterModelSettings.setWaterIntraModelByUser(
+    _settings->waterModelSettings.set_waterIntraModelByUser(
         WaterIntraModel::NONE
     );
-    _settings->waterModelSettings.setWaterInterModelByUser(
+    _settings->waterModelSettings.set_waterInterModelByUser(
         WaterInterModel::SPC
     );
     addWaterSystem(*_mdEngine);
@@ -273,7 +273,7 @@ TEST_F(TestSetup, waterModelSetupRejectsMismatchedCharges)
 TEST_F(TestSetup, waterModelSetupRejectsWaterBondsInTopology)
 {
     configureNoInterModel(*_settings);
-    _settings->waterModelSettings.setWaterIntraModelByUser(
+    _settings->waterModelSettings.set_waterIntraModelByUser(
         WaterIntraModel::SPC_FW
     );
     addWaterSystem(*_mdEngine);
@@ -299,7 +299,7 @@ TEST_F(TestSetup, waterModelSetupRejectsWaterBondsInTopology)
 TEST_F(TestSetup, waterModelSetupRejectsWaterAnglesInTopology)
 {
     configureNoInterModel(*_settings);
-    _settings->waterModelSettings.setWaterIntraModelByUser(
+    _settings->waterModelSettings.set_waterIntraModelByUser(
         WaterIntraModel::SPC_FW
     );
     addWaterSystem(*_mdEngine);

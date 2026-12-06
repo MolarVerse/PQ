@@ -34,11 +34,6 @@
 #include <csignal>
 #include <stdexcept>
 
-namespace utilities::detail
-{
-    constexpr int _exitCodeInterrupted = 128 + SIGINT;
-}   // namespace utilities::detail
-
 /**
  * @brief the first Ctrl-C stops PQ at the next step, the second one exits at
  * once
@@ -49,8 +44,9 @@ namespace utilities::detail
 // linkage
 extern "C" void pqOnInterrupt(int /*signalNumber*/)
 {
-    using utilities::detail::_exitCodeInterrupted;
     using utilities::detail::InterruptState;
+
+    constexpr int exitCodeInterrupted = 128 + SIGINT;
 
     if (InterruptState::wakeOnly != 0)
     {
@@ -59,7 +55,7 @@ extern "C" void pqOnInterrupt(int /*signalNumber*/)
     }
 
     if (InterruptState::interrupted != 0)
-        ::_exit(_exitCodeInterrupted);
+        ::_exit(exitCodeInterrupted);
 
     InterruptState::interrupted = 1;
 

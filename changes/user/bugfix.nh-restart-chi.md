@@ -1,0 +1,1 @@
+- A restart file from an `nh-chain` run now starts runs without the Nose-Hoover thermostat or with a shorter chain; before, they stopped with "Chi index 4 is larger than the number of nose hoover chains 3" (#1409).

@@ -30,7 +30,7 @@
 #include "evaluator.hpp"
 #include "exceptions.hpp"
 #include "interrupt.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace opt
 {

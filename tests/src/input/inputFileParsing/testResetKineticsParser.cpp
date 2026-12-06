@@ -30,7 +30,7 @@
 #include "resetKineticsSettings.hpp"
 #include "testInputFileReader.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests parsing the "nscale" command
@@ -41,13 +41,13 @@ TEST_F(TestInputFileReader, testParseNScale)
 {
     ResetKineticsSettings           settings;
     input::ResetKineticsInputParser parser(settings);
-    const auto                      funcMap = parser.getKeywordFuncMap();
+    const auto                      funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("nscale"));
     const auto &parseFunc = funcMap.at("nscale");
 
     std::vector<std::string> lineElements = {"nscale", "=", "3"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(settings.getNScale(), 3);
+    EXPECT_EQ(settings.get_nScale(), 3);
 
     _clearParser(parser);
 
@@ -69,13 +69,13 @@ TEST_F(TestInputFileReader, testParseFScale)
 {
     ResetKineticsSettings           settings;
     input::ResetKineticsInputParser parser(settings);
-    const auto                      funcMap = parser.getKeywordFuncMap();
+    const auto                      funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("fscale"));
     const auto &parseFunc = funcMap.at("fscale");
 
     std::vector<std::string> lineElements = {"fscale", "=", "3"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(settings.getFScale(), 3);
+    EXPECT_EQ(settings.get_fScale(), 3);
 
     _clearParser(parser);
 
@@ -97,13 +97,13 @@ TEST_F(TestInputFileReader, testParseNReset)
 {
     ResetKineticsSettings           settings;
     input::ResetKineticsInputParser parser(settings);
-    const auto                      funcMap = parser.getKeywordFuncMap();
+    const auto                      funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("nreset"));
     const auto &parseFunc = funcMap.at("nreset");
 
     std::vector<std::string> lineElements = {"nreset", "=", "3"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(settings.getNReset(), 3);
+    EXPECT_EQ(settings.get_nReset(), 3);
 
     _clearParser(parser);
 
@@ -125,13 +125,13 @@ TEST_F(TestInputFileReader, testParseFReset)
 {
     ResetKineticsSettings           settings;
     input::ResetKineticsInputParser parser(settings);
-    const auto                      funcMap = parser.getKeywordFuncMap();
+    const auto                      funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("freset"));
     const auto &parseFunc = funcMap.at("freset");
 
     std::vector<std::string> lineElements = {"freset", "=", "3"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(settings.getFReset(), 3);
+    EXPECT_EQ(settings.get_fReset(), 3);
 
     _clearParser(parser);
 
@@ -153,13 +153,13 @@ TEST_F(TestInputFileReader, testParseNResetAngular)
 {
     ResetKineticsSettings           settings;
     input::ResetKineticsInputParser parser(settings);
-    const auto                      funcMap = parser.getKeywordFuncMap();
+    const auto                      funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("nreset_angular"));
     const auto &parseFunc = funcMap.at("nreset_angular");
 
     std::vector<std::string> lineElements = {"nreset_angular", "=", "3"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(settings.getNResetAngular(), 3);
+    EXPECT_EQ(settings.get_nResetAngular(), 3);
 
     _clearParser(parser);
 
@@ -181,13 +181,13 @@ TEST_F(TestInputFileReader, testParseFResetAngular)
 {
     ResetKineticsSettings           settings;
     input::ResetKineticsInputParser parser(settings);
-    const auto                      funcMap = parser.getKeywordFuncMap();
+    const auto                      funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("freset_angular"));
     const auto &parseFunc = funcMap.at("freset_angular");
 
     std::vector<std::string> lineElements = {"freset_angular", "=", "3"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(settings.getFResetAngular(), 3);
+    EXPECT_EQ(settings.get_fResetAngular(), 3);
 
     _clearParser(parser);
 
@@ -204,11 +204,11 @@ TEST_F(TestInputFileReader, testParseMomentumWarnThreshold)
 {
     ResetKineticsSettings           settings;
     input::ResetKineticsInputParser parser(settings);
-    const auto                      funcMap = parser.getKeywordFuncMap();
+    const auto                      funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("momentum_warn_threshold"));
     const auto &parseFunc = funcMap.at("momentum_warn_threshold");
 
-    EXPECT_EQ(settings.getMomentumWarnThreshold(), 1 * percent);
+    EXPECT_EQ(settings.get_momentumWarnThreshold(), 1 * percent);
 
     std::vector<std::string> lineElements = {
         "momentum_warn_threshold",
@@ -216,13 +216,13 @@ TEST_F(TestInputFileReader, testParseMomentumWarnThreshold)
         "0.05"
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(settings.getMomentumWarnThreshold(), 5 * percent);
+    EXPECT_EQ(settings.get_momentumWarnThreshold(), 5 * percent);
 
     _clearParser(parser);
 
     lineElements = {"momentum_warn_threshold", "=", "0"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(settings.getMomentumWarnThreshold(), 0.0 * percent);
+    EXPECT_EQ(settings.get_momentumWarnThreshold(), 0.0 * percent);
 
     _clearParser(parser);
 

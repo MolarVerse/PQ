@@ -26,16 +26,23 @@
 #include <map>
 #include <string>
 
+#include "enums/rstMetaData.hpp"
+#include "enums/thermostat.hpp"
 #include "exceptions.hpp"
 #include "settings.hpp"
+#include "stringUtilities.hpp"
 #include "thermostatSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input::restartFile
 {
 
     /**
-     * @brief checks the number of arguments in the line
+     * @brief reads one chi line of the Nose-Hoover chain
+     *
+     * @details The line is skipped without a Nose-Hoover thermostat and when
+     * its level is above the chain length of this run, so a restart file can
+     * start a run with another thermostat or a shorter chain.
      *
      * @param lineElements all elements of the line
      * @param lineNumber the line number in the rst file being processed
@@ -44,7 +51,7 @@ namespace input::restartFile
      * function)
      *
      * @throws exc::RstFileException if the number of arguments is not
-     * correct
+     * correct, the level is zero or the level appears twice
      */
     void NoseHooverSection::process(
         std::vector<std::string> &lineElements,
@@ -72,18 +79,6 @@ namespace input::restartFile
 
         auto &nhSettings = settings.noseHooverSettings;
 
-        if (idx > nhSettings.getNoseHooverChainLength())
-        {
-            throw exc::RstFileException(
-                std::format(
-                    "Chi index {} is larger than the number of nose hoover "
-                    "chains {}",
-                    idx,
-                    nhSettings.getNoseHooverChainLength()
-                )
-            );
-        }
-
         if (idx == 0)
         {
             throw exc::RstFileException(
@@ -95,14 +90,23 @@ namespace input::restartFile
             );
         }
 
+        const auto thermostatType =
+            settings.thermostatSettings.get_thermostatType();
+
+        if (thermostatType != ThermostatType::NOSE_HOOVER ||
+            idx > nhSettings.get_nhChainLength())
+        {
+            return;
+        }
+
         // the maps do not exist before the first chi line has been read
         auto chis  = std::map<size_t, Action>();
         auto zetas = std::map<size_t, Quantity>();
 
         if (nhSettings.isChiAndZetaSet())
         {
-            chis  = nhSettings.getChi();
-            zetas = nhSettings.getZeta();
+            chis  = nhSettings.get_chi();
+            zetas = nhSettings.get_zeta();
         }
 
         auto [iterChi, chiIsInserted]   = chis.try_emplace(idx - 1, chi);
@@ -119,15 +123,18 @@ namespace input::restartFile
             );
         }
 
-        nhSettings.setChiByUser(chis);
-        nhSettings.setZetaByUser(zetas);
+        nhSettings.set_chiByUser(chis);
+        nhSettings.set_zetaByUser(zetas);
     }
 
     /**
      * @brief returns the keyword of the section
      *
-     * @return std::string "chi"
+     * @return std::string RestartFileNHKeyWord
      */
-    std::string NoseHooverSection::keyword() { return "chi"; }
+    std::string NoseHooverSection::keyword()
+    {
+        return utilities::toLowerCopy(std::string(RestartFileNHKeyWord));
+    }
 
 }   // namespace input::restartFile

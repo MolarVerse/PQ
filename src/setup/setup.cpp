@@ -27,6 +27,8 @@
 #include "celllistSetup.hpp"
 #include "constraintsSetup.hpp"
 #include "engine.hpp"
+#include "forceFieldClass.hpp"
+#include "forceFieldNonCoulomb.hpp"
 #include "forceFieldSettings.hpp"
 #include "forceFieldSetup.hpp"
 #include "generalSettings.hpp"
@@ -39,6 +41,7 @@
 #include "logOutput.hpp"
 #include "manostatSetup.hpp"
 #include "moldescriptorReader.hpp"
+#include "nonCoulombPotential.hpp"
 #include "optimizerSetup.hpp"
 #include "outputFilesSetup.hpp"
 #include "parameterFileReader.hpp"
@@ -77,16 +80,24 @@ namespace setup
 
         writeEngineSetupInfo(
             engine.getLogOutput(),
-            engine.getSettings().generalSettings.getJobtype()
+            engine.getSettings().generalSettings.get_jobType()
         );
 
         // needs to happen before readFiles(): the parameter file reader
         // dynamic_casts the non-Coulomb potential to its concrete type
         // while parsing the NONCOULOMBICS section
-        if (isMMActivated(engine.getSettings().generalSettings.getJobtype()))
+        if (isMMActivated(engine.getSettings().generalSettings.get_jobType()))
             setupNonCoulombPotentialType(engine);
 
-        readFiles(engine, settings);
+        readFiles(
+            settings,
+            engine.get_simulationBox(),
+            engine.get_constraints(),
+            *engine.getForceField(),
+            engine.getLogOutput(),
+            engine.getPotential()->getNonCoulombPotential(),
+            engine.get_intraNonBonded()
+        );
 
         setupEngine(engine);
 
@@ -116,29 +127,71 @@ namespace setup
     /**
      * @brief reads all the files needed for the simulation
      *
-     * @param engine
      * @param settings Reference to the Settings object containing all the
      * necessary configuration for the simulation, including Nose-Hoover,
      * timings, and potential settings.
+     * @param simulationBox the simulation box that is filled from the files
+     * @param constraints the constraints that are read from the files
+     * @param forceField the force field that is read from the files
+     * @param logOutput the log output the reading is reported to
+     * @param nonCoulombPotential the non Coulomb potential that is read from
+     * the files
+     * @param intraNonBonded the intra non bonded interactions that are read
+     * from the files
      */
-    void readFiles(engine::Engine& engine, Settings& settings)
+    void readFiles(
+        Settings&                       settings,
+        molsys::SimulationBox&          simulationBox,
+        constraints::Constraints&       constraints,
+        ff::ForceField&                 forceField,
+        out::LogOutput&                 logOutput,
+        pot::NonCoulombPotential&       nonCoulombPotential,
+        intraNonBonded::IntraNonBonded& intraNonBonded
+    )
     {
-        input::molDescriptor::readMolDescriptor(engine);
-
-        input::restartFile::readRestartFile(
+        input::molDescriptor::readMolDescriptor(
+            simulationBox,
             settings,
-            engine.get_simulationBox(),
-            engine.getLogOutput()
+            logOutput
         );
 
-        input::topology::readTopologyFile(engine);
+        input::restartFile::readRestartFile(settings, simulationBox, logOutput);
 
-        input::parameterFile::readParameterFile(
-            engine,
-            settings.potentialSettings
+        // topology file reading
+        {
+            input::topology::readTopologyFile(
+                settings,
+                simulationBox,
+                &forceField,
+                &constraints,
+                logOutput
+            );
+        }
+
+        // parameter file reading and processing for non-coulomb potential
+        // settings
+        {
+            // should be removed at some point
+            pot::ForceFieldNonCoulomb* ffPot = nullptr;
+            if (auto* ffPot_ = dynamic_cast<pot::ForceFieldNonCoulomb*>(
+                    &nonCoulombPotential
+                ))
+                ffPot = ffPot_;
+
+            input::parameterFile::readParameterFile(
+                settings,
+                ffPot,
+                &forceField,
+                logOutput
+            );
+        }
+
+        input::intraNonBondedReader::readIntraNonBondedFile(
+            settings,
+            simulationBox,
+            intraNonBonded,
+            logOutput
         );
-
-        input::intraNonBondedReader::readIntraNonBondedFile(engine);
     }
 
     /**
@@ -151,12 +204,12 @@ namespace setup
         const auto& settings        = engine.getSettings();
         const auto& generalSettings = settings.generalSettings;
 
-        if (isQMActivated(generalSettings.getJobtype()))
+        if (isQMActivated(generalSettings.get_jobType()))
             setupQM(engine);
 
-        if (isMDJobType(generalSettings.getJobtype()))
+        if (isMDJobType(generalSettings.get_jobType()))
         {
-            switch (generalSettings.getIntegratorType())
+            switch (generalSettings.get_integrator())
             {
                 case IntegratorType::VELOCITY_VERLET:
                 {
@@ -181,14 +234,14 @@ namespace setup
 
         setupCellList(engine);
 
-        if (isMDJobType(engine.getSettings().generalSettings.getJobtype()))
+        if (isMDJobType(engine.getSettings().generalSettings.get_jobType()))
         {
             setupThermostat(engine);
 
             setupManostat(engine);
         }
 
-        if (isMMActivated(engine.getSettings().generalSettings.getJobtype()))
+        if (isMMActivated(engine.getSettings().generalSettings.get_jobType()))
         {
             setupPotential(engine);
 
@@ -203,13 +256,13 @@ namespace setup
 
         setupConstraints(engine);
 
-        if (isMDJobType(engine.getSettings().generalSettings.getJobtype()))
+        if (isMDJobType(engine.getSettings().generalSettings.get_jobType()))
             setupRingPolymer(engine);
 
-        if (isHybridJobtype(engine.getSettings().generalSettings.getJobtype()))
+        if (isHybridJobtype(engine.getSettings().generalSettings.get_jobType()))
             setupHybrid(engine);
 
-        if (isOptJobType(engine.getSettings().generalSettings.getJobtype()))
+        if (isOptJobType(engine.getSettings().generalSettings.get_jobType()))
             setupOptimizer(engine);
 
         engine.getLogOutput().flushQueuedWarnings();

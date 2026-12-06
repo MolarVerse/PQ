@@ -31,7 +31,7 @@
 #include "testRestartFileSection.hpp"
 #include "throwWithMessage.hpp"
 #include "timingsSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST_F(TestStepCountSection, testKeyword)
 {
@@ -84,7 +84,7 @@ TEST_F(TestStepCountSection, testProcess)
     size_t lineNumber = 0;
     _section
         ->process(line, lineNumber, _settings, _engine->get_simulationBox());
-    EXPECT_EQ(_settings.timings.getStartingStepCount(), 1000);
+    EXPECT_EQ(_settings.timings.get_startingStepCount(), 1000);
 }
 
 TEST_F(TestStepCountSection, testProcessWithSimulationTime)
@@ -95,10 +95,10 @@ TEST_F(TestStepCountSection, testProcessWithSimulationTime)
     _section
         ->process(line, lineNumber, _settings, _engine->get_simulationBox());
 
-    EXPECT_EQ(_settings.timings.getStartingStepCount(), 1000);
+    EXPECT_EQ(_settings.timings.get_startingStepCount(), 1000);
     EXPECT_TRUE(_settings.timings.isStartingTimeSet());
     EXPECT_DOUBLE_EQ(
-        _settings.timings.getStartingTime().numerical_value_in(ps),
+        _settings.timings.get_startingTime().numerical_value_in(ps),
         2.5
     );
 }

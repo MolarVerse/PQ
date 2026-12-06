@@ -30,7 +30,7 @@
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
 #include "thermostatSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace thermostat
 {
@@ -48,7 +48,7 @@ namespace thermostat
     )
         : _nhSettings(nhSettings)
     {
-        const auto length = nhSettings.getNoseHooverChainLength() + 1;
+        const auto length = nhSettings.get_nhChainLength() + 1;
         _chi.reserve(length);
         _zeta.reserve(length);
 
@@ -57,9 +57,9 @@ namespace thermostat
 
         if (nhSettings.isChiAndZetaSet())
         {
-            for (const auto &[idx, chi] : nhSettings.getChi()) _chi[idx] = chi;
+            for (const auto &[idx, chi] : nhSettings.get_chi()) _chi[idx] = chi;
 
-            for (const auto &[idx, zeta] : nhSettings.getZeta())
+            for (const auto &[idx, zeta] : nhSettings.get_zeta())
                 _zeta[idx] = zeta;
         }
     }
@@ -115,7 +115,7 @@ namespace thermostat
 
         const auto degreesOfFreedom =
             static_cast<double>(simulationBox.getDegreesOfFreedom());
-        const auto couplingFreq = _nhSettings->getNoseHooverCouplingFrequency();
+        const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
         const auto couplingFreqSquared = (couplingFreq * couplingFreq);
 
         auto factor =
@@ -151,16 +151,16 @@ namespace thermostat
 
         physicalData.calculateTemperature(simulationBox);
 
-        setTemperature(physicalData.get_temperature());
+        set_temperature(physicalData.get_temperature());
 
         const auto degreesOfFreedom =
             static_cast<double>(simulationBox.getDegreesOfFreedom());
 
-        const auto couplingFreq = _nhSettings->getNoseHooverCouplingFrequency();
+        const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
         const auto couplingFreqSquared = couplingFreq * couplingFreq;
 
         const auto thermalEnergy =
-            getTemperature().quantity_from_zero() * gas_constant;
+            get_temperature().quantity_from_zero() * gas_constant;
         const auto thermalEnergyTarget =
             targetTemperature.quantity_from_zero() * gas_constant;
 

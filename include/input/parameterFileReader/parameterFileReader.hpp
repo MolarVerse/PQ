@@ -23,66 +23,55 @@
 #ifndef INPUT__PARAMETER_FILE_READER__PARAMETER_FILE_READER_HPP
 #define INPUT__PARAMETER_FILE_READER__PARAMETER_FILE_READER_HPP
 
-#include <fstream>
-#include <memory>
+#include <mstd/utils/members.hpp>
 #include <string>
-#include <string_view>
-#include <vector>
 
-#include "parameterFileSection.hpp"
+#include "input/common/beginEndReader.hpp"
 
-namespace engine
+namespace out
 {
-    class Engine;   // forward declaration
-}   // namespace engine
+    class LogOutput;   // forward declaration
+}   // namespace out
 
 class PotentialSettings;   // forward declaration
+struct Settings;           // forward declaration
+
+namespace pot
+{
+    class ForceFieldNonCoulomb;   // forward declaration
+}   // namespace pot
+namespace ff
+{
+    class ForceField;   // forward declaration
+}   // namespace ff
 
 namespace input::parameterFile
 {
-    void readParameterFile(engine::Engine &, PotentialSettings &);
+    class ParameterFileSection;   // forward declaration
+
+    void readParameterFile(
+        Settings                  &settings,
+        pot::ForceFieldNonCoulomb *forceFieldNonCoulomb,
+        ff::ForceField            *forceField,
+        out::LogOutput            &logOutput
+    );
 
     /**
-     * @class ParameterReader
+     * @class ParameterFileReader
      *
-     * @brief reads parameter file and sets settings
+     * @brief reads parameter file and sets the corresponding settings
      *
      */
     class ParameterFileReader
+        : public BeginEndReader<ExceptionType::ParameterFileError>
     {
-       private:
-        std::string     _fileName;
-        std::ifstream   _fp;
-        engine::Engine &_engine;
-
-        std::vector<std::unique_ptr<ParameterFileSection>>
-            _parameterFileSections;
-
        public:
-        ParameterFileReader(
-            const std::string &filename,
-            engine::Engine    &engine,
-            PotentialSettings &potentialSettings
+        explicit ParameterFileReader(
+            const std::string         &fileName,
+            PotentialSettings         &potentialSettings,
+            pot::ForceFieldNonCoulomb *forceFieldNonCoulomb,
+            ff::ForceField            *forceField
         );
-        ~ParameterFileReader();
-
-        void read();
-        void deleteSection(const ParameterFileSection *section);
-
-        [[nodiscard]] ParameterFileSection *determineSection(
-            const std::vector<std::string> &lineElements
-        );
-
-        /**************************************
-         * standard getter and setter methods *
-         **************************************/
-
-        void setFilename(const std::string_view &filename);
-
-        [[nodiscard]]
-        std::vector<
-            std::unique_ptr<ParameterFileSection>> &getParameterFileSections();
-        [[nodiscard]] const std::string            &getFilename() const;
     };
 
 }   // namespace input::parameterFile

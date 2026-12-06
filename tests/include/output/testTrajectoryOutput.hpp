@@ -30,9 +30,10 @@
 #include "atom.hpp"
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
+#include "plainTrajectoryOutput.hpp"
 #include "simulationBox.hpp"
-#include "trajectoryOutput.hpp"
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/units.hpp"
 
 /**
  * @class TestTrajectoryOutput
@@ -43,8 +44,10 @@
 class TestTrajectoryOutput : public ::testing::Test
 {
    protected:
-    std::unique_ptr<out::TrajectoryOutput> _trajectoryOutput;
-    std::unique_ptr<molsys::SimulationBox> _simulationBox;
+    // the outputs only keep a reference, so the settings must outlive them
+    UnitSettings                                _unitSettings;
+    std::unique_ptr<out::PlainTrajectoryOutput> _trajectoryOutput;
+    std::unique_ptr<molsys::SimulationBox>      _simulationBox;
 
     void SetUp() override;
 
@@ -53,8 +56,11 @@ class TestTrajectoryOutput : public ::testing::Test
 
 inline void TestTrajectoryOutput::SetUp()
 {
-    _trajectoryOutput = std::make_unique<out::TrajectoryOutput>("default.xyz");
-    _simulationBox    = std::make_unique<molsys::SimulationBox>();
+    _trajectoryOutput = std::make_unique<out::PlainTrajectoryOutput>(
+        "default.xyz",
+        _unitSettings
+    );
+    _simulationBox = std::make_unique<molsys::SimulationBox>();
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}

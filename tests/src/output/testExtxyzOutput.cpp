@@ -22,13 +22,15 @@
 
 #include <gtest/gtest.h>
 
+#include <array>
 #include <fstream>
+#include <sstream>
 #include <string>
 
 #include "extxyzOutput.hpp"
 #include "frame.hpp"
 #include "testTrajectoryOutput.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief one frame in PQ units with cell, step and energy in the comment
@@ -36,8 +38,8 @@
  */
 TEST_F(TestTrajectoryOutput, writeExtxyz)
 {
-    out::ExtxyzOutput output{"default.xyz"};
-    output.setFilename("default.xyz", false);
+    UnitSettings      unitSettings;
+    out::ExtxyzOutput output{"default.xyz", unitSettings};
 
     auto frame            = out::Frame{*_simulationBox};
     frame.potentialEnergy = -1.5 * kcal_per_mol;
@@ -77,4 +79,69 @@ TEST_F(TestTrajectoryOutput, writeExtxyz)
         "1.00000000      1.00000000      1.00000000      0.00000000"
     );
     EXPECT_FALSE(getline(file, line));
+}
+
+/**
+ * @brief box, position, velocity and force follow the configured units
+ */
+TEST_F(TestTrajectoryOutput, writeExtxyzWithUserUnits)
+{
+    _unitSettings.set_outputUnitsByUser(
+        OutputUnits{
+            .box      = UnitChoice<"nm", mstd::units::nm>{},
+            .position = UnitChoice<"nm", mstd::units::nm>{},
+            .velocity = UnitChoice<
+                "Angstrom fs-1",
+                mstd::units::angstrom / mstd::units::fs>{},
+            .force = UnitChoice<
+                "eV Angstrom-1",
+                mstd::units::electronvolt / mstd::units::angstrom>{},
+            .angle    = UnitChoice<"deg", mstd::units::deg>{},
+            .momentum = UnitChoice<
+                "g mol-1 Angstrom fs-1",
+                mstd::units::g / mstd::units::mol * mstd::units::angstrom /
+                    mstd::units::fs>{},
+        }
+    );
+
+    out::ExtxyzOutput output{"default.xyz", _unitSettings};
+    output.write(out::Frame{*_simulationBox}, 7);
+    output.close();
+
+    std::ifstream file("default.xyz");
+    std::string   line;
+
+    getline(file, line);
+    getline(file, line);
+    // 10 Angstrom box edge
+    EXPECT_NE(
+        line.find(R"(Lattice="1.00000000 0.00000000 0.00000000)"),
+        std::string::npos
+    );
+
+    getline(file, line);
+    getline(file, line);   // O: 1 2 3 Angstrom, 3 4 5 Angstrom/s, 2 3 4 force
+    std::istringstream stream{line};
+
+    std::string name;
+    stream >> name;
+    EXPECT_EQ(name, "O");
+
+    std::array<double, 10> values{};
+    for (auto &value : values)
+    {
+        stream >> value;
+    }
+
+    constexpr double eVUnit = 0.04336410390059322;
+
+    EXPECT_NEAR(values[0], 0.1, 1e-8);
+    EXPECT_NEAR(values[1], 0.2, 1e-8);
+    EXPECT_NEAR(values[2], 0.3, 1e-8);
+    EXPECT_NEAR(values[3], 3.0e-15, 1e-20);
+    EXPECT_NEAR(values[4], 4.0e-15, 1e-20);
+    EXPECT_NEAR(values[5], 5.0e-15, 1e-20);
+    EXPECT_NEAR(values[6], 2.0 * eVUnit, 1e-7);
+    EXPECT_NEAR(values[7], 3.0 * eVUnit, 1e-7);
+    EXPECT_NEAR(values[8], 4.0 * eVUnit, 1e-7);
 }

@@ -31,7 +31,7 @@
 #include "noseHooverThermostat.hpp"
 #include "thermostat.hpp"
 #include "thermostatSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "velocityRescalingThermostat.hpp"
 
 namespace setup
@@ -76,7 +76,7 @@ namespace setup
         using enum ThermostatType;
 
         const auto thermostatType =
-            _engine.getSettings().thermostatSettings.getThermostatType();
+            _engine.getSettings().thermostatSettings.get_thermostatType();
 
         switch (thermostatType)
         {
@@ -103,7 +103,7 @@ namespace setup
     void ThermostatSetup::setupBerendsenThermostat()
     {
         const auto tau =
-            _engine.getSettings().thermostatSettings.getRelaxationTime();
+            _engine.getSettings().thermostatSettings.get_relaxationTime();
 
         _engine.makeThermostat<thermostat::BerendsenThermostat>(tau);
     }
@@ -118,7 +118,7 @@ namespace setup
     void ThermostatSetup::setupVelocityRescalingThermostat()
     {
         const auto tau =
-            _engine.getSettings().thermostatSettings.getRelaxationTime();
+            _engine.getSettings().thermostatSettings.get_relaxationTime();
 
         _engine.makeThermostat<thermostat::VelocityRescalingThermostat>(
             tau,
@@ -135,7 +135,7 @@ namespace setup
     void ThermostatSetup::setupLangevinThermostat()
     {
         const auto friction =
-            _engine.getSettings().thermostatSettings.getFriction();
+            _engine.getSettings().thermostatSettings.get_friction();
 
         _engine.makeThermostat<thermostat::LangevinThermostat>(
             friction,
@@ -160,7 +160,7 @@ namespace setup
     {
         auto      &log = _engine.getLogOutput();
         const auto thermostatType =
-            _engine.getSettings().thermostatSettings.getThermostatType();
+            _engine.getSettings().thermostatSettings.get_thermostatType();
 
         if (thermostatType == ThermostatType::NONE)
             log.writeSetupInfo("No thermostat selected");
@@ -187,7 +187,7 @@ namespace setup
         else if (thermostatType == ThermostatType::NOSE_HOOVER)
             writeNoseHooverInfo();
 
-        if (_engine.getSettings().kinetics.isStartTemperatureSet())
+        if (_engine.getSettings().kinetics.is_startTemperatureSetByUser())
             writeTemperatureRampInfo();
     }
 
@@ -200,9 +200,9 @@ namespace setup
         auto &log = _engine.getLogOutput();
 
         const auto &kineticsSettings = _engine.getSettings().kinetics;
-        const auto  targetTemp       = kineticsSettings.getEndTemperature();
+        const auto  targetTemp       = kineticsSettings.get_endTemperature();
         const auto  tau =
-            _engine.getSettings().thermostatSettings.getRelaxationTime();
+            _engine.getSettings().thermostatSettings.get_relaxationTime();
 
         log.writeSetupInfo(std::format("Target temperature: {}", targetTemp));
         log.writeSetupInfo(std::format("Relaxation time:    {}", tau.in(ps)));
@@ -218,9 +218,9 @@ namespace setup
         auto &log = _engine.getLogOutput();
 
         const auto &kineticsSettings = _engine.getSettings().kinetics;
-        const auto  targetTemp       = kineticsSettings.getEndTemperature();
+        const auto  targetTemp       = kineticsSettings.get_endTemperature();
         const auto  friction =
-            _engine.getSettings().thermostatSettings.getFriction();
+            _engine.getSettings().thermostatSettings.get_friction();
 
         log.writeSetupInfo(std::format("Target temperature: {}", targetTemp));
         log.writeSetupInfo(
@@ -241,10 +241,10 @@ namespace setup
         auto &log = _engine.getLogOutput();
 
         const auto &kineticsSettings = _engine.getSettings().kinetics;
-        const auto  targetTemp       = kineticsSettings.getEndTemperature();
+        const auto  targetTemp       = kineticsSettings.get_endTemperature();
         const auto &nhSettings       = _engine.getSettings().noseHooverSettings;
-        const auto  nhChainLength    = nhSettings.getNoseHooverChainLength();
-        const auto  couplFreq = nhSettings.getNoseHooverCouplingFrequency();
+        const auto  nhChainLength    = nhSettings.get_nhChainLength();
+        const auto  couplFreq        = nhSettings.get_nhCouplingFreq();
 
         log.writeSetupInfo(std::format("Target temperature: {}", targetTemp));
         log.writeSetupInfo(
@@ -268,11 +268,11 @@ namespace setup
         auto       &log              = _engine.getLogOutput();
         const auto &kineticsSettings = _engine.getSettings().kinetics;
 
-        const auto startTemp  = kineticsSettings.getStartTemperature();
-        const auto targetTemp = kineticsSettings.getEndTemperature();
-        const auto steps      = kineticsSettings.getRampingSteps();
-        const auto frequency  = kineticsSettings.getRampingFrequency();
-        const auto tempStep   = kineticsSettings.getTemperatureIncrease();
+        const auto startTemp  = kineticsSettings.get_startTemperature();
+        const auto targetTemp = kineticsSettings.get_endTemperature();
+        const auto steps      = kineticsSettings.get_temperatureRampSteps();
+        const auto frequency  = kineticsSettings.get_temperatureRampFrequency();
+        const auto tempStep   = kineticsSettings.get_temperatureIncrease();
 
         log.writeSetupInfo(std::format("Start temp:          {}", startTemp));
         log.writeSetupInfo(std::format("Target temp:         {}", targetTemp));
@@ -291,9 +291,9 @@ namespace setup
         auto       &log      = _engine.getLogOutput();
         const auto &settings = _engine.getSettings();
 
-        const auto targetTemp = settings.kinetics.getEndTemperature();
+        const auto targetTemp = settings.kinetics.get_endTemperature();
         const auto tau =
-            _engine.getSettings().thermostatSettings.getRelaxationTime();
+            _engine.getSettings().thermostatSettings.get_relaxationTime();
 
         log.writeSetupInfo(std::format("Target temperature: {}", targetTemp));
         log.writeSetupInfo(std::format("Relaxation time:    {}", tau.in(ps)));

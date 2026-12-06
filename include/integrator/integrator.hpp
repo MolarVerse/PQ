@@ -23,7 +23,7 @@
 #ifndef INTEGRATOR__INTEGRATOR_HPP
 #define INTEGRATOR__INTEGRATOR_HPP
 
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace molsys
 {

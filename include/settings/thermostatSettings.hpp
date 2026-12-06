@@ -30,7 +30,8 @@
 #include "defaults.hpp"
 #include "enums/thermostat.hpp"
 #include "setting.hpp"
-#include "unit_types.hpp"
+#include "units/temperature.hpp"
+#include "units/unit_types.hpp"
 
 class ReferenceSettings;
 
@@ -54,17 +55,10 @@ class NoseHooverSettings
     Setting<std::map<size_t, Quantity>, "Nose-Hoover Zeta Values"> _zeta;
 
    public:
-    void setNoseHooverChainLengthByUser(size_t chainLength);
-    void setNoseHooverCouplingFrequencyByUser(const Frequency& frequency);
-
-    [[nodiscard]] size_t           getNoseHooverChainLength() const;
-    [[nodiscard]] const Frequency& getNoseHooverCouplingFrequency() const;
-
-    void setChiByUser(const std::map<size_t, Action>& chi);
-    void setZetaByUser(const std::map<size_t, Quantity>& zeta);
-
-    [[nodiscard]] const std::map<size_t, Action>&   getChi() const;
-    [[nodiscard]] const std::map<size_t, Quantity>& getZeta() const;
+    SETTING_GETTER_AND_SETTER_BY_USER(_nhChainLength);
+    SETTING_GETTER_AND_SETTER_BY_USER(_nhCouplingFreq);
+    SETTING_GETTER_AND_SETTER_BY_USER(_chi);
+    SETTING_GETTER_AND_SETTER_BY_USER(_zeta);
 
     [[nodiscard]] bool isChiAndZetaSet() const;
 };
@@ -92,24 +86,14 @@ class KineticsSettings
    public:
     void finalize(size_t numberOfSteps);
 
-    [[nodiscard]]
-    size_t getRampingSteps() const;
-    [[nodiscard]]
-    size_t getRampingFrequency() const;
-    [[nodiscard]]
-    const TemperatureDiff& getTemperatureIncrease() const;
-    [[nodiscard]]
-    const Temperature& getStartTemperature() const;
-    [[nodiscard]]
-    const Temperature& getEndTemperature() const;
-    [[nodiscard]]
-    bool isStartTemperatureSet() const;
+    SETTING_GETTER_AND_SETTER_BY_USER(_temperatureRampFrequency);
+    SETTING_GETTER_AND_SETTER_BY_USER(_temperatureRampSteps);
+    SETTING_GETTER_AND_SETTER_BY_USER(_startTemperature);
+    SETTING_GETTER_AND_SETTER_BY_USER(_endTemperature);
+    SETTING_GETTER_AND_SETTER_BY_USER(_targetTemperature);
+    SETTING_GETTER_AND_SETTER_BY_USER(_temperatureIncrease);
 
-    void setRampingFrequencyByUser(size_t frequency);
-    void setRampingStepsByUser(size_t steps);
-    void setStartTemperatureByUser(const Temperature& startTemperature);
-    void setEndTemperatureByUser(const Temperature& endTemperature);
-    void setTargetTemperatureByUser(const Temperature& targetTemperature);
+    SETTING_IS_SET_BY_USER(_startTemperature);
 };
 
 /**
@@ -135,23 +119,9 @@ class ThermostatSettings
    public:
     void finalize(ReferenceSettings& referenceSettings);
 
-    /***************************
-     * standard setter methods *
-     ***************************/
-
-    void setThermostatTypeByUser(ThermostatType thermostatType);
-
-    void setRelaxationTimeByUser(const Time& relaxationTime);
-    void setFrictionByUser(const Frequency& friction);
-
-    /***************************
-     * standard getter methods *
-     ***************************/
-
-    [[nodiscard]] ThermostatType getThermostatType() const;
-
-    [[nodiscard]] const Time&      getRelaxationTime() const;
-    [[nodiscard]] const Frequency& getFriction() const;
+    SETTING_GETTER_AND_SETTER_BY_USER(_thermostatType);
+    SETTING_GETTER_AND_SETTER_BY_USER(_relaxationTime);
+    SETTING_GETTER_AND_SETTER_BY_USER(_friction);
 };
 
 #endif   // SETTINGS__THERMOSTAT_SETTINGS_HPP

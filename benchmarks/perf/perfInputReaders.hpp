@@ -51,7 +51,7 @@
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "topologyReader.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace benchInputReaders
 {
@@ -131,8 +131,8 @@ namespace benchInputReaders
         writeFiles(directory, molecules);
 
         Settings settings;
-        settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-        settings.timings.setTimeStepByUser(0.5 * fs);
+        settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+        settings.timings.set_timeStepByUser(0.5 * fs);
         settings.fileSettings.set_molDescriptorFileByUser(
             (directory / "moldescriptor.dat").string()
         );
@@ -151,18 +151,29 @@ namespace benchInputReaders
 
         CALLGRIND_ZERO_STATS;
 
+        engine::MMMDEngine engine(settings);
+
         for (std::uint64_t i = 0; i < iterations; ++i)
         {
-            engine::MMMDEngine engine(settings);
-
-            input::molDescriptor::MoldescriptorReader moldescriptor(engine);
-            moldescriptor.read();
+            input::molDescriptor::MoldescriptorReader moldescriptor(
+                settings.fileSettings.get_molDescriptorFile()
+            );
+            moldescriptor.read(
+                engine.get_simulationBox(),
+                settings.forceFieldSettings.isNonCoulombicActive()
+            );
             input::restartFile::readRestartFile(
                 settings,
                 engine.get_simulationBox(),
                 engine.getLogOutput()
             );
-            input::topology::readTopologyFile(engine);
+            input::topology::readTopologyFile(
+                settings,
+                engine.get_simulationBox(),
+                engine.getForceField().get(),
+                &engine.get_constraints(),
+                engine.getLogOutput()
+            );
 
             atoms = engine.get_simulationBox().getNumberOfAtoms();
         }

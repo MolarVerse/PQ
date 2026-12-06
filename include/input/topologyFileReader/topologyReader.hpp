@@ -23,20 +23,47 @@
 #ifndef INPUT__TOPOLOGY_FILE_READER__TOPOLOGY_READER_HPP
 #define INPUT__TOPOLOGY_FILE_READER__TOPOLOGY_READER_HPP
 
-#include <fstream>
-#include <memory>
+#include <mstd/types.hpp>
 #include <string>
-#include <string_view>
-#include <vector>
 
-#include "topologySection.hpp"
+#include "input/common/beginEndReader.hpp"
 
 struct Settings;
 
+namespace out
+{
+    class LogOutput;
+}   // namespace out
+
+namespace molsys
+{
+    class SimulationBox;
+}   // namespace molsys
+
+namespace ff
+{
+    class ForceField;
+}   // namespace ff
+
+namespace constraints
+{
+    class Constraints;
+}   // namespace constraints
+
 namespace input::topology
 {
-    void               readTopologyFile(engine::Engine &);
-    [[nodiscard]] bool isNeeded(const Settings &);
+    class TopologySection;
+    struct TopologyProcessData;
+
+    void readTopologyFile(
+        const Settings           &settings,
+        molsys::SimulationBox    &simulationBox,
+        ff::ForceField           *forceField,
+        constraints::Constraints *constraints,
+        out::LogOutput           &logOutput
+    );
+
+    [[nodiscard]] bool isNeeded(const Settings &settings);
 
     /**
      * @class TopologyReader
@@ -44,24 +71,20 @@ namespace input::topology
      * @brief reads topology file and sets settings
      *
      */
-    class TopologyReader
+    class TopologyReader : public BeginEndReader<ExceptionType::TopologyError>
     {
        private:
-        std::string     _fileName;
-        std::ifstream   _fp;
-        engine::Engine &_engine;
-
-        std::vector<std::unique_ptr<TopologySection>> _topologySections;
+        mstd::Ref<molsys::SimulationBox> _simBox;
 
        public:
-        TopologyReader(const std::string &filename, engine::Engine &engine);
-
-        void                           read();
-        [[nodiscard]] TopologySection *determineSection(
-            const std::vector<std::string> &
+        explicit TopologyReader(
+            const std::string        &fileName,
+            molsys::SimulationBox    &simulationBox,
+            ff::ForceField           *forceField,
+            constraints::Constraints *constraints
         );
 
-        void setFilename(const std::string_view &filename);
+        void read();
     };
 
 }   // namespace input::topology

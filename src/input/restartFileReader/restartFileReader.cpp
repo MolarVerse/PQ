@@ -37,7 +37,8 @@
 #include "stdoutOutput.hpp"
 #include "stepCountSection.hpp"
 #include "stringUtilities.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
+#include "version.hpp"
 
 namespace input::restartFile
 {
@@ -46,16 +47,16 @@ namespace input::restartFile
      * @brief Construct a new Rst File Reader:: Rst File Reader object
      *
      * @details The constructor initializes the sections of the .rst file and
-     * pushes them into a vector. It also sets the filename and the engine
-     * object and with the filename it opens the file in the ifstream object
+     * pushes them into a vector. It also sets the fileName and the engine
+     * object and with the fileName it opens the file in the ifstream object
      * _fp.
      *
      *
-     * @param filename
+     * @param fileName
      */
-    RestartFileReader::RestartFileReader(const std::string &filename)
-        : _fileName(filename),
-          _fp(filename),
+    RestartFileReader::RestartFileReader(const std::string &fileName)
+        : _fileName(fileName),
+          _fp(fileName),
           _atomSection(std::make_unique<AtomSection>())
     {
         _sections.push_back(std::make_unique<BoxSection>());
@@ -114,6 +115,25 @@ namespace input::restartFile
             ++lineNumber;
         }
 
+        _finalize(settings, simulationBox, logOutput);
+    }
+
+    void RestartFileReader::_finalize(
+        Settings                    &settings,
+        const molsys::SimulationBox &simulationBox,
+        out::LogOutput              &logOutput
+    ) const
+    {
+        _integrityCheck(settings, simulationBox, logOutput);
+        _writeInfo(settings, logOutput);
+    }
+
+    void RestartFileReader::_integrityCheck(
+        Settings                    &settings,
+        const molsys::SimulationBox &simulationBox,
+        out::LogOutput              &logOutput
+    ) const
+    {
         if (simulationBox.getNumberOfAtoms() == 0)
         {
             throw exc::RstFileException(
@@ -125,13 +145,13 @@ namespace input::restartFile
             );
         }
 
-        const auto stepCount = settings.timings.getStartingStepCount();
+        const auto stepCount = settings.timings.get_startingStepCount();
 
-        if (isMDJobType(settings.generalSettings.getJobtype()))
+        if (isMDJobType(settings.generalSettings.get_jobType()))
         {
             if (stepCount == 0 && !settings.timings.isStartingTimeSet())
             {
-                settings.timings.setStartingTimeByUser(0 * fs);
+                settings.timings.set_startingTimeByUser(0 * fs);
             }
             else if (!settings.timings.isStartingTimeSet())
             {
@@ -156,18 +176,52 @@ namespace input::restartFile
                     "by providing the starting time in ps explicitly in the "
                     "restart file after the step section e.g.:\n"
                     "step 100 simulation_time 2",
-                    settings.timings.getTimeStep().in(fs)
+                    settings.timings.get_timeStep().in(fs)
                 );
 
                 logOutput.writeSetupWarning(message);
                 out::StdoutOutput::writeSetupWarning(message);
-                settings.timings.setStartingTimeByUser(
-                    settings.timings.getTimeStep() * stepCount
+                settings.timings.set_startingTimeByUser(
+                    settings.timings.get_timeStep() * stepCount
                 );
             }
         }
 
-        _writeStepInfo(settings, logOutput);
+        const auto &restartVersion =
+            settings.generalSettings.get_restartVersion();
+        if (!settings.generalSettings.get_ignoreRestartVersionMismatch() &&
+            isValid(CURRENT_VERSION) && isValid(restartVersion))
+        {
+            if (CURRENT_VERSION > restartVersion)
+            {
+                const auto message = std::format(
+                    "Restart file version mismatch: current version ({}) is "
+                    "greater than the restart file version ({}). Please read "
+                    "the changelog and ensure compatibility before proceeding. "
+                    "This warning can be silenced by setting the "
+                    "\"ignore_restart_version_mismatch\" key to true in the "
+                    "input file.",
+                    CURRENT_VERSION.to_string(),
+                    restartVersion.to_string()
+                );
+                logOutput.writeSetupWarning(message);
+                out::StdoutOutput::writeSetupWarning(message);
+            }
+            else if (CURRENT_VERSION < restartVersion)
+            {
+                const auto message = std::format(
+                    "Restart file version mismatch: current version ({}) is "
+                    "less than the restart file version ({}). This may "
+                    "indicate that the restart file was created with a newer "
+                    "version of the software. This error can be ignored by "
+                    "setting the \"ignore_restart_version_mismatch\" key to "
+                    "true in the input file.",
+                    CURRENT_VERSION.to_string(),
+                    restartVersion.to_string()
+                );
+                throw exc::InputFileException(message);
+            }
+        }
     }
 
     /**
@@ -186,12 +240,12 @@ namespace input::restartFile
                 "\"start_file\" not set in input file"
             );
 
-        const auto filename = settings.fileSettings.get_startFile();
+        const auto fileName = settings.fileSettings.get_startFile();
 
-        out::StdoutOutput::writeRead("Start File", filename);
-        logOutput.writeRead("Start File", filename);
+        out::StdoutOutput::writeRead("Start File", fileName);
+        logOutput.writeRead("Start File", fileName);
 
-        RestartFileReader rstFileReader(filename);
+        RestartFileReader rstFileReader(fileName);
         rstFileReader.read(settings, simulationBox, logOutput);
     }
 
@@ -199,19 +253,28 @@ namespace input::restartFile
      * @brief writes the step information to the log file
      *
      */
-    void RestartFileReader::_writeStepInfo(
+    void RestartFileReader::_writeInfo(
         const Settings &settings,
         out::LogOutput &logOutput
     )
     {
-        const auto &jobType = settings.generalSettings.getJobtype();
+        const auto &rstVersion = settings.generalSettings.get_restartVersion();
+
+        if (isValid(rstVersion))
+        {
+            const auto msg =
+                std::format("Restart File Version: {}", rstVersion.to_string());
+            logOutput.writeSetupInfo(msg);
+        }
+
+        const auto &jobType = settings.generalSettings.get_jobType();
 
         if (isMDJobType(jobType))
         {
-            const auto timeStep  = settings.timings.getTimeStep().in(fs);
-            const auto startStep = settings.timings.getStartingStepCount();
-            const auto nSteps    = settings.timings.getNumberOfSteps();
-            const auto startTime = settings.timings.getStartingTime().in(ps);
+            const auto timeStep  = settings.timings.get_timeStep().in(fs);
+            const auto startStep = settings.timings.get_startingStepCount();
+            const auto nSteps    = settings.timings.get_numberOfSteps();
+            const auto startTime = settings.timings.get_startingTime().in(ps);
             const auto deltaTime =
                 settings.timings.calculateSimulationTimeOfRun().in(ps);
             const auto finalTime =
@@ -228,8 +291,8 @@ namespace input::restartFile
         }
         else if (isOptJobType(jobType))
         {
-            const auto  startStep = settings.timings.getStartingStepCount();
-            const auto  nSteps    = settings.timings.getNumberOfSteps();
+            const auto  startStep = settings.timings.get_startingStepCount();
+            const auto  nSteps    = settings.timings.get_numberOfSteps();
             std::string msg;
             msg += std::format(
                        "Starting Step Count:                  {}",

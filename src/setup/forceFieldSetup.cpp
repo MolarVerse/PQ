@@ -79,7 +79,7 @@ namespace setup
         const auto &nonCoulombPot = potential->getNonCoulombPotSharedPtr();
         const auto &coulombPot    = potential->getCoulombPotSharedPtr();
 
-        if (isMMActivated(_engine.getSettings().generalSettings.getJobtype()))
+        if (isMMActivated(_engine.getSettings().generalSettings.get_jobType()))
         {
             forceField->setNonCoulombPotential(nonCoulombPot);
             forceField->setCoulombPotential(coulombPot);

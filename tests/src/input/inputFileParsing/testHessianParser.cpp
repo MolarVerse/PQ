@@ -29,47 +29,13 @@
 #include "hessianSettings.hpp"
 #include "testInputFileReader.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
-
-TEST_F(TestInputFileReader, parseHessianFile)
-{
-    HessianSettings           hessianSettings;
-    input::HessianInputParser parser(hessianSettings);
-    const auto                funcMap = parser.getKeywordFuncMap();
-    ASSERT_TRUE(funcMap.contains("hessian_file"));
-    const auto& parseFunc = funcMap.at("hessian_file");
-
-    std::vector<std::string> lineElements = {
-        "hessian_file",
-        "=",
-        "water.hessian"
-    };
-    parseFunc(lineElements, 0);
-    EXPECT_EQ(hessianSettings.get_hessianFile(), "water.hessian");
-}
-
-TEST_F(TestInputFileReader, parseHessianInfoFile)
-{
-    HessianSettings           hessianSettings;
-    input::HessianInputParser parser(hessianSettings);
-    const auto                funcMap = parser.getKeywordFuncMap();
-    ASSERT_TRUE(funcMap.contains("hessian_info_file"));
-    const auto& parseFunc = funcMap.at("hessian_info_file");
-
-    std::vector<std::string> lineElements = {
-        "hessian_info_file",
-        "=",
-        "water.hessian.info"
-    };
-    parseFunc(lineElements, 0);
-    EXPECT_EQ(hessianSettings.get_hessianInfoFile(), "water.hessian.info");
-}
+#include "units/units.hpp"
 
 TEST_F(TestInputFileReader, parseHessianDisplacement)
 {
     HessianSettings           hessianSettings;
     input::HessianInputParser parser(hessianSettings);
-    const auto                funcMap = parser.getKeywordFuncMap();
+    const auto                funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("hessian_displacement"));
     const auto& parseFunc = funcMap.at("hessian_displacement");
 
@@ -97,7 +63,7 @@ TEST_F(TestInputFileReader, parseHessianBuilder)
 {
     HessianSettings           hessianSettings;
     input::HessianInputParser parser(hessianSettings);
-    const auto                funcMap = parser.getKeywordFuncMap();
+    const auto                funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("hessian_builder"));
     const auto& parseFunc = funcMap.at("hessian_builder");
 
@@ -124,7 +90,7 @@ TEST_F(TestInputFileReader, parseOptimizeBeforeHessian)
 {
     HessianSettings           hessianSettings;
     input::HessianInputParser parser(hessianSettings);
-    const auto                funcMap = parser.getKeywordFuncMap();
+    const auto                funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("optimize_before_hessian"));
     const auto& parseFunc = funcMap.at("optimize_before_hessian");
 

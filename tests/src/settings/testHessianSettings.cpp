@@ -23,17 +23,13 @@
 #include <gtest/gtest.h>
 
 #include "hessianSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST(TestHessianSettings, setFilesAndDisplacement)
 {
     HessianSettings hessianSettings;
-    hessianSettings.set_hessianFileByUser("water.hessian");
-    hessianSettings.set_hessianInfoFileByUser("water.hessian.info");
     hessianSettings.set_displacementByUser(0.002 * angstrom);
 
-    EXPECT_EQ(hessianSettings.get_hessianFile(), "water.hessian");
-    EXPECT_EQ(hessianSettings.get_hessianInfoFile(), "water.hessian.info");
     EXPECT_EQ(hessianSettings.get_displacement(), 0.002 * angstrom);
 }
 

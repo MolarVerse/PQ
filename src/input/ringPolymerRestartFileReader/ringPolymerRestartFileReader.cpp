@@ -32,7 +32,7 @@
 #include "ringPolymerEngine.hpp"
 #include "ringPolymerSettings.hpp"
 #include "stringUtilities.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input::ringPolymer
 {
@@ -125,11 +125,11 @@ namespace input::ringPolymer
     {
         const auto &fileSettings = engine.getSettings().fileSettings;
 
-        const auto filename = fileSettings.get_rpmdStartFile();
+        const auto fileName = fileSettings.get_rpmdStartFile();
 
-        RingPolymerRestartFileReader reader(filename, engine);
+        RingPolymerRestartFileReader reader(fileName, engine);
 
-        reader.read(engine.getSettings().ringPolymerSettings.getNumberOfBeads()
+        reader.read(engine.getSettings().ringPolymerSettings.get_numberOfBeads()
         );
     }
 

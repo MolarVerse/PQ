@@ -25,19 +25,40 @@
 #include <format>
 
 #include "angleType.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
-#include "units.hpp"
+#include "forceFieldClass.hpp"
+#include "units/units.hpp"
 
 namespace input::parameterFile
 {
+
+    /**
+     * @brief constructs an AngleSection object with the given force field
+     *
+     * @param fileName Name of the parameter file being processed
+     * @param forceField Reference to the force field object where angle types
+     * will be added
+     */
+    AngleSection::AngleSection(std::string fileName, ff::ForceField &forceField)
+        : BeginEndSection<ExceptionType::ParameterFileError>(std::move(fileName)
+          ),
+          _forceField(forceField)
+    {
+    }
 
     /**
      * @brief returns the keyword of the angle section
      *
      * @return "angles"
      */
-    std::string AngleSection::keyword() { return "angles"; }
+    std::string AngleSection::getTitle() const { return _title; }
+
+    /**
+     * @brief returns the keyword of the angle section (static version)
+     *
+     * @return "angles"
+     */
+    std::string AngleSection::getTitleStatic() { return _title; }
 
     /**
      * @brief processes one line of the angle section of the parameter file and
@@ -49,17 +70,15 @@ namespace input::parameterFile
      * 3. forceConstant
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
      *
      * @throw exc::ParameterFileException if number of elements in line
      * is not 3
      */
-    void AngleSection::processSection(
-        std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
-    )
+    void AngleSection::_processSection(
+        const std::vector<std::string> &lineElements,
+        size_t                          lineNumber
+    ) const
     {
         if (lineElements.size() != 3)
         {
@@ -86,20 +105,7 @@ namespace input::parameterFile
             }
         );
 
-        engine.getForceField()->addAngleType(angleType);
-    }
-
-    /**
-     * @brief processes the header of the section, not implemented yet
-     */
-    void AngleSection::processHeader(
-        std::vector<std::string> & /*lineElements*/,
-        engine::Engine & /*engine*/,
-        size_t /*lineNumber*/
-    )
-    {
-        // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/905
-        // implement processHeader
+        _forceField->addAngleType(angleType);
     }
 
 }   // namespace input::parameterFile

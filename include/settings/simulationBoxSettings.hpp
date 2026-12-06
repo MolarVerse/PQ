@@ -25,7 +25,7 @@
 
 #include "enums/simulationBox.hpp"
 #include "setting.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 /**
  * @brief SimulationBoxSettings
@@ -43,20 +43,10 @@ class SimulationBoxSettings
    public:
     SimulationBoxSettings();
 
-    /********************
-     * standard setters *
-     ********************/
+    SETTING_GETTER_AND_SETTER_BY_USER(_density);
+    SETTING_GETTER_AND_SETTER_BY_USER(_initializeVelocities);
 
-    void setDensityByUser(const Density& density);
-    void setInitializeVelocsByUser(InitVelocities initializeVelocities);
-
-    /********************
-     * standard getters *
-     ********************/
-
-    [[nodiscard]] const Density& getDensity() const;
-    [[nodiscard]] bool           isDensitySetByUser() const;
-    [[nodiscard]] InitVelocities getInitializeVelocities() const;
+    SETTING_IS_SET_BY_USER(_density);
 };
 
 #endif   // SETTINGS__SIMULATION_BOX_SETTINGS_HPP

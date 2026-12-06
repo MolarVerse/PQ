@@ -31,7 +31,7 @@
 #include "thermostatInputParser.hpp"
 #include "thermostatSettings.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests parsing the "temp" command
@@ -49,7 +49,7 @@ TEST_F(TestInputFileReader, testParseTemperature)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("temp"));
     const auto& parseFunc = funcMap.at("temp");
 
@@ -58,7 +58,7 @@ TEST_F(TestInputFileReader, testParseTemperature)
 
     // the target temperature is resolved to the end temperature on finalize
     kineticsSettings.finalize(100U);
-    EXPECT_EQ(kineticsSettings.getEndTemperature(), toTemperature(300.0));
+    EXPECT_EQ(kineticsSettings.get_endTemperature(), toTemperature(300.0));
 
     _clearParser(parser);
 
@@ -94,13 +94,13 @@ TEST_F(TestInputFileReader, testParseRelaxationTime)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("t_relaxation"));
     const auto& parseFunc = funcMap.at("t_relaxation");
 
     std::vector<std::string> lineElements = {"t_relaxation", "=", "10.0"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(thermostatSettings.getRelaxationTime(), 10.0 * ps);
+    EXPECT_EQ(thermostatSettings.get_relaxationTime(), 10.0 * ps);
 
     _clearParser(parser);
 
@@ -140,20 +140,20 @@ TEST_F(TestInputFileReader, testParseThermostat)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("thermostat"));
     const auto& parseFunc = funcMap.at("thermostat");
 
     std::vector<std::string> lineElements = {"thermostat", "=", "none"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(thermostatSettings.getThermostatType(), ThermostatType::NONE);
+    EXPECT_EQ(thermostatSettings.get_thermostatType(), ThermostatType::NONE);
 
     _clearParser(parser);
 
     lineElements = {"thermostat", "=", "berendsen"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(
-        thermostatSettings.getThermostatType(),
+        thermostatSettings.get_thermostatType(),
         ThermostatType::BERENDSEN
     );
 
@@ -161,14 +161,17 @@ TEST_F(TestInputFileReader, testParseThermostat)
 
     lineElements = {"thermostat", "=", "langevin"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(thermostatSettings.getThermostatType(), ThermostatType::LANGEVIN);
+    EXPECT_EQ(
+        thermostatSettings.get_thermostatType(),
+        ThermostatType::LANGEVIN
+    );
 
     _clearParser(parser);
 
     lineElements = {"thermostat", "=", "velocity_rescaling"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(
-        thermostatSettings.getThermostatType(),
+        thermostatSettings.get_thermostatType(),
         ThermostatType::VELOCITY_RESCALING
     );
 
@@ -177,7 +180,7 @@ TEST_F(TestInputFileReader, testParseThermostat)
     lineElements = {"thermostat", "=", "rescale"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(
-        thermostatSettings.getThermostatType(),
+        thermostatSettings.get_thermostatType(),
         ThermostatType::VELOCITY_RESCALING
     );
 
@@ -186,7 +189,7 @@ TEST_F(TestInputFileReader, testParseThermostat)
     lineElements = {"thermostat", "=", "nh-chain"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(
-        thermostatSettings.getThermostatType(),
+        thermostatSettings.get_thermostatType(),
         ThermostatType::NOSE_HOOVER
     );
 
@@ -216,13 +219,13 @@ TEST_F(TestInputFileReader, testParseFriction)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("friction"));
     const auto& parseFunc = funcMap.at("friction");
 
     std::vector<std::string> lineElements = {"friction", "=", "0.1"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(thermostatSettings.getFriction(), 0.1 * 1.0e12 * Hz);
+    EXPECT_EQ(thermostatSettings.get_friction(), 0.1 * 1.0e12 * Hz);
 
     _clearParser(parser);
 
@@ -252,13 +255,13 @@ TEST_F(TestInputFileReader, testParseChainLength)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("nh_chain_length"));
     const auto& parseFunc = funcMap.at("nh_chain_length");
 
     std::vector<std::string> lineElements = {"nh-chain-length", "=", "10"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(nhSettings.getNoseHooverChainLength(), 10);
+    EXPECT_EQ(nhSettings.get_nhChainLength(), 10);
 
     _clearParser(parser);
 
@@ -296,14 +299,14 @@ TEST_F(TestInputFileReader, testParseCouplingFrequency)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("coupling_frequency"));
     const auto& parseFunc = funcMap.at("coupling_frequency");
 
     std::vector<std::string> lineElements = {"coupling_frequency", "=", "10"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(
-        nhSettings.getNoseHooverCouplingFrequency(),
+        nhSettings.get_nhCouplingFreq(),
         mstd::toFreq(10.0 * per_cm).in(Hz)
     );
 
@@ -335,13 +338,13 @@ TEST_F(TestInputFileReader, testParseTemperatureRampSteps)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("temp_ramp_steps"));
     const auto& parseFunc = funcMap.at("temp_ramp_steps");
 
     std::vector<std::string> lineElements = {"temp_ramp_steps", "=", "10"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(kineticsSettings.getRampingSteps(), 10);
+    EXPECT_EQ(kineticsSettings.get_temperatureRampSteps(), 10);
 
     _clearParser(parser);
 
@@ -370,13 +373,13 @@ TEST_F(TestInputFileReader, testParseTemperatureRampFrequency)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("temp_ramp_frequency"));
     const auto& parseFunc = funcMap.at("temp_ramp_frequency");
 
     std::vector<std::string> lineElements = {"temp_ramp_frequency", "=", "10"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(kineticsSettings.getRampingFrequency(), 10);
+    EXPECT_EQ(kineticsSettings.get_temperatureRampFrequency(), 10);
 
     _clearParser(parser);
 
@@ -416,13 +419,13 @@ TEST_F(TestInputFileReader, testParseStartTemperature)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("start_temp"));
     const auto& parseFunc = funcMap.at("start_temp");
 
     std::vector<std::string> lineElements = {"start_temp", "=", "10"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(kineticsSettings.getStartTemperature(), toTemperature(10));
+    EXPECT_EQ(kineticsSettings.get_startTemperature(), toTemperature(10));
 
     _clearParser(parser);
 
@@ -457,13 +460,13 @@ TEST_F(TestInputFileReader, testParseEndTemperature)
         nhSettings,
         kineticsSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("end_temp"));
     const auto& parseFunc = funcMap.at("end_temp");
 
     std::vector<std::string> lineElements = {"end_temp", "=", "10"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(kineticsSettings.getEndTemperature(), toTemperature(10));
+    EXPECT_EQ(kineticsSettings.get_endTemperature(), toTemperature(10));
 
     _clearParser(parser);
 

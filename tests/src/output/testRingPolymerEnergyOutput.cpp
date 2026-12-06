@@ -29,7 +29,7 @@
 #include "physicalData.hpp"
 #include "ringPolymerEnergyOutput.hpp"
 #include "testOutputBase.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 class TestRingPolymerEnergyOutput : public testing::Test
 {
@@ -88,7 +88,6 @@ TEST_F(TestRingPolymerEnergyOutput, writeEmitsStepSumMaxMeanAndPerBeadEnergies)
     const std::string path = "default.rpe.test";
 
     out::RingPolymerEnergyOutput out(path);
-    out.setFilename(path, false);
 
     std::vector<physicalData::PhysicalData> vec(2);
     vec[0].set_ringPolymerEnergy(1.0 * kcal_per_mol);

@@ -27,8 +27,8 @@
 #include <vector>
 
 #include "angleForceField.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
 #include "simulationBox.hpp"
 
 namespace input::topology
@@ -45,7 +45,6 @@ namespace input::topology
      * 5. linker marked with a '*' (optional)
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the topology file being processed
      *
      * @throws exc::TopologyException if number of elements in line is
@@ -54,11 +53,10 @@ namespace input::topology
      * (=same atoms)
      * @throws exc::TopologyException if fifth element is not a '*'
      */
-    void AngleSection::processSection(
-        std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
-    )
+    void AngleSection::_processSection(
+        const std::vector<std::string> &lineElements,
+        size_t                          lineNumber
+    ) const
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
         if (lineElements.size() != 4 && lineElements.size() != 5)
@@ -111,7 +109,7 @@ namespace input::topology
             );
         }
 
-        auto &simBox = engine.get_simulationBox();
+        auto &simBox = _get_simulationBox();
 
         const auto [molecule1, atomIdx1] =
             simBox.findMoleculeByGlobalAtomIndex(atom1);
@@ -127,7 +125,7 @@ namespace input::topology
             ff::AngleForceField(mols, atomIndices, angleType);
         angleForceField.setIsLinker(isLinker);
 
-        engine.getForceField()->addAngle(angleForceField);
+        _get_forceField().addAngle(angleForceField);
     }
 
     /**
@@ -135,29 +133,13 @@ namespace input::topology
      *
      * @return "angles"
      */
-    std::string AngleSection::keyword() { return "angles"; }
+    std::string AngleSection::getTitle() const { return _title; }
 
     /**
-     * @brief checks if angle sections ends normally
+     * @brief returns the static keyword of the angle section
      *
-     * @param endedNormal
-     * @param lineNumber the line number in the topology file being processed
-     *
-     * @throws exc::TopologyException if endedNormal is false
+     * @return "angles"
      */
-    void AngleSection::endedNormally(bool endedNormal, size_t lineNumber) const
-    {
-        if (!endedNormal)
-        {
-            throw exc::TopologyException(
-                std::format(
-                    "Topology file angle section at line {} - no end of "
-                    "section "
-                    "found!",
-                    lineNumber
-                )
-            );
-        }
-    }
+    std::string AngleSection::getTitleStatic() { return _title; }
 
 }   // namespace input::topology

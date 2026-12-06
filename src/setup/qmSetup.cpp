@@ -33,7 +33,7 @@
 #include "qmCapableEngine.hpp"
 #include "qmSettings.hpp"
 #include "stdoutOutput.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace setup
 {
@@ -64,7 +64,7 @@ namespace setup
      */
     void setupQM(engine::Engine &engine)
     {
-        if (!isQMActivated(engine.getSettings().generalSettings.getJobtype()))
+        if (!isQMActivated(engine.getSettings().generalSettings.get_jobType()))
             return;
 
         out::StdoutOutput::writeSetup("QM runner");
@@ -127,7 +127,7 @@ namespace setup
         auto &engine    = dynamic_cast<engine::Engine &>(_qmCapableEngine);
         auto &logOutput = engine.getLogOutput();
 
-        const auto qmMethod = _settings->qmSettings.getQMMethod();
+        const auto qmMethod = _settings->qmSettings.get_qmMethod();
         const auto qmRunnerMessage =
             std::format("QM runner: {}", QMMethodMeta::toString(qmMethod));
 
@@ -136,7 +136,7 @@ namespace setup
 
         if (_settings->qmSettings.isExternalQMRunner())
         {
-            const auto qmScript = _settings->externalQMSettings.getQMScript();
+            const auto qmScript = _settings->externalQMSettings.get_qmScript();
             const auto qmScriptMessage = std::format("QM script: {}", qmScript);
 
             logOutput.writeSetupInfo(qmScriptMessage);
@@ -144,13 +144,13 @@ namespace setup
 
         if (qmMethod == MACE)
         {
-            const auto modelType = _settings->maceSettings.getMaceModelType();
-            const auto modelSize = _settings->maceSettings.getMaceModel();
-            const auto modelPath = _settings->maceSettings.getMaceModelPath();
+            const auto modelType = _settings->maceSettings.get_maceModelType();
+            const auto modelSize = _settings->maceSettings.get_maceModel();
+            const auto modelPath = _settings->maceSettings.get_maceModelPath();
             const auto floatingPointStr =
                 _settings->generalSettings.getFloatingPointPybindString();
             const auto *const useDisp =
-                _settings->qmSettings.useDispersionCorr() ? "on" : "off";
+                _settings->qmSettings.get_useDispersionCorr() ? "on" : "off";
 
             const auto modelTypeMsg = std::format(
                 "Model type:            {}",
@@ -168,7 +168,7 @@ namespace setup
                 std::format("Dispersion Correction: {}", useDisp);
             const auto modeMsg = std::format(
                 "Evaluation mode:       {}",
-                MaceModeMeta::toString(_settings->maceSettings.getMaceMode())
+                MaceModeMeta::toString(_settings->maceSettings.get_maceMode())
             );
 
             logOutput.writeSetupInfo(modelTypeMsg);
@@ -181,7 +181,7 @@ namespace setup
             logOutput.writeSetupInfo(dispCorrMsg);
             logOutput.writeSetupInfo(modeMsg);
 
-            if (_settings->maceSettings.getMaceMode() == MaceMode::FAST)
+            if (_settings->maceSettings.get_maceMode() == MaceMode::FAST)
             {
                 logOutput.writeSetupInfo(
                     std::format(
@@ -199,17 +199,17 @@ namespace setup
             using enum FPType;
 
             const auto modelPath =
-                _settings->fennolSettings.getFennolModelPath();
-            const auto useGPUPreprocessing =
-                _settings->fennolSettings.useGPUPreprocessing();
+                _settings->fennolSettings.get_fennolModelPath();
+            const auto get_useGPUPreprocessing =
+                _settings->fennolSettings.get_useGPUPreprocessing();
             const bool useFloat64 =
-                _settings->generalSettings.getFloatingPointType() == DOUBLE;
+                _settings->generalSettings.get_floatingPointType() == DOUBLE;
 
             const auto modelPathMsg =
                 std::format("Model path:               {}", modelPath);
             const auto gpuPreprocMsg = std::format(
                 "Using GPU pre-processing: {}",
-                useGPUPreprocessing
+                get_useGPUPreprocessing
             );
             const auto fpMsg =
                 std::format("Using float64:            {}", useFloat64);
@@ -221,12 +221,14 @@ namespace setup
 
         if (qmMethod == ASE_DFTBPLUS)
         {
-            const auto slakosType = _settings->dftbSettings.getSlakosType();
-            const auto slakosPath = _settings->dftbSettings.getSlakosPath();
-            const auto thirdOrder = _settings->dftbSettings.useThirdOrderDftb();
+            const auto slakosType = _settings->dftbSettings.get_slakosType();
+            const auto slakosPath = _settings->dftbSettings.get_slakosPath();
+            const auto thirdOrder =
+                _settings->dftbSettings.get_useThirdOrderDftb();
             const auto hubbardDerivs =
                 _settings->dftbSettings.getHubbardDerivs();
-            const auto dispersion = _settings->qmSettings.useDispersionCorr();
+            const auto dispersion =
+                _settings->qmSettings.get_useDispersionCorr();
 
             const auto slakosTypeMsg = std::format(
                 "DFTB approach:        {}",
@@ -255,7 +257,7 @@ namespace setup
             logOutput.writeSetupInfo(slakosPathMsg);
             logOutput.writeSetupInfo(dispersionMsg);
             logOutput.writeSetupInfo(thirdOrderMsg);
-            if (_settings->dftbSettings.isHubbardDerivsSetByUser() &&
+            if (_settings->dftbSettings.is_hubbardDerivsSetByUser() &&
                 hubbardDerivs.has_value())
             {
                 const auto hubbardDerivsMsg = std::format(
@@ -274,7 +276,7 @@ namespace setup
             }
 
             if (slakosType == SlakosType::THREEOB &&
-                _settings->dftbSettings.isHubbardDerivsSetByUser())
+                _settings->dftbSettings.is_hubbardDerivsSetByUser())
             {
                 logOutput.writeEmptyLine();
                 logOutput.writeSetupWarning(threeOBHubbardDerivsMsg);
@@ -284,7 +286,7 @@ namespace setup
 
         if (qmMethod == ASE_XTB)
         {
-            const auto xtbMethod = _settings->xtbSettings.getXtbMethod();
+            const auto xtbMethod = _settings->xtbSettings.get_xtbMethod();
 
             const auto xtbMethodMsg = std::format(
                 "xTB Parametrization:   {}",
@@ -295,7 +297,7 @@ namespace setup
         }
 
         const auto qm_loop_time_limit =
-            _settings->qmSettings.getQMLoopTimeLimit();
+            _settings->qmSettings.get_qmLoopTimeLimit();
 
         const auto qmLoopTimeLimitMsg = std::format(
             "QM looptime limit: {}",

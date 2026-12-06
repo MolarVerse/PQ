@@ -35,7 +35,7 @@
 #include "qmSettings.hpp"
 #include "simulationBox.hpp"
 #include "stringUtilities.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace QM
 {
@@ -135,7 +135,7 @@ namespace QM
     {
         using enum SmoothingMethod;
 
-        const auto scriptFile = _getExternalQMSettings().getQMScript();
+        const auto scriptFile = _getExternalQMSettings().get_qmScript();
 
         if (!mstd::File(scriptFile).exists())
         {

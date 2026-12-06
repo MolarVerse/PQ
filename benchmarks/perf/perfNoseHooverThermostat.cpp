@@ -29,8 +29,8 @@
 #include <iostream>
 
 #include "thermostatSettings.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -43,8 +43,6 @@
 #include "perfBenchSetup.hpp"
 #include "physicalData.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 1000;
-
 int main()
 {
     const auto timeStep = 0.001 * fs;
@@ -55,7 +53,7 @@ int main()
     const auto targetTemperature = toTemperature(300.0);
     benchSetup::scaleVelocitiesToTemperature(box, targetTemperature);
     NoseHooverSettings nhSettings;
-    nhSettings.setNoseHooverCouplingFrequencyByUser(1.0 * Hz);
+    nhSettings.set_nhCouplingFreqByUser(1.0 * Hz);
     const auto chiValues = std::map<size_t, Action>{
         {0, 0.1 * kcal_per_mol * s},
         {1, 0.2 * kcal_per_mol * s},
@@ -63,15 +61,15 @@ int main()
     };
     const auto zetaValues =
         std::map<size_t, Quantity>{{0, 0.0}, {1, 0.0}, {2, 0.0}};
-    nhSettings.setChiByUser(chiValues);
-    nhSettings.setZetaByUser(zetaValues);
+    nhSettings.set_chiByUser(chiValues);
+    nhSettings.set_zetaByUser(zetaValues);
     auto thermostat = thermostat::NoseHooverThermostat(nhSettings);
 
     perfAllocBegin();
 
     CALLGRIND_ZERO_STATS;
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 1000; ++i)
     {
         thermostat
             .applyThermostat(box, physicalData, targetTemperature, timeStep);

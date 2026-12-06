@@ -23,7 +23,6 @@
 #include "MMInputParser.hpp"
 
 #include "forceFieldSettings.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "potentialSettings.hpp"
@@ -36,8 +35,7 @@ namespace input
      * @brief Construct a new Input File Parser Force Field:: Input File Parser
      * Force Field object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) force-field
+     * @details following keywords are registered: 1) force-field
      * "<on/off/bonded>"
      *
      * @param waterModelSettings Reference to the WaterModelSettings object that
@@ -83,15 +81,13 @@ namespace input
         const auto setValue = [this](ForceFieldType value)
         { _forceFieldSettings->set_typeByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<ForceFieldType>{
                 .metadata     = metaData,
                 .defaultValue = ForceFieldType::OFF,
                 .onSet        = setValue
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -110,15 +106,13 @@ namespace input
         const auto setValue = [this](NonCoulombType value)
         { _potentialSettings->set_nonCoulombTypeByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<NonCoulombType>{
                 .metadata   = metaData,
                 .notAllowed = {NonCoulombType::LJ_9_12},
                 .onSet      = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -136,16 +130,14 @@ namespace input
         };
 
         const auto setValue = [this](WaterIntraModel value)
-        { _waterModelSettings->setWaterIntraModelByUser(value); };
+        { _waterModelSettings->set_waterIntraModelByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<WaterIntraModel>{
                 .metadata = metaData,
                 .onSet    = setValue
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -163,16 +155,14 @@ namespace input
         };
 
         const auto setValue = [this](WaterInterModel value)
-        { _waterModelSettings->setWaterInterModelByUser(value); };
+        { _waterModelSettings->set_waterInterModelByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<WaterInterModel>{
                 .metadata = metaData,
                 .onSet    = setValue
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
 }   // namespace input

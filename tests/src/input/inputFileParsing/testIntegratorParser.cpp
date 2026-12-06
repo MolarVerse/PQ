@@ -36,33 +36,24 @@
 /**
  * @brief tests parsing the "integrator" command
  *
- * @details possible options are v-verlet - otherwise throws inputFileException
+ * @details possible options are v-verlet - otherwise throws inputFileException.
+ * The parser only stores the value; validation against the job type and
+ * reference file registration happen in GeneralSettings::finalize.
  *
  */
 TEST_F(TestInputFileReader, testParseIntegrator)
 {
-    // NOTE: this is only used because of this nonsense requirement in the input
-    // file parse after all of the reworks this can be removed (HOPEFULLY)
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-    input::IntegratorInputParser parser(
-        _settings.referenceSettings,
-        _settings.generalSettings
-    );
-    const auto funcMap = parser.getKeywordFuncMap();
+    input::IntegratorInputParser parser(_settings.generalSettings);
+    const auto                   funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("integrator"));
     const auto &parseFunc = funcMap.at("integrator");
-
-    _settings.generalSettings.setIntegratorTypeByUser(IntegratorType::NONE);
 
     std::vector<std::string> lineElements = {"integrator", "=", "v-verlet"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(
-        _settings.generalSettings.getIntegratorType(),
+        _settings.generalSettings.get_integrator(),
         IntegratorType::VELOCITY_VERLET
     );
-    EXPECT_TRUE(_settings.referenceSettings.getReferenceFileNames().contains(
-        ReferenceFiles::VELOCITY_VERLET_FILE
-    ));
 
     _clearParser(parser);
 
@@ -73,4 +64,20 @@ TEST_F(TestInputFileReader, testParseIntegrator)
         "Invalid value \"notValid\" for key \"integrator\" at line 0 in input "
         "file. Allowed values: none, velocity_verlet (v_verlet)"
     );
+}
+
+/**
+ * @brief the parser no longer depends on the job type or touches the reference
+ * settings
+ */
+TEST_F(TestInputFileReader, testParseIntegratorDoesNotValidateJobType)
+{
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_OPT);
+    input::IntegratorInputParser parser(_settings.generalSettings);
+    const auto                   funcMap   = keywordFuncs(parser);
+    const auto                  &parseFunc = funcMap.at("integrator");
+
+    std::vector<std::string> lineElements = {"integrator", "=", "v-verlet"};
+    EXPECT_NO_THROW(parseFunc(lineElements, 0));
+    EXPECT_TRUE(_settings.referenceSettings.get_referenceFileNames().empty());
 }

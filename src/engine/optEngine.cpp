@@ -24,11 +24,15 @@
 
 #include <format>
 
+#include "constraintSettings.hpp"
+#include "constraints.hpp"
 #include "exceptions.hpp"
 #include "frame.hpp"
 #include "globalTimer.hpp"
 #include "interrupt.hpp"
 #include "outputFileSettings.hpp"
+#include "physicalData.hpp"
+#include "simulationBox.hpp"
 #include "terminalProgressBar.hpp"
 #include "timingsSettings.hpp"
 
@@ -40,21 +44,15 @@ namespace engine
      */
     void OptEngine::run()
     {
-        _evaluator->evaluate(
-            get_physicalData(),
-            get_simulationBox(),
-            get_intraNonBonded()
-        );
-        _optimizer->updateHistory(
-            get_physicalData().getTotalEnergy(),
-            get_simulationBox()
-        );
+        get_simulationBox().updateOldPositions();
+        get_constraints().applyShakeToPositions(get_simulationBox());
+        _evaluate();
 
-        const auto nEpochs = getSettings().timings.getNumberOfSteps();
+        const auto nEpochs = getSettings().timings.get_numberOfSteps();
 
         const auto &outputFileSettings = getSettings().outputFiles;
         writeOutput(
-            getSettings().generalSettings.getJobtype(),
+            getSettings().generalSettings.get_jobType(),
             outputFileSettings
         );
 
@@ -74,7 +72,7 @@ namespace engine
             }
 
             writeOutput(
-                getSettings().generalSettings.getJobtype(),
+                getSettings().generalSettings.get_jobType(),
                 outputFileSettings
             );
             deleteTmpFiles();
@@ -209,23 +207,15 @@ namespace engine
             getStep(),
             get_simulationBox()
         );
+        get_constraints().applyShakeToPositions(get_simulationBox());
 
-        _evaluator->evaluate(
-            get_physicalData(),
-            get_simulationBox(),
-            get_intraNonBonded()
-        );
-
-        _optimizer->updateHistory(
-            get_physicalData().getTotalEnergy(),
-            get_simulationBox()
-        );
+        _evaluate();
 
         _converged = _optimizer->hasConverged();
 
         if (!_converged)
         {
-            const auto nEpochs = getSettings().timings.getNumberOfSteps();
+            const auto nEpochs = getSettings().timings.get_numberOfSteps();
             _learningRateStrategy->updateLearningRate(getStep(), nEpochs);
 
             if (!_learningRateStrategy->getErrorMessages().empty())
@@ -256,6 +246,55 @@ namespace engine
     }
 
     /**
+     * @brief the energy that the optimizer minimizes
+     *
+     * @details the total energy plus the distance constraint penalties
+     *
+     * @param physicalData
+     *
+     * @return EnergyPerMol
+     */
+    EnergyPerMol OptEngine::optimizedEnergy(
+        const physicalData::PhysicalData &physicalData
+    )
+    {
+        return physicalData.getTotalEnergy() +
+               physicalData.get_lowerDistanceConstraints() +
+               physicalData.get_upperDistanceConstraints();
+    }
+
+    /**
+     * @brief evaluate the forces and add the energy to the optimizer history
+     *
+     * @details with SHAKE or M-SHAKE the forces are projected onto the
+     * constraint surface, so the convergence checks see the constrained forces
+     */
+    void OptEngine::_evaluate()
+    {
+        _evaluator->evaluate(
+            get_physicalData(),
+            get_simulationBox(),
+            get_intraNonBonded()
+        );
+
+        get_constraints().applyStaticDistanceConstraints(
+            get_simulationBox(),
+            get_physicalData()
+        );
+
+        if (getSettings().constraintSettings.isShakeLikeActive())
+        {
+            get_constraints().calculateConstraintBondRefs(get_simulationBox());
+            get_constraints().projectForces(get_simulationBox());
+        }
+
+        _optimizer->updateHistory(
+            optimizedEnergy(get_physicalData()),
+            get_simulationBox()
+        );
+    }
+
+    /**
      * @brief Writes output files.
      *
      * @details output files are written if the step is a multiple of the output
@@ -269,7 +308,7 @@ namespace engine
     {
         _writeOutput(
             outputSettings,
-            getSettings().timings.getStartingStepCount()
+            getSettings().timings.get_startingStepCount()
         );
     }
 

@@ -27,7 +27,7 @@
 
 #include "enums/waterModels.hpp"
 #include "setting.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 class ReferenceSettings;
 
@@ -61,21 +61,11 @@ class WaterModelSettings
     [[nodiscard]]
     std::optional<RigidWaterGeometry> getRigidWaterGeometry() const;
 
-    /********************
-     * standard getters *
-     ********************/
+    [[nodiscard]] bool isWaterModelSetAndNotNone() const;
+    [[nodiscard]] bool isInterWaterModelSetAndNotNone() const;
 
-    [[nodiscard]] bool            isWaterModelSetAndNotNone() const;
-    [[nodiscard]] bool            isInterWaterModelSetAndNotNone() const;
-    [[nodiscard]] WaterIntraModel getWaterIntraModel() const;
-    [[nodiscard]] WaterInterModel getWaterInterModel() const;
-
-    /********************
-     * standard setters *
-     ********************/
-
-    void setWaterIntraModelByUser(WaterIntraModel model);
-    void setWaterInterModelByUser(WaterInterModel model);
+    SETTING_GETTER_AND_SETTER_BY_USER(_waterIntraModel);
+    SETTING_GETTER_AND_SETTER_BY_USER(_waterInterModel);
 
    private:
     void _addReferences(ReferenceSettings &references) const;

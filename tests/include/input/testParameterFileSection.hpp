@@ -26,6 +26,7 @@
 #include <gtest/gtest.h>
 
 #include <filesystem>
+#include <memory>
 #include <string>
 
 #include "forceFieldNonCoulomb.hpp"
@@ -66,6 +67,13 @@ inline void TestParameterFileSection::SetUp()
     _engine->getPotential()->makeNonCoulombPotential(
         pot::ForceFieldNonCoulomb()
     );
+
+    // NOTE: the sections take the file name for their error messages,
+    //       reading an unset parameter file name throws
+    _settings.fileSettings.set_parameterFileByUser(_parameterFileName);
+
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    _settings.finalize();
 }
 
 inline void TestParameterFileSection::TearDown()

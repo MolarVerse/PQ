@@ -30,7 +30,7 @@
 
 #include "molecule.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace out
 {
@@ -52,7 +52,7 @@ namespace out
         const auto &dimensions = simulationBox.getBoxDimensions();
         const auto &angles     = simulationBox.getBoxAngles();
 
-        _getFilePointer() << std::format(
+        _getFilePointerAndOpen() << std::format(
             "{}  {} {} {}  {} {} {}\n",
             simulationBox.getNumberOfAtoms() * nBeads,
             dimensions[0].numerical_value_in(angstrom),
@@ -115,8 +115,8 @@ namespace out
         }
 
         // Write the buffer to the file
-        _getFilePointer() << buffer.str();
-        _getFilePointer() << std::flush;
+        _getFilePointerAndOpen() << buffer.str();
+        _getFilePointerAndOpen() << std::flush;
     }
 
     /**
@@ -166,8 +166,8 @@ namespace out
         }
 
         // Write the buffer to the file
-        _getFilePointer() << buffer.str();
-        _getFilePointer() << std::flush;
+        _getFilePointerAndOpen() << buffer.str();
+        _getFilePointerAndOpen() << std::flush;
     }
 
     /**
@@ -232,8 +232,8 @@ namespace out
         }
 
         // Write the buffer to the file
-        _getFilePointer() << buffer.str();
-        _getFilePointer() << std::flush;
+        _getFilePointerAndOpen() << buffer.str();
+        _getFilePointerAndOpen() << std::flush;
     }
 
     /**
@@ -274,7 +274,7 @@ namespace out
         }
 
         // Write the buffer to the file
-        _getFilePointer() << buffer.str();
-        _getFilePointer() << std::flush;
+        _getFilePointerAndOpen() << buffer.str();
+        _getFilePointerAndOpen() << std::flush;
     }
 }   // namespace out

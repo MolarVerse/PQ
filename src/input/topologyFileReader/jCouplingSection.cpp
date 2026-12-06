@@ -27,9 +27,10 @@
 #include <string>
 #include <vector>
 
-#include "engine.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
 #include "jCouplingForceField.hpp"
+#include "simulationBox.hpp"
 
 namespace input::topology
 {
@@ -45,7 +46,6 @@ namespace input::topology
      * 5. j-coupling type
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the topology file being processed
      *
      * @throws TopologyException if number of elements in line
@@ -53,11 +53,10 @@ namespace input::topology
      * @throws TopologyException if atom indices are the same
      (=same atoms)
      */
-    void JCouplingSection::processSection(
-        std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
-    )
+    void JCouplingSection::_processSection(
+        const std::vector<std::string>& lineElements,
+        size_t                          lineNumber
+    ) const
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
         if (lineElements.size() != 5)
@@ -94,7 +93,7 @@ namespace input::topology
         }
         // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
-        auto &simBox = engine.get_simulationBox();
+        auto& simBox = _get_simulationBox();
 
         const auto [molecule1, idx1] =
             simBox.findMoleculeByGlobalAtomIndex(atom1);
@@ -111,7 +110,7 @@ namespace input::topology
         auto jCouplingFF =
             ff::JCouplingForceField(mols, atomIdxs, dihedralType);
 
-        engine.getForceField()->addJCoupling(jCouplingFF);
+        _get_forceField().addJCoupling(jCouplingFF);
     }
 
     /**
@@ -119,31 +118,13 @@ namespace input::topology
      *
      * @return "j-couplings"
      */
-    std::string JCouplingSection::keyword() { return "j_couplings"; }
+    std::string JCouplingSection::getTitle() const { return _title; }
 
     /**
-     * @brief checks if j-coupling section ends normally
+     * @brief returns the static keyword of the j-coupling section
      *
-     * @param endedNormal
-     * @param lineNumber the line number in the topology file being processed
-     *
-     * @throws TopologyException if endedNormal is false
+     * @return "j-couplings"
      */
-    void JCouplingSection::endedNormally(
-        bool   endedNormal,
-        size_t lineNumber
-    ) const
-    {
-        if (!endedNormal)
-        {
-            throw exc::TopologyException(
-                std::format(
-                    "Topology file j-coupling section at line {} "
-                    "- no end of section found!",
-                    lineNumber
-                )
-            );
-        }
-    }
+    std::string JCouplingSection::getTitleStatic() { return _title; }
 
 }   // namespace input::topology

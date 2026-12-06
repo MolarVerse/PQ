@@ -25,14 +25,13 @@
 #include <cmath>
 #include <format>
 
-#include "constraintSettings.hpp"
 #include "enums/jobtype.hpp"
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "hybridSettings.hpp"
 #include "resetKineticsSettings.hpp"
 #include "timingsSettings.hpp"
-#include "unit_types.hpp"
+#include "units/temperature.hpp"
 
 namespace
 {
@@ -51,14 +50,15 @@ namespace
         const GeneralSettings&    generalSettings
     )
     {
-        const auto thermostatType = thermostatSettings.getThermostatType();
-        const auto hasRamp        = kinetics.isStartTemperatureSet();
+        const auto thermostatType = thermostatSettings.get_thermostatType();
+        const auto hasRamp        = kinetics.is_startTemperatureSetByUser();
 
-        if (isMDJobType(generalSettings.getJobtype()) &&
+        if (isMDJobType(generalSettings.get_jobType()) &&
             (thermostatType == ThermostatType::BERENDSEN ||
              thermostatType == ThermostatType::VELOCITY_RESCALING))
         {
-            if (timings.getTimeStep() > thermostatSettings.getRelaxationTime())
+            if (timings.get_timeStep() >
+                thermostatSettings.get_relaxationTime())
             {
                 throw exc::InputFileException(
                     "The timestep must not exceed the thermostat relaxation "
@@ -69,17 +69,17 @@ namespace
 
         if (thermostatType == ThermostatType::LANGEVIN)
         {
-            auto maxTemperature = kinetics.getEndTemperature();
+            auto maxTemperature = kinetics.get_endTemperature();
 
             if (hasRamp)
             {
                 maxTemperature =
-                    mstd::max(maxTemperature, kinetics.getStartTemperature());
+                    mstd::max(maxTemperature, kinetics.get_startTemperature());
             }
 
-            const auto sigmaSquared = 4.0 * thermostatSettings.getFriction() *
+            const auto sigmaSquared = 4.0 * thermostatSettings.get_friction() *
                                       maxTemperature.quantity_from_zero() /
-                                      timings.getTimeStep();
+                                      timings.get_timeStep();
 
             if (!isfinite(sigmaSquared))
             {
@@ -92,13 +92,13 @@ namespace
 
         if (thermostatType == ThermostatType::NOSE_HOOVER)
         {
-            if (kinetics.getEndTemperature() <= Temperature::zero())
+            if (kinetics.get_endTemperature() <= Temperature::zero())
                 throw exc::InputFileException(
                     "Nose-Hoover target temperature must be greater than zero"
                 );
 
             if (hasRamp &&
-                kinetics.getStartTemperature() <= Temperature::zero())
+                kinetics.get_startTemperature() <= Temperature::zero())
                 throw exc::InputFileException(
                     "Nose-Hoover start temperature must be greater than zero"
                 );
@@ -107,8 +107,8 @@ namespace
         if (!hasRamp)
             return;
 
-        const auto totalSteps = timings.getNumberOfSteps();
-        const auto rampSteps  = kinetics.getRampingSteps();
+        const auto totalSteps = timings.get_numberOfSteps();
+        const auto rampSteps  = kinetics.get_temperatureRampSteps();
 
         if (rampSteps > totalSteps)
         {
@@ -123,7 +123,7 @@ namespace
         }
 
         const auto effectiveRampSteps = rampSteps == 0 ? totalSteps : rampSteps;
-        const auto frequency          = kinetics.getRampingFrequency();
+        const auto frequency          = kinetics.get_temperatureRampFrequency();
 
         if (frequency > effectiveRampSteps)
         {
@@ -137,36 +137,6 @@ namespace
             );
         }
     }
-
-    /**
-     * @brief rejects constraints in geometry optimizations
-     *
-     * @details the optimizer does not apply them, so the run would silently
-     * ignore them; a rigid water model turns SHAKE on in finalize()
-     *
-     * @throws exc::InputFileException if mm-opt has any constraint active
-     */
-    void validateOptConstraints(
-        const ConstraintSettings& constraintSettings,
-        const GeneralSettings&    generalSettings
-    )
-    {
-        const auto jobType = generalSettings.getJobtype();
-
-        if (!isOptJobType(jobType) || !constraintSettings.isActive())
-        {
-            return;
-        }
-
-        throw exc::InputFileException(
-            std::format(
-                "Job type {} does not apply SHAKE, M-SHAKE or distance "
-                "constraints. Set shake = off and distance-constraints = off "
-                "(a rigid water model also turns SHAKE on).",
-                JobTypeMeta::toString(jobType)
-            )
-        );
-    }
 }   // namespace
 
 /**
@@ -174,17 +144,25 @@ namespace
  */
 void Settings::finalize()
 {
-    kinetics.finalize(timings.getNumberOfSteps());
-    potentialSettings.finalize(generalSettings.getJobtype());
-    resetKinetics.finalize(timings.getNumberOfSteps());
+    generalSettings.finalize(referenceSettings);
+    kinetics.finalize(timings.get_numberOfSteps());
+    potentialSettings.finalize(generalSettings.get_jobType());
+    resetKinetics.finalize(timings.get_numberOfSteps());
     manostatSettings.finalize(referenceSettings);
-    outputFiles.finalize();
+    outputFiles.finalize(
+        generalSettings.get_jobType(),
+        hessianSettings.get_optimizeBeforeHessian()
+    );
     waterModelSettings.finalize(referenceSettings);
-    constraintSettings.finalize(referenceSettings, waterModelSettings);
+    constraintSettings.finalize(
+        referenceSettings,
+        waterModelSettings,
+        generalSettings.get_jobType()
+    );
     thermostatSettings.finalize(referenceSettings);
-    hybridSettings.finalize(fileSettings, generalSettings.getJobtype());
+    hybridSettings.finalize(fileSettings, generalSettings.get_jobType());
 
-    const auto& qmMethod = qmSettings.getQMMethod();
+    const auto& qmMethod = qmSettings.get_qmMethod();
 
     switch (qmMethod)
     {
@@ -214,5 +192,4 @@ void Settings::finalize()
 void Settings::validate() const
 {
     validateThermostat(thermostatSettings, kinetics, timings, generalSettings);
-    validateOptConstraints(constraintSettings, generalSettings);
 }

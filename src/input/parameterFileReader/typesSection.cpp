@@ -23,6 +23,7 @@
 #include "typesSection.hpp"
 
 #include <format>
+#include <utility>
 
 #include "exceptions.hpp"
 #include "potentialSettings.hpp"
@@ -30,12 +31,19 @@
 namespace input::parameterFile
 {
     /**
-     * @brief Constructs a TypesSection with a reference to PotentialSettings
+     * @brief Constructs a TypesSection with the given PotentialSettings
+     * reference
      *
+     * @param fileName Name of the parameter file being processed
      * @param potentialSettings Reference to the PotentialSettings object
      */
-    TypesSection::TypesSection(PotentialSettings &potentialSettings)
-        : _potentialSettings(potentialSettings)
+    TypesSection::TypesSection(
+        std::string        fileName,
+        PotentialSettings &potentialSettings
+    )
+        : BeginEndSection<ExceptionType::ParameterFileError>(std::move(fileName)
+          ),
+          _potentialSettings(mstd::Ref<PotentialSettings>(potentialSettings))
     {
     }
 
@@ -44,24 +52,7 @@ namespace input::parameterFile
      *
      * @return std::string
      */
-    std::string TypesSection::keyword() { return "types"; }
-
-    /**
-     * @brief Overwrites process function of ParameterFileSection base class. It
-     * just forwards the call to processSection.
-     *
-     * @param lineElements
-     * @param engine
-     * @param lineNumber the line number in the parameter file being processed
-     */
-    void TypesSection::process(
-        std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                   &lineNumber
-    )
-    {
-        processSection(lineElements, engine, lineNumber);
-    }
+    std::string TypesSection::getTitle() const { return "types"; }
 
     /**
      * @brief process types section and sets the scale factors for the 1-4
@@ -73,8 +64,8 @@ namespace input::parameterFile
      * scaleCoulomb 8) scaleVanDerWaals
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
+     * to store processed parameter file data
      *
      * @throw exc::ParameterFileException if number of elements in line
      * is not 8
@@ -83,21 +74,19 @@ namespace input::parameterFile
      * @throw exc::ParameterFileException if scaleVanDerWaals is not
      * between 0 and 1
      */
-    void TypesSection::processSection(
-        std::vector<std::string> &lineElements,
-        engine::Engine & /*engine*/,
-        size_t lineNumber
-    )
+    void TypesSection::_processHeader(
+        const std::vector<std::string> &lineElements,
+        size_t                          lineNumber
+    ) const
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
         if (lineElements.size() != 8)
         {
             throw exc::ParameterFileException(
                 std::format(
-                    "Wrong number of arguments in parameter file types section "
-                    "at "
-                    "line "
-                    "{} - number of elements has to be 8!",
+                    "Wrong number of arguments in parameter file \"{}\" types "
+                    "section at line {} - number of elements has to be 8!",
+                    _get_fileName(),
                     lineNumber
                 )
             );
@@ -111,10 +100,9 @@ namespace input::parameterFile
         {
             throw exc::ParameterFileException(
                 std::format(
-                    "Wrong scaleCoulomb in parameter file types section at "
-                    "line {} "
-                    "- "
-                    "has to be between 0 and 1!",
+                    "Wrong scaleCoulomb in parameter file \"{}\" types section "
+                    "at line {} - has to be between 0 and 1!",
+                    _get_fileName(),
                     lineNumber
                 )
             );
@@ -124,9 +112,9 @@ namespace input::parameterFile
         {
             throw exc::ParameterFileException(
                 std::format(
-                    "Wrong scaleVanDerWaals in parameter file types section at "
-                    "line {} "
-                    "- has to be between 0 and 1!",
+                    "Wrong scaleVanDerWaals in parameter file \"{}\" types "
+                    "section at line {} - has to be between 0 and 1!",
+                    _get_fileName(),
                     lineNumber
                 )
             );
@@ -137,16 +125,10 @@ namespace input::parameterFile
     }
 
     /**
-     * @brief processes the header of the section, not implemented yet
+     * @brief Indicates whether the section is header only
+     *
+     * @return true if the section is header only, false otherwise
      */
-    void TypesSection::processHeader(
-        std::vector<std::string> & /*lineElements*/,
-        engine::Engine & /*engine*/,
-        size_t /*lineNumber*/
-    )
-    {
-        // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/905
-        // implement processHeader
-    }
+    bool TypesSection::_isHeaderOnly() const { return true; }
 
 }   // namespace input::parameterFile

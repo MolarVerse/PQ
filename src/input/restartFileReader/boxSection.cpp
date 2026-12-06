@@ -29,13 +29,15 @@
 #include <vector>
 
 #include "constants.hpp"
+#include "enums/rstMetaData.hpp"
 #include "exceptions.hpp"
 #include "mathUtilities.hpp"
 #include "orthorhombicBox.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
+#include "stringUtilities.hpp"
 #include "triclinicBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input::restartFile
 {
@@ -134,7 +136,7 @@ namespace input::restartFile
 
         if (hasTriclinicAngles || needsShearableBox)
         {
-            const auto jobType = settings.generalSettings.getJobtype();
+            const auto jobType = settings.generalSettings.get_jobType();
 
             // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/910
             if (jobType != JobType::QM_MD &&
@@ -169,6 +171,9 @@ namespace input::restartFile
      *
      * @return std::string
      */
-    std::string BoxSection::keyword() { return "box"; }
+    std::string BoxSection::keyword()
+    {
+        return utilities::toLowerCopy(std::string(RestartFileBoxKeyWord));
+    }
 
 }   // namespace input::restartFile

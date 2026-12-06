@@ -47,8 +47,8 @@
 #include "testSetup.hpp"
 #include "thermostatSettings.hpp"
 #include "throwWithMessage.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 TEST_F(TestSetup, setAtomNames)
 {
@@ -413,7 +413,7 @@ TEST_F(TestSetup, noDensity)
 TEST_F(TestSetup, testNoBox)
 {
     _engine->get_simulationBox().setTotalMass(6000 * g_per_mol);
-    _settings->simulationBoxSettings.setDensityByUser(
+    _settings->simulationBoxSettings.set_densityByUser(
         1.0 * g_per_mol / angstrom3 / avogadro_constant
     );
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
@@ -444,7 +444,7 @@ TEST_F(TestSetup, testBoxAndDensitySet)
         {10.0 * angstrom, 20.0 * angstrom, 30.0 * angstrom}
     };
     _engine->get_simulationBox().setBox(orthoBox, true);
-    _settings->simulationBoxSettings.setDensityByUser(0.0 * kg_per_litre);
+    _settings->simulationBoxSettings.set_densityByUser(0.0 * kg_per_litre);
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.checkBoxSettings();
 
@@ -603,7 +603,6 @@ TEST_F(TestSetup, testFullSetup)
 
 TEST_F(TestSetup, testWriteSetupInfo)
 {
-    _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
     auto &simBox = _engine->get_simulationBox();
 
     const auto atom1 = std::make_shared<::molsys::Atom>();
@@ -671,8 +670,7 @@ TEST_F(TestSetup, testWriteSetupInfo)
 
 TEST_F(TestSetup, testWriteSetupInfoMaxwellTrueNonZeroVelocities)
 {
-    _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
-    _settings->simulationBoxSettings.setInitializeVelocsByUser(
+    _settings->simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::TRUE
     );
     setup::SimulationBoxSetup::setZeroVelocities(false);
@@ -700,9 +698,7 @@ TEST_F(TestSetup, testWriteSetupInfoMaxwellTrueNonZeroVelocities)
 
 TEST_F(TestSetup, testWriteSetupInfoMaxwellTrueZeroVelocities)
 {
-    _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
-
-    _settings->simulationBoxSettings.setInitializeVelocsByUser(
+    _settings->simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::TRUE
     );
     setup::SimulationBoxSetup::setZeroVelocities(true);
@@ -726,9 +722,7 @@ TEST_F(TestSetup, testWriteSetupInfoMaxwellTrueZeroVelocities)
 
 TEST_F(TestSetup, testWriteSetupInfoMaxwellForceNonZeroVelocities)
 {
-    _engine->getEngineOutput().getLogOutput().setFilename("default.log", false);
-
-    _settings->simulationBoxSettings.setInitializeVelocsByUser(
+    _settings->simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::FORCE
     );
     setup::SimulationBoxSetup::setZeroVelocities(false);
@@ -760,23 +754,24 @@ class TestZeroVelocityWarning : public TestSetup
 void TestZeroVelocityWarning::SetUp()
 {
     TestSetup::SetUp();
-    _settings->kinetics.setStartTemperatureByUser(toTemperature(300.0));
+    _settings->kinetics.set_startTemperatureByUser(toTemperature(300.0));
 }
 
 std::string TestZeroVelocityWarning::_writeSetupInfoAndReadLog()
 {
-    _engine->getEngineOutput().getLogOutput().setFilename("zeroVel.log", false);
+    const auto logFileName =
+        _engine->getEngineOutput().getLogOutput().get_fileName();
     _settings->fileSettings.set_startFileByUser("input.rst");
 
     setup::SimulationBoxSetup(*_engine).writeSetupInfo();
 
-    std::ifstream     file("zeroVel.log");
+    std::ifstream     file(logFileName);
     std::stringstream content;
     content << file.rdbuf();
     file.close();
 
-    const auto errorCode = std::remove("zeroVel.log");
-    EXPECT_EQ(errorCode, 0) << "Failed to remove file: zeroVel.log";
+    const auto errorCode = std::remove(logFileName.c_str());
+    EXPECT_EQ(errorCode, 0) << "Failed to remove file: " << logFileName;
 
     return content.str();
 }
@@ -800,7 +795,7 @@ TEST_F(TestZeroVelocityWarning, AllZeroInitOff)
 
 TEST_F(TestZeroVelocityWarning, SilentWithInitOn)
 {
-    _settings->simulationBoxSettings.setInitializeVelocsByUser(
+    _settings->simulationBoxSettings.set_initializeVelocitiesByUser(
         InitVelocities::TRUE
     );
     setup::SimulationBoxSetup::setZeroVelocities(true);
@@ -830,7 +825,7 @@ TEST_F(TestZeroVelocityWarning, SilentWithNonZeroVelocity)
 
 TEST_F(TestZeroVelocityWarning, SilentWithZeroStartTemperature)
 {
-    _settings->kinetics.setStartTemperatureByUser(Temperature::zero());
+    _settings->kinetics.set_startTemperatureByUser(Temperature::zero());
     setup::SimulationBoxSetup::setZeroVelocities(true);
 
     const auto logContent = _writeSetupInfoAndReadLog();
@@ -850,7 +845,7 @@ TEST_F(TestZeroVelocityWarning, SilentWithoutTemperature)
 
 TEST_F(TestZeroVelocityWarning, SilentForNonMDJob)
 {
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     setup::SimulationBoxSetup::setZeroVelocities(true);
 
     const auto logContent = _writeSetupInfoAndReadLog();
@@ -860,7 +855,7 @@ TEST_F(TestZeroVelocityWarning, SilentForNonMDJob)
 
 TEST_F(TestZeroVelocityWarning, SilentForRingPolymerMD)
 {
-    _settings->generalSettings.setJobtypeByUser(JobType::RING_POLYMER_QM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::RING_POLYMER_QM_MD);
     setup::SimulationBoxSetup::setZeroVelocities(true);
 
     const auto logContent = _writeSetupInfoAndReadLog();

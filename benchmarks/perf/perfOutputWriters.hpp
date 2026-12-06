@@ -39,7 +39,7 @@
 #include <string>
 #include <vector>
 
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -55,10 +55,10 @@
 #include "orthorhombicBox.hpp"
 #include "perfAlloc.hpp"
 #include "physicalData.hpp"
+#include "plainTrajectoryOutput.hpp"
 #include "rstFileOutput.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
-#include "trajectoryOutput.hpp"
 #include "vector3d.hpp"
 
 namespace benchOutputWriters
@@ -134,16 +134,12 @@ namespace benchOutputWriters
         const auto path = [&directory](const std::string &name)
         { return (directory / name).string(); };
 
-        out::TrajectoryOutput xyz{path("traj.xyz")};
-        out::TrajectoryOutput vel{path("traj.vel")};
-        out::TrajectoryOutput force{path("traj.force")};
-        out::TrajectoryOutput charge{path("traj.chg")};
-        out::RstFileOutput    restart{path("traj.rst")};
-        out::EnergyOutput     energy{path("traj.en")};
-        for (auto *file : {&xyz, &vel, &force, &charge})
-            file->setFilename(file->getFilename(), true);
-        restart.setFilename(restart.getFilename(), true);
-        energy.setFilename(energy.getFilename(), true);
+        out::PlainTrajectoryOutput xyz{path("traj.xyz"), UnitSettings{}};
+        out::PlainTrajectoryOutput vel{path("traj.vel"), UnitSettings{}};
+        out::PlainTrajectoryOutput force{path("traj.force"), UnitSettings{}};
+        out::PlainTrajectoryOutput charge{path("traj.chg"), UnitSettings{}};
+        out::RstFileOutput         restart{path("traj.rst")};
+        out::EnergyOutput          energy{path("traj.en")};
 
         thermostat::BerendsenThermostat thermostat(0.1 * fs);
         auto physicalData = physicalData::PhysicalData();
@@ -153,7 +149,7 @@ namespace benchOutputWriters
         physicalData.set_coulombEnergy(-34.5 * kcal_per_mol);
         physicalData.set_nonCoulombEnergy(7.25 * kcal_per_mol);
         Settings settings;
-        settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+        settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
         perfAllocBegin();
 

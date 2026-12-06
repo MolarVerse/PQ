@@ -74,7 +74,9 @@ inline void TestTopologyReader::SetUp()
     );
     _topologyReader = std::make_unique<input::topology::TopologyReader>(
         _settings.fileSettings.get_topologyFile(),
-        *_engine
+        _engine->get_simulationBox(),
+        _engine->getForceField().get(),
+        &_engine->get_constraints()
     );
 }
 

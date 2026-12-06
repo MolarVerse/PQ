@@ -31,7 +31,7 @@
 #include "physicalData.hpp"
 #include "settings.hpp"
 #include "thermostatSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "version.hpp"
 
 namespace out
@@ -80,7 +80,7 @@ namespace out
                 physicalData.getTotalEnergy().numerical_value_in(kcal_per_mol),
         });
 
-        if (isQMActivated(settings.generalSettings.getJobtype()))
+        if (isQMActivated(settings.generalSettings.get_jobType()))
         {
             _add({
                 .name  = "E(QM)",
@@ -110,7 +110,7 @@ namespace out
                 physicalData.getIntraEnergy().numerical_value_in(kcal_per_mol),
         });
 
-        if (isMMActivated(settings.generalSettings.getJobtype()))
+        if (isMMActivated(settings.generalSettings.get_jobType()))
         {
             _add({
                 .name  = "E(COUL)",
@@ -160,7 +160,7 @@ namespace out
             });
         }
 
-        if (isHybridJobtype(settings.generalSettings.getJobtype()))
+        if (isHybridJobtype(settings.generalSettings.get_jobType()))
         {
             _add({
                 .name  = "N(SM-MOL)",
@@ -202,7 +202,7 @@ namespace out
             }
         }
 
-        if (settings.thermostatSettings.getThermostatType() ==
+        if (settings.thermostatSettings.get_thermostatType() ==
             ThermostatType::NOSE_HOOVER)
         {
             _add({

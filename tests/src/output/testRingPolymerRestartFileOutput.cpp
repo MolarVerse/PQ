@@ -33,7 +33,6 @@
  */
 TEST_F(TestRingPolymerRestartFileOutput, write)
 {
-    _rstFileOutput->setFilename("default.rpmd.rst", false);
     _rstFileOutput->write(_beads);
     _rstFileOutput->close();
     std::ifstream file("default.rpmd.rst");

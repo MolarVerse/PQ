@@ -29,13 +29,17 @@
 
 #include "benchmarkSetup.hpp"
 #include "frame.hpp"
+#include "plainTrajectoryOutput.hpp"
 #include "simulationBox.hpp"
-#include "trajectoryOutput.hpp"
+#include "unitSettings.hpp"
 
 namespace
 {
-    using WriteFn =
-        void (out::TrajectoryOutput::*)(const out::Frame &, std::size_t, bool);
+    using WriteFn = void (out::PlainTrajectoryOutput::*)(
+        const out::Frame &,
+        std::size_t,
+        bool
+    );
 
     // TMPDIR selects the filesystem under test
     std::string outputFile(const std::string &name)
@@ -66,8 +70,7 @@ namespace
         const out::Frame frame{simBox};
 
         {
-            out::TrajectoryOutput output{fileName};
-            output.setFilename(fileName, true);
+            out::PlainTrajectoryOutput output{fileName, UnitSettings{}};
 
             std::size_t step = 0;
             for (auto _ : state) (output.*write)(frame, ++step, false);
@@ -82,14 +85,18 @@ namespace
 
     void BM_WriteXyz(benchmark::State &state)
     {
-        writeFrames(state, &out::TrajectoryOutput::writeXyz, "pq-bench.xyz");
+        writeFrames(
+            state,
+            &out::PlainTrajectoryOutput::writeXyz,
+            "pq-bench.xyz"
+        );
     }
 
     void BM_WriteVelocities(benchmark::State &state)
     {
         writeFrames(
             state,
-            &out::TrajectoryOutput::writeVelocities,
+            &out::PlainTrajectoryOutput::writeVelocities,
             "pq-bench.vel"
         );
     }
@@ -98,7 +105,7 @@ namespace
     {
         writeFrames(
             state,
-            &out::TrajectoryOutput::writeForces,
+            &out::PlainTrajectoryOutput::writeForces,
             "pq-bench.force"
         );
     }
@@ -107,7 +114,7 @@ namespace
     {
         writeFrames(
             state,
-            &out::TrajectoryOutput::writeCharges,
+            &out::PlainTrajectoryOutput::writeCharges,
             "pq-bench.chrg"
         );
     }

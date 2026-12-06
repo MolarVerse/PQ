@@ -25,7 +25,7 @@
 #include "enums/manostat.hpp"
 #include "manostatSettings.hpp"
 #include "referenceSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST(ManostatSettingsTest, DoubleSettersAndGetters)
 {
@@ -139,7 +139,7 @@ TEST(ManostatSettingsTest, FinalizeAddsReferenceFileForManostatType)
     berendsen.set_manostatTypeByUser(ManostatType::BERENDSEN);
     ReferenceSettings berendsenReferences;
     berendsen.finalize(berendsenReferences);
-    EXPECT_TRUE(berendsenReferences.getReferenceFileNames().contains(
+    EXPECT_TRUE(berendsenReferences.get_referenceFileNames().contains(
         ReferenceFiles::BERENDSEN_FILE
     ));
 
@@ -149,7 +149,7 @@ TEST(ManostatSettingsTest, FinalizeAddsReferenceFileForManostatType)
     );
     ReferenceSettings stochasticReferences;
     stochasticRescaling.finalize(stochasticReferences);
-    EXPECT_TRUE(stochasticReferences.getReferenceFileNames().contains(
+    EXPECT_TRUE(stochasticReferences.get_referenceFileNames().contains(
         ReferenceFiles::STOCHASTIC_RESCALING_FILE
     ));
 }
@@ -165,7 +165,7 @@ TEST(ManostatSettingsTest, FinalizeAddsNoReferenceFileWhenManostatTypeUnset)
     ReferenceSettings referenceSettings;
     settings.finalize(referenceSettings);
 
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().empty());
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().empty());
 }
 
 /**
@@ -180,5 +180,5 @@ TEST(ManostatSettingsTest, FinalizeAddsNoReferenceFileForManostatTypeNone)
     ReferenceSettings referenceSettings;
     settings.finalize(referenceSettings);
 
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().empty());
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().empty());
 }

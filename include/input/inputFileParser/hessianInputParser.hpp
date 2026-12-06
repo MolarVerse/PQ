@@ -45,8 +45,6 @@ namespace input
        public:
         explicit HessianInputParser(HessianSettings &hessianSettings);
 
-        void addHessianFileKey();
-        void addHessianInfoFileKey();
         void addDisplacementKey();
         void addOptimizeBeforeHessianKey();
         void addBuilderKey();

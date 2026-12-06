@@ -22,12 +22,11 @@
 
 #include "timingsInputParser.hpp"
 
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "rangeValidator.hpp"
 #include "timingsSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input
 {
@@ -35,8 +34,7 @@ namespace input
     /**
      * @brief Construct a new Input File Parser Timings object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) timestep "<double>"
+     * @details following keywords are registered: 1) timestep "<double>"
      * (required) 2) nstep "<size_t>" (required)
      */
     TimingsInputParser::TimingsInputParser(TimingsSettings &settings)
@@ -65,17 +63,15 @@ namespace input
         const RangeValidator<double, Greater::GT> validator{0.0, std::nullopt};
 
         const auto setTimeStep = [this](double value)
-        { _timingsSettings->setTimeStepByUser(value * fs); };
+        { _timingsSettings->set_timeStepByUser(value * fs); };
 
-        auto &timeStep = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setTimeStep,
                 .validators = {makeShared(validator)}
             }
         );
-
-        addKeyword(std::string("timestep"), adapt(timeStep), false);
     }
 
     /**
@@ -97,20 +93,18 @@ namespace input
 
         const auto setNumberOfSteps = [this](int value)
         {
-            _timingsSettings->setNumberOfStepsByUser(
+            _timingsSettings->set_numberOfStepsByUser(
                 static_cast<size_t>(value)
             );
         };
 
-        auto &numberOfSteps = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<int>{
                 .metadata   = metaData,
                 .onSet      = setNumberOfSteps,
                 .validators = {makeShared(validator)}
             }
         );
-
-        addKeyword(std::string("nstep"), adapt(numberOfSteps), false);
     }
 
 }   // namespace input

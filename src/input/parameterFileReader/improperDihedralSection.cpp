@@ -25,19 +25,42 @@
 #include <format>
 
 #include "dihedralType.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
-#include "units.hpp"
+#include "forceFieldClass.hpp"
+#include "units/units.hpp"
 
 namespace input::parameterFile
 {
+    /**
+     * @brief constructs an ImproperDihedralSection object
+     *
+     * @param fileName the name of the parameter file
+     * @param forceField reference to the ForceField object
+     */
+    ImproperDihedralSection::ImproperDihedralSection(
+        std::string     fileName,
+        ff::ForceField &forceField
+    )
+        : BeginEndSection<ExceptionType::ParameterFileError>(std::move(fileName)
+          ),
+          _forceField(forceField)
+    {
+    }
 
     /**
      * @brief returns the keyword of the improper dihedral section
      *
      * @return "impropers"
      */
-    std::string ImproperDihedralSection::keyword() { return "impropers"; }
+    std::string ImproperDihedralSection::getTitle() const { return _title; }
+
+    /**
+     * @brief returns the keyword of the improper dihedral section (static
+     * version)
+     *
+     * @return "impropers"
+     */
+    std::string ImproperDihedralSection::getTitleStatic() { return _title; }
 
     /**
      * @brief processes one line of the improper dihedral section of the
@@ -52,18 +75,16 @@ namespace input::parameterFile
      * @note for the improper dihedral a general ff::DihedralType is used
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
      *
      * @throw exc::ParameterFileException if number of elements in line
      * is not 4
      * @throw exc::ParameterFileException if periodicity is negative
      */
-    void ImproperDihedralSection::processSection(
-        std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
-    )
+    void ImproperDihedralSection::_processSection(
+        const std::vector<std::string> &lineElements,
+        size_t                          lineNumber
+    ) const
     {
         if (lineElements.size() != 4)
         {
@@ -105,20 +126,7 @@ namespace input::parameterFile
             }
         );
 
-        engine.getForceField()->addImproperDihedralType(improperType);
-    }
-
-    /**
-     * @brief processes the header of the section, not implemented yet
-     */
-    void ImproperDihedralSection::processHeader(
-        std::vector<std::string> & /*lineElements*/,
-        engine::Engine & /*engine*/,
-        size_t /*lineNumber*/
-    )
-    {
-        // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/905
-        // implement processHeader
+        _forceField->addImproperDihedralType(improperType);
     }
 
 }   // namespace input::parameterFile

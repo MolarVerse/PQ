@@ -28,11 +28,12 @@
 #include <string>
 #include <vector>
 
+#include "enums/rstMetaData.hpp"
 #include "exceptions.hpp"
 #include "settings.hpp"
 #include "stringUtilities.hpp"
 #include "timingsSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input::restartFile
 {
@@ -89,7 +90,7 @@ namespace input::restartFile
             );
         }
 
-        settings.timings.setStartingStepCountByUser(
+        settings.timings.set_startingStepCountByUser(
             static_cast<size_t>(stepCount)
         );
 
@@ -145,7 +146,7 @@ namespace input::restartFile
                 );
             }
 
-            settings.timings.setStartingTimeByUser(Time(startingTime * ps));
+            settings.timings.set_startingTimeByUser(Time(startingTime * ps));
         }
     }
 
@@ -154,6 +155,9 @@ namespace input::restartFile
      *
      * @return "step"
      */
-    std::string StepCountSection::keyword() { return "step"; }
+    std::string StepCountSection::keyword()
+    {
+        return utilities::toLowerCopy(std::string(RestartFileStepKeyword));
+    }
 
 }   // namespace input::restartFile

@@ -22,17 +22,22 @@
 
 #include "testParameterFileReader.hpp"
 
+#include <gmock/gmock.h>
+
+#include <string>
+#include <vector>
+
 #include "angleSection.hpp"
 #include "bondSection.hpp"
 #include "dihedralSection.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
-#include "forceFieldNonCoulomb.hpp"
 #include "forceFieldSettings.hpp"
 #include "improperDihedralSection.hpp"
 #include "jCouplingSection.hpp"
 #include "nonCoulombicsSection.hpp"
 #include "parameterFileReader.hpp"
+#include "testBeginEnd.hpp"
 #include "throwWithMessage.hpp"
 #include "typesSection.hpp"
 
@@ -42,37 +47,57 @@
  */
 TEST_F(TestParameterFileReader, determineSection)
 {
-    EXPECT_EQ(_parameterFileReader->getParameterFileSections().size(), 7);
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::getSections(*_parameterFileReader).size(),
+        7
+    );
 
-    const auto *section = _parameterFileReader->determineSection({"types"});
+    const auto *section = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"types"}
+    );
     EXPECT_EQ(typeid(*section), typeid(input::parameterFile::TypesSection));
 
-    const auto *section1 = _parameterFileReader->determineSection({"bonds"});
+    const auto *section1 = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"bonds"}
+    );
     EXPECT_EQ(typeid(*section1), typeid(input::parameterFile::BondSection));
 
-    const auto *section2 = _parameterFileReader->determineSection({"angles"});
+    const auto *section2 = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"angles"}
+    );
     EXPECT_EQ(typeid(*section2), typeid(input::parameterFile::AngleSection));
 
-    const auto *section3 =
-        _parameterFileReader->determineSection({"dihedrals"});
+    const auto *section3 = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"dihedrals"}
+    );
     EXPECT_EQ(typeid(*section3), typeid(input::parameterFile::DihedralSection));
 
-    const auto *section4 =
-        _parameterFileReader->determineSection({"impropers"});
+    const auto *section4 = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"impropers"}
+    );
     EXPECT_EQ(
         typeid(*section4),
         typeid(input::parameterFile::ImproperDihedralSection)
     );
 
-    const auto *section5 =
-        _parameterFileReader->determineSection({"nonCoulombics"});
+    const auto *section5 = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"nonCoulombics"}
+    );
     EXPECT_EQ(
         typeid(*section5),
         typeid(input::parameterFile::NonCoulombicsSection)
     );
 
-    const auto *section6 =
-        _parameterFileReader->determineSection({"j_couplings"});
+    const auto *section6 = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"j_couplings"}
+    );
     EXPECT_EQ(
         typeid(*section6),
         typeid(input::parameterFile::JCouplingSection)
@@ -80,10 +105,156 @@ TEST_F(TestParameterFileReader, determineSection)
 
     EXPECT_THROW_MSG(
         [[maybe_unused]] const auto dummy =
-            _parameterFileReader->determineSection({"N.A."}),
+            TestBeginEndReaderUtils::determineSection(
+                *_parameterFileReader,
+                {"N.A."}
+            ),
         exc::ParameterFileException,
-        "Unknown or already parsed keyword \"N.A.\" in parameter file"
+        "Unknown section \"N.A.\" in file "
+        "\"data/parameterFileReader/param.param\""
     );
+}
+
+/**
+ * @brief section titles are matched case insensitively and dashes are treated
+ * as underscores
+ */
+TEST_F(TestParameterFileReader, determineSectionCaseAndDashInsensitive)
+{
+    const auto *section = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"BONDS"}
+    );
+    EXPECT_EQ(typeid(*section), typeid(input::parameterFile::BondSection));
+
+    const auto *section1 = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"J-Couplings"}
+    );
+    EXPECT_EQ(
+        typeid(*section1),
+        typeid(input::parameterFile::JCouplingSection)
+    );
+}
+
+/**
+ * @brief a section that was already found cannot be determined again once it
+ * was deleted, and the error says so
+ */
+TEST_F(TestParameterFileReader, determineSectionAlreadyParsed)
+{
+    auto *section = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"bonds"}
+    );
+    TestBeginEndReaderUtils::deleteSection(*_parameterFileReader, section);
+
+    EXPECT_THROW_MSG(
+        [[maybe_unused]] const auto dummy =
+            TestBeginEndReaderUtils::determineSection(
+                *_parameterFileReader,
+                {"Bonds"}
+            ),
+        exc::ParameterFileException,
+        "Section with title \"Bonds\" has already been parsed in file "
+        "\"data/parameterFileReader/param.param\""
+    );
+}
+
+/**
+ * @brief without force field / non-coulomb potential the sections that need
+ * them are valid names but cannot be used
+ */
+TEST_F(TestParameterFileReader, constructorWithoutForceFieldAndNonCoulomb)
+{
+    auto reader = input::parameterFile::ParameterFileReader(
+        "data/parameterFileReader/param.param",
+        _settings.potentialSettings,
+        nullptr,
+        nullptr
+    );
+
+    // only the types section is available
+    EXPECT_EQ(TestBeginEndReaderUtils::getSections(reader).size(), 1);
+
+    for (const auto *title :
+         {"bonds",
+          "angles",
+          "dihedrals",
+          "impropers",
+          "j_couplings",
+          "noncoulombics"})
+    {
+        EXPECT_EQ(
+            TestBeginEndReaderUtils::determineSection(reader, {title}),
+            nullptr
+        );
+    }
+
+    EXPECT_THROW_MSG(
+        [[maybe_unused]] const auto dummy =
+            TestBeginEndReaderUtils::determineSection(reader, {"N.A."}),
+        exc::ParameterFileException,
+        "Unknown section \"N.A.\" in file "
+        "\"data/parameterFileReader/param.param\""
+    );
+}
+
+/**
+ * @brief only a force field: all bonded sections are available, the
+ * nonCoulombics section is not
+ */
+TEST_F(TestParameterFileReader, constructorOnlyForceField)
+{
+    auto reader = input::parameterFile::ParameterFileReader(
+        "data/parameterFileReader/param.param",
+        _settings.potentialSettings,
+        nullptr,
+        _engine->getForceField().get()
+    );
+
+    EXPECT_EQ(TestBeginEndReaderUtils::getSections(reader).size(), 6);
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::determineSection(reader, {"noncoulombics"}),
+        nullptr
+    );
+}
+
+/**
+ * @brief only a non-coulomb potential: types and nonCoulombics are available,
+ * the bonded sections are not
+ */
+TEST_F(TestParameterFileReader, constructorOnlyNonCoulomb)
+{
+    auto reader = input::parameterFile::ParameterFileReader(
+        "data/parameterFileReader/param.param",
+        _settings.potentialSettings,
+        dynamic_cast<pot::ForceFieldNonCoulomb *>(
+            &_engine->getPotential()->getNonCoulombPotential()
+        ),
+        nullptr
+    );
+
+    EXPECT_EQ(TestBeginEndReaderUtils::getSections(reader).size(), 2);
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::determineSection(reader, {"bonds"}),
+        nullptr
+    );
+}
+
+/**
+ * @brief reading a file that contains a section that cannot be used with the
+ * current configuration is skipped with a warning
+ */
+TEST_F(TestParameterFileReader, readParameterFileUnusableSection)
+{
+    auto reader = input::parameterFile::ParameterFileReader(
+        "data/parameterFileReader/param.param",
+        _settings.potentialSettings,
+        nullptr,
+        nullptr
+    );
+    EXPECT_NO_THROW(reader.read());
 }
 
 /**
@@ -94,45 +265,86 @@ TEST_F(TestParameterFileReader, determineSection)
  */
 TEST_F(TestParameterFileReader, deleteSection)
 {
-    EXPECT_EQ(_parameterFileReader->getParameterFileSections().size(), 7);
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::getSections(*_parameterFileReader).size(),
+        7
+    );
 
-    const auto *section = _parameterFileReader->determineSection({"types"});
-    _parameterFileReader->deleteSection(section);
-    EXPECT_EQ(_parameterFileReader->getParameterFileSections().size(), 6);
+    auto *section = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"types"}
+    );
+    TestBeginEndReaderUtils::deleteSection(*_parameterFileReader, section);
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::getSections(*_parameterFileReader).size(),
+        6
+    );
 
-    const auto *section1 = _parameterFileReader->determineSection({"bonds"});
-    _parameterFileReader->deleteSection(section1);
-    EXPECT_EQ(_parameterFileReader->getParameterFileSections().size(), 5);
+    auto *section1 = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"bonds"}
+    );
+    TestBeginEndReaderUtils::deleteSection(*_parameterFileReader, section1);
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::getSections(*_parameterFileReader).size(),
+        5
+    );
 
-    const auto *section2 = _parameterFileReader->determineSection({"angles"});
-    _parameterFileReader->deleteSection(section2);
-    EXPECT_EQ(_parameterFileReader->getParameterFileSections().size(), 4);
+    auto *section2 = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"angles"}
+    );
+    TestBeginEndReaderUtils::deleteSection(*_parameterFileReader, section2);
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::getSections(*_parameterFileReader).size(),
+        4
+    );
 
-    const auto *section3 =
-        _parameterFileReader->determineSection({"dihedrals"});
-    _parameterFileReader->deleteSection(section3);
-    EXPECT_EQ(_parameterFileReader->getParameterFileSections().size(), 3);
+    auto *section3 = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"dihedrals"}
+    );
+    TestBeginEndReaderUtils::deleteSection(*_parameterFileReader, section3);
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::getSections(*_parameterFileReader).size(),
+        3
+    );
 
-    const auto *section4 =
-        _parameterFileReader->determineSection({"impropers"});
-    _parameterFileReader->deleteSection(section4);
-    EXPECT_EQ(_parameterFileReader->getParameterFileSections().size(), 2);
+    auto *section4 = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"impropers"}
+    );
+    TestBeginEndReaderUtils::deleteSection(*_parameterFileReader, section4);
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::getSections(*_parameterFileReader).size(),
+        2
+    );
 
-    const auto *section5 =
-        _parameterFileReader->determineSection({"nonCoulombics"});
-    _parameterFileReader->deleteSection(section5);
-    EXPECT_EQ(_parameterFileReader->getParameterFileSections().size(), 1);
+    auto *section5 = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"nonCoulombics"}
+    );
+    TestBeginEndReaderUtils::deleteSection(*_parameterFileReader, section5);
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::getSections(*_parameterFileReader).size(),
+        1
+    );
 
-    const auto *section6 =
-        _parameterFileReader->determineSection({"j_couplings"});
-    _parameterFileReader->deleteSection(section6);
-    EXPECT_EQ(_parameterFileReader->getParameterFileSections().size(), 0);
+    auto *section6 = TestBeginEndReaderUtils::determineSection(
+        *_parameterFileReader,
+        {"j_couplings"}
+    );
+    TestBeginEndReaderUtils::deleteSection(*_parameterFileReader, section6);
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::getSections(*_parameterFileReader).size(),
+        0
+    );
 }
 
 /**
  * @brief tests readParameterFile function
  *
- * @details if filename is empty, exception should be thrown
+ * @details if fileName is empty, exception should be thrown
  *
  */
 TEST_F(TestParameterFileReader, readFileNameEmpty)
@@ -141,8 +353,12 @@ TEST_F(TestParameterFileReader, readFileNameEmpty)
     _settings.fileSettings = FileSettings{};
     EXPECT_THROW_MSG(
         input::parameterFile::readParameterFile(
-            *_engine,
-            _settings.potentialSettings
+            _settings,
+            dynamic_cast<pot::ForceFieldNonCoulomb *>(
+                &_engine->getPotential()->getNonCoulombPotential()
+            ),
+            _engine->getForceField().get(),
+            _engine->getLogOutput()
         ),
         exc::InputFileException,
         "Parameter file needed for requested simulation setup"
@@ -161,11 +377,14 @@ TEST_F(TestParameterFileReader, readFileDoesNotExist)
     );
     auto reader = input::parameterFile::ParameterFileReader(
         "data/parameterFileReader/doesNotExist.param",
-        *_engine,
-        _settings.potentialSettings
+        _settings.potentialSettings,
+        dynamic_cast<pot::ForceFieldNonCoulomb *>(
+            &_engine->getPotential()->getNonCoulombPotential()
+        ),
+        _engine->getForceField().get()
     );
     EXPECT_NO_THROW(reader.read());
-    EXPECT_EQ(reader.getParameterFileSections().size(), 7);
+    EXPECT_EQ(TestBeginEndReaderUtils::getSections(reader).size(), 7);
 }
 
 /**
@@ -177,16 +396,28 @@ TEST_F(TestParameterFileReader, readParameterFile)
     _settings.fileSettings.set_parameterFileByUser(
         "data/parameterFileReader/param.param"
     );
-    _engine->getPotential()->makeNonCoulombPotential(
-        pot::ForceFieldNonCoulomb()
-    );
     EXPECT_NO_THROW(_parameterFileReader->read());
 
-    EXPECT_EQ(_parameterFileReader->getParameterFileSections().size(), 2);
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::getSections(*_parameterFileReader).size(),
+        2
+    );
 
-    const auto &remaining = _parameterFileReader->getParameterFileSections();
+    const auto &remaining =
+        TestBeginEndReaderUtils::getSections(*_parameterFileReader);
+
+    std::vector<std::string> remainingTitles;
+    remainingTitles.reserve(remaining.size());
     for (const auto &section : remaining)
-        EXPECT_NE(section->keyword(), "bonds");
+    {
+        remainingTitles.push_back(section->getTitle());
+    }
+
+    // param.param contains neither a types nor a j_couplings section
+    EXPECT_THAT(
+        remainingTitles,
+        ::testing::UnorderedElementsAre("types", "j_couplings")
+    );
 }
 
 /**
@@ -200,13 +431,17 @@ TEST_F(TestParameterFileReader, readParameterFileDuplicateSection)
     );
     auto reader = input::parameterFile::ParameterFileReader(
         "data/parameterFileReader/paramDuplicateSection.param",
-        *_engine,
-        _settings.potentialSettings
+        _settings.potentialSettings,
+        dynamic_cast<pot::ForceFieldNonCoulomb *>(
+            &_engine->getPotential()->getNonCoulombPotential()
+        ),
+        _engine->getForceField().get()
     );
     EXPECT_THROW_MSG(
         reader.read(),
         exc::ParameterFileException,
-        "Unknown or already parsed keyword \"BONDS\" in parameter file"
+        "Section with title \"BONDS\" has already been parsed in file "
+        "\"data/parameterFileReader/paramDuplicateSection.param\""
     );
 }
 
@@ -221,13 +456,17 @@ TEST_F(TestParameterFileReader, readParameterFileUnknownSection)
     );
     auto reader = input::parameterFile::ParameterFileReader(
         "data/parameterFileReader/paramUnknownSection.param",
-        *_engine,
-        _settings.potentialSettings
+        _settings.potentialSettings,
+        dynamic_cast<pot::ForceFieldNonCoulomb *>(
+            &_engine->getPotential()->getNonCoulombPotential()
+        ),
+        _engine->getForceField().get()
     );
     EXPECT_THROW_MSG(
         reader.read(),
         exc::ParameterFileException,
-        "Unknown or already parsed keyword \"N.A.\" in parameter file"
+        "Unknown section \"N.A.\" in file "
+        "\"data/parameterFileReader/paramUnknownSection.param\""
     );
 }
 
@@ -240,16 +479,16 @@ TEST_F(TestParameterFileReader, readParameterFileWithComments)
     _settings.fileSettings.set_parameterFileByUser(
         "data/parameterFileReader/paramWithComments.param"
     );
-    _engine->getPotential()->makeNonCoulombPotential(
-        pot::ForceFieldNonCoulomb()
-    );
     auto reader = input::parameterFile::ParameterFileReader(
         "data/parameterFileReader/paramWithComments.param",
-        *_engine,
-        _settings.potentialSettings
+        _settings.potentialSettings,
+        dynamic_cast<pot::ForceFieldNonCoulomb *>(
+            &_engine->getPotential()->getNonCoulombPotential()
+        ),
+        _engine->getForceField().get()
     );
     EXPECT_NO_THROW(reader.read());
-    EXPECT_EQ(reader.getParameterFileSections().size(), 2);
+    EXPECT_EQ(TestBeginEndReaderUtils::getSections(reader).size(), 2);
 }
 
 /**
@@ -259,16 +498,17 @@ TEST_F(TestParameterFileReader, readParameterFileWithComments)
 TEST_F(TestParameterFileReader, readParameterFileFreeFunction)
 {
     _settings.forceFieldSettings.set_typeByUser(ForceFieldType::ON);
-    _engine->getPotential()->makeNonCoulombPotential(
-        pot::ForceFieldNonCoulomb()
-    );
     _settings.fileSettings.set_parameterFileByUser(
         "data/parameterFileReader/param.param"
     );
     EXPECT_NO_THROW(
         input::parameterFile::readParameterFile(
-            *_engine,
-            _settings.potentialSettings
+            _settings,
+            dynamic_cast<pot::ForceFieldNonCoulomb *>(
+                &_engine->getPotential()->getNonCoulombPotential()
+            ),
+            _engine->getForceField().get(),
+            _engine->getLogOutput()
         )
     );
 }
@@ -278,22 +518,110 @@ TEST_F(TestParameterFileReader, nameNotSetButNotNeeded)
     _settings.forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     EXPECT_NO_THROW(
         input::parameterFile::readParameterFile(
-            *_engine,
-            _settings.potentialSettings
+            _settings,
+            dynamic_cast<pot::ForceFieldNonCoulomb *>(
+                &_engine->getPotential()->getNonCoulombPotential()
+            ),
+            _engine->getForceField().get(),
+            _engine->getLogOutput()
         )
     );
 }
 
 /**
- * @brief tests setFilename and getFilename getter/setter
+ * @brief adding a section whose title is already known is a developer error
  */
-TEST_F(TestParameterFileReader, setAndGetFilename)
+TEST_F(TestParameterFileReader, addSectionDuplicate)
 {
-    EXPECT_EQ(
-        _parameterFileReader->getFilename(),
-        "data/parameterFileReader/param.param"
+    auto reader = input::parameterFile::ParameterFileReader(
+        "data/parameterFileReader/param.param",
+        _settings.potentialSettings,
+        nullptr,
+        nullptr
     );
 
-    _parameterFileReader->setFilename("newFileName.param");
-    EXPECT_EQ(_parameterFileReader->getFilename(), "newFileName.param");
+    try
+    {
+        TestBeginEndReaderUtils::addSection(
+            reader,
+            std::make_unique<input::parameterFile::TypesSection>(
+                "data/parameterFileReader/param.param",
+                _settings.potentialSettings
+            )
+        );
+        FAIL() << "Expected an InternalException, nothing was thrown";
+    }
+    catch (const exc::InternalException &exception)
+    {
+        EXPECT_THAT(
+            std::string{exception.what()},
+            ::testing::HasSubstr(
+                "Section with title types already exists when setting up "
+                "reader for file data/parameterFileReader/param.param!"
+            )
+        );
+    }
+    EXPECT_EQ(TestBeginEndReaderUtils::getSections(reader).size(), 1);
+}
+
+/**
+ * @brief a possible section name can be registered once, also names of
+ * sections that were added with a section are taken
+ */
+TEST_F(TestParameterFileReader, addPossibleSectionName)
+{
+    auto reader = input::parameterFile::ParameterFileReader(
+        "data/parameterFileReader/param.param",
+        _settings.potentialSettings,
+        nullptr,
+        nullptr
+    );
+
+    EXPECT_NO_THROW(
+        TestBeginEndReaderUtils::addPossibleSectionName(reader, "cv")
+    );
+    EXPECT_EQ(
+        TestBeginEndReaderUtils::determineSection(reader, {"cv"}),
+        nullptr
+    );
+
+    for (const auto *name : {"cv", "bonds", "types"})
+    {
+        try
+        {
+            TestBeginEndReaderUtils::addPossibleSectionName(reader, name);
+            FAIL() << "Expected an InternalException, nothing was thrown";
+        }
+        catch (const exc::InternalException &exception)
+        {
+            EXPECT_THAT(
+                std::string{exception.what()},
+                ::testing::HasSubstr(
+                    "Possible section name " + std::string(name) +
+                    " already exists when setting up reader for file "
+                    "data/parameterFileReader/param.param!"
+                )
+            );
+        }
+    }
+}
+
+/**
+ * @brief the free function builds the reader without force field and
+ * non-coulomb potential if none are given, so bonded sections are skipped
+ */
+TEST_F(TestParameterFileReader, readParameterFileFreeFunctionWithoutPointers)
+{
+    _settings.forceFieldSettings.set_typeByUser(ForceFieldType::ON);
+    _settings.fileSettings.set_parameterFileByUser(
+        "data/parameterFileReader/param.param"
+    );
+    EXPECT_NO_THROW(
+        input::parameterFile::readParameterFile(
+            _settings,
+            nullptr,
+            nullptr,
+            _engine->getLogOutput()
+        )
+    );
 }

@@ -38,7 +38,7 @@
 #include <utility>
 
 #include "settings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -77,7 +77,8 @@ namespace benchWaterScaling
     )
     {
         settings.potentialSettings.setCoulombRadiusCutoffByUser(CUTOFF);
-        settings.waterModelSettings.setWaterInterModelByUser(
+        settings.potentialSettings.finalize(JobType::MM_MD);
+        settings.waterModelSettings.set_waterInterModelByUser(
             WaterInterModel::SPC_E
         );
 

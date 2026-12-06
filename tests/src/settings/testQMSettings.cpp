@@ -33,14 +33,14 @@
 TEST(QMSettingsTest, SetMaceModelTypeTest)
 {
     MaceSettings settings;
-    settings.setMaceModelTypeByUser(MaceModelType::MACE_MP);
-    EXPECT_EQ(settings.getMaceModelType(), MaceModelType::MACE_MP);
+    settings.set_maceModelTypeByUser(MaceModelType::MACE_MP);
+    EXPECT_EQ(settings.get_maceModelType(), MaceModelType::MACE_MP);
 
-    settings.setMaceModelTypeByUser(MaceModelType::MACE_OFF);
-    EXPECT_EQ(settings.getMaceModelType(), MaceModelType::MACE_OFF);
+    settings.set_maceModelTypeByUser(MaceModelType::MACE_OFF);
+    EXPECT_EQ(settings.get_maceModelType(), MaceModelType::MACE_OFF);
 
-    settings.setMaceModelTypeByUser(MaceModelType::MACE_ANICC);
-    EXPECT_EQ(settings.getMaceModelType(), MaceModelType::MACE_ANICC);
+    settings.set_maceModelTypeByUser(MaceModelType::MACE_ANICC);
+    EXPECT_EQ(settings.get_maceModelType(), MaceModelType::MACE_ANICC);
 }
 
 TEST(QMSettingsTest, SetSlakosTypeTest)
@@ -48,21 +48,21 @@ TEST(QMSettingsTest, SetSlakosTypeTest)
     DftbSettings dftbSettings;
 #ifdef WITH_ASE
     dftbSettings.setSlakosTypeByUser(SlakosType::NONE);
-    EXPECT_EQ(dftbSettings.getSlakosType(), SlakosType::NONE);
+    EXPECT_EQ(dftbSettings.get_slakosType(), SlakosType::NONE);
 
     dftbSettings.setSlakosTypeByUser(SlakosType::MATSCI);
-    EXPECT_EQ(dftbSettings.getSlakosType(), SlakosType::MATSCI);
+    EXPECT_EQ(dftbSettings.get_slakosType(), SlakosType::MATSCI);
 
     dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
-    EXPECT_EQ(dftbSettings.getSlakosType(), SlakosType::THREEOB);
+    EXPECT_EQ(dftbSettings.get_slakosType(), SlakosType::THREEOB);
 
 #endif
 
     dftbSettings.setSlakosTypeByUser(SlakosType::CUSTOM);
-    EXPECT_EQ(dftbSettings.getSlakosType(), SlakosType::CUSTOM);
+    EXPECT_EQ(dftbSettings.get_slakosType(), SlakosType::CUSTOM);
 
     dftbSettings.setSlakosTypeByUser(SlakosType::NONE);
-    EXPECT_EQ(dftbSettings.getSlakosType(), SlakosType::NONE);
+    EXPECT_EQ(dftbSettings.get_slakosType(), SlakosType::NONE);
 }
 
 #ifdef WITH_ASE
@@ -76,7 +76,7 @@ TEST(QMSettingsTest, ResolvesBundledSlakos)
     {
         dftbSettings.setSlakosTypeByUser(slakos);
         const auto path =
-            std::filesystem::weakly_canonical(dftbSettings.getSlakosPath());
+            std::filesystem::weakly_canonical(dftbSettings.get_slakosPath());
 
         EXPECT_TRUE(std::filesystem::is_directory(path));
         if (expectedRoot != nullptr)
@@ -127,7 +127,7 @@ TEST(QMSettingsTest, SetSlakosPathTest)
 
     dftbSettings.setSlakosTypeByUser(SlakosType::CUSTOM);
     dftbSettings.setSlakosPathByUser("/path/to/slakos");
-    EXPECT_EQ(dftbSettings.getSlakosPath(), "/path/to/slakos");
+    EXPECT_EQ(dftbSettings.get_slakosPath(), "/path/to/slakos");
 
 #ifdef WITH_ASE
     dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
@@ -149,14 +149,14 @@ TEST(QMSettingsTest, SetSlakosPathTest)
 TEST(QMSettingsTest, SetXtbMethodTest)
 {
     XtbSettings xtbSettings;
-    xtbSettings.setXtbMethodByUser(XtbMethod::GFN1);
-    EXPECT_EQ(xtbSettings.getXtbMethod(), XtbMethod::GFN1);
+    xtbSettings.set_xtbMethodByUser(XtbMethod::GFN1);
+    EXPECT_EQ(xtbSettings.get_xtbMethod(), XtbMethod::GFN1);
 
-    xtbSettings.setXtbMethodByUser(XtbMethod::GFN2);
-    EXPECT_EQ(xtbSettings.getXtbMethod(), XtbMethod::GFN2);
+    xtbSettings.set_xtbMethodByUser(XtbMethod::GFN2);
+    EXPECT_EQ(xtbSettings.get_xtbMethod(), XtbMethod::GFN2);
 
-    xtbSettings.setXtbMethodByUser(XtbMethod::IPEA1);
-    EXPECT_EQ(xtbSettings.getXtbMethod(), XtbMethod::IPEA1);
+    xtbSettings.set_xtbMethodByUser(XtbMethod::IPEA1);
+    EXPECT_EQ(xtbSettings.get_xtbMethod(), XtbMethod::IPEA1);
 }
 
 TEST(QMSettingsTest, ReturnQMMethodTest)
@@ -225,34 +225,37 @@ TEST(QMSettingsTest, ReturnXtbMethodTest)
 TEST(QMSettingsTest, SetFennolModelPath)
 {
     FennolSettings fennolSettings;
-    fennolSettings.setFennolModelPathByUser("/paTh/to/fennol_model.fnx");
-    EXPECT_EQ(fennolSettings.getFennolModelPath(), "/paTh/to/fennol_model.fnx");
+    fennolSettings.set_fennolModelPathByUser("/paTh/to/fennol_model.fnx");
+    EXPECT_EQ(
+        fennolSettings.get_fennolModelPath(),
+        "/paTh/to/fennol_model.fnx"
+    );
 }
 
 TEST(QMSettingsTest, SetGPUPreprocessing)
 {
     FennolSettings fennolSettings;
-    fennolSettings.setUseGPUPreprocessingByUser(false);
-    EXPECT_EQ(fennolSettings.useGPUPreprocessing(), false);
-    fennolSettings.setUseGPUPreprocessingByUser(true);
-    EXPECT_EQ(fennolSettings.useGPUPreprocessing(), true);
+    fennolSettings.set_useGPUPreprocessingByUser(false);
+    EXPECT_EQ(fennolSettings.get_useGPUPreprocessing(), false);
+    fennolSettings.set_useGPUPreprocessingByUser(true);
+    EXPECT_EQ(fennolSettings.get_useGPUPreprocessing(), true);
 }
 
 TEST(QMSettingsTest, MaceNamesForMaceCalculatorsTest)
 {
     MaceSettings settings;
-    settings.setMaceModelTypeByUser(MaceModelType::MACE_OFF);
-    EXPECT_EQ(settings.getMaceModelTypeName(), "mace_off");
+    settings.set_maceModelTypeByUser(MaceModelType::MACE_OFF);
+    EXPECT_EQ(settings.get_maceModelTypeName(), "mace_off");
 
-    settings.setMaceModelTypeByUser(MaceModelType::MACE_MP);
-    EXPECT_EQ(settings.getMaceModelTypeName(), "mace_mp");
+    settings.set_maceModelTypeByUser(MaceModelType::MACE_MP);
+    EXPECT_EQ(settings.get_maceModelTypeName(), "mace_mp");
 
-    settings.setMaceModelByUser(MaceModel::SMALL);
-    EXPECT_EQ(settings.getMaceModelName(), "small");
+    settings.set_maceModelByUser(MaceModel::SMALL);
+    EXPECT_EQ(settings.get_maceModelName(), "small");
 
-    settings.setMaceModelByUser(MaceModel::MEDIUM_0B3);
-    EXPECT_EQ(settings.getMaceModelName(), "medium-0b3");
+    settings.set_maceModelByUser(MaceModel::MEDIUM_0B3);
+    EXPECT_EQ(settings.get_maceModelName(), "medium-0b3");
 
-    settings.setMaceModelByUser(MaceModel::MEDIUM_OMAT_0);
-    EXPECT_EQ(settings.getMaceModelName(), "medium-omat-0");
+    settings.set_maceModelByUser(MaceModel::MEDIUM_OMAT_0);
+    EXPECT_EQ(settings.get_maceModelName(), "medium-omat-0");
 }

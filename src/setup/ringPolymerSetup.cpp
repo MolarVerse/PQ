@@ -48,7 +48,7 @@ namespace setup
     void setupRingPolymer(engine::Engine &engine)
     {
         if (!isRingPolymerMDActivated(
-                engine.getSettings().generalSettings.getJobtype()
+                engine.getSettings().generalSettings.get_jobType()
             ))
         {
 #ifdef WITH_MPI
@@ -101,7 +101,7 @@ namespace setup
     void RingPolymerSetup::setupPhysicalData()
     {
         const auto nBeads =
-            _engine.getSettings().ringPolymerSettings.getNumberOfBeads();
+            _engine.getSettings().ringPolymerSettings.get_numberOfBeads();
         _engine.resizeRingPolymerBeadPhysicalData(nBeads);
     }
 
@@ -112,7 +112,7 @@ namespace setup
     void RingPolymerSetup::setupSimulationBox()
     {
         const auto nBeads =
-            _engine.getSettings().ringPolymerSettings.getNumberOfBeads();
+            _engine.getSettings().ringPolymerSettings.get_numberOfBeads();
 
         for (size_t i = 0; i < nBeads; ++i)
         {
@@ -164,7 +164,7 @@ namespace setup
         };
 
         const auto &startTemperature =
-            _engine.getSettings().kinetics.getStartTemperature();
+            _engine.getSettings().kinetics.get_startTemperature();
 
         auto initVelocities = [&maxwellBoltzmann, &startTemperature](auto &bead)
         { maxwellBoltzmann.initializeVelocities(bead, startTemperature); };

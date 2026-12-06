@@ -28,8 +28,9 @@
 #include <vector>
 
 #include "dihedralForceField.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
+#include "simulationBox.hpp"
 
 namespace input::topology
 {
@@ -45,7 +46,6 @@ namespace input::topology
      * 5. improper dihedral type
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the topology file being processed
      *
      * @throws TopologyException if number of elements in line is
@@ -53,11 +53,10 @@ namespace input::topology
      * @throws TopologyException if atom indices are the same
      * (=same atoms)
      */
-    void ImproperDihedralSection::processSection(
-        std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
-    )
+    void ImproperDihedralSection::_processSection(
+        const std::vector<std::string> &lineElements,
+        size_t                          lineNumber
+    ) const
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
         if (lineElements.size() != 5)
@@ -98,7 +97,7 @@ namespace input::topology
             );
         }
 
-        auto &simBox = engine.get_simulationBox();
+        auto &simBox = _get_simulationBox();
 
         const auto [mol1, idx1] = simBox.findMoleculeByGlobalAtomIndex(atom1);
         const auto [mol2, idx2] = simBox.findMoleculeByGlobalAtomIndex(atom2);
@@ -111,7 +110,7 @@ namespace input::topology
         auto improperFF =
             ff::DihedralForceField(mols, atomIdxs, improperDihedralType);
 
-        engine.getForceField()->addImproperDihedral(improperFF);
+        _get_forceField().addImproperDihedral(improperFF);
     }
 
     /**
@@ -119,33 +118,13 @@ namespace input::topology
      *
      * @return "impropers"
      */
-    std::string ImproperDihedralSection::keyword() { return "impropers"; }
+    std::string ImproperDihedralSection::getTitle() const { return _title; }
 
     /**
-     * @brief checks if improper dihedral sections ends normally
+     * @brief returns the static keyword of the improper dihedral section
      *
-     * @param endedNormal
-     * @param lineNumber the line number in the topology file being processed
-     *
-     * @throws TopologyException if endedNormal is false
+     * @return "impropers"
      */
-    void ImproperDihedralSection::endedNormally(
-        bool   endedNormal,
-        size_t lineNumber
-    ) const
-    {
-        if (!endedNormal)
-        {
-            throw exc::TopologyException(
-                std::format(
-                    "Topology file improper dihedral section at line {} - no "
-                    "end "
-                    "of "
-                    "section found!",
-                    lineNumber
-                )
-            );
-        }
-    }
+    std::string ImproperDihedralSection::getTitleStatic() { return _title; }
 
 }   // namespace input::topology
