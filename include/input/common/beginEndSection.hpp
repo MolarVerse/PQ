@@ -66,6 +66,14 @@ namespace input
             size_t                          lineNumber
         ) const;
 
+        /**
+         * @brief Default implementation for processing a section
+         *
+         * @param lineElements Elements of the current line
+         * @param lineNumber Current line number
+         *
+         * @throws exc::InternalException if the section is not header only
+         */
         virtual void _processSection(
             const std::vector<std::string> &lineElements,
             size_t                          lineNumber

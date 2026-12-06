@@ -140,7 +140,7 @@ namespace input
                 while (getline(filePointer, line))
                 {
                     ++lineNumber;
-                    line = utilities::removeComments(line, "#");
+                    line                = utilities::removeComments(line, "#");
                     const auto elements = utilities::splitString(line);
 
                     if (!elements.empty() &&

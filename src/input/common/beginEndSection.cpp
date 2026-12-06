@@ -74,18 +74,10 @@ namespace input
         _endedNormally(endedNormal);
     }
 
-    /**
-     * @brief Default implementation for processing a section
-     *
-     * @param lineElements Elements of the current line
-     * @param lineNumber Current line number
-     *
-     * @throws exc::InternalException if the section is not header only
-     */
     template <ExceptionType Exception>
     void BeginEndSection<Exception>::_processSection(
-        [[maybe_unused]] const std::vector<std::string> &lineElements,
-        [[maybe_unused]] size_t                          lineNumber
+        const std::vector<std::string> & /*lineElements*/,
+        size_t /*lineNumber*/
     ) const
     {
         if (!_isHeaderOnly())

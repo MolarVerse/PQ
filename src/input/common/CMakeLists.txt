@@ -12,6 +12,7 @@ target_include_directories(commonInput
 target_link_libraries(commonInput
     PUBLIC
     utilities
+    output
 )
 
 install(TARGETS commonInput
