@@ -7,12 +7,15 @@ import os
 from pathlib import Path
 import re
 import sys
-from urllib.error import HTTPError
+import time
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-DEFAULT_RECORD = "14185071"
 DRAFT_FIELDS = ("access", "custom_fields", "files", "metadata", "pids")
+PAGE_SIZE = 25
+RETRIES = 4
+RETRY_STATUS = (429, 500, 502, 503, 504)
 
 
 class Zenodo:
@@ -21,7 +24,11 @@ class Zenodo:
         self.token = token
 
     def request(self, method, path, data=None, raw=None):
-        headers = {"Authorization": f"Bearer {self.token}"}
+        headers = {
+            "Authorization": f"Bearer {self.token}",
+            "Accept": "application/json",
+            "User-Agent": "MolarVerse-zenodo-archive",
+        }
         body = None
         if raw is not None:
             headers["Content-Type"] = "application/octet-stream"
@@ -30,14 +37,27 @@ class Zenodo:
             headers["Content-Type"] = "application/json"
             body = json.dumps(data).encode()
         request = Request(self.base + path, data=body, headers=headers, method=method)
-        with urlopen(request, timeout=300) as response:
-            content = response.read()
-        return json.loads(content) if content else None
+        attempts = RETRIES if method == "GET" else 1
+        for attempt in range(1, attempts + 1):
+            try:
+                with urlopen(request, timeout=600 if raw is not None else 60) as response:
+                    content = response.read()
+                return json.loads(content) if content else None
+            except HTTPError as error:
+                if attempt == attempts or error.code not in RETRY_STATUS:
+                    raise
+                delay = int(error.headers.get("Retry-After") or 0) or 5 * attempt
+            except (URLError, TimeoutError) as error:
+                if attempt == attempts:
+                    raise
+                delay = 5 * attempt
+            print(f"{method} {path} failed, retrying in {delay} s", file=sys.stderr)
+            time.sleep(delay)
 
 
-def archived_versions(zenodo, record):
+def archived_versions(zenodo, latest):
     versions = {}
-    path = f"/records/{record}/versions?size=100&allversions=true"
+    path = f"/records/{latest}/versions?size={PAGE_SIZE}&allversions=true"
     while path:
         page = zenodo.request("GET", path)
         for hit in page["hits"]["hits"]:
@@ -63,12 +83,12 @@ def upload(zenodo, draft, archive):
 
 def archive_release(zenodo, record, version, date, archive):
     number = version.removeprefix("v")
-    existing = archived_versions(zenodo, record).get(number)
+    latest = zenodo.request("GET", f"/records/{record}/versions/latest")
+    existing = archived_versions(zenodo, latest["id"]).get(number)
     if existing:
         print(f"{version} is already archived: {doi_of(existing)}")
         return doi_of(existing)
 
-    latest = zenodo.request("GET", f"/records/{record}/versions/latest")
     draft = zenodo.request("POST", f"/records/{latest['id']}/versions")
     try:
         body = {field: draft[field] for field in DRAFT_FIELDS if field in draft}
@@ -88,7 +108,7 @@ def main():
     parser.add_argument("version")
     parser.add_argument("archive", type=Path)
     parser.add_argument("--date", required=True, help="publication date YYYY-MM-DD")
-    parser.add_argument("--record", default=DEFAULT_RECORD, help="any record id of the concept")
+    parser.add_argument("--record", required=True, help="any record id of the concept")
     args = parser.parse_args()
     if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", args.version):
         parser.error("version must use vX.Y.Z")
@@ -104,6 +124,8 @@ def main():
         archive_release(zenodo, args.record, args.version, args.date, args.archive)
     except HTTPError as error:
         sys.exit(f"Cannot archive release: Zenodo returned HTTP {error.code}")
+    except URLError as error:
+        sys.exit(f"Cannot archive release: Zenodo did not answer ({error.reason})")
     except (OSError, KeyError, ValueError) as error:
         sys.exit(f"Cannot archive release: {error}")
 
