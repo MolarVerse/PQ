@@ -23,7 +23,7 @@
 #include <cmath>
 #include <format>
 
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "enums/qm.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
@@ -107,14 +107,14 @@ namespace input
     /**
      * @brief validates the keywords that every input file needs
      *
-     * @throws exc::InputFileException if `jobtype` or `start_file` is missing
+     * @throws exc::InputFileException if `jobType` or `start_file` is missing
      */
     void InputFileReader::_validateRequiredKeywords(const Settings& settings)
     {
         if (!settings.generalSettings.is_jobTypeSetByUser())
         {
             throw exc::InputFileException(
-                "Missing keyword \"jobtype\" in input file"
+                "Missing keyword \"jobType\" in input file"
             );
         }
 
@@ -379,7 +379,7 @@ namespace input
         if (!generalSettings.isCellListActivated())
             return;
 
-        if (isQMOnlyJobtype(jobType))
+        if (isQMOnlyJobType(jobType))
             throw exc::InputFileException(
                 "Cell lists are not available for pure QM simulations"
             );
@@ -422,9 +422,9 @@ namespace input
      * @throws exc::InputFileException if a ring-polymer job omits
      * `rpmd_n_replica`
      */
-    void InputFileReader::_validateRingPolymer(JobType jobtype) const
+    void InputFileReader::_validateRingPolymer(JobType jobType) const
     {
-        if (isRingPolymerMDActivated(jobtype) &&
+        if (isRingPolymerMDActivated(jobType) &&
             !getKeywordSet("rpmd_n_replica"))
             throw exc::InputFileException(
                 "Number of beads not set for ring polymer simulation"

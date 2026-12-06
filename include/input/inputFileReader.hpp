@@ -29,7 +29,7 @@
 #include <string_view>
 #include <vector>
 
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "enums/potential.hpp"
 #include "inputFileParser.hpp"
 #include "unit_types.hpp"
@@ -123,7 +123,7 @@ namespace input
         void _validateReactionFieldCoulomb(
             CoulombLongRangeType longRangeCorrection
         ) const;
-        void _validateRingPolymer(JobType jobtype) const;
+        void _validateRingPolymer(JobType jobType) const;
         [[nodiscard]]
         InputFileParser *_findParser(const std::string &keyword) const;
 

@@ -26,7 +26,7 @@
 #include <utility>
 
 #include "enums/integrator.hpp"
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "exceptions.hpp"
 #include "referenceSettings.hpp"
 

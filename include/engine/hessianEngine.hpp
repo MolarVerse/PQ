@@ -26,7 +26,7 @@
 #include <memory>
 
 #include "engine.hpp"
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "hessianBuilder.hpp"
 #include "learningRateStrategy.hpp"
 

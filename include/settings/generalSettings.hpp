@@ -29,7 +29,7 @@
 #include "defaults.hpp"
 #include "enums/general.hpp"
 #include "enums/integrator.hpp"
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "setting.hpp"
 #include "version.hpp"
 

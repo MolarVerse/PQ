@@ -254,7 +254,7 @@ TEST_F(TestSetup, writeEngineSetupInfo)
     std::ifstream file(fileName);
     std::string   line;
     getline(file, line);
-    EXPECT_EQ(line, "INFO:    Setup of Engine for jobtype: MM_MD");
+    EXPECT_EQ(line, "INFO:    Setup of Engine for jobType: MM_MD");
 
     file.close();
     ASSERT_TRUE(std::remove(fileName.c_str()) == 0);

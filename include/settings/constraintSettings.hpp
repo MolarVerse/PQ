@@ -26,7 +26,7 @@
 #include <cstddef>
 #include <mstd/enum.hpp>
 
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "setting.hpp"
 #include "unit_types.hpp"
 

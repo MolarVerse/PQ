@@ -24,7 +24,7 @@
 
 #include "constraintSettings.hpp"
 #include "defaults.hpp"
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "referenceSettings.hpp"
 #include "units.hpp"
 #include "waterModelSettings.hpp"

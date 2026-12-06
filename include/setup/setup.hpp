@@ -23,7 +23,7 @@
 #ifndef SETUP__SETUP_HPP
 #define SETUP__SETUP_HPP
 
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 namespace engine
 {
     class Engine;   // forward declaration

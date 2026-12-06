@@ -123,7 +123,7 @@ TEST_F(TestInputFileReader, testRequiredKeywordsAreChecked)
     ASSERT_THROW_MSG(
         _inputFileReader->validateInputConfiguration(_settings),
         exc::InputFileException,
-        "Missing keyword \"jobtype\" in input file"
+        "Missing keyword \"jobType\" in input file"
     );
 
     _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
@@ -158,7 +158,7 @@ TEST_F(TestInputFileReader, testReadInputFileReactionFieldMissingEpsilon)
     _fileName = "input_rf_missing_epsilon.in";
     {
         std::ofstream inputFile(_fileName);
-        inputFile << "jobtype = mm-md;\n";
+        inputFile << "jobType = mm-md;\n";
         inputFile << "integrator = v-verlet;\n";
         inputFile << "nstep = 1;\n";
         inputFile << "timestep = 0.2;\n";
@@ -183,7 +183,7 @@ TEST_F(TestInputFileReader, testReadInputFileReactionFieldWithEpsilon)
     _fileName = "input_rf_with_epsilon.in";
     {
         std::ofstream inputFile(_fileName);
-        inputFile << "jobtype = mm-md;\n";
+        inputFile << "jobType = mm-md;\n";
         inputFile << "integrator = v-verlet;\n";
         inputFile << "nstep = 1;\n";
         inputFile << "timestep = 0.2;\n";

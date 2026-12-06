@@ -41,7 +41,7 @@
  */
 void HybridSettings::finalize(const FileSettings &fileSettings, JobType jobType)
 {
-    _isActive = isHybridJobtype(jobType);
+    _isActive = isHybridJobType(jobType);
 
     if (!_innerRegionCenterExpression.has_value())
         return;

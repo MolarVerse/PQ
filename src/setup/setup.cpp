@@ -256,7 +256,7 @@ namespace setup
         if (isMDJobType(engine.getSettings().generalSettings.get_jobType()))
             setupRingPolymer(engine);
 
-        if (isHybridJobtype(engine.getSettings().generalSettings.get_jobType()))
+        if (isHybridJobType(engine.getSettings().generalSettings.get_jobType()))
             setupHybrid(engine);
 
         if (isOptJobType(engine.getSettings().generalSettings.get_jobType()))
@@ -278,7 +278,7 @@ namespace setup
     void writeEngineSetupInfo(out::LogOutput& logOutput, JobType jobType)
     {
         const auto msg = std::format(
-            "Engine for jobtype: {}",
+            "Engine for jobType: {}",
             JobTypeMeta::toString(jobType)
         );
         logOutput.writeSetup(msg);

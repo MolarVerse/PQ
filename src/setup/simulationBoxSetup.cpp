@@ -578,13 +578,13 @@ namespace setup
         const auto startTemperature =
             _engine.getSettings().kinetics.get_startTemperature();
 
-        const auto jobtype =
+        const auto jobType =
             _engine.getSettings().generalSettings.get_jobType();
 
         // ring polymer beads get Maxwell-Boltzmann velocities on their own
         if (initVelocities == InitVelocities::FALSE && getZeroVelocities() &&
-            startTemperature > Temperature::zero() && isMDJobType(jobtype) &&
-            !isRingPolymerMDActivated(jobtype))
+            startTemperature > Temperature::zero() && isMDJobType(jobType) &&
+            !isRingPolymerMDActivated(jobType))
         {
             _writeSetupWarning(
                 log,
