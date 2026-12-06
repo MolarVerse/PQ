@@ -90,7 +90,7 @@ namespace setup
         constraints::Constraints&       constraints,
         ff::ForceField&                 forceField,
         out::LogOutput&                 logOutput,
-        pot::NonCoulombPotential&       nonCoulombPotential,
+        pot::NonCoulombPotential*       nonCoulombPotential,
         intraNonBonded::IntraNonBonded& intraNonBonded
     );
     void setupEngine(engine::Engine&);

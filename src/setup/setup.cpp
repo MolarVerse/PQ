@@ -34,6 +34,7 @@
 #include "generalSettings.hpp"
 #include "globalTimer.hpp"
 #include "guffDatReader.hpp"
+#include "guffNonCoulomb.hpp"
 #include "hybridSetup.hpp"
 #include "inputFileReader.hpp"
 #include "intraNonBondedReader.hpp"
@@ -86,8 +87,11 @@ namespace setup
         // needs to happen before readFiles(): the parameter file reader
         // dynamic_casts the non-Coulomb potential to its concrete type
         // while parsing the NONCOULOMBICS section
+        std::unique_ptr<pot::NonCoulombPotential> nonCoulombPotentialPtr;
         if (isMMActivated(engine.getSettings().generalSettings.get_jobType()))
-            setupNonCoulombPotentialType(engine);
+            nonCoulombPotentialPtr = PotentialSetup::makeNonCoulombPotential(
+                engine.getSettings().forceFieldSettings
+            );
 
         readFiles(
             settings,
@@ -95,14 +99,31 @@ namespace setup
             engine.get_constraints(),
             *engine.getForceField(),
             engine.getLogOutput(),
-            engine.getPotential()->getNonCoulombPotential(),
+            nonCoulombPotentialPtr.get(),
             engine.get_intraNonBonded()
         );
+
+        if (nonCoulombPotentialPtr != nullptr)
+        {
+            engine.getPotential()->setNonCoulombPotential(
+                std::move(nonCoulombPotentialPtr)
+            );
+        }
 
         setupEngine(engine);
 
         // needs setup of engine before reading guff.dat
-        input::guffdat::readGuffDat(engine);
+        if (input::guffdat::isNeeded(settings))
+        {
+            input::guffdat::readGuffDat(
+                settings,
+                engine.get_simulationBox(),
+                dynamic_cast<pot::GuffNonCoulomb&>(
+                    engine.getPotential()->getNonCoulombPotential()
+                ),
+                engine.getLogOutput()
+            );
+        }
 
         endSetup(engine);
     }
@@ -145,7 +166,7 @@ namespace setup
         constraints::Constraints&       constraints,
         ff::ForceField&                 forceField,
         out::LogOutput&                 logOutput,
-        pot::NonCoulombPotential&       nonCoulombPotential,
+        pot::NonCoulombPotential*       nonCoulombPotential,
         intraNonBonded::IntraNonBonded& intraNonBonded
     )
     {
@@ -170,12 +191,13 @@ namespace setup
 
         // parameter file reading and processing for non-coulomb potential
         // settings
+        if (nonCoulombPotential != nullptr)
         {
             // should be removed at some point
             pot::ForceFieldNonCoulomb* ffPot = nullptr;
-            if (auto* ffPot_ = dynamic_cast<pot::ForceFieldNonCoulomb*>(
-                    &nonCoulombPotential
-                ))
+            if (auto* ffPot_ =
+                    dynamic_cast<pot::ForceFieldNonCoulomb*>(nonCoulombPotential
+                    ))
                 ffPot = ffPot_;
 
             input::parameterFile::readParameterFile(

@@ -24,6 +24,7 @@
 #define MOLSYS__SIMULATION_BOX_HPP
 
 #include <memory>
+#include <mstd/utils/members.hpp>
 #include <optional>
 #include <set>
 #include <string>
@@ -152,11 +153,13 @@ namespace molsys
         [[nodiscard]]
         std::optional<Molecule> findMolecule(MolType moleculeType);
         [[nodiscard]]
+        std::optional<Molecule> findMolecule(MolType moleculeType) const;
+        [[nodiscard]]
         const MoleculeType& findMoleculeType(MolType molType) const;
         [[nodiscard]]
         MoleculeType& findMoleculeType(MolType molType);
         [[nodiscard]]
-        std::vector<MoleculeType> findNecessaryMoleculeTypes();
+        std::vector<MoleculeType> findNecessaryMoleculeTypes() const;
         [[nodiscard]]
         std::optional<MolType> findMoleculeTypeByString(
             const std::string& moleculeType
@@ -213,9 +216,8 @@ namespace molsys
         [[nodiscard]] const Pos3D&           getCenterOfMass() const;
         [[nodiscard]] std::vector<size_t>    getInnerRegionCenterAtomIndices();
 
-        [[nodiscard]] Atom&         getAtom(size_t index);
-        [[nodiscard]] Molecule&     getMolecule(size_t index);
-        [[nodiscard]] MoleculeType& getMoleculeType(size_t index);
+        [[nodiscard]] Atom&     getAtom(size_t index);
+        [[nodiscard]] Molecule& getMolecule(size_t index);
 
         [[nodiscard]] std::vector<Force> getAtomicScalarForces() const;
         [[nodiscard]] std::vector<Force> getAtomicScalarForcesOld() const;
@@ -225,7 +227,6 @@ namespace molsys
         ) const;
         [[nodiscard]] std::vector<Molecule>&       getMolecules();
         [[nodiscard]] const std::vector<Molecule>& getMolecules() const;
-        [[nodiscard]] std::vector<MoleculeType>&   getMoleculeTypes();
 
         [[nodiscard]]
         std::vector<ExtVdwType>& getExternalGlobalVdwTypes();
@@ -275,6 +276,9 @@ namespace molsys
 
         [[nodiscard]] const Pos3D&   getBoxDimensions() const;
         [[nodiscard]] const Angle3D& getBoxAngles() const;
+
+        GETTER(_moleculeTypes);
+        GETTER_INDEX(_moleculeTypes, AtomIndex);
     };
 
 }   // namespace molsys

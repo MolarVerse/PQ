@@ -23,20 +23,23 @@
 #ifndef SETUP__POTENTIAL_SETUP_HPP
 #define SETUP__POTENTIAL_SETUP_HPP
 
+#include <memory>
+
 namespace engine
 {
     class Engine;   // forward declaration
 }   // namespace engine
 
+namespace pot
+{
+    class NonCoulombPotential;   // forward declaration
+}   // namespace pot
+
+class ForceFieldSettings;   // forward declaration
+
 namespace setup
 {
     void setupPotential(engine::Engine &);
-
-    // NOTE: must run before the parameter file is read, since the
-    //       parameter file reader needs the non-Coulomb potential to
-    //       already have its final concrete type (ForceFieldNonCoulomb
-    //       or GuffNonCoulomb) to perform its dynamic_cast.
-    void setupNonCoulombPotentialType(engine::Engine &);
 
     /**
      * @class PotentialSetup
@@ -51,6 +54,10 @@ namespace setup
 
        public:
         explicit PotentialSetup(engine::Engine &engine);
+
+        static std::unique_ptr<pot::NonCoulombPotential> makeNonCoulombPotential(
+            const ForceFieldSettings &settings
+        );
 
         void setup();
         void setupCoulomb();
