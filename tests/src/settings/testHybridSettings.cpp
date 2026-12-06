@@ -24,6 +24,7 @@
 
 #include <vector>
 
+#include "fileSettings.hpp"
 #include "hybridSettings.hpp"
 #include "units.hpp"
 
@@ -54,6 +55,36 @@ TEST(HybridSettingsTest, ForcedRegionListsRoundTrip)
     EXPECT_EQ(
         hybridSettings.get_forcedOuterList(),
         std::vector<int>({2, 4, 6})
+    );
+}
+
+/**
+ * @brief finalize sorts and de-duplicates all user given index lists
+ */
+TEST(HybridSettingsTest, FinalizeSortsAndDeduplicatesIndexLists)
+{
+    HybridSettings hybridSettings;
+    FileSettings   fileSettings;
+
+    hybridSettings.set_innerRegionCenterByUser({4, 2, 2});
+    hybridSettings.set_forcedCoreListByUser({3, 1, 3});
+    hybridSettings.set_forcedLayerListByUser({5, 7, 8, 9, 8});
+    hybridSettings.set_forcedOuterListByUser({8, 9, 10, 9});
+
+    hybridSettings.finalize(fileSettings, JobType::MM_MD);
+
+    EXPECT_EQ(
+        hybridSettings.get_innerRegionCenter(),
+        std::vector<size_t>({2, 4})
+    );
+    EXPECT_EQ(hybridSettings.get_forcedCoreList(), std::vector<int>({1, 3}));
+    EXPECT_EQ(
+        hybridSettings.get_forcedLayerList(),
+        std::vector<int>({5, 7, 8, 9})
+    );
+    EXPECT_EQ(
+        hybridSettings.get_forcedOuterList(),
+        std::vector<int>({8, 9, 10})
     );
 }
 

@@ -178,9 +178,8 @@ namespace utilities
         }
 
         return {
-            .indices    = selectionVec,
-            .error      = SelectionError::None,
-            .expression = std::string(expression)
+            .indices = selectionVec,
+            .error   = SelectionError::None,
         };
     }
 

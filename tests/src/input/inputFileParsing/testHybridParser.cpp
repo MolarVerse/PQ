@@ -45,7 +45,7 @@ TEST_F(TestInputFileReader, parseInnerRegionCenter)
     parseFunc({"inner_region_center", "=", "4,2,2"}, 0);
     EXPECT_EQ(
         hybridSettings.get_innerRegionCenter(),
-        std::vector<size_t>({2, 4})
+        std::vector<size_t>({4, 2, 2})
     );
 }
 
@@ -62,14 +62,14 @@ TEST_F(TestInputFileReader, parseForcedRegionLists)
     const auto& parseForcedOuterListFunc = funcMap.at("forced_outer_list");
 
     parseForcedCoreListFunc({"forced_core_list", "=", "3,1,3"}, 0);
-    EXPECT_EQ(hybridSettings.get_forcedCoreList(), std::vector<int>({1, 3}));
+    EXPECT_EQ(hybridSettings.get_forcedCoreList(), std::vector<int>({3, 1, 3}));
 
     _clearParser(parser);
 
     parseForcedLayerListFunc({"forced_layer_list", "=", "5,7-9,8"}, 0);
     EXPECT_EQ(
         hybridSettings.get_forcedLayerList(),
-        std::vector<int>({5, 7, 8, 9})
+        std::vector<int>({5, 7, 8, 9, 8})
     );
 
     _clearParser(parser);
@@ -77,7 +77,7 @@ TEST_F(TestInputFileReader, parseForcedRegionLists)
     parseForcedOuterListFunc({"forced_outer_list", "=", "8-10,9"}, 0);
     EXPECT_EQ(
         hybridSettings.get_forcedOuterList(),
-        std::vector<int>({8, 9, 10})
+        std::vector<int>({8, 9, 10, 9})
     );
 
     _clearParser(parser);
@@ -258,7 +258,7 @@ TEST_F(TestInputFileReader, parseSelection)
 
     EXPECT_EQ(
         converter.tryParse("5,3-4,4,1").value().indices,
-        std::vector<int>({1, 3, 4, 5})
+        std::vector<int>({5, 3, 4, 4, 1})
     );
 
     EXPECT_EQ(converter.tryParse("").value().indices, std::vector<int>({0}));

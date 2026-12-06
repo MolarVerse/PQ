@@ -1,6 +1,5 @@
 #include "input/cvFileReader/biasSection.hpp"
 
-#include "cvs/bias/biasSpec.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
 #include "input/cvFileReader/utils.hpp"
@@ -92,7 +91,7 @@ namespace input::cv
                 )
             );
         }
-        const auto &value = keyValueMap.at(key);
+        auto value = keyValueMap.at(key);
         keyValueMap.erase(key);
         return value;
     }

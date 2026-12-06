@@ -1,6 +1,7 @@
 #include "input/cvFileReader/utils.hpp"
 
 #include "exceptions.hpp"
+#include "stringUtilities.hpp"
 
 namespace input::cv
 {
@@ -31,9 +32,34 @@ namespace input::cv
                     )
                 );
             }
-            const auto key   = element.substr(0, pos);
+            const auto key =
+                utilities::toLowerAndReplaceDashesCopy(element.substr(0, pos));
             const auto value = element.substr(pos + 1);
-            result[key]      = value;
+
+            if (key.empty())
+            {
+                throw exc::CVFileException(
+                    std::format(
+                        "Empty key in key-value pair '{}' at line {}",
+                        element,
+                        lineNumber
+                    )
+                );
+            }
+
+            if (result.contains(key))
+            {
+                throw exc::CVFileException(
+                    std::format(
+                        "Duplicate key '{}' in key-value pair '{}' at line {}",
+                        key,
+                        element,
+                        lineNumber
+                    )
+                );
+            }
+
+            result[key] = value;
         }
         return result;
     }

@@ -19,10 +19,14 @@ namespace input::cv
     class CVFileReader : public BeginEndReader<ExceptionType::CVFileError>
     {
         std::unique_ptr<RawBiasSpecManager> _rawBiasSpecManager;
-        mstd::Ref<::cv::CVSpecManager>      _cvRegistry;
+        mstd::Ref<::cv::CVSpecManager>      _cvSpecManager;
 
        public:
-        CVFileReader(std::string filename, ::cv::CVSpecManager &registry);
+        CVFileReader(
+            const std::string   &filename,
+            ::cv::CVSpecManager &cvSpecManager
+        );
+        ~CVFileReader() override;
 
         void read(::cv::BiasSpecManager &biasSpecManager);
 
