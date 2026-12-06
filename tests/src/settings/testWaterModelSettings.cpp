@@ -23,9 +23,13 @@
 #include <gtest/gtest.h>
 
 #include <array>
+#include <cmath>
+#include <optional>
 #include <string_view>
+#include <utility>
 
 #include "referenceSettings.hpp"
+#include "units.hpp"
 #include "waterModelSettings.hpp"
 
 TEST(TestWaterModelSettings, FlagsAndEnumSettersRoundTrip)
@@ -34,10 +38,10 @@ TEST(TestWaterModelSettings, FlagsAndEnumSettersRoundTrip)
     EXPECT_FALSE(settings.isWaterModelSetAndNotNone());
     EXPECT_FALSE(settings.isInterWaterModelSetAndNotNone());
 
-    settings.setWaterIntraModelByUser(WaterIntraModel::SPC);
-    settings.setWaterInterModelByUser(WaterInterModel::NONE);
-    EXPECT_EQ(settings.getWaterIntraModel(), WaterIntraModel::SPC);
-    EXPECT_EQ(settings.getWaterInterModel(), WaterInterModel::NONE);
+    settings.set_waterIntraModelByUser(WaterIntraModel::SPC);
+    settings.set_waterInterModelByUser(WaterInterModel::NONE);
+    EXPECT_EQ(settings.get_waterIntraModel(), WaterIntraModel::SPC);
+    EXPECT_EQ(settings.get_waterInterModel(), WaterInterModel::NONE);
 
     EXPECT_TRUE(settings.isWaterModelSetAndNotNone());
     EXPECT_FALSE(settings.isInterWaterModelSetAndNotNone());
@@ -103,8 +107,8 @@ TEST(TestWaterModelSettings, IntraModelNamesRoundTrip)
     for (const auto &testCase : cases)
     {
         WaterModelSettings settings;
-        settings.setWaterIntraModelByUser(testCase.model);
-        EXPECT_EQ(settings.getWaterIntraModel(), testCase.model);
+        settings.set_waterIntraModelByUser(testCase.model);
+        EXPECT_EQ(settings.get_waterIntraModel(), testCase.model);
         EXPECT_EQ(
             WaterIntraModelMeta::toString(testCase.model),
             testCase.display
@@ -180,8 +184,8 @@ TEST(TestWaterModelSettings, InterModelNamesRoundTrip)
     for (const auto &testCase : cases)
     {
         WaterModelSettings settings;
-        settings.setWaterInterModelByUser(testCase.model);
-        EXPECT_EQ(settings.getWaterInterModel(), testCase.model);
+        settings.set_waterInterModelByUser(testCase.model);
+        EXPECT_EQ(settings.get_waterInterModel(), testCase.model);
         EXPECT_EQ(
             WaterInterModelMeta::toString(testCase.model),
             testCase.display
@@ -201,14 +205,14 @@ TEST(TestWaterModelSettings, InterModelNamesRoundTrip)
 TEST(TestWaterModelSettings, FinalizeAddsIntraModelReferenceWithoutInterModel)
 {
     WaterModelSettings settings;
-    settings.setWaterIntraModelByUser(WaterIntraModel::SPC_FW);
+    settings.set_waterIntraModelByUser(WaterIntraModel::SPC_FW);
     ASSERT_TRUE(settings.isWaterModelSetAndNotNone());
     ASSERT_FALSE(settings.isInterWaterModelSetAndNotNone());
 
     ReferenceSettings referenceSettings;
     settings.finalize(referenceSettings);
 
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::SPC_FW_FILE
     ));
 }
@@ -220,13 +224,13 @@ TEST(TestWaterModelSettings, FinalizeAddsIntraModelReferenceWithoutInterModel)
 TEST(TestWaterModelSettings, FinalizeAddsInterModelReferenceWithoutIntraModel)
 {
     WaterModelSettings settings;
-    settings.setWaterInterModelByUser(WaterInterModel::TIP3P);
+    settings.set_waterInterModelByUser(WaterInterModel::TIP3P);
     ASSERT_TRUE(settings.isInterWaterModelSetAndNotNone());
 
     ReferenceSettings referenceSettings;
     settings.finalize(referenceSettings);
 
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::TIP3P_FILE
     ));
 }
@@ -238,13 +242,13 @@ TEST(TestWaterModelSettings, FinalizeAddsInterModelReferenceWithoutIntraModel)
 TEST(TestWaterModelSettings, FinalizeAddsBothReferencesWhenBothModelsSet)
 {
     WaterModelSettings settings;
-    settings.setWaterIntraModelByUser(WaterIntraModel::SPC_MTR);
-    settings.setWaterInterModelByUser(WaterInterModel::TIP3P_MTR);
+    settings.set_waterIntraModelByUser(WaterIntraModel::SPC_MTR);
+    settings.set_waterInterModelByUser(WaterInterModel::TIP3P_MTR);
 
     ReferenceSettings referenceSettings;
     settings.finalize(referenceSettings);
 
-    const auto &referenceFiles = referenceSettings.getReferenceFileNames();
+    const auto &referenceFiles = referenceSettings.get_referenceFileNames();
     EXPECT_TRUE(referenceFiles.contains(ReferenceFiles::SPC_MTR_FILE));
     EXPECT_TRUE(referenceFiles.contains(ReferenceFiles::TIP3P_MTR_FILE));
 }
@@ -260,5 +264,207 @@ TEST(TestWaterModelSettings, FinalizeAddsNoReferenceWhenNeitherModelSet)
     ReferenceSettings referenceSettings;
     settings.finalize(referenceSettings);
 
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().empty());
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().empty());
+}
+
+namespace
+{
+
+    /**
+     * @brief H-O-H angle in degrees of a rigid water geometry
+     */
+    Angle hohAngle(const RigidWaterGeometry &geometry)
+    {
+        return 2.0 *
+               ::asin(
+                   0.5 * (geometry.dHH / geometry.dOH).numerical_value_in(one)
+               ) *
+               rad;
+    }
+
+    std::optional<RigidWaterGeometry> geometryOf(WaterIntraModel model)
+    {
+        WaterModelSettings settings;
+        settings.set_waterIntraModelByUser(model);
+        return settings.getRigidWaterGeometry();
+    }
+}   // namespace
+
+/**
+ * @brief without an intramolecular water model there is no rigid geometry
+ */
+TEST(TestWaterModelSettings, RigidGeometryIsEmptyIfNoModelIsSet)
+{
+    const WaterModelSettings settings;
+
+    EXPECT_FALSE(settings.getRigidWaterGeometry().has_value());
+}
+
+/**
+ * @brief every rigid model gives its published O-H distance and H-O-H angle
+ */
+TEST(TestWaterModelSettings, RigidGeometryMatchesTheModels)
+{
+    struct Case
+    {
+        WaterIntraModel model;
+        Pos             dOH;
+        Angle           angle;
+    };
+
+    constexpr Angle tetrahedral = 109.47122063449069 * deg;
+    constexpr Angle tip3pAngle  = 104.52 * deg;
+
+    const std::array cases = {
+        Case{
+            .model = WaterIntraModel::SPC,
+            .dOH   = 1.0 * angstrom,
+            .angle = tetrahedral
+        },
+        Case{
+            .model = WaterIntraModel::SPC_E,
+            .dOH   = 1.0 * angstrom,
+            .angle = tetrahedral
+        },
+        Case{
+            .model = WaterIntraModel::SPC_DC,
+            .dOH   = 1.0 * angstrom,
+            .angle = tetrahedral
+        },
+        Case{
+            .model = WaterIntraModel::H2O_DC,
+            .dOH   = 0.958 * angstrom,
+            .angle = tetrahedral
+        },
+        Case{
+            .model = WaterIntraModel::TIP3P,
+            .dOH   = 0.9572 * angstrom,
+            .angle = tip3pAngle
+        },
+        Case{
+            .model = WaterIntraModel::OPC3,
+            .dOH   = 0.97888 * angstrom,
+            .angle = 109.47 * deg
+        },
+    };
+
+    for (const auto &testCase : cases)
+    {
+        const auto geometry = geometryOf(testCase.model);
+
+        ASSERT_TRUE(geometry.has_value())
+            << WaterIntraModelMeta::toString(testCase.model);
+        EXPECT_NEAR(
+            geometry->dOH.numerical_value_in(angstrom),
+            testCase.dOH.numerical_value_in(angstrom),
+            1e-9
+        ) << WaterIntraModelMeta::toString(testCase.model);
+        EXPECT_NEAR(
+            hohAngle(*geometry).numerical_value_in(deg),
+            testCase.angle.numerical_value_in(deg),
+            1e-3
+        ) << WaterIntraModelMeta::toString(testCase.model);
+    }
+}
+
+/**
+ * @brief flexible models have no rigid geometry
+ */
+TEST(TestWaterModelSettings, FlexibleModelsHaveNoRigidGeometry)
+{
+    for (const auto model :
+         {WaterIntraModel::SPC_FW,
+          WaterIntraModel::QSPC_FW,
+          WaterIntraModel::SPC_MTR,
+          WaterIntraModel::TIP3P_MTR,
+          WaterIntraModel::NONE})
+    {
+        EXPECT_FALSE(geometryOf(model).has_value())
+            << WaterIntraModelMeta::toString(model);
+    }
+}
+
+/**
+ * @brief finalize() adds the reference file of the intramolecular model
+ */
+TEST(TestWaterModelSettings, FinalizeAddsReferenceOfIntraModel)
+{
+    const std::array cases = {
+        std::pair{WaterIntraModel::SPC, ReferenceFiles::SPC_FILE},
+        std::pair{WaterIntraModel::SPC_E, ReferenceFiles::SPC_E_FILE},
+        std::pair{WaterIntraModel::SPC_FW, ReferenceFiles::SPC_FW_FILE},
+        std::pair{WaterIntraModel::QSPC_FW, ReferenceFiles::QSPC_FW_FILE},
+        std::pair{WaterIntraModel::SPC_DC, ReferenceFiles::SPC_DC_FILE},
+        std::pair{WaterIntraModel::H2O_DC, ReferenceFiles::H2O_DC_FILE},
+        std::pair{WaterIntraModel::TIP3P, ReferenceFiles::TIP3P_FILE},
+        std::pair{WaterIntraModel::OPC3, ReferenceFiles::OPC3_FILE},
+        std::pair{WaterIntraModel::SPC_MTR, ReferenceFiles::SPC_MTR_FILE},
+        std::pair{WaterIntraModel::TIP3P_MTR, ReferenceFiles::TIP3P_MTR_FILE},
+    };
+
+    for (const auto &[model, file] : cases)
+    {
+        WaterModelSettings settings;
+        settings.set_waterIntraModelByUser(model);
+        ReferenceSettings references;
+        settings.finalize(references);
+
+        EXPECT_EQ(references.get_referenceFileNames().size(), 1)
+            << WaterIntraModelMeta::toString(model);
+        EXPECT_TRUE(references.get_referenceFileNames().contains(file))
+            << WaterIntraModelMeta::toString(model);
+    }
+}
+
+/**
+ * @brief finalize() adds the reference file of the intermolecular model
+ */
+TEST(TestWaterModelSettings, FinalizeAddsReferenceOfInterModel)
+{
+    const std::array cases = {
+        std::pair{WaterInterModel::SPC, ReferenceFiles::SPC_FILE},
+        std::pair{WaterInterModel::SPC_E, ReferenceFiles::SPC_E_FILE},
+        std::pair{WaterInterModel::SPC_FW, ReferenceFiles::SPC_FW_FILE},
+        std::pair{WaterInterModel::QSPC_FW, ReferenceFiles::QSPC_FW_FILE},
+        std::pair{WaterInterModel::SPC_DC, ReferenceFiles::SPC_DC_FILE},
+        std::pair{WaterInterModel::H2O_DC, ReferenceFiles::H2O_DC_FILE},
+        std::pair{WaterInterModel::TIP3P, ReferenceFiles::TIP3P_FILE},
+        std::pair{WaterInterModel::OPC3, ReferenceFiles::OPC3_FILE},
+        std::pair{WaterInterModel::SPC_MTR, ReferenceFiles::SPC_MTR_FILE},
+        std::pair{WaterInterModel::TIP3P_MTR, ReferenceFiles::TIP3P_MTR_FILE},
+    };
+
+    for (const auto &[model, file] : cases)
+    {
+        WaterModelSettings settings;
+        settings.set_waterInterModelByUser(model);
+        ReferenceSettings references;
+        settings.finalize(references);
+
+        EXPECT_EQ(references.get_referenceFileNames().size(), 1)
+            << WaterInterModelMeta::toString(model);
+        EXPECT_TRUE(references.get_referenceFileNames().contains(file))
+            << WaterInterModelMeta::toString(model);
+    }
+}
+
+/**
+ * @brief the same model for both parts adds its reference file only once, and
+ * different models add both
+ */
+TEST(TestWaterModelSettings, FinalizeCombinesIntraAndInterReferences)
+{
+    WaterModelSettings same;
+    same.set_waterIntraModelByUser(WaterIntraModel::TIP3P);
+    same.set_waterInterModelByUser(WaterInterModel::TIP3P);
+    ReferenceSettings sameReferences;
+    same.finalize(sameReferences);
+    EXPECT_EQ(sameReferences.get_referenceFileNames().size(), 1);
+
+    WaterModelSettings different;
+    different.set_waterIntraModelByUser(WaterIntraModel::SPC_FW);
+    different.set_waterInterModelByUser(WaterInterModel::TIP3P);
+    ReferenceSettings differentReferences;
+    different.finalize(differentReferences);
+    EXPECT_EQ(differentReferences.get_referenceFileNames().size(), 2);
 }

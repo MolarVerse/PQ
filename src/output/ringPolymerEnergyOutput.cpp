@@ -28,6 +28,8 @@
 #include <vector>
 
 #include "physicalData.hpp"
+#include "unit_types.hpp"
+#include "units.hpp"
 
 namespace out
 {
@@ -39,16 +41,16 @@ namespace out
      *
      * @return sum of all ring polymer spring energies
      */
-    double RingPolymerEnergyOutput::_sumOfRingPolymerEnergies(
+    EnergyPerMol RingPolymerEnergyOutput::_sumOfRingPolymerEnergies(
         const std::vector<physicalData::PhysicalData> &dataVector
     )
     {
         return std::accumulate(
             dataVector.begin(),
             dataVector.end(),
-            0.0,
+            EnergyPerMol::zero(),
             [](const auto &sum, const auto &data)
-            { return sum + data.getRingPolymerEnergy(); }
+            { return sum + data.get_ringPolymerEnergy(); }
         );
     }
 
@@ -59,7 +61,7 @@ namespace out
      *
      * @return maximum ring polymer spring energy
      */
-    double RingPolymerEnergyOutput::_maxRingPolymerEnergy(
+    EnergyPerMol RingPolymerEnergyOutput::_maxRingPolymerEnergy(
         const std::vector<physicalData::PhysicalData> &dataVector
     )
     {
@@ -67,10 +69,10 @@ namespace out
                    dataVector,
                    [](const auto &lhs, const auto &rhs)
                    {
-                       return lhs.getRingPolymerEnergy() <
-                              rhs.getRingPolymerEnergy();
+                       return lhs.get_ringPolymerEnergy() <
+                              rhs.get_ringPolymerEnergy();
                    }
-        )->getRingPolymerEnergy();
+        )->get_ringPolymerEnergy();
     }
 
     /**
@@ -89,17 +91,23 @@ namespace out
         const std::vector<physicalData::PhysicalData> &dataVector
     )
     {
-        _getFilePointer() << std::format("{:10d}\t", step);
+        _getFilePointerAndOpen() << std::format("{:10d}\t", step);
 
-        _getFilePointer(
-        ) << std::format("{:20.12f}\t", _sumOfRingPolymerEnergies(dataVector));
-
-        _getFilePointer(
-        ) << std::format("{:20.12f}\t", _maxRingPolymerEnergy(dataVector));
-
-        _getFilePointer() << std::format(
+        _getFilePointerAndOpen() << std::format(
             "{:20.12f}\t",
-            _sumOfRingPolymerEnergies(dataVector) /
+            _sumOfRingPolymerEnergies(dataVector)
+                .numerical_value_in(kcal_per_mol)
+        );
+
+        _getFilePointerAndOpen() << std::format(
+            "{:20.12f}\t",
+            _maxRingPolymerEnergy(dataVector).numerical_value_in(kcal_per_mol)
+        );
+
+        _getFilePointerAndOpen() << std::format(
+            "{:20.12f}\t",
+            _sumOfRingPolymerEnergies(dataVector)
+                    .numerical_value_in(kcal_per_mol) /
                 static_cast<double>(dataVector.size())
         );
 
@@ -107,14 +115,18 @@ namespace out
             dataVector,
             [&](const auto &data)
             {
-                _getFilePointer()
-                    << std::format("{:20.12f}\t", data.getRingPolymerEnergy());
+                _getFilePointerAndOpen() << std::format(
+                    "{:20.12f}\t",
+                    data.get_ringPolymerEnergy().numerical_value_in(
+                        kcal_per_mol
+                    )
+                );
             }
         );
 
-        _getFilePointer() << '\n' << std::flush;
+        _getFilePointerAndOpen() << '\n' << std::flush;
 
-        _getFilePointer() << std::flush;
+        _getFilePointerAndOpen() << std::flush;
     }
 
 }   // namespace out

@@ -22,7 +22,8 @@
 
 #include "coulombReactionField.hpp"
 
-#include "constants/internalConversionFactors.hpp"
+#include "potentialSettings.hpp"
+#include "units.hpp"
 
 namespace pot
 {
@@ -30,14 +31,15 @@ namespace pot
     /**
      * @brief Construct a new Coulomb Reaction Field object
      *
-     * @param coulombRadiusCutOff
+     * @param potentialSettings Reference to the PotentialSettings object used
+     * to configure interaction cutoffs and other potential-related parameters
      * @param epsilon
      */
     CoulombReactionField::CoulombReactionField(
-        double coulombRadiusCutOff,
-        double epsilon
+        const PotentialSettings& potentialSettings,
+        double                   epsilon
     )
-        : CoulombPotential{coulombRadiusCutOff},
+        : CoulombPotential{potentialSettings},
           _rfPrefactor{(epsilon - 1) / (2.0 * epsilon + 1)}
     {
     }
@@ -48,30 +50,29 @@ namespace pot
      *
      * @param dist
      * @param chargeProduct
+     *
      * @return std::pair<double, double>
      */
-    std::pair<double, double> CoulombReactionField::calculate(
-        double dist,
-        double chargeProduct
+    std::pair<EnergyPerMol, Force> CoulombReactionField::calculate(
+        const Distance&      dist,
+        const ChargeSquared& chargeProduct
     ) const
     {
-        const auto coulombPrefactor = chargeProduct * COULOMB_PREFACTOR;
-        const auto dInv             = 1.0 / dist;
-        const auto deltaCutOff      = _coulombRadiusCutOff - dist;
-        const auto rCutEnergy       = _coulombEnergyCutOff;
-        const auto rCutForce        = _coulombForceCutOff;
-        const auto rfCutOffCubed    = _rfPrefactor * _coulombCutOffCubedInverse;
+        const auto dInv          = 1.0 / dist;
+        const auto deltaCutoff   = _get_cutoff() - dist;
+        const auto rCutEnergy    = _get_energyCutoff();
+        const auto rCutForce     = _get_forceCutoff();
+        const auto rfCutoffCubed = _rfPrefactor * _get_invCubedCutoff();
 
         auto energy  = dInv - (2.0 * rCutEnergy) + (dist * rCutForce);
-        energy      += rfCutOffCubed * deltaCutOff * deltaCutOff;
+        energy      += rfCutoffCubed * deltaCutoff * deltaCutoff;
 
         auto force  = (dInv * dInv) - rCutForce;
-        force      += 2.0 * rfCutOffCubed * deltaCutOff;
+        force      += 2.0 * rfCutoffCubed * deltaCutoff;
 
-        energy *= coulombPrefactor;
-        force  *= coulombPrefactor;
+        const auto prefactor = chargeProduct * coulomb_prefactor;
 
-        return {energy, force};
+        return {energy * prefactor, force * prefactor};
     }
 
 }   // namespace pot

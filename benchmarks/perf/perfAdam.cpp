@@ -38,23 +38,23 @@
 #include "perfAlloc.hpp"
 #include "perfOptimizers.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 200;
-static constexpr std::size_t   ATOMS      = 4096;
-static constexpr std::size_t   PER_SIDE   = 16;
+static constexpr std::size_t ATOMS = 4096;
 
 int main()
 {
-    const auto box = benchOptimizers::makeBox(ATOMS, PER_SIDE);
+    auto box = benchOptimizers::makeBox(ATOMS, 16);
 
-    opt::Adam optimizer(ITERATIONS, ATOMS);
-    optimizer.setSimulationBox(box);
+    opt::Adam optimizer(ATOMS);
 
     perfAllocBegin();
     CALLGRIND_ZERO_STATS;
 
     // the bias correction divides by (1 - beta^step), so the first step is 1
-    for (std::uint64_t i = 1; i <= ITERATIONS; ++i) optimizer.update(0.001, i);
+    for (std::uint64_t i = 1; i <= 200; ++i) optimizer.update(0.001, i, box);
 
-    std::cout << std::format("{:.6f}\n", benchOptimizers::sumOfPositions(*box));
+    std::cout << std::format(
+        "{:.6f}\n",
+        benchOptimizers::sumOfPositions(box).numerical_value_in(angstrom)
+    );
     return 0;
 }

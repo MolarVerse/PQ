@@ -38,17 +38,17 @@ namespace waterModel
      * @tparam T Charge tag type.
      */
     template <typename T>
-    double InterWaterStrategy::getPartialCharge(molsys::Atom & /*atom*/) const
+    Charge InterWaterStrategy::getPartialCharge(molsys::Atom & /*atom*/) const
     {
         std::abort();
     }
 
     template <>
-    inline double InterWaterStrategy::getPartialCharge<pot::QMChargeTag>(
+    inline Charge InterWaterStrategy::getPartialCharge<pot::QMChargeTag>(
         molsys::Atom &atom
     ) const
     {
-        const auto useQMCharges = settings::HybridSettings::getUseQMCharges();
+        const auto useQMCharges = _hybridSettings->get_useQMCharges();
 
         if (atom.getQMCharge() && useQMCharges)
             return atom.getQMCharge().value();
@@ -57,7 +57,7 @@ namespace waterModel
     }
 
     template <>
-    inline double InterWaterStrategy::getPartialCharge<pot::MMChargeTag>(
+    inline Charge InterWaterStrategy::getPartialCharge<pot::MMChargeTag>(
         molsys::Atom &atom
     ) const
     {

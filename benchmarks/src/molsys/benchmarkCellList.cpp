@@ -28,7 +28,7 @@
 #include "benchmarkSetup.hpp"
 #include "celllist.hpp"
 #include "generalSettings.hpp"
-#include "potentialSettings.hpp"
+#include "settings.hpp"
 
 namespace
 {
@@ -37,19 +37,20 @@ namespace
         const auto cellsPerSide = static_cast<std::size_t>(state.range(0));
         auto       simBox       = benchmarkSetup::makeLattice(cellsPerSide);
 
-        settings::PotentialSettings::setCoulombRadiusCutOff(
-            benchmarkSetup::cutOff
-        );
-
         molsys::CellList cellList;
         cellList.setNumberOfCells(cellsPerSide);
         cellList.resizeCells();
-        cellList.setup(simBox);
-        settings::GeneralSettings::activateCellList();
+        cellList.setup(simBox, benchmarkSetup::cutoff);
+        Settings settings;
+        settings.generalSettings.activateCellListByUser();
 
         for (auto _ : state)
         {
-            cellList.updateCellList(simBox);
+            cellList.updateCellList(
+                simBox,
+                benchmarkSetup::cutoff,
+                settings.generalSettings
+            );
             benchmark::DoNotOptimize(cellList.getCells().data());
         }
 

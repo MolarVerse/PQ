@@ -23,10 +23,11 @@
 // Fixed-work benchmark of the steepest descent update step on a box of
 // atoms: move every atom along its force and wrap it into the box.
 
-#include <cstddef>
 #include <cstdint>
 #include <format>
 #include <iostream>
+
+#include "units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -38,22 +39,20 @@
 #include "perfOptimizers.hpp"
 #include "steepestDescent.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 200;
-static constexpr std::size_t   ATOMS      = 4096;
-static constexpr std::size_t   PER_SIDE   = 16;
-
 int main()
 {
-    const auto box = benchOptimizers::makeBox(ATOMS, PER_SIDE);
+    auto box = benchOptimizers::makeBox(4096, 16);
 
-    opt::SteepestDescent optimizer(ITERATIONS);
-    optimizer.setSimulationBox(box);
+    opt::SteepestDescent optimizer;
 
     perfAllocBegin();
     CALLGRIND_ZERO_STATS;
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i) optimizer.update(0.001, i);
+    for (std::uint64_t i = 0; i < 200; ++i) optimizer.update(0.001, i, box);
 
-    std::cout << std::format("{:.6f}\n", benchOptimizers::sumOfPositions(*box));
+    std::cout << std::format(
+        "{:.6f}\n",
+        benchOptimizers::sumOfPositions(box).numerical_value_in(angstrom)
+    );
     return 0;
 }

@@ -57,28 +57,37 @@ namespace engine
     {
         applyThermostatHalfStep();
 
+        const auto &timeStep = getSettings().timings.get_timeStep();
+
         std::ranges::for_each(
             getRingPolymerBeads(),
-            [this](auto &bead) { getIntegrator().firstStep(bead); }
+            [this, &timeStep](auto &bead)
+            { getIntegrator().firstStep(bead, timeStep); }
         );
 
         qmCalculation();
 
-        getConstraints()->applyDistanceConstraints(
-            getSimulationBox(),
-            getPhysicalData(),
-            calculateTotalSimulationTime()
+        get_constraints().applyDistanceConstraints(
+            get_simulationBox(),
+            get_physicalData(),
+            calculateTotalSimulationTime(
+                timeStep,
+                getSettings().timings.get_startingTime()
+            )
         );
 
         coupleRingPolymerBeads();
 
         std::ranges::for_each(
             getRingPolymerBeads(),
-            [this](auto &bead)
+            [this, &timeStep](auto &bead)
             {
-                getThermostat().applyThermostatOnForces(bead);
+                getThermostat().applyThermostatOnForces(
+                    bead,
+                    _getKinetics().getCurrentTargetTemperature()
+                );
 
-                getIntegrator().secondStep(bead);
+                getIntegrator().secondStep(bead, timeStep);
             }
         );
 
@@ -97,12 +106,17 @@ namespace engine
             auto &data = getRingPolymerBeadsPhysicalData()[i];
             auto &bead = getRingPolymerBeads()[i];
 
-            getResetKinetics().reset(getStep(), data, bead);
+            getResetKinetics().reset(
+                getStep(),
+                data,
+                bead,
+                _getKinetics().getCurrentTargetTemperature()
+            );
         }
 
         combineBeads();
 
-        getThermostat().applyTemperatureRamping();
+        _getKinetics().applyTemperatureRamping();
     }
 
 /**
@@ -122,7 +136,12 @@ namespace engine
                 auto &bead = getRingPolymerBeads()[i];
                 auto &data = getRingPolymerBeadsPhysicalData()[i];
 
-                getQMRunner()->run(bead, data, getSettings().fileSettings);
+                getQMRunner()->run(
+                    bead,
+                    data,
+                    getSettings().fileSettings,
+                    getSettings().hybridSettings
+                );
             }
         }
 
@@ -131,10 +150,10 @@ namespace engine
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             auto forces   = getRingPolymerBeads()[i].flattenForces();
-            auto qmEnergy = getRingPolymerBeadsPhysicalData()[i].getQMEnergy();
+            auto qmEnergy = getRingPolymerBeadsPhysicalData()[i].get_qmEnergy();
 
             auto virial =
-                getRingPolymerBeadsPhysicalData()[i].getVirial().toStdVector();
+                getRingPolymerBeadsPhysicalData()[i].get_virial().toStdVector();
 
             ::MPI_Bcast(
                 forces.data(),
@@ -160,8 +179,8 @@ namespace engine
             );
 
             getRingPolymerBeads()[i].deFlattenForces(forces);
-            getRingPolymerBeadsPhysicalData()[i].setQMEnergy(qmEnergy);
-            getRingPolymerBeadsPhysicalData()[i].setVirial(
+            getRingPolymerBeadsPhysicalData()[i].set_qmEnergy(qmEnergy);
+            getRingPolymerBeadsPhysicalData()[i].set_virial(
                 linalg::StaticMatrix3x3(virial)
             );
         }
@@ -174,7 +193,8 @@ namespace engine
             getQMRunner()->run(
                 getRingPolymerBeads()[i],
                 getRingPolymerBeadsPhysicalData()[i],
-                getSettings().fileSettings
+                getSettings().fileSettings,
+                getSettings().hybridSettings
             );
         }
     }
@@ -190,6 +210,7 @@ namespace engine
 #ifdef WITH_MPI
     void RingPolymerQMMDEngine::applyThermostatHalfStep()
     {
+        const auto &timeStep = getSettings().timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             if (i % mpi::MPI::getSize() == mpi::MPI::getRank())
@@ -197,7 +218,12 @@ namespace engine
                 auto &bead = getRingPolymerBeads()[i];
                 auto &data = getRingPolymerBeadsPhysicalData()[i];
 
-                getThermostat().applyThermostatHalfStep(bead, data);
+                getThermostat().applyThermostatHalfStep(
+                    bead,
+                    data,
+                    _getKinetics().getCurrentTargetTemperature(),
+                    timeStep
+                );
             }
         }
 
@@ -221,12 +247,18 @@ namespace engine
 #else
     void RingPolymerQMMDEngine::applyThermostatHalfStep()
     {
+        const auto &timeStep = getSettings().timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             auto &bead = getRingPolymerBeads()[i];
             auto &data = getRingPolymerBeadsPhysicalData()[i];
 
-            getThermostat().applyThermostatHalfStep(bead, data);
+            getThermostat().applyThermostatHalfStep(
+                bead,
+                data,
+                _getKinetics().getCurrentTargetTemperature(),
+                timeStep
+            );
         }
     }
 #endif
@@ -241,6 +273,7 @@ namespace engine
 #ifdef WITH_MPI
     void RingPolymerQMMDEngine::applyThermostat()
     {
+        const auto &timeStep = getSettings().timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             if (i % mpi::MPI::getSize() == mpi::MPI::getRank())
@@ -248,7 +281,12 @@ namespace engine
                 auto &bead = getRingPolymerBeads()[i];
                 auto &data = getRingPolymerBeadsPhysicalData()[i];
 
-                getThermostat().applyThermostat(bead, data);
+                getThermostat().applyThermostat(
+                    bead,
+                    data,
+                    _getKinetics().getCurrentTargetTemperature(),
+                    timeStep
+                );
             }
         }
 
@@ -259,10 +297,10 @@ namespace engine
             auto &data = getRingPolymerBeadsPhysicalData()[i];
 
             auto velocities  = getRingPolymerBeads()[i].flattenVelocities();
-            auto temperature = data.getTemperature();
+            auto temperature = data.get_temperature();
 
-            auto noseHooverMomentumEnergy = data.getNoseHooverMomentumEnergy();
-            auto noseHooverFrictionEnergy = data.getNoseHooverFrictionEnergy();
+            auto noseHooverMomentumEnergy = data.get_noseHooverMomentumEnergy();
+            auto noseHooverFrictionEnergy = data.get_noseHooverFrictionEnergy();
 
             ::MPI_Bcast(
                 velocities.data(),
@@ -294,20 +332,26 @@ namespace engine
             );
 
             getRingPolymerBeads()[i].deFlattenVelocities(velocities);
-            data.setTemperature(temperature);
-            data.setNoseHooverMomentumEnergy(noseHooverMomentumEnergy);
-            data.setNoseHooverFrictionEnergy(noseHooverFrictionEnergy);
+            data.set_temperature(temperature);
+            data.set_noseHooverMomentumEnergy(noseHooverMomentumEnergy);
+            data.set_noseHooverFrictionEnergy(noseHooverFrictionEnergy);
         }
     }
 #else
     void RingPolymerQMMDEngine::applyThermostat()
     {
+        const auto &timeStep = getSettings().timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             auto &bead = getRingPolymerBeads()[i];
             auto &data = getRingPolymerBeadsPhysicalData()[i];
 
-            getThermostat().applyThermostat(bead, data);
+            getThermostat().applyThermostat(
+                bead,
+                data,
+                _getKinetics().getCurrentTargetTemperature(),
+                timeStep
+            );
         }
     }
 #endif
@@ -322,6 +366,7 @@ namespace engine
 #ifdef WITH_MPI
     void RingPolymerQMMDEngine::applyManostat()
     {
+        const auto &timeStep = getSettings().timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             if (i % mpi::MPI::getSize() == mpi::MPI::getRank())
@@ -329,7 +374,13 @@ namespace engine
                 auto &bead = getRingPolymerBeads()[i];
                 auto &data = getRingPolymerBeadsPhysicalData()[i];
 
-                getManostat().applyManostat(bead, data);
+                getManostat().applyManostat(
+                    bead,
+                    data,
+                    _getKinetics().getCurrentTargetTemperature(),
+                    timeStep,
+                    getSettings().potentialSettings.get_coulombRadiusCutoff()
+                );
             }
         }
 
@@ -337,15 +388,16 @@ namespace engine
 
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
-            auto positions = getRingPolymerBeads()[i].getFlattenedQMPositions();
-            auto velocities = getRingPolymerBeads()[i].flattenVelocities();
+            const auto bead       = getRingPolymerBeads()[i];
+            auto       positions  = bead.flattenPositions();
+            auto       velocities = bead.flattenVelocities();
 
-            auto &box = getRingPolymerBeads()[i].getBox();
+            auto &box = bead.getBox();
 
             const auto oldBoxDimensions = box.get_boxDimensions();
             auto       boxDimensions    = oldBoxDimensions.toStdVector();
-            auto volume  = getRingPolymerBeadsPhysicalData()[i].getVolume();
-            auto density = getRingPolymerBeadsPhysicalData()[i].getDensity();
+            auto volume  = getRingPolymerBeadsPhysicalData()[i].get_volume();
+            auto density = getRingPolymerBeadsPhysicalData()[i].get_density();
 
             ::MPI_Bcast(
                 velocities.data(),
@@ -383,11 +435,8 @@ namespace engine
                 MPI_COMM_WORLD
             );
 
-            const auto boxDimensionsVec = linalg::Vec3D(
-                boxDimensions[0],
-                boxDimensions[1],
-                boxDimensions[2]
-            );
+            const auto boxDimensionsVec =
+                Pos3D(boxDimensions[0], boxDimensions[1], boxDimensions[2]);
 
             getRingPolymerBeads()[i].deFlattenVelocities(velocities);
             getRingPolymerBeads()[i].deFlattenPositions(positions);
@@ -396,19 +445,26 @@ namespace engine
                 linalg::diagonalMatrix(boxDimensionsVec / oldBoxDimensions);
             box.scaleBox(scalingTensor);
 
-            getRingPolymerBeadsPhysicalData()[i].setVolume(volume);
-            getRingPolymerBeadsPhysicalData()[i].setDensity(density);
+            getRingPolymerBeadsPhysicalData()[i].set_volume(volume);
+            getRingPolymerBeadsPhysicalData()[i].set_density(density);
         }
     }
 #else
     void RingPolymerQMMDEngine::applyManostat()
     {
+        const auto &timeStep = getSettings().timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             auto &bead = getRingPolymerBeads()[i];
             auto &data = getRingPolymerBeadsPhysicalData()[i];
 
-            getManostat().applyManostat(bead, data);
+            getManostat().applyManostat(
+                bead,
+                data,
+                _getKinetics().getCurrentTargetTemperature(),
+                timeStep,
+                getSettings().potentialSettings.get_coulombRadiusCutoff()
+            );
         }
     }
 #endif

@@ -34,6 +34,7 @@
 #include "testNonCoulombPairUtils.hpp"
 #include "testParameterFileSection.hpp"
 #include "throwWithMessage.hpp"
+#include "units.hpp"
 
 TEST_F(TestParameterFileSection, processSectionLennardJones)
 {
@@ -41,12 +42,14 @@ TEST_F(TestParameterFileSection, processSectionLennardJones)
         _engine->getPotential()->getNonCoulombPotential()
     );
 
+    input::parameterFile::NonCoulombicsSection nonCoulombicsSection;
+
     std::vector<std::string> lineElements =
         {"0", "1", "1.22", "234.3", "324.3"};
     input::parameterFile::NonCoulombicsSection::processLJ(
         lineElements,
-        *_engine,
-        0
+        0,
+        *_processData
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 1);
 
@@ -54,15 +57,21 @@ TEST_F(TestParameterFileSection, processSectionLennardJones)
     const auto *pair = dynamic_cast<const pot::LennardJonesPair *>(pairVector);
     EXPECT_EQ(pair->getVanDerWaalsType1(), ExtVdwType{0});
     EXPECT_EQ(pair->getVanDerWaalsType2(), ExtVdwType{1});
-    EXPECT_EQ(TestLJPairUtils::params(pair).c6, 1.22);
-    EXPECT_EQ(TestLJPairUtils::params(pair).c12, 234.3);
-    EXPECT_EQ(pair->get_radialCutoff(), 324.3);
+    EXPECT_EQ(
+        TestLJPairUtils::params(pair).c6,
+        1.22 * kcal_per_mol * angstrom6
+    );
+    EXPECT_EQ(
+        TestLJPairUtils::params(pair).c12,
+        234.3 * kcal_per_mol * angstrom12
+    );
+    EXPECT_EQ(pair->get_radialCutoff(), 324.3 * angstrom);
 
     lineElements = {"0", "1", "1.22", "234.3"};
     input::parameterFile::NonCoulombicsSection::processLJ(
         lineElements,
-        *_engine,
-        0
+        0,
+        *_processData
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 2);
 
@@ -71,16 +80,22 @@ TEST_F(TestParameterFileSection, processSectionLennardJones)
         dynamic_cast<const pot::LennardJonesPair *>(pairVector2);
     EXPECT_EQ(pair2->getVanDerWaalsType1(), ExtVdwType{0});
     EXPECT_EQ(pair2->getVanDerWaalsType2(), ExtVdwType{1});
-    EXPECT_EQ(TestLJPairUtils::params(pair2).c6, 1.22);
-    EXPECT_EQ(TestLJPairUtils::params(pair2).c12, 234.3);
-    EXPECT_EQ(pair2->get_radialCutoff(), 12.5);
+    EXPECT_EQ(
+        TestLJPairUtils::params(pair2).c6,
+        1.22 * kcal_per_mol * angstrom6
+    );
+    EXPECT_EQ(
+        TestLJPairUtils::params(pair2).c12,
+        234.3 * kcal_per_mol * angstrom12
+    );
+    EXPECT_EQ(pair2->get_radialCutoff(), 12.5 * angstrom);
 
     lineElements = {"1", "2", "1.0", "0", "2", "3.3"};
     EXPECT_THROW_MSG(
         input::parameterFile::NonCoulombicsSection::processLJ(
             lineElements,
-            *_engine,
-            0
+            0,
+            *_processData
         ),
         exc::ParameterFileException,
         "Wrong number of arguments in parameter file in Lennard Jones "
@@ -94,12 +109,14 @@ TEST_F(TestParameterFileSection, processSectionBuckingham)
         _engine->getPotential()->getNonCoulombPotential()
     );
 
+    input::parameterFile::NonCoulombicsSection nonCoulombicsSection;
+
     std::vector<std::string> lineElements =
         {"0", "1", "1.22", "234.3", "324.3", "435"};
     input::parameterFile::NonCoulombicsSection::processBuckingham(
         lineElements,
-        *_engine,
-        0
+        0,
+        *_processData
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 1);
 
@@ -107,16 +124,22 @@ TEST_F(TestParameterFileSection, processSectionBuckingham)
     const auto *pair = dynamic_cast<const pot::BuckinghamPair *>(pairVector);
     EXPECT_EQ(pair->getVanDerWaalsType1(), ExtVdwType{0});
     EXPECT_EQ(pair->getVanDerWaalsType2(), ExtVdwType{1});
-    EXPECT_EQ(TestBuckinghamPairUtils::params(pair).scaling, 1.22);
-    EXPECT_EQ(TestBuckinghamPairUtils::params(pair).dRho, 234.3);
-    EXPECT_EQ(TestBuckinghamPairUtils::params(pair).c6, 324.3);
-    EXPECT_EQ(pair->get_radialCutoff(), 435.0);
+    EXPECT_EQ(
+        TestBuckinghamPairUtils::params(pair).scaling,
+        1.22 * kcal_per_mol
+    );
+    EXPECT_EQ(TestBuckinghamPairUtils::params(pair).dRho, 234.3 / angstrom);
+    EXPECT_EQ(
+        TestBuckinghamPairUtils::params(pair).c6,
+        324.3 * kcal_per_mol * angstrom6
+    );
+    EXPECT_EQ(pair->get_radialCutoff(), 435.0 * angstrom);
 
     lineElements = {"0", "1", "1.22", "234.3", "324.3"};
     input::parameterFile::NonCoulombicsSection::processBuckingham(
         lineElements,
-        *_engine,
-        0
+        0,
+        *_processData
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 2);
 
@@ -124,17 +147,23 @@ TEST_F(TestParameterFileSection, processSectionBuckingham)
     const auto *pair2 = dynamic_cast<const pot::BuckinghamPair *>(pairVector2);
     EXPECT_EQ(pair2->getVanDerWaalsType1(), ExtVdwType{0});
     EXPECT_EQ(pair2->getVanDerWaalsType2(), ExtVdwType{1});
-    EXPECT_EQ(TestBuckinghamPairUtils::params(pair2).scaling, 1.22);
-    EXPECT_EQ(TestBuckinghamPairUtils::params(pair2).dRho, 234.3);
-    EXPECT_EQ(TestBuckinghamPairUtils::params(pair2).c6, 324.3);
-    EXPECT_EQ(pair2->get_radialCutoff(), 12.5);
+    EXPECT_EQ(
+        TestBuckinghamPairUtils::params(pair2).scaling,
+        1.22 * kcal_per_mol
+    );
+    EXPECT_EQ(TestBuckinghamPairUtils::params(pair2).dRho, 234.3 / angstrom);
+    EXPECT_EQ(
+        TestBuckinghamPairUtils::params(pair2).c6,
+        324.3 * kcal_per_mol * angstrom6
+    );
+    EXPECT_EQ(pair2->get_radialCutoff(), 12.5 * angstrom);
 
     lineElements = {"1", "2", "1.0", "0", "2", "3.3", "345"};
     EXPECT_THROW_MSG(
         input::parameterFile::NonCoulombicsSection::processBuckingham(
             lineElements,
-            *_engine,
-            0
+            0,
+            *_processData
         ),
         exc::ParameterFileException,
         "Wrong number of arguments in parameter file in Buckingham "
@@ -148,12 +177,14 @@ TEST_F(TestParameterFileSection, processSectionMorse)
         _engine->getPotential()->getNonCoulombPotential()
     );
 
+    input::parameterFile::NonCoulombicsSection nonCoulombicsSection;
+
     std::vector<std::string> lineElements =
         {"0", "1", "1.22", "234.3", "324.3", "435"};
     input::parameterFile::NonCoulombicsSection::processMorse(
         lineElements,
-        *_engine,
-        0
+        0,
+        *_processData
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 1);
     const auto *pair = dynamic_cast<const pot::MorsePair *>(
@@ -163,16 +194,16 @@ TEST_F(TestParameterFileSection, processSectionMorse)
     EXPECT_EQ(pair->getVanDerWaalsType2(), ExtVdwType{1});
 
     const auto &morseParams = TestMorsePairUtils::params(pair);
-    EXPECT_EQ(morseParams.dissociationEnergy, 1.22);
-    EXPECT_EQ(morseParams.wellWidth, 234.3);
-    EXPECT_EQ(morseParams.equilibriumDistance, 324.3);
-    EXPECT_EQ(pair->get_radialCutoff(), 435.0);
+    EXPECT_EQ(morseParams.dissociationEnergy, 1.22 * kcal_per_mol);
+    EXPECT_EQ(morseParams.wellWidth, 234.3 / angstrom);
+    EXPECT_EQ(morseParams.equilibriumDistance, 324.3 * angstrom);
+    EXPECT_EQ(pair->get_radialCutoff(), 435.0 * angstrom);
 
     lineElements = {"0", "1", "1.22", "234.3", "324.3"};
     input::parameterFile::NonCoulombicsSection::processMorse(
         lineElements,
-        *_engine,
-        0
+        0,
+        *_processData
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 2);
     const auto *pair2 = dynamic_cast<const pot::MorsePair *>(
@@ -182,17 +213,17 @@ TEST_F(TestParameterFileSection, processSectionMorse)
     EXPECT_EQ(pair2->getVanDerWaalsType2(), ExtVdwType{1});
 
     const auto &morseParams2 = TestMorsePairUtils::params(pair2);
-    EXPECT_EQ(morseParams2.dissociationEnergy, 1.22);
-    EXPECT_EQ(morseParams2.wellWidth, 234.3);
-    EXPECT_EQ(morseParams2.equilibriumDistance, 324.3);
-    EXPECT_EQ(pair2->get_radialCutoff(), 12.5);
+    EXPECT_EQ(morseParams2.dissociationEnergy, 1.22 * kcal_per_mol);
+    EXPECT_EQ(morseParams2.wellWidth, 234.3 / angstrom);
+    EXPECT_EQ(morseParams2.equilibriumDistance, 324.3 * angstrom);
+    EXPECT_EQ(pair2->get_radialCutoff(), 12.5 * angstrom);
 
     lineElements = {"1", "2", "1.0", "0", "2", "3.3", "345"};
     EXPECT_THROW_MSG(
         input::parameterFile::NonCoulombicsSection::processMorse(
             lineElements,
-            *_engine,
-            0
+            0,
+            *_processData
         ),
         exc::ParameterFileException,
         "Wrong number of arguments in parameter file in Morse nonCoulombics "
@@ -204,41 +235,41 @@ TEST_F(TestParameterFileSection, processHeader)
 {
     std::vector<std::string>                   lineElements = {"noncoulombics"};
     input::parameterFile::NonCoulombicsSection nonCoulombicsSection;
-    nonCoulombicsSection.processHeader(lineElements, *_engine, 0);
+    nonCoulombicsSection.processHeader(lineElements, 0, *_processData);
     EXPECT_EQ(
-        settings::PotentialSettings::getNonCoulombType(),
+        _settings.potentialSettings.get_nonCoulombType(),
         NonCoulombType::LJ
     );
 
     lineElements = {"noncoulombics", "lj"};
-    nonCoulombicsSection.processHeader(lineElements, *_engine, 0);
+    nonCoulombicsSection.processHeader(lineElements, 0, *_processData);
     EXPECT_EQ(
-        settings::PotentialSettings::getNonCoulombType(),
+        _settings.potentialSettings.get_nonCoulombType(),
         NonCoulombType::LJ
     );
 
     lineElements = {"noncoulombics", "buckingham"};
-    nonCoulombicsSection.processHeader(lineElements, *_engine, 0);
+    nonCoulombicsSection.processHeader(lineElements, 0, *_processData);
     EXPECT_EQ(
-        settings::PotentialSettings::getNonCoulombType(),
+        _settings.potentialSettings.get_nonCoulombType(),
         NonCoulombType::BUCKINGHAM
     );
 
     lineElements = {"noncoulombics", "morse"};
-    nonCoulombicsSection.processHeader(lineElements, *_engine, 0);
+    nonCoulombicsSection.processHeader(lineElements, 0, *_processData);
     EXPECT_EQ(
-        settings::PotentialSettings::getNonCoulombType(),
+        _settings.potentialSettings.get_nonCoulombType(),
         NonCoulombType::MORSE
     );
 
     lineElements = {"noncoulombics", "lj", "dummy"};
     EXPECT_NO_THROW(
-        nonCoulombicsSection.processHeader(lineElements, *_engine, 0)
+        nonCoulombicsSection.processHeader(lineElements, 0, *_processData)
     );
 
     lineElements = {"noncoulombics", "noValidType"};
     EXPECT_THROW_MSG(
-        nonCoulombicsSection.processHeader(lineElements, *_engine, 0),
+        nonCoulombicsSection.processHeader(lineElements, 0, *_processData),
         exc::ParameterFileException,
         "Invalid type of nonCoulombic in parameter file nonCoulombic section "
         "at line 0 - has to be lj, buckingham or morse!"
@@ -254,8 +285,8 @@ TEST_F(TestParameterFileSection, processSectionNonCoulombics)
     std::vector<std::string> lineElements =
         {"0", "1", "1.22", "234.3", "324.3"};
     input::parameterFile::NonCoulombicsSection nonCoulombicsSection;
-    settings::PotentialSettings::setNonCoulombType(NonCoulombType::LJ);
-    nonCoulombicsSection.processSection(lineElements, *_engine, 0);
+    _settings.potentialSettings.set_nonCoulombTypeByUser(NonCoulombType::LJ);
+    nonCoulombicsSection.processSection(lineElements, 0, *_processData);
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 1);
     EXPECT_NO_THROW(
         [[maybe_unused]] auto ret = dynamic_cast<const pot::LennardJonesPair *>(
@@ -264,9 +295,11 @@ TEST_F(TestParameterFileSection, processSectionNonCoulombics)
     );
 
     lineElements = {"0", "1", "1.22", "234.3", "324.3"};
-    settings::PotentialSettings::setNonCoulombType(NonCoulombType::BUCKINGHAM);
+    _settings.potentialSettings.set_nonCoulombTypeByUser(
+        NonCoulombType::BUCKINGHAM
+    );
     EXPECT_NO_THROW(
-        nonCoulombicsSection.processSection(lineElements, *_engine, 0)
+        nonCoulombicsSection.processSection(lineElements, 0, *_processData)
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 2);
     EXPECT_NO_THROW(
@@ -276,9 +309,9 @@ TEST_F(TestParameterFileSection, processSectionNonCoulombics)
     );
 
     lineElements = {"0", "1", "1.22", "234.3", "324.3"};
-    settings::PotentialSettings::setNonCoulombType(NonCoulombType::MORSE);
+    _settings.potentialSettings.set_nonCoulombTypeByUser(NonCoulombType::MORSE);
     EXPECT_NO_THROW(
-        nonCoulombicsSection.processSection(lineElements, *_engine, 0)
+        nonCoulombicsSection.processSection(lineElements, 0, *_processData)
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 3);
     EXPECT_NO_THROW(
@@ -288,9 +321,11 @@ TEST_F(TestParameterFileSection, processSectionNonCoulombics)
     );
 
     lineElements = {"0", "1", "1.22", "234.3", "324.3"};
-    settings::PotentialSettings::setNonCoulombType(NonCoulombType::LJ_9_12);
+    _settings.potentialSettings.set_nonCoulombTypeByUser(
+        NonCoulombType::LJ_9_12
+    );
     EXPECT_THROW_MSG(
-        nonCoulombicsSection.processSection(lineElements, *_engine, 0),
+        nonCoulombicsSection.processSection(lineElements, 0, *_processData),
         exc::ParameterFileException,
         "Wrong type of nonCoulombic in parameter file nonCoulombic section at "
         "line 0  - has to be lj, buckingham or morse!"

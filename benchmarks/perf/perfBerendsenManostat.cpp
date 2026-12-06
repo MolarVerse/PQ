@@ -30,6 +30,7 @@
 #include <iostream>
 
 #include "referenceSettings.hpp"
+#include "settings.hpp"
 #include "units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
@@ -39,41 +40,47 @@
 #endif
 
 #include "berendsenManostat.hpp"
-#include "manostatSettings.hpp"
 #include "perfAlloc.hpp"
 #include "perfBenchSetup.hpp"
 #include "physicalData.hpp"
 #include "potentialSettings.hpp"
-#include "timingsSettings.hpp"
-
-static constexpr std::uint64_t ITERATIONS = 1000;
 
 int main()
 {
-    settings::TimingsSettings::setTimeStep(0.001 * fs);
-    settings::PotentialSettings::setCoulombRadiusCutOff(4.0);
+    const auto timeStep = 0.001 * fs;
 
     auto box =
         benchSetup::makePopulatedBox({.nMolecules = 20, .nAtomsPerMol = 3});
-    auto             physicalData = physicalData::PhysicalData();
-    ManostatSettings manostatSettings;
-    manostatSettings.setTargetPressureByUser(1.0 * bar);
-    manostatSettings.setTauByUser(100.0 * fs);
-    manostatSettings.setCompressibilityByUser(4.6e-5 * per_bar);
+    auto physicalData = physicalData::PhysicalData();
+
+    Settings settings;
+    settings.potentialSettings.setCoulombRadiusCutoffByUser(4.0 * angstrom);
+    settings.manostatSettings.set_targetPressureByUser(1.0 * bar);
+    settings.manostatSettings.set_tauByUser(100.0 * fs);
+    settings.manostatSettings.set_compressibilityByUser(4.6e-5 * per_bar);
     ReferenceSettings referenceSettings;
-    manostatSettings.finalize(referenceSettings);
-    auto manostat = manostat::BerendsenManostat(manostatSettings);
+    settings.manostatSettings.finalize(referenceSettings);
+    auto manostat = manostat::BerendsenManostat(settings.manostatSettings);
 
     perfAllocBegin();
 
     CALLGRIND_ZERO_STATS;
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 1000; ++i)
     {
-        manostat.applyManostat(box, physicalData);
+        manostat.applyManostat(
+            box,
+            physicalData,
+            toTemperature(300.0),
+            timeStep,
+            settings.potentialSettings.get_coulombRadiusCutoff()
+        );
     }
 
     // read state so the loop cannot be optimized away
-    std::cout << std::format("{:.6f}\n", box.getVolume());
+    std::cout << std::format(
+        "{:.6f}\n",
+        box.getVolume().numerical_value_in(angstrom * angstrom * angstrom)
+    );
     return 0;
 }

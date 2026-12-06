@@ -33,10 +33,7 @@ TEST(TestRandomNumberGeneratorSetup, setupWithoutRandomSeed)
     Settings           settings;
     engine::QMMDEngine engine{settings};
     auto setupRandomNumberGenerator = setup::RandomNumberGeneratorSetup(engine);
-    engine.getEngineOutput().getLogOutput().setFilename("default.log", false);
-
-    settings::GeneralSettings::setIsRandomSeedSet(false);
-    settings::GeneralSettings::setRandomSeed(1);
+    settings.generalSettings        = GeneralSettings{};
 
     setupRandomNumberGenerator.setup();
 
@@ -53,11 +50,8 @@ TEST(TestRandomNumberGeneratorSetup, setupWithRandomSeed)
 {
     Settings           settings;
     engine::QMMDEngine engine{settings};
+    settings.generalSettings.setRandomSeedByUser(73);
     auto setupRandomNumberGenerator = setup::RandomNumberGeneratorSetup(engine);
-    engine.getEngineOutput().getLogOutput().setFilename("default.log", false);
-
-    settings::GeneralSettings::setIsRandomSeedSet(true);
-    settings::GeneralSettings::setRandomSeed(73);
 
     setupRandomNumberGenerator.setup();
 

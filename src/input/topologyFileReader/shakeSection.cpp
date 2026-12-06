@@ -25,9 +25,10 @@
 #include <format>
 
 #include "bondConstraint.hpp"
-#include "engine.hpp"
+#include "constraints.hpp"
 #include "exceptions.hpp"
 #include "simulationBox.hpp"
+#include "units.hpp"
 
 namespace input::topology
 {
@@ -42,8 +43,9 @@ namespace input::topology
      * 4. linker (not used yet - not sure what it is for)
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the topology file being processed
+     * @param processData Reference to the TopologyProcessData object that holds
+     * the simulation box, constraints, and force field information.
      *
      * @throws exc::TopologyException if number of elements in line is
      * not 4
@@ -52,8 +54,8 @@ namespace input::topology
      */
     void ShakeSection::processSection(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
+        size_t                    lineNumber,
+        TopologyProcessData      &processData
     )
     {
         if (lineElements.size() != 4 && lineElements.size() != 3)
@@ -71,7 +73,7 @@ namespace input::topology
 
         auto atom1      = stoul(lineElements[0]);
         auto atom2      = stoul(lineElements[1]);
-        auto bondLength = stod(lineElements[2]);
+        auto bondLength = stod(lineElements[2]) * angstrom;
         // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/912
         // auto linker = lineElements[3];
 
@@ -87,12 +89,10 @@ namespace input::topology
             );
         }
 
-        auto &simBox = engine.getSimulationBox();
-
         const auto [molecule1, atomIndex1] =
-            simBox.findMoleculeByGlobalAtomIndex(atom1);
+            processData.simulationBox->findMoleculeByGlobalAtomIndex(atom1);
         const auto [molecule2, atomIndex2] =
-            simBox.findMoleculeByGlobalAtomIndex(atom2);
+            processData.simulationBox->findMoleculeByGlobalAtomIndex(atom2);
 
         auto bondConstraint = constraints::BondConstraint(
             molecule1,
@@ -102,7 +102,7 @@ namespace input::topology
             bondLength
         );
 
-        engine.getConstraints()->addBondConstraint(bondConstraint);
+        processData.constraints->addBondConstraint(bondConstraint);
     }
 
     /**

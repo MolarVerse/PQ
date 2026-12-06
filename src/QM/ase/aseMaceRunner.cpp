@@ -43,16 +43,20 @@ namespace QM
      * @param maceSettings The MACE-specific settings including model type,
      * model path, floating-point precision, dispersion correction, and
      * cuequivariance mode
+     * @param generalSettings The general settings used to configure the ASE
+     * Mace runner, including computational resources and execution
+     * preferences.
      *
      * @throw pybind11::error_already_set if the import of the mace module fails
      */
     AseMaceRunner::AseMaceRunner(
-        const QMSettings   &qmSettings,
-        const MaceSettings &maceSettings
+        const QMSettings      &qmSettings,
+        const MaceSettings    &maceSettings,
+        const GeneralSettings &generalSettings
     )
         : AseQMRunner(qmSettings)
     {
-        const auto enableCueq = maceSettings.getMaceMode() == MaceMode::FAST;
+        const auto enableCueq = maceSettings.get_maceMode() == MaceMode::FAST;
 
         try
         {
@@ -61,18 +65,18 @@ namespace QM
 
             const pybind11::dict calculatorArgs;
 
-            const auto modelType = maceSettings.getMaceModelTypeName();
-            auto       model     = maceSettings.getMaceModelName();
+            const auto modelType = maceSettings.get_maceModelTypeName();
+            auto       model     = maceSettings.get_maceModelName();
 
-            if (!maceSettings.getMaceModelPath().empty())
-                model = maceSettings.getMaceModelPath();
+            if (!maceSettings.get_maceModelPath().empty())
+                model = maceSettings.get_maceModelPath();
 
             calculatorArgs["model"] = model.c_str();
             calculatorArgs["dispersion"] =
-                pybind11::bool_(qmSettings.useDispersionCorr());
+                pybind11::bool_(qmSettings.get_useDispersionCorr());
             calculatorArgs["enable_cueq"] = pybind11::bool_(enableCueq);
             calculatorArgs["default_dtype"] =
-                settings::GeneralSettings::getFloatingPointPybindString();
+                generalSettings.getFloatingPointPybindString();
             calculatorArgs["device"] = pybind11::str("cuda");
 
             _setAseCalculator(

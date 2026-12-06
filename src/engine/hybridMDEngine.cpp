@@ -26,6 +26,7 @@
 #include <limits>
 
 #include "exceptions.hpp"
+#include "units.hpp"
 
 namespace engine
 {
@@ -41,7 +42,7 @@ namespace engine
      */
     void HybridMDEngine::_combineInnerOuterForces()
     {
-        for (auto& atom : getSimulationBox().getAtoms())
+        for (auto& atom : get_simulationBox().getAtoms())
         {
             const auto innerForce = atom->getForceInner();
             const auto outerForce = atom->getForceOuter();
@@ -68,7 +69,7 @@ namespace engine
             atom->addForceInner(force);
         }
 
-        getSimulationBox().resetForces();
+        get_simulationBox().resetForces();
     }
 
     /**
@@ -96,7 +97,7 @@ namespace engine
             atom->addForceInner(force * globalSmF);
         }
 
-        getSimulationBox().resetForces();
+        get_simulationBox().resetForces();
     }
 
     /**
@@ -118,7 +119,7 @@ namespace engine
             atom->addForceOuter(force);
         }
 
-        getSimulationBox().resetForces();
+        get_simulationBox().resetForces();
     }
 
     /**
@@ -146,7 +147,7 @@ namespace engine
             atom->addForceOuter(force * globalSmF);
         }
 
-        getSimulationBox().resetForces();
+        get_simulationBox().resetForces();
     }
 
     /**
@@ -162,11 +163,11 @@ namespace engine
      */
     void HybridMDEngine::_scaleSmoothingMoleculeForcesInner()
     {
-        for (auto& mol : getSimulationBox().getMoleculesInsideZone(
+        for (auto& mol : get_simulationBox().getMoleculesInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {
-            const auto smF = mol.getSmoothingFactor();
+            const auto smF = mol.getSmoothingFactor().numerical_value_in(one);
             for (auto& atom : mol.getAtoms()) atom->scaleForce(smF);
         }
     }
@@ -184,11 +185,11 @@ namespace engine
      */
     void HybridMDEngine::_scaleSmoothingMoleculeForcesOuter()
     {
-        for (auto& mol : getSimulationBox().getMoleculesInsideZone(
+        for (auto& mol : get_simulationBox().getMoleculesInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {
-            const auto smF = mol.getSmoothingFactor();
+            const auto smF = mol.getSmoothingFactor().numerical_value_in(one);
             for (auto& atom : mol.getAtoms()) atom->scaleForce(1 - smF);
         }
     }
@@ -231,7 +232,7 @@ namespace engine
      * into size_t
      */
     size_t HybridMDEngine::_numberOfSmoothingConfigurations(
-        const size_t nSmoothingMolecules
+        size_t nSmoothingMolecules
     )
     {
         constexpr auto maxMolecules =
@@ -269,10 +270,10 @@ namespace engine
         const std::unordered_set<size_t>& inactiveForInnerCalcMolecules
     ) const
     {
-        double globalSmoothingFactor = 1;
+        Quantity globalSmoothingFactor = 1;
 
         size_t index = 0;
-        for (const auto& mol : getSimulationBox().getMoleculesInsideZone(
+        for (const auto& mol : get_simulationBox().getMoleculesInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {
@@ -284,7 +285,7 @@ namespace engine
             ++index;
         }
 
-        return globalSmoothingFactor;
+        return globalSmoothingFactor.numerical_value_ref_in(one);
     }
 
 }   // namespace engine

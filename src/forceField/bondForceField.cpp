@@ -25,12 +25,13 @@
 #include <vector>
 
 #include "coulombPotential.hpp"
+#include "enums/hybrid.hpp"
 #include "forceField.hpp"
-#include "hybridSettings.hpp"
 #include "molecule.hpp"
 #include "physicalData.hpp"
+#include "potentialSettings.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "unit_types.hpp"
 
 namespace ff
 {
@@ -65,12 +66,16 @@ namespace ff
      * @param physicalData the physical data of the system
      * @param coulombPot the coulomb potential of the system
      * @param nonCoulombPot the non-coulomb potential of the system
+     * @param smoothing the smoothing method to use
+     * @param potentialSettings the settings for the potential calculations
      */
     void BondForceField::calculateEnergyAndForces(
         const molsys::SimulationBox &simulationBox,
         physicalData::PhysicalData  &physicalData,
         const pot::CoulombPotential &coulombPot,
-        pot::NonCoulombPotential    &nonCoulombPot
+        pot::NonCoulombPotential    &nonCoulombPot,
+        SmoothingMethod              smoothing,
+        const PotentialSettings     &potentialSettings
     )
     {
         const auto &molecules = get_molecules();
@@ -88,23 +93,19 @@ namespace ff
 
         const auto position1 = molecule1->getAtomPosition(atomIndices[0]);
         const auto position2 = molecule2->getAtomPosition(atomIndices[1]);
-        auto       dPosition = position1 - position2;
+        auto       dPosition = (position1 - position2);
 
         simulationBox.applyPBC(dPosition);
 
-        const auto distance = norm(dPosition);
-        const auto deltaDistance =
-            distance - _params.equilibrium.numerical_value_in(angstrom);
+        const auto distance      = norm(dPosition);
+        const auto deltaDistance = distance - _params.equilibrium;
 
-        auto forceMagnitude = -_params.forceConstant.numerical_value_in(
-                                  kcal_per_mol / angstrom / angstrom
-                              ) *
-                              deltaDistance;
+        auto       forceMagnitude = -_params.forceConstant * deltaDistance;
+        const auto bondEnergy     = -forceMagnitude * deltaDistance / 2.0;
 
-        physicalData.addBondEnergy(-forceMagnitude * deltaDistance / 2.0);
+        physicalData.addBondEnergy(bondEnergy);
 
-        if (_isLinker &&
-            distance < pot::CoulombPotential::getCoulombRadiusCutOff())
+        if (_isLinker && distance < potentialSettings.get_coulombRadiusCutoff())
         {
             forceMagnitude += correctLinker<BondForceField>(
                 coulombPot,
@@ -114,27 +115,30 @@ namespace ff
                 molecule2,
                 atomIndices[0],
                 atomIndices[1],
-                distance
+                distance,
+                potentialSettings.get_scale14Coulomb(),
+                potentialSettings.get_scale14VDW()
             );
         }
 
-        forceMagnitude /= distance;
-
-        const auto force = forceMagnitude * dPosition;
+        const auto dPositionValue   = dPosition;
+        const auto forcePerDistance = (forceMagnitude / distance);
+        const auto force            = dPositionValue * forcePerDistance;
 
         molecule1->addAtomForce(atomIndices[0], force);
         molecule2->addAtomForce(atomIndices[1], -force);
 
         using enum SmoothingMethod;
 
-        auto       smF       = 0.0;
-        const auto smoothing = settings::HybridSettings::getSmoothingMethod();
+        Quantity smF = 0.0;
 
         if (smoothing == HOTSPOT &&
             molecule1->getHybridZone() == molsys::HybridZone::SMOOTHING)
             smF = molecule1->getSmoothingFactor();
 
-        physicalData.addVirial(tensorProduct(dPosition, force) * (1 - smF));
+        physicalData.addVirial(
+            tensorProduct(dPositionValue, force) * (1.0 - smF)
+        );
     }
 
     /***************************

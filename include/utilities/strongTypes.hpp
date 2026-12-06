@@ -53,65 +53,86 @@ using AtomType = StrongSizeT<struct AtomTypeTag>;
 
 struct ExtAtomTypeTag
 {
-    static std::string toString(const size_t &value)
-    {
-        return std::format("ExtAtomType({})", value);
-    }
+    static std::string toString(const size_t &value);
 };
+
+inline std::string ExtAtomTypeTag::toString(const size_t &value)
+{
+    return std::format("ExtAtomType({})", value);
+}
+
 using ExtAtomType = StrongSizeT<struct ExtAtomTypeTag>;
 
 struct MolTypeTag
 {
-    static std::string toString(const size_t &value)
-    {
-        return std::format("MolType({})", value);
-    }
+    static std::string toString(const size_t &value);
 };
+
+inline std::string MolTypeTag::toString(const size_t &value)
+{
+    return std::format("MolType({})", value);
+}
+
 using MolType = StrongSizeT<struct MolTypeTag>;
 
 struct BondIdTag
 {
-    static std::string toString(const size_t &value)
-    {
-        return std::format("BondId({})", value);
-    }
+    static std::string toString(const size_t &value);
 };
+
+inline std::string BondIdTag::toString(const size_t &value)
+{
+    return std::format("BondId({})", value);
+}
+
 using BondId = StrongSizeT<struct BondIdTag>;
 
 struct AngleIdTag
 {
-    static std::string toString(const size_t &value)
-    {
-        return std::format("AngleId({})", value);
-    }
+    static std::string toString(const size_t &value);
 };
+
+inline std::string AngleIdTag::toString(const size_t &value)
+{
+    return std::format("AngleId({})", value);
+}
+
 using AngleId = StrongSizeT<struct AngleIdTag>;
 
 struct DihedralIdTag
 {
-    static std::string toString(const size_t &value)
-    {
-        return std::format("DihedralId({})", value);
-    }
+    static std::string toString(const size_t &value);
 };
+
+inline std::string DihedralIdTag::toString(const size_t &value)
+{
+    return std::format("DihedralId({})", value);
+}
+
 using DihedralId = StrongSizeT<struct DihedralIdTag>;
 
 struct ExtVdwTypeTag
 {
-    static std::string toString(const size_t &value)
-    {
-        return std::format("ExtVdwType({})", value);
-    }
+    static std::string toString(const size_t &value);
 };
+
+inline std::string ExtVdwTypeTag::toString(const size_t &value)
+{
+    return std::format("ExtVdwType({})", value);
+}
+
 using ExtVdwType = StrongSizeT<struct ExtVdwTypeTag>;
 
 struct VdwTypeTag
 {
-    static std::string toString(const size_t &value)
-    {
-        return std::format("VdwType({})", value);
-    }
+    static std::string toString(const size_t &value);
 };
+
+inline std::string VdwTypeTag::toString(const size_t &value)
+{
+    return std::format("VdwType({})", value);
+}
+
 using VdwType = StrongSizeT<struct VdwTypeTag>;
 
 /**
@@ -122,8 +143,9 @@ using VdwType = StrongSizeT<struct VdwTypeTag>;
  */
 struct LJParams
 {
-    double c6{0.0};
-    double c12{0.0};
+    // TODO(97gamjak): why initialize these??
+    C6  c6  = C6::zero();
+    C12 c12 = C12::zero();
 
     [[nodiscard]]
     bool operator==(const LJParams &other) const;
@@ -138,9 +160,9 @@ struct LJParams
  */
 struct MorseParams
 {
-    double dissociationEnergy;
-    double wellWidth;
-    double equilibriumDistance;
+    EnergyPerMol dissociationEnergy;
+    InvDistance  wellWidth;
+    Distance     equilibriumDistance;
 
     [[nodiscard]]
     bool operator==(const MorseParams &other) const;
@@ -154,9 +176,9 @@ struct MorseParams
  */
 struct BuckinghamParams
 {
-    double scaling;
-    double dRho;
-    double c6;
+    EnergyPerMol scaling;
+    InvDistance  dRho;
+    C6           c6;
 
     [[nodiscard]]
     bool operator==(const BuckinghamParams &other) const;
@@ -182,9 +204,9 @@ struct BondParams
 
 struct DihedralParams
 {
-    Energy forceConstant;   // Energy unit for dihedral force constant
-    double frequency;
-    Angle  phaseShift;
+    EnergyPerMol forceConstant;   // Energy unit for dihedral force constant
+    double       frequency;
+    Angle        phaseShift;
 
     [[nodiscard]]
     bool operator==(const DihedralParams &other) const;
@@ -197,7 +219,7 @@ struct JCouplingParams
     double a;
     double b;
     double c;
-    double phaseShift;
+    Angle  phaseShift;
 
     [[nodiscard]]
     bool operator==(const JCouplingParams &other) const;

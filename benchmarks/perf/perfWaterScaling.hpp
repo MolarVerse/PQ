@@ -37,6 +37,9 @@
 #include <string_view>
 #include <utility>
 
+#include "settings.hpp"
+#include "units.hpp"
+
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
 #else
@@ -61,27 +64,33 @@
 
 namespace benchWaterScaling
 {
-    inline constexpr MolType WATER_TYPE{1};
-    inline constexpr double  CUTOFF                 = 9.0;
-    inline constexpr double  SPACING                = 4.5;
-    inline constexpr auto    HYDROGEN_ATOMIC_NUMBER = AtomNumber{1};
-    inline constexpr auto    OXYGEN_ATOMIC_NUMBER   = AtomNumber{8};
+    inline constexpr MolType  WATER_TYPE{1};
+    inline constexpr Distance CUTOFF                 = 9.0 * angstrom;
+    inline constexpr double   SPACING                = 4.5;
+    inline constexpr auto     HYDROGEN_ATOMIC_NUMBER = AtomNumber{1};
+    inline constexpr auto     OXYGEN_ATOMIC_NUMBER   = AtomNumber{8};
 
-    inline int run(const std::size_t perSide, const std::uint64_t iterations)
+    inline int run(
+        std::size_t   perSide,
+        std::uint64_t iterations,
+        Settings      settings
+    )
     {
-        settings::PotentialSettings::setCoulombRadiusCutOff(CUTOFF);
-        pot::CoulombPotential::setCoulombRadiusCutOff(CUTOFF);
-        pot::CoulombPotential::setCoulombEnergyCutOff(0.0);
-        pot::CoulombPotential::setCoulombForceCutOff(0.0);
-
-        WaterModelSettings waterModelSettings;
-        waterModelSettings.setWaterInterModelByUser(WaterInterModel::SPC_E);
+        settings.potentialSettings.setCoulombRadiusCutoffByUser(CUTOFF);
+        settings.potentialSettings.finalize(JobType::MM_MD);
+        settings.waterModelSettings.set_waterInterModelByUser(
+            WaterInterModel::SPC_E
+        );
 
         const double boxLength = (SPACING * static_cast<double>(perSide)) + 3.0;
-        const auto   numberOfCells = static_cast<size_t>(boxLength / CUTOFF);
+        const auto   numberOfCells = static_cast<size_t>(
+            boxLength / CUTOFF.numerical_value_in(angstrom)
+        );
 
         molsys::SimulationBox   simBox;
-        molsys::OrthorhombicBox orthoBox{{boxLength, boxLength, boxLength}};
+        molsys::OrthorhombicBox orthoBox{
+            {boxLength * angstrom, boxLength * angstrom, boxLength * angstrom}
+        };
         simBox.setBox(orthoBox, false);
         simBox.setWaterType(WATER_TYPE);
 
@@ -90,10 +99,10 @@ namespace benchWaterScaling
         waterType.setNumberOfAtoms(3);
         simBox.addMoleculeType(waterType);
 
-        const auto makeAtom = [](const std::string_view name,
-                                 const linalg::Vec3D   &pos,
-                                 const double           charge,
-                                 const AtomNumber       atomicNumber)
+        const auto makeAtom = [](std::string_view name,
+                                 const Pos3D     &pos,
+                                 double           charge,
+                                 AtomNumber       atomicNumber)
         {
             auto atom = std::make_shared<molsys::Atom>();
             atom->setName(name);
@@ -101,7 +110,7 @@ namespace benchWaterScaling
             atom->setPosition(pos);
             atom->setAtomType(AtomType{0});
             atom->setInternalGlobalVDWType(VdwType{0});
-            atom->setPartialCharge(charge);
+            atom->setPartialCharge(charge * elementary_charge);
             atom->setForceToZero();
             return atom;
         };
@@ -120,18 +129,21 @@ namespace benchWaterScaling
 
                     molsys::Molecule molecule;
                     molecule.setMoltype(WATER_TYPE);
-                    molecule.addAtom(
-                        makeAtom("O", oxygen, -0.82, OXYGEN_ATOMIC_NUMBER)
-                    );
+                    molecule.addAtom(makeAtom(
+                        "O",
+                        oxygen * angstrom,
+                        -0.82,
+                        OXYGEN_ATOMIC_NUMBER
+                    ));
                     molecule.addAtom(makeAtom(
                         "H",
-                        oxygen + linalg::Vec3D(0.9572, 0.0, 0.0),
+                        (oxygen + linalg::Vec3D(0.9572, 0.0, 0.0)) * angstrom,
                         0.41,
                         HYDROGEN_ATOMIC_NUMBER
                     ));
                     molecule.addAtom(makeAtom(
                         "H",
-                        oxygen + linalg::Vec3D(-0.24, 0.927, 0.0),
+                        (oxygen + linalg::Vec3D(-0.24, 0.927, 0.0)) * angstrom,
                         0.41,
                         HYDROGEN_ATOMIC_NUMBER
                     ));
@@ -141,33 +153,49 @@ namespace benchWaterScaling
         }
 
         waterModel::InterWaterState state;
-        state.oxygenCharge     = -0.82;
-        state.hydrogenCharge   = 0.41;
+        state.oxygenCharge     = -0.82 * elementary_charge;
+        state.hydrogenCharge   = 0.41 * elementary_charge;
         state.nonCoulombPairOO = std::make_unique<pot::LennardJonesPair>(
             CUTOFF,
-            LJParams{.c6 = 2.0, .c12 = 4.0}
+            LJParams{
+                .c6  = 2.0 * kcal_per_mol * angstrom6,
+                .c12 = 4.0 * kcal_per_mol * angstrom12
+            }
         );
         state.nonCoulombPairOH = std::make_unique<pot::LennardJonesPair>(
             CUTOFF,
-            LJParams{.c6 = 0.5, .c12 = 1.5}
+            LJParams{
+                .c6  = 0.5 * kcal_per_mol * angstrom6,
+                .c12 = 1.5 * kcal_per_mol * angstrom12
+            }
         );
         state.nonCoulombPairHH = std::make_unique<pot::LennardJonesPair>(
             CUTOFF,
-            LJParams{.c6 = 0.2, .c12 = 0.8}
+            LJParams{
+                .c6  = 0.2 * kcal_per_mol * angstrom6,
+                .c12 = 0.8 * kcal_per_mol * angstrom12
+            }
         );
 
         waterModel::InterWater interWater(
             std::move(state),
-            std::make_unique<waterModel::InterWaterStrategyCellList>()
+            std::make_unique<waterModel::InterWaterStrategyCellList>(
+                settings.hybridSettings
+            ),
+            settings.potentialSettings
         );
-        auto coulombPot =
-            std::make_shared<pot::CoulombShiftedPotential>(CUTOFF);
+        auto coulombPot = std::make_shared<pot::CoulombShiftedPotential>(
+            settings.potentialSettings
+        );
 
-        settings::GeneralSettings::activateCellList();
+        settings.generalSettings.activateCellListByUser();
         molsys::CellList cellList;
         cellList.setNumberOfCells(numberOfCells);
         cellList.resizeCells();
-        cellList.setup(simBox);
+        cellList.setup(
+            simBox,
+            settings.potentialSettings.get_coulombRadiusCutoff()
+        );
 
         auto physicalData = physicalData::PhysicalData();
 
@@ -177,14 +205,24 @@ namespace benchWaterScaling
 
         for (std::uint64_t i = 0; i < iterations; ++i)
         {
-            cellList.updateCellList(simBox);
-            interWater.calculate(simBox, physicalData, coulombPot, cellList);
+            cellList.updateCellList(
+                simBox,
+                settings.potentialSettings.get_coulombRadiusCutoff(),
+                settings.generalSettings
+            );
+            interWater.calculate(
+                simBox,
+                physicalData,
+                coulombPot,
+                cellList,
+                settings.potentialSettings
+            );
         }
 
         // read state so the loop cannot be optimized away
         std::cout << std::fixed << std::setprecision(6)
-                  << physicalData.getCoulombEnergy() << " "
-                  << physicalData.getNonCoulombEnergy() << "\n";
+                  << physicalData.get_coulombEnergy() << " "
+                  << physicalData.get_nonCoulombEnergy() << "\n";
         return 0;
     }
 }   // namespace benchWaterScaling

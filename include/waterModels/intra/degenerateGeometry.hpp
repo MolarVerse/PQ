@@ -48,12 +48,12 @@ namespace waterModel
      * @throws exc::WaterModelException if value is zero, negative, NaN or
      * infinite
      */
-    inline void checkNonDegenerate(
-        const double           value,
-        const std::string_view what
-    )
+    template <typename T>
+    inline void checkNonDegenerate(T value, std::string_view what)
     {
-        if (!(value > 0.0) || !std::isfinite(value))
+        using std::isfinite;
+
+        if (!(value > 0.0) || !isfinite(value))
         {
             throw exc::WaterModelException(
                 std::format(

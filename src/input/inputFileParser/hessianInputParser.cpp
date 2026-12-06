@@ -23,10 +23,10 @@
 #include "hessianInputParser.hpp"
 
 #include "hessianSettings.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "rangeValidator.hpp"
+#include "units.hpp"
 
 namespace input
 {
@@ -38,49 +38,9 @@ namespace input
     HessianInputParser::HessianInputParser(HessianSettings &hessianSettings)
         : _hessianSettings(hessianSettings)
     {
-        addHessianFileKey();
-        addHessianInfoFileKey();
         addDisplacementKey();
         addOptimizeBeforeHessianKey();
         addBuilderKey();
-    }
-
-    void HessianInputParser::addHessianFileKey()
-    {
-        const auto metaData = KeyMetadata{
-            .name        = "hessian_file",
-            .title       = "Hessian file",
-            .description = "The output Hessian file"
-        };
-
-        const auto setValue =
-            [_hessianSettings = _hessianSettings](const std::string &value)
-        { _hessianSettings->setHessianFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{.metadata = metaData, .onSet = setValue}
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
-    }
-
-    void HessianInputParser::addHessianInfoFileKey()
-    {
-        const auto metaData = KeyMetadata{
-            .name        = "hessian_info_file",
-            .title       = "Hessian info file",
-            .description = "The output Hessian info file"
-        };
-
-        const auto setValue =
-            [_hessianSettings = _hessianSettings](const std::string &value)
-        { _hessianSettings->setHessianInfoFileByUser(value); };
-
-        auto &key = _getRegistry().registerKey(
-            KeyRegistry<std::string>{.metadata = metaData, .onSet = setValue}
-        );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HessianInputParser::addDisplacementKey()
@@ -89,22 +49,21 @@ namespace input
             .name  = "hessian_displacement",
             .title = "Hessian displacement",
             .description =
-                "The displacement used for numerical Hessian calculations"
+                "The displacement used for numerical Hessian calculations",
+            .unit = "angstrom"
         };
 
         const auto setValue =
             [_hessianSettings = _hessianSettings](double value)
-        { _hessianSettings->setDisplacementByUser(value); };
+        { _hessianSettings->set_displacementByUser(value * angstrom); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HessianInputParser::addOptimizeBeforeHessianKey()
@@ -118,13 +77,11 @@ namespace input
         };
 
         const auto setValue = [_hessianSettings = _hessianSettings](bool value)
-        { _hessianSettings->setOptimizeBeforeHessianByUser(value); };
+        { _hessianSettings->set_optimizeBeforeHessianByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<bool>{.metadata = metaData, .onSet = setValue}
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void HessianInputParser::addBuilderKey()
@@ -137,16 +94,14 @@ namespace input
 
         const auto setValue =
             [_hessianSettings = _hessianSettings](HessianBuilderType value)
-        { _hessianSettings->setBuilderByUser(value); };
+        { _hessianSettings->set_builderByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<HessianBuilderType>{
                 .metadata = metaData,
                 .onSet    = setValue
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
 }   // namespace input

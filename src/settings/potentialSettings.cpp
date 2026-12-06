@@ -22,173 +22,60 @@
 
 #include "potentialSettings.hpp"
 
-namespace settings
+#include "enums/potential.hpp"
+
+/**
+ * @brief Construct a new Coulomb Potential Config object
+ *
+ * @param cutoff_ The cutoff distance for the Coulomb potential
+ */
+CoulombPotentialConfig::CoulombPotentialConfig(const Distance& cutoff_)
+    : cutoff(cutoff_),
+      cutoffSquared(cutoff_ * cutoff_),
+      energyCutoff(1 / cutoff_),
+      forceCutoff(1 / (cutoff_ * cutoff_)),
+      invCubeCutoff(1 / (cutoff_ * cutoff_ * cutoff_))
 {
+}
 
-    /********************
-     *                  *
-     * standard setters *
-     *                  *
-     ********************/
+/**
+ * @brief Construct a new Potential Settings object
+ *
+ * Initializes the potential settings with default values.
+ */
+PotentialSettings::PotentialSettings()
+    : _coulombLRType(CoulombLongRangeType::SHIFTED),
+      _nonCoulombType(NonCoulombType::GUFF),
+      _coulombConfig(defaults::COULOMB_CUT_OFF_DEFAULT)
+{
+}
 
-    /**
-     * @brief Set the nonCoulomb type as enum in the PotentialSettings class
-     *
-     * @param type
-     */
-    void PotentialSettings::setNonCoulombType(NonCoulombType type)
-    {
-        _nonCoulombType = type;
-    }
+/**
+ * @brief Finalize the potential settings based on the job type
+ *
+ * For QM-only jobs, certain potential settings might need to be adjusted,
+ * such as setting the Coulomb radius cut off to zero.
+ */
+void PotentialSettings::finalize(JobType jobType)
+{
+    if (isQMOnlyJobtype(jobType))
+        _coulombConfig = CoulombPotentialConfig(Distance::zero());
 
-    /**
-     * @brief Set the Coulomb long range type in the PotentialSettings class
-     *
-     * @param type
-     */
-    void PotentialSettings::setCoulombLongRangeType(CoulombLongRangeType type)
-    {
-        _coulombLRType = type;
-    }
+    if (!_nonCoulombRadiusCutoff.isSetByUser())
+        _nonCoulombRadiusCutoff.setBySystem(get_coulombRadiusCutoff());
 
-    /**
-     * @brief Set the Coulomb radius cut off in the PotentialSettings class
-     *
-     * @param coulombRadiusCutOff
-     */
-    void PotentialSettings::setCoulombRadiusCutOff(double coulombRadiusCutOff)
-    {
-        _coulombRadiusCutOff = coulombRadiusCutOff;
-    }
+    if (!_nonCoulombRadiusCutoffWater.isSetByUser())
+        _nonCoulombRadiusCutoffWater.setBySystem(_nonCoulombRadiusCutoff.get());
+}
 
-    /**
-     * @brief Set the non-Coulomb radius cut off in the PotentialSettings class
-     *
-     * @param nonCoulombRadiusCutOff
-     */
-    void PotentialSettings::setNonCoulombRadiusCutOff(
-        double nonCoulombRadiusCutOff
-    )
-    {
-        _nonCoulombRadiusCutOff = nonCoulombRadiusCutOff;
-    }
-
-    /**
-     * @brief Set the 1-4 Coulomb scaling factor in the PotentialSettings class
-     *
-     * @param scale14Coulomb
-     */
-    void PotentialSettings::setScale14Coulomb(double scale14Coulomb)
-    {
-        _scale14Coulomb = scale14Coulomb;
-    }
-
-    /**
-     * @brief Set the 1-4 Van der Waals scaling factor in the PotentialSettings
-     * class
-     *
-     * @param scale14VanDerWaals
-     */
-    void PotentialSettings::setScale14VanDerWaals(double scale14VanDerWaals)
-    {
-        _scale14VanDerWaals = scale14VanDerWaals;
-    }
-
-    /**
-     * @brief Set the reaction field epsilon in the PotentialSettings class
-     *
-     * @param epsilon
-     */
-    void PotentialSettings::setReactionFieldEpsilon(double epsilon)
-    {
-        _reactionFieldEpsilon = epsilon;
-    }
-
-    /**
-     * @brief Set the Wolf parameter in the PotentialSettings class
-     *
-     * @param wolfParameter
-     */
-    void PotentialSettings::setWolfParameter(double wolfParameter)
-    {
-        _wolfParameter = wolfParameter;
-    }
-
-    /********************
-     *                  *
-     * standard getters *
-     *                  *
-     ********************/
-
-    /**
-     * @brief get the Coulomb long range type
-     *
-     * @return CoulombLongRangeType
-     */
-    CoulombLongRangeType PotentialSettings::getCoulombLongRangeType()
-    {
-        return _coulombLRType;
-    }
-
-    /**
-     * @brief get the nonCoulomb type
-     *
-     * @return NonCoulombType
-     */
-    NonCoulombType PotentialSettings::getNonCoulombType()
-    {
-        return _nonCoulombType;
-    }
-
-    /**
-     * @brief get the Coulomb radius cut off
-     *
-     * @return double
-     */
-    double PotentialSettings::getCoulombRadiusCutOff()
-    {
-        return _coulombRadiusCutOff;
-    }
-
-    /**
-     * @brief get the non-Coulomb radius cut off
-     *
-     * @return std::optional<double>
-     */
-    std::optional<double> PotentialSettings::getNonCoulombRadiusCutOff()
-    {
-        return _nonCoulombRadiusCutOff;
-    }
-
-    /**
-     * @brief get the 1-4 Coulomb scaling factor
-     *
-     * @return double
-     */
-    double PotentialSettings::getScale14Coulomb() { return _scale14Coulomb; }
-
-    /**
-     * @brief get the 1-4 Van der Waals scaling factor
-     *
-     * @return double
-     */
-    double PotentialSettings::getScale14VDW() { return _scale14VanDerWaals; }
-
-    /**
-     * @brief get the reaction field epsilon
-     *
-     * @return double
-     */
-    double PotentialSettings::getReactionFieldEpsilon()
-    {
-        return _reactionFieldEpsilon;
-    }
-
-    /**
-     * @brief get the Wolf parameter
-     *
-     * @return double
-     */
-    double PotentialSettings::getWolfParameter() { return _wolfParameter; }
-
-}   // namespace settings
+/**
+ * @brief Set the Coulomb radius cut off in the PotentialSettings class
+ *
+ * @param coulombRadiusCutoff
+ */
+void PotentialSettings::setCoulombRadiusCutoffByUser(
+    const Pos& coulombRadiusCutoff
+)
+{
+    _coulombConfig = CoulombPotentialConfig(coulombRadiusCutoff);
+}

@@ -23,6 +23,8 @@
 #ifndef QM__ASE__ASE_QM_RUNNER_HPP
 #define QM__ASE__ASE_QM_RUNNER_HPP
 
+#include <mstd/units.hpp>
+
 #include "qmRunner.hpp"
 
 namespace pybind11
@@ -39,7 +41,7 @@ namespace QM
     class AseQMRunner : public QMRunner
     {
        private:
-        double _energy;
+        mstd::quantity<mstd::units::eV> _energy;
 
         struct AseInterface;
         std::unique_ptr<AseInterface> _ase;
@@ -52,7 +54,8 @@ namespace QM
             molsys::SimulationBox      &simulationBox,
             physicalData::PhysicalData &physicalData,
             molsys::Periodicity         per,
-            const FileSettings & /*fileSettings*/
+            const FileSettings & /*fileSettings*/,
+            const HybridSettings & /*hybridSettings*/
         ) override;
         void buildAseAtoms(const molsys::SimulationBox &);
         void execute();

@@ -38,13 +38,17 @@ namespace QM
      * relevant computational options
      * @param fennolSettings The Fennol-specific settings including the model
      * path, GPU preprocessing flag, and any other relevant options
+     * @param generalSettings The general settings used to configure the ASE
+     * Fennol runner, including computational resources and execution
+     * preferences.
      *
      * @throw pybind11::error_already_set if the import of the fennol module
      * fails
      */
     AseFennolRunner::AseFennolRunner(
-        const QMSettings     &qmSettings,
-        const FennolSettings &fennolSettings
+        const QMSettings      &qmSettings,
+        const FennolSettings  &fennolSettings,
+        const GeneralSettings &generalSettings
     )
         : AseQMRunner(qmSettings)
     {
@@ -56,12 +60,11 @@ namespace QM
             const pybind11::dict calculatorArgs;
 
             calculatorArgs["model"] =
-                fennolSettings.getFennolModelPath().c_str();
+                fennolSettings.get_fennolModelPath().c_str();
             calculatorArgs["gpu_preprocessing"] =
-                pybind11::bool_(fennolSettings.useGPUPreprocessing());
+                pybind11::bool_(fennolSettings.get_useGPUPreprocessing());
             calculatorArgs["use_float64"] = pybind11::bool_(
-                settings::GeneralSettings::getFloatingPointType() ==
-                FPType::DOUBLE
+                generalSettings.getFloatingPointType() == FPType::DOUBLE
             );
 
             _setAseCalculator(

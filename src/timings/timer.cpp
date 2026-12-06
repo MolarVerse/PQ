@@ -34,7 +34,7 @@ namespace timings
      *
      * @param id
      */
-    Timer::Timer(const TimerId id) : _id(id) {}
+    Timer::Timer(TimerId id) : _id(id) {}
 
     /**
      * @brief get the sorted timings details
@@ -55,9 +55,9 @@ namespace timings
      * @brief calculates the elapsed time in ms
      *
      */
-    double Timer::calculateElapsedTime() const
+    Time Timer::calculateElapsedTime() const
     {
-        double elapsedTime = 0;
+        Time elapsedTime = Time::zero();
 
         for (const auto& timing : _timingDetails)
             elapsedTime += timing.calculateElapsedTime();
@@ -69,9 +69,9 @@ namespace timings
      * @brief calculates the loop time in s
      *
      */
-    double Timer::calculateLoopTime() const
+    Time Timer::calculateLoopTime() const
     {
-        auto loopTime = 0.0;
+        Time loopTime = Time::zero();
 
         for (const auto& timing : _timingDetails)
             loopTime += timing.calculateLoopTime();
@@ -180,7 +180,7 @@ namespace timings
      *
      * @param id
      */
-    void Timer::setTimerId(const TimerId id) { _id = id; }
+    void Timer::setTimerId(TimerId id) { _id = id; }
 
     /********************
      * standard getters *

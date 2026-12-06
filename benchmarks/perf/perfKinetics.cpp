@@ -39,8 +39,6 @@
 #include "perfAlloc.hpp"
 #include "perfBenchSetup.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 1000;
-
 int main()
 {
     auto box =
@@ -51,15 +49,22 @@ int main()
     CALLGRIND_ZERO_STATS;
 
     double sink = 0.0;
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 1000; ++i)
     {
         sink +=
             box.calculateTemperature().quantity_from_zero().numerical_value_in(
                 K
             );
-        sink += box.calculateMomentum()[0];
-        sink += box.calculateAngularMomentum({0.0, 0.0, 0.0})[0];
-        sink += box.calculateTotalForce();
+        sink += box.calculateMomentum()[0].numerical_value_in(
+            g_per_mol * angstrom / fs
+        );
+        sink += box.calculateAngularMomentum(
+                       linalg::Vec3D{0.0, 0.0, 0.0} * g_per_mol * angstrom / fs
+        )[0]
+                    .numerical_value_in(g_per_mol * angstrom * angstrom / fs);
+        sink += box.calculateTotalForce().numerical_value_in(
+            kcal_per_mol / angstrom
+        );
     }
 
     std::cout << std::format("{:.6f}\n", sink);

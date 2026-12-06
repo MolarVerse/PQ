@@ -28,14 +28,18 @@
 #include "exceptions.hpp"
 #include "testInputFileReader.hpp"
 #include "throwWithMessage.hpp"
+#include "units.hpp"
 
 TEST_F(TestInputFileReader, parserEnergyConvergenceStrategy)
 {
     ConvSettings settings;
-    EXPECT_EQ(settings.getEnConvStrategy(), defaults::EN_CONV_STRATEGY_DEFAULT);
+    EXPECT_EQ(
+        settings.get_energyConvStrategy(),
+        defaults::EN_CONV_STRATEGY_DEFAULT
+    );
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("energy_conv_strategy"));
     const auto& parseFunc = funcMap.at("energy_conv_strategy");
 
@@ -44,28 +48,28 @@ TEST_F(TestInputFileReader, parserEnergyConvergenceStrategy)
     auto lineElements =
         std::vector<std::string>{"energy-conv-strategy", "=", "loose"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(settings.getEnConvStrategy(), LOOSE);
+    EXPECT_EQ(settings.get_energyConvStrategy(), LOOSE);
 
     _clearParser(parser);
 
     lineElements =
         std::vector<std::string>{"energy-conv-strategy", "=", "absolute"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(settings.getEnConvStrategy(), ABSOLUTE);
+    EXPECT_EQ(settings.get_energyConvStrategy(), ABSOLUTE);
 
     _clearParser(parser);
 
     lineElements =
         std::vector<std::string>{"energy-conv-strategy", "=", "relative"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(settings.getEnConvStrategy(), RELATIVE);
+    EXPECT_EQ(settings.get_energyConvStrategy(), RELATIVE);
 
     _clearParser(parser);
 
     lineElements =
         std::vector<std::string>{"energy-conv-strategy", "=", "rigorous"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(settings.getEnConvStrategy(), RIGOROUS);
+    EXPECT_EQ(settings.get_energyConvStrategy(), RIGOROUS);
 
     _clearParser(parser);
 
@@ -83,7 +87,7 @@ TEST_F(TestInputFileReader, parserUseEnergyConvergence)
     EXPECT_TRUE(settings.getUseEnergyConv());
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("use_energy_conv"));
     const auto& parseFunc = funcMap.at("use_energy_conv");
 
@@ -114,7 +118,7 @@ TEST_F(TestInputFileReader, parserUseForceConvergence)
     EXPECT_TRUE(settings.getUseForceConv());
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("use_force_conv"));
     const auto& parseFunc = funcMap.at("use_force_conv");
 
@@ -145,7 +149,7 @@ TEST_F(TestInputFileReader, parserUseMaxForceConvergence)
     EXPECT_TRUE(settings.getUseMaxForceConv());
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("use_max_force_conv"));
     const auto& parseFunc = funcMap.at("use_max_force_conv");
 
@@ -176,7 +180,7 @@ TEST_F(TestInputFileReader, parserUseRMSForceConvergence)
     EXPECT_TRUE(settings.getUseRMSForceConv());
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("use_rms_force_conv"));
     const auto& parseFunc = funcMap.at("use_rms_force_conv");
 
@@ -201,47 +205,18 @@ TEST_F(TestInputFileReader, parserUseRMSForceConvergence)
     )
 }
 
-TEST_F(TestInputFileReader, parserEnergyConvergence)
-{
-    ConvSettings settings;
-    EXPECT_FALSE(settings.getEnergyConv().has_value());
-
-    auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
-    ASSERT_TRUE(funcMap.contains("energy_conv"));
-    const auto& parseFunc = funcMap.at("energy_conv");
-
-    const auto lineElements =
-        std::vector<std::string>{"energy-conv", "=", "1e-3"};
-    parseFunc(lineElements, 0);
-    EXPECT_TRUE(settings.getEnergyConv().has_value());
-    EXPECT_EQ(settings.getEnergyConv().value(), 1e-3);
-
-    _clearParser(parser);
-
-    ASSERT_THROW_MSG(
-        parseFunc({"energy-conv", "=", "-1"}, 0),
-        exc::InputFileException,
-        "Invalid value \"-1\" for key \"energy-conv\" at line 0 in input file: "
-        "failed validation with message Value must be greater than 0"
-    )
-}
-
 TEST_F(TestInputFileReader, parserRelativeEnergyConvergence)
 {
     ConvSettings settings;
-    EXPECT_FALSE(settings.getRelEnergyConv().has_value());
-
-    auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    auto         parser  = input::ConvInputParser{settings};
+    const auto   funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rel_energy_conv"));
     const auto& parseFunc = funcMap.at("rel_energy_conv");
 
     const auto lineElements =
         std::vector<std::string>{"rel-energy-conv", "=", "1e-3"};
     parseFunc(lineElements, 0);
-    EXPECT_TRUE(settings.getRelEnergyConv().has_value());
-    EXPECT_EQ(settings.getRelEnergyConv().value(), 1e-3);
+    EXPECT_EQ(settings.get_relEnergyConv(), 1e-3);
 
     _clearParser(parser);
 
@@ -256,18 +231,16 @@ TEST_F(TestInputFileReader, parserRelativeEnergyConvergence)
 TEST_F(TestInputFileReader, parserAbsoluteEnergyConvergence)
 {
     ConvSettings settings;
-    EXPECT_FALSE(settings.getAbsEnergyConv().has_value());
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("abs_energy_conv"));
     const auto& parseFunc = funcMap.at("abs_energy_conv");
 
     const auto lineElements =
         std::vector<std::string>{"abs-energy-conv", "=", "1e-3"};
     parseFunc(lineElements, 0);
-    EXPECT_TRUE(settings.getAbsEnergyConv().has_value());
-    EXPECT_EQ(settings.getAbsEnergyConv().value(), 1e-3);
+    EXPECT_EQ(settings.get_absEnergyConv(), 1e-3 * kcal_per_mol);
 
     _clearParser(parser);
 
@@ -279,47 +252,19 @@ TEST_F(TestInputFileReader, parserAbsoluteEnergyConvergence)
     )
 }
 
-TEST_F(TestInputFileReader, parserForceConvergence)
-{
-    ConvSettings settings;
-    EXPECT_FALSE(settings.getForceConv().has_value());
-
-    auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
-    ASSERT_TRUE(funcMap.contains("force_conv"));
-    const auto& parseFunc = funcMap.at("force_conv");
-
-    const auto lineElements =
-        std::vector<std::string>{"force-conv", "=", "1e-3"};
-    parseFunc(lineElements, 0);
-    EXPECT_TRUE(settings.getForceConv().has_value());
-    EXPECT_EQ(settings.getForceConv().value(), 1e-3);
-
-    _clearParser(parser);
-
-    ASSERT_THROW_MSG(
-        parseFunc({"force-conv", "=", "-1"}, 0),
-        exc::InputFileException,
-        "Invalid value \"-1\" for key \"force-conv\" at line 0 in input file: "
-        "failed validation with message Value must be greater than 0"
-    )
-}
-
 TEST_F(TestInputFileReader, parserMaxForceConvergence)
 {
     ConvSettings settings;
-    EXPECT_FALSE(settings.getMaxForceConv().has_value());
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("max_force_conv"));
     const auto& parseFunc = funcMap.at("max_force_conv");
 
     const auto lineElements =
         std::vector<std::string>{"max-force-conv", "=", "1e-3"};
     parseFunc(lineElements, 0);
-    EXPECT_TRUE(settings.getMaxForceConv().has_value());
-    EXPECT_EQ(settings.getMaxForceConv().value(), 1e-3);
+    EXPECT_EQ(settings.get_maxForceConv(), 1e-3 * kcal_per_mol / angstrom);
 
     _clearParser(parser);
 
@@ -334,18 +279,16 @@ TEST_F(TestInputFileReader, parserMaxForceConvergence)
 TEST_F(TestInputFileReader, parserRMSForceConvergence)
 {
     ConvSettings settings;
-    EXPECT_FALSE(settings.getRMSForceConv().has_value());
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rms_force_conv"));
     const auto& parseFunc = funcMap.at("rms_force_conv");
 
     const auto lineElements =
         std::vector<std::string>{"rms-force-conv", "=", "1e-3"};
     parseFunc(lineElements, 0);
-    EXPECT_TRUE(settings.getRMSForceConv().has_value());
-    EXPECT_EQ(settings.getRMSForceConv().value(), 1e-3);
+    EXPECT_EQ(settings.get_rmsForceConv(), 1e-3 * kcal_per_mol / angstrom);
 
     _clearParser(parser);
 

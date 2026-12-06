@@ -27,19 +27,21 @@
 #include <string>
 #include <vector>
 
+#include "exceptions.hpp"
 #include "generalSettings.hpp"
+#include "h5mdOutput.hpp"
 #include "outputFileSettings.hpp"
 #include "outputFilesSetup.hpp"
+#include "setup.hpp"
 #include "testSetup.hpp"
+#include "throwWithMessage.hpp"
 #include "timingsSettings.hpp"
 #include "units.hpp"
 
 namespace
 {
-    // settings::OutputFileSettings caches filenames after their first replace
-    // from the default value, so we must use the same prefix across tests. Each
-    // test wipes the on-disk files first so opening doesn't fail with "file
-    // already exists".
+    // every test wipes the on-disk files of the prefix first, so that
+    // finalize() does not fail with "file already exists".
     constexpr const char *PREFIX = "ofsTest";
 
     void cleanupPrefix()
@@ -50,7 +52,8 @@ namespace
             ".instant_en", ".vel",        ".chrg",       ".mom",
             ".vir",        ".stress",     ".box",        ".rpmd.rst",
             ".rpmd.xyz",   ".rpmd.vel",   ".rpmd.force", ".rpmd.chrg",
-            ".rpmd.en",    ".opt",        ".ref"
+            ".rpmd.en",    ".opt",        ".ref",        ".extxyz",
+            ".h5md",       ".ase.traj"
         };
 
         for (const auto &suffix : suffixes)
@@ -62,25 +65,30 @@ namespace
     }
 }   // namespace
 
-TEST_F(TestSetup, setupOutputFilesOptJobReplaceDefaultsAndAssignsOptFile)
+TEST_F(TestSetup, setupOutputFilesOptJobUsesPrefixedFilesAndWritesLogHeader)
 {
     cleanupPrefix();
-    settings::GeneralSettings::setJobtype(JobType::MM_OPT);
-    settings::GeneralSettings::setIsRingPolymerMDActivated(false);
-    _settings->outputFiles.setFilePrefixByUser(PREFIX);
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->timings.set_timeStepByUser(0.5 * fs);
+    _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
-    EXPECT_NO_THROW(setup::setupOutputFiles(*_engine));
+    // the outputs get their final names when the engine is constructed
+    engine::OptEngine optEngine(*_settings);
 
-    // After setup, the log/timings/info filenames are now prefix-substituted.
+    EXPECT_NO_THROW(setup::setupOutputFiles(optEngine));
+    optEngine.getLogOutput().close();
+
     EXPECT_EQ(
-        _settings->outputFiles.getLogFileName(),
+        optEngine.getLogOutput().getFilename(),
         std::string(PREFIX) + ".log"
     );
     EXPECT_EQ(
-        _settings->outputFiles.getOptFileName(),
+        optEngine.getOptOutput().getFilename(),
         std::string(PREFIX) + ".opt"
     );
+    EXPECT_TRUE(std::filesystem::exists(std::string(PREFIX) + ".log"));
 
     cleanupPrefix();
 }
@@ -88,44 +96,40 @@ TEST_F(TestSetup, setupOutputFilesOptJobReplaceDefaultsAndAssignsOptFile)
 TEST_F(TestSetup, setupOutputFilesHybridPathAssignsCenterFile)
 {
     cleanupPrefix();
-    settings::GeneralSettings::setJobtype(JobType::QMMM_MD);
-    settings::GeneralSettings::setIsRingPolymerMDActivated(false);
-    _settings->outputFiles.setFilePrefixByUser(PREFIX);
+    _settings->generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->timings.set_timeStepByUser(0.5 * fs);
+    _settings->timings.set_numberOfStepsByUser(100U);
 
     _settings->finalize();
-    setup::OutputFilesSetup setup(*_mdEngine);
+    engine::MMMDEngine      mdEngine(*_settings);
+    setup::OutputFilesSetup setup(mdEngine);
     EXPECT_NO_THROW(setup.setup());
 
     EXPECT_EQ(
-        _mdEngine->getXyzHybridCenterOutput().getFilename(),
+        mdEngine.getXyzHybridCenterOutput().getFilename(),
         std::string(PREFIX) + ".center.xyz"
     );
 
-    _mdEngine->getXyzHybridCenterOutput().close();
     cleanupPrefix();
 }
 
 TEST_F(TestSetup, setupOutputFilesMDPathPreservesLegacyEnergyFormatByDefault)
 {
     cleanupPrefix();
-    settings::GeneralSettings::setJobtype(JobType::MM_MD);
-    settings::GeneralSettings::setIsRingPolymerMDActivated(false);
-    _settings->outputFiles.setFilePrefixByUser(PREFIX);
-    settings::TimingsSettings::setTimeStep(0.5 * fs);
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->timings.set_timeStepByUser(0.5 * fs);
+    _settings->timings.set_numberOfStepsByUser(100U);
 
     _settings->finalize();
-    setup::OutputFilesSetup setup(*_mdEngine);
+    engine::MMMDEngine      mdEngine(*_settings);
+    setup::OutputFilesSetup setup(mdEngine);
     EXPECT_NO_THROW(setup.setup());
 
-    _mdEngine->getEnergyOutput().close();
-    _mdEngine->getInstantEnergyOutput().close();
-
-    std::ifstream energyFile(std::string(PREFIX) + ".en");
-    std::ifstream instantEnergyFile(std::string(PREFIX) + ".instant_en");
-    std::string   line;
-
-    EXPECT_FALSE(static_cast<bool>(std::getline(energyFile, line)));
-    EXPECT_FALSE(static_cast<bool>(std::getline(instantEnergyFile, line)));
+    // without metadata nothing is written, so the files are not created
+    EXPECT_FALSE(std::filesystem::exists(std::string(PREFIX) + ".en"));
+    EXPECT_FALSE(std::filesystem::exists(std::string(PREFIX) + ".instant_en"));
 
     cleanupPrefix();
 }
@@ -133,27 +137,89 @@ TEST_F(TestSetup, setupOutputFilesMDPathPreservesLegacyEnergyFormatByDefault)
 TEST_F(TestSetup, setupOutputFilesMDPathWritesEnabledMetadata)
 {
     cleanupPrefix();
-    settings::GeneralSettings::setJobtype(JobType::MM_MD);
-    settings::GeneralSettings::setIsRingPolymerMDActivated(false);
-    _settings->outputFiles.setFilePrefixByUser(PREFIX);
-    _settings->outputFiles.setIncludeOutputMetadataByUser(true);
-    settings::TimingsSettings::setTimeStep(0.5 * fs);
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->outputFiles.set_includeOutputMetadataByUser(true);
+    _settings->timings.set_timeStepByUser(0.5 * fs);
+    _settings->timings.set_numberOfStepsByUser(100U);
 
     _settings->finalize();
-    setup::OutputFilesSetup setup(*_mdEngine);
+    engine::MMMDEngine      mdEngine(*_settings);
+    setup::OutputFilesSetup setup(mdEngine);
     EXPECT_NO_THROW(setup.setup());
 
-    _mdEngine->getEnergyOutput().close();
-    _mdEngine->getInstantEnergyOutput().close();
+    mdEngine.getEnergyOutput().close();
+    mdEngine.getInstantEnergyOutput().close();
 
     std::ifstream energyFile(std::string(PREFIX) + ".en");
     std::ifstream instantEnergyFile(std::string(PREFIX) + ".instant_en");
     std::string   line;
 
+    std::getline(energyFile, line);   // marker
     std::getline(energyFile, line);
     EXPECT_EQ(line, "# timestep = 0.5 fs");
+    std::getline(instantEnergyFile, line);   // marker
     std::getline(instantEnergyFile, line);
     EXPECT_EQ(line, "# timestep = 0.5 fs");
+
+    cleanupPrefix();
+}
+
+TEST_F(TestSetup, setupOutputFilesCreatesNoTrajectoryFilesBeforeTheFirstFrame)
+{
+    for (const auto format :
+         {TrajectoryFormat::XYZ,
+          TrajectoryFormat::EXTXYZ,
+          TrajectoryFormat::ASE})
+    {
+        cleanupPrefix();
+        _settings = std::make_unique<Settings>();
+        _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+        _settings->outputFiles.set_filePrefixByUser(PREFIX);
+        _settings->outputFiles.set_trajFormatByUser(format);
+        _settings->timings.set_numberOfStepsByUser(100U);
+
+        _settings->finalize();
+        engine::MMMDEngine      mdEngine(*_settings);
+        setup::OutputFilesSetup setup(mdEngine);
+        EXPECT_NO_THROW(setup.setup());
+
+        const std::string prefix = PREFIX;
+
+        for (const auto *suffix :
+             {".xyz", ".vel", ".force", ".chrg", ".extxyz", ".ase.traj"})
+        {
+            EXPECT_FALSE(std::filesystem::exists(prefix + suffix)) << suffix;
+        }
+    }
+
+    cleanupPrefix();
+}
+
+TEST_F(TestSetup, h5mdTrajectoryNeedsHdf5)
+{
+    cleanupPrefix();
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->outputFiles.set_trajFormatByUser(TrajectoryFormat::H5MD);
+    _settings->timings.set_numberOfStepsByUser(100U);
+    _settings->finalize();
+
+    if (!out::H5mdOutput::available())
+    {
+        EXPECT_THROW_MSG(
+            engine::MMMDEngine{*_settings},
+            exc::CompileTimeException,
+            "traj_format = h5md needs PQ built with -DBUILD_WITH_HDF5=ON"
+        );
+        cleanupPrefix();
+        return;
+    }
+
+    {
+        engine::MMMDEngine mdEngine(*_settings);
+        EXPECT_TRUE(std::filesystem::exists(std::string(PREFIX) + ".h5md"));
+    }
 
     cleanupPrefix();
 }
@@ -161,14 +227,35 @@ TEST_F(TestSetup, setupOutputFilesMDPathWritesEnabledMetadata)
 TEST_F(TestSetup, setupOutputFilesRPMDPathRunsWithoutThrowing)
 {
     cleanupPrefix();
-    settings::GeneralSettings::setJobtype(JobType::MM_MD);
-    settings::GeneralSettings::setIsRingPolymerMDActivated(true);
-    _settings->outputFiles.setFilePrefixByUser(PREFIX);
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->timings.set_numberOfStepsByUser(100U);
 
     _settings->finalize();
-    setup::OutputFilesSetup setup(*_mdEngine);
+    engine::MMMDEngine      mdEngine(*_settings);
+    setup::OutputFilesSetup setup(mdEngine);
     EXPECT_NO_THROW(setup.setup());
 
-    settings::GeneralSettings::setIsRingPolymerMDActivated(false);
     cleanupPrefix();
+}
+
+/**
+ * @brief tests that the engine setup info writes the job type to the log file
+ *
+ */
+TEST_F(TestSetup, writeEngineSetupInfo)
+{
+    auto &logOutput = _engine->getLogOutput();
+
+    setup::writeEngineSetupInfo(logOutput, JobType::MM_MD);
+    logOutput.close();
+
+    const auto    fileName = logOutput.getFilename();
+    std::ifstream file(fileName);
+    std::string   line;
+    getline(file, line);
+    EXPECT_EQ(line, "INFO:    Setup of Engine for jobtype: MM_MD");
+
+    file.close();
+    ASSERT_TRUE(std::remove(fileName.c_str()) == 0);
 }

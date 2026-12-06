@@ -34,9 +34,12 @@
 #include <thread>
 
 #include "enums/qm.hpp"
+#include "hybridSettings.hpp"
 #include "orthorhombicBox.hpp"
 #include "settings.hpp"
+#include "unit_types.hpp"
 #include "units.hpp"
+#include "vector3d/vector3dClass.hpp"
 
 #if !defined(_WIN32)
 #include <sys/types.h>
@@ -48,14 +51,12 @@
 #endif
 
 #include "atom.hpp"
-#include "constants.hpp"
 #include "dftbplusRunner.hpp"
 #include "exceptions.hpp"
 #include "externalQMRunner.hpp"
 #include "fileSettings.hpp"
 #include "generalSettings.hpp"
 #include "hybridConfigurator.hpp"
-#include "hybridSettings.hpp"
 #include "molecule.hpp"
 #include "orcaRunner.hpp"
 #include "physicalData.hpp"
@@ -68,13 +69,13 @@
 
 namespace
 {
-    void writeFile(const std::string_view fileName, const std::string_view text)
+    void writeFile(std::string_view fileName, std::string_view text)
     {
         auto file = std::ofstream(std::string(fileName));
         file << text;
     }
 
-    std::string readFile(const std::string_view fileName)
+    std::string readFile(std::string_view fileName)
     {
         auto file   = std::ifstream(std::string(fileName));
         auto buffer = std::stringstream();
@@ -88,12 +89,17 @@ namespace
         explicit PeriodicDftbRunner(
             const QMSettings         &settings,
             const ExternalQMSettings &externalQMSettings
-        )
-            : QM::DFTBPlusRunner(settings, externalQMSettings)
-        {
-            _setPeriodicity(molsys::Periodicity::XYZ);
-        }
+        );
     };
+
+    PeriodicDftbRunner::PeriodicDftbRunner(
+        const QMSettings         &settings,
+        const ExternalQMSettings &externalQMSettings
+    )
+        : QM::DFTBPlusRunner(settings, externalQMSettings)
+    {
+        _setPeriodicity(molsys::Periodicity::XYZ);
+    }
 
     class ExternalQMRunnerHarness : public QM::ExternalQMRunner
     {
@@ -102,38 +108,56 @@ namespace
 
        public:
         using QM::ExternalQMRunner::ExternalQMRunner;
-        void _writeCoordsFile(const molsys::SimulationBox & /*simBox*/) override
-        {
-        }
+        void _writeCoordsFile(
+            const molsys::SimulationBox & /*simBox*/
+        ) override;
 
         void execute(
             const molsys::SimulationBox & /*simBox*/,
-            const FileSettings &fileSettings
-        ) override
-        {
-            _sawStaleResults =
-                std::filesystem::exists(fileSettings.getQMForcesTempFileName()
-                ) ||
-                std::filesystem::exists(fileSettings.getQMChargesTempFileName()
-                ) ||
-                std::filesystem::exists(
-                    fileSettings.getStressTensorTempFileName()
-                );
-
-            writeFile(fileSettings.getQMForcesTempFileName(), "0\n0 0 0\n");
-            writeFile(fileSettings.getQMChargesTempFileName(), "0\n");
-        }
+            const FileSettings &fileSettings,
+            const HybridSettings & /*hybridSettings*/
+        ) override;
 
         void runCommand(
-            const std::string_view command,
-            const std::string_view program
-        ) const
-        {
-            _executeCommand(command, program);
-        }
+            std::string_view command,
+            std::string_view program
+        ) const;
 
-        [[nodiscard]] bool sawStaleResults() const { return _sawStaleResults; }
+        [[nodiscard]] bool sawStaleResults() const;
     };
+
+    void ExternalQMRunnerHarness::
+        _writeCoordsFile(const molsys::SimulationBox & /*simBox*/)
+    {
+    }
+
+    void ExternalQMRunnerHarness::execute(
+        const molsys::SimulationBox & /*simBox*/,
+        const FileSettings &fileSettings,
+        const HybridSettings & /*hybridSettings*/
+    )
+    {
+        _sawStaleResults =
+            std::filesystem::exists(fileSettings.get_qmForcesTempFile()) ||
+            std::filesystem::exists(fileSettings.get_qmChargesTempFile()) ||
+            std::filesystem::exists(fileSettings.get_stressTensorTempFile());
+
+        writeFile(fileSettings.get_qmForcesTempFile(), "0\n0 0 0\n");
+        writeFile(fileSettings.get_qmChargesTempFile(), "0\n");
+    }
+
+    void ExternalQMRunnerHarness::runCommand(
+        std::string_view command,
+        std::string_view program
+    ) const
+    {
+        _executeCommand(command, program);
+    }
+
+    bool ExternalQMRunnerHarness::sawStaleResults() const
+    {
+        return _sawStaleResults;
+    }
 
     template <typename Runner>
     class CommandCaptureRunner : public Runner
@@ -144,20 +168,29 @@ namespace
        public:
         using Runner::Runner;
         [[nodiscard]]
-        const std::string &getCommand() const
-        {
-            return _command;
-        }
+        const std::string &getCommand() const;
 
        protected:
         void _executeCommand(
-            const std::string_view command,
-            const std::string_view /*program*/
-        ) const override
-        {
-            _command = command;
-        }
+            std::string_view command,
+            std::string_view program
+        ) const override;
     };
+
+    template <typename Runner>
+    const std::string &CommandCaptureRunner<Runner>::getCommand() const
+    {
+        return _command;
+    }
+
+    template <typename Runner>
+    void CommandCaptureRunner<Runner>::_executeCommand(
+        std::string_view command,
+        std::string_view /*program*/
+    ) const
+    {
+        _command = command;
+    }
 
 }   // namespace
 
@@ -172,9 +205,7 @@ class ExternalQMRunnerTest : public testing::Test
     std::unique_ptr<ExternalQMRunnerHarness> _runner;
     std::unique_ptr<QM::DFTBPlusRunner>      _dftbRunner;
 
-    JobType     _jobType;
     bool        _removeNetForce;
-    double      _timeLimit;
     std::string _dftbFile;
 
     static void _readForceFile(
@@ -182,126 +213,166 @@ class ExternalQMRunnerTest : public testing::Test
         physicalData::PhysicalData &physicalData,
         const QMSettings           &settings,
         const std::string          &forceFileName
-    )
-    {
-        QM::ExternalQMRunner::_readForceFile(
-            simulationBox,
-            physicalData,
-            settings,
-            forceFileName
-        );
-    }
+    );
 
     static void _readChargeFile(
         molsys::SimulationBox &simulationBox,
         const QMSettings      &settings,
         const std::string     &chargeFileName
-    )
-    {
-        QM::ExternalQMRunner::_readChargeFile(
-            simulationBox,
-            settings,
-            chargeFileName
-        );
-    }
+    );
 
     // the virtual hooks are private in the concrete runners, but protected in
     // the base class this fixture is a friend of -> call them through the base
     static void _writeCoordsFile(
         QM::ExternalQMRunner  &runner,
         molsys::SimulationBox &simulationBox
-    )
-    {
-        runner._writeCoordsFile(simulationBox);
-    }
+    );
 
     static void _writePointChargeFile(
         QM::ExternalQMRunner  &runner,
         molsys::SimulationBox &simulationBox,
         const std::string     &pointChargeFileName
-    )
-    {
-        runner._writePointChargeFile(simulationBox, pointChargeFileName);
-    }
+    );
 
     static void _readStressTensor(
         QM::ExternalQMRunner       &runner,
         molsys::Box                &box,
         physicalData::PhysicalData &physicalData,
         const std::string          &stressFileName
-    )
-    {
-        runner._readStressTensor(box, physicalData, stressFileName);
-    }
+    );
 
-    static void _setMoleculeChangedZone(const bool changed)
-    {
-        configurator::HybridConfigurator::_setMoleculeChangedZone(changed);
-    }
+    static void _setMoleculeChangedZone(bool changed);
 
-    void SetUp() override
-    {
-        _settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
-        _runner = std::make_unique<ExternalQMRunnerHarness>(
-            _settings.qmSettings,
-            _settings.externalQMSettings
-        );
-        _dftbRunner = std::make_unique<QM::DFTBPlusRunner>(
-            _settings.qmSettings,
-            _settings.externalQMSettings
-        );
-        _jobType        = settings::GeneralSettings::getJobtype();
-        _removeNetForce = _settings.qmSettings.getRemoveNetForce();
-        _originalPath   = std::filesystem::current_path();
+    void SetUp() override;
 
-        const auto stamp =
-            std::chrono::steady_clock::now().time_since_epoch().count();
-        _workPath = std::filesystem::temp_directory_path() /
-                    ("pq external qm; " + std::to_string(stamp));
-        ASSERT_TRUE(std::filesystem::create_directory(_workPath));
-        std::filesystem::current_path(_workPath);
-
-        _settings.qmSettings.setRemoveNetForceByUser(false);
-        _settings.qmSettings.setQMLoopTimeLimitByUser(0.0 * s);
-        settings::GeneralSettings::setJobtype(JobType::QM_MD);
-
-        auto atom = std::make_shared<molsys::Atom>();
-        atom->setName("H");
-        _simulationBox.addAtom(atom);
-
-        molsys::OrthorhombicBox orthoBox{{10.0, 10.0, 10.0}};
-        _simulationBox.setBox(orthoBox, false);
-    }
-
-    void TearDown() override
-    {
-        settings::GeneralSettings::setJobtype(_jobType);
-
-        std::filesystem::current_path(_originalPath);
-        std::error_code error;
-        std::filesystem::remove_all(_workPath, error);
-        EXPECT_FALSE(error);
-    }
+    void TearDown() override;
 
     std::filesystem::path _configureQuotedScript(
         ExternalQMSettings &externalQMSettings
-    ) const
-    {
-        const auto scriptDirectory =
-            _workPath / "working path; $(touch qm-injected)";
-        std::filesystem::create_directory(scriptDirectory);
-
-        const auto *const scriptName = "runner's script; touch qm-injected; #";
-
-        const auto scriptFile = scriptDirectory / scriptName;
-        writeFile(scriptFile.string(), "");
-
-        externalQMSettings.setQMScriptFullPathByUser(scriptFile.string());
-        externalQMSettings.finalize();
-
-        return scriptFile;
-    }
+    ) const;
 };
+
+void ExternalQMRunnerTest::_readForceFile(
+    molsys::SimulationBox      &simulationBox,
+    physicalData::PhysicalData &physicalData,
+    const QMSettings           &settings,
+    const std::string          &forceFileName
+)
+{
+    QM::ExternalQMRunner::_readForceFile(
+        simulationBox,
+        physicalData,
+        settings,
+        forceFileName
+    );
+}
+
+void ExternalQMRunnerTest::_readChargeFile(
+    molsys::SimulationBox &simulationBox,
+    const QMSettings      &settings,
+    const std::string     &chargeFileName
+)
+{
+    QM::ExternalQMRunner::_readChargeFile(
+        simulationBox,
+        settings,
+        chargeFileName
+    );
+}
+
+void ExternalQMRunnerTest::_writeCoordsFile(
+    QM::ExternalQMRunner  &runner,
+    molsys::SimulationBox &simulationBox
+)
+{
+    runner._writeCoordsFile(simulationBox);
+}
+
+void ExternalQMRunnerTest::_writePointChargeFile(
+    QM::ExternalQMRunner  &runner,
+    molsys::SimulationBox &simulationBox,
+    const std::string     &pointChargeFileName
+)
+{
+    runner._writePointChargeFile(simulationBox, pointChargeFileName);
+}
+
+void ExternalQMRunnerTest::_readStressTensor(
+    QM::ExternalQMRunner       &runner,
+    molsys::Box                &box,
+    physicalData::PhysicalData &physicalData,
+    const std::string          &stressFileName
+)
+{
+    runner._readStressTensor(box, physicalData, stressFileName);
+}
+
+void ExternalQMRunnerTest::_setMoleculeChangedZone(bool changed)
+{
+    configurator::HybridConfigurator::_setMoleculeChangedZone(changed);
+}
+
+void ExternalQMRunnerTest::SetUp()
+{
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
+    _runner = std::make_unique<ExternalQMRunnerHarness>(
+        _settings.qmSettings,
+        _settings.externalQMSettings
+    );
+    _dftbRunner = std::make_unique<QM::DFTBPlusRunner>(
+        _settings.qmSettings,
+        _settings.externalQMSettings
+    );
+    _removeNetForce = _settings.qmSettings.get_removeNetForce();
+    _originalPath   = std::filesystem::current_path();
+
+    const auto stamp =
+        std::chrono::steady_clock::now().time_since_epoch().count();
+    _workPath = std::filesystem::temp_directory_path() /
+                ("pq external qm; " + std::to_string(stamp));
+    ASSERT_TRUE(std::filesystem::create_directory(_workPath));
+    std::filesystem::current_path(_workPath);
+
+    _settings.qmSettings.set_removeNetForceByUser(false);
+    _settings.qmSettings.set_qmLoopTimeLimitByUser(0.0 * s);
+    _settings.generalSettings.setJobtypeByUser(JobType::QM_MD);
+
+    auto atom = std::make_shared<molsys::Atom>();
+    atom->setName("H");
+    _simulationBox.addAtom(atom);
+
+    molsys::OrthorhombicBox orthoBox{
+        {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+    };
+    _simulationBox.setBox(orthoBox, false);
+}
+
+void ExternalQMRunnerTest::TearDown()
+{
+    std::filesystem::current_path(_originalPath);
+    std::error_code error;
+    std::filesystem::remove_all(_workPath, error);
+    EXPECT_FALSE(error);
+}
+
+std::filesystem::path ExternalQMRunnerTest::_configureQuotedScript(
+    ExternalQMSettings &externalQMSettings
+) const
+{
+    const auto scriptDirectory =
+        _workPath / "working path; $(touch qm-injected)";
+    std::filesystem::create_directory(scriptDirectory);
+
+    const auto *const scriptName = "runner's script; touch qm-injected; #";
+
+    const auto scriptFile = scriptDirectory / scriptName;
+    writeFile(scriptFile.string(), "");
+
+    externalQMSettings.set_qmScriptFullPathByUser(scriptFile.string());
+    externalQMSettings.finalize();
+
+    return scriptFile;
+}
 
 TEST_F(ExternalQMRunnerTest, propagatesCommandFailure)
 {
@@ -336,24 +407,24 @@ TEST_F(ExternalQMRunnerTest, propagatesCommandFailure)
 TEST_F(ExternalQMRunnerTest, quotesDftbCommandArguments)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     auto runner = CommandCaptureRunner<QM::DFTBPlusRunner>(
         settings.qmSettings,
         settings.externalQMSettings
     );
     const auto path      = _configureQuotedScript(settings.externalQMSettings);
     const auto inputFile = std::string("input file; touch qm-injected");
-    settings.fileSettings.setDFTBFileNameByUser(inputFile);
+    settings.fileSettings.set_dftbFileByUser(inputFile);
 
-    runner.execute(_simulationBox, settings.fileSettings);
+    const HybridSettings hybridSettings;
+    runner.execute(_simulationBox, settings.fileSettings, hybridSettings);
 
     EXPECT_EQ(
         std::format(
             "{} 0 0 0 {} {}",
             utilities::shellQuote(path.string()),
             utilities::shellQuote(inputFile),
-            utilities::shellQuote(settings.fileSettings.getPointChargeFileName()
-            )
+            utilities::shellQuote(settings.fileSettings.get_pointChargeFile())
         ),
         runner.getCommand()
     );
@@ -363,14 +434,15 @@ TEST_F(ExternalQMRunnerTest, quotesDftbCommandArguments)
 TEST_F(ExternalQMRunnerTest, quotesPyscfCommandArguments)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::PYSCF);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
     auto runner = CommandCaptureRunner<QM::PySCFRunner>(
         settings.qmSettings,
         settings.externalQMSettings
     );
     const auto path = _configureQuotedScript(settings.externalQMSettings);
 
-    runner.execute(_simulationBox, settings.fileSettings);
+    const HybridSettings hybridSettings;
+    runner.execute(_simulationBox, settings.fileSettings, hybridSettings);
 
     EXPECT_EQ(
         std::format(
@@ -386,22 +458,22 @@ TEST_F(ExternalQMRunnerTest, quotesPyscfCommandArguments)
 TEST_F(ExternalQMRunnerTest, quotesTurbomoleCommandArguments)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     auto runner = CommandCaptureRunner<QM::TurbomoleRunner>(
         settings.qmSettings,
         settings.externalQMSettings
     );
     const auto path = _configureQuotedScript(settings.externalQMSettings);
 
-    runner.execute(_simulationBox, settings.fileSettings);
+    const HybridSettings hybridSettings;
+    runner.execute(_simulationBox, settings.fileSettings, hybridSettings);
 
     EXPECT_EQ(
         std::format(
             "{} 0 1 0 {} {}",
             utilities::shellQuote(path.string()),
-            utilities::shellQuote(settings.fileSettings.getTMFileName()),
-            utilities::shellQuote(settings.fileSettings.getPointChargeFileName()
-            )
+            utilities::shellQuote(settings.fileSettings.get_tmFile()),
+            utilities::shellQuote(settings.fileSettings.get_pointChargeFile())
         ),
         runner.getCommand()
     );
@@ -410,36 +482,37 @@ TEST_F(ExternalQMRunnerTest, quotesTurbomoleCommandArguments)
 
 TEST_F(ExternalQMRunnerTest, removesStaleResultsBeforeExecution)
 {
-    writeFile(_settings.fileSettings.getQMForcesTempFileName(), "stale");
-    writeFile(_settings.fileSettings.getQMChargesTempFileName(), "stale");
-    writeFile(_settings.fileSettings.getStressTensorTempFileName(), "stale");
+    writeFile(_settings.fileSettings.get_qmForcesTempFile(), "stale");
+    writeFile(_settings.fileSettings.get_qmChargesTempFile(), "stale");
+    writeFile(_settings.fileSettings.get_stressTensorTempFile(), "stale");
 
+    const HybridSettings hybridSettings;
     EXPECT_NO_THROW(_runner->run(
         _simulationBox,
         _physicalData,
         molsys::Periodicity::NON_PERIODIC,
-        _settings.fileSettings
+        _settings.fileSettings,
+        hybridSettings
     ));
     EXPECT_FALSE(_runner->sawStaleResults());
     EXPECT_FALSE(
-        std::filesystem::exists(
-            _settings.fileSettings.getStressTensorTempFileName()
-        )
+        std::filesystem::exists(_settings.fileSettings.get_stressTensorTempFile(
+        ))
     );
 }
 
 TEST_F(ExternalQMRunnerTest, rejectsIncompleteForces)
 {
-    writeFile(_settings.fileSettings.getQMForcesTempFileName(), "0\n0 0\n");
+    writeFile(_settings.fileSettings.get_qmForcesTempFile(), "0\n0 0\n");
 
     QMSettings settings;
-    settings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     EXPECT_THROW_MSG(
         _readForceFile(
             _simulationBox,
             _physicalData,
             settings,
-            _settings.fileSettings.getQMForcesTempFileName()
+            _settings.fileSettings.get_qmForcesTempFile()
         ),
         exc::QMRunnerException,
         "Incomplete DFTBPLUS force file \"qm_forces\""
@@ -448,16 +521,16 @@ TEST_F(ExternalQMRunnerTest, rejectsIncompleteForces)
 
 TEST_F(ExternalQMRunnerTest, rejectsNonFiniteForces)
 {
-    writeFile(_settings.fileSettings.getQMForcesTempFileName(), "0\nnan 0 0\n");
+    writeFile(_settings.fileSettings.get_qmForcesTempFile(), "0\nnan 0 0\n");
 
     QMSettings settings;
-    settings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     EXPECT_THROW_MSG(
         _readForceFile(
             _simulationBox,
             _physicalData,
             settings,
-            _settings.fileSettings.getQMForcesTempFileName()
+            _settings.fileSettings.get_qmForcesTempFile()
         ),
         exc::QMRunnerException,
         "Incomplete DFTBPLUS force file \"qm_forces\""
@@ -470,15 +543,15 @@ TEST_F(ExternalQMRunnerTest, rejectsIncompleteCharges)
     atom->setName("H");
     _simulationBox.addAtom(atom);
 
-    writeFile(_settings.fileSettings.getQMChargesTempFileName(), "0\n");
+    writeFile(_settings.fileSettings.get_qmChargesTempFile(), "0\n");
 
     QMSettings settings;
-    settings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     EXPECT_THROW_MSG(
         _readChargeFile(
             _simulationBox,
             settings,
-            _settings.fileSettings.getQMChargesTempFileName()
+            _settings.fileSettings.get_qmChargesTempFile()
         ),
         exc::QMRunnerException,
         "Incomplete DFTBPLUS charge file \"qm_charges\""
@@ -487,15 +560,15 @@ TEST_F(ExternalQMRunnerTest, rejectsIncompleteCharges)
 
 TEST_F(ExternalQMRunnerTest, rejectsNonFiniteCharges)
 {
-    writeFile(_settings.fileSettings.getQMChargesTempFileName(), "nan\n");
+    writeFile(_settings.fileSettings.get_qmChargesTempFile(), "nan\n");
 
     QMSettings settings;
-    settings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     EXPECT_THROW_MSG(
         _readChargeFile(
             _simulationBox,
             settings,
-            _settings.fileSettings.getQMChargesTempFileName()
+            _settings.fileSettings.get_qmChargesTempFile()
         ),
         exc::QMRunnerException,
         "Incomplete DFTBPLUS charge file \"qm_charges\""
@@ -504,7 +577,7 @@ TEST_F(ExternalQMRunnerTest, rejectsNonFiniteCharges)
 
 TEST_F(ExternalQMRunnerTest, rejectsIncompleteStressTensor)
 {
-    const auto &fileName = _settings.fileSettings.getStressTensorTempFileName();
+    const auto &fileName = _settings.fileSettings.get_stressTensorTempFile();
     writeFile(fileName, "0 0 0\n0 0 0\n");
 
     EXPECT_THROW_MSG(
@@ -522,7 +595,7 @@ TEST_F(ExternalQMRunnerTest, rejectsIncompleteStressTensor)
 TEST_F(ExternalQMRunnerTest, rejectsNonFiniteStressTensor)
 {
     writeFile(
-        _settings.fileSettings.getStressTensorTempFileName(),
+        _settings.fileSettings.get_stressTensorTempFile(),
         "nan 0 0\n0 0 0\n0 0 0\n"
     );
 
@@ -531,7 +604,7 @@ TEST_F(ExternalQMRunnerTest, rejectsNonFiniteStressTensor)
             *_dftbRunner,
             _simulationBox.getBox(),
             _physicalData,
-            _settings.fileSettings.getStressTensorTempFileName()
+            _settings.fileSettings.get_stressTensorTempFile()
         ),
         exc::QMRunnerException,
         "Incomplete DFTBPLUS stress tensor \"stress_tensor\""
@@ -540,12 +613,17 @@ TEST_F(ExternalQMRunnerTest, rejectsNonFiniteStressTensor)
 
 TEST_F(ExternalQMRunnerTest, rejectsUniaxialPeriodicity)
 {
+    const HybridSettings hybridSettings;
     EXPECT_THROW_MSG(
         _runner->run(
+
             _simulationBox,
+
             _physicalData,
+
             molsys::Periodicity::X,
-            _settings.fileSettings
+            _settings.fileSettings,
+            hybridSettings
         ),
         exc::QMRunnerException,
         "External QM runners only available for non- and 3D-periodic "
@@ -555,12 +633,17 @@ TEST_F(ExternalQMRunnerTest, rejectsUniaxialPeriodicity)
 
 TEST_F(ExternalQMRunnerTest, rejectsBiaxialPeriodicity)
 {
+    const HybridSettings hybridSettings;
     EXPECT_THROW_MSG(
         _runner->run(
+
             _simulationBox,
+
             _physicalData,
+
             molsys::Periodicity::XY,
-            _settings.fileSettings
+            _settings.fileSettings,
+            hybridSettings
         ),
         exc::QMRunnerException,
         "External QM runners only available for non- and 3D-periodic "
@@ -571,13 +654,15 @@ TEST_F(ExternalQMRunnerTest, rejectsBiaxialPeriodicity)
 TEST_F(ExternalQMRunnerTest, dftbExecuteRejectsMissingScript)
 {
     const auto scriptDirectory = (_workPath / "no-such-directory").string();
-    _settings.externalQMSettings.setQMScriptFullPathByUser(
+    _settings.externalQMSettings.set_qmScriptFullPathByUser(
         scriptDirectory + "/this-script-does-not-exist.sh"
     );
     _settings.externalQMSettings.finalize();
 
+    const HybridSettings hybridSettings;
     EXPECT_THROW_MSG(
-        _dftbRunner->execute(_simulationBox, _settings.fileSettings),
+        _dftbRunner
+            ->execute(_simulationBox, _settings.fileSettings, hybridSettings),
         exc::InputFileException,
         std::format(
             "DFTB+ script file \"{}/this-script-does-not-exist.sh\" does "
@@ -592,16 +677,17 @@ TEST_F(ExternalQMRunnerTest, pyscfExecuteRejectsMissingScript)
     const auto scriptDirectory = (_workPath / "no-such-directory").string();
 
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::PYSCF);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
     auto runner =
         QM::PySCFRunner(settings.qmSettings, settings.externalQMSettings);
-    settings.externalQMSettings.setQMScriptFullPathByUser(
+    settings.externalQMSettings.set_qmScriptFullPathByUser(
         scriptDirectory + "/this-script-does-not-exist.py"
     );
     settings.externalQMSettings.finalize();
 
+    const HybridSettings hybridSettings;
     EXPECT_THROW_MSG(
-        runner.execute(_simulationBox, settings.fileSettings),
+        runner.execute(_simulationBox, settings.fileSettings, hybridSettings),
         exc::InputFileException,
         std::format(
             "PySCF script file \"{}/this-script-does-not-exist.py\" does "
@@ -616,16 +702,17 @@ TEST_F(ExternalQMRunnerTest, turbomoleExecuteRejectsMissingScript)
     const auto scriptDirectory = (_workPath / "no-such-directory").string();
 
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     auto runner =
         QM::TurbomoleRunner(settings.qmSettings, settings.externalQMSettings);
-    settings.externalQMSettings.setQMScriptFullPathByUser(
+    settings.externalQMSettings.set_qmScriptFullPathByUser(
         scriptDirectory + "/this-script-does-not-exist.sh"
     );
     settings.externalQMSettings.finalize();
 
+    const HybridSettings hybridSettings;
     EXPECT_THROW_MSG(
-        runner.execute(_simulationBox, settings.fileSettings),
+        runner.execute(_simulationBox, settings.fileSettings, hybridSettings),
         exc::InputFileException,
         std::format(
             "Turbomole script file \"{}/this-script-does-not-exist.sh\" "
@@ -665,9 +752,9 @@ namespace
         {
             return std::format(
                 "{:16.12f}\t{:16.12f}\t{:16.12f}\t{:16.12f}\n",
-                x * ANGSTROM_TO_BOHR,
-                y * ANGSTROM_TO_BOHR,
-                z * ANGSTROM_TO_BOHR,
+                (x * angstrom).numerical_value_in(bohr),
+                (y * angstrom).numerical_value_in(bohr),
+                (z * angstrom).numerical_value_in(bohr),
                 charge
             );
         };
@@ -679,58 +766,93 @@ namespace
 class QMWriterTest : public ExternalQMRunnerTest
 {
    protected:
-    void SetUp() override
-    {
-        ExternalQMRunnerTest::SetUp();
+    void SetUp() override;
 
-        // the fixture's atom "H" sits at the origin; add an O and a second H
-        _addAtom("O", {1.5, 2.25, -3.0});
-        _addAtom("H", {0.5, 0.5, 0.5});
-
-        molsys::OrthorhombicBox orthoBox{{10.0, 12.0, 14.0}};
-        _simulationBox.setBox(orthoBox, false);
-    }
-
-    void _addAtom(const std::string &name, const linalg::Vec3D &position)
-    {
-        auto atom = std::make_shared<molsys::Atom>();
-        atom->setName(name);
-        atom->setPosition(position);
-        _simulationBox.addAtom(atom);
-    }
+    void _addAtom(const std::string &name, const Pos3D &position);
 
     void _addMolecule(
-        const molsys::HybridZone zone,
-        const bool               active,
-        const linalg::Vec3D     &position,
-        const double             charge
-    )
-    {
-        auto atom = std::make_shared<molsys::Atom>();
-        atom->setName("X");
-        atom->setPosition(position);
-        atom->setPartialCharge(charge);
+        molsys::HybridZone zone,
+        bool               active,
+        const Pos3D       &position,
+        const Charge      &charge
+    );
 
-        auto molecule = molsys::Molecule();
-        molecule.addAtom(atom);
-        molecule.setHybridZone(zone);
-
-        if (!active)
-            molecule.deactivateMolecule();
-
-        _simulationBox.addMolecule(molecule);
-    }
-
-    void _addPointChargeMolecules()
-    {
-        using enum molsys::HybridZone;
-
-        _addMolecule(SMOOTHING, false, {1.0, 2.0, 3.0}, 0.5);
-        _addMolecule(POINT_CHARGE, false, {4.0, 5.0, 6.0}, -0.8);
-        _addMolecule(OUTER, false, {7.0, 8.0, 9.0}, 0.1);
-        _addMolecule(POINT_CHARGE, true, {1.0, 1.0, 1.0}, 0.3);
-    }
+    void _addPointChargeMolecules();
 };
+
+void QMWriterTest::SetUp()
+{
+    ExternalQMRunnerTest::SetUp();
+
+    // the fixture's atom "H" sits at the origin; add an O and a second H
+    _addAtom("O", linalg::Vec3D{1.5, 2.25, -3.0} * angstrom);
+    _addAtom("H", linalg::Vec3D{0.5, 0.5, 0.5} * angstrom);
+
+    molsys::OrthorhombicBox orthoBox{
+        {10.0 * angstrom, 12.0 * angstrom, 14.0 * angstrom}
+    };
+    _simulationBox.setBox(orthoBox, false);
+}
+
+void QMWriterTest::_addAtom(const std::string &name, const Pos3D &position)
+{
+    auto atom = std::make_shared<molsys::Atom>();
+    atom->setName(name);
+    atom->setPosition(position);
+    _simulationBox.addAtom(atom);
+}
+
+void QMWriterTest::_addMolecule(
+    molsys::HybridZone zone,
+    bool               active,
+    const Pos3D       &position,
+    const Charge      &charge
+)
+{
+    auto atom = std::make_shared<molsys::Atom>();
+    atom->setName("X");
+    atom->setPosition(position);
+    atom->setPartialCharge(charge);
+
+    auto molecule = molsys::Molecule();
+    molecule.addAtom(atom);
+    molecule.setHybridZone(zone);
+
+    if (!active)
+        molecule.deactivateMolecule();
+
+    _simulationBox.addMolecule(molecule);
+}
+
+void QMWriterTest::_addPointChargeMolecules()
+{
+    using enum molsys::HybridZone;
+
+    _addMolecule(
+        SMOOTHING,
+        false,
+        linalg::Vec3D{1.0, 2.0, 3.0} * angstrom,
+        0.5 * elementary_charge
+    );
+    _addMolecule(
+        POINT_CHARGE,
+        false,
+        linalg::Vec3D{4.0, 5.0, 6.0} * angstrom,
+        -0.8 * elementary_charge
+    );
+    _addMolecule(
+        OUTER,
+        false,
+        linalg::Vec3D{7.0, 8.0, 9.0} * angstrom,
+        0.1 * elementary_charge
+    );
+    _addMolecule(
+        POINT_CHARGE,
+        true,
+        linalg::Vec3D{1.0, 1.0, 1.0} * angstrom,
+        0.3 * elementary_charge
+    );
+}
 
 TEST_F(QMWriterTest, dftbCoordsOfAnIsolatedSystemUseTheClusterFlag)
 {
@@ -742,7 +864,7 @@ TEST_F(QMWriterTest, dftbCoordsOfAnIsolatedSystemUseTheClusterFlag)
 TEST_F(QMWriterTest, dftbCoordsOfAPeriodicSystemAppendTheCell)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     auto runner =
         PeriodicDftbRunner(settings.qmSettings, settings.externalQMSettings);
 
@@ -760,61 +882,68 @@ TEST_F(QMWriterTest, dftbPointChargesAreOnlyTheInactiveSmoothingAndPointCharge)
     _writePointChargeFile(
         *_dftbRunner,
         _simulationBox,
-        _settings.fileSettings.getPointChargeFileName()
+        _settings.fileSettings.get_pointChargeFile()
     );
 
     EXPECT_EQ(
         POINT_CHARGES,
-        readFile(_settings.fileSettings.getPointChargeFileName())
+        readFile(_settings.fileSettings.get_pointChargeFile())
     );
 }
 
 TEST_F(QMWriterTest, dftbWithoutPointChargesLeavesNoFile)
 {
-    _addMolecule(molsys::HybridZone::OUTER, false, {7.0, 8.0, 9.0}, 0.1);
+    _addMolecule(
+        molsys::HybridZone::OUTER,
+        false,
+        linalg::Vec3D{7.0, 8.0, 9.0} * angstrom,
+        0.1 * elementary_charge
+    );
 
     _writePointChargeFile(
         *_dftbRunner,
         _simulationBox,
-        _settings.fileSettings.getPointChargeFileName()
+        _settings.fileSettings.get_pointChargeFile()
     );
 
     EXPECT_FALSE(
-        std::filesystem::exists(_settings.fileSettings.getPointChargeFileName())
+        std::filesystem::exists(_settings.fileSettings.get_pointChargeFile())
     );
 }
 
 TEST_F(QMWriterTest, dftbEnablesPointChargesOnlyForTheExecutionThatWroteThem)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::DFTBPLUS);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     auto runner = CommandCaptureRunner<QM::DFTBPlusRunner>(
         settings.qmSettings,
         settings.externalQMSettings
     );
     const auto path = _configureQuotedScript(settings.externalQMSettings);
     const auto suffix =
-        [fileSettings = settings.fileSettings](const int usePointCharges)
+        [fileSettings = settings.fileSettings](int usePointCharges)
     {
         return std::format(
             " {} {} {}",
             usePointCharges,
-            utilities::shellQuote(fileSettings.getDFTBFileName()),
-            utilities::shellQuote(fileSettings.getPointChargeFileName())
+            utilities::shellQuote(fileSettings.get_dftbFile()),
+            utilities::shellQuote(fileSettings.get_pointChargeFile())
         );
     };
 
     _addPointChargeMolecules();
+
+    const HybridSettings hybridSettings;
     _writePointChargeFile(
         runner,
         _simulationBox,
-        settings.fileSettings.getPointChargeFileName()
+        settings.fileSettings.get_pointChargeFile()
     );
-    runner.execute(_simulationBox, settings.fileSettings);
+    runner.execute(_simulationBox, settings.fileSettings, hybridSettings);
     EXPECT_TRUE(runner.getCommand().ends_with(suffix(1)))
         << runner.getCommand();
 
-    runner.execute(_simulationBox, settings.fileSettings);
+    runner.execute(_simulationBox, settings.fileSettings, hybridSettings);
     EXPECT_TRUE(runner.getCommand().ends_with(suffix(0)))
         << runner.getCommand();
     EXPECT_TRUE(
@@ -825,22 +954,19 @@ TEST_F(QMWriterTest, dftbEnablesPointChargesOnlyForTheExecutionThatWroteThem)
 TEST_F(QMWriterTest, turbomoleCoordsAreInBohr)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     auto runner =
         QM::TurbomoleRunner(settings.qmSettings, settings.externalQMSettings);
 
     _writeCoordsFile(runner, _simulationBox);
 
-    const auto line = [](const double       x,
-                         const double       y,
-                         const double       z,
-                         const std::string &name)
+    const auto line = [](double x, double y, double z, const std::string &name)
     {
         return std::format(
             "   {:16.12f}   {:16.12f}   {:16.12f}   {}\n",
-            x * ANGSTROM_TO_BOHR,
-            y * ANGSTROM_TO_BOHR,
-            z * ANGSTROM_TO_BOHR,
+            (x * angstrom).numerical_value_in(bohr),
+            (y * angstrom).numerical_value_in(bohr),
+            (z * angstrom).numerical_value_in(bohr),
             name
         );
     };
@@ -855,7 +981,7 @@ TEST_F(QMWriterTest, turbomoleCoordsAreInBohr)
 TEST_F(QMWriterTest, turbomolePointChargesAreInBohrAndOnlyTheOuterShells)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     auto runner =
         QM::TurbomoleRunner(settings.qmSettings, settings.externalQMSettings);
     _addPointChargeMolecules();
@@ -863,37 +989,37 @@ TEST_F(QMWriterTest, turbomolePointChargesAreInBohrAndOnlyTheOuterShells)
     _writePointChargeFile(
         runner,
         _simulationBox,
-        _settings.fileSettings.getPointChargeFileName()
+        _settings.fileSettings.get_pointChargeFile()
     );
 
     EXPECT_EQ(
         expectedTurbomolePointCharges(),
-        readFile(_settings.fileSettings.getPointChargeFileName())
+        readFile(_settings.fileSettings.get_pointChargeFile())
     );
 }
 
 TEST_F(QMWriterTest, turbomoleWithoutPointChargesLeavesNoFile)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     auto runner =
         QM::TurbomoleRunner(settings.qmSettings, settings.externalQMSettings);
 
     _writePointChargeFile(
         runner,
         _simulationBox,
-        _settings.fileSettings.getPointChargeFileName()
+        _settings.fileSettings.get_pointChargeFile()
     );
 
     EXPECT_FALSE(
-        std::filesystem::exists(_settings.fileSettings.getPointChargeFileName())
+        std::filesystem::exists(_settings.fileSettings.get_pointChargeFile())
     );
 }
 
 TEST_F(QMWriterTest, pyscfCoordsAreAnXyzFile)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::PYSCF);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
     auto runner =
         QM::PySCFRunner(settings.qmSettings, settings.externalQMSettings);
 
@@ -915,55 +1041,85 @@ namespace
     {
        public:
         using QM::ExternalQMRunner::ExternalQMRunner;
-        void _writeCoordsFile(const molsys::SimulationBox & /*simBox*/) override
-        {
-        }
+        void _writeCoordsFile(
+            const molsys::SimulationBox & /*simBox*/
+        ) override;
 
         void execute(
             const molsys::SimulationBox & /*simBox*/,
             const FileSettings & /*fileSettings*/
-        ) override
-        {
-            _executeCommand("sleep 3 && touch qm-finished", "External QM");
-        }
+            ,
+            const HybridSettings & /*hybridSettings*/
+        ) override;
     };
+
+    void SlowExternalQMRunner::
+        _writeCoordsFile(const molsys::SimulationBox & /*simBox*/)
+    {
+    }
+
+    void SlowExternalQMRunner::execute(
+        const molsys::SimulationBox & /*simBox*/,
+        const FileSettings & /*fileSettings*/
+        ,
+        const HybridSettings & /*hybridSettings*/
+    )
+    {
+        _executeCommand("sleep 3 && touch qm-finished", "External QM");
+    }
 
     class InterruptibleQMRunner : public QM::ExternalQMRunner
     {
        public:
         using QM::ExternalQMRunner::ExternalQMRunner;
-        void _writeCoordsFile(const molsys::SimulationBox & /*simBox*/) override
-        {
-        }
+        void _writeCoordsFile(
+            const molsys::SimulationBox & /*simBox*/
+        ) override;
         void execute(
             const molsys::SimulationBox & /*simBox*/,
-            const FileSettings & /*fileSettings*/
-        ) override
-        {
-        }
+            const FileSettings & /*fileSettings*/,
+            const HybridSettings & /*hybridSettings*/
+        ) override;
 
-        void runCommand(const std::string_view command) const
-        {
-            _executeCommand(command, "External QM");
-        }
+        void runCommand(std::string_view command) const;
     };
+
+    void InterruptibleQMRunner::
+        _writeCoordsFile(const molsys::SimulationBox & /*simBox*/)
+    {
+    }
+
+    void InterruptibleQMRunner::execute(
+        const molsys::SimulationBox & /*simBox*/,
+        const FileSettings & /*fileSettings*/,
+        const HybridSettings & /*hybridSettings*/
+    )
+    {
+    }
+
+    void InterruptibleQMRunner::runCommand(std::string_view command) const
+    {
+        _executeCommand(command, "External QM");
+    }
 }   // namespace
 
 TEST_F(ExternalQMRunnerTest, timeoutThrowsAndStopsTheQMProcess)
 {
     Settings settings;
-    settings.qmSettings.setQMLoopTimeLimitByUser(1.0 * s);
-    settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+    settings.qmSettings.set_qmLoopTimeLimitByUser(1.0 * s);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     auto runner =
         SlowExternalQMRunner{settings.qmSettings, settings.externalQMSettings};
 
     try
     {
+        const HybridSettings hybridSettings;
         runner.run(
             _simulationBox,
             _physicalData,
             molsys::Periodicity::NON_PERIODIC,
-            settings.fileSettings
+            settings.fileSettings,
+            hybridSettings
         );
         FAIL() << "Expected the QM timeout to throw";
     }
@@ -981,7 +1137,7 @@ TEST_F(ExternalQMRunnerTest, interruptStopsTheQMProcessAndPQ)
     const auto runAndInterrupt = []
     {
         Settings settings;
-        settings.qmSettings.setQMMethodByUser(QMMethod::TURBOMOLE);
+        settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
 
         auto interrupt = std::jthread{
             []
@@ -1013,7 +1169,7 @@ TEST_F(ExternalQMRunnerTest, interruptStopsTheQMProcessAndPQ)
 TEST_F(QMWriterTest, orcaCoordsAreXyzInAngstrom)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::ORCA);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ORCA);
     auto runner =
         QM::OrcaRunner(settings.qmSettings, settings.externalQMSettings);
     _writeCoordsFile(runner, _simulationBox);
@@ -1028,55 +1184,54 @@ TEST_F(QMWriterTest, orcaCoordsAreXyzInAngstrom)
 TEST_F(QMWriterTest, orcaWritesCountChargeAndPositionOnlyForInactiveShells)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::ORCA);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ORCA);
     auto runner =
         QM::OrcaRunner(settings.qmSettings, settings.externalQMSettings);
     _addPointChargeMolecules();
     _writePointChargeFile(
         runner,
         _simulationBox,
-        settings.fileSettings.getPointChargeFileName()
+        settings.fileSettings.get_pointChargeFile()
     );
     EXPECT_EQ(
         "2\n0.500000000000 1.000000000000 2.000000000000 3.000000000000\n"
         "-0.800000000000 4.000000000000 5.000000000000 6.000000000000\n",
-        readFile(settings.fileSettings.getPointChargeFileName())
+        readFile(settings.fileSettings.get_pointChargeFile())
     );
 }
 
 TEST_F(QMWriterTest, orcaRemovesStalePointChargesWhenTheShellBecomesEmpty)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::ORCA);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ORCA);
     auto runner =
         QM::OrcaRunner(settings.qmSettings, settings.externalQMSettings);
-    writeFile(settings.fileSettings.getPointChargeFileName(), "stale");
+    writeFile(settings.fileSettings.get_pointChargeFile(), "stale");
     _writePointChargeFile(
         runner,
         _simulationBox,
-        settings.fileSettings.getPointChargeFileName()
+        settings.fileSettings.get_pointChargeFile()
     );
     EXPECT_FALSE(
-        std::filesystem::exists(settings.fileSettings.getPointChargeFileName())
+        std::filesystem::exists(settings.fileSettings.get_pointChargeFile())
     );
 }
 
 TEST_F(ExternalQMRunnerTest, orcaQuotesArgumentsAndResetsOnlyWhenRequired)
 {
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::ORCA);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ORCA);
     auto runner = CommandCaptureRunner<QM::OrcaRunner>(
         settings.qmSettings,
         settings.externalQMSettings
     );
-    const auto path      = _configureQuotedScript(settings.externalQMSettings);
-    const auto smoothing = settings::HybridSettings::getSmoothingMethod();
+    const auto path = _configureQuotedScript(settings.externalQMSettings);
     const auto changed =
         configurator::HybridConfigurator::getMoleculeChangedZone();
-    settings.fileSettings.setOrcaFileNameByUser(
+    settings.fileSettings.set_orcaFileByUser(
         "template's name; touch qm-injected"
     );
-    settings::HybridSettings::setSmoothingMethod(SmoothingMethod::HOTSPOT);
+    settings.hybridSettings.set_smoothingByUser(SmoothingMethod::HOTSPOT);
     _setMoleculeChangedZone(false);
     const auto expected = [&](int reset)
     {
@@ -1084,24 +1239,38 @@ TEST_F(ExternalQMRunnerTest, orcaQuotesArgumentsAndResetsOnlyWhenRequired)
             "{} 0 {} 0 {} {}",
             utilities::shellQuote(path.string()),
             reset,
-            utilities::shellQuote(settings.fileSettings.getOrcaFileName()),
-            utilities::shellQuote(settings.fileSettings.getPointChargeFileName()
-            )
+            utilities::shellQuote(settings.fileSettings.get_orcaFile()),
+            utilities::shellQuote(settings.fileSettings.get_pointChargeFile())
         );
     };
-    runner.execute(_simulationBox, settings.fileSettings);
+    runner.execute(
+        _simulationBox,
+        settings.fileSettings,
+        settings.hybridSettings
+    );
     EXPECT_EQ(expected(1), runner.getCommand());
-    runner.execute(_simulationBox, settings.fileSettings);
+    runner.execute(
+        _simulationBox,
+        settings.fileSettings,
+        settings.hybridSettings
+    );
     EXPECT_EQ(expected(0), runner.getCommand());
     _setMoleculeChangedZone(true);
-    runner.execute(_simulationBox, settings.fileSettings);
+    runner.execute(
+        _simulationBox,
+        settings.fileSettings,
+        settings.hybridSettings
+    );
     EXPECT_EQ(expected(1), runner.getCommand());
     _setMoleculeChangedZone(false);
-    settings::HybridSettings::setSmoothingMethod(SmoothingMethod::EXACT);
-    runner.execute(_simulationBox, settings.fileSettings);
+    settings.hybridSettings.set_smoothingByUser(SmoothingMethod::EXACT);
+    runner.execute(
+        _simulationBox,
+        settings.fileSettings,
+        settings.hybridSettings
+    );
     EXPECT_EQ(expected(1), runner.getCommand());
     EXPECT_FALSE(std::filesystem::exists(_workPath / "qm-injected"));
-    settings::HybridSettings::setSmoothingMethod(smoothing);
     _setMoleculeChangedZone(changed);
 }
 
@@ -1110,16 +1279,20 @@ TEST_F(ExternalQMRunnerTest, orcaRejectsMissingScript)
     const auto scriptDirectory = (_workPath / "missing").string();
 
     Settings settings;
-    settings.qmSettings.setQMMethodByUser(QMMethod::ORCA);
+    settings.qmSettings.set_qmMethodByUser(QMMethod::ORCA);
     auto runner =
         QM::OrcaRunner(settings.qmSettings, settings.externalQMSettings);
-    settings.externalQMSettings.setQMScriptFullPathByUser(
+    settings.externalQMSettings.set_qmScriptFullPathByUser(
         scriptDirectory + "/orca_rimp2.py"
     );
     settings.externalQMSettings.finalize();
 
     EXPECT_THROW_MSG(
-        runner.execute(_simulationBox, settings.fileSettings),
+        runner.execute(
+            _simulationBox,
+            settings.fileSettings,
+            settings.hybridSettings
+        ),
         exc::InputFileException,
         std::format(
             "ORCA script file \"{}/orca_rimp2.py\" does not exist.",

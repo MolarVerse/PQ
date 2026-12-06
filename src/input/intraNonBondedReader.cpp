@@ -30,53 +30,54 @@
 #include <string_view>
 #include <vector>
 
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "generalSettings.hpp"
+#include "intraNonBonded.hpp"
 #include "intraNonBondedContainer.hpp"
-#include "mathUtilities.hpp"
+#include "logOutput.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
+#include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
 
 namespace input::intraNonBondedReader
 {
 
     /**
-     * @brief checks if the intra non bonded interactions are needed
-     *
-     * @return bool
-     */
-    bool isNeeded()
-    {
-        return settings::GeneralSettings::isIntraNonBondedActivated();
-    }
-
-    /**
      * @brief construct IntraNonBondedReader object and read the file
      *
-     * @param engine
+     * @param settings the settings, which say whether the file is needed and
+     * where it is
+     * @param simulationBox the simulation box the intra non bonded interactions
+     * belong to
+     * @param intraNonBonded the intra non bonded interactions that are filled
+     * @param logOutput the log output the reading is reported to
      */
-    void readIntraNonBondedFile(engine::Engine &engine)
+    void readIntraNonBondedFile(
+        const Settings                 &settings,
+        const molsys::SimulationBox    &simulationBox,
+        intraNonBonded::IntraNonBonded &intraNonBonded,
+        out::LogOutput                 &logOutput
+    )
     {
-        if (!isNeeded())
+        if (!settings.generalSettings.isIntraNonBondedActivated())
             return;
 
-        auto       &log          = engine.getLogOutput();
-        const auto &fileSettings = engine.getSettings().fileSettings;
+        const auto &fileSettings = settings.fileSettings;
 
         if (!fileSettings.isIntraNonBondedFileNameSetByUser())
             throw exc::IntraNonBondedException(
                 "Intra non bonded file not provided by the user"
             );
 
-        const auto filename = fileSettings.getIntraNonBondedFileName();
+        const auto filename = fileSettings.get_intraNonBondedFile();
 
         out::StdoutOutput::writeRead("Intra Non-Bonded File", filename);
-        log.writeRead("Intra Non-Bonded File", filename);
+        logOutput.writeRead("Intra Non-Bonded File", filename);
 
-        IntraNonBondedReader reader(filename, engine);
-        reader.read();
+        IntraNonBondedReader reader(filename);
+        reader.read(simulationBox, intraNonBonded);
     }
 
     /**
@@ -84,13 +85,9 @@ namespace input::intraNonBondedReader
      * object
      *
      * @param fileName
-     * @param engine
      */
-    IntraNonBondedReader::IntraNonBondedReader(
-        const std::string &fileName,
-        engine::Engine    &engine
-    )
-        : _fileName(fileName), _fp(fileName), _engine(engine)
+    IntraNonBondedReader::IntraNonBondedReader(const std::string &fileName)
+        : _fileName(fileName), _fp(fileName)
     {
     }
 
@@ -110,7 +107,10 @@ namespace input::intraNonBondedReader
      * @throws exc::IntraNonBondedException if the molecule type is not
      * found
      */
-    void IntraNonBondedReader::read()
+    void IntraNonBondedReader::read(
+        const molsys::SimulationBox    &simulationBox,
+        intraNonBonded::IntraNonBonded &intraNonBonded
+    )
     {
         std::string line;
 
@@ -125,29 +125,33 @@ namespace input::intraNonBondedReader
                 continue;
             }
 
-            const auto moleculeType = findMoleculeType(lineElements[0]);
+            const auto moleculeType =
+                findMoleculeType(lineElements[0], simulationBox);
 
-            processMolecule(moleculeType);
+            processMolecule(moleculeType, simulationBox, intraNonBonded);
 
             ++_lineNumber;
         }
 
-        checkDuplicates();
+        checkDuplicates(intraNonBonded);
     }
 
     /**
      * @brief finds the molecule type either by string
      *
-     * @param id
+     * @param id the name of the molecule type
+     * @param simulationBox the simulation box that knows the molecule types
      * @return MolType
      *
      * @throws exc::IntraNonBondedException if the molecule type is not
      * found
      */
-    MolType IntraNonBondedReader::findMoleculeType(const std::string &id) const
+    MolType IntraNonBondedReader::findMoleculeType(
+        const std::string           &id,
+        const molsys::SimulationBox &simulationBox
+    ) const
     {
-        auto &simBox            = _engine.getSimulationBox();
-        auto  molTypeFromString = simBox.findMoleculeTypeByString(id);
+        auto molTypeFromString = simulationBox.findMoleculeTypeByString(id);
 
         if (molTypeFromString.has_value())
             return molTypeFromString.value();
@@ -169,7 +173,8 @@ namespace input::intraNonBondedReader
             ));
         }
 
-        const bool molTypeExists = simBox.moleculeTypeExists(molTypeFromSizeT);
+        const bool molTypeExists =
+            simulationBox.moleculeTypeExists(molTypeFromSizeT);
 
         if (molTypeExists)
             return molTypeFromSizeT;
@@ -187,11 +192,9 @@ namespace input::intraNonBondedReader
      * @brief processes the intra nonBonded interactions for a given molecule
      * type
      *
-     * @details the atomIndices vector is a vector of vectors. The first index
-     * is the reference atom index. The second index is the atom index that
-     * interacts with the reference atom. The sign of the atom index indicates
-     * the type of interaction. If the sign is negative then the interaction is
-     * a 1-4 interaction and has to be scaled accordingly.
+     * @details for each reference atom the partner atoms are stored with
+     * their 0-based index and a separate 1-4 flag. A negative atom index in
+     * the file marks a 1-4 interaction that has to be scaled accordingly.
      *
      * Each line should have the following format:
      * `<reference atom index> <atom index 1> <atom index 2> ...`
@@ -199,7 +202,9 @@ namespace input::intraNonBondedReader
      *
      * The molecule section should end with "END" (case insensitive)
      *
-     * @param moleculeType
+     * @param moleculeType the molecule type of the section
+     * @param simulationBox the simulation box that knows the molecule types
+     * @param intraNonBonded the intra non bonded interactions that are filled
      *
      * @throws exc::IntraNonBondedException if the reference atom index
      * is out of range
@@ -207,17 +212,20 @@ namespace input::intraNonBondedReader
      * out of range
      * @throws exc::IntraNonBondedException if "END" is not found
      */
-    void IntraNonBondedReader::processMolecule(MolType moleculeType)
+    void IntraNonBondedReader::processMolecule(
+        MolType                         moleculeType,
+        const molsys::SimulationBox    &simulationBox,
+        intraNonBonded::IntraNonBonded &intraNonBonded
+    )
     {
         std::string line;
         auto        endedNormal = false;
 
-        auto &molType =
-            _engine.getSimulationBox().findMoleculeType(moleculeType);
+        const auto &molType = simulationBox.findMoleculeType(moleculeType);
 
         const auto nAtoms = molType.getNumberOfAtoms();
 
-        std::vector<std::vector<int>> atomIndices(nAtoms, std::vector<int>(0));
+        std::vector<intraNonBonded::IntraNonBondedPartners> partners(nAtoms);
 
         ++_lineNumber;
 
@@ -253,14 +261,14 @@ namespace input::intraNonBondedReader
                 ));
             }
 
-            auto addAtomIdxToRefAtom = [&atomIndices, refAtomIdx, nAtoms, this](
-                                           const auto &lineElement
-                                       )
+            auto addPartnerToRefAtom =
+                [&partners, refAtomIdx, nAtoms, this](const auto &lineElement)
             {
-                auto atomIndex  = ::abs(stoi(lineElement)) - 1;
-                atomIndex      *= utilities::sign(stoi(lineElement));
+                const auto atomNumber    = stoi(lineElement);
+                const auto absAtomNumber = std::abs(atomNumber);
 
-                if (::abs(atomIndex) >= static_cast<int>(nAtoms))
+                if (absAtomNumber == 0 ||
+                    absAtomNumber > static_cast<int>(nAtoms))
                 {
                     throw exc::IntraNonBondedException(format(
                         "ERROR: atom index '{}' in line {} in file '{}' is out "
@@ -272,12 +280,16 @@ namespace input::intraNonBondedReader
                     ));
                 }
 
-                atomIndices[refAtomIdx].push_back(atomIndex);
+                partners[refAtomIdx].push_back({
+                    .atomIndex =
+                        AtomIndex{static_cast<size_t>(absAtomNumber - 1)},
+                    .isScaled14 = atomNumber < 0,
+                });
             };
 
             std::ranges::for_each(
                 lineElements | std::views::drop(1),
-                addAtomIdxToRefAtom
+                addPartnerToRefAtom
             );
 
             ++_lineNumber;
@@ -293,9 +305,9 @@ namespace input::intraNonBondedReader
         }
 
         const auto container =
-            intraNonBonded::IntraNonBondedContainer(moleculeType, atomIndices);
+            intraNonBonded::IntraNonBondedContainer(moleculeType, partners);
 
-        _engine.getIntraNonBonded()->addIntraNonBondedContainer(container);
+        intraNonBonded.addIntraNonBondedContainer(container);
     }
 
     /**
@@ -305,11 +317,11 @@ namespace input::intraNonBondedReader
      * defined multiple times
      *
      */
-    void IntraNonBondedReader::checkDuplicates() const
+    void IntraNonBondedReader::checkDuplicates(
+        const intraNonBonded::IntraNonBonded &intraNonBonded
+    ) const
     {
-        const auto &intraNonBonded = _engine.getIntraNonBonded();
-        const auto  nonBondedCont =
-            intraNonBonded->getIntraNonBondedContainers();
+        const auto nonBondedCont = intraNonBonded.getIntraNonBondedContainers();
 
         auto transform = [](const auto &container)
         { return container.getMolType(); };

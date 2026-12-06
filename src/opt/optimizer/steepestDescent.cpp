@@ -23,23 +23,17 @@
 #include "steepestDescent.hpp"
 
 #include "simulationBox.hpp"
+#include "units.hpp"
 
 namespace opt
 {
-
-    /**
-     * @brief Constructor
-     *
-     * @param nEpochs
-     */
-    SteepestDescent::SteepestDescent(size_t nEpochs) : Optimizer(nEpochs) {}
 
     /**
      * @brief get the maximum history length
      *
      * @return size_t
      */
-    size_t SteepestDescent::maxHistoryLength() const
+    size_t SteepestDescent::getMaxHistoryLength() const
     {
         return _maxHistoryLength;
     }
@@ -47,19 +41,30 @@ namespace opt
     /**
      * @brief update the optimizer
      *
-     * @param learningRate
+     * @param learningRate The learning rate to be used for the update step.
+     * @param simulationBox The simulation box containing the atoms to be
+     * updated during this optimization step.
      */
-    void SteepestDescent::update(double learningRate, size_t /* totalSteps*/)
+    void SteepestDescent::update(
+        double learningRate,
+        size_t /* totalSteps*/,
+        molsys::SimulationBox& simulationBox
+    )
     {
-        const auto& atoms = _getSimulationBox().getAtoms();
+        const auto& atoms = simulationBox.getAtoms();
+
+        // we need here this special handling as the learning rate dimension
+        // differs depending on the type of optimizer
+        const auto learningRateQuantity =
+            learningRate / kcal_per_mol * angstrom2;
 
         for (const auto& atom : atoms)
         {
             const auto force = atom->getForce();
             const auto pos   = atom->getPosition();
 
-            auto pos_new = pos + learningRate * force;
-            _getSimulationBox().applyPBC(pos_new);
+            auto pos_new = pos + learningRateQuantity * force;
+            simulationBox.applyPBC(pos_new);
 
             atom->setPositionOld(pos);
             atom->setPosition(pos_new);

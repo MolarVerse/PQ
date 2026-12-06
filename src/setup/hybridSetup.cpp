@@ -45,7 +45,7 @@ namespace setup
      */
     void setupHybrid(engine::Engine &engine)
     {
-        if (!settings::GeneralSettings::isHybridJobtype())
+        if (!isHybridJobtype(engine.getSettings().generalSettings.getJobtype()))
             return;
 
         out::StdoutOutput::writeSetup("Hybrid Configuration");
@@ -68,7 +68,7 @@ namespace setup
      */
     void HybridSetup::setup()
     {
-        validateQMMethod(_engine.getSettings().qmSettings.getQMMethod());
+        validateQMMethod(_engine.getSettings().qmSettings.get_qmMethod());
         setupInnerRegionCenter();
         setupForcedCoreList();
         setupForcedLayerList();
@@ -114,25 +114,28 @@ namespace setup
     }
 
     /**
-     * @brief setup inner region center
+     * @brief validate the inner region center
      *
-     * @details This function determines the indices of the atoms that mark the
-     * center of the inner region of hybrid type calculations. If inner region
-     * center atoms are specified in the settings, those atom indices are used.
-     * If no inner region center is specified, atom 0 (e.g. the first atom) is
-     * used as the default center. All determined atom indices are added to the
-     * inner region center list in the simulation box.
-     *
+     * @throw exc::UserInputException if an atom index is out of range
      */
     void HybridSetup::setupInnerRegionCenter()
     {
-        const auto innerRegionCenter =
-            settings::HybridSettings::getInnerRegionCenter();
+        const auto numberOfAtoms =
+            _engine.get_simulationBox().getNumberOfAtoms();
 
-        _engine.getSimulationBox().addInnerRegionCenterAtoms(
-            innerRegionCenter ? innerRegionCenter.value()
-                              : std::vector<size_t>{0}
-        );
+        for (const auto index :
+             _engine.getSettings().hybridSettings.get_innerRegionCenter())
+        {
+            if (index >= numberOfAtoms)
+            {
+                throw exc::UserInputException(
+                    std::format(
+                        "Inner region center atom index {} out of range",
+                        index
+                    )
+                );
+            }
+        }
     }
 
     /**
@@ -141,8 +144,8 @@ namespace setup
      */
     void HybridSetup::setupForcedCoreList()
     {
-        _engine.getSimulationBox().setupForcedCoreMolecules(
-            settings::HybridSettings::getForcedCoreList()
+        _engine.get_simulationBox().setupForcedCoreMolecules(
+            _engine.getSettings().hybridSettings.get_forcedCoreList()
         );
     }
 
@@ -152,8 +155,8 @@ namespace setup
      */
     void HybridSetup::setupForcedLayerList()
     {
-        _engine.getSimulationBox().setupForcedLayerMolecules(
-            settings::HybridSettings::getForcedLayerList()
+        _engine.get_simulationBox().setupForcedLayerMolecules(
+            _engine.getSettings().hybridSettings.get_forcedLayerList()
         );
     }
 
@@ -163,8 +166,8 @@ namespace setup
      */
     void HybridSetup::setupForcedOuterList()
     {
-        _engine.getSimulationBox().setupForcedOuterMolecules(
-            settings::HybridSettings::getForcedOuterList()
+        _engine.get_simulationBox().setupForcedOuterMolecules(
+            _engine.getSettings().hybridSettings.get_forcedOuterList()
         );
     }
 
@@ -183,21 +186,22 @@ namespace setup
      */
     void HybridSetup::checkZoneRadii()
     {
-        const auto coreRadius  = settings::HybridSettings::getCoreRadius();
-        const auto layerRadius = settings::HybridSettings::getLayerRadius();
+        const auto coreRadius =
+            _engine.getSettings().hybridSettings.get_coreRadius();
+        const auto layerRadius =
+            _engine.getSettings().hybridSettings.get_layerRadius();
         const auto smoothingRegionThickness =
-            settings::HybridSettings::getSmoothingRegionThickness();
+            _engine.getSettings().hybridSettings.get_smoothingRegionThickness();
         const auto pointChargeThickness =
-            settings::HybridSettings::getPointChargeThickness();
+            _engine.getSettings().hybridSettings.get_pointChargeThickness();
         const auto minimalBoxDimension =
-            _engine.getSimulationBox().getMinimalBoxDimension();
+            _engine.get_simulationBox().getMinimalBoxDimension();
 
         if (coreRadius > layerRadius)
         {
             throw exc::InputFileException(
                 std::format(
-                    "Core radius ({} Å) cannot be larger than layer radius ({} "
-                    "Å)",
+                    "Core radius ({}) cannot be larger than layer radius ({})",
                     coreRadius,
                     layerRadius
                 )
@@ -208,8 +212,8 @@ namespace setup
         {
             throw exc::InputFileException(
                 std::format(
-                    "Smoothing region is too thick ({} Å) for the chosen "
-                    "combination of core ({} Å) and layer radius ({} Å)",
+                    "Smoothing region is too thick ({}) for the chosen "
+                    "combination of core ({}) and layer radius ({})",
                     smoothingRegionThickness,
                     coreRadius,
                     layerRadius
@@ -221,9 +225,9 @@ namespace setup
         {
             throw exc::InputFileException(
                 std::format(
-                    "Layer radius ({} Å) exceeds one quarter of the smallest "
+                    "Layer radius ({}) exceeds one quarter of the smallest "
                     "box "
-                    "dimension ({} Å). This configuration is not allowed to "
+                    "dimension ({}). This configuration is not allowed to "
                     "ensure "
                     "compliance with the minimum image convention.",
                     layerRadius,
@@ -237,9 +241,8 @@ namespace setup
         {
             throw exc::InputFileException(
                 std::format(
-                    "Layer radius ({} Å) plus point charge thickness ({} Å) "
-                    "exceeds three halves of the smallest box dimension ({} "
-                    "Å). "
+                    "Layer radius ({}) plus point charge thickness ({}) "
+                    "exceeds three halves of the smallest box dimension ({}). "
                     "This configuration is not allowed, as it would include "
                     "point "
                     "charges from beyond the immediate neighboring cells.",
@@ -265,9 +268,9 @@ namespace setup
     void HybridSetup::validateQMChargeSettings()
     {
         const auto mmChargesRequested =
-            !settings::HybridSettings::getUseQMCharges();
+            !_engine.getSettings().hybridSettings.get_useQMCharges();
         const auto qmAtomsPresent =
-            _engine.getSimulationBox().moleculeTypeExists(MolType{0});
+            _engine.get_simulationBox().moleculeTypeExists(MolType{0});
 
         if (mmChargesRequested && qmAtomsPresent)
         {
@@ -291,7 +294,7 @@ namespace setup
      */
     void HybridSetup::validateQMReferenceEnergies()
     {
-        auto &simBox = _engine.getSimulationBox();
+        auto &simBox = _engine.get_simulationBox();
 
         const auto hasReference = [](const auto &moleculeType)
         { return moleculeType.hasQMReferenceEnergy(); };
@@ -316,24 +319,25 @@ namespace setup
     {
         auto &logOutput = _engine.getLogOutput();
 
-        const auto jobtype = settings::GeneralSettings::getJobtype();
+        const auto jobtype = _engine.getSettings().generalSettings.getJobtype();
         const auto smoothingMethod =
-            settings::HybridSettings::getSmoothingMethod();
-        const auto innerRegionCenterSettings =
-            settings::HybridSettings::getInnerRegionCenter();
+            _engine.getSettings().hybridSettings.get_smoothing();
         const auto innerRegionCenter =
-            innerRegionCenterSettings.value_or(std::vector<size_t>{0});
+            _engine.getSettings().hybridSettings.get_innerRegionCenter();
         const auto forcedCoreList =
-            settings::HybridSettings::getForcedCoreList();
+            _engine.getSettings().hybridSettings.get_forcedCoreList();
         const auto forcedOuterList =
-            settings::HybridSettings::getForcedOuterList();
-        const auto useQMCharges = settings::HybridSettings::getUseQMCharges();
-        const auto coreRadius   = settings::HybridSettings::getCoreRadius();
-        const auto layerRadius  = settings::HybridSettings::getLayerRadius();
+            _engine.getSettings().hybridSettings.get_forcedOuterList();
+        const auto useQMCharges =
+            _engine.getSettings().hybridSettings.get_useQMCharges();
+        const auto coreRadius =
+            _engine.getSettings().hybridSettings.get_coreRadius();
+        const auto layerRadius =
+            _engine.getSettings().hybridSettings.get_layerRadius();
         const auto smoothingRegionThickness =
-            settings::HybridSettings::getSmoothingRegionThickness();
+            _engine.getSettings().hybridSettings.get_smoothingRegionThickness();
         const auto pointChargeThickness =
-            settings::HybridSettings::getPointChargeThickness();
+            _engine.getSettings().hybridSettings.get_pointChargeThickness();
 
         const auto formatIndexList =
             []<typename T>(const std::vector<T> &indices)

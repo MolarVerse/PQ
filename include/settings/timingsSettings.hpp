@@ -25,43 +25,33 @@
 
 #include <cstddef>
 
+#include "setting.hpp"
 #include "unit_types.hpp"
 
-namespace settings
+/**
+ * @class TimingsSettings
+ *
+ * @brief static class to store settings of timings
+ *
+ */
+class TimingsSettings
 {
-    /**
-     * @class TimingsSettings
-     *
-     * @brief static class to store settings of timings
-     *
-     */
-    class TimingsSettings
-    {
-       private:
-        static inline Time   _timeStep;
-        static inline size_t _numberOfSteps;
-        static inline size_t _stepCount = 0;
+   private:
+    Setting<Time, "Time Step">             _timeStep;
+    Setting<size_t, "Number of Steps">     _numberOfSteps{0};
+    Setting<size_t, "Starting Step Count"> _startingStepCount{0};
+    Setting<Time, "Starting Time">         _startingTime;
 
-       public:
-        TimingsSettings()  = default;
-        ~TimingsSettings() = default;
+   public:
+    [[nodiscard]] Time calculateFinalSimulationTime() const;
+    [[nodiscard]] Time calculateSimulationTimeOfRun() const;
 
-        /********************
-         * standard setters *
-         ********************/
+    [[nodiscard]] bool isStartingTimeSet() const;
 
-        static void setTimeStep(const Time& timeStep);
-        static void setStepCount(size_t stepCount);
-        static void setNumberOfSteps(size_t numberOfSteps);
-
-        /********************
-         * standard setters *
-         ********************/
-
-        [[nodiscard]] static const Time& getTimeStep();
-        [[nodiscard]] static size_t      getStepCount();
-        [[nodiscard]] static size_t      getNumberOfSteps();
-    };
-}   // namespace settings
+    SETTING_GETTER_AND_SETTER_BY_USER(_timeStep);
+    SETTING_GETTER_AND_SETTER_BY_USER(_numberOfSteps);
+    SETTING_GETTER_AND_SETTER_BY_USER(_startingStepCount);
+    SETTING_GETTER_AND_SETTER_BY_USER(_startingTime);
+};
 
 #endif   // SETTINGS__TIMINGS_SETTINGS_HPP

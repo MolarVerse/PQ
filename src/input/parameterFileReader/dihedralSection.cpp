@@ -25,8 +25,8 @@
 #include <format>
 
 #include "dihedralType.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
 #include "units.hpp"
 
 namespace input::parameterFile
@@ -50,8 +50,9 @@ namespace input::parameterFile
      * 4. phaseShift
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
+     * @param processData Reference to the ParamterFileProcessData object used
+     * to store processed parameter file data
      *
      * @throw exc::ParameterFileException if number of elements in line
      * is not 4
@@ -59,8 +60,8 @@ namespace input::parameterFile
      */
     void DihedralSection::processSection(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
+        size_t                    lineNumber,
+        ParamterFileProcessData  &processData
     )
     {
         if (lineElements.size() != 4)
@@ -99,7 +100,20 @@ namespace input::parameterFile
             }
         );
 
-        engine.getForceField()->addDihedralType(dihedralType);
+        processData.forceField->addDihedralType(dihedralType);
+    }
+
+    /**
+     * @brief processes the header of the section, not implemented yet
+     */
+    void DihedralSection::processHeader(
+        std::vector<std::string> & /*lineElements*/,
+        size_t /*lineNumber*/,
+        ParamterFileProcessData & /*processData*/
+    )
+    {
+        // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/905
+        // implement processHeader
     }
 
 }   // namespace input::parameterFile

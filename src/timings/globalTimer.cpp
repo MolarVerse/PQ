@@ -67,18 +67,7 @@ namespace timings
      * @param id
      * @return Timer&
      */
-    Timer& GlobalTimer::_getTimer(const TimerId id)
-    {
-        return _timers.at(static_cast<size_t>(id));
-    }
-
-    /**
-     * @brief Get the Timer object for a specific TimerId (const version)
-     *
-     * @param id
-     * @return const Timer&
-     */
-    const Timer& GlobalTimer::_getTimer(const TimerId id) const
+    Timer& GlobalTimer::_getTimer(TimerId id)
     {
         return _timers.at(static_cast<size_t>(id));
     }
@@ -86,9 +75,9 @@ namespace timings
     /**
      * @brief calculates the loop time of the simulation
      *
-     * @return double
+     * @return Time
      */
-    double GlobalTimer::calculateLoopTime() const
+    Time GlobalTimer::calculateLoopTime() const
     {
         return _getSimulationTimer().calculateLoopTime();
     }
@@ -96,9 +85,9 @@ namespace timings
     /**
      * @brief calculates the elapsed time of the simulation
      *
-     * @return double
+     * @return Time
      */
-    double GlobalTimer::calculateElapsedTime() const
+    Time GlobalTimer::calculateElapsedTime() const
     {
         return _getSimulationTimer().calculateElapsedTime();
     }

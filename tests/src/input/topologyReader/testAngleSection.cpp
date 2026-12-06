@@ -40,10 +40,10 @@ TEST_F(TestTopologySection, processSectionAngle)
 {
     std::vector<std::string>      lineElements = {"2", "1", "3", "7"};
     input::topology::AngleSection angleSection;
-    angleSection.processSection(lineElements, *_engine, 0);
+    angleSection.processSection(lineElements, 0, *_data);
 
     const auto& angles = _engine->getForceField()->getAngles();
-    const auto& simBox = _engine->getSimulationBox();
+    const auto& simBox = _engine->get_simulationBox();
 
     EXPECT_EQ(angles.size(), 1);
     EXPECT_EQ(angles[0].get_molecules()[0], simBox.getMolecules().data());
@@ -56,19 +56,19 @@ TEST_F(TestTopologySection, processSectionAngle)
     EXPECT_EQ(angles[0].isLinker(), false);
 
     lineElements = {"2", "1", "3", "7", "*"};
-    angleSection.processSection(lineElements, *_engine, 0);
+    angleSection.processSection(lineElements, 0, *_data);
     EXPECT_EQ(angles[1].isLinker(), true);
 
     lineElements = {"1", "1", "2", "3"};
     EXPECT_THROW_MSG(
-        angleSection.processSection(lineElements, *_engine, 0),
+        angleSection.processSection(lineElements, 0, *_data),
         exc::TopologyException,
         "Topology file angle section at line 0 - atoms cannot be the same!"
     );
 
     lineElements = {"1", "2", "7"};
     EXPECT_THROW_MSG(
-        angleSection.processSection(lineElements, *_engine, 0),
+        angleSection.processSection(lineElements, 0, *_data),
         exc::TopologyException,
         "Wrong number of arguments in topology file angle section at line 0 - "
         "number of elements has to be 4 or 5!"
@@ -76,7 +76,7 @@ TEST_F(TestTopologySection, processSectionAngle)
 
     lineElements = {"1", "2", "3", "7", "#"};
     EXPECT_THROW_MSG(
-        angleSection.processSection(lineElements, *_engine, 0),
+        angleSection.processSection(lineElements, 0, *_data),
         exc::TopologyException,
         "Fifth entry in topology file in angle section has to be a '*' or "
         "empty at line 0!"

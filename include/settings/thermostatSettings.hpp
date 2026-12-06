@@ -50,23 +50,49 @@ class NoseHooverSettings
         defaults::NH_COUPLING_FREQ
     };
 
-    Setting<std::map<size_t, double>, "Nose-Hoover Chi Values">  _chi;
-    Setting<std::map<size_t, double>, "Nose-Hoover Zeta Values"> _zeta;
+    Setting<std::map<size_t, Action>, "Nose-Hoover Chi Values">    _chi;
+    Setting<std::map<size_t, Quantity>, "Nose-Hoover Zeta Values"> _zeta;
 
    public:
-    void setNoseHooverChainLengthByUser(size_t chainLength);
-    void setNoseHooverCouplingFrequencyByUser(const Frequency& frequency);
-
-    [[nodiscard]] size_t           getNoseHooverChainLength() const;
-    [[nodiscard]] const Frequency& getNoseHooverCouplingFrequency() const;
-
-    void setChiByUser(const std::map<size_t, double>& chi);
-    void setZetaByUser(const std::map<size_t, double>& zeta);
-
-    [[nodiscard]] const std::map<size_t, double>& getChi() const;
-    [[nodiscard]] const std::map<size_t, double>& getZeta() const;
+    SETTING_GETTER_AND_SETTER_BY_USER(_nhChainLength);
+    SETTING_GETTER_AND_SETTER_BY_USER(_nhCouplingFreq);
+    SETTING_GETTER_AND_SETTER_BY_USER(_chi);
+    SETTING_GETTER_AND_SETTER_BY_USER(_zeta);
 
     [[nodiscard]] bool isChiAndZetaSet() const;
+};
+
+/**
+ * @class KineticsSettings
+ *
+ * @brief Stores settings specific to the kinetics
+ *
+ */
+class KineticsSettings
+{
+   private:
+    Setting<size_t, "Temperature Ramp Frequency"> _temperatureRampFrequency{1};
+    Setting<size_t, "Temperature Ramp Steps">     _temperatureRampSteps{0};
+    Setting<Temperature, "Start Temperature">     _startTemperature{
+        Temperature::zero()
+    };
+    Setting<Temperature, "End Temperature">          _endTemperature;
+    Setting<Temperature, "Target Temperature">       _targetTemperature;
+    Setting<TemperatureDiff, "Temperature Increase"> _temperatureIncrease{
+        TemperatureDiff::zero()
+    };
+
+   public:
+    void finalize(size_t numberOfSteps);
+
+    SETTING_GETTER_AND_SETTER_BY_USER(_temperatureRampFrequency);
+    SETTING_GETTER_AND_SETTER_BY_USER(_temperatureRampSteps);
+    SETTING_GETTER_AND_SETTER_BY_USER(_startTemperature);
+    SETTING_GETTER_AND_SETTER_BY_USER(_endTemperature);
+    SETTING_GETTER_AND_SETTER_BY_USER(_targetTemperature);
+    SETTING_GETTER_AND_SETTER_BY_USER(_temperatureIncrease);
+
+    SETTING_IS_SET_BY_USER(_startTemperature);
 };
 
 /**
@@ -82,65 +108,19 @@ class ThermostatSettings
         ThermostatType::NONE
     };
 
-    static inline bool _isTemperatureSet      = false;
-    static inline bool _isStartTemperatureSet = false;
-    static inline bool _isEndTemperatureSet   = false;
-
-    static inline size_t _temperatureRampSteps     = 0;
-    static inline size_t _temperatureRampFrequency = 1;
-
-    static inline Temperature _targetTemperature;
-    static inline Temperature _actualTargetTemperature;
-    static inline Temperature _startTemperature;
-    static inline Temperature _endTemperature;
-
-    static inline Time _relaxationTime{
+    Setting<Time, "Relaxation Time"> _relaxationTime{
         defaults::BERENDSEN_THERMOSTAT_RELAX_TIME
     };
-    static inline double _friction{defaults::LANGEVIN_THERMOSTAT_FRICTION};
+    Setting<Frequency, "Friction"> _friction{
+        defaults::LANGEVIN_THERMOSTAT_FRICTION
+    };
 
    public:
     void finalize(ReferenceSettings& referenceSettings);
 
-    /***************************
-     * standard setter methods *
-     ***************************/
-
-    void setThermostatTypeByUser(ThermostatType thermostatType);
-
-    static void setTemperatureSet(bool);
-    static void setStartTemperatureSet(bool);
-    static void setEndTemperatureSet(bool);
-    static void setTargetTemperature(const Temperature&);
-    static void setActualTargetTemperature(const Temperature&);
-    static void setStartTemperature(const Temperature&);
-    static void setEndTemperature(const Temperature&);
-
-    static void setTemperatureRampSteps(size_t);
-    static void setTemperatureRampFrequency(size_t);
-
-    static void setRelaxationTime(const Time& relaxationTime);
-    static void setFriction(double);
-
-    /***************************
-     * standard getter methods *
-     ***************************/
-
-    [[nodiscard]] ThermostatType getThermostatType() const;
-
-    [[nodiscard]] static size_t getTemperatureRampSteps();
-    [[nodiscard]] static size_t getTemperatureRampFrequency();
-
-    [[nodiscard]] static bool isTemperatureSet();
-    [[nodiscard]] static bool isStartTemperatureSet();
-    [[nodiscard]] static bool isEndTemperatureSet();
-
-    [[nodiscard]] static const Temperature& getTargetTemperature();
-    [[nodiscard]] static const Temperature& getActualTargetTemperature();
-    [[nodiscard]] static const Temperature& getStartTemperature();
-    [[nodiscard]] static const Temperature& getEndTemperature();
-    [[nodiscard]] static const Time&        getRelaxationTime();
-    [[nodiscard]] static double             getFriction();
+    SETTING_GETTER_AND_SETTER_BY_USER(_thermostatType);
+    SETTING_GETTER_AND_SETTER_BY_USER(_relaxationTime);
+    SETTING_GETTER_AND_SETTER_BY_USER(_friction);
 };
 
 #endif   // SETTINGS__THERMOSTAT_SETTINGS_HPP

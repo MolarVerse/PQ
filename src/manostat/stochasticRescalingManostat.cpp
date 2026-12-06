@@ -26,39 +26,57 @@
 #include <cmath>
 #include <mstd/units.hpp>
 
-#include "constants/conversionFactors.hpp"
-#include "constants/internalConversionFactors.hpp"
 #include "enums/manostat.hpp"
 #include "globalTimer.hpp"
 #include "manostatSettings.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
-#include "thermostatSettings.hpp"
-#include "timingsSettings.hpp"
 #include "unit_types.hpp"
 #include "units.hpp"
 
 namespace manostat
 {
+    /**
+     * @brief Construct a new Stochastic Rescaling Manostat object
+     *
+     * @param settings The settings for the manostat
+     * @param generalSettings The general settings for the simulation
+     */
+    StochasticRescalingManostat::StochasticRescalingManostat(
+        const ManostatSettings &settings,
+        const GeneralSettings  &generalSettings
+    )
+        : Manostat(settings),
+          _rng(rng::RandomNumberGenerator::create(generalSettings))
+    {
+    }
 
     /**
      * @brief apply Stochastic Rescaling manostat for NPT ensemble
      *
      * @param simulationBox
      * @param physicalData
+     * @param targetTemperature The target temperature for the system
+     * @param timeStep the integration time step used for velocity updates
+     * @param coulombRadiusCutoff The Coulomb radius cut-off distance used to
+     * check for interactions beyond the specified cut-off
      */
     void StochasticRescalingManostat::applyManostat(
         molsys::SimulationBox      &simulationBox,
-        physicalData::PhysicalData &physicalData
+        physicalData::PhysicalData &physicalData,
+        const Temperature          &targetTemperature,
+        const Time                 &timeStep,
+        const Distance             &coulombRadiusCutoff
     )
     {
         auto _ = scopedTimer(TimerId::Manostat, "Stochastic Rescaling");
 
         calculatePressure(simulationBox, physicalData);
 
-        const auto mu = calculateMu(simulationBox.getVolume());
+        const auto mu =
+            calculateMu(simulationBox.getVolume(), targetTemperature, timeStep);
 
-        _validateScaling(simulationBox, mu);
+        _validateScaling(simulationBox, mu, coulombRadiusCutoff);
 
         // Reconstruction temporarily unwraps atoms. Molecule::scale() below
         // wraps every position into the resized box.
@@ -77,10 +95,13 @@ namespace manostat
         const auto  invMuSim   = inverse(muSimSpace);
 
         simulationBox.scaleBox(mu);
-        simulationBox.checkCoulRadiusCutOff(ExceptionType::ManostatError);
+        simulationBox.checkCoulRadiusCutoff(
+            ExceptionType::ManostatError,
+            coulombRadiusCutoff
+        );
 
-        physicalData.setVolume(simulationBox.getVolume());
-        physicalData.setDensity(simulationBox.getDensity());
+        physicalData.set_volume(simulationBox.getVolume());
+        physicalData.set_density(simulationBox.getDensity());
 
         auto scalePositions = [&muSimSpace, &box](auto &molecule)
         { molecule.scale(muSimSpace, box); };
@@ -103,41 +124,39 @@ namespace manostat
      * and the remaining axes are scaled isotropically with stochastic coupling
      *
      * @param volume
+     * @param targetTemperature The target temperature for the system
+     * @param timeStep the integration time step used for velocity updates
      * @return linalg::Vec3D
      */
-    QuantityTensor3D StochasticRescalingManostat::calculateMu(double volume)
+    QuantityTensor3D StochasticRescalingManostat::calculateMu(
+        const Volume      &volume,
+        const Temperature &targetTemperature,
+        const Time        &timeStep
+    )
     {
         const auto &settings  = _getSettings();
-        const auto  fixedAxis = settings.getFixedAxis();
+        const auto  fixedAxis = settings.get_fixedAxis();
 
         if (fixedAxis == FixedAxis::ALL)
             return diagonalMatrix(linalg::Vec3D{1.0, 1.0, 1.0});
 
-        const auto compressibility  = settings.getCompressibility();
-        const auto tau              = settings.getTau();
-        const auto timeStep         = settings::TimingsSettings::getTimeStep();
-        const auto tauTimeStepRatio = (timeStep / tau).numerical_value_in(one);
+        const auto compressibility  = settings.get_compressibility();
+        const auto tau              = settings.get_tau();
+        const auto tauTimeStepRatio = timeStep / tau;
 
-        const auto boltzmannConstant = BOLTZMANN_CONSTANT_IN_KCAL_PER_MOL;
-        const auto targetTemp =
-            ThermostatSettings::getActualTargetTemperature();
+        const auto thermalEnergy = targetTemperature.quantity_from_zero() * kb;
 
-        const auto thermalEnergy =
-            boltzmannConstant *
-            targetTemp.quantity_from_zero().numerical_value_in(K);
+        const auto random = _rng.getNormalDistribution(0.0, 1.0);
 
-        const auto random =
-            _randomNumberGenerator.getNormalDistribution(0.0, 1.0);
-
-        auto stochasticFactor = 2.0 * thermalEnergy *
-                                compressibility.numerical_value_in(per_Pa) *
-                                tauTimeStepRatio / volume;
-        stochasticFactor *= PRESSURE_FACTOR_PA;
-        stochasticFactor  = ::sqrt(stochasticFactor) * random;
+        auto stochasticFactor = mstd::sqrt(
+                                    2.0 * thermalEnergy * compressibility *
+                                    tauTimeStepRatio / volume
+                                ) *
+                                random;
 
         if (fixedAxis == FixedAxis::NONE)
         {
-            const auto deltaP = settings.getTargetPressure() - _getPressure();
+            const auto deltaP = settings.get_targetPressure() - _getPressure();
             constexpr auto dimension = 3.0;
 
             return linalg::diagonalMatrix(
@@ -165,7 +184,7 @@ namespace manostat
 
         p_avg /= numFree;
 
-        const auto deltaP = _getSettings().getTargetPressure() - p_avg;
+        const auto deltaP = _getSettings().get_targetPressure() - p_avg;
 
         const auto mu_scaled = mstd::exp(
             ((-compressibility * tauTimeStepRatio * deltaP) + stochasticFactor
@@ -191,7 +210,7 @@ namespace manostat
      */
     bool StochasticRescalingManostat::_hasFixedAxis(size_t index) const
     {
-        return isAxisFixed(_getSettings().getFixedAxis(), index);
+        return isAxisFixed(_getSettings().get_fixedAxis(), index);
     }
 
     /**
@@ -201,36 +220,35 @@ namespace manostat
      */
     rng::RandomNumberGenerator &StochasticRescalingManostat::_getRNG()
     {
-        return _randomNumberGenerator;
+        return _rng;
     }
 
     /**
      * @brief calculate mu as scaling factor for Stochastic Rescaling manostat
      * (semi-isotropic)
      *
-     * @param volume
+     * @param volume The current volume of the simulation box
+     * @param targetTemperature The target temperature for the system
+     * @param timeStep the integration time step used for velocity updates
      * @return QuantityTensor3D
      */
     QuantityTensor3D SemiIsotropicStochasticRescalingManostat::calculateMu(
-        double volume
+        const Volume      &volume,
+        const Temperature &targetTemperature,
+        const Time        &timeStep
     )
     {
         const auto &settings         = _getSettings();
-        const auto  tau              = settings.getTau();
-        const auto  timeStep         = settings::TimingsSettings::getTimeStep();
-        const auto  tauTimeStepRatio = (timeStep / tau).numerical_value_in(one);
-        const auto  compress         = settings.getCompressibility();
-        const auto  boltzmannConstant = BOLTZMANN_CONSTANT_IN_KCAL_PER_MOL;
+        const auto  tau              = settings.get_tau();
+        const auto  tauTimeStepRatio = timeStep / tau;
+        const auto  compress         = settings.get_compressibility();
 
-        const auto thermalEnergy =
-            boltzmannConstant * ThermostatSettings::getActualTargetTemperature()
-                                    .quantity_from_zero()
-                                    .numerical_value_in(K);
+        const auto thermalEnergy = targetTemperature.quantity_from_zero() * kb;
 
-        auto stochasticFactor = 1.0 / linalg::tensor3D::size * thermalEnergy *
-                                compress.numerical_value_in(per_Pa) *
-                                tauTimeStepRatio / volume;
-        stochasticFactor *= PRESSURE_FACTOR_PA;
+        const double stochasticFactor =
+            (1.0 / linalg::tensor3D::size * thermalEnergy * compress *
+             tauTimeStepRatio / volume)
+                .numerical_value_in(one);
 
         // Independent area and height noise (Bernetti and Bussi, Eq. 9).
         const auto stochasticFactor_xy =
@@ -240,7 +258,7 @@ namespace manostat
             ::sqrt(2.0 * stochasticFactor) *
             _getRNG().getNormalDistribution(0.0, 1.0);
 
-        const auto isotropy        = settings.getIsotropy();
+        const auto isotropy        = settings.get_isotropy();
         const auto p_xyz           = diagonal(_getPressureTensor());
         const auto isotropicAxes   = get2DIsotropicAxes(isotropy);
         const auto anisotropicAxis = get2DAnisotropicAxis(isotropy);
@@ -249,7 +267,7 @@ namespace manostat
         const auto p_xy            = (p_x + p_y) / 2.0;
         const auto p_z             = p_xyz[anisotropicAxis];
 
-        const auto targetPressure = settings.getTargetPressure();
+        const auto targetPressure = settings.get_targetPressure();
         const auto deltaPxy       = targetPressure - p_xy;
         const auto deltaPz        = targetPressure - p_z;
 
@@ -282,30 +300,29 @@ namespace manostat
      * and the other axes are scaled independently with stochastic coupling
      *
      * @param volume
+     * @param targetTemperature The target temperature for the system
+     * @param timeStep the integration time step used for velocity updates
+     *
      * @return QuantityTensor3D
      */
     QuantityTensor3D AnisotropicStochasticRescalingManostat::calculateMu(
-        double volume
+        const Volume      &volume,
+        const Temperature &targetTemperature,
+        const Time        &timeStep
     )
     {
-        const auto tau               = _getSettings().getTau();
-        const auto timeStep          = settings::TimingsSettings::getTimeStep();
-        const auto tauTimeStepRatio  = (timeStep / tau).numerical_value_in(one);
-        const auto compress          = _getSettings().getCompressibility();
-        const auto boltzmannConstant = BOLTZMANN_CONSTANT_IN_KCAL_PER_MOL;
+        const auto tau              = _getSettings().get_tau();
+        const auto tauTimeStepRatio = timeStep / tau;
+        const auto compress         = _getSettings().get_compressibility();
 
-        const auto thermalEnergy =
-            boltzmannConstant * ThermostatSettings::getActualTargetTemperature()
-                                    .quantity_from_zero()
-                                    .numerical_value_in(K);
+        const auto thermalEnergy = targetTemperature.quantity_from_zero() * kb;
 
-        auto stochasticFactor = 2.0 / linalg::tensor3D::size * thermalEnergy *
-                                compress.numerical_value_in(per_Pa) *
-                                tauTimeStepRatio / volume;
-        stochasticFactor *= PRESSURE_FACTOR_PA;
-        stochasticFactor  = ::sqrt(stochasticFactor);
+        auto stochasticFactor = mstd::sqrt(
+            2.0 / linalg::tensor3D::size * thermalEnergy * compress *
+            tauTimeStepRatio / volume
+        );
 
-        const auto deltaP = Pressure3D{_getSettings().getTargetPressure()} -
+        const auto deltaP = Pressure3D{_getSettings().get_targetPressure()} -
                             diagonal(_getPressureTensor());
 
         auto mu = linalg::Vec3D{1.0, 1.0, 1.0};
@@ -333,33 +350,31 @@ namespace manostat
      * are zeroed (no coupling with other axes) and the diagonals are set to 1.0
      *
      * @param volume
+     * @param targetTemperature The target temperature for the system
+     * @param timeStep the integration time step used for velocity updates
+     *
      * @return QuantityTensor3D
      */
     QuantityTensor3D FullAnisotropicStochasticRescalingManostat::calculateMu(
-        double volume
+        const Volume      &volume,
+        const Temperature &targetTemperature,
+        const Time        &timeStep
     )
     {
         const auto &settings         = _getSettings();
-        const auto  tau              = settings.getTau();
-        const auto  timeStep         = settings::TimingsSettings::getTimeStep();
-        const auto  tauTimeStepRatio = (timeStep / tau).numerical_value_in(one);
-        const auto  compress         = settings.getCompressibility();
-        const auto  boltzmannConstant = BOLTZMANN_CONSTANT_IN_KCAL_PER_MOL;
-        const auto &targetTemp =
-            ThermostatSettings::getActualTargetTemperature();
+        const auto  tau              = settings.get_tau();
+        const auto  tauTimeStepRatio = timeStep / tau;
+        const auto  compress         = settings.get_compressibility();
 
-        const auto thermalEnergy =
-            boltzmannConstant *
-            targetTemp.quantity_from_zero().numerical_value_in(K);
+        const auto thermalEnergy = targetTemperature.quantity_from_zero() * kb;
 
-        auto stochasticFactor = 2.0 / linalg::tensor3D::size * thermalEnergy *
-                                compress.numerical_value_in(per_Pa) *
-                                tauTimeStepRatio / volume;
-        stochasticFactor *= PRESSURE_FACTOR_PA;
-        stochasticFactor  = ::sqrt(stochasticFactor);
+        auto stochasticFactor = mstd::sqrt(
+            2.0 / linalg::tensor3D::size * thermalEnergy * compress *
+            tauTimeStepRatio / volume
+        );
 
         const auto deltaP =
-            linalg::diagonalMatrix(settings.getTargetPressure()) -
+            linalg::diagonalMatrix(settings.get_targetPressure()) -
             _getPressureTensor();
 
         // dimensionless strain: -beta * (dt / tau) * dP / 3

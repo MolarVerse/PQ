@@ -27,6 +27,7 @@
 
 #include "coulombPotential.hpp"
 #include "nonCoulombPair.hpp"
+#include "unit_types.hpp"
 
 namespace molsys
 {
@@ -41,12 +42,15 @@ namespace physicalData
     class PhysicalData;   // forward declaration
 }   // namespace physicalData
 
+class HybridSettings;   // forward declaration
+class PotentialSettings;
+
 namespace waterModel
 {
     struct InterWaterState
     {
-        double oxygenCharge{0.0};
-        double hydrogenCharge{0.0};
+        Charge oxygenCharge{Charge::zero()};
+        Charge hydrogenCharge{Charge::zero()};
         bool   oxygenOnlyNonCoulomb{false};
 
         std::unique_ptr<pot::NonCoulombPair> nonCoulombPairOO;
@@ -56,7 +60,11 @@ namespace waterModel
 
     class InterWaterStrategy
     {
+       private:
+        mstd::ConstRef<HybridSettings> _hybridSettings;
+
        public:
+        explicit InterWaterStrategy(const HybridSettings &hybridSettings);
         virtual ~InterWaterStrategy() = default;
 
         virtual void calculate(
@@ -64,7 +72,8 @@ namespace waterModel
             molsys::SimulationBox &,
             physicalData::PhysicalData &,
             const std::shared_ptr<pot::CoulombPotential> &,
-            const molsys::CellList &
+            const molsys::CellList &,
+            const PotentialSettings &potentialSettings
         ) = 0;
 
         virtual void calculateCoreToOuterForces(
@@ -72,7 +81,8 @@ namespace waterModel
             molsys::SimulationBox &,
             physicalData::PhysicalData &,
             const std::shared_ptr<pot::CoulombPotential> &,
-            const molsys::CellList &
+            const molsys::CellList &,
+            const PotentialSettings &potentialSettings
         ) = 0;
 
         virtual void calculateLayerToOuterForces(
@@ -80,7 +90,8 @@ namespace waterModel
             molsys::SimulationBox &,
             physicalData::PhysicalData &,
             const std::shared_ptr<pot::CoulombPotential> &,
-            const molsys::CellList &
+            const molsys::CellList &,
+            const PotentialSettings &potentialSettings
         ) = 0;
 
         virtual void calculateOuterToOuterForces(
@@ -88,7 +99,8 @@ namespace waterModel
             molsys::SimulationBox &,
             physicalData::PhysicalData &,
             const std::shared_ptr<pot::CoulombPotential> &,
-            const molsys::CellList &
+            const molsys::CellList &,
+            const PotentialSettings &potentialSettings
         ) = 0;
 
         virtual void calculateHotspotSmoothingMMForces(
@@ -96,7 +108,8 @@ namespace waterModel
             molsys::SimulationBox &,
             physicalData::PhysicalData &,
             const std::shared_ptr<pot::CoulombPotential> &,
-            const molsys::CellList &
+            const molsys::CellList &,
+            const PotentialSettings &potentialSettings
         ) = 0;
 
         template <typename ChargeTag1, typename ChargeTag2>
@@ -104,11 +117,11 @@ namespace waterModel
             molsys::Atom                                 &atom1,
             molsys::Atom                                 &atom2,
             const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-            double                                        rCutSquared,
+            const DistanceSquared                        &rCutSquared,
             const molsys::Box                            &box,
             const pot::NonCoulombPair                    &nonCoulPair,
-            double                                       &coulombEnergy,
-            double                                       &nonCoulombEnergy
+            EnergyPerMol                                 &coulombEnergy,
+            EnergyPerMol                                 &nonCoulombEnergy
         );
 
         template <typename ChargeTag1, typename ChargeTag2>
@@ -116,9 +129,9 @@ namespace waterModel
             molsys::Atom                                 &atom1,
             molsys::Atom                                 &atom2,
             const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-            double                                        rCutSquared,
+            const DistanceSquared                        &rCutSquared,
             const molsys::Box                            &box,
-            double                                       &coulombEnergy
+            EnergyPerMol                                 &coulombEnergy
         );
 
         template <typename ChargeTag1, typename ChargeTag2>
@@ -126,15 +139,15 @@ namespace waterModel
             molsys::Atom                                 &atom1,
             molsys::Atom                                 &atom2,
             const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-            double                                        rCutSquared,
+            const DistanceSquared                        &rCutSquared,
             const molsys::Box                            &box,
             const pot::NonCoulombPair                    &nonCoulPair,
-            double                                       &coulombEnergy,
-            double                                       &nonCoulombEnergy
+            EnergyPerMol                                 &coulombEnergy,
+            EnergyPerMol                                 &nonCoulombEnergy
         );
 
         template <typename T>
-        double getPartialCharge(molsys::Atom &atom) const;
+        Charge getPartialCharge(molsys::Atom &atom) const;
     };
 
     class InterWater
@@ -144,107 +157,170 @@ namespace waterModel
         std::unique_ptr<InterWaterStrategy> _strategy;
 
        public:
-        InterWater();
+        explicit InterWater(const HybridSettings &hybridSettings);
 
         InterWater(
             InterWaterState                     state,
-            std::unique_ptr<InterWaterStrategy> strategy
+            std::unique_ptr<InterWaterStrategy> strategy,
+            const PotentialSettings            &potentialSettings
         );
 
         void calculate(
             molsys::SimulationBox                        &simulationBox,
             physicalData::PhysicalData                   &physicalData,
             const std::shared_ptr<pot::CoulombPotential> &sharedCoulombPot,
-            const molsys::CellList                       &cellList
+            const molsys::CellList                       &cellList,
+            const PotentialSettings                      &potentialSettings
         );
 
         void calculateQMMMForces(
             molsys::SimulationBox                        &simulationBox,
             physicalData::PhysicalData                   &physicalData,
             const std::shared_ptr<pot::CoulombPotential> &sharedCoulombPot,
-            const molsys::CellList                       &cellList
+            const molsys::CellList                       &cellList,
+            const PotentialSettings                      &potentialSettings
         );
 
         void calculateHotspotSmoothingMMForces(
             molsys::SimulationBox                        &simulationBox,
             physicalData::PhysicalData                   &physicalData,
             const std::shared_ptr<pot::CoulombPotential> &sharedCoulombPot,
-            const molsys::CellList                       &cellList
+            const molsys::CellList                       &cellList,
+            const PotentialSettings                      &potentialSettings
         );
 
        private:
-        void _setNonCoulombCutOffRadii() const;
+        void _setNonCoulombCutoffRadii(
+            const PotentialSettings &potentialSettings
+        ) const;
         void _initNonCoulombPairs() const;
-        void _initState()
-        {
-            _setNonCoulombCutOffRadii();
-            _initNonCoulombPairs();
-        }
+        void _initState(const PotentialSettings &potentialSettings);
     };
+
+    inline void InterWater::_initState(
+        const PotentialSettings &potentialSettings
+    )
+    {
+        _setNonCoulombCutoffRadii(potentialSettings);
+        _initNonCoulombPairs();
+    }
 
     class InterWaterStrategyNull : public InterWaterStrategy
     {
        public:
+        using InterWaterStrategy::InterWaterStrategy;
         void calculate(
             const InterWaterState & /*state*/,
             molsys::SimulationBox & /*simulationBox*/,
             physicalData::PhysicalData & /*physicalData*/,
             const std::shared_ptr<pot::CoulombPotential> & /*coulPot*/,
-            const molsys::CellList & /*cellList*/
-        ) override
-        {
-        }
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings & /*potentialSettings*/
+        ) override;
 
         void calculateCoreToOuterForces(
             const InterWaterState & /*state*/,
             molsys::SimulationBox & /*simulationBox*/,
             physicalData::PhysicalData & /*physicalData*/,
             const std::shared_ptr<pot::CoulombPotential> & /*coulPot*/,
-            const molsys::CellList & /*cellList*/
-        ) override
-        {
-        }
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings & /*potentialSettings*/
+        ) override;
 
         void calculateLayerToOuterForces(
             const InterWaterState & /*state*/,
             molsys::SimulationBox & /*simulationBox*/,
             physicalData::PhysicalData & /*physicalData*/,
             const std::shared_ptr<pot::CoulombPotential> & /*coulPot*/,
-            const molsys::CellList & /*cellList*/
-        ) override
-        {
-        }
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings & /*potentialSettings*/
+        ) override;
 
         void calculateOuterToOuterForces(
             const InterWaterState & /*state*/,
             molsys::SimulationBox & /*simulationBox*/,
             physicalData::PhysicalData & /*physicalData*/,
             const std::shared_ptr<pot::CoulombPotential> & /*coulPot*/,
-            const molsys::CellList & /*cellList*/
-        ) override
-        {
-        }
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings & /*potentialSettings*/
+        ) override;
 
         void calculateHotspotSmoothingMMForces(
             const InterWaterState & /*state*/,
             molsys::SimulationBox & /*simulationBox*/,
             physicalData::PhysicalData & /*physicalData*/,
             const std::shared_ptr<pot::CoulombPotential> & /*coulPot*/,
-            const molsys::CellList & /*cellList*/
-        ) override
-        {
-        }
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings & /*potentialSettings*/
+        ) override;
     };
+
+    inline void InterWaterStrategyNull::calculate(
+        const InterWaterState & /*state*/,
+        molsys::SimulationBox & /*simulationBox*/,
+        physicalData::PhysicalData & /*physicalData*/,
+        const std::shared_ptr<pot::CoulombPotential> & /*coulPot*/,
+        const molsys::CellList & /*cellList*/,
+        const PotentialSettings & /*potentialSettings*/
+    )
+    {
+    }
+
+    inline void InterWaterStrategyNull::calculateCoreToOuterForces(
+        const InterWaterState & /*state*/,
+        molsys::SimulationBox & /*simulationBox*/,
+        physicalData::PhysicalData & /*physicalData*/,
+        const std::shared_ptr<pot::CoulombPotential> & /*coulPot*/,
+        const molsys::CellList & /*cellList*/,
+        const PotentialSettings & /*potentialSettings*/
+    )
+    {
+    }
+
+    inline void InterWaterStrategyNull::calculateLayerToOuterForces(
+        const InterWaterState & /*state*/,
+        molsys::SimulationBox & /*simulationBox*/,
+        physicalData::PhysicalData & /*physicalData*/,
+        const std::shared_ptr<pot::CoulombPotential> & /*coulPot*/,
+        const molsys::CellList & /*cellList*/,
+        const PotentialSettings & /*potentialSettings*/
+    )
+    {
+    }
+
+    inline void InterWaterStrategyNull::calculateOuterToOuterForces(
+        const InterWaterState & /*state*/,
+        molsys::SimulationBox & /*simulationBox*/,
+        physicalData::PhysicalData & /*physicalData*/,
+        const std::shared_ptr<pot::CoulombPotential> & /*coulPot*/,
+        const molsys::CellList & /*cellList*/,
+        const PotentialSettings & /*potentialSettings*/
+    )
+    {
+    }
+
+    inline void InterWaterStrategyNull::calculateHotspotSmoothingMMForces(
+        const InterWaterState & /*state*/,
+        molsys::SimulationBox & /*simulationBox*/,
+        physicalData::PhysicalData & /*physicalData*/,
+        const std::shared_ptr<pot::CoulombPotential> & /*coulPot*/,
+        const molsys::CellList & /*cellList*/,
+        const PotentialSettings & /*potentialSettings*/
+    )
+    {
+    }
 
     class InterWaterStrategyBruteForce : public InterWaterStrategy
     {
        public:
+        using InterWaterStrategy::InterWaterStrategy;
         void calculate(
             const InterWaterState                        &state,
             molsys::SimulationBox                        &simulationBox,
             physicalData::PhysicalData                   &physicalData,
             const std::shared_ptr<pot::CoulombPotential> &coulPot,
-            const molsys::CellList & /*cellList*/
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings &potentialSettings
         ) override;
 
         void calculateCoreToOuterForces(
@@ -252,7 +328,8 @@ namespace waterModel
             molsys::SimulationBox                        &simulationBox,
             physicalData::PhysicalData                   &physicalData,
             const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-            const molsys::CellList & /*cellList*/
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings &potentialSettings
         ) override;
 
         void calculateLayerToOuterForces(
@@ -260,7 +337,8 @@ namespace waterModel
             molsys::SimulationBox                        &simulationBox,
             physicalData::PhysicalData                   &physicalData,
             const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-            const molsys::CellList & /*cellList*/
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings &potentialSettings
         ) override;
 
         void calculateOuterToOuterForces(
@@ -268,7 +346,8 @@ namespace waterModel
             molsys::SimulationBox                        &simulationBox,
             physicalData::PhysicalData                   &physicalData,
             const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-            const molsys::CellList & /*cellList*/
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings &potentialSettings
         ) override;
 
         void calculateHotspotSmoothingMMForces(
@@ -276,19 +355,22 @@ namespace waterModel
             molsys::SimulationBox                        &simulationBox,
             physicalData::PhysicalData                   &physicalData,
             const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-            const molsys::CellList & /*cellList*/
+            const molsys::CellList & /*cellList*/,
+            const PotentialSettings &potentialSettings
         ) override;
     };
 
     class InterWaterStrategyCellList : public InterWaterStrategy
     {
        public:
+        using InterWaterStrategy::InterWaterStrategy;
         void calculate(
             const InterWaterState                        &state,
             molsys::SimulationBox                        &simulationBox,
             physicalData::PhysicalData                   &physicalData,
             const std::shared_ptr<pot::CoulombPotential> &coulPot,
-            const molsys::CellList                       &cellList
+            const molsys::CellList                       &cellList,
+            const PotentialSettings                      &potentialSettings
         ) override;
 
         void calculateCoreToOuterForces(
@@ -296,7 +378,8 @@ namespace waterModel
             molsys::SimulationBox                        &simulationBox,
             physicalData::PhysicalData                   &physicalData,
             const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-            const molsys::CellList                       &cellList
+            const molsys::CellList                       &cellList,
+            const PotentialSettings                      &potentialSettings
         ) override;
 
         void calculateLayerToOuterForces(
@@ -304,7 +387,8 @@ namespace waterModel
             molsys::SimulationBox                        &simulationBox,
             physicalData::PhysicalData                   &physicalData,
             const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-            const molsys::CellList                       &cellList
+            const molsys::CellList                       &cellList,
+            const PotentialSettings                      &potentialSettings
         ) override;
 
         void calculateOuterToOuterForces(
@@ -312,7 +396,8 @@ namespace waterModel
             molsys::SimulationBox                        &simulationBox,
             physicalData::PhysicalData                   &physicalData,
             const std::shared_ptr<pot::CoulombPotential> &coulPot,
-            const molsys::CellList                       &cellList
+            const molsys::CellList                       &cellList,
+            const PotentialSettings                      &potentialSettings
         ) override;
 
         void calculateHotspotSmoothingMMForces(
@@ -320,7 +405,8 @@ namespace waterModel
             molsys::SimulationBox                        &simulationBox,
             physicalData::PhysicalData                   &physicalData,
             const std::shared_ptr<pot::CoulombPotential> &coulPot,
-            const molsys::CellList                       &cellList
+            const molsys::CellList                       &cellList,
+            const PotentialSettings                      &potentialSettings
         ) override;
     };
 

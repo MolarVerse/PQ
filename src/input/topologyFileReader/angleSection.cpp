@@ -27,8 +27,8 @@
 #include <vector>
 
 #include "angleForceField.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
 #include "simulationBox.hpp"
 
 namespace input::topology
@@ -45,8 +45,9 @@ namespace input::topology
      * 5. linker marked with a '*' (optional)
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the topology file being processed
+     * @param data Reference to the TopologyProcessData object that holds the
+     * simulation box, constraints, and force field information.
      *
      * @throws exc::TopologyException if number of elements in line is
      * not 4 or 5
@@ -56,8 +57,8 @@ namespace input::topology
      */
     void AngleSection::processSection(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
+        size_t                    lineNumber,
+        TopologyProcessData      &data
     )
     {
         // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
@@ -111,14 +112,14 @@ namespace input::topology
             );
         }
 
-        auto &simBox = engine.getSimulationBox();
+        auto &simBox = data.simulationBox;
 
         const auto [molecule1, atomIdx1] =
-            simBox.findMoleculeByGlobalAtomIndex(atom1);
+            simBox->findMoleculeByGlobalAtomIndex(atom1);
         const auto [molecule2, atomIdx2] =
-            simBox.findMoleculeByGlobalAtomIndex(atom2);
+            simBox->findMoleculeByGlobalAtomIndex(atom2);
         const auto [molecule3, atomIdx3] =
-            simBox.findMoleculeByGlobalAtomIndex(atom3);
+            simBox->findMoleculeByGlobalAtomIndex(atom3);
 
         const auto mols        = {molecule2, molecule1, molecule3};
         const auto atomIndices = {atomIdx2, atomIdx1, atomIdx3};
@@ -127,7 +128,7 @@ namespace input::topology
             ff::AngleForceField(mols, atomIndices, angleType);
         angleForceField.setIsLinker(isLinker);
 
-        engine.getForceField()->addAngle(angleForceField);
+        data.forceField->addAngle(angleForceField);
     }
 
     /**
@@ -145,10 +146,7 @@ namespace input::topology
      *
      * @throws exc::TopologyException if endedNormal is false
      */
-    void AngleSection::endedNormally(
-        const bool endedNormal,
-        size_t     lineNumber
-    ) const
+    void AngleSection::endedNormally(bool endedNormal, size_t lineNumber) const
     {
         if (!endedNormal)
         {

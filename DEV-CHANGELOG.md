@@ -8,6 +8,156 @@ in `CHANGELOG.md`.
 ## Next Release
 
 <!-- insertion marker -->
+## [v1.2.0](https://github.com/MolarVerse/PQ/releases/tag/v1.2.0) - 2026-12-05
+
+### Enhancements
+
+- `out::AseTrajOutput` derives from `out::Output` and writes ASE's ULM format (version 3) through the typed `out::ulm::Writer` and `out::ulm::JsonObject`, with mp-units for the ASE units. `Frame::Atom` now carries the mass; the atomic number helper moved from `H5mdOutput::species` to `out::atomicNumber` (#1309).
+- `Frame::potentialEnergy` is an `EnergyPerMol`, and the atom names without an element are listed next to `atomNumberMap` (#1309).
+- `out::EnergyColumns` is the single column list for the `.en` header, `.en` data and `.info` (#1250).
+- `out::ExtxyzOutput` writes the extxyz file from the `Frame` on the writer thread, with `TextBuffer`; `TrajectoryFormat` selects it in `EngineOutput::_writeFrame`, `Frame` carries the total energy and `EngineOutput::writeFrame` takes it (#1201).
+- The dictionary converter of the input parser is generic: `Converter<std::unordered_map<std::string, V>>` parses `key:value,key:value` for every value type `V` that has a `Converter` (double, integers, bool, string, enums); floating point values must still be finite. `hubbard_derivs` keeps its syntax and messages (#1370).
+- `out::H5mdOutput` writes H5MD 1.1 with the HDF5 C API behind a pimpl; only `h5mdOutput.cpp` includes HDF5 (no PCH, no unity batch). New CMake option `BUILD_WITH_HDF5` (default OFF); without it `traj_format = h5md` throws `CompileTimeException` (#1217).
+- fix not yet released handling of simulation time in h5md file. Now we really use always the correct time not the deduced one from timestep.
+- `regression_mm_opt_constraints` runs the new `h2o_mm_opt_mshake` example and compares it with SHAKE on all three water distances (#1321).
+- `OptEngine` applies SHAKE after each step and projects the forces with RATTLE; in `mm-opt`, `ConstraintSettings::finalize` sets `shake-iter` and `rattle-iter` to 1000 unless the user sets them; `SimulationBox::flattenVelocities` and `deFlattenVelocities` are now built without MPI too (#1320, #1330).
+- `ResetKinetics::checkMomentumDrift` runs before the kinetics reset and picks the message from `getInitialMomentumResetSteps`/`getMomentumResetInterval` (#1251).
+- Extend `scripts/perf_local.py` with `--suite scenarios|all`: whole `PQ` runs of examples and integration test inputs (`benchmarks/scenarios.json`), compared with a base by callgrind instruction counts and paired CPU time.
+- Add `scripts/perf_local.py`, which runs the checks of the CI performance gate (instruction counts and paired timing) locally for the working tree against a base commit, with a cached base, `--only` to select benchmarks and a quick `--counts-only` mode.
+
+### Bug Fixes
+
+- New `PhysicalData::getPotentialEnergy()`; `MDEngine` passes it to `EngineOutput::writeFrame`, and `Frame::totalEnergy` is renamed to `potentialEnergy` (#1215).
+- Fix the build of `dev`: `testIntraNonBondedMap.cpp` called the old `PhysicalData` accessors `getIntraCoulombEnergy` and `getIntraNonCoulombEnergy`, which the automatic getters renamed to `get_intraCoulombEnergy` and `get_intraNonCoulombEnergy`.
+- Fix `ForceField::findJCouplingTypeById`, which searched a copy of the list and could return a dangling reference.
+- `HessianEngine::_runOptimization` writes the output of the converged step before it leaves the loop; a regression test checks the last `.rst` step (#1336).
+- `learning-rate-decay` defaults to 1.0, `OptEngine::run` only throws when the learning rate strategy stops the run, `Settings::validate` rejects constraints for optimization jobs, and `regression_mm_opt_example` runs the new `ar3_mm_opt` example (#1263, #1300).
+- `OptEngine::run` writes the output of the converged step before it leaves the loop; a regression test checks the last `.rst` step (#1338).
+- `ConstraintsSetup` logs `MShake::calcNumberOfMShakeMolecules` via the new `Constraints::getNumberOfMShakeMolecules`; the bond count moves to its own log line.
+- Fix the build of `dev`: the `opt-rattle-timestep` key and its test used `addKeyword` and `getKeywordFuncMap`, which the input parser cleanup removed; the key is registered in the `InputRegistry` only.
+- New `utilities::TerminalProgressBar` wraps the external progress bar and writes nothing when `isatty` reports that stdout is not a terminal (#1291).
+- `utilities::startPython` starts the embedded interpreter only for ASE jobs, with `program_name` set to the `python3.X` on `PATH` or the build interpreter, and keeps PQ's SIGINT handler (#1264).
+- `utilities::isExecutableFile` and `utilities::findInSearchPath` (in `executablePath`) do the generic `PATH` lookup; `startPython` only adds the Python name and the build interpreter fallback.
+- `pq_python::select` checks every Python C-API result and throws `InputFileException` with the failed step and the Python exception; the helpers live in `pq_python::error` (`pythonError.hpp`, `testPythonError`), and `testSelection` blocks PQAnalysis and `lark` with an import hook (#1334).
+- Fix the build of release branches: the version taken from a branch `release/vX.Y.Z` is `vX.Y.Z+<hash>` like every other version, `SemVer` does not parse `vX.Y.Z-<hash>`; `testPQGitVersion` checks the version of a release branch, of another branch and of a detached checkout.
+- `SimulationBoxSetup::writeSetupInfo` warns on all-zero start velocities only for non-ring-polymer MD with `init_velocities = false` and a start temperature above 0 K (#1261).
+
+### Performance
+
+- Define the `PotentialSettings` getters for the Coulomb cutoff and the 1-4 scaling factors inline, so the intra-molecular force loop no longer pays a function call per pair (`forceKernel` instruction count -2 % instead of +7 % after the settings injection).
+- `InterWaterStrategyCellList::calculate` picks the O-O/O-H/H-H pair in one lambda, so GCC inlines `calculateSingleInteraction` in the loop (#1304).
+- Trajectory (xyz, vel, force, chrg) and restart files are formatted with `std::to_chars` into a reused buffer, so writing them is faster; the files are byte-identical (#1158).
+
+### Build
+
+- Enable the devops `noMaybeUnusedParam`, `noVoidPointerParam` and `preferMstdCopyMoveMacros` checks and fix the existing code to pass them.
+- Point the `external/devops` submodule at its new home, `MolarVerse/devops`.
+- Turn on the devops `noTrivialTypeAlias`, `noUnitAlias`, `noSingleUseConstexpr`, `noPlainDoubleQuantity` and `consistentGetterPrefix` checks and fix the existing code to pass them.
+- CMake takes the version of a build on the branch `release/vX.Y.Z` from the branch name (`vX.Y.Z-<hash>`) instead of the last tag, so builds of a release PR report the new version before its tag exists; detached CI checkouts use `GITHUB_HEAD_REF` or `GITHUB_REF_NAME`.
+- CMake warns at configure time when no `vX.Y.Z` tag is reachable and the version of the build is therefore the unknown `v0.0.0` (source archive, clone without tags, no git).
+
+### CI
+
+- Check the files in batches of 30, each in a fresh `clangd-tidy` process (`scripts/clang_tidy.sh --batch-size`, 0 = one process), because one process over the 135 files of a large change grew until the runner was killed (exit 143); all batches run and the first failing exit status is returned. The VS Code tasks pass the batch size.
+- Drop the Codecov upload token from `codecov.yml`; CI already passes it from the `CODECOV_TOKEN` secret.
+- Pin the conda-forge `dftbplus` of the integration tests to the `nompi` build; the MPI build of dftbplus 26.1 refuses to run with OpenMP threads unless `OMP_NUM_THREADS=1`, which failed every QM integration test.
+- New `hdf5-build` CI job: builds with `-DBUILD_WITH_HDF5=ON` and runs the H5MD tests; part of `ci-build-gate` (#1217).
+- Lower the thresholds of the performance gate for callgrind instruction counts and for heap allocation counts from 2% to 1%.
+- Do not run the bundled QM script lookup tests and the fake-ORCA regression tests in static and Singularity builds, which require `qm_script_full_path`; this fixes the nightly static builds.
+- Add the Stack Test workflow: release and hotfix pull requests run short MD and Hessian jobs, check the output format against `scripts/stack_test_formats.json` and read the output with PQSetup, PQAnalysis, PQEnalyzer and PQViewer (PyPI release and `main`) (#1353).
+- Run the static LTO build with its tests, and the static Singularity build, on every pull request into main (release and hotfix pull requests), so that static-only test failures are found before a release is merged.
+- Archive each published release as a new version of the Zenodo record with `scripts/zenodo_archive.py`; `Zenodo Archive` can also be run by hand for missed releases.
+
+### Tests
+
+- Add integration tests for the cell list together with the Berendsen manostat: the NPT run against its reference, and a run with a fast manostat in which the box moves by 15% and the number of neighbouring cells changes, compared frame by frame with the brute-force run.
+- Add unit tests for the key lifecycle/deprecation interface (`Lifecycle`, `deprecate`, `checkWellFormed`).
+- Add a regression test that compares the defaults documented in the user guide (relaxation times, friction, Nose-Hoover chain, compressibility, isotropy, Coulomb cut-off, reset kinetics frequencies and the default output file names) with what PQ reports in the log of a run, parsing the numbers from inputFile.rst.
+- Test that `traj_format = extxyz` opens only the extxyz file and none of the xyz, vel, force or chrg files (#1201).
+- Add unit tests for the file keywords of the input parser without path validation, and for the activation of the intra non-bonded interactions by the intra-nonBonded_file keyword.
+- Add unit tests for the box section (a manostat with full anisotropic coupling makes the box triclinic, other settings keep it orthorhombic, MM-MD refuses both) and integration tests for `full_anisotropic` from a box with 90° angles (QM-MD) and its refusal in MM-MD.
+- Fix the build of `testOutputFilesSetup`: the H5MD test no longer calls the removed `GeneralSettings::setIsRingPolymerMDActivated`; the `MM_MD` job type already turns ring polymer MD off.
+- Add unit tests for the key:value map converter, the selection error messages and the reference_file and opt_file keywords of the input parsers.
+- Add a script test that compares the input keywords registered by the parsers with the keys documented in the user guide, so that a documented keyword PQ rejects or a registered keyword without documentation is found by CI.
+- Add integration tests for the distance constraints in MM-MD: one O-H pair with a `DIST_CONSTRAINTS` restraint is compared with a model of the run (frames and both restraint energies); also nothing between the bounds, off by default and invalid lines refused.
+- Make failing integration tests say what went wrong: a PQ run with a non-zero exit status fails with the command, exit status, end of stdout and stderr, and a file that differs from its reference is reported with the worst value (frame, atom, column), the number of values out of tolerance and the differing frame headers.
+- Give `check_pq_output` an optional absolute force tolerance (`force_atol`) and use it (`DFTB_FORCE_ATOL`, 1e-4 kcal/mol/Angstrom) in the dftb+ based integration tests, so the noise of dftb+ forces on components close to zero no longer fails the qm-mm tests.
+- Add integration tests that compare the MM Hessian of a harmonic O-H bond with the analytic result for the central, forward and five-point builders (error order and scaling with the displacement included), plus its info file and the refusal of the analytic builder.
+- Add integration tests for `init_velocities`, `random_seed` and `density` on the cgo system: velocities drawn at exactly the target temperature, the velocities of the start file kept or replaced, the 0 K start with its warning, reproducible runs with a seed, and the cubic box inferred from the density.
+- Add integration tests for the Berendsen manostat with `isotropy = anisotropic` and `xy` (compared with references), with a fixed axis and with the cell list, and for the stochastic rescaling manostat with a temperature ramp (same `random_seed` gives the same run).
+- Add integration tests for M-SHAKE on 2000 rigid TIP3P waters (reference, bond lengths and bond velocities of every water) and for the cell list together with the force field, SHAKE and Wolf on `chig` (must equal brute force).
+- Add integration tests for mm-opt with steepest descent and Adam on a harmonic O-H bond: written frames and .opt rows are compared with a Python model for all learning rate strategies, plus the convergence epoch, the converged final step, the default decay of 1.0 and the warning of a run that does not converge.
+- Add integration tests for the output options on the cgo system: `output_freq` (every n-th step, the interval averages of the energy and momentum files, the dry run with 0), `overwrite_output`, custom and default file names, `include_output_metadata` and `async_output`, each compared with a plain run of the same input.
+- Add integration tests for the pair potentials of the force field mode: one charged pair at rest is compared with the formulas for the shifted, reaction field and Wolf Coulomb potentials and the LJ, Buckingham and Morse pairs of the parameter file (energies and forces, inside and beyond the cutoff).
+- Add integration tests for the reset kinetics keys `nscale`, `fscale`, `nreset`, `freset`, `nreset_angular` and `freset_angular` on the cgo system: the temperature and the total or angular momentum (`.en`, `.mom`) are checked to be reset in exactly the selected steps, with a drifting start file and a Langevin run for the momentum.
+- Add integration tests for the Nose-Hoover chain thermostat with a temperature ramp (compared with a reference) and for the velocity rescaling and Langevin thermostats (same `random_seed` gives the same run, another seed another run, and the thermostat changes the run); the failure messages of the integration tests now count NaN as out of tolerance.
+- Add integration tests for a triclinic box with DFTB+ (NVE against a reference with a check of the lattice that is written for DFTB+, a Berendsen manostat with `full_anisotropic` that changes the angles, `anisotropic` that keeps them) and a test that MM-MD refuses a triclinic box with the documented message.
+- Add a unit test that the inter-water cell list strategy gives the same energies and forces as the brute force strategy (water-water, QM/MM and hotspot smoothing forces) on a box that fills the periodic cell.
+- Add unit tests for the Langevin thermostat (equilibrium temperature of a bath, seeded reproducibility, damping, copies) and for the ring polymer restart file reader (formats, comments, errors, round trip with the writer).
+- Add a complete unit test suite for `PotentialSettings`, including `finalize` for the non-Coulomb and water cutoff radii.
+- Add a unit test that the potential cell list strategy gives the same energies and forces as the brute force strategy for the MM, QM/MM and hotspot smoothing forces on a box that fills the periodic cell, with and without an intermolecular water model.
+- Make the restart round trip integration test exact: the final restart file and the last frames of a continued run must be identical to the byte, now also for a Nose-Hoover chain; add unit tests for the exact number formats of the text buffer and the restart writer.
+- Add an integration test that a run stopped after 5 steps and continued from the restart file PQ wrote gives the same positions, velocities, forces, box and step counter as one run of 10 steps (NVE and Berendsen NPT), and a unit test for the box line of the restart file.
+- Add a unit test of the restart file reader and integration tests for the refusal of a start file without atoms (mm-md, mm-md with the Nose-Hoover chain, mm-opt, mm-hessian; box only, empty file, only a comment).
+- Update the frame headers of the cgo and chig reference trajectories of the integration tests to the box written with full precision (only the header lines changed).
+- `testTurbomoleScripts` checks the Python Turbomole drivers against recorded Perl outputs, so it also runs where Perl is not installed.
+- Add a regression test that runs `PQ --validate` on every input file of the examples directory (portable and installed scope), so that stale script names, missing setup files and invalid values in examples are found by CI.
+- Add unit tests for the rigid water geometry of the water models (O-H distance and H-O-H angle of every rigid model, none for the flexible ones) and for the reference files of the intra- and intermolecular models.
+
+### Internal
+
+- make MoleculeType const correct and use const refs for containers
+- make physicalData being owned by value from engine and remove it from evaluator/optimizer
+- use `mstd` `CONST_GETTER_SETTER` for `PhysicalData` members
+- enforce writing cutoff without capital `O`
+- make simulationBox being owned by value from engine along with other members and remove them from evaluator/optimizer 
+- remove engine deps from `RestartFileReader`
+- remove engine deps from `MoldescriptorReader`
+- remove engine deps from `TopologyFileReader`
+- centralize restart file keywords
+- remove engine deps from `ParameterFileReader`
+- remove engine deps from `IntraNonBondedFileReader`
+- Remove the old input parser machinery: `InputFileParser::addKeyword`/`ParseFunc` with its keyword function, required and count maps, the same maps of `InputFileReader`, `InputFileReader::postProcess` and `adapt()`. The reader parses through the `InputRegistry` of the parsers; `jobtype` and `start_file` are checked in `validateInputConfiguration` (#580).
+- Rename `energyStepLabel` to `STEP[-]`; PQAnalysis reads both names.
+- Move `SigintRelease` into `utilities::detail`, define `StaticMatrix3x3::zero` outside its class and fix a forbidden `CutOff` spelling, so a full devops `cpp_checks` run on dev is clean.
+- Turn on the `noInClassMemberDefinition` devops check and define member functions outside their class.
+- Store intra non-bonded partners as a typed atom index plus 1-4 flag instead of signed 0-based ints (#1255).
+- The `jobtype` input key is now parsed generically from the `JobType` enum; `qm_rpmd` remains accepted as an alias for `ring_polymer_qm_md`.
+- introduce `kinetics::Kinetics` state object that owns the current target temperature and temperature ramping; thermostats, manostats and `ResetKinetics` now receive the target temperature as an argument instead of storing it.
+- Turn on the `maxAnonymousNamespaceSize` devops check and move large anonymous namespaces into named `detail` namespaces.
+- Turn on the `noConstValueParam` devops check and drop top-level `const` from by-value parameters.
+- output classes are constructed with their final file name and open their file with the first write; `Output::setFilename`, `EngineOutput::open*Output` and the per-file getters of `EngineOutput` for the trajectory files are gone, `TrajOutput` selects the trajectory writers by format
+- `OutputFileSettings::getRequiredFiles` is the single place that decides which output files a job type writes, and `OutputFileSettings::finalize` takes the job type and throws if one of them exists and overwriting is off
+- Rename the `WITH_WITH_PYTHON_BINDINGS` guard macro to `WITH_PYTHON_BINDINGS` (#1314).
+- Remove a stray build-log archive under `.crabbox/` and ignore that folder.
+- Remove the empty, unused `.iwyu.imp` mapping file.
+- finish removing static access from `ThermostatSettings`
+- remove static access from `TimingsSetting`
+- inject `HybridSettings` into the input parser, setup, engines, QM runners and potentials instead of using static access; the inner region center now lives in `HybridSettings` (default atom 0)
+- start making `PotentialSettings` non-static - additionally use a single source of truth for coulomb cutoff
+- finish making `PotentialSettings` non-static
+- remove static access for jobtype
+- finish removing all static accesses of settings
+- add short macros for getter and setters in `Filesettings`, `ConvSettings` 
+- add short macros for getter and setters in `ConstraintSettings` 
+- add short macros for getter and setters in `ForceFieldSettings` 
+- add short macros for getter and setters in `HessianSettings` 
+- add short macros for getter and setters in `HybridSettings` 
+- enforce `Tag` for `Setting` class
+- add short macros for getter and setters in `ManostatSettings` 
+- add short macros for getter and setters in `OptimizerSettings` 
+- add short macros for getter and setters in `OutputFileSettings` 
+- add short macros for getter and setters in `PotentialSettings` 
+- add short macros for getter and setters in `QMSettings` 
+- finish adding short macros for getter and setters in all settings classes
+- introduce unitful PQ
+
+### Documentation
+
+- Add the rules for returned aggregates, EXPECT_THROW_MSG and unused includes to the static analysis rules in AGENTS.md.
+- Document in AGENTS.md the clang-tidy, cpp_checks and clang -Werror rules that CI enforces (braces, parentheses, identifier length, designated initializers, parameter names, unused lambda captures).
+- Drop the outdated second CI table from `AGENTS.md` and stop saying the release check waits for LINT; it only waits for BUILD.
+
 ## [v1.1.0](https://github.com/MolarVerse/PQ/releases/tag/v1.1.0) - 2026-11-14
 
 ### Build

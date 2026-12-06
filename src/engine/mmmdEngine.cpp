@@ -34,33 +34,44 @@ namespace engine
      */
     void MMMDEngine::calculateForces()
     {
-        getCellList().updateCellList(getSimulationBox());
+        getCellList().updateCellList(
+            get_simulationBox(),
+            getSettings().potentialSettings.get_coulombRadiusCutoff(),
+            getSettings().generalSettings
+        );
 
         getPotential()->calculateForces(
-            getSimulationBox(),
-            getPhysicalData(),
+            get_simulationBox(),
+            get_physicalData(),
             getCellList(),
-            getSettings().waterModelSettings
+            getSettings().waterModelSettings,
+            getSettings().potentialSettings
         );
 
-        _getInterWater().calculate(
-            getSimulationBox(),
-            getPhysicalData(),
+        _get_interWater().calculate(
+            get_simulationBox(),
+            get_physicalData(),
             getPotential()->getCoulombPotSharedPtr(),
-            getCellList()
+            getCellList(),
+            getSettings().potentialSettings
         );
 
-        getIntraNonBonded()->calculate(getSimulationBox(), getPhysicalData());
+        get_intraNonBonded().calculate(
+            get_simulationBox(),
+            get_physicalData(),
+            getSettings().potentialSettings
+        );
 
-        const auto virial = virial::calculateVirial(getSimulationBox());
-        getPhysicalData().setVirial(virial);
+        const auto virial = virial::calculateVirial(get_simulationBox());
+        get_physicalData().set_virial(virial);
 
         getForceField()->calculateBondedInteractions(
-            getSimulationBox(),
-            getPhysicalData()
+            get_simulationBox(),
+            get_physicalData(),
+            getSettings().potentialSettings
         );
 
-        _getIntraWater().calculate(getSimulationBox(), getPhysicalData());
+        _get_intraWater().calculate(get_simulationBox(), get_physicalData());
     }
 
 }   // namespace engine

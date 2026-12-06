@@ -37,7 +37,6 @@
 
 namespace constraints
 {
-
     /**
      * @brief constructor
      *
@@ -79,29 +78,38 @@ namespace constraints
     /**
      * @brief applies both shake and mShake algorithm to all bond constraints
      *
-     * @param simulationBox
+     * @param simulationBox the simulation box to apply periodic boundary
+     * conditions
+     * @param timeStep the integration time step used for velocity updates
      */
-    void Constraints::applyShake(molsys::SimulationBox &simulationBox)
+    void Constraints::applyShake(
+        molsys::SimulationBox &simulationBox,
+        const Time            &timeStep
+    )
     {
         if (!_constraintSettings->isShakeLikeActive())
             return;
 
         if (_constraintSettings->isShakeActivated())
-            _applyShake(simulationBox);
+            _applyShake(simulationBox, timeStep);
 
         if (_constraintSettings->isMShakeActivated())
-            _applyMShake(simulationBox);
+            _applyMShake(simulationBox, timeStep);
     }
 
     /**
      * @brief applies the shake algorithm to all bond constraints
      *
      * @param simulationBox
+     * @param timeStep the integration time step used for velocity updates
      *
      * @throws exc::ShakeException if shake algorithm does not
      * converge
      */
-    void Constraints::_applyShake(molsys::SimulationBox &simulationBox)
+    void Constraints::_applyShake(
+        molsys::SimulationBox &simulationBox,
+        const Time            &timeStep
+    )
     {
         auto _ = scopedTimer(TimerId::Constraints, "Shake");
 
@@ -110,16 +118,19 @@ namespace constraints
 
         size_t iter = 0;
 
-        while (!converged && iter <= _constraintSettings->getShakeMaxIter())
+        while (!converged && iter <= _constraintSettings->get_shakeMaxIter())
         {
             convergedVector.clear();
 
-            auto applyShakeSingleBond =
-                [&simulationBox, &convergedVector, this](auto &bondConst)
+            auto applyShakeSingleBond = [&simulationBox,
+                                         &convergedVector,
+                                         &timeStep,
+                                         this](auto &bondConst)
             {
                 convergedVector.push_back(bondConst.applyShake(
                     simulationBox,
-                    _constraintSettings->getShakeTolerance()
+                    _constraintSettings->get_shakeTolerance(),
+                    timeStep
                 ));
             };
 
@@ -127,7 +138,7 @@ namespace constraints
 
             converged = std::ranges::all_of(
                 convergedVector,
-                [](const bool isConverged) { return isConverged; }
+                [](bool isConverged) { return isConverged; }
             );
 
             ++iter;
@@ -148,15 +159,20 @@ namespace constraints
      * @brief applies the mShake algorithm to all bond constraints
      *
      * @param simulationBox
+     * @param timeStep the integration time step used for velocity updates
      *
      */
-    void Constraints::_applyMShake(molsys::SimulationBox &simulationBox)
+    void Constraints::_applyMShake(
+        molsys::SimulationBox &simulationBox,
+        const Time            &timeStep
+    )
     {
         auto _ = scopedTimer(TimerId::Constraints, "MShake - Shake");
         _mShake->applyMShake(
             simulationBox,
-            _constraintSettings->getMShakeMaxIter(),
-            _constraintSettings->getMShakeTolerance()
+            _constraintSettings->get_mshakeMaxIter(),
+            _constraintSettings->get_mshakeTolerance(),
+            timeStep
         );
     }
 
@@ -196,7 +212,7 @@ namespace constraints
 
         size_t iter = 0;
 
-        while (!converged && iter <= _constraintSettings->getRattleMaxIter())
+        while (!converged && iter <= _constraintSettings->get_rattleMaxIter())
         {
             convergedVector.clear();
 
@@ -204,7 +220,7 @@ namespace constraints
                 [&convergedVector, this](auto &bondConstraint)
             {
                 convergedVector.push_back(bondConstraint.applyRattle(
-                    _constraintSettings->getRattleTolerance()
+                    _constraintSettings->get_rattleTolerance()
                 ));
             };
 
@@ -212,7 +228,7 @@ namespace constraints
 
             converged = std::ranges::all_of(
                 convergedVector,
-                [](const bool isConverged) { return isConverged; }
+                [](bool isConverged) { return isConverged; }
             );
 
             ++iter;
@@ -227,6 +243,66 @@ namespace constraints
                 )
             );
         }
+    }
+
+    /**
+     * @brief corrects the positions with SHAKE or M-SHAKE, keeping the
+     * velocities
+     *
+     * @details for geometry optimizations; the time step only enters the
+     * velocity update of SHAKE, which is discarded
+     *
+     * @param simulationBox
+     */
+    void Constraints::applyShakeToPositions(
+        molsys::SimulationBox &simulationBox
+    )
+    {
+        if (!_constraintSettings->isShakeLikeActive())
+        {
+            return;
+        }
+
+        const auto velocities = simulationBox.flattenVelocities();
+
+        applyShake(simulationBox, _constraintSettings->get_optRattleTimeStep());
+
+        simulationBox.deFlattenVelocities(velocities);
+    }
+
+    /**
+     * @brief removes the constraint components from the forces
+     *
+     * @details applies RATTLE to the velocities M^-1 F dt with dt the
+     * opt-rattle-timestep, so the forces become M P M^-1 F with P the RATTLE
+     * projection. RATTLE stops at rattle-tolerance on these velocities, so a
+     * larger dt projects the forces more tightly. The velocities are kept.
+     *
+     * @param simulationBox
+     */
+    void Constraints::projectForces(molsys::SimulationBox &simulationBox)
+    {
+        if (!_constraintSettings->isShakeLikeActive())
+        {
+            return;
+        }
+
+        const auto  velocities = simulationBox.flattenVelocities();
+        const auto &timeStep   = _constraintSettings->get_optRattleTimeStep();
+
+        for (const auto &atom : simulationBox.getAtoms())
+        {
+            atom->setVelocity(timeStep * atom->getForce() / atom->getMass());
+        }
+
+        applyRattle(simulationBox);
+
+        for (const auto &atom : simulationBox.getAtoms())
+        {
+            atom->setForce(atom->getMass() * atom->getVelocity() / timeStep);
+        }
+
+        simulationBox.deFlattenVelocities(velocities);
     }
 
     /**
@@ -273,23 +349,23 @@ namespace constraints
             }
         );
 
-        auto lowerEnergy = 0.0;
-        auto upperEnergy = 0.0;
+        auto lowerEnergy = EnergyPerMol::zero();
+        auto upperEnergy = EnergyPerMol::zero();
 
         std::ranges::for_each(
             _distanceConstraints,
             [&lowerEnergy](const auto &distanceConstraint)
-            { lowerEnergy += distanceConstraint.getLowerEnergy(); }
+            { lowerEnergy += distanceConstraint.get_lowerEnergy(); }
         );
 
         std::ranges::for_each(
             _distanceConstraints,
             [&upperEnergy](const auto &distanceConstraint)
-            { upperEnergy += distanceConstraint.getUpperEnergy(); }
+            { upperEnergy += distanceConstraint.get_upperEnergy(); }
         );
 
-        physicalData.setLowerDistanceConstraints(lowerEnergy);
-        physicalData.setUpperDistanceConstraints(upperEnergy);
+        physicalData.set_lowerDistanceConstraints(lowerEnergy);
+        physicalData.set_upperDistanceConstraints(upperEnergy);
     }
 
     /************************
@@ -393,6 +469,19 @@ namespace constraints
     ) const
     {
         return _mShake->calcNumberOfBondConstraints(simulationBox);
+    }
+
+    /**
+     * @brief returns the number of molecules constrained by M-Shake
+     *
+     * @param simulationBox
+     * @return size_t
+     */
+    size_t Constraints::getNumberOfMShakeMolecules(
+        molsys::SimulationBox &simulationBox
+    ) const
+    {
+        return _mShake->calcNumberOfMShakeMolecules(simulationBox);
     }
 
     /**

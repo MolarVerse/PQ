@@ -39,6 +39,7 @@
 #include "potential.hpp"
 #include "potentialSettings.hpp"
 #include "simulationBox.hpp"
+#include "unit_types.hpp"
 
 namespace setup
 {
@@ -118,33 +119,33 @@ namespace setup
      */
     void PotentialSetup::setupCoulomb()
     {
-        const auto coulRCut =
-            settings::PotentialSettings::getCoulombRadiusCutOff();
-        const auto wolfParam = settings::PotentialSettings::getWolfParameter();
-        const auto rfEpsilon =
-            settings::PotentialSettings::getReactionFieldEpsilon();
+        const auto &potentialSettings = _engine.getSettings().potentialSettings;
+        const auto  wolfParam         = potentialSettings.get_wolfParameter();
+        const auto  rfEpsilon = potentialSettings.get_reactionFieldEpsilon();
         const auto &potential = _engine.getPotential();
 
-        switch (settings::PotentialSettings::getCoulombLongRangeType())
+        switch (potentialSettings.get_coulombLRType())
         {
             using enum CoulombLongRangeType;
 
             case REACTION_FIELD:
                 potential->makeCoulombPotential(
-                    pot::CoulombReactionField(coulRCut, rfEpsilon)
+                    pot::CoulombReactionField(potentialSettings, rfEpsilon)
                 );
                 return;
 
             case WOLF:
                 potential->makeCoulombPotential(
-                    pot::CoulombWolf(coulRCut, wolfParam)
+                    pot::CoulombWolf(potentialSettings, wolfParam)
                 );
                 return;
 
             case SHIFTED: break;
         }
 
-        potential->makeCoulombPotential(pot::CoulombShiftedPotential(coulRCut));
+        potential->makeCoulombPotential(
+            pot::CoulombShiftedPotential(potentialSettings)
+        );
     }
 
     /**
@@ -195,7 +196,7 @@ namespace setup
     void PotentialSetup::setupNonCoulombicPairs()
     {
         const auto &pot    = _engine.getPotential();
-        auto       &simBox = _engine.getSimulationBox();
+        auto       &simBox = _engine.get_simulationBox();
 
         auto &nonCoulPot = dynamic_cast<pot::ForceFieldNonCoulomb &>(
             pot->getNonCoulombPotential()
@@ -251,10 +252,10 @@ namespace setup
      */
     void PotentialSetup::writeCoulombInfo() const
     {
-        auto &log = _engine.getLogOutput();
+        auto       &log               = _engine.getLogOutput();
+        const auto &potentialSettings = _engine.getSettings().potentialSettings;
 
-        const auto coulLRType =
-            settings::PotentialSettings::getCoulombLongRangeType();
+        const auto coulLRType = potentialSettings.get_coulombLRType();
 
         log.writeSetupInfo(
             std::format(
@@ -265,15 +266,15 @@ namespace setup
         log.writeEmptyLine();
 
         const auto coulRCut =
-            settings::PotentialSettings::getCoulombRadiusCutOff();
-        auto wolfParam = 0.0;
-        auto rfEpsilon = 0.0;
+            _engine.getSettings().potentialSettings.get_coulombRadiusCutoff();
+        InvDistance wolfParam = InvDistance::zero();
+        auto        rfEpsilon = 0.0;
 
         if (coulLRType == CoulombLongRangeType::WOLF)
-            wolfParam = settings::PotentialSettings::getWolfParameter();
+            wolfParam = potentialSettings.get_wolfParameter();
 
         if (coulLRType == CoulombLongRangeType::REACTION_FIELD)
-            rfEpsilon = settings::PotentialSettings::getReactionFieldEpsilon();
+            rfEpsilon = potentialSettings.get_reactionFieldEpsilon();
 
         const auto coulRCutStr =
             std::format("Coulomb radius cut-off: {}", coulRCut);
@@ -307,7 +308,7 @@ namespace setup
 
         if (_engine.getSettings().forceFieldSettings.isNonCoulombicActive())
         {
-            auto      &simBox = _engine.getSimulationBox();
+            auto      &simBox = _engine.get_simulationBox();
             const auto nGlobalVdwTypes =
                 simBox.getExternalGlobalVdwTypes().size();
 

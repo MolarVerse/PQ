@@ -16,10 +16,8 @@ use-energy-conv              false      true
 use-force-conv               false      true
 use-max-force-conv           false      true
 use-rms-force-conv           false      true
-energy-conv                  false      0.0001
 rel-energy-conv              false      0.0001
 abs-energy-conv              false      0.0001
-force-conv                   false      0.0001
 max-force-conv               false      0.0001
 rms-force-conv               false      0.0001
 
@@ -33,6 +31,7 @@ rattle-iter                  false      20
 rattle-tolerance             false      1e-6
 mshake-tolerance             false      1e-6
 mshake-iter                  false      20
+opt-rattle-timestep          false      1.0
 distance-constraints         false      true
 
 long_range                   false      shifted
@@ -98,6 +97,10 @@ hybrid_center_file           false      hybrid_center.xyz
 vel_file                     false      vel.dat
 restart_file                 false      restart.rst
 charge_file                  false      charge.dat
+extxyz_file                  false      traj.extxyz
+h5md_file                    false      traj.h5md
+ase_traj_file                false      traj.ase.traj
+traj_format                  false      extxyz
 force_file                   false      force.dat
 virial_file                  false      virial.dat
 stress_file                  false      stress.dat
@@ -120,9 +123,11 @@ freset                       false      10
 nreset_angular               false      10
 freset_angular               false      10
 freset_forces                false      10
+momentum_warn_threshold      false      0.01
 
 rcoulomb                     false      12.0
 rnoncoulomb                  false      12.0
+rnoncoulomb_water            false      12.0
 density                      false      1.0
 init_velocities              false      true
 

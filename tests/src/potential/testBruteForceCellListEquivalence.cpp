@@ -32,6 +32,7 @@
 #include "coulombShiftedPotential.hpp"
 #include "generalSettings.hpp"
 #include "guffNonCoulomb.hpp"
+#include "hybridSettings.hpp"
 #include "lennardJonesPair.hpp"
 #include "molecule.hpp"
 #include "moleculeType.hpp"
@@ -40,28 +41,30 @@
 #include "potentialBruteForce.hpp"
 #include "potentialCellList.hpp"
 #include "potentialSettings.hpp"
+#include "privateHelper/potentialSettingsUtils.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "strongTypes.hpp"
-#include "waterModelSettings.hpp"
+#include "units.hpp"
+#include "vector3d.hpp"
 
 namespace
 {
 
     // Box / cell layout is chosen so that the periodic neighbour offsets do not
     // alias the same physical cell: with nNeighbour = ceil(cutoff / cellSize)
-    // we must have kCellsPerSide >= 2 * nNeighbour + 1. Here cellSize = 5 and
-    // cutoff = 4 yield nNeighbour = 1, so kCellsPerSide = 3 is sufficient and
+    // we must have cellsPerSide >= 2 * nNeighbour + 1. Here cellSize = 5 and
+    // cutoff = 4 yield nNeighbour = 1, so 3 cells per side are sufficient and
     // the half-neighbour list in molsys::CellList visits each cell pair exactly
     // once.
-    constexpr double kBoxEdge        = 15.0;
-    constexpr double kCoulombCutOff  = 4.0;
-    constexpr size_t kCellsPerSide   = 3;
-    constexpr double kForceTolerance = 1.0e-10;
+    constexpr Distance kBoxEdge        = 15.0 * angstrom;
+    constexpr Distance kCoulombCutoff  = 4.0 * angstrom;
+    constexpr double   kForceTolerance = 1.0e-10;
 
     struct Placement
     {
-        MolType       molType;
-        linalg::Vec3D position;
+        MolType molType;
+        Pos3D   position;
     };
 
     /*
@@ -83,7 +86,7 @@ namespace
         molsys::OrthorhombicBox orthoBox{{kBoxEdge, kBoxEdge, kBoxEdge}};
         simBox.setBox(orthoBox, false);
 
-        auto buildMoleculeType = [](MolType molType, double charge)
+        auto buildMoleculeType = [](MolType molType, const Charge &charge)
         {
             molsys::MoleculeType molType_;
             molType_.setMoltype(molType);
@@ -98,8 +101,12 @@ namespace
             return molType_;
         };
 
-        simBox.addMoleculeType(buildMoleculeType(MolType{1}, 0.5));
-        simBox.addMoleculeType(buildMoleculeType(MolType{2}, -0.3));
+        simBox.addMoleculeType(
+            buildMoleculeType(MolType{1}, 0.5 * elementary_charge)
+        );
+        simBox.addMoleculeType(
+            buildMoleculeType(MolType{2}, -0.3 * elementary_charge)
+        );
 
         for (const auto &placement : placements)
         {
@@ -108,7 +115,8 @@ namespace
             atom->setAtomType(AtomType{0});
             atom->setExternalAtomType(ExtAtomType{placement.molType.get()});
             atom->setPartialCharge(
-                placement.molType == MolType{1} ? 0.5 : -0.3
+                placement.molType == MolType{1} ? 0.5 * elementary_charge
+                                                : -0.3 * elementary_charge
             );
             atom->setInternalGlobalVDWType(VdwType{0});
             atom->setForceToZero();
@@ -138,8 +146,11 @@ namespace
         }
 
         const auto pair = std::make_shared<pot::LennardJonesPair>(
-            kCoulombCutOff,
-            LJParams{.c6 = -1.0, .c12 = 1.0}
+            kCoulombCutoff,
+            LJParams{
+                .c6  = -1.0 * kcal_per_mol * angstrom6,
+                .c12 = 1.0 * kcal_per_mol * angstrom12
+            }
         );
 
         for (size_t m1 = 1; m1 <= 2; ++m1)
@@ -160,10 +171,16 @@ namespace
 
 TEST(PotentialEquivalence, BruteForceMatchesCellList)
 {
-    settings::PotentialSettings::setCoulombRadiusCutOff(kCoulombCutOff);
-    pot::CoulombPotential::setCoulombRadiusCutOff(kCoulombCutOff);
-    pot::CoulombPotential::setCoulombEnergyCutOff(0.0);
-    pot::CoulombPotential::setCoulombForceCutOff(0.0);
+    Settings settings;
+    settings.potentialSettings.setCoulombRadiusCutoffByUser(kCoulombCutoff);
+    PotentialSettingsUtils::setEnergyCutoff(
+        settings.potentialSettings,
+        0.0 / angstrom
+    );
+    PotentialSettingsUtils::setForceCutoff(
+        settings.potentialSettings,
+        0.0 / angstrom2
+    );
 
     // Cell layout: box 15 Å, 3 cells per side, cellSize 5 Å, cutoff 4 Å.
     // Cells per axis: [-7.5,-2.5], [-2.5,+2.5], [+2.5,+7.5]. Placements are
@@ -171,12 +188,18 @@ TEST(PotentialEquivalence, BruteForceMatchesCellList)
     // cell, one in-cutoff pair across neighbouring cells (including across a
     // periodic boundary), and an out-of-cutoff pair both paths must skip.
     const std::vector<Placement> placements = {
-        {.molType = MolType{1}, .position = {-5.0, -5.0, -5.0}},
-        {.molType = MolType{2}, .position = {-3.0, -4.0, -3.5}},
-        {.molType = MolType{1}, .position = {1.0, 1.5, 2.0}},
-        {.molType = MolType{2}, .position = {2.0, 2.5, 3.5}},
-        {.molType = MolType{1}, .position = {-1.0, 3.0, 1.0}},
-        {.molType = MolType{2}, .position = {7.0, -7.0, 6.0}},
+        {.molType  = MolType{1},
+         .position = linalg::Vec3D{-5.0, -5.0, -5.0} * angstrom},
+        {.molType  = MolType{2},
+         .position = linalg::Vec3D{-3.0, -4.0, -3.5} * angstrom},
+        {.molType  = MolType{1},
+         .position = linalg::Vec3D{1.0, 1.5, 2.0} * angstrom},
+        {.molType  = MolType{2},
+         .position = linalg::Vec3D{2.0, 2.5, 3.5} * angstrom},
+        {.molType  = MolType{1},
+         .position = linalg::Vec3D{-1.0, 3.0, 1.0} * angstrom},
+        {.molType  = MolType{2},
+         .position = linalg::Vec3D{7.0, -7.0, 6.0} * angstrom},
     };
 
     auto simBoxBF = buildSimulationBox(placements);
@@ -185,51 +208,60 @@ TEST(PotentialEquivalence, BruteForceMatchesCellList)
     physicalData::PhysicalData physicalDataBF;
     physicalData::PhysicalData physicalDataCL;
 
-    pot::PotentialBruteForce bruteForce;
+    const HybridSettings     hybridSettings;
+    pot::PotentialBruteForce bruteForce(hybridSettings);
     bruteForce.makeCoulombPotential(
-        pot::CoulombShiftedPotential(kCoulombCutOff)
+        pot::CoulombShiftedPotential(settings.potentialSettings)
     );
     bruteForce.setNonCoulombPotential(buildGuffNonCoulomb());
 
-    pot::PotentialCellList cellListPotential;
+    pot::PotentialCellList cellListPotential(hybridSettings);
     cellListPotential.makeCoulombPotential(
-        pot::CoulombShiftedPotential(kCoulombCutOff)
+        pot::CoulombShiftedPotential(settings.potentialSettings)
     );
     cellListPotential.setNonCoulombPotential(buildGuffNonCoulomb());
 
     // Brute force ignores its molsys::CellList argument; pass a
     // default-constructed one purely to satisfy the signature.
-    WaterModelSettings waterModelSettings;
-    molsys::CellList   dummyCellList;
+    molsys::CellList dummyCellList;
     bruteForce.calculateForces(
         simBoxBF,
         physicalDataBF,
         dummyCellList,
-        waterModelSettings
+        settings.waterModelSettings,
+        settings.potentialSettings
     );
 
-    settings::GeneralSettings::activateCellList();
+    settings.generalSettings.activateCellListByUser();
 
     molsys::CellList cellList;
-    cellList.setNumberOfCells(kCellsPerSide);
+    cellList.setNumberOfCells(3);
     cellList.resizeCells();
-    cellList.setup(simBoxCL);
-    cellList.updateCellList(simBoxCL);
+    cellList.setup(
+        simBoxCL,
+        settings.potentialSettings.get_coulombRadiusCutoff()
+    );
+    cellList.updateCellList(
+        simBoxCL,
+        settings.potentialSettings.get_coulombRadiusCutoff(),
+        settings.generalSettings
+    );
     cellListPotential.calculateForces(
         simBoxCL,
         physicalDataCL,
         cellList,
-        waterModelSettings
+        settings.waterModelSettings,
+        settings.potentialSettings
     );
 
     EXPECT_NEAR(
-        physicalDataBF.getCoulombEnergy(),
-        physicalDataCL.getCoulombEnergy(),
+        physicalDataBF.get_coulombEnergy().numerical_value_in(kcal_per_mol),
+        physicalDataCL.get_coulombEnergy().numerical_value_in(kcal_per_mol),
         kForceTolerance
     );
     EXPECT_NEAR(
-        physicalDataBF.getNonCoulombEnergy(),
-        physicalDataCL.getNonCoulombEnergy(),
+        physicalDataBF.get_nonCoulombEnergy().numerical_value_in(kcal_per_mol),
+        physicalDataCL.get_nonCoulombEnergy().numerical_value_in(kcal_per_mol),
         kForceTolerance
     );
 
@@ -247,15 +279,24 @@ TEST(PotentialEquivalence, BruteForceMatchesCellList)
             const auto fBF = molBF.getAtomForce(atomIdx);
             const auto fCL = molCL.getAtomForce(atomIdx);
 
-            EXPECT_NEAR(fBF[0], fCL[0], kForceTolerance)
-                << "force x mismatch on molecule " << i << " atom "
-                << atomIdx.get();
-            EXPECT_NEAR(fBF[1], fCL[1], kForceTolerance)
-                << "force y mismatch on molecule " << i << " atom "
-                << atomIdx.get();
-            EXPECT_NEAR(fBF[2], fCL[2], kForceTolerance)
-                << "force z mismatch on molecule " << i << " atom "
-                << atomIdx.get();
+            EXPECT_NEAR(
+                fBF.numerical_value_in(kcal_per_mol / angstrom)[0],
+                fCL.numerical_value_in(kcal_per_mol / angstrom)[0],
+                kForceTolerance
+            ) << "force x mismatch on molecule "
+              << i << " atom " << atomIdx.get();
+            EXPECT_NEAR(
+                fBF.numerical_value_in(kcal_per_mol / angstrom)[1],
+                fCL.numerical_value_in(kcal_per_mol / angstrom)[1],
+                kForceTolerance
+            ) << "force y mismatch on molecule "
+              << i << " atom " << atomIdx.get();
+            EXPECT_NEAR(
+                fBF.numerical_value_in(kcal_per_mol / angstrom)[2],
+                fCL.numerical_value_in(kcal_per_mol / angstrom)[2],
+                kForceTolerance
+            ) << "force z mismatch on molecule "
+              << i << " atom " << atomIdx.get();
         }
     }
 }

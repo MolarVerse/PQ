@@ -23,61 +23,73 @@
 #include <gtest/gtest.h>
 
 #include "constraintSettings.hpp"
+#include "defaults.hpp"
+#include "enums/jobtype.hpp"
 #include "referenceSettings.hpp"
+#include "units.hpp"
 #include "waterModelSettings.hpp"
 
 TEST(ConstraintSettingsTest, ShakeMaxIterRoundTrip)
 {
     ConstraintSettings settings;
-    settings.setShakeMaxIterByUser(500U);
-    EXPECT_EQ(settings.getShakeMaxIter(), 500U);
+    settings.set_shakeMaxIterByUser(500U);
+    EXPECT_EQ(settings.get_shakeMaxIter(), 500U);
 
-    settings.setShakeMaxIterByUser(1U);
-    EXPECT_EQ(settings.getShakeMaxIter(), 1U);
+    settings.set_shakeMaxIterByUser(1U);
+    EXPECT_EQ(settings.get_shakeMaxIter(), 1U);
 }
 
 TEST(ConstraintSettingsTest, RattleMaxIterRoundTrip)
 {
     ConstraintSettings settings;
-    settings.setRattleMaxIterByUser(750U);
-    EXPECT_EQ(settings.getRattleMaxIter(), 750U);
+    settings.set_rattleMaxIterByUser(750U);
+    EXPECT_EQ(settings.get_rattleMaxIter(), 750U);
 }
 
 TEST(ConstraintSettingsTest, MShakeMaxIterRoundTrip)
 {
     ConstraintSettings settings;
-    settings.setMShakeMaxIterByUser(5U);
-    EXPECT_EQ(settings.getMShakeMaxIter(), 5U);
+    settings.set_mshakeMaxIterByUser(5U);
+    EXPECT_EQ(settings.get_mshakeMaxIter(), 5U);
 
-    settings.setMShakeMaxIterByUser(2U);
-    EXPECT_EQ(settings.getMShakeMaxIter(), 2U);
+    settings.set_mshakeMaxIterByUser(2U);
+    EXPECT_EQ(settings.get_mshakeMaxIter(), 2U);
 }
 
 TEST(ConstraintSettingsTest, ShakeToleranceRoundTrip)
 {
     ConstraintSettings settings;
-    settings.setShakeToleranceByUser(1.0e-4);
-    EXPECT_DOUBLE_EQ(settings.getShakeTolerance(), 1.0e-4);
+    settings.set_shakeToleranceByUser(1.0e-4);
+    EXPECT_DOUBLE_EQ(settings.get_shakeTolerance(), 1.0e-4);
 
-    settings.setShakeToleranceByUser(1.0e-12);
-    EXPECT_DOUBLE_EQ(settings.getShakeTolerance(), 1.0e-12);
+    settings.set_shakeToleranceByUser(1.0e-12);
+    EXPECT_DOUBLE_EQ(settings.get_shakeTolerance(), 1.0e-12);
 }
 
 TEST(ConstraintSettingsTest, RattleToleranceRoundTrip)
 {
     ConstraintSettings settings;
-    settings.setRattleToleranceByUser(1.0e-6);
-    EXPECT_DOUBLE_EQ(settings.getRattleTolerance(), 1.0e-6);
+    settings.set_rattleToleranceByUser(1.0e-6 * g_per_mol / s);
+    EXPECT_EQ(settings.get_rattleTolerance(), 1.0e-6 * g_per_mol / s);
+}
+
+TEST(ConstraintSettingsTest, OptRattleTimeStepRoundTrip)
+{
+    ConstraintSettings settings;
+    EXPECT_EQ(settings.get_optRattleTimeStep(), 1.0 * fs);
+
+    settings.set_optRattleTimeStepByUser(0.5 * fs);
+    EXPECT_EQ(settings.get_optRattleTimeStep(), 0.5 * fs);
 }
 
 TEST(ConstraintSettingsTest, MShakeToleranceRoundTrip)
 {
     ConstraintSettings settings;
-    settings.setMShakeToleranceByUser(3.0e-5);
-    EXPECT_DOUBLE_EQ(settings.getMShakeTolerance(), 3.0e-5);
+    settings.set_mshakeToleranceByUser(3.0e-5);
+    EXPECT_DOUBLE_EQ(settings.get_mshakeTolerance(), 3.0e-5);
 
-    settings.setMShakeToleranceByUser(1.1e-10);
-    EXPECT_DOUBLE_EQ(settings.getMShakeTolerance(), 1.1e-10);
+    settings.set_mshakeToleranceByUser(1.1e-10);
+    EXPECT_DOUBLE_EQ(settings.get_mshakeTolerance(), 1.1e-10);
 }
 
 /**
@@ -91,14 +103,14 @@ TEST(ConstraintSettingsTest, FinalizeActivatesShakeForRigidWaterModel)
     ASSERT_FALSE(settings.isShakeActivated());
 
     WaterModelSettings waterModelSettings;
-    waterModelSettings.setWaterIntraModelByUser(WaterIntraModel::SPC);
+    waterModelSettings.set_waterIntraModelByUser(WaterIntraModel::SPC);
     ASSERT_TRUE(waterModelSettings.getRigidWaterGeometry().has_value());
 
     ReferenceSettings referenceSettings;
-    settings.finalize(referenceSettings, waterModelSettings);
+    settings.finalize(referenceSettings, waterModelSettings, JobType::MM_MD);
 
     EXPECT_TRUE(settings.isShakeActivated());
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::RATTLE_FILE
     ));
 }
@@ -112,14 +124,14 @@ TEST(ConstraintSettingsTest, FinalizeDoesNotActivateShakeForFlexibleWaterModel)
     ConstraintSettings settings;
 
     WaterModelSettings waterModelSettings;
-    waterModelSettings.setWaterIntraModelByUser(WaterIntraModel::SPC_FW);
+    waterModelSettings.set_waterIntraModelByUser(WaterIntraModel::SPC_FW);
     ASSERT_FALSE(waterModelSettings.getRigidWaterGeometry().has_value());
 
     ReferenceSettings referenceSettings;
-    settings.finalize(referenceSettings, waterModelSettings);
+    settings.finalize(referenceSettings, waterModelSettings, JobType::MM_MD);
 
     EXPECT_FALSE(settings.isShakeActivated());
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().empty());
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().empty());
 }
 
 /**
@@ -135,10 +147,10 @@ TEST(ConstraintSettingsTest, FinalizeAddsRattleReferenceForExplicitShake)
     WaterModelSettings waterModelSettings;
 
     ReferenceSettings referenceSettings;
-    settings.finalize(referenceSettings, waterModelSettings);
+    settings.finalize(referenceSettings, waterModelSettings, JobType::MM_MD);
 
     EXPECT_TRUE(settings.isShakeActivated());
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().contains(
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().contains(
         ReferenceFiles::RATTLE_FILE
     ));
 }
@@ -154,15 +166,15 @@ TEST(ConstraintSettingsTest, FinalizeDoesNotOverrideExplicitShakeDeactivation)
     settings.deactivateShakeByUser();
 
     WaterModelSettings waterModelSettings;
-    waterModelSettings.setWaterIntraModelByUser(WaterIntraModel::SPC);
+    waterModelSettings.set_waterIntraModelByUser(WaterIntraModel::SPC);
     ASSERT_TRUE(waterModelSettings.getRigidWaterGeometry().has_value());
 
     ReferenceSettings referenceSettings;
-    settings.finalize(referenceSettings, waterModelSettings);
+    settings.finalize(referenceSettings, waterModelSettings, JobType::MM_MD);
 
     EXPECT_FALSE(settings.isShakeActivated());
     EXPECT_FALSE(settings.isShakeSetBySystem());
-    EXPECT_TRUE(referenceSettings.getReferenceFileNames().empty());
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().empty());
 }
 
 /**
@@ -175,18 +187,62 @@ TEST(ConstraintSettingsTest, IsShakeSetBySystemReflectsActivationSource)
 {
     ConstraintSettings systemActivated;
     WaterModelSettings waterModelSettings;
-    waterModelSettings.setWaterIntraModelByUser(WaterIntraModel::SPC);
+    waterModelSettings.set_waterIntraModelByUser(WaterIntraModel::SPC);
 
     ReferenceSettings referenceSettings;
-    systemActivated.finalize(referenceSettings, waterModelSettings);
+    systemActivated
+        .finalize(referenceSettings, waterModelSettings, JobType::MM_MD);
 
     EXPECT_TRUE(systemActivated.isShakeActivated());
     EXPECT_TRUE(systemActivated.isShakeSetBySystem());
 
     ConstraintSettings userActivated;
     userActivated.activateShakeByUser();
-    userActivated.finalize(referenceSettings, waterModelSettings);
+    userActivated
+        .finalize(referenceSettings, waterModelSettings, JobType::MM_MD);
 
     EXPECT_TRUE(userActivated.isShakeActivated());
     EXPECT_FALSE(userActivated.isShakeSetBySystem());
+}
+
+TEST(ConstraintSettingsTest, FinalizeSetsOptIterationDefaults)
+{
+    WaterModelSettings waterModelSettings;
+    ReferenceSettings  referenceSettings;
+
+    ConstraintSettings mdSettings;
+    mdSettings.finalize(referenceSettings, waterModelSettings, JobType::MM_MD);
+
+    EXPECT_EQ(mdSettings.get_shakeMaxIter(), defaults::SHAKE_MAX_ITER_DEFAULT);
+    EXPECT_EQ(
+        mdSettings.get_rattleMaxIter(),
+        defaults::RATTLE_MAX_ITER_DEFAULT
+    );
+
+    ConstraintSettings optSettings;
+    optSettings
+        .finalize(referenceSettings, waterModelSettings, JobType::MM_OPT);
+
+    EXPECT_EQ(
+        optSettings.get_shakeMaxIter(),
+        defaults::SHAKE_MAX_ITER_OPT_DEFAULT
+    );
+    EXPECT_EQ(
+        optSettings.get_rattleMaxIter(),
+        defaults::RATTLE_MAX_ITER_OPT_DEFAULT
+    );
+}
+
+TEST(ConstraintSettingsTest, FinalizeKeepsUserIterationsInOpt)
+{
+    WaterModelSettings waterModelSettings;
+    ReferenceSettings  referenceSettings;
+
+    ConstraintSettings settings;
+    settings.set_shakeMaxIterByUser(30U);
+    settings.set_rattleMaxIterByUser(40U);
+    settings.finalize(referenceSettings, waterModelSettings, JobType::MM_OPT);
+
+    EXPECT_EQ(settings.get_shakeMaxIter(), 30U);
+    EXPECT_EQ(settings.get_rattleMaxIter(), 40U);
 }

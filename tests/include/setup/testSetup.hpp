@@ -25,13 +25,13 @@
 
 #include <gtest/gtest.h>
 
+#include <cstdio>
 #include <memory>
 
 #include "engine.hpp"
 #include "generalSettings.hpp"
 #include "mmmdEngine.hpp"
 #include "optEngine.hpp"
-#include "thermostatSettings.hpp"
 
 class TestSetup : public ::testing::Test
 {
@@ -40,24 +40,31 @@ class TestSetup : public ::testing::Test
     std::unique_ptr<engine::Engine>   _engine;
     std::unique_ptr<engine::MDEngine> _mdEngine;
 
-    void SetUp() override
-    {
-        _settings = std::make_unique<Settings>();
-        // NOTE: here the MMOPTEngine is used as dummy engine
-        //       for testing the InputFileReader class
-        //       The mdEngine is used only for special cases
-        //       where optEngine is not supported
-        _engine   = std::make_unique<engine::OptEngine>(*_settings);
-        _mdEngine = std::make_unique<engine::MMMDEngine>(*_settings);
-    }
-
-    void TearDown() override
-    {
-        ThermostatSettings::setEndTemperatureSet(false);
-        ThermostatSettings::setStartTemperatureSet(false);
-        ThermostatSettings::setTemperatureSet(false);
-        settings::GeneralSettings::deactivateCellList();
-    }
+    void SetUp() override;
+    void TearDown() override;
 };
+
+inline void TestSetup::SetUp()
+{
+    _settings = std::make_unique<Settings>();
+    // NOTE: here the MMOPTEngine is used as dummy engine
+    //       for testing the InputFileReader class
+    //       The mdEngine is used only for special cases
+    //       where optEngine is not supported
+    _engine   = std::make_unique<engine::OptEngine>(*_settings);
+    _mdEngine = std::make_unique<engine::MMMDEngine>(*_settings);
+
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->finalize();
+}
+
+/**
+ * @brief the log is created by the first write, also in tests that never set
+ * up the output files, and Settings::finalize() refuses to run if it exists
+ */
+inline void TestSetup::TearDown()
+{
+    static_cast<void>(std::remove("default.log"));
+}
 
 #endif

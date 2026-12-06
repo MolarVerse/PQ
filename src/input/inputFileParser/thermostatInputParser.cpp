@@ -24,12 +24,9 @@
 
 #include <cmath>
 #include <cstddef>
-#include <limits>
 #include <mstd/units/wave_number.hpp>
 #include <optional>
 
-#include "constants.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "rangeValidator.hpp"
@@ -44,17 +41,19 @@ namespace input
      * @brief Construct a new Input File Parser Thermostat:: Input File Parser
      * Thermostat object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) thermostat "<string>" 2)
+     * @details following keywords are registered: 1) thermostat "<string>" 2)
      * temp
      * "<double>" 3) t_relaxation "<double>" 4) friction "<double>" 5)
      * nh-chain_length "<size_t>" 6) coupling_frequency "<double>"
      */
     ThermostatInputParser::ThermostatInputParser(
         ThermostatSettings &thermostatSettings,
-        NoseHooverSettings &nhSettings
+        NoseHooverSettings &nhSettings,
+        KineticsSettings   &kineticsSettings
     )
-        : _thermostatSettings(thermostatSettings), _nhSettings(nhSettings)
+        : _thermostatSettings(thermostatSettings),
+          _nhSettings(nhSettings),
+          _kineticsSettings(kineticsSettings)
     {
         addThermostatKey();
         addTemperatureKey();
@@ -78,13 +77,11 @@ namespace input
         };
 
         const auto setValue = [this](ThermostatType value)
-        { _thermostatSettings->setThermostatTypeByUser(value); };
+        { _thermostatSettings->set_thermostatTypeByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<ThermostatType>{.metadata = metaData, .onSet = setValue}
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ThermostatInputParser::addTemperatureKey()
@@ -97,18 +94,19 @@ namespace input
             .unit = "K"
         };
 
-        const auto setValue = [&](double value)
-        { ThermostatSettings::setTargetTemperature(toTemperature(value)); };
+        const auto setValue = [this](double value)
+        {
+            _kineticsSettings->set_targetTemperatureByUser(toTemperature(value)
+            );
+        };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ThermostatInputParser::addStartTemperatureKey()
@@ -119,18 +117,18 @@ namespace input
             .description = "Specifies the start temperature for the simulation"
         };
 
-        const auto setValue = [&](double value)
-        { ThermostatSettings::setStartTemperature(toTemperature(value)); };
+        const auto setValue = [this](double value)
+        {
+            _kineticsSettings->set_startTemperatureByUser(toTemperature(value));
+        };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ThermostatInputParser::addEndTemperatureKey()
@@ -141,18 +139,16 @@ namespace input
             .description = "Specifies the end temperature for the simulation"
         };
 
-        const auto setValue = [&](double value)
-        { ThermostatSettings::setEndTemperature(toTemperature(value)); };
+        const auto setValue = [this](double value)
+        { _kineticsSettings->set_endTemperatureByUser(toTemperature(value)); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ThermostatInputParser::addTemperatureRampStepsKey()
@@ -164,17 +160,15 @@ namespace input
                 "Specifies the number of steps for the temperature ramp"
         };
 
-        const auto setValue = [&](size_t value)
-        { ThermostatSettings::setTemperatureRampSteps(value); };
+        const auto setValue = [this](size_t value)
+        { _kineticsSettings->set_temperatureRampStepsByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ThermostatInputParser::addTemperatureRampFrequencyKey()
@@ -185,21 +179,19 @@ namespace input
             .description = "Specifies the frequency of the temperature ramp"
         };
 
-        const auto setValue = [&](size_t value)
-        { ThermostatSettings::setTemperatureRampFrequency(value); };
+        const auto setValue = [this](size_t value)
+        { _kineticsSettings->set_temperatureRampFrequencyByUser(value); };
 
         const auto validator =
             RangeValidator<size_t, Greater::GT>{0, std::nullopt};
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(validator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ThermostatInputParser::addThermostatRelaxationTimeKey()
@@ -211,23 +203,16 @@ namespace input
             .unit        = "ps"
         };
 
-        const auto setValue = [&](double value)
-        { ThermostatSettings::setRelaxationTime(value * ps); };
+        const auto setValue = [this](double value)
+        { _thermostatSettings->set_relaxationTimeByUser(value * ps); };
 
-        const auto validator = RangeValidator<double, Greater::GT, Less::LE>{
-            0.0,
-            std::numeric_limits<double>::max() / PS_TO_FS
-        };
-
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
-                .validators = {makeShared(validator)}
+                .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ThermostatInputParser::addThermostatFrictionKey()
@@ -235,31 +220,20 @@ namespace input
         const auto metaData = KeyMetadata{
             .name        = "friction",
             .title       = "Friction",
-            .description = "Specifies the friction of the thermostat"
+            .description = "Specifies the friction of the thermostat",
+            .unit        = "ps⁻¹"
         };
 
-        const auto setValue = [&](double value)
-        {
-            ThermostatSettings::setFriction(
-                value * NOSE_HOVER_FRICTION_INPUT_TO_INTERNAL
-            );
-        };
+        const auto setValue = [this](double value)
+        { _thermostatSettings->set_frictionByUser(value / ps); };
 
-        const auto validator = RangeValidator<double, Greater::GE, Less::LE>{
-            0.0,
-            std::numeric_limits<double>::max() /
-                NOSE_HOVER_FRICTION_INPUT_TO_INTERNAL
-        };
-
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
-                .validators = {makeShared(validator)}
+                .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ThermostatInputParser::addThermostatChainLengthKey()
@@ -272,20 +246,18 @@ namespace input
         };
 
         const auto setValue = [this](size_t value)
-        { _nhSettings->setNoseHooverChainLengthByUser(value); };
+        { _nhSettings->set_nhChainLengthByUser(value); };
 
         const auto minValidator =
             RangeValidator<size_t, Greater::GE>{1, std::nullopt};
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(minValidator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void ThermostatInputParser::addThermostatCouplingFrequencyKey()
@@ -300,25 +272,16 @@ namespace input
 
         const auto setValue = [this](double value)
         {
-            _nhSettings->setNoseHooverCouplingFrequencyByUser(
-                mstd::toFreq(value * per_cm)
-            );
+            _nhSettings->set_nhCouplingFreqByUser(mstd::toFreq(value * per_cm));
         };
 
-        const auto validator = RangeValidator<double, Greater::GE, Less::LE>{
-            0.0,
-            std::sqrt(std::numeric_limits<double>::max()) / PER_CM_TO_HZ
-        };
-
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
-                .validators = {makeShared(validator)}
+                .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
 }   // namespace input

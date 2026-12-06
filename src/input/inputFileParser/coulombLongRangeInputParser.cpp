@@ -22,11 +22,11 @@
 
 #include "coulombLongRangeInputParser.hpp"
 
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "potentialSettings.hpp"
 #include "rangeValidator.hpp"
+#include "units.hpp"
 
 namespace input
 {
@@ -35,11 +35,13 @@ namespace input
      * @brief Construct a new Input File Parser Coulomb Long Range:: Input File
      * Parser Coulomb Long Range object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) long_range "<string>" 2)
+     * @details following keywords are registered: 1) long_range "<string>" 2)
      * wolf_param "<double>"
      */
-    CoulombLongRangeInputParser::CoulombLongRangeInputParser()
+    CoulombLongRangeInputParser::CoulombLongRangeInputParser(
+        PotentialSettings &potentialSettings
+    )
+        : _potentialSettings(potentialSettings)
     {
         addCoulombLongRangeKey();
         addWolfParameterKey();
@@ -60,18 +62,16 @@ namespace input
                 "the simulation",
         };
 
-        const auto setValue = [](CoulombLongRangeType type)
-        { settings::PotentialSettings::setCoulombLongRangeType(type); };
+        const auto setValue = [this](CoulombLongRangeType type)
+        { _potentialSettings->set_coulombLRTypeByUser(type); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<CoulombLongRangeType>{
                 .metadata     = metaData,
                 .defaultValue = CoulombLongRangeType::SHIFTED,
                 .onSet        = setValue
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -85,21 +85,23 @@ namespace input
             .title = "Wolf long-range correction parameter",
             .description =
                 "Specifies the parameter for the Wolf long-range correction",
+            .unit = "1/angstrom"
         };
 
-        const auto setValue = [](double wolfParameter)
-        { settings::PotentialSettings::setWolfParameter(wolfParameter); };
+        const auto setValue = [this](double wolfParameter)
+        {
+            _potentialSettings->set_wolfParameterByUser(
+                wolfParameter / angstrom
+            );
+        };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
-                .metadata     = metaData,
-                .defaultValue = defaults::WOLF_PARAM_DEFAULT,
-                .onSet        = setValue,
-                .validators   = {makeShared(PositiveGTDoubleValidator)},
+                .metadata   = metaData,
+                .onSet      = setValue,
+                .validators = {makeShared(PositiveGTDoubleValidator)},
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -116,10 +118,10 @@ namespace input
                 "field correction",
         };
 
-        const auto setValue = [](double epsilon)
-        { settings::PotentialSettings::setReactionFieldEpsilon(epsilon); };
+        const auto setValue = [this](double epsilon)
+        { _potentialSettings->set_reactionFieldEpsilonByUser(epsilon); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata     = metaData,
                 .defaultValue = defaults::RF_EPSILON_DEFAULT,
@@ -128,8 +130,6 @@ namespace input
                     {makeShared(GEDoubleValidator{1.0, std::nullopt})},
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
 }   // namespace input

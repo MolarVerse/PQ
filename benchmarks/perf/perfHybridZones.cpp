@@ -35,6 +35,8 @@
 #include <string>
 #include <vector>
 
+#include "units.hpp"
+
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
 #else
@@ -50,10 +52,9 @@
 #include "simulationBox.hpp"
 #include "vector3d.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 300;
-static constexpr std::size_t   PER_SIDE   = 8;
-static constexpr double        SPACING    = 3.0;
-static constexpr double        WOBBLE     = 0.4;
+static constexpr std::size_t PER_SIDE = 8;
+static constexpr double      SPACING  = 3.0;
+static constexpr double      WOBBLE   = 0.4;
 
 namespace
 {
@@ -74,7 +75,7 @@ namespace
             auto atom = std::make_shared<molsys::Atom>();
             atom->setName(names.at(i));
             atom->initMass();
-            atom->setPosition(origin + offset.at(i));
+            atom->setPosition((origin + offset.at(i)) * angstrom);
             water.addAtom(atom);
         }
 
@@ -94,20 +95,23 @@ namespace
 
 int main()
 {
-    settings::HybridSettings::setCoreRadius(4.0);
-    settings::HybridSettings::setLayerRadius(12.0);
-    settings::HybridSettings::setSmoothingRegionThickness(3.0);
-    settings::HybridSettings::setPointChargeThickness(6.0);
+    HybridSettings hybridSettings;
+    hybridSettings.set_coreRadiusByUser(4.0 * angstrom);
+    hybridSettings.set_layerRadiusByUser(12.0 * angstrom);
+    hybridSettings.set_smoothingRegionThicknessByUser(3.0 * angstrom);
+    hybridSettings.set_pointChargeThicknessByUser(6.0 * angstrom);
 
     auto                    box = molsys::SimulationBox();
-    molsys::OrthorhombicBox orthoBox{{100.0, 100.0, 100.0}};
+    molsys::OrthorhombicBox orthoBox{
+        {100.0 * angstrom, 100.0 * angstrom, 100.0 * angstrom}
+    };
     box.setBox(orthoBox, false);
 
     const auto half = 0.5 * SPACING * static_cast<double>(PER_SIDE);
 
     // the QM molecule defines the inner region center
     addWater(box, {half, half, half});
-    box.addInnerRegionCenterAtoms({0, 1, 2});
+    hybridSettings.set_innerRegionCenterByUser({0, 1, 2});
 
     for (std::size_t x = 0; x < PER_SIDE; ++x)
     {
@@ -125,38 +129,38 @@ int main()
         }
     }
 
-    auto configurator = configurator::HybridConfigurator();
+    auto configurator = configurator::HybridConfigurator(hybridSettings);
 
     perfAllocBegin();
     CALLGRIND_ZERO_STATS;
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 300; ++i)
     {
         // without this the zones are fixed after the first call
         const auto shift = (i % 2 == 0) ? WOBBLE : -WOBBLE;
         for (auto &atom : box.getAtoms())
         {
             auto pos  = atom->getPosition();
-            pos[0]   += shift;
+            pos[0]   += shift * angstrom;
             atom->setPosition(pos);
         }
 
         configurator.calculateInnerRegionCenter(box);
         configurator.shiftAtomsToInnerRegionCenter(box);
-        configurator::HybridConfigurator::assignHybridZones(box);
+        configurator.assignHybridZones(box);
         configurator::HybridConfigurator::activateMolecules(box);
         configurator::HybridConfigurator::deactivateOuterMolecules(box);
-        configurator::HybridConfigurator::calculateSmoothingFactors(box);
+        configurator.calculateSmoothingFactors(box);
         configurator.shiftAtomsBackToInitialPositions(box);
     }
 
     // read state so the loop cannot be optimized away: the sum of all
     // smoothing factors of the last iteration
-    auto sum = 0.0;
+    Quantity sum = 0.0;
     for (const auto &molecule :
          box.getMoleculesInsideZone(molsys::HybridZone::SMOOTHING))
         sum += molecule.getSmoothingFactor();
 
-    std::cout << std::format("{:.6f}\n", sum);
+    std::cout << std::format("{:.6f}\n", sum.numerical_value_in(one));
     return 0;
 }

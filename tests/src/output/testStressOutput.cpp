@@ -28,6 +28,7 @@
 #include "physicalData.hpp"
 #include "stressOutput.hpp"
 #include "testOutputBase.hpp"
+#include "units.hpp"
 #include "vector3d.hpp"
 
 TEST(TestStressOutput, writeEmitsStepAndAllNineTensorComponents)
@@ -35,16 +36,16 @@ TEST(TestStressOutput, writeEmitsStepAndAllNineTensorComponents)
     const std::string path = "default.stress.test";
 
     out::StressOutput out(path);
-    out.setFilename(path, false);
 
     physicalData::PhysicalData data;
     // Distinct values per row so we can locate them in the output.
-    data.setStressTensor(
+    data.set_stressTensor(
         linalg::tensor3D{
             linalg::Vec3D{1.1, 2.2, 3.3},
             linalg::Vec3D{4.4, 5.5, 6.6},
             linalg::Vec3D{7.7, 8.8, 9.9}
-        }
+        } *
+        kcal_per_mol / angstrom3
     );
 
     out.write(11, data);
@@ -65,7 +66,6 @@ TEST(TestStressOutput, writeEmitsOneLinePerCall)
     const std::string path = "default.stress.test";
 
     out::StressOutput out(path);
-    out.setFilename(path, false);
 
     physicalData::PhysicalData data;
 

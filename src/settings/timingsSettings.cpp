@@ -22,70 +22,32 @@
 
 #include "timingsSettings.hpp"
 
-namespace settings
+/**
+ * @brief Calculate the final simulation time
+ *
+ * @return Time
+ */
+Time TimingsSettings::calculateFinalSimulationTime() const
 {
+    return _startingTime.get() + _timeStep.get() * _numberOfSteps.get();
+}
 
-    /********************
-     *                  *
-     * standard setters *
-     *                  *
-     ********************/
+/**
+ * @brief Calculate the simulation time of the current run
+ *
+ * @return Time
+ */
+Time TimingsSettings::calculateSimulationTimeOfRun() const
+{
+    return _timeStep.get() * _numberOfSteps.get();
+}
 
-    /**
-     * @brief Set the time step
-     *
-     * @param timeStep
-     */
-    void TimingsSettings::setTimeStep(const Time& timeStep)
-    {
-        _timeStep = timeStep;
-    }
-
-    /**
-     * @brief Set the step count
-     *
-     * @param stepCount
-     */
-    void TimingsSettings::setStepCount(size_t stepCount)
-    {
-        _stepCount = stepCount;
-    }
-
-    /**
-     * @brief Set the number of steps
-     *
-     * @param numberOfSteps
-     */
-    void TimingsSettings::setNumberOfSteps(size_t numberOfSteps)
-    {
-        _numberOfSteps = numberOfSteps;
-    }
-
-    /********************
-     *                  *
-     * standard getters *
-     *                  *
-     ********************/
-
-    /**
-     * @brief get the time step
-     *
-     * @return const Time&
-     */
-    const Time& TimingsSettings::getTimeStep() { return _timeStep; }
-
-    /**
-     * @brief get the step count
-     *
-     * @return size_t
-     */
-    size_t TimingsSettings::getStepCount() { return _stepCount; }
-
-    /**
-     * @brief get the number of steps
-     *
-     * @return size_t
-     */
-    size_t TimingsSettings::getNumberOfSteps() { return _numberOfSteps; }
-
-}   // namespace settings
+/**
+ * @brief check if the starting time is set
+ *
+ * @return true if set, false otherwise
+ */
+bool TimingsSettings::isStartingTimeSet() const
+{
+    return _startingTime.isSetBySomeone();
+}

@@ -22,7 +22,10 @@
 
 #include <gtest/gtest.h>
 
+#include <fstream>
+#include <iterator>
 #include <memory>
+#include <string>
 
 #include "atom.hpp"
 #include "bondConstraint.hpp"
@@ -30,11 +33,14 @@
 #include "constraints.hpp"
 #include "constraintsSetup.hpp"
 #include "engine.hpp"
+#include "engineOutput.hpp"
 #include "molecule.hpp"
 #include "moleculeType.hpp"
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
 #include "testSetup.hpp"
+#include "unit_types.hpp"
+#include "units.hpp"
 
 namespace
 {
@@ -46,30 +52,32 @@ namespace
      * calculations are well defined
      */
     void addDiatomicMolecule(
-        engine::Engine      &engine,
-        const linalg::Vec3D &position1,
-        const linalg::Vec3D &position2
+        engine::Engine &engine,
+        const Pos3D    &position1,
+        const Pos3D    &position2
     )
     {
-        auto &simBox = engine.getSimulationBox();
+        auto &simBox = engine.get_simulationBox();
 
         molsys::Molecule molecule;
 
         auto atom1 = std::make_shared<molsys::Atom>();
         atom1->setPosition(position1);
-        atom1->setMass(1.0);
+        atom1->setMass(1.0 * g_per_mol);
         molecule.addAtom(atom1);
         simBox.addAtom(atom1);
 
         auto atom2 = std::make_shared<molsys::Atom>();
         atom2->setPosition(position2);
-        atom2->setMass(1.0);
+        atom2->setMass(1.0 * g_per_mol);
         molecule.addAtom(atom2);
         simBox.addAtom(atom2);
 
         simBox.addMolecule(molecule);
 
-        molsys::OrthorhombicBox orthoBox{{10.0, 10.0, 10.0}};
+        molsys::OrthorhombicBox orthoBox{
+            {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+        };
         simBox.setBox(orthoBox, false);
     }
 
@@ -79,10 +87,10 @@ namespace
      */
     void addBondConstraintToLastMolecule(
         engine::Engine &engine,
-        double          bondLength
+        Distance        bondLength
     )
     {
-        auto &simBox   = engine.getSimulationBox();
+        auto &simBox   = engine.get_simulationBox();
         auto &molecule = simBox.getMolecules().back();
 
         const constraints::BondConstraint bondConstraint(
@@ -93,7 +101,7 @@ namespace
             bondLength
         );
 
-        engine.getConstraints()->addBondConstraint(bondConstraint);
+        engine.get_constraints().addBondConstraint(bondConstraint);
     }
 
     /**
@@ -103,7 +111,7 @@ namespace
      */
     void setupMShakeMoleculeType(engine::Engine &engine)
     {
-        auto &simBox = engine.getSimulationBox();
+        auto &simBox = engine.get_simulationBox();
 
         molsys::MoleculeType moleculeType{kMShakeMolType};
         moleculeType.setNumberOfAtoms(2);
@@ -115,18 +123,20 @@ namespace
         molecule.setMoltype(kMShakeMolType);
 
         auto atom1 = std::make_shared<molsys::Atom>();
-        atom1->setPosition({0.0, 0.0, 0.0});
+        atom1->setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
         molecule.addAtom(atom1);
         simBox.addAtom(atom1);
 
         auto atom2 = std::make_shared<molsys::Atom>();
-        atom2->setPosition({1.0, 0.0, 0.0});
+        atom2->setPosition(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
         molecule.addAtom(atom2);
         simBox.addAtom(atom2);
 
         simBox.addMolecule(molecule);
 
-        molsys::OrthorhombicBox orthoBox{{10.0, 10.0, 10.0}};
+        molsys::OrthorhombicBox orthoBox{
+            {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+        };
         simBox.setBox(orthoBox, false);
     }
 }   // namespace
@@ -139,22 +149,26 @@ TEST_F(TestSetup, constraintsSetupComputesRefBondLengthsForShake)
 {
     _settings->constraintSettings.activateShakeByUser();
 
-    addDiatomicMolecule(*_engine, {0.0, 0.0, 0.0}, {1.0, 0.0, 0.0});
-    addBondConstraintToLastMolecule(*_engine, 1.0);
+    addDiatomicMolecule(
+        *_engine,
+        linalg::Vec3D{0.0, 0.0, 0.0} * angstrom,
+        linalg::Vec3D{1.0, 0.0, 0.0} * angstrom
+    );
+    addBondConstraintToLastMolecule(*_engine, 1.0 * angstrom);
 
-    auto &simBox = _engine->getSimulationBox();
+    auto &simBox = _engine->get_simulationBox();
     simBox.setDegreesOfFreedom(10);
 
     setup::ConstraintsSetup constraintsSetup(*_engine);
     EXPECT_NO_THROW(constraintsSetup.setup());
 
-    const auto &constraints = _engine->getConstraints();
+    const auto &constraints = _engine->get_constraints();
 
     EXPECT_EQ(
-        constraints->getBondConstraints()[0].getShakeDistanceRef(),
-        linalg::Vec3D(-1.0, 0.0, 0.0)
+        constraints.getBondConstraints()[0].getShakeDistanceRef(),
+        linalg::Vec3D(-1.0, 0.0, 0.0) * angstrom
     );
-    EXPECT_EQ(constraints->getNumberOfBondConstraints(), 1);
+    EXPECT_EQ(constraints.getNumberOfBondConstraints(), 1);
     EXPECT_EQ(simBox.getDegreesOfFreedom(), 9);
 }
 
@@ -165,22 +179,22 @@ TEST_F(TestSetup, constraintsSetupComputesRefBondLengthsForShake)
 TEST_F(TestSetup, constraintsSetupRunsMShakeAndReducesDegreesOfFreedom)
 {
     _settings->constraintSettings.activateMShakeByUser();
-    _settings->fileSettings.setMShakeFileNameByUser(
+    _settings->fileSettings.set_mShakeFileByUser(
         "data/constraintsSetup/mshake.dat"
     );
 
     setupMShakeMoleculeType(*_engine);
 
-    auto &simBox = _engine->getSimulationBox();
+    auto &simBox = _engine->get_simulationBox();
     simBox.setDegreesOfFreedom(10);
 
     setup::ConstraintsSetup constraintsSetup(*_engine);
     EXPECT_NO_THROW(constraintsSetup.setup());
 
-    const auto &constraints = _engine->getConstraints();
+    const auto &constraints = _engine->get_constraints();
 
-    EXPECT_EQ(constraints->getMShakeReferences().size(), 1);
-    EXPECT_EQ(constraints->getNumberOfMShakeConstraints(simBox), 1);
+    EXPECT_EQ(constraints.getMShakeReferences().size(), 1);
+    EXPECT_EQ(constraints.getNumberOfMShakeConstraints(simBox), 1);
     EXPECT_EQ(simBox.getDegreesOfFreedom(), 9);
 }
 
@@ -191,16 +205,16 @@ TEST_F(TestSetup, constraintsSetupRunsMShakeAndReducesDegreesOfFreedom)
  */
 TEST_F(TestSetup, constraintsSetupNoOpWhenNoConstraintsActive)
 {
-    auto &simBox = _engine->getSimulationBox();
+    auto &simBox = _engine->get_simulationBox();
     simBox.setDegreesOfFreedom(10);
 
     setup::ConstraintsSetup constraintsSetup(*_engine);
     EXPECT_NO_THROW(constraintsSetup.setup());
 
-    const auto &constraints = _engine->getConstraints();
+    const auto &constraints = _engine->get_constraints();
 
-    EXPECT_EQ(constraints->getNumberOfBondConstraints(), 0);
-    EXPECT_TRUE(constraints->getMShakeReferences().empty());
+    EXPECT_EQ(constraints.getNumberOfBondConstraints(), 0);
+    EXPECT_TRUE(constraints.getMShakeReferences().empty());
     EXPECT_EQ(simBox.getDegreesOfFreedom(), 10);
 }
 
@@ -210,7 +224,7 @@ TEST_F(TestSetup, constraintsSetupNoOpWhenNoConstraintsActive)
  */
 TEST_F(TestSetup, setupConstraintsWrapperSkipsWhenInactive)
 {
-    auto &simBox = _engine->getSimulationBox();
+    auto &simBox = _engine->get_simulationBox();
     simBox.setDegreesOfFreedom(5);
 
     EXPECT_NO_THROW(setup::setupConstraints(*_engine));
@@ -226,19 +240,53 @@ TEST_F(TestSetup, setupConstraintsWrapperRunsWhenShakeActive)
 {
     _settings->constraintSettings.activateShakeByUser();
 
-    addDiatomicMolecule(*_engine, {0.0, 0.0, 0.0}, {1.0, 0.0, 0.0});
-    addBondConstraintToLastMolecule(*_engine, 1.0);
+    addDiatomicMolecule(
+        *_engine,
+        linalg::Vec3D{0.0, 0.0, 0.0} * angstrom,
+        linalg::Vec3D{1.0, 0.0, 0.0} * angstrom
+    );
+    addBondConstraintToLastMolecule(*_engine, 1.0 * angstrom);
 
-    auto &simBox = _engine->getSimulationBox();
+    auto &simBox = _engine->get_simulationBox();
     simBox.setDegreesOfFreedom(10);
 
     EXPECT_NO_THROW(setup::setupConstraints(*_engine));
 
-    const auto &constraints = _engine->getConstraints();
+    const auto &constraints = _engine->get_constraints();
 
     EXPECT_EQ(
-        constraints->getBondConstraints()[0].getShakeDistanceRef(),
-        linalg::Vec3D(-1.0, 0.0, 0.0)
+        constraints.getBondConstraints()[0].getShakeDistanceRef(),
+        linalg::Vec3D(-1.0, 0.0, 0.0) * angstrom
     );
     EXPECT_EQ(simBox.getDegreesOfFreedom(), 9);
+}
+
+/**
+ * @brief tests that the setup log reports the tolerances and maximum numbers
+ * of iterations of the constraint settings
+ */
+TEST_F(TestSetup, constraintsSetupLogsToleranceAndMaxIterOfSettings)
+{
+    auto &constraintSettings = _settings->constraintSettings;
+    constraintSettings.activateShakeByUser();
+    constraintSettings.set_shakeToleranceByUser(1e-5);
+    constraintSettings.set_rattleToleranceByUser(1e-4 * g_per_mol / s);
+    constraintSettings.set_shakeMaxIterByUser(37);
+    constraintSettings.set_rattleMaxIterByUser(41);
+
+    setup::ConstraintsSetup constraintsSetup(*_engine);
+    constraintsSetup.writeTolerance();
+    constraintsSetup.writeMaxIter();
+    _engine->getEngineOutput().getLogOutput().close();
+
+    std::ifstream log(_engine->getEngineOutput().getLogOutput().getFilename());
+    const std::string content(
+        (std::istreambuf_iterator<char>(log)),
+        std::istreambuf_iterator<char>()
+    );
+
+    EXPECT_NE(content.find("SHAKE Tolerance:  1e-05"), std::string::npos);
+    EXPECT_NE(content.find("RATTLE Tolerance: 1e-04"), std::string::npos);
+    EXPECT_NE(content.find("SHAKE Max Iter:  37"), std::string::npos);
+    EXPECT_NE(content.find("RATTLE Max Iter: 41"), std::string::npos);
 }

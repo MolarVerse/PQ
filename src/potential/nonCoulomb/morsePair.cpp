@@ -24,6 +24,8 @@
 
 #include <cmath>
 
+#include "unit_types.hpp"
+
 namespace pot
 {
 
@@ -32,16 +34,16 @@ namespace pot
      *
      * @param vanDerWaalsType1
      * @param vanDerWaalsType2
-     * @param cutOff
+     * @param cutoff
      * @param params
      */
     MorsePair::MorsePair(
         ExtVdwType         vanDerWaalsType1,
         ExtVdwType         vanDerWaalsType2,
-        double             cutOff,
+        const Pos         &cutoff,
         const MorseParams &params
     )
-        : NonCoulombPair(vanDerWaalsType1, vanDerWaalsType2, cutOff),
+        : NonCoulombPair(vanDerWaalsType1, vanDerWaalsType2, cutoff),
           _params(params)
     {
     }
@@ -49,29 +51,29 @@ namespace pot
     /**
      * @brief Construct a new Morse Pair:: Morse Pair object
      *
-     * @param cutOff
+     * @param cutoff
      * @param params
      */
-    MorsePair::MorsePair(const double cutOff, const MorseParams &params)
-        : NonCoulombPair(cutOff), _params(params)
+    MorsePair::MorsePair(const Pos &cutoff, const MorseParams &params)
+        : NonCoulombPair(cutoff), _params(params)
     {
     }
 
     /**
      * @brief Construct a new Morse Pair:: Morse Pair object
      *
-     * @param cutOff
+     * @param cutoff
      * @param energyCutoff
      * @param forceCutoff
      * @param params
      */
     MorsePair::MorsePair(
-        double             cutOff,
-        double             energyCutoff,
-        double             forceCutoff,
-        const MorseParams &params
+        const Pos          &cutoff,
+        const EnergyPerMol &energyCutoff,
+        const Force        &forceCutoff,
+        const MorseParams  &params
     )
-        : NonCoulombPair(cutOff, energyCutoff, forceCutoff), _params(params)
+        : NonCoulombPair(cutoff, energyCutoff, forceCutoff), _params(params)
     {
     }
 
@@ -96,12 +98,14 @@ namespace pot
      * @brief calculates the energy and force of a MorsePair
      *
      * @param distance
-     * @return std::pair<double, double>
+     * @return std::pair<EnergyPerMol, Force>
      */
-    std::pair<double, double> MorsePair::calculate(double distance) const
+    std::pair<EnergyPerMol, Force> MorsePair::calculate(
+        const Pos &distance
+    ) const
     {
         const auto deltaEquilibrium = distance - _params.equilibriumDistance;
-        const auto expTerm = std::exp(-_params.wellWidth * deltaEquilibrium);
+        const auto expTerm = mstd::exp(-_params.wellWidth * deltaEquilibrium);
         const auto oneMinusExpTerm = 1.0 - expTerm;
 
         auto energy =

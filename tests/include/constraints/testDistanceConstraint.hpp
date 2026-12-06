@@ -32,6 +32,8 @@
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
+#include "unit_types.hpp"
+#include "units.hpp"
 
 /**
  * @class TestDistanceConstraint
@@ -48,44 +50,49 @@ class TestDistanceConstraint : public ::testing::Test
     std::shared_ptr<molsys::Atom> _atom1;
     std::shared_ptr<molsys::Atom> _atom2;
 
-    double _lowerDistance     = 1.0;
-    double _upperDistance     = 3.0;
-    double _springConstant    = 10.0;
-    double _dSpringConstantDt = 0.0;
+    Distance             _lowerDistance  = 1.0 * angstrom;
+    Distance             _upperDistance  = 3.0 * angstrom;
+    ForceConstant        _springConstant = 10.0 * kcal_per_mol / angstrom2;
+    ForceConstantPerTime _dSpringConstantDt =
+        0.0 * kcal_per_mol / angstrom2 / s;
 
-    void SetUp() override
-    {
-        auto molecule1 = molsys::Molecule();
-
-        _atom1 = std::make_shared<molsys::Atom>();
-        _atom2 = std::make_shared<molsys::Atom>();
-
-        _atom1->setPosition(linalg::Vec3D(1.0, 1.0, 1.0));
-        _atom2->setPosition(linalg::Vec3D(1.0, 2.0, 3.0));
-
-        _atom1->setForceToZero();
-        _atom2->setForceToZero();
-
-        molecule1.addAtom(_atom1);
-        molecule1.addAtom(_atom2);
-
-        _box = std::make_unique<molsys::SimulationBox>();
-        _box->addMolecule(molecule1);
-
-        molsys::OrthorhombicBox orthoBox{{10.0, 10.0, 10.0}};
-        _box->setBox(orthoBox, false);
-
-        _distanceConstraint = std::make_unique<constraints::DistanceConstraint>(
-            _box->getMolecules().data(),
-            _box->getMolecules().data(),
-            AtomIndex{0},
-            AtomIndex{1},
-            _lowerDistance,
-            _upperDistance,
-            _springConstant,
-            _dSpringConstantDt
-        );
-    }
+    void SetUp() override;
 };
+
+inline void TestDistanceConstraint::SetUp()
+{
+    auto molecule1 = molsys::Molecule();
+
+    _atom1 = std::make_shared<molsys::Atom>();
+    _atom2 = std::make_shared<molsys::Atom>();
+
+    _atom1->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    _atom2->setPosition(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+
+    _atom1->setForceToZero();
+    _atom2->setForceToZero();
+
+    molecule1.addAtom(_atom1);
+    molecule1.addAtom(_atom2);
+
+    _box = std::make_unique<molsys::SimulationBox>();
+    _box->addMolecule(molecule1);
+
+    molsys::OrthorhombicBox orthoBox{
+        {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+    };
+    _box->setBox(orthoBox, false);
+
+    _distanceConstraint = std::make_unique<constraints::DistanceConstraint>(
+        _box->getMolecules().data(),
+        _box->getMolecules().data(),
+        AtomIndex{0},
+        AtomIndex{1},
+        _lowerDistance,
+        _upperDistance,
+        _springConstant,
+        _dSpringConstantDt
+    );
+}
 
 #endif   // TESTS__INCLUDE__CONSTRAINTS__TEST_DISTANCE_CONSTRAINT_HPP

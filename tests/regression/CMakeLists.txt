@@ -108,6 +108,28 @@ set_property(
 )
 set_property(TEST regression_shake_mshake_equivalence_zip PROPERTY TIMEOUT 60)
 
+add_test(
+    NAME regression_mm_hessian_final_step
+    COMMAND
+        ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/check_mm_hessian_final_step.py
+        --pq $<TARGET_FILE:PQ>
+        --example ${PROJECT_SOURCE_DIR}/examples/oh_mm_hessian
+)
+set_property(TEST regression_mm_hessian_final_step PROPERTY LABELS "regression;examples")
+set_property(TEST regression_mm_hessian_final_step PROPERTY TIMEOUT 120)
+
+add_test(
+    NAME regression_mm_opt_final_step
+    COMMAND
+        ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/check_mm_opt_final_step.py
+        --pq $<TARGET_FILE:PQ>
+        --example ${PROJECT_SOURCE_DIR}/examples/ar3_mm_opt
+)
+set_property(TEST regression_mm_opt_final_step PROPERTY LABELS "regression;examples")
+set_property(TEST regression_mm_opt_final_step PROPERTY TIMEOUT 120)
+
 if(BUILD_WITH_MPI)
     set(MPI_REGRESSION_CASE qm-rpmd-mpi-smoke)
     set(
@@ -205,35 +227,93 @@ function(pq_add_orca_regression NAME MANIFEST TIMEOUT)
     set_property(TEST ${NAME} PROPERTY TIMEOUT ${TIMEOUT})
 endfunction()
 
-set(ORCA_FIXTURE ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/orca-fake)
 set(ORCA_EXAMPLE ${PROJECT_SOURCE_DIR}/examples/orca)
-set(ORCA_COMMON
-    ${ORCA_FIXTURE}/fake_orca.py
-    ${ORCA_FIXTURE}/check_orca.py
-    ${ORCA_EXAMPLE}/orca.template
-    ${ORCA_EXAMPLE}/orca_hf.template
-    ${ORCA_EXAMPLE}/orca_dft.template
-)
 
-pq_add_orca_regression(regression_orca_qm_fake manifest-qm.json 60
-    ${ORCA_COMMON}
-    ${ORCA_FIXTURE}/manifest-qm.json
-    ${ORCA_FIXTURE}/qm-hf.in
-    ${ORCA_FIXTURE}/qm-dft.in
-    ${ORCA_FIXTURE}/qm-rimp2.in
-    ${ORCA_EXAMPLE}/water.rst
-)
+# The fake-ORCA cases select the driver with 'qm_script', which static and
+# Singularity builds reject (qm_script_full_path is required there).
+if(BUILD_SHARED_LIBS AND NOT BUILD_WITH_SINGULARITY)
+    set(ORCA_FIXTURE ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/orca-fake)
+    set(ORCA_COMMON
+        ${ORCA_FIXTURE}/fake_orca.py
+        ${ORCA_FIXTURE}/check_orca.py
+        ${ORCA_EXAMPLE}/orca.template
+        ${ORCA_EXAMPLE}/orca_hf.template
+        ${ORCA_EXAMPLE}/orca_dft.template
+    )
 
-set(QMMM_EXAMPLE ${PROJECT_SOURCE_DIR}/examples/potassium_water_qmmm)
-pq_add_orca_regression(regression_orca_qmmm_fake manifest-qmmm.json 120
-    ${ORCA_COMMON}
-    ${ORCA_FIXTURE}/manifest-qmmm.json
-    ${ORCA_FIXTURE}/qmmm-dft.in
-    ${ORCA_FIXTURE}/qmmm-rimp2.in
-    ${QMMM_EXAMPLE}/input.rst
-    ${QMMM_EXAMPLE}/moldescriptor.dat
-    ${QMMM_EXAMPLE}/guff.dat
+    pq_add_orca_regression(regression_orca_qm_fake manifest-qm.json 60
+        ${ORCA_COMMON}
+        ${ORCA_FIXTURE}/manifest-qm.json
+        ${ORCA_FIXTURE}/qm-hf.in
+        ${ORCA_FIXTURE}/qm-dft.in
+        ${ORCA_FIXTURE}/qm-rimp2.in
+        ${ORCA_EXAMPLE}/water.rst
+    )
+
+    set(QMMM_EXAMPLE ${PROJECT_SOURCE_DIR}/examples/potassium_water_qmmm)
+    pq_add_orca_regression(regression_orca_qmmm_fake manifest-qmmm.json 120
+        ${ORCA_COMMON}
+        ${ORCA_FIXTURE}/manifest-qmmm.json
+        ${ORCA_FIXTURE}/qmmm-dft.in
+        ${ORCA_FIXTURE}/qmmm-rimp2.in
+        ${QMMM_EXAMPLE}/input.rst
+        ${QMMM_EXAMPLE}/moldescriptor.dat
+        ${QMMM_EXAMPLE}/guff.dat
+    )
+endif()
+
+# Every example input must pass `PQ --validate` (script names, values, keywords
+# and referenced files). Static and Singularity builds reject `qm_script`
+# (qm_script_full_path is required there), so the check runs in the others.
+if(BUILD_SHARED_LIBS AND NOT BUILD_WITH_SINGULARITY)
+    add_test(
+        NAME regression_examples_validate
+        COMMAND
+            ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/validate_examples.py
+            --pq $<TARGET_FILE:PQ>
+            --examples ${PROJECT_SOURCE_DIR}/examples
+    )
+    set_property(TEST regression_examples_validate PROPERTY LABELS "regression;examples")
+    set_property(TEST regression_examples_validate PROPERTY TIMEOUT 300)
+endif()
+
+# The defaults of docs/sphinx/src/userGuide/inputFile.rst are compared with the
+# values PQ reports in the log of an h2o_mm run (and with the files it writes
+# without a file_prefix). No QM script is involved, so it runs in every build.
+add_test(
+    NAME regression_documented_defaults
+    COMMAND
+        ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/check_documented_defaults.py
+        --pq $<TARGET_FILE:PQ>
+        --example ${PROJECT_SOURCE_DIR}/examples/h2o_mm
+        --guide ${PROJECT_SOURCE_DIR}/docs/sphinx/src/userGuide/inputFile.rst
 )
+set_property(TEST regression_documented_defaults PROPERTY LABELS "regression;examples")
+set_property(TEST regression_documented_defaults PROPERTY TIMEOUT 300)
+
+add_test(
+    NAME regression_mm_opt_example
+    COMMAND
+        ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/check_mm_opt_example.py
+        --pq $<TARGET_FILE:PQ>
+        --example ${PROJECT_SOURCE_DIR}/examples/ar3_mm_opt
+)
+set_property(TEST regression_mm_opt_example PROPERTY LABELS "regression;examples")
+set_property(TEST regression_mm_opt_example PROPERTY TIMEOUT 300)
+
+add_test(
+    NAME regression_mm_opt_constraints
+    COMMAND
+        ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/check_mm_opt_constraints.py
+        --pq $<TARGET_FILE:PQ>
+        --examples ${PROJECT_SOURCE_DIR}/examples
+)
+set_property(TEST regression_mm_opt_constraints PROPERTY LABELS "regression;examples")
+set_property(TEST regression_mm_opt_constraints PROPERTY TIMEOUT 300)
 
 # Real ORCA, only where it is installed: -DORCA_EXECUTABLE=/path/to/orca.
 # Only the quantum chemistry ORCA banner counts (not the GNOME screen reader).

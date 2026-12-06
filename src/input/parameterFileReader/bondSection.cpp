@@ -25,8 +25,8 @@
 #include <format>
 
 #include "bondType.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
 #include "units.hpp"
 
 namespace input::parameterFile
@@ -49,8 +49,9 @@ namespace input::parameterFile
      * 3. forceConstant
      *
      * @param lineElements
-     * @param engine
      * @param lineNumber the line number in the parameter file being processed
+     * @param processData Reference to the ParamterFileProcessData object used
+     * to store processed parameter file data
      *
      * is not 3
      * @throw exc::ParameterFileException if equilibrium distance is
@@ -58,8 +59,8 @@ namespace input::parameterFile
      */
     void BondSection::processSection(
         std::vector<std::string> &lineElements,
-        engine::Engine           &engine,
-        size_t                    lineNumber
+        size_t                    lineNumber,
+        ParamterFileProcessData  &processData
     )
     {
         if (lineElements.size() != 3)
@@ -99,7 +100,20 @@ namespace input::parameterFile
             }
         );
 
-        engine.getForceField()->addBondType(bondType);
+        processData.forceField->addBondType(bondType);
+    }
+
+    /**
+     * @brief processes the header of the section, not implemented yet
+     */
+    void BondSection::processHeader(
+        std::vector<std::string> & /*lineElements*/,
+        size_t /*lineNumber*/,
+        ParamterFileProcessData & /*processData*/
+    )
+    {
+        // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/905
+        // implement processHeader
     }
 
 }   // namespace input::parameterFile

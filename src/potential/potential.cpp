@@ -28,65 +28,86 @@
 
 namespace pot
 {
+    /**
+     * @brief Construct a new Potential object with the given hybrid settings.
+     *
+     * @param hybridSettings Hybrid settings to be used by the potential.
+     */
+    Potential::Potential(const HybridSettings &hybridSettings)
+        : _hybridSettings(hybridSettings)
+    {
+    }
+
+    /**
+     * @brief Destroy the Potential object
+     *
+     */
     Potential::~Potential() = default;
 
-    template std::pair<double, double> pot::Potential::
+    template std::pair<EnergyPerMol, EnergyPerMol> pot::Potential::
         calculateSingleInteraction<pot::QMChargeTag, pot::MMChargeTag>(
             molsys::Box const &,
             molsys::Molecule &,
             molsys::Molecule &,
             molsys::Atom &,
-            molsys::Atom &
+            molsys::Atom &,
+            const CoulombPotentialConfig &config
         ) const;
 
-    template std::pair<double, double> pot::Potential::
+    template std::pair<EnergyPerMol, EnergyPerMol> pot::Potential::
         calculateSingleInteraction<pot::MMChargeTag, pot::QMChargeTag>(
             molsys::Box const &,
             molsys::Molecule &,
             molsys::Molecule &,
             molsys::Atom &,
-            molsys::Atom &
+            molsys::Atom &,
+            const CoulombPotentialConfig &config
         ) const;
 
-    template std::pair<double, double> pot::Potential::
+    template std::pair<EnergyPerMol, EnergyPerMol> pot::Potential::
         calculateSingleInteraction<pot::MMChargeTag, pot::MMChargeTag>(
             molsys::Box const &,
             molsys::Molecule &,
             molsys::Molecule &,
             molsys::Atom &,
-            molsys::Atom &
+            molsys::Atom &,
+            const CoulombPotentialConfig &config
         ) const;
 
-    template double pot::Potential::
+    template EnergyPerMol pot::Potential::
         calculateSingleCoulombInteraction<pot::QMChargeTag, pot::MMChargeTag>(
             molsys::Box const &,
             molsys::Atom &,
-            molsys::Atom &
+            molsys::Atom &,
+            const CoulombPotentialConfig &config
         ) const;
 
-    template double pot::Potential::
+    template EnergyPerMol pot::Potential::
         calculateSingleCoulombInteraction<pot::MMChargeTag, pot::QMChargeTag>(
             molsys::Box const &,
             molsys::Atom &,
-            molsys::Atom &
+            molsys::Atom &,
+            const CoulombPotentialConfig &config
         ) const;
 
-    template std::pair<double, double> pot::Potential::
+    template std::pair<EnergyPerMol, EnergyPerMol> pot::Potential::
         calculateSingleInteractionOneWay<pot::MMChargeTag, pot::QMChargeTag>(
             molsys::Box const &,
             molsys::Molecule &,
             molsys::Molecule &,
             molsys::Atom &,
-            molsys::Atom &
+            molsys::Atom &,
+            const CoulombPotentialConfig &config
         ) const;
 
-    template std::pair<double, double> pot::Potential::
+    template std::pair<EnergyPerMol, EnergyPerMol> pot::Potential::
         calculateSingleInteractionOneWay<pot::QMChargeTag, pot::MMChargeTag>(
             molsys::Box const &,
             molsys::Molecule &,
             molsys::Molecule &,
             molsys::Atom &,
-            molsys::Atom &
+            molsys::Atom &,
+            const CoulombPotentialConfig &config
         ) const;
 
     /**
@@ -96,32 +117,39 @@ namespace pot
      * @param simulationBox
      * @param physicalData
      * @param cellList
-     * @param waterModelSettings
+     * @param waterModelSettings Reference to the WaterModelSettings object used
+     * to configure water model-specific parameters
+     * @param potentialSettings Reference to the PotentialSettings object used
+     * to configure interaction cutoffs and other potential-related parameters
      */
     void Potential::calculateQMMMForces(
         molsys::SimulationBox      &simulationBox,
         physicalData::PhysicalData &physicalData,
         const molsys::CellList     &cellList,
-        const WaterModelSettings   &waterModelSettings
+        const WaterModelSettings   &waterModelSettings,
+        const PotentialSettings    &potentialSettings
     )
     {
         calculateCoreToOuterForces(
             simulationBox,
             physicalData,
             cellList,
-            waterModelSettings
+            waterModelSettings,
+            potentialSettings
         );
         calculateLayerToOuterForces(
             simulationBox,
             physicalData,
             cellList,
-            waterModelSettings
+            waterModelSettings,
+            potentialSettings
         );
         calculateOuterToOuterForces(
             simulationBox,
             physicalData,
             cellList,
-            waterModelSettings
+            waterModelSettings,
+            potentialSettings
         );
     }
 

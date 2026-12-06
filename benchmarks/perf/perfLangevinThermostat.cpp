@@ -41,40 +41,43 @@
 #include "perfAlloc.hpp"
 #include "perfBenchSetup.hpp"
 #include "physicalData.hpp"
-#include "timingsSettings.hpp"
-
-static constexpr std::uint64_t ITERATIONS = 1000;
 
 int main()
 {
-    settings::TimingsSettings::setTimeStep(0.001 * fs);
-    settings::GeneralSettings::setRandomSeed(42);
-    settings::GeneralSettings::setIsRandomSeedSet(true);
+    const auto      timeStep = 0.001 * fs;
+    GeneralSettings generalSettings;
+    generalSettings.setRandomSeedByUser(42);
 
     auto box =
         benchSetup::makePopulatedBox({.nMolecules = 20, .nAtomsPerMol = 3});
     auto       physicalData      = physicalData::PhysicalData();
     const auto targetTemperature = toTemperature(300.0);
     benchSetup::scaleVelocitiesToTemperature(box, targetTemperature);
-    auto thermostat = thermostat::LangevinThermostat(targetTemperature, 1.0);
+    auto thermostat = thermostat::LangevinThermostat(1.0 * Hz, generalSettings);
 
     perfAllocBegin();
 
     CALLGRIND_ZERO_STATS;
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 1000; ++i)
     {
-        thermostat.applyThermostat(box, physicalData);
-        thermostat.applyThermostatHalfStep(box, physicalData);
+        thermostat
+            .applyThermostat(box, physicalData, targetTemperature, timeStep);
+        thermostat.applyThermostatHalfStep(
+            box,
+            physicalData,
+            targetTemperature,
+            timeStep
+        );
     }
 
     // read state so the loop cannot be optimized away
     std::cout << std::format(
         "{:.6f} {:.6f}\n",
-        physicalData.getTemperature().quantity_from_zero().numerical_value_in(
+        physicalData.get_temperature().quantity_from_zero().numerical_value_in(
             K
         ),
-        box.calculateMomentum()[0]
+        box.calculateMomentum()[0].numerical_value_in(g_per_mol * angstrom / fs)
     );
     return 0;
 }

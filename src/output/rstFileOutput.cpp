@@ -22,18 +22,39 @@
 
 #include "rstFileOutput.hpp"
 
+#include <cmath>
 #include <cstddef>
 #include <format>
+#include <initializer_list>
 #include <ostream>
 #include <sstream>
 
+#include "enums/rstMetaData.hpp"
 #include "frame.hpp"
+#include "units.hpp"
+#include "version.hpp"
 
 namespace out
 {
 
     namespace
     {
+        /**
+         * @brief a value that the restart reader can read back
+         *
+         * @details the reader parses numbers with std::stod, which rejects
+         * every subnormal number (below 2.2e-308) as out of range. Such a
+         * value is zero for any physical purpose, so it is written as a zero
+         * of the same sign; all other values are written exactly.
+         */
+        double readable(double value)
+        {
+            if (std::fpclassify(value) == FP_SUBNORMAL)
+                return std::copysign(0.0, value);
+
+            return value;
+        }
+
         /**
          * @brief write Nose-Hoover thermostat chi/zeta info to the restart file
          *
@@ -48,12 +69,13 @@ namespace out
             {
                 const auto &[chi, zeta] = chain[i];
 
-                buffer << "chi "
+                buffer << RestartFileNHKeyWord << " "
                        << std::format(
-                              "{:2d}\t{:10.5e}\t{:10.5e}",
+                              "{:2d}\t{}\t{}",
                               i + 1,
-                              chi,
-                              zeta
+                              readable(chi.numerical_value_in(kcal_per_mol * s)
+                              ),
+                              readable(zeta.numerical_value_in(one))
                           )
                        << '\n';
             }
@@ -62,55 +84,102 @@ namespace out
     }   // namespace
 
     /**
+     * @brief Write the metadata section of the restart file
+     *
+     * @param buffer the output stream to write to
+     */
+    void RstFileOutput::_writeMetaData(std::ostringstream &buffer)
+    {
+        if (isValid(CURRENT_VERSION))
+        {
+            const auto key =
+                RestartFileMetaDataMeta::toString(RestartFileMetaData::Version);
+
+            const auto version = CURRENT_VERSION.to_string();
+
+            buffer << RestartFileMetaDataKeyWord << " " << key << " " << version
+                   << "\n";
+        }
+    }
+
+    /**
      * @brief Write the restart file
      *
      * @param frame
      * @param step
+     * @param finalTime the optional final simulation time to be written in the
+     * restart file, optional because optimizer does not necessarily have a
+     * well-defined simulation time
      */
-    void RstFileOutput::write(const Frame &frame, size_t step)
+    void RstFileOutput::write(
+        const Frame        &frame,
+        size_t              step,
+        std::optional<Time> finalTime
+    )
     {
+        using textFormat::FIXED_WIDTH;
+        using textFormat::NAME_WIDTH;
+
+        constexpr std::size_t velocityWidth = 19;
+
         std::ostringstream buffer;
 
-        buffer << "Step " << step << '\n';
+        _writeMetaData(buffer);
 
-        buffer << "Box   " << frame.box->get_boxDimensions() << "  "
-               << frame.box->getBoxAngles() << '\n';
+        buffer << RestartFileStepKeyword << " " << step;
+        if (finalTime.has_value())
+        {
+            // std::format keeps every digit, so the time reads back exactly
+            buffer << std::format(
+                " Simulation_Time {}",
+                finalTime->numerical_value_in(ps)
+            );
+        }
+        buffer << "\n";
+
+        // std::format writes the shortest text that reads back as the same
+        // double; the stream operator of Vector3D keeps 6 digits only, which
+        // changes the box of a restarted run
+        buffer << std::format(
+            "{}   {}  {}\n",
+            RestartFileBoxKeyWord,
+            frame.box->get_boxDimensions().numerical_value_in(angstrom),
+            frame.box->getBoxAngles().numerical_value_in(deg)
+        );
 
         writeNHChain(frame, buffer);
 
+        _buffer.clear();
+        _buffer.append(buffer.str());
+
         for (const auto &atom : frame.atoms)
         {
-            const auto &pos   = atom.position;
-            const auto &vel   = atom.velocity;
-            const auto &force = atom.force;
+            const auto &pos = atom.position.numerical_value_in(angstrom);
+            const auto &vel = atom.velocity.numerical_value_in(angstrom / s);
+            const auto &force =
+                atom.force.numerical_value_in(kcal_per_mol / angstrom);
 
-            buffer << std::format("{:<5}\t", atom.name);
-            buffer << std::format("{:<5}\t", atom.indexInMolecule + 1);
-            buffer << std::format("{:<5}\t", atom.moltype.get());
+            _buffer.left(atom.name, NAME_WIDTH).put('\t');
+            _buffer.left(atom.indexInMolecule + 1, NAME_WIDTH).put('\t');
+            _buffer.left(atom.moltype.get(), NAME_WIDTH).put('\t');
 
-            buffer << std::format(
-                "{:15.8f}\t{:15.8f}\t{:15.8f}\t",
-                pos[0],
-                pos[1],
-                pos[2]
-            );
-            buffer << std::format(
-                "{:19.8e}\t{:19.8e}\t{:19.8e}\t",
-                vel[0],
-                vel[1],
-                vel[2]
-            );
-            buffer << std::format(
-                "{:15.8f}\t{:15.8f}\t{:15.8f}",
-                force[0],
-                force[1],
-                force[2]
-            );
+            for (const double value : {pos[0], pos[1], pos[2]})
+            {
+                _buffer.exactFixed(readable(value), FIXED_WIDTH).put('\t');
+            }
 
-            buffer << '\n' << std::flush;
+            for (const double value : {vel[0], vel[1], vel[2]})
+            {
+                _buffer.exactScientific(readable(value), velocityWidth)
+                    .put('\t');
+            }
+
+            _buffer.exactFixed(readable(force[0]), FIXED_WIDTH).put('\t');
+            _buffer.exactFixed(readable(force[1]), FIXED_WIDTH).put('\t');
+            _buffer.exactFixed(readable(force[2]), FIXED_WIDTH).put('\n');
         }
 
-        _replaceFile(buffer.str());
+        _replaceFile(_buffer.view());
     }
 
 }   // namespace out

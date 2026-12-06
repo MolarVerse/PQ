@@ -25,14 +25,11 @@
 #include <cmath>
 
 #include "box.hpp"
-#include "constants/internalConversionFactors.hpp"
 #include "enums/manostat.hpp"
 #include "exceptions.hpp"
-#include "generalSettings.hpp"
 #include "globalTimer.hpp"
 #include "manostatSettings.hpp"
 #include "physicalData.hpp"
-#include "potentialSettings.hpp"
 #include "simulationBox.hpp"
 #include "unit_types.hpp"
 #include "units.hpp"
@@ -61,18 +58,16 @@ namespace manostat
         physicalData::PhysicalData  &physicalData
     )
     {
-        const auto ekinVirial = physicalData.getKinEnergyVirialTensor(
-            settings::GeneralSettings::getVirialType()
-        );
-        const auto forceVirial = physicalData.getVirial();
+        const auto ekinVirial =
+            physicalData.getKinEnergyVirialTensor(_settings->get_virial());
+        const auto forceVirial = physicalData.get_virial();
         const auto volume      = simulationBox.getVolume();
 
-        auto pressureTensor  = (2.0 * ekinVirial + forceVirial) / volume;
-        pressureTensor      *= PRESSURE_FACTOR_PA;
-        _pressureTensor      = pressureTensor * Pa;
-        _pressure            = trace(_pressureTensor) / linalg::tensor3D::size;
+        _pressureTensor =
+            (2.0 * ekinVirial + forceVirial) / volume / avogadro_constant;
+        _pressure = trace(_pressureTensor) / linalg::tensor3D::size;
 
-        physicalData.setPressure(_pressure);
+        physicalData.set_pressure(_pressure);
 
         const auto &box = simulationBox.getBox();
         if (!box.allowChangeOfAngles() && !box.isOrthorhombic())
@@ -83,7 +78,7 @@ namespace manostat
                               box.getBoxMatrix();
         }
 
-        const auto fixedAxis = _settings->getFixedAxis();
+        const auto fixedAxis = _settings->get_fixedAxis();
         const auto p_xyz     = diagonal(_pressureTensor);
 
         size_t   numFree = 0;
@@ -101,11 +96,11 @@ namespace manostat
         if (numFree > 0)
         {
             p_avg /= static_cast<double>(numFree);
-            physicalData.setCoupledPressure(p_avg);
+            physicalData.set_coupledPressure(p_avg);
         }
         else
         {
-            physicalData.setCoupledPressure(_pressure);
+            physicalData.set_coupledPressure(_pressure);
         }
     }
 
@@ -139,13 +134,16 @@ namespace manostat
      *
      * @param simulationBox The current simulation box.
      * @param mu The scaling tensor to validate.
+     * @param coulombRadiusCutoff The Coulomb radius cut-off distance used to
+     * check for interactions beyond the specified cut-off
      *
      * @throws exc::ManostatException if the scaling tensor is invalid or leads
      * to an invalid candidate cell.
      */
     void Manostat::_validateScaling(
         const molsys::SimulationBox &simulationBox,
-        const QuantityTensor3D      &mu
+        const QuantityTensor3D      &mu,
+        const Distance              &coulombRadiusCutoff
     )
     {
         const auto determinant = det(mu);
@@ -158,7 +156,7 @@ namespace manostat
         }
 
         auto candidate = simulationBox.getBox().clone();
-        _validateCandidate(*candidate, mu);
+        _validateCandidate(*candidate, mu, coulombRadiusCutoff);
     }
 
     /**
@@ -166,13 +164,16 @@ namespace manostat
      *
      * @param candidate The candidate simulation box to scale and validate.
      * @param mu The scaling tensor to apply to the candidate box.
+     * @param coulombRadiusCutoff The Coulomb radius cut-off distance used to
+     * check for interactions beyond the specified cut-off
      *
      * @throws exc::ManostatException if the resulting candidate cell geometry
      * is invalid.
      */
     void Manostat::_validateCandidate(
         molsys::Box            &candidate,
-        const QuantityTensor3D &mu
+        const QuantityTensor3D &mu,
+        const Distance         &coulombRadiusCutoff
     )
     {
         candidate.scaleBox(mu);
@@ -180,25 +181,24 @@ namespace manostat
         const auto dimensions = candidate.get_boxDimensions();
         const auto angles     = candidate.getBoxAngles();
         const auto matrix = candidate.getBoxMatrix(molsys::Periodicity::XYZ);
-        if (!std::isfinite(volume) || volume <= 0.0 ||
-            !linalg::isFinite(matrix) || !linalg::isFinite(inverse(matrix)))
+        if (!isfinite(volume) || volume <= 0.0 || !linalg::isFinite(matrix) ||
+            !linalg::isFinite(inverse(matrix)))
         {
             throw exc::ManostatException("Invalid manostat cell geometry");
         }
 
-        constexpr double straightAngle = 180.0;
+        constexpr auto straightAngle = 180.0 * deg;
         for (size_t i = 0; i < 3; ++i)
         {
-            if (!std::isfinite(dimensions[i]) || dimensions[i] <= 0.0 ||
-                !std::isfinite(angles[i]) || angles[i] <= 0.0 ||
+            if (!isfinite(dimensions[i]) || dimensions[i] <= 0.0 ||
+                !isfinite(angles[i]) || angles[i] <= 0.0 ||
                 angles[i] >= straightAngle)
             {
                 throw exc::ManostatException("Invalid manostat cell geometry");
             }
         }
 
-        if (candidate.getMinimalBoxDimension() <
-            2.0 * settings::PotentialSettings::getCoulombRadiusCutOff())
+        if (candidate.getMinimalBoxDimension() < 2.0 * coulombRadiusCutoff)
         {
             throw exc::ManostatException(
                 "Coulomb radius cut off is larger than half of the minimal "
@@ -232,12 +232,16 @@ namespace manostat
      *
      * @param simulationBox The simulation box containing the system
      * @param physicalData The physical data of the system
+     * @param timeStep the integration time step used for velocity updates
+     * @param targetTemperature The target temperature for the system
+     * @param coulombRadiusCutoff The Coulomb radius cut off for the system
      */
     void Manostat::applyManostat(
-        molsys::SimulationBox &simulationBox,
-
-        physicalData::PhysicalData &physicalData
-
+        molsys::SimulationBox      &simulationBox,
+        physicalData::PhysicalData &physicalData,
+        const Temperature & /*targetTemperature*/,
+        const Time & /*timeStep*/,
+        const Distance & /*coulombRadiusCutoff*/
     )
     {
         auto _ = scopedTimer(TimerId::Manostat, "Calc Pressure");

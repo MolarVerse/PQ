@@ -24,7 +24,9 @@
 #include "interWaterKernels.tpp"
 #include "physicalData.hpp"
 #include "potential.hpp"
+#include "potentialSettings.hpp"
 #include "simulationBox.hpp"
+#include "unit_types.hpp"
 
 namespace waterModel
 {
@@ -41,16 +43,17 @@ namespace waterModel
         molsys::SimulationBox                        &simulationBox,
         physicalData::PhysicalData                   &physicalData,
         const std::shared_ptr<pot::CoulombPotential> &coulPot,
-        const molsys::CellList & /*cellList*/
+        const molsys::CellList & /*cellList*/,
+        const PotentialSettings &potentialSettings
     )
     {
         const auto &box = simulationBox.getBox();
 
-        const auto rCut = pot::CoulombPotential::getCoulombRadiusCutOff();
+        const auto rCut        = potentialSettings.get_coulombRadiusCutoff();
         const auto rCutSquared = rCut * rCut;
 
-        auto totalCoulombEnergy    = 0.0;
-        auto totalNonCoulombEnergy = 0.0;
+        auto totalCoulombEnergy    = EnergyPerMol::zero();
+        auto totalNonCoulombEnergy = EnergyPerMol::zero();
 
         size_t idxI = 0;
         for (auto &water1 : simulationBox.getWaterTypeMolecules())
@@ -119,21 +122,24 @@ namespace waterModel
      * @param simulationBox Simulation box containing molecules.
      * @param physicalData Physical data to store energy results.
      * @param coulombPotential Coulomb potential evaluator.
+     * @param potentialSettings Reference to the PotentialSettings object used
+     * to configure interaction cutoffs and other potential-related parameters
      */
     void InterWaterStrategyBruteForce::calculateCoreToOuterForces(
         const InterWaterState & /*state*/,
         molsys::SimulationBox                        &simulationBox,
         physicalData::PhysicalData                   &physicalData,
         const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-        const molsys::CellList & /*cellList*/
+        const molsys::CellList & /*cellList*/,
+        const PotentialSettings &potentialSettings
     )
     {
         const auto &box = simulationBox.getBox();
 
-        const auto rCut = pot::CoulombPotential::getCoulombRadiusCutOff();
+        const auto rCut        = potentialSettings.get_coulombRadiusCutoff();
         const auto rCutSquared = rCut * rCut;
 
-        auto totalCoulombEnergy = 0.0;
+        auto totalCoulombEnergy = EnergyPerMol::zero();
 
         const auto waterTypeValue =
             simulationBox.getWaterType().value_or(MolType{0});
@@ -144,7 +150,7 @@ namespace waterModel
             if (water1.getMoltype() != waterTypeValue)
                 continue;
 
-            for (auto &water2 : simulationBox.getMMMolecules())
+            for (auto &water2 : simulationBox.getActiveMolecules())
             {
                 if (water2.getMoltype() != waterTypeValue)
                     continue;
@@ -198,22 +204,25 @@ namespace waterModel
      * @param simulationBox Simulation box containing molecules.
      * @param physicalData Physical data to store energy results.
      * @param coulombPotential Coulomb potential evaluator.
+     * @param potentialSettings Reference to the PotentialSettings object used
+     * to configure interaction cutoffs and other potential-related parameters
      */
     void InterWaterStrategyBruteForce::calculateLayerToOuterForces(
         const InterWaterState                        &state,
         molsys::SimulationBox                        &simulationBox,
         physicalData::PhysicalData                   &physicalData,
         const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-        const molsys::CellList & /*cellList*/
+        const molsys::CellList & /*cellList*/,
+        const PotentialSettings &potentialSettings
     )
     {
         const auto &box = simulationBox.getBox();
 
-        const auto rCut = pot::CoulombPotential::getCoulombRadiusCutOff();
+        const auto rCut        = potentialSettings.get_coulombRadiusCutoff();
         const auto rCutSquared = rCut * rCut;
 
-        auto totalCoulombEnergy    = 0.0;
-        auto totalNonCoulombEnergy = 0.0;
+        auto totalCoulombEnergy    = EnergyPerMol::zero();
+        auto totalNonCoulombEnergy = EnergyPerMol::zero();
 
         const auto waterTypeValue =
             simulationBox.getWaterType().value_or(MolType{0});
@@ -226,7 +235,7 @@ namespace waterModel
             if (water1.getMoltype() != waterTypeValue)
                 continue;
 
-            for (auto &water2 : simulationBox.getMMMolecules())
+            for (auto &water2 : simulationBox.getActiveMolecules())
             {
                 if (water2.getMoltype() != waterTypeValue)
                     continue;
@@ -287,13 +296,16 @@ namespace waterModel
      * @param physicalData Physical data to store energy results.
      * @param coulombPotential Coulomb potential evaluator.
      * @param cellList Cell list structure (unused).
+     * @param potentialSettings Reference to the PotentialSettings object used
+     * to configure interaction cutoffs and other potential-related parameters
      */
     void InterWaterStrategyBruteForce::calculateOuterToOuterForces(
         const InterWaterState                        &state,
         molsys::SimulationBox                        &simulationBox,
         physicalData::PhysicalData                   &physicalData,
         const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-        const molsys::CellList                       &cellList
+        const molsys::CellList                       &cellList,
+        const PotentialSettings                      &potentialSettings
     )
     {
         calculate(
@@ -301,7 +313,8 @@ namespace waterModel
             simulationBox,
             physicalData,
             coulombPotential,
-            cellList
+            cellList,
+            potentialSettings
         );
     }
 
@@ -312,22 +325,25 @@ namespace waterModel
      * @param simulationBox Simulation box containing molecules.
      * @param physicalData Physical data to store energy results.
      * @param coulombPotential Coulomb potential evaluator.
+     * @param potentialSettings Reference to the PotentialSettings object used
+     * to configure interaction cutoffs and other potential-related parameters
      */
     void InterWaterStrategyBruteForce::calculateHotspotSmoothingMMForces(
         const InterWaterState                        &state,
         molsys::SimulationBox                        &simulationBox,
         physicalData::PhysicalData                   &physicalData,
         const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-        const molsys::CellList & /*cellList*/
+        const molsys::CellList & /*cellList*/,
+        const PotentialSettings &potentialSettings
     )
     {
         const auto &box = simulationBox.getBox();
 
-        const auto rCut = pot::CoulombPotential::getCoulombRadiusCutOff();
+        const auto rCut        = potentialSettings.get_coulombRadiusCutoff();
         const auto rCutSquared = rCut * rCut;
 
-        auto totalCoulombEnergy    = 0.0;
-        auto totalNonCoulombEnergy = 0.0;
+        auto totalCoulombEnergy    = EnergyPerMol::zero();
+        auto totalNonCoulombEnergy = EnergyPerMol::zero();
 
         const auto waterTypeValue =
             simulationBox.getWaterType().value_or(MolType{0});

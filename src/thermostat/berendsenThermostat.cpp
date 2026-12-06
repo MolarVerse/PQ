@@ -29,7 +29,6 @@
 #include "mathUtilities.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
-#include "timingsSettings.hpp"
 #include "units.hpp"
 
 namespace thermostat
@@ -38,37 +37,34 @@ namespace thermostat
     /**
      * @brief Construct a new Berendsen Thermostat object
      *
-     * @param targetTemp
-     * @param tau
+     * @param tau the relaxation time of the Berendsen thermostat
      */
-    BerendsenThermostat::BerendsenThermostat(
-        const Temperature &targetTemp,
-        const Time        &tau
-    )
-        : Thermostat(targetTemp), _tau(tau)
-    {
-    }
+    BerendsenThermostat::BerendsenThermostat(const Time &tau) : _tau(tau) {}
 
     /**
      * @brief apply thermostat - [Berendsen](https://doi.org/10.1063/1.448118)
      *
      * @param simulationBox
      * @param physicalData
+     * @param targetTemperature The target temperature for the system
+     * @param timeStep the integration time step used for velocity updates
      */
     void BerendsenThermostat::applyThermostat(
         molsys::SimulationBox      &simulationBox,
-        physicalData::PhysicalData &physicalData
+        physicalData::PhysicalData &physicalData,
+        const Temperature          &targetTemperature,
+        const Time                 &timeStep
     )
     {
         auto _ = scopedTimer(TimerId::Thermostat, "Berendsen");
 
         physicalData.calculateTemperature(simulationBox);
 
-        setTemperature(physicalData.getTemperature());
+        setTemperature(physicalData.get_temperature());
 
         if (utilities::isZero(getTemperature().quantity_from_zero()))
         {
-            if (utilities::isZero(getTargetTemperature().quantity_from_zero()))
+            if (utilities::isZero(targetTemperature.quantity_from_zero()))
                 return;
 
             throw exc::UserInputException(
@@ -78,9 +74,8 @@ namespace thermostat
             );
         }
 
-        const auto &timeStep  = settings::TimingsSettings::getTimeStep();
-        const auto  timeRatio = static_cast<double>(timeStep / _tau);
-        const auto  tempRatio = getTargetTemperature().quantity_from_zero() /
+        const auto timeRatio = static_cast<double>(timeStep / _tau);
+        const auto tempRatio = targetTemperature.quantity_from_zero() /
                                getTemperature().quantity_from_zero();
 
         const auto berendsenFactor = ::sqrt(
@@ -90,7 +85,7 @@ namespace thermostat
         for (const auto &atom : simulationBox.getAtoms())
             atom->scaleVelocity(berendsenFactor);
 
-        physicalData.setTemperature(
+        physicalData.set_temperature(
             Temperature{
                 getTemperature().quantity_from_zero() * berendsenFactor *
                 berendsenFactor
@@ -117,7 +112,7 @@ namespace thermostat
      *
      * @return ThermostatType
      */
-    ThermostatType BerendsenThermostat::getThermostatType() const
+    ThermostatType BerendsenThermostat::get_thermostatType() const
     {
         return ThermostatType::BERENDSEN;
     }

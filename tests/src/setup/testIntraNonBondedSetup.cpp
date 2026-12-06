@@ -28,6 +28,7 @@
 #include "intraNonBondedContainer.hpp"
 #include "intraNonBondedSetup.hpp"
 #include "molecule.hpp"
+#include "strongTypes.hpp"
 #include "testSetup.hpp"
 
 /**
@@ -36,21 +37,23 @@
  */
 TEST_F(TestSetup, setupIntraNonBonded)
 {
-    auto molecule = molsys::Molecule{MolType{1}};
-    auto intraNonBondedContainer =
-        intraNonBonded::IntraNonBondedContainer(MolType{1}, {{-1}});
+    auto molecule                = molsys::Molecule{MolType{1}};
+    auto intraNonBondedContainer = intraNonBonded::IntraNonBondedContainer(
+        MolType{1},
+        {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+    );
 
-    const auto& intraNonBonded = _engine->getIntraNonBonded();
-    intraNonBonded->addIntraNonBondedContainer(intraNonBondedContainer);
-    _engine->getSimulationBox().addMolecule(molecule);
+    auto& intraNonBonded = _engine->get_intraNonBonded();
+    intraNonBonded.addIntraNonBondedContainer(intraNonBondedContainer);
+    _engine->get_simulationBox().addMolecule(molecule);
 
-    settings::GeneralSettings::deactivateIntraNonBonded();
+    _settings->generalSettings.deactivateIntraNonBondedByUser();
     setup::setupIntraNonBonded(*_engine);
 
-    EXPECT_EQ(intraNonBonded->getIntraNonBondedMaps().size(), 0);
+    EXPECT_EQ(intraNonBonded.getIntraNonBondedMaps().size(), 0);
 
-    settings::GeneralSettings::activateIntraNonBonded();
+    _settings->generalSettings.activateIntraNonBondedByUser();
     setup::setupIntraNonBonded(*_engine);
 
-    EXPECT_EQ(intraNonBonded->getIntraNonBondedMaps().size(), 1);
+    EXPECT_EQ(intraNonBonded.getIntraNonBondedMaps().size(), 1);
 }

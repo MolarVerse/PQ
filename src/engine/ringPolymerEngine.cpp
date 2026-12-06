@@ -26,13 +26,11 @@
 #include <cstddef>
 
 #include "atom.hpp"
-#include "constants/internalConversionFactors.hpp"
 #include "engineOutput.hpp"
 #include "frame.hpp"
 #include "globalTimer.hpp"
 #include "outputFileSettings.hpp"
 #include "physicalData.hpp"
-#include "thermostatSettings.hpp"
 #include "timingsSettings.hpp"
 #include "units.hpp"
 
@@ -57,19 +55,37 @@ namespace engine
     }
 
     /**
+     * @brief writes the ring polymer output files using the default time step.
+     *
+     * @param outputSettings
+     */
+    void RingPolymerEngine::writeOutput(
+        JobType /*jobType*/,
+        const OutputFileSettings &outputSettings
+    )
+    {
+        _writeOutput(
+            outputSettings,
+            getSettings().timings.get_timeStep(),
+            getSettings().timings.get_startingStepCount()
+        );
+    }
+
+    /**
      * @brief writes the ring polymer output files.
      *
      */
-    void RingPolymerEngine::writeOutput(
-        const OutputFileSettings &outputSettings
+    void RingPolymerEngine::_writeOutput(
+        const OutputFileSettings &outputSettings,
+        const Time               &timeStep,
+        size_t                    startingStepCount
     )
     {
         auto &averageRPMDData = _averageRingPolymerBeadsPhysicalData;
         auto &rpmdData        = _ringPolymerBeadsPhysicalData;
 
-        const auto outputFreq = outputSettings.getOutputFrequency();
-        const auto step0      = settings::TimingsSettings::getStepCount();
-        const auto effStep    = getStep() + step0;
+        const auto outputFreq = outputSettings.get_outputFrequency();
+        const auto effStep    = getStep() + startingStepCount;
 
         if (0 == getStep() % outputFreq)
         {
@@ -77,13 +93,24 @@ namespace engine
             if (mpi::MPI::isRoot())
 #endif
             {
-                const out::Frame frame{getSimulationBox(), getThermostat()};
+                const out::Frame frame{get_simulationBox(), getThermostat()};
 
-                getEngineOutput().writeXyzFile(frame, effStep);
-                getEngineOutput().writeVelFile(frame, effStep);
-                getEngineOutput().writeForceFile(frame, effStep);
-                getEngineOutput().writeChargeFile(frame, effStep);
-                getEngineOutput().writeRstFile(frame, effStep);
+                // the centroid text files exist only for plain xyz output
+                if (outputSettings.get_trajFormat() == TrajectoryFormat::XYZ)
+                {
+                    getEngineOutput().writeXyzFile(frame, effStep);
+                    getEngineOutput().writeVelFile(frame, effStep);
+                    getEngineOutput().writeForceFile(frame, effStep);
+                    getEngineOutput().writeChargeFile(frame, effStep);
+                }
+                getEngineOutput().writeRstFile(
+                    frame,
+                    effStep,
+                    calculateTotalSimulationTime(
+                        timeStep,
+                        getSettings().timings.get_startingTime()
+                    )
+                );
 
                 getEngineOutput().writeRingPolymerRstFile(_ringPolymerBeads);
                 getEngineOutput().writeRingPolymerXyzFile(
@@ -117,7 +144,7 @@ namespace engine
 
         for (size_t i = 0; i < _ringPolymerBeads.size(); ++i)
         {
-            rpmdData[i].setLoopTime(elapsedTime);
+            rpmdData[i].set_loopTime(elapsedTime);
             averageRPMDData[i].updateAverages(rpmdData[i]);
         }
 
@@ -128,12 +155,13 @@ namespace engine
                     static_cast<double>(outputFreq)
                 );
 
-            getPhysicalData().copy(mean(rpmdData));
-            getAveragePhysicalData() = mean(averageRPMDData);
+            get_physicalData().copy(mean(rpmdData));
+            get_averagePhysicalData() = mean(averageRPMDData);
 
-            const auto timeStep      = settings::TimingsSettings::getTimeStep();
-            const auto effStepDouble = static_cast<double>(effStep);
-            const auto simTime       = effStepDouble * timeStep * FS_TO_PS;
+            const auto simTime = calculateTotalSimulationTime(
+                timeStep,
+                getSettings().timings.get_startingTime()
+            );
 
 #ifdef WITH_MPI
             if (mpi::MPI::isRoot())
@@ -141,26 +169,26 @@ namespace engine
             {
                 getEngineOutput().writeEnergyFile(
                     effStep,
-                    getAveragePhysicalData(),
+                    get_averagePhysicalData(),
                     getSettings()
                 );
                 getEngineOutput().writeInstantEnergyFile(
                     effStep,
-                    getPhysicalData(),
+                    get_physicalData(),
                     getSettings()
                 );
                 getEngineOutput().writeMomentumFile(
                     effStep,
-                    getAveragePhysicalData()
+                    get_averagePhysicalData()
                 );
                 getEngineOutput().getInfoOutput().write(
                     simTime,
-                    getAveragePhysicalData(),
+                    get_averagePhysicalData(),
                     getSettings()
                 );
 
                 getEngineOutput().writeRingPolymerEnergyFile(
-                    step0 + getStep(),
+                    startingStepCount + getStep(),
                     averageRPMDData
                 );
             }
@@ -168,7 +196,7 @@ namespace engine
             for (size_t i = 0; i < _ringPolymerBeads.size(); ++i)
                 averageRPMDData[i] = physicalData::PhysicalData();
 
-            getAveragePhysicalData() = physicalData::PhysicalData();
+            get_averagePhysicalData() = physicalData::PhysicalData();
         }
 
         for (size_t i = 0; i < _ringPolymerBeads.size(); ++i)
@@ -183,15 +211,14 @@ namespace engine
     {
         const auto nBeads = _ringPolymerBeads.size();
         const auto nAtoms = _ringPolymerBeads[0].getNumberOfAtoms();
-        const auto temp   = ThermostatSettings::getActualTargetTemperature()
-                              .quantity_from_zero()
-                              .numerical_value_in(K);
+        const auto temp =
+            _getKinetics().getCurrentTargetTemperature().quantity_from_zero();
 
         // to silence narrowing conversion warning -- here not a problem
         const auto nBeads_ = static_cast<double>(nBeads);
 
-        const auto rpmd_factor =
-            RPMD_PREFACTOR * nBeads_ * nBeads_ * temp * temp;
+        const auto rpmd_factor = nBeads_ * nBeads_ * kb * kb / reduced_planck /
+                                 reduced_planck * temp * temp;
 
         for (size_t i = 0; i < nBeads; ++i)
         {
@@ -229,12 +256,12 @@ namespace engine
         const auto numberOfBeads = _ringPolymerBeads.size();
 
         std::ranges::for_each(
-            getSimulationBox().getAtoms(),
+            get_simulationBox().getAtoms(),
             [](auto &atom)
             {
-                atom->setPosition({0.0, 0.0, 0.0});
-                atom->setVelocity({0.0, 0.0, 0.0});
-                atom->setForce({0.0, 0.0, 0.0});
+                atom->setPosition(Pos3D::zero());
+                atom->setVelocity(Vel3D::zero());
+                atom->setForce(Force3D::zero());
             }
         );
 
@@ -249,9 +276,9 @@ namespace engine
                 const auto vel   = atom.getVelocity() / nBeads;
                 const auto force = atom.getForce() / nBeads;
 
-                getSimulationBox().getAtom(i).addPosition(pos);
-                getSimulationBox().getAtom(i).addVelocity(vel);
-                getSimulationBox().getAtom(i).addForce(force);
+                get_simulationBox().getAtom(i).addPosition(pos);
+                get_simulationBox().getAtom(i).addVelocity(vel);
+                get_simulationBox().getAtom(i).addForce(force);
             }
         };
 

@@ -37,6 +37,8 @@
 #include "forceField.hpp"
 #include "forceFieldClass.hpp"
 #include "forceFieldNonCoulomb.hpp"
+#include "hybridSettings.hpp"
+#include "jCouplingType.hpp"
 #include "lennardJonesPair.hpp"
 #include "matrix.hpp"
 #include "molecule.hpp"
@@ -47,6 +49,7 @@
 #include "strongTypes.hpp"
 #include "throwWithMessage.hpp"
 #include "units.hpp"
+#include "vector3d/vector3dClass.hpp"
 
 namespace pot
 {
@@ -63,12 +66,13 @@ class TestForceField : public TestNonCoulombPotentialFF
  */
 TEST_F(TestForceField, findBondTypeById)
 {
-    auto       forceField = ff::ForceField();
-    const auto bondType   = ff::BondType(
+    const HybridSettings hybridSettings;
+    auto                 forceField = ff::ForceField(hybridSettings);
+    const auto           bondType   = ff::BondType(
         BondId{0},
         BondParams{
-              .equilibrium   = 1.0 * angstrom,
-              .forceConstant = 1.0 * kcal_per_mol / angstrom / angstrom
+                        .equilibrium   = 1.0 * angstrom,
+                        .forceConstant = 1.0 * kcal_per_mol / angstrom / angstrom
         }
     );
 
@@ -83,7 +87,8 @@ TEST_F(TestForceField, findBondTypeById)
  */
 TEST_F(TestForceField, findBondTypeByIdNotFoundError)
 {
-    auto forceField = ff::ForceField();
+    const HybridSettings hybridSettings;
+    auto                 forceField = ff::ForceField(hybridSettings);
 
     EXPECT_THROW_MSG(
         const auto _ = forceField.findBondTypeById(BondId{0}),
@@ -98,12 +103,13 @@ TEST_F(TestForceField, findBondTypeByIdNotFoundError)
  */
 TEST_F(TestForceField, findAngleTypeById)
 {
-    auto forceField = ff::ForceField();
-    auto angleType  = ff::AngleType(
+    const HybridSettings hybridSettings;
+    auto                 forceField = ff::ForceField(hybridSettings);
+    auto                 angleType  = ff::AngleType(
         AngleId{0},
         AngleParams{
-             .equilibrium   = 1.0 * rad,
-             .forceConstant = 1.0 * kcal_per_mol / rad / rad
+                             .equilibrium   = 1.0 * rad,
+                             .forceConstant = 1.0 * kcal_per_mol / rad / rad
         }
     );
 
@@ -118,7 +124,8 @@ TEST_F(TestForceField, findAngleTypeById)
  */
 TEST_F(TestForceField, findAngleTypeByIdNotFoundError)
 {
-    auto forceField = ff::ForceField();
+    const HybridSettings hybridSettings;
+    auto                 forceField = ff::ForceField(hybridSettings);
 
     EXPECT_THROW_MSG(
         const auto _ = forceField.findAngleTypeById(AngleId{0}),
@@ -133,13 +140,14 @@ TEST_F(TestForceField, findAngleTypeByIdNotFoundError)
  */
 TEST_F(TestForceField, findDihedralTypeById)
 {
-    auto forceField   = ff::ForceField();
-    auto dihedralType = ff::DihedralType(
+    const HybridSettings hybridSettings;
+    auto                 forceField   = ff::ForceField(hybridSettings);
+    auto                 dihedralType = ff::DihedralType(
         DihedralId{0},
         DihedralParams{
-            .forceConstant = 1.0 * kcal_per_mol,
-            .frequency     = 1.0,
-            .phaseShift    = 1.0 * rad
+                            .forceConstant = 1.0 * kcal_per_mol,
+                            .frequency     = 1.0,
+                            .phaseShift    = 1.0 * rad
         }
     );
 
@@ -154,7 +162,8 @@ TEST_F(TestForceField, findDihedralTypeById)
  */
 TEST_F(TestForceField, findDihedralTypeByIdNotFoundError)
 {
-    auto forceField = ff::ForceField();
+    const HybridSettings hybridSettings;
+    auto                 forceField = ff::ForceField(hybridSettings);
 
     EXPECT_THROW_MSG(
         const auto _ = forceField.findDihedralTypeById(DihedralId{0}),
@@ -169,13 +178,14 @@ TEST_F(TestForceField, findDihedralTypeByIdNotFoundError)
  */
 TEST_F(TestForceField, findImproperTypeById)
 {
-    auto forceField           = ff::ForceField();
-    auto improperDihedralType = ff::DihedralType(
+    const HybridSettings hybridSettings;
+    auto                 forceField           = ff::ForceField(hybridSettings);
+    auto                 improperDihedralType = ff::DihedralType(
         DihedralId{0},
         DihedralParams{
-            .forceConstant = 1.0 * kcal_per_mol,
-            .frequency     = 1.0,
-            .phaseShift    = 1.0 * rad
+                            .forceConstant = 1.0 * kcal_per_mol,
+                            .frequency     = 1.0,
+                            .phaseShift    = 1.0 * rad
         }
     );
 
@@ -193,13 +203,56 @@ TEST_F(TestForceField, findImproperTypeById)
  */
 TEST_F(TestForceField, findImproperDihedralTypeByIdNotFoundError)
 {
-    auto forceField = ff::ForceField();
+    const HybridSettings hybridSettings;
+    auto                 forceField = ff::ForceField(hybridSettings);
 
     EXPECT_THROW_MSG(
         const auto _ = forceField.findImproperTypeById(DihedralId{0}),
         exc::TopologyException,
         "Improper dihedral type with id " + DihedralId(0).toString() +
             " not found."
+    );
+}
+
+/**
+ * @brief tests findJCouplingTypeById function
+ *
+ */
+TEST_F(TestForceField, findJCouplingTypeById)
+{
+    const HybridSettings hybridSettings;
+    auto                 forceField = ff::ForceField(hybridSettings);
+    const auto           params     = JCouplingParams{
+                      .J0            = 1.0,
+                      .forceConstant = 2.0,
+                      .a             = 3.0,
+                      .b             = 4.0,
+                      .c             = 5.0,
+                      .phaseShift    = 0.5 * rad
+    };
+
+    forceField.addJCouplingType(ff::JCouplingType(0, params));
+    forceField.addJCouplingType(ff::JCouplingType(1, params));
+
+    EXPECT_EQ(
+        forceField.findJCouplingTypeById(1),
+        ff::JCouplingType(1, params)
+    );
+}
+
+/**
+ * @brief tests findJCouplingTypeById function for not found error
+ *
+ */
+TEST_F(TestForceField, findJCouplingTypeByIdNotFoundError)
+{
+    const HybridSettings hybridSettings;
+    auto                 forceField = ff::ForceField(hybridSettings);
+
+    EXPECT_THROW_MSG(
+        const auto _ = forceField.findJCouplingTypeById(0),
+        exc::TopologyException,
+        "J-coupling type with id 0 not found."
     );
 }
 
@@ -214,17 +267,24 @@ TEST_F(TestForceField, calculateBondedInteractions)
 {
     auto box = molsys::SimulationBox();
 
-    molsys::OrthorhombicBox orthoBox{{10.0, 10.0, 10.0}};
+    molsys::OrthorhombicBox orthoBox{
+        {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+    };
     box.setBox(orthoBox, false);
 
+    PotentialSettings potentialSettings;
+    potentialSettings.setCoulombRadiusCutoffByUser(20.0 * angstrom);
     auto physicalData     = physicalData::PhysicalData();
-    auto coulombPotential = pot::CoulombShiftedPotential(20.0);
+    auto coulombPotential = pot::CoulombShiftedPotential(potentialSettings);
 
     auto nonCoulombPair = pot::LennardJonesPair(
         ExtVdwType(0),
         ExtVdwType(1),
-        15.0,
-        LJParams{.c6 = 2.0, .c12 = 4.0}
+        15.0 * angstrom,
+        LJParams{
+            .c6  = 2.0 * kcal_per_mol * angstrom6,
+            .c12 = 4.0 * kcal_per_mol * angstrom12
+        }
     );
     _setNonCoulombPairsMatrix(
         linalg::Matrix<std::shared_ptr<pot::NonCoulombPair>>(2, 2)
@@ -240,15 +300,15 @@ TEST_F(TestForceField, calculateBondedInteractions)
     auto atom3 = std::make_shared<molsys::Atom>();
     auto atom4 = std::make_shared<molsys::Atom>();
 
-    atom1->setPosition({0.0, 0.0, 0.0});
-    atom2->setPosition({1.0, 1.0, 1.0});
-    atom3->setPosition({1.0, 2.0, 3.0});
-    atom4->setPosition({4.0, 2.0, 3.0});
+    atom1->setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom2->setPosition(linalg::Vec3D{1.0, 1.0, 1.0} * angstrom);
+    atom3->setPosition(linalg::Vec3D{1.0, 2.0, 3.0} * angstrom);
+    atom4->setPosition(linalg::Vec3D{4.0, 2.0, 3.0} * angstrom);
 
-    atom1->setForce({0.0, 0.0, 0.0});
-    atom2->setForce({0.0, 0.0, 0.0});
-    atom3->setForce({0.0, 0.0, 0.0});
-    atom4->setForce({0.0, 0.0, 0.0});
+    atom1->setForce(Force3D::zero());
+    atom2->setForce(Force3D::zero());
+    atom3->setForce(Force3D::zero());
+    atom4->setForce(Force3D::zero());
 
     atom1->setInternalGlobalVDWType(VdwType{0});
     atom2->setInternalGlobalVDWType(VdwType{1});
@@ -260,10 +320,10 @@ TEST_F(TestForceField, calculateBondedInteractions)
     atom3->setAtomType(AtomType{0});
     atom4->setAtomType(AtomType{1});
 
-    atom1->setPartialCharge(1.0);
-    atom2->setPartialCharge(-0.5);
-    atom3->setPartialCharge(1.0);
-    atom4->setPartialCharge(-0.5);
+    atom1->setPartialCharge(1.0 * elementary_charge);
+    atom2->setPartialCharge(-0.5 * elementary_charge);
+    atom3->setPartialCharge(1.0 * elementary_charge);
+    atom4->setPartialCharge(-0.5 * elementary_charge);
 
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
@@ -322,10 +382,11 @@ TEST_F(TestForceField, calculateBondedInteractions)
     }});
     improperDihedralForceField.setIsLinker(false);
 
-    settings::PotentialSettings::setScale14Coulomb(0.75);
-    settings::PotentialSettings::setScale14VanDerWaals(0.5);
+    potentialSettings.set_scale14CoulombByUser(0.75);
+    potentialSettings.set_scale14VDWByUser(0.5);
 
-    auto forceField = ff::ForceField();
+    const HybridSettings hybridSettings;
+    auto                 forceField = ff::ForceField(hybridSettings);
 
     forceField.addBond(bondForceField);
     forceField.addAngle(angleForceField);
@@ -338,15 +399,16 @@ TEST_F(TestForceField, calculateBondedInteractions)
         std::make_shared<pot::ForceFieldNonCoulomb>(*_nonCoulombPotential)
     );
 
-    forceField.calculateBondedInteractions(box, physicalData);
+    forceField
+        .calculateBondedInteractions(box, physicalData, potentialSettings);
 
-    EXPECT_NE(physicalData.getBondEnergy(), 0.0);
-    EXPECT_NE(physicalData.getAngleEnergy(), 0.0);
-    EXPECT_NE(physicalData.getDihedralEnergy(), 0.0);
-    EXPECT_NE(physicalData.getImproperEnergy(), 0.0);
-    EXPECT_NE(physicalData.getCoulombEnergy(), 0.0);
-    EXPECT_NE(physicalData.getNonCoulombEnergy(), 0.0);
-    EXPECT_NE(physicalData.getVirial(), linalg::tensor3D(0.0));
+    EXPECT_NE(physicalData.get_bondEnergy(), EnergyPerMol::zero());
+    EXPECT_NE(physicalData.get_angleEnergy(), EnergyPerMol::zero());
+    EXPECT_NE(physicalData.get_dihedralEnergy(), EnergyPerMol::zero());
+    EXPECT_NE(physicalData.get_improperEnergy(), EnergyPerMol::zero());
+    EXPECT_NE(physicalData.get_coulombEnergy(), EnergyPerMol::zero());
+    EXPECT_NE(physicalData.get_nonCoulombEnergy(), EnergyPerMol::zero());
+    EXPECT_NE(physicalData.get_virial(), VirialPerMol::zero());
 }
 
 /**
@@ -355,13 +417,18 @@ TEST_F(TestForceField, calculateBondedInteractions)
  */
 TEST_F(TestForceField, correctLinker)
 {
-    auto coulombPotential = pot::CoulombShiftedPotential(10.0);
+    PotentialSettings potentialSettings;
+    potentialSettings.setCoulombRadiusCutoffByUser(10.0 * angstrom);
+    auto coulombPotential = pot::CoulombShiftedPotential(potentialSettings);
 
     auto nonCoulombPair = pot::LennardJonesPair(
         ExtVdwType(0),
         ExtVdwType(1),
-        5.0,
-        LJParams{.c6 = 2.0, .c12 = 4.0}
+        5.0 * angstrom,
+        LJParams{
+            .c6  = 2.0 * kcal_per_mol * angstrom6,
+            .c12 = 4.0 * kcal_per_mol * angstrom12
+        }
     );
     _setNonCoulombPairsMatrix(
         linalg::Matrix<std::shared_ptr<pot::NonCoulombPair>>(2, 2)
@@ -373,14 +440,14 @@ TEST_F(TestForceField, correctLinker)
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
 
-    atom1->setForce({0.0, 0.0, 0.0});
-    atom2->setForce({0.0, 0.0, 0.0});
+    atom1->setForce(Force3D::zero());
+    atom2->setForce(Force3D::zero());
     atom1->setInternalGlobalVDWType(VdwType{0});
     atom2->setInternalGlobalVDWType(VdwType{1});
     atom1->setAtomType(AtomType{0});
     atom2->setAtomType(AtomType{1});
-    atom1->setPartialCharge(1.0);
-    atom2->setPartialCharge(-0.5);
+    atom1->setPartialCharge(1.0 * elementary_charge);
+    atom2->setPartialCharge(-0.5 * elementary_charge);
 
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
@@ -395,17 +462,31 @@ TEST_F(TestForceField, correctLinker)
         &molecule,
         AtomIndex{0},
         AtomIndex{1},
-        1.0
+        1.0 * angstrom,
+        potentialSettings.get_scale14Coulomb(),
+        potentialSettings.get_scale14VDW()
     );
 
-    EXPECT_NEAR(force, 104.37153798653807, 1e-6);
-    EXPECT_NEAR(physicalData.getNonCoulombEnergy(), -6, 1e-6);
-    EXPECT_NEAR(physicalData.getCoulombEnergy(), 134.48580380716751, 1e-6);
+    EXPECT_NEAR(
+        force.numerical_value_in(kcal_per_mol / angstrom),
+        104.37153798653807,
+        1e-6
+    );
+    EXPECT_NEAR(
+        physicalData.get_nonCoulombEnergy().numerical_value_in(kcal_per_mol),
+        -6,
+        1e-6
+    );
+    EXPECT_NEAR(
+        physicalData.get_coulombEnergy().numerical_value_in(kcal_per_mol),
+        134.48580380716751,
+        1e-6
+    );
 
     physicalData.reset();
 
-    settings::PotentialSettings::setScale14Coulomb(0.75);
-    settings::PotentialSettings::setScale14VanDerWaals(0.5);
+    potentialSettings.set_scale14CoulombByUser(0.75);
+    potentialSettings.set_scale14VDWByUser(0.5);
 
     const auto forceScaled = ff::correctLinker<ff::DihedralForceField>(
         coulombPotential,
@@ -415,10 +496,24 @@ TEST_F(TestForceField, correctLinker)
         &molecule,
         AtomIndex{0},
         AtomIndex{1},
-        1.0
+        1.0 * angstrom,
+        potentialSettings.get_scale14Coulomb(),
+        potentialSettings.get_scale14VDW()
     );
 
-    EXPECT_NEAR(forceScaled, 11.092884496634518, 1e-6);
-    EXPECT_NEAR(physicalData.getNonCoulombEnergy(), -3, 1e-6);
-    EXPECT_NEAR(physicalData.getCoulombEnergy(), 33.621450951791878, 1e-6);
+    EXPECT_NEAR(
+        forceScaled.numerical_value_in(kcal_per_mol / angstrom),
+        11.092884496634518,
+        1e-6
+    );
+    EXPECT_NEAR(
+        physicalData.get_nonCoulombEnergy().numerical_value_in(kcal_per_mol),
+        -3,
+        1e-6
+    );
+    EXPECT_NEAR(
+        physicalData.get_coulombEnergy().numerical_value_in(kcal_per_mol),
+        33.621450951791878,
+        1e-6
+    );
 }

@@ -1,0 +1,12 @@
+jobtype = mm-md;
+force-field = bonded;
+distance-constraints = on;
+rcoulomb = 9.0;
+start_file = start.rst;
+parameter_file = bond.param;
+topology_file = topology.top;
+file_prefix = dc;
+nstep = 200;
+timestep = 0.5;
+output_freq = 1;
+integrator = v-verlet;

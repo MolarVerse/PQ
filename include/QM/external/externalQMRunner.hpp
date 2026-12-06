@@ -43,6 +43,7 @@ namespace molsys
 
 class ExternalQMSettings;   // forward declaration
 class FileSettings;         // forward declaration
+class HybridSettings;       // forward declaration
 
 namespace QM
 {
@@ -66,12 +67,14 @@ namespace QM
             molsys::SimulationBox      &simulationBox,
             physicalData::PhysicalData &physicalData,
             molsys::Periodicity         per,
-            const FileSettings         &fileSettings
+            const FileSettings         &fileSettings,
+            const HybridSettings       &hybridSettings
         ) override;
 
         virtual void execute(
             const molsys::SimulationBox &,
-            const FileSettings &
+            const FileSettings &,
+            const HybridSettings &
         ) = 0;
 
         /*******************************
@@ -90,19 +93,15 @@ namespace QM
         virtual void _writeCoordsFile(const molsys::SimulationBox &) = 0;
 
         virtual void _writePointChargeFile(
-            const molsys::SimulationBox & /*simBox*/,
-            const std::string & /*pointChargeFileName*/
-        )
-        {
-        }
+            const molsys::SimulationBox &simulationBox,
+            const std::string           &pointChargeFileName
+        );
 
         virtual void _readStressTensor(
-            const molsys::Box & /*simBox*/,
-            physicalData::PhysicalData & /*physData*/,
-            const std::string & /*stressFileName*/
-        )
-        {
-        }
+            const molsys::Box          &box,
+            physicalData::PhysicalData &physicalData,
+            const std::string          &stressFileName
+        );
 
        private:
         static void _readForceFile(

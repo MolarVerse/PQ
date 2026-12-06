@@ -23,9 +23,7 @@
 #ifndef INPUT__INPUT_FILE_PARSER__GENERAL_INPUT_PARSER_HPP
 #define INPUT__INPUT_FILE_PARSER__GENERAL_INPUT_PARSER_HPP
 
-#include <cstddef>
-#include <string>
-#include <vector>
+#include <mstd/types.hpp>
 
 #include "inputFileParser.hpp"
 
@@ -33,6 +31,8 @@ namespace engine
 {
     class Engine;   // forward declaration
 }   // namespace engine
+
+class GeneralSettings;   // forward declaration
 
 namespace input
 {
@@ -44,24 +44,15 @@ namespace input
      */
     class GeneralInputParser : public InputFileParser
     {
+        mstd::Ref<GeneralSettings> _generalSettings;
+
        public:
-        GeneralInputParser();
+        explicit GeneralInputParser(GeneralSettings &generalSettings);
 
         void addFloatingPointTypeKey();
-
-        void parseJobType(const std::vector<std::string> &, size_t);
-
-        static void parseDimensionality(
-            const std::vector<std::string> &,
-            size_t
-        );
-
-        static void parseRandomSeed(const std::vector<std::string> &, size_t);
-
-        static void parseJobTypeForEngine(
-            const std::vector<std::string> &,
-            size_t
-        );
+        void addDimensionalityKey();
+        void addRandomSeedKey();
+        void addJobTypeKey();
     };
 
 }   // namespace input

@@ -32,6 +32,8 @@
 #include <string>
 #include <thread>
 
+#include "externalQMRunnerDetail.hpp"
+#include "hybridSettings.hpp"
 #include "units.hpp"
 
 #if !defined(_WIN32)
@@ -44,24 +46,14 @@
 #endif
 
 #include "box.hpp"
-#include "constants/conversionFactors.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
-#include "generalSettings.hpp"
 #include "globalTimer.hpp"
 #include "physicalData.hpp"
 #include "qmSettings.hpp"
 #include "simulationBox.hpp"
 
 #if !defined(_WIN32)
-namespace
-{
-    struct CancelState
-    {
-        static inline volatile std::sig_atomic_t flag = 0;
-    };
-}   // namespace
-
 /**
  * @brief signal handler that records SIGINT, SIGTERM or SIGHUP while an
  * external QM program runs
@@ -73,60 +65,46 @@ namespace
  */
 // NOLINTNEXTLINE(misc-use-internal-linkage): C linkage requires external
 // linkage
-extern "C" void pqRecordQMCancelSignal(const int signalNumber)
+extern "C" void pqRecordQMCancelSignal(int signalNumber)
 {
-    CancelState::flag = signalNumber;
+    QM::detail::CancelState::flag = signalNumber;
 }
 
-namespace
+namespace QM::detail
 {
     /**
-     * @brief records SIGINT, SIGTERM and SIGHUP while the QM process runs, so
-     * its process group can be stopped before PQ exits; restores the previous
-     * handlers on destruction
+     * @brief installs the cancel signal handler and keeps the previous ones
      */
-    class ScopedCancelSignals
+    ScopedCancelSignals::ScopedCancelSignals()
     {
-       private:
-        static constexpr auto _nSignals = 3;
+        CancelState::flag = 0;
 
-        std::array<int, _nSignals> _signals{SIGINT, SIGTERM, SIGHUP};
-        std::array<struct sigaction, _nSignals> _previous{};
+        struct sigaction action{};
+        action.sa_handler = pqRecordQMCancelSignal;
+        ::sigemptyset(&action.sa_mask);
 
-       public:
-        ScopedCancelSignals()
+        for (std::size_t i = 0; i < _signals.size(); ++i)
         {
-            CancelState::flag = 0;
+            ::sigaction(_signals.at(i), &action, &_previous.at(i));
 
-            struct sigaction action{};
-            action.sa_handler = pqRecordQMCancelSignal;
-            ::sigemptyset(&action.sa_mask);
-
-            for (std::size_t i = 0; i < _signals.size(); ++i)
-            {
-                ::sigaction(_signals.at(i), &action, &_previous.at(i));
-
-                // keep signals ignored by the caller (e.g. nohup) ignored
-                if (_previous.at(i).sa_handler == SIG_IGN)
-                {
-                    ::sigaction(_signals.at(i), &_previous.at(i), nullptr);
-                }
-            }
-        }
-
-        ~ScopedCancelSignals()
-        {
-            for (std::size_t i = 0; i < _signals.size(); ++i)
+            // keep signals ignored by the caller ignored
+            if (_previous.at(i).sa_handler == SIG_IGN)
             {
                 ::sigaction(_signals.at(i), &_previous.at(i), nullptr);
             }
         }
+    }
 
-        ScopedCancelSignals(const ScopedCancelSignals &)            = delete;
-        ScopedCancelSignals &operator=(const ScopedCancelSignals &) = delete;
-        ScopedCancelSignals(ScopedCancelSignals &&)                 = delete;
-        ScopedCancelSignals &operator=(ScopedCancelSignals &&)      = delete;
-    };
+    /**
+     * @brief restores the previous signal handlers
+     */
+    ScopedCancelSignals::~ScopedCancelSignals()
+    {
+        for (std::size_t i = 0; i < _signals.size(); ++i)
+        {
+            ::sigaction(_signals.at(i), &_previous.at(i), nullptr);
+        }
+    }
 
     /**
      * @brief terminates the process group of pid and reaps pid
@@ -140,9 +118,9 @@ namespace
      * @param pollInterval interval between checks whether pid exited
      */
     void stopProcessGroup(
-        const pid_t                     pid,
-        int                            &status,
-        const std::chrono::milliseconds pollInterval
+        pid_t                     pid,
+        int                      &status,
+        std::chrono::milliseconds pollInterval
     )
     {
         constexpr auto terminateGracePeriod = std::chrono::seconds(1);
@@ -173,7 +151,7 @@ namespace
         ::killpg(pid, SIGKILL);
         ::waitpid(pid, &status, 0);
     }
-}   // namespace
+}   // namespace QM::detail
 #endif
 
 namespace
@@ -308,7 +286,7 @@ namespace QM
 
         if (!forceFile.is_open())
         {
-            const auto &qmMethod = qmSettings.getQMMethod();
+            const auto &qmMethod = qmSettings.get_qmMethod();
             throwForceFileException(
                 "Cannot open",
                 forceFileName,
@@ -321,7 +299,7 @@ namespace QM
             throwForceFileException(
                 "Empty",
                 forceFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
@@ -332,7 +310,7 @@ namespace QM
             throwForceFileException(
                 "Cannot read QM energy from",
                 forceFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
@@ -341,11 +319,11 @@ namespace QM
             throwForceFileException(
                 "Invalid QM energy (NaN/Inf) in",
                 forceFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
-        physicalData.setQMEnergy(energy * HARTREE_TO_KCAL_PER_MOL);
+        physicalData.set_qmEnergy(energy * hartree * avogadro_constant);
 
         auto readForces = [&forceFile, &forceFileName, &qmSettings](auto &atom)
         {
@@ -356,7 +334,7 @@ namespace QM
                 throwForceFileException(
                     "Incomplete",
                     forceFileName,
-                    QMMethodMeta::toString(qmSettings.getQMMethod())
+                    QMMethodMeta::toString(qmSettings.get_qmMethod())
                 );
             }
 
@@ -367,21 +345,19 @@ namespace QM
                     throwForceFileException(
                         "Invalid QM force component (NaN/Inf) in",
                         forceFileName,
-                        QMMethodMeta::toString(qmSettings.getQMMethod())
+                        QMMethodMeta::toString(qmSettings.get_qmMethod())
                     );
                 }
             }
 
-            atom->setForce(
-                -grad * HARTREE_PER_BOHR_TO_KCAL_PER_MOL_PER_ANGSTROM
-            );
+            atom->setForce(-grad * hartree / bohr * avogadro_constant);
         };
 
-        std::ranges::for_each(simulationBox.getQMAtoms(), readForces);
+        std::ranges::for_each(simulationBox.getActiveAtoms(), readForces);
 
         forceFile.close();
 
-        if (qmSettings.getRemoveNetForce())
+        if (qmSettings.get_removeNetForce())
             simulationBox.removeNetForce();
     }
 
@@ -412,7 +388,7 @@ namespace QM
             throwChargeFileException(
                 "Cannot open",
                 chargeFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
@@ -421,7 +397,7 @@ namespace QM
             throwChargeFileException(
                 "Empty",
                 chargeFileName,
-                QMMethodMeta::toString(qmSettings.getQMMethod())
+                QMMethodMeta::toString(qmSettings.get_qmMethod())
             );
         }
 
@@ -437,7 +413,7 @@ namespace QM
                 throwChargeFileException(
                     "Incomplete",
                     chargeFileName,
-                    QMMethodMeta::toString(qmSettings.getQMMethod())
+                    QMMethodMeta::toString(qmSettings.get_qmMethod())
                 );
             }
             if (!std::isfinite(charge))
@@ -445,14 +421,14 @@ namespace QM
                 throwChargeFileException(
                     "Invalid value in",
                     chargeFileName,
-                    QMMethodMeta::toString(qmSettings.getQMMethod())
+                    QMMethodMeta::toString(qmSettings.get_qmMethod())
                 );
             }
 
-            atom->setQMCharge(charge);
+            atom->setQMCharge(charge * elementary_charge);
         };
 
-        std::ranges::for_each(simulationBox.getQMAtoms(), readCharges);
+        std::ranges::for_each(simulationBox.getActiveAtoms(), readCharges);
 
         chargeFile.close();
     }
@@ -465,13 +441,17 @@ namespace QM
      * @param per periodicity of the system
      * @param fileSettings Object containing file paths and settings required
      * for the execution of the external QM program.
+     * @param hybridSettings The hybrid settings of the system, which may
+     * influence the execution of the QM engine, particularly in the context of
+     * hybrid QM/MM simulations.
      *
      */
     void ExternalQMRunner::run(
         molsys::SimulationBox      &simulationBox,
         physicalData::PhysicalData &physicalData,
         molsys::Periodicity         per,
-        const FileSettings         &fileSettings
+        const FileSettings         &fileSettings,
+        const HybridSettings       &hybridSettings
     )
     {
         if (per != molsys::Periodicity::XYZ &&
@@ -490,26 +470,26 @@ namespace QM
             _writeCoordsFile(simulationBox);
         }
 
-        if (settings::GeneralSettings::isHybridJobtype())
+        if (hybridSettings.isActive())
         {
             auto _ = scopedTimer(TimerId::QMEngine, "Write Pointcharges");
             _writePointChargeFile(
                 simulationBox,
-                fileSettings.getPointChargeFileName()
+                fileSettings.get_pointChargeFile()
             );
         }
 
         const auto resultFiles = std::array{
-            fileSettings.getQMForcesTempFileName(),
-            fileSettings.getQMChargesTempFileName(),
-            fileSettings.getStressTensorTempFileName()
+            fileSettings.get_qmForcesTempFile(),
+            fileSettings.get_qmChargesTempFile(),
+            fileSettings.get_stressTensorTempFile()
         };
         for (const auto &file : resultFiles) std::filesystem::remove(file);
 
         {
             auto _ =
                 scopedTimer(TimerId::QMEngine, "Execute External QM Runner");
-            execute(simulationBox, fileSettings);
+            execute(simulationBox, fileSettings, hybridSettings);
         }
 
         {
@@ -518,7 +498,7 @@ namespace QM
                 simulationBox,
                 physicalData,
                 _getQMSettings(),
-                fileSettings.getQMForcesTempFileName()
+                fileSettings.get_qmForcesTempFile()
             );
         }
 
@@ -527,7 +507,7 @@ namespace QM
             _readChargeFile(
                 simulationBox,
                 _getQMSettings(),
-                fileSettings.getQMChargesTempFileName()
+                fileSettings.get_qmChargesTempFile()
             );
         }
 
@@ -537,14 +517,14 @@ namespace QM
             _readStressTensor(
                 simulationBox.getBox(),
                 physicalData,
-                fileSettings.getStressTensorTempFileName()
+                fileSettings.get_stressTensorTempFile()
             );
         }
     }
 
     void ExternalQMRunner::_executeCommand(
-        const std::string_view command,
-        const std::string_view program
+        std::string_view command,
+        std::string_view program
     ) const
     {
 #if defined(_WIN32)
@@ -562,7 +542,7 @@ namespace QM
         auto       shell         = std::string("sh");
         auto       shellFlag     = std::string("-c");
         auto       commandString = std::string(command);
-        const auto timeLimit     = _getQMSettings().getQMLoopTimeLimit();
+        const auto timeLimit     = _getQMSettings().get_qmLoopTimeLimit();
 
         const pid_t pid = ::fork();
         if (pid < 0)
@@ -591,7 +571,7 @@ namespace QM
 
         int status = 0;
         {
-            const auto cancelSignals = ScopedCancelSignals{};
+            const auto cancelSignals = detail::ScopedCancelSignals{};
 
             while (true)
             {
@@ -605,16 +585,16 @@ namespace QM
                         std::format("{} command could not be awaited", program)
                     );
 
-                if (CancelState::flag != 0)
+                if (detail::CancelState::flag != 0)
                 {
-                    stopProcessGroup(pid, status, pollInterval);
+                    detail::stopProcessGroup(pid, status, pollInterval);
                     break;
                 }
 
                 if (timeLimit > 0.0 &&
                     std::chrono::steady_clock::now() >= deadline)
                 {
-                    stopProcessGroup(pid, status, pollInterval);
+                    detail::stopProcessGroup(pid, status, pollInterval);
                     throw exc::QMRunnerException("QM calculation timeout");
                 }
 
@@ -623,9 +603,9 @@ namespace QM
         }
 
         // previous handlers are restored; deliver the signal to PQ itself
-        if (CancelState::flag != 0)
+        if (detail::CancelState::flag != 0)
         {
-            static_cast<void>(::raise(CancelState::flag));
+            static_cast<void>(::raise(detail::CancelState::flag));
         }
 
         if (!WIFEXITED(status) || WEXITSTATUS(status) != EXIT_SUCCESS)
@@ -633,6 +613,27 @@ namespace QM
                 std::format("{} command failed with status {}", program, status)
             );
 #endif
+    }
+
+    /**
+     * @brief writes the point charge file; no point charges by default
+     */
+    void ExternalQMRunner::_writePointChargeFile(
+        const molsys::SimulationBox & /*simulationBox*/,
+        const std::string & /*pointChargeFileName*/
+    )
+    {
+    }
+
+    /**
+     * @brief reads the stress tensor; no stress tensor by default
+     */
+    void ExternalQMRunner::_readStressTensor(
+        const molsys::Box & /*box*/,
+        physicalData::PhysicalData & /*physicalData*/,
+        const std::string & /*stressFileName*/
+    )
+    {
     }
 
     /********************************

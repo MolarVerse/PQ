@@ -24,8 +24,11 @@
 
 #include <cstddef>
 
-#include "inputKeyAdapter.hpp"
+#include "keyMetaData.hpp"
+#include "keyRegistry.hpp"
+#include "rangeValidator.hpp"
 #include "resetKineticsSettings.hpp"
+#include "units.hpp"
 
 namespace input
 {
@@ -34,8 +37,8 @@ namespace input
      * @brief Construct a new Input File Parser Reset Kinetics:: Input File
      * Parser Reset Kinetics object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) nscale "<size_t>" 2) fscale
+     * @details following keywords are registered: 1) nscale "<size_t>" 2)
+     * fscale
      * "<size_t>" 3) nreset "<size_t>" 4) freset "<size_t>"
      */
     ResetKineticsInputParser::ResetKineticsInputParser(
@@ -50,6 +53,7 @@ namespace input
         addNResetAngularKeyword();
         addFResetAngularKeyword();
         addFResetForcesKeyword();
+        addMomentumWarnThresholdKeyword();
     }
 
     /**
@@ -69,16 +73,14 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](size_t value)
-        { settings.get().setNScaleByUser(value); };
+        { settings.get().set_nScaleByUser(value); };
 
-        auto &keyword = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(keyword), false);
     }
 
     /**
@@ -97,16 +99,14 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](size_t value)
-        { settings.get().setFScaleByUser(value); };
+        { settings.get().set_fScaleByUser(value); };
 
-        auto &keyword = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(keyword), false);
     }
 
     /**
@@ -126,16 +126,14 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](size_t value)
-        { settings.get().setNResetByUser(value); };
+        { settings.get().set_nResetByUser(value); };
 
-        auto &keyword = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(keyword), false);
     }
 
     /**
@@ -154,16 +152,14 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](size_t value)
-        { settings.get().setFResetByUser(value); };
+        { settings.get().set_fResetByUser(value); };
 
-        auto &keyword = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(keyword), false);
     }
 
     /**
@@ -183,16 +179,14 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](size_t value)
-        { settings.get().setNResetAngularByUser(value); };
+        { settings.get().set_nResetAngularByUser(value); };
 
-        auto &keyword = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(keyword), false);
     }
 
     /**
@@ -212,16 +206,14 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](size_t value)
-        { settings.get().setFResetAngularByUser(value); };
+        { settings.get().set_fResetAngularByUser(value); };
 
-        auto &keyword = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(keyword), false);
     }
 
     /**
@@ -240,15 +232,41 @@ namespace input
         };
 
         const auto setValue = [settings = _settings](size_t value)
-        { settings.get().setFResetForcesByUser(value); };
+        { settings.get().set_fResetForcesByUser(value); };
 
-        auto &keyword = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
+    }
 
-        addKeyword(metaData.name, adapt(keyword), false);
+    /**
+     * @brief add momentum_warn_threshold keyword to the registry
+     *
+     * @details default value is 0.01, 0 disables the warning
+     */
+    void ResetKineticsInputParser::addMomentumWarnThresholdKeyword()
+    {
+        const auto metaData = KeyMetadata{
+            .name  = "momentum_warn_threshold",
+            .title = "Momentum drift warning threshold",
+            .description =
+                "Centre-of-mass velocity, as fraction of the thermal velocity, "
+                "above which a momentum drift warning is printed (0 disables "
+                "it)"
+        };
+
+        const auto setValue = [settings = _settings](double value)
+        { settings.get().set_momentumWarnThresholdByUser(value * one); };
+
+        getRegistry().registerKey(
+            KeyRegistry<double>{
+                .metadata   = metaData,
+                .onSet      = setValue,
+                .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
+            }
+        );
     }
 }   // namespace input

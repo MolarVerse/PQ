@@ -26,6 +26,7 @@
 #include <vector>
 
 #include "exceptions.hpp"
+#include "fileInfo.hpp"
 #include "outputFileSettings.hpp"
 #include "outputInputParser.hpp"
 #include "testInputFileReader.hpp"
@@ -41,13 +42,14 @@ TEST_F(TestInputFileReader, testParseOutputFreq)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("output_freq"));
     const auto &parseFunc = funcMap.at("output_freq");
 
     std::vector<std::string> lineElements = {"output_freq", "=", "1000"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getOutputFrequency(), 1000);
+    EXPECT_EQ(outputFileSettings.get_outputFrequency(), 1000);
+    EXPECT_EQ(outputFileSettings.get_outputFrequency(), 1000);
 
     _clearParser(parser);
 
@@ -68,7 +70,7 @@ TEST_F(TestInputFileReader, testParseFilePrefix)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("file_prefix"));
     const auto &parseFunc = funcMap.at("file_prefix");
 
@@ -78,7 +80,8 @@ TEST_F(TestInputFileReader, testParseFilePrefix)
         "prefix"
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getFilePrefix(), "prefix");
+    EXPECT_EQ(outputFileSettings.get_filePrefix(), "prefix");
+    EXPECT_EQ(outputFileSettings.get_filePrefix(), "prefix");
 }
 
 /**
@@ -89,14 +92,14 @@ TEST_F(TestInputFileReader, testParseLogFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("output_file"));
     const auto &parseFunc = funcMap.at("output_file");
 
     _fileName                             = "log.txt";
     std::vector<std::string> lineElements = {"output_file", "=", _fileName};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getLogFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(LogFile), _fileName);
 }
 
 /**
@@ -107,14 +110,14 @@ TEST_F(TestInputFileReader, testParseInfoFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("info_file"));
     const auto &parseFunc = funcMap.at("info_file");
 
     _fileName                             = "info.txt";
     std::vector<std::string> lineElements = {"info_file", "=", "info.txt"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getInfoFileName(), "info.txt");
+    EXPECT_EQ(outputFileSettings.getFileName(InfoFile), "info.txt");
 }
 
 /**
@@ -125,14 +128,14 @@ TEST_F(TestInputFileReader, testParseEnergyFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("energy_file"));
     const auto &parseFunc = funcMap.at("energy_file");
 
     _fileName                             = "energy.txt";
     std::vector<std::string> lineElements = {"energy_file", "=", _fileName};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getEnergyFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(EnergyFile), _fileName);
 }
 
 /**
@@ -143,7 +146,7 @@ TEST_F(TestInputFileReader, testParseInstantEnergyFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("instant_energy_file"));
     const auto &parseFunc = funcMap.at("instant_energy_file");
 
@@ -154,7 +157,7 @@ TEST_F(TestInputFileReader, testParseInstantEnergyFilename)
         _fileName
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getInstantEnergyFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(InstEnFile), _fileName);
 }
 
 /**
@@ -165,14 +168,14 @@ TEST_F(TestInputFileReader, testParseTrajectoryFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("traj_file"));
     const auto &parseFunc = funcMap.at("traj_file");
 
     _fileName                             = "trajectory.xyz";
     std::vector<std::string> lineElements = {"traj_file", "=", _fileName};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getTrajectoryFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(PositionFile), _fileName);
 }
 
 /**
@@ -183,7 +186,7 @@ TEST_F(TestInputFileReader, testParseHybridCenterFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("hybrid_center_file"));
     const auto &parseFunc = funcMap.at("hybrid_center_file");
 
@@ -194,7 +197,7 @@ TEST_F(TestInputFileReader, testParseHybridCenterFilename)
         _fileName
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getHybridCenterFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(HybridCenterFile), _fileName);
 }
 
 /**
@@ -205,14 +208,14 @@ TEST_F(TestInputFileReader, testVelocityFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("vel_file"));
     const auto &parseFunc = funcMap.at("vel_file");
 
     _fileName                             = "velocity.xyz";
     std::vector<std::string> lineElements = {"vel_file", "=", _fileName};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getVelocityFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(VelocityFile), _fileName);
 }
 
 /**
@@ -223,14 +226,14 @@ TEST_F(TestInputFileReader, testForceFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("force_file"));
     const auto &parseFunc = funcMap.at("force_file");
 
     _fileName                             = "force.xyz";
     std::vector<std::string> lineElements = {"force_file", "=", _fileName};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getForceFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(ForceFile), _fileName);
 }
 
 /**
@@ -241,14 +244,14 @@ TEST_F(TestInputFileReader, testParseRestartFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("restart_file"));
     const auto &parseFunc = funcMap.at("restart_file");
 
     _fileName                             = "restart.xyz";
     std::vector<std::string> lineElements = {"restart_file", "=", _fileName};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getRestartFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(RestartFile), _fileName);
 }
 
 /**
@@ -259,14 +262,104 @@ TEST_F(TestInputFileReader, testChargeFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("charge_file"));
     const auto &parseFunc = funcMap.at("charge_file");
 
     _fileName                             = "charge.xyz";
     std::vector<std::string> lineElements = {"charge_file", "=", _fileName};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getChargeFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(ChargeFile), _fileName);
+}
+
+/**
+ * @brief tests parsing the "extxyz_file" command
+ *
+ */
+TEST_F(TestInputFileReader, testExtxyzFilename)
+{
+    OutputFileSettings       outputFileSettings;
+    input::OutputInputParser parser(outputFileSettings);
+    const auto               funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("extxyz_file"));
+
+    const auto &parseFunc = funcMap.at("extxyz_file");
+
+    _fileName                             = "traj.extxyz";
+    std::vector<std::string> lineElements = {"extxyz_file", "=", _fileName};
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(outputFileSettings.getFileName(ExtXYZFile), _fileName);
+}
+
+/**
+ * @brief tests parsing the "h5md_file" command
+ *
+ */
+TEST_F(TestInputFileReader, testH5mdFilename)
+{
+    OutputFileSettings       outputFileSettings;
+    input::OutputInputParser parser(outputFileSettings);
+    const auto               funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("h5md_file"));
+
+    const auto &parseFunc = funcMap.at("h5md_file");
+
+    _fileName                             = "traj.h5md";
+    std::vector<std::string> lineElements = {"h5md_file", "=", _fileName};
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(outputFileSettings.getFileName(H5MDFile), _fileName);
+}
+
+/**
+ * @brief tests parsing the "ase_traj_file" command
+ *
+ */
+TEST_F(TestInputFileReader, testAseTrajFilename)
+{
+    OutputFileSettings       outputFileSettings;
+    input::OutputInputParser parser(outputFileSettings);
+    const auto               funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("ase_traj_file"));
+
+    const auto &parseFunc = funcMap.at("ase_traj_file");
+
+    _fileName                             = "traj.ase.traj";
+    std::vector<std::string> lineElements = {"ase_traj_file", "=", _fileName};
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(outputFileSettings.getFileName(ASEFile), _fileName);
+}
+
+/**
+ * @brief tests parsing the "traj_format" command
+ *
+ */
+TEST_F(TestInputFileReader, testTrajectoryFormat)
+{
+    OutputFileSettings       outputFileSettings;
+    input::OutputInputParser parser(outputFileSettings);
+    const auto               funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("traj_format"));
+
+    const auto &parseFunc = funcMap.at("traj_format");
+
+    std::vector<std::string> lineElements = {"traj_format", "=", "extxyz"};
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(outputFileSettings.get_trajFormat(), TrajectoryFormat::EXTXYZ);
+    EXPECT_EQ(outputFileSettings.get_trajFormat(), TrajectoryFormat::EXTXYZ);
+
+    OutputFileSettings       h5mdSettings;
+    input::OutputInputParser h5mdParser(h5mdSettings);
+    lineElements = {"traj_format", "=", "h5md"};
+    keywordFuncs(h5mdParser).at("traj_format")(lineElements, 0);
+    EXPECT_EQ(h5mdSettings.get_trajFormat(), TrajectoryFormat::H5MD);
+    EXPECT_EQ(h5mdSettings.get_trajFormat(), TrajectoryFormat::H5MD);
+
+    OutputFileSettings       aseSettings;
+    input::OutputInputParser aseParser(aseSettings);
+    lineElements = {"traj_format", "=", "ase"};
+    keywordFuncs(aseParser).at("traj_format")(lineElements, 0);
+    EXPECT_EQ(aseSettings.get_trajFormat(), TrajectoryFormat::ASE);
+    EXPECT_EQ(aseSettings.get_trajFormat(), TrajectoryFormat::ASE);
 }
 
 /**
@@ -277,7 +370,7 @@ TEST_F(TestInputFileReader, testMomentumFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("momentum_file"));
     const auto &parseFunc = funcMap.at("momentum_file");
 
@@ -288,7 +381,7 @@ TEST_F(TestInputFileReader, testMomentumFilename)
         _fileName
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getMomentumFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(MomentumFile), _fileName);
 }
 
 /**
@@ -299,7 +392,7 @@ TEST_F(TestInputFileReader, testVirialFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("virial_file"));
     const auto &parseFunc = funcMap.at("virial_file");
 
@@ -310,7 +403,7 @@ TEST_F(TestInputFileReader, testVirialFilename)
         _fileName
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getVirialFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(VirialFile), _fileName);
 }
 
 /**
@@ -321,7 +414,7 @@ TEST_F(TestInputFileReader, testStressFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("stress_file"));
     const auto &parseFunc = funcMap.at("stress_file");
 
@@ -332,7 +425,7 @@ TEST_F(TestInputFileReader, testStressFilename)
         _fileName
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getStressFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(StressFile), _fileName);
 }
 
 /**
@@ -343,14 +436,14 @@ TEST_F(TestInputFileReader, testBoxFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("box_file"));
     const auto &parseFunc = funcMap.at("box_file");
 
     _fileName                                   = "box.xyz";
     const std::vector<std::string> lineElements = {"box_file", "=", _fileName};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getBoxFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(BoxFile), _fileName);
 }
 
 /**
@@ -361,7 +454,7 @@ TEST_F(TestInputFileReader, testTimingsFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("timings_file"));
     const auto &parseFunc = funcMap.at("timings_file");
 
@@ -372,7 +465,7 @@ TEST_F(TestInputFileReader, testTimingsFilename)
         _fileName
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getTimingsFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(TimingsFile), _fileName);
 }
 
 /**
@@ -383,7 +476,7 @@ TEST_F(TestInputFileReader, testRPMDTrajectoryFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rpmd_traj_file"));
     const auto &parseFunc = funcMap.at("rpmd_traj_file");
 
@@ -394,7 +487,7 @@ TEST_F(TestInputFileReader, testRPMDTrajectoryFilename)
         _fileName
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getRPMDTrajFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(RpmdPositionFile), _fileName);
 }
 
 /**
@@ -405,7 +498,7 @@ TEST_F(TestInputFileReader, testRPMDRestartFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rpmd_restart_file"));
     const auto &parseFunc = funcMap.at("rpmd_restart_file");
 
@@ -416,7 +509,7 @@ TEST_F(TestInputFileReader, testRPMDRestartFilename)
         _fileName
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getRPMDRestartFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(RpmdRestartFile), _fileName);
 }
 
 /**
@@ -427,7 +520,7 @@ TEST_F(TestInputFileReader, testRPMDEnergyFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rpmd_energy_file"));
     const auto &parseFunc = funcMap.at("rpmd_energy_file");
 
@@ -438,7 +531,7 @@ TEST_F(TestInputFileReader, testRPMDEnergyFilename)
         _fileName
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getRPMDEnergyFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(RpmdEnergyFile), _fileName);
 }
 
 /**
@@ -449,7 +542,7 @@ TEST_F(TestInputFileReader, testRPMDForceFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rpmd_force_file"));
     const auto &parseFunc = funcMap.at("rpmd_force_file");
 
@@ -460,7 +553,7 @@ TEST_F(TestInputFileReader, testRPMDForceFilename)
         _fileName
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getRPMDForceFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(RpmdForceFile), _fileName);
 }
 
 /**
@@ -471,7 +564,7 @@ TEST_F(TestInputFileReader, testRPMDChargeFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rpmd_charge_file"));
     const auto &parseFunc = funcMap.at("rpmd_charge_file");
 
@@ -482,7 +575,7 @@ TEST_F(TestInputFileReader, testRPMDChargeFilename)
         _fileName
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getRPMDChargeFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(RpmdChargeFile), _fileName);
 }
 
 /**
@@ -493,7 +586,7 @@ TEST_F(TestInputFileReader, testRPMDVelocityFilename)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rpmd_vel_file"));
     const auto &parseFunc = funcMap.at("rpmd_vel_file");
 
@@ -504,7 +597,7 @@ TEST_F(TestInputFileReader, testRPMDVelocityFilename)
         _fileName
     };
     parseFunc(lineElements, 0);
-    EXPECT_EQ(outputFileSettings.getRPMDVelocityFileName(), _fileName);
+    EXPECT_EQ(outputFileSettings.getFileName(RpmdVelocityFile), _fileName);
 }
 
 /**
@@ -514,39 +607,46 @@ TEST_F(TestInputFileReader, testRPMDVelocityFilename)
 TEST_F(TestInputFileReader, parseOverwriteOutput)
 {
     OutputFileSettings outputFileSettings;
-    EXPECT_FALSE(outputFileSettings.getOverwriteOutputFiles());
+    EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
+    EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("overwrite_output"));
     const auto &parseFunc = funcMap.at("overwrite_output");
 
     parseFunc({"overwrite_output", "=", "true"}, 0);
-    EXPECT_TRUE(outputFileSettings.getOverwriteOutputFiles());
+    EXPECT_TRUE(outputFileSettings.get_overwriteOutputFiles());
+    EXPECT_TRUE(outputFileSettings.get_overwriteOutputFiles());
 
     _clearParser(parser);
 
     parseFunc({"overwrite_output", "=", "yes"}, 0);
-    EXPECT_TRUE(outputFileSettings.getOverwriteOutputFiles());
+    EXPECT_TRUE(outputFileSettings.get_overwriteOutputFiles());
+    EXPECT_TRUE(outputFileSettings.get_overwriteOutputFiles());
 
     _clearParser(parser);
 
     parseFunc({"overwrite_output", "=", "on"}, 0);
-    EXPECT_TRUE(outputFileSettings.getOverwriteOutputFiles());
+    EXPECT_TRUE(outputFileSettings.get_overwriteOutputFiles());
+    EXPECT_TRUE(outputFileSettings.get_overwriteOutputFiles());
 
     _clearParser(parser);
 
     parseFunc({"overwrite_output", "=", "false"}, 0);
-    EXPECT_FALSE(outputFileSettings.getOverwriteOutputFiles());
+    EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
+    EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
 
     _clearParser(parser);
 
     parseFunc({"overwrite_output", "=", "no"}, 0);
-    EXPECT_FALSE(outputFileSettings.getOverwriteOutputFiles());
+    EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
+    EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
 
     _clearParser(parser);
 
     parseFunc({"overwrite_output", "=", "off"}, 0);
-    EXPECT_FALSE(outputFileSettings.getOverwriteOutputFiles());
+    EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
+    EXPECT_FALSE(outputFileSettings.get_overwriteOutputFiles());
 
     _clearParser(parser);
 
@@ -565,19 +665,22 @@ TEST_F(TestInputFileReader, parseOverwriteOutput)
 TEST_F(TestInputFileReader, parseIncludeOutputMetadata)
 {
     OutputFileSettings outputFileSettings;
-    EXPECT_FALSE(outputFileSettings.getIncludeOutputMetadata());
+    EXPECT_FALSE(outputFileSettings.get_includeOutputMetadata());
+    EXPECT_FALSE(outputFileSettings.get_includeOutputMetadata());
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("include_output_metadata"));
     const auto &parseFunc = funcMap.at("include_output_metadata");
 
     parseFunc({"include_output_metadata", "=", "true"}, 0);
-    EXPECT_TRUE(outputFileSettings.getIncludeOutputMetadata());
+    EXPECT_TRUE(outputFileSettings.get_includeOutputMetadata());
+    EXPECT_TRUE(outputFileSettings.get_includeOutputMetadata());
 
     _clearParser(parser);
 
     parseFunc({"include_output_metadata", "=", "false"}, 0);
-    EXPECT_FALSE(outputFileSettings.getIncludeOutputMetadata());
+    EXPECT_FALSE(outputFileSettings.get_includeOutputMetadata());
+    EXPECT_FALSE(outputFileSettings.get_includeOutputMetadata());
 
     _clearParser(parser);
 
@@ -596,17 +699,96 @@ TEST_F(TestInputFileReader, parseIncludeOutputMetadata)
 TEST_F(TestInputFileReader, parseAsyncOutput)
 {
     OutputFileSettings outputFileSettings;
-    EXPECT_TRUE(outputFileSettings.getAsyncOutput());
+    EXPECT_TRUE(outputFileSettings.get_asyncOutput());
+    EXPECT_TRUE(outputFileSettings.get_asyncOutput());
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("async_output"));
     const auto &parseFunc = funcMap.at("async_output");
 
     parseFunc({"async_output", "=", "false"}, 0);
-    EXPECT_FALSE(outputFileSettings.getAsyncOutput());
+    EXPECT_FALSE(outputFileSettings.get_asyncOutput());
+    EXPECT_FALSE(outputFileSettings.get_asyncOutput());
 
     _clearParser(parser);
 
     parseFunc({"async_output", "=", "true"}, 0);
-    EXPECT_TRUE(outputFileSettings.getAsyncOutput());
+    EXPECT_TRUE(outputFileSettings.get_asyncOutput());
+    EXPECT_TRUE(outputFileSettings.get_asyncOutput());
+}
+
+/**
+ * @brief tests parsing the "reference_file" command
+ *
+ */
+TEST_F(TestInputFileReader, testReferenceFilename)
+{
+    OutputFileSettings       outputFileSettings;
+    input::OutputInputParser parser(outputFileSettings);
+    const auto               funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("reference_file"));
+    const auto &parseFunc = funcMap.at("reference_file");
+
+    _fileName                                   = "references.txt";
+    const std::vector<std::string> lineElements = {
+        "reference_file",
+        "=",
+        _fileName
+    };
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(outputFileSettings.getFileName(ReferenceFile), _fileName);
+}
+
+/**
+ * @brief tests parsing the "opt_file" command
+ *
+ */
+TEST_F(TestInputFileReader, testOptFilename)
+{
+    OutputFileSettings       outputFileSettings;
+    input::OutputInputParser parser(outputFileSettings);
+    const auto               funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("opt_file"));
+    const auto &parseFunc = funcMap.at("opt_file");
+
+    _fileName                                   = "optimization.txt";
+    const std::vector<std::string> lineElements = {"opt_file", "=", _fileName};
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(outputFileSettings.getFileName(OptimizationFile), _fileName);
+}
+
+TEST_F(TestInputFileReader, testHessianFilename)
+{
+    OutputFileSettings       outputFileSettings;
+    input::OutputInputParser parser(outputFileSettings);
+    const auto               funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("hessian_file"));
+    const auto &parseFunc = funcMap.at("hessian_file");
+
+    _fileName                                   = "hessian.txt";
+    const std::vector<std::string> lineElements = {
+        "hessian_file",
+        "=",
+        _fileName
+    };
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(outputFileSettings.getFileName(HessianFile), _fileName);
+}
+
+TEST_F(TestInputFileReader, testHessianInfoFilename)
+{
+    OutputFileSettings       outputFileSettings;
+    input::OutputInputParser parser(outputFileSettings);
+    const auto               funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("hessian_info_file"));
+    const auto &parseFunc = funcMap.at("hessian_info_file");
+
+    _fileName                                   = "hessian_info.txt";
+    const std::vector<std::string> lineElements = {
+        "hessian_info_file",
+        "=",
+        _fileName
+    };
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(outputFileSettings.getFileName(HessianInfoFile), _fileName);
 }

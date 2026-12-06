@@ -30,7 +30,9 @@
 #include <memory>
 
 #include "orthorhombicBox.hpp"
+#include "settings.hpp"
 #include "strongTypes.hpp"
+#include "units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -53,20 +55,18 @@
 #include "vector3d.hpp"
 #include "waterModelSettings.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 50;
-static constexpr MolType       WATER_TYPE{1};
-static constexpr double        CUTOFF                 = 9.0;
-static constexpr auto          HYDROGEN_ATOMIC_NUMBER = AtomNumber{1};
-static constexpr auto          OXYGEN_ATOMIC_NUMBER   = AtomNumber{8};
+static constexpr MolType  WATER_TYPE{1};
+static constexpr Distance CUTOFF                 = 9.0 * angstrom;
+static constexpr auto     HYDROGEN_ATOMIC_NUMBER = AtomNumber{1};
 
 int main()
 {
-    settings::PotentialSettings::setCoulombRadiusCutOff(CUTOFF);
-    pot::CoulombPotential::setCoulombRadiusCutOff(CUTOFF);
-    pot::CoulombPotential::setCoulombEnergyCutOff(0.0);
-    pot::CoulombPotential::setCoulombForceCutOff(0.0);
-    WaterModelSettings waterModelSettings;
-    waterModelSettings.setWaterInterModelByUser(WaterInterModel::SPC_E);
+    Settings settings;
+    settings.potentialSettings.setCoulombRadiusCutoffByUser(CUTOFF);
+    settings.potentialSettings.finalize(JobType::MM_MD);
+    settings.waterModelSettings.set_waterInterModelByUser(
+        WaterInterModel::SPC_E
+    );
 
     // ~6x6x6 = 216 water molecules (648 atoms) on a 3 Å grid in a 30 Å box.
     constexpr size_t perSide = 6;
@@ -74,7 +74,9 @@ int main()
 
     molsys::SimulationBox simBox;
 
-    molsys::OrthorhombicBox orthoBox{{30.0, 30.0, 30.0}};
+    molsys::OrthorhombicBox orthoBox{
+        {30.0 * angstrom, 30.0 * angstrom, 30.0 * angstrom}
+    };
     simBox.setBox(orthoBox, false);
     simBox.setWaterType(WATER_TYPE);
 
@@ -83,10 +85,10 @@ int main()
     waterType.setNumberOfAtoms(3);
     simBox.addMoleculeType(waterType);
 
-    const auto makeAtom = [](const std::string_view name,
-                             const linalg::Vec3D   &pos,
-                             const double           charge,
-                             const AtomNumber       atomicNumber)
+    const auto makeAtom = [](std::string_view name,
+                             const Pos3D&     pos,
+                             const Charge&    charge,
+                             AtomNumber       atomicNumber)
     {
         auto atom = std::make_shared<molsys::Atom>();
         atom->setName(name);
@@ -113,19 +115,22 @@ int main()
 
                 molsys::Molecule molecule;
                 molecule.setMoltype(WATER_TYPE);
-                molecule.addAtom(
-                    makeAtom("O", oxygen, -0.82, OXYGEN_ATOMIC_NUMBER)
-                );
+                molecule.addAtom(makeAtom(
+                    "O",
+                    oxygen * angstrom,
+                    -0.82 * elementary_charge,
+                    AtomNumber{8}
+                ));
                 molecule.addAtom(makeAtom(
                     "H",
-                    oxygen + linalg::Vec3D(0.9572, 0.0, 0.0),
-                    0.41,
+                    (oxygen + linalg::Vec3D(0.9572, 0.0, 0.0)) * angstrom,
+                    0.41 * elementary_charge,
                     HYDROGEN_ATOMIC_NUMBER
                 ));
                 molecule.addAtom(makeAtom(
                     "H",
-                    oxygen + linalg::Vec3D(-0.24, 0.927, 0.0),
-                    0.41,
+                    (oxygen + linalg::Vec3D(-0.24, 0.927, 0.0)) * angstrom,
+                    0.41 * elementary_charge,
                     HYDROGEN_ATOMIC_NUMBER
                 ));
                 simBox.addMolecule(molecule);
@@ -134,35 +139,51 @@ int main()
     }
 
     waterModel::InterWaterState state;
-    state.oxygenCharge     = -0.82;
-    state.hydrogenCharge   = 0.41;
+    state.oxygenCharge     = -0.82 * elementary_charge;
+    state.hydrogenCharge   = 0.41 * elementary_charge;
     state.nonCoulombPairOO = std::make_unique<pot::LennardJonesPair>(
         CUTOFF,
-        LJParams{.c6 = 2.0, .c12 = 4.0}
+        LJParams{
+            .c6  = 2.0 * kcal_per_mol * angstrom6,
+            .c12 = 4.0 * kcal_per_mol * angstrom12
+        }
     );
     state.nonCoulombPairOH = std::make_unique<pot::LennardJonesPair>(
         CUTOFF,
-        LJParams{.c6 = 0.5, .c12 = 1.5}
+        LJParams{
+            .c6  = 0.5 * kcal_per_mol * angstrom6,
+            .c12 = 1.5 * kcal_per_mol * angstrom12
+        }
     );
     state.nonCoulombPairHH = std::make_unique<pot::LennardJonesPair>(
         CUTOFF,
-        LJParams{.c6 = 0.2, .c12 = 0.8}
+        LJParams{
+            .c6  = 0.2 * kcal_per_mol * angstrom6,
+            .c12 = 0.8 * kcal_per_mol * angstrom12
+        }
     );
 
     waterModel::InterWater interWater(
         std::move(state),
-        std::make_unique<waterModel::InterWaterStrategyCellList>()
+        std::make_unique<waterModel::InterWaterStrategyCellList>(
+            settings.hybridSettings
+        ),
+        settings.potentialSettings
     );
 
-    auto coulombPot = std::make_shared<pot::CoulombShiftedPotential>(CUTOFF);
+    auto coulombPot = std::make_shared<pot::CoulombShiftedPotential>(
+        settings.potentialSettings
+    );
 
-    settings::GeneralSettings::activateCellList();
+    settings.generalSettings.activateCellListByUser();
 
     molsys::CellList cellList;
     cellList.setNumberOfCells(3);
     cellList.resizeCells();
-    cellList.setup(simBox);
-    cellList.updateCellList(simBox);
+    const auto& coulombCutoff =
+        settings.potentialSettings.get_coulombRadiusCutoff();
+    cellList.setup(simBox, coulombCutoff);
+    cellList.updateCellList(simBox, coulombCutoff, settings.generalSettings);
 
     auto physicalData = physicalData::PhysicalData();
 
@@ -170,12 +191,20 @@ int main()
 
     CALLGRIND_ZERO_STATS;
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
-        interWater.calculate(simBox, physicalData, coulombPot, cellList);
+    for (std::uint64_t i = 0; i < 50; ++i)
+    {
+        interWater.calculate(
+            simBox,
+            physicalData,
+            coulombPot,
+            cellList,
+            settings.potentialSettings
+        );
+    }
 
     // read state so the loop cannot be optimized away
     std::cout << std::fixed << std::setprecision(6)
-              << physicalData.getCoulombEnergy() << " "
-              << physicalData.getNonCoulombEnergy() << "\n";
+              << physicalData.get_coulombEnergy() << " "
+              << physicalData.get_nonCoulombEnergy() << "\n";
     return 0;
 }

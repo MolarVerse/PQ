@@ -23,87 +23,81 @@
 #ifndef SETTINGS__HYBRID_SETTINGS_HPP
 #define SETTINGS__HYBRID_SETTINGS_HPP
 
+#include <mstd/units/new_units.hpp>
+#include <mstd/utils/members.hpp>
 #include <optional>
 #include <string>
 #include <vector>
 
 #include "enums/hybrid.hpp"
+#include "enums/jobtype.hpp"
 #include "fileSettings.hpp"
+#include "setting.hpp"
 
-namespace settings
+/**
+ * @class HybridSettings
+ *
+ * @brief stores all information about the external qmmm runner
+ *
+ */
+class HybridSettings
 {
+   private:
+    bool _isActive{false};
 
-    /**
-     * @class HybridSettings
-     *
-     * @brief stores all information about the external qmmm runner
-     *
-     */
-    class HybridSettings
-    {
-       private:
-        static inline std::optional<std::vector<size_t>> _innerRegionCenter;
-        static inline std::optional<std::string> _innerRegionCenterExpression;
-        static inline std::vector<int>           _forcedCoreList;
-        static inline std::vector<int>           _forcedLayerList;
-        static inline std::vector<int>           _forcedOuterList;
-
-        static inline bool _useQMCharges = true;
-
-        static inline double _coreRadius               = 0.0;
-        static inline double _layerRadius              = 0.0;
-        static inline double _smoothingRegionThickness = 0.0;
-        static inline double _pointChargeThickness     = 0.0;
-
-        static inline SmoothingMethod _smoothing   = SmoothingMethod::HOTSPOT;
-        static inline QMForceDist     _qmForceDist = QMForceDist::EQUAL;
-
-       public:
-        /********************
-         * standard setters *
-         ********************/
-
-        static void setInnerRegionCenter(const std::vector<size_t> &);
-        static void setInnerRegionCenterExpression(const std::string &);
-        static void setForcedCoreList(const std::vector<int> &);
-        static void setForcedLayerList(const std::vector<int> &);
-        static void setForcedOuterList(const std::vector<int> &);
-
-        static void setUseQMCharges(bool useQMCharges);
-
-        static void setCoreRadius(double radius);
-        static void setLayerRadius(double radius);
-        static void setSmoothingRegionThickness(double thickness);
-        static void setPointChargeThickness(double radius);
-
-        static void setSmoothingMethod(SmoothingMethod method);
-        static void setQMForceDist(QMForceDist method);
-
-        /**
-         * @brief resolves pending selection expressions (needs the files)
-         */
-        static void finalize(const FileSettings &fileSettings);
-
-        /********************
-         * standard getters *
-         ********************/
-
-        [[nodiscard]] static std::optional<std::vector<size_t>> getInnerRegionCenter(
-        );
-        [[nodiscard]] static std::vector<int> getForcedCoreList();
-        [[nodiscard]] static std::vector<int> getForcedLayerList();
-        [[nodiscard]] static std::vector<int> getForcedOuterList();
-
-        [[nodiscard]] static bool getUseQMCharges();
-
-        [[nodiscard]] static double getCoreRadius();
-        [[nodiscard]] static double getLayerRadius();
-        [[nodiscard]] static double getSmoothingRegionThickness();
-        [[nodiscard]] static double getPointChargeThickness();
-
-        [[nodiscard]] static SmoothingMethod getSmoothingMethod();
-        [[nodiscard]] static QMForceDist     getQMForceDist();
+    Setting<std::vector<size_t>, "Inner Region Center"> _innerRegionCenter{
+        std::vector<size_t>{0}
     };
-}   // namespace settings
+    Setting<std::vector<int>, "Forced Core List"> _forcedCoreList{
+        std::vector<int>{}
+    };
+    Setting<std::vector<int>, "Forced Layer List"> _forcedLayerList{
+        std::vector<int>{}
+    };
+    Setting<std::vector<int>, "Forced Outer List"> _forcedOuterList{
+        std::vector<int>{}
+    };
+    std::optional<std::string> _innerRegionCenterExpression;
+
+    Setting<bool, "Use QM Charges"> _useQMCharges{true};
+
+    Setting<Distance, "Core Radius">  _coreRadius{0.0 * mstd::units::angstrom};
+    Setting<Distance, "Layer Radius"> _layerRadius{0.0 * mstd::units::angstrom};
+    Setting<Distance, "Smoothing Region Thickness"> _smoothingRegionThickness{
+        0.0 * mstd::units::angstrom
+    };
+    Setting<Distance, "Point Charge Thickness"> _pointChargeThickness{
+        0.0 * mstd::units::angstrom
+    };
+
+    Setting<SmoothingMethod, "Smoothing Method"> _smoothing{
+        SmoothingMethod::HOTSPOT
+    };
+    Setting<QMForceDist, "QM Force Distribution"> _qmForceDist{
+        QMForceDist::EQUAL
+    };
+
+   public:
+    void finalize(const FileSettings &fileSettings, JobType jobType);
+
+    SETTING_GETTER_AND_SETTER_BY_USER(_innerRegionCenter);
+    CONST_GETTER_SETTER(_innerRegionCenterExpression);
+
+    SETTING_GETTER_AND_SETTER_BY_USER(_forcedCoreList);
+    SETTING_GETTER_AND_SETTER_BY_USER(_forcedLayerList);
+    SETTING_GETTER_AND_SETTER_BY_USER(_forcedOuterList);
+
+    SETTING_GETTER_AND_SETTER_BY_USER(_useQMCharges);
+
+    SETTING_GETTER_AND_SETTER_BY_USER(_coreRadius);
+    SETTING_GETTER_AND_SETTER_BY_USER(_layerRadius);
+    SETTING_GETTER_AND_SETTER_BY_USER(_smoothingRegionThickness);
+    SETTING_GETTER_AND_SETTER_BY_USER(_pointChargeThickness);
+
+    SETTING_GETTER_AND_SETTER_BY_USER(_smoothing);
+    SETTING_GETTER_AND_SETTER_BY_USER(_qmForceDist);
+
+    [[nodiscard]] bool isActive() const;
+};
 
 #endif   // SETTINGS__HYBRID_SETTINGS_HPP

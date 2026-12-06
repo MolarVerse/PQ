@@ -29,6 +29,8 @@
 #include <format>
 #include <iostream>
 
+#include "units.hpp"
+
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
 #else
@@ -42,8 +44,6 @@
 #include "guffPair.hpp"
 #include "perfAlloc.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 20000;
-
 int main()
 {
     std::array<double, defaults::NUM_GUFF_COEFFICIENTS> dense{};
@@ -54,21 +54,35 @@ int main()
     sparse[2] = 3.0;
     sparse[3] = 12.0;
 
-    const auto denseGuff  = pot::GuffPair(9.0, 1.0, 2.0, dense);
-    const auto sparseGuff = pot::GuffPair(9.0, 1.0, 2.0, sparse);
+    const auto denseGuff = pot::GuffPair(
+        9.0 * angstrom,
+        1.0 * kcal_per_mol,
+        2.0 * kcal_per_mol / angstrom,
+        dense
+    );
+    const auto sparseGuff = pot::GuffPair(
+        9.0 * angstrom,
+        1.0 * kcal_per_mol,
+        2.0 * kcal_per_mol / angstrom,
+        sparse
+    );
 
     perfAllocBegin();
 
     CALLGRIND_ZERO_STATS;
 
     double sink = 0.0;
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 20000; ++i)
     {
         const double distance =
             1.0 + (static_cast<double>(i & 255U) * 0.03);   // within cutoff
-        const auto [eDense, fDense]    = denseGuff.calculate(distance);
-        const auto [eSparse, fSparse]  = sparseGuff.calculate(distance);
-        sink                          += eDense + fDense + eSparse + fSparse;
+        const auto [eDense, fDense] = denseGuff.calculate(distance * angstrom);
+        const auto [eSparse, fSparse] =
+            sparseGuff.calculate(distance * angstrom);
+        sink += eDense.numerical_value_in(kcal_per_mol) +
+                fDense.numerical_value_in(kcal_per_mol / angstrom) +
+                eSparse.numerical_value_in(kcal_per_mol) +
+                fSparse.numerical_value_in(kcal_per_mol / angstrom);
     }
 
     std::cout << std::format("{:.6f}\n", sink);

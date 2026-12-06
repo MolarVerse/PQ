@@ -43,19 +43,23 @@ namespace opt
         double _beta1 = _defaultBeta1;
         double _beta2 = _defaultBeta2;
 
-        std::vector<linalg::Vec3D> _momentum1;
-        std::vector<linalg::Vec3D> _momentum2;
+        std::vector<Force3D>        _momentum1;
+        std::vector<Force3DSquared> _momentum2;
 
        public:
-        explicit Adam(size_t nEpochs, size_t nAtoms);
-        explicit Adam(size_t, double, double, size_t);
+        explicit Adam(size_t nAtoms);
+        explicit Adam(double beta1, double beta2, size_t nAtoms);
 
-        Adam()           = default;
-        ~Adam() override = default;
+        Adam();
+        ~Adam() override;
 
-        [[nodiscard]] size_t maxHistoryLength() const override;
+        [[nodiscard]] size_t getMaxHistoryLength() const override;
 
-        void update(double learningRate, size_t step) override;
+        void update(
+            double                 learningRate,
+            size_t                 step,
+            molsys::SimulationBox &simulationBox
+        ) override;
     };
 }   // namespace opt
 

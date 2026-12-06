@@ -48,9 +48,6 @@ namespace engine
         std::shared_ptr<opt::LearningRateStrategy> _learningRateStrategy;
         std::shared_ptr<opt::Evaluator>            _evaluator;
 
-        std::shared_ptr<physicalData::PhysicalData> _physicalDataOld =
-            std::make_shared<physicalData::PhysicalData>();
-
         bool _converged  = false;
         bool _optStopped = false;
 
@@ -59,8 +56,17 @@ namespace engine
 
         void run() override;
         void takeStep();
-        void writeOutput(const OutputFileSettings &outputSettings) override;
+        void writeOutput(
+            JobType                   jobType,
+            const OutputFileSettings &outputSettings
+        ) override;
 
+        static void throwIfStopped(
+            bool                            optStopped,
+            size_t                          step,
+            size_t                          nEpochs,
+            const std::vector<std::string> &errorMessages
+        );
         static void throwOnFailure(
             bool                            converged,
             bool                            optStopped,
@@ -68,6 +74,7 @@ namespace engine
             size_t                          nEpochs,
             const std::vector<std::string> &errorMessages
         );
+        [[nodiscard]] static std::string notConvergedMessage(size_t nEpochs);
 
         /***************************
          * standard setter methods *
@@ -84,7 +91,7 @@ namespace engine
          * standard getter methods *
          ***************************/
 
-        [[nodiscard]] opt::Optimizer            &getOptimizer();
+        [[nodiscard]] opt::Optimizer            &get_optimizer();
         [[nodiscard]] opt::LearningRateStrategy &getLearningRate();
         [[nodiscard]] opt::Evaluator            &getEvaluator();
         [[nodiscard]] opt::Convergence          &getConvergence();
@@ -94,11 +101,14 @@ namespace engine
         );
         [[nodiscard]] std::shared_ptr<opt::Evaluator> getSharedEvaluator();
 
-        [[nodiscard]] physicalData::PhysicalData &getPhysicalDataOld();
-        [[nodiscard]] std::shared_ptr<physicalData::PhysicalData> getSharedPhysicalDataOld(
-        );
-
         [[nodiscard]] out::OptOutput &getOptOutput();
+
+       private:
+        void _evaluate();
+        void _writeOutput(
+            const OutputFileSettings &outputSettings,
+            size_t                    startingStepCount
+        );
     };
 
 }   // namespace engine

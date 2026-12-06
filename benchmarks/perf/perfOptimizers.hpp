@@ -32,22 +32,20 @@
 #include "atom.hpp"
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
+#include "units.hpp"
 #include "vector3d.hpp"
 
 namespace benchOptimizers
 {
     inline constexpr double SPACING = 2.0;
 
-    inline std::shared_ptr<molsys::SimulationBox> makeBox(
-        const std::size_t atoms,
-        const std::size_t perSide
-    )
+    inline molsys::SimulationBox makeBox(std::size_t atoms, std::size_t perSide)
     {
-        auto box = std::make_shared<molsys::SimulationBox>();
+        molsys::SimulationBox box;
 
-        const auto              length = SPACING * static_cast<double>(perSide);
+        const auto length = SPACING * static_cast<double>(perSide) * angstrom;
         molsys::OrthorhombicBox orthoBox{{length, length, length}};
-        box->setBox(orthoBox, false);
+        box.setBox(orthoBox, false);
 
         for (std::size_t i = 0; i < atoms; ++i)
         {
@@ -58,20 +56,26 @@ namespace benchOptimizers
 
             auto atom = std::make_shared<molsys::Atom>();
             atom->setPosition(
-                {SPACING * static_cast<double>(column),
-                 SPACING * static_cast<double>(row),
-                 SPACING * static_cast<double>(layer)}
+                linalg::Vec3D{
+                    SPACING * static_cast<double>(column),
+                    SPACING * static_cast<double>(row),
+                    SPACING * static_cast<double>(layer)
+                } *
+                angstrom
             );
-            atom->setForce({0.5 + phase, -0.25 * phase, 0.1 - phase});
-            box->addAtom(atom);
+            atom->setForce(
+                linalg::Vec3D{0.5 + phase, -0.25 * phase, 0.1 - phase} *
+                kcal_per_mol / angstrom
+            );
+            box.addAtom(atom);
         }
 
         return box;
     }
 
-    inline double sumOfPositions(const molsys::SimulationBox &simulationBox)
+    inline Pos sumOfPositions(const molsys::SimulationBox &simulationBox)
     {
-        auto sum = 0.0;
+        Pos sum = 0.0 * angstrom;
         for (const auto &position : simulationBox.getPositions())
             sum += position[0] + position[1] + position[2];
         return sum;

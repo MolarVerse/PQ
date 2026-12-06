@@ -26,8 +26,6 @@
 #include <gtest/gtest.h>
 
 #include "mmmdEngine.hpp"
-#include "timingsSettings.hpp"
-#include "units.hpp"
 
 /**
  * @class TestEngine
@@ -43,16 +41,16 @@ class TestEngine : public ::testing::Test
     Settings                            _settings;
     std::unique_ptr<engine::MMMDEngine> _engine;
 
-    void SetUp() override
-    {
-        _engine = std::make_unique<engine::MMMDEngine>(_settings);
-    }
+    void SetUp() override;
 
-    void TearDown() override
-    {
-        settings::TimingsSettings::setStepCount(0);
-        settings::TimingsSettings::setTimeStep(0.0 * fs);
-    }
+    void TearDown() override;
 };
+
+inline void TestEngine::SetUp()
+{
+    _engine = std::make_unique<engine::MMMDEngine>(_settings);
+}
+
+inline void TestEngine::TearDown() {}
 
 #endif   // TESTS__INCLUDE__ENGINE__TEST_ENGINE_HPP

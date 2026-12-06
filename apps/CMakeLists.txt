@@ -17,13 +17,13 @@ endif()
 
 target_compile_definitions(PQ
   PRIVATE
-  PQ_BUILD_WITH_ASE=$<BOOL:${BUILD_WITH_ASE}>
-  PQ_BUILD_WITH_MPI=$<BOOL:${BUILD_WITH_MPI}>
-  PQ_BUILD_WITH_PYTHON_BINDINGS=$<BOOL:${BUILD_WITH_PYTHON_BINDINGS}>
-  PQ_BUILD_WITH_PYTHON_EMBEDDING=$<BOOL:${BUILD_WITH_PYBIND11}>
-  PQ_BUILD_SHARED=$<BOOL:${BUILD_SHARED_LIBS}>
-  PQ_BUILD_STATIC=$<NOT:$<BOOL:${BUILD_SHARED_LIBS}>>
-  PQ_BUILD_WITH_SINGULARITY=$<BOOL:${BUILD_WITH_SINGULARITY}>
+  PQ_BUILD_WITH_ASE=$<IF:$<BOOL:${BUILD_WITH_ASE}>,true,false>
+  PQ_BUILD_WITH_MPI=$<IF:$<BOOL:${BUILD_WITH_MPI}>,true,false>
+  PQ_BUILD_WITH_PYTHON_BINDINGS=$<IF:$<BOOL:${BUILD_WITH_PYTHON_BINDINGS}>,true,false>
+  PQ_BUILD_WITH_PYTHON_EMBEDDING=$<IF:$<BOOL:${BUILD_WITH_PYBIND11}>,true,false>
+  PQ_BUILD_SHARED=$<IF:$<BOOL:${BUILD_SHARED_LIBS}>,true,false>
+  PQ_BUILD_STATIC=$<IF:$<BOOL:${BUILD_SHARED_LIBS}>,false,true>
+  PQ_BUILD_WITH_SINGULARITY=$<IF:$<BOOL:${BUILD_WITH_SINGULARITY}>,true,false>
   PQ_BUILD_EXECUTABLE_DIR="${PROJECT_BINARY_DIR}/apps"
   PQ_BUILD_QM_SCRIPT_DIR="${PROJECT_BINARY_DIR}/src/QM/scripts"
   PQ_BUILD_SLAKOS_DIR="${PROJECT_BINARY_DIR}/external/slakos"
@@ -50,6 +50,7 @@ endif()
 if(BUILD_WITH_PYBIND11)
   target_link_libraries(PQ
     PRIVATE
+    embeddedPython
     pybind11::embed
     pybind11::module
   )
@@ -74,19 +75,23 @@ if(BUILD_WITH_TESTS)
     PROPERTIES LABELS installation RUN_SERIAL TRUE
   )
 
-  add_test(
-    NAME testPQExternalQMScriptInstall
-    COMMAND
-      ${CMAKE_COMMAND}
-      -DBUILD_DIR=${CMAKE_BINARY_DIR}
-      -DSCRIPT_TEST_EXECUTABLE=$<TARGET_FILE:testQMSetup>
-      -DSTAGING_PREFIX=${CMAKE_CURRENT_BINARY_DIR}/pq-qm-script-install
-      -P ${PROJECT_SOURCE_DIR}/tests/cmake/testPQExternalQMScriptInstall.cmake
-  )
-  set_tests_properties(
-    testPQExternalQMScriptInstall
-    PROPERTIES LABELS installation RUN_SERIAL TRUE
-  )
+  # Static and Singularity builds reject 'qm_script' (qm_script_full_path is
+  # required), so the lookup of installed bundled scripts does not exist there.
+  if(BUILD_SHARED_LIBS AND NOT BUILD_WITH_SINGULARITY)
+    add_test(
+      NAME testPQExternalQMScriptInstall
+      COMMAND
+        ${CMAKE_COMMAND}
+        -DBUILD_DIR=${CMAKE_BINARY_DIR}
+        -DSCRIPT_TEST_EXECUTABLE=$<TARGET_FILE:testQMSetup>
+        -DSTAGING_PREFIX=${CMAKE_CURRENT_BINARY_DIR}/pq-qm-script-install
+        -P ${PROJECT_SOURCE_DIR}/tests/cmake/testPQExternalQMScriptInstall.cmake
+    )
+    set_tests_properties(
+      testPQExternalQMScriptInstall
+      PROPERTIES LABELS installation RUN_SERIAL TRUE
+    )
+  endif()
 
   if(BUILD_WITH_ASE)
     add_test(
@@ -120,6 +125,16 @@ if(BUILD_WITH_TESTS)
       -P ${PROJECT_SOURCE_DIR}/tests/cmake/testPQCli.cmake
   )
   set_property(TEST testPQCli PROPERTY LABELS input)
+
+  add_test(
+    NAME testPQGitVersion
+    COMMAND
+      ${CMAKE_COMMAND}
+      -DPQ_GIT_VERSION_FILE=${PROJECT_SOURCE_DIR}/.cmake/pqGitVersion.cmake
+      -DGIT_VERSION_WORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/pq-git-version
+      -P ${PROJECT_SOURCE_DIR}/tests/cmake/testPQGitVersion.cmake
+  )
+  set_property(TEST testPQGitVersion PROPERTY LABELS input)
 
   add_test(
     NAME testPQValidation

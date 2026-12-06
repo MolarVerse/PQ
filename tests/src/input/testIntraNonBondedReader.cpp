@@ -29,17 +29,27 @@
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "intraNonBondedContainer.hpp"
+#include "strongTypes.hpp"
 #include "throwWithMessage.hpp"
 
 TEST_F(TestIntraNonBondedReader, findMoleculeType)
 {
-    EXPECT_EQ(_intraNonBondedReader->findMoleculeType("molecule1"), MolType{0});
-    EXPECT_EQ(_intraNonBondedReader->findMoleculeType("0"), MolType{0});
+    EXPECT_EQ(
+        _intraNonBondedReader
+            ->findMoleculeType("molecule1", _engine->get_simulationBox()),
+        MolType{0}
+    );
+    EXPECT_EQ(
+        _intraNonBondedReader
+            ->findMoleculeType("0", _engine->get_simulationBox()),
+        MolType{0}
+    );
 
     _intraNonBondedReader->setFileName("intraNonBonded.dat");
     EXPECT_THROW_MSG(
         [[maybe_unused]] const auto dummy =
-            _intraNonBondedReader->findMoleculeType("molecule2"),
+            _intraNonBondedReader
+                ->findMoleculeType("molecule2", _engine->get_simulationBox()),
         exc::IntraNonBondedException,
         "ERROR: could not find molecule type 'molecule2' in line 1 in file "
         "'intraNonBonded.dat'"
@@ -47,7 +57,8 @@ TEST_F(TestIntraNonBondedReader, findMoleculeType)
 
     EXPECT_THROW_MSG(
         [[maybe_unused]] const auto dummy =
-            _intraNonBondedReader->findMoleculeType("1"),
+            _intraNonBondedReader
+                ->findMoleculeType("1", _engine->get_simulationBox()),
         exc::IntraNonBondedException,
         "ERROR: could not find molecule type '1' in line 1 in file "
         "'intraNonBonded.dat'"
@@ -58,7 +69,12 @@ TEST_F(TestIntraNonBondedReader, noFileSetByUser)
 {
     _settings.fileSettings = FileSettings{};
     EXPECT_THROW_MSG(
-        input::intraNonBondedReader::readIntraNonBondedFile(*_engine),
+        input::intraNonBondedReader::readIntraNonBondedFile(
+            _settings,
+            _engine->get_simulationBox(),
+            _engine->get_intraNonBonded(),
+            _engine->getLogOutput()
+        ),
         exc::IntraNonBondedException,
         "Intra non bonded file not provided by the user"
     );
@@ -67,8 +83,11 @@ TEST_F(TestIntraNonBondedReader, noFileSetByUser)
 TEST_F(TestIntraNonBondedReader, readingNotNeeded)
 {
     _intraNonBondedReader->setFileName("");
-    settings::GeneralSettings::deactivateIntraNonBonded();
-    EXPECT_NO_THROW(_intraNonBondedReader->read());
+    _settings.generalSettings.deactivateIntraNonBondedByUser();
+    EXPECT_NO_THROW(_intraNonBondedReader->read(
+        _engine->get_simulationBox(),
+        _engine->get_intraNonBonded()
+    ));
 }
 
 TEST_F(TestIntraNonBondedReader, referenceAtomOutOfRange)
@@ -78,7 +97,8 @@ TEST_F(TestIntraNonBondedReader, referenceAtomOutOfRange)
     );
     _intraNonBondedReader->reInitializeFp();
     EXPECT_THROW_MSG(
-        _intraNonBondedReader->read(),
+        _intraNonBondedReader
+            ->read(_engine->get_simulationBox(), _engine->get_intraNonBonded()),
         exc::IntraNonBondedException,
         "ERROR: reference atom index '4' in line 2 in file "
         "'data/intraNonBondedReader/referenceAtomOutOfRange.dat' is out of "
@@ -93,7 +113,8 @@ TEST_F(TestIntraNonBondedReader, atomIndexOutOfRange)
     );
     _intraNonBondedReader->reInitializeFp();
     EXPECT_THROW_MSG(
-        _intraNonBondedReader->read(),
+        _intraNonBondedReader
+            ->read(_engine->get_simulationBox(), _engine->get_intraNonBonded()),
         exc::IntraNonBondedException,
         "ERROR: atom index '4' in line 3 in file "
         "'data/intraNonBondedReader/atomIndexOutOfRange.dat' is out of range"
@@ -107,7 +128,8 @@ TEST_F(TestIntraNonBondedReader, missingEndKeyword)
     );
     _intraNonBondedReader->reInitializeFp();
     EXPECT_THROW_MSG(
-        _intraNonBondedReader->read(),
+        _intraNonBondedReader
+            ->read(_engine->get_simulationBox(), _engine->get_intraNonBonded()),
         exc::IntraNonBondedException,
         "ERROR: could not find 'END' for moltype 'MolType(0)' in file "
         "'data/intraNonBondedReader/missingEndKeyword.dat'"
@@ -121,7 +143,8 @@ TEST_F(TestIntraNonBondedReader, moltypeDefinedMultipleTimes)
     );
     _intraNonBondedReader->reInitializeFp();
     EXPECT_THROW_MSG(
-        _intraNonBondedReader->read(),
+        _intraNonBondedReader
+            ->read(_engine->get_simulationBox(), _engine->get_intraNonBonded()),
         exc::IntraNonBondedException,
         "ERROR: moltype 'MolType(0)' is defined multiple times in file "
         "'data/intraNonBondedReader/molTypeDefinedMultipleTimes.dat'"
@@ -130,17 +153,77 @@ TEST_F(TestIntraNonBondedReader, moltypeDefinedMultipleTimes)
 
 TEST_F(TestIntraNonBondedReader, readIntraNonBondedFile)
 {
-    _settings.fileSettings.setIntraNonBondedFileNameByUser(
+    _settings.fileSettings.set_intraNonBondedFileByUser(
         "data/intraNonBondedReader/intraNonBonded.dat"
     );
-    input::intraNonBondedReader::readIntraNonBondedFile(*_engine);
+    input::intraNonBondedReader::readIntraNonBondedFile(
+        _settings,
+        _engine->get_simulationBox(),
+        _engine->get_intraNonBonded(),
+        _engine->getLogOutput()
+    );
 
     const auto container =
-        _engine->getIntraNonBonded()->getIntraNonBondedContainers()[0];
+        _engine->get_intraNonBonded().getIntraNonBondedContainers()[0];
     EXPECT_EQ(container.getMolType(), MolType{0});
-    const auto &atomIndices = container.getAtomIndices();
+    const auto &partners = container.getPartners();
 
-    EXPECT_EQ(atomIndices[0], std::vector<int>({1, -2}));
-    EXPECT_EQ(atomIndices[1], std::vector<int>({}));
-    EXPECT_EQ(atomIndices[2], std::vector<int>({1}));
+    using intraNonBonded::IntraNonBondedPartners;
+    EXPECT_EQ(
+        partners[0],
+        IntraNonBondedPartners({
+            {.atomIndex = AtomIndex{1}, .isScaled14 = false},
+            {.atomIndex = AtomIndex{2}, .isScaled14 = true},
+        })
+    );
+    EXPECT_EQ(partners[1], IntraNonBondedPartners({}));
+    EXPECT_EQ(
+        partners[2],
+        IntraNonBondedPartners({
+            {.atomIndex = AtomIndex{1}, .isScaled14 = false},
+        })
+    );
+}
+
+TEST_F(TestIntraNonBondedReader, scaledPartnerAtomOne)
+{
+    _settings.fileSettings.set_intraNonBondedFileByUser(
+        "data/intraNonBondedReader/scaledPartnerAtomOne.dat"
+    );
+    input::intraNonBondedReader::readIntraNonBondedFile(
+        _settings,
+        _engine->get_simulationBox(),
+        _engine->get_intraNonBonded(),
+        _engine->getLogOutput()
+    );
+
+    const auto container =
+        _engine->get_intraNonBonded().getIntraNonBondedContainers()[0];
+    const auto &partners = container.getPartners();
+
+    using intraNonBonded::IntraNonBondedPartners;
+    EXPECT_EQ(partners[0], IntraNonBondedPartners({}));
+    EXPECT_EQ(partners[1], IntraNonBondedPartners({}));
+    EXPECT_EQ(
+        partners[2],
+        IntraNonBondedPartners({
+            {.atomIndex = AtomIndex{0}, .isScaled14 = true},
+            {.atomIndex = AtomIndex{1}, .isScaled14 = false},
+        })
+    );
+}
+
+TEST_F(TestIntraNonBondedReader, atomIndexZero)
+{
+    _intraNonBondedReader->setFileName(
+        "data/intraNonBondedReader/atomIndexZero.dat"
+    );
+    _intraNonBondedReader->reInitializeFp();
+    EXPECT_THROW_MSG(
+        _intraNonBondedReader
+            ->read(_engine->get_simulationBox(), _engine->get_intraNonBonded()),
+        exc::IntraNonBondedException,
+        "ERROR: atom index '-0' in line 2 in file "
+        "'data/intraNonBondedReader/atomIndexZero.dat' is out of range"
+    );
 }

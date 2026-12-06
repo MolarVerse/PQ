@@ -21,7 +21,7 @@
 ******************************************************************************/
 
 #include "physicalData.hpp"
-#include "staticMatrix/staticMatrix3x3Class.hpp"
+#include "unit_types.hpp"
 
 namespace physicalData
 {
@@ -36,7 +36,7 @@ namespace physicalData
      *
      * @param virial
      */
-    void PhysicalData::addVirial(const linalg::tensor3D& virial)
+    void PhysicalData::addVirial(const VirialPerMol& virial)
     {
         _virial += virial;
     }
@@ -47,14 +47,19 @@ namespace physicalData
      *
      * @param qmEnergy
      */
-    void PhysicalData::addQMEnergy(double qmEnergy) { _qmEnergy += qmEnergy; }
+    void PhysicalData::addQMEnergy(const EnergyPerMol& qmEnergy)
+    {
+        _qmEnergy += qmEnergy;
+    }
 
     /**
      * @brief add QM reference energy to the current QM reference energy
      *
      * @param qmReferenceEnergy
      */
-    void PhysicalData::addQMReferenceEnergy(double qmReferenceEnergy)
+    void PhysicalData::addQMReferenceEnergy(
+        const EnergyPerMol& qmReferenceEnergy
+    )
     {
         _qmReferenceEnergy += qmReferenceEnergy;
     }
@@ -65,7 +70,7 @@ namespace physicalData
      *
      * @param coulombEnergy
      */
-    void PhysicalData::addCoulombEnergy(double coulombEnergy)
+    void PhysicalData::addCoulombEnergy(const EnergyPerMol& coulombEnergy)
     {
         _coulombEnergy += coulombEnergy;
     }
@@ -76,7 +81,7 @@ namespace physicalData
      *
      * @param nonCoulombEnergy
      */
-    void PhysicalData::addNonCoulombEnergy(double nonCoulombEnergy)
+    void PhysicalData::addNonCoulombEnergy(const EnergyPerMol& nonCoulombEnergy)
     {
         _nonCoulombEnergy += nonCoulombEnergy;
     }
@@ -86,7 +91,7 @@ namespace physicalData
      *
      * @param bondEnergy
      */
-    void PhysicalData::addBondEnergy(double bondEnergy)
+    void PhysicalData::addBondEnergy(const EnergyPerMol& bondEnergy)
     {
         _bondEnergy += bondEnergy;
     }
@@ -97,7 +102,7 @@ namespace physicalData
      *
      * @param angleEnergy
      */
-    void PhysicalData::addAngleEnergy(double angleEnergy)
+    void PhysicalData::addAngleEnergy(const EnergyPerMol& angleEnergy)
     {
         _angleEnergy += angleEnergy;
     }
@@ -108,7 +113,7 @@ namespace physicalData
      *
      * @param dihedralEnergy
      */
-    void PhysicalData::addDihedralEnergy(double dihedralEnergy)
+    void PhysicalData::addDihedralEnergy(const EnergyPerMol& dihedralEnergy)
     {
         _dihedralEnergy += dihedralEnergy;
     }
@@ -119,7 +124,7 @@ namespace physicalData
      *
      * @param improperEnergy
      */
-    void PhysicalData::addImproperEnergy(double improperEnergy)
+    void PhysicalData::addImproperEnergy(const EnergyPerMol& improperEnergy)
     {
         _improperEnergy += improperEnergy;
     }
@@ -130,7 +135,9 @@ namespace physicalData
      *
      * @param ringPolymerEnergy
      */
-    void PhysicalData::addRingPolymerEnergy(double ringPolymerEnergy)
+    void PhysicalData::addRingPolymerEnergy(
+        const EnergyPerMol& ringPolymerEnergy
+    )
     {
         _ringPolymerEnergy += ringPolymerEnergy;
     }
@@ -142,122 +149,11 @@ namespace physicalData
      ***************************/
 
     /**
-     * @brief set the number of qm atoms
-     *
-     * @param nQMAtoms
-     */
-    void PhysicalData::setNumberOfQMAtoms(double nQMAtoms)
-    {
-        _numberOfQMAtoms = nQMAtoms;
-    }
-
-    /**
-     * @brief set the loop time
-     *
-     * @param loopTime
-     */
-    void PhysicalData::setLoopTime(double loopTime) { _loopTime = loopTime; }
-
-    /**
-     * @brief set the volume
-     *
-     * @param volume
-     */
-    void PhysicalData::setVolume(double volume) { _volume = volume; }
-
-    /**
-     * @brief set the density
-     *
-     * @param density
-     */
-    void PhysicalData::setDensity(double density) { _density = density; }
-
-    /**
-     * @brief set the temperature
-     *
-     * @param temperature
-     */
-    void PhysicalData::setTemperature(const Temperature& temperature)
-    {
-        _temperature = temperature;
-    }
-
-    /**
-     * @brief set the pressure
-     *
-     * @param pressure
-     */
-    void PhysicalData::setPressure(const Pressure& pressure)
-    {
-        _pressure = pressure;
-    }
-
-    /**
-     * @brief set the coupled pressure
-     *
-     * @param coupledPressure
-     */
-    void PhysicalData::setCoupledPressure(const Pressure& coupledPressure)
-    {
-        _coupledPressure = coupledPressure;
-    }
-
-    /**
-     * @brief set the virial
-     *
-     * @param virial
-     */
-    void PhysicalData::setVirial(const linalg::tensor3D& virial)
-    {
-        _virial = virial;
-    }
-
-    /**
-     * @brief set the stress tensor
-     *
-     * @param stressTensor
-     */
-    void PhysicalData::setStressTensor(const linalg::tensor3D& stressTensor)
-    {
-        _stressTensor = stressTensor;
-    }
-
-    /**
-     * @brief set the linear momentum
-     *
-     * @param momentum
-     */
-    void PhysicalData::setMomentum(const linalg::Vec3D& momentum)
-    {
-        _momentum = momentum;
-    }
-
-    /**
-     * @brief set the angular momentum
-     *
-     * @param angularMomentum
-     */
-    void PhysicalData::setAngularMomentum(const linalg::Vec3D& angularMomentum)
-    {
-        _angularMomentum = angularMomentum;
-    }
-
-    /**
-     * @brief set the kinetic energy
-     *
-     * @param kineticEnergy
-     */
-    void PhysicalData::setKineticEnergy(double kineticEnergy)
-    {
-        _kineticEnergy = kineticEnergy;
-    }
-
-    /**
      * @brief set the kinetic energy atomic vector
      *
      * @param vec
      */
-    void PhysicalData::setKineticEnergyAtomicVector(const linalg::tensor3D& vec)
+    void PhysicalData::setKineticEnergyAtomicVector(const VirialPerMol& vec)
     {
         _kinEnergyVirialTensor.atomic = vec;
     }
@@ -267,172 +163,9 @@ namespace physicalData
      *
      * @param vec
      */
-    void PhysicalData::setKineticEnergyMolecularVector(
-        const linalg::tensor3D& vec
-    )
+    void PhysicalData::setKineticEnergyMolecularVector(const VirialPerMol& vec)
     {
         _kinEnergyVirialTensor.molecular = vec;
-    }
-
-    /**
-     * @brief set the coulomb energy
-     *
-     * @param coulombEnergy
-     */
-    void PhysicalData::setCoulombEnergy(double coulombEnergy)
-    {
-        _coulombEnergy = coulombEnergy;
-    }
-
-    /**
-     * @brief set the non coulomb energy
-     *
-     * @param nonCoulombEnergy
-     */
-    void PhysicalData::setNonCoulombEnergy(double nonCoulombEnergy)
-    {
-        _nonCoulombEnergy = nonCoulombEnergy;
-    }
-
-    /**
-     * @brief set the intra coulomb energy
-     *
-     * @param intraCoulombEnergy
-     */
-    void PhysicalData::setIntraCoulombEnergy(double intraCoulombEnergy)
-    {
-        _intraCoulombEnergy = intraCoulombEnergy;
-    }
-
-    /**
-     * @brief set the intra non coulomb energy
-     *
-     * @param intraNonCoulombEnergy
-     */
-    void PhysicalData::setIntraNonCoulombEnergy(double intraNonCoulombEnergy)
-    {
-        _intraNonCoulombEnergy = intraNonCoulombEnergy;
-    }
-
-    /**
-     * @brief set the bond energy
-     *
-     * @param bondEnergy
-     */
-    void PhysicalData::setBondEnergy(double bondEnergy)
-    {
-        _bondEnergy = bondEnergy;
-    }
-
-    /**
-     * @brief set the angle energy
-     *
-     * @param angleEnergy
-     */
-    void PhysicalData::setAngleEnergy(double angleEnergy)
-    {
-        _angleEnergy = angleEnergy;
-    }
-
-    /**
-     * @brief set the dihedral energy
-     *
-     * @param dihedralEnergy
-     */
-    void PhysicalData::setDihedralEnergy(double dihedralEnergy)
-    {
-        _dihedralEnergy = dihedralEnergy;
-    }
-
-    /**
-     * @brief set the improper energy
-     *
-     * @param improperEnergy
-     */
-    void PhysicalData::setImproperEnergy(double improperEnergy)
-    {
-        _improperEnergy = improperEnergy;
-    }
-
-    /**
-     * @brief set the qm energy
-     *
-     * @param qmEnergy
-     */
-    void PhysicalData::setQMEnergy(double qmEnergy) { _qmEnergy = qmEnergy; }
-
-    /**
-     * @brief set the qm reference energy
-     *
-     * @param qmReferenceEnergy
-     */
-    void PhysicalData::setQMReferenceEnergy(double qmReferenceEnergy)
-    {
-        _qmReferenceEnergy = qmReferenceEnergy;
-    }
-
-    /**
-     * @brief set the number of smoothing molecules
-     *
-     * @param numberSmMol
-     */
-    void PhysicalData::setNumberOfSmoothingMolecules(double numberSmMol)
-    {
-        _numberOfSmoothingMol = numberSmMol;
-    }
-
-    /**
-     * @brief set nose hoover momentum energy
-     *
-     * @param momentumEnergy
-     */
-    void PhysicalData::setNoseHooverMomentumEnergy(double momentumEnergy)
-    {
-        _noseHooverMomentumEnergy = momentumEnergy;
-    }
-
-    /**
-     * @brief set nose hoover friction energy
-     *
-     * @param frictionEnergy
-     */
-    void PhysicalData::setNoseHooverFrictionEnergy(double frictionEnergy)
-    {
-        _noseHooverFrictionEnergy = frictionEnergy;
-    }
-
-    /**
-     * @brief set the lower distance constraints energy
-     *
-     * @param lowerDistanceConstraints
-     */
-    void PhysicalData::setLowerDistanceConstraints(
-        double lowerDistanceConstraints
-    )
-    {
-        _lowerDistanceConstraints = lowerDistanceConstraints;
-    }
-
-    /**
-     * @brief set the upper distance constraints energy
-     *
-     * @param upperDistanceConstraints
-     */
-    void PhysicalData::setUpperDistanceConstraints(
-        double upperDistanceConstraints
-    )
-    {
-        _upperDistanceConstraints = upperDistanceConstraints;
-    }
-
-    /**
-     * @brief set the ring polymer energy
-     *
-     * @param ringPolymerEnergy
-     */
-    void PhysicalData::setRingPolymerEnergy(double ringPolymerEnergy)
-    {
-        _ringPolymerEnergy = ringPolymerEnergy;
     }
 
     /***************************
@@ -442,217 +175,13 @@ namespace physicalData
      ***************************/
 
     /**
-     * @brief get the number of qm atoms
-     *
-     * @return double
-     */
-    double PhysicalData::getNumberOfQMAtoms() const { return _numberOfQMAtoms; }
-
-    /**
-     * @brief get the loop time
-     *
-     * @return double
-     */
-    double PhysicalData::getLoopTime() const { return _loopTime; }
-
-    /**
-     * @brief get the volume
-     *
-     * @return double
-     */
-    double PhysicalData::getVolume() const { return _volume; }
-
-    /**
-     * @brief get the density
-     *
-     * @return double
-     */
-    double PhysicalData::getDensity() const { return _density; }
-
-    /**
-     * @brief get the temperature
-     *
-     * @return const Temperature&
-     */
-    const Temperature& PhysicalData::getTemperature() const
-    {
-        return _temperature;
-    }
-
-    /**
-     * @brief get the pressure
-     *
-     * @return const Pressure&
-     */
-    const Pressure& PhysicalData::getPressure() const { return _pressure; }
-
-    /**
-     * @brief get the coupled pressure
-     *
-     * @return const Pressure&
-     */
-    const Pressure& PhysicalData::getCoupledPressure() const
-    {
-        return _coupledPressure;
-    }
-
-    /**
-     * @brief get the kinetic energy
-     *
-     * @return double
-     */
-    double PhysicalData::getKineticEnergy() const { return _kineticEnergy; }
-
-    /**
-     * @brief get the non coulomb energy
-     *
-     * @return double
-     */
-    double PhysicalData::getNonCoulombEnergy() const
-    {
-        return _nonCoulombEnergy;
-    }
-
-    /**
-     * @brief get the coulomb energy
-     *
-     * @return double
-     */
-    double PhysicalData::getCoulombEnergy() const { return _coulombEnergy; }
-
-    /**
-     * @brief get the intra coulomb energy
-     *
-     * @return double
-     */
-    double PhysicalData::getIntraCoulombEnergy() const
-    {
-        return _intraCoulombEnergy;
-    }
-
-    /**
-     * @brief get the intra non coulomb energy
-     *
-     * @return double
-     */
-    double PhysicalData::getIntraNonCoulombEnergy() const
-    {
-        return _intraNonCoulombEnergy;
-    }
-
-    /**
      * @brief get the intra energy
      *
-     * @return double
+     * @return EnergyPerMol
      */
-    double PhysicalData::getIntraEnergy() const
+    EnergyPerMol PhysicalData::getIntraEnergy() const
     {
         return _intraCoulombEnergy + _intraNonCoulombEnergy;
-    }
-
-    /**
-     * @brief get the bond energy
-     *
-     * @return double
-     */
-    double PhysicalData::getBondEnergy() const { return _bondEnergy; }
-
-    /**
-     * @brief get the angle energy
-     *
-     * @return double
-     */
-    double PhysicalData::getAngleEnergy() const { return _angleEnergy; }
-
-    /**
-     * @brief get the dihedral energy
-     *
-     * @return double
-     */
-    double PhysicalData::getDihedralEnergy() const { return _dihedralEnergy; }
-
-    /**
-     * @brief get the improper energy
-     *
-     * @return double
-     */
-    double PhysicalData::getImproperEnergy() const { return _improperEnergy; }
-
-    /**
-     * @brief get the qm energy
-     *
-     * @return double
-     */
-    double PhysicalData::getQMEnergy() const { return _qmEnergy; }
-
-    /**
-     * @brief get the qm reference energy
-     *
-     * @return double
-     */
-    double PhysicalData::getQMReferenceEnergy() const
-    {
-        return _qmReferenceEnergy;
-    }
-
-    /**
-     * @brief get the number of smoothing molecules
-     *
-     * @return double
-     */
-    double PhysicalData::getNumberOfSmoothingMolecules() const
-    {
-        return _numberOfSmoothingMol;
-    }
-
-    /**
-     * @brief get the nose hoover momentum energy
-     *
-     * @return double
-     */
-    double PhysicalData::getNoseHooverMomentumEnergy() const
-    {
-        return _noseHooverMomentumEnergy;
-    }
-
-    /**
-     * @brief get the nose hoover friction energy
-     *
-     * @return double
-     */
-    double PhysicalData::getNoseHooverFrictionEnergy() const
-    {
-        return _noseHooverFrictionEnergy;
-    }
-
-    /**
-     * @brief get the lower distance constraints energy
-     *
-     * @return double
-     */
-    double PhysicalData::getLowerDistanceConstraints() const
-    {
-        return _lowerDistanceConstraints;
-    }
-
-    /**
-     * @brief get the upper distance constraints energy
-     *
-     * @return double
-     */
-    double PhysicalData::getUpperDistanceConstraints() const
-    {
-        return _upperDistanceConstraints;
-    }
-
-    /**
-     * @brief get the ring polymer energy
-     *
-     * @return double
-     */
-    double PhysicalData::getRingPolymerEnergy() const
-    {
-        return _ringPolymerEnergy;
     }
 
     /**
@@ -660,7 +189,7 @@ namespace physicalData
      *
      * @return linalg::tensor3D
      */
-    linalg::tensor3D PhysicalData::getKinEnergyAtomTensor() const
+    const VirialPerMol& PhysicalData::getKinEnergyAtomTensor() const
     {
         return _kinEnergyVirialTensor.atomic;
     }
@@ -670,7 +199,7 @@ namespace physicalData
      *
      * @return linalg::tensor3D
      */
-    linalg::tensor3D PhysicalData::getKinEnergyMolTensor() const
+    const VirialPerMol& PhysicalData::getKinEnergyMolTensor() const
     {
         return _kinEnergyVirialTensor.molecular;
     }
@@ -681,47 +210,13 @@ namespace physicalData
      * @param virialType - the virial type to get the kinetic energy virial
      * tensor for
      *
-     * @return const linalg::tensor3D&
+     * @return const VirialPerMol&
      */
-    const linalg::tensor3D& PhysicalData::getKinEnergyVirialTensor(
+    const VirialPerMol& PhysicalData::getKinEnergyVirialTensor(
         VirialType virialType
     ) const
     {
         return _kinEnergyVirialTensor.getVirialTensor(virialType);
-    }
-
-    /**
-     * @brief get the virial
-     *
-     * @return linalg::tensor3D
-     */
-    linalg::tensor3D PhysicalData::getVirial() const { return _virial; }
-
-    /**
-     * @brief get the stress tensor
-     *
-     * @return linalg::tensor3D
-     */
-    linalg::tensor3D PhysicalData::getStressTensor() const
-    {
-        return _stressTensor;
-    }
-
-    /**
-     * @brief get the linear momentum
-     *
-     * @return linalg::Vec3D
-     */
-    linalg::Vec3D PhysicalData::getMomentum() const { return _momentum; }
-
-    /**
-     * @brief get the angular momentum
-     *
-     * @return linalg::Vec3D
-     */
-    linalg::Vec3D PhysicalData::getAngularMomentum() const
-    {
-        return _angularMomentum;
     }
 
 }   // namespace physicalData

@@ -22,65 +22,75 @@
 
 #include <gtest/gtest.h>
 
-#include <optional>
 #include <vector>
 
 #include "hybridSettings.hpp"
+#include "units.hpp"
 
 TEST(HybridSettingsTest, InnerRegionCenterRoundTrip)
 {
-    settings::HybridSettings::setInnerRegionCenter({4, 2, 9});
+    HybridSettings hybridSettings;
+    hybridSettings.set_innerRegionCenterByUser({4, 2, 9});
 
-    ASSERT_TRUE(settings::HybridSettings::getInnerRegionCenter().has_value());
     EXPECT_EQ(
-        settings::HybridSettings::getInnerRegionCenter(),
-        std::optional<std::vector<size_t>>({4, 2, 9})
+        hybridSettings.get_innerRegionCenter(),
+        std::vector<size_t>({4, 2, 9})
     );
 }
 
 TEST(HybridSettingsTest, ForcedRegionListsRoundTrip)
 {
-    settings::HybridSettings::setForcedCoreList({1, 3, 5});
-    EXPECT_EQ(
-        settings::HybridSettings::getForcedCoreList(),
-        std::vector<int>({1, 3, 5})
-    );
+    HybridSettings hybridSettings;
+    hybridSettings.set_forcedCoreListByUser({1, 3, 5});
+    EXPECT_EQ(hybridSettings.get_forcedCoreList(), std::vector<int>({1, 3, 5}));
 
-    settings::HybridSettings::setForcedLayerList({7, 9, 11});
+    hybridSettings.set_forcedLayerListByUser({7, 9, 11});
     EXPECT_EQ(
-        settings::HybridSettings::getForcedLayerList(),
+        hybridSettings.get_forcedLayerList(),
         std::vector<int>({7, 9, 11})
     );
 
-    settings::HybridSettings::setForcedOuterList({2, 4, 6});
+    hybridSettings.set_forcedOuterListByUser({2, 4, 6});
     EXPECT_EQ(
-        settings::HybridSettings::getForcedOuterList(),
+        hybridSettings.get_forcedOuterList(),
         std::vector<int>({2, 4, 6})
     );
 }
 
 TEST(HybridSettingsTest, BoolAndRadiusSettingsRoundTrip)
 {
-    settings::HybridSettings::setUseQMCharges(false);
-    EXPECT_FALSE(settings::HybridSettings::getUseQMCharges());
+    HybridSettings hybridSettings;
+    hybridSettings.set_useQMChargesByUser(false);
+    EXPECT_FALSE(hybridSettings.get_useQMCharges());
 
-    settings::HybridSettings::setUseQMCharges(true);
-    EXPECT_TRUE(settings::HybridSettings::getUseQMCharges());
+    hybridSettings.set_useQMChargesByUser(true);
+    EXPECT_TRUE(hybridSettings.get_useQMCharges());
 
-    settings::HybridSettings::setCoreRadius(2.5);
-    EXPECT_DOUBLE_EQ(settings::HybridSettings::getCoreRadius(), 2.5);
-
-    settings::HybridSettings::setLayerRadius(6.75);
-    EXPECT_DOUBLE_EQ(settings::HybridSettings::getLayerRadius(), 6.75);
-
-    settings::HybridSettings::setSmoothingRegionThickness(1.25);
+    hybridSettings.set_coreRadiusByUser(2.5 * angstrom);
     EXPECT_DOUBLE_EQ(
-        settings::HybridSettings::getSmoothingRegionThickness(),
+        hybridSettings.get_coreRadius().numerical_value_in(angstrom),
+        2.5
+    );
+
+    hybridSettings.set_layerRadiusByUser(6.75 * angstrom);
+    EXPECT_DOUBLE_EQ(
+        hybridSettings.get_layerRadius().numerical_value_in(angstrom),
+        6.75
+    );
+
+    hybridSettings.set_smoothingRegionThicknessByUser(1.25 * angstrom);
+    EXPECT_DOUBLE_EQ(
+        hybridSettings.get_smoothingRegionThickness().numerical_value_in(
+            angstrom
+        ),
         1.25
     );
 
-    settings::HybridSettings::setPointChargeThickness(4.5);
-    EXPECT_DOUBLE_EQ(settings::HybridSettings::getPointChargeThickness(), 4.5);
+    hybridSettings.set_pointChargeThicknessByUser(4.5 * angstrom);
+    EXPECT_DOUBLE_EQ(
+        hybridSettings.get_pointChargeThickness().numerical_value_in(angstrom),
+        4.5
+    );
 }
 
 TEST(HybridSettingsTest, EnumSettingsRoundTrip)
@@ -88,18 +98,19 @@ TEST(HybridSettingsTest, EnumSettingsRoundTrip)
     using enum SmoothingMethod;
     using enum QMForceDist;
 
-    settings::HybridSettings::setSmoothingMethod(HOTSPOT);
-    EXPECT_EQ(settings::HybridSettings::getSmoothingMethod(), HOTSPOT);
+    HybridSettings hybridSettings;
+    hybridSettings.set_smoothingByUser(HOTSPOT);
+    EXPECT_EQ(hybridSettings.get_smoothing(), HOTSPOT);
 
-    settings::HybridSettings::setSmoothingMethod(EXACT);
-    EXPECT_EQ(settings::HybridSettings::getSmoothingMethod(), EXACT);
+    hybridSettings.set_smoothingByUser(EXACT);
+    EXPECT_EQ(hybridSettings.get_smoothing(), EXACT);
 
-    settings::HybridSettings::setQMForceDist(EQUAL);
-    EXPECT_EQ(settings::HybridSettings::getQMForceDist(), EQUAL);
+    hybridSettings.set_qmForceDistByUser(EQUAL);
+    EXPECT_EQ(hybridSettings.get_qmForceDist(), EQUAL);
 
-    settings::HybridSettings::setQMForceDist(RANDOM);
-    EXPECT_EQ(settings::HybridSettings::getQMForceDist(), RANDOM);
+    hybridSettings.set_qmForceDistByUser(RANDOM);
+    EXPECT_EQ(hybridSettings.get_qmForceDist(), RANDOM);
 
-    settings::HybridSettings::setQMForceDist(DISTANCE_WEIGHTED);
-    EXPECT_EQ(settings::HybridSettings::getQMForceDist(), DISTANCE_WEIGHTED);
+    hybridSettings.set_qmForceDistByUser(DISTANCE_WEIGHTED);
+    EXPECT_EQ(hybridSettings.get_qmForceDist(), DISTANCE_WEIGHTED);
 }

@@ -43,7 +43,23 @@ ast_check_enabled_ids = [
     "enforceTypenameOverClass",
     "enforceSystemHeaderLibs",
     "enforceCppOnlyInclude",
+    "noForbiddenInclude",
+    "noMaybeUnusedParam",
+    "noVoidPointerParam",
+    "preferMstdCopyMoveMacros",
+    "noConstValueParam",
+    "noInClassMemberDefinition",
+    "maxAnonymousNamespaceSize",
+    "noTrivialTypeAlias",
+    "noUnitAlias",
+    "noSingleUseConstexpr",
+    "noPlainDoubleQuantity",
+    "consistentGetterPrefix",
 ]
+
+[cpp.forbidden_spellings]
+cutOff = { replacement = "cutoff", within_words = true }
+CutOff = { replacement = "Cutoff", within_words = true }
 
 # Per-check configuration — one sub-table per check id.
 # The paramNameForType check has NO built-in defaults, so you must
@@ -64,11 +80,16 @@ excluded_macros = [
     "TEST",
     "TEST_F",
     "MSTD_RAII_NO_MOVE",
+    "MSTD_NO_COPY",
+    "MSTD_NO_MOVE",
 ]
 
 [cpp.ast_check_config.includeIwyuPragmaOnly]
 allowed_pragmas = ["export", "keep"]
-pragma_required_reasons = { keep = "-- for template specialization" }
+pragma_required_reasons = { keep = [
+    "-- for template specialization",
+    "-- for dummy file",
+] }
 
 [cpp.ast_check_config.enforceSystemHeaderLibs]
 libs = ["mstd"]
@@ -76,3 +97,26 @@ libs = ["mstd"]
 [cpp.ast_check_config.enforceCppOnlyInclude]
 libs = ["units.hpp"]
 exclude_paths = ["tests/", "benchmarks/"]
+extensions = ["hpp", "h", "tpp"]
+
+[cpp.ast_check_config.noForbiddenInclude]
+libs = ["mp-units"]
+
+[cpp.ast_check_config.maxAnonymousNamespaceSize]
+exclude_paths = ["tests/", "benchmarks/"]
+
+[cpp.ast_check_config.noUnitAlias]
+# defines the project's unit names
+exclude_paths = ["include/utilities/units.hpp"]
+
+[cpp.ast_check_config.noTrivialTypeAlias]
+# callable types keep their alias
+allowed_names = [
+    "input::InputFileParser::ParseFunc",
+    "utilities::SerialWorker::Task",
+    "perfAllocBegin::Begin",
+]
+
+[cpp.ast_check_config.noPlainDoubleQuantity]
+# dihedral multiplicity; J-coupling force constant has no unit until #904
+allowed_names = ["frequency", "forceConstant", "_forceConstant"]

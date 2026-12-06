@@ -25,9 +25,10 @@
 
 #include <cstddef>
 #include <fstream>
+#include <mstd/utils.hpp>
+#include <mstd/utils/members.hpp>
 #include <string>
 #include <string_view>
-#include <utility>
 
 struct TestOutputUtils;   // Friend test class
 
@@ -46,17 +47,13 @@ namespace out
         std::ofstream _fp;
 
        public:
-        explicit Output(std::string filename) : _fileName(std::move(filename))
-        {
-        }
-        ~Output() { close(); }
-        Output(const Output &)                = delete;
-        Output &operator=(const Output &)     = delete;
+        explicit Output(std::string filename);
+        ~Output();
+        MSTD_NO_COPY(Output);
         Output(Output &&) noexcept            = default;
         Output &operator=(Output &&) noexcept = default;
 
         void close();
-        void setFilename(const std::string_view &, bool overwriteOutputFiles);
 
         friend struct ::TestOutputUtils;
 
@@ -80,10 +77,10 @@ namespace out
         );
 
         [[nodiscard]]
-        std::ofstream &_getFilePointer()
-        {
-            return _fp;
-        }
+        std::ofstream &_getFilePointerAndOpen();
+
+        [[nodiscard]]
+        bool _isOpen() const;
     };
 
 }   // namespace out

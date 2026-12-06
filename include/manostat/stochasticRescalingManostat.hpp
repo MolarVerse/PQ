@@ -23,6 +23,7 @@
 #ifndef MANOSTAT__STOCHASTIC_RESCALING_MANOSTAT_HPP
 #define MANOSTAT__STOCHASTIC_RESCALING_MANOSTAT_HPP
 
+#include "generalSettings.hpp"
 #include "manostat.hpp"
 #include "randomNumberGenerator.hpp"
 #include "unit_types.hpp"
@@ -38,17 +39,28 @@ namespace manostat
     class StochasticRescalingManostat : public Manostat
     {
        private:
-        rng::RandomNumberGenerator _randomNumberGenerator;
+        rng::RandomNumberGenerator _rng;
 
        public:
-        using Manostat::Manostat;
+        StochasticRescalingManostat(
+            const ManostatSettings &settings,
+            const GeneralSettings  &generalSettings
+        );
 
         void applyManostat(
             molsys::SimulationBox      &simulationBox,
-            physicalData::PhysicalData &physicalData
+            physicalData::PhysicalData &physicalData,
+            const Temperature          &targetTemperature,
+            const Time                 &timeStep,
+            const Distance             &coulombRadiusCutoff
         ) override;
 
-        [[nodiscard]] virtual QuantityTensor3D calculateMu(double);
+        [[nodiscard]] virtual QuantityTensor3D calculateMu(
+
+            const Volume      &volume,
+            const Temperature &targetTemperature,
+            const Time        &timeStep
+        );
 
        protected:
         [[nodiscard]]
@@ -71,7 +83,11 @@ namespace manostat
         using StochasticRescalingManostat::StochasticRescalingManostat;
 
         [[nodiscard]]
-        QuantityTensor3D calculateMu(double volume) override;
+        QuantityTensor3D calculateMu(
+            const Volume      &volume,
+            const Temperature &targetTemperature,
+            const Time        &timeStep
+        ) override;
     };
 
     /**
@@ -88,7 +104,11 @@ namespace manostat
         using StochasticRescalingManostat::StochasticRescalingManostat;
 
         [[nodiscard]]
-        QuantityTensor3D calculateMu(double volume) override;
+        QuantityTensor3D calculateMu(
+            const Volume      &volume,
+            const Temperature &targetTemperature,
+            const Time        &timeStep
+        ) override;
     };
 
     /**
@@ -105,7 +125,11 @@ namespace manostat
         using StochasticRescalingManostat::StochasticRescalingManostat;
 
         [[nodiscard]]
-        QuantityTensor3D calculateMu(double volume) override;
+        QuantityTensor3D calculateMu(
+            const Volume      &volume,
+            const Temperature &targetTemperature,
+            const Time        &timeStep
+        ) override;
     };
 
 }   // namespace manostat

@@ -47,7 +47,7 @@ TEST_F(TestTopologyReader, isNeeded)
     EXPECT_TRUE(input::topology::isNeeded(settings));
 
     settings.constraintSettings.deactivateShakeByUser();
-    settings.forceFieldSettings.setTypeByUser(ForceFieldType::ON);
+    settings.forceFieldSettings.set_typeByUser(ForceFieldType::ON);
     EXPECT_TRUE(input::topology::isNeeded(settings));
 }
 
@@ -73,18 +73,21 @@ TEST_F(TestTopologyReader, determineSection)
  */
 TEST_F(TestTopologyReader, read)
 {
-    EXPECT_NO_THROW(_topologyReader->read());
+    EXPECT_NO_THROW(_topologyReader->read(*_data));
 
     _settings.constraintSettings.activateShakeByUser();
-    _topologyReader = std::make_unique<input::topology::TopologyReader>(
-        _settings.fileSettings.getTopologyFileName(),
-        *_engine
+    const auto topologyReader = input::topology::TopologyReader(
+        _settings.fileSettings.get_topologyFile()
     );
-    EXPECT_NO_THROW(_topologyReader->read());
+    EXPECT_NO_THROW(_topologyReader->read(*_data));
 
     _settings.fileSettings = FileSettings{};
     EXPECT_THROW_MSG(
-        input::topology::readTopologyFile(*_engine),
+        input::topology::readTopologyFile(
+            _settings,
+            *_data,
+            _engine->getLogOutput()
+        ),
         exc::InputFileException,
         "Topology file needed for requested simulation setup"
     );
@@ -97,6 +100,10 @@ TEST_F(TestTopologyReader, read)
  */
 TEST_F(TestTopologyReader, readTopologyFile)
 {
-    _settings.fileSettings.setTopologyFileNameByUser("topology.top");
-    input::topology::readTopologyFile(*_engine);
+    _settings.fileSettings.set_topologyFileByUser("topology.top");
+    input::topology::readTopologyFile(
+        _settings,
+        *_data,
+        _engine->getLogOutput()
+    );
 }

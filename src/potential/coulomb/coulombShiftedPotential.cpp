@@ -22,7 +22,7 @@
 
 #include "coulombShiftedPotential.hpp"
 
-#include "constants/internalConversionFactors.hpp"
+#include "units.hpp"
 
 namespace pot
 {
@@ -33,22 +33,20 @@ namespace pot
      * @param chargeProduct
      * @return std::pair<double, double>
      */
-    std::pair<double, double> CoulombShiftedPotential::calculate(
-        double distance,
-        double chargeProduct
+    std::pair<EnergyPerMol, Force> CoulombShiftedPotential::calculate(
+        const Distance&      distance,
+        const ChargeSquared& chargeProduct
     ) const
     {
-        const auto prefactor           = chargeProduct * COULOMB_PREFACTOR;
-        const auto dInv                = 1 / distance;
-        const auto deltaCutOff         = _coulombRadiusCutOff - distance;
-        const auto forceCutOffIntegral = _coulombForceCutOff * deltaCutOff;
+        const auto dInv                = 1.0 / distance;
+        const auto deltaCutoff         = _get_cutoff() - distance;
+        const auto forceCutoffIntegral = _get_forceCutoff() * deltaCutoff;
 
-        auto energy = dInv - _coulombEnergyCutOff - forceCutOffIntegral;
-        auto force  = (dInv * dInv) - _coulombForceCutOff;
+        auto energy = dInv - _get_energyCutoff() - forceCutoffIntegral;
+        auto force  = (dInv * dInv) - _get_forceCutoff();
 
-        energy *= prefactor;
-        force  *= prefactor;
+        const auto prefactor = chargeProduct * coulomb_prefactor;
 
-        return {energy, force};
+        return {energy * prefactor, force * prefactor};
     }
 }   // namespace pot

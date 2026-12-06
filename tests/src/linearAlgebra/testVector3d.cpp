@@ -28,6 +28,7 @@
 #include <iostream>
 #include <limits>
 #include <mstd/units.hpp>
+#include <mstd/utils.hpp>
 #include <string>
 
 #include "staticMatrix.hpp"
@@ -47,23 +48,30 @@ namespace
         alignas(T) std::array<std::byte, sizeof(T)> bytes{};
         T *object = _construct(bytes);
 
-        ~PoisonedStorage() { object->~T(); }
+        ~PoisonedStorage();
 
-        PoisonedStorage()                                   = default;
-        PoisonedStorage(const PoisonedStorage &)            = delete;
-        PoisonedStorage &operator=(const PoisonedStorage &) = delete;
-        PoisonedStorage(PoisonedStorage &&)                 = delete;
-        PoisonedStorage &operator=(PoisonedStorage &&)      = delete;
+        PoisonedStorage() = default;
+        MSTD_NO_COPY(PoisonedStorage);
+        MSTD_NO_MOVE(PoisonedStorage);
 
        private:
-        static T *_construct(std::array<std::byte, sizeof(T)> &storage)
-        {
-            storage.fill(std::byte{0xFF});
-            // default initialisation on purpose: `T()` would zero a class
-            // whose constructor is defaulted
-            return new (storage.data()) T;
-        }
+        static T *_construct(std::array<std::byte, sizeof(T)> &storage);
     };
+
+    template <typename T>
+    PoisonedStorage<T>::~PoisonedStorage()
+    {
+        object->~T();
+    }
+
+    template <typename T>
+    T *PoisonedStorage<T>::_construct(std::array<std::byte, sizeof(T)> &storage)
+    {
+        storage.fill(std::byte{0xFF});
+        // default initialisation on purpose: `T()` would zero a class
+        // whose constructor is defaulted
+        return new (storage.data()) T;
+    }
 }   // namespace
 
 /**
@@ -482,15 +490,15 @@ TEST(TestVector3d, minimum)
 {
     const auto vec1 = linalg::Vec3D(0.0, 1.0, 2.0);
 
-    EXPECT_EQ(minimum(vec1), 0.0);
+    EXPECT_EQ(min(vec1), 0.0);
 
     const auto vec2 = linalg::Vec3Di(0, 1, 2);
 
-    EXPECT_EQ(minimum(vec2), 0);
+    EXPECT_EQ(min(vec2), 0);
 
     const auto vec3 = linalg::Vec3Dul(0, 1, 2);
 
-    EXPECT_EQ(minimum(vec3), 0);
+    EXPECT_EQ(min(vec3), 0);
 }
 
 /**
@@ -501,15 +509,15 @@ TEST(TestVector3d, maximum)
 {
     const auto vec1 = linalg::Vec3D(0.0, 1.0, 2.0);
 
-    EXPECT_EQ(maximum(vec1), 2.0);
+    EXPECT_EQ(max(vec1), 2.0);
 
     const auto vec2 = linalg::Vec3Di(0, 1, 2);
 
-    EXPECT_EQ(maximum(vec2), 2);
+    EXPECT_EQ(max(vec2), 2);
 
     const auto vec3 = linalg::Vec3Dul(0, 1, 2);
 
-    EXPECT_EQ(maximum(vec3), 2);
+    EXPECT_EQ(max(vec3), 2);
 }
 
 /**

@@ -28,6 +28,7 @@
 #include "exceptions.hpp"
 #include "shakeSection.hpp"
 #include "throwWithMessage.hpp"
+#include "units.hpp"
 
 /**
  * @brief tests full process function
@@ -54,13 +55,13 @@ TEST_F(TestTopologySection, processShakeSection)
     shakeSection.setFp(&file);
     size_t lineNumber = 1;
 
-    EXPECT_NO_THROW(shakeSection.process(lineElements, *_engine, lineNumber));
-    const auto& constraints = _engine->getConstraints();
+    EXPECT_NO_THROW(shakeSection.process(lineElements, lineNumber, *_data));
+    const auto& constraints = _engine->get_constraints();
 
-    EXPECT_EQ(constraints->getBondConstraints().size(), 2);
+    EXPECT_EQ(constraints.getBondConstraints().size(), 2);
 
-    const auto& bondConstraints = constraints->getBondConstraints();
-    const auto& simBox          = _engine->getSimulationBox();
+    const auto& bondConstraints = constraints.getBondConstraints();
+    const auto& simBox          = _engine->get_simulationBox();
 
     EXPECT_EQ(
         bondConstraints[0].get_molecules()[0],
@@ -72,7 +73,7 @@ TEST_F(TestTopologySection, processShakeSection)
     );
     EXPECT_EQ(bondConstraints[0].get_atomIndices()[0], AtomIndex{0});
     EXPECT_EQ(bondConstraints[0].get_atomIndices()[1], AtomIndex{0});
-    EXPECT_EQ(bondConstraints[0].getTargetBondLength(), 1.0);
+    EXPECT_EQ(bondConstraints[0].getTargetBondLength(), 1.0 * angstrom);
 
     EXPECT_EQ(
         bondConstraints[1].get_molecules()[0],
@@ -84,7 +85,7 @@ TEST_F(TestTopologySection, processShakeSection)
     );
     EXPECT_EQ(bondConstraints[1].get_atomIndices()[0], AtomIndex{0});
     EXPECT_EQ(bondConstraints[1].get_atomIndices()[1], AtomIndex{1});
-    EXPECT_EQ(bondConstraints[1].getTargetBondLength(), 1.2);
+    EXPECT_EQ(bondConstraints[1].getTargetBondLength(), 1.2 * angstrom);
 
     EXPECT_EQ(lineNumber, 5);
 }
@@ -112,7 +113,7 @@ TEST_F(TestTopologySection, processShakeSectionIncorrectNumberOfElements)
 
     size_t lineNumber = 0;
     EXPECT_THROW_MSG(
-        shakeSection.process(lineElements, *_engine, lineNumber),
+        shakeSection.process(lineElements, lineNumber, *_data),
         exc::TopologyException,
         "Wrong number of arguments in topology file shake section at line 0 - "
         "number of elements has to be 3 or 4!"
@@ -141,7 +142,7 @@ TEST_F(TestTopologySection, processShakeSectionSameAtomTwice)
     shakeSection.setFp(&file);
     size_t lineNumber = 0;
     EXPECT_THROW_MSG(
-        shakeSection.process(lineElements, *_engine, lineNumber),
+        shakeSection.process(lineElements, lineNumber, *_data),
         exc::TopologyException,
         "Topology file shake section at line 0 - atoms cannot be the same!"
     );
@@ -173,7 +174,7 @@ TEST_F(TestTopologySection, processShakeSectionMissingEnd)
     size_t lineNumber = 0;
 
     EXPECT_THROW_MSG(
-        shakeSection.process(lineElements, *_engine, lineNumber),
+        shakeSection.process(lineElements, lineNumber, *_data),
         exc::TopologyException,
         "Topology file shake section at line 4 - no end of section found!"
     );

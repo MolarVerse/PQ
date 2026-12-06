@@ -24,16 +24,10 @@
 
 #include <chrono>
 
-#include "constants/conversionFactors.hpp"
+#include "units.hpp"
 
 namespace timings
 {
-
-    using Time = std::chrono::time_point<std::chrono::high_resolution_clock>;
-    using Duration = std::chrono::duration<double>;
-
-    using ms = std::chrono::milliseconds;
-    using ns = std::chrono::nanoseconds;
 
     /**
      * @brief Timings struct to store timing information
@@ -41,10 +35,13 @@ namespace timings
      */
     struct TimingsSection::Timings
     {
-        Time     start;
-        Time     end;
-        Duration totalTime    = Duration::zero();
-        Duration lastStepTime = Duration::zero();
+        std::chrono::high_resolution_clock::time_point start;
+        std::chrono::high_resolution_clock::time_point end;
+
+        std::chrono::duration<double> totalTime =
+            std::chrono::duration<double>::zero();
+        std::chrono::duration<double> lastStepTime =
+            std::chrono::duration<double>::zero();
     };
 
     /**
@@ -117,34 +114,34 @@ namespace timings
      * @brief calculates the elapsed time in ms
      *
      */
-    double TimingsSection::calculateElapsedTime() const
+    Time TimingsSection::calculateElapsedTime() const
     {
-        return static_cast<double>(duration_cast<ns>(_time->totalTime).count()
-               ) *
-               NS_TO_MS;
+        return duration_cast<std::chrono::nanoseconds>(_time->totalTime)
+                   .count() *
+               ns;
     }
 
-    double TimingsSection::calculateAverageLoopTime() const
+    /**
+     * @brief calculates the average loop time in ms
+     *
+     */
+    Time TimingsSection::calculateAverageLoopTime() const
     {
         auto time =
-            static_cast<double>(duration_cast<ns>(_time->totalTime).count());
+            duration_cast<std::chrono::nanoseconds>(_time->totalTime).count();
 
-        time = time * NS_TO_S / static_cast<double>(_steps);
-
-        return time;
+        return time * ns / static_cast<double>(_steps);
     }
 
     /**
      * @brief calculates the loop time in s
      *
      */
-    double TimingsSection::calculateLoopTime() const
+    Time TimingsSection::calculateLoopTime() const
     {
-        auto time =
-            static_cast<double>(duration_cast<ns>(_time->lastStepTime).count());
-        time = time * NS_TO_S;
-
-        return time;
+        auto time = duration_cast<std::chrono::nanoseconds>(_time->lastStepTime)
+                        .count();
+        return time * ns;
     }
 
     /**

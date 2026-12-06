@@ -22,8 +22,6 @@
 
 #include "intraNonBondedMap.hpp"
 
-#include <cstdlib>
-
 #include "coulombPotential.hpp"
 #include "nonCoulombPotential.hpp"
 #include "physicalData.hpp"
@@ -55,36 +53,35 @@ namespace intraNonBonded
      * @param nonCoulombPotential
      * @param simulationBox
      * @param physicalData
+     * @param potentialSettings Reference to the PotentialSettings object used
+     * to configure interaction cutoffs and other potential-related parameters
      */
     void IntraNonBondedMap::calculate(
         const pot::CoulombPotential *coulombPotential,
         pot::NonCoulombPotential    *nonCoulombPotential,
         const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData
+        physicalData::PhysicalData  &physicalData,
+        const PotentialSettings     &potentialSettings
     ) const
     {
-        auto        coulombEnergy    = 0.0;
-        auto        nonCoulombEnergy = 0.0;
+        auto        coulombEnergy    = EnergyPerMol::zero();
+        auto        nonCoulombEnergy = EnergyPerMol::zero();
         const auto &box              = simulationBox.getBoxDimensions();
 
-        const auto nAtomIndices =
-            _intraNonBondedContainer->getAtomIndices().size();
+        const auto &partners = _intraNonBondedContainer->getPartners();
 
-        for (size_t atomIndex1 = 0; atomIndex1 < nAtomIndices; ++atomIndex1)
+        for (size_t atomIndex1 = 0; atomIndex1 < partners.size(); ++atomIndex1)
         {
-            const auto atomIndices =
-                _intraNonBondedContainer->getAtomIndices()[atomIndex1];
-
-            for (const auto atomIndice : atomIndices)
+            for (const auto &partner : partners[atomIndex1])
             {
                 const auto [coulombEnergyTemp, nonCoulombEnergyTemp] =
                     calculateSingleInteraction(
                         AtomIndex{atomIndex1},
-                        atomIndice,
+                        partner,
                         box,
-                        physicalData,
                         coulombPotential,
-                        nonCoulombPotential
+                        nonCoulombPotential,
+                        potentialSettings
                     );
 
                 coulombEnergy    += coulombEnergyTemp;
@@ -101,43 +98,46 @@ namespace intraNonBonded
      * pair within a single molecule
      *
      * @param atomIdx1
-     * @param atomIdx2AsInt
+     * @param partner partner atom and its 1-4 flag
      * @param box
      * @param coulPot
      * @param nonCoulPot
-     * @return std::pair<double, double> - the coulomb and non-coulomb energy
-     * for the interaction
+     * @param potentialSettings Reference to the PotentialSettings object used
+     * to configure interaction cutoffs and other potential-related parameters
+     *
+     * @return std::pair<EnergyPerMol, EnergyPerMol> - the coulomb and
+     * non-coulomb energy for the interaction
      */
-    std::pair<double, double> IntraNonBondedMap::calculateSingleInteraction(
-        AtomIndex            atomIdx1,
-        int                  atomIdx2AsInt,
-        const linalg::Vec3D &box,
-        physicalData::PhysicalData & /*physicalData*/,
-        const pot::CoulombPotential *coulPot,
-        pot::NonCoulombPotential    *nonCoulPot
-    ) const
+    std::pair<EnergyPerMol, EnergyPerMol> IntraNonBondedMap::
+        calculateSingleInteraction(
+            AtomIndex                    atomIdx1,
+            const IntraNonBondedPartner &partner,
+            const Pos3D                 &box,
+            const pot::CoulombPotential *coulPot,
+            pot::NonCoulombPotential    *nonCoulPot,
+            const PotentialSettings     &potentialSettings
+        ) const
     {
         if (!_molecule->isActive())
-            return {0.0, 0.0};
+            return {EnergyPerMol::zero(), EnergyPerMol::zero()};
 
-        auto coulombEnergy    = 0.0;
-        auto nonCoulombEnergy = 0.0;
+        auto coulombEnergy    = EnergyPerMol::zero();
+        auto nonCoulombEnergy = EnergyPerMol::zero();
 
-        const auto atomIdx2 =
-            AtomIndex{static_cast<size_t>(::abs(atomIdx2AsInt))};
-        const bool scale = atomIdx2AsInt < 0;
+        const auto atomIdx2 = partner.atomIndex;
+        const bool scale    = partner.isScaled14;
 
         const auto &pos1 = _molecule->getAtomPosition(atomIdx1);
         const auto &pos2 = _molecule->getAtomPosition(atomIdx2);
 
-        auto       dPos = pos1 - pos2;
+        auto       dPos = (pos1 - pos2);
         const auto txyz = -box * round(dPos / box);
         // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/911
 
         dPos                += txyz;
         const auto distance  = norm(dPos);
 
-        if (distance < pot::CoulombPotential::getCoulombRadiusCutOff())
+        if (distance < potentialSettings.get_coulombRadiusCutoff())
         {
             const auto charge1 = _molecule->getPartialCharge(atomIdx1);
             const auto charge2 = _molecule->getPartialCharge(atomIdx2);
@@ -148,10 +148,9 @@ namespace intraNonBonded
 
             if (scale)
             {
-                const auto scaling =
-                    settings::PotentialSettings::getScale14Coulomb();
-                energy *= scaling;
-                force  *= scaling;
+                const auto scaling  = potentialSettings.get_scale14Coulomb();
+                energy             *= scaling;
+                force              *= scaling;
             }
             coulombEnergy = energy;
 
@@ -184,8 +183,7 @@ namespace intraNonBonded
 
                 if (scale)
                 {
-                    const auto scaling =
-                        settings::PotentialSettings::getScale14VDW();
+                    const auto scaling     = potentialSettings.get_scale14VDW();
                     nonCoulombEnergyLocal *= scaling;
                     nonCoulombForce       *= scaling;
                 }
@@ -194,9 +192,7 @@ namespace intraNonBonded
                 force            += nonCoulombForce;
             }
 
-            force /= distance;
-
-            const auto forcexyz = force * dPos;
+            const auto forcexyz = force * dPos / distance;
 
             const auto shiftForcexyz = forcexyz * txyz;
 
@@ -236,13 +232,14 @@ namespace intraNonBonded
     }
 
     /**
-     * @brief get the atom indices of the IntraNonBondedContainer object
+     * @brief get the partner atoms of the IntraNonBondedContainer object
      *
-     * @return std::vector<std::vector<int>>
+     * @return const std::vector<IntraNonBondedPartners>&
      */
-    std::vector<std::vector<int>> IntraNonBondedMap::getAtomIndices() const
+    const std::vector<IntraNonBondedPartners> &IntraNonBondedMap::getPartners(
+    ) const
     {
-        return _intraNonBondedContainer->getAtomIndices();
+        return _intraNonBondedContainer->getPartners();
     }
 
 }   // namespace intraNonBonded

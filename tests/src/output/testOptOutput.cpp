@@ -29,27 +29,33 @@
 #include "optOutput.hpp"
 #include "steepestDescent.hpp"
 #include "testOutputBase.hpp"
+#include "units.hpp"
 
 TEST(TestOptOutput, writeProducesStepAndAllConvergenceColumns)
 {
     const std::string path = "default.opt.test";
 
     out::OptOutput out(path);
-    out.setFilename(path, false);
 
-    opt::SteepestDescent opt(1U);
+    opt::SteepestDescent opt;
     opt::Convergence     conv(
         true,
         true,
         true,
         1.0e-4,
-        1.0e-4,
-        1.0e-3,
-        1.0e-3,
+        1.0e-4 * kcal_per_mol,
+        1.0e-3 * kcal_per_mol / angstrom,
+        1.0e-3 * kcal_per_mol / angstrom,
         ConvStrategy::RIGOROUS
     );
-    conv.calcEnergyConvergence(1.0, 1.0 + 1.0e-5);
-    conv.calcForceConvergence(1.0e-5, 2.0e-5);
+    conv.calcEnergyConvergence(
+        1.0 * kcal_per_mol,
+        1.0 * kcal_per_mol + 1.0e-5 * kcal_per_mol
+    );
+    conv.calcForceConvergence(
+        1.0e-5 * kcal_per_mol / angstrom,
+        2.0e-5 * kcal_per_mol / angstrom
+    );
     opt.setConvergence(conv);
 
     out.write(42, opt);
@@ -68,21 +74,26 @@ TEST(TestOptOutput, writeAbsoluteStrategyZeroesOutRelativeFlag)
     const std::string path = "default.opt.test";
 
     out::OptOutput out(path);
-    out.setFilename(path, false);
 
-    opt::SteepestDescent opt(1U);
+    opt::SteepestDescent opt;
     opt::Convergence     conv(
         true,
         true,
         true,
         1.0e-4,
-        1.0e-4,
-        1.0e-3,
-        1.0e-3,
+        1.0e-4 * kcal_per_mol,
+        1.0e-3 * kcal_per_mol / angstrom,
+        1.0e-3 * kcal_per_mol / angstrom,
         ConvStrategy::ABSOLUTE
     );
-    conv.calcEnergyConvergence(1.0, 1.0 + 1.0e-5);
-    conv.calcForceConvergence(1.0e-5, 1.0e-5);
+    conv.calcEnergyConvergence(
+        1.0 * kcal_per_mol,
+        1.0 * kcal_per_mol + 1.0e-5 * kcal_per_mol
+    );
+    conv.calcForceConvergence(
+        1.0e-5 * kcal_per_mol / angstrom,
+        1.0e-5 * kcal_per_mol / angstrom
+    );
     opt.setConvergence(conv);
 
     out.write(1, opt);
@@ -101,21 +112,26 @@ TEST(TestOptOutput, writeRelativeStrategyZeroesOutAbsoluteFlag)
     const std::string path = "default.opt.test";
 
     out::OptOutput out(path);
-    out.setFilename(path, false);
 
-    opt::SteepestDescent opt(1U);
+    opt::SteepestDescent opt;
     opt::Convergence     conv(
         true,
         true,
         true,
         1.0e-4,
-        1.0e-4,
-        1.0e-3,
-        1.0e-3,
+        1.0e-4 * kcal_per_mol,
+        1.0e-3 * kcal_per_mol / angstrom,
+        1.0e-3 * kcal_per_mol / angstrom,
         ConvStrategy::RELATIVE
     );
-    conv.calcEnergyConvergence(1.0, 1.0 + 1.0e-5);
-    conv.calcForceConvergence(1.0e-5, 1.0e-5);
+    conv.calcEnergyConvergence(
+        1.0 * kcal_per_mol,
+        1.0 * kcal_per_mol + 1.0e-5 * kcal_per_mol
+    );
+    conv.calcForceConvergence(
+        1.0e-5 * kcal_per_mol / angstrom,
+        1.0e-5 * kcal_per_mol / angstrom
+    );
     opt.setConvergence(conv);
 
     out.write(1, opt);
@@ -132,20 +148,22 @@ TEST(TestOptOutput, writeRespectsDisabledEnergyConv)
     const std::string path = "default.opt.test";
 
     out::OptOutput out(path);
-    out.setFilename(path, false);
 
-    opt::SteepestDescent opt(1U);
+    opt::SteepestDescent opt;
     opt::Convergence     conv(
         false,   // energy disabled
         true,
         true,
         1.0e-4,
-        1.0e-4,
-        1.0e-3,
-        1.0e-3,
+        1.0e-4 * kcal_per_mol,
+        1.0e-3 * kcal_per_mol / angstrom,
+        1.0e-3 * kcal_per_mol / angstrom,
         ConvStrategy::RIGOROUS
     );
-    conv.calcForceConvergence(1.0e-5, 1.0e-5);
+    conv.calcForceConvergence(
+        1.0e-5 * kcal_per_mol / angstrom,
+        1.0e-5 * kcal_per_mol / angstrom
+    );
     opt.setConvergence(conv);
 
     out.write(1, opt);

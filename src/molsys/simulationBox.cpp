@@ -26,13 +26,13 @@
 #include <format>
 #include <numeric>
 
-#include "constants.hpp"
 #include "exceptions.hpp"
-#include "generalSettings.hpp"
 #include "orthorhombicBox.hpp"
-#include "potentialSettings.hpp"
 #include "randomNumberGenerator.hpp"
 #include "stlVector.hpp"
+#include "unit_types.hpp"
+#include "units.hpp"
+#include "vector3d/vector3dClass.hpp"
 
 namespace molsys
 {
@@ -105,33 +105,6 @@ namespace molsys
             return *molecule;
 
         return std::nullopt;
-    }
-
-    /**
-     * @brief adds all atomIndices to _innerRegionCenterAtomIndices vector
-     *
-     * @param atomIndices
-     *
-     * @throw exc::UserInputException if atom index out of range
-     */
-    void SimulationBox::addInnerRegionCenterAtoms(
-        const std::vector<size_t>& atomIndices
-    )
-    {
-        for (const auto index : atomIndices)
-        {
-            if (index >= _atoms.size())
-            {
-                throw exc::UserInputException(
-                    std::format(
-                        "Inner region center atom index {} out of range",
-                        index
-                    )
-                );
-            }
-        }
-
-        _innerRegionCenterAtomIndices = atomIndices;
     }
 
     /**
@@ -287,6 +260,30 @@ namespace molsys
      *
      * @throw exc::RstFileException if molecule type not found
      */
+    const MoleculeType& SimulationBox::findMoleculeType(MolType molType) const
+    {
+        auto isMoleculeType = [molType](const auto& mol)
+        { return mol.getMoltype() == molType; };
+
+        const auto molecule =
+            std::ranges::find_if(_moleculeTypes, isMoleculeType);
+
+        if (molecule != _moleculeTypes.end())
+            return *molecule;
+
+        throw exc::RstFileException(
+            std::format("Molecule type {} not found", molType.toString())
+        );
+    }
+
+    /**
+     * @brief find moleculeType by moleculeType if size_t
+     *
+     * @param molType
+     * @return Molecule
+     *
+     * @throw exc::RstFileException if molecule type not found
+     */
     MoleculeType& SimulationBox::findMoleculeType(MolType molType)
     {
         auto isMoleculeType = [molType](const auto& mol)
@@ -385,7 +382,7 @@ namespace molsys
      * @return pair<Molecule *, AtomIndex>
      */
     std::pair<Molecule*, AtomIndex> SimulationBox::
-        findMoleculeByGlobalAtomIndex(const size_t atomIndex)
+        findMoleculeByGlobalAtomIndex(size_t atomIndex)
     {
         if (_atomIndexOffsets.size() == _molecules.size() + 1 &&
             atomIndex > 0 && atomIndex <= _atomIndexOffsets.back())
@@ -577,8 +574,7 @@ namespace molsys
     {
         const auto nAtoms = getNumberOfAtoms();
 
-        _degreesOfFreedom =
-            3 * nAtoms - settings::GeneralSettings::getDimensionality();
+        _degreesOfFreedom = (3 * nAtoms) - 3;
     }
 
     /**
@@ -587,7 +583,7 @@ namespace molsys
      */
     void SimulationBox::calculateTotalMass()
     {
-        _totalMass = 0.0;
+        _totalMass = Mass::zero();
 
         auto accumulateMass = [this](const auto& atom)
         { _totalMass += atom->getMass(); };
@@ -601,14 +597,14 @@ namespace molsys
      */
     void SimulationBox::calculateCenterOfMass()
     {
-        _centerOfMass = linalg::Vec3D{0.0};
+        PosMass3D comHelper = PosMass::zero();
 
-        auto accumulateMassWeightedPos = [this](const auto& atom)
-        { _centerOfMass += atom->getMass() * atom->getPosition(); };
+        auto accumulateMassWeightedPos = [&comHelper](const auto& atom)
+        { comHelper += atom->getMass() * atom->getPosition(); };
 
         std::ranges::for_each(_atoms, accumulateMassWeightedPos);
 
-        _centerOfMass /= _totalMass;
+        _centerOfMass = comHelper / _totalMass;
     }
 
     /**
@@ -626,11 +622,11 @@ namespace molsys
     /**
      * @brief calculate momentum of simulationBox
      *
-     * @return linalg::Vec3D
+     * @return Momentum3D
      */
-    linalg::Vec3D SimulationBox::calculateMomentum()
+    Momentum3D SimulationBox::calculateMomentum()
     {
-        auto momentum = linalg::Vec3D{0.0};
+        Momentum3D momentum = Momentum::zero();
 
         auto accumulateAtomicMomentum = [&momentum](const auto& atom)
         { momentum += atom->getMass() * atom->getVelocity(); };
@@ -644,13 +640,11 @@ namespace molsys
      * @brief calculate angular momentum of simulationBox
      *
      */
-    linalg::Vec3D SimulationBox::calculateAngularMomentum(
-        const linalg::Vec3D& momentum
+    AngularMomentum3D SimulationBox::calculateAngularMomentum(
+        const Momentum3D& momentum
     )
     {
-        auto angularMom = linalg::Vec3D{0.0};
-
-        calculateCenterOfMass();
+        AngularMomentum3D angularMom = AngularMomentum::zero();
 
         calculateCenterOfMass();
 
@@ -671,9 +665,9 @@ namespace molsys
     /**
      * @brief calculate total force of simulationBox as scalar
      *
-     * @return double
+     * @return Force
      */
-    double SimulationBox::calculateTotalForce() const
+    Force SimulationBox::calculateTotalForce() const
     {
         const auto totalForce = calculateTotalForceVector();
 
@@ -683,11 +677,11 @@ namespace molsys
     /**
      * @brief calculate total force of simulationBox as vector
      *
-     * @return linalg::Vec3D
+     * @return Force3D
      */
-    linalg::Vec3D SimulationBox::calculateTotalForceVector() const
+    Force3D SimulationBox::calculateTotalForceVector() const
     {
-        linalg::Vec3D totalForce(0.0);
+        Force3D totalForce = Force::zero();
 
         auto accumulateForce = [&totalForce](const auto& atom)
         { totalForce += atom->getForce(); };
@@ -700,9 +694,9 @@ namespace molsys
     /**
      * @brief calculate RMS force of simulationBox
      *
-     * @return double
+     * @return Force
      */
-    double SimulationBox::calculateRMSForce() const
+    Force SimulationBox::calculateRMSForce() const
     {
         const auto scalarForces = getAtomicScalarForces();
 
@@ -712,9 +706,9 @@ namespace molsys
     /**
      * @brief calculate max scalar force of simulationBox
      *
-     * @return double
+     * @return Force
      */
-    double SimulationBox::calculateMaxForce() const
+    Force SimulationBox::calculateMaxForce() const
     {
         const auto scalarForces = getAtomicScalarForces();
 
@@ -724,9 +718,9 @@ namespace molsys
     /**
      * @brief calculate rms old force of simulationBox
      *
-     * @return double
+     * @return Force
      */
-    double SimulationBox::calculateRMSForceOld() const
+    Force SimulationBox::calculateRMSForceOld() const
     {
         const auto scalarForces = getAtomicScalarForcesOld();
 
@@ -736,9 +730,9 @@ namespace molsys
     /**
      * @brief calculate max force old of simulationBox
      *
-     * @return double
+     * @return Force
      */
-    double SimulationBox::calculateMaxForceOld() const
+    Force SimulationBox::calculateMaxForceOld() const
     {
         const auto scalarForces = getAtomicScalarForcesOld();
 
@@ -751,17 +745,17 @@ namespace molsys
      */
     Temperature SimulationBox::calculateTemperature()
     {
-        auto temperature = 0.0;
+        MassVelSquared twoEkinSum = MassVelSquared::zero();
 
-        auto accumulateTemperature = [&temperature](const auto& atom)
-        { temperature += atom->getMass() * normSquared(atom->getVelocity()); };
+        auto accumulateTemperature = [&twoEkinSum](const auto& atom)
+        { twoEkinSum += atom->getMass() * normSquared(atom->getVelocity()); };
 
         std::ranges::for_each(_atoms, accumulateTemperature);
 
-        temperature *=
-            TEMPERATURE_FACTOR / static_cast<double>(_degreesOfFreedom);
+        const auto temperature =
+            twoEkinSum / static_cast<double>(_degreesOfFreedom) / gas_constant;
 
-        return toTemperature(temperature);
+        return Temperature(temperature);
     }
 
     /**
@@ -771,14 +765,12 @@ namespace molsys
      * @throw exc::UserInputException if coulomb radius cut off is larger than
      * half of the minimal box dimension
      */
-    void SimulationBox::checkCoulRadiusCutOff(
-        const ExceptionType& exceptionType
+    void SimulationBox::checkCoulRadiusCutoff(
+        const ExceptionType& exceptionType,
+        const Distance&      coulombRadiusCutoff
     ) const
     {
-        const auto coulRadiusCutOff =
-            settings::PotentialSettings::getCoulombRadiusCutOff();
-
-        if (getMinimalBoxDimension() < 2.0 * coulRadiusCutOff)
+        if (getMinimalBoxDimension() < 2.0 * coulombRadiusCutoff)
         {
             const std::string message =
                 "Coulomb radius cut off is larger than half of the minimal box "
@@ -798,14 +790,14 @@ namespace molsys
     void SimulationBox::calculateDensity()
     {
         const auto volume = _box->getVolume();
-        _density          = _totalMass / volume * AMU_PER_ANGSTROM3_TO_KG_PER_L;
+        _density          = _totalMass / volume / avogadro_constant;
     }
 
     /**
      * @brief calculate box dimensions from density
      *
      */
-    linalg::Vec3D SimulationBox::calcBoxDimFromDensity() const
+    Pos3D SimulationBox::calcBoxDimFromDensity() const
     {
         return OrthorhombicBox::calcBoxDimFromDensity(_totalMass, _density);
     }
@@ -814,9 +806,7 @@ namespace molsys
      * @brief calculate shift vector for a given position
      *
      */
-    [[nodiscard]] linalg::Vec3D SimulationBox::calcShiftVector(
-        const linalg::Vec3D& position
-    ) const
+    Pos3D SimulationBox::calcShiftVector(const Pos3D& position) const
     {
         return _box->calcShiftVector(position);
     }
@@ -834,23 +824,26 @@ namespace molsys
      * @brief initialize positions of all atoms
      *
      */
-    void SimulationBox::initPositions(const double displacement)
+    void SimulationBox::initPositions(
+        double                 displacement,
+        const GeneralSettings& generalSettings
+    )
     {
-        rng::RandomNumberGenerator randomNumberGenerator{};
+        auto rng = rng::RandomNumberGenerator::create(generalSettings);
 
-        auto displacePositions =
-            [&randomNumberGenerator, displacement, this](auto& atom)
+        auto displacePositions = [&rng, displacement, this](auto& atom)
         {
-            const auto random = linalg::Vec3D{
-                randomNumberGenerator
-                    .getUniformRealDistribution(-displacement, displacement),
-                randomNumberGenerator
-                    .getUniformRealDistribution(-displacement, displacement),
-                randomNumberGenerator
-                    .getUniformRealDistribution(-displacement, displacement)
-            };
+            Pos3D position = atom->getPosition();
 
-            auto position = atom->getPosition() + random;
+            const auto random =
+                linalg::Vec3D{
+                    rng.getUniformRealDistribution(-displacement, displacement),
+                    rng.getUniformRealDistribution(-displacement, displacement),
+                    rng.getUniformRealDistribution(-displacement, displacement)
+                } *
+                Pos3D::value_type::unit;
+
+            position += random;
 
             applyPBC(position);
 
@@ -967,18 +960,112 @@ namespace molsys
      */
     void SimulationBox::removeNetForce()
     {
-        const auto nAtoms = getNumberOfQMAtoms();
+        const auto nAtoms = getNumberOfActiveAtoms();
 
         if (nAtoms == 0)
             return;
 
-        auto totalForce = linalg::Vec3D(0.0);
+        Force3D totalForce = Force::zero();
 
-        for (const auto& atom : getQMAtoms()) totalForce += atom->getForce();
+        for (const auto& atom : getActiveAtoms())
+            totalForce += atom->getForce();
 
         const auto correctionForce = -totalForce / static_cast<double>(nAtoms);
 
-        for (auto& atom : getQMAtoms()) atom->addForce(correctionForce);
+        for (auto& atom : getActiveAtoms()) atom->addForce(correctionForce);
+    }
+
+    /**
+     * @brief flattens positions of each atom into a single vector of Pos
+     *
+     * @return std::vector<Pos>
+     */
+    std::vector<Pos> SimulationBox::flattenPositions() const
+    {
+        std::vector<Pos> positions;
+
+        auto addPositions = [&positions](auto& atom)
+        {
+            const auto pos = atom->getPosition();
+
+            positions.push_back(pos[0]);
+            positions.push_back(pos[1]);
+            positions.push_back(pos[2]);
+        };
+
+        std::ranges::for_each(_atoms, addPositions);
+
+        return positions;
+    }
+
+    /**
+     * @brief flattens forces of each atom into a single vector of doubles
+     *
+     * @return std::vector<Force>
+     */
+    std::vector<Force> SimulationBox::flattenForces() const
+    {
+        std::vector<Force> forces;
+
+        auto addForces = [&forces](auto& atom)
+        {
+            const auto force = atom->getForce();
+
+            forces.push_back(force[0]);
+            forces.push_back(force[1]);
+            forces.push_back(force[2]);
+        };
+
+        std::ranges::for_each(_atoms, addForces);
+
+        return forces;
+    }
+
+    /**
+     * @brief flattens velocities of each atom into a single vector of Vels
+     *
+     * @return std::vector<Vel>
+     */
+    std::vector<Vel> SimulationBox::flattenVelocities() const
+    {
+        std::vector<Vel> velocities;
+
+        auto addVelocities = [&velocities](auto& atom)
+        {
+            const auto velocity = atom->getVelocity();
+
+            velocities.push_back(velocity[0]);
+            velocities.push_back(velocity[1]);
+            velocities.push_back(velocity[2]);
+        };
+
+        std::ranges::for_each(_atoms, addVelocities);
+
+        return velocities;
+    }
+
+    /**
+     * @brief de-flattens velocities of each atom from a single vector of
+     * Vel
+     *
+     * @param velocities
+     */
+    void SimulationBox::deFlattenVelocities(const std::vector<Vel>& velocities)
+    {
+        size_t index = 0;
+
+        auto setVelocities = [&velocities, &index](auto& atom)
+        {
+            Vel3D velocity;
+
+            velocity[0] = velocities[index++];
+            velocity[1] = velocities[index++];
+            velocity[2] = velocities[index++];
+
+            atom->setVelocity(velocity);
+        };
+
+        std::ranges::for_each(_atoms, setVelocities);
     }
 
 }   // namespace molsys

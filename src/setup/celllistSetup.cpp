@@ -38,7 +38,7 @@ namespace setup
      */
     void setupCellList(engine::Engine &engine)
     {
-        if (settings::GeneralSettings::isCellListActivated())
+        if (engine.getSettings().generalSettings.isCellListActivated())
         {
             out::StdoutOutput::writeSetup("Cell List");
             engine.getLogOutput().writeSetup("Cell List");
@@ -69,19 +69,27 @@ namespace setup
         const auto &potential     = _engine.getPotential();
         const auto  nonCoulombPot = potential->getNonCoulombPotSharedPtr();
 
-        if (settings::GeneralSettings::isCellListActivated())
+        if (_engine.getSettings().generalSettings.isCellListActivated())
         {
             auto &cellList = _engine.getCellList();
             cellList.setNumberOfCells(
-                settings::GeneralSettings::getNumberOfCells()
+                _engine.getSettings().generalSettings.getNumberOfCells()
             );
             cellList.resizeCells();
-            cellList.setup(_engine.getSimulationBox());
-            _engine.makePotential(pot::PotentialCellList());
+            cellList.setup(
+                _engine.get_simulationBox(),
+                _engine.getSettings().potentialSettings.get_coulombRadiusCutoff(
+                )
+            );
+            _engine.makePotential(
+                pot::PotentialCellList(_engine.getSettings().hybridSettings)
+            );
         }
         else
         {
-            _engine.makePotential(pot::PotentialBruteForce());
+            _engine.makePotential(
+                pot::PotentialBruteForce(_engine.getSettings().hybridSettings)
+            );
         }
 
         _engine.getPotential()->setNonCoulombPotential(nonCoulombPot);

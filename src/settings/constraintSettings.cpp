@@ -40,7 +40,8 @@ ConstraintSettings::ConstraintSettings()
       _mshakeMaxIter(defaults::MSHAKE_MAX_ITER_DEFAULT),
       _shakeTolerance(defaults::SHAKE_TOLERANCE_DEFAULT),
       _rattleTolerance(defaults::RATTLE_TOLERANCE_DEFAULT),
-      _mshakeTolerance(defaults::MSHAKE_TOLERANCE_DEFAULT)
+      _mshakeTolerance(defaults::MSHAKE_TOLERANCE_DEFAULT),
+      _optRattleTimeStep(defaults::OPT_RATTLE_TIME_STEP_DEFAULT)
 {
 }
 
@@ -48,11 +49,18 @@ ConstraintSettings::ConstraintSettings()
  * @brief finalize the constraint settings
  *
  * Ensures that the shake-only-water-model flag is consistent with the shake
- * activation state.
+ * activation state. Geometry optimizations project the full force in each
+ * step, so shake-iter and rattle-iter get larger defaults there unless the
+ * user sets them.
+ *
+ * @param referenceSettings
+ * @param waterModelSettings
+ * @param jobType
  */
 void ConstraintSettings::finalize(
     ReferenceSettings&        referenceSettings,
-    const WaterModelSettings& waterModelSettings
+    const WaterModelSettings& waterModelSettings,
+    JobType                   jobType
 )
 {
     const auto rigidWaterGeometry = waterModelSettings.getRigidWaterGeometry();
@@ -62,6 +70,19 @@ void ConstraintSettings::finalize(
 
     if (_shakeActive.get())
         referenceSettings.addReferenceFile(ReferenceFiles::RATTLE_FILE);
+
+    if (isOptJobType(jobType))
+    {
+        if (!_shakeMaxIter.isSetByUser())
+        {
+            _shakeMaxIter.setBySystem(defaults::SHAKE_MAX_ITER_OPT_DEFAULT);
+        }
+
+        if (!_rattleMaxIter.isSetByUser())
+        {
+            _rattleMaxIter.setBySystem(defaults::RATTLE_MAX_ITER_OPT_DEFAULT);
+        }
+    }
 }
 
 /**
@@ -198,130 +219,4 @@ bool ConstraintSettings::isDistanceConstraintsActivated() const
 {
     return _distanceConstsActive.isSetBySomeone() &&
            _distanceConstsActive.get();
-}
-
-/**
- * @brief get the maximum number of iterations for the shake algorithm
- *
- * @return the maximum number of iterations
- */
-size_t ConstraintSettings::getShakeMaxIter() const
-{
-    return _shakeMaxIter.get();
-}
-
-/**
- * @brief get the maximum number of iterations for the rattle algorithm
- *
- * @return the maximum number of iterations
- */
-size_t ConstraintSettings::getRattleMaxIter() const
-{
-    return _rattleMaxIter.get();
-}
-
-/**
- * @brief get the maximum number of iterations for the MShake algorithm
- *
- * @return the maximum number of iterations
- */
-size_t ConstraintSettings::getMShakeMaxIter() const
-{
-    return _mshakeMaxIter.get();
-}
-
-/**
- * @brief get the tolerance for the shake algorithm
- *
- * @return the tolerance
- */
-double ConstraintSettings::getShakeTolerance() const
-{
-    return _shakeTolerance.get();
-}
-
-/**
- * @brief get the tolerance for the rattle algorithm
- *
- * @return the tolerance
- */
-double ConstraintSettings::getRattleTolerance() const
-{
-    return _rattleTolerance.get();
-}
-
-/**
- * @brief get the tolerance for the MShake algorithm
- *
- * @return the tolerance
- */
-double ConstraintSettings::getMShakeTolerance() const
-{
-    return _mshakeTolerance.get();
-}
-
-/*****************************
- *                           *
- * standard setter methods   *
- *                           *
- *****************************/
-
-/**
- * @brief set the maximum number of iterations for the shake algorithm
- *
- * @param shakeMaxIter
- */
-void ConstraintSettings::setShakeMaxIterByUser(size_t shakeMaxIter)
-{
-    _shakeMaxIter.setByUser(shakeMaxIter);
-}
-
-/**
- * @brief set the maximum number of iterations for the rattle algorithm
- *
- * @param rattleMaxIter
- */
-void ConstraintSettings::setRattleMaxIterByUser(size_t rattleMaxIter)
-{
-    _rattleMaxIter.setByUser(rattleMaxIter);
-}
-
-/**
- * @brief set the maximum number of iterations for the MShake algorithm
- *
- * @param mshakeMaxIter
- */
-void ConstraintSettings::setMShakeMaxIterByUser(size_t mshakeMaxIter)
-{
-    _mshakeMaxIter.setByUser(mshakeMaxIter);
-}
-
-/**
- * @brief set the tolerance for the shake algorithm
- *
- * @param shakeTolerance
- */
-void ConstraintSettings::setShakeToleranceByUser(double shakeTolerance)
-{
-    _shakeTolerance.setByUser(shakeTolerance);
-}
-
-/**
- * @brief set the tolerance for the rattle algorithm
- *
- * @param rattleTolerance
- */
-void ConstraintSettings::setRattleToleranceByUser(double rattleTolerance)
-{
-    _rattleTolerance.setByUser(rattleTolerance);
-}
-
-/**
- * @brief set the tolerance for the MShake algorithm
- *
- * @param mshakeTolerance
- */
-void ConstraintSettings::setMShakeToleranceByUser(double mshakeTolerance)
-{
-    _mshakeTolerance.setByUser(mshakeTolerance);
 }

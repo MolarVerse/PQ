@@ -23,6 +23,7 @@
 #ifndef SETTINGS__CONVERGENCE_SETTINGS_HPP
 #define SETTINGS__CONVERGENCE_SETTINGS_HPP
 
+#include "defaults.hpp"
 #include "enums/convergence.hpp"
 #include "setting.hpp"
 
@@ -35,61 +36,51 @@
 class ConvSettings
 {
    private:
-    Setting<double> _energyConv;
-    Setting<double> _relEnergyConv;
-    Setting<double> _absEnergyConv;
+    Setting<double, "Relative Energy Convergence"> _relEnergyConv{
+        defaults::REL_ENERGY_CONV_DEFAULT
+    };
+    Setting<EnergyPerMol, "Absolute Energy Convergence"> _absEnergyConv{
+        defaults::ABS_ENERGY_CONV_DEFAULT
+    };
 
-    Setting<double> _forceConv;
-    Setting<double> _maxForceConv;
-    Setting<double> _rmsForceConv;
+    Setting<Force, "Maximum Force Convergence"> _maxForceConv{
+        defaults::MAX_FORCE_CONV_DEFAULT
+    };
+    Setting<Force, "RMS Force Convergence"> _rmsForceConv{
+        defaults::RMS_FORCE_CONV_DEFAULT
+    };
 
-    Setting<bool> _useEnergyConv;
-    Setting<bool> _useForceConv;
-    Setting<bool> _useMaxForceConv;
-    Setting<bool> _useRMSForceConv;
+    Setting<bool, "Use Energy Convergence">        _useEnergyConv;
+    Setting<bool, "Use Force Convergence">         _useForceConv;
+    Setting<bool, "Use Maximum Force Convergence"> _useMaxForceConv;
+    Setting<bool, "Use RMS Force Convergence">     _useRMSForceConv;
 
-    Setting<ConvStrategy> _energyConvStrategy;
+    Setting<ConvStrategy, "Energy Convergence Strategy"> _energyConvStrategy;
 
    public:
     ConvSettings();
 
-    /***************************
-     * standard setter methods *
-     ***************************/
-
-    void setEnergyConvByUser(double);
-    void setRelEnergyConvByUser(double);
-    void setAbsEnergyConvByUser(double);
-
-    void setForceConvByUser(double);
-    void setMaxForceConvByUser(double);
-    void setRMSForceConvByUser(double);
-
-    void setUseEnergyConvByUser(bool);
-    void setUseForceConvByUser(bool);
-    void setUseMaxForceConvByUser(bool);
-    void setUseRMSForceConvByUser(bool);
-
-    void setEnergyConvStrategyByUser(ConvStrategy);
+    SETTING_GETTER_AND_SETTER_BY_USER(_relEnergyConv);
+    SETTING_GETTER_AND_SETTER_BY_USER(_absEnergyConv);
+    SETTING_GETTER_AND_SETTER_BY_USER(_maxForceConv);
+    SETTING_GETTER_AND_SETTER_BY_USER(_rmsForceConv);
+    SETTING_GETTER_AND_SETTER_BY_USER(_energyConvStrategy);
+    SETTING_SETTER_BY_USER(_useEnergyConv);
+    SETTING_SETTER_BY_USER(_useForceConv);
+    SETTING_SETTER_BY_USER(_useMaxForceConv);
+    SETTING_SETTER_BY_USER(_useRMSForceConv);
 
     /***************************
      * standard getter methods *
      ***************************/
-
-    [[nodiscard]] std::optional<double> getEnergyConv() const;
-    [[nodiscard]] std::optional<double> getRelEnergyConv() const;
-    [[nodiscard]] std::optional<double> getAbsEnergyConv() const;
-
-    [[nodiscard]] std::optional<double> getForceConv() const;
-    [[nodiscard]] std::optional<double> getMaxForceConv() const;
-    [[nodiscard]] std::optional<double> getRMSForceConv() const;
 
     [[nodiscard]] bool getUseEnergyConv() const;
     [[nodiscard]] bool getUseForceConv() const;
     [[nodiscard]] bool getUseMaxForceConv() const;
     [[nodiscard]] bool getUseRMSForceConv() const;
 
-    [[nodiscard]] ConvStrategy getEnConvStrategy() const;
+   private:
+    [[nodiscard]] bool _anyConvergenceSetByUser() const;
 };
 
 #endif   // SETTINGS__CONVERGENCE_SETTINGS_HPP

@@ -37,8 +37,8 @@
 #include "physicalData.hpp"
 #include "potentialBruteForce.hpp"
 #include "potentialCellList.hpp"
-#include "potentialSettings.hpp"
-#include "waterModelSettings.hpp"
+#include "settings.hpp"
+#include "units.hpp"
 
 namespace
 {
@@ -51,8 +51,11 @@ namespace
         nonCoulomb->resizeGuff(0, 0, 0, 1);
 
         const auto pair = std::make_shared<pot::LennardJonesPair>(
-            benchmarkSetup::cutOff,
-            LJParams{.c6 = 1.0, .c12 = 1.0}
+            benchmarkSetup::cutoff,
+            LJParams{
+                .c6  = 1.0 * kcal_per_mol * angstrom6,
+                .c12 = 1.0 * kcal_per_mol * angstrom12
+            }
         );
         nonCoulomb->setGuffNonCoulPair(
             {MolType{1}, MolType{1}, AtomType{0}, AtomType{0}},
@@ -68,31 +71,32 @@ namespace
         const auto cellsPerSide = static_cast<std::size_t>(state.range(0));
         auto       simBox       = benchmarkSetup::makeLattice(cellsPerSide);
 
-        settings::PotentialSettings::setCoulombRadiusCutOff(
-            benchmarkSetup::cutOff
+        Settings settings;
+        settings.potentialSettings.setCoulombRadiusCutoffByUser(
+            benchmarkSetup::cutoff
         );
-        pot::CoulombPotential::setCoulombRadiusCutOff(benchmarkSetup::cutOff);
-        pot::CoulombPotential::setCoulombEnergyCutOff(0.0);
-        pot::CoulombPotential::setCoulombForceCutOff(0.0);
 
-        PotentialType forceCalculation;
+        PotentialType forceCalculation{settings.hybridSettings};
         forceCalculation.makeCoulombPotential(
-            pot::CoulombShiftedPotential(benchmarkSetup::cutOff)
+            pot::CoulombShiftedPotential(settings.potentialSettings)
         );
         forceCalculation.setNonCoulombPotential(makeNonCoulombPotential());
 
         molsys::CellList cellList;
         if constexpr (std::is_same_v<PotentialType, pot::PotentialCellList>)
         {
-            settings::GeneralSettings::activateCellList();
+            settings.generalSettings.activateCellListByUser();
             cellList.setNumberOfCells(cellsPerSide);
             cellList.resizeCells();
-            cellList.setup(simBox);
-            cellList.updateCellList(simBox);
+            cellList.setup(simBox, benchmarkSetup::cutoff);
+            cellList.updateCellList(
+                simBox,
+                benchmarkSetup::cutoff,
+                settings.generalSettings
+            );
         }
 
         physicalData::PhysicalData physicalData;
-        WaterModelSettings         waterModelSettings;
 
         for (auto _ : state)
         {
@@ -104,10 +108,13 @@ namespace
                 simBox,
                 physicalData,
                 cellList,
-                waterModelSettings
+                settings.waterModelSettings,
+                settings.potentialSettings
             );
-            benchmark::DoNotOptimize(physicalData.getCoulombEnergy());
-            benchmark::DoNotOptimize(physicalData.getNonCoulombEnergy());
+            auto tmp = physicalData.get_coulombEnergy();
+            benchmark::DoNotOptimize(tmp);
+            auto tmpNonCoulomb = physicalData.get_nonCoulombEnergy();
+            benchmark::DoNotOptimize(tmpNonCoulomb);
         }
 
         const auto numberOfMolecules =

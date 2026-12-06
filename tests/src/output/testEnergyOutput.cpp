@@ -22,17 +22,23 @@
 
 #include "testEnergyOutput.hpp"
 
+#include <cstddef>
+#include <format>
+#include <fstream>
 #include <iosfwd>
 #include <sstream>
 #include <string>
 #include <vector>
 
+#include "constraintSettings.hpp"
+#include "energyColumns.hpp"
 #include "forceFieldSettings.hpp"
 #include "generalSettings.hpp"
 #include "manostatSettings.hpp"
 #include "thermostatSettings.hpp"
 #include "units.hpp"
 #include "vector3d.hpp"
+#include "version.hpp"
 
 /**
  * @brief tests writing timestep metadata
@@ -40,14 +46,155 @@
  */
 TEST_F(TestEnergyOutput, writeHeader)
 {
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->writeHeader(0.5 * fs);
     _energyOutput->close();
 
     std::ifstream file("default.en");
     std::string   line;
     std::getline(file, line);
+    EXPECT_EQ(line, out::energyFileMarker());
+    std::getline(file, line);
     EXPECT_EQ(line, "# timestep = 0.5 fs");
+}
+
+/**
+ * @brief tests the marker and column names lines before the first data line
+ *
+ */
+TEST_F(TestEnergyOutput, columnHeader)
+{
+    _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+
+    _energyOutput->write(1, *_physicalData, *_settings);
+    _energyOutput->close();
+
+    std::ifstream file("default.en");
+    std::string   line;
+    std::getline(file, line);
+    EXPECT_EQ(
+        line,
+        std::format("# PQ energy file {}", CURRENT_VERSION.to_string())
+    );
+    std::getline(file, line);
+    EXPECT_EQ(
+        line,
+        "#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] "
+        "E(KIN)[kcal/mol] E(INTRA)[kcal/mol] E(COUL)[kcal/mol] "
+        "E(NON-COUL)[kcal/mol] MOMENTUM[amuA/fs] LOOPTIME[s]"
+    );
+}
+
+/**
+ * @brief tests the line order with timestep metadata and that the header
+ * lines are written only once
+ *
+ */
+TEST_F(TestEnergyOutput, columnHeaderOnceAfterMetadata)
+{
+    _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+
+    _energyOutput->writeHeader(0.5 * fs);
+    _energyOutput->write(1, *_physicalData, *_settings);
+    _energyOutput->write(2, *_physicalData, *_settings);
+    _energyOutput->close();
+
+    std::ifstream            file("default.en");
+    std::vector<std::string> lines;
+    for (std::string line; std::getline(file, line);)
+    {
+        lines.push_back(line);
+    }
+
+    ASSERT_EQ(lines.size(), 5);
+    EXPECT_EQ(lines[0], out::energyFileMarker());
+    EXPECT_EQ(lines[1], "# timestep = 0.5 fs");
+    EXPECT_TRUE(lines[2].starts_with("#STEP[-] TEMPERATURE[K] "));
+    EXPECT_TRUE(lines[3].starts_with("         1\t"));
+    EXPECT_TRUE(lines[4].starts_with("         2\t"));
+}
+
+/**
+ * @brief tests that the header has one token per data column, in the order
+ * in which PQAnalysis numbers the info file cells, with every optional column
+ * active
+ *
+ */
+TEST_F(TestEnergyOutput, columnHeaderMatchesDataAndInfo)
+{
+    _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::Z);
+    _settings->thermostatSettings.set_thermostatTypeByUser(
+        ThermostatType::NOSE_HOOVER
+    );
+    _settings->constraintSettings.activateDistanceConstraintsByUser();
+    _settings->generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+
+    _energyOutput->write(1, *_physicalData, *_settings);
+    _energyOutput->close();
+
+    _infoOutput->write(1.0 * ps, *_physicalData, *_settings);
+    _infoOutput->close();
+
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+
+    const auto splitWords = [](const std::string &line)
+    {
+        std::vector<std::string> words;
+        std::stringstream        stream(line);
+        for (std::string word; stream >> word;)
+        {
+            words.push_back(word);
+        }
+        return words;
+    };
+
+    std::ifstream enFile("default.en");
+    std::string   header;
+    std::string   data;
+    std::getline(enFile, header);   // marker
+    std::getline(enFile, header);
+    std::getline(enFile, data);
+
+    ASSERT_TRUE(header.starts_with("#STEP[-] "));
+    const auto tokens = splitWords(header.substr(1));
+
+    EXPECT_EQ(tokens.size(), splitWords(data).size());
+    EXPECT_EQ(tokens.size(), out::EnergyColumns::maxColumns + 1);
+
+    // info cells as PQAnalysis InfoFileReader reads them
+    std::ifstream            infoFile("default.info");
+    std::vector<std::string> infoLabels;
+    std::string              line;
+    for (auto lineIndex = 0; std::getline(infoFile, line); ++lineIndex)
+    {
+        if (lineIndex < 3 || line.empty())
+        {
+            continue;
+        }
+        if (line.starts_with("-"))
+        {
+            break;
+        }
+
+        const auto words = splitWords(line);
+        infoLabels.push_back(std::format("{}[{}]", words[1], words[3]));
+        if (words.size() == 8)
+        {
+            infoLabels.push_back(std::format("{}[{}]", words[4], words[6]));
+        }
+    }
+
+    ASSERT_EQ(tokens.size(), infoLabels.size());
+    EXPECT_EQ(tokens[0], "STEP[-]");
+    EXPECT_EQ(infoLabels[0], "SIMULATION-TIME[ps]");
+
+    for (std::size_t index = 1; index < tokens.size(); ++index)
+    {
+        EXPECT_EQ(tokens[index], infoLabels[index]);
+    }
 }
 
 /**
@@ -58,25 +205,26 @@ TEST_F(TestEnergyOutput, writeHeader)
  */
 TEST_F(TestEnergyOutput, forceFieldNotActive)
 {
-    _physicalData->setTemperature(toTemperature(1.0));
-    _physicalData->setPressure(2.0 * bar);
-    _physicalData->setKineticEnergy(3.0);
-    _physicalData->setCoulombEnergy(4.0);
-    _physicalData->setNonCoulombEnergy(5.0);
-    _physicalData->setMomentum(linalg::Vec3D(6.0));
-    _physicalData->setIntraCoulombEnergy(9.0);
-    _physicalData->setIntraNonCoulombEnergy(10.0);
-    _physicalData->setLoopTime(0.1);
+    _physicalData->set_temperature(toTemperature(1.0));
+    _physicalData->set_pressure(2.0 * bar);
+    _physicalData->set_kineticEnergy(3.0 * kcal_per_mol);
+    _physicalData->set_coulombEnergy(4.0 * kcal_per_mol);
+    _physicalData->set_nonCoulombEnergy(5.0 * kcal_per_mol);
+    _physicalData->set_momentum(linalg::Vec3D(6.0) * g_per_mol * angstrom / fs);
+    _physicalData->set_intraCoulombEnergy(9.0 * kcal_per_mol);
+    _physicalData->set_intraNonCoulombEnergy(10.0 * kcal_per_mol);
+    _physicalData->set_loopTime(0.1 * s);
 
-    _settings->forceFieldSettings.setTypeByUser(ForceFieldType::OFF);
-    settings::GeneralSettings::setJobtype(JobType::MM_MD);
+    _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
 
     std::ifstream file("default.en");
     std::string   line;
+    std::getline(file, line);   // marker
+    std::getline(file, line);   // column names
     std::getline(file, line);
     EXPECT_EQ(
         line,
@@ -95,30 +243,31 @@ TEST_F(TestEnergyOutput, forceFieldNotActive)
  */
 TEST_F(TestEnergyOutput, forceFieldActive)
 {
-    _physicalData->setTemperature(toTemperature(1.0));
-    _physicalData->setPressure(2.0 * bar);
-    _physicalData->setKineticEnergy(3.0);
-    _physicalData->setCoulombEnergy(4.0);
-    _physicalData->setNonCoulombEnergy(5.0);
-    _physicalData->setMomentum(linalg::Vec3D(6.0));
-    _physicalData->setIntraCoulombEnergy(9.0);
-    _physicalData->setIntraNonCoulombEnergy(10.0);
+    _physicalData->set_temperature(toTemperature(1.0));
+    _physicalData->set_pressure(2.0 * bar);
+    _physicalData->set_kineticEnergy(3.0 * kcal_per_mol);
+    _physicalData->set_coulombEnergy(4.0 * kcal_per_mol);
+    _physicalData->set_nonCoulombEnergy(5.0 * kcal_per_mol);
+    _physicalData->set_momentum(linalg::Vec3D(6.0) * g_per_mol * angstrom / fs);
+    _physicalData->set_intraCoulombEnergy(9.0 * kcal_per_mol);
+    _physicalData->set_intraNonCoulombEnergy(10.0 * kcal_per_mol);
 
-    _physicalData->setBondEnergy(19.0);
-    _physicalData->setAngleEnergy(20.0);
-    _physicalData->setDihedralEnergy(21.0);
-    _physicalData->setImproperEnergy(22.0);
-    _physicalData->setLoopTime(0.1);
+    _physicalData->set_bondEnergy(19.0 * kcal_per_mol);
+    _physicalData->set_angleEnergy(20.0 * kcal_per_mol);
+    _physicalData->set_dihedralEnergy(21.0 * kcal_per_mol);
+    _physicalData->set_improperEnergy(22.0 * kcal_per_mol);
+    _physicalData->set_loopTime(0.1 * s);
 
-    _settings->forceFieldSettings.setTypeByUser(ForceFieldType::ON);
-    settings::GeneralSettings::setJobtype(JobType::MM_MD);
+    _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
 
     std::ifstream file("default.en");
     std::string   line;
+    std::getline(file, line);   // marker
+    std::getline(file, line);   // column names
     std::getline(file, line);
     EXPECT_EQ(
         line,
@@ -139,30 +288,31 @@ TEST_F(TestEnergyOutput, forceFieldActive)
  */
 TEST_F(TestEnergyOutput, manostatActive)
 {
-    _physicalData->setTemperature(toTemperature(1.0));
-    _physicalData->setPressure(2.0 * bar);
-    _physicalData->setKineticEnergy(3.0);
-    _physicalData->setCoulombEnergy(4.0);
-    _physicalData->setNonCoulombEnergy(5.0);
-    _physicalData->setMomentum(linalg::Vec3D(6.0));
-    _physicalData->setIntraCoulombEnergy(9.0);
-    _physicalData->setIntraNonCoulombEnergy(10.0);
+    _physicalData->set_temperature(toTemperature(1.0));
+    _physicalData->set_pressure(2.0 * bar);
+    _physicalData->set_kineticEnergy(3.0 * kcal_per_mol);
+    _physicalData->set_coulombEnergy(4.0 * kcal_per_mol);
+    _physicalData->set_nonCoulombEnergy(5.0 * kcal_per_mol);
+    _physicalData->set_momentum(linalg::Vec3D(6.0) * g_per_mol * angstrom / fs);
+    _physicalData->set_intraCoulombEnergy(9.0 * kcal_per_mol);
+    _physicalData->set_intraNonCoulombEnergy(10.0 * kcal_per_mol);
 
-    _physicalData->setVolume(19.0);
-    _physicalData->setDensity(20.0);
-    _physicalData->setLoopTime(0.1);
+    _physicalData->set_volume(19.0 * angstrom3);
+    _physicalData->set_density(20.0 * kg_per_litre);
+    _physicalData->set_loopTime(0.1 * s);
 
-    _settings->forceFieldSettings.setTypeByUser(ForceFieldType::OFF);
-    _settings->manostatSettings.setManostatTypeByUser(ManostatType::BERENDSEN);
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::NONE);
-    settings::GeneralSettings::setJobtype(JobType::MM_MD);
+    _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
 
     std::ifstream file("default.en");
     std::string   line;
+    std::getline(file, line);   // marker
+    std::getline(file, line);   // column names
     std::getline(file, line);
     EXPECT_EQ(
         line,
@@ -182,31 +332,32 @@ TEST_F(TestEnergyOutput, manostatActive)
  */
 TEST_F(TestEnergyOutput, manostatActiveWithFixedAxis)
 {
-    _physicalData->setTemperature(toTemperature(1.0));
-    _physicalData->setPressure(2.0 * bar);
-    _physicalData->setCoupledPressure(2.5 * bar);
-    _physicalData->setKineticEnergy(3.0);
-    _physicalData->setCoulombEnergy(4.0);
-    _physicalData->setNonCoulombEnergy(5.0);
-    _physicalData->setMomentum(linalg::Vec3D(6.0));
-    _physicalData->setIntraCoulombEnergy(9.0);
-    _physicalData->setIntraNonCoulombEnergy(10.0);
+    _physicalData->set_temperature(toTemperature(1.0));
+    _physicalData->set_pressure(2.0 * bar);
+    _physicalData->set_coupledPressure(2.5 * bar);
+    _physicalData->set_kineticEnergy(3.0 * kcal_per_mol);
+    _physicalData->set_coulombEnergy(4.0 * kcal_per_mol);
+    _physicalData->set_nonCoulombEnergy(5.0 * kcal_per_mol);
+    _physicalData->set_momentum(linalg::Vec3D(6.0) * g_per_mol * angstrom / fs);
+    _physicalData->set_intraCoulombEnergy(9.0 * kcal_per_mol);
+    _physicalData->set_intraNonCoulombEnergy(10.0 * kcal_per_mol);
 
-    _physicalData->setVolume(19.0);
-    _physicalData->setDensity(20.0);
-    _physicalData->setLoopTime(0.1);
+    _physicalData->set_volume(19.0 * angstrom3);
+    _physicalData->set_density(20.0 * kg_per_litre);
+    _physicalData->set_loopTime(0.1 * s);
 
-    _settings->forceFieldSettings.setTypeByUser(ForceFieldType::OFF);
-    _settings->manostatSettings.setManostatTypeByUser(ManostatType::BERENDSEN);
-    _settings->manostatSettings.setFixedAxisByUser(FixedAxis::Z);
-    settings::GeneralSettings::setJobtype(JobType::MM_MD);
+    _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+    _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::Z);
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
 
     std::ifstream file("default.en");
     std::string   line;
+    std::getline(file, line);   // marker
+    std::getline(file, line);   // column names
     std::getline(file, line);
     EXPECT_EQ(
         line,
@@ -228,29 +379,30 @@ TEST_F(TestEnergyOutput, qmActive)
 {
     _physicalData->reset();
 
-    _physicalData->setTemperature(toTemperature(1.0));
-    _physicalData->setPressure(2.0 * bar);
-    _physicalData->setKineticEnergy(3.0);
-    _physicalData->setMomentum(linalg::Vec3D(6.0));
-    _physicalData->setIntraCoulombEnergy(0.0);
-    _physicalData->setIntraNonCoulombEnergy(0.0);
+    _physicalData->set_temperature(toTemperature(1.0));
+    _physicalData->set_pressure(2.0 * bar);
+    _physicalData->set_kineticEnergy(3.0 * kcal_per_mol);
+    _physicalData->set_momentum(linalg::Vec3D(6.0) * g_per_mol * angstrom / fs);
+    _physicalData->set_intraCoulombEnergy(0.0 * kcal_per_mol);
+    _physicalData->set_intraNonCoulombEnergy(0.0 * kcal_per_mol);
 
-    _physicalData->setQMEnergy(5.0);
+    _physicalData->set_qmEnergy(5.0 * kcal_per_mol);
 
-    _physicalData->setVolume(19.0);
-    _physicalData->setDensity(20.0);
-    _physicalData->setLoopTime(0.1);
+    _physicalData->set_volume(19.0 * angstrom3);
+    _physicalData->set_density(20.0 * kg_per_litre);
+    _physicalData->set_loopTime(0.1 * s);
 
-    _settings->forceFieldSettings.setTypeByUser(ForceFieldType::OFF);
-    settings::GeneralSettings::setJobtype(JobType::QM_MD);
-    _settings->manostatSettings.setManostatTypeByUser(ManostatType::NONE);
+    _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
+    _settings->generalSettings.setJobtypeByUser(JobType::QM_MD);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
 
     std::ifstream file("default.en");
     std::string   line;
+    std::getline(file, line);   // marker
+    std::getline(file, line);   // column names
     std::getline(file, line);
     EXPECT_EQ(
         line,
@@ -269,32 +421,32 @@ TEST_F(TestEnergyOutput, qmActive)
  */
 TEST_F(TestEnergyOutput, noseHooverActive)
 {
-    _physicalData->setTemperature(toTemperature(1.0));
-    _physicalData->setPressure(2.0 * bar);
-    _physicalData->setKineticEnergy(3.0);
-    _physicalData->setCoulombEnergy(4.0);
-    _physicalData->setNonCoulombEnergy(5.0);
-    _physicalData->setMomentum(linalg::Vec3D(6.0));
-    _physicalData->setIntraCoulombEnergy(9.0);
-    _physicalData->setIntraNonCoulombEnergy(10.0);
-    _physicalData->setNoseHooverMomentumEnergy(11.0);
-    _physicalData->setNoseHooverFrictionEnergy(12.0);
-    _physicalData->setLoopTime(0.1);
+    _physicalData->set_temperature(toTemperature(1.0));
+    _physicalData->set_pressure(2.0 * bar);
+    _physicalData->set_kineticEnergy(3.0 * kcal_per_mol);
+    _physicalData->set_coulombEnergy(4.0 * kcal_per_mol);
+    _physicalData->set_nonCoulombEnergy(5.0 * kcal_per_mol);
+    _physicalData->set_momentum(linalg::Vec3D(6.0) * g_per_mol * angstrom / fs);
+    _physicalData->set_intraCoulombEnergy(9.0 * kcal_per_mol);
+    _physicalData->set_intraNonCoulombEnergy(10.0 * kcal_per_mol);
+    _physicalData->set_noseHooverMomentumEnergy(11.0 * kcal_per_mol);
+    _physicalData->set_noseHooverFrictionEnergy(12.0);
+    _physicalData->set_loopTime(0.1 * s);
 
-    _settings->forceFieldSettings.setTypeByUser(ForceFieldType::OFF);
-    settings::GeneralSettings::setJobtype(JobType::MM_MD);
-    settings::GeneralSettings::deactivateRingPolymerMD();
-    _settings->manostatSettings.setManostatTypeByUser(ManostatType::NONE);
-    _settings->thermostatSettings.setThermostatTypeByUser(
+    _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
+    _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::NOSE_HOOVER
     );
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
 
     std::ifstream file("default.en");
     std::string   line;
+    std::getline(file, line);   // marker
+    std::getline(file, line);   // column names
     std::getline(file, line);
     EXPECT_EQ(
         line,
@@ -317,28 +469,31 @@ TEST_F(TestEnergyOutput, qmmmActiveSubtractsQMReferenceEnergy)
 {
     _physicalData->reset();
 
-    _physicalData->setTemperature(toTemperature(1.0));
-    _physicalData->setPressure(2.0 * bar);
-    _physicalData->setKineticEnergy(3.0);
-    _physicalData->setCoulombEnergy(4.0);
-    _physicalData->setNonCoulombEnergy(5.0);
-    _physicalData->setMomentum(linalg::Vec3D(6.0));
-    _physicalData->setQMEnergy(7.0);
-    _physicalData->setQMReferenceEnergy(2.0);
-    _physicalData->setNumberOfSmoothingMolecules(1.0);
-    _physicalData->setLoopTime(0.1);
+    _physicalData->set_temperature(toTemperature(1.0));
+    _physicalData->set_pressure(2.0 * bar);
+    _physicalData->set_kineticEnergy(3.0 * kcal_per_mol);
+    _physicalData->set_coulombEnergy(4.0 * kcal_per_mol);
+    _physicalData->set_nonCoulombEnergy(5.0 * kcal_per_mol);
+    _physicalData->set_momentum(linalg::Vec3D(6.0) * g_per_mol * angstrom / fs);
+    _physicalData->set_qmEnergy(7.0 * kcal_per_mol);
+    _physicalData->set_qmReferenceEnergy(2.0 * kcal_per_mol);
+    _physicalData->set_numberOfSmoothingMol(1.0);
+    _physicalData->set_loopTime(0.1 * s);
 
-    _settings->forceFieldSettings.setTypeByUser(ForceFieldType::OFF);
-    settings::GeneralSettings::setJobtype(JobType::QMMM_MD);
-    _settings->manostatSettings.setManostatTypeByUser(ManostatType::NONE);
-    _settings->thermostatSettings.setThermostatTypeByUser(ThermostatType::NONE);
+    _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
+    _settings->generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
+    _settings->thermostatSettings.set_thermostatTypeByUser(
+        ThermostatType::NONE
+    );
 
-    _energyOutput->setFilename("default.en", false);
     _energyOutput->write(100.0, *_physicalData, *_settings);
     _energyOutput->close();
 
     std::ifstream file("default.en");
     std::string   line;
+    std::getline(file, line);   // marker
+    std::getline(file, line);   // column names
     std::getline(file, line);
 
     std::vector<double> fields;
@@ -346,7 +501,7 @@ TEST_F(TestEnergyOutput, qmmmActiveSubtractsQMReferenceEnergy)
     for (std::string field; std::getline(stream, field, '\t');)
         fields.push_back(std::stod(field));
 
-    settings::GeneralSettings::setJobtype(JobType::MM_MD);
+    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
 
     ASSERT_EQ(fields.size(), 14);
     EXPECT_DOUBLE_EQ(fields[3], 17.0);   // E(TOT)

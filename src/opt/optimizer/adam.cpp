@@ -25,6 +25,8 @@
 #include <cmath>
 
 #include "simulationBox.hpp"
+#include "unit_types.hpp"
+#include "units.hpp"
 
 namespace opt
 {
@@ -32,47 +34,57 @@ namespace opt
     /**
      * @brief Constructor
      *
-     * @param nEpochs
      * @param nAtoms
      */
-    Adam::Adam(size_t nEpochs, size_t nAtoms) : Optimizer(nEpochs)
+    Adam::Adam(size_t nAtoms)
     {
-        _momentum1.resize(nAtoms, linalg::Vec3D(0.0, 0.0, 0.0));
-        _momentum2.resize(nAtoms, linalg::Vec3D(0.0, 0.0, 0.0));
+        _momentum1.resize(nAtoms, Force3D::zero());
+        _momentum2.resize(nAtoms, Force3DSquared::zero());
     }
 
     /**
      * @brief Constructor
      *
-     * @param nEpochs
      * @param beta1
      * @param beta2
      * @param nAtoms
      */
-    Adam::Adam(size_t nEpochs, double beta1, double beta2, size_t nAtoms)
-        : Optimizer(nEpochs), _beta1(beta1), _beta2(beta2)
+    Adam::Adam(double beta1, double beta2, size_t nAtoms)
+        : _beta1(beta1), _beta2(beta2)
     {
-        _momentum1.resize(nAtoms, linalg::Vec3D(0.0, 0.0, 0.0));
-        _momentum2.resize(nAtoms, linalg::Vec3D(0.0, 0.0, 0.0));
+        _momentum1.resize(nAtoms, Force3D::zero());
+        _momentum2.resize(nAtoms, Force3DSquared::zero());
     }
+
+    /**
+     * @brief Default constructor
+     *
+     */
+    Adam::Adam() = default;
+
+    Adam::~Adam() = default;
 
     /**
      * @brief get the maximum history length
      *
      * @return size_t
      */
-    size_t Adam::maxHistoryLength() const { return _maxHistoryLength; }
+    size_t Adam::getMaxHistoryLength() const { return _maxHistoryLength; }
 
     /**
      * @brief update the optimizer
      *
      * @param learningRate
      * @param step
+     * @param simulationBox The simulation box containing the atoms to be
+     * updated during this optimization step.
      */
-    void Adam::update(double learningRate, size_t step)
+    void Adam::update(
+        double                 learningRate,
+        size_t                 step,
+        molsys::SimulationBox& simulationBox
+    )
     {
-        auto& simulationBox = _getSimulationBox();
-
         for (size_t i = 0; i < simulationBox.getNumberOfAtoms(); ++i)
         {
             auto&      atom  = simulationBox.getAtoms()[i];
@@ -83,11 +95,22 @@ namespace opt
             _momentum2[i] =
                 _beta2 * _momentum2[i] + (1.0 - _beta2) * force * force;
 
-            const auto mom1 = _momentum1[i] / (1.0 - std::pow(_beta1, step));
-            const auto mom2 = _momentum2[i] / (1.0 - std::pow(_beta2, step));
+            const auto epsilon = Force3DSquared{1e-8 * ForceSquared::unit};
 
-            constexpr auto epsilon = 1e-8;
-            auto pos_new = pos - learningRate * mom1 / (sqrt(mom2 + epsilon));
+            const auto mom1 = _momentum1[i] / (1.0 - std::pow(_beta1, step));
+            const auto mom2 =
+                _momentum2[i] / (1.0 - std::pow(_beta2, step)) + epsilon;
+
+            const auto mom2sqrt = Force3D{
+                mstd::sqrt(mom2[0]),
+                mstd::sqrt(mom2[1]),
+                mstd::sqrt(mom2[2])
+            };
+
+            // learning rate update for the atom's position using the Adam
+            // optimizer formula - for the sake of the overload we unfortunately
+            // need to work unitless
+            auto pos_new = pos - learningRate * angstrom * mom1 / mom2sqrt;
 
             simulationBox.applyPBC(pos_new);
 

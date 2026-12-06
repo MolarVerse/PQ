@@ -23,9 +23,12 @@
 #ifndef INPUT__PARAMETER_FILE_READER__TYPES_SECTION_HPP
 #define INPUT__PARAMETER_FILE_READER__TYPES_SECTION_HPP
 
+#include <mstd/types.hpp>
 #include <string>
 
 #include "parameterFileSection.hpp"
+
+class PotentialSettings;
 
 namespace input::parameterFile
 {
@@ -42,25 +45,21 @@ namespace input::parameterFile
 
         void process(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                   &lineNumber
+            size_t                   &lineNumber,
+            ParamterFileProcessData  &processData
         ) override;
 
         void processSection(
             std::vector<std::string> &lineElements,
-            engine::Engine           &engine,
-            size_t                    lineNumber
+            size_t                    lineNumber,
+            ParamterFileProcessData  &processData
         ) override;
 
         void processHeader(
-            std::vector<std::string> & /*lineElements*/,
-            engine::Engine & /*engine*/,
-            size_t /*lineNumber*/
-        ) override
-        {
-            // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/905
-            // implement processHeader
-        }
+            std::vector<std::string> &lineElements,
+            size_t                    lineNumber,
+            ParamterFileProcessData  &processData
+        ) override;
     };
 
 }   // namespace input::parameterFile

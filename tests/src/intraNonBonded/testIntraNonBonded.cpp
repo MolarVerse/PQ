@@ -42,6 +42,8 @@
 #include "simulationBox.hpp"
 #include "strongTypes.hpp"
 #include "throwWithMessage.hpp"
+#include "unit_types.hpp"
+#include "units.hpp"
 
 namespace pot
 {
@@ -58,11 +60,20 @@ class TestIntraNonBonded : public TestNonCoulombPotentialFF
 TEST_F(TestIntraNonBonded, findIntraNonBondedContainerByMolType)
 {
     const auto intraNonBondedContainer1 =
-        intraNonBonded::IntraNonBondedContainer(MolType{0}, {{-1}});
+        intraNonBonded::IntraNonBondedContainer(
+            MolType{0},
+            {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+        );
     const auto intraNonBondedContainer2 =
-        intraNonBonded::IntraNonBondedContainer(MolType{1}, {{-1}});
+        intraNonBonded::IntraNonBondedContainer(
+            MolType{1},
+            {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+        );
     const auto intraNonBondedContainer3 =
-        intraNonBonded::IntraNonBondedContainer(MolType{2}, {{-1}});
+        intraNonBonded::IntraNonBondedContainer(
+            MolType{2},
+            {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+        );
 
     auto intraNonBonded = intraNonBonded::IntraNonBonded();
     intraNonBonded.addIntraNonBondedContainer(intraNonBondedContainer1);
@@ -77,8 +88,8 @@ TEST_F(TestIntraNonBonded, findIntraNonBondedContainerByMolType)
         intraNonBondedContainer2.getMolType()
     );
     EXPECT_EQ(
-        intraNonBondedContainerPtr->getAtomIndices(),
-        intraNonBondedContainer2.getAtomIndices()
+        intraNonBondedContainerPtr->getPartners(),
+        intraNonBondedContainer2.getPartners()
     );
 
     EXPECT_THROW_MSG(
@@ -95,11 +106,20 @@ TEST_F(TestIntraNonBonded, findIntraNonBondedContainerByMolType)
 TEST_F(TestIntraNonBonded, fillIntraNonBondedMaps)
 {
     const auto intraNonBondedContainer1 =
-        intraNonBonded::IntraNonBondedContainer(MolType{0}, {{-1}});
+        intraNonBonded::IntraNonBondedContainer(
+            MolType{0},
+            {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+        );
     const auto intraNonBondedContainer2 =
-        intraNonBonded::IntraNonBondedContainer(MolType{1}, {{-1}});
+        intraNonBonded::IntraNonBondedContainer(
+            MolType{1},
+            {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+        );
     const auto intraNonBondedContainer3 =
-        intraNonBonded::IntraNonBondedContainer(MolType{2}, {{-1}});
+        intraNonBonded::IntraNonBondedContainer(
+            MolType{2},
+            {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+        );
 
     auto intraNonBonded = intraNonBonded::IntraNonBonded();
     intraNonBonded.addIntraNonBondedContainer(intraNonBondedContainer1);
@@ -127,40 +147,40 @@ TEST_F(TestIntraNonBonded, fillIntraNonBondedMaps)
         &simulationBox.getMolecule(0)
     );
     EXPECT_EQ(
-        intraNonBonded.getIntraNonBondedMaps()[0].getAtomIndices(),
-        intraNonBondedContainer1.getAtomIndices()
+        intraNonBonded.getIntraNonBondedMaps()[0].getPartners(),
+        intraNonBondedContainer1.getPartners()
     );
     EXPECT_EQ(
         intraNonBonded.getIntraNonBondedMaps()[1].getMolecule(),
         &simulationBox.getMolecule(1)
     );
     EXPECT_EQ(
-        intraNonBonded.getIntraNonBondedMaps()[1].getAtomIndices(),
-        intraNonBondedContainer2.getAtomIndices()
+        intraNonBonded.getIntraNonBondedMaps()[1].getPartners(),
+        intraNonBondedContainer2.getPartners()
     );
     EXPECT_EQ(
         intraNonBonded.getIntraNonBondedMaps()[2].getMolecule(),
         &simulationBox.getMolecule(2)
     );
     EXPECT_EQ(
-        intraNonBonded.getIntraNonBondedMaps()[2].getAtomIndices(),
-        intraNonBondedContainer3.getAtomIndices()
+        intraNonBonded.getIntraNonBondedMaps()[2].getPartners(),
+        intraNonBondedContainer3.getPartners()
     );
     EXPECT_EQ(
         intraNonBonded.getIntraNonBondedMaps()[3].getMolecule(),
         &simulationBox.getMolecule(3)
     );
     EXPECT_EQ(
-        intraNonBonded.getIntraNonBondedMaps()[3].getAtomIndices(),
-        intraNonBondedContainer2.getAtomIndices()
+        intraNonBonded.getIntraNonBondedMaps()[3].getPartners(),
+        intraNonBondedContainer2.getPartners()
     );
     EXPECT_EQ(
         intraNonBonded.getIntraNonBondedMaps()[4].getMolecule(),
         &simulationBox.getMolecule(4)
     );
     EXPECT_EQ(
-        intraNonBonded.getIntraNonBondedMaps()[4].getAtomIndices(),
-        intraNonBondedContainer3.getAtomIndices()
+        intraNonBonded.getIntraNonBondedMaps()[4].getPartners(),
+        intraNonBondedContainer3.getPartners()
     );
 }
 
@@ -176,29 +196,33 @@ TEST_F(TestIntraNonBonded, calculate)
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
 
-    atom1->setPosition({0.0, 0.0, 0.0});
-    atom2->setPosition({0.0, 0.0, 11.0});
-    atom1->setForce({0.0, 0.0, 0.0});
-    atom2->setForce({0.0, 0.0, 0.0});
+    atom1->setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom2->setPosition(linalg::Vec3D{0.0, 0.0, 11.0} * angstrom);
+    atom1->setForce(Force3D::zero());
+    atom2->setForce(Force3D::zero());
     atom1->setInternalGlobalVDWType(VdwType{0});
     atom2->setInternalGlobalVDWType(VdwType{1});
     atom1->setAtomType(AtomType{0});
     atom2->setAtomType(AtomType{1});
-    atom1->setPartialCharge(0.5);
-    atom2->setPartialCharge(-0.5);
+    atom1->setPartialCharge(0.5 * elementary_charge);
+    atom2->setPartialCharge(-0.5 * elementary_charge);
 
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
 
-    settings::PotentialSettings::setScale14Coulomb(0.75);
-    settings::PotentialSettings::setScale14VanDerWaals(0.75);
+    PotentialSettings potentialSettings;
+    potentialSettings.set_scale14CoulombByUser(0.75);
+    potentialSettings.set_scale14VDWByUser(0.75);
 
-    auto intraNonBondedType =
-        intraNonBonded::IntraNonBondedContainer(MolType{0}, {{-1}});
+    auto intraNonBondedType = intraNonBonded::IntraNonBondedContainer(
+        MolType{0},
+        {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+    );
     auto intraNonBondedMap =
         intraNonBonded::IntraNonBondedMap(&molecule, &intraNonBondedType);
 
-    auto coulombPotential = pot::CoulombShiftedPotential(10.0);
+    potentialSettings.setCoulombRadiusCutoffByUser(10.0 * angstrom);
+    auto coulombPotential = pot::CoulombShiftedPotential(potentialSettings);
     _setNonCoulombPairsMatrix(
         linalg::Matrix<std::shared_ptr<pot::NonCoulombPair>>(2, 2)
     );
@@ -206,15 +230,20 @@ TEST_F(TestIntraNonBonded, calculate)
     auto nonCoulombPair = pot::LennardJonesPair(
         ExtVdwType(0),
         ExtVdwType(1),
-        10.0,
-        LJParams{.c6 = 2.0, .c12 = 3.0}
+        10.0 * angstrom,
+        LJParams{
+            .c6  = 2.0 * kcal_per_mol * angstrom6,
+            .c12 = 3.0 * kcal_per_mol * angstrom12
+        }
     );
     _setNonCoulombPairsMatrix(0, 1, nonCoulombPair);
     _setNonCoulombPairsMatrix(1, 0, nonCoulombPair);
 
     auto simulationBox = molsys::SimulationBox();
 
-    molsys::OrthorhombicBox orthoBox{{10.0, 10.0, 10.0}};
+    molsys::OrthorhombicBox orthoBox{
+        {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+    };
     simulationBox.setBox(orthoBox, false);
 
     auto physicalData = physicalData::PhysicalData();
@@ -228,5 +257,7 @@ TEST_F(TestIntraNonBonded, calculate)
     intraNonBonded.setNonCoulombPotential(
         std::make_shared<pot::ForceFieldNonCoulomb>(*_nonCoulombPotential)
     );
-    EXPECT_NO_THROW(intraNonBonded.calculate(simulationBox, physicalData));
+    EXPECT_NO_THROW(
+        intraNonBonded.calculate(simulationBox, physicalData, potentialSettings)
+    );
 }

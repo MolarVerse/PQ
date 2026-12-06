@@ -48,10 +48,10 @@ TEST_F(TestTimingsSection, beginEndProducesFiniteNonNegativeTimes)
     _section->beginTimer();
     _section->endTimer();
 
-    EXPECT_GE(_section->calculateElapsedTime(), 0.0);
-    EXPECT_GE(_section->calculateLoopTime(), 0.0);
-    EXPECT_TRUE(std::isfinite(_section->calculateElapsedTime()));
-    EXPECT_TRUE(std::isfinite(_section->calculateLoopTime()));
+    EXPECT_GE(_section->calculateElapsedTime(), Time::zero());
+    EXPECT_GE(_section->calculateLoopTime(), Time::zero());
+    EXPECT_TRUE(isfinite(_section->calculateElapsedTime()));
+    EXPECT_TRUE(isfinite(_section->calculateLoopTime()));
 }
 
 /**
@@ -100,6 +100,20 @@ TEST_F(TestTimingsSection, copyIsIndependentOfOriginal)
 TEST_F(TestTimer, defaultTimerName)
 {
     EXPECT_EQ(_timer->getTimerName(), "Default Timings");
+}
+
+/**
+ * @brief tests that the TimerId given to the constructor or to setTimerId
+ * sets the timer name
+ *
+ */
+TEST_F(TestTimer, timerIdSetsTimerName)
+{
+    timings::Timer timer(TimerId::Output);
+    EXPECT_EQ(timer.getTimerName(), toString(TimerId::Output));
+
+    timer.setTimerId(TimerId::Setup);
+    EXPECT_EQ(timer.getTimerName(), toString(TimerId::Setup));
 }
 
 /**

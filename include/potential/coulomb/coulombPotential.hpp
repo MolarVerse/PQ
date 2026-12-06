@@ -23,7 +23,14 @@
 #ifndef POTENTIAL__COULOMB__COULOMB_POTENTIAL_HPP
 #define POTENTIAL__COULOMB__COULOMB_POTENTIAL_HPP
 
+#include <mstd/types.hpp>
+#include <mstd/utils/members.hpp>
 #include <utility>
+
+#include "unit_types.hpp"
+
+class PotentialSettings;
+struct CoulombPotentialConfig;
 
 namespace pot
 {
@@ -32,8 +39,8 @@ namespace pot
      *
      * @brief CoulombPotential is a base class for all coulomb type potentials
      *
-     * @details it inherits in general the coulombRadiusCutOff,
-     * coulombEnergyCutOff and coulombForceCutOff to all coulomb type potentials
+     * @details it inherits in general the coulombRadiusCutoff,
+     * coulombEnergyCutoff and coulombForceCutoff to all coulomb type potentials
      *
      * @details available for:
      * - shifted potential
@@ -42,43 +49,27 @@ namespace pot
      */
     class CoulombPotential
     {
-       protected:
-        inline static double _coulombRadiusCutOff;
-        inline static double _coulombEnergyCutOff;
-        inline static double _coulombForceCutOff;
-        inline static double _coulombCutOffCubedInverse;
+       private:
+        Distance           _cutoff;
+        InvDistance        _energyCutoff;
+        InvDistanceSquared _forceCutoff;
+        InvDistanceCubed   _invCubedCutoff;
 
        public:
+        explicit CoulombPotential(const PotentialSettings& potentialSettings);
         virtual ~CoulombPotential() = default;
-        explicit CoulombPotential(double coulombRadiusCutOff);
 
         [[nodiscard]]
-        virtual std::pair<double, double> calculate(double, double) const = 0;
+        virtual std::pair<EnergyPerMol, Force> calculate(
+            const Distance&      distance,
+            const ChargeSquared& chargeProduct
+        ) const = 0;
 
-        /***************************
-         * standard setter methods *
-         ***************************/
-
-        static void setCoulombRadiusCutOff(double coulombRadiusCutOff);
-        static void setCoulombEnergyCutOff(double coulombEnergyCutOff);
-        static void setCoulombForceCutOff(double coulombForceCutOff);
-
-        /***************************
-         * standard getter methods *
-         ***************************/
-
-        [[nodiscard]] static double getCoulombRadiusCutOff()
-        {
-            return _coulombRadiusCutOff;
-        }
-        [[nodiscard]] static double getCoulombEnergyCutOff()
-        {
-            return _coulombEnergyCutOff;
-        }
-        [[nodiscard]] static double getCoulombForceCutOff()
-        {
-            return _coulombForceCutOff;
-        }
+       protected:
+        INTERNAL_CONST_GETTER(_cutoff);
+        INTERNAL_CONST_GETTER(_energyCutoff);
+        INTERNAL_CONST_GETTER(_forceCutoff);
+        INTERNAL_CONST_GETTER(_invCubedCutoff);
     };
 
 }   // namespace pot

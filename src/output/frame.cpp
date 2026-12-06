@@ -62,6 +62,7 @@ namespace out
                     .force           = atom.getForce(),
                     .charge =
                         atom.getQMCharge().value_or(atom.getPartialCharge()),
+                    .mass = atom.getMass(),
                 });
             }
         }
@@ -79,7 +80,7 @@ namespace out
     )
         : Frame(simulationBox)
     {
-        if (thermostat.getThermostatType() != ThermostatType::NOSE_HOOVER)
+        if (thermostat.get_thermostatType() != ThermostatType::NOSE_HOOVER)
             return;
 
         const auto &noseHoover =
@@ -95,11 +96,11 @@ namespace out
     /**
      * @brief norm of the sum of all atomic forces
      *
-     * @return double
+     * @return Force
      */
-    double Frame::totalForce() const
+    Force Frame::totalForce() const
     {
-        linalg::Vec3D total(0.0);
+        Force3D total = Force3D::zero();
 
         for (const auto &atom : atoms) total += atom.force;
 

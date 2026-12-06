@@ -71,16 +71,10 @@ namespace input
 
        protected:
         [[nodiscard]]
-        const std::string &_getKey() const
-        {
-            return _key;
-        }
+        const std::string &_getKey() const;
 
         [[nodiscard]]
-        const std::string &_getRaw() const
-        {
-            return _raw;
-        }
+        const std::string &_getRaw() const;
     };
 
     /**
@@ -109,6 +103,11 @@ namespace input
 
         [[nodiscard]]
         static std::optional<double> tryParse(std::string_view raw);
+
+        [[nodiscard]]
+        static std::string describeDomain(
+            const std::vector<double> &notAllowed
+        );
     };
 
     /**
@@ -145,6 +144,9 @@ namespace input
 
         [[nodiscard]]
         static std::optional<T> tryParse(std::string_view raw);
+
+        [[nodiscard]]
+        static std::string describeDomain(const std::vector<T> &notAllowed);
     };
 
     /**
@@ -225,26 +227,40 @@ namespace input
     };
 
     /**
-     * @brief Converter specialization for std::unordered_map<std::string,
-     * double>
+     * @brief a value type that can be the value of a dictionary: every type
+     * with a Converter that parses a single raw token
      *
+     * @tparam V
      */
-    template <>
-    struct Converter<std::unordered_map<std::string, double>>
-        : public ConverterBase<std::unordered_map<std::string, double>>
+    template <typename V>
+    concept DictionaryValue = requires(std::string_view raw) {
+        { Converter<V>::tryParse(raw) } -> std::same_as<std::optional<V>>;
+    };
+
+    /**
+     * @brief Converter specialization for dictionaries: a comma-separated
+     * list of key:value pairs, e.g. "C:0.5,H:-1.25". The key is a string, the
+     * value is parsed by the Converter of the value type.
+     *
+     * @details a repeated key keeps its last value; floating point values
+     * must be finite
+     *
+     * @tparam V the value type
+     */
+    template <DictionaryValue V>
+    struct Converter<std::unordered_map<std::string, V>>
+        : public ConverterBase<std::unordered_map<std::string, V>>
     {
-        using ConverterBase<
-            std::unordered_map<std::string, double>>::ConverterBase;
+        using Dictionary = std::unordered_map<std::string, V>;
+
+        using ConverterBase<Dictionary>::ConverterBase;
 
         [[nodiscard]]
-        static std::optional<std::unordered_map<std::string, double>> tryParse(
-            std::string_view raw
-        );
+        static std::optional<Dictionary> tryParse(std::string_view raw);
 
         [[nodiscard]]
         static std::string describeDomain(
-            const std::vector<std::unordered_map<std::string, double>>
-                &notAllowed
+            const std::vector<Dictionary> &notAllowed
         );
     };
 

@@ -28,7 +28,6 @@
 
 #include "enums/qm.hpp"
 #include "exceptions.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "qmSettings.hpp"
@@ -42,8 +41,7 @@ namespace input
     /**
      * @brief Construct a new QMInputParser:: QMInputParser object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) qm_prog "<string>" 2)
+     * @details following keywords are registered: 1) qm_prog "<string>" 2)
      * qm_script
      * "<string>"
      *
@@ -64,7 +62,7 @@ namespace input
      * and manage any external QM scripts or methods.
      */
     QMInputParser::QMInputParser(
-        const bool          resolveBuiltInSlakosPath,
+        bool                resolveBuiltInSlakosPath,
         ReferenceSettings  &referenceSettings,
         QMSettings         &qmSettings,
         MaceSettings       &maceSettings,
@@ -111,7 +109,7 @@ namespace input
 
         const auto setValue = [this](QMMethod value)
         {
-            _qmSettings->setQMMethodByUser(value);
+            _qmSettings->set_qmMethodByUser(value);
 
             switch (value)
             {
@@ -153,7 +151,7 @@ namespace input
                 parseMaceQMMethod(value);
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<QMMethod>{
                 .metadata   = metaData,
                 .notAllowed = {QMMethod::NONE},
@@ -161,8 +159,6 @@ namespace input
                 .finalizer  = finalize,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addQMScriptKey()
@@ -174,16 +170,14 @@ namespace input
         };
 
         const auto setValue = [this](const std::string &value)
-        { _externalQMSettings->setQMScriptByUser(value); };
+        { _externalQMSettings->set_qmScriptByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<std::string>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addQMScriptFullPathKey()
@@ -195,16 +189,14 @@ namespace input
         };
 
         const auto setValue = [this](const std::string &value)
-        { _externalQMSettings->setQMScriptFullPathByUser(value); };
+        { _externalQMSettings->set_qmScriptFullPathByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<std::string>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addQMLoopTimeLimitKey()
@@ -217,16 +209,14 @@ namespace input
         };
 
         const auto setValue = [this](double value)
-        { _qmSettings->setQMLoopTimeLimitByUser(value * s); };
+        { _qmSettings->set_qmLoopTimeLimitByUser(value * s); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addDispersionKey()
@@ -238,16 +228,14 @@ namespace input
         };
 
         const auto setValue = [this](bool value)
-        { _qmSettings->setUseDispersionCorrectionByUser(value); };
+        { _qmSettings->set_useDispersionCorrByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<bool>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addRemoveNetForceKey()
@@ -259,16 +247,14 @@ namespace input
         };
 
         const auto setValue = [this](bool value)
-        { _qmSettings->setRemoveNetForceByUser(value); };
+        { _qmSettings->set_removeNetForceByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<bool>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addMaceModelKey()
@@ -280,16 +266,14 @@ namespace input
         };
 
         const auto setValue = [this](MaceModel value)
-        { _maceSettings->setMaceModelByUser(value); };
+        { _maceSettings->set_maceModelByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<MaceModel>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addMaceModeKey()
@@ -301,16 +285,14 @@ namespace input
         };
 
         const auto setValue = [this](MaceMode value)
-        { _maceSettings->setMaceModeByUser(value); };
+        { _maceSettings->set_maceModeByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<MaceMode>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addMaceModelPathKey()
@@ -322,16 +304,14 @@ namespace input
         };
 
         const auto setValue = [this](const std::string &value)
-        { _maceSettings->setMaceModelPathByUser(value); };
+        { _maceSettings->set_maceModelPathByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<std::string>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addSlakosTypeKey()
@@ -360,15 +340,13 @@ namespace input
             }
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<SlakosType>{
                 .metadata   = metaData,
                 .notAllowed = {SlakosType::NONE},
                 .onSet      = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addSlakosPathKey()
@@ -382,14 +360,12 @@ namespace input
         const auto setValue = [this](const std::string &value)
         { _dftbSettings->setSlakosPathByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<std::string>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addThirdOrderKey()
@@ -401,16 +377,14 @@ namespace input
         };
 
         const auto setValue = [this](bool value)
-        { _dftbSettings->setUseThirdOrderDftbByUser(value); };
+        { _dftbSettings->set_useThirdOrderDftbByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<bool>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addHubbardDerivsKey()
@@ -424,17 +398,15 @@ namespace input
 
         const auto setValue =
             [this](const std::unordered_map<std::string, double> &value)
-        { _dftbSettings->setHubbardDerivsByUser(value); };
+        { _dftbSettings->set_hubbardDerivsByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<std::unordered_map<std::string, double>>{
                 .metadata = metaData,
                 .isArray  = true,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addXtbMethodKey()
@@ -446,16 +418,14 @@ namespace input
         };
 
         const auto setValue = [this](XtbMethod value)
-        { _xtbSettings->setXtbMethodByUser(value); };
+        { _xtbSettings->set_xtbMethodByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<XtbMethod>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addFennolModelPathKey()
@@ -467,16 +437,14 @@ namespace input
         };
 
         const auto setValue = [this](const std::string &value)
-        { _fennolSettings->setFennolModelPathByUser(value); };
+        { _fennolSettings->set_fennolModelPathByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<std::string>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void QMInputParser::addGPUPreprocessingKey()
@@ -489,16 +457,14 @@ namespace input
         };
 
         const auto setValue = [this](bool value)
-        { _fennolSettings->setUseGPUPreprocessingByUser(value); };
+        { _fennolSettings->set_useGPUPreprocessingByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<bool>{
                 .metadata = metaData,
                 .onSet    = setValue,
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -554,6 +520,6 @@ namespace input
                 break;
         }
 
-        _maceSettings->setMaceModelTypeByUser(modelTypeOpt.value());
+        _maceSettings->set_maceModelTypeByUser(modelTypeOpt.value());
     }
 }   // namespace input

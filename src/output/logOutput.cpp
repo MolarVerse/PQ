@@ -23,10 +23,13 @@
 #include "logOutput.hpp"
 
 #include <format>
+#include <mstd/string.hpp>
 #include <ostream>
 #include <string>
 
 #include "outputMessages.hpp"
+#include "unit_types.hpp"
+#include "units.hpp"
 
 namespace out
 {
@@ -37,7 +40,7 @@ namespace out
      */
     void LogOutput::writeEmptyLine()
     {
-        _getFilePointer() << '\n' << std::flush;
+        _getFilePointerAndOpen() << '\n' << std::flush;
     }
 
     /**
@@ -47,7 +50,7 @@ namespace out
      */
     void LogOutput::writeInfo(const std::string &message)
     {
-        _getFilePointer() << message << '\n' << std::flush;
+        _getFilePointerAndOpen() << message << '\n' << std::flush;
     }
 
     /**
@@ -56,17 +59,17 @@ namespace out
      */
     void LogOutput::writeHeader()
     {
-        _getFilePointer() << header() << '\n' << std::flush;
+        _getFilePointerAndOpen() << header() << '\n' << std::flush;
     }
 
     /**
      * @brief write a message to the log file if the simulation ended normally
      *
      */
-    void LogOutput::writeEndedNormally(double elapsedTime)
+    void LogOutput::writeEndedNormally(const Time &elapsedTime)
     {
-        _getFilePointer() << elapsedTimeMessage(elapsedTime) << '\n';
-        _getFilePointer() << endedNormally() << '\n' << std::flush;
+        _getFilePointerAndOpen() << elapsedTimeMessage(elapsedTime) << '\n';
+        _getFilePointerAndOpen() << endedNormally() << '\n' << std::flush;
     }
 
     /**
@@ -76,11 +79,11 @@ namespace out
      */
     void LogOutput::writeDensityWarning()
     {
-        _getFilePointer(
-        ) << WARNING
-          << "Density and box dimensions set. Density will be ignored."
-          << "\n\n"
-          << std::flush;
+        _getFilePointerAndOpen()
+            << WARNING
+            << "Density and box dimensions set. Density will be ignored."
+            << "\n\n"
+            << std::flush;
     }
 
     /**
@@ -91,7 +94,7 @@ namespace out
      */
     void LogOutput::writeOptWarning(const std::string &message)
     {
-        _getFilePointer() << WARNING << message << "\n\n" << std::flush;
+        _getFilePointerAndOpen() << WARNING << message << "\n\n" << std::flush;
     }
 
     /**
@@ -99,18 +102,18 @@ namespace out
      *
      * @param momentum
      */
-    void LogOutput::writeInitialMomentum(double momentum)
+    void LogOutput::writeInitialMomentum(const Momentum &momentum)
     {
-        _getFilePointer() << "\n" << std::flush;
+        _getFilePointerAndOpen() << "\n" << std::flush;
 
-        _getFilePointer() << std::format(
+        _getFilePointerAndOpen() << std::format(
             "{}Initial momentum = {:.5e} {}*amu/fs\n",
             INFO,
-            momentum,
+            momentum.numerical_value_in(g_per_mol * angstrom / fs),
             ANGSTROM
         );
 
-        _getFilePointer() << std::flush;
+        _getFilePointerAndOpen() << std::flush;
     }
 
     /**
@@ -119,7 +122,7 @@ namespace out
      */
     void LogOutput::writeSetup(const std::string &setup)
     {
-        _getFilePointer() << setupMessage(setup) << '\n' << std::flush;
+        _getFilePointerAndOpen() << setupMessage(setup) << '\n' << std::flush;
     }
 
     /**
@@ -128,7 +131,13 @@ namespace out
      */
     void LogOutput::writeSetupInfo(const std::string &setupInfo)
     {
-        _getFilePointer() << OUTPUT << setupInfo << '\n' << std::flush;
+        std::vector<std::string> lines = mstd::split(setupInfo, "\n");
+        for (const auto &line : lines)
+        {
+            if (line.empty())
+                continue;
+            _getFilePointerAndOpen() << OUTPUT << line << '\n' << std::flush;
+        }
     }
 
     /**
@@ -137,7 +146,8 @@ namespace out
      */
     void LogOutput::writeSetupWarning(const std::string &setupWarning)
     {
-        _getFilePointer() << WARNING << setupWarning << '\n' << std::flush;
+        _getFilePointerAndOpen() << WARNING << setupWarning << '\n'
+                                 << std::flush;
     }
 
     /**
@@ -147,7 +157,8 @@ namespace out
      */
     void LogOutput::writeSetupCompleted()
     {
-        _getFilePointer() << setupCompletedMessage() << '\n' << std::flush;
+        _getFilePointerAndOpen() << setupCompletedMessage() << '\n'
+                                 << std::flush;
     }
 
     /**
@@ -159,7 +170,8 @@ namespace out
         const std::string &file
     )
     {
-        _getFilePointer() << readMessage(message, file) << '\n' << std::flush;
+        _getFilePointerAndOpen() << readMessage(message, file) << '\n'
+                                 << std::flush;
     }
 
     /**

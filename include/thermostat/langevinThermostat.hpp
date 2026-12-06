@@ -23,8 +23,11 @@
 #ifndef THERMOSTAT__LANGEVIN_THERMOSTAT_HPP
 #define THERMOSTAT__LANGEVIN_THERMOSTAT_HPP
 
+#include <mstd/utils.hpp>
+
 #include "randomNumberGenerator.hpp"
 #include "thermostat.hpp"
+#include "unit_types.hpp"
 
 namespace physicalData
 {
@@ -37,56 +40,50 @@ namespace thermostat
     class LangevinThermostat : public Thermostat
     {
        private:
-        rng::RandomNumberGenerator _randomNumberGenerator;
+        rng::RandomNumberGenerator _rng;
 
-        double _friction = 0.0;
-        double _sigma    = 0.0;
+        Frequency _friction = Frequency::zero();
 
        public:
-        explicit LangevinThermostat(const Temperature &, double);
-        LangevinThermostat()           = default;
+        explicit LangevinThermostat(
+            const Frequency       &friction,
+            const GeneralSettings &generalSettings
+        );
         ~LangevinThermostat() override = default;
 
-        // copy constructor and copy assignment needed for random number
-        // generator
-        LangevinThermostat(const LangevinThermostat &);
-        LangevinThermostat &operator=(const LangevinThermostat &);
-        LangevinThermostat(LangevinThermostat &&) noexcept            = delete;
-        LangevinThermostat &operator=(LangevinThermostat &&) noexcept = delete;
+        [[nodiscard]]
+        static auto calculateSigma(
+            const Frequency   &friction,
+            const Temperature &targetTemperature,
+            const Time        &timeStep
+        ) -> decltype(mstd::sqrt(EnergyPerMol{} / TimeSquared{}));
 
-        void calculateSigma(double, const Temperature &);
-
-        void applyLangevin(molsys::SimulationBox &);
+        void applyLangevin(
+            molsys::SimulationBox &,
+            const Temperature &,
+            const Time &timeStep
+        );
 
         void applyThermostat(
             molsys::SimulationBox      &simulationBox,
-            physicalData::PhysicalData &physicalData
+            physicalData::PhysicalData &physicalData,
+            const Temperature          &targetTemperature,
+            const Time                 &timeStep
         ) override;
 
         void applyThermostatHalfStep(
             molsys::SimulationBox &simulationBox,
-            physicalData::PhysicalData & /*physicalData*/
+            physicalData::PhysicalData & /*physicalData*/,
+            const Temperature &targetTemperature,
+            const Time        &timeStep
         ) override;
-
-        /***************************
-         * standard setter methods *
-         ***************************/
-
-        void setTargetTemperature(
-            const Temperature &targetTemperature
-        ) override;
-
-        void setFriction(double friction);
-        void setSigma(double sigma);
 
         /***************************
          * standard getter methods *
          ***************************/
 
-        [[nodiscard]] double getFriction() const;
-        [[nodiscard]] double getSigma() const;
         [[nodiscard]]
-        ThermostatType getThermostatType() const override;
+        ThermostatType get_thermostatType() const override;
     };
 
 }   // namespace thermostat

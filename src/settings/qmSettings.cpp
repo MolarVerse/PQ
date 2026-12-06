@@ -48,7 +48,7 @@ namespace
      * fetched build-tree data is used while running an uninstalled ASE
      * build.
      */
-    std::string builtinSlakosPath([[maybe_unused]] const SlakosType type)
+    std::string builtinSlakosPath(SlakosType type)
     {
 #ifdef __SLAKOS_DIR__
         const auto installedPath = utilities::installedDataPath(
@@ -63,6 +63,7 @@ namespace
                                SlakosTypeMeta::toString(type) / "skfiles";
         return buildPath.string() + std::filesystem::path::preferred_separator;
 #else
+        static_cast<void>(type);
         throw exc::InputFileException(
             "Built-in SLAKOS sets (3ob/matsci) require building PQ with "
             "-DBUILD_WITH_ASE=On"
@@ -147,7 +148,7 @@ namespace
      * @param script The name of the QM script
      * @return std::string The full path to the bundled QM script
      */
-    std::string bundledQMScriptPath(const std::string_view script)
+    std::string bundledQMScriptPath(std::string_view script)
     {
         const auto installedPath = utilities::installedDataPath(
             std::filesystem::path("scripts") / script
@@ -262,93 +263,6 @@ bool QMSettings::isExternalQMRunner() const
     std::unreachable();
 }
 
-/***************************
- *                         *
- * standard setter methods *
- *                         *
- ***************************/
-
-/**
- * @brief sets the qmMethod to enum in settings
- *
- * @param method
- */
-void QMSettings::setQMMethodByUser(QMMethod method)
-{
-    _qmMethod.setByUser(method);
-}
-
-/**
- * @brief sets the maceModel to enum in settings
- *
- * @param model
- */
-void MaceSettings::setMaceModelByUser(MaceModel model)
-{
-    _maceModel.setByUser(model);
-}
-
-/**
- * @brief sets the maceModelType to enum in settings
- *
- * @param model
- */
-void MaceSettings::setMaceModelTypeByUser(MaceModelType model)
-{
-    _maceModelType.setByUser(model);
-}
-
-/**
- * @brief sets the maceMode to enum in settings
- *
- * @param mode
- */
-void MaceSettings::setMaceModeByUser(MaceMode mode)
-{
-    _maceMode.setByUser(mode);
-}
-
-/**
- * @brief set the mace model path
- *
- */
-void MaceSettings::setMaceModelPathByUser(const std::string &path)
-{
-    _maceModelPath.setByUser(path);
-}
-
-/**
- * @brief sets the xTB method to enum in settings
- *
- * @param method
- */
-void XtbSettings::setXtbMethodByUser(XtbMethod method)
-{
-    _xtbMethod.setByUser(method);
-}
-
-/**
- * @brief sets the qmScript in settings
- *
- * @param script
- */
-void ExternalQMSettings::setQMScriptByUser(const std::string &script)
-{
-    _qmScript.setByUser(script);
-}
-
-/**
- * @brief sets the qmScriptFullPath in settings
- *
- * @param scriptFullPath
- */
-void ExternalQMSettings::setQMScriptFullPathByUser(
-    const std::string &scriptFullPath
-)
-{
-    _qmScriptFullPath.setByUser(scriptFullPath);
-}
-
 /**
  * @brief sets the slakosType to enum in settings
  *
@@ -421,116 +335,11 @@ void DftbSettings::setSlakosPathByUser(const std::string &path)
 }
 
 /**
- * @brief sets if third order DFTB should be used
- *
- */
-void DftbSettings::setUseThirdOrderDftbByUser(bool useThirdOrderDftb)
-{
-    _useThirdOrderDftb.setByUser(useThirdOrderDftb);
-}
-
-/**
- * @brief sets the custom Hubbard Derivative dictionary
- *
- */
-void DftbSettings::setHubbardDerivsByUser(
-    const std::unordered_map<std::string, double> &hubbardDerivs
-)
-{
-    _hubbardDerivs.setByUser(hubbardDerivs);
-}
-
-/**
- * @brief sets if the dispersion correction should be used
- *
- */
-void QMSettings::setUseDispersionCorrectionByUser(bool useDispersionCorr)
-{
-    _useDispersionCorrection.setByUser(useDispersionCorr);
-}
-
-/**
- * @brief sets if the net force should be removed after reading in the QM
- * forces
- *
- */
-void QMSettings::setRemoveNetForceByUser(bool removeNetForce)
-{
-    _removeNetForce.setByUser(removeNetForce);
-}
-
-/**
- * @brief sets the qmLoopTimeLimit in settings
- *
- * @param time
- */
-void QMSettings::setQMLoopTimeLimitByUser(const TimeMs &time)
-{
-    _qmLoopTimeLimit.setByUser(time);
-}
-
-/**
- * @brief sets the FeNNol model path
- *
- * @param path
- */
-void FennolSettings::setFennolModelPathByUser(const std::string &path)
-{
-    _fennolModelPath.setByUser(path);
-}
-
-/**
- * @brief sets if the GPU pre-processing should be enabled for FeNNol
- *
- */
-void FennolSettings::setUseGPUPreprocessingByUser(bool useGPUPreprocessing)
-{
-    _useGPUPreprocessing.setByUser(useGPUPreprocessing);
-}
-
-/***************************
- *                         *
- * standard getter methods *
- *                         *
- ***************************/
-
-/**
- * @brief returns the qmMethod
- *
- * @return QMMethod
- */
-QMMethod QMSettings::getQMMethod() const { return _qmMethod.get(); }
-
-/**
- * @brief returns if the QM method was set by the user
- *
- * @return bool
- */
-bool QMSettings::isQMMethodSetByUser() const { return _qmMethod.isSetByUser(); }
-
-/**
- * @brief returns the maceModel
- *
- * @return MaceModel
- */
-MaceModel MaceSettings::getMaceModel() const { return _maceModel.get(); }
-
-/**
- * @brief returns the maceModelType
- *
- * @return MaceModelType
- */
-MaceModelType MaceSettings::getMaceModelType() const
-{
-    return _maceModelType.get();
-}
-
-/**
  * @brief returns the maceModel as expected by mace.calculators
  *
  * @return std::string e.g. "small-0b"
  */
-std::string MaceSettings::getMaceModelName() const
+std::string MaceSettings::get_maceModelName() const
 {
     auto name =
         utilities::toLowerCopy(MaceModelMeta::toString(_maceModel.get()));
@@ -545,7 +354,7 @@ std::string MaceSettings::getMaceModelName() const
  *
  * @return std::string e.g. "mace_off"
  */
-std::string MaceSettings::getMaceModelTypeName() const
+std::string MaceSettings::get_maceModelTypeName() const
 {
     // unfortunately, when using the testing mode, we need to return the
     // specific calculator name that is used for testing purposes, which is
@@ -560,70 +369,6 @@ std::string MaceSettings::getMaceModelTypeName() const
 }
 
 /**
- * @brief returns the maceMode
- *
- * @return MaceMode
- */
-MaceMode MaceSettings::getMaceMode() const { return _maceMode.get(); }
-
-/**
- * @brief returns the maceModelPath
- *
- * @return std::string
- */
-std::string MaceSettings::getMaceModelPath() const
-{
-    return _maceModelPath.get();
-}
-
-/**
- * @brief returns the qmScript
- *
- * @return const std::string&
- */
-const std::string &ExternalQMSettings::getQMScript() const
-{
-    return _qmScript.get();
-}
-
-/**
- * @brief returns the qmScriptFullPath
- *
- * @return const std::string&
- */
-const std::string &ExternalQMSettings::getQMScriptFullPath() const
-{
-    return _qmScriptFullPath.get();
-}
-
-/**
- * @brief returns the slakosType
- *
- * @return SlakosType
- */
-SlakosType DftbSettings::getSlakosType() const { return _slakosType.get(); }
-
-/**
- * @brief returns the slakosPath
- *
- * @return const std::string&
- */
-const std::string &DftbSettings::getSlakosPath() const
-{
-    return _slakosPath.get();
-}
-
-/**
- * @brief returns if third order DFTB should be used
- *
- * @return bool
- */
-bool DftbSettings::useThirdOrderDftb() const
-{
-    return _useThirdOrderDftb.get();
-}
-
-/**
  * @brief returns the Hubbard Derivative dictionary
  *
  * @return std::unordered_map<std::string, double>
@@ -635,69 +380,4 @@ std::optional<std::unordered_map<std::string, double>> DftbSettings::
         return std::nullopt;
 
     return _hubbardDerivs.get();
-}
-
-/**
- * @brief returns if the Hubbard Derivative dictionary was set by the user
- *
- * @return bool
- */
-bool DftbSettings::isHubbardDerivsSetByUser() const
-{
-    return _hubbardDerivs.isSetByUser();
-}
-
-/**
- * @brief returns if the dispersion correction should be used
- *
- * @return bool
- */
-bool QMSettings::useDispersionCorr() const
-{
-    return _useDispersionCorrection.get();
-}
-
-/**
- * @brief returns if the net force should be removed after reading in the QM
- * forces
- *
- * @return bool
- */
-bool QMSettings::getRemoveNetForce() const { return _removeNetForce.get(); }
-
-/**
- * @brief returns the xTBMethod
- *
- * @return XtbMethod
- */
-XtbMethod XtbSettings::getXtbMethod() const { return _xtbMethod.get(); }
-
-/**
- * @brief returns the qmLoopTimeLimit
- *
- * @return const TimeMs&
- */
-const TimeMs &QMSettings::getQMLoopTimeLimit() const
-{
-    return _qmLoopTimeLimit.get();
-}
-
-/**
- * @brief returns the FeNNol model path
- *
- * @return const std::string&
- */
-const std::string &FennolSettings::getFennolModelPath() const
-{
-    return _fennolModelPath.get();
-}
-
-/**
- * @brief returns if GPU pre-processing should be used for FeNNol
- *
- * @return bool
- */
-bool FennolSettings::useGPUPreprocessing() const
-{
-    return _useGPUPreprocessing.get();
 }
