@@ -154,7 +154,7 @@ namespace input::molDescriptor
             }
         }
 
-        _checkQMReferenceEnergies(simulationBox.getMoleculeTypes());
+        _checkQMReferenceEnergies(simulationBox.get_moleculeTypes());
     }
 
     /**
@@ -260,7 +260,7 @@ namespace input::molDescriptor
         }
 
         molecule.setMoltype(
-            MolType{simulationBox.getMoleculeTypes().size() + 1}
+            MolType{simulationBox.get_moleculeTypes().size() + 1}
         );
 
         std::string line;

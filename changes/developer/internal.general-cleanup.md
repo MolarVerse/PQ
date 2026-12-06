@@ -1,1 +1,2 @@
 - enforce using `fileName` instead of `filename`
+- remove engine deps from `GuffDatReader`
