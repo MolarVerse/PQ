@@ -35,7 +35,7 @@
 #include "restartFileReader/restartFileSection.hpp"
 #include "testRestartFileSection.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST_F(TestBoxSection, testKeyword) { EXPECT_EQ(_section->keyword(), "box"); }
 

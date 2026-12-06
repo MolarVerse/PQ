@@ -31,7 +31,6 @@
 #include "physicalData.hpp"
 #include "potentialSettings.hpp"
 #include "simulationBox.hpp"
-#include "unit_types.hpp"
 
 namespace ff
 {

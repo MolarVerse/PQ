@@ -23,7 +23,7 @@
 #include "steepestDescent.hpp"
 
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace opt
 {

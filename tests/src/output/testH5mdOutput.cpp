@@ -33,7 +33,8 @@
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/units.hpp"
 
 namespace
 {
@@ -72,11 +73,13 @@ TEST(TestH5mdOutput, writesOnlyWithHdf5)
     const std::string filename = "testH5mdOutput.h5md";
     std::filesystem::remove(filename);
 
+    UnitSettings unitSettings;
+
     if (!out::H5mdOutput::available())
     {
         {
             const auto      step = 10;
-            out::H5mdOutput output{filename, true};
+            out::H5mdOutput output{filename, true, unitSettings};
             output.write(makeFrame(), step, 0.5 * fs * step);
             output.close();
         }
@@ -86,14 +89,14 @@ TEST(TestH5mdOutput, writesOnlyWithHdf5)
 
     {
         const auto      step = 10;
-        out::H5mdOutput output{filename, false};
+        out::H5mdOutput output{filename, false, unitSettings};
         output.write(makeFrame(), step, 0.5 * fs * step);
         output.close();
     }
 
     EXPECT_TRUE(std::filesystem::exists(filename));
     EXPECT_THROW_MSG(
-        out::H5mdOutput(filename, false),
+        out::H5mdOutput(filename, false, unitSettings),
         exc::InputFileException,
         "File already exists - filename = " + filename
     );

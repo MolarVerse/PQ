@@ -30,7 +30,7 @@
 #include "potentialSettings.hpp"
 #include "testSetup.hpp"
 #include "testUtils.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief test the setup cell list function after parsing input

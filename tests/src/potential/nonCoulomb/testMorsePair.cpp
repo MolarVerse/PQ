@@ -27,7 +27,7 @@
 
 #include "morsePair.hpp"
 #include "strongTypes.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests the equals operator of pot::MorsePair

@@ -27,7 +27,9 @@
 #include <mstd/utils.hpp>
 #include <string>
 
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
+
+class UnitSettings;
 
 namespace out
 {
@@ -47,7 +49,11 @@ namespace out
         std::unique_ptr<Impl> _impl;
 
        public:
-        H5mdOutput(const std::string &filename, bool overwrite);
+        H5mdOutput(
+            const std::string  &filename,
+            bool                overwrite,
+            const UnitSettings &unitSettings
+        );
         ~H5mdOutput();
 
         MSTD_NO_COPY(H5mdOutput)

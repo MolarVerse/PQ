@@ -24,7 +24,8 @@
 #define OPT__CONVERGENCE__CONVERGENCE_HPP
 
 #include "enums/convergence.hpp"
-#include "unit_types.hpp"
+#include "units/quantity.hpp"
+#include "units/unit_types.hpp"
 
 namespace opt
 {

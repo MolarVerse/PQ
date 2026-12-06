@@ -38,7 +38,7 @@
 #include "optEngine.hpp"
 #include "optimizerSettings.hpp"
 #include "steepestDescent.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace setup
 {

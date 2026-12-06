@@ -37,7 +37,7 @@
 #include "stdoutOutput.hpp"
 #include "stepCountSection.hpp"
 #include "stringUtilities.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "version.hpp"
 
 namespace input::restartFile

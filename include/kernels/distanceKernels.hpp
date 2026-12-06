@@ -23,7 +23,7 @@
 #ifndef KERNELS__DISTANCE_KERNELS_HPP
 #define KERNELS__DISTANCE_KERNELS_HPP
 
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace molsys
 {

@@ -26,7 +26,7 @@
 #include "keyRegistry.hpp"
 #include "potentialSettings.hpp"
 #include "rangeValidator.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input
 {

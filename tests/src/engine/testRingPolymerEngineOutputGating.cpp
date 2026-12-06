@@ -33,7 +33,7 @@
 #include "ringPolymerqmmdEngine.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef WITH_MPI
 #include "mpi.hpp"

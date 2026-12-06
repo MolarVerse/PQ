@@ -34,7 +34,7 @@
 #include "orthorhombicBox.hpp"
 #include "ringPolymerRestartFileOutput.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @class TestRingPolymerRestartFileOutput
