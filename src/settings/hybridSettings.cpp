@@ -24,7 +24,6 @@
 
 #include <algorithm>
 #include <format>
-#include <vector>
 
 #include "exceptions.hpp"
 #include "fileSettings.hpp"

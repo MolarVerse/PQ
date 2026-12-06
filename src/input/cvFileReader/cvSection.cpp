@@ -24,7 +24,6 @@
 
 #include <mstd/string/join.hpp>
 
-#include "cvs/cv/cvRegistry.hpp"
 #include "cvs/cv/cvSpec.hpp"
 #include "cvs/cv/cvUtils.hpp"
 #include "enums/cv.hpp"

@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__CV_SPEC_HPP
-#define CVS__CV_SPEC_HPP
+#ifndef CVS__CV__CV_SPEC_HPP
+#define CVS__CV__CV_SPEC_HPP
 
 #include <optional>
 #include <unordered_map>
@@ -65,4 +65,4 @@ namespace cv
 
 }   // namespace cv
 
-#endif   // CVS__CV_SPEC_HPP
+#endif   // CVS__CV__CV_SPEC_HPP

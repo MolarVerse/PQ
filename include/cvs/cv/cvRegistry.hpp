@@ -26,7 +26,6 @@
 #include <unordered_map>
 
 #include "cvs/cv/collectiveVariable.hpp"
-#include "cvs/cv/cvSpec.hpp"
 #include "strongTypes.hpp"
 
 namespace cv
