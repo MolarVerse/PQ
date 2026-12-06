@@ -955,10 +955,9 @@ TEST_F(TestConstraints, calculateVirialAfterMShake)
         auto atom = std::make_shared<molsys::Atom>();
         atom->setName("H");
         atom->initMass();
-        atom->setPositionOld(positions[index] + (5.0 * angstrom));
-        atom->setPosition(
-            positions[index] + (5.0 * angstrom) + (shift[index] * angstrom)
-        );
+        const auto offset = linalg::Vec3D{5.0, 5.0, 5.0} * angstrom;
+        atom->setPositionOld(positions[index] + offset);
+        atom->setPosition(positions[index] + offset + (shift[index] * angstrom));
         atom->setVelocity(Vel3D::zero());
         molecule.addAtom(atom);
     }
