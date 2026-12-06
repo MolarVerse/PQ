@@ -31,7 +31,7 @@ namespace cv
      */
     void CVSpecManager::addCVSpec(const CVSpec &spec)
     {
-        _specs.at(spec.label) = spec;
+        _specs.insert_or_assign(spec.label, spec);
     }
 
     /**
