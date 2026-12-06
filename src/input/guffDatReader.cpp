@@ -67,7 +67,12 @@ namespace input::guffdat
      * 2. read()
      * 3. postProcessSetup()
      *
-     * @param engine
+     * @param settings the simulation settings containing file paths and other
+     * configuration options
+     * @param simulationBox the simulation box containing the molecular system
+     * @param guffNonCoulomb the non-coulombic guff potential object to be
+     * populated
+     * @param logOutput the log output object for writing status messages
      */
     void readGuffDat(
         const Settings        &settings,
@@ -123,10 +128,10 @@ namespace input::guffdat
     /**
      * @brief Construct a new Guff Dat Reader:: Guff Dat Reader object
      *
-     * @param engine
+     * @param fileName the name of the guff.dat file to be read
      */
-    GuffDatReader::GuffDatReader(std::string filename)
-        : _fileName(std::move(filename))
+    GuffDatReader::GuffDatReader(std::string fileName)
+        : _fileName(std::move(fileName))
     {
     }
 
@@ -259,7 +264,17 @@ namespace input::guffdat
      * For further details about the entries of the line see the documentation
      * of the guff.dat file
      *
-     * @param lineCommands
+     * @param lineCommands the individual components of the line from the
+     * guff.dat file, split by whitespace
+     * @param simulationBox the simulation box containing the molecule types and
+     * atom types
+     * @param nonCoulombicCutoff the cutoff distance for non-coulombic
+     * interactions
+     * @param guffNonCoulomb the non-coulombic guff potential object to be
+     * populated
+     * @param nonCoulombType the type of non-coulombic interaction to be added
+     * @param isInterWaterModelSet flag indicating if the inter-water model is
+     * set
      *
      * æTODO: introduce keyword to ignore coulomb preFactors and use
      * moldescriptor instead
@@ -368,6 +383,9 @@ namespace input::guffdat
      * @param atomType2
      * @param coefficients
      * @param rncCutoff
+     * @param guffNonCoulomb the non-coulombic guff potential object to be
+     * populated
+     * @param nonCoulombType the type of non-coulombic interaction to be added
      *
      * @throws exc::UserInputException if nonCoulombic type is invalid
      */
@@ -464,6 +482,8 @@ namespace input::guffdat
      * @param atomType2
      * @param coefficients
      * @param rncCutoff
+     * @param guffNonCoulomb the non-coulombic guff potential object to be
+     * populated
      */
     void GuffDatReader::addLennardJonesPair(
         MolType                    molType1,
@@ -515,6 +535,8 @@ namespace input::guffdat
      * @param atomType2
      * @param coefficients
      * @param rncCutoff
+     * @param guffNonCoulomb the non-coulombic guff potential object to be
+     * populated
      */
     void GuffDatReader::addBuckinghamPair(
         MolType                    molType1,
@@ -567,6 +589,8 @@ namespace input::guffdat
      * @param atomType2
      * @param coefficients
      * @param rncCutoff
+     * @param guffNonCoulomb the non-coulombic guff potential object to be
+     * populated
      */
     void GuffDatReader::addMorsePair(
         MolType                    molType1,
@@ -622,6 +646,8 @@ namespace input::guffdat
      * @param atomType2
      * @param coefficients
      * @param rncCutoff
+     * @param guffNonCoulomb the non-coulombic guff potential object to be
+     * populated
      */
     void GuffDatReader::addGuffPair(
         MolType                                                    molType1,
@@ -903,6 +929,11 @@ namespace input::guffdat
      *
      * @param molType1 1-based index of the first molecule type
      * @param molType2 1-based index of the second molecule type
+     * @param simulationBox the simulation box containing the molecule types and
+     * their configurations
+     * @param isInterWaterModelSet flag indicating if the inter-water model is
+     * enabled
+     *
      * @return true if the inter-water model is set and both indices equal the
      *         configured water type; false otherwise
      */

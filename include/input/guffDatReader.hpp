@@ -76,7 +76,7 @@ namespace input::guffdat
         std::vector<std::vector<std::vector<std::vector<bool>>>> _isGuffPairSet;
 
        public:
-        explicit GuffDatReader(std::string filename);
+        explicit GuffDatReader(std::string fileName);
 
         void setupGuffMaps(
             const molsys::SimulationBox &simulationBox,
