@@ -29,8 +29,8 @@
 
 #include "atomicNumber.hpp"
 #include "box.hpp"
-#include "frame.hpp"
 #include "enums/units.hpp"
+#include "frame.hpp"
 #include "staticMatrix.hpp"
 #include "unitSettings.hpp"
 #include "units/units.hpp"
@@ -140,8 +140,7 @@ namespace out::h5md
         values.clear();
         for (const auto &atom : frame.atoms)
         {
-            const auto velocity =
-                toUnit(atom.velocity, outputUnits.velocity);
+            const auto velocity = toUnit(atom.velocity, outputUnits.velocity);
             values.insert(values.end(), velocity.begin(), velocity.end());
         }
     }
@@ -250,19 +249,21 @@ namespace out::h5md
              .attributes = {},
              .datasets   = {{.name = "species", .read = species}},
              .elements =
-                 {{.name        = "position",
-                   .unit = unitLabel(outputUnits.position, UnitLabelStyle::H5MD),
+                 {{.name = "position",
+                   .unit =
+                       unitLabel(outputUnits.position, UnitLabelStyle::H5MD),
                    .precision   = Precision::FLOAT32,
                    .perAtom     = true,
                    .spatialAxes = 1,
                    .fill        = positions},
-                  {.name        = "velocity",
-                   .unit = unitLabel(outputUnits.velocity, UnitLabelStyle::H5MD),
+                  {.name = "velocity",
+                   .unit =
+                       unitLabel(outputUnits.velocity, UnitLabelStyle::H5MD),
                    .precision   = Precision::FLOAT32,
                    .perAtom     = true,
                    .spatialAxes = 1,
                    .fill        = velocities},
-                  {.name        = "force",
+                  {.name = "force",
                    .unit = unitLabel(outputUnits.force, UnitLabelStyle::H5MD),
                    .precision   = Precision::FLOAT32,
                    .perAtom     = true,
@@ -281,7 +282,7 @@ namespace out::h5md
                    .value = std::vector<std::string>(3, "periodic")}},
              .datasets = {},
              .elements =
-                 {{.name        = "edges",
+                 {{.name = "edges",
                    .unit = unitLabel(outputUnits.box, UnitLabelStyle::H5MD),
                    .precision   = Precision::FLOAT64,
                    .perAtom     = false,
@@ -322,9 +323,7 @@ namespace out::h5md
                  .attributes = {{.name = unit, .value = std::string{"fs"}}}},
             .value = {
                 .name       = "value",
-                .attributes = {
-                    {.name = unit, .value = element.unit}
-                }
+                .attributes = {{.name = unit, .value = element.unit}}
             },
         };
     }
