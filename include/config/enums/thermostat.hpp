@@ -40,7 +40,8 @@ enum class ThermostatType : std::uint8_t;
     X(BERENDSEN)                \
     X(VELOCITY_RESCALING)       \
     X(LANGEVIN)                 \
-    X(NOSE_HOOVER)
+    X(NOSE_HOOVER)              \
+    X(NOSE_HOOVER_MTK)
 
 MSTD_ENUM(ThermostatType, std::uint8_t, THERMOSTAT_TYPE_LIST)
 
@@ -60,10 +61,23 @@ namespace mstd
     {
         static constexpr auto value = makeAliases<ThermostatType>(
             {{"nh_chain", ThermostatType::NOSE_HOOVER},
+             {"nh_chain_mtk", ThermostatType::NOSE_HOOVER_MTK},
              {"rescale", ThermostatType::VELOCITY_RESCALING}}
         );
     };
 
 }   // namespace mstd
+
+/**
+ * @brief true for both Nose-Hoover chain thermostats
+ *
+ * @param type thermostat type
+ * @return bool
+ */
+[[nodiscard]] constexpr bool isNoseHooverType(ThermostatType type)
+{
+    return type == ThermostatType::NOSE_HOOVER ||
+           type == ThermostatType::NOSE_HOOVER_MTK;
+}
 
 #endif   // CONFIG__ENUMS__THERMOSTAT_HPP

@@ -29,6 +29,7 @@
 #include <fstream>
 #include <iosfwd>
 #include <limits>
+#include <map>
 #include <memory>
 #include <optional>
 #include <sstream>
@@ -39,6 +40,7 @@
 #include "enums/rstMetaData.hpp"
 #include "exceptions.hpp"
 #include "frame.hpp"
+#include "noseHooverMTKThermostat.hpp"
 #include "noseHooverThermostat.hpp"
 #include "thermostat.hpp"
 #include "thermostatSettings.hpp"
@@ -96,6 +98,33 @@ TEST_F(TestRstFileOutput, write)
  * @brief tests writing the restart file
  *
  */
+TEST_F(TestRstFileOutput, frameWithNoseHooverMTKKeepsTheChain)
+{
+    NoseHooverSettings noseHooverSettings;
+    noseHooverSettings.set_nhCouplingFreqByUser(1.0e13 * Hz);
+    noseHooverSettings.set_chiByUser(
+        std::map<size_t, Action>{
+            {0, 1.5 * kcal_per_mol * s},
+            {1, 2.5 * kcal_per_mol * s}
+        }
+    );
+    noseHooverSettings.set_zetaByUser(
+        std::map<size_t, Quantity>{{0, 3.0}, {1, 4.0}}
+    );
+    noseHooverSettings.set_nhChainLengthByUser(2);
+    const auto thermostat =
+        thermostat::NoseHooverMTKThermostat(noseHooverSettings);
+
+    const auto frame = out::Frame{*_simulationBox, thermostat};
+
+    ASSERT_EQ(frame.noseHooverChain.size(), 2);
+    EXPECT_EQ(
+        frame.noseHooverChain[1].first.numerical_value_in(kcal_per_mol * s),
+        2.5
+    );
+    EXPECT_EQ(frame.noseHooverChain[1].second.numerical_value_in(one), 4.0);
+}
+
 TEST_F(TestRstFileOutput, writeWithNoseHoover)
 {
     NoseHooverSettings noseHooverSettings;
