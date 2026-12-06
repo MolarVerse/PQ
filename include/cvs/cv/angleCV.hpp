@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__ANGLE_CV_HPP
-#define CVS__ANGLE_CV_HPP
+#ifndef CVS__CV__ANGLE_CV_HPP
+#define CVS__CV__ANGLE_CV_HPP
 
 #include <string>
 
@@ -77,4 +77,4 @@ namespace cv
 
 }   // namespace cv
 
-#endif   // CVS__ANGLE_CV_HPP
+#endif   // CVS__CV__ANGLE_CV_HPP

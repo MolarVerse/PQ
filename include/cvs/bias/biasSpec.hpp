@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__BIAS_SPEC_HPP
-#define CVS__BIAS_SPEC_HPP
+#ifndef CVS__BIAS__BIAS_SPEC_HPP
+#define CVS__BIAS__BIAS_SPEC_HPP
 
 #include <mstd/utils/members.hpp>
 #include <variant>
@@ -72,4 +72,4 @@ namespace cv
     };
 }   // namespace cv
 
-#endif   // CVS__BIAS_SPEC_HPP
+#endif   // CVS__BIAS__BIAS_SPEC_HPP

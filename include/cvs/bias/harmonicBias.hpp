@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__HARMONIC_BIAS_HPP
-#define CVS__HARMONIC_BIAS_HPP
+#ifndef CVS__BIAS__HARMONIC_BIAS_HPP
+#define CVS__BIAS__HARMONIC_BIAS_HPP
 
 #include <mstd/types.hpp>
 
@@ -63,8 +63,8 @@ namespace cv
         );
 
         [[nodiscard]]
-        EnergyPerMol apply(const molsys::SimulationBox& box) override;
+        EnergyPerMol apply(const molsys::SimulationBox& simulationBox) override;
     };
 }   // namespace cv
 
-#endif   // CVS__HARMONIC_BIAS_HPP
+#endif   // CVS__BIAS__HARMONIC_BIAS_HPP

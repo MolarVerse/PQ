@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__BIAS_HPP
-#define CVS__BIAS_HPP
+#ifndef CVS__BIAS__BIAS_HPP
+#define CVS__BIAS__BIAS_HPP
 
 #include "units/unit_types.hpp"
 
@@ -57,4 +57,4 @@ namespace cv
     };
 }   // namespace cv
 
-#endif   // CVS__BIAS_HPP
+#endif   // CVS__BIAS__BIAS_HPP

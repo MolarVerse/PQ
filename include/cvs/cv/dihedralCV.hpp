@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__DIHEDRAL_CV_HPP
-#define CVS__DIHEDRAL_CV_HPP
+#ifndef CVS__CV__DIHEDRAL_CV_HPP
+#define CVS__CV__DIHEDRAL_CV_HPP
 
 #include <string>
 
@@ -61,10 +61,12 @@ namespace cv
         );
 
         [[nodiscard]]
-        Angle calculate(const molsys::SimulationBox &box) const override;
+        Angle calculate(
+            const molsys::SimulationBox &simulationBox
+        ) const override;
 
         void applyBiasForce(
-            const molsys::SimulationBox &box,
+            const molsys::SimulationBox &simulationBox,
             const AngleForce            &dEdCV
         ) const override;
 
@@ -79,4 +81,4 @@ namespace cv
 
 }   // namespace cv
 
-#endif   // CVS__DIHEDRAL_CV_HPP
+#endif   // CVS__CV__DIHEDRAL_CV_HPP

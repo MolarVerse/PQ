@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__DISTANCE_CV_HPP
-#define CVS__DISTANCE_CV_HPP
+#ifndef CVS__CV__DISTANCE_CV_HPP
+#define CVS__CV__DISTANCE_CV_HPP
 
 #include <string>
 
@@ -66,4 +66,4 @@ namespace cv
 
 }   // namespace cv
 
-#endif   // CVS__DISTANCE_CV_HPP
+#endif   // CVS__CV__DISTANCE_CV_HPP

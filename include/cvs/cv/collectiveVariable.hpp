@@ -20,15 +20,14 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__COLLECTIVE_VARIABLE_HPP
-#define CVS__COLLECTIVE_VARIABLE_HPP
+#ifndef CVS__CV__COLLECTIVE_VARIABLE_HPP
+#define CVS__CV__COLLECTIVE_VARIABLE_HPP
 
 #include <mstd/units/namespace.hpp>
 #include <mstd/utils.hpp>
 #include <string>
 #include <vector>
 
-#include "enums/cv.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
@@ -129,4 +128,4 @@ namespace cv
 
 }   // namespace cv
 
-#endif   // CVS__COLLECTIVE_VARIABLE_HPP
+#endif   // CVS__CV__COLLECTIVE_VARIABLE_HPP

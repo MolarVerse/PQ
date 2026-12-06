@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__BIAS_FACTORY_HPP
-#define CVS__BIAS_FACTORY_HPP
+#ifndef CVS__BIAS__BIAS_FACTORY_HPP
+#define CVS__BIAS__BIAS_FACTORY_HPP
 
 #include <memory>
 #include <span>
@@ -51,7 +51,10 @@ namespace cv
      * wrong number of atoms
      */
     [[nodiscard]]
-    AnyCV makeCV(const CVSpec &spec, const molsys::SimulationBox &box);
+    AnyCV makeCV(
+        const CVSpec                &spec,
+        const molsys::SimulationBox &simulationBox
+    );
 
     /**
      * @brief build all CVs of a run
@@ -62,7 +65,7 @@ namespace cv
     [[nodiscard]]
     CVRegistry makeCVs(
         std::span<const CVSpec>      specs,
-        const molsys::SimulationBox &box
+        const molsys::SimulationBox &simulationBox
     );
 
     /**
@@ -80,4 +83,4 @@ namespace cv
 
 }   // namespace cv
 
-#endif   // CVS__BIAS_FACTORY_HPP
+#endif   // CVS__BIAS__BIAS_FACTORY_HPP
