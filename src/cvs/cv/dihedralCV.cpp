@@ -25,6 +25,7 @@
 #include <format>
 
 #include "atom.hpp"
+#include "constants.hpp"
 #include "mathUtilities.hpp"
 #include "simulationBox.hpp"
 #include "units/unit_types.hpp"
@@ -120,6 +121,19 @@ namespace cv
         const auto distance432Squared = normSquared(crossPosition432);
 
         const auto distance23 = norm(dPosition23);
+
+        // three atoms on a line have no plane: skip the force instead of
+        // dividing by zero, as AngleCV does for collinear atoms
+        constexpr auto thresholdSquared =
+            COLINEAR_SINALPHA_THRESHOLD * COLINEAR_SINALPHA_THRESHOLD;
+        const auto distance23Squared = normSquared(dPosition23);
+        if (!(distance123Squared >
+              thresholdSquared * normSquared(dPosition12) * distance23Squared) ||
+            !(distance432Squared >
+              thresholdSquared * normSquared(dPosition43) * distance23Squared))
+        {
+            return;
+        }
 
         auto       forceMagnitude = distance23 / distance123Squared;
         const auto forceVector12  = forceMagnitude * crossPosition123;
