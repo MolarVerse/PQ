@@ -1,1 +1,2 @@
 - enforce using `fileName` instead of `filename`
+- enforce using `jobType` instead of `jobtype`
