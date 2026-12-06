@@ -61,13 +61,10 @@ namespace input::cv
         std::vector<RawBiasSpec> _specs;
 
        public:
-        void add(const RawBiasSpec &spec) { _specs.emplace_back(spec); }
+        void add(const RawBiasSpec &spec);
 
         [[nodiscard]]
-        const std::vector<RawBiasSpec> &getSpecs() const
-        {
-            return _specs;
-        }
+        const std::vector<RawBiasSpec> &getSpecs() const;
     };
 
     std::unordered_map<std::string, std::string> parseKeyValueLine(

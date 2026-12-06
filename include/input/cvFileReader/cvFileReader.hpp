@@ -52,7 +52,7 @@ namespace input::cv
 
        public:
         CVFileReader(
-            const std::string   &filename,
+            const std::string   &fileName,
             ::cv::CVSpecManager &cvSpecManager
         );
         ~CVFileReader() override;

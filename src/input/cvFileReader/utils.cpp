@@ -27,6 +27,27 @@
 
 namespace input::cv
 {
+
+    /**
+     * @brief Adds a raw bias specification to the manager.
+     *
+     * @param spec The raw bias specification to add.
+     */
+    void RawBiasSpecManager::add(const RawBiasSpec &spec)
+    {
+        _specs.emplace_back(spec);
+    }
+
+    /**
+     * @brief Retrieves all raw bias specifications stored in the manager.
+     *
+     * @return A constant reference to the vector of raw bias specifications.
+     */
+    const std::vector<RawBiasSpec> &RawBiasSpecManager::getSpecs() const
+    {
+        return _specs;
+    }
+
     /**
      * Parses a line of key-value pairs separated by '='.
      *
