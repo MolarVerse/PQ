@@ -25,7 +25,7 @@
 #include <cmath>
 
 #include "convergence.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace
 {

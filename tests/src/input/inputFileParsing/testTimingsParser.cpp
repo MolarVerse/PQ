@@ -30,7 +30,7 @@
 #include "throwWithMessage.hpp"
 #include "timingsInputParser.hpp"
 #include "timingsSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests parsing the "timestep" command

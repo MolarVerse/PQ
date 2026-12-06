@@ -41,7 +41,7 @@
 #include "testUtils.hpp"
 #include "throwWithMessage.hpp"
 #include "turbomoleRunner.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace
 {

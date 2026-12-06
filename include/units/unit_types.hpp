@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef UTILITIES__UNIT_TYPES_HPP
-#define UTILITIES__UNIT_TYPES_HPP
+#ifndef UNITS__UNIT_TYPES_HPP
+#define UNITS__UNIT_TYPES_HPP
 
 /// NOTE FOR DEVELOPERS
 /// This header defines type aliases for commonly used unit types in the
@@ -38,11 +38,6 @@
 #include "staticMatrix.hpp"
 #include "vector3d.hpp"
 
-using Quantity   = mstd::quantity<mstd::units::one>;
-using Quantity3D = linalg::Vector3D<mstd::quantity<mstd::units::one>>;
-using QuantityTensor3D =
-    linalg::StaticMatrix3x3<mstd::quantity<mstd::units::one>>;
-
 using Angle   = mstd::quantity<mstd::units::rad>;
 using Angle3D = linalg::Vector3D<mstd::quantity<mstd::units::rad>>;
 
@@ -57,11 +52,6 @@ using PressureTensor3D = linalg::StaticMatrix3x3<
     mstd::quantity<mstd::units::pressure[mstd::units::Pa]>>;
 using Compressibility = mstd::quantity<
     mstd::units::compressibility[mstd::units::one / mstd::units::Pa]>;
-
-using Temperature =
-    mstd::units::quantity_point<mstd::units::temperature[mstd::units::K]>;
-using TemperatureDiff =
-    mstd::quantity<mstd::units::temperature[mstd::units::K]>;
 
 using Frequency =
     mstd::units::quantity<mstd::units::frequency[mstd::units::Hz]>;
@@ -82,7 +72,7 @@ using Action       = mstd::quantity<EnergyPerMol::unit * Time::unit>;
 
 using Mass = mstd::quantity<mstd::units::g / mstd::units::mol>;
 
-// TODO: make Distance and Pos incompatible
+// TODO(97gamjak): make Distance and Pos incompatible
 using InvDistance = mstd::quantity<mstd::units::one / mstd::units::angstrom>;
 using DistanceSquared =
     mstd::quantity<mstd::units::angstrom * mstd::units::angstrom>;
@@ -190,23 +180,6 @@ using Density = mstd::quantity<mstd::units::kg / mstd::units::litre>;
 
 using Percent = mstd::quantity<mstd::units::percent>;
 
-[[nodiscard]]
-static inline Temperature toTemperature(double temperature)
-{
-    return mstd::units::point<mstd::units::K>(temperature);
-}
-
-[[nodiscard]]
-static inline Temperature scaleAbsTemp(Temperature absTemp, double scalar)
-{
-    return Temperature{absTemp.quantity_from_zero() * scalar};
-}
-
-[[nodiscard]]
-static inline Quantity tempRatio(Temperature absTemp, Temperature refTemp)
-{
-    return absTemp.quantity_from_zero() / refTemp.quantity_from_zero();
-}
 /**
  * @brief angle between two vectors of quantities (e.g. Pos3D x Pos3D)
  *
@@ -225,4 +198,4 @@ static inline Angle angle(const U &lhs, const U &rhs)
     return std::acos(std::clamp(cosine, -1.0, 1.0)) * mstd::units::rad;
 }
 
-#endif   // UTILITIES__UNIT_TYPES_HPP
+#endif   // UNITS__UNIT_TYPES_HPP

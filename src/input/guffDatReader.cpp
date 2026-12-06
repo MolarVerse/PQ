@@ -49,8 +49,8 @@
 #include "potentialSettings.hpp"
 #include "simulationBox.hpp"
 #include "stringUtilities.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "waterModelSettings.hpp"
 
 namespace input::guffdat
@@ -883,16 +883,6 @@ namespace input::guffdat
      * standard setters *
      *                  *
      ********************/
-
-    /**
-     * @brief set the filename of the guff.dat file
-     *
-     * @param filename
-     */
-    void GuffDatReader::setFilename(const std::string_view &filename)
-    {
-        _fileName = filename;
-    }
 
     /**
      * @brief set the guffCoulombCoefficients

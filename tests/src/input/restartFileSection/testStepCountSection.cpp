@@ -31,7 +31,7 @@
 #include "testRestartFileSection.hpp"
 #include "throwWithMessage.hpp"
 #include "timingsSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST_F(TestStepCountSection, testKeyword)
 {

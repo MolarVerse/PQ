@@ -34,7 +34,7 @@
 #include "settings.hpp"
 #include "testEnergyOutput.hpp"
 #include "thermostatSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests the order of all columns with every option active

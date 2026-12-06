@@ -34,7 +34,7 @@
 #include "qmSettings.hpp"
 #include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace setup
 {

@@ -24,7 +24,7 @@
 
 #include "coulombReactionField.hpp"
 #include "potentialSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests reaction-field energy, force, and cutoff continuity

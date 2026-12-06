@@ -33,7 +33,7 @@
 #include "orthorhombicBox.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "virial.hpp"
 
 class TestVirial : public ::testing::Test

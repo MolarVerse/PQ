@@ -29,7 +29,8 @@
 
 #include "box.hpp"
 #include "frame.hpp"
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/units.hpp"
 
 namespace out
 {
@@ -52,8 +53,9 @@ namespace out
         constexpr int         latticePrecision = 8;
         constexpr int         energyPrecision  = 10;
 
-        const auto matrix =
-            frame.box->getBoxMatrix().numerical_value_in(angstrom);
+        const auto &units = _get_unitSettings().getPQOutputUnits();
+
+        const auto matrix = toUnit(frame.box->getBoxMatrix(), units.box);
 
         _buffer.clear();
         _buffer.left(frame.atoms.size(), 0).put('\n');
@@ -85,8 +87,10 @@ namespace out
 
         for (const auto &atom : frame.atoms)
         {
-            const auto pos = frame.box->wrapPositionIntoBox(atom.position)
-                                 .numerical_value_in(angstrom);
+            const auto pos = toUnit(
+                frame.box->wrapPositionIntoBox(atom.position),
+                units.position
+            );
 
             _buffer.left(atom.name, NAME_WIDTH);
 
@@ -95,9 +99,8 @@ namespace out
                 _buffer.put(' ').fixed(value, FIXED_WIDTH, PRECISION);
             }
 
-            const auto vel = atom.velocity.numerical_value_in(angstrom / s);
-            const auto force =
-                atom.force.numerical_value_in(kcal_per_mol / angstrom);
+            const auto vel   = toUnit(atom.velocity, units.velocity);
+            const auto force = toUnit(atom.force, units.force);
 
             for (const double value : {vel[0], vel[1], vel[2]})
             {

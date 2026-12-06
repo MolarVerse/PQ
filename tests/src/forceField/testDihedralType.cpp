@@ -23,7 +23,7 @@
 #include <gtest/gtest.h>
 
 #include "dihedralType.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests operator== for DihedralType

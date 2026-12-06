@@ -16,6 +16,7 @@ set(source_files
     testSetting.cpp
     testSettingsBuilder.cpp
     testOptimizerSettings.cpp
+    testUnitSettings.cpp
 )
 
 foreach(source_file ${source_files})
