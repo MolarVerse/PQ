@@ -72,7 +72,7 @@ inline void TestParameterFileSection::SetUp()
     //       reading an unset parameter file name throws
     _settings.fileSettings.set_parameterFileByUser(_parameterFileName);
 
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.finalize();
 }
 

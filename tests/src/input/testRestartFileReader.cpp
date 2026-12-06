@@ -73,7 +73,7 @@ TEST_F(TestRstFileReader, determineSection)
  */
 TEST_F(TestRstFileReader, rstFileReading)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.timings.set_timeStepByUser(0.5 * fs);
     _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
@@ -105,7 +105,7 @@ TEST_F(TestRstFileReader, rstFileReading)
  */
 TEST_F(TestRstFileReader, startFileWithoutAtomsIsRefused)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.timings.set_timeStepByUser(0.5 * fs);
     _settings.timings.set_numberOfStepsByUser(100);
 
@@ -143,7 +143,7 @@ TEST_F(TestRstFileReader, startFileWithoutAtomsIsRefused)
  */
 TEST_F(TestRstFileReader, writeStepInfoMD)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.timings.set_timeStepByUser(0.5 * fs);
     _settings.timings.set_numberOfStepsByUser(100);
     _settings.timings.set_startingTimeByUser(2 * ps);
@@ -197,7 +197,7 @@ TEST_F(TestRstFileReader, writeStepInfoMD)
  */
 TEST_F(TestRstFileReader, writeStepInfoOpt)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
@@ -254,7 +254,7 @@ namespace
  */
 TEST_F(TestRstFileReader, readsMetaData)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.timings.set_timeStepByUser(0.5 * fs);
     _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
@@ -282,7 +282,7 @@ TEST_F(TestRstFileReader, readsMetaData)
     );
 
     EXPECT_EQ(
-        _settings.generalSettings.getRestartVersion(),
+        _settings.generalSettings.get_restartVersion(),
         SemVer::from_string("v1.2.3")
     );
     EXPECT_EQ(_settings.timings.get_startingStepCount(), 1232);
@@ -296,7 +296,7 @@ TEST_F(TestRstFileReader, readsMetaData)
  */
 TEST_F(TestRstFileReader, noMetaDataKeepsVersionInvalid)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.timings.set_timeStepByUser(0.5 * fs);
     _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(
@@ -317,7 +317,7 @@ TEST_F(TestRstFileReader, noMetaDataKeepsVersionInvalid)
         _engine->getLogOutput()
     );
 
-    EXPECT_FALSE(isValid(_settings.generalSettings.getRestartVersion()));
+    EXPECT_FALSE(isValid(_settings.generalSettings.get_restartVersion()));
 }
 
 /**
@@ -326,7 +326,7 @@ TEST_F(TestRstFileReader, noMetaDataKeepsVersionInvalid)
  */
 TEST_F(TestRstFileReader, malformedMetaDataThrows)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.timings.set_timeStepByUser(0.5 * fs);
     _settings.timings.set_numberOfStepsByUser(100);
     _settings.fileSettings.set_molDescriptorFileByUser(

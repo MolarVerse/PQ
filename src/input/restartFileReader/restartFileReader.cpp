@@ -127,7 +127,7 @@ namespace input::restartFile
 
         const auto stepCount = settings.timings.get_startingStepCount();
 
-        if (isMDJobType(settings.generalSettings.getJobtype()))
+        if (isMDJobType(settings.generalSettings.get_jobType()))
         {
             if (stepCount == 0 && !settings.timings.isStartingTimeSet())
             {
@@ -204,7 +204,7 @@ namespace input::restartFile
         out::LogOutput &logOutput
     )
     {
-        const auto &jobType = settings.generalSettings.getJobtype();
+        const auto &jobType = settings.generalSettings.get_jobType();
 
         if (isMDJobType(jobType))
         {

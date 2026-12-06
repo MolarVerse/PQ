@@ -1,1 +1,0 @@
-- Fix the build of release branches: the version taken from a branch `release/vX.Y.Z` is `vX.Y.Z+<hash>` like every other version, `SemVer` does not parse `vX.Y.Z-<hash>`; `testPQGitVersion` checks the version of a release branch, of another branch and of a detached checkout.

@@ -51,7 +51,7 @@ namespace input
          */
         void validateOptimizer(const Settings& settings)
         {
-            const auto& jobType = settings.generalSettings.getJobtype();
+            const auto& jobType = settings.generalSettings.get_jobType();
             const auto  optimizerActive =
                 isOptJobType(jobType) ||
                 (jobType == JobType::MM_HESSIAN &&
@@ -79,7 +79,7 @@ namespace input
         _validateTimings(settings);
         validateOptimizer(settings);
 
-        const auto& jobType = settings.generalSettings.getJobtype();
+        const auto& jobType = settings.generalSettings.get_jobType();
         if (isQMActivated(jobType))
         {
             _validateQM(
@@ -101,7 +101,7 @@ namespace input
         _validateReactionFieldCoulomb(
             settings.potentialSettings.get_coulombLRType()
         );
-        _validateRingPolymer(settings.generalSettings.getJobtype());
+        _validateRingPolymer(settings.generalSettings.get_jobType());
     }
 
     /**
@@ -111,7 +111,7 @@ namespace input
      */
     void InputFileReader::_validateRequiredKeywords(const Settings& settings)
     {
-        if (!settings.generalSettings.isJobtypeSetByUser())
+        if (!settings.generalSettings.is_jobTypeSetByUser())
         {
             throw exc::InputFileException(
                 "Missing keyword \"jobtype\" in input file"
@@ -136,7 +136,7 @@ namespace input
     {
         using enum JobType;
 
-        const auto jobType = settings.generalSettings.getJobtype();
+        const auto jobType = settings.generalSettings.get_jobType();
         const auto requiresNumberOfSteps =
             isMDJobType(jobType) || isOptJobType(jobType) ||
             (jobType == MM_HESSIAN &&
