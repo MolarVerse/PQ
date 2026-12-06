@@ -82,7 +82,7 @@ TEST(TestAdam, customBetasConstructorAcceptsBeta1AndBeta2)
 TEST(TestAdam, maxHistoryLengthIsTwo)
 {
     const opt::Adam adam(4U);
-    EXPECT_EQ(adam.maxHistoryLength(), 2U);
+    EXPECT_EQ(adam.getMaxHistoryLength(), 2U);
 }
 
 /* ---------- single update step ---------- */

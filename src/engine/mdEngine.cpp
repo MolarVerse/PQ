@@ -76,7 +76,7 @@ namespace engine
         const auto nSteps = getSettings().timings.get_numberOfSteps();
         utilities::TerminalProgressBar bar(static_cast<int>(nSteps));
         const auto &outputFileSettings = getSettings().outputFiles;
-        const auto  jobType = getSettings().generalSettings.getJobtype();
+        const auto  jobType = getSettings().generalSettings.get_jobType();
 
         for (; getStep() <= nSteps; _setStep(getStep() + 1))
         {
@@ -153,7 +153,7 @@ namespace engine
 
         get_constraints().calculateConstraintBondRefs(get_simulationBox());
 
-        const auto jobType = getSettings().generalSettings.getJobtype();
+        const auto jobType = getSettings().generalSettings.get_jobType();
         if (!isHybridJobtype(jobType))
         {
             const auto virial = virial::intraMolecularVirialCorrection(

@@ -125,9 +125,10 @@ intermolecular model are the same.
 | `end_temp` as synonym of `temp` | no. Elsewhere: unit |
 | Manostat Berendsen, isotropic | yes (`cgo` NPT) |
 | Manostat stochastic rescaling | partly: reproducibility with `random_seed`, with a temperature ramp, and an effect on the box; no reference values and no check that the pressure is reached. Elsewhere: unit |
-| `isotropy` semi/anisotropic/full, `fixed_axis`, `compressibility` | partly, Berendsen only: `anisotropic` and `xy` against references, `fixed_axis = z`, and the anisotropic box with the cell list. `full_anisotropic` in QM-MD (also from a box with 90° angles, see the triclinic row below) and its refusal in MM-MD. No: `xz`/`yz`, the other fixed axes, `compressibility`, and the semi-isotropic/anisotropic stochastic manostat. Elsewhere: unit |
+| `isotropy` semi/anisotropic/full, `fixed_axis`, `compressibility` | Berendsen: yes. `isotropic`, `anisotropic`, `xy`, `xz` and `yz` with the factors of the box checked against the equations (`cgo`, `test_cgo_manostat_axes`: the scaling of every step follows the scalar pressure, with `compressibility`, `p_relaxation` and `pressure` in it), also `anisotropic` and `xy` against references, the anisotropic box with the cell list, every `fixed_axis` (one or two axes, with `isotropic`, `anisotropic` and the allowed semi-isotropic combinations: the fixed axes keep their length) and the refused combinations (a fixed axis inside the plane of a semi-isotropic coupling, all axes fixed). `full_anisotropic` in QM-MD (also from a box with 90° angles, see the triclinic row below) and its refusal in MM-MD. Not: the semi-isotropic and anisotropic stochastic manostat, and the scaling with fixed axes against the equations (it needs the pressure of the free axes, which is not written). Elsewhere: unit |
 | Virial `molecular` / `atomic` | yes, both, only inside the NPT run (the pressure column of `.en` is compared) |
-| `init_velocities`, `random_seed`, `density`, `floating_point_type` | no. Elsewhere: unit |
+| `init_velocities`, `random_seed`, `density` | yes (`cgo`): `true` draws velocities only for a start file without any (exactly the target temperature) and keeps those of the file otherwise, `force` always draws, no `init_velocities` starts at 0 K with the warning; the same seed gives the same run bit for bit, another seed or none another run; `density` gives the cubic box of the total mass and is ignored with a box in the start file. Not: the distribution of the drawn velocities |
+| `floating_point_type` | no. Elsewhere: unit |
 | Reset kinetics (`nscale`, `fscale`, `nreset`, `freset`, `nreset_angular`, `freset_angular`) | yes (`cgo`): the temperature is the target temperature and the total or angular momentum is zero in exactly the steps that the keys select (a drifting start file makes the momentum reset visible; the temperature reset also resets the momentum). `freset_forces`: no, the `cgo` forces have no net force to remove. Elsewhere: unit |
 | `remove_net_force`, `dispersion`, `qm_force_dist` | no. Elsewhere: unit |
 
@@ -137,10 +138,10 @@ intermolecular model are the same.
 |---|---|
 | Wolf long range | yes (`cgo`, `chig`) |
 | Default Coulomb treatment (no `long_range`) | yes, in the QM/MM and QM tests |
-| Reaction field, shifted long range | no. Elsewhere: unit, perf benchmark |
+| Reaction field, shifted long range | yes (`pair_potentials`): energy and force of a charge pair against the formulas, with the shifted potential (`long_range = none`), the reaction field (`rf_epsilon` 80 and 5) and the Wolf summation (`wolf_param` 0.25 and 0.4), at two cutoffs and beyond them. Not: the cell list, a system with more than a pair. Elsewhere: unit, perf benchmark |
 | Non-Coulomb Buckingham via GUFF file | yes (`cgo`) |
 | Non-Coulomb LJ from the parameter file | yes (`chig`, through `force-field = on`) |
-| Non-Coulomb Morse, LJ 9-12, other GUFF mixtures | no. Elsewhere: unit |
+| Non-Coulomb Morse (parameter file), LJ 9-12, other GUFF mixtures | Morse of the parameter file: yes (`pair_potentials`, with `LJ` and `BUCKINGHAM`: energy and force of a pair against the formulas, shifted at the global cutoff and at the cutoff of the pair). The GUFF formula: yes (`guff`): every kind of term (power laws, Fermi terms, stretched exponentials) alone and all together against the general formula, and the coefficients of the Lennard-Jones, Lennard-Jones 9-12, Buckingham and Morse potentials against their closed forms, at two cutoffs and beyond them. Not: GUFF between more than two atoms, intramolecular GUFF pairs, a negative cutoff (the default). Elsewhere: unit |
 | Force field bonded terms: bonds, angles, dihedrals, impropers | yes (`chig`; bonds and angles also `qm-mm`) |
 | Linker `*` entries | yes (`chig`, 191 entries; none in `qm-mm`) |
 | J-coupling terms | no, and the term is not part of the force calculation yet (issue #904) |
@@ -156,7 +157,7 @@ intermolecular model are the same.
 | SHAKE / RATTLE (topology `SHAKE` section) | yes (`chig`), with tolerances `1e-3` / `1e9` that are loose on purpose |
 | Rigid water through the water models (`shake-iter`, `rattle-iter`) | yes (`qm-mm` hotspot tests) |
 | M-SHAKE (`mshake_file`, `shake = mshake`) | yes (`mshake`: reference, bond lengths and bond velocities). Not: M-SHAKE with other molecules than TIP3P water, with a manostat or with the force field. Elsewhere: regression (SHAKE vs M-SHAKE give the same trajectory), unit, example |
-| Distance constraints (`DIST_CONSTRAINTS`) | no. Elsewhere: unit |
+| Distance constraints (`DIST_CONSTRAINTS`) | yes (`distance_constraints`): flat-bottom restraints on one O-H pair, every written frame and both restraint energies against a model of the run (from outside either bound, constant and growing force constants), nothing happens between the bounds, off by default, invalid lines refused. Not: several constraints, constraints across molecules, with a thermostat or manostat, in QM-MD; in mm-opt they are refused |
 
 ### QM programs and hybrid QM/MM
 
@@ -192,10 +193,10 @@ intermolecular model are the same.
 | Feature | Status |
 |---|---|
 | Start file, moldescriptor, GUFF, topology, parameter, intra-nonbonded files | yes (by use) |
-| `output_freq` 1 and 2 | yes. Larger values and 0: no |
+| `output_freq` | yes (`cgo`): 1, 2, 3, 4, 7 against a run that writes every step (frames, rows and the interval averages of the energy and momentum files), and 0 (a dry run: only the log is written). A restart file is the state of the last step that was written |
 | Output files compared: `.xyz .vel .force .chrg .en` | yes |
 | Output files written but **not compared**: `.rst .box .stress .vir .mom .instant_en .info` (content), `.log`, `.timings`, `.ref` | see "What the checks cannot see" |
-| `overwrite_output`, `include_output_metadata`, custom file names | partly: `overwrite_output = on` in the QM tests; the rest no |
+| `overwrite_output`, `include_output_metadata`, `async_output`, custom file names | yes (`cgo`): a second run is refused and leaves the files as they are, `overwrite_output = on` replaces them; the metadata lines in the energy file and the frames; synchronous output gives the same files; renamed output files and the `default.*` names without `file_prefix`. Not: the ring polymer and the other output file keys |
 | Restart from a file that PQ wrote | yes, exactly (byte for byte): MM state, box and Nose-Hoover chain state (NVE, Berendsen NPT, Nose-Hoover chain on `cgo`). No: a restart in the middle of a temperature ramp, with the Langevin thermostat or with the cell list, and QM or QM/MM restarts |
 | Triclinic boxes | yes for QM-MD with DFTB+ (NVE, and a manostat with `full_anisotropic` that changes the angles, `anisotropic` that keeps them). A cubic start box with `full_anisotropic` becomes a box that can change its angles (QM-MD). MM-MD does not support triclinic boxes yet (issue #910); the refusal, also for `full_anisotropic`, is tested. No: ring polymer QM-MD, ASE and the other QM programs, the cell list and `fixed_axis` with a triclinic box |
 | Input errors and validation messages | two (`oh_mm_hessian`: invalid learning rates; a start file without atoms). Elsewhere: unit (`inputFileParser`, `inputValidation`) |

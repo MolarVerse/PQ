@@ -48,6 +48,7 @@ target_link_libraries(setup
     config_headers
     PRIVATE
     intraWater
+    file
 )
 
 if(BUILD_WITH_MPI)

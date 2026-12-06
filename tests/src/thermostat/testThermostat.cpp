@@ -153,7 +153,7 @@ TEST_F(TestThermostat, velocityRescalingThermostatType)
     auto            thermostat =
         thermostat::VelocityRescalingThermostat(100.0 * fs, generalSettings);
     EXPECT_EQ(
-        thermostat.get_thermostatType(),
+        thermostat.getThermostatType(),
         ThermostatType::VELOCITY_RESCALING
     );
 }
@@ -581,13 +581,11 @@ TEST_F(TestThermostat, langevinThermostatType)
 {
     GeneralSettings generalSettings;
     auto langevin = thermostat::LangevinThermostat(0.1 / s, generalSettings);
-    EXPECT_EQ(langevin.get_thermostatType(), ThermostatType::LANGEVIN);
+    EXPECT_EQ(langevin.getThermostatType(), ThermostatType::LANGEVIN);
 }
 
 namespace
 {
-    constexpr size_t nBathAtoms = 2000;
-
     /**
      * @brief a box of non-interacting atoms of mass 12 with zero velocity
      */
@@ -595,7 +593,7 @@ namespace
     {
         auto box = std::make_unique<molsys::SimulationBox>();
 
-        for (size_t i = 0; i < nBathAtoms; ++i)
+        for (size_t i = 0; i < 2000; ++i)
         {
             auto molecule = molsys::Molecule();
             auto atom     = std::make_shared<molsys::Atom>();
@@ -684,7 +682,7 @@ TEST_F(TestThermostat, langevinSameSeedGivesSameVelocities)
     auto run = []()
     {
         GeneralSettings generalSettings;
-        generalSettings.setRandomSeedByUser(42);
+        generalSettings.set_randomSeedByUser(42);
 
         auto bath = makeBath();
         auto langevin =
@@ -709,7 +707,7 @@ TEST_F(TestThermostat, langevinSameSeedGivesSameVelocities)
 TEST_F(TestThermostat, langevinBathEquilibratesToTargetTemperature)
 {
     GeneralSettings generalSettings;
-    generalSettings.setRandomSeedByUser(7);
+    generalSettings.set_randomSeedByUser(7);
 
     auto bath     = makeBath();
     auto data     = physicalData::PhysicalData();
@@ -761,7 +759,7 @@ TEST_F(TestThermostat, noseHooverThermostatType)
     NoseHooverSettings noseHooverSettings;
     noseHooverSettings.set_nhCouplingFreqByUser(1.0e13 * Hz);
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
-    EXPECT_EQ(thermostat.get_thermostatType(), ThermostatType::NOSE_HOOVER);
+    EXPECT_EQ(thermostat.getThermostatType(), ThermostatType::NOSE_HOOVER);
 }
 
 TEST_F(TestThermostat, noseHooverAppliesFiniteForceAndStateUpdates)
@@ -897,7 +895,7 @@ TEST_F(TestThermostat, velocityRescalingLambdaStatistics)
     const auto timeRatio = 0.1 / 10.0;
 
     GeneralSettings generalSettings;
-    generalSettings.setRandomSeedByUser(42);
+    generalSettings.set_randomSeedByUser(42);
     auto thermostat =
         thermostat::VelocityRescalingThermostat(10.0 * fs, generalSettings);
     const auto target =

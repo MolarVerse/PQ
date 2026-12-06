@@ -38,7 +38,7 @@ TEST_F(TestInputFileReader, parseInnerRegionCenter)
 {
     HybridSettings hybridSettings;
     auto           parser  = input::HybridInputParser{hybridSettings};
-    const auto     funcMap = parser.getKeywordFuncMap();
+    const auto     funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("inner_region_center"));
     const auto& parseFunc = funcMap.at("inner_region_center");
 
@@ -53,7 +53,7 @@ TEST_F(TestInputFileReader, parseForcedRegionLists)
 {
     HybridSettings hybridSettings;
     auto           parser  = input::HybridInputParser{hybridSettings};
-    const auto     funcMap = parser.getKeywordFuncMap();
+    const auto     funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("forced_core_list"));
     ASSERT_TRUE(funcMap.contains("forced_layer_list"));
     ASSERT_TRUE(funcMap.contains("forced_outer_list"));
@@ -96,7 +96,7 @@ TEST_F(TestInputFileReader, parseUseQMCharges)
 {
     HybridSettings hybridSettings;
     auto           parser  = input::HybridInputParser{hybridSettings};
-    const auto     funcMap = parser.getKeywordFuncMap();
+    const auto     funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("qm_charges"));
     const auto& parseUseQMChargesFunc = funcMap.at("qm_charges");
 
@@ -122,7 +122,7 @@ TEST_F(TestInputFileReader, parseRegionRadii)
 {
     HybridSettings hybridSettings;
     auto           parser  = input::HybridInputParser{hybridSettings};
-    const auto     funcMap = parser.getKeywordFuncMap();
+    const auto     funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("core_radius"));
     ASSERT_TRUE(funcMap.contains("layer_radius"));
     const auto& parseCoreRadiusFunc  = funcMap.at("core_radius");
@@ -167,7 +167,7 @@ TEST_F(TestInputFileReader, parseThicknesses)
 {
     HybridSettings hybridSettings;
     auto           parser  = input::HybridInputParser{hybridSettings};
-    const auto     funcMap = parser.getKeywordFuncMap();
+    const auto     funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("smoothing_region_thickness"));
     ASSERT_TRUE(funcMap.contains("point_charge_thickness"));
     const auto& parseSmoothingRegionThicknessFunc =
@@ -227,7 +227,7 @@ TEST_F(TestInputFileReader, parseSmoothingMethod)
 
     HybridSettings hybridSettings;
     auto           parser  = input::HybridInputParser{hybridSettings};
-    const auto     funcMap = parser.getKeywordFuncMap();
+    const auto     funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("smoothing_method"));
     const auto& parseSmoothingMethodFunc = funcMap.at("smoothing_method");
 
@@ -359,7 +359,7 @@ TEST_F(TestInputFileReader, innerRegionCenterAcceptsFirstAtom)
 {
     HybridSettings hybridSettings;
     auto           parser  = input::HybridInputParser{hybridSettings};
-    const auto     funcMap = parser.getKeywordFuncMap();
+    const auto     funcMap = keywordFuncs(parser);
 
     EXPECT_NO_THROW(
         funcMap.at("inner_region_center")({"inner_region_center", "=", "0"}, 0)

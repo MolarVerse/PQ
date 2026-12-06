@@ -40,7 +40,7 @@ namespace setup
      */
     void setupResetKinetics(engine::Engine &engine)
     {
-        if (!isMDJobType(engine.getSettings().generalSettings.getJobtype()))
+        if (!isMDJobType(engine.getSettings().generalSettings.get_jobType()))
             return;
 
         out::StdoutOutput::writeSetup("Reset Kinetics");

@@ -28,6 +28,16 @@
 namespace input
 {
     /**
+     * @brief the name under which a key is registered and looked up: lower
+     * case, with "_" instead of "-"
+     *
+     * @param name the name as written in the input file or in the metadata
+     * @return the normalized name
+     */
+    [[nodiscard]]
+    std::string normalizeKeyName(const std::string &name);
+
+    /**
      * @class InputRegistry
      *
      * @brief owns a set of InputKey<T> instances for one InputFileParser
@@ -51,6 +61,15 @@ namespace input
             const std::vector<std::string> &lineElements,
             size_t                          lineNumber
         );
+
+        [[nodiscard]]
+        bool contains(const std::string &name) const;
+
+        [[nodiscard]]
+        bool isSet(const std::string &name) const;
+
+        [[nodiscard]]
+        std::vector<std::string> keys() const;
 
         template <typename T>
         [[nodiscard]]

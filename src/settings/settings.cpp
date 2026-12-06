@@ -25,7 +25,6 @@
 #include <cmath>
 #include <format>
 
-#include "constraintSettings.hpp"
 #include "enums/jobtype.hpp"
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
@@ -54,7 +53,7 @@ namespace
         const auto thermostatType = thermostatSettings.get_thermostatType();
         const auto hasRamp        = kinetics.is_startTemperatureSetByUser();
 
-        if (isMDJobType(generalSettings.getJobtype()) &&
+        if (isMDJobType(generalSettings.get_jobType()) &&
             (thermostatType == ThermostatType::BERENDSEN ||
              thermostatType == ThermostatType::VELOCITY_RESCALING))
         {
@@ -138,36 +137,6 @@ namespace
             );
         }
     }
-
-    /**
-     * @brief rejects constraints in geometry optimizations
-     *
-     * @details the optimizer does not apply them, so the run would silently
-     * ignore them; a rigid water model turns SHAKE on in finalize()
-     *
-     * @throws exc::InputFileException if mm-opt has any constraint active
-     */
-    void validateOptConstraints(
-        const ConstraintSettings& constraintSettings,
-        const GeneralSettings&    generalSettings
-    )
-    {
-        const auto jobType = generalSettings.getJobtype();
-
-        if (!isOptJobType(jobType) || !constraintSettings.isActive())
-        {
-            return;
-        }
-
-        throw exc::InputFileException(
-            std::format(
-                "Job type {} does not apply SHAKE, M-SHAKE or distance "
-                "constraints. Set shake = off and distance-constraints = off "
-                "(a rigid water model also turns SHAKE on).",
-                JobTypeMeta::toString(jobType)
-            )
-        );
-    }
 }   // namespace
 
 /**
@@ -175,18 +144,23 @@ namespace
  */
 void Settings::finalize()
 {
+    generalSettings.finalize(referenceSettings);
     kinetics.finalize(timings.get_numberOfSteps());
-    potentialSettings.finalize(generalSettings.getJobtype());
+    potentialSettings.finalize(generalSettings.get_jobType());
     resetKinetics.finalize(timings.get_numberOfSteps());
     manostatSettings.finalize(referenceSettings);
     outputFiles.finalize(
-        generalSettings.getJobtype(),
+        generalSettings.get_jobType(),
         hessianSettings.get_optimizeBeforeHessian()
     );
     waterModelSettings.finalize(referenceSettings);
-    constraintSettings.finalize(referenceSettings, waterModelSettings);
+    constraintSettings.finalize(
+        referenceSettings,
+        waterModelSettings,
+        generalSettings.get_jobType()
+    );
     thermostatSettings.finalize(referenceSettings);
-    hybridSettings.finalize(fileSettings, generalSettings.getJobtype());
+    hybridSettings.finalize(fileSettings, generalSettings.get_jobType());
 
     const auto& qmMethod = qmSettings.get_qmMethod();
 
@@ -218,5 +192,4 @@ void Settings::finalize()
 void Settings::validate() const
 {
     validateThermostat(thermostatSettings, kinetics, timings, generalSettings);
-    validateOptConstraints(constraintSettings, generalSettings);
 }

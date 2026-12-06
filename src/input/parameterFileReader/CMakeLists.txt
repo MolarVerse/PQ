@@ -1,7 +1,6 @@
 
 add_library(parameterFileReader
     parameterFileReader.cpp
-    parameterFileSection.cpp
 
     typesSection.cpp
     bondSection.cpp
@@ -21,6 +20,7 @@ target_link_libraries(parameterFileReader
     PUBLIC
     engine
     settings
+    commonInput
 )
 
 install(TARGETS parameterFileReader

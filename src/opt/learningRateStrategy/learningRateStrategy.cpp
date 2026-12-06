@@ -185,7 +185,7 @@ namespace opt
      *
      * @return double
      */
-    double LearningRateStrategy::_get_initialLearningRate() const
+    double LearningRateStrategy::_getInitialLearningRate() const
     {
         return _initialLearningRate;
     }
