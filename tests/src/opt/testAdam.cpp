@@ -29,8 +29,8 @@
 #include "atom.hpp"
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 namespace
@@ -82,7 +82,7 @@ TEST(TestAdam, customBetasConstructorAcceptsBeta1AndBeta2)
 TEST(TestAdam, maxHistoryLengthIsTwo)
 {
     const opt::Adam adam(4U);
-    EXPECT_EQ(adam.maxHistoryLength(), 2U);
+    EXPECT_EQ(adam.getMaxHistoryLength(), 2U);
 }
 
 /* ---------- single update step ---------- */

@@ -56,7 +56,7 @@
 #include "steepestDescent.hpp"
 #include "terminalProgressBar.hpp"
 #include "timingsSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace engine
 {
@@ -383,7 +383,7 @@ namespace engine
     {
         std::shared_ptr<opt::Evaluator> evaluator;
 
-        if (getSettings().generalSettings.getJobtype() == JobType::MM_HESSIAN)
+        if (getSettings().generalSettings.get_jobType() == JobType::MM_HESSIAN)
             evaluator = std::make_shared<opt::MMEvaluator>(getSettings());
 
         else
@@ -436,7 +436,7 @@ namespace engine
         );
 
         const auto &outputFileSettings = getSettings().outputFiles;
-        const auto &jobType = getSettings().generalSettings.getJobtype();
+        const auto &jobType = getSettings().generalSettings.get_jobType();
         writeOutput(jobType, outputFileSettings);
 
         const auto nSteps = getSettings().timings.get_numberOfSteps();

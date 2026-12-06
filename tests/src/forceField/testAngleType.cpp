@@ -23,7 +23,7 @@
 #include <gtest/gtest.h>
 
 #include "angleType.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests operator== for AngleType

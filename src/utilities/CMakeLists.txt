@@ -19,6 +19,7 @@ target_link_libraries(utilities
     linearAlgebra
     exceptions
     mstd
+    units
 )
 
 install(TARGETS utilities

@@ -24,7 +24,7 @@
 #define TESTS__INCLUDE__PRIVATE_HELPER__POTENTIAL_SETTINGS_UTILS_HPP
 
 #include "potentialSettings.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 struct PotentialSettingsUtils
 {

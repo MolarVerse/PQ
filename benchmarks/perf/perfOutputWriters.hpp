@@ -39,7 +39,7 @@
 #include <string>
 #include <vector>
 
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -134,10 +134,10 @@ namespace benchOutputWriters
         const auto path = [&directory](const std::string &name)
         { return (directory / name).string(); };
 
-        out::PlainTrajectoryOutput xyz{path("traj.xyz")};
-        out::PlainTrajectoryOutput vel{path("traj.vel")};
-        out::PlainTrajectoryOutput force{path("traj.force")};
-        out::PlainTrajectoryOutput charge{path("traj.chg")};
+        out::PlainTrajectoryOutput xyz{path("traj.xyz"), UnitSettings{}};
+        out::PlainTrajectoryOutput vel{path("traj.vel"), UnitSettings{}};
+        out::PlainTrajectoryOutput force{path("traj.force"), UnitSettings{}};
+        out::PlainTrajectoryOutput charge{path("traj.chg"), UnitSettings{}};
         out::RstFileOutput         restart{path("traj.rst")};
         out::EnergyOutput          energy{path("traj.en")};
 
@@ -149,7 +149,7 @@ namespace benchOutputWriters
         physicalData.set_coulombEnergy(-34.5 * kcal_per_mol);
         physicalData.set_nonCoulombEnergy(7.25 * kcal_per_mol);
         Settings settings;
-        settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+        settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
         perfAllocBegin();
 

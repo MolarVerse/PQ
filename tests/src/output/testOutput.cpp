@@ -47,7 +47,7 @@ TEST(TestOutput, testFileIsOpenedLazily)
 
     auto output = out::Output(testFileName);
 
-    EXPECT_EQ(output.getFilename(), testFileName);
+    EXPECT_EQ(output.get_fileName(), testFileName);
     EXPECT_FALSE(std::filesystem::exists(testFileName));
 
     EXPECT_NO_THROW(TestOutputUtils::openFile(output));
@@ -71,7 +71,7 @@ TEST(TestOutput, testSpecialOpenFile)
     EXPECT_THROW_MSG(
         TestOutputUtils::openFile(output),
         exc::InputFileException,
-        std::format("Could not open file - filename = {}", testDirName)
+        std::format("Could not open file - fileName = {}", testDirName)
     );
 
     std::filesystem::remove(testDirName);

@@ -24,12 +24,21 @@
 
 #include <memory>
 
+#include "angleSection.hpp"
+#include "bondSection.hpp"
 #include "constraintSettings.hpp"
+#include "dihedralSection.hpp"
+#include "distanceConstraintsSection.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "forceFieldSettings.hpp"
+#include "improperDihedralSection.hpp"
+#include "jCouplingSection.hpp"
+#include "shakeSection.hpp"
+#include "testBeginEnd.hpp"
 #include "throwWithMessage.hpp"
 #include "topologyReader.hpp"
+#include "topologyReaderDetail.hpp"
 
 /**
  * @brief tests isNeeded function
@@ -59,12 +68,19 @@ TEST_F(TestTopologyReader, determineSection)
 {
     EXPECT_NO_THROW(
         [[maybe_unused]] const auto dummy =
-            _topologyReader->determineSection({"shake"})
+            TestBeginEndReaderUtils::determineSection(
+                *_topologyReader,
+                {"shake"}
+            )
     );
     EXPECT_THROW_MSG(
-        const auto _ = _topologyReader->determineSection({"unknown"}),
+        const auto _ = TestBeginEndReaderUtils::determineSection(
+            *_topologyReader,
+            {"unknown"}
+        ),
         exc::TopologyException,
-        "Unknown or already parsed keyword \"unknown\" in topology file"
+        "Unknown section \"unknown\" in file "
+        "\"data/topologyReader/topology.top\""
     );
 }
 
@@ -73,19 +89,24 @@ TEST_F(TestTopologyReader, determineSection)
  */
 TEST_F(TestTopologyReader, read)
 {
-    EXPECT_NO_THROW(_topologyReader->read(*_data));
+    EXPECT_NO_THROW(_topologyReader->read());
 
     _settings.constraintSettings.activateShakeByUser();
-    const auto topologyReader = input::topology::TopologyReader(
-        _settings.fileSettings.get_topologyFile()
+    auto topologyReader = input::topology::TopologyReader(
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        _engine->getForceField().get(),
+        &_engine->get_constraints()
     );
-    EXPECT_NO_THROW(_topologyReader->read(*_data));
+    EXPECT_NO_THROW(topologyReader.read());
 
     _settings.fileSettings = FileSettings{};
     EXPECT_THROW_MSG(
         input::topology::readTopologyFile(
             _settings,
-            *_data,
+            _engine->get_simulationBox(),
+            _engine->getForceField().get(),
+            &_engine->get_constraints(),
             _engine->getLogOutput()
         ),
         exc::InputFileException,
@@ -103,7 +124,192 @@ TEST_F(TestTopologyReader, readTopologyFile)
     _settings.fileSettings.set_topologyFileByUser("topology.top");
     input::topology::readTopologyFile(
         _settings,
-        *_data,
+        _engine->get_simulationBox(),
+        _engine->getForceField().get(),
+        &_engine->get_constraints(),
         _engine->getLogOutput()
     );
+}
+
+namespace
+{
+    constexpr auto *TOPOLOGY_FILE = "data/topologyReader/topology.top";
+}   // namespace
+
+/**
+ * @brief the sections that are available depend on the force field and the
+ * constraints that are given to the reader
+ */
+TEST_F(TestTopologyReader, constructorSections)
+{
+    auto &simBox = _engine->get_simulationBox();
+
+    // force field and constraints: 5 force field + 2 constraint sections
+    EXPECT_EQ(TestBeginEndReaderUtils::getSections(*_topologyReader).size(), 7);
+
+    auto onlyForceField = input::topology::TopologyReader(
+        TOPOLOGY_FILE,
+        simBox,
+        _engine->getForceField().get(),
+        nullptr
+    );
+    EXPECT_EQ(TestBeginEndReaderUtils::getSections(onlyForceField).size(), 5);
+
+    auto onlyConstraints = input::topology::TopologyReader(
+        TOPOLOGY_FILE,
+        simBox,
+        nullptr,
+        &_engine->get_constraints()
+    );
+    EXPECT_EQ(TestBeginEndReaderUtils::getSections(onlyConstraints).size(), 2);
+
+    auto nothing = input::topology::TopologyReader(
+        TOPOLOGY_FILE,
+        simBox,
+        nullptr,
+        nullptr
+    );
+    EXPECT_TRUE(TestBeginEndReaderUtils::getSections(nothing).empty());
+}
+
+/**
+ * @brief all sections are found by their title
+ */
+TEST_F(TestTopologyReader, determineAllSections)
+{
+    const auto check = [&](const std::string &keyword, const auto &type)
+    {
+        const auto *section = TestBeginEndReaderUtils::determineSection(
+            *_topologyReader,
+            {keyword}
+        );
+        EXPECT_EQ(typeid(*section), type) << keyword;
+    };
+
+    check("shake", typeid(input::topology::ShakeSection));
+    check("bonds", typeid(input::topology::BondSection));
+    check("angles", typeid(input::topology::AngleSection));
+    check("dihedrals", typeid(input::topology::DihedralSection));
+    check("impropers", typeid(input::topology::ImproperDihedralSection));
+    check("j-couplings", typeid(input::topology::JCouplingSection));
+    check(
+        "Dist-Constraints",
+        typeid(input::topology::DistanceConstraintsSection)
+    );
+}
+
+/**
+ * @brief sections that need a force field or constraints are known but cannot
+ * be used if these are missing
+ */
+TEST_F(TestTopologyReader, determineSectionNotAvailable)
+{
+    auto &simBox = _engine->get_simulationBox();
+
+    auto noForceField = input::topology::TopologyReader(
+        TOPOLOGY_FILE,
+        simBox,
+        nullptr,
+        &_engine->get_constraints()
+    );
+    for (const auto *title :
+         {"bonds", "angles", "dihedrals", "impropers", "j_couplings"})
+    {
+        EXPECT_EQ(
+            TestBeginEndReaderUtils::determineSection(noForceField, {title}),
+            nullptr
+        );
+    }
+    EXPECT_NO_THROW(
+        [[maybe_unused]] const auto dummy =
+            TestBeginEndReaderUtils::determineSection(noForceField, {"shake"})
+    );
+
+    auto noConstraints = input::topology::TopologyReader(
+        TOPOLOGY_FILE,
+        simBox,
+        _engine->getForceField().get(),
+        nullptr
+    );
+    for (const auto *title : {"shake", "dist_constraints"})
+    {
+        EXPECT_EQ(
+            TestBeginEndReaderUtils::determineSection(noConstraints, {title}),
+            nullptr
+        );
+    }
+}
+
+/**
+ * @brief a section in the file that cannot be used is skipped when reading
+ */
+TEST_F(TestTopologyReader, readSectionNotAvailable)
+{
+    auto reader = input::topology::TopologyReader(
+        TOPOLOGY_FILE,
+        _engine->get_simulationBox(),
+        _engine->getForceField().get(),
+        nullptr
+    );
+    EXPECT_NO_THROW(reader.read());
+}
+
+/**
+ * @brief a section that was read once cannot be read again
+ */
+TEST_F(TestTopologyReader, readSectionTwice)
+{
+    EXPECT_NO_THROW(_topologyReader->read());
+    EXPECT_THROW_MSG(
+        _topologyReader->read(),
+        exc::TopologyException,
+        std::string(
+            "Section with title \"SHAKE\" has already been parsed in "
+            "file \""
+        ) + TOPOLOGY_FILE +
+            "\""
+    );
+}
+
+/**
+ * @brief if no topology file is needed nothing is read, also without a name
+ */
+TEST_F(TestTopologyReader, readTopologyFileNotNeeded)
+{
+    Settings settings;
+    EXPECT_NO_THROW(
+        input::topology::readTopologyFile(
+            settings,
+            _engine->get_simulationBox(),
+            nullptr,
+            nullptr,
+            _engine->getLogOutput()
+        )
+    );
+}
+
+/**
+ * @brief the atom index lookup guard gives the same atoms as the plain
+ * lookup, also after it went out of scope
+ */
+TEST_F(TestTopologyReader, atomIndexLookupGuard)
+{
+    auto &simBox = _engine->get_simulationBox();
+
+    const auto [moleculeBefore, atomBefore] =
+        simBox.findMoleculeByGlobalAtomIndex(3);
+
+    {
+        const input::topology::detail::AtomIndexLookupGuard guard(simBox);
+
+        const auto [moleculeGuarded, atomGuarded] =
+            simBox.findMoleculeByGlobalAtomIndex(3);
+        EXPECT_EQ(moleculeGuarded, moleculeBefore);
+        EXPECT_EQ(atomGuarded, atomBefore);
+    }
+
+    const auto [moleculeAfter, atomAfter] =
+        simBox.findMoleculeByGlobalAtomIndex(3);
+    EXPECT_EQ(moleculeAfter, moleculeBefore);
+    EXPECT_EQ(atomAfter, atomBefore);
 }

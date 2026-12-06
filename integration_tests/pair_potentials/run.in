@@ -1,0 +1,12 @@
+jobtype = mm-md;
+force-field = on;
+rcoulomb = 9.0;
+start_file = start.rst;
+parameter_file = pair.param;
+topology_file = pair.top;
+moldescriptor_file = moldescriptor.dat;
+file_prefix = pair;
+nstep = 1;
+timestep = 0.000001;
+output_freq = 1;
+integrator = v-verlet;

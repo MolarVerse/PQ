@@ -25,7 +25,7 @@
 #include "distanceKernels.hpp"
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST(TestDistanceKernels, distVecNoPBCIsSimpleSubtraction)
 {

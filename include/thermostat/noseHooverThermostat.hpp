@@ -43,8 +43,8 @@ namespace thermostat
        private:
         mstd::ConstRef<NoseHooverSettings> _nhSettings;
         // chainLength + 1 entries; the last one is a fixed zero boundary term
-        // for the coupling of the last real link. It is never updated and
-        // never exposed through the getters.
+        // needed by the chi[i] * chi[i + 1] coupling of the last real link. It
+        // is never updated and never exposed through the getters.
         std::vector<Action>   _chi{Action::zero()};
         std::vector<Quantity> _zeta{0.0};
 
@@ -58,11 +58,9 @@ namespace thermostat
             const Time                 &timeStep
         ) override;
 
-        void applyThermostatHalfStep(
-            molsys::SimulationBox      &simulationBox,
-            physicalData::PhysicalData &physicalData,
-            const Temperature          &targetTemperature,
-            const Time                 &timeStep
+        void applyThermostatOnForces(
+            molsys::SimulationBox &simulationBox,
+            const Temperature     &targetTemperature
         ) override;
 
         /***************************
@@ -73,18 +71,12 @@ namespace thermostat
         [[nodiscard]] std::vector<Quantity> getZeta() const;
 
         [[nodiscard]]
-        ThermostatType get_thermostatType() const override;
+        ThermostatType getThermostatType() const override;
 
        private:
         static void _requireCoupling(
             const molsys::SimulationBox &simulationBox,
             const Temperature           &targetTemperature
-        );
-        void _propagateChain(
-            molsys::SimulationBox      &simulationBox,
-            physicalData::PhysicalData &physicalData,
-            const Temperature          &targetTemperature,
-            const Time                 &halfStep
         );
     };
 }   // namespace thermostat

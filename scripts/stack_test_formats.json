@@ -11,7 +11,7 @@
   ".en": [
    "# # # # # # # # # #",
    "# PQ energy file vX",
-   "#SIMULATION-TIME[step] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] E(KIN)[kcal/mol] E(INTRA)[kcal/mol] E(COUL)[kcal/mol] E(NON-COUL)[kcal/mol] MOMENTUM[amuA/fs] LOOPTIME[s]"
+   "#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] E(KIN)[kcal/mol] E(INTRA)[kcal/mol] E(COUL)[kcal/mol] E(NON-COUL)[kcal/mol] MOMENTUM[amuA/fs] LOOPTIME[s]"
   ],
   ".force": [
    "# # # # # # #",
@@ -31,12 +31,13 @@
   ".instant_en": [
    "# # # # # # # # # #",
    "# PQ energy file vX",
-   "#SIMULATION-TIME[step] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] E(KIN)[kcal/mol] E(INTRA)[kcal/mol] E(COUL)[kcal/mol] E(NON-COUL)[kcal/mol] MOMENTUM[amuA/fs] LOOPTIME[s]"
+   "#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] E(KIN)[kcal/mol] E(INTRA)[kcal/mol] E(COUL)[kcal/mol] E(NON-COUL)[kcal/mol] MOMENTUM[amuA/fs] LOOPTIME[s]"
   ],
   ".mom": [
    "# # # # # # # # #"
   ],
   ".rst": [
+   "!META_DATA Version vX",
    "Box # # # # # #",
    "H # # # # # # # # # # #",
    "O # # # # # # # # # # #",
@@ -63,7 +64,7 @@
   ".en": [
    "# # # # # # # # # #",
    "# PQ energy file vX",
-   "#SIMULATION-TIME[step] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] E(KIN)[kcal/mol] E(INTRA)[kcal/mol] E(COUL)[kcal/mol] E(NON-COUL)[kcal/mol] MOMENTUM[amuA/fs] LOOPTIME[s]"
+   "#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] E(KIN)[kcal/mol] E(INTRA)[kcal/mol] E(COUL)[kcal/mol] E(NON-COUL)[kcal/mol] MOMENTUM[amuA/fs] LOOPTIME[s]"
   ],
   ".force": [
    "# # # # # # #",
@@ -98,6 +99,7 @@
    "# # # # # # # # # # # # #"
   ],
   ".rst": [
+   "!META_DATA Version vX",
    "Box # # # # # #",
    "H # # # # # # # # # # #",
    "O # # # # # # # # # # #",

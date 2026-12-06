@@ -31,7 +31,7 @@
 
 #include "settings.hpp"
 #include "strongTypes.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -46,8 +46,6 @@
 #include "perfBenchSetup.hpp"
 #include "potentialSettings.hpp"
 #include "simulationBox.hpp"
-
-static constexpr std::uint64_t ITERATIONS = 20000;
 
 int main()
 {
@@ -83,7 +81,7 @@ int main()
     CALLGRIND_ZERO_STATS;
 
     EnergyPerMol sink = EnergyPerMol::zero();
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 20000; ++i)
     {
         const auto [coulombEnergy, nonCoulombEnergy] =
             intraNonBondedMap.calculateSingleInteraction(

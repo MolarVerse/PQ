@@ -32,7 +32,8 @@
 #include "defaults.hpp"
 #include "frame.hpp"
 #include "hybridConfigurator.hpp"
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 namespace out
@@ -81,18 +82,22 @@ namespace out
      */
     void PlainTrajectoryOutput::writeHeader(const Frame &frame)
     {
-        const auto &dimensions = frame.box->get_boxDimensions();
-        const auto &angles     = frame.box->getBoxAngles();
+        const auto &pqUnits = _get_unitSettings().getPQOutputUnits();
+
+        const auto &dimensions =
+            toUnit(frame.box->get_boxDimensions(), pqUnits.box);
+
+        const auto &angles = toUnit(frame.box->getBoxAngles(), pqUnits.angle);
 
         _getFilePointerAndOpen() << std::format(
             "{}  {} {} {}  {} {} {}\n",
             frame.atoms.size(),
-            dimensions[0].numerical_value_in(angstrom),
-            dimensions[1].numerical_value_in(angstrom),
-            dimensions[2].numerical_value_in(angstrom),
-            angles[0].numerical_value_in(deg),
-            angles[1].numerical_value_in(deg),
-            angles[2].numerical_value_in(deg)
+            dimensions[0],
+            dimensions[1],
+            dimensions[2],
+            angles[0],
+            angles[1],
+            angles[2]
         );
     }
 
@@ -116,9 +121,12 @@ namespace out
 
         for (const auto &atom : frame.atoms)
         {
-            const auto pos = frame.box->wrapPositionIntoBox(atom.position)
-                                 .numerical_value_in(angstrom);
-            appendFixedLine(_buffer, atom.name, pos);
+            const auto pos = frame.box->wrapPositionIntoBox(atom.position);
+            appendFixedLine(
+                _buffer,
+                atom.name,
+                toUnit(pos, _get_unitSettings().getPQOutputUnits().position)
+            );
         }
 
         _flushBuffer();

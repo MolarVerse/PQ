@@ -27,14 +27,16 @@
 #include <string>
 #include <vector>
 
-#include "parameterFileSection.hpp"
-
-namespace engine
-{
-    class Engine;   // forward declaration
-}   // namespace engine
+#include "input/common/beginEndSection.hpp"
 
 class PotentialSettings;   // forward declaration
+
+namespace pot
+{
+    class ForceFieldNonCoulomb;   // forward declaration
+}   // namespace pot
+
+struct TestNonCoulombicsSectionUtils;
 
 namespace input::parameterFile
 {
@@ -44,40 +46,54 @@ namespace input::parameterFile
      * @brief reads non-coulombics section of parameter file
      *
      */
-    class NonCoulombicsSection : public ParameterFileSection
+    class NonCoulombicsSection
+        : public BeginEndSection<ExceptionType::ParameterFileError>
     {
+       private:
+        static constexpr auto               *_title = "noncoulombics";
+        mstd::Ref<PotentialSettings>         _potentialSettings;
+        mstd::Ref<pot::ForceFieldNonCoulomb> _nonCoulombPotential;
+
        public:
-        [[nodiscard]] std::string keyword() override;
-
-        void processSection(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            ParamterFileProcessData  &processData
-        ) override;
-
-        void processHeader(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            ParamterFileProcessData  &processData
-        ) override;
-
-        static void processLJ(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            ParamterFileProcessData  &processData
+        NonCoulombicsSection(
+            std::string                fileName,
+            PotentialSettings         &potentialSettings,
+            pot::ForceFieldNonCoulomb &nonCoulombPotential
         );
 
-        static void processBuckingham(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            ParamterFileProcessData  &processData
-        );
+        [[nodiscard]]
+        std::string getTitle() const override;
 
-        static void processMorse(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            ParamterFileProcessData  &processData
-        );
+        [[nodiscard]]
+        static std::string getTitleStatic();
+
+       private:
+        void _processSection(
+            const std::vector<std::string> &lineElements,
+            size_t                          lineNumber
+        ) const override;
+
+        void _processHeader(
+            const std::vector<std::string> &lineElements,
+            size_t                          lineNumber
+        ) const override;
+
+        void _processLJ(
+            const std::vector<std::string> &lineElements,
+            size_t                          lineNumber
+        ) const;
+
+        void _processBuckingham(
+            const std::vector<std::string> &lineElements,
+            size_t                          lineNumber
+        ) const;
+
+        void _processMorse(
+            const std::vector<std::string> &lineElements,
+            size_t                          lineNumber
+        ) const;
+
+        friend struct ::TestNonCoulombicsSectionUtils;
     };
 
 }   // namespace input::parameterFile
