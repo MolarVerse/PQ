@@ -176,7 +176,7 @@ std::vector<FileInfo> OutputFileSettings::_getRequiredFiles(
         case TrajectoryFormat::ZARR: files.emplace_back(ZarrFile); break;
     }
 
-    if (isHybridJobtype(jobType))
+    if (isHybridJobType(jobType))
     {
         files.emplace_back(HybridCenterFile);
     }

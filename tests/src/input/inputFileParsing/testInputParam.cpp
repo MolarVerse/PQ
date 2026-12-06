@@ -299,7 +299,7 @@ TEST(TestInputKey, valueThrowsWithoutDefaultOrExplicit)
         input::KeyRegistry<TestJobType>{
             .metadata =
                 input::KeyMetadata{
-                    .name        = "jobtype",
+                    .name        = "jobType",
                     .title       = "Job Type",
                     .description = "",
                     .unit        = ""
@@ -311,7 +311,7 @@ TEST(TestInputKey, valueThrowsWithoutDefaultOrExplicit)
     EXPECT_THROW_MSG(
         const auto _ = key.value(),
         std::logic_error,
-        "Key \"jobtype\" has neither a set value nor a default"
+        "Key \"jobType\" has neither a set value nor a default"
     );
     EXPECT_FALSE(key.tryValue().has_value());
 }
@@ -327,7 +327,7 @@ TEST(TestInputKey, invalidEnumTokenThrows)
         input::KeyRegistry<TestJobType>{
             .metadata =
                 input::KeyMetadata{
-                    .name        = "jobtype",
+                    .name        = "jobType",
                     .title       = "Job Type",
                     .description = "",
                     .unit        = ""
@@ -336,9 +336,9 @@ TEST(TestInputKey, invalidEnumTokenThrows)
     );
 
     EXPECT_THROW_MSG(
-        key.parse({"jobtype", "=", "bogus"}, 3),
+        key.parse({"jobType", "=", "bogus"}, 3),
         exc::InputFileException,
-        "Invalid value \"bogus\" for key \"jobtype\" at line 3 in input "
+        "Invalid value \"bogus\" for key \"jobType\" at line 3 in input "
         "file. Allowed values: mm, qm, md"
     );
 }
@@ -354,7 +354,7 @@ TEST(TestInputKey, customErrorMessageOverridesGenerated)
         input::KeyRegistry<TestJobType>{
             .metadata =
                 input::KeyMetadata{
-                    .name         = "jobtype",
+                    .name         = "jobType",
                     .title        = "Job Type",
                     .description  = "",
                     .unit         = "",
@@ -364,9 +364,9 @@ TEST(TestInputKey, customErrorMessageOverridesGenerated)
     );
 
     EXPECT_THROW_MSG(
-        key.parse({"jobtype", "=", "bogus"}, 4),
+        key.parse({"jobType", "=", "bogus"}, 4),
         exc::InputFileException,
-        "Invalid value \"bogus\" for key \"jobtype\" at line 4 in input file: "
+        "Invalid value \"bogus\" for key \"jobType\" at line 4 in input file: "
         "Unrecognized job type"
     );
 }
@@ -382,7 +382,7 @@ TEST(TestInputKey, allowedSubsetRejectsOutOfRangeValue)
         input::KeyRegistry<TestJobType>{
             .metadata =
                 input::KeyMetadata{
-                    .name        = "jobtype",
+                    .name        = "jobType",
                     .title       = "Job Type",
                     .description = "",
                     .unit        = ""
@@ -391,15 +391,15 @@ TEST(TestInputKey, allowedSubsetRejectsOutOfRangeValue)
         }
     );
 
-    key.parse({"jobtype", "=", "mm"}, 1);
+    key.parse({"jobType", "=", "mm"}, 1);
     EXPECT_EQ(key.value(), TestJobType::mm);
 
     key.clearValue();
 
     EXPECT_THROW_MSG(
-        key.parse({"jobtype", "=", "md"}, 2),
+        key.parse({"jobType", "=", "md"}, 2),
         exc::InputFileException,
-        "Invalid value \"md\" for key \"jobtype\" at line 2 in input file: not "
+        "Invalid value \"md\" for key \"jobType\" at line 2 in input file: not "
         "allowed"
     );
 }
@@ -424,7 +424,7 @@ TEST(TestInputKey, customParserAliasResolvesUnknownToken)
         return input::InputKey<TestJobType>(input::KeyRegistry<TestJobType>{
             .metadata =
                 input::KeyMetadata{
-                    .name        = "jobtype",
+                    .name        = "jobType",
                     .title       = "Job Type",
                     .description = "",
                     .unit        = ""
@@ -434,11 +434,11 @@ TEST(TestInputKey, customParserAliasResolvesUnknownToken)
     };
 
     auto key = createKey();
-    key.parse({"jobtype", "=", "molecular_dynamics"}, 1);
+    key.parse({"jobType", "=", "molecular_dynamics"}, 1);
     EXPECT_EQ(key.value(), TestJobType::md);
 
     key = createKey();
-    key.parse({"jobtype", "=", "qm"}, 2);
+    key.parse({"jobType", "=", "qm"}, 2);
     EXPECT_EQ(key.value(), TestJobType::qm);
 }
 
@@ -512,7 +512,7 @@ TEST(TestInputKey, describeIncludesAllowedList)
         input::KeyRegistry<TestJobType>{
             .metadata =
                 input::KeyMetadata{
-                    .name        = "jobtype",
+                    .name        = "jobType",
                     .title       = "Job Type",
                     .description = "",
                     .unit        = ""
@@ -521,7 +521,7 @@ TEST(TestInputKey, describeIncludesAllowedList)
         }
     );
 
-    EXPECT_EQ(key.describe(), "jobtype (Job Type) = <unset> [not allowed: qm]");
+    EXPECT_EQ(key.describe(), "jobType (Job Type) = <unset> [not allowed: qm]");
 }
 
 /**
@@ -547,7 +547,7 @@ TEST(TestInputRegistry, registerParseAndDescribeAll)
     auto &jobTypeKey =
         registry.registerKey<TestJobType>(input::KeyRegistry<TestJobType>{
             .metadata = input::KeyMetadata{
-                .name        = "jobtype",
+                .name        = "jobType",
                 .title       = "Job Type",
                 .description = "",
                 .unit        = ""
@@ -555,7 +555,7 @@ TEST(TestInputRegistry, registerParseAndDescribeAll)
         });
 
     registry.parseLine({"timestep", "=", "0.5"}, 1);
-    registry.parseLine({"jobtype", "=", "qm"}, 2);
+    registry.parseLine({"jobType", "=", "qm"}, 2);
 
     EXPECT_EQ(timestepKey.value(), 0.5);
     EXPECT_EQ(jobTypeKey.value(), TestJobType::qm);

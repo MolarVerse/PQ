@@ -58,6 +58,8 @@ ast_check_enabled_ids = [
 [cpp.forbidden_spellings]
 cutOff = { replacement = "cutoff", within_words = true }
 CutOff = { replacement = "Cutoff", within_words = true }
+jobtype = { replacement = "jobType", within_words = true }
+Jobtype = { replacement = "JobType", within_words = true }
 filename = { replacement = "fileName", within_words = true, allow = [
     "std::filesystem::path(script).filename()",
     "path().filename()",

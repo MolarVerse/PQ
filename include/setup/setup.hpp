@@ -23,7 +23,7 @@
 #ifndef SETUP__SETUP_HPP
 #define SETUP__SETUP_HPP
 
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 namespace engine
 {
     class Engine;   // forward declaration
@@ -90,7 +90,7 @@ namespace setup
         constraints::Constraints&       constraints,
         ff::ForceField&                 forceField,
         out::LogOutput&                 logOutput,
-        pot::NonCoulombPotential&       nonCoulombPotential,
+        pot::NonCoulombPotential*       nonCoulombPotential,
         intraNonBonded::IntraNonBonded& intraNonBonded
     );
     void setupEngine(engine::Engine&);

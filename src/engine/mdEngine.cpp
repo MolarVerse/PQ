@@ -155,7 +155,7 @@ namespace engine
         get_constraints().calculateConstraintBondRefs(get_simulationBox());
 
         const auto jobType = getSettings().generalSettings.get_jobType();
-        if (!isHybridJobtype(jobType))
+        if (!isHybridJobType(jobType))
         {
             const auto virial = virial::intraMolecularVirialCorrection(
                 get_simulationBox(),
@@ -214,7 +214,7 @@ namespace engine
 
         _kinetics.applyTemperatureRamping();
 
-        if (isQMOnlyJobtype(jobType))
+        if (isQMOnlyJobType(jobType))
         {
             const auto nQMAtoms = get_simulationBox().getNumberOfActiveAtoms();
             get_physicalData().set_nQMAtoms(static_cast<double>(nQMAtoms));
@@ -302,7 +302,7 @@ namespace engine
                 get_simulationBox().getBox()
             );
 
-            if (isHybridJobtype(jobType))
+            if (isHybridJobType(jobType))
             {
                 getEngineOutput().writeHybridCenterXyzFile(
                     _configurator,
