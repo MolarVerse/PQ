@@ -74,10 +74,10 @@ namespace setup
      * @note setupNonCoulomb() is idempotent: it only (re-)creates the
      * non-Coulomb potential if it does not already have the concrete type
      * required by the current settings. This matters because
-     * setupNonCoulombPotentialType() already creates it before the
-     * parameter file is read (see setupRequestedJob()), and calling
-     * setupNonCoulomb() again here must not discard the nonCoulombic pairs
-     * already read from the parameter file.
+     * setupRequestedJob() reads the parameter file into a non-Coulomb
+     * potential made by makeNonCoulombPotential() and installs it in the
+     * engine, and calling setupNonCoulomb() again here must not discard the
+     * nonCoulombic pairs already read from the parameter file.
      *
      */
     void PotentialSetup::setup()

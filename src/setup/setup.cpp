@@ -103,6 +103,13 @@ namespace setup
             engine.get_intraNonBonded()
         );
 
+        if (nonCoulombPotentialPtr != nullptr)
+        {
+            engine.getPotential()->setNonCoulombPotential(
+                std::move(nonCoulombPotentialPtr)
+            );
+        }
+
         setupEngine(engine);
 
         // needs setup of engine before reading guff.dat
