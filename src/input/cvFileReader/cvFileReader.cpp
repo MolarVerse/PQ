@@ -36,6 +36,8 @@ namespace input::cv
      * Constructor for CVFileReader.
      *
      * @param fileName The name of the file to be read.
+     * @param cvSpecManager The manager responsible for handling CV
+     * specifications.
      */
     CVFileReader::CVFileReader(
         const std::string   &fileName,

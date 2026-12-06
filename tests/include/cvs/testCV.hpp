@@ -93,15 +93,18 @@ class TestCV : public ::testing::Test
      * @brief central difference of a function of the positions with respect to
      * one coordinate of one atom
      *
-     * @param value function that returns the plain number that is
-     * differentiated; it is evaluated with the atom moved and the atom is put
-     * back before returning
      */
     static double _derivative(
         molsys::Atom                  *atom,
         std::size_t                    axis,
         const std::function<double()> &value,
-        double                         step = STEP
+        double                         step
+    );
+
+    static double _derivative(
+        molsys::Atom                  *atom,
+        std::size_t                    axis,
+        const std::function<double()> &value
     );
 };
 
@@ -181,6 +184,15 @@ inline double TestCV::_derivative(
     atom->setPosition(original);
 
     return (plus - minus) / (2.0 * step);
+}
+
+inline double TestCV::_derivative(
+    molsys::Atom                  *atom,
+    std::size_t                    axis,
+    const std::function<double()> &value
+)
+{
+    return _derivative(atom, axis, value, STEP);
 }
 
 #endif   // TESTS__INCLUDE__CVS__TEST_CV_HPP

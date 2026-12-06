@@ -127,7 +127,7 @@ void TestDihedralCV::_place(const Geometry &geometry)
     _simulationBox.getAtoms().clear();
     for (std::size_t index = 0; index < 4; ++index)
     {
-        _atoms[index] = _addAtom(geometry[index]);
+        _atoms.at(index) = _addAtom(geometry.at(index));
     }
 }
 
@@ -286,7 +286,7 @@ TEST_F(TestDihedralCV, atoms)
     EXPECT_EQ(cv::DihedralCV::nAtoms, 4);
     for (std::size_t index = 0; index < 4; ++index)
     {
-        EXPECT_EQ(dihedralCV.get_atoms()[index], _atoms[index]);
+        EXPECT_EQ(dihedralCV.get_atoms()[index], _atoms.at(index));
     }
 }
 
@@ -478,13 +478,13 @@ TEST_F(TestDihedralCV, applyBiasForceHasNoTorque)
         const auto     moment = crossProduct(lever, force);
         for (std::size_t axis = 0; axis < 3; ++axis)
         {
-            torque[axis] += moment[axis];
+            torque.at(axis) += moment.at(axis);
         }
     }
 
     for (std::size_t axis = 0; axis < 3; ++axis)
     {
-        EXPECT_NEAR(torque[axis], 0.0, 1e-10);
+        EXPECT_NEAR(torque.at(axis), 0.0, 1e-10);
     }
 }
 

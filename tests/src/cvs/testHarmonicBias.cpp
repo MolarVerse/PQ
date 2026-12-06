@@ -64,21 +64,24 @@ class TestHarmonicBias : public TestCV
      * @brief checks that the forces of a bias are minus the derivative of its
      * energy with respect to every coordinate of every atom
      *
-     * @param energy the energy of the bias as a function of the current
-     * positions, written down independently of the bias
      */
-    void _expectForcesEqualMinusTheGradient(
+    static void _expectForcesEqualMinusTheGradient(
         const std::vector<molsys::Atom *> &atoms,
         const std::function<double()>     &energy,
-        double                             tolerance = 1e-6
-    ) const;
+        double                             tolerance
+    );
+
+    static void _expectForcesEqualMinusTheGradient(
+        const std::vector<molsys::Atom *> &atoms,
+        const std::function<double()>     &energy
+    );
 };
 
 void TestHarmonicBias::_expectForcesEqualMinusTheGradient(
     const std::vector<molsys::Atom *> &atoms,
     const std::function<double()>     &energy,
     double                             tolerance
-) const
+)
 {
     for (auto *atom : atoms)
     {
@@ -92,6 +95,14 @@ void TestHarmonicBias::_expectForcesEqualMinusTheGradient(
               << " axis " << axis;
         }
     }
+}
+
+void TestHarmonicBias::_expectForcesEqualMinusTheGradient(
+    const std::vector<molsys::Atom *> &atoms,
+    const std::function<double()>     &energy
+)
+{
+    _expectForcesEqualMinusTheGradient(atoms, energy, 1e-6);
 }
 
 /**

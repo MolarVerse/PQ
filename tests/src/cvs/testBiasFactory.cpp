@@ -30,7 +30,6 @@
 #include <variant>
 #include <vector>
 
-#include "atom.hpp"
 #include "cvs/bias/biasFactory.hpp"
 #include "cvs/bias/biasSpec.hpp"
 #include "cvs/cv/angleCV.hpp"
@@ -329,16 +328,14 @@ TEST_F(TestBiasFactory, makeCVs)
     ASSERT_TRUE(registry.contains(CVLabel("bend")));
     ASSERT_TRUE(registry.contains(CVLabel("torsion")));
     EXPECT_TRUE(
-        std::holds_alternative<cv::CVPtr<Distance>>(
-            registry.at(CVLabel("bond"))
+        std::holds_alternative<cv::CVPtr<Distance>>(registry.at(CVLabel("bond"))
         )
     );
     EXPECT_TRUE(
         std::holds_alternative<cv::CVPtr<Angle>>(registry.at(CVLabel("bend")))
     );
     EXPECT_TRUE(
-        std::holds_alternative<cv::CVPtr<Angle>>(
-            registry.at(CVLabel("torsion"))
+        std::holds_alternative<cv::CVPtr<Angle>>(registry.at(CVLabel("torsion"))
         )
     );
 }
