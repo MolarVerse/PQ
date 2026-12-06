@@ -147,7 +147,7 @@ namespace input::restartFile
 
         const auto stepCount = settings.timings.get_startingStepCount();
 
-        if (isMDJobType(settings.generalSettings.getJobtype()))
+        if (isMDJobType(settings.generalSettings.get_jobType()))
         {
             if (stepCount == 0 && !settings.timings.isStartingTimeSet())
             {
@@ -188,7 +188,7 @@ namespace input::restartFile
         }
 
         const auto &restartVersion =
-            settings.generalSettings.getRestartVersion();
+            settings.generalSettings.get_restartVersion();
         if (!settings.generalSettings.get_ignoreRestartVersionMismatch() &&
             isValid(CURRENT_VERSION) && isValid(restartVersion))
         {
@@ -258,7 +258,7 @@ namespace input::restartFile
         out::LogOutput &logOutput
     )
     {
-        const auto &rstVersion = settings.generalSettings.getRestartVersion();
+        const auto &rstVersion = settings.generalSettings.get_restartVersion();
 
         if (isValid(rstVersion))
         {
@@ -267,7 +267,7 @@ namespace input::restartFile
             logOutput.writeSetupInfo(msg);
         }
 
-        const auto &jobType = settings.generalSettings.getJobtype();
+        const auto &jobType = settings.generalSettings.get_jobType();
 
         if (isMDJobType(jobType))
         {

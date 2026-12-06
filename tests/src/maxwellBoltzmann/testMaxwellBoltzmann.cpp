@@ -106,7 +106,7 @@ namespace
     SeedGuard::SeedGuard(GeneralSettings &generalSettings_, uint_fast32_t seed)
         : generalSettings(generalSettings_)
     {
-        generalSettings->setRandomSeedByUser(seed);
+        generalSettings->set_randomSeedByUser(seed);
     }
 
     SeedGuard::~SeedGuard() { *generalSettings = GeneralSettings{}; }

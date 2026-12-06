@@ -99,7 +99,7 @@ namespace input
         };
 
         const auto setValue = [this](JobType jobType)
-        { _generalSettings->setJobtypeByUser(jobType); };
+        { _generalSettings->set_jobTypeByUser(jobType); };
 
         getRegistry().registerKey(
             KeyRegistry<JobType>{.metadata = metaData, .onSet = setValue}
@@ -164,7 +164,7 @@ namespace input
         };
 
         const auto setValue = [this](FPType value)
-        { _generalSettings->setFloatingPointTypeByUser(value); };
+        { _generalSettings->set_floatingPointTypeByUser(value); };
 
         getRegistry().registerKey(
             KeyRegistry<FPType>{.metadata = metaData, .onSet = setValue}
@@ -180,7 +180,7 @@ namespace input
         };
 
         const auto setValue = [this](std::uint_fast32_t value)
-        { _generalSettings->setRandomSeedByUser(value); };
+        { _generalSettings->set_randomSeedByUser(value); };
 
         const auto validator = RangeValidator<std::uint_fast32_t>{
             0,

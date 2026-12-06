@@ -45,7 +45,7 @@ namespace driver
         settings.validate();
 
         std::unique_ptr<engine::Engine> engine =
-            engine::engineFactory.at(settings.generalSettings.getJobtype())(
+            engine::engineFactory.at(settings.generalSettings.get_jobType())(
                 settings
             );
 

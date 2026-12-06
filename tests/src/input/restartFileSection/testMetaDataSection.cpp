@@ -50,14 +50,14 @@ TEST_F(TestMetaDataSection, keyword)
  */
 TEST_F(TestMetaDataSection, processVersion)
 {
-    EXPECT_FALSE(isValid(_settings.generalSettings.getRestartVersion()));
+    EXPECT_FALSE(isValid(_settings.generalSettings.get_restartVersion()));
 
     auto   line = std::vector<std::string>{"!meta_data", "version", "v2.1.3"};
     size_t lineNumber = 7;
     _section
         ->process(line, lineNumber, _settings, _engine->get_simulationBox());
 
-    const auto version = _settings.generalSettings.getRestartVersion();
+    const auto version = _settings.generalSettings.get_restartVersion();
     EXPECT_TRUE(isValid(version));
     EXPECT_EQ(version, SemVer::from_string("v2.1.3"));
 }
@@ -74,7 +74,7 @@ TEST_F(TestMetaDataSection, processVersionCaseInsensitive)
         ->process(line, lineNumber, _settings, _engine->get_simulationBox());
 
     EXPECT_EQ(
-        _settings.generalSettings.getRestartVersion(),
+        _settings.generalSettings.get_restartVersion(),
         SemVer::from_string("v1.2.0")
     );
 }
@@ -96,7 +96,7 @@ TEST_F(TestMetaDataSection, processUpperCaseKeyword)
         ->process(line, lineNumber, _settings, _engine->get_simulationBox());
 
     EXPECT_EQ(
-        _settings.generalSettings.getRestartVersion(),
+        _settings.generalSettings.get_restartVersion(),
         SemVer::from_string("v1.4.0")
     );
 }
@@ -114,7 +114,7 @@ TEST_F(TestMetaDataSection, processVersionWithHash)
         ->process(line, lineNumber, _settings, _engine->get_simulationBox());
 
     EXPECT_EQ(
-        _settings.generalSettings.getRestartVersion(),
+        _settings.generalSettings.get_restartVersion(),
         SemVer::from_string("v2.0.0+abc123")
     );
 }
@@ -233,7 +233,7 @@ TEST_F(TestMetaDataSection, duplicateKey)
     );
 
     EXPECT_EQ(
-        _settings.generalSettings.getRestartVersion(),
+        _settings.generalSettings.get_restartVersion(),
         SemVer::from_string("v1.0.0")
     );
 }
@@ -263,6 +263,6 @@ TEST_F(TestMetaDataSection, invalidVersion)
             "Invalid version '" + std::string(version) +
                 "' at line 9, expected format 'vMAJOR.MINOR.PATCH'"
         );
-        EXPECT_FALSE(isValid(_settings.generalSettings.getRestartVersion()));
+        EXPECT_FALSE(isValid(_settings.generalSettings.get_restartVersion()));
     }
 }

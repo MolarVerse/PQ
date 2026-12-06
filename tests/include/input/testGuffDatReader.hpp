@@ -127,7 +127,7 @@ inline void TestGuffDatReader::SetUp()
 
     _guffDatReader = std::make_unique<input::guffdat::GuffDatReader>(*_engine);
 
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.finalize();
 }
 
