@@ -23,6 +23,7 @@
 #ifndef INPUT__PARAMETER_FILE_READER__PARAMETER_FILE_READER_HPP
 #define INPUT__PARAMETER_FILE_READER__PARAMETER_FILE_READER_HPP
 
+#include <mstd/utils/members.hpp>
 #include <string>
 
 #include "input/common/beginEndReader.hpp"
@@ -66,7 +67,7 @@ namespace input::parameterFile
     {
        public:
         explicit ParameterFileReader(
-            const std::string         &filename,
+            const std::string         &fileName,
             PotentialSettings         &potentialSettings,
             pot::ForceFieldNonCoulomb *forceFieldNonCoulomb,
             ff::ForceField            *forceField

@@ -86,12 +86,6 @@ namespace input
         void validateInputConfiguration(const Settings &settings) const;
 
         /***************************
-         * standard setter methods *
-         ***************************/
-
-        void setFilename(std::string_view fileName);
-
-        /***************************
          * standard getter methods *
          ***************************/
 

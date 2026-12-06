@@ -50,7 +50,7 @@ namespace out
 
        public:
         H5mdOutput(
-            const std::string  &filename,
+            const std::string  &fileName,
             bool                overwrite,
             const UnitSettings &unitSettings
         );

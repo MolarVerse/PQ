@@ -145,7 +145,7 @@ namespace out
         if (_writer.getNItems() > 0 && !_isOpen())
         {
             throw exc::InputFileException(
-                "ASE trajectory is closed - filename = " + getFilename()
+                "ASE trajectory is closed - fileName = " + get_fileName()
             );
         }
 

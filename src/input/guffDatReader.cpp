@@ -885,16 +885,6 @@ namespace input::guffdat
      ********************/
 
     /**
-     * @brief set the filename of the guff.dat file
-     *
-     * @param filename
-     */
-    void GuffDatReader::setFilename(const std::string_view &filename)
-    {
-        _fileName = filename;
-    }
-
-    /**
      * @brief set the guffCoulombCoefficients
      *
      * @param molType1

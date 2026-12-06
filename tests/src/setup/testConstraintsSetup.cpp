@@ -279,7 +279,7 @@ TEST_F(TestSetup, constraintsSetupLogsToleranceAndMaxIterOfSettings)
     constraintsSetup.writeMaxIter();
     _engine->getEngineOutput().getLogOutput().close();
 
-    std::ifstream log(_engine->getEngineOutput().getLogOutput().getFilename());
+    std::ifstream log(_engine->getEngineOutput().getLogOutput().get_fileName());
     const std::string content(
         (std::istreambuf_iterator<char>(log)),
         std::istreambuf_iterator<char>()

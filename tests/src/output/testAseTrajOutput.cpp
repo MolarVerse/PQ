@@ -192,17 +192,17 @@ namespace
  */
 TEST(TestAseTrajOutput, writesUlmFramesInAseUnits)
 {
-    const std::string filename = "testAseTrajOutput.ase.traj";
+    const std::string fileName = "testAseTrajOutput.ase.traj";
 
     {
         const UnitSettings unitSettings{};
-        out::AseTrajOutput output{filename, unitSettings};
+        out::AseTrajOutput output{fileName, unitSettings};
         output.write(makeFrame(3), 7);
         output.write(makeFrame(3), 8);
         output.close();
     }
 
-    const auto data = readFile(filename);
+    const auto data = readFile(fileName);
 
     EXPECT_EQ(data.substr(0, 24), "- of UlmASE-Trajectory  ");
     EXPECT_EQ(readValue<std::int64_t>(data, 24), 3);
@@ -276,7 +276,7 @@ TEST(TestAseTrajOutput, writesUlmFramesInAseUnits)
     EXPECT_TRUE(second.starts_with(R"({"positions.": )")) << second;
     EXPECT_TRUE(second.ends_with(R"("info": {"step": 8}})")) << second;
 
-    std::filesystem::remove(filename);
+    std::filesystem::remove(fileName);
 }
 
 /**
@@ -285,16 +285,16 @@ TEST(TestAseTrajOutput, writesUlmFramesInAseUnits)
  */
 TEST(TestAseTrajOutput, writesNothingBeforeTheFirstFrame)
 {
-    const std::string filename = "testAseTrajOutputEmpty.ase.traj";
+    const std::string fileName = "testAseTrajOutputEmpty.ase.traj";
 
     {
         const UnitSettings       unitSettings{};
-        const out::AseTrajOutput output{filename, unitSettings};
+        const out::AseTrajOutput output{fileName, unitSettings};
     }
 
-    EXPECT_TRUE(readFile(filename).empty());
+    EXPECT_TRUE(readFile(fileName).empty());
 
-    std::filesystem::remove(filename);
+    std::filesystem::remove(fileName);
 }
 
 /**
@@ -303,11 +303,11 @@ TEST(TestAseTrajOutput, writesNothingBeforeTheFirstFrame)
  */
 TEST(TestAseTrajOutput, throwsOnInvalidUse)
 {
-    const std::string filename = "testAseTrajOutputErrors.ase.traj";
+    const std::string fileName = "testAseTrajOutputErrors.ase.traj";
 
     {
         const UnitSettings unitSettings{};
-        out::AseTrajOutput output{filename, unitSettings};
+        out::AseTrajOutput output{fileName, unitSettings};
         output.write(makeFrame(3), 0);
 
         EXPECT_THROW_MSG(
@@ -321,9 +321,9 @@ TEST(TestAseTrajOutput, throwsOnInvalidUse)
         EXPECT_THROW_MSG(
             output.write(makeFrame(3), 2),
             exc::InputFileException,
-            "ASE trajectory is closed - filename = " + filename
+            "ASE trajectory is closed - fileName = " + fileName
         );
     }
 
-    std::filesystem::remove(filename);
+    std::filesystem::remove(fileName);
 }

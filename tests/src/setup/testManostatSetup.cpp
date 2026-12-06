@@ -426,7 +426,7 @@ TEST_F(TestSetup, setupMolecularManostatsWarnForAtomicVirial)
     {
         _settings->manostatSettings.set_manostatTypeByUser(type);
         auto                &log         = _mdEngine->getLogOutput();
-        const auto           logFileName = log.getFilename();
+        const auto           logFileName = log.get_fileName();
         setup::ManostatSetup setup(*_mdEngine);
         testing::internal::CaptureStdout();
         EXPECT_NO_THROW(setup.setup());
@@ -631,7 +631,7 @@ TEST_F(TestSetup, setupWritesSelectionParametersAndIsotropyInOrder)
         _settings->manostatSettings.set_manostatTypeByUser(type);
 
         auto             &log      = _mdEngine->getLogOutput();
-        const std::string fileName = log.getFilename();
+        const std::string fileName = log.get_fileName();
         // Remove any existing log file before starting the test to ensure a
         // clean slate. If not present it will simply return a non-zero value,
         // which we ignore here.

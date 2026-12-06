@@ -41,7 +41,7 @@
 
 namespace
 {
-    // settings::OutputFileSettings caches filenames after their first
+    // settings::OutputFileSettings caches fileNames after their first
     // replace from the default sentinel value, so every test in this file
     // reuses the same prefix. On-disk files are wiped before/after each test.
     constexpr const char *PREFIX = "rpmdOutputGateTest";

@@ -110,33 +110,33 @@ namespace input
         addOutputFrequencyKeyword();
         addFilePrefixKeyword();
 
-        addLogFilenameKeyword();
-        addReferenceFilenameKeyword();
-        addInfoFilenameKeyword();
-        addEnergyFilenameKeyword();
-        addInstantEnergyFilenameKeyword();
-        addTrajectoryFilenameKeyword();
-        addHybridCenterFilenameKeyword();
-        addVelocityFilenameKeyword();
-        addForceFilenameKeyword();
-        addRestartFilenameKeyword();
-        addChargeFilenameKeyword();
-        addExtxyzFilenameKeyword();
-        addH5mdFilenameKeyword();
-        addAseTrajFilenameKeyword();
-        addMomentumFilenameKeyword();
-        addVirialFilenameKeyword();
-        addStressFilenameKeyword();
-        addBoxFilenameKeyword();
-        addTimingsFilenameKeyword();
-        addOptFilenameKeyword();
+        addLogFileNameKeyword();
+        addReferenceFileNameKeyword();
+        addInfoFileNameKeyword();
+        addEnergyFileNameKeyword();
+        addInstantEnergyFileNameKeyword();
+        addTrajectoryFileNameKeyword();
+        addHybridCenterFileNameKeyword();
+        addVelocityFileNameKeyword();
+        addForceFileNameKeyword();
+        addRestartFileNameKeyword();
+        addChargeFileNameKeyword();
+        addExtxyzFileNameKeyword();
+        addH5mdFileNameKeyword();
+        addAseTrajFileNameKeyword();
+        addMomentumFileNameKeyword();
+        addVirialFileNameKeyword();
+        addStressFileNameKeyword();
+        addBoxFileNameKeyword();
+        addTimingsFileNameKeyword();
+        addOptFileNameKeyword();
 
-        addRPMDRestartFilenameKeyword();
-        addRPMDTrajectoryFilenameKeyword();
-        addRPMDVelocityFilenameKeyword();
-        addRPMDForceFilenameKeyword();
-        addRPMDChargeFilenameKeyword();
-        addRPMDEnergyFilenameKeyword();
+        addRPMDRestartFileNameKeyword();
+        addRPMDTrajectoryFileNameKeyword();
+        addRPMDVelocityFileNameKeyword();
+        addRPMDForceFileNameKeyword();
+        addRPMDChargeFileNameKeyword();
+        addRPMDEnergyFileNameKeyword();
 
         addHessianFileKeyword();
         addHessianInfoFileKeyword();
@@ -278,176 +278,176 @@ namespace input
     }
 
     /**
-     * @brief add reference filename keyword to the input parser
+     * @brief add reference fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the reference output
+     * @details this keyword controls the fileName for the reference output
      */
-    void OutputInputParser::addLogFilenameKeyword()
+    void OutputInputParser::addLogFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "output_file",
-            .title       = "Log filename",
-            .description = "Filename for the log output"
+            .title       = "Log file name",
+            .description = "File name for the log output"
         };
 
         ADD_FILE_KEYWORD(metaData, LogFile);
     }
 
     /**
-     * @brief add reference filename keyword to the input parser
+     * @brief add reference fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the reference output
+     * @details this keyword controls the fileName for the reference output
      */
-    void OutputInputParser::addReferenceFilenameKeyword()
+    void OutputInputParser::addReferenceFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "reference_file",
-            .title       = "Reference filename",
-            .description = "Filename for the reference output"
+            .title       = "Reference file name",
+            .description = "File name for the reference output"
         };
 
         ADD_FILE_KEYWORD(metaData, ReferenceFile);
     }
 
     /**
-     * @brief add info filename keyword to the input parser
+     * @brief add info fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the info output
+     * @details this keyword controls the fileName for the info output
      */
-    void OutputInputParser::addInfoFilenameKeyword()
+    void OutputInputParser::addInfoFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "info_file",
-            .title       = "Info filename",
-            .description = "Filename for the info output"
+            .title       = "Info file name",
+            .description = "File name for the info output"
         };
 
         ADD_FILE_KEYWORD(metaData, InfoFile);
     }
 
     /**
-     * @brief add energy filename keyword to the input parser
+     * @brief add energy fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the energy output
+     * @details this keyword controls the fileName for the energy output
      */
-    void OutputInputParser::addEnergyFilenameKeyword()
+    void OutputInputParser::addEnergyFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "energy_file",
-            .title       = "Energy filename",
-            .description = "Filename for the energy output"
+            .title       = "Energy file name",
+            .description = "File name for the energy output"
         };
 
         ADD_FILE_KEYWORD(metaData, EnergyFile);
     }
 
     /**
-     * @brief add instant energy filename keyword to the input parser
+     * @brief add instant energy fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the instant energy output
+     * @details this keyword controls the fileName for the instant energy output
      */
-    void OutputInputParser::addInstantEnergyFilenameKeyword()
+    void OutputInputParser::addInstantEnergyFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "instant_energy_file",
-            .title       = "Instant Energy filename",
-            .description = "Filename for the instant energy output"
+            .title       = "Instant Energy file name",
+            .description = "File name for the instant energy output"
         };
 
         ADD_FILE_KEYWORD(metaData, InstEnFile);
     }
 
     /**
-     * @brief add trajectory filename keyword to the input parser
+     * @brief add trajectory fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the trajectory output
+     * @details this keyword controls the fileName for the trajectory output
      */
-    void OutputInputParser::addTrajectoryFilenameKeyword()
+    void OutputInputParser::addTrajectoryFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "traj_file",
-            .title       = "Trajectory filename",
-            .description = "Filename for the trajectory output"
+            .title       = "Trajectory file name",
+            .description = "File name for the trajectory output"
         };
 
         ADD_FILE_KEYWORD(metaData, PositionFile);
     }
 
     /**
-     * @brief add hybrid center filename keyword to the input parser
+     * @brief add hybrid center fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the hybrid center output
+     * @details this keyword controls the fileName for the hybrid center output
      */
-    void OutputInputParser::addHybridCenterFilenameKeyword()
+    void OutputInputParser::addHybridCenterFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "hybrid_center_file",
-            .title       = "Hybrid Center filename",
-            .description = "Filename for the hybrid center output"
+            .title       = "Hybrid Center file name",
+            .description = "File name for the hybrid center output"
         };
 
         ADD_FILE_KEYWORD(metaData, HybridCenterFile);
     }
 
     /**
-     * @brief add velocity filename keyword to the input parser
+     * @brief add velocity fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the velocity output
+     * @details this keyword controls the fileName for the velocity output
      */
-    void OutputInputParser::addVelocityFilenameKeyword()
+    void OutputInputParser::addVelocityFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "vel_file",
-            .title       = "Velocity filename",
-            .description = "Filename for the velocity output"
+            .title       = "Velocity file name",
+            .description = "File name for the velocity output"
         };
 
         ADD_FILE_KEYWORD(metaData, VelocityFile);
     }
 
     /**
-     * @brief add force filename keyword to the input parser
+     * @brief add force fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the force output
+     * @details this keyword controls the fileName for the force output
      */
-    void OutputInputParser::addForceFilenameKeyword()
+    void OutputInputParser::addForceFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "force_file",
-            .title       = "Force filename",
-            .description = "Filename for the force output"
+            .title       = "Force file name",
+            .description = "File name for the force output"
         };
 
         ADD_FILE_KEYWORD(metaData, ForceFile);
     }
 
     /**
-     * @brief add restart filename keyword to the input parser
+     * @brief add restart fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the restart output
+     * @details this keyword controls the fileName for the restart output
      */
-    void OutputInputParser::addRestartFilenameKeyword()
+    void OutputInputParser::addRestartFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "restart_file",
-            .title       = "Restart filename",
-            .description = "Filename for the restart output"
+            .title       = "Restart file name",
+            .description = "File name for the restart output"
         };
 
         ADD_FILE_KEYWORD(metaData, RestartFile);
     }
 
     /**
-     * @brief add charge filename keyword to the input parser
+     * @brief add charge fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the charge output
+     * @details this keyword controls the fileName for the charge output
      */
-    void OutputInputParser::addChargeFilenameKeyword()
+    void OutputInputParser::addChargeFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "charge_file",
-            .title       = "Charge filename",
-            .description = "Filename for the charge output"
+            .title       = "Charge file name",
+            .description = "File name for the charge output"
         };
 
         ADD_FILE_KEYWORD(metaData, ChargeFile);
@@ -484,17 +484,17 @@ namespace input
     }
 
     /**
-     * @brief add extxyz filename keyword to the input parser
+     * @brief add extxyz fileName keyword to the input parser
      *
      * @details the H5MD file is only written if traj_format = h5md
      */
-    void OutputInputParser::addExtxyzFilenameKeyword()
+    void OutputInputParser::addExtxyzFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name  = "extxyz_file",
-            .title = "Extended xyz filename",
+            .title = "Extended xyz file name",
             .description =
-                "Filename for the extended xyz trajectory, written if "
+                "File name for the extended xyz trajectory, written if "
                 "traj_format = extxyz"
         };
 
@@ -502,17 +502,17 @@ namespace input
     }
 
     /**
-     * @brief add h5md filename keyword to the input parser
+     * @brief add h5md fileName keyword to the input parser
      *
      * @details the H5MD file is only written if traj_format = h5md
      */
-    void OutputInputParser::addH5mdFilenameKeyword()
+    void OutputInputParser::addH5mdFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name  = "h5md_file",
-            .title = "H5MD filename",
+            .title = "H5MD file name",
             .description =
-                "Filename for the H5MD trajectory, written if "
+                "File name for the H5MD trajectory, written if "
                 "traj_format = h5md"
         };
 
@@ -520,17 +520,17 @@ namespace input
     }
 
     /**
-     * @brief add ASE trajectory filename keyword to the input parser
+     * @brief add ASE trajectory fileName keyword to the input parser
      *
      * @details the ASE trajectory is only written if traj_format = ase
      */
-    void OutputInputParser::addAseTrajFilenameKeyword()
+    void OutputInputParser::addAseTrajFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name  = "ase_traj_file",
-            .title = "ASE trajectory filename",
+            .title = "ASE trajectory file name",
             .description =
-                "Filename for the ASE trajectory (.ase.traj), written if "
+                "File name for the ASE trajectory (.ase.traj), written if "
                 "traj_format = ase"
         };
 
@@ -538,193 +538,193 @@ namespace input
     }
 
     /**
-     * @brief add momentum filename keyword to the input parser
+     * @brief add momentum fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the momentum output
+     * @details this keyword controls the fileName for the momentum output
      */
-    void OutputInputParser::addMomentumFilenameKeyword()
+    void OutputInputParser::addMomentumFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "momentum_file",
-            .title       = "Momentum filename",
-            .description = "Filename for the momentum output"
+            .title       = "Momentum file name",
+            .description = "File name for the momentum output"
         };
 
         ADD_FILE_KEYWORD(metaData, MomentumFile);
     }
 
     /**
-     * @brief add stress filename keyword to the input parser
+     * @brief add stress fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the stress output
+     * @details this keyword controls the fileName for the stress output
      */
-    void OutputInputParser::addStressFilenameKeyword()
+    void OutputInputParser::addStressFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "stress_file",
-            .title       = "Stress filename",
-            .description = "Filename for the stress output"
+            .title       = "Stress file name",
+            .description = "File name for the stress output"
         };
 
         ADD_FILE_KEYWORD(metaData, StressFile);
     }
 
     /**
-     * @brief add virial filename keyword to the input parser
+     * @brief add virial fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the virial output
+     * @details this keyword controls the fileName for the virial output
      */
-    void OutputInputParser::addVirialFilenameKeyword()
+    void OutputInputParser::addVirialFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "virial_file",
-            .title       = "Virial filename",
-            .description = "Filename for the virial output"
+            .title       = "Virial file name",
+            .description = "File name for the virial output"
         };
 
         ADD_FILE_KEYWORD(metaData, VirialFile);
     }
 
     /**
-     * @brief add box filename keyword to the input parser
+     * @brief add box fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the box output
+     * @details this keyword controls the fileName for the box output
      */
-    void OutputInputParser::addBoxFilenameKeyword()
+    void OutputInputParser::addBoxFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "box_file",
-            .title       = "Box filename",
-            .description = "Filename for the box output"
+            .title       = "Box file name",
+            .description = "File name for the box output"
         };
 
         ADD_FILE_KEYWORD(metaData, BoxFile);
     }
 
     /**
-     * @brief add timings filename keyword to the input parser
+     * @brief add timings fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the timings output
+     * @details this keyword controls the fileName for the timings output
      */
-    void OutputInputParser::addTimingsFilenameKeyword()
+    void OutputInputParser::addTimingsFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "timings_file",
-            .title       = "Timings filename",
-            .description = "Filename for the timings output"
+            .title       = "Timings file name",
+            .description = "File name for the timings output"
         };
 
         ADD_FILE_KEYWORD(metaData, TimingsFile);
     }
 
     /**
-     * @brief add optimization filename keyword to the input parser
+     * @brief add optimization fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the optimization output
+     * @details this keyword controls the fileName for the optimization output
      */
-    void OutputInputParser::addOptFilenameKeyword()
+    void OutputInputParser::addOptFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "opt_file",
-            .title       = "Optimization filename",
-            .description = "Filename for the optimization output"
+            .title       = "Optimization file name",
+            .description = "File name for the optimization output"
         };
 
         ADD_FILE_KEYWORD(metaData, OptimizationFile);
     }
 
     /**
-     * @brief parse RPMD restart filename of simulation and add it to output
+     * @brief parse RPMD restart fileName of simulation and add it to output
      *
      * @details default value is default.rpmd.rst
      */
-    void OutputInputParser::addRPMDRestartFilenameKeyword()
+    void OutputInputParser::addRPMDRestartFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "rpmd_restart_file",
-            .title       = "RPMD Restart filename",
-            .description = "Filename for the RPMD restart output"
+            .title       = "RPMD Restart file name",
+            .description = "File name for the RPMD restart output"
         };
 
         ADD_FILE_KEYWORD(metaData, RpmdRestartFile);
     }
 
     /**
-     * @brief add RPMD trajectory filename keyword to the input parser
+     * @brief add RPMD trajectory fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the RPMD trajectory
+     * @details this keyword controls the fileName for the RPMD trajectory
      * output
      */
-    void OutputInputParser::addRPMDTrajectoryFilenameKeyword()
+    void OutputInputParser::addRPMDTrajectoryFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "rpmd_traj_file",
-            .title       = "RPMD Trajectory filename",
-            .description = "Filename for the RPMD trajectory output"
+            .title       = "RPMD Trajectory file name",
+            .description = "File name for the RPMD trajectory output"
         };
 
         ADD_FILE_KEYWORD(metaData, RpmdPositionFile);
     }
 
     /**
-     * @brief add RPMD velocity filename keyword to the input parser
+     * @brief add RPMD velocity fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the RPMD velocity output
+     * @details this keyword controls the fileName for the RPMD velocity output
      */
-    void OutputInputParser::addRPMDVelocityFilenameKeyword()
+    void OutputInputParser::addRPMDVelocityFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "rpmd_vel_file",
-            .title       = "RPMD Velocity filename",
-            .description = "Filename for the RPMD velocity output"
+            .title       = "RPMD Velocity file name",
+            .description = "File name for the RPMD velocity output"
         };
 
         ADD_FILE_KEYWORD(metaData, RpmdVelocityFile);
     }
 
     /**
-     * @brief add RPMD force filename keyword to the input parser
+     * @brief add RPMD force fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the RPMD force output
+     * @details this keyword controls the fileName for the RPMD force output
      */
-    void OutputInputParser::addRPMDForceFilenameKeyword()
+    void OutputInputParser::addRPMDForceFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "rpmd_force_file",
-            .title       = "RPMD Force filename",
-            .description = "Filename for the RPMD force output"
+            .title       = "RPMD Force file name",
+            .description = "File name for the RPMD force output"
         };
 
         ADD_FILE_KEYWORD(metaData, RpmdForceFile);
     }
 
     /**
-     * @brief add RPMD charge filename keyword to the input parser
+     * @brief add RPMD charge fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the RPMD charge output
+     * @details this keyword controls the fileName for the RPMD charge output
      */
-    void OutputInputParser::addRPMDChargeFilenameKeyword()
+    void OutputInputParser::addRPMDChargeFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "rpmd_charge_file",
-            .title       = "RPMD Charge filename",
-            .description = "Filename for the RPMD charge output"
+            .title       = "RPMD Charge file name",
+            .description = "File name for the RPMD charge output"
         };
 
         ADD_FILE_KEYWORD(metaData, RpmdChargeFile);
     }
 
     /**
-     * @brief add RPMD energy filename keyword to the input parser
+     * @brief add RPMD energy fileName keyword to the input parser
      *
-     * @details this keyword controls the filename for the RPMD energy output
+     * @details this keyword controls the fileName for the RPMD energy output
      */
-    void OutputInputParser::addRPMDEnergyFilenameKeyword()
+    void OutputInputParser::addRPMDEnergyFileNameKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "rpmd_energy_file",
-            .title       = "RPMD Energy filename",
-            .description = "Filename for the RPMD energy output"
+            .title       = "RPMD Energy file name",
+            .description = "File name for the RPMD energy output"
         };
 
         ADD_FILE_KEYWORD(metaData, RpmdEnergyFile);
@@ -733,14 +733,14 @@ namespace input
     /**
      * @brief add Hessian file keyword to the input parser
      *
-     * @details this keyword controls the filename for the Hessian output
+     * @details this keyword controls the fileName for the Hessian output
      */
     void OutputInputParser::addHessianFileKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "hessian_file",
-            .title       = "Hessian filename",
-            .description = "Filename for the Hessian output"
+            .title       = "Hessian file name",
+            .description = "File name for the Hessian output"
         };
 
         ADD_FILE_KEYWORD(metaData, HessianFile);
@@ -749,14 +749,14 @@ namespace input
     /**
      * @brief add Hessian info file keyword to the input parser
      *
-     * @details this keyword controls the filename for the Hessian info output
+     * @details this keyword controls the fileName for the Hessian info output
      */
     void OutputInputParser::addHessianInfoFileKeyword()
     {
         const auto metaData = KeyMetadata{
             .name        = "hessian_info_file",
-            .title       = "Hessian info filename",
-            .description = "Filename for the Hessian info output"
+            .title       = "Hessian info file name",
+            .description = "File name for the Hessian info output"
         };
 
         ADD_FILE_KEYWORD(metaData, HessianInfoFile);

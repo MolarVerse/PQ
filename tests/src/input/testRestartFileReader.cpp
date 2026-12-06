@@ -50,8 +50,8 @@
  */
 TEST_F(TestRstFileReader, determineSection)
 {
-    std::string filename = "examples/setup/h2o_qmcfc.rst";
-    input::restartFile::RestartFileReader rstFileReader(filename);
+    std::string fileName = "examples/setup/h2o_qmcfc.rst";
+    input::restartFile::RestartFileReader rstFileReader(fileName);
 
     auto  lineElements = std::vector<std::string>{"sTeP", "1"};
     auto *section      = rstFileReader.determineSection(lineElements);
@@ -86,8 +86,8 @@ TEST_F(TestRstFileReader, rstFileReading)
         _settings.fileSettings.get_molDescriptorFile()
     );
 
-    std::string filename = "examples/setup/h2o-qmcf.rst";
-    _settings.fileSettings.set_startFileByUser(filename);
+    std::string fileName = "examples/setup/h2o-qmcf.rst";
+    _settings.fileSettings.set_startFileByUser(fileName);
 
     moldescriptor.read(
         _engine->get_simulationBox(),
@@ -112,17 +112,17 @@ TEST_F(TestRstFileReader, startFileWithoutAtomsIsRefused)
     _settings.timings.set_timeStepByUser(0.5 * fs);
     _settings.timings.set_numberOfStepsByUser(100);
 
-    const std::string filename = "start_file_without_atoms.rst";
+    const std::string fileName = "start_file_without_atoms.rst";
 
     for (const char *content :
          {"", "# only a comment\n\n", "Step 0\nBox 20.0 20.0 20.0\n"})
     {
         {
-            std::ofstream file(filename);
+            std::ofstream file(fileName);
             file << content;
         }
 
-        _settings.fileSettings.set_startFileByUser(filename);
+        _settings.fileSettings.set_startFileByUser(fileName);
 
         ASSERT_THROW_MSG(
             input::restartFile::readRestartFile(
@@ -136,7 +136,7 @@ TEST_F(TestRstFileReader, startFileWithoutAtomsIsRefused)
         );
     }
 
-    std::filesystem::remove(filename);
+    std::filesystem::remove(fileName);
 }
 
 /**
@@ -241,12 +241,12 @@ namespace
 {
     // copies the example restart file and prepends the given lines
     void writeRstFileWithHeader(
-        const std::string &filename,
+        const std::string &fileName,
         const std::string &header
     )
     {
         std::ifstream source("examples/setup/h2o-qmcf.rst");
-        std::ofstream target(filename);
+        std::ofstream target(fileName);
         target << header << source.rdbuf();
     }
 }   // namespace
@@ -264,9 +264,9 @@ TEST_F(TestRstFileReader, readsMetaData)
         "examples/setup/moldescriptor.dat"
     );
 
-    const std::string filename = "metaDataTest.rst";
-    writeRstFileWithHeader(filename, "!META_DATA version v0.0.1\n");
-    _settings.fileSettings.set_startFileByUser(filename);
+    const std::string fileName = "metaDataTest.rst";
+    writeRstFileWithHeader(fileName, "!META_DATA version v0.0.1\n");
+    _settings.fileSettings.set_startFileByUser(fileName);
 
     input::molDescriptor::MoldescriptorReader(
         _settings.fileSettings.get_molDescriptorFile()
@@ -290,7 +290,7 @@ TEST_F(TestRstFileReader, readsMetaData)
     );
     EXPECT_EQ(_settings.timings.get_startingStepCount(), 1232);
 
-    ASSERT_TRUE(std::remove(filename.c_str()) == 0);
+    ASSERT_TRUE(std::remove(fileName.c_str()) == 0);
 }
 
 namespace
@@ -312,12 +312,12 @@ namespace
             "examples/setup/moldescriptor.dat"
         );
 
-        const std::string filename = "restartVersionTest.rst";
+        const std::string fileName = "restartVersionTest.rst";
         writeRstFileWithHeader(
-            filename,
+            fileName,
             "!META_DATA version " + version + "\n"
         );
-        settings.fileSettings.set_startFileByUser(filename);
+        settings.fileSettings.set_startFileByUser(fileName);
 
         input::molDescriptor::MoldescriptorReader(
             settings.fileSettings.get_molDescriptorFile()
@@ -339,12 +339,12 @@ namespace
         catch (...)
         {
             std::ignore = testing::internal::GetCapturedStdout();
-            static_cast<void>(std::remove(filename.c_str()));
+            static_cast<void>(std::remove(fileName.c_str()));
             throw;
         }
         const auto output = testing::internal::GetCapturedStdout();
 
-        static_cast<void>(std::remove(filename.c_str()));
+        static_cast<void>(std::remove(fileName.c_str()));
         return output;
     }
 
@@ -528,9 +528,9 @@ TEST_F(TestRstFileReader, malformedMetaDataThrows)
         "examples/setup/moldescriptor.dat"
     );
 
-    const std::string filename = "malformedMetaDataTest.rst";
-    writeRstFileWithHeader(filename, "!META_DATA colour red\n");
-    _settings.fileSettings.set_startFileByUser(filename);
+    const std::string fileName = "malformedMetaDataTest.rst";
+    writeRstFileWithHeader(fileName, "!META_DATA colour red\n");
+    _settings.fileSettings.set_startFileByUser(fileName);
 
     input::molDescriptor::MoldescriptorReader(
         _settings.fileSettings.get_molDescriptorFile()
@@ -550,5 +550,5 @@ TEST_F(TestRstFileReader, malformedMetaDataThrows)
         "Unrecognized metadata key 'colour' at line 1"
     );
 
-    ASSERT_TRUE(std::remove(filename.c_str()) == 0);
+    ASSERT_TRUE(std::remove(fileName.c_str()) == 0);
 }

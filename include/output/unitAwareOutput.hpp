@@ -47,7 +47,7 @@ namespace out
         mstd::ConstRef<UnitSettings> _unitSettings;
 
        public:
-        UnitAwareOutput(std::string filename, const UnitSettings& unitSettings);
+        UnitAwareOutput(std::string fileName, const UnitSettings& unitSettings);
 
        protected:
         INTERNAL_CONST_MSTD_REF_GETTER(_unitSettings);

@@ -27,14 +27,14 @@ namespace out
     /**
      * @brief Construct a new Unit Aware Output object
      *
-     * @param filename The name of the output file
+     * @param fileName The name of the output file
      * @param unitSettings The unit settings to be used for formatted output
      */
     UnitAwareOutput::UnitAwareOutput(
-        std::string         filename,
+        std::string         fileName,
         const UnitSettings& unitSettings
     )
-        : Output(std::move(filename)), _unitSettings(unitSettings)
+        : Output(std::move(fileName)), _unitSettings(unitSettings)
     {
     }
 }   // namespace out

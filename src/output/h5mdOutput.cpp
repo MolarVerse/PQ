@@ -86,7 +86,7 @@ namespace out
         mstd::ConstRef<UnitSettings> unitSettings;
 
         Impl(
-            const std::string  &filename,
+            const std::string  &fileName,
             bool                overwrite,
             const UnitSettings &unitSettings
         );
@@ -106,18 +106,18 @@ namespace out
     /**
      * @brief create the file and write the H5MD header
      *
-     * @param filename
+     * @param fileName
      * @param overwrite whether an existing file may be replaced
      * @param unitSettings units of the written datasets, only referenced
      */
     H5mdOutput::Impl::Impl(
-        const std::string  &filename,
+        const std::string  &fileName,
         bool                overwrite,
         const UnitSettings &unitSettings_
     )
         : file(
               H5Fcreate(
-                  filename.c_str(),
+                  fileName.c_str(),
                   overwrite ? H5F_ACC_TRUNC : H5F_ACC_EXCL,
                   H5P_DEFAULT,
                   H5P_DEFAULT
@@ -350,28 +350,28 @@ namespace out
     /**
      * @brief create the H5MD file
      *
-     * @param filename
+     * @param fileName
      * @param overwrite whether an existing file may be replaced
      * @param unitSettings units of the written datasets, only referenced
      *
      * @throw InputFileException if the file exists and overwrite is false
      */
     H5mdOutput::H5mdOutput(
-        const std::string  &filename,
+        const std::string  &fileName,
         bool                overwrite,
         const UnitSettings &unitSettings
     )
     {
         // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/1399
         // remove exception from constructor
-        if (!overwrite && std::filesystem::exists(filename))
+        if (!overwrite && std::filesystem::exists(fileName))
         {
             throw exc::InputFileException(
-                "File already exists - filename = " + filename
+                "File already exists - fileName = " + fileName
             );
         }
 
-        _impl = std::make_unique<Impl>(filename, overwrite, unitSettings);
+        _impl = std::make_unique<Impl>(fileName, overwrite, unitSettings);
     }
 
     /**
@@ -400,7 +400,7 @@ namespace out
      * refuses traj_format = h5md before
      */
     H5mdOutput::H5mdOutput(
-        const std::string & /*filename*/,
+        const std::string & /*fileName*/,
         bool /*overwrite*/,
         const UnitSettings & /*unitSettings*/
     )

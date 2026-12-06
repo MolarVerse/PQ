@@ -47,7 +47,7 @@ namespace out
         std::ofstream _fp;
 
        public:
-        explicit Output(std::string filename);
+        explicit Output(std::string fileName);
         ~Output();
         MSTD_NO_COPY(Output);
         Output(Output &&) noexcept            = default;
@@ -57,11 +57,7 @@ namespace out
 
         friend struct ::TestOutputUtils;
 
-        /***************************
-         * standard getter methods *
-         ***************************/
-
-        std::string getFilename() const;
+        CONST_GETTER(_fileName);
 
        protected:
         void _openFile();
