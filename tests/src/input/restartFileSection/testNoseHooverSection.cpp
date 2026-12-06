@@ -139,6 +139,25 @@ TEST_F(TestNoseHooverSection, testProcessSkipsLevelsAboveChainLength)
     EXPECT_EQ(nhSettings.get_zeta(), expectedZeta);
 }
 
+TEST_F(TestNoseHooverSection, testProcessKeepsChiForMTKThermostat)
+{
+    _settings.thermostatSettings.set_thermostatTypeByUser(
+        ThermostatType::NOSE_HOOVER_MTK
+    );
+    _settings.noseHooverSettings.set_nhChainLengthByUser(3);
+
+    size_t                   lineNumber = 0;
+    std::vector<std::string> line       = {"chi", "1", "0.1", "0.4"};
+
+    _section
+        ->process(line, lineNumber, _settings, _engine->get_simulationBox());
+
+    const auto expectedChi =
+        std::map<size_t, Action>{{0, 0.1 * kcal_per_mol * s}};
+
+    EXPECT_EQ(_settings.noseHooverSettings.get_chi(), expectedChi);
+}
+
 /**
  * A run without a Nose-Hoover thermostat ignores the chi lines.
  */
