@@ -25,6 +25,7 @@
 
 #include <gtest/gtest.h>
 
+#include "enums/thermostat.hpp"
 #include "mmmdEngine.hpp"
 #include "restartFileReader/atomSection.hpp"
 #include "restartFileReader/boxSection.hpp"
@@ -86,6 +87,9 @@ class TestNoseHooverSection : public ::testing::Test
 inline void TestNoseHooverSection::SetUp()
 {
     _section = std::make_unique<input::restartFile::NoseHooverSection>();
+    _settings.thermostatSettings.set_thermostatTypeByUser(
+        ThermostatType::NOSE_HOOVER
+    );
 
     // NOTE: use dummy engine for testing
     //       this is implemented by base class Engine
