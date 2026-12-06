@@ -25,33 +25,10 @@
 #include <algorithm>
 
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace molsys
 {
-    /**
-     * @brief flattens velocities of each atom into a single vector of Vels
-     *
-     * @return std::vector<Vel>
-     */
-    std::vector<Vel> SimulationBox::flattenVelocities() const
-    {
-        std::vector<Vel> velocities;
-
-        auto addVelocities = [&velocities](auto &atom)
-        {
-            const auto velocity = atom->getVelocity();
-
-            velocities.push_back(velocity[0]);
-            velocities.push_back(velocity[1]);
-            velocities.push_back(velocity[2]);
-        };
-
-        std::ranges::for_each(_atoms, addVelocities);
-
-        return velocities;
-    }
-
     /**
      * @brief flattens partial charges of each atom into a single vector of
      * Charges
@@ -91,30 +68,6 @@ namespace molsys
         };
 
         std::ranges::for_each(_atoms, setPositions);
-    }
-
-    /**
-     * @brief de-flattens velocities of each atom from a single vector of
-     * Vel
-     *
-     * @param velocities
-     */
-    void SimulationBox::deFlattenVelocities(const std::vector<Vel> &velocities)
-    {
-        size_t index = 0;
-
-        auto setVelocities = [&velocities, &index](auto &atom)
-        {
-            Vel3D velocity;
-
-            velocity[0] = velocities[index++];
-            velocity[1] = velocities[index++];
-            velocity[2] = velocities[index++];
-
-            atom->setVelocity(velocity);
-        };
-
-        std::ranges::for_each(_atoms, setVelocities);
     }
 
     /**

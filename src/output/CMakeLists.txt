@@ -34,6 +34,7 @@ add_library(output
     optOutput.cpp
 
     timingsOutput.cpp
+    unitAwareOutput.cpp
 )
 
 target_include_directories(output

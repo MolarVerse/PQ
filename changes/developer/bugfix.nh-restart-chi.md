@@ -1,0 +1,1 @@
+- `NoseHooverSection::process` still checks the format and a zero level, then skips chi lines without a Nose-Hoover thermostat or above the chain length (#1409).

@@ -334,6 +334,9 @@ Values smaller than :math:`2.2 \cdot 10^{-308}` in magnitude (subnormal numbers)
     the corresponding friction coefficient *χ* and the cumulant *ζ*. Since these are time-dependent variables, they are
     printed to the restart file.
 
+    A run without the Nose Hoover chain thermostat ignores these lines, so a restart file from an ``nh-chain`` run can start,
+    for example, an NVE or a Berendsen run. A run with a shorter chain keeps the lower levels and ignores the rest.
+
 .. attention::
 
     A ``.rst`` file needs to be provided by the user for the first run of the simulation alongside the :ref:`Input File <inputFile>`. 

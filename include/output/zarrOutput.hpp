@@ -30,7 +30,8 @@
 #include <vector>
 
 #include "h5mdLayout.hpp"
-#include "unit_types.hpp"
+#include "unitSettings.hpp"
+#include "units/unit_types.hpp"
 #include "zarrWriter.hpp"
 
 namespace out
@@ -55,9 +56,16 @@ namespace out
         std::vector<h5md::Element> _layout;
         std::vector<zarr::Element> _elements;
         std::vector<double>        _values;
+        OutputUnits                _outputUnits;
+
+        mstd::ConstRef<UnitSettings> _unitSettings;
 
        public:
-        ZarrOutput(const std::string &filename, bool overwrite);
+        ZarrOutput(
+            const std::string  &fileName,
+            bool                overwrite,
+            const UnitSettings &unitSettings
+        );
         ~ZarrOutput();
 
         MSTD_NO_COPY(ZarrOutput)

@@ -28,11 +28,10 @@
 #include "constraints.hpp"
 #include "exceptions.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input::topology
 {
-
     /**
      * @brief processes the shake section of the topology file
      *
@@ -44,19 +43,16 @@ namespace input::topology
      *
      * @param lineElements
      * @param lineNumber the line number in the topology file being processed
-     * @param processData Reference to the TopologyProcessData object that holds
-     * the simulation box, constraints, and force field information.
      *
      * @throws exc::TopologyException if number of elements in line is
      * not 4
      * @throws exc::TopologyException if atom indices are the same
      * (=same atoms)
      */
-    void ShakeSection::processSection(
-        std::vector<std::string> &lineElements,
-        size_t                    lineNumber,
-        TopologyProcessData      &processData
-    )
+    void ShakeSection::_processSection(
+        const std::vector<std::string> &lineElements,
+        size_t                          lineNumber
+    ) const
     {
         if (lineElements.size() != 4 && lineElements.size() != 3)
         {
@@ -90,9 +86,9 @@ namespace input::topology
         }
 
         const auto [molecule1, atomIndex1] =
-            processData.simulationBox->findMoleculeByGlobalAtomIndex(atom1);
+            _get_simulationBox().findMoleculeByGlobalAtomIndex(atom1);
         const auto [molecule2, atomIndex2] =
-            processData.simulationBox->findMoleculeByGlobalAtomIndex(atom2);
+            _get_simulationBox().findMoleculeByGlobalAtomIndex(atom2);
 
         auto bondConstraint = constraints::BondConstraint(
             molecule1,
@@ -102,7 +98,7 @@ namespace input::topology
             bondLength
         );
 
-        processData.constraints->addBondConstraint(bondConstraint);
+        _get_constraints().addBondConstraint(bondConstraint);
     }
 
     /**
@@ -110,29 +106,13 @@ namespace input::topology
      *
      * @return std::string
      */
-    std::string ShakeSection::keyword() { return "shake"; }
+    std::string ShakeSection::getTitle() const { return _title; }
 
     /**
-     * @brief checks if shake sections ends normally
+     * @brief returns the static keyword of the shake section
      *
-     * @param endedNormal
-     * @param lineNumber the line number in the topology file being processed
-     *
-     * @throws exc::TopologyException if endedNormal is false
+     * @return "shake"
      */
-    void ShakeSection::endedNormally(bool endedNormal, size_t lineNumber) const
-    {
-        if (!endedNormal)
-        {
-            throw exc::TopologyException(
-                std::format(
-                    "Topology file shake section at line {} - no end of "
-                    "section "
-                    "found!",
-                    lineNumber
-                )
-            );
-        }
-    }
+    std::string ShakeSection::getTitleStatic() { return _title; }
 
 }   // namespace input::topology

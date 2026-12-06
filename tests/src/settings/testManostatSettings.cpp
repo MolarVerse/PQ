@@ -25,7 +25,7 @@
 #include "enums/manostat.hpp"
 #include "manostatSettings.hpp"
 #include "referenceSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST(ManostatSettingsTest, DoubleSettersAndGetters)
 {

@@ -41,7 +41,7 @@ TEST_F(TestInputFileReader, testParseVirial)
 {
     ManostatSettings         manostatSettings;
     input::VirialInputParser parser{manostatSettings};
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("virial"));
     const auto& parseFunc = funcMap.at("virial");
 

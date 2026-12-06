@@ -38,26 +38,35 @@ namespace out
      * @brief Construct a new Traj Output object based on the provided settings.
      *
      * @param settings
+     * @param unitSettings units of the trajectory files, only referenced, so
+     * they must outlive this object
      */
-    TrajOutput::TrajOutput(const OutputFileSettings& settings)
+    TrajOutput::TrajOutput(
+        const OutputFileSettings& settings,
+        const UnitSettings&       unitSettings
+    )
         : _positionOutput(
               std::make_unique<PlainTrajectoryOutput>(
-                  settings.getFileName(PositionFile)
+                  settings.getFileName(PositionFile),
+                  unitSettings
               )
           ),
           _velocityOutput(
               std::make_unique<PlainTrajectoryOutput>(
-                  settings.getFileName(VelocityFile)
+                  settings.getFileName(VelocityFile),
+                  unitSettings
               )
           ),
           _forceOutput(
               std::make_unique<PlainTrajectoryOutput>(
-                  settings.getFileName(ForceFile)
+                  settings.getFileName(ForceFile),
+                  unitSettings
               )
           ),
           _chargeOutput(
               std::make_unique<PlainTrajectoryOutput>(
-                  settings.getFileName(ChargeFile)
+                  settings.getFileName(ChargeFile),
+                  unitSettings
               )
           )
     {
@@ -66,7 +75,8 @@ namespace out
             case TrajectoryFormat::XYZ: break;
             case TrajectoryFormat::EXTXYZ:
                 _extxyzOutput = std::make_unique<ExtxyzOutput>(
-                    settings.getFileName(ExtXYZFile)
+                    settings.getFileName(ExtXYZFile),
+                    unitSettings
                 );
                 break;
             case TrajectoryFormat::H5MD:
@@ -80,18 +90,21 @@ namespace out
 
                 _h5mdOutput = std::make_unique<H5mdOutput>(
                     settings.getFileName(H5MDFile),
-                    settings.get_overwriteOutputFiles()
+                    settings.get_overwriteOutputFiles(),
+                    unitSettings
                 );
                 break;
             case TrajectoryFormat::ASE:
                 _aseTrajOutput = std::make_unique<AseTrajOutput>(
-                    settings.getFileName(ASEFile)
+                    settings.getFileName(ASEFile),
+                    unitSettings
                 );
                 break;
             case TrajectoryFormat::ZARR:
                 _zarrOutput = std::make_unique<ZarrOutput>(
                     settings.getFileName(ZarrFile),
-                    settings.get_overwriteOutputFiles()
+                    settings.get_overwriteOutputFiles(),
+                    unitSettings
                 );
                 break;
         }

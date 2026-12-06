@@ -35,7 +35,8 @@
 #include "moleculeType.hpp"
 #include "simulationBoxView.hpp"
 #include "strongTypes.hpp"
-#include "unit_types.hpp"
+#include "units/temperature.hpp"
+#include "units/unit_types.hpp"
 
 class GeneralSettings;
 
@@ -169,13 +170,14 @@ namespace molsys
 
         [[nodiscard]] std::vector<Pos>   flattenPositions() const;
         [[nodiscard]] std::vector<Force> flattenForces() const;
+        [[nodiscard]] std::vector<Vel>   flattenVelocities() const;
+
+        void deFlattenVelocities(const std::vector<Vel>& velocities);
 
 #ifdef WITH_MPI
-        [[nodiscard]] std::vector<Vel>    flattenVelocities() const;
         [[nodiscard]] std::vector<Charge> flattenPartialCharges() const;
 
         void deFlattenPositions(const std::vector<Pos>& positions);
-        void deFlattenVelocities(const std::vector<Vel>& velocities);
         void deFlattenForces(const std::vector<Force>& forces);
 #endif
 

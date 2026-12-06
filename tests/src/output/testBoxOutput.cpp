@@ -28,7 +28,7 @@
 #include "boxOutput.hpp"
 #include "orthorhombicBox.hpp"
 #include "testOutputBase.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 TEST(TestBoxFileOutput, writeEmitsStepAndDimensionsAndAngles)

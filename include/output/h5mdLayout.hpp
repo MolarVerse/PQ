@@ -30,6 +30,8 @@
 #include <variant>
 #include <vector>
 
+#include "unitSettings.hpp"
+
 namespace out
 {
     struct Frame;   // forward declaration
@@ -51,8 +53,11 @@ namespace out::h5md
         std::variant<std::vector<int>, std::vector<std::string>> (*)(
             const Frame &frame
         );
-    using FillValues =
-        void (*)(const Frame &frame, std::vector<double> &values);
+    using FillValues = void (*)(
+        const Frame         &frame,
+        const OutputUnits   &outputUnits,
+        std::vector<double> &values
+    );
 
     /**
      * @brief an attribute of a group or dataset
@@ -82,7 +87,7 @@ namespace out::h5md
     struct Element
     {
         std::string_view name;
-        std::string_view unit;
+        std::string      unit;
         Precision        precision;
         bool             perAtom;
         std::size_t      spatialAxes;
@@ -126,15 +131,41 @@ namespace out::h5md
         const Frame &frame
     );
 
-    void boxEdges(const Frame &frame, std::vector<double> &values);
-    void positions(const Frame &frame, std::vector<double> &values);
-    void velocities(const Frame &frame, std::vector<double> &values);
-    void forces(const Frame &frame, std::vector<double> &values);
-    void charges(const Frame &frame, std::vector<double> &values);
-    void potentialEnergy(const Frame &frame, std::vector<double> &values);
+    void boxEdges(
+        const Frame         &frame,
+        const OutputUnits   &outputUnits,
+        std::vector<double> &values
+    );
+    void positions(
+        const Frame         &frame,
+        const OutputUnits   &outputUnits,
+        std::vector<double> &values
+    );
+    void velocities(
+        const Frame         &frame,
+        const OutputUnits   &outputUnits,
+        std::vector<double> &values
+    );
+    void forces(
+        const Frame         &frame,
+        const OutputUnits   &outputUnits,
+        std::vector<double> &values
+    );
+    void charges(
+        const Frame         &frame,
+        const OutputUnits   &outputUnits,
+        std::vector<double> &values
+    );
+    void potentialEnergy(
+        const Frame         &frame,
+        const OutputUnits   &outputUnits,
+        std::vector<double> &values
+    );
 
     [[nodiscard]] std::vector<Group> fileGroups();
-    [[nodiscard]] std::vector<Group> frameGroups();
+    [[nodiscard]] std::vector<Group> frameGroups(
+        const OutputUnits &outputUnits
+    );
 
     [[nodiscard]] ElementSeries elementSeries(const Element &element);
     [[nodiscard]] std::vector<std::size_t> frameShape(

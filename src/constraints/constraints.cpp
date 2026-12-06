@@ -32,12 +32,11 @@
 #include "mShake.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 namespace constraints
 {
-
     /**
      * @brief constructor
      *
@@ -247,6 +246,66 @@ namespace constraints
     }
 
     /**
+     * @brief corrects the positions with SHAKE or M-SHAKE, keeping the
+     * velocities
+     *
+     * @details for geometry optimizations; the time step only enters the
+     * velocity update of SHAKE, which is discarded
+     *
+     * @param simulationBox
+     */
+    void Constraints::applyShakeToPositions(
+        molsys::SimulationBox &simulationBox
+    )
+    {
+        if (!_constraintSettings->isShakeLikeActive())
+        {
+            return;
+        }
+
+        const auto velocities = simulationBox.flattenVelocities();
+
+        applyShake(simulationBox, _constraintSettings->get_optRattleTimeStep());
+
+        simulationBox.deFlattenVelocities(velocities);
+    }
+
+    /**
+     * @brief removes the constraint components from the forces
+     *
+     * @details applies RATTLE to the velocities M^-1 F dt with dt the
+     * opt-rattle-timestep, so the forces become M P M^-1 F with P the RATTLE
+     * projection. RATTLE stops at rattle-tolerance on these velocities, so a
+     * larger dt projects the forces more tightly. The velocities are kept.
+     *
+     * @param simulationBox
+     */
+    void Constraints::projectForces(molsys::SimulationBox &simulationBox)
+    {
+        if (!_constraintSettings->isShakeLikeActive())
+        {
+            return;
+        }
+
+        const auto  velocities = simulationBox.flattenVelocities();
+        const auto &timeStep   = _constraintSettings->get_optRattleTimeStep();
+
+        for (const auto &atom : simulationBox.getAtoms())
+        {
+            atom->setVelocity(timeStep * atom->getForce() / atom->getMass());
+        }
+
+        applyRattle(simulationBox);
+
+        for (const auto &atom : simulationBox.getAtoms())
+        {
+            atom->setForce(atom->getMass() * atom->getVelocity() / timeStep);
+        }
+
+        simulationBox.deFlattenVelocities(velocities);
+    }
+
+    /**
      * @brief applies M-Shake Rattle algorithm
      *
      * @param simulationBox
@@ -279,13 +338,53 @@ namespace constraints
 
         effective_time = effective_time > 0.0 * fs ? effective_time : -1 * fs;
 
+        _applyDistanceConstraints(simulationBox, physicalData, effective_time);
+    }
+
+    /**
+     * @brief applies the distance constraints with the time independent
+     * spring constant
+     *
+     * @details for geometry optimizations, which have no simulation time
+     *
+     * @param simulationBox
+     * @param physicalData the physical data object to update with constraint
+     * energies
+     */
+    void Constraints::applyStaticDistanceConstraints(
+        const molsys::SimulationBox &simulationBox,
+        physicalData::PhysicalData  &physicalData
+    )
+    {
+        if (!_constraintSettings->isDistanceConstraintsActivated())
+        {
+            return;
+        }
+
+        _applyDistanceConstraints(simulationBox, physicalData, 0.0 * fs);
+    }
+
+    /**
+     * @brief applies all distance constraints and stores their energies
+     *
+     * @param simulationBox
+     * @param physicalData
+     * @param timeInterval time since the start of the constraints, negative
+     * to skip them
+     */
+    void Constraints::_applyDistanceConstraints(
+        const molsys::SimulationBox &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const Time                  &timeInterval
+    )
+    {
         std::ranges::for_each(
             _distanceConstraints,
-            [&simulationBox, effective_time](auto &distanceConstraint)
+            [&simulationBox, timeInterval](auto &distanceConstraint)
             {
                 distanceConstraint.applyDistanceConstraint(
                     simulationBox,
-                    effective_time
+                    timeInterval
                 );
             }
         );

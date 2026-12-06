@@ -31,7 +31,8 @@
 
 #include "atom.hpp"
 #include "strongTypes.hpp"
-#include "unit_types.hpp"
+#include "units/quantity.hpp"
+#include "units/unit_types.hpp"
 
 namespace molsys
 {

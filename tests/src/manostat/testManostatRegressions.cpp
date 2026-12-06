@@ -43,8 +43,8 @@
 #include "stochasticRescalingManostat.hpp"
 #include "throwWithMessage.hpp"
 #include "triclinicBox.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "vector3d/vector3dClass.hpp"
 
 namespace
@@ -73,7 +73,7 @@ namespace
     {
         _settings = std::make_unique<Settings>();
         _settings->manostatSettings.set_virialByUser(VirialType::MOLECULAR);
-        _settings->generalSettings.setRandomSeedByUser(42);
+        _settings->generalSettings.set_randomSeedByUser(42);
         _settings->manostatSettings.set_isotropyByUser(Isotropy::ISOTROPIC);
         _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);
         _settings->manostatSettings.set_targetPressureByUser(1.0 * bar);

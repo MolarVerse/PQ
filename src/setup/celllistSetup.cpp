@@ -73,7 +73,7 @@ namespace setup
         {
             auto &cellList = _engine.getCellList();
             cellList.setNumberOfCells(
-                _engine.getSettings().generalSettings.getNumberOfCells()
+                _engine.getSettings().generalSettings.get_numberOfCells()
             );
             cellList.resizeCells();
             cellList.setup(

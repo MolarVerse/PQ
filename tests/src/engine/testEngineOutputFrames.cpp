@@ -37,10 +37,10 @@
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "outputFileSettings.hpp"
-#include "referenceSettings.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "thermostat.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 #include "version.hpp"
 
@@ -95,20 +95,23 @@ namespace
             std::string(async ? "engineOutputAsync" : "engineOutputSync") +
             (extxyz ? "Ext" : "");
 
-        OutputFileSettings outputFileSettings;
-        outputFileSettings.set_asyncOutputByUser(async);
-        outputFileSettings.set_filePrefixByUser(prefix);
-        outputFileSettings.set_overwriteOutputFilesByUser(true);
-        outputFileSettings.set_trajFormatByUser(
+        Settings settings;
+        settings.outputFiles.set_asyncOutputByUser(async);
+        settings.outputFiles.set_filePrefixByUser(prefix);
+        settings.outputFiles.set_overwriteOutputFilesByUser(true);
+        settings.outputFiles.set_trajFormatByUser(
             extxyz ? TrajectoryFormat::EXTXYZ : TrajectoryFormat::XYZ
         );
-        outputFileSettings.finalize(JobType::MM_MD, true);
-        const ReferenceSettings referenceSettings;
+        settings.outputFiles.finalize(JobType::MM_MD, true);
 
         std::string content;
 
         {
-            engine::EngineOutput output{outputFileSettings, referenceSettings};
+            engine::EngineOutput output{
+                settings.outputFiles,
+                settings.referenceSettings,
+                settings.unitSettings
+            };
 
             const auto                   simulationBox = makeSimulationBox();
             const thermostat::Thermostat thermostat{};
@@ -173,16 +176,19 @@ TEST(TestEngineOutputFrames, aseTrajReplacesTheXyzFiles)
 {
     const std::string prefix = "engineOutputAse";
 
-    OutputFileSettings outputFileSettings;
-    outputFileSettings.set_asyncOutputByUser(false);
-    outputFileSettings.set_filePrefixByUser(prefix);
-    outputFileSettings.set_overwriteOutputFilesByUser(true);
-    outputFileSettings.set_trajFormatByUser(TrajectoryFormat::ASE);
-    outputFileSettings.finalize(JobType::MM_MD, true);
-    const ReferenceSettings referenceSettings;
+    Settings settings;
+    settings.outputFiles.set_asyncOutputByUser(false);
+    settings.outputFiles.set_filePrefixByUser(prefix);
+    settings.outputFiles.set_overwriteOutputFilesByUser(true);
+    settings.outputFiles.set_trajFormatByUser(TrajectoryFormat::ASE);
+    settings.outputFiles.finalize(JobType::MM_MD, true);
 
     {
-        engine::EngineOutput output{outputFileSettings, referenceSettings};
+        engine::EngineOutput output{
+            settings.outputFiles,
+            settings.referenceSettings,
+            settings.unitSettings
+        };
 
         const auto                   simulationBox = makeSimulationBox();
         const thermostat::Thermostat thermostat{};
@@ -222,16 +228,19 @@ TEST(TestEngineOutputFrames, zarrReplacesTheXyzFiles)
     const std::string prefix = "engineOutputZarr";
     const std::string store  = prefix + ".traj.zarr";
 
-    OutputFileSettings outputFileSettings;
-    outputFileSettings.set_asyncOutputByUser(false);
-    outputFileSettings.set_filePrefixByUser(prefix);
-    outputFileSettings.set_overwriteOutputFilesByUser(true);
-    outputFileSettings.set_trajFormatByUser(TrajectoryFormat::ZARR);
-    outputFileSettings.finalize(JobType::MM_MD, true);
-    const ReferenceSettings referenceSettings;
+    Settings settings;
+    settings.outputFiles.set_asyncOutputByUser(false);
+    settings.outputFiles.set_filePrefixByUser(prefix);
+    settings.outputFiles.set_overwriteOutputFilesByUser(true);
+    settings.outputFiles.set_trajFormatByUser(TrajectoryFormat::ZARR);
+    settings.outputFiles.finalize(JobType::MM_MD, true);
 
     {
-        engine::EngineOutput output{outputFileSettings, referenceSettings};
+        engine::EngineOutput output{
+            settings.outputFiles,
+            settings.referenceSettings,
+            settings.unitSettings
+        };
 
         const auto                   simulationBox = makeSimulationBox();
         const thermostat::Thermostat thermostat{};

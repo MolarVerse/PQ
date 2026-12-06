@@ -34,8 +34,7 @@
 #include "thermostatSettings.hpp"
 #include "thermostatSetup.hpp"
 #include "timingsSettings.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "velocityRescalingThermostat.hpp"
 
 namespace
@@ -56,7 +55,7 @@ TEST_F(TestSetup, setupThermostatNoThermostat)
     _settings->timings.set_timeStepByUser(0.1 * fs);
     EXPECT_NO_THROW(thermostatSetup.setup());
     EXPECT_EQ(
-        thermostatSetup.getEngine().getThermostat().get_thermostatType(),
+        thermostatSetup.getEngine().getThermostat().getThermostatType(),
         ThermostatType::NONE
     );
 }
@@ -117,7 +116,7 @@ TEST_F(TestSetup, setupThermostatLangevin)
     EXPECT_NO_THROW(thermostatSetup.setup());
 
     EXPECT_EQ(
-        thermostatSetup.getEngine().getThermostat().get_thermostatType(),
+        thermostatSetup.getEngine().getThermostat().getThermostatType(),
         ThermostatType::LANGEVIN
     );
     EXPECT_EQ(_settings->thermostatSettings.get_friction(), 1.0e11 * Hz);
@@ -158,7 +157,7 @@ namespace
         write();
         logOutput.close();
 
-        std::ifstream log(logOutput.getFilename());
+        std::ifstream log(logOutput.get_fileName());
         return {
             std::istreambuf_iterator<char>(log),
             std::istreambuf_iterator<char>()

@@ -24,6 +24,7 @@
 
 #include <optional>
 #include <string_view>
+#include <type_traits>
 
 #include "exceptions.hpp"
 #include "throwWithMessage.hpp"
@@ -237,6 +238,40 @@ TEST(TestExceptions, hybridMDEngineException)
     EXPECT_THROW_MSG(
         throw exc::HybridMDEngineException("test"),
         exc::HybridMDEngineException,
+        "test"
+    );
+}
+
+/**
+ * @brief the named exceptions are aliases of the critical exception template
+ */
+TEST(TestExceptions, criticalExceptionAliases)
+{
+    static_assert(std::is_same_v<
+                  exc::ParameterFileException,
+                  exc::CriticalException<ExceptionType::ParameterFileError>>);
+    static_assert(std::is_same_v<
+                  exc::InputFileException,
+                  exc::CriticalException<ExceptionType::InputFileError>>);
+    static_assert(std::is_same_v<
+                  exc::SettingsException,
+                  exc::CriticalException<ExceptionType::SettingsError>>);
+}
+
+/**
+ * @brief a critical exception can be thrown generically and caught by the
+ * named alias
+ */
+TEST(TestExceptions, criticalExceptionGeneric)
+{
+    EXPECT_THROW_MSG(
+        throw exc::CriticalException<ExceptionType::ParameterFileError>("test"),
+        exc::ParameterFileException,
+        "test"
+    );
+    EXPECT_THROW_MSG(
+        throw exc::CriticalException<ExceptionType::TimerError>("test"),
+        exc::TimerException,
         "test"
     );
 }

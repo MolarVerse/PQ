@@ -125,7 +125,7 @@ namespace out::zarr
             if (!file.is_open())
             {
                 throw exc::InputFileException(
-                    "Could not write Zarr file - filename = " + path.string()
+                    "Could not write Zarr file - fileName = " + path.string()
                 );
             }
 

@@ -34,8 +34,9 @@
 #include "exceptions.hpp"
 #include "frame.hpp"
 #include "h5mdLayout.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "zarrWriter.hpp"
 
 namespace out
@@ -45,22 +46,29 @@ namespace out
      *
      * @details the chunks are zstd compressed if PQ was built with zstd
      *
-     * @param filename directory of the store
+     * @param fileName directory of the store
      * @param overwrite whether an existing store may be replaced
+     * @param unitSettings units of the written arrays, only referenced
      *
-     * @throw InputFileException if filename exists and overwrite is false,
+     * @throw InputFileException if fileName exists and overwrite is false,
      * or if it is a directory without zarr.json
      */
-    ZarrOutput::ZarrOutput(const std::string &filename, bool overwrite)
-        : _path(filename),
-          _codec(zarr::zstdAvailable() ? zarr::Codec::ZSTD : zarr::Codec::BYTES)
+    ZarrOutput::ZarrOutput(
+        const std::string  &fileName,
+        bool                overwrite,
+        const UnitSettings &unitSettings
+    )
+        : _path(fileName),
+          _codec(zarr::zstdAvailable() ? zarr::Codec::ZSTD : zarr::Codec::BYTES),
+          _outputUnits(unitSettings.getH5MDOutputUnits()),
+          _unitSettings(unitSettings)
     {
         if (std::filesystem::exists(_path))
         {
             if (!overwrite)
             {
                 throw exc::InputFileException(
-                    "File already exists - filename = " + filename
+                    "File already exists - fileName = " + fileName
                 );
             }
 
@@ -69,8 +77,8 @@ namespace out
             {
                 throw exc::InputFileException(
                     "Directory is not a Zarr store and is not replaced - "
-                    "filename = " +
-                    filename
+                    "fileName = " +
+                    fileName
                 );
             }
 
@@ -114,7 +122,7 @@ namespace out
 
         for (auto &&[element, array] : std::views::zip(_layout, _elements))
         {
-            element.fill(frame, _values);
+            element.fill(frame, _outputUnits, _values);
             array.append(
                 static_cast<std::int64_t>(step),
                 time.numerical_value_in(fs),
@@ -144,9 +152,10 @@ namespace out
      */
     void ZarrOutput::_init(const Frame &frame)
     {
-        _nAtoms = frame.atoms.size();
+        _nAtoms      = frame.atoms.size();
+        _outputUnits = _unitSettings->getH5MDOutputUnits();
 
-        for (const auto &group : h5md::frameGroups())
+        for (const auto &group : h5md::frameGroups(_outputUnits))
         {
             const auto path       = _path / group.path;
             auto       attributes = zarr::jsonAttributes(group.attributes);

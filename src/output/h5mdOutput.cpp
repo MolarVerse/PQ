@@ -32,7 +32,8 @@
 
 #include "exceptions.hpp"
 #include "frame.hpp"
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/units.hpp"
 
 #ifdef WITH_HDF5
 #include "h5mdLayout.hpp"
@@ -71,8 +72,15 @@ namespace out
         std::vector<h5md::Element> layout;
         std::vector<hdf5::Element> elements;
         std::vector<double>        values;
+        OutputUnits                outputUnits;
 
-        Impl(const std::string &filename, bool overwrite);
+        mstd::ConstRef<UnitSettings> unitSettings;
+
+        Impl(
+            const std::string  &fileName,
+            bool                overwrite,
+            const UnitSettings &unitSettings
+        );
 
         void init(const Frame &frame);
         void write(const Frame &frame, std::size_t step, const Time &time);
@@ -81,19 +89,26 @@ namespace out
     /**
      * @brief create the file and write the H5MD header
      *
-     * @param filename
+     * @param fileName
      * @param overwrite whether an existing file may be replaced
+     * @param unitSettings units of the written datasets, only referenced
      */
-    H5mdOutput::Impl::Impl(const std::string &filename, bool overwrite)
+    H5mdOutput::Impl::Impl(
+        const std::string  &fileName,
+        bool                overwrite,
+        const UnitSettings &unitSettings_
+    )
         : file(
               H5Fcreate(
-                  filename.c_str(),
+                  fileName.c_str(),
                   overwrite ? H5F_ACC_TRUNC : H5F_ACC_EXCL,
                   H5P_DEFAULT,
                   H5P_DEFAULT
               ),
               H5Fclose
-          )
+          ),
+          outputUnits(unitSettings_.getH5MDOutputUnits()),
+          unitSettings(unitSettings_)
     {
         for (const auto &group : h5md::fileGroups())
         {
@@ -110,9 +125,10 @@ namespace out
      */
     void H5mdOutput::Impl::init(const Frame &frame)
     {
-        nAtoms = frame.atoms.size();
+        nAtoms      = frame.atoms.size();
+        outputUnits = unitSettings->getH5MDOutputUnits();
 
-        for (const auto &group : h5md::frameGroups())
+        for (const auto &group : h5md::frameGroups(outputUnits))
         {
             const auto handle =
                 hdf5::createGroup(file.get(), std::string{group.path});
@@ -171,7 +187,7 @@ namespace out
 
         for (auto &&[element, series] : std::views::zip(layout, elements))
         {
-            element.fill(frame, values);
+            element.fill(frame, outputUnits, values);
             series.append(
                 static_cast<std::int64_t>(step),
                 time.numerical_value_in(fs),
@@ -185,22 +201,28 @@ namespace out
     /**
      * @brief create the H5MD file
      *
-     * @param filename
+     * @param fileName
      * @param overwrite whether an existing file may be replaced
-     * @param timeStep in fs, for the time of each frame
+     * @param unitSettings units of the written datasets, only referenced
      *
      * @throw InputFileException if the file exists and overwrite is false
      */
-    H5mdOutput::H5mdOutput(const std::string &filename, bool overwrite)
+    H5mdOutput::H5mdOutput(
+        const std::string  &fileName,
+        bool                overwrite,
+        const UnitSettings &unitSettings
+    )
     {
-        if (!overwrite && std::filesystem::exists(filename))
+        // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/1399
+        // remove exception from constructor
+        if (!overwrite && std::filesystem::exists(fileName))
         {
             throw exc::InputFileException(
-                "File already exists - filename = " + filename
+                "File already exists - fileName = " + fileName
             );
         }
 
-        _impl = std::make_unique<Impl>(filename, overwrite);
+        _impl = std::make_unique<Impl>(fileName, overwrite, unitSettings);
     }
 
     /**
@@ -229,8 +251,9 @@ namespace out
      * refuses traj_format = h5md before
      */
     H5mdOutput::H5mdOutput(
-        const std::string & /*filename*/,
-        bool /*overwrite*/
+        const std::string & /*fileName*/,
+        bool /*overwrite*/,
+        const UnitSettings & /*unitSettings*/
     )
     {
     }

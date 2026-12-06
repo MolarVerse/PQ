@@ -224,7 +224,7 @@ void OutputFileSettings::_throwIfRequiredFileExists(
         if (std::filesystem::exists(fileName))
         {
             throw exc::InputFileException(
-                "File already exists - filename = " + fileName
+                "File already exists - file name = " + fileName
             );
         }
     }

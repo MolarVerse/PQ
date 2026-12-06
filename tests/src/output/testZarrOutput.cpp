@@ -37,8 +37,9 @@
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
 #include "throwWithMessage.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 #include "version.hpp"
 #include "zarrOutput.hpp"
@@ -137,7 +138,8 @@ TEST(TestZarrOutput, writesH5mdLayoutInPqUnits)
     std::filesystem::remove_all(path);
 
     {
-        out::ZarrOutput output{path.string(), false};
+        const UnitSettings unitSettings;
+        out::ZarrOutput    output{path.string(), false, unitSettings};
         output.write(makeFrame(3), 10, 5.0 * fs);
         output.write(makeFrame(3), 11, 5.5 * fs);
         output.close();
@@ -270,6 +272,76 @@ TEST(TestZarrOutput, writesH5mdLayoutInPqUnits)
 }
 
 /**
+ * @brief user output units change the unit labels and the values, like in
+ * the H5MD output
+ *
+ */
+TEST(TestZarrOutput, followsTheOutputUnits)
+{
+    const std::filesystem::path path  = "testZarrOutputUnits.traj.zarr";
+    const auto                  codec = zarrTest::outputCodec();
+    std::filesystem::remove_all(path);
+
+    auto units     = H5MDUnitDefaults;
+    units.box      = UnitChoice<"nm", mstd::units::nm>{};
+    units.position = UnitChoice<"nm", mstd::units::nm>{};
+    units.force    = UnitChoice<
+           "eV Angstrom-1",
+           mstd::units::electronvolt / mstd::units::angstrom>{};
+
+    UnitSettings unitSettings;
+    unitSettings.set_outputUnitsByUser(units);
+
+    {
+        out::ZarrOutput output{path.string(), false, unitSettings};
+        output.write(makeFrame(1), 0, 0.0 * fs);
+        output.close();
+    }
+
+    const auto all = path / "particles" / "all";
+    EXPECT_TRUE(contains(
+        metadata(all / "position" / "value"),
+        R"("attributes": {"unit": "nm"})"
+    ));
+    EXPECT_TRUE(contains(
+        metadata(all / "box" / "edges" / "value"),
+        R"("attributes": {"unit": "nm"})"
+    ));
+    EXPECT_TRUE(contains(
+        metadata(all / "force" / "value"),
+        R"("attributes": {"unit": "eV Angstrom-1"})"
+    ));
+
+    auto positions = zarrTest::readChunk<float>(
+        all / "position" / "value" / "c" / "0" / "0" / "0",
+        codec
+    );
+    positions.resize(3);
+    EXPECT_FLOAT_EQ(positions[0], 0.1F);
+    EXPECT_FLOAT_EQ(positions[1], 0.2F);
+    EXPECT_FLOAT_EQ(positions[2], 0.3F);
+
+    auto forces = zarrTest::readChunk<float>(
+        all / "force" / "value" / "c" / "0" / "0" / "0",
+        codec
+    );
+    forces.resize(3);
+    EXPECT_NEAR(forces[0], 0.0433641, 1e-6);
+    EXPECT_NEAR(forces[2], 0.1300923, 1e-6);
+
+    auto edges = zarrTest::readChunk<double>(
+        all / "box" / "edges" / "value" / "c" / "0" / "0" / "0",
+        codec
+    );
+    edges.resize(9);
+    EXPECT_NEAR(edges[0], 1.0, 1e-12);
+    EXPECT_NEAR(edges[4], 1.1, 1e-12);
+    EXPECT_NEAR(edges[8], 1.2, 1e-12);
+
+    std::filesystem::remove_all(path);
+}
+
+/**
  * @brief full chunks are on disk before close; close adds the rest
  *
  */
@@ -279,7 +351,8 @@ TEST(TestZarrOutput, writesFullChunksBeforeClose)
     const auto value = path / "observables" / "potential_energy" / "value";
     std::filesystem::remove_all(path);
 
-    out::ZarrOutput output{path.string(), true};
+    const UnitSettings unitSettings;
+    out::ZarrOutput    output{path.string(), true, unitSettings};
     output.close();
     EXPECT_FALSE(std::filesystem::exists(path / "observables"));
 
@@ -306,11 +379,12 @@ TEST(TestZarrOutput, writesFullChunksBeforeClose)
 TEST(TestZarrOutput, throwsOnInvalidUse)
 {
     const std::filesystem::path path     = "testZarrOutputErrors.traj.zarr";
-    const auto                  filename = path.string();
+    const auto                  fileName = path.string();
+    const UnitSettings          unitSettings;
     std::filesystem::remove_all(path);
 
     {
-        out::ZarrOutput output{filename, false};
+        out::ZarrOutput output{fileName, false, unitSettings};
         output.write(makeFrame(3), 0, 0.0 * fs);
 
         EXPECT_THROW_MSG(
@@ -321,14 +395,14 @@ TEST(TestZarrOutput, throwsOnInvalidUse)
     }
 
     EXPECT_THROW_MSG(
-        out::ZarrOutput(filename, false),
+        out::ZarrOutput(fileName, false, unitSettings),
         exc::InputFileException,
-        "File already exists - filename = " + filename
+        "File already exists - fileName = " + fileName
     );
 
     // an existing store is replaced
     {
-        out::ZarrOutput output{filename, true};
+        out::ZarrOutput output{fileName, true, unitSettings};
     }
     EXPECT_TRUE(std::filesystem::exists(path / "zarr.json"));
     EXPECT_FALSE(std::filesystem::exists(path / "particles"));
@@ -339,10 +413,10 @@ TEST(TestZarrOutput, throwsOnInvalidUse)
     std::ofstream{path / "keep.txt"} << "data";
 
     EXPECT_THROW_MSG(
-        out::ZarrOutput(filename, true),
+        out::ZarrOutput(fileName, true, unitSettings),
         exc::InputFileException,
-        "Directory is not a Zarr store and is not replaced - filename = " +
-            filename
+        "Directory is not a Zarr store and is not replaced - fileName = " +
+            fileName
     );
     EXPECT_TRUE(std::filesystem::exists(path / "keep.txt"));
 

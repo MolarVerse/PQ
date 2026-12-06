@@ -28,9 +28,10 @@
 #include <mstd/utils.hpp>
 #include <optional>
 
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 class OutputFileSettings;
+class UnitSettings;
 
 namespace out
 {
@@ -65,7 +66,10 @@ namespace out
         std::unique_ptr<ZarrOutput>    _zarrOutput;
 
        public:
-        explicit TrajOutput(const OutputFileSettings& settings);
+        explicit TrajOutput(
+            const OutputFileSettings& settings,
+            const UnitSettings&       unitSettings
+        );
         ~TrajOutput();
 
         MSTD_NO_COPY(TrajOutput)

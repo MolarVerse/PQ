@@ -22,6 +22,8 @@
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <initializer_list>
 #include <memory>
@@ -35,7 +37,8 @@
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 namespace
@@ -78,7 +81,8 @@ namespace
     std::vector<double> fill(
         const std::vector<out::h5md::Group> &groups,
         std::string_view                     name,
-        const out::Frame                    &frame
+        const out::Frame                    &frame,
+        const OutputUnits                   &outputUnits
     )
     {
         std::vector<double> values{99.0};
@@ -88,12 +92,31 @@ namespace
             {
                 if (element.name == name)
                 {
-                    element.fill(frame, values);
+                    element.fill(frame, outputUnits, values);
                 }
             }
         }
 
         return values;
+    }
+
+    std::string unitOf(
+        const std::vector<out::h5md::Group> &groups,
+        std::string_view                     name
+    )
+    {
+        for (const auto &group : groups)
+        {
+            for (const auto &element : group.elements)
+            {
+                if (element.name == name)
+                {
+                    return element.unit;
+                }
+            }
+        }
+
+        return {};
     }
 
     void expectNear(
@@ -104,32 +127,92 @@ namespace
         ASSERT_EQ(values.size(), expected.size());
         for (std::size_t index = 0; index < values.size(); ++index)
         {
-            EXPECT_NEAR(values[index], expected[index], 1e-12) << index;
+            const auto tolerance =
+                1e-12 * std::max(1.0, std::abs(expected[index]));
+            EXPECT_NEAR(values[index], expected[index], tolerance) << index;
         }
     }
 }   // namespace
 
 /**
- * @brief the values of each element in its unit, positions wrapped
+ * @brief the values of each element in the H5MD default units, positions
+ * wrapped
  *
  */
 TEST(TestH5mdLayout, fillsElementValuesInTheirUnits)
 {
-    const auto frame  = makeFrame();
-    const auto groups = out::h5md::frameGroups();
+    const auto  frame  = makeFrame();
+    const auto &units  = H5MDUnitDefaults;
+    const auto  groups = out::h5md::frameGroups(units);
 
     expectNear(
-        fill(groups, "edges", frame),
+        fill(groups, "edges", frame, units),
         {10.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 12.0}
     );
-    expectNear(fill(groups, "position", frame), {2.0, 2.0, 3.0, 0.0, 0.0, 0.0});
     expectNear(
-        fill(groups, "velocity", frame),
+        fill(groups, "position", frame, units),
+        {2.0, 2.0, 3.0, 0.0, 0.0, 0.0}
+    );
+    expectNear(
+        fill(groups, "velocity", frame, units),
         {0.01, 0.02, 0.03, 0.0, 0.0, 0.0}
     );
-    expectNear(fill(groups, "force", frame), {1.0, 2.0, 3.0, 0.0, 0.0, 0.0});
-    expectNear(fill(groups, "charge", frame), {-0.8, 0.0});
-    expectNear(fill(groups, "potential_energy", frame), {-1.5});
+    expectNear(
+        fill(groups, "force", frame, units),
+        {1.0, 2.0, 3.0, 0.0, 0.0, 0.0}
+    );
+    expectNear(fill(groups, "charge", frame, units), {-0.8, 0.0});
+    expectNear(fill(groups, "potential_energy", frame, units), {-1.5});
+
+    EXPECT_EQ(unitOf(groups, "edges"), "Angstrom");
+    EXPECT_EQ(unitOf(groups, "position"), "Angstrom");
+    EXPECT_EQ(unitOf(groups, "velocity"), "Angstrom fs-1");
+    EXPECT_EQ(unitOf(groups, "force"), "kcal mol-1 Angstrom-1");
+    EXPECT_EQ(unitOf(groups, "charge"), "e");
+    EXPECT_EQ(unitOf(groups, "potential_energy"), "kcal mol-1");
+}
+
+/**
+ * @brief user output units change the values and the unit labels
+ *
+ */
+TEST(TestH5mdLayout, followsTheOutputUnits)
+{
+    const auto frame = makeFrame();
+
+    auto units     = H5MDUnitDefaults;
+    units.box      = UnitChoice<"nm", mstd::units::nm>{};
+    units.position = UnitChoice<"nm", mstd::units::nm>{};
+    units.velocity =
+        UnitChoice<"Angstrom s-1", mstd::units::angstrom / mstd::units::s>{};
+    units.force = UnitChoice<
+        "eV Angstrom-1",
+        mstd::units::electronvolt / mstd::units::angstrom>{};
+
+    const auto groups = out::h5md::frameGroups(units);
+
+    expectNear(
+        fill(groups, "edges", frame, units),
+        {1.0, 0.0, 0.0, 0.0, 1.1, 0.0, 0.0, 0.0, 1.2}
+    );
+    expectNear(
+        fill(groups, "position", frame, units),
+        {0.2, 0.2, 0.3, 0.0, 0.0, 0.0}
+    );
+
+    const auto velocity = fill(groups, "velocity", frame, units);
+    expectNear(velocity, {0.01e15, 0.02e15, 0.03e15, 0.0, 0.0, 0.0});
+
+    const auto force = fill(groups, "force", frame, units);
+    ASSERT_EQ(force.size(), 6U);
+    EXPECT_NEAR(force[0], 0.0433641, 1e-6);
+    EXPECT_NEAR(force[1], 0.0867282, 1e-6);
+    EXPECT_NEAR(force[2], 0.1300923, 1e-6);
+
+    EXPECT_EQ(unitOf(groups, "edges"), "nm");
+    EXPECT_EQ(unitOf(groups, "position"), "nm");
+    EXPECT_EQ(unitOf(groups, "velocity"), "Angstrom s-1");
+    EXPECT_EQ(unitOf(groups, "force"), "eV Angstrom-1");
 }
 
 /**
@@ -141,7 +224,7 @@ TEST(TestH5mdLayout, readsDatasetsOfTheFirstFrame)
     const auto frame = makeFrame();
 
     std::vector<std::string> paths;
-    for (const auto &group : out::h5md::frameGroups())
+    for (const auto &group : out::h5md::frameGroups(H5MDUnitDefaults))
     {
         for (const auto &dataset : group.datasets)
         {

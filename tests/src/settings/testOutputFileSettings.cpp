@@ -129,14 +129,14 @@ TEST(TestOutputSettings, determinesMostCommonConfiguredPrefix)
     EXPECT_EQ(settings.get_outputFrequency(), 5);
 }
 
-TEST(TestOutputSettings, setsHybridCenterFilename)
+TEST(TestOutputSettings, setsHybridCenterFileName)
 {
     OutputFileSettings settings;
     settings.setFileNameByUser("center.xyz", HybridCenterFile);
     EXPECT_EQ(settings.getFileName(HybridCenterFile), "center.xyz");
 }
 
-TEST(TestOutputSettings, replacesDefaultHybridCenterFilenameWithPrefix)
+TEST(TestOutputSettings, replacesDefaultHybridCenterFileNameWithPrefix)
 {
     OutputFileSettings settings;
     TestOutputFileSettings::replaceDefaultValues(settings, "centerPrefix");
@@ -147,7 +147,7 @@ TEST(TestOutputSettings, replacesDefaultHybridCenterFilenameWithPrefix)
     );
 }
 
-TEST(TestOutputSettings, preservesUserSetHybridCenterFilenameEqualToDefault)
+TEST(TestOutputSettings, preservesUserSetHybridCenterFileNameEqualToDefault)
 {
     OutputFileSettings settings;
     settings.setFileNameByUser(
@@ -174,7 +174,7 @@ TEST(TestOutputSettings, trajectoryFormatDefaultsToXyz)
     EXPECT_EQ(settings.get_trajFormat(), TrajectoryFormat::EXTXYZ);
 }
 
-TEST(TestOutputSettings, extxyzFilenameFollowsPrefix)
+TEST(TestOutputSettings, extxyzFileNameFollowsPrefix)
 {
     OutputFileSettings settings;
     settings.set_filePrefixByUser("run");
@@ -367,7 +367,7 @@ TEST(TestOutputSettings, finalizeThrowsIfRequiredFileExists)
     EXPECT_THROW_MSG(
         settings.finalize(JobType::MM_MD, true),
         exc::InputFileException,
-        "File already exists - filename = " + existing
+        "File already exists - file name = " + existing
     );
 
     settings.set_overwriteOutputFilesByUser(true);

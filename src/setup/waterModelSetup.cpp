@@ -40,7 +40,7 @@
 #include "interWaterParameters.hpp"
 #include "mTRIntraWater.hpp"
 #include "mdEngine.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "waterModelSettings.hpp"
 
 namespace setup
@@ -114,7 +114,8 @@ namespace setup
             );
         }
 
-        if (isQMOnlyJobtype(_engine.getSettings().generalSettings.getJobtype()))
+        if (isQMOnlyJobtype(_engine.getSettings().generalSettings.get_jobType()
+            ))
             throw exc::UserInputException(
                 "Water models are not supported for QM-only job types."
             );

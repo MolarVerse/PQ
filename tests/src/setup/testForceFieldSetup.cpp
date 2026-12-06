@@ -36,7 +36,7 @@
 #include "molecule.hpp"
 #include "strongTypes.hpp"
 #include "testSetup.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief test setupBonds function
@@ -381,7 +381,7 @@ TEST_F(TestSetup, forceFieldSetupSetupImproperDihedrals)
 TEST_F(TestSetup, forceFieldSetupSetupForceField)
 {
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     auto molecule1 = molsys::Molecule();
     _engine->get_simulationBox().addMolecule(molecule1);

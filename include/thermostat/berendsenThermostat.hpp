@@ -24,7 +24,7 @@
 #define THERMOSTAT__BERENDSEN_THERMOSTAT_HPP
 
 #include "thermostat.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace thermostat
 {
@@ -56,7 +56,7 @@ namespace thermostat
 
         [[nodiscard]] const Time &getTau() const;
         [[nodiscard]]
-        ThermostatType get_thermostatType() const override;
+        ThermostatType getThermostatType() const override;
     };
 
 }   // namespace thermostat

@@ -100,37 +100,11 @@ namespace thermostat
     }
 
     /**
-     * @brief set temperature
-     *
-     * @param temperature in Kelvin
-     */
-    void Thermostat::setTemperature(const Temperature &temperature)
-    {
-        _temperature = temperature;
-    }
-
-    /***************************
-     *                         *
-     * standard getter methods *
-     *                         *
-     ***************************/
-
-    /**
-     * @brief get temperature
-     *
-     * @return const Temperature&
-     */
-    const Temperature &Thermostat::getTemperature() const
-    {
-        return _temperature;
-    }
-
-    /**
      * @brief get the ThermostatType
      *
      * @return ThermostatType
      */
-    ThermostatType Thermostat::get_thermostatType() const
+    ThermostatType Thermostat::getThermostatType() const
     {
         return ThermostatType::NONE;
     }
