@@ -35,7 +35,7 @@
 #include "testNonCoulombPairUtils.hpp"
 #include "testParameterFileSection.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 struct TestNonCoulombicsSectionUtils : public TestBeginEndSectionUtils
 {

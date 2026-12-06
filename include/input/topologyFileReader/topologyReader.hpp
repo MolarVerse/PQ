@@ -78,7 +78,7 @@ namespace input::topology
 
        public:
         explicit TopologyReader(
-            const std::string        &filename,
+            const std::string        &fileName,
             molsys::SimulationBox    &simulationBox,
             ff::ForceField           *forceField,
             constraints::Constraints *constraints

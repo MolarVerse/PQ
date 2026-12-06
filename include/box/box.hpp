@@ -28,7 +28,8 @@
 #include <mstd/units.hpp>
 #include <mstd/utils.hpp>
 
-#include "unit_types.hpp"
+#include "units/quantity.hpp"
+#include "units/unit_types.hpp"
 namespace molsys
 {
     /**

@@ -35,7 +35,7 @@
 #include "orthorhombicBox.hpp"
 #include "rstFileOutput.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "version.hpp"
 
 /**

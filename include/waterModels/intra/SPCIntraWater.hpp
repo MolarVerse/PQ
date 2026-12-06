@@ -24,7 +24,7 @@
 #define WATER_MODELS__INTRA__SPC_INTRA_WATER_HPP
 
 #include "intraWater.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace molsys
 {

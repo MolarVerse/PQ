@@ -34,7 +34,7 @@
 
 #include "externalQMRunnerDetail.hpp"
 #include "hybridSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 #if !defined(_WIN32)
 #include <sys/wait.h>

@@ -27,7 +27,7 @@
 #include "exceptions.hpp"
 #include "forceFieldClass.hpp"
 #include "jCouplingType.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input::parameterFile
 {

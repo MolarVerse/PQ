@@ -32,7 +32,7 @@
 #include "moleculeType.hpp"
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 class TestSimulationBox : public ::testing::Test
 {

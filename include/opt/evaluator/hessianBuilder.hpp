@@ -27,7 +27,7 @@
 #include <vector>
 
 #include "enums/hessian.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace intraNonBonded
 {

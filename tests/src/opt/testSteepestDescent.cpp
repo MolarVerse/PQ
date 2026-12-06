@@ -28,8 +28,8 @@
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
 #include "steepestDescent.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 namespace

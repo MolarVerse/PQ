@@ -26,7 +26,7 @@
 #include <cstdint>
 
 #include "benchmarkSetup.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "velocityVerlet.hpp"
 
 namespace

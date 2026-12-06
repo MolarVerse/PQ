@@ -88,7 +88,7 @@ TEST_F(TestInputFileReader, testParseFilePrefix)
  * @brief tests parsing the "output_file" command
  *
  */
-TEST_F(TestInputFileReader, testParseLogFilename)
+TEST_F(TestInputFileReader, testParseLogFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -106,7 +106,7 @@ TEST_F(TestInputFileReader, testParseLogFilename)
  * @brief tests parsing the "info_file" command
  *
  */
-TEST_F(TestInputFileReader, testParseInfoFilename)
+TEST_F(TestInputFileReader, testParseInfoFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -124,7 +124,7 @@ TEST_F(TestInputFileReader, testParseInfoFilename)
  * @brief tests parsing the "energy_file" command
  *
  */
-TEST_F(TestInputFileReader, testParseEnergyFilename)
+TEST_F(TestInputFileReader, testParseEnergyFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -142,7 +142,7 @@ TEST_F(TestInputFileReader, testParseEnergyFilename)
  * @brief tests parsing the "instant_energy_file" command
  *
  */
-TEST_F(TestInputFileReader, testParseInstantEnergyFilename)
+TEST_F(TestInputFileReader, testParseInstantEnergyFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -164,7 +164,7 @@ TEST_F(TestInputFileReader, testParseInstantEnergyFilename)
  * @brief tests parsing the "traj_file" command
  *
  */
-TEST_F(TestInputFileReader, testParseTrajectoryFilename)
+TEST_F(TestInputFileReader, testParseTrajectoryFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -182,7 +182,7 @@ TEST_F(TestInputFileReader, testParseTrajectoryFilename)
  * @brief tests parsing the "hybrid_center_file" command
  *
  */
-TEST_F(TestInputFileReader, testParseHybridCenterFilename)
+TEST_F(TestInputFileReader, testParseHybridCenterFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -204,7 +204,7 @@ TEST_F(TestInputFileReader, testParseHybridCenterFilename)
  * @brief tests parsing the "velocity_file" command
  *
  */
-TEST_F(TestInputFileReader, testVelocityFilename)
+TEST_F(TestInputFileReader, testVelocityFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -222,7 +222,7 @@ TEST_F(TestInputFileReader, testVelocityFilename)
  * @brief tests parsing the "force_file" command
  *
  */
-TEST_F(TestInputFileReader, testForceFilename)
+TEST_F(TestInputFileReader, testForceFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -240,7 +240,7 @@ TEST_F(TestInputFileReader, testForceFilename)
  * @brief tests parsing the "restart_file" command
  *
  */
-TEST_F(TestInputFileReader, testParseRestartFilename)
+TEST_F(TestInputFileReader, testParseRestartFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -258,7 +258,7 @@ TEST_F(TestInputFileReader, testParseRestartFilename)
  * @brief tests parsing the "charge_file" command
  *
  */
-TEST_F(TestInputFileReader, testChargeFilename)
+TEST_F(TestInputFileReader, testChargeFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -276,7 +276,7 @@ TEST_F(TestInputFileReader, testChargeFilename)
  * @brief tests parsing the "extxyz_file" command
  *
  */
-TEST_F(TestInputFileReader, testExtxyzFilename)
+TEST_F(TestInputFileReader, testExtxyzFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -295,7 +295,7 @@ TEST_F(TestInputFileReader, testExtxyzFilename)
  * @brief tests parsing the "h5md_file" command
  *
  */
-TEST_F(TestInputFileReader, testH5mdFilename)
+TEST_F(TestInputFileReader, testH5mdFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -314,7 +314,7 @@ TEST_F(TestInputFileReader, testH5mdFilename)
  * @brief tests parsing the "ase_traj_file" command
  *
  */
-TEST_F(TestInputFileReader, testAseTrajFilename)
+TEST_F(TestInputFileReader, testAseTrajFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -366,7 +366,7 @@ TEST_F(TestInputFileReader, testTrajectoryFormat)
  * @brief tests parsing the "momentum_file" command
  *
  */
-TEST_F(TestInputFileReader, testMomentumFilename)
+TEST_F(TestInputFileReader, testMomentumFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -388,7 +388,7 @@ TEST_F(TestInputFileReader, testMomentumFilename)
  * @brief tests parsing the "virial_file" command
  *
  */
-TEST_F(TestInputFileReader, testVirialFilename)
+TEST_F(TestInputFileReader, testVirialFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -410,7 +410,7 @@ TEST_F(TestInputFileReader, testVirialFilename)
  * @brief tests parsing the "stress_file" command
  *
  */
-TEST_F(TestInputFileReader, testStressFilename)
+TEST_F(TestInputFileReader, testStressFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -432,7 +432,7 @@ TEST_F(TestInputFileReader, testStressFilename)
  * @brief tests parsing the "box_file" command
  *
  */
-TEST_F(TestInputFileReader, testBoxFilename)
+TEST_F(TestInputFileReader, testBoxFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -450,7 +450,7 @@ TEST_F(TestInputFileReader, testBoxFilename)
  * @brief tests parsing the "timings_file" command
  *
  */
-TEST_F(TestInputFileReader, testTimingsFilename)
+TEST_F(TestInputFileReader, testTimingsFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -472,7 +472,7 @@ TEST_F(TestInputFileReader, testTimingsFilename)
  * @brief tests parsing the "rpmd_traj_file" command
  *
  */
-TEST_F(TestInputFileReader, testRPMDTrajectoryFilename)
+TEST_F(TestInputFileReader, testRPMDTrajectoryFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -494,7 +494,7 @@ TEST_F(TestInputFileReader, testRPMDTrajectoryFilename)
  * @brief tests parsing the "rpmd_restart_file" command
  *
  */
-TEST_F(TestInputFileReader, testRPMDRestartFilename)
+TEST_F(TestInputFileReader, testRPMDRestartFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -516,7 +516,7 @@ TEST_F(TestInputFileReader, testRPMDRestartFilename)
  * @brief tests parsing the "rpmd_energy_file" command
  *
  */
-TEST_F(TestInputFileReader, testRPMDEnergyFilename)
+TEST_F(TestInputFileReader, testRPMDEnergyFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -538,7 +538,7 @@ TEST_F(TestInputFileReader, testRPMDEnergyFilename)
  * @brief tests parsing the "rpmd_force_file" command
  *
  */
-TEST_F(TestInputFileReader, testRPMDForceFilename)
+TEST_F(TestInputFileReader, testRPMDForceFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -560,7 +560,7 @@ TEST_F(TestInputFileReader, testRPMDForceFilename)
  * @brief tests parsing the "rpmd_charge_file" command
  *
  */
-TEST_F(TestInputFileReader, testRPMDChargeFilename)
+TEST_F(TestInputFileReader, testRPMDChargeFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -582,7 +582,7 @@ TEST_F(TestInputFileReader, testRPMDChargeFilename)
  * @brief tests parsing the "rpmd_velocity_file" command
  *
  */
-TEST_F(TestInputFileReader, testRPMDVelocityFilename)
+TEST_F(TestInputFileReader, testRPMDVelocityFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -721,7 +721,7 @@ TEST_F(TestInputFileReader, parseAsyncOutput)
  * @brief tests parsing the "reference_file" command
  *
  */
-TEST_F(TestInputFileReader, testReferenceFilename)
+TEST_F(TestInputFileReader, testReferenceFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -743,7 +743,7 @@ TEST_F(TestInputFileReader, testReferenceFilename)
  * @brief tests parsing the "opt_file" command
  *
  */
-TEST_F(TestInputFileReader, testOptFilename)
+TEST_F(TestInputFileReader, testOptFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -757,7 +757,7 @@ TEST_F(TestInputFileReader, testOptFilename)
     EXPECT_EQ(outputFileSettings.getFileName(OptimizationFile), _fileName);
 }
 
-TEST_F(TestInputFileReader, testHessianFilename)
+TEST_F(TestInputFileReader, testHessianFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
@@ -775,7 +775,7 @@ TEST_F(TestInputFileReader, testHessianFilename)
     EXPECT_EQ(outputFileSettings.getFileName(HessianFile), _fileName);
 }
 
-TEST_F(TestInputFileReader, testHessianInfoFilename)
+TEST_F(TestInputFileReader, testHessianInfoFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);

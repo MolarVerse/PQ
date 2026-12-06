@@ -73,7 +73,7 @@ namespace input::restartFile
         std::vector<std::unique_ptr<RestartFileSection>> _sections;
 
        public:
-        explicit RestartFileReader(const std::string &filename);
+        explicit RestartFileReader(const std::string &fileName);
 
         void read(
             Settings              &settings,

@@ -42,10 +42,10 @@ namespace input::parameterFile
     /**
      * @brief constructor
      *
-     * @details initializes file pointer _fp with filename and adds all
+     * @details initializes file pointer _fp with fileName and adds all
      * parameter file sections to _parameterFileSections
      *
-     * @param filename Name of the parameter file
+     * @param fileName Name of the parameter file
      * @param potentialSettings Settings that the types section writes to
      * @param forceFieldNonCoulomb Non Coulomb potential that the non coulombics
      * section fills; if it is a null pointer the section is only accepted and
@@ -55,28 +55,28 @@ namespace input::parameterFile
      * sections are only accepted and not read
      */
     ParameterFileReader::ParameterFileReader(
-        const std::string         &filename,
+        const std::string         &fileName,
         PotentialSettings         &potentialSettings,
         pot::ForceFieldNonCoulomb *forceFieldNonCoulomb,
         ff::ForceField            *forceField
     )
-        : BeginEndReader<ExceptionType::ParameterFileError>(filename)
+        : BeginEndReader<ExceptionType::ParameterFileError>(fileName)
     {
         _addSection(
-            std::make_unique<TypesSection>(filename, potentialSettings)
+            std::make_unique<TypesSection>(fileName, potentialSettings)
         );
         if (forceField != nullptr)
         {
-            _addSection(std::make_unique<BondSection>(filename, *forceField));
-            _addSection(std::make_unique<AngleSection>(filename, *forceField));
+            _addSection(std::make_unique<BondSection>(fileName, *forceField));
+            _addSection(std::make_unique<AngleSection>(fileName, *forceField));
             _addSection(
-                std::make_unique<DihedralSection>(filename, *forceField)
+                std::make_unique<DihedralSection>(fileName, *forceField)
             );
             _addSection(
-                std::make_unique<ImproperDihedralSection>(filename, *forceField)
+                std::make_unique<ImproperDihedralSection>(fileName, *forceField)
             );
             _addSection(
-                std::make_unique<JCouplingSection>(filename, *forceField)
+                std::make_unique<JCouplingSection>(fileName, *forceField)
             );
         }
         else
@@ -92,7 +92,7 @@ namespace input::parameterFile
         {
             _addSection(
                 std::make_unique<NonCoulombicsSection>(
-                    filename,
+                    fileName,
                     potentialSettings,
                     *forceFieldNonCoulomb
                 )
@@ -131,13 +131,13 @@ namespace input::parameterFile
                 "Parameter file needed for requested simulation setup"
             );
 
-        const auto filename = settings.fileSettings.get_parameterFile();
+        const auto fileName = settings.fileSettings.get_parameterFile();
 
-        out::StdoutOutput::writeRead("Parameter File", filename);
-        logOutput.writeRead("Parameter File", filename);
+        out::StdoutOutput::writeRead("Parameter File", fileName);
+        logOutput.writeRead("Parameter File", fileName);
 
         ParameterFileReader parameterFileReader(
-            filename,
+            fileName,
             settings.potentialSettings,
             forceFieldNonCoulomb,
             forceField

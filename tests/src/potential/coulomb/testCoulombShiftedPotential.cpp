@@ -24,7 +24,7 @@
 
 #include "coulombShiftedPotential.hpp"
 #include "settings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests calculation of shifted Coulomb potential

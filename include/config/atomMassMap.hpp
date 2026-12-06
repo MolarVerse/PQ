@@ -26,7 +26,7 @@
 #include <map>
 #include <string>
 
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 /**
  * @brief Map of atom names to their masses
