@@ -59,7 +59,9 @@ namespace out
         const UnitSettings &unitSettings
     )
         : _path(fileName),
-          _codec(zarr::zstdAvailable() ? zarr::Codec::ZSTD : zarr::Codec::BYTES),
+          _codec(
+              zarr::zstdAvailable() ? zarr::Codec::ZSTD : zarr::Codec::BYTES
+          ),
           _outputUnits(unitSettings.getH5MDOutputUnits()),
           _unitSettings(unitSettings)
     {
