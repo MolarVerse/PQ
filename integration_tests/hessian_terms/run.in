@@ -1,0 +1,12 @@
+jobtype = mm-hessian;
+force-field = bonded;
+rcoulomb = 9.0;
+start_file = start.rst;
+parameter_file = terms.param;
+topology_file = terms.top;
+file_prefix = terms;
+hessian_file = terms.hessian;
+hessian_info_file = terms.hessian.info;
+hessian_displacement = 0.001;
+optimize_before_hessian = false;
+hessian_builder = five_point;
