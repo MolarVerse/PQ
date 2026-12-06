@@ -31,7 +31,7 @@
 #include <vector>
 
 #include "atom.hpp"
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "fileSettings.hpp"
 #include "generalSettings.hpp"
 #include "intraNonBondedMap.hpp"

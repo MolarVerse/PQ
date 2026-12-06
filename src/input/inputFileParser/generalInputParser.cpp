@@ -40,7 +40,7 @@ namespace input
      * @brief Construct a new Input File Parser General:: Input File Parser
      * General object
      *
-     * @details following keywords are registered: 1) jobtype "<string>"
+     * @details following keywords are registered: 1) jobType "<string>"
      * (required)
      *
      */
@@ -79,12 +79,12 @@ namespace input
     }
 
     /**
-     * @brief Adds the jobtype key to the input parser and validates its value
+     * @brief Adds the jobType key to the input parser and validates its value
      */
     void GeneralInputParser::addJobTypeKey()
     {
         const auto metaData = KeyMetadata{
-            .name        = "jobtype",
+            .name        = "jobType",
             .title       = "Job Type",
             .description = "Specifies the type of job to be performed",
             .errorMessage =
