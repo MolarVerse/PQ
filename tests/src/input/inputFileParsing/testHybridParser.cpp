@@ -251,7 +251,7 @@ TEST_F(TestInputFileReader, parseSmoothingMethod)
 
 TEST_F(TestInputFileReader, parseSelection)
 {
-    auto converter = input::Converter<input::SelectionTag>(
+    auto converter = input::Converter<SelectionTag>(
         "5, 3-4, 4, 1",   // gets ignored here
         "forced_inner_list"
     );
@@ -266,7 +266,7 @@ TEST_F(TestInputFileReader, parseSelection)
 
 TEST_F(TestInputFileReader, parseSelectionNoPython)
 {
-    auto converter = input::Converter<input::SelectionTag>(
+    auto converter = input::Converter<SelectionTag>(
         "7-8, 10, 12",   // gets ignored here
         "inner_region_center"
     );
@@ -295,8 +295,7 @@ TEST_F(TestInputFileReader, parseSelectionNoPython)
  */
 TEST_F(TestInputFileReader, selectionErrorsHaveTheirOwnMessage)
 {
-    auto converter =
-        input::Converter<input::SelectionTag>("", "forced_core_list");
+    auto converter = input::Converter<SelectionTag>("", "forced_core_list");
 
     EXPECT_EQ(converter.describeDomain({}), "Unknown selection error.");
 
@@ -331,10 +330,8 @@ TEST_F(TestInputFileReader, selectionErrorsHaveTheirOwnMessage)
  */
 TEST_F(TestInputFileReader, selectionWithExpressionNeedsPythonBindings)
 {
-    auto converter = input::Converter<input::SelectionTag>(
-        "inner_region_center",
-        "res(LIG)"
-    );
+    auto converter =
+        input::Converter<SelectionTag>("inner_region_center", "res(LIG)");
 
     const auto parsed = converter.tryParse("res(LIG)");
 

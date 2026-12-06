@@ -177,10 +177,6 @@ namespace utilities
             };
         }
 
-        std::ranges::sort(selectionVec);
-        auto ret = std::ranges::unique(selectionVec);
-        selectionVec.erase(ret.begin(), ret.end());
-
         return {
             .indices    = selectionVec,
             .error      = SelectionError::None,

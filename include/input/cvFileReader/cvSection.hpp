@@ -40,19 +40,19 @@ namespace input::cv
         ) const;
 
         [[nodiscard]]
-        std::string _parseKey(
+        static std::string _parseKey(
             std::vector<std::string> &lineElements,
             size_t                    lineNumber,
-            std::string               key,
+            const std::string        &key,
             CVType                    type
-        ) const;
+        );
 
         [[nodiscard]]
-        std::vector<AtomIndex> _parseAtomIndices(
+        static std::vector<AtomIndex> _parseAtomIndices(
             std::vector<std::string> &lineElements,
             size_t                    lineNumber,
             CVType                    type
-        ) const;
+        );
     };
 }   // namespace input::cv
 

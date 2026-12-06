@@ -127,8 +127,8 @@ class TestInputFileReader : public ::testing::Test
     void _removeFile() const;
 
     static auto _parseSelectionNoPython(
-        input::Converter<input::SelectionTag> &converter,
-        const std::string                     &key
+        input::Converter<SelectionTag> &converter,
+        const std::string              &key
     );
 };
 
@@ -155,8 +155,8 @@ inline void TestInputFileReader::_removeFile() const
 }
 
 inline auto TestInputFileReader::_parseSelectionNoPython(
-    input::Converter<input::SelectionTag> &converter,
-    const std::string                     &key
+    input::Converter<SelectionTag> &converter,
+    const std::string              &key
 )
 {
     return converter._parseSelectionNoPython(key);

@@ -150,10 +150,10 @@ using VdwType = StrongSizeT<struct VdwTypeTag>;
 
 struct CVLabelTag
 {
-    static std::string toString(const size_t &value);
+    static std::string toString(const std::string &value);
 };
 
-inline std::string CVLabelTag::toString(const size_t &value)
+inline std::string CVLabelTag::toString(const std::string &value)
 {
     return std::format("CVLabel({})", value);
 }

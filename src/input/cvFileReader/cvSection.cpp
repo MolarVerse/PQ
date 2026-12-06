@@ -1,12 +1,13 @@
 #include "input/cvFileReader/cvSection.hpp"
 
-#include "cvs/cv/angleCV.hpp"
+#include <mstd/string/join.hpp>
+
 #include "cvs/cv/cvRegistry.hpp"
 #include "cvs/cv/cvSpec.hpp"
-#include "cvs/cv/dihedralCV.hpp"
-#include "cvs/cv/distanceCV.hpp"
+#include "cvs/cv/cvUtils.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
+#include "selection.hpp"
 #include "stringUtilities.hpp"
 #include "strongTypes.hpp"
 
@@ -22,8 +23,7 @@ namespace input::cv
         if (lineElements.size() < 2)
         {
             throw exc::CVFileException(
-                "Line " + std::to_string(lineNumber) +
-                " has fewer than 2 elements"
+                std::format("Line {} has fewer than 2 elements", lineNumber)
             );
         }
 
@@ -34,8 +34,11 @@ namespace input::cv
         if (!typeOptional.has_value())
         {
             throw exc::CVFileException(
-                "Line " + std::to_string(lineNumber) +
-                " has an invalid CV type: " + lineElements[1]
+                std::format(
+                    "Line {} has an invalid CV type: {}",
+                    lineNumber,
+                    lineElements[1]
+                )
             );
         }
         const auto type = typeOptional.value();
@@ -57,39 +60,50 @@ namespace input::cv
     std::string CVSection::_parseKey(
         std::vector<std::string> &lineElements,
         size_t                    lineNumber,
-        std::string               key,
+        const std::string        &key,
         CVType                    type
-    ) const
+    )
     {
-        std::string atomsKey;
-        size_t      keyIndex = 0;
-        for (size_t i = 0; i < lineElements.size(); ++i)
-        {
-            const auto keyStr =
-                utilities::toLowerAndReplaceDashesCopy(lineElements[i]);
-            if (keyStr.starts_with(utilities::toLowerAndReplaceDashesCopy(key)))
+        const auto iter = std::ranges::find_if(
+            lineElements,
+            [&](const std::string &token)
             {
-                atomsKey = keyStr;
-                keyIndex = i - 2;
-                break;
+                const auto equalPos = token.find('=');
+                return equalPos != std::string::npos &&
+                       utilities::toLowerAndReplaceDashesCopy(
+                           token.substr(0, equalPos)
+                       ) == key;
             }
-        }
+        );
 
-        if (atomsKey.empty())
+        if (iter == lineElements.end())
         {
             throw exc::CVFileException(
-                "Line " + std::to_string(lineNumber) +
-                " does not contain a valid key for " + key +
-                " which is needed for CV type " + CVTypeMeta::toString(type)
+                std::format(
+                    "Line {} does not contain the key '{}' which is needed for "
+                    "CV type {}",
+                    lineNumber,
+                    std::string(key),
+                    CVTypeMeta::toString(type)
+                )
             );
         }
 
-        // remove key from line elements
-        lineElements.erase(
-            lineElements.begin() + static_cast<std::int64_t>(keyIndex)
-        );
+        auto value = iter->substr(iter->find('=') + 1);
+        lineElements.erase(iter);
 
-        return atomsKey;
+        if (value.empty())
+        {
+            throw exc::CVFileException(
+                std::format(
+                    "Line {}: key '{}' has no value",
+                    lineNumber,
+                    std::string(key)
+                )
+            );
+        }
+
+        return value;
     }
 
     void CVSection::_registerAtomicCV(
@@ -102,39 +116,50 @@ namespace input::cv
         const auto atomIndices =
             _parseAtomIndices(lineElements, lineNumber, type);
 
-        bool nAtomsValid = false;
-        switch (type)
-        {
-            case CVType::Angle:
-                if (atomIndices.size() == ::cv::AngleCV::nAtoms)
-                    nAtomsValid = true;
-                break;
-            case CVType::Distance:
-                if (atomIndices.size() == ::cv::DistanceCV::nAtoms)
-                    nAtomsValid = true;
-                break;
-            case CVType::Dihedral:
-                if (atomIndices.size() == ::cv::DihedralCV::nAtoms)
-                    nAtomsValid = true;
-                break;
-        }
-        if (!nAtomsValid)
+        if (atomIndices.size() != ::cv::getNumberOfAtoms(type))
         {
             throw exc::CVFileException(
-                "Line " + std::to_string(lineNumber) +
-                " does not contain the correct number of atom indices for CV "
-                "type " +
-                CVTypeMeta::toString(type)
+                std::format(
+                    "Line {} does not contain the correct number of atom "
+                    "indices for CV type {}. Expected {}. Found {}.",
+                    lineNumber,
+                    CVTypeMeta::toString(type),
+                    ::cv::getNumberOfAtoms(type),
+                    atomIndices.size()
+                )
             );
+        }
+
+        for (size_t first = 0; first < atomIndices.size(); ++first)
+        {
+            for (size_t second = first + 1; second < atomIndices.size();
+                 ++second)
+            {
+                if (atomIndices[first] == atomIndices[second])
+                {
+                    throw exc::CVFileException(
+                        std::format(
+                            "Line {}: atom {} appears more than once in CV "
+                            "'{}'",
+                            lineNumber,
+                            atomIndices[first].get() + 1,
+                            label.get()
+                        )
+                    );
+                }
+            }
         }
 
         if (!lineElements.empty())
         {
             throw exc::CVFileException(
-                "Line " + std::to_string(lineNumber) +
-                " contains extra elements after parsing atom indices for CV "
-                "type " +
-                CVTypeMeta::toString(type)
+                std::format(
+                    "Line {} contains extra elements after parsing atom "
+                    "indices for CV type {}. Extra elements are:",
+                    lineNumber,
+                    CVTypeMeta::toString(type),
+                    mstd::join(lineElements, ", ")
+                )
             );
         }
 
@@ -154,81 +179,45 @@ namespace input::cv
         std::vector<std::string> &lineElements,
         size_t                    lineNumber,
         CVType                    type
-    ) const
+    )
     {
-        auto atomsKey = _parseKey(
-            const_cast<std::vector<std::string> &>(lineElements),
-            lineNumber,
-            "atoms",
-            type
-        );
+        const auto atomsValue =
+            _parseKey(lineElements, lineNumber, "atoms", type);
+        const auto selection = utilities::parseIndexList(atomsValue);
 
-        atomsKey.replace(0, std::string("atoms").size(), "");
-
-        // check if first character is a '=' and remove it if present
-        if (!atomsKey.empty() && atomsKey[0] == '=')
-        {
-            atomsKey.erase(0, 1);
-        }
-        else
+        if (selection.error != SelectionError::None)
         {
             throw exc::CVFileException(
-                "Line " + std::to_string(lineNumber) +
-                " does not contain a valid '=' after the 'atoms' key for CV "
-                "type " +
-                CVTypeMeta::toString(type)
+                std::format(
+                    "Line {}: invalid atom indices '{}' for CV type {}: {}",
+                    lineNumber,
+                    atomsValue,
+                    CVTypeMeta::toString(type),
+                    utilities::describeSelectionError(
+                        selection.error,
+                        atomsValue
+                    )
+                )
             );
         }
 
-        // check if we have a structure like '1,2,3'
-        if (atomsKey.empty())
-        {
-            throw exc::CVFileException(
-                "Line " + std::to_string(lineNumber) +
-                " does not contain any atom indices after the 'atoms=' key for "
-                "CV type " +
-                CVTypeMeta::toString(type)
-            );
-        }
-
-        const auto             atomIndicesStr = atomsKey;
         std::vector<AtomIndex> atomIndices;
-        size_t                 start = 0;
-        while (start < atomIndicesStr.size())
+        atomIndices.reserve(selection.indices.size());
+
+        for (const auto index : selection.indices)
         {
-            size_t end = atomIndicesStr.find(',', start);
-            if (end == std::string::npos)
-            {
-                end = atomIndicesStr.size();
-            }
-            const auto token = atomIndicesStr.substr(start, end - start);
-            try
-            {
-                const auto atomIndex = std::stoul(token);
-                if (atomIndex == 0)
-                {
-                    throw exc::CVFileException(
-                        "Line " + std::to_string(lineNumber) +
-                        " contains invalid atom index '0' for CV type " +
-                        CVTypeMeta::toString(type) +
-                        ". Atom indices are 1-based."
-                    );
-                }
-                atomIndices.push_back(AtomIndex(atomIndex - 1));
-            }
-            catch (const exc::CVFileException &)
-            {
-                throw;
-            }
-            catch (const std::exception &)
+            if (index < 1)
             {
                 throw exc::CVFileException(
-                    "Line " + std::to_string(lineNumber) +
-                    " contains invalid atom index '" + token +
-                    "' for CV type " + CVTypeMeta::toString(type)
+                    std::format(
+                        "Line {}: atom index {} is invalid, indices are "
+                        "1-based",
+                        lineNumber,
+                        index
+                    )
                 );
             }
-            start = end + 1;
+            atomIndices.emplace_back(static_cast<size_t>(index) - 1);
         }
 
         return atomIndices;
