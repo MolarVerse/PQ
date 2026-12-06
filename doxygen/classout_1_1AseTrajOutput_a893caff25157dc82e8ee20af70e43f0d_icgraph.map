@@ -1,0 +1,12 @@
+<map id="out::AseTrajOutput::_addBuffer" name="out::AseTrajOutput::_addBuffer">
+<area shape="rect" id="Node000001" title="store the buffer as float64 array under key of object" alt="" coords="485,36,627,81"/>
+<area shape="rect" id="Node000002" href="$classout_1_1AseTrajOutput.html#aa4661a952ef0dbc7001af808c5613cb8" title="atomic numbers, masses and pbc of the first frame" alt="" coords="296,5,437,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="468,44,437,42,438,36,473,44"/>
+<area shape="rect" id="Node000003" href="$classout_1_1AseTrajOutput.html#ab696c7fed2aff17532660f5d3e5e022a" title="append one frame like ase.io.Trajectory.write and flush" alt="" coords="107,36,248,81"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="467,62,437,65,296,65,248,64,248,58,296,60,437,60,473,61"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="278,42,249,50,248,44,284,41"/>
+<area shape="rect" id="Node000004" href="$testAseTrajOutput_8cpp.html#a4f6b070c97e46e577377084fec40ac85" title="errors are reported, not silently ignored" alt="" coords="5,18,59,46"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="89,44,59,39,59,34,94,41"/>
+<area shape="rect" id="Node000005" href="$testAseTrajOutput_8cpp.html#a625e13db158a9457afc9ee9b32cc51da" title="header, offsets, JSON and arrays as ASE writes them, in ASE units" alt="" coords="5,70,59,98"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="89,74,60,82,59,76,94,72"/>
+</map>

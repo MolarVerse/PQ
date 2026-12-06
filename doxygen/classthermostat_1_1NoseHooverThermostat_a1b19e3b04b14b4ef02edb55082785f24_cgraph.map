@@ -1,0 +1,16 @@
+<map id="thermostat::NoseHooverThermostat::applyThermostatOnForces" name="thermostat::NoseHooverThermostat::applyThermostatOnForces">
+<area shape="rect" id="Node000001" title="applies the Nose&#45;Hoover thermostat on the forces" alt="" coords="5,96,262,141"/>
+<area shape="rect" id="Node000002" href="$classthermostat_1_1NoseHooverThermostat.html#a78924b00dfe68bcbeca24170c7437804" title="throw if the Nose&#45;Hoover equations divide by zero" alt="" coords="310,5,566,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,93,348,53,344,56,212,98"/>
+<area shape="rect" id="Node000004" href="$classmolsys_1_1SimulationBox.html#a2c10e2ba2e99e7ebd66e68966d45f0b6" title="Get degrees of freedom." alt="" coords="870,36,1047,81"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="262,106,855,63,855,68,262,112"/>
+<area shape="rect" id="Node000005" href="$classmolsys_1_1SimulationBox.html#a777ff44b9e3ce7bb303e7cb40bcf361b" title="get all atoms" alt="" coords="352,125,524,170"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="262,128,339,137,334,139,262,133"/>
+<area shape="rect" id="Node000006" href="$globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="385,194,490,222"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="191,139,310,180,373,196,368,196,309,185,190,144"/>
+<area shape="rect" id="Node000003" href="$classthermostat_1_1Thermostat.html#a26fb0d7a4c3963b728c80d2855e6eb30" title="throw if the system has no degrees of freedom" alt="" coords="614,5,822,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="566,25,601,27,596,28,567,30"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="823,38,857,45,852,45,823,44"/>
+<area shape="rect" id="Node000007" href="$classSingleton.html#a86393ca65e5b91227f2b2491dcf7c653" title=" " alt="" coords="630,185,807,230"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="491,205,616,208,611,208,491,210"/>
+</map>

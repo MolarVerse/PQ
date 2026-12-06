@@ -1,13 +1,13 @@
 <map id="TEST_F" name="TEST_F">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,83,74,111"/>
-<area shape="rect" id="Node000002" href="$classsettings_1_1GeneralSettings.html#a103e2a61afa76ca6e89f2c5d0291db13" title="sets Ring Polymer MD to active" alt="" coords="122,5,349,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,80,121,60,144,54,140,57,123,65,74,85"/>
-<area shape="rect" id="Node000003" href="$classsettings_1_1GeneralSettings.html#ad15f820f281b956092bb1b0b94963717" title="sets the jobtype to enum in settings" alt="" coords="143,75,328,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="73,94,129,95,125,99,75,100"/>
-<area shape="rect" id="Node000006" href="$classsettings_1_1TimingsSettings.html#aed2daadb87a2ea5629e6b836e70307a7" title="Set the time step." alt="" coords="142,144,328,189"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="73,109,123,129,145,138,139,139,121,134,72,114"/>
-<area shape="rect" id="Node000004" href="$classsettings_1_1GeneralSettings.html#a12834b05adc6d081c25c8c13181060d5" title="activate ring polymer MD simulations" alt="" coords="405,40,592,85"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="328,82,392,76,387,77,329,87"/>
-<area shape="rect" id="Node000005" href="$classsettings_1_1GeneralSettings.html#a51dcc07d1f262eed027cf2d79fcae8dc" title="deactivate ring polymer MD simulations" alt="" coords="397,109,600,154"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="329,107,384,116,379,117,329,112"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,65,74,93"/>
+<area shape="rect" id="Node000002" href="$classout_1_1Output.html#ae8558b864274ba5970de16013c09388c" title="Closes the output file." alt="" coords="160,5,296,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="70,63,121,42,147,36,143,39,123,47,73,67"/>
+<area shape="rect" id="Node000003" href="$classengine_1_1Engine.html#ac364df45512111c19398530cb13de318" title="get the reference to the energy output" alt="" coords="133,57,324,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="73,77,119,77,115,81,75,82"/>
+<area shape="rect" id="Node000004" href="$classengine_1_1MDEngine.html#a8cb3834742d14b3fb9b14627aa2bad50" title="get the reference to the instant energy output" alt="" coords="122,126,335,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="73,91,123,111,143,120,138,121,121,116,73,96"/>
+<area shape="rect" id="Node000005" href="$classengine_1_1Engine.html#a97961d6c869076d7df7995e7f77cfbc9" title="get the reference to the engine output" alt="" coords="383,92,573,136"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="335,131,370,129,365,130,336,136"/>
+<area shape="rect" id="Node000006" href="$classengine_1_1EngineOutput.html#aa07ae483dd9a38b83cc75590bfe28a7a" title="get the instantEnergyOutput" alt="" coords="386,161,570,206"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="336,161,373,168,368,168,335,166"/>
 </map>

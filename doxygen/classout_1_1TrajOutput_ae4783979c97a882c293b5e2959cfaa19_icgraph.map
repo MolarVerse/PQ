@@ -1,0 +1,7 @@
+<map id="out::TrajOutput::writeCharges" name="out::TrajOutput::writeCharges">
+<area shape="rect" id="Node000001" title="write the charges to the plain charge file" alt="" coords="253,29,464,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="400,14,387,10,358,8,332,10,317,15,314,20,320,30,315,28,308,20,314,11,331,5,358,3,388,5,406,14"/>
+<area shape="rect" id="Node000002" href="$classout_1_1TrajOutput.html#a5b73b00be9f6cfaccade799179198c9a" title="write a single frame to the appropriate trajectory output" alt="" coords="5,29,205,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="234,43,205,46,205,41,240,43"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="147,14,133,10,105,8,78,10,64,15,60,20,67,29,62,29,55,20,60,11,77,5,105,3,135,5,152,14"/>
+</map>

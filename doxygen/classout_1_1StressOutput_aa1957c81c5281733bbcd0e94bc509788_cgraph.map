@@ -1,6 +1,7 @@
 <map id="out::StressOutput::write" name="out::StressOutput::write">
-<area shape="rect" id="Node000001" title="Write the stress output." alt="" coords="5,21,148,66"/>
-<area shape="rect" id="Node000002" href="$classout_1_1Output.html#ae611096f30d0d89358bf1a71f7e65e27" title=" " alt="" coords="196,29,395,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,41,182,43,177,43,148,46"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="258,28,252,20,257,11,271,5,295,3,321,5,336,14,331,14,320,10,295,8,273,10,260,15,257,20,263,30"/>
+<area shape="rect" id="Node000001" title="Write the stress output." alt="" coords="5,5,148,50"/>
+<area shape="rect" id="Node000002" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="196,5,395,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,25,182,27,177,28,148,30"/>
+<area shape="rect" id="Node000003" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="443,14,607,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="396,25,430,28,425,28,396,30"/>
 </map>

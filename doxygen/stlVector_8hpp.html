@@ -100,22 +100,28 @@ $(function(){initNavTree('stlVector_8hpp.html','',''); });
 <div class="contents">
 <div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;mstd/math.hpp&gt;</code><br />
 <code>#include &lt;numeric&gt;</code><br />
+<code>#include &lt;type_traits&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for stlVector.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="stlVector_8hpp__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2include_2linearAlgebra_2stlVector_8hpp" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2include_2linearAlgebra_2stlVector_8hpp" id="a_2home_2runner_2work_2PQ_2PQ_2include_2linearAlgebra_2stlVector_8hpp">
-<area shape="rect" title=" " alt="" coords="98,5,283,67"/>
+<area shape="rect" title=" " alt="" coords="228,5,414,67"/>
 <area shape="rect" title=" " alt="" coords="5,115,90,143"/>
-<area shape="poly" title=" " alt="" coords="145,67,82,109,79,104,140,68"/>
+<area shape="poly" title=" " alt="" coords="230,70,102,112,101,107,229,65"/>
 <area shape="rect" title=" " alt="" coords="114,115,176,143"/>
-<area shape="poly" title=" " alt="" coords="177,66,160,103,156,99,173,69"/>
-<area shape="rect" title=" " alt="" coords="200,115,274,143"/>
-<area shape="poly" title=" " alt="" coords="207,65,226,102,221,100,204,70"/>
-<area shape="rect" title=" " alt="" coords="298,115,360,143"/>
-<area shape="poly" title=" " alt="" coords="237,65,299,106,293,106,236,70"/>
+<area shape="poly" title=" " alt="" coords="265,67,185,110,183,105,260,68"/>
+<area shape="rect" title=" " alt="" coords="201,115,321,143"/>
+<area shape="poly" title=" " alt="" coords="303,66,280,104,276,100,299,69"/>
+<area shape="rect" title=" " alt="" coords="345,115,419,143"/>
+<area shape="poly" title=" " alt="" coords="342,65,367,103,362,101,340,70"/>
+<area shape="rect" title=" " alt="" coords="443,115,534,143"/>
+<area shape="poly" title=" " alt="" coords="377,65,454,107,448,107,376,70"/>
+<area shape="rect" title=" " alt="" coords="559,115,621,143"/>
+<area shape="poly" title=" " alt="" coords="411,65,547,112,542,112,410,70"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -150,9 +156,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a8f55666471d5f6d14aaa9a739217ff7e" id="r_a8f55666471d5f6d14aaa9a739217ff7e"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a8f55666471d5f6d14aaa9a739217ff7e template"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacestl.html#a8f55666471d5f6d14aaa9a739217ff7e">stl::max</a> (const std::vector&lt; T &gt; &amp;vector)</td></tr>
 <tr class="memdesc:a8f55666471d5f6d14aaa9a739217ff7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the maximum of all elements in a vector.  <br /></td></tr>
-<tr class="memitem:a66c6487d9c5de67e686060ec581fac5c" id="r_a66c6487d9c5de67e686060ec581fac5c"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a66c6487d9c5de67e686060ec581fac5c template"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacestl.html#a66c6487d9c5de67e686060ec581fac5c">stl::dot</a> (const std::vector&lt; T &gt; &amp;lhs, const std::vector&lt; T &gt; &amp;rhs)</td></tr>
-<tr class="memdesc:a66c6487d9c5de67e686060ec581fac5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">dot product of two vectors  <br /></td></tr>
+<tr class="memitem:a138a904cbb67f6dc30333a76abae5575" id="r_a138a904cbb67f6dc30333a76abae5575"><td class="memTemplParams" colspan="2">template&lt;typename T, typename <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; </td></tr>
+<tr class="memitem:a138a904cbb67f6dc30333a76abae5575 template"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacestl.html#a138a904cbb67f6dc30333a76abae5575">stl::dot</a> (const std::vector&lt; T &gt; &amp;lhs, const std::vector&lt; <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &gt; &amp;rhs) -&gt; std::remove_cvref_t&lt; decltype(lhs[0] *rhs[0])&gt;</td></tr>
+<tr class="memdesc:a138a904cbb67f6dc30333a76abae5575"><td class="mdescLeft">&#160;</td><td class="mdescRight">dot product of two vectors  <br /></td></tr>
 <tr class="memitem:aefb96599a7fd93e6cd6404a334ec0e31" id="r_aefb96599a7fd93e6cd6404a334ec0e31"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:aefb96599a7fd93e6cd6404a334ec0e31 template"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacestl.html#aefb96599a7fd93e6cd6404a334ec0e31">stl::rms</a> (const std::vector&lt; T &gt; &amp;vec)</td></tr>
 <tr class="memdesc:aefb96599a7fd93e6cd6404a334ec0e31"><td class="mdescLeft">&#160;</td><td class="mdescRight">root mean square of a vector  <br /></td></tr>

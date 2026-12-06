@@ -1,0 +1,30 @@
+<map id="input::parameterFile::readParameterFile" name="input::parameterFile::readParameterFile">
+<area shape="rect" id="Node000001" title="constructs a ParameterFileReader and reads parameter file" alt="" coords="5,195,159,240"/>
+<area shape="rect" id="Node000002" href="$classForceFieldSettings.html#ab97e4733fb1fc394c26a4803b9c4012f" title="Get if the force field is active." alt="" coords="238,56,378,101"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,193,148,152,205,111,226,103,222,107,208,116,151,156,107,197"/>
+<area shape="rect" id="Node000003" href="$classFileSettings.html#abeff93e88ebe3af3ad32215f17aed313" title="Check if the parameter file name is set." alt="" coords="216,126,400,170"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,192,220,174,216,177,158,197"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1parameterFile_1_1ParameterFileReader.html#a0069dbc112b5d369d4fa27af689f8b54" title="reads parameter file" alt="" coords="207,195,409,240"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="158,215,193,216,188,219,160,220"/>
+<area shape="rect" id="Node000010" href="$classout_1_1LogOutput.html#a0c355f18e511c007ef9ff89a09a429a8" title="write a message to inform about starting to read a file" alt="" coords="212,289,404,317"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="143,238,257,282,252,284,143,243"/>
+<area shape="rect" id="Node000014" href="$classout_1_1StdoutOutput.html#acd46fc539215f2385239c069524ace71" title="write a message to the stdout to inform about the start of reading a file" alt="" coords="236,340,380,385"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="104,238,150,282,208,326,224,336,219,336,205,330,147,287,103,243"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1parameterFile_1_1ParameterFileReader.html#a90adb3c8577e3e253f6050fe205ed20e" title="deletes section from _parameterFileSections" alt="" coords="474,5,639,67"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="391,192,407,181,418,168,425,156,431,131,437,104,455,77,459,77,463,73,459,81,442,106,436,132,430,158,423,172,411,185,394,197"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1parameterFile_1_1ParameterFileReader.html#a3cd02b328761f70bc35509289561a31c" title="determines which section of the parameter file the header line belongs to" alt="" coords="474,91,639,152"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="376,192,408,180,471,158,466,160,410,185,378,197"/>
+<area shape="rect" id="Node000008" href="$namespaceutilities.html#abbd684a64c3b01b9a51b4fb24c072d8c" title="Removes comments from a line." alt="" coords="457,177,656,205"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="409,204,444,202,439,204,410,209"/>
+<area shape="rect" id="Node000009" href="$namespaceutilities.html#a23accba60faf312a7eaf6df031135304" title="Splits a string into a vector of strings at every whitespace." alt="" coords="484,229,629,257"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="409,225,472,234,466,234,410,230"/>
+<area shape="rect" id="Node000007" href="$namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="704,99,912,144"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="639,119,691,121,686,122,640,124"/>
+<area shape="rect" id="Node000011" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="457,280,656,325"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="404,300,444,303,439,303,404,305"/>
+<area shape="rect" id="Node000013" href="$namespaceout.html#ae21e45a9e56a9f34636a6df12ee3e2f2" title="Message to inform about reading a file." alt="" coords="488,349,625,377"/>
+<area shape="poly" id="edge12_Node000010_Node000013" title=" " alt="" coords="368,315,484,345,479,345,368,320"/>
+<area shape="rect" id="Node000012" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="726,289,890,317"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="657,300,713,303,707,303,657,305"/>
+<area shape="poly" id="edge14_Node000014_Node000013" title=" " alt="" coords="380,360,475,363,470,363,380,365"/>
+</map>

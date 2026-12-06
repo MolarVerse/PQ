@@ -1,6 +1,6 @@
 var perfOptimizers_8hpp =
 [
-    [ "benchOptimizers::makeBox", "namespacebenchOptimizers.html#a08b42dfbe10baefb7ce6becffcbd9800", null ],
-    [ "benchOptimizers::sumOfPositions", "namespacebenchOptimizers.html#ad309389793829732a3b014a50ec11ea3", null ],
+    [ "benchOptimizers::makeBox", "namespacebenchOptimizers.html#a481b431d4bab2771d9890a348b4061b8", null ],
+    [ "benchOptimizers::sumOfPositions", "namespacebenchOptimizers.html#a5bc8b30bb625a325d359b6d62f380a94", null ],
     [ "benchOptimizers::SPACING", "namespacebenchOptimizers.html#abcfb5f734f13798c2398881faf4b7524", null ]
 ];

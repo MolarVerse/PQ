@@ -1,0 +1,15 @@
+<map id="out::RstFileOutput::write" name="out::RstFileOutput::write">
+<area shape="rect" id="Node000001" title="Write the restart file." alt="" coords="5,88,144,132"/>
+<area shape="rect" id="Node000002" href="$classout_1_1Output.html#a360b5a6db48b1ce075bd1b8e911bcd96" title="replace the whole file with content, so that it is either the old or the new file even if PQ stops wh..." alt="" coords="201,5,382,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,85,148,63,191,42,212,37,207,39,193,47,150,67,112,89"/>
+<area shape="rect" id="Node000003" href="$classout_1_1RstFileOutput.html#a74f1b36a3ea1268741e75a963414d00f" title="Write the metadata section of the restart file." alt="" coords="222,57,360,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="143,98,209,90,204,93,145,103"/>
+<area shape="rect" id="Node000006" href="$classmolsys_1_1Box.html#a348937ab1bf7e505dd66aaa2bf951a80" title="get the box angles" alt="" coords="192,125,391,153"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="144,117,179,123,174,124,145,122"/>
+<area shape="rect" id="Node000007" href="$classlinalg_1_1Vector3D.html#a954e7f8857ca38d55d96a42ab5c931d2" title=" " alt="" coords="193,177,390,222"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="122,130,193,162,211,171,205,171,191,167,121,135"/>
+<area shape="rect" id="Node000004" href="$version_8cpp.html#a4ab3803d00cc78ed60d758e339468edd" title="Checks if the given version is valid." alt="" coords="501,36,565,64"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="360,68,488,55,483,56,361,73"/>
+<area shape="rect" id="Node000005" href="$structRestartFileMetaDataMeta.html#abf6b775801d2ed558f03ebf80afce825" title=" " alt="" coords="439,88,627,132"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="360,85,427,96,421,96,361,91"/>
+</map>

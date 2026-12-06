@@ -1,33 +1,84 @@
 var namespaces_dup =
 [
     [ "benchInputReaders", "namespacebenchInputReaders.html", [
-      [ "run", "namespacebenchInputReaders.html#a2b22fa7b51c3adbf281069cdc81de4e1", null ],
-      [ "writeFiles", "namespacebenchInputReaders.html#a18ff3b8b042eeefe9d458d320addcf7b", null ]
+      [ "run", "namespacebenchInputReaders.html#a83d250cbbc9d19bb61dd8f7c7be85754", null ],
+      [ "writeFiles", "namespacebenchInputReaders.html#a6fd860dd7737f39c0f27fc4309dbe03b", null ]
     ] ],
     [ "benchmarkSetup", "namespacebenchmarkSetup.html", [
-      [ "makeLattice", "namespacebenchmarkSetup.html#a24fd64793f79d08dd5d16c89ea05f81e", null ],
+      [ "makeLattice", "namespacebenchmarkSetup.html#afed8107efeaa2c9e4c6f9c98b04aade1", null ],
       [ "resetForces", "namespacebenchmarkSetup.html#a0ccb128398c1654d93c1850690e722ee", null ],
-      [ "cellEdge", "namespacebenchmarkSetup.html#a5abc9b7bfc8d789cfde1a20ee76bea37", null ],
-      [ "cutOff", "namespacebenchmarkSetup.html#af6d712822031f2cfd5f6008e51126492", null ]
+      [ "cellEdge", "namespacebenchmarkSetup.html#a87437baa62ccc02448db58145a7293fa", null ],
+      [ "cutoff", "namespacebenchmarkSetup.html#a3780dda6a4df5859cb27c7968e75589a", null ]
     ] ],
     [ "benchOptimizers", "namespacebenchOptimizers.html", [
-      [ "makeBox", "namespacebenchOptimizers.html#a08b42dfbe10baefb7ce6becffcbd9800", null ],
-      [ "sumOfPositions", "namespacebenchOptimizers.html#ad309389793829732a3b014a50ec11ea3", null ],
+      [ "makeBox", "namespacebenchOptimizers.html#a481b431d4bab2771d9890a348b4061b8", null ],
+      [ "sumOfPositions", "namespacebenchOptimizers.html#a5bc8b30bb625a325d359b6d62f380a94", null ],
       [ "SPACING", "namespacebenchOptimizers.html#abcfb5f734f13798c2398881faf4b7524", null ]
     ] ],
     [ "benchOutputWriters", "namespacebenchOutputWriters.html", [
-      [ "run", "namespacebenchOutputWriters.html#aded826eb8be74f772428464eb4242abc", null ],
+      [ "run", "namespacebenchOutputWriters.html#af5c57e4e0d134d416e5335ea8e02b468", null ],
       [ "SPACING", "namespacebenchOutputWriters.html#ad5e2b09b4be56aff7ffbb2ce5748e79e", null ]
     ] ],
     [ "benchQMRunner", "namespacebenchQMRunner.html", "namespacebenchQMRunner" ],
     [ "benchSetup", "namespacebenchSetup.html", "namespacebenchSetup" ],
     [ "benchWaterScaling", "namespacebenchWaterScaling.html", [
-      [ "run", "namespacebenchWaterScaling.html#a3372b0ab1c542bdc9fb149f57bdabb63", null ],
-      [ "CUTOFF", "namespacebenchWaterScaling.html#a633610ba707f59f10f00c903a0d2521b", null ],
+      [ "run", "namespacebenchWaterScaling.html#a0db18bbf4ff05f83ad94a923612cf159", null ],
+      [ "CUTOFF", "namespacebenchWaterScaling.html#ae6fd10b4495ddc5995555f7b84f4123a", null ],
       [ "HYDROGEN_ATOMIC_NUMBER", "namespacebenchWaterScaling.html#ab669dd9e4588ee06e6e1f2d1e7776d4b", null ],
       [ "OXYGEN_ATOMIC_NUMBER", "namespacebenchWaterScaling.html#afa6401f8ba57166e3955859b3f1043d3", null ],
       [ "SPACING", "namespacebenchWaterScaling.html#ad8413783e89d0e9b7273ffc62bd4b043", null ],
       [ "WATER_TYPE", "namespacebenchWaterScaling.html#a6ea9095afb3920b792c6f670edd9969f", null ]
+    ] ],
+    [ "check_documented_defaults", "namespacecheck__documented__defaults.html", [
+      [ "as_number", "namespacecheck__documented__defaults.html#a0ad217f5196d396c7893075b6fa381d1", null ],
+      [ "check_file_names", "namespacecheck__documented__defaults.html#a71098b59108ee2c7d53d89da5dcb72be", null ],
+      [ "check_values", "namespacecheck__documented__defaults.html#a76891024fd6b856585a51dfe43175912", null ],
+      [ "documented_defaults", "namespacecheck__documented__defaults.html#ac0dbb004c6ba431cd0d1cb33e4ad34c0", null ],
+      [ "main", "namespacecheck__documented__defaults.html#a6cb7b275426c0fa479973d90e34f83cc", null ],
+      [ "normalise", "namespacecheck__documented__defaults.html#aa521b8a49f702dfa51fee59dabbe8a4d", null ],
+      [ "run_pq", "namespacecheck__documented__defaults.html#a3d5e1457bda20d665186b99448809542", null ],
+      [ "section", "namespacecheck__documented__defaults.html#a6e3e7ee82bf618e7c4f3e98d902ccfb7", null ],
+      [ "BASE_SETTINGS", "namespacecheck__documented__defaults.html#a262241d0f0b49a0af3e438d31382af10", null ],
+      [ "N_STEPS", "namespacecheck__documented__defaults.html#a21b92ea984f1d7386f6287e110fb2329", null ],
+      [ "NUMBER", "namespacecheck__documented__defaults.html#ab3c118cb9dc9805a9019f60c396c89d1", null ],
+      [ "OUTPUT_FILE_KEYS", "namespacecheck__documented__defaults.html#a1011e9a800055cd9e65bc37434fc92f5", null ],
+      [ "SECTIONS", "namespacecheck__documented__defaults.html#a83170869057b5505c56f3ff670ba7fc4", null ],
+      [ "VALUE_CASES", "namespacecheck__documented__defaults.html#a940931f92463fa5b1c42108fbedbbba8", null ]
+    ] ],
+    [ "check_mm_hessian_final_step", "namespacecheck__mm__hessian__final__step.html", [
+      [ "main", "namespacecheck__mm__hessian__final__step.html#a693e7540e4d324d757487374c1ae3c37", null ],
+      [ "INPUT", "namespacecheck__mm__hessian__final__step.html#a7184240adb3f8706cd64ea7922d545ac", null ],
+      [ "RST_FILE", "namespacecheck__mm__hessian__final__step.html#a3b294ddb51fb942c68f1e3dc7e22604b", null ]
+    ] ],
+    [ "check_mm_opt_constraints", "namespacecheck__mm__opt__constraints.html", [
+      [ "angle", "namespacecheck__mm__opt__constraints.html#ad3ec00426a1f5110853c7b0e00d1e9f2", null ],
+      [ "check_rigid_dimer", "namespacecheck__mm__opt__constraints.html#a10e529108641c1c70c3b38832d76a2ef", null ],
+      [ "check_shake", "namespacecheck__mm__opt__constraints.html#a9582a39ef038f9bfe04c5636d1ef7a4f", null ],
+      [ "check_stiff", "namespacecheck__mm__opt__constraints.html#a41775e2f6ef61f2dcfad05cbd117db29", null ],
+      [ "expect", "namespacecheck__mm__opt__constraints.html#ae54790fc53f66c8dffb77c7999e6b3ca", null ],
+      [ "main", "namespacecheck__mm__opt__constraints.html#abb1a6a016b65af4a87256b61169e32d1", null ],
+      [ "read_energy", "namespacecheck__mm__opt__constraints.html#a8860d5f7dc19de337a2e49708141d539", null ],
+      [ "read_positions", "namespacecheck__mm__opt__constraints.html#a5588b22efcf1ed56962a61b680403d95", null ],
+      [ "run_pq", "namespacecheck__mm__opt__constraints.html#a95c22f3db5079e04328144e6569827b7", null ],
+      [ "water_geometry", "namespacecheck__mm__opt__constraints.html#ab629c4da8d526a979828ae09d203721e", null ],
+      [ "CASES", "namespacecheck__mm__opt__constraints.html#a6133e25045ee3ce753822ebe4b2b8c59", null ],
+      [ "DIMER_ENERGY", "namespacecheck__mm__opt__constraints.html#a35280cf2d7060ada3a5d1afd62380fb1", null ],
+      [ "INPUT", "namespacecheck__mm__opt__constraints.html#a83d880f66a518ae62ff66580f35e0636", null ],
+      [ "RIGID_HH", "namespacecheck__mm__opt__constraints.html#aa9940c5424240651da509468a4035050", null ],
+      [ "RIGID_OH", "namespacecheck__mm__opt__constraints.html#a40d41b0865d13c0a66b6fda66891287c", null ],
+      [ "RIGID_SHAKE", "namespacecheck__mm__opt__constraints.html#a20905d4f2dcaf924f06653dc8a2ca0e3", null ],
+      [ "STIFF_BONDS", "namespacecheck__mm__opt__constraints.html#ab9f611d021cd8c59e4ec825219d76253", null ]
+    ] ],
+    [ "check_mm_opt_example", "namespacecheck__mm__opt__example.html", [
+      [ "check", "namespacecheck__mm__opt__example.html#a82840f46f5c338ad7fb9e493c908a4f1", null ],
+      [ "main", "namespacecheck__mm__opt__example.html#ae081c2997dc2f197a4a00fbf1f84525a", null ],
+      [ "run_pq", "namespacecheck__mm__opt__example.html#a0c0a308796edc1aea06934a77a09d115", null ],
+      [ "INPUT", "namespacecheck__mm__opt__example.html#a6f3ec0246a45dd8da7b153358c461cea", null ]
+    ] ],
+    [ "check_mm_opt_final_step", "namespacecheck__mm__opt__final__step.html", [
+      [ "main", "namespacecheck__mm__opt__final__step.html#a64366100f45ced27a801a6cb8c230e42", null ],
+      [ "INPUT", "namespacecheck__mm__opt__final__step.html#a4ec5a138701ece0bff02c6c242a360d4", null ],
+      [ "RST_FILE", "namespacecheck__mm__opt__final__step.html#a3641ee4d7a499d3e8dd5c8befbf22b98", null ]
     ] ],
     [ "check_orca", "namespacecheck__orca.html", [
       [ "check", "namespacecheck__orca.html#ae672cbfc84ec39b00b83014ee6aea689", null ],
@@ -77,6 +128,11 @@ var namespaces_dup =
     [ "connectivity", "namespaceconnectivity.html", "namespaceconnectivity" ],
     [ "constraints", "namespaceconstraints.html", "namespaceconstraints" ],
     [ "defaults", "namespacedefaults.html", null ],
+    [ "detail", "namespacedetail.html", [
+      [ "key_reached_removal_version_delete_it", "namespacedetail.html#a38259b1b745aa30a858ef37bd50a809a", null ],
+      [ "lifecycle_removedIn_is_before_deprecatedSince", "namespacedetail.html#af7911c7ad9650c2739c9f8fc6f10cfed", null ]
+    ] ],
+    [ "dftbplus_periodic_stress", "namespacedftbplus__periodic__stress.html", "namespacedftbplus__periodic__stress" ],
     [ "driver", "namespacedriver.html", "namespacedriver" ],
     [ "engine", "namespaceengine.html", "namespaceengine" ],
     [ "exc", "namespaceexc.html", "namespaceexc" ],
@@ -100,12 +156,13 @@ var namespaces_dup =
     [ "integrator", "namespaceintegrator.html", "namespaceintegrator" ],
     [ "intraNonBonded", "namespaceintraNonBonded.html", "namespaceintraNonBonded" ],
     [ "kernel", "namespacekernel.html", [
-      [ "distSquared", "namespacekernel.html#a431c484a654d37901b2b83319aab307e", null ],
-      [ "distVec", "namespacekernel.html#af7ad1d9be265abf580d5717b5b7f13eb", null ],
-      [ "distVec", "namespacekernel.html#a0a4cc2466761c0756d9ce8e57815f12d", null ],
-      [ "distVecAndDist2", "namespacekernel.html#ac6b8f2a0c0ee09683605dfcffef55704", null ],
-      [ "distVecAndDist2", "namespacekernel.html#a6a353922ebf2e4e2f0907a85130b0c0a", null ]
+      [ "distSquared", "namespacekernel.html#a0e2cb242685caa074b37432f64ae249f", null ],
+      [ "distVec", "namespacekernel.html#a0148a0d3162680e876d6caca9912ef04", null ],
+      [ "distVec", "namespacekernel.html#a70fa0653c6c21f62d014f84dbb16c2c3", null ],
+      [ "distVecAndDist2", "namespacekernel.html#a2dfa6f578927be69b87f739ac3dc03c6", null ],
+      [ "distVecAndDist2", "namespacekernel.html#ab1619dd967136771987f89090dd17185", null ]
     ] ],
+    [ "kinetics", "namespacekinetics.html", "namespacekinetics" ],
     [ "linalg", "namespacelinalg.html", "namespacelinalg" ],
     [ "manostat", "namespacemanostat.html", "namespacemanostat" ],
     [ "maxwellBoltzmann", "namespacemaxwellBoltzmann.html", "namespacemaxwellBoltzmann" ],
@@ -148,9 +205,7 @@ var namespaces_dup =
     [ "physicalData", "namespacephysicalData.html", "namespacephysicalData" ],
     [ "pot", "namespacepot.html", "namespacepot" ],
     [ "pq", "namespacepq.html", "namespacepq" ],
-    [ "pq_python", "namespacepq__python.html", [
-      [ "select", "namespacepq__python.html#a4da61a714467455dabee3ba9d8ccaf41", null ]
-    ] ],
+    [ "pq_python", "namespacepq__python.html", "namespacepq__python" ],
     [ "pqviews", "namespacepqviews.html", "namespacepqviews" ],
     [ "pybind11", "namespacepybind11.html", null ],
     [ "pyscf_hf", "namespacepyscf__hf.html", [
@@ -180,7 +235,6 @@ var namespaces_dup =
     ] ],
     [ "QM", "namespaceQM.html", "namespaceQM" ],
     [ "references", "namespacereferences.html", "namespacereferences" ],
-    [ "resetKinetics", "namespaceresetKinetics.html", "namespaceresetKinetics" ],
     [ "rng", "namespacerng.html", "namespacerng" ],
     [ "run_regression_case", "namespacerun__regression__case.html", [
       [ "contains_all", "namespacerun__regression__case.html#aecc4eb8223eb98fbc7d0afd7467aeb46", null ],
@@ -190,10 +244,9 @@ var namespaces_dup =
       [ "main", "namespacerun__regression__case.html#a2d981fd3352f3fae10e96873e7a9e984", null ],
       [ "max_frame_diff", "namespacerun__regression__case.html#a5d9e7f2b8fe5b12426d5015b66b318d3", null ]
     ] ],
-    [ "settings", "namespacesettings.html", "namespacesettings" ],
     [ "setup", "namespacesetup.html", "namespacesetup" ],
     [ "stl", "namespacestl.html", [
-      [ "dot", "namespacestl.html#a66c6487d9c5de67e686060ec581fac5c", null ],
+      [ "dot", "namespacestl.html#a138a904cbb67f6dc30333a76abae5575", null ],
       [ "max", "namespacestl.html#a8f55666471d5f6d14aaa9a739217ff7e", null ],
       [ "mean", "namespacestl.html#a15a6415bcf4afaa15559514693ed8377", null ],
       [ "rms", "namespacestl.html#aefb96599a7fd93e6cd6404a334ec0e31", null ],
@@ -209,15 +262,9 @@ var namespaces_dup =
       [ "checkType< QM::QMRunner >", "namespacetest.html#afe42cadc6ceef9d1e36e559f802fa79d", null ],
       [ "checkType< QM::TurbomoleRunner >", "namespacetest.html#a21fdd54eb7f643fe2f9a367058eee94e", null ],
       [ "checkType< std::shared_ptr< pot::Potential > >", "namespacetest.html#a739c7d60b659d71ff76f71aa99008b87", null ],
-      [ "checkType< std::unique_ptr< engine::Engine > >", "namespacetest.html#a18e8ab87f5e25315de26be590dacadcf", null ],
-      [ "coulombPotentialSize", "namespacetest.html#a8b279faf6e06f736a6d8306afaa6e360", null ],
-      [ "dftbPlusRunnerSize", "namespacetest.html#a4afa4e2818b1d0f2f56e5662e1534e72", null ],
-      [ "engineSize", "namespacetest.html#a9455941de493c706083a1bb57d2cb041", null ],
-      [ "nonCoulombPotentialSize", "namespacetest.html#a4145ebc1daba93ac7b08e375eff09fcb", null ],
-      [ "pyscfRunnerSize", "namespacetest.html#a703061471c8b12b2b1d476c9cb28252c", null ],
-      [ "qmRunnerSize", "namespacetest.html#a90ecc029591186103cb3db9a002f5393", null ],
-      [ "turbomoleRunnerSize", "namespacetest.html#aaa997f8696a88e81e49b1f8070ceeb63", null ]
+      [ "checkType< std::unique_ptr< engine::Engine > >", "namespacetest.html#a18e8ab87f5e25315de26be590dacadcf", null ]
     ] ],
+    [ "testDftbplusScript", "namespacetestDftbplusScript.html", "namespacetestDftbplusScript" ],
     [ "testOrcaScfScripts", "namespacetestOrcaScfScripts.html", "namespacetestOrcaScfScripts" ],
     [ "testOrcaScript", "namespacetestOrcaScript.html", "namespacetestOrcaScript" ],
     [ "testSettings", "namespacetestSettings.html", "namespacetestSettings" ],
@@ -235,6 +282,16 @@ var namespaces_dup =
       [ "dont_write_bytecode", "namespaceturbomole__ridft.html#ac24f0d9378acfdf7a47e9f2bfff1ef19", null ]
     ] ],
     [ "utilities", "namespaceutilities.html", "namespaceutilities" ],
+    [ "validate_examples", "namespacevalidate__examples.html", [
+      [ "check_example", "namespacevalidate__examples.html#acffcbe9c961164a57d4837ef6b879df9", null ],
+      [ "file_prefix", "namespacevalidate__examples.html#afeb474039fe9f878a0ee0251b5c168be", null ],
+      [ "is_expected", "namespacevalidate__examples.html#abaafab63c7debf1a42267da0a960c4c7", null ],
+      [ "main", "namespacevalidate__examples.html#a2abde0fc421b20176f8e25ece5dc768d", null ],
+      [ "run_validate", "namespacevalidate__examples.html#a52c36cbb5c6bce608b3c90e4966c82cf", null ],
+      [ "NOT_COMPILED", "namespacevalidate__examples.html#a2366e0e7d3efb8b1d115c27dc1a00b95", null ],
+      [ "PLACEHOLDER_PATH", "namespacevalidate__examples.html#ac735fbab885e3989c0c03e270abccad6", null ],
+      [ "START_FILE", "namespacevalidate__examples.html#a264ccc17cea6521f48d2f8dbbc904c6f", null ]
+    ] ],
     [ "validate_orca", "namespacevalidate__orca.html", [
       [ "main", "namespacevalidate__orca.html#a7b041bae94453578d637f799f40036d5", null ],
       [ "run", "namespacevalidate__orca.html#aa06be46517a7fd3e63ea1ad248469028", null ],
@@ -263,9 +320,9 @@ var namespaces_dup =
       [ "WATER", "namespacevalidate__turbomole.html#afc92288fab13e05fe21638b23927a837", null ]
     ] ],
     [ "virial", "namespacevirial.html", [
-      [ "calculateQMVirial", "namespacevirial.html#afca4152a72f9218bb75edbc7757f73d7", null ],
-      [ "calculateVirial", "namespacevirial.html#ab6e158e7243acca5bab837457f9b817d", null ],
-      [ "intraMolecularVirialCorrection", "namespacevirial.html#a42c6953cdd58c5e5e5c70b567fa741ab", null ]
+      [ "calculateQMVirial", "namespacevirial.html#a13b1d0dcd75ea23761210c6b64553c6a", null ],
+      [ "calculateVirial", "namespacevirial.html#a510c95bb2b7b22e771718d43a4e73dde", null ],
+      [ "intraMolecularVirialCorrection", "namespacevirial.html#a0314f418d50b6eb37d3d46847a5c9a36", null ]
     ] ],
     [ "waterModel", "namespacewaterModel.html", "namespacewaterModel" ]
 ];

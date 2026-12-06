@@ -57,6 +57,9 @@
 <li class="toctree-l3"><a class="reference internal" href="setupFiles.html">Setup Files</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Output Files</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#box-file">Box File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#extended-xyz-file">Extended XYZ File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#h5md-file">H5MD File</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ase-trajectory-file">ASE Trajectory File</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#charge-file">Charge File</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#energy-file">Energy File</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#force-file">Force File</a></li>
@@ -134,6 +137,49 @@ every frame in the following format:</p>
 </div></blockquote>
 <p>The lattice parameters are given in units of Å and the angles are given in units of degrees.</p>
 </section>
+<section id="extended-xyz-file">
+<span id="extxyzfile"></span><h2>Extended XYZ File<a class="headerlink" href="#extended-xyz-file" title="Link to this heading"></a></h2>
+<p><strong>File Type:</strong> <code class="docutils literal notranslate"><span class="pre">.extxyz</span></code> (written instead of the xyz, velocity, force and charge files if <a class="reference internal" href="inputFile.html#trajformatkey"><span class="std std-ref">Trajectory Format</span></a> is <code class="docutils literal notranslate"><span class="pre">extxyz</span></code>)</p>
+<p>Stores positions, velocities, forces and charges of every atom for every frame in the extended xyz format:</p>
+<blockquote>
+<div><div class="line-block">
+<div class="line"><strong>line 1:</strong> n_atoms</div>
+<div class="line"><strong>line 2:</strong> <code class="docutils literal notranslate"><span class="pre">Lattice=&quot;ax</span> <span class="pre">ay</span> <span class="pre">az</span> <span class="pre">bx</span> <span class="pre">by</span> <span class="pre">bz</span> <span class="pre">cx</span> <span class="pre">cy</span> <span class="pre">cz&quot;</span> <span class="pre">Properties=species:S:1:pos:R:3:vel:R:3:forces:R:3:charge:R:1</span> <span class="pre">pbc=&quot;T</span> <span class="pre">T</span> <span class="pre">T&quot;</span> <span class="pre">step=step_number</span> <span class="pre">energy=potential_energy</span> <span class="pre">units=pq</span></code></div>
+<div class="line"><strong>line 3 to (n_atoms + 2):</strong> atom_type_name x y z vx vy vz fx fy fz charge</div>
+</div>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">energy</span></code> is the potential energy of the frame (total energy without kinetic energy), as ASE and NEP expect. All values are in PQ units, marked by <code class="docutils literal notranslate"><span class="pre">units=pq</span></code>: Å, Å/s, kcal/(mol Å), <em>e</em> and kcal/mol. ASE, MACE, FeNNol and GPUMD NEP expect eV, so convert the file with PQAnalysis before training.</p>
+</section>
+<section id="h5md-file">
+<span id="h5mdfile"></span><h2>H5MD File<a class="headerlink" href="#h5md-file" title="Link to this heading"></a></h2>
+<p><strong>File Type:</strong> <code class="docutils literal notranslate"><span class="pre">.h5md</span></code> (written instead of the xyz, velocity, force and charge files if <a class="reference internal" href="inputFile.html#trajformatkey"><span class="std std-ref">Trajectory Format</span></a> is <code class="docutils literal notranslate"><span class="pre">h5md</span></code>; needs PQ built with <code class="docutils literal notranslate"><span class="pre">-DBUILD_WITH_HDF5=ON</span></code>)</p>
+<p>Stores every frame in the <a class="reference external" href="https://www.nongnu.org/h5md/">H5MD</a> format (HDF5, version 1.1), compressed with shuffle and deflate, which every HDF5 reader can open:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/particles/all/position</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity</span></code>, <code class="docutils literal notranslate"><span class="pre">force</span></code> and <code class="docutils literal notranslate"><span class="pre">charge</span></code>: <code class="docutils literal notranslate"><span class="pre">step</span></code>, <code class="docutils literal notranslate"><span class="pre">time</span></code> and <code class="docutils literal notranslate"><span class="pre">value</span></code> (single precision)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/particles/all/box/edges</span></code>: the box vectors of every frame, as rows of a 3x3 matrix</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/particles/all/species</span></code>: atomic numbers, 0 for atoms without element (dummy atoms)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/observables/potential_energy</span></code>: the potential energy of every frame</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/parameters/atom_names</span></code>: the PQ atom names</p></li>
+</ul>
+</div></blockquote>
+<p>Every <code class="docutils literal notranslate"><span class="pre">value</span></code> dataset has a <code class="docutils literal notranslate"><span class="pre">unit</span></code> attribute. The values are in PQ units (Å, kcal/(mol Å), <em>e</em> and kcal/mol), except velocities, which are in Å/fs as H5MD readers like MDAnalysis expect; times are in fs.</p>
+</section>
+<section id="ase-trajectory-file">
+<span id="asetrajfile"></span><h2>ASE Trajectory File<a class="headerlink" href="#ase-trajectory-file" title="Link to this heading"></a></h2>
+<p><strong>File Type:</strong> <code class="docutils literal notranslate"><span class="pre">.ase.traj</span></code> (written instead of the xyz, velocity, force and charge files if <a class="reference internal" href="inputFile.html#trajformatkey"><span class="std std-ref">Trajectory Format</span></a> is <code class="docutils literal notranslate"><span class="pre">ase</span></code>)</p>
+<p>Stores every frame as an <a class="reference external" href="https://wiki.fysik.dtu.dk/ase/">ASE</a> trajectory (ULM format of ASE 3.29), which <code class="docutils literal notranslate"><span class="pre">ase.io.read(&quot;default.ase.traj&quot;,</span> <span class="pre">index=&quot;:&quot;)</span></code> reads without PQ:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>positions (wrapped into the box), cell (box vectors as rows), pbc and momenta</p></li>
+<li><p>atomic numbers (0 for atoms without element) and masses, written once in the first frame</p></li>
+<li><p>charges as initial charges</p></li>
+<li><p>potential energy and forces as single point calculator results</p></li>
+<li><p>the MD step in <code class="docutils literal notranslate"><span class="pre">atoms.info[&quot;step&quot;]</span></code></p></li>
+</ul>
+</div></blockquote>
+<p>All values are in ASE units: Å, eV, eV/Å, amu, <em>e</em> and momenta in amu Å per ASE time unit, so <code class="docutils literal notranslate"><span class="pre">atoms.get_velocities()</span></code> gives velocities in Å per ASE time unit (multiply by <code class="docutils literal notranslate"><span class="pre">ase.units.fs</span></code> for Å/fs).</p>
+</section>
 <section id="charge-file">
 <span id="chargefile"></span><h2>Charge File<a class="headerlink" href="#charge-file" title="Link to this heading"></a></h2>
 <p><strong>File Type:</strong> <code class="docutils literal notranslate"><span class="pre">.chrg</span></code></p>
@@ -152,8 +198,17 @@ of the atom type (as given in the <a class="reference internal" href="setupFiles
 <section id="energy-file">
 <span id="energyfile"></span><h2>Energy File<a class="headerlink" href="#energy-file" title="Link to this heading"></a></h2>
 <p><strong>File Type:</strong> <code class="docutils literal notranslate"><span class="pre">.en</span></code></p>
-<p>If <a class="reference internal" href="inputFile.html#includeoutputmetadatakey"><span class="std std-ref">Output Metadata</span></a> is enabled, the file starts with a
-<code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">timestep</span> <span class="pre">=</span> <span class="pre">&lt;value&gt;</span> <span class="pre">fs</span></code> comment. By default, the first line remains numeric.</p>
+<p>The file starts with a header that names every column and its unit, in the
+same order as the data. gnuplot, xmgrace and <code class="docutils literal notranslate"><span class="pre">numpy.loadtxt</span></code> skip it as a
+comment. Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># PQ energy file v1.1.0
+#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] ...
+         2    259.990188447136   51890.577284595995   -5865.403297836899 ...
+         4    436.120780915806   10090.942289750119   -6539.564395075573 ...
+</pre></div>
+</div>
+<p>If <a class="reference internal" href="inputFile.html#includeoutputmetadatakey"><span class="std std-ref">Output Metadata</span></a> is enabled, a <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">timestep</span> <span class="pre">=</span> <span class="pre">&lt;value&gt;</span> <span class="pre">fs</span></code>
+line follows the first line.</p>
 <p>Stores information about the energy and various other quantities of the system for every frame in the following format:</p>
 <blockquote>
 <div><p>step_number <em>T</em> <em>P</em> <em>E</em><sub>tot</sub> <em>E</em><sub>QM</sub> <em>N</em><sub>QM-atoms</sub> <em>E</em><sub>kin</sub> <em>E</em><sub>intra</sub> <em>E</em><sub>Coulomb</sub> <em>E</em><sub>non-Coulomb</sub> <em>E</em><sub>bond</sub> <em>E</em><sub>angle</sub> <em>E</em><sub>dihedral</sub> <em>E</em><sub>improper</sub> <em>N</em><sub>SM-mol</sub> <em>E</em><sub>QM-ref</sub> <em>V</em> <em>ρ</em> <em>P</em><sub>coupled</sub> <em>E</em><sub>p-NH</sub> <em>E</em><sub>χ-NH</sub> <em>r</em><sub>lower</sub> <em>r</em><sub>upper</sub> <em>p</em> looptime</p>
@@ -411,16 +466,23 @@ components are given in units of <span class="math notranslate nohighlight">\(\f
 <p>Stores the coordinates, velocities, and forces of each atom for the last performed simulation step in the following format:</p>
 <blockquote>
 <div><div class="line-block">
-<div class="line"><strong>line 1:</strong> “Step” step_number</div>
+<div class="line"><strong>line 1:</strong> “Step” step_number [“Simulation_Time” time_in_ps]</div>
 <div class="line"><strong>line 2:</strong> “Box” <em>a</em> <em>b</em> <em>c</em> <em>α</em> <em>β</em> <em>γ</em></div>
 <div class="line"><strong>line 3 to (n_atoms + 2):</strong> element running_index moltype <em>x</em> <em>y</em> <em>z</em> <em>v</em><sub>x</sub> <em>v</em><sub>y</sub> <em>v</em><sub>z</sub> <em>F</em><sub>x</sub> <em>F</em><sub>y</sub> <em>F</em><sub>z</sub></div>
 </div>
 </div></blockquote>
-<p>The first line contains the string “Step” followed by the total number of performed simulation steps. The second line starts with the string
+<p>The first line contains the string “Step” followed by the total number of performed simulation steps. For molecular dynamics runs it is
+continued by the string “Simulation_Time” and the total simulation time in ps accumulated over all previous steps, e.g. <code class="docutils literal notranslate"><span class="pre">Step</span> <span class="pre">100</span> <span class="pre">Simulation_Time</span> <span class="pre">2</span></code>.
+This time is needed to restart correctly if the time step changed during the course of a simulation. If it is missing in a restart file with a
+non-zero step count, PQ assumes that all previous steps used the current time step and writes a warning. The second line starts with the string
 “Box” followed by the parameters <em>a</em>, <em>b</em>, <em>c</em>, <em>α</em>, <em>β</em>, and <em>γ</em>, which denote the parameters of the simulation box in units of Å and degrees.
 The following lines contain the element symbol, a running index just for human readability, the moltype the atom belongs to according to the
 <a class="reference internal" href="setupFiles.html#moldescriptorfile"><span class="std std-ref">Moldescriptor</span></a> setup file, the Cartesian coordinates in Å, the velocities in <span class="math notranslate nohighlight">\(\frac{\text{Å}}{\text{s}}\)</span>, and the forces in
 <span class="math notranslate nohighlight">\(\frac{\text{kcal}}{\text{mol Å}}\)</span> for each atom in the system. The moltype value is set to 0 if no <a class="reference internal" href="setupFiles.html#moldescriptorfile"><span class="std std-ref">Moldescriptor</span></a> file is used.</p>
+<p>Every number is written with the fewest digits that read back as exactly the same value (for example <code class="docutils literal notranslate"><span class="pre">0.1</span></code>, not <code class="docutils literal notranslate"><span class="pre">0.10000000000000001</span></code>),
+so the coordinates, velocities, forces, box and Nose Hoover chain are restored without any loss when a simulation is continued from
+a restart file. State that the file does not contain (for example the random numbers of the Langevin thermostat) is not restored.
+Values smaller than <span class="math notranslate nohighlight">\(2.2 \cdot 10^{-308}\)</span> in magnitude (subnormal numbers) are written as 0.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>If the thermostat is set to the Nose Hoover chain <em>via</em> the <a class="reference internal" href="inputFile.html#thermostatkey"><span class="std std-ref">Thermostat</span></a> key in the <code class="docutils literal notranslate"><span class="pre">.in</span></code> file, as many additional lines as

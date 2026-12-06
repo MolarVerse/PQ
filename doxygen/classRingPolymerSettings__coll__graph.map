@@ -1,9 +1,9 @@
 <map id="RingPolymerSettings" name="RingPolymerSettings">
-<area shape="rect" id="Node000001" title="class for storing settings for ring polymer md" alt="" coords="23,475,234,569"/>
-<area shape="rect" id="Node000002" href="$classSetting.html" title=" " alt="" coords="55,173,202,402"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,399,131,458,126,457,127,404"/>
+<area shape="rect" id="Node000001" title="class for storing settings for ring polymer md" alt="" coords="40,492,217,581"/>
+<area shape="rect" id="Node000002" href="$classSetting.html" title=" " alt="" coords="41,173,216,419"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,416,131,475,126,474,127,421"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,5,137,78"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="77,75,93,148,95,156,90,157,88,150,77,80"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="161,5,211,78"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="179,75,162,157,156,156,177,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="179,75,162,157,157,156,177,80"/>
 </map>

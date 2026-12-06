@@ -1,0 +1,13 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,118,59,146"/>
+<area shape="rect" id="Node000002" href="$classConstraintSettings.html#a9d327b53044ff09acbbe7732b5b0ca8f" title="finalize the constraint settings" alt="" coords="107,109,248,154"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,129,93,130,89,133,60,134"/>
+<area shape="rect" id="Node000003" href="$classConstraintSettings.html#a8d9e04b035cb499dff33d5b60028a58f" title="activate the shake algorithm only for the water model" alt="" coords="296,5,515,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="211,107,251,83,295,60,314,55,309,57,297,65,253,87,214,111"/>
+<area shape="rect" id="Node000004" href="$classReferenceSettings.html#a9d05a4e5b5aa7f2b28fb059d33ab00e4" title="Adds a reference file and its corresponding BibTeX file." alt="" coords="332,75,480,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="248,118,319,110,314,111,249,124"/>
+<area shape="rect" id="Node000005" href="$classWaterModelSettings.html#a7fc657364d6c1f19ba35a4eb776e4bfa" title="Get the rigid geometry parameters for a water model." alt="" coords="312,144,499,189"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="248,140,300,149,294,150,248,145"/>
+<area shape="rect" id="Node000006" href="$jobtype_8cpp.html#ac41ef7a06e14353ae857d9d83946518f" title="Returns true if the jobtype does is based on optimization." alt="" coords="353,212,458,240"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="212,152,252,177,297,199,340,214,335,214,295,203,249,181,211,157"/>
+</map>

@@ -1,49 +1,41 @@
 <map id="TEST" name="TEST">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,393,59,421"/>
-<area shape="rect" id="Node000002" href="$classresetKinetics_1_1ResetKinetics.html#a4ab078b63f9fa805dcf35809abd6b4af" title="checks to reset angular momentum" alt="" coords="107,296,310,340"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,392,150,345,148,350,61,396"/>
-<area shape="rect" id="Node000007" href="$classresetKinetics_1_1ResetKinetics.html#a206cb75a7ee137a06093c4fd91211525" title="reset the angular momentum of the system" alt="" coords="363,57,566,102"/>
-<area shape="poly" id="edge21_Node000001_Node000007" title=" " alt="" coords="37,392,63,340,82,310,105,281,166,222,220,182,279,149,357,111,373,106,369,109,359,116,282,154,223,186,170,226,109,285,86,313,67,343,42,394"/>
-<area shape="rect" id="Node000012" href="$classresetKinetics_1_1ResetKinetics.html#a1dc83729626654fc1fa63a97672098c4" title="reset the momentum of the system" alt="" coords="363,385,566,430"/>
-<area shape="poly" id="edge22_Node000001_Node000012" title=" " alt="" coords="58,405,349,405,347,410,59,410"/>
-<area shape="rect" id="Node000014" href="$classresetKinetics_1_1ResetKinetics.html#a010a04a8b1605660ec2724a6b816eb59" title="reset the temperature of the system &#45; hard scaling" alt="" coords="363,454,566,499"/>
-<area shape="poly" id="edge23_Node000001_Node000014" title=" " alt="" coords="59,409,349,456,346,460,59,414"/>
-<area shape="rect" id="Node000019" href="$classThermostatSettings.html#aec3f6c4bb78bbb8e79b9eff31ae4fa3b" title="set the target temperature" alt="" coords="123,524,294,568"/>
-<area shape="poly" id="edge24_Node000001_Node000019" title=" " alt="" coords="44,418,73,450,108,484,152,514,147,516,105,488,69,454,44,424"/>
-<area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBox.html#ad8c77c782c3758cc7ae205f01ff31d67" title="calculate angular momentum of simulationBox" alt="" coords="358,265,571,310"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="310,303,345,300,340,303,312,308"/>
-<area shape="rect" id="Node000005" href="$classmolsys_1_1SimulationBox.html#a81dff1f29a520c8c884853b375c3c9bd" title="calculate momentum of simulationBox" alt="" coords="379,126,550,171"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="227,293,282,238,318,207,357,181,370,176,366,179,359,185,321,212,285,241,231,297"/>
-<area shape="rect" id="Node000006" href="$classmolsys_1_1SimulationBox.html#a3047223ee50e1f391a67a44859298278" title="calculate temperature of simulationBox" alt="" coords="379,196,550,240"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="257,293,357,250,378,244,374,247,359,255,260,297"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="223,294,296,189,332,139,356,112,366,108,363,111,360,116,337,142,300,192,227,297"/>
-<area shape="poly" id="edge12_Node000002_Node000012" title=" " alt="" coords="270,338,359,370,381,379,376,380,357,375,271,343"/>
-<area shape="poly" id="edge15_Node000002_Node000014" title=" " alt="" coords="232,338,288,389,322,416,359,440,372,447,366,448,357,444,319,420,284,393,231,343"/>
-<area shape="rect" id="Node000017" href="$globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="412,333,517,361"/>
-<area shape="poly" id="edge19_Node000002_Node000017" title=" " alt="" coords="310,327,399,338,394,341,311,332"/>
-<area shape="rect" id="Node000004" href="$classmolsys_1_1SimulationBox.html#ad4727b1fadb1c321684918232354f80c" title="calculate center of mass of simulationBox" alt="" coords="636,177,816,222"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="536,262,570,250,618,231,641,226,636,228,620,236,572,255,539,267"/>
-<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="549,99,573,112,588,125,598,138,606,150,621,162,631,169,625,170,618,167,603,154,593,141,584,128,570,116,549,105"/>
-<area shape="rect" id="Node000008" href="$namespacelinalg.html#a9b44a11e7c2d9418476b3a992d903ae2" title=" " alt="" coords="644,5,808,33"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="564,54,650,36,645,38,566,59"/>
-<area shape="rect" id="Node000009" href="$classmolsys_1_1SimulationBox.html#a777ff44b9e3ce7bb303e7cb40bcf361b" title="get all atoms" alt="" coords="640,316,812,360"/>
-<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="557,99,573,112,590,136,598,161,600,185,598,209,596,232,598,255,605,278,621,301,630,311,625,311,617,305,600,281,593,256,591,232,593,208,594,185,593,162,586,139,569,116,557,105"/>
-<area shape="rect" id="Node000010" href="$classmolsys_1_1SimulationBox.html#a3ea3b976bb6613f293cfacbdecedf2a0" title="get the center of mass" alt="" coords="640,57,812,102"/>
-<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="566,77,627,78,622,80,568,82"/>
-<area shape="rect" id="Node000011" href="$namespacelinalg.html#a6956373f12f0d2dfaa86aa5dd049949c" title=" " alt="" coords="677,125,775,153"/>
-<area shape="poly" id="edge11_Node000007_Node000011" title=" " alt="" coords="564,99,664,124,659,125,565,105"/>
-<area shape="poly" id="edge13_Node000012_Node000009" title=" " alt="" coords="551,382,628,363,623,365,553,387"/>
-<area shape="rect" id="Node000013" href="$classmolsys_1_1SimulationBox.html#a24ac3c9aa6ebdbd6e94217858fc196a6" title="get the total mass" alt="" coords="640,385,812,430"/>
-<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="566,405,627,407,622,408,567,410"/>
-<area shape="poly" id="edge17_Node000014_Node000009" title=" " alt="" coords="551,451,570,440,585,423,593,406,601,388,618,370,624,369,629,366,621,375,606,391,598,408,589,426,573,444,553,456"/>
-<area shape="rect" id="Node000015" href="$classThermostatSettings.html#aec689b40ff79afa931ed73356c50bdb8" title="get the actual target temperature" alt="" coords="619,454,833,499"/>
-<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="566,474,607,476,601,477,567,479"/>
-<area shape="rect" id="Node000016" href="$namespaceutilities.html#aaae9b2dbd3ac275d4268ad9f73baa500" title="check whether a number is exactly zero" alt="" coords="666,523,786,550"/>
-<area shape="poly" id="edge18_Node000014_Node000016" title=" " alt="" coords="565,497,654,519,648,520,565,502"/>
-<area shape="rect" id="Node000018" href="$classSingleton.html#ada1f0cd0944b6ca12d57d127666bae85" title=" " alt="" coords="637,246,815,291"/>
-<area shape="poly" id="edge20_Node000017_Node000018" title=" " alt="" coords="517,334,571,319,618,301,641,295,636,297,620,306,572,324,519,339"/>
-<area shape="rect" id="Node000020" href="$classThermostatSettings.html#a5a27ed9921c19f86ec7c5ccead775550" title="set the actual target temperature" alt="" coords="358,593,571,638"/>
-<area shape="poly" id="edge25_Node000019_Node000020" title=" " alt="" coords="294,566,368,588,362,588,294,571"/>
-<area shape="rect" id="Node000021" href="$classThermostatSettings.html#a86ffc12bd69e8731d80593133a048c02" title="set the temperature set" alt="" coords="388,524,541,568"/>
-<area shape="poly" id="edge26_Node000019_Node000021" title=" " alt="" coords="294,543,375,545,370,546,295,548"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,392,59,420"/>
+<area shape="rect" id="Node000002" href="$classkinetics_1_1ResetKinetics.html#ad34dc315db058beaf023443414c19dae" title="checks to reset angular momentum" alt="" coords="107,336,276,380"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,396,102,383,99,387,61,400"/>
+<area shape="rect" id="Node000007" href="$classkinetics_1_1ResetKinetics.html#a382a522a0cd385636c1ae7ebd6020647" title="reset the angular momentum of the system" alt="" coords="337,112,524,156"/>
+<area shape="poly" id="edge20_Node000001_Node000007" title=" " alt="" coords="42,390,70,357,105,321,161,271,207,234,256,202,323,166,339,161,335,164,325,171,259,206,210,238,165,275,109,325,74,361,47,393"/>
+<area shape="rect" id="Node000012" href="$classkinetics_1_1ResetKinetics.html#a298c9defd41be3c78355d868f8c53509" title="reset the momentum of the system" alt="" coords="346,440,515,484"/>
+<area shape="poly" id="edge21_Node000001_Node000012" title=" " alt="" coords="59,407,332,445,330,450,59,412"/>
+<area shape="rect" id="Node000014" href="$classkinetics_1_1ResetKinetics.html#acace623e9a8553731c26d2548108bff5" title="reset the temperature of the system &#45; hard scaling" alt="" coords="346,509,515,554"/>
+<area shape="poly" id="edge22_Node000001_Node000014" title=" " alt="" coords="57,418,108,442,223,480,333,510,328,511,221,485,106,447,58,423"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBox.html#a53023742849c00194c17583390634994" title="calculate angular momentum of simulationBox" alt="" coords="324,181,537,226"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="210,333,258,285,289,258,323,236,336,231,332,234,325,240,292,263,262,288,214,337"/>
+<area shape="rect" id="Node000005" href="$classmolsys_1_1SimulationBox.html#adf68b1403a7e05c55083d4cee073d590" title="calculate momentum of simulationBox" alt="" coords="345,301,516,346"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="275,343,332,337,327,339,277,348"/>
+<area shape="rect" id="Node000006" href="$classmolsys_1_1SimulationBox.html#a3047223ee50e1f391a67a44859298278" title="calculate temperature of simulationBox" alt="" coords="345,370,516,415"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="276,367,332,377,327,379,276,373"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="204,333,261,242,294,196,322,166,332,162,328,166,326,171,298,200,265,245,208,337"/>
+<area shape="poly" id="edge12_Node000002_Node000012" title=" " alt="" coords="232,378,325,425,343,434,338,434,323,430,231,383"/>
+<area shape="poly" id="edge15_Node000002_Node000014" title=" " alt="" coords="209,378,258,436,290,467,325,494,335,502,330,501,323,499,286,471,254,440,207,383"/>
+<area shape="rect" id="Node000016" href="$globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="378,249,483,277"/>
+<area shape="poly" id="edge18_Node000002_Node000016" title=" " alt="" coords="228,333,273,308,323,286,365,275,361,278,325,291,275,313,232,337"/>
+<area shape="rect" id="Node000004" href="$classmolsys_1_1SimulationBox.html#ad4727b1fadb1c321684918232354f80c" title="calculate center of mass of simulationBox" alt="" coords="585,177,766,222"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="537,199,572,200,567,202,539,204"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="517,154,577,172,572,173,517,159"/>
+<area shape="rect" id="Node000008" href="$namespacelinalg.html#a9b44a11e7c2d9418476b3a992d903ae2" title=" " alt="" coords="594,5,757,33"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="464,109,519,75,584,42,603,37,599,40,586,47,522,80,467,113"/>
+<area shape="rect" id="Node000009" href="$classmolsys_1_1SimulationBox.html#a777ff44b9e3ce7bb303e7cb40bcf361b" title="get all atoms" alt="" coords="590,444,761,488"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="524,154,539,167,561,201,570,234,570,267,565,299,560,332,560,364,567,396,587,430,589,434,584,432,583,433,562,398,554,364,555,331,560,299,564,267,564,235,556,203,535,170,524,159"/>
+<area shape="rect" id="Node000010" href="$classmolsys_1_1SimulationBox.html#ae53ebfac0981bf0f62f6b6e4ac448cf6" title="get the center of mass" alt="" coords="590,57,761,102"/>
+<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="524,110,577,100,572,103,526,115"/>
+<area shape="rect" id="Node000011" href="$namespacelinalg.html#a6956373f12f0d2dfaa86aa5dd049949c" title=" " alt="" coords="626,125,725,153"/>
+<area shape="poly" id="edge11_Node000007_Node000011" title=" " alt="" coords="524,133,613,137,608,139,526,138"/>
+<area shape="poly" id="edge13_Node000012_Node000009" title=" " alt="" coords="516,461,577,464,571,464,516,466"/>
+<area shape="rect" id="Node000013" href="$classmolsys_1_1SimulationBox.html#a9aab80062ce0aba50a28b7fe45cd24e9" title="get the total mass" alt="" coords="590,374,761,419"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="515,437,572,424,577,423,516,442"/>
+<area shape="poly" id="edge16_Node000014_Node000009" title=" " alt="" coords="515,506,572,493,577,492,516,511"/>
+<area shape="rect" id="Node000015" href="$namespaceutilities.html#aaae9b2dbd3ac275d4268ad9f73baa500" title="check whether a number is exactly zero" alt="" coords="616,517,735,545"/>
+<area shape="poly" id="edge17_Node000014_Node000015" title=" " alt="" coords="516,529,603,531,597,531,516,534"/>
+<area shape="rect" id="Node000017" href="$classSingleton.html#a86393ca65e5b91227f2b2491dcf7c653" title=" " alt="" coords="587,246,764,291"/>
+<area shape="poly" id="edge19_Node000016_Node000017" title=" " alt="" coords="483,262,574,265,569,267,484,267"/>
 </map>

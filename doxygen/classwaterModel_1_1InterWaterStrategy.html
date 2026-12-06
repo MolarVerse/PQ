@@ -105,13 +105,13 @@ Inheritance diagram for waterModel::InterWaterStrategy:</div>
 <div class="dyncontent">
 <div class="center"><img src="classwaterModel_1_1InterWaterStrategy__inherit__graph.png" border="0" usemap="#awaterModel_1_1InterWaterStrategy_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="awaterModel_1_1InterWaterStrategy_inherit__map" id="awaterModel_1_1InterWaterStrategy_inherit__map">
-<area shape="rect" title=" " alt="" coords="233,5,497,313"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyBruteForce.html" title=" " alt="" coords="5,361,229,556"/>
-<area shape="poly" title=" " alt="" coords="230,322,200,363,196,359,227,326"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyCellList.html" title=" " alt="" coords="253,361,477,556"/>
-<area shape="poly" title=" " alt="" coords="367,326,368,362,363,360,364,330"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyNull.html" title=" " alt="" coords="502,369,746,548"/>
-<area shape="poly" title=" " alt="" coords="508,321,550,370,545,369,507,326"/>
+<area shape="rect" title=" " alt="" coords="233,5,497,335"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyBruteForce.html" title=" " alt="" coords="5,383,229,601"/>
+<area shape="poly" title=" " alt="" coords="231,345,203,385,199,382,227,349"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyCellList.html" title=" " alt="" coords="253,383,477,601"/>
+<area shape="poly" title=" " alt="" coords="367,348,368,384,363,382,364,352"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyNull.html" title=" " alt="" coords="502,392,746,592"/>
+<area shape="poly" title=" " alt="" coords="508,344,546,392,541,391,506,349"/>
 </map>
 </div>
 <div class="dynheader">
@@ -119,28 +119,69 @@ Collaboration diagram for waterModel::InterWaterStrategy:</div>
 <div class="dyncontent">
 <div class="center"><img src="classwaterModel_1_1InterWaterStrategy__coll__graph.png" border="0" usemap="#awaterModel_1_1InterWaterStrategy_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="awaterModel_1_1InterWaterStrategy_coll__map" id="awaterModel_1_1InterWaterStrategy_coll__map">
-<area shape="rect" title=" " alt="" coords="5,5,269,313"/>
+<area shape="rect" title=" " alt="" coords="5,151,269,480"/>
+<area shape="rect" title=" " alt="" coords="40,5,235,78"/>
+<area shape="poly" title=" " alt="" coords="138,75,140,134,135,133,137,80"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a2efad082f0affe7b3236d98adb08a1f4" id="r_a2efad082f0affe7b3236d98adb08a1f4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2efad082f0affe7b3236d98adb08a1f4">InterWaterStrategy</a> (const <a class="el" href="classHybridSettings.html">HybridSettings</a> &amp;hybridSettings)</td></tr>
+<tr class="memdesc:a2efad082f0affe7b3236d98adb08a1f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a new Inter Water Strategy object with the given hybrid settings.  <br /></td></tr>
 <tr class="memitem:aa0b95604ce181624f810415fed73d4cc" id="r_aa0b95604ce181624f810415fed73d4cc"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0b95604ce181624f810415fed73d4cc">~InterWaterStrategy</a> ()=default</td></tr>
-<tr class="memitem:a2714f3285e1c142ca2ee8c6be5754030" id="r_a2714f3285e1c142ca2ee8c6be5754030"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2714f3285e1c142ca2ee8c6be5754030">calculate</a> (const <a class="el" href="structwaterModel_1_1InterWaterState.html">InterWaterState</a> &amp;, <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;, const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;)=0</td></tr>
-<tr class="memitem:a32e15c558679a3eb7974fcb90b791e11" id="r_a32e15c558679a3eb7974fcb90b791e11"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32e15c558679a3eb7974fcb90b791e11">calculateCoreToOuterForces</a> (const <a class="el" href="structwaterModel_1_1InterWaterState.html">InterWaterState</a> &amp;, <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;, const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;)=0</td></tr>
-<tr class="memitem:ab504a6c68cd681d293a7deb86bfbd9b5" id="r_ab504a6c68cd681d293a7deb86bfbd9b5"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab504a6c68cd681d293a7deb86bfbd9b5">calculateLayerToOuterForces</a> (const <a class="el" href="structwaterModel_1_1InterWaterState.html">InterWaterState</a> &amp;, <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;, const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;)=0</td></tr>
-<tr class="memitem:a8e3df4b84ea6761ee08ecb1c0c1a120a" id="r_a8e3df4b84ea6761ee08ecb1c0c1a120a"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e3df4b84ea6761ee08ecb1c0c1a120a">calculateOuterToOuterForces</a> (const <a class="el" href="structwaterModel_1_1InterWaterState.html">InterWaterState</a> &amp;, <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;, const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;)=0</td></tr>
-<tr class="memitem:aba79b38f48b70cae3afd7f7ddc3a9de6" id="r_aba79b38f48b70cae3afd7f7ddc3a9de6"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba79b38f48b70cae3afd7f7ddc3a9de6">calculateHotspotSmoothingMMForces</a> (const <a class="el" href="structwaterModel_1_1InterWaterState.html">InterWaterState</a> &amp;, <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;, const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;)=0</td></tr>
-<tr class="memitem:a8bcc1d8b9b4232e47987f3c57af7e2d9" id="r_a8bcc1d8b9b4232e47987f3c57af7e2d9"><td class="memTemplParams" colspan="2">template&lt;typename ChargeTag1, typename ChargeTag2&gt; </td></tr>
-<tr class="memitem:a8bcc1d8b9b4232e47987f3c57af7e2d9 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8bcc1d8b9b4232e47987f3c57af7e2d9">calculateSingleInteraction</a> (<a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;atom1, <a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;atom2, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;coulombPotential, double rCutSquared, const <a class="el" href="classmolsys_1_1Box.html">molsys::Box</a> &amp;box, const <a class="el" href="classpot_1_1NonCoulombPair.html">pot::NonCoulombPair</a> &amp;nonCoulPair, double &amp;coulombEnergy, double &amp;nonCoulombEnergy)</td></tr>
-<tr class="memitem:a039ac2945e776b1e6997b12a3da4a69f" id="r_a039ac2945e776b1e6997b12a3da4a69f"><td class="memTemplParams" colspan="2">template&lt;typename ChargeTag1, typename ChargeTag2&gt; </td></tr>
-<tr class="memitem:a039ac2945e776b1e6997b12a3da4a69f template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a039ac2945e776b1e6997b12a3da4a69f">calculateSingleCoulombInteraction</a> (<a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;atom1, <a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;atom2, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;coulombPotential, double rCutSquared, const <a class="el" href="classmolsys_1_1Box.html">molsys::Box</a> &amp;box, double &amp;coulombEnergy)</td></tr>
-<tr class="memitem:a72be37833633e0887d19f63c273abfd1" id="r_a72be37833633e0887d19f63c273abfd1"><td class="memTemplParams" colspan="2">template&lt;typename ChargeTag1, typename ChargeTag2&gt; </td></tr>
-<tr class="memitem:a72be37833633e0887d19f63c273abfd1 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72be37833633e0887d19f63c273abfd1">calculateSingleInteractionOneWay</a> (<a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;atom1, <a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;atom2, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;coulombPotential, double rCutSquared, const <a class="el" href="classmolsys_1_1Box.html">molsys::Box</a> &amp;box, const <a class="el" href="classpot_1_1NonCoulombPair.html">pot::NonCoulombPair</a> &amp;nonCoulPair, double &amp;coulombEnergy, double &amp;nonCoulombEnergy)</td></tr>
-<tr class="memitem:adb50576d60a144ec4d67c6d959043d2c" id="r_adb50576d60a144ec4d67c6d959043d2c"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:adb50576d60a144ec4d67c6d959043d2c template"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb50576d60a144ec4d67c6d959043d2c">getPartialCharge</a> (<a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;atom) const</td></tr>
+<tr class="memitem:a7f1336332e58b1944f2d94aa90da8ae7" id="r_a7f1336332e58b1944f2d94aa90da8ae7"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f1336332e58b1944f2d94aa90da8ae7">calculate</a> (const <a class="el" href="structwaterModel_1_1InterWaterState.html">InterWaterState</a> &amp;, <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;, const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;, const <a class="el" href="classPotentialSettings.html">PotentialSettings</a> &amp;potentialSettings)=0</td></tr>
+<tr class="memitem:ae9675b9016fb91c50dd8282f462acbc0" id="r_ae9675b9016fb91c50dd8282f462acbc0"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9675b9016fb91c50dd8282f462acbc0">calculateCoreToOuterForces</a> (const <a class="el" href="structwaterModel_1_1InterWaterState.html">InterWaterState</a> &amp;, <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;, const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;, const <a class="el" href="classPotentialSettings.html">PotentialSettings</a> &amp;potentialSettings)=0</td></tr>
+<tr class="memitem:a5359339685c8669f8fcc7aac92429046" id="r_a5359339685c8669f8fcc7aac92429046"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5359339685c8669f8fcc7aac92429046">calculateLayerToOuterForces</a> (const <a class="el" href="structwaterModel_1_1InterWaterState.html">InterWaterState</a> &amp;, <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;, const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;, const <a class="el" href="classPotentialSettings.html">PotentialSettings</a> &amp;potentialSettings)=0</td></tr>
+<tr class="memitem:a000365b60dfacffd415b0e4a3192b577" id="r_a000365b60dfacffd415b0e4a3192b577"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a000365b60dfacffd415b0e4a3192b577">calculateOuterToOuterForces</a> (const <a class="el" href="structwaterModel_1_1InterWaterState.html">InterWaterState</a> &amp;, <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;, const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;, const <a class="el" href="classPotentialSettings.html">PotentialSettings</a> &amp;potentialSettings)=0</td></tr>
+<tr class="memitem:a4bd975e16a4cb35fb8101cc0568e4b41" id="r_a4bd975e16a4cb35fb8101cc0568e4b41"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4bd975e16a4cb35fb8101cc0568e4b41">calculateHotspotSmoothingMMForces</a> (const <a class="el" href="structwaterModel_1_1InterWaterState.html">InterWaterState</a> &amp;, <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;, const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;, const <a class="el" href="classPotentialSettings.html">PotentialSettings</a> &amp;potentialSettings)=0</td></tr>
+<tr class="memitem:a55366fac6e0fbcfcf8186ee68707aa87" id="r_a55366fac6e0fbcfcf8186ee68707aa87"><td class="memTemplParams" colspan="2">template&lt;typename ChargeTag1, typename ChargeTag2&gt; </td></tr>
+<tr class="memitem:a55366fac6e0fbcfcf8186ee68707aa87 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55366fac6e0fbcfcf8186ee68707aa87">calculateSingleInteraction</a> (<a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;atom1, <a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;atom2, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;coulombPotential, const <a class="el" href="unit__types_8hpp.html#a142591fb485379f7020e3b081208f2fd">DistanceSquared</a> &amp;rCutSquared, const <a class="el" href="classmolsys_1_1Box.html">molsys::Box</a> &amp;box, const <a class="el" href="classpot_1_1NonCoulombPair.html">pot::NonCoulombPair</a> &amp;nonCoulPair, <a class="el" href="unit__types_8hpp.html#a6ce5ee6beece6a628aaf6a2ca5823b63">EnergyPerMol</a> &amp;coulombEnergy, <a class="el" href="unit__types_8hpp.html#a6ce5ee6beece6a628aaf6a2ca5823b63">EnergyPerMol</a> &amp;nonCoulombEnergy)</td></tr>
+<tr class="memitem:a531cc03e2cababa0e683ab2781abd7f7" id="r_a531cc03e2cababa0e683ab2781abd7f7"><td class="memTemplParams" colspan="2">template&lt;typename ChargeTag1, typename ChargeTag2&gt; </td></tr>
+<tr class="memitem:a531cc03e2cababa0e683ab2781abd7f7 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a531cc03e2cababa0e683ab2781abd7f7">calculateSingleCoulombInteraction</a> (<a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;atom1, <a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;atom2, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;coulombPotential, const <a class="el" href="unit__types_8hpp.html#a142591fb485379f7020e3b081208f2fd">DistanceSquared</a> &amp;rCutSquared, const <a class="el" href="classmolsys_1_1Box.html">molsys::Box</a> &amp;box, <a class="el" href="unit__types_8hpp.html#a6ce5ee6beece6a628aaf6a2ca5823b63">EnergyPerMol</a> &amp;coulombEnergy)</td></tr>
+<tr class="memitem:ae535b063639097167c07bc0be87ae1d1" id="r_ae535b063639097167c07bc0be87ae1d1"><td class="memTemplParams" colspan="2">template&lt;typename ChargeTag1, typename ChargeTag2&gt; </td></tr>
+<tr class="memitem:ae535b063639097167c07bc0be87ae1d1 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae535b063639097167c07bc0be87ae1d1">calculateSingleInteractionOneWay</a> (<a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;atom1, <a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;atom2, const std::shared_ptr&lt; <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &gt; &amp;coulombPotential, const <a class="el" href="unit__types_8hpp.html#a142591fb485379f7020e3b081208f2fd">DistanceSquared</a> &amp;rCutSquared, const <a class="el" href="classmolsys_1_1Box.html">molsys::Box</a> &amp;box, const <a class="el" href="classpot_1_1NonCoulombPair.html">pot::NonCoulombPair</a> &amp;nonCoulPair, <a class="el" href="unit__types_8hpp.html#a6ce5ee6beece6a628aaf6a2ca5823b63">EnergyPerMol</a> &amp;coulombEnergy, <a class="el" href="unit__types_8hpp.html#a6ce5ee6beece6a628aaf6a2ca5823b63">EnergyPerMol</a> &amp;nonCoulombEnergy)</td></tr>
+<tr class="memitem:a701e21db87f1369d378c4830e4a38223" id="r_a701e21db87f1369d378c4830e4a38223"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a701e21db87f1369d378c4830e4a38223 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="unit__types_8hpp.html#a562ee4a8a7eaae696465e015b5833391">Charge</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a701e21db87f1369d378c4830e4a38223">getPartialCharge</a> (<a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;atom) const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Private Attributes</h2></td></tr>
+<tr class="memitem:a0510b9a1eed7ce3efeafe9b91c239736" id="r_a0510b9a1eed7ce3efeafe9b91c239736"><td class="memItemLeft" align="right" valign="top">mstd::ConstRef&lt; <a class="el" href="classHybridSettings.html">HybridSettings</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0510b9a1eed7ce3efeafe9b91c239736">_hybridSettings</a></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a2efad082f0affe7b3236d98adb08a1f4" name="a2efad082f0affe7b3236d98adb08a1f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2efad082f0affe7b3236d98adb08a1f4">&#9670;&#160;</a></span>InterWaterStrategy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">waterModel::InterWaterStrategy::InterWaterStrategy </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classHybridSettings.html">HybridSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>hybridSettings</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a new Inter Water Strategy object with the given hybrid settings. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hybridSettings</td><td>Hybrid settings to be used by the strategy. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="aa0b95604ce181624f810415fed73d4cc" name="aa0b95604ce181624f810415fed73d4cc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa0b95604ce181624f810415fed73d4cc">&#9670;&#160;</a></span>~InterWaterStrategy()</h2>
 
@@ -167,8 +208,8 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a2714f3285e1c142ca2ee8c6be5754030" name="a2714f3285e1c142ca2ee8c6be5754030"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2714f3285e1c142ca2ee8c6be5754030">&#9670;&#160;</a></span>calculate()</h2>
+<a id="a7f1336332e58b1944f2d94aa90da8ae7" name="a7f1336332e58b1944f2d94aa90da8ae7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f1336332e58b1944f2d94aa90da8ae7">&#9670;&#160;</a></span>calculate()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -199,7 +240,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classPotentialSettings.html">PotentialSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>potentialSettings</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -209,12 +255,12 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#a77a3e3faedb6e682ca5c137c602c0f4c">waterModel::InterWaterStrategyBruteForce</a>, <a class="el" href="classwaterModel_1_1InterWaterStrategyCellList.html#a5dbb2adf94a0ca4087d011d226616f1f">waterModel::InterWaterStrategyCellList</a>, and <a class="el" href="classwaterModel_1_1InterWaterStrategyNull.html#a44a667f3badc7c6f27e5469ee0bce723">waterModel::InterWaterStrategyNull</a>.</p>
+<p>Implemented in <a class="el" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#a7c5823a2b685cc47fc23ef32808613fc">waterModel::InterWaterStrategyBruteForce</a>, <a class="el" href="classwaterModel_1_1InterWaterStrategyCellList.html#ac5efc3a804efffec3ce58c7f59c6bdc5">waterModel::InterWaterStrategyCellList</a>, and <a class="el" href="classwaterModel_1_1InterWaterStrategyNull.html#a84662502a30062c8dc7fab3083d8af8a">waterModel::InterWaterStrategyNull</a>.</p>
 
 </div>
 </div>
-<a id="a32e15c558679a3eb7974fcb90b791e11" name="a32e15c558679a3eb7974fcb90b791e11"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32e15c558679a3eb7974fcb90b791e11">&#9670;&#160;</a></span>calculateCoreToOuterForces()</h2>
+<a id="ae9675b9016fb91c50dd8282f462acbc0" name="ae9675b9016fb91c50dd8282f462acbc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9675b9016fb91c50dd8282f462acbc0">&#9670;&#160;</a></span>calculateCoreToOuterForces()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -245,7 +291,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classPotentialSettings.html">PotentialSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>potentialSettings</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -255,12 +306,12 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#a5a3a8b728d79223187da44adc44d5fdf">waterModel::InterWaterStrategyBruteForce</a>, <a class="el" href="classwaterModel_1_1InterWaterStrategyCellList.html#a142dc2e9d4b2777074411c78a3e12054">waterModel::InterWaterStrategyCellList</a>, and <a class="el" href="classwaterModel_1_1InterWaterStrategyNull.html#a659ce504b6aa4a7d7d1257c95a140146">waterModel::InterWaterStrategyNull</a>.</p>
+<p>Implemented in <a class="el" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#a5e8abaf568344af86488c642e8e8137d">waterModel::InterWaterStrategyBruteForce</a>, <a class="el" href="classwaterModel_1_1InterWaterStrategyCellList.html#a9c424367399c96df470890733a587a03">waterModel::InterWaterStrategyCellList</a>, and <a class="el" href="classwaterModel_1_1InterWaterStrategyNull.html#a4db5536ad08942fbafb69190e40e3cdb">waterModel::InterWaterStrategyNull</a>.</p>
 
 </div>
 </div>
-<a id="aba79b38f48b70cae3afd7f7ddc3a9de6" name="aba79b38f48b70cae3afd7f7ddc3a9de6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aba79b38f48b70cae3afd7f7ddc3a9de6">&#9670;&#160;</a></span>calculateHotspotSmoothingMMForces()</h2>
+<a id="a4bd975e16a4cb35fb8101cc0568e4b41" name="a4bd975e16a4cb35fb8101cc0568e4b41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bd975e16a4cb35fb8101cc0568e4b41">&#9670;&#160;</a></span>calculateHotspotSmoothingMMForces()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -291,7 +342,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classPotentialSettings.html">PotentialSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>potentialSettings</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -301,12 +357,12 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#ad417b6decdb9bf84f12d5f9df38a3eda">waterModel::InterWaterStrategyBruteForce</a>, <a class="el" href="classwaterModel_1_1InterWaterStrategyCellList.html#ac9ef443ab89d8fdac13c551aabdc9cb4">waterModel::InterWaterStrategyCellList</a>, and <a class="el" href="classwaterModel_1_1InterWaterStrategyNull.html#ac015e97591a76c14da141d963d9a5d30">waterModel::InterWaterStrategyNull</a>.</p>
+<p>Implemented in <a class="el" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#ae4758af10dc14374d7ba3a98d1ff421e">waterModel::InterWaterStrategyBruteForce</a>, <a class="el" href="classwaterModel_1_1InterWaterStrategyCellList.html#a26a29c3f244983872b038d80387e733a">waterModel::InterWaterStrategyCellList</a>, and <a class="el" href="classwaterModel_1_1InterWaterStrategyNull.html#a9e1502bf38fde07b5543cb554e9ca5d8">waterModel::InterWaterStrategyNull</a>.</p>
 
 </div>
 </div>
-<a id="ab504a6c68cd681d293a7deb86bfbd9b5" name="ab504a6c68cd681d293a7deb86bfbd9b5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab504a6c68cd681d293a7deb86bfbd9b5">&#9670;&#160;</a></span>calculateLayerToOuterForces()</h2>
+<a id="a5359339685c8669f8fcc7aac92429046" name="a5359339685c8669f8fcc7aac92429046"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5359339685c8669f8fcc7aac92429046">&#9670;&#160;</a></span>calculateLayerToOuterForces()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -337,7 +393,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classPotentialSettings.html">PotentialSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>potentialSettings</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -347,12 +408,12 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#a5218b9b7bd5e70a38caaae29740717b6">waterModel::InterWaterStrategyBruteForce</a>, <a class="el" href="classwaterModel_1_1InterWaterStrategyCellList.html#a02b54be3f85aff5a7d842aac36577b38">waterModel::InterWaterStrategyCellList</a>, and <a class="el" href="classwaterModel_1_1InterWaterStrategyNull.html#a26827837d05b123e3ceeeeca6d11de09">waterModel::InterWaterStrategyNull</a>.</p>
+<p>Implemented in <a class="el" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#a8d56e9325cde2fe4e1101b0943a852d5">waterModel::InterWaterStrategyBruteForce</a>, <a class="el" href="classwaterModel_1_1InterWaterStrategyCellList.html#aecec569b58370c7fbaceec73f8b52417">waterModel::InterWaterStrategyCellList</a>, and <a class="el" href="classwaterModel_1_1InterWaterStrategyNull.html#a61be7bacf85721820da1f8b51ada9b9a">waterModel::InterWaterStrategyNull</a>.</p>
 
 </div>
 </div>
-<a id="a8e3df4b84ea6761ee08ecb1c0c1a120a" name="a8e3df4b84ea6761ee08ecb1c0c1a120a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8e3df4b84ea6761ee08ecb1c0c1a120a">&#9670;&#160;</a></span>calculateOuterToOuterForces()</h2>
+<a id="a000365b60dfacffd415b0e4a3192b577" name="a000365b60dfacffd415b0e4a3192b577"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a000365b60dfacffd415b0e4a3192b577">&#9670;&#160;</a></span>calculateOuterToOuterForces()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -383,7 +444,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classmolsys_1_1CellList.html">molsys::CellList</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classPotentialSettings.html">PotentialSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>potentialSettings</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -393,12 +459,12 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#ad1550117256f39c3bef0a24312c1902a">waterModel::InterWaterStrategyBruteForce</a>, <a class="el" href="classwaterModel_1_1InterWaterStrategyCellList.html#a190d1e14b1159ddfa1e8ec034f854427">waterModel::InterWaterStrategyCellList</a>, and <a class="el" href="classwaterModel_1_1InterWaterStrategyNull.html#a8bb5853b569396bb521b954d88f160cf">waterModel::InterWaterStrategyNull</a>.</p>
+<p>Implemented in <a class="el" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#aa281c7d751c100b1d09e0ae124ad89f9">waterModel::InterWaterStrategyBruteForce</a>, <a class="el" href="classwaterModel_1_1InterWaterStrategyCellList.html#a0028d07b2509fc7d6b8bb9efe658e21e">waterModel::InterWaterStrategyCellList</a>, and <a class="el" href="classwaterModel_1_1InterWaterStrategyNull.html#a42b526cc04e7be530169156b8a438daf">waterModel::InterWaterStrategyNull</a>.</p>
 
 </div>
 </div>
-<a id="a039ac2945e776b1e6997b12a3da4a69f" name="a039ac2945e776b1e6997b12a3da4a69f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a039ac2945e776b1e6997b12a3da4a69f">&#9670;&#160;</a></span>calculateSingleCoulombInteraction()</h2>
+<a id="a531cc03e2cababa0e683ab2781abd7f7" name="a531cc03e2cababa0e683ab2781abd7f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a531cc03e2cababa0e683ab2781abd7f7">&#9670;&#160;</a></span>calculateSingleCoulombInteraction()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -423,7 +489,7 @@ template&lt;typename ChargeTag1, typename ChargeTag2&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>rCutSquared</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="unit__types_8hpp.html#a142591fb485379f7020e3b081208f2fd">DistanceSquared</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rCutSquared</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -433,27 +499,27 @@ template&lt;typename ChargeTag1, typename ChargeTag2&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double &amp;</td>          <td class="paramname"><span class="paramname"><em>coulombEnergy</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="unit__types_8hpp.html#a6ce5ee6beece6a628aaf6a2ca5823b63">EnergyPerMol</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>coulombEnergy</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="classwaterModel_1_1InterWaterStrategy_a039ac2945e776b1e6997b12a3da4a69f_icgraph.png" border="0" usemap="#aclasswaterModel_1_1InterWaterStrategy_a039ac2945e776b1e6997b12a3da4a69f_icgraph" loading="lazy" alt=""/></div>
-<map name="aclasswaterModel_1_1InterWaterStrategy_a039ac2945e776b1e6997b12a3da4a69f_icgraph" id="aclasswaterModel_1_1InterWaterStrategy_a039ac2945e776b1e6997b12a3da4a69f_icgraph">
+<div class="center"><img src="classwaterModel_1_1InterWaterStrategy_a531cc03e2cababa0e683ab2781abd7f7_icgraph.png" border="0" usemap="#aclasswaterModel_1_1InterWaterStrategy_a531cc03e2cababa0e683ab2781abd7f7_icgraph" loading="lazy" alt=""/></div>
+<map name="aclasswaterModel_1_1InterWaterStrategy_a531cc03e2cababa0e683ab2781abd7f7_icgraph" id="aclasswaterModel_1_1InterWaterStrategy_a531cc03e2cababa0e683ab2781abd7f7_icgraph">
 <area shape="rect" title=" " alt="" coords="312,52,568,97"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#a5a3a8b728d79223187da44adc44d5fdf" title="Compute core&#45;to&#45;outer Coulomb interactions by brute force." alt="" coords="15,5,254,67"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#a5e8abaf568344af86488c642e8e8137d" title="Compute core&#45;to&#45;outer Coulomb interactions by brute force." alt="" coords="15,5,254,67"/>
 <area shape="poly" title=" " alt="" coords="293,57,254,54,254,49,299,56"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyCellList.html#a142dc2e9d4b2777074411c78a3e12054" title="Compute core&#45;to&#45;outer Coulomb interactions using the cell list." alt="" coords="5,91,264,136"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyCellList.html#a9c424367399c96df470890733a587a03" title="Compute core&#45;to&#45;outer Coulomb interactions using the cell list." alt="" coords="5,91,264,136"/>
 <area shape="poly" title=" " alt="" coords="293,93,264,100,264,94,299,93"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="a8bcc1d8b9b4232e47987f3c57af7e2d9" name="a8bcc1d8b9b4232e47987f3c57af7e2d9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8bcc1d8b9b4232e47987f3c57af7e2d9">&#9670;&#160;</a></span>calculateSingleInteraction()</h2>
+<a id="a55366fac6e0fbcfcf8186ee68707aa87" name="a55366fac6e0fbcfcf8186ee68707aa87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55366fac6e0fbcfcf8186ee68707aa87">&#9670;&#160;</a></span>calculateSingleInteraction()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -478,7 +544,7 @@ template&lt;typename ChargeTag1, typename ChargeTag2&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>rCutSquared</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="unit__types_8hpp.html#a142591fb485379f7020e3b081208f2fd">DistanceSquared</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rCutSquared</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -493,44 +559,44 @@ template&lt;typename ChargeTag1, typename ChargeTag2&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double &amp;</td>          <td class="paramname"><span class="paramname"><em>coulombEnergy</em></span>, </td>
+          <td class="paramtype"><a class="el" href="unit__types_8hpp.html#a6ce5ee6beece6a628aaf6a2ca5823b63">EnergyPerMol</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>coulombEnergy</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double &amp;</td>          <td class="paramname"><span class="paramname"><em>nonCoulombEnergy</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="unit__types_8hpp.html#a6ce5ee6beece6a628aaf6a2ca5823b63">EnergyPerMol</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>nonCoulombEnergy</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="classwaterModel_1_1InterWaterStrategy_a8bcc1d8b9b4232e47987f3c57af7e2d9_icgraph.png" border="0" usemap="#aclasswaterModel_1_1InterWaterStrategy_a8bcc1d8b9b4232e47987f3c57af7e2d9_icgraph" loading="lazy" alt=""/></div>
-<map name="aclasswaterModel_1_1InterWaterStrategy_a8bcc1d8b9b4232e47987f3c57af7e2d9_icgraph" id="aclasswaterModel_1_1InterWaterStrategy_a8bcc1d8b9b4232e47987f3c57af7e2d9_icgraph">
+<div class="center"><img src="classwaterModel_1_1InterWaterStrategy_a55366fac6e0fbcfcf8186ee68707aa87_icgraph.png" border="0" usemap="#aclasswaterModel_1_1InterWaterStrategy_a55366fac6e0fbcfcf8186ee68707aa87_icgraph" loading="lazy" alt=""/></div>
+<map name="aclasswaterModel_1_1InterWaterStrategy_a55366fac6e0fbcfcf8186ee68707aa87_icgraph" id="aclasswaterModel_1_1InterWaterStrategy_a55366fac6e0fbcfcf8186ee68707aa87_icgraph">
 <area shape="rect" title=" " alt="" coords="625,246,854,290"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#a77a3e3faedb6e682ca5c137c602c0f4c" title="Evaluate intermolecular water interactions by brute force." alt="" coords="323,14,552,58"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#a7c5823a2b685cc47fc23ef32808613fc" title="Evaluate intermolecular water interactions by brute force." alt="" coords="323,14,552,58"/>
 <area shape="poly" title=" " alt="" coords="716,232,693,196,660,152,621,109,576,73,553,61,552,56,578,69,625,105,664,149,697,193,721,233"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyCellList.html#a5dbb2adf94a0ca4087d011d226616f1f" title="Evaluate intermolecular water interactions via cell list." alt="" coords="323,83,552,128"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyCellList.html#ac5efc3a804efffec3ce58c7f59c6bdc5" title="Evaluate intermolecular water interactions via cell list." alt="" coords="323,83,552,128"/>
 <area shape="poly" title=" " alt="" coords="703,235,647,188,612,163,576,143,549,131,548,126,578,138,615,159,650,184,708,235"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#ad417b6decdb9bf84f12d5f9df38a3eda" title="Compute smoothing&#45;zone interactions against MM molecules." alt="" coords="298,152,577,214"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#ae4758af10dc14374d7ba3a98d1ff421e" title="Compute smoothing&#45;zone interactions against MM molecules." alt="" coords="298,152,577,214"/>
 <area shape="poly" title=" " alt="" coords="641,242,549,217,549,212,646,241"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyCellList.html#ac9ef443ab89d8fdac13c551aabdc9cb4" title="Compute smoothing&#45;zone interactions against MM molecules." alt="" coords="309,237,566,299"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyCellList.html#a26a29c3f244983872b038d80387e733a" title="Compute smoothing&#45;zone interactions against MM molecules." alt="" coords="309,237,566,299"/>
 <area shape="poly" title=" " alt="" coords="607,269,567,271,566,266,612,268"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#a5218b9b7bd5e70a38caaae29740717b6" title="Compute layer&#45;to&#45;outer Coulomb and non&#45;Coulomb interactions." alt="" coords="315,323,560,384"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#a8d56e9325cde2fe4e1101b0943a852d5" title="Compute layer&#45;to&#45;outer Coulomb and non&#45;Coulomb interactions." alt="" coords="315,323,560,384"/>
 <area shape="poly" title=" " alt="" coords="641,296,550,325,548,320,646,294"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyCellList.html#a02b54be3f85aff5a7d842aac36577b38" title="Compute layer&#45;to&#45;outer interactions using the cell list." alt="" coords="305,408,570,453"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyCellList.html#aecec569b58370c7fbaceec73f8b52417" title="Compute layer&#45;to&#45;outer interactions using the cell list." alt="" coords="305,408,570,453"/>
 <area shape="poly" title=" " alt="" coords="708,300,650,353,615,377,578,399,549,410,548,405,576,394,612,373,647,348,703,302"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyCellList.html#a190d1e14b1159ddfa1e8ec034f854427" title="Compute outer&#45;to&#45;outer interactions using the cell list." alt="" coords="305,478,570,522"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyCellList.html#a0028d07b2509fc7d6b8bb9efe658e21e" title="Compute outer&#45;to&#45;outer interactions using the cell list." alt="" coords="305,478,570,522"/>
 <area shape="poly" title=" " alt="" coords="721,302,697,344,664,388,625,431,578,468,555,480,554,475,576,463,621,427,660,384,693,341,717,305"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#ad1550117256f39c3bef0a24312c1902a" title="Compute outer&#45;to&#45;outer interactions by brute force." alt="" coords="5,5,250,67"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#aa281c7d751c100b1d09e0ae124ad89f9" title="Compute outer&#45;to&#45;outer interactions by brute force." alt="" coords="5,5,250,67"/>
 <area shape="poly" title=" " alt="" coords="305,38,252,39,249,34,309,35"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="a72be37833633e0887d19f63c273abfd1" name="a72be37833633e0887d19f63c273abfd1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a72be37833633e0887d19f63c273abfd1">&#9670;&#160;</a></span>calculateSingleInteractionOneWay()</h2>
+<a id="ae535b063639097167c07bc0be87ae1d1" name="ae535b063639097167c07bc0be87ae1d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae535b063639097167c07bc0be87ae1d1">&#9670;&#160;</a></span>calculateSingleInteractionOneWay()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -555,7 +621,7 @@ template&lt;typename ChargeTag1, typename ChargeTag2&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>rCutSquared</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="unit__types_8hpp.html#a142591fb485379f7020e3b081208f2fd">DistanceSquared</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rCutSquared</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -570,32 +636,32 @@ template&lt;typename ChargeTag1, typename ChargeTag2&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double &amp;</td>          <td class="paramname"><span class="paramname"><em>coulombEnergy</em></span>, </td>
+          <td class="paramtype"><a class="el" href="unit__types_8hpp.html#a6ce5ee6beece6a628aaf6a2ca5823b63">EnergyPerMol</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>coulombEnergy</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double &amp;</td>          <td class="paramname"><span class="paramname"><em>nonCoulombEnergy</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="unit__types_8hpp.html#a6ce5ee6beece6a628aaf6a2ca5823b63">EnergyPerMol</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>nonCoulombEnergy</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="classwaterModel_1_1InterWaterStrategy_a72be37833633e0887d19f63c273abfd1_icgraph.png" border="0" usemap="#aclasswaterModel_1_1InterWaterStrategy_a72be37833633e0887d19f63c273abfd1_icgraph" loading="lazy" alt=""/></div>
-<map name="aclasswaterModel_1_1InterWaterStrategy_a72be37833633e0887d19f63c273abfd1_icgraph" id="aclasswaterModel_1_1InterWaterStrategy_a72be37833633e0887d19f63c273abfd1_icgraph">
+<div class="center"><img src="classwaterModel_1_1InterWaterStrategy_ae535b063639097167c07bc0be87ae1d1_icgraph.png" border="0" usemap="#aclasswaterModel_1_1InterWaterStrategy_ae535b063639097167c07bc0be87ae1d1_icgraph" loading="lazy" alt=""/></div>
+<map name="aclasswaterModel_1_1InterWaterStrategy_ae535b063639097167c07bc0be87ae1d1_icgraph" id="aclasswaterModel_1_1InterWaterStrategy_ae535b063639097167c07bc0be87ae1d1_icgraph">
 <area shape="rect" title=" " alt="" coords="333,56,585,101"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#ad417b6decdb9bf84f12d5f9df38a3eda" title="Compute smoothing&#45;zone interactions against MM molecules." alt="" coords="5,5,285,67"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyBruteForce.html#ae4758af10dc14374d7ba3a98d1ff421e" title="Compute smoothing&#45;zone interactions against MM molecules." alt="" coords="5,5,285,67"/>
 <area shape="poly" title=" " alt="" coords="315,60,285,58,285,53,320,59"/>
-<area shape="rect" href="classwaterModel_1_1InterWaterStrategyCellList.html#ac9ef443ab89d8fdac13c551aabdc9cb4" title="Compute smoothing&#45;zone interactions against MM molecules." alt="" coords="16,91,274,152"/>
+<area shape="rect" href="classwaterModel_1_1InterWaterStrategyCellList.html#a26a29c3f244983872b038d80387e733a" title="Compute smoothing&#45;zone interactions against MM molecules." alt="" coords="16,91,274,152"/>
 <area shape="poly" title=" " alt="" coords="315,98,274,107,273,101,320,98"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="adb50576d60a144ec4d67c6d959043d2c" name="adb50576d60a144ec4d67c6d959043d2c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adb50576d60a144ec4d67c6d959043d2c">&#9670;&#160;</a></span>getPartialCharge()</h2>
+<a id="a701e21db87f1369d378c4830e4a38223" name="a701e21db87f1369d378c4830e4a38223"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a701e21db87f1369d378c4830e4a38223">&#9670;&#160;</a></span>getPartialCharge()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -603,7 +669,7 @@ Here is the caller graph for this function:</div>
 template&lt;typename T&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">double waterModel::InterWaterStrategy::getPartialCharge </td>
+          <td class="memname"><a class="el" href="unit__types_8hpp.html#a562ee4a8a7eaae696465e015b5833391">Charge</a> waterModel::InterWaterStrategy::getPartialCharge </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classmolsys_1_1Atom.html">molsys::Atom</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>atom</em></span></td><td>)</td>
           <td> const</td>
@@ -613,8 +679,32 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<hr/>The documentation for this class was generated from the following file:<ul>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a0510b9a1eed7ce3efeafe9b91c239736" name="a0510b9a1eed7ce3efeafe9b91c239736"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0510b9a1eed7ce3efeafe9b91c239736">&#9670;&#160;</a></span>_hybridSettings</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">mstd::ConstRef&lt;<a class="el" href="classHybridSettings.html">HybridSettings</a>&gt; waterModel::InterWaterStrategy::_hybridSettings</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
 <li>/home/runner/work/PQ/PQ/include/waterModels/inter/<a class="el" href="interWater_8hpp.html">interWater.hpp</a></li>
+<li>/home/runner/work/PQ/PQ/src/waterModels/inter/<a class="el" href="interWater_8cpp.html">interWater.cpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

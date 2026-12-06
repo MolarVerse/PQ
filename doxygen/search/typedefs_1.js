@@ -6,5 +6,5 @@ var searchData=
   ['binaryresultif_5ft_3',['BinaryResultIf_t',['../namespacelinalg_1_1detail.html#a771a16d8289800e92ef5e217e93e255c',1,'linalg::detail']]],
   ['bondid_4',['BondId',['../strongTypes_8hpp.html#aafc293d16e2ef78e48bddc6ad58aa079',1,'strongTypes.hpp']]],
   ['boxcache_5',['BoxCache',['../classmolsys_1_1TriclinicBox.html#a365f2e0b6773f99eb96cdcb581bffc1b',1,'molsys::TriclinicBox']]],
-  ['boxvec_6',['BoxVec',['../namespacemolsys.html#ad72f4d35438857900219868e0df53d5d',1,'molsys']]]
+  ['boxvec_6',['BoxVec',['../namespacemolsys.html#a285d068e311c41749e9e92bb2254982b',1,'molsys']]]
 ];

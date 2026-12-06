@@ -1,0 +1,9 @@
+<map id="molsys::SimulationBox::getAtomicNumbers" name="molsys::SimulationBox::getAtomicNumbers">
+<area shape="rect" id="Node000001" title="get all atomic numbers of all atoms" alt="" coords="753,5,925,50"/>
+<area shape="rect" id="Node000002" href="$namespaceQM_1_1detail.html#a53f4fa978b2f4bd8487ce2a1e14facf7" title="get the atomic numbers of the atoms in the ASE Atoms object" alt="" coords="481,14,705,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="735,28,706,30,706,25,740,28"/>
+<area shape="rect" id="Node000003" href="$classQM_1_1AseQMRunner.html#a9dcc0c5806d0ba94cd8523f3f35edac4" title="build the ASE Atoms object" alt="" coords="226,5,433,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="463,28,433,30,433,25,468,28"/>
+<area shape="rect" id="Node000004" href="$classQM_1_1AseQMRunner.html#af9d9e66accc0922fcd581f5fcac12677" title="run the ASE QM calculation" alt="" coords="5,14,178,42"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="207,28,178,30,178,25,213,27"/>
+</map>

@@ -1,7 +1,7 @@
 <map id="molsys::Box" name="molsys::Box">
-<area shape="rect" id="Node000001" title="This class represents the unit cell of a general triclinic box." alt="" coords="65,168,297,664"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,162,95"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,92,113,151,108,151,95,97"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="186,5,373,95"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="269,92,255,152,250,150,267,97"/>
+<area shape="rect" id="Node000001" title="This class represents the unit cell of a general triclinic box." alt="" coords="71,168,303,664"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,171,95"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,92,118,151,113,151,100,97"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="196,5,375,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="275,92,261,152,256,150,273,97"/>
 </map>

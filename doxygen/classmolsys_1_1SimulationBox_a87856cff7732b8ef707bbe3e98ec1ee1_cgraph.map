@@ -1,8 +1,8 @@
 <map id="molsys::SimulationBox::removeNetForce" name="molsys::SimulationBox::removeNetForce">
-<area shape="rect" id="Node000001" title="Remove net force from the QM atoms." alt="" coords="5,36,177,81"/>
-<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBox.html#a7c89dc9cef58e06b5735141047af95d7" title="Get the number of QM atoms." alt="" coords="225,5,406,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,44,212,42,207,43,177,49"/>
-<area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBoxView.html#a7e7040ddbbd5836394efe83bf9f8210a" title=" " alt="" coords="454,36,693,81"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="177,59,225,60,406,60,441,62,436,62,406,65,225,65,177,64"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="407,36,441,42,436,42,406,41"/>
+<area shape="rect" id="Node000001" title="Remove net force from the QM atoms." alt="" coords="5,5,177,50"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBoxView.html#aeeb435a9ab0168771cd3bf0080a310af" title=" " alt="" coords="473,5,731,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,21,225,20,425,20,460,23,455,23,425,25,225,25,177,26"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBox.html#acc25a815c8214279ec1145bd88045ccb" title="Get the number of QM atoms." alt="" coords="225,35,425,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="177,36,212,42,206,43,177,41"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="425,44,455,43,460,43,426,49"/>
 </map>

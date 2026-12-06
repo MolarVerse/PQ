@@ -1,0 +1,9 @@
+<map id="DefaultFiles::getDefaultFileName" name="DefaultFiles::getDefaultFileName">
+<area shape="rect" id="Node000001" title="Get the default file name for the given file type." alt="" coords="392,36,568,81"/>
+<area shape="rect" id="Node000002" href="$classOutputFileSettings.html#acea57ecacf98e568e2a5f2fbe3318d3d" title="registers a file with the file manager" alt="" coords="203,5,344,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="374,43,344,41,344,35,379,43"/>
+<area shape="rect" id="Node000004" href="$testOutputFileSettings_8cpp.html#a04a18d93573851f7dfd69f621ed573b2" title=" " alt="" coords="247,74,300,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="379,73,301,87,300,81,374,73"/>
+<area shape="rect" id="Node000003" href="$classOutputFileSettings.html#a443ce36f5d38acbaff95135057f7cb6f" title=" " alt="" coords="5,5,155,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="184,28,156,30,155,25,189,27"/>
+</map>

@@ -1,7 +1,9 @@
 <map id="testOrcaScfScripts.OrcaScfScriptsTest.test_restart_reset_template_and_embedding_mode_changes" name="testOrcaScfScripts.OrcaScfScriptsTest.test_restart_reset_template_and_embedding_mode_changes">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,23,244,102"/>
-<area shape="rect" id="Node000002" href="$classtestOrcaScfScripts_1_1OrcaScfScriptsTest.html#ae651cdb578b1293bcb71034d6222cc98" title=" " alt="" coords="292,5,486,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="244,44,279,42,274,43,245,49"/>
-<area shape="rect" id="Node000003" href="$classtestOrcaScfScripts_1_1OrcaScfScriptsTest.html#acaf6d434599794a96c9b69c519fd3a29" title=" " alt="" coords="292,75,486,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="244,75,279,82,274,82,244,81"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,58,244,136"/>
+<area shape="rect" id="Node000002" href="$classtestDftbplusScript_1_1DftbplusScriptTest.html#ac852933d2564ed3579d9439460478d76" title=" " alt="" coords="292,5,487,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="243,63,289,54,284,56,245,68"/>
+<area shape="rect" id="Node000003" href="$classtestOrcaScfScripts_1_1OrcaScfScriptsTest.html#ae651cdb578b1293bcb71034d6222cc98" title=" " alt="" coords="292,75,486,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="244,94,279,96,274,98,245,100"/>
+<area shape="rect" id="Node000004" href="$classtestOrcaScfScripts_1_1OrcaScfScriptsTest.html#acaf6d434599794a96c9b69c519fd3a29" title=" " alt="" coords="292,144,486,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="244,126,289,139,284,140,244,131"/>
 </map>

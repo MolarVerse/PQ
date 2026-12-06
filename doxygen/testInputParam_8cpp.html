@@ -99,11 +99,15 @@ $(function(){initNavTree('testInputParam_8cpp.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;gtest/gtest.h&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;cstdint&gt;</code><br />
 <code>#include &lt;mstd/enum.hpp&gt;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
+<code>#include &lt;unordered_map&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 <code>#include &quot;<a class="el" href="exceptions_8hpp.html">exceptions.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="inputConverter_8hpp.html">inputConverter.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="inputParam_8hpp.html">inputParam.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="inputRegistry_8hpp.html">inputRegistry.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="throwWithMessage_8hpp.html">throwWithMessage.hpp</a>&quot;</code><br />
@@ -112,94 +116,139 @@ Include dependency graph for testInputParam.cpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="testInputParam_8cpp__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2input_2inputFileParsing_2testInputParam_8cpp" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2input_2inputFileParsing_2testInputParam_8cpp" id="a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2input_2inputFileParsing_2testInputParam_8cpp">
-<area shape="rect" title=" " alt="" coords="564,5,763,67"/>
-<area shape="rect" title=" " alt="" coords="84,191,187,218"/>
-<area shape="poly" title=" " alt="" coords="560,44,492,54,412,67,329,88,250,117,199,148,160,182,156,179,196,144,247,113,327,83,411,62,491,48,565,42"/>
-<area shape="rect" title=" " alt="" coords="397,342,462,370"/>
-<area shape="poly" title=" " alt="" coords="584,69,524,102,456,145,424,171,394,200,367,233,346,267,343,286,351,303,368,319,389,335,384,334,364,323,347,306,337,287,341,265,363,229,390,197,420,167,453,141,521,97,588,66"/>
-<area shape="rect" title=" " alt="" coords="228,342,352,370"/>
-<area shape="poly" title=" " alt="" coords="561,66,507,89,453,117,408,150,372,192,349,227,330,264,301,329,297,326,325,262,345,224,368,189,404,146,450,113,505,84,565,64"/>
-<area shape="rect" title=" " alt="" coords="1049,418,1107,445"/>
-<area shape="poly" title=" " alt="" coords="716,65,750,90,781,122,805,160,811,181,814,203,814,281,820,299,837,318,863,337,896,355,968,388,1037,416,1032,415,966,393,893,360,860,341,834,322,815,302,809,282,809,203,806,182,800,162,777,126,747,94,715,70"/>
-<area shape="rect" title=" " alt="" coords="1547,418,1609,445"/>
-<area shape="poly" title=" " alt="" coords="763,39,1039,56,1207,69,1377,86,1534,108,1664,134,1715,149,1753,165,1778,183,1787,203,1787,282,1783,310,1770,335,1752,357,1728,375,1676,404,1624,422,1623,416,1674,399,1726,371,1748,353,1766,332,1778,308,1782,281,1782,204,1774,186,1751,170,1713,154,1663,139,1533,113,1377,92,1207,74,1039,61,763,44"/>
-<area shape="rect" href="exceptions_8hpp.html" title=" " alt="" coords="603,115,723,143"/>
-<area shape="poly" title=" " alt="" coords="665,65,665,100,661,98,662,70"/>
-<area shape="rect" href="inputParam_8hpp.html" title=" " alt="" coords="1086,191,1209,218"/>
-<area shape="poly" title=" " alt="" coords="751,65,1097,184,1092,186,751,70"/>
-<area shape="rect" href="inputRegistry_8hpp.html" title=" " alt="" coords="1080,115,1214,143"/>
-<area shape="poly" title=" " alt="" coords="763,53,1067,111,1062,113,763,59"/>
-<area shape="rect" href="throwWithMessage_8hpp.html" title=" " alt="" coords="5,115,180,143"/>
-<area shape="poly" title=" " alt="" coords="562,56,191,115,190,109,564,51"/>
-<area shape="rect" href="baseException_8hpp.html" title=" " alt="" coords="534,191,678,218"/>
-<area shape="poly" title=" " alt="" coords="655,142,627,180,624,176,651,145"/>
-<area shape="rect" href="color_8hpp.html" title=" " alt="" coords="694,266,774,294"/>
-<area shape="poly" title=" " alt="" coords="670,141,724,253,719,251,668,145"/>
-<area shape="poly" title=" " alt="" coords="629,216,701,259,696,258,628,222"/>
-<area shape="rect" href="exceptionTypes_8hpp.html" title=" " alt="" coords="355,266,505,294"/>
-<area shape="poly" title=" " alt="" coords="577,218,476,263,474,258,572,220"/>
-<area shape="rect" title=" " alt="" coords="528,266,670,294"/>
-<area shape="poly" title=" " alt="" coords="606,217,604,252,600,249,603,221"/>
-<area shape="poly" title=" " alt="" coords="696,291,682,297,478,346,477,340,681,291,691,292"/>
-<area shape="rect" title=" " alt="" coords="696,342,772,370"/>
-<area shape="poly" title=" " alt="" coords="736,293,736,328,732,325,732,297"/>
-<area shape="poly" title=" " alt="" coords="432,292,432,328,428,325,428,297"/>
-<area shape="poly" title=" " alt="" coords="407,294,329,337,327,332,402,296"/>
-<area shape="poly" title=" " alt="" coords="1088,216,1031,237,1004,251,980,268,963,285,953,301,940,343,937,356,940,368,975,387,1037,415,1032,414,973,392,936,371,932,356,935,341,948,299,959,282,976,264,1001,246,1029,232,1083,217"/>
-<area shape="poly" title=" " alt="" coords="1209,215,1331,241,1473,273,1595,308,1637,325,1660,340,1666,361,1658,380,1641,397,1619,412,1617,407,1637,393,1653,377,1661,360,1656,344,1635,330,1594,313,1471,279,1330,246,1209,221"/>
-<area shape="rect" title=" " alt="" coords="1237,342,1324,370"/>
-<area shape="poly" title=" " alt="" coords="1210,215,1251,234,1269,248,1284,265,1291,280,1293,296,1290,329,1286,326,1288,297,1286,282,1280,268,1266,251,1248,238,1209,221"/>
-<area shape="rect" title=" " alt="" coords="948,418,1024,445"/>
-<area shape="poly" title=" " alt="" coords="1083,210,1051,218,1015,229,980,245,950,268,932,292,922,315,922,340,931,369,943,388,959,408,954,406,938,392,926,371,917,340,917,314,927,289,947,264,977,240,1013,224,1050,213,1088,209"/>
-<area shape="rect" title=" " alt="" coords="1665,418,1739,445"/>
-<area shape="poly" title=" " alt="" coords="1209,214,1506,264,1603,287,1642,304,1681,340,1697,370,1703,404,1699,401,1692,372,1677,344,1639,309,1601,292,1505,269,1209,219"/>
-<area shape="rect" href="inputKeyBase_8hpp.html" title=" " alt="" coords="1347,342,1486,370"/>
-<area shape="poly" title=" " alt="" coords="1192,216,1248,236,1306,264,1354,297,1395,333,1390,331,1351,301,1303,269,1246,241,1191,222"/>
-<area shape="rect" href="keyMetaData_8hpp.html" title=" " alt="" coords="1510,342,1646,370"/>
-<area shape="poly" title=" " alt="" coords="1192,216,1344,264,1534,336,1529,336,1342,269,1192,222"/>
-<area shape="rect" href="keyRegistry_8hpp.html" title=" " alt="" coords="1145,266,1269,294"/>
-<area shape="poly" title=" " alt="" coords="1159,216,1189,255,1184,253,1157,221"/>
-<area shape="rect" href="keyValidatorBase_8hpp.html" title=" " alt="" coords="950,342,1112,370"/>
-<area shape="poly" title=" " alt="" coords="1088,212,1059,222,1033,233,1010,248,991,268,986,283,989,298,1009,332,1004,330,984,300,980,282,986,265,1006,244,1031,228,1058,217,1082,213"/>
-<area shape="rect" title=" " alt="" coords="1000,266,1121,294"/>
-<area shape="poly" title=" " alt="" coords="1134,218,1088,259,1086,254,1129,220"/>
-<area shape="poly" title=" " alt="" coords="1358,370,1123,423,1122,418,1353,371"/>
-<area shape="poly" title=" " alt="" coords="1446,368,1538,412,1533,411,1445,373"/>
-<area shape="rect" title=" " alt="" coords="1382,418,1451,445"/>
-<area shape="poly" title=" " alt="" coords="1418,368,1418,404,1415,400,1415,372"/>
-<area shape="poly" title=" " alt="" coords="1512,368,1498,372,1123,427,1122,421,1497,367,1507,368"/>
-<area shape="poly" title=" " alt="" coords="1580,368,1580,404,1576,400,1576,372"/>
-<area shape="poly" title=" " alt="" coords="1601,368,1669,410,1664,409,1599,373"/>
-<area shape="poly" title=" " alt="" coords="1208,292,1210,331,1216,351,1228,368,1242,375,1271,383,1353,399,1534,425,1528,425,1352,404,1269,388,1240,380,1224,372,1211,353,1205,332,1204,296"/>
-<area shape="poly" title=" " alt="" coords="1221,292,1259,332,1254,330,1219,297"/>
-<area shape="poly" title=" " alt="" coords="1200,293,1169,333,1126,372,1083,397,1039,415,1038,410,1081,392,1123,368,1166,329,1195,296"/>
-<area shape="poly" title=" " alt="" coords="1270,291,1499,338,1494,338,1269,296"/>
-<area shape="poly" title=" " alt="" coords="1178,294,1077,338,1076,333,1173,295"/>
-<area shape="poly" title=" " alt="" coords="1041,368,1064,406,1059,404,1038,373"/>
-<area shape="poly" title=" " alt="" coords="1025,369,1003,407,1000,402,1021,372"/>
-<area shape="poly" title=" " alt="" coords="1149,141,1149,177,1145,173,1145,145"/>
-<area shape="rect" title=" " alt="" coords="1234,191,1365,218"/>
-<area shape="poly" title=" " alt="" coords="1175,141,1261,184,1256,184,1174,146"/>
-<area shape="poly" title=" " alt="" coords="100,141,123,177,117,178,100,146"/>
+<area shape="rect" title=" " alt="" coords="1270,5,1470,67"/>
+<area shape="rect" title=" " alt="" coords="276,191,379,218"/>
+<area shape="poly" title=" " alt="" coords="1268,38,1019,42,709,52,562,62,436,76,341,94,310,105,292,117,286,130,287,146,307,179,301,179,282,147,280,129,288,113,308,100,340,89,435,70,562,57,709,47,1019,37,1273,36"/>
+<area shape="rect" title=" " alt="" coords="500,115,584,143"/>
+<area shape="poly" title=" " alt="" coords="1267,45,971,73,788,93,604,118,600,118,598,113,603,112,787,88,970,68,1272,43"/>
+<area shape="rect" title=" " alt="" coords="287,493,352,521"/>
+<area shape="poly" title=" " alt="" coords="1268,55,925,118,392,221,319,229,260,231,205,239,175,250,141,269,81,307,54,328,32,349,16,371,9,394,12,418,27,444,42,456,66,467,132,484,206,494,274,502,269,504,205,500,131,489,65,472,40,461,23,447,7,420,4,393,11,368,28,345,50,324,78,303,138,264,172,245,203,234,260,225,318,224,391,216,924,112,1272,53"/>
+<area shape="rect" title=" " alt="" coords="1407,493,1530,521"/>
+<area shape="poly" title=" " alt="" coords="1388,65,1415,128,1425,165,1429,203,1429,281,1432,336,1441,391,1462,480,1458,477,1436,392,1427,337,1423,282,1423,203,1420,166,1410,130,1386,70"/>
+<area shape="rect" title=" " alt="" coords="2488,115,2562,143"/>
+<area shape="poly" title=" " alt="" coords="1470,37,1657,43,1905,57,2186,79,2469,112,2475,115,2469,116,2468,118,2186,84,1905,62,1656,49,1471,42"/>
+<area shape="rect" title=" " alt="" coords="1605,418,1663,445"/>
+<area shape="poly" title=" " alt="" coords="1403,65,1447,113,1493,182,1523,239,1551,297,1592,368,1617,406,1612,404,1588,371,1546,300,1518,242,1488,185,1443,117,1402,70"/>
+<area shape="rect" title=" " alt="" coords="1308,418,1432,445"/>
+<area shape="poly" title=" " alt="" coords="1372,65,1373,203,1373,282,1372,403,1368,400,1367,282,1367,203,1368,69"/>
+<area shape="rect" title=" " alt="" coords="2131,418,2193,445"/>
+<area shape="poly" title=" " alt="" coords="1470,40,1736,57,1898,71,2061,89,2211,110,2335,136,2383,150,2420,166,2444,184,2453,203,2453,282,2449,312,2439,334,2421,353,2397,372,2363,388,2314,403,2209,425,2208,420,2313,398,2361,383,2394,367,2418,349,2434,331,2444,310,2447,281,2447,204,2440,187,2418,171,2382,155,2334,141,2210,115,2060,94,1898,76,1736,62,1470,45"/>
+<area shape="rect" href="exceptions_8hpp.html" title=" " alt="" coords="151,266,272,294"/>
+<area shape="poly" title=" " alt="" coords="1267,63,958,138,569,221,287,270,286,265,568,216,957,132,1272,61"/>
+<area shape="rect" href="inputConverter_8hpp.html" title=" " alt="" coords="1044,342,1189,370"/>
+<area shape="poly" title=" " alt="" coords="1349,66,1138,332,1135,328,1344,68"/>
+<area shape="rect" href="inputParam_8hpp.html" title=" " alt="" coords="1739,191,1862,218"/>
+<area shape="poly" title=" " alt="" coords="1448,65,1755,184,1750,185,1448,70"/>
+<area shape="rect" href="inputRegistry_8hpp.html" title=" " alt="" coords="1734,115,1868,143"/>
+<area shape="poly" title=" " alt="" coords="1470,56,1726,111,1720,112,1470,61"/>
+<area shape="rect" href="throwWithMessage_8hpp.html" title=" " alt="" coords="302,115,476,143"/>
+<area shape="poly" title=" " alt="" coords="1268,46,930,76,492,117,491,112,929,70,1272,44"/>
+<area shape="rect" href="baseException_8hpp.html" title=" " alt="" coords="139,342,284,370"/>
+<area shape="poly" title=" " alt="" coords="212,292,214,327,209,326,210,297"/>
+<area shape="rect" href="color_8hpp.html" title=" " alt="" coords="37,418,117,445"/>
+<area shape="poly" title=" " alt="" coords="186,297,159,317,129,344,107,374,91,404,86,402,103,371,125,340,156,313,190,293"/>
+<area shape="poly" title=" " alt="" coords="186,372,115,412,112,408,189,368"/>
+<area shape="rect" href="exceptionTypes_8hpp.html" title=" " alt="" coords="356,418,507,445"/>
+<area shape="poly" title=" " alt="" coords="251,368,380,411,375,413,251,373"/>
+<area shape="rect" title=" " alt="" coords="141,418,282,445"/>
+<area shape="poly" title=" " alt="" coords="213,368,214,403,209,401,210,373"/>
+<area shape="poly" title=" " alt="" coords="118,442,274,490,270,493,117,448"/>
+<area shape="rect" title=" " alt="" coords="39,493,114,521"/>
+<area shape="poly" title=" " alt="" coords="78,443,79,478,74,477,76,448"/>
+<area shape="poly" title=" " alt="" coords="414,445,353,487,350,482,409,447"/>
+<area shape="poly" title=" " alt="" coords="507,441,520,443,770,465,1017,482,1395,503,1389,503,1016,487,769,470,519,448,507,447"/>
+<area shape="poly" title=" " alt="" coords="1041,359,866,365,646,375,451,393,383,405,346,420,336,432,329,447,322,480,317,477,324,445,331,429,343,415,382,400,451,388,646,370,865,360,1047,358"/>
+<area shape="poly" title=" " alt="" coords="1190,360,1369,379,1478,394,1592,417,1587,417,1477,400,1368,384,1190,365"/>
+<area shape="poly" title=" " alt="" coords="1162,368,1313,413,1307,413,1162,373"/>
+<area shape="poly" title=" " alt="" coords="1190,358,1562,378,1808,395,2057,415,2118,424,2112,424,2056,420,1807,400,1562,384,1190,363"/>
+<area shape="rect" title=" " alt="" coords="818,418,898,445"/>
+<area shape="poly" title=" " alt="" coords="1073,370,913,417,912,412,1068,371"/>
+<area shape="rect" title=" " alt="" coords="922,418,973,445"/>
+<area shape="poly" title=" " alt="" coords="1089,369,988,416,986,411,1084,371"/>
+<area shape="rect" title=" " alt="" coords="997,418,1103,445"/>
+<area shape="poly" title=" " alt="" coords="1107,369,1073,408,1071,404,1102,371"/>
+<area shape="rect" title=" " alt="" coords="1128,418,1284,445"/>
+<area shape="poly" title=" " alt="" coords="1133,368,1181,408,1176,407,1132,373"/>
+<area shape="rect" title=" " alt="" coords="1506,418,1581,445"/>
+<area shape="poly" title=" " alt="" coords="1190,367,1494,421,1488,421,1189,372"/>
+<area shape="rect" title=" " alt="" coords="531,418,628,445"/>
+<area shape="poly" title=" " alt="" coords="1041,365,866,388,644,420,643,415,865,383,1046,364"/>
+<area shape="rect" title=" " alt="" coords="652,418,795,445"/>
+<area shape="poly" title=" " alt="" coords="1043,371,809,417,808,412,1049,370"/>
+<area shape="poly" title=" " alt="" coords="1736,208,1704,215,1668,226,1635,243,1608,268,1599,283,1595,300,1596,337,1607,372,1621,405,1616,403,1602,374,1591,338,1590,300,1595,281,1604,265,1632,239,1666,221,1703,210,1741,207"/>
+<area shape="poly" title=" " alt="" coords="1863,214,2139,264,2177,271,2211,274,2272,278,2300,283,2326,294,2351,312,2376,341,2382,356,2376,371,2349,390,2306,406,2209,426,2208,421,2304,400,2346,386,2372,368,2377,356,2372,343,2348,316,2324,299,2298,289,2271,283,2211,280,2176,276,2138,269,1863,219"/>
+<area shape="poly" title=" " alt="" coords="1736,208,1701,216,1662,226,1623,243,1591,268,1569,299,1555,335,1548,371,1545,404,1541,400,1543,370,1550,334,1564,297,1587,264,1621,239,1660,221,1700,211,1741,207"/>
+<area shape="rect" title=" " alt="" coords="2114,342,2200,370"/>
+<area shape="poly" title=" " alt="" coords="1863,215,1966,239,2046,264,2096,296,2136,332,2131,331,2092,300,2044,269,1964,244,1863,221"/>
+<area shape="rect" title=" " alt="" coords="1968,418,2044,445"/>
+<area shape="poly" title=" " alt="" coords="1863,214,1946,234,1981,248,2003,265,2019,298,2025,336,2022,372,2016,404,2012,400,2017,371,2019,336,2014,300,1999,268,1978,253,1944,239,1862,219"/>
+<area shape="rect" href="inputKeyBase_8hpp.html" title=" " alt="" coords="2224,342,2362,370"/>
+<area shape="poly" title=" " alt="" coords="1863,215,1986,240,2086,264,2177,298,2256,335,2250,335,2175,303,2084,269,1984,245,1863,220"/>
+<area shape="rect" href="keyMetaData_8hpp.html" title=" " alt="" coords="1615,342,1752,370"/>
+<area shape="poly" title=" " alt="" coords="1797,217,1779,255,1752,296,1714,334,1711,329,1748,292,1774,252,1793,220"/>
+<area shape="rect" href="keyRegistry_8hpp.html" title=" " alt="" coords="1864,266,1988,294"/>
+<area shape="poly" title=" " alt="" coords="1824,216,1894,259,1889,258,1823,222"/>
+<area shape="rect" href="keyValidatorBase_8hpp.html" title=" " alt="" coords="1776,342,1938,370"/>
+<area shape="poly" title=" " alt="" coords="1807,216,1849,329,1844,326,1804,221"/>
+<area shape="rect" title=" " alt="" coords="1618,266,1738,294"/>
+<area shape="poly" title=" " alt="" coords="1781,218,1714,261,1712,256,1776,220"/>
+<area shape="poly" title=" " alt="" coords="2226,368,2212,372,2063,385,1946,390,1828,398,1679,420,1678,415,1828,393,1946,385,2063,380,2211,367,2220,368"/>
+<area shape="poly" title=" " alt="" coords="2272,369,2199,412,2198,407,2267,371"/>
+<area shape="rect" title=" " alt="" coords="2258,418,2327,445"/>
+<area shape="poly" title=" " alt="" coords="2295,368,2295,404,2291,400,2291,372"/>
+<area shape="poly" title=" " alt="" coords="1677,369,1653,407,1650,402,1672,372"/>
+<area shape="poly" title=" " alt="" coords="1752,365,1764,367,2118,423,2113,423,1763,372,1752,371"/>
+<area shape="poly" title=" " alt="" coords="1661,369,1583,413,1581,408,1656,371"/>
+<area shape="rect" title=" " alt="" coords="1770,493,1893,521"/>
+<area shape="poly" title=" " alt="" coords="1752,365,1798,383,1818,398,1835,416,1842,431,1845,448,1841,480,1838,477,1839,448,1837,433,1831,419,1815,402,1795,388,1752,370"/>
+<area shape="rect" title=" " alt="" coords="1584,569,1812,597"/>
+<area shape="poly" title=" " alt="" coords="1752,368,1806,386,1833,399,1857,416,1877,433,1890,449,1907,493,1910,509,1907,523,1891,546,1863,562,1827,573,1826,568,1861,557,1887,542,1902,521,1904,509,1902,494,1885,452,1873,436,1854,420,1830,404,1804,391,1751,373"/>
+<area shape="rect" href="deprecations_8hpp.html" title=" " alt="" coords="1687,418,1821,445"/>
+<area shape="poly" title=" " alt="" coords="1697,368,1734,407,1729,406,1695,373"/>
+<area shape="poly" title=" " alt="" coords="1689,444,1676,448,1480,465,1281,479,896,497,575,506,368,508,367,503,574,500,896,492,1281,474,1480,460,1675,443,1684,444"/>
+<area shape="poly" title=" " alt="" coords="1706,445,1535,492,1534,486,1700,446"/>
+<area shape="poly" title=" " alt="" coords="1769,443,1809,483,1804,482,1767,448"/>
+<area shape="poly" title=" " alt="" coords="1706,445,1668,466,1653,479,1640,495,1636,511,1641,527,1653,543,1668,560,1664,558,1649,546,1637,529,1631,511,1636,492,1649,475,1665,462,1701,447"/>
+<area shape="rect" href="version_8hpp.html" title=" " alt="" coords="1649,493,1747,521"/>
+<area shape="poly" title=" " alt="" coords="1746,445,1718,483,1716,479,1742,447"/>
+<area shape="poly" title=" " alt="" coords="1700,520,1700,555,1696,551,1696,523"/>
+<area shape="poly" title=" " alt="" coords="1947,292,2131,410,2126,409,1946,297"/>
+<area shape="poly" title=" " alt="" coords="1968,292,2104,337,2098,337,1967,297"/>
+<area shape="poly" title=" " alt="" coords="1934,292,1994,405,1990,403,1932,296"/>
+<area shape="poly" title=" " alt="" coords="1885,294,1742,340,1741,334,1880,295"/>
+<area shape="poly" title=" " alt="" coords="1916,293,1881,333,1878,328,1911,296"/>
+<area shape="poly" title=" " alt="" coords="1820,370,1679,418,1677,413,1814,371"/>
+<area shape="poly" title=" " alt="" coords="1884,368,1969,411,1963,410,1883,373"/>
+<area shape="poly" title=" " alt="" coords="1802,141,1803,177,1799,173,1799,145"/>
+<area shape="rect" title=" " alt="" coords="1887,191,2018,218"/>
+<area shape="poly" title=" " alt="" coords="1828,141,1915,184,1910,183,1828,146"/>
+<area shape="poly" title=" " alt="" coords="376,145,350,180,346,177,379,141"/>
 </map>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:TestJobTypeMeta" id="r_TestJobTypeMeta"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structTestJobTypeMeta.html">TestJobTypeMeta</a></td></tr>
+<tr class="memitem:TestAliasedMeta" id="r_TestAliasedMeta"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structTestAliasedMeta.html">TestAliasedMeta</a></td></tr>
+<tr class="memitem:mstd_3A_3AEnumAliases_3C_20TestAliased_20_3E" id="r_mstd_3A_3AEnumAliases_3C_20TestAliased_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structmstd_1_1EnumAliases_3_01TestAliased_01_4.html">mstd::EnumAliases&lt; TestAliased &gt;</a></td></tr>
+<tr class="memitem:mstd_3A_3AEnumNames_3C_20TestAliased_20_3E" id="r_mstd_3A_3AEnumNames_3C_20TestAliased_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structmstd_1_1EnumNames_3_01TestAliased_01_4.html">mstd::EnumNames&lt; TestAliased &gt;</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:ab1088e6d5dc08d1eb2ade3df7f2af57a" id="r_ab1088e6d5dc08d1eb2ade3df7f2af57a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1088e6d5dc08d1eb2ade3df7f2af57a">TESTENUM_LIST</a>(X)</td></tr>
+<tr class="memitem:a4f4e104c42bafda7660aed9556a63bd9" id="r_a4f4e104c42bafda7660aed9556a63bd9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f4e104c42bafda7660aed9556a63bd9">TESTALIASED_LIST</a>(X)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
 <tr class="memitem:af18091aed965cecfd14929b53fc4b857" id="r_af18091aed965cecfd14929b53fc4b857"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af18091aed965cecfd14929b53fc4b857">TestJobType</a> : std::uint8_t { <a class="el" href="#af18091aed965cecfd14929b53fc4b857a011176be0cff1576d1bed2f98dc4a28c">TESTENUM_LIST</a> =(MSTD_ENUM_MAKE_ENUM)
  }</td></tr>
+<tr class="memitem:ac6e2f997250f80e4c01023d9e3735c00" id="r_ac6e2f997250f80e4c01023d9e3735c00"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6e2f997250f80e4c01023d9e3735c00">TestAliased</a> : std::uint8_t { <a class="el" href="#ac6e2f997250f80e4c01023d9e3735c00a3b4712418465611658c473d53ef2f85c">TESTALIASED_LIST</a> =(MSTD_ENUM_MAKE_ENUM)
+ }</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a6c3fbb25c08d154fcc3280a8d36d59f5" id="r_a6c3fbb25c08d154fcc3280a8d36d59f5"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structTestJobTypeMeta.html">TestJobTypeMeta</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c3fbb25c08d154fcc3280a8d36d59f5">enum_meta</a> (<a class="el" href="#af18091aed965cecfd14929b53fc4b857">TestJobType</a>)</td></tr>
+<tr class="memitem:a02bfd5f6b0be703c4656fd23d0d5d9c0" id="r_a02bfd5f6b0be703c4656fd23d0d5d9c0"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structTestAliasedMeta.html">TestAliasedMeta</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02bfd5f6b0be703c4656fd23d0d5d9c0">enum_meta</a> (<a class="el" href="#ac6e2f997250f80e4c01023d9e3735c00">TestAliased</a>)</td></tr>
 <tr class="memitem:ad80edb0103bb4a95f0ca8eea997943b8" id="r_ad80edb0103bb4a95f0ca8eea997943b8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad80edb0103bb4a95f0ca8eea997943b8">TEST</a> (TestConverter, tryParseDouble)</td></tr>
 <tr class="memdesc:ad80edb0103bb4a95f0ca8eea997943b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">tests Converter&lt;double&gt;::tryParse  <br /></td></tr>
 <tr class="memitem:a3f01bfcba6af85625fc14322fcfdc814" id="r_a3f01bfcba6af85625fc14322fcfdc814"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f01bfcba6af85625fc14322fcfdc814">TEST</a> (TestConverter, tryParseBool)</td></tr>
@@ -208,6 +257,18 @@ Functions</h2></td></tr>
 <tr class="memdesc:af4d3eb257a3081ce9b5e072483044a1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">tests Converter&lt;T&gt; generic integral fallback  <br /></td></tr>
 <tr class="memitem:a00ea21b8f81455bf8385bda614f2945f" id="r_a00ea21b8f81455bf8385bda614f2945f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a00ea21b8f81455bf8385bda614f2945f">TEST</a> (TestConverter, tryParseEnum)</td></tr>
 <tr class="memdesc:a00ea21b8f81455bf8385bda614f2945f"><td class="mdescLeft">&#160;</td><td class="mdescRight">tests Converter&lt;T&gt; for MSTD_ENUM types via generated from_string  <br /></td></tr>
+<tr class="memitem:a9da8839690368dd318bedccdf1b3f543" id="r_a9da8839690368dd318bedccdf1b3f543"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9da8839690368dd318bedccdf1b3f543">TEST</a> (TestConverter, describeDomainGroupsTheAliasesOfAValue)</td></tr>
+<tr class="memdesc:a9da8839690368dd318bedccdf1b3f543"><td class="mdescLeft">&#160;</td><td class="mdescRight">the aliases of a value are listed in parentheses behind its name, the enumerator that a name overrides is one of them  <br /></td></tr>
+<tr class="memitem:a4b87dbc527e6318f6c126970b2d497e6" id="r_a4b87dbc527e6318f6c126970b2d497e6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b87dbc527e6318f6c126970b2d497e6">TEST</a> (TestConverter, describeDomainWithoutAliasesIsAPlainList)</td></tr>
+<tr class="memdesc:a4b87dbc527e6318f6c126970b2d497e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">an enum without aliases is a plain list  <br /></td></tr>
+<tr class="memitem:a6b4dead99f949e2265f554392de37637" id="r_a6b4dead99f949e2265f554392de37637"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b4dead99f949e2265f554392de37637">TEST</a> (TestConverter, describeDomainLeavesOutValuesThatAreNotAllowed)</td></tr>
+<tr class="memdesc:a6b4dead99f949e2265f554392de37637"><td class="mdescLeft">&#160;</td><td class="mdescRight">a value that is not allowed disappears with its aliases  <br /></td></tr>
+<tr class="memitem:ad0adaa7a9ee749b160a10b6f596b6612" id="r_ad0adaa7a9ee749b160a10b6f596b6612"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0adaa7a9ee749b160a10b6f596b6612">TEST</a> (TestConverter, describeDomainListsExactlyTheAcceptedSpellings)</td></tr>
+<tr class="memdesc:ad0adaa7a9ee749b160a10b6f596b6612"><td class="mdescLeft">&#160;</td><td class="mdescRight">every spelling that the message lists is accepted by the parser, and the message lists every accepted spelling  <br /></td></tr>
+<tr class="memitem:a1eead259a1e11e3c37c71d1da25ac627" id="r_a1eead259a1e11e3c37c71d1da25ac627"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1eead259a1e11e3c37c71d1da25ac627">TEST</a> (TestConverter, describeDomainOfNumbers)</td></tr>
+<tr class="memdesc:a1eead259a1e11e3c37c71d1da25ac627"><td class="mdescLeft">&#160;</td><td class="mdescRight">the messages for numbers say what is expected instead of a placeholder  <br /></td></tr>
+<tr class="memitem:ada7494f3ad70edb1692add4e4a660e75" id="r_ada7494f3ad70edb1692add4e4a660e75"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada7494f3ad70edb1692add4e4a660e75">TEST</a> (TestInputKey, invalidDoubleSaysWhatIsExpected)</td></tr>
+<tr class="memdesc:ada7494f3ad70edb1692add4e4a660e75"><td class="mdescLeft">&#160;</td><td class="mdescRight">a value of the wrong type for a double key gets the same message  <br /></td></tr>
 <tr class="memitem:ab61b2dc2ead8b14a356828d3f3cead6c" id="r_ab61b2dc2ead8b14a356828d3f3cead6c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab61b2dc2ead8b14a356828d3f3cead6c">TEST</a> (TestInputKey, defaultValueBeforeParsing)</td></tr>
 <tr class="memdesc:ab61b2dc2ead8b14a356828d3f3cead6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">tests that an unset key with a default resolves value() to the default, and isSet() is false until explicitly parsed  <br /></td></tr>
 <tr class="memitem:aa5f9815e3e0ba86a6b2da1f64c039f50" id="r_aa5f9815e3e0ba86a6b2da1f64c039f50"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5f9815e3e0ba86a6b2da1f64c039f50">TEST</a> (TestInputKey, explicitValueOverridesDefault)</td></tr>
@@ -232,8 +293,45 @@ Functions</h2></td></tr>
 <tr class="memdesc:a7e1f8ef007314076d876b9b91517ccb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">tests <a class="el" href="classinput_1_1InputRegistry.html" title="owns a set of InputKey&lt;T&gt; instances for one InputFileParser subclass: register once with defaults,...">input::InputRegistry</a>: registration, dispatch by key name, unknown key error, and describeAll()  <br /></td></tr>
 <tr class="memitem:afe2b0fe30f41aa7a1cf3f4c03926d60c" id="r_afe2b0fe30f41aa7a1cf3f4c03926d60c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe2b0fe30f41aa7a1cf3f4c03926d60c">TEST</a> (TestInputRegistry, unknownKeyThrows)</td></tr>
 <tr class="memdesc:afe2b0fe30f41aa7a1cf3f4c03926d60c"><td class="mdescLeft">&#160;</td><td class="mdescRight">tests that an unknown key throws InputFileException  <br /></td></tr>
+<tr class="memitem:a42d1fefd5be7b90a31865149a0e4a198" id="r_a42d1fefd5be7b90a31865149a0e4a198"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42d1fefd5be7b90a31865149a0e4a198">TEST</a> (TestInputParam, mapConverterParsesKeyValuePairs)</td></tr>
+<tr class="memdesc:a42d1fefd5be7b90a31865149a0e4a198"><td class="mdescLeft">&#160;</td><td class="mdescRight">tests Converter&lt;std::unordered_map&lt;std::string, double&gt;&gt;::tryParse with a valid list of key:value pairs  <br /></td></tr>
+<tr class="memitem:a53b40ac8a89366e927ea1f5139e82d09" id="r_a53b40ac8a89366e927ea1f5139e82d09"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53b40ac8a89366e927ea1f5139e82d09">TEST</a> (TestInputParam, mapConverterRejectsMalformedPairs)</td></tr>
+<tr class="memdesc:a53b40ac8a89366e927ea1f5139e82d09"><td class="mdescLeft">&#160;</td><td class="mdescRight">every malformed pair is rejected  <br /></td></tr>
+<tr class="memitem:ae2e80089d307bdffb7512b45ebfde0ba" id="r_ae2e80089d307bdffb7512b45ebfde0ba"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2e80089d307bdffb7512b45ebfde0ba">TEST</a> (TestInputParam, mapConverterDescribesItsDomain)</td></tr>
+<tr class="memdesc:ae2e80089d307bdffb7512b45ebfde0ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">the domain of the map converter is described for the error message  <br /></td></tr>
+<tr class="memitem:a0b87ead8eb7b44e3be629c8326fb436d" id="r_a0b87ead8eb7b44e3be629c8326fb436d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b87ead8eb7b44e3be629c8326fb436d">TEST</a> (TestInputParam, dictionaryConverterParsesOtherValueTypes)</td></tr>
+<tr class="memdesc:a0b87ead8eb7b44e3be629c8326fb436d"><td class="mdescLeft">&#160;</td><td class="mdescRight">the values of a dictionary are parsed by the converter of the value type, so a dictionary of integers, booleans, strings or enums works as well  <br /></td></tr>
+<tr class="memitem:acb0e194ded9f2e4d095059909cf26119" id="r_acb0e194ded9f2e4d095059909cf26119"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb0e194ded9f2e4d095059909cf26119">TEST</a> (TestInputParam, dictionaryConverterRejectsInvalidValues)</td></tr>
+<tr class="memdesc:acb0e194ded9f2e4d095059909cf26119"><td class="mdescLeft">&#160;</td><td class="mdescRight">a value that the converter of the value type rejects makes the whole dictionary invalid  <br /></td></tr>
+<tr class="memitem:a16c42bcfdc5ba0f865a8a9d833603428" id="r_a16c42bcfdc5ba0f865a8a9d833603428"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16c42bcfdc5ba0f865a8a9d833603428">TEST</a> (TestInputParam, dictionaryConverterDescribesTheValueType)</td></tr>
+<tr class="memdesc:a16c42bcfdc5ba0f865a8a9d833603428"><td class="mdescLeft">&#160;</td><td class="mdescRight">the domain of a dictionary names the value type  <br /></td></tr>
+<tr class="memitem:ad7383ed6be6d112cbfa01bde58421507" id="r_ad7383ed6be6d112cbfa01bde58421507"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7383ed6be6d112cbfa01bde58421507">TEST</a> (TestInputRegistry, dictionaryKeyOfIntegers)</td></tr>
+<tr class="memdesc:ad7383ed6be6d112cbfa01bde58421507"><td class="mdescLeft">&#160;</td><td class="mdescRight">a key with a dictionary of integers is parsed and described like any other key  <br /></td></tr>
+<tr class="memitem:a2028101d3ce719d5c00f2fad76e19aea" id="r_a2028101d3ce719d5c00f2fad76e19aea"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2028101d3ce719d5c00f2fad76e19aea">TEST</a> (TestInputRegistry, keysAreLookedUpByTheirNormalizedName)</td></tr>
+<tr class="memdesc:a2028101d3ce719d5c00f2fad76e19aea"><td class="mdescLeft">&#160;</td><td class="mdescRight">keys are registered and looked up under their normalized name, so a key declared with dashes is found with "_" and in any case, and a deprecated key is known to the registry and reported when it is used  <br /></td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="a4f4e104c42bafda7660aed9556a63bd9" name="a4f4e104c42bafda7660aed9556a63bd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f4e104c42bafda7660aed9556a63bd9">&#9670;&#160;</a></span>TESTALIASED_LIST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TESTALIASED_LIST</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>X</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    X(NONE)                 \</div>
+<div class="line">    X(THREEOB)              \</div>
+<div class="line">    X(VERLET)               \</div>
+<div class="line">    X(OTHER)</div>
+</div><!-- fragment -->
+</div>
+</div>
 <a id="ab1088e6d5dc08d1eb2ade3df7f2af57a" name="ab1088e6d5dc08d1eb2ade3df7f2af57a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab1088e6d5dc08d1eb2ade3df7f2af57a">&#9670;&#160;</a></span>TESTENUM_LIST</h2>
 
@@ -255,6 +353,31 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="ac6e2f997250f80e4c01023d9e3735c00" name="ac6e2f997250f80e4c01023d9e3735c00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6e2f997250f80e4c01023d9e3735c00">&#9670;&#160;</a></span>TestAliased</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ac6e2f997250f80e4c01023d9e3735c00">TestAliased</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ac6e2f997250f80e4c01023d9e3735c00a3b4712418465611658c473d53ef2f85c" name="ac6e2f997250f80e4c01023d9e3735c00a3b4712418465611658c473d53ef2f85c"></a>TESTALIASED_LIST&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
 <a id="af18091aed965cecfd14929b53fc4b857" name="af18091aed965cecfd14929b53fc4b857"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af18091aed965cecfd14929b53fc4b857">&#9670;&#160;</a></span>TestJobType</h2>
 
@@ -281,8 +404,33 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a02bfd5f6b0be703c4656fd23d0d5d9c0" name="a02bfd5f6b0be703c4656fd23d0d5d9c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02bfd5f6b0be703c4656fd23d0d5d9c0">&#9670;&#160;</a></span>enum_meta() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structTestAliasedMeta.html">TestAliasedMeta</a> enum_meta </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ac6e2f997250f80e4c01023d9e3735c00">TestAliased</a></td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a6c3fbb25c08d154fcc3280a8d36d59f5" name="a6c3fbb25c08d154fcc3280a8d36d59f5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6c3fbb25c08d154fcc3280a8d36d59f5">&#9670;&#160;</a></span>enum_meta()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c3fbb25c08d154fcc3280a8d36d59f5">&#9670;&#160;</a></span>enum_meta() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -306,8 +454,173 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a9da8839690368dd318bedccdf1b3f543" name="a9da8839690368dd318bedccdf1b3f543"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9da8839690368dd318bedccdf1b3f543">&#9670;&#160;</a></span>TEST() <span class="overload">[1/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestConverter</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">describeDomainGroupsTheAliasesOfAValue</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>the aliases of a value are listed in parentheses behind its name, the enumerator that a name overrides is one of them </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testInputParam_8cpp_a9da8839690368dd318bedccdf1b3f543_cgraph.png" border="0" usemap="#atestInputParam_8cpp_a9da8839690368dd318bedccdf1b3f543_cgraph" loading="lazy" alt=""/></div>
+<map name="atestInputParam_8cpp_a9da8839690368dd318bedccdf1b3f543_cgraph" id="atestInputParam_8cpp_a9da8839690368dd318bedccdf1b3f543_cgraph">
+<area shape="rect" title="the aliases of a value are listed in parentheses behind its name, the enumerator that a name override..." alt="" coords="5,14,59,42"/>
+<area shape="rect" href="structinput_1_1ConverterBase.html#afaf8f4c5dce553b009da3042010b64fe" title=" " alt="" coords="107,5,265,50"/>
+<area shape="poly" title=" " alt="" coords="59,25,93,27,88,29,60,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a6b4dead99f949e2265f554392de37637" name="a6b4dead99f949e2265f554392de37637"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b4dead99f949e2265f554392de37637">&#9670;&#160;</a></span>TEST() <span class="overload">[2/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestConverter</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">describeDomainLeavesOutValuesThatAreNotAllowed</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>a value that is not allowed disappears with its aliases </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testInputParam_8cpp_a6b4dead99f949e2265f554392de37637_cgraph.png" border="0" usemap="#atestInputParam_8cpp_a6b4dead99f949e2265f554392de37637_cgraph" loading="lazy" alt=""/></div>
+<map name="atestInputParam_8cpp_a6b4dead99f949e2265f554392de37637_cgraph" id="atestInputParam_8cpp_a6b4dead99f949e2265f554392de37637_cgraph">
+<area shape="rect" title="a value that is not allowed disappears with its aliases" alt="" coords="5,14,59,42"/>
+<area shape="rect" href="structinput_1_1ConverterBase.html#afaf8f4c5dce553b009da3042010b64fe" title=" " alt="" coords="107,5,265,50"/>
+<area shape="poly" title=" " alt="" coords="59,25,93,27,88,29,60,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ad0adaa7a9ee749b160a10b6f596b6612" name="ad0adaa7a9ee749b160a10b6f596b6612"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0adaa7a9ee749b160a10b6f596b6612">&#9670;&#160;</a></span>TEST() <span class="overload">[3/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestConverter</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">describeDomainListsExactlyTheAcceptedSpellings</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>every spelling that the message lists is accepted by the parser, and the message lists every accepted spelling </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testInputParam_8cpp_ad0adaa7a9ee749b160a10b6f596b6612_cgraph.png" border="0" usemap="#atestInputParam_8cpp_ad0adaa7a9ee749b160a10b6f596b6612_cgraph" loading="lazy" alt=""/></div>
+<map name="atestInputParam_8cpp_ad0adaa7a9ee749b160a10b6f596b6612_cgraph" id="atestInputParam_8cpp_ad0adaa7a9ee749b160a10b6f596b6612_cgraph">
+<area shape="rect" title="every spelling that the message lists is accepted by the parser, and the message lists every accepted..." alt="" coords="5,14,59,42"/>
+<area shape="rect" href="structinput_1_1ConverterBase.html#afaf8f4c5dce553b009da3042010b64fe" title=" " alt="" coords="107,5,265,50"/>
+<area shape="poly" title=" " alt="" coords="59,25,93,27,88,29,60,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a1eead259a1e11e3c37c71d1da25ac627" name="a1eead259a1e11e3c37c71d1da25ac627"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1eead259a1e11e3c37c71d1da25ac627">&#9670;&#160;</a></span>TEST() <span class="overload">[4/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestConverter</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">describeDomainOfNumbers</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>the messages for numbers say what is expected instead of a placeholder </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testInputParam_8cpp_a1eead259a1e11e3c37c71d1da25ac627_cgraph.png" border="0" usemap="#atestInputParam_8cpp_a1eead259a1e11e3c37c71d1da25ac627_cgraph" loading="lazy" alt=""/></div>
+<map name="atestInputParam_8cpp_a1eead259a1e11e3c37c71d1da25ac627_cgraph" id="atestInputParam_8cpp_a1eead259a1e11e3c37c71d1da25ac627_cgraph">
+<area shape="rect" title="the messages for numbers say what is expected instead of a placeholder" alt="" coords="5,14,59,42"/>
+<area shape="rect" href="structinput_1_1ConverterBase.html#afaf8f4c5dce553b009da3042010b64fe" title=" " alt="" coords="107,5,265,50"/>
+<area shape="poly" title=" " alt="" coords="59,25,93,27,88,29,60,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a4b87dbc527e6318f6c126970b2d497e6" name="a4b87dbc527e6318f6c126970b2d497e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b87dbc527e6318f6c126970b2d497e6">&#9670;&#160;</a></span>TEST() <span class="overload">[5/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestConverter</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">describeDomainWithoutAliasesIsAPlainList</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>an enum without aliases is a plain list </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testInputParam_8cpp_a4b87dbc527e6318f6c126970b2d497e6_cgraph.png" border="0" usemap="#atestInputParam_8cpp_a4b87dbc527e6318f6c126970b2d497e6_cgraph" loading="lazy" alt=""/></div>
+<map name="atestInputParam_8cpp_a4b87dbc527e6318f6c126970b2d497e6_cgraph" id="atestInputParam_8cpp_a4b87dbc527e6318f6c126970b2d497e6_cgraph">
+<area shape="rect" title="an enum without aliases is a plain list" alt="" coords="5,14,59,42"/>
+<area shape="rect" href="structinput_1_1ConverterBase.html#afaf8f4c5dce553b009da3042010b64fe" title=" " alt="" coords="107,5,265,50"/>
+<area shape="poly" title=" " alt="" coords="59,25,93,27,88,29,60,30"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a3f01bfcba6af85625fc14322fcfdc814" name="a3f01bfcba6af85625fc14322fcfdc814"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3f01bfcba6af85625fc14322fcfdc814">&#9670;&#160;</a></span>TEST() <span class="overload">[1/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f01bfcba6af85625fc14322fcfdc814">&#9670;&#160;</a></span>TEST() <span class="overload">[6/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -330,7 +643,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="ad80edb0103bb4a95f0ca8eea997943b8" name="ad80edb0103bb4a95f0ca8eea997943b8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad80edb0103bb4a95f0ca8eea997943b8">&#9670;&#160;</a></span>TEST() <span class="overload">[2/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad80edb0103bb4a95f0ca8eea997943b8">&#9670;&#160;</a></span>TEST() <span class="overload">[7/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -353,7 +666,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="a00ea21b8f81455bf8385bda614f2945f" name="a00ea21b8f81455bf8385bda614f2945f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a00ea21b8f81455bf8385bda614f2945f">&#9670;&#160;</a></span>TEST() <span class="overload">[3/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a00ea21b8f81455bf8385bda614f2945f">&#9670;&#160;</a></span>TEST() <span class="overload">[8/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -376,7 +689,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="af4d3eb257a3081ce9b5e072483044a1c" name="af4d3eb257a3081ce9b5e072483044a1c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af4d3eb257a3081ce9b5e072483044a1c">&#9670;&#160;</a></span>TEST() <span class="overload">[4/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af4d3eb257a3081ce9b5e072483044a1c">&#9670;&#160;</a></span>TEST() <span class="overload">[9/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -399,7 +712,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="a17c6b4832d6ccf2f531fa53282b450ce" name="a17c6b4832d6ccf2f531fa53282b450ce"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a17c6b4832d6ccf2f531fa53282b450ce">&#9670;&#160;</a></span>TEST() <span class="overload">[5/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a17c6b4832d6ccf2f531fa53282b450ce">&#9670;&#160;</a></span>TEST() <span class="overload">[10/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -432,7 +745,7 @@ Here is the call graph for this function:</div>
 </div>
 </div>
 <a id="ad088c1b4ad413ef012fe2deeb25db32a" name="ad088c1b4ad413ef012fe2deeb25db32a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad088c1b4ad413ef012fe2deeb25db32a">&#9670;&#160;</a></span>TEST() <span class="overload">[6/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad088c1b4ad413ef012fe2deeb25db32a">&#9670;&#160;</a></span>TEST() <span class="overload">[11/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -455,7 +768,7 @@ Here is the call graph for this function:</div>
 </div>
 </div>
 <a id="a08665de96e335e60119a1c9fe01624e0" name="a08665de96e335e60119a1c9fe01624e0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a08665de96e335e60119a1c9fe01624e0">&#9670;&#160;</a></span>TEST() <span class="overload">[7/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a08665de96e335e60119a1c9fe01624e0">&#9670;&#160;</a></span>TEST() <span class="overload">[12/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -488,7 +801,7 @@ Here is the call graph for this function:</div>
 </div>
 </div>
 <a id="ab61b2dc2ead8b14a356828d3f3cead6c" name="ab61b2dc2ead8b14a356828d3f3cead6c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab61b2dc2ead8b14a356828d3f3cead6c">&#9670;&#160;</a></span>TEST() <span class="overload">[8/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab61b2dc2ead8b14a356828d3f3cead6c">&#9670;&#160;</a></span>TEST() <span class="overload">[13/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -511,7 +824,7 @@ Here is the call graph for this function:</div>
 </div>
 </div>
 <a id="a68646ac7a86d89d610f361b8069e0f63" name="a68646ac7a86d89d610f361b8069e0f63"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a68646ac7a86d89d610f361b8069e0f63">&#9670;&#160;</a></span>TEST() <span class="overload">[9/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a68646ac7a86d89d610f361b8069e0f63">&#9670;&#160;</a></span>TEST() <span class="overload">[14/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -534,7 +847,7 @@ Here is the call graph for this function:</div>
 </div>
 </div>
 <a id="abe16db985c6c2f50e109fdfa98879f9d" name="abe16db985c6c2f50e109fdfa98879f9d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abe16db985c6c2f50e109fdfa98879f9d">&#9670;&#160;</a></span>TEST() <span class="overload">[10/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#abe16db985c6c2f50e109fdfa98879f9d">&#9670;&#160;</a></span>TEST() <span class="overload">[15/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -557,7 +870,7 @@ Here is the call graph for this function:</div>
 </div>
 </div>
 <a id="aa5f9815e3e0ba86a6b2da1f64c039f50" name="aa5f9815e3e0ba86a6b2da1f64c039f50"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa5f9815e3e0ba86a6b2da1f64c039f50">&#9670;&#160;</a></span>TEST() <span class="overload">[11/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5f9815e3e0ba86a6b2da1f64c039f50">&#9670;&#160;</a></span>TEST() <span class="overload">[16/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -589,8 +902,51 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="ada7494f3ad70edb1692add4e4a660e75" name="ada7494f3ad70edb1692add4e4a660e75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada7494f3ad70edb1692add4e4a660e75">&#9670;&#160;</a></span>TEST() <span class="overload">[17/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestInputKey</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">invalidDoubleSaysWhatIsExpected</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>a value of the wrong type for a double key gets the same message </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testInputParam_8cpp_ada7494f3ad70edb1692add4e4a660e75_cgraph.png" border="0" usemap="#atestInputParam_8cpp_ada7494f3ad70edb1692add4e4a660e75_cgraph" loading="lazy" alt=""/></div>
+<map name="atestInputParam_8cpp_ada7494f3ad70edb1692add4e4a660e75_cgraph" id="atestInputParam_8cpp_ada7494f3ad70edb1692add4e4a660e75_cgraph">
+<area shape="rect" title="a value of the wrong type for a double key gets the same message" alt="" coords="5,69,59,97"/>
+<area shape="rect" href="classinput_1_1InputRegistry.html#a77378aedf0945bea8810f04450fd001a" title="Parses a line from the input file and updates the corresponding key&#39;s value." alt="" coords="107,26,256,71"/>
+<area shape="poly" title=" " alt="" coords="58,75,94,68,90,71,60,79"/>
+<area shape="rect" href="classinput_1_1InputRegistry.html#a738bbfc104779f6822b01848e45e5c08" title=" " alt="" coords="107,96,256,140"/>
+<area shape="poly" title=" " alt="" coords="59,87,94,96,90,98,59,92"/>
+<area shape="rect" href="namespaceinput.html#a138d19fbcd81f2cbd6267b52e9f95ea1" title="check if command array has exactly 3 elements" alt="" coords="316,8,483,36"/>
+<area shape="poly" title=" " alt="" coords="256,37,302,33,297,35,257,42"/>
+<area shape="rect" href="namespaceinput.html#a4b961a077d2eb67f3854b5f827596d69" title="the name under which a key is registered and looked up: lower case, with &quot;_&quot; instead of &quot;&#45;&quot;" alt="" coords="304,61,494,89"/>
+<area shape="poly" title=" " alt="" coords="256,55,291,61,286,62,256,60"/>
+<area shape="rect" href="namespaceinput.html#a8fc649b2b4f96d20ce57f574e388bf8f" title="check if parameter is &quot;=&quot;" alt="" coords="564,5,728,33"/>
+<area shape="poly" title=" " alt="" coords="483,18,551,20,546,21,483,24"/>
+<area shape="rect" href="namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="542,57,750,102"/>
+<area shape="poly" title=" " alt="" coords="495,74,530,77,524,77,495,79"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="acc7c7f87e508d55cf82ccc664c1481b6" name="acc7c7f87e508d55cf82ccc664c1481b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc7c7f87e508d55cf82ccc664c1481b6">&#9670;&#160;</a></span>TEST() <span class="overload">[12/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acc7c7f87e508d55cf82ccc664c1481b6">&#9670;&#160;</a></span>TEST() <span class="overload">[18/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -613,7 +969,7 @@ Here is the call graph for this function:</div>
 </div>
 </div>
 <a id="adbfe727b84d2a5ed2fe22c8c43f9e577" name="adbfe727b84d2a5ed2fe22c8c43f9e577"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adbfe727b84d2a5ed2fe22c8c43f9e577">&#9670;&#160;</a></span>TEST() <span class="overload">[13/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#adbfe727b84d2a5ed2fe22c8c43f9e577">&#9670;&#160;</a></span>TEST() <span class="overload">[19/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -646,7 +1002,7 @@ Here is the call graph for this function:</div>
 </div>
 </div>
 <a id="ae266a0285e927488f95099816593a777" name="ae266a0285e927488f95099816593a777"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae266a0285e927488f95099816593a777">&#9670;&#160;</a></span>TEST() <span class="overload">[14/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae266a0285e927488f95099816593a777">&#9670;&#160;</a></span>TEST() <span class="overload">[20/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -668,8 +1024,255 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="a16c42bcfdc5ba0f865a8a9d833603428" name="a16c42bcfdc5ba0f865a8a9d833603428"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16c42bcfdc5ba0f865a8a9d833603428">&#9670;&#160;</a></span>TEST() <span class="overload">[21/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestInputParam</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">dictionaryConverterDescribesTheValueType</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>the domain of a dictionary names the value type </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testInputParam_8cpp_a16c42bcfdc5ba0f865a8a9d833603428_cgraph.png" border="0" usemap="#atestInputParam_8cpp_a16c42bcfdc5ba0f865a8a9d833603428_cgraph" loading="lazy" alt=""/></div>
+<map name="atestInputParam_8cpp_a16c42bcfdc5ba0f865a8a9d833603428_cgraph" id="atestInputParam_8cpp_a16c42bcfdc5ba0f865a8a9d833603428_cgraph">
+<area shape="rect" title="the domain of a dictionary names the value type" alt="" coords="5,14,59,42"/>
+<area shape="rect" href="structinput_1_1ConverterBase.html#afaf8f4c5dce553b009da3042010b64fe" title=" " alt="" coords="107,5,265,50"/>
+<area shape="poly" title=" " alt="" coords="59,25,93,27,88,29,60,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a0b87ead8eb7b44e3be629c8326fb436d" name="a0b87ead8eb7b44e3be629c8326fb436d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b87ead8eb7b44e3be629c8326fb436d">&#9670;&#160;</a></span>TEST() <span class="overload">[22/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestInputParam</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">dictionaryConverterParsesOtherValueTypes</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>the values of a dictionary are parsed by the converter of the value type, so a dictionary of integers, booleans, strings or enums works as well </p>
+
+</div>
+</div>
+<a id="acb0e194ded9f2e4d095059909cf26119" name="acb0e194ded9f2e4d095059909cf26119"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb0e194ded9f2e4d095059909cf26119">&#9670;&#160;</a></span>TEST() <span class="overload">[23/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestInputParam</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">dictionaryConverterRejectsInvalidValues</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>a value that the converter of the value type rejects makes the whole dictionary invalid </p>
+
+</div>
+</div>
+<a id="ae2e80089d307bdffb7512b45ebfde0ba" name="ae2e80089d307bdffb7512b45ebfde0ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2e80089d307bdffb7512b45ebfde0ba">&#9670;&#160;</a></span>TEST() <span class="overload">[24/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestInputParam</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">mapConverterDescribesItsDomain</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>the domain of the map converter is described for the error message </p>
+
+</div>
+</div>
+<a id="a42d1fefd5be7b90a31865149a0e4a198" name="a42d1fefd5be7b90a31865149a0e4a198"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42d1fefd5be7b90a31865149a0e4a198">&#9670;&#160;</a></span>TEST() <span class="overload">[25/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestInputParam</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">mapConverterParsesKeyValuePairs</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>tests Converter&lt;std::unordered_map&lt;std::string, double&gt;&gt;::tryParse with a valid list of key:value pairs </p>
+
+</div>
+</div>
+<a id="a53b40ac8a89366e927ea1f5139e82d09" name="a53b40ac8a89366e927ea1f5139e82d09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53b40ac8a89366e927ea1f5139e82d09">&#9670;&#160;</a></span>TEST() <span class="overload">[26/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestInputParam</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">mapConverterRejectsMalformedPairs</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>every malformed pair is rejected </p>
+
+</div>
+</div>
+<a id="ad7383ed6be6d112cbfa01bde58421507" name="ad7383ed6be6d112cbfa01bde58421507"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7383ed6be6d112cbfa01bde58421507">&#9670;&#160;</a></span>TEST() <span class="overload">[27/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestInputRegistry</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">dictionaryKeyOfIntegers</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>a key with a dictionary of integers is parsed and described like any other key </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testInputParam_8cpp_ad7383ed6be6d112cbfa01bde58421507_cgraph.png" border="0" usemap="#atestInputParam_8cpp_ad7383ed6be6d112cbfa01bde58421507_cgraph" loading="lazy" alt=""/></div>
+<map name="atestInputParam_8cpp_ad7383ed6be6d112cbfa01bde58421507_cgraph" id="atestInputParam_8cpp_ad7383ed6be6d112cbfa01bde58421507_cgraph">
+<area shape="rect" title="a key with a dictionary of integers is parsed and described like any other key" alt="" coords="5,69,59,97"/>
+<area shape="rect" href="classinput_1_1InputRegistry.html#a77378aedf0945bea8810f04450fd001a" title="Parses a line from the input file and updates the corresponding key&#39;s value." alt="" coords="107,26,256,71"/>
+<area shape="poly" title=" " alt="" coords="58,75,94,68,90,71,60,79"/>
+<area shape="rect" href="classinput_1_1InputRegistry.html#a738bbfc104779f6822b01848e45e5c08" title=" " alt="" coords="107,96,256,140"/>
+<area shape="poly" title=" " alt="" coords="59,87,94,96,90,98,59,92"/>
+<area shape="rect" href="namespaceinput.html#a138d19fbcd81f2cbd6267b52e9f95ea1" title="check if command array has exactly 3 elements" alt="" coords="316,8,483,36"/>
+<area shape="poly" title=" " alt="" coords="256,37,302,33,297,35,257,42"/>
+<area shape="rect" href="namespaceinput.html#a4b961a077d2eb67f3854b5f827596d69" title="the name under which a key is registered and looked up: lower case, with &quot;_&quot; instead of &quot;&#45;&quot;" alt="" coords="304,61,494,89"/>
+<area shape="poly" title=" " alt="" coords="256,55,291,61,286,62,256,60"/>
+<area shape="rect" href="namespaceinput.html#a8fc649b2b4f96d20ce57f574e388bf8f" title="check if parameter is &quot;=&quot;" alt="" coords="564,5,728,33"/>
+<area shape="poly" title=" " alt="" coords="483,18,551,20,546,21,483,24"/>
+<area shape="rect" href="namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="542,57,750,102"/>
+<area shape="poly" title=" " alt="" coords="495,74,530,77,524,77,495,79"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a2028101d3ce719d5c00f2fad76e19aea" name="a2028101d3ce719d5c00f2fad76e19aea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2028101d3ce719d5c00f2fad76e19aea">&#9670;&#160;</a></span>TEST() <span class="overload">[28/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestInputRegistry</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">keysAreLookedUpByTheirNormalizedName</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>keys are registered and looked up under their normalized name, so a key declared with dashes is found with "_" and in any case, and a deprecated key is known to the registry and reported when it is used </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testInputParam_8cpp_a2028101d3ce719d5c00f2fad76e19aea_cgraph.png" border="0" usemap="#atestInputParam_8cpp_a2028101d3ce719d5c00f2fad76e19aea_cgraph" loading="lazy" alt=""/></div>
+<map name="atestInputParam_8cpp_a2028101d3ce719d5c00f2fad76e19aea_cgraph" id="atestInputParam_8cpp_a2028101d3ce719d5c00f2fad76e19aea_cgraph">
+<area shape="rect" title="keys are registered and looked up under their normalized name, so a key declared with dashes is found..." alt="" coords="5,187,59,215"/>
+<area shape="rect" href="classinput_1_1InputRegistry.html#abd8aff9cce6287c98d1e914a37a118b0" title="checks whether a key, an alias or a deprecated key is registered" alt="" coords="121,5,270,50"/>
+<area shape="poly" title=" " alt="" coords="35,186,58,126,78,91,105,60,112,56,110,61,109,64,83,94,63,129,40,188"/>
+<area shape="rect" href="classinput_1_1InputRegistry.html#a5f209c864180b9ef029c97dfbf178c11" title="checks whether the key has been set in the input file" alt="" coords="121,75,270,119"/>
+<area shape="poly" title=" " alt="" coords="43,185,70,157,105,129,117,125,113,129,108,134,74,161,48,188"/>
+<area shape="rect" href="classinput_1_1InputRegistry.html#aa29d9117c8a05a87c429a470d797ba25" title="the names of all keys, aliases and deprecated keys" alt="" coords="121,283,270,327"/>
+<area shape="poly" title=" " alt="" coords="45,213,74,241,108,268,117,275,112,276,105,273,70,245,46,218"/>
+<area shape="rect" href="classinput_1_1InputRegistry.html#a77378aedf0945bea8810f04450fd001a" title="Parses a line from the input file and updates the corresponding key&#39;s value." alt="" coords="121,144,270,189"/>
+<area shape="poly" title=" " alt="" coords="58,193,107,183,104,187,61,198"/>
+<area shape="rect" href="classinput_1_1InputRegistry.html#a57ac04983b7018c1dde7f8adb6f7bf58" title="Registers a deprecated input key." alt="" coords="107,213,285,258"/>
+<area shape="poly" title=" " alt="" coords="58,204,94,212,89,215,60,209"/>
+<area shape="rect" href="classinput_1_1InputRegistry.html#a738bbfc104779f6822b01848e45e5c08" title=" " alt="" coords="121,352,270,397"/>
+<area shape="poly" title=" " alt="" coords="38,213,63,273,83,308,109,338,114,344,108,343,105,342,78,311,58,276,37,218"/>
+<area shape="rect" href="namespaceinput.html#a4b961a077d2eb67f3854b5f827596d69" title="the name under which a key is registered and looked up: lower case, with &quot;_&quot; instead of &quot;&#45;&quot;" alt="" coords="335,88,525,116"/>
+<area shape="poly" title=" " alt="" coords="268,48,372,82,367,84,268,53"/>
+<area shape="rect" href="namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="575,80,783,125"/>
+<area shape="poly" title=" " alt="" coords="525,100,562,102,557,103,527,105"/>
+<area shape="poly" title=" " alt="" coords="270,96,322,99,317,101,272,101"/>
+<area shape="poly" title=" " alt="" coords="270,143,364,119,359,122,272,148"/>
+<area shape="rect" href="namespaceinput.html#a138d19fbcd81f2cbd6267b52e9f95ea1" title="check if command array has exactly 3 elements" alt="" coords="346,152,514,180"/>
+<area shape="poly" title=" " alt="" coords="270,164,333,165,328,167,272,169"/>
+<area shape="rect" href="namespaceinput.html#a8fc649b2b4f96d20ce57f574e388bf8f" title="check if parameter is &quot;=&quot;" alt="" coords="597,152,761,180"/>
+<area shape="poly" title=" " alt="" coords="514,164,584,166,579,167,515,169"/>
+<area shape="poly" title=" " alt="" coords="264,211,283,199,298,184,307,170,316,154,331,139,368,121,363,124,335,143,320,158,311,172,302,188,287,203,267,215"/>
+<area shape="rect" href="classinput_1_1DeprecatedInputKey.html#a88a2d6571f80cda6a5ba93e546dd2c03" title="returns the key of the deprecated input key" alt="" coords="333,213,527,258"/>
+<area shape="poly" title=" " alt="" coords="285,233,320,235,315,236,286,238"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a7e1f8ef007314076d876b9b91517ccb7" name="a7e1f8ef007314076d876b9b91517ccb7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7e1f8ef007314076d876b9b91517ccb7">&#9670;&#160;</a></span>TEST() <span class="overload">[15/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e1f8ef007314076d876b9b91517ccb7">&#9670;&#160;</a></span>TEST() <span class="overload">[29/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -702,19 +1305,23 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="59,120,107,130,103,133,60,126"/>
 <area shape="rect" href="classinput_1_1InputRegistry.html#a738bbfc104779f6822b01848e45e5c08" title=" " alt="" coords="121,195,270,239"/>
 <area shape="poly" title=" " alt="" coords="47,130,75,155,108,180,118,187,113,187,105,185,72,160,47,135"/>
-<area shape="rect" href="namespaceinput.html#a138d19fbcd81f2cbd6267b52e9f95ea1" title="check if command array has exactly 3 elements" alt="" coords="352,104,519,132"/>
-<area shape="poly" title=" " alt="" coords="270,136,339,130,334,131,271,141"/>
-<area shape="rect" href="namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="332,156,539,201"/>
-<area shape="poly" title=" " alt="" coords="270,155,319,163,314,163,271,160"/>
-<area shape="rect" href="namespaceinput.html#a8fc649b2b4f96d20ce57f574e388bf8f" title="check if parameter is &quot;=&quot;" alt="" coords="587,104,752,132"/>
-<area shape="poly" title=" " alt="" coords="520,116,574,118,569,119,520,121"/>
+<area shape="rect" href="classinput_1_1InputRegistry.html#aa29d9117c8a05a87c429a470d797ba25" title="the names of all keys, aliases and deprecated keys" alt="" coords="352,5,502,50"/>
+<area shape="poly" title=" " alt="" coords="270,25,340,27,335,29,271,30"/>
+<area shape="rect" href="namespaceinput.html#a138d19fbcd81f2cbd6267b52e9f95ea1" title="check if command array has exactly 3 elements" alt="" coords="344,107,511,135"/>
+<area shape="poly" title=" " alt="" coords="270,136,330,132,325,133,271,142"/>
+<area shape="rect" href="namespaceinput.html#a4b961a077d2eb67f3854b5f827596d69" title="the name under which a key is registered and looked up: lower case, with &quot;_&quot; instead of &quot;&#45;&quot;" alt="" coords="332,160,522,188"/>
+<area shape="poly" title=" " alt="" coords="270,154,319,161,314,162,271,159"/>
+<area shape="rect" href="namespaceinput.html#a8fc649b2b4f96d20ce57f574e388bf8f" title="check if parameter is &quot;=&quot;" alt="" coords="592,104,756,132"/>
+<area shape="poly" title=" " alt="" coords="511,117,579,119,574,120,511,123"/>
+<area shape="rect" href="namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="570,156,778,201"/>
+<area shape="poly" title=" " alt="" coords="523,173,558,176,552,177,523,179"/>
 </map>
 </div>
 
 </div>
 </div>
 <a id="afe2b0fe30f41aa7a1cf3f4c03926d60c" name="afe2b0fe30f41aa7a1cf3f4c03926d60c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afe2b0fe30f41aa7a1cf3f4c03926d60c">&#9670;&#160;</a></span>TEST() <span class="overload">[16/16]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#afe2b0fe30f41aa7a1cf3f4c03926d60c">&#9670;&#160;</a></span>TEST() <span class="overload">[30/30]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -741,12 +1348,14 @@ Here is the call graph for this function:</div>
 <area shape="rect" title="tests that an unknown key throws InputFileException" alt="" coords="5,36,59,64"/>
 <area shape="rect" href="classinput_1_1InputRegistry.html#a77378aedf0945bea8810f04450fd001a" title="Parses a line from the input file and updates the corresponding key&#39;s value." alt="" coords="107,28,256,72"/>
 <area shape="poly" title=" " alt="" coords="59,47,94,48,89,51,60,52"/>
-<area shape="rect" href="namespaceinput.html#a138d19fbcd81f2cbd6267b52e9f95ea1" title="check if command array has exactly 3 elements" alt="" coords="324,5,491,33"/>
-<area shape="poly" title=" " alt="" coords="256,37,311,32,306,33,257,42"/>
-<area shape="rect" href="namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="304,57,511,102"/>
-<area shape="poly" title=" " alt="" coords="257,57,291,64,286,64,256,62"/>
-<area shape="rect" href="namespaceinput.html#a8fc649b2b4f96d20ce57f574e388bf8f" title="check if parameter is &quot;=&quot;" alt="" coords="559,5,724,33"/>
-<area shape="poly" title=" " alt="" coords="492,17,546,19,541,19,492,22"/>
+<area shape="rect" href="namespaceinput.html#a138d19fbcd81f2cbd6267b52e9f95ea1" title="check if command array has exactly 3 elements" alt="" coords="316,8,483,36"/>
+<area shape="poly" title=" " alt="" coords="256,38,303,34,297,35,257,43"/>
+<area shape="rect" href="namespaceinput.html#a4b961a077d2eb67f3854b5f827596d69" title="the name under which a key is registered and looked up: lower case, with &quot;_&quot; instead of &quot;&#45;&quot;" alt="" coords="304,61,494,89"/>
+<area shape="poly" title=" " alt="" coords="256,56,291,62,286,62,256,61"/>
+<area shape="rect" href="namespaceinput.html#a8fc649b2b4f96d20ce57f574e388bf8f" title="check if parameter is &quot;=&quot;" alt="" coords="564,5,728,33"/>
+<area shape="poly" title=" " alt="" coords="483,18,551,20,546,20,483,24"/>
+<area shape="rect" href="namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="542,57,750,102"/>
+<area shape="poly" title=" " alt="" coords="495,74,530,77,524,77,495,79"/>
 </map>
 </div>
 

@@ -1,0 +1,87 @@
+<map id="molsys::SimulationBox::getTotalMass" name="molsys::SimulationBox::getTotalMass">
+<area shape="rect" id="Node000001" title="get the total mass" alt="" coords="782,532,954,576"/>
+<area shape="rect" id="Node000002" href="$classkinetics_1_1ResetKinetics.html#a170999063dbcb29f8b907da1eda13dfb" title="warn once if the total momentum drifts above the threshold" alt="" coords="564,153,734,198"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="844,518,663,201,664,196,849,518"/>
+<area shape="rect" id="Node000009" href="$classkinetics_1_1ResetKinetics.html#a298c9defd41be3c78355d868f8c53509" title="reset the momentum of the system" alt="" coords="564,860,734,904"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="845,587,668,861,663,857,841,591"/>
+<area shape="rect" id="Node000003" href="$testResetKinetics_8cpp.html#af67bd7a42d974f7555b66192d962a8f0" title=" " alt="" coords="380,265,434,293"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="601,208,563,233,517,255,474,269,436,277,432,273,473,264,515,250,560,228,604,204"/>
+<area shape="rect" id="Node000004" href="$testResetKinetics_8cpp.html#af0a9572f5554129ab24a195a2b43ca83" title=" " alt="" coords="380,5,434,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="619,141,574,93,545,69,515,48,473,32,435,24,433,19,475,27,517,43,549,64,577,89,624,140"/>
+<area shape="rect" id="Node000005" href="$testResetKinetics_8cpp.html#a95d921941406b3a942570e027692c1b9" title=" " alt="" coords="380,57,434,85"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="600,145,560,122,515,100,473,87,435,78,433,73,474,81,517,95,563,117,605,143"/>
+<area shape="rect" id="Node000006" href="$testResetKinetics_8cpp.html#a143c90300852f4e84691d7ff2b59508d" title=" " alt="" coords="380,109,434,137"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="546,155,435,131,433,126,551,152"/>
+<area shape="rect" id="Node000007" href="$testResetKinetics_8cpp.html#a635e746d9ab3741d4ca41801ccc9246a" title=" " alt="" coords="380,161,434,189"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="546,177,435,177,433,173,550,174"/>
+<area shape="rect" id="Node000008" href="$testResetKinetics_8cpp.html#ab46de011c8358c9c7e472081ab722e57" title=" " alt="" coords="380,213,434,241"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="547,198,436,224,432,219,551,195"/>
+<area shape="poly" id="edge35_Node000009_Node000003" title=" " alt="" coords="642,843,628,722,602,560,585,479,564,406,541,346,514,306,496,294,476,286,435,280,433,276,477,281,499,289,518,303,545,344,569,404,590,478,607,559,633,721,647,845"/>
+<area shape="rect" id="Node000010" href="$classmaxwellBoltzmann_1_1MaxwellBoltzmann.html#a18b36ec148c166a4f3cd11db20ade630" title="generate boltzmann distributed velocities for all atoms in the simulation box" alt="" coords="298,317,516,362"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="629,845,514,584,418,365,419,359,518,582,634,845"/>
+<area shape="rect" id="Node000018" href="$classkinetics_1_1ResetKinetics.html#ad34dc315db058beaf023443414c19dae" title="checks to reset angular momentum" alt="" coords="322,774,492,819"/>
+<area shape="poly" id="edge17_Node000009_Node000018" title=" " alt="" coords="574,854,515,834,482,822,481,817,517,829,579,853"/>
+<area shape="rect" id="Node000020" href="$testResetKinetics_8cpp.html#a9fe794a7fd5abe8c22fafc9857709afc" title=" " alt="" coords="101,455,154,482"/>
+<area shape="poly" id="edge36_Node000009_Node000020" title=" " alt="" coords="620,847,563,773,477,677,426,627,370,578,311,534,249,496,200,479,156,472,153,468,201,474,251,491,314,530,373,574,429,623,481,673,567,770,626,847"/>
+<area shape="rect" id="Node000036" href="$testResetKinetics_8cpp.html#a9612ed5bbaa077442b4fbcd57484d277" title=" " alt="" coords="380,843,434,870"/>
+<area shape="poly" id="edge37_Node000009_Node000036" title=" " alt="" coords="546,873,435,862,433,857,551,870"/>
+<area shape="rect" id="Node000037" href="$testResetKinetics_8cpp.html#adf720a7579c62b9f708cb0818fb79c90" title=" " alt="" coords="380,895,434,922"/>
+<area shape="poly" id="edge38_Node000009_Node000037" title=" " alt="" coords="546,894,435,908,433,903,551,892"/>
+<area shape="rect" id="Node000038" href="$testResetKinetics_8cpp.html#a68c52c588f84419a800a6b093aab3286" title=" " alt="" coords="380,947,434,974"/>
+<area shape="poly" id="edge39_Node000009_Node000038" title=" " alt="" coords="578,912,517,936,435,958,433,953,515,931,583,909"/>
+<area shape="rect" id="Node000039" href="$testResetKinetics_8cpp.html#a23bc36d7e6b26bc95a6c39a1278aef5e" title=" " alt="" coords="380,999,434,1026"/>
+<area shape="poly" id="edge40_Node000009_Node000039" title=" " alt="" coords="616,914,571,955,517,988,474,1004,435,1012,433,1007,473,998,515,983,568,950,612,917"/>
+<area shape="rect" id="Node000040" href="$testResetKinetics_8cpp.html#a36a25ee9ab58b588e9f1631f25208ddc" title=" " alt="" coords="380,1051,434,1078"/>
+<area shape="poly" id="edge41_Node000009_Node000040" title=" " alt="" coords="629,915,584,981,553,1013,517,1040,475,1058,435,1065,433,1060,473,1053,515,1036,549,1009,580,978,625,919"/>
+<area shape="rect" id="Node000041" href="$testResetKinetics_8cpp.html#af88dbe6ca78dee606288cc16ec2cb1ee" title=" " alt="" coords="380,1103,434,1130"/>
+<area shape="poly" id="edge42_Node000009_Node000041" title=" " alt="" coords="636,917,619,960,593,1007,559,1053,518,1092,497,1103,475,1111,435,1118,433,1113,474,1106,495,1098,514,1088,555,1050,589,1004,614,958,633,921"/>
+<area shape="rect" id="Node000042" href="$testResetKinetics_8cpp.html#af20a68a04b7b44bd34d56defefd6af4a" title=" " alt="" coords="380,1155,434,1182"/>
+<area shape="poly" id="edge43_Node000009_Node000042" title=" " alt="" coords="641,917,627,971,602,1032,566,1092,543,1120,518,1144,498,1156,476,1164,435,1171,433,1165,474,1159,495,1151,514,1140,540,1116,562,1089,597,1029,622,969,638,921"/>
+<area shape="rect" id="Node000011" href="$testMaxwellBoltzmann_8cpp.html#ae5d279e3c53416174686c7d7e25b0da4" title=" " alt="" coords="101,91,154,118"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="298,308,296,306,280,284,272,261,272,217,271,174,264,153,248,133,227,119,202,111,156,105,153,101,203,105,229,114,251,129,268,151,276,173,277,217,278,260,284,282,300,303,303,307"/>
+<area shape="rect" id="Node000012" href="$testMaxwellBoltzmann_8cpp.html#abf087284517407e7b36fad4c5731c165" title=" " alt="" coords="101,143,154,170"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="298,308,296,306,283,291,276,275,272,243,267,213,260,199,248,185,226,172,202,164,156,158,153,153,203,158,228,167,251,181,265,196,272,212,277,243,281,273,288,288,300,303,303,307"/>
+<area shape="rect" id="Node000013" href="$testMaxwellBoltzmann_8cpp.html#a8d42ba56679bbc7e94d09a8fdfc001be" title=" " alt="" coords="101,195,154,222"/>
+<area shape="poly" id="edge12_Node000010_Node000013" title=" " alt="" coords="302,310,296,307,280,289,272,270,264,253,248,237,225,226,201,218,156,211,153,207,202,213,227,221,251,233,268,250,276,268,284,286,299,302,307,308"/>
+<area shape="rect" id="Node000014" href="$testMaxwellBoltzmann_8cpp.html#a80f92f11299c5554eb495ec09bba00e1" title=" " alt="" coords="101,247,154,274"/>
+<area shape="poly" id="edge13_Node000010_Node000014" title=" " alt="" coords="316,313,297,307,249,290,156,267,153,263,250,285,299,302,321,310"/>
+<area shape="rect" id="Node000015" href="$testMaxwellBoltzmann_8cpp.html#a86218b36b32af867abee6bd2f7e9d9c4" title=" " alt="" coords="101,299,154,326"/>
+<area shape="poly" id="edge14_Node000010_Node000015" title=" " alt="" coords="281,329,156,317,153,313,285,326"/>
+<area shape="rect" id="Node000016" href="$testMaxwellBoltzmann_8cpp.html#a0f5bdfd8c4a714e15bf86130696ccb95" title=" " alt="" coords="101,351,154,378"/>
+<area shape="poly" id="edge15_Node000010_Node000016" title=" " alt="" coords="281,352,156,364,153,360,284,348"/>
+<area shape="rect" id="Node000017" href="$testMaxwellBoltzmann_8cpp.html#a9aefdecab1219b23ba4fbf35c2a27b76" title=" " alt="" coords="101,403,154,430"/>
+<area shape="poly" id="edge16_Node000010_Node000017" title=" " alt="" coords="324,369,250,392,156,414,153,410,249,387,327,365"/>
+<area shape="rect" id="Node000019" href="$classengine_1_1RingPolymerQMMDEngine.html#abf2a1b83ebf163c6eec06c0a99883815" title="Takes one step in a ring polymer QM MD simulation." alt="" coords="5,506,250,551"/>
+<area shape="poly" id="edge18_Node000018_Node000019" title=" " alt="" coords="381,761,307,645,271,593,248,565,231,554,229,549,251,561,275,589,311,642,386,760"/>
+<area shape="poly" id="edge19_Node000018_Node000020" title=" " alt="" coords="379,761,338,698,295,622,283,584,278,552,270,524,262,510,248,496,226,482,202,475,156,469,153,465,203,469,228,478,251,492,266,507,275,521,283,551,288,583,300,619,342,696,384,761"/>
+<area shape="rect" id="Node000021" href="$testResetKinetics_8cpp.html#ac9e4b727240d3efa900b63ed69610a86" title=" " alt="" coords="101,575,154,602"/>
+<area shape="poly" id="edge20_Node000018_Node000021" title=" " alt="" coords="382,761,359,727,328,688,291,649,248,617,225,606,200,599,156,592,153,587,201,594,227,602,251,613,294,645,332,684,364,724,388,761"/>
+<area shape="rect" id="Node000022" href="$testResetKinetics_8cpp.html#a2f6a6502c97189ccc4c50ade23a57d82" title=" " alt="" coords="101,627,154,654"/>
+<area shape="poly" id="edge21_Node000018_Node000022" title=" " alt="" coords="372,764,318,715,284,690,249,670,199,653,156,645,153,640,201,648,251,665,287,686,321,711,377,763"/>
+<area shape="rect" id="Node000023" href="$testResetKinetics_8cpp.html#adae4da4d91c0e616958ed0958418d501" title=" " alt="" coords="101,679,154,706"/>
+<area shape="poly" id="edge22_Node000018_Node000023" title=" " alt="" coords="350,767,302,744,249,722,199,708,156,699,154,694,200,703,251,717,305,739,355,765"/>
+<area shape="rect" id="Node000024" href="$testResetKinetics_8cpp.html#a77cf952920d5173e22f87590c63b376e" title=" " alt="" coords="101,731,154,758"/>
+<area shape="poly" id="edge23_Node000018_Node000024" title=" " alt="" coords="305,780,155,752,154,747,309,776"/>
+<area shape="rect" id="Node000025" href="$testResetKinetics_8cpp.html#a3d82952ac51149267a8f2f02aabc8922" title=" " alt="" coords="101,783,154,810"/>
+<area shape="poly" id="edge24_Node000018_Node000025" title=" " alt="" coords="305,798,156,799,153,794,309,795"/>
+<area shape="rect" id="Node000026" href="$testResetKinetics_8cpp.html#a2bd816d6ddcd15ef4790d40f51d1b119" title=" " alt="" coords="101,835,154,862"/>
+<area shape="poly" id="edge25_Node000018_Node000026" title=" " alt="" coords="305,817,156,846,153,841,308,813"/>
+<area shape="rect" id="Node000027" href="$testResetKinetics_8cpp.html#a8a89e20ab4fdad80122a07d1564e2bc9" title=" " alt="" coords="101,887,154,914"/>
+<area shape="poly" id="edge26_Node000018_Node000027" title=" " alt="" coords="307,827,299,833,285,844,276,855,266,866,251,876,201,894,156,901,153,896,200,888,248,871,263,862,272,851,281,840,296,829,310,824"/>
+<area shape="rect" id="Node000028" href="$testResetKinetics_8cpp.html#a6a33f2f929e6132e9a642fc0224e996d" title=" " alt="" coords="101,939,154,966"/>
+<area shape="poly" id="edge27_Node000018_Node000028" title=" " alt="" coords="307,825,299,833,289,844,283,856,277,880,270,904,263,916,251,928,228,941,202,950,156,955,153,951,201,944,226,937,248,924,259,913,265,902,272,878,278,854,285,841,296,829,310,821"/>
+<area shape="rect" id="Node000029" href="$testResetKinetics_8cpp.html#a203e1a82083ccba8e68b3e72ff3b63a2" title=" " alt="" coords="101,991,154,1018"/>
+<area shape="poly" id="edge28_Node000018_Node000029" title=" " alt="" coords="307,824,300,833,286,851,279,869,277,906,274,943,267,962,251,980,229,995,203,1003,156,1008,153,1003,202,998,227,990,248,976,262,959,269,942,272,905,274,867,281,848,296,829,311,820"/>
+<area shape="rect" id="Node000030" href="$testResetKinetics_8cpp.html#a0c29b3e622f5ebd51c436f9b72aaf7c3" title=" " alt="" coords="101,1043,154,1070"/>
+<area shape="poly" id="edge29_Node000018_Node000030" title=" " alt="" coords="307,823,300,833,283,857,276,882,275,906,277,931,280,957,278,982,270,1007,252,1032,229,1047,204,1056,156,1061,153,1056,202,1051,227,1042,248,1028,265,1005,273,981,274,957,272,932,270,907,271,881,278,855,296,829,311,819"/>
+<area shape="rect" id="Node000031" href="$testResetKinetics_8cpp.html#a38f2d750d39e716b73bdcf84f3ed94a9" title=" " alt="" coords="101,1095,154,1122"/>
+<area shape="poly" id="edge30_Node000018_Node000031" title=" " alt="" coords="307,823,300,833,280,864,272,895,273,926,278,957,282,989,283,1021,274,1052,252,1084,229,1099,204,1108,156,1113,153,1108,203,1103,227,1095,248,1080,269,1050,277,1020,277,989,272,958,268,927,267,894,275,862,296,829,310,819"/>
+<area shape="rect" id="Node000032" href="$testResetKinetics_8cpp.html#ab72f547b71bae0583378fcbaed0ba995" title=" " alt="" coords="101,1147,154,1174"/>
+<area shape="poly" id="edge31_Node000018_Node000032" title=" " alt="" coords="308,823,300,833,286,852,277,871,269,908,271,946,278,984,285,1021,287,1060,277,1098,267,1117,252,1136,230,1152,204,1161,156,1165,154,1160,203,1156,227,1147,248,1132,262,1114,272,1096,281,1059,280,1022,273,985,266,947,263,908,271,869,281,849,296,829,311,818"/>
+<area shape="rect" id="Node000033" href="$testResetKinetics_8cpp.html#a9cd975a6ad632cff4b5430559dc43d3d" title=" " alt="" coords="101,1199,154,1226"/>
+<area shape="poly" id="edge32_Node000018_Node000033" title=" " alt="" coords="307,823,300,833,284,855,273,878,267,900,265,922,269,966,278,1010,288,1054,291,1098,288,1121,281,1143,269,1165,252,1188,230,1204,204,1213,155,1217,154,1212,203,1208,227,1199,248,1184,265,1162,276,1141,283,1120,286,1098,283,1055,273,1011,263,967,260,922,262,899,268,876,279,853,296,829,310,819"/>
+<area shape="rect" id="Node000034" href="$testResetKinetics_8cpp.html#a648e86d68afee17709d382dc5186aa4e" title=" " alt="" coords="101,1251,154,1278"/>
+<area shape="poly" id="edge33_Node000018_Node000034" title=" " alt="" coords="307,823,300,833,282,859,270,884,263,910,261,935,266,986,279,1036,291,1086,295,1137,292,1163,285,1188,271,1214,252,1240,230,1256,204,1265,155,1269,154,1264,203,1260,227,1251,248,1236,267,1211,280,1186,287,1162,290,1137,285,1087,273,1037,261,986,256,935,258,909,265,883,277,856,296,829,310,819"/>
+<area shape="rect" id="Node000035" href="$testManostatRegressions_8cpp.html#a1f756f545c116c48ec8f238211e42f1b" title=" " alt="" coords="93,1303,162,1330"/>
+<area shape="poly" id="edge34_Node000018_Node000035" title=" " alt="" coords="308,822,300,833,280,862,267,891,260,920,258,948,264,1005,279,1062,293,1119,299,1176,296,1205,288,1234,274,1263,252,1292,232,1307,209,1316,163,1322,162,1316,208,1311,229,1302,248,1288,269,1260,283,1232,291,1204,294,1176,288,1120,274,1063,259,1006,252,949,254,919,262,889,275,860,296,829,311,818"/>
+</map>

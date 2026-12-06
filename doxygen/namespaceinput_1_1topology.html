@@ -99,6 +99,10 @@ $(function(){initNavTree('namespaceinput_1_1topology.html','',''); });
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:detail" id="r_detail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceinput_1_1topology_1_1detail.html">detail</a></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:AngleSection" id="r_AngleSection"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1topology_1_1AngleSection.html">AngleSection</a></td></tr>
@@ -117,14 +121,15 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">reads shake section of topology file  <a href="classinput_1_1topology_1_1ShakeSection.html#details">More...</a><br /></td></tr>
 <tr class="memitem:TopologyReader" id="r_TopologyReader"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1topology_1_1TopologyReader.html">TopologyReader</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">reads topology file and sets settings  <a href="classinput_1_1topology_1_1TopologyReader.html#details">More...</a><br /></td></tr>
+<tr class="memitem:TopologyProcessData" id="r_TopologyProcessData"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structinput_1_1topology_1_1TopologyProcessData.html">TopologyProcessData</a></td></tr>
 <tr class="memitem:TopologySection" id="r_TopologySection"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1topology_1_1TopologySection.html">TopologySection</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">base class for reading topology file sections  <a href="classinput_1_1topology_1_1TopologySection.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a3d1f97a3ae5763b555062e9edfb7481e" id="r_a3d1f97a3ae5763b555062e9edfb7481e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d1f97a3ae5763b555062e9edfb7481e">readTopologyFile</a> (<a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;<a class="el" href="namespaceengine.html">engine</a>)</td></tr>
-<tr class="memdesc:a3d1f97a3ae5763b555062e9edfb7481e"><td class="mdescLeft">&#160;</td><td class="mdescRight">wrapper to construct a <a class="el" href="classinput_1_1topology_1_1TopologyReader.html" title="reads topology file and sets settings">TopologyReader</a> and reads topology file  <br /></td></tr>
-<tr class="memitem:ac926c9f9d78ae8899010491cea8465bc" id="r_ac926c9f9d78ae8899010491cea8465bc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac926c9f9d78ae8899010491cea8465bc">isNeeded</a> (const <a class="el" href="structSettings.html">Settings</a> &amp;<a class="el" href="namespacesettings.html">settings</a>)</td></tr>
+<tr class="memitem:af77fae084d0b8a2b7612c5b043baec72" id="r_af77fae084d0b8a2b7612c5b043baec72"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af77fae084d0b8a2b7612c5b043baec72">readTopologyFile</a> (const <a class="el" href="structSettings.html">Settings</a> &amp;settings, <a class="el" href="structinput_1_1topology_1_1TopologyProcessData.html">TopologyProcessData</a> &amp;processData, <a class="el" href="classout_1_1LogOutput.html">out::LogOutput</a> &amp;logOutput)</td></tr>
+<tr class="memdesc:af77fae084d0b8a2b7612c5b043baec72"><td class="mdescLeft">&#160;</td><td class="mdescRight">wrapper to construct a <a class="el" href="classinput_1_1topology_1_1TopologyReader.html" title="reads topology file and sets settings">TopologyReader</a> and reads topology file  <br /></td></tr>
+<tr class="memitem:ac926c9f9d78ae8899010491cea8465bc" id="r_ac926c9f9d78ae8899010491cea8465bc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac926c9f9d78ae8899010491cea8465bc">isNeeded</a> (const <a class="el" href="structSettings.html">Settings</a> &amp;settings)</td></tr>
 <tr class="memdesc:ac926c9f9d78ae8899010491cea8465bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">checks if reading topology file is needed  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -158,24 +163,38 @@ true if force field is activated </dd>
 <dd>
 false </dd></dl>
 <div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespaceinput_1_1topology_ac926c9f9d78ae8899010491cea8465bc_cgraph.png" border="0" usemap="#anamespaceinput_1_1topology_ac926c9f9d78ae8899010491cea8465bc_cgraph" loading="lazy" alt=""/></div>
+<map name="anamespaceinput_1_1topology_ac926c9f9d78ae8899010491cea8465bc_cgraph" id="anamespaceinput_1_1topology_ac926c9f9d78ae8899010491cea8465bc_cgraph">
+<area shape="rect" title="checks if reading topology file is needed" alt="" coords="5,83,193,111"/>
+<area shape="rect" href="classConstraintSettings.html#ac47e85eab6feefc1cfde6309a8106bf3" title="check if any of the constraints algorithms are activated" alt="" coords="253,5,394,50"/>
+<area shape="poly" title=" " alt="" coords="145,80,240,52,236,56,147,85"/>
+<area shape="rect" href="classForceFieldSettings.html#ab97e4733fb1fc394c26a4803b9c4012f" title="Get if the force field is active." alt="" coords="254,75,394,119"/>
+<area shape="poly" title=" " alt="" coords="193,94,241,96,236,98,194,100"/>
+<area shape="rect" href="classConstraintSettings.html#a0928736e9828ef6f913bf1bed6a06cd8" title="check if the shake algorithm is only active for the water model" alt="" coords="241,144,407,189"/>
+<area shape="poly" title=" " alt="" coords="147,109,237,138,232,140,146,114"/>
+</map>
+</div>
+<div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespaceinput_1_1topology_ac926c9f9d78ae8899010491cea8465bc_icgraph.png" border="0" usemap="#anamespaceinput_1_1topology_ac926c9f9d78ae8899010491cea8465bc_icgraph" loading="lazy" alt=""/></div>
 <map name="anamespaceinput_1_1topology_ac926c9f9d78ae8899010491cea8465bc_icgraph" id="anamespaceinput_1_1topology_ac926c9f9d78ae8899010491cea8465bc_icgraph">
 <area shape="rect" title="checks if reading topology file is needed" alt="" coords="1038,137,1225,165"/>
-<area shape="rect" href="namespaceinput_1_1topology.html#a3d1f97a3ae5763b555062e9edfb7481e" title="wrapper to construct a TopologyReader and reads topology file" alt="" coords="754,111,990,138"/>
+<area shape="rect" href="namespaceinput_1_1topology.html#af77fae084d0b8a2b7612c5b043baec72" title="wrapper to construct a TopologyReader and reads topology file" alt="" coords="754,111,990,138"/>
 <area shape="poly" title=" " alt="" coords="1020,140,990,139,991,134,1025,140"/>
 <area shape="rect" href="testTopologyReader_8cpp.html#a296aee9941b8ce524aac5cdc033f0a3d" title="tests isNeeded function" alt="" coords="838,163,906,190"/>
 <area shape="poly" title=" " alt="" coords="1025,162,907,176,906,171,1020,162"/>
-<area shape="rect" href="namespacesetup.html#afb4fb0d7907525c8cfa2b33d8affe25a" title="reads all the files needed for the simulation" alt="" coords="556,32,680,60"/>
+<area shape="rect" href="namespacesetup.html#ad7128b8de46c29039879eae69bdbe7be" title="reads all the files needed for the simulation" alt="" coords="556,32,680,60"/>
 <area shape="poly" title=" " alt="" coords="808,106,705,75,666,63,667,58,706,70,813,106"/>
-<area shape="rect" href="namespacebenchInputReaders.html#a2b22fa7b51c3adbf281069cdc81de4e1" title=" " alt="" coords="530,84,706,112"/>
+<area shape="rect" href="namespacebenchInputReaders.html#a83d250cbbc9d19bb61dd8f7c7be85754" title=" " alt="" coords="530,84,706,112"/>
 <area shape="poly" title=" " alt="" coords="735,110,706,110,706,104,740,110"/>
 <area shape="rect" href="testTopologyReader_8cpp.html#ab4f9be3b737d29e85f2f5fdea4a0752d" title="tests reading a topology file" alt="" coords="584,136,652,164"/>
 <area shape="poly" title=" " alt="" coords="735,138,653,149,652,144,741,138"/>
 <area shape="rect" href="testTopologyReader_8cpp.html#a862f69f732782622a8993b25e3d1a0d2" title="tests the readTopologyFile function" alt="" coords="584,188,652,216"/>
 <area shape="poly" title=" " alt="" coords="783,142,755,154,731,165,707,178,653,196,652,190,705,173,728,160,753,149,778,143"/>
-<area shape="rect" href="namespacesetup.html#ace373bc8dbf231fe39d4c21a1e0d4e26" title="setup the engine" alt="" coords="292,32,482,60"/>
+<area shape="rect" href="namespacesetup.html#a153b29e264661ea2352c63d5b3f4dd43" title="setup the engine" alt="" coords="292,32,482,60"/>
 <area shape="poly" title=" " alt="" coords="538,46,483,48,483,43,543,45"/>
 <area shape="rect" href="classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="108,32,244,60"/>
 <area shape="poly" title=" " alt="" coords="274,47,245,48,244,43,279,45"/>
@@ -190,8 +209,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a3d1f97a3ae5763b555062e9edfb7481e" name="a3d1f97a3ae5763b555062e9edfb7481e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3d1f97a3ae5763b555062e9edfb7481e">&#9670;&#160;</a></span>readTopologyFile()</h2>
+<a id="af77fae084d0b8a2b7612c5b043baec72" name="af77fae084d0b8a2b7612c5b043baec72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af77fae084d0b8a2b7612c5b043baec72">&#9670;&#160;</a></span>readTopologyFile()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -199,8 +218,17 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">void input::topology::readTopologyFile </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="structSettings.html">Settings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="structinput_1_1topology_1_1TopologyProcessData.html">TopologyProcessData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>processData</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classout_1_1LogOutput.html">out::LogOutput</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>logOutput</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -208,49 +236,64 @@ Here is the caller graph for this function:</div>
 <p>wrapper to construct a <a class="el" href="classinput_1_1topology_1_1TopologyReader.html" title="reads topology file and sets settings">TopologyReader</a> and reads topology file </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">engine</td><td></td></tr>
+    <tr><td class="paramname">settings</td><td>Reference to the <a class="el" href="structSettings.html" title="Settings class that holds various simulation settings.">Settings</a> object containing all the necessary configuration for the simulation, including file paths and force field settings. </td></tr>
+    <tr><td class="paramname">processData</td><td>Reference to the <a class="el" href="structinput_1_1topology_1_1TopologyProcessData.html">TopologyProcessData</a> object that holds the simulation box, constraints, and force field information. </td></tr>
+    <tr><td class="paramname">logOutput</td><td>Reference to the LogOutput object for logging messages. </td></tr>
   </table>
   </dd>
 </dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="namespaceinput_1_1topology_a3d1f97a3ae5763b555062e9edfb7481e_cgraph.png" border="0" usemap="#anamespaceinput_1_1topology_a3d1f97a3ae5763b555062e9edfb7481e_cgraph" loading="lazy" alt=""/></div>
-<map name="anamespaceinput_1_1topology_a3d1f97a3ae5763b555062e9edfb7481e_cgraph" id="anamespaceinput_1_1topology_a3d1f97a3ae5763b555062e9edfb7481e_cgraph">
-<area shape="rect" title="wrapper to construct a TopologyReader and reads topology file" alt="" coords="5,83,242,111"/>
-<area shape="rect" href="namespaceinput_1_1topology.html#ac926c9f9d78ae8899010491cea8465bc" title="checks if reading topology file is needed" alt="" coords="290,23,477,51"/>
-<area shape="poly" title=" " alt="" coords="186,80,307,53,303,56,187,85"/>
-<area shape="rect" href="classinput_1_1topology_1_1TopologyReader.html#a034670481fb19048b1a96a26113a86c0" title="reads topology file" alt="" coords="291,75,476,119"/>
-<area shape="poly" title=" " alt="" coords="242,94,278,96,273,98,243,100"/>
-<area shape="rect" href="classout_1_1StdoutOutput.html#acd46fc539215f2385239c069524ace71" title="write a message to the stdout to inform about the start of reading a file" alt="" coords="311,152,456,197"/>
-<area shape="poly" title=" " alt="" coords="173,109,299,147,294,150,172,114"/>
-<area shape="rect" href="classinput_1_1topology_1_1TopologyReader.html#a6a3d2ffb6d4b189f01cb7b272eb9410e" title="determines which section of the topology file the header line belongs to" alt="" coords="530,5,720,50"/>
-<area shape="poly" title=" " alt="" coords="463,72,527,56,533,54,464,77"/>
-<area shape="rect" href="namespaceutilities.html#abbd684a64c3b01b9a51b4fb24c072d8c" title="Removes comments from a line." alt="" coords="525,74,724,102"/>
-<area shape="poly" title=" " alt="" coords="476,91,512,92,507,93,476,96"/>
-<area shape="rect" href="namespaceutilities.html#a23accba60faf312a7eaf6df031135304" title="Splits a string into a vector of strings at every whitespace." alt="" coords="552,126,697,154"/>
-<area shape="poly" title=" " alt="" coords="476,111,540,124,535,124,476,116"/>
-<area shape="rect" href="namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="772,5,980,50"/>
-<area shape="poly" title=" " alt="" coords="720,25,760,27,754,28,721,30"/>
-<area shape="rect" href="namespaceout.html#ae21e45a9e56a9f34636a6df12ee3e2f2" title="Message to inform about reading a file." alt="" coords="556,178,693,206"/>
-<area shape="poly" title=" " alt="" coords="456,177,543,186,538,186,456,182"/>
+<div class="center"><img src="namespaceinput_1_1topology_af77fae084d0b8a2b7612c5b043baec72_cgraph.png" border="0" usemap="#anamespaceinput_1_1topology_af77fae084d0b8a2b7612c5b043baec72_cgraph" loading="lazy" alt=""/></div>
+<map name="anamespaceinput_1_1topology_af77fae084d0b8a2b7612c5b043baec72_cgraph" id="anamespaceinput_1_1topology_af77fae084d0b8a2b7612c5b043baec72_cgraph">
+<area shape="rect" title="wrapper to construct a TopologyReader and reads topology file" alt="" coords="5,364,242,392"/>
+<area shape="rect" href="namespaceinput_1_1topology.html#ac926c9f9d78ae8899010491cea8465bc" title="checks if reading topology file is needed" alt="" coords="292,118,479,146"/>
+<area shape="poly" title=" " alt="" coords="138,362,356,155,360,158,142,366"/>
+<area shape="rect" href="classinput_1_1topology_1_1TopologyReader.html#a5d829d782dbb7d38099ab8dd8d133604" title="reads topology file" alt="" coords="293,300,478,345"/>
+<area shape="poly" title=" " alt="" coords="191,361,281,344,276,347,193,366"/>
+<area shape="rect" href="classout_1_1LogOutput.html#a0c355f18e511c007ef9ff89a09a429a8" title="write a message to inform about starting to read a file" alt="" coords="290,394,481,422"/>
+<area shape="poly" title=" " alt="" coords="242,389,277,395,271,396,243,394"/>
+<area shape="rect" href="classout_1_1StdoutOutput.html#acd46fc539215f2385239c069524ace71" title="write a message to the stdout to inform about the start of reading a file" alt="" coords="313,445,458,490"/>
+<area shape="poly" title=" " alt="" coords="167,390,306,438,301,441,166,395"/>
+<area shape="rect" href="classConstraintSettings.html#ac47e85eab6feefc1cfde6309a8106bf3" title="check if any of the constraints algorithms are activated" alt="" coords="558,5,699,50"/>
+<area shape="poly" title=" " alt="" coords="412,115,528,60,548,54,543,57,530,65,415,120"/>
+<area shape="rect" href="classForceFieldSettings.html#ab97e4733fb1fc394c26a4803b9c4012f" title="Get if the force field is active." alt="" coords="558,75,699,119"/>
+<area shape="poly" title=" " alt="" coords="478,116,546,108,541,110,480,121"/>
+<area shape="rect" href="classConstraintSettings.html#a0928736e9828ef6f913bf1bed6a06cd8" title="check if the shake algorithm is only active for the water model" alt="" coords="546,144,712,189"/>
+<area shape="poly" title=" " alt="" coords="479,142,532,152,527,153,480,148"/>
+<area shape="rect" href="classinput_1_1topology_1_1TopologyReader.html#a6a3d2ffb6d4b189f01cb7b272eb9410e" title="determines which section of the topology file the header line belongs to" alt="" coords="534,213,724,258"/>
+<area shape="poly" title=" " alt="" coords="448,297,528,268,551,263,546,264,530,273,450,302"/>
+<area shape="rect" href="namespaceutilities.html#abbd684a64c3b01b9a51b4fb24c072d8c" title="Removes comments from a line." alt="" coords="529,282,728,310"/>
+<area shape="poly" title=" " alt="" coords="477,310,516,308,511,309,479,315"/>
+<area shape="rect" href="namespaceutilities.html#a23accba60faf312a7eaf6df031135304" title="Splits a string into a vector of strings at every whitespace." alt="" coords="556,334,701,362"/>
+<area shape="poly" title=" " alt="" coords="478,329,543,338,538,339,478,335"/>
+<area shape="rect" href="namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="776,213,984,258"/>
+<area shape="poly" title=" " alt="" coords="724,233,764,235,758,236,725,238"/>
+<area shape="rect" href="classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="529,385,728,430"/>
+<area shape="poly" title=" " alt="" coords="481,405,516,407,511,408,482,410"/>
+<area shape="rect" href="namespaceout.html#ae21e45a9e56a9f34636a6df12ee3e2f2" title="Message to inform about reading a file." alt="" coords="560,454,697,482"/>
+<area shape="poly" title=" " alt="" coords="445,419,557,449,552,450,444,425"/>
+<area shape="rect" href="classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="798,394,962,422"/>
+<area shape="poly" title=" " alt="" coords="729,405,785,408,779,408,729,410"/>
+<area shape="poly" title=" " alt="" coords="458,465,547,468,541,468,458,470"/>
 </map>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="namespaceinput_1_1topology_a3d1f97a3ae5763b555062e9edfb7481e_icgraph.png" border="0" usemap="#anamespaceinput_1_1topology_a3d1f97a3ae5763b555062e9edfb7481e_icgraph" loading="lazy" alt=""/></div>
-<map name="anamespaceinput_1_1topology_a3d1f97a3ae5763b555062e9edfb7481e_icgraph" id="anamespaceinput_1_1topology_a3d1f97a3ae5763b555062e9edfb7481e_icgraph">
+<div class="center"><img src="namespaceinput_1_1topology_af77fae084d0b8a2b7612c5b043baec72_icgraph.png" border="0" usemap="#anamespaceinput_1_1topology_af77fae084d0b8a2b7612c5b043baec72_icgraph" loading="lazy" alt=""/></div>
+<map name="anamespaceinput_1_1topology_af77fae084d0b8a2b7612c5b043baec72_icgraph" id="anamespaceinput_1_1topology_af77fae084d0b8a2b7612c5b043baec72_icgraph">
 <area shape="rect" title="wrapper to construct a TopologyReader and reads topology file" alt="" coords="754,111,990,138"/>
-<area shape="rect" href="namespacesetup.html#afb4fb0d7907525c8cfa2b33d8affe25a" title="reads all the files needed for the simulation" alt="" coords="556,32,680,60"/>
+<area shape="rect" href="namespacesetup.html#ad7128b8de46c29039879eae69bdbe7be" title="reads all the files needed for the simulation" alt="" coords="556,32,680,60"/>
 <area shape="poly" title=" " alt="" coords="808,106,705,75,666,63,667,58,706,70,813,106"/>
-<area shape="rect" href="namespacebenchInputReaders.html#a2b22fa7b51c3adbf281069cdc81de4e1" title=" " alt="" coords="530,84,706,112"/>
+<area shape="rect" href="namespacebenchInputReaders.html#a83d250cbbc9d19bb61dd8f7c7be85754" title=" " alt="" coords="530,84,706,112"/>
 <area shape="poly" title=" " alt="" coords="735,110,706,110,706,104,740,110"/>
 <area shape="rect" href="testTopologyReader_8cpp.html#ab4f9be3b737d29e85f2f5fdea4a0752d" title="tests reading a topology file" alt="" coords="584,136,652,164"/>
 <area shape="poly" title=" " alt="" coords="735,138,653,149,652,144,741,138"/>
 <area shape="rect" href="testTopologyReader_8cpp.html#a862f69f732782622a8993b25e3d1a0d2" title="tests the readTopologyFile function" alt="" coords="584,188,652,216"/>
 <area shape="poly" title=" " alt="" coords="812,143,653,194,652,189,807,144"/>
-<area shape="rect" href="namespacesetup.html#ace373bc8dbf231fe39d4c21a1e0d4e26" title="setup the engine" alt="" coords="292,32,482,60"/>
+<area shape="rect" href="namespacesetup.html#a153b29e264661ea2352c63d5b3f4dd43" title="setup the engine" alt="" coords="292,32,482,60"/>
 <area shape="poly" title=" " alt="" coords="538,46,483,48,483,43,543,45"/>
 <area shape="rect" href="classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="108,32,244,60"/>
 <area shape="poly" title=" " alt="" coords="274,47,245,48,244,43,279,45"/>

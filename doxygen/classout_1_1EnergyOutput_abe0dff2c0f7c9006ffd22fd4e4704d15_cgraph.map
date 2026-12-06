@@ -1,0 +1,20 @@
+<map id="out::EnergyOutput::_writeColumnHeader" name="out::EnergyOutput::_writeColumnHeader">
+<area shape="rect" id="Node000001" title="Write the marker (if not yet written) and the column names line." alt="" coords="5,65,164,110"/>
+<area shape="rect" id="Node000002" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="425,5,624,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,62,211,50,312,37,412,31,407,33,313,42,212,56,161,67"/>
+<area shape="rect" id="Node000004" href="$classout_1_1EnergyOutput.html#a5fc828e8067c9903bc0b18793e8b0197" title="Write the PQ energy file marker line once." alt="" coords="221,65,368,110"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="163,85,207,86,203,89,165,90"/>
+<area shape="rect" id="Node000006" href="$namespaceout.html#ae3f4d47ad38246457b3771cd4ec11bc4" title="column names line of the .en file, one token per data column" alt="" coords="212,155,377,183"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="144,108,245,148,240,151,144,113"/>
+<area shape="rect" id="Node000003" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="672,14,837,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="625,25,659,27,654,28,625,30"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="367,66,424,53,419,55,369,71"/>
+<area shape="rect" id="Node000005" href="$namespaceout.html#a29d5c4c44b53499694a600610e658f79" title="first line of the .en file, marks it as a PQ energy file" alt="" coords="443,74,606,102"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="368,85,430,87,425,88,369,90"/>
+<area shape="rect" id="Node000007" href="$namespaceout.html#ae530f2f398358841f96ff3d5aea78013" title="column label with unit, e.g. &quot;E(TOT)[kcal/mol]&quot;" alt="" coords="434,126,615,154"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="377,156,421,153,416,154,378,161"/>
+<area shape="rect" id="Node000008" href="$classout_1_1EnergyColumns.html#ad1ab36dbbaa0cea0b5398657c1f5f514" title="get the active columns" alt="" coords="434,178,615,206"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="377,174,421,181,416,181,377,180"/>
+<area shape="rect" id="Node000009" href="$namespaceout.html#af3c90da056b95356a82f5aa2f9f24905" title="construct header title" alt="" coords="477,230,572,258"/>
+<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="332,181,426,214,465,228,459,228,424,220,331,186"/>
+</map>

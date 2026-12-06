@@ -1,0 +1,12 @@
+<map id="out::ulm::Writer::_getPosition" name="out::ulm::Writer::_getPosition">
+<area shape="rect" id="Node000001" title="current write position" alt="" coords="432,77,563,122"/>
+<area shape="rect" id="Node000002" href="$classout_1_1ulm_1_1Writer.html#af05d871b1d23f1d9a7b86ff7fbfdd86e" title="pad with &#39;#&#39; to the next multiple of ALIGNMENT bytes" alt="" coords="253,46,384,91"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="414,85,384,82,385,77,419,85"/>
+<area shape="rect" id="Node000005" href="$classout_1_1ulm_1_1Writer.html#ae5020e5c43ec27e299e299824e651569" title="append the JSON of one item, register it and flush" alt="" coords="8,111,202,138"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="416,107,203,121,203,116,417,102"/>
+<area shape="rect" id="Node000003" href="$classout_1_1ulm_1_1Writer.html#af850c55f44f590e024e9138d8f40aeb7" title="write a float64 array at the next 8&#45;byte boundary" alt="" coords="5,5,205,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="235,51,168,36,168,31,240,49"/>
+<area shape="rect" id="Node000004" href="$classout_1_1ulm_1_1Writer.html#ad7ddfbd489c1111a9c3b67aad042386c" title="write an int64 array at the next 8&#45;byte boundary" alt="" coords="5,57,205,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="234,70,205,73,205,67,240,69"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="240,89,161,113,160,107,235,90"/>
+</map>

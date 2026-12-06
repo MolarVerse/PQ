@@ -1,6 +1,6 @@
 var virial_8cpp =
 [
-    [ "virial::calculateQMVirial", "namespacevirial.html#afca4152a72f9218bb75edbc7757f73d7", null ],
-    [ "virial::calculateVirial", "namespacevirial.html#ab6e158e7243acca5bab837457f9b817d", null ],
-    [ "virial::intraMolecularVirialCorrection", "namespacevirial.html#a42c6953cdd58c5e5e5c70b567fa741ab", null ]
+    [ "virial::calculateQMVirial", "namespacevirial.html#a13b1d0dcd75ea23761210c6b64553c6a", null ],
+    [ "virial::calculateVirial", "namespacevirial.html#a510c95bb2b7b22e771718d43a4e73dde", null ],
+    [ "virial::intraMolecularVirialCorrection", "namespacevirial.html#a0314f418d50b6eb37d3d46847a5c9a36", null ]
 ];

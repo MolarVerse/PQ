@@ -1,0 +1,15 @@
+<map id="manostat::Manostat::_validateCandidate" name="manostat::Manostat::_validateCandidate">
+<area shape="rect" id="Node000001" title="Scale and validate a candidate cell." alt="" coords="5,140,161,184"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1Box.html#a348937ab1bf7e505dd66aaa2bf951a80" title="get the box angles" alt="" coords="213,5,412,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,137,146,90,175,65,207,44,225,37,221,41,210,48,178,69,149,94,105,141"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1Box.html#a281db8690ac79474b64431301151639c" title=" " alt="" coords="214,57,412,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="120,137,162,114,208,94,230,88,226,91,210,99,164,119,123,141"/>
+<area shape="rect" id="Node000004" href="$classmolsys_1_1Box.html#aa19de96866160c4d63451a06667ce248" title=" " alt="" coords="209,109,417,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="160,149,195,146,191,148,162,154"/>
+<area shape="rect" id="Node000005" href="$classmolsys_1_1Box.html#add893704135fe2ec687897ad14e04ccc" title=" " alt="" coords="223,177,402,205"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="161,169,210,177,205,179,162,174"/>
+<area shape="rect" id="Node000006" href="$namespacelinalg.html#a3c68bcb069b08372c949e4006d9884e5" title=" " alt="" coords="257,229,369,257"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="132,182,210,214,244,226,239,227,208,219,131,187"/>
+<area shape="rect" id="Node000007" href="$classmolsys_1_1Box.html#a54f4931d68be1df1634ac216609f61c8" title=" " alt="" coords="229,281,397,309"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="105,182,151,225,180,247,210,266,227,276,222,275,207,271,177,252,148,229,104,187"/>
+</map>

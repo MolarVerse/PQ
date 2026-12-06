@@ -1,0 +1,10 @@
+<map id="engine::detail::setupMinMaxLearningRate" name="engine::detail::setupMinMaxLearningRate">
+<area shape="rect" id="Node000001" title="setup the min and max learning rate for the learning rate strategy" alt="" coords="5,5,184,50"/>
+<area shape="rect" id="Node000002" href="$classOptimizerSettings.html#a4c293804415c54725bcb6dbcadcd4402" title="returns the max learning rate" alt="" coords="488,5,644,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,21,232,20,440,20,475,23,470,23,440,25,232,25,185,26"/>
+<area shape="rect" id="Node000004" href="$classOptimizerSettings.html#a070fa1abb3424a664e32bca8b57f1f40" title="validates the configured learning&#45;rate bounds" alt="" coords="232,35,440,79"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="184,36,219,42,213,43,184,41"/>
+<area shape="rect" id="Node000003" href="$classOptimizerSettings.html#a3cd9d9b17f946c85e69904626bd47403" title="returns whether the max learning rate has been set" alt="" coords="692,5,907,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="645,25,679,28,674,28,645,30"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="440,41,470,40,475,39,441,46"/>
+</map>

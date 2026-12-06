@@ -1,5 +1,7 @@
 <map id="engine::EngineOutput::writeRingPolymerChargeFile" name="engine::EngineOutput::writeRingPolymerChargeFile">
-<area shape="rect" id="Node000001" title="wrapper for ring polymer charge file output function" alt="" coords="254,5,468,50"/>
-<area shape="rect" id="Node000002" href="$classengine_1_1RingPolymerEngine.html#abffa1714d9c76611fb3c3d926dfce11c" title="writes the ring polymer output files." alt="" coords="5,5,206,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,28,206,30,206,25,241,27"/>
+<area shape="rect" id="Node000001" title="wrapper for ring polymer charge file output function" alt="" coords="502,5,716,50"/>
+<area shape="rect" id="Node000002" href="$classengine_1_1RingPolymerEngine.html#a5b6a07127f43cbfadcabe4f84e3ce536" title="writes the ring polymer output files." alt="" coords="254,5,454,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="484,28,455,30,455,25,489,28"/>
+<area shape="rect" id="Node000003" href="$classengine_1_1RingPolymerEngine.html#a23fcd80efcd7f24ac3a8318f8abbd9cc" title="writes the ring polymer output files using the default time step." alt="" coords="5,5,206,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="236,28,206,30,206,25,241,27"/>
 </map>

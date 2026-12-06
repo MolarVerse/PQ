@@ -1,0 +1,9 @@
+<map id="molsys::SimulationBox::getFlattenedActiveAtomPositionsInAngstrom" name="molsys::SimulationBox::getFlattenedActiveAtomPositionsInAngstrom">
+<area shape="rect" id="Node000001" title="flattens positions of each QM atom into a single vector of doubles" alt="" coords="707,5,955,67"/>
+<area shape="rect" id="Node000002" href="$namespaceQM_1_1detail.html#a78111c9ae6cebd623b38f8e7f2a1a43b" title="get the positions of the atoms in the ASE Atoms object" alt="" coords="481,22,659,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="689,36,660,39,660,34,694,36"/>
+<area shape="rect" id="Node000003" href="$classQM_1_1AseQMRunner.html#a9dcc0c5806d0ba94cd8523f3f35edac4" title="build the ASE Atoms object" alt="" coords="226,14,433,58"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="463,36,433,39,433,34,468,36"/>
+<area shape="rect" id="Node000004" href="$classQM_1_1AseQMRunner.html#af9d9e66accc0922fcd581f5fcac12677" title="run the ASE QM calculation" alt="" coords="5,22,178,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="207,36,178,39,178,34,213,36"/>
+</map>

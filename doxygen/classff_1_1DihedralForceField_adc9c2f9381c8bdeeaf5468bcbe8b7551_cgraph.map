@@ -1,0 +1,9 @@
+<map id="ff::DihedralForceField::calculateEnergyAndForces" name="ff::DihedralForceField::calculateEnergyAndForces">
+<area shape="rect" id="Node000001" title="calculate energy and forces for a single dihedral" alt="" coords="5,65,206,110"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBox.html#ad45116d7d5b1cc61ae0139d96e9479ff" title="applies periodic boundary conditions to a position" alt="" coords="262,5,434,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,62,249,52,245,54,199,67"/>
+<area shape="rect" id="Node000003" href="$namespaceff.html#a80ef19b966c9cf4bb4f615953fb72bb0" title=" " alt="" coords="287,74,409,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="206,85,273,87,268,88,206,90"/>
+<area shape="rect" id="Node000004" href="$classPotentialSettings.html#a2de320360c85aa302206076052cecf94" title="get the Coulomb radius cut off" alt="" coords="254,125,442,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="199,108,243,121,238,121,198,113"/>
+</map>

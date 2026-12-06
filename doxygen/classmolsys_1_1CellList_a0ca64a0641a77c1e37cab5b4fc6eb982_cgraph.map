@@ -1,0 +1,36 @@
+<map id="molsys::CellList::setup" name="molsys::CellList::setup">
+<area shape="rect" id="Node000001" title="setup cell list" alt="" coords="5,221,174,249"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1CellList.html#a96b7bb86e0043ff72c9ecd3ad99988e0" title="add neighbouring cells" alt="" coords="222,53,465,98"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,219,148,165,182,134,220,108,234,102,231,106,223,112,186,138,152,169,104,222"/>
+<area shape="rect" id="Node000010" href="$classmolsys_1_1CellList.html#ae615c8f7dea3bded26a6b89a94201eea" title="check if coulomb cutoff is smaller than half of the largest cell size" alt="" coords="229,122,458,167"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="127,219,221,183,262,171,258,174,223,188,129,223"/>
+<area shape="rect" id="Node000012" href="$classmolsys_1_1CellList.html#a7d99ed472bc81c09166bc9b3399a721e" title="determine cell boundaries" alt="" coords="535,182,734,227"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="173,228,521,208,519,213,174,233"/>
+<area shape="rect" id="Node000013" href="$classmolsys_1_1CellList.html#aa6a03f6c33fe1503b55636d27594b05b" title="determine cell size" alt="" coords="244,242,443,287"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="174,242,230,250,226,252,175,247"/>
+<area shape="rect" id="Node000016" href="$classmolsys_1_1SimulationBox.html#a36dcc6be621cbc1f0bb32ed1fa36f998" title="gets the box angles" alt="" coords="258,312,429,356"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="117,247,166,272,223,297,246,307,240,307,221,302,164,277,117,252"/>
+<area shape="rect" id="Node000017" href="$classmolsys_1_1SimulationBox.html#ab1a8e548ef7a94d6760bd1fdd5d1519a" title="gets the box dimensions" alt="" coords="258,381,429,426"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="102,247,151,305,185,338,223,366,246,380,241,379,220,371,181,342,147,309,100,252"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1CellList.html#a098a451e4a94a1e35246207fd9a2fb11" title="add cell to cell list" alt="" coords="544,5,725,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="462,50,546,35,542,38,464,55"/>
+<area shape="rect" id="Node000004" href="$classmolsys_1_1CellList.html#a2ca6506ec916f0fd0e3bf785107abffb" title="add neighbouring cell pointers to a cell" alt="" coords="513,57,756,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="465,74,500,76,495,78,466,79"/>
+<area shape="rect" id="Node000005" href="$classmolsys_1_1Cell.html#a8f6a283f7ddcf88fc78c398ec93ff4ac" title="adds a neighbour cell to the neighbourCells vector" alt="" coords="804,9,1030,37"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="750,54,831,40,826,42,751,59"/>
+<area shape="rect" id="Node000007" href="$classmolsys_1_1Cell.html#aacc58146e5c8cc7d63cb01665dbd0158" title="returns the cell index" alt="" coords="821,61,1013,89"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="756,75,808,76,803,77,757,80"/>
+<area shape="rect" id="Node000008" href="$classmolsys_1_1CellList.html#a8d22ab012b615cf397d6854f212cddff" title="get linearized cell index" alt="" coords="828,182,1006,227"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="723,99,758,117,773,130,782,143,791,156,806,168,816,176,811,175,803,172,787,159,778,146,769,134,755,121,722,105"/>
+<area shape="rect" id="Node000009" href="$classmolsys_1_1Cell.html#a371217ad01db0ccdb519c7aa884e49d3" title="returns the number of neighbour cells" alt="" coords="818,113,1016,158"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="750,99,806,112,800,113,751,105"/>
+<area shape="rect" id="Node000006" href="$classmolsys_1_1Cell.html#ae86f0c556c5a004794381b1a46766635" title="Construct a new Cell object." alt="" coords="1078,9,1212,37"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1030,21,1065,23,1059,24,1031,26"/>
+<area shape="rect" id="Node000011" href="$namespacelinalg.html#af67e0009a873e919deb36a26f6e20b48" title=" " alt="" coords="588,131,682,158"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="457,142,574,144,569,145,458,147"/>
+<area shape="poly" id="edge12_Node000012_Node000008" title=" " alt="" coords="735,202,815,204,810,205,735,207"/>
+<area shape="rect" id="Node000014" href="$namespacelinalg.html#a3c68bcb069b08372c949e4006d9884e5" title=" " alt="" coords="578,251,691,278"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="443,262,565,264,560,265,444,267"/>
+<area shape="rect" id="Node000015" href="$namespacelinalg.html#a611645469e9530229db93dc9a127428b" title=" " alt="" coords="590,303,680,330"/>
+<area shape="poly" id="edge15_Node000013_Node000015" title=" " alt="" coords="444,280,577,305,572,306,444,285"/>
+</map>

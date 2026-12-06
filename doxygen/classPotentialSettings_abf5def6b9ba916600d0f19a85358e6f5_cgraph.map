@@ -1,0 +1,7 @@
+<map id="PotentialSettings::finalize" name="PotentialSettings::finalize">
+<area shape="rect" id="Node000001" title="Finalize the potential settings based on the job type." alt="" coords="5,36,146,81"/>
+<area shape="rect" id="Node000002" href="$classPotentialSettings.html#a2de320360c85aa302206076052cecf94" title="get the Coulomb radius cut off" alt="" coords="194,5,382,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,46,181,43,176,44,147,51"/>
+<area shape="rect" id="Node000003" href="$jobtype_8cpp.html#a2be2270dbf66397bce9ca34b6e9cba5a" title="Returns true if the jobtype does not use any MM type simulations." alt="" coords="221,74,354,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="146,65,208,76,203,77,146,71"/>
+</map>

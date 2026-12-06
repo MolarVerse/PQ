@@ -1,0 +1,21 @@
+<map id="molsys::Box::wrapPositionIntoBox" name="molsys::Box::wrapPositionIntoBox">
+<area shape="rect" id="Node000001" title=" " alt="" coords="574,92,768,136"/>
+<area shape="rect" id="Node000002" href="$testFrame_8cpp.html#a8b371284faf40a8085f699ae3ccea770" title=" " alt="" coords="404,5,458,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="612,84,525,47,458,27,458,22,527,42,617,84"/>
+<area shape="rect" id="Node000003" href="$classout_1_1AseTrajOutput.html#ab696c7fed2aff17532660f5d3e5e022a" title="append one frame like ase.io.Trajectory.write and flush" alt="" coords="360,57,502,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="557,98,502,92,502,87,562,97"/>
+<area shape="rect" id="Node000006" href="$classout_1_1ExtxyzOutput.html#ab191ccd0a588b66b1ddd1910db6ff534" title="write one frame" alt="" coords="358,126,504,171"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="557,130,505,141,504,135,562,130"/>
+<area shape="rect" id="Node000008" href="$classout_1_1PlainTrajectoryOutput.html#a2b6678a244a6c8b4b22479d2d5592ee0" title="Write xyz file." alt="" coords="336,196,526,240"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="614,143,527,186,498,198,496,192,525,181,609,144"/>
+<area shape="rect" id="Node000004" href="$testAseTrajOutput_8cpp.html#a4f6b070c97e46e577377084fec40ac85" title="errors are reported, not silently ignored" alt="" coords="171,23,224,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="343,65,225,44,225,39,348,62"/>
+<area shape="rect" id="Node000005" href="$testAseTrajOutput_8cpp.html#a625e13db158a9457afc9ee9b32cc51da" title="header, offsets, JSON and arrays as ASE writes them, in ASE units" alt="" coords="171,75,224,102"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="342,84,226,90,225,85,347,81"/>
+<area shape="rect" id="Node000007" href="$testExtxyzOutput_8cpp.html#a087e5fb3003737a79401ed3a198d9498" title="one frame in PQ units with cell, step and energy in the comment" alt="" coords="164,135,232,162"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="340,149,233,151,232,146,345,148"/>
+<area shape="rect" id="Node000009" href="$namespacebenchOutputWriters.html#af5c57e4e0d134d416e5335ea8e02b468" title=" " alt="" coords="108,204,288,232"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="318,218,288,220,288,215,323,218"/>
+<area shape="rect" id="Node000010" href="$perfOutputWritersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,204,60,232"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="90,219,60,220,60,215,95,217"/>
+</map>

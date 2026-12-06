@@ -108,9 +108,9 @@ Collaboration diagram for testSettings::Builder&lt; SettingsT &gt;:</div>
 <div class="dyncontent">
 <div class="center"><img src="classtestSettings_1_1Builder__coll__graph.png" border="0" usemap="#atestSettings_1_1Builder_3_01SettingsT_01_4_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="atestSettings_1_1Builder_3_01SettingsT_01_4_coll__map" id="atestSettings_1_1Builder_3_01SettingsT_01_4_coll__map">
-<area shape="rect" title="Collects overrides for one settings struct." alt="" coords="5,151,148,285"/>
+<area shape="rect" title="Collects overrides for one settings struct." alt="" coords="5,151,148,329"/>
 <area shape="rect" title=" " alt="" coords="41,5,112,78"/>
-<area shape="poly" title=" " alt="" coords="78,75,79,134,74,133,76,80"/>
+<area shape="poly" title=" " alt="" coords="77,75,79,134,74,134,76,80"/>
 </map>
 </div>
 <table class="memberdecls">
@@ -124,6 +124,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a9a1268b4d364889563457e294cacef61"><td class="mdescLeft">&#160;</td><td class="mdescRight">change the settings with any callable, for everything that is not a plain setter (activate/deactivate, nested structs)  <br /></td></tr>
 <tr class="memitem:afba71325c5f8d5181127a4f2987ca1e4" id="r_afba71325c5f8d5181127a4f2987ca1e4"><td class="memItemLeft" align="right" valign="top">SettingsT&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afba71325c5f8d5181127a4f2987ca1e4">build</a> () const</td></tr>
 <tr class="memdesc:afba71325c5f8d5181127a4f2987ca1e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">the settings built so far (a copy, the builder can be reused)  <br /></td></tr>
+<tr class="memitem:acd861a3d8d1508fb1119c2a61251a945" id="r_acd861a3d8d1508fb1119c2a61251a945"><td class="memTemplParams" colspan="2">template&lt;typename Class, typename Argument, typename Value&gt; </td></tr>
+<tr class="memitem:acd861a3d8d1508fb1119c2a61251a945 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtestSettings_1_1Builder.html">Builder</a>&lt; SettingsT &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd861a3d8d1508fb1119c2a61251a945">with</a> (void(Class::*setter)(Argument), Value &amp;&amp;value)</td></tr>
+<tr class="memitem:a9a571766ae48f0154a9adf2141d6826f" id="r_a9a571766ae48f0154a9adf2141d6826f"><td class="memTemplParams" colspan="2">template&lt;typename Callable&gt; </td></tr>
+<tr class="memitem:a9a571766ae48f0154a9adf2141d6826f template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtestSettings_1_1Builder.html">Builder</a>&lt; SettingsT &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a571766ae48f0154a9adf2141d6826f">apply</a> (Callable &amp;&amp;callable)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -139,8 +143,8 @@ class testSettings::Builder&lt; SettingsT &gt;</div><p>Collects overrides for on
   </dd>
 </dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a9a1268b4d364889563457e294cacef61" name="a9a1268b4d364889563457e294cacef61"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9a1268b4d364889563457e294cacef61">&#9670;&#160;</a></span>apply()</h2>
+<a id="a9a571766ae48f0154a9adf2141d6826f" name="a9a571766ae48f0154a9adf2141d6826f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a571766ae48f0154a9adf2141d6826f">&#9670;&#160;</a></span>apply() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -148,9 +152,27 @@ class testSettings::Builder&lt; SettingsT &gt;</div><p>Collects overrides for on
 template&lt;typename SettingsT&gt; </div>
 <div class="memtemplate">
 template&lt;typename Callable&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtestSettings_1_1Builder.html">Builder</a>&lt; SettingsT &gt; &amp; <a class="el" href="classtestSettings_1_1Builder.html">testSettings::Builder</a>&lt; SettingsT &gt;::apply </td>
+          <td>(</td>
+          <td class="paramtype">Callable &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>callable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9a1268b4d364889563457e294cacef61" name="a9a1268b4d364889563457e294cacef61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a1268b4d364889563457e294cacef61">&#9670;&#160;</a></span>apply() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename SettingsT&gt; </div>
+<div class="memtemplate">
+template&lt;typename Callable&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classtestSettings_1_1Builder.html">Builder</a> &amp; <a class="el" href="classtestSettings_1_1Builder.html">testSettings::Builder</a>&lt; SettingsT &gt;::apply </td>
@@ -159,11 +181,6 @@ template&lt;typename Callable&gt; </div>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>change the settings with any callable, for everything that is not a plain setter (activate/deactivate, nested structs) </p>
@@ -196,7 +213,7 @@ template&lt;typename SettingsT&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -205,8 +222,8 @@ template&lt;typename SettingsT&gt; </div>
 
 </div>
 </div>
-<a id="a37e003ac82febbbfb8d828b064ef6d0b" name="a37e003ac82febbbfb8d828b064ef6d0b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a37e003ac82febbbfb8d828b064ef6d0b">&#9670;&#160;</a></span>with()</h2>
+<a id="acd861a3d8d1508fb1119c2a61251a945" name="acd861a3d8d1508fb1119c2a61251a945"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd861a3d8d1508fb1119c2a61251a945">&#9670;&#160;</a></span>with() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -214,9 +231,31 @@ template&lt;typename SettingsT&gt; </div>
 template&lt;typename SettingsT&gt; </div>
 <div class="memtemplate">
 template&lt;typename Class, typename Argument, typename Value&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtestSettings_1_1Builder.html">Builder</a>&lt; SettingsT &gt; &amp; <a class="el" href="classtestSettings_1_1Builder.html">testSettings::Builder</a>&lt; SettingsT &gt;::with </td>
+          <td>(</td>
+          <td class="paramtype">void(Class::*</td>          <td class="paramname"><span class="paramname"><em>setter&#160;</em></span>)(Argument), </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Value &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a37e003ac82febbbfb8d828b064ef6d0b" name="a37e003ac82febbbfb8d828b064ef6d0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37e003ac82febbbfb8d828b064ef6d0b">&#9670;&#160;</a></span>with() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename SettingsT&gt; </div>
+<div class="memtemplate">
+template&lt;typename Class, typename Argument, typename Value&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classtestSettings_1_1Builder.html">Builder</a> &amp; <a class="el" href="classtestSettings_1_1Builder.html">testSettings::Builder</a>&lt; SettingsT &gt;::with </td>
@@ -229,11 +268,6 @@ template&lt;typename Class, typename Argument, typename Value&gt; </div>
           <td class="paramtype">Value &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>set one value through its setter </p>

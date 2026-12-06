@@ -1,0 +1,10 @@
+<map id="out::hdf5::writeDataset" name="out::hdf5::writeDataset">
+<area shape="rect" id="Node000001" title="write a fixed string array dataset" alt="" coords="5,31,177,58"/>
+<area shape="rect" id="Node000002" href="$namespaceout_1_1hdf5.html#ad4409cf62840afecf15cf69f011c8f7e" title="throw if an HDF5 call returned an error status" alt="" coords="488,5,613,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,37,472,21,472,26,177,42"/>
+<area shape="rect" id="Node000003" href="$namespaceout_1_1hdf5.html#a57f97cda308a85f9f012d76e805de10a" title="variable&#45;length UTF&#45;8 string type, read as str by h5py" alt="" coords="225,56,421,84"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="177,51,212,57,206,58,177,57"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="387,53,469,37,475,36,388,58"/>
+<area shape="rect" id="Node000004" href="$classout_1_1hdf5_1_1Handle.html#a98f299139d38c28b928b3a62dac058bc" title="the HDF5 identifier" alt="" coords="469,57,631,85"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="421,68,456,71,451,71,421,73"/>
+</map>

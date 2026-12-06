@@ -100,44 +100,89 @@ $(function(){initNavTree('testWaterModelSettings_8cpp.html','',''); });
 <div class="contents">
 <div class="textblock"><code>#include &lt;gtest/gtest.h&gt;</code><br />
 <code>#include &lt;array&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
 <code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 <code>#include &quot;<a class="el" href="referenceSettings_8hpp.html">referenceSettings.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="units_8hpp.html">units.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="waterModelSettings_8hpp.html">waterModelSettings.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for testWaterModelSettings.cpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="testWaterModelSettings_8cpp__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2settings_2testWaterModelSettings_8cpp" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2settings_2testWaterModelSettings_8cpp" id="a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2settings_2testWaterModelSettings_8cpp">
-<area shape="rect" title=" " alt="" coords="157,5,365,67"/>
-<area shape="rect" title=" " alt="" coords="5,115,109,143"/>
-<area shape="poly" title=" " alt="" coords="192,70,102,111,99,106,195,65"/>
-<area shape="rect" title=" " alt="" coords="133,115,189,143"/>
-<area shape="poly" title=" " alt="" coords="226,69,188,106,185,103,230,66"/>
-<area shape="rect" title=" " alt="" coords="213,115,309,143"/>
-<area shape="poly" title=" " alt="" coords="262,65,263,100,259,98,260,70"/>
-<area shape="rect" href="referenceSettings_8hpp.html" title=" " alt="" coords="334,115,498,143"/>
-<area shape="poly" title=" " alt="" coords="313,65,383,107,378,107,312,70"/>
-<area shape="rect" href="waterModelSettings_8hpp.html" title=" " alt="" coords="535,115,715,143"/>
-<area shape="poly" title=" " alt="" coords="366,61,559,110,554,112,366,66"/>
-<area shape="rect" title=" " alt="" coords="276,191,334,218"/>
-<area shape="poly" title=" " alt="" coords="398,142,338,184,336,180,393,144"/>
-<area shape="rect" title=" " alt="" coords="358,191,473,218"/>
-<area shape="poly" title=" " alt="" coords="417,141,418,176,413,174,414,145"/>
-<area shape="rect" title=" " alt="" coords="453,266,576,294"/>
-<area shape="poly" title=" " alt="" coords="598,142,565,165,538,192,525,221,518,252,514,249,520,219,533,189,562,161,593,144"/>
-<area shape="rect" href="waterModels_8hpp.html" title=" " alt="" coords="548,191,729,218"/>
-<area shape="poly" title=" " alt="" coords="629,141,636,177,631,174,626,145"/>
-<area shape="rect" href="setting_8hpp.html" title=" " alt="" coords="791,191,886,218"/>
-<area shape="poly" title=" " alt="" coords="663,141,788,185,783,185,663,146"/>
-<area shape="poly" title=" " alt="" coords="619,218,550,261,549,256,614,220"/>
-<area shape="rect" title=" " alt="" coords="603,266,668,294"/>
-<area shape="poly" title=" " alt="" coords="640,217,639,252,635,249,636,221"/>
-<area shape="rect" title=" " alt="" coords="692,266,814,294"/>
-<area shape="poly" title=" " alt="" coords="826,218,781,258,779,254,821,220"/>
-<area shape="rect" title=" " alt="" coords="838,266,913,294"/>
-<area shape="poly" title=" " alt="" coords="846,217,865,254,860,251,844,221"/>
-<area shape="rect" title=" " alt="" coords="937,266,1028,294"/>
-<area shape="poly" title=" " alt="" coords="865,216,946,259,941,259,863,221"/>
+<area shape="rect" title=" " alt="" coords="848,5,1056,67"/>
+<area shape="rect" title=" " alt="" coords="395,115,498,143"/>
+<area shape="poly" title=" " alt="" coords="845,57,514,117,513,112,850,54"/>
+<area shape="rect" title=" " alt="" coords="523,115,578,143"/>
+<area shape="poly" title=" " alt="" coords="845,60,598,118,594,118,592,114,597,112,849,58"/>
+<area shape="rect" title=" " alt="" coords="369,266,431,294"/>
+<area shape="poly" title=" " alt="" coords="845,61,763,86,677,117,606,152,537,191,432,259,429,255,535,186,603,147,675,113,762,81,850,59"/>
+<area shape="rect" title=" " alt="" coords="1407,266,1481,294"/>
+<area shape="poly" title=" " alt="" coords="1002,65,1130,137,1286,216,1395,261,1389,261,1284,221,1128,142,1002,70"/>
+<area shape="rect" title=" " alt="" coords="1254,115,1351,143"/>
+<area shape="poly" title=" " alt="" coords="1057,62,1242,111,1237,112,1057,67"/>
+<area shape="rect" title=" " alt="" coords="1374,115,1434,143"/>
+<area shape="poly" title=" " alt="" coords="1056,51,1197,77,1362,114,1356,115,1196,82,1056,57"/>
+<area shape="rect" href="referenceSettings_8hpp.html" title=" " alt="" coords="1458,115,1622,143"/>
+<area shape="poly" title=" " alt="" coords="1057,51,1445,112,1440,113,1057,56"/>
+<area shape="rect" href="units_8hpp.html" title=" " alt="" coords="688,115,770,143"/>
+<area shape="poly" title=" " alt="" coords="875,69,777,111,774,106,880,66"/>
+<area shape="rect" href="waterModelSettings_8hpp.html" title=" " alt="" coords="862,115,1042,143"/>
+<area shape="poly" title=" " alt="" coords="953,65,954,101,950,98,950,70"/>
+<area shape="rect" title=" " alt="" coords="1297,191,1412,218"/>
+<area shape="poly" title=" " alt="" coords="1509,142,1402,187,1400,182,1504,144"/>
+<area shape="rect" title=" " alt="" coords="1436,191,1617,218"/>
+<area shape="poly" title=" " alt="" coords="1539,141,1534,177,1530,174,1536,145"/>
+<area shape="rect" title=" " alt="" coords="1641,191,1700,218"/>
+<area shape="poly" title=" " alt="" coords="1564,141,1637,183,1631,183,1563,146"/>
+<area shape="rect" title=" " alt="" coords="1724,191,1838,218"/>
+<area shape="poly" title=" " alt="" coords="1583,141,1726,186,1721,186,1583,146"/>
+<area shape="rect" title=" " alt="" coords="455,266,574,294"/>
+<area shape="poly" title=" " alt="" coords="720,141,684,181,636,221,599,243,561,262,559,257,596,239,633,216,680,177,716,144"/>
+<area shape="rect" title=" " alt="" coords="909,266,1032,294"/>
+<area shape="poly" title=" " alt="" coords="932,142,911,160,894,177,884,197,883,207,886,217,904,239,928,259,922,258,900,243,881,220,878,208,878,196,889,174,908,156,927,144"/>
+<area shape="rect" href="waterModels_8hpp.html" title=" " alt="" coords="896,191,1077,218"/>
+<area shape="poly" title=" " alt="" coords="959,141,976,177,971,176,957,146"/>
+<area shape="rect" href="setting_8hpp.html" title=" " alt="" coords="1101,191,1195,218"/>
+<area shape="poly" title=" " alt="" coords="987,141,1102,185,1096,185,987,146"/>
+<area shape="rect" href="unit__types_8hpp.html" title=" " alt="" coords="704,191,821,218"/>
+<area shape="poly" title=" " alt="" coords="916,144,811,187,809,182,920,142"/>
+<area shape="poly" title=" " alt="" coords="985,217,979,253,975,249,982,221"/>
+<area shape="rect" title=" " alt="" coords="1056,266,1122,294"/>
+<area shape="poly" title=" " alt="" coords="1005,216,1061,257,1056,257,1004,221"/>
+<area shape="poly" title=" " alt="" coords="1196,215,1394,265,1389,266,1195,220"/>
+<area shape="poly" title=" " alt="" coords="1140,217,1111,256,1108,252,1135,220"/>
+<area shape="rect" title=" " alt="" coords="1145,266,1268,294"/>
+<area shape="poly" title=" " alt="" coords="1159,216,1189,255,1184,253,1157,221"/>
+<area shape="rect" title=" " alt="" coords="1292,266,1383,294"/>
+<area shape="poly" title=" " alt="" coords="1182,216,1292,260,1287,260,1181,222"/>
+<area shape="poly" title=" " alt="" coords="701,216,589,239,447,269,445,264,588,233,706,214"/>
+<area shape="poly" title=" " alt="" coords="716,220,574,264,572,259,721,218"/>
+<area shape="rect" title=" " alt="" coords="800,266,885,294"/>
+<area shape="poly" title=" " alt="" coords="777,216,820,256,814,255,776,221"/>
+<area shape="rect" href="staticMatrix_8hpp.html" title=" " alt="" coords="598,266,725,294"/>
+<area shape="poly" title=" " alt="" coords="747,218,693,259,690,255,742,220"/>
+<area shape="rect" title=" " alt="" coords="748,510,854,538"/>
+<area shape="poly" title=" " alt="" coords="766,217,800,496,795,494,762,220"/>
+<area shape="rect" href="staticMatrix3x3_8hpp.html" title=" " alt="" coords="328,342,562,370"/>
+<area shape="poly" title=" " alt="" coords="620,296,499,339,497,334,625,294"/>
+<area shape="rect" href="staticMatrix3x3Class_8hpp.html" title=" " alt="" coords="539,426,725,454"/>
+<area shape="poly" title=" " alt="" coords="661,293,639,412,635,409,657,296"/>
+<area shape="rect" title=" " alt="" coords="436,510,516,538"/>
+<area shape="poly" title=" " alt="" coords="455,367,469,390,478,417,483,458,481,497,477,493,478,458,473,418,464,393,453,372"/>
+<area shape="rect" title=" " alt="" coords="5,418,192,462"/>
+<area shape="poly" title=" " alt="" coords="388,372,206,416,205,411,391,368"/>
+<area shape="rect" title=" " alt="" coords="216,426,291,454"/>
+<area shape="poly" title=" " alt="" coords="417,369,304,420,299,422,297,417,301,415,412,371"/>
+<area shape="poly" title=" " alt="" coords="476,368,591,419,585,420,475,373"/>
+<area shape="rect" title=" " alt="" coords="315,426,463,454"/>
+<area shape="poly" title=" " alt="" coords="438,369,408,415,405,411,434,372"/>
+<area shape="poly" title=" " alt="" coords="609,454,515,505,513,500,604,455"/>
+<area shape="poly" title=" " alt="" coords="660,452,763,504,758,503,658,457"/>
+<area shape="rect" title=" " alt="" coords="540,510,724,538"/>
+<area shape="poly" title=" " alt="" coords="634,453,634,497,630,493,630,456"/>
 </map>
 </div>
 </div><table class="memberdecls">
@@ -154,10 +199,22 @@ Functions</h2></td></tr>
 <tr class="memdesc:afe0eb2cad705dbd6723de33575d827b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">finalize() must add both references when both an intra- and an inter-molecular model are set, even when they differ.  <br /></td></tr>
 <tr class="memitem:a29801c687a6ef18c8d0715da97f55237" id="r_a29801c687a6ef18c8d0715da97f55237"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29801c687a6ef18c8d0715da97f55237">TEST</a> (TestWaterModelSettings, FinalizeAddsNoReferenceWhenNeitherModelSet)</td></tr>
 <tr class="memdesc:a29801c687a6ef18c8d0715da97f55237"><td class="mdescLeft">&#160;</td><td class="mdescRight">finalize() must not add any reference file when neither water model has been set.  <br /></td></tr>
+<tr class="memitem:a02e85a1563718cee68154148d5d77efc" id="r_a02e85a1563718cee68154148d5d77efc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02e85a1563718cee68154148d5d77efc">TEST</a> (TestWaterModelSettings, RigidGeometryIsEmptyIfNoModelIsSet)</td></tr>
+<tr class="memdesc:a02e85a1563718cee68154148d5d77efc"><td class="mdescLeft">&#160;</td><td class="mdescRight">without an intramolecular water model there is no rigid geometry  <br /></td></tr>
+<tr class="memitem:a1eda5126184a8e79aea3124836571cfc" id="r_a1eda5126184a8e79aea3124836571cfc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1eda5126184a8e79aea3124836571cfc">TEST</a> (TestWaterModelSettings, RigidGeometryMatchesTheModels)</td></tr>
+<tr class="memdesc:a1eda5126184a8e79aea3124836571cfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">every rigid model gives its published O-H distance and H-O-H angle  <br /></td></tr>
+<tr class="memitem:a76dc55960117ae0b93918d5852b48d0e" id="r_a76dc55960117ae0b93918d5852b48d0e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a76dc55960117ae0b93918d5852b48d0e">TEST</a> (TestWaterModelSettings, FlexibleModelsHaveNoRigidGeometry)</td></tr>
+<tr class="memdesc:a76dc55960117ae0b93918d5852b48d0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">flexible models have no rigid geometry  <br /></td></tr>
+<tr class="memitem:a1da5180aef52bd3555f8a4e7062d04e5" id="r_a1da5180aef52bd3555f8a4e7062d04e5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1da5180aef52bd3555f8a4e7062d04e5">TEST</a> (TestWaterModelSettings, FinalizeAddsReferenceOfIntraModel)</td></tr>
+<tr class="memdesc:a1da5180aef52bd3555f8a4e7062d04e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">finalize() adds the reference file of the intramolecular model  <br /></td></tr>
+<tr class="memitem:ae38ebbf1940a9034c0725637955cd1ef" id="r_ae38ebbf1940a9034c0725637955cd1ef"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae38ebbf1940a9034c0725637955cd1ef">TEST</a> (TestWaterModelSettings, FinalizeAddsReferenceOfInterModel)</td></tr>
+<tr class="memdesc:ae38ebbf1940a9034c0725637955cd1ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">finalize() adds the reference file of the intermolecular model  <br /></td></tr>
+<tr class="memitem:ad3cbde2ad6ff3d0f4b33a5b67d8421b0" id="r_ad3cbde2ad6ff3d0f4b33a5b67d8421b0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3cbde2ad6ff3d0f4b33a5b67d8421b0">TEST</a> (TestWaterModelSettings, FinalizeCombinesIntraAndInterReferences)</td></tr>
+<tr class="memdesc:ad3cbde2ad6ff3d0f4b33a5b67d8421b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">the same model for both parts adds its reference file only once, and different models add both  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="afe0eb2cad705dbd6723de33575d827b5" name="afe0eb2cad705dbd6723de33575d827b5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afe0eb2cad705dbd6723de33575d827b5">&#9670;&#160;</a></span>TEST() <span class="overload">[1/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#afe0eb2cad705dbd6723de33575d827b5">&#9670;&#160;</a></span>TEST() <span class="overload">[1/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -182,15 +239,17 @@ Here is the call graph for this function:</div>
 <div class="center"><img src="testWaterModelSettings_8cpp_afe0eb2cad705dbd6723de33575d827b5_cgraph.png" border="0" usemap="#atestWaterModelSettings_8cpp_afe0eb2cad705dbd6723de33575d827b5_cgraph" loading="lazy" alt=""/></div>
 <map name="atestWaterModelSettings_8cpp_afe0eb2cad705dbd6723de33575d827b5_cgraph" id="atestWaterModelSettings_8cpp_afe0eb2cad705dbd6723de33575d827b5_cgraph">
 <area shape="rect" title="finalize() must add both references when both an intra&#45; and an inter&#45;molecular model are set,..." alt="" coords="5,14,59,42"/>
-<area shape="rect" href="classReferenceSettings.html#a6c66b4322c21edc9580f70960452b757" title="Retrieves the set of reference file names." alt="" coords="107,5,284,50"/>
+<area shape="rect" href="classWaterModelSettings.html#a5f91e58f8a6bcab77c8e9a53895cb92e" title="Finalize the water model settings by adding references." alt="" coords="107,5,259,50"/>
 <area shape="poly" title=" " alt="" coords="59,25,94,27,89,29,59,30"/>
+<area shape="rect" href="classWaterModelSettings.html#a8147ecd926e6865078e24bde585ff627" title="Add reference file entries for the configured water models." alt="" coords="307,5,459,50"/>
+<area shape="poly" title=" " alt="" coords="259,25,294,28,289,28,260,30"/>
 </map>
 </div>
 
 </div>
 </div>
 <a id="a0c1ec382489b5f4ee4846d797ca6b8b1" name="a0c1ec382489b5f4ee4846d797ca6b8b1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0c1ec382489b5f4ee4846d797ca6b8b1">&#9670;&#160;</a></span>TEST() <span class="overload">[2/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c1ec382489b5f4ee4846d797ca6b8b1">&#9670;&#160;</a></span>TEST() <span class="overload">[2/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -214,16 +273,20 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="testWaterModelSettings_8cpp_a0c1ec382489b5f4ee4846d797ca6b8b1_cgraph.png" border="0" usemap="#atestWaterModelSettings_8cpp_a0c1ec382489b5f4ee4846d797ca6b8b1_cgraph" loading="lazy" alt=""/></div>
 <map name="atestWaterModelSettings_8cpp_a0c1ec382489b5f4ee4846d797ca6b8b1_cgraph" id="atestWaterModelSettings_8cpp_a0c1ec382489b5f4ee4846d797ca6b8b1_cgraph">
-<area shape="rect" title="finalize() must add a reference file for the intermolecular water model even when no intramolecular m..." alt="" coords="5,14,59,42"/>
-<area shape="rect" href="classReferenceSettings.html#a6c66b4322c21edc9580f70960452b757" title="Retrieves the set of reference file names." alt="" coords="107,5,284,50"/>
-<area shape="poly" title=" " alt="" coords="59,25,94,27,89,29,59,30"/>
+<area shape="rect" title="finalize() must add a reference file for the intermolecular water model even when no intramolecular m..." alt="" coords="5,48,59,76"/>
+<area shape="rect" href="classWaterModelSettings.html#a5f91e58f8a6bcab77c8e9a53895cb92e" title="Finalize the water model settings by adding references." alt="" coords="156,5,308,50"/>
+<area shape="poly" title=" " alt="" coords="58,55,142,41,140,46,60,60"/>
+<area shape="rect" href="classWaterModelSettings.html#ac96f4240e2e9cf06d1fa77d1837fb55e" title="returns whether a intermolecular water model is set" alt="" coords="107,75,358,119"/>
+<area shape="poly" title=" " alt="" coords="59,64,93,71,89,74,59,70"/>
+<area shape="rect" href="classWaterModelSettings.html#a8147ecd926e6865078e24bde585ff627" title="Add reference file entries for the configured water models." alt="" coords="406,5,558,50"/>
+<area shape="poly" title=" " alt="" coords="309,25,393,27,388,28,309,30"/>
 </map>
 </div>
 
 </div>
 </div>
 <a id="a6cac4b38dff60f8bec7643b6045ff307" name="a6cac4b38dff60f8bec7643b6045ff307"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6cac4b38dff60f8bec7643b6045ff307">&#9670;&#160;</a></span>TEST() <span class="overload">[3/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cac4b38dff60f8bec7643b6045ff307">&#9670;&#160;</a></span>TEST() <span class="overload">[3/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -247,16 +310,23 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="testWaterModelSettings_8cpp_a6cac4b38dff60f8bec7643b6045ff307_cgraph.png" border="0" usemap="#atestWaterModelSettings_8cpp_a6cac4b38dff60f8bec7643b6045ff307_cgraph" loading="lazy" alt=""/></div>
 <map name="atestWaterModelSettings_8cpp_a6cac4b38dff60f8bec7643b6045ff307_cgraph" id="atestWaterModelSettings_8cpp_a6cac4b38dff60f8bec7643b6045ff307_cgraph">
-<area shape="rect" title="finalize() must add a reference file for the intramolecular water model even when no intermolecular m..." alt="" coords="5,14,59,42"/>
-<area shape="rect" href="classReferenceSettings.html#a6c66b4322c21edc9580f70960452b757" title="Retrieves the set of reference file names." alt="" coords="107,5,284,50"/>
-<area shape="poly" title=" " alt="" coords="59,25,94,27,89,29,59,30"/>
+<area shape="rect" title="finalize() must add a reference file for the intramolecular water model even when no intermolecular m..." alt="" coords="5,74,59,102"/>
+<area shape="rect" href="classWaterModelSettings.html#a5f91e58f8a6bcab77c8e9a53895cb92e" title="Finalize the water model settings by adding references." alt="" coords="141,5,294,50"/>
+<area shape="poly" title=" " alt="" coords="58,77,133,53,130,58,60,82"/>
+<area shape="rect" href="classWaterModelSettings.html#ac96f4240e2e9cf06d1fa77d1837fb55e" title="returns whether a intermolecular water model is set" alt="" coords="376,100,627,145"/>
+<area shape="poly" title=" " alt="" coords="59,87,361,109,360,115,59,92"/>
+<area shape="rect" href="classWaterModelSettings.html#a6a02510f1e1514df9c140b727627f3fe" title="returns whether a water model is set" alt="" coords="107,125,328,170"/>
+<area shape="poly" title=" " alt="" coords="59,93,134,118,130,122,59,99"/>
+<area shape="rect" href="classWaterModelSettings.html#a8147ecd926e6865078e24bde585ff627" title="Add reference file entries for the configured water models." alt="" coords="426,5,578,50"/>
+<area shape="poly" title=" " alt="" coords="294,25,413,27,408,29,295,30"/>
+<area shape="poly" title=" " alt="" coords="328,135,363,135,358,135,329,140"/>
 </map>
 </div>
 
 </div>
 </div>
 <a id="a29801c687a6ef18c8d0715da97f55237" name="a29801c687a6ef18c8d0715da97f55237"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a29801c687a6ef18c8d0715da97f55237">&#9670;&#160;</a></span>TEST() <span class="overload">[4/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a29801c687a6ef18c8d0715da97f55237">&#9670;&#160;</a></span>TEST() <span class="overload">[4/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -281,15 +351,126 @@ Here is the call graph for this function:</div>
 <div class="center"><img src="testWaterModelSettings_8cpp_a29801c687a6ef18c8d0715da97f55237_cgraph.png" border="0" usemap="#atestWaterModelSettings_8cpp_a29801c687a6ef18c8d0715da97f55237_cgraph" loading="lazy" alt=""/></div>
 <map name="atestWaterModelSettings_8cpp_a29801c687a6ef18c8d0715da97f55237_cgraph" id="atestWaterModelSettings_8cpp_a29801c687a6ef18c8d0715da97f55237_cgraph">
 <area shape="rect" title="finalize() must not add any reference file when neither water model has been set." alt="" coords="5,14,59,42"/>
-<area shape="rect" href="classReferenceSettings.html#a6c66b4322c21edc9580f70960452b757" title="Retrieves the set of reference file names." alt="" coords="107,5,284,50"/>
+<area shape="rect" href="classWaterModelSettings.html#a5f91e58f8a6bcab77c8e9a53895cb92e" title="Finalize the water model settings by adding references." alt="" coords="107,5,259,50"/>
 <area shape="poly" title=" " alt="" coords="59,25,94,27,89,29,59,30"/>
+<area shape="rect" href="classWaterModelSettings.html#a8147ecd926e6865078e24bde585ff627" title="Add reference file entries for the configured water models." alt="" coords="307,5,459,50"/>
+<area shape="poly" title=" " alt="" coords="259,25,294,28,289,28,260,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ae38ebbf1940a9034c0725637955cd1ef" name="ae38ebbf1940a9034c0725637955cd1ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae38ebbf1940a9034c0725637955cd1ef">&#9670;&#160;</a></span>TEST() <span class="overload">[5/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestWaterModelSettings</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">FinalizeAddsReferenceOfInterModel</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>finalize() adds the reference file of the intermolecular model </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testWaterModelSettings_8cpp_ae38ebbf1940a9034c0725637955cd1ef_cgraph.png" border="0" usemap="#atestWaterModelSettings_8cpp_ae38ebbf1940a9034c0725637955cd1ef_cgraph" loading="lazy" alt=""/></div>
+<map name="atestWaterModelSettings_8cpp_ae38ebbf1940a9034c0725637955cd1ef_cgraph" id="atestWaterModelSettings_8cpp_ae38ebbf1940a9034c0725637955cd1ef_cgraph">
+<area shape="rect" title="finalize() adds the reference file of the intermolecular model" alt="" coords="5,48,59,76"/>
+<area shape="rect" href="classWaterModelSettings.html#a5f91e58f8a6bcab77c8e9a53895cb92e" title="Finalize the water model settings by adding references." alt="" coords="112,5,264,50"/>
+<area shape="poly" title=" " alt="" coords="58,54,99,46,95,50,60,59"/>
+<area shape="rect" href="structWaterInterModelMeta.html#acad7239964ad80dacb9d6216f1eb9521" title=" " alt="" coords="107,75,269,119"/>
+<area shape="poly" title=" " alt="" coords="59,66,94,74,89,77,59,71"/>
+<area shape="rect" href="classWaterModelSettings.html#a8147ecd926e6865078e24bde585ff627" title="Add reference file entries for the configured water models." alt="" coords="317,5,469,50"/>
+<area shape="poly" title=" " alt="" coords="264,25,304,27,299,28,265,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a1da5180aef52bd3555f8a4e7062d04e5" name="a1da5180aef52bd3555f8a4e7062d04e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1da5180aef52bd3555f8a4e7062d04e5">&#9670;&#160;</a></span>TEST() <span class="overload">[6/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestWaterModelSettings</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">FinalizeAddsReferenceOfIntraModel</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>finalize() adds the reference file of the intramolecular model </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testWaterModelSettings_8cpp_a1da5180aef52bd3555f8a4e7062d04e5_cgraph.png" border="0" usemap="#atestWaterModelSettings_8cpp_a1da5180aef52bd3555f8a4e7062d04e5_cgraph" loading="lazy" alt=""/></div>
+<map name="atestWaterModelSettings_8cpp_a1da5180aef52bd3555f8a4e7062d04e5_cgraph" id="atestWaterModelSettings_8cpp_a1da5180aef52bd3555f8a4e7062d04e5_cgraph">
+<area shape="rect" title="finalize() adds the reference file of the intramolecular model" alt="" coords="5,48,59,76"/>
+<area shape="rect" href="classWaterModelSettings.html#a5f91e58f8a6bcab77c8e9a53895cb92e" title="Finalize the water model settings by adding references." alt="" coords="112,5,264,50"/>
+<area shape="poly" title=" " alt="" coords="58,54,99,46,95,50,60,59"/>
+<area shape="rect" href="structWaterIntraModelMeta.html#aef0b401a0a3436a42158e3b56cdd882d" title=" " alt="" coords="107,75,269,119"/>
+<area shape="poly" title=" " alt="" coords="59,66,94,74,89,77,59,71"/>
+<area shape="rect" href="classWaterModelSettings.html#a8147ecd926e6865078e24bde585ff627" title="Add reference file entries for the configured water models." alt="" coords="317,5,469,50"/>
+<area shape="poly" title=" " alt="" coords="264,25,304,27,299,28,265,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ad3cbde2ad6ff3d0f4b33a5b67d8421b0" name="ad3cbde2ad6ff3d0f4b33a5b67d8421b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3cbde2ad6ff3d0f4b33a5b67d8421b0">&#9670;&#160;</a></span>TEST() <span class="overload">[7/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestWaterModelSettings</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">FinalizeCombinesIntraAndInterReferences</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>the same model for both parts adds its reference file only once, and different models add both </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testWaterModelSettings_8cpp_ad3cbde2ad6ff3d0f4b33a5b67d8421b0_cgraph.png" border="0" usemap="#atestWaterModelSettings_8cpp_ad3cbde2ad6ff3d0f4b33a5b67d8421b0_cgraph" loading="lazy" alt=""/></div>
+<map name="atestWaterModelSettings_8cpp_ad3cbde2ad6ff3d0f4b33a5b67d8421b0_cgraph" id="atestWaterModelSettings_8cpp_ad3cbde2ad6ff3d0f4b33a5b67d8421b0_cgraph">
+<area shape="rect" title="the same model for both parts adds its reference file only once, and different models add both" alt="" coords="5,14,59,42"/>
+<area shape="rect" href="classWaterModelSettings.html#a5f91e58f8a6bcab77c8e9a53895cb92e" title="Finalize the water model settings by adding references." alt="" coords="107,5,259,50"/>
+<area shape="poly" title=" " alt="" coords="59,25,94,27,89,29,59,30"/>
+<area shape="rect" href="classWaterModelSettings.html#a8147ecd926e6865078e24bde585ff627" title="Add reference file entries for the configured water models." alt="" coords="307,5,459,50"/>
+<area shape="poly" title=" " alt="" coords="259,25,294,28,289,28,260,30"/>
 </map>
 </div>
 
 </div>
 </div>
 <a id="a8d1f61c09fbef0384c86eb487eab39b7" name="a8d1f61c09fbef0384c86eb487eab39b7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8d1f61c09fbef0384c86eb487eab39b7">&#9670;&#160;</a></span>TEST() <span class="overload">[5/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d1f61c09fbef0384c86eb487eab39b7">&#9670;&#160;</a></span>TEST() <span class="overload">[8/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -306,11 +487,57 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testWaterModelSettings_8cpp_a8d1f61c09fbef0384c86eb487eab39b7_cgraph.png" border="0" usemap="#atestWaterModelSettings_8cpp_a8d1f61c09fbef0384c86eb487eab39b7_cgraph" loading="lazy" alt=""/></div>
+<map name="atestWaterModelSettings_8cpp_a8d1f61c09fbef0384c86eb487eab39b7_cgraph" id="atestWaterModelSettings_8cpp_a8d1f61c09fbef0384c86eb487eab39b7_cgraph">
+<area shape="rect" title=" " alt="" coords="5,14,59,42"/>
+<area shape="rect" href="classWaterModelSettings.html#ac96f4240e2e9cf06d1fa77d1837fb55e" title="returns whether a intermolecular water model is set" alt="" coords="376,5,627,50"/>
+<area shape="poly" title=" " alt="" coords="59,23,107,20,237,18,363,22,358,23,237,23,107,25,60,28"/>
+<area shape="rect" href="classWaterModelSettings.html#a6a02510f1e1514df9c140b727627f3fe" title="returns whether a water model is set" alt="" coords="107,35,328,79"/>
+<area shape="poly" title=" " alt="" coords="59,29,94,36,89,38,59,34"/>
+<area shape="poly" title=" " alt="" coords="328,43,363,42,358,43,329,48"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a76dc55960117ae0b93918d5852b48d0e" name="a76dc55960117ae0b93918d5852b48d0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76dc55960117ae0b93918d5852b48d0e">&#9670;&#160;</a></span>TEST() <span class="overload">[9/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestWaterModelSettings</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">FlexibleModelsHaveNoRigidGeometry</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>flexible models have no rigid geometry </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testWaterModelSettings_8cpp_a76dc55960117ae0b93918d5852b48d0e_cgraph.png" border="0" usemap="#atestWaterModelSettings_8cpp_a76dc55960117ae0b93918d5852b48d0e_cgraph" loading="lazy" alt=""/></div>
+<map name="atestWaterModelSettings_8cpp_a76dc55960117ae0b93918d5852b48d0e_cgraph" id="atestWaterModelSettings_8cpp_a76dc55960117ae0b93918d5852b48d0e_cgraph">
+<area shape="rect" title="flexible models have no rigid geometry" alt="" coords="5,14,59,42"/>
+<area shape="rect" href="structWaterIntraModelMeta.html#aef0b401a0a3436a42158e3b56cdd882d" title=" " alt="" coords="107,5,269,50"/>
+<area shape="poly" title=" " alt="" coords="59,25,94,27,89,29,60,30"/>
+</map>
+</div>
 
 </div>
 </div>
 <a id="a905486a6afed389e2e682dd0b224919c" name="a905486a6afed389e2e682dd0b224919c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a905486a6afed389e2e682dd0b224919c">&#9670;&#160;</a></span>TEST() <span class="overload">[6/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a905486a6afed389e2e682dd0b224919c">&#9670;&#160;</a></span>TEST() <span class="overload">[10/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -341,7 +568,7 @@ Here is the call graph for this function:</div>
 </div>
 </div>
 <a id="a8c66c53b46aeaa9be16de9b8c514a2ed" name="a8c66c53b46aeaa9be16de9b8c514a2ed"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8c66c53b46aeaa9be16de9b8c514a2ed">&#9670;&#160;</a></span>TEST() <span class="overload">[7/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c66c53b46aeaa9be16de9b8c514a2ed">&#9670;&#160;</a></span>TEST() <span class="overload">[11/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -364,6 +591,72 @@ Here is the call graph for this function:</div>
 <div class="center"><img src="testWaterModelSettings_8cpp_a8c66c53b46aeaa9be16de9b8c514a2ed_cgraph.png" border="0" usemap="#atestWaterModelSettings_8cpp_a8c66c53b46aeaa9be16de9b8c514a2ed_cgraph" loading="lazy" alt=""/></div>
 <map name="atestWaterModelSettings_8cpp_a8c66c53b46aeaa9be16de9b8c514a2ed_cgraph" id="atestWaterModelSettings_8cpp_a8c66c53b46aeaa9be16de9b8c514a2ed_cgraph">
 <area shape="rect" title=" " alt="" coords="5,14,59,42"/>
+<area shape="rect" href="structWaterIntraModelMeta.html#aef0b401a0a3436a42158e3b56cdd882d" title=" " alt="" coords="107,5,269,50"/>
+<area shape="poly" title=" " alt="" coords="59,25,94,27,89,29,60,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a02e85a1563718cee68154148d5d77efc" name="a02e85a1563718cee68154148d5d77efc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02e85a1563718cee68154148d5d77efc">&#9670;&#160;</a></span>TEST() <span class="overload">[12/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestWaterModelSettings</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">RigidGeometryIsEmptyIfNoModelIsSet</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>without an intramolecular water model there is no rigid geometry </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testWaterModelSettings_8cpp_a02e85a1563718cee68154148d5d77efc_cgraph.png" border="0" usemap="#atestWaterModelSettings_8cpp_a02e85a1563718cee68154148d5d77efc_cgraph" loading="lazy" alt=""/></div>
+<map name="atestWaterModelSettings_8cpp_a02e85a1563718cee68154148d5d77efc_cgraph" id="atestWaterModelSettings_8cpp_a02e85a1563718cee68154148d5d77efc_cgraph">
+<area shape="rect" title="without an intramolecular water model there is no rigid geometry" alt="" coords="5,14,59,42"/>
+<area shape="rect" href="classWaterModelSettings.html#a7fc657364d6c1f19ba35a4eb776e4bfa" title="Get the rigid geometry parameters for a water model." alt="" coords="107,5,293,50"/>
+<area shape="poly" title=" " alt="" coords="59,25,94,27,89,29,59,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a1eda5126184a8e79aea3124836571cfc" name="a1eda5126184a8e79aea3124836571cfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1eda5126184a8e79aea3124836571cfc">&#9670;&#160;</a></span>TEST() <span class="overload">[13/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TestWaterModelSettings</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">RigidGeometryMatchesTheModels</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>every rigid model gives its published O-H distance and H-O-H angle </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testWaterModelSettings_8cpp_a1eda5126184a8e79aea3124836571cfc_cgraph.png" border="0" usemap="#atestWaterModelSettings_8cpp_a1eda5126184a8e79aea3124836571cfc_cgraph" loading="lazy" alt=""/></div>
+<map name="atestWaterModelSettings_8cpp_a1eda5126184a8e79aea3124836571cfc_cgraph" id="atestWaterModelSettings_8cpp_a1eda5126184a8e79aea3124836571cfc_cgraph">
+<area shape="rect" title="every rigid model gives its published O&#45;H distance and H&#45;O&#45;H angle" alt="" coords="5,14,59,42"/>
 <area shape="rect" href="structWaterIntraModelMeta.html#aef0b401a0a3436a42158e3b56cdd882d" title=" " alt="" coords="107,5,269,50"/>
 <area shape="poly" title=" " alt="" coords="59,25,94,27,89,29,60,30"/>
 </map>

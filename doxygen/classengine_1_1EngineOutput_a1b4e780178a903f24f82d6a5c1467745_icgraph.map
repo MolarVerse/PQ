@@ -1,5 +1,7 @@
 <map id="engine::EngineOutput::waitForFrames" name="engine::EngineOutput::waitForFrames">
-<area shape="rect" id="Node000001" title="block until all queued frames are written" alt="" coords="222,5,383,50"/>
-<area shape="rect" id="Node000002" href="$classengine_1_1MDEngine.html#a1b12dc16a8437145f083928cbc9a8148" title="Run the simulation for numberOfSteps steps." alt="" coords="5,14,174,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,28,174,30,174,25,209,27"/>
+<area shape="rect" id="Node000001" title="block until all queued frames are written" alt="" coords="222,24,383,68"/>
+<area shape="rect" id="Node000002" href="$classengine_1_1MDEngine.html#a1b12dc16a8437145f083928cbc9a8148" title="Run the simulation for numberOfSteps steps." alt="" coords="5,5,174,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,34,174,32,174,27,209,33"/>
+<area shape="rect" id="Node000003" href="$testEngineOutputFrames_8cpp.html#a91d92522549275d521da6d775dc8460d" title=" " alt="" coords="63,57,116,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="204,58,117,71,116,65,209,57"/>
 </map>

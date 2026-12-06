@@ -1,0 +1,5 @@
+<map id="isMMOnlyJobtype" name="isMMOnlyJobtype">
+<area shape="rect" id="Node000001" title="Returns true if the jobtype does not use any QM type simulations." alt="" coords="107,5,242,33"/>
+<area shape="rect" id="Node000002" href="$testSettings_8cpp.html#aecf6ecf07e33b9c1e526847b9e959a69" title=" " alt="" coords="5,5,59,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,20,59,22,59,17,93,18"/>
+</map>

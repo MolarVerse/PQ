@@ -1,18 +1,25 @@
 <map id="pot::MorsePair" name="pot::MorsePair">
-<area shape="rect" id="Node000001" title="inherits from NonCoulombPair represents a pair of Morse types" alt="" coords="337,766,451,950"/>
-<area shape="rect" id="Node000002" href="$classpot_1_1NonCoulombPair.html" title="base class representing a pair of non&#45;coulombic types" alt="" coords="238,397,394,693"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="358,705,374,767,369,765,355,710"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="5,190,167,279"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="86,276,95,325,102,349,112,372,135,405,163,436,226,488,221,490,160,440,131,409,108,374,97,351,90,326,86,281"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="16,5,156,95"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="86,92,89,173,84,173,86,97"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="190,190,331,279"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="261,276,263,303,261,338,263,373,264,381,259,380,258,373,256,338,258,303,260,282"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="191,5,331,95"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="261,92,263,174,258,173,260,97"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="436,198,491,271"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="435,258,415,279,395,305,369,382,364,380,390,302,411,276,438,254"/>
-<area shape="rect" id="Node000008" href="$structMorseParams.html" title="Struct to hold Morse parameters dissociationEnergy, wellWidth and equilibriumDistance." alt="" coords="445,509,559,581"/>
-<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="488,268,505,303,514,352,517,403,512,493,507,491,512,403,509,353,500,304,488,273"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="492,579,433,751,429,749,488,582"/>
+<area shape="rect" id="Node000001" title="inherits from NonCoulombPair represents a pair of Morse types" alt="" coords="525,721,639,883"/>
+<area shape="rect" id="Node000002" href="$classpot_1_1NonCoulombPair.html" title="base class representing a pair of non&#45;coulombic types" alt="" coords="406,352,588,648"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="544,660,562,722,557,720,541,664"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="363,190,524,279"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="394,277,380,304,378,316,381,328,400,374,395,374,375,329,373,316,376,302,391,281"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="374,5,514,95"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="444,92,446,174,441,173,443,97"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,190,146,279"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="105,276,130,303,156,326,213,366,274,401,393,458,388,460,271,406,210,371,152,330,126,307,107,281"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="6,5,146,95"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="76,92,78,173,73,173,76,97"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="798,190,951,279"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="865,277,852,307,831,330,809,343,789,349,751,348,713,345,692,347,669,355,635,373,603,396,599,392,632,369,667,350,691,342,712,339,751,342,788,343,807,338,827,326,847,304,861,281"/>
+<area shape="rect" id="Node000010" href="$structMorseParams.html" title="Struct to hold Morse parameters dissociationEnergy, wellWidth and equilibriumDistance." alt="" coords="680,464,794,536"/>
+<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="942,276,960,301,962,315,958,329,929,374,892,411,851,443,810,467,807,463,848,438,888,407,925,370,953,327,957,315,955,303,941,282"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="593,190,745,279"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="595,281,575,305,553,339,549,336,571,302,599,277"/>
+<area shape="poly" id="edge10_Node000010_Node000008" title=" " alt="" coords="677,276,690,328,723,449,718,447,684,329,676,281"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="170,190,339,279"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="260,277,269,304,281,327,305,358,332,387,395,438,390,439,329,391,301,362,276,330,264,305,259,282"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="722,534,633,708,629,704,717,537"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="1064,190,1269,279"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="1151,277,1136,307,1116,330,1081,359,1043,385,961,428,881,461,811,483,810,478,879,456,959,424,1040,381,1078,355,1112,326,1132,303,1147,281"/>
 </map>

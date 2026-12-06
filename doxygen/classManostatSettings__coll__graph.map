@@ -1,34 +1,39 @@
 <map id="ManostatSettings" name="ManostatSettings">
-<area shape="rect" id="Node000001" title="class to store settings of the manosta constt" alt="" coords="605,475,811,882"/>
-<area shape="rect" id="Node000002" href="$classSetting.html" title=" " alt="" coords="177,173,354,402"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="354,388,367,400,482,500,594,591,589,592,478,504,364,404,354,393"/>
-<area shape="rect" id="Node000003" href="$classstd_1_1optional_3_01ManostatType_01_4.html" title=" " alt="" coords="5,5,190,78"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="121,75,181,159,176,160,122,80"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="686,5,736,78"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="684,51,565,80,519,85,481,84,447,87,407,104,388,123,358,161,354,158,384,120,403,99,445,82,481,78,518,79,564,75,688,48"/>
-<area shape="rect" id="Node000005" href="$classSetting.html" title=" " alt="" coords="551,173,698,402"/>
-<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="688,72,673,103,653,158,648,155,668,101,685,76"/>
-<area shape="rect" id="Node000007" href="$classSetting.html" title=" " alt="" coords="378,173,527,402"/>
-<area shape="poly" id="edge9_Node000007_Node000004" title=" " alt="" coords="684,53,641,73,592,104,568,129,539,166,534,163,564,125,589,100,638,68,688,49"/>
-<area shape="rect" id="Node000009" href="$classSetting.html" title=" " alt="" coords="722,173,868,402"/>
-<area shape="poly" id="edge12_Node000009_Node000004" title=" " alt="" coords="724,75,753,157,748,156,722,80"/>
-<area shape="rect" id="Node000011" href="$classSetting.html" title=" " alt="" coords="1106,173,1252,402"/>
-<area shape="poly" id="edge15_Node000011_Node000004" title=" " alt="" coords="735,47,845,75,887,80,922,80,955,84,995,99,1009,111,1018,123,1025,135,1037,147,1063,158,1094,173,1089,174,1061,163,1034,151,1021,138,1013,126,1005,114,992,104,954,89,921,85,887,85,844,80,736,53"/>
-<area shape="rect" id="Node000013" href="$classSetting.html" title=" " alt="" coords="893,173,1081,402"/>
-<area shape="poly" id="edge18_Node000013_Node000004" title=" " alt="" coords="735,51,773,72,810,100,821,112,827,124,843,147,859,158,882,173,877,174,856,163,839,151,822,127,816,115,806,104,770,76,736,57"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="650,399,664,459,659,458,648,404"/>
-<area shape="rect" id="Node000006" href="$classstd_1_1optional_3_01Isotropy_01_4.html" title=" " alt="" coords="406,5,552,78"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="471,75,472,114,475,131,483,147,493,157,505,161,520,164,539,173,534,174,518,169,504,166,490,161,479,151,470,133,467,114,470,80"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="527,398,599,507,593,507,526,404"/>
-<area shape="rect" id="Node000008" href="$classstd_1_1optional_3_01FixedAxis_01_4.html" title=" " alt="" coords="214,5,370,78"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="284,75,285,114,288,132,296,147,309,158,324,162,343,164,366,172,361,174,342,169,324,167,307,163,292,151,283,133,279,114,283,80"/>
-<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="771,399,759,460,755,457,768,404"/>
-<area shape="rect" id="Node000010" href="$classstd_1_1optional_3_01Pressure_01_4.html" title=" " alt="" coords="856,5,1006,78"/>
-<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="928,75,922,114,907,150,895,164,882,175,881,176,877,172,878,171,891,160,902,148,916,112,926,80"/>
-<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="1108,388,1096,404,1030,462,961,517,827,609,825,604,958,512,1027,458,1092,400,1103,391"/>
-<area shape="rect" id="Node000012" href="$classstd_1_1optional_3_01Time_01_4.html" title=" " alt="" coords="1250,5,1377,78"/>
-<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="1297,75,1252,160,1248,156,1293,79"/>
-<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="917,400,884,452,823,535,819,531,879,449,913,403"/>
-<area shape="rect" id="Node000014" href="$classstd_1_1optional_3_01Compressibility_01_4.html" title=" " alt="" coords="1030,5,1226,78"/>
-<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="1124,75,1116,114,1101,150,1092,166,1088,163,1097,148,1111,112,1121,80"/>
+<area shape="rect" id="Node000001" title="class to store settings of the manosta constt" alt="" coords="712,492,888,906"/>
+<area shape="rect" id="Node000002" href="$classSetting.html" title=" " alt="" coords="717,173,883,419"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="801,416,802,476,798,473,799,421"/>
+<area shape="rect" id="Node000003" href="$classstd_1_1optional_3_01ManostatType_01_4.html" title=" " alt="" coords="576,5,760,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="658,75,656,113,658,131,664,148,672,156,682,160,693,164,706,171,708,174,702,174,702,175,691,168,680,165,669,161,660,150,653,133,650,114,656,80"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="822,5,872,78"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="842,75,828,158,823,155,839,80"/>
+<area shape="rect" id="Node000005" href="$classSetting.html" title=" " alt="" coords="172,173,319,419"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="820,59,773,80,736,86,690,88,584,87,478,89,434,94,400,104,377,118,363,133,333,175,331,176,327,173,329,171,358,130,374,114,398,99,433,89,478,83,584,82,690,83,736,81,771,75,824,56"/>
+<area shape="rect" id="Node000007" href="$classSetting.html" title=" " alt="" coords="545,173,692,419"/>
+<area shape="poly" id="edge9_Node000007_Node000004" title=" " alt="" coords="820,60,795,80,767,104,748,126,730,151,707,175,704,178,700,175,703,171,726,147,744,123,763,100,792,75,824,56"/>
+<area shape="rect" id="Node000009" href="$classSetting.html" title=" " alt="" coords="1260,173,1407,419"/>
+<area shape="poly" id="edge12_Node000009_Node000004" title=" " alt="" coords="871,45,1024,75,1067,79,1102,78,1136,82,1175,99,1188,111,1195,123,1200,135,1210,147,1227,158,1250,174,1244,174,1225,163,1207,151,1196,137,1190,125,1184,114,1172,104,1134,87,1102,84,1067,84,1024,80,872,51"/>
+<area shape="rect" id="Node000011" href="$classSetting.html" title=" " alt="" coords="1078,182,1236,410"/>
+<area shape="poly" id="edge15_Node000011_Node000004" title=" " alt="" coords="871,46,928,66,959,81,988,100,1000,112,1007,124,1013,135,1024,147,1043,158,1069,174,1063,174,1041,163,1020,151,1009,138,1002,126,996,115,985,104,957,85,926,71,872,52"/>
+<area shape="rect" id="Node000013" href="$classSetting.html" title=" " alt="" coords="343,173,521,419"/>
+<area shape="poly" id="edge18_Node000013_Node000004" title=" " alt="" coords="820,58,773,80,745,86,721,88,678,86,638,87,616,93,592,104,569,126,533,168,529,165,565,122,588,99,614,88,637,82,678,81,721,83,744,81,771,75,824,55"/>
+<area shape="rect" id="Node000015" href="$classSetting.html" title=" " alt="" coords="908,173,1055,419"/>
+<area shape="poly" id="edge21_Node000015_Node000004" title=" " alt="" coords="872,65,901,100,932,158,927,157,896,103,871,70"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="318,404,332,417,422,489,519,554,614,607,699,652,694,652,611,612,516,558,419,494,329,421,319,409"/>
+<area shape="rect" id="Node000006" href="$classstd_1_1optional_3_01Isotropy_01_4.html" title=" " alt="" coords="5,5,152,78"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="101,75,165,168,160,170,102,80"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="674,416,707,487,702,486,673,421"/>
+<area shape="rect" id="Node000008" href="$classstd_1_1optional_3_01FixedAxis_01_4.html" title=" " alt="" coords="396,5,551,78"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="466,75,466,114,470,131,477,147,488,157,500,161,515,164,534,173,529,175,513,169,498,166,485,161,473,151,465,133,461,114,464,80"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="1262,405,1250,421,1165,491,1074,554,985,608,904,651,902,646,982,603,1071,550,1162,487,1246,417,1258,408"/>
+<area shape="rect" id="Node000010" href="$classstd_1_1optional_3_01Pressure_01_4.html" title=" " alt="" coords="1389,5,1539,78"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="1448,75,1406,160,1402,156,1444,79"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="1081,402,1069,420,985,514,902,601,899,597,981,511,1065,417,1077,405"/>
+<area shape="rect" id="Node000012" href="$classstd_1_1optional_3_01Time_01_4.html" title=" " alt="" coords="1238,5,1365,78"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="1298,75,1290,114,1274,150,1263,163,1250,175,1249,176,1246,172,1246,171,1259,160,1270,148,1285,112,1295,80"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="521,415,565,466,632,538,702,606,697,606,629,541,561,469,520,420"/>
+<area shape="rect" id="Node000014" href="$classstd_1_1optional_3_01Compressibility_01_4.html" title=" " alt="" coords="176,5,371,78"/>
+<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="268,75,272,113,276,131,284,147,293,156,303,160,332,173,327,175,300,165,290,160,280,151,271,133,266,114,268,80"/>
+<area shape="poly" id="edge19_Node000001_Node000015" title=" " alt="" coords="940,417,920,469,898,516,894,512,915,467,936,420"/>
+<area shape="rect" id="Node000016" href="$classstd_1_1optional_3_01VirialType_01_4.html" title=" " alt="" coords="1036,5,1194,78"/>
+<area shape="poly" id="edge20_Node000015_Node000016" title=" " alt="" coords="1110,75,1102,114,1088,150,1069,175,1067,177,1063,174,1065,171,1083,148,1097,112,1107,80"/>
 </map>

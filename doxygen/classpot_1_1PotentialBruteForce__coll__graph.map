@@ -1,17 +1,25 @@
 <map id="pot::PotentialBruteForce" name="pot::PotentialBruteForce">
-<area shape="rect" id="Node000001" title="brute force implementation of the potential" alt="" coords="112,1066,336,1289"/>
-<area shape="rect" id="Node000002" href="$classpot_1_1Potential.html" title="base class for all potential routines" alt="" coords="92,704,356,1017"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,1029,226,1067,221,1066,223,1034"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="56,542,205,631"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="138,628,154,679,156,688,151,688,148,681,138,633"/>
-<area shape="rect" id="Node000004" href="$classpot_1_1CoulombPotential.html" title="CoulombPotential is a base class for all coulomb type potentials." alt="" coords="5,218,207,469"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="119,466,127,525,122,525,119,471"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="68,5,123,78"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="97,74,104,201,99,201,97,80"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="236,542,412,631"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="309,628,289,690,284,688,307,633"/>
-<area shape="rect" id="Node000007" href="$classpot_1_1NonCoulombPotential.html" title="NonCoulombPotential is a base class for guff as well as force field non coulomb potentials." alt="" coords="237,274,427,413"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="330,410,328,525,323,525,329,415"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="296,5,380,78"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="338,75,336,257,331,256,337,80"/>
+<area shape="rect" id="Node000001" title="brute force implementation of the potential" alt="" coords="430,1005,654,1251"/>
+<area shape="rect" id="Node000002" href="$classpot_1_1Potential.html" title="base class for all potential routines" alt="" coords="430,643,654,956"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="543,969,544,1007,539,1004,540,973"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="246,490,442,562"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="369,559,422,630,417,631,369,564"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="467,481,616,570"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="543,568,544,628,539,626,541,572"/>
+<area shape="rect" id="Node000005" href="$classpot_1_1CoulombPotential.html" title="CoulombPotential is a base class for all coulomb type potentials." alt="" coords="402,202,614,408"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="524,405,535,465,530,464,523,410"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,22,158,112"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="141,109,171,126,281,188,389,244,385,247,279,193,168,131,144,114"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="182,22,387,112"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="325,109,403,189,397,190,326,114"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="411,14,606,120"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="509,117,511,185,506,184,508,123"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="629,5,838,129"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="675,130,620,191,615,188,678,126"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="659,481,835,570"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="719,568,684,621,666,645,662,641,680,618,715,572"/>
+<area shape="rect" id="Node000011" href="$classpot_1_1NonCoulombPotential.html" title="NonCoulombPotential is a base class for guff as well as force field non coulomb potentials." alt="" coords="724,235,914,374"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="798,372,769,466,764,464,795,376"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="862,31,946,103"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="893,101,852,221,847,218,890,105"/>
 </map>

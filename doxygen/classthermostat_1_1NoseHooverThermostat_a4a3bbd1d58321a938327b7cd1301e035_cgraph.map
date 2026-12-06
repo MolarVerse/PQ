@@ -1,0 +1,5 @@
+<map id="thermostat::NoseHooverThermostat::NoseHooverThermostat" name="thermostat::NoseHooverThermostat::NoseHooverThermostat">
+<area shape="rect" id="Node000001" title="Construct a new Nose Hoover Thermostat:: Nose Hoover Thermostat object." alt="" coords="5,5,262,50"/>
+<area shape="rect" id="Node000002" href="$classNoseHooverSettings.html#a840bd08ceff2aae9ae6d751859e3fbc8" title="check if both chi and zeta are set" alt="" coords="310,5,464,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="262,25,297,28,291,28,262,30"/>
+</map>

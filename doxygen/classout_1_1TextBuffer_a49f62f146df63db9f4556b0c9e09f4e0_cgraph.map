@@ -1,0 +1,5 @@
+<map id="out::TextBuffer::left" name="out::TextBuffer::left">
+<area shape="rect" id="Node000001" title="append text left aligned, like &quot;{:&lt;width}&quot;" alt="" coords="5,5,151,33"/>
+<area shape="rect" id="Node000002" href="$classout_1_1TextBuffer.html#a7e44ce85df15efb28d67e2d3b2d55dba" title="append spaces so that a field of the given length fills width" alt="" coords="199,5,354,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,17,186,19,181,19,151,22"/>
+</map>

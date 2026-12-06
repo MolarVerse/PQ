@@ -1,0 +1,116 @@
+<map id="isOptJobType" name="isOptJobType">
+<area shape="rect" id="Node000001" title="Returns true if the jobtype does is based on optimization." alt="" coords="1476,799,1581,826"/>
+<area shape="rect" id="Node000002" href="$classOutputFileSettings.html#ad6cf01df48ea38a80d92f0567424c940" title="the output files a run of the given job type writes" alt="" coords="1272,213,1417,258"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1515,783,1351,260,1354,255,1521,784"/>
+<area shape="rect" id="Node000015" href="$classinput_1_1InputFileReader.html#a48accc084df8b02307040b1ade17ac32" title="validates conditionally required timing keywords" alt="" coords="1262,540,1427,584"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="1512,784,1476,718,1426,641,1399,612,1374,587,1374,582,1403,608,1430,638,1481,715,1517,786"/>
+<area shape="rect" id="Node000026" href="$classinput_1_1restartFile_1_1RestartFileReader.html#a815bec74d789bdc08f3fb54164f6b432" title="writes the step information to the log file" alt="" coords="1272,651,1417,713"/>
+<area shape="poly" id="edge26_Node000001_Node000026" title=" " alt="" coords="1495,788,1426,736,1397,716,1397,711,1429,732,1501,789"/>
+<area shape="rect" id="Node000040" href="$classConstraintSettings.html#a9d327b53044ff09acbbe7732b5b0ca8f" title="finalize the constraint settings" alt="" coords="1274,1005,1415,1050"/>
+<area shape="poly" id="edge41_Node000001_Node000040" title=" " alt="" coords="1508,837,1367,1007,1364,1002,1503,839"/>
+<area shape="rect" id="Node000049" href="$namespacesetup.html#a74bd3103ffe8b6e276b5c37dc99e08dd" title="setup the engine" alt="" coords="576,887,721,914"/>
+<area shape="poly" id="edge50_Node000001_Node000049" title=" " alt="" coords="1478,793,1427,780,1311,763,1219,758,1128,764,1011,780,950,793,903,807,799,851,775,864,751,876,713,889,711,884,749,871,773,859,797,846,901,802,948,787,1011,775,1127,758,1219,753,1312,758,1428,775,1483,792"/>
+<area shape="rect" id="Node000050" href="$classsetup_1_1OptimizerSetup.html#a3bbae27424c703c6929e66cd9e410620" title="Setup the evaluator." alt="" coords="1261,790,1428,835"/>
+<area shape="poly" id="edge52_Node000001_Node000050" title=" " alt="" coords="1457,813,1429,815,1428,810,1462,812"/>
+<area shape="rect" id="Node000052" href="$namespacesetup.html#aa646d28c5cd8fd185f0c8104ddfe6140" title="Wrapper for the optimizer setup." alt="" coords="798,860,963,888"/>
+<area shape="poly" id="edge57_Node000001_Node000052" title=" " alt="" coords="1477,833,1428,850,1302,868,1175,878,1059,881,964,880,963,874,1059,875,1175,872,1301,863,1427,845,1482,831"/>
+<area shape="rect" id="Node000054" href="$testSettings_8cpp.html#a1405a0ff7ae071fd1a61c0b16009e0bf" title=" " alt="" coords="1318,1073,1371,1101"/>
+<area shape="poly" id="edge58_Node000001_Node000054" title=" " alt="" coords="1525,840,1517,890,1500,950,1471,1011,1452,1039,1429,1064,1402,1080,1372,1088,1371,1082,1400,1075,1426,1060,1448,1036,1467,1008,1495,948,1512,889,1522,844"/>
+<area shape="rect" id="Node000055" href="$testGeneralParser_8cpp.html#adc0de7607743421b3ac4a53f738ff16e" title="tests parsing the &quot;jobtype&quot; command" alt="" coords="1310,1125,1379,1153"/>
+<area shape="poly" id="edge59_Node000001_Node000055" title=" " alt="" coords="1527,840,1522,899,1506,972,1494,1010,1477,1048,1456,1083,1429,1114,1406,1130,1380,1138,1378,1133,1404,1125,1426,1111,1451,1080,1472,1045,1489,1008,1501,970,1517,898,1524,844"/>
+<area shape="rect" id="Node000003" href="$classOutputFileSettings.html#a584340f949cba26cab1e153847c93f0a" title="checks that the files of the run do not exist yet" alt="" coords="1011,213,1213,258"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1254,236,1215,238,1213,233,1259,234"/>
+<area shape="rect" id="Node000010" href="$structTestOutputFileSettings.html#a2502d13a294da5813803616302533b6b" title=" " alt="" coords="1028,101,1196,146"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="1280,206,1161,149,1160,143,1285,205"/>
+<area shape="rect" id="Node000004" href="$classOutputFileSettings.html#ad106b0ff3a22abce26ea8ba3532a18a6" title="finalizes the output file settings by determining the file prefix and replacing default file names wi..." alt="" coords="810,213,951,258"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="993,236,953,238,951,233,998,234"/>
+<area shape="rect" id="Node000005" href="$testEngineOutputFrames_8cpp.html#a91d92522549275d521da6d775dc8460d" title=" " alt="" coords="622,143,675,170"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="809,207,749,186,676,165,675,160,750,181,815,206"/>
+<area shape="rect" id="Node000006" href="$testOutputFileSettings_8cpp.html#a6d0c1e1dc3792fede83c7053d306bb48" title=" " alt="" coords="622,195,675,222"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="792,227,676,214,675,209,797,224"/>
+<area shape="rect" id="Node000007" href="$testOutputFileSettings_8cpp.html#adf1cb918bf5d3bfe5e1789f797cab423" title=" " alt="" coords="622,247,675,274"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="792,246,677,260,674,255,797,243"/>
+<area shape="rect" id="Node000008" href="$testOutputFileSettings_8cpp.html#a5f270489439b31d59649fce39898fde3" title=" " alt="" coords="622,299,675,326"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="809,265,750,288,677,309,674,304,749,283,813,262"/>
+<area shape="rect" id="Node000009" href="$testOutputFileSettings_8cpp.html#ad3f159d510ca92b8efdd8fa24ec8245f" title="tests setting output frequency" alt="" coords="622,91,675,118"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="800,204,796,202,780,184,772,166,764,149,748,133,712,117,677,109,675,104,713,111,751,129,768,146,777,164,784,181,799,199,805,204"/>
+<area shape="rect" id="Node000011" href="$testOutputFileSettings_8cpp.html#a09aa9b9c05c2bfd5eefa59de466fa67c" title=" " alt="" coords="854,109,907,137"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="1011,124,909,126,906,121,1015,122"/>
+<area shape="rect" id="Node000012" href="$testOutputFileSettings_8cpp.html#a129252f795b439c6d678f989559fd6c5" title=" " alt="" coords="854,161,907,189"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="1011,147,909,172,906,167,1016,144"/>
+<area shape="rect" id="Node000013" href="$testOutputFileSettings_8cpp.html#a9b69cc79ca0efe6f7c2377aa46de17b5" title=" " alt="" coords="854,5,907,33"/>
+<area shape="poly" id="edge12_Node000010_Node000013" title=" " alt="" coords="1056,94,962,48,908,29,907,24,964,43,1061,92"/>
+<area shape="rect" id="Node000014" href="$testOutputFileSettings_8cpp.html#a62d8d1d33c41cb8d4bcb3930c8f35b32" title=" " alt="" coords="854,57,907,85"/>
+<area shape="poly" id="edge13_Node000010_Node000014" title=" " alt="" coords="1011,102,908,80,907,74,1016,100"/>
+<area shape="rect" id="Node000016" href="$classinput_1_1InputFileReader.html#a1c9695106cef4d7b1d436397f187f115" title="validates semantic dependencies between parsed input keywords" alt="" coords="547,350,750,395"/>
+<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="1245,537,734,398,734,393,1250,534"/>
+<area shape="rect" id="Node000017" href="$namespaceinput.html#aca17e7eee014a70cfa8a822976c3c85f" title="wrapper function to construct InputFileReader and call read() and validateInputConfiguration()" alt="" coords="330,359,478,386"/>
+<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="529,374,480,375,477,370,534,371"/>
+<area shape="rect" id="Node000024" href="$namespacecli.html#a41a3b4a6a89f337c76febb1c4dc75299" title=" " alt="" coords="328,436,481,464"/>
+<area shape="poly" id="edge23_Node000016_Node000024" title=" " alt="" coords="559,402,452,438,449,433,563,398"/>
+<area shape="rect" id="Node000018" href="$classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="116,539,252,566"/>
+<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="350,396,331,410,311,426,295,452,289,477,282,502,263,528,244,540,240,536,259,524,277,500,284,476,290,450,307,423,327,405,353,392"/>
+<area shape="rect" id="Node000021" href="$testInputFileReader_8cpp.html#a6c0709af0c4df98cd557a673d9cfb142" title=" " alt="" coords="150,281,218,309"/>
+<area shape="poly" id="edge20_Node000017_Node000021" title=" " alt="" coords="346,354,260,324,220,309,218,305,262,319,350,352"/>
+<area shape="rect" id="Node000022" href="$testInputFileReader_8cpp.html#a1d0e9f7baa236db4118595ab07d460ad" title=" " alt="" coords="150,333,218,361"/>
+<area shape="poly" id="edge21_Node000017_Node000022" title=" " alt="" coords="313,364,220,353,217,349,317,361"/>
+<area shape="rect" id="Node000023" href="$testInputFileReader_8cpp.html#a4b66b7ef72f02329266cae4f2741b06c" title=" " alt="" coords="150,385,218,413"/>
+<area shape="poly" id="edge22_Node000017_Node000023" title=" " alt="" coords="313,385,220,397,217,393,317,381"/>
+<area shape="rect" id="Node000019" href="$perfEndToEnd_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,539,60,566"/>
+<area shape="poly" id="edge18_Node000018_Node000019" title=" " alt="" coords="99,554,62,555,58,550,103,551"/>
+<area shape="rect" id="Node000020" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,461,60,489"/>
+<area shape="poly" id="edge19_Node000018_Node000020" title=" " alt="" coords="120,534,106,528,53,492,51,487,109,523,125,531"/>
+<area shape="poly" id="edge24_Node000024_Node000020" title=" " alt="" coords="311,458,62,476,59,471,314,454"/>
+<area shape="rect" id="Node000025" href="$namespacecli.html#af7a6ba717372d561140cb4cbab35995a" title=" " alt="" coords="108,487,261,514"/>
+<area shape="poly" id="edge25_Node000024_Node000025" title=" " alt="" coords="324,470,249,488,246,484,328,466"/>
+<area shape="rect" id="Node000027" href="$classinput_1_1restartFile_1_1RestartFileReader.html#ae3b0fdfbdca8025a885ecaa4b346d2a9" title="Reads a restart file and calls the process function of the corresponding section." alt="" coords="1021,650,1203,695"/>
+<area shape="poly" id="edge27_Node000026_Node000027" title=" " alt="" coords="1254,679,1204,679,1203,674,1259,678"/>
+<area shape="rect" id="Node000028" href="$namespaceinput_1_1restartFile.html#a9954d237849a8a2dd02328d2c5f8e79b" title="wrapper function to construct a RestartFileReader object and call the read function" alt="" coords="816,645,944,690"/>
+<area shape="poly" id="edge28_Node000027_Node000028" title=" " alt="" coords="1003,671,946,671,944,666,1008,669"/>
+<area shape="rect" id="Node000029" href="$namespacesetup.html#ad7128b8de46c29039879eae69bdbe7be" title="reads all the files needed for the simulation" alt="" coords="586,835,711,862"/>
+<area shape="poly" id="edge29_Node000028_Node000029" title=" " alt="" coords="836,697,800,735,786,759,779,781,770,803,751,824,732,835,712,843,710,838,730,831,748,820,766,800,774,779,781,757,796,732,832,701"/>
+<area shape="rect" id="Node000031" href="$namespacebenchInputReaders.html#a83d250cbbc9d19bb61dd8f7c7be85754" title=" " alt="" coords="561,731,736,758"/>
+<area shape="poly" id="edge32_Node000028_Node000031" title=" " alt="" coords="809,697,751,720,709,732,707,728,749,715,813,694"/>
+<area shape="rect" id="Node000033" href="$testRestartFileReader_8cpp.html#ad281a731d429e84ff55d7d279008ea6d" title="a malformed metadata line makes reading the restart file fail" alt="" coords="614,783,683,810"/>
+<area shape="poly" id="edge34_Node000028_Node000033" title=" " alt="" coords="842,698,751,772,717,785,684,794,682,789,715,780,748,768,838,701"/>
+<area shape="rect" id="Node000034" href="$testRestartFileReader_8cpp.html#a42b23714f8fa790463e2f694b93428b1" title="a restart file without metadata leaves the restart version invalid" alt="" coords="614,419,683,446"/>
+<area shape="poly" id="edge35_Node000028_Node000034" title=" " alt="" coords="863,630,846,591,821,545,788,500,748,461,716,445,684,438,682,433,718,440,751,457,792,496,825,542,851,589,869,631"/>
+<area shape="rect" id="Node000035" href="$testRestartFileReader_8cpp.html#a1f454760619563634a7e7a9543ce475d" title="the metadata line of a restart file is read into the settings" alt="" coords="614,471,683,498"/>
+<area shape="poly" id="edge36_Node000028_Node000035" title=" " alt="" coords="856,631,812,571,782,540,748,513,716,499,684,491,682,486,717,494,751,509,786,536,816,568,861,632"/>
+<area shape="rect" id="Node000036" href="$testRestartFileReader_8cpp.html#adfbc630ae1d431fbc9bcafd81f973417" title="test full read restart file function" alt="" coords="614,523,683,550"/>
+<area shape="poly" id="edge37_Node000028_Node000036" title=" " alt="" coords="843,634,801,599,748,566,715,553,684,544,682,539,717,547,751,561,804,595,849,634"/>
+<area shape="rect" id="Node000037" href="$testRestartFileReader_8cpp.html#a2d3c3868355ed1be0b23335707550338" title="a start file without atoms is refused, whatever else it contains" alt="" coords="614,575,683,602"/>
+<area shape="poly" id="edge38_Node000028_Node000037" title=" " alt="" coords="809,639,749,618,684,599,682,594,750,613,815,638"/>
+<area shape="rect" id="Node000038" href="$testRestartFileReader_8cpp.html#acbe33ac245554d6e6f9bb044a3fb1360" title="tests that reading an MD restart file writes the time step, the starting step count and the number of..." alt="" coords="614,627,683,654"/>
+<area shape="poly" id="edge39_Node000028_Node000038" title=" " alt="" coords="798,659,684,647,683,642,803,657"/>
+<area shape="rect" id="Node000039" href="$testRestartFileReader_8cpp.html#a6983f23087adfd9b4d28490487dbe04a" title="tests that reading an optimizer restart file writes the starting step count and the maximum number of..." alt="" coords="614,679,683,706"/>
+<area shape="poly" id="edge40_Node000028_Node000039" title=" " alt="" coords="798,677,684,691,682,686,803,675"/>
+<area shape="rect" id="Node000030" href="$namespacesetup.html#a153b29e264661ea2352c63d5b3f4dd43" title="setup the engine" alt="" coords="309,835,499,862"/>
+<area shape="poly" id="edge30_Node000029_Node000030" title=" " alt="" coords="569,850,501,851,499,846,573,847"/>
+<area shape="poly" id="edge31_Node000030_Node000018" title=" " alt="" coords="367,826,337,802,307,772,267,716,232,658,192,569,192,564,237,655,271,713,311,768,341,798,372,825"/>
+<area shape="rect" id="Node000032" href="$perfInputReadersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="377,731,431,758"/>
+<area shape="poly" id="edge33_Node000031_Node000032" title=" " alt="" coords="543,746,433,747,431,742,547,743"/>
+<area shape="rect" id="Node000041" href="$classTestConstraints.html#ae39e46de46a5d0b9b9cbd430dc935458" title="SHAKE settings finalized for mm&#45;opt, so they carry the mm&#45;opt defaults of shake&#45;iter and rattle&#45;iter." alt="" coords="1014,1169,1210,1214"/>
+<area shape="poly" id="edge42_Node000040_Node000041" title=" " alt="" coords="1267,1057,1263,1064,1247,1087,1240,1110,1233,1134,1215,1158,1197,1171,1195,1166,1211,1155,1229,1132,1235,1109,1242,1085,1259,1060,1263,1060"/>
+<area shape="rect" id="Node000042" href="$testConstraintSettings_8cpp.html#a5033ec7f99e31fff88f7a3e536bb90e3" title="finalize() must activate shake when the configured water model has a rigid geometry (e...." alt="" coords="1086,1237,1139,1265"/>
+<area shape="poly" id="edge43_Node000040_Node000042" title=" " alt="" coords="1266,1058,1263,1063,1249,1084,1243,1104,1242,1145,1239,1187,1231,1207,1215,1228,1198,1240,1178,1248,1140,1254,1139,1249,1177,1243,1195,1235,1211,1224,1227,1205,1234,1185,1236,1145,1238,1104,1245,1082,1259,1060,1261,1061"/>
+<area shape="rect" id="Node000043" href="$testConstraintSettings_8cpp.html#af3fc37cbe37365e72650a604844937c2" title="finalize() must add the rattle reference whenever shake ends up active, regardless of whether that ca..." alt="" coords="1086,1289,1139,1317"/>
+<area shape="poly" id="edge44_Node000040_Node000043" title=" " alt="" coords="1265,1058,1263,1063,1247,1091,1240,1117,1239,1144,1242,1171,1244,1197,1243,1224,1235,1251,1215,1278,1198,1291,1178,1299,1140,1306,1139,1301,1177,1294,1196,1287,1211,1275,1230,1249,1238,1223,1239,1197,1237,1171,1234,1144,1234,1117,1242,1089,1259,1060,1261,1061"/>
+<area shape="rect" id="Node000044" href="$testConstraintSettings_8cpp.html#afb8026e7188d76cd46dcf321461c1ce9" title="finalize() must not activate shake for a water model without a rigid geometry (e.g...." alt="" coords="1086,909,1139,937"/>
+<area shape="poly" id="edge45_Node000040_Node000044" title=" " alt="" coords="1295,996,1256,974,1212,952,1174,939,1139,931,1139,925,1176,934,1214,947,1259,969,1301,996"/>
+<area shape="rect" id="Node000045" href="$testConstraintSettings_8cpp.html#af66333770a9b5c6b5b2d597975b03d2f" title="finalize() must not re&#45;activate shake for a rigid water model if the user has explicitly deactivated ..." alt="" coords="1086,961,1139,989"/>
+<area shape="poly" id="edge46_Node000040_Node000045" title=" " alt="" coords="1256,1008,1139,984,1139,978,1262,1008"/>
+<area shape="rect" id="Node000046" href="$testConstraintSettings_8cpp.html#a78cefb902c0e141a12be206a0510eefc" title=" " alt="" coords="1086,1013,1139,1041"/>
+<area shape="poly" id="edge47_Node000040_Node000046" title=" " alt="" coords="1256,1028,1140,1030,1139,1025,1261,1027"/>
+<area shape="rect" id="Node000047" href="$testConstraintSettings_8cpp.html#ac1fdf47214ecf0afa57b06fe47cf2752" title=" " alt="" coords="1086,1065,1139,1093"/>
+<area shape="poly" id="edge48_Node000040_Node000047" title=" " alt="" coords="1262,1046,1140,1076,1139,1071,1256,1047"/>
+<area shape="rect" id="Node000048" href="$testConstraintSettings_8cpp.html#ad808cbb357c4fd2740e7c67b54b8a238" title="isShakeSetBySystem() must distinguish shake activated only as a side effect of a rigid water model fr..." alt="" coords="1086,1117,1139,1145"/>
+<area shape="poly" id="edge49_Node000040_Node000048" title=" " alt="" coords="1272,1056,1263,1064,1240,1086,1230,1096,1215,1107,1176,1122,1140,1130,1139,1125,1175,1117,1212,1102,1226,1092,1236,1082,1260,1060,1267,1058"/>
+<area shape="poly" id="edge51_Node000049_Node000030" title=" " alt="" coords="562,884,473,866,472,860,567,882"/>
+<area shape="rect" id="Node000051" href="$classsetup_1_1OptimizerSetup.html#aa09d59eb4437a1b8e9b7b0647fd16cd8" title="Setup the optimizer." alt="" coords="1029,790,1195,835"/>
+<area shape="poly" id="edge53_Node000050_Node000051" title=" " alt="" coords="1243,813,1196,815,1195,810,1248,812"/>
+<area shape="poly" id="edge54_Node000051_Node000052" title=" " alt="" coords="1012,839,937,862,935,857,1017,837"/>
+<area shape="poly" id="edge55_Node000052_Node000049" title=" " alt="" coords="780,886,722,895,721,890,785,884"/>
+<area shape="rect" id="Node000053" href="$testOptimizerSetup_8cpp.html#a313008b34d6a2c85a4b48aa709a6791a" title=" " alt="" coords="614,939,683,966"/>
+<area shape="poly" id="edge56_Node000052_Node000053" title=" " alt="" coords="830,895,751,928,684,947,682,942,749,923,835,893"/>
+</map>

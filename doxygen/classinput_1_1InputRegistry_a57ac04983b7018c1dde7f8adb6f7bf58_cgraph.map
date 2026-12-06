@@ -1,5 +1,9 @@
 <map id="input::InputRegistry::registerDeprecatedKey" name="input::InputRegistry::registerDeprecatedKey">
-<area shape="rect" id="Node000001" title="Registers a deprecated input key." alt="" coords="5,5,184,50"/>
+<area shape="rect" id="Node000001" title="Registers a deprecated input key." alt="" coords="5,36,184,81"/>
 <area shape="rect" id="Node000002" href="$classinput_1_1DeprecatedInputKey.html#a88a2d6571f80cda6a5ba93e546dd2c03" title="returns the key of the deprecated input key" alt="" coords="232,5,426,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,25,219,27,213,28,184,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,44,219,42,213,43,185,49"/>
+<area shape="rect" id="Node000003" href="$namespaceinput.html#a4b961a077d2eb67f3854b5f827596d69" title="the name under which a key is registered and looked up: lower case, with &quot;_&quot; instead of &quot;&#45;&quot;" alt="" coords="234,74,424,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="184,67,221,74,216,74,184,72"/>
+<area shape="rect" id="Node000004" href="$namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="474,65,681,110"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="425,85,461,88,456,88,425,90"/>
 </map>

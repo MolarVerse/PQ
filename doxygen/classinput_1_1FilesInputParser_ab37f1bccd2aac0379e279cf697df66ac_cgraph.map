@@ -1,5 +1,5 @@
 <map id="input::FilesInputParser::addParameterFileKey" name="input::FilesInputParser::addParameterFileKey">
 <area shape="rect" id="Node000001" title="Adds the parameter_file keyword to the parser." alt="" coords="5,5,173,50"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1InputFileParser.html#a5ba8e47681b2606915744025a4dcd4cd" title="get the input registry" alt="" coords="221,5,379,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputFileParser.html#a2492a3f9414e7afca712a9e6216b460d" title="get the input registry" alt="" coords="221,5,379,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,25,208,27,203,28,173,30"/>
 </map>

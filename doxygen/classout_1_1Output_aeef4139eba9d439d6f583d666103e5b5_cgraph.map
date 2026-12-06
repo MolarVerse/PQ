@@ -1,0 +1,5 @@
+<map id="out::Output::_getFilePointerAndOpen" name="out::Output::_getFilePointerAndOpen">
+<area shape="rect" id="Node000001" title="Get the file pointer and open the file if it is not already open." alt="" coords="5,5,205,50"/>
+<area shape="rect" id="Node000002" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="253,14,417,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,25,240,27,234,28,205,30"/>
+</map>

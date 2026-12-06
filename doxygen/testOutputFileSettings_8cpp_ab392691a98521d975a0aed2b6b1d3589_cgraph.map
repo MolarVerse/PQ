@@ -1,5 +1,11 @@
 <map id="TEST" name="TEST">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,14,59,42"/>
-<area shape="rect" id="Node000002" href="$structTestOutputFileSettings.html#a4600c98f54ac5083ce8e1b27de97adc7" title=" " alt="" coords="107,5,331,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,25,93,27,89,29,60,30"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,83,59,111"/>
+<area shape="rect" id="Node000002" href="$structTestOutputFileSettings.html#ae6b06a07f347a23ce72bfab1a8ca6c4a" title=" " alt="" coords="107,5,331,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,82,106,60,128,54,123,57,108,65,61,86"/>
+<area shape="rect" id="Node000004" href="$classOutputFileSettings.html#afa86270e809f6fe1a63f179811b1e70d" title="get the file name corresponding to the given FileInfo" alt="" coords="148,75,290,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="59,94,134,95,131,99,60,100"/>
+<area shape="rect" id="Node000005" href="$classOutputFileSettings.html#a239ba6cdee40e986d827a021092a57de" title="sets the file name" alt="" coords="140,144,298,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="59,108,108,129,128,138,123,139,106,134,59,113"/>
+<area shape="rect" id="Node000003" href="$classOutputFileSettings.html#a94fb950f31ccbb760fcf834bb7888c5b" title="determines the most common prefix of all output files" alt="" coords="379,5,610,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="331,25,366,27,361,28,332,30"/>
 </map>

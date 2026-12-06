@@ -1,0 +1,7 @@
+<map id="benchOptimizers::makeBox" name="benchOptimizers::makeBox">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,48,206,76"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBox.html#a212b5c413fa034fc67c458978ec169b2" title="Add an atom to the simulation box." alt="" coords="254,5,425,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,45,241,42,236,43,204,50"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBox.html#a071637632228934195f9355e5ddb22e1" title=" " alt="" coords="254,75,425,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="203,74,241,82,235,82,203,79"/>
+</map>

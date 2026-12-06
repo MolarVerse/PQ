@@ -1,5 +1,5 @@
 <map id="input::FilesInputParser::addMoldescriptorFileKey" name="input::FilesInputParser::addMoldescriptorFileKey">
 <area shape="rect" id="Node000001" title="Adds the moldescriptor_file keyword to the parser." alt="" coords="5,5,195,50"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1InputFileParser.html#a5ba8e47681b2606915744025a4dcd4cd" title="get the input registry" alt="" coords="243,5,401,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputFileParser.html#a2492a3f9414e7afca712a9e6216b460d" title="get the input registry" alt="" coords="243,5,401,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,25,229,27,224,28,195,30"/>
 </map>

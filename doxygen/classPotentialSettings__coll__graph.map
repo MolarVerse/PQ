@@ -1,0 +1,53 @@
+<map id="PotentialSettings" name="PotentialSettings">
+<area shape="rect" id="Node000001" title="static class to store settings of the potential" alt="" coords="990,582,1195,1075"/>
+<area shape="rect" id="Node000002" href="$classSetting.html" title=" " alt="" coords="114,232,350,478"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="299,475,335,519,374,556,446,606,523,650,604,688,685,720,842,771,976,805,971,806,840,776,684,725,602,693,521,654,443,610,371,560,331,523,299,481"/>
+<area shape="rect" id="Node000003" href="$classstd_1_1optional_3_01CoulombLongRangeType_01_4.html" title=" " alt="" coords="5,22,214,112"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="128,108,176,217,171,218,128,114"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="921,31,970,103"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="919,78,832,105,717,131,678,136,644,137,586,133,529,135,498,142,462,155,446,165,436,176,426,189,411,202,366,226,362,222,408,198,422,185,432,173,443,161,460,150,497,137,529,129,586,128,644,132,677,131,716,126,831,100,923,75"/>
+<area shape="rect" id="Node000005" href="$classSetting.html" title=" " alt="" coords="375,232,564,478"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="919,77,717,131,689,136,667,137,646,142,624,155,614,165,610,175,599,201,577,229,573,225,594,199,605,173,610,162,621,151,645,137,666,132,689,131,716,126,923,73"/>
+<area shape="rect" id="Node000007" href="$classSetting.html" title=" " alt="" coords="801,224,952,487"/>
+<area shape="poly" id="edge9_Node000007_Node000004" title=" " alt="" coords="927,101,906,154,893,209,888,206,901,152,924,105"/>
+<area shape="rect" id="Node000009" href="$classSetting.html" title=" " alt="" coords="589,224,777,487"/>
+<area shape="poly" id="edge12_Node000009_Node000004" title=" " alt="" coords="919,85,878,115,831,155,780,213,776,209,827,151,875,111,923,81"/>
+<area shape="rect" id="Node000010" href="$classSetting.html" title=" " alt="" coords="975,232,1140,478"/>
+<area shape="poly" id="edge15_Node000010_Node000004" title=" " alt="" coords="958,100,995,199,1002,217,997,216,991,201,957,105"/>
+<area shape="rect" id="Node000012" href="$classSetting.html" title=" " alt="" coords="1165,232,1329,478"/>
+<area shape="poly" id="edge18_Node000012_Node000004" title=" " alt="" coords="970,82,1012,112,1053,151,1062,165,1066,177,1071,187,1080,198,1096,207,1112,210,1130,214,1153,224,1148,225,1129,219,1111,216,1094,212,1077,202,1066,190,1061,178,1057,167,1049,154,1009,116,971,87"/>
+<area shape="rect" id="Node000013" href="$classSetting.html" title=" " alt="" coords="1564,232,1717,478"/>
+<area shape="poly" id="edge21_Node000013_Node000004" title=" " alt="" coords="970,70,1275,126,1315,130,1347,130,1378,135,1414,150,1427,162,1434,175,1440,187,1452,198,1476,208,1498,210,1522,212,1552,224,1547,224,1521,217,1498,215,1474,213,1449,202,1436,190,1429,177,1423,165,1411,155,1376,140,1346,136,1315,135,1275,131,971,76"/>
+<area shape="rect" id="Node000015" href="$classSetting.html" title=" " alt="" coords="1354,232,1540,478"/>
+<area shape="poly" id="edge24_Node000015_Node000004" title=" " alt="" coords="970,67,1024,72,1094,85,1170,110,1206,128,1239,151,1249,163,1253,175,1257,187,1265,198,1282,207,1299,211,1318,214,1342,224,1336,224,1316,219,1298,216,1280,212,1262,202,1252,190,1248,177,1245,166,1236,155,1204,133,1168,115,1093,90,1023,77,971,72"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="486,475,504,519,528,556,575,605,628,647,686,685,746,717,807,744,866,766,976,802,971,802,865,771,805,749,744,721,683,689,625,652,571,609,524,560,499,521,485,480"/>
+<area shape="rect" id="Node000006" href="$classstd_1_1optional_3_01NonCoulombType_01_4.html" title=" " alt="" coords="238,31,446,103"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="337,100,337,150,340,175,346,199,367,226,362,227,341,201,335,176,332,150,336,106"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="867,484,873,522,882,557,901,600,924,641,982,718,976,717,920,644,896,603,877,559,868,523,865,489"/>
+<area shape="rect" id="Node000008" href="$classstd_1_1optional_3_01Distance_01_4.html" title=" " alt="" coords="554,31,705,103"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="653,100,688,151,701,177,708,187,719,198,734,206,750,210,768,214,790,225,785,226,766,219,749,215,733,211,715,202,704,191,697,180,683,154,652,105"/>
+<area shape="poly" id="edge11_Node000009_Node000008" title=" " alt="" coords="574,105,553,126,535,149,526,174,527,186,533,199,541,208,552,211,564,214,578,222,579,224,574,225,575,226,562,219,550,216,539,212,528,201,522,188,521,174,530,147,549,122,577,101"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="661,484,668,523,680,557,707,598,739,635,775,668,814,698,897,748,977,787,972,787,894,753,811,703,771,672,735,639,702,601,676,559,663,524,659,489"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="1068,476,1075,566,1071,564,1065,480"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="1288,31,1425,103"/>
+<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="1285,89,1229,117,1200,134,1174,154,1133,219,1129,216,1170,151,1197,130,1227,112,1290,87"/>
+<area shape="poly" id="edge17_Node000012_Node000011" title=" " alt="" coords="1353,101,1344,150,1330,201,1323,218,1318,215,1324,199,1339,149,1350,105"/>
+<area shape="poly" id="edge23_Node000015_Node000011" title=" " alt="" coords="1425,84,1476,110,1498,129,1516,151,1527,183,1526,217,1522,215,1522,184,1511,154,1494,132,1473,115,1425,90"/>
+<area shape="poly" id="edge16_Node000001_Node000012" title=" " alt="" coords="1228,476,1208,559,1202,577,1198,573,1203,557,1224,480"/>
+<area shape="poly" id="edge19_Node000001_Node000013" title=" " alt="" coords="1576,476,1546,521,1512,560,1440,624,1361,681,1283,731,1211,772,1209,767,1280,726,1358,676,1436,619,1508,556,1541,518,1571,480"/>
+<area shape="rect" id="Node000014" href="$classstd_1_1optional_3_01InvDistance_01_4.html" title=" " alt="" coords="1555,31,1726,103"/>
+<area shape="poly" id="edge20_Node000013_Node000014" title=" " alt="" coords="1642,101,1643,217,1638,214,1639,105"/>
+<area shape="poly" id="edge22_Node000001_Node000015" title=" " alt="" coords="1380,476,1326,560,1269,634,1208,706,1205,702,1264,631,1322,556,1375,480"/>
+<area shape="rect" id="Node000016" href="$structCoulombPotentialConfig.html" title="Configuration structure for Coulomb potential parameters." alt="" coords="2053,319,2247,392"/>
+<area shape="poly" id="edge25_Node000001_Node000016" title=" " alt="" coords="2074,391,1211,777,1209,772,2069,392"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="1983,22,2135,112"/>
+<area shape="poly" id="edge26_Node000016_Node000017" title=" " alt="" coords="2074,109,2136,304,2131,302,2071,113"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="2159,14,2324,120"/>
+<area shape="poly" id="edge27_Node000016_Node000018" title=" " alt="" coords="2227,118,2168,305,2164,301,2223,122"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="2349,22,2553,112"/>
+<area shape="poly" id="edge28_Node000016_Node000019" title=" " alt="" coords="2415,110,2330,202,2207,311,2204,306,2326,198,2411,113"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="2578,14,2772,120"/>
+<area shape="poly" id="edge29_Node000016_Node000020" title=" " alt="" coords="2608,119,2547,163,2483,202,2364,264,2251,315,2249,310,2362,259,2480,198,2544,158,2603,121"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="1749,5,1958,129"/>
+<area shape="poly" id="edge30_Node000016_Node000021" title=" " alt="" coords="1904,126,1971,198,2034,256,2095,309,2090,308,2030,260,1967,202,1903,131"/>
+</map>

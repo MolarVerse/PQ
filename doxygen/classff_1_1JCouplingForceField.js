@@ -1,14 +1,14 @@
 var classff_1_1JCouplingForceField =
 [
     [ "JCouplingForceField", "classff_1_1JCouplingForceField.html#ad96a1070b068f2cc20401bf6e163c584", null ],
-    [ "calculateEnergyAndForces", "classff_1_1JCouplingForceField.html#a787a3f0636ae43aae04f01d3e4f6a90c", null ],
+    [ "calculateEnergyAndForces", "classff_1_1JCouplingForceField.html#a81cbb9f6f6f29a89d964df81aaab96a2", null ],
     [ "getA", "classff_1_1JCouplingForceField.html#a7c398619afb4e04634a5210b3063e7fd", null ],
     [ "getB", "classff_1_1JCouplingForceField.html#afdcd929b3c492676a37269101640b535", null ],
     [ "getC", "classff_1_1JCouplingForceField.html#a88ec590cf0de9a6b4db2d87a86e7902f", null ],
     [ "getForceConstant", "classff_1_1JCouplingForceField.html#ad5df9063ca22d9306faf3ea699f73973", null ],
     [ "getJ0", "classff_1_1JCouplingForceField.html#a98007a0d1729742e5c7053ab4d2a568f", null ],
     [ "getLowerSymmetry", "classff_1_1JCouplingForceField.html#a63adad881995090053e5057d3d8a5c79", null ],
-    [ "getPhaseShift", "classff_1_1JCouplingForceField.html#a57dde6509a1a0f16b3a26e46e0a5a78b", null ],
+    [ "getPhaseShift", "classff_1_1JCouplingForceField.html#a7e9cf66bed3c9836860fef9a6105693b", null ],
     [ "getType", "classff_1_1JCouplingForceField.html#a1a5b671250fe685281f7766f76318695", null ],
     [ "getUpperSymmetry", "classff_1_1JCouplingForceField.html#ae2d91d258eb6076a4416eefbd7189034", null ],
     [ "setA", "classff_1_1JCouplingForceField.html#af3c2db3e06185bff7439fee97b13f316", null ],
@@ -17,7 +17,7 @@ var classff_1_1JCouplingForceField =
     [ "setForceConstant", "classff_1_1JCouplingForceField.html#a551e04002fc3999b5c72b17f5aad4d76", null ],
     [ "setJ0", "classff_1_1JCouplingForceField.html#a230195c7d11f3120cae9f34306bc0b0b", null ],
     [ "setLowerSymmetry", "classff_1_1JCouplingForceField.html#ae8f7748c9dada55e7185d13efbe8577a", null ],
-    [ "setPhaseShift", "classff_1_1JCouplingForceField.html#aa553f02f3c427a49f593e219b275702f", null ],
+    [ "setPhaseShift", "classff_1_1JCouplingForceField.html#ab63a7c89a9f8d4a741fc6ef1cff61e50", null ],
     [ "setUpperSymmetry", "classff_1_1JCouplingForceField.html#ae24703de8537200090e13cbba0f81dab", null ],
     [ "_a", "classff_1_1JCouplingForceField.html#a3e7e701c87e860798be90a4e0223373c", null ],
     [ "_b", "classff_1_1JCouplingForceField.html#a9c4c45478281b73af8d3eb847aaf3208", null ],
@@ -25,7 +25,7 @@ var classff_1_1JCouplingForceField =
     [ "_forceConstant", "classff_1_1JCouplingForceField.html#a6bc54612411117ff8ba2bb5788678654", null ],
     [ "_j0", "classff_1_1JCouplingForceField.html#ad8dd8ce4117f7459f52c26332ba58873", null ],
     [ "_lowerSymmetry", "classff_1_1JCouplingForceField.html#aa4317e47513b687fdc3370c20fe16ed6", null ],
-    [ "_phaseShift", "classff_1_1JCouplingForceField.html#a2b0cd68a7a204d4230d40cbc2497646e", null ],
+    [ "_phaseShift", "classff_1_1JCouplingForceField.html#a56d583ccf0f952d1bc88da1b2182ee65", null ],
     [ "_type", "classff_1_1JCouplingForceField.html#aa641e14fe88d55af3948c701b1c62b50", null ],
     [ "_upperSymmetry", "classff_1_1JCouplingForceField.html#a41c6e0d533b434e34f70c1941b78c9af", null ]
 ];

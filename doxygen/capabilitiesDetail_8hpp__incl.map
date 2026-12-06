@@ -1,0 +1,20 @@
+<map id="/home/runner/work/PQ/PQ/apps/capabilitiesDetail.hpp" name="/home/runner/work/PQ/PQ/apps/capabilitiesDetail.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="40,5,264,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,115,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,53,88,89,84,86,129,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="46,174,143,201"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="150,49,129,127,112,162,108,158,124,125,146,52"/>
+<area shape="rect" id="Node000004" href="$jsonOutput_8hpp.html" title=" " alt="" coords="245,98,366,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="193,48,270,90,265,91,192,53"/>
+<area shape="poly" id="edge7_Node000004_Node000003" title=" " alt="" coords="270,126,147,171,146,166,265,126"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="167,174,246,201"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="290,125,237,167,235,162,285,127"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="271,174,340,201"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="307,124,308,160,303,156,303,128"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="364,174,439,201"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="323,124,375,164,370,164,322,129"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="464,174,555,201"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="342,124,461,168,456,168,341,129"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="580,174,642,201"/>
+<area shape="poly" id="edge9_Node000004_Node000009" title=" " alt="" coords="366,124,567,173,562,174,365,129"/>
+</map>

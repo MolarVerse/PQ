@@ -1,0 +1,7 @@
+<map id="QM::detail::aseCell" name="QM::detail::aseCell">
+<area shape="rect" id="Node000001" title="get the cell of the ASE Atoms object" alt="" coords="5,48,150,76"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBox.html#a36dcc6be621cbc1f0bb32ed1fa36f998" title="gets the box angles" alt="" coords="198,5,369,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,48,185,44,180,46,151,53"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBox.html#ab1a8e548ef7a94d6760bd1fdd5d1519a" title="gets the box dimensions" alt="" coords="198,75,369,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="150,72,185,80,180,80,150,77"/>
+</map>

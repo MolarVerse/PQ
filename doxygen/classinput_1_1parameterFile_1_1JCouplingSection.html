@@ -138,13 +138,14 @@ Collaboration diagram for input::parameterFile::JCouplingSection:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a6cd0bf05f613bc1ebd63d21cfcf88fdb" id="r_a6cd0bf05f613bc1ebd63d21cfcf88fdb"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6cd0bf05f613bc1ebd63d21cfcf88fdb">keyword</a> () override</td></tr>
 <tr class="memdesc:a6cd0bf05f613bc1ebd63d21cfcf88fdb"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns the keyword of the j-coupling section  <br /></td></tr>
-<tr class="memitem:a1b799e269985ae9355c34cb72d927050" id="r_a1b799e269985ae9355c34cb72d927050"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b799e269985ae9355c34cb72d927050">processSection</a> (std::vector&lt; std::string &gt; &amp;lineElements, <a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;<a class="el" href="namespaceengine.html">engine</a>, size_t lineNumber) override</td></tr>
-<tr class="memdesc:a1b799e269985ae9355c34cb72d927050"><td class="mdescLeft">&#160;</td><td class="mdescRight">processes one line of the j-coupling section of the parameter file and adds the j-coupling type to the force field  <br /></td></tr>
-<tr class="memitem:a0b105d5eb4a85aca7cbacd9d494f88f5" id="r_a0b105d5eb4a85aca7cbacd9d494f88f5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b105d5eb4a85aca7cbacd9d494f88f5">processHeader</a> (std::vector&lt; std::string &gt; &amp;, <a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;, size_t) override</td></tr>
+<tr class="memitem:a7792119baf9c62b5964cefd8189c6e29" id="r_a7792119baf9c62b5964cefd8189c6e29"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7792119baf9c62b5964cefd8189c6e29">processSection</a> (std::vector&lt; std::string &gt; &amp;lineElements, size_t lineNumber, <a class="el" href="structinput_1_1parameterFile_1_1ParamterFileProcessData.html">ParamterFileProcessData</a> &amp;processData) override</td></tr>
+<tr class="memdesc:a7792119baf9c62b5964cefd8189c6e29"><td class="mdescLeft">&#160;</td><td class="mdescRight">processes one line of the j-coupling section of the parameter file and adds the j-coupling type to the force field  <br /></td></tr>
+<tr class="memitem:a16dba311e3fdb42ad4d1c44ce92d4d2b" id="r_a16dba311e3fdb42ad4d1c44ce92d4d2b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16dba311e3fdb42ad4d1c44ce92d4d2b">processHeader</a> (std::vector&lt; std::string &gt; &amp;lineElements, size_t lineNumber, <a class="el" href="structinput_1_1parameterFile_1_1ParamterFileProcessData.html">ParamterFileProcessData</a> &amp;processData) override</td></tr>
+<tr class="memdesc:a16dba311e3fdb42ad4d1c44ce92d4d2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">processes the header of the section, not implemented yet  <br /></td></tr>
 <tr class="inherit_header pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html">input::parameterFile::ParameterFileSection</a></td></tr>
 <tr class="memitem:a47b5aea7fe64eba5a6fd803babf44961 inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection" id="r_a47b5aea7fe64eba5a6fd803babf44961"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#a47b5aea7fe64eba5a6fd803babf44961">~ParameterFileSection</a> ()=default</td></tr>
-<tr class="memitem:a454cc6f09bfcb1657d0e43a9e322ad46 inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection" id="r_a454cc6f09bfcb1657d0e43a9e322ad46"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#a454cc6f09bfcb1657d0e43a9e322ad46">process</a> (std::vector&lt; std::string &gt; &amp;lineElements, <a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;<a class="el" href="namespaceengine.html">engine</a>, size_t &amp;lineNumber)</td></tr>
-<tr class="memdesc:a454cc6f09bfcb1657d0e43a9e322ad46 inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection"><td class="mdescLeft">&#160;</td><td class="mdescRight">reads a general parameter file section  <br /></td></tr>
+<tr class="memitem:ad4864abe66cf946b05f09b05b8aaf876 inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection" id="r_ad4864abe66cf946b05f09b05b8aaf876"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#ad4864abe66cf946b05f09b05b8aaf876">process</a> (std::vector&lt; std::string &gt; &amp;lineElements, size_t &amp;lineNumber, <a class="el" href="structinput_1_1parameterFile_1_1ParamterFileProcessData.html">ParamterFileProcessData</a> &amp;processData)</td></tr>
+<tr class="memdesc:ad4864abe66cf946b05f09b05b8aaf876 inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection"><td class="mdescLeft">&#160;</td><td class="mdescRight">reads a general parameter file section  <br /></td></tr>
 <tr class="memitem:a7e869bcea585b8af8c796d25eceb72ed inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection" id="r_a7e869bcea585b8af8c796d25eceb72ed"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#a7e869bcea585b8af8c796d25eceb72ed">endedNormally</a> (bool)</td></tr>
 <tr class="memdesc:a7e869bcea585b8af8c796d25eceb72ed inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection"><td class="mdescLeft">&#160;</td><td class="mdescRight">check if section ended normally  <br /></td></tr>
 <tr class="memitem:aa5389a2e9753ea7e416b70cf81804101 inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection" id="r_aa5389a2e9753ea7e416b70cf81804101"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#aa5389a2e9753ea7e416b70cf81804101">setFp</a> (std::ifstream *file)</td></tr>
@@ -180,21 +181,11 @@ Public Member Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>"j-couplings" </dd></dl>
 
 <p>Implements <a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#ab5a903c20182ea9b944a512791539512">input::parameterFile::ParameterFileSection</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="classinput_1_1parameterFile_1_1JCouplingSection_a6cd0bf05f613bc1ebd63d21cfcf88fdb_icgraph.png" border="0" usemap="#aclassinput_1_1parameterFile_1_1JCouplingSection_a6cd0bf05f613bc1ebd63d21cfcf88fdb_icgraph" loading="lazy" alt=""/></div>
-<map name="aclassinput_1_1parameterFile_1_1JCouplingSection_a6cd0bf05f613bc1ebd63d21cfcf88fdb_icgraph" id="aclassinput_1_1parameterFile_1_1JCouplingSection_a6cd0bf05f613bc1ebd63d21cfcf88fdb_icgraph">
-<area shape="rect" title="returns the keyword of the j&#45;coupling section" alt="" coords="122,5,323,50"/>
-<area shape="rect" href="testJCouplingTypesSection_8cpp.html#a5dda07907b3caeb99774aea9a3241b60" title=" " alt="" coords="5,14,74,42"/>
-<area shape="poly" title=" " alt="" coords="104,28,74,30,74,25,109,27"/>
-</map>
-</div>
 
 </div>
 </div>
-<a id="a0b105d5eb4a85aca7cbacd9d494f88f5" name="a0b105d5eb4a85aca7cbacd9d494f88f5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0b105d5eb4a85aca7cbacd9d494f88f5">&#9670;&#160;</a></span>processHeader()</h2>
+<a id="a16dba311e3fdb42ad4d1c44ce92d4d2b" name="a16dba311e3fdb42ad4d1c44ce92d4d2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16dba311e3fdb42ad4d1c44ce92d4d2b">&#9670;&#160;</a></span>processHeader()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -205,32 +196,34 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">void input::parameterFile::JCouplingSection::processHeader </td>
           <td>(</td>
-          <td class="paramtype">std::vector&lt; std::string &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+          <td class="paramtype">std::vector&lt; std::string &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lineElements</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>lineNumber</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structinput_1_1parameterFile_1_1ParamterFileProcessData.html">ParamterFileProcessData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>processData</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implements <a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#aa68b107f2d0cf0d4518d6ebf1a250d77">input::parameterFile::ParameterFileSection</a>.</p>
+<p>processes the header of the section, not implemented yet </p>
+
+<p>Implements <a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#a5e3279bd58a88b7826adbb11be133316">input::parameterFile::ParameterFileSection</a>.</p>
 
 </div>
 </div>
-<a id="a1b799e269985ae9355c34cb72d927050" name="a1b799e269985ae9355c34cb72d927050"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1b799e269985ae9355c34cb72d927050">&#9670;&#160;</a></span>processSection()</h2>
+<a id="a7792119baf9c62b5964cefd8189c6e29" name="a7792119baf9c62b5964cefd8189c6e29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7792119baf9c62b5964cefd8189c6e29">&#9670;&#160;</a></span>processSection()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -246,12 +239,12 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>, </td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>lineNumber</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>lineNumber</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structinput_1_1parameterFile_1_1ParamterFileProcessData.html">ParamterFileProcessData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>processData</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -285,8 +278,8 @@ Here is the caller graph for this function:</div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">lineElements</td><td></td></tr>
-    <tr><td class="paramname">engine</td><td></td></tr>
-    <tr><td class="paramname">lineNumber</td><td>the line number in the parameter file being processed</td></tr>
+    <tr><td class="paramname">lineNumber</td><td>the line number in the parameter file being processed </td></tr>
+    <tr><td class="paramname">processData</td><td>Reference to the <a class="el" href="structinput_1_1parameterFile_1_1ParamterFileProcessData.html">ParamterFileProcessData</a> object used to store processed parameter file data</td></tr>
   </table>
   </dd>
 </dl>
@@ -297,35 +290,15 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p>Implements <a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#a30ba0d94fb2b2276224cf046ed7e4484">input::parameterFile::ParameterFileSection</a>.</p>
+<p>Implements <a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#ada6a940700fd05fc8cb9d17ab3f92e81">input::parameterFile::ParameterFileSection</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="classinput_1_1parameterFile_1_1JCouplingSection_a1b799e269985ae9355c34cb72d927050_cgraph.png" border="0" usemap="#aclassinput_1_1parameterFile_1_1JCouplingSection_a1b799e269985ae9355c34cb72d927050_cgraph" loading="lazy" alt=""/></div>
-<map name="aclassinput_1_1parameterFile_1_1JCouplingSection_a1b799e269985ae9355c34cb72d927050_cgraph" id="aclassinput_1_1parameterFile_1_1JCouplingSection_a1b799e269985ae9355c34cb72d927050_cgraph">
+<div class="center"><img src="classinput_1_1parameterFile_1_1JCouplingSection_a7792119baf9c62b5964cefd8189c6e29_cgraph.png" border="0" usemap="#aclassinput_1_1parameterFile_1_1JCouplingSection_a7792119baf9c62b5964cefd8189c6e29_cgraph" loading="lazy" alt=""/></div>
+<map name="aclassinput_1_1parameterFile_1_1JCouplingSection_a7792119baf9c62b5964cefd8189c6e29_cgraph" id="aclassinput_1_1parameterFile_1_1JCouplingSection_a7792119baf9c62b5964cefd8189c6e29_cgraph">
 <area shape="rect" title="processes one line of the j&#45;coupling section of the parameter file and adds the j&#45;coupling type to th..." alt="" coords="5,5,202,67"/>
 <area shape="rect" href="classff_1_1JCouplingType.html#a69300f804e9614ccf36092fdc99e193f" title="set if the upper symmetry should be used" alt="" coords="250,14,398,58"/>
 <area shape="poly" title=" " alt="" coords="202,34,237,36,232,36,202,39"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="classinput_1_1parameterFile_1_1JCouplingSection_a1b799e269985ae9355c34cb72d927050_icgraph.png" border="0" usemap="#aclassinput_1_1parameterFile_1_1JCouplingSection_a1b799e269985ae9355c34cb72d927050_icgraph" loading="lazy" alt=""/></div>
-<map name="aclassinput_1_1parameterFile_1_1JCouplingSection_a1b799e269985ae9355c34cb72d927050_icgraph" id="aclassinput_1_1parameterFile_1_1JCouplingSection_a1b799e269985ae9355c34cb72d927050_icgraph">
-<area shape="rect" title="processes one line of the j&#45;coupling section of the parameter file and adds the j&#45;coupling type to th..." alt="" coords="122,119,318,181"/>
-<area shape="rect" href="testJCouplingTypesSection_8cpp.html#a62ca5b962e6168dcc056e1f1c1744c6d" title=" " alt="" coords="5,5,74,33"/>
-<area shape="poly" title=" " alt="" coords="162,111,60,36,61,31,166,108"/>
-<area shape="rect" href="testJCouplingTypesSection_8cpp.html#a4d7bc6ecb7c26d118edb8ae2c6f45dbb" title=" " alt="" coords="5,57,74,85"/>
-<area shape="poly" title=" " alt="" coords="131,114,74,88,73,83,136,111"/>
-<area shape="rect" href="testJCouplingTypesSection_8cpp.html#ae110e8fe4ac0179f8baa4d47fc742ed7" title=" " alt="" coords="5,109,74,137"/>
-<area shape="poly" title=" " alt="" coords="104,135,75,131,73,126,109,131"/>
-<area shape="rect" href="testJCouplingTypesSection_8cpp.html#a424667491a5a409c642fa77293ac5a8a" title=" " alt="" coords="5,161,74,189"/>
-<area shape="poly" title=" " alt="" coords="104,168,75,173,73,168,108,164"/>
-<area shape="rect" href="testJCouplingTypesSection_8cpp.html#a96d56c2cefe000ccd3d32c24f4312c8e" title=" " alt="" coords="5,213,74,241"/>
-<area shape="poly" title=" " alt="" coords="131,189,75,215,72,211,134,185"/>
-<area shape="rect" href="testJCouplingTypesSection_8cpp.html#a4510d54b62aba25a37bfcc5f7ee348fb" title=" " alt="" coords="5,265,74,293"/>
-<area shape="poly" title=" " alt="" coords="165,192,62,267,59,263,162,188"/>
 </map>
 </div>
 

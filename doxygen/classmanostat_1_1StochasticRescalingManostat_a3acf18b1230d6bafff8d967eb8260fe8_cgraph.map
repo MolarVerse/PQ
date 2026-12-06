@@ -1,0 +1,69 @@
+<map id="manostat::StochasticRescalingManostat::applyManostat" name="manostat::StochasticRescalingManostat::applyManostat">
+<area shape="rect" id="Node000001" title="apply Stochastic Rescaling manostat for NPT ensemble" alt="" coords="5,693,227,738"/>
+<area shape="rect" id="Node000002" href="$classmanostat_1_1Manostat.html#a9420afb1c05d67de61043f3cf791411e" title="transform a scaling tensor into simulation space" alt="" coords="305,125,466,170"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,692,183,544,272,343,318,255,364,181,361,186,323,258,277,345,187,546,128,694"/>
+<area shape="rect" id="Node000007" href="$classmanostat_1_1Manostat.html#a95639561ad25ab0f837cba4ca920c538" title="Validate a resize without changing the live cell or atoms." alt="" coords="309,356,462,401"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="125,692,181,585,223,519,273,457,301,430,335,407,331,412,305,434,277,460,228,522,186,587,130,694"/>
+<area shape="rect" id="Node000015" href="$classmolsys_1_1SimulationBox.html#a024f25e2a19f79d770c79b22ceaa7a4a" title="get the Box/Cell" alt="" coords="569,416,740,461"/>
+<area shape="poly" id="edge28_Node000001_Node000015" title=" " alt="" coords="129,691,186,617,227,575,273,540,342,505,415,479,488,460,556,449,551,452,489,465,417,484,344,510,276,545,230,579,190,620,134,694"/>
+<area shape="rect" id="Node000016" href="$classmanostat_1_1StochasticRescalingManostat.html#a2be5c78f8168e0a61ed09615b9376108" title="calculate mu as scaling factor for Stochastic Rescaling manostat (isotropic)" alt="" coords="275,555,496,599"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="145,691,203,650,273,609,291,604,287,607,276,614,206,654,149,694"/>
+<area shape="rect" id="Node000023" href="$classmanostat_1_1Manostat.html#ad03221aa6625c515931163498675f6b3" title="calculate the pressure of the system" alt="" coords="309,624,462,669"/>
+<area shape="poly" id="edge25_Node000001_Node000023" title=" " alt="" coords="204,690,296,668,292,672,207,695"/>
+<area shape="rect" id="Node000024" href="$classmolsys_1_1SimulationBox.html#ad02c7666d817b8a4a5367c5eedad2025" title="checks if the coulomb radius cut off is smaller than half of the minimal box dimension" alt="" coords="296,693,475,738"/>
+<area shape="poly" id="edge26_Node000001_Node000024" title=" " alt="" coords="226,713,282,714,278,717,228,718"/>
+<area shape="rect" id="Node000026" href="$classmolsys_1_1SimulationBox.html#a97ae4cc6970307c249ec0c220c97aef7" title="get the density" alt="" coords="300,763,471,807"/>
+<area shape="poly" id="edge29_Node000001_Node000026" title=" " alt="" coords="205,736,287,758,282,760,206,741"/>
+<area shape="rect" id="Node000027" href="$classmolsys_1_1SimulationBox.html#a123d9b807c190d1da6bb02d37645acf6" title="get all molecules" alt="" coords="300,832,471,877"/>
+<area shape="poly" id="edge30_Node000001_Node000027" title=" " alt="" coords="146,736,206,777,276,817,292,825,286,827,273,822,203,782,147,741"/>
+<area shape="rect" id="Node000028" href="$classmolsys_1_1SimulationBox.html#afb42406c9bb0128bd57dadad45be03fd" title="calculates the volume" alt="" coords="300,901,471,946"/>
+<area shape="poly" id="edge31_Node000001_Node000028" title=" " alt="" coords="132,736,191,810,231,851,276,887,289,895,283,896,273,891,227,855,187,814,132,741"/>
+<area shape="rect" id="Node000029" href="$classmolsys_1_1SimulationBox.html#adbaff5ad48ae7029dc4d7124a26d9bf4" title="scales the box" alt="" coords="300,971,471,1015"/>
+<area shape="poly" id="edge32_Node000001_Node000029" title=" " alt="" coords="126,736,148,783,180,842,223,904,248,932,276,956,288,966,283,966,273,960,245,935,219,907,176,845,144,786,126,741"/>
+<area shape="rect" id="Node000031" href="$globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="333,1042,438,1070"/>
+<area shape="poly" id="edge34_Node000001_Node000031" title=" " alt="" coords="122,736,140,796,169,875,190,916,214,956,243,993,276,1026,296,1038,320,1048,315,1048,294,1042,273,1030,239,997,210,959,185,919,164,877,135,798,122,741"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1Box.html#a98d364d3b62df674f97b5f7da26149c8" title=" " alt="" coords="558,5,751,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="428,123,543,67,577,54,573,58,545,71,431,127"/>
+<area shape="rect" id="Node000004" href="$classmolsys_1_1Box.html#a281db8690ac79474b64431301151639c" title=" " alt="" coords="819,76,1016,104"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="464,125,544,110,678,97,806,91,801,94,679,102,544,116,467,130"/>
+<area shape="rect" id="Node000005" href="$classmolsys_1_1Box.html#a812b8e1ef53887a69996786c36cf46f9" title=" " alt="" coords="553,125,756,170"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="465,145,539,146,535,149,467,150"/>
+<area shape="rect" id="Node000006" href="$classmolsys_1_1Box.html#a1f68e99fa4f29164f6929b77ef1b65fb" title=" " alt="" coords="550,194,759,222"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="465,163,577,189,572,191,467,168"/>
+<area shape="rect" id="Node000008" href="$classmanostat_1_1Manostat.html#a919ec48c833b8a4412b92e3a0e41db04" title="Scale and validate a candidate cell." alt="" coords="577,245,732,290"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="435,353,543,307,579,294,575,298,545,311,438,358"/>
+<area shape="rect" id="Node000012" href="$namespacelinalg.html#a3c68bcb069b08372c949e4006d9884e5" title=" " alt="" coords="861,356,974,384"/>
+<area shape="poly" id="edge16_Node000007_Node000012" title=" " alt="" coords="461,361,544,350,655,345,766,350,848,360,843,361,765,356,655,351,544,356,463,366"/>
+<area shape="rect" id="Node000014" href="$classmolsys_1_1Box.html#a88c57f7c0f780b860fb3ed68034aa422" title=" " alt="" coords="582,364,727,392"/>
+<area shape="poly" id="edge14_Node000007_Node000014" title=" " alt="" coords="461,376,569,377,564,380,463,381"/>
+<area shape="poly" id="edge15_Node000007_Node000015" title=" " alt="" coords="461,393,556,415,552,417,463,398"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="731,251,764,231,775,218,782,204,787,176,792,148,799,133,812,119,828,110,824,113,815,123,804,136,797,149,792,177,787,206,779,221,767,235,735,255"/>
+<area shape="rect" id="Node000009" href="$classmolsys_1_1Box.html#a348937ab1bf7e505dd66aaa2bf951a80" title="get the box angles" alt="" coords="818,132,1017,160"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="731,248,764,231,779,216,787,201,795,185,812,170,824,165,820,169,815,174,800,188,791,203,783,219,767,235,734,252"/>
+<area shape="rect" id="Node000010" href="$classmolsys_1_1Box.html#aa19de96866160c4d63451a06667ce248" title=" " alt="" coords="813,184,1022,229"/>
+<area shape="poly" id="edge10_Node000008_Node000010" title=" " alt="" coords="731,247,806,231,802,234,734,252"/>
+<area shape="rect" id="Node000011" href="$classmolsys_1_1Box.html#add893704135fe2ec687897ad14e04ccc" title=" " alt="" coords="828,252,1007,280"/>
+<area shape="poly" id="edge11_Node000008_Node000011" title=" " alt="" coords="732,265,815,266,810,268,734,270"/>
+<area shape="poly" id="edge12_Node000008_Node000012" title=" " alt="" coords="724,288,767,307,791,325,815,341,849,355,844,357,812,346,788,329,764,311,725,293"/>
+<area shape="rect" id="Node000013" href="$classmolsys_1_1Box.html#a54f4931d68be1df1634ac216609f61c8" title=" " alt="" coords="833,304,1002,332"/>
+<area shape="poly" id="edge13_Node000008_Node000013" title=" " alt="" coords="732,280,830,300,825,302,733,285"/>
+<area shape="rect" id="Node000017" href="$classmanostat_1_1Manostat.html#a4deadf08ee897577f94d0b0990b06696" title="get the pressure in pascal" alt="" coords="578,485,731,530"/>
+<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="474,552,566,530,561,533,476,556"/>
+<area shape="rect" id="Node000018" href="$classmanostat_1_1Manostat.html#a440cb9b551597e00c96b3d788fc6d940" title="get the pressure tensor in pascal" alt="" coords="577,555,732,599"/>
+<area shape="poly" id="edge19_Node000016_Node000018" title=" " alt="" coords="495,574,564,576,559,578,497,580"/>
+<area shape="rect" id="Node000019" href="$classmanostat_1_1Manostat.html#ac15fdce5c3c9c6e772180815a819f76e" title="get the manostat settings" alt="" coords="841,615,994,659"/>
+<area shape="poly" id="edge20_Node000016_Node000019" title=" " alt="" coords="479,597,544,609,693,625,828,634,823,635,692,630,544,614,480,603"/>
+<area shape="rect" id="Node000020" href="$classmanostat_1_1StochasticRescalingManostat.html#aad7ece15659bb3cf54c50f44d5d34f30" title="Check if a specific axis is fixed." alt="" coords="544,675,765,719"/>
+<area shape="poly" id="edge21_Node000016_Node000020" title=" " alt="" coords="471,597,497,609,512,621,522,632,531,643,545,653,570,668,565,668,543,658,528,646,518,635,509,624,495,614,472,603"/>
+<area shape="rect" id="Node000022" href="$namespacelinalg.html#a9b44a11e7c2d9418476b3a992d903ae2" title=" " alt="" coords="573,743,736,771"/>
+<area shape="poly" id="edge24_Node000016_Node000022" title=" " alt="" coords="480,597,498,610,511,625,518,641,522,672,527,702,533,716,546,730,562,742,556,742,542,734,529,719,521,703,517,673,513,642,506,628,494,614,480,603"/>
+<area shape="poly" id="edge22_Node000020_Node000019" title=" " alt="" coords="755,672,829,657,824,659,756,677"/>
+<area shape="rect" id="Node000021" href="$config_2enums_2manostat_8cpp.html#a5fd9e28e7868b07d8deb9ee7ebfc47be" title="checks if a specific axis is fixed in the given FixedAxis bitmask" alt="" coords="870,683,965,711"/>
+<area shape="poly" id="edge23_Node000020_Node000021" title=" " alt="" coords="765,694,857,696,852,698,766,700"/>
+<area shape="rect" id="Node000025" href="$classmolsys_1_1SimulationBox.html#a4c7c30b461655c15aa83f6abfac0e7e4" title="gets the minimal box dimension" alt="" coords="556,795,754,839"/>
+<area shape="poly" id="edge27_Node000024_Node000025" title=" " alt="" coords="467,736,497,748,521,764,545,780,561,789,556,789,543,785,519,769,495,753,468,741"/>
+<area shape="rect" id="Node000030" href="$classmolsys_1_1SimulationBox.html#a6f269d92cc137a6ce63523470429be8c" title="calculate density of simulationBox" alt="" coords="569,968,740,1013"/>
+<area shape="poly" id="edge33_Node000029_Node000030" title=" " alt="" coords="471,989,556,991,551,992,472,995"/>
+<area shape="rect" id="Node000032" href="$classSingleton.html#a86393ca65e5b91227f2b2491dcf7c653" title=" " alt="" coords="566,1037,743,1082"/>
+<area shape="poly" id="edge35_Node000031_Node000032" title=" " alt="" coords="438,1054,553,1058,548,1058,438,1059"/>
+</map>

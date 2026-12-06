@@ -1,0 +1,9 @@
+<map id="out::energyFileHeader" name="out::energyFileHeader">
+<area shape="rect" id="Node000001" title="column names line of the .en file, one token per data column" alt="" coords="5,57,171,85"/>
+<area shape="rect" id="Node000002" href="$namespaceout.html#ae530f2f398358841f96ff3d5aea78013" title="column label with unit, e.g. &quot;E(TOT)[kcal/mol]&quot;" alt="" coords="219,5,400,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,54,235,36,230,38,151,59"/>
+<area shape="rect" id="Node000003" href="$classout_1_1EnergyColumns.html#ad1ab36dbbaa0cea0b5398657c1f5f514" title="get the active columns" alt="" coords="219,57,400,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,69,205,71,200,72,171,74"/>
+<area shape="rect" id="Node000004" href="$namespaceout.html#af3c90da056b95356a82f5aa2f9f24905" title="construct header title" alt="" coords="262,109,357,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="151,83,249,108,244,110,150,88"/>
+</map>

@@ -1,5 +1,7 @@
 <map id="LJParams" name="LJParams">
-<area shape="rect" id="Node000001" title="Struct to hold Lennard&#45;Jones parameters c6 and c12." alt="" coords="5,173,119,245"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="35,5,90,78"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="64,75,65,156,60,156,61,79"/>
+<area shape="rect" id="Node000001" title="Struct to hold Lennard&#45;Jones parameters c6 and c12." alt="" coords="129,185,243,257"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,175,112"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,109,159,170,154,171,120,114"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="199,5,368,112"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="254,110,218,172,214,169,250,113"/>
 </map>

@@ -1,0 +1,5 @@
+<map id="input::restartFile::MetaDataSection::_setVersion" name="input::restartFile::MetaDataSection::_setVersion">
+<area shape="rect" id="Node000001" title="Parses the version string and stores it as restart version." alt="" coords="5,5,155,67"/>
+<area shape="rect" id="Node000002" href="$classGeneralSettings.html#acd17df7a9675777af6fba04f9f89deb8" title="sets the restart version in the general settings" alt="" coords="203,14,403,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,34,190,36,184,37,155,39"/>
+</map>

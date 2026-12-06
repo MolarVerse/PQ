@@ -1,5 +1,21 @@
 <map id="molsys::SimulationBoxView::getActiveMolecules" name="molsys::SimulationBoxView::getActiveMolecules">
-<area shape="rect" id="Node000001" title="get all active molecules using range&#45;based filtering" alt="" coords="107,5,310,50"/>
-<area shape="rect" id="Node000002" href="$testWaterModels_8cpp.html#ac7a27f81650ca539786fe096f2081ed7" title=" " alt="" coords="5,14,59,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,29,59,30,59,25,94,27"/>
+<area shape="rect" id="Node000001" title="get all MM molecules using range&#45;based filtering" alt="" coords="562,195,765,239"/>
+<area shape="rect" id="Node000002" href="$classpot_1_1PotentialBruteForce.html#a8bbd7e1e44525393ebf13bd92714304a" title="calculates Coulomb forces between core zone molecules and all MM molecules" alt="" coords="287,5,497,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="635,182,583,123,550,91,513,65,490,53,490,48,515,60,553,87,587,119,641,183"/>
+<area shape="rect" id="Node000003" href="$classwaterModel_1_1InterWaterStrategyBruteForce.html#a5e8abaf568344af86488c642e8e8137d" title="Compute core&#45;to&#45;outer Coulomb interactions by brute force." alt="" coords="273,74,511,136"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="601,188,513,150,485,139,485,134,515,145,606,187"/>
+<area shape="rect" id="Node000004" href="$classpot_1_1PotentialBruteForce.html#ade378d74495eaee1f6501f06bcc87128" title="calculates forces, coulombic and non&#45;coulombic energy for brute force routine" alt="" coords="303,160,481,205"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="544,203,482,196,481,191,549,202"/>
+<area shape="rect" id="Node000008" href="$classpot_1_1PotentialBruteForce.html#a9b411626ed4d789e7f1febe977cebc12" title="calculates forces between layer and outer molecules" alt="" coords="284,229,500,274"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="544,233,501,240,500,235,549,231"/>
+<area shape="rect" id="Node000009" href="$classwaterModel_1_1InterWaterStrategyBruteForce.html#a8d56e9325cde2fe4e1101b0943a852d5" title="Compute layer&#45;to&#45;outer Coulomb and non&#45;Coulomb interactions." alt="" coords="270,298,514,360"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="606,245,515,289,486,300,484,295,513,284,601,247"/>
+<area shape="rect" id="Node000010" href="$testWaterModels_8cpp.html#ac7a27f81650ca539786fe096f2081ed7" title=" " alt="" coords="365,384,418,412"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="641,251,588,316,554,348,515,374,491,385,465,392,419,400,418,394,464,387,489,380,513,369,550,343,584,312,636,253"/>
+<area shape="rect" id="Node000005" href="$classpot_1_1PotentialBruteForce.html#acdbcc7844070edf62439a8becd5ca4ed" title="calculates forces between outer&#45;zone molecules" alt="" coords="5,100,222,145"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="285,161,221,148,220,143,290,159"/>
+<area shape="rect" id="Node000006" href="$testBruteForceCellListEquivalence_8cpp.html#a5fdfa81292ff9f75e2f1093c684d073f" title=" " alt="" coords="87,168,140,196"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="285,184,141,185,140,180,289,180"/>
+<area shape="rect" id="Node000007" href="$testWaterModels_8cpp.html#a5eb7cb8c232608ccbf38fd3f31cff889" title=" " alt="" coords="87,220,140,248"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="285,204,142,232,140,227,289,200"/>
 </map>

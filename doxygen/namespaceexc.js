@@ -2,6 +2,7 @@ var namespaceexc =
 [
     [ "PQException", "classexc_1_1PQException.html", "classexc_1_1PQException" ],
     [ "BaseException", "classexc_1_1BaseException.html", "classexc_1_1BaseException" ],
+    [ "InternalException", "classexc_1_1InternalException.html", "classexc_1_1InternalException" ],
     [ "CellListException", "namespaceexc.html#a95f1848bb93d89cfdfd1148fd512fdf9", null ],
     [ "CompileTimeException", "namespaceexc.html#aa2d67bbbfa55321e8bfbf825790fcb4b", null ],
     [ "GuffDatException", "namespaceexc.html#a3091cbca97c6103acf5b8fd5a98eee5d", null ],

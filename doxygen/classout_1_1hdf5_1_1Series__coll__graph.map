@@ -1,0 +1,13 @@
+<map id="out::hdf5::Series&lt; T &gt;" name="out::hdf5::Series&lt; T &gt;">
+<area shape="rect" id="Node000001" title="dataset that grows by one frame per append, chunked and compressed along the frames" alt="" coords="207,408,380,569"/>
+<area shape="rect" id="Node000002" href="$classout_1_1hdf5_1_1Handle.html" title="owns an HDF5 identifier and closes it" alt="" coords="5,173,128,335"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,332,153,382,196,421,191,422,149,385,112,337"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="45,5,88,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="67,75,69,156,64,156,66,80"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="152,218,307,290"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="226,287,226,335,233,383,235,392,230,391,228,384,221,335,224,292"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="334,218,383,290"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="354,288,332,384,329,393,325,390,327,383,350,292"/>
+<area shape="rect" id="Node000006" href="$classhsize__t.html" title=" " alt="" coords="448,218,504,290"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="470,288,455,338,429,385,394,422,391,418,425,382,450,335,466,292"/>
+</map>

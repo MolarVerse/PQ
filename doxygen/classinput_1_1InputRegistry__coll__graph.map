@@ -1,7 +1,7 @@
 <map id="input::InputRegistry" name="input::InputRegistry">
-<area shape="rect" id="Node000001" title="owns a set of InputKey&lt;T&gt; instances for one InputFileParser subclass: register once with defaults,..." alt="" coords="149,1002,335,1186"/>
+<area shape="rect" id="Node000001" title="owns a set of InputKey&lt;T&gt; instances for one InputFileParser subclass: register once with defaults,..." alt="" coords="149,1002,335,1253"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="252,447,445,570"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="354,568,358,652,354,756,341,868,330,924,315,979,312,988,307,985,310,977,325,923,336,867,349,755,352,652,352,573"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="351,568,351,652,346,755,333,867,311,979,309,987,304,985,306,977,328,866,341,754,346,652,349,573"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="99,271,174,343"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="173,334,222,374,284,434,279,436,219,378,175,339"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="31,806,242,929"/>
@@ -14,7 +14,7 @@
 <area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="349,349,351,431,346,430,348,354"/>
 <area shape="rect" id="Node000006" href="$classinput_1_1InputKeyBase.html" title="type&#45;erased base for InputKey&lt;T&gt;, so keys of different T can live in the same InputRegistry" alt="" coords="278,5,419,189"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="349,186,351,246,346,245,348,191"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="166,926,195,987,189,987,164,931"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="161,926,187,987,182,987,160,931"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="54,643,219,733"/>
 <area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="137,730,139,789,134,788,136,735"/>
 <area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="137,564,139,627,134,626,136,570"/>

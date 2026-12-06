@@ -1,0 +1,31 @@
+<map id="PotentialSettings::finalize" name="PotentialSettings::finalize">
+<area shape="rect" id="Node000001" title="Finalize the potential settings based on the job type." alt="" coords="330,309,470,354"/>
+<area shape="rect" id="Node000002" href="$perfInterWater_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="168,5,222,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="391,293,380,239,359,173,327,106,305,75,280,48,252,32,224,24,221,19,254,27,284,44,309,72,331,103,364,171,385,238,396,294"/>
+<area shape="rect" id="Node000003" href="$namespacebenchWaterScaling.html#a0db18bbf4ff05f83ad94a923612cf159" title=" " alt="" coords="108,57,282,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="387,293,373,250,351,197,321,145,302,121,280,100,263,88,262,83,284,96,306,117,325,142,356,195,378,248,393,294"/>
+<area shape="rect" id="Node000005" href="$testPotentialSettings_8cpp.html#ae582a8b203968de8c3191d331bfbefee" title="finalize falls back to the Coulomb cutoff for both non Coulomb radii" alt="" coords="168,109,222,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="382,294,366,261,343,223,315,184,280,152,251,137,223,129,221,124,253,132,284,148,319,181,347,220,370,259,387,295"/>
+<area shape="rect" id="Node000006" href="$testPotentialSettings_8cpp.html#a7e4a7192e9fc21a6d0d283371305b7b7" title="both non Coulomb radii set by the user are kept independently" alt="" coords="168,161,222,189"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="373,296,333,249,308,225,281,204,251,190,223,182,221,177,253,185,283,200,312,221,337,245,378,296"/>
+<area shape="rect" id="Node000007" href="$testPotentialSettings_8cpp.html#a1e077fc671e51ca5716db4d815b31842" title="a user defined non Coulomb radius is kept and inherited by water" alt="" coords="168,213,222,241"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="355,300,320,278,281,256,223,236,221,231,283,251,323,273,360,299"/>
+<area shape="rect" id="Node000008" href="$testPotentialSettings_8cpp.html#af497a4bb11238a87bdecc3c1148f6d28" title="a user defined water radius does not affect the general radius" alt="" coords="168,265,222,293"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="313,311,222,288,221,283,317,308"/>
+<area shape="rect" id="Node000009" href="$testPotentialSettings_8cpp.html#ad05a101b1081b8700cf3276f3e2b691f" title="finalize does not touch the other settings" alt="" coords="168,317,222,345"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="312,333,223,334,221,329,317,330"/>
+<area shape="rect" id="Node000010" href="$testPotentialSettings_8cpp.html#a92d0fba8e550d017b853df54f727a477" title="non QM&#45;only job types (hybrid, optimization) keep the Coulomb cutoff" alt="" coords="168,369,222,397"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="313,354,223,379,221,374,317,351"/>
+<area shape="rect" id="Node000011" href="$testPotentialSettings_8cpp.html#a53d8deaabce859c0366f89ca9f80140a" title="QM only jobs keep explicitly given non Coulomb radii." alt="" coords="168,421,222,449"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="355,364,323,389,283,411,223,432,221,427,281,406,320,384,360,361"/>
+<area shape="rect" id="Node000012" href="$testPotentialSettings_8cpp.html#a45e7fb388db6a805585c715ba2346b0d" title="QM only jobs zero the Coulomb config and the derived radii." alt="" coords="168,473,222,501"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="377,364,337,417,312,442,283,463,253,477,223,485,221,480,251,472,281,458,308,437,333,413,373,368"/>
+<area shape="rect" id="Node000013" href="$testPotentialSettings_8cpp.html#a5b16845209f72d126e23182ca8410f44" title="finalize uses the user defined Coulomb cutoff as fallback" alt="" coords="168,525,222,553"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="386,366,370,403,347,443,319,481,284,515,253,530,223,538,221,533,251,525,280,510,315,478,343,440,366,401,383,370"/>
+<area shape="rect" id="Node000014" href="$testSimulationBoxParser_8cpp.html#add497eb097ca0f4d4a7f2136bde23567" title="tests parsing the &quot;rnoncoulomb&quot; command" alt="" coords="161,577,229,605"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="392,367,378,415,356,468,325,521,306,545,284,567,258,582,230,590,229,585,256,577,280,562,302,541,321,518,351,465,373,413,388,371"/>
+<area shape="rect" id="Node000015" href="$testSimulationBoxParser_8cpp.html#abebe34ec82ed8299573016cd55c6eb4c" title="tests parsing the &quot;rnoncoulomb_water&quot; command" alt="" coords="161,629,229,657"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="395,367,385,425,364,491,331,559,309,591,284,619,258,634,230,642,229,637,256,629,280,614,305,587,327,557,359,489,380,423,392,371"/>
+<area shape="rect" id="Node000004" href="$perfInterWaterN1728_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,57,60,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="90,73,62,73,59,69,94,69"/>
+</map>

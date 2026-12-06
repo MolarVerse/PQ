@@ -1,0 +1,7 @@
+<map id="out::AseTrajOutput::write" name="out::AseTrajOutput::write">
+<area shape="rect" id="Node000001" title="append one frame like ase.io.Trajectory.write and flush" alt="" coords="107,24,248,68"/>
+<area shape="rect" id="Node000002" href="$testAseTrajOutput_8cpp.html#a4f6b070c97e46e577377084fec40ac85" title="errors are reported, not silently ignored" alt="" coords="5,5,59,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,31,59,27,59,21,94,29"/>
+<area shape="rect" id="Node000003" href="$testAseTrajOutput_8cpp.html#a625e13db158a9457afc9ee9b32cc51da" title="header, offsets, JSON and arrays as ASE writes them, in ASE units" alt="" coords="5,57,59,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="89,62,60,69,59,64,94,60"/>
+</map>

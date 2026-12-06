@@ -1,0 +1,5 @@
+<map id="out::hdf5::Handle" name="out::hdf5::Handle">
+<area shape="rect" id="Node000001" title="owns an HDF5 identifier and closes it" alt="" coords="5,173,128,335"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="45,5,88,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="67,75,69,156,64,156,66,80"/>
+</map>

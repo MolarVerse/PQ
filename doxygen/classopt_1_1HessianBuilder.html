@@ -131,7 +131,7 @@ Collaboration diagram for opt::HessianBuilder:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a7a5ddc5aef8c14b388dd38be8b0f7d88" id="r_a7a5ddc5aef8c14b388dd38be8b0f7d88"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a5ddc5aef8c14b388dd38be8b0f7d88">HessianBuilder</a> ()=default</td></tr>
 <tr class="memitem:a6110a710dca481c7a6d1d5151966a9ed" id="r_a6110a710dca481c7a6d1d5151966a9ed"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6110a710dca481c7a6d1d5151966a9ed">~HessianBuilder</a> ()=default</td></tr>
-<tr class="memitem:a42093d52c0e7bf1642d50142c2a66446" id="r_a42093d52c0e7bf1642d50142c2a66446"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespaceopt.html#a6a000c3e4592fbe52fee90d5158b764b">HessianMatrix</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42093d52c0e7bf1642d50142c2a66446">build</a> (<a class="el" href="classopt_1_1Evaluator.html">Evaluator</a> &amp;evaluator, <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;simulationBox) const =0</td></tr>
+<tr class="memitem:a6434c13c55d775e42d32cd13e841f0a6" id="r_a6434c13c55d775e42d32cd13e841f0a6"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="unit__types_8hpp.html#a3d4305e4bfe44851a621f10188d1a295">Hessian</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6434c13c55d775e42d32cd13e841f0a6">build</a> (<a class="el" href="classopt_1_1Evaluator.html">Evaluator</a> &amp;evaluator, <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;simulationBox, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;<a class="el" href="namespacephysicalData.html">physicalData</a>, <a class="el" href="classintraNonBonded_1_1IntraNonBonded.html">intraNonBonded::IntraNonBonded</a> &amp;<a class="el" href="namespaceintraNonBonded.html">intraNonBonded</a>) const =0</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a7a5ddc5aef8c14b388dd38be8b0f7d88" name="a7a5ddc5aef8c14b388dd38be8b0f7d88"></a>
@@ -185,8 +185,8 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a42093d52c0e7bf1642d50142c2a66446" name="a42093d52c0e7bf1642d50142c2a66446"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a42093d52c0e7bf1642d50142c2a66446">&#9670;&#160;</a></span>build()</h2>
+<a id="a6434c13c55d775e42d32cd13e841f0a6" name="a6434c13c55d775e42d32cd13e841f0a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6434c13c55d775e42d32cd13e841f0a6">&#9670;&#160;</a></span>build()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -195,14 +195,24 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="namespaceopt.html#a6a000c3e4592fbe52fee90d5158b764b">HessianMatrix</a> opt::HessianBuilder::build </td>
+          <td class="memname">virtual <a class="el" href="unit__types_8hpp.html#a3d4305e4bfe44851a621f10188d1a295">Hessian</a> opt::HessianBuilder::build </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classopt_1_1Evaluator.html">Evaluator</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>evaluator</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>simulationBox</em></span>&#160;) const</td>
+          <td class="paramtype"><a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>simulationBox</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>physicalData</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classintraNonBonded_1_1IntraNonBonded.html">intraNonBonded::IntraNonBonded</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>intraNonBonded</em></span>&#160;) const</td>
         </tr>
       </table>
   </td>
@@ -212,7 +222,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classopt_1_1AnalyticHessianBuilder.html#a191d6e9cc8b7f24a87767e3fac4cc573">opt::AnalyticHessianBuilder</a>, <a class="el" href="classopt_1_1CentralForceDifferenceHessianBuilder.html#a7b1bc7ebebd805d2debc51599ebb2ea0">opt::CentralForceDifferenceHessianBuilder</a>, <a class="el" href="classopt_1_1FivePointForceDifferenceHessianBuilder.html#a509e36438d98e6a194cd9a108817db95">opt::FivePointForceDifferenceHessianBuilder</a>, and <a class="el" href="classopt_1_1ForwardForceDifferenceHessianBuilder.html#acbc513b3026a9d53ae304d9a85ae97c1">opt::ForwardForceDifferenceHessianBuilder</a>.</p>
+<p>Implemented in <a class="el" href="classopt_1_1AnalyticHessianBuilder.html#a1b532f3dc9662b0c3b430993a6ebed72">opt::AnalyticHessianBuilder</a>, <a class="el" href="classopt_1_1CentralForceDifferenceHessianBuilder.html#a8cd7aaa8eb74e3dad271922300418064">opt::CentralForceDifferenceHessianBuilder</a>, <a class="el" href="classopt_1_1FivePointForceDifferenceHessianBuilder.html#a26e746b256275d7e91fc5725607cb523">opt::FivePointForceDifferenceHessianBuilder</a>, and <a class="el" href="classopt_1_1ForwardForceDifferenceHessianBuilder.html#afb91798d1e9f9401c004ecca32eaa65c">opt::ForwardForceDifferenceHessianBuilder</a>.</p>
 
 </div>
 </div>

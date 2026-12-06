@@ -1,11 +1,9 @@
 <map id="intraNonBonded::IntraNonBondedContainer" name="intraNonBonded::IntraNonBondedContainer">
-<area shape="rect" id="Node000001" title="represents a container for a single intra non bonded type" alt="" coords="25,458,230,592"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,296,145,385"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,383,106,442,101,442,87,388"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="169,296,333,385"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="224,383,183,446,179,443,220,387"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="188,151,314,223"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="252,220,254,280,249,278,250,225"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="237,5,265,78"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="252,75,254,134,249,133,250,80"/>
+<area shape="rect" id="Node000001" title="represents a container for a single intra non bonded type" alt="" coords="47,330,252,464"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,168,145,257"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,254,119,314,114,315,92,259"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="169,168,368,257"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="242,255,204,317,200,314,238,259"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="169,5,368,95"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="270,92,271,151,266,150,267,97"/>
 </map>

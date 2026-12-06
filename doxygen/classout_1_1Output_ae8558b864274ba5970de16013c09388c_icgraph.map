@@ -1,11 +1,21 @@
 <map id="out::Output::close" name="out::Output::close">
-<area shape="rect" id="Node000001" title="Closes the output file." alt="" coords="336,57,472,85"/>
+<area shape="rect" id="Node000001" title="Closes the output file." alt="" coords="336,188,472,216"/>
 <area shape="rect" id="Node000002" href="$classout_1_1Output.html#a53773d5d9a825d055fba95ec4f3b8210" title=" " alt="" coords="114,5,282,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="329,53,256,36,256,31,334,52"/>
-<area shape="rect" id="Node000003" href="$namespacebenchOutputWriters.html#aded826eb8be74f772428464eb4242abc" title=" " alt="" coords="108,57,288,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="318,72,289,74,288,69,323,71"/>
-<area shape="rect" id="Node000005" href="$classout_1_1Output.html#ae035d8319605039e60cfdd6ba80277f6" title=" " alt="" coords="119,109,276,137"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="334,89,256,111,255,106,329,90"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="387,174,348,111,319,77,286,48,265,36,265,31,290,44,323,73,352,108,392,174"/>
+<area shape="rect" id="Node000003" href="$namespacebenchOutputWriters.html#af5c57e4e0d134d416e5335ea8e02b468" title=" " alt="" coords="108,57,288,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="378,176,338,138,287,100,261,88,260,83,289,96,342,134,384,176"/>
+<area shape="rect" id="Node000005" href="$testAseTrajOutput_8cpp.html#a4f6b070c97e46e577377084fec40ac85" title="errors are reported, not silently ignored" alt="" coords="171,109,224,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="358,182,287,152,225,133,225,127,289,147,363,180"/>
+<area shape="rect" id="Node000006" href="$testAseTrajOutput_8cpp.html#a625e13db158a9457afc9ee9b32cc51da" title="header, offsets, JSON and arrays as ASE writes them, in ASE units" alt="" coords="171,161,224,189"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="318,192,226,181,225,176,323,190"/>
+<area shape="rect" id="Node000007" href="$testOutputFilesSetup_8cpp.html#a09ce36c4f26ba74dbf0e5c688eeac273" title=" " alt="" coords="164,213,232,241"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="318,213,233,226,232,220,323,211"/>
+<area shape="rect" id="Node000008" href="$testOutputFilesSetup_8cpp.html#a7b8c54327fb24d3051b65e4c7ab634ce" title=" " alt="" coords="164,265,232,293"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="357,224,289,255,233,273,231,268,287,250,362,221"/>
+<area shape="rect" id="Node000009" href="$testExtxyzOutput_8cpp.html#a087e5fb3003737a79401ed3a198d9498" title="one frame in PQ units with cell, step and energy in the comment" alt="" coords="164,317,232,345"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="383,226,342,269,289,307,261,319,233,327,232,322,259,314,287,302,338,265,378,229"/>
+<area shape="rect" id="Node000010" href="$classout_1_1Output.html#ae035d8319605039e60cfdd6ba80277f6" title="Destroy the Output object." alt="" coords="119,369,276,397"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="392,228,352,295,323,329,290,359,266,371,264,366,286,354,319,326,348,292,387,231"/>
 <area shape="rect" id="Node000004" href="$perfOutputWritersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,57,60,85"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="90,73,61,74,60,69,94,70"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="90,73,62,73,59,69,94,69"/>
 </map>

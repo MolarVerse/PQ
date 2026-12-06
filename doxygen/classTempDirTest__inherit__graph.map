@@ -1,0 +1,5 @@
+<map id="TempDirTest" name="TempDirTest">
+<area shape="rect" id="Node000001" title="fixture with a fresh directory per test, removed afterwards" alt="" coords="5,126,108,265"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="12,5,102,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,90,59,126,54,126,56,95"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="out::TextBuffer::left" name="out::TextBuffer::left">
+<area shape="rect" id="Node000001" title="append an integer left aligned, like &quot;{:&lt;width}&quot;" alt="" coords="5,32,151,60"/>
+<area shape="rect" id="Node000002" href="$classout_1_1TextBuffer.html#a3cbd2d7bdedce80a1eaa57a12a2e6860" title="format an integer into the scratch buffer" alt="" coords="199,5,380,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,34,186,32,181,33,152,39"/>
+<area shape="rect" id="Node000003" href="$classout_1_1TextBuffer.html#a49f62f146df63db9f4556b0c9e09f4e0" title="append text left aligned, like &quot;{:&lt;width}&quot;" alt="" coords="217,57,362,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="151,52,204,60,198,61,151,57"/>
+<area shape="rect" id="Node000004" href="$classout_1_1TextBuffer.html#a7e44ce85df15efb28d67e2d3b2d55dba" title="append spaces so that a field of the given length fills width" alt="" coords="428,57,583,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="362,69,415,71,410,71,362,74"/>
+</map>

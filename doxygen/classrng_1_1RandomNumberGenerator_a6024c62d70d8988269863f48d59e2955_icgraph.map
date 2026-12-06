@@ -1,0 +1,10 @@
+<map id="rng::RandomNumberGenerator::getNormalDistribution" name="rng::RandomNumberGenerator::getNormalDistribution">
+<area shape="rect" id="Node000001" title="get a random double from a normal distribution" alt="" coords="417,52,638,97"/>
+<area shape="rect" id="Node000002" href="$classmanostat_1_1FullAnisotropicStochasticRescalingManostat.html#ae2353239895cd5cc05d9821c42872d6f" title="calculate mu as scaling factor for Stochastic Rescaling manostat (full anisotropic including angles)" alt="" coords="139,5,352,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="399,58,352,53,352,48,404,57"/>
+<area shape="rect" id="Node000004" href="$classmanostat_1_1SemiIsotropicStochasticRescalingManostat.html#a47c44e138bb975d1e4b5906316a1bfe0" title="calculate mu as scaling factor for Stochastic Rescaling manostat (semi&#45;isotropic)" alt="" coords="122,91,369,136"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="404,92,370,99,369,94,399,92"/>
+<area shape="rect" id="Node000003" href="$testManostatRegressions_8cpp.html#a0ab4004d43595aebc160eb657a2d5edc" title=" " alt="" coords="5,61,74,89"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="122,61,75,71,73,66,126,57"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="106,89,74,84,74,78,111,87"/>
+</map>

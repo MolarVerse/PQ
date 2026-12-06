@@ -1,0 +1,15 @@
+<map id="OutputFileSettings::_throwIfRequiredFileExists" name="OutputFileSettings::_throwIfRequiredFileExists">
+<area shape="rect" id="Node000001" title="checks that the files of the run do not exist yet" alt="" coords="5,110,208,155"/>
+<area shape="rect" id="Node000002" href="$classOutputFileSettings.html#ad6cf01df48ea38a80d92f0567424c940" title="the output files a run of the given job type writes" alt="" coords="256,76,401,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,114,243,111,238,112,208,119"/>
+<area shape="rect" id="Node000007" href="$classOutputFileSettings.html#afa86270e809f6fe1a63f179811b1e70d" title="get the file name corresponding to the given FileInfo" alt="" coords="258,145,399,190"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="208,146,245,154,240,154,208,151"/>
+<area shape="rect" id="Node000003" href="$jobtype_8cpp.html#a4caf30a915835b5eba790e041cf74403" title="Returns true if the jobtype is a hybrid type simulation." alt="" coords="486,5,611,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="377,72,448,43,477,37,472,39,450,48,379,77"/>
+<area shape="rect" id="Node000004" href="$jobtype_8cpp.html#a3d697408494a3a9e54ae201abc007d75" title="Returns true if the jobtype performs an MD simulation." alt="" coords="496,57,601,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="401,86,483,79,478,80,402,92"/>
+<area shape="rect" id="Node000005" href="$jobtype_8cpp.html#ac41ef7a06e14353ae857d9d83946518f" title="Returns true if the jobtype does is based on optimization." alt="" coords="496,109,601,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="402,104,483,115,478,116,402,109"/>
+<area shape="rect" id="Node000006" href="$jobtype_8cpp.html#a252a95ebafcecc0927c88656de995f0a" title="Returns true if the ring polymer MD simulations are activated." alt="" coords="449,161,648,189"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="380,118,450,146,477,157,472,156,448,151,379,123"/>
+</map>

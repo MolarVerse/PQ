@@ -1,5 +1,9 @@
 <map id="input::guffdat::isNeeded" name="input::guffdat::isNeeded">
-<area shape="rect" id="Node000001" title="checks wether reading the guff.dat is necessary or not" alt="" coords="5,14,183,42"/>
-<area shape="rect" id="Node000002" href="$classsettings_1_1GeneralSettings.html#a160c5a50d25f3fe713bd0a0aebc24347" title="Returns true if the MM simulations are activated." alt="" coords="231,5,416,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,25,218,27,212,28,183,30"/>
+<area shape="rect" id="Node000001" title="checks wether reading the guff.dat is necessary or not" alt="" coords="5,57,183,85"/>
+<area shape="rect" id="Node000002" href="$classGeneralSettings.html#a16b7e1b6b9a71739a1f190884dc22da5" title="get the jobtype" alt="" coords="231,5,434,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,54,253,36,248,38,162,59"/>
+<area shape="rect" id="Node000003" href="$jobtype_8cpp.html#a8b556d75cc2968323185cfedf9f1f2ce" title="Returns true if the MM simulations are activated." alt="" coords="273,57,392,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="183,69,260,70,255,72,183,74"/>
+<area shape="rect" id="Node000004" href="$classForceFieldSettings.html#aa152211d73db960c12cb3af785d77008" title="Get if the non&#45;Coulombic part of the force field is active." alt="" coords="244,109,420,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="152,83,232,104,227,106,152,88"/>
 </map>

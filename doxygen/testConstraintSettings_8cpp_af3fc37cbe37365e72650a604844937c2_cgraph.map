@@ -1,5 +1,17 @@
 <map id="TEST" name="TEST">
-<area shape="rect" id="Node000001" title="finalize() must add the rattle reference whenever shake ends up active, regardless of whether that ca..." alt="" coords="5,14,59,42"/>
-<area shape="rect" id="Node000002" href="$classReferenceSettings.html#a6c66b4322c21edc9580f70960452b757" title="Retrieves the set of reference file names." alt="" coords="107,5,284,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,25,94,27,89,29,59,30"/>
+<area shape="rect" id="Node000001" title="finalize() must add the rattle reference whenever shake ends up active, regardless of whether that ca..." alt="" coords="5,118,59,146"/>
+<area shape="rect" id="Node000002" href="$classConstraintSettings.html#a90bd1cacc52b8160d90b22afea7a72eb" title="activate the shake algorithm" alt="" coords="107,40,275,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,117,106,95,122,90,118,93,108,99,61,121"/>
+<area shape="rect" id="Node000003" href="$classConstraintSettings.html#a9d327b53044ff09acbbe7732b5b0ca8f" title="finalize the constraint settings" alt="" coords="120,109,262,154"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="58,129,106,130,102,133,60,134"/>
+<area shape="rect" id="Node000008" href="$classConstraintSettings.html#a3700fad69319c4fc7ea23d094b2b4177" title="check if the shake algorithm is activated" alt="" coords="120,179,262,223"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="59,141,108,164,122,172,117,172,106,169,59,147"/>
+<area shape="rect" id="Node000004" href="$classConstraintSettings.html#a8d9e04b035cb499dff33d5b60028a58f" title="activate the shake algorithm only for the water model" alt="" coords="323,5,542,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="250,106,274,95,297,77,322,60,339,55,334,57,324,65,300,81,276,99,253,111"/>
+<area shape="rect" id="Node000005" href="$classReferenceSettings.html#a9d05a4e5b5aa7f2b28fb059d33ab00e4" title="Adds a reference file and its corresponding BibTeX file." alt="" coords="358,75,507,119"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="261,119,346,109,341,111,263,124"/>
+<area shape="rect" id="Node000006" href="$classWaterModelSettings.html#a7fc657364d6c1f19ba35a4eb776e4bfa" title="Get the rigid geometry parameters for a water model." alt="" coords="340,144,526,189"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="262,139,327,150,321,151,262,144"/>
+<area shape="rect" id="Node000007" href="$jobtype_8cpp.html#ac41ef7a06e14353ae857d9d83946518f" title="Returns true if the jobtype does is based on optimization." alt="" coords="380,212,485,240"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="252,152,276,164,300,182,324,199,368,215,363,215,322,203,297,187,274,169,251,157"/>
 </map>

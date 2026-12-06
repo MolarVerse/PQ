@@ -1,5 +1,7 @@
 <map id="TestSetup" name="TestSetup">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,126,106,265"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="11,5,101,78"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="56,90,58,126,53,126,55,95"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="65,126,166,265"/>
+<area shape="rect" id="Node000003" href="$classTestZeroVelocityWarning.html" title=" " alt="" coords="5,313,225,408"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="117,277,118,314,113,312,114,282"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="70,5,160,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,90,118,127,113,126,115,95"/>
 </map>

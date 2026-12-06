@@ -1,0 +1,7 @@
+<map id="waterModel::InterWater::_setNonCoulombCutoffRadii" name="waterModel::InterWater::_setNonCoulombCutoffRadii">
+<area shape="rect" id="Node000001" title="Apply radial cutoffs to configured inter&#45;water non&#45;Coulomb pairs." alt="" coords="450,5,662,50"/>
+<area shape="rect" id="Node000002" href="$classwaterModel_1_1InterWater.html#a2fbe61bafc125270be656589a8ab8979" title=" " alt="" coords="228,5,402,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="432,28,402,30,402,25,437,28"/>
+<area shape="rect" id="Node000003" href="$classwaterModel_1_1InterWater.html#ab269d18b59d9decac9d0e3c60f3e1f8a" title="Construct an inter&#45;water handler from a state and a strategy." alt="" coords="5,5,180,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="210,28,180,30,180,25,215,27"/>
+</map>

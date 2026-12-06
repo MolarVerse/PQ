@@ -1,0 +1,7 @@
+<map id="out::AseTrajOutput::_addBuffer" name="out::AseTrajOutput::_addBuffer">
+<area shape="rect" id="Node000001" title="store the buffer as float64 array under key of object" alt="" coords="5,5,147,50"/>
+<area shape="rect" id="Node000002" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="195,5,394,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,25,182,27,177,28,147,30"/>
+<area shape="rect" id="Node000003" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="442,14,606,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="395,25,429,28,424,28,395,30"/>
+</map>

@@ -1,5 +1,6 @@
 var classengine_1_1QMMMMDEngine =
 [
+    [ "QMMMMDEngine", "classengine_1_1QMMMMDEngine.html#ae2a0b8cba6f6f1b90ee522fde9f03656", null ],
     [ "~QMMMMDEngine", "classengine_1_1QMMMMDEngine.html#a6b3a9891ede580155b862fdbf8436664", null ],
     [ "_applyExactSmoothing", "classengine_1_1QMMMMDEngine.html#a8d924cf4a3d0acb33ca0440533d416de", null ],
     [ "_applyHotspotSmoothing", "classengine_1_1QMMMMDEngine.html#ad105ce5b4a1146271a41b143dcd14ce7", null ],

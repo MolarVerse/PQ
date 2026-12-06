@@ -1,3 +1,37 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structShakeTypeMeta.html" title=" " alt="" coords="5,5,129,33"/>
+<area shape="rect" id="Node000000" href="$classout_1_1Output.html" title="Base class for output files." alt="" coords="5,421,100,449"/>
+<area shape="rect" id="Node000001" href="$classout_1_1AseTrajOutput.html" title="ASE trajectory (.ase.traj) with positions, cell, momenta, charges, energy and forces of each frame in..." alt="" coords="188,5,330,33"/>
+<area shape="poly" id="edge109_Node000000_Node000001" title=" " alt="" coords="54,406,65,322,84,214,111,112,127,71,146,44,165,30,189,22,186,26,167,35,150,48,132,74,116,113,89,215,70,323,60,406"/>
+<area shape="rect" id="Node000002" href="$classout_1_1BoxFileOutput.html" title="BoxFileOutput inherits from Output." alt="" coords="188,57,330,85"/>
+<area shape="poly" id="edge110_Node000000_Node000002" title=" " alt="" coords="50,405,52,342,65,258,77,214,94,171,116,131,146,96,165,82,189,75,186,79,167,87,149,100,121,134,98,173,82,216,70,259,58,342,55,406"/>
+<area shape="rect" id="Node000003" href="$classout_1_1EnergyOutput.html" title="EnergyOutput inherits from Output." alt="" coords="189,109,328,137"/>
+<area shape="poly" id="edge111_Node000000_Node000003" title=" " alt="" coords="52,405,57,350,72,281,84,245,100,209,120,177,146,148,166,134,191,127,187,131,168,139,149,152,125,180,105,212,89,247,77,282,63,351,57,406"/>
+<area shape="rect" id="Node000004" href="$classout_1_1ExtxyzOutput.html" title="extended xyz trajectory with positions, velocities, forces and charges of each frame in PQ units" alt="" coords="190,161,328,189"/>
+<area shape="poly" id="edge112_Node000000_Node000004" title=" " alt="" coords="54,406,63,361,79,305,106,248,124,222,146,200,166,187,191,179,188,183,168,192,149,204,128,226,110,251,84,307,68,362,60,407"/>
+<area shape="rect" id="Node000005" href="$classout_1_1InfoOutput.html" title="InfoOutput inherits from Output." alt="" coords="199,213,318,241"/>
+<area shape="poly" id="edge113_Node000000_Node000005" title=" " alt="" coords="58,405,70,370,87,328,113,287,146,252,171,238,200,230,197,234,173,243,149,256,117,290,92,331,75,372,63,407"/>
+<area shape="rect" id="Node000006" href="$classout_1_1LogOutput.html" title="LogOutput inherits from Output." alt="" coords="200,265,318,293"/>
+<area shape="poly" id="edge114_Node000000_Node000006" title=" " alt="" coords="64,406,96,354,119,326,146,304,172,291,201,283,198,287,174,296,149,308,123,330,101,357,69,408"/>
+<area shape="rect" id="Node000007" href="$classout_1_1MomentumOutput.html" title="MomentumOutput inherits from Output." alt="" coords="174,317,344,345"/>
+<area shape="poly" id="edge115_Node000000_Node000007" title=" " alt="" coords="75,409,108,381,146,355,181,344,177,348,149,360,111,385,80,412"/>
+<area shape="rect" id="Node000008" href="$classout_1_1OptOutput.html" title="OptOutput inherits from Output." alt="" coords="200,369,318,397"/>
+<area shape="poly" id="edge116_Node000000_Node000008" title=" " alt="" coords="113,417,147,407,202,395,198,399,148,412,116,420"/>
+<area shape="rect" id="Node000009" href="$classout_1_1PlainTrajectoryOutput.html" title="PlainTrajectoryOutput inherits from Output." alt="" coords="164,421,354,449"/>
+<area shape="poly" id="edge117_Node000000_Node000009" title=" " alt="" coords="114,433,165,433,161,437,117,437"/>
+<area shape="rect" id="Node000010" href="$classout_1_1RingPolymerEnergyOutput.html" title="RingPolymerEnergyOutput inherits from Output." alt="" coords="148,473,370,501"/>
+<area shape="poly" id="edge118_Node000000_Node000010" title=" " alt="" coords="113,449,148,458,199,471,195,474,147,463,116,454"/>
+<area shape="rect" id="Node000011" href="$classout_1_1RingPolymerRestartFileOutput.html" title="RingPolymerRestartFileOutput inherits from Output." alt="" coords="157,525,360,570"/>
+<area shape="poly" id="edge119_Node000000_Node000011" title=" " alt="" coords="77,457,111,485,149,510,176,523,171,525,146,515,108,489,78,462"/>
+<area shape="rect" id="Node000012" href="$classout_1_1RingPolymerTrajectoryOutput.html" title="RingPolymerTrajectoryOutput inherits from Output." alt="" coords="160,594,358,639"/>
+<area shape="poly" id="edge120_Node000000_Node000012" title=" " alt="" coords="65,461,99,522,122,553,149,580,169,593,164,595,146,584,118,557,94,525,65,466"/>
+<area shape="rect" id="Node000013" href="$classout_1_1RstFileOutput.html" title="RstFileOutput inherits from Output." alt="" coords="190,663,328,690"/>
+<area shape="poly" id="edge121_Node000000_Node000013" title=" " alt="" coords="58,462,70,506,87,556,113,607,129,629,149,649,168,661,192,670,187,672,166,666,146,653,125,633,108,610,82,558,65,507,58,467"/>
+<area shape="rect" id="Node000014" href="$classout_1_1StdoutOutput.html" title="StdoutOutput inherits from Output." alt="" coords="191,715,327,742"/>
+<area shape="poly" id="edge122_Node000000_Node000014" title=" " alt="" coords="55,462,64,515,79,579,107,644,126,674,149,700,169,713,193,722,188,724,166,717,146,704,122,677,102,647,74,581,59,516,55,467"/>
+<area shape="rect" id="Node000015" href="$classout_1_1StressOutput.html" title="StressOutput inherits from Output." alt="" coords="192,767,326,794"/>
+<area shape="poly" id="edge123_Node000000_Node000015" title=" " alt="" coords="54,462,59,525,72,602,84,643,100,683,122,720,149,752,169,765,194,775,189,777,167,770,146,756,118,723,96,685,79,645,67,604,54,525,53,467"/>
+<area shape="rect" id="Node000016" href="$classout_1_1TimingsOutput.html" title="TimingsOutput inherits from Output." alt="" coords="186,819,332,846"/>
+<area shape="poly" id="edge124_Node000000_Node000016" title=" " alt="" coords="58,462,71,544,91,646,117,742,132,779,150,804,167,816,188,826,183,827,164,821,146,808,128,782,112,744,85,647,66,545,57,467"/>
+<area shape="rect" id="Node000017" href="$classout_1_1VirialOutput.html" title="VirialOutput inherits from Output." alt="" coords="195,871,323,898"/>
+<area shape="poly" id="edge125_Node000000_Node000017" title=" " alt="" coords="57,462,69,554,87,672,114,784,131,827,150,856,170,870,197,881,192,881,168,875,146,860,126,829,109,785,82,673,64,555,56,467"/>
 </map>

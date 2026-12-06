@@ -99,6 +99,7 @@ $(function(){initNavTree('atomNumberMap_8hpp.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;map&gt;</code><br />
+<code>#include &lt;set&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &quot;<a class="el" href="strongTypes_8hpp.html">strongTypes.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
@@ -106,46 +107,50 @@ Include dependency graph for atomNumberMap.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="atomNumberMap_8hpp__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2include_2config_2atomNumberMap_8hpp" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2include_2config_2atomNumberMap_8hpp" id="a_2home_2runner_2work_2PQ_2PQ_2include_2config_2atomNumberMap_8hpp">
-<area shape="rect" title=" " alt="" coords="78,5,306,67"/>
-<area shape="rect" title=" " alt="" coords="88,115,138,143"/>
-<area shape="poly" title=" " alt="" coords="164,70,137,105,132,102,167,65"/>
-<area shape="rect" title=" " alt="" coords="163,115,221,143"/>
-<area shape="poly" title=" " alt="" coords="192,65,194,100,189,99,191,70"/>
-<area shape="rect" href="strongTypes_8hpp.html" title=" " alt="" coords="246,115,373,143"/>
-<area shape="poly" title=" " alt="" coords="231,65,283,104,278,106,231,70"/>
-<area shape="rect" title=" " alt="" coords="124,191,193,218"/>
-<area shape="poly" title=" " alt="" coords="280,145,201,186,197,181,284,141"/>
-<area shape="rect" title=" " alt="" coords="218,191,283,218"/>
-<area shape="poly" title=" " alt="" coords="297,145,273,180,268,177,300,141"/>
-<area shape="rect" title=" " alt="" coords="307,191,429,218"/>
-<area shape="poly" title=" " alt="" coords="320,141,351,178,345,179,319,146"/>
-<area shape="rect" href="unit__types_8hpp.html" title=" " alt="" coords="453,191,571,218"/>
-<area shape="poly" title=" " alt="" coords="345,141,464,184,459,186,346,146"/>
-<area shape="rect" title=" " alt="" coords="185,266,303,294"/>
-<area shape="poly" title=" " alt="" coords="462,220,307,264,305,259,466,217"/>
-<area shape="rect" title=" " alt="" coords="327,266,515,294"/>
-<area shape="poly" title=" " alt="" coords="498,217,451,258,448,254,493,220"/>
-<area shape="rect" href="staticMatrix_8hpp.html" title=" " alt="" coords="539,266,666,294"/>
-<area shape="poly" title=" " alt="" coords="528,216,577,256,572,256,528,222"/>
-<area shape="rect" title=" " alt="" coords="680,510,786,538"/>
-<area shape="poly" title=" " alt="" coords="571,210,629,228,657,244,681,265,700,292,714,322,732,385,738,446,737,496,733,493,733,446,727,386,709,323,695,294,677,268,654,248,627,233,571,215"/>
-<area shape="rect" href="staticMatrix3x3_8hpp.html" title=" " alt="" coords="226,342,459,370"/>
-<area shape="poly" title=" " alt="" coords="554,296,404,340,403,335,558,293"/>
-<area shape="rect" href="staticMatrix3x3Class_8hpp.html" title=" " alt="" coords="509,426,696,454"/>
-<area shape="poly" title=" " alt="" coords="604,292,605,412,600,409,601,296"/>
-<area shape="rect" title=" " alt="" coords="159,510,238,538"/>
-<area shape="poly" title=" " alt="" coords="223,365,162,373,99,384,48,399,29,409,17,419,10,430,8,439,17,461,42,486,75,503,110,513,146,521,141,521,109,518,73,508,39,490,12,464,3,440,5,428,13,416,26,404,46,394,98,378,161,368,228,362"/>
-<area shape="rect" title=" " alt="" coords="27,418,213,462"/>
-<area shape="poly" title=" " alt="" coords="305,372,194,414,192,409,309,369"/>
-<area shape="rect" title=" " alt="" coords="237,426,312,454"/>
-<area shape="poly" title=" " alt="" coords="334,369,297,416,293,412,329,372"/>
-<area shape="poly" title=" " alt="" coords="385,368,549,420,544,422,384,373"/>
-<area shape="rect" title=" " alt="" coords="336,426,485,454"/>
-<area shape="poly" title=" " alt="" coords="354,368,393,415,388,414,353,373"/>
-<area shape="poly" title=" " alt="" coords="539,457,254,514,253,509,536,452"/>
-<area shape="poly" title=" " alt="" coords="624,452,702,502,697,501,623,457"/>
-<area shape="rect" title=" " alt="" coords="472,510,656,538"/>
-<area shape="poly" title=" " alt="" coords="599,453,578,498,575,494,594,456"/>
+<area shape="rect" title=" " alt="" coords="22,5,250,67"/>
+<area shape="rect" title=" " alt="" coords="5,115,56,143"/>
+<area shape="poly" title=" " alt="" coords="100,70,60,106,55,103,102,65"/>
+<area shape="rect" title=" " alt="" coords="79,115,120,143"/>
+<area shape="poly" title=" " alt="" coords="123,70,113,101,108,99,125,65"/>
+<area shape="rect" title=" " alt="" coords="144,115,202,143"/>
+<area shape="poly" title=" " alt="" coords="148,65,165,100,159,101,148,70"/>
+<area shape="rect" href="strongTypes_8hpp.html" title=" " alt="" coords="227,115,354,143"/>
+<area shape="poly" title=" " alt="" coords="187,65,258,106,253,108,188,70"/>
+<area shape="rect" title=" " alt="" coords="105,191,174,218"/>
+<area shape="poly" title=" " alt="" coords="262,145,182,186,179,181,265,141"/>
+<area shape="rect" title=" " alt="" coords="199,191,264,218"/>
+<area shape="poly" title=" " alt="" coords="278,145,254,180,250,177,282,141"/>
+<area shape="rect" title=" " alt="" coords="288,191,410,218"/>
+<area shape="poly" title=" " alt="" coords="301,141,332,178,327,179,301,146"/>
+<area shape="rect" href="unit__types_8hpp.html" title=" " alt="" coords="434,191,552,218"/>
+<area shape="poly" title=" " alt="" coords="327,141,445,184,440,186,327,146"/>
+<area shape="rect" title=" " alt="" coords="239,266,323,294"/>
+<area shape="poly" title=" " alt="" coords="453,220,335,263,332,258,457,217"/>
+<area shape="rect" title=" " alt="" coords="347,266,410,294"/>
+<area shape="poly" title=" " alt="" coords="470,220,413,260,410,256,475,217"/>
+<area shape="rect" title=" " alt="" coords="434,266,552,294"/>
+<area shape="poly" title=" " alt="" coords="495,217,496,252,491,249,492,221"/>
+<area shape="rect" href="staticMatrix_8hpp.html" title=" " alt="" coords="576,266,704,294"/>
+<area shape="poly" title=" " alt="" coords="520,216,603,259,598,260,519,222"/>
+<area shape="rect" title=" " alt="" coords="717,510,824,538"/>
+<area shape="poly" title=" " alt="" coords="552,203,594,208,638,218,681,236,718,264,738,291,753,320,764,352,771,384,777,446,775,497,771,493,771,446,766,385,759,354,748,323,733,294,714,268,678,241,636,223,593,213,553,208"/>
+<area shape="rect" href="staticMatrix3x3_8hpp.html" title=" " alt="" coords="263,342,496,370"/>
+<area shape="poly" title=" " alt="" coords="591,296,442,340,440,335,596,294"/>
+<area shape="rect" href="staticMatrix3x3Class_8hpp.html" title=" " alt="" coords="547,426,733,454"/>
+<area shape="poly" title=" " alt="" coords="642,292,642,412,638,409,638,296"/>
+<area shape="rect" title=" " alt="" coords="196,510,276,538"/>
+<area shape="poly" title=" " alt="" coords="260,365,199,373,137,384,85,399,67,409,54,419,47,430,45,439,54,461,80,486,112,503,147,513,183,521,178,521,146,518,110,508,77,490,50,464,40,440,42,428,50,416,64,404,83,394,136,378,198,368,265,362"/>
+<area shape="rect" title=" " alt="" coords="64,418,250,462"/>
+<area shape="poly" title=" " alt="" coords="342,372,232,414,230,409,346,369"/>
+<area shape="rect" title=" " alt="" coords="274,426,350,454"/>
+<area shape="poly" title=" " alt="" coords="371,369,334,416,331,412,367,372"/>
+<area shape="poly" title=" " alt="" coords="422,368,586,421,581,422,421,373"/>
+<area shape="rect" title=" " alt="" coords="374,426,522,454"/>
+<area shape="poly" title=" " alt="" coords="392,368,430,415,425,414,390,373"/>
+<area shape="poly" title=" " alt="" coords="577,456,291,514,290,509,573,453"/>
+<area shape="poly" title=" " alt="" coords="662,452,739,502,734,501,660,457"/>
+<area shape="rect" title=" " alt="" coords="510,510,693,538"/>
+<area shape="poly" title=" " alt="" coords="636,453,615,498,612,494,631,456"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -153,11 +158,13 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="atomNumberMap_8hpp__dep__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2include_2config_2atomNumberMap_8hppdep" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2include_2config_2atomNumberMap_8hppdep" id="a_2home_2runner_2work_2PQ_2PQ_2include_2config_2atomNumberMap_8hppdep">
-<area shape="rect" title=" " alt="" coords="103,5,330,67"/>
-<area shape="rect" href="simulationBoxSetup_8cpp.html" title=" " alt="" coords="5,115,210,177"/>
-<area shape="poly" title=" " alt="" coords="178,76,140,117,137,112,173,79"/>
-<area shape="rect" href="interWaterCellList_8cpp.html" title=" " alt="" coords="233,115,422,177"/>
-<area shape="poly" title=" " alt="" coords="259,75,299,115,294,114,258,80"/>
+<area shape="rect" title=" " alt="" coords="257,5,484,67"/>
+<area shape="rect" href="atomicNumber_8cpp.html" title=" " alt="" coords="5,124,245,168"/>
+<area shape="poly" title=" " alt="" coords="290,73,175,125,173,120,285,74"/>
+<area shape="rect" href="simulationBoxSetup_8cpp.html" title=" " alt="" coords="268,115,472,177"/>
+<area shape="poly" title=" " alt="" coords="372,81,373,116,368,113,369,85"/>
+<area shape="rect" href="interWaterCellList_8cpp.html" title=" " alt="" coords="496,115,684,177"/>
+<area shape="poly" title=" " alt="" coords="447,72,531,115,526,114,445,77"/>
 </map>
 </div>
 </div><table class="memberdecls">
@@ -165,6 +172,8 @@ This graph shows which files directly or indirectly include this file:</div>
 Variables</h2></td></tr>
 <tr class="memitem:a81df5042c5c7a1ad3885d73918cb75a1" id="r_a81df5042c5c7a1ad3885d73918cb75a1"><td class="memItemLeft" align="right" valign="top">const std::map&lt; <a class="el" href="qmSettings_8cpp.html#afe12df3ae6696d79d3ba67f510068283">std::string</a>, <a class="el" href="strongTypes_8hpp.html#ad6cc128c55eb948835d1f3e2ae691b31">AtomNumber</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81df5042c5c7a1ad3885d73918cb75a1">atomNumberMap</a></td></tr>
 <tr class="memdesc:a81df5042c5c7a1ad3885d73918cb75a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map of atom names to atomic numbers.  <br /></td></tr>
+<tr class="memitem:acf3d332fd87d074a9fbeb0fddd775dee" id="r_acf3d332fd87d074a9fbeb0fddd775dee"><td class="memItemLeft" align="right" valign="top">const std::set&lt; <a class="el" href="qmSettings_8cpp.html#afe12df3ae6696d79d3ba67f510068283">std::string</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf3d332fd87d074a9fbeb0fddd775dee">nonElementAtomNames</a></td></tr>
+<tr class="memdesc:acf3d332fd87d074a9fbeb0fddd775dee"><td class="mdescLeft">&#160;</td><td class="mdescRight">special atom names of atomNumberMap that are no chemical element  <br /></td></tr>
 </table>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="a81df5042c5c7a1ad3885d73918cb75a1" name="a81df5042c5c7a1ad3885d73918cb75a1"></a>
@@ -183,6 +192,24 @@ Variables</h2></td></tr>
 <dl class="section note"><dt>Note</dt><dd>special atom names are:</dd></dl>
 <p>d deuterium t tritium</p>
 <p>q with atomic number 999 x with atomic number 999 cav with atomic number 1000 sup with atomic number 1000000 dum with atomic number 1 </p>
+
+</div>
+</div>
+<a id="acf3d332fd87d074a9fbeb0fddd775dee" name="acf3d332fd87d074a9fbeb0fddd775dee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf3d332fd87d074a9fbeb0fddd775dee">&#9670;&#160;</a></span>nonElementAtomNames</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::set&lt;<a class="el" href="qmSettings_8cpp.html#afe12df3ae6696d79d3ba67f510068283">std::string</a>&gt; nonElementAtomNames</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">=</div>
+<div class="line">    {<span class="stringliteral">&quot;q&quot;</span>, <span class="stringliteral">&quot;x&quot;</span>, <span class="stringliteral">&quot;cav&quot;</span>, <span class="stringliteral">&quot;sup&quot;</span>, <span class="stringliteral">&quot;dum&quot;</span>}</div>
+</div><!-- fragment -->
+<p>special atom names of atomNumberMap that are no chemical element </p>
 
 </div>
 </div>

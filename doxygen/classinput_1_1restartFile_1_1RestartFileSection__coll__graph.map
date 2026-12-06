@@ -1,7 +1,7 @@
 <map id="input::restartFile::RestartFileSection" name="input::restartFile::RestartFileSection">
-<area shape="rect" id="Node000001" title="Base class for all sections of a .rst file." alt="" coords="5,671,171,872"/>
+<area shape="rect" id="Node000001" title="Base class for all sections of a .rst file." alt="" coords="5,671,171,850"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="42,526,135,598"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,596,91,654,86,654,88,601"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,595,91,655,86,654,88,601"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="21,387,156,477"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="89,489,91,526,86,526,88,494"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="24,249,153,338"/>

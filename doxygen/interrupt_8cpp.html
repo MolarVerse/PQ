@@ -99,14 +99,17 @@ $(function(){initNavTree('interrupt_8cpp.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="interrupt_8hpp.html">interrupt.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="interruptDetail_8hpp.html">interruptDetail.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for interrupt.cpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="interrupt_8cpp__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2src_2utilities_2interrupt_8cpp" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2src_2utilities_2interrupt_8cpp" id="a_2home_2runner_2work_2PQ_2PQ_2src_2utilities_2interrupt_8cpp">
-<area shape="rect" title=" " alt="" coords="5,5,212,50"/>
-<area shape="rect" href="interrupt_8hpp.html" title=" " alt="" coords="56,98,161,126"/>
-<area shape="poly" title=" " alt="" coords="110,48,111,83,106,81,107,52"/>
+<area shape="rect" title=" " alt="" coords="30,5,236,50"/>
+<area shape="rect" href="interrupt_8hpp.html" title=" " alt="" coords="5,98,111,126"/>
+<area shape="poly" title=" " alt="" coords="115,49,82,88,79,84,111,52"/>
+<area shape="rect" href="interruptDetail_8hpp.html" title=" " alt="" coords="135,98,280,126"/>
+<area shape="poly" title=" " alt="" coords="153,48,188,86,182,86,151,53"/>
 </map>
 </div>
 </div><table class="memberdecls">
@@ -118,7 +121,7 @@ Namespaces</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a458d0e1fd27c931bf6fcfa184568ba90" id="r_a458d0e1fd27c931bf6fcfa184568ba90"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceutilities.html#a458d0e1fd27c931bf6fcfa184568ba90">utilities::throwIfInterrupted</a> ()</td></tr>
-<tr class="memdesc:a458d0e1fd27c931bf6fcfa184568ba90"><td class="mdescLeft">&#160;</td><td class="mdescRight">throw if a signal recorded by embedded Python is pending  <br /></td></tr>
+<tr class="memdesc:a458d0e1fd27c931bf6fcfa184568ba90"><td class="mdescLeft">&#160;</td><td class="mdescRight">throw if a signal recorded by embedded Python or, without Python, a Ctrl-C is pending  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

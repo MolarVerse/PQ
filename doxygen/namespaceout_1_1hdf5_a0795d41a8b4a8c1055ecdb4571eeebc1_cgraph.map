@@ -1,0 +1,7 @@
+<map id="out::hdf5::writeAttribute" name="out::hdf5::writeAttribute">
+<area shape="rect" id="Node000001" title="write an integer array attribute" alt="" coords="5,32,183,60"/>
+<area shape="rect" id="Node000002" href="$namespaceout_1_1hdf5.html#ad4409cf62840afecf15cf69f011c8f7e" title="throw if an HDF5 call returned an error status" alt="" coords="254,5,380,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,33,241,28,236,29,183,38"/>
+<area shape="rect" id="Node000003" href="$namespaceout_1_1hdf5.html#a0a45141b20db0ec708d827b2e5271388" title="HDF5 memory type of a C++ value type." alt="" coords="231,57,403,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="183,53,218,59,213,60,183,59"/>
+</map>

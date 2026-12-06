@@ -1,0 +1,16 @@
+<map id="TEST_F" name="TEST_F">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,83,74,110"/>
+<area shape="rect" id="Node000002" href="$namespaceutilities.html#afeffb0470ca3a134075fc29273d34d53" title="start the embedded interpreter once, keeping PQ&#39;s SIGINT handler" alt="" coords="122,56,275,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,88,109,84,104,87,75,93"/>
+<area shape="rect" id="Node000007" href="$namespaceutilities.html#a8253bd8dd3745f3ebcdab1a7e2622351" title="finalize the interpreter if a job started it" alt="" coords="123,108,274,136"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="74,99,110,106,105,108,74,105"/>
+<area shape="rect" id="Node000003" href="$namespaceutilities.html#a662c9d72a9bf1275c45dd32dac4d20fc" title="interpreter Python takes its prefix from: programName on searchPath, else the build interpreter" alt="" coords="330,31,533,58"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="275,59,317,57,312,58,276,64"/>
+<area shape="rect" id="Node000006" href="$namespaceutilities.html#ab6492394fb4ae2ad7fcd4ed7ecaa8b50" title="name of the interpreter matching the linked libpython, e.g. python3.12" alt="" coords="323,83,540,110"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="275,76,310,82,305,82,275,81"/>
+<area shape="rect" id="Node000004" href="$namespaceutilities.html#afbf16f07b674dae5f66f64c7d6379d09" title="first executable programName in the directories of searchPath, like the shell resolves a command from..." alt="" coords="588,5,775,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="533,32,575,30,570,31,534,37"/>
+<area shape="rect" id="Node000005" href="$namespaceutilities.html#a647488705b2bf0d15320988b1ac02e7e" title="true if path is a regular file that someone may execute" alt="" coords="823,31,1006,58"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="533,42,810,44,805,45,533,47"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="775,27,810,33,805,33,775,32"/>
+</map>

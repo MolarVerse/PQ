@@ -1,15 +1,7 @@
 <map id="input::QMInputParser::addFennolModelPathKey" name="input::QMInputParser::addFennolModelPathKey">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,96,194,141"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1InputFileParser.html#a5ba8e47681b2606915744025a4dcd4cd" title="get the input registry" alt="" coords="242,5,400,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,93,252,55,248,58,157,98"/>
-<area shape="rect" id="Node000003" href="$namespaceinput.html#a1e6637e091d9a9b9b4b66225cdb6cafd" title="Adapts an InputKeyBase into an InputFileParser::ParseFunc." alt="" coords="271,74,370,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="193,103,258,95,254,98,195,108"/>
-<area shape="rect" id="Node000005" href="$classinput_1_1InputFileParser.html#a1151a9c953bcfffe19e53756d217e737" title="add keyword to different keyword maps" alt="" coords="242,125,400,170"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="194,128,229,135,224,136,195,134"/>
-<area shape="rect" id="Node000007" href="$classinput_1_1InputRegistry.html#a738bbfc104779f6822b01848e45e5c08" title=" " alt="" coords="246,195,396,239"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="151,139,243,180,257,188,252,188,241,185,150,144"/>
-<area shape="rect" id="Node000004" href="$classinput_1_1InputKeyBase.html#ae0207afd94a31da0a67ae0e4f3558370" title="parses a line from the input file and sets the value of the key" alt="" coords="476,61,627,106"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="371,84,463,85,458,86,372,89"/>
-<area shape="rect" id="Node000006" href="$namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="448,131,655,175"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="400,147,435,150,429,151,400,152"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,40,194,85"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputFileParser.html#a2492a3f9414e7afca712a9e6216b460d" title="get the input registry" alt="" coords="242,5,400,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,45,229,42,224,43,195,50"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputRegistry.html#a738bbfc104779f6822b01848e45e5c08" title=" " alt="" coords="246,75,396,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,74,233,83,228,83,194,80"/>
 </map>

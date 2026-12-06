@@ -1,0 +1,7 @@
+<map id="kinetics::ResetKinetics::resetMomentum" name="kinetics::ResetKinetics::resetMomentum">
+<area shape="rect" id="Node000001" title="reset the momentum of the system" alt="" coords="5,40,175,85"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBox.html#a777ff44b9e3ce7bb303e7cb40bcf361b" title="get all atoms" alt="" coords="223,5,394,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,46,210,43,205,44,176,51"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBox.html#a9aab80062ce0aba50a28b7fe45cd24e9" title="get the total mass" alt="" coords="223,75,394,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,73,210,81,205,81,175,79"/>
+</map>

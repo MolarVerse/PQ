@@ -16,6 +16,5 @@ var namespaceopt =
     [ "Adam", "classopt_1_1Adam.html", "classopt_1_1Adam" ],
     [ "Optimizer", "classopt_1_1Optimizer.html", "classopt_1_1Optimizer" ],
     [ "SteepestDescent", "classopt_1_1SteepestDescent.html", "classopt_1_1SteepestDescent" ],
-    [ "HessianMatrix", "namespaceopt.html#a6a000c3e4592fbe52fee90d5158b764b", null ],
-    [ "makeHessianBuilder", "namespaceopt.html#ab8de4160c87334fb45e6fb37ac3f45a4", null ]
+    [ "makeHessianBuilder", "namespaceopt.html#a727b63999bd63810971a03bd3b75cc01", null ]
 ];

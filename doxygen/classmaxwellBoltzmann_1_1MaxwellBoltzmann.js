@@ -1,5 +1,6 @@
 var classmaxwellBoltzmann_1_1MaxwellBoltzmann =
 [
-    [ "initializeVelocities", "classmaxwellBoltzmann_1_1MaxwellBoltzmann.html#a9495d2dc3908e3cd6ea7dc7eab65ac21", null ],
-    [ "_randomNumberGenerator", "classmaxwellBoltzmann_1_1MaxwellBoltzmann.html#a212e2614d7d9978158a2ccb99c88dbdf", null ]
+    [ "MaxwellBoltzmann", "classmaxwellBoltzmann_1_1MaxwellBoltzmann.html#aed31da34c2efcaafd33dc233f53b4e97", null ],
+    [ "initializeVelocities", "classmaxwellBoltzmann_1_1MaxwellBoltzmann.html#a18b36ec148c166a4f3cd11db20ade630", null ],
+    [ "_rng", "classmaxwellBoltzmann_1_1MaxwellBoltzmann.html#aae0e0a58a3eeac3e9db6a157bb3ff093", null ]
 ];

@@ -99,23 +99,29 @@ $(function(){initNavTree('mathUtilities_8hpp.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;concepts&gt;</code><br />
 <code>#include &lt;cstdlib&gt;</code><br />
 <code>#include &lt;limits&gt;</code><br />
 <code>#include &lt;mstd/math.hpp&gt;</code><br />
+<code>#include &lt;mstd/type_traits/quantity_traits.hpp&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for mathUtilities.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="mathUtilities_8hpp__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2include_2utilities_2mathUtilities_8hpp" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2include_2utilities_2mathUtilities_8hpp" id="a_2home_2runner_2work_2PQ_2PQ_2include_2utilities_2mathUtilities_8hpp">
-<area shape="rect" title=" " alt="" coords="84,5,250,67"/>
-<area shape="rect" title=" " alt="" coords="5,115,68,143"/>
-<area shape="poly" title=" " alt="" coords="126,67,69,108,66,104,121,68"/>
-<area shape="rect" title=" " alt="" coords="92,115,157,143"/>
-<area shape="poly" title=" " alt="" coords="155,66,139,102,135,99,151,69"/>
-<area shape="rect" title=" " alt="" coords="181,115,239,143"/>
-<area shape="poly" title=" " alt="" coords="183,65,200,101,195,100,180,70"/>
-<area shape="rect" title=" " alt="" coords="263,115,383,143"/>
-<area shape="poly" title=" " alt="" coords="220,65,290,107,285,107,218,70"/>
+<area shape="rect" title=" " alt="" coords="187,5,353,67"/>
+<area shape="rect" title=" " alt="" coords="5,124,68,151"/>
+<area shape="poly" title=" " alt="" coords="193,70,80,117,77,119,74,114,78,113,192,65"/>
+<area shape="rect" title=" " alt="" coords="92,124,171,151"/>
+<area shape="poly" title=" " alt="" coords="230,67,163,117,160,112,225,68"/>
+<area shape="rect" title=" " alt="" coords="195,124,259,151"/>
+<area shape="poly" title=" " alt="" coords="259,66,241,111,237,107,255,69"/>
+<area shape="rect" title=" " alt="" coords="283,124,342,151"/>
+<area shape="poly" title=" " alt="" coords="284,65,303,110,298,108,281,70"/>
+<area shape="rect" title=" " alt="" coords="366,124,486,151"/>
+<area shape="poly" title=" " alt="" coords="318,65,395,115,390,115,317,70"/>
+<area shape="rect" title=" " alt="" coords="510,115,696,160"/>
+<area shape="poly" title=" " alt="" coords="354,60,518,110,513,111,353,65"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -123,35 +129,33 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="mathUtilities_8hpp__dep__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2include_2utilities_2mathUtilities_8hppdep" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2include_2utilities_2mathUtilities_8hppdep" id="a_2home_2runner_2work_2PQ_2PQ_2include_2utilities_2mathUtilities_8hppdep">
-<area shape="rect" title=" " alt="" coords="1531,5,1697,67"/>
+<area shape="rect" title=" " alt="" coords="1472,5,1638,67"/>
 <area shape="rect" href="validation_8cpp.html" title=" " alt="" coords="5,124,180,168"/>
-<area shape="poly" title=" " alt="" coords="1512,40,1226,51,844,66,467,88,310,102,192,118,157,125,156,120,191,112,310,97,466,83,844,61,1226,46,1518,40"/>
+<area shape="poly" title=" " alt="" coords="1454,40,1178,52,813,67,454,89,305,102,192,118,157,126,156,120,191,112,304,97,453,84,813,62,1178,46,1459,40"/>
 <area shape="rect" href="mShake_8cpp.html" title=" " alt="" coords="204,124,429,168"/>
-<area shape="poly" title=" " alt="" coords="1512,39,1317,46,1051,59,748,81,593,98,442,118,400,126,399,120,441,112,593,92,747,76,1050,53,1317,41,1518,38"/>
+<area shape="poly" title=" " alt="" coords="1454,39,1268,47,1015,60,730,83,584,98,442,118,401,125,400,120,441,112,584,93,729,77,1015,55,1268,42,1459,39"/>
 <area shape="rect" href="guffDatReader_8cpp.html" title=" " alt="" coords="454,124,681,168"/>
-<area shape="poly" title=" " alt="" coords="1512,41,1357,52,1152,66,923,87,693,118,652,126,651,120,692,112,922,82,1151,60,1356,46,1517,41"/>
-<area shape="rect" href="intraNonBondedReader_8cpp.html" title=" " alt="" coords="705,115,917,177"/>
-<area shape="poly" title=" " alt="" coords="1518,44,1250,72,1090,92,930,118,918,120,917,115,929,112,1089,87,1250,67,1513,45"/>
-<area shape="rect" href="boxSection_8cpp.html" title=" " alt="" coords="942,115,1161,177"/>
-<area shape="poly" title=" " alt="" coords="1518,53,1355,83,1174,118,1162,120,1161,115,1173,112,1354,78,1512,53"/>
-<area shape="rect" href="nonCoulombPair_8cpp.html" title=" " alt="" coords="1185,115,1400,177"/>
-<area shape="poly" title=" " alt="" coords="1519,70,1384,117,1382,112,1514,70"/>
-<area shape="rect" href="resetKinetics_8cpp.html" title=" " alt="" coords="1424,115,1590,177"/>
-<area shape="poly" title=" " alt="" coords="1576,77,1538,117,1536,112,1571,79"/>
-<area shape="rect" href="berendsenThermostat_8cpp.html" title=" " alt="" coords="1615,115,1829,177"/>
-<area shape="poly" title=" " alt="" coords="1656,76,1694,115,1689,114,1654,81"/>
-<area shape="rect" href="velocityRescalingThermostat_8cpp.html" title=" " alt="" coords="1853,115,2052,177"/>
-<area shape="poly" title=" " alt="" coords="1712,66,1860,115,1855,114,1712,71"/>
-<area shape="rect" href="mathUtilities_8cpp.html" title=" " alt="" coords="2076,124,2312,168"/>
-<area shape="poly" title=" " alt="" coords="1712,50,2064,112,2103,123,2098,123,2063,118,1712,56"/>
-<area shape="rect" href="strongTypes_8cpp.html" title=" " alt="" coords="2336,124,2564,168"/>
-<area shape="poly" title=" " alt="" coords="1712,42,1988,67,2156,87,2324,112,2366,123,2361,123,2323,118,2155,93,1988,73,1712,47"/>
-<area shape="rect" href="testManostat_8cpp.html" title=" " alt="" coords="2588,115,2757,177"/>
-<area shape="poly" title=" " alt="" coords="1712,36,1878,41,2094,53,2335,76,2457,92,2577,112,2591,118,2585,117,2576,118,2457,97,2334,81,2093,58,1877,46,1712,41"/>
-<area shape="rect" href="testMolecule_8cpp.html" title=" " alt="" coords="2781,115,2948,177"/>
-<area shape="poly" title=" " alt="" coords="1713,34,1908,36,2171,46,2469,70,2621,89,2769,112,2784,118,2778,117,2768,118,2620,94,2469,75,2171,52,1908,41,1713,39"/>
-<area shape="rect" href="testMathUtilities_8cpp.html" title=" " alt="" coords="2972,115,3138,177"/>
-<area shape="poly" title=" " alt="" coords="1712,37,1987,46,2347,62,2701,84,2848,97,2960,112,2974,118,2969,117,2959,118,2848,102,2701,89,2346,67,1987,52,1712,43"/>
+<area shape="poly" title=" " alt="" coords="1454,42,1118,68,906,89,694,118,653,126,652,120,693,112,906,83,1118,62,1459,42"/>
+<area shape="rect" href="boxSection_8cpp.html" title=" " alt="" coords="706,115,925,177"/>
+<area shape="poly" title=" " alt="" coords="1459,46,1219,75,1078,94,937,118,926,120,925,114,936,112,1077,89,1219,70,1454,47"/>
+<area shape="rect" href="resetKinetics_8cpp.html" title=" " alt="" coords="948,124,1186,168"/>
+<area shape="poly" title=" " alt="" coords="1459,58,1198,118,1163,126,1162,120,1197,112,1454,59"/>
+<area shape="rect" href="nonCoulombPair_8cpp.html" title=" " alt="" coords="1209,115,1424,177"/>
+<area shape="poly" title=" " alt="" coords="1477,73,1384,117,1383,112,1472,74"/>
+<area shape="rect" href="berendsenThermostat_8cpp.html" title=" " alt="" coords="1448,115,1662,177"/>
+<area shape="poly" title=" " alt="" coords="1557,81,1557,116,1553,113,1553,84"/>
+<area shape="rect" href="velocityRescalingThermostat_8cpp.html" title=" " alt="" coords="1687,115,1885,177"/>
+<area shape="poly" title=" " alt="" coords="1634,71,1724,115,1718,114,1633,77"/>
+<area shape="rect" href="mathUtilities_8cpp.html" title=" " alt="" coords="1910,124,2145,168"/>
+<area shape="poly" title=" " alt="" coords="1654,57,1934,123,1929,123,1653,62"/>
+<area shape="rect" href="strongTypes_8cpp.html" title=" " alt="" coords="2169,124,2397,168"/>
+<area shape="poly" title=" " alt="" coords="1654,44,1884,71,2157,112,2198,123,2193,123,2156,118,1884,76,1654,50"/>
+<area shape="rect" href="testManostat_8cpp.html" title=" " alt="" coords="2422,115,2590,177"/>
+<area shape="poly" title=" " alt="" coords="1653,37,1801,44,1990,57,2200,79,2410,112,2424,118,2419,117,2409,118,2200,84,1990,62,1801,49,1653,42"/>
+<area shape="rect" href="testMolecule_8cpp.html" title=" " alt="" coords="2615,115,2781,177"/>
+<area shape="poly" title=" " alt="" coords="1654,35,1833,38,2069,50,2335,73,2470,91,2602,112,2617,118,2612,117,2601,118,2470,96,2335,78,2069,55,1832,44,1654,40"/>
+<area shape="rect" href="testMathUtilities_8cpp.html" title=" " alt="" coords="2805,115,2972,177"/>
+<area shape="poly" title=" " alt="" coords="1654,38,2236,64,2558,85,2692,98,2793,112,2808,118,2802,117,2792,118,2691,103,2558,90,2236,69,1654,43"/>
 </map>
 </div>
 </div><table class="memberdecls">
@@ -166,8 +170,18 @@ Functions</h2></td></tr>
 <tr class="memitem:a23aee153573294170200078b7a215899" id="r_a23aee153573294170200078b7a215899"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a23aee153573294170200078b7a215899 template"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceutilities.html#a23aee153573294170200078b7a215899">utilities::compare</a> (const T &amp;lhs, const T &amp;rhs, const T &amp;tolerance)</td></tr>
 <tr class="memdesc:a23aee153573294170200078b7a215899"><td class="mdescLeft">&#160;</td><td class="mdescRight">compares two numbers with a tolerance  <br /></td></tr>
+<tr class="memitem:ad75c678ee5a20a51ce2d805fcd25923a" id="r_ad75c678ee5a20a51ce2d805fcd25923a"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ad75c678ee5a20a51ce2d805fcd25923a template"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceutilities.html#ad75c678ee5a20a51ce2d805fcd25923a">utilities::compare</a> (const <a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt; &amp;lhs, const <a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt; &amp;rhs, const T &amp;tol)</td></tr>
+<tr class="memdesc:ad75c678ee5a20a51ce2d805fcd25923a"><td class="mdescLeft">&#160;</td><td class="mdescRight">compares two 3D vectors with a tolerance  <br /></td></tr>
 <tr class="memitem:a8670e011b7aff1badced77aae09d71b0" id="r_a8670e011b7aff1badced77aae09d71b0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceutilities.html#a8670e011b7aff1badced77aae09d71b0">utilities::compare</a> (const <a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; double &gt; &amp;lhs, const <a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; double &gt; &amp;rhs, const double &amp;tol)</td></tr>
 <tr class="memdesc:a8670e011b7aff1badced77aae09d71b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">specializing of template function compare with tolerance  <br /></td></tr>
+<tr class="memitem:a87fd772a0faa87ae4a86c91e2e82c174" id="r_a87fd772a0faa87ae4a86c91e2e82c174"><td class="memTemplParams" colspan="2">template&lt;mstd::QuantityLike L, mstd::QuantityLike R, typename Tol&gt; </td></tr>
+<tr class="memitem:a87fd772a0faa87ae4a86c91e2e82c174 template"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceutilities.html#a87fd772a0faa87ae4a86c91e2e82c174">utilities::compare</a> (const L &amp;lhs, const R &amp;rhs, const Tol &amp;tolerance)</td></tr>
+<tr class="memdesc:a87fd772a0faa87ae4a86c91e2e82c174"><td class="mdescLeft">&#160;</td><td class="mdescRight">compares two quantities of the same dimension but possibly different unit types, with a tolerance  <br /></td></tr>
+<tr class="memitem:a1c8b075657d32a0950ebb31f31780e0d" id="r_a1c8b075657d32a0950ebb31f31780e0d"><td class="memTemplParams" colspan="2">template&lt;mstd::QuantityLike L, mstd::QuantityLike R&gt; <br />
+requires (!std::same_as&lt;L, R&gt;)</td></tr>
+<tr class="memitem:a1c8b075657d32a0950ebb31f31780e0d template"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceutilities.html#a1c8b075657d32a0950ebb31f31780e0d">utilities::compare</a> (const L &amp;lhs, const R &amp;rhs)</td></tr>
+<tr class="memdesc:a1c8b075657d32a0950ebb31f31780e0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">compares two quantities of the same dimension but different unit types via machine precision (in the unit of <span class="tt">rhs</span>)  <br /></td></tr>
 <tr class="memitem:a47348bb3d09c3cb0776e2f4198856d11" id="r_a47348bb3d09c3cb0776e2f4198856d11"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a47348bb3d09c3cb0776e2f4198856d11 template"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceutilities.html#a47348bb3d09c3cb0776e2f4198856d11">utilities::compare</a> (const T &amp;lhs, const T &amp;rhs)</td></tr>
 <tr class="memdesc:a47348bb3d09c3cb0776e2f4198856d11"><td class="mdescLeft">&#160;</td><td class="mdescRight">compares two numbers via machine precision  <br /></td></tr>
@@ -178,7 +192,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:aaae9b2dbd3ac275d4268ad9f73baa500"><td class="mdescLeft">&#160;</td><td class="mdescRight">check whether a number is exactly zero  <br /></td></tr>
 <tr class="memitem:a752bb70809a2fb9f8f59d58545fd5320" id="r_a752bb70809a2fb9f8f59d58545fd5320"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a752bb70809a2fb9f8f59d58545fd5320 template"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceutilities.html#a752bb70809a2fb9f8f59d58545fd5320">utilities::sign</a> (const T &amp;value)</td></tr>
-<tr class="memdesc:a752bb70809a2fb9f8f59d58545fd5320"><td class="mdescLeft">&#160;</td><td class="mdescRight">calculates the sign of a number  <br /></td></tr>
+<tr class="memdesc:a752bb70809a2fb9f8f59d58545fd5320"><td class="mdescLeft">&#160;</td><td class="mdescRight">calculates the sign of a number or quantity  <br /></td></tr>
 <tr class="memitem:a8409f92fe23c18cba13b6a40afde2975" id="r_a8409f92fe23c18cba13b6a40afde2975"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceutilities.html#a8409f92fe23c18cba13b6a40afde2975">utilities::kroneckerDelta</a> (size_t lhs, size_t rhs)</td></tr>
 <tr class="memdesc:a8409f92fe23c18cba13b6a40afde2975"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kronecker delta function.  <br /></td></tr>
 </table>

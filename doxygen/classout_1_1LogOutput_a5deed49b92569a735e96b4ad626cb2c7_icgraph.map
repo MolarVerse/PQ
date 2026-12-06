@@ -1,33 +1,66 @@
 <map id="out::LogOutput::writeSetupWarning" name="out::LogOutput::writeSetupWarning">
-<area shape="rect" id="Node000001" title="write a message to issue a warning about the setup" alt="" coords="1713,197,1908,242"/>
-<area shape="rect" id="Node000002" href="$classsetup_1_1SetupBase.html#a362d3b56078a056d79b12450cf15b13b" title="Writes a setup warning to the log and stdout." alt="" coords="1486,162,1638,207"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1695,203,1638,198,1638,192,1700,204"/>
-<area shape="rect" id="Node000016" href="$classout_1_1LogOutput.html#ad7ca6ffbecf626fdffcf1fe6b14f8b40" title="flush pending warning messages to the output file" alt="" coords="1459,232,1665,276"/>
-<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="1700,235,1666,242,1665,237,1695,235"/>
-<area shape="rect" id="Node000003" href="$classsetup_1_1SimulationBoxSetup.html#a2edff668bc866fab74ccd9783bb3c646" title="write setup info to log file" alt="" coords="1213,162,1411,207"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1468,185,1411,187,1411,182,1473,184"/>
-<area shape="rect" id="Node000004" href="$classsetup_1_1SimulationBoxSetup.html#a2a233804d10e257473d4e9dbbc4dcb93" title="setup simulation box" alt="" coords="968,50,1165,95"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1256,154,1164,110,1136,98,1137,93,1166,105,1261,154"/>
-<area shape="rect" id="Node000012" href="$testSimulationBoxSetup_8cpp.html#a7e15301f58a615c0ec7a93841dbe17bc" title=" " alt="" coords="1032,119,1101,146"/>
-<area shape="poly" id="edge11_Node000003_Node000012" title=" " alt="" coords="1196,160,1101,142,1101,137,1201,160"/>
-<area shape="rect" id="Node000013" href="$testSimulationBoxSetup_8cpp.html#af3f122d65f81d3c567f302a1e1c1a9c8" title=" " alt="" coords="1032,171,1101,198"/>
-<area shape="poly" id="edge12_Node000003_Node000013" title=" " alt="" coords="1195,185,1101,187,1101,182,1201,184"/>
-<area shape="rect" id="Node000014" href="$testSimulationBoxSetup_8cpp.html#a378c86dbb3d448e6bab18b4b9b5179a5" title=" " alt="" coords="1032,223,1101,250"/>
-<area shape="poly" id="edge13_Node000003_Node000014" title=" " alt="" coords="1201,208,1101,232,1101,227,1196,209"/>
-<area shape="rect" id="Node000015" href="$testSimulationBoxSetup_8cpp.html#a9730b5fbd92019caa2406b90c42224a2" title=" " alt="" coords="1032,275,1101,302"/>
-<area shape="poly" id="edge14_Node000003_Node000015" title=" " alt="" coords="1263,214,1216,242,1166,264,1102,284,1101,279,1164,259,1214,237,1258,216"/>
-<area shape="rect" id="Node000005" href="$namespacesetup.html#ab6f3cc208f89f307946eb1b7dd095572" title="wrapper to create SetupSimulationBox object and call setup" alt="" coords="724,59,920,86"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="950,73,921,75,920,70,955,72"/>
-<area shape="rect" id="Node000006" href="$namespacesetup.html#a74bd3103ffe8b6e276b5c37dc99e08dd" title="setup the engine" alt="" coords="530,32,676,60"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="706,59,676,57,676,52,711,58"/>
-<area shape="rect" id="Node000011" href="$testSimulationBoxSetup_8cpp.html#a91b158391305633fb3d8774de4f4ab84" title="testing full setup of simulation box" alt="" coords="569,84,637,112"/>
-<area shape="poly" id="edge10_Node000005_Node000011" title=" " alt="" coords="705,86,638,97,637,91,711,85"/>
-<area shape="rect" id="Node000007" href="$namespacesetup.html#ace373bc8dbf231fe39d4c21a1e0d4e26" title="setup the engine" alt="" coords="292,32,482,60"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="512,47,484,48,482,43,517,45"/>
-<area shape="rect" id="Node000008" href="$classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="108,32,244,60"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="274,47,245,48,243,43,279,45"/>
-<area shape="rect" id="Node000009" href="$perfEndToEnd_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="90,32,61,27,59,22,94,29"/>
-<area shape="rect" id="Node000010" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,57,60,85"/>
-<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="90,63,62,69,59,64,94,59"/>
+<area shape="rect" id="Node000001" title="write a message to issue a warning about the setup" alt="" coords="1735,513,1930,558"/>
+<area shape="rect" id="Node000002" href="$classsetup_1_1SetupBase.html#a362d3b56078a056d79b12450cf15b13b" title="Writes a setup warning to the log and stdout." alt="" coords="1508,297,1660,342"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1791,503,1610,345,1612,340,1797,503"/>
+<area shape="rect" id="Node000017" href="$classout_1_1LogOutput.html#ad7ca6ffbecf626fdffcf1fe6b14f8b40" title="flush pending warning messages to the output file" alt="" coords="1481,479,1687,523"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="1717,520,1687,518,1687,513,1722,520"/>
+<area shape="rect" id="Node000018" href="$classinput_1_1restartFile_1_1RestartFileReader.html#ae3b0fdfbdca8025a885ecaa4b346d2a9" title="Reads a restart file and calls the process function of the corresponding section." alt="" coords="1493,548,1675,593"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="1717,552,1676,560,1675,555,1722,551"/>
+<area shape="rect" id="Node000030" href="$classengine_1_1MDEngine.html#aca524b22f3c7c10ee43a9d8bfbcd2748" title="MD Loop after force calculation." alt="" coords="1482,665,1686,710"/>
+<area shape="poly" id="edge30_Node000001_Node000030" title=" " alt="" coords="1784,565,1623,667,1621,662,1779,567"/>
+<area shape="rect" id="Node000003" href="$classsetup_1_1SimulationBoxSetup.html#a2edff668bc866fab74ccd9783bb3c646" title="write setup info to log file" alt="" coords="1232,187,1429,231"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1514,291,1384,235,1384,229,1520,291"/>
+<area shape="rect" id="Node000004" href="$classTestZeroVelocityWarning.html#ae3bb1e2fc623b6380dfe965bf22b02c6" title=" " alt="" coords="968,5,1180,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1300,174,1248,119,1215,90,1179,65,1157,53,1157,48,1182,60,1218,86,1251,115,1305,175"/>
+<area shape="rect" id="Node000005" href="$classsetup_1_1SimulationBoxSetup.html#a2a233804d10e257473d4e9dbbc4dcb93" title="setup simulation box" alt="" coords="976,75,1173,119"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1274,179,1179,134,1150,123,1150,117,1181,129,1279,179"/>
+<area shape="rect" id="Node000013" href="$testSimulationBoxSetup_8cpp.html#a7e15301f58a615c0ec7a93841dbe17bc" title=" " alt="" coords="1040,143,1108,171"/>
+<area shape="poly" id="edge12_Node000003_Node000013" title=" " alt="" coords="1214,186,1109,167,1109,161,1219,185"/>
+<area shape="rect" id="Node000014" href="$testSimulationBoxSetup_8cpp.html#af3f122d65f81d3c567f302a1e1c1a9c8" title=" " alt="" coords="1040,195,1108,223"/>
+<area shape="poly" id="edge13_Node000003_Node000014" title=" " alt="" coords="1214,210,1110,212,1108,206,1219,208"/>
+<area shape="rect" id="Node000015" href="$testSimulationBoxSetup_8cpp.html#a378c86dbb3d448e6bab18b4b9b5179a5" title=" " alt="" coords="1040,247,1108,275"/>
+<area shape="poly" id="edge14_Node000003_Node000015" title=" " alt="" coords="1214,233,1110,257,1108,252,1219,231"/>
+<area shape="rect" id="Node000016" href="$testSimulationBoxSetup_8cpp.html#a9730b5fbd92019caa2406b90c42224a2" title=" " alt="" coords="1040,299,1108,327"/>
+<area shape="poly" id="edge15_Node000003_Node000016" title=" " alt="" coords="1280,238,1232,266,1181,289,1110,309,1108,304,1179,284,1230,261,1276,241"/>
+<area shape="rect" id="Node000006" href="$namespacesetup.html#ab6f3cc208f89f307946eb1b7dd095572" title="wrapper to create SetupSimulationBox object and call setup" alt="" coords="724,104,920,132"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="957,108,921,113,919,108,962,106"/>
+<area shape="rect" id="Node000007" href="$namespacesetup.html#a74bd3103ffe8b6e276b5c37dc99e08dd" title="setup the engine" alt="" coords="530,104,676,132"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="705,119,677,121,675,116,710,117"/>
+<area shape="rect" id="Node000012" href="$testSimulationBoxSetup_8cpp.html#a91b158391305633fb3d8774de4f4ab84" title="testing full setup of simulation box" alt="" coords="569,156,637,184"/>
+<area shape="poly" id="edge11_Node000006_Node000012" title=" " alt="" coords="743,138,639,165,636,160,748,135"/>
+<area shape="rect" id="Node000008" href="$namespacesetup.html#a153b29e264661ea2352c63d5b3f4dd43" title="setup the engine" alt="" coords="292,176,482,204"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="543,139,433,178,430,174,547,136"/>
+<area shape="rect" id="Node000009" href="$classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="108,176,244,204"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="275,192,246,193,243,188,279,189"/>
+<area shape="rect" id="Node000010" href="$perfEndToEnd_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,150,60,178"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="90,176,62,171,59,166,94,173"/>
+<area shape="rect" id="Node000011" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,202,60,230"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="91,207,62,213,58,209,94,203"/>
+<area shape="rect" id="Node000019" href="$namespaceinput_1_1restartFile.html#a9954d237849a8a2dd02328d2c5f8e79b" title="wrapper function to construct a RestartFileReader object and call the read function" alt="" coords="1266,548,1395,593"/>
+<area shape="poly" id="edge18_Node000018_Node000019" title=" " alt="" coords="1474,571,1395,573,1395,568,1479,570"/>
+<area shape="rect" id="Node000020" href="$namespacesetup.html#ad7128b8de46c29039879eae69bdbe7be" title="reads all the files needed for the simulation" alt="" coords="760,267,884,295"/>
+<area shape="poly" id="edge19_Node000019_Node000020" title=" " alt="" coords="1307,533,1285,501,1255,461,1220,423,1179,391,1150,376,1125,366,1078,358,1028,354,967,341,856,298,855,293,969,336,1029,349,1078,353,1126,361,1152,371,1182,387,1223,419,1260,458,1289,498,1312,535"/>
+<area shape="rect" id="Node000021" href="$namespacebenchInputReaders.html#a83d250cbbc9d19bb61dd8f7c7be85754" title=" " alt="" coords="986,400,1162,428"/>
+<area shape="poly" id="edge21_Node000019_Node000021" title=" " alt="" coords="1297,536,1245,489,1213,464,1179,443,1150,431,1151,426,1182,439,1216,460,1248,485,1302,537"/>
+<area shape="rect" id="Node000023" href="$testRestartFileReader_8cpp.html#ad281a731d429e84ff55d7d279008ea6d" title="a malformed metadata line makes reading the restart file fail" alt="" coords="1040,452,1108,480"/>
+<area shape="poly" id="edge23_Node000019_Node000023" title=" " alt="" coords="1275,540,1230,518,1179,496,1109,475,1109,470,1181,490,1232,513,1281,540"/>
+<area shape="rect" id="Node000024" href="$testRestartFileReader_8cpp.html#a42b23714f8fa790463e2f694b93428b1" title="a restart file without metadata leaves the restart version invalid" alt="" coords="1040,504,1108,532"/>
+<area shape="poly" id="edge24_Node000019_Node000024" title=" " alt="" coords="1248,554,1109,528,1109,523,1253,554"/>
+<area shape="rect" id="Node000025" href="$testRestartFileReader_8cpp.html#a1f454760619563634a7e7a9543ce475d" title="the metadata line of a restart file is read into the settings" alt="" coords="1040,556,1108,584"/>
+<area shape="poly" id="edge25_Node000019_Node000025" title=" " alt="" coords="1248,571,1109,573,1109,568,1253,570"/>
+<area shape="rect" id="Node000026" href="$testRestartFileReader_8cpp.html#adfbc630ae1d431fbc9bcafd81f973417" title="test full read restart file function" alt="" coords="1040,608,1108,636"/>
+<area shape="poly" id="edge26_Node000019_Node000026" title=" " alt="" coords="1248,587,1109,618,1108,613,1253,586"/>
+<area shape="rect" id="Node000027" href="$testRestartFileReader_8cpp.html#a2d3c3868355ed1be0b23335707550338" title="a start file without atoms is refused, whatever else it contains" alt="" coords="1040,660,1108,688"/>
+<area shape="poly" id="edge27_Node000019_Node000027" title=" " alt="" coords="1281,600,1232,628,1181,650,1109,671,1108,665,1179,645,1230,623,1275,601"/>
+<area shape="rect" id="Node000028" href="$testRestartFileReader_8cpp.html#acbe33ac245554d6e6f9bb044a3fb1360" title="tests that reading an MD restart file writes the time step, the starting step count and the number of..." alt="" coords="1040,712,1108,740"/>
+<area shape="poly" id="edge28_Node000019_Node000028" title=" " alt="" coords="1302,603,1248,656,1216,681,1182,702,1145,716,1109,725,1108,719,1143,711,1179,697,1213,676,1245,652,1297,605"/>
+<area shape="rect" id="Node000029" href="$testRestartFileReader_8cpp.html#a6983f23087adfd9b4d28490487dbe04a" title="tests that reading an optimizer restart file writes the starting step count and the maximum number of..." alt="" coords="1040,764,1108,792"/>
+<area shape="poly" id="edge29_Node000019_Node000029" title=" " alt="" coords="1312,605,1289,643,1259,682,1223,721,1182,754,1145,770,1109,778,1108,773,1144,765,1179,749,1220,717,1255,679,1285,640,1307,608"/>
+<area shape="poly" id="edge20_Node000020_Node000008" title=" " alt="" coords="742,266,458,207,457,202,747,264"/>
+<area shape="rect" id="Node000022" href="$perfInputReadersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="795,400,849,428"/>
+<area shape="poly" id="edge22_Node000021_Node000022" title=" " alt="" coords="968,415,850,417,849,412,974,414"/>
+<area shape="rect" id="Node000031" href="$classengine_1_1MDEngine.html#a4d40f20d184f691921ba80b10935c0dd" title="Takes one step in the simulation." alt="" coords="1228,768,1433,796"/>
+<area shape="poly" id="edge31_Node000030_Node000031" title=" " alt="" coords="1510,715,1371,770,1370,765,1505,716"/>
+<area shape="rect" id="Node000032" href="$classengine_1_1MDEngine.html#a1b12dc16a8437145f083928cbc9a8148" title="Run the simulation for numberOfSteps steps." alt="" coords="990,816,1158,844"/>
+<area shape="poly" id="edge32_Node000031_Node000032" title=" " alt="" coords="1240,799,1152,819,1151,813,1235,800"/>
 </map>

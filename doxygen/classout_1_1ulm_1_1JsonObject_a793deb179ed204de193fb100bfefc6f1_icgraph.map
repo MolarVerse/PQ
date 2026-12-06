@@ -1,0 +1,15 @@
+<map id="out::ulm::JsonObject::addObject" name="out::ulm::JsonObject::addObject">
+<area shape="rect" id="Node000001" title="&quot;key&quot;: {...} of a nested object" alt="" coords="496,41,649,86"/>
+<area shape="rect" id="Node000002" href="$classout_1_1ulm_1_1JsonObject.html#a70a36d8a2a0319116387b001ba70523d" title="&quot;key.&quot;: {...} of a ULM child object" alt="" coords="296,41,448,86"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="478,63,449,66,448,61,483,63"/>
+<area shape="rect" id="Node000003" href="$testUlmWriter_8cpp.html#a1b2b49c8a0f8ff4a69160167a22c0de4" title="JSON as Python&#39;s json.dumps writes it, numbers read back exactly." alt="" coords="151,5,204,33"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="484,36,448,31,379,23,311,20,205,21,204,15,311,15,380,18,449,26,489,36"/>
+<area shape="rect" id="Node000004" href="$classout_1_1AseTrajOutput.html#ab696c7fed2aff17532660f5d3e5e022a" title="append one frame like ase.io.Trajectory.write and flush" alt="" coords="107,72,248,116"/>
+<area shape="poly" id="edge7_Node000001_Node000004" title=" " alt="" coords="491,90,449,100,344,107,248,103,248,98,343,102,448,95,486,90"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="278,43,205,28,205,22,283,42"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="278,78,249,85,248,80,283,77"/>
+<area shape="rect" id="Node000005" href="$testAseTrajOutput_8cpp.html#a4f6b070c97e46e577377084fec40ac85" title="errors are reported, not silently ignored" alt="" coords="5,53,59,81"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="89,79,59,75,59,69,94,77"/>
+<area shape="rect" id="Node000006" href="$testAseTrajOutput_8cpp.html#a625e13db158a9457afc9ee9b32cc51da" title="header, offsets, JSON and arrays as ASE writes them, in ASE units" alt="" coords="5,105,59,133"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="89,110,60,117,59,112,94,108"/>
+</map>

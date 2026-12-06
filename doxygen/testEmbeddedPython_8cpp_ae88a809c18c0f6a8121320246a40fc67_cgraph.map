@@ -1,0 +1,15 @@
+<map id="TEST_F" name="TEST_F">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,74,58"/>
+<area shape="rect" id="Node000002" href="$namespaceutilities.html#ab6492394fb4ae2ad7fcd4ed7ecaa8b50" title="name of the interpreter matching the linked libpython, e.g. python3.12" alt="" coords="323,5,540,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,40,308,24,308,30,74,45"/>
+<area shape="rect" id="Node000003" href="$namespaceutilities.html#afeffb0470ca3a134075fc29273d34d53" title="start the embedded interpreter once, keeping PQ&#39;s SIGINT handler" alt="" coords="122,56,275,84"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="74,47,109,54,104,56,74,53"/>
+<area shape="poly" id="edge7_Node000003_Node000002" title=" " alt="" coords="265,53,347,37,353,36,266,58"/>
+<area shape="rect" id="Node000004" href="$namespaceutilities.html#a662c9d72a9bf1275c45dd32dac4d20fc" title="interpreter Python takes its prefix from: programName on searchPath, else the build interpreter" alt="" coords="330,57,533,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="275,68,317,70,312,71,275,73"/>
+<area shape="rect" id="Node000005" href="$namespaceutilities.html#afbf16f07b674dae5f66f64c7d6379d09" title="first executable programName in the directories of searchPath, like the shell resolves a command from..." alt="" coords="588,32,775,60"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="533,58,570,57,575,57,533,64"/>
+<area shape="rect" id="Node000006" href="$namespaceutilities.html#a647488705b2bf0d15320988b1ac02e7e" title="true if path is a regular file that someone may execute" alt="" coords="823,57,1006,85"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="533,69,810,71,804,71,533,74"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="775,53,810,60,805,59,775,59"/>
+</map>

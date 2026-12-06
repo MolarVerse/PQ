@@ -1,5 +1,7 @@
 <map id="engine::RingPolymerEngine::coupleRingPolymerBeads" name="engine::RingPolymerEngine::coupleRingPolymerBeads">
-<area shape="rect" id="Node000001" title="coupling step of ring polymers" alt="" coords="5,5,206,50"/>
-<area shape="rect" id="Node000002" href="$classThermostatSettings.html#aec689b40ff79afa931ed73356c50bdb8" title="get the actual target temperature" alt="" coords="254,5,467,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,25,241,27,235,28,206,30"/>
+<area shape="rect" id="Node000001" title="coupling step of ring polymers" alt="" coords="5,40,206,85"/>
+<area shape="rect" id="Node000002" href="$classengine_1_1MDEngine.html#a2c3d95a6bc43eb91b25a3661d3f9de4b" title="get the reference to the kinetics" alt="" coords="290,5,438,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,46,277,39,272,40,207,51"/>
+<area shape="rect" id="Node000003" href="$classkinetics_1_1Kinetics.html#a7bdb209ef3df87c66b9dc5885693cd0b" title="Returns the current target temperature." alt="" coords="254,75,474,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="206,73,241,80,235,80,206,78"/>
 </map>

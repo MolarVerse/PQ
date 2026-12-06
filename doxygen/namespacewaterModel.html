@@ -133,15 +133,18 @@ Concepts</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a14e80a9d0cd4c2c40f594dbb72ac3970" id="r_a14e80a9d0cd4c2c40f594dbb72ac3970"><td class="memTemplParams" colspan="2">template&lt;InterWaterParameterClass T&gt; </td></tr>
 <tr class="memitem:a14e80a9d0cd4c2c40f594dbb72ac3970 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structwaterModel_1_1InterWaterState.html">InterWaterState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14e80a9d0cd4c2c40f594dbb72ac3970">makeInterWaterState</a> ()</td></tr>
-<tr class="memitem:ae3580f2d159a81f4a24ae6b9e3f18d89" id="r_ae3580f2d159a81f4a24ae6b9e3f18d89"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3580f2d159a81f4a24ae6b9e3f18d89">checkNonDegenerate</a> (const double value, const std::string_view what)</td></tr>
-<tr class="memdesc:ae3580f2d159a81f4a24ae6b9e3f18d89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throw if a length of an intramolecular water model is zero or not finite.  <br /></td></tr>
+<tr class="memitem:ae824306e0f235a57cfc6db272c1a9793" id="r_ae824306e0f235a57cfc6db272c1a9793"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ae824306e0f235a57cfc6db272c1a9793 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae824306e0f235a57cfc6db272c1a9793">checkNonDegenerate</a> (T value, std::string_view what)</td></tr>
+<tr class="memdesc:ae824306e0f235a57cfc6db272c1a9793"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throw if a length of an intramolecular water model is zero or not finite.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ae3580f2d159a81f4a24ae6b9e3f18d89" name="ae3580f2d159a81f4a24ae6b9e3f18d89"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae3580f2d159a81f4a24ae6b9e3f18d89">&#9670;&#160;</a></span>checkNonDegenerate()</h2>
+<a id="ae824306e0f235a57cfc6db272c1a9793" name="ae824306e0f235a57cfc6db272c1a9793"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae824306e0f235a57cfc6db272c1a9793">&#9670;&#160;</a></span>checkNonDegenerate()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -149,12 +152,12 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">void waterModel::checkNonDegenerate </td>
           <td>(</td>
-          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::string_view</td>          <td class="paramname"><span class="paramname"><em>what</em></span>&#160;)</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>what</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -182,8 +185,8 @@ Functions</h2></td></tr>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="namespacewaterModel_ae3580f2d159a81f4a24ae6b9e3f18d89_icgraph.png" border="0" usemap="#anamespacewaterModel_ae3580f2d159a81f4a24ae6b9e3f18d89_icgraph" loading="lazy" alt=""/></div>
-<map name="anamespacewaterModel_ae3580f2d159a81f4a24ae6b9e3f18d89_icgraph" id="anamespacewaterModel_ae3580f2d159a81f4a24ae6b9e3f18d89_icgraph">
+<div class="center"><img src="namespacewaterModel_ae824306e0f235a57cfc6db272c1a9793_icgraph.png" border="0" usemap="#anamespacewaterModel_ae824306e0f235a57cfc6db272c1a9793_icgraph" loading="lazy" alt=""/></div>
+<map name="anamespacewaterModel_ae824306e0f235a57cfc6db272c1a9793_icgraph" id="anamespacewaterModel_ae824306e0f235a57cfc6db272c1a9793_icgraph">
 <area shape="rect" title="Throw if a length of an intramolecular water model is zero or not finite." alt="" coords="257,14,503,42"/>
 <area shape="rect" href="classwaterModel_1_1MTRIntraWater.html#a2fe018819886fe26d5a9fae0729bddca" title=" " alt="" coords="5,5,209,50"/>
 <area shape="poly" title=" " alt="" coords="238,28,209,30,209,25,244,27"/>
@@ -247,7 +250,7 @@ Here is the caller graph for this function:</div>
 <area shape="rect" href="namespacesetup.html#a74bd3103ffe8b6e276b5c37dc99e08dd" title="setup the engine" alt="" coords="530,32,676,60"/>
 <area shape="poly" title=" " alt="" coords="706,47,676,49,675,44,711,46"/>
 <area shape="poly" title=" " alt="" coords="736,66,638,92,637,87,741,64"/>
-<area shape="rect" href="namespacesetup.html#ace373bc8dbf231fe39d4c21a1e0d4e26" title="setup the engine" alt="" coords="292,32,482,60"/>
+<area shape="rect" href="namespacesetup.html#a153b29e264661ea2352c63d5b3f4dd43" title="setup the engine" alt="" coords="292,32,482,60"/>
 <area shape="poly" title=" " alt="" coords="512,47,484,48,482,43,517,45"/>
 <area shape="rect" href="classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="108,32,244,60"/>
 <area shape="poly" title=" " alt="" coords="275,47,246,48,243,43,279,44"/>

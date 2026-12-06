@@ -1,0 +1,24 @@
+<map id="out::hdf5::Element&lt; T &gt;" name="out::hdf5::Element&lt; T &gt;">
+<area shape="rect" id="Node000001" title="H5MD time&#45;dependent element: step, time in fs and value." alt="" coords="312,659,480,754"/>
+<area shape="rect" id="Node000002" href="$classout_1_1hdf5_1_1Handle.html" title="owns an HDF5 identifier and closes it" alt="" coords="5,173,128,335"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="64,332,70,395,82,462,105,527,122,557,142,585,176,615,215,641,256,661,298,679,293,680,254,666,212,645,173,620,138,588,117,560,100,530,77,463,65,396,63,337"/>
+<area shape="rect" id="Node000004" href="$classout_1_1hdf5_1_1Series.html" title=" " alt="" coords="411,408,584,586"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="127,293,168,315,209,332,254,341,292,340,330,341,351,346,375,356,411,395,406,395,372,361,349,351,329,346,292,345,254,346,207,337,165,320,128,299"/>
+<area shape="rect" id="Node000008" href="$classout_1_1hdf5_1_1Series.html" title=" " alt="" coords="210,408,382,586"/>
+<area shape="poly" id="edge9_Node000008_Node000002" title=" " alt="" coords="69,332,78,359,91,382,112,407,138,428,196,462,192,464,135,432,108,411,86,385,73,361,69,337"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="45,5,88,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="67,75,69,156,64,156,67,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="457,585,428,646,424,642,452,588"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="220,218,375,290"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="375,280,430,312,455,333,476,357,492,392,486,391,471,360,451,337,427,316,375,286"/>
+<area shape="poly" id="edge10_Node000008_Node000005" title=" " alt="" coords="231,292,198,322,182,340,170,360,165,381,169,400,181,419,199,438,194,439,177,423,164,402,160,381,165,358,178,337,194,318,234,288"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="773,218,822,290"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="821,287,833,312,840,338,840,363,829,385,812,397,788,403,727,406,659,405,601,411,599,406,659,400,726,400,787,397,810,392,825,382,835,362,835,338,828,314,819,292"/>
+<area shape="poly" id="edge11_Node000008_Node000006" title=" " alt="" coords="780,288,743,342,717,367,688,386,647,402,610,408,576,406,544,402,511,396,478,394,441,397,400,410,399,410,396,406,398,405,440,392,478,389,512,391,545,396,577,401,610,402,646,397,685,381,714,362,739,339,776,291"/>
+<area shape="rect" id="Node000007" href="$classhsize__t.html" title=" " alt="" coords="468,218,524,290"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="524,270,569,306,589,330,605,358,608,371,605,385,595,405,591,401,600,383,603,371,600,360,585,333,565,310,524,275"/>
+<area shape="poly" id="edge12_Node000008_Node000007" title=" " alt="" coords="466,282,432,311,388,337,361,344,338,344,318,346,299,360,291,375,285,392,281,389,286,373,295,357,316,341,337,338,360,339,386,332,429,306,470,278"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="336,584,360,634,365,645,360,643,356,637,333,588"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="608,461,696,533"/>
+<area shape="poly" id="edge13_Node000001_Node000009" title=" " alt="" coords="637,531,620,562,598,588,549,628,496,661,494,656,546,624,594,584,616,559,633,534"/>
+</map>

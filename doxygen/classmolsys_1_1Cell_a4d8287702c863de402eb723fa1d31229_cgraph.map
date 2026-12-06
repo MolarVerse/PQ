@@ -1,0 +1,5 @@
+<map id="molsys::Cell::getNeighbourCell" name="molsys::Cell::getNeighbourCell">
+<area shape="rect" id="Node000001" title="returns the neighbour cell at the given index" alt="" coords="5,5,228,33"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1Cell.html#ae86f0c556c5a004794381b1a46766635" title="Construct a new Cell object." alt="" coords="276,5,410,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,17,263,19,258,19,228,22"/>
+</map>

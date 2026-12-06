@@ -1,9 +1,13 @@
 <map id="opt::Convergence" name="opt::Convergence">
-<area shape="rect" id="Node000001" title="Convergence class." alt="" coords="120,307,313,603"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,44,78"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="22,75,23,120,26,173,35,229,53,282,78,324,111,364,106,365,74,328,48,284,29,230,20,173,18,120,21,80"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="189,5,244,78"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="218,75,219,291,214,290,215,80"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="402,5,501,78"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="456,75,459,121,456,174,445,231,424,284,405,314,381,342,328,389,325,385,378,338,401,311,420,282,440,229,450,174,453,121,454,80"/>
+<area shape="rect" id="Node000001" title="Convergence class." alt="" coords="330,302,522,597"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,44,86"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="18,89,16,128,17,178,26,230,36,254,49,276,74,306,104,333,136,356,171,376,244,406,316,428,311,430,242,411,169,380,134,360,100,337,70,310,44,279,31,256,21,231,12,179,11,128,18,83"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="140,5,293,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="213,92,215,135,218,182,227,230,244,276,277,326,320,371,314,371,273,329,239,279,222,232,213,182,209,135,212,97"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="350,5,502,95"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="428,92,429,286,423,284,424,97"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="557,5,727,95"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="641,92,634,196,626,244,615,279,580,330,536,374,533,370,576,327,610,277,621,243,628,195,638,96"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="827,14,926,86"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="883,84,888,128,886,179,874,232,864,257,849,279,819,313,783,342,744,367,703,387,618,418,539,437,538,432,617,413,701,383,742,362,780,338,815,309,845,276,859,254,869,230,880,179,882,128,881,88"/>
 </map>

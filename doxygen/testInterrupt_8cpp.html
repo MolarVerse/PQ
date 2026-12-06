@@ -101,21 +101,27 @@ $(function(){initNavTree('testInterrupt_8cpp.html','',''); });
 <div class="textblock"><code>#include &lt;gtest/gtest.h&gt;</code><br />
 <code>#include &lt;csignal&gt;</code><br />
 <code>#include &lt;cstdlib&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
 <code>#include &quot;<a class="el" href="interrupt_8hpp.html">interrupt.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for testInterrupt.cpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="testInterrupt_8cpp__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2utilities_2testInterrupt_8cpp" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2utilities_2testInterrupt_8cpp" id="a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2utilities_2testInterrupt_8cpp">
-<area shape="rect" title=" " alt="" coords="127,5,294,67"/>
+<area shape="rect" title=" " alt="" coords="222,5,388,67"/>
 <area shape="rect" title=" " alt="" coords="5,115,109,143"/>
-<area shape="poly" title=" " alt="" coords="162,67,93,109,91,105,157,68"/>
+<area shape="poly" title=" " alt="" coords="223,70,108,112,106,107,221,65"/>
 <area shape="rect" title=" " alt="" coords="133,115,200,143"/>
-<area shape="poly" title=" " alt="" coords="198,66,181,103,177,99,193,69"/>
+<area shape="poly" title=" " alt="" coords="261,67,200,109,198,104,256,68"/>
 <area shape="rect" title=" " alt="" coords="224,115,288,143"/>
-<area shape="poly" title=" " alt="" coords="227,65,245,102,240,100,224,70"/>
-<area shape="rect" href="interrupt_8hpp.html" title=" " alt="" coords="312,115,418,143"/>
-<area shape="poly" title=" " alt="" coords="263,65,332,107,327,107,261,70"/>
+<area shape="poly" title=" " alt="" coords="291,66,272,103,268,99,286,69"/>
+<area shape="rect" title=" " alt="" coords="312,115,397,143"/>
+<area shape="poly" title=" " alt="" coords="323,65,343,102,338,100,320,70"/>
+<area shape="rect" title=" " alt="" coords="421,115,480,143"/>
+<area shape="poly" title=" " alt="" coords="354,65,419,107,414,106,353,70"/>
+<area shape="rect" href="interrupt_8hpp.html" title=" " alt="" coords="503,115,608,143"/>
+<area shape="poly" title=" " alt="" coords="389,65,508,109,503,110,388,70"/>
 </map>
 </div>
 </div><table class="memberdecls">
@@ -148,7 +154,7 @@ Here is the call graph for this function:</div>
 <div class="center"><img src="testInterrupt_8cpp_ad07fd30bed7357774759fff38d4b0479_cgraph.png" border="0" usemap="#atestInterrupt_8cpp_ad07fd30bed7357774759fff38d4b0479_cgraph" loading="lazy" alt=""/></div>
 <map name="atestInterrupt_8cpp_ad07fd30bed7357774759fff38d4b0479_cgraph" id="atestInterrupt_8cpp_ad07fd30bed7357774759fff38d4b0479_cgraph">
 <area shape="rect" title=" " alt="" coords="5,5,59,33"/>
-<area shape="rect" href="namespaceutilities.html#a458d0e1fd27c931bf6fcfa184568ba90" title="throw if a signal recorded by embedded Python is pending" alt="" coords="107,5,303,33"/>
+<area shape="rect" href="namespaceutilities.html#a458d0e1fd27c931bf6fcfa184568ba90" title="throw if a signal recorded by embedded Python or, without Python, a Ctrl&#45;C is pending" alt="" coords="107,5,303,33"/>
 <area shape="poly" title=" " alt="" coords="59,17,94,18,88,20,59,22"/>
 </map>
 </div>

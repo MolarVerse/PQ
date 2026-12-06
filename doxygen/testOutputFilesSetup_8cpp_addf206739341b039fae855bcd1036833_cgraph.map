@@ -1,11 +1,11 @@
 <map id="TEST_F" name="TEST_F">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,48,74,76"/>
-<area shape="rect" id="Node000002" href="$classsettings_1_1GeneralSettings.html#a103e2a61afa76ca6e89f2c5d0291db13" title="sets Ring Polymer MD to active" alt="" coords="122,5,349,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,54,108,49,104,52,75,59"/>
-<area shape="rect" id="Node000003" href="$classsettings_1_1GeneralSettings.html#ad15f820f281b956092bb1b0b94963717" title="sets the jobtype to enum in settings" alt="" coords="143,75,328,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="74,66,130,76,125,79,74,71"/>
-<area shape="rect" id="Node000004" href="$classsettings_1_1GeneralSettings.html#a12834b05adc6d081c25c8c13181060d5" title="activate ring polymer MD simulations" alt="" coords="405,40,592,85"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="328,82,392,76,387,77,329,87"/>
-<area shape="rect" id="Node000005" href="$classsettings_1_1GeneralSettings.html#a51dcc07d1f262eed027cf2d79fcae8dc" title="deactivate ring polymer MD simulations" alt="" coords="397,109,600,154"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="329,107,384,116,379,116,328,112"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,36,74,64"/>
+<area shape="rect" id="Node000002" href="$classout_1_1Output.html#a5348c9ca882240c2d0f0ed75fc57737b" title="get filename" alt="" coords="126,5,310,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,42,121,34,117,38,75,46"/>
+<area shape="rect" id="Node000003" href="$classengine_1_1MDEngine.html#ad4876aba982c86169cf0a9d6221b0489" title="get the reference to the xyz hybrid center output" alt="" coords="122,57,314,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="74,53,109,60,104,62,75,58"/>
+<area shape="rect" id="Node000004" href="$classengine_1_1Engine.html#a97961d6c869076d7df7995e7f77cfbc9" title="get the reference to the engine output" alt="" coords="369,22,559,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="314,63,356,60,351,61,315,68"/>
+<area shape="rect" id="Node000005" href="$classengine_1_1EngineOutput.html#aca1e4d7c75d5b336bf7f55007ae2ed9c" title="get the xyzHybridCenterOutput" alt="" coords="362,92,566,136"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="314,90,349,97,344,97,314,95"/>
 </map>

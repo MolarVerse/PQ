@@ -1,0 +1,24 @@
+<map id="TestZeroVelocityWarning::_writeSetupInfoAndReadLog" name="TestZeroVelocityWarning::_writeSetupInfoAndReadLog">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,181,218,226"/>
+<area shape="rect" id="Node000002" href="$classsetup_1_1SimulationBoxSetup.html#a2edff668bc866fab74ccd9783bb3c646" title="write setup info to log file" alt="" coords="266,181,463,226"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,201,253,203,248,204,219,206"/>
+<area shape="rect" id="Node000003" href="$classsetup_1_1SetupBase.html#a362d3b56078a056d79b12450cf15b13b" title="Writes a setup warning to the log and stdout." alt="" coords="535,61,686,106"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="404,178,510,123,536,113,541,111,512,127,406,183"/>
+<area shape="rect" id="Node000008" href="$classsetup_1_1SimulationBoxSetup.html#aefee9580f5dfc37bcbb810a262f7cf09" title="returns if the velocities in the start file are zero" alt="" coords="758,156,956,201"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="446,178,511,166,631,160,746,167,740,168,631,166,511,172,448,183"/>
+<area shape="rect" id="Node000009" href="$classsetup_1_1SimulationBoxSetup.html#a0069b7e639b1dae75014cadb59afc028" title="Initialize the velocities of the simulation box." alt="" coords="512,181,709,226"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="463,201,499,203,494,204,464,206"/>
+<area shape="rect" id="Node000010" href="$jobtype_8cpp.html#a3d697408494a3a9e54ae201abc007d75" title="Returns true if the jobtype performs an MD simulation." alt="" coords="558,250,663,278"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="459,224,546,247,541,248,459,229"/>
+<area shape="rect" id="Node000011" href="$jobtype_8cpp.html#a252a95ebafcecc0927c88656de995f0a" title="Returns true if the ring polymer MD simulations are activated." alt="" coords="511,302,710,330"/>
+<area shape="poly" id="edge11_Node000002_Node000011" title=" " alt="" coords="399,224,451,256,512,287,534,297,529,296,510,291,449,261,398,229"/>
+<area shape="rect" id="Node000004" href="$classout_1_1LogOutput.html#a5deed49b92569a735e96b4ad626cb2c7" title="write a message to issue a warning about the setup" alt="" coords="759,5,955,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="686,64,747,53,741,54,687,69"/>
+<area shape="rect" id="Node000007" href="$classout_1_1StdoutOutput.html#a7614a4229387a5ac36fdea4cb176ae67" title="write a message to the stdout to issue a warning about the setup" alt="" coords="785,75,929,119"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="686,85,772,92,766,93,687,90"/>
+<area shape="rect" id="Node000005" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="1004,5,1203,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="955,25,991,27,985,28,955,30"/>
+<area shape="rect" id="Node000006" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="1251,14,1415,42"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1203,25,1238,27,1233,28,1204,30"/>
+<area shape="poly" id="edge9_Node000009_Node000008" title=" " alt="" coords="709,191,746,190,740,190,710,196"/>
+</map>

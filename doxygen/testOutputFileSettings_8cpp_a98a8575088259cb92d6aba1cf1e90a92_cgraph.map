@@ -1,0 +1,7 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,48,59,76"/>
+<area shape="rect" id="Node000002" href="$classOutputFileSettings.html#afa86270e809f6fe1a63f179811b1e70d" title="get the file name corresponding to the given FileInfo" alt="" coords="115,5,256,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,54,102,45,98,49,60,59"/>
+<area shape="rect" id="Node000003" href="$classOutputFileSettings.html#a239ba6cdee40e986d827a021092a57de" title="sets the file name" alt="" coords="107,75,265,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="59,66,94,74,89,77,59,71"/>
+</map>

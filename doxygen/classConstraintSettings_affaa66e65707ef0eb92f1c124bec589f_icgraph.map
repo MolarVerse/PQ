@@ -1,5 +1,7 @@
 <map id="ConstraintSettings::isDistanceConstraintsActivated" name="ConstraintSettings::isDistanceConstraintsActivated">
-<area shape="rect" id="Node000001" title="check if the distance constraints are activated" alt="" coords="122,5,355,50"/>
-<area shape="rect" id="Node000002" href="$testConstraintsParser_8cpp.html#a924d4697f354ba278aace2e3a258bb28" title="tests parsing the distance_constraints section" alt="" coords="5,14,74,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,28,75,30,74,25,108,27"/>
+<area shape="rect" id="Node000001" title="check if the distance constraints are activated" alt="" coords="206,36,439,81"/>
+<area shape="rect" id="Node000002" href="$classout_1_1EnergyColumns.html#ad793e53dd4b90bfe73c41d6a53f41c61" title="collect the active energy columns in output order" alt="" coords="5,5,158,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,42,158,40,158,35,193,41"/>
+<area shape="rect" id="Node000003" href="$testConstraintsParser_8cpp.html#a924d4697f354ba278aace2e3a258bb28" title="tests parsing the distance_constraints section" alt="" coords="47,74,116,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,75,116,86,116,81,193,74"/>
 </map>

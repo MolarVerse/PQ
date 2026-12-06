@@ -1,0 +1,21 @@
+<map id="out::EnergyColumns" name="out::EnergyColumns">
+<area shape="rect" id="Node000001" title="the active energy columns in output order, shared by the energy (.en) and info (.info) output" alt="" coords="182,619,324,736"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="73,466,122,538"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,535,126,566,145,594,172,622,167,622,141,597,122,568,109,540"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="146,457,361,546"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="255,544,256,603,251,601,252,548"/>
+<area shape="rect" id="Node000004" href="$structout_1_1EnergyColumn.html" title="one column of the energy and info output" alt="" coords="186,312,321,384"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="254,381,256,441,251,439,252,386"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="26,144,140,216"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="100,213,125,251,155,286,175,302,170,304,151,290,121,254,101,219"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,5,160,95"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="83,107,85,144,80,144,82,112"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="163,144,218,216"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="204,213,237,296,231,296,203,219"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="242,144,393,216"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="311,214,290,289,286,298,281,296,286,287,309,219"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="417,144,455,216"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="423,214,403,254,374,290,337,315,334,311,370,286,399,251,420,218"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="385,466,434,538"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="387,532,335,597,324,609,321,605,331,594,383,535"/>
+</map>

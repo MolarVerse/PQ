@@ -1,0 +1,10 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title="non QM&#45;only job types (hybrid, optimization) keep the Coulomb cutoff" alt="" coords="5,44,59,72"/>
+<area shape="rect" id="Node000002" href="$classPotentialSettings.html#abf5def6b9ba916600d0f19a85358e6f5" title="Finalize the potential settings based on the job type." alt="" coords="107,65,247,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,61,94,69,89,72,59,66"/>
+<area shape="rect" id="Node000003" href="$classPotentialSettings.html#a2de320360c85aa302206076052cecf94" title="get the Coulomb radius cut off" alt="" coords="295,5,483,50"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="58,53,280,34,279,40,59,59"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="247,65,291,55,296,54,248,70"/>
+<area shape="rect" id="Node000004" href="$jobtype_8cpp.html#a2be2270dbf66397bce9ca34b6e9cba5a" title="Returns true if the jobtype does not use any MM type simulations." alt="" coords="322,74,456,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="247,85,310,88,304,88,247,90"/>
+</map>

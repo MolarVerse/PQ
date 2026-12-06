@@ -1,19 +1,27 @@
 <map id="out::header" name="out::header">
-<area shape="rect" id="Node000001" title="construct header title" alt="" coords="964,36,1059,64"/>
-<area shape="rect" id="Node000002" href="$classout_1_1LogOutput.html#a0d7cb068435f835c45b30d56185e24f6" title="write header title" alt="" coords="711,5,916,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="946,40,907,36,907,31,951,40"/>
-<area shape="rect" id="Node000003" href="$classout_1_1StdoutOutput.html#a5abc97effe7f6039a6554618dcfd40e6" title="write header title" alt="" coords="741,57,886,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="951,59,886,71,886,66,946,59"/>
-<area shape="rect" id="Node000004" href="$namespacesetup.html#a9519c78849d6372bd0e9c40e16f5e8c7" title="start the setup" alt="" coords="530,39,663,66"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="723,68,663,63,663,58,728,68"/>
-<area shape="rect" id="Node000009" href="$testStdoutOutput_8cpp.html#a92ce53a5e4638dc1ffd54d0e3b411f07" title="tests writing header to stdout" alt="" coords="562,91,631,118"/>
-<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="728,89,631,103,631,98,723,90"/>
-<area shape="rect" id="Node000005" href="$namespacesetup.html#ace373bc8dbf231fe39d4c21a1e0d4e26" title="setup the engine" alt="" coords="292,39,482,66"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="512,53,483,55,483,50,517,52"/>
-<area shape="rect" id="Node000006" href="$classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="108,39,244,66"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="274,53,245,55,244,50,279,52"/>
-<area shape="rect" id="Node000007" href="$perfEndToEnd_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,12,60,40"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="90,38,61,33,60,28,95,35"/>
-<area shape="rect" id="Node000008" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,64,60,92"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="90,69,61,76,59,71,94,66"/>
+<area shape="rect" id="Node000001" title="construct header title" alt="" coords="990,108,1085,136"/>
+<area shape="rect" id="Node000002" href="$namespaceout.html#ae3f4d47ad38246457b3771cd4ec11bc4" title="column names line of the .en file, one token per data column" alt="" coords="757,56,922,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="972,106,941,100,896,87,896,82,943,94,978,106"/>
+<area shape="rect" id="Node000006" href="$classout_1_1LogOutput.html#a0d7cb068435f835c45b30d56185e24f6" title="write header title" alt="" coords="737,108,942,136"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="971,122,943,125,942,120,977,122"/>
+<area shape="rect" id="Node000007" href="$classout_1_1StdoutOutput.html#a5abc97effe7f6039a6554618dcfd40e6" title="write header title" alt="" coords="767,160,912,205"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="978,141,913,163,911,158,973,141"/>
+<area shape="rect" id="Node000003" href="$classout_1_1EnergyOutput.html#abe0dff2c0f7c9006ffd22fd4e4704d15" title="Write the marker (if not yet written) and the column names line." alt="" coords="530,5,689,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="744,53,689,45,689,40,749,53"/>
+<area shape="rect" id="Node000005" href="$testEnergyColumns_8cpp.html#a1f2b05aa6631fc17b17ca96b930fb3fe" title="tests column labels and the header lines" alt="" coords="575,74,644,102"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="739,78,645,88,644,82,744,77"/>
+<area shape="rect" id="Node000004" href="$classout_1_1EnergyOutput.html#aa91039fe7021bc1551396d4e2813a51d" title="Write the energy output." alt="" coords="314,5,461,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="513,28,462,30,461,25,518,27"/>
+<area shape="rect" id="Node000008" href="$namespacesetup.html#a9519c78849d6372bd0e9c40e16f5e8c7" title="start the setup" alt="" coords="543,142,676,170"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="749,172,676,166,676,161,754,172"/>
+<area shape="rect" id="Node000013" href="$testStdoutOutput_8cpp.html#a92ce53a5e4638dc1ffd54d0e3b411f07" title="tests writing header to stdout" alt="" coords="575,194,644,222"/>
+<area shape="poly" id="edge12_Node000007_Node000013" title=" " alt="" coords="755,192,644,207,644,201,749,192"/>
+<area shape="rect" id="Node000009" href="$namespacesetup.html#a153b29e264661ea2352c63d5b3f4dd43" title="setup the engine" alt="" coords="292,142,482,170"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="525,156,483,158,483,153,531,155"/>
+<area shape="rect" id="Node000010" href="$classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="108,142,244,170"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="274,156,245,158,244,153,279,155"/>
+<area shape="rect" id="Node000011" href="$perfEndToEnd_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,115,60,143"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="90,142,61,137,60,131,95,139"/>
+<area shape="rect" id="Node000012" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,167,60,195"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="90,172,61,179,59,174,94,169"/>
 </map>

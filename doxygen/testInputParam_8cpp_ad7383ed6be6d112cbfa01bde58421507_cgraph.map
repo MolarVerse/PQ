@@ -1,0 +1,15 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title="a key with a dictionary of integers is parsed and described like any other key" alt="" coords="5,69,59,97"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputRegistry.html#a77378aedf0945bea8810f04450fd001a" title="Parses a line from the input file and updates the corresponding key&#39;s value." alt="" coords="107,26,256,71"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,75,94,68,90,71,60,79"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1InputRegistry.html#a738bbfc104779f6822b01848e45e5c08" title=" " alt="" coords="107,96,256,140"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="59,87,94,96,90,98,59,92"/>
+<area shape="rect" id="Node000003" href="$namespaceinput.html#a138d19fbcd81f2cbd6267b52e9f95ea1" title="check if command array has exactly 3 elements" alt="" coords="316,8,483,36"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="256,37,302,33,297,35,257,42"/>
+<area shape="rect" id="Node000005" href="$namespaceinput.html#a4b961a077d2eb67f3854b5f827596d69" title="the name under which a key is registered and looked up: lower case, with &quot;_&quot; instead of &quot;&#45;&quot;" alt="" coords="304,61,494,89"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="256,55,291,61,286,62,256,60"/>
+<area shape="rect" id="Node000004" href="$namespaceinput.html#a8fc649b2b4f96d20ce57f574e388bf8f" title="check if parameter is &quot;=&quot;" alt="" coords="564,5,728,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="483,18,551,20,546,21,483,24"/>
+<area shape="rect" id="Node000006" href="$namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="542,57,750,102"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="495,74,530,77,524,77,495,79"/>
+</map>

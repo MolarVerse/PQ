@@ -1,0 +1,5 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title="tests reaction&#45;field energy, force, and cutoff continuity" alt="" coords="5,14,59,42"/>
+<area shape="rect" id="Node000002" href="$classPotentialSettings.html#a5e418d19438320d17619dca5d3092dc5" title="Set the Coulomb radius cut off in the PotentialSettings class." alt="" coords="107,5,336,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,25,93,27,88,29,60,30"/>
+</map>

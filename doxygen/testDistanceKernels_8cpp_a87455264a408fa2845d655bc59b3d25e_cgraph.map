@@ -1,8 +1,8 @@
 <map id="TEST" name="TEST">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,57,59,85"/>
-<area shape="rect" id="Node000002" href="$namespacekernel.html#af7ad1d9be265abf580d5717b5b7f13eb" title="Calculate the distance vector between two particles." alt="" coords="136,5,252,33"/>
+<area shape="rect" id="Node000002" href="$namespacekernel.html#a0148a0d3162680e876d6caca9912ef04" title="Calculate the distance vector between two particles." alt="" coords="136,5,252,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,60,106,43,133,37,129,40,108,48,60,64"/>
-<area shape="rect" id="Node000003" href="$namespacekernel.html#ac6b8f2a0c0ee09683605dfcffef55704" title="Calculate the distance vector and the squared distance between two particles." alt="" coords="107,57,282,85"/>
+<area shape="rect" id="Node000003" href="$namespacekernel.html#a2dfa6f578927be69b87f739ac3dc03c6" title="Calculate the distance vector and the squared distance between two particles." alt="" coords="107,57,282,85"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="58,69,93,70,89,73,60,74"/>
 <area shape="rect" id="Node000004" href="$namespacelinalg.html#ab23afb58a7b1eab127cd10bdfbbb0597" title=" " alt="" coords="118,109,270,137"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="59,78,108,94,134,104,128,105,106,99,59,83"/>

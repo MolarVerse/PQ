@@ -108,27 +108,27 @@ Collaboration diagram for physicalData::KineticEnergyVirialTensor:</div>
 <div class="dyncontent">
 <div class="center"><img src="structphysicalData_1_1KineticEnergyVirialTensor__coll__graph.png" border="0" usemap="#aphysicalData_1_1KineticEnergyVirialTensor_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aphysicalData_1_1KineticEnergyVirialTensor_coll__map" id="aphysicalData_1_1KineticEnergyVirialTensor_coll__map">
-<area shape="rect" title="KineticEnergyVirialTensor is a struct for storing kinetic energy and virial tensors." alt="" coords="5,173,199,262"/>
-<area shape="rect" title=" " alt="" coords="8,5,196,78"/>
-<area shape="poly" title=" " alt="" coords="104,75,105,157,100,156,101,80"/>
+<area shape="rect" title="KineticEnergyVirialTensor is a struct for storing kinetic energy and virial tensors." alt="" coords="5,570,199,659"/>
+<area shape="rect" href="classlinalg_1_1StaticMatrix3x3.html" title=" " alt="" coords="20,5,184,474"/>
+<area shape="poly" title=" " alt="" coords="104,472,105,553,100,552,101,476"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:aae6f444f9198943e8f6febe179395455" id="r_aae6f444f9198943e8f6febe179395455"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespacelinalg.html#a2145abd9dd90db865cac97532fceabb4">linalg::tensor3D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae6f444f9198943e8f6febe179395455">getVirialTensor</a> (<a class="el" href="config_2enums_2virial_8hpp.html#a857c766dd5cde3ffd678bc18805cd07d">VirialType</a> virialType) const</td></tr>
-<tr class="memdesc:aae6f444f9198943e8f6febe179395455"><td class="mdescLeft">&#160;</td><td class="mdescRight">get the virial tensor, either atomic or molecular depending on the configured virial type  <br /></td></tr>
+<tr class="memitem:a409467cd60d7bd6149fbf17ea9ff1b59" id="r_a409467cd60d7bd6149fbf17ea9ff1b59"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="unit__types_8hpp.html#a028755a1f1c71edaaa9e2ae3d0b8b8eb">VirialPerMol</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a409467cd60d7bd6149fbf17ea9ff1b59">getVirialTensor</a> (<a class="el" href="config_2enums_2virial_8hpp.html#a857c766dd5cde3ffd678bc18805cd07d">VirialType</a> virialType) const</td></tr>
+<tr class="memdesc:a409467cd60d7bd6149fbf17ea9ff1b59"><td class="mdescLeft">&#160;</td><td class="mdescRight">get the virial tensor, either atomic or molecular depending on the configured virial type  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:aa9f513480251c36b338d5c2e9dca0765" id="r_aa9f513480251c36b338d5c2e9dca0765"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacelinalg.html#a2145abd9dd90db865cac97532fceabb4">linalg::tensor3D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9f513480251c36b338d5c2e9dca0765">atomic</a> = <a class="el" href="namespacelinalg.html#a2145abd9dd90db865cac97532fceabb4">linalg::tensor3D</a>(0.0)</td></tr>
-<tr class="memitem:ac306679d205218d45108ea01d95d504c" id="r_ac306679d205218d45108ea01d95d504c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacelinalg.html#a2145abd9dd90db865cac97532fceabb4">linalg::tensor3D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac306679d205218d45108ea01d95d504c">molecular</a> = <a class="el" href="namespacelinalg.html#a2145abd9dd90db865cac97532fceabb4">linalg::tensor3D</a>(0.0)</td></tr>
+<tr class="memitem:a54000b0c73c32c01f70111be65176354" id="r_a54000b0c73c32c01f70111be65176354"><td class="memItemLeft" align="right" valign="top"><a class="el" href="unit__types_8hpp.html#a028755a1f1c71edaaa9e2ae3d0b8b8eb">VirialPerMol</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54000b0c73c32c01f70111be65176354">atomic</a> = EnergyPerMol::zero()</td></tr>
+<tr class="memitem:a95f2ff36d8ceed0c4b1492494b5d9ed4" id="r_a95f2ff36d8ceed0c4b1492494b5d9ed4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="unit__types_8hpp.html#a028755a1f1c71edaaa9e2ae3d0b8b8eb">VirialPerMol</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95f2ff36d8ceed0c4b1492494b5d9ed4">molecular</a> = EnergyPerMol::zero()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="structphysicalData_1_1KineticEnergyVirialTensor.html" title="KineticEnergyVirialTensor is a struct for storing kinetic energy and virial tensors.">KineticEnergyVirialTensor</a> is a struct for storing kinetic energy and virial tensors. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="aae6f444f9198943e8f6febe179395455" name="aae6f444f9198943e8f6febe179395455"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aae6f444f9198943e8f6febe179395455">&#9670;&#160;</a></span>getVirialTensor()</h2>
+<a id="a409467cd60d7bd6149fbf17ea9ff1b59" name="a409467cd60d7bd6149fbf17ea9ff1b59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a409467cd60d7bd6149fbf17ea9ff1b59">&#9670;&#160;</a></span>getVirialTensor()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -137,7 +137,7 @@ Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="namespacelinalg.html#a2145abd9dd90db865cac97532fceabb4">linalg::tensor3D</a> &amp; physicalData::KineticEnergyVirialTensor::getVirialTensor </td>
+          <td class="memname">const <a class="el" href="unit__types_8hpp.html#a028755a1f1c71edaaa9e2ae3d0b8b8eb">VirialPerMol</a> &amp; physicalData::KineticEnergyVirialTensor::getVirialTensor </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="config_2enums_2virial_8hpp.html#a857c766dd5cde3ffd678bc18805cd07d">VirialType</a></td>          <td class="paramname"><span class="paramname"><em>virialType</em></span></td><td>)</td>
           <td> const</td>
@@ -162,28 +162,28 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="aa9f513480251c36b338d5c2e9dca0765" name="aa9f513480251c36b338d5c2e9dca0765"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa9f513480251c36b338d5c2e9dca0765">&#9670;&#160;</a></span>atomic</h2>
+<a id="a54000b0c73c32c01f70111be65176354" name="a54000b0c73c32c01f70111be65176354"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54000b0c73c32c01f70111be65176354">&#9670;&#160;</a></span>atomic</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacelinalg.html#a2145abd9dd90db865cac97532fceabb4">linalg::tensor3D</a> physicalData::KineticEnergyVirialTensor::atomic = <a class="el" href="namespacelinalg.html#a2145abd9dd90db865cac97532fceabb4">linalg::tensor3D</a>(0.0)</td>
+          <td class="memname"><a class="el" href="unit__types_8hpp.html#a028755a1f1c71edaaa9e2ae3d0b8b8eb">VirialPerMol</a> physicalData::KineticEnergyVirialTensor::atomic = EnergyPerMol::zero()</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="ac306679d205218d45108ea01d95d504c" name="ac306679d205218d45108ea01d95d504c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac306679d205218d45108ea01d95d504c">&#9670;&#160;</a></span>molecular</h2>
+<a id="a95f2ff36d8ceed0c4b1492494b5d9ed4" name="a95f2ff36d8ceed0c4b1492494b5d9ed4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95f2ff36d8ceed0c4b1492494b5d9ed4">&#9670;&#160;</a></span>molecular</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacelinalg.html#a2145abd9dd90db865cac97532fceabb4">linalg::tensor3D</a> physicalData::KineticEnergyVirialTensor::molecular = <a class="el" href="namespacelinalg.html#a2145abd9dd90db865cac97532fceabb4">linalg::tensor3D</a>(0.0)</td>
+          <td class="memname"><a class="el" href="unit__types_8hpp.html#a028755a1f1c71edaaa9e2ae3d0b8b8eb">VirialPerMol</a> physicalData::KineticEnergyVirialTensor::molecular = EnergyPerMol::zero()</td>
         </tr>
       </table>
 </div><div class="memdoc">

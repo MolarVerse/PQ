@@ -1,7 +1,26 @@
 <map id="cli::JsonWriter::beginObject" name="cli::JsonWriter::beginObject">
-<area shape="rect" id="Node000001" title=" " alt="" coords="310,5,507,33"/>
-<area shape="rect" id="Node000002" href="$namespacecli.html#aba1ed29e43444b9dbb7a5aa7d647f98a" title="Writes the versioned machine&#45;readable PQ capabilities." alt="" coords="108,5,262,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="292,19,262,22,262,17,297,19"/>
-<area shape="rect" id="Node000003" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="1095,139,1292,166"/>
+<area shape="rect" id="Node000002" href="$namespacecli_1_1detail.html#ac5d7016dffa7fcb9d7b165cd3bfe9358" title=" " alt="" coords="855,7,1047,34"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1161,128,1109,93,1046,55,1003,38,1004,32,1048,50,1112,88,1166,129"/>
+<area shape="rect" id="Node000004" href="$namespacecli_1_1detail.html#a56e3bca43e4ec05ffcb77a496c466c0c" title=" " alt="" coords="600,57,797,85"/>
+<area shape="poly" id="edge14_Node000001_Node000004" title=" " alt="" coords="1141,133,1096,119,1046,106,917,86,797,77,797,71,918,81,1048,101,1098,114,1146,133"/>
+<area shape="rect" id="Node000005" href="$namespacecli_1_1detail.html#a7ff4f7e14f92bddd0792dce2d5ede6e7" title=" " alt="" coords="310,135,542,162"/>
+<area shape="poly" id="edge13_Node000001_Node000005" title=" " alt="" coords="1077,148,1047,150,819,148,590,150,543,150,542,145,590,145,819,143,1047,145,1082,148"/>
+<area shape="rect" id="Node000008" href="$namespacecli_1_1detail.html#aae321611e3da4f6ad94ca4beffe5695b" title=" " alt="" coords="310,228,542,256"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1157,173,1105,200,1048,219,914,242,778,253,650,255,543,252,543,247,650,250,777,248,913,237,1046,214,1103,195,1152,175"/>
+<area shape="rect" id="Node000009" href="$namespacecli_1_1detail.html#a7c4da0d2422f9c8dd73a18b07e2acd8d" title=" " alt="" coords="590,279,807,306"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="1171,176,1117,224,1084,246,1048,263,988,281,925,292,864,298,807,300,807,295,863,293,924,287,986,276,1046,258,1081,241,1114,220,1166,178"/>
+<area shape="rect" id="Node000010" href="$namespacecli_1_1detail.html#a3021d5af27b2b8faefd61601dab907e9" title=" " alt="" coords="863,160,1039,204"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="1077,167,1040,174,1039,169,1082,166"/>
+<area shape="rect" id="Node000003" href="$namespacecli_1_1detail.html#ad376eddc6f27657998114c1441d67854" title=" " alt="" coords="602,5,795,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="836,20,796,22,795,17,842,19"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="861,39,772,59,770,54,866,37"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="630,90,479,137,477,132,635,89"/>
+<area shape="rect" id="Node000006" href="$namespacecli.html#aba1ed29e43444b9dbb7a5aa7d647f98a" title="Writes the versioned machine&#45;readable PQ capabilities." alt="" coords="108,228,262,256"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="377,167,224,230,222,225,372,169"/>
+<area shape="rect" id="Node000007" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,228,60,256"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="90,243,61,244,59,239,94,240"/>
+<area shape="poly" id="edge8_Node000008_Node000006" title=" " alt="" coords="291,242,263,244,262,239,297,241"/>
+<area shape="poly" id="edge10_Node000009_Node000006" title=" " alt="" coords="572,289,447,284,310,270,248,259,248,254,310,265,447,278,578,289"/>
+<area shape="poly" id="edge12_Node000010_Node000005" title=" " alt="" coords="845,176,543,159,543,153,850,175"/>
 </map>

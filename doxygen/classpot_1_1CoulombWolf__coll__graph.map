@@ -1,8 +1,17 @@
 <map id="pot::CoulombWolf" name="pot::CoulombWolf">
-<area shape="rect" id="Node000001" title="CoulombWolf inherits CoulombPotential CoulombWolf is a class for the Coulomb potential with Wolf summ..." alt="" coords="5,518,167,791"/>
-<area shape="rect" id="Node000002" href="$classpot_1_1CoulombPotential.html" title="CoulombPotential is a base class for all coulomb type potentials." alt="" coords="148,218,350,469"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,479,160,520,155,517,176,484"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="15,5,70,78"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="38,80,33,149,27,246,26,357,35,468,41,501,36,502,30,469,21,357,22,246,28,149,38,75"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="66,74,156,203,151,205,66,80"/>
+<area shape="rect" id="Node000001" title="CoulombWolf inherits CoulombPotential CoulombWolf is a class for the Coulomb potential with Wolf summ..." alt="" coords="526,526,653,620"/>
+<area shape="rect" id="Node000002" href="$classpot_1_1CoulombPotential.html" title="CoulombPotential is a base class for all coulomb type potentials." alt="" coords="290,202,502,408"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="480,417,559,526,554,525,478,422"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,22,158,112"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="139,109,279,213,274,215,139,114"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="182,22,387,112"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="305,109,343,187,338,187,304,114"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="411,14,606,120"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="485,118,454,188,450,185,482,122"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="629,5,838,129"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="642,130,564,180,518,203,515,198,562,175,646,127"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="526,269,654,341"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="592,339,592,510,587,507,588,343"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="678,269,859,341"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="765,339,744,420,725,463,700,503,668,533,666,528,696,500,720,461,739,418,761,343"/>
 </map>

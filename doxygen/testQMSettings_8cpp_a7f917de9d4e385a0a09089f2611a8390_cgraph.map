@@ -1,8 +1,6 @@
 <map id="TEST" name="TEST">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,48,59,76"/>
-<area shape="rect" id="Node000002" href="$classDftbSettings.html#a94b7c65c0f5139df16493f6099eb4631" title="returns the slakosType" alt="" coords="107,5,309,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,53,134,35,132,40,60,58"/>
-<area shape="rect" id="Node000003" href="$classDftbSettings.html#a4a53633413f5245f0378d290ed3b0392" title="sets the slakosType to enum in settings" alt="" coords="107,81,308,126"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="59,65,98,75,93,78,59,71"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="174,79,173,71,178,62,190,56,208,54,227,57,240,65,234,65,225,62,208,59,192,61,182,66,178,72,179,82"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,38,59,66"/>
+<area shape="rect" id="Node000002" href="$classDftbSettings.html#a4a53633413f5245f0378d290ed3b0392" title="sets the slakosType to enum in settings" alt="" coords="107,29,308,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,49,93,51,89,53,59,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="174,27,172,19,178,10,190,5,207,3,226,5,239,14,234,13,225,10,207,8,191,10,181,14,177,21,178,30"/>
 </map>

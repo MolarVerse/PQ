@@ -1,0 +1,7 @@
+<map id="out::hdf5::Handle::Handle" name="out::hdf5::Handle::Handle">
+<area shape="rect" id="Node000001" title="take ownership of an HDF5 identifier" alt="" coords="195,40,336,85"/>
+<area shape="rect" id="Node000002" href="$classout_1_1hdf5_1_1Handle.html#a80384c0129013d4fbd60e85c67ed6f32" title=" " alt="" coords="5,5,147,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,47,147,43,147,38,182,46"/>
+<area shape="rect" id="Node000003" href="$classout_1_1hdf5_1_1Handle.html#af132417e784dd84b8983391297e83f2a" title=" " alt="" coords="5,75,147,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="177,79,147,87,146,81,182,77"/>
+</map>

@@ -1,0 +1,14 @@
+<map id="molsys::Atom::getPosition" name="molsys::Atom::getPosition">
+<area shape="rect" id="Node000001" title=" " alt="" coords="517,36,709,64"/>
+<area shape="rect" id="Node000002" href="$classconfigurator_1_1HybridConfigurator.html#a0c0ee954887f476819073112a41359f1" title="Calculate the center of mass of the inner region center atoms." alt="" coords="239,57,469,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="499,63,470,69,469,64,504,62"/>
+<area shape="rect" id="Node000004" href="$testHybridConfigurator_8cpp.html#adc4f0c4a4e2f4641f0283792f764c076" title=" " alt="" coords="71,5,125,33"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="500,46,125,23,125,18,502,41"/>
+<area shape="rect" id="Node000003" href="$classengine_1_1QMMMMDEngine.html#adf7180044c6cfd11237da9914a9d4652" title="calculate QM/MM forces" alt="" coords="5,57,191,102"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="220,80,192,82,191,77,225,78"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="239,54,125,28,125,23,243,51"/>
+<area shape="rect" id="Node000005" href="$testTrajectoryOutput_8cpp.html#a67497eab7321f8931133c9f35bbfe8d8" title="Test the writeHybridCenterXyz method." alt="" coords="64,125,132,153"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="239,107,133,134,132,129,243,104"/>
+<area shape="rect" id="Node000006" href="$testTrajectoryOutput_8cpp.html#a4530fce682569192fdcb3e56a717c437" title="Test optional step metadata in the hybrid center xyz comment line." alt="" coords="64,177,132,205"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="304,109,250,140,192,167,133,186,132,181,190,162,247,136,299,111"/>
+</map>

@@ -1,0 +1,31 @@
+<map id="input::restartFile::AtomSection::process" name="input::restartFile::AtomSection::process">
+<area shape="rect" id="Node000001" title="processes the atom section of the rst file" alt="" coords="5,350,176,394"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1restartFile_1_1AtomSection.html#a3e4f463d70b53c2ec76db06f89c9fae9" title="checks if the next line of the rst file exists &#45; if not an exception is thrown" alt="" coords="241,126,468,170"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,349,117,312,144,266,179,220,222,181,233,176,229,180,225,185,183,224,148,269,121,314,104,351"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1restartFile_1_1AtomSection.html#ac5a01ba6d6d0e01802ff921eb009cf87" title="checks if the number of elements in the line is correct. The atom section must have 12 or 21 elements..." alt="" coords="246,195,463,256"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="113,348,162,306,222,266,235,261,231,265,225,270,165,311,117,351"/>
+<area shape="rect" id="Node000008" href="$classinput_1_1restartFile_1_1AtomSection.html#a7e86322a9eef35651fbb4590adad182d" title="processes a line of the atom section of the rst file" alt="" coords="235,280,474,325"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="175,347,254,328,250,331,178,352"/>
+<area shape="rect" id="Node000011" href="$classinput_1_1restartFile_1_1AtomSection.html#a99c4712b5e8c39f0ff3ff3eb9af81dd1" title="adds a single atom with moltype 0 to the simulation box" alt="" coords="224,350,485,394"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="175,370,210,371,206,373,177,375"/>
+<area shape="rect" id="Node000012" href="$classmolsys_1_1SimulationBox.html#acfe1173183ca0e2a8ea98941b42e1360" title="Add a molecule to the simulation box." alt="" coords="556,410,727,454"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="168,392,224,404,307,415,390,422,542,431,537,432,390,428,306,420,223,409,169,398"/>
+<area shape="rect" id="Node000013" href="$classmolsys_1_1SimulationBox.html#a208a2ffcf2d9a6b74338f20088e74369" title="find moleculeType by moleculeType if size_t" alt="" coords="269,470,440,514"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="125,392,172,421,225,448,260,464,254,465,223,453,170,426,125,398"/>
+<area shape="rect" id="Node000014" href="$classexc_1_1BaseException.html#a2258989a5b44af646fdaa2de145f822d" title=" " alt="" coords="280,539,428,584"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="106,392,154,459,187,495,225,525,268,546,263,546,222,529,183,498,150,462,104,397"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1restartFile_1_1RestartFileSection.html#a73b836ed71579596ce9cb165a83489b2" title=" " alt="" coords="568,5,715,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="413,123,555,69,551,72,415,128"/>
+<area shape="rect" id="Node000004" href="$classmolsys_1_1Molecule.html#a0123c054d621d9e22feef324082fff4c" title="returns the number of atoms in the molecule" alt="" coords="533,91,749,136"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="467,132,520,127,515,130,469,137"/>
+<area shape="rect" id="Node000005" href="$namespaceutilities.html#abbd684a64c3b01b9a51b4fb24c072d8c" title="Removes comments from a line." alt="" coords="542,160,741,187"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="468,156,528,162,524,164,469,161"/>
+<area shape="rect" id="Node000006" href="$namespaceutilities.html#a23accba60faf312a7eaf6df031135304" title="Splits a string into a vector of strings at every whitespace." alt="" coords="569,212,713,239"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="444,169,486,180,534,196,567,207,561,208,532,201,484,185,445,174"/>
+<area shape="rect" id="Node000009" href="$classmolsys_1_1Molecule.html#a3f9b4a857b4ebf08991d939529a2ec42" title="adds an atom to the molecule" alt="" coords="540,289,742,317"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="474,300,527,302,522,304,475,305"/>
+<area shape="rect" id="Node000010" href="$classmolsys_1_1SimulationBox.html#a212b5c413fa034fc67c458978ec169b2" title="Add an atom to the simulation box." alt="" coords="556,340,727,385"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="464,323,543,341,537,342,465,328"/>
+<area shape="poly" id="edge11_Node000011_Node000010" title=" " alt="" coords="485,365,542,365,537,367,486,371"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="464,392,543,411,537,411,464,398"/>
+</map>

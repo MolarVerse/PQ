@@ -1,11 +1,11 @@
 <map id="engine::QMMMMDEngine" name="engine::QMMMMDEngine">
-<area shape="rect" id="Node000001" title="class QMMMMDEngine" alt="" coords="75,1815,339,2155"/>
-<area shape="rect" id="Node000002" href="$classengine_1_1HybridMDEngine.html" title="HybridMDEngine." alt="" coords="71,1290,344,1767"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,1779,210,1816,205,1814,206,1784"/>
-<area shape="rect" id="Node000003" href="$classengine_1_1MDEngine.html" title="Molecular dynamics engine." alt="" coords="5,813,198,1242"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="150,1254,160,1291,155,1291,150,1259"/>
-<area shape="rect" id="Node000004" href="$classengine_1_1Engine.html" title="Contains all the information needed to run the simulation." alt="" coords="8,5,195,765"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="102,777,104,813,99,813,102,782"/>
-<area shape="rect" id="Node000005" href="$classengine_1_1QMCapableEngine.html" title="Mixin class providing QM functionality to engines." alt="" coords="223,958,405,1097"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="297,1109,260,1291,255,1290,295,1114"/>
+<area shape="rect" id="Node000001" title="class QMMMMDEngine" alt="" coords="77,1804,341,2167"/>
+<area shape="rect" id="Node000002" href="$classengine_1_1HybridMDEngine.html" title="HybridMDEngine." alt="" coords="72,1280,345,1756"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,1768,211,1805,206,1804,208,1774"/>
+<area shape="rect" id="Node000003" href="$classengine_1_1MDEngine.html" title="Molecular dynamics engine." alt="" coords="7,735,200,1232"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="155,1244,164,1280,159,1280,155,1249"/>
+<area shape="rect" id="Node000004" href="$classengine_1_1Engine.html" title="Contains all the information needed to run the simulation." alt="" coords="5,5,201,687"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="103,699,106,735,101,735,103,705"/>
+<area shape="rect" id="Node000005" href="$classengine_1_1QMCapableEngine.html" title="Mixin class providing QM functionality to engines." alt="" coords="224,914,406,1053"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="299,1065,259,1280,254,1279,298,1070"/>
 </map>

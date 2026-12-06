@@ -1,0 +1,9 @@
+<map id="check_mm_opt_constraints.angle" name="check_mm_opt_constraints.angle">
+<area shape="rect" id="Node000001" title=" " alt="" coords="583,48,822,76"/>
+<area shape="rect" id="Node000002" href="$namespacecheck__mm__opt__constraints.html#ab629c4da8d526a979828ae09d203721e" title=" " alt="" coords="295,40,535,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="565,62,535,65,535,60,570,62"/>
+<area shape="rect" id="Node000003" href="$namespacecheck__mm__opt__constraints.html#a9582a39ef038f9bfe04c5636d1ef7a4f" title=" " alt="" coords="5,5,247,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="276,46,247,45,247,39,282,46"/>
+<area shape="rect" id="Node000004" href="$namespacecheck__mm__opt__constraints.html#a41775e2f6ef61f2dcfad05cbd117db29" title=" " alt="" coords="5,75,247,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="276,79,247,85,247,80,282,78"/>
+</map>

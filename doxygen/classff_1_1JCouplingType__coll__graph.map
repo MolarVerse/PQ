@@ -1,11 +1,13 @@
 <map id="ff::JCouplingType" name="ff::JCouplingType">
-<area shape="rect" id="Node000001" title="represents a j coupling type" alt="" coords="16,430,180,592"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,262,54,335"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="39,332,63,405,66,414,60,414,58,407,39,337"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="78,262,117,335"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="99,332,100,413,95,413,97,337"/>
-<area shape="rect" id="Node000004" href="$structJCouplingParams.html" title=" " alt="" coords="194,262,314,335"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="251,332,243,371,227,407,194,446,190,442,222,405,238,370,248,337"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="226,5,281,78"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="255,75,256,246,251,245,252,80"/>
+<area shape="rect" id="Node000001" title="represents a j coupling type" alt="" coords="16,425,180,586"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,257,54,329"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="39,326,63,400,66,408,60,409,58,401,39,332"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="78,257,117,329"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="99,327,100,408,95,407,97,332"/>
+<area shape="rect" id="Node000004" href="$structJCouplingParams.html" title=" " alt="" coords="194,257,314,329"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="251,327,243,366,227,402,194,440,190,437,222,399,238,364,248,331"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="156,14,210,86"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="176,83,173,119,172,156,176,195,187,232,194,244,189,244,183,234,171,196,167,156,168,118,175,89"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="248,5,401,95"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="324,92,317,162,309,198,297,234,293,244,288,241,293,232,304,197,312,161,322,97"/>
 </map>

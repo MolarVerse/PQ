@@ -1,4 +1,4 @@
 var triclinicBox_8cpp =
 [
-    [ "molsys::calcBoxDimAndAnglesFromBoxMatrix", "namespacemolsys.html#a8602580547f646cacd5ee849f257590c", null ]
+    [ "molsys::calcBoxDimAndAnglesFromBoxMatrix", "namespacemolsys.html#ae901f35b2dd69bb84fe4af188d33421f", null ]
 ];

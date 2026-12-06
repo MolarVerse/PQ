@@ -1,21 +1,24 @@
 <map id="main" name="main">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,152,60,180"/>
-<area shape="rect" id="Node000002" href="$namespacevirial.html#ab6e158e7243acca5bab837457f9b817d" title="Calculate virial tensor and reset shift forces to zero in simulation box." alt="" coords="146,74,301,102"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="48,150,75,130,107,112,133,104,129,107,109,117,78,135,52,154"/>
-<area shape="rect" id="Node000006" href="$namespacebenchSetup.html#a7caf324d4d5d597918acf92d7ed8bd2a" title=" " alt="" coords="108,126,339,154"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="59,160,107,154,103,158,61,165"/>
-<area shape="rect" id="Node000009" href="$perfAlloc_8hpp.html#ab7bc288a8f43eaf48e260d2a803740c5" title=" " alt="" coords="165,178,282,206"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="60,167,151,180,148,184,60,173"/>
-<area shape="rect" id="Node000010" href="$classsettings_1_1GeneralSettings.html#a4e0af2a46c9addffe64f37b0ab8f2ecc" title="sets the virial type" alt="" coords="131,229,316,274"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="51,178,78,197,109,215,125,223,119,224,106,219,76,201,51,183"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,166,60,194"/>
+<area shape="rect" id="Node000002" href="$namespacevirial.html#a510c95bb2b7b22e771718d43a4e73dde" title="Calculate virial tensor and reset shift forces to zero in simulation box." alt="" coords="146,79,301,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="51,163,106,129,158,110,154,114,109,134,55,167"/>
+<area shape="rect" id="Node000006" href="$classlinalg_1_1StaticMatrix3x3.html#a92d43b922c9ef167b9ebba0e67e99462" title=" " alt="" coords="400,125,577,170"/>
+<area shape="poly" id="edge11_Node000001_Node000006" title=" " alt="" coords="60,175,384,152,384,158,61,180"/>
+<area shape="rect" id="Node000007" href="$namespacebenchSetup.html#a7caf324d4d5d597918acf92d7ed8bd2a" title=" " alt="" coords="108,191,339,219"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="59,181,102,187,97,190,61,186"/>
+<area shape="rect" id="Node000011" href="$perfAlloc_8hpp.html#ab7bc288a8f43eaf48e260d2a803740c5" title=" " alt="" coords="165,243,282,271"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="51,191,78,211,109,228,153,244,147,245,107,233,75,215,51,197"/>
 <area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBox.html#a777ff44b9e3ce7bb303e7cb40bcf361b" title="get all atoms" alt="" coords="402,5,574,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="287,71,390,49,385,52,288,76"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="282,76,389,51,385,54,284,81"/>
 <area shape="rect" id="Node000004" href="$globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="436,74,541,102"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="301,85,422,87,418,89,302,90"/>
-<area shape="rect" id="Node000005" href="$classSingleton.html#ada1f0cd0944b6ca12d57d127666bae85" title=" " alt="" coords="637,65,815,110"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="541,85,624,87,619,88,541,90"/>
-<area shape="rect" id="Node000007" href="$classmolsys_1_1Molecule.html#a3f9b4a857b4ebf08991d939529a2ec42" title="adds an atom to the molecule" alt="" coords="387,126,589,154"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="339,137,374,139,369,140,340,142"/>
-<area shape="rect" id="Node000008" href="$namespacebenchSetup.html#ae5c4061d20e04bf2803b833823ddd3b9" title=" " alt="" coords="388,178,588,206"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="298,151,402,174,396,175,298,157"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="301,89,422,88,418,90,302,94"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="294,105,387,126,382,127,294,110"/>
+<area shape="rect" id="Node000005" href="$classSingleton.html#a86393ca65e5b91227f2b2491dcf7c653" title=" " alt="" coords="650,65,828,110"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="541,85,638,87,632,88,541,90"/>
+<area shape="rect" id="Node000008" href="$classmolsys_1_1Molecule.html#a3f9b4a857b4ebf08991d939529a2ec42" title="adds an atom to the molecule" alt="" coords="387,194,589,222"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="339,204,374,206,369,207,340,209"/>
+<area shape="rect" id="Node000009" href="$namespacebenchSetup.html#ae5c4061d20e04bf2803b833823ddd3b9" title=" " alt="" coords="388,246,588,274"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="294,217,406,242,400,242,294,222"/>
+<area shape="rect" id="Node000010" href="$classlinalg_1_1Vector3D.html#a7ff66d35c237e49b9ceb8b6b0e7e2dc9" title=" " alt="" coords="637,237,841,282"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="589,257,625,260,619,260,589,262"/>
 </map>

@@ -1,8 +1,9 @@
 var classwaterModel_1_1InterWaterStrategyBruteForce =
 [
-    [ "calculate", "classwaterModel_1_1InterWaterStrategyBruteForce.html#a77a3e3faedb6e682ca5c137c602c0f4c", null ],
-    [ "calculateCoreToOuterForces", "classwaterModel_1_1InterWaterStrategyBruteForce.html#a5a3a8b728d79223187da44adc44d5fdf", null ],
-    [ "calculateHotspotSmoothingMMForces", "classwaterModel_1_1InterWaterStrategyBruteForce.html#ad417b6decdb9bf84f12d5f9df38a3eda", null ],
-    [ "calculateLayerToOuterForces", "classwaterModel_1_1InterWaterStrategyBruteForce.html#a5218b9b7bd5e70a38caaae29740717b6", null ],
-    [ "calculateOuterToOuterForces", "classwaterModel_1_1InterWaterStrategyBruteForce.html#ad1550117256f39c3bef0a24312c1902a", null ]
+    [ "calculate", "classwaterModel_1_1InterWaterStrategyBruteForce.html#a7c5823a2b685cc47fc23ef32808613fc", null ],
+    [ "calculateCoreToOuterForces", "classwaterModel_1_1InterWaterStrategyBruteForce.html#a5e8abaf568344af86488c642e8e8137d", null ],
+    [ "calculateHotspotSmoothingMMForces", "classwaterModel_1_1InterWaterStrategyBruteForce.html#ae4758af10dc14374d7ba3a98d1ff421e", null ],
+    [ "calculateLayerToOuterForces", "classwaterModel_1_1InterWaterStrategyBruteForce.html#a8d56e9325cde2fe4e1101b0943a852d5", null ],
+    [ "calculateOuterToOuterForces", "classwaterModel_1_1InterWaterStrategyBruteForce.html#aa281c7d751c100b1d09e0ae124ad89f9", null ],
+    [ "InterWaterStrategy", "classwaterModel_1_1InterWaterStrategyBruteForce.html#a2efad082f0affe7b3236d98adb08a1f4", null ]
 ];

@@ -1,0 +1,13 @@
+<map id="TestOutputFileSettings::getRequiredFiles" name="TestOutputFileSettings::getRequiredFiles">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,76,173,120"/>
+<area shape="rect" id="Node000002" href="$classOutputFileSettings.html#ad6cf01df48ea38a80d92f0567424c940" title="the output files a run of the given job type writes" alt="" coords="221,76,366,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,95,207,97,202,99,173,100"/>
+<area shape="rect" id="Node000003" href="$jobtype_8cpp.html#a4caf30a915835b5eba790e041cf74403" title="Returns true if the jobtype is a hybrid type simulation." alt="" coords="452,5,576,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="342,72,413,43,442,37,437,39,415,48,344,77"/>
+<area shape="rect" id="Node000004" href="$jobtype_8cpp.html#a3d697408494a3a9e54ae201abc007d75" title="Returns true if the jobtype performs an MD simulation." alt="" coords="462,57,566,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="366,86,448,79,443,80,367,92"/>
+<area shape="rect" id="Node000005" href="$jobtype_8cpp.html#ac41ef7a06e14353ae857d9d83946518f" title="Returns true if the jobtype does is based on optimization." alt="" coords="461,109,566,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="367,104,448,115,443,116,367,109"/>
+<area shape="rect" id="Node000006" href="$jobtype_8cpp.html#a252a95ebafcecc0927c88656de995f0a" title="Returns true if the ring polymer MD simulations are activated." alt="" coords="414,161,613,189"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="345,118,415,146,442,157,437,156,413,151,344,123"/>
+</map>

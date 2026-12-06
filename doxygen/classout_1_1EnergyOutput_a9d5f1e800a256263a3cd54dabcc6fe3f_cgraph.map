@@ -1,6 +1,12 @@
 <map id="out::EnergyOutput::writeHeader" name="out::EnergyOutput::writeHeader">
-<area shape="rect" id="Node000001" title="Write energy file metadata." alt="" coords="5,21,153,66"/>
-<area shape="rect" id="Node000002" href="$classout_1_1Output.html#ae611096f30d0d89358bf1a71f7e65e27" title=" " alt="" coords="201,29,400,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,41,187,43,182,43,153,46"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="262,28,256,20,261,11,276,5,300,3,326,5,342,14,337,14,325,10,300,8,277,10,265,15,262,20,267,30"/>
+<area shape="rect" id="Node000001" title="Write energy file metadata." alt="" coords="5,36,153,81"/>
+<area shape="rect" id="Node000002" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="396,5,595,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,50,381,34,380,39,153,56"/>
+<area shape="rect" id="Node000004" href="$classout_1_1EnergyOutput.html#a5fc828e8067c9903bc0b18793e8b0197" title="Write the PQ energy file marker line once." alt="" coords="201,65,348,110"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="153,67,188,74,182,75,153,72"/>
+<area shape="rect" id="Node000003" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="643,14,808,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="596,25,630,27,625,28,596,30"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="348,65,394,55,399,54,349,70"/>
+<area shape="rect" id="Node000005" href="$namespaceout.html#a29d5c4c44b53499694a600610e658f79" title="first line of the .en file, marks it as a PQ energy file" alt="" coords="414,74,577,102"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="348,85,401,88,396,88,349,90"/>
 </map>

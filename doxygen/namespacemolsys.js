@@ -11,8 +11,8 @@ var namespacemolsys =
     [ "MoleculeType", "classmolsys_1_1MoleculeType.html", "classmolsys_1_1MoleculeType" ],
     [ "SimulationBox", "classmolsys_1_1SimulationBox.html", "classmolsys_1_1SimulationBox" ],
     [ "SimulationBoxView", "classmolsys_1_1SimulationBoxView.html", "classmolsys_1_1SimulationBoxView" ],
-    [ "AngleVec", "namespacemolsys.html#a5e7111ba8fd7e4e5f16e7b80b1338359", null ],
-    [ "BoxVec", "namespacemolsys.html#ad72f4d35438857900219868e0df53d5d", null ],
+    [ "AngleVec", "namespacemolsys.html#a6554dfaacda5fe63530425d80e8cd511", null ],
+    [ "BoxVec", "namespacemolsys.html#a285d068e311c41749e9e92bb2254982b", null ],
     [ "HybridZone", "namespacemolsys.html#a473614884c3a2f789b3a1a4da0de8e3f", [
       [ "NOT_HYBRID", "namespacemolsys.html#a473614884c3a2f789b3a1a4da0de8e3fac656e0de29cd830886c3209dbfbef621", null ],
       [ "CORE", "namespacemolsys.html#a473614884c3a2f789b3a1a4da0de8e3fac5d5df976f196200d1900b2b51827dbb", null ],
@@ -31,5 +31,5 @@ var namespacemolsys =
       [ "YZ", "namespacemolsys.html#a1e12942fb755cfb6b01a94f468679e49affa4ba973372c3650fd0881abeca6512", null ],
       [ "XYZ", "namespacemolsys.html#a1e12942fb755cfb6b01a94f468679e49ae65075d550f9b5bf9992fa1d71a131be", null ]
     ] ],
-    [ "calcBoxDimAndAnglesFromBoxMatrix", "namespacemolsys.html#a8602580547f646cacd5ee849f257590c", null ]
+    [ "calcBoxDimAndAnglesFromBoxMatrix", "namespacemolsys.html#ae901f35b2dd69bb84fe4af188d33421f", null ]
 ];

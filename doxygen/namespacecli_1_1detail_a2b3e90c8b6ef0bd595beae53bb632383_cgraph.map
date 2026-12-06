@@ -1,0 +1,7 @@
+<map id="cli::detail::validateCompiledCapabilities" name="cli::detail::validateCompiledCapabilities">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,24,210,68"/>
+<area shape="rect" id="Node000002" href="$jobtype_8cpp.html#adba9dea83d857991b508c1ba9da2c07b" title="Returns true if the QM simulations are activated." alt="" coords="292,5,408,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,32,279,27,274,28,211,37"/>
+<area shape="rect" id="Node000003" href="$structQMMethodMeta.html#ac7b17240ca445e36d9a8ba58d5ed7a7c" title=" " alt="" coords="258,57,442,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="210,54,245,60,239,60,210,59"/>
+</map>

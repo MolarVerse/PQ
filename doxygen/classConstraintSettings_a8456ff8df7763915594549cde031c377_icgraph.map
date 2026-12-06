@@ -1,5 +1,13 @@
 <map id="ConstraintSettings::isMShakeActivated" name="ConstraintSettings::isMShakeActivated">
-<area shape="rect" id="Node000001" title="check if the M&#45;shake algorithm is activated" alt="" coords="122,5,275,50"/>
-<area shape="rect" id="Node000002" href="$testConstraintsParser_8cpp.html#ab1d9c855f26c54d37c1576ada0384e20" title="tests parsing the &quot;shake&quot; command" alt="" coords="5,14,74,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,28,75,30,74,25,109,27"/>
+<area shape="rect" id="Node000001" title="check if the M&#45;shake algorithm is activated" alt="" coords="631,28,785,72"/>
+<area shape="rect" id="Node000002" href="$testConstraintsParser_8cpp.html#ab1d9c855f26c54d37c1576ada0384e20" title="tests parsing the &quot;shake&quot; command" alt="" coords="462,5,530,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="613,37,530,27,530,21,618,36"/>
+<area shape="rect" id="Node000003" href="$namespacecli_1_1detail.html#ac4cfb3fa985bda1142bdd2e9359034e4" title="Validates the input dependencies for the given settings." alt="" coords="408,57,583,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="619,62,584,70,584,64,613,63"/>
+<area shape="rect" id="Node000004" href="$namespacecli.html#a41a3b4a6a89f337c76febb1c4dc75299" title=" " alt="" coords="207,65,360,93"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="390,79,360,82,360,77,395,79"/>
+<area shape="rect" id="Node000005" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="55,39,109,66"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="189,68,110,59,110,53,194,66"/>
+<area shape="rect" id="Node000006" href="$namespacecli.html#af7a6ba717372d561140cb4cbab35995a" title=" " alt="" coords="5,91,159,118"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="189,91,159,98,158,92,194,90"/>
 </map>

@@ -1,142 +1,99 @@
 <map id="engine::QMMMMDEngine::_applyHotspotSmoothing" name="engine::QMMMMDEngine::_applyHotspotSmoothing">
-<area shape="rect" id="Node000001" title="Apply hotspot smoothing algorithm for QM/MM boundary treatment." alt="" coords="5,1139,199,1183"/>
+<area shape="rect" id="Node000001" title="Apply hotspot smoothing algorithm for QM/MM boundary treatment." alt="" coords="5,753,199,798"/>
 <area shape="rect" id="Node000002" href="$classengine_1_1HybridMDEngine.html#a4116181e5130b630dda59ae99c59b5d4" title="Accumulate current forces to inner force storage and reset forces." alt="" coords="256,5,515,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,1138,101,933,106,779,116,609,133,438,159,280,176,211,195,150,218,99,245,61,249,58,247,63,249,64,223,102,200,152,181,212,164,281,138,439,121,610,111,779,106,934,106,1138"/>
-<area shape="rect" id="Node000003" href="$classengine_1_1Engine.html#a3de2559488f0ddc5db3af0dd8cc73a52" title="get the reference to the simulation box" alt="" coords="572,166,813,194"/>
-<area shape="poly" id="edge69_Node000001_Node000003" title=" " alt="" coords="100,1138,101,950,105,811,115,658,132,506,158,367,175,306,195,254,218,211,245,180,268,167,300,158,383,150,478,153,573,162,569,165,478,158,383,156,301,163,270,172,248,184,223,215,200,256,180,308,163,368,138,507,121,659,111,811,106,950,106,1138"/>
-<area shape="rect" id="Node000005" href="$classengine_1_1HybridMDEngine.html#adf403c9da2384863573f22c62ab85adc" title="Accumulate current forces to outer force storage and reset forces." alt="" coords="254,75,516,119"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="101,1138,104,946,111,803,122,646,140,487,165,341,181,277,199,220,221,173,245,137,258,126,256,131,249,140,225,175,204,222,186,278,170,342,145,488,127,646,116,803,110,947,106,1138"/>
-<area shape="rect" id="Node000006" href="$classengine_1_1QMMMMDEngine.html#a14e51c186d75bc641c2bf5d599249678" title="Store the summed QM reference energies of all QM molecules in PhysicalData; they are subtracted from ..." alt="" coords="271,333,500,378"/>
-<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="102,1138,112,990,137,767,156,651,180,544,209,456,226,421,245,395,259,384,257,389,249,399,231,424,214,458,185,545,161,652,142,768,118,990,107,1138"/>
-<area shape="rect" id="Node000007" href="$classengine_1_1Engine.html#aade21e1cb3cd8535890fbd914d3b79d9" title="get the pointer to the physical data" alt="" coords="592,287,793,331"/>
-<area shape="poly" id="edge65_Node000001_Node000007" title=" " alt="" coords="102,1138,112,997,137,787,156,678,180,579,209,497,226,465,245,442,278,416,311,404,344,401,377,403,446,408,483,403,523,388,537,377,546,366,555,353,571,341,584,336,581,340,573,346,559,357,550,369,541,381,525,393,484,408,446,413,377,408,344,406,313,409,281,421,249,446,231,468,214,499,185,580,161,679,142,788,118,998,107,1138"/>
-<area shape="rect" id="Node000009" href="$classengine_1_1Engine.html#a5a13fd814eae5c9eb568a7f9b37027bd" title="get the reference to the inter water model" alt="" coords="294,1104,477,1149"/>
-<area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="197,1147,280,1137,276,1141,201,1151"/>
-<area shape="rect" id="Node000010" href="$classengine_1_1Engine.html#a9320386bcbde856c694bd79e26d99e16" title="get the reference to the intra water model" alt="" coords="294,1173,477,1218"/>
-<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="198,1171,280,1181,276,1184,201,1175"/>
-<area shape="rect" id="Node000011" href="$classengine_1_1HybridMDEngine.html#afb12a6766301f51776e753c89c86dcec" title="Scale forces of smoothing zone molecules by their smoothing factor for inner contribution." alt="" coords="248,195,522,239"/>
-<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="101,1138,107,965,115,837,127,698,145,558,170,429,185,372,203,322,222,281,245,250,250,247,248,252,249,253,227,284,208,324,190,374,175,430,150,558,132,698,120,837,112,965,106,1138"/>
-<area shape="rect" id="Node000012" href="$classengine_1_1HybridMDEngine.html#ad25b26e48ce67090c3248df8ab0963e4" title="Scale forces of smoothing zone molecules by complementary smoothing factor for outer contribution." alt="" coords="247,264,524,309"/>
-<area shape="poly" id="edge16_Node000001_Node000012" title=" " alt="" coords="101,1138,109,977,131,730,149,602,174,483,205,386,224,348,245,319,250,316,248,321,249,323,228,351,210,388,179,485,155,603,136,731,114,977,107,1138"/>
-<area shape="rect" id="Node000013" href="$classengine_1_1QMMMMDEngine.html#a4439f3326d08dfe4dcdcbaa9b6b6d1fa" title="Set the number of QM atoms in physical data for output purposes." alt="" coords="292,504,479,549"/>
-<area shape="poly" id="edge18_Node000001_Node000013" title=" " alt="" coords="103,1138,118,1019,147,848,167,759,189,678,215,612,230,586,245,566,279,543,276,548,249,570,234,589,220,614,194,680,172,761,153,849,124,1020,108,1139"/>
-<area shape="rect" id="Node000014" href="$classconfigurator_1_1HybridConfigurator.html#a2bbd9f697976ad7bcdbbd56b97e2a97c" title="Activate all molecules in the simulation box." alt="" coords="578,564,808,609"/>
-<area shape="poly" id="edge28_Node000001_Node000014" title=" " alt="" coords="103,1138,118,1026,146,867,166,786,188,712,215,653,229,630,245,614,268,600,299,591,379,579,471,575,564,577,560,580,471,580,379,584,300,596,270,605,248,618,233,634,219,655,193,714,171,787,151,868,123,1027,108,1139"/>
-<area shape="rect" id="Node000016" href="$classconfigurator_1_1HybridConfigurator.html#a8313f354c9244f8defdd5378e3ac9ca2" title="Deactivate molecules in the outer regions (POINT_CHARGE, OUTER)." alt="" coords="578,356,808,401"/>
-<area shape="poly" id="edge59_Node000001_Node000016" title=" " alt="" coords="102,1138,114,1005,141,810,160,709,183,617,211,541,227,512,245,490,278,463,310,448,342,442,374,442,443,444,481,442,523,432,571,411,595,404,591,408,573,415,525,437,482,447,443,450,374,447,342,447,312,453,281,468,249,494,232,515,216,543,188,618,165,710,146,811,120,1006,108,1138"/>
-<area shape="rect" id="Node000020" href="$classconfigurator_1_1HybridConfigurator.html#a8f2860771defe03b12bd7cc0e7f5fe32" title="Activate molecules within hybrid zone SMOOTHING." alt="" coords="270,1243,500,1287"/>
-<area shape="poly" id="edge29_Node000001_Node000020" title=" " alt="" coords="144,1182,194,1205,248,1228,271,1236,266,1239,246,1233,192,1210,146,1186"/>
-<area shape="rect" id="Node000024" href="$classmolsys_1_1CellList.html#a25db09b505ef22da1f7f231f4a03c2d0" title="Assign molecule hybrid&#45;zone indices for all cells." alt="" coords="284,1312,486,1357"/>
-<area shape="poly" id="edge33_Node000001_Node000024" title=" " alt="" coords="120,1181,175,1240,209,1271,248,1297,272,1309,267,1312,245,1302,206,1275,171,1244,121,1187"/>
-<area shape="rect" id="Node000025" href="$classmolsys_1_1CellList.html#a233b88eb72ca3d5731a9c6ee2891fc0d" title="Assign water molecule indices for all cells." alt="" coords="298,1381,472,1426"/>
-<area shape="poly" id="edge34_Node000001_Node000025" title=" " alt="" coords="112,1181,134,1223,163,1273,201,1324,223,1347,248,1367,286,1386,281,1389,245,1371,220,1351,197,1327,158,1276,129,1225,113,1186"/>
-<area shape="rect" id="Node000026" href="$classintraNonBonded_1_1IntraNonBonded.html#a0770ff364ccaa2ce0491d3395125fea9" title="calculate the intra non bonded interactions for each intraNonBondedMap" alt="" coords="290,795,480,839"/>
-<area shape="poly" id="edge35_Node000001_Node000026" title=" " alt="" coords="104,1138,118,1079,143,1002,162,960,185,920,212,882,245,850,277,832,274,837,248,854,216,886,189,922,167,962,148,1003,123,1081,110,1139"/>
-<area shape="rect" id="Node000029" href="$classwaterModel_1_1IntraWater.html#a08c1b56f11682f96844d914f628913f0" title=" " alt="" coords="298,1451,472,1495"/>
-<area shape="poly" id="edge38_Node000001_Node000029" title=" " alt="" coords="108,1181,126,1236,153,1304,171,1341,193,1376,219,1408,248,1436,286,1457,281,1459,245,1440,215,1412,188,1379,166,1343,148,1307,121,1237,109,1186"/>
-<area shape="rect" id="Node000030" href="$classff_1_1ForceField.html#a1d1d21cd5c761ec0b812e6891f4d429e" title="calculates all bonded interactions for: 1) bonds 2) angles 3) dihedrals 4) improper dihedrals" alt="" coords="300,1520,471,1565"/>
-<area shape="poly" id="edge39_Node000001_Node000030" title=" " alt="" coords="106,1181,119,1247,143,1335,162,1381,185,1427,214,1469,248,1506,266,1518,287,1528,282,1530,263,1522,245,1510,209,1473,180,1430,157,1384,138,1336,114,1249,106,1186"/>
-<area shape="rect" id="Node000035" href="$classpot_1_1Potential.html#aa67369b02046a09a929819f07300071b" title=" " alt="" coords="281,1589,490,1634"/>
-<area shape="poly" id="edge44_Node000001_Node000035" title=" " alt="" coords="104,1181,114,1259,134,1365,153,1422,177,1478,209,1530,248,1575,270,1590,265,1592,245,1579,204,1533,172,1480,148,1424,129,1366,108,1260,104,1187"/>
-<area shape="rect" id="Node000036" href="$classwaterModel_1_1InterWater.html#a502983bc7ded99eadadf6b14d159d4db" title="Dispatch inter&#45;water hotspot smoothing force calculations." alt="" coords="248,864,523,909"/>
-<area shape="poly" id="edge45_Node000001_Node000036" title=" " alt="" coords="108,1137,125,1091,153,1032,193,971,218,943,245,919,254,914,252,919,248,923,221,947,197,974,158,1034,130,1093,113,1139"/>
-<area shape="rect" id="Node000037" href="$classpot_1_1Potential.html#aaa527838f34ba739ed570901afe7c849" title="calculates QMMM forces by invoking core&#45;to&#45;outer, layer&#45;to&#45;outer, and outer&#45;to&#45;outer force calculatio..." alt="" coords="298,1659,473,1703"/>
-<area shape="poly" id="edge47_Node000001_Node000037" title=" " alt="" coords="103,1181,108,1270,115,1329,126,1394,143,1462,169,1528,203,1590,249,1644,265,1657,285,1668,281,1670,262,1661,245,1648,199,1593,164,1531,138,1463,121,1395,109,1330,103,1270,103,1186"/>
-<area shape="rect" id="Node000041" href="$classwaterModel_1_1InterWater.html#a2a5abcb4275f444c91a380e5b7816947" title="Dispatch inter&#45;water QMMM force calculations via the active strategy." alt="" coords="297,933,474,978"/>
-<area shape="poly" id="edge51_Node000001_Node000041" title=" " alt="" coords="113,1137,135,1103,165,1063,202,1022,245,988,284,971,281,976,248,993,205,1026,169,1066,139,1106,118,1139"/>
-<area shape="rect" id="Node000042" href="$namespacevirial.html#afca4152a72f9218bb75edbc7757f73d7" title="Calculate virial contribution from QM atoms only without side effects." alt="" coords="297,743,474,771"/>
-<area shape="poly" id="edge53_Node000001_Node000042" title=" " alt="" coords="102,1138,110,1068,132,970,151,918,175,867,206,820,245,780,262,769,283,762,280,766,264,774,248,784,210,824,180,870,156,920,137,972,115,1069,107,1139"/>
-<area shape="rect" id="Node000043" href="$namespacevirial.html#ab6e158e7243acca5bab837457f9b817d" title="Calculate virial tensor and reset shift forces to zero in simulation box." alt="" coords="308,1002,463,1030"/>
-<area shape="poly" id="edge56_Node000001_Node000043" title=" " alt="" coords="123,1137,176,1090,210,1066,246,1045,294,1029,291,1033,248,1050,213,1070,180,1094,128,1140"/>
-<area shape="rect" id="Node000044" href="$classmolsys_1_1SimulationBox.html#a777ff44b9e3ce7bb303e7cb40bcf361b" title="get all atoms" alt="" coords="607,1019,778,1063"/>
-<area shape="poly" id="edge60_Node000001_Node000044" title=" " alt="" coords="139,1137,189,1111,246,1089,336,1068,428,1054,594,1041,590,1045,429,1059,337,1073,247,1094,192,1116,144,1140"/>
-<area shape="rect" id="Node000045" href="$classengine_1_1Engine.html#a0c867bc08924f1b060f4a83190dcd78d" title="get the shared pointer to the cell list" alt="" coords="288,1727,482,1755"/>
-<area shape="poly" id="edge61_Node000001_Node000045" title=" " alt="" coords="106,1181,124,1296,153,1456,172,1539,195,1613,220,1674,234,1697,248,1714,276,1732,271,1733,245,1718,230,1700,216,1676,190,1615,167,1540,148,1458,119,1297,106,1186"/>
-<area shape="rect" id="Node000046" href="$classengine_1_1Engine.html#ad9e138650f21ad97b85322940aff993a" title="get the reference to the force field" alt="" coords="295,1779,476,1823"/>
-<area shape="poly" id="edge62_Node000001_Node000046" title=" " alt="" coords="106,1181,123,1305,151,1480,170,1570,193,1652,219,1720,233,1745,249,1764,264,1777,282,1787,277,1789,261,1781,245,1768,229,1748,214,1722,188,1654,165,1571,146,1481,118,1305,106,1187"/>
-<area shape="rect" id="Node000047" href="$classengine_1_1Engine.html#af28294b078a9d0d6c8e206d4f43c735c" title="get the reference to the intra non bonded interactions" alt="" coords="297,1848,474,1893"/>
-<area shape="poly" id="edge63_Node000001_Node000047" title=" " alt="" coords="105,1181,120,1316,146,1513,166,1614,189,1707,216,1783,232,1812,249,1834,265,1847,285,1858,280,1860,262,1851,245,1838,228,1815,212,1785,184,1709,160,1615,141,1514,115,1317,105,1186"/>
-<area shape="rect" id="Node000048" href="$classengine_1_1Engine.html#a91f48b211a0c14ea3d065b9949f65a18" title="get the reference to the physical data" alt="" coords="270,1916,501,1944"/>
-<area shape="poly" id="edge64_Node000001_Node000048" title=" " alt="" coords="104,1181,117,1329,141,1547,159,1660,183,1763,213,1847,230,1879,249,1903,259,1912,254,1914,245,1907,225,1882,208,1850,178,1765,154,1661,135,1548,111,1330,104,1186"/>
-<area shape="rect" id="Node000049" href="$classengine_1_1Engine.html#a500709831283f00ea056762824e637ce" title="get the reference to the potential" alt="" coords="283,1968,488,1996"/>
-<area shape="poly" id="edge66_Node000001_Node000049" title=" " alt="" coords="104,1181,115,1338,138,1571,156,1692,180,1803,211,1894,229,1928,249,1954,271,1971,266,1972,245,1958,224,1931,206,1896,175,1804,151,1693,132,1572,110,1338,104,1186"/>
-<area shape="rect" id="Node000050" href="$classengine_1_1QMCapableEngine.html#a8994a56466dfbd077aa992e40e16da87" title="Get the QM runner." alt="" coords="289,2020,482,2065"/>
-<area shape="poly" id="edge67_Node000001_Node000050" title=" " alt="" coords="104,1181,114,1346,123,1465,136,1594,154,1724,179,1843,210,1940,228,1978,249,2006,277,2027,272,2028,245,2010,224,1981,205,1942,174,1844,149,1725,131,1595,118,1466,109,1347,104,1187"/>
-<area shape="rect" id="Node000051" href="$classengine_1_1Engine.html#a898232c118e972e1f7bcbaeaa08c348b" title="get the reference to the settings" alt="" coords="286,2088,485,2116"/>
-<area shape="poly" id="edge68_Node000001_Node000051" title=" " alt="" coords="104,1181,111,1359,118,1488,130,1629,148,1770,173,1899,188,1956,206,2005,226,2045,249,2075,274,2094,269,2095,245,2079,222,2048,201,2007,183,1957,167,1900,142,1770,125,1629,113,1488,106,1359,103,1186"/>
-<area shape="rect" id="Node000052" href="$classphysicalData_1_1PhysicalData.html#a973ecc349f579b8bce7b6ab87d1bd2ba" title="get the virial" alt="" coords="286,2140,485,2185"/>
-<area shape="poly" id="edge70_Node000001_Node000052" title=" " alt="" coords="104,1181,110,1367,117,1502,129,1651,147,1800,172,1937,187,1997,205,2050,226,2093,249,2126,274,2146,269,2147,245,2130,221,2096,200,2052,182,1999,167,1938,141,1801,124,1651,112,1503,105,1367,103,1187"/>
-<area shape="rect" id="Node000053" href="$namespacevirial.html#a42c6953cdd58c5e5e5c70b567fa741ab" title="Calculate intramolecular virial correction tensor without side effects." alt="" coords="290,675,480,719"/>
-<area shape="poly" id="edge71_Node000001_Node000053" title=" " alt="" coords="101,1138,107,1060,115,1008,128,950,146,891,171,832,203,777,245,730,277,711,274,715,248,734,208,780,175,834,151,892,133,952,120,1009,113,1061,106,1139"/>
-<area shape="rect" id="Node000056" href="$classsettings_1_1GeneralSettings.html#a8798c619607f4dd45507427feab904d8" title="Returns true if the cell list is activated." alt="" coords="293,2209,478,2254"/>
-<area shape="poly" id="edge76_Node000001_Node000056" title=" " alt="" coords="103,1181,108,1378,114,1523,125,1683,142,1844,168,1992,184,2056,203,2113,224,2160,249,2195,263,2207,281,2219,275,2219,260,2212,245,2199,220,2163,198,2115,179,2058,162,1993,137,1844,120,1684,109,1524,103,1378,103,1186"/>
-<area shape="rect" id="Node000057" href="$classQM_1_1QMRunner.html#a396c73c86294e0de9e5a73899b7bf3d7" title="run the qm engine with default periodicity XYZ (3d)" alt="" coords="311,2302,460,2330"/>
-<area shape="poly" id="edge77_Node000001_Node000057" title=" " alt="" coords="103,1181,108,1388,114,1542,125,1712,142,1884,167,2043,184,2113,203,2175,224,2226,249,2265,271,2284,300,2300,294,2300,268,2289,245,2268,219,2228,198,2176,179,2114,162,2044,137,1885,119,1713,109,1543,103,1388,103,1186"/>
-<area shape="rect" id="Node000058" href="$classphysicalData_1_1PhysicalData.html#aceeb18b85b91e6a9b7e3fba2f55c549b" title="set the virial" alt="" coords="286,2353,485,2398"/>
-<area shape="poly" id="edge79_Node000001_Node000058" title=" " alt="" coords="105,1181,122,1417,152,1787,172,1976,195,2143,221,2271,234,2314,249,2339,275,2361,269,2360,245,2343,230,2316,215,2272,189,2144,166,1976,146,1787,117,1418,104,1186"/>
-<area shape="rect" id="Node000059" href="$classconfigurator_1_1HybridConfigurator.html#a37693d2a46289c5b1c659171fb890026" title="Toggle the activation state of all molecules in the simulation box." alt="" coords="578,633,808,678"/>
-<area shape="poly" id="edge80_Node000001_Node000059" title=" " alt="" coords="104,1138,120,1034,149,889,168,815,191,749,216,695,230,675,245,660,286,635,331,618,379,608,427,605,475,606,522,610,606,628,602,630,521,616,475,611,427,610,379,614,333,623,289,640,248,664,234,678,221,698,196,751,173,817,154,890,125,1035,109,1139"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="493,48,525,60,550,76,574,95,660,156,655,158,570,99,547,80,523,65,495,53"/>
-<area shape="rect" id="Node000004" href="$classmolsys_1_1SimulationBox.html#a48f501659deea078822b6cb0e2306e7f" title="reset forces of all atoms" alt="" coords="607,40,778,85"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="514,40,594,49,589,53,517,45"/>
-<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="638,39,637,30,646,21,665,15,693,13,723,16,743,23,738,26,722,21,693,19,666,21,649,25,642,31,643,40"/>
-<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="470,118,626,160,621,163,472,122"/>
-<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="515,80,594,72,590,75,518,84"/>
-<area shape="poly" id="edge10_Node000006_Node000003" title=" " alt="" coords="498,335,522,319,534,306,541,292,545,262,550,232,557,217,570,203,577,200,575,204,574,207,562,220,555,234,550,263,546,293,539,308,526,323,502,338"/>
-<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="498,336,579,325,575,328,502,340"/>
-<area shape="rect" id="Node000008" href="$classphysicalData_1_1PhysicalData.html#a30ec124d1d7656cf0a927ac0d5141fde" title="set the qm reference energy" alt="" coords="593,217,792,262"/>
-<area shape="poly" id="edge11_Node000006_Node000008" title=" " alt="" coords="497,331,523,319,537,308,546,296,555,284,571,272,584,267,581,271,573,277,559,288,550,299,541,312,525,323,501,334"/>
-<area shape="poly" id="edge15_Node000011_Node000003" title=" " alt="" coords="521,198,560,194,556,198,525,202"/>
-<area shape="poly" id="edge17_Node000012_Node000003" title=" " alt="" coords="497,262,523,249,537,238,546,227,555,214,571,203,586,197,582,201,573,207,559,218,550,230,541,242,525,254,501,265"/>
-<area shape="poly" id="edge26_Node000013_Node000003" title=" " alt="" coords="416,502,471,453,498,423,522,389,533,363,538,338,538,292,538,270,542,248,552,225,570,203,576,200,573,205,574,207,556,228,547,249,544,270,544,292,543,339,538,364,526,392,503,426,475,457,421,505"/>
-<area shape="poly" id="edge25_Node000013_Node000007" title=" " alt="" coords="430,502,478,471,522,433,537,409,544,386,552,364,570,342,581,336,578,341,574,346,556,367,549,388,542,411,526,436,481,476,434,505"/>
-<area shape="poly" id="edge19_Node000013_Node000014" title=" " alt="" coords="478,542,564,559,560,562,481,547"/>
-<area shape="poly" id="edge21_Node000013_Node000016" title=" " alt="" coords="477,506,522,483,538,466,546,448,554,429,570,411,580,406,577,411,574,415,558,432,550,450,542,469,526,487,482,510"/>
-<area shape="rect" id="Node000017" href="$classmolsys_1_1SimulationBox.html#a7c89dc9cef58e06b5735141047af95d7" title="Get the number of QM atoms." alt="" coords="602,495,783,539"/>
-<area shape="poly" id="edge23_Node000013_Node000017" title=" " alt="" coords="478,521,589,518,585,522,481,526"/>
-<area shape="rect" id="Node000019" href="$classphysicalData_1_1PhysicalData.html#a2380d38b8b3e3ffa4db0b3affc47ae61" title="set the number of qm atoms" alt="" coords="593,425,792,470"/>
-<area shape="poly" id="edge27_Node000013_Node000019" title=" " alt="" coords="474,501,589,473,586,476,477,505"/>
-<area shape="rect" id="Node000015" href="$classmolsys_1_1SimulationBox.html#a123d9b807c190d1da6bb02d37645acf6" title="get all molecules" alt="" coords="895,599,1067,643"/>
-<area shape="poly" id="edge20_Node000014_Node000015" title=" " alt="" coords="807,598,882,608,878,610,809,603"/>
-<area shape="poly" id="edge22_Node000016_Node000015" title=" " alt="" coords="791,399,815,411,863,450,904,497,938,543,963,585,958,585,933,546,900,500,859,454,812,415,793,404"/>
-<area shape="rect" id="Node000018" href="$classmolsys_1_1SimulationBoxView.html#a7e7040ddbbd5836394efe83bf9f8210a" title=" " alt="" coords="861,748,1101,793"/>
-<area shape="poly" id="edge24_Node000017_Node000018" title=" " alt="" coords="783,531,815,550,835,575,843,600,849,626,864,654,901,698,941,737,936,738,897,702,859,657,844,627,838,601,831,577,812,554,785,536"/>
-<area shape="rect" id="Node000021" href="$classmolsys_1_1SimulationBoxView.html#a296966f2d8061b780b5cd28fea32585a" title="get all molecules in the specified hybrid zone using range&#45;based filtering" alt="" coords="591,1243,794,1287"/>
-<area shape="poly" id="edge30_Node000020_Node000021" title=" " alt="" coords="500,1263,577,1263,573,1267,502,1267"/>
-<area shape="rect" id="Node000022" href="$classmolsys_1_1SimulationBoxView.html#a10fa764d9a67f7d76931a0b9352d1ef4" title="Get the Molecules vector reference." alt="" coords="879,1273,1083,1318"/>
-<area shape="poly" id="edge31_Node000021_Node000022" title=" " alt="" coords="794,1273,866,1282,862,1284,796,1278"/>
-<area shape="rect" id="Node000023" href="$namespacepqviews.html#a31c245de828205df781c2077b4fef06a" title="Creates a FilterAdaptor with the given predicate." alt="" coords="924,1222,1038,1250"/>
-<area shape="poly" id="edge32_Node000021_Node000023" title=" " alt="" coords="793,1252,911,1242,906,1244,796,1257"/>
-<area shape="rect" id="Node000027" href="$globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="640,942,745,970"/>
-<area shape="poly" id="edge36_Node000026_Node000027" title=" " alt="" coords="480,828,526,850,543,868,551,887,558,905,574,922,599,935,628,946,623,948,596,940,570,926,553,908,546,889,538,871,522,854,482,833"/>
-<area shape="rect" id="Node000028" href="$classSingleton.html#ada1f0cd0944b6ca12d57d127666bae85" title=" " alt="" coords="892,933,1070,978"/>
-<area shape="poly" id="edge37_Node000027_Node000028" title=" " alt="" coords="744,953,879,954,875,957,747,958"/>
-<area shape="rect" id="Node000031" href="$classff_1_1ForceField.html#ad8209e4eaedf584fcb17667d68649128" title="calculates all angle interactions" alt="" coords="607,1451,778,1495"/>
-<area shape="poly" id="edge40_Node000030_Node000031" title=" " alt="" coords="470,1521,594,1494,590,1497,473,1525"/>
-<area shape="rect" id="Node000032" href="$classff_1_1ForceField.html#a3767cd413cbd94bd2b957a16fcdd1887" title="calculates all bond interactions" alt="" coords="607,1520,778,1565"/>
-<area shape="poly" id="edge41_Node000030_Node000032" title=" " alt="" coords="470,1540,593,1541,589,1544,473,1545"/>
-<area shape="rect" id="Node000033" href="$classff_1_1ForceField.html#a0e154ff73968dd77b095987b5093e89a" title="calculates all dihedral interactions" alt="" coords="607,1589,778,1634"/>
-<area shape="poly" id="edge42_Node000030_Node000033" title=" " alt="" coords="471,1559,594,1588,589,1590,472,1564"/>
-<area shape="rect" id="Node000034" href="$classff_1_1ForceField.html#a733ee8b0b68be0d3b0959f844527ee8b" title="calculates all improper dihedral interactions" alt="" coords="586,1381,799,1426"/>
-<area shape="poly" id="edge43_Node000030_Node000034" title=" " alt="" coords="470,1529,498,1519,522,1506,538,1489,546,1472,554,1454,570,1436,581,1432,577,1435,574,1440,558,1457,551,1474,542,1492,526,1510,500,1524,473,1533"/>
-<area shape="poly" id="edge46_Node000036_Node000027" title=" " alt="" coords="487,907,627,939,623,942,489,912"/>
-<area shape="rect" id="Node000038" href="$classpot_1_1Potential.html#aaad1a1f27407901e3a01d9628d3d0bd8" title=" " alt="" coords="605,1659,780,1703"/>
-<area shape="poly" id="edge48_Node000037_Node000038" title=" " alt="" coords="473,1679,592,1680,587,1682,475,1683"/>
-<area shape="rect" id="Node000039" href="$classpot_1_1Potential.html#a69fc1a2f833e4da7a1e0ed680ca3b9b0" title=" " alt="" coords="605,1728,780,1773"/>
-<area shape="poly" id="edge49_Node000037_Node000039" title=" " alt="" coords="473,1698,593,1726,588,1728,474,1703"/>
-<area shape="rect" id="Node000040" href="$classpot_1_1Potential.html#a51a2a8ed6e03bcc54c8e0508f0660c30" title=" " alt="" coords="605,1797,780,1842"/>
-<area shape="poly" id="edge50_Node000037_Node000040" title=" " alt="" coords="473,1690,501,1700,526,1714,542,1731,551,1749,558,1766,574,1783,593,1796,588,1797,570,1787,554,1769,546,1751,538,1734,522,1718,499,1705,474,1695"/>
-<area shape="poly" id="edge52_Node000041_Node000027" title=" " alt="" coords="473,953,627,954,623,957,475,958"/>
-<area shape="poly" id="edge54_Node000042_Node000018" title=" " alt="" coords="473,758,502,767,526,780,538,792,544,805,550,832,555,857,562,868,574,877,605,895,634,905,662,910,688,910,744,898,812,877,849,863,884,843,946,801,943,805,887,848,852,867,814,882,746,903,689,915,661,915,633,910,603,900,570,882,558,871,550,859,544,833,539,807,533,795,522,784,499,771,476,763"/>
-<area shape="poly" id="edge55_Node000042_Node000027" title=" " alt="" coords="473,757,502,765,526,780,541,798,548,816,551,852,554,888,560,905,574,922,598,938,627,949,622,951,595,942,570,926,556,908,549,889,546,852,543,817,536,800,522,784,500,770,476,762"/>
-<area shape="poly" id="edge58_Node000043_Node000027" title=" " alt="" coords="462,1000,523,988,626,968,622,972,525,993,465,1004"/>
-<area shape="poly" id="edge57_Node000043_Node000044" title=" " alt="" coords="462,1020,594,1031,589,1034,465,1024"/>
-<area shape="poly" id="edge73_Node000053_Node000015" title=" " alt="" coords="480,703,554,706,638,706,726,701,813,688,870,671,925,649,922,653,872,676,814,693,727,706,638,712,554,712,482,708"/>
-<area shape="poly" id="edge75_Node000053_Node000027" title=" " alt="" coords="480,705,505,715,526,730,541,748,549,766,554,803,556,840,562,858,574,878,607,909,645,934,640,936,604,913,570,881,557,861,551,841,548,803,544,768,537,751,522,734,503,720,482,710"/>
-<area shape="rect" id="Node000054" href="$classmolsys_1_1SimulationBox.html#ab6a19f8084dc848848a4a6bfd253a220" title="applies periodic boundary conditions to a position" alt="" coords="607,823,778,867"/>
-<area shape="poly" id="edge72_Node000053_Node000054" title=" " alt="" coords="480,708,505,717,526,730,543,749,551,770,558,790,574,808,595,822,590,824,570,812,553,792,546,772,539,752,522,734,502,722,482,713"/>
-<area shape="rect" id="Node000055" href="$classsettings_1_1GeneralSettings.html#a6cc89b6cb02cd4b30a0c8c260554ca41" title="get the virial type" alt="" coords="600,753,785,798"/>
-<area shape="poly" id="edge74_Node000053_Node000055" title=" " alt="" coords="477,718,525,729,592,747,587,750,523,734,480,722"/>
-<area shape="poly" id="edge78_Node000057_Node000057" title=" " alt="" coords="337,2301,330,2293,336,2283,355,2277,385,2275,419,2278,438,2287,433,2287,418,2283,385,2280,356,2282,339,2287,335,2293,342,2302"/>
-<area shape="poly" id="edge81_Node000059_Node000015" title=" " alt="" coords="807,640,882,632,878,635,810,644"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,753,113,613,139,405,158,297,181,198,210,116,227,84,245,61,250,58,248,62,249,64,231,87,215,118,187,199,163,298,144,405,119,613,107,753"/>
+<area shape="rect" id="Node000003" href="$classengine_1_1HybridMDEngine.html#adf403c9da2384863573f22c62ab85adc" title="Accumulate current forces to outer force storage and reset forces." alt="" coords="254,75,516,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="103,753,116,625,143,438,162,341,186,252,213,179,228,151,245,130,250,127,248,132,249,133,233,154,218,182,191,254,168,342,148,439,121,626,108,753"/>
+<area shape="rect" id="Node000004" href="$classengine_1_1QMMMMDEngine.html#a14e51c186d75bc641c2bf5d599249678" title="Store the summed QM reference energies of all QM molecules in PhysicalData; they are subtracted from ..." alt="" coords="271,144,500,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="103,753,119,637,148,471,167,385,190,307,215,243,230,218,245,199,259,189,256,194,249,203,234,221,220,245,195,309,172,386,153,472,124,638,109,753"/>
+<area shape="rect" id="Node000005" href="$classengine_1_1HybridMDEngine.html#afb12a6766301f51776e753c89c86dcec" title="Scale forces of smoothing zone molecules by their smoothing factor for inner contribution." alt="" coords="248,213,522,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="100,753,102,664,107,602,118,533,136,462,162,392,197,326,220,296,245,268,251,265,248,270,249,272,224,299,202,329,167,394,141,464,123,534,112,602,107,664,105,753"/>
+<area shape="rect" id="Node000006" href="$classengine_1_1HybridMDEngine.html#ad25b26e48ce67090c3248df8ab0963e4" title="Scale forces of smoothing zone molecules by complementary smoothing factor for outer contribution." alt="" coords="247,283,524,327"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="101,752,108,675,129,566,147,506,172,448,204,393,245,344,261,333,258,338,249,348,208,396,177,450,152,508,134,567,113,676,107,753"/>
+<area shape="rect" id="Node000007" href="$classengine_1_1QMMMMDEngine.html#a4439f3326d08dfe4dcdcbaa9b6b6d1fa" title="Set the number of QM atoms in physical data for output purposes." alt="" coords="292,403,479,447"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="105,752,118,694,144,617,163,576,186,535,213,497,245,464,279,445,276,449,248,468,217,501,190,538,168,578,149,619,123,696,110,753"/>
+<area shape="rect" id="Node000008" href="$classconfigurator_1_1HybridConfigurator.html#a2bbd9f697976ad7bcdbbd56b97e2a97c" title="Activate all molecules in the simulation box." alt="" coords="572,283,802,327"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="102,753,110,681,131,582,150,529,174,477,206,429,245,388,280,364,312,349,344,343,375,341,442,344,481,343,524,337,568,329,564,333,524,342,481,348,442,349,375,347,345,348,314,354,282,368,248,392,210,433,179,480,155,531,136,584,115,682,107,753"/>
+<area shape="rect" id="Node000010" href="$classconfigurator_1_1HybridConfigurator.html#a8313f354c9244f8defdd5378e3ac9ca2" title="Deactivate molecules in the outer regions (POINT_CHARGE, OUTER)." alt="" coords="572,352,802,397"/>
+<area shape="poly" id="edge39_Node000001_Node000010" title=" " alt="" coords="106,752,122,701,149,636,189,568,215,537,245,511,282,489,317,479,350,477,382,479,415,481,448,480,484,474,523,457,537,446,546,433,555,420,570,407,583,402,580,406,574,411,559,423,551,436,541,450,525,462,485,479,449,486,415,486,382,484,350,482,318,485,284,494,248,515,219,541,194,571,153,638,127,703,111,754"/>
+<area shape="rect" id="Node000011" href="$classconfigurator_1_1HybridConfigurator.html#a8f2860771defe03b12bd7cc0e7f5fe32" title="Activate molecules within hybrid zone SMOOTHING." alt="" coords="270,573,500,618"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="117,751,169,689,205,656,245,628,259,623,256,627,248,633,209,660,173,693,122,754"/>
+<area shape="rect" id="Node000015" href="$classmolsys_1_1CellList.html#a25db09b505ef22da1f7f231f4a03c2d0" title="Assign molecule hybrid&#45;zone indices for all cells." alt="" coords="284,864,486,909"/>
+<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="140,796,191,824,248,849,272,858,267,861,246,854,189,828,141,801"/>
+<area shape="rect" id="Node000016" href="$classmolsys_1_1CellList.html#a233b88eb72ca3d5731a9c6ee2891fc0d" title="Assign water molecule indices for all cells." alt="" coords="298,933,472,978"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="119,796,173,858,209,891,248,919,286,936,281,938,245,923,205,895,169,862,120,801"/>
+<area shape="rect" id="Node000017" href="$classff_1_1ForceField.html#aa540ee46037ccd5fb1c11612ea96efed" title="calculates all bonded interactions for: 1) bonds 2) angles 3) dihedrals 4) improper dihedrals" alt="" coords="300,1003,471,1047"/>
+<area shape="poly" id="edge18_Node000001_Node000017" title=" " alt="" coords="112,796,133,839,162,891,200,944,223,968,248,988,287,1008,282,1010,245,993,219,971,196,947,157,894,128,841,112,801"/>
+<area shape="rect" id="Node000022" href="$classpot_1_1Potential.html#afebb39649f066f0c4676327b5b793380" title=" " alt="" coords="281,1072,490,1117"/>
+<area shape="poly" id="edge23_Node000001_Node000022" title=" " alt="" coords="108,796,125,852,152,922,170,959,192,995,218,1029,248,1058,270,1072,265,1074,245,1062,214,1032,188,999,165,962,147,924,120,853,108,801"/>
+<area shape="rect" id="Node000023" href="$classpot_1_1Potential.html#afbb780ce3d2c9a76ead30be89f72d685" title="calculates QMMM forces by invoking core&#45;to&#45;outer, layer&#45;to&#45;outer, and outer&#45;to&#45;outer force calculatio..." alt="" coords="298,1141,473,1186"/>
+<area shape="poly" id="edge24_Node000001_Node000023" title=" " alt="" coords="106,796,119,863,142,952,161,1000,184,1047,213,1090,248,1127,285,1149,280,1151,245,1131,209,1093,179,1049,156,1002,137,954,113,864,106,801"/>
+<area shape="rect" id="Node000027" href="$namespacevirial.html#a13b1d0dcd75ea23761210c6b64553c6a" title="Calculate virial contribution from QM atoms only without side effects." alt="" coords="297,711,474,739"/>
+<area shape="poly" id="edge28_Node000001_Node000027" title=" " alt="" coords="197,756,291,740,287,744,201,760"/>
+<area shape="rect" id="Node000032" href="$classlinalg_1_1StaticMatrix3x3.html#a92d43b922c9ef167b9ebba0e67e99462" title=" " alt="" coords="598,800,776,845"/>
+<area shape="poly" id="edge54_Node000001_Node000032" title=" " alt="" coords="198,777,352,785,524,798,586,807,581,809,524,804,352,790,200,782"/>
+<area shape="rect" id="Node000033" href="$namespacevirial.html#a510c95bb2b7b22e771718d43a4e73dde" title="Calculate virial tensor and reset shift forces to zero in simulation box." alt="" coords="308,812,463,840"/>
+<area shape="poly" id="edge35_Node000001_Node000033" title=" " alt="" coords="198,791,295,808,290,811,200,795"/>
+<area shape="rect" id="Node000035" href="$classengine_1_1Engine.html#a0c867bc08924f1b060f4a83190dcd78d" title="get the shared pointer to the cell list" alt="" coords="288,1210,482,1238"/>
+<area shape="poly" id="edge40_Node000001_Node000035" title=" " alt="" coords="104,796,112,875,119,927,132,984,150,1042,174,1099,207,1151,248,1196,276,1214,271,1215,245,1200,203,1155,170,1102,145,1044,126,985,114,928,107,876,103,801"/>
+<area shape="rect" id="Node000036" href="$classengine_1_1Engine.html#ad9e138650f21ad97b85322940aff993a" title="get the reference to the force field" alt="" coords="295,1261,476,1306"/>
+<area shape="poly" id="edge41_Node000001_Node000036" title=" " alt="" coords="103,796,109,883,116,940,127,1004,145,1070,170,1134,204,1195,248,1247,283,1269,277,1271,245,1251,200,1198,165,1137,140,1071,122,1005,110,941,104,883,103,801"/>
+<area shape="rect" id="Node000037" href="$classengine_1_1Engine.html#a500709831283f00ea056762824e637ce" title="get the reference to the potential" alt="" coords="283,1330,488,1358"/>
+<area shape="poly" id="edge42_Node000001_Node000037" title=" " alt="" coords="106,796,125,909,154,1066,173,1146,195,1218,221,1278,234,1300,248,1316,271,1333,266,1333,245,1320,230,1303,216,1280,190,1220,168,1147,149,1067,119,909,106,801"/>
+<area shape="rect" id="Node000038" href="$classengine_1_1QMCapableEngine.html#a8994a56466dfbd077aa992e40e16da87" title="Get the QM runner." alt="" coords="289,1381,482,1426"/>
+<area shape="poly" id="edge43_Node000001_Node000038" title=" " alt="" coords="106,796,123,917,152,1089,171,1177,194,1257,220,1323,234,1348,248,1367,277,1388,272,1388,245,1371,229,1351,215,1326,189,1259,166,1178,146,1090,118,918,106,801"/>
+<area shape="rect" id="Node000039" href="$classengine_1_1Engine.html#a898232c118e972e1f7bcbaeaa08c348b" title="get the reference to the settings" alt="" coords="286,1450,485,1478"/>
+<area shape="poly" id="edge44_Node000001_Node000039" title=" " alt="" coords="105,796,120,930,146,1123,165,1223,188,1314,216,1388,232,1416,248,1436,274,1455,269,1455,245,1440,227,1419,211,1390,183,1315,160,1224,141,1124,114,930,105,801"/>
+<area shape="rect" id="Node000040" href="$namespacevirial.html#a0314f418d50b6eb37d3d46847a5c9a36" title="Calculate intramolecular virial correction tensor without side effects." alt="" coords="290,643,480,687"/>
+<area shape="poly" id="edge45_Node000001_Node000040" title=" " alt="" coords="138,751,189,723,246,697,277,688,273,692,248,702,191,728,143,754"/>
+<area shape="rect" id="Node000042" href="$classQM_1_1QMRunner.html#a3e01805ffa68a4c4b3d8e3239caa5742" title="run the qm engine with default periodicity XYZ (3d)" alt="" coords="311,1526,460,1554"/>
+<area shape="poly" id="edge50_Node000001_Node000042" title=" " alt="" coords="105,796,120,937,147,1144,166,1251,189,1350,217,1432,232,1463,249,1487,271,1506,299,1523,294,1522,268,1511,245,1491,228,1466,212,1434,184,1352,161,1253,142,1145,115,938,105,801"/>
+<area shape="rect" id="Node000043" href="$classconfigurator_1_1HybridConfigurator.html#a37693d2a46289c5b1c659171fb890026" title="Toggle the activation state of all molecules in the simulation box." alt="" coords="572,421,802,466"/>
+<area shape="poly" id="edge52_Node000001_Node000043" title=" " alt="" coords="109,752,128,710,156,657,196,604,219,579,245,559,282,537,316,525,348,519,379,517,444,515,481,511,523,501,571,483,610,470,606,474,573,487,525,506,482,516,445,520,379,522,349,524,318,530,285,542,248,563,223,583,200,607,161,660,132,712,114,754"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="478,401,523,381,537,371,546,360,556,349,571,337,585,332,581,336,573,342,559,353,550,363,540,375,525,386,481,405"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="478,407,559,394,555,398,481,411"/>
+<area shape="rect" id="Node000009" href="$classmolsys_1_1SimulationBox.html#a123d9b807c190d1da6bb02d37645acf6" title="get all molecules" alt="" coords="866,387,1038,431"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="768,325,803,337,895,379,890,380,801,342,769,330"/>
+<area shape="poly" id="edge10_Node000010_Node000009" title=" " alt="" coords="802,387,853,395,849,397,804,392"/>
+<area shape="rect" id="Node000012" href="$classmolsys_1_1SimulationBoxView.html#a296966f2d8061b780b5cd28fea32585a" title="get all molecules in the specified hybrid zone using range&#45;based filtering" alt="" coords="586,541,789,586"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="500,581,573,574,568,578,502,586"/>
+<area shape="rect" id="Node000013" href="$classmolsys_1_1SimulationBoxView.html#a10fa764d9a67f7d76931a0b9352d1ef4" title="Get the Molecules vector reference." alt="" coords="850,541,1054,586"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="788,561,837,562,832,565,791,566"/>
+<area shape="rect" id="Node000014" href="$namespacepqviews.html#a31c245de828205df781c2077b4fef06a" title="Creates a FilterAdaptor with the given predicate." alt="" coords="895,619,1009,647"/>
+<area shape="poly" id="edge15_Node000012_Node000014" title=" " alt="" coords="775,584,884,614,879,616,776,589"/>
+<area shape="rect" id="Node000018" href="$classff_1_1ForceField.html#ab645af6af0f5d81000c3822d9927ad52" title="calculates all angle interactions" alt="" coords="602,1147,773,1191"/>
+<area shape="poly" id="edge19_Node000017_Node000018" title=" " alt="" coords="471,1033,500,1043,526,1058,543,1076,551,1096,558,1114,574,1132,590,1144,585,1144,570,1136,553,1117,546,1098,538,1079,522,1062,498,1048,472,1039"/>
+<area shape="rect" id="Node000019" href="$classff_1_1ForceField.html#abc2e5f1eb7bac621ba1cd2005e555c93" title="calculates all bond interactions" alt="" coords="602,939,773,983"/>
+<area shape="poly" id="edge20_Node000017_Node000019" title=" " alt="" coords="470,1004,589,981,584,984,473,1009"/>
+<area shape="rect" id="Node000020" href="$classff_1_1ForceField.html#add049460c856c0fc9a0b4098e06ea419" title="calculates all dihedral interactions" alt="" coords="602,1008,773,1053"/>
+<area shape="poly" id="edge21_Node000017_Node000020" title=" " alt="" coords="471,1024,589,1027,584,1030,472,1029"/>
+<area shape="rect" id="Node000021" href="$classff_1_1ForceField.html#a67dc39ae3d3175d4647ad66ef404b3a8" title="calculates all improper dihedral interactions" alt="" coords="581,1077,793,1122"/>
+<area shape="poly" id="edge22_Node000017_Node000021" title=" " alt="" coords="471,1044,581,1072,577,1074,472,1049"/>
+<area shape="rect" id="Node000024" href="$classpot_1_1Potential.html#a2d0652db26ee96c2ffd15ab5de1391c6" title=" " alt="" coords="600,1216,775,1261"/>
+<area shape="poly" id="edge25_Node000023_Node000024" title=" " alt="" coords="473,1183,587,1212,582,1214,474,1188"/>
+<area shape="rect" id="Node000025" href="$classpot_1_1Potential.html#ac1502635cdeef66728ef5b016a3ab391" title=" " alt="" coords="600,1285,775,1330"/>
+<area shape="poly" id="edge26_Node000023_Node000025" title=" " alt="" coords="473,1172,501,1182,526,1196,543,1215,551,1234,558,1253,574,1271,589,1282,583,1282,570,1275,553,1256,546,1236,538,1218,522,1200,499,1187,474,1178"/>
+<area shape="rect" id="Node000026" href="$classpot_1_1Potential.html#ac23ac3fe657bdd3375484ab5905595ac" title=" " alt="" coords="600,1355,775,1399"/>
+<area shape="poly" id="edge27_Node000023_Node000026" title=" " alt="" coords="473,1169,502,1180,526,1196,541,1214,548,1233,551,1270,554,1306,560,1323,574,1340,588,1353,583,1353,570,1344,556,1326,548,1307,546,1270,543,1234,536,1217,522,1200,499,1185,474,1174"/>
+<area shape="rect" id="Node000028" href="$classmolsys_1_1SimulationBoxView.html#aeeb435a9ab0168771cd3bf0080a310af" title="get all active atoms using range&#45;based filtering" alt="" coords="586,680,789,725"/>
+<area shape="poly" id="edge29_Node000027_Node000028" title=" " alt="" coords="473,716,572,710,568,713,476,721"/>
+<area shape="rect" id="Node000030" href="$globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="634,748,740,776"/>
+<area shape="poly" id="edge32_Node000027_Node000030" title=" " alt="" coords="474,733,621,753,617,755,475,738"/>
+<area shape="poly" id="edge34_Node000027_Node000032" title=" " alt="" coords="469,737,525,755,550,770,573,785,590,794,585,795,571,790,547,774,523,759,470,742"/>
+<area shape="poly" id="edge31_Node000028_Node000014" title=" " alt="" coords="774,677,884,650,879,653,777,682"/>
+<area shape="rect" id="Node000029" href="$classmolsys_1_1SimulationBoxView.html#a37eacc94c194852f38efa830630d5fff" title="Get the Atoms vector reference." alt="" coords="850,676,1054,721"/>
+<area shape="poly" id="edge30_Node000028_Node000029" title=" " alt="" coords="788,698,837,699,832,701,791,703"/>
+<area shape="rect" id="Node000031" href="$classSingleton.html#a86393ca65e5b91227f2b2491dcf7c653" title=" " alt="" coords="863,745,1041,790"/>
+<area shape="poly" id="edge33_Node000030_Node000031" title=" " alt="" coords="739,761,850,764,845,767,741,766"/>
+<area shape="poly" id="edge37_Node000033_Node000030" title=" " alt="" coords="453,810,621,775,617,778,455,814"/>
+<area shape="poly" id="edge38_Node000033_Node000032" title=" " alt="" coords="462,823,585,822,581,825,464,828"/>
+<area shape="rect" id="Node000034" href="$classmolsys_1_1SimulationBox.html#a777ff44b9e3ce7bb303e7cb40bcf361b" title="get all atoms" alt="" coords="602,869,773,914"/>
+<area shape="poly" id="edge36_Node000033_Node000034" title=" " alt="" coords="463,837,525,849,589,865,584,867,523,854,464,842"/>
+<area shape="poly" id="edge47_Node000040_Node000009" title=" " alt="" coords="479,651,502,641,522,628,533,617,540,605,545,579,551,553,558,539,570,527,600,507,628,496,654,491,681,489,736,489,767,485,801,476,897,437,893,440,803,481,768,490,736,494,681,494,655,496,629,501,603,512,574,531,562,543,556,554,550,580,545,606,538,620,526,632,505,646,483,655"/>
+<area shape="poly" id="edge48_Node000040_Node000030" title=" " alt="" coords="480,681,525,697,540,707,550,717,559,726,573,735,622,752,617,754,571,739,556,730,546,720,537,711,523,702,482,686"/>
+<area shape="poly" id="edge49_Node000040_Node000032" title=" " alt="" coords="480,675,505,685,526,698,544,720,551,743,557,765,574,786,588,796,582,797,570,790,553,767,546,744,539,722,522,702,502,689,482,680"/>
+<area shape="rect" id="Node000041" href="$classmolsys_1_1SimulationBox.html#ad45116d7d5b1cc61ae0139d96e9479ff" title="applies periodic boundary conditions to a position" alt="" coords="602,611,773,655"/>
+<area shape="poly" id="edge46_Node000040_Node000041" title=" " alt="" coords="480,653,589,642,584,645,482,657"/>
+<area shape="poly" id="edge51_Node000042_Node000042" title=" " alt="" coords="337,1524,330,1517,336,1507,355,1501,385,1499,419,1502,438,1511,433,1511,418,1507,385,1504,356,1506,339,1511,335,1517,342,1526"/>
+<area shape="poly" id="edge53_Node000043_Node000009" title=" " alt="" coords="801,426,853,421,849,424,804,431"/>
 </map>

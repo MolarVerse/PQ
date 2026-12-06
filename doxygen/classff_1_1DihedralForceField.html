@@ -102,7 +102,7 @@ $(function(){initNavTree('classff_1_1DihedralForceField.html','','classff_1_1Dih
 <p>Represents a dihedral between four atoms.  
  <a href="#details">More...</a></p>
 
-<p><code>#include &lt;jCouplingForceField.hpp&gt;</code></p>
+<p><code>#include &lt;dihedralForceField.hpp&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for ff::DihedralForceField:</div>
 <div class="dyncontent">
@@ -120,76 +120,86 @@ Collaboration diagram for ff::DihedralForceField:</div>
 <div class="dyncontent">
 <div class="center"><img src="classff_1_1DihedralForceField__coll__graph.png" border="0" usemap="#aff_1_1DihedralForceField_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aff_1_1DihedralForceField_coll__map" id="aff_1_1DihedralForceField_coll__map">
-<area shape="rect" title="Represents a dihedral between four atoms." alt="" coords="1604,2075,1812,2281"/>
-<area shape="rect" href="classconnectivity_1_1Dihedral.html" title="dihedral object containing all dihedral information" alt="" coords="1443,1921,1616,1993"/>
-<area shape="poly" title=" " alt="" coords="1568,2002,1627,2076,1622,2074,1566,2007"/>
-<area shape="rect" href="classconnectivity_1_1ConnectivityElement.html" title="Represents a connectivity element between n atoms." alt="" coords="1425,1729,1604,1863"/>
-<area shape="poly" title=" " alt="" coords="1524,1876,1528,1923,1524,1920,1520,1880"/>
-<area shape="rect" title=" " alt="" coords="1233,1567,1375,1656"/>
-<area shape="poly" title=" " alt="" coords="1354,1653,1428,1718,1423,1717,1353,1658"/>
-<area shape="rect" href="classmolsys_1_1Molecule.html" title="containing all information about a molecule" alt="" coords="1126,1181,1357,1494"/>
-<area shape="poly" title=" " alt="" coords="1278,1491,1293,1551,1288,1549,1276,1496"/>
-<area shape="rect" title=" " alt="" coords="31,152,107,225"/>
-<area shape="poly" title=" " alt="" coords="66,227,57,399,49,632,49,1065,51,1084,57,1102,81,1136,119,1167,170,1194,231,1218,301,1240,462,1274,636,1299,812,1316,974,1326,1111,1333,1106,1335,974,1331,812,1321,636,1304,461,1279,300,1245,229,1223,168,1199,116,1171,77,1140,53,1104,46,1085,44,1065,44,631,51,399,66,222"/>
-<area shape="rect" href="classmolsys_1_1Atom.html" title="containing all information about an atom" alt="" coords="895,485,1051,781"/>
-<area shape="poly" title=" " alt="" coords="64,227,64,277,69,340,76,373,86,404,101,433,121,459,145,478,175,496,255,527,354,554,464,575,691,606,881,624,876,627,690,612,463,581,353,559,254,532,173,501,142,482,118,463,97,436,81,406,70,374,64,341,59,277,65,222"/>
+<area shape="rect" title="Represents a dihedral between four atoms." alt="" coords="3193,2305,3401,2511"/>
+<area shape="rect" href="classconnectivity_1_1Dihedral.html" title="dihedral object containing all dihedral information" alt="" coords="2927,2151,3100,2223"/>
+<area shape="poly" title=" " alt="" coords="3071,2230,3196,2328,3191,2326,3069,2235"/>
+<area shape="rect" href="classconnectivity_1_1ConnectivityElement.html" title="Represents a connectivity element between n atoms." alt="" coords="2814,1935,2994,2069"/>
+<area shape="poly" title=" " alt="" coords="2952,2079,2995,2152,2990,2150,2950,2084"/>
+<area shape="rect" title=" " alt="" coords="2222,1773,2364,1862"/>
+<area shape="poly" title=" " alt="" coords="2364,1837,2800,1969,2795,1969,2364,1843"/>
+<area shape="rect" href="classmolsys_1_1Molecule.html" title="containing all information about a molecule" alt="" coords="1286,1387,1517,1700"/>
+<area shape="poly" title=" " alt="" coords="1517,1577,2209,1789,2204,1791,1516,1583"/>
+<area shape="rect" title=" " alt="" coords="31,312,107,384"/>
+<area shape="poly" title=" " alt="" coords="74,381,102,576,113,706,117,838,117,1271,119,1292,126,1311,137,1330,152,1348,194,1380,250,1409,317,1434,394,1456,478,1475,569,1490,759,1514,950,1528,1125,1536,1271,1541,1266,1543,1125,1542,950,1534,759,1519,568,1496,477,1480,392,1461,315,1439,248,1414,191,1385,149,1352,133,1333,121,1314,114,1293,112,1271,112,838,107,706,96,576,75,386"/>
+<area shape="rect" href="classmolsys_1_1Atom.html" title="containing all information about an atom" alt="" coords="1323,691,1479,987"/>
+<area shape="poly" title=" " alt="" coords="69,381,75,421,83,465,97,509,121,550,146,578,170,600,194,615,219,627,275,644,346,665,478,704,614,736,751,763,885,785,1126,815,1309,831,1304,834,1125,820,884,790,750,768,613,741,476,709,344,670,273,649,217,632,191,620,167,604,142,582,116,553,92,512,77,466,69,422,69,386"/>
 <area shape="rect" title=" " alt="" coords="5,5,133,95"/>
-<area shape="poly" title=" " alt="" coords="69,107,72,153,67,153,69,112"/>
-<area shape="rect" title=" " alt="" coords="1278,1019,1418,1108"/>
-<area shape="poly" title=" " alt="" coords="1331,1106,1322,1133,1308,1167,1304,1164,1317,1131,1328,1110"/>
-<area shape="rect" title=" " alt="" coords="1442,1027,1470,1100"/>
-<area shape="poly" title=" " alt="" coords="1444,1086,1431,1110,1369,1193,1365,1190,1427,1106,1440,1090"/>
-<area shape="rect" title=" " alt="" coords="1259,152,1402,225"/>
-<area shape="poly" title=" " alt="" coords="1335,222,1340,257,1344,359,1340,461,1326,619,1308,741,1289,862,1269,1019,1256,1165,1251,1163,1264,1018,1284,861,1303,740,1320,618,1335,461,1338,359,1335,257,1334,227"/>
-<area shape="poly" title=" " alt="" coords="1271,227,1258,241,1245,259,1233,286,1228,312,1231,359,1233,408,1228,434,1214,462,1184,502,1147,537,1107,566,1068,590,1064,586,1104,562,1144,533,1180,499,1210,460,1223,432,1228,407,1225,360,1223,311,1228,285,1241,256,1254,238,1274,222"/>
-<area shape="rect" title=" " alt="" coords="888,1019,1058,1108"/>
-<area shape="poly" title=" " alt="" coords="1012,1105,1059,1155,1117,1214,1111,1214,1056,1159,1012,1111"/>
-<area shape="rect" title=" " alt="" coords="888,855,1058,944"/>
-<area shape="poly" title=" " alt="" coords="974,942,976,1003,971,1001,972,947"/>
-<area shape="poly" title=" " alt="" coords="974,778,976,839,971,837,972,783"/>
-<area shape="rect" title=" " alt="" coords="325,144,464,233"/>
-<area shape="poly" title=" " alt="" coords="381,236,375,284,371,344,373,375,379,405,390,434,405,459,436,486,483,511,541,534,609,555,751,590,881,615,876,618,750,595,607,560,540,539,480,516,433,491,401,463,385,436,374,407,368,376,365,344,369,284,382,231"/>
-<area shape="rect" title=" " alt="" coords="534,144,674,233"/>
-<area shape="poly" title=" " alt="" coords="595,231,591,283,591,343,600,404,611,433,625,460,649,490,678,516,709,539,743,559,813,590,881,612,876,614,811,595,741,564,707,544,674,520,646,493,621,462,606,435,595,405,585,343,586,283,594,236"/>
-<area shape="rect" title=" " alt="" coords="739,144,879,233"/>
-<area shape="poly" title=" " alt="" coords="805,231,805,281,807,339,815,401,833,460,856,504,887,546,881,546,852,507,828,462,810,402,802,340,800,281,804,236"/>
-<area shape="rect" title=" " alt="" coords="906,144,1046,233"/>
-<area shape="poly" title=" " alt="" coords="976,231,977,469,972,468,975,236"/>
-<area shape="rect" title=" " alt="" coords="1487,152,1526,225"/>
-<area shape="poly" title=" " alt="" coords="1526,220,1565,293,1608,393,1627,450,1643,509,1653,570,1657,631,1657,1958,1661,2008,1670,2060,1666,2057,1656,2009,1652,1958,1652,632,1648,571,1637,511,1622,451,1603,395,1560,295,1525,225"/>
-<area shape="poly" title=" " alt="" coords="1508,222,1509,632,1509,1065,1505,1114,1497,1135,1482,1159,1438,1202,1372,1252,1369,1248,1435,1198,1478,1155,1492,1133,1500,1113,1504,1065,1504,632,1505,227"/>
-<area shape="poly" title=" " alt="" coords="1485,202,1453,225,1418,259,1401,287,1392,312,1385,362,1376,411,1364,436,1344,463,1315,491,1282,517,1210,559,1136,591,1069,612,1066,608,1134,586,1207,554,1279,513,1311,487,1341,459,1360,434,1371,409,1379,361,1387,311,1396,284,1414,256,1449,221,1489,198"/>
-<area shape="rect" title=" " alt="" coords="1070,144,1210,233"/>
-<area shape="poly" title=" " alt="" coords="1108,231,1097,258,1083,313,1080,359,1079,405,1066,462,1060,480,1055,478,1061,460,1074,404,1075,358,1077,313,1092,256,1106,235"/>
-<area shape="rect" title=" " alt="" coords="1734,152,1788,225"/>
-<area shape="poly" title=" " alt="" coords="1732,219,1696,259,1643,320,1603,370,1559,416,1495,463,1442,493,1386,520,1271,563,1162,595,1069,617,1066,612,1160,590,1269,558,1384,515,1439,488,1492,459,1556,412,1599,366,1638,316,1693,256,1736,216"/>
-<area shape="rect" href="structDihedralParams.html" title=" " alt="" coords="1874,597,1988,669"/>
-<area shape="poly" title=" " alt="" coords="1789,221,1810,256,1828,312,1835,358,1839,404,1853,460,1878,524,1906,582,1901,581,1873,526,1848,462,1834,405,1829,358,1823,313,1805,258,1788,226"/>
-<area shape="rect" title=" " alt="" coords="163,152,301,225"/>
-<area shape="poly" title=" " alt="" coords="232,222,236,631,236,1064,242,1096,262,1125,292,1152,333,1176,382,1199,439,1219,569,1254,712,1281,857,1301,1111,1327,1107,1329,856,1306,711,1286,568,1259,437,1224,380,1204,330,1181,289,1156,258,1128,238,1098,231,1065,231,632,232,227"/>
-<area shape="poly" title=" " alt="" coords="241,222,250,257,254,303,256,363,262,421,268,443,278,459,295,475,319,490,380,518,457,543,543,564,723,598,881,620,876,623,723,603,542,570,455,548,378,523,316,495,292,479,273,463,263,445,257,422,251,363,249,303,245,258,241,227"/>
-<area shape="rect" title=" " alt="" coords="1083,1027,1170,1100"/>
-<area shape="poly" title=" " alt="" coords="1124,1097,1126,1127,1131,1156,1134,1166,1128,1164,1126,1158,1121,1128,1122,1102"/>
-<area shape="rect" title=" " alt="" coords="1424,1575,1605,1648"/>
-<area shape="poly" title=" " alt="" coords="1516,1645,1517,1713,1512,1711,1513,1649"/>
-<area shape="rect" title=" " alt="" coords="1474,1301,1555,1374"/>
-<area shape="poly" title=" " alt="" coords="1516,1371,1517,1559,1512,1557,1513,1375"/>
-<area shape="rect" title=" " alt="" coords="1691,1912,1831,2002"/>
-<area shape="poly" title=" " alt="" coords="1753,2000,1739,2060,1735,2056,1749,2003"/>
-<area shape="poly" title=" " alt="" coords="1923,667,1903,772,1895,835,1892,898,1892,1959,1887,1996,1872,2032,1851,2064,1825,2093,1823,2089,1847,2061,1867,2029,1881,1995,1887,1958,1887,898,1890,834,1898,771,1920,671"/>
-<area shape="rect" title=" " alt="" coords="1876,144,2028,233"/>
-<area shape="poly" title=" " alt="" coords="1951,231,1935,581,1931,579,1948,235"/>
-<area shape="rect" title=" " alt="" coords="2053,144,2206,233"/>
-<area shape="poly" title=" " alt="" coords="2126,231,2108,340,2090,402,2066,462,2025,529,1979,586,1975,582,2021,526,2061,460,2085,401,2103,339,2123,236"/>
+<area shape="poly" title=" " alt="" coords="69,107,72,312,67,312,69,112"/>
+<area shape="rect" title=" " alt="" coords="197,1225,336,1314"/>
+<area shape="poly" title=" " alt="" coords="265,1312,274,1340,288,1362,318,1385,358,1406,406,1426,461,1443,589,1472,730,1495,878,1512,1023,1524,1271,1538,1266,1540,1023,1529,878,1517,730,1500,588,1478,460,1448,405,1431,356,1411,315,1389,284,1365,269,1342,265,1317"/>
+<area shape="rect" title=" " alt="" coords="361,1234,388,1306"/>
+<area shape="poly" title=" " alt="" coords="366,1303,367,1335,371,1349,378,1362,403,1385,438,1406,480,1426,529,1443,643,1473,771,1495,906,1512,1040,1524,1271,1538,1266,1540,1039,1530,906,1518,770,1501,642,1478,527,1448,478,1431,435,1411,400,1389,374,1365,366,1351,362,1336,365,1308"/>
+<area shape="rect" href="classlinalg_1_1Vector3D.html" title=" " alt="" coords="130,144,554,551"/>
+<area shape="poly" title=" " alt="" coords="433,548,442,575,457,647,462,705,461,838,461,1271,467,1300,485,1327,513,1353,550,1376,595,1398,647,1418,767,1452,899,1480,1033,1502,1271,1531,1267,1533,1033,1507,898,1485,766,1458,646,1423,593,1403,547,1381,509,1357,481,1331,462,1302,456,1271,456,838,457,705,452,648,437,576,433,554"/>
+<area shape="poly" title=" " alt="" coords="460,548,476,574,486,602,491,625,499,645,517,665,543,683,577,699,663,728,766,754,881,776,1115,809,1309,829,1304,832,1114,814,880,781,765,759,661,734,575,704,541,687,513,669,494,648,486,627,481,603,471,576,461,553"/>
+<area shape="rect" title=" " alt="" coords="1316,1225,1486,1314"/>
+<area shape="poly" title=" " alt="" coords="1402,1312,1404,1372,1399,1370,1400,1316"/>
+<area shape="rect" title=" " alt="" coords="1316,1061,1486,1151"/>
+<area shape="poly" title=" " alt="" coords="1402,1148,1404,1209,1399,1207,1400,1153"/>
+<area shape="poly" title=" " alt="" coords="1402,984,1404,1045,1399,1044,1400,989"/>
+<area shape="rect" title=" " alt="" coords="578,303,718,392"/>
+<area shape="poly" title=" " alt="" coords="639,390,629,462,619,543,618,618,623,646,632,666,651,684,677,701,746,732,832,759,930,780,1134,811,1309,830,1304,833,1134,817,929,786,831,764,744,737,674,706,648,688,628,669,618,648,612,618,613,543,623,461,638,395"/>
+<area shape="rect" title=" " alt="" coords="742,303,882,392"/>
+<area shape="poly" title=" " alt="" coords="810,390,811,462,813,543,822,617,829,646,840,666,871,692,917,716,975,739,1041,760,1181,795,1309,821,1304,823,1180,800,1039,765,973,744,915,721,868,696,836,669,824,648,816,618,807,543,805,462,809,395"/>
+<area shape="rect" title=" " alt="" coords="906,303,1046,392"/>
+<area shape="poly" title=" " alt="" coords="983,390,1015,552,1031,626,1046,666,1072,695,1102,721,1170,763,1241,794,1309,817,1304,819,1239,799,1168,768,1099,725,1068,699,1041,669,1026,628,1009,553,982,395"/>
+<area shape="rect" title=" " alt="" coords="1070,303,1210,392"/>
+<area shape="poly" title=" " alt="" coords="1148,390,1180,540,1200,614,1221,666,1263,722,1313,771,1308,772,1259,725,1216,669,1195,616,1175,541,1147,395"/>
+<area shape="rect" title=" " alt="" coords="3308,312,3347,384"/>
+<area shape="poly" title=" " alt="" coords="3324,382,3298,552,3281,632,3264,695,3252,757,3246,838,3246,2188,3250,2238,3260,2290,3255,2287,3245,2239,3241,2188,3241,838,3246,756,3259,693,3276,631,3293,551,3321,386"/>
+<area shape="poly" title=" " alt="" coords="3334,381,3337,422,3333,467,3321,512,3311,534,3298,553,3281,566,3264,570,3246,572,3226,578,3148,607,3071,627,2997,643,2930,660,2873,683,2849,698,2829,716,2813,739,2801,766,2793,799,2790,838,2790,1271,2788,1284,2780,1296,2750,1320,2703,1342,2641,1363,2483,1403,2291,1438,2083,1470,1876,1496,1534,1533,1533,1528,1875,1491,2082,1465,2290,1433,2482,1398,2640,1358,2701,1337,2747,1315,2776,1293,2783,1282,2785,1271,2785,838,2788,798,2796,765,2808,736,2825,713,2846,694,2871,678,2929,655,2996,638,3069,622,3147,602,3224,573,3245,567,3263,565,3279,561,3294,550,3307,531,3316,511,3328,466,3331,422,3331,386"/>
+<area shape="poly" title=" " alt="" coords="3335,381,3340,423,3337,470,3325,515,3313,536,3297,553,3282,561,3258,566,3189,571,2998,568,2806,564,2736,567,2713,572,2699,578,2690,587,2685,597,2684,621,2683,646,2678,658,2668,669,2628,696,2577,719,2516,740,2446,758,2288,788,2114,810,1936,824,1765,833,1497,840,1496,835,1765,828,1935,819,2113,804,2287,783,2445,753,2514,735,2575,714,2626,691,2665,665,2674,655,2678,644,2679,621,2680,596,2685,584,2696,573,2711,566,2736,562,2806,558,2998,562,3189,565,3258,561,3281,556,3294,549,3309,533,3320,513,3332,469,3335,423,3333,386"/>
+<area shape="rect" title=" " alt="" coords="1234,303,1374,392"/>
+<area shape="poly" title=" " alt="" coords="1302,389,1305,517,1312,592,1325,667,1328,676,1322,675,1320,668,1306,593,1300,517,1301,395"/>
+<area shape="rect" title=" " alt="" coords="1398,303,1551,392"/>
+<area shape="poly" title=" " alt="" coords="1474,390,1467,516,1448,668,1446,676,1441,674,1443,667,1462,516,1472,395"/>
+<area shape="rect" title=" " alt="" coords="1576,294,1776,401"/>
+<area shape="poly" title=" " alt="" coords="1655,398,1598,525,1521,669,1491,717,1486,714,1516,666,1593,522,1652,403"/>
+<area shape="rect" title=" " alt="" coords="1801,312,1940,384"/>
+<area shape="poly" title=" " alt="" coords="1862,382,1835,464,1815,509,1790,553,1760,594,1726,632,1649,699,1569,754,1496,796,1493,792,1566,750,1646,695,1722,628,1756,590,1786,550,1810,507,1830,462,1859,386"/>
+<area shape="rect" href="classlinalg_1_1Vector3D.html" title=" " alt="" coords="1964,144,2388,551"/>
+<area shape="poly" title=" " alt="" coords="1998,553,1933,615,1859,670,1767,720,1670,762,1577,794,1497,818,1494,813,1576,789,1669,757,1765,715,1856,665,1929,611,2002,550"/>
+<area shape="rect" href="classlinalg_1_1Vector3D.html" title=" " alt="" coords="2412,144,2836,551"/>
+<area shape="poly" title=" " alt="" coords="2410,545,2401,554,2284,616,2159,669,2032,713,1906,750,1785,779,1674,801,1498,829,1495,825,1673,796,1784,774,1904,745,2030,708,2157,664,2281,611,2399,549,2414,542"/>
+<area shape="rect" href="classlinalg_1_1Vector3D.html" title=" " alt="" coords="2860,144,3284,551"/>
+<area shape="poly" title=" " alt="" coords="2858,547,2849,554,2811,567,2777,572,2717,569,2657,564,2623,568,2584,578,2544,598,2516,622,2488,647,2446,670,2317,714,2184,750,2049,779,1916,800,1791,816,1677,827,1497,838,1495,833,1676,822,1791,811,1916,795,2048,773,2182,745,2316,709,2444,665,2484,643,2512,618,2541,594,2583,573,2622,562,2657,559,2717,564,2776,567,2809,562,2847,549,2862,544"/>
+<area shape="rect" title=" " alt="" coords="2826,1234,2912,1306"/>
+<area shape="poly" title=" " alt="" coords="2857,1304,2837,1339,2808,1366,2762,1389,2704,1410,2637,1430,2562,1447,2392,1476,2206,1499,2016,1516,1832,1529,1534,1542,1533,1537,1832,1523,2015,1511,2206,1494,2391,1471,2561,1442,2636,1424,2703,1405,2760,1384,2805,1361,2833,1335,2853,1307"/>
+<area shape="rect" title=" " alt="" coords="2937,1234,3087,1306"/>
+<area shape="poly" title=" " alt="" coords="2994,1304,2968,1339,2934,1366,2871,1381,2740,1401,2346,1448,1534,1532,1533,1527,2345,1443,2739,1396,2870,1376,2932,1361,2965,1335,2989,1307"/>
+<area shape="rect" title=" " alt="" coords="2814,1782,2994,1854"/>
+<area shape="poly" title=" " alt="" coords="2906,1852,2906,1920,2902,1917,2902,1856"/>
+<area shape="rect" title=" " alt="" coords="2863,1508,2945,1580"/>
+<area shape="poly" title=" " alt="" coords="2906,1577,2906,1766,2902,1763,2902,1581"/>
+<area shape="rect" title=" " alt="" coords="3281,2142,3420,2232"/>
+<area shape="poly" title=" " alt="" coords="3342,2230,3328,2290,3324,2286,3338,2233"/>
+<area shape="rect" href="structDihedralParams.html" title=" " alt="" coords="3444,2151,3558,2223"/>
+<area shape="poly" title=" " alt="" coords="3471,2222,3405,2295,3403,2290,3466,2224"/>
+<area shape="rect" title=" " alt="" coords="3284,1958,3436,2047"/>
+<area shape="poly" title=" " alt="" coords="3363,2044,3371,2083,3388,2117,3405,2130,3434,2143,3429,2143,3403,2135,3384,2120,3366,2084,3359,2049"/>
+<area shape="rect" title=" " alt="" coords="3474,1966,3528,2038"/>
+<area shape="poly" title=" " alt="" coords="3503,2036,3503,2136,3499,2132,3499,2040"/>
+<area shape="rect" title=" " alt="" coords="3553,1958,3706,2047"/>
+<area shape="poly" title=" " alt="" coords="3623,2045,3612,2084,3593,2120,3572,2143,3569,2138,3588,2117,3607,2082,3619,2049"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:adeac6a2d4d77d8f87a4c84a30c860cbe" id="r_adeac6a2d4d77d8f87a4c84a30c860cbe"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adeac6a2d4d77d8f87a4c84a30c860cbe">DihedralForceField</a> (const std::vector&lt; <a class="el" href="classmolsys_1_1Molecule.html">molsys::Molecule</a> * &gt; &amp;molecules, const std::vector&lt; <a class="el" href="strongTypes_8hpp.html#ad68c7c0ae6000b08c9cd42d979a8d9ef">AtomIndex</a> &gt; &amp;atomIndices, <a class="el" href="strongTypes_8hpp.html#adcbb9ee915c0758573d961f51be1feb0">DihedralId</a> type)</td></tr>
-<tr class="memdesc:adeac6a2d4d77d8f87a4c84a30c860cbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a new Dihedral Force Field:: Dihedral Force Field object.  <br /></td></tr>
-<tr class="memitem:a1b979729ea8e30353ad856749572fe6b" id="r_a1b979729ea8e30353ad856749572fe6b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b979729ea8e30353ad856749572fe6b">calculateEnergyAndForces</a> (const <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;simulationBox, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;<a class="el" href="namespacephysicalData.html">physicalData</a>, bool isImproperDihedral, const <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &amp;coulombPot, <a class="el" href="classpot_1_1NonCoulombPotential.html">pot::NonCoulombPotential</a> &amp;nonCoulombPot)</td></tr>
-<tr class="memdesc:a1b979729ea8e30353ad856749572fe6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">calculate energy and forces for a single dihedral  <br /></td></tr>
+<tr class="memdesc:adeac6a2d4d77d8f87a4c84a30c860cbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a new Dihedral <a class="el" href="unit__types_8hpp.html#ac30444188f7f52175242e8a1010dce2a">Force</a> Field:: Dihedral <a class="el" href="unit__types_8hpp.html#ac30444188f7f52175242e8a1010dce2a">Force</a> Field object.  <br /></td></tr>
+<tr class="memitem:adc9c2f9381c8bdeeaf5468bcbe8b7551" id="r_adc9c2f9381c8bdeeaf5468bcbe8b7551"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc9c2f9381c8bdeeaf5468bcbe8b7551">calculateEnergyAndForces</a> (const <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;simulationBox, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;<a class="el" href="namespacephysicalData.html">physicalData</a>, bool isImproperDihedral, const <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &amp;coulombPot, <a class="el" href="classpot_1_1NonCoulombPotential.html">pot::NonCoulombPotential</a> &amp;nonCoulombPot, <a class="el" href="hybrid_8hpp.html#a6fb0603641279de9c7cbce7039c60f6f">SmoothingMethod</a> smoothing, const <a class="el" href="classPotentialSettings.html">PotentialSettings</a> &amp;potentialSettings)</td></tr>
+<tr class="memdesc:adc9c2f9381c8bdeeaf5468bcbe8b7551"><td class="mdescLeft">&#160;</td><td class="mdescRight">calculate energy and forces for a single dihedral  <br /></td></tr>
 <tr class="memitem:a8bbda1c0a3f9caffe286e3246f06dd70" id="r_a8bbda1c0a3f9caffe286e3246f06dd70"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8bbda1c0a3f9caffe286e3246f06dd70">setIsLinker</a> (bool <a class="el" href="#a69a43f7d5e351a14c2beee3921951c2c">isLinker</a>)</td></tr>
 <tr class="memdesc:a8bbda1c0a3f9caffe286e3246f06dd70"><td class="mdescLeft">&#160;</td><td class="mdescRight">set if dihedral is a linker dihedral  <br /></td></tr>
 <tr class="memitem:aad9270b86dc9f264ff8e7780dbbda879" id="r_aad9270b86dc9f264ff8e7780dbbda879"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad9270b86dc9f264ff8e7780dbbda879">setParams</a> (const <a class="el" href="structDihedralParams.html">DihedralParams</a> &amp;params)</td></tr>
@@ -240,7 +250,7 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Construct a new Dihedral Force Field:: Dihedral Force Field object. </p>
+<p>Construct a new Dihedral <a class="el" href="unit__types_8hpp.html#ac30444188f7f52175242e8a1010dce2a">Force</a> Field:: Dihedral <a class="el" href="unit__types_8hpp.html#ac30444188f7f52175242e8a1010dce2a">Force</a> Field object. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">molecules</td><td></td></tr>
@@ -253,8 +263,8 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a1b979729ea8e30353ad856749572fe6b" name="a1b979729ea8e30353ad856749572fe6b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1b979729ea8e30353ad856749572fe6b">&#9670;&#160;</a></span>calculateEnergyAndForces()</h2>
+<a id="adc9c2f9381c8bdeeaf5468bcbe8b7551" name="adc9c2f9381c8bdeeaf5468bcbe8b7551"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc9c2f9381c8bdeeaf5468bcbe8b7551">&#9670;&#160;</a></span>calculateEnergyAndForces()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -282,7 +292,17 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classpot_1_1NonCoulombPotential.html">pot::NonCoulombPotential</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>nonCoulombPot</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="classpot_1_1NonCoulombPotential.html">pot::NonCoulombPotential</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>nonCoulombPot</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="hybrid_8hpp.html#a6fb0603641279de9c7cbce7039c60f6f">SmoothingMethod</a></td>          <td class="paramname"><span class="paramname"><em>smoothing</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classPotentialSettings.html">PotentialSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>potentialSettings</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -296,23 +316,23 @@ Private Attributes</h2></td></tr>
     <tr><td class="paramname">isImproperDihedral</td><td>true if the dihedral is improper, false otherwise </td></tr>
     <tr><td class="paramname">coulombPot</td><td>the coulomb potential of the system </td></tr>
     <tr><td class="paramname">nonCoulombPot</td><td>the non-coulomb potential of the system </td></tr>
+    <tr><td class="paramname">smoothing</td><td>the smoothing method to use </td></tr>
+    <tr><td class="paramname">potentialSettings</td><td>the settings for the potential calculations </td></tr>
   </table>
   </dd>
 </dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="classff_1_1DihedralForceField_a1b979729ea8e30353ad856749572fe6b_cgraph.png" border="0" usemap="#aclassff_1_1DihedralForceField_a1b979729ea8e30353ad856749572fe6b_cgraph" loading="lazy" alt=""/></div>
-<map name="aclassff_1_1DihedralForceField_a1b979729ea8e30353ad856749572fe6b_cgraph" id="aclassff_1_1DihedralForceField_a1b979729ea8e30353ad856749572fe6b_cgraph">
-<area shape="rect" title="calculate energy and forces for a single dihedral" alt="" coords="5,96,206,141"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#ab6a19f8084dc848848a4a6bfd253a220" title="applies periodic boundary conditions to a position" alt="" coords="265,5,436,50"/>
-<area shape="poly" title=" " alt="" coords="165,93,253,60,274,55,269,57,255,65,168,98"/>
-<area shape="rect" href="namespaceff.html#aae34fa693ba30e17b8eb5b4820a9a615" title=" " alt="" coords="289,74,412,102"/>
-<area shape="poly" title=" " alt="" coords="205,103,276,96,271,98,207,108"/>
-<area shape="rect" href="classpot_1_1CoulombPotential.html#a0f55c4179f8e8c25cf49c5042df61bcc" title=" " alt="" coords="254,125,447,170"/>
-<area shape="poly" title=" " alt="" coords="206,128,241,134,235,135,206,133"/>
-<area shape="rect" href="classsettings_1_1HybridSettings.html#a4a3a2ff456a1d0c2f29a041158a9bdcd" title="get the smoothing method" alt="" coords="262,195,439,239"/>
-<area shape="poly" title=" " alt="" coords="158,139,255,180,273,189,268,189,253,185,157,144"/>
+<div class="center"><img src="classff_1_1DihedralForceField_adc9c2f9381c8bdeeaf5468bcbe8b7551_cgraph.png" border="0" usemap="#aclassff_1_1DihedralForceField_adc9c2f9381c8bdeeaf5468bcbe8b7551_cgraph" loading="lazy" alt=""/></div>
+<map name="aclassff_1_1DihedralForceField_adc9c2f9381c8bdeeaf5468bcbe8b7551_cgraph" id="aclassff_1_1DihedralForceField_adc9c2f9381c8bdeeaf5468bcbe8b7551_cgraph">
+<area shape="rect" title="calculate energy and forces for a single dihedral" alt="" coords="5,65,206,110"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#ad45116d7d5b1cc61ae0139d96e9479ff" title="applies periodic boundary conditions to a position" alt="" coords="262,5,434,50"/>
+<area shape="poly" title=" " alt="" coords="198,62,249,52,245,54,199,67"/>
+<area shape="rect" href="namespaceff.html#a80ef19b966c9cf4bb4f615953fb72bb0" title=" " alt="" coords="287,74,409,102"/>
+<area shape="poly" title=" " alt="" coords="206,85,273,87,268,88,206,90"/>
+<area shape="rect" href="classPotentialSettings.html#a2de320360c85aa302206076052cecf94" title="get the Coulomb radius cut off" alt="" coords="254,125,442,170"/>
+<area shape="poly" title=" " alt="" coords="199,108,243,121,238,121,198,113"/>
 </map>
 </div>
 

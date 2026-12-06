@@ -1,6 +1,6 @@
 var classmanostat_1_1BerendsenManostat =
 [
-    [ "applyManostat", "classmanostat_1_1BerendsenManostat.html#a7a9748b3087f0741329d35036cd661e5", null ],
-    [ "calculateMu", "classmanostat_1_1BerendsenManostat.html#acb6b0650417751fc6a6846530865cad1", null ],
+    [ "applyManostat", "classmanostat_1_1BerendsenManostat.html#a7d8048a03aad0abb042ddc3de8b670bf", null ],
+    [ "calculateMu", "classmanostat_1_1BerendsenManostat.html#ab9d6ef50996121d1c3f7a126a3f36adb", null ],
     [ "Manostat", "classmanostat_1_1BerendsenManostat.html#a76d6a1f9dda7f5dcc742e5bee8527375", null ]
 ];

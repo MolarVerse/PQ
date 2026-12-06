@@ -1,0 +1,33 @@
+<map id="QM::AseMaceRunner::AseMaceRunner" name="QM::AseMaceRunner::AseMaceRunner">
+<area shape="rect" id="Node000001" title="Construct a new AseMaceRunner::AseMaceRunner object." alt="" coords="5,117,170,162"/>
+<area shape="rect" id="Node000002" href="$classQM_1_1AseQMRunner.html#a79ea5f81d1013c30929e441049ac20d8" title="set the ASE calculator" alt="" coords="247,5,449,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,115,164,87,217,60,237,54,233,57,219,65,167,91,123,119"/>
+<area shape="rect" id="Node000003" href="$classQM_1_1AseQMRunner.html#a14d780cf728f0d2ede91173dad38732d" title="Construct a new AseQMRunner::AseQMRunner object." alt="" coords="226,74,470,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,121,262,103,258,107,171,126"/>
+<area shape="rect" id="Node000010" href="$classMaceSettings.html#aa3943dcbe61e9c408e1aedaf527b6bcc" title="returns the maceModel as expected by mace.calculators" alt="" coords="218,126,478,154"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="169,137,205,139,200,141,171,142"/>
+<area shape="rect" id="Node000013" href="$classMaceSettings.html#a3161d502647636e23f5100ee254c7dde" title="returns the maceModelType as calculator name in mace.calculators" alt="" coords="237,177,458,222"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="170,156,236,172,231,174,170,161"/>
+<area shape="rect" id="Node000015" href="$classGeneralSettings.html#a57e9c1cc020b4608050735119d2616b3" title="get the floating point string representation used in pybind11 bindings" alt="" coords="244,247,452,291"/>
+<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="114,160,162,197,219,232,235,241,229,241,216,237,159,201,113,165"/>
+<area shape="rect" id="Node000004" href="$classQM_1_1QMRunner.html#ac10db8a298dfddae091119ae69324959" title="constructor for the QMRunner class" alt="" coords="526,22,721,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="425,71,534,52,529,54,426,76"/>
+<area shape="rect" id="Node000005" href="$namespaceutilities.html#afeffb0470ca3a134075fc29273d34d53" title="start the embedded interpreter once, keeping PQ&#39;s SIGINT handler" alt="" coords="547,74,700,102"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="469,85,534,87,529,88,470,90"/>
+<area shape="rect" id="Node000006" href="$namespaceutilities.html#a662c9d72a9bf1275c45dd32dac4d20fc" title="interpreter Python takes its prefix from: programName on searchPath, else the build interpreter" alt="" coords="777,48,979,76"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="700,77,764,73,759,74,701,83"/>
+<area shape="rect" id="Node000009" href="$namespaceutilities.html#ab6492394fb4ae2ad7fcd4ed7ecaa8b50" title="name of the interpreter matching the linked libpython, e.g. python3.12" alt="" coords="769,100,987,128"/>
+<area shape="poly" id="edge9_Node000005_Node000009" title=" " alt="" coords="701,93,756,101,751,102,701,98"/>
+<area shape="rect" id="Node000007" href="$namespaceutilities.html#afbf16f07b674dae5f66f64c7d6379d09" title="first executable programName in the directories of searchPath, like the shell resolves a command from..." alt="" coords="1035,23,1221,51"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="979,49,1022,48,1016,48,980,55"/>
+<area shape="rect" id="Node000008" href="$namespaceutilities.html#a647488705b2bf0d15320988b1ac02e7e" title="true if path is a regular file that someone may execute" alt="" coords="1269,48,1452,76"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="979,60,1256,62,1251,63,980,65"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1221,44,1256,51,1251,51,1222,50"/>
+<area shape="rect" id="Node000011" href="$namespaceutilities.html#afb2cdc567e8c22ea1ead02ac364db1d0" title="returns a copy of a string all lower case" alt="" coords="542,178,705,206"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="425,151,534,174,529,175,425,157"/>
+<area shape="rect" id="Node000012" href="$structMaceModelMeta.html#a9c83386df354e99c74fa80231f13dbc8" title=" " alt="" coords="530,126,718,154"/>
+<area shape="poly" id="edge12_Node000010_Node000012" title=" " alt="" coords="478,137,517,139,511,140,479,142"/>
+<area shape="poly" id="edge14_Node000013_Node000011" title=" " alt="" coords="459,194,529,194,524,195,459,199"/>
+<area shape="rect" id="Node000014" href="$structMaceModelTypeMeta.html#a0e7ceea77240cc13feef1a821d8e44db" title=" " alt="" coords="540,229,707,274"/>
+<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="459,218,528,233,522,233,459,223"/>
+</map>

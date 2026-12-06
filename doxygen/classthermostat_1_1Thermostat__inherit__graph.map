@@ -1,11 +1,11 @@
 <map id="thermostat::Thermostat" name="thermostat::Thermostat">
-<area shape="rect" id="Node000001" title="Thermostat is a base class for all thermostats." alt="" coords="397,5,613,413"/>
-<area shape="rect" id="Node000002" href="$classthermostat_1_1BerendsenThermostat.html" title="BerendsenThermostat." alt="" coords="5,539,240,723"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="385,323,321,391,254,462,190,541,186,538,250,459,317,387,389,319"/>
-<area shape="rect" id="Node000003" href="$classthermostat_1_1LangevinThermostat.html" title=" " alt="" coords="264,461,488,801"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="440,425,430,462,426,459,437,429"/>
-<area shape="rect" id="Node000004" href="$classthermostat_1_1NoseHooverThermostat.html" title="this class implements the Nose&#45;Hoover thermostat" alt="" coords="512,505,758,756"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="573,425,599,507,594,505,571,429"/>
-<area shape="rect" id="Node000005" href="$classthermostat_1_1VelocityRescalingThermostat.html" title="this class implements the velocity rescaling thermostat and inherits from the Thermostat class" alt="" coords="781,463,1019,798"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="625,313,699,384,771,459,784,475,779,474,767,462,696,388,624,318"/>
+<area shape="rect" id="Node000001" title="Thermostat is a base class for all thermostats." alt="" coords="397,5,613,256"/>
+<area shape="rect" id="Node000002" href="$classthermostat_1_1BerendsenThermostat.html" title="BerendsenThermostat." alt="" coords="5,338,240,522"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="383,210,320,256,254,306,215,340,211,336,250,302,316,252,387,206"/>
+<area shape="rect" id="Node000003" href="$classthermostat_1_1LangevinThermostat.html" title=" " alt="" coords="264,316,488,544"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="447,268,427,318,423,314,443,272"/>
+<area shape="rect" id="Node000004" href="$classthermostat_1_1NoseHooverThermostat.html" title="this class implements the Nose&#45;Hoover thermostat" alt="" coords="512,304,758,555"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="567,268,583,305,578,304,564,273"/>
+<area shape="rect" id="Node000005" href="$classthermostat_1_1VelocityRescalingThermostat.html" title="this class implements the velocity rescaling thermostat and inherits from the Thermostat class" alt="" coords="781,318,1019,542"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="626,202,700,250,771,302,789,319,784,318,768,306,697,254,626,207"/>
 </map>

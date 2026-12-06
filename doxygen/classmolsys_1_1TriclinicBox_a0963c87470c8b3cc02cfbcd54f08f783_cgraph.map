@@ -1,0 +1,13 @@
+<map id="molsys::TriclinicBox::_calculateTransformationMatrix" name="molsys::TriclinicBox::_calculateTransformationMatrix">
+<area shape="rect" id="Node000001" title="Calculate the rotation matrix." alt="" coords="5,144,241,189"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1TriclinicBox.html#a1ad9a4dfedc2b52d9710109c6db6a2fb" title="calculate cos of alpha" alt="" coords="289,5,439,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,141,216,102,287,60,300,56,296,59,290,65,219,107,159,146"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1TriclinicBox.html#a01a7473b8ecd47d25235722eedfeb646" title="calculate cos of beta" alt="" coords="289,75,439,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="202,141,276,121,272,124,204,146"/>
+<area shape="rect" id="Node000004" href="$classmolsys_1_1TriclinicBox.html#a29f38ed3510ae51a713e0d83fe747a71" title="calculate cos of gamma" alt="" coords="289,144,439,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="241,164,276,166,271,167,242,169"/>
+<area shape="rect" id="Node000005" href="$classmolsys_1_1TriclinicBox.html#a9da5a0ba7b2969ca9d3d34ebc00db33a" title="calculate sin of gamma" alt="" coords="289,213,439,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="203,187,277,209,272,211,203,192"/>
+<area shape="rect" id="Node000006" href="$namespacelinalg.html#a8b09ed67f3c2927e7d78dd44342b9f72" title=" " alt="" coords="320,282,408,310"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="156,186,217,227,290,268,308,278,303,277,287,273,214,232,155,192"/>
+</map>

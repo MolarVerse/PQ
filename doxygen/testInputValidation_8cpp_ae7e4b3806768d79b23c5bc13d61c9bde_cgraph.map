@@ -1,9 +1,0 @@
-<map id="TEST_F" name="TEST_F">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,48,74,76"/>
-<area shape="rect" id="Node000002" href="$classThermostatSettings.html#aec3f6c4bb78bbb8e79b9eff31ae4fa3b" title="set the target temperature" alt="" coords="122,40,293,85"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,60,108,61,104,64,75,65"/>
-<area shape="rect" id="Node000003" href="$classThermostatSettings.html#a5a27ed9921c19f86ec7c5ccead775550" title="set the actual target temperature" alt="" coords="341,5,553,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="293,47,328,45,323,46,294,53"/>
-<area shape="rect" id="Node000004" href="$classThermostatSettings.html#a86ffc12bd69e8731d80593133a048c02" title="set the temperature set" alt="" coords="371,75,523,119"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="294,72,359,84,353,84,294,77"/>
-</map>

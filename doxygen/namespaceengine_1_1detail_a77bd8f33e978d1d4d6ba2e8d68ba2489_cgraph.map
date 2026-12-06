@@ -1,0 +1,13 @@
+<map id="engine::detail::setupConvergence" name="engine::detail::setupConvergence">
+<area shape="rect" id="Node000001" title="setup the convergence criteria for the optimizer" alt="" coords="5,57,245,85"/>
+<area shape="rect" id="Node000002" href="$classConvSettings.html#a34bf158ca01919fb063b01462d0280df" title="get use energy convergence" alt="" coords="302,5,542,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,54,326,35,321,37,209,59"/>
+<area shape="rect" id="Node000004" href="$classConvSettings.html#ac6ad5717a5e37332f96e7db1d4a273b3" title="get use max force convergence" alt="" coords="293,57,550,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="245,69,280,71,275,72,245,74"/>
+<area shape="rect" id="Node000005" href="$classConvSettings.html#a9ead18c1f1902e7fe25db579efbaf279" title="get use rms force convergence" alt="" coords="293,109,551,137"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="208,83,326,105,321,107,208,88"/>
+<area shape="rect" id="Node000003" href="$classConvSettings.html#ae02e101a619b8a565cd2bb221b02944f" title="check if any convergence threshold was explicitly set by the user" alt="" coords="599,49,830,94"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="504,31,586,48,581,48,504,36"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="551,69,586,71,581,71,551,74"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="504,106,581,95,586,94,504,111"/>
+</map>

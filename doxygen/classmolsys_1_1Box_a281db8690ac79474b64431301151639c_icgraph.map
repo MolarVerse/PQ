@@ -1,0 +1,40 @@
+<map id="molsys::Box::getBoxMatrix" name="molsys::Box::getBoxMatrix">
+<area shape="rect" id="Node000001" title=" " alt="" coords="832,140,1029,168"/>
+<area shape="rect" id="Node000002" href="$classmanostat_1_1Manostat.html#a9420afb1c05d67de61043f3cf791411e" title="transform a scaling tensor into simulation space" alt="" coords="417,75,577,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="860,136,783,122,676,110,578,103,577,97,676,104,784,117,865,136"/>
+<area shape="rect" id="Node000011" href="$classmanostat_1_1Manostat.html#a919ec48c833b8a4412b92e3a0e41db04" title="Scale and validate a candidate cell." alt="" coords="627,8,782,53"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="887,133,746,56,747,50,892,133"/>
+<area shape="rect" id="Node000013" href="$classQM_1_1DFTBPlusRunner.html#a79b2ad06d4d107c6e5ab63c50b0f3344" title="writes the coords file in order to run the external qm program" alt="" coords="625,132,784,177"/>
+<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="813,155,784,157,784,152,819,154"/>
+<area shape="rect" id="Node000014" href="$classout_1_1AseTrajOutput.html#ab696c7fed2aff17532660f5d3e5e022a" title="append one frame like ase.io.Trajectory.write and flush" alt="" coords="634,201,775,246"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="871,173,776,205,775,199,866,174"/>
+<area shape="rect" id="Node000017" href="$classout_1_1ExtxyzOutput.html#ab191ccd0a588b66b1ddd1910db6ff534" title="write one frame" alt="" coords="631,271,778,315"/>
+<area shape="poly" id="edge19_Node000001_Node000017" title=" " alt="" coords="902,177,848,220,785,261,762,273,760,268,782,256,845,215,897,179"/>
+<area shape="rect" id="Node000003" href="$classmanostat_1_1BerendsenManostat.html#a7d8048a03aad0abb042ddc3de8b670bf" title="apply Berendsen manostat for NPT ensemble" alt="" coords="135,75,356,119"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="399,98,357,100,356,94,404,96"/>
+<area shape="rect" id="Node000005" href="$classmanostat_1_1StochasticRescalingManostat.html#a3acf18b1230d6bafff8d967eb8260fe8" title="apply Stochastic Rescaling manostat for NPT ensemble" alt="" coords="135,5,356,50"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="399,72,329,53,329,48,405,70"/>
+<area shape="rect" id="Node000007" href="$classTestableSimSpaceScalingManostat.html#a9da2acd68a3fdb990abfea886934c881" title=" " alt="" coords="122,148,369,193"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="401,125,326,150,324,145,406,123"/>
+<area shape="rect" id="Node000004" href="$testManostatRegressions_8cpp.html#a6594458f6116298ac8ad8c72c8edfbdf" title=" " alt="" coords="5,60,74,88"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="117,85,75,80,73,76,121,81"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="128,56,76,69,73,64,131,52"/>
+<area shape="rect" id="Node000006" href="$testManostatRegressions_8cpp.html#a1f756f545c116c48ec8f238211e42f1b" title=" " alt="" coords="5,8,74,36"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="117,26,75,26,73,21,121,23"/>
+<area shape="rect" id="Node000008" href="$testManostat_8cpp.html#ad438d3298396963c6ca1c0378b331bc6" title="a box allowing a change of angles keeps the scaling tensor in simulation space" alt="" coords="5,112,74,140"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="121,146,75,136,73,131,126,143"/>
+<area shape="rect" id="Node000009" href="$testManostat_8cpp.html#ab551f7a073e4ea37992d425368c804d2" title="orthorhombic boxes need no transformation of the scaling tensor" alt="" coords="5,164,74,192"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="104,177,75,179,73,175,108,174"/>
+<area shape="rect" id="Node000010" href="$testManostat_8cpp.html#afbab15ab2e6ee17d737511c827dcb5db" title="for fixed angles the diagonal scaling in orthogonal space is mapped to simulation space: S_sim * (h v..." alt="" coords="5,216,74,244"/>
+<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="151,200,75,223,73,218,154,195"/>
+<area shape="rect" id="Node000012" href="$classmanostat_1_1Manostat.html#a95639561ad25ab0f837cba4ca920c538" title="Validate a resize without changing the live cell or atoms." alt="" coords="421,5,573,50"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="609,30,574,31,573,26,614,28"/>
+<area shape="poly" id="edge13_Node000012_Node000003" title=" " alt="" coords="404,54,330,76,328,72,408,51"/>
+<area shape="poly" id="edge14_Node000012_Node000005" title=" " alt="" coords="403,29,357,30,356,25,408,27"/>
+<area shape="rect" id="Node000015" href="$testAseTrajOutput_8cpp.html#a4f6b070c97e46e577377084fec40ac85" title="errors are reported, not silently ignored" alt="" coords="470,218,524,246"/>
+<area shape="poly" id="edge17_Node000014_Node000015" title=" " alt="" coords="615,227,524,233,524,228,621,227"/>
+<area shape="rect" id="Node000016" href="$testAseTrajOutput_8cpp.html#a625e13db158a9457afc9ee9b32cc51da" title="header, offsets, JSON and arrays as ASE writes them, in ASE units" alt="" coords="470,166,524,194"/>
+<area shape="poly" id="edge18_Node000014_Node000016" title=" " alt="" coords="616,206,524,188,524,182,621,205"/>
+<area shape="rect" id="Node000018" href="$testExtxyzOutput_8cpp.html#a087e5fb3003737a79401ed3a198d9498" title="one frame in PQ units with cell, step and energy in the comment" alt="" coords="463,279,531,307"/>
+<area shape="poly" id="edge20_Node000017_Node000018" title=" " alt="" coords="613,293,532,296,532,290,618,293"/>
+</map>

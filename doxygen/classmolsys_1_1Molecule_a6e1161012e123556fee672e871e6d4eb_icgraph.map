@@ -1,0 +1,5 @@
+<map id="molsys::Molecule::getCenterOfMass" name="molsys::Molecule::getCenterOfMass">
+<area shape="rect" id="Node000001" title="returns the center of mass of the molecule" alt="" coords="107,5,314,50"/>
+<area shape="rect" id="Node000002" href="$testHybridConfigurator_8cpp.html#af101c1804efd9bcaf35f7299c6e4b295" title=" " alt="" coords="5,14,59,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,29,60,30,59,25,94,27"/>
+</map>

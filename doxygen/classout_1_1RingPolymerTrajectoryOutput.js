@@ -1,6 +1,5 @@
 var classout_1_1RingPolymerTrajectoryOutput =
 [
-    [ "Output", "classout_1_1RingPolymerTrajectoryOutput.html#a167535a9921a5e9ec3e1d407b967cbd5", null ],
     [ "Output", "classout_1_1RingPolymerTrajectoryOutput.html#a7561fea7922b9c7d1c77b6a5d8fa2f2f", null ],
     [ "Output", "classout_1_1RingPolymerTrajectoryOutput.html#a4122782787ec8128dad607da20f4af40", null ],
     [ "writeCharges", "classout_1_1RingPolymerTrajectoryOutput.html#a51571528f43bc63a48e135221034df5d", null ],

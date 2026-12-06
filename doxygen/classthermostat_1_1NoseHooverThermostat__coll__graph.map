@@ -1,17 +1,17 @@
 <map id="thermostat::NoseHooverThermostat" name="thermostat::NoseHooverThermostat">
-<area shape="rect" id="Node000001" title="this class implements the Nose&#45;Hoover thermostat" alt="" coords="469,620,714,827"/>
-<area shape="rect" id="Node000002" href="$classthermostat_1_1Thermostat.html" title="Thermostat is a base class for all thermostats." alt="" coords="236,207,452,525"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="461,531,523,621,518,620,459,536"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,215,112"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="145,109,199,181,228,219,223,220,195,185,146,114"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="239,5,448,112"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="344,109,346,191,341,190,343,114"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="506,22,554,95"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="530,92,523,140,515,163,503,185,487,198,466,210,463,206,484,193,499,181,510,161,518,138,528,97"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="475,330,708,402"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="593,400,594,604,589,602,590,404"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="732,330,886,402"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="794,400,749,493,688,598,681,608,678,604,684,595,744,490,790,404"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="782,22,836,95"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="810,92,811,314,806,312,807,96"/>
+<area shape="rect" id="Node000001" title="this class implements the Nose&#45;Hoover thermostat" alt="" coords="322,509,568,715"/>
+<area shape="rect" id="Node000002" href="$classthermostat_1_1Thermostat.html" title="Thermostat is a base class for all thermostats." alt="" coords="5,185,221,436"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="232,432,235,434,325,513,320,514,232,438,232,437"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="37,5,190,112"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="114,109,116,168,111,168,113,114"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="245,274,478,346"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="372,344,415,493,410,492,370,348"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="502,274,653,346"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="564,344,499,495,495,491,560,347"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="552,22,603,95"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="579,92,580,258,575,256,576,97"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="677,274,843,346"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="739,344,707,392,667,438,583,513,580,509,663,434,703,388,735,348"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="727,22,793,95"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="762,92,762,258,758,256,758,97"/>
 </map>

@@ -119,7 +119,7 @@ Concepts</h2></td></tr>
 <tr class="memitem:BinaryOperands" id="r_BinaryOperands"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptlinalg_1_1detail_1_1BinaryOperands.html">BinaryOperands</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">operands of the binary operators <span class="tt">+</span>, <span class="tt">-</span> and <span class="tt">/</span> <br /></td></tr>
 <tr class="memitem:QuantityScalarOperands" id="r_QuantityScalarOperands"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptlinalg_1_1detail_1_1QuantityScalarOperands.html">QuantityScalarOperands</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">a Vector3D (lhs) multiplied by a quantity-like scalar (rhs) <br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">a Vector3D multiplied by a quantity-like scalar (either order) <br /></td></tr>
 <tr class="memitem:MultiplyOperands" id="r_MultiplyOperands"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptlinalg_1_1detail_1_1MultiplyOperands.html">MultiplyOperands</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">operands of the binary operator <span class="tt">*</span> <br /></td></tr>
 <tr class="memitem:DivideOperands" id="r_DivideOperands"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="conceptlinalg_1_1detail_1_1DivideOperands.html">DivideOperands</a></td></tr>
@@ -135,20 +135,20 @@ Typedefs</h2></td></tr>
 <tr class="memdesc:a98dbbbfeab07c1f6ec0774db0d4468f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">result type of <span class="tt">Op</span> applied component-wise to <span class="tt">L</span> and <span class="tt">R</span>  <br /></td></tr>
 <tr class="memitem:a771a16d8289800e92ef5e217e93e255c" id="r_a771a16d8289800e92ef5e217e93e255c"><td class="memTemplParams" colspan="2">template&lt;bool Valid, typename Op, typename L, typename R&gt; </td></tr>
 <tr class="memitem:a771a16d8289800e92ef5e217e93e255c template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a771a16d8289800e92ef5e217e93e255c">BinaryResultIf_t</a> = typename <a class="el" href="structlinalg_1_1detail_1_1BinaryResultIf.html">BinaryResultIf</a>&lt;Valid, Op, L, R&gt;::type</td></tr>
-<tr class="memitem:ab059594d901cc8034069a86ce6746c68" id="r_ab059594d901cc8034069a86ce6746c68"><td class="memTemplParams" colspan="2">template&lt;typename Op, typename <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; </td></tr>
+<tr class="memitem:ab059594d901cc8034069a86ce6746c68" id="r_ab059594d901cc8034069a86ce6746c68"><td class="memTemplParams" colspan="2">template&lt;typename Op, typename <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; </td></tr>
 <tr class="memitem:ab059594d901cc8034069a86ce6746c68 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab059594d901cc8034069a86ce6746c68">UnaryResult_t</a></td></tr>
-<tr class="memdesc:ab059594d901cc8034069a86ce6746c68"><td class="mdescLeft">&#160;</td><td class="mdescRight">result type of <span class="tt">Op</span> applied component-wise to <span class="tt"><a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a></span>  <br /></td></tr>
+<tr class="memdesc:ab059594d901cc8034069a86ce6746c68"><td class="mdescLeft">&#160;</td><td class="mdescRight">result type of <span class="tt">Op</span> applied component-wise to <span class="tt"><a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a></span>  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a2063932281c5f691be755d83e2ddd5a6" id="r_a2063932281c5f691be755d83e2ddd5a6"><td class="memTemplParams" colspan="2">template&lt;typename Other, typename T&gt; </td></tr>
-<tr class="memitem:a2063932281c5f691be755d83e2ddd5a6 template"><td class="memItemLeft" align="right" valign="top">constexpr decltype(auto)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2063932281c5f691be755d83e2ddd5a6">component</a> (const T &amp;vec, const std::size_t index)</td></tr>
-<tr class="memdesc:a2063932281c5f691be755d83e2ddd5a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">component <span class="tt">i</span> of <span class="tt">vec</span>, or <span class="tt">vec</span> itself if it is broadcast  <br /></td></tr>
+<tr class="memitem:a0ef53a997816c6cfa3bf74cdb870c4dc" id="r_a0ef53a997816c6cfa3bf74cdb870c4dc"><td class="memTemplParams" colspan="2">template&lt;typename Other, typename T&gt; </td></tr>
+<tr class="memitem:a0ef53a997816c6cfa3bf74cdb870c4dc template"><td class="memItemLeft" align="right" valign="top">constexpr decltype(auto)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ef53a997816c6cfa3bf74cdb870c4dc">component</a> (const T &amp;vec, std::size_t index)</td></tr>
+<tr class="memdesc:a0ef53a997816c6cfa3bf74cdb870c4dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">component <span class="tt">i</span> of <span class="tt">vec</span>, or <span class="tt">vec</span> itself if it is broadcast  <br /></td></tr>
 <tr class="memitem:aa04eb13e32f5eb9b0a2c84ffad59c4ab" id="r_aa04eb13e32f5eb9b0a2c84ffad59c4ab"><td class="memTemplParams" colspan="2">template&lt;typename Op, typename L, typename R&gt; </td></tr>
 <tr class="memitem:aa04eb13e32f5eb9b0a2c84ffad59c4ab template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa04eb13e32f5eb9b0a2c84ffad59c4ab">binaryOp</a> (const L &amp;lhs, const R &amp;rhs) -&gt; <a class="el" href="#a98dbbbfeab07c1f6ec0774db0d4468f6">BinaryResult_t</a>&lt; Op, L, R &gt;</td></tr>
 <tr class="memdesc:aa04eb13e32f5eb9b0a2c84ffad59c4ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">apply <span class="tt">Op</span> component-wise to two operands  <br /></td></tr>
-<tr class="memitem:a9688f621ffe024adf07da54f85db0e6a" id="r_a9688f621ffe024adf07da54f85db0e6a"><td class="memTemplParams" colspan="2">template&lt;typename Op, typename <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; </td></tr>
-<tr class="memitem:a9688f621ffe024adf07da54f85db0e6a template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9688f621ffe024adf07da54f85db0e6a">unaryOp</a> (const <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &amp;vec) -&gt; <a class="el" href="#ab059594d901cc8034069a86ce6746c68">UnaryResult_t</a>&lt; Op, <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &gt;</td></tr>
+<tr class="memitem:a9688f621ffe024adf07da54f85db0e6a" id="r_a9688f621ffe024adf07da54f85db0e6a"><td class="memTemplParams" colspan="2">template&lt;typename Op, typename <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; </td></tr>
+<tr class="memitem:a9688f621ffe024adf07da54f85db0e6a template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9688f621ffe024adf07da54f85db0e6a">unaryOp</a> (const <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &amp;vec) -&gt; <a class="el" href="#ab059594d901cc8034069a86ce6746c68">UnaryResult_t</a>&lt; Op, <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &gt;</td></tr>
 <tr class="memdesc:a9688f621ffe024adf07da54f85db0e6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">apply <span class="tt">Op</span> component-wise to a <a class="el" href="classlinalg_1_1Vector3D.html" title="Vector3D class.">Vector3D</a>  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
@@ -172,10 +172,10 @@ template&lt;typename Op, typename L, typename R&gt; </div>
       </table>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line"> std::remove_cvref_t&lt;decltype(std::declval&lt;Op&gt;()(</div>
-<div class="line">            <a class="code hl_function" href="#a2063932281c5f691be755d83e2ddd5a6">component&lt;R&gt;</a>(std::declval&lt;const L &amp;&gt;(), 0),</div>
-<div class="line">            <a class="code hl_function" href="#a2063932281c5f691be755d83e2ddd5a6">component&lt;L&gt;</a>(std::declval&lt;const R &amp;&gt;(), 0)</div>
+<div class="line">            <a class="code hl_function" href="#a0ef53a997816c6cfa3bf74cdb870c4dc">component&lt;R&gt;</a>(std::declval&lt;const L &amp;&gt;(), 0),</div>
+<div class="line">            <a class="code hl_function" href="#a0ef53a997816c6cfa3bf74cdb870c4dc">component&lt;L&gt;</a>(std::declval&lt;const R &amp;&gt;(), 0)</div>
 <div class="line">        ))&gt;</div>
-<div class="ttc" id="anamespacelinalg_1_1detail_html_a2063932281c5f691be755d83e2ddd5a6"><div class="ttname"><a href="#a2063932281c5f691be755d83e2ddd5a6">linalg::detail::component</a></div><div class="ttdeci">constexpr decltype(auto) component(const T &amp;vec, const std::size_t index)</div><div class="ttdoc">component i of vec, or vec itself if it is broadcast</div><div class="ttdef"><b>Definition</b> vector3dDetail.hpp:72</div></div>
+<div class="ttc" id="anamespacelinalg_1_1detail_html_a0ef53a997816c6cfa3bf74cdb870c4dc"><div class="ttname"><a href="#a0ef53a997816c6cfa3bf74cdb870c4dc">linalg::detail::component</a></div><div class="ttdeci">constexpr decltype(auto) component(const T &amp;vec, std::size_t index)</div><div class="ttdoc">component i of vec, or vec itself if it is broadcast</div><div class="ttdef"><b>Definition</b> vector3dDetail.hpp:72</div></div>
 </div><!-- fragment -->
 <p>element type of the result of <span class="tt">Op</span> applied to <span class="tt">L</span> and <span class="tt">R</span> </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
@@ -237,7 +237,7 @@ template&lt;bool Valid, typename Op, typename L, typename R&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Op, typename <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; </div>
+template&lt;typename Op, typename <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname">using <a class="el" href="#ab059594d901cc8034069a86ce6746c68">linalg::detail::UnaryResult_t</a></td>
@@ -246,9 +246,9 @@ template&lt;typename Op, typename <a class="el" href="config_2enums_2manostat_8h
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line"> <a class="code hl_class" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt;std::remove_cvref_t&lt;</div>
 <div class="line">            <span class="keyword">decltype</span>(std::declval&lt;Op&gt;()(std::declval&lt;const U &amp;&gt;()[0]))&gt;&gt;</div>
-<div class="ttc" id="aclasslinalg_1_1Vector3D_html"><div class="ttname"><a href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a></div><div class="ttdoc">Vector3D class.</div><div class="ttdef"><b>Definition</b> vector3dClass.hpp:57</div></div>
+<div class="ttc" id="aclasslinalg_1_1Vector3D_html"><div class="ttname"><a href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a></div><div class="ttdoc">Vector3D class.</div><div class="ttdef"><b>Definition</b> vector3dClass.hpp:58</div></div>
 </div><!-- fragment -->
-<p>result type of <span class="tt">Op</span> applied component-wise to <span class="tt"><a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a></span> </p>
+<p>result type of <span class="tt">Op</span> applied component-wise to <span class="tt"><a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a></span> </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Op</td><td></td></tr>
@@ -313,15 +313,15 @@ Here is the call graph for this function:</div>
 <div class="center"><img src="namespacelinalg_1_1detail_aa04eb13e32f5eb9b0a2c84ffad59c4ab_cgraph.png" border="0" usemap="#anamespacelinalg_1_1detail_aa04eb13e32f5eb9b0a2c84ffad59c4ab_cgraph" loading="lazy" alt=""/></div>
 <map name="anamespacelinalg_1_1detail_aa04eb13e32f5eb9b0a2c84ffad59c4ab_cgraph" id="anamespacelinalg_1_1detail_aa04eb13e32f5eb9b0a2c84ffad59c4ab_cgraph">
 <area shape="rect" title="apply Op component&#45;wise to two operands" alt="" coords="5,5,175,33"/>
-<area shape="rect" href="namespacelinalg_1_1detail.html#a2063932281c5f691be755d83e2ddd5a6" title="component i of vec, or vec itself if it is broadcast" alt="" coords="223,5,406,33"/>
+<area shape="rect" href="namespacelinalg_1_1detail.html#a0ef53a997816c6cfa3bf74cdb870c4dc" title="component i of vec, or vec itself if it is broadcast" alt="" coords="223,5,406,33"/>
 <area shape="poly" title=" " alt="" coords="175,17,210,19,204,19,175,22"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="a2063932281c5f691be755d83e2ddd5a6" name="a2063932281c5f691be755d83e2ddd5a6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2063932281c5f691be755d83e2ddd5a6">&#9670;&#160;</a></span>component()</h2>
+<a id="a0ef53a997816c6cfa3bf74cdb870c4dc" name="a0ef53a997816c6cfa3bf74cdb870c4dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ef53a997816c6cfa3bf74cdb870c4dc">&#9670;&#160;</a></span>component()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -339,7 +339,7 @@ template&lt;typename Other, typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;)</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -368,8 +368,8 @@ template&lt;typename Other, typename T&gt; </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="namespacelinalg_1_1detail_a2063932281c5f691be755d83e2ddd5a6_icgraph.png" border="0" usemap="#anamespacelinalg_1_1detail_a2063932281c5f691be755d83e2ddd5a6_icgraph" loading="lazy" alt=""/></div>
-<map name="anamespacelinalg_1_1detail_a2063932281c5f691be755d83e2ddd5a6_icgraph" id="anamespacelinalg_1_1detail_a2063932281c5f691be755d83e2ddd5a6_icgraph">
+<div class="center"><img src="namespacelinalg_1_1detail_a0ef53a997816c6cfa3bf74cdb870c4dc_icgraph.png" border="0" usemap="#anamespacelinalg_1_1detail_a0ef53a997816c6cfa3bf74cdb870c4dc_icgraph" loading="lazy" alt=""/></div>
+<map name="anamespacelinalg_1_1detail_a0ef53a997816c6cfa3bf74cdb870c4dc_icgraph" id="anamespacelinalg_1_1detail_a0ef53a997816c6cfa3bf74cdb870c4dc_icgraph">
 <area shape="rect" title="component i of vec, or vec itself if it is broadcast" alt="" coords="223,5,406,33"/>
 <area shape="rect" href="namespacelinalg_1_1detail.html#aa04eb13e32f5eb9b0a2c84ffad59c4ab" title="apply Op component&#45;wise to two operands" alt="" coords="5,5,175,33"/>
 <area shape="poly" title=" " alt="" coords="204,19,175,22,175,17,210,19"/>
@@ -384,7 +384,7 @@ Here is the caller graph for this function:</div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Op, typename <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; </div>
+template&lt;typename Op, typename <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -392,8 +392,8 @@ template&lt;typename Op, typename <a class="el" href="config_2enums_2manostat_8h
         <tr>
           <td class="memname">auto linalg::detail::unaryOp </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>vec</em></span></td><td>)</td>
-          <td>-&gt;<a class="el" href="#ab059594d901cc8034069a86ce6746c68">UnaryResult_t</a>&lt; Op, <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &gt;</td>
+          <td class="paramtype">const <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>vec</em></span></td><td>)</td>
+          <td>-&gt;<a class="el" href="#ab059594d901cc8034069a86ce6746c68">UnaryResult_t</a>&lt; Op, <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &gt;</td>
         </tr>
       </table>
   </td>

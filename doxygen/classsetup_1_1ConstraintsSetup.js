@@ -13,9 +13,5 @@ var classsetup_1_1ConstraintsSetup =
     [ "writeTolerance", "classsetup_1_1ConstraintsSetup.html#a2a50068bac1e8092bbe6fe2b6090276f", null ],
     [ "_engine", "classsetup_1_1ConstraintsSetup.html#a0dfc092282a24878d9d38b10a717cbdb", null ],
     [ "_mShakeConstraints", "classsetup_1_1ConstraintsSetup.html#a7e74dfd1a00a1d7852939200723f96a4", null ],
-    [ "_rattleMaxIter", "classsetup_1_1ConstraintsSetup.html#ac7af985a42729ae8754dbdde3bad64b0", null ],
-    [ "_rattleTolerance", "classsetup_1_1ConstraintsSetup.html#aa182705c1fb41cb2407aabbcde2eb1df", null ],
-    [ "_shakeConstraints", "classsetup_1_1ConstraintsSetup.html#afb20165e9d315156a823c1259369780e", null ],
-    [ "_shakeMaxIter", "classsetup_1_1ConstraintsSetup.html#a12bc450ce2e17da9b446ef0a78288a0f", null ],
-    [ "_shakeTolerance", "classsetup_1_1ConstraintsSetup.html#aa2dc6cf0ec069729bf38bbf47b4618bb", null ]
+    [ "_shakeConstraints", "classsetup_1_1ConstraintsSetup.html#afb20165e9d315156a823c1259369780e", null ]
 ];

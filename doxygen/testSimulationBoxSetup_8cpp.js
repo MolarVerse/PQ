@@ -1,5 +1,6 @@
 var testSimulationBoxSetup_8cpp =
 [
+    [ "TestZeroVelocityWarning", "classTestZeroVelocityWarning.html", "classTestZeroVelocityWarning" ],
     [ "TEST_F", "testSimulationBoxSetup_8cpp.html#a818625df41bac8c891d405c808b2a831", null ],
     [ "TEST_F", "testSimulationBoxSetup_8cpp.html#ac8159fa6e727a91f6df2299aa018707d", null ],
     [ "TEST_F", "testSimulationBoxSetup_8cpp.html#a5623f5ff4e33de120796d3374753721d", null ],
@@ -20,5 +21,12 @@ var testSimulationBoxSetup_8cpp =
     [ "TEST_F", "testSimulationBoxSetup_8cpp.html#a7e15301f58a615c0ec7a93841dbe17bc", null ],
     [ "TEST_F", "testSimulationBoxSetup_8cpp.html#af3f122d65f81d3c567f302a1e1c1a9c8", null ],
     [ "TEST_F", "testSimulationBoxSetup_8cpp.html#a378c86dbb3d448e6bab18b4b9b5179a5", null ],
-    [ "TEST_F", "testSimulationBoxSetup_8cpp.html#a9730b5fbd92019caa2406b90c42224a2", null ]
+    [ "TEST_F", "testSimulationBoxSetup_8cpp.html#a9730b5fbd92019caa2406b90c42224a2", null ],
+    [ "TEST_F", "testSimulationBoxSetup_8cpp.html#a1884b2e34f6332ebe0d6dd41573416b3", null ],
+    [ "TEST_F", "testSimulationBoxSetup_8cpp.html#af624aa7e9507503282952a1a5778c7fc", null ],
+    [ "TEST_F", "testSimulationBoxSetup_8cpp.html#a5acb66b6606a837ff809464bd551d465", null ],
+    [ "TEST_F", "testSimulationBoxSetup_8cpp.html#af0a0007c01b9760de78902f2a8723697", null ],
+    [ "TEST_F", "testSimulationBoxSetup_8cpp.html#a2a170641b19d944fe703ff6e6b00cb49", null ],
+    [ "TEST_F", "testSimulationBoxSetup_8cpp.html#a39477f333aaf57101dbed3b8545522ce", null ],
+    [ "TEST_F", "testSimulationBoxSetup_8cpp.html#a9cb93f152a6f054b5c21517daed6ba4c", null ]
 ];

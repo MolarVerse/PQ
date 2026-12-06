@@ -1,5 +1,0 @@
-<map id="setup::ThermostatSetup::setupNoseHooverThermostat" name="setup::ThermostatSetup::setupNoseHooverThermostat">
-<area shape="rect" id="Node000001" title="setup nose hoover thermostat" alt="" coords="5,5,226,50"/>
-<area shape="rect" id="Node000002" href="$classThermostatSettings.html#acbcccfae7bfebf7416bc00d7665d6670" title="get the target temperature" alt="" coords="274,5,446,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,25,261,28,255,28,226,30"/>
-</map>

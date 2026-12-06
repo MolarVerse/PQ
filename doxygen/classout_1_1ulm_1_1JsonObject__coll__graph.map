@@ -1,0 +1,18 @@
+<map id="out::ulm::JsonObject" name="out::ulm::JsonObject">
+<area shape="rect" id="Node000001" title="JSON object of one item, written like Python&#39;s json.dumps." alt="" coords="192,766,334,1061"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="265,475,440,548"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="346,545,302,750,297,748,343,549"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="302,176,378,248"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="343,246,353,458,348,458,341,251"/>
+<area shape="rect" id="Node000005" href="$classout_1_1TextBuffer.html" title="reusable text buffer that formats numbers with std::to_chars" alt="" coords="109,330,241,693"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="312,251,291,283,272,306,256,331,251,340,246,338,251,329,268,303,287,279,315,246"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="276,5,404,95"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="341,107,343,177,338,176,340,112"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="215,690,230,750,225,749,214,695"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,176,54,248"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="36,246,57,305,103,395,98,397,52,307,37,251"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="83,168,267,257"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="175,254,178,314,172,313,175,259"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="156,14,194,86"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="175,83,178,151,172,151,175,89"/>
+</map>

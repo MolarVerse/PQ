@@ -24,6 +24,6 @@ var namespacewaterModel =
     [ "SPCFwIntraWater", "classwaterModel_1_1SPCFwIntraWater.html", "classwaterModel_1_1SPCFwIntraWater" ],
     [ "qSPCFwIntraWater", "classwaterModel_1_1qSPCFwIntraWater.html", "classwaterModel_1_1qSPCFwIntraWater" ],
     [ "InterWaterParameterClass", "conceptwaterModel_1_1InterWaterParameterClass.html", null ],
-    [ "checkNonDegenerate", "namespacewaterModel.html#ae3580f2d159a81f4a24ae6b9e3f18d89", null ],
+    [ "checkNonDegenerate", "namespacewaterModel.html#ae824306e0f235a57cfc6db272c1a9793", null ],
     [ "makeInterWaterState", "namespacewaterModel.html#a14e80a9d0cd4c2c40f594dbb72ac3970", null ]
 ];

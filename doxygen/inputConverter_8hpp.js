@@ -7,9 +7,10 @@ var inputConverter_8hpp =
     [ "input::Converter&lt; T &gt;", "structinput_1_1Converter_3_01T_01_4.html", null ],
     [ "input::Converter&lt; mstd::File &gt;", "structinput_1_1Converter_3_01mstd_1_1File_01_4.html", null ],
     [ "input::Converter&lt; std::string &gt;", "structinput_1_1Converter_3_01std_1_1string_01_4.html", null ],
-    [ "input::Converter&lt; std::unordered_map&lt; std::string, double &gt; &gt;", "structinput_1_1Converter_3_01std_1_1unordered__map_3_01std_1_1string_00_01double_01_4_01_4.html", null ],
+    [ "input::Converter&lt; std::unordered_map&lt; std::string, V &gt; &gt;", "structinput_1_1Converter_3_01std_1_1unordered__map_3_01std_1_1string_00_01V_01_4_01_4.html", "structinput_1_1Converter_3_01std_1_1unordered__map_3_01std_1_1string_00_01V_01_4_01_4" ],
     [ "input::SelectionTag", "structinput_1_1SelectionTag.html", "structinput_1_1SelectionTag" ],
     [ "input::Converter&lt; SelectionTag &gt;", "structinput_1_1Converter_3_01SelectionTag_01_4.html", "structinput_1_1Converter_3_01SelectionTag_01_4" ],
+    [ "input::DictionaryValue", "conceptinput_1_1DictionaryValue.html", null ],
     [ "input::SelectionError", "namespaceinput.html#a73c9a7dc32dfcd13f23a8e46ec624dd6", [
       [ "input::SelectionError::None", "namespaceinput.html#a73c9a7dc32dfcd13f23a8e46ec624dd6a6adf97f83acf6453d4a6a4b1070f3754", null ],
       [ "input::SelectionError::NeedsPython", "namespaceinput.html#a73c9a7dc32dfcd13f23a8e46ec624dd6a64e822b69bb6bce9d89cafc8efbd3820", null ],

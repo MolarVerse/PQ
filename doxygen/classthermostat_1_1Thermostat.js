@@ -1,26 +1,12 @@
 var classthermostat_1_1Thermostat =
 [
-    [ "Thermostat", "classthermostat_1_1Thermostat.html#aee142ae6dafbf7fb8d5460d115425ac9", null ],
     [ "Thermostat", "classthermostat_1_1Thermostat.html#a7f25954786121b6083edcf8fc97d6d26", null ],
     [ "~Thermostat", "classthermostat_1_1Thermostat.html#a83b5113a48e493498c4f0efdc8197b81", null ],
-    [ "applyTemperatureRamping", "classthermostat_1_1Thermostat.html#ad893611256b75c00eb189438952222f2", null ],
-    [ "applyThermostat", "classthermostat_1_1Thermostat.html#a9405aedc9eeafd72d0380466ece70f84", null ],
-    [ "applyThermostatHalfStep", "classthermostat_1_1Thermostat.html#a7aa89b6397fb095e22b454212bc47937", null ],
-    [ "applyThermostatOnForces", "classthermostat_1_1Thermostat.html#a21dd2bf0aae51af2b77396322c56857e", null ],
-    [ "getRampingFrequency", "classthermostat_1_1Thermostat.html#a578fb3da53d0e362bc09b7c081376f61", null ],
-    [ "getRampingStepsLeft", "classthermostat_1_1Thermostat.html#ad0efd5a567c9355f8cb67cfd702ce636", null ],
-    [ "getTargetTemperature", "classthermostat_1_1Thermostat.html#a77afc636faec12614e465f85e91589e7", null ],
+    [ "applyThermostat", "classthermostat_1_1Thermostat.html#a16cc19f3476730820a7262ce07054ac6", null ],
+    [ "applyThermostatHalfStep", "classthermostat_1_1Thermostat.html#aca3e8d43c663dee479aeb4c0c94050cc", null ],
+    [ "applyThermostatOnForces", "classthermostat_1_1Thermostat.html#a68d479c45f4028a7c6c9383113e50c0c", null ],
+    [ "get_thermostatType", "classthermostat_1_1Thermostat.html#a3ed234dfce7fd8817806f401fda38482", null ],
     [ "getTemperature", "classthermostat_1_1Thermostat.html#a10234b9ba5ed8f4ed5e5ce716c78f4b8", null ],
-    [ "getTemperatureIncrease", "classthermostat_1_1Thermostat.html#a53bdd31b87761339902ac34e1cfda39f", null ],
-    [ "getThermostatType", "classthermostat_1_1Thermostat.html#a76444e1c52d16bc13306be54f1735ab9", null ],
-    [ "setTargetTemperature", "classthermostat_1_1Thermostat.html#a735ef4b4e10f54cf66a75286e6c6eac1", null ],
     [ "setTemperature", "classthermostat_1_1Thermostat.html#adc82a380403ae42648db63837edbe6e4", null ],
-    [ "setTemperatureIncrease", "classthermostat_1_1Thermostat.html#a2234acee9ea071b62a682e1d9cb8b120", null ],
-    [ "setTemperatureRampingFrequency", "classthermostat_1_1Thermostat.html#a4e8051a01fac0c40e7557f401f4ffe79", null ],
-    [ "setTemperatureRampingSteps", "classthermostat_1_1Thermostat.html#a4ac4b686c0aea6ac1ebd282f46a4fbc2", null ],
-    [ "_rampingFrequency", "classthermostat_1_1Thermostat.html#abb0299604f5f57c2d33f78e9c9fc6378", null ],
-    [ "_rampingStepsLeft", "classthermostat_1_1Thermostat.html#a15a6707e25ece209baff99c13bb4a248", null ],
-    [ "_targetTemperature", "classthermostat_1_1Thermostat.html#a170abab2b3a3c23b665fc83e6fbf1a6a", null ],
-    [ "_temperature", "classthermostat_1_1Thermostat.html#ace7e3320e1f304faf20842d66ce62d6d", null ],
-    [ "_temperatureIncrease", "classthermostat_1_1Thermostat.html#ae5440212a779f767bb41f74172b42bf4", null ]
+    [ "_temperature", "classthermostat_1_1Thermostat.html#ace7e3320e1f304faf20842d66ce62d6d", null ]
 ];

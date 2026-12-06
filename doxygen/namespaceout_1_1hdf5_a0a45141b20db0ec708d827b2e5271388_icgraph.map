@@ -1,0 +1,9 @@
+<map id="out::hdf5::memoryType" name="out::hdf5::memoryType">
+<area shape="rect" id="Node000001" title="HDF5 memory type of a C++ value type." alt="" coords="231,74,403,102"/>
+<area shape="rect" id="Node000002" href="$classout_1_1hdf5_1_1Series.html#a5ea8c27d7f9d140ee90101ca98c0d963" title="append one frame" alt="" coords="26,5,162,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="246,70,162,49,162,43,251,68"/>
+<area shape="rect" id="Node000003" href="$namespaceout_1_1hdf5.html#a0795d41a8b4a8c1055ecdb4571eeebc1" title="write an integer array attribute" alt="" coords="5,74,183,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="213,88,183,90,183,85,218,87"/>
+<area shape="rect" id="Node000004" href="$namespaceout_1_1hdf5.html#ae7a33ee2e9192b0e00d9e24846b8d567" title="write a fixed integer array dataset" alt="" coords="8,126,180,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="242,105,157,128,156,123,237,106"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="cli::detail::writeExternalQMCapabilities" name="cli::detail::writeExternalQMCapabilities">
+<area shape="rect" id="Node000001" title=" " alt="" coords="590,5,767,50"/>
+<area shape="rect" id="Node000002" href="$namespacecli_1_1detail.html#a7ff4f7e14f92bddd0792dce2d5ede6e7" title=" " alt="" coords="310,14,542,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="572,28,543,30,543,25,577,28"/>
+<area shape="rect" id="Node000003" href="$namespacecli.html#aba1ed29e43444b9dbb7a5aa7d647f98a" title="Writes the versioned machine&#45;readable PQ capabilities." alt="" coords="108,14,262,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="291,28,262,30,262,25,297,28"/>
+<area shape="rect" id="Node000004" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,14,60,42"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="90,29,60,30,60,25,95,27"/>
+</map>

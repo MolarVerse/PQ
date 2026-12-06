@@ -1,0 +1,5 @@
+<map id="input::parameterFile::TypesSection::process" name="input::parameterFile::TypesSection::process">
+<area shape="rect" id="Node000001" title="Overwrites process function of ParameterFileSection base class. It just forwards the call to processS..." alt="" coords="5,5,178,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1parameterFile_1_1TypesSection.html#af70a01c94fc405f870364d77aa05c139" title="process types section and sets the scale factors for the 1&#45;4 interactions in potentialSettings" alt="" coords="226,5,446,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,25,213,27,207,28,178,30"/>
+</map>

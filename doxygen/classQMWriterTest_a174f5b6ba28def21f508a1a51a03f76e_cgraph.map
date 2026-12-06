@@ -1,15 +1,7 @@
 <map id="QMWriterTest::SetUp" name="QMWriterTest::SetUp">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,36,162,64"/>
-<area shape="rect" id="Node000002" href="$classQMWriterTest.html#a0f1b3a83c8e6132bb77f4e9b00cd91e2" title=" " alt="" coords="210,5,393,33"/>
+<area shape="rect" id="Node000002" href="$classQMWriterTest.html#a42adc3f038eb1aa33859331da012329e" title=" " alt="" coords="210,5,393,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="161,36,197,33,192,35,163,41"/>
 <area shape="rect" id="Node000003" href="$classExternalQMRunnerTest.html#a697768b4bb7eb2a2d7f4f59ebc071710" title=" " alt="" coords="217,57,386,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="162,58,204,65,199,67,162,63"/>
-<area shape="rect" id="Node000004" href="$classsettings_1_1GeneralSettings.html#a7394ead0e6603517c5cdc7c5f700e443" title="get the jobtype" alt="" coords="441,22,626,67"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="386,64,428,60,423,61,387,69"/>
-<area shape="rect" id="Node000005" href="$classsettings_1_1GeneralSettings.html#ad15f820f281b956092bb1b0b94963717" title="sets the jobtype to enum in settings" alt="" coords="441,92,626,136"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="386,89,428,98,423,98,386,94"/>
-<area shape="rect" id="Node000006" href="$classsettings_1_1GeneralSettings.html#a12834b05adc6d081c25c8c13181060d5" title="activate ring polymer MD simulations" alt="" coords="682,57,870,102"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="627,98,664,95,669,94,627,103"/>
-<area shape="rect" id="Node000007" href="$classsettings_1_1GeneralSettings.html#a51dcc07d1f262eed027cf2d79fcae8dc" title="deactivate ring polymer MD simulations" alt="" coords="674,126,878,171"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="627,124,661,132,656,132,627,130"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="162,58,204,65,199,66,162,63"/>
 </map>

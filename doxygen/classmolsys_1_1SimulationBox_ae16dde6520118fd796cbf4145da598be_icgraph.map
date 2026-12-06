@@ -1,57 +1,110 @@
 <map id="molsys::SimulationBox::getNumberOfAtoms" name="molsys::SimulationBox::getNumberOfAtoms">
-<area shape="rect" id="Node000001" title="Get the number of atoms." alt="" coords="919,391,1090,435"/>
-<area shape="rect" id="Node000002" href="$classengine_1_1HessianEngine.html#ab0c9bbc29efb78c084d724876e9ad736" title=" " alt="" coords="667,5,845,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="997,374,986,309,964,225,947,181,926,139,900,99,869,64,846,48,845,43,872,60,904,96,931,136,952,179,969,223,991,308,1002,376"/>
-<area shape="rect" id="Node000006" href="$classopt_1_1CentralForceDifferenceHessianBuilder.html#a7b1bc7ebebd805d2debc51599ebb2ea0" title="Construct a new Central Force Difference Hessian Builder:: Central Force Difference Hessian Builder o..." alt="" coords="656,75,856,119"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="993,375,978,322,954,257,918,190,895,160,869,134,854,123,854,117,872,130,899,157,922,188,959,255,983,320,998,376"/>
-<area shape="rect" id="Node000007" href="$classopt_1_1FivePointForceDifferenceHessianBuilder.html#a509e36438d98e6a194cd9a108817db95" title="Construct a new Five Point Force Difference Hessian Builder:: Five Point Force Difference Hessian Bui..." alt="" coords="650,144,862,189"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="987,375,969,336,943,289,910,243,869,203,852,192,851,186,872,199,914,239,948,287,974,334,992,377"/>
-<area shape="rect" id="Node000008" href="$classopt_1_1ForwardForceDifferenceHessianBuilder.html#acbc513b3026a9d53ae304d9a85ae97c1" title="Construct a new Forward Force Difference Hessian Builder:: Forward Force Difference Hessian Builder o..." alt="" coords="654,213,858,258"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="976,378,931,324,901,296,869,273,848,261,847,256,872,268,905,292,935,321,981,378"/>
-<area shape="rect" id="Node000009" href="$classmolsys_1_1SimulationBox.html#ae0489f2bacf7e95ff3ba726938810192" title="calculate degrees of freedom" alt="" coords="649,283,863,327"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="951,383,870,342,840,331,839,325,872,337,957,382"/>
-<area shape="rect" id="Node000011" href="$classQM_1_1AseQMRunner.html#a34118d4ef9785c7696bb0b087043ed04" title="collect the forces from the ASE QM calculation" alt="" coords="659,352,853,397"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="901,398,854,392,853,387,906,397"/>
-<area shape="rect" id="Node000014" href="$classopt_1_1CentralForceDifferenceHessianBuilder.html#ab15d7dec173eee53033bfaed788ec8fa" title="Construct a new Force Difference Hessian Builder:: Force Difference Hessian Builder object." alt="" coords="641,421,871,482"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="901,430,872,436,870,431,905,428"/>
-<area shape="rect" id="Node000015" href="$structout_1_1Frame.html#aeb5485dcfda463caff97df94c2bac63a" title="copy box and per&#45;atom data from the simulation box" alt="" coords="686,507,826,535"/>
-<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="962,443,919,473,872,497,828,511,826,506,870,492,917,468,958,446"/>
-<area shape="rect" id="Node000017" href="$classresetKinetics_1_1ResetKinetics.html#a24d828cb333cf09079d6e1897fb0d466" title="reset the force of the system" alt="" coords="654,559,858,603"/>
-<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="979,446,933,500,904,526,872,549,848,561,846,556,869,544,900,522,929,497,975,449"/>
-<area shape="rect" id="Node000020" href="$testSimulationBox_8cpp.html#abcd2e1ba1c9560e639bbc97e26c9830c" title=" " alt="" coords="722,627,790,655"/>
-<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="991,447,974,490,948,536,914,580,872,618,853,629,832,636,791,643,790,638,830,631,851,624,869,613,910,577,943,533,969,488,988,451"/>
-<area shape="rect" id="Node000021" href="$classengine_1_1EngineOutput.html#a3fb9b0341745202f4c058b8835a7564d" title="write the xyz, velocity, force, charge and restart files of one MD frame, on the writer thread if asy..." alt="" coords="675,679,837,723"/>
-<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="995,448,980,500,954,559,919,618,897,645,872,668,838,688,836,683,869,664,893,641,915,615,950,556,975,498,992,452"/>
-<area shape="rect" id="Node000024" href="$classout_1_1RingPolymerTrajectoryOutput.html#a116f7c9918ac5b1c3855e615dc060424" title="write the header of the beads trajectory file" alt="" coords="657,800,855,845"/>
-<area shape="poly" id="edge23_Node000001_Node000024" title=" " alt="" coords="996,448,981,510,955,584,919,663,873,737,837,774,798,802,796,797,833,770,869,734,915,661,950,582,976,508,993,452"/>
-<area shape="rect" id="Node000003" href="$classengine_1_1HessianEngine.html#a12d4af4d469c1e64fa96a679345aae96" title=" " alt="" coords="396,5,565,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="649,29,567,30,564,25,654,26"/>
-<area shape="rect" id="Node000004" href="$classengine_1_1HessianEngine.html#a6aab0fbfa97a93ee0eb0c236db640c4a" title=" " alt="" coords="122,14,320,42"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="378,29,322,30,319,25,383,26"/>
-<area shape="rect" id="Node000005" href="$testOptimizerSetup_8cpp.html#add470e00111eb6b85ec2aa3e032d9634" title=" " alt="" coords="5,14,74,42"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="104,30,76,30,72,26,108,26"/>
-<area shape="rect" id="Node000010" href="$namespacebenchmarkSetup.html#a24fd64793f79d08dd5d16c89ea05f81e" title=" " alt="" coords="371,291,590,319"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="631,306,592,307,590,303,636,304"/>
-<area shape="rect" id="Node000012" href="$classQM_1_1AseQMRunner.html#ac90c651d7b04e11e6396ebcffd518282" title="collect the data from the ASE QM calculation" alt="" coords="368,360,593,388"/>
-<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="641,375,595,377,593,372,646,373"/>
-<area shape="rect" id="Node000013" href="$classQM_1_1AseQMRunner.html#a6193655bf391e71107db881535b8b398" title="run the ASE QM calculation" alt="" coords="135,360,307,388"/>
-<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="350,376,309,377,306,372,355,373"/>
-<area shape="rect" id="Node000016" href="$structout_1_1Frame.html#a2e77871ab83c80f9b4534a27eb25b7c7" title="copy box, per&#45;atom data and the Nose&#45;Hoover chain" alt="" coords="410,507,551,535"/>
-<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="668,522,552,524,550,518,673,520"/>
-<area shape="rect" id="Node000018" href="$testResetKinetics_8cpp.html#abed02e57d51c62e982cac3640e25d6b9" title=" " alt="" coords="454,563,507,591"/>
-<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="637,580,509,580,507,575,641,578"/>
-<area shape="rect" id="Node000019" href="$testResetKinetics_8cpp.html#a7924dbd0fb64d62a3491b7daebfe925e" title=" " alt="" coords="454,615,507,643"/>
-<area shape="poly" id="edge18_Node000017_Node000019" title=" " alt="" coords="637,603,509,627,507,622,641,600"/>
-<area shape="rect" id="Node000022" href="$classengine_1_1MDEngine.html#a9dbec16e825f8e48ade490939cac623f" title="Writes output files." alt="" coords="368,679,593,707"/>
-<area shape="poly" id="edge21_Node000021_Node000022" title=" " alt="" coords="657,699,594,699,593,694,662,698"/>
-<area shape="rect" id="Node000023" href="$classengine_1_1MDEngine.html#a1b12dc16a8437145f083928cbc9a8148" title="Run the simulation for numberOfSteps steps." alt="" coords="137,679,305,707"/>
-<area shape="poly" id="edge22_Node000022_Node000023" title=" " alt="" coords="351,694,306,696,305,690,356,692"/>
-<area shape="rect" id="Node000025" href="$classout_1_1RingPolymerTrajectoryOutput.html#a51571528f43bc63a48e135221034df5d" title="write the charge file for all beads" alt="" coords="382,731,579,775"/>
-<area shape="poly" id="edge24_Node000024_Node000025" title=" " alt="" coords="647,796,572,779,572,773,652,795"/>
-<area shape="rect" id="Node000026" href="$classout_1_1RingPolymerTrajectoryOutput.html#acfc73c2b022ff357e56177e20c89b1ba" title="write the force file for all beads" alt="" coords="382,800,579,845"/>
-<area shape="poly" id="edge25_Node000024_Node000026" title=" " alt="" coords="639,823,580,825,580,820,645,822"/>
-<area shape="rect" id="Node000027" href="$classout_1_1RingPolymerTrajectoryOutput.html#a72d16de4ed53c7d2fcae9981dd57458b" title="write the velocity file for all beads" alt="" coords="382,869,579,914"/>
-<area shape="poly" id="edge26_Node000024_Node000027" title=" " alt="" coords="652,849,573,871,572,866,647,850"/>
-<area shape="rect" id="Node000028" href="$classout_1_1RingPolymerTrajectoryOutput.html#ac79c1b9e202e1e0425f825f55b140d54" title="write the xyz file for all beads" alt="" coords="382,939,579,983"/>
-<area shape="poly" id="edge27_Node000024_Node000028" title=" " alt="" coords="715,853,658,893,594,929,565,941,564,936,592,924,656,889,710,855"/>
+<area shape="rect" id="Node000001" title="Get the number of atoms." alt="" coords="1339,451,1511,495"/>
+<area shape="rect" id="Node000002" href="$namespaceQM_1_1detail.html#a53f4fa978b2f4bd8487ce2a1e14facf7" title="get the atomic numbers of the atoms in the ASE Atoms object" alt="" coords="1067,15,1291,43"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1421,434,1414,356,1395,255,1378,201,1355,149,1326,101,1290,59,1271,46,1271,41,1293,55,1330,98,1360,147,1383,199,1400,253,1419,355,1426,436"/>
+<area shape="rect" id="Node000005" href="$classopt_1_1CentralForceDifferenceHessianBuilder.html#a8cd7aaa8eb74e3dad271922300418064" title="Construct a new Central Force Difference Hessian Builder:: Central Force Difference Hessian Builder o..." alt="" coords="1080,69,1279,114"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1418,434,1406,370,1384,287,1367,244,1346,202,1320,163,1290,128,1275,117,1275,112,1293,124,1325,159,1351,199,1372,242,1389,285,1411,369,1422,436"/>
+<area shape="rect" id="Node000006" href="$classopt_1_1FivePointForceDifferenceHessianBuilder.html#a26e746b256275d7e91fc5725607cb523" title="Construct a new Five Point Force Difference Hessian Builder:: Five Point Force Difference Hessian Bui..." alt="" coords="1073,139,1285,183"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1413,434,1398,383,1374,319,1338,253,1315,224,1290,198,1274,187,1274,181,1293,194,1319,220,1342,251,1379,316,1403,381,1418,436"/>
+<area shape="rect" id="Node000007" href="$classopt_1_1ForwardForceDifferenceHessianBuilder.html#afb91798d1e9f9401c004ecca32eaa65c" title="Construct a new Forward Force Difference Hessian Builder:: Forward Force Difference Hessian Builder o..." alt="" coords="1077,208,1281,253"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1407,436,1389,398,1363,352,1330,306,1290,267,1272,256,1272,250,1293,263,1334,303,1368,349,1394,395,1412,438"/>
+<area shape="rect" id="Node000008" href="$classmolsys_1_1SimulationBox.html#ae0489f2bacf7e95ff3ba726938810192" title="calculate degrees of freedom" alt="" coords="1072,277,1286,322"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1396,438,1351,387,1322,360,1290,337,1268,325,1268,320,1293,332,1325,356,1354,383,1401,439"/>
+<area shape="rect" id="Node000010" href="$classkinetics_1_1ResetKinetics.html#a170999063dbcb29f8b907da1eda13dfb" title="warn once if the total momentum drifts above the threshold" alt="" coords="1094,347,1264,391"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1365,444,1290,410,1250,394,1250,389,1292,405,1370,443"/>
+<area shape="rect" id="Node000017" href="$classQM_1_1AseQMRunner.html#a34118d4ef9785c7696bb0b087043ed04" title="collect the forces from the ASE QM calculation" alt="" coords="1082,420,1276,465"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="1322,461,1277,457,1277,452,1327,460"/>
+<area shape="rect" id="Node000019" href="$structout_1_1Frame.html#aeb5485dcfda463caff97df94c2bac63a" title="copy box and per&#45;atom data from the simulation box" alt="" coords="1109,488,1249,516"/>
+<area shape="poly" id="edge19_Node000001_Node000019" title=" " alt="" coords="1321,486,1250,497,1249,491,1327,484"/>
+<area shape="rect" id="Node000021" href="$classinput_1_1restartFile_1_1RestartFileReader.html#ae3b0fdfbdca8025a885ecaa4b346d2a9" title="Reads a restart file and calls the process function of the corresponding section." alt="" coords="1088,540,1270,585"/>
+<area shape="poly" id="edge21_Node000001_Node000021" title=" " alt="" coords="1355,503,1292,530,1258,542,1256,537,1290,525,1360,501"/>
+<area shape="rect" id="Node000037" href="$classkinetics_1_1ResetKinetics.html#ae4981da19877d7cc2bcdd3e77f09e16f" title="reset the force of the system" alt="" coords="1094,609,1264,654"/>
+<area shape="poly" id="edge37_Node000001_Node000037" title=" " alt="" coords="1397,506,1351,556,1323,579,1293,599,1265,613,1263,608,1290,595,1320,575,1347,552,1393,509"/>
+<area shape="rect" id="Node000040" href="$testSimulationBox_8cpp.html#abcd2e1ba1c9560e639bbc97e26c9830c" title=" " alt="" coords="1145,678,1213,706"/>
+<area shape="poly" id="edge40_Node000001_Node000040" title=" " alt="" coords="1411,508,1392,548,1366,591,1333,633,1293,669,1253,686,1214,693,1213,688,1252,681,1290,664,1329,630,1362,588,1388,546,1407,511"/>
+<area shape="rect" id="Node000041" href="$classopt_1_1Adam.html#ab289f1178e6c26a5c0bddc95e83035d0" title="update the optimizer" alt="" coords="1108,735,1250,763"/>
+<area shape="poly" id="edge41_Node000001_Node000041" title=" " alt="" coords="1415,508,1399,558,1374,615,1339,671,1317,697,1293,719,1273,732,1251,740,1249,735,1271,727,1290,715,1313,693,1334,668,1369,612,1394,556,1412,512"/>
+<area shape="rect" id="Node000047" href="$classengine_1_1EngineOutput.html#ae7134bfca84b18dd8258deebc46a088f" title="write the xyz, velocity, force, charge and restart files of one MD frame, on the writer thread if asy..." alt="" coords="1098,796,1260,841"/>
+<area shape="poly" id="edge47_Node000001_Node000047" title=" " alt="" coords="1419,509,1405,569,1380,639,1344,712,1320,746,1293,776,1261,798,1259,793,1290,772,1316,743,1339,709,1375,637,1400,567,1415,512"/>
+<area shape="rect" id="Node000050" href="$classout_1_1RingPolymerTrajectoryOutput.html#a116f7c9918ac5b1c3855e615dc060424" title="write the header of the beads trajectory file" alt="" coords="1080,977,1278,1022"/>
+<area shape="poly" id="edge50_Node000001_Node000050" title=" " alt="" coords="1417,509,1373,665,1337,761,1294,854,1248,924,1203,979,1200,975,1244,921,1289,852,1332,759,1368,663,1413,513"/>
+<area shape="rect" id="Node000003" href="$classQM_1_1AseQMRunner.html#a9dcc0c5806d0ba94cd8523f3f35edac4" title="build the ASE Atoms object" alt="" coords="803,5,1010,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1049,29,1012,31,1010,26,1054,27"/>
+<area shape="rect" id="Node000004" href="$classQM_1_1AseQMRunner.html#af9d9e66accc0922fcd581f5fcac12677" title="run the ASE QM calculation" alt="" coords="552,120,724,148"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="810,57,795,65,726,94,669,122,666,118,724,89,793,60,815,54"/>
+<area shape="rect" id="Node000009" href="$namespacebenchmarkSetup.html#afed8107efeaa2c9e4c6f9c98b04aade1" title=" " alt="" coords="797,74,1016,102"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1067,268,1065,267,1050,248,1043,228,1041,189,1039,152,1032,134,1017,116,1002,105,1001,99,1021,112,1036,131,1044,151,1046,189,1048,227,1055,245,1069,263,1073,268"/>
+<area shape="rect" id="Node000011" href="$testResetKinetics_8cpp.html#af67bd7a42d974f7555b66192d962a8f0" title=" " alt="" coords="880,126,933,154"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="1077,345,1065,336,1049,315,1042,293,1041,250,1040,208,1033,188,1017,168,998,155,976,147,934,141,932,136,978,142,1001,150,1021,164,1037,185,1045,207,1046,250,1047,292,1054,312,1069,333,1083,345"/>
+<area shape="rect" id="Node000012" href="$testResetKinetics_8cpp.html#af0a9572f5554129ab24a195a2b43ca83" title=" " alt="" coords="880,178,933,206"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="1078,344,1065,336,1053,321,1046,306,1041,276,1036,247,1029,234,1017,220,998,208,976,200,934,194,933,189,977,195,1000,203,1021,216,1034,231,1041,246,1046,275,1051,305,1057,319,1069,332,1083,344"/>
+<area shape="rect" id="Node000013" href="$testResetKinetics_8cpp.html#a95d921941406b3a942570e027692c1b9" title=" " alt="" coords="880,230,933,258"/>
+<area shape="poly" id="edge12_Node000010_Node000013" title=" " alt="" coords="1077,342,1065,336,1049,320,1041,303,1033,287,1017,273,997,262,975,255,934,247,933,242,976,249,999,257,1021,268,1037,284,1046,301,1054,317,1069,332,1082,342"/>
+<area shape="rect" id="Node000014" href="$testResetKinetics_8cpp.html#a143c90300852f4e84691d7ff2b59508d" title=" " alt="" coords="880,282,933,310"/>
+<area shape="poly" id="edge13_Node000010_Node000014" title=" " alt="" coords="1085,342,1018,325,934,304,933,299,1020,320,1091,341"/>
+<area shape="rect" id="Node000015" href="$testResetKinetics_8cpp.html#a635e746d9ab3741d4ca41801ccc9246a" title=" " alt="" coords="880,334,933,362"/>
+<area shape="poly" id="edge14_Node000010_Node000015" title=" " alt="" coords="1076,362,934,352,933,347,1081,360"/>
+<area shape="rect" id="Node000016" href="$testResetKinetics_8cpp.html#ab46de011c8358c9c7e472081ab722e57" title=" " alt="" coords="880,386,933,414"/>
+<area shape="poly" id="edge15_Node000010_Node000016" title=" " alt="" coords="1076,381,934,399,933,394,1081,379"/>
+<area shape="rect" id="Node000018" href="$classQM_1_1AseQMRunner.html#ac90c651d7b04e11e6396ebcffd518282" title="collect the data from the ASE QM calculation" alt="" coords="794,438,1019,466"/>
+<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="1064,447,1020,450,1018,445,1069,445"/>
+<area shape="poly" id="edge18_Node000018_Node000004" title=" " alt="" coords="796,429,792,427,776,409,766,391,760,355,757,317,752,296,743,274,721,237,696,203,653,151,653,146,700,199,726,234,748,272,758,295,762,316,765,354,771,389,780,406,796,423,801,429"/>
+<area shape="rect" id="Node000020" href="$structout_1_1Frame.html#a2e77871ab83c80f9b4534a27eb25b7c7" title="copy box, per&#45;atom data and the Nose&#45;Hoover chain" alt="" coords="836,490,976,518"/>
+<area shape="poly" id="edge20_Node000019_Node000020" title=" " alt="" coords="1091,504,977,506,976,501,1096,502"/>
+<area shape="rect" id="Node000022" href="$namespaceinput_1_1restartFile.html#a9954d237849a8a2dd02328d2c5f8e79b" title="wrapper function to construct a RestartFileReader object and call the read function" alt="" coords="842,541,970,586"/>
+<area shape="poly" id="edge22_Node000021_Node000022" title=" " alt="" coords="1070,564,972,566,970,561,1075,562"/>
+<area shape="rect" id="Node000023" href="$namespacesetup.html#ad7128b8de46c29039879eae69bdbe7be" title="reads all the files needed for the simulation" alt="" coords="576,284,700,312"/>
+<area shape="poly" id="edge23_Node000022_Node000023" title=" " alt="" coords="825,551,808,544,792,531,774,505,766,478,765,452,768,426,770,401,769,376,762,351,744,327,724,313,701,305,700,299,726,308,748,323,766,349,774,375,776,401,773,427,770,452,771,477,778,502,796,527,811,539,830,551"/>
+<area shape="rect" id="Node000028" href="$namespacebenchInputReaders.html#a83d250cbbc9d19bb61dd8f7c7be85754" title=" " alt="" coords="550,336,726,364"/>
+<area shape="poly" id="edge28_Node000022_Node000028" title=" " alt="" coords="825,550,808,543,792,531,777,511,770,492,768,453,765,415,758,397,744,379,726,366,726,361,747,375,763,394,770,414,773,452,775,490,782,509,796,527,811,539,830,550"/>
+<area shape="rect" id="Node000030" href="$testRestartFileReader_8cpp.html#ad281a731d429e84ff55d7d279008ea6d" title="a malformed metadata line makes reading the restart file fail" alt="" coords="604,388,672,416"/>
+<area shape="poly" id="edge30_Node000022_Node000030" title=" " alt="" coords="825,549,792,531,780,518,773,505,767,479,762,454,755,443,744,431,728,421,709,413,674,406,672,401,711,408,730,416,747,427,759,439,767,452,773,478,778,503,785,515,795,527,830,548"/>
+<area shape="rect" id="Node000031" href="$testRestartFileReader_8cpp.html#a42b23714f8fa790463e2f694b93428b1" title="a restart file without metadata leaves the restart version invalid" alt="" coords="604,440,672,468"/>
+<area shape="poly" id="edge31_Node000022_Node000031" title=" " alt="" coords="825,545,792,531,777,519,768,506,759,494,744,483,708,469,673,461,672,455,710,463,747,479,763,491,772,503,781,515,795,527,830,545"/>
+<area shape="rect" id="Node000032" href="$testRestartFileReader_8cpp.html#a1f454760619563634a7e7a9543ce475d" title="the metadata line of a restart file is read into the settings" alt="" coords="604,492,672,520"/>
+<area shape="poly" id="edge32_Node000022_Node000032" title=" " alt="" coords="824,548,673,516,672,511,829,546"/>
+<area shape="rect" id="Node000033" href="$testRestartFileReader_8cpp.html#adfbc630ae1d431fbc9bcafd81f973417" title="test full read restart file function" alt="" coords="604,544,672,572"/>
+<area shape="poly" id="edge33_Node000022_Node000033" title=" " alt="" coords="824,563,673,562,672,556,829,561"/>
+<area shape="rect" id="Node000034" href="$testRestartFileReader_8cpp.html#a2d3c3868355ed1be0b23335707550338" title="a start file without atoms is refused, whatever else it contains" alt="" coords="604,596,672,624"/>
+<area shape="poly" id="edge34_Node000022_Node000034" title=" " alt="" coords="825,579,674,607,672,602,829,576"/>
+<area shape="rect" id="Node000035" href="$testRestartFileReader_8cpp.html#acbe33ac245554d6e6f9bb044a3fb1360" title="tests that reading an MD restart file writes the time step, the starting step count and the number of..." alt="" coords="604,648,672,676"/>
+<area shape="poly" id="edge35_Node000022_Node000035" title=" " alt="" coords="825,589,795,605,771,622,747,638,709,651,674,660,671,655,708,646,744,633,768,617,792,600,830,586"/>
+<area shape="rect" id="Node000036" href="$testRestartFileReader_8cpp.html#a6983f23087adfd9b4d28490487dbe04a" title="tests that reading an optimizer restart file writes the starting step count and the maximum number of..." alt="" coords="604,700,672,728"/>
+<area shape="poly" id="edge36_Node000022_Node000036" title=" " alt="" coords="826,584,795,604,779,625,773,646,765,668,747,690,711,708,673,715,672,710,709,703,744,686,761,666,768,645,775,622,792,600,830,581"/>
+<area shape="rect" id="Node000024" href="$namespacesetup.html#a153b29e264661ea2352c63d5b3f4dd43" title="setup the engine" alt="" coords="292,284,482,312"/>
+<area shape="poly" id="edge24_Node000023_Node000024" title=" " alt="" coords="558,300,484,301,482,296,562,297"/>
+<area shape="rect" id="Node000025" href="$classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="108,284,244,312"/>
+<area shape="poly" id="edge25_Node000024_Node000025" title=" " alt="" coords="275,300,246,301,243,296,279,297"/>
+<area shape="rect" id="Node000026" href="$perfEndToEnd_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,258,60,286"/>
+<area shape="poly" id="edge26_Node000025_Node000026" title=" " alt="" coords="90,284,62,279,59,275,94,281"/>
+<area shape="rect" id="Node000027" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,310,60,338"/>
+<area shape="poly" id="edge27_Node000025_Node000027" title=" " alt="" coords="91,315,62,321,58,317,94,311"/>
+<area shape="rect" id="Node000029" href="$perfInputReadersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="360,336,414,364"/>
+<area shape="poly" id="edge29_Node000028_Node000029" title=" " alt="" coords="532,352,416,353,414,348,537,349"/>
+<area shape="rect" id="Node000038" href="$testResetKinetics_8cpp.html#abed02e57d51c62e982cac3640e25d6b9" title=" " alt="" coords="880,614,933,642"/>
+<area shape="poly" id="edge38_Node000037_Node000038" title=" " alt="" coords="1076,631,934,631,933,625,1082,629"/>
+<area shape="rect" id="Node000039" href="$testResetKinetics_8cpp.html#a7924dbd0fb64d62a3491b7daebfe925e" title=" " alt="" coords="880,666,933,694"/>
+<area shape="poly" id="edge39_Node000037_Node000039" title=" " alt="" coords="1077,650,934,678,932,673,1082,648"/>
+<area shape="rect" id="Node000042" href="$perfAdam_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="879,752,934,780"/>
+<area shape="poly" id="edge42_Node000041_Node000042" title=" " alt="" coords="1090,755,934,767,933,762,1095,754"/>
+<area shape="rect" id="Node000043" href="$namespaceorca__scf.html#a74d4d99db7ec57dda64b57bb5dd35c2e" title=" " alt="" coords="591,752,685,780"/>
+<area shape="poly" id="edge43_Node000042_Node000043" title=" " alt="" coords="861,767,686,769,685,764,866,765"/>
+<area shape="rect" id="Node000044" href="$namespacecheck__orca.html#afe952628a6bfe3d674f7ac3293754592" title=" " alt="" coords="572,804,704,832"/>
+<area shape="poly" id="edge44_Node000042_Node000044" title=" " alt="" coords="861,775,705,808,704,803,866,774"/>
+<area shape="rect" id="Node000045" href="$namespacedftbplus__periodic__stress.html#a07ed8f390b9befa82b257b8a61cc1fde" title=" " alt="" coords="530,856,746,884"/>
+<area shape="poly" id="edge45_Node000042_Node000045" title=" " alt="" coords="861,771,829,781,795,795,781,807,772,820,763,833,747,846,720,858,717,853,744,841,759,830,767,817,777,803,792,791,828,776,866,770"/>
+<area shape="rect" id="Node000046" href="$namespaceorca__rimp2.html#a94539be277941ffe14f0b23057449e20" title=" " alt="" coords="572,908,704,936"/>
+<area shape="poly" id="edge46_Node000042_Node000046" title=" " alt="" coords="861,768,828,778,795,795,784,807,778,819,772,845,767,871,759,885,747,898,727,910,705,918,703,913,725,905,744,894,755,882,762,870,767,844,773,817,780,804,792,791,827,773,866,767"/>
+<area shape="rect" id="Node000048" href="$testEngineOutputFrames_8cpp.html#a91d92522549275d521da6d775dc8460d" title=" " alt="" coords="880,804,933,832"/>
+<area shape="poly" id="edge48_Node000047_Node000048" title=" " alt="" coords="1080,819,934,821,933,816,1085,818"/>
+<area shape="rect" id="Node000049" href="$classengine_1_1MDEngine.html#afb64f0f1f592e5b9133535dfb6531f74" title="Writes output files." alt="" coords="794,856,1018,884"/>
+<area shape="poly" id="edge49_Node000047_Node000049" title=" " alt="" coords="1080,837,983,858,982,853,1086,836"/>
+<area shape="rect" id="Node000051" href="$classout_1_1RingPolymerTrajectoryOutput.html#a51571528f43bc63a48e135221034df5d" title="write the charge file for all beads" alt="" coords="808,908,1005,953"/>
+<area shape="poly" id="edge51_Node000050_Node000051" title=" " alt="" coords="1071,973,997,956,997,951,1076,973"/>
+<area shape="rect" id="Node000052" href="$classout_1_1RingPolymerTrajectoryOutput.html#acfc73c2b022ff357e56177e20c89b1ba" title="write the force file for all beads" alt="" coords="808,977,1005,1022"/>
+<area shape="poly" id="edge52_Node000050_Node000052" title=" " alt="" coords="1062,1000,1005,1002,1005,997,1068,999"/>
+<area shape="rect" id="Node000053" href="$classout_1_1RingPolymerTrajectoryOutput.html#a72d16de4ed53c7d2fcae9981dd57458b" title="write the velocity file for all beads" alt="" coords="808,1047,1005,1091"/>
+<area shape="poly" id="edge53_Node000050_Node000053" title=" " alt="" coords="1076,1026,998,1049,997,1043,1071,1027"/>
+<area shape="rect" id="Node000054" href="$classout_1_1RingPolymerTrajectoryOutput.html#ac79c1b9e202e1e0425f825f55b140d54" title="write the xyz file for all beads" alt="" coords="808,1116,1005,1161"/>
+<area shape="poly" id="edge54_Node000050_Node000054" title=" " alt="" coords="1139,1031,1083,1071,1020,1106,991,1118,990,1113,1018,1101,1080,1066,1134,1032"/>
 </map>

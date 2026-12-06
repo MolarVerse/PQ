@@ -1,0 +1,7 @@
+<map id="out::hdf5::createStringType" name="out::hdf5::createStringType">
+<area shape="rect" id="Node000001" title="variable&#45;length UTF&#45;8 string type, read as str by h5py" alt="" coords="5,32,202,60"/>
+<area shape="rect" id="Node000002" href="$namespaceout_1_1hdf5.html#ad4409cf62840afecf15cf69f011c8f7e" title="throw if an HDF5 call returned an error status" alt="" coords="268,5,394,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,32,255,28,250,29,203,37"/>
+<area shape="rect" id="Node000003" href="$classout_1_1hdf5_1_1Handle.html#a98f299139d38c28b928b3a62dac058bc" title="the HDF5 identifier" alt="" coords="250,57,412,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="202,54,237,60,232,61,202,59"/>
+</map>

@@ -1,24 +1,15 @@
 <map id="setup::QMSetup" name="setup::QMSetup">
-<area shape="rect" id="Node000001" title="Setup QM." alt="" coords="518,827,734,989"/>
-<area shape="rect" id="Node000002" href="$classengine_1_1QMCapableEngine.html" title="Mixin class providing QM functionality to engines." alt="" coords="30,615,212,754"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,751,114,779,125,801,149,821,185,838,229,853,281,865,393,884,504,898,499,899,393,889,280,870,228,858,183,843,146,825,121,805,109,781,107,756"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="49,452,194,542"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="122,539,124,598,119,597,121,544"/>
-<area shape="rect" id="Node000004" href="$classQM_1_1QMRunner.html" title="base class for different qm engines" alt="" coords="42,151,201,379"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="121,377,124,436,119,435,121,382"/>
+<area shape="rect" id="Node000001" title="Setup QM." alt="" coords="142,827,286,966"/>
+<area shape="rect" id="Node000002" href="$classengine_1_1QMCapableEngine.html" title="Mixin class providing QM functionality to engines." alt="" coords="29,615,211,754"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,751,146,802,151,813,145,812,141,804,127,756"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="48,452,192,542"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="120,539,122,598,117,597,119,544"/>
+<area shape="rect" id="Node000004" href="$classQM_1_1QMRunner.html" title="base class for different qm engines" alt="" coords="40,151,199,379"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="120,377,122,436,117,435,120,382"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="5,5,85,78"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="42,75,45,102,49,126,52,134,46,135,44,127,40,102,42,80"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="150,5,324,78"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="253,74,264,101,280,182,282,264,282,685,288,723,303,757,326,786,355,811,390,833,427,851,505,881,500,881,425,856,387,837,352,815,322,789,298,759,283,725,277,686,277,264,275,182,259,102,253,80"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="187,80,169,103,152,136,147,134,165,100,189,75"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="317,648,504,720"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="439,717,514,801,527,816,522,815,510,805,438,723"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="529,648,724,720"/>
-<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="628,718,629,812,624,809,625,722"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="749,648,928,720"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="816,719,785,763,748,805,735,818,733,813,745,801,781,759,812,722"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="952,648,1127,720"/>
-<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="998,719,939,764,873,805,813,836,751,863,749,858,810,831,871,801,936,760,993,722"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="1151,648,1380,720"/>
-<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="1208,720,1141,756,1041,797,938,832,752,882,750,877,937,827,1039,792,1139,752,1203,721"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="57,75,79,134,74,135,57,80"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="108,5,283,78"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="183,80,167,135,162,134,185,75"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="234,648,387,720"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="307,718,299,761,284,804,278,814,274,811,279,802,294,760,304,722"/>
 </map>

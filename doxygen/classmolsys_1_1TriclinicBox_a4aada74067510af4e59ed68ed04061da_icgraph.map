@@ -1,7 +1,0 @@
-<map id="molsys::TriclinicBox::_cosGamma" name="molsys::TriclinicBox::_cosGamma">
-<area shape="rect" id="Node000001" title="calculate cos of gamma" alt="" coords="289,36,439,81"/>
-<area shape="rect" id="Node000002" href="$classmolsys_1_1TriclinicBox.html#ab073618163fc9ab0647647d482a449a3" title="Calculate the rotation matrix." alt="" coords="5,5,241,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="271,47,241,45,241,40,276,47"/>
-<area shape="rect" id="Node000003" href="$structTestTriclinicBox.html#a5f6948bf1dc92b5fb8c09632bc8d0c03" title=" " alt="" coords="21,74,225,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="276,69,225,78,225,73,271,70"/>
-</map>

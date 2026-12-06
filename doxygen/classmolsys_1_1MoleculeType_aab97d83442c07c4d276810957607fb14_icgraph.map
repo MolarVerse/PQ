@@ -1,54 +1,64 @@
 <map id="molsys::MoleculeType::getInternalAtomType" name="molsys::MoleculeType::getInternalAtomType">
-<area shape="rect" id="Node000001" title="get the internal atom type of an atom" alt="" coords="1696,402,1861,447"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1molDescriptor_1_1MoldescriptorReader.html#a5b19fbaab30cb8c795c42bb110ba8565" title="convert external to internal atom types" alt="" coords="1440,282,1644,361"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1709,395,1634,364,1635,359,1714,396"/>
-<area shape="rect" id="Node000021" href="$classinput_1_1guffdat_1_1GuffDatReader.html#aefc4bd9acdb570b516dfe4ad689f54f8" title="parses a line from the guff.dat file" alt="" coords="1436,445,1648,490"/>
-<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="1683,442,1649,451,1648,445,1678,443"/>
-<area shape="rect" id="Node000003" href="$classinput_1_1molDescriptor_1_1MoldescriptorReader.html#a522982c6c3b2a68d36a37ad66db3f8ec" title="process molecule in moldescriptor file" alt="" coords="1199,271,1364,333"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1422,313,1364,311,1364,305,1428,313"/>
-<area shape="rect" id="Node000004" href="$classinput_1_1molDescriptor_1_1MoldescriptorReader.html#ab208caefa91969057370734e127646b5" title="read moldescriptor file" alt="" coords="926,265,1127,310"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1181,297,1128,296,1127,290,1186,296"/>
-<area shape="rect" id="Node000005" href="$namespaceinput_1_1molDescriptor.html#a37d86ab1a1c0a46847e55180c09ae352" title="wrapper to construct MoldescriptorReader and read moldescriptor file" alt="" coords="713,74,868,119"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="997,252,946,193,912,162,877,133,857,122,857,117,879,129,916,158,950,190,1003,253"/>
-<area shape="rect" id="Node000014" href="$namespacebenchInputReaders.html#a2b22fa7b51c3adbf281069cdc81de4e1" title=" " alt="" coords="703,143,878,170"/>
-<area shape="poly" id="edge13_Node000004_Node000014" title=" " alt="" coords="984,255,935,220,877,186,848,174,847,168,879,181,938,216,990,255"/>
+<area shape="rect" id="Node000001" title="get the internal atom type of an atom" alt="" coords="1696,626,1861,671"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1molDescriptor_1_1MoldescriptorReader.html#a5b19fbaab30cb8c795c42bb110ba8565" title="convert external to internal atom types" alt="" coords="1440,429,1644,508"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1733,616,1594,511,1596,506,1738,617"/>
+<area shape="rect" id="Node000026" href="$classinput_1_1guffdat_1_1GuffDatReader.html#aefc4bd9acdb570b516dfe4ad689f54f8" title="parses a line from the guff.dat file" alt="" coords="1436,669,1648,714"/>
+<area shape="poly" id="edge25_Node000001_Node000026" title=" " alt="" coords="1683,666,1649,675,1648,669,1678,667"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1molDescriptor_1_1MoldescriptorReader.html#aba6192f1dc70fd2232dc0a6ee21a342c" title="process molecule in moldescriptor file" alt="" coords="1199,403,1364,465"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1422,453,1364,447,1364,442,1428,453"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1molDescriptor_1_1MoldescriptorReader.html#a88e71289fd1bdd65782ddcdbab05b076" title="read moldescriptor file" alt="" coords="926,394,1127,439"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1181,428,1128,426,1127,421,1186,427"/>
+<area shape="rect" id="Node000005" href="$namespaceinput_1_1molDescriptor.html#a228748e17a6b6b72de8b41f38e694633" title="wrapper to construct MoldescriptorReader and read moldescriptor file" alt="" coords="713,74,868,119"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1013,378,995,326,966,260,927,192,903,161,876,133,862,122,862,117,880,129,907,158,931,189,971,258,1000,324,1018,380"/>
+<area shape="rect" id="Node000014" href="$namespacebenchInputReaders.html#a83d250cbbc9d19bb61dd8f7c7be85754" title=" " alt="" coords="703,143,878,170"/>
+<area shape="poly" id="edge13_Node000004_Node000014" title=" " alt="" coords="1009,379,989,336,960,283,923,230,876,185,857,174,856,168,880,181,927,227,965,280,994,334,1014,381"/>
 <area shape="rect" id="Node000016" href="$testMoldescriptorReader_8cpp.html#a969bc5cfc7edc4ca46bf6e5b89ae6748" title="tests if line entry has at least 2 elements" alt="" coords="756,195,824,222"/>
-<area shape="poly" id="edge15_Node000004_Node000016" title=" " alt="" coords="945,259,877,238,825,221,825,216,879,233,950,259"/>
+<area shape="poly" id="edge15_Node000004_Node000016" title=" " alt="" coords="1003,381,952,309,917,270,877,237,851,225,825,217,824,211,853,220,879,233,920,266,956,306,1008,382"/>
 <area shape="rect" id="Node000017" href="$testMoldescriptorReader_8cpp.html#a91c781b3809f934e0588468f91f9d8bf" title="tests number of entries for molecule section in moldescriptor" alt="" coords="756,247,824,274"/>
-<area shape="poly" id="edge16_Node000004_Node000017" title=" " alt="" coords="908,275,825,267,825,262,913,274"/>
+<area shape="poly" id="edge16_Node000004_Node000017" title=" " alt="" coords="992,383,941,336,910,311,877,290,851,278,825,270,825,265,852,273,879,285,913,307,945,332,998,383"/>
 <area shape="rect" id="Node000018" href="$testMoldescriptorReader_8cpp.html#a2a2fe3320189f394eb8cc6742c94ff64" title="test reading of moldescriptor.dat" alt="" coords="756,299,824,326"/>
-<area shape="poly" id="edge17_Node000004_Node000018" title=" " alt="" coords="908,300,826,311,824,306,913,299"/>
+<area shape="poly" id="edge17_Node000004_Node000018" title=" " alt="" coords="971,387,877,342,825,324,825,319,879,337,976,386"/>
 <area shape="rect" id="Node000019" href="$testMoldescriptorReader_8cpp.html#a9110fdd090e8bc7e31d3aaac7f2ecb47" title="tests if there are to many atoms per moltype" alt="" coords="756,351,824,378"/>
-<area shape="poly" id="edge18_Node000004_Node000019" title=" " alt="" coords="944,316,879,340,826,357,824,352,877,335,949,314"/>
-<area shape="rect" id="Node000020" href="$testRestartFileReader_8cpp.html#adfbc630ae1d431fbc9bcafd81f973417" title="test full read restart file function" alt="" coords="756,403,824,430"/>
-<area shape="poly" id="edge19_Node000004_Node000020" title=" " alt="" coords="989,318,938,358,879,392,826,411,824,406,877,387,935,354,984,321"/>
-<area shape="rect" id="Node000006" href="$namespacesetup.html#afb4fb0d7907525c8cfa2b33d8affe25a" title="reads all the files needed for the simulation" alt="" coords="530,5,655,33"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="714,69,630,36,630,31,719,67"/>
+<area shape="poly" id="edge18_Node000004_Node000019" title=" " alt="" coords="908,392,825,375,825,369,913,390"/>
+<area shape="rect" id="Node000020" href="$testRestartFileReader_8cpp.html#ad281a731d429e84ff55d7d279008ea6d" title="a malformed metadata line makes reading the restart file fail" alt="" coords="756,403,824,430"/>
+<area shape="poly" id="edge19_Node000004_Node000020" title=" " alt="" coords="908,417,826,419,824,414,913,416"/>
+<area shape="rect" id="Node000021" href="$testRestartFileReader_8cpp.html#a42b23714f8fa790463e2f694b93428b1" title="a restart file without metadata leaves the restart version invalid" alt="" coords="756,455,824,482"/>
+<area shape="poly" id="edge20_Node000004_Node000021" title=" " alt="" coords="908,443,826,464,824,459,913,441"/>
+<area shape="rect" id="Node000022" href="$testRestartFileReader_8cpp.html#a1f454760619563634a7e7a9543ce475d" title="the metadata line of a restart file is read into the settings" alt="" coords="756,507,824,534"/>
+<area shape="poly" id="edge21_Node000004_Node000022" title=" " alt="" coords="976,446,879,496,826,514,824,509,877,491,971,448"/>
+<area shape="rect" id="Node000023" href="$testRestartFileReader_8cpp.html#adfbc630ae1d431fbc9bcafd81f973417" title="test full read restart file function" alt="" coords="756,559,824,586"/>
+<area shape="poly" id="edge22_Node000004_Node000023" title=" " alt="" coords="997,449,945,501,913,526,879,548,852,560,826,568,824,563,851,555,877,543,910,522,941,497,993,452"/>
+<area shape="rect" id="Node000024" href="$testRestartFileReader_8cpp.html#acbe33ac245554d6e6f9bb044a3fb1360" title="tests that reading an MD restart file writes the time step, the starting step count and the number of..." alt="" coords="756,611,824,638"/>
+<area shape="poly" id="edge23_Node000004_Node000024" title=" " alt="" coords="1008,450,956,527,920,567,879,600,853,613,826,622,824,616,851,608,877,596,917,563,952,524,1003,453"/>
+<area shape="rect" id="Node000025" href="$testRestartFileReader_8cpp.html#a6983f23087adfd9b4d28490487dbe04a" title="tests that reading an optimizer restart file writes the starting step count and the maximum number of..." alt="" coords="756,663,824,690"/>
+<area shape="poly" id="edge24_Node000004_Node000025" title=" " alt="" coords="1014,451,994,499,965,553,927,606,880,652,853,666,826,674,824,669,851,661,876,648,923,603,960,550,989,497,1010,455"/>
+<area shape="rect" id="Node000006" href="$namespacesetup.html#ad7128b8de46c29039879eae69bdbe7be" title="reads all the files needed for the simulation" alt="" coords="530,5,655,33"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="714,69,630,36,629,31,719,67"/>
 <area shape="rect" id="Node000011" href="$testMoldescriptorReader_8cpp.html#a6db341149231cf584ab954b8db613751" title="tests if non coulombic force field is activated but no global can der Waals parameter given" alt="" coords="558,57,627,85"/>
 <area shape="poly" id="edge10_Node000005_Node000011" title=" " alt="" coords="695,86,628,78,626,73,700,84"/>
 <area shape="rect" id="Node000012" href="$testMoldescriptorReader_8cpp.html#a13aadd66e4fe1a9c111a8d622d1f411f" title="tests the optional QM reference energy line of a molecule" alt="" coords="558,109,627,137"/>
-<area shape="poly" id="edge11_Node000005_Node000012" title=" " alt="" coords="695,110,628,121,626,116,700,108"/>
+<area shape="poly" id="edge11_Node000005_Node000012" title=" " alt="" coords="696,110,628,121,626,116,700,108"/>
 <area shape="rect" id="Node000013" href="$testMoldescriptorReader_8cpp.html#ab8a9487e27dca72252c84a9f3640d235" title="test reading of special types" alt="" coords="558,161,627,189"/>
-<area shape="poly" id="edge12_Node000005_Node000013" title=" " alt="" coords="716,126,704,134,628,164,626,159,702,129,720,124"/>
-<area shape="rect" id="Node000007" href="$namespacesetup.html#ace373bc8dbf231fe39d4c21a1e0d4e26" title="setup the engine" alt="" coords="292,243,482,270"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="535,42,532,48,484,98,445,153,415,205,397,244,392,241,411,203,440,150,480,94,529,44,539,39"/>
-<area shape="rect" id="Node000008" href="$classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="108,243,244,270"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="275,258,246,259,243,254,279,255"/>
-<area shape="rect" id="Node000009" href="$perfEndToEnd_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,216,60,244"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="90,243,62,237,59,233,94,239"/>
-<area shape="rect" id="Node000010" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,268,60,296"/>
-<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="90,273,62,279,58,275,94,269"/>
+<area shape="poly" id="edge12_Node000005_Node000013" title=" " alt="" coords="716,126,704,134,629,164,626,159,702,129,720,123"/>
+<area shape="rect" id="Node000007" href="$namespacesetup.html#a153b29e264661ea2352c63d5b3f4dd43" title="setup the engine" alt="" coords="292,372,482,400"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="533,44,532,48,499,88,471,133,448,180,430,227,405,314,393,372,388,370,400,312,425,226,443,178,466,130,495,85,528,44,536,40"/>
+<area shape="rect" id="Node000008" href="$classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="108,372,244,400"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="275,387,246,388,243,384,279,384"/>
+<area shape="rect" id="Node000009" href="$perfEndToEnd_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,345,60,373"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="90,372,62,366,59,362,94,369"/>
+<area shape="rect" id="Node000010" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,397,60,425"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="91,403,62,408,58,404,94,399"/>
 <area shape="rect" id="Node000015" href="$perfInputReadersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="565,213,620,241"/>
-<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="723,177,704,186,621,218,619,213,702,181,728,174"/>
-<area shape="rect" id="Node000022" href="$classinput_1_1guffdat_1_1GuffDatReader.html#af82daebbb2e11e30c85f2ed88d19ef36" title="reads the guff.dat file" alt="" coords="1175,466,1388,511"/>
-<area shape="poly" id="edge21_Node000021_Node000022" title=" " alt="" coords="1418,477,1388,482,1388,477,1423,477"/>
-<area shape="rect" id="Node000023" href="$namespaceinput_1_1guffdat.html#a06c3126a46b9729b8a7e81d7fa1e21cb" title="Construct a new Guff Dat Reader:: Guff Dat Reader object." alt="" coords="929,504,1124,532"/>
-<area shape="poly" id="edge22_Node000022_Node000023" title=" " alt="" coords="1162,502,1125,509,1124,504,1157,503"/>
-<area shape="poly" id="edge23_Node000023_Node000007" title=" " alt="" coords="935,500,805,474,702,444,612,402,527,354,408,274,408,268,530,349,614,397,704,439,807,469,941,500"/>
-<area shape="rect" id="Node000024" href="$testGuffDatReader_8cpp.html#ae0485960e13529eb6a1a10c3b7152098" title="readGuffdat function testing" alt="" coords="756,504,824,532"/>
-<area shape="poly" id="edge24_Node000023_Node000024" title=" " alt="" coords="911,518,825,520,825,515,916,518"/>
-<area shape="rect" id="Node000025" href="$testGuffDatReader_8cpp.html#a06b0f294d1aa10fa96a6e60f62cc5037" title=" " alt="" coords="756,556,824,584"/>
-<area shape="poly" id="edge25_Node000023_Node000025" title=" " alt="" coords="948,535,825,565,824,560,943,536"/>
-<area shape="rect" id="Node000026" href="$testGuffDatReader_8cpp.html#a0a56c765263e849c5a5e62c37a6ee88e" title=" " alt="" coords="756,608,824,636"/>
-<area shape="poly" id="edge26_Node000023_Node000026" title=" " alt="" coords="991,539,938,570,879,598,825,616,824,610,877,593,935,565,986,540"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="723,177,704,186,621,218,619,214,702,181,728,174"/>
+<area shape="rect" id="Node000027" href="$classinput_1_1guffdat_1_1GuffDatReader.html#af82daebbb2e11e30c85f2ed88d19ef36" title="reads the guff.dat file" alt="" coords="1175,686,1388,731"/>
+<area shape="poly" id="edge26_Node000026_Node000027" title=" " alt="" coords="1418,700,1388,704,1388,699,1423,699"/>
+<area shape="rect" id="Node000028" href="$namespaceinput_1_1guffdat.html#a06c3126a46b9729b8a7e81d7fa1e21cb" title="Construct a new Guff Dat Reader:: Guff Dat Reader object." alt="" coords="929,764,1124,792"/>
+<area shape="poly" id="edge27_Node000027_Node000028" title=" " alt="" coords="1185,735,1081,766,1080,761,1179,736"/>
+<area shape="poly" id="edge28_Node000028_Node000007" title=" " alt="" coords="923,761,798,736,741,720,701,704,647,670,597,629,549,586,507,541,438,459,398,403,399,398,442,455,511,537,553,582,600,625,651,665,704,699,743,715,799,731,929,761"/>
+<area shape="rect" id="Node000029" href="$testGuffDatReader_8cpp.html#ae0485960e13529eb6a1a10c3b7152098" title="readGuffdat function testing" alt="" coords="756,764,824,792"/>
+<area shape="poly" id="edge29_Node000028_Node000029" title=" " alt="" coords="911,778,825,780,825,775,916,778"/>
+<area shape="rect" id="Node000030" href="$testGuffDatReader_8cpp.html#a06b0f294d1aa10fa96a6e60f62cc5037" title=" " alt="" coords="756,816,824,844"/>
+<area shape="poly" id="edge30_Node000028_Node000030" title=" " alt="" coords="948,795,825,825,824,820,943,796"/>
+<area shape="rect" id="Node000031" href="$testGuffDatReader_8cpp.html#a0a56c765263e849c5a5e62c37a6ee88e" title=" " alt="" coords="756,868,824,896"/>
+<area shape="poly" id="edge31_Node000028_Node000031" title=" " alt="" coords="991,799,938,830,879,858,825,876,824,870,877,853,935,825,986,800"/>
 </map>

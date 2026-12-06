@@ -10,7 +10,7 @@
 <area shape="poly" id="edge17_Node000002_Node000008" title=" " alt="" coords="475,256,814,273,810,276,476,261"/>
 <area shape="rect" id="Node000009" href="$classinput_1_1mShake_1_1MShakeReader.html#a9ed522769a7b95f77c9658ae5b870a37" title="processes comment line" alt="" coords="523,337,742,382"/>
 <area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="424,273,563,330,558,332,423,279"/>
-<area shape="rect" id="Node000004" href="$classmolsys_1_1MoleculeType.html#aa60e195262b62b4e1ffa8e90ee9506a8" title="get the atom names of the molecule" alt="" coords="817,5,982,50"/>
+<area shape="rect" id="Node000004" href="$classmolsys_1_1MoleculeType.html#abb36c216361531de3a6e52ac828f0fda" title="get the atom names of the molecule" alt="" coords="817,5,982,50"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="661,143,718,101,789,60,806,55,802,57,792,65,721,106,664,147"/>
 <area shape="rect" id="Node000005" href="$classconstraints_1_1MShakeReference.html#a2edd271ffa16991a55d1c2fb3ff48c86" title="get the molecule type" alt="" coords="790,75,1009,119"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="719,142,800,123,795,125,721,147"/>

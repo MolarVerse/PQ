@@ -1,0 +1,9 @@
+<map id="Lifecycle" name="Lifecycle">
+<area shape="rect" id="Node000001" title="Represents the lifecycle of a configuration key, including its deprecation and removal information." alt="" coords="109,312,186,406"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,144,133,216"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="63,213,64,251,73,287,84,305,99,322,94,323,79,308,68,289,59,252,62,219"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="170,144,283,216"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="222,214,213,252,200,289,194,299,190,295,195,287,208,250,219,218"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="149,5,304,95"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="228,107,229,145,224,143,225,112"/>
+</map>

@@ -260,8 +260,10 @@ The Debug builds use the strict warning set with <code class="docutils literal n
 <code class="docutils literal notranslate"><span class="pre">benchmarks/perf</span></code> and Google Benchmark sources, so that they are held to the same warnings.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">benchmark</span></code>: runs the Google Benchmark suite as a smoke test.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">build-static-lto</span></code>: a static build with link-time optimisation. Its tests only run in the nightly run, which
-builds <code class="docutils literal notranslate"><span class="pre">main</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">static-singularity-build</span></code>: only in the nightly and manual runs.</p></li>
+builds <code class="docutils literal notranslate"><span class="pre">main</span></code>, and on pull requests into <code class="docutils literal notranslate"><span class="pre">main</span></code> (release and hotfix pull requests), so that a release is
+tested in a static build before it reaches <code class="docutils literal notranslate"><span class="pre">main</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">static-singularity-build</span></code>: a static Singularity build with tests; runs in the nightly and manual runs and on
+pull requests into <code class="docutils literal notranslate"><span class="pre">main</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mpi-build</span></code>: builds with MPI and runs the tests.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">python-bindings</span></code>: builds <code class="docutils literal notranslate"><span class="pre">PQ</span></code> with <code class="docutils literal notranslate"><span class="pre">BUILD_WITH_PYTHON_BINDINGS=ON</span></code> and runs the <code class="docutils literal notranslate"><span class="pre">testPQCli</span></code> test, which
 compares the capabilities that <code class="docutils literal notranslate"><span class="pre">PQ</span></code> reports with the configuration.</p></li>
@@ -362,6 +364,17 @@ $<span class="w"> </span>python3<span class="w"> </span>scripts/perf_timing.py<s
 <p>Comparing a build with a copy of itself is the way to see the noise of a machine: it must report no regression, and a
 benchmark the script cannot judge shows up as noisy. If the check ever fails without a change of yours, run the
 benchmark again in the job log; to only report, add <code class="docutils literal notranslate"><span class="pre">--report-only</span></code> to the step in <code class="docutils literal notranslate"><span class="pre">perf.yml</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">scripts/perf_local.py</span></code> builds your working tree and a base commit (by default the merge base with <code class="docutils literal notranslate"><span class="pre">origin/dev</span></code>) and runs both
+tools above on them, so a regression is seen before the pull request, not in it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>scripts/perf_local.py<span class="w"> </span>--only<span class="w"> </span>interWater<span class="w"> </span>--counts-only<span class="w">    </span><span class="c1"># the quick loop while you work</span>
+$<span class="w"> </span>scripts/perf_local.py<span class="w">                                    </span><span class="c1"># counts and timing of everything</span>
+$<span class="w"> </span>scripts/perf_local.py<span class="w"> </span>--base<span class="w"> </span>HEAD<span class="w">                        </span><span class="c1"># what did my uncommitted change do?</span>
+</pre></div>
+</div>
+<p>The base is built from git, once per commit, and its counts are cached in <code class="docutils literal notranslate"><span class="pre">build-perf-local/</span></code>. The tool pins the timing to the
+least busy CPU core and warns about conditions that make timings noisy. See <code class="docutils literal notranslate"><span class="pre">benchmarks/README.md</span></code> for the options.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--suite</span> <span class="pre">scenarios</span></code> (or <code class="docutils literal notranslate"><span class="pre">all</span></code>) also runs whole <code class="docutils literal notranslate"><span class="pre">PQ</span></code> programs on the examples and integration test inputs listed in
+<code class="docutils literal notranslate"><span class="pre">benchmarks/scenarios.json</span></code>, compared with the base by instruction counts (1 % threshold) and paired CPU time. CI does not run these.</p>
 </section>
 <section id="caches-and-speed">
 <h2>Caches and speed<a class="headerlink" href="#caches-and-speed" title="Link to this heading"></a></h2>

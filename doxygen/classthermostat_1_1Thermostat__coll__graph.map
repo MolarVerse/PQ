@@ -1,9 +1,5 @@
 <map id="thermostat::Thermostat" name="thermostat::Thermostat">
-<area shape="rect" id="Node000001" title="Thermostat is a base class for all thermostats." alt="" coords="236,207,452,525"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,215,112"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,109,199,181,228,219,223,220,195,185,145,114"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="239,5,448,112"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="345,109,346,191,341,190,342,114"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="506,22,554,95"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="528,92,520,138,503,184,464,246,460,242,498,182,515,137,525,97"/>
+<area shape="rect" id="Node000001" title="Thermostat is a base class for all thermostats." alt="" coords="5,185,221,436"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="37,5,190,112"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,109,116,168,111,168,113,114"/>
 </map>

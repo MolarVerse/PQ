@@ -1,5 +1,9 @@
 <map id="TEST_F" name="TEST_F">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,14,74,42"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1InputFileParser.html#a16ec3fef193ab16777e2c5f5e3ea17e8" title="get the keyword function map" alt="" coords="122,5,286,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,25,109,27,103,28,75,30"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,40,74,68"/>
+<area shape="rect" id="Node000002" href="$classConvSettings.html#a34bf158ca01919fb063b01462d0280df" title="get use energy convergence" alt="" coords="122,14,361,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,47,119,43,114,46,75,52"/>
+<area shape="rect" id="Node000004" href="$testInputFileReader_8hpp.html#a989910eca47fa58ed49f441bc89ec122" title="the keywords of an input file parser with their parse functions" alt="" coords="185,66,298,94"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="74,56,171,68,168,73,74,61"/>
+<area shape="rect" id="Node000003" href="$classConvSettings.html#ae02e101a619b8a565cd2bb221b02944f" title="check if any convergence threshold was explicitly set by the user" alt="" coords="409,5,640,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="361,25,396,27,391,28,361,30"/>
 </map>

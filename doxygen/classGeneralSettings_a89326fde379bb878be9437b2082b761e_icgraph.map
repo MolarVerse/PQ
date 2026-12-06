@@ -1,0 +1,45 @@
+<map id="GeneralSettings::setJobtypeByUser" name="GeneralSettings::setJobtypeByUser">
+<area shape="rect" id="Node000001" title="sets the jobtype to enum in settings" alt="" coords="336,440,538,484"/>
+<area shape="rect" id="Node000002" href="$namespacebenchInputReaders.html#a83d250cbbc9d19bb61dd8f7c7be85754" title=" " alt="" coords="110,5,286,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="431,423,421,346,397,244,378,191,354,139,323,90,286,48,271,36,269,31,290,44,328,87,359,136,383,189,402,243,426,345,436,425"/>
+<area shape="rect" id="Node000004" href="$namespacebenchOutputWriters.html#af5c57e4e0d134d416e5335ea8e02b468" title=" " alt="" coords="108,57,288,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="429,424,416,355,390,268,371,222,348,177,320,136,286,100,270,88,269,83,290,96,324,133,352,175,376,220,395,266,421,354,434,425"/>
+<area shape="rect" id="Node000006" href="$namespacebenchQMRunner.html#a52a029580e98ba146ca8c7a4c29f0ac6" title=" " alt="" coords="119,109,276,137"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="426,424,410,365,383,291,364,253,342,216,316,182,286,152,269,140,268,135,290,148,320,178,346,213,369,251,387,289,415,364,431,425"/>
+<area shape="rect" id="Node000008" href="$testWaterModels_8cpp.html#aa8d9e4a500f26a153480717ed26c2311" title=" " alt="" coords="171,161,224,189"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="422,424,403,375,375,315,336,255,312,228,286,204,256,188,226,180,224,175,258,183,290,200,316,224,340,252,379,313,408,373,427,425"/>
+<area shape="rect" id="Node000009" href="$testWaterModels_8cpp.html#a5eb7cb8c232608ccbf38fd3f31cff889" title=" " alt="" coords="171,213,224,241"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="417,426,396,387,367,341,330,295,287,256,256,241,226,233,224,228,257,236,289,252,334,291,371,338,401,385,422,426"/>
+<area shape="rect" id="Node000010" href="$testQMSetup_8cpp.html#a6bf1e0efafea3b7125043e2c9ca94645" title=" " alt="" coords="171,265,224,293"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="409,427,357,367,324,335,287,308,255,294,226,286,224,281,257,289,289,304,327,331,361,363,414,427"/>
+<area shape="rect" id="Node000011" href="$testQMSetup_8cpp.html#ade72ba39a7b2972913cc838febc6199e" title=" " alt="" coords="171,317,224,345"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="395,430,345,395,287,360,255,348,226,339,224,334,256,343,289,355,348,390,400,429"/>
+<area shape="rect" id="Node000012" href="$testQMSetup_8cpp.html#a89274ac41ef6c1315c9b91aec30d25d7" title=" " alt="" coords="171,369,224,397"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="356,435,287,412,226,393,224,388,289,407,361,433"/>
+<area shape="rect" id="Node000013" href="$testSettings_8cpp.html#a8b049db15a4d6f968021f30fcf9ff14c" title=" " alt="" coords="171,421,224,449"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="318,450,226,441,224,436,323,447"/>
+<area shape="rect" id="Node000014" href="$testSettings_8cpp.html#afea9c62f2c3ad99ae2d820bd542b930c" title=" " alt="" coords="171,473,224,501"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="319,476,226,487,224,482,323,472"/>
+<area shape="rect" id="Node000015" href="$testSettings_8cpp.html#a6051b9c3ab6fd7339d86fc8d73a54e81" title=" " alt="" coords="171,525,224,553"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="354,491,289,515,226,534,223,530,287,510,358,488"/>
+<area shape="rect" id="Node000016" href="$testSettings_8cpp.html#aecf6ecf07e33b9c1e526847b9e959a69" title=" " alt="" coords="171,577,224,605"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="395,496,348,533,289,567,256,580,226,588,223,584,255,575,287,562,345,528,399,492"/>
+<area shape="rect" id="Node000017" href="$testSettings_8cpp.html#a1405a0ff7ae071fd1a61c0b16009e0bf" title=" " alt="" coords="171,629,224,657"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="413,494,361,560,327,591,289,619,257,633,226,641,224,637,255,628,287,614,324,587,357,556,410,498"/>
+<area shape="rect" id="Node000018" href="$testSettings_8cpp.html#a9934fa6887d64612cf5425a129f0add0" title=" " alt="" coords="171,681,224,709"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="421,496,400,539,371,585,334,631,289,671,257,687,226,694,224,690,256,682,287,666,330,628,366,582,396,537,418,500"/>
+<area shape="rect" id="Node000019" href="$testSettings_8cpp.html#a384a2d8d8282559712fb5cf746a3d787" title=" " alt="" coords="171,733,224,761"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="426,497,408,550,379,610,340,671,316,698,290,723,258,739,226,747,224,742,256,734,286,718,312,695,336,667,374,608,403,548,423,501"/>
+<area shape="rect" id="Node000020" href="$testSettings_8cpp.html#aafe2a4d26d19eb8c7cb55b44cab68da0" title=" " alt="" coords="171,785,224,813"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="430,497,415,560,387,634,346,709,320,744,290,775,258,792,226,800,224,795,256,787,286,770,316,741,342,706,382,631,410,558,427,501"/>
+<area shape="rect" id="Node000021" href="$testSettings_8cpp.html#a12829e35b1ddcd1d4f5bd0db485335da" title=" " alt="" coords="171,837,224,865"/>
+<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="433,498,420,570,395,657,376,703,352,748,324,790,290,827,258,844,226,852,224,847,256,839,286,822,320,786,348,745,371,701,390,656,415,569,430,502"/>
+<area shape="rect" id="Node000022" href="$testGuffDatReader_8cpp.html#ad203f8e4df567a60932accbeb8436138" title="tests the isNeeded function" alt="" coords="164,889,232,917"/>
+<area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="435,497,426,578,402,680,383,734,358,786,328,835,290,879,263,895,233,903,232,898,260,890,286,874,323,832,354,784,378,732,397,678,421,577,432,502"/>
+<area shape="rect" id="Node000003" href="$perfInputReadersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="93,21,62,21,58,17,97,17"/>
+<area shape="rect" id="Node000005" href="$perfOutputWritersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,57,60,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="90,73,62,73,58,69,94,69"/>
+<area shape="rect" id="Node000007" href="$perfDftbRunnerFiles_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,109,60,137"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="101,125,62,125,58,121,105,121"/>
+</map>

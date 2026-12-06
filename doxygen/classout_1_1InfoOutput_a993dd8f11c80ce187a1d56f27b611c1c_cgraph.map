@@ -1,8 +1,9 @@
 <map id="out::InfoOutput::_writeEffectiveStep" name="out::InfoOutput::_writeEffectiveStep">
-<area shape="rect" id="Node000001" title="Write the effective step to the info output." alt="" coords="5,29,259,57"/>
-<area shape="rect" id="Node000002" href="$classout_1_1InfoOutput.html#a0ce8e473260396069a07ef81c8e09c57" title="write left column of info file" alt="" coords="307,29,498,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="259,41,294,43,288,43,259,46"/>
-<area shape="rect" id="Node000003" href="$classout_1_1Output.html#ae611096f30d0d89358bf1a71f7e65e27" title=" " alt="" coords="546,29,745,57"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="498,41,533,43,528,43,498,46"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="604,28,597,20,603,11,619,5,646,3,674,5,691,14,686,14,673,10,646,8,620,10,606,15,603,20,609,30"/>
+<area shape="rect" id="Node000001" title="Write the effective step to the info output." alt="" coords="5,14,259,42"/>
+<area shape="rect" id="Node000002" href="$classout_1_1InfoOutput.html#a0ce8e473260396069a07ef81c8e09c57" title="write left column of info file" alt="" coords="307,14,498,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="259,25,294,28,288,28,259,30"/>
+<area shape="rect" id="Node000003" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="546,5,745,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="498,25,533,28,528,28,498,30"/>
+<area shape="rect" id="Node000004" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="793,14,958,42"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="746,25,780,28,775,28,746,30"/>
 </map>

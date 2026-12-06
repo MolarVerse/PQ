@@ -1,0 +1,9 @@
+<map id="manostat::BerendsenManostat::Manostat" name="manostat::BerendsenManostat::Manostat">
+<area shape="rect" id="Node000001" title="Construct a new Manostat:: Manostat object." alt="" coords="5,75,227,119"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBox.html#a024f25e2a19f79d770c79b22ceaa7a4a" title="get the Box/Cell" alt="" coords="275,5,446,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,71,267,54,262,56,198,77"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBox.html#afb42406c9bb0128bd57dadad45be03fd" title="calculates the volume" alt="" coords="275,75,446,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="227,94,262,97,256,97,228,100"/>
+<area shape="rect" id="Node000004" href="$config_2enums_2manostat_8cpp.html#a5fd9e28e7868b07d8deb9ee7ebfc47be" title="checks if a specific axis is fixed in the given FixedAxis bitmask" alt="" coords="313,143,408,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="210,117,301,141,295,142,209,123"/>
+</map>

@@ -1,0 +1,34 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title="JSON as Python&#39;s json.dumps writes it, numbers read back exactly." alt="" coords="5,241,59,269"/>
+<area shape="rect" id="Node000002" href="$classout_1_1ulm_1_1JsonObject.html#a11913fb794e8f30bef5f2030f6db947d" title="&quot;key.&quot;: {&quot;ndarray&quot;: [shape, dtype, offset]} of a stored array" alt="" coords="307,141,459,186"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,242,106,225,201,199,294,179,290,183,202,204,107,230,61,246"/>
+<area shape="rect" id="Node000004" href="$classout_1_1ulm_1_1JsonObject.html#a6c24cfeb14117a2ded750ec0b06bae1a" title="&quot;key&quot;: [true, false, ...]" alt="" coords="307,210,459,255"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="58,251,293,236,290,241,60,256"/>
+<area shape="rect" id="Node000005" href="$classout_1_1ulm_1_1JsonObject.html#a70a36d8a2a0319116387b001ba70523d" title="&quot;key.&quot;: {...} of a ULM child object" alt="" coords="107,72,259,116"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="37,240,62,190,81,160,105,133,120,123,118,127,109,137,86,163,67,192,42,242"/>
+<area shape="rect" id="Node000006" href="$classout_1_1ulm_1_1JsonObject.html#a793deb179ed204de193fb100bfefc6f1" title="&quot;key&quot;: {...} of a nested object" alt="" coords="307,72,459,116"/>
+<area shape="poly" id="edge17_Node000001_Node000006" title=" " alt="" coords="44,240,71,213,105,188,185,154,294,119,291,123,187,159,108,192,74,217,48,242"/>
+<area shape="rect" id="Node000007" href="$classout_1_1ulm_1_1JsonObject.html#a5180f3975aa1afb5da881cf138f5d847" title="the object with all members in the order they were added" alt="" coords="507,51,685,78"/>
+<area shape="poly" id="edge20_Node000001_Node000007" title=" " alt="" coords="31,241,34,203,45,151,67,99,84,76,105,57,158,29,216,11,277,4,337,4,396,10,452,19,543,45,538,47,450,25,396,15,337,9,277,9,217,17,160,33,108,61,88,80,72,102,50,153,40,203,36,241"/>
+<area shape="rect" id="Node000008" href="$classout_1_1ulm_1_1JsonObject.html#a6ab3288c300944472be2f5a19ff6f829" title="&quot;key&quot;: value" alt="" coords="307,501,459,546"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="33,267,37,313,46,374,55,406,68,437,86,465,108,489,150,514,197,528,245,534,294,536,289,536,245,539,196,533,148,519,105,493,81,468,63,439,50,407,41,375,32,313,33,272"/>
+<area shape="rect" id="Node000009" href="$classout_1_1ulm_1_1JsonObject.html#a318c3b1419c3da951658b6df3bad1163" title="&quot;key&quot;: [[..], [..], [..]] of a 3x3 matrix in row order" alt="" coords="107,293,259,338"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="58,263,113,285,109,288,60,268"/>
+<area shape="rect" id="Node000011" href="$classout_1_1ulm_1_1JsonObject.html#a567845a1bab0fe6967bd6087f1482811" title="&quot;key&quot;: value, read back as the same double" alt="" coords="107,362,259,407"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="41,267,70,307,108,348,114,353,109,354,105,352,65,310,42,272"/>
+<area shape="rect" id="Node000012" href="$classout_1_1ulm_1_1JsonObject.html#aa7c0a4a2ef42c0a441a05b011f6c1486" title="&quot;key&quot;: &quot;text&quot; with quotes and backslashes escaped" alt="" coords="107,434,259,479"/>
+<area shape="poly" id="edge18_Node000001_Node000012" title=" " alt="" coords="36,267,60,338,81,380,109,417,115,424,110,425,105,421,76,383,55,340,36,272"/>
+<area shape="rect" id="Node000003" href="$classout_1_1ulm_1_1JsonObject.html#ae227158a7a070e17d700ff81f593ce15" title="store the value formatted in _value as member key" alt="" coords="520,270,672,315"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="437,183,461,196,556,261,551,261,458,200,437,189"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="460,251,507,266,502,267,460,257"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="258,92,294,93,289,95,261,96"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="441,114,461,126,495,157,526,191,575,257,570,257,522,194,492,161,458,131,441,120"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="459,81,494,78,489,80,461,86"/>
+<area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="432,498,458,480,493,443,525,402,573,330,578,327,530,405,497,447,461,484,434,503"/>
+<area shape="poly" id="edge12_Node000009_Node000003" title=" " alt="" coords="259,308,506,296,502,299,260,314"/>
+<area shape="rect" id="Node000010" href="$classout_1_1ulm_1_1JsonObject.html#a8cff1cf83eb46eb14d7997e26193d504" title="a double as Python&#39;s json module reads it, also NaN and inf" alt="" coords="307,330,459,375"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="259,327,294,335,289,336,260,332"/>
+<area shape="poly" id="edge15_Node000011_Node000003" title=" " alt="" coords="259,395,306,399,356,400,408,396,459,385,487,373,513,358,558,327,563,324,516,362,489,378,460,390,409,401,356,405,305,404,260,400"/>
+<area shape="poly" id="edge16_Node000011_Node000010" title=" " alt="" coords="259,370,294,366,289,368,260,375"/>
+<area shape="poly" id="edge19_Node000012_Node000003" title=" " alt="" coords="259,452,356,438,409,425,458,406,488,389,516,368,563,328,567,325,520,372,491,394,460,411,410,430,357,444,260,457"/>
+</map>

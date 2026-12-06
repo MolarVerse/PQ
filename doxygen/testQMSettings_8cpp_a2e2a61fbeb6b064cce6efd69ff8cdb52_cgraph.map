@@ -1,12 +1,10 @@
 <map id="TEST" name="TEST">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,65,59,93"/>
-<area shape="rect" id="Node000002" href="$classDftbSettings.html#a5a0b186ceba0e3b5291c183a135878ff" title="returns the slakosPath" alt="" coords="107,5,308,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,63,106,42,129,36,125,39,108,47,61,68"/>
-<area shape="rect" id="Node000003" href="$classDftbSettings.html#af0f13c322dcfb635fe3e0bf50e289785" title="sets the slakosPath in settings" alt="" coords="108,57,307,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="58,77,94,77,90,81,60,82"/>
-<area shape="rect" id="Node000005" href="$classDftbSettings.html#a4a53633413f5245f0378d290ed3b0392" title="sets the slakosType to enum in settings" alt="" coords="107,150,308,195"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="60,91,152,141,148,144,59,96"/>
-<area shape="rect" id="Node000004" href="$structSlakosTypeMeta.html#a0e6a1eceb0020c75fb0008b839b6845b" title=" " alt="" coords="356,65,541,93"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="307,77,343,79,338,80,308,82"/>
-<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="174,148,172,140,178,131,190,126,207,124,226,126,239,135,234,134,225,131,207,129,191,131,181,135,177,141,178,151"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,60,59,88"/>
+<area shape="rect" id="Node000002" href="$classDftbSettings.html#af0f13c322dcfb635fe3e0bf50e289785" title="sets the slakosPath in settings" alt="" coords="108,5,307,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,65,108,53,105,57,60,70"/>
+<area shape="rect" id="Node000004" href="$classDftbSettings.html#a4a53633413f5245f0378d290ed3b0392" title="sets the slakosType to enum in settings" alt="" coords="107,99,308,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="59,79,109,93,104,96,59,84"/>
+<area shape="rect" id="Node000003" href="$structSlakosTypeMeta.html#a0e6a1eceb0020c75fb0008b839b6845b" title=" " alt="" coords="356,14,541,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="307,25,343,27,338,28,308,30"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="174,97,172,89,178,80,190,74,207,72,226,74,239,83,234,83,225,80,207,77,191,79,181,84,177,90,178,100"/>
 </map>

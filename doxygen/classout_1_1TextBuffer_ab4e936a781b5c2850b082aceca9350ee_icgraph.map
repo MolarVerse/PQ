@@ -1,0 +1,9 @@
+<map id="out::TextBuffer::exactScientific" name="out::TextBuffer::exactScientific">
+<area shape="rect" id="Node000001" title="append a double right aligned in scientific notation with the fewest digits that read back as exactly..." alt="" coords="107,57,326,85"/>
+<area shape="rect" id="Node000002" href="$testTextBuffer_8cpp.html#a5e75d074aa763234f9a82ec7adae876e" title=" " alt="" coords="5,5,59,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,54,59,29,59,24,152,51"/>
+<area shape="rect" id="Node000003" href="$testTextBuffer_8cpp.html#ae89902f370a48d64e8e5c6d7cd8032ad" title=" " alt="" coords="5,57,59,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="89,73,60,74,58,69,93,70"/>
+<area shape="rect" id="Node000004" href="$testTextBuffer_8cpp.html#ae3c5314ee1ce5ed1ab06f4a7b4a2156e" title=" " alt="" coords="5,109,59,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="150,92,60,118,58,113,149,87"/>
+</map>

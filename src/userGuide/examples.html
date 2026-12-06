@@ -111,49 +111,77 @@ be run from its own directory so relative setup-file paths resolve as intended.<
 <td><p>MM-MD water</p></td>
 <td><p>Self-contained classical MD example using <code class="docutils literal notranslate"><span class="pre">moldescriptor.dat</span></code> and <code class="docutils literal notranslate"><span class="pre">guff.dat</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/amyloid-classical</span></code></p></td>
-<td><p>Classical force-field setup</p></td>
-<td><p>Uses topology, parameter and intramolecular non-bonded setup files.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/h2o_mm-mshake</span></code></p></td>
+<td><p>MM-MD water with M-SHAKE</p></td>
+<td><p>Rigid TIP3P water with M-SHAKE (<code class="docutils literal notranslate"><span class="pre">mshake.top</span></code>); see the <code class="docutils literal notranslate"><span class="pre">README.md</span></code> in the folder.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/umcm-9_dftb+</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/amyloid-classical</span></code></p></td>
+<td><p>Classical force-field setup</p></td>
+<td><p>Uses topology, parameter and intramolecular non-bonded setup files; the solvent water is kept rigid with M-SHAKE (<code class="docutils literal notranslate"><span class="pre">mshake.top</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/umcm-9_dftb+</span></code></p></td>
 <td><p>DFTB+ with SHAKE</p></td>
 <td><p>Uses <code class="docutils literal notranslate"><span class="pre">dftb_in.template</span></code> and a topology file with SHAKE constraints.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/malondialdehyde_dftb+</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/malondialdehyde_dftb+</span></code></p></td>
 <td><p>DFTB+ QM-MD</p></td>
 <td><p>Uses an external DFTB+ setup template.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/malondialdehyde_dftb+-rpmd</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/malondialdehyde_dftb+-rpmd</span></code></p></td>
 <td><p>DFTB+ QM-RPMD</p></td>
 <td><p>Ring-polymer MD example with DFTB+.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/malondialdehyde_pyscf</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/malondialdehyde_pyscf</span></code></p></td>
 <td><p>PySCF QM-MD</p></td>
 <td><p>Uses the PySCF QM runner.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/malondialdehyde_tm-rpmd</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/malondialdehyde_tm-rpmd</span></code></p></td>
 <td><p>Turbomole QM-RPMD</p></td>
 <td><p>Uses a Turbomole define template.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/h2o_mace</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/h2o_mace</span></code></p></td>
 <td><p>MACE water</p></td>
 <td><p>Small MACE example using <code class="docutils literal notranslate"><span class="pre">qm_prog</span> <span class="pre">=</span> <span class="pre">mace_mp</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/acof1_mace</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/acof1_mace</span></code></p></td>
 <td><p>MACE solid-state MD</p></td>
 <td><p>MACE example for a covalent organic framework with pressure coupling.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/mof-5_mace</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/mof-5_mace</span></code></p></td>
 <td><p>Custom MACE model</p></td>
 <td><p>Uses <code class="docutils literal notranslate"><span class="pre">mace_model_path</span></code> for a custom model URL.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/mof-5_ase-dftb</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/mof-5_ase-dftb</span></code></p></td>
 <td><p>ASE-DFTB+</p></td>
 <td><p>Uses the ASE DFTB+ runner and built-in Slater-Koster setup.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/mof-5_ase-xtb</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/mof-5_ase-xtb</span></code></p></td>
 <td><p>ASE-xTB</p></td>
 <td><p>Uses the ASE xTB runner with <code class="docutils literal notranslate"><span class="pre">xtb-method</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/mof-5_fennol</span></code></p></td>
+<td><p>FeNNol</p></td>
+<td><p>Uses the FeNNol model through ASE (<code class="docutils literal notranslate"><span class="pre">qm_prog</span> <span class="pre">=</span> <span class="pre">fennol</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/oh_mm_hessian</span></code></p></td>
+<td><p>MM Hessian</p></td>
+<td><p>Geometry optimization followed by the Hessian (<code class="docutils literal notranslate"><span class="pre">run-01.in</span></code>) or the Hessian alone (<code class="docutils literal notranslate"><span class="pre">run-02-no-opt.in</span></code>); see the <code class="docutils literal notranslate"><span class="pre">README.md</span></code> in the folder.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/h2o_mm_opt_shake</span></code></p></td>
+<td><p>MM-OPT with SHAKE</p></td>
+<td><p>Geometry optimization of one water molecule with SHAKE on the O-H bonds.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/h2o_mm_opt_mshake</span></code></p></td>
+<td><p>MM-OPT with M-SHAKE</p></td>
+<td><p>Geometry optimization of a rigid TIP3P water dimer with M-SHAKE (<code class="docutils literal notranslate"><span class="pre">mshake.top</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/orca</span></code></p></td>
+<td><p>ORCA QM-MD</p></td>
+<td><p>HF, DFT and RI-MP2 with the bundled ORCA drivers; needs ORCA, see the <code class="docutils literal notranslate"><span class="pre">README.md</span></code> in the folder.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/potassium_water_qmmm</span></code></p></td>
+<td><p>DFTB+ QM/MM</p></td>
+<td><p>Hybrid QM/MM simulation of a potassium ion in water; <code class="docutils literal notranslate"><span class="pre">run-02.in</span></code> continues from the restart file of <code class="docutils literal notranslate"><span class="pre">run-01.in</span></code>.</p></td>
 </tr>
 </tbody>
 </table>

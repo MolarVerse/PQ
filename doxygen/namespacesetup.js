@@ -18,7 +18,7 @@ var namespacesetup =
     [ "ThermostatSetup", "classsetup_1_1ThermostatSetup.html", "classsetup_1_1ThermostatSetup" ],
     [ "WaterModelSetup", "classsetup_1_1WaterModelSetup.html", "classsetup_1_1WaterModelSetup" ],
     [ "endSetup", "namespacesetup.html#a73b0ed3181efc6689aa5c057bb34bc49", null ],
-    [ "readFiles", "namespacesetup.html#afb4fb0d7907525c8cfa2b33d8affe25a", null ],
+    [ "readFiles", "namespacesetup.html#ad7128b8de46c29039879eae69bdbe7be", null ],
     [ "setupCellList", "namespacesetup.html#ab4d81d5b6208e25e6f3af49830f70bab", null ],
     [ "setupConstraints", "namespacesetup.html#a840c32566a76797a3f7a62301f16ce32", null ],
     [ "setupEngine", "namespacesetup.html#a74bd3103ffe8b6e276b5c37dc99e08dd", null ],
@@ -32,11 +32,12 @@ var namespacesetup =
     [ "setupPotential", "namespacesetup.html#a90b9aef783ce6435dd1bf2b4c94bef87", null ],
     [ "setupQM", "namespacesetup.html#a1c2099c48da4761b4af76ae229345527", null ],
     [ "setupRandomNumberGenerator", "namespacesetup.html#a2e9edfbcaf1d2cf9db8c83d9121120da", null ],
-    [ "setupRequestedJob", "namespacesetup.html#ace373bc8dbf231fe39d4c21a1e0d4e26", null ],
+    [ "setupRequestedJob", "namespacesetup.html#a153b29e264661ea2352c63d5b3f4dd43", null ],
     [ "setupResetKinetics", "namespacesetup.html#af318ff15ea95c6cf00e0caaf1b031606", null ],
     [ "setupRingPolymer", "namespacesetup.html#a6701b2ab9d77ba5e89b591ed352dce0a", null ],
     [ "setupSimulationBox", "namespacesetup.html#ab6f3cc208f89f307946eb1b7dd095572", null ],
     [ "setupThermostat", "namespacesetup.html#a2610a83728d32fb9fd926b886a40b3f1", null ],
     [ "setupWaterModel", "namespacesetup.html#a8198d6089a64e935361f041c8749d8e4", null ],
-    [ "startSetup", "namespacesetup.html#a9519c78849d6372bd0e9c40e16f5e8c7", null ]
+    [ "startSetup", "namespacesetup.html#a9519c78849d6372bd0e9c40e16f5e8c7", null ],
+    [ "writeEngineSetupInfo", "namespacesetup.html#a4af268f32c95cc911f635e8cc13f983b", null ]
 ];

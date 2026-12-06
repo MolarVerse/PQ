@@ -1,18 +1,26 @@
 <map id="pot::BuckinghamPair" name="pot::BuckinghamPair">
-<area shape="rect" id="Node000001" title="inherits from NonCoulombPair represents a pair of Buckingham types" alt="" coords="322,766,466,950"/>
-<area shape="rect" id="Node000002" href="$classpot_1_1NonCoulombPair.html" title="base class representing a pair of non&#45;coulombic types" alt="" coords="231,397,387,693"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="354,705,372,766,367,765,352,710"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="5,190,167,279"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="86,277,95,325,102,349,112,372,134,404,160,434,220,485,215,487,157,438,130,407,108,374,97,351,90,327,86,282"/>
+<area shape="rect" id="Node000001" title="inherits from NonCoulombPair represents a pair of Buckingham types" alt="" coords="596,738,741,900"/>
+<area shape="rect" id="Node000002" href="$classpot_1_1NonCoulombPair.html" title="base class representing a pair of non&#45;coulombic types" alt="" coords="448,369,630,665"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="610,676,637,739,632,737,607,681"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,198,167,288"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="131,285,207,343,322,411,435,468,430,470,320,416,204,348,132,290"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="16,5,156,95"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="86,92,89,173,84,173,86,97"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="190,190,331,279"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="261,276,263,303,262,338,263,373,264,380,259,380,258,373,256,338,258,303,260,282"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="191,5,331,95"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="261,92,263,174,258,173,260,97"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="436,198,491,271"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="435,259,415,280,395,305,367,382,362,380,391,302,411,276,438,254"/>
-<area shape="rect" id="Node000008" href="$structBuckinghamParams.html" title="Struct to hold Buckingham parameters a, dRho and c6." alt="" coords="436,509,576,581"/>
-<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="488,268,505,303,514,352,518,403,515,493,510,491,513,403,509,353,500,304,487,273"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="496,579,435,751,430,748,492,582"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="86,92,89,182,84,181,86,97"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="384,198,524,288"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="468,285,491,354,486,353,467,290"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="384,5,524,95"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="455,92,457,182,452,181,453,97"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="548,198,701,288"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="614,286,598,346,595,355,591,352,593,345,611,290"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="726,198,878,288"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="762,286,707,347,644,412,641,408,703,343,759,289"/>
+<area shape="rect" id="Node000010" href="$structBuckinghamParams.html" title="Struct to hold Buckingham parameters a, dRho and c6." alt="" coords="868,481,1008,553"/>
+<area shape="poly" id="edge10_Node000010_Node000008" title=" " alt="" coords="839,285,863,319,899,394,925,466,920,464,894,396,859,322,838,290"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="191,198,360,288"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="318,285,440,410,434,411,317,290"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="910,552,753,728,750,724,905,554"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="1096,198,1300,288"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="1159,286,985,471,981,467,1155,289"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="903,190,1072,296"/>
+<area shape="poly" id="edge12_Node000010_Node000012" title=" " alt="" coords="980,294,950,466,945,463,976,298"/>
 </map>

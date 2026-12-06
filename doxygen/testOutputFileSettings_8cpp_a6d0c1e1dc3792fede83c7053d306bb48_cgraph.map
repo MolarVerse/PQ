@@ -1,0 +1,28 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,212,59,240"/>
+<area shape="rect" id="Node000002" href="$classOutputFileSettings.html#ad106b0ff3a22abce26ea8ba3532a18a6" title="finalizes the output file settings by determining the file prefix and replacing default file names wi..." alt="" coords="115,109,256,154"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="55,210,136,160,135,165,58,214"/>
+<area shape="rect" id="Node000012" href="$classOutputFileSettings.html#afa86270e809f6fe1a63f179811b1e70d" title="get the file name corresponding to the given FileInfo" alt="" coords="618,204,759,249"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="59,224,602,224,602,229,59,229"/>
+<area shape="rect" id="Node000013" href="$classOutputFileSettings.html#a239ba6cdee40e986d827a021092a57de" title="sets the file name" alt="" coords="107,264,265,309"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="60,234,115,256,111,259,59,239"/>
+<area shape="rect" id="Node000003" href="$classOutputFileSettings.html#a94fb950f31ccbb760fcf834bb7888c5b" title="determines the most common prefix of all output files" alt="" coords="313,5,544,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="222,107,265,83,312,60,332,54,328,57,314,65,267,87,225,111"/>
+<area shape="rect" id="Node000004" href="$classOutputFileSettings.html#ae1ee4c26c0e189f946f360ef801b47a8" title="replaces the default restart file name" alt="" coords="341,75,516,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="256,119,328,111,323,113,257,124"/>
+<area shape="rect" id="Node000006" href="$classOutputFileSettings.html#a584340f949cba26cab1e153847c93f0a" title="checks that the files of the run do not exist yet" alt="" coords="328,144,530,189"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="256,139,315,149,310,150,257,144"/>
+<area shape="rect" id="Node000005" href="$classDefaultFiles.html#abecf1a8f6bf1b0d1d47a45f5c93ead8c" title="Get the file extension for the given file type." alt="" coords="592,83,785,111"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="516,94,579,96,574,98,517,100"/>
+<area shape="rect" id="Node000007" href="$classOutputFileSettings.html#ad6cf01df48ea38a80d92f0567424c940" title="the output files a run of the given job type writes" alt="" coords="616,135,761,179"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="530,160,603,160,598,161,531,165"/>
+<area shape="poly" id="edge11_Node000006_Node000012" title=" " alt="" coords="528,187,605,206,600,207,528,192"/>
+<area shape="rect" id="Node000008" href="$jobtype_8cpp.html#a4caf30a915835b5eba790e041cf74403" title="Returns true if the jobtype is a hybrid type simulation." alt="" coords="870,64,994,92"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="752,131,832,102,858,97,863,96,834,108,754,137"/>
+<area shape="rect" id="Node000009" href="$jobtype_8cpp.html#a3d697408494a3a9e54ae201abc007d75" title="Returns true if the jobtype performs an MD simulation." alt="" coords="880,116,984,144"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="761,146,867,137,862,138,762,152"/>
+<area shape="rect" id="Node000010" href="$jobtype_8cpp.html#ac41ef7a06e14353ae857d9d83946518f" title="Returns true if the jobtype does is based on optimization." alt="" coords="880,168,985,196"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="762,162,867,175,861,175,762,167"/>
+<area shape="rect" id="Node000011" href="$jobtype_8cpp.html#a252a95ebafcecc0927c88656de995f0a" title="Returns true if the ring polymer MD simulations are activated." alt="" coords="833,220,1032,248"/>
+<area shape="poly" id="edge10_Node000007_Node000011" title=" " alt="" coords="753,177,833,205,863,216,858,216,832,210,753,183"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="input::topology::isNeeded" name="input::topology::isNeeded">
+<area shape="rect" id="Node000001" title="checks if reading topology file is needed" alt="" coords="5,83,193,111"/>
+<area shape="rect" id="Node000002" href="$classConstraintSettings.html#ac47e85eab6feefc1cfde6309a8106bf3" title="check if any of the constraints algorithms are activated" alt="" coords="253,5,394,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,80,240,52,236,56,147,85"/>
+<area shape="rect" id="Node000003" href="$classForceFieldSettings.html#ab97e4733fb1fc394c26a4803b9c4012f" title="Get if the force field is active." alt="" coords="254,75,394,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="193,94,241,96,236,98,194,100"/>
+<area shape="rect" id="Node000004" href="$classConstraintSettings.html#a0928736e9828ef6f913bf1bed6a06cd8" title="check if the shake algorithm is only active for the water model" alt="" coords="241,144,407,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="147,109,237,138,232,140,146,114"/>
+</map>

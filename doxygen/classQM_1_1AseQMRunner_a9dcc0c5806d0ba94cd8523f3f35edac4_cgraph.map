@@ -1,5 +1,28 @@
 <map id="QM::AseQMRunner::buildAseAtoms" name="QM::AseQMRunner::buildAseAtoms">
-<area shape="rect" id="Node000001" title="build the ASE Atoms object" alt="" coords="5,5,213,50"/>
-<area shape="rect" id="Node000002" href="$classQM_1_1QMRunner.html#a4ad3edbb3e3eb86af1c80b79c17247ff" title="get the periodicity of the QM runner" alt="" coords="261,14,485,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,25,248,27,242,28,213,30"/>
+<area shape="rect" id="Node000001" title="build the ASE Atoms object" alt="" coords="5,144,213,189"/>
+<area shape="rect" id="Node000002" href="$classQM_1_1QMRunner.html#a4ad3edbb3e3eb86af1c80b79c17247ff" title="get the periodicity of the QM runner" alt="" coords="261,40,485,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,141,196,109,260,79,286,71,282,75,262,83,199,114,146,145"/>
+<area shape="rect" id="Node000003" href="$namespaceQM_1_1detail.html#a53f4fa978b2f4bd8487ce2a1e14facf7" title="get the atomic numbers of the atoms in the ASE Atoms object" alt="" coords="261,92,485,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,141,296,122,292,126,211,146"/>
+<area shape="rect" id="Node000006" href="$namespaceQM_1_1detail.html#a9dc16624ad7279776f2069051e6d0971" title="get the cell of the ASE Atoms object" alt="" coords="301,152,445,180"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="212,164,288,165,283,168,214,169"/>
+<area shape="rect" id="Node000009" href="$namespaceQM_1_1detail.html#a2432905988890faf61881fdf48674d59" title="get the periodic boundary conditions of the ASE Atoms object" alt="" coords="300,204,446,232"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="213,184,287,200,283,202,214,189"/>
+<area shape="rect" id="Node000010" href="$namespaceQM_1_1detail.html#a78111c9ae6cebd623b38f8e7f2a1a43b" title="get the positions of the atoms in the ASE Atoms object" alt="" coords="284,299,462,327"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="152,187,335,290,330,293,151,192"/>
+<area shape="rect" id="Node000004" href="$classmolsys_1_1SimulationBox.html#ad751a99c1ab9259adedfe92e1f4d88b9" title="get all atomic numbers of all atoms" alt="" coords="571,5,742,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="438,89,484,77,532,60,559,54,555,56,534,65,486,82,441,94"/>
+<area shape="rect" id="Node000005" href="$classmolsys_1_1SimulationBox.html#ae16dde6520118fd796cbf4145da598be" title="Get the number of atoms." alt="" coords="571,75,742,119"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="485,100,558,99,553,101,486,105"/>
+<area shape="rect" id="Node000007" href="$classmolsys_1_1SimulationBox.html#a36dcc6be621cbc1f0bb32ed1fa36f998" title="gets the box angles" alt="" coords="571,144,742,189"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="445,164,558,165,553,167,446,169"/>
+<area shape="rect" id="Node000008" href="$classmolsys_1_1SimulationBox.html#ab1a8e548ef7a94d6760bd1fdd5d1519a" title="gets the box dimensions" alt="" coords="571,213,742,258"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="434,178,486,190,559,210,554,211,484,196,435,183"/>
+<area shape="rect" id="Node000011" href="$classmolsys_1_1SimulationBox.html#a547823df5c396704866eceb307322a3b" title="flattens positions of each QM atom into a single vector of doubles" alt="" coords="533,282,780,344"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="462,310,520,313,515,313,463,316"/>
+<area shape="rect" id="Node000013" href="$classmolsys_1_1SimulationBox.html#acc25a815c8214279ec1145bd88045ccb" title="Get the number of QM atoms." alt="" coords="556,368,757,413"/>
+<area shape="poly" id="edge12_Node000010_Node000013" title=" " alt="" coords="427,325,560,363,555,364,426,330"/>
+<area shape="rect" id="Node000012" href="$classmolsys_1_1SimulationBoxView.html#aeeb435a9ab0168771cd3bf0080a310af" title=" " alt="" coords="828,329,1087,374"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="781,326,816,333,810,333,781,332"/>
+<area shape="poly" id="edge13_Node000013_Node000012" title=" " alt="" coords="757,375,810,370,816,370,758,380"/>
 </map>

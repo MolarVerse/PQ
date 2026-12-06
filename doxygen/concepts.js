@@ -1,5 +1,8 @@
 var concepts =
 [
+    [ "input", "namespaceinput.html", [
+      [ "DictionaryValue", "conceptinput_1_1DictionaryValue.html", null ]
+    ] ],
     [ "linalg", "namespacelinalg.html", [
       [ "detail", "namespacelinalg_1_1detail.html", [
         [ "NumericVector3D", "conceptlinalg_1_1detail_1_1NumericVector3D.html", null ],

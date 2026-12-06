@@ -1,7 +1,18 @@
 <map id="OptimizerSettings::getMaxLearningRate" name="OptimizerSettings::getMaxLearningRate">
-<area shape="rect" id="Node000001" title="returns the max learning rate" alt="" coords="262,28,418,72"/>
-<area shape="rect" id="Node000002" href="$testOptParser_8cpp.html#a2c6bd9d848d948c5262f2e193b2bf5b2" title="parse the optimizer learning rate decay factor" alt="" coords="75,5,144,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="244,39,144,26,144,21,249,36"/>
-<area shape="rect" id="Node000003" href="$classOptimizerSettings.html#a070fa1abb3424a664e32bca8b57f1f40" title="validates the configured learning&#45;rate bounds" alt="" coords="5,57,214,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="244,62,214,69,214,63,249,61"/>
+<area shape="rect" id="Node000001" title="returns the max learning rate" alt="" coords="1068,49,1224,93"/>
+<area shape="rect" id="Node000002" href="$namespaceengine_1_1detail.html#a562769610caed6e1bc1cfda089dbccd1" title="setup the min and max learning rate for the learning rate strategy" alt="" coords="585,53,764,97"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1085,41,1054,31,1019,21,962,11,916,8,870,11,812,21,764,36,720,54,718,49,762,31,811,16,869,6,916,3,962,6,1021,16,1056,26,1091,42"/>
+<area shape="rect" id="Node000006" href="$testOptimizerSettings_8cpp.html#a49c2a86e3aae91778ef656e69e5ad7c0" title=" " alt="" coords="889,30,942,58"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1050,60,943,50,943,45,1055,60"/>
+<area shape="rect" id="Node000007" href="$testOptParser_8cpp.html#a2c6bd9d848d948c5262f2e193b2bf5b2" title="parse the optimizer learning rate decay factor" alt="" coords="882,82,950,110"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1056,81,951,95,950,90,1050,81"/>
+<area shape="rect" id="Node000008" href="$classOptimizerSettings.html#a070fa1abb3424a664e32bca8b57f1f40" title="validates the configured learning&#45;rate bounds" alt="" coords="812,134,1020,179"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1079,99,1021,124,988,136,987,131,1019,119,1074,100"/>
+<area shape="rect" id="Node000003" href="$classengine_1_1HessianEngine.html#a12d4af4d469c1e64fa96a679345aae96" title=" " alt="" coords="368,53,537,97"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="567,75,538,78,538,72,573,75"/>
+<area shape="rect" id="Node000004" href="$classengine_1_1HessianEngine.html#a6aab0fbfa97a93ee0eb0c236db640c4a" title=" " alt="" coords="122,61,320,89"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="350,75,321,78,320,72,355,74"/>
+<area shape="rect" id="Node000005" href="$testOptimizerSetup_8cpp.html#add470e00111eb6b85ec2aa3e032d9634" title=" " alt="" coords="5,61,74,89"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="104,76,75,77,73,72,108,73"/>
+<area shape="poly" id="edge8_Node000008_Node000002" title=" " alt="" coords="830,128,811,124,742,101,743,95,813,119,835,129"/>
 </map>

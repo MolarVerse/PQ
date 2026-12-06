@@ -1,8 +1,7 @@
 <map id="TEST" name="TEST">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,14,59,42"/>
-<area shape="rect" id="Node000002" href="$classsettings_1_1GeneralSettings.html#ae333019b7750ca73befd75830280ab38" title="get if the random seed value has been set" alt="" coords="340,5,525,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,23,107,20,219,18,327,22,322,24,219,24,107,25,60,28"/>
-<area shape="rect" id="Node000003" href="$classsettings_1_1GeneralSettings.html#ae256e11db193b48e1e286ec300ca3034" title="sets if the random seed value has been set" alt="" coords="107,35,292,79"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="59,30,94,37,89,39,59,35"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="292,43,322,42,327,41,293,48"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,48,59,76"/>
+<area shape="rect" id="Node000002" href="$classGeneralSettings.html#a2f3e46cc8ba04c22b2de8c9bd65a0d19" title="get if the random seed value has been set" alt="" coords="111,5,310,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,55,98,48,94,52,60,60"/>
+<area shape="rect" id="Node000003" href="$classGeneralSettings.html#a6cf948a6a7e8315dc40cdc3ef7275f6d" title="sets the random seed value" alt="" coords="107,75,314,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="59,65,94,73,89,75,59,70"/>
 </map>

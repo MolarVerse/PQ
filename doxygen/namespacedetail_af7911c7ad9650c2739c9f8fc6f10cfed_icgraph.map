@@ -1,0 +1,15 @@
+<map id="detail::lifecycle_removedIn_is_before_deprecatedSince" name="detail::lifecycle_removedIn_is_before_deprecatedSince">
+<area shape="rect" id="Node000001" title=" " alt="" coords="793,61,1008,106"/>
+<area shape="rect" id="Node000002" href="$deprecations_8hpp.html#a5e8755477a0d61e6baa929b88bd2b12c" title="Check if the key lifecycle is well&#45;formed." alt="" coords="608,70,745,98"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="775,84,745,86,745,81,780,84"/>
+<area shape="rect" id="Node000003" href="$deprecations_8hpp.html#a0100de678820a18cc3a199232452b4ee" title="Define the deprecation and removal for a key lifecycle." alt="" coords="474,43,560,71"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="590,70,561,67,561,62,595,70"/>
+<area shape="rect" id="Node000007" href="$testDeprecations_8cpp.html#a77edcf115832c9d271043a0931ac6c76" title="checkWellFormed accepts removedIn &gt;= deprecatedSince" alt="" coords="490,95,544,123"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="596,97,545,107,544,102,590,97"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1GeneralInputParser.html#aba8fce33b77955506f2e27979870ac65" title=" " alt="" coords="240,5,426,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="456,48,426,45,426,40,461,48"/>
+<area shape="rect" id="Node000006" href="$testDeprecations_8cpp.html#a98e6932e8a3109e63057c3b38d8b551d" title="deprecate returns the lifecycle unchanged for a removal version in the future" alt="" coords="306,74,360,102"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="462,66,360,86,359,81,456,67"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1GeneralInputParser.html#aaba9f7826f24ec383072eaf3f71f915d" title="Construct a new Input File Parser General:: Input File Parser General object." alt="" coords="5,5,192,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="222,28,193,30,192,25,227,27"/>
+</map>

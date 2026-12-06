@@ -1,0 +1,5 @@
+<map id="utilities::TerminalProgressBar" name="utilities::TerminalProgressBar">
+<area shape="rect" id="Node000001" title="progress bar that writes nothing unless the output is a terminal" alt="" coords="5,151,207,335"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="21,5,192,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,75,109,134,104,133,105,80"/>
+</map>

@@ -1,8 +1,8 @@
 <map id="manostat::SemiIsotropicStochasticRescalingManostat" name="manostat::SemiIsotropicStochasticRescalingManostat">
-<area shape="rect" id="Node000001" title="SemiIsotropicStochasticRescalingManostat inherits from Manostat." alt="" coords="5,665,242,754"/>
-<area shape="rect" id="Node000004" href="$classTestableSemiIsotropicStochasticRescalingManostat.html" title=" " alt="" coords="13,802,234,892"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="125,767,126,803,121,802,122,771"/>
-<area shape="rect" id="Node000002" href="$classmanostat_1_1StochasticRescalingManostat.html" title="StochasticRescalingManostat inherits from Manostat." alt="" coords="18,438,229,617"/>
+<area shape="rect" id="Node000001" title="SemiIsotropicStochasticRescalingManostat inherits from Manostat." alt="" coords="5,665,242,777"/>
+<area shape="rect" id="Node000004" href="$classTestableSemiIsotropicStochasticRescalingManostat.html" title=" " alt="" coords="13,825,234,914"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="125,790,126,826,121,824,122,794"/>
+<area shape="rect" id="Node000002" href="$classmanostat_1_1StochasticRescalingManostat.html" title="StochasticRescalingManostat inherits from Manostat." alt="" coords="10,438,238,617"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,629,126,666,121,665,123,634"/>
 <area shape="rect" id="Node000003" href="$classmanostat_1_1Manostat.html" title="Manostat is a base class for all manostats." alt="" coords="40,5,208,390"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="124,403,126,439,121,438,123,408"/>

@@ -1,13 +1,9 @@
 <map id="thermostat::BerendsenThermostat" name="thermostat::BerendsenThermostat">
-<area shape="rect" id="Node000001" title="BerendsenThermostat." alt="" coords="330,598,565,782"/>
-<area shape="rect" id="Node000002" href="$classthermostat_1_1Thermostat.html" title="Thermostat is a base class for all thermostats." alt="" coords="236,207,452,525"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="400,537,421,599,416,598,398,541"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,215,112"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="145,109,199,181,228,219,223,220,195,185,146,114"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="239,5,448,112"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="344,109,346,191,341,190,343,114"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="506,22,554,95"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="530,92,523,140,515,163,503,185,487,198,466,210,463,206,484,193,499,181,510,161,518,138,528,97"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="475,321,628,411"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="540,408,484,584,480,581,536,412"/>
+<area shape="rect" id="Node000001" title="BerendsenThermostat." alt="" coords="152,509,387,693"/>
+<area shape="rect" id="Node000002" href="$classthermostat_1_1Thermostat.html" title="Thermostat is a base class for all thermostats." alt="" coords="5,185,221,436"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,446,223,509,218,509,187,452"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="37,5,190,112"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="114,109,116,168,111,168,113,114"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="245,266,398,355"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="315,353,291,493,286,491,312,357"/>
 </map>

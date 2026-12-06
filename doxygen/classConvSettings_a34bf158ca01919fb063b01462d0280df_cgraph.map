@@ -1,0 +1,5 @@
+<map id="ConvSettings::getUseEnergyConv" name="ConvSettings::getUseEnergyConv">
+<area shape="rect" id="Node000001" title="get use energy convergence" alt="" coords="5,14,245,42"/>
+<area shape="rect" id="Node000002" href="$classConvSettings.html#ae02e101a619b8a565cd2bb221b02944f" title="check if any convergence threshold was explicitly set by the user" alt="" coords="293,5,524,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="245,25,280,28,275,28,245,30"/>
+</map>

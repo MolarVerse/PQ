@@ -1,0 +1,13 @@
+<map id="molsys::SimulationBox::initPositions" name="molsys::SimulationBox::initPositions">
+<area shape="rect" id="Node000001" title="initialize positions of all atoms" alt="" coords="5,40,177,85"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBox.html#ad45116d7d5b1cc61ae0139d96e9479ff" title="applies periodic boundary conditions to a position" alt="" coords="250,5,421,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,48,237,41,232,43,178,53"/>
+<area shape="rect" id="Node000003" href="$classrng_1_1RandomNumberGenerator.html#aea609f1f0f98aa8561f55d16f7436b7c" title="create a RandomNumberGenerator instance" alt="" coords="225,75,446,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="177,72,212,79,207,80,177,77"/>
+<area shape="rect" id="Node000004" href="$classrng_1_1RandomNumberGenerator.html#a89ef8ae9ca696eae0ed3601af1af7774" title="constructor" alt="" coords="494,75,715,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="446,94,481,97,476,97,446,100"/>
+<area shape="rect" id="Node000005" href="$classGeneralSettings.html#aaf5b59d76af742b7972ce4eeb2d5966d" title="get the random seed value" alt="" coords="763,52,1004,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="716,82,745,82,751,81,716,87"/>
+<area shape="rect" id="Node000006" href="$classGeneralSettings.html#a2f3e46cc8ba04c22b2de8c9bd65a0d19" title="get if the random seed value has been set" alt="" coords="784,104,983,149"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="716,106,771,114,766,114,716,111"/>
+</map>

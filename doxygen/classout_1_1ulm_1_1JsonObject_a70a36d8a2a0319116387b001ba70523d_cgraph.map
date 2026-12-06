@@ -1,0 +1,9 @@
+<map id="out::ulm::JsonObject::addChild" name="out::ulm::JsonObject::addChild">
+<area shape="rect" id="Node000001" title="&quot;key.&quot;: {...} of a ULM child object" alt="" coords="5,36,158,81"/>
+<area shape="rect" id="Node000002" href="$classout_1_1ulm_1_1JsonObject.html#a793deb179ed204de193fb100bfefc6f1" title="&quot;key&quot;: {...} of a nested object" alt="" coords="206,36,358,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,56,193,58,188,59,158,61"/>
+<area shape="rect" id="Node000003" href="$classout_1_1ulm_1_1JsonObject.html#ae227158a7a070e17d700ff81f593ce15" title="store the value formatted in _value as member key" alt="" coords="418,5,571,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="358,45,405,40,400,41,359,50"/>
+<area shape="rect" id="Node000004" href="$classout_1_1ulm_1_1JsonObject.html#a5180f3975aa1afb5da881cf138f5d847" title="the object with all members in the order they were added" alt="" coords="406,74,583,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="359,66,393,73,388,73,358,72"/>
+</map>

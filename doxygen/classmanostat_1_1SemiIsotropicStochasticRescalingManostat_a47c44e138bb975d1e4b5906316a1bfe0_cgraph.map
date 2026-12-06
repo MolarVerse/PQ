@@ -1,0 +1,20 @@
+<map id="manostat::SemiIsotropicStochasticRescalingManostat::calculateMu" name="manostat::SemiIsotropicStochasticRescalingManostat::calculateMu">
+<area shape="rect" id="Node000001" title="calculate mu as scaling factor for Stochastic Rescaling manostat (semi&#45;isotropic)" alt="" coords="5,195,253,239"/>
+<area shape="rect" id="Node000002" href="$classmanostat_1_1Manostat.html#a440cb9b551597e00c96b3d788fc6d940" title="get the pressure tensor in pascal" alt="" coords="334,5,489,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,192,211,127,253,91,299,60,322,51,318,54,302,65,256,96,214,131,152,196"/>
+<area shape="rect" id="Node000003" href="$classmanostat_1_1StochasticRescalingManostat.html#a0631502b9588a8dcb40d6f90d0612c22" title="Get the random number generator." alt="" coords="301,75,522,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="176,192,300,136,335,124,331,127,302,141,179,196"/>
+<area shape="rect" id="Node000004" href="$classmanostat_1_1Manostat.html#ac15fdce5c3c9c6e772180815a819f76e" title="get the manostat settings" alt="" coords="570,135,722,179"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="231,192,300,180,433,166,557,160,552,161,434,171,301,185,233,197"/>
+<area shape="rect" id="Node000005" href="$classmanostat_1_1StochasticRescalingManostat.html#aad7ece15659bb3cf54c50f44d5d34f30" title="Check if a specific axis is fixed." alt="" coords="301,195,522,239"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="252,214,288,216,283,218,254,220"/>
+<area shape="rect" id="Node000007" href="$config_2enums_2manostat_8cpp.html#a5d6bf4c590db5571d69c04ba4901f947" title="gets the anisotropic axis for a given semi&#45;isotropic isotropy" alt="" coords="331,263,492,291"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="237,237,330,258,325,260,237,243"/>
+<area shape="rect" id="Node000008" href="$config_2enums_2manostat_8cpp.html#ada3411e92f0b2ea65044828682e51093" title="gets the isotropic axes for a given semi&#45;isotropic isotropy" alt="" coords="338,315,485,343"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="170,237,232,269,302,300,329,310,323,311,300,305,229,274,170,243"/>
+<area shape="rect" id="Node000009" href="$classrng_1_1RandomNumberGenerator.html#a6024c62d70d8988269863f48d59e2955" title="get a random double from a normal distribution" alt="" coords="301,367,522,411"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="153,237,218,294,259,325,302,352,315,360,310,360,299,357,255,329,214,298,152,242"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="500,192,557,179,552,181,502,197"/>
+<area shape="rect" id="Node000006" href="$config_2enums_2manostat_8cpp.html#a5fd9e28e7868b07d8deb9ee7ebfc47be" title="checks if a specific axis is fixed in the given FixedAxis bitmask" alt="" coords="599,203,693,231"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="522,214,586,216,581,218,523,220"/>
+</map>

@@ -1,13 +1,13 @@
 <map id="engine::EngineOutput::asyncOutputFits" name="engine::EngineOutput::asyncOutputFits">
-<area shape="rect" id="Node000001" title="whether the queued frames and the text being formatted fit in half of the available memory" alt="" coords="913,36,1074,81"/>
-<area shape="rect" id="Node000002" href="$classengine_1_1EngineOutput.html#af9995ecaf1045780072a69c83ad77246" title="create the writer thread if async output is on and fits in memory" alt="" coords="703,5,865,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="894,44,865,42,865,37,900,44"/>
-<area shape="rect" id="Node000006" href="$testEngineOutputFrames_8cpp.html#a717ee6f6712153eaf0fa26bea342d431" title=" " alt="" coords="757,74,811,102"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="900,72,811,87,811,81,895,72"/>
-<area shape="rect" id="Node000003" href="$classengine_1_1EngineOutput.html#a3fb9b0341745202f4c058b8835a7564d" title="write the xyz, velocity, force, charge and restart files of one MD frame, on the writer thread if asy..." alt="" coords="494,5,655,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="685,28,656,30,656,25,690,28"/>
-<area shape="rect" id="Node000004" href="$classengine_1_1MDEngine.html#a9dbec16e825f8e48ade490939cac623f" title="Writes output files." alt="" coords="222,14,446,42"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="476,28,446,30,446,25,481,27"/>
-<area shape="rect" id="Node000005" href="$classengine_1_1MDEngine.html#a1b12dc16a8437145f083928cbc9a8148" title="Run the simulation for numberOfSteps steps." alt="" coords="5,14,174,42"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="203,28,174,30,174,25,209,27"/>
+<area shape="rect" id="Node000001" title="whether the queued frames and the text being formatted fit in half of the available memory" alt="" coords="696,54,858,99"/>
+<area shape="rect" id="Node000002" href="$classengine_1_1EngineOutput.html#af9995ecaf1045780072a69c83ad77246" title="create the writer thread if async output is on and fits in memory" alt="" coords="487,24,648,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="678,62,649,60,649,55,683,62"/>
+<area shape="rect" id="Node000006" href="$testEngineOutputFrames_8cpp.html#a717ee6f6712153eaf0fa26bea342d431" title=" " alt="" coords="541,92,594,120"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="684,90,595,105,594,100,678,90"/>
+<area shape="rect" id="Node000003" href="$classengine_1_1EngineOutput.html#ae7134bfca84b18dd8258deebc46a088f" title="write the xyz, velocity, force, charge and restart files of one MD frame, on the writer thread if asy..." alt="" coords="278,24,439,68"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="469,46,440,48,439,43,474,46"/>
+<area shape="rect" id="Node000004" href="$testEngineOutputFrames_8cpp.html#a91d92522549275d521da6d775dc8460d" title=" " alt="" coords="91,5,144,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="260,37,144,25,144,19,264,34"/>
+<area shape="rect" id="Node000005" href="$classengine_1_1MDEngine.html#afb64f0f1f592e5b9133535dfb6531f74" title="Writes output files." alt="" coords="5,57,230,85"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="259,56,230,62,229,57,264,55"/>
 </map>

@@ -1,0 +1,5 @@
+<map id="ConvSettings::getUseForceConv" name="ConvSettings::getUseForceConv">
+<area shape="rect" id="Node000001" title="get use force convergence" alt="" coords="5,14,235,42"/>
+<area shape="rect" id="Node000002" href="$classConvSettings.html#ae02e101a619b8a565cd2bb221b02944f" title="check if any convergence threshold was explicitly set by the user" alt="" coords="283,5,514,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,25,270,28,264,28,235,30"/>
+</map>

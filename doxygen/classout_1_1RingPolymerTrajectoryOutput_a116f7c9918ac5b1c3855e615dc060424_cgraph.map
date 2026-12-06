@@ -1,12 +1,13 @@
 <map id="out::RingPolymerTrajectoryOutput::writeHeader" name="out::RingPolymerTrajectoryOutput::writeHeader">
-<area shape="rect" id="Node000001" title="write the header of the beads trajectory file" alt="" coords="5,116,203,160"/>
-<area shape="rect" id="Node000002" href="$classout_1_1Output.html#ae611096f30d0d89358bf1a71f7e65e27" title=" " alt="" coords="251,29,450,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,113,195,89,250,66,273,60,269,63,252,71,198,94,149,117"/>
-<area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBox.html#ae545f6de8888eae2f552ed72a5497b2d" title="gets the box angles" alt="" coords="265,81,436,126"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="202,121,252,116,247,118,204,126"/>
-<area shape="rect" id="Node000004" href="$classmolsys_1_1SimulationBox.html#a81c7ee944222547e6e980e8325a08757" title="gets the box dimensions" alt="" coords="265,150,436,195"/>
-<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="203,149,252,158,247,159,203,154"/>
-<area shape="rect" id="Node000005" href="$classmolsys_1_1SimulationBox.html#ae16dde6520118fd796cbf4145da598be" title="Get the number of atoms." alt="" coords="265,220,436,264"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="150,158,252,205,270,214,264,214,250,210,149,163"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="308,29,302,20,307,11,323,5,350,3,379,5,396,14,391,14,378,10,350,8,325,10,310,15,307,20,313,29"/>
+<area shape="rect" id="Node000001" title="write the header of the beads trajectory file" alt="" coords="5,109,203,154"/>
+<area shape="rect" id="Node000002" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="251,5,450,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,107,250,60,269,54,265,57,252,65,151,111"/>
+<area shape="rect" id="Node000004" href="$classmolsys_1_1SimulationBox.html#a36dcc6be621cbc1f0bb32ed1fa36f998" title="gets the box angles" alt="" coords="265,75,436,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="202,115,252,110,247,112,204,120"/>
+<area shape="rect" id="Node000005" href="$classmolsys_1_1SimulationBox.html#ab1a8e548ef7a94d6760bd1fdd5d1519a" title="gets the box dimensions" alt="" coords="265,144,436,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="203,143,252,151,247,153,203,148"/>
+<area shape="rect" id="Node000006" href="$classmolsys_1_1SimulationBox.html#ae16dde6520118fd796cbf4145da598be" title="Get the number of atoms." alt="" coords="265,213,436,258"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="150,152,252,199,270,208,264,207,250,203,149,157"/>
+<area shape="rect" id="Node000003" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="498,14,662,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="450,25,485,27,480,28,451,30"/>
 </map>

@@ -4,6 +4,7 @@ var dir_a7f531b1c37460085cedd304cb8df01d =
     [ "engineFactory.hpp", "engineFactory_8hpp.html", null ],
     [ "engineOutput.hpp", "engineOutput_8hpp.html", "engineOutput_8hpp" ],
     [ "hessianEngine.hpp", "hessianEngine_8hpp.html", "hessianEngine_8hpp" ],
+    [ "hessianEngineDetail.hpp", "hessianEngineDetail_8hpp.html", "hessianEngineDetail_8hpp" ],
     [ "hybridMDEngine.hpp", "hybridMDEngine_8hpp.html", "hybridMDEngine_8hpp" ],
     [ "mdEngine.hpp", "mdEngine_8hpp.html", "mdEngine_8hpp" ],
     [ "mmmdEngine.hpp", "mmmdEngine_8hpp.html", "mmmdEngine_8hpp" ],

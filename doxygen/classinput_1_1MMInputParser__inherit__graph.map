@@ -1,5 +1,5 @@
 <map id="input::MMInputParser" name="input::MMInputParser">
-<area shape="rect" id="Node000001" title="MMInputParser inherits from InputFileParser." alt="" coords="6,438,205,622"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1InputFileParser.html" title="Base class for parsing the input file." alt="" coords="5,5,205,390"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,403,108,439,103,438,105,408"/>
+<area shape="rect" id="Node000001" title="MMInputParser inherits from InputFileParser." alt="" coords="5,304,204,511"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputFileParser.html" title="Base class for parsing the input file." alt="" coords="31,5,179,256"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,269,107,305,102,304,104,274"/>
 </map>

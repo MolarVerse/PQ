@@ -1,0 +1,13 @@
+<map id="virial::intraMolecularVirialCorrection" name="virial::intraMolecularVirialCorrection">
+<area shape="rect" id="Node000001" title="Calculate intramolecular virial correction tensor without side effects." alt="" coords="5,105,196,150"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBox.html#ad45116d7d5b1cc61ae0139d96e9479ff" title="applies periodic boundary conditions to a position" alt="" coords="247,5,418,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,103,243,60,260,55,256,58,245,65,151,107"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBox.html#a123d9b807c190d1da6bb02d37645acf6" title="get all molecules" alt="" coords="247,75,418,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="195,113,233,109,228,111,197,118"/>
+<area shape="rect" id="Node000004" href="$globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="280,143,385,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="196,137,267,148,262,149,196,142"/>
+<area shape="rect" id="Node000006" href="$classlinalg_1_1StaticMatrix3x3.html#a92d43b922c9ef167b9ebba0e67e99462" title=" " alt="" coords="244,195,421,239"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="161,148,261,188,256,190,160,153"/>
+<area shape="rect" id="Node000005" href="$classSingleton.html#a86393ca65e5b91227f2b2491dcf7c653" title=" " alt="" coords="469,135,646,179"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="385,154,456,157,451,157,386,160"/>
+</map>

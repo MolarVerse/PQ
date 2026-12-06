@@ -138,13 +138,14 @@ Collaboration diagram for input::parameterFile::AngleSection:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a4d4ade642b16eeefdf3cb94618aec497" id="r_a4d4ade642b16eeefdf3cb94618aec497"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d4ade642b16eeefdf3cb94618aec497">keyword</a> () override</td></tr>
 <tr class="memdesc:a4d4ade642b16eeefdf3cb94618aec497"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns the keyword of the angle section  <br /></td></tr>
-<tr class="memitem:a9bd006578382a2011890e25dff4d9523" id="r_a9bd006578382a2011890e25dff4d9523"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9bd006578382a2011890e25dff4d9523">processSection</a> (std::vector&lt; std::string &gt; &amp;lineElements, <a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;<a class="el" href="namespaceengine.html">engine</a>, size_t lineNumber) override</td></tr>
-<tr class="memdesc:a9bd006578382a2011890e25dff4d9523"><td class="mdescLeft">&#160;</td><td class="mdescRight">processes one line of the angle section of the parameter file and adds the angle type to the force field  <br /></td></tr>
-<tr class="memitem:afaf14a5caa194d5bc1421ad52f1c9fb9" id="r_afaf14a5caa194d5bc1421ad52f1c9fb9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afaf14a5caa194d5bc1421ad52f1c9fb9">processHeader</a> (std::vector&lt; std::string &gt; &amp;, <a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;, size_t) override</td></tr>
+<tr class="memitem:aa96e09d68681b552667b42b55732ac4b" id="r_aa96e09d68681b552667b42b55732ac4b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa96e09d68681b552667b42b55732ac4b">processSection</a> (std::vector&lt; std::string &gt; &amp;lineElements, size_t lineNumber, <a class="el" href="structinput_1_1parameterFile_1_1ParamterFileProcessData.html">ParamterFileProcessData</a> &amp;processData) override</td></tr>
+<tr class="memdesc:aa96e09d68681b552667b42b55732ac4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">processes one line of the angle section of the parameter file and adds the angle type to the force field  <br /></td></tr>
+<tr class="memitem:a714a8305df3c6e0ccb9e77813c27fcb1" id="r_a714a8305df3c6e0ccb9e77813c27fcb1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a714a8305df3c6e0ccb9e77813c27fcb1">processHeader</a> (std::vector&lt; std::string &gt; &amp;lineElements, size_t lineNumber, <a class="el" href="structinput_1_1parameterFile_1_1ParamterFileProcessData.html">ParamterFileProcessData</a> &amp;processData) override</td></tr>
+<tr class="memdesc:a714a8305df3c6e0ccb9e77813c27fcb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">processes the header of the section, not implemented yet  <br /></td></tr>
 <tr class="inherit_header pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html">input::parameterFile::ParameterFileSection</a></td></tr>
 <tr class="memitem:a47b5aea7fe64eba5a6fd803babf44961 inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection" id="r_a47b5aea7fe64eba5a6fd803babf44961"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#a47b5aea7fe64eba5a6fd803babf44961">~ParameterFileSection</a> ()=default</td></tr>
-<tr class="memitem:a454cc6f09bfcb1657d0e43a9e322ad46 inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection" id="r_a454cc6f09bfcb1657d0e43a9e322ad46"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#a454cc6f09bfcb1657d0e43a9e322ad46">process</a> (std::vector&lt; std::string &gt; &amp;lineElements, <a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;<a class="el" href="namespaceengine.html">engine</a>, size_t &amp;lineNumber)</td></tr>
-<tr class="memdesc:a454cc6f09bfcb1657d0e43a9e322ad46 inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection"><td class="mdescLeft">&#160;</td><td class="mdescRight">reads a general parameter file section  <br /></td></tr>
+<tr class="memitem:ad4864abe66cf946b05f09b05b8aaf876 inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection" id="r_ad4864abe66cf946b05f09b05b8aaf876"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#ad4864abe66cf946b05f09b05b8aaf876">process</a> (std::vector&lt; std::string &gt; &amp;lineElements, size_t &amp;lineNumber, <a class="el" href="structinput_1_1parameterFile_1_1ParamterFileProcessData.html">ParamterFileProcessData</a> &amp;processData)</td></tr>
+<tr class="memdesc:ad4864abe66cf946b05f09b05b8aaf876 inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection"><td class="mdescLeft">&#160;</td><td class="mdescRight">reads a general parameter file section  <br /></td></tr>
 <tr class="memitem:a7e869bcea585b8af8c796d25eceb72ed inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection" id="r_a7e869bcea585b8af8c796d25eceb72ed"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#a7e869bcea585b8af8c796d25eceb72ed">endedNormally</a> (bool)</td></tr>
 <tr class="memdesc:a7e869bcea585b8af8c796d25eceb72ed inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection"><td class="mdescLeft">&#160;</td><td class="mdescRight">check if section ended normally  <br /></td></tr>
 <tr class="memitem:aa5389a2e9753ea7e416b70cf81804101 inherit pub_methods_classinput_1_1parameterFile_1_1ParameterFileSection" id="r_aa5389a2e9753ea7e416b70cf81804101"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#aa5389a2e9753ea7e416b70cf81804101">setFp</a> (std::ifstream *file)</td></tr>
@@ -183,8 +184,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="afaf14a5caa194d5bc1421ad52f1c9fb9" name="afaf14a5caa194d5bc1421ad52f1c9fb9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afaf14a5caa194d5bc1421ad52f1c9fb9">&#9670;&#160;</a></span>processHeader()</h2>
+<a id="a714a8305df3c6e0ccb9e77813c27fcb1" name="a714a8305df3c6e0ccb9e77813c27fcb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a714a8305df3c6e0ccb9e77813c27fcb1">&#9670;&#160;</a></span>processHeader()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -195,32 +196,34 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">void input::parameterFile::AngleSection::processHeader </td>
           <td>(</td>
-          <td class="paramtype">std::vector&lt; std::string &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+          <td class="paramtype">std::vector&lt; std::string &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lineElements</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>lineNumber</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structinput_1_1parameterFile_1_1ParamterFileProcessData.html">ParamterFileProcessData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>processData</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implements <a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#aa68b107f2d0cf0d4518d6ebf1a250d77">input::parameterFile::ParameterFileSection</a>.</p>
+<p>processes the header of the section, not implemented yet </p>
+
+<p>Implements <a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#a5e3279bd58a88b7826adbb11be133316">input::parameterFile::ParameterFileSection</a>.</p>
 
 </div>
 </div>
-<a id="a9bd006578382a2011890e25dff4d9523" name="a9bd006578382a2011890e25dff4d9523"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9bd006578382a2011890e25dff4d9523">&#9670;&#160;</a></span>processSection()</h2>
+<a id="aa96e09d68681b552667b42b55732ac4b" name="aa96e09d68681b552667b42b55732ac4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa96e09d68681b552667b42b55732ac4b">&#9670;&#160;</a></span>processSection()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -236,12 +239,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>, </td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>lineNumber</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>lineNumber</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structinput_1_1parameterFile_1_1ParamterFileProcessData.html">ParamterFileProcessData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>processData</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -260,8 +263,8 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">lineElements</td><td></td></tr>
-    <tr><td class="paramname">engine</td><td></td></tr>
-    <tr><td class="paramname">lineNumber</td><td>the line number in the parameter file being processed</td></tr>
+    <tr><td class="paramname">lineNumber</td><td>the line number in the parameter file being processed </td></tr>
+    <tr><td class="paramname">processData</td><td>Reference to the <a class="el" href="structinput_1_1parameterFile_1_1ParamterFileProcessData.html">ParamterFileProcessData</a> object used to store processed parameter file data</td></tr>
   </table>
   </dd>
 </dl>
@@ -272,12 +275,12 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p>Implements <a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#a30ba0d94fb2b2276224cf046ed7e4484">input::parameterFile::ParameterFileSection</a>.</p>
+<p>Implements <a class="el" href="classinput_1_1parameterFile_1_1ParameterFileSection.html#ada6a940700fd05fc8cb9d17ab3f92e81">input::parameterFile::ParameterFileSection</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="classinput_1_1parameterFile_1_1AngleSection_a9bd006578382a2011890e25dff4d9523_icgraph.png" border="0" usemap="#aclassinput_1_1parameterFile_1_1AngleSection_a9bd006578382a2011890e25dff4d9523_icgraph" loading="lazy" alt=""/></div>
-<map name="aclassinput_1_1parameterFile_1_1AngleSection_a9bd006578382a2011890e25dff4d9523_icgraph" id="aclassinput_1_1parameterFile_1_1AngleSection_a9bd006578382a2011890e25dff4d9523_icgraph">
+<div class="center"><img src="classinput_1_1parameterFile_1_1AngleSection_aa96e09d68681b552667b42b55732ac4b_icgraph.png" border="0" usemap="#aclassinput_1_1parameterFile_1_1AngleSection_aa96e09d68681b552667b42b55732ac4b_icgraph" loading="lazy" alt=""/></div>
+<map name="aclassinput_1_1parameterFile_1_1AngleSection_aa96e09d68681b552667b42b55732ac4b_icgraph" id="aclassinput_1_1parameterFile_1_1AngleSection_aa96e09d68681b552667b42b55732ac4b_icgraph">
 <area shape="rect" title="processes one line of the angle section of the parameter file and adds the angle type to the force fi..." alt="" coords="122,5,342,50"/>
 <area shape="rect" href="testAngleTypesSection_8cpp.html#a03a2859850f3d02caaff7613f7856e5c" title="test bonds section processing one line" alt="" coords="5,14,74,42"/>
 <area shape="poly" title=" " alt="" coords="104,28,74,30,74,25,109,27"/>

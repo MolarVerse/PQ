@@ -1,5 +1,7 @@
 <map id="TestConstraints::SetUp" name="TestConstraints::SetUp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,14,174,42"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,48,174,76"/>
 <area shape="rect" id="Node000002" href="$classTestConstraints.html#a895d9e74de83b87a54fb86deb9161169" title="adds the two bond constraints used by the fixture&#39;s molecules to the given Constraints object" alt="" coords="222,5,430,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,25,209,27,203,28,174,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,47,209,44,204,46,174,53"/>
+<area shape="rect" id="Node000003" href="$classConstraintSettings.html#a90bd1cacc52b8160d90b22afea7a72eb" title="activate the shake algorithm" alt="" coords="242,75,410,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="174,72,229,82,224,83,174,77"/>
 </map>

@@ -1,10 +1,10 @@
 <map id="manostat::Manostat::calculatePressure" name="manostat::Manostat::calculatePressure">
 <area shape="rect" id="Node000001" title="calculate the pressure of the system" alt="" coords="859,165,1012,210"/>
-<area shape="rect" id="Node000002" href="$classmanostat_1_1BerendsenManostat.html#a7a9748b3087f0741329d35036cd661e5" title="apply Berendsen manostat for NPT ensemble" alt="" coords="590,96,811,140"/>
+<area shape="rect" id="Node000002" href="$classmanostat_1_1BerendsenManostat.html#a7d8048a03aad0abb042ddc3de8b670bf" title="apply Berendsen manostat for NPT ensemble" alt="" coords="590,96,811,140"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="841,160,779,143,779,138,847,160"/>
-<area shape="rect" id="Node000004" href="$classmanostat_1_1Manostat.html#a0f1386ec13dba9b36d9bd3a673cc60fb" title="apply dummy manostat for NVT ensemble" alt="" coords="624,26,777,71"/>
+<area shape="rect" id="Node000004" href="$classmanostat_1_1Manostat.html#afa50720b5ca4987686fff5cb84a9f26f" title="apply dummy manostat for NVT ensemble" alt="" coords="624,26,777,71"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="899,153,859,119,810,85,777,71,777,65,813,81,862,115,905,154"/>
-<area shape="rect" id="Node000008" href="$classmanostat_1_1StochasticRescalingManostat.html#adcfbf354678725eac1c03cb49e24ad07" title="apply Stochastic Rescaling manostat for NPT ensemble" alt="" coords="590,165,811,210"/>
+<area shape="rect" id="Node000008" href="$classmanostat_1_1StochasticRescalingManostat.html#a3acf18b1230d6bafff8d967eb8260fe8" title="apply Stochastic Rescaling manostat for NPT ensemble" alt="" coords="590,165,811,210"/>
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="841,187,812,190,812,185,846,187"/>
 <area shape="rect" id="Node000009" href="$testManostatRegressions_8cpp.html#a1f756f545c116c48ec8f238211e42f1b" title=" " alt="" coords="386,205,454,233"/>
 <area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="854,213,812,224,710,233,609,234,454,225,454,220,609,229,710,228,811,219,849,214"/>

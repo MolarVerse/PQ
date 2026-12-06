@@ -105,8 +105,6 @@ $(function(){initNavTree('testManostatRegressions_8cpp.html','',''); });
 <code>#include &lt;vector&gt;</code><br />
 <code>#include &quot;<a class="el" href="atom_8hpp.html">atom.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="berendsenManostat_8hpp.html">berendsenManostat.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="conversionFactors_8hpp.html">constants/conversionFactors.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="internalConversionFactors_8hpp.html">constants/internalConversionFactors.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="config_2enums_2manostat_8hpp.html">enums/manostat.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="exceptions_8hpp.html">exceptions.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="generalSettings_8hpp.html">generalSettings.hpp</a>&quot;</code><br />
@@ -114,352 +112,394 @@ $(function(){initNavTree('testManostatRegressions_8cpp.html','',''); });
 <code>#include &quot;<a class="el" href="molecule_8hpp.html">molecule.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="orthorhombicBox_8hpp.html">orthorhombicBox.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="physicalData_8hpp.html">physicalData.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="potentialSettings_8hpp.html">potentialSettings.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="resetKinetics_8hpp.html">resetKinetics.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="resetKineticsSettings_8hpp.html">resetKineticsSettings.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="settings_8hpp.html">settings.hpp</a>&quot;</code><br />
 <code>#include &quot;simulationBox.hpp&quot;</code><br />
 <code>#include &quot;<a class="el" href="stochasticRescalingManostat_8hpp.html">stochasticRescalingManostat.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="thermostatSettings_8hpp.html">thermostatSettings.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="throwWithMessage_8hpp.html">throwWithMessage.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="timingsSettings_8hpp.html">timingsSettings.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="triclinicBox_8hpp.html">triclinicBox.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="unit__types_8hpp.html">unit_types.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="units_8hpp.html">units.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="vector3dClass_8hpp.html">vector3d/vector3dClass.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for testManostatRegressions.cpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="testManostatRegressions_8cpp__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2manostat_2testManostatRegressions_8cpp" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2manostat_2testManostatRegressions_8cpp" id="a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2manostat_2testManostatRegressions_8cpp">
-<area shape="rect" title=" " alt="" coords="2112,5,2330,67"/>
-<area shape="rect" title=" " alt="" coords="5,208,109,235"/>
-<area shape="poly" title=" " alt="" coords="2109,38,1612,41,931,50,600,60,318,73,114,92,53,104,23,117,15,134,17,154,26,175,38,195,33,196,21,177,11,155,9,133,19,113,51,99,114,87,317,68,600,54,931,45,1612,36,2114,36"/>
-<area shape="rect" title=" " alt="" coords="224,359,279,387"/>
-<area shape="poly" title=" " alt="" coords="2109,40,1693,51,1138,66,640,88,474,102,422,110,396,117,366,139,341,166,319,196,301,229,275,293,260,345,255,343,270,291,296,226,314,194,336,163,363,135,393,113,421,104,473,97,640,83,1137,61,1693,45,2114,39"/>
-<area shape="rect" title=" " alt="" coords="6107,359,6170,387"/>
-<area shape="poly" title=" " alt="" coords="2330,35,3148,36,4368,45,4978,54,5507,68,5896,87,6018,99,6083,112,6117,129,6141,148,6159,173,6176,207,6183,244,6179,282,6168,317,6155,348,6151,343,6163,316,6174,281,6178,244,6170,208,6155,175,6137,152,6114,134,6081,118,6017,104,5895,92,5507,73,4978,59,4368,50,3148,41,2330,40"/>
-<area shape="rect" title=" " alt="" coords="434,283,510,311"/>
-<area shape="poly" title=" " alt="" coords="2109,39,1834,47,1475,59,1293,69,1124,82,980,98,871,118,763,152,661,196,572,241,507,277,504,273,569,236,658,191,762,147,870,112,979,93,1124,77,1293,64,1475,54,1834,41,2115,38"/>
-<area shape="rect" title=" " alt="" coords="303,359,366,387"/>
-<area shape="poly" title=" " alt="" coords="2109,40,1736,51,1241,66,782,88,616,102,519,118,467,132,426,146,391,169,358,209,342,242,334,278,332,314,333,345,328,343,327,314,329,278,337,241,353,206,388,165,423,142,465,127,518,112,616,97,782,83,1240,61,1736,45,2115,39"/>
-<area shape="rect" href="atom_8hpp.html" title=" " alt="" coords="2102,208,2185,235"/>
-<area shape="poly" title=" " alt="" coords="2210,66,2157,195,2153,191,2206,69"/>
-<area shape="rect" href="berendsenManostat_8hpp.html" title=" " alt="" coords="1646,208,1825,235"/>
-<area shape="poly" title=" " alt="" coords="2109,64,2031,89,1949,117,1852,161,1772,202,1770,197,1850,156,1947,113,2030,84,2114,63"/>
-<area shape="rect" href="conversionFactors_8hpp.html" title=" " alt="" coords="5927,208,6160,235"/>
-<area shape="poly" title=" " alt="" coords="2330,35,3164,38,4401,48,5012,58,5535,72,5904,89,6013,100,6044,106,6060,113,6071,132,6072,153,6068,175,6060,196,6056,191,6063,173,6067,153,6066,133,6057,117,6043,111,6012,106,5904,95,5534,77,5012,63,4401,54,3164,43,2330,40"/>
-<area shape="rect" href="internalConversionFactors_8hpp.html" title=" " alt="" coords="5835,115,6047,160"/>
-<area shape="poly" title=" " alt="" coords="2330,35,2997,38,4007,49,4543,59,5050,72,5487,90,5817,112,5822,115,5817,115,5817,118,5487,95,5050,78,4543,64,4007,55,2997,44,2330,40"/>
-<area shape="rect" href="config_2enums_2manostat_8hpp.html" title=" " alt="" coords="5865,359,6025,387"/>
-<area shape="poly" title=" " alt="" coords="2330,36,3672,61,4486,83,4827,97,5085,112,5198,117,5296,115,5464,108,5544,112,5626,127,5714,157,5814,205,5855,235,5889,272,5915,311,5934,346,5930,344,5911,313,5884,276,5851,239,5812,210,5712,161,5624,132,5543,118,5464,114,5296,120,5198,122,5085,118,4827,102,4486,89,3672,66,2330,42"/>
-<area shape="rect" href="exceptions_8hpp.html" title=" " alt="" coords="2361,208,2481,235"/>
-<area shape="poly" title=" " alt="" coords="2330,61,2372,82,2406,113,2416,132,2423,153,2426,194,2421,191,2417,154,2412,134,2402,117,2369,87,2330,66"/>
-<area shape="rect" href="generalSettings_8hpp.html" title=" " alt="" coords="5649,208,5801,235"/>
-<area shape="poly" title=" " alt="" coords="2330,35,2739,37,3360,47,4097,70,4478,88,4852,112,5073,132,5291,157,5637,206,5631,206,5291,162,5072,138,4851,118,4478,94,4096,75,3360,52,2739,42,2330,40"/>
-<area shape="rect" href="manostatSettings_8hpp.html" title=" " alt="" coords="5276,208,5440,235"/>
-<area shape="poly" title=" " alt="" coords="2330,37,2665,43,3157,57,3734,80,4323,112,4585,132,4791,151,5263,207,5258,207,4790,156,4585,137,4322,118,3733,85,3157,62,2665,49,2330,42"/>
-<area shape="rect" href="molecule_8hpp.html" title=" " alt="" coords="1960,124,2069,151"/>
-<area shape="poly" title=" " alt="" coords="2160,67,2056,119,2054,114,2155,69"/>
-<area shape="rect" href="orthorhombicBox_8hpp.html" title=" " alt="" coords="883,124,1044,151"/>
-<area shape="poly" title=" " alt="" coords="2109,42,1667,68,1381,89,1093,118,1053,123,1051,118,1093,112,1381,84,1666,63,2114,41"/>
-<area shape="rect" href="physicalData_8hpp.html" title=" " alt="" coords="367,208,502,235"/>
-<area shape="poly" title=" " alt="" coords="2109,40,1756,52,1292,67,864,89,710,103,619,118,575,134,532,156,464,200,461,196,530,151,573,129,618,112,709,98,864,84,1292,62,1756,46,2115,39"/>
-<area shape="rect" href="potentialSettings_8hpp.html" title=" " alt="" coords="5465,208,5625,235"/>
-<area shape="poly" title=" " alt="" coords="2330,35,2705,40,3264,52,3924,75,4265,91,4600,112,4840,133,5078,158,5452,207,5447,207,5077,163,4840,138,4599,118,4265,97,3924,80,3264,57,2704,45,2330,41"/>
-<area shape="rect" href="resetKinetics_8hpp.html" title=" " alt="" coords="2258,124,2392,151"/>
-<area shape="poly" title=" " alt="" coords="2253,65,2303,113,2298,112,2252,70"/>
-<area shape="rect" href="resetKineticsSettings_8hpp.html" title=" " alt="" coords="2606,208,2793,235"/>
-<area shape="poly" title=" " alt="" coords="2303,65,2431,113,2655,202,2650,201,2429,117,2303,70"/>
-<area shape="rect" href="settings_8hpp.html" title=" " alt="" coords="3901,124,4002,151"/>
-<area shape="poly" title=" " alt="" coords="2330,41,3888,131,3883,133,2330,46"/>
-<area shape="rect" href="thermostatSettings_8hpp.html" title=" " alt="" coords="5078,208,5252,235"/>
-<area shape="poly" title=" " alt="" coords="2330,38,3038,62,3522,84,4015,112,4537,151,5065,207,5060,207,4537,157,4014,118,3522,90,3038,68,2330,43"/>
-<area shape="rect" title=" " alt="" coords="6236,124,6379,151"/>
-<area shape="poly" title=" " alt="" coords="2330,36,3135,43,4351,57,5528,80,5961,95,6115,103,6217,112,6247,120,6242,120,6217,118,6115,109,5961,100,5527,86,4350,63,3135,48,2330,41"/>
-<area shape="rect" href="stochasticRescalingManostat_8hpp.html" title=" " alt="" coords="1383,208,1622,235"/>
-<area shape="poly" title=" " alt="" coords="2109,58,1985,86,1848,118,1689,163,1557,205,1555,200,1687,158,1847,112,1984,81,2114,57"/>
-<area shape="rect" href="throwWithMessage_8hpp.html" title=" " alt="" coords="32,124,207,151"/>
-<area shape="poly" title=" " alt="" coords="2110,40,1717,51,1172,66,625,88,398,102,225,118,193,122,190,118,225,112,397,97,625,83,1172,61,1717,45,2115,39"/>
-<area shape="rect" href="timingsSettings_8hpp.html" title=" " alt="" coords="2359,283,2510,311"/>
-<area shape="poly" title=" " alt="" coords="2225,65,2233,111,2249,159,2272,200,2307,233,2343,257,2383,277,2377,277,2340,261,2303,237,2268,204,2244,161,2228,113,2222,70"/>
-<area shape="rect" href="triclinicBox_8hpp.html" title=" " alt="" coords="1105,124,1228,151"/>
-<area shape="poly" title=" " alt="" coords="2110,49,1243,131,1242,126,2114,46"/>
-<area shape="rect" href="units_8hpp.html" title=" " alt="" coords="1468,124,1550,151"/>
-<area shape="poly" title=" " alt="" coords="2109,50,1886,80,1621,118,1565,128,1564,122,1621,112,1885,75,2114,49"/>
-<area shape="rect" title=" " alt="" coords="3978,359,4053,387"/>
-<area shape="poly" title=" " alt="" coords="2186,223,2564,248,2785,265,2947,281,3023,295,3099,308,3229,321,3340,327,3530,328,3721,331,3832,340,3966,359,3961,359,3832,345,3720,336,3530,333,3340,332,3228,326,3098,314,3022,300,2946,286,2784,270,2564,253,2186,228"/>
-<area shape="rect" title=" " alt="" coords="3350,283,3409,311"/>
-<area shape="poly" title=" " alt="" coords="2186,223,2349,233,2793,255,3237,281,3338,291,3332,292,3237,286,2793,260,2349,238,2186,228"/>
-<area shape="rect" title=" " alt="" coords="1985,283,2081,311"/>
-<area shape="poly" title=" " alt="" coords="2126,235,2066,277,2064,272,2121,237"/>
-<area shape="rect" href="strongTypes_8hpp.html" title=" " alt="" coords="2105,283,2233,311"/>
-<area shape="poly" title=" " alt="" coords="2150,234,2162,270,2157,267,2147,238"/>
-<area shape="rect" title=" " alt="" coords="1361,679,1468,706"/>
-<area shape="poly" title=" " alt="" coords="2185,233,2220,252,2235,266,2247,282,2252,297,2252,313,2242,345,2226,373,2215,388,2173,426,2128,460,2032,519,1929,568,1826,607,1725,637,1631,660,1483,686,1483,681,1630,654,1724,632,1824,602,1927,563,2029,514,2125,455,2170,422,2211,385,2222,370,2237,343,2246,312,2247,297,2243,285,2231,269,2217,257,2184,239"/>
-<area shape="rect" title=" " alt="" coords="3129,359,3198,387"/>
-<area shape="poly" title=" " alt="" coords="2233,300,2346,308,2561,318,2730,320,2899,329,2998,340,3117,359,3111,359,2997,345,2899,334,2730,326,2561,323,2346,314,2233,306"/>
-<area shape="rect" title=" " alt="" coords="2136,359,2202,387"/>
-<area shape="poly" title=" " alt="" coords="2171,310,2171,345,2167,342,2167,314"/>
-<area shape="rect" title=" " alt="" coords="1590,359,1713,387"/>
-<area shape="poly" title=" " alt="" coords="2102,310,2093,314,1912,337,1729,361,1728,356,1912,332,2093,308,2107,309"/>
-<area shape="rect" href="unit__types_8hpp.html" title=" " alt="" coords="1737,359,1854,387"/>
-<area shape="poly" title=" " alt="" coords="2107,311,1870,360,1869,354,2102,312"/>
-<area shape="rect" title=" " alt="" coords="1208,435,1327,462"/>
-<area shape="poly" title=" " alt="" coords="1734,385,1725,389,1343,441,1342,436,1725,384,1739,384"/>
-<area shape="rect" title=" " alt="" coords="1702,435,1890,462"/>
-<area shape="poly" title=" " alt="" coords="1797,385,1798,421,1794,417,1794,389"/>
-<area shape="rect" href="staticMatrix_8hpp.html" title=" " alt="" coords="792,435,919,462"/>
-<area shape="poly" title=" " alt="" coords="1734,386,1725,389,1501,413,1279,429,935,447,934,442,1278,424,1500,407,1725,384,1739,385"/>
-<area shape="poly" title=" " alt="" coords="1771,386,1731,410,1691,437,1614,498,1542,563,1437,670,1435,665,1539,560,1611,494,1687,433,1729,406,1766,388"/>
-<area shape="rect" href="staticMatrix3x3_8hpp.html" title=" " alt="" coords="566,510,799,538"/>
-<area shape="poly" title=" " alt="" coords="827,462,728,507,726,502,822,464"/>
-<area shape="rect" href="staticMatrix3x3Class_8hpp.html" title=" " alt="" coords="762,594,949,622"/>
-<area shape="poly" title=" " alt="" coords="858,461,858,580,853,577,854,465"/>
-<area shape="rect" title=" " alt="" coords="512,679,591,706"/>
-<area shape="poly" title=" " alt="" coords="646,538,610,560,579,588,569,605,562,625,554,665,551,661,557,624,564,603,575,584,607,555,641,540"/>
-<area shape="rect" title=" " alt="" coords="328,586,514,631"/>
-<area shape="poly" title=" " alt="" coords="643,538,506,583,504,578,638,539"/>
-<area shape="rect" title=" " alt="" coords="973,594,1048,622"/>
-<area shape="poly" title=" " alt="" coords="762,536,858,556,962,583,971,589,966,588,960,589,857,561,761,541"/>
-<area shape="poly" title=" " alt="" coords="711,536,817,588,811,587,710,541"/>
-<area shape="rect" title=" " alt="" coords="590,594,738,622"/>
-<area shape="poly" title=" " alt="" coords="681,537,672,581,668,578,677,540"/>
-<area shape="poly" title=" " alt="" coords="809,622,607,679,606,674,804,623"/>
-<area shape="poly" title=" " alt="" coords="918,620,961,628,1171,659,1348,683,1343,683,1170,664,961,633,918,625"/>
-<area shape="rect" title=" " alt="" coords="764,679,947,706"/>
-<area shape="poly" title=" " alt="" coords="858,621,858,665,854,661,854,625"/>
-<area shape="poly" title=" " alt="" coords="1743,233,1766,282,1789,346,1784,343,1761,284,1741,238"/>
-<area shape="rect" href="manostat_2manostat_8hpp.html" title=" " alt="" coords="1596,283,1707,311"/>
-<area shape="poly" title=" " alt="" coords="1723,235,1679,275,1677,271,1718,237"/>
-<area shape="poly" title=" " alt="" coords="1653,309,1654,345,1650,342,1650,314"/>
-<area shape="poly" title=" " alt="" coords="1678,309,1759,352,1754,351,1677,314"/>
-<area shape="poly" title=" " alt="" coords="6065,233,6092,254,6115,282,6129,313,6137,345,6132,342,6124,314,6111,285,6088,258,6063,238"/>
-<area shape="rect" href="natureConstants_8hpp.html" title=" " alt="" coords="5944,283,6100,311"/>
-<area shape="poly" title=" " alt="" coords="6042,234,6032,270,6029,266,6038,238"/>
-<area shape="poly" title=" " alt="" coords="6044,309,6107,351,6102,350,6042,314"/>
-<area shape="poly" title=" " alt="" coords="5969,158,6018,198,6013,197,5967,163"/>
-<area shape="poly" title=" " alt="" coords="5929,159,5914,197,5913,216,5918,234,5939,257,5967,277,5962,276,5935,262,5913,237,5907,217,5909,196,5924,162"/>
-<area shape="rect" title=" " alt="" coords="4468,435,4534,462"/>
-<area shape="poly" title=" " alt="" coords="5867,385,5853,389,5569,407,5182,425,4549,448,4549,443,5182,420,5568,402,5853,384,5862,386"/>
-<area shape="rect" title=" " alt="" coords="5007,435,5131,462"/>
-<area shape="poly" title=" " alt="" coords="5867,385,5853,389,5456,424,5146,445,5146,440,5455,419,5853,384,5862,386"/>
-<area shape="rect" title=" " alt="" coords="5568,435,5776,462"/>
-<area shape="poly" title=" " alt="" coords="5899,387,5736,433,5735,428,5893,388"/>
-<area shape="rect" href="baseException_8hpp.html" title=" " alt="" coords="2790,283,2934,311"/>
-<area shape="poly" title=" " alt="" coords="2481,230,2777,281,2772,281,2481,235"/>
-<area shape="rect" href="color_8hpp.html" title=" " alt="" coords="2585,359,2665,387"/>
-<area shape="poly" title=" " alt="" coords="2472,233,2521,252,2568,281,2596,312,2615,346,2610,344,2591,315,2565,285,2519,257,2472,239"/>
-<area shape="poly" title=" " alt="" coords="2823,311,2680,357,2679,352,2817,312"/>
-<area shape="rect" href="exceptionTypes_8hpp.html" title=" " alt="" coords="2955,359,3106,387"/>
-<area shape="poly" title=" " alt="" coords="2893,309,2989,353,2984,352,2892,314"/>
-<area shape="rect" title=" " alt="" coords="2790,359,2932,387"/>
-<area shape="poly" title=" " alt="" coords="2864,310,2864,345,2860,342,2860,314"/>
-<area shape="poly" title=" " alt="" coords="2585,383,1064,602,1063,597,2584,377"/>
-<area shape="poly" title=" " alt="" coords="2665,381,2684,384,2852,399,3075,411,3608,429,4120,440,4455,447,4450,447,4120,445,3607,435,3075,417,2852,404,2683,389,2665,386"/>
-<area shape="poly" title=" " alt="" coords="3106,383,3117,384,3521,414,3914,432,4243,441,4456,447,4450,447,4242,446,3914,437,3521,419,3117,389,3106,388"/>
-<area shape="poly" title=" " alt="" coords="3106,383,3117,384,3442,399,3998,416,4995,445,4989,445,3998,422,3442,404,3117,389,3106,388"/>
-<area shape="poly" title=" " alt="" coords="5689,235,5558,277,5476,297,5393,314,5314,321,5215,323,4984,320,4866,321,4755,326,4660,339,4620,349,4586,361,4566,374,4548,389,4518,424,4516,419,4544,386,4563,369,4584,357,4618,344,4659,334,4755,321,4865,315,4984,315,5215,317,5314,315,5393,308,5475,292,5556,272,5684,236"/>
-<area shape="poly" title=" " alt="" coords="5756,233,6039,357,6045,373,6039,389,6025,395,6000,401,5917,411,5665,428,5376,441,5147,448,5146,443,5376,435,5664,423,5916,406,5999,396,6024,390,6035,385,6040,373,6035,361,5755,238"/>
-<area shape="rect" href="defaults_8hpp.html" title=" " alt="" coords="4322,283,4424,311"/>
-<area shape="poly" title=" " alt="" coords="5651,234,5637,238,5284,265,4937,283,4439,298,4439,292,4937,277,5283,260,5637,233,5646,234"/>
-<area shape="rect" href="general_8hpp.html" title=" " alt="" coords="4996,359,5142,387"/>
-<area shape="poly" title=" " alt="" coords="5707,235,5635,276,5590,297,5543,314,5438,338,5354,347,5267,351,5158,361,5157,356,5267,346,5353,342,5438,333,5542,308,5588,292,5633,272,5701,237"/>
-<area shape="rect" href="config_2enums_2integrator_8hpp.html" title=" " alt="" coords="5681,359,5841,387"/>
-<area shape="poly" title=" " alt="" coords="5730,233,5756,345,5752,342,5726,238"/>
-<area shape="rect" href="jobtype_8hpp.html" title=" " alt="" coords="5510,359,5657,387"/>
-<area shape="poly" title=" " alt="" coords="5717,235,5651,313,5611,351,5609,346,5647,309,5712,237"/>
-<area shape="rect" href="config_2enums_2virial_8hpp.html" title=" " alt="" coords="2636,283,2766,311"/>
-<area shape="poly" title=" " alt="" coords="5651,234,5637,238,5411,254,5204,264,4836,272,4513,268,4210,258,3908,248,3584,246,3216,256,3009,268,2782,286,2781,281,3008,263,3216,251,3584,240,3908,243,4211,252,4513,262,4836,267,5204,259,5411,248,5637,233,5646,234"/>
-<area shape="poly" title=" " alt="" coords="4324,308,4304,314,4139,328,3999,334,3759,331,3643,329,3519,331,3379,341,3214,362,3213,356,3378,336,3519,326,3643,323,3759,325,3999,328,4139,323,4303,308,4319,309"/>
-<area shape="poly" title=" " alt="" coords="4324,308,4304,314,4092,329,3828,340,3215,350,2601,355,2124,362,1870,371,1870,366,2124,356,2601,350,3214,345,3828,334,4091,324,4303,308,4319,309"/>
-<area shape="rect" title=" " alt="" coords="4077,359,4290,387"/>
-<area shape="poly" title=" " alt="" coords="4342,311,4232,356,4231,351,4337,312"/>
-<area shape="rect" href="config_2enums_2convergence_8hpp.html" title=" " alt="" coords="3774,359,3954,387"/>
-<area shape="poly" title=" " alt="" coords="4324,308,4304,314,3970,361,3969,356,4303,308,4319,308"/>
-<area shape="poly" title=" " alt="" coords="3954,383,3967,384,4455,442,4450,442,3966,389,3954,388"/>
-<area shape="poly" title=" " alt="" coords="3954,383,3967,384,4263,407,4556,423,4994,445,4989,445,4555,429,4263,412,3966,389,3954,388"/>
-<area shape="poly" title=" " alt="" coords="4998,385,4985,389,4549,444,4549,439,4985,384,4993,386"/>
-<area shape="poly" title=" " alt="" coords="5071,385,5071,421,5067,417,5067,389"/>
-<area shape="poly" title=" " alt="" coords="5683,385,5669,389,5334,415,5007,433,4549,449,4549,443,5006,428,5333,410,5669,384,5678,386"/>
-<area shape="poly" title=" " alt="" coords="5683,385,5669,389,5381,420,5147,443,5146,438,5380,415,5669,384,5678,386"/>
-<area shape="poly" title=" " alt="" coords="5748,386,5700,427,5698,422,5743,388"/>
-<area shape="poly" title=" " alt="" coords="5513,379,4549,447,4549,441,5507,379"/>
-<area shape="poly" title=" " alt="" coords="5513,384,5147,439,5146,434,5507,385"/>
-<area shape="poly" title=" " alt="" coords="5600,385,5647,425,5642,424,5599,390"/>
-<area shape="poly" title=" " alt="" coords="2703,310,2712,349,2721,369,2736,384,2763,393,2818,401,2994,415,3237,425,3517,433,4078,442,4456,447,4450,447,4078,447,3517,438,3237,431,2994,420,2817,407,2762,398,2733,389,2717,372,2707,351,2700,314"/>
-<area shape="poly" title=" " alt="" coords="2709,309,2736,349,2756,369,2779,384,3074,394,3741,412,4994,445,4989,445,3740,417,3073,400,2778,389,2753,373,2732,352,2706,313"/>
-<area shape="poly" title=" " alt="" coords="5353,234,5323,277,5300,298,5274,314,5226,320,5118,326,4759,335,3701,350,2124,362,1870,371,1870,366,2124,356,3701,344,4759,330,5118,320,5225,315,5272,308,5297,293,5319,273,5348,237"/>
-<area shape="poly" title=" " alt="" coords="5410,233,5881,355,5876,354,5410,239"/>
-<area shape="rect" href="setting_8hpp.html" title=" " alt="" coords="3906,283,4000,311"/>
-<area shape="poly" title=" " alt="" coords="5278,234,5264,238,5081,251,4926,259,4663,264,4400,268,4245,274,4063,286,4016,291,4015,285,4062,281,4245,269,4400,262,4663,258,4926,254,5081,246,5263,233,5273,234"/>
-<area shape="poly" title=" " alt="" coords="3965,309,3997,348,3992,346,3963,314"/>
-<area shape="poly" title=" " alt="" coords="3903,300,2782,330,2115,348,1728,362,1728,357,2114,342,2782,324,3908,299"/>
-<area shape="rect" title=" " alt="" coords="3443,359,3535,387"/>
-<area shape="poly" title=" " alt="" coords="3908,304,3752,328,3550,361,3550,356,3751,323,3903,305"/>
-<area shape="poly" title=" " alt="" coords="1957,142,1398,175,1092,195,915,210,860,223,806,238,667,262,526,285,524,280,666,257,804,233,859,218,914,205,1092,189,1397,170,1962,141"/>
-<area shape="poly" title=" " alt="" coords="1957,143,1704,166,1538,185,1371,210,1249,236,1155,262,1061,289,939,314,796,333,684,342,572,349,428,362,382,367,380,362,427,356,571,343,683,337,795,328,938,308,1060,283,1154,257,1248,231,1370,205,1538,180,1704,161,1962,142"/>
-<area shape="poly" title=" " alt="" coords="2036,149,2113,199,2107,199,2035,154"/>
-<area shape="poly" title=" " alt="" coords="2070,142,2258,165,2376,183,2494,205,2544,220,2595,233,2774,257,2915,266,3056,270,3237,281,3338,292,3332,292,3237,286,3056,276,2914,272,2773,263,2594,238,2543,225,2492,210,2375,188,2258,171,2070,147"/>
-<area shape="poly" title=" " alt="" coords="2017,149,2032,269,2027,267,2014,154"/>
-<area shape="poly" title=" " alt="" coords="2024,149,2053,189,2092,233,2140,275,2135,274,2088,237,2049,192,2022,154"/>
-<area shape="poly" title=" " alt="" coords="2007,150,1986,185,1966,227,1960,249,1959,271,1963,291,1975,309,1992,316,2028,323,2148,333,2503,345,2879,352,3116,360,3111,360,2878,357,2503,351,2148,338,2028,328,1990,321,1971,313,1958,293,1954,272,1955,249,1961,225,1981,182,2002,153"/>
-<area shape="poly" title=" " alt="" coords="1985,151,1940,177,1896,210,1868,243,1843,279,1808,347,1805,342,1839,277,1863,240,1893,206,1937,172,1980,153"/>
-<area shape="poly" title=" " alt="" coords="921,154,526,281,524,276,925,150"/>
-<area shape="rect" href="box_8hpp.html" title=" " alt="" coords="927,208,1000,235"/>
-<area shape="poly" title=" " alt="" coords="965,149,966,193,961,191,962,154"/>
-<area shape="poly" title=" " alt="" coords="924,231,896,238,793,252,712,260,630,269,526,286,524,281,629,264,711,255,793,246,895,233,929,229"/>
-<area shape="poly" title=" " alt="" coords="999,233,1108,270,1243,308,1421,341,1578,364,1573,364,1420,347,1242,314,1106,275,999,239"/>
-<area shape="poly" title=" " alt="" coords="1000,222,1207,240,1344,257,1483,281,1738,354,1733,354,1482,286,1343,263,1206,246,1001,228"/>
-<area shape="poly" title=" " alt="" coords="982,233,1241,425,1235,425,981,238"/>
-<area shape="poly" title=" " alt="" coords="924,232,853,256,821,270,802,285,797,295,797,303,809,318,829,335,846,358,856,389,858,421,854,418,850,390,841,360,825,339,805,322,792,305,792,294,798,282,818,265,851,251,929,230"/>
-<area shape="poly" title=" " alt="" coords="972,233,1016,302,1089,405,1134,463,1185,522,1240,578,1299,629,1333,651,1370,673,1365,671,1331,656,1295,633,1237,582,1181,526,1130,467,1084,408,1011,305,970,238"/>
-<area shape="rect" title=" " alt="" coords="812,283,926,311"/>
-<area shape="poly" title=" " alt="" coords="949,234,899,276,896,271,944,237"/>
-<area shape="rect" href="vector3dClass_8hpp.html" title=" " alt="" coords="534,283,737,311"/>
-<area shape="poly" title=" " alt="" coords="924,232,710,282,709,277,929,230"/>
-<area shape="poly" title=" " alt="" coords="540,313,428,333,296,361,293,356,427,328,544,310"/>
-<area shape="poly" title=" " alt="" coords="578,313,384,362,382,362,380,357,383,356,582,310"/>
-<area shape="poly" title=" " alt="" coords="737,304,800,308,1024,315,1302,316,1949,315,2282,316,2600,322,2883,335,3006,344,3116,359,3111,359,3005,350,2882,340,2600,327,2282,322,1949,320,1302,322,1024,320,800,314,738,310"/>
-<area shape="poly" title=" " alt="" coords="554,313,480,334,449,347,430,361,415,385,406,411,399,468,403,524,412,572,408,570,398,525,393,468,400,410,410,382,426,357,446,342,478,329,559,310"/>
-<area shape="rect" href="vector3dConcepts_8hpp.html" title=" " alt="" coords="440,359,668,387"/>
-<area shape="poly" title=" " alt="" coords="623,310,581,351,578,347,619,313"/>
-<area shape="rect" title=" " alt="" coords="693,359,832,387"/>
-<area shape="poly" title=" " alt="" coords="659,309,730,351,724,351,658,314"/>
-<area shape="rect" href="concepts_8hpp.html" title=" " alt="" coords="159,435,267,462"/>
-<area shape="poly" title=" " alt="" coords="491,389,283,435,281,430,495,385"/>
-<area shape="rect" href="vector3dDepth_8hpp.html" title=" " alt="" coords="482,435,627,462"/>
-<area shape="poly" title=" " alt="" coords="556,385,557,420,552,418,553,389"/>
-<area shape="rect" href="base_8hpp.html" title=" " alt="" coords="42,594,122,622"/>
-<area shape="poly" title=" " alt="" coords="194,465,173,486,147,512,120,548,99,583,94,580,116,545,143,509,169,482,198,461"/>
-<area shape="rect" href="innerType_8hpp.html" title=" " alt="" coords="157,510,269,538"/>
-<area shape="poly" title=" " alt="" coords="214,460,216,495,210,494,212,465"/>
-<area shape="poly" title=" " alt="" coords="111,620,135,628,234,651,333,667,499,687,494,688,333,672,233,656,134,633,111,625"/>
-<area shape="poly" title=" " alt="" coords="190,541,118,588,115,584,194,537"/>
-<area shape="rect" title=" " alt="" coords="147,594,303,622"/>
-<area shape="poly" title=" " alt="" coords="216,536,223,580,218,578,214,541"/>
-<area shape="poly" title=" " alt="" coords="442,233,461,270,456,269,440,239"/>
-<area shape="poly" title=" " alt="" coords="418,238,400,259,379,285,361,316,347,346,342,343,356,313,375,282,396,255,422,234"/>
-<area shape="poly" title=" " alt="" coords="428,233,415,273,415,293,423,309,443,317,484,325,622,336,811,344,1029,349,1724,358,1719,360,1029,354,811,349,622,341,484,330,441,322,419,313,410,294,410,272,425,238"/>
-<area shape="poly" title=" " alt="" coords="385,238,317,263,247,297,220,318,204,339,201,361,205,373,213,385,235,392,285,400,438,416,779,441,774,444,438,421,284,405,234,397,210,389,200,375,195,362,199,337,216,314,244,293,315,258,389,234"/>
-<area shape="poly" title=" " alt="" coords="502,222,1561,251,2522,281,2623,289,2618,290,2522,286,1561,256,502,227"/>
-<area shape="poly" title=" " alt="" coords="5524,235,5440,278,5387,298,5332,314,5212,331,5062,341,4892,345,4711,345,4354,346,4197,351,4068,362,4068,356,4197,346,4354,341,4711,340,4892,339,5062,335,5212,326,5331,308,5386,293,5438,273,5519,236"/>
-<area shape="poly" title=" " alt="" coords="5541,234,5524,269,5498,310,5461,353,5417,389,5368,407,5298,423,5147,443,5146,437,5297,417,5366,402,5414,384,5458,350,5493,307,5520,266,5537,237"/>
-<area shape="poly" title=" " alt="" coords="5467,234,5453,238,5157,262,4867,279,4440,297,4440,291,4866,274,5157,257,5453,233,5462,234"/>
-<area shape="rect" href="config_2enums_2potential_8hpp.html" title=" " alt="" coords="4901,283,5056,311"/>
-<area shape="poly" title=" " alt="" coords="5467,234,5453,238,5072,287,5071,282,5453,233,5462,234"/>
-<area shape="poly" title=" " alt="" coords="4898,300,4753,308,4581,319,4432,336,4381,348,4355,361,4348,373,4349,385,4357,395,4371,405,4410,422,4456,438,4451,437,4408,427,4368,410,4353,399,4344,386,4342,372,4351,357,4379,343,4431,331,4580,314,4752,303,4903,300"/>
-<area shape="poly" title=" " alt="" coords="5057,306,5204,329,5265,342,5297,357,5308,378,5305,395,5292,410,5270,421,5211,436,5146,445,5146,440,5210,431,5268,416,5288,405,5301,393,5303,378,5294,361,5264,347,5203,334,5056,311"/>
-<area shape="poly" title=" " alt="" coords="2355,149,2461,191,2527,213,2595,233,2693,250,2771,256,2849,261,2947,281,3044,314,3127,352,3122,352,3042,319,2946,286,2848,267,2770,261,2692,256,2594,238,2525,219,2459,196,2355,154"/>
-<area shape="poly" title=" " alt="" coords="2279,151,2091,210,1871,289,1699,355,1697,350,1869,284,2090,205,2274,152"/>
-<area shape="poly" title=" " alt="" coords="2323,150,2291,238,2269,284,2247,313,2218,328,2178,340,2078,358,1968,368,1870,373,1870,367,1968,363,2077,352,2177,335,2216,323,2243,309,2265,281,2286,236,2319,153"/>
-<area shape="poly" title=" " alt="" coords="2326,149,2331,192,2338,214,2351,234,2371,249,2392,256,2435,257,2480,258,2502,265,2524,281,2541,302,2548,322,2550,371,2550,526,2548,537,2540,547,2513,565,2471,582,2416,598,2276,624,2107,646,1928,663,1753,676,1483,691,1483,686,1752,671,1927,658,2107,641,2275,619,2415,593,2470,577,2511,561,2537,543,2543,534,2545,525,2545,372,2543,323,2536,305,2520,285,2500,270,2479,263,2435,262,2391,262,2369,254,2347,237,2333,217,2326,193,2323,153"/>
-<area shape="poly" title=" " alt="" coords="2385,149,2627,204,2622,204,2385,154"/>
-<area shape="poly" title=" " alt="" coords="2794,232,2933,254,2997,267,3042,281,3097,312,3142,350,3137,348,3094,317,3040,286,2995,272,2933,259,2794,237"/>
-<area shape="poly" title=" " alt="" coords="2794,232,2805,233,3125,256,3438,273,3893,294,3887,294,3437,279,3124,261,2805,238,2794,237"/>
-<area shape="poly" title=" " alt="" coords="4002,137,4510,156,4878,176,5263,207,5258,208,4878,181,4509,161,4003,143"/>
-<area shape="poly" title=" " alt="" coords="3898,141,3457,165,3139,184,2809,210,2809,205,3139,179,3457,160,3903,140"/>
-<area shape="rect" href="constraintSettings_8hpp.html" title=" " alt="" coords="3580,208,3747,235"/>
-<area shape="poly" title=" " alt="" coords="3908,151,3725,206,3724,200,3903,152"/>
-<area shape="rect" href="convergenceSettings_8hpp.html" title=" " alt="" coords="3771,208,3956,235"/>
-<area shape="poly" title=" " alt="" coords="3940,151,3890,199,3887,195,3935,153"/>
-<area shape="rect" href="fileSettings_8hpp.html" title=" " alt="" coords="3980,208,4102,235"/>
-<area shape="poly" title=" " alt="" coords="3967,149,4018,198,4013,196,3965,154"/>
-<area shape="rect" href="forceFieldSettings_8hpp.html" title=" " alt="" coords="4683,208,4850,235"/>
-<area shape="poly" title=" " alt="" coords="4003,140,4282,165,4670,207,4665,207,4282,171,4003,146"/>
-<area shape="rect" href="hessianSettings_8hpp.html" title=" " alt="" coords="3212,208,3364,235"/>
-<area shape="poly" title=" " alt="" coords="3898,145,3380,210,3379,205,3903,144"/>
-<area shape="rect" href="optimizerSettings_8hpp.html" title=" " alt="" coords="4495,208,4659,235"/>
-<area shape="poly" title=" " alt="" coords="4003,143,4482,207,4477,207,4003,148"/>
-<area shape="rect" href="outputFileSettings_8hpp.html" title=" " alt="" coords="3388,208,3555,235"/>
-<area shape="poly" title=" " alt="" coords="3903,147,3564,207,3563,202,3898,148"/>
-<area shape="rect" href="qmSettings_8hpp.html" title=" " alt="" coords="4347,208,4471,235"/>
-<area shape="poly" title=" " alt="" coords="4003,145,4335,206,4329,206,4003,150"/>
-<area shape="rect" href="referenceSettings_8hpp.html" title=" " alt="" coords="2818,208,2982,235"/>
-<area shape="poly" title=" " alt="" coords="3898,142,3529,166,3268,186,2998,210,2997,205,3268,180,3529,161,3903,141"/>
-<area shape="rect" href="ringPolymerSettings_8hpp.html" title=" " alt="" coords="3006,208,3188,235"/>
-<area shape="poly" title=" " alt="" coords="3898,143,3609,171,3203,210,3203,205,3609,165,3903,143"/>
-<area shape="rect" href="simulationBoxSettings_8hpp.html" title=" " alt="" coords="4127,208,4323,235"/>
-<area shape="poly" title=" " alt="" coords="3996,149,4169,203,4164,203,3995,154"/>
-<area shape="poly" title=" " alt="" coords="4003,138,4435,159,4743,179,5065,207,5060,208,4742,184,4434,165,4003,143"/>
-<area shape="rect" href="waterModelSettings_8hpp.html" title=" " alt="" coords="4874,208,5053,235"/>
-<area shape="poly" title=" " alt="" coords="4002,139,4356,163,4861,207,4856,208,4356,168,4003,144"/>
-<area shape="poly" title=" " alt="" coords="3637,235,3539,280,3452,314,3388,331,3335,340,3214,361,3213,356,3334,335,3387,325,3451,308,3537,275,3632,237"/>
-<area shape="poly" title=" " alt="" coords="3643,235,3518,308,3460,342,3434,361,3429,373,3433,385,3490,390,3636,398,4096,415,4994,445,4989,445,4096,420,3636,403,3489,396,3430,389,3424,374,3430,357,3457,338,3515,303,3637,237"/>
-<area shape="poly" title=" " alt="" coords="3716,233,3893,280,3888,280,3716,239"/>
-<area shape="poly" title=" " alt="" coords="3865,234,3866,345,3862,341,3862,237"/>
-<area shape="poly" title=" " alt="" coords="3880,233,3928,274,3923,273,3879,238"/>
-<area shape="poly" title=" " alt="" coords="3982,233,3969,238,3658,274,3425,295,3424,290,3657,269,3969,233,3977,234"/>
-<area shape="poly" title=" " alt="" coords="4101,233,4309,281,4304,281,4101,239"/>
-<area shape="poly" title=" " alt="" coords="4028,235,3981,276,3979,271,4023,237"/>
-<area shape="poly" title=" " alt="" coords="4685,234,4672,238,4501,254,4367,263,4234,271,4063,286,4016,291,4015,286,4062,281,4233,266,4367,258,4500,249,4671,233,4680,234"/>
-<area shape="poly" title=" " alt="" coords="4805,233,4929,278,4923,278,4804,239"/>
-<area shape="poly" title=" " alt="" coords="3305,233,3354,274,3349,273,3303,238"/>
-<area shape="poly" title=" " alt="" coords="3364,231,3376,233,3664,265,3893,290,3888,290,3663,270,3375,238,3364,237"/>
-<area shape="rect" href="hessian_8hpp.html" title=" " alt="" coords="3222,359,3369,387"/>
-<area shape="poly" title=" " alt="" coords="3290,234,3296,345,3292,342,3287,238"/>
-<area shape="poly" title=" " alt="" coords="3370,382,3388,384,3706,409,4016,427,4455,446,4450,446,4016,432,3705,414,3387,389,3370,387"/>
-<area shape="poly" title=" " alt="" coords="3370,382,3388,384,3732,404,4202,421,4994,445,4989,445,4201,426,3732,409,3387,389,3370,388"/>
-<area shape="poly" title=" " alt="" coords="4564,235,4509,276,4474,297,4437,313,4384,330,4338,340,4256,347,4173,349,4069,361,4068,356,4173,344,4256,342,4337,335,4382,325,4435,309,4472,292,4506,272,4559,237"/>
-<area shape="poly" title=" " alt="" coords="4519,235,4311,286,4261,301,4209,314,4060,333,3932,341,3819,342,3713,339,3607,335,3493,336,3365,343,3214,362,3213,356,3364,338,3493,330,3607,330,3713,333,3819,336,3932,336,4059,327,4209,308,4259,296,4310,281,4513,236"/>
-<area shape="poly" title=" " alt="" coords="4497,234,4483,238,4063,286,4016,291,4015,286,4062,281,4482,233,4492,234"/>
-<area shape="rect" href="config_2enums_2optimizer_8hpp.html" title=" " alt="" coords="4364,359,4523,387"/>
-<area shape="poly" title=" " alt="" coords="4575,234,4562,273,4536,313,4512,335,4485,354,4483,348,4509,331,4532,309,4557,270,4571,237"/>
-<area shape="poly" title=" " alt="" coords="4455,385,4484,423,4479,421,4453,390"/>
-<area shape="poly" title=" " alt="" coords="4523,381,4994,438,4989,438,4523,386"/>
-<area shape="poly" title=" " alt="" coords="3458,235,3409,276,3407,271,3453,237"/>
-<area shape="poly" title=" " alt="" coords="3470,234,3454,275,3440,296,3423,313,3396,330,3372,341,3325,350,3276,353,3214,361,3213,356,3275,348,3325,345,3370,336,3394,325,3419,309,3436,292,3449,272,3466,237"/>
-<area shape="poly" title=" " alt="" coords="3556,231,3568,233,3888,260,4209,281,4309,291,4304,291,4209,286,3888,265,3567,238,3556,237"/>
-<area shape="poly" title=" " alt="" coords="3556,233,3893,286,3888,286,3555,238"/>
-<area shape="poly" title=" " alt="" coords="4350,234,4336,238,4065,264,3800,281,3425,297,3424,292,3800,276,4065,259,4335,233,4344,234"/>
-<area shape="poly" title=" " alt="" coords="4405,234,4388,271,4385,267,4400,237"/>
-<area shape="poly" title=" " alt="" coords="4350,233,4336,238,4016,289,4015,284,4335,233,4344,234"/>
-<area shape="rect" title=" " alt="" coords="4074,283,4197,311"/>
-<area shape="poly" title=" " alt="" coords="4363,235,4200,281,4199,276,4358,236"/>
-<area shape="rect" href="qm_8hpp.html" title=" " alt="" coords="5166,359,5284,387"/>
-<area shape="poly" title=" " alt="" coords="4471,232,4889,308,5153,358,5148,358,4889,314,4471,237"/>
-<area shape="poly" title=" " alt="" coords="5168,385,5155,389,4980,410,4808,427,4549,447,4549,441,4808,421,4980,405,5154,384,5163,385"/>
-<area shape="poly" title=" " alt="" coords="5200,387,5111,430,5110,425,5195,388"/>
-<area shape="poly" title=" " alt="" coords="5285,381,5579,432,5574,432,5285,387"/>
-<area shape="poly" title=" " alt="" coords="2982,233,3338,289,3333,289,2982,238"/>
-<area shape="rect" title=" " alt="" coords="3110,283,3225,311"/>
-<area shape="poly" title=" " alt="" coords="2948,233,3108,279,3103,279,2947,239"/>
-<area shape="poly" title=" " alt="" coords="3167,233,3207,252,3225,265,3239,282,3244,302,3237,321,3221,338,3202,353,3200,348,3218,334,3232,318,3239,302,3235,285,3221,269,3205,256,3166,239"/>
-<area shape="poly" title=" " alt="" coords="3188,231,3200,233,3592,267,3893,292,3887,292,3592,273,3199,238,3188,237"/>
-<area shape="poly" title=" " alt="" coords="4179,235,4016,282,4015,276,4174,236"/>
-<area shape="rect" href="config_2enums_2simulationBox_8hpp.html" title=" " alt="" coords="3559,359,3750,387"/>
-<area shape="poly" title=" " alt="" coords="4188,235,4063,286,4039,300,4013,314,3905,338,3766,359,3765,354,3904,332,4011,308,4036,296,4061,281,4182,237"/>
-<area shape="poly" title=" " alt="" coords="3750,383,3761,384,4161,419,4455,444,4450,444,4160,424,3761,389,3750,388"/>
-<area shape="poly" title=" " alt="" coords="3750,383,3761,384,4122,409,4476,426,4995,445,4989,446,4475,431,4122,414,3761,389,3750,388"/>
-<area shape="poly" title=" " alt="" coords="5080,235,4793,276,4615,297,4436,314,4251,325,4093,328,3825,324,3695,322,3556,326,3399,338,3214,362,3213,356,3398,333,3556,321,3695,317,3825,318,4093,323,4251,319,4435,308,4615,292,4792,271,5075,236"/>
-<area shape="poly" title=" " alt="" coords="5080,234,5065,238,4950,247,4853,251,4687,253,4521,260,4425,269,4311,286,4261,300,4239,307,4209,314,4007,334,3755,347,3470,355,3168,357,2580,358,2124,362,1870,371,1870,366,2124,356,2580,352,3168,352,3470,349,3755,342,4007,329,4209,308,4237,302,4259,295,4310,281,4424,264,4521,254,4686,248,4852,246,4950,242,5065,233,5075,234"/>
-<area shape="poly" title=" " alt="" coords="5215,233,5286,257,5323,273,5357,292,5384,312,5402,336,5406,361,5401,375,5392,388,5376,402,5352,413,5289,429,5216,440,5146,446,5146,441,5216,435,5288,424,5350,408,5373,397,5388,385,5397,372,5400,361,5397,338,5380,316,5354,296,5321,278,5284,262,5214,239"/>
-<area shape="poly" title=" " alt="" coords="5080,234,5065,238,4713,271,4440,293,4440,288,4713,266,5065,233,5075,234"/>
-<area shape="poly" title=" " alt="" coords="5080,234,5065,238,4783,257,4564,263,4344,269,4063,286,4016,291,4015,285,4062,281,4344,263,4564,258,4783,251,5065,233,5075,234"/>
-<area shape="rect" title=" " alt="" coords="5210,283,5261,311"/>
-<area shape="poly" title=" " alt="" coords="5179,233,5215,273,5210,271,5177,238"/>
-<area shape="rect" href="config_2enums_2thermostat_8hpp.html" title=" " alt="" coords="4803,359,4972,387"/>
-<area shape="poly" title=" " alt="" coords="5157,234,5120,274,5069,313,5016,339,4961,357,4960,352,5014,334,5066,309,5116,270,5152,237"/>
-<area shape="poly" title=" " alt="" coords="4821,387,4549,441,4548,436,4815,388"/>
-<area shape="poly" title=" " alt="" coords="4921,385,5026,429,5020,428,4920,390"/>
-<area shape="poly" title=" " alt="" coords="4999,233,5322,357,5331,381,5326,401,5310,416,5284,428,5218,442,5147,449,5146,443,5217,437,5283,423,5307,412,5322,398,5326,382,5318,361,4998,239"/>
-<area shape="poly" title=" " alt="" coords="4871,234,4861,238,4637,255,4462,262,4287,270,4063,286,4016,291,4015,285,4062,281,4287,265,4462,257,4636,249,4861,233,4876,234"/>
-<area shape="rect" href="waterModels_8hpp.html" title=" " alt="" coords="4597,359,4778,387"/>
-<area shape="poly" title=" " alt="" coords="4942,235,4726,354,4725,349,4937,236"/>
-<area shape="poly" title=" " alt="" coords="4657,387,4549,431,4547,426,4652,388"/>
-<area shape="poly" title=" " alt="" coords="4756,385,4995,433,4990,432,4756,390"/>
-<area shape="poly" title=" " alt="" coords="1594,233,1659,251,1691,265,1721,281,1756,311,1782,347,1777,345,1752,315,1718,286,1689,269,1657,257,1594,239"/>
-<area shape="poly" title=" " alt="" coords="1529,233,1614,276,1609,276,1529,239"/>
-<area shape="rect" href="randomNumberGenerator_8hpp.html" title=" " alt="" coords="1255,283,1470,311"/>
-<area shape="poly" title=" " alt="" coords="1480,235,1402,278,1400,273,1475,237"/>
-<area shape="rect" title=" " alt="" coords="1327,359,1398,387"/>
-<area shape="poly" title=" " alt="" coords="1364,309,1364,345,1360,342,1361,314"/>
-<area shape="poly" title=" " alt="" coords="109,154,79,196,74,194,111,149"/>
-<area shape="poly" title=" " alt="" coords="2510,301,2816,324,2983,340,3116,359,3111,359,2982,345,2816,329,2510,306"/>
-<area shape="poly" title=" " alt="" coords="2356,308,1870,366,1869,360,2361,307"/>
-<area shape="poly" title=" " alt="" coords="1104,154,526,285,524,280,1107,150"/>
-<area shape="poly" title=" " alt="" coords="1194,149,1371,233,1483,281,1617,351,1612,351,1481,286,1369,238,1193,154"/>
-<area shape="poly" title=" " alt="" coords="1166,150,1163,204,1163,282,1173,373,1183,418,1199,461,1231,507,1283,564,1391,669,1386,668,1280,568,1227,510,1195,464,1178,420,1167,374,1157,283,1158,204,1163,154"/>
-<area shape="poly" title=" " alt="" coords="1131,153,1011,204,1009,199,1136,151"/>
-<area shape="poly" title=" " alt="" coords="1465,148,1414,165,1351,192,1320,209,1291,231,1265,256,1245,285,1238,301,1234,318,1236,355,1244,390,1256,422,1251,419,1239,392,1230,356,1229,318,1233,299,1240,282,1261,252,1287,227,1317,205,1349,187,1412,160,1470,146"/>
+<area shape="rect" title=" " alt="" coords="1428,5,1646,67"/>
+<area shape="rect" title=" " alt="" coords="101,191,205,218"/>
+<area shape="poly" title=" " alt="" coords="1425,40,1092,50,667,64,465,75,294,87,172,101,135,109,118,117,111,130,113,145,132,178,127,179,108,147,106,129,114,113,133,104,171,96,294,81,465,69,666,59,1092,44,1430,38"/>
+<area shape="rect" title=" " alt="" coords="5,342,61,370"/>
+<area shape="poly" title=" " alt="" coords="1425,43,1225,54,979,69,744,90,648,103,575,118,499,140,423,166,279,228,156,289,70,336,66,332,154,284,277,223,421,161,498,135,574,112,647,98,744,85,979,64,1225,49,1430,41"/>
+<area shape="rect" title=" " alt="" coords="5682,493,5744,521"/>
+<area shape="poly" title=" " alt="" coords="1646,35,2827,42,3714,51,4665,66,5579,87,5992,100,6357,115,6663,133,6898,153,6984,164,7048,175,7087,188,7098,195,7102,203,7102,357,7100,387,7091,411,7074,430,7049,448,6994,455,6867,463,6481,481,5760,507,5760,502,6480,476,6867,458,6994,450,7047,443,7070,426,7086,408,7094,386,7097,357,7097,204,7094,198,7085,193,7046,181,6983,169,6897,158,6663,138,6357,121,5992,105,5579,92,4665,71,3714,57,2827,47,1646,40"/>
+<area shape="rect" title=" " alt="" coords="1176,342,1252,370"/>
+<area shape="poly" title=" " alt="" coords="1426,55,1319,79,1203,109,1150,127,1105,147,1069,169,1047,192,1043,204,1047,217,1072,255,1105,287,1140,313,1175,335,1170,335,1137,317,1101,291,1068,258,1043,219,1038,204,1043,189,1066,165,1102,142,1148,122,1201,104,1318,74,1431,54"/>
+<area shape="rect" title=" " alt="" coords="1456,342,1519,370"/>
+<area shape="poly" title=" " alt="" coords="1494,66,1448,104,1398,150,1352,205,1332,235,1317,267,1314,285,1319,300,1331,313,1348,324,1394,339,1443,350,1438,350,1392,344,1346,328,1327,317,1314,303,1308,286,1312,266,1328,233,1347,202,1394,147,1444,100,1489,69"/>
+<area shape="rect" href="atom_8hpp.html" title=" " alt="" coords="2281,266,2364,294"/>
+<area shape="poly" title=" " alt="" coords="1646,50,1760,70,1895,99,2040,138,2181,188,2243,220,2296,257,2290,256,2240,225,2179,193,2038,143,1894,104,1759,75,1646,55"/>
+<area shape="rect" href="unit__types_8hpp.html" title=" " alt="" coords="2396,418,2513,445"/>
+<area shape="poly" title=" " alt="" coords="1473,66,1434,91,1399,117,1364,151,1338,192,1305,243,1300,266,1307,293,1327,323,1350,342,1378,355,1414,367,1492,386,1592,399,1706,406,1828,410,2066,411,2250,415,2383,425,2378,426,2250,420,2066,417,1828,415,1706,411,1592,404,1491,391,1412,372,1376,360,1347,346,1324,327,1303,295,1294,266,1300,241,1333,189,1360,148,1395,113,1431,87,1468,69"/>
+<area shape="rect" href="berendsenManostat_8hpp.html" title=" " alt="" coords="1534,266,1713,294"/>
+<area shape="poly" title=" " alt="" coords="1549,65,1617,253,1612,251,1546,70"/>
+<area shape="rect" href="config_2enums_2manostat_8hpp.html" title=" " alt="" coords="6852,418,7011,445"/>
+<area shape="poly" title=" " alt="" coords="1646,35,2774,44,3617,54,4519,69,5386,90,6122,119,6412,136,6634,155,6776,177,6813,188,6824,195,6828,203,6828,281,6835,319,6854,353,6878,383,6904,409,6899,407,6875,386,6849,356,6830,321,6822,282,6822,204,6820,199,6811,193,6775,182,6633,160,6412,141,6122,124,5386,95,4519,74,3617,59,2774,49,1646,41"/>
+<area shape="rect" href="exceptions_8hpp.html" title=" " alt="" coords="678,266,798,294"/>
+<area shape="poly" title=" " alt="" coords="1425,39,1327,46,1209,59,1083,82,1022,98,962,117,901,147,846,185,798,224,763,257,759,253,795,220,842,181,899,142,960,113,1020,93,1082,76,1208,53,1327,41,1430,37"/>
+<area shape="rect" href="generalSettings_8hpp.html" title=" " alt="" coords="6113,266,6265,294"/>
+<area shape="poly" title=" " alt="" coords="1646,34,2141,35,2921,43,3377,52,3855,66,4341,86,4817,112,5021,127,5179,144,5540,188,5847,228,6101,266,6095,265,5846,233,5539,193,5179,149,5021,133,4817,118,4341,91,3855,72,3376,58,2921,48,2141,40,1647,40"/>
+<area shape="rect" href="manostatSettings_8hpp.html" title=" " alt="" coords="5926,266,6090,294"/>
+<area shape="poly" title=" " alt="" coords="1646,35,2113,38,2840,49,3709,72,4160,90,4602,112,5014,142,5424,188,5692,225,5918,263,5913,263,5691,230,5423,193,5014,147,4602,118,4160,95,3709,77,2840,54,2113,43,1646,40"/>
+<area shape="rect" href="molecule_8hpp.html" title=" " alt="" coords="1746,191,1856,218"/>
+<area shape="poly" title=" " alt="" coords="1585,65,1771,183,1765,182,1584,70"/>
+<area shape="rect" href="orthorhombicBox_8hpp.html" title=" " alt="" coords="1056,191,1218,218"/>
+<area shape="poly" title=" " alt="" coords="1425,54,1333,79,1284,96,1238,117,1195,148,1160,181,1157,177,1191,144,1236,113,1282,91,1332,74,1430,52"/>
+<area shape="rect" href="physicalData_8hpp.html" title=" " alt="" coords="1326,266,1460,294"/>
+<area shape="poly" title=" " alt="" coords="1521,66,1410,255,1406,251,1517,69"/>
+<area shape="rect" href="resetKinetics_8hpp.html" title=" " alt="" coords="2536,191,2671,218"/>
+<area shape="poly" title=" " alt="" coords="1646,41,1935,64,2109,85,2283,112,2429,147,2552,185,2547,185,2427,152,2282,118,2108,90,1934,69,1646,46"/>
+<area shape="rect" href="resetKineticsSettings_8hpp.html" title=" " alt="" coords="2691,266,2879,294"/>
+<area shape="poly" title=" " alt="" coords="1646,40,1967,64,2164,85,2360,112,2527,134,2598,152,2684,188,2729,219,2766,256,2761,254,2726,223,2681,193,2596,157,2526,139,2359,118,2163,90,1967,70,1646,46"/>
+<area shape="rect" href="settings_8hpp.html" title=" " alt="" coords="4489,115,4590,143"/>
+<area shape="poly" title=" " alt="" coords="1646,38,4474,123,4473,128,1646,43"/>
+<area shape="rect" title=" " alt="" coords="7137,115,7281,143"/>
+<area shape="poly" title=" " alt="" coords="1646,35,2630,34,4217,41,5074,50,5886,64,6589,85,6880,97,7119,112,7124,115,7119,115,7118,118,6880,103,6589,90,5886,70,5074,55,4217,46,2630,39,1646,40"/>
+<area shape="rect" href="stochasticRescalingManostat_8hpp.html" title=" " alt="" coords="1928,191,2167,218"/>
+<area shape="poly" title=" " alt="" coords="1630,65,1996,185,1991,186,1629,70"/>
+<area shape="rect" href="throwWithMessage_8hpp.html" title=" " alt="" coords="127,115,302,143"/>
+<area shape="poly" title=" " alt="" coords="1425,44,947,71,635,92,320,118,318,117,315,113,319,112,635,87,947,66,1430,41"/>
+<area shape="rect" href="triclinicBox_8hpp.html" title=" " alt="" coords="858,191,981,218"/>
+<area shape="poly" title=" " alt="" coords="1426,45,1315,57,1191,72,1079,92,1034,104,1001,117,982,130,965,146,937,180,934,176,961,142,978,126,998,113,1032,99,1077,87,1190,67,1314,52,1431,44"/>
+<area shape="rect" href="units_8hpp.html" title=" " alt="" coords="628,115,710,143"/>
+<area shape="poly" title=" " alt="" coords="1426,50,779,118,726,123,724,118,778,112,1430,46"/>
+<area shape="rect" href="vector3dClass_8hpp.html" title=" " alt="" coords="376,266,578,294"/>
+<area shape="poly" title=" " alt="" coords="1426,37,1231,41,995,52,879,61,773,75,684,94,618,117,577,146,541,183,513,221,493,254,488,251,509,218,537,180,573,142,616,113,682,89,772,70,878,56,995,46,1231,36,1431,36"/>
+<area shape="rect" title=" " alt="" coords="2989,418,3064,445"/>
+<area shape="poly" title=" " alt="" coords="2347,292,2429,330,2481,350,2534,367,2656,393,2778,410,2889,421,2976,428,2971,429,2888,426,2778,416,2655,398,2532,372,2479,355,2427,335,2346,297"/>
+<area shape="rect" title=" " alt="" coords="3274,342,3333,370"/>
+<area shape="poly" title=" " alt="" coords="2364,288,2383,291,2515,305,2627,311,2820,309,2913,308,3014,311,3127,320,3262,342,3256,342,3126,326,3013,316,2913,314,2820,315,2627,316,2514,310,2382,297,2364,294"/>
+<area shape="rect" title=" " alt="" coords="1861,342,1957,370"/>
+<area shape="poly" title=" " alt="" coords="2278,289,1975,345,1973,345,1972,340,1974,339,2283,288"/>
+<area shape="rect" href="strongTypes_8hpp.html" title=" " alt="" coords="2133,342,2261,370"/>
+<area shape="poly" title=" " alt="" coords="2302,294,2233,337,2231,332,2297,295"/>
+<area shape="poly" title=" " alt="" coords="2330,292,2353,328,2383,368,2426,409,2421,407,2379,371,2348,331,2328,297"/>
+<area shape="rect" title=" " alt="" coords="2245,737,2352,765"/>
+<area shape="poly" title=" " alt="" coords="2321,293,2309,353,2301,430,2301,584,2300,723,2296,720,2296,584,2296,430,2303,353,2317,296"/>
+<area shape="rect" title=" " alt="" coords="3922,418,3992,445"/>
+<area shape="poly" title=" " alt="" coords="2261,357,3141,387,3860,415,3910,423,3904,423,3859,420,3141,392,2261,362"/>
+<area shape="rect" title=" " alt="" coords="2172,418,2238,445"/>
+<area shape="poly" title=" " alt="" coords="2200,368,2204,404,2200,400,2197,372"/>
+<area shape="rect" title=" " alt="" coords="2026,418,2149,445"/>
+<area shape="poly" title=" " alt="" coords="2180,369,2121,411,2119,406,2175,371"/>
+<area shape="poly" title=" " alt="" coords="2243,368,2397,413,2391,413,2243,373"/>
+<area shape="poly" title=" " alt="" coords="2513,432,2977,443,4113,466,5249,491,5669,504,5664,505,5249,496,4113,471,2977,448,2514,437"/>
+<area shape="rect" title=" " alt="" coords="2336,493,2420,521"/>
+<area shape="poly" title=" " alt="" coords="2443,445,2404,485,2401,480,2438,447"/>
+<area shape="rect" title=" " alt="" coords="862,493,980,521"/>
+<area shape="poly" title=" " alt="" coords="2393,437,2250,448,1899,459,1623,460,1348,467,1186,478,996,496,995,490,1186,473,1348,462,1623,455,1899,454,2250,443,2398,437"/>
+<area shape="rect" href="staticMatrix_8hpp.html" title=" " alt="" coords="1004,493,1131,521"/>
+<area shape="poly" title=" " alt="" coords="2393,437,2250,448,1147,505,1147,499,2250,443,2398,436"/>
+<area shape="poly" title=" " alt="" coords="2454,444,2448,481,2435,522,2408,582,2376,639,2318,727,2315,723,2371,636,2403,579,2431,520,2443,480,2450,448"/>
+<area shape="rect" href="staticMatrix3x3_8hpp.html" title=" " alt="" coords="734,569,967,597"/>
+<area shape="poly" title=" " alt="" coords="1031,521,904,566,903,561,1026,522"/>
+<area shape="rect" href="staticMatrix3x3Class_8hpp.html" title=" " alt="" coords="966,653,1153,681"/>
+<area shape="poly" title=" " alt="" coords="1069,520,1063,639,1059,636,1065,523"/>
+<area shape="rect" title=" " alt="" coords="427,737,506,765"/>
+<area shape="poly" title=" " alt="" coords="838,596,781,647,758,671,730,692,677,714,621,730,522,748,521,742,620,725,675,709,728,687,754,667,778,643,833,598"/>
+<area shape="rect" title=" " alt="" coords="388,645,574,689"/>
+<area shape="poly" title=" " alt="" coords="794,597,590,644,589,639,788,598"/>
+<area shape="rect" title=" " alt="" coords="642,653,717,681"/>
+<area shape="poly" title=" " alt="" coords="825,597,722,649,720,644,820,598"/>
+<area shape="poly" title=" " alt="" coords="884,595,1015,647,1009,647,884,600"/>
+<area shape="rect" title=" " alt="" coords="792,653,940,681"/>
+<area shape="poly" title=" " alt="" coords="854,595,863,640,859,637,851,599"/>
+<area shape="poly" title=" " alt="" coords="1000,681,953,692,713,725,522,747,521,742,712,720,953,687,995,682"/>
+<area shape="poly" title=" " alt="" coords="1153,672,2233,744,2228,747,1153,677"/>
+<area shape="rect" title=" " alt="" coords="968,737,1151,765"/>
+<area shape="poly" title=" " alt="" coords="1062,680,1062,724,1058,720,1058,683"/>
+<area shape="poly" title=" " alt="" coords="1635,292,1676,331,1703,351,1732,367,1821,379,2000,395,2383,425,2378,425,2000,400,1820,384,1731,372,1700,356,1673,335,1634,297"/>
+<area shape="rect" href="manostat_2manostat_8hpp.html" title=" " alt="" coords="1551,342,1662,370"/>
+<area shape="poly" title=" " alt="" coords="1622,293,1615,329,1611,325,1619,296"/>
+<area shape="poly" title=" " alt="" coords="1662,364,1681,367,2014,417,2008,417,1681,372,1663,369"/>
+<area shape="poly" title=" " alt="" coords="1662,364,1681,367,2019,397,2383,425,2378,425,2019,402,1681,372,1663,370"/>
+<area shape="rect" title=" " alt="" coords="4607,493,4672,521"/>
+<area shape="poly" title=" " alt="" coords="6854,444,6840,448,4688,507,4688,502,6840,443,6849,444"/>
+<area shape="rect" title=" " alt="" coords="5114,493,5237,521"/>
+<area shape="poly" title=" " alt="" coords="6854,444,6840,448,6499,468,6035,485,5253,507,5253,501,6035,480,6499,462,6839,443,6849,444"/>
+<area shape="rect" title=" " alt="" coords="6188,493,6396,521"/>
+<area shape="poly" title=" " alt="" coords="6854,444,6840,448,6411,496,6411,491,6839,443,6849,444"/>
+<area shape="rect" href="baseException_8hpp.html" title=" " alt="" coords="704,342,848,370"/>
+<area shape="poly" title=" " alt="" coords="746,292,765,329,760,328,744,297"/>
+<area shape="rect" href="color_8hpp.html" title=" " alt="" coords="640,418,720,445"/>
+<area shape="poly" title=" " alt="" coords="727,293,709,317,694,343,686,373,682,403,678,401,681,372,689,341,705,314,723,296"/>
+<area shape="poly" title=" " alt="" coords="761,369,710,410,707,406,756,372"/>
+<area shape="rect" href="exceptionTypes_8hpp.html" title=" " alt="" coords="1852,418,2003,445"/>
+<area shape="poly" title=" " alt="" coords="848,361,917,367,1438,401,1840,425,1835,426,1438,406,917,372,849,367"/>
+<area shape="rect" title=" " alt="" coords="744,418,885,445"/>
+<area shape="poly" title=" " alt="" coords="783,368,803,405,798,403,782,373"/>
+<area shape="poly" title=" " alt="" coords="682,444,682,639,677,636,678,447"/>
+<area shape="poly" title=" " alt="" coords="720,441,732,443,837,452,996,460,1445,473,2019,484,2655,492,3869,500,4595,506,4589,506,3869,506,2655,497,2019,489,1445,479,995,465,836,457,731,448,721,446"/>
+<area shape="poly" title=" " alt="" coords="2003,442,2015,443,2264,458,2596,470,3384,488,4132,499,4594,505,4589,506,4132,504,3384,494,2596,476,2264,463,2014,448,2003,447"/>
+<area shape="poly" title=" " alt="" coords="2003,442,2015,443,2275,458,2598,469,3349,480,4101,484,4685,491,5102,504,5096,504,4685,496,4101,490,3349,485,2598,474,2274,463,2014,448,2003,447"/>
+<area shape="poly" title=" " alt="" coords="6137,294,5816,372,5704,392,5656,401,5595,420,5570,435,5543,448,5466,464,5363,477,5115,494,4867,504,4688,508,4688,503,4867,499,5115,489,5363,471,5465,459,5541,443,5567,430,5593,415,5654,396,5703,386,5815,367,6132,295"/>
+<area shape="poly" title=" " alt="" coords="6190,293,6187,327,6177,369,6158,412,6144,431,6126,448,6087,457,6005,467,5759,484,5253,506,5253,500,5758,478,6005,461,6086,452,6124,443,6140,428,6153,409,6172,367,6182,326,6186,296"/>
+<area shape="rect" href="defaults_8hpp.html" title=" " alt="" coords="5204,342,5307,370"/>
+<area shape="poly" title=" " alt="" coords="6116,293,6103,297,5885,313,5714,318,5542,324,5323,345,5322,339,5542,318,5714,312,5885,308,6102,291,6110,293"/>
+<area shape="rect" href="general_8hpp.html" title=" " alt="" coords="5798,418,5945,445"/>
+<area shape="poly" title=" " alt="" coords="6165,294,6007,372,5916,414,5914,408,6005,367,6160,295"/>
+<area shape="rect" href="config_2enums_2integrator_8hpp.html" title=" " alt="" coords="6212,418,6372,445"/>
+<area shape="poly" title=" " alt="" coords="6199,292,6277,406,6272,404,6197,297"/>
+<area shape="rect" href="jobtype_8hpp.html" title=" " alt="" coords="4829,342,4976,370"/>
+<area shape="poly" title=" " alt="" coords="6116,293,6103,297,5811,319,5583,326,5355,331,5062,345,4991,350,4991,344,5062,339,5355,326,5583,321,5810,313,6102,291,6110,293"/>
+<area shape="rect" href="setting_8hpp.html" title=" " alt="" coords="4330,342,4424,370"/>
+<area shape="poly" title=" " alt="" coords="6116,293,6103,297,5872,314,5677,325,5346,331,5014,333,4818,336,4588,345,4440,353,4440,348,4588,339,4818,331,5014,327,5346,326,5677,319,5872,309,6102,291,6110,293"/>
+<area shape="rect" href="version_8hpp.html" title=" " alt="" coords="6430,342,6527,370"/>
+<area shape="poly" title=" " alt="" coords="6241,292,6417,339,6412,338,6241,297"/>
+<area shape="poly" title=" " alt="" coords="5207,368,5193,372,5021,390,4874,399,4624,403,4374,403,4228,408,4055,420,4007,426,4007,420,4054,415,4227,403,4374,398,4624,398,4874,394,5020,385,5193,367,5201,368"/>
+<area shape="poly" title=" " alt="" coords="5207,368,5193,372,4978,389,4710,401,4086,412,3462,416,2977,420,2529,431,2528,426,2977,415,3462,410,4086,407,4709,396,4977,384,5193,367,5201,368"/>
+<area shape="rect" title=" " alt="" coords="4248,418,4436,445"/>
+<area shape="poly" title=" " alt="" coords="5207,368,5193,372,4987,394,4825,401,4661,406,4452,420,4452,415,4661,401,4825,396,4987,388,5193,367,5201,368"/>
+<area shape="rect" title=" " alt="" coords="4880,418,5093,445"/>
+<area shape="poly" title=" " alt="" coords="5210,370,5049,416,5048,411,5205,371"/>
+<area shape="rect" href="config_2enums_2convergence_8hpp.html" title=" " alt="" coords="5350,418,5530,445"/>
+<area shape="poly" title=" " alt="" coords="5289,368,5396,412,5390,411,5288,373"/>
+<area shape="poly" title=" " alt="" coords="5352,444,5337,448,4964,483,4688,505,4688,500,4963,477,5337,443,5346,444"/>
+<area shape="poly" title=" " alt="" coords="5395,445,5238,491,5237,486,5390,446"/>
+<area shape="poly" title=" " alt="" coords="5801,444,5788,448,5459,475,5137,493,4688,508,4687,502,5137,487,5458,470,5787,443,5795,444"/>
+<area shape="poly" title=" " alt="" coords="5801,444,5788,448,5492,480,5253,502,5253,497,5492,475,5787,443,5795,444"/>
+<area shape="poly" title=" " alt="" coords="6214,438,6098,448,5254,486,4688,507,4688,502,5254,481,6098,443,6209,439"/>
+<area shape="poly" title=" " alt="" coords="6214,443,6193,448,5922,470,5656,487,5253,506,5253,500,5655,481,5922,464,6193,443,6208,444"/>
+<area shape="poly" title=" " alt="" coords="6294,444,6294,479,6290,476,6290,448"/>
+<area shape="poly" title=" " alt="" coords="4882,369,4677,488,4675,483,4877,371"/>
+<area shape="poly" title=" " alt="" coords="4892,369,4879,388,4868,407,4864,426,4870,444,4884,455,4905,465,4964,482,5032,492,5101,502,5096,502,5032,498,4963,487,4903,470,4881,460,4865,447,4858,427,4863,405,4875,385,4888,371"/>
+<area shape="poly" title=" " alt="" coords="4976,340,4994,345,5002,355,4999,363,4992,368,4990,363,4995,360,4997,356,4991,349,4976,345"/>
+<area shape="poly" title=" " alt="" coords="4327,360,3079,430,3079,425,4332,359"/>
+<area shape="poly" title=" " alt="" coords="4328,360,2165,421,2164,416,4331,357"/>
+<area shape="poly" title=" " alt="" coords="4332,365,4161,398,4056,420,4051,432,4056,443,4083,457,4135,468,4286,486,4456,496,4594,504,4589,505,4456,502,4286,491,4134,473,4081,462,4052,447,4046,432,4053,416,4160,393,4327,366"/>
+<area shape="rect" title=" " alt="" coords="4461,418,4552,445"/>
+<area shape="poly" title=" " alt="" coords="4401,368,4473,410,4468,409,4400,373"/>
+<area shape="rect" title=" " alt="" coords="6395,418,6623,445"/>
+<area shape="poly" title=" " alt="" coords="6485,368,6500,405,6495,402,6482,372"/>
+<area shape="poly" title=" " alt="" coords="5981,294,5878,337,5813,357,5747,372,5669,381,5553,389,5229,401,4818,409,4363,414,2977,420,2529,431,2528,426,2977,415,4363,408,4818,404,5229,396,5553,384,5668,376,5746,367,5812,352,5877,332,5976,295"/>
+<area shape="poly" title=" " alt="" coords="6061,292,6221,329,6419,367,6534,384,6626,393,6839,417,6834,417,6625,399,6534,389,6418,372,6220,334,6060,297"/>
+<area shape="poly" title=" " alt="" coords="5928,293,5913,297,5712,312,5541,321,5251,329,4961,332,4588,345,4440,353,4440,348,4588,339,4960,327,5251,323,5541,316,5711,306,5913,291,5922,293"/>
+<area shape="rect" href="config_2enums_2virial_8hpp.html" title=" " alt="" coords="3762,342,3893,370"/>
+<area shape="poly" title=" " alt="" coords="5928,293,5913,297,5012,325,3909,355,3909,350,5012,320,5913,291,5922,293"/>
+<area shape="poly" title=" " alt="" coords="3765,367,3586,399,3483,420,3478,432,3483,443,3498,450,3532,457,3641,469,3971,487,4334,498,4595,505,4589,505,4334,503,3971,492,3641,474,3531,462,3497,455,3479,447,3472,432,3479,416,3585,394,3759,368"/>
+<area shape="poly" title=" " alt="" coords="3836,368,3866,408,3887,428,3911,443,3966,452,4081,461,4425,478,5101,504,5096,504,4424,484,4081,467,3966,457,3909,448,3884,432,3862,411,3834,373"/>
+<area shape="poly" title=" " alt="" coords="1743,209,1517,230,1399,246,1351,257,1315,269,1292,282,1271,298,1235,333,1232,328,1267,294,1289,277,1313,264,1349,252,1398,241,1517,224,1748,208"/>
+<area shape="poly" title=" " alt="" coords="1744,212,1620,234,1562,250,1524,268,1513,281,1504,296,1493,329,1490,325,1499,294,1508,278,1521,264,1560,245,1619,229,1749,211"/>
+<area shape="poly" title=" " alt="" coords="1856,209,2037,231,2263,264,2268,267,2263,267,2262,269,2037,236,1856,214"/>
+<area shape="poly" title=" " alt="" coords="1856,209,1916,216,2298,255,2680,291,2842,302,2969,306,3097,315,3262,342,3256,342,3096,320,2969,311,2841,307,2679,297,2297,261,1915,221,1856,215"/>
+<area shape="poly" title=" " alt="" coords="1811,216,1893,330,1888,328,1809,221"/>
+<area shape="poly" title=" " alt="" coords="1856,209,2040,233,2123,248,2152,256,2169,264,2181,278,2189,294,2197,328,2193,325,2184,296,2177,281,2166,268,2151,261,2122,254,2039,238,1856,214"/>
+<area shape="poly" title=" " alt="" coords="1802,217,1803,250,1809,292,1823,334,1835,352,1850,367,1886,379,1957,388,2185,402,2495,410,2846,413,3511,413,3860,415,3910,423,3904,423,3860,420,3511,419,2846,419,2495,415,2185,407,1956,394,1884,384,1848,372,1831,356,1819,336,1804,293,1798,251,1799,221"/>
+<area shape="poly" title=" " alt="" coords="1796,217,1782,250,1770,290,1768,332,1773,351,1784,367,1856,378,2021,394,2383,425,2378,425,2020,399,1855,384,1781,372,1769,353,1763,333,1765,289,1777,248,1792,221"/>
+<area shape="poly" title=" " alt="" coords="1142,216,1154,253,1171,293,1196,330,1191,329,1167,295,1149,255,1139,221"/>
+<area shape="rect" href="box_8hpp.html" title=" " alt="" coords="924,266,998,294"/>
+<area shape="poly" title=" " alt="" coords="1103,220,1007,263,1005,258,1108,218"/>
+<area shape="poly" title=" " alt="" coords="998,289,1164,339,1159,340,998,295"/>
+<area shape="poly" title=" " alt="" coords="978,292,1040,331,1079,352,1120,367,1203,384,1307,394,1554,403,1806,406,1918,409,2014,417,2008,418,1918,414,1806,412,1554,409,1307,400,1202,389,1119,372,1077,356,1037,336,978,297"/>
+<area shape="poly" title=" " alt="" coords="994,292,1108,340,1136,355,1164,367,1268,386,1399,398,1547,405,1704,408,2012,410,2250,415,2383,425,2378,425,2250,420,2012,416,1704,414,1547,410,1398,403,1267,391,1163,372,1133,360,1105,344,993,297"/>
+<area shape="poly" title=" " alt="" coords="961,292,928,479,924,476,957,296"/>
+<area shape="rect" title=" " alt="" coords="2640,342,2754,370"/>
+<area shape="poly" title=" " alt="" coords="998,280,2625,349,2623,354,998,286"/>
+<area shape="poly" title=" " alt="" coords="1364,294,1261,338,1259,333,1359,295"/>
+<area shape="poly" title=" " alt="" coords="1410,292,1462,333,1456,332,1409,297"/>
+<area shape="poly" title=" " alt="" coords="1398,292,1415,332,1428,352,1446,367,1466,375,1498,382,1591,393,1843,407,2250,415,2383,425,2378,426,2250,420,1843,412,1590,399,1497,388,1465,380,1444,372,1424,355,1410,334,1395,297"/>
+<area shape="poly" title=" " alt="" coords="1460,286,1522,291,3748,350,3746,355,1522,297,1461,292"/>
+<area shape="rect" title=" " alt="" coords="3070,342,3250,370"/>
+<area shape="poly" title=" " alt="" coords="1460,286,1523,291,1754,304,1951,310,2287,312,2623,316,2821,324,3057,342,3051,342,2820,330,2623,322,2287,318,1951,315,1754,309,1522,297,1461,292"/>
+<area shape="poly" title=" " alt="" coords="2602,217,2583,299,2579,341,2581,357,2586,368,2612,386,2651,401,2701,412,2758,420,2875,427,2976,431,2971,431,2875,433,2757,425,2700,417,2650,406,2609,391,2582,371,2576,359,2574,341,2578,298,2598,220"/>
+<area shape="poly" title=" " alt="" coords="2671,206,2857,224,2969,240,3080,264,3181,297,3266,335,3260,335,3179,302,3079,269,2968,245,2857,229,2671,212"/>
+<area shape="poly" title=" " alt="" coords="2605,217,2610,300,2617,342,2623,358,2629,368,2650,375,2693,382,2832,393,3237,406,3860,415,3910,423,3904,423,3860,420,3237,411,2832,398,2692,387,2648,380,2626,372,2618,360,2612,343,2605,300,2602,221"/>
+<area shape="poly" title=" " alt="" coords="2534,213,2411,233,2340,249,2270,269,2188,295,2157,312,2123,344,2105,373,2094,404,2091,400,2100,370,2119,340,2153,308,2186,290,2268,264,2338,244,2410,228,2539,212"/>
+<area shape="poly" title=" " alt="" coords="2598,217,2473,407,2470,402,2593,220"/>
+<area shape="poly" title=" " alt="" coords="2636,216,2742,260,2736,260,2636,222"/>
+<area shape="poly" title=" " alt="" coords="2796,292,2830,329,2876,367,2926,394,2977,416,2972,415,2923,399,2873,372,2826,333,2794,297"/>
+<area shape="poly" title=" " alt="" coords="2805,292,2919,367,3008,387,3120,399,3249,406,3385,409,3653,409,3768,410,3860,415,3910,423,3904,423,3859,420,3767,416,3653,414,3385,414,3249,411,3120,405,3007,392,2917,372,2803,297"/>
+<area shape="poly" title=" " alt="" coords="2788,292,2787,332,2781,353,2768,372,2751,383,2728,394,2666,409,2596,421,2529,428,2528,422,2595,415,2665,404,2726,388,2749,379,2764,368,2776,351,2782,331,2785,296"/>
+<area shape="poly" title=" " alt="" coords="2879,290,2891,291,3198,309,3616,326,4317,352,4311,353,3616,332,3198,314,2890,297,2879,296"/>
+<area shape="poly" title=" " alt="" coords="4590,130,4939,151,5424,188,5760,221,6101,266,6095,266,5760,227,5423,193,4939,157,4591,136"/>
+<area shape="poly" title=" " alt="" coords="4591,131,4883,153,5279,188,5593,223,5913,266,5908,266,5593,228,5278,193,4883,158,4591,136"/>
+<area shape="poly" title=" " alt="" coords="4486,131,4302,137,4020,147,3686,165,3344,193,3083,228,2868,266,2867,260,3082,223,3343,188,3686,160,4020,142,4302,132,4491,131"/>
+<area shape="rect" href="constraintSettings_8hpp.html" title=" " alt="" coords="4561,266,4729,294"/>
+<area shape="poly" title=" " alt="" coords="4550,140,4630,255,4625,252,4548,145"/>
+<area shape="rect" href="convergenceSettings_8hpp.html" title=" " alt="" coords="5370,266,5555,294"/>
+<area shape="poly" title=" " alt="" coords="4591,136,4920,188,5370,263,5364,263,4919,193,4591,141"/>
+<area shape="rect" href="fileSettings_8hpp.html" title=" " alt="" coords="4209,266,4332,294"/>
+<area shape="poly" title=" " alt="" coords="4519,142,4308,261,4306,256,4514,144"/>
+<area shape="rect" href="forceFieldSettings_8hpp.html" title=" " alt="" coords="4752,266,4919,294"/>
+<area shape="poly" title=" " alt="" coords="4566,140,4799,259,4793,259,4565,146"/>
+<area shape="rect" href="hessianSettings_8hpp.html" title=" " alt="" coords="3470,266,3622,294"/>
+<area shape="poly" title=" " alt="" coords="4486,132,4125,154,3919,172,3834,182,3770,193,3719,207,3670,225,3586,262,3585,257,3668,220,3717,202,3768,188,3833,177,3918,166,4125,149,4492,132"/>
+<area shape="rect" href="hybridSettings_8hpp.html" title=" " alt="" coords="3815,191,3958,218"/>
+<area shape="poly" title=" " alt="" coords="4486,136,3974,196,3973,191,4491,136"/>
+<area shape="rect" href="optimizerSettings_8hpp.html" title=" " alt="" coords="3919,266,4083,294"/>
+<area shape="poly" title=" " alt="" coords="4495,143,4064,264,4062,259,4490,144"/>
+<area shape="rect" href="outputFileSettings_8hpp.html" title=" " alt="" coords="5179,266,5346,294"/>
+<area shape="poly" title=" " alt="" coords="4591,138,5186,263,5181,263,4590,143"/>
+<area shape="rect" href="potentialSettings_8hpp.html" title=" " alt="" coords="4944,266,5104,294"/>
+<area shape="poly" title=" " alt="" coords="4582,141,4969,262,4964,261,4582,146"/>
+<area shape="rect" href="qmSettings_8hpp.html" title=" " alt="" coords="5579,266,5703,294"/>
+<area shape="poly" title=" " alt="" coords="4591,133,4990,183,5567,266,5562,266,4989,188,4591,139"/>
+<area shape="rect" href="referenceSettings_8hpp.html" title=" " alt="" coords="2903,266,3067,294"/>
+<area shape="poly" title=" " alt="" coords="4486,132,4099,151,3829,168,3552,193,3289,229,3071,266,3070,260,3288,224,3551,188,3828,163,4099,146,4491,131"/>
+<area shape="rect" href="ringPolymerSettings_8hpp.html" title=" " alt="" coords="4356,266,4537,294"/>
+<area shape="poly" title=" " alt="" coords="4534,141,4464,255,4461,251,4529,144"/>
+<area shape="rect" href="simulationBoxSettings_8hpp.html" title=" " alt="" coords="3647,266,3843,294"/>
+<area shape="poly" title=" " alt="" coords="4486,132,4323,141,4109,153,3913,170,3843,181,3804,193,3788,205,3776,220,3756,254,3753,250,3771,217,3785,201,3801,188,3842,176,3912,165,4108,147,4323,136,4491,132"/>
+<area shape="rect" href="thermostatSettings_8hpp.html" title=" " alt="" coords="5727,266,5902,294"/>
+<area shape="poly" title=" " alt="" coords="4591,132,4833,155,5151,188,5457,227,5715,264,5709,264,5457,232,5150,193,4832,160,4591,137"/>
+<area shape="rect" href="timingsSettings_8hpp.html" title=" " alt="" coords="3295,266,3446,294"/>
+<area shape="poly" title=" " alt="" coords="4486,130,4348,135,4146,143,3913,161,3793,175,3676,193,3606,208,3537,227,3421,263,3420,258,3536,221,3605,203,3675,188,3792,170,3912,156,4146,138,4348,129,4491,130"/>
+<area shape="rect" href="waterModelSettings_8hpp.html" title=" " alt="" coords="6289,266,6468,294"/>
+<area shape="poly" title=" " alt="" coords="4591,130,5001,149,5289,166,5584,188,5928,222,6276,266,6270,266,5927,227,5583,193,5289,172,5001,155,4591,135"/>
+<area shape="poly" title=" " alt="" coords="4565,294,4447,318,4319,345,4222,372,4007,422,4006,417,4220,367,4318,339,4446,313,4559,295"/>
+<area shape="poly" title=" " alt="" coords="4558,293,4549,297,4325,314,4150,322,3975,329,3751,345,3629,359,3508,372,3224,394,2945,410,2529,430,2528,425,2945,405,3224,388,3507,367,3629,353,3750,339,3975,324,4150,316,4325,309,4549,291,4563,293"/>
+<area shape="poly" title=" " alt="" coords="4629,293,4610,311,4595,330,4586,349,4586,359,4590,368,4617,402,4648,420,4730,443,4827,468,4927,485,5020,496,5101,504,5096,504,5020,501,4926,491,4826,474,4728,448,4646,425,4614,406,4585,371,4581,360,4581,348,4590,327,4606,308,4624,295"/>
+<area shape="poly" title=" " alt="" coords="4691,292,4845,338,4839,337,4691,297"/>
+<area shape="poly" title=" " alt="" coords="4600,294,4439,340,4438,335,4594,295"/>
+<area shape="poly" title=" " alt="" coords="5428,294,5308,339,5307,334,5423,295"/>
+<area shape="poly" title=" " alt="" coords="5462,292,5446,404,5442,400,5458,296"/>
+<area shape="poly" title=" " alt="" coords="5372,293,5359,297,4439,353,4439,348,5358,291,5367,293"/>
+<area shape="poly" title=" " alt="" coords="4206,286,3349,354,3348,348,4211,286"/>
+<area shape="poly" title=" " alt="" coords="4332,290,4344,291,4471,304,4580,310,4765,314,4952,318,5061,325,5192,342,5186,342,5060,331,4951,323,4765,319,4579,315,4471,309,4343,297,4332,295"/>
+<area shape="poly" title=" " alt="" coords="4290,292,4348,334,4343,332,4289,297"/>
+<area shape="poly" title=" " alt="" coords="4755,293,4443,345,4440,345,4439,340,4442,339,4749,294"/>
+<area shape="rect" href="config_2enums_2potential_8hpp.html" title=" " alt="" coords="4599,342,4755,370"/>
+<area shape="poly" title=" " alt="" coords="4810,294,4720,338,4718,333,4805,295"/>
+<area shape="poly" title=" " alt="" coords="4662,369,4640,392,4623,419,4620,433,4621,449,4628,481,4624,477,4615,449,4615,433,4619,417,4636,389,4657,371"/>
+<area shape="poly" title=" " alt="" coords="4688,367,4723,406,4747,427,4774,443,4834,461,4920,477,5101,500,5096,500,4919,482,4833,466,4772,448,4744,431,4720,410,4686,372"/>
+<area shape="poly" title=" " alt="" coords="3530,294,3462,336,3419,356,3374,372,3299,387,3201,400,2962,417,2718,427,2529,432,2528,426,2718,422,2962,412,3200,394,3299,382,3372,367,3417,351,3460,331,3525,295"/>
+<area shape="poly" title=" " alt="" coords="3623,290,3635,291,4021,327,4317,351,4312,351,4021,332,3634,297,3623,295"/>
+<area shape="rect" href="hessian_8hpp.html" title=" " alt="" coords="3271,418,3419,445"/>
+<area shape="poly" title=" " alt="" coords="3543,293,3524,333,3510,353,3492,372,3454,397,3412,415,3411,410,3451,392,3489,368,3506,350,3520,330,3539,296"/>
+<area shape="poly" title=" " alt="" coords="3419,441,3437,443,3784,469,4121,487,4594,505,4589,505,4121,492,3783,474,3437,448,3419,446"/>
+<area shape="poly" title=" " alt="" coords="3419,438,3481,443,3829,459,4302,476,5101,504,5096,504,4302,482,3829,465,3481,448,3419,443"/>
+<area shape="poly" title=" " alt="" coords="3812,209,3338,231,3012,248,2680,269,2528,283,2376,297,2140,308,1956,310,1773,318,1665,328,1539,345,1534,345,1533,340,1538,339,1665,322,1772,312,1956,305,2140,303,2375,291,2527,277,2679,264,3012,243,3338,226,3817,208"/>
+<area shape="poly" title=" " alt="" coords="3812,208,3672,216,3505,227,3359,244,3310,255,3284,268,3280,279,3285,293,3298,308,3315,316,3332,324,3347,341,3353,356,3347,371,3329,386,3302,398,3230,415,3150,425,3079,431,3078,425,3150,420,3229,410,3300,393,3326,381,3343,368,3347,356,3343,343,3329,328,3313,320,3295,312,3280,295,3275,279,3280,265,3308,250,3358,239,3504,222,3672,211,3817,207"/>
+<area shape="poly" title=" " alt="" coords="3811,207,3662,215,3480,225,3322,243,3268,254,3240,268,3234,283,3240,299,3254,316,3272,334,3267,332,3250,320,3235,302,3229,283,3236,265,3267,249,3321,237,3480,220,3662,210,3817,207"/>
+<area shape="poly" title=" " alt="" coords="3951,216,4022,236,4097,264,4313,409,4308,408,4094,269,4021,241,3950,222"/>
+<area shape="poly" title=" " alt="" coords="3959,204,4243,209,4619,219,4954,237,5065,249,5100,256,5117,264,5129,282,5128,298,5117,311,5100,322,5050,338,4991,348,4991,343,5048,333,5097,317,5114,307,5123,296,5123,283,5114,268,5098,261,5065,254,4954,242,4619,225,4242,214,3959,209"/>
+<area shape="poly" title=" " alt="" coords="3959,216,4047,236,4141,264,4170,277,4198,292,4321,337,4316,337,4196,296,4167,282,4139,269,4045,241,3958,221"/>
+<area shape="poly" title=" " alt="" coords="3812,205,3673,210,3502,218,3417,225,3340,236,3275,250,3228,269,3211,281,3196,296,3173,330,3171,326,3192,293,3207,277,3225,264,3273,245,3339,231,3416,220,3501,212,3673,204,3817,205"/>
+<area shape="poly" title=" " alt="" coords="3956,216,4197,264,4191,264,3955,222"/>
+<area shape="rect" href="hybrid_8hpp.html" title=" " alt="" coords="3709,418,3848,445"/>
+<area shape="poly" title=" " alt="" coords="3891,217,3909,297,3913,340,3912,358,3907,371,3883,397,3852,414,3850,409,3880,393,3903,368,3907,357,3908,340,3904,298,3888,221"/>
+<area shape="poly" title=" " alt="" coords="3848,440,3867,443,4078,463,4286,480,4594,503,4589,503,4285,486,4078,469,3866,448,3848,446"/>
+<area shape="poly" title=" " alt="" coords="3848,441,3867,443,4127,460,4482,477,5101,503,5096,503,4482,482,4126,465,3866,448,3848,446"/>
+<area shape="poly" title=" " alt="" coords="3952,294,3790,334,3592,372,3447,393,3303,409,3079,429,3079,424,3302,404,3446,388,3591,367,3789,329,3946,295"/>
+<area shape="poly" title=" " alt="" coords="4005,292,4008,329,4002,370,3993,390,3981,408,3978,403,3989,387,3997,369,4003,329,4001,296"/>
+<area shape="poly" title=" " alt="" coords="4069,292,4318,343,4312,342,4069,297"/>
+<area shape="rect" href="config_2enums_2optimizer_8hpp.html" title=" " alt="" coords="4066,418,4224,445"/>
+<area shape="poly" title=" " alt="" coords="4014,292,4124,407,4119,405,4012,297"/>
+<area shape="poly" title=" " alt="" coords="4225,442,4595,499,4589,499,4224,447"/>
+<area shape="poly" title=" " alt="" coords="4225,441,4236,443,4483,464,4727,481,5101,503,5096,503,4726,486,4482,470,4235,448,4225,447"/>
+<area shape="poly" title=" " alt="" coords="5176,290,5116,297,4864,302,4445,305,3326,309,2208,319,1789,329,1639,336,1539,345,1534,345,1533,340,1538,339,1639,331,1789,324,2208,313,3326,304,4445,300,4864,297,5116,291,5181,289"/>
+<area shape="poly" title=" " alt="" coords="5176,290,5116,297,4262,327,3349,356,3348,350,4262,322,5116,291,5181,289"/>
+<area shape="poly" title=" " alt="" coords="5176,289,4588,345,4534,358,4480,372,4361,391,4268,401,4174,408,4055,420,4008,426,4007,421,4054,415,4174,403,4267,395,4360,386,4479,367,4533,353,4587,339,5181,288"/>
+<area shape="poly" title=" " alt="" coords="5200,294,4982,341,4981,336,5195,295"/>
+<area shape="poly" title=" " alt="" coords="5176,289,5116,297,4804,320,4493,345,4439,350,4439,345,4493,339,4804,314,5115,291,5181,289"/>
+<area shape="rect" title=" " alt="" coords="5646,342,5697,370"/>
+<area shape="poly" title=" " alt="" coords="5346,291,5495,314,5634,342,5629,342,5494,319,5346,296"/>
+<area shape="rect" title=" " alt="" coords="5074,342,5181,370"/>
+<area shape="poly" title=" " alt="" coords="5241,294,5165,337,5164,332,5236,295"/>
+<area shape="rect" href="file_8hpp.html" title=" " alt="" coords="5117,418,5234,445"/>
+<area shape="poly" title=" " alt="" coords="5190,294,5113,317,5083,330,5064,344,5060,353,5059,362,5070,380,5092,396,5122,412,5117,411,5090,401,5066,384,5054,364,5054,352,5060,340,5080,325,5111,312,5185,295"/>
+<area shape="rect" href="fileInfo_8hpp.html" title=" " alt="" coords="5331,342,5426,370"/>
+<area shape="poly" title=" " alt="" coords="5284,292,5347,334,5342,333,5282,297"/>
+<area shape="poly" title=" " alt="" coords="5119,443,5105,448,4871,481,4688,503,4687,498,4871,475,5105,443,5114,444"/>
+<area shape="poly" title=" " alt="" coords="5178,444,5178,479,5174,476,5174,448"/>
+<area shape="poly" title=" " alt="" coords="5345,370,5227,415,5226,409,5339,371"/>
+<area shape="rect" title=" " alt="" coords="5258,418,5325,445"/>
+<area shape="poly" title=" " alt="" coords="5365,369,5319,410,5317,405,5360,371"/>
+<area shape="poly" title=" " alt="" coords="4946,292,4931,297,4862,303,4802,305,4701,305,4653,307,4603,313,4546,325,4481,344,4468,351,4459,358,4450,366,4436,372,4355,379,4168,386,3597,404,2528,431,2528,426,3597,399,4168,381,4355,373,4435,367,4447,361,4456,354,4465,346,4479,340,4545,319,4602,307,4653,301,4701,300,4802,300,4861,298,4930,291,4941,293"/>
+<area shape="poly" title=" " alt="" coords="4947,294,4868,317,4838,330,4819,344,4816,355,4820,369,4831,412,4840,427,4857,443,4899,462,4961,477,5101,499,5096,499,4960,482,4897,467,4854,448,4836,431,4826,414,4814,370,4810,355,4815,340,4835,325,4866,312,4942,295"/>
+<area shape="poly" title=" " alt="" coords="5065,292,5202,337,5197,337,5065,297"/>
+<area shape="poly" title=" " alt="" coords="5005,294,4938,336,4936,331,4999,295"/>
+<area shape="poly" title=" " alt="" coords="4946,292,4931,297,4793,310,4686,318,4579,328,4443,345,4440,345,4439,340,4442,339,4579,322,4686,313,4793,305,4930,291,4941,293"/>
+<area shape="poly" title=" " alt="" coords="4941,293,4931,297,4678,314,4464,322,4276,324,4100,322,3734,322,3519,329,3265,345,3265,339,3519,324,3734,317,4100,317,4276,318,4464,316,4678,308,4930,291,4946,293"/>
+<area shape="poly" title=" " alt="" coords="4964,294,4755,341,4754,336,4959,295"/>
+<area shape="poly" title=" " alt="" coords="5581,292,5568,297,5292,320,5058,334,4852,341,4660,342,4262,339,4027,340,3750,345,3349,356,3349,351,3750,339,4027,334,4262,334,4660,337,4852,335,5058,329,5292,315,5567,291,5576,293"/>
+<area shape="poly" title=" " alt="" coords="5581,293,5323,344,5322,339,5576,293"/>
+<area shape="poly" title=" " alt="" coords="5582,292,5568,297,5293,321,5078,330,4864,334,4588,345,4440,353,4440,348,4588,339,4863,329,5078,324,5293,316,5567,291,5576,293"/>
+<area shape="rect" title=" " alt="" coords="5499,342,5623,370"/>
+<area shape="poly" title=" " alt="" coords="5629,293,5588,334,5585,329,5624,296"/>
+<area shape="rect" href="qm_8hpp.html" title=" " alt="" coords="5968,418,6087,445"/>
+<area shape="poly" title=" " alt="" coords="5675,292,5983,412,5977,412,5675,297"/>
+<area shape="poly" title=" " alt="" coords="5971,444,5957,448,5681,468,5304,486,4687,507,4687,502,5304,481,5680,463,5957,443,5965,444"/>
+<area shape="poly" title=" " alt="" coords="5971,444,5957,448,5759,470,5561,486,5253,505,5253,500,5561,481,5758,464,5957,443,5965,444"/>
+<area shape="poly" title=" " alt="" coords="6075,443,6232,489,6227,488,6075,449"/>
+<area shape="poly" title=" " alt="" coords="3052,292,3262,341,3257,341,3052,297"/>
+<area shape="poly" title=" " alt="" coords="2936,294,2764,340,2763,335,2931,295"/>
+<area shape="poly" title=" " alt="" coords="3017,292,3117,336,3112,335,3016,297"/>
+<area shape="rect" title=" " alt="" coords="2930,342,3045,370"/>
+<area shape="poly" title=" " alt="" coords="2987,293,2989,328,2985,325,2984,297"/>
+<area shape="poly" title=" " alt="" coords="4406,294,4007,418,4006,413,4401,295"/>
+<area shape="poly" title=" " alt="" coords="4436,293,4401,333,4399,328,4432,296"/>
+<area shape="poly" title=" " alt="" coords="3710,294,3585,336,3506,356,3427,372,3300,391,3169,405,2914,424,2691,432,2529,433,2528,428,2691,426,2914,418,3169,400,3299,386,3426,367,3505,351,3583,330,3705,295"/>
+<area shape="poly" title=" " alt="" coords="3844,290,4317,347,4312,347,3844,296"/>
+<area shape="rect" href="config_2enums_2simulationBox_8hpp.html" title=" " alt="" coords="3493,418,3685,445"/>
+<area shape="poly" title=" " alt="" coords="3734,293,3615,409,3613,404,3729,295"/>
+<area shape="poly" title=" " alt="" coords="3685,442,3697,443,3962,464,4221,481,4594,504,4589,504,4220,486,3961,469,3697,448,3685,447"/>
+<area shape="poly" title=" " alt="" coords="3685,442,3697,443,3996,460,4403,477,5101,503,5096,504,4403,482,3996,465,3697,448,3685,447"/>
+<area shape="poly" title=" " alt="" coords="5812,293,5792,335,5775,356,5754,372,5722,380,5660,387,5466,398,4908,410,4348,416,4054,420,4007,425,4007,420,4054,415,4348,411,4908,405,5466,392,5660,382,5721,375,5752,367,5772,352,5787,332,5807,296"/>
+<area shape="poly" title=" " alt="" coords="5804,293,5756,340,5731,360,5710,372,5657,382,5557,390,5244,402,4822,410,4347,415,2977,420,2529,431,2528,426,2977,415,4347,410,4822,405,5243,396,5557,384,5656,376,5708,367,5728,356,5753,336,5799,296"/>
+<area shape="poly" title=" " alt="" coords="5885,292,5973,314,6018,329,6059,347,6092,368,6112,391,6117,404,6117,418,6111,433,6100,448,6063,459,5985,469,5746,486,5253,506,5253,501,5746,481,5984,464,6062,454,6097,443,6107,430,6112,417,6112,405,6108,394,6088,372,6057,352,6016,334,5972,319,5884,297"/>
+<area shape="poly" title=" " alt="" coords="5729,292,5715,297,5520,318,5323,344,5322,339,5519,313,5714,291,5724,293"/>
+<area shape="poly" title=" " alt="" coords="5729,293,5715,297,5398,318,5151,327,4905,332,4588,345,4440,353,4440,348,4588,339,4905,327,5151,321,5398,313,5714,291,5724,293"/>
+<area shape="poly" title=" " alt="" coords="5791,294,5711,337,5710,332,5786,295"/>
+<area shape="rect" href="config_2enums_2thermostat_8hpp.html" title=" " alt="" coords="5606,418,5775,445"/>
+<area shape="poly" title=" " alt="" coords="5818,292,5819,330,5815,352,5806,371,5781,396,5751,414,5749,409,5778,392,5801,368,5810,350,5814,330,5814,296"/>
+<area shape="poly" title=" " alt="" coords="5608,443,5587,448,5321,470,5061,487,4688,506,4688,501,5061,481,5321,464,5586,443,5603,444"/>
+<area shape="poly" title=" " alt="" coords="5608,445,5253,498,5253,492,5603,445"/>
+<area shape="poly" title=" " alt="" coords="3447,290,3459,291,3558,296,3687,300,3753,304,3814,311,3867,322,3906,340,3922,353,3934,369,3951,405,3946,402,3930,372,3918,357,3904,344,3865,327,3813,316,3753,309,3687,305,3558,302,3458,297,3447,295"/>
+<area shape="poly" title=" " alt="" coords="3373,292,3369,333,3361,354,3346,372,3310,382,3234,391,3003,408,2529,430,2528,425,3003,402,3233,386,3309,377,3344,367,3356,352,3364,332,3369,296"/>
+<area shape="poly" title=" " alt="" coords="3447,290,3459,291,3707,314,3951,330,4317,352,4312,352,3951,336,3706,319,3458,297,3447,295"/>
+<area shape="poly" title=" " alt="" coords="6316,294,6094,337,5956,357,5816,372,5539,389,5196,401,4397,412,3598,415,2977,420,2529,431,2528,426,2977,415,3598,410,4397,407,5196,396,5539,384,5815,367,5955,352,6093,331,6311,295"/>
+<area shape="poly" title=" " alt="" coords="6469,287,6650,308,6752,323,6850,341,6936,362,7000,386,7021,400,7033,414,7035,431,7025,448,6793,459,6266,477,5253,506,5253,501,6266,471,6793,454,7022,443,7030,430,7029,417,7017,404,6997,391,6934,367,6849,346,6751,328,6649,313,6469,292"/>
+<area shape="poly" title=" " alt="" coords="6291,293,6277,297,6020,314,5803,323,5433,330,5063,331,4845,335,4588,345,4440,353,4440,348,4588,339,4845,330,5063,326,5433,324,5803,318,6020,308,6277,291,6286,293"/>
+<area shape="rect" href="waterModels_8hpp.html" title=" " alt="" coords="6646,418,6828,445"/>
+<area shape="poly" title=" " alt="" coords="6416,292,6541,340,6698,411,6693,410,6539,344,6415,297"/>
+<area shape="poly" title=" " alt="" coords="6648,444,6634,448,5734,477,4688,507,4688,502,5734,472,6634,443,6643,445"/>
+<area shape="poly" title=" " alt="" coords="6648,444,6635,448,6340,465,5939,482,5253,506,5253,501,5939,477,6340,460,6634,443,6643,445"/>
+<area shape="poly" title=" " alt="" coords="2168,214,2290,233,2342,247,2377,264,2407,295,2428,332,2443,369,2451,403,2447,401,2438,371,2423,334,2402,298,2374,268,2340,252,2289,238,2168,219"/>
+<area shape="poly" title=" " alt="" coords="2011,218,1660,339,1658,334,2006,220"/>
+<area shape="poly" title=" " alt="" coords="2168,207,2525,216,3302,221,4303,222,4819,225,5308,232,5744,244,6101,266,6095,266,5744,250,5308,238,4819,231,4303,228,3302,226,2525,221,2168,212"/>
+<area shape="rect" href="randomNumberGenerator_8hpp.html" title=" " alt="" coords="1940,266,2155,294"/>
+<area shape="poly" title=" " alt="" coords="2049,217,2050,252,2046,249,2046,221"/>
+<area shape="rect" title=" " alt="" coords="1987,342,2058,370"/>
+<area shape="poly" title=" " alt="" coords="2045,293,2034,329,2030,325,2041,296"/>
+<area shape="poly" title=" " alt="" coords="202,146,176,180,171,177,205,141"/>
+<area shape="poly" title=" " alt="" coords="939,216,997,252,1069,292,1167,336,1162,336,1066,296,995,257,939,221"/>
+<area shape="poly" title=" " alt="" coords="905,217,888,236,873,254,866,274,870,293,899,328,932,346,970,356,1019,367,1112,384,1228,395,1361,400,1503,403,1784,406,1908,409,2014,417,2008,418,1908,414,1784,411,1503,408,1361,406,1228,400,1111,389,1018,372,969,361,930,351,896,332,865,295,861,273,869,252,884,232,900,220"/>
+<area shape="poly" title=" " alt="" coords="916,216,908,255,908,275,915,293,928,305,948,318,1001,340,1102,367,1212,384,1350,395,1674,406,1998,410,2250,415,2383,425,2378,425,2250,420,1998,415,1674,412,1350,401,1211,389,1100,372,999,345,946,323,925,310,911,295,903,276,902,254,913,221"/>
+<area shape="poly" title=" " alt="" coords="928,216,949,253,944,252,926,221"/>
+<area shape="poly" title=" " alt="" coords="663,141,637,198,622,235,609,277,601,321,600,365,609,407,630,444,643,455,663,465,719,480,784,491,849,501,844,501,783,497,718,486,661,470,640,459,626,447,604,408,595,365,595,321,604,276,617,233,632,195,660,145"/>
+<area shape="poly" title=" " alt="" coords="373,296,235,317,80,345,78,345,74,341,79,339,234,311,377,292"/>
+<area shape="poly" title=" " alt="" coords="578,286,1442,349,1440,353,579,291"/>
+<area shape="poly" title=" " alt="" coords="556,292,825,331,994,351,1164,367,1574,391,1921,399,2227,397,2512,391,2796,384,3102,383,3450,391,3860,415,3910,423,3904,423,3859,420,3450,397,3102,388,2797,390,2512,396,2227,403,1921,404,1574,396,1163,372,993,357,825,336,557,297"/>
+<area shape="poly" title=" " alt="" coords="373,289,303,297,229,308,166,323,142,333,125,344,109,363,102,382,101,430,101,584,103,608,110,629,121,648,135,665,172,693,217,713,268,728,320,738,414,749,409,749,319,743,267,734,215,718,169,697,131,669,116,651,105,631,98,609,96,584,96,430,97,380,105,360,122,340,140,328,165,318,228,302,302,291,377,286"/>
+<area shape="poly" title=" " alt="" coords="463,293,445,317,430,343,428,356,430,369,451,514,475,630,470,629,446,515,425,370,423,356,425,341,441,314,460,297"/>
+<area shape="rect" href="vector3dConcepts_8hpp.html" title=" " alt="" coords="136,342,364,370"/>
+<area shape="poly" title=" " alt="" coords="434,296,306,339,304,335,438,293"/>
+<area shape="rect" title=" " alt="" coords="440,342,578,370"/>
+<area shape="poly" title=" " alt="" coords="483,292,500,328,495,327,482,297"/>
+<area shape="rect" href="concepts_8hpp.html" title=" " alt="" coords="135,418,243,445"/>
+<area shape="poly" title=" " alt="" coords="238,372,212,407,207,404,241,368"/>
+<area shape="rect" href="vector3dDepth_8hpp.html" title=" " alt="" coords="267,418,412,445"/>
+<area shape="poly" title=" " alt="" coords="266,368,315,407,310,408,266,373"/>
+<area shape="rect" href="base_8hpp.html" title=" " alt="" coords="150,569,230,597"/>
+<area shape="poly" title=" " alt="" coords="190,443,193,554,187,553,188,448"/>
+<area shape="rect" href="innerType_8hpp.html" title=" " alt="" coords="226,493,338,521"/>
+<area shape="poly" title=" " alt="" coords="206,443,257,483,251,484,206,449"/>
+<area shape="poly" title=" " alt="" coords="213,595,434,728,429,730,211,600"/>
+<area shape="poly" title=" " alt="" coords="264,523,220,561,217,557,268,520"/>
+<area shape="rect" title=" " alt="" coords="255,569,411,597"/>
+<area shape="poly" title=" " alt="" coords="292,519,318,556,313,556,291,524"/>
 </map>
 </div>
 </div><table class="memberdecls">
@@ -498,121 +538,95 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="testManostatRegressions_8cpp_a6594458f6116298ac8ad8c72c8edfbdf_cgraph.png" border="0" usemap="#atestManostatRegressions_8cpp_a6594458f6116298ac8ad8c72c8edfbdf_cgraph" loading="lazy" alt=""/></div>
 <map name="atestManostatRegressions_8cpp_a6594458f6116298ac8ad8c72c8edfbdf_cgraph" id="atestManostatRegressions_8cpp_a6594458f6116298ac8ad8c72c8edfbdf_cgraph">
-<area shape="rect" title=" " alt="" coords="5,701,74,728"/>
-<area shape="rect" href="classmanostat_1_1BerendsenManostat.html#a7a9748b3087f0741329d35036cd661e5" title="apply Berendsen manostat for NPT ensemble" alt="" coords="122,623,343,668"/>
-<area shape="poly" title=" " alt="" coords="70,699,121,677,143,671,139,675,123,682,74,702"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a4fe67e39dfffe686c2825d3acaeb467c" title="calculates the volume" alt="" coords="685,351,857,396"/>
-<area shape="poly" title=" " alt="" coords="48,699,94,638,171,553,218,508,271,465,329,428,390,399,461,378,534,367,606,362,672,364,668,367,606,367,535,372,462,383,392,404,332,433,275,470,222,512,174,557,98,642,53,701"/>
-<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#adcfbf354678725eac1c03cb49e24ad07" title="apply Stochastic Rescaling manostat for NPT ensemble" alt="" coords="122,692,343,737"/>
-<area shape="poly" title=" " alt="" coords="72,713,108,713,104,716,76,717"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#a59743b1c1e22d6c045532f64880a5a03" title="Calculates kinetic energy and momentum of the system." alt="" coords="133,1131,332,1176"/>
-<area shape="poly" title=" " alt="" coords="48,726,218,1116,213,1117,46,731"/>
-<area shape="rect" href="classsettings_1_1GeneralSettings.html#a4e0af2a46c9addffe64f37b0ab8f2ecc" title="sets the virial type" alt="" coords="140,1200,325,1245"/>
-<area shape="poly" title=" " alt="" coords="41,726,49,820,62,958,72,1029,86,1095,103,1150,124,1186,130,1193,125,1194,120,1190,98,1152,81,1097,67,1030,57,958,44,821,41,731"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#a9420afb1c05d67de61043f3cf791411e" title="transform a scaling tensor into simulation space" alt="" coords="422,127,582,172"/>
-<area shape="poly" title=" " alt="" coords="238,622,258,558,290,468,334,367,389,268,425,221,466,180,463,185,429,224,393,271,339,369,295,470,263,560,243,623"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#ae9cc2078d15758378827a07a2d01fb9f" title="Validate a resize without changing the live cell or atoms." alt="" coords="426,743,578,788"/>
-<area shape="poly" title=" " alt="" coords="311,666,344,677,400,704,452,734,447,736,398,709,342,682,313,671"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a024f25e2a19f79d770c79b22ceaa7a4a" title="get the Box/Cell" alt="" coords="685,540,857,585"/>
-<area shape="poly" title=" " alt="" coords="329,620,391,608,537,586,672,571,668,574,537,591,391,613,333,624"/>
-<area shape="rect" href="classmanostat_1_1BerendsenManostat.html#acb6b0650417751fc6a6846530865cad1" title="calculate mu as scaling factor for Berendsen manostat (isotropic)" alt="" coords="391,831,612,876"/>
-<area shape="poly" title=" " alt="" coords="326,666,345,678,358,693,365,708,371,738,375,768,382,783,393,798,423,822,418,824,389,802,377,786,370,770,365,739,360,710,353,696,341,682,328,671"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#ad03221aa6625c515931163498675f6b3" title="calculate the pressure of the system" alt="" coords="426,503,578,548"/>
-<area shape="poly" title=" " alt="" coords="275,620,390,564,424,552,420,556,392,569,278,624"/>
-<area shape="poly" title=" " alt="" coords="242,621,264,582,297,534,339,485,363,463,390,444,440,424,511,407,672,383,668,386,512,412,441,429,392,449,367,467,343,489,301,537,269,585,247,623"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#af5aa7848a0d6a1874977bdbf0104a3c5" title="checks if the coulomb radius cut off is smaller than half of the minimal box dimension" alt="" coords="411,282,592,326"/>
-<area shape="poly" title=" " alt="" coords="243,621,300,519,342,455,389,394,421,362,458,334,455,338,425,366,393,398,346,458,304,522,247,623"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#ab8413a472b1174dc7264fefb08be317d" title="get the density" alt="" coords="416,623,587,668"/>
-<area shape="poly" title=" " alt="" coords="342,643,403,644,399,647,345,647"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a123d9b807c190d1da6bb02d37645acf6" title="get all molecules" alt="" coords="416,1191,587,1236"/>
-<area shape="poly" title=" " alt="" coords="330,665,345,678,367,711,382,743,390,775,393,807,385,869,370,930,354,991,347,1052,349,1083,357,1114,371,1145,393,1177,405,1190,400,1190,389,1180,367,1148,352,1115,344,1084,341,1052,349,990,364,929,380,868,387,806,385,776,377,745,363,713,341,682,331,671"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#adbaff5ad48ae7029dc4d7124a26d9bf4" title="scales the box" alt="" coords="416,900,587,945"/>
-<area shape="poly" title=" " alt="" coords="328,665,345,678,363,705,371,732,372,758,370,784,367,810,368,835,376,861,393,886,405,897,400,898,389,890,371,863,363,836,362,810,364,784,367,758,366,732,358,707,341,682,330,671"/>
-<area shape="rect" href="globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="449,1139,554,1167"/>
-<area shape="poly" title=" " alt="" coords="330,666,345,678,365,708,379,737,386,766,388,794,381,851,367,907,354,962,348,1016,351,1044,358,1071,372,1098,393,1126,412,1140,436,1150,431,1152,409,1145,389,1130,368,1101,354,1073,346,1045,343,1016,348,961,362,905,376,850,383,794,380,766,373,738,361,710,341,682,331,671"/>
-<area shape="rect" href="classmolsys_1_1Box.html#a98d364d3b62df674f97b5f7da26149c8" title=" " alt="" coords="674,92,868,137"/>
-<area shape="poly" title=" " alt="" coords="581,137,661,127,657,131,584,141"/>
-<area shape="rect" href="classmolsys_1_1Box.html#abf1ee9721e93ed254e1e2a5f0334abf1" title=" " alt="" coords="935,134,1132,162"/>
-<area shape="poly" title=" " alt="" coords="521,125,579,72,617,46,659,27,721,9,771,3,822,9,883,27,922,45,958,70,1013,122,1008,123,954,74,919,50,881,32,820,14,771,8,722,14,661,32,620,51,582,76,525,128"/>
-<area shape="rect" href="classmolsys_1_1Box.html#acb092a36797507af74fce753649628fb" title=" " alt="" coords="669,162,873,206"/>
-<area shape="poly" title=" " alt="" coords="581,157,656,167,652,170,584,162"/>
-<area shape="rect" href="classmolsys_1_1Box.html#a1f68e99fa4f29164f6929b77ef1b65fb" title=" " alt="" coords="666,41,876,68"/>
-<area shape="poly" title=" " alt="" coords="547,124,601,100,659,77,686,71,682,75,661,82,603,105,551,128"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#a4b65fc81a45d80013139b247602ece8b" title="Scale and validate a candidate cell." alt="" coords="693,660,849,705"/>
-<area shape="poly" title=" " alt="" coords="575,740,683,708,679,712,578,745"/>
-<area shape="rect" href="namespacelinalg.html#a3c68bcb069b08372c949e4006d9884e5" title=" " alt="" coords="978,779,1090,807"/>
-<area shape="poly" title=" " alt="" coords="578,767,964,788,960,791,579,772"/>
-<area shape="rect" href="classmolsys_1_1Box.html#a88c57f7c0f780b860fb3ed68034aa422" title=" " alt="" coords="699,729,843,756"/>
-<area shape="poly" title=" " alt="" coords="577,756,685,748,681,751,580,761"/>
-<area shape="poly" title=" " alt="" coords="577,744,611,722,622,707,629,693,634,663,639,633,646,618,658,602,675,591,672,595,662,606,650,620,644,635,639,664,634,695,627,710,614,726,580,748"/>
-<area shape="poly" title=" " alt="" coords="813,658,849,631,879,596,898,558,908,524,911,492,911,460,910,395,915,357,927,315,945,274,967,235,1010,176,1013,172,972,238,950,277,932,317,920,358,915,395,916,460,916,492,913,525,903,560,884,599,853,635,817,662"/>
-<area shape="rect" href="classmolsys_1_1Box.html#a371575a75ad2ef4154200f6481634303" title="get the box angles" alt="" coords="934,727,1134,755"/>
-<area shape="poly" title=" " alt="" coords="848,697,956,723,951,724,850,702"/>
-<area shape="rect" href="classsettings_1_1PotentialSettings.html#a93d6abf4c1483aca90ed3b9e7715307b" title="get the Coulomb radius cut off" alt="" coords="937,328,1130,373"/>
-<area shape="poly" title=" " alt="" coords="808,658,845,630,880,596,897,569,905,545,913,520,927,491,965,433,1003,387,1006,383,969,436,932,493,918,522,910,547,901,571,884,599,849,634,812,662"/>
-<area shape="rect" href="classmolsys_1_1Box.html#a3ac94c19d5514e070431263aecdb07f3" title=" " alt="" coords="930,555,1138,600"/>
-<area shape="poly" title=" " alt="" coords="838,657,880,639,904,624,928,610,946,604,942,607,931,614,907,629,883,644,841,662"/>
-<area shape="rect" href="classmolsys_1_1Box.html#a78d443142d87f04497693038220813df" title=" " alt="" coords="944,623,1124,651"/>
-<area shape="poly" title=" " alt="" coords="848,667,937,653,932,656,850,672"/>
-<area shape="poly" title=" " alt="" coords="849,699,883,715,898,728,908,741,917,753,931,764,966,780,960,781,928,769,913,757,903,744,894,731,880,719,850,704"/>
-<area shape="rect" href="classmolsys_1_1Box.html#a54f4931d68be1df1634ac216609f61c8" title=" " alt="" coords="950,675,1118,703"/>
-<area shape="poly" title=" " alt="" coords="848,682,937,686,932,688,850,687"/>
-<area shape="rect" href="classmanostat_1_1BerendsenManostat.html#a95cb4dffdccfa5cabd775d9c9183c71d" title="calculate the pre&#45;factor for Berendsen manostat scaling" alt="" coords="660,831,882,876"/>
-<area shape="poly" title=" " alt="" coords="612,851,647,852,643,854,614,856"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#a440cb9b551597e00c96b3d788fc6d940" title="get the pressure tensor in pascal" alt="" coords="693,1071,849,1116"/>
-<area shape="poly" title=" " alt="" coords="598,874,614,886,630,908,638,930,639,973,640,1016,647,1036,662,1057,682,1073,676,1073,658,1060,642,1039,635,1016,634,973,633,931,626,910,610,890,598,879"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#ac15fdce5c3c9c6e772180815a819f76e" title="get the manostat settings" alt="" coords="958,1191,1110,1236"/>
-<area shape="poly" title=" " alt="" coords="607,874,883,936,904,958,914,980,920,1004,932,1032,1014,1178,1009,1177,927,1034,915,1006,909,982,900,961,880,941,608,879"/>
-<area shape="rect" href="namespacelinalg.html#a9b44a11e7c2d9418476b3a992d903ae2" title=" " alt="" coords="689,1019,853,1047"/>
-<area shape="poly" title=" " alt="" coords="596,874,614,886,627,901,634,917,638,948,643,978,650,992,662,1006,678,1018,673,1018,659,1010,645,995,638,980,633,949,629,919,622,904,611,890,597,879"/>
-<area shape="rect" href="config_2enums_2manostat_8cpp.html#a5fd9e28e7868b07d8deb9ee7ebfc47be" title="checks if a specific axis is fixed in the given FixedAxis bitmask" alt="" coords="987,503,1081,531"/>
-<area shape="poly" title=" " alt="" coords="570,828,592,815,610,798,623,779,629,760,631,722,635,684,643,665,659,646,686,626,713,616,740,613,766,614,821,615,849,609,880,595,895,582,903,569,912,554,928,540,974,524,969,527,931,545,916,558,908,571,899,586,883,600,851,614,821,620,766,619,740,618,715,621,689,631,662,650,647,667,640,685,637,722,635,761,628,781,614,802,595,819,573,832"/>
-<area shape="rect" href="classsettings_1_1TimingsSettings.html#a9cf276bd4d2096d6fd5ced833badf419" title="get the time step" alt="" coords="941,976,1127,1021"/>
-<area shape="poly" title=" " alt="" coords="840,873,883,892,942,928,995,967,989,967,939,932,880,897,841,879"/>
-<area shape="poly" title=" " alt="" coords="577,533,672,547,668,550,579,538"/>
-<area shape="poly" title=" " alt="" coords="566,500,611,482,635,467,660,456,721,443,771,440,820,445,882,456,941,473,994,496,989,497,939,478,881,461,819,450,771,446,722,449,661,461,637,472,614,486,569,504"/>
-<area shape="rect" href="classsettings_1_1GeneralSettings.html#a6cc89b6cb02cd4b30a0c8c260554ca41" title="get the virial type" alt="" coords="678,471,864,516"/>
-<area shape="poly" title=" " alt="" coords="577,514,665,504,661,508,580,518"/>
-<area shape="poly" title=" " alt="" coords="576,502,611,482,626,465,634,448,642,430,659,413,679,401,676,405,662,417,647,433,639,450,630,468,614,486,580,506"/>
-<area shape="poly" title=" " alt="" coords="582,279,649,265,724,256,804,255,882,267,940,289,992,319,986,320,938,294,881,272,803,260,724,261,650,270,586,283"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a5dfa7ea1a2e9fa84e80e0d73ab95371b" title="gets the minimal box dimension" alt="" coords="672,282,870,326"/>
-<area shape="poly" title=" " alt="" coords="592,302,658,302,654,305,594,306"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a6f269d92cc137a6ce63523470429be8c" title="calculate density of simulationBox" alt="" coords="685,951,857,996"/>
-<area shape="poly" title=" " alt="" coords="587,936,672,953,667,955,588,941"/>
-<area shape="rect" href="classSingleton.html#ada1f0cd0944b6ca12d57d127666bae85" title=" " alt="" coords="682,1519,860,1564"/>
-<area shape="poly" title=" " alt="" coords="554,1151,587,1159,614,1177,631,1197,642,1218,651,1260,649,1301,641,1342,632,1382,629,1423,637,1464,647,1484,662,1505,672,1516,667,1515,658,1508,643,1487,632,1466,624,1423,627,1382,635,1341,644,1300,646,1260,637,1220,626,1200,611,1181,585,1163,555,1156"/>
-<area shape="poly" title=" " alt="" coords="328,690,341,678,360,652,373,627,386,579,387,532,380,485,371,436,365,384,369,329,377,299,389,268,403,243,420,219,461,180,458,184,424,223,407,246,393,270,382,301,374,330,370,384,376,435,385,484,392,532,392,580,378,629,364,655,345,682,333,693"/>
-<area shape="poly" title=" " alt="" coords="342,733,413,747,408,750,344,738"/>
-<area shape="poly" title=" " alt="" coords="342,713,497,704,565,694,591,687,611,678,628,661,635,643,642,622,659,602,679,590,675,594,662,606,647,625,640,645,632,664,614,682,593,692,566,699,498,710,345,717"/>
-<area shape="poly" title=" " alt="" coords="321,690,341,678,357,662,366,646,375,628,389,609,420,580,455,555,452,559,423,584,393,612,379,631,371,648,362,665,345,682,325,693"/>
-<area shape="poly" title=" " alt="" coords="327,690,341,678,357,655,364,632,365,608,363,584,361,560,363,536,371,512,389,489,416,468,442,456,468,452,493,452,548,454,578,452,612,444,664,424,717,401,713,405,667,428,613,449,579,457,548,460,493,457,468,457,444,462,419,472,393,492,376,515,368,537,367,560,368,584,370,608,369,633,362,657,345,682,331,693"/>
-<area shape="poly" title=" " alt="" coords="327,690,341,678,361,650,372,623,375,597,374,570,372,512,377,480,389,445,425,385,469,335,466,340,429,388,393,448,382,482,378,513,380,570,380,597,377,624,366,653,345,682,332,693"/>
-<area shape="poly" title=" " alt="" coords="320,690,403,669,399,673,324,694"/>
-<area shape="poly" title=" " alt="" coords="239,735,263,832,299,964,344,1093,368,1143,393,1177,405,1188,400,1188,389,1180,364,1146,339,1095,294,966,258,833,238,740"/>
-<area shape="poly" title=" " alt="" coords="248,735,307,809,347,850,392,886,405,894,400,895,390,890,344,854,303,813,249,740"/>
-<area shape="poly" title=" " alt="" coords="235,735,247,813,272,918,292,975,318,1030,351,1082,393,1126,412,1138,437,1148,432,1149,410,1143,389,1130,347,1085,313,1033,287,977,267,920,242,814,235,740"/>
-<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#aee9ea6b4c6919e9da57e527fefd3cbdb" title="calculate mu as scaling factor for Stochastic Rescaling manostat (isotropic)" alt="" coords="391,1071,612,1116"/>
-<area shape="poly" title=" " alt="" coords="247,735,310,833,393,956,474,1059,469,1060,389,959,306,836,248,740"/>
-<area shape="poly" title=" " alt="" coords="568,1114,636,1131,715,1143,799,1143,841,1137,881,1125,917,1107,951,1083,1003,1034,1008,1031,954,1087,920,1112,883,1130,842,1142,800,1148,715,1148,635,1136,569,1119"/>
-<area shape="poly" title=" " alt="" coords="612,1091,680,1092,676,1094,613,1096"/>
-<area shape="poly" title=" " alt="" coords="599,1113,614,1126,635,1160,643,1195,640,1229,634,1263,629,1295,628,1327,638,1356,662,1385,689,1404,715,1416,740,1422,766,1423,819,1410,880,1384,923,1357,960,1321,989,1283,1012,1251,1016,1248,994,1286,964,1325,927,1361,883,1389,821,1415,766,1428,740,1428,713,1421,687,1409,659,1389,633,1359,623,1327,623,1295,629,1262,635,1228,637,1195,630,1162,610,1130,599,1119"/>
-<area shape="poly" title=" " alt="" coords="604,1068,693,1050,688,1052,606,1073"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#a4deadf08ee897577f94d0b0990b06696" title="get the pressure in pascal" alt="" coords="695,1450,847,1494"/>
-<area shape="poly" title=" " alt="" coords="599,1113,614,1126,639,1165,648,1204,647,1241,640,1279,633,1316,632,1353,640,1391,662,1429,684,1449,679,1448,658,1432,635,1392,626,1353,628,1315,635,1278,641,1241,643,1204,634,1167,610,1130,599,1119"/>
-<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#aad7ece15659bb3cf54c50f44d5d34f30" title="Check if a specific axis is fixed." alt="" coords="660,1191,882,1236"/>
-<area shape="poly" title=" " alt="" coords="588,1114,614,1126,629,1137,638,1148,648,1159,662,1170,686,1184,681,1185,659,1174,644,1163,634,1151,625,1141,611,1130,588,1119"/>
-<area shape="rect" href="classThermostatSettings.html#aec689b40ff79afa931ed73356c50bdb8" title="get the actual target temperature" alt="" coords="664,1260,878,1305"/>
-<area shape="poly" title=" " alt="" coords="596,1113,614,1126,627,1141,634,1157,639,1188,644,1217,650,1232,662,1246,667,1251,661,1251,658,1250,646,1235,638,1219,634,1188,629,1158,623,1144,611,1130,596,1119"/>
-<area shape="rect" href="classManostatSettings.html#acbfe111a00e919c81b5bf6a8416b20a8" title="get the target pressure" alt="" coords="669,1330,873,1374"/>
-<area shape="poly" title=" " alt="" coords="598,1113,614,1126,631,1150,639,1175,641,1199,639,1223,637,1246,639,1269,646,1292,662,1316,665,1320,660,1319,658,1319,641,1295,633,1270,632,1246,634,1222,635,1199,634,1176,627,1153,610,1130,598,1119"/>
-<area shape="poly" title=" " alt="" coords="882,1211,945,1213,939,1214,883,1216"/>
-<area shape="poly" title=" " alt="" coords="815,1188,851,1162,867,1145,879,1127,889,1103,895,1073,901,1002,899,919,895,830,891,741,893,660,903,591,913,563,928,541,947,526,973,518,969,521,950,530,932,544,918,565,908,592,898,660,896,741,900,829,904,918,906,1002,901,1074,894,1104,884,1129,871,1149,854,1166,818,1193"/>
-<area shape="poly" title=" " alt="" coords="332,1173,404,1190,399,1192,333,1178"/>
-<area shape="poly" title=" " alt="" coords="332,1151,436,1152,431,1155,334,1156"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#ad8c77c782c3758cc7ae205f01ff31d67" title="calculate angular momentum of simulationBox" alt="" coords="395,1424,608,1469"/>
-<area shape="poly" title=" " alt="" coords="324,1174,345,1186,370,1218,407,1278,483,1411,478,1410,403,1281,365,1221,341,1190,325,1179"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#ad4727b1fadb1c321684918232354f80c" title="calculate center of mass of simulationBox" alt="" coords="681,1588,861,1633"/>
-<area shape="poly" title=" " alt="" coords="526,1467,585,1520,622,1549,662,1574,675,1582,669,1581,659,1578,619,1553,582,1524,524,1472"/>
+<area shape="rect" title=" " alt="" coords="5,644,74,672"/>
+<area shape="rect" href="classmanostat_1_1BerendsenManostat.html#a7d8048a03aad0abb042ddc3de8b670bf" title="apply Berendsen manostat for NPT ensemble" alt="" coords="122,601,343,646"/>
+<area shape="poly" title=" " alt="" coords="72,650,108,644,104,648,76,654"/>
+<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#a3acf18b1230d6bafff8d967eb8260fe8" title="apply Stochastic Rescaling manostat for NPT ensemble" alt="" coords="122,671,343,715"/>
+<area shape="poly" title=" " alt="" coords="73,662,108,669,104,672,75,667"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#a9420afb1c05d67de61043f3cf791411e" title="transform a scaling tensor into simulation space" alt="" coords="422,245,582,290"/>
+<area shape="poly" title=" " alt="" coords="242,600,299,494,341,427,389,363,422,328,460,298,457,302,426,332,393,367,346,430,304,496,247,602"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#a95639561ad25ab0f837cba4ca920c538" title="Validate a resize without changing the live cell or atoms." alt="" coords="426,377,578,422"/>
+<area shape="poly" title=" " alt="" coords="246,599,303,522,343,478,389,439,413,427,409,431,393,443,347,481,307,525,250,602"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a024f25e2a19f79d770c79b22ceaa7a4a" title="get the Box/Cell" alt="" coords="685,485,857,530"/>
+<area shape="poly" title=" " alt="" coords="248,599,273,570,305,537,345,506,390,483,426,472,463,465,539,461,612,467,679,480,674,482,611,472,539,466,464,470,427,477,392,487,348,511,309,541,277,574,253,602"/>
+<area shape="rect" href="classmanostat_1_1BerendsenManostat.html#ab9d6ef50996121d1c3f7a126a3f36adb" title="calculate mu as scaling factor for Berendsen manostat (isotropic)" alt="" coords="391,497,612,542"/>
+<area shape="poly" title=" " alt="" coords="280,599,390,552,412,546,408,549,392,557,284,603"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#ad03221aa6625c515931163498675f6b3" title="calculate the pressure of the system" alt="" coords="426,567,578,611"/>
+<area shape="poly" title=" " alt="" coords="342,607,412,599,408,602,345,612"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#ad02c7666d817b8a4a5367c5eedad2025" title="checks if the coulomb radius cut off is smaller than half of the minimal box dimension" alt="" coords="412,775,591,819"/>
+<area shape="poly" title=" " alt="" coords="326,644,345,656,357,670,364,683,370,710,375,736,382,748,393,760,402,768,396,769,389,764,377,751,370,738,364,711,359,685,352,673,341,660,327,649"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a97ae4cc6970307c249ec0c220c97aef7" title="get the density" alt="" coords="416,705,587,750"/>
+<area shape="poly" title=" " alt="" coords="315,644,344,656,369,674,392,691,406,698,401,700,390,695,365,678,342,661,317,649"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a123d9b807c190d1da6bb02d37645acf6" title="get all molecules" alt="" coords="416,636,587,681"/>
+<area shape="poly" title=" " alt="" coords="342,635,403,644,398,647,344,640"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#afb42406c9bb0128bd57dadad45be03fd" title="calculates the volume" alt="" coords="416,844,587,889"/>
+<area shape="poly" title=" " alt="" coords="328,644,345,657,361,679,369,701,370,745,371,788,378,809,393,830,406,842,400,842,389,833,373,811,365,789,364,745,363,702,356,681,341,660,329,649"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#adbaff5ad48ae7029dc4d7124a26d9bf4" title="scales the box" alt="" coords="416,176,587,221"/>
+<area shape="poly" title=" " alt="" coords="234,600,245,530,272,430,292,377,318,324,350,274,389,231,404,222,401,226,393,235,354,278,323,327,297,379,277,432,251,531,239,602"/>
+<area shape="rect" href="globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="449,1032,554,1060"/>
+<area shape="poly" title=" " alt="" coords="330,644,345,657,362,680,373,704,379,727,382,751,378,797,368,842,358,887,355,931,358,953,364,975,376,997,393,1019,412,1033,437,1044,431,1044,409,1038,389,1023,371,1000,359,977,352,954,349,931,353,886,363,841,373,796,377,751,374,728,368,706,357,683,341,660,331,649"/>
+<area shape="rect" href="classmolsys_1_1Box.html#a98d364d3b62df674f97b5f7da26149c8" title=" " alt="" coords="674,245,868,290"/>
+<area shape="poly" title=" " alt="" coords="581,265,661,266,656,269,583,270"/>
+<area shape="rect" href="classmolsys_1_1Box.html#a281db8690ac79474b64431301151639c" title=" " alt="" coords="935,147,1132,175"/>
+<area shape="poly" title=" " alt="" coords="580,250,611,231,622,217,628,202,632,170,636,139,644,124,659,111,700,90,745,80,792,79,839,84,884,95,926,108,996,139,990,141,924,113,882,100,838,90,792,84,746,85,702,95,662,115,648,127,641,141,637,171,633,203,627,219,614,235,584,254"/>
+<area shape="rect" href="classmolsys_1_1Box.html#a812b8e1ef53887a69996786c36cf46f9" title=" " alt="" coords="669,125,873,170"/>
+<area shape="poly" title=" " alt="" coords="580,246,611,231,625,219,634,206,643,193,659,180,671,175,667,179,662,185,647,197,639,209,629,222,614,235,584,250"/>
+<area shape="rect" href="classmolsys_1_1Box.html#a1f68e99fa4f29164f6929b77ef1b65fb" title=" " alt="" coords="666,194,876,222"/>
+<area shape="poly" title=" " alt="" coords="581,248,693,224,689,227,584,252"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#a919ec48c833b8a4412b92e3a0e41db04" title="Scale and validate a candidate cell." alt="" coords="693,365,849,410"/>
+<area shape="poly" title=" " alt="" coords="577,394,680,390,676,393,579,399"/>
+<area shape="rect" href="namespacelinalg.html#a3c68bcb069b08372c949e4006d9884e5" title=" " alt="" coords="978,292,1090,320"/>
+<area shape="poly" title=" " alt="" coords="570,374,660,350,822,324,965,310,960,313,822,329,661,356,573,379"/>
+<area shape="rect" href="classmolsys_1_1Box.html#a88c57f7c0f780b860fb3ed68034aa422" title=" " alt="" coords="699,434,843,462"/>
+<area shape="poly" title=" " alt="" coords="578,411,686,431,681,433,579,416"/>
+<area shape="poly" title=" " alt="" coords="570,420,614,439,638,455,662,471,677,479,672,480,659,475,635,459,611,443,571,425"/>
+<area shape="poly" title=" " alt="" coords="801,363,880,300,1009,184,1005,188,883,304,805,367"/>
+<area shape="rect" href="classmolsys_1_1Box.html#a348937ab1bf7e505dd66aaa2bf951a80" title="get the box angles" alt="" coords="934,396,1134,424"/>
+<area shape="poly" title=" " alt="" coords="848,392,921,399,916,401,850,397"/>
+<area shape="rect" href="classmolsys_1_1Box.html#aa19de96866160c4d63451a06667ce248" title=" " alt="" coords="930,448,1138,493"/>
+<area shape="poly" title=" " alt="" coords="844,408,882,420,949,442,943,443,881,425,845,413"/>
+<area shape="rect" href="classmolsys_1_1Box.html#add893704135fe2ec687897ad14e04ccc" title=" " alt="" coords="944,516,1124,544"/>
+<area shape="poly" title=" " alt="" coords="849,401,883,420,901,442,908,463,915,484,931,503,938,509,933,509,928,507,910,486,903,465,896,444,880,424,849,407"/>
+<area shape="poly" title=" " alt="" coords="833,362,929,330,965,322,960,325,930,336,836,367"/>
+<area shape="rect" href="classmolsys_1_1Box.html#a54f4931d68be1df1634ac216609f61c8" title=" " alt="" coords="950,344,1118,372"/>
+<area shape="poly" title=" " alt="" coords="848,377,937,368,932,371,850,381"/>
+<area shape="rect" href="classmanostat_1_1BerendsenManostat.html#ae0cfa59038ff83bbee881b9b7f6986dc" title="calculate the pre&#45;factor for Berendsen manostat scaling" alt="" coords="660,555,882,599"/>
+<area shape="poly" title=" " alt="" coords="609,540,650,550,645,552,611,545"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#a440cb9b551597e00c96b3d788fc6d940" title="get the pressure tensor in pascal" alt="" coords="693,795,849,839"/>
+<area shape="poly" title=" " alt="" coords="599,540,614,553,634,582,642,611,642,640,639,669,636,697,636,725,644,753,662,781,682,798,677,797,658,784,639,755,631,725,630,697,634,668,637,640,637,612,629,584,610,556,599,545"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#ac15fdce5c3c9c6e772180815a819f76e" title="get the manostat settings" alt="" coords="958,915,1110,959"/>
+<area shape="poly" title=" " alt="" coords="596,540,614,552,627,567,634,582,638,612,643,641,650,654,662,667,690,684,716,692,742,693,769,691,823,689,852,695,883,711,1012,902,1006,901,880,715,850,700,823,694,769,697,743,699,715,697,688,689,659,671,645,657,638,642,633,613,628,584,622,570,611,556,596,545"/>
+<area shape="rect" href="namespacelinalg.html#a9b44a11e7c2d9418476b3a992d903ae2" title=" " alt="" coords="689,863,853,891"/>
+<area shape="poly" title=" " alt="" coords="599,540,614,553,638,591,647,630,644,667,637,705,631,742,629,778,638,814,662,850,678,864,673,863,658,853,633,816,624,778,625,741,632,704,639,667,641,630,633,593,610,556,599,545"/>
+<area shape="rect" href="config_2enums_2manostat_8cpp.html#a5fd9e28e7868b07d8deb9ee7ebfc47be" title="checks if a specific axis is fixed in the given FixedAxis bitmask" alt="" coords="987,743,1081,771"/>
+<area shape="poly" title=" " alt="" coords="591,540,614,552,630,567,638,582,647,596,662,609,692,626,719,636,768,644,820,649,849,655,883,667,947,698,1002,734,997,734,944,703,881,671,848,660,819,654,768,649,717,641,690,631,659,614,643,600,634,585,625,570,611,556,591,545"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a4c7c30b461655c15aa83f6abfac0e7e4" title="gets the minimal box dimension" alt="" coords="672,725,870,770"/>
+<area shape="poly" title=" " alt="" coords="591,778,659,768,654,770,593,783"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a6f269d92cc137a6ce63523470429be8c" title="calculate density of simulationBox" alt="" coords="685,5,857,50"/>
+<area shape="poly" title=" " alt="" coords="524,174,582,121,620,92,659,67,687,55,683,58,662,71,623,97,586,125,528,177"/>
+<area shape="rect" href="classSingleton.html#a86393ca65e5b91227f2b2491dcf7c653" title=" " alt="" coords="682,1104,860,1149"/>
+<area shape="poly" title=" " alt="" coords="552,1058,682,1099,677,1099,551,1063"/>
+<area shape="poly" title=" " alt="" coords="328,668,341,657,365,621,375,586,377,552,373,518,368,483,366,445,372,406,389,364,417,327,454,297,450,301,421,330,393,366,377,407,371,446,373,482,378,517,382,552,381,587,370,623,345,660,332,672"/>
+<area shape="poly" title=" " alt="" coords="327,668,341,656,357,636,365,616,368,575,370,532,376,508,389,484,415,453,449,429,446,433,419,457,393,486,381,510,375,532,374,575,370,617,361,638,345,660,331,672"/>
+<area shape="poly" title=" " alt="" coords="243,713,265,757,296,809,339,860,364,881,392,899,453,926,481,935,507,939,533,938,558,932,584,919,611,899,630,879,643,859,650,838,654,817,651,774,640,729,629,682,624,636,625,612,631,588,642,564,658,541,670,533,674,530,662,544,646,567,636,590,631,613,629,635,634,682,646,728,656,773,659,818,655,840,647,861,634,883,614,903,587,924,560,937,533,944,507,944,480,940,451,931,390,903,361,886,335,864,292,812,260,760,242,718"/>
+<area shape="poly" title=" " alt="" coords="314,668,342,656,365,639,390,621,413,613,409,616,392,626,369,643,344,661,318,672"/>
+<area shape="poly" title=" " alt="" coords="282,713,392,760,413,769,408,770,390,765,282,719"/>
+<area shape="poly" title=" " alt="" coords="342,705,403,714,398,716,344,710"/>
+<area shape="poly" title=" " alt="" coords="342,676,403,670,399,673,345,681"/>
+<area shape="poly" title=" " alt="" coords="254,713,314,771,352,802,392,829,405,837,399,838,390,834,348,807,310,775,254,719"/>
+<area shape="poly" title=" " alt="" coords="328,668,341,657,360,630,372,603,379,577,382,551,377,498,364,446,352,394,347,341,349,314,357,287,370,259,389,231,404,220,401,224,393,235,374,262,362,288,355,315,352,341,357,393,370,445,382,497,387,551,385,578,377,605,364,632,345,660,332,672"/>
+<area shape="poly" title=" " alt="" coords="238,713,255,777,283,859,303,903,328,946,358,985,393,1019,413,1031,437,1041,432,1041,410,1036,389,1023,354,989,324,949,298,906,278,861,250,778,237,718"/>
+<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#a2be5c78f8168e0a61ed09615b9376108" title="calculate mu as scaling factor for Stochastic Rescaling manostat (isotropic)" alt="" coords="391,964,612,1009"/>
+<area shape="poly" title=" " alt="" coords="242,713,265,762,296,823,339,887,365,917,393,943,410,957,405,956,389,947,361,920,335,890,292,826,260,764,242,719"/>
+<area shape="poly" title=" " alt="" coords="583,961,610,943,627,920,633,897,640,873,659,850,677,840,682,838,662,854,645,876,639,899,632,923,614,947,586,966"/>
+<area shape="poly" title=" " alt="" coords="613,985,742,981,881,969,945,960,940,961,882,974,742,987,613,990"/>
+<area shape="poly" title=" " alt="" coords="574,961,611,943,625,932,634,921,644,910,659,900,672,897,677,895,662,905,647,914,638,925,628,936,614,947,576,966"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#a4deadf08ee897577f94d0b0990b06696" title="get the pressure in pascal" alt="" coords="695,1035,847,1079"/>
+<area shape="poly" title=" " alt="" coords="590,1007,682,1033,677,1033,589,1012"/>
+<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#aad7ece15659bb3cf54c50f44d5d34f30" title="Check if a specific axis is fixed." alt="" coords="660,915,882,959"/>
+<area shape="poly" title=" " alt="" coords="612,963,648,959,643,961,613,969"/>
+<area shape="poly" title=" " alt="" coords="882,934,945,937,939,937,883,940"/>
+<area shape="poly" title=" " alt="" coords="857,912,880,900,919,873,955,841,1010,784,1015,781,959,844,923,877,883,905,859,917"/>
 </map>
 </div>
 
@@ -662,31 +676,9 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="testManostatRegressions_8cpp_a31ffaa77e4996a8f202dd0b2812fc557_cgraph.png" border="0" usemap="#atestManostatRegressions_8cpp_a31ffaa77e4996a8f202dd0b2812fc557_cgraph" loading="lazy" alt=""/></div>
 <map name="atestManostatRegressions_8cpp_a31ffaa77e4996a8f202dd0b2812fc557_cgraph" id="atestManostatRegressions_8cpp_a31ffaa77e4996a8f202dd0b2812fc557_cgraph">
-<area shape="rect" title=" " alt="" coords="5,391,74,419"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a74512ddad78f92fd847829a45a60435d" title="get atom by index" alt="" coords="140,5,311,50"/>
-<area shape="poly" title=" " alt="" coords="40,390,48,321,65,223,88,126,103,87,120,61,128,55,126,59,124,64,108,90,94,127,70,224,54,322,45,391"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a81c7ee944222547e6e980e8325a08757" title="gets the box dimensions" alt="" coords="140,75,311,119"/>
-<area shape="poly" title=" " alt="" coords="38,391,41,342,51,273,62,235,76,197,95,161,120,130,129,124,126,129,124,133,99,164,81,199,67,236,57,274,46,343,43,391"/>
-<area shape="rect" href="classmolsys_1_1Molecule.html#a1d8501c9f767d7cc5aed34db3cb696e9" title="returns the center of mass of the molecule" alt="" coords="122,144,329,189"/>
-<area shape="poly" title=" " alt="" coords="40,391,46,353,60,302,84,247,100,222,120,199,127,195,124,200,124,203,104,225,88,250,65,303,51,354,45,391"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#ab8413a472b1174dc7264fefb08be317d" title="get the density" alt="" coords="140,213,311,258"/>
-<area shape="poly" title=" " alt="" coords="43,390,70,331,92,298,120,268,128,264,126,269,123,272,96,301,74,334,48,391"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#a178dabb8badbdab0448278cf91baf793" title="get the density" alt="" coords="126,283,325,327"/>
-<area shape="poly" title=" " alt="" coords="53,389,83,363,120,337,134,332,131,336,123,342,86,367,57,392"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a76153d2760d3319d21127959bd0556b8" title="get molecule by index" alt="" coords="140,352,311,397"/>
-<area shape="poly" title=" " alt="" coords="72,397,126,389,123,393,76,402"/>
-<area shape="rect" href="classmolsys_1_1Atom.html#aceeba752fe1b92c1b3b0fa0fad5ad498" title=" " alt="" coords="129,420,322,448"/>
-<area shape="poly" title=" " alt="" coords="73,408,121,416,117,419,75,413"/>
-<area shape="rect" href="classmolsys_1_1Atom.html#adca1abb9721df4993d92e0e97c235f47" title="return the velocity of the atom" alt="" coords="129,472,322,500"/>
-<area shape="poly" title=" " alt="" coords="58,417,89,438,123,457,143,466,138,468,121,462,86,442,59,422"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a4fe67e39dfffe686c2825d3acaeb467c" title="calculates the volume" alt="" coords="140,524,311,569"/>
-<area shape="poly" title=" " alt="" coords="48,417,78,463,99,488,123,510,131,516,126,517,120,514,95,492,74,466,48,422"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#a8b6e71b213bc5e0589cdeee41f67feb9" title="get the volume" alt="" coords="126,593,325,638"/>
-<area shape="poly" title=" " alt="" coords="43,416,54,451,69,494,91,540,124,579,129,584,123,585,120,583,87,543,64,496,49,453,43,422"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a071637632228934195f9355e5ddb22e1" title=" " alt="" coords="140,663,311,707"/>
-<area shape="poly" title=" " alt="" coords="41,417,48,463,60,525,84,591,101,621,124,649,129,655,124,655,120,652,97,624,79,593,55,526,43,464,41,422"/>
-<area shape="rect" href="classsettings_1_1PotentialSettings.html#a5b9c06df8d1c8f7cf0f20e1e0268df9d" title="Set the Coulomb radius cut off in the PotentialSettings class." alt="" coords="129,732,322,777"/>
-<area shape="poly" title=" " alt="" coords="40,417,43,474,52,554,62,598,76,641,97,682,124,718,127,723,121,722,120,721,92,685,71,643,56,599,47,555,38,475,40,422"/>
+<area shape="rect" title=" " alt="" coords="5,14,74,42"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a071637632228934195f9355e5ddb22e1" title=" " alt="" coords="122,5,293,50"/>
+<area shape="poly" title=" " alt="" coords="74,25,109,27,103,28,74,30"/>
 </map>
 </div>
 
@@ -715,30 +707,15 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="testManostatRegressions_8cpp_a988dea1ca49601ae00feda8f4da17fd1_cgraph.png" border="0" usemap="#atestManostatRegressions_8cpp_a988dea1ca49601ae00feda8f4da17fd1_cgraph" loading="lazy" alt=""/></div>
 <map name="atestManostatRegressions_8cpp_a988dea1ca49601ae00feda8f4da17fd1_cgraph" id="atestManostatRegressions_8cpp_a988dea1ca49601ae00feda8f4da17fd1_cgraph">
-<area shape="rect" title=" " alt="" coords="5,295,74,323"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#a0f1386ec13dba9b36d9bd3a673cc60fb" title="apply dummy manostat for NVT ensemble" alt="" coords="142,163,294,207"/>
-<area shape="poly" title=" " alt="" coords="51,293,81,261,120,228,149,213,146,217,123,232,84,265,55,296"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a4fe67e39dfffe686c2825d3acaeb467c" title="calculates the volume" alt="" coords="569,264,741,309"/>
-<area shape="poly" title=" " alt="" coords="65,293,92,281,121,272,236,256,353,253,462,259,557,270,551,271,462,264,353,259,237,262,122,277,94,286,69,297"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a74512ddad78f92fd847829a45a60435d" title="get atom by index" alt="" coords="132,287,304,331"/>
-<area shape="poly" title=" " alt="" coords="73,307,118,307,114,311,75,311"/>
-<area shape="rect" href="classmolsys_1_1Atom.html#aceeba752fe1b92c1b3b0fa0fad5ad498" title=" " alt="" coords="122,355,314,383"/>
-<area shape="poly" title=" " alt="" coords="71,321,123,341,145,350,140,351,121,346,72,326"/>
-<area shape="rect" href="classsettings_1_1GeneralSettings.html#a4e0af2a46c9addffe64f37b0ab8f2ecc" title="sets the virial type" alt="" coords="125,407,310,451"/>
-<area shape="poly" title=" " alt="" coords="51,320,82,356,123,392,132,399,127,399,120,396,78,360,50,326"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#ad03221aa6625c515931163498675f6b3" title="calculate the pressure of the system" alt="" coords="362,163,514,207"/>
-<area shape="poly" title=" " alt="" coords="293,182,349,184,344,186,295,188"/>
-<area shape="rect" href="globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="386,47,491,75"/>
-<area shape="poly" title=" " alt="" coords="258,160,400,81,397,85,261,164"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a024f25e2a19f79d770c79b22ceaa7a4a" title="get the Box/Cell" alt="" coords="569,125,741,170"/>
-<area shape="poly" title=" " alt="" coords="514,169,556,164,551,166,515,174"/>
-<area shape="rect" href="classsettings_1_1GeneralSettings.html#a6cc89b6cb02cd4b30a0c8c260554ca41" title="get the virial type" alt="" coords="562,195,748,239"/>
-<area shape="poly" title=" " alt="" coords="514,194,550,201,544,202,515,199"/>
-<area shape="poly" title=" " alt="" coords="479,205,563,249,579,258,573,258,561,254,478,211"/>
-<area shape="rect" href="config_2enums_2manostat_8cpp.html#a5fd9e28e7868b07d8deb9ee7ebfc47be" title="checks if a specific axis is fixed in the given FixedAxis bitmask" alt="" coords="608,74,702,102"/>
-<area shape="poly" title=" " alt="" coords="472,160,514,134,561,111,595,101,591,103,563,115,516,139,475,164"/>
-<area shape="rect" href="classSingleton.html#ada1f0cd0944b6ca12d57d127666bae85" title=" " alt="" coords="566,5,744,50"/>
-<area shape="poly" title=" " alt="" coords="490,50,553,42,549,45,492,55"/>
+<area shape="rect" title=" " alt="" coords="5,44,74,72"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#afa50720b5ca4987686fff5cb84a9f26f" title="apply dummy manostat for NVT ensemble" alt="" coords="122,36,274,81"/>
+<area shape="poly" title=" " alt="" coords="74,56,109,57,104,60,75,61"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#ad03221aa6625c515931163498675f6b3" title="calculate the pressure of the system" alt="" coords="322,5,474,50"/>
+<area shape="poly" title=" " alt="" coords="274,44,309,41,304,42,275,49"/>
+<area shape="rect" href="globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="346,74,451,102"/>
+<area shape="poly" title=" " alt="" coords="275,67,333,78,328,78,274,72"/>
+<area shape="rect" href="classSingleton.html#a86393ca65e5b91227f2b2491dcf7c653" title=" " alt="" coords="522,65,700,110"/>
+<area shape="poly" title=" " alt="" coords="451,85,509,88,504,88,452,90"/>
 </map>
 </div>
 
@@ -767,73 +744,45 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="testManostatRegressions_8cpp_a0ab4004d43595aebc160eb657a2d5edc_cgraph.png" border="0" usemap="#atestManostatRegressions_8cpp_a0ab4004d43595aebc160eb657a2d5edc_cgraph" loading="lazy" alt=""/></div>
 <map name="atestManostatRegressions_8cpp_a0ab4004d43595aebc160eb657a2d5edc_cgraph" id="atestManostatRegressions_8cpp_a0ab4004d43595aebc160eb657a2d5edc_cgraph">
-<area shape="rect" title=" " alt="" coords="5,824,74,852"/>
-<area shape="rect" href="classmanostat_1_1AnisotropicStochasticRescalingManostat.html#ad3c57dab9c0105d3ce70a3d2cabca752" title="calculate mu as scaling factor for Stochastic Rescaling manostat (anisotropic)" alt="" coords="138,608,370,652"/>
-<area shape="poly" title=" " alt="" coords="41,823,48,790,63,747,86,701,102,681,120,663,128,658,125,663,123,666,106,684,91,704,68,749,54,792,46,824"/>
-<area shape="rect" href="classmanostat_1_1FullAnisotropicStochasticRescalingManostat.html#aac1fab20ee0b4eea7568a63c04b77b77" title="calculate mu as scaling factor for Stochastic Rescaling manostat (full anisotropic including angles)" alt="" coords="148,430,360,491"/>
-<area shape="poly" title=" " alt="" coords="41,823,65,724,88,658,119,594,158,543,204,499,202,504,162,546,124,597,93,660,70,725,46,824"/>
-<area shape="rect" href="classmanostat_1_1SemiIsotropicStochasticRescalingManostat.html#a110dd19a016d6302cdee4e90fe85ec19" title="calculate mu as scaling factor for Stochastic Rescaling manostat (semi&#45;isotropic)" alt="" coords="131,294,378,339"/>
-<area shape="poly" title=" " alt="" coords="40,823,49,742,65,622,89,501,103,452,119,416,154,376,198,345,195,350,158,380,124,419,108,454,94,503,71,623,54,743,45,824"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a4fe67e39dfffe686c2825d3acaeb467c" title="calculates the volume" alt="" coords="169,677,340,722"/>
-<area shape="poly" title=" " alt="" coords="45,823,74,777,95,753,120,732,155,716,152,720,123,736,99,756,78,781,50,825"/>
-<area shape="rect" href="classlinalg_1_1StaticMatrix3x3.html#a8019d159a173e1a916e78bbcdec32c55" title=" " alt="" coords="170,746,338,791"/>
-<area shape="poly" title=" " alt="" coords="70,822,121,801,157,791,154,795,123,806,73,825"/>
-<area shape="rect" href="classThermostatSettings.html#a5a27ed9921c19f86ec7c5ccead775550" title="set the actual target temperature" alt="" coords="148,816,360,860"/>
-<area shape="poly" title=" " alt="" coords="73,836,134,836,131,840,75,840"/>
-<area shape="rect" href="classManostatSettings.html#adc4c6475904e85c179caa8ee5e7848c1" title="sets the compressibility in settings" alt="" coords="122,885,387,930"/>
-<area shape="poly" title=" " alt="" coords="71,850,123,870,147,879,143,881,121,875,72,855"/>
-<area shape="rect" href="classManostatSettings.html#ad54b5a2516e9086e5c68bdfb0c2a29de" title=" " alt="" coords="156,954,353,999"/>
-<area shape="poly" title=" " alt="" coords="48,849,78,895,99,919,123,940,144,952,139,954,120,944,95,923,74,898,48,855"/>
-<area shape="rect" href="classManostatSettings.html#add7fed39b8d80669353aa8d9250a100f" title="sets the isotropy to enum in settings" alt="" coords="146,1024,362,1068"/>
-<area shape="poly" title=" " alt="" coords="43,849,54,884,68,927,91,971,106,992,123,1009,135,1018,130,1020,120,1013,102,995,86,974,63,929,48,886,43,855"/>
-<area shape="rect" href="classManostatSettings.html#a3c5b85c1c1d6d3369e6c3cfd37997cab" title="sets the targetPressure to double in settings" alt="" coords="153,1093,356,1138"/>
-<area shape="poly" title=" " alt="" coords="41,849,47,896,59,957,69,990,83,1022,101,1052,123,1079,142,1093,136,1094,120,1082,96,1056,78,1025,64,992,54,958,42,896,41,854"/>
-<area shape="rect" href="classManostatSettings.html#a6da5d5854f896d9d5530bc395f5a9926" title="sets the tau of the manostat to Time in settings" alt="" coords="162,1162,347,1207"/>
-<area shape="poly" title=" " alt="" coords="43,849,54,915,71,1005,95,1092,108,1126,124,1148,150,1168,144,1168,120,1152,104,1128,89,1094,66,1006,49,916,42,855"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#a440cb9b551597e00c96b3d788fc6d940" title="get the pressure tensor in pascal" alt="" coords="490,469,646,514"/>
-<area shape="poly" title=" " alt="" coords="287,605,353,564,434,523,477,510,473,514,436,528,356,568,291,609"/>
-<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#a0631502b9588a8dcb40d6f90d0612c22" title="Get the random number generator." alt="" coords="458,608,679,652"/>
-<area shape="poly" title=" " alt="" coords="370,627,444,628,440,631,372,632"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#ac15fdce5c3c9c6e772180815a819f76e" title="get the manostat settings" alt="" coords="749,444,902,488"/>
-<area shape="poly" title=" " alt="" coords="366,650,389,662,405,681,413,700,420,717,436,732,509,765,541,775,573,779,603,778,634,770,666,755,700,732,720,711,730,689,733,667,732,643,730,591,734,563,747,534,762,514,779,500,782,497,766,517,752,536,740,565,735,592,738,643,738,667,735,691,724,714,703,736,669,759,636,775,604,783,572,785,540,780,507,770,434,736,416,720,408,702,401,683,385,667,367,655"/>
-<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#aad7ece15659bb3cf54c50f44d5d34f30" title="Check if a specific axis is fixed." alt="" coords="458,538,679,583"/>
-<area shape="poly" title=" " alt="" coords="357,605,451,585,447,588,360,609"/>
-<area shape="rect" href="classThermostatSettings.html#aec689b40ff79afa931ed73356c50bdb8" title="get the actual target temperature" alt="" coords="462,677,675,722"/>
-<area shape="poly" title=" " alt="" coords="358,650,451,672,447,674,360,655"/>
-<area shape="rect" href="classManostatSettings.html#a75aa24822bff0f2691d1ba27894cc13e" title="get the compressibility" alt="" coords="435,796,701,824"/>
-<area shape="poly" title=" " alt="" coords="370,650,389,663,401,677,409,692,413,721,418,749,425,763,437,776,454,789,448,789,433,780,420,766,413,751,408,722,404,693,397,680,385,666,371,655"/>
-<area shape="rect" href="classManostatSettings.html#acbfe111a00e919c81b5bf6a8416b20a8" title="get the target pressure" alt="" coords="466,848,670,892"/>
-<area shape="poly" title=" " alt="" coords="370,649,389,663,405,684,413,706,414,750,414,793,421,813,437,833,455,848,450,849,433,837,417,816,409,793,408,750,408,707,401,687,385,666,371,655"/>
-<area shape="rect" href="classManostatSettings.html#a90a22737d45a08a647e187fdf3d5ae6a" title="get the tau of the manostat" alt="" coords="475,916,661,944"/>
-<area shape="poly" title=" " alt="" coords="370,648,389,663,410,693,418,724,417,755,413,786,408,816,408,845,416,874,437,903,463,921,458,921,433,906,411,877,403,846,403,816,407,785,412,755,412,725,405,696,385,666,371,654"/>
-<area shape="rect" href="classsettings_1_1TimingsSettings.html#a9cf276bd4d2096d6fd5ced833badf419" title="get the time step" alt="" coords="475,229,661,274"/>
-<area shape="poly" title=" " alt="" coords="286,605,338,561,364,533,385,502,398,471,403,443,401,389,400,363,403,337,413,311,433,284,463,265,459,269,437,288,418,313,408,338,405,363,406,389,408,443,403,473,389,504,368,536,342,565,291,609"/>
-<area shape="poly" title=" " alt="" coords="664,535,700,523,771,494,767,497,702,528,667,540"/>
-<area shape="rect" href="config_2enums_2manostat_8cpp.html#a5fd9e28e7868b07d8deb9ee7ebfc47be" title="checks if a specific axis is fixed in the given FixedAxis bitmask" alt="" coords="778,547,873,574"/>
-<area shape="poly" title=" " alt="" coords="678,558,766,559,761,562,680,563"/>
-<area shape="poly" title=" " alt="" coords="360,468,477,481,473,484,362,473"/>
-<area shape="poly" title=" " alt="" coords="288,489,355,543,395,570,436,593,452,601,447,602,434,598,392,574,352,547,289,494"/>
-<area shape="poly" title=" " alt="" coords="360,454,521,451,701,454,736,457,731,459,701,459,521,457,362,459"/>
-<area shape="poly" title=" " alt="" coords="336,489,436,523,463,532,458,534,434,528,338,494"/>
-<area shape="poly" title=" " alt="" coords="289,489,339,537,389,594,403,614,411,631,420,647,437,662,450,671,444,672,433,667,416,650,406,634,398,616,385,597,335,541,289,494"/>
-<area shape="poly" title=" " alt="" coords="296,428,341,391,385,349,398,331,407,315,416,299,433,284,462,270,459,274,437,288,420,303,411,318,403,334,389,353,344,395,300,431"/>
-<area shape="rect" href="namespacelinalg.html#a9b44a11e7c2d9418476b3a992d903ae2" title=" " alt="" coords="486,297,650,325"/>
-<area shape="poly" title=" " alt="" coords="289,428,354,379,393,354,434,334,473,323,469,326,436,339,395,359,357,383,293,431"/>
-<area shape="rect" href="classrng_1_1RandomNumberGenerator.html#a26a1badea9082895ed79a0aed4863622" title="get a random double from a normal distribution" alt="" coords="458,160,679,204"/>
-<area shape="poly" title=" " alt="" coords="303,428,346,393,385,350,395,331,401,314,404,280,410,247,419,231,433,215,446,207,443,211,437,218,423,234,415,249,410,281,406,315,400,333,389,353,350,396,307,431"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#aed91a69572594d84692312cf0fcfd91d" title="rotate mu back into upper diagonal space" alt="" coords="492,349,644,394"/>
-<area shape="poly" title=" " alt="" coords="359,428,479,395,475,399,363,432"/>
-<area shape="poly" title=" " alt="" coords="296,337,515,460,510,462,297,342"/>
-<area shape="poly" title=" " alt="" coords="298,337,347,371,370,392,389,416,402,442,408,466,409,510,412,552,420,572,437,593,447,603,442,604,433,597,416,575,407,553,404,511,403,466,397,444,385,419,366,396,343,375,299,342"/>
-<area shape="poly" title=" " alt="" coords="268,293,295,257,333,215,380,175,406,158,434,145,508,117,541,108,573,103,603,104,635,110,668,124,703,145,735,173,761,207,782,245,798,285,817,363,825,429,820,427,812,364,793,286,777,247,757,210,731,177,700,149,665,129,633,115,603,109,573,108,542,113,510,122,436,150,409,163,383,179,337,219,299,261,273,295"/>
-<area shape="poly" title=" " alt="" coords="294,337,344,371,389,416,405,446,411,474,418,499,437,524,446,532,441,533,433,528,413,502,406,475,400,448,385,419,340,375,296,342"/>
-<area shape="poly" title=" " alt="" coords="299,337,348,370,371,392,389,416,405,452,411,485,410,516,407,547,404,576,406,604,416,633,437,663,451,675,445,676,433,666,411,636,401,605,399,576,402,546,405,516,406,485,400,453,385,419,367,395,345,374,300,342"/>
-<area shape="poly" title=" " alt="" coords="363,291,462,272,458,275,367,296"/>
-<area shape="poly" title=" " alt="" coords="288,292,355,252,434,214,456,208,452,211,436,219,357,257,292,295"/>
-<area shape="rect" href="config_2enums_2manostat_8cpp.html#a5d6bf4c590db5571d69c04ba4901f947" title="gets the anisotropic axis for a given semi&#45;isotropic isotropy" alt="" coords="488,57,649,85"/>
-<area shape="poly" title=" " alt="" coords="266,293,291,251,329,199,377,146,404,122,434,101,474,84,471,88,436,105,408,126,381,150,333,202,296,254,271,295"/>
-<area shape="rect" href="config_2enums_2manostat_8cpp.html#ada3411e92f0b2ea65044828682e51093" title="gets the isotropic axes for a given semi&#45;isotropic isotropy" alt="" coords="494,5,642,33"/>
-<area shape="poly" title=" " alt="" coords="261,293,283,240,319,172,369,102,400,71,434,44,455,32,481,25,477,29,457,37,436,48,403,74,373,106,324,175,288,243,266,294"/>
+<area shape="rect" title=" " alt="" coords="5,323,74,350"/>
+<area shape="rect" href="classmanostat_1_1AnisotropicStochasticRescalingManostat.html#a41fe2892cb5064f0b749ff7e679e844d" title="calculate mu as scaling factor for Stochastic Rescaling manostat (anisotropic)" alt="" coords="129,276,362,320"/>
+<area shape="poly" title=" " alt="" coords="72,328,116,321,112,325,76,332"/>
+<area shape="rect" href="classmanostat_1_1FullAnisotropicStochasticRescalingManostat.html#ae2353239895cd5cc05d9821c42872d6f" title="calculate mu as scaling factor for Stochastic Rescaling manostat (full anisotropic including angles)" alt="" coords="139,344,352,406"/>
+<area shape="poly" title=" " alt="" coords="73,340,126,351,122,354,75,345"/>
+<area shape="rect" href="classmanostat_1_1SemiIsotropicStochasticRescalingManostat.html#a47c44e138bb975d1e4b5906316a1bfe0" title="calculate mu as scaling factor for Stochastic Rescaling manostat (semi&#45;isotropic)" alt="" coords="122,176,369,220"/>
+<area shape="poly" title=" " alt="" coords="52,321,82,292,120,261,183,225,180,230,123,265,86,296,57,324"/>
+<area shape="rect" href="classlinalg_1_1StaticMatrix3x3.html#a8019d159a173e1a916e78bbcdec32c55" title=" " alt="" coords="161,430,330,475"/>
+<area shape="poly" title=" " alt="" coords="51,348,82,383,123,416,149,429,144,431,120,420,79,386,52,353"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#a440cb9b551597e00c96b3d788fc6d940" title="get the pressure tensor in pascal" alt="" coords="450,298,605,343"/>
+<area shape="poly" title=" " alt="" coords="361,305,437,312,432,314,363,310"/>
+<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#a0631502b9588a8dcb40d6f90d0612c22" title="Get the random number generator." alt="" coords="417,229,638,274"/>
+<area shape="poly" title=" " alt="" coords="361,276,404,271,399,273,363,281"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#ac15fdce5c3c9c6e772180815a819f76e" title="get the manostat settings" alt="" coords="686,324,839,368"/>
+<area shape="poly" title=" " alt="" coords="351,318,371,330,382,342,389,355,394,380,400,403,407,413,418,422,448,438,474,447,499,452,524,451,575,441,637,422,683,402,721,379,726,377,685,407,639,427,576,446,524,457,499,457,473,452,446,443,416,427,403,417,395,405,389,381,384,357,378,345,367,335,351,323"/>
+<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#aad7ece15659bb3cf54c50f44d5d34f30" title="Check if a specific axis is fixed." alt="" coords="417,160,638,204"/>
+<area shape="poly" title=" " alt="" coords="289,273,416,214,437,208,433,211,418,219,292,277"/>
+<area shape="poly" title=" " alt="" coords="616,202,640,214,669,236,696,260,739,312,734,311,692,264,666,240,637,219,616,207"/>
+<area shape="rect" href="config_2enums_2manostat_8cpp.html#a5fd9e28e7868b07d8deb9ee7ebfc47be" title="checks if a specific axis is fixed in the given FixedAxis bitmask" alt="" coords="715,168,810,196"/>
+<area shape="poly" title=" " alt="" coords="638,179,702,181,697,183,640,184"/>
+<area shape="poly" title=" " alt="" coords="351,352,437,337,432,340,353,357"/>
+<area shape="poly" title=" " alt="" coords="346,342,368,330,382,319,391,307,400,295,416,284,429,279,424,282,418,288,404,299,395,311,385,323,370,335,349,346"/>
+<area shape="poly" title=" " alt="" coords="352,401,371,416,387,439,394,463,392,510,391,533,393,554,401,574,419,593,447,612,474,625,500,633,526,634,552,631,578,623,637,593,663,573,685,549,703,521,718,492,740,433,753,385,757,382,745,435,723,494,708,524,689,552,666,577,640,597,580,628,553,636,526,640,499,638,472,630,444,617,415,597,396,577,387,556,385,533,387,510,388,464,382,442,367,420,352,406"/>
+<area shape="poly" title=" " alt="" coords="350,344,367,331,379,317,385,303,390,274,395,244,403,229,415,215,423,211,419,215,419,218,407,232,400,246,395,275,390,304,383,319,371,334,353,348"/>
+<area shape="rect" href="namespacelinalg.html#a9b44a11e7c2d9418476b3a992d903ae2" title=" " alt="" coords="446,487,609,514"/>
+<area shape="poly" title=" " alt="" coords="349,404,371,416,386,429,395,442,404,454,418,466,445,481,440,481,416,471,400,458,391,445,382,432,367,420,349,409"/>
+<area shape="rect" href="classrng_1_1RandomNumberGenerator.html#a6024c62d70d8988269863f48d59e2955" title="get a random double from a normal distribution" alt="" coords="417,368,638,412"/>
+<area shape="poly" title=" " alt="" coords="351,378,404,382,399,384,353,383"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#aed91a69572594d84692312cf0fcfd91d" title="rotate mu back into upper diagonal space" alt="" coords="452,538,604,583"/>
+<area shape="poly" title=" " alt="" coords="352,403,371,416,383,430,390,444,395,472,401,498,407,511,419,524,440,540,435,539,415,528,403,514,396,500,390,473,385,446,378,433,367,420,352,408"/>
+<area shape="poly" title=" " alt="" coords="289,218,418,283,438,293,433,294,416,288,289,223"/>
+<area shape="poly" title=" " alt="" coords="366,218,404,226,399,228,368,223"/>
+<area shape="poly" title=" " alt="" coords="291,173,363,145,452,122,500,117,548,118,595,127,640,145,659,167,687,210,744,310,739,309,682,213,655,170,637,149,594,132,548,123,500,122,453,127,364,150,294,177"/>
+<area shape="poly" title=" " alt="" coords="368,188,404,188,399,190,370,193"/>
+<area shape="poly" title=" " alt="" coords="306,218,341,237,371,261,388,286,394,310,402,332,419,353,424,359,419,359,415,357,397,334,389,311,383,288,367,265,338,241,307,223"/>
+<area shape="rect" href="config_2enums_2manostat_8cpp.html#a5d6bf4c590db5571d69c04ba4901f947" title="gets the anisotropic axis for a given semi&#45;isotropic isotropy" alt="" coords="447,5,608,33"/>
+<area shape="poly" title=" " alt="" coords="264,173,327,108,369,73,416,43,435,37,431,40,418,48,372,78,330,112,268,177"/>
+<area shape="rect" href="config_2enums_2manostat_8cpp.html#ada3411e92f0b2ea65044828682e51093" title="gets the isotropic axes for a given semi&#45;isotropic isotropy" alt="" coords="454,57,601,85"/>
+<area shape="poly" title=" " alt="" coords="280,173,343,137,416,101,456,88,452,92,418,106,345,141,284,177"/>
 </map>
 </div>
 
@@ -862,150 +811,107 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="testManostatRegressions_8cpp_a1f756f545c116c48ec8f238211e42f1b_cgraph.png" border="0" usemap="#atestManostatRegressions_8cpp_a1f756f545c116c48ec8f238211e42f1b_cgraph" loading="lazy" alt=""/></div>
 <map name="atestManostatRegressions_8cpp_a1f756f545c116c48ec8f238211e42f1b_cgraph" id="atestManostatRegressions_8cpp_a1f756f545c116c48ec8f238211e42f1b_cgraph">
-<area shape="rect" title=" " alt="" coords="5,1778,74,1806"/>
-<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#adcfbf354678725eac1c03cb49e24ad07" title="apply Stochastic Rescaling manostat for NPT ensemble" alt="" coords="122,826,343,870"/>
-<area shape="poly" title=" " alt="" coords="40,1777,69,1592,119,1313,174,1068,222,883,221,888,179,1069,124,1314,74,1593,46,1778"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#ad03221aa6625c515931163498675f6b3" title="calculate the pressure of the system" alt="" coords="426,352,578,397"/>
-<area shape="poly" title=" " alt="" coords="38,1778,42,1609,54,1327,64,1173,78,1029,96,904,119,812,168,684,192,634,218,588,249,546,287,505,333,462,389,415,413,401,410,406,393,419,336,466,291,509,253,550,223,591,197,636,173,686,124,814,102,905,84,1029,70,1174,59,1327,48,1609,44,1778"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#a59743b1c1e22d6c045532f64880a5a03" title="Calculates kinetic energy and momentum of the system." alt="" coords="133,1326,332,1370"/>
-<area shape="poly" title=" " alt="" coords="40,1777,47,1727,61,1652,85,1566,119,1481,155,1426,198,1379,196,1384,160,1429,124,1484,90,1568,67,1653,52,1728,45,1778"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a81dff1f29a520c8c884853b375c3c9bd" title="calculate momentum of simulationBox" alt="" coords="416,1634,587,1678"/>
-<area shape="poly" title=" " alt="" coords="40,1778,46,1743,60,1698,84,1653,100,1633,120,1616,150,1601,177,1592,202,1590,227,1592,279,1604,343,1616,407,1628,403,1631,343,1621,278,1609,226,1597,202,1595,178,1597,152,1605,123,1621,104,1636,88,1655,65,1700,51,1744,45,1778"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a3047223ee50e1f391a67a44859298278" title="calculate temperature of simulationBox" alt="" coords="416,1703,587,1748"/>
-<area shape="poly" title=" " alt="" coords="42,1777,50,1749,66,1713,89,1678,120,1651,151,1635,178,1626,204,1621,230,1620,282,1630,344,1651,359,1659,370,1669,379,1679,392,1688,406,1696,401,1697,390,1693,375,1683,366,1672,356,1663,342,1656,280,1635,229,1626,205,1626,180,1631,153,1640,123,1655,93,1682,70,1716,55,1750,47,1778"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#abd6a057444adb2859e037544d5373b6a" title="calculate temperature" alt="" coords="133,1666,332,1710"/>
-<area shape="poly" title=" " alt="" coords="51,1777,82,1748,120,1720,134,1715,131,1719,123,1725,85,1752,56,1779"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#a0188dd1b68eaef5e724d9e3c0e4a2cf9" title="get the kinetic energy atomic vector" alt="" coords="133,1735,332,1780"/>
-<area shape="poly" title=" " alt="" coords="72,1784,119,1776,116,1780,76,1788"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#a875a9d7df6154cd2ad5aedecbaf11140" title="get the kinetic energy molecular vector" alt="" coords="133,1804,332,1849"/>
-<area shape="poly" title=" " alt="" coords="73,1796,119,1804,115,1808,75,1800"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#a025a2fa6e3cb083db0b6d3c59e682810" title="get the kinetic energy" alt="" coords="133,1874,332,1918"/>
-<area shape="poly" title=" " alt="" coords="53,1804,85,1832,123,1859,135,1866,130,1868,120,1864,82,1836,55,1809"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#ab499fd92802a6eb46925515835c6c9ad" title="get the linear momentum" alt="" coords="133,1943,332,1988"/>
-<area shape="poly" title=" " alt="" coords="45,1803,73,1865,95,1899,123,1929,130,1934,125,1936,120,1933,91,1902,69,1867,45,1809"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#abd8c5a40924a248a2dfa759cccad17c0" title="get the pressure" alt="" coords="133,2012,332,2057"/>
-<area shape="poly" title=" " alt="" coords="42,1804,51,1844,64,1896,88,1951,104,1976,124,1998,128,2003,123,2004,120,2002,100,1979,83,1953,59,1898,46,1845,42,1809"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#a1fcb2377d7950243d22b2ac90ec17208" title="get the temperature" alt="" coords="133,2082,332,2126"/>
-<area shape="poly" title=" " alt="" coords="41,1804,45,1856,56,1926,66,1964,80,2001,99,2036,124,2067,127,2072,122,2073,120,2071,95,2039,75,2003,61,1965,51,1927,40,1856,41,1809"/>
-<area shape="rect" href="classresetKinetics_1_1ResetKinetics.html#a4ab078b63f9fa805dcf35809abd6b4af" title="checks to reset angular momentum" alt="" coords="131,1495,334,1540"/>
-<area shape="poly" title=" " alt="" coords="39,1777,44,1735,57,1676,81,1613,98,1583,120,1557,135,1546,133,1550,124,1560,103,1586,86,1615,62,1678,49,1736,44,1778"/>
-<area shape="rect" href="classResetKineticsSettings.html#a8b2042dd9b2039b4f4837b1b054eaf4e" title="set fResetAngular" alt="" coords="137,2151,328,2196"/>
-<area shape="poly" title=" " alt="" coords="42,1804,53,1876,70,1975,93,2073,108,2111,124,2137,127,2141,122,2142,120,2140,103,2114,88,2075,64,1976,48,1877,42,1809"/>
-<area shape="rect" href="classResetKineticsSettings.html#a8ab8ef84348026b007c6cdfb6056364d" title="set fReset" alt="" coords="151,2220,314,2265"/>
-<area shape="poly" title=" " alt="" coords="42,1803,51,1888,65,2008,89,2128,105,2175,124,2206,140,2221,135,2221,120,2210,100,2177,84,2129,60,2009,46,1888,42,1809"/>
-<area shape="rect" href="classResetKineticsSettings.html#a582ae3c160c1667092f3f8a2fd34d428" title="set fScale" alt="" coords="151,2290,314,2334"/>
-<area shape="poly" title=" " alt="" coords="41,1804,49,1900,61,2041,72,2115,85,2182,103,2238,124,2276,140,2291,134,2290,120,2279,98,2240,80,2184,66,2116,56,2042,43,1901,41,1809"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#a9420afb1c05d67de61043f3cf791411e" title="transform a scaling tensor into simulation space" alt="" coords="422,103,582,148"/>
-<area shape="poly" title=" " alt="" coords="237,825,292,623,336,482,389,339,434,240,481,158,479,163,439,243,393,341,341,483,297,625,242,826"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#ae9cc2078d15758378827a07a2d01fb9f" title="Validate a resize without changing the live cell or atoms." alt="" coords="426,662,578,706"/>
-<area shape="poly" title=" " alt="" coords="269,823,452,712,449,717,273,827"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a024f25e2a19f79d770c79b22ceaa7a4a" title="get the Box/Cell" alt="" coords="685,542,857,586"/>
-<area shape="poly" title=" " alt="" coords="242,824,265,785,297,737,339,688,390,647,458,613,531,589,604,574,672,567,668,570,605,579,533,594,460,618,392,652,343,692,301,740,269,788,247,826"/>
-<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#aee9ea6b4c6919e9da57e527fefd3cbdb" title="calculate mu as scaling factor for Stochastic Rescaling manostat (isotropic)" alt="" coords="391,955,612,1000"/>
-<area shape="poly" title=" " alt="" coords="280,868,442,946,437,949,282,873"/>
-<area shape="poly" title=" " alt="" coords="238,825,312,600,356,480,374,438,389,414,413,398,411,402,393,418,379,440,361,482,317,602,243,826"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a4fe67e39dfffe686c2825d3acaeb467c" title="calculates the volume" alt="" coords="685,352,857,397"/>
-<area shape="poly" title=" " alt="" coords="237,825,261,743,299,632,343,527,366,486,390,458,672,395,669,399,392,462,370,489,348,529,303,634,267,744,242,826"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#af5aa7848a0d6a1874977bdbf0104a3c5" title="checks if the coulomb radius cut off is smaller than half of the minimal box dimension" alt="" coords="411,472,592,517"/>
-<area shape="poly" title=" " alt="" coords="240,824,262,775,295,710,338,639,389,573,417,546,450,524,447,528,420,550,393,576,342,642,300,713,267,777,245,826"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#ab8413a472b1174dc7264fefb08be317d" title="get the density" alt="" coords="416,1094,587,1138"/>
-<area shape="poly" title=" " alt="" coords="243,868,266,914,298,971,340,1029,365,1056,393,1079,405,1088,400,1090,389,1083,362,1060,336,1032,293,974,261,917,243,874"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a123d9b807c190d1da6bb02d37645acf6" title="get all molecules" alt="" coords="416,1218,587,1262"/>
-<area shape="poly" title=" " alt="" coords="242,868,265,923,298,995,341,1074,393,1149,423,1180,456,1208,451,1209,419,1184,389,1152,336,1077,293,997,260,925,242,873"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#adbaff5ad48ae7029dc4d7124a26d9bf4" title="scales the box" alt="" coords="416,1024,587,1069"/>
-<area shape="poly" title=" " alt="" coords="249,868,309,938,348,977,392,1010,404,1017,399,1019,390,1014,345,981,305,942,250,873"/>
-<area shape="rect" href="globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="449,1305,554,1332"/>
-<area shape="poly" title=" " alt="" coords="236,868,249,946,275,1053,295,1112,321,1169,353,1224,393,1273,413,1288,437,1301,432,1303,410,1293,389,1277,349,1227,316,1172,290,1113,270,1055,244,947,236,873"/>
-<area shape="rect" href="classmolsys_1_1Box.html#a98d364d3b62df674f97b5f7da26149c8" title=" " alt="" coords="674,163,868,208"/>
-<area shape="poly" title=" " alt="" coords="581,141,661,159,657,162,584,145"/>
-<area shape="rect" href="classmolsys_1_1Box.html#abf1ee9721e93ed254e1e2a5f0334abf1" title=" " alt="" coords="935,177,1132,204"/>
-<area shape="poly" title=" " alt="" coords="528,101,586,61,622,42,660,28,722,11,773,3,823,8,883,28,928,55,966,91,997,129,1020,163,1014,164,992,132,962,95,924,60,881,33,822,13,773,9,723,17,661,33,624,47,589,65,533,104"/>
-<area shape="rect" href="classmolsys_1_1Box.html#acb092a36797507af74fce753649628fb" title=" " alt="" coords="669,43,873,88"/>
-<area shape="poly" title=" " alt="" coords="580,105,656,89,652,93,584,109"/>
-<area shape="rect" href="classmolsys_1_1Box.html#a1f68e99fa4f29164f6929b77ef1b65fb" title=" " alt="" coords="666,111,876,139"/>
-<area shape="poly" title=" " alt="" coords="581,123,653,124,649,127,584,127"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#a4b65fc81a45d80013139b247602ece8b" title="Scale and validate a candidate cell." alt="" coords="693,662,849,706"/>
-<area shape="poly" title=" " alt="" coords="577,682,680,682,676,686,580,686"/>
-<area shape="rect" href="namespacelinalg.html#a3c68bcb069b08372c949e4006d9884e5" title=" " alt="" coords="978,545,1090,572"/>
-<area shape="poly" title=" " alt="" coords="577,665,881,596,929,583,965,575,961,578,930,588,882,601,580,669"/>
-<area shape="rect" href="classmolsys_1_1Box.html#a88c57f7c0f780b860fb3ed68034aa422" title=" " alt="" coords="699,730,843,758"/>
-<area shape="poly" title=" " alt="" coords="577,698,693,725,688,728,579,703"/>
-<area shape="poly" title=" " alt="" coords="544,659,659,603,693,590,690,594,661,608,548,663"/>
-<area shape="poly" title=" " alt="" coords="811,660,848,632,879,597,902,552,910,513,914,471,927,420,974,306,1017,221,1020,216,979,309,932,422,920,472,915,514,907,554,884,600,851,636,815,663"/>
-<area shape="rect" href="classmolsys_1_1Box.html#a371575a75ad2ef4154200f6481634303" title="get the box angles" alt="" coords="934,753,1134,780"/>
-<area shape="poly" title=" " alt="" coords="848,704,883,716,931,737,958,747,953,749,929,742,881,721,850,709"/>
-<area shape="rect" href="classsettings_1_1PotentialSettings.html#a93d6abf4c1483aca90ed3b9e7715307b" title="get the Coulomb radius cut off" alt="" coords="937,434,1130,478"/>
-<area shape="poly" title=" " alt="" coords="804,659,842,631,880,597,903,564,928,531,987,485,983,489,932,535,908,567,884,600,846,635,808,663"/>
-<area shape="rect" href="classmolsys_1_1Box.html#a3ac94c19d5514e070431263aecdb07f3" title=" " alt="" coords="930,804,1138,849"/>
-<area shape="poly" title=" " alt="" coords="848,698,883,717,900,735,908,754,916,772,931,790,938,796,933,797,928,794,911,775,903,756,896,738,880,721,850,703"/>
-<area shape="rect" href="classmolsys_1_1Box.html#a78d443142d87f04497693038220813df" title=" " alt="" coords="944,649,1124,676"/>
-<area shape="poly" title=" " alt="" coords="848,675,931,670,926,673,850,680"/>
-<area shape="poly" title=" " alt="" coords="847,659,880,640,895,626,903,612,912,597,928,583,964,569,961,572,931,588,916,601,908,615,899,630,883,645,850,663"/>
-<area shape="rect" href="classmolsys_1_1Box.html#a54f4931d68be1df1634ac216609f61c8" title=" " alt="" coords="950,701,1118,728"/>
-<area shape="poly" title=" " alt="" coords="848,691,936,702,932,704,850,695"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#a4deadf08ee897577f94d0b0990b06696" title="get the pressure in pascal" alt="" coords="695,1110,847,1154"/>
-<area shape="poly" title=" " alt="" coords="593,997,614,1010,631,1030,639,1050,646,1070,662,1089,683,1104,678,1105,659,1093,642,1072,634,1052,627,1033,611,1014,594,1003"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#a440cb9b551597e00c96b3d788fc6d940" title="get the pressure tensor in pascal" alt="" coords="693,782,849,826"/>
-<area shape="poly" title=" " alt="" coords="521,953,580,895,618,864,659,836,680,828,677,831,662,841,621,868,583,899,525,956"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#ac15fdce5c3c9c6e772180815a819f76e" title="get the manostat settings" alt="" coords="958,984,1110,1029"/>
-<area shape="poly" title=" " alt="" coords="584,998,614,1010,628,1019,638,1029,647,1037,661,1044,698,1053,737,1058,814,1058,888,1047,955,1032,951,1035,889,1052,815,1063,736,1064,697,1059,659,1049,644,1042,634,1033,625,1023,611,1014,586,1003"/>
-<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#aad7ece15659bb3cf54c50f44d5d34f30" title="Check if a specific axis is fixed." alt="" coords="660,920,882,965"/>
-<area shape="poly" title=" " alt="" coords="611,961,647,957,643,960,614,965"/>
-<area shape="rect" href="namespacelinalg.html#a9b44a11e7c2d9418476b3a992d903ae2" title=" " alt="" coords="689,1386,853,1414"/>
-<area shape="poly" title=" " alt="" coords="599,998,614,1010,631,1034,642,1057,649,1081,651,1104,647,1150,637,1195,627,1240,624,1285,627,1307,634,1329,645,1351,662,1373,678,1386,673,1387,658,1376,641,1354,629,1331,622,1308,619,1285,622,1239,632,1194,642,1149,646,1104,644,1082,637,1059,627,1037,610,1014,600,1003"/>
-<area shape="rect" href="classThermostatSettings.html#aec689b40ff79afa931ed73356c50bdb8" title="get the actual target temperature" alt="" coords="664,1179,878,1224"/>
-<area shape="poly" title=" " alt="" coords="597,997,614,1010,629,1030,637,1050,639,1089,641,1128,648,1146,662,1165,666,1169,661,1170,658,1168,643,1149,636,1129,634,1089,631,1051,625,1032,610,1014,598,1003"/>
-<area shape="rect" href="classManostatSettings.html#acbfe111a00e919c81b5bf6a8416b20a8" title="get the target pressure" alt="" coords="669,851,873,896"/>
-<area shape="poly" title=" " alt="" coords="550,952,659,905,682,899,678,903,661,910,553,956"/>
-<area shape="rect" href="classsettings_1_1TimingsSettings.html#a9cf276bd4d2096d6fd5ced833badf419" title="get the time step" alt="" coords="678,990,864,1034"/>
-<area shape="poly" title=" " alt="" coords="611,989,665,997,660,999,614,994"/>
-<area shape="poly" title=" " alt="" coords="865,963,945,983,940,985,866,968"/>
-<area shape="rect" href="config_2enums_2manostat_8cpp.html#a5fd9e28e7868b07d8deb9ee7ebfc47be" title="checks if a specific axis is fixed in the given FixedAxis bitmask" alt="" coords="987,597,1081,624"/>
-<area shape="poly" title=" " alt="" coords="866,918,880,906,901,873,909,839,908,806,902,772,897,738,896,704,905,670,928,635,948,621,974,613,970,616,950,625,932,639,910,672,901,705,902,738,907,771,913,805,914,840,906,875,884,910,870,921"/>
-<area shape="poly" title=" " alt="" coords="537,395,577,424,614,458,629,478,637,495,646,511,662,527,674,536,669,537,659,531,642,514,632,498,624,481,610,462,573,428,539,400"/>
-<area shape="poly" title=" " alt="" coords="547,350,619,322,662,309,708,301,755,297,801,301,844,314,883,338,907,366,917,396,917,427,912,459,906,490,905,522,912,552,932,582,950,596,974,605,969,607,948,600,928,586,907,554,900,522,901,490,907,458,912,427,912,397,903,369,880,342,842,319,800,306,755,302,709,306,664,314,621,327,551,354"/>
-<area shape="rect" href="classsettings_1_1GeneralSettings.html#a6cc89b6cb02cd4b30a0c8c260554ca41" title="get the virial type" alt="" coords="678,232,864,277"/>
-<area shape="poly" title=" " alt="" coords="544,350,659,294,693,281,690,285,661,298,548,353"/>
-<area shape="poly" title=" " alt="" coords="577,372,672,373,668,376,580,377"/>
-<area shape="poly" title=" " alt="" coords="590,470,660,457,796,449,924,450,919,453,796,454,661,463,594,474"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a5dfa7ea1a2e9fa84e80e0d73ab95371b" title="gets the minimal box dimension" alt="" coords="672,472,870,517"/>
-<area shape="poly" title=" " alt="" coords="591,492,658,493,654,496,594,497"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a6f269d92cc137a6ce63523470429be8c" title="calculate density of simulationBox" alt="" coords="685,1248,857,1293"/>
-<area shape="poly" title=" " alt="" coords="587,1062,614,1079,629,1099,637,1119,639,1158,641,1197,648,1215,662,1234,674,1245,669,1246,658,1238,643,1218,636,1198,634,1159,631,1120,625,1102,610,1083,588,1067"/>
-<area shape="rect" href="classSingleton.html#ada1f0cd0944b6ca12d57d127666bae85" title=" " alt="" coords="682,1318,860,1362"/>
-<area shape="poly" title=" " alt="" coords="553,1320,669,1330,665,1333,555,1325"/>
-<area shape="poly" title=" " alt="" coords="288,1323,432,1266,428,1270,292,1327"/>
-<area shape="poly" title=" " alt="" coords="331,1335,436,1324,432,1328,334,1339"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#ad8c77c782c3758cc7ae205f01ff31d67" title="calculate angular momentum of simulationBox" alt="" coords="395,1356,608,1401"/>
-<area shape="poly" title=" " alt="" coords="331,1357,382,1363,377,1366,334,1362"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#ad4727b1fadb1c321684918232354f80c" title="calculate center of mass of simulationBox" alt="" coords="681,1490,861,1534"/>
-<area shape="poly" title=" " alt="" coords="591,1399,614,1411,630,1427,639,1444,647,1460,662,1475,670,1482,665,1483,659,1479,643,1463,634,1446,626,1431,611,1415,592,1404"/>
-<area shape="poly" title=" " alt="" coords="332,1699,403,1710,398,1713,334,1704"/>
-<area shape="poly" title=" " alt="" coords="249,1493,319,1409,358,1368,390,1342,436,1325,432,1329,392,1346,361,1372,323,1413,254,1496"/>
-<area shape="poly" title=" " alt="" coords="261,1493,319,1451,390,1411,407,1405,403,1409,392,1416,322,1456,265,1496"/>
-<area shape="poly" title=" " alt="" coords="310,1538,345,1557,360,1573,369,1589,377,1604,393,1619,405,1627,399,1629,389,1623,373,1608,364,1592,356,1576,341,1561,311,1543"/>
-<area shape="poly" title=" " alt="" coords="266,1538,307,1569,345,1608,360,1631,367,1651,376,1670,393,1689,404,1698,399,1699,389,1693,371,1673,362,1653,355,1633,341,1611,303,1573,267,1543"/>
-<area shape="rect" href="classresetKinetics_1_1ResetKinetics.html#a206cb75a7ee137a06093c4fd91211525" title="reset the angular momentum of the system" alt="" coords="400,1495,603,1540"/>
-<area shape="poly" title=" " alt="" coords="333,1515,386,1516,382,1519,336,1520"/>
-<area shape="rect" href="classresetKinetics_1_1ResetKinetics.html#a1dc83729626654fc1fa63a97672098c4" title="reset the momentum of the system" alt="" coords="400,1564,603,1609"/>
-<area shape="poly" title=" " alt="" coords="321,1538,400,1559,395,1561,323,1543"/>
-<area shape="rect" href="classresetKinetics_1_1ResetKinetics.html#a010a04a8b1605660ec2724a6b816eb59" title="reset the temperature of the system &#45; hard scaling" alt="" coords="400,1426,603,1470"/>
-<area shape="poly" title=" " alt="" coords="320,1492,399,1473,395,1477,324,1496"/>
-<area shape="poly" title=" " alt="" coords="589,1493,611,1480,625,1467,634,1453,643,1438,659,1424,677,1417,673,1421,662,1429,647,1442,638,1456,630,1470,614,1485,592,1497"/>
-<area shape="poly" title=" " alt="" coords="603,1513,668,1513,663,1515,605,1518"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a777ff44b9e3ce7bb303e7cb40bcf361b" title="get all atoms" alt="" coords="685,1559,857,1604"/>
-<area shape="poly" title=" " alt="" coords="598,1538,673,1556,668,1558,599,1543"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a3ea3b976bb6613f293cfacbdecedf2a0" title="get the center of mass" alt="" coords="685,1628,857,1673"/>
-<area shape="poly" title=" " alt="" coords="591,1537,614,1550,630,1566,639,1583,647,1599,662,1614,674,1623,669,1623,659,1618,643,1602,634,1585,626,1569,611,1554,592,1543"/>
-<area shape="rect" href="namespacelinalg.html#a6956373f12f0d2dfaa86aa5dd049949c" title=" " alt="" coords="722,1697,820,1724"/>
-<area shape="poly" title=" " alt="" coords="596,1537,614,1550,628,1567,635,1585,638,1619,642,1652,649,1668,662,1683,683,1696,709,1706,704,1707,681,1701,659,1687,644,1671,637,1654,633,1620,630,1586,623,1570,610,1554,597,1543"/>
-<area shape="poly" title=" " alt="" coords="603,1582,672,1582,668,1585,605,1587"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a24ac3c9aa6ebdbd6e94217858fc196a6" title="get the total mass" alt="" coords="685,1748,857,1793"/>
-<area shape="poly" title=" " alt="" coords="596,1607,614,1619,627,1634,634,1649,639,1678,644,1707,650,1720,662,1734,674,1745,669,1745,658,1738,646,1723,639,1708,634,1679,629,1650,622,1637,611,1623,597,1612"/>
-<area shape="poly" title=" " alt="" coords="596,1423,610,1411,626,1390,633,1369,634,1325,634,1280,642,1257,658,1234,664,1231,661,1236,662,1238,647,1259,640,1281,639,1325,638,1369,631,1392,614,1415,600,1427"/>
-<area shape="poly" title=" " alt="" coords="591,1468,614,1480,630,1497,639,1513,647,1529,662,1545,674,1553,669,1554,659,1549,643,1532,634,1516,626,1500,611,1485,592,1473"/>
-<area shape="rect" href="namespaceutilities.html#aaae9b2dbd3ac275d4268ad9f73baa500" title="check whether a number is exactly zero" alt="" coords="711,1438,831,1466"/>
-<area shape="poly" title=" " alt="" coords="603,1447,698,1450,693,1452,605,1452"/>
+<area shape="rect" title=" " alt="" coords="5,579,74,607"/>
+<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#a3acf18b1230d6bafff8d967eb8260fe8" title="apply Stochastic Rescaling manostat for NPT ensemble" alt="" coords="122,571,343,615"/>
+<area shape="poly" title=" " alt="" coords="72,591,108,591,104,595,76,595"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#ad03221aa6625c515931163498675f6b3" title="calculate the pressure of the system" alt="" coords="426,116,578,161"/>
+<area shape="poly" title=" " alt="" coords="46,578,89,505,165,396,213,335,267,276,326,220,390,171,413,160,410,164,392,175,329,224,270,279,217,339,169,399,94,508,51,579"/>
+<area shape="rect" href="classkinetics_1_1ResetKinetics.html#ad34dc315db058beaf023443414c19dae" title="checks to reset angular momentum" alt="" coords="148,1072,317,1117"/>
+<area shape="poly" title=" " alt="" coords="48,605,220,1057,214,1058,45,609"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#a9420afb1c05d67de61043f3cf791411e" title="transform a scaling tensor into simulation space" alt="" coords="422,185,582,230"/>
+<area shape="poly" title=" " alt="" coords="245,569,305,469,389,342,472,240,470,244,393,345,309,472,249,571"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#a95639561ad25ab0f837cba4ca920c538" title="Validate a resize without changing the live cell or atoms." alt="" coords="426,356,578,401"/>
+<area shape="poly" title=" " alt="" coords="249,569,308,502,347,464,389,429,432,406,429,410,393,434,351,468,312,506,254,572"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a024f25e2a19f79d770c79b22ceaa7a4a" title="get the Box/Cell" alt="" coords="685,416,857,461"/>
+<area shape="poly" title=" " alt="" coords="258,568,316,525,352,504,390,487,461,465,534,450,605,441,672,438,667,441,606,447,535,456,462,470,392,491,355,509,319,530,262,572"/>
+<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#a2be5c78f8168e0a61ed09615b9376108" title="calculate mu as scaling factor for Stochastic Rescaling manostat (isotropic)" alt="" coords="391,501,612,546"/>
+<area shape="poly" title=" " alt="" coords="320,568,399,549,395,552,324,572"/>
+<area shape="poly" title=" " alt="" coords="243,569,289,476,340,353,348,326,352,301,353,257,361,215,371,193,389,171,413,155,410,160,393,175,376,196,366,217,359,257,357,302,353,327,346,355,294,479,248,572"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#ad02c7666d817b8a4a5367c5eedad2025" title="checks if the coulomb radius cut off is smaller than half of the minimal box dimension" alt="" coords="412,571,591,615"/>
+<area shape="poly" title=" " alt="" coords="342,591,399,591,394,595,345,595"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a97ae4cc6970307c249ec0c220c97aef7" title="get the density" alt="" coords="416,640,587,685"/>
+<area shape="poly" title=" " alt="" coords="321,614,403,635,399,638,323,618"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a123d9b807c190d1da6bb02d37645acf6" title="get all molecules" alt="" coords="416,709,587,754"/>
+<area shape="poly" title=" " alt="" coords="262,613,322,654,392,695,408,702,403,704,390,699,319,659,264,619"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#afb42406c9bb0128bd57dadad45be03fd" title="calculates the volume" alt="" coords="416,779,587,823"/>
+<area shape="poly" title=" " alt="" coords="248,613,307,688,347,729,392,764,405,772,400,774,390,769,344,733,303,691,248,618"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#adbaff5ad48ae7029dc4d7124a26d9bf4" title="scales the box" alt="" coords="416,848,587,893"/>
+<area shape="poly" title=" " alt="" coords="242,613,265,661,296,720,339,781,365,809,393,834,405,843,399,844,389,838,361,813,335,784,292,723,260,663,242,618"/>
+<area shape="rect" href="globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="449,916,554,944"/>
+<area shape="poly" title=" " alt="" coords="238,613,256,674,285,752,305,794,330,834,359,871,393,903,412,914,436,924,431,925,410,919,389,907,355,875,325,837,301,796,280,754,251,675,238,618"/>
+<area shape="rect" href="classmolsys_1_1Box.html#a98d364d3b62df674f97b5f7da26149c8" title=" " alt="" coords="674,5,868,50"/>
+<area shape="poly" title=" " alt="" coords="581,189,611,171,622,159,628,146,634,121,640,94,647,81,658,67,676,56,673,60,662,71,651,84,645,96,639,122,633,148,626,162,614,175,584,193"/>
+<area shape="rect" href="classmolsys_1_1Box.html#a281db8690ac79474b64431301151639c" title=" " alt="" coords="935,76,1132,104"/>
+<area shape="poly" title=" " alt="" coords="580,187,611,171,625,156,633,140,642,125,659,111,724,86,793,73,861,69,926,73,922,76,861,75,794,78,726,91,662,115,646,128,638,143,630,159,614,175,584,191"/>
+<area shape="rect" href="classmolsys_1_1Box.html#a812b8e1ef53887a69996786c36cf46f9" title=" " alt="" coords="669,125,873,170"/>
+<area shape="poly" title=" " alt="" coords="581,188,656,172,652,175,584,192"/>
+<area shape="rect" href="classmolsys_1_1Box.html#a1f68e99fa4f29164f6929b77ef1b65fb" title=" " alt="" coords="666,194,876,222"/>
+<area shape="poly" title=" " alt="" coords="581,205,653,206,649,209,584,210"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#a919ec48c833b8a4412b92e3a0e41db04" title="Scale and validate a candidate cell." alt="" coords="693,245,849,290"/>
+<area shape="poly" title=" " alt="" coords="551,353,659,307,696,294,692,298,661,311,555,358"/>
+<area shape="rect" href="namespacelinalg.html#a3c68bcb069b08372c949e4006d9884e5" title=" " alt="" coords="978,356,1090,384"/>
+<area shape="poly" title=" " alt="" coords="577,361,660,350,771,345,882,350,964,359,959,362,881,356,771,351,661,356,580,366"/>
+<area shape="rect" href="classmolsys_1_1Box.html#a88c57f7c0f780b860fb3ed68034aa422" title=" " alt="" coords="699,364,843,392"/>
+<area shape="poly" title=" " alt="" coords="577,376,685,377,681,380,580,381"/>
+<area shape="poly" title=" " alt="" coords="577,393,673,415,668,417,579,398"/>
+<area shape="poly" title=" " alt="" coords="847,251,880,231,891,218,898,204,903,176,908,148,915,133,928,119,944,110,941,114,931,123,920,136,913,149,908,177,903,206,896,221,883,235,851,255"/>
+<area shape="rect" href="classmolsys_1_1Box.html#a348937ab1bf7e505dd66aaa2bf951a80" title="get the box angles" alt="" coords="934,132,1134,160"/>
+<area shape="poly" title=" " alt="" coords="847,248,880,231,895,216,903,201,912,185,928,170,940,165,936,169,931,174,916,188,908,203,899,219,883,235,851,252"/>
+<area shape="rect" href="classmolsys_1_1Box.html#aa19de96866160c4d63451a06667ce248" title=" " alt="" coords="930,184,1138,229"/>
+<area shape="poly" title=" " alt="" coords="848,247,922,231,918,234,850,252"/>
+<area shape="rect" href="classmolsys_1_1Box.html#add893704135fe2ec687897ad14e04ccc" title=" " alt="" coords="944,252,1124,280"/>
+<area shape="poly" title=" " alt="" coords="848,265,931,266,926,268,850,270"/>
+<area shape="poly" title=" " alt="" coords="841,288,883,307,907,325,931,341,965,355,960,357,928,346,904,329,880,311,842,293"/>
+<area shape="rect" href="classmolsys_1_1Box.html#a54f4931d68be1df1634ac216609f61c8" title=" " alt="" coords="950,304,1118,332"/>
+<area shape="poly" title=" " alt="" coords="848,280,946,300,941,302,850,285"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#a4deadf08ee897577f94d0b0990b06696" title="get the pressure in pascal" alt="" coords="695,485,847,530"/>
+<area shape="poly" title=" " alt="" coords="611,515,681,512,677,514,614,519"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#a440cb9b551597e00c96b3d788fc6d940" title="get the pressure tensor in pascal" alt="" coords="693,555,849,599"/>
+<area shape="poly" title=" " alt="" coords="612,543,680,558,676,560,613,548"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#ac15fdce5c3c9c6e772180815a819f76e" title="get the manostat settings" alt="" coords="958,615,1110,659"/>
+<area shape="poly" title=" " alt="" coords="590,544,614,556,629,570,638,585,646,598,662,609,696,623,731,634,805,646,877,649,945,648,940,650,877,655,805,652,730,639,694,628,659,614,643,602,633,588,625,574,611,561,591,549"/>
+<area shape="rect" href="classmanostat_1_1StochasticRescalingManostat.html#aad7ece15659bb3cf54c50f44d5d34f30" title="Check if a specific axis is fixed." alt="" coords="660,675,882,719"/>
+<area shape="poly" title=" " alt="" coords="595,544,614,556,633,581,639,606,645,630,662,654,677,666,672,667,658,658,640,632,634,607,628,583,610,560,595,549"/>
+<area shape="rect" href="namespacelinalg.html#a9b44a11e7c2d9418476b3a992d903ae2" title=" " alt="" coords="689,743,853,771"/>
+<area shape="poly" title=" " alt="" coords="598,544,614,557,630,579,638,601,638,646,639,689,646,709,662,730,678,742,672,743,658,734,642,712,634,690,633,646,632,602,626,581,610,560,598,549"/>
+<area shape="poly" title=" " alt="" coords="871,672,945,656,940,659,873,676"/>
+<area shape="rect" href="config_2enums_2manostat_8cpp.html#a5fd9e28e7868b07d8deb9ee7ebfc47be" title="checks if a specific axis is fixed in the given FixedAxis bitmask" alt="" coords="987,683,1081,711"/>
+<area shape="poly" title=" " alt="" coords="882,694,973,696,968,698,883,700"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a4c7c30b461655c15aa83f6abfac0e7e4" title="gets the minimal box dimension" alt="" coords="672,795,870,839"/>
+<area shape="poly" title=" " alt="" coords="591,610,614,626,629,646,637,666,639,705,641,743,648,762,662,781,666,785,661,785,658,784,643,764,636,744,634,705,631,667,625,648,610,630,592,615"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a6f269d92cc137a6ce63523470429be8c" title="calculate density of simulationBox" alt="" coords="685,864,857,909"/>
+<area shape="poly" title=" " alt="" coords="587,873,672,879,667,881,588,878"/>
+<area shape="rect" href="classSingleton.html#a86393ca65e5b91227f2b2491dcf7c653" title=" " alt="" coords="682,933,860,978"/>
+<area shape="poly" title=" " alt="" coords="554,933,670,945,665,947,555,938"/>
+<area shape="poly" title=" " alt="" coords="251,1070,309,1011,347,980,390,953,436,939,431,942,392,958,350,984,312,1015,255,1074"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a53023742849c00194c17583390634994" title="calculate angular momentum of simulationBox" alt="" coords="395,968,608,1013"/>
+<area shape="poly" title=" " alt="" coords="281,1069,390,1023,413,1017,408,1019,392,1027,283,1074"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#adf68b1403a7e05c55083d4cee073d590" title="calculate momentum of simulationBox" alt="" coords="416,1037,587,1082"/>
+<area shape="poly" title=" " alt="" coords="316,1081,403,1071,398,1074,318,1086"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a3047223ee50e1f391a67a44859298278" title="calculate temperature of simulationBox" alt="" coords="416,1107,587,1151"/>
+<area shape="poly" title=" " alt="" coords="317,1103,403,1115,398,1117,318,1108"/>
+<area shape="rect" href="classkinetics_1_1ResetKinetics.html#a382a522a0cd385636c1ae7ebd6020647" title="reset the angular momentum of the system" alt="" coords="408,1176,595,1221"/>
+<area shape="poly" title=" " alt="" coords="282,1115,392,1161,413,1170,408,1171,390,1166,282,1120"/>
+<area shape="rect" href="classkinetics_1_1ResetKinetics.html#a298c9defd41be3c78355d868f8c53509" title="reset the momentum of the system" alt="" coords="417,1245,586,1290"/>
+<area shape="poly" title=" " alt="" coords="254,1115,314,1173,352,1204,392,1231,405,1239,400,1239,390,1235,348,1208,310,1177,253,1120"/>
+<area shape="rect" href="classkinetics_1_1ResetKinetics.html#acace623e9a8553731c26d2548108bff5" title="reset the temperature of the system &#45; hard scaling" alt="" coords="417,1315,586,1359"/>
+<area shape="poly" title=" " alt="" coords="245,1114,269,1155,301,1205,343,1256,393,1300,406,1310,400,1309,389,1304,339,1260,297,1208,264,1158,244,1119"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#ad4727b1fadb1c321684918232354f80c" title="calculate center of mass of simulationBox" alt="" coords="681,1024,861,1069"/>
+<area shape="poly" title=" " alt="" coords="608,1010,668,1024,663,1025,609,1015"/>
+<area shape="poly" title=" " alt="" coords="594,1176,610,1162,627,1138,639,1114,645,1090,647,1067,643,1019,632,972,621,925,617,877,620,853,627,829,640,805,658,780,677,768,673,772,662,784,644,808,632,831,625,854,623,877,626,924,637,971,648,1018,653,1067,650,1091,644,1116,632,1140,614,1165,597,1180"/>
+<area shape="poly" title=" " alt="" coords="590,1173,611,1162,626,1147,635,1133,644,1118,659,1102,700,1077,705,1075,662,1106,648,1121,639,1136,630,1151,614,1166,592,1178"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a777ff44b9e3ce7bb303e7cb40bcf361b" title="get all atoms" alt="" coords="685,1236,857,1281"/>
+<area shape="poly" title=" " alt="" coords="596,1217,673,1236,667,1236,596,1222"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#ae53ebfac0981bf0f62f6b6e4ac448cf6" title="get the center of mass" alt="" coords="685,1116,857,1161"/>
+<area shape="poly" title=" " alt="" coords="595,1175,672,1160,667,1162,597,1180"/>
+<area shape="rect" href="namespacelinalg.html#a6956373f12f0d2dfaa86aa5dd049949c" title=" " alt="" coords="722,1184,820,1212"/>
+<area shape="poly" title=" " alt="" coords="596,1196,709,1198,704,1199,596,1201"/>
+<area shape="poly" title=" " alt="" coords="586,1262,673,1261,667,1262,587,1267"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a9aab80062ce0aba50a28b7fe45cd24e9" title="get the total mass" alt="" coords="685,1305,857,1350"/>
+<area shape="poly" title=" " alt="" coords="587,1284,673,1305,668,1305,586,1289"/>
+<area shape="poly" title=" " alt="" coords="580,1311,674,1286,680,1285,581,1317"/>
+<area shape="rect" href="namespaceutilities.html#aaae9b2dbd3ac275d4268ad9f73baa500" title="check whether a number is exactly zero" alt="" coords="711,1374,831,1402"/>
+<area shape="poly" title=" " alt="" coords="587,1350,698,1374,693,1374,586,1356"/>
 </map>
 </div>
 
@@ -1034,21 +940,9 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="testManostatRegressions_8cpp_a6533bbf4729b51cdf7cd18cee5990520_cgraph.png" border="0" usemap="#atestManostatRegressions_8cpp_a6533bbf4729b51cdf7cd18cee5990520_cgraph" loading="lazy" alt=""/></div>
 <map name="atestManostatRegressions_8cpp_a6533bbf4729b51cdf7cd18cee5990520_cgraph" id="atestManostatRegressions_8cpp_a6533bbf4729b51cdf7cd18cee5990520_cgraph">
-<area shape="rect" title=" " alt="" coords="5,185,74,213"/>
-<area shape="rect" href="namespacelinalg.html#a9b44a11e7c2d9418476b3a992d903ae2" title=" " alt="" coords="140,5,303,33"/>
-<area shape="poly" title=" " alt="" coords="42,184,50,154,66,116,89,76,120,43,129,38,125,43,123,46,93,79,71,118,55,156,47,185"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a024f25e2a19f79d770c79b22ceaa7a4a" title="get the Box/Cell" alt="" coords="136,57,307,102"/>
-<area shape="poly" title=" " alt="" coords="48,184,78,148,120,112,132,107,128,111,123,116,82,152,53,186"/>
-<area shape="rect" href="classmolsys_1_1Box.html#abf1ee9721e93ed254e1e2a5f0334abf1" title=" " alt="" coords="123,125,320,153"/>
-<area shape="poly" title=" " alt="" coords="70,183,121,162,146,156,142,159,123,167,73,187"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#abd8c5a40924a248a2dfa759cccad17c0" title="get the pressure" alt="" coords="122,177,321,222"/>
-<area shape="poly" title=" " alt="" coords="73,197,108,197,104,201,75,201"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a4fe67e39dfffe686c2825d3acaeb467c" title="calculates the volume" alt="" coords="136,246,307,291"/>
-<area shape="poly" title=" " alt="" coords="73,211,123,231,142,240,137,241,121,236,74,216"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a071637632228934195f9355e5ddb22e1" title=" " alt="" coords="136,316,307,360"/>
-<area shape="poly" title=" " alt="" coords="48,211,79,256,99,280,123,301,131,307,126,308,120,305,96,284,75,259,48,216"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#aceeb18b85b91e6a9b7e3fba2f55c549b" title="set the virial" alt="" coords="122,385,321,430"/>
-<area shape="poly" title=" " alt="" coords="44,211,54,245,69,287,92,332,124,371,128,376,123,375,120,374,87,335,64,290,49,247,43,216"/>
+<area shape="rect" title=" " alt="" coords="5,5,74,33"/>
+<area shape="rect" href="namespacelinalg.html#a9b44a11e7c2d9418476b3a992d903ae2" title=" " alt="" coords="122,5,285,33"/>
+<area shape="poly" title=" " alt="" coords="74,17,109,19,103,20,74,22"/>
 </map>
 </div>
 
@@ -1077,26 +971,9 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="testManostatRegressions_8cpp_ac93c2151b82ebcfa68d349aa9164ea7d_cgraph.png" border="0" usemap="#atestManostatRegressions_8cpp_ac93c2151b82ebcfa68d349aa9164ea7d_cgraph" loading="lazy" alt=""/></div>
 <map name="atestManostatRegressions_8cpp_ac93c2151b82ebcfa68d349aa9164ea7d_cgraph" id="atestManostatRegressions_8cpp_ac93c2151b82ebcfa68d349aa9164ea7d_cgraph">
-<area shape="rect" title=" " alt="" coords="5,298,74,326"/>
-<area shape="rect" href="classmanostat_1_1Manostat.html#ad03221aa6625c515931163498675f6b3" title="calculate the pressure of the system" alt="" coords="145,135,298,179"/>
-<area shape="poly" title=" " alt="" coords="45,296,74,248,95,221,120,196,140,185,137,189,123,200,99,224,78,251,50,298"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a4fe67e39dfffe686c2825d3acaeb467c" title="calculates the volume" alt="" coords="376,195,547,239"/>
-<area shape="poly" title=" " alt="" coords="50,296,80,266,99,251,121,240,181,221,243,210,305,206,363,207,358,210,305,211,244,215,182,226,123,245,102,256,83,270,54,299"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#a80dec02e48a578e7d60ae7fc8a207a6c" title="get the coupled pressure" alt="" coords="122,255,321,299"/>
-<area shape="poly" title=" " alt="" coords="73,303,108,297,104,301,76,307"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#abd8c5a40924a248a2dfa759cccad17c0" title="get the pressure" alt="" coords="122,324,321,369"/>
-<area shape="poly" title=" " alt="" coords="73,316,108,323,104,326,75,321"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a071637632228934195f9355e5ddb22e1" title=" " alt="" coords="136,393,307,438"/>
-<area shape="poly" title=" " alt="" coords="54,323,85,351,123,379,134,386,129,387,120,383,82,355,54,328"/>
-<area shape="rect" href="classphysicalData_1_1PhysicalData.html#aceeb18b85b91e6a9b7e3fba2f55c549b" title="set the virial" alt="" coords="122,463,321,507"/>
-<area shape="poly" title=" " alt="" coords="46,324,74,385,96,419,123,448,130,455,124,454,120,452,91,422,69,387,45,329"/>
-<area shape="rect" href="classmolsys_1_1SimulationBox.html#a024f25e2a19f79d770c79b22ceaa7a4a" title="get the Box/Cell" alt="" coords="376,5,547,50"/>
-<area shape="poly" title=" " alt="" coords="252,132,305,96,368,60,383,55,379,58,370,65,308,101,255,136"/>
-<area shape="rect" href="classsettings_1_1GeneralSettings.html#a6cc89b6cb02cd4b30a0c8c260554ca41" title="get the virial type" alt="" coords="369,75,554,119"/>
-<area shape="poly" title=" " alt="" coords="297,136,357,122,353,125,299,140"/>
-<area shape="poly" title=" " alt="" coords="297,173,364,191,359,193,298,179"/>
-<area shape="rect" href="config_2enums_2manostat_8cpp.html#a5fd9e28e7868b07d8deb9ee7ebfc47be" title="checks if a specific axis is fixed in the given FixedAxis bitmask" alt="" coords="414,143,509,171"/>
-<area shape="poly" title=" " alt="" coords="297,154,401,156,397,158,299,160"/>
+<area shape="rect" title=" " alt="" coords="5,14,74,42"/>
+<area shape="rect" href="classmanostat_1_1Manostat.html#ad03221aa6625c515931163498675f6b3" title="calculate the pressure of the system" alt="" coords="122,5,274,50"/>
+<area shape="poly" title=" " alt="" coords="74,25,109,27,104,28,74,30"/>
 </map>
 </div>
 

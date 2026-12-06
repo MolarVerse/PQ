@@ -1,0 +1,7 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,44,59,72"/>
+<area shape="rect" id="Node000002" href="$classkinetics_1_1Kinetics.html#a488f36df61c745839b9eaf0900688788" title="Apply temperature ramping." alt="" coords="107,5,312,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,51,94,47,89,50,60,56"/>
+<area shape="rect" id="Node000003" href="$classKineticsSettings.html#a37040da5c2d30a45b55e87de0c82d768" title="Finalize the kinetics settings by resolving dependent values." alt="" coords="119,74,300,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="59,60,109,69,105,72,59,65"/>
+</map>

@@ -1,0 +1,18 @@
+<map id="out::hdf5::Handle::get" name="out::hdf5::Handle::get">
+<area shape="rect" id="Node000001" title="the HDF5 identifier" alt="" coords="475,114,637,142"/>
+<area shape="rect" id="Node000002" href="$classout_1_1hdf5_1_1Series.html#a9a91585ab1a22e455d8eaa797e9b54dd" title="create an empty dataset with an unlimited frame axis" alt="" coords="261,5,396,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="513,106,426,65,397,53,397,48,428,60,519,106"/>
+<area shape="rect" id="Node000004" href="$classout_1_1hdf5_1_1Series.html#a5ea8c27d7f9d140ee90101ca98c0d963" title="append one frame" alt="" coords="261,75,396,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="457,115,397,109,397,103,462,114"/>
+<area shape="rect" id="Node000005" href="$namespaceout_1_1hdf5.html#a57f97cda308a85f9f012d76e805de10a" title="variable&#45;length UTF&#45;8 string type, read as str by h5py" alt="" coords="231,194,427,222"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="506,147,428,178,376,196,374,191,426,173,501,148"/>
+<area shape="rect" id="Node000006" href="$namespaceout_1_1hdf5.html#ab6a38811906353a204a692b106d50dde" title="write a scalar string attribute" alt="" coords="5,142,183,170"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="459,136,183,153,183,148,461,131"/>
+<area shape="rect" id="Node000003" href="$classout_1_1hdf5_1_1Series.html#abe34dd66671120725cc6649063c8be7d" title="create the dataset" alt="" coords="26,5,162,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="244,29,163,30,161,25,248,26"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="246,191,160,173,160,167,251,189"/>
+<area shape="rect" id="Node000007" href="$namespaceout_1_1hdf5.html#a1737d9de001406f216af70221395711b" title="write a string array attribute" alt="" coords="5,194,183,222"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="212,208,184,210,183,205,218,207"/>
+<area shape="rect" id="Node000008" href="$namespaceout_1_1hdf5.html#a7b765032881df3899369be75f11e61e6" title="write a fixed string array dataset" alt="" coords="8,246,180,274"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="251,225,161,248,160,243,246,226"/>
+</map>

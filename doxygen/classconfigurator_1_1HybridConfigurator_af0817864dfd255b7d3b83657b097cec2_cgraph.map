@@ -1,0 +1,7 @@
+<map id="configurator::HybridConfigurator::assignHybridZones" name="configurator::HybridConfigurator::assignHybridZones">
+<area shape="rect" id="Node000001" title="Assign hybrid zones to all molecules based on their distance from the inner region center." alt="" coords="5,40,236,85"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBox.html#a024f25e2a19f79d770c79b22ceaa7a4a" title="get the Box/Cell" alt="" coords="284,5,455,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,44,271,41,266,42,237,49"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBox.html#a123d9b807c190d1da6bb02d37645acf6" title="get all molecules" alt="" coords="284,75,455,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="236,76,271,83,265,83,236,81"/>
+</map>

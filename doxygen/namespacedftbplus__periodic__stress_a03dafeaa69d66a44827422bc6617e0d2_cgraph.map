@@ -1,0 +1,15 @@
+<map id="dftbplus_periodic_stress.force_rows" name="dftbplus_periodic_stress.force_rows">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,126,259,154"/>
+<area shape="rect" id="Node000002" href="$namespacedftbplus__periodic__stress.html#ad21a0d10b8ef2a11f517733a3eb57fcc" title=" " alt="" coords="309,5,518,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,123,306,60,327,54,322,57,308,65,164,128"/>
+<area shape="rect" id="Node000003" href="$namespacedftbplus__periodic__stress.html#a76bb32854e8ee1c6befbf2bc10013aef" title=" " alt="" coords="308,74,518,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="210,123,322,104,317,106,212,128"/>
+<area shape="rect" id="Node000004" href="$namespacedftbplus__periodic__stress.html#a2a3300fe347d0d1ead9c267b6ac64c5d" title=" " alt="" coords="311,126,516,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="259,137,297,139,292,140,260,142"/>
+<area shape="rect" id="Node000005" href="$namespacedftbplus__periodic__stress.html#ac04c13d56f4aad57369a7326f2d77f7a" title=" " alt="" coords="307,178,520,206"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="211,151,322,173,317,175,211,157"/>
+<area shape="rect" id="Node000006" href="$namespacedftbplus__periodic__stress.html#acd52c513eea2b2f9abfb8e126515f710" title=" " alt="" coords="310,230,516,258"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="162,151,228,183,308,214,335,225,330,225,306,220,226,187,161,157"/>
+<area shape="rect" id="Node000007" href="$namespacedftbplus__periodic__stress.html#a3d3babe824e9793e69e8e427bb31f879" title=" " alt="" coords="568,230,779,258"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="517,241,555,244,550,244,517,246"/>
+</map>

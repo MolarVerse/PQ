@@ -1,0 +1,30 @@
+<map id="input::SimulationBoxInputParser::SimulationBoxInputParser" name="input::SimulationBoxInputParser::SimulationBoxInputParser">
+<area shape="rect" id="Node000001" title="Construct a new Input File Parser Simulation Box:: Input File Parser Simulation Box object." alt="" coords="5,144,243,189"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1SimulationBoxInputParser.html#ab3af052c0eedc134fc0f44f0d6b1fa36" title="adds the coulomb radius key to the key registry" alt="" coords="323,144,542,189"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="243,164,310,165,305,167,244,169"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1SimulationBoxInputParser.html#a2e3302ff6df11b6c50948517da9e8d07" title="adds the density key to the key registry" alt="" coords="337,213,528,258"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="227,187,324,210,319,212,227,192"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1SimulationBoxInputParser.html#ad8236ef0f11230808f609d66af1cf4e5" title="adds the initialize velocities key to the key registry" alt="" coords="314,283,550,327"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="155,186,217,228,292,268,311,277,306,277,290,273,214,233,154,192"/>
+<area shape="rect" id="Node000008" href="$classinput_1_1SimulationBoxInputParser.html#a12e6379dffe52b55809a55fa544a9501" title="adds the non&#45;coulomb radius key to the key registry" alt="" coords="310,5,555,50"/>
+<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="153,142,214,100,290,60,311,54,306,57,292,65,217,105,156,146"/>
+<area shape="rect" id="Node000009" href="$classinput_1_1SimulationBoxInputParser.html#ab41813b6e7ab1b47fc6295adebc96146" title="adds the non&#45;coulomb radius key for water models to the key registry" alt="" coords="291,75,574,119"/>
+<area shape="poly" id="edge16_Node000001_Node000009" title=" " alt="" coords="226,141,318,122,313,125,228,146"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputFileParser.html#a2492a3f9414e7afca712a9e6216b460d" title="get the input registry" alt="" coords="622,209,780,254"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="527,187,609,209,604,209,527,192"/>
+<area shape="rect" id="Node000004" href="$namespaceinput.html#a1f945c4feefb2836a8ea8c5a59d7d2c5" title="Create a shared pointer for the given validator." alt="" coords="630,86,773,114"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="526,141,573,129,631,117,626,119,575,134,528,146"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1InputRegistry.html#a738bbfc104779f6822b01848e45e5c08" title=" " alt="" coords="626,140,776,185"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="542,162,614,163,609,164,543,167"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="528,232,609,233,604,233,528,237"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="527,220,551,211,572,199,588,182,596,164,604,145,620,126,630,122,635,120,624,130,608,148,601,166,593,185,576,203,553,216,529,225"/>
+<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="527,211,573,198,610,190,616,189,575,204,528,216"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="529,279,573,268,610,260,616,259,575,273,530,285"/>
+<area shape="poly" id="edge11_Node000007_Node000005" title=" " alt="" coords="550,281,572,268,589,251,596,234,604,215,620,195,624,195,629,192,624,199,609,217,601,236,593,254,576,272,552,286"/>
+<area shape="poly" id="edge13_Node000008_Node000003" title=" " alt="" coords="556,47,576,60,590,77,598,94,602,128,606,162,612,178,624,195,627,200,622,199,620,199,607,181,600,163,597,128,593,96,586,80,572,64,555,52"/>
+<area shape="poly" id="edge14_Node000008_Node000004" title=" " alt="" coords="529,48,575,60,642,81,636,81,573,65,529,53"/>
+<area shape="poly" id="edge15_Node000008_Node000005" title=" " alt="" coords="552,48,576,60,592,75,601,91,609,107,624,123,633,132,628,131,620,127,605,110,596,94,588,79,572,65,552,53"/>
+<area shape="poly" id="edge17_Node000009_Node000003" title=" " alt="" coords="553,117,576,130,592,146,601,162,609,179,624,195,630,202,625,200,620,199,605,182,596,165,588,149,572,134,552,123"/>
+<area shape="poly" id="edge18_Node000009_Node000004" title=" " alt="" coords="574,96,616,98,611,99,575,101"/>
+<area shape="poly" id="edge19_Node000009_Node000005" title=" " alt="" coords="527,117,614,140,609,141,527,123"/>
+</map>

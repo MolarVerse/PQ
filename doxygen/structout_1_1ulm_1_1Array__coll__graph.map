@@ -1,0 +1,13 @@
+<map id="out::ulm::Array" name="out::ulm::Array">
+<area shape="rect" id="Node000001" title="an array stored in the file, as referenced from the JSON" alt="" coords="209,313,316,385"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,168,181,240"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,237,211,301,206,303,133,242"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="69,14,118,86"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,83,96,151,91,151,93,89"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="206,168,319,240"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="264,238,265,297,260,295,261,242"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="185,5,340,95"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="264,108,265,169,260,167,261,112"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="344,168,400,240"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="357,238,326,291,315,303,312,299,322,287,353,241"/>
+</map>

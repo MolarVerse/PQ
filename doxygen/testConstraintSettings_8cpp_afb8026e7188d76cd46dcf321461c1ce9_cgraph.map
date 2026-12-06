@@ -1,9 +1,16 @@
 <map id="TEST" name="TEST">
-<area shape="rect" id="Node000001" title="finalize() must not activate shake for a water model without a rigid geometry (e.g...." alt="" coords="5,83,59,111"/>
-<area shape="rect" id="Node000002" href="$classReferenceSettings.html#a6c66b4322c21edc9580f70960452b757" title="Retrieves the set of reference file names." alt="" coords="120,5,298,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,82,106,60,126,54,121,57,108,65,61,86"/>
-<area shape="rect" id="Node000003" href="$classWaterModelSettings.html#a7fc657364d6c1f19ba35a4eb776e4bfa" title="Get the rigid geometry parameters for a water model." alt="" coords="116,75,302,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="58,94,102,95,98,99,60,100"/>
-<area shape="rect" id="Node000004" href="$classWaterModelSettings.html#ae39162940895e5feb178658ce39faad5" title="sets the waterIntraModel to enum in settings" alt="" coords="107,144,311,189"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="59,107,108,129,126,138,121,139,106,134,59,113"/>
+<area shape="rect" id="Node000001" title="finalize() must not activate shake for a water model without a rigid geometry (e.g...." alt="" coords="5,203,59,231"/>
+<area shape="rect" id="Node000002" href="$classConstraintSettings.html#a9d327b53044ff09acbbe7732b5b0ca8f" title="finalize the constraint settings" alt="" coords="107,135,248,179"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,204,109,183,106,188,60,209"/>
+<area shape="rect" id="Node000005" href="$classWaterModelSettings.html#a7fc657364d6c1f19ba35a4eb776e4bfa" title="Get the rigid geometry parameters for a water model." alt="" coords="312,195,499,239"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="59,214,297,214,296,220,59,220"/>
+<area shape="rect" id="Node000007" href="$classConstraintSettings.html#a3700fad69319c4fc7ea23d094b2b4177" title="check if the shake algorithm is activated" alt="" coords="107,255,248,299"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="59,225,110,247,106,250,59,230"/>
+<area shape="rect" id="Node000003" href="$classConstraintSettings.html#a8d9e04b035cb499dff33d5b60028a58f" title="activate the shake algorithm only for the water model" alt="" coords="296,5,515,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="200,132,242,96,295,60,310,55,306,58,297,65,245,100,203,136"/>
+<area shape="rect" id="Node000004" href="$classReferenceSettings.html#a9d05a4e5b5aa7f2b28fb059d33ab00e4" title="Adds a reference file and its corresponding BibTeX file." alt="" coords="332,75,480,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="247,136,319,119,314,122,249,141"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="248,173,306,190,301,191,248,178"/>
+<area shape="rect" id="Node000006" href="$jobtype_8cpp.html#ac41ef7a06e14353ae857d9d83946518f" title="Returns true if the jobtype does is based on optimization." alt="" coords="353,143,458,171"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="248,154,340,156,335,158,249,160"/>
 </map>

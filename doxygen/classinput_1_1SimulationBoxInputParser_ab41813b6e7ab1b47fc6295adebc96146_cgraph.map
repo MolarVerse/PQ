@@ -1,0 +1,9 @@
+<map id="input::SimulationBoxInputParser::addNonCoulombRadiusWaterKey" name="input::SimulationBoxInputParser::addNonCoulombRadiusWaterKey">
+<area shape="rect" id="Node000001" title="adds the non&#45;coulomb radius key for water models to the key registry" alt="" coords="5,65,289,110"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputFileParser.html#a2492a3f9414e7afca712a9e6216b460d" title="get the input registry" alt="" coords="337,5,495,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="249,62,324,48,319,50,251,67"/>
+<area shape="rect" id="Node000003" href="$namespaceinput.html#a1f945c4feefb2836a8ea8c5a59d7d2c5" title="Create a shared pointer for the given validator." alt="" coords="344,74,488,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="289,85,331,87,326,88,290,90"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1InputRegistry.html#a738bbfc104779f6822b01848e45e5c08" title=" " alt="" coords="341,125,490,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="250,108,328,127,323,128,250,113"/>
+</map>

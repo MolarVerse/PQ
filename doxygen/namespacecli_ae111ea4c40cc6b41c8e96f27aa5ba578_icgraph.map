@@ -1,0 +1,13 @@
+<map id="cli::recommendedExternalQMScript" name="cli::recommendedExternalQMScript">
+<area shape="rect" id="Node000001" title=" " alt="" coords="815,28,1007,72"/>
+<area shape="rect" id="Node000002" href="$testExternalQMScripts_8cpp.html#a39a19b3faa4d063b4c439519dba56bb6" title=" " alt="" coords="652,5,705,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="797,35,706,25,706,20,802,35"/>
+<area shape="rect" id="Node000003" href="$namespacecli_1_1detail.html#a3021d5af27b2b8faefd61601dab907e9" title=" " alt="" coords="590,57,767,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="802,64,767,71,767,65,796,64"/>
+<area shape="rect" id="Node000004" href="$namespacecli_1_1detail.html#a7ff4f7e14f92bddd0792dce2d5ede6e7" title=" " alt="" coords="310,65,542,93"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="572,79,543,82,543,77,577,79"/>
+<area shape="rect" id="Node000005" href="$namespacecli.html#aba1ed29e43444b9dbb7a5aa7d647f98a" title="Writes the versioned machine&#45;readable PQ capabilities." alt="" coords="108,65,262,93"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="291,79,262,82,262,77,297,79"/>
+<area shape="rect" id="Node000006" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,65,60,93"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="90,80,60,82,60,77,95,78"/>
+</map>

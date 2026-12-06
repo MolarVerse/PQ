@@ -1,0 +1,7 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title="tests that the file is opened with the first write, not the construction" alt="" coords="5,5,59,33"/>
+<area shape="rect" id="Node000002" href="$structTestOutputUtils.html#afb902ccd02842fb89dd58cb29147abf0" title=" " alt="" coords="107,5,291,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,17,94,18,88,20,59,22"/>
+<area shape="rect" id="Node000003" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="339,5,503,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="291,17,326,19,320,19,291,22"/>
+</map>

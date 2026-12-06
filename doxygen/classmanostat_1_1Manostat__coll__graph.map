@@ -1,9 +1,9 @@
 <map id="manostat::Manostat" name="manostat::Manostat">
-<area shape="rect" id="Node000001" title="Manostat is a base class for all manostats." alt="" coords="243,559,411,899"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,210,219,282"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,279,247,543,242,544,126,284"/>
-<area shape="rect" id="Node000003" href="$classlinalg_1_1StaticMatrix3x3.html" title=" " alt="" coords="242,5,411,486"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="328,483,329,543,324,542,326,488"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="435,201,627,290"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="525,288,499,404,479,471,453,536,422,596,417,593,448,534,474,469,494,402,522,292"/>
+<area shape="rect" id="Node000001" title="Manostat is a base class for all manostats." alt="" coords="243,581,411,922"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,221,219,293"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,290,249,566,244,567,126,295"/>
+<area shape="rect" id="Node000003" href="$classlinalg_1_1StaticMatrix3x3.html" title=" " alt="" coords="242,5,411,508"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="328,506,329,565,324,563,326,511"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="435,212,627,302"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="525,299,500,420,479,490,453,558,422,619,417,616,448,556,474,488,495,418,522,303"/>
 </map>

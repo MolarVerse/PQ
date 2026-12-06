@@ -1,0 +1,11 @@
+<map id="out::ulm::JsonObject::addMatrix" name="out::ulm::JsonObject::addMatrix">
+<area shape="rect" id="Node000001" title="&quot;key&quot;: [[..], [..], [..]] of a 3x3 matrix in row order" alt="" coords="296,28,448,72"/>
+<area shape="rect" id="Node000002" href="$testUlmWriter_8cpp.html#a1b2b49c8a0f8ff4a69160167a22c0de4" title="JSON as Python&#39;s json.dumps writes it, numbers read back exactly." alt="" coords="151,5,204,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="278,36,205,26,204,21,283,35"/>
+<area shape="rect" id="Node000003" href="$classout_1_1AseTrajOutput.html#ab696c7fed2aff17532660f5d3e5e022a" title="append one frame like ase.io.Trajectory.write and flush" alt="" coords="107,57,248,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="278,64,249,71,248,66,283,63"/>
+<area shape="rect" id="Node000004" href="$testAseTrajOutput_8cpp.html#a4f6b070c97e46e577377084fec40ac85" title="errors are reported, not silently ignored" alt="" coords="5,39,59,66"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="89,65,59,60,59,55,94,62"/>
+<area shape="rect" id="Node000005" href="$testAseTrajOutput_8cpp.html#a625e13db158a9457afc9ee9b32cc51da" title="header, offsets, JSON and arrays as ASE writes them, in ASE units" alt="" coords="5,91,59,118"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="89,95,60,103,59,97,94,93"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="input::InputRegistry::keys" name="input::InputRegistry::keys">
+<area shape="rect" id="Node000001" title="the names of all keys, aliases and deprecated keys" alt="" coords="304,36,453,81"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputRegistry.html#aad69cffb169e7f0b4868cb9940ebac80" title="Provides a full inventory of every registered key in this registry, e.g. for a startup configuration ..." alt="" coords="107,5,256,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="286,45,256,42,256,37,291,44"/>
+<area shape="rect" id="Node000004" href="$testInputParam_8cpp.html#a2028101d3ce719d5c00f2fad76e19aea" title="keys are registered and looked up under their normalized name, so a key declared with dashes is found..." alt="" coords="155,74,208,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="291,71,209,86,208,81,286,72"/>
+<area shape="rect" id="Node000003" href="$testInputParam_8cpp.html#a7e1f8ef007314076d876b9b91517ccb7" title="tests input::InputRegistry: registration, dispatch by key name, unknown key error,..." alt="" coords="5,14,59,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="89,29,60,30,58,25,93,26"/>
+</map>

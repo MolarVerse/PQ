@@ -1,36 +1,34 @@
 <map id="TEST_F" name="TEST_F">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,338,74,366"/>
-<area shape="rect" id="Node000002" href="$classsetup_1_1WaterModelSetup.html#ab13cf853bfe44bea15324dfd43710af5" title="Perform all water model setup steps." alt="" coords="349,304,529,349"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,347,335,331,333,335,75,352"/>
-<area shape="rect" id="Node000014" href="$namespacesetup.html#a8198d6089a64e935361f041c8749d8e4" title="Set up the configured water model for an MD engine." alt="" coords="122,363,301,391"/>
-<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="73,354,108,360,104,363,75,359"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,268,74,296"/>
+<area shape="rect" id="Node000002" href="$classsetup_1_1WaterModelSetup.html#ab13cf853bfe44bea15324dfd43710af5" title="Perform all water model setup steps." alt="" coords="349,235,529,279"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,278,334,261,333,266,75,283"/>
+<area shape="rect" id="Node000013" href="$namespacesetup.html#a8198d6089a64e935361f041c8749d8e4" title="Set up the configured water model for an MD engine." alt="" coords="122,294,301,322"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="73,285,108,291,104,294,75,290"/>
 <area shape="rect" id="Node000003" href="$classsetup_1_1WaterModelSetup.html#a2f7cd1a65723abf3258c2e4f830f3906" title="Verify that water molecules do not appear in the topology file bonds/angles." alt="" coords="588,9,769,54"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="446,302,463,258,491,199,528,137,576,80,607,60,603,63,579,84,533,140,495,201,468,260,450,305"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="452,232,501,160,536,118,576,80,611,60,606,63,579,84,540,122,505,163,456,236"/>
 <area shape="rect" id="Node000004" href="$structWaterIntraModelMeta.html#aef0b401a0a3436a42158e3b56cdd882d" title=" " alt="" coords="870,5,1032,50"/>
-<area shape="poly" id="edge14_Node000002_Node000004" title=" " alt="" coords="453,302,502,235,537,198,576,164,644,123,717,89,789,64,858,47,853,49,791,69,719,94,646,127,579,168,540,201,506,239,457,306"/>
-<area shape="rect" id="Node000005" href="$classsetup_1_1WaterModelSetup.html#a91dd674b5b7355a4b9ed3756133ffb12" title="Set up the intermolecular water interaction model." alt="" coords="588,179,769,223"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="483,301,623,229,619,232,485,306"/>
-<area shape="rect" id="Node000008" href="$structWaterInterModelMeta.html#acad7239964ad80dacb9d6216f1eb9521" title=" " alt="" coords="1144,208,1307,253"/>
-<area shape="poly" id="edge13_Node000002_Node000008" title=" " alt="" coords="530,318,820,296,967,282,1075,268,1137,256,1132,258,1075,273,968,287,820,301,530,323"/>
-<area shape="rect" id="Node000011" href="$classsetup_1_1WaterModelSetup.html#ac3e8813c97b11872bff068127de09809" title="Set up the intramolecular water model." alt="" coords="588,333,769,378"/>
-<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="530,335,576,342,570,343,530,340"/>
-<area shape="rect" id="Node000012" href="$classsetup_1_1WaterModelSetup.html#a1968e0b3280eeb422917334eb9e4c6d1" title="Construct and add SHAKE&#45;style bond constraints for rigid water molecules." alt="" coords="577,403,780,447"/>
-<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="487,347,578,388,597,397,591,397,576,393,486,352"/>
-<area shape="rect" id="Node000013" href="$classsettings_1_1GeneralSettings.html#a4d0d8545547f29fe2e664956c3157327" title="Returns true if the jobtype does not use any MM type simulations." alt="" coords="586,472,771,517"/>
-<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="459,347,510,402,543,432,579,457,589,465,584,464,576,462,540,436,507,406,458,352"/>
+<area shape="poly" id="edge13_Node000002_Node000004" title=" " alt="" coords="458,232,508,180,540,153,576,129,627,108,698,86,858,48,853,50,700,91,628,113,579,134,543,157,511,184,461,236"/>
+<area shape="rect" id="Node000005" href="$classsetup_1_1WaterModelSetup.html#a91dd674b5b7355a4b9ed3756133ffb12" title="Set up the intermolecular water interaction model." alt="" coords="588,144,769,189"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="499,232,606,194,601,196,501,237"/>
+<area shape="rect" id="Node000008" href="$structWaterInterModelMeta.html#acad7239964ad80dacb9d6216f1eb9521" title=" " alt="" coords="1144,173,1307,218"/>
+<area shape="poly" id="edge12_Node000002_Node000008" title=" " alt="" coords="529,247,1130,201,1127,205,530,253"/>
+<area shape="rect" id="Node000010" href="$classsetup_1_1WaterModelSetup.html#ac3e8813c97b11872bff068127de09809" title="Set up the intramolecular water model." alt="" coords="588,264,769,309"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="530,265,576,273,570,274,530,271"/>
+<area shape="rect" id="Node000011" href="$classsetup_1_1WaterModelSetup.html#a1968e0b3280eeb422917334eb9e4c6d1" title="Construct and add SHAKE&#45;style bond constraints for rigid water molecules." alt="" coords="577,333,780,378"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="487,277,578,319,597,328,591,327,576,323,486,282"/>
+<area shape="rect" id="Node000012" href="$jobtype_8cpp.html#a2be2270dbf66397bce9ca34b6e9cba5a" title="Returns true if the jobtype does not use any MM type simulations." alt="" coords="612,402,745,430"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="463,277,530,344,579,388,600,400,594,399,576,393,526,348,462,282"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="768,28,857,28,852,30,770,33"/>
 <area shape="rect" id="Node000006" href="$classsetup_1_1WaterModelSetup.html#a9e0f3443adb29cd25d9cc5a473c17fb1" title="Validate water molecule partial charges against the inter&#45;water model." alt="" coords="828,75,1075,119"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="723,176,827,129,851,123,846,126,829,134,725,181"/>
-<area shape="rect" id="Node000009" href="$classsettings_1_1GeneralSettings.html#a8798c619607f4dd45507427feab904d8" title="Returns true if the cell list is activated." alt="" coords="859,144,1044,189"/>
-<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="768,187,846,179,841,181,770,192"/>
-<area shape="rect" id="Node000010" href="$namespacewaterModel.html#a14e80a9d0cd4c2c40f594dbb72ac3970" title=" " alt="" coords="846,213,1056,258"/>
-<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="769,210,834,220,828,221,769,215"/>
-<area shape="rect" id="Node000007" href="$classmolsys_1_1Molecule.html#a8e2b05b1085c969eabb42295b4d6318d" title="returns the partial charge of the atom by index" alt="" coords="1123,75,1328,119"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1075,94,1110,96,1105,98,1076,100"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="1045,117,1076,129,1134,161,1186,199,1181,198,1132,166,1074,134,1045,123"/>
-<area shape="poly" id="edge16_Node000014_Node000002" title=" " alt="" coords="276,360,336,349,331,351,278,365"/>
-<area shape="rect" id="Node000015" href="$classout_1_1StdoutOutput.html#a2e4ef80695e5ad79973120d3696cb7de" title="write a message to the stdout to inform about the setup" alt="" coords="367,437,511,482"/>
-<area shape="poly" id="edge17_Node000014_Node000015" title=" " alt="" coords="252,389,364,431,358,432,252,394"/>
-<area shape="rect" id="Node000016" href="$namespaceout.html#a47701439cd34f53bf3a4779e236feede" title="Message to inform about starting to setup." alt="" coords="606,540,751,568"/>
-<area shape="poly" id="edge18_Node000015_Node000016" title=" " alt="" coords="480,480,527,504,578,527,600,536,594,535,576,531,525,509,479,485"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="768,141,848,123,843,125,770,146"/>
+<area shape="rect" id="Node000009" href="$namespacewaterModel.html#a14e80a9d0cd4c2c40f594dbb72ac3970" title=" " alt="" coords="846,144,1056,189"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="769,164,833,166,828,167,769,169"/>
+<area shape="rect" id="Node000007" href="$classmolsys_1_1Molecule.html#acde846e635c2382b8f7176046c7afcab" title="returns the partial charge of the atom by index" alt="" coords="1123,75,1328,119"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1075,94,1110,97,1105,97,1076,100"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="1039,117,1076,129,1164,167,1159,167,1074,134,1039,123"/>
+<area shape="poly" id="edge15_Node000013_Node000002" title=" " alt="" coords="276,291,336,279,331,282,278,296"/>
+<area shape="rect" id="Node000014" href="$classout_1_1StdoutOutput.html#a2e4ef80695e5ad79973120d3696cb7de" title="write a message to the stdout to inform about the setup" alt="" coords="367,360,511,405"/>
+<area shape="poly" id="edge16_Node000013_Node000014" title=" " alt="" coords="256,319,357,354,352,355,256,325"/>
+<area shape="rect" id="Node000015" href="$namespaceout.html#a47701439cd34f53bf3a4779e236feede" title="Message to inform about starting to setup." alt="" coords="606,454,751,482"/>
+<area shape="poly" id="edge17_Node000014_Node000015" title=" " alt="" coords="490,403,578,438,606,449,600,449,576,444,489,408"/>
 </map>

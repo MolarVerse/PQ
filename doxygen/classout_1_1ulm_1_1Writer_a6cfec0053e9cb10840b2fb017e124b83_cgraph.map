@@ -1,0 +1,8 @@
+<map id="out::ulm::Writer::writeHeader" name="out::ulm::Writer::writeHeader">
+<area shape="rect" id="Node000001" title="write the header of a file without items" alt="" coords="5,44,217,72"/>
+<area shape="rect" id="Node000002" href="$classout_1_1ulm_1_1Writer.html#a8080e03e9351222c1317bba78023a1ea" title="write an int64 at the current position" alt="" coords="265,5,396,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,41,252,38,247,39,215,47"/>
+<area shape="rect" id="Node000003" href="$classout_1_1ulm_1_1Writer.html#af0e748c7fb8954cb4121d655c81d11ad" title="write values as raw bytes" alt="" coords="444,36,575,81"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="217,59,265,60,396,60,431,61,426,62,396,65,265,65,217,64"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="397,36,431,45,426,44,396,42"/>
+</map>

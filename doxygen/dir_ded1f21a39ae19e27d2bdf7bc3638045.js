@@ -14,7 +14,6 @@ var dir_ded1f21a39ae19e27d2bdf7bc3638045 =
     [ "qmSettings.cpp", "qmSettings_8cpp.html", "qmSettings_8cpp" ],
     [ "referenceSettings.cpp", "referenceSettings_8cpp.html", null ],
     [ "resetKineticsSettings.cpp", "resetKineticsSettings_8cpp.html", null ],
-    [ "ringPolymerSettings.cpp", "ringPolymerSettings_8cpp.html", null ],
     [ "settings.cpp", "settings_8cpp.html", null ],
     [ "simulationBoxSettings.cpp", "simulationBoxSettings_8cpp.html", null ],
     [ "thermostatSettings.cpp", "thermostatSettings_8cpp.html", null ],

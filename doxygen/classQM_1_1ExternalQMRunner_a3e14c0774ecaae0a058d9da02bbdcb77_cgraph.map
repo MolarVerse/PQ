@@ -1,7 +1,7 @@
 <map id="QM::ExternalQMRunner::_executeCommand" name="QM::ExternalQMRunner::_executeCommand">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,28,179,72"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,24,179,68"/>
 <area shape="rect" id="Node000002" href="$classQM_1_1QMRunner.html#a6631160273a97c283f6578c9c15ebcf7" title="returns the QMSettings object associated with the QM runner" alt="" coords="227,5,457,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,37,214,35,209,36,180,42"/>
-<area shape="rect" id="Node000003" href="$classQMSettings.html#ac5d857c15768e36650b654005638f589" title="returns the qmLoopTimeLimit" alt="" coords="236,57,448,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="179,57,223,65,218,65,179,63"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,34,214,33,208,34,180,39"/>
+<area shape="rect" id="Node000003" href="$namespaceQM_1_1detail.html#ac6c90c61ce508d9297b1863491ca2882" title="terminates the process group of pid and reaps pid" alt="" coords="235,57,448,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="179,52,223,59,217,59,179,57"/>
 </map>

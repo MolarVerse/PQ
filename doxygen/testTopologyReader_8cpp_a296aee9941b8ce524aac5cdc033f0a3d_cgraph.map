@@ -1,5 +1,15 @@
 <map id="TEST_F" name="TEST_F">
-<area shape="rect" id="Node000001" title="tests isNeeded function" alt="" coords="5,5,74,33"/>
-<area shape="rect" id="Node000002" href="$namespaceinput_1_1topology.html#ac926c9f9d78ae8899010491cea8465bc" title="checks if reading topology file is needed" alt="" coords="122,5,309,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,17,109,19,103,20,74,22"/>
+<area shape="rect" id="Node000001" title="tests isNeeded function" alt="" coords="5,83,74,111"/>
+<area shape="rect" id="Node000002" href="$classConstraintSettings.html#a90bd1cacc52b8160d90b22afea7a72eb" title="activate the shake algorithm" alt="" coords="131,5,300,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,81,121,60,140,54,136,58,123,65,75,85"/>
+<area shape="rect" id="Node000003" href="$classConstraintSettings.html#a4004086b9402bb553bae7b4352e8f7fc" title="deactivate the shake algorithm" alt="" coords="123,75,308,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="73,95,110,95,105,99,75,99"/>
+<area shape="rect" id="Node000004" href="$namespaceinput_1_1topology.html#ac926c9f9d78ae8899010491cea8465bc" title="checks if reading topology file is needed" alt="" coords="122,143,309,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="71,109,123,129,145,138,140,139,121,134,72,114"/>
+<area shape="rect" id="Node000005" href="$classConstraintSettings.html#ac47e85eab6feefc1cfde6309a8106bf3" title="check if any of the constraints algorithms are activated" alt="" coords="370,65,511,110"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="271,140,308,129,362,115,357,116,310,134,272,145"/>
+<area shape="rect" id="Node000006" href="$classForceFieldSettings.html#ab97e4733fb1fc394c26a4803b9c4012f" title="Get if the force field is active." alt="" coords="370,135,510,179"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="309,154,357,157,352,157,310,160"/>
+<area shape="rect" id="Node000007" href="$classConstraintSettings.html#a0928736e9828ef6f913bf1bed6a06cd8" title="check if the shake algorithm is only active for the water model" alt="" coords="357,204,523,249"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="263,169,353,199,348,199,262,174"/>
 </map>

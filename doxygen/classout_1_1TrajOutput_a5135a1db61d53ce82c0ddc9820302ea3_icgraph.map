@@ -1,0 +1,7 @@
+<map id="out::TrajOutput::writeVelocities" name="out::TrajOutput::writeVelocities">
+<area shape="rect" id="Node000001" title="write the velocities to the plain velocity file" alt="" coords="253,29,474,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="406,14,392,10,363,8,336,10,321,15,318,20,324,30,319,28,312,20,318,11,335,5,363,3,394,5,411,14"/>
+<area shape="rect" id="Node000002" href="$classout_1_1TrajOutput.html#a5b73b00be9f6cfaccade799179198c9a" title="write a single frame to the appropriate trajectory output" alt="" coords="5,29,205,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="234,43,205,46,205,41,240,43"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="148,14,134,10,105,8,78,10,63,15,59,20,66,29,61,29,54,20,60,11,77,5,105,3,135,5,153,14"/>
+</map>

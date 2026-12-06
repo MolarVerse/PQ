@@ -1,5 +1,7 @@
 <map id="constraints::DistanceConstraint::applyDistanceConstraint" name="constraints::DistanceConstraint::applyDistanceConstraint">
-<area shape="rect" id="Node000001" title="calculates the reference distance of all distance constraints" alt="" coords="5,5,231,50"/>
-<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBox.html#ab6a19f8084dc848848a4a6bfd253a220" title="applies periodic boundary conditions to a position" alt="" coords="279,5,450,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,25,266,28,260,28,231,30"/>
+<area shape="rect" id="Node000001" title="calculates the reference distance of all distance constraints" alt="" coords="5,40,231,85"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBox.html#ad45116d7d5b1cc61ae0139d96e9479ff" title="applies periodic boundary conditions to a position" alt="" coords="280,5,452,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,44,267,41,262,42,232,49"/>
+<area shape="rect" id="Node000003" href="$classlinalg_1_1Vector3D.html#a7ff66d35c237e49b9ceb8b6b0e7e2dc9" title=" " alt="" coords="279,75,453,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="231,75,266,83,260,83,231,81"/>
 </map>

@@ -1,0 +1,11 @@
+<map id="configurator::HybridConfigurator::calculateSmoothingFactors" name="configurator::HybridConfigurator::calculateSmoothingFactors">
+<area shape="rect" id="Node000001" title="Calculate smoothing factors for molecules in the smoothing region." alt="" coords="5,40,236,85"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBox.html#a024f25e2a19f79d770c79b22ceaa7a4a" title="get the Box/Cell" alt="" coords="300,5,471,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,45,287,40,282,42,237,50"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBoxView.html#a296966f2d8061b780b5cd28fea32585a" title="get all molecules in the specified hybrid zone using range&#45;based filtering" alt="" coords="284,75,487,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="236,75,271,81,266,82,236,80"/>
+<area shape="rect" id="Node000004" href="$classmolsys_1_1SimulationBoxView.html#a10fa764d9a67f7d76931a0b9352d1ef4" title="Get the Molecules vector reference." alt="" coords="535,44,738,89"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="487,82,517,81,522,80,488,87"/>
+<area shape="rect" id="Node000005" href="$namespacepqviews.html#a31c245de828205df781c2077b4fef06a" title="Creates a FilterAdaptor with the given predicate." alt="" coords="580,112,693,140"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="488,106,567,118,562,118,487,112"/>
+</map>

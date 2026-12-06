@@ -1,0 +1,5 @@
+<map id="TEST_F" name="TEST_F">
+<area shape="rect" id="Node000001" title="the temperature ramp log prints every temperature with its unit once" alt="" coords="5,14,74,42"/>
+<area shape="rect" id="Node000002" href="$classsetup_1_1ThermostatSetup.html#a7e85fcedf9bebda39c21dad8c9565392" title="write temperature ramp info" alt="" coords="122,5,329,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,25,109,27,104,28,74,30"/>
+</map>

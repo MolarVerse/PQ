@@ -1,0 +1,7 @@
+<map id="out::TextBuffer::scientific" name="out::TextBuffer::scientific">
+<area shape="rect" id="Node000001" title="append a double right aligned, like &quot;{:width.precisione}&quot;" alt="" coords="5,32,188,60"/>
+<area shape="rect" id="Node000002" href="$classout_1_1TextBuffer.html#a7e44ce85df15efb28d67e2d3b2d55dba" title="append spaces so that a field of the given length fills width" alt="" coords="249,5,404,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,33,236,29,230,31,189,38"/>
+<area shape="rect" id="Node000003" href="$classout_1_1TextBuffer.html#a3cbd2d7bdedce80a1eaa57a12a2e6860" title="format an integer into the scratch buffer" alt="" coords="236,57,417,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,53,223,59,218,60,188,59"/>
+</map>

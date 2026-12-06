@@ -1,0 +1,5 @@
+<map id="molsys::SimulationBox::getFlattenedActiveAtomPositionsInAngstrom" name="molsys::SimulationBox::getFlattenedActiveAtomPositionsInAngstrom">
+<area shape="rect" id="Node000001" title="flattens positions of each QM atom into a single vector of doubles" alt="" coords="5,5,253,67"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBoxView.html#aeeb435a9ab0168771cd3bf0080a310af" title=" " alt="" coords="301,14,559,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="253,34,288,36,283,36,253,39"/>
+</map>

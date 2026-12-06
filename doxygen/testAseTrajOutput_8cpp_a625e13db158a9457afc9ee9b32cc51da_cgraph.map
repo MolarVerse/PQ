@@ -1,0 +1,69 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title="header, offsets, JSON and arrays as ASE writes them, in ASE units" alt="" coords="5,580,59,608"/>
+<area shape="rect" id="Node000002" href="$classout_1_1Output.html#ae8558b864274ba5970de16013c09388c" title="Closes the output file." alt="" coords="109,550,246,577"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,587,96,579,93,583,61,591"/>
+<area shape="rect" id="Node000003" href="$classout_1_1AseTrajOutput.html#ab696c7fed2aff17532660f5d3e5e022a" title="append one frame like ase.io.Trajectory.write and flush" alt="" coords="107,601,248,646"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="57,597,93,604,89,608,60,602"/>
+<area shape="rect" id="Node000004" href="$classout_1_1AseTrajOutput.html#a893caff25157dc82e8ee20af70e43f0d" title="store the buffer as float64 array under key of object" alt="" coords="562,33,704,78"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="234,599,246,587,261,563,271,540,280,495,277,451,270,408,262,365,260,320,268,274,279,249,294,225,319,194,347,168,413,125,482,93,549,73,545,76,484,98,416,129,351,172,322,198,298,228,284,252,274,275,265,321,267,364,275,407,283,451,285,495,276,541,265,566,250,590,238,602"/>
+<area shape="rect" id="Node000005" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="773,33,972,78"/>
+<area shape="poly" id="edge22_Node000003_Node000005" title=" " alt="" coords="235,599,246,587,264,557,276,528,282,500,285,472,280,418,269,365,258,312,253,257,256,228,263,200,275,170,294,139,337,86,382,48,429,23,479,9,533,3,591,4,725,18,777,28,772,30,724,23,591,10,533,9,480,14,431,28,385,53,341,90,298,142,280,172,268,201,261,229,259,257,263,311,274,364,286,418,290,472,288,501,281,530,268,560,250,590,239,602"/>
+<area shape="rect" id="Node000007" href="$classout_1_1AseTrajOutput.html#aa4661a952ef0dbc7001af808c5613cb8" title="atomic numbers, masses and pbc of the first frame" alt="" coords="324,238,465,283"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="234,599,246,587,264,557,273,528,275,500,274,473,273,415,279,383,294,349,317,317,348,291,345,295,321,321,298,351,284,385,278,415,279,472,281,500,278,529,269,559,250,590,238,602"/>
+<area shape="rect" id="Node000011" href="$classout_1_1ulm_1_1JsonObject.html#a6ab3288c300944472be2f5a19ff6f829" title="&quot;key&quot;: value" alt="" coords="557,412,709,456"/>
+<area shape="poly" id="edge27_Node000003_Node000011" title=" " alt="" coords="232,599,246,587,258,569,264,551,266,515,270,481,279,464,294,448,322,431,353,418,417,405,482,404,544,412,539,414,482,409,418,410,354,423,325,435,298,452,283,467,275,482,271,516,269,552,263,572,250,591,237,602"/>
+<area shape="rect" id="Node000012" href="$classout_1_1ulm_1_1JsonObject.html#aa7c0a4a2ef42c0a441a05b011f6c1486" title="&quot;key&quot;: &quot;text&quot; with quotes and backslashes escaped" alt="" coords="557,342,709,387"/>
+<area shape="poly" id="edge35_Node000003_Node000012" title=" " alt="" coords="233,599,246,587,260,564,266,541,266,495,265,473,267,450,276,428,294,407,321,387,351,372,415,353,481,347,544,350,539,353,481,352,416,359,353,377,324,392,298,411,280,431,272,452,270,473,271,495,271,542,265,566,250,590,238,602"/>
+<area shape="rect" id="Node000015" href="$classout_1_1AseTrajOutput.html#ab6093eece40c1c4b64b1ba46f842e892" title="check that the file is open and the number of atoms did not change since the first frame" alt="" coords="324,772,465,816"/>
+<area shape="poly" id="edge19_Node000003_Node000015" title=" " alt="" coords="195,644,239,697,267,725,298,751,317,764,312,765,294,755,263,729,235,701,194,649"/>
+<area shape="rect" id="Node000018" href="$classout_1_1ulm_1_1JsonObject.html#a70a36d8a2a0319116387b001ba70523d" title="&quot;key.&quot;: {...} of a ULM child object" alt="" coords="318,601,471,646"/>
+<area shape="poly" id="edge23_Node000003_Node000018" title=" " alt="" coords="247,621,305,622,301,625,250,626"/>
+<area shape="rect" id="Node000019" href="$classout_1_1ulm_1_1JsonObject.html#a793deb179ed204de193fb100bfefc6f1" title="&quot;key&quot;: {...} of a nested object" alt="" coords="557,652,709,696"/>
+<area shape="poly" id="edge34_Node000003_Node000019" title=" " alt="" coords="245,644,296,655,424,669,544,675,539,677,424,675,296,661,247,649"/>
+<area shape="rect" id="Node000020" href="$classout_1_1ulm_1_1JsonObject.html#a5180f3975aa1afb5da881cf138f5d847" title="the object with all members in the order they were added" alt="" coords="784,690,961,717"/>
+<area shape="poly" id="edge38_Node000003_Node000020" title=" " alt="" coords="217,644,256,662,297,677,358,692,421,703,548,714,667,716,770,713,765,714,667,721,548,720,420,708,357,697,295,682,254,667,219,649"/>
+<area shape="rect" id="Node000021" href="$classout_1_1ulm_1_1JsonObject.html#a318c3b1419c3da951658b6df3bad1163" title="&quot;key&quot;: [[..], [..], [..]] of a 3x3 matrix in row order" alt="" coords="318,462,471,507"/>
+<area shape="poly" id="edge28_Node000003_Node000021" title=" " alt="" coords="230,599,246,587,261,569,269,552,278,535,294,517,307,511,303,515,298,521,282,538,274,555,266,572,250,591,234,602"/>
+<area shape="rect" id="Node000023" href="$classout_1_1ulm_1_1JsonObject.html#a567845a1bab0fe6967bd6087f1482811" title="&quot;key&quot;: value, read back as the same double" alt="" coords="318,532,471,576"/>
+<area shape="poly" id="edge31_Node000003_Node000023" title=" " alt="" coords="247,599,310,580,306,583,250,603"/>
+<area shape="rect" id="Node000024" href="$classmolsys_1_1Box.html#a281db8690ac79474b64431301151639c" title=" " alt="" coords="296,840,493,868"/>
+<area shape="poly" id="edge36_Node000003_Node000024" title=" " alt="" coords="185,643,202,685,224,734,256,784,276,807,298,827,304,833,299,833,294,831,272,811,252,787,220,736,197,687,185,649"/>
+<area shape="rect" id="Node000025" href="$classlinalg_1_1Vector3D.html#a954e7f8857ca38d55d96a42ab5c931d2" title=" " alt="" coords="296,892,493,936"/>
+<area shape="poly" id="edge37_Node000003_Node000025" title=" " alt="" coords="183,643,197,693,219,756,252,821,273,851,298,878,302,883,297,883,294,881,269,854,247,824,214,758,192,695,182,649"/>
+<area shape="rect" id="Node000026" href="$namespacelinalg.html#a44fa67dcb94211f848537d95c215a4e5" title=" " alt="" coords="330,960,459,988"/>
+<area shape="poly" id="edge39_Node000003_Node000026" title=" " alt="" coords="180,644,190,706,208,788,223,831,242,873,267,913,298,947,318,962,313,961,294,951,263,916,238,876,218,833,203,789,184,707,179,649"/>
+<area shape="rect" id="Node000027" href="$classmolsys_1_1Box.html#a5aaa4c256f62797d4d4a373c34fe8129" title=" " alt="" coords="298,1012,491,1056"/>
+<area shape="poly" id="edge40_Node000003_Node000027" title=" " alt="" coords="180,644,187,714,204,808,219,859,239,909,265,956,298,998,302,1003,296,1002,294,1001,260,959,234,911,214,860,199,809,182,715,178,649"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="703,53,760,54,755,57,705,58"/>
+<area shape="rect" id="Node000006" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="1020,42,1184,69"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="972,53,1007,54,1002,57,974,58"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="413,236,484,154,540,95,561,84,557,87,543,99,488,157,418,239"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="415,236,469,187,503,161,540,138,624,113,761,80,757,84,625,118,542,143,506,165,472,191,419,239"/>
+<area shape="rect" id="Node000008" href="$classout_1_1ulm_1_1JsonObject.html#a11913fb794e8f30bef5f2030f6db947d" title="&quot;key.&quot;: {&quot;ndarray&quot;: [shape, dtype, offset]} of a stored array" alt="" coords="557,204,709,248"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="464,248,544,238,539,241,467,253"/>
+<area shape="rect" id="Node000010" href="$classout_1_1ulm_1_1JsonObject.html#a6c24cfeb14117a2ded750ec0b06bae1a" title="&quot;key&quot;: [true, false, ...]" alt="" coords="557,273,709,318"/>
+<area shape="poly" id="edge11_Node000007_Node000010" title=" " alt="" coords="464,269,544,281,539,283,466,273"/>
+<area shape="poly" id="edge13_Node000007_Node000011" title=" " alt="" coords="414,281,470,338,505,370,543,397,552,404,547,405,540,402,502,374,466,342,415,286"/>
+<area shape="poly" id="edge15_Node000007_Node000012" title=" " alt="" coords="441,281,542,328,559,336,553,337,540,333,442,286"/>
+<area shape="rect" id="Node000013" href="$namespaceout.html#a8d58435eeb8c80740a922b859848f43a" title="atomic number of an atom for trajectory files, 0 for atoms without an element (dummy and virtual atom..." alt="" coords="559,152,707,180"/>
+<area shape="poly" id="edge17_Node000007_Node000013" title=" " alt="" coords="437,236,540,189,562,183,558,187,542,194,441,240"/>
+<area shape="rect" id="Node000009" href="$classout_1_1ulm_1_1JsonObject.html#ae227158a7a070e17d700ff81f593ce15" title="store the value formatted in _value as member key" alt="" coords="796,412,948,456"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="704,246,726,259,765,291,799,328,852,399,846,398,795,331,761,295,723,263,705,252"/>
+<area shape="poly" id="edge12_Node000010_Node000009" title=" " alt="" coords="699,316,726,328,783,363,834,402,829,402,780,368,723,332,700,321"/>
+<area shape="poly" id="edge14_Node000011_Node000009" title=" " alt="" coords="708,432,783,433,778,435,710,437"/>
+<area shape="poly" id="edge16_Node000012_Node000009" title=" " alt="" coords="709,384,784,407,779,409,710,389"/>
+<area shape="rect" id="Node000014" href="$namespaceutilities.html#afb2cdc567e8c22ea1ead02ac364db1d0" title="returns a copy of a string all lower case" alt="" coords="791,152,954,180"/>
+<area shape="poly" id="edge18_Node000013_Node000014" title=" " alt="" coords="706,164,778,165,773,167,708,169"/>
+<area shape="rect" id="Node000016" href="$classout_1_1Output.html#a418a1533d2544561be6b9c39fd214033" title="whether the output file is currently open" alt="" coords="556,828,710,856"/>
+<area shape="poly" id="edge20_Node000015_Node000016" title=" " alt="" coords="465,806,548,824,543,825,466,811"/>
+<area shape="rect" id="Node000017" href="$classout_1_1Output.html#a5348c9ca882240c2d0f0ed75fc57737b" title="get filename" alt="" coords="541,776,725,804"/>
+<area shape="poly" id="edge21_Node000015_Node000017" title=" " alt="" coords="465,790,529,791,523,793,466,796"/>
+<area shape="poly" id="edge24_Node000018_Node000019" title=" " alt="" coords="471,637,544,654,539,656,472,642"/>
+<area shape="poly" id="edge25_Node000019_Node000009" title=" " alt="" coords="694,649,723,631,763,592,799,549,850,471,854,468,803,552,767,596,726,635,697,654"/>
+<area shape="poly" id="edge26_Node000019_Node000020" title=" " alt="" coords="709,681,771,690,766,691,710,686"/>
+<area shape="poly" id="edge29_Node000021_Node000009" title=" " alt="" coords="470,483,591,479,724,466,783,457,779,459,725,471,591,484,472,488"/>
+<area shape="rect" id="Node000022" href="$classout_1_1ulm_1_1JsonObject.html#a8cff1cf83eb46eb14d7997e26193d504" title="a double as Python&#39;s json module reads it, also NaN and inf" alt="" coords="557,532,709,576"/>
+<area shape="poly" id="edge30_Node000021_Node000022" title=" " alt="" coords="471,504,545,527,540,529,472,510"/>
+<area shape="poly" id="edge32_Node000023_Node000009" title=" " alt="" coords="471,573,542,586,635,602,675,601,724,586,763,563,797,533,826,499,848,472,852,468,830,503,801,536,766,567,726,591,676,606,635,607,541,591,472,578"/>
+<area shape="poly" id="edge33_Node000023_Node000022" title=" " alt="" coords="470,552,544,553,539,555,472,557"/>
+</map>

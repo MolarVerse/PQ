@@ -1,0 +1,7 @@
+<map id="utilities::detail::SigintRelease" name="utilities::detail::SigintRelease">
+<area shape="rect" id="Node000001" title="hands SIGINT to Python while it starts and gives it back to PQ" alt="" coords="5,151,153,307"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="7,5,45,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="23,75,30,126,32,134,27,135,25,127,23,80"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="102,5,164,78"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="124,75,109,136,104,134,121,80"/>
+</map>

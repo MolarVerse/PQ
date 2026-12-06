@@ -108,9 +108,9 @@ Inheritance diagram for input::topology::BondSection:</div>
 <div class="dyncontent">
 <div class="center"><img src="classinput_1_1topology_1_1BondSection__inherit__graph.png" border="0" usemap="#ainput_1_1topology_1_1BondSection_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="ainput_1_1topology_1_1BondSection_inherit__map" id="ainput_1_1topology_1_1BondSection_inherit__map">
-<area shape="rect" title="reads bond section of topology file" alt="" coords="5,277,202,394"/>
-<area shape="rect" href="classinput_1_1topology_1_1TopologySection.html" title="base class for reading topology file sections" alt="" coords="17,5,190,229"/>
-<area shape="poly" title=" " alt="" coords="105,241,106,278,101,276,103,246"/>
+<area shape="rect" title="reads bond section of topology file" alt="" coords="5,254,202,371"/>
+<area shape="rect" href="classinput_1_1topology_1_1TopologySection.html" title="base class for reading topology file sections" alt="" coords="17,5,190,206"/>
+<area shape="poly" title=" " alt="" coords="105,219,106,255,101,254,103,223"/>
 </map>
 </div>
 <div class="dynheader">
@@ -118,11 +118,11 @@ Collaboration diagram for input::topology::BondSection:</div>
 <div class="dyncontent">
 <div class="center"><img src="classinput_1_1topology_1_1BondSection__coll__graph.png" border="0" usemap="#ainput_1_1topology_1_1BondSection_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="ainput_1_1topology_1_1BondSection_coll__map" id="ainput_1_1topology_1_1BondSection_coll__map">
-<area shape="rect" title="reads bond section of topology file" alt="" coords="5,944,202,1061"/>
-<area shape="rect" href="classinput_1_1topology_1_1TopologySection.html" title="base class for reading topology file sections" alt="" coords="17,671,190,895"/>
-<area shape="poly" title=" " alt="" coords="105,907,106,945,101,944,103,912"/>
+<area shape="rect" title="reads bond section of topology file" alt="" coords="5,922,202,1039"/>
+<area shape="rect" href="classinput_1_1topology_1_1TopologySection.html" title="base class for reading topology file sections" alt="" coords="17,671,190,872"/>
+<area shape="poly" title=" " alt="" coords="105,885,106,922,101,921,103,889"/>
 <area shape="rect" title=" " alt="" coords="57,526,150,598"/>
-<area shape="poly" title=" " alt="" coords="104,595,106,655,101,655,103,601"/>
+<area shape="poly" title=" " alt="" coords="104,596,106,654,101,654,103,601"/>
 <area shape="rect" title=" " alt="" coords="36,387,171,477"/>
 <area shape="poly" title=" " alt="" coords="104,489,106,526,101,526,103,494"/>
 <area shape="rect" title=" " alt="" coords="39,249,168,338"/>
@@ -136,23 +136,18 @@ Collaboration diagram for input::topology::BondSection:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a90af8e4d92430853256dd50ec38c6b34" id="r_a90af8e4d92430853256dd50ec38c6b34"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a90af8e4d92430853256dd50ec38c6b34">processSection</a> (std::vector&lt; std::string &gt; &amp;lineElements, <a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;<a class="el" href="namespaceengine.html">engine</a>, size_t lineNumber) override</td></tr>
-<tr class="memdesc:a90af8e4d92430853256dd50ec38c6b34"><td class="mdescLeft">&#160;</td><td class="mdescRight">processes the bond section of the topology file  <br /></td></tr>
+<tr class="memitem:ac6c0dc085aa5a6e663cc5bf70c435e53" id="r_ac6c0dc085aa5a6e663cc5bf70c435e53"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6c0dc085aa5a6e663cc5bf70c435e53">processSection</a> (std::vector&lt; std::string &gt; &amp;lineElements, size_t lineNumber, <a class="el" href="structinput_1_1topology_1_1TopologyProcessData.html">TopologyProcessData</a> &amp;processData) override</td></tr>
+<tr class="memdesc:ac6c0dc085aa5a6e663cc5bf70c435e53"><td class="mdescLeft">&#160;</td><td class="mdescRight">processes the bond section of the topology file  <br /></td></tr>
 <tr class="memitem:a80c7efa4bfcef161f91b91409468e2df" id="r_a80c7efa4bfcef161f91b91409468e2df"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80c7efa4bfcef161f91b91409468e2df">keyword</a> () override</td></tr>
 <tr class="memdesc:a80c7efa4bfcef161f91b91409468e2df"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns the keyword of the bond section  <br /></td></tr>
 <tr class="memitem:a85cdce4981826448b42e00f838d83ad9" id="r_a85cdce4981826448b42e00f838d83ad9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85cdce4981826448b42e00f838d83ad9">endedNormally</a> (bool endedNormal, size_t lineNumber) const override</td></tr>
 <tr class="memdesc:a85cdce4981826448b42e00f838d83ad9"><td class="mdescLeft">&#160;</td><td class="mdescRight">checks if bond sections ends normally  <br /></td></tr>
 <tr class="inherit_header pub_methods_classinput_1_1topology_1_1TopologySection"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classinput_1_1topology_1_1TopologySection')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classinput_1_1topology_1_1TopologySection.html">input::topology::TopologySection</a></td></tr>
 <tr class="memitem:a80199fc98f1d12ac6f94ad7b04ab9425 inherit pub_methods_classinput_1_1topology_1_1TopologySection" id="r_a80199fc98f1d12ac6f94ad7b04ab9425"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1topology_1_1TopologySection.html#a80199fc98f1d12ac6f94ad7b04ab9425">~TopologySection</a> ()=default</td></tr>
-<tr class="memitem:af58a649212f8e5554fdb6557376a3608 inherit pub_methods_classinput_1_1topology_1_1TopologySection" id="r_af58a649212f8e5554fdb6557376a3608"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1topology_1_1TopologySection.html#af58a649212f8e5554fdb6557376a3608">process</a> (std::vector&lt; std::string &gt; &amp;, <a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;, size_t &amp;)</td></tr>
-<tr class="memdesc:af58a649212f8e5554fdb6557376a3608 inherit pub_methods_classinput_1_1topology_1_1TopologySection"><td class="mdescLeft">&#160;</td><td class="mdescRight">general process function for topology sections  <br /></td></tr>
+<tr class="memitem:a8454347e99d581d3b4db0a2d0ca883f8 inherit pub_methods_classinput_1_1topology_1_1TopologySection" id="r_a8454347e99d581d3b4db0a2d0ca883f8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1topology_1_1TopologySection.html#a8454347e99d581d3b4db0a2d0ca883f8">process</a> (std::vector&lt; std::string &gt; &amp;lineElements, size_t &amp;lineNumber, <a class="el" href="structinput_1_1topology_1_1TopologyProcessData.html">TopologyProcessData</a> &amp;processData)</td></tr>
+<tr class="memdesc:a8454347e99d581d3b4db0a2d0ca883f8 inherit pub_methods_classinput_1_1topology_1_1TopologySection"><td class="mdescLeft">&#160;</td><td class="mdescRight">general process function for topology sections  <br /></td></tr>
 <tr class="memitem:ab960d42cc5e81ebf815919f3be856b37 inherit pub_methods_classinput_1_1topology_1_1TopologySection" id="r_ab960d42cc5e81ebf815919f3be856b37"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1topology_1_1TopologySection.html#ab960d42cc5e81ebf815919f3be856b37">setFp</a> (std::ifstream *file)</td></tr>
 <tr class="memdesc:ab960d42cc5e81ebf815919f3be856b37 inherit pub_methods_classinput_1_1topology_1_1TopologySection"><td class="mdescLeft">&#160;</td><td class="mdescRight">set file pointer  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
-Additional Inherited Members</h2></td></tr>
-<tr class="inherit_header pro_methods_classinput_1_1topology_1_1TopologySection"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classinput_1_1topology_1_1TopologySection')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classinput_1_1topology_1_1TopologySection.html">input::topology::TopologySection</a></td></tr>
-<tr class="memitem:afe8724c428c1f4fc87c3cb8ad1bf6170 inherit pro_methods_classinput_1_1topology_1_1TopologySection" id="r_afe8724c428c1f4fc87c3cb8ad1bf6170"><td class="memItemLeft" align="right" valign="top">std::ifstream *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1topology_1_1TopologySection.html#afe8724c428c1f4fc87c3cb8ad1bf6170">_getFilePointer</a> () const</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>reads bond section of topology file </p>
@@ -243,8 +238,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a90af8e4d92430853256dd50ec38c6b34" name="a90af8e4d92430853256dd50ec38c6b34"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a90af8e4d92430853256dd50ec38c6b34">&#9670;&#160;</a></span>processSection()</h2>
+<a id="ac6c0dc085aa5a6e663cc5bf70c435e53" name="ac6c0dc085aa5a6e663cc5bf70c435e53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6c0dc085aa5a6e663cc5bf70c435e53">&#9670;&#160;</a></span>processSection()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -260,12 +255,12 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>, </td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>lineNumber</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>lineNumber</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structinput_1_1topology_1_1TopologyProcessData.html">TopologyProcessData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -285,8 +280,8 @@ Here is the caller graph for this function:</div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">lineElements</td><td></td></tr>
-    <tr><td class="paramname">engine</td><td></td></tr>
-    <tr><td class="paramname">lineNumber</td><td>the line number in the topology file being processed</td></tr>
+    <tr><td class="paramname">lineNumber</td><td>the line number in the topology file being processed </td></tr>
+    <tr><td class="paramname">data</td><td>Reference to the <a class="el" href="structinput_1_1topology_1_1TopologyProcessData.html">TopologyProcessData</a> object that holds the simulation box, constraints, and force field information.</td></tr>
   </table>
   </dd>
 </dl>
@@ -299,12 +294,12 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p>Implements <a class="el" href="classinput_1_1topology_1_1TopologySection.html#a7822a49947632c180f9e37b8ee62f1bd">input::topology::TopologySection</a>.</p>
+<p>Implements <a class="el" href="classinput_1_1topology_1_1TopologySection.html#ab9986dc14d12937547f1418606dcdaa6">input::topology::TopologySection</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="classinput_1_1topology_1_1BondSection_a90af8e4d92430853256dd50ec38c6b34_icgraph.png" border="0" usemap="#aclassinput_1_1topology_1_1BondSection_a90af8e4d92430853256dd50ec38c6b34_icgraph" loading="lazy" alt=""/></div>
-<map name="aclassinput_1_1topology_1_1BondSection_a90af8e4d92430853256dd50ec38c6b34_icgraph" id="aclassinput_1_1topology_1_1BondSection_a90af8e4d92430853256dd50ec38c6b34_icgraph">
+<div class="center"><img src="classinput_1_1topology_1_1BondSection_ac6c0dc085aa5a6e663cc5bf70c435e53_icgraph.png" border="0" usemap="#aclassinput_1_1topology_1_1BondSection_ac6c0dc085aa5a6e663cc5bf70c435e53_icgraph" loading="lazy" alt=""/></div>
+<map name="aclassinput_1_1topology_1_1BondSection_ac6c0dc085aa5a6e663cc5bf70c435e53_icgraph" id="aclassinput_1_1topology_1_1BondSection_ac6c0dc085aa5a6e663cc5bf70c435e53_icgraph">
 <area shape="rect" title="processes the bond section of the topology file" alt="" coords="122,5,329,50"/>
 <area shape="rect" href="testBondSection_8cpp.html#a475c587e3bdf71ca78427d4d0d7e9fa7" title="test bond section processing one line" alt="" coords="5,14,74,42"/>
 <area shape="poly" title=" " alt="" coords="103,28,74,30,74,25,108,27"/>

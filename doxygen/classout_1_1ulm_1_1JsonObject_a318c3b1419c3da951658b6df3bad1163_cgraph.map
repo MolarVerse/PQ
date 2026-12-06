@@ -1,0 +1,7 @@
+<map id="out::ulm::JsonObject::addMatrix" name="out::ulm::JsonObject::addMatrix">
+<area shape="rect" id="Node000001" title="&quot;key&quot;: [[..], [..], [..]] of a 3x3 matrix in row order" alt="" coords="5,40,158,85"/>
+<area shape="rect" id="Node000002" href="$classout_1_1ulm_1_1JsonObject.html#ae227158a7a070e17d700ff81f593ce15" title="store the value formatted in _value as member key" alt="" coords="206,5,358,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,47,193,43,188,44,159,52"/>
+<area shape="rect" id="Node000003" href="$classout_1_1ulm_1_1JsonObject.html#a8cff1cf83eb46eb14d7997e26193d504" title="a double as Python&#39;s json module reads it, also NaN and inf" alt="" coords="206,75,358,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="158,73,193,81,188,81,158,78"/>
+</map>

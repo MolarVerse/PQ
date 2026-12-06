@@ -1,0 +1,9 @@
+<map id="out::hdf5::Series::append" name="out::hdf5::Series::append">
+<area shape="rect" id="Node000001" title="append one frame" alt="" coords="5,49,141,94"/>
+<area shape="rect" id="Node000002" href="$namespaceout_1_1hdf5.html#ad4409cf62840afecf15cf69f011c8f7e" title="throw if an HDF5 call returned an error status" alt="" coords="212,5,338,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,51,206,36,202,39,142,56"/>
+<area shape="rect" id="Node000003" href="$classout_1_1hdf5_1_1Handle.html#a98f299139d38c28b928b3a62dac058bc" title="the HDF5 identifier" alt="" coords="194,57,356,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="141,69,181,70,176,72,142,74"/>
+<area shape="rect" id="Node000004" href="$namespaceout_1_1hdf5.html#a0a45141b20db0ec708d827b2e5271388" title="HDF5 memory type of a C++ value type." alt="" coords="189,109,361,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="141,86,207,104,201,106,141,91"/>
+</map>

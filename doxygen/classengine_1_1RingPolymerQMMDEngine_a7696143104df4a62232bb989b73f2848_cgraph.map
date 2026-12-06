@@ -1,25 +1,21 @@
 <map id="engine::RingPolymerQMMDEngine::applyManostat" name="engine::RingPolymerQMMDEngine::applyManostat">
-<area shape="rect" id="Node000001" title="apply manostat" alt="" coords="5,279,250,323"/>
-<area shape="rect" id="Node000002" href="$classmanostat_1_1Manostat.html#a0f1386ec13dba9b36d9bd3a673cc60fb" title="apply dummy manostat for NVT ensemble" alt="" coords="351,188,503,233"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,276,297,242,338,233,333,235,298,248,196,281"/>
-<area shape="rect" id="Node000010" href="$classengine_1_1MDEngine.html#a8c76de7c312956d2a699baa52180cef4" title="get the reference to the manostat" alt="" coords="312,256,542,284"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="249,286,300,283,295,284,251,291"/>
-<area shape="rect" id="Node000011" href="$classengine_1_1RingPolymerEngine.html#a340c33f61cef81deb6c00a3139bfbd2d" title=" " alt="" coords="327,308,527,353"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="250,310,314,318,308,320,250,316"/>
-<area shape="rect" id="Node000012" href="$classengine_1_1RingPolymerEngine.html#ab051dad3853b3f97de92fb03345616c2" title=" " alt="" coords="298,377,556,422"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="185,321,299,362,324,373,319,372,297,368,185,327"/>
-<area shape="rect" id="Node000003" href="$classmanostat_1_1Manostat.html#ad03221aa6625c515931163498675f6b3" title="calculate the pressure of the system" alt="" coords="604,144,756,189"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="503,195,591,181,586,183,504,200"/>
-<area shape="rect" id="Node000008" href="$globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="628,242,733,270"/>
-<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="503,221,615,243,610,244,503,227"/>
-<area shape="rect" id="Node000004" href="$classmolsys_1_1SimulationBox.html#a024f25e2a19f79d770c79b22ceaa7a4a" title="get the Box/Cell" alt="" coords="811,5,983,50"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="702,141,747,101,803,60,811,58,816,56,806,65,750,105,705,146"/>
-<area shape="rect" id="Node000005" href="$classsettings_1_1GeneralSettings.html#a6cc89b6cb02cd4b30a0c8c260554ca41" title="get the virial type" alt="" coords="804,75,990,119"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="751,141,813,124,808,126,753,146"/>
-<area shape="rect" id="Node000006" href="$classmolsys_1_1SimulationBox.html#a4fe67e39dfffe686c2825d3acaeb467c" title="calculates the volume" alt="" coords="811,144,983,189"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="756,164,799,166,793,167,757,169"/>
-<area shape="rect" id="Node000007" href="$config_2enums_2manostat_8cpp.html#a5fd9e28e7868b07d8deb9ee7ebfc47be" title="checks if a specific axis is fixed in the given FixedAxis bitmask" alt="" coords="850,212,944,240"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="757,185,805,198,837,209,832,209,804,204,757,190"/>
-<area shape="rect" id="Node000009" href="$classSingleton.html#ada1f0cd0944b6ca12d57d127666bae85" title=" " alt="" coords="808,264,986,309"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="733,260,796,271,790,272,733,266"/>
+<area shape="rect" id="Node000001" title="apply manostat" alt="" coords="5,165,250,210"/>
+<area shape="rect" id="Node000002" href="$classengine_1_1MDEngine.html#a2c3d95a6bc43eb91b25a3661d3f9de4b" title="get the reference to the kinetics" alt="" coords="353,5,500,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,163,214,111,254,84,297,60,341,45,336,48,299,65,257,88,218,116,155,167"/>
+<area shape="rect" id="Node000003" href="$classmanostat_1_1Manostat.html#afa50720b5ca4987686fff5cb84a9f26f" title="apply dummy manostat for NVT ensemble" alt="" coords="351,75,503,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,162,297,129,338,119,334,122,298,134,196,167"/>
+<area shape="rect" id="Node000007" href="$classengine_1_1MDEngine.html#a8c76de7c312956d2a699baa52180cef4" title="get the reference to the manostat" alt="" coords="312,143,542,171"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="249,173,300,169,295,171,251,178"/>
+<area shape="rect" id="Node000008" href="$classengine_1_1RingPolymerEngine.html#a340c33f61cef81deb6c00a3139bfbd2d" title=" " alt="" coords="327,195,527,239"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="250,197,314,205,308,207,250,202"/>
+<area shape="rect" id="Node000009" href="$classengine_1_1RingPolymerEngine.html#ab051dad3853b3f97de92fb03345616c2" title=" " alt="" coords="298,264,556,309"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="185,208,299,249,324,259,319,259,297,254,185,213"/>
+<area shape="rect" id="Node000010" href="$classengine_1_1Engine.html#a898232c118e972e1f7bcbaeaa08c348b" title="get the reference to the settings" alt="" coords="327,332,526,360"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="151,208,215,265,255,294,299,319,316,328,310,327,297,323,252,299,211,269,150,213"/>
+<area shape="rect" id="Node000004" href="$classmanostat_1_1Manostat.html#ad03221aa6625c515931163498675f6b3" title="calculate the pressure of the system" alt="" coords="604,45,756,90"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="503,86,591,77,586,79,504,91"/>
+<area shape="rect" id="Node000005" href="$globalTimer_8hpp.html#a24fe7da9abc65972d66eeba355c5469c" title="Scoped timer for a specific section of code." alt="" coords="628,114,733,142"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="503,104,615,119,610,120,504,109"/>
+<area shape="rect" id="Node000006" href="$classSingleton.html#a86393ca65e5b91227f2b2491dcf7c653" title=" " alt="" coords="804,105,982,150"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="733,125,791,127,786,128,734,130"/>
 </map>

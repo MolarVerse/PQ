@@ -102,7 +102,7 @@ $(function(){initNavTree('namespaceff.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:AngleForceField" id="r_AngleForceField"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classff_1_1AngleForceField.html">AngleForceField</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classff_1_1BondForceField.html" title="BondForceField inherits from Bond.">BondForceField</a> inherits from Bond.  <a href="classff_1_1AngleForceField.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classff_1_1AngleForceField.html" title="AngleForceField inherits from Angle.">AngleForceField</a> inherits from <a class="el" href="unit__types_8hpp.html#ac4b24ee7d3b0e14f59e14796aeba8e30">Angle</a>.  <a href="classff_1_1AngleForceField.html#details">More...</a><br /></td></tr>
 <tr class="memitem:AngleType" id="r_AngleType"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classff_1_1AngleType.html">AngleType</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">represents an angle type  <a href="classff_1_1AngleType.html#details">More...</a><br /></td></tr>
 <tr class="memitem:BondForceField" id="r_BondForceField"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classff_1_1BondForceField.html">BondForceField</a></td></tr>
@@ -116,6 +116,7 @@ Classes</h2></td></tr>
 <tr class="memitem:ForceField" id="r_ForceField"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classff_1_1ForceField.html">ForceField</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">force field object containing all force field information  <a href="classff_1_1ForceField.html#details">More...</a><br /></td></tr>
 <tr class="memitem:JCouplingForceField" id="r_JCouplingForceField"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classff_1_1JCouplingForceField.html">JCouplingForceField</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents a J-coupling interaction between four atoms.  <a href="classff_1_1JCouplingForceField.html#details">More...</a><br /></td></tr>
 <tr class="memitem:JCouplingType" id="r_JCouplingType"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classff_1_1JCouplingType.html">JCouplingType</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">represents a j coupling type  <a href="classff_1_1JCouplingType.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
@@ -129,12 +130,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:aa20bb466b4c06a4a10fd3872d6c9991e"><td class="mdescLeft">&#160;</td><td class="mdescRight">operator overload for the comparison of two <a class="el" href="classff_1_1DihedralType.html" title="represents a dihedral type">DihedralType</a> objects  <br /></td></tr>
 <tr class="memitem:a973bb60b24178a9c8892db907b90db5f" id="r_a973bb60b24178a9c8892db907b90db5f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a973bb60b24178a9c8892db907b90db5f">operator==</a> (const <a class="el" href="classff_1_1JCouplingType.html">JCouplingType</a> &amp;self, const <a class="el" href="classff_1_1JCouplingType.html">JCouplingType</a> &amp;other)</td></tr>
 <tr class="memdesc:a973bb60b24178a9c8892db907b90db5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">operator overload for the comparison of two <a class="el" href="classff_1_1JCouplingType.html" title="represents a j coupling type">JCouplingType</a> objects  <br /></td></tr>
-<tr class="memitem:aae34fa693ba30e17b8eb5b4820a9a615" id="r_aae34fa693ba30e17b8eb5b4820a9a615"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:aae34fa693ba30e17b8eb5b4820a9a615 template"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae34fa693ba30e17b8eb5b4820a9a615">correctLinker</a> (const <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &amp;coulombPotential, <a class="el" href="classpot_1_1NonCoulombPotential.html">pot::NonCoulombPotential</a> &amp;nonCoulombPotential, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;<a class="el" href="namespacephysicalData.html">physicalData</a>, const <a class="el" href="classmolsys_1_1Molecule.html">molsys::Molecule</a> *molecule_i, const <a class="el" href="classmolsys_1_1Molecule.html">molsys::Molecule</a> *molecule_j, <a class="el" href="strongTypes_8hpp.html#ad68c7c0ae6000b08c9cd42d979a8d9ef">AtomIndex</a> atomIndex1, <a class="el" href="strongTypes_8hpp.html#ad68c7c0ae6000b08c9cd42d979a8d9ef">AtomIndex</a> atomIndex2, double distance)</td></tr>
+<tr class="memitem:a80ef19b966c9cf4bb4f615953fb72bb0" id="r_a80ef19b966c9cf4bb4f615953fb72bb0"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a80ef19b966c9cf4bb4f615953fb72bb0 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="unit__types_8hpp.html#ac30444188f7f52175242e8a1010dce2a">Force</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80ef19b966c9cf4bb4f615953fb72bb0">correctLinker</a> (const <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &amp;coulombPotential, <a class="el" href="classpot_1_1NonCoulombPotential.html">pot::NonCoulombPotential</a> &amp;nonCoulombPotential, <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;<a class="el" href="namespacephysicalData.html">physicalData</a>, const <a class="el" href="classmolsys_1_1Molecule.html">molsys::Molecule</a> *molecule_i, const <a class="el" href="classmolsys_1_1Molecule.html">molsys::Molecule</a> *molecule_j, <a class="el" href="strongTypes_8hpp.html#ad68c7c0ae6000b08c9cd42d979a8d9ef">AtomIndex</a> atomIndex1, <a class="el" href="strongTypes_8hpp.html#ad68c7c0ae6000b08c9cd42d979a8d9ef">AtomIndex</a> atomIndex2, const <a class="el" href="unit__types_8hpp.html#ae9125e75954147792418e3e4f1cf4f59">Distance</a> &amp;distance, double scale14Coulomb, double scale14VDW)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="aae34fa693ba30e17b8eb5b4820a9a615" name="aae34fa693ba30e17b8eb5b4820a9a615"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aae34fa693ba30e17b8eb5b4820a9a615">&#9670;&#160;</a></span>correctLinker()</h2>
+<a id="a80ef19b966c9cf4bb4f615953fb72bb0" name="a80ef19b966c9cf4bb4f615953fb72bb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80ef19b966c9cf4bb4f615953fb72bb0">&#9670;&#160;</a></span>correctLinker()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -142,7 +143,7 @@ Functions</h2></td></tr>
 template&lt;typename T&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">double ff::correctLinker </td>
+          <td class="memname"><a class="el" href="unit__types_8hpp.html#ac30444188f7f52175242e8a1010dce2a">Force</a> ff::correctLinker </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="classpot_1_1CoulombPotential.html">pot::CoulombPotential</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>coulombPotential</em></span>, </td>
         </tr>
@@ -179,21 +180,31 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>distance</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="unit__types_8hpp.html#ae9125e75954147792418e3e4f1cf4f59">Distance</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>distance</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>scale14Coulomb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>scale14VDW</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="namespaceff_aae34fa693ba30e17b8eb5b4820a9a615_icgraph.png" border="0" usemap="#anamespaceff_aae34fa693ba30e17b8eb5b4820a9a615_icgraph" loading="lazy" alt=""/></div>
-<map name="anamespaceff_aae34fa693ba30e17b8eb5b4820a9a615_icgraph" id="anamespaceff_aae34fa693ba30e17b8eb5b4820a9a615_icgraph">
+<div class="center"><img src="namespaceff_a80ef19b966c9cf4bb4f615953fb72bb0_icgraph.png" border="0" usemap="#anamespaceff_a80ef19b966c9cf4bb4f615953fb72bb0_icgraph" loading="lazy" alt=""/></div>
+<map name="anamespaceff_a80ef19b966c9cf4bb4f615953fb72bb0_icgraph" id="anamespaceff_a80ef19b966c9cf4bb4f615953fb72bb0_icgraph">
 <area shape="rect" title=" " alt="" coords="254,118,376,146"/>
-<area shape="rect" href="classff_1_1AngleForceField.html#a38f710829cde3079301368cfb557740c" title="calculate energy and forces for a single alpha" alt="" coords="5,5,206,50"/>
+<area shape="rect" href="classff_1_1AngleForceField.html#ab0aed0a5cafa47353543332c6bcde564" title="calculate energy and forces for a single alpha" alt="" coords="5,5,206,50"/>
 <area shape="poly" title=" " alt="" coords="279,109,245,87,204,65,179,53,178,48,207,60,248,83,285,108"/>
-<area shape="rect" href="classff_1_1BondForceField.html#a741bede2c27d69eb5aae3fbb2a329c6a" title="calculate energy and forces for a single bond" alt="" coords="5,75,206,119"/>
+<area shape="rect" href="classff_1_1BondForceField.html#a411433f57bf6ac21a0ffdaf66f783b94" title="calculate energy and forces for a single bond" alt="" coords="5,75,206,119"/>
 <area shape="poly" title=" " alt="" coords="236,120,206,116,206,111,241,118"/>
-<area shape="rect" href="classff_1_1DihedralForceField.html#a1b979729ea8e30353ad856749572fe6b" title="calculate energy and forces for a single dihedral" alt="" coords="5,144,206,189"/>
+<area shape="rect" href="classff_1_1DihedralForceField.html#adc9c2f9381c8bdeeaf5468bcbe8b7551" title="calculate energy and forces for a single dihedral" alt="" coords="5,144,206,189"/>
 <area shape="poly" title=" " alt="" coords="236,145,207,152,205,147,241,143"/>
 <area shape="rect" href="testForceField_8cpp.html#a975ce5a42fe354c58f79212db423799a" title="test correctLinker" alt="" coords="71,212,140,240"/>
 <area shape="poly" title=" " alt="" coords="286,154,248,181,207,203,173,215,141,223,140,218,172,210,205,199,246,177,281,156"/>

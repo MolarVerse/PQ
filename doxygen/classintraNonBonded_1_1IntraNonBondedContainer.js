@@ -1,8 +1,8 @@
 var classintraNonBonded_1_1IntraNonBondedContainer =
 [
-    [ "IntraNonBondedContainer", "classintraNonBonded_1_1IntraNonBondedContainer.html#a71d0f10dadf91b59e70df6823ee2fc55", null ],
-    [ "getAtomIndices", "classintraNonBonded_1_1IntraNonBondedContainer.html#a9450c5b54efe87663fd479f148af215b", null ],
+    [ "IntraNonBondedContainer", "classintraNonBonded_1_1IntraNonBondedContainer.html#a3651b6623c40e0740b0d84119a84287d", null ],
     [ "getMolType", "classintraNonBonded_1_1IntraNonBondedContainer.html#a4fc6022e95913a225b6b472d79657188", null ],
-    [ "_atomIndices", "classintraNonBonded_1_1IntraNonBondedContainer.html#a6c261a283d0ebe9d95826f47ee001fd1", null ],
-    [ "_molType", "classintraNonBonded_1_1IntraNonBondedContainer.html#a346d67275fb5b2b2d6f3eae1ae315d5f", null ]
+    [ "getPartners", "classintraNonBonded_1_1IntraNonBondedContainer.html#ac83c9c472dc7f00b57dc1a32f07f5105", null ],
+    [ "_molType", "classintraNonBonded_1_1IntraNonBondedContainer.html#a346d67275fb5b2b2d6f3eae1ae315d5f", null ],
+    [ "_partners", "classintraNonBonded_1_1IntraNonBondedContainer.html#a25481b1150aeba7063c5c7661535425c", null ]
 ];

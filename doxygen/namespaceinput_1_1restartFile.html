@@ -105,6 +105,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the atom section of a .rst file.  <a href="classinput_1_1restartFile_1_1AtomSection.html#details">More...</a><br /></td></tr>
 <tr class="memitem:BoxSection" id="r_BoxSection"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1restartFile_1_1BoxSection.html">BoxSection</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the box section of a .rst file.  <a href="classinput_1_1restartFile_1_1BoxSection.html#details">More...</a><br /></td></tr>
+<tr class="memitem:MetaDataSection" id="r_MetaDataSection"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1restartFile_1_1MetaDataSection.html">MetaDataSection</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents the metadata section of a restart file, providing access to general settings and related information.  <a href="classinput_1_1restartFile_1_1MetaDataSection.html#details">More...</a><br /></td></tr>
 <tr class="memitem:NoseHooverSection" id="r_NoseHooverSection"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1restartFile_1_1NoseHooverSection.html">NoseHooverSection</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the Nose-Hoover section of a .rst file.  <a href="classinput_1_1restartFile_1_1NoseHooverSection.html#details">More...</a><br /></td></tr>
 <tr class="memitem:RestartFileReader" id="r_RestartFileReader"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classinput_1_1restartFile_1_1RestartFileReader.html">RestartFileReader</a></td></tr>
@@ -116,12 +118,12 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:aa44e901407c17de1d25b220d38143f95" id="r_aa44e901407c17de1d25b220d38143f95"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa44e901407c17de1d25b220d38143f95">readRestartFile</a> (<a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;<a class="el" href="namespaceengine.html">engine</a>, <a class="el" href="classNoseHooverSettings.html">NoseHooverSettings</a> &amp;noseHooverSettings)</td></tr>
-<tr class="memdesc:aa44e901407c17de1d25b220d38143f95"><td class="mdescLeft">&#160;</td><td class="mdescRight">wrapper function to construct a <a class="el" href="classinput_1_1restartFile_1_1RestartFileReader.html" title="Reads a .rst file and sets the simulation box in the engine.">RestartFileReader</a> object and call the read function  <br /></td></tr>
+<tr class="memitem:a9954d237849a8a2dd02328d2c5f8e79b" id="r_a9954d237849a8a2dd02328d2c5f8e79b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9954d237849a8a2dd02328d2c5f8e79b">readRestartFile</a> (<a class="el" href="structSettings.html">Settings</a> &amp;settings, <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;simulationBox, <a class="el" href="classout_1_1LogOutput.html">out::LogOutput</a> &amp;logOutput)</td></tr>
+<tr class="memdesc:a9954d237849a8a2dd02328d2c5f8e79b"><td class="mdescLeft">&#160;</td><td class="mdescRight">wrapper function to construct a <a class="el" href="classinput_1_1restartFile_1_1RestartFileReader.html" title="Reads a .rst file and sets the simulation box in the engine.">RestartFileReader</a> object and call the read function  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="aa44e901407c17de1d25b220d38143f95" name="aa44e901407c17de1d25b220d38143f95"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa44e901407c17de1d25b220d38143f95">&#9670;&#160;</a></span>readRestartFile()</h2>
+<a id="a9954d237849a8a2dd02328d2c5f8e79b" name="a9954d237849a8a2dd02328d2c5f8e79b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9954d237849a8a2dd02328d2c5f8e79b">&#9670;&#160;</a></span>readRestartFile()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -129,68 +131,116 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">void input::restartFile::readRestartFile </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structSettings.html">Settings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classNoseHooverSettings.html">NoseHooverSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>noseHooverSettings</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>simulationBox</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classout_1_1LogOutput.html">out::LogOutput</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>logOutput</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>wrapper function to construct a <a class="el" href="classinput_1_1restartFile_1_1RestartFileReader.html" title="Reads a .rst file and sets the simulation box in the engine.">RestartFileReader</a> object and call the read function </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">engine</td><td>Reference to the Engine object </td></tr>
-    <tr><td class="paramname">noseHooverSettings</td><td>Reference to the <a class="el" href="classNoseHooverSettings.html" title="Stores settings specific to the Nose-Hoover thermostat.">NoseHooverSettings</a> object </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="namespaceinput_1_1restartFile_aa44e901407c17de1d25b220d38143f95_cgraph.png" border="0" usemap="#anamespaceinput_1_1restartFile_aa44e901407c17de1d25b220d38143f95_cgraph" loading="lazy" alt=""/></div>
-<map name="anamespaceinput_1_1restartFile_aa44e901407c17de1d25b220d38143f95_cgraph" id="anamespaceinput_1_1restartFile_aa44e901407c17de1d25b220d38143f95_cgraph">
-<area shape="rect" title="wrapper function to construct a RestartFileReader object and call the read function" alt="" coords="5,135,134,180"/>
-<area shape="rect" href="classinput_1_1restartFile_1_1RestartFileReader.html#aad6cd58ccfec9733eec32086eccb5e6d" title="Reads a restart file and calls the process function of the corresponding section." alt="" coords="182,92,364,137"/>
-<area shape="poly" title=" " alt="" coords="133,141,169,136,164,138,135,147"/>
-<area shape="rect" href="classout_1_1StdoutOutput.html#acd46fc539215f2385239c069524ace71" title="write a message to the stdout to inform about the start of reading a file" alt="" coords="201,170,345,214"/>
-<area shape="poly" title=" " alt="" coords="134,166,188,177,183,178,134,171"/>
-<area shape="rect" href="classinput_1_1restartFile_1_1RestartFileReader.html#aa6b623548ffe77154a7eb51ed886b5ed" title="Determines which section of the .rst file the line belongs to." alt="" coords="439,5,584,67"/>
-<area shape="poly" title=" " alt="" coords="342,89,426,64,421,66,344,94"/>
-<area shape="rect" href="namespaceutilities.html#abbd684a64c3b01b9a51b4fb24c072d8c" title="Removes comments from a line." alt="" coords="412,92,611,119"/>
-<area shape="poly" title=" " alt="" coords="364,109,399,110,394,110,365,114"/>
-<area shape="rect" href="namespaceutilities.html#a23accba60faf312a7eaf6df031135304" title="Splits a string into a vector of strings at every whitespace." alt="" coords="440,144,584,171"/>
-<area shape="poly" title=" " alt="" coords="365,128,427,142,422,142,364,134"/>
-<area shape="rect" href="namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="659,14,867,58"/>
-<area shape="poly" title=" " alt="" coords="585,34,646,36,641,37,585,39"/>
-<area shape="rect" href="namespaceout.html#ae21e45a9e56a9f34636a6df12ee3e2f2" title="Message to inform about reading a file." alt="" coords="443,196,580,223"/>
-<area shape="poly" title=" " alt="" coords="346,195,430,203,425,204,346,200"/>
+<div class="center"><img src="namespaceinput_1_1restartFile_a9954d237849a8a2dd02328d2c5f8e79b_cgraph.png" border="0" usemap="#anamespaceinput_1_1restartFile_a9954d237849a8a2dd02328d2c5f8e79b_cgraph" loading="lazy" alt=""/></div>
+<map name="anamespaceinput_1_1restartFile_a9954d237849a8a2dd02328d2c5f8e79b_cgraph" id="anamespaceinput_1_1restartFile_a9954d237849a8a2dd02328d2c5f8e79b_cgraph">
+<area shape="rect" title="wrapper function to construct a RestartFileReader object and call the read function" alt="" coords="5,605,134,650"/>
+<area shape="rect" href="classFileSettings.html#ad1417ad4ac2bc04de862bb7282754a3c" title="Check if the start file name is set by the user." alt="" coords="192,400,362,444"/>
+<area shape="poly" title=" " alt="" coords="77,603,115,531,144,490,180,454,189,450,185,455,183,459,148,493,120,534,82,606"/>
+<area shape="rect" href="classinput_1_1restartFile_1_1RestartFileReader.html#ae3b0fdfbdca8025a885ecaa4b346d2a9" title="Reads a restart file and calls the process function of the corresponding section." alt="" coords="186,469,368,514"/>
+<area shape="poly" title=" " alt="" coords="103,602,230,520,228,525,107,606"/>
+<area shape="rect" href="classout_1_1LogOutput.html#a0c355f18e511c007ef9ff89a09a429a8" title="write a message to inform about starting to read a file" alt="" coords="182,720,373,748"/>
+<area shape="poly" title=" " alt="" coords="115,647,237,711,233,714,114,653"/>
+<area shape="rect" href="classout_1_1StdoutOutput.html#acd46fc539215f2385239c069524ace71" title="write a message to the stdout to inform about the start of reading a file" alt="" coords="205,772,350,816"/>
+<area shape="poly" title=" " alt="" coords="85,647,126,703,153,732,183,757,194,766,189,765,180,761,149,735,122,706,84,652"/>
+<area shape="rect" href="classinput_1_1restartFile_1_1RestartFileReader.html#a815bec74d789bdc08f3fb54164f6b432" title="writes the step information to the log file" alt="" coords="448,147,593,209"/>
+<area shape="poly" title=" " alt="" coords="358,466,371,455,390,426,398,399,399,371,396,343,393,315,394,286,401,256,419,226,437,211,434,215,423,229,406,258,399,287,399,315,401,343,404,371,403,399,394,429,375,458,362,470"/>
+<area shape="rect" href="classGeneralSettings.html#a16b7e1b6b9a71739a1f190884dc22da5" title="get the jobtype" alt="" coords="680,5,884,33"/>
+<area shape="poly" title=" " alt="" coords="359,466,371,455,385,434,395,414,403,375,402,335,394,296,387,257,385,217,394,176,404,155,419,133,443,108,471,87,534,54,600,34,667,23,663,26,602,39,536,59,474,91,447,112,423,137,409,157,399,177,390,217,392,256,400,295,407,335,409,375,400,416,390,437,375,458,362,470"/>
+<area shape="rect" href="jobtype_8cpp.html#a3d697408494a3a9e54ae201abc007d75" title="Returns true if the jobtype performs an MD simulation." alt="" coords="730,351,834,378"/>
+<area shape="poly" title=" " alt="" coords="357,466,371,455,386,431,392,408,391,360,389,336,391,313,400,290,419,269,445,252,470,240,494,234,518,233,567,244,622,269,639,284,648,302,655,320,670,336,692,347,717,357,712,357,690,352,667,340,650,323,643,304,635,287,619,273,565,249,517,238,494,239,472,245,448,256,423,273,404,293,396,314,394,336,396,360,398,409,391,434,375,458,361,470"/>
+<area shape="rect" href="classinput_1_1restartFile_1_1RestartFileReader.html#aa6b623548ffe77154a7eb51ed886b5ed" title="Determines which section of the .rst file the line belongs to." alt="" coords="448,283,593,345"/>
+<area shape="poly" title=" " alt="" coords="355,466,371,455,388,431,395,406,401,381,419,355,437,343,433,347,423,358,406,383,400,408,393,433,375,458,358,470"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#ae16dde6520118fd796cbf4145da598be" title="Get the number of atoms." alt="" coords="435,369,606,414"/>
+<area shape="poly" title=" " alt="" coords="345,466,372,454,396,439,420,423,437,418,432,421,422,428,398,443,374,459,348,471"/>
+<area shape="rect" href="classTimingsSettings.html#a68bb057ca1db3923f01f586f7c29dacf" title="check if the starting time is set" alt="" coords="422,438,619,483"/>
+<area shape="poly" title=" " alt="" coords="368,477,410,474,405,476,370,482"/>
+<area shape="rect" href="namespaceutilities.html#abbd684a64c3b01b9a51b4fb24c072d8c" title="Removes comments from a line." alt="" coords="421,507,620,534"/>
+<area shape="poly" title=" " alt="" coords="368,500,408,506,403,507,370,505"/>
+<area shape="rect" href="namespaceutilities.html#a23accba60faf312a7eaf6df031135304" title="Splits a string into a vector of strings at every whitespace." alt="" coords="448,559,593,586"/>
+<area shape="poly" title=" " alt="" coords="334,511,422,543,451,554,445,555,420,548,334,517"/>
+<area shape="rect" href="classout_1_1LogOutput.html#a5deed49b92569a735e96b4ad626cb2c7" title="write a message to issue a warning about the setup" alt="" coords="684,537,880,582"/>
+<area shape="poly" title=" " alt="" coords="300,511,353,557,386,579,422,595,457,604,494,609,568,609,639,599,704,586,699,587,640,604,569,614,493,615,456,610,420,600,383,584,350,562,299,517"/>
+<area shape="rect" href="classout_1_1StdoutOutput.html#a7614a4229387a5ac36fdea4cb176ae67" title="write a message to the stdout to issue a warning about the setup" alt="" coords="448,661,593,706"/>
+<area shape="poly" title=" " alt="" coords="296,511,349,574,384,609,423,640,444,654,438,654,419,644,381,613,345,578,295,517"/>
+<area shape="rect" href="classTimingsSettings.html#af5f0204810e6a6c77a83e57a8532237b" title="Calculate the final simulation time." alt="" coords="685,57,879,102"/>
+<area shape="poly" title=" " alt="" coords="588,144,667,111,690,105,686,108,669,116,591,149"/>
+<area shape="rect" href="classTimingsSettings.html#a5a72bb99c7e5566f8d7ed16c0684e016" title="Calculate the simulation time of the current run." alt="" coords="685,126,879,171"/>
+<area shape="poly" title=" " alt="" coords="593,167,672,160,668,162,595,172"/>
+<area shape="poly" title=" " alt="" coords="553,145,619,82,667,42,683,37,679,40,670,47,623,86,557,148"/>
+<area shape="poly" title=" " alt="" coords="594,204,622,225,634,240,640,255,645,284,651,311,658,323,670,336,691,349,717,359,712,360,689,354,667,340,654,326,646,312,640,285,635,257,629,243,618,229,594,209"/>
+<area shape="rect" href="jobtype_8cpp.html#ac41ef7a06e14353ae857d9d83946518f" title="Returns true if the jobtype does is based on optimization." alt="" coords="729,195,835,222"/>
+<area shape="poly" title=" " alt="" coords="593,184,716,199,711,202,594,189"/>
+<area shape="rect" href="classout_1_1LogOutput.html#a2bf59bc4357dc7321cece79879c6c2e5" title="write an empty line to the log file" alt="" coords="668,247,896,274"/>
+<area shape="poly" title=" " alt="" coords="594,205,669,231,701,242,696,243,668,236,594,210"/>
+<area shape="rect" href="classout_1_1LogOutput.html#a797231974b127371153b962fd85ce2a9" title="write a message to inform about the setup" alt="" coords="672,299,892,326"/>
+<area shape="poly" title=" " alt="" coords="593,207,622,225,637,241,646,256,655,270,670,284,683,292,678,293,667,288,650,274,641,259,633,244,619,229,594,212"/>
+<area shape="rect" href="classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="944,397,1143,442"/>
+<area shape="poly" title=" " alt="" coords="865,272,897,285,932,306,964,332,1016,385,1011,385,960,336,928,311,894,290,866,278"/>
+<area shape="rect" href="classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="1191,405,1355,433"/>
+<area shape="poly" title=" " alt="" coords="1143,417,1178,419,1173,420,1144,422"/>
+<area shape="poly" title=" " alt="" coords="856,324,897,337,948,360,996,388,991,388,946,365,895,342,857,330"/>
+<area shape="rect" href="namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="678,402,886,447"/>
+<area shape="poly" title=" " alt="" coords="594,340,622,354,646,371,670,388,685,396,679,396,667,392,643,376,619,359,594,346"/>
+<area shape="poly" title=" " alt="" coords="824,534,984,450,989,448,827,539"/>
+<area shape="poly" title=" " alt="" coords="373,736,492,734,557,727,620,715,703,694,766,672,824,641,894,592,932,559,965,522,1017,456,1022,453,970,525,935,563,897,596,827,645,768,677,704,699,621,720,557,732,492,739,374,741"/>
+<area shape="rect" href="namespaceout.html#ae21e45a9e56a9f34636a6df12ee3e2f2" title="Message to inform about reading a file." alt="" coords="452,780,589,808"/>
+<area shape="poly" title=" " alt="" coords="337,746,449,775,444,776,336,751"/>
+<area shape="poly" title=" " alt="" coords="350,791,439,794,433,794,350,796"/>
 </map>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="namespaceinput_1_1restartFile_aa44e901407c17de1d25b220d38143f95_icgraph.png" border="0" usemap="#anamespaceinput_1_1restartFile_aa44e901407c17de1d25b220d38143f95_icgraph" loading="lazy" alt=""/></div>
-<map name="anamespaceinput_1_1restartFile_aa44e901407c17de1d25b220d38143f95_icgraph" id="anamespaceinput_1_1restartFile_aa44e901407c17de1d25b220d38143f95_icgraph">
-<area shape="rect" title="wrapper function to construct a RestartFileReader object and call the read function" alt="" coords="754,76,882,120"/>
-<area shape="rect" href="namespacesetup.html#afb4fb0d7907525c8cfa2b33d8affe25a" title="reads all the files needed for the simulation" alt="" coords="556,32,680,60"/>
-<area shape="poly" title=" " alt="" coords="736,77,674,63,674,58,741,77"/>
-<area shape="rect" href="namespacebenchInputReaders.html#a2b22fa7b51c3adbf281069cdc81de4e1" title=" " alt="" coords="530,84,706,112"/>
-<area shape="poly" title=" " alt="" coords="735,98,706,100,706,95,741,98"/>
-<area shape="rect" href="testRestartFileReader_8cpp.html#adfbc630ae1d431fbc9bcafd81f973417" title="test full read restart file function" alt="" coords="584,136,652,164"/>
-<area shape="poly" title=" " alt="" coords="741,118,653,144,652,139,736,119"/>
-<area shape="rect" href="namespacesetup.html#ace373bc8dbf231fe39d4c21a1e0d4e26" title="setup the engine" alt="" coords="292,32,482,60"/>
-<area shape="poly" title=" " alt="" coords="538,46,483,48,483,43,543,45"/>
+<div class="center"><img src="namespaceinput_1_1restartFile_a9954d237849a8a2dd02328d2c5f8e79b_icgraph.png" border="0" usemap="#anamespaceinput_1_1restartFile_a9954d237849a8a2dd02328d2c5f8e79b_icgraph" loading="lazy" alt=""/></div>
+<map name="anamespaceinput_1_1restartFile_a9954d237849a8a2dd02328d2c5f8e79b_icgraph" id="anamespaceinput_1_1restartFile_a9954d237849a8a2dd02328d2c5f8e79b_icgraph">
+<area shape="rect" title="wrapper function to construct a RestartFileReader object and call the read function" alt="" coords="754,232,882,276"/>
+<area shape="rect" href="namespacesetup.html#ad7128b8de46c29039879eae69bdbe7be" title="reads all the files needed for the simulation" alt="" coords="556,32,680,60"/>
+<area shape="poly" title=" " alt="" coords="801,216,786,184,764,145,737,107,704,75,681,61,681,56,707,70,741,104,769,142,790,182,806,218"/>
+<area shape="rect" href="namespacebenchInputReaders.html#a83d250cbbc9d19bb61dd8f7c7be85754" title=" " alt="" coords="530,84,706,112"/>
+<area shape="poly" title=" " alt="" coords="792,218,755,172,731,147,704,127,681,115,681,110,707,122,734,143,759,168,797,219"/>
+<area shape="rect" href="testRestartFileReader_8cpp.html#ad281a731d429e84ff55d7d279008ea6d" title="a malformed metadata line makes reading the restart file fail" alt="" coords="584,136,652,164"/>
+<area shape="poly" title=" " alt="" coords="774,221,742,200,705,179,653,160,653,155,707,174,745,196,780,222"/>
+<area shape="rect" href="testRestartFileReader_8cpp.html#a42b23714f8fa790463e2f694b93428b1" title="a restart file without metadata leaves the restart version invalid" alt="" coords="584,188,652,216"/>
+<area shape="poly" title=" " alt="" coords="736,234,652,213,652,208,741,233"/>
+<area shape="rect" href="testRestartFileReader_8cpp.html#a1f454760619563634a7e7a9543ce475d" title="the metadata line of a restart file is read into the settings" alt="" coords="584,240,652,268"/>
+<area shape="poly" title=" " alt="" coords="735,254,653,256,652,251,740,253"/>
+<area shape="rect" href="testRestartFileReader_8cpp.html#adfbc630ae1d431fbc9bcafd81f973417" title="test full read restart file function" alt="" coords="584,292,652,320"/>
+<area shape="poly" title=" " alt="" coords="736,275,653,300,652,295,741,274"/>
+<area shape="rect" href="testRestartFileReader_8cpp.html#a2d3c3868355ed1be0b23335707550338" title="a start file without atoms is refused, whatever else it contains" alt="" coords="584,344,652,372"/>
+<area shape="poly" title=" " alt="" coords="779,285,745,312,707,334,653,353,652,348,705,329,742,307,774,287"/>
+<area shape="rect" href="testRestartFileReader_8cpp.html#acbe33ac245554d6e6f9bb044a3fb1360" title="tests that reading an MD restart file writes the time step, the starting step count and the number of..." alt="" coords="584,396,652,424"/>
+<area shape="poly" title=" " alt="" coords="797,288,759,340,734,364,707,385,681,399,653,407,652,401,679,394,704,381,731,360,755,336,792,290"/>
+<area shape="rect" href="testRestartFileReader_8cpp.html#a6983f23087adfd9b4d28490487dbe04a" title="tests that reading an optimizer restart file writes the starting step count and the maximum number of..." alt="" coords="584,448,652,476"/>
+<area shape="poly" title=" " alt="" coords="806,289,790,326,769,365,741,404,707,437,681,452,653,460,652,455,679,447,704,433,737,401,764,362,786,324,801,292"/>
+<area shape="rect" href="namespacesetup.html#a153b29e264661ea2352c63d5b3f4dd43" title="setup the engine" alt="" coords="292,32,482,60"/>
+<area shape="poly" title=" " alt="" coords="538,47,484,48,482,43,543,45"/>
 <area shape="rect" href="classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="108,32,244,60"/>
-<area shape="poly" title=" " alt="" coords="274,47,245,48,244,43,279,45"/>
+<area shape="poly" title=" " alt="" coords="275,47,246,48,243,43,279,44"/>
 <area shape="rect" href="perfEndToEnd_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" title=" " alt="" coords="90,32,61,27,59,22,94,29"/>
+<area shape="poly" title=" " alt="" coords="90,32,62,26,59,22,94,29"/>
 <area shape="rect" href="PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,57,60,85"/>
-<area shape="poly" title=" " alt="" coords="90,62,61,69,59,64,94,59"/>
+<area shape="poly" title=" " alt="" coords="91,63,62,68,58,64,94,59"/>
 <area shape="rect" href="perfInputReadersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="360,84,414,112"/>
-<area shape="poly" title=" " alt="" coords="512,98,415,100,414,95,517,98"/>
+<area shape="poly" title=" " alt="" coords="512,99,415,100,414,95,517,97"/>
 </map>
 </div>
 

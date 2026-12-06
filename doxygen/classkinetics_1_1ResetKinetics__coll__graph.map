@@ -1,0 +1,7 @@
+<map id="kinetics::ResetKinetics" name="kinetics::ResetKinetics">
+<area shape="rect" id="Node000001" title="base class for the reset of the kinetics &#45; represents also class for no reset" alt="" coords="110,151,305,379"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,247,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,75,163,135,157,135,138,80"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="271,5,310,78"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="279,75,258,136,253,133,276,80"/>
+</map>

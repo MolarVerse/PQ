@@ -1,91 +1,64 @@
 <map id="input::InputFileReader::validateInputConfiguration" name="input::InputFileReader::validateInputConfiguration">
-<area shape="rect" id="Node000001" title="validates semantic dependencies between parsed input keywords" alt="" coords="5,1339,208,1383"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1InputFileReader.html#a31b1608c2af00996c8a6a193a6cef816" title="validates cell&#45;list dependencies" alt="" coords="291,109,456,154"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,1338,109,1186,116,1070,128,934,146,786,172,631,207,476,253,325,272,280,296,236,346,164,345,169,301,239,277,282,258,327,213,477,177,632,151,787,133,935,121,1070,115,1187,110,1338"/>
-<area shape="rect" id="Node000008" href="$classinput_1_1InputFileReader.html#a6476816b56a4b443cc72037630998051" title="validates manostat keyword dependencies" alt="" coords="291,339,456,383"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="111,1338,360,397,365,399,116,1339"/>
-<area shape="rect" id="Node000014" href="$classinput_1_1InputFileReader.html#aafd0e18b409764b12879cfff8dce4b72" title="validates QM keyword dependencies" alt="" coords="291,1761,456,1806"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="124,1382,352,1747,347,1749,121,1386"/>
-<area shape="rect" id="Node000021" href="$classinput_1_1InputFileReader.html#a84408d276f155f4619de9b3e712362bc" title="validates cross&#45;keyword dependencies for the reaction field long range coulomb correction" alt="" coords="256,1433,491,1478"/>
-<area shape="poly" id="edge22_Node000001_Node000021" title=" " alt="" coords="171,1381,296,1426,292,1429,173,1386"/>
-<area shape="rect" id="Node000023" href="$classinput_1_1InputFileReader.html#a69c86f12f3144d169ed186c22e8026c9" title="validates ring&#45;polymer keyword dependencies" alt="" coords="287,1503,460,1547"/>
-<area shape="poly" id="edge25_Node000001_Node000023" title=" " alt="" coords="128,1381,184,1435,219,1464,257,1488,275,1498,270,1500,254,1493,216,1468,181,1439,129,1387"/>
-<area shape="rect" id="Node000025" href="$classinput_1_1InputFileReader.html#a805735edacd217c6ccfc11155bc99e56" title="validates thermostat keyword dependencies" alt="" coords="291,853,456,898"/>
-<area shape="poly" id="edge28_Node000001_Node000025" title=" " alt="" coords="118,1337,352,909,352,914,123,1339"/>
-<area shape="rect" id="Node000038" href="$classinput_1_1InputFileReader.html#a48accc084df8b02307040b1ade17ac32" title="validates conditionally required timing keywords" alt="" coords="291,1339,456,1383"/>
-<area shape="poly" id="edge43_Node000001_Node000038" title=" " alt="" coords="207,1359,278,1359,274,1363,209,1363"/>
-<area shape="rect" id="Node000003" href="$classsettings_1_1PotentialSettings.html#a93d6abf4c1483aca90ed3b9e7715307b" title="get the Coulomb radius cut off" alt="" coords="570,5,763,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="422,107,538,60,563,53,559,57,540,65,426,111"/>
-<area shape="rect" id="Node000004" href="$classsettings_1_1GeneralSettings.html#a8798c619607f4dd45507427feab904d8" title="Returns true if the cell list is activated." alt="" coords="574,75,759,119"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="454,120,561,108,557,112,458,124"/>
-<area shape="rect" id="Node000005" href="$classsettings_1_1GeneralSettings.html#ab5e862a7bff6bec5e344743cb8f79f0e" title="Returns true if only QM simulations are activated." alt="" coords="574,144,759,189"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="455,139,561,152,557,155,457,144"/>
-<area shape="rect" id="Node000006" href="$classsettings_1_1GeneralSettings.html#a160c5a50d25f3fe713bd0a0aebc24347" title="Returns true if the MM simulations are activated." alt="" coords="842,144,1028,189"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="758,164,829,165,825,168,761,169"/>
-<area shape="rect" id="Node000007" href="$classsettings_1_1GeneralSettings.html#a51e17c918732832f099b4bd8a7a7e64f" title="Returns true if the QM simulations are activated." alt="" coords="842,1072,1028,1117"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="759,175,780,185,796,199,817,229,836,268,867,367,891,488,908,619,921,752,929,876,936,1057,930,1056,924,876,916,753,903,620,886,489,862,368,831,270,813,232,792,203,777,190,760,180"/>
-<area shape="rect" id="Node000009" href="$classinput_1_1InputFileReader.html#af74f54a09652205d1b5187cf08384d47" title="get whether the keyword has been set in input" alt="" coords="584,1459,749,1503"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="382,381,436,570,467,703,494,841,500,956,506,1149,518,1339,528,1408,534,1431,541,1445,555,1457,572,1468,567,1469,552,1461,537,1448,529,1433,522,1409,512,1339,500,1149,494,956,488,841,462,704,431,572,381,386"/>
-<area shape="rect" id="Node000010" href="$classManostatSettings.html#a7a5438c42b47c8109378b736fa6dc1f5" title="get the manostatType" alt="" coords="539,212,794,240"/>
-<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="400,337,461,292,499,270,538,251,564,243,560,247,540,255,501,274,464,297,404,340"/>
-<area shape="rect" id="Node000011" href="$classManostatSettings.html#a90a22737d45a08a647e187fdf3d5ae6a" title="get the tau of the manostat" alt="" coords="574,264,760,292"/>
-<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="434,336,538,302,577,294,573,298,540,308,438,340"/>
-<area shape="rect" id="Node000012" href="$classsettings_1_1TimingsSettings.html#a9cf276bd4d2096d6fd5ced833badf419" title="get the time step" alt="" coords="574,368,760,413"/>
-<area shape="poly" id="edge11_Node000008_Node000012" title=" " alt="" coords="455,367,560,378,556,381,457,371"/>
-<area shape="rect" id="Node000013" href="$structManostatTypeMeta.html#acfeec83bee63ff8ce0e81af74ba6ed30" title=" " alt="" coords="564,316,769,344"/>
-<area shape="poly" id="edge12_Node000008_Node000013" title=" " alt="" coords="454,350,551,341,547,344,458,355"/>
-<area shape="poly" id="edge18_Node000014_Node000007" title=" " alt="" coords="392,1804,418,1835,452,1869,494,1902,540,1927,612,1954,644,1963,674,1969,703,1969,732,1963,762,1949,793,1927,814,1903,833,1870,850,1828,865,1781,890,1670,907,1547,919,1422,926,1304,932,1134,935,1130,931,1305,924,1422,912,1547,895,1671,871,1782,855,1830,838,1872,818,1906,796,1931,764,1954,734,1968,704,1974,674,1974,643,1969,611,1959,538,1931,491,1906,449,1873,414,1838,391,1809"/>
-<area shape="poly" id="edge14_Node000014_Node000009" title=" " alt="" coords="380,1759,399,1709,432,1642,478,1573,506,1541,537,1513,572,1497,568,1500,541,1518,510,1545,482,1576,437,1645,404,1711,384,1763"/>
-<area shape="rect" id="Node000015" href="$classMaceSettings.html#a90b1d12fd936a7e16f14c3f061318a9e" title="returns the maceModel" alt="" coords="560,1991,773,2019"/>
-<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="389,1804,414,1842,448,1887,491,1932,540,1971,567,1986,562,1985,538,1975,487,1936,444,1890,410,1845,387,1809"/>
-<area shape="rect" id="Node000016" href="$classMaceSettings.html#a656481f02b87b6e8bb7b4ed1c3b951ff" title="returns the maceModelType" alt="" coords="545,1666,788,1694"/>
-<area shape="poly" id="edge16_Node000014_Node000016" title=" " alt="" coords="415,1758,473,1730,538,1704,571,1697,566,1699,540,1709,475,1735,418,1763"/>
-<area shape="rect" id="Node000017" href="$classDftbSettings.html#a94b7c65c0f5139df16493f6099eb4631" title="returns the slakosType" alt="" coords="566,1718,768,1746"/>
-<area shape="poly" id="edge17_Node000014_Node000017" title=" " alt="" coords="455,1767,572,1748,567,1750,457,1772"/>
-<area shape="rect" id="Node000018" href="$structMaceModelMeta.html#a9c83386df354e99c74fa80231f13dbc8" title=" " alt="" coords="572,1770,761,1798"/>
-<area shape="poly" id="edge19_Node000014_Node000018" title=" " alt="" coords="456,1781,560,1783,555,1784,456,1786"/>
-<area shape="rect" id="Node000019" href="$structMaceModelTypeMeta.html#a0e7ceea77240cc13feef1a821d8e44db" title=" " alt="" coords="583,1821,750,1866"/>
-<area shape="poly" id="edge20_Node000014_Node000019" title=" " alt="" coords="456,1798,570,1823,565,1824,456,1803"/>
-<area shape="rect" id="Node000020" href="$classDftbSettings.html#ad71a2e36a2ee153f78c1b491eda4264a" title="returns if third order DFTB should be used" alt="" coords="552,1890,781,1918"/>
-<area shape="poly" id="edge21_Node000014_Node000020" title=" " alt="" coords="407,1804,468,1841,540,1876,563,1885,557,1885,538,1881,466,1846,407,1809"/>
-<area shape="poly" id="edge24_Node000021_Node000009" title=" " alt="" coords="491,1463,571,1471,566,1474,492,1468"/>
-<area shape="rect" id="Node000022" href="$classsettings_1_1PotentialSettings.html#a6a7f2c90130118e100aeb3902a15684d" title="get the Coulomb long range type" alt="" coords="562,1528,772,1573"/>
-<area shape="poly" id="edge23_Node000021_Node000022" title=" " alt="" coords="458,1476,492,1488,540,1513,561,1522,555,1523,538,1518,490,1493,459,1481"/>
-<area shape="poly" id="edge26_Node000023_Node000009" title=" " alt="" coords="459,1510,572,1494,567,1497,461,1515"/>
-<area shape="rect" id="Node000024" href="$classsettings_1_1GeneralSettings.html#a80529ce88f2148fc94cea22db0fd9ae5" title="Returns true if the ring polymer MD simulations are activated." alt="" coords="563,1597,770,1642"/>
-<area shape="poly" id="edge27_Node000023_Node000024" title=" " alt="" coords="434,1545,540,1582,566,1592,561,1593,538,1588,434,1551"/>
-<area shape="poly" id="edge32_Node000025_Node000009" title=" " alt="" coords="381,896,465,1203,512,1366,530,1420,541,1445,572,1466,567,1467,537,1448,525,1422,507,1368,460,1204,380,901"/>
-<area shape="poly" id="edge40_Node000025_Node000012" title=" " alt="" coords="373,852,383,772,393,717,408,656,429,593,457,531,492,473,537,423,561,409,558,413,541,427,497,477,461,534,434,595,413,657,398,718,388,773,379,854"/>
-<area shape="rect" id="Node000026" href="$classThermostatSettings.html#a101dccef52e96a91234478ddf7d7669b" title="get the end temperature" alt="" coords="588,992,745,1037"/>
-<area shape="poly" id="edge29_Node000025_Node000026" title=" " alt="" coords="404,896,466,937,540,977,576,992,571,994,538,982,464,942,405,901"/>
-<area shape="rect" id="Node000027" href="$classThermostatSettings.html#a226e768a6ba0731e3504c4307782d31c" title="get the friction" alt="" coords="592,1061,741,1106"/>
-<area shape="poly" id="edge30_Node000025_Node000027" title=" " alt="" coords="390,896,451,971,493,1012,540,1047,580,1065,575,1067,538,1051,490,1016,447,975,390,901"/>
-<area shape="rect" id="Node000028" href="$classSimulationBoxSettings.html#aff25f2d3c2abef9d26e700be6045f74e" title="get if the velocities are initialized" alt="" coords="582,1131,751,1175"/>
-<area shape="poly" id="edge31_Node000025_Node000028" title=" " alt="" coords="383,896,407,944,440,1003,485,1064,511,1092,540,1116,570,1133,565,1134,538,1121,508,1096,481,1068,436,1006,402,946,384,901"/>
-<area shape="rect" id="Node000029" href="$classsettings_1_1TimingsSettings.html#a58a13b00fa1ceae44281aed2a416e959" title="get the number of steps" alt="" coords="574,437,760,482"/>
-<area shape="poly" id="edge33_Node000025_Node000029" title=" " alt="" coords="375,852,388,782,417,685,438,633,465,582,498,534,537,492,561,478,558,483,541,496,502,537,469,584,443,635,422,687,393,783,380,853"/>
-<area shape="rect" id="Node000030" href="$classThermostatSettings.html#aaccf4e57a8900531a2baafe83c867946" title="get the relaxation time" alt="" coords="590,507,743,551"/>
-<area shape="poly" id="edge34_Node000025_Node000030" title=" " alt="" coords="377,852,395,793,426,715,447,673,473,632,503,594,537,562,577,542,574,546,541,566,507,598,477,635,452,676,431,717,400,795,383,854"/>
-<area shape="rect" id="Node000031" href="$classThermostatSettings.html#adff95767d20992cd2d869b60cdf0575b" title="get the start temperature" alt="" coords="585,576,748,621"/>
-<area shape="poly" id="edge35_Node000025_Node000031" title=" " alt="" coords="381,852,402,805,436,745,481,684,508,655,538,631,572,614,569,618,540,635,511,659,485,687,440,748,407,808,386,854"/>
-<area shape="rect" id="Node000032" href="$classThermostatSettings.html#acbcccfae7bfebf7416bc00d7665d6670" title="get the target temperature" alt="" coords="580,645,753,690"/>
-<area shape="poly" id="edge36_Node000025_Node000032" title=" " alt="" coords="388,851,447,777,490,735,538,700,568,687,565,691,540,705,493,739,451,780,392,854"/>
-<area shape="rect" id="Node000033" href="$classThermostatSettings.html#ab2faf34eec064f60c5a62f0443404ca2" title="get the temperature ramp frequency" alt="" coords="548,715,785,759"/>
-<area shape="poly" id="edge37_Node000025_Node000033" title=" " alt="" coords="403,851,464,810,538,769,557,763,554,767,540,774,466,814,407,855"/>
-<area shape="rect" id="Node000034" href="$classThermostatSettings.html#a2e92c3fef47e185475a06517d9b86ca7" title="get the temperature ramp steps" alt="" coords="564,784,770,829"/>
-<area shape="poly" id="edge38_Node000025_Node000034" title=" " alt="" coords="454,854,556,831,552,835,458,858"/>
-<area shape="rect" id="Node000035" href="$classThermostatSettings.html#abee0b5ae632ff0bb4f828c3a752576c3" title="get the thermostat type" alt="" coords="589,853,744,898"/>
-<area shape="poly" id="edge39_Node000025_Node000035" title=" " alt="" coords="455,873,575,874,571,877,457,878"/>
-<area shape="rect" id="Node000036" href="$classsettings_1_1GeneralSettings.html#a9a3a3fbd228c5d1603d240de99a868e0" title="Returns true if the jobtype performs an MD simulation." alt="" coords="574,1200,759,1245"/>
-<area shape="poly" id="edge41_Node000025_Node000036" title=" " alt="" coords="380,896,400,956,431,1034,452,1076,477,1116,507,1153,541,1186,563,1200,557,1202,537,1190,503,1157,473,1119,447,1078,426,1036,395,958,380,901"/>
-<area shape="rect" id="Node000037" href="$structThermostatTypeMeta.html#aae44edb025175e03030900672c4ed3ac" title=" " alt="" coords="587,923,746,967"/>
-<area shape="poly" id="edge42_Node000025_Node000037" title=" " alt="" coords="455,893,574,921,570,924,457,898"/>
-<area shape="poly" id="edge45_Node000038_Node000009" title=" " alt="" coords="419,1381,492,1419,540,1444,572,1456,567,1458,538,1449,490,1423,420,1387"/>
-<area shape="poly" id="edge46_Node000038_Node000036" title=" " alt="" coords="403,1336,464,1295,538,1255,561,1247,557,1251,540,1259,466,1299,407,1340"/>
-<area shape="rect" id="Node000039" href="$classsettings_1_1GeneralSettings.html#a7394ead0e6603517c5cdc7c5f700e443" title="get the jobtype" alt="" coords="574,1269,759,1314"/>
-<area shape="poly" id="edge44_Node000038_Node000039" title=" " alt="" coords="455,1339,561,1315,557,1319,457,1344"/>
-<area shape="rect" id="Node000040" href="$classsettings_1_1GeneralSettings.html#a9c908292d55f625254723bd6051d6460" title="Returns true if the jobtype does is based on optimization." alt="" coords="574,1339,759,1383"/>
-<area shape="poly" id="edge47_Node000038_Node000040" title=" " alt="" coords="455,1359,561,1360,556,1362,457,1363"/>
-<area shape="rect" id="Node000041" href="$structJobTypeMeta.html#abc9000dcacc318fe8ce0f9e1a9760eff" title=" " alt="" coords="585,1407,748,1435"/>
-<area shape="poly" id="edge48_Node000038_Node000041" title=" " alt="" coords="455,1376,540,1393,580,1403,575,1404,538,1398,457,1381"/>
+<area shape="rect" id="Node000001" title="validates semantic dependencies between parsed input keywords" alt="" coords="5,464,208,509"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputFileReader.html#a8a34fb12a5525ab64b29583dbafeb3e6" title="validates cell&#45;list dependencies" alt="" coords="291,65,456,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,463,129,406,158,329,200,245,225,204,254,166,282,138,317,116,314,120,286,143,258,169,229,207,204,247,163,331,134,408,116,464"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1InputFileReader.html#a75df206f697431b20214d4f774085ea0" title="validates manostat keyword dependencies" alt="" coords="291,256,456,301"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="119,462,172,388,210,346,254,311,279,299,275,303,257,315,214,350,176,391,123,465"/>
+<area shape="rect" id="Node000012" href="$classinput_1_1InputFileReader.html#aafd0e18b409764b12879cfff8dce4b72" title="validates QM keyword dependencies" alt="" coords="291,180,456,225"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="113,462,132,416,162,357,202,296,227,267,254,242,278,228,275,232,257,246,231,271,207,299,166,360,137,419,118,464"/>
+<area shape="rect" id="Node000015" href="$classinput_1_1InputFileReader.html#a7c738832b47bbe813e777863091c9d04" title="validates cross&#45;keyword dependencies for the reaction field long range coulomb correction" alt="" coords="256,325,491,370"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="132,462,187,420,254,380,272,374,268,378,257,385,190,425,137,465"/>
+<area shape="rect" id="Node000016" href="$classinput_1_1InputFileReader.html#acbb92f0a61b49e66d4324008acc2cfd0" title="validates the keywords that every input file needs" alt="" coords="268,653,478,698"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="125,506,181,569,217,603,257,632,282,647,276,647,254,637,214,607,177,573,125,512"/>
+<area shape="rect" id="Node000019" href="$classinput_1_1InputFileReader.html#a3d33103f8544e0ed8178256dbd02ad74" title="validates ring&#45;polymer keyword dependencies" alt="" coords="287,395,460,439"/>
+<area shape="poly" id="edge20_Node000001_Node000019" title=" " alt="" coords="194,461,274,441,270,445,197,466"/>
+<area shape="rect" id="Node000021" href="$classinput_1_1InputFileReader.html#a805735edacd217c6ccfc11155bc99e56" title="validates thermostat keyword dependencies" alt="" coords="291,464,456,509"/>
+<area shape="poly" id="edge23_Node000001_Node000021" title=" " alt="" coords="207,484,278,485,274,488,209,489"/>
+<area shape="rect" id="Node000023" href="$classinput_1_1InputFileReader.html#a48accc084df8b02307040b1ade17ac32" title="validates conditionally required timing keywords" alt="" coords="291,533,456,578"/>
+<area shape="poly" id="edge26_Node000001_Node000023" title=" " alt="" coords="195,507,278,529,274,532,196,512"/>
+<area shape="rect" id="Node000024" href="$classGeneralSettings.html#a16b7e1b6b9a71739a1f190884dc22da5" title="get the jobtype" alt="" coords="540,642,743,670"/>
+<area shape="poly" id="edge33_Node000001_Node000024" title=" " alt="" coords="132,506,188,549,221,570,257,588,305,602,373,616,527,641,521,643,372,621,304,607,255,593,219,575,185,553,133,512"/>
+<area shape="rect" id="Node000027" href="$classPotentialSettings.html#a2de320360c85aa302206076052cecf94" title="get the Coulomb radius cut off" alt="" coords="279,723,468,767"/>
+<area shape="poly" id="edge32_Node000001_Node000027" title=" " alt="" coords="117,507,138,551,168,605,208,661,231,686,257,708,268,717,263,717,254,712,228,690,204,664,163,608,133,553,116,512"/>
+<area shape="rect" id="Node000028" href="$jobtype_8cpp.html#adba9dea83d857991b508c1ba9da2c07b" title="Returns true if the QM simulations are activated." alt="" coords="315,791,432,819"/>
+<area shape="poly" id="edge34_Node000001_Node000028" title=" " alt="" coords="113,507,130,564,157,638,176,676,198,714,226,748,257,778,278,789,303,800,297,799,276,794,254,782,222,752,194,717,171,679,152,640,124,566,112,512"/>
+<area shape="rect" id="Node000003" href="$classGeneralSettings.html#a92767fa404dda206f6050fe9ab1f84d8" title="Returns true if the cell list is activated." alt="" coords="545,5,737,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="455,67,532,51,528,54,457,72"/>
+<area shape="rect" id="Node000004" href="$jobtype_8cpp.html#a2be2270dbf66397bce9ca34b6e9cba5a" title="Returns true if the jobtype does not use any MM type simulations." alt="" coords="574,74,708,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="455,85,561,86,557,89,457,90"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1InputFileReader.html#af74f54a09652205d1b5187cf08384d47" title="get whether the keyword has been set in input" alt="" coords="559,297,723,342"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="455,288,546,304,541,306,457,294"/>
+<area shape="rect" id="Node000010" href="$jobtype_8cpp.html#a3d697408494a3a9e54ae201abc007d75" title="Returns true if the jobtype performs an MD simulation." alt="" coords="589,366,693,394"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="455,295,492,311,507,321,517,332,526,342,540,352,577,367,571,368,538,357,523,346,513,336,504,325,490,315,456,300"/>
+<area shape="rect" id="Node000011" href="$structManostatTypeMeta.html#acfeec83bee63ff8ce0e81af74ba6ed30" title=" " alt="" coords="539,246,743,274"/>
+<area shape="poly" id="edge10_Node000005_Node000011" title=" " alt="" coords="455,270,526,267,521,269,457,275"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1InputFileReader.html#ad437bde52da7959ff96425c5bc2b74c7" title="find the parser that registered a keyword" alt="" coords="804,268,969,313"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="723,307,792,301,787,303,725,312"/>
+<area shape="rect" id="Node000008" href="$namespaceinput.html#a4b961a077d2eb67f3854b5f827596d69" title="the name under which a key is registered and looked up: lower case, with &quot;_&quot; instead of &quot;&#45;&quot;" alt="" coords="791,336,982,364"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="723,327,778,336,773,337,725,333"/>
+<area shape="rect" id="Node000009" href="$namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="1030,328,1237,373"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="982,348,1017,350,1012,351,983,353"/>
+<area shape="poly" id="edge12_Node000012_Node000006" title=" " alt="" coords="451,222,492,241,517,262,541,283,552,290,547,291,537,287,513,266,490,246,452,228"/>
+<area shape="rect" id="Node000013" href="$structMaceModelMeta.html#a9c83386df354e99c74fa80231f13dbc8" title=" " alt="" coords="547,126,735,154"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="455,181,566,156,562,159,457,185"/>
+<area shape="rect" id="Node000014" href="$structMaceModelTypeMeta.html#a0e7ceea77240cc13feef1a821d8e44db" title=" " alt="" coords="558,177,725,222"/>
+<area shape="poly" id="edge14_Node000012_Node000014" title=" " alt="" coords="455,199,545,199,540,202,457,204"/>
+<area shape="poly" id="edge16_Node000015_Node000006" title=" " alt="" coords="490,333,546,329,541,331,492,338"/>
+<area shape="rect" id="Node000017" href="$classGeneralSettings.html#a00e97098c22a36e7584a12fe959117f0" title="checks if the jobtype has been set by the user" alt="" coords="544,693,738,738"/>
+<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="479,689,532,699,526,699,479,694"/>
+<area shape="rect" id="Node000018" href="$classFileSettings.html#ad1417ad4ac2bc04de862bb7282754a3c" title="Check if the start file name is set by the user." alt="" coords="556,763,726,807"/>
+<area shape="poly" id="edge19_Node000016_Node000018" title=" " alt="" coords="465,696,492,708,507,718,517,728,540,748,553,756,547,756,538,753,513,732,504,722,490,713,465,701"/>
+<area shape="poly" id="edge21_Node000019_Node000006" title=" " alt="" coords="459,392,490,380,514,366,538,352,556,347,551,350,540,357,516,371,492,385,461,396"/>
+<area shape="rect" id="Node000020" href="$jobtype_8cpp.html#a252a95ebafcecc0927c88656de995f0a" title="Returns true if the ring polymer MD simulations are activated." alt="" coords="542,418,741,446"/>
+<area shape="poly" id="edge22_Node000019_Node000020" title=" " alt="" coords="459,419,529,424,524,426,461,424"/>
+<area shape="poly" id="edge24_Node000021_Node000006" title=" " alt="" coords="455,469,489,450,500,438,506,427,513,403,519,377,537,352,548,347,544,351,541,356,524,380,518,404,511,429,504,441,493,454,457,474"/>
+<area shape="rect" id="Node000022" href="$structThermostatTypeMeta.html#aae44edb025175e03030900672c4ed3ac" title=" " alt="" coords="562,469,721,514"/>
+<area shape="poly" id="edge25_Node000021_Node000022" title=" " alt="" coords="455,485,548,489,543,491,457,491"/>
+<area shape="poly" id="edge28_Node000023_Node000006" title=" " alt="" coords="454,541,473,532,489,519,504,499,511,479,513,438,514,396,522,374,537,353,544,349,548,346,541,356,526,377,519,397,518,438,517,480,509,502,493,523,476,536,457,545"/>
+<area shape="poly" id="edge29_Node000023_Node000010" title=" " alt="" coords="455,539,473,531,489,519,501,506,507,492,512,463,517,434,524,419,537,404,554,393,576,387,571,389,557,398,541,408,529,422,522,435,517,464,513,493,505,508,493,523,476,535,457,544"/>
+<area shape="poly" id="edge27_Node000023_Node000024" title=" " alt="" coords="448,576,492,595,516,611,540,627,561,637,555,637,538,631,513,616,490,599,448,581"/>
+<area shape="rect" id="Node000025" href="$jobtype_8cpp.html#ac41ef7a06e14353ae857d9d83946518f" title="Returns true if the jobtype does is based on optimization." alt="" coords="588,538,694,566"/>
+<area shape="poly" id="edge30_Node000023_Node000025" title=" " alt="" coords="456,552,575,552,570,554,457,557"/>
+<area shape="rect" id="Node000026" href="$structJobTypeMeta.html#abc9000dcacc318fe8ce0f9e1a9760eff" title=" " alt="" coords="560,590,723,618"/>
+<area shape="poly" id="edge31_Node000023_Node000026" title=" " alt="" coords="456,568,548,586,542,587,456,573"/>
 </map>

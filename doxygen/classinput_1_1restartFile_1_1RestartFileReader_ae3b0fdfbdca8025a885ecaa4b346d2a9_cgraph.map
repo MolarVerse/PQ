@@ -1,0 +1,43 @@
+<map id="input::restartFile::RestartFileReader::read" name="input::restartFile::RestartFileReader::read">
+<area shape="rect" id="Node000001" title="Reads a restart file and calls the process function of the corresponding section." alt="" coords="5,434,188,479"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1restartFile_1_1RestartFileReader.html#a815bec74d789bdc08f3fb54164f6b432" title="writes the step information to the log file" alt="" coords="263,178,408,239"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,433,155,349,191,300,234,256,251,245,247,250,237,260,195,304,159,352,111,435"/>
+<area shape="rect" id="Node000005" href="$classGeneralSettings.html#a16b7e1b6b9a71739a1f190884dc22da5" title="get the jobtype" alt="" coords="495,5,698,33"/>
+<area shape="poly" id="edge14_Node000001_Node000005" title=" " alt="" coords="101,433,116,380,142,309,181,233,206,197,234,164,262,138,294,116,362,79,432,53,499,35,495,39,433,58,364,84,297,120,266,143,238,168,210,200,186,235,147,311,121,382,106,435"/>
+<area shape="rect" id="Node000006" href="$jobtype_8cpp.html#a3d697408494a3a9e54ae201abc007d75" title="Returns true if the jobtype performs an MD simulation." alt="" coords="544,351,649,378"/>
+<area shape="poly" id="edge16_Node000001_Node000006" title=" " alt="" coords="107,433,127,400,156,363,192,327,234,299,288,280,334,275,380,282,436,299,451,307,461,317,471,327,484,335,532,353,527,354,482,340,467,331,458,321,448,312,434,304,379,288,334,280,290,285,237,304,195,331,160,366,132,403,112,435"/>
+<area shape="rect" id="Node000012" href="$classinput_1_1restartFile_1_1RestartFileReader.html#aa6b623548ffe77154a7eb51ed886b5ed" title="Determines which section of the .rst file the line belongs to." alt="" coords="263,314,408,375"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="140,432,235,385,250,379,246,383,237,390,143,436"/>
+<area shape="rect" id="Node000014" href="$classmolsys_1_1SimulationBox.html#ae16dde6520118fd796cbf4145da598be" title="Get the number of atoms." alt="" coords="250,400,421,444"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="187,441,236,435,232,438,189,446"/>
+<area shape="rect" id="Node000015" href="$classTimingsSettings.html#a68bb057ca1db3923f01f586f7c29dacf" title="check if the starting time is set" alt="" coords="237,469,434,514"/>
+<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="187,467,224,473,219,476,189,472"/>
+<area shape="rect" id="Node000016" href="$namespaceutilities.html#abbd684a64c3b01b9a51b4fb24c072d8c" title="Removes comments from a line." alt="" coords="236,537,435,565"/>
+<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="137,477,185,501,237,523,258,532,253,533,235,528,183,506,138,482"/>
+<area shape="rect" id="Node000017" href="$namespaceutilities.html#a23accba60faf312a7eaf6df031135304" title="Splits a string into a vector of strings at every whitespace." alt="" coords="263,589,408,617"/>
+<area shape="poly" id="edge19_Node000001_Node000017" title=" " alt="" coords="118,477,170,527,202,552,237,574,254,583,248,584,234,579,199,557,167,531,118,482"/>
+<area shape="rect" id="Node000018" href="$classout_1_1LogOutput.html#a5deed49b92569a735e96b4ad626cb2c7" title="write a message to issue a warning about the setup" alt="" coords="238,641,433,686"/>
+<area shape="poly" id="edge20_Node000001_Node000018" title=" " alt="" coords="111,477,161,551,197,591,237,626,246,633,240,633,234,631,193,595,157,554,110,482"/>
+<area shape="rect" id="Node000019" href="$classout_1_1StdoutOutput.html#a7614a4229387a5ac36fdea4cb176ae67" title="write a message to the stdout to issue a warning about the setup" alt="" coords="263,710,408,755"/>
+<area shape="poly" id="edge22_Node000001_Node000019" title=" " alt="" coords="105,477,124,524,151,582,189,643,212,671,237,696,252,708,247,707,234,700,208,675,184,646,146,585,119,526,104,482"/>
+<area shape="rect" id="Node000003" href="$classTimingsSettings.html#af5f0204810e6a6c77a83e57a8532237b" title="Calculate the final simulation time." alt="" coords="500,57,693,102"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="377,175,426,142,482,111,500,106,496,109,484,116,429,147,380,179"/>
+<area shape="rect" id="Node000004" href="$classTimingsSettings.html#a5a72bb99c7e5566f8d7ed16c0684e016" title="Calculate the simulation time of the current run." alt="" coords="500,126,693,171"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="407,190,487,173,483,176,410,194"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="363,175,481,42,495,38,491,41,485,47,367,179"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="408,236,437,256,453,278,460,298,468,318,485,336,506,348,532,357,527,358,504,353,481,340,463,320,455,300,448,280,433,260,409,241"/>
+<area shape="rect" id="Node000007" href="$jobtype_8cpp.html#ac41ef7a06e14353ae857d9d83946518f" title="Returns true if the jobtype does is based on optimization." alt="" coords="544,195,649,222"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="407,206,531,207,526,210,409,211"/>
+<area shape="rect" id="Node000008" href="$classout_1_1LogOutput.html#a2bf59bc4357dc7321cece79879c6c2e5" title="write an empty line to the log file" alt="" coords="483,247,710,274"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="408,220,511,242,506,244,409,226"/>
+<area shape="rect" id="Node000011" href="$classout_1_1LogOutput.html#a797231974b127371153b962fd85ce2a9" title="write a message to inform about the setup" alt="" coords="486,299,707,326"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="400,237,436,256,460,271,484,283,509,293,504,295,482,288,457,275,434,260,401,242"/>
+<area shape="rect" id="Node000009" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="758,290,958,335"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="670,272,746,289,740,290,670,278"/>
+<area shape="rect" id="Node000010" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="1006,299,1170,326"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="958,310,993,312,987,313,959,315"/>
+<area shape="poly" id="edge11_Node000011_Node000009" title=" " alt="" coords="707,310,745,312,740,313,708,315"/>
+<area shape="rect" id="Node000013" href="$namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="493,402,700,447"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="408,364,484,387,509,397,504,398,482,392,409,369"/>
+<area shape="poly" id="edge21_Node000018_Node000009" title=" " alt="" coords="406,638,434,626,516,586,578,552,636,512,709,457,773,399,825,348,830,345,777,403,712,461,640,517,580,556,518,591,436,631,408,643"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="check_mm_opt_example.main" name="check_mm_opt_example.main">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,32,227,60"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="69,32,62,23,68,13,86,7,116,5,148,8,167,16,162,17,147,13,116,11,87,13,71,18,67,23,74,31"/>
+<area shape="rect" id="Node000002" href="$namespacecheck__mm__opt__example.html#a82840f46f5c338ad7fb9e493c908a4f1" title=" " alt="" coords="278,5,504,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="227,32,265,31,260,32,228,38"/>
+<area shape="rect" id="Node000003" href="$namespacecheck__mm__opt__example.html#a0c0a308796edc1aea06934a77a09d115" title=" " alt="" coords="275,57,507,85"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="227,53,262,59,257,59,227,59"/>
+</map>

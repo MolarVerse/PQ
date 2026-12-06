@@ -108,9 +108,9 @@ Inheritance diagram for out::EnergyOutput:</div>
 <div class="dyncontent">
 <div class="center"><img src="classout_1_1EnergyOutput__inherit__graph.png" border="0" usemap="#aout_1_1EnergyOutput_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="aout_1_1EnergyOutput_inherit__map" id="aout_1_1EnergyOutput_inherit__map">
-<area shape="rect" title="EnergyOutput inherits from Output." alt="" coords="34,461,163,622"/>
-<area shape="rect" href="classout_1_1Output.html" title="Base class for output files." alt="" coords="5,5,192,413"/>
-<area shape="poly" title=" " alt="" coords="100,425,101,462,96,461,98,430"/>
+<area shape="rect" title="EnergyOutput inherits from Output." alt="" coords="13,438,190,645"/>
+<area shape="rect" href="classout_1_1Output.html" title="Base class for output files." alt="" coords="5,5,198,390"/>
+<area shape="poly" title=" " alt="" coords="103,403,104,439,99,438,101,408"/>
 </map>
 </div>
 <div class="dynheader">
@@ -118,23 +118,25 @@ Collaboration diagram for out::EnergyOutput:</div>
 <div class="dyncontent">
 <div class="center"><img src="classout_1_1EnergyOutput__coll__graph.png" border="0" usemap="#aout_1_1EnergyOutput_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aout_1_1EnergyOutput_coll__map" id="aout_1_1EnergyOutput_coll__map">
-<area shape="rect" title="EnergyOutput inherits from Output." alt="" coords="82,1106,211,1267"/>
-<area shape="rect" href="classout_1_1Output.html" title="Base class for output files." alt="" coords="53,671,240,1056"/>
-<area shape="poly" title=" " alt="" coords="148,1069,149,1106,144,1105,145,1074"/>
+<area shape="rect" title="EnergyOutput inherits from Output." alt="" coords="129,1129,303,1313"/>
+<area shape="rect" href="classout_1_1Output.html" title="Base class for output files." alt="" coords="50,671,243,1034"/>
+<area shape="poly" title=" " alt="" coords="185,1046,201,1130,196,1129,182,1051"/>
 <area shape="rect" title=" " alt="" coords="54,526,130,598"/>
 <area shape="poly" title=" " alt="" coords="94,596,102,647,103,654,98,654,97,648,94,601"/>
 <area shape="rect" title=" " alt="" coords="5,387,133,477"/>
 <area shape="poly" title=" " alt="" coords="79,489,88,526,83,526,80,494"/>
 <area shape="rect" title=" " alt="" coords="166,526,263,598"/>
-<area shape="poly" title=" " alt="" coords="207,595,196,655,191,654,206,600"/>
+<area shape="poly" title=" " alt="" coords="207,596,196,655,190,654,206,601"/>
 <area shape="rect" title=" " alt="" coords="157,387,296,477"/>
-<area shape="poly" title=" " alt="" coords="222,489,220,527,215,526,221,494"/>
+<area shape="poly" title=" " alt="" coords="221,489,220,527,215,526,221,494"/>
 <area shape="rect" title=" " alt="" coords="160,249,293,338"/>
 <area shape="poly" title=" " alt="" coords="227,350,229,388,224,387,226,355"/>
 <area shape="rect" title=" " alt="" coords="147,127,306,199"/>
 <area shape="poly" title=" " alt="" coords="227,211,229,249,224,249,226,217"/>
 <area shape="rect" title=" " alt="" coords="179,5,274,78"/>
 <area shape="poly" title=" " alt="" coords="227,90,229,127,224,127,226,95"/>
+<area shape="rect" title=" " alt="" coords="267,816,306,889"/>
+<area shape="poly" title=" " alt="" coords="282,886,257,1034,241,1114,236,1112,252,1034,279,891"/>
 </map>
 </div>
 <table class="memberdecls">
@@ -142,24 +144,35 @@ Collaboration diagram for out::EnergyOutput:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a9d5f1e800a256263a3cd54dabcc6fe3f" id="r_a9d5f1e800a256263a3cd54dabcc6fe3f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d5f1e800a256263a3cd54dabcc6fe3f">writeHeader</a> (const <a class="el" href="unit__types_8hpp.html#a4f0b1c5659e10879945100147571dbb4">Time</a> &amp;timeStep)</td></tr>
 <tr class="memdesc:a9d5f1e800a256263a3cd54dabcc6fe3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write energy file metadata.  <br /></td></tr>
-<tr class="memitem:aa91039fe7021bc1551396d4e2813a51d" id="r_aa91039fe7021bc1551396d4e2813a51d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa91039fe7021bc1551396d4e2813a51d">write</a> (size_t step, const <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;<a class="el" href="namespacephysicalData.html">physicalData</a>, const <a class="el" href="structSettings.html">Settings</a> &amp;<a class="el" href="namespacesettings.html">settings</a>)</td></tr>
+<tr class="memitem:aa91039fe7021bc1551396d4e2813a51d" id="r_aa91039fe7021bc1551396d4e2813a51d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa91039fe7021bc1551396d4e2813a51d">write</a> (size_t step, const <a class="el" href="classphysicalData_1_1PhysicalData.html">physicalData::PhysicalData</a> &amp;<a class="el" href="namespacephysicalData.html">physicalData</a>, const <a class="el" href="structSettings.html">Settings</a> &amp;settings)</td></tr>
 <tr class="memdesc:aa91039fe7021bc1551396d4e2813a51d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the energy output.  <br /></td></tr>
 <tr class="memitem:a4122782787ec8128dad607da20f4af40" id="r_a4122782787ec8128dad607da20f4af40"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4122782787ec8128dad607da20f4af40">Output</a> (std::string filename)</td></tr>
-<tr class="memitem:a167535a9921a5e9ec3e1d407b967cbd5" id="r_a167535a9921a5e9ec3e1d407b967cbd5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a167535a9921a5e9ec3e1d407b967cbd5">Output</a> (const Output &amp;)=delete</td></tr>
+<tr class="memdesc:a4122782787ec8128dad607da20f4af40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a new <a class="el" href="classout_1_1Output.html" title="Base class for output files.">Output</a> object.  <br /></td></tr>
 <tr class="memitem:a7561fea7922b9c7d1c77b6a5d8fa2f2f" id="r_a7561fea7922b9c7d1c77b6a5d8fa2f2f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7561fea7922b9c7d1c77b6a5d8fa2f2f">Output</a> (Output &amp;&amp;) noexcept=default</td></tr>
 <tr class="inherit_header pub_methods_classout_1_1Output"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classout_1_1Output')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classout_1_1Output.html">out::Output</a></td></tr>
 <tr class="memitem:a4122782787ec8128dad607da20f4af40 inherit pub_methods_classout_1_1Output" id="r_a4122782787ec8128dad607da20f4af40"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#a4122782787ec8128dad607da20f4af40">Output</a> (std::string filename)</td></tr>
+<tr class="memdesc:a4122782787ec8128dad607da20f4af40 inherit pub_methods_classout_1_1Output"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a new <a class="el" href="classout_1_1Output.html" title="Base class for output files.">Output</a> object.  <br /></td></tr>
 <tr class="memitem:ae035d8319605039e60cfdd6ba80277f6 inherit pub_methods_classout_1_1Output" id="r_ae035d8319605039e60cfdd6ba80277f6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#ae035d8319605039e60cfdd6ba80277f6">~Output</a> ()</td></tr>
-<tr class="memitem:a167535a9921a5e9ec3e1d407b967cbd5 inherit pub_methods_classout_1_1Output" id="r_a167535a9921a5e9ec3e1d407b967cbd5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#a167535a9921a5e9ec3e1d407b967cbd5">Output</a> (const Output &amp;)=delete</td></tr>
-<tr class="memitem:ad297a8342d8df563187be6ee2d963797 inherit pub_methods_classout_1_1Output" id="r_ad297a8342d8df563187be6ee2d963797"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classout_1_1Output.html#a4122782787ec8128dad607da20f4af40">Output</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#ad297a8342d8df563187be6ee2d963797">operator=</a> (const <a class="el" href="classout_1_1Output.html#a4122782787ec8128dad607da20f4af40">Output</a> &amp;)=delete</td></tr>
+<tr class="memdesc:ae035d8319605039e60cfdd6ba80277f6 inherit pub_methods_classout_1_1Output"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy the <a class="el" href="classout_1_1Output.html" title="Base class for output files.">Output</a> object.  <br /></td></tr>
+<tr class="memitem:a63dbfc0a35c10242e51c27e64fbfb01b inherit pub_methods_classout_1_1Output" id="r_a63dbfc0a35c10242e51c27e64fbfb01b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#a63dbfc0a35c10242e51c27e64fbfb01b">MSTD_NO_COPY</a> (<a class="el" href="classout_1_1Output.html#a4122782787ec8128dad607da20f4af40">Output</a>)</td></tr>
 <tr class="memitem:a7561fea7922b9c7d1c77b6a5d8fa2f2f inherit pub_methods_classout_1_1Output" id="r_a7561fea7922b9c7d1c77b6a5d8fa2f2f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#a7561fea7922b9c7d1c77b6a5d8fa2f2f">Output</a> (Output &amp;&amp;) noexcept=default</td></tr>
 <tr class="memitem:a53773d5d9a825d055fba95ec4f3b8210 inherit pub_methods_classout_1_1Output" id="r_a53773d5d9a825d055fba95ec4f3b8210"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classout_1_1Output.html#a4122782787ec8128dad607da20f4af40">Output</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#a53773d5d9a825d055fba95ec4f3b8210">operator=</a> (<a class="el" href="classout_1_1Output.html#a4122782787ec8128dad607da20f4af40">Output</a> &amp;&amp;) noexcept=default</td></tr>
 <tr class="memitem:ae8558b864274ba5970de16013c09388c inherit pub_methods_classout_1_1Output" id="r_ae8558b864274ba5970de16013c09388c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#ae8558b864274ba5970de16013c09388c">close</a> ()</td></tr>
 <tr class="memdesc:ae8558b864274ba5970de16013c09388c inherit pub_methods_classout_1_1Output"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the output file.  <br /></td></tr>
-<tr class="memitem:a50279a963a07a60d126dd39df6e60f6d inherit pub_methods_classout_1_1Output" id="r_a50279a963a07a60d126dd39df6e60f6d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#a50279a963a07a60d126dd39df6e60f6d">setFilename</a> (const std::string_view &amp;, bool overwriteOutputFiles)</td></tr>
-<tr class="memdesc:a50279a963a07a60d126dd39df6e60f6d inherit pub_methods_classout_1_1Output"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the filename of the output file.  <br /></td></tr>
 <tr class="memitem:a5348c9ca882240c2d0f0ed75fc57737b inherit pub_methods_classout_1_1Output" id="r_a5348c9ca882240c2d0f0ed75fc57737b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#a5348c9ca882240c2d0f0ed75fc57737b">getFilename</a> () const</td></tr>
 <tr class="memdesc:a5348c9ca882240c2d0f0ed75fc57737b inherit pub_methods_classout_1_1Output"><td class="mdescLeft">&#160;</td><td class="mdescRight">get filename  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Private Member Functions</h2></td></tr>
+<tr class="memitem:a5fc828e8067c9903bc0b18793e8b0197" id="r_a5fc828e8067c9903bc0b18793e8b0197"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5fc828e8067c9903bc0b18793e8b0197">_writeMarker</a> ()</td></tr>
+<tr class="memdesc:a5fc828e8067c9903bc0b18793e8b0197"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the PQ energy file marker line once.  <br /></td></tr>
+<tr class="memitem:abe0dff2c0f7c9006ffd22fd4e4704d15" id="r_abe0dff2c0f7c9006ffd22fd4e4704d15"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe0dff2c0f7c9006ffd22fd4e4704d15">_writeColumnHeader</a> (const <a class="el" href="classout_1_1EnergyColumns.html">EnergyColumns</a> &amp;columns)</td></tr>
+<tr class="memdesc:abe0dff2c0f7c9006ffd22fd4e4704d15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the marker (if not yet written) and the column names line.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Private Attributes</h2></td></tr>
+<tr class="memitem:a6bb1792cc82adebbf01846341a724ff0" id="r_a6bb1792cc82adebbf01846341a724ff0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6bb1792cc82adebbf01846341a724ff0">_markerWritten</a> = false</td></tr>
+<tr class="memitem:a7dc48b54aaf4726d76454bd0dad1308e" id="r_a7dc48b54aaf4726d76454bd0dad1308e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7dc48b54aaf4726d76454bd0dad1308e">_columnHeaderWritten</a> = false</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -172,7 +185,10 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memdesc:a49a9a1a8097dfbfd6a807a38997a0dcc inherit pro_methods_classout_1_1Output"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the shared trajectory frame comment.  <br /></td></tr>
 <tr class="memitem:a14ebc6f9e756e1c1b00930442484e829 inherit pro_methods_classout_1_1Output" id="r_a14ebc6f9e756e1c1b00930442484e829"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#a14ebc6f9e756e1c1b00930442484e829">_writeForceComment</a> (size_t, double, bool includeMetadata)</td></tr>
 <tr class="memdesc:a14ebc6f9e756e1c1b00930442484e829 inherit pro_methods_classout_1_1Output"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the shared trajectory force comment.  <br /></td></tr>
-<tr class="memitem:ae611096f30d0d89358bf1a71f7e65e27 inherit pro_methods_classout_1_1Output" id="r_ae611096f30d0d89358bf1a71f7e65e27"><td class="memItemLeft" align="right" valign="top">std::ofstream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#ae611096f30d0d89358bf1a71f7e65e27">_getFilePointer</a> ()</td></tr>
+<tr class="memitem:aeef4139eba9d439d6f583d666103e5b5 inherit pro_methods_classout_1_1Output" id="r_aeef4139eba9d439d6f583d666103e5b5"><td class="memItemLeft" align="right" valign="top">std::ofstream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5">_getFilePointerAndOpen</a> ()</td></tr>
+<tr class="memdesc:aeef4139eba9d439d6f583d666103e5b5 inherit pro_methods_classout_1_1Output"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the file pointer and open the file if it is not already open.  <br /></td></tr>
+<tr class="memitem:a418a1533d2544561be6b9c39fd214033 inherit pro_methods_classout_1_1Output" id="r_a418a1533d2544561be6b9c39fd214033"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#a418a1533d2544561be6b9c39fd214033">_isOpen</a> () const</td></tr>
+<tr class="memdesc:a418a1533d2544561be6b9c39fd214033 inherit pro_methods_classout_1_1Output"><td class="mdescLeft">&#160;</td><td class="mdescRight">whether the output file is currently open  <br /></td></tr>
 <tr class="inherit_header pro_static_methods_classout_1_1Output"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_static_methods_classout_1_1Output')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Static Protected Member Functions inherited from <a class="el" href="classout_1_1Output.html">out::Output</a></td></tr>
 <tr class="memitem:ac4ec666b7d765ee51654c6fe8f533f3c inherit pro_static_methods_classout_1_1Output" id="r_ac4ec666b7d765ee51654c6fe8f533f3c"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classout_1_1Output.html#ac4ec666b7d765ee51654c6fe8f533f3c">_formatForceComment</a> (size_t step, double totalForce, bool includeMetadata)</td></tr>
 <tr class="memdesc:ac4ec666b7d765ee51654c6fe8f533f3c inherit pro_static_methods_classout_1_1Output"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formats the shared trajectory force comment.  <br /></td></tr>
@@ -181,8 +197,8 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p><a class="el" href="classout_1_1EnergyOutput.html" title="EnergyOutput inherits from Output.">EnergyOutput</a> inherits from <a class="el" href="classout_1_1Output.html" title="Base class for output files.">Output</a>. </p>
 <p><a class="el" href="classout_1_1Output.html" title="Base class for output files.">Output</a> file for energy, temperature and pressure </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a167535a9921a5e9ec3e1d407b967cbd5" name="a167535a9921a5e9ec3e1d407b967cbd5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a167535a9921a5e9ec3e1d407b967cbd5">&#9670;&#160;</a></span>Output() <span class="overload">[1/3]</span></h2>
+<a id="abe0dff2c0f7c9006ffd22fd4e4704d15" name="abe0dff2c0f7c9006ffd22fd4e4704d15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe0dff2c0f7c9006ffd22fd4e4704d15">&#9670;&#160;</a></span>_writeColumnHeader()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -191,23 +207,121 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classout_1_1Output.html#a4122782787ec8128dad607da20f4af40">out::Output::Output</a> </td>
+          <td class="memname">void out::EnergyOutput::_writeColumnHeader </td>
           <td>(</td>
-          <td class="paramtype">const Output &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classout_1_1EnergyColumns.html">EnergyColumns</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>columns</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
+<p>Write the marker (if not yet written) and the column names line. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">columns</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="classout_1_1EnergyOutput_abe0dff2c0f7c9006ffd22fd4e4704d15_cgraph.png" border="0" usemap="#aclassout_1_1EnergyOutput_abe0dff2c0f7c9006ffd22fd4e4704d15_cgraph" loading="lazy" alt=""/></div>
+<map name="aclassout_1_1EnergyOutput_abe0dff2c0f7c9006ffd22fd4e4704d15_cgraph" id="aclassout_1_1EnergyOutput_abe0dff2c0f7c9006ffd22fd4e4704d15_cgraph">
+<area shape="rect" title="Write the marker (if not yet written) and the column names line." alt="" coords="5,65,164,110"/>
+<area shape="rect" href="classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="425,5,624,50"/>
+<area shape="poly" title=" " alt="" coords="159,62,211,50,312,37,412,31,407,33,313,42,212,56,161,67"/>
+<area shape="rect" href="classout_1_1EnergyOutput.html#a5fc828e8067c9903bc0b18793e8b0197" title="Write the PQ energy file marker line once." alt="" coords="221,65,368,110"/>
+<area shape="poly" title=" " alt="" coords="163,85,207,86,203,89,165,90"/>
+<area shape="rect" href="namespaceout.html#ae3f4d47ad38246457b3771cd4ec11bc4" title="column names line of the .en file, one token per data column" alt="" coords="212,155,377,183"/>
+<area shape="poly" title=" " alt="" coords="144,108,245,148,240,151,144,113"/>
+<area shape="rect" href="classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="672,14,837,42"/>
+<area shape="poly" title=" " alt="" coords="625,25,659,27,654,28,625,30"/>
+<area shape="poly" title=" " alt="" coords="367,66,424,53,419,55,369,71"/>
+<area shape="rect" href="namespaceout.html#a29d5c4c44b53499694a600610e658f79" title="first line of the .en file, marks it as a PQ energy file" alt="" coords="443,74,606,102"/>
+<area shape="poly" title=" " alt="" coords="368,85,430,87,425,88,369,90"/>
+<area shape="rect" href="namespaceout.html#ae530f2f398358841f96ff3d5aea78013" title="column label with unit, e.g. &quot;E(TOT)[kcal/mol]&quot;" alt="" coords="434,126,615,154"/>
+<area shape="poly" title=" " alt="" coords="377,156,421,153,416,154,378,161"/>
+<area shape="rect" href="classout_1_1EnergyColumns.html#ad1ab36dbbaa0cea0b5398657c1f5f514" title="get the active columns" alt="" coords="434,178,615,206"/>
+<area shape="poly" title=" " alt="" coords="377,174,421,181,416,181,377,180"/>
+<area shape="rect" href="namespaceout.html#af3c90da056b95356a82f5aa2f9f24905" title="construct header title" alt="" coords="477,230,572,258"/>
+<area shape="poly" title=" " alt="" coords="332,181,426,214,465,228,459,228,424,220,331,186"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="classout_1_1EnergyOutput_abe0dff2c0f7c9006ffd22fd4e4704d15_icgraph.png" border="0" usemap="#aclassout_1_1EnergyOutput_abe0dff2c0f7c9006ffd22fd4e4704d15_icgraph" loading="lazy" alt=""/></div>
+<map name="aclassout_1_1EnergyOutput_abe0dff2c0f7c9006ffd22fd4e4704d15_icgraph" id="aclassout_1_1EnergyOutput_abe0dff2c0f7c9006ffd22fd4e4704d15_icgraph">
+<area shape="rect" title="Write the marker (if not yet written) and the column names line." alt="" coords="201,5,359,50"/>
+<area shape="rect" href="classout_1_1EnergyOutput.html#aa91039fe7021bc1551396d4e2813a51d" title="Write the energy output." alt="" coords="5,5,153,50"/>
+<area shape="poly" title=" " alt="" coords="182,28,153,30,153,25,188,27"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a5fc828e8067c9903bc0b18793e8b0197" name="a5fc828e8067c9903bc0b18793e8b0197"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fc828e8067c9903bc0b18793e8b0197">&#9670;&#160;</a></span>_writeMarker()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void out::EnergyOutput::_writeMarker </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Write the PQ energy file marker line once. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="classout_1_1EnergyOutput_a5fc828e8067c9903bc0b18793e8b0197_cgraph.png" border="0" usemap="#aclassout_1_1EnergyOutput_a5fc828e8067c9903bc0b18793e8b0197_cgraph" loading="lazy" alt=""/></div>
+<map name="aclassout_1_1EnergyOutput_a5fc828e8067c9903bc0b18793e8b0197_cgraph" id="aclassout_1_1EnergyOutput_a5fc828e8067c9903bc0b18793e8b0197_cgraph">
+<area shape="rect" title="Write the PQ energy file marker line once." alt="" coords="5,36,153,81"/>
+<area shape="rect" href="classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="201,5,400,50"/>
+<area shape="poly" title=" " alt="" coords="153,46,188,43,183,44,154,51"/>
+<area shape="rect" href="namespaceout.html#a29d5c4c44b53499694a600610e658f79" title="first line of the .en file, marks it as a PQ energy file" alt="" coords="219,74,382,102"/>
+<area shape="poly" title=" " alt="" coords="153,65,206,74,200,75,153,71"/>
+<area shape="rect" href="classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="448,14,612,42"/>
+<area shape="poly" title=" " alt="" coords="400,25,435,27,430,28,401,30"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="classout_1_1EnergyOutput_a5fc828e8067c9903bc0b18793e8b0197_icgraph.png" border="0" usemap="#aclassout_1_1EnergyOutput_a5fc828e8067c9903bc0b18793e8b0197_icgraph" loading="lazy" alt=""/></div>
+<map name="aclassout_1_1EnergyOutput_a5fc828e8067c9903bc0b18793e8b0197_icgraph" id="aclassout_1_1EnergyOutput_a5fc828e8067c9903bc0b18793e8b0197_icgraph">
+<area shape="rect" title="Write the PQ energy file marker line once." alt="" coords="407,40,554,85"/>
+<area shape="rect" href="classout_1_1EnergyOutput.html#abe0dff2c0f7c9006ffd22fd4e4704d15" title="Write the marker (if not yet written) and the column names line." alt="" coords="201,5,359,50"/>
+<area shape="poly" title=" " alt="" coords="389,47,359,44,360,39,394,47"/>
+<area shape="rect" href="classout_1_1EnergyOutput.html#a9d5f1e800a256263a3cd54dabcc6fe3f" title="Write energy file metadata." alt="" coords="206,75,354,119"/>
+<area shape="poly" title=" " alt="" coords="395,77,354,87,353,82,389,78"/>
+<area shape="rect" href="classout_1_1EnergyOutput.html#aa91039fe7021bc1551396d4e2813a51d" title="Write the energy output." alt="" coords="5,5,153,50"/>
+<area shape="poly" title=" " alt="" coords="183,29,153,30,152,25,188,27"/>
+</map>
+</div>
+
 </div>
 </div>
 <a id="a7561fea7922b9c7d1c77b6a5d8fa2f2f" name="a7561fea7922b9c7d1c77b6a5d8fa2f2f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7561fea7922b9c7d1c77b6a5d8fa2f2f">&#9670;&#160;</a></span>Output() <span class="overload">[2/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7561fea7922b9c7d1c77b6a5d8fa2f2f">&#9670;&#160;</a></span>Output() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -232,7 +346,7 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <a id="a4122782787ec8128dad607da20f4af40" name="a4122782787ec8128dad607da20f4af40"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4122782787ec8128dad607da20f4af40">&#9670;&#160;</a></span>Output() <span class="overload">[3/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4122782787ec8128dad607da20f4af40">&#9670;&#160;</a></span>Output() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -249,10 +363,18 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Construct a new <a class="el" href="classout_1_1Output.html" title="Base class for output files.">Output</a> object. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">filename</td><td>name of the output file </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -281,14 +403,7 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Write the energy output. </p>
-<ul>
-<li>Coulomb and Non-Coulomb energies contain the intra and inter energies.</li>
-<li>Bond, <a class="el" href="unit__types_8hpp.html#ac4b24ee7d3b0e14f59e14796aeba8e30">Angle</a>, Dihedral and Improper energies are only available if the force field is active.</li>
-<li>qm energy is only available if qm is active.</li>
-<li>coulomb and non-coulomb energies are only available if mm is active.</li>
-<li>volume and density are only available if manostat is active.</li>
-<li>nose hoover momentum and friction energies are only available if nose hoover thermostat is active.</li>
-</ul>
+<p>the columns come from <a class="el" href="classout_1_1EnergyColumns.html" title="the active energy columns in output order, shared by the energy (.en) and info (.info) output">EnergyColumns</a>, the same list as the info file; the first call also writes the header lines</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">step</td><td></td></tr>
@@ -302,16 +417,28 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="classout_1_1EnergyOutput_aa91039fe7021bc1551396d4e2813a51d_cgraph.png" border="0" usemap="#aclassout_1_1EnergyOutput_aa91039fe7021bc1551396d4e2813a51d_cgraph" loading="lazy" alt=""/></div>
 <map name="aclassout_1_1EnergyOutput_aa91039fe7021bc1551396d4e2813a51d_cgraph" id="aclassout_1_1EnergyOutput_aa91039fe7021bc1551396d4e2813a51d_cgraph">
-<area shape="rect" title="Write the energy output." alt="" coords="5,116,153,160"/>
-<area shape="rect" href="classout_1_1Output.html#ae611096f30d0d89358bf1a71f7e65e27" title=" " alt="" coords="201,29,400,57"/>
-<area shape="poly" title=" " alt="" coords="113,113,154,88,200,66,221,61,216,63,202,71,156,93,116,117"/>
-<area shape="rect" href="classsettings_1_1GeneralSettings.html#a5b6c55783018fc3a9a8234ec902ca594" title="Returns true if the jobtype is a hybrid type simulation." alt="" coords="208,81,393,126"/>
-<area shape="poly" title=" " alt="" coords="152,124,195,119,190,121,154,129"/>
-<area shape="rect" href="classsettings_1_1GeneralSettings.html#a160c5a50d25f3fe713bd0a0aebc24347" title="Returns true if the MM simulations are activated." alt="" coords="208,150,393,195"/>
-<area shape="poly" title=" " alt="" coords="153,147,195,155,190,156,154,152"/>
-<area shape="rect" href="classsettings_1_1GeneralSettings.html#a51e17c918732832f099b4bd8a7a7e64f" title="Returns true if the QM simulations are activated." alt="" coords="208,220,393,264"/>
-<area shape="poly" title=" " alt="" coords="116,158,202,205,218,214,212,213,199,210,115,163"/>
-<area shape="poly" title=" " alt="" coords="262,29,256,20,261,11,276,5,300,3,326,5,342,14,337,14,325,10,300,8,277,10,265,15,262,20,267,29"/>
+<area shape="rect" title="Write the energy output." alt="" coords="5,77,153,122"/>
+<area shape="rect" href="classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="620,5,820,50"/>
+<area shape="poly" title=" " alt="" coords="152,75,200,62,303,43,407,32,508,26,607,26,602,27,508,31,407,37,304,48,201,68,154,79"/>
+<area shape="rect" href="classout_1_1EnergyOutput.html#abe0dff2c0f7c9006ffd22fd4e4704d15" title="Write the marker (if not yet written) and the column names line." alt="" coords="201,77,359,122"/>
+<area shape="poly" title=" " alt="" coords="152,97,187,98,183,101,154,102"/>
+<area shape="rect" href="classout_1_1EnergyColumns.html#ad1ab36dbbaa0cea0b5398657c1f5f514" title="get the active columns" alt="" coords="629,230,811,258"/>
+<area shape="poly" title=" " alt="" coords="139,120,262,163,334,185,408,204,513,222,616,236,611,236,513,227,406,209,333,190,260,168,138,125"/>
+<area shape="rect" href="classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="868,14,1032,42"/>
+<area shape="poly" title=" " alt="" coords="820,25,855,27,849,28,821,30"/>
+<area shape="poly" title=" " alt="" coords="356,74,406,62,508,46,607,36,602,38,508,51,408,68,358,79"/>
+<area shape="rect" href="classout_1_1EnergyOutput.html#a5fc828e8067c9903bc0b18793e8b0197" title="Write the PQ energy file marker line once." alt="" coords="416,77,563,122"/>
+<area shape="poly" title=" " alt="" coords="359,97,403,99,398,100,360,102"/>
+<area shape="rect" href="namespaceout.html#ae3f4d47ad38246457b3771cd4ec11bc4" title="column names line of the .en file, one token per data column" alt="" coords="407,167,572,195"/>
+<area shape="poly" title=" " alt="" coords="340,120,441,161,435,162,339,125"/>
+<area shape="poly" title=" " alt="" coords="563,74,634,54,629,56,564,79"/>
+<area shape="rect" href="namespaceout.html#a29d5c4c44b53499694a600610e658f79" title="first line of the .en file, marks it as a PQ energy file" alt="" coords="638,74,802,102"/>
+<area shape="poly" title=" " alt="" coords="563,93,626,92,620,93,564,98"/>
+<area shape="rect" href="namespaceout.html#ae530f2f398358841f96ff3d5aea78013" title="column label with unit, e.g. &quot;E(TOT)[kcal/mol]&quot;" alt="" coords="630,126,810,154"/>
+<area shape="poly" title=" " alt="" coords="570,164,622,157,627,156,571,169"/>
+<area shape="poly" title=" " alt="" coords="543,193,621,214,653,225,648,225,620,220,542,198"/>
+<area shape="rect" href="namespaceout.html#af3c90da056b95356a82f5aa2f9f24905" title="construct header title" alt="" coords="672,178,768,206"/>
+<area shape="poly" title=" " alt="" coords="572,182,660,189,654,189,573,187"/>
 </map>
 </div>
 
@@ -344,12 +471,63 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="classout_1_1EnergyOutput_a9d5f1e800a256263a3cd54dabcc6fe3f_cgraph.png" border="0" usemap="#aclassout_1_1EnergyOutput_a9d5f1e800a256263a3cd54dabcc6fe3f_cgraph" loading="lazy" alt=""/></div>
 <map name="aclassout_1_1EnergyOutput_a9d5f1e800a256263a3cd54dabcc6fe3f_cgraph" id="aclassout_1_1EnergyOutput_a9d5f1e800a256263a3cd54dabcc6fe3f_cgraph">
-<area shape="rect" title="Write energy file metadata." alt="" coords="5,21,153,66"/>
-<area shape="rect" href="classout_1_1Output.html#ae611096f30d0d89358bf1a71f7e65e27" title=" " alt="" coords="201,29,400,57"/>
-<area shape="poly" title=" " alt="" coords="153,41,187,43,182,43,153,46"/>
-<area shape="poly" title=" " alt="" coords="262,28,256,20,261,11,276,5,300,3,326,5,342,14,337,14,325,10,300,8,277,10,265,15,262,20,267,30"/>
+<area shape="rect" title="Write energy file metadata." alt="" coords="5,36,153,81"/>
+<area shape="rect" href="classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="396,5,595,50"/>
+<area shape="poly" title=" " alt="" coords="153,50,381,34,380,39,153,56"/>
+<area shape="rect" href="classout_1_1EnergyOutput.html#a5fc828e8067c9903bc0b18793e8b0197" title="Write the PQ energy file marker line once." alt="" coords="201,65,348,110"/>
+<area shape="poly" title=" " alt="" coords="153,67,188,74,182,75,153,72"/>
+<area shape="rect" href="classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="643,14,808,42"/>
+<area shape="poly" title=" " alt="" coords="596,25,630,27,625,28,596,30"/>
+<area shape="poly" title=" " alt="" coords="348,65,394,55,399,54,349,70"/>
+<area shape="rect" href="namespaceout.html#a29d5c4c44b53499694a600610e658f79" title="first line of the .en file, marks it as a PQ energy file" alt="" coords="414,74,577,102"/>
+<area shape="poly" title=" " alt="" coords="348,85,401,88,396,88,349,90"/>
 </map>
 </div>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a7dc48b54aaf4726d76454bd0dad1308e" name="a7dc48b54aaf4726d76454bd0dad1308e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7dc48b54aaf4726d76454bd0dad1308e">&#9670;&#160;</a></span>_columnHeaderWritten</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool out::EnergyOutput::_columnHeaderWritten = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6bb1792cc82adebbf01846341a724ff0" name="a6bb1792cc82adebbf01846341a724ff0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bb1792cc82adebbf01846341a724ff0">&#9670;&#160;</a></span>_markerWritten</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool out::EnergyOutput::_markerWritten = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

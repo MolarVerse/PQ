@@ -1,0 +1,9 @@
+<map id="opt::Optimizer::updateHistory" name="opt::Optimizer::updateHistory">
+<area shape="rect" id="Node000001" title="update the optimizer history" alt="" coords="5,83,220,111"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBox.html#a21fd0b087e5d59e1f02b9d1d63854d70" title="get all forces of all atoms" alt="" coords="291,5,462,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,80,279,52,274,55,169,85"/>
+<area shape="rect" id="Node000003" href="$classopt_1_1Optimizer.html#aa8c329b8ec9272b466ebc47b5ade69df" title=" " alt="" coords="268,75,486,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="220,94,254,96,249,98,221,100"/>
+<area shape="rect" id="Node000004" href="$classmolsys_1_1SimulationBox.html#a0751ad285601f4670db4f7d76327ec67" title="get all positions of all atoms" alt="" coords="291,144,462,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="168,109,279,139,274,141,168,114"/>
+</map>

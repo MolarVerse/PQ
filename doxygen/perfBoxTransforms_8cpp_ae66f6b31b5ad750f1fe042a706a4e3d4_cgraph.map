@@ -1,16 +1,18 @@
 <map id="main" name="main">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,114,60,142"/>
-<area shape="rect" id="Node000002" href="$classmolsys_1_1OrthorhombicBox.html#a66eda5599939e9f6eddabf438d1fcb55" title="get the box matrix" alt="" coords="108,5,298,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="45,112,72,86,106,60,119,55,115,59,109,65,75,90,49,115"/>
-<area shape="rect" id="Node000004" href="$classmolsys_1_1OrthorhombicBox.html#a29fbf767dac71112f9e2c9fcda3035f0" title="get the inverse of the box matrix" alt="" coords="108,75,298,119"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="59,121,94,115,90,119,61,125"/>
-<area shape="rect" id="Node000005" href="$perfAlloc_8hpp.html#ab7bc288a8f43eaf48e260d2a803740c5" title=" " alt="" coords="145,143,261,171"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="60,130,131,143,127,146,60,135"/>
-<area shape="rect" id="Node000006" href="$classmolsys_1_1OrthorhombicBox.html#a9cdf3b454dde0b02613fdf35f71979e0" title=" " alt="" coords="108,195,298,239"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="50,139,78,160,109,180,121,188,116,188,106,185,75,164,50,144"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,152,60,180"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1OrthorhombicBox.html#ac69e94a2e71864ed4483b3d77c1bc771" title="get the box matrix" alt="" coords="108,5,298,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="38,151,64,107,83,82,106,60,115,56,112,60,109,64,87,85,68,110,43,153"/>
+<area shape="rect" id="Node000004" href="$classmolsys_1_1OrthorhombicBox.html#a19a4797abca42b64bbb37bc26db0d249" title="get the inverse of the box matrix" alt="" coords="108,75,298,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="59,151,107,129,125,124,121,127,109,134,62,155"/>
+<area shape="rect" id="Node000005" href="$classlinalg_1_1StaticMatrix3x3.html#a8019d159a173e1a916e78bbcdec32c55" title=" " alt="" coords="119,144,287,189"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="59,164,105,165,101,168,61,169"/>
+<area shape="rect" id="Node000006" href="$perfAlloc_8hpp.html#ab7bc288a8f43eaf48e260d2a803740c5" title=" " alt="" coords="145,212,261,240"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="60,177,109,199,132,208,127,209,107,203,60,183"/>
+<area shape="rect" id="Node000007" href="$classmolsys_1_1OrthorhombicBox.html#abbf514436a84757de7aab4c60fbc2699" title="Wrap a position into the box using periodic boundary conditions." alt="" coords="108,264,298,309"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="43,178,71,214,109,250,118,256,112,256,106,254,67,217,42,183"/>
 <area shape="rect" id="Node000003" href="$namespacelinalg.html#a9b44a11e7c2d9418476b3a992d903ae2" title=" " alt="" coords="360,48,523,76"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="298,39,347,48,342,49,299,44"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="298,81,347,76,342,77,299,86"/>
-<area shape="rect" id="Node000007" href="$classmolsys_1_1OrthorhombicBox.html#a8a21d197fdb8c4fd7fa6f9a78850c578" title="applies the periodic boundary conditions" alt="" coords="346,195,536,239"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="299,214,333,217,328,217,299,220"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="298,39,347,47,342,49,299,44"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="298,81,347,75,342,78,300,86"/>
+<area shape="rect" id="Node000008" href="$classmolsys_1_1OrthorhombicBox.html#a48aec2e26901fec4cd0f9fa6cb3ab53d" title="applies the periodic boundary conditions" alt="" coords="346,264,536,309"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="299,284,333,286,328,286,299,289"/>
 </map>

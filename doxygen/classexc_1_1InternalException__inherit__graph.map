@@ -1,0 +1,9 @@
+<map id="exc::InternalException" name="exc::InternalException">
+<area shape="rect" id="Node000001" title="Exception for internal errors that should never happen." alt="" coords="34,579,190,674"/>
+<area shape="rect" id="Node000002" href="$classexc_1_1BaseException.html" title=" " alt="" coords="5,358,218,531"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,543,114,580,109,579,110,548"/>
+<area shape="rect" id="Node000003" href="$classexc_1_1PQException.html" title="Base class for all custom exceptions in the application." alt="" coords="43,126,180,310"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="112,322,114,358,109,358,111,327"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="60,5,163,78"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="112,90,114,126,109,126,111,95"/>
+</map>

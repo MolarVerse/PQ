@@ -1,23 +1,23 @@
 <map id="TEST" name="TEST">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,263,59,291"/>
-<area shape="rect" id="Node000002" href="$classsetup_1_1QMSetup.html#a56b699823a9091c8126cdcdc8cf7c2ff" title="write info about the QM setup" alt="" coords="107,263,335,291"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,275,93,275,89,279,61,279"/>
-<area shape="rect" id="Node000003" href="$classsettings_1_1GeneralSettings.html#a1862423df5853a9d58a116a6c9fd577a" title="get the floating point string representation used in pybind11 bindings" alt="" coords="383,5,601,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="227,261,248,222,281,167,326,110,353,83,381,60,392,56,388,59,385,64,356,87,330,114,286,171,252,224,231,264"/>
-<area shape="rect" id="Node000004" href="$classsettings_1_1GeneralSettings.html#a368adf98ad2522bf095901b58016a146" title="get the floating point type" alt="" coords="400,75,585,119"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="232,261,292,198,335,162,382,129,396,124,392,128,384,134,338,166,296,202,236,265"/>
-<area shape="rect" id="Node000005" href="$structMaceModelMeta.html#a9c83386df354e99c74fa80231f13dbc8" title=" " alt="" coords="398,143,586,171"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="240,261,302,221,382,180,404,174,400,177,384,185,305,225,244,265"/>
-<area shape="rect" id="Node000006" href="$structMaceModelTypeMeta.html#a0e7ceea77240cc13feef1a821d8e44db" title=" " alt="" coords="408,195,576,239"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="286,260,395,237,391,240,288,265"/>
-<area shape="rect" id="Node000007" href="$structMaceModeMeta.html#a79f8ff947367e111241a67f79169d4d8" title=" " alt="" coords="400,263,584,291"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="335,274,387,276,382,278,336,280"/>
-<area shape="rect" id="Node000008" href="$structQMMethodMeta.html#ac7b17240ca445e36d9a8ba58d5ed7a7c" title=" " alt="" coords="400,315,584,343"/>
-<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="297,289,404,311,399,313,297,294"/>
-<area shape="rect" id="Node000009" href="$structSlakosTypeMeta.html#a0e6a1eceb0020c75fb0008b839b6845b" title=" " alt="" coords="400,367,585,395"/>
-<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="248,289,310,320,384,352,411,362,406,363,382,357,307,325,248,294"/>
-<area shape="rect" id="Node000010" href="$structXtbMethodMeta.html#a0ca84f339c82f9e42ceb579ec0b7d4d6" title=" " alt="" coords="400,419,584,447"/>
-<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="236,289,298,345,339,377,384,404,403,414,398,414,382,409,336,381,294,350,235,294"/>
-<area shape="rect" id="Node000011" href="$classout_1_1StdoutOutput.html#a7614a4229387a5ac36fdea4cb176ae67" title="write a message to the stdout to issue a warning about the setup" alt="" coords="420,471,564,515"/>
-<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="231,288,256,323,290,368,334,415,384,456,408,471,403,470,382,461,330,419,286,372,251,327,230,294"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,175,59,202"/>
+<area shape="rect" id="Node000002" href="$classExternalQMSettings.html#a0a8c409895c0a9a84bf84a5cb23052ea" title="finalizes the external QM settings by performing necessary checks and setups" alt="" coords="146,66,296,111"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,173,165,116,163,121,61,177"/>
+<area shape="rect" id="Node000004" href="$classsetup_1_1QMSetup.html#a56b699823a9091c8126cdcdc8cf7c2ff" title="write info about the QM setup" alt="" coords="107,204,335,232"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="58,190,115,199,111,203,60,195"/>
+<area shape="rect" id="Node000003" href="$namespaceutilities.html#afb2cdc567e8c22ea1ead02ac364db1d0" title="returns a copy of a string all lower case" alt="" coords="396,5,559,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="295,66,410,36,406,39,298,71"/>
+<area shape="rect" id="Node000005" href="$structMaceModelMeta.html#a9c83386df354e99c74fa80231f13dbc8" title=" " alt="" coords="383,57,571,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="235,202,296,150,337,120,382,94,399,89,394,92,384,99,340,124,299,154,239,206"/>
+<area shape="rect" id="Node000006" href="$structMaceModelTypeMeta.html#a0e7ceea77240cc13feef1a821d8e44db" title=" " alt="" coords="394,109,561,154"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="263,201,396,157,392,161,265,206"/>
+<area shape="rect" id="Node000007" href="$structMaceModeMeta.html#a79f8ff947367e111241a67f79169d4d8" title=" " alt="" coords="385,177,569,205"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="335,203,372,201,367,203,336,208"/>
+<area shape="rect" id="Node000008" href="$structQMMethodMeta.html#ac7b17240ca445e36d9a8ba58d5ed7a7c" title=" " alt="" coords="385,229,569,257"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="335,227,372,232,367,233,336,232"/>
+<area shape="rect" id="Node000009" href="$structSlakosTypeMeta.html#a0e6a1eceb0020c75fb0008b839b6845b" title=" " alt="" coords="384,281,570,309"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="267,230,384,266,413,276,408,277,382,271,267,235"/>
+<area shape="rect" id="Node000010" href="$structXtbMethodMeta.html#a0ca84f339c82f9e42ceb579ec0b7d4d6" title=" " alt="" coords="385,333,569,361"/>
+<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="241,229,303,273,384,318,404,328,399,328,382,323,300,277,240,235"/>
+<area shape="rect" id="Node000011" href="$classout_1_1StdoutOutput.html#a7614a4229387a5ac36fdea4cb176ae67" title="write a message to the stdout to issue a warning about the setup" alt="" coords="405,385,549,430"/>
+<area shape="poly" id="edge10_Node000004_Node000011" title=" " alt="" coords="234,230,295,296,338,336,384,370,394,378,389,377,382,375,334,340,291,300,233,235"/>
 </map>

@@ -1,5 +1,7 @@
 <map id="input::molDescriptor::MoldescriptorReader::_processQMReferenceEnergy" name="input::molDescriptor::MoldescriptorReader::_processQMReferenceEnergy">
-<area shape="rect" id="Node000001" title="process the optional QM reference energy line of a molecule" alt="" coords="5,5,225,67"/>
-<area shape="rect" id="Node000002" href="$classmolsys_1_1MoleculeType.html#ae1df49140290274134a3d3e99ca48109" title="sets the QM reference energy of the molecule type" alt="" coords="273,14,455,58"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,34,259,36,254,36,225,39"/>
+<area shape="rect" id="Node000001" title="process the optional QM reference energy line of a molecule" alt="" coords="5,19,225,81"/>
+<area shape="rect" id="Node000002" href="$version_8cpp.html#a4ab3803d00cc78ed60d758e339468edd" title="Checks if the given version is valid." alt="" coords="332,5,396,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,34,319,24,314,26,225,39"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1MoleculeType.html#a6fea972d615c25cf4e1d23fa5b2b115d" title="sets the QM reference energy of the molecule type" alt="" coords="273,57,455,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="225,60,260,66,255,67,225,65"/>
 </map>

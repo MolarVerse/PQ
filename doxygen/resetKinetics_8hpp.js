@@ -1,4 +1,4 @@
 var resetKinetics_8hpp =
 [
-    [ "resetKinetics::ResetKinetics", "classresetKinetics_1_1ResetKinetics.html", "classresetKinetics_1_1ResetKinetics" ]
+    [ "kinetics::ResetKinetics", "classkinetics_1_1ResetKinetics.html", "classkinetics_1_1ResetKinetics" ]
 ];

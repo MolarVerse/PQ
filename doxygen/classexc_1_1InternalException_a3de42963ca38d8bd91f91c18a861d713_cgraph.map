@@ -1,0 +1,7 @@
+<map id="exc::InternalException::InternalException" name="exc::InternalException::InternalException">
+<area shape="rect" id="Node000001" title="Constructs an InternalException with a message." alt="" coords="5,61,172,106"/>
+<area shape="rect" id="Node000002" href="$classexc_1_1BaseException.html#a60e3eceb1fdf78c30c90199fc93c27e9" title=" " alt="" coords="220,5,428,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,67,207,64,202,65,173,72"/>
+<area shape="rect" id="Node000003" href="$qmSettings_8cpp.html#afe12df3ae6696d79d3ba67f510068283" title="returns an unordered map as string" alt="" coords="295,108,353,136"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,94,282,114,277,116,172,100"/>
+</map>

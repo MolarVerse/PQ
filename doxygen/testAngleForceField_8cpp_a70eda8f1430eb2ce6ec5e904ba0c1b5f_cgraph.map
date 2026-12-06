@@ -1,5 +1,9 @@
 <map id="TEST_F" name="TEST_F">
-<area shape="rect" id="Node000001" title="regression test for the sin(alpha) guard: a strictly collinear arrangement (alpha == pi) used to prod..." alt="" coords="5,14,74,42"/>
-<area shape="rect" id="Node000002" href="$classff_1_1AngleForceField.html#a8086ad36d676b4435037310026a4d264" title="set angle parameters" alt="" coords="122,5,263,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,25,109,27,104,28,74,30"/>
+<area shape="rect" id="Node000001" title="regression test for the sin(alpha) guard: a strictly collinear arrangement (alpha == pi) used to prod..." alt="" coords="5,83,74,111"/>
+<area shape="rect" id="Node000002" href="$classPotentialSettings.html#a5e418d19438320d17619dca5d3092dc5" title="Set the Coulomb radius cut off in the PotentialSettings class." alt="" coords="122,5,351,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,80,121,60,144,54,140,57,123,65,74,85"/>
+<area shape="rect" id="Node000003" href="$classff_1_1AngleForceField.html#a8086ad36d676b4435037310026a4d264" title="set angle parameters" alt="" coords="166,75,307,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="74,94,152,95,148,99,75,100"/>
+<area shape="rect" id="Node000004" href="$classlinalg_1_1Vector3D.html#a7ff66d35c237e49b9ceb8b6b0e7e2dc9" title=" " alt="" coords="149,144,324,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="73,109,123,129,145,138,139,139,121,134,72,114"/>
 </map>

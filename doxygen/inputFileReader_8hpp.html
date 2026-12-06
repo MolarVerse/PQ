@@ -99,81 +99,121 @@ $(function(){initNavTree('inputFileReader_8hpp.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;cstddef&gt;</code><br />
-<code>#include &lt;map&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;string_view&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 <code>#include &quot;<a class="el" href="jobtype_8hpp.html">enums/jobtype.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="config_2enums_2potential_8hpp.html">enums/potential.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="inputFileParser_8hpp.html">inputFileParser.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="unit__types_8hpp.html">unit_types.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for inputFileReader.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="inputFileReader_8hpp__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2include_2input_2inputFileReader_8hpp" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2include_2input_2inputFileReader_8hpp" id="a_2home_2runner_2work_2PQ_2PQ_2include_2input_2inputFileReader_8hpp">
-<area shape="rect" title=" " alt="" coords="958,5,1149,67"/>
-<area shape="rect" title=" " alt="" coords="52,418,122,445"/>
-<area shape="poly" title=" " alt="" coords="955,39,721,44,431,54,293,64,175,78,87,95,58,106,41,117,20,150,10,187,9,227,16,267,28,307,43,344,74,404,69,405,38,347,23,309,11,269,4,227,5,186,15,147,37,113,56,101,86,90,174,72,293,59,431,49,721,38,960,37"/>
-<area shape="rect" title=" " alt="" coords="993,191,1043,218"/>
-<area shape="poly" title=" " alt="" coords="1049,66,1026,177,1022,174,1045,69"/>
-<area shape="rect" title=" " alt="" coords="988,493,1064,521"/>
-<area shape="poly" title=" " alt="" coords="1098,65,1128,92,1156,124,1176,161,1182,182,1184,203,1184,357,1181,380,1173,401,1146,438,1109,467,1072,489,1070,484,1106,463,1142,434,1169,399,1176,379,1179,357,1179,203,1177,183,1171,163,1151,127,1124,95,1097,70"/>
-<area shape="rect" title=" " alt="" coords="290,493,348,521"/>
-<area shape="poly" title=" " alt="" coords="955,42,754,56,503,83,380,102,268,127,177,157,141,174,113,193,81,221,53,251,32,281,17,313,9,345,10,377,21,410,42,444,57,456,80,466,142,483,212,494,277,503,272,503,212,499,141,488,78,471,54,460,38,447,16,412,5,378,4,344,12,311,27,279,49,247,77,217,109,189,138,169,175,152,267,122,379,97,502,77,753,51,960,40"/>
-<area shape="rect" title=" " alt="" coords="1219,115,1315,143"/>
-<area shape="poly" title=" " alt="" coords="1125,65,1225,109,1220,109,1125,70"/>
-<area shape="rect" title=" " alt="" coords="601,493,664,521"/>
-<area shape="poly" title=" " alt="" coords="1063,65,1077,129,1083,203,1083,357,1082,407,1074,427,1057,447,1028,464,987,477,883,495,772,505,679,508,679,503,771,499,883,490,986,472,1026,459,1053,443,1070,425,1077,406,1078,357,1078,203,1071,130,1060,69"/>
-<area shape="rect" href="jobtype_8hpp.html" title=" " alt="" coords="1339,115,1486,143"/>
-<area shape="poly" title=" " alt="" coords="1150,59,1348,110,1343,111,1150,64"/>
-<area shape="rect" href="inputFileParser_8hpp.html" title=" " alt="" coords="716,115,861,143"/>
-<area shape="poly" title=" " alt="" coords="963,69,842,112,840,107,967,67"/>
-<area shape="rect" title=" " alt="" coords="1261,191,1326,218"/>
-<area shape="poly" title=" " alt="" coords="1394,142,1328,185,1326,180,1389,144"/>
-<area shape="rect" title=" " alt="" coords="1351,191,1474,218"/>
-<area shape="poly" title=" " alt="" coords="1414,141,1415,177,1410,173,1411,145"/>
-<area shape="rect" title=" " alt="" coords="1498,191,1706,218"/>
-<area shape="poly" title=" " alt="" coords="1447,141,1557,185,1551,185,1446,146"/>
-<area shape="poly" title=" " alt="" coords="713,133,564,141,384,152,226,169,172,180,142,193,122,215,108,240,97,269,90,298,85,356,87,403,81,402,80,355,85,297,92,267,103,238,118,212,139,189,170,175,225,164,384,147,564,136,718,131"/>
-<area shape="poly" title=" " alt="" coords="830,141,981,190,975,191,829,146"/>
-<area shape="poly" title=" " alt="" coords="713,133,559,144,467,154,376,168,292,187,224,211,198,226,178,242,166,260,162,279,162,357,165,379,173,400,186,419,201,436,239,465,278,488,273,488,236,469,198,440,181,422,168,403,160,381,156,357,156,279,161,258,174,238,195,222,222,207,291,182,375,163,466,149,559,139,718,131"/>
-<area shape="rect" title=" " alt="" coords="957,418,1044,445"/>
-<area shape="poly" title=" " alt="" coords="799,141,985,405,980,405,796,145"/>
-<area shape="rect" href="inputRegistry_8hpp.html" title=" " alt="" coords="601,191,736,218"/>
-<area shape="poly" title=" " alt="" coords="769,142,704,185,701,180,765,144"/>
-<area shape="rect" href="inputParam_8hpp.html" title=" " alt="" coords="607,266,730,294"/>
-<area shape="poly" title=" " alt="" coords="670,217,671,252,666,249,667,221"/>
-<area shape="rect" title=" " alt="" coords="451,266,582,294"/>
-<area shape="poly" title=" " alt="" coords="644,218,558,262,556,257,639,220"/>
-<area shape="poly" title=" " alt="" coords="730,287,828,306,881,321,933,339,1005,366,1033,384,1057,416,1062,433,1061,451,1046,483,1043,479,1056,449,1057,434,1053,419,1029,388,1003,370,932,345,880,326,826,312,730,293"/>
-<area shape="poly" title=" " alt="" coords="604,296,520,319,482,332,455,344,417,376,383,412,335,482,332,478,379,409,413,372,452,340,480,327,518,314,609,294"/>
-<area shape="poly" title=" " alt="" coords="669,293,639,479,635,476,664,296"/>
-<area shape="poly" title=" " alt="" coords="730,288,811,307,854,321,895,340,942,371,981,407,975,406,939,375,892,344,852,326,809,312,730,293"/>
-<area shape="rect" title=" " alt="" coords="458,493,532,521"/>
-<area shape="poly" title=" " alt="" coords="613,295,542,319,510,332,489,344,465,367,449,389,444,414,450,444,459,464,473,483,468,481,455,466,445,446,439,414,444,387,461,363,485,340,508,327,540,314,618,294"/>
-<area shape="rect" href="inputKeyBase_8hpp.html" title=" " alt="" coords="197,342,335,370"/>
-<area shape="poly" title=" " alt="" coords="604,294,351,342,349,337,609,291"/>
-<area shape="rect" href="keyMetaData_8hpp.html" title=" " alt="" coords="459,418,595,445"/>
-<area shape="poly" title=" " alt="" coords="608,296,544,318,517,330,501,344,496,358,497,373,510,406,505,404,492,374,491,357,497,340,515,326,542,313,613,294"/>
-<area shape="rect" href="keyRegistry_8hpp.html" title=" " alt="" coords="757,342,881,370"/>
-<area shape="poly" title=" " alt="" coords="696,292,781,335,776,335,695,297"/>
-<area shape="rect" href="keyValidatorBase_8hpp.html" title=" " alt="" coords="670,418,832,445"/>
-<area shape="poly" title=" " alt="" coords="677,292,739,405,734,403,674,296"/>
-<area shape="rect" title=" " alt="" coords="511,342,631,370"/>
-<area shape="poly" title=" " alt="" coords="653,293,601,335,599,330,649,296"/>
-<area shape="poly" title=" " alt="" coords="232,372,134,414,132,409,236,368"/>
-<area shape="poly" title=" " alt="" coords="272,368,312,479,307,478,269,372"/>
-<area shape="poly" title=" " alt="" coords="290,368,361,403,448,443,521,469,589,493,584,493,519,474,446,448,359,408,290,373"/>
-<area shape="poly" title=" " alt="" coords="493,446,363,493,362,488,487,446"/>
-<area shape="poly" title=" " alt="" coords="547,443,604,485,599,484,545,448"/>
-<area shape="poly" title=" " alt="" coords="524,444,508,481,505,477,519,447"/>
-<area shape="poly" title=" " alt="" coords="838,368,998,484,993,484,836,373"/>
-<area shape="poly" title=" " alt="" coords="830,367,851,405,854,427,847,447,819,466,776,481,679,502,678,497,774,476,817,461,842,444,848,426,846,407,828,372"/>
-<area shape="poly" title=" " alt="" coords="852,368,957,412,952,411,851,373"/>
-<area shape="poly" title=" " alt="" coords="769,370,595,416,594,411,764,371"/>
-<area shape="poly" title=" " alt="" coords="809,369,775,408,772,404,805,371"/>
-<area shape="poly" title=" " alt="" coords="801,443,975,492,970,492,800,449"/>
-<area shape="poly" title=" " alt="" coords="676,446,364,501,363,496,671,445"/>
+<area shape="rect" title=" " alt="" coords="283,5,475,67"/>
+<area shape="rect" title=" " alt="" coords="254,435,323,462"/>
+<area shape="poly" title=" " alt="" coords="374,65,356,143,336,200,317,242,301,285,287,342,284,382,287,420,282,418,279,382,282,342,295,284,312,240,331,198,351,142,371,70"/>
+<area shape="rect" title=" " alt="" coords="912,510,988,538"/>
+<area shape="poly" title=" " alt="" coords="474,35,674,42,789,51,904,66,1009,87,1095,116,1129,133,1154,154,1171,177,1176,203,1176,366,1175,419,1168,441,1150,464,1130,475,1093,487,1004,512,1003,507,1092,482,1128,470,1147,460,1163,439,1170,418,1171,366,1171,203,1166,179,1150,157,1126,138,1093,121,1008,92,903,71,789,57,673,47,476,40"/>
+<area shape="rect" title=" " alt="" coords="1026,510,1084,538"/>
+<area shape="poly" title=" " alt="" coords="474,40,635,49,824,64,1002,85,1075,98,1130,112,1183,126,1230,137,1249,146,1264,159,1274,178,1278,203,1278,366,1273,397,1259,424,1238,447,1213,467,1155,497,1100,515,1098,510,1153,492,1210,462,1234,443,1254,421,1268,395,1272,365,1272,203,1269,179,1260,163,1246,151,1228,142,1182,131,1129,118,1074,103,1001,91,823,70,634,55,476,45"/>
+<area shape="rect" title=" " alt="" coords="246,115,342,143"/>
+<area shape="poly" title=" " alt="" coords="349,70,319,105,314,102,352,65"/>
+<area shape="rect" title=" " alt="" coords="378,510,441,538"/>
+<area shape="poly" title=" " alt="" coords="294,70,264,90,236,117,221,138,214,156,211,203,211,366,212,395,216,418,225,439,243,460,290,481,366,508,361,509,288,486,240,464,221,441,210,420,206,396,206,366,206,203,209,155,217,135,232,113,261,86,297,66"/>
+<area shape="rect" href="jobtype_8hpp.html" title=" " alt="" coords="184,510,331,538"/>
+<area shape="poly" title=" " alt="" coords="281,70,240,92,200,122,184,139,171,159,163,180,160,203,160,365,168,405,186,441,209,473,234,500,228,500,205,476,181,444,162,407,155,366,155,203,158,179,166,156,180,136,196,118,237,88,285,66"/>
+<area shape="rect" href="config_2enums_2potential_8hpp.html" title=" " alt="" coords="5,510,161,538"/>
+<area shape="poly" title=" " alt="" coords="281,55,221,75,161,105,137,124,117,147,105,173,100,203,100,366,97,436,90,495,85,494,91,435,95,366,95,203,100,171,113,144,133,120,158,100,219,70,285,51"/>
+<area shape="rect" href="inputFileParser_8hpp.html" title=" " alt="" coords="484,115,628,143"/>
+<area shape="poly" title=" " alt="" coords="438,65,520,107,515,108,438,70"/>
+<area shape="rect" href="unit__types_8hpp.html" title=" " alt="" coords="1948,115,2066,143"/>
+<area shape="poly" title=" " alt="" coords="475,40,1934,121,1932,126,475,45"/>
+<area shape="poly" title=" " alt="" coords="331,508,350,513,357,524,355,531,348,536,345,532,350,528,352,525,347,518,332,513"/>
+<area shape="rect" title=" " alt="" coords="165,586,230,614"/>
+<area shape="poly" title=" " alt="" coords="249,537,220,576,216,572,245,540"/>
+<area shape="rect" title=" " alt="" coords="255,586,378,614"/>
+<area shape="poly" title=" " alt="" coords="269,536,299,574,294,573,267,541"/>
+<area shape="poly" title=" " alt="" coords="104,536,167,576,162,578,103,541"/>
+<area shape="poly" title=" " alt="" coords="125,536,263,579,258,583,125,541"/>
+<area shape="rect" href="inputRegistry_8hpp.html" title=" " alt="" coords="562,191,697,218"/>
+<area shape="poly" title=" " alt="" coords="570,141,609,179,603,180,569,146"/>
+<area shape="rect" href="inputParam_8hpp.html" title=" " alt="" coords="568,266,691,294"/>
+<area shape="poly" title=" " alt="" coords="631,217,632,252,627,249,628,221"/>
+<area shape="rect" title=" " alt="" coords="716,266,847,294"/>
+<area shape="poly" title=" " alt="" coords="657,216,744,259,739,260,657,222"/>
+<area shape="poly" title=" " alt="" coords="692,291,750,310,806,340,849,377,886,419,938,497,933,496,882,422,845,380,803,344,748,315,692,297"/>
+<area shape="poly" title=" " alt="" coords="692,290,705,291,790,298,900,303,1009,315,1054,325,1088,340,1124,365,1150,393,1158,409,1161,426,1159,444,1151,464,1128,490,1099,509,1097,504,1124,486,1146,461,1153,443,1155,426,1152,410,1145,396,1120,369,1086,344,1052,330,1008,320,900,308,789,303,704,297,692,295"/>
+<area shape="poly" title=" " alt="" coords="589,296,551,316,513,344,481,381,456,422,421,497,417,494,451,420,477,378,509,340,549,312,593,293"/>
+<area shape="rect" title=" " alt="" coords="501,435,588,462"/>
+<area shape="poly" title=" " alt="" coords="625,293,560,422,556,419,621,296"/>
+<area shape="rect" title=" " alt="" coords="464,510,539,538"/>
+<area shape="poly" title=" " alt="" coords="613,293,583,319,549,351,516,391,492,435,488,466,494,497,489,494,483,466,487,434,512,388,545,348,580,315,609,296"/>
+<area shape="rect" href="inputKeyBase_8hpp.html" title=" " alt="" coords="296,350,435,378"/>
+<area shape="poly" title=" " alt="" coords="585,296,424,348,422,343,589,293"/>
+<area shape="rect" href="keyMetaData_8hpp.html" title=" " alt="" coords="662,435,798,462"/>
+<area shape="poly" title=" " alt="" coords="631,292,639,337,646,362,657,385,675,406,697,426,691,425,671,410,653,388,641,364,633,338,629,297"/>
+<area shape="rect" href="keyRegistry_8hpp.html" title=" " alt="" coords="668,350,792,378"/>
+<area shape="poly" title=" " alt="" coords="646,292,705,341,700,341,645,297"/>
+<area shape="rect" href="keyValidatorBase_8hpp.html" title=" " alt="" coords="974,435,1136,462"/>
+<area shape="poly" title=" " alt="" coords="692,289,705,291,787,295,894,297,947,301,996,308,1037,321,1065,340,1075,359,1078,380,1069,422,1065,418,1072,380,1070,361,1061,344,1034,325,995,313,947,306,894,302,786,301,704,297,692,295"/>
+<area shape="rect" title=" " alt="" coords="931,350,1051,378"/>
+<area shape="poly" title=" " alt="" coords="692,291,913,339,931,346,926,346,912,345,692,296"/>
+<area shape="poly" title=" " alt="" coords="355,377,313,426,309,422,351,381"/>
+<area shape="poly" title=" " alt="" coords="435,370,607,392,709,410,810,432,920,466,1014,504,1009,504,919,471,809,437,708,415,606,397,436,375"/>
+<area shape="poly" title=" " alt="" coords="371,376,405,496,399,495,368,381"/>
+<area shape="poly" title=" " alt="" coords="789,460,1001,508,1014,513,1008,513,1000,513,789,466"/>
+<area shape="poly" title=" " alt="" coords="661,464,457,512,455,507,666,462"/>
+<area shape="poly" title=" " alt="" coords="686,464,555,509,553,504,691,462"/>
+<area shape="rect" title=" " alt="" coords="672,586,795,614"/>
+<area shape="poly" title=" " alt="" coords="732,461,735,572,731,569,728,464"/>
+<area shape="rect" title=" " alt="" coords="487,662,714,689"/>
+<area shape="poly" title=" " alt="" coords="745,460,775,490,804,529,815,550,820,573,819,595,809,615,791,629,764,642,695,661,694,655,762,637,789,625,805,612,814,593,815,573,810,552,800,532,771,493,744,465"/>
+<area shape="rect" href="deprecations_8hpp.html" title=" " alt="" coords="563,510,696,538"/>
+<area shape="poly" title=" " alt="" coords="714,462,661,503,658,499,709,464"/>
+<area shape="poly" title=" " alt="" coords="560,537,551,541,400,562,246,588,245,583,399,556,551,535,565,536"/>
+<area shape="poly" title=" " alt="" coords="571,539,388,584,387,579,576,538"/>
+<area shape="poly" title=" " alt="" coords="649,536,706,577,701,577,648,541"/>
+<area shape="poly" title=" " alt="" coords="598,538,566,560,552,572,541,587,538,604,543,620,555,636,571,653,565,651,551,639,539,623,533,604,537,585,548,569,562,556,593,540"/>
+<area shape="rect" href="version_8hpp.html" title=" " alt="" coords="552,586,649,614"/>
+<area shape="poly" title=" " alt="" coords="627,537,613,573,609,569,622,540"/>
+<area shape="poly" title=" " alt="" coords="602,612,602,648,598,644,598,616"/>
+<area shape="poly" title=" " alt="" coords="749,376,922,501,916,501,747,381"/>
+<area shape="poly" title=" " alt="" coords="718,377,668,421,600,465,457,512,455,506,598,460,664,417,713,380"/>
+<area shape="poly" title=" " alt="" coords="697,380,589,430,587,426,702,378"/>
+<area shape="poly" title=" " alt="" coords="731,377,732,421,727,418,728,381"/>
+<area shape="poly" title=" " alt="" coords="782,376,991,430,986,431,782,381"/>
+<area shape="poly" title=" " alt="" coords="1039,462,982,504,979,499,1034,464"/>
+<area shape="poly" title=" " alt="" coords="1057,461,1057,496,1053,493,1053,465"/>
+<area shape="rect" title=" " alt="" coords="2108,191,2192,218"/>
+<area shape="poly" title=" " alt="" coords="2033,141,2114,184,2108,183,2032,146"/>
+<area shape="rect" title=" " alt="" coords="2216,191,2278,218"/>
+<area shape="poly" title=" " alt="" coords="2050,141,2203,189,2198,189,2050,146"/>
+<area shape="rect" title=" " alt="" coords="1682,191,1801,218"/>
+<area shape="poly" title=" " alt="" coords="1957,144,1804,189,1803,184,1962,143"/>
+<area shape="rect" href="staticMatrix_8hpp.html" title=" " alt="" coords="1825,191,1952,218"/>
+<area shape="poly" title=" " alt="" coords="1988,142,1923,185,1921,180,1983,144"/>
+<area shape="rect" title=" " alt="" coords="1882,435,1988,462"/>
+<area shape="poly" title=" " alt="" coords="2015,141,2037,185,2058,248,2064,284,2066,320,2060,355,2047,388,2024,413,1996,431,1994,426,2021,409,2042,385,2055,354,2060,319,2059,284,2053,249,2032,187,2013,145"/>
+<area shape="rect" href="staticMatrix3x3_8hpp.html" title=" " alt="" coords="1636,266,1869,294"/>
+<area shape="poly" title=" " alt="" coords="1867,218,1791,261,1789,256,1862,220"/>
+<area shape="rect" href="staticMatrix3x3Class_8hpp.html" title=" " alt="" coords="1312,350,1499,378"/>
+<area shape="poly" title=" " alt="" coords="1822,218,1730,240,1625,269,1527,307,1445,346,1443,341,1525,302,1623,264,1729,235,1827,216"/>
+<area shape="rect" title=" " alt="" coords="1645,435,1724,462"/>
+<area shape="poly" title=" " alt="" coords="1763,292,1776,312,1787,336,1792,362,1785,388,1765,412,1738,430,1736,425,1761,408,1781,385,1786,362,1782,338,1772,315,1761,297"/>
+<area shape="rect" title=" " alt="" coords="1846,342,2032,387"/>
+<area shape="poly" title=" " alt="" coords="1783,292,1878,335,1873,335,1782,297"/>
+<area shape="rect" title=" " alt="" coords="1523,350,1598,378"/>
+<area shape="poly" title=" " alt="" coords="1724,294,1611,344,1606,346,1604,341,1609,340,1719,295"/>
+<area shape="poly" title=" " alt="" coords="1699,294,1476,349,1475,344,1694,295"/>
+<area shape="rect" title=" " alt="" coords="1622,350,1770,378"/>
+<area shape="poly" title=" " alt="" coords="1746,293,1715,340,1712,336,1741,296"/>
+<area shape="poly" title=" " alt="" coords="1451,376,1632,431,1627,431,1450,381"/>
+<area shape="poly" title=" " alt="" coords="1468,376,1511,384,1704,414,1869,438,1864,439,1704,419,1511,389,1469,381"/>
+<area shape="rect" title=" " alt="" coords="1314,435,1497,462"/>
+<area shape="poly" title=" " alt="" coords="1407,377,1408,421,1404,418,1404,381"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -181,23 +221,21 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="inputFileReader_8hpp__dep__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2include_2input_2inputFileReader_8hppdep" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2include_2input_2inputFileReader_8hppdep" id="a_2home_2runner_2work_2PQ_2PQ_2include_2input_2inputFileReader_8hppdep">
-<area shape="rect" title=" " alt="" coords="2323,5,2514,67"/>
+<area shape="rect" title=" " alt="" coords="2210,5,2401,67"/>
 <area shape="rect" href="validation_8cpp.html" title=" " alt="" coords="1532,124,1706,168"/>
-<area shape="poly" title=" " alt="" coords="2305,44,2039,70,1878,90,1719,118,1687,125,1686,120,1718,112,1878,85,2038,65,2310,43"/>
+<area shape="poly" title=" " alt="" coords="2197,47,1974,75,1846,94,1719,118,1687,126,1686,120,1718,112,1845,89,1973,70,2191,47"/>
 <area shape="rect" href="driver_8cpp.html" title=" " alt="" coords="1731,124,1907,168"/>
-<area shape="poly" title=" " alt="" coords="2311,50,2125,79,1919,118,1888,126,1887,120,1918,112,2125,74,2305,51"/>
+<area shape="poly" title=" " alt="" coords="2197,57,2063,85,1919,118,1890,126,1889,120,1918,112,2062,80,2192,57"/>
 <area shape="rect" href="inputFileReader_8cpp.html" title=" " alt="" coords="1930,124,2166,168"/>
-<area shape="poly" title=" " alt="" coords="2311,69,2123,126,2122,120,2306,70"/>
+<area shape="poly" title=" " alt="" coords="2222,73,2101,126,2099,120,2217,74"/>
 <area shape="rect" href="inputValidation_8cpp.html" title=" " alt="" coords="2189,124,2422,168"/>
-<area shape="poly" title=" " alt="" coords="2379,77,2329,125,2327,121,2374,79"/>
+<area shape="poly" title=" " alt="" coords="2307,81,2307,125,2304,121,2304,85"/>
 <area shape="rect" href="setup_8cpp.html" title=" " alt="" coords="2446,124,2619,168"/>
-<area shape="poly" title=" " alt="" coords="2462,75,2512,124,2507,122,2460,80"/>
+<area shape="poly" title=" " alt="" coords="2383,71,2489,123,2484,123,2382,77"/>
 <area shape="rect" href="testInputFileReader_8hpp.html" title=" " alt="" coords="2642,115,2822,177"/>
-<area shape="poly" title=" " alt="" coords="2522,70,2647,115,2642,114,2521,75"/>
+<area shape="poly" title=" " alt="" coords="2417,60,2631,112,2645,118,2640,118,2630,118,2416,65"/>
 <area shape="rect" href="testInputValidation_8cpp.html" title=" " alt="" coords="2846,115,3048,177"/>
-<area shape="poly" title=" " alt="" coords="2530,53,2675,80,2834,112,2848,118,2843,118,2833,118,2674,85,2530,59"/>
-<area shape="rect" href="testThermostatSetup_8cpp.html" title=" " alt="" coords="3072,115,3318,177"/>
-<area shape="poly" title=" " alt="" coords="2530,45,2774,72,3061,112,3074,117,3069,117,3060,118,2774,77,2530,50"/>
+<area shape="poly" title=" " alt="" coords="2416,48,2612,74,2834,112,2848,118,2843,117,2833,118,2611,79,2416,53"/>
 <area shape="rect" href="testCelllistParser_8cpp.html" title=" " alt="" coords="5,225,214,286"/>
 <area shape="poly" title=" " alt="" coords="2630,177,2516,192,2388,201,2094,210,1764,210,1417,206,1071,202,745,201,457,208,333,216,226,227,215,229,214,224,225,222,333,211,457,203,745,196,1071,196,1417,201,1765,205,2094,205,2388,196,2516,187,2625,177"/>
 <area shape="rect" href="testConstraintsParser_8cpp.html" title=" " alt="" coords="238,225,475,286"/>
@@ -252,16 +290,13 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
-<tr class="memitem:engine" id="r_engine"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceengine.html">engine</a></td></tr>
 <tr class="memitem:input" id="r_input"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceinput.html">input</a></td></tr>
 <tr class="memdesc:namespaceinput"><td class="mdescLeft">&#160;</td><td class="mdescRight">namespace for reading input files <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a560e927116db0bb0087219daa4e46719" id="r_a560e927116db0bb0087219daa4e46719"><td class="memItemLeft" align="right" valign="top"><a class="el" href="jobtype_8hpp.html#aaab4fa0a0da6556e7089b4e5c0d76934">JobType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceinput.html#a560e927116db0bb0087219daa4e46719">input::readJobType</a> (const std::string &amp;fileName)</td></tr>
-<tr class="memdesc:a560e927116db0bb0087219daa4e46719"><td class="mdescLeft">&#160;</td><td class="mdescRight">checks if in the input file jobtype keyword is set and calls the corresponding parser  <br /></td></tr>
-<tr class="memitem:aca17e7eee014a70cfa8a822976c3c85f" id="r_aca17e7eee014a70cfa8a822976c3c85f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceinput.html#aca17e7eee014a70cfa8a822976c3c85f">input::readInputFile</a> (const std::string_view &amp;fileName, <a class="el" href="structSettings.html">Settings</a> &amp;<a class="el" href="namespacesettings.html">settings</a>)</td></tr>
-<tr class="memdesc:aca17e7eee014a70cfa8a822976c3c85f"><td class="mdescLeft">&#160;</td><td class="mdescRight">wrapper function to construct <a class="el" href="classinput_1_1InputFileReader.html" title="reads input file and sets settings">InputFileReader</a> and call read() and postProcess()  <br /></td></tr>
+<tr class="memitem:aca17e7eee014a70cfa8a822976c3c85f" id="r_aca17e7eee014a70cfa8a822976c3c85f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceinput.html#aca17e7eee014a70cfa8a822976c3c85f">input::readInputFile</a> (const std::string_view &amp;fileName, <a class="el" href="structSettings.html">Settings</a> &amp;settings)</td></tr>
+<tr class="memdesc:aca17e7eee014a70cfa8a822976c3c85f"><td class="mdescLeft">&#160;</td><td class="mdescRight">wrapper function to construct <a class="el" href="classinput_1_1InputFileReader.html" title="reads input file and sets settings">InputFileReader</a> and call read() and validateInputConfiguration()  <br /></td></tr>
 <tr class="memitem:ae2b974d43747843e3a201173d37513ec" id="r_ae2b974d43747843e3a201173d37513ec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceinput.html#ae2b974d43747843e3a201173d37513ec">input::processEqualSign</a> (std::string &amp;command, size_t lineNumber)</td></tr>
 <tr class="memdesc:ae2b974d43747843e3a201173d37513ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">process equal sign  <br /></td></tr>
 </table>

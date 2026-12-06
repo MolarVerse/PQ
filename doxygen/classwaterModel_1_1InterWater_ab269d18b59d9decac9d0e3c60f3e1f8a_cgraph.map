@@ -1,0 +1,9 @@
+<map id="waterModel::InterWater::InterWater" name="waterModel::InterWater::InterWater">
+<area shape="rect" id="Node000001" title="Construct an inter&#45;water handler from a state and a strategy." alt="" coords="5,40,180,85"/>
+<area shape="rect" id="Node000002" href="$classwaterModel_1_1InterWater.html#a2fbe61bafc125270be656589a8ab8979" title=" " alt="" coords="228,40,402,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,60,215,62,210,63,180,65"/>
+<area shape="rect" id="Node000003" href="$classwaterModel_1_1InterWater.html#a53639d6022b2b5f32e07fad8f07a4219" title="Initialize the non&#45;Coulomb pairs for the configured inter&#45;water model." alt="" coords="469,5,643,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="402,47,456,42,451,43,403,52"/>
+<area shape="rect" id="Node000004" href="$classwaterModel_1_1InterWater.html#af203db228061adabe6c1abc7e543dbe3" title="Apply radial cutoffs to configured inter&#45;water non&#45;Coulomb pairs." alt="" coords="450,75,662,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="402,72,437,80,432,80,402,78"/>
+</map>

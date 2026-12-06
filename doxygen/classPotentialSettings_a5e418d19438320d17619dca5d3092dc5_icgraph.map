@@ -1,0 +1,55 @@
+<map id="PotentialSettings::setCoulombRadiusCutoffByUser" name="PotentialSettings::setCoulombRadiusCutoffByUser">
+<area shape="rect" id="Node000001" title="Set the Coulomb radius cut off in the PotentialSettings class." alt="" coords="336,637,565,682"/>
+<area shape="rect" id="Node000002" href="$classTestIntraNonBondedMap.html#adad216f626218ff2911c547d554b0380" title=" " alt="" coords="108,5,288,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="448,621,443,514,436,444,423,366,402,286,374,206,335,131,312,96,286,64,275,53,274,48,290,60,317,93,340,129,379,204,407,284,428,365,441,443,449,514,453,622"/>
+<area shape="rect" id="Node000003" href="$perfBerendsenManostat_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="171,74,225,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="447,621,441,522,433,457,420,386,399,313,371,242,334,175,286,116,273,106,257,99,227,91,224,87,259,94,275,101,290,112,338,172,376,240,404,312,425,385,439,456,447,521,452,622"/>
+<area shape="rect" id="Node000004" href="$namespacebenchWaterScaling.html#a0db18bbf4ff05f83ad94a923612cf159" title=" " alt="" coords="111,126,285,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="446,621,437,530,428,472,413,408,393,343,365,280,330,220,286,168,272,157,270,152,290,164,335,217,370,277,398,342,418,407,433,471,442,530,451,622"/>
+<area shape="rect" id="Node000006" href="$testWaterModels_8cpp.html#aa8d9e4a500f26a153480717ed26c2311" title=" " alt="" coords="171,178,224,206"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="444,621,432,539,406,431,386,374,359,318,326,266,286,220,272,210,256,203,226,196,223,191,258,198,275,206,290,216,331,263,364,315,391,372,411,430,438,538,449,622"/>
+<area shape="rect" id="Node000007" href="$testWaterModels_8cpp.html#a028f5df6852ad6574c72c7594b9ef736" title=" " alt="" coords="171,230,224,258"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="442,622,427,549,399,454,379,405,354,356,323,312,286,272,256,256,226,248,224,243,258,251,290,268,327,308,358,354,384,402,404,452,433,547,447,622"/>
+<area shape="rect" id="Node000008" href="$testWaterModels_8cpp.html#ae9bdaa094b36c5e6b78a59653602883a" title=" " alt="" coords="171,282,224,310"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="439,622,422,558,392,478,372,436,348,395,319,357,286,324,256,308,226,300,223,295,258,303,290,320,323,354,352,392,376,433,397,476,427,557,445,622"/>
+<area shape="rect" id="Node000009" href="$testWaterModels_8cpp.html#a0bd747c5c9d0c6ff4e5ff6dd1f062ff7" title=" " alt="" coords="171,334,224,362"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="436,622,416,568,384,502,342,434,316,403,286,377,256,360,226,353,224,348,258,355,290,372,319,400,346,431,389,499,421,566,441,623"/>
+<area shape="rect" id="Node000010" href="$testBruteForceCellListEquivalence_8cpp.html#a5fdfa81292ff9f75e2f1093c684d073f" title=" " alt="" coords="171,386,224,414"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="431,623,408,579,376,526,335,473,286,429,256,413,226,405,224,400,257,408,290,424,339,470,381,523,413,576,436,623"/>
+<area shape="rect" id="Node000011" href="$testWaterModels_8cpp.html#a5eb7cb8c232608ccbf38fd3f31cff889" title=" " alt="" coords="171,438,224,466"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="425,625,368,552,330,514,287,481,255,466,226,458,224,453,257,461,289,476,333,510,372,549,430,624"/>
+<area shape="rect" id="Node000012" href="$testWaterModels_8cpp.html#a01e3bb18b0664e1eef6e5ac12e8525ce" title=" " alt="" coords="171,490,224,518"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="413,627,357,579,323,554,287,533,255,520,226,511,224,506,257,515,289,528,326,550,360,575,418,626"/>
+<area shape="rect" id="Node000013" href="$testCoulombReactionField_8cpp.html#afa8c006f654ec2d43bb0337ad44bc336" title="tests reaction&#45;field energy, force, and cutoff continuity" alt="" coords="171,542,224,570"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="391,631,287,585,226,565,224,560,289,580,395,629"/>
+<area shape="rect" id="Node000014" href="$testCoulombShiftedPotential_8cpp.html#ae0f2007f65abd375214305c916325bf8" title="tests calculation of shifted Coulomb potential" alt="" coords="171,594,224,622"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="322,635,226,615,224,611,326,632"/>
+<area shape="rect" id="Node000015" href="$testCoulombWolf_8cpp.html#a9f5afdc17e4534592ecbc5ae2ab527ef" title="tests calculation of Coulomb potential with wolf long&#45;range correction" alt="" coords="171,646,224,674"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="318,661,226,662,224,657,323,658"/>
+<area shape="rect" id="Node000016" href="$testPairPotentialDerivatives_8cpp.html#add0f156f8f334272b482df3a4d9ffdad" title=" " alt="" coords="171,698,224,726"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="322,688,226,709,223,704,326,684"/>
+<area shape="rect" id="Node000017" href="$testPairPotentialDerivatives_8cpp.html#a97159ce721bc4ff87ba3fc80502a1469" title=" " alt="" coords="171,750,224,778"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="391,691,289,739,226,759,223,755,287,735,395,687"/>
+<area shape="rect" id="Node000018" href="$testPairPotentialDerivatives_8cpp.html#a6a7e5e387ab3c4e246d595613ee2a618" title=" " alt="" coords="171,802,224,830"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="414,695,360,744,326,770,289,791,257,805,227,813,223,809,255,800,287,787,323,765,357,740,418,691"/>
+<area shape="rect" id="Node000019" href="$testPotentialSettings_8cpp.html#a5b16845209f72d126e23182ca8410f44" title="finalize uses the user defined Coulomb cutoff as fallback" alt="" coords="171,854,224,882"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="426,697,372,770,333,810,289,843,257,858,226,866,223,862,255,853,287,839,330,806,368,767,429,692"/>
+<area shape="rect" id="Node000020" href="$testPotentialSettings_8cpp.html#a3455c1be96f3b69af900843e963ed0a0" title="tests setting the Coulomb radius cutoff updates the whole config" alt="" coords="171,906,224,934"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="435,694,413,743,381,796,339,849,290,895,257,911,226,919,223,914,256,906,286,891,335,846,376,793,408,740,432,699"/>
+<area shape="rect" id="Node000021" href="$testAngleForceField_8cpp.html#a70eda8f1430eb2ce6ec5e904ba0c1b5f" title="regression test for the sin(alpha) guard: a strictly collinear arrangement (alpha == pi) used to prod..." alt="" coords="164,958,232,986"/>
+<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="440,695,421,753,389,820,346,888,319,920,290,947,262,962,234,970,231,966,260,957,286,943,316,916,342,885,384,818,416,751,437,699"/>
+<area shape="rect" id="Node000022" href="$testBondForceField_8cpp.html#ab7b0de7472779a96173fed7d03920fbd" title=" " alt="" coords="164,1010,232,1038"/>
+<area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="443,695,427,763,397,844,376,886,352,927,323,965,290,999,262,1015,234,1023,231,1018,260,1010,286,995,319,962,348,924,372,884,392,842,422,761,441,699"/>
+<area shape="rect" id="Node000023" href="$testDihedralForceField_8cpp.html#a68352588edaad60fc90618468a26facf" title=" " alt="" coords="164,1062,232,1090"/>
+<area shape="poly" id="edge22_Node000001_Node000023" title=" " alt="" coords="446,695,433,772,404,867,384,917,358,966,327,1011,290,1051,262,1067,234,1075,231,1070,260,1062,286,1047,323,1008,354,963,379,915,399,865,427,771,443,700"/>
+<area shape="rect" id="Node000024" href="$testForceField_8cpp.html#acb3c465b34f94e270cdb3b7f825eb8b2" title="tests calculateBondedInteractions" alt="" coords="164,1114,232,1142"/>
+<area shape="poly" id="edge23_Node000001_Node000024" title=" " alt="" coords="448,695,438,781,411,890,391,947,364,1004,331,1057,290,1103,263,1120,233,1127,231,1123,260,1115,286,1099,326,1053,359,1001,386,945,406,888,432,780,445,700"/>
+<area shape="rect" id="Node000025" href="$testForceField_8cpp.html#a975ce5a42fe354c58f79212db423799a" title="test correctLinker" alt="" coords="164,1166,232,1194"/>
+<area shape="poly" id="edge24_Node000001_Node000025" title=" " alt="" coords="449,695,442,790,433,849,418,912,398,978,370,1042,335,1102,290,1155,263,1172,233,1180,232,1175,261,1167,286,1151,330,1099,365,1040,393,976,413,911,428,848,437,789,447,700"/>
+<area shape="rect" id="Node000026" href="$testIntraNonBonded_8cpp.html#abf63d62481d7771e86b6e1cb70a6ee1f" title="test calculate method" alt="" coords="164,1218,232,1246"/>
+<area shape="poly" id="edge25_Node000001_Node000026" title=" " alt="" coords="451,695,447,798,439,864,425,935,404,1008,376,1080,338,1147,290,1207,263,1224,233,1232,232,1227,261,1219,286,1203,334,1144,371,1078,399,1006,420,933,433,863,441,798,449,700"/>
+<area shape="rect" id="Node000027" href="$testIntraNonBondedMap_8cpp.html#a4e6603ad06584aba90b6867c56ef011f" title="Test fixture class for the IntraNonBondedMap class." alt="" coords="164,1270,232,1298"/>
+<area shape="poly" id="edge26_Node000001_Node000027" title=" " alt="" coords="445,695,426,824,392,992,370,1076,346,1153,319,1216,290,1259,263,1276,233,1284,232,1279,261,1271,286,1255,315,1213,341,1151,365,1074,387,990,421,823,443,700"/>
+<area shape="rect" id="Node000005" href="$perfInterWaterN1728_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,126,60,154"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="93,142,62,142,58,138,97,138"/>
+</map>

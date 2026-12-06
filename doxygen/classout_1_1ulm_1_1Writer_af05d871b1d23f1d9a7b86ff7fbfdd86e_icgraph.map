@@ -1,0 +1,9 @@
+<map id="out::ulm::Writer::_align" name="out::ulm::Writer::_align">
+<area shape="rect" id="Node000001" title="pad with &#39;#&#39; to the next multiple of ALIGNMENT bytes" alt="" coords="253,49,384,94"/>
+<area shape="rect" id="Node000002" href="$classout_1_1ulm_1_1Writer.html#af850c55f44f590e024e9138d8f40aeb7" title="write a float64 array at the next 8&#45;byte boundary" alt="" coords="5,5,205,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,52,165,36,165,31,240,51"/>
+<area shape="rect" id="Node000003" href="$classout_1_1ulm_1_1Writer.html#ad7ddfbd489c1111a9c3b67aad042386c" title="write an int64 array at the next 8&#45;byte boundary" alt="" coords="5,57,205,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="234,72,205,74,205,69,240,71"/>
+<area shape="rect" id="Node000004" href="$classout_1_1ulm_1_1Writer.html#ae5020e5c43ec27e299e299824e651569" title="append the JSON of one item, register it and flush" alt="" coords="8,109,202,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="240,90,166,111,164,106,235,91"/>
+</map>

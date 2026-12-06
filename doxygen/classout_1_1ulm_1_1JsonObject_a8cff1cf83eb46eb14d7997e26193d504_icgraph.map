@@ -1,0 +1,17 @@
+<map id="out::ulm::JsonObject::_number" name="out::ulm::JsonObject::_number">
+<area shape="rect" id="Node000001" title="a double as Python&#39;s json module reads it, also NaN and inf" alt="" coords="496,40,649,85"/>
+<area shape="rect" id="Node000002" href="$classout_1_1ulm_1_1JsonObject.html#a318c3b1419c3da951658b6df3bad1163" title="&quot;key&quot;: [[..], [..], [..]] of a 3x3 matrix in row order" alt="" coords="296,5,448,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="478,47,449,44,449,38,483,46"/>
+<area shape="rect" id="Node000007" href="$classout_1_1ulm_1_1JsonObject.html#a567845a1bab0fe6967bd6087f1482811" title="&quot;key&quot;: value, read back as the same double" alt="" coords="296,75,448,119"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="483,78,449,86,448,81,478,79"/>
+<area shape="rect" id="Node000003" href="$testUlmWriter_8cpp.html#a1b2b49c8a0f8ff4a69160167a22c0de4" title="JSON as Python&#39;s json.dumps writes it, numbers read back exactly." alt="" coords="151,16,204,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="278,30,205,33,204,27,283,28"/>
+<area shape="rect" id="Node000004" href="$classout_1_1AseTrajOutput.html#ab696c7fed2aff17532660f5d3e5e022a" title="append one frame like ase.io.Trajectory.write and flush" alt="" coords="107,71,248,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="292,55,247,73,245,68,287,56"/>
+<area shape="rect" id="Node000005" href="$testAseTrajOutput_8cpp.html#a4f6b070c97e46e577377084fec40ac85" title="errors are reported, not silently ignored" alt="" coords="5,52,59,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="89,79,59,74,59,69,94,76"/>
+<area shape="rect" id="Node000006" href="$testAseTrajOutput_8cpp.html#a625e13db158a9457afc9ee9b32cc51da" title="header, offsets, JSON and arrays as ASE writes them, in ASE units" alt="" coords="5,104,59,132"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="89,109,60,116,59,111,94,107"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="288,70,204,42,205,37,293,68"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="278,95,248,97,248,92,283,95"/>
+</map>

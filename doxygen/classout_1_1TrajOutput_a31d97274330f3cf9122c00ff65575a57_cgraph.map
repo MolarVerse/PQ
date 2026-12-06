@@ -1,0 +1,7 @@
+<map id="out::TrajOutput::~TrajOutput" name="out::TrajOutput::~TrajOutput">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,14,209,42"/>
+<area shape="rect" id="Node000002" href="$classout_1_1TrajOutput.html#ac47287a4d2c1441bb112a98cfad85721" title="Construct a new Traj Output object based on the provided settings." alt="" coords="257,14,449,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,25,244,27,239,28,209,30"/>
+<area shape="rect" id="Node000003" href="$classOutputFileSettings.html#afa86270e809f6fe1a63f179811b1e70d" title="get the file name corresponding to the given FileInfo" alt="" coords="497,5,638,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="449,25,485,28,479,28,449,30"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="pot::CoulombReactionField::CoulombReactionField" name="pot::CoulombReactionField::CoulombReactionField">
+<area shape="rect" id="Node000001" title="Construct a new Coulomb Reaction Field object." alt="" coords="5,5,202,50"/>
+<area shape="rect" id="Node000002" href="$classpot_1_1CoulombPotential.html#a3c83054061980f09bca87f8eeb059615" title="Constructor for CoulombPotential." alt="" coords="250,5,416,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,25,237,27,231,28,202,30"/>
+</map>

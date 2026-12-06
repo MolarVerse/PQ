@@ -1,0 +1,26 @@
+var classPotentialSettings =
+[
+    [ "PotentialSettings", "classPotentialSettings.html#ad5d9139644e8e1045628b46a029caf48", null ],
+    [ "CONST_GETTER", "classPotentialSettings.html#a5498578e104d72fa1f10963f71384bcd", null ],
+    [ "finalize", "classPotentialSettings.html#abf5def6b9ba916600d0f19a85358e6f5", null ],
+    [ "get_coulombRadiusCutoff", "classPotentialSettings.html#a2de320360c85aa302206076052cecf94", null ],
+    [ "setCoulombRadiusCutoffByUser", "classPotentialSettings.html#a5e418d19438320d17619dca5d3092dc5", null ],
+    [ "SETTING_GETTER_AND_SETTER_BY_USER", "classPotentialSettings.html#a3a16cc5dc05e626f1d615111bae23ec0", null ],
+    [ "SETTING_GETTER_AND_SETTER_BY_USER", "classPotentialSettings.html#aec7a5809fe363f2cac183f005d5d7c9f", null ],
+    [ "SETTING_GETTER_AND_SETTER_BY_USER", "classPotentialSettings.html#a198325d2d649c979a4fbdbbf0f55bd46", null ],
+    [ "SETTING_GETTER_AND_SETTER_BY_USER", "classPotentialSettings.html#a4035c171852d53a5d8dba518f7ef65dc", null ],
+    [ "SETTING_GETTER_AND_SETTER_BY_USER", "classPotentialSettings.html#a127a116336999267ba45962899c97479", null ],
+    [ "SETTING_GETTER_AND_SETTER_BY_USER", "classPotentialSettings.html#a64b75bdc4ba2fdfadf9bff45b266b193", null ],
+    [ "SETTING_GETTER_AND_SETTER_BY_USER", "classPotentialSettings.html#a5259ef8972cfb4daca2a622fe9edb304", null ],
+    [ "SETTING_GETTER_AND_SETTER_BY_USER", "classPotentialSettings.html#a25d0fa12067e48a8945e706f1a3ccf8b", null ],
+    [ "::PotentialSettingsUtils", "classPotentialSettings.html#ac22680d49235dbb7072be209c596cf45", null ],
+    [ "_coulombConfig", "classPotentialSettings.html#a6fc813207bcef37b416390b427fb2679", null ],
+    [ "_coulombLRType", "classPotentialSettings.html#a35b0df201d46fa948952d4261e1ec57f", null ],
+    [ "_nonCoulombRadiusCutoff", "classPotentialSettings.html#a65fc462ea2832f7c7c7cc8dc6aab7ecc", null ],
+    [ "_nonCoulombRadiusCutoffWater", "classPotentialSettings.html#a60a5e8cd13ad4d5ccc6697daa0c036ea", null ],
+    [ "_nonCoulombType", "classPotentialSettings.html#a5c13991b5ce64d4799d691e15208ba4d", null ],
+    [ "_reactionFieldEpsilon", "classPotentialSettings.html#a0f2527d90f473f246cff0694fc36e9b2", null ],
+    [ "_scale14Coulomb", "classPotentialSettings.html#a85c048b2cd83c7ea4299637f923ba9dc", null ],
+    [ "_scale14VDW", "classPotentialSettings.html#a8e351a1733679b2b5d7236653e5b0db2", null ],
+    [ "_wolfParameter", "classPotentialSettings.html#ac04d50dee8e10a0bfaed9f8a43a504f1", null ]
+];

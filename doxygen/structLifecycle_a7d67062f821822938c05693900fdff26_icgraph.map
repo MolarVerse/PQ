@@ -1,0 +1,5 @@
+<map id="Lifecycle::status" name="Lifecycle::status">
+<area shape="rect" id="Node000001" title="Get the status of the key lifecycle for a specific version." alt="" coords="107,5,234,33"/>
+<area shape="rect" id="Node000002" href="$testDeprecations_8cpp.html#af430a1e64b69b276b5506b32bd10e6a1" title="status() without argument uses the current version" alt="" coords="5,5,59,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,20,59,22,59,17,94,18"/>
+</map>

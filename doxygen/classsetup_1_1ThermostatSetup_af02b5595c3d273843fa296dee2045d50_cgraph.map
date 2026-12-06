@@ -1,7 +1,0 @@
-<map id="setup::ThermostatSetup::setupLangevinThermostat" name="setup::ThermostatSetup::setupLangevinThermostat">
-<area shape="rect" id="Node000001" title="setup langevin thermostat" alt="" coords="5,40,205,85"/>
-<area shape="rect" id="Node000002" href="$classThermostatSettings.html#a226e768a6ba0731e3504c4307782d31c" title="get the friction" alt="" coords="264,5,414,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,45,251,40,246,42,206,50"/>
-<area shape="rect" id="Node000003" href="$classThermostatSettings.html#acbcccfae7bfebf7416bc00d7665d6670" title="get the target temperature" alt="" coords="253,75,425,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,74,240,82,235,82,205,80"/>
-</map>

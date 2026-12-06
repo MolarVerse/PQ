@@ -1,0 +1,7 @@
+<map id="intraNonBonded::IntraNonBondedPartner" name="intraNonBonded::IntraNonBondedPartner">
+<area shape="rect" id="Node000001" title="partner atom of a reference atom and whether the pair is a scaled 1&#45;4 interaction" alt="" coords="45,168,225,257"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,145,95"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,92,74,119,79,143,84,154,79,153,74,145,68,120,69,97"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="176,14,214,86"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,84,168,145,165,154,160,150,163,143,183,88"/>
+</map>

@@ -101,12 +101,12 @@ $(function(){initNavTree('namespacebenchInputReaders.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a18ff3b8b042eeefe9d458d320addcf7b" id="r_a18ff3b8b042eeefe9d458d320addcf7b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18ff3b8b042eeefe9d458d320addcf7b">writeFiles</a> (const std::filesystem::path &amp;directory, const std::size_t molecules)</td></tr>
-<tr class="memitem:a2b22fa7b51c3adbf281069cdc81de4e1" id="r_a2b22fa7b51c3adbf281069cdc81de4e1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b22fa7b51c3adbf281069cdc81de4e1">run</a> (const std::size_t molecules, const std::uint64_t iterations)</td></tr>
+<tr class="memitem:a6fd860dd7737f39c0f27fc4309dbe03b" id="r_a6fd860dd7737f39c0f27fc4309dbe03b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6fd860dd7737f39c0f27fc4309dbe03b">writeFiles</a> (const std::filesystem::path &amp;directory, std::size_t molecules)</td></tr>
+<tr class="memitem:a83d250cbbc9d19bb61dd8f7c7be85754" id="r_a83d250cbbc9d19bb61dd8f7c7be85754"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83d250cbbc9d19bb61dd8f7c7be85754">run</a> (std::size_t molecules, std::uint64_t iterations)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a2b22fa7b51c3adbf281069cdc81de4e1" name="a2b22fa7b51c3adbf281069cdc81de4e1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2b22fa7b51c3adbf281069cdc81de4e1">&#9670;&#160;</a></span>run()</h2>
+<a id="a83d250cbbc9d19bb61dd8f7c7be85754" name="a83d250cbbc9d19bb61dd8f7c7be85754"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83d250cbbc9d19bb61dd8f7c7be85754">&#9670;&#160;</a></span>run()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -117,12 +117,12 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">int benchInputReaders::run </td>
           <td>(</td>
-          <td class="paramtype">const std::size_t</td>          <td class="paramname"><span class="paramname"><em>molecules</em></span>, </td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>molecules</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::uint64_t</td>          <td class="paramname"><span class="paramname"><em>iterations</em></span>&#160;)</td>
+          <td class="paramtype">std::uint64_t</td>          <td class="paramname"><span class="paramname"><em>iterations</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -134,93 +134,153 @@ Functions</h2></td></tr>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="namespacebenchInputReaders_a2b22fa7b51c3adbf281069cdc81de4e1_cgraph.png" border="0" usemap="#anamespacebenchInputReaders_a2b22fa7b51c3adbf281069cdc81de4e1_cgraph" loading="lazy" alt=""/></div>
-<map name="anamespacebenchInputReaders_a2b22fa7b51c3adbf281069cdc81de4e1_cgraph" id="anamespacebenchInputReaders_a2b22fa7b51c3adbf281069cdc81de4e1_cgraph">
-<area shape="rect" title=" " alt="" coords="5,894,181,922"/>
-<area shape="rect" href="perfAlloc_8hpp.html#ab7bc288a8f43eaf48e260d2a803740c5" title=" " alt="" coords="289,685,405,713"/>
-<area shape="poly" title=" " alt="" coords="98,893,115,858,143,811,180,763,203,741,227,722,249,711,275,704,271,708,251,716,230,726,206,745,184,766,147,814,120,860,103,895"/>
-<area shape="rect" href="classinput_1_1molDescriptor_1_1MoldescriptorReader.html#ab208caefa91969057370734e127646b5" title="read moldescriptor file" alt="" coords="246,736,448,781"/>
-<area shape="poly" title=" " alt="" coords="117,892,295,787,293,792,120,896"/>
-<area shape="rect" href="namespaceinput_1_1restartFile.html#aa44e901407c17de1d25b220d38143f95" title="wrapper function to construct a RestartFileReader object and call the read function" alt="" coords="283,886,411,930"/>
-<area shape="poly" title=" " alt="" coords="180,906,269,907,265,910,182,911"/>
-<area shape="rect" href="namespaceinput_1_1topology.html#a3d1f97a3ae5763b555062e9edfb7481e" title="wrapper to construct a TopologyReader and reads topology file" alt="" coords="229,958,465,986"/>
-<area shape="poly" title=" " alt="" coords="150,920,229,940,276,953,271,955,228,945,150,925"/>
-<area shape="rect" href="namespacebenchInputReaders.html#a18ff3b8b042eeefe9d458d320addcf7b" title=" " alt="" coords="270,1010,424,1054"/>
-<area shape="poly" title=" " alt="" coords="112,920,164,957,230,995,258,1008,253,1009,227,1000,161,962,112,925"/>
-<area shape="rect" href="classinput_1_1molDescriptor_1_1MoldescriptorReader.html#afdb75904b30e77149b5650fbfa625b03" title="checks that either no moltype or every moltype has a QM reference energy" alt="" coords="513,693,731,755"/>
-<area shape="poly" title=" " alt="" coords="447,744,500,739,495,741,449,749"/>
-<area shape="rect" href="classinput_1_1molDescriptor_1_1MoldescriptorReader.html#a522982c6c3b2a68d36a37ad66db3f8ec" title="process molecule in moldescriptor file" alt="" coords="540,467,704,528"/>
-<area shape="poly" title=" " alt="" coords="446,735,463,722,477,706,485,690,490,658,494,623,500,604,511,584,533,558,561,536,557,540,536,562,515,587,505,606,499,624,495,658,490,692,481,709,467,726,449,739"/>
-<area shape="rect" href="namespaceutilities.html#abbd684a64c3b01b9a51b4fb24c072d8c" title="Removes comments from a line." alt="" coords="789,881,989,909"/>
-<area shape="poly" title=" " alt="" coords="416,779,514,808,665,845,803,877,797,878,664,851,512,813,417,784"/>
-<area shape="rect" href="namespaceutilities.html#a23accba60faf312a7eaf6df031135304" title="Splits a string into a vector of strings at every whitespace." alt="" coords="817,829,961,857"/>
-<area shape="poly" title=" " alt="" coords="446,734,463,722,474,711,480,699,485,674,491,649,499,638,512,627,570,598,597,590,623,587,650,589,676,596,704,609,733,627,749,642,758,657,763,689,766,723,771,741,781,759,814,792,851,821,846,820,810,796,777,762,766,743,761,724,758,690,753,659,744,645,730,632,701,614,674,601,649,594,623,592,598,595,572,603,514,632,503,641,496,652,490,675,485,701,478,714,467,726,449,738"/>
-<area shape="rect" href="namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="1047,855,1254,900"/>
-<area shape="poly" title=" " alt="" coords="447,762,743,783,892,798,999,815,1045,829,1091,849,1085,848,1044,834,998,820,891,803,743,788,448,767"/>
-<area shape="rect" href="namespaceutilities.html#ae318e9709a69a1fc3f460347a5fbfcc7" title="converts a string to an unsigned long long int" alt="" coords="546,641,699,669"/>
-<area shape="poly" title=" " alt="" coords="438,734,464,722,478,712,487,701,497,690,512,679,533,672,528,675,514,684,500,694,491,704,481,715,466,726,441,738"/>
-<area shape="rect" href="classinput_1_1molDescriptor_1_1MoldescriptorReader.html#a5b19fbaab30cb8c795c42bb110ba8565" title="convert external to internal atom types" alt="" coords="787,418,991,497"/>
-<area shape="poly" title=" " alt="" coords="704,483,775,474,770,476,706,488"/>
-<area shape="rect" href="classmolsys_1_1MoleculeType.html#a37952fab44ed1faa6bf1331ed71fa7a5" title="get the number of atoms in the molecule" alt="" coords="1068,215,1233,260"/>
-<area shape="poly" title=" " alt="" coords="627,465,642,405,670,330,690,291,714,255,743,223,778,197,816,179,856,169,897,166,939,168,1019,184,1089,208,1084,210,1018,189,939,174,898,171,857,175,817,184,781,201,747,227,718,258,694,294,675,332,647,407,631,467"/>
-<area shape="rect" href="classinput_1_1molDescriptor_1_1MoldescriptorReader.html#a76ab03c7e9666c69bd632ed470d3d790" title="process the optional QM reference energy line of a molecule" alt="" coords="779,5,999,67"/>
-<area shape="poly" title=" " alt="" coords="624,465,636,389,662,285,682,230,708,175,739,123,777,77,783,75,780,79,781,81,744,126,712,177,687,232,667,287,641,390,629,467"/>
-<area shape="rect" href="classmolsys_1_1MoleculeType.html#a01c9405e4cde289fbb616c5b461a9b2b" title="adds an atom name to the atomNames vector" alt="" coords="806,520,972,565"/>
-<area shape="poly" title=" " alt="" coords="704,509,794,525,789,527,705,514"/>
-<area shape="rect" href="classmolsys_1_1MoleculeType.html#adaa5ee08c79fe30771633cb3c07ec8f0" title="adds an external atom type to the externalAtomTypes vector" alt="" coords="803,590,975,634"/>
-<area shape="poly" title=" " alt="" coords="679,526,780,575,799,584,794,584,778,580,679,532"/>
-<area shape="rect" href="classmolsys_1_1MoleculeType.html#a46ce282ecb946cfd7fb071941504efb8" title="adds an external global VDW type to the externalGlobalVDWTypes vector" alt="" coords="783,659,995,704"/>
-<area shape="poly" title=" " alt="" coords="667,526,733,584,747,601,756,617,765,631,781,645,790,652,784,652,778,649,761,634,751,619,743,604,729,587,666,532"/>
-<area shape="rect" href="classmolsys_1_1MoleculeType.html#addc730b483a5f6e4eafc57fdffb762d5" title="adds a partial charge to the partialCharges vector" alt="" coords="806,91,972,136"/>
-<area shape="poly" title=" " alt="" coords="627,465,643,401,672,318,692,274,716,230,744,189,778,153,795,142,791,146,781,157,748,193,720,233,697,276,677,320,648,403,632,468"/>
-<area shape="poly" title=" " alt="" coords="657,526,698,572,734,628,746,664,750,697,747,756,746,784,749,811,760,838,781,866,786,872,780,871,777,870,755,841,744,812,741,784,742,756,745,697,741,665,729,631,694,575,656,531"/>
-<area shape="rect" href="classmolsys_1_1MoleculeType.html#a783b830b3f523dd1fb949fb27f739697" title="sets the charge of the molecule" alt="" coords="806,211,972,256"/>
-<area shape="poly" title=" " alt="" coords="634,465,656,421,687,367,728,313,778,266,795,258,791,261,781,270,732,316,692,370,661,423,639,468"/>
-<area shape="rect" href="classmolsys_1_1MoleculeType.html#a413e6947c98d953eba635d11a082f6e5" title="sets the moltype of the molecule" alt="" coords="806,280,972,325"/>
-<area shape="poly" title=" " alt="" coords="644,465,700,400,737,365,778,335,794,329,790,332,781,340,741,369,704,403,648,468"/>
-<area shape="rect" href="classmolsys_1_1MoleculeType.html#ae7f03f01e7f27ccc4d18324bbe37bc83" title="sets the number of atoms in the molecule" alt="" coords="806,350,972,394"/>
-<area shape="poly" title=" " alt="" coords="668,464,720,433,778,403,794,399,789,402,780,408,723,437,672,468"/>
-<area shape="poly" title=" " alt="" coords="675,526,707,553,734,584,747,609,754,631,758,673,762,714,769,735,781,759,813,793,850,821,844,821,809,797,777,762,764,737,756,715,752,673,748,632,742,611,729,587,703,556,674,532"/>
-<area shape="poly" title=" " alt="" coords="669,526,704,555,734,589,744,608,750,625,754,656,760,686,768,700,781,714,808,734,833,745,858,750,883,752,937,754,967,759,1000,771,1061,806,1114,846,1108,845,1058,810,998,776,965,764,936,759,883,757,857,755,832,750,805,739,778,718,764,703,755,688,749,657,744,626,739,610,729,592,700,559,669,531"/>
-<area shape="rect" href="classmolsys_1_1MoleculeType.html#a0aefbab8fe400ee04f222a9481531db4" title="adds an atom type to the atomTypes vector" alt="" coords="1068,542,1233,586"/>
-<area shape="poly" title=" " alt="" coords="976,495,1048,527,1067,536,1062,536,1046,532,976,500"/>
-<area shape="rect" href="classmolsys_1_1MoleculeType.html#acd986de6e980302a2b75e99ac7924566" title="adds an element to the externalToInternalAtomTypes map" alt="" coords="1047,317,1254,379"/>
-<area shape="poly" title=" " alt="" coords="982,415,1046,388,1062,384,1057,387,1048,393,985,420"/>
-<area shape="rect" href="classmolsys_1_1MoleculeType.html#a58b1dcfde69ba589282e4cc50babbd94" title="get the external atom type of an atom" alt="" coords="1066,403,1235,448"/>
-<area shape="poly" title=" " alt="" coords="990,443,1053,437,1048,439,992,448"/>
-<area shape="rect" href="classmolsys_1_1MoleculeType.html#aab97d83442c07c4d276810957607fb14" title="get the internal atom type of an atom" alt="" coords="1068,472,1233,517"/>
-<area shape="poly" title=" " alt="" coords="991,469,1055,480,1050,481,992,475"/>
-<area shape="poly" title=" " alt="" coords="985,415,997,405,1014,380,1021,356,1028,331,1045,304,1066,283,1093,267,1089,270,1069,288,1049,307,1033,333,1026,358,1019,383,1001,409,988,420"/>
-<area shape="rect" href="classmolsys_1_1MoleculeType.html#ae1df49140290274134a3d3e99ca48109" title="sets the QM reference energy of the molecule type" alt="" coords="1059,14,1242,58"/>
-<area shape="poly" title=" " alt="" coords="998,34,1046,35,1041,37,1000,39"/>
-<area shape="rect" href="classinput_1_1restartFile_1_1RestartFileReader.html#aad6cd58ccfec9733eec32086eccb5e6d" title="Reads a restart file and calls the process function of the corresponding section." alt="" coords="531,880,713,925"/>
-<area shape="poly" title=" " alt="" coords="411,904,518,904,513,906,412,910"/>
-<area shape="rect" href="classout_1_1StdoutOutput.html#acd46fc539215f2385239c069524ace71" title="write a message to the stdout to inform about the start of reading a file" alt="" coords="550,1019,694,1064"/>
-<area shape="poly" title=" " alt="" coords="411,919,440,930,467,945,482,960,491,976,500,990,515,1005,539,1020,533,1019,511,1009,495,994,487,978,478,963,463,949,438,935,411,924"/>
-<area shape="poly" title=" " alt="" coords="713,897,776,898,771,899,714,903"/>
-<area shape="poly" title=" " alt="" coords="713,880,812,860,807,861,714,885"/>
-<area shape="rect" href="classinput_1_1restartFile_1_1RestartFileReader.html#aa6b623548ffe77154a7eb51ed886b5ed" title="Determines which section of the .rst file the line belongs to." alt="" coords="816,933,962,995"/>
-<area shape="poly" title=" " alt="" coords="714,921,804,944,798,944,714,926"/>
-<area shape="poly" title=" " alt="" coords="961,938,1064,906,1069,905,963,943"/>
-<area shape="rect" href="namespaceout.html#ae21e45a9e56a9f34636a6df12ee3e2f2" title="Message to inform about reading a file." alt="" coords="820,1088,958,1115"/>
-<area shape="poly" title=" " alt="" coords="695,1055,812,1084,807,1084,695,1060"/>
-<area shape="poly" title=" " alt="" coords="418,984,466,995,538,1016,532,1016,464,1000,418,989"/>
-<area shape="rect" href="namespaceinput_1_1topology.html#ac926c9f9d78ae8899010491cea8465bc" title="checks if reading topology file is needed" alt="" coords="528,1088,716,1115"/>
-<area shape="poly" title=" " alt="" coords="446,984,467,995,484,1015,492,1036,499,1056,515,1074,521,1081,516,1079,511,1078,494,1058,487,1038,480,1018,463,1000,445,989"/>
-<area shape="rect" href="classinput_1_1topology_1_1TopologyReader.html#a034670481fb19048b1a96a26113a86c0" title="reads topology file" alt="" coords="530,950,714,994"/>
-<area shape="poly" title=" " alt="" coords="465,970,517,972,512,973,466,975"/>
-<area shape="poly" title=" " alt="" coords="694,947,730,935,779,919,808,914,813,912,780,924,732,940,696,952"/>
-<area shape="poly" title=" " alt="" coords="711,947,730,935,745,919,753,902,761,884,778,867,800,858,805,856,781,872,765,887,757,904,749,922,733,940,713,952"/>
-<area shape="rect" href="classinput_1_1topology_1_1TopologyReader.html#a6a3d2ffb6d4b189f01cb7b272eb9410e" title="determines which section of the topology file the header line belongs to" alt="" coords="794,1019,984,1064"/>
-<area shape="poly" title=" " alt="" coords="711,992,788,1015,783,1015,711,998"/>
-<area shape="poly" title=" " alt="" coords="973,1016,997,1005,1031,983,1063,958,1115,912,1120,910,1066,962,1034,987,1000,1009,975,1021"/>
+<div class="center"><img src="namespacebenchInputReaders_a83d250cbbc9d19bb61dd8f7c7be85754_cgraph.png" border="0" usemap="#anamespacebenchInputReaders_a83d250cbbc9d19bb61dd8f7c7be85754_cgraph" loading="lazy" alt=""/></div>
+<map name="anamespacebenchInputReaders_a83d250cbbc9d19bb61dd8f7c7be85754_cgraph" id="anamespacebenchInputReaders_a83d250cbbc9d19bb61dd8f7c7be85754_cgraph">
+<area shape="rect" title=" " alt="" coords="5,1303,181,1331"/>
+<area shape="rect" href="classForceFieldSettings.html#aa152211d73db960c12cb3af785d77008" title="Get if the non&#45;Coulombic part of the force field is active." alt="" coords="259,755,435,799"/>
+<area shape="poly" title=" " alt="" coords="94,1302,108,1205,137,1057,155,979,176,908,200,850,227,810,246,797,243,801,231,813,205,852,181,910,160,981,142,1058,114,1206,99,1303"/>
+<area shape="rect" href="perfAlloc_8hpp.html#ab7bc288a8f43eaf48e260d2a803740c5" title=" " alt="" coords="289,823,405,851"/>
+<area shape="poly" title=" " alt="" coords="91,1302,93,1225,98,1168,108,1105,124,1039,148,974,182,913,203,885,227,860,248,846,275,838,272,842,251,851,230,864,207,889,186,916,153,976,129,1041,113,1106,103,1169,98,1225,96,1303"/>
+<area shape="rect" href="classinput_1_1molDescriptor_1_1MoldescriptorReader.html#a88e71289fd1bdd65782ddcdbab05b076" title="read moldescriptor file" alt="" coords="246,875,448,919"/>
+<area shape="poly" title=" " alt="" coords="101,1301,325,930,324,935,105,1304"/>
+<area shape="rect" href="namespaceinput_1_1restartFile.html#a9954d237849a8a2dd02328d2c5f8e79b" title="wrapper function to construct a RestartFileReader object and call the read function" alt="" coords="283,1295,411,1339"/>
+<area shape="poly" title=" " alt="" coords="180,1315,269,1315,265,1319,183,1319"/>
+<area shape="rect" href="namespaceinput_1_1topology.html#af77fae084d0b8a2b7612c5b043baec72" title="wrapper to construct a TopologyReader and reads topology file" alt="" coords="229,1363,465,1391"/>
+<area shape="poly" title=" " alt="" coords="147,1329,229,1349,264,1358,260,1361,228,1354,150,1334"/>
+<area shape="rect" href="classGeneralSettings.html#a89326fde379bb878be9437b2082b761e" title="sets the jobtype to enum in settings" alt="" coords="246,1415,448,1459"/>
+<area shape="poly" title=" " alt="" coords="112,1329,165,1364,230,1400,247,1408,242,1410,227,1405,162,1368,114,1334"/>
+<area shape="rect" href="namespacebenchInputReaders.html#a6fd860dd7737f39c0f27fc4309dbe03b" title=" " alt="" coords="270,1484,424,1529"/>
+<area shape="poly" title=" " alt="" coords="102,1329,153,1397,188,1436,230,1469,258,1484,253,1486,227,1474,185,1440,148,1400,103,1334"/>
+<area shape="rect" href="classinput_1_1molDescriptor_1_1MoldescriptorReader.html#ac8df83f9fe7d7547ed788ac773928951" title="checks that either no moltype or every moltype has a QM reference energy" alt="" coords="513,832,731,893"/>
+<area shape="poly" title=" " alt="" coords="447,882,500,876,495,880,450,886"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a15dd25efb1a92dbf89963144b058da91" title="get all molecule types" alt="" coords="803,5,975,50"/>
+<area shape="poly" title=" " alt="" coords="446,875,463,861,491,820,504,782,508,745,505,708,496,627,498,581,510,531,559,383,580,322,603,267,632,216,668,166,716,115,778,60,791,53,788,57,781,64,719,119,672,169,636,219,608,270,585,324,564,385,516,532,504,582,502,627,510,707,513,745,509,784,495,823,467,864,450,879"/>
+<area shape="rect" href="classinput_1_1molDescriptor_1_1MoldescriptorReader.html#aba6192f1dc70fd2232dc0a6ee21a342c" title="process molecule in moldescriptor file" alt="" coords="540,544,704,605"/>
+<area shape="poly" title=" " alt="" coords="446,875,463,861,483,832,491,804,492,777,489,748,486,719,486,690,493,659,511,627,529,611,526,616,515,631,498,661,491,690,491,719,494,748,497,776,496,805,487,835,467,864,450,878"/>
+<area shape="rect" href="namespaceutilities.html#abbd684a64c3b01b9a51b4fb24c072d8c" title="Removes comments from a line." alt="" coords="789,1019,989,1047"/>
+<area shape="poly" title=" " alt="" coords="384,917,445,949,514,977,580,995,647,1008,776,1025,771,1028,646,1013,578,1000,512,982,442,954,386,922"/>
+<area shape="rect" href="namespaceutilities.html#a23accba60faf312a7eaf6df031135304" title="Splits a string into a vector of strings at every whitespace." alt="" coords="817,967,961,995"/>
+<area shape="poly" title=" " alt="" coords="408,917,460,933,514,946,589,959,665,967,803,978,799,980,665,973,588,964,512,952,459,938,411,922"/>
+<area shape="rect" href="namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="1057,989,1264,1034"/>
+<area shape="poly" title=" " alt="" coords="447,901,744,922,892,937,999,953,1093,983,1088,984,998,958,891,942,743,927,449,905"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a768cf100b284a50d0536eb1abc7c7521" title="set the ammonia type" alt="" coords="536,641,708,686"/>
+<area shape="poly" title=" " alt="" coords="446,874,463,860,478,841,485,821,487,780,488,739,496,718,511,697,525,687,522,692,515,700,500,720,493,740,492,781,490,822,483,843,467,864,450,877"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a160a56125d62d59d3e0e745e9f5efb5b" title="set the water type" alt="" coords="536,711,708,755"/>
+<area shape="poly" title=" " alt="" coords="445,872,463,860,480,838,487,814,493,790,511,766,525,758,521,762,515,770,498,792,492,816,485,840,467,864,450,876"/>
+<area shape="rect" href="namespaceutilities.html#ae318e9709a69a1fc3f460347a5fbfcc7" title="converts a string to an unsigned long long int" alt="" coords="546,779,699,807"/>
+<area shape="poly" title=" " alt="" coords="438,872,464,860,478,850,487,839,497,828,512,817,532,810,529,814,514,822,500,832,491,843,481,854,466,865,442,876"/>
+<area shape="poly" title=" " alt="" coords="635,542,680,430,729,286,736,251,739,221,738,166,739,140,744,115,757,88,777,61,791,51,788,55,781,64,761,91,750,116,744,141,743,166,744,221,741,252,734,287,685,432,639,544"/>
+<area shape="rect" href="classinput_1_1molDescriptor_1_1MoldescriptorReader.html#a5b19fbaab30cb8c795c42bb110ba8565" title="convert external to internal atom types" alt="" coords="787,436,991,515"/>
+<area shape="poly" title=" " alt="" coords="703,542,775,517,771,520,707,546"/>
+<area shape="rect" href="classmolsys_1_1MoleculeType.html#a37952fab44ed1faa6bf1331ed71fa7a5" title="get the number of atoms in the molecule" alt="" coords="1078,725,1243,770"/>
+<area shape="poly" title=" " alt="" coords="704,603,733,627,748,651,754,675,753,721,752,743,755,764,763,783,781,802,819,823,860,834,904,836,948,831,992,820,1034,807,1108,776,1104,779,1036,812,994,826,949,836,904,841,859,839,817,828,778,806,759,786,749,765,747,743,748,721,749,676,743,653,729,631,705,608"/>
+<area shape="rect" href="classinput_1_1molDescriptor_1_1MoldescriptorReader.html#a76ab03c7e9666c69bd632ed470d3d790" title="process the optional QM reference energy line of a molecule" alt="" coords="779,74,999,136"/>
+<area shape="poly" title=" " alt="" coords="633,542,729,286,739,245,744,211,754,179,777,146,783,143,780,148,781,149,758,182,749,212,744,246,734,287,638,544"/>
+<area shape="rect" href="classmolsys_1_1MoleculeType.html#a01c9405e4cde289fbb616c5b461a9b2b" title="adds an atom name to the atomNames vector" alt="" coords="806,160,972,205"/>
+<area shape="poly" title=" " alt="" coords="631,542,657,465,694,367,736,275,757,240,777,215,794,205,791,209,781,219,762,243,741,278,699,369,662,466,636,544"/>
+<area shape="rect" href="classmolsys_1_1MoleculeType.html#adaa5ee08c79fe30771633cb3c07ec8f0" title="adds an external atom type to the externalAtomTypes vector" alt="" coords="803,229,975,274"/>
+<area shape="poly" title=" " alt="" coords="629,542,648,487,678,417,721,346,748,313,778,284,791,277,788,281,781,288,751,317,725,349,683,420,653,489,634,544"/>
+<area shape="rect" href="classmolsys_1_1MoleculeType.html#a46ce282ecb946cfd7fb071941504efb8" title="adds an external global VDW type to the externalGlobalVDWTypes vector" alt="" coords="783,299,995,343"/>
+<area shape="poly" title=" " alt="" coords="635,542,658,499,689,449,729,398,778,354,787,349,784,353,781,358,733,401,694,452,662,502,640,544"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#a9d8116d22c2313859e88fe94176aff21" title="Add a molecule type to the simulation box." alt="" coords="803,368,975,413"/>
+<area shape="poly" title=" " alt="" coords="646,542,702,481,738,449,778,421,791,416,788,420,781,426,742,453,706,485,650,545"/>
+<area shape="rect" href="classmolsys_1_1MoleculeType.html#ae05ca36075ffd8ff4c8d14591e870a4f" title="adds a partial charge to the partialCharges vector" alt="" coords="806,539,972,583"/>
+<area shape="poly" title=" " alt="" coords="704,568,793,564,789,567,706,573"/>
+<area shape="poly" title=" " alt="" coords="704,601,733,627,749,653,759,679,767,728,762,776,752,823,743,868,741,913,744,936,751,959,764,981,781,1005,785,1009,780,1010,777,1008,759,984,747,961,739,937,735,914,738,868,747,822,757,775,761,729,754,680,744,656,729,631,705,607"/>
+<area shape="rect" href="classmolsys_1_1MoleculeType.html#a783b830b3f523dd1fb949fb27f739697" title="sets the charge of the molecule" alt="" coords="806,608,972,653"/>
+<area shape="poly" title=" " alt="" coords="704,589,793,609,789,611,706,594"/>
+<area shape="rect" href="classmolsys_1_1MoleculeType.html#a413e6947c98d953eba635d11a082f6e5" title="sets the moltype of the molecule" alt="" coords="806,677,972,722"/>
+<area shape="poly" title=" " alt="" coords="689,603,733,627,757,646,781,663,795,670,789,672,778,667,753,650,730,631,691,608"/>
+<area shape="rect" href="classmolsys_1_1MoleculeType.html#ae7f03f01e7f27ccc4d18324bbe37bc83" title="sets the number of atoms in the molecule" alt="" coords="806,747,972,791"/>
+<area shape="poly" title=" " alt="" coords="701,603,733,627,751,655,757,682,763,708,770,720,781,732,795,744,790,745,778,736,766,723,758,710,752,683,746,657,729,631,702,608"/>
+<area shape="poly" title=" " alt="" coords="704,602,733,627,754,663,763,697,764,730,761,762,758,793,758,826,765,860,782,897,811,931,848,959,843,959,808,935,777,900,760,862,753,826,753,793,756,761,759,730,758,698,749,665,729,631,705,607"/>
+<area shape="poly" title=" " alt="" coords="704,603,733,627,750,656,757,685,758,712,756,739,754,765,755,790,763,816,781,842,806,864,831,877,855,884,880,887,935,891,966,897,1000,909,1062,943,1118,980,1113,981,1060,947,998,914,965,902,935,896,880,893,854,890,829,882,803,869,777,845,758,818,750,791,748,764,750,738,753,712,752,685,745,658,729,631,705,608"/>
+<area shape="rect" href="classmolsys_1_1MoleculeType.html#a0aefbab8fe400ee04f222a9481531db4" title="adds an atom type to the atomTypes vector" alt="" coords="1078,488,1243,533"/>
+<area shape="poly" title=" " alt="" coords="990,486,1065,497,1060,499,992,491"/>
+<area shape="rect" href="classmolsys_1_1MoleculeType.html#acd986de6e980302a2b75e99ac7924566" title="adds an element to the externalToInternalAtomTypes map" alt="" coords="1057,557,1264,618"/>
+<area shape="poly" title=" " alt="" coords="977,513,1048,543,1063,550,1058,551,1046,547,979,518"/>
+<area shape="rect" href="classmolsys_1_1MoleculeType.html#a58b1dcfde69ba589282e4cc50babbd94" title="get the external atom type of an atom" alt="" coords="1076,349,1245,394"/>
+<area shape="poly" title=" " alt="" coords="974,434,1046,404,1068,398,1064,401,1048,409,977,438"/>
+<area shape="rect" href="classmolsys_1_1MoleculeType.html#aab97d83442c07c4d276810957607fb14" title="get the internal atom type of an atom" alt="" coords="1078,419,1243,463"/>
+<area shape="poly" title=" " alt="" coords="990,460,1065,452,1060,455,993,465"/>
+<area shape="poly" title=" " alt="" coords="986,513,1001,525,1020,551,1028,575,1035,600,1049,629,1085,674,1124,715,1119,715,1081,678,1044,632,1030,602,1023,577,1015,553,997,528,987,518"/>
+<area shape="rect" href="version_8cpp.html#a4ab3803d00cc78ed60d758e339468edd" title="Checks if the given version is valid." alt="" coords="1128,122,1192,150"/>
+<area shape="poly" title=" " alt="" coords="998,115,1115,129,1111,132,1000,120"/>
+<area shape="rect" href="classmolsys_1_1MoleculeType.html#a6fea972d615c25cf4e1d23fa5b2b115d" title="sets the QM reference energy of the molecule type" alt="" coords="1069,53,1252,98"/>
+<area shape="poly" title=" " alt="" coords="998,91,1056,86,1052,89,1001,95"/>
+<area shape="rect" href="classFileSettings.html#ad1417ad4ac2bc04de862bb7282754a3c" title="Check if the start file name is set by the user." alt="" coords="537,1069,707,1114"/>
+<area shape="poly" title=" " alt="" coords="360,1293,384,1256,419,1211,462,1164,511,1124,525,1118,522,1122,515,1129,466,1168,423,1214,389,1259,364,1295"/>
+<area shape="rect" href="classinput_1_1restartFile_1_1RestartFileReader.html#ae3b0fdfbdca8025a885ecaa4b346d2a9" title="Reads a restart file and calls the process function of the corresponding section." alt="" coords="531,1295,713,1339"/>
+<area shape="poly" title=" " alt="" coords="410,1315,517,1316,513,1318,413,1319"/>
+<area shape="rect" href="classout_1_1LogOutput.html#a0c355f18e511c007ef9ff89a09a429a8" title="write a message to inform about starting to read a file" alt="" coords="526,1363,718,1391"/>
+<area shape="poly" title=" " alt="" coords="411,1328,543,1358,538,1361,412,1333"/>
+<area shape="rect" href="classout_1_1StdoutOutput.html#acd46fc539215f2385239c069524ace71" title="write a message to the stdout to inform about the start of reading a file" alt="" coords="550,1415,694,1459"/>
+<area shape="poly" title=" " alt="" coords="410,1327,440,1336,466,1349,482,1362,491,1375,500,1388,514,1400,538,1413,533,1415,512,1405,496,1392,487,1378,478,1366,464,1354,438,1341,412,1332"/>
+<area shape="poly" title=" " alt="" coords="647,1292,689,1249,729,1194,738,1175,743,1156,747,1122,754,1089,763,1073,777,1056,784,1054,781,1058,781,1060,767,1076,759,1091,752,1123,749,1157,743,1176,734,1197,693,1252,651,1296"/>
+<area shape="poly" title=" " alt="" coords="648,1292,690,1249,711,1223,729,1194,740,1167,745,1142,745,1096,745,1074,749,1051,759,1029,778,1006,805,990,801,994,781,1010,764,1031,754,1053,751,1074,750,1096,750,1143,745,1169,734,1197,716,1226,694,1253,652,1296"/>
+<area shape="rect" href="classinput_1_1restartFile_1_1RestartFileReader.html#a815bec74d789bdc08f3fb54164f6b432" title="writes the step information to the log file" alt="" coords="816,1534,962,1596"/>
+<area shape="poly" title=" " alt="" coords="714,1335,733,1350,749,1372,757,1394,759,1436,760,1479,767,1499,781,1521,805,1541,800,1541,777,1524,762,1502,755,1479,753,1436,752,1395,745,1374,729,1354,714,1341"/>
+<area shape="rect" href="classGeneralSettings.html#a16b7e1b6b9a71739a1f190884dc22da5" title="get the jobtype" alt="" coords="1059,1319,1262,1347"/>
+<area shape="poly" title=" " alt="" coords="710,1337,780,1349,847,1354,916,1354,1045,1347,1040,1349,916,1359,847,1359,779,1354,711,1343"/>
+<area shape="rect" href="jobtype_8cpp.html#a3d697408494a3a9e54ae201abc007d75" title="Returns true if the jobtype performs an MD simulation." alt="" coords="1108,1371,1212,1399"/>
+<area shape="poly" title=" " alt="" coords="696,1337,780,1360,864,1371,948,1378,1095,1385,1090,1386,948,1383,863,1376,779,1365,697,1343"/>
+<area shape="rect" href="classinput_1_1restartFile_1_1RestartFileReader.html#aa6b623548ffe77154a7eb51ed886b5ed" title="Determines which section of the .rst file the line belongs to." alt="" coords="816,1209,962,1270"/>
+<area shape="poly" title=" " alt="" coords="701,1292,804,1263,799,1266,703,1296"/>
+<area shape="rect" href="classmolsys_1_1SimulationBox.html#ae16dde6520118fd796cbf4145da598be" title="Get the number of atoms." alt="" coords="803,1140,975,1185"/>
+<area shape="poly" title=" " alt="" coords="646,1292,704,1244,740,1218,778,1195,793,1190,789,1193,781,1199,743,1222,707,1248,649,1296"/>
+<area shape="rect" href="classTimingsSettings.html#a68bb057ca1db3923f01f586f7c29dacf" title="check if the starting time is set" alt="" coords="791,1295,987,1339"/>
+<area shape="poly" title=" " alt="" coords="713,1315,778,1316,773,1318,715,1319"/>
+<area shape="rect" href="classout_1_1LogOutput.html#a5deed49b92569a735e96b4ad626cb2c7" title="write a message to issue a warning about the setup" alt="" coords="1063,1716,1258,1761"/>
+<area shape="poly" title=" " alt="" coords="714,1334,733,1350,755,1383,763,1416,763,1448,759,1480,754,1511,754,1542,761,1574,781,1606,808,1633,839,1656,872,1675,907,1691,979,1714,1050,1730,1044,1730,978,1719,905,1696,869,1680,836,1660,805,1637,777,1609,756,1576,748,1543,749,1511,753,1479,758,1447,758,1416,750,1385,729,1353,714,1340"/>
+<area shape="rect" href="classout_1_1StdoutOutput.html#a7614a4229387a5ac36fdea4cb176ae67" title="write a message to the stdout to issue a warning about the setup" alt="" coords="817,1465,961,1510"/>
+<area shape="poly" title=" " alt="" coords="713,1337,733,1350,751,1374,758,1398,764,1421,781,1444,805,1462,800,1463,777,1448,760,1424,753,1399,747,1376,729,1354,714,1342"/>
+<area shape="rect" href="classTimingsSettings.html#af5f0204810e6a6c77a83e57a8532237b" title="Calculate the final simulation time." alt="" coords="1064,1527,1257,1571"/>
+<area shape="poly" title=" " alt="" coords="962,1558,1051,1555,1046,1556,963,1563"/>
+<area shape="rect" href="classTimingsSettings.html#a5a72bb99c7e5566f8d7ed16c0684e016" title="Calculate the simulation time of the current run." alt="" coords="1064,1596,1257,1641"/>
+<area shape="poly" title=" " alt="" coords="962,1577,1051,1596,1045,1597,963,1582"/>
+<area shape="poly" title=" " alt="" coords="961,1545,980,1534,997,1521,1011,1500,1017,1480,1019,1439,1021,1399,1029,1378,1045,1358,1050,1357,1054,1354,1049,1362,1033,1381,1026,1400,1024,1440,1023,1481,1015,1503,1001,1524,983,1539,963,1550"/>
+<area shape="poly" title=" " alt="" coords="961,1544,980,1533,997,1520,1008,1507,1014,1493,1019,1465,1025,1437,1032,1423,1045,1410,1067,1396,1095,1389,1090,1391,1069,1401,1048,1414,1037,1426,1030,1439,1024,1466,1019,1495,1012,1510,1001,1524,983,1538,963,1548"/>
+<area shape="rect" href="jobtype_8cpp.html#ac41ef7a06e14353ae857d9d83946518f" title="Returns true if the jobtype does is based on optimization." alt="" coords="1108,1423,1213,1451"/>
+<area shape="poly" title=" " alt="" coords="961,1541,997,1520,1012,1506,1020,1491,1029,1476,1045,1461,1068,1450,1095,1444,1090,1446,1070,1455,1048,1466,1033,1479,1024,1494,1016,1509,1000,1524,963,1545"/>
+<area shape="rect" href="classout_1_1LogOutput.html#a2bf59bc4357dc7321cece79879c6c2e5" title="write an empty line to the log file" alt="" coords="1047,1475,1274,1503"/>
+<area shape="poly" title=" " alt="" coords="961,1538,1046,1512,1078,1506,1073,1508,1047,1517,963,1543"/>
+<area shape="rect" href="classout_1_1LogOutput.html#a797231974b127371153b962fd85ce2a9" title="write a message to inform about the setup" alt="" coords="1050,1664,1270,1692"/>
+<area shape="poly" title=" " alt="" coords="938,1594,990,1624,1048,1651,1070,1660,1064,1660,1046,1655,988,1629,937,1599"/>
+<area shape="rect" href="classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="1322,1687,1521,1731"/>
+<area shape="poly" title=" " alt="" coords="1252,1501,1275,1512,1319,1548,1355,1590,1384,1634,1406,1674,1401,1672,1380,1636,1351,1593,1315,1551,1273,1517,1252,1506"/>
+<area shape="rect" href="classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="1569,1695,1734,1723"/>
+<area shape="poly" title=" " alt="" coords="1522,1706,1556,1709,1551,1709,1522,1712"/>
+<area shape="poly" title=" " alt="" coords="1271,1689,1309,1695,1304,1696,1271,1694"/>
+<area shape="poly" title=" " alt="" coords="961,1215,997,1195,1039,1160,1077,1120,1135,1048,1139,1045,1081,1123,1043,1164,1000,1199,964,1219"/>
+<area shape="poly" title=" " alt="" coords="1258,1725,1309,1721,1304,1722,1259,1730"/>
+<area shape="poly" title=" " alt="" coords="718,1389,733,1400,749,1421,760,1442,769,1483,766,1524,757,1565,748,1606,746,1645,755,1685,765,1704,781,1723,798,1737,819,1748,875,1767,941,1778,1015,1785,1090,1786,1162,1784,1273,1770,1321,1756,1364,1740,1369,1738,1323,1761,1275,1776,1162,1789,1090,1791,1015,1790,941,1784,873,1772,817,1753,795,1741,777,1727,761,1707,750,1687,740,1646,743,1605,752,1564,760,1523,763,1483,755,1443,745,1424,729,1404,718,1394"/>
+<area shape="rect" href="namespaceout.html#ae21e45a9e56a9f34636a6df12ee3e2f2" title="Message to inform about reading a file." alt="" coords="820,1818,958,1846"/>
+<area shape="poly" title=" " alt="" coords="718,1389,733,1400,752,1426,765,1451,773,1476,775,1501,771,1551,759,1600,748,1650,743,1699,745,1723,752,1748,763,1773,781,1798,808,1819,803,1819,777,1802,759,1776,747,1750,740,1724,737,1699,742,1649,754,1599,766,1550,770,1501,767,1477,760,1453,748,1429,729,1404,718,1394"/>
+<area shape="poly" title=" " alt="" coords="627,1457,642,1525,669,1617,689,1666,714,1714,744,1759,781,1798,808,1816,803,1816,778,1802,740,1762,709,1717,684,1668,664,1619,637,1527,626,1462"/>
+<area shape="poly" title=" " alt="" coords="464,1375,513,1376,508,1378,467,1379"/>
+<area shape="poly" title=" " alt="" coords="414,1389,466,1400,537,1417,532,1419,464,1405,416,1394"/>
+<area shape="rect" href="namespaceinput_1_1topology.html#ac926c9f9d78ae8899010491cea8465bc" title="checks if reading topology file is needed" alt="" coords="528,1912,716,1940"/>
+<area shape="poly" title=" " alt="" coords="449,1389,467,1400,495,1438,520,1494,544,1562,565,1638,599,1787,619,1898,614,1896,593,1788,560,1639,539,1564,516,1496,490,1441,463,1404,450,1394"/>
+<area shape="rect" href="classinput_1_1topology_1_1TopologyReader.html#a5d829d782dbb7d38099ab8dd8d133604" title="reads topology file" alt="" coords="530,1139,714,1183"/>
+<area shape="poly" title=" " alt="" coords="442,1361,463,1349,480,1334,490,1319,498,1301,511,1281,590,1193,587,1197,515,1284,502,1304,494,1321,484,1338,467,1354,446,1365"/>
+<area shape="rect" href="classConstraintSettings.html#ac47e85eab6feefc1cfde6309a8106bf3" title="check if any of the constraints algorithms are activated" alt="" coords="818,1869,960,1914"/>
+<area shape="poly" title=" " alt="" coords="716,1912,806,1902,800,1903,717,1917"/>
+<area shape="rect" href="classForceFieldSettings.html#ab97e4733fb1fc394c26a4803b9c4012f" title="Get if the force field is active." alt="" coords="819,1939,959,1983"/>
+<area shape="poly" title=" " alt="" coords="716,1936,806,1950,801,1950,716,1941"/>
+<area shape="rect" href="classConstraintSettings.html#a0928736e9828ef6f913bf1bed6a06cd8" title="check if the shake algorithm is only active for the water model" alt="" coords="806,2008,972,2053"/>
+<area shape="poly" title=" " alt="" coords="654,1938,780,1993,801,2003,796,2002,778,1998,652,1943"/>
+<area shape="poly" title=" " alt="" coords="710,1136,730,1124,745,1108,753,1091,761,1073,778,1056,789,1052,785,1056,781,1060,765,1076,757,1093,749,1111,733,1128,714,1140"/>
+<area shape="poly" title=" " alt="" coords="713,1137,730,1124,741,1110,748,1096,752,1066,757,1036,764,1020,778,1006,804,992,800,995,781,1010,769,1023,762,1037,757,1067,753,1097,746,1113,733,1128,716,1140"/>
+<area shape="rect" href="classinput_1_1topology_1_1TopologyReader.html#a6a3d2ffb6d4b189f01cb7b272eb9410e" title="determines which section of the topology file the header line belongs to" alt="" coords="794,1071,984,1115"/>
+<area shape="poly" title=" " alt="" coords="711,1136,786,1118,781,1121,714,1140"/>
+<area shape="poly" title=" " alt="" coords="965,1068,1071,1038,1067,1040,968,1072"/>
 </map>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="namespacebenchInputReaders_a2b22fa7b51c3adbf281069cdc81de4e1_icgraph.png" border="0" usemap="#anamespacebenchInputReaders_a2b22fa7b51c3adbf281069cdc81de4e1_icgraph" loading="lazy" alt=""/></div>
-<map name="anamespacebenchInputReaders_a2b22fa7b51c3adbf281069cdc81de4e1_icgraph" id="anamespacebenchInputReaders_a2b22fa7b51c3adbf281069cdc81de4e1_icgraph">
+<div class="center"><img src="namespacebenchInputReaders_a83d250cbbc9d19bb61dd8f7c7be85754_icgraph.png" border="0" usemap="#anamespacebenchInputReaders_a83d250cbbc9d19bb61dd8f7c7be85754_icgraph" loading="lazy" alt=""/></div>
+<map name="anamespacebenchInputReaders_a83d250cbbc9d19bb61dd8f7c7be85754_icgraph" id="anamespacebenchInputReaders_a83d250cbbc9d19bb61dd8f7c7be85754_icgraph">
 <area shape="rect" title=" " alt="" coords="108,5,283,33"/>
 <area shape="rect" href="perfInputReadersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,33"/>
 <area shape="poly" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
@@ -229,8 +289,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a18ff3b8b042eeefe9d458d320addcf7b" name="a18ff3b8b042eeefe9d458d320addcf7b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a18ff3b8b042eeefe9d458d320addcf7b">&#9670;&#160;</a></span>writeFiles()</h2>
+<a id="a6fd860dd7737f39c0f27fc4309dbe03b" name="a6fd860dd7737f39c0f27fc4309dbe03b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fd860dd7737f39c0f27fc4309dbe03b">&#9670;&#160;</a></span>writeFiles()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -246,7 +306,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::size_t</td>          <td class="paramname"><span class="paramname"><em>molecules</em></span>&#160;)</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>molecules</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -258,10 +318,10 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="namespacebenchInputReaders_a18ff3b8b042eeefe9d458d320addcf7b_icgraph.png" border="0" usemap="#anamespacebenchInputReaders_a18ff3b8b042eeefe9d458d320addcf7b_icgraph" loading="lazy" alt=""/></div>
-<map name="anamespacebenchInputReaders_a18ff3b8b042eeefe9d458d320addcf7b_icgraph" id="anamespacebenchInputReaders_a18ff3b8b042eeefe9d458d320addcf7b_icgraph">
+<div class="center"><img src="namespacebenchInputReaders_a6fd860dd7737f39c0f27fc4309dbe03b_icgraph.png" border="0" usemap="#anamespacebenchInputReaders_a6fd860dd7737f39c0f27fc4309dbe03b_icgraph" loading="lazy" alt=""/></div>
+<map name="anamespacebenchInputReaders_a6fd860dd7737f39c0f27fc4309dbe03b_icgraph" id="anamespacebenchInputReaders_a6fd860dd7737f39c0f27fc4309dbe03b_icgraph">
 <area shape="rect" title=" " alt="" coords="331,5,485,50"/>
-<area shape="rect" href="namespacebenchInputReaders.html#a2b22fa7b51c3adbf281069cdc81de4e1" title=" " alt="" coords="108,14,283,42"/>
+<area shape="rect" href="namespacebenchInputReaders.html#a83d250cbbc9d19bb61dd8f7c7be85754" title=" " alt="" coords="108,14,283,42"/>
 <area shape="poly" title=" " alt="" coords="312,28,283,30,283,25,318,28"/>
 <area shape="rect" href="perfInputReadersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,14,60,42"/>
 <area shape="poly" title=" " alt="" coords="90,29,60,30,60,25,95,27"/>

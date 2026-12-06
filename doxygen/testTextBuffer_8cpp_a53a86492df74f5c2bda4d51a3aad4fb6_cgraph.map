@@ -1,0 +1,16 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,108,59,136"/>
+<area shape="rect" id="Node000002" href="$classout_1_1TextBuffer.html#aafe75440f6dd80a35a2b2c59e9f42435" title="append text as it is" alt="" coords="107,5,279,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="41,106,68,74,105,44,120,38,116,41,108,48,72,78,46,109"/>
+<area shape="rect" id="Node000003" href="$classout_1_1TextBuffer.html#a298eb8ca8dc7e5e6feb41fbfb4ba97aa" title=" " alt="" coords="115,81,271,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="58,115,101,109,97,113,60,120"/>
+<area shape="rect" id="Node000004" href="$classout_1_1TextBuffer.html#a6de11aad42fc05c8aa24ac27cadef3de" title="append a double right aligned, like &quot;{:width.precisionf}&quot;" alt="" coords="115,133,270,161"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="59,123,102,131,98,134,60,129"/>
+<area shape="rect" id="Node000007" href="$classout_1_1TextBuffer.html#a0e821097a066a59d861012ad590afc5a" title=" " alt="" coords="115,185,270,213"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="51,133,78,152,108,170,126,180,120,180,105,175,75,157,50,139"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="164,80,160,72,164,63,175,57,193,55,212,57,224,66,218,66,210,62,193,60,176,62,168,67,165,72,170,81"/>
+<area shape="rect" id="Node000005" href="$classout_1_1TextBuffer.html#a7e44ce85df15efb28d67e2d3b2d55dba" title="append spaces so that a field of the given length fills width" alt="" coords="340,108,495,136"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="270,136,327,132,322,133,271,141"/>
+<area shape="rect" id="Node000006" href="$classout_1_1TextBuffer.html#a3cbd2d7bdedce80a1eaa57a12a2e6860" title="format an integer into the scratch buffer" alt="" coords="327,160,508,188"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="271,154,314,161,309,161,271,159"/>
+</map>

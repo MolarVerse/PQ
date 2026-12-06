@@ -1,166 +1,189 @@
 <map id="utilities::splitString" name="utilities::splitString">
-<area shape="rect" id="Node000001" title="Splits a string into a vector of strings at every whitespace." alt="" coords="2308,602,2452,630"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1restartFile_1_1AtomSection.html#a3e4f463d70b53c2ec76db06f89c9fae9" title="checks if the next line of the rst file exists &#45; if not an exception is thrown" alt="" coords="2013,8,2241,53"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2374,585,2361,474,2339,319,2323,241,2304,169,2283,110,2258,71,2239,56,2240,50,2262,67,2287,108,2309,167,2328,239,2344,318,2367,473,2378,588"/>
-<area shape="rect" id="Node000004" href="$classinput_1_1parameterFile_1_1ParameterFileSection.html#a454cc6f09bfcb1657d0e43a9e322ad46" title="reads a general parameter file section" alt="" coords="2043,81,2211,142"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="2376,585,2371,509,2354,402,2339,343,2319,285,2292,230,2258,180,2236,159,2211,143,2211,138,2239,155,2262,177,2296,227,2324,283,2344,342,2359,400,2376,508,2381,588"/>
-<area shape="rect" id="Node000006" href="$classinput_1_1topology_1_1TopologySection.html#af58a649212f8e5554fdb6557376a3608" title="general process function for topology sections" alt="" coords="2035,191,2219,235"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="2375,585,2368,519,2350,430,2335,383,2315,337,2290,294,2258,256,2240,242,2220,232,2220,227,2242,238,2262,252,2294,291,2320,335,2340,381,2355,429,2373,518,2380,588"/>
-<area shape="rect" id="Node000011" href="$classinput_1_1mShake_1_1MShakeReader.html#a6fbd2be6c54e7311a264e34f0099f9cd" title="processes atom line" alt="" coords="2017,380,2237,425"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="2365,587,2349,554,2325,513,2295,473,2258,439,2237,427,2237,422,2261,435,2299,470,2330,510,2353,552,2370,589"/>
-<area shape="rect" id="Node000012" href="$classinput_1_1mShake_1_1MShakeReader.html#a032e0451766bac0cc781b47f7fdd9a8d" title="reads mShake file" alt="" coords="1718,333,1938,378"/>
-<area shape="poly" id="edge61_Node000001_Node000012" title=" " alt="" coords="2376,585,2369,523,2351,444,2336,403,2316,364,2290,329,2258,300,2224,280,2193,269,2163,265,2134,266,2071,281,1995,301,1971,311,1947,323,1913,335,1911,330,1945,319,1969,306,1993,296,2070,275,2133,261,2164,259,2194,264,2226,276,2261,296,2294,325,2321,361,2341,401,2356,442,2374,523,2380,587"/>
-<area shape="rect" id="Node000028" href="$classinput_1_1mShake_1_1MShakeReader.html#a9ed522769a7b95f77c9658ae5b870a37" title="processes comment line" alt="" coords="2017,311,2237,355"/>
-<area shape="poly" id="edge27_Node000001_Node000028" title=" " alt="" coords="2371,585,2358,539,2336,480,2303,420,2282,393,2258,370,2237,356,2237,351,2261,366,2286,390,2308,418,2341,478,2363,538,2375,588"/>
-<area shape="rect" id="Node000029" href="$classinput_1_1intraNonBondedReader_1_1IntraNonBondedReader.html#aa381b1926d6fa64b840de70c930f1838" title="processes the intra nonBonded interactions for a given molecule type" alt="" coords="2020,449,2234,510"/>
-<area shape="poly" id="edge29_Node000001_Node000029" title=" " alt="" coords="2347,591,2307,562,2258,531,2221,514,2222,508,2261,527,2310,558,2353,592"/>
-<area shape="rect" id="Node000030" href="$classinput_1_1intraNonBondedReader_1_1IntraNonBondedReader.html#abc26f19797ac153464b142dcc91328d7" title="reads the intra non bonded interactions from the intraNonBonded file" alt="" coords="1720,457,1937,502"/>
-<area shape="poly" id="edge59_Node000001_Node000030" title=" " alt="" coords="2326,596,2259,576,2185,558,2127,548,2068,540,1994,525,1914,505,1914,500,1995,520,2069,534,2128,543,2186,553,2260,570,2332,596"/>
-<area shape="rect" id="Node000035" href="$classinput_1_1molDescriptor_1_1MoldescriptorReader.html#a522982c6c3b2a68d36a37ad66db3f8ec" title="process molecule in moldescriptor file" alt="" coords="2045,585,2209,646"/>
-<area shape="poly" id="edge36_Node000001_Node000035" title=" " alt="" coords="2290,616,2210,618,2209,613,2295,615"/>
-<area shape="rect" id="Node000036" href="$classinput_1_1molDescriptor_1_1MoldescriptorReader.html#ab208caefa91969057370734e127646b5" title="read moldescriptor file" alt="" coords="1728,593,1929,638"/>
-<area shape="poly" id="edge60_Node000001_Node000036" title=" " alt="" coords="2336,635,2299,651,2260,661,2186,672,2127,674,2069,670,1994,661,1902,641,1902,636,1995,656,2069,665,2127,669,2185,666,2259,656,2297,646,2331,637"/>
-<area shape="rect" id="Node000048" href="$classinput_1_1InputFileReader.html#ad93bada56c9fcf8531ddfb2b2eb03b8c" title="read input file" alt="" coords="547,1225,712,1270"/>
-<area shape="poly" id="edge50_Node000001_Node000048" title=" " alt="" coords="2381,643,2379,728,2365,843,2350,905,2328,967,2299,1026,2262,1079,2213,1132,2166,1173,2120,1205,2072,1228,2022,1244,1965,1254,1902,1258,1830,1260,1074,1260,712,1253,712,1248,1074,1254,1829,1254,1902,1253,1965,1248,2020,1239,2070,1223,2117,1201,2163,1169,2209,1128,2258,1075,2295,1023,2323,965,2345,904,2359,842,2374,728,2378,647"/>
-<area shape="rect" id="Node000055" href="$classinput_1_1parameterFile_1_1ParameterFileReader.html#a9a3cd836f8d6a9a657a319bd5fe0c36c" title="reads parameter file" alt="" coords="2026,889,2228,934"/>
-<area shape="poly" id="edge62_Node000001_Node000055" title=" " alt="" coords="2372,643,2358,689,2335,743,2303,799,2262,850,2231,873,2197,891,2195,886,2228,869,2258,846,2298,796,2330,741,2353,687,2368,646"/>
-<area shape="rect" id="Node000060" href="$classinput_1_1restartFile_1_1RestartFileReader.html#aad6cd58ccfec9733eec32086eccb5e6d" title="Reads a restart file and calls the process function of the corresponding section." alt="" coords="2036,791,2218,835"/>
-<area shape="poly" id="edge68_Node000001_Node000060" title=" " alt="" coords="2368,642,2327,713,2297,750,2261,781,2220,800,2218,795,2258,776,2293,746,2323,710,2364,645"/>
-<area shape="rect" id="Node000062" href="$classinput_1_1ringPolymer_1_1RingPolymerRestartFileReader.html#a9a9c77f65fd88daea68743a24f430373" title="Reads a .rpmd.rst file sets the ring polymer beads in the engine." alt="" coords="1994,721,2260,766"/>
-<area shape="poly" id="edge73_Node000001_Node000062" title=" " alt="" coords="2353,639,2311,674,2261,705,2216,723,2215,718,2258,700,2308,670,2348,641"/>
-<area shape="rect" id="Node000068" href="$classinput_1_1topology_1_1TopologyReader.html#a034670481fb19048b1a96a26113a86c0" title="reads topology file" alt="" coords="2035,1020,2219,1065"/>
-<area shape="poly" id="edge80_Node000001_Node000068" title=" " alt="" coords="2376,643,2364,705,2342,783,2309,868,2287,910,2262,948,2242,970,2219,990,2173,1022,2171,1017,2216,986,2238,967,2258,945,2283,907,2304,866,2337,782,2359,704,2372,647"/>
-<area shape="rect" id="Node000072" href="$namespaceinput.html#a560e927116db0bb0087219daa4e46719" title="checks if in the input file jobtype keyword is set and calls the corresponding parser" alt="" coords="559,1294,700,1322"/>
-<area shape="poly" id="edge86_Node000001_Node000072" title=" " alt="" coords="2379,643,2372,776,2353,960,2338,1053,2318,1138,2293,1207,2278,1234,2262,1254,2210,1294,2161,1319,2113,1330,2064,1332,1958,1320,1897,1313,1829,1310,1074,1310,701,1310,701,1305,1074,1305,1830,1305,1898,1308,1959,1315,2064,1327,2112,1325,2160,1314,2207,1290,2258,1250,2274,1231,2288,1205,2313,1136,2332,1052,2348,959,2367,776,2376,647"/>
-<area shape="rect" id="Node000074" href="$testStringUtilities_8cpp.html#a103bb878f1624f7c27e9fdff7ce400b7" title="test splitString by whitespace" alt="" coords="2100,1344,2154,1372"/>
-<area shape="poly" id="edge90_Node000001_Node000074" title=" " alt="" coords="2380,643,2374,788,2355,993,2340,1098,2320,1195,2294,1274,2279,1305,2262,1328,2237,1346,2209,1357,2180,1361,2154,1362,2154,1357,2179,1356,2207,1351,2235,1342,2258,1324,2274,1302,2289,1272,2315,1193,2335,1097,2350,992,2368,788,2376,647"/>
-<area shape="rect" id="Node000003" href="$classinput_1_1restartFile_1_1AtomSection.html#aac27a04235e5b4ddaa34b013e9fb060b" title="processes the atom section of the rst file" alt="" coords="1743,5,1913,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1995,30,1915,31,1913,26,2000,28"/>
-<area shape="rect" id="Node000005" href="$testParameterFileSection_8cpp.html#a641b7a507fd6b339a57ca0f2891aa942" title="tests full process function TODO: think of a clever way to test this" alt="" coords="1794,74,1862,102"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="2025,104,1863,93,1862,88,2030,103"/>
-<area shape="rect" id="Node000007" href="$testTopologySection_8cpp.html#a44b6e2d20fac9e998040d68a66db34d1" title="tests full process function" alt="" coords="1794,126,1862,154"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="2022,187,1946,169,1863,150,1862,144,1947,164,2027,186"/>
-<area shape="rect" id="Node000008" href="$testTopologySection_8cpp.html#a1b7cb1de9448339e2ff21e2802b67261" title="tests if incorrect number of elements is correctly handled" alt="" coords="1794,178,1862,206"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="2017,206,1863,197,1862,191,2022,205"/>
-<area shape="rect" id="Node000009" href="$testTopologySection_8cpp.html#aa33bca08e99032080bf415dcb549b1bc" title="tests if missing end statement is correctly handled" alt="" coords="1794,230,1862,258"/>
-<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="2017,225,1863,243,1862,238,2022,223"/>
-<area shape="rect" id="Node000010" href="$testTopologySection_8cpp.html#af8a24fbb26c6e0a27dc5c301cdacdd2f" title="tests if same atom given twice is correctly handled" alt="" coords="1794,282,1862,310"/>
-<area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="2036,241,1947,272,1864,291,1862,286,1946,266,2041,239"/>
-<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="2000,383,1938,375,1938,370,2005,382"/>
-<area shape="rect" id="Node000013" href="$namespaceinput_1_1mShake.html#a08672b685400c24c4040a33406010079" title="Wrapper to construct MShakeReader and read mShake file." alt="" coords="1454,238,1656,266"/>
-<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="1728,328,1709,323,1641,295,1586,269,1585,264,1644,291,1711,319,1733,328"/>
-<area shape="rect" id="Node000014" href="$classsetup_1_1ConstraintsSetup.html#a1d89079b3c78f08f4359e061d311316b" title="setup M&#45;SHAKE" alt="" coords="1220,169,1396,214"/>
-<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="1478,234,1397,216,1396,210,1483,233"/>
-<area shape="rect" id="Node000027" href="$testMShakeReader_8cpp.html#a16baecce3cf7f9c1ce9b7cb60ebef029" title=" " alt="" coords="1274,238,1342,266"/>
-<area shape="poly" id="edge26_Node000013_Node000027" title=" " alt="" coords="1436,253,1344,254,1342,249,1441,251"/>
-<area shape="rect" id="Node000015" href="$classsetup_1_1ConstraintsSetup.html#a2372d212b6be4df2d94fbe99c60280ed" title="sets constraints data in constraints object" alt="" coords="987,341,1163,386"/>
-<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="1221,223,1217,229,1181,256,1147,286,1096,343,1092,339,1143,282,1177,251,1214,224,1226,220"/>
-<area shape="rect" id="Node000016" href="$namespacesetup.html#a840c32566a76797a3f7a62301f16ce32" title="constructs a new Constraints Setup:: Constraints Setup object and calls setup" alt="" coords="760,298,935,326"/>
-<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="969,341,912,329,911,324,974,339"/>
-<area shape="rect" id="Node000024" href="$testConstraintsSetup_8cpp.html#a9dc71578fbcd6ab8f0ce05e24b9efdfb" title="tests that setup() calculates the shake reference bond vector and reduces the degrees of freedom by t..." alt="" coords="813,350,882,378"/>
-<area shape="poly" id="edge23_Node000015_Node000024" title=" " alt="" coords="969,365,883,366,881,361,974,362"/>
-<area shape="rect" id="Node000025" href="$testConstraintsSetup_8cpp.html#a5b9c0f01b3bd8bcf8ab21ceb655b0d7c" title="tests that setup() is a no&#45;op with respect to constraints and degrees of freedom when neither shake n..." alt="" coords="813,402,882,430"/>
-<area shape="poly" id="edge24_Node000015_Node000025" title=" " alt="" coords="970,389,883,410,881,406,974,386"/>
-<area shape="rect" id="Node000026" href="$testConstraintsSetup_8cpp.html#a440b20ee4eabeb795e86f00e7f3d2d9b" title="tests that setup() reads the M&#45;Shake file, initializes M&#45;Shake and reduces the degrees of freedom by ..." alt="" coords="813,454,882,482"/>
-<area shape="poly" id="edge25_Node000015_Node000026" title=" " alt="" coords="1023,396,936,443,883,461,881,457,934,439,1027,393"/>
-<area shape="rect" id="Node000017" href="$namespacesetup.html#a74bd3103ffe8b6e276b5c37dc99e08dd" title="setup the engine" alt="" coords="557,727,702,755"/>
-<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="762,336,762,340,723,387,693,440,671,497,655,555,638,658,633,728,628,726,633,658,650,553,666,495,689,438,719,384,758,336,766,332"/>
-<area shape="rect" id="Node000022" href="$testConstraintsSetup_8cpp.html#a595a9e04e542de4ee20fc89f57dd3e91" title="tests that the setupConstraints wrapper function delegates to ConstraintsSetup and reduces the degree..." alt="" coords="595,272,664,300"/>
-<area shape="poly" id="edge21_Node000016_Node000022" title=" " alt="" coords="742,301,665,293,663,288,746,298"/>
-<area shape="rect" id="Node000023" href="$testConstraintsSetup_8cpp.html#a022f23a342130a76a7ffee2bbe251e35" title="tests that the setupConstraints wrapper function does not touch the degrees of freedom when no constr..." alt="" coords="595,324,664,352"/>
-<area shape="poly" id="edge22_Node000016_Node000023" title=" " alt="" coords="742,326,666,337,663,332,746,323"/>
-<area shape="rect" id="Node000018" href="$namespacesetup.html#ace373bc8dbf231fe39d4c21a1e0d4e26" title="setup the engine" alt="" coords="309,782,499,810"/>
-<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="553,760,466,784,463,779,557,757"/>
-<area shape="rect" id="Node000019" href="$classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="116,1060,252,1088"/>
-<area shape="poly" id="edge18_Node000018_Node000019" title=" " alt="" coords="381,824,199,1062,195,1059,383,819"/>
-<area shape="rect" id="Node000020" href="$perfEndToEnd_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,1060,60,1088"/>
-<area shape="poly" id="edge19_Node000019_Node000020" title=" " alt="" coords="99,1076,61,1077,59,1072,103,1072"/>
-<area shape="rect" id="Node000021" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,1190,60,1218"/>
-<area shape="poly" id="edge20_Node000019_Node000021" title=" " alt="" coords="114,1098,109,1103,87,1124,68,1147,43,1190,38,1188,64,1144,83,1120,106,1099,118,1093"/>
-<area shape="poly" id="edge28_Node000028_Node000012" title=" " alt="" coords="1999,343,1939,350,1937,345,2004,342"/>
-<area shape="poly" id="edge30_Node000029_Node000030" title=" " alt="" coords="2002,480,1938,482,1937,477,2007,479"/>
-<area shape="rect" id="Node000031" href="$namespaceinput_1_1intraNonBondedReader.html#a21a6f65fde55ed3433bfa28ed9944910" title="construct IntraNonBondedReader object and read the file" alt="" coords="1449,316,1662,361"/>
-<area shape="poly" id="edge31_Node000030_Node000031" title=" " alt="" coords="1782,448,1726,412,1661,375,1634,364,1634,359,1663,371,1729,407,1787,448"/>
-<area shape="rect" id="Node000032" href="$namespacesetup.html#afb4fb0d7907525c8cfa2b33d8affe25a" title="reads all the files needed for the simulation" alt="" coords="1246,782,1370,810"/>
-<area shape="poly" id="edge32_Node000031_Node000032" title=" " alt="" coords="1452,370,1451,375,1433,400,1421,425,1415,450,1413,474,1417,523,1428,572,1440,621,1444,671,1441,696,1434,721,1421,747,1403,772,1388,784,1372,792,1370,787,1386,780,1399,769,1417,744,1429,719,1436,695,1439,671,1434,622,1423,573,1412,524,1407,474,1410,449,1416,423,1429,397,1447,371,1448,373"/>
-<area shape="rect" id="Node000033" href="$testIntraNonBondedReader_8cpp.html#a30d4890ac6ea179dc6314c8162a4572d" title=" " alt="" coords="1274,290,1342,318"/>
-<area shape="poly" id="edge34_Node000031_Node000033" title=" " alt="" coords="1431,322,1343,311,1342,306,1436,320"/>
-<area shape="rect" id="Node000034" href="$testIntraNonBondedReader_8cpp.html#a7336adc80c06905f7b3381897a0fa8b0" title=" " alt="" coords="1274,342,1342,370"/>
-<area shape="poly" id="edge35_Node000031_Node000034" title=" " alt="" coords="1430,348,1344,356,1342,351,1435,346"/>
-<area shape="poly" id="edge33_Node000032_Node000018" title=" " alt="" coords="1229,798,500,798,500,793,1232,793"/>
-<area shape="poly" id="edge37_Node000035_Node000036" title=" " alt="" coords="2027,616,1930,618,1929,613,2032,615"/>
-<area shape="rect" id="Node000037" href="$namespaceinput_1_1molDescriptor.html#a37d86ab1a1c0a46847e55180c09ae352" title="wrapper to construct MoldescriptorReader and read moldescriptor file" alt="" coords="1478,385,1632,430"/>
-<area shape="poly" id="edge38_Node000036_Node000037" title=" " alt="" coords="1782,583,1745,553,1708,516,1694,495,1686,477,1677,461,1660,444,1633,429,1633,423,1664,440,1681,458,1690,475,1698,493,1712,513,1749,549,1787,584"/>
-<area shape="rect" id="Node000041" href="$namespacebenchInputReaders.html#a2b22fa7b51c3adbf281069cdc81de4e1" title=" " alt="" coords="1468,883,1643,911"/>
-<area shape="poly" id="edge43_Node000036_Node000041" title=" " alt="" coords="1780,646,1745,675,1712,704,1687,737,1664,772,1571,885,1567,881,1660,769,1683,734,1708,701,1742,670,1775,648"/>
-<area shape="rect" id="Node000043" href="$testMoldescriptorReader_8cpp.html#a969bc5cfc7edc4ca46bf6e5b89ae6748" title="tests if line entry has at least 2 elements" alt="" coords="1521,454,1590,482"/>
-<area shape="poly" id="edge45_Node000036_Node000043" title=" " alt="" coords="1789,583,1731,539,1697,516,1661,497,1625,484,1590,475,1590,470,1626,478,1663,492,1700,512,1735,535,1794,583"/>
-<area shape="rect" id="Node000044" href="$testMoldescriptorReader_8cpp.html#a91c781b3809f934e0588468f91f9d8bf" title="tests number of entries for molecule section in moldescriptor" alt="" coords="1521,506,1590,534"/>
-<area shape="poly" id="edge46_Node000036_Node000044" title=" " alt="" coords="1761,587,1661,549,1590,529,1590,524,1663,544,1767,586"/>
-<area shape="rect" id="Node000045" href="$testMoldescriptorReader_8cpp.html#a2a2fe3320189f394eb8cc6742c94ff64" title="test reading of moldescriptor.dat" alt="" coords="1521,558,1590,586"/>
-<area shape="poly" id="edge47_Node000036_Node000045" title=" " alt="" coords="1709,597,1590,580,1589,574,1715,597"/>
-<area shape="rect" id="Node000046" href="$testMoldescriptorReader_8cpp.html#a9110fdd090e8bc7e31d3aaac7f2ecb47" title="tests if there are to many atoms per moltype" alt="" coords="1521,610,1590,638"/>
-<area shape="poly" id="edge48_Node000036_Node000046" title=" " alt="" coords="1709,620,1590,625,1589,620,1715,618"/>
-<area shape="rect" id="Node000047" href="$testRestartFileReader_8cpp.html#adfbc630ae1d431fbc9bcafd81f973417" title="test full read restart file function" alt="" coords="1521,662,1590,690"/>
-<area shape="poly" id="edge49_Node000036_Node000047" title=" " alt="" coords="1710,642,1590,671,1589,666,1715,640"/>
-<area shape="poly" id="edge39_Node000037_Node000032" title=" " alt="" coords="1467,427,1451,444,1436,465,1426,485,1418,526,1420,566,1428,607,1436,647,1439,689,1429,730,1418,751,1403,772,1388,784,1372,792,1369,787,1385,779,1399,768,1414,748,1424,728,1433,688,1431,648,1423,608,1415,567,1412,525,1421,483,1431,462,1447,441,1463,430"/>
-<area shape="rect" id="Node000038" href="$testMoldescriptorReader_8cpp.html#a6db341149231cf584ab954b8db613751" title="tests if non coulombic force field is activated but no global can der Waals parameter given" alt="" coords="1274,394,1342,422"/>
-<area shape="poly" id="edge40_Node000037_Node000038" title=" " alt="" coords="1460,409,1343,410,1342,405,1465,407"/>
-<area shape="rect" id="Node000039" href="$testMoldescriptorReader_8cpp.html#a13aadd66e4fe1a9c111a8d622d1f411f" title="tests the optional QM reference energy line of a molecule" alt="" coords="1274,446,1342,474"/>
-<area shape="poly" id="edge41_Node000037_Node000039" title=" " alt="" coords="1460,428,1343,455,1341,450,1465,426"/>
-<area shape="rect" id="Node000040" href="$testMoldescriptorReader_8cpp.html#ab8a9487e27dca72252c84a9f3640d235" title="test reading of special types" alt="" coords="1274,498,1342,526"/>
-<area shape="poly" id="edge42_Node000037_Node000040" title=" " alt="" coords="1461,436,1450,445,1436,455,1427,466,1417,476,1402,487,1372,500,1343,508,1341,503,1371,495,1399,483,1413,473,1423,462,1432,451,1447,440,1466,433"/>
-<area shape="rect" id="Node000042" href="$perfInputReadersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="1281,883,1335,911"/>
-<area shape="poly" id="edge44_Node000041_Node000042" title=" " alt="" coords="1450,897,1336,900,1335,894,1455,897"/>
-<area shape="rect" id="Node000049" href="$namespaceinput.html#aca17e7eee014a70cfa8a822976c3c85f" title="wrapper function to construct InputFileReader and call read() and postProcess()" alt="" coords="330,1164,478,1192"/>
-<area shape="poly" id="edge51_Node000048_Node000049" title=" " alt="" coords="537,1221,452,1195,452,1190,543,1220"/>
-<area shape="rect" id="Node000053" href="$namespacecli.html#a41a3b4a6a89f337c76febb1c4dc75299" title=" " alt="" coords="328,1267,481,1295"/>
-<area shape="poly" id="edge56_Node000048_Node000053" title=" " alt="" coords="530,1263,482,1272,481,1267,535,1262"/>
-<area shape="poly" id="edge52_Node000049_Node000019" title=" " alt="" coords="364,1157,260,1103,231,1091,230,1086,262,1099,369,1155"/>
-<area shape="rect" id="Node000050" href="$testInputFileReader_8cpp.html#a6c0709af0c4df98cd557a673d9cfb142" title=" " alt="" coords="150,1164,218,1192"/>
-<area shape="poly" id="edge53_Node000049_Node000050" title=" " alt="" coords="312,1180,219,1181,218,1176,317,1177"/>
-<area shape="rect" id="Node000051" href="$testInputFileReader_8cpp.html#a1d0e9f7baa236db4118595ab07d460ad" title=" " alt="" coords="150,1216,218,1244"/>
-<area shape="poly" id="edge54_Node000049_Node000051" title=" " alt="" coords="325,1198,220,1225,218,1220,330,1195"/>
-<area shape="rect" id="Node000052" href="$testInputFileReader_8cpp.html#a4b66b7ef72f02329266cae4f2741b06c" title=" " alt="" coords="150,1112,218,1140"/>
-<area shape="poly" id="edge55_Node000049_Node000052" title=" " alt="" coords="325,1162,219,1137,219,1132,330,1159"/>
-<area shape="poly" id="edge57_Node000053_Node000021" title=" " alt="" coords="309,1286,212,1282,158,1273,107,1258,74,1241,49,1221,49,1215,76,1236,109,1253,159,1268,212,1277,314,1284"/>
-<area shape="rect" id="Node000054" href="$namespacecli.html#af7a6ba717372d561140cb4cbab35995a" title=" " alt="" coords="108,1318,261,1346"/>
-<area shape="poly" id="edge58_Node000053_Node000054" title=" " alt="" coords="329,1298,248,1320,247,1315,324,1299"/>
-<area shape="rect" id="Node000056" href="$namespaceinput_1_1parameterFile.html#a004440cd308609ad03a653c1439f2330" title="constructs a ParameterFileReader and reads parameter file" alt="" coords="1752,927,1905,971"/>
-<area shape="poly" id="edge63_Node000055_Node000056" title=" " alt="" coords="2008,927,1906,942,1905,937,2013,926"/>
-<area shape="poly" id="edge64_Node000056_Node000032" title=" " alt="" coords="1769,919,1718,897,1661,874,1584,851,1505,832,1371,807,1370,802,1506,827,1585,846,1663,869,1720,892,1774,919"/>
-<area shape="rect" id="Node000057" href="$testParameterFileReader_8cpp.html#acb32022574e0a9a910f7967b2a268aca" title=" " alt="" coords="1521,935,1590,963"/>
-<area shape="poly" id="edge65_Node000056_Node000057" title=" " alt="" coords="1733,949,1590,952,1590,946,1738,949"/>
-<area shape="rect" id="Node000058" href="$testParameterFileReader_8cpp.html#add9a341384a4770bf4934fbcad8e2e94" title="tests readParameterFile function" alt="" coords="1521,987,1590,1015"/>
-<area shape="poly" id="edge66_Node000056_Node000058" title=" " alt="" coords="1734,967,1591,997,1590,992,1739,966"/>
-<area shape="rect" id="Node000059" href="$testParameterFileReader_8cpp.html#a74b5878252bf400064c98ec2b6cc7e01" title="tests the free readParameterFile function end to end, including that it is a no&#45;op when the force fie..." alt="" coords="1521,1039,1590,1067"/>
-<area shape="poly" id="edge67_Node000056_Node000059" title=" " alt="" coords="1773,978,1720,1006,1663,1029,1591,1049,1589,1044,1661,1024,1717,1001,1768,979"/>
-<area shape="rect" id="Node000061" href="$namespaceinput_1_1restartFile.html#aa44e901407c17de1d25b220d38143f95" title="wrapper function to construct a RestartFileReader object and call the read function" alt="" coords="1764,787,1892,831"/>
-<area shape="poly" id="edge69_Node000060_Node000061" title=" " alt="" coords="2018,812,1893,813,1892,807,2023,811"/>
-<area shape="poly" id="edge70_Node000061_Node000032" title=" " alt="" coords="1745,808,1371,800,1370,795,1751,806"/>
-<area shape="poly" id="edge71_Node000061_Node000041" title=" " alt="" coords="1752,834,1602,885,1600,880,1746,835"/>
-<area shape="poly" id="edge72_Node000061_Node000047" title=" " alt="" coords="1747,792,1708,774,1692,756,1684,737,1676,719,1660,703,1626,687,1590,680,1590,675,1627,682,1664,699,1681,716,1689,735,1696,753,1712,770,1752,792"/>
-<area shape="rect" id="Node000063" href="$namespaceinput_1_1ringPolymer.html#a459613872ca249a38d942c2f0846f94f" title="wrapper function to construct a RingPolymerRestartFileReader object and call the read function" alt="" coords="1722,715,1934,759"/>
-<area shape="poly" id="edge74_Node000062_Node000063" title=" " alt="" coords="1976,741,1934,742,1934,737,1982,740"/>
-<area shape="rect" id="Node000064" href="$classsetup_1_1RingPolymerSetup.html#a1e7f2574bc878362f4799ecb15e07a20" title="initialize beads for ring polymer simulation" alt="" coords="1463,713,1648,758"/>
-<area shape="poly" id="edge75_Node000063_Node000064" title=" " alt="" coords="1704,737,1649,739,1648,733,1710,736"/>
-<area shape="rect" id="Node000065" href="$classsetup_1_1RingPolymerSetup.html#a1166b6fa13b3ce6d5d2498b09571d739" title="setup a ring polymer simulation" alt="" coords="1215,713,1401,758"/>
-<area shape="poly" id="edge76_Node000064_Node000065" title=" " alt="" coords="1444,736,1402,738,1401,733,1450,735"/>
-<area shape="rect" id="Node000066" href="$namespacesetup.html#a6701b2ab9d77ba5e89b591ed352dce0a" title="wrapper to build RingPolymerSetup object and call setup" alt="" coords="983,722,1167,750"/>
-<area shape="poly" id="edge77_Node000065_Node000066" title=" " alt="" coords="1197,736,1168,738,1167,733,1203,735"/>
-<area shape="poly" id="edge78_Node000066_Node000017" title=" " alt="" coords="965,738,703,743,702,738,970,736"/>
-<area shape="rect" id="Node000067" href="$testRingPolymerSetup_8cpp.html#ae2bb46737d48ec0fef282b3f6d2b573f" title=" " alt="" coords="813,676,882,704"/>
-<area shape="poly" id="edge79_Node000066_Node000067" title=" " alt="" coords="984,719,882,700,881,694,990,717"/>
-<area shape="rect" id="Node000069" href="$namespaceinput_1_1topology.html#a3d1f97a3ae5763b555062e9edfb7481e" title="wrapper to construct a TopologyReader and reads topology file" alt="" coords="1710,1090,1946,1118"/>
-<area shape="poly" id="edge81_Node000068_Node000069" title=" " alt="" coords="2022,1064,1900,1092,1899,1087,2017,1065"/>
-<area shape="poly" id="edge82_Node000069_Node000032" title=" " alt="" coords="1692,1111,1622,1114,1550,1110,1489,1099,1465,1091,1447,1080,1426,1057,1415,1032,1412,1007,1414,982,1416,929,1411,902,1398,873,1368,838,1334,813,1335,808,1371,834,1403,870,1417,900,1422,929,1419,982,1418,1007,1420,1031,1430,1054,1450,1076,1467,1086,1490,1094,1550,1104,1622,1108,1697,1111"/>
-<area shape="poly" id="edge83_Node000069_Node000041" title=" " alt="" coords="1799,1078,1708,985,1686,953,1676,939,1661,926,1637,914,1637,909,1663,921,1680,935,1690,949,1712,982,1804,1079"/>
-<area shape="rect" id="Node000070" href="$testTopologyReader_8cpp.html#ab4f9be3b737d29e85f2f5fdea4a0752d" title="tests reading a topology file" alt="" coords="1521,1140,1590,1168"/>
-<area shape="poly" id="edge84_Node000069_Node000070" title=" " alt="" coords="1738,1120,1591,1151,1590,1145,1733,1121"/>
-<area shape="rect" id="Node000071" href="$testTopologyReader_8cpp.html#a862f69f732782622a8993b25e3d1a0d2" title="tests the readTopologyFile function" alt="" coords="1521,1192,1590,1220"/>
-<area shape="poly" id="edge85_Node000069_Node000071" title=" " alt="" coords="1789,1124,1729,1155,1663,1182,1590,1202,1589,1197,1661,1177,1727,1150,1784,1126"/>
-<area shape="poly" id="edge87_Node000072_Node000019" title=" " alt="" coords="548,1284,545,1284,532,1268,525,1251,521,1217,517,1185,510,1170,498,1155,471,1134,441,1118,376,1094,311,1081,254,1076,252,1071,312,1076,377,1089,443,1113,474,1130,501,1151,515,1167,522,1184,526,1217,530,1249,537,1265,549,1280,553,1286"/>
-<area shape="poly" id="edge89_Node000072_Node000053" title=" " alt="" coords="541,1298,481,1293,481,1287,546,1297"/>
-<area shape="rect" id="Node000073" href="$testInputFileReader_8cpp.html#ab283edd7badaf3fdb5dc2c7f4bb32df8" title=" " alt="" coords="370,1319,438,1347"/>
-<area shape="poly" id="edge88_Node000072_Node000073" title=" " alt="" coords="546,1317,439,1332,438,1327,541,1318"/>
+<area shape="rect" id="Node000001" title="Splits a string into a vector of strings at every whitespace." alt="" coords="2308,536,2452,564"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1restartFile_1_1AtomSection.html#a3e4f463d70b53c2ec76db06f89c9fae9" title="checks if the next line of the rst file exists &#45; if not an exception is thrown" alt="" coords="2013,9,2241,54"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2373,520,2358,421,2334,287,2318,220,2300,159,2280,109,2258,75,2235,57,2235,52,2262,71,2284,106,2305,157,2323,219,2339,286,2363,421,2377,522"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1parameterFile_1_1ParameterFileSection.html#ad4864abe66cf946b05f09b05b8aaf876" title="reads a general parameter file section" alt="" coords="2043,85,2211,146"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="2376,520,2371,449,2354,352,2339,300,2318,250,2292,202,2258,160,2236,143,2211,132,2211,127,2239,139,2262,156,2296,199,2323,247,2344,299,2359,351,2376,448,2381,522"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1topology_1_1TopologySection.html#a8454347e99d581d3b4db0a2d0ca883f8" title="general process function for topology sections" alt="" coords="2035,171,2219,215"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="2373,520,2364,462,2344,386,2329,346,2310,306,2286,270,2258,238,2240,224,2220,214,2220,208,2242,219,2261,234,2290,267,2314,304,2334,344,2349,384,2369,461,2378,522"/>
+<area shape="rect" id="Node000010" href="$classinput_1_1mShake_1_1MShakeReader.html#a6fbd2be6c54e7311a264e34f0099f9cd" title="processes atom line" alt="" coords="2017,292,2237,337"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="2367,521,2352,484,2329,437,2298,390,2258,351,2237,338,2237,333,2261,347,2302,387,2333,434,2357,482,2372,523"/>
+<area shape="rect" id="Node000011" href="$classinput_1_1mShake_1_1MShakeReader.html#a032e0451766bac0cc781b47f7fdd9a8d" title="reads mShake file" alt="" coords="1718,281,1938,326"/>
+<area shape="poly" id="edge66_Node000001_Node000011" title=" " alt="" coords="2373,520,2364,468,2344,400,2329,366,2310,334,2287,305,2258,282,2235,272,2203,266,2121,265,2028,273,1939,286,1937,281,2027,268,2121,260,2204,261,2236,267,2261,277,2290,302,2314,331,2334,364,2349,399,2369,466,2378,523"/>
+<area shape="rect" id="Node000027" href="$classinput_1_1mShake_1_1MShakeReader.html#a9ed522769a7b95f77c9658ae5b870a37" title="processes comment line" alt="" coords="2017,361,2237,406"/>
+<area shape="poly" id="edge26_Node000001_Node000027" title=" " alt="" coords="2357,523,2316,476,2288,450,2258,427,2222,409,2222,404,2261,423,2292,445,2320,472,2363,524"/>
+<area shape="rect" id="Node000028" href="$classinput_1_1intraNonBondedReader_1_1IntraNonBondedReader.html#ab5e3362836cfd36ad8bc438cd5258024" title="processes the intra nonBonded interactions for a given molecule type" alt="" coords="2020,481,2234,542"/>
+<area shape="poly" id="edge28_Node000001_Node000028" title=" " alt="" coords="2290,537,2235,531,2234,525,2295,537"/>
+<area shape="rect" id="Node000029" href="$classinput_1_1intraNonBondedReader_1_1IntraNonBondedReader.html#ab86a1555b38d929ed42e0c5a5fabd5a9" title="reads the intra non bonded interactions from the intraNonBonded file" alt="" coords="1720,351,1937,395"/>
+<area shape="poly" id="edge64_Node000001_Node000029" title=" " alt="" coords="2348,526,2308,498,2259,471,2187,448,2129,439,2069,434,1994,421,1908,399,1908,393,1995,416,2070,429,2130,434,2189,443,2261,467,2311,494,2354,527"/>
+<area shape="rect" id="Node000035" href="$classinput_1_1molDescriptor_1_1MoldescriptorReader.html#aba6192f1dc70fd2232dc0a6ee21a342c" title="process molecule in moldescriptor file" alt="" coords="2045,716,2209,777"/>
+<area shape="poly" id="edge36_Node000001_Node000035" title=" " alt="" coords="2361,575,2317,628,2261,679,2199,717,2197,713,2258,675,2314,624,2356,578"/>
+<area shape="rect" id="Node000036" href="$classinput_1_1molDescriptor_1_1MoldescriptorReader.html#a88e71289fd1bdd65782ddcdbab05b076" title="read moldescriptor file" alt="" coords="1728,748,1929,793"/>
+<area shape="poly" id="edge65_Node000001_Node000036" title=" " alt="" coords="2349,572,2307,602,2261,626,2187,653,2127,666,2068,679,1996,706,1972,722,1948,738,1918,750,1916,745,1945,733,1969,717,1993,701,2066,674,2126,660,2186,648,2259,621,2305,597,2344,575"/>
+<area shape="rect" id="Node000053" href="$classinput_1_1InputFileReader.html#ad93bada56c9fcf8531ddfb2b2eb03b8c" title="read input file" alt="" coords="547,1392,712,1437"/>
+<area shape="poly" id="edge55_Node000001_Node000053" title=" " alt="" coords="2380,578,2376,742,2359,981,2344,1105,2323,1219,2296,1314,2280,1351,2262,1380,2215,1433,2169,1474,2123,1503,2074,1523,2022,1535,1965,1542,1830,1545,1074,1545,1017,1542,959,1534,848,1506,751,1472,677,1440,678,1435,753,1467,850,1501,960,1528,1017,1537,1074,1540,1829,1540,1965,1537,2021,1530,2073,1518,2120,1498,2166,1469,2211,1429,2258,1377,2275,1349,2291,1312,2318,1218,2339,1104,2354,981,2370,742,2377,582"/>
+<area shape="rect" id="Node000060" href="$classinput_1_1parameterFile_1_1ParameterFileReader.html#a0069dbc112b5d369d4fa27af689f8b54" title="reads parameter file" alt="" coords="2026,1024,2228,1069"/>
+<area shape="poly" id="edge67_Node000001_Node000060" title=" " alt="" coords="2374,578,2361,641,2337,722,2305,812,2262,900,2237,937,2209,971,2155,1026,2153,1021,2205,968,2233,934,2257,897,2300,810,2332,721,2356,640,2371,582"/>
+<area shape="rect" id="Node000065" href="$classinput_1_1restartFile_1_1RestartFileReader.html#ae3b0fdfbdca8025a885ecaa4b346d2a9" title="Reads a restart file and calls the process function of the corresponding section." alt="" coords="2036,841,2218,886"/>
+<area shape="poly" id="edge73_Node000001_Node000065" title=" " alt="" coords="2372,577,2358,624,2334,679,2302,738,2262,791,2225,821,2186,843,2183,839,2222,816,2258,787,2298,735,2329,677,2353,622,2369,581"/>
+<area shape="rect" id="Node000068" href="$classinput_1_1ringPolymer_1_1RingPolymerRestartFileReader.html#a9a9c77f65fd88daea68743a24f430373" title="Reads a .rpmd.rst file sets the ring polymer beads in the engine." alt="" coords="1994,567,2260,611"/>
+<area shape="poly" id="edge84_Node000001_Node000068" title=" " alt="" coords="2290,564,2261,571,2259,566,2295,563"/>
+<area shape="rect" id="Node000080" href="$classinput_1_1topology_1_1TopologyReader.html#a5d829d782dbb7d38099ab8dd8d133604" title="reads topology file" alt="" coords="2035,1321,2219,1366"/>
+<area shape="poly" id="edge97_Node000001_Node000080" title=" " alt="" coords="2376,578,2364,667,2340,792,2306,937,2262,1082,2233,1153,2201,1220,2144,1323,2140,1319,2196,1218,2229,1150,2257,1080,2301,935,2335,791,2358,666,2373,582"/>
+<area shape="rect" id="Node000084" href="$testStringUtilities_8cpp.html#a103bb878f1624f7c27e9fdff7ce400b7" title="test splitString by whitespace" alt="" coords="2100,1579,2154,1607"/>
+<area shape="poly" id="edge103_Node000001_Node000084" title=" " alt="" coords="2379,578,2367,790,2343,1102,2327,1259,2308,1399,2286,1504,2274,1540,2262,1563,2238,1581,2209,1592,2180,1596,2154,1597,2154,1592,2179,1591,2207,1587,2235,1577,2258,1559,2269,1538,2281,1503,2302,1398,2321,1259,2338,1101,2362,789,2375,582"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1restartFile_1_1AtomSection.html#a21a879c63730e6fbf0496b0c58ffd121" title="processes the atom section of the rst file" alt="" coords="1743,5,1913,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1995,31,1915,31,1913,26,2000,29"/>
+<area shape="rect" id="Node000006" href="$testTopologySection_8cpp.html#a44b6e2d20fac9e998040d68a66db34d1" title="tests full process function" alt="" coords="1794,74,1862,102"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="2018,170,1993,161,1978,149,1968,138,1959,127,1945,117,1903,101,1863,93,1862,88,1905,96,1948,112,1963,123,1972,134,1982,146,1996,156,2023,170"/>
+<area shape="rect" id="Node000007" href="$testTopologySection_8cpp.html#a1b7cb1de9448339e2ff21e2802b67261" title="tests if incorrect number of elements is correctly handled" alt="" coords="1794,126,1862,154"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="2017,175,1863,148,1862,143,2022,173"/>
+<area shape="rect" id="Node000008" href="$testTopologySection_8cpp.html#aa33bca08e99032080bf415dcb549b1bc" title="tests if missing end statement is correctly handled" alt="" coords="1794,178,1862,206"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="2017,193,1863,194,1862,189,2022,192"/>
+<area shape="rect" id="Node000009" href="$testTopologySection_8cpp.html#af8a24fbb26c6e0a27dc5c301cdacdd2f" title="tests if same atom given twice is correctly handled" alt="" coords="1794,230,1862,258"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="2017,212,1864,240,1862,236,2022,210"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="1999,311,1939,310,1937,305,2004,309"/>
+<area shape="rect" id="Node000012" href="$namespaceinput_1_1mShake.html#a08672b685400c24c4040a33406010079" title="Wrapper to construct MShakeReader and read mShake file." alt="" coords="1454,171,1656,199"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="1719,275,1709,271,1694,261,1684,251,1661,230,1602,202,1601,197,1663,225,1688,247,1697,257,1711,267,1725,275"/>
+<area shape="rect" id="Node000013" href="$classsetup_1_1ConstraintsSetup.html#a1d89079b3c78f08f4359e061d311316b" title="setup M&#45;SHAKE" alt="" coords="1220,103,1396,147"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="1478,168,1397,149,1396,144,1483,166"/>
+<area shape="rect" id="Node000026" href="$testMShakeReader_8cpp.html#a16baecce3cf7f9c1ce9b7cb60ebef029" title=" " alt="" coords="1274,171,1342,199"/>
+<area shape="poly" id="edge25_Node000012_Node000026" title=" " alt="" coords="1436,186,1344,187,1342,183,1441,184"/>
+<area shape="rect" id="Node000014" href="$classsetup_1_1ConstraintsSetup.html#a2372d212b6be4df2d94fbe99c60280ed" title="sets constraints data in constraints object" alt="" coords="987,137,1163,182"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="1203,142,1165,149,1162,144,1207,139"/>
+<area shape="rect" id="Node000015" href="$namespacesetup.html#a840c32566a76797a3f7a62301f16ce32" title="constructs a new Constraints Setup:: Constraints Setup object and calls setup" alt="" coords="760,94,935,122"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="969,137,912,125,910,120,974,135"/>
+<area shape="rect" id="Node000023" href="$testConstraintsSetup_8cpp.html#a9dc71578fbcd6ab8f0ce05e24b9efdfb" title="tests that setup() calculates the shake reference bond vector and reduces the degrees of freedom by t..." alt="" coords="813,146,882,174"/>
+<area shape="poly" id="edge22_Node000014_Node000023" title=" " alt="" coords="969,161,883,162,881,157,974,158"/>
+<area shape="rect" id="Node000024" href="$testConstraintsSetup_8cpp.html#a5b9c0f01b3bd8bcf8ab21ceb655b0d7c" title="tests that setup() is a no&#45;op with respect to constraints and degrees of freedom when neither shake n..." alt="" coords="813,198,882,226"/>
+<area shape="poly" id="edge23_Node000014_Node000024" title=" " alt="" coords="970,185,884,206,881,202,974,182"/>
+<area shape="rect" id="Node000025" href="$testConstraintsSetup_8cpp.html#a440b20ee4eabeb795e86f00e7f3d2d9b" title="tests that setup() reads the M&#45;Shake file, initializes M&#45;Shake and reduces the degrees of freedom by ..." alt="" coords="813,250,882,278"/>
+<area shape="poly" id="edge24_Node000014_Node000025" title=" " alt="" coords="1023,192,936,239,884,257,880,253,934,235,1027,188"/>
+<area shape="rect" id="Node000016" href="$namespacesetup.html#a74bd3103ffe8b6e276b5c37dc99e08dd" title="setup the engine" alt="" coords="557,412,702,440"/>
+<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="764,132,761,136,731,169,706,206,685,246,668,286,646,361,635,413,630,411,641,360,663,285,680,244,701,203,727,165,758,132,767,128"/>
+<area shape="rect" id="Node000021" href="$testConstraintsSetup_8cpp.html#a595a9e04e542de4ee20fc89f57dd3e91" title="tests that the setupConstraints wrapper function delegates to ConstraintsSetup and reduces the degree..." alt="" coords="595,68,664,96"/>
+<area shape="poly" id="edge20_Node000015_Node000021" title=" " alt="" coords="742,97,665,89,663,84,746,94"/>
+<area shape="rect" id="Node000022" href="$testConstraintsSetup_8cpp.html#a022f23a342130a76a7ffee2bbe251e35" title="tests that the setupConstraints wrapper function does not touch the degrees of freedom when no constr..." alt="" coords="595,120,664,148"/>
+<area shape="poly" id="edge21_Node000015_Node000022" title=" " alt="" coords="742,122,666,132,663,128,746,119"/>
+<area shape="rect" id="Node000017" href="$namespacesetup.html#a153b29e264661ea2352c63d5b3f4dd43" title="setup the engine" alt="" coords="309,1066,499,1094"/>
+<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="621,454,413,1067,408,1065,616,456"/>
+<area shape="rect" id="Node000018" href="$classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="116,1168,252,1196"/>
+<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="357,1103,218,1170,215,1166,360,1098"/>
+<area shape="rect" id="Node000019" href="$perfEndToEnd_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,1168,60,1196"/>
+<area shape="poly" id="edge18_Node000018_Node000019" title=" " alt="" coords="99,1184,62,1184,58,1180,103,1180"/>
+<area shape="rect" id="Node000020" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,1298,60,1326"/>
+<area shape="poly" id="edge19_Node000018_Node000020" title=" " alt="" coords="115,1206,109,1211,87,1232,68,1255,43,1298,38,1296,64,1252,83,1228,106,1207,118,1201"/>
+<area shape="poly" id="edge27_Node000027_Node000011" title=" " alt="" coords="2021,357,1994,352,1913,329,1912,324,1995,346,2026,356"/>
+<area shape="poly" id="edge29_Node000028_Node000029" title=" " alt="" coords="2010,473,1993,464,1977,450,1968,436,1960,423,1945,410,1924,399,1924,393,1948,405,1964,419,1973,433,1981,447,1996,460,2015,474"/>
+<area shape="rect" id="Node000030" href="$namespaceinput_1_1intraNonBondedReader.html#a4ce1bcbe2eaa2783bb62f143a57f4e5b" title="construct IntraNonBondedReader object and read the file" alt="" coords="1449,240,1662,285"/>
+<area shape="poly" id="edge30_Node000029_Node000030" title=" " alt="" coords="1719,345,1709,341,1694,330,1684,320,1675,309,1661,299,1638,288,1637,283,1663,295,1678,305,1688,316,1697,326,1711,336,1725,344"/>
+<area shape="rect" id="Node000031" href="$namespacesetup.html#ad7128b8de46c29039879eae69bdbe7be" title="reads all the files needed for the simulation" alt="" coords="1246,1066,1370,1094"/>
+<area shape="poly" id="edge31_Node000030_Node000031" title=" " alt="" coords="1452,293,1451,299,1436,326,1425,364,1414,458,1409,556,1403,632,1353,893,1315,1067,1310,1064,1348,892,1398,631,1404,556,1409,458,1420,363,1431,324,1446,295,1449,297"/>
+<area shape="rect" id="Node000032" href="$testIntraNonBondedReader_8cpp.html#a30d4890ac6ea179dc6314c8162a4572d" title=" " alt="" coords="1274,223,1342,251"/>
+<area shape="poly" id="edge33_Node000030_Node000032" title=" " alt="" coords="1430,251,1344,243,1342,238,1435,249"/>
+<area shape="rect" id="Node000033" href="$testIntraNonBondedReader_8cpp.html#a7336adc80c06905f7b3381897a0fa8b0" title=" " alt="" coords="1274,275,1342,303"/>
+<area shape="poly" id="edge34_Node000030_Node000033" title=" " alt="" coords="1431,277,1344,288,1342,283,1435,274"/>
+<area shape="rect" id="Node000034" href="$testIntraNonBondedReader_8cpp.html#a7cf005f69be6e5ce5bfd32976d1b0c9e" title=" " alt="" coords="1274,327,1342,355"/>
+<area shape="poly" id="edge35_Node000030_Node000034" title=" " alt="" coords="1467,291,1450,300,1402,317,1344,334,1341,330,1400,312,1448,294,1472,289"/>
+<area shape="poly" id="edge32_Node000031_Node000017" title=" " alt="" coords="1229,1082,500,1082,500,1077,1232,1077"/>
+<area shape="poly" id="edge37_Node000035_Node000036" title=" " alt="" coords="2027,755,1930,765,1928,760,2032,753"/>
+<area shape="rect" id="Node000037" href="$namespaceinput_1_1molDescriptor.html#a228748e17a6b6b72de8b41f38e694633" title="wrapper to construct MoldescriptorReader and read moldescriptor file" alt="" coords="1478,532,1632,577"/>
+<area shape="poly" id="edge38_Node000036_Node000037" title=" " alt="" coords="1712,740,1708,737,1693,719,1686,700,1683,663,1680,626,1674,609,1660,591,1633,572,1633,567,1664,587,1678,606,1686,625,1688,662,1691,699,1698,716,1712,734,1718,740"/>
+<area shape="rect" id="Node000041" href="$namespacebenchInputReaders.html#a83d250cbbc9d19bb61dd8f7c7be85754" title=" " alt="" coords="1468,1118,1643,1146"/>
+<area shape="poly" id="edge43_Node000036_Node000041" title=" " alt="" coords="1777,800,1742,832,1712,866,1699,892,1692,916,1689,961,1686,1006,1679,1031,1664,1057,1648,1077,1628,1094,1588,1120,1586,1115,1625,1090,1644,1073,1660,1054,1674,1029,1681,1005,1684,961,1687,915,1694,890,1708,864,1738,828,1772,803"/>
+<area shape="rect" id="Node000043" href="$testMoldescriptorReader_8cpp.html#a969bc5cfc7edc4ca46bf6e5b89ae6748" title="tests if line entry has at least 2 elements" alt="" coords="1521,652,1590,680"/>
+<area shape="poly" id="edge45_Node000036_Node000043" title=" " alt="" coords="1719,742,1709,738,1694,727,1684,716,1675,705,1661,695,1625,681,1590,673,1590,668,1626,676,1663,691,1678,701,1688,712,1697,723,1711,733,1724,742"/>
+<area shape="rect" id="Node000044" href="$testMoldescriptorReader_8cpp.html#a91c781b3809f934e0588468f91f9d8bf" title="tests number of entries for molecule section in moldescriptor" alt="" coords="1521,428,1590,456"/>
+<area shape="poly" id="edge46_Node000036_Node000044" title=" " alt="" coords="1712,740,1708,737,1686,703,1678,669,1679,635,1684,601,1689,568,1690,536,1682,503,1660,471,1645,459,1627,451,1590,444,1589,439,1629,446,1648,454,1664,467,1687,501,1696,535,1695,569,1689,602,1684,635,1683,668,1691,701,1712,734,1717,741"/>
+<area shape="rect" id="Node000045" href="$testMoldescriptorReader_8cpp.html#a2a2fe3320189f394eb8cc6742c94ff64" title="test reading of moldescriptor.dat" alt="" coords="1521,480,1590,508"/>
+<area shape="poly" id="edge47_Node000036_Node000045" title=" " alt="" coords="1712,740,1708,737,1689,710,1681,682,1681,654,1684,627,1687,600,1687,573,1679,547,1660,522,1645,510,1627,503,1591,496,1590,491,1629,498,1648,505,1664,518,1683,545,1692,572,1692,600,1689,627,1686,654,1687,681,1694,707,1712,734,1718,741"/>
+<area shape="rect" id="Node000046" href="$testMoldescriptorReader_8cpp.html#a9110fdd090e8bc7e31d3aaac7f2ecb47" title="tests if there are to many atoms per moltype" alt="" coords="1521,600,1590,628"/>
+<area shape="poly" id="edge48_Node000036_Node000046" title=" " alt="" coords="1712,739,1708,738,1697,726,1690,713,1684,689,1677,665,1671,654,1660,643,1644,633,1626,626,1590,618,1589,613,1627,621,1646,628,1664,639,1675,651,1682,663,1689,687,1695,711,1701,723,1712,734,1717,740"/>
+<area shape="rect" id="Node000047" href="$testRestartFileReader_8cpp.html#ad281a731d429e84ff55d7d279008ea6d" title="a malformed metadata line makes reading the restart file fail" alt="" coords="1521,860,1590,888"/>
+<area shape="poly" id="edge49_Node000036_Node000047" title=" " alt="" coords="1773,799,1720,827,1663,850,1591,870,1589,865,1661,845,1717,822,1768,801"/>
+<area shape="rect" id="Node000048" href="$testRestartFileReader_8cpp.html#a42b23714f8fa790463e2f694b93428b1" title="a restart file without metadata leaves the restart version invalid" alt="" coords="1521,912,1590,940"/>
+<area shape="poly" id="edge50_Node000036_Node000048" title=" " alt="" coords="1789,802,1715,864,1663,902,1626,916,1591,924,1589,919,1625,911,1661,897,1712,860,1785,804"/>
+<area shape="rect" id="Node000049" href="$testRestartFileReader_8cpp.html#a1f454760619563634a7e7a9543ce475d" title="the metadata line of a restart file is read into the settings" alt="" coords="1521,964,1590,992"/>
+<area shape="poly" id="edge51_Node000036_Node000049" title=" " alt="" coords="1782,800,1746,833,1712,867,1698,890,1691,912,1682,933,1664,954,1628,972,1591,979,1589,974,1626,967,1660,950,1678,930,1686,910,1693,888,1708,863,1742,829,1778,803"/>
+<area shape="rect" id="Node000050" href="$testRestartFileReader_8cpp.html#adfbc630ae1d431fbc9bcafd81f973417" title="test full read restart file function" alt="" coords="1521,704,1590,732"/>
+<area shape="poly" id="edge52_Node000036_Node000050" title=" " alt="" coords="1709,749,1590,727,1589,722,1715,748"/>
+<area shape="rect" id="Node000051" href="$testRestartFileReader_8cpp.html#acbe33ac245554d6e6f9bb044a3fb1360" title="tests that reading an MD restart file writes the time step, the starting step count and the number of..." alt="" coords="1521,756,1590,784"/>
+<area shape="poly" id="edge53_Node000036_Node000051" title=" " alt="" coords="1710,771,1590,773,1589,768,1715,770"/>
+<area shape="rect" id="Node000052" href="$testRestartFileReader_8cpp.html#a6983f23087adfd9b4d28490487dbe04a" title="tests that reading an optimizer restart file writes the starting step count and the maximum number of..." alt="" coords="1521,808,1590,836"/>
+<area shape="poly" id="edge54_Node000036_Node000052" title=" " alt="" coords="1710,793,1590,819,1589,813,1715,792"/>
+<area shape="poly" id="edge39_Node000037_Node000031" title=" " alt="" coords="1467,575,1451,591,1405,649,1371,716,1346,786,1329,857,1319,924,1314,984,1311,1067,1307,1064,1308,983,1314,924,1324,856,1341,785,1366,714,1401,646,1447,587,1462,578"/>
+<area shape="rect" id="Node000038" href="$testMoldescriptorReader_8cpp.html#a6db341149231cf584ab954b8db613751" title="tests if non coulombic force field is activated but no global can der Waals parameter given" alt="" coords="1274,488,1342,516"/>
+<area shape="poly" id="edge40_Node000037_Node000038" title=" " alt="" coords="1460,536,1343,512,1342,507,1465,534"/>
+<area shape="rect" id="Node000039" href="$testMoldescriptorReader_8cpp.html#a13aadd66e4fe1a9c111a8d622d1f411f" title="tests the optional QM reference energy line of a molecule" alt="" coords="1274,540,1342,568"/>
+<area shape="poly" id="edge41_Node000037_Node000039" title=" " alt="" coords="1460,555,1343,557,1342,552,1465,553"/>
+<area shape="rect" id="Node000040" href="$testMoldescriptorReader_8cpp.html#ab8a9487e27dca72252c84a9f3640d235" title="test reading of special types" alt="" coords="1274,592,1342,620"/>
+<area shape="poly" id="edge42_Node000037_Node000040" title=" " alt="" coords="1461,575,1343,602,1341,597,1465,573"/>
+<area shape="rect" id="Node000042" href="$perfInputReadersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="1281,1118,1335,1146"/>
+<area shape="poly" id="edge44_Node000041_Node000042" title=" " alt="" coords="1450,1132,1336,1134,1335,1129,1455,1131"/>
+<area shape="rect" id="Node000054" href="$namespaceinput.html#aca17e7eee014a70cfa8a822976c3c85f" title="wrapper function to construct InputFileReader and call read() and validateInputConfiguration()" alt="" coords="330,1272,478,1300"/>
+<area shape="poly" id="edge56_Node000053_Node000054" title=" " alt="" coords="573,1385,430,1303,431,1298,578,1383"/>
+<area shape="rect" id="Node000058" href="$namespacecli.html#a41a3b4a6a89f337c76febb1c4dc75299" title=" " alt="" coords="328,1400,481,1428"/>
+<area shape="poly" id="edge61_Node000053_Node000058" title=" " alt="" coords="529,1415,482,1417,481,1412,534,1414"/>
+<area shape="poly" id="edge57_Node000054_Node000018" title=" " alt="" coords="364,1265,260,1211,231,1199,230,1194,262,1207,369,1263"/>
+<area shape="rect" id="Node000055" href="$testInputFileReader_8cpp.html#a6c0709af0c4df98cd557a673d9cfb142" title=" " alt="" coords="150,1272,218,1300"/>
+<area shape="poly" id="edge58_Node000054_Node000055" title=" " alt="" coords="312,1288,219,1289,218,1284,317,1285"/>
+<area shape="rect" id="Node000056" href="$testInputFileReader_8cpp.html#a1d0e9f7baa236db4118595ab07d460ad" title=" " alt="" coords="150,1324,218,1352"/>
+<area shape="poly" id="edge59_Node000054_Node000056" title=" " alt="" coords="325,1306,220,1333,218,1328,329,1303"/>
+<area shape="rect" id="Node000057" href="$testInputFileReader_8cpp.html#a4b66b7ef72f02329266cae4f2741b06c" title=" " alt="" coords="150,1220,218,1248"/>
+<area shape="poly" id="edge60_Node000054_Node000057" title=" " alt="" coords="325,1270,219,1245,218,1240,330,1267"/>
+<area shape="poly" id="edge62_Node000058_Node000020" title=" " alt="" coords="309,1410,211,1397,158,1384,107,1366,74,1348,50,1329,49,1323,77,1344,109,1361,159,1379,212,1392,314,1408"/>
+<area shape="rect" id="Node000059" href="$namespacecli.html#af7a6ba717372d561140cb4cbab35995a" title=" " alt="" coords="108,1426,261,1454"/>
+<area shape="poly" id="edge63_Node000058_Node000059" title=" " alt="" coords="309,1426,262,1433,261,1428,314,1424"/>
+<area shape="rect" id="Node000061" href="$namespaceinput_1_1parameterFile.html#aa9be423171bb139f6da239966fc2fa47" title="constructs a ParameterFileReader and reads parameter file" alt="" coords="1752,1213,1905,1258"/>
+<area shape="poly" id="edge68_Node000060_Node000061" title=" " alt="" coords="2080,1076,1866,1215,1864,1210,2075,1078"/>
+<area shape="poly" id="edge69_Node000061_Node000031" title=" " alt="" coords="1763,1263,1691,1288,1608,1301,1566,1302,1524,1297,1484,1284,1447,1263,1430,1246,1421,1227,1420,1187,1419,1146,1413,1127,1399,1108,1385,1098,1370,1091,1370,1086,1388,1093,1403,1104,1417,1124,1424,1145,1425,1187,1427,1225,1434,1243,1450,1259,1486,1279,1525,1291,1566,1297,1608,1296,1689,1283,1758,1265"/>
+<area shape="rect" id="Node000062" href="$testParameterFileReader_8cpp.html#acb32022574e0a9a910f7967b2a268aca" title=" " alt="" coords="1521,1222,1590,1250"/>
+<area shape="poly" id="edge70_Node000061_Node000062" title=" " alt="" coords="1733,1236,1590,1238,1590,1233,1738,1235"/>
+<area shape="rect" id="Node000063" href="$testParameterFileReader_8cpp.html#add9a341384a4770bf4934fbcad8e2e94" title="tests readParameterFile function" alt="" coords="1521,1323,1590,1351"/>
+<area shape="poly" id="edge71_Node000061_Node000063" title=" " alt="" coords="1765,1264,1663,1308,1591,1330,1590,1325,1661,1302,1760,1265"/>
+<area shape="rect" id="Node000064" href="$testParameterFileReader_8cpp.html#a74b5878252bf400064c98ec2b6cc7e01" title="tests the free readParameterFile function end to end, including that it is a no&#45;op when the force fie..." alt="" coords="1521,1170,1590,1198"/>
+<area shape="poly" id="edge72_Node000061_Node000064" title=" " alt="" coords="1734,1218,1590,1193,1590,1187,1739,1218"/>
+<area shape="rect" id="Node000066" href="$namespaceinput_1_1restartFile.html#a9954d237849a8a2dd02328d2c5f8e79b" title="wrapper function to construct a RestartFileReader object and call the read function" alt="" coords="1764,877,1892,922"/>
+<area shape="poly" id="edge74_Node000065_Node000066" title=" " alt="" coords="2018,877,1893,895,1892,889,2023,876"/>
+<area shape="poly" id="edge75_Node000066_Node000031" title=" " alt="" coords="1805,933,1779,967,1746,1001,1707,1033,1663,1058,1626,1072,1587,1082,1508,1092,1433,1094,1371,1090,1370,1085,1433,1089,1507,1087,1586,1077,1624,1067,1661,1053,1704,1029,1742,997,1775,963,1800,936"/>
+<area shape="poly" id="edge76_Node000066_Node000041" title=" " alt="" coords="1809,934,1784,975,1750,1020,1710,1064,1663,1102,1626,1120,1624,1115,1661,1097,1706,1060,1746,1016,1779,972,1804,937"/>
+<area shape="poly" id="edge77_Node000066_Node000047" title=" " alt="" coords="1746,893,1590,880,1590,875,1751,892"/>
+<area shape="poly" id="edge78_Node000066_Node000048" title=" " alt="" coords="1746,908,1591,926,1589,920,1751,907"/>
+<area shape="poly" id="edge79_Node000066_Node000049" title=" " alt="" coords="1747,926,1663,954,1591,973,1589,968,1661,949,1752,924"/>
+<area shape="poly" id="edge80_Node000066_Node000050" title=" " alt="" coords="1780,867,1708,807,1694,790,1685,774,1676,761,1661,747,1625,732,1590,724,1589,719,1627,727,1663,743,1680,757,1690,771,1699,787,1712,803,1786,868"/>
+<area shape="poly" id="edge82_Node000066_Node000051" title=" " alt="" coords="1782,868,1726,833,1661,799,1624,787,1590,779,1589,773,1626,782,1663,795,1729,829,1787,868"/>
+<area shape="poly" id="edge83_Node000066_Node000052" title=" " alt="" coords="1747,875,1661,852,1590,833,1590,828,1663,846,1752,875"/>
+<area shape="rect" id="Node000067" href="$testRestartFileReader_8cpp.html#a2d3c3868355ed1be0b23335707550338" title="a start file without atoms is refused, whatever else it contains" alt="" coords="1521,1016,1590,1044"/>
+<area shape="poly" id="edge81_Node000066_Node000067" title=" " alt="" coords="1788,930,1730,971,1663,1006,1626,1019,1591,1027,1589,1022,1624,1014,1661,1001,1727,966,1783,932"/>
+<area shape="rect" id="Node000069" href="$namespaceinput_1_1ringPolymer.html#a459613872ca249a38d942c2f0846f94f" title="wrapper function to construct a RingPolymerRestartFileReader object and call the read function" alt="" coords="1722,679,1934,723"/>
+<area shape="poly" id="edge85_Node000068_Node000069" title=" " alt="" coords="2045,618,1996,642,1947,669,1916,681,1913,676,1945,664,1993,637,2049,616"/>
+<area shape="rect" id="Node000075" href="$testRingPolymerRestartFileReader_8cpp.html#a183858d66729390b8e5039e2b22b64c4" title="what the writer writes, the reader reads back" alt="" coords="1794,471,1862,499"/>
+<area shape="poly" id="edge92_Node000068_Node000075" title=" " alt="" coords="2004,560,1993,557,1978,546,1968,535,1959,524,1945,514,1903,499,1863,491,1862,485,1904,493,1948,509,1963,520,1972,531,1982,542,1996,552,2009,560"/>
+<area shape="rect" id="Node000076" href="$testRingPolymerRestartFileReader_8cpp.html#a9517dd29c5d28a6be0c2b96500d993b2" title="positions, velocities and forces of every atom of every bead are read from the 12&#45;element lines,..." alt="" coords="1794,523,1862,551"/>
+<area shape="poly" id="edge93_Node000068_Node000076" title=" " alt="" coords="1977,564,1863,545,1862,540,1983,563"/>
+<area shape="rect" id="Node000077" href="$testRingPolymerRestartFileReader_8cpp.html#ac0bc88abd566b7592a9a3b139a0d046e" title="comments and empty lines between the atom lines are skipped, and a line with 21 elements (with the ex..." alt="" coords="1794,575,1862,603"/>
+<area shape="poly" id="edge94_Node000068_Node000077" title=" " alt="" coords="1977,590,1863,592,1862,586,1982,588"/>
+<area shape="rect" id="Node000078" href="$testRingPolymerRestartFileReader_8cpp.html#afa433aa5c025630589ab63b5633d7271" title="a file with fewer atom lines than the beads need is an error" alt="" coords="1794,627,1862,655"/>
+<area shape="poly" id="edge95_Node000068_Node000078" title=" " alt="" coords="1978,615,1864,638,1862,633,1983,614"/>
+<area shape="rect" id="Node000079" href="$testRingPolymerRestartFileReader_8cpp.html#a8dbf9d551b4a698ab214dcd6d6757753" title="a line with a number of elements other than 12 or 21 names its line" alt="" coords="1794,419,1862,447"/>
+<area shape="poly" id="edge96_Node000068_Node000079" title=" " alt="" coords="1997,558,1993,556,1981,545,1974,532,1968,507,1962,484,1955,472,1945,462,1926,450,1905,443,1863,436,1862,431,1906,438,1928,446,1948,458,1960,469,1967,482,1973,506,1979,530,1985,541,1996,552,2002,559"/>
+<area shape="rect" id="Node000070" href="$classsetup_1_1RingPolymerSetup.html#a1e7f2574bc878362f4799ecb15e07a20" title="initialize beads for ring polymer simulation" alt="" coords="1463,360,1648,405"/>
+<area shape="poly" id="edge86_Node000069_Node000070" title=" " alt="" coords="1710,668,1708,668,1687,636,1678,604,1679,573,1683,542,1687,511,1688,480,1680,450,1660,419,1648,408,1649,403,1664,415,1685,448,1693,480,1693,511,1688,542,1684,573,1684,604,1692,634,1712,665,1715,669"/>
+<area shape="rect" id="Node000074" href="$testRingPolymerRestartFileReader_8cpp.html#a82187900a8a4babaf0175cb8877752d8" title="the wrapper takes the file name and the number of beads from the settings" alt="" coords="1521,308,1590,336"/>
+<area shape="poly" id="edge91_Node000069_Node000074" title=" " alt="" coords="1709,668,1708,668,1693,648,1682,627,1674,586,1676,546,1684,506,1692,466,1694,427,1686,388,1675,369,1660,350,1645,338,1627,330,1591,324,1589,319,1629,325,1648,333,1664,346,1680,366,1690,386,1700,427,1698,467,1690,507,1682,546,1679,586,1687,625,1697,645,1712,665,1714,669"/>
+<area shape="rect" id="Node000071" href="$classsetup_1_1RingPolymerSetup.html#a1166b6fa13b3ce6d5d2498b09571d739" title="setup a ring polymer simulation" alt="" coords="1215,379,1401,423"/>
+<area shape="poly" id="edge87_Node000070_Node000071" title=" " alt="" coords="1445,392,1402,396,1400,392,1450,389"/>
+<area shape="rect" id="Node000072" href="$namespacesetup.html#a6701b2ab9d77ba5e89b591ed352dce0a" title="wrapper to build RingPolymerSetup object and call setup" alt="" coords="983,387,1167,415"/>
+<area shape="poly" id="edge88_Node000071_Node000072" title=" " alt="" coords="1198,402,1169,403,1167,399,1202,400"/>
+<area shape="poly" id="edge89_Node000072_Node000016" title=" " alt="" coords="965,409,704,425,702,420,970,405"/>
+<area shape="rect" id="Node000073" href="$testRingPolymerSetup_8cpp.html#a47ebced7180546a9e80c7ff78d18152f" title="setup() runs all three steps in order" alt="" coords="813,362,882,390"/>
+<area shape="poly" id="edge90_Node000072_Node000073" title=" " alt="" coords="965,390,883,382,881,377,970,388"/>
+<area shape="rect" id="Node000081" href="$namespaceinput_1_1topology.html#af77fae084d0b8a2b7612c5b043baec72" title="wrapper to construct a TopologyReader and reads topology file" alt="" coords="1710,1375,1946,1403"/>
+<area shape="poly" id="edge98_Node000080_Node000081" title=" " alt="" coords="2022,1360,1924,1377,1924,1372,2017,1360"/>
+<area shape="poly" id="edge99_Node000081_Node000031" title=" " alt="" coords="1797,1411,1725,1455,1681,1475,1633,1492,1583,1503,1535,1504,1488,1494,1467,1483,1447,1468,1427,1448,1414,1427,1406,1405,1402,1383,1405,1338,1416,1292,1427,1246,1433,1199,1431,1176,1425,1153,1415,1131,1399,1108,1386,1097,1370,1090,1371,1084,1388,1093,1403,1105,1420,1128,1430,1152,1436,1175,1438,1199,1433,1246,1421,1293,1410,1338,1407,1382,1411,1403,1418,1424,1431,1444,1450,1464,1470,1478,1490,1489,1535,1499,1583,1497,1631,1487,1679,1470,1723,1450,1791,1413"/>
+<area shape="poly" id="edge100_Node000081_Node000041" title=" " alt="" coords="1795,1364,1751,1325,1708,1272,1693,1240,1688,1211,1680,1186,1660,1160,1642,1149,1643,1143,1664,1156,1685,1183,1693,1210,1698,1238,1712,1269,1755,1321,1800,1365"/>
+<area shape="rect" id="Node000082" href="$testTopologyReader_8cpp.html#ab4f9be3b737d29e85f2f5fdea4a0752d" title="tests reading a topology file" alt="" coords="1521,1375,1590,1403"/>
+<area shape="poly" id="edge101_Node000081_Node000082" title=" " alt="" coords="1692,1389,1590,1392,1590,1386,1697,1389"/>
+<area shape="rect" id="Node000083" href="$testTopologyReader_8cpp.html#a862f69f732782622a8993b25e3d1a0d2" title="tests the readTopologyFile function" alt="" coords="1521,1427,1590,1455"/>
+<area shape="poly" id="edge102_Node000081_Node000083" title=" " alt="" coords="1740,1406,1590,1437,1589,1432,1734,1407"/>
 </map>

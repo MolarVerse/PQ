@@ -16,7 +16,7 @@ var namespacelinalg_1_1detail =
     [ "BinaryResultIf_t", "namespacelinalg_1_1detail.html#a771a16d8289800e92ef5e217e93e255c", null ],
     [ "UnaryResult_t", "namespacelinalg_1_1detail.html#ab059594d901cc8034069a86ce6746c68", null ],
     [ "binaryOp", "namespacelinalg_1_1detail.html#aa04eb13e32f5eb9b0a2c84ffad59c4ab", null ],
-    [ "component", "namespacelinalg_1_1detail.html#a2063932281c5f691be755d83e2ddd5a6", null ],
+    [ "component", "namespacelinalg_1_1detail.html#a0ef53a997816c6cfa3bf74cdb870c4dc", null ],
     [ "unaryOp", "namespacelinalg_1_1detail.html#a9688f621ffe024adf07da54f85db0e6a", null ],
     [ "isIndexed_v", "namespacelinalg_1_1detail.html#af7b08d59b1b9245d3feeee7b34a41722", null ]
 ];

@@ -1,5 +1,6 @@
 var namespacecli =
 [
+    [ "detail", "namespacecli_1_1detail.html", "namespacecli_1_1detail" ],
     [ "ExternalQMScriptInfo", "structcli_1_1ExternalQMScriptInfo.html", "structcli_1_1ExternalQMScriptInfo" ],
     [ "JsonWriter", "classcli_1_1JsonWriter.html", "classcli_1_1JsonWriter" ],
     [ "ValidationDiagnostic", "structcli_1_1ValidationDiagnostic.html", "structcli_1_1ValidationDiagnostic" ],
@@ -8,10 +9,10 @@ var namespacecli =
       [ "WARNING", "namespacecli.html#a222fbe11c03fbb28b7bc325f6944a4e9a059e9861e0400dfbe05c98a841f3f96b", null ],
       [ "ERROR", "namespacecli.html#a222fbe11c03fbb28b7bc325f6944a4e9abb1ca97ec761fc37101737ba0aa2e7c5", null ]
     ] ],
-    [ "externalQMProgramName", "namespacecli.html#add2bb3d95adab35616525d7d833713b1", null ],
-    [ "externalQMScripts", "namespacecli.html#a41673b72fe3597bc6d8f92debd8c3e8e", null ],
-    [ "isExternalQMScript", "namespacecli.html#a338171a14addd338b740b0b17d6b38fb", null ],
-    [ "recommendedExternalQMScript", "namespacecli.html#af62b8e64d2a3df9edb57c5f8397134ca", null ],
+    [ "externalQMProgramName", "namespacecli.html#a6536f67c2b9c46611622e88d4f418329", null ],
+    [ "externalQMScripts", "namespacecli.html#ae759996d8a308bf3fff58b3310640b87", null ],
+    [ "isExternalQMScript", "namespacecli.html#ae603cb18c8978eba2e615c73705c7875", null ],
+    [ "recommendedExternalQMScript", "namespacecli.html#ae111ea4c40cc6b41c8e96f27aa5ba578", null ],
     [ "validateInputFile", "namespacecli.html#af7a6ba717372d561140cb4cbab35995a", null ],
     [ "validateInputFile", "namespacecli.html#a41a3b4a6a89f337c76febb1c4dc75299", null ],
     [ "writeCapabilities", "namespacecli.html#aba1ed29e43444b9dbb7a5aa7d647f98a", null ],

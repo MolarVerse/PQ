@@ -105,11 +105,11 @@ Directory dependency graph for benchmarks:</div>
 <map name="adir__13a41d9ad64fb9ae396cb953294783cf__dep" id="adir__13a41d9ad64fb9ae396cb953294783cf__dep">
 <area shape="rect" href="dir_96e7c5e0f84ece08b8ed0400e0b602b4.html" title="perf" alt="" coords="152,27,200,54"/>
 <area shape="rect" href="dir_d44c64559bbebec7f509842c48db8b23.html" title="include" alt="" coords="175,102,244,130"/>
-<area shape="poly" href="dir_000118_000052.html" alt="" coords="183,53,200,89,195,87,181,57"/>
-<area shape="rect" href="dir_000118_000052.html" title="173" alt="" coords="192,73,216,90"/>
+<area shape="poly" href="dir_000122_000053.html" alt="" coords="183,53,200,89,195,87,181,57"/>
+<area shape="rect" href="dir_000122_000053.html" title="186" alt="" coords="192,73,216,90"/>
 <area shape="rect" href="dir_85513c0f882cdaa57fbc19a23c02fa9b.html" title="src" alt="" coords="224,27,264,54"/>
-<area shape="poly" href="dir_000160_000052.html" alt="" coords="240,53,224,90,220,86,236,56"/>
-<area shape="rect" href="dir_000160_000052.html" title="33" alt="" coords="223,81,239,98"/>
+<area shape="poly" href="dir_000163_000053.html" alt="" coords="240,53,224,90,220,86,236,56"/>
+<area shape="rect" href="dir_000163_000053.html" title="37" alt="" coords="223,81,239,98"/>
 <area shape="rect" href="dir_13a41d9ad64fb9ae396cb953294783cf.html" alt="" coords="16,16,275,65"/>
 </map>
 </div>
@@ -137,7 +137,34 @@ Benchmarks</h1>
 </div><!-- fragment --><p>The runner measures every registered case for at least three seconds and writes one JSON result per executable to <span class="tt">benchmark-results</span>. Set <span class="tt">PQ_BENCHMARK_MIN_TIME</span> to adjust the sampling time.</p>
 <p>The benchmarks are standalone executables under <span class="tt">build-benchmark/benchmarks/src</span>; they are not invoked through the <span class="tt"><a class="el" href="namespacepq.html">pq</a></span> executable. Google Benchmark options such as <span class="tt">--benchmark_filter</span> and <span class="tt">--benchmark_out</span> can narrow or save the results:</p>
 <div class="fragment"><div class="line">./build-benchmark/benchmarks/src/benchmark_forceCalculation</div>
-</div><!-- fragment --> </div><!-- contents -->
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Checking a change locally</h1>
+<p><span class="tt">scripts/perf_local.py</span> runs the checks of the CI performance gate on your own machine, for your working tree (uncommitted changes included) against a base commit. It builds the fixed-work benchmarks of <span class="tt">benchmarks/perf</span> (portable Release, like CI) in <span class="tt">build-perf-local/</span> and runs both CI tools:</p>
+<ul>
+<li><span class="tt">scripts/perf_gate.sh</span>: <b>instruction counts</b> (callgrind) and heap allocations. Exact, the same on every machine and independent of what else runs. This is the check that decides whether code got more expensive.</li>
+<li><span class="tt">scripts/perf_timing.py</span>: <b>CPU time</b> of the measured loop, paired and interleaved with the base, with a 95 % interval. It sees what counts cannot (memory, system calls, file I/O) but needs a quiet machine.</li>
+</ul>
+<div class="fragment"><div class="line">scripts/perf_local.py                       # all benchmarks, base = merge-base with origin/dev</div>
+<div class="line">scripts/perf_local.py --only interWater     # benchmarks whose name contains it (several allowed)</div>
+<div class="line">scripts/perf_local.py --counts-only         # no timing: seconds instead of minutes</div>
+<div class="line">scripts/perf_local.py --base HEAD           # what did my uncommitted change do?</div>
+<div class="line">scripts/perf_local.py --native              # build with -march=native, as a user would</div>
+<div class="line">scripts/perf_local.py --list                # the benchmark names</div>
+</div><!-- fragment --><p>While you work, <span class="tt">--only &lt;name&gt; --counts-only</span> is the quick loop; run the whole thing before you open a pull request. The exit code is 1 if the counts show a regression (<span class="tt">--report-only</span> always exits 0). Reports are written to <span class="tt">build-perf-local/report-counts.md</span> and <span class="tt">report-timing.md</span>.</p>
+<p>The first run builds your tree and the base (a few minutes with a cold cache). The base is exported from git, never taken from your working tree, built once per commit and its counts are cached, so later runs only measure your side. If the build downloads Eigen on every configure, point <span class="tt">PQ_EIGEN_SRC</span> at an existing Eigen checkout. <span class="tt">--rebuild-base</span> and deleting <span class="tt">build-perf-local/</span> start over.</p>
+<p>For timing the tool pins the process to the CPU with the least load whose hyper-thread sibling is idle and warns if other programs are running or the CPU governor is not <span class="tt">performance</span>. Close other programs for a timing run. On a laptop, or in a container or virtual machine, timings are only good for a comparison within one run (which is what this tool does), not as absolute numbers. Compare <span class="tt">--native</span> runs with <span class="tt">--native</span> runs only: the counts of a portable and a native build differ.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+End-to-end scenarios</h2>
+<p>The benchmarks measure parts of the code. <span class="tt">--suite scenarios</span> (or <span class="tt">--suite all</span>) instead runs the whole <span class="tt">PQ</span> program, as a user would, on inputs of the examples and of the integration tests listed in <span class="tt">benchmarks/scenarios.json</span>, for your tree and for the base:</p>
+<div class="fragment"><div class="line">scripts/perf_local.py --suite scenarios --counts-only        # minutes</div>
+<div class="line">scripts/perf_local.py --suite scenarios --only cgo           # scenarios whose name contains it</div>
+<div class="line">scripts/perf_local.py --suite all --base HEAD                # benchmarks and scenarios</div>
+</div><!-- fragment --><ul>
+<li><b>Counts</b>: instructions of a short run (<span class="tt">count_steps</span>) under callgrind. A change that makes any part of a whole run more expensive shows up here. Unlike the benchmarks the counts are only reproducible to about 1e-7, so the threshold is 1 %, not exact.</li>
+<li><b>Timing</b>: CPU time of a run of about a second (<span class="tt">steps</span>), paired and interleaved with the base (7 rounds, 2 copies per side by default, see <span class="tt">--scenario-rounds</span> and <span class="tt">--scenario-copies</span>). It sees file output and startup, but with so few rounds only effects of a few percent.</li>
+</ul>
+<p>Both sides run the same input files from your working tree with only <span class="tt">nstep</span> and a fixed <span class="tt">random_seed</span> changed; if the base cannot read an input, the scenario fails for the base. <a class="el" href="namespaceQM.html">QM</a> inputs are not scenarios (they need external programs), and runs of a few milliseconds are too short to time. To add a scenario, add an entry to <span class="tt">benchmarks/scenarios.json</span>. CI does not run the scenarios. A full run (counts and timing, seven scenarios) takes about seven minutes; the reports are in <span class="tt">build-perf-local/report-scenarios.md</span>. </p>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

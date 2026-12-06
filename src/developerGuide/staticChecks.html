@@ -191,8 +191,13 @@ $<span class="w"> </span>scripts/clang_tidy.sh<span class="w"> </span>-p<span cl
 $<span class="w"> </span>scripts/clang_tidy.sh<span class="w"> </span>-p<span class="w"> </span>build<span class="w"> </span>--all<span class="w">        </span><span class="c1"># every tracked C++ file</span>
 $<span class="w"> </span>scripts/clang_tidy.sh<span class="w"> </span>-p<span class="w"> </span>build<span class="w"> </span>--recheck<span class="w">    </span><span class="c1"># only the files that had findings in the last run</span>
 $<span class="w"> </span>scripts/clang_tidy.sh<span class="w"> </span>-p<span class="w"> </span>build<span class="w"> </span>--base<span class="w"> </span>&lt;sha&gt;<span class="w"> </span>--head<span class="w"> </span>&lt;sha&gt;
+$<span class="w"> </span>scripts/clang_tidy.sh<span class="w"> </span>-p<span class="w"> </span>build<span class="w"> </span>--batch-size<span class="w"> </span><span class="m">10</span><span class="w">   </span><span class="c1"># files per clangd-tidy process (default 30, 0 = all in one)</span>
 </pre></div>
 </div>
+<p>The files are checked in batches, each in a fresh <code class="docutils literal notranslate"><span class="pre">clangd-tidy</span></code> process (<code class="docutils literal notranslate"><span class="pre">--batch-size</span></code> or the environment
+variable <code class="docutils literal notranslate"><span class="pre">CLANG_TIDY_BATCH_SIZE</span></code>, default 30): one process over every file of a large change keeps growing, because the
+headers are parsed again and again, and was killed on the CI runner. All batches run even if one finds something, and the
+exit status is the first failing one. The VS Code tasks pass the batch size explicitly.</p>
 <p>The report of the last run is <code class="docutils literal notranslate"><span class="pre">clangd-tidy-report.log</span></code>. Configure with <code class="docutils literal notranslate"><span class="pre">-DCMAKE_EXPORT_COMPILE_COMMANDS=ON</span></code>. The
 finding you will meet most often is <em>Statement should be inside braces</em>
 (<code class="docutils literal notranslate"><span class="pre">google-readability-braces-around-statements</span></code>): every <code class="docutils literal notranslate"><span class="pre">if</span></code>, <code class="docutils literal notranslate"><span class="pre">for</span></code> and <code class="docutils literal notranslate"><span class="pre">while</span></code> body gets braces, also a single
@@ -303,7 +308,7 @@ database).</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">tests/src</span></code> mirrors the layout of <code class="docutils literal notranslate"><span class="pre">src</span></code> and <code class="docutils literal notranslate"><span class="pre">include</span></code>; a new class gets its tests in the matching module.</p></li>
 <li><p>Check exceptions with <code class="docutils literal notranslate"><span class="pre">EXPECT_THROW_MSG(statement,</span> <span class="pre">ExceptionType,</span> <span class="pre">&quot;message&quot;)</span></code>.</p></li>
 <li><p>Helpers of a test fixture follow the same naming rule as production code: a protected helper starts with <code class="docutils literal notranslate"><span class="pre">_</span></code>.</p></li>
-<li><p>The settings classes hold global state (<code class="docutils literal notranslate"><span class="pre">settings::TimingsSettings::setTimeStep</span></code> and similar). A test that
+<li><p>The settings classes hold global state (<code class="docutils literal notranslate"><span class="pre">TimingsSettings::setTimeStep</span></code> and similar). A test that
 changes a setting must restore it, otherwise it changes the result of a test that runs later in the same
 executable. Do it in <code class="docutils literal notranslate"><span class="pre">TearDown</span></code> or at the end of the test.</p></li>
 <li><p><strong>Settings are built directly in tests</strong>, with no input file and no static reset. Every settings struct is

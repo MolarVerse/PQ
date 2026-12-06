@@ -1,0 +1,7 @@
+<map id="GeneralSettings::setRestartVersionByUser" name="GeneralSettings::setRestartVersionByUser">
+<area shape="rect" id="Node000001" title="sets the restart version in the general settings" alt="" coords="450,14,650,58"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1restartFile_1_1MetaDataSection.html#a6255285a32e05dd4b27ca3708acc68b2" title="Parses the version string and stores it as restart version." alt="" coords="253,5,402,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="432,36,402,39,402,34,437,36"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1restartFile_1_1MetaDataSection.html#a0c0f61d02f8178fc505f311a9d818f59" title="Processes the metadata section of the restart file." alt="" coords="5,14,205,58"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="234,36,205,39,205,34,240,36"/>
+</map>

@@ -1,0 +1,51 @@
+<map id="FileSettings::isStartFileNameSetByUser" name="FileSettings::isStartFileNameSetByUser">
+<area shape="rect" id="Node000001" title="Check if the start file name is set by the user." alt="" coords="1056,284,1226,328"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputFileReader.html#acbb92f0a61b49e66d4324008acc2cfd0" title="validates the keywords that every input file needs" alt="" coords="798,162,1008,207"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1079,276,948,210,949,205,1085,276"/>
+<area shape="rect" id="Node000013" href="$namespaceinput_1_1restartFile.html#a9954d237849a8a2dd02328d2c5f8e79b" title="wrapper function to construct a RestartFileReader object and call the read function" alt="" coords="839,318,967,363"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="1038,321,968,334,967,329,1043,320"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputFileReader.html#a1c9695106cef4d7b1d436397f187f115" title="validates semantic dependencies between parsed input keywords" alt="" coords="547,76,750,120"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="818,157,717,123,716,118,823,156"/>
+<area shape="rect" id="Node000004" href="$namespaceinput.html#aca17e7eee014a70cfa8a822976c3c85f" title="wrapper function to construct InputFileReader and call read() and validateInputConfiguration()" alt="" coords="330,84,478,112"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="529,99,479,100,477,95,534,97"/>
+<area shape="rect" id="Node000011" href="$namespacecli.html#a41a3b4a6a89f337c76febb1c4dc75299" title=" " alt="" coords="328,213,481,241"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="551,130,549,135,534,151,526,168,518,186,501,203,478,215,475,211,498,198,513,182,521,166,529,148,546,130,556,127"/>
+<area shape="rect" id="Node000005" href="$classdriver_1_1Driver.html#a428513cc668b8fca4563b205c8e9b584" title="Run a PQ simulation from an input file." alt="" coords="116,161,252,189"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="346,119,262,151,228,163,225,159,260,146,350,116"/>
+<area shape="rect" id="Node000008" href="$testInputFileReader_8cpp.html#a6c0709af0c4df98cd557a673d9cfb142" title=" " alt="" coords="150,5,218,33"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="347,79,260,48,220,33,218,28,262,43,352,77"/>
+<area shape="rect" id="Node000009" href="$testInputFileReader_8cpp.html#a1d0e9f7baa236db4118595ab07d460ad" title=" " alt="" coords="150,57,218,85"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="313,89,220,78,218,73,317,86"/>
+<area shape="rect" id="Node000010" href="$testInputFileReader_8cpp.html#a4b66b7ef72f02329266cae4f2741b06c" title=" " alt="" coords="150,109,218,137"/>
+<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="313,110,220,122,217,117,317,106"/>
+<area shape="rect" id="Node000006" href="$perfEndToEnd_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,161,60,189"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="99,177,62,177,58,173,103,173"/>
+<area shape="rect" id="Node000007" href="$PQ_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,239,60,266"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="121,197,109,204,54,240,50,237,106,199,124,193"/>
+<area shape="poly" id="edge11_Node000011_Node000007" title=" " alt="" coords="319,246,261,255,149,259,61,256,59,252,149,254,261,250,323,243"/>
+<area shape="rect" id="Node000012" href="$namespacecli.html#af7a6ba717372d561140cb4cbab35995a" title=" " alt="" coords="108,213,261,241"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="309,229,263,230,261,225,314,226"/>
+<area shape="rect" id="Node000014" href="$namespacesetup.html#ad7128b8de46c29039879eae69bdbe7be" title="reads all the files needed for the simulation" alt="" coords="586,248,711,276"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="821,313,749,291,707,279,706,274,750,286,827,313"/>
+<area shape="rect" id="Node000016" href="$namespacebenchInputReaders.html#a83d250cbbc9d19bb61dd8f7c7be85754" title=" " alt="" coords="561,352,736,380"/>
+<area shape="poly" id="edge17_Node000013_Node000016" title=" " alt="" coords="821,349,737,360,736,354,826,348"/>
+<area shape="rect" id="Node000018" href="$testRestartFileReader_8cpp.html#ad281a731d429e84ff55d7d279008ea6d" title="a malformed metadata line makes reading the restart file fail" alt="" coords="614,404,683,432"/>
+<area shape="poly" id="edge19_Node000013_Node000018" title=" " alt="" coords="826,367,750,394,684,412,683,407,749,389,821,368"/>
+<area shape="rect" id="Node000019" href="$testRestartFileReader_8cpp.html#a42b23714f8fa790463e2f694b93428b1" title="a restart file without metadata leaves the restart version invalid" alt="" coords="614,456,683,484"/>
+<area shape="poly" id="edge20_Node000013_Node000019" title=" " alt="" coords="865,371,812,411,751,446,717,458,684,466,683,461,715,453,749,441,809,407,860,373"/>
+<area shape="rect" id="Node000020" href="$testRestartFileReader_8cpp.html#a1f454760619563634a7e7a9543ce475d" title="the metadata line of a restart file is read into the settings" alt="" coords="614,508,683,536"/>
+<area shape="poly" id="edge21_Node000013_Node000020" title=" " alt="" coords="879,374,825,439,790,471,751,497,717,512,683,520,683,515,715,507,748,493,786,466,821,435,874,377"/>
+<area shape="rect" id="Node000021" href="$testRestartFileReader_8cpp.html#adfbc630ae1d431fbc9bcafd81f973417" title="test full read restart file function" alt="" coords="614,560,683,588"/>
+<area shape="poly" id="edge22_Node000013_Node000021" title=" " alt="" coords="887,375,865,418,835,464,797,510,751,549,718,565,684,573,683,568,716,560,748,545,793,507,830,461,861,415,883,378"/>
+<area shape="rect" id="Node000022" href="$testRestartFileReader_8cpp.html#a2d3c3868355ed1be0b23335707550338" title="a start file without atoms is refused, whatever else it contains" alt="" coords="614,144,683,172"/>
+<area shape="poly" id="edge23_Node000013_Node000022" title=" " alt="" coords="874,305,821,245,786,214,748,187,715,173,683,165,683,159,717,168,751,182,790,209,825,241,879,306"/>
+<area shape="rect" id="Node000023" href="$testRestartFileReader_8cpp.html#acbe33ac245554d6e6f9bb044a3fb1360" title="tests that reading an MD restart file writes the time step, the starting step count and the number of..." alt="" coords="614,196,683,224"/>
+<area shape="poly" id="edge24_Node000013_Node000023" title=" " alt="" coords="860,308,809,273,749,239,715,227,683,218,683,213,717,222,751,234,812,269,866,309"/>
+<area shape="rect" id="Node000024" href="$testRestartFileReader_8cpp.html#a6983f23087adfd9b4d28490487dbe04a" title="tests that reading an optimizer restart file writes the starting step count and the maximum number of..." alt="" coords="614,300,683,328"/>
+<area shape="poly" id="edge25_Node000013_Node000024" title=" " alt="" coords="821,333,683,320,683,315,826,332"/>
+<area shape="rect" id="Node000015" href="$namespacesetup.html#a153b29e264661ea2352c63d5b3f4dd43" title="setup the engine" alt="" coords="309,161,499,189"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="569,245,546,238,522,221,498,204,467,192,467,187,501,199,525,216,549,233,574,244"/>
+<area shape="poly" id="edge16_Node000015_Node000005" title=" " alt="" coords="292,177,254,178,252,173,296,174"/>
+<area shape="rect" id="Node000017" href="$perfInputReadersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="377,352,431,380"/>
+<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="543,367,432,368,431,363,548,365"/>
+</map>

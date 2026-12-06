@@ -1,0 +1,13 @@
+<map id="CoulombPotentialConfig" name="CoulombPotentialConfig">
+<area shape="rect" id="Node000001" title="Configuration structure for Coulomb potential parameters." alt="" coords="377,202,571,274"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,22,158,112"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,109,171,126,220,153,272,175,363,207,358,208,270,180,218,158,168,131,142,114"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="182,14,347,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="303,117,331,148,361,176,384,193,379,193,358,180,327,152,302,123"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="371,22,576,112"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="476,110,476,186,471,183,472,114"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="600,14,795,120"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="651,119,583,180,559,196,557,191,580,176,646,121"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="819,5,1027,129"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="821,122,808,131,760,158,709,180,648,200,587,216,586,211,647,195,707,175,757,153,806,126,816,124"/>
+</map>

@@ -139,8 +139,10 @@ The BUILD jobs
       ``benchmarks/perf`` and Google Benchmark sources, so that they are held to the same warnings.
     - ``benchmark``: runs the Google Benchmark suite as a smoke test.
     - ``build-static-lto``: a static build with link-time optimisation. Its tests only run in the nightly run, which
-      builds ``main``.
-    - ``static-singularity-build``: only in the nightly and manual runs.
+      builds ``main``, and on pull requests into ``main`` (release and hotfix pull requests), so that a release is
+      tested in a static build before it reaches ``main``.
+    - ``static-singularity-build``: a static Singularity build with tests; runs in the nightly and manual runs and on
+      pull requests into ``main``.
     - ``mpi-build``: builds with MPI and runs the tests.
     - ``python-bindings``: builds ``PQ`` with ``BUILD_WITH_PYTHON_BINDINGS=ON`` and runs the ``testPQCli`` test, which
       compares the capabilities that ``PQ`` reports with the configuration.
@@ -230,6 +232,24 @@ A timing on a shared runner is noisy, so the script does not compare two numbers
 Comparing a build with a copy of itself is the way to see the noise of a machine: it must report no regression, and a
 benchmark the script cannot judge shows up as noisy. If the check ever fails without a change of yours, run the
 benchmark again in the job log; to only report, add ``--report-only`` to the step in ``perf.yml``.
+
+Running the gate locally
+========================
+
+``scripts/perf_local.py`` builds your working tree and a base commit (by default the merge base with ``origin/dev``) and runs both
+tools above on them, so a regression is seen before the pull request, not in it:
+
+.. code:: bash
+
+    $ scripts/perf_local.py --only interWater --counts-only    # the quick loop while you work
+    $ scripts/perf_local.py                                    # counts and timing of everything
+    $ scripts/perf_local.py --base HEAD                        # what did my uncommitted change do?
+
+The base is built from git, once per commit, and its counts are cached in ``build-perf-local/``. The tool pins the timing to the
+least busy CPU core and warns about conditions that make timings noisy. See ``benchmarks/README.md`` for the options.
+
+``--suite scenarios`` (or ``all``) also runs whole ``PQ`` programs on the examples and integration test inputs listed in
+``benchmarks/scenarios.json``, compared with the base by instruction counts (1 % threshold) and paired CPU time. CI does not run these.
 
 ****************
 Caches and speed

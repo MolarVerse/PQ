@@ -1,0 +1,8 @@
+<map id="dftbplus_periodic_stress.shell" name="dftbplus_periodic_stress.shell">
+<area shape="rect" id="Node000001" title=" " alt="" coords="552,5,765,33"/>
+<area shape="rect" id="Node000002" href="$namespacedftbplus__periodic__stress.html#a07ed8f390b9befa82b257b8a61cc1fde" title=" " alt="" coords="5,5,221,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="536,22,221,22,221,17,537,17"/>
+<area shape="rect" id="Node000003" href="$namespacedftbplus__periodic__stress.html#a56567a3fb3f4cc4a554b6b0b59ce7f3f" title=" " alt="" coords="269,31,504,58"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="539,30,505,36,504,31,534,31"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="251,32,221,32,221,27,256,32"/>
+</map>

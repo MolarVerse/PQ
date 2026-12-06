@@ -99,18 +99,18 @@ $(function(){initNavTree('conceptwaterModel_1_1InterWaterParameterClass.html',''
 </div><!--header-->
 <div class="contents">
 
-<p><code>#include &lt;interWaterParamters.hpp&gt;</code></p>
+<p><code>#include &lt;interWaterParameters.hpp&gt;</code></p>
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptwaterModel_1_1InterWaterParameterClass.html">waterModel::InterWaterParameterClass</a> =  <span class="keyword">requires</span> {</div>
-<div class="line">        { T::oxygenCharge } -&gt; std::convertible_to&lt;double&gt;;</div>
-<div class="line">        { T::hydrogenCharge } -&gt; std::convertible_to&lt;double&gt;;</div>
+<div class="line">        { T::oxygenCharge } -&gt; std::convertible_to&lt;Charge&gt;;</div>
+<div class="line">        { T::hydrogenCharge } -&gt; std::convertible_to&lt;Charge&gt;;</div>
 <div class="line">        { T::oxygenOnlyNonCoulomb } -&gt; std::convertible_to&lt;bool&gt;;</div>
 <div class="line">        { T::nonCoulombPairOO };</div>
 <div class="line">        { T::nonCoulombPairOH };</div>
 <div class="line">        { T::nonCoulombPairHH };</div>
 <div class="line">    }</div>
-<div class="ttc" id="aconceptwaterModel_1_1InterWaterParameterClass_html"><div class="ttname"><a href="conceptwaterModel_1_1InterWaterParameterClass.html">waterModel::InterWaterParameterClass</a></div><div class="ttdef"><b>Definition</b> interWaterParamters.hpp:38</div></div>
+<div class="ttc" id="aconceptwaterModel_1_1InterWaterParameterClass_html"><div class="ttname"><a href="conceptwaterModel_1_1InterWaterParameterClass.html">waterModel::InterWaterParameterClass</a></div><div class="ttdef"><b>Definition</b> interWaterParameters.hpp:38</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -1,0 +1,9 @@
+<map id="MaceSettings::get_maceModelName" name="MaceSettings::get_maceModelName">
+<area shape="rect" id="Node000001" title="returns the maceModel as expected by mace.calculators" alt="" coords="430,44,690,72"/>
+<area shape="rect" id="Node000002" href="$classQM_1_1AseMaceRunner.html#a6a04a9d3e9fdc107669ca4b7a3a0030d" title="Construct a new AseMaceRunner::AseMaceRunner object." alt="" coords="218,5,382,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="419,42,383,40,383,35,425,42"/>
+<area shape="rect" id="Node000004" href="$testQMSettings_8cpp.html#a69044a23c8267bf58cc24931492a6844" title=" " alt="" coords="273,74,326,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="419,74,327,87,326,82,414,75"/>
+<area shape="rect" id="Node000003" href="$classQM_1_1AseMaceRunner.html#ab8223372f370bdbbfbb3151d0a18d674" title=" " alt="" coords="5,5,170,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="200,28,170,30,170,25,205,27"/>
+</map>

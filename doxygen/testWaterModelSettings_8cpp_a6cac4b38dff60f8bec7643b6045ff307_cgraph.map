@@ -1,5 +1,12 @@
 <map id="TEST" name="TEST">
-<area shape="rect" id="Node000001" title="finalize() must add a reference file for the intramolecular water model even when no intermolecular m..." alt="" coords="5,14,59,42"/>
-<area shape="rect" id="Node000002" href="$classReferenceSettings.html#a6c66b4322c21edc9580f70960452b757" title="Retrieves the set of reference file names." alt="" coords="107,5,284,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,25,94,27,89,29,59,30"/>
+<area shape="rect" id="Node000001" title="finalize() must add a reference file for the intramolecular water model even when no intermolecular m..." alt="" coords="5,74,59,102"/>
+<area shape="rect" id="Node000002" href="$classWaterModelSettings.html#a5f91e58f8a6bcab77c8e9a53895cb92e" title="Finalize the water model settings by adding references." alt="" coords="141,5,294,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,77,133,53,130,58,60,82"/>
+<area shape="rect" id="Node000004" href="$classWaterModelSettings.html#ac96f4240e2e9cf06d1fa77d1837fb55e" title="returns whether a intermolecular water model is set" alt="" coords="376,100,627,145"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="59,87,361,109,360,115,59,92"/>
+<area shape="rect" id="Node000005" href="$classWaterModelSettings.html#a6a02510f1e1514df9c140b727627f3fe" title="returns whether a water model is set" alt="" coords="107,125,328,170"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="59,93,134,118,130,122,59,99"/>
+<area shape="rect" id="Node000003" href="$classWaterModelSettings.html#a8147ecd926e6865078e24bde585ff627" title="Add reference file entries for the configured water models." alt="" coords="426,5,578,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="294,25,413,27,408,29,295,30"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="328,135,363,135,358,135,329,140"/>
 </map>

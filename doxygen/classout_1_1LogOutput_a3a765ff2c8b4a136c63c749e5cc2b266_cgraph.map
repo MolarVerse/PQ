@@ -1,8 +1,9 @@
 <map id="out::LogOutput::writeSetupCompleted" name="out::LogOutput::writeSetupCompleted">
-<area shape="rect" id="Node000001" title="write a message to the stdout to inform that the setup is completed" alt="" coords="5,48,201,92"/>
-<area shape="rect" id="Node000002" href="$classout_1_1Output.html#ae611096f30d0d89358bf1a71f7e65e27" title=" " alt="" coords="257,29,456,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,57,244,55,239,56,202,62"/>
-<area shape="rect" id="Node000003" href="$namespaceout.html#a326d515b74b2bf226877f502a8746d89" title="Message to inform about completed setup." alt="" coords="249,81,464,109"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="201,77,236,83,231,83,201,82"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="313,28,306,20,312,11,329,5,356,3,386,5,404,14,398,14,385,10,356,8,330,10,315,15,312,20,318,30"/>
+<area shape="rect" id="Node000001" title="write a message to the stdout to inform that the setup is completed" alt="" coords="5,36,201,81"/>
+<area shape="rect" id="Node000002" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="257,5,456,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,44,244,41,239,42,202,49"/>
+<area shape="rect" id="Node000004" href="$namespaceout.html#a326d515b74b2bf226877f502a8746d89" title="Message to inform about completed setup." alt="" coords="249,74,464,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="201,67,236,73,231,74,201,72"/>
+<area shape="rect" id="Node000003" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="512,14,676,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="456,25,499,27,494,28,457,30"/>
 </map>

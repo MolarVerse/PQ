@@ -1,6 +1,7 @@
 <map id="out::LogOutput::writeOptWarning" name="out::LogOutput::writeOptWarning">
-<area shape="rect" id="Node000001" title="write a warning message to the log file if the optimization did not converge" alt="" coords="5,21,187,66"/>
-<area shape="rect" id="Node000002" href="$classout_1_1Output.html#ae611096f30d0d89358bf1a71f7e65e27" title=" " alt="" coords="235,29,434,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,41,222,43,216,43,187,46"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="293,28,287,20,292,11,308,5,334,3,362,5,379,14,374,14,361,10,334,8,309,10,296,15,292,20,298,30"/>
+<area shape="rect" id="Node000001" title="write a warning message to the log file if the optimization did not converge" alt="" coords="5,5,187,50"/>
+<area shape="rect" id="Node000002" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="235,5,434,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,25,222,27,216,28,187,30"/>
+<area shape="rect" id="Node000003" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="482,14,646,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="435,25,469,28,464,28,435,30"/>
 </map>

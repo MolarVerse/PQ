@@ -1,0 +1,7 @@
+<map id="QM::detail::ScopedCancelSignals::MSTD_NO_MOVE" name="QM::detail::ScopedCancelSignals::MSTD_NO_MOVE">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,193,50"/>
+<area shape="rect" id="Node000002" href="$classQM_1_1detail_1_1ScopedCancelSignals.html#ab881dc1f1be62992db2483dbfbd1ec86" title="installs the cancel signal handler and keeps the previous ones" alt="" coords="241,5,455,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,25,228,27,222,28,193,30"/>
+<area shape="rect" id="Node000003" href="$externalQMRunner_8cpp.html#a9a10fd617f63bb30a2c6fa33904224c8" title="signal handler that records SIGINT, SIGTERM or SIGHUP while an external QM program runs" alt="" coords="503,14,691,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="456,25,490,28,485,28,456,30"/>
+</map>

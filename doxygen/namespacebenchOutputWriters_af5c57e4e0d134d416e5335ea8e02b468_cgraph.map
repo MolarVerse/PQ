@@ -1,0 +1,66 @@
+<map id="benchOutputWriters::run" name="benchOutputWriters::run">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,260,186,288"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1Molecule.html#a3f9b4a857b4ebf08991d939529a2ec42" title="adds an atom to the molecule" alt="" coords="241,5,443,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,259,114,216,141,158,180,96,204,68,232,44,244,38,241,42,235,48,208,72,184,99,145,160,119,218,104,260"/>
+<area shape="rect" id="Node000003" href="$classout_1_1Output.html#ae8558b864274ba5970de16013c09388c" title="Closes the output file." alt="" coords="274,57,410,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="101,258,120,224,148,180,186,134,232,96,261,83,257,87,235,100,190,138,153,183,124,227,106,260"/>
+<area shape="rect" id="Node000004" href="$perfAlloc_8hpp.html#ab7bc288a8f43eaf48e260d2a803740c5" title=" " alt="" coords="284,109,400,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="106,258,156,203,192,172,232,146,270,133,267,137,235,151,196,177,160,207,110,261"/>
+<area shape="rect" id="Node000005" href="$classGeneralSettings.html#a89326fde379bb878be9437b2082b761e" title="sets the jobtype to enum in settings" alt="" coords="241,161,443,206"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="128,258,233,215,255,209,251,213,235,220,131,262"/>
+<area shape="rect" id="Node000006" href="$classmolsys_1_1Molecule.html#a8ab76a7328d90fa8b6bd04883184fd17" title="set the moltype of the molecule" alt="" coords="234,229,450,257"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="185,260,220,257,216,260,188,265"/>
+<area shape="rect" id="Node000007" href="$classout_1_1RstFileOutput.html#aaf972522583d15da32c9f1e09f2e073b" title="Write the restart file." alt="" coords="273,281,411,326"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="185,282,260,292,255,295,187,287"/>
+<area shape="rect" id="Node000014" href="$classout_1_1PlainTrajectoryOutput.html#a8431a64974c01d20f81e840bab327fe8" title="Write charges file." alt="" coords="247,420,437,464"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="107,285,160,343,196,376,235,405,246,412,241,413,232,409,192,380,156,347,108,291"/>
+<area shape="rect" id="Node000020" href="$classout_1_1PlainTrajectoryOutput.html#ae34ac30aa13ffa2bbc4de3e026ee90ff" title="Write forces file." alt="" coords="247,558,437,603"/>
+<area shape="poly" id="edge21_Node000001_Node000020" title=" " alt="" coords="100,285,116,336,141,405,180,480,206,514,235,544,241,549,236,549,232,548,202,517,176,482,136,407,111,338,100,291"/>
+<area shape="rect" id="Node000025" href="$classout_1_1PlainTrajectoryOutput.html#af99517a2409e662adf55473aa3113699" title="Write velocities file." alt="" coords="247,489,437,534"/>
+<area shape="poly" id="edge28_Node000001_Node000025" title=" " alt="" coords="102,285,122,324,150,375,188,428,210,453,235,474,243,481,237,481,232,479,207,457,184,432,145,378,117,327,103,291"/>
+<area shape="rect" id="Node000026" href="$classout_1_1PlainTrajectoryOutput.html#a2b6678a244a6c8b4b22479d2d5592ee0" title="Write xyz file." alt="" coords="247,350,437,395"/>
+<area shape="poly" id="edge32_Node000001_Node000026" title=" " alt="" coords="124,285,235,335,254,344,249,346,233,340,125,291"/>
+<area shape="rect" id="Node000008" href="$classout_1_1Output.html#a360b5a6db48b1ce075bd1b8e911bcd96" title="replace the whole file with content, so that it is either the old or the new file even if PQ stops wh..." alt="" coords="511,109,691,137"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="410,289,431,279,448,267,460,252,467,238,471,208,476,177,483,161,496,147,504,144,500,147,500,150,487,164,481,178,476,208,472,239,465,255,452,270,433,284,413,293"/>
+<area shape="rect" id="Node000009" href="$classout_1_1RstFileOutput.html#a74f1b36a3ea1268741e75a963414d00f" title="Write the metadata section of the restart file." alt="" coords="532,161,670,206"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="410,284,449,266,463,256,472,245,482,234,497,222,522,211,518,214,499,227,486,238,476,249,466,260,451,271,413,288"/>
+<area shape="rect" id="Node000012" href="$classmolsys_1_1Box.html#a348937ab1bf7e505dd66aaa2bf951a80" title="get the box angles" alt="" coords="752,341,952,369"/>
+<area shape="poly" id="edge11_Node000007_Node000012" title=" " alt="" coords="410,280,474,266,548,255,627,254,667,258,705,266,739,278,770,294,824,332,819,331,768,299,736,283,704,271,666,263,627,259,549,261,475,271,413,285"/>
+<area shape="rect" id="Node000013" href="$classlinalg_1_1Vector3D.html#a954e7f8857ca38d55d96a42ab5c931d2" title=" " alt="" coords="502,281,700,326"/>
+<area shape="poly" id="edge12_Node000007_Node000013" title=" " alt="" coords="411,301,490,302,485,304,412,306"/>
+<area shape="rect" id="Node000010" href="$version_8cpp.html#a4ab3803d00cc78ed60d758e339468edd" title="Checks if the given version is valid." alt="" coords="820,140,884,168"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="670,173,807,158,802,160,672,178"/>
+<area shape="rect" id="Node000011" href="$structRestartFileMetaDataMeta.html#abf6b775801d2ed558f03ebf80afce825" title=" " alt="" coords="758,192,946,236"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="670,189,745,200,740,201,672,194"/>
+<area shape="rect" id="Node000015" href="$classout_1_1PlainTrajectoryOutput.html#a2dbcba85c59b1dc17aa43debc1c94aa7" title="write the text buffer to the file and flush" alt="" coords="506,540,696,584"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="427,462,451,474,467,487,476,500,485,513,500,525,509,533,504,532,496,529,481,516,472,503,463,491,449,479,427,467"/>
+<area shape="rect" id="Node000018" href="$classout_1_1Output.html#a49a9a1a8097dfbfd6a807a38997a0dcc" title="Write the shared trajectory frame comment." alt="" coords="498,419,704,446"/>
+<area shape="poly" id="edge17_Node000014_Node000018" title=" " alt="" coords="437,436,485,436,480,438,438,441"/>
+<area shape="rect" id="Node000019" href="$classout_1_1PlainTrajectoryOutput.html#a37e55658ed600706bd6f07d3c829332c" title="Write the header of a trajectory files." alt="" coords="506,470,696,515"/>
+<area shape="poly" id="edge18_Node000014_Node000019" title=" " alt="" coords="437,458,493,470,488,472,438,463"/>
+<area shape="rect" id="Node000016" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="752,504,952,548"/>
+<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="696,546,740,542,734,543,697,551"/>
+<area shape="rect" id="Node000017" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="1000,512,1164,540"/>
+<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="952,523,987,526,981,526,953,528"/>
+<area shape="poly" id="edge20_Node000019_Node000012" title=" " alt="" coords="676,467,703,455,767,416,820,380,824,378,770,421,706,460,678,472"/>
+<area shape="poly" id="edge19_Node000019_Node000016" title=" " alt="" coords="697,502,740,510,734,511,697,508"/>
+<area shape="poly" id="edge22_Node000020_Node000015" title=" " alt="" coords="437,571,493,569,488,570,438,576"/>
+<area shape="poly" id="edge27_Node000020_Node000019" title=" " alt="" coords="415,555,449,543,497,525,520,519,515,521,499,530,451,548,417,560"/>
+<area shape="rect" id="Node000021" href="$classout_1_1Output.html#a14ebc6f9e756e1c1b00930442484e829" title="Write the shared trajectory force comment." alt="" coords="512,609,690,654"/>
+<area shape="poly" id="edge23_Node000020_Node000021" title=" " alt="" coords="438,596,500,611,494,611,438,602"/>
+<area shape="rect" id="Node000023" href="$structout_1_1Frame.html#a0d8f4ac89afa9dc9835a307f64c775ce" title="norm of the sum of all atomic forces" alt="" coords="519,680,683,708"/>
+<area shape="poly" id="edge25_Node000020_Node000023" title=" " alt="" coords="379,601,435,633,499,663,526,675,521,675,497,668,433,638,378,606"/>
+<area shape="rect" id="Node000022" href="$classout_1_1Output.html#ac4ec666b7d765ee51654c6fe8f533f3c" title="Formats the shared trajectory force comment." alt="" coords="758,606,946,651"/>
+<area shape="poly" id="edge24_Node000021_Node000022" title=" " alt="" coords="690,628,745,629,740,630,691,633"/>
+<area shape="rect" id="Node000024" href="$classlinalg_1_1Vector3D.html#a7ff66d35c237e49b9ceb8b6b0e7e2dc9" title=" " alt="" coords="765,676,939,720"/>
+<area shape="poly" id="edge26_Node000023_Node000024" title=" " alt="" coords="684,692,752,696,747,696,684,698"/>
+<area shape="poly" id="edge29_Node000025_Node000015" title=" " alt="" coords="438,527,493,540,488,541,438,532"/>
+<area shape="poly" id="edge30_Node000025_Node000018" title=" " alt="" coords="415,486,449,474,497,455,524,450,519,452,499,460,451,479,417,491"/>
+<area shape="poly" id="edge31_Node000025_Node000019" title=" " alt="" coords="437,502,493,500,488,501,438,507"/>
+<area shape="poly" id="edge35_Node000026_Node000013" title=" " alt="" coords="427,347,503,329,498,331,429,352"/>
+<area shape="poly" id="edge33_Node000026_Node000015" title=" " alt="" coords="434,393,452,405,465,421,472,436,477,467,481,496,488,511,500,525,504,531,499,530,496,529,483,514,476,498,471,467,467,438,460,423,448,409,434,398"/>
+<area shape="poly" id="edge34_Node000026_Node000018" title=" " alt="" coords="437,392,526,414,520,415,438,397"/>
+<area shape="poly" id="edge37_Node000026_Node000019" title=" " alt="" coords="427,393,451,405,467,418,476,431,485,443,500,456,509,463,504,463,496,460,481,447,472,434,463,422,449,409,427,398"/>
+<area shape="rect" id="Node000027" href="$classmolsys_1_1Box.html#a5aaa4c256f62797d4d4a373c34fe8129" title=" " alt="" coords="504,350,698,395"/>
+<area shape="poly" id="edge36_Node000026_Node000027" title=" " alt="" coords="437,370,491,372,486,373,438,375"/>
+</map>

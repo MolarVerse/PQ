@@ -1,0 +1,7 @@
+<map id="QM::detail::ScopedCancelSignals::ScopedCancelSignals" name="QM::detail::ScopedCancelSignals::ScopedCancelSignals">
+<area shape="rect" id="Node000001" title="installs the cancel signal handler and keeps the previous ones" alt="" coords="241,40,455,85"/>
+<area shape="rect" id="Node000002" href="$classQM_1_1detail_1_1ScopedCancelSignals.html#a841b562325ecc00d68322718004e9491" title=" " alt="" coords="5,5,193,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="223,46,193,43,193,38,228,45"/>
+<area shape="rect" id="Node000003" href="$classQM_1_1detail_1_1ScopedCancelSignals.html#a5e50f33e9c751fd2a4d3a098a99e2247" title=" " alt="" coords="5,75,193,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="223,80,193,87,193,81,228,79"/>
+</map>

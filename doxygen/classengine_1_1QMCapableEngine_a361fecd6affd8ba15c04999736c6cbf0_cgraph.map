@@ -1,0 +1,15 @@
+<map id="engine::QMCapableEngine::setQMRunner" name="engine::QMCapableEngine::setQMRunner">
+<area shape="rect" id="Node000001" title="Set the QM runner based on the specified method." alt="" coords="5,109,198,154"/>
+<area shape="rect" id="Node000002" href="$classengine_1_1QMRunnerManager.html#a3d2dd3e5550361ac285304e4b3a37520" title="Create a QM runner based on the specified method." alt="" coords="246,109,444,154"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,129,233,131,228,133,199,134"/>
+<area shape="rect" id="Node000003" href="$classengine_1_1QMRunnerManager.html#aef145e9347b38947f5eef611eb5436a6" title="Create an ASE DFTB+ QM runner." alt="" coords="492,5,690,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="390,106,491,60,510,55,505,57,493,65,392,111"/>
+<area shape="rect" id="Node000004" href="$classengine_1_1QMRunnerManager.html#a978f4a0731dc2104d28a6861c2b69503" title="Create an ASE FeNNol QM runner." alt="" coords="492,75,690,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="444,115,479,113,474,114,445,120"/>
+<area shape="rect" id="Node000005" href="$classengine_1_1QMRunnerManager.html#acf9fae816a9a8c093ac76fe2399fa0ae" title="Create a MACE QM runner." alt="" coords="492,144,690,189"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="444,143,479,150,474,150,445,148"/>
+<area shape="rect" id="Node000006" href="$classengine_1_1QMRunnerManager.html#adad25ed53a1535c06ce7279759c7a6d0" title="Create an ASE xTB QM runner." alt="" coords="492,213,690,258"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="391,152,493,199,510,208,505,207,491,203,390,157"/>
+<area shape="rect" id="Node000007" href="$structXtbMethodMeta.html#a0ca84f339c82f9e42ceb579ec0b7d4d6" title=" " alt="" coords="738,222,923,250"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="691,233,726,236,720,236,691,238"/>
+</map>

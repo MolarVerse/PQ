@@ -1,0 +1,7 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title="the same model for both parts adds its reference file only once, and different models add both" alt="" coords="5,14,59,42"/>
+<area shape="rect" id="Node000002" href="$classWaterModelSettings.html#a5f91e58f8a6bcab77c8e9a53895cb92e" title="Finalize the water model settings by adding references." alt="" coords="107,5,259,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,25,94,27,89,29,59,30"/>
+<area shape="rect" id="Node000003" href="$classWaterModelSettings.html#a8147ecd926e6865078e24bde585ff627" title="Add reference file entries for the configured water models." alt="" coords="307,5,459,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="259,25,294,28,289,28,260,30"/>
+</map>

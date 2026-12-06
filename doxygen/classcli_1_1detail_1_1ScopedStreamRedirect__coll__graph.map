@@ -1,0 +1,13 @@
+<map id="cli::detail::ScopedStreamRedirect" name="cli::detail::ScopedStreamRedirect">
+<area shape="rect" id="Node000001" title="redirects a stream to another buffer until destruction" alt="" coords="44,533,240,689"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="38,387,131,460"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,457,107,508,109,517,104,516,101,509,91,462"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="18,249,152,338"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,350,87,388,82,387,84,356"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,127,164,199"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="85,211,87,249,82,249,84,217"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="37,5,132,78"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="85,90,87,127,82,127,84,95"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="155,387,244,460"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="190,457,173,518,168,515,187,462"/>
+</map>

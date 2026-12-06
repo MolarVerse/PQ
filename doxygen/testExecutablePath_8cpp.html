@@ -100,20 +100,35 @@ $(function(){initNavTree('testExecutablePath_8cpp.html','',''); });
 <div class="contents">
 <div class="textblock"><code>#include &lt;gtest/gtest.h&gt;</code><br />
 <code>#include &lt;filesystem&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
 <code>#include &quot;<a class="el" href="executablePath_8hpp.html">executablePath.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="tempDirTest_8hpp.html">tempDirTest.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for testExecutablePath.cpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="testExecutablePath_8cpp__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2utilities_2testExecutablePath_8cpp" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2utilities_2testExecutablePath_8cpp" id="a_2home_2runner_2work_2PQ_2PQ_2tests_2src_2utilities_2testExecutablePath_8cpp">
-<area shape="rect" title=" " alt="" coords="58,5,234,67"/>
-<area shape="rect" title=" " alt="" coords="5,115,109,143"/>
-<area shape="poly" title=" " alt="" coords="115,70,82,106,78,102,118,65"/>
-<area shape="rect" title=" " alt="" coords="158,191,247,218"/>
-<area shape="poly" title=" " alt="" coords="153,65,174,142,190,178,185,176,169,144,150,70"/>
-<area shape="rect" href="executablePath_8hpp.html" title=" " alt="" coords="184,115,332,143"/>
-<area shape="poly" title=" " alt="" coords="184,65,233,105,228,105,183,70"/>
-<area shape="poly" title=" " alt="" coords="251,142,223,181,220,176,246,144"/>
+<area shape="rect" title=" " alt="" coords="162,5,338,67"/>
+<area shape="rect" title=" " alt="" coords="5,191,109,218"/>
+<area shape="poly" title=" " alt="" coords="217,66,161,117,85,183,82,178,158,113,213,69"/>
+<area shape="rect" title=" " alt="" coords="312,191,402,218"/>
+<area shape="poly" title=" " alt="" coords="287,65,309,88,329,114,344,145,353,177,348,174,339,147,324,116,305,91,285,70"/>
+<area shape="rect" title=" " alt="" coords="133,191,192,218"/>
+<area shape="poly" title=" " alt="" coords="214,66,193,91,177,116,167,146,164,177,159,174,162,145,172,114,189,88,210,69"/>
+<area shape="rect" href="executablePath_8hpp.html" title=" " alt="" coords="390,115,538,143"/>
+<area shape="poly" title=" " alt="" coords="322,65,422,108,416,109,321,70"/>
+<area shape="rect" href="tempDirTest_8hpp.html" title=" " alt="" coords="186,115,314,143"/>
+<area shape="poly" title=" " alt="" coords="252,65,253,100,248,98,249,70"/>
+<area shape="poly" title=" " alt="" coords="447,142,389,184,387,179,442,144"/>
+<area shape="rect" title=" " alt="" coords="426,191,501,218"/>
+<area shape="poly" title=" " alt="" coords="466,141,466,177,462,173,462,145"/>
+<area shape="rect" title=" " alt="" coords="525,191,621,218"/>
+<area shape="poly" title=" " alt="" coords="484,141,544,182,538,181,482,146"/>
+<area shape="poly" title=" " alt="" coords="217,146,106,187,104,182,214,141"/>
+<area shape="poly" title=" " alt="" coords="270,141,328,182,323,182,269,146"/>
+<area shape="poly" title=" " alt="" coords="237,142,191,183,188,178,232,144"/>
+<area shape="rect" title=" " alt="" coords="216,191,288,218"/>
+<area shape="poly" title=" " alt="" coords="252,141,253,176,249,174,249,145"/>
 </map>
 </div>
 </div><table class="memberdecls">
@@ -121,6 +136,10 @@ Include dependency graph for testExecutablePath.cpp:</div>
 Functions</h2></td></tr>
 <tr class="memitem:a18ae0616b155c2345759d34f5c3a196d" id="r_a18ae0616b155c2345759d34f5c3a196d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18ae0616b155c2345759d34f5c3a196d">TEST</a> (ExecutablePathTest, resolvesRunningExecutable)</td></tr>
 <tr class="memitem:a77e3ea9f5a18f8c62131de17e1e27ff9" id="r_a77e3ea9f5a18f8c62131de17e1e27ff9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77e3ea9f5a18f8c62131de17e1e27ff9">TEST</a> (ExecutablePathTest, resolvesInstalledDataRelativeToExecutable)</td></tr>
+<tr class="memitem:a9cbd8bc4eed8dcfc49685208e1b256b2" id="r_a9cbd8bc4eed8dcfc49685208e1b256b2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9cbd8bc4eed8dcfc49685208e1b256b2">TEST_F</a> (SearchPathTest, isExecutableFileNeedsRegularExecutableFile)</td></tr>
+<tr class="memitem:ad4b8573b9ba00da5a42e723ad6a38e73" id="r_ad4b8573b9ba00da5a42e723ad6a38e73"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4b8573b9ba00da5a42e723ad6a38e73">TEST_F</a> (SearchPathTest, firstExecutableWins)</td></tr>
+<tr class="memitem:ab46a16d39ba7cb420ff4f422ca064ab6" id="r_ab46a16d39ba7cb420ff4f422ca064ab6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab46a16d39ba7cb420ff4f422ca064ab6">TEST_F</a> (SearchPathTest, skipsEntriesThatCannotRun)</td></tr>
+<tr class="memitem:a1fb41c2f79d6f8e4b6a5c0c1bfb6f6f4" id="r_a1fb41c2f79d6f8e4b6a5c0c1bfb6f6f4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fb41c2f79d6f8e4b6a5c0c1bfb6f6f4">TEST_F</a> (SearchPathTest, nothingFound)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a77e3ea9f5a18f8c62131de17e1e27ff9" name="a77e3ea9f5a18f8c62131de17e1e27ff9"></a>
@@ -183,6 +202,136 @@ Here is the call graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="5,5,59,33"/>
 <area shape="rect" href="namespaceutilities.html#ab45abb83fda00620da00e2a73d56f5e8" title=" " alt="" coords="107,5,284,33"/>
 <area shape="poly" title=" " alt="" coords="59,17,94,18,89,20,59,22"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ad4b8573b9ba00da5a42e723ad6a38e73" name="ad4b8573b9ba00da5a42e723ad6a38e73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4b8573b9ba00da5a42e723ad6a38e73">&#9670;&#160;</a></span>TEST_F() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_F </td>
+          <td>(</td>
+          <td class="paramtype">SearchPathTest</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">firstExecutableWins</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testExecutablePath_8cpp_ad4b8573b9ba00da5a42e723ad6a38e73_cgraph.png" border="0" usemap="#atestExecutablePath_8cpp_ad4b8573b9ba00da5a42e723ad6a38e73_cgraph" loading="lazy" alt=""/></div>
+<map name="atestExecutablePath_8cpp_ad4b8573b9ba00da5a42e723ad6a38e73_cgraph" id="atestExecutablePath_8cpp_ad4b8573b9ba00da5a42e723ad6a38e73_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,74,33"/>
+<area shape="rect" href="namespaceutilities.html#afbf16f07b674dae5f66f64c7d6379d09" title="first executable programName in the directories of searchPath, like the shell resolves a command from..." alt="" coords="122,5,308,33"/>
+<area shape="poly" title=" " alt="" coords="74,17,108,19,103,20,74,22"/>
+<area shape="rect" href="namespaceutilities.html#a647488705b2bf0d15320988b1ac02e7e" title="true if path is a regular file that someone may execute" alt="" coords="356,5,539,33"/>
+<area shape="poly" title=" " alt="" coords="308,17,343,19,338,19,309,22"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a9cbd8bc4eed8dcfc49685208e1b256b2" name="a9cbd8bc4eed8dcfc49685208e1b256b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cbd8bc4eed8dcfc49685208e1b256b2">&#9670;&#160;</a></span>TEST_F() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_F </td>
+          <td>(</td>
+          <td class="paramtype">SearchPathTest</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">isExecutableFileNeedsRegularExecutableFile</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testExecutablePath_8cpp_a9cbd8bc4eed8dcfc49685208e1b256b2_cgraph.png" border="0" usemap="#atestExecutablePath_8cpp_a9cbd8bc4eed8dcfc49685208e1b256b2_cgraph" loading="lazy" alt=""/></div>
+<map name="atestExecutablePath_8cpp_a9cbd8bc4eed8dcfc49685208e1b256b2_cgraph" id="atestExecutablePath_8cpp_a9cbd8bc4eed8dcfc49685208e1b256b2_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,74,33"/>
+<area shape="rect" href="namespaceutilities.html#a647488705b2bf0d15320988b1ac02e7e" title="true if path is a regular file that someone may execute" alt="" coords="122,5,305,33"/>
+<area shape="poly" title=" " alt="" coords="74,17,109,19,103,20,74,22"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a1fb41c2f79d6f8e4b6a5c0c1bfb6f6f4" name="a1fb41c2f79d6f8e4b6a5c0c1bfb6f6f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fb41c2f79d6f8e4b6a5c0c1bfb6f6f4">&#9670;&#160;</a></span>TEST_F() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_F </td>
+          <td>(</td>
+          <td class="paramtype">SearchPathTest</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">nothingFound</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testExecutablePath_8cpp_a1fb41c2f79d6f8e4b6a5c0c1bfb6f6f4_cgraph.png" border="0" usemap="#atestExecutablePath_8cpp_a1fb41c2f79d6f8e4b6a5c0c1bfb6f6f4_cgraph" loading="lazy" alt=""/></div>
+<map name="atestExecutablePath_8cpp_a1fb41c2f79d6f8e4b6a5c0c1bfb6f6f4_cgraph" id="atestExecutablePath_8cpp_a1fb41c2f79d6f8e4b6a5c0c1bfb6f6f4_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,74,33"/>
+<area shape="rect" href="namespaceutilities.html#afbf16f07b674dae5f66f64c7d6379d09" title="first executable programName in the directories of searchPath, like the shell resolves a command from..." alt="" coords="122,5,308,33"/>
+<area shape="poly" title=" " alt="" coords="74,17,108,19,103,20,74,22"/>
+<area shape="rect" href="namespaceutilities.html#a647488705b2bf0d15320988b1ac02e7e" title="true if path is a regular file that someone may execute" alt="" coords="356,5,539,33"/>
+<area shape="poly" title=" " alt="" coords="308,17,343,19,338,19,309,22"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ab46a16d39ba7cb420ff4f422ca064ab6" name="ab46a16d39ba7cb420ff4f422ca064ab6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab46a16d39ba7cb420ff4f422ca064ab6">&#9670;&#160;</a></span>TEST_F() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_F </td>
+          <td>(</td>
+          <td class="paramtype">SearchPathTest</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">skipsEntriesThatCannotRun</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="testExecutablePath_8cpp_ab46a16d39ba7cb420ff4f422ca064ab6_cgraph.png" border="0" usemap="#atestExecutablePath_8cpp_ab46a16d39ba7cb420ff4f422ca064ab6_cgraph" loading="lazy" alt=""/></div>
+<map name="atestExecutablePath_8cpp_ab46a16d39ba7cb420ff4f422ca064ab6_cgraph" id="atestExecutablePath_8cpp_ab46a16d39ba7cb420ff4f422ca064ab6_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,74,33"/>
+<area shape="rect" href="namespaceutilities.html#afbf16f07b674dae5f66f64c7d6379d09" title="first executable programName in the directories of searchPath, like the shell resolves a command from..." alt="" coords="122,5,308,33"/>
+<area shape="poly" title=" " alt="" coords="74,17,108,19,103,20,74,22"/>
+<area shape="rect" href="namespaceutilities.html#a647488705b2bf0d15320988b1ac02e7e" title="true if path is a regular file that someone may execute" alt="" coords="356,5,539,33"/>
+<area shape="poly" title=" " alt="" coords="308,17,343,19,338,19,309,22"/>
 </map>
 </div>
 

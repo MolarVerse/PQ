@@ -1,5 +1,0 @@
-<map id="out::TrajectoryOutput" name="out::TrajectoryOutput">
-<area shape="rect" id="Node000001" title="TrajectoryOutput inherits from Output." alt="" coords="9,461,189,712"/>
-<area shape="rect" id="Node000002" href="$classout_1_1Output.html" title="Base class for output files." alt="" coords="5,5,192,413"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,425,101,462,96,461,98,430"/>
-</map>

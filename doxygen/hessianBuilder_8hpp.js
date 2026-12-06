@@ -6,6 +6,5 @@ var hessianBuilder_8hpp =
     [ "opt::ForwardForceDifferenceHessianBuilder", "classopt_1_1ForwardForceDifferenceHessianBuilder.html", "classopt_1_1ForwardForceDifferenceHessianBuilder" ],
     [ "opt::FivePointForceDifferenceHessianBuilder", "classopt_1_1FivePointForceDifferenceHessianBuilder.html", "classopt_1_1FivePointForceDifferenceHessianBuilder" ],
     [ "opt::AnalyticHessianBuilder", "classopt_1_1AnalyticHessianBuilder.html", "classopt_1_1AnalyticHessianBuilder" ],
-    [ "opt::HessianMatrix", "namespaceopt.html#a6a000c3e4592fbe52fee90d5158b764b", null ],
-    [ "opt::makeHessianBuilder", "namespaceopt.html#ab8de4160c87334fb45e6fb37ac3f45a4", null ]
+    [ "opt::makeHessianBuilder", "namespaceopt.html#a727b63999bd63810971a03bd3b75cc01", null ]
 ];

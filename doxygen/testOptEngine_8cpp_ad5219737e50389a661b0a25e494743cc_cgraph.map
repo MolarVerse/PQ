@@ -1,7 +1,11 @@
 <map id="TEST" name="TEST">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,48,59,76"/>
-<area shape="rect" id="Node000002" href="$classengine_1_1OptEngine.html#accb7aae22b435648eb4e7bcba1232805" title="throw if the optimization did not end successfully" alt="" coords="107,5,255,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,54,94,47,90,50,60,59"/>
-<area shape="rect" id="Node000003" href="$classexc_1_1BaseException.html#a2258989a5b44af646fdaa2de145f822d" title=" " alt="" coords="107,75,255,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="59,66,94,75,89,77,59,71"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,83,59,111"/>
+<area shape="rect" id="Node000002" href="$classengine_1_1OptEngine.html#accb7aae22b435648eb4e7bcba1232805" title="throw if the optimization did not end successfully" alt="" coords="107,40,255,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,88,94,81,90,85,60,93"/>
+<area shape="rect" id="Node000005" href="$classexc_1_1BaseException.html#a2258989a5b44af646fdaa2de145f822d" title=" " alt="" coords="107,109,255,154"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="59,100,94,110,89,112,59,106"/>
+<area shape="rect" id="Node000003" href="$classengine_1_1OptEngine.html#ad2ef7d098ccc2ba362df4dcb5dcf6f67" title="the message for a run that reached nEpochs without converging" alt="" coords="303,5,473,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="255,47,290,44,285,45,256,52"/>
+<area shape="rect" id="Node000004" href="$classengine_1_1OptEngine.html#a8f6c76b64246d2fa26617de4d421d7c9" title="throw if the learning rate strategy stopped the optimization" alt="" coords="314,75,462,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="255,72,301,82,296,82,256,77"/>
 </map>

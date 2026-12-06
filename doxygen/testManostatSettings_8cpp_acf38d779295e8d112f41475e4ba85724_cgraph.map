@@ -1,5 +1,9 @@
 <map id="TEST" name="TEST">
 <area shape="rect" id="Node000001" title="finalize() must not add any reference file when no manostat type has been set." alt="" coords="5,14,59,42"/>
-<area shape="rect" id="Node000002" href="$classReferenceSettings.html#a6c66b4322c21edc9580f70960452b757" title="Retrieves the set of reference file names." alt="" coords="107,5,284,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,25,94,27,89,29,59,30"/>
+<area shape="rect" id="Node000002" href="$classManostatSettings.html#a55e37d5bcc2e78da3a0d95690a7f8d9b" title="finalizes the settings by setting the fixed axis if it was not explicitly set" alt="" coords="107,14,297,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,25,93,27,88,29,59,30"/>
+<area shape="rect" id="Node000003" href="$classManostatSettings.html#a9a5f9c461380cb265bbabde942ee0546" title="adds the appropriate reference file for the current manostat type to the given reference settings" alt="" coords="345,5,488,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="297,25,332,28,327,28,298,30"/>
+<area shape="rect" id="Node000004" href="$classReferenceSettings.html#a9d05a4e5b5aa7f2b28fb059d33ab00e4" title="Adds a reference file and its corresponding BibTeX file." alt="" coords="536,5,685,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="489,25,524,28,518,28,489,30"/>
 </map>

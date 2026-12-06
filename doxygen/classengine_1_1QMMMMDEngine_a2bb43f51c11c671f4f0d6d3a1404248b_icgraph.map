@@ -1,5 +1,5 @@
 <map id="engine::QMMMMDEngine::_scaleAndAccumulateEnergies" name="engine::QMMMMDEngine::_scaleAndAccumulateEnergies">
-<area shape="rect" id="Node000001" title="Scale current PhysicalData energies and add them to the internal QM/MM PhyscialData object...." alt="" coords="705,5,934,50"/>
+<area shape="rect" id="Node000001" title="Scale current PhysicalData energies and add them to the internal QM/MM PhysicalData object...." alt="" coords="705,5,934,50"/>
 <area shape="rect" id="Node000002" href="$classengine_1_1QMMMMDEngine.html#a8d924cf4a3d0acb33ca0440533d416de" title="Apply exact smoothing algorithm for QM/MM boundary treatment." alt="" coords="472,5,657,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="687,28,658,30,658,25,692,28"/>
 <area shape="rect" id="Node000003" href="$classengine_1_1QMMMMDEngine.html#a58d17897c3573c25f6a815086f36ada1" title="Apply the selected smoothing method for QM/MM boundary treatment." alt="" coords="239,5,424,50"/>

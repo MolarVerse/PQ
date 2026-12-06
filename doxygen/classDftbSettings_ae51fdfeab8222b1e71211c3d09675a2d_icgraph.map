@@ -1,7 +1,9 @@
 <map id="DftbSettings::getHubbardDerivs" name="DftbSettings::getHubbardDerivs">
-<area shape="rect" id="Node000001" title="returns the Hubbard Derivative dictionary" alt="" coords="414,5,599,50"/>
+<area shape="rect" id="Node000001" title="returns the Hubbard Derivative dictionary" alt="" coords="414,36,599,81"/>
 <area shape="rect" id="Node000002" href="$classQM_1_1AseDftbRunner.html#abf3e21924e7237988628f90161f43898" title="Construct a new AseDftbRunner::AseDftbRunner object." alt="" coords="210,5,366,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="396,28,367,30,367,25,401,28"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="396,43,367,41,367,36,401,43"/>
+<area shape="rect" id="Node000004" href="$testQMParser_8cpp.html#af81fbd27a3f95af30dd1ccf1d852ec52" title=" " alt="" coords="254,74,322,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="401,73,323,86,322,81,396,73"/>
 <area shape="rect" id="Node000003" href="$classQM_1_1AseDftbRunner.html#a88e17ef3a6c463ddd575a9c11dd1b885" title=" " alt="" coords="5,5,162,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="191,28,162,30,162,25,197,27"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="191,28,162,30,161,25,197,27"/>
 </map>

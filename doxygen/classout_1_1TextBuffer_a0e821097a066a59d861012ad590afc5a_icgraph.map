@@ -1,0 +1,21 @@
+<map id="out::TextBuffer::view" name="out::TextBuffer::view">
+<area shape="rect" id="Node000001" title=" " alt="" coords="107,213,262,241"/>
+<area shape="rect" id="Node000002" href="$testTextBuffer_8cpp.html#a53a86492df74f5c2bda4d51a3aad4fb6" title=" " alt="" coords="5,5,59,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,201,118,130,57,48,48,36,47,31,61,44,122,127,169,200"/>
+<area shape="rect" id="Node000003" href="$testTextBuffer_8cpp.html#abc805bb8546dc10a477e7448679ee240" title=" " alt="" coords="5,57,59,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,203,47,88,48,83,161,201"/>
+<area shape="rect" id="Node000004" href="$testTextBuffer_8cpp.html#a5e75d074aa763234f9a82ec7adae876e" title=" " alt="" coords="5,109,59,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="147,205,54,140,54,135,152,203"/>
+<area shape="rect" id="Node000005" href="$testTextBuffer_8cpp.html#af3e8500c52d2ee4c37f11f70c5c6f3fb" title=" " alt="" coords="5,161,59,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="125,209,60,187,59,182,129,206"/>
+<area shape="rect" id="Node000006" href="$testTextBuffer_8cpp.html#ae89902f370a48d64e8e5c6d7cd8032ad" title=" " alt="" coords="5,213,59,241"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="89,229,60,229,58,225,93,225"/>
+<area shape="rect" id="Node000007" href="$testTextBuffer_8cpp.html#ae3c5314ee1ce5ed1ab06f4a7b4a2156e" title=" " alt="" coords="5,265,59,293"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="126,249,61,272,58,268,129,244"/>
+<area shape="rect" id="Node000008" href="$testTextBuffer_8cpp.html#ab8bdb9f99ea8e36cefbc0fd2c8d21b50" title=" " alt="" coords="5,317,59,345"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="149,253,56,319,52,315,150,248"/>
+<area shape="rect" id="Node000009" href="$testTextBuffer_8cpp.html#a5a2dbcaa947c7bd0bd1603664cb4c70d" title=" " alt="" coords="5,369,59,397"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="160,255,49,371,45,367,157,250"/>
+<area shape="rect" id="Node000010" href="$testTextBuffer_8cpp.html#af7cbec34acfe0c7c929ce9fe0599dbc0" title=" " alt="" coords="5,421,59,449"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="168,252,122,327,61,410,50,423,46,419,57,407,118,324,165,256"/>
+</map>

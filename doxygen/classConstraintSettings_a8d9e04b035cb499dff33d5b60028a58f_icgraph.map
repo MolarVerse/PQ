@@ -1,7 +1,21 @@
 <map id="ConstraintSettings::activateShakeForWaterModel" name="ConstraintSettings::activateShakeForWaterModel">
-<area shape="rect" id="Node000001" title="activate the shake algorithm only for the water model" alt="" coords="296,5,515,50"/>
-<area shape="rect" id="Node000002" href="$classConstraintSettings.html#a8dde34fb22efc58c10f54d3e6bab4823" title="finalize the constraint settings" alt="" coords="107,5,248,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="278,28,249,30,248,25,283,28"/>
-<area shape="rect" id="Node000003" href="$testConstraintSettings_8cpp.html#ad808cbb357c4fd2740e7c67b54b8a238" title="isShakeSetBySystem() must distinguish shake activated only as a side effect of a rigid water model fr..." alt="" coords="5,14,59,42"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="89,29,59,30,59,25,93,27"/>
+<area shape="rect" id="Node000001" title="activate the shake algorithm only for the water model" alt="" coords="438,196,657,241"/>
+<area shape="rect" id="Node000002" href="$classConstraintSettings.html#a9d327b53044ff09acbbe7732b5b0ca8f" title="finalize the constraint settings" alt="" coords="249,196,390,241"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="420,219,391,221,390,216,425,218"/>
+<area shape="rect" id="Node000003" href="$classTestConstraints.html#ae39e46de46a5d0b9b9cbd430dc935458" title="SHAKE settings finalized for mm&#45;opt, so they carry the mm&#45;opt defaults of shake&#45;iter and rattle&#45;iter." alt="" coords="5,5,201,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="297,182,257,123,230,92,199,64,182,53,181,48,202,60,234,88,261,120,302,182"/>
+<area shape="rect" id="Node000004" href="$testConstraintSettings_8cpp.html#a5033ec7f99e31fff88f7a3e536bb90e3" title="finalize() must activate shake when the configured water model has a rigid geometry (e...." alt="" coords="76,74,130,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="286,185,247,150,199,117,164,102,131,94,129,89,165,97,202,112,250,146,291,185"/>
+<area shape="rect" id="Node000005" href="$testConstraintSettings_8cpp.html#af3fc37cbe37365e72650a604844937c2" title="finalize() must add the rattle reference whenever shake ends up active, regardless of whether that ca..." alt="" coords="76,126,130,154"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="254,190,200,169,131,148,129,143,202,164,259,188"/>
+<area shape="rect" id="Node000006" href="$testConstraintSettings_8cpp.html#afb8026e7188d76cd46dcf321461c1ce9" title="finalize() must not activate shake for a water model without a rigid geometry (e.g...." alt="" coords="76,178,130,206"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="231,209,131,198,130,192,235,206"/>
+<area shape="rect" id="Node000007" href="$testConstraintSettings_8cpp.html#af66333770a9b5c6b5b2d597975b03d2f" title="finalize() must not re&#45;activate shake for a rigid water model if the user has explicitly deactivated ..." alt="" coords="76,230,130,258"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="231,230,131,243,129,238,235,227"/>
+<area shape="rect" id="Node000008" href="$testConstraintSettings_8cpp.html#a78cefb902c0e141a12be206a0510eefc" title=" " alt="" coords="76,282,130,310"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="253,249,202,272,131,292,129,287,200,266,258,246"/>
+<area shape="rect" id="Node000009" href="$testConstraintSettings_8cpp.html#ac1fdf47214ecf0afa57b06fe47cf2752" title=" " alt="" coords="76,334,130,362"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="290,250,250,290,202,323,165,338,131,346,129,341,164,333,199,319,247,286,286,253"/>
+<area shape="rect" id="Node000010" href="$testConstraintSettings_8cpp.html#ad808cbb357c4fd2740e7c67b54b8a238" title="isShakeSetBySystem() must distinguish shake activated only as a side effect of a rigid water model fr..." alt="" coords="76,386,130,414"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="302,253,262,317,234,348,202,375,166,392,130,400,129,395,164,387,199,371,230,345,258,314,298,256"/>
 </map>

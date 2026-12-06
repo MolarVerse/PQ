@@ -1,5 +1,9 @@
 <map id="BuckinghamParams" name="BuckinghamParams">
-<area shape="rect" id="Node000001" title="Struct to hold Buckingham parameters a, dRho and c6." alt="" coords="5,195,145,268"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="48,5,102,78"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,76,78,179,73,178,73,79"/>
+<area shape="rect" id="Node000001" title="Struct to hold Buckingham parameters a, dRho and c6." alt="" coords="214,185,354,257"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,158,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,101,229,173,224,175,136,106"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="182,14,387,103"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="286,101,287,169,282,166,283,105"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="410,5,580,112"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="430,110,345,177,342,172,425,112"/>
 </map>

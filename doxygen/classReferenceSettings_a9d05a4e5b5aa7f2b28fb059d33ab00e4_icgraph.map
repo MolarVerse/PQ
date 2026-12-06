@@ -1,29 +1,55 @@
 <map id="ReferenceSettings::addReferenceFile" name="ReferenceSettings::addReferenceFile">
-<area shape="rect" id="Node000001" title="Adds a reference file and its corresponding BibTeX file." alt="" coords="550,269,699,314"/>
-<area shape="rect" id="Node000002" href="$classManostatSettings.html#a9a5f9c461380cb265bbabde942ee0546" title="adds the appropriate reference file for the current manostat type to the given reference settings" alt="" coords="352,49,496,94"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="604,254,563,182,534,143,501,108,485,97,485,91,504,104,538,139,568,179,610,255"/>
-<area shape="rect" id="Node000007" href="$classConstraintSettings.html#a8dde34fb22efc58c10f54d3e6bab4823" title="finalize the constraint settings" alt="" coords="354,118,495,163"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="591,257,551,217,501,177,482,166,482,161,504,173,554,214,596,257"/>
-<area shape="rect" id="Node000009" href="$classDftbSettings.html#a165d73160e74c2bbf267c7ba07029366" title="finalizes the DFTB settings by performing necessary checks and setups" alt="" coords="346,187,502,214"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="569,261,501,228,474,218,473,212,503,223,574,260"/>
-<area shape="rect" id="Node000010" href="$classThermostatSettings.html#ae6bdace099417818d6cbfb73e7f7d654" title="finalize the thermostat settings by checking if all required temperatures are set" alt="" coords="350,238,499,283"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="532,278,499,275,499,269,538,277"/>
-<area shape="rect" id="Node000011" href="$classXtbSettings.html#adc55e6f4689b5692ac6e4d5575381cdc" title="finalizes the XTB settings by performing necessary checks and setups" alt="" coords="348,307,500,334"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="532,305,501,312,500,307,538,304"/>
-<area shape="rect" id="Node000012" href="$testReferencesOutput_8cpp.html#a5d0150df0ba9dd45a503298b00f231f4" title=" " alt="" coords="398,359,451,386"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="564,320,503,348,452,367,450,362,501,343,559,321"/>
-<area shape="rect" id="Node000013" href="$testReferencesOutput_8cpp.html#a886042122d4b3d0cf7382336d422447b" title=" " alt="" coords="398,411,451,438"/>
-<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="594,324,553,365,504,400,478,412,452,421,451,416,476,407,501,396,550,361,590,326"/>
-<area shape="rect" id="Node000014" href="$testReferencesOutput_8cpp.html#a21e498ed61e2d3514958024f012ec8b3" title=" " alt="" coords="398,463,451,490"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="606,326,565,391,536,424,504,452,478,466,452,474,451,469,476,461,501,448,532,420,560,388,602,329"/>
-<area shape="rect" id="Node000003" href="$classManostatSettings.html#a55e37d5bcc2e78da3a0d95690a7f8d9b" title="finalizes the settings by setting the fixed axis if it was not explicitly set" alt="" coords="108,57,298,85"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="334,72,299,74,297,69,339,70"/>
+<area shape="rect" id="Node000001" title="Adds a reference file and its corresponding BibTeX file." alt="" coords="555,582,704,627"/>
+<area shape="rect" id="Node000002" href="$classManostatSettings.html#a9a5f9c461380cb265bbabde942ee0546" title="adds the appropriate reference file for the current manostat type to the given reference settings" alt="" coords="358,178,501,223"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="610,567,565,465,505,339,443,226,444,220,510,337,569,463,615,568"/>
+<area shape="rect" id="Node000009" href="$classConstraintSettings.html#a9d327b53044ff09acbbe7732b5b0ca8f" title="finalize the constraint settings" alt="" coords="358,350,500,395"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="611,567,570,490,541,447,506,409,491,398,491,393,509,405,545,444,575,487,616,568"/>
+<area shape="rect" id="Node000018" href="$classDftbSettings.html#a165d73160e74c2bbf267c7ba07029366" title="finalizes the DFTB settings by performing necessary checks and setups" alt="" coords="351,419,507,446"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="605,569,563,514,536,485,506,460,487,450,487,444,509,456,540,481,567,510,610,569"/>
+<area shape="rect" id="Node000020" href="$classThermostatSettings.html#ae6bdace099417818d6cbfb73e7f7d654" title="finalize the thermostat settings by checking if all required temperatures are set" alt="" coords="354,470,504,515"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="580,574,506,529,484,518,484,513,509,525,586,573"/>
+<area shape="rect" id="Node000021" href="$classXtbSettings.html#adc55e6f4689b5692ac6e4d5575381cdc" title="finalizes the XTB settings by performing necessary checks and setups" alt="" coords="354,539,505,566"/>
+<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="538,582,486,570,485,564,543,581"/>
+<area shape="rect" id="Node000022" href="$testReferencesOutput_8cpp.html#a5d0150df0ba9dd45a503298b00f231f4" title=" " alt="" coords="402,591,456,618"/>
+<area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="537,605,457,607,455,602,542,604"/>
+<area shape="rect" id="Node000023" href="$testReferencesOutput_8cpp.html#a886042122d4b3d0cf7382336d422447b" title=" " alt="" coords="402,643,456,670"/>
+<area shape="poly" id="edge22_Node000001_Node000023" title=" " alt="" coords="538,629,457,652,455,647,543,627"/>
+<area shape="rect" id="Node000024" href="$testReferencesOutput_8cpp.html#a21e498ed61e2d3514958024f012ec8b3" title=" " alt="" coords="402,695,456,722"/>
+<area shape="poly" id="edge23_Node000001_Node000024" title=" " alt="" coords="587,635,508,684,457,704,455,699,506,679,582,637"/>
+<area shape="rect" id="Node000025" href="$testReferenceSettings_8cpp.html#adc8ca245cec5baee2703fa57ad6d2018" title=" " alt="" coords="402,747,456,774"/>
+<area shape="poly" id="edge24_Node000001_Node000025" title=" " alt="" coords="606,638,563,690,537,715,509,736,483,749,457,757,456,752,481,744,506,732,534,710,560,686,601,641"/>
+<area shape="rect" id="Node000026" href="$testReferenceSettings_8cpp.html#a8d61519d098003bb6e99aec0f0b32535" title=" " alt="" coords="402,799,456,826"/>
+<area shape="poly" id="edge25_Node000001_Node000026" title=" " alt="" coords="615,640,574,716,544,755,509,788,483,802,457,810,456,805,481,797,506,784,540,751,569,713,610,643"/>
+<area shape="rect" id="Node000027" href="$testReferenceSettings_8cpp.html#a1e92e992e7c44e1e140784d3d1ebabe2" title=" " alt="" coords="402,851,456,878"/>
+<area shape="poly" id="edge26_Node000001_Node000027" title=" " alt="" coords="620,640,606,688,582,740,551,794,509,840,484,855,457,863,456,858,482,850,506,836,546,790,578,738,601,686,616,644"/>
+<area shape="rect" id="Node000003" href="$classManostatSettings.html#a55e37d5bcc2e78da3a0d95690a7f8d9b" title="finalizes the settings by setting the fixed axis if it was not explicitly set" alt="" coords="110,109,300,137"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="361,173,302,151,268,140,266,135,304,146,366,171"/>
 <area shape="rect" id="Node000004" href="$perfBerendsenManostat_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,33"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="138,54,61,30,59,25,142,51"/>
-<area shape="rect" id="Node000005" href="$testManostatSettings_8cpp.html#ad449ced7be1ca062f29ccc8e51d85ca3" title="finalize() must add the reference file matching the configured manostat type." alt="" coords="6,57,59,85"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="90,73,61,73,58,69,94,69"/>
-<area shape="rect" id="Node000006" href="$testManostatSettings_8cpp.html#a2e9bacf8d8b53ede70d1fb4a71a923d5" title=" " alt="" coords="6,109,59,137"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="139,92,61,117,58,113,142,88"/>
-<area shape="rect" id="Node000008" href="$testConstraintSettings_8cpp.html#ad808cbb357c4fd2740e7c67b54b8a238" title="isShakeSetBySystem() must distinguish shake activated only as a side effect of a rigid water model fr..." alt="" coords="176,127,230,154"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="336,142,231,143,229,138,340,139"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="165,102,58,36,56,31,170,99"/>
+<area shape="rect" id="Node000005" href="$testManostatSettings_8cpp.html#a7d481268e1d0fe5495603b34ef679bcd" title="finalize() must not add any reference file when the manostat type is explicitly NONE." alt="" coords="6,57,59,85"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="140,106,61,81,58,77,144,103"/>
+<area shape="rect" id="Node000006" href="$testManostatSettings_8cpp.html#acf38d779295e8d112f41475e4ba85724" title="finalize() must not add any reference file when no manostat type has been set." alt="" coords="6,109,59,137"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="93,125,61,125,58,121,97,121"/>
+<area shape="rect" id="Node000007" href="$testManostatSettings_8cpp.html#ad449ced7be1ca062f29ccc8e51d85ca3" title="finalize() must add the reference file matching the configured manostat type." alt="" coords="6,161,59,189"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="130,144,108,151,62,167,58,163,107,146,133,139"/>
+<area shape="rect" id="Node000008" href="$testManostatSettings_8cpp.html#a2e9bacf8d8b53ede70d1fb4a71a923d5" title=" " alt="" coords="6,213,59,241"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="116,146,109,151,94,162,84,174,62,202,50,214,45,212,58,199,80,170,90,158,106,146,119,141"/>
+<area shape="rect" id="Node000010" href="$classTestConstraints.html#ae39e46de46a5d0b9b9cbd430dc935458" title="SHAKE settings finalized for mm&#45;opt, so they carry the mm&#45;opt defaults of shake&#45;iter and rattle&#45;iter." alt="" coords="108,161,303,206"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="405,337,362,278,333,247,301,220,284,209,282,203,305,216,337,243,366,275,410,337"/>
+<area shape="rect" id="Node000011" href="$testConstraintSettings_8cpp.html#a5033ec7f99e31fff88f7a3e536bb90e3" title="finalize() must activate shake when the configured water model has a rigid geometry (e...." alt="" coords="179,229,232,257"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="393,340,352,305,302,272,266,258,233,250,231,245,268,253,304,267,355,301,398,339"/>
+<area shape="rect" id="Node000012" href="$testConstraintSettings_8cpp.html#af3fc37cbe37365e72650a604844937c2" title="finalize() must add the rattle reference whenever shake ends up active, regardless of whether that ca..." alt="" coords="179,281,232,309"/>
+<area shape="poly" id="edge11_Node000009_Node000012" title=" " alt="" coords="359,345,302,324,233,304,231,299,304,319,364,343"/>
+<area shape="rect" id="Node000013" href="$testConstraintSettings_8cpp.html#afb8026e7188d76cd46dcf321461c1ce9" title="finalize() must not activate shake for a water model without a rigid geometry (e.g...." alt="" coords="179,333,232,361"/>
+<area shape="poly" id="edge12_Node000009_Node000013" title=" " alt="" coords="341,364,233,353,231,348,345,361"/>
+<area shape="rect" id="Node000014" href="$testConstraintSettings_8cpp.html#af66333770a9b5c6b5b2d597975b03d2f" title="finalize() must not re&#45;activate shake for a rigid water model if the user has explicitly deactivated ..." alt="" coords="179,385,232,413"/>
+<area shape="poly" id="edge13_Node000009_Node000014" title=" " alt="" coords="341,384,234,398,231,394,345,381"/>
+<area shape="rect" id="Node000015" href="$testConstraintSettings_8cpp.html#a78cefb902c0e141a12be206a0510eefc" title=" " alt="" coords="179,437,232,465"/>
+<area shape="poly" id="edge14_Node000009_Node000015" title=" " alt="" coords="361,403,304,427,234,447,231,443,302,422,365,400"/>
+<area shape="rect" id="Node000016" href="$testConstraintSettings_8cpp.html#ac1fdf47214ecf0afa57b06fe47cf2752" title=" " alt="" coords="179,489,232,517"/>
+<area shape="poly" id="edge15_Node000009_Node000016" title=" " alt="" coords="354,405,353,409,338,427,330,444,322,461,305,479,268,496,234,503,231,499,267,491,301,474,317,458,325,442,333,424,349,405,357,402"/>
+<area shape="rect" id="Node000017" href="$testConstraintSettings_8cpp.html#ad808cbb357c4fd2740e7c67b54b8a238" title="isShakeSetBySystem() must distinguish shake activated only as a side effect of a rigid water model fr..." alt="" coords="179,541,232,569"/>
+<area shape="poly" id="edge16_Node000009_Node000017" title=" " alt="" coords="352,407,353,409,342,424,335,439,331,469,326,500,318,515,305,530,288,542,269,550,234,556,231,552,268,545,286,537,301,527,314,512,321,498,326,469,330,438,337,422,349,405,355,403"/>
+<area shape="rect" id="Node000019" href="$testQMParser_8cpp.html#ae0bfbc861474782364c7d6c55ff178a7" title=" " alt="" coords="171,593,240,621"/>
+<area shape="poly" id="edge18_Node000018_Node000019" title=" " alt="" coords="352,457,353,460,341,474,334,489,330,520,325,551,318,567,305,583,274,600,241,608,239,603,272,595,301,578,314,564,320,550,325,519,329,488,336,472,349,456,356,453"/>
 </map>

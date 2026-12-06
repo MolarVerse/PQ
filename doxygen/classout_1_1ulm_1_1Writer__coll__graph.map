@@ -1,0 +1,14 @@
+<map id="out::ulm::Writer" name="out::ulm::Writer">
+<area shape="rect" id="Node000001" title="writes the header, aligned arrays and JSON items of one file to the stream given to each call" alt="" coords="293,296,410,569"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="145,151,328,223"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="253,220,288,292,283,292,252,225"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="35,5,91,78"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="39,80,25,111,13,148,9,186,12,204,19,222,42,257,71,288,103,316,138,340,211,379,279,408,274,410,209,384,136,345,100,320,67,292,38,260,14,224,7,206,3,186,7,146,21,109,40,75"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="90,63,183,139,179,141,91,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="352,151,489,223"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="412,220,397,281,392,278,409,225"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="401,5,440,78"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="422,75,423,134,418,133,419,80"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="514,151,562,223"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="516,218,422,343,418,340,512,221"/>
+</map>

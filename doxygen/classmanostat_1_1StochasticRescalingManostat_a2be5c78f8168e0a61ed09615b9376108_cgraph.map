@@ -1,0 +1,16 @@
+<map id="manostat::StochasticRescalingManostat::calculateMu" name="manostat::StochasticRescalingManostat::calculateMu">
+<area shape="rect" id="Node000001" title="calculate mu as scaling factor for Stochastic Rescaling manostat (isotropic)" alt="" coords="5,135,227,179"/>
+<area shape="rect" id="Node000002" href="$classmanostat_1_1Manostat.html#a4deadf08ee897577f94d0b0990b06696" title="get the pressure in pascal" alt="" coords="309,5,462,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,132,206,96,274,60,297,53,293,55,276,65,208,100,151,136"/>
+<area shape="rect" id="Node000003" href="$classmanostat_1_1Manostat.html#a440cb9b551597e00c96b3d788fc6d940" title="get the pressure tensor in pascal" alt="" coords="308,75,463,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="218,132,295,116,290,119,220,137"/>
+<area shape="rect" id="Node000004" href="$classmanostat_1_1Manostat.html#ac15fdce5c3c9c6e772180815a819f76e" title="get the manostat settings" alt="" coords="544,135,696,179"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="227,154,529,155,527,159,227,160"/>
+<area shape="rect" id="Node000005" href="$classmanostat_1_1StochasticRescalingManostat.html#aad7ece15659bb3cf54c50f44d5d34f30" title="Check if a specific axis is fixed." alt="" coords="275,195,496,239"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="219,177,270,190,265,191,219,183"/>
+<area shape="rect" id="Node000007" href="$namespacelinalg.html#a9b44a11e7c2d9418476b3a992d903ae2" title=" " alt="" coords="304,263,467,291"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="149,177,207,214,276,249,296,259,291,258,274,254,204,219,148,182"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="474,192,526,181,532,180,476,197"/>
+<area shape="rect" id="Node000006" href="$config_2enums_2manostat_8cpp.html#a5fd9e28e7868b07d8deb9ee7ebfc47be" title="checks if a specific axis is fixed in the given FixedAxis bitmask" alt="" coords="573,203,667,231"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="496,214,560,217,555,217,497,220"/>
+</map>

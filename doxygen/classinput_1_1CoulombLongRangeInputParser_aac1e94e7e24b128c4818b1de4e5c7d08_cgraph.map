@@ -1,0 +1,20 @@
+<map id="input::CoulombLongRangeInputParser::CoulombLongRangeInputParser" name="input::CoulombLongRangeInputParser::CoulombLongRangeInputParser">
+<area shape="rect" id="Node000001" title="Construct a new Input File Parser Coulomb Long Range:: Input File Parser Coulomb Long Range object." alt="" coords="5,75,278,119"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1CoulombLongRangeInputParser.html#a0cff899808cdee3e2d424d63b633c7b5" title="Add the &quot;long_range&quot; key to the input file parser." alt="" coords="328,5,576,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="244,71,337,53,332,55,246,77"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1CoulombLongRangeInputParser.html#aab5ddf9cf7f6d2cc4ac9878dc8af1bd6" title="Add the &quot;rf_epsilon&quot; key to the input file parser." alt="" coords="326,144,578,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="245,117,337,140,331,141,245,123"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1CoulombLongRangeInputParser.html#ae800af7d1941abbaaaef82a4a9b2c006" title="Add the &quot;wolf_param&quot; key to the input file parser." alt="" coords="339,75,564,119"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="278,94,326,96,321,98,279,100"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1InputFileParser.html#a2492a3f9414e7afca712a9e6216b460d" title="get the input registry" alt="" coords="626,77,784,122"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="537,48,579,60,615,72,610,72,577,65,536,53"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1InputRegistry.html#a738bbfc104779f6822b01848e45e5c08" title=" " alt="" coords="630,8,780,53"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="576,26,618,29,612,30,576,32"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="539,141,608,125,614,124,540,146"/>
+<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="556,141,576,130,592,114,600,98,609,81,624,63,629,62,634,60,628,67,613,84,605,100,596,117,580,134,558,146"/>
+<area shape="rect" id="Node000006" href="$namespaceinput.html#a1f945c4feefb2836a8ea8c5a59d7d2c5" title="Create a shared pointer for the given validator." alt="" coords="634,148,777,176"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="578,162,621,164,615,164,579,167"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="565,96,613,98,608,99,565,101"/>
+<area shape="poly" id="edge11_Node000007_Node000004" title=" " alt="" coords="539,71,613,54,618,53,540,77"/>
+<area shape="poly" id="edge10_Node000007_Node000006" title=" " alt="" coords="541,117,637,144,631,144,541,123"/>
+</map>

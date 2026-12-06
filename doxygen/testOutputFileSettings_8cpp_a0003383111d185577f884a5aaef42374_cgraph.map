@@ -1,5 +1,11 @@
 <map id="TEST" name="TEST">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,14,59,42"/>
-<area shape="rect" id="Node000002" href="$structTestOutputFileSettings.html#af676f04153bf413f73475d6a6f205478" title=" " alt="" coords="107,5,275,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,25,94,27,89,29,59,30"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,48,59,76"/>
+<area shape="rect" id="Node000002" href="$classOutputFileSettings.html#afa86270e809f6fe1a63f179811b1e70d" title="get the file name corresponding to the given FileInfo" alt="" coords="120,5,262,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,54,107,45,103,48,60,59"/>
+<area shape="rect" id="Node000003" href="$structTestOutputFileSettings.html#af3efdd0d69de58503680ff57504106d6" title=" " alt="" coords="107,75,275,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="59,65,94,74,89,77,59,71"/>
+<area shape="rect" id="Node000004" href="$classOutputFileSettings.html#ae1ee4c26c0e189f946f360ef801b47a8" title="replaces the default restart file name" alt="" coords="323,75,498,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="275,94,310,97,305,97,276,100"/>
+<area shape="rect" id="Node000005" href="$classDefaultFiles.html#abecf1a8f6bf1b0d1d47a45f5c93ead8c" title="Get the file extension for the given file type." alt="" coords="546,83,739,111"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="499,94,533,97,528,97,499,100"/>
 </map>

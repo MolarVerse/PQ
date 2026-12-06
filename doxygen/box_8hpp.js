@@ -2,8 +2,8 @@ var box_8hpp =
 [
     [ "molsys::BoxTag", "structmolsys_1_1BoxTag.html", null ],
     [ "molsys::Box", "classmolsys_1_1Box.html", "classmolsys_1_1Box" ],
-    [ "molsys::AngleVec", "namespacemolsys.html#a5e7111ba8fd7e4e5f16e7b80b1338359", null ],
-    [ "molsys::BoxVec", "namespacemolsys.html#ad72f4d35438857900219868e0df53d5d", null ],
+    [ "molsys::AngleVec", "namespacemolsys.html#a6554dfaacda5fe63530425d80e8cd511", null ],
+    [ "molsys::BoxVec", "namespacemolsys.html#a285d068e311c41749e9e92bb2254982b", null ],
     [ "molsys::Periodicity", "namespacemolsys.html#a1e12942fb755cfb6b01a94f468679e49", [
       [ "molsys::Periodicity::NON_PERIODIC", "namespacemolsys.html#a1e12942fb755cfb6b01a94f468679e49ab62a2126ebeba94ef1d4a0832db9f0d9", null ],
       [ "molsys::Periodicity::X", "namespacemolsys.html#a1e12942fb755cfb6b01a94f468679e49a02129bb861061d1a052c592e2dc6b383", null ],

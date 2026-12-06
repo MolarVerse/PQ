@@ -1,0 +1,7 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title="tests setting the Coulomb radius cutoff updates the whole config" alt="" coords="5,48,59,76"/>
+<area shape="rect" id="Node000002" href="$classPotentialSettings.html#a2de320360c85aa302206076052cecf94" title="get the Coulomb radius cut off" alt="" coords="127,5,316,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,55,113,46,110,50,60,60"/>
+<area shape="rect" id="Node000003" href="$classPotentialSettings.html#a5e418d19438320d17619dca5d3092dc5" title="Set the Coulomb radius cut off in the PotentialSettings class." alt="" coords="107,75,336,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="59,64,94,72,89,74,59,70"/>
+</map>

@@ -103,15 +103,17 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="vectorNear_8hpp__dep__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2tests_2include_2macros_2vectorNear_8hppdep" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2tests_2include_2macros_2vectorNear_8hppdep" id="a_2home_2runner_2work_2PQ_2PQ_2tests_2include_2macros_2vectorNear_8hppdep">
-<area shape="rect" title=" " alt="" coords="410,5,593,67"/>
+<area shape="rect" title=" " alt="" coords="532,5,714,67"/>
 <area shape="rect" href="testOrthorhombicBox_8cpp.html" title=" " alt="" coords="5,115,254,177"/>
-<area shape="poly" title=" " alt="" coords="398,67,235,117,233,112,393,69"/>
+<area shape="poly" title=" " alt="" coords="517,63,255,120,254,115,517,58"/>
 <area shape="rect" href="testTriclinicBox_8cpp.html" title=" " alt="" coords="277,115,486,177"/>
-<area shape="poly" title=" " alt="" coords="459,76,416,117,414,112,454,78"/>
+<area shape="poly" title=" " alt="" coords="544,73,450,117,448,112,538,74"/>
 <area shape="rect" href="testHybridConfigurator_8cpp.html" title=" " alt="" coords="509,115,736,177"/>
-<area shape="poly" title=" " alt="" coords="548,75,591,115,586,114,546,80"/>
-<area shape="rect" href="testSimulationBox_8cpp.html" title=" " alt="" coords="761,115,933,177"/>
-<area shape="poly" title=" " alt="" coords="608,68,763,118,757,118,607,73"/>
+<area shape="poly" title=" " alt="" coords="625,81,625,116,621,113,621,84"/>
+<area shape="rect" href="testResetKinetics_8cpp.html" title=" " alt="" coords="761,115,927,177"/>
+<area shape="poly" title=" " alt="" coords="699,72,785,115,779,114,698,77"/>
+<area shape="rect" href="testSimulationBox_8cpp.html" title=" " alt="" coords="951,115,1124,177"/>
+<area shape="poly" title=" " alt="" coords="730,60,940,112,954,119,948,118,938,118,729,65"/>
 </map>
 </div>
 </div><table class="memberdecls">
@@ -119,6 +121,8 @@ This graph shows which files directly or indirectly include this file:</div>
 Macros</h2></td></tr>
 <tr class="memitem:ad2a3cca241369aeeee3ed54e08bb2909" id="r_ad2a3cca241369aeeee3ed54e08bb2909"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad2a3cca241369aeeee3ed54e08bb2909">EXPECT_VECTOR_NEAR</a>(vector1,  vector2,  value)</td></tr>
 <tr class="memitem:a5d06f1649a188d10488ae785e190b3c4" id="r_a5d06f1649a188d10488ae785e190b3c4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d06f1649a188d10488ae785e190b3c4">ASSERT_VECTOR_NEAR</a>(vector1,  vector2)</td></tr>
+<tr class="memitem:abc7295ef6fd2cb34a99d166073c48bbb" id="r_abc7295ef6fd2cb34a99d166073c48bbb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc7295ef6fd2cb34a99d166073c48bbb">EXPECT_VELOCITIES_NEAR</a>(simulationBox,  expected,  tolerance)</td></tr>
+<tr class="memitem:ad9fced8c69621655ce8c5c388448aca3" id="r_ad9fced8c69621655ce8c5c388448aca3"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9fced8c69621655ce8c5c388448aca3">ASSERT_VELOCITIES_NEAR</a>(simulationBox,  expected,  tolerance)</td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="a5d06f1649a188d10488ae785e190b3c4" name="a5d06f1649a188d10488ae785e190b3c4"></a>
@@ -141,6 +145,34 @@ Macros</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_define" href="#ad2a3cca241369aeeee3ed54e08bb2909">EXPECT_VECTOR_NEAR</a>(vector1, vector2)</div>
 <div class="ttc" id="avectorNear_8hpp_html_ad2a3cca241369aeeee3ed54e08bb2909"><div class="ttname"><a href="#ad2a3cca241369aeeee3ed54e08bb2909">EXPECT_VECTOR_NEAR</a></div><div class="ttdeci">#define EXPECT_VECTOR_NEAR(vector1, vector2, value)</div><div class="ttdef"><b>Definition</b> vectorNear.hpp:26</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ad9fced8c69621655ce8c5c388448aca3" name="ad9fced8c69621655ce8c5c388448aca3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9fced8c69621655ce8c5c388448aca3">&#9670;&#160;</a></span>ASSERT_VELOCITIES_NEAR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ASSERT_VELOCITIES_NEAR</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>simulationBox</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>expected</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>tolerance</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_define" href="#abc7295ef6fd2cb34a99d166073c48bbb">EXPECT_VELOCITIES_NEAR</a>(simulationBox, expected, tolerance)</div>
+<div class="ttc" id="avectorNear_8hpp_html_abc7295ef6fd2cb34a99d166073c48bbb"><div class="ttname"><a href="#abc7295ef6fd2cb34a99d166073c48bbb">EXPECT_VELOCITIES_NEAR</a></div><div class="ttdeci">#define EXPECT_VELOCITIES_NEAR(simulationBox, expected, tolerance)</div><div class="ttdef"><b>Definition</b> vectorNear.hpp:34</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -170,6 +202,46 @@ Macros</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">    EXPECT_NEAR(vector1[0], vector2[0], value);     \</div>
 <div class="line">    EXPECT_NEAR(vector1[1], vector2[1], value);     \</div>
 <div class="line">    EXPECT_NEAR(vector1[2], vector2[2], value);</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="abc7295ef6fd2cb34a99d166073c48bbb" name="abc7295ef6fd2cb34a99d166073c48bbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc7295ef6fd2cb34a99d166073c48bbb">&#9670;&#160;</a></span>EXPECT_VELOCITIES_NEAR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define EXPECT_VELOCITIES_NEAR</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>simulationBox</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>expected</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>tolerance</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> actual = velocitiesOf(simulationBox);               \</div>
+<div class="line">    ASSERT_EQ(actual.size(), expected.size());                     \</div>
+<div class="line">                                                                   \</div>
+<div class="line">    for (<span class="keywordtype">size_t</span> i = 0; i &lt; actual.size(); ++i)                     \</div>
+<div class="line">    {                                                              \</div>
+<div class="line">        SCOPED_TRACE(<span class="stringliteral">&quot;atom &quot;</span> + std::to_string(i));                 \</div>
+<div class="line">        EXPECT_VECTOR_NEAR(                                        \</div>
+<div class="line">            actual[i].numerical_value_in(<a class="code hl_variable" href="units_8hpp.html#a6d38cdc227b2926d42841ed4d5c58261">angstrom</a> / <a class="code hl_variable" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a>),            \</div>
+<div class="line">            expected[i].numerical_value_in(<a class="code hl_variable" href="units_8hpp.html#a6d38cdc227b2926d42841ed4d5c58261">angstrom</a> / <a class="code hl_variable" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a>),          \</div>
+<div class="line">            tolerance.numerical_value_in(<a class="code hl_variable" href="units_8hpp.html#a6d38cdc227b2926d42841ed4d5c58261">angstrom</a> / <a class="code hl_variable" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a>)             \</div>
+<div class="line">        );                                                         \</div>
+<div class="line">    }</div>
+<div class="ttc" id="aunits_8hpp_html_a6d38cdc227b2926d42841ed4d5c58261"><div class="ttname"><a href="units_8hpp.html#a6d38cdc227b2926d42841ed4d5c58261">angstrom</a></div><div class="ttdeci">constexpr auto angstrom</div><div class="ttdef"><b>Definition</b> units.hpp:62</div></div>
+<div class="ttc" id="aunits_8hpp_html_af5e9baa83c50ab6c5a8918333580860a"><div class="ttname"><a href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a></div><div class="ttdeci">constexpr auto s</div><div class="ttdef"><b>Definition</b> units.hpp:50</div></div>
 </div><!-- fragment -->
 </div>
 </div>

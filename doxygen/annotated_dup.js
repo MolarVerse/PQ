@@ -9,6 +9,11 @@ var annotated_dup =
       [ "BoxParams", "structbenchSetup_1_1BoxParams.html", "structbenchSetup_1_1BoxParams" ]
     ] ],
     [ "cli", "namespacecli.html", [
+      [ "detail", "namespacecli_1_1detail.html", [
+        [ "JsonParam", "structcli_1_1detail_1_1JsonParam.html", "structcli_1_1detail_1_1JsonParam" ],
+        [ "ScopedStreamRedirect", "classcli_1_1detail_1_1ScopedStreamRedirect.html", "classcli_1_1detail_1_1ScopedStreamRedirect" ],
+        [ "Files", "structcli_1_1detail_1_1Files.html", "structcli_1_1detail_1_1Files" ]
+      ] ],
       [ "ExternalQMScriptInfo", "structcli_1_1ExternalQMScriptInfo.html", "structcli_1_1ExternalQMScriptInfo" ],
       [ "JsonWriter", "classcli_1_1JsonWriter.html", "classcli_1_1JsonWriter" ],
       [ "ValidationDiagnostic", "structcli_1_1ValidationDiagnostic.html", "structcli_1_1ValidationDiagnostic" ],
@@ -33,6 +38,10 @@ var annotated_dup =
       [ "MShake", "classconstraints_1_1MShake.html", "classconstraints_1_1MShake" ],
       [ "MShakeReference", "classconstraints_1_1MShakeReference.html", "classconstraints_1_1MShakeReference" ]
     ] ],
+    [ "dftbplus_periodic_stress", "namespacedftbplus__periodic__stress.html", [
+      [ "Die", "classdftbplus__periodic__stress_1_1Die.html", "classdftbplus__periodic__stress_1_1Die" ],
+      [ "FlipFlop", "classdftbplus__periodic__stress_1_1FlipFlop.html", "classdftbplus__periodic__stress_1_1FlipFlop" ]
+    ] ],
     [ "driver", "namespacedriver.html", [
       [ "Driver", "classdriver_1_1Driver.html", null ]
     ] ],
@@ -53,7 +62,8 @@ var annotated_dup =
     ] ],
     [ "exc", "namespaceexc.html", [
       [ "PQException", "classexc_1_1PQException.html", "classexc_1_1PQException" ],
-      [ "BaseException", "classexc_1_1BaseException.html", "classexc_1_1BaseException" ]
+      [ "BaseException", "classexc_1_1BaseException.html", "classexc_1_1BaseException" ],
+      [ "InternalException", "classexc_1_1InternalException.html", "classexc_1_1InternalException" ]
     ] ],
     [ "ff", "namespaceff.html", [
       [ "AngleForceField", "classff_1_1AngleForceField.html", "classff_1_1AngleForceField" ],
@@ -87,12 +97,14 @@ var annotated_dup =
         [ "JCouplingSection", "classinput_1_1parameterFile_1_1JCouplingSection.html", "classinput_1_1parameterFile_1_1JCouplingSection" ],
         [ "NonCoulombicsSection", "classinput_1_1parameterFile_1_1NonCoulombicsSection.html", "classinput_1_1parameterFile_1_1NonCoulombicsSection" ],
         [ "ParameterFileReader", "classinput_1_1parameterFile_1_1ParameterFileReader.html", "classinput_1_1parameterFile_1_1ParameterFileReader" ],
+        [ "ParamterFileProcessData", "structinput_1_1parameterFile_1_1ParamterFileProcessData.html", "structinput_1_1parameterFile_1_1ParamterFileProcessData" ],
         [ "ParameterFileSection", "classinput_1_1parameterFile_1_1ParameterFileSection.html", "classinput_1_1parameterFile_1_1ParameterFileSection" ],
         [ "TypesSection", "classinput_1_1parameterFile_1_1TypesSection.html", "classinput_1_1parameterFile_1_1TypesSection" ]
       ] ],
       [ "restartFile", "namespaceinput_1_1restartFile.html", [
         [ "AtomSection", "classinput_1_1restartFile_1_1AtomSection.html", "classinput_1_1restartFile_1_1AtomSection" ],
         [ "BoxSection", "classinput_1_1restartFile_1_1BoxSection.html", "classinput_1_1restartFile_1_1BoxSection" ],
+        [ "MetaDataSection", "classinput_1_1restartFile_1_1MetaDataSection.html", "classinput_1_1restartFile_1_1MetaDataSection" ],
         [ "NoseHooverSection", "classinput_1_1restartFile_1_1NoseHooverSection.html", "classinput_1_1restartFile_1_1NoseHooverSection" ],
         [ "RestartFileReader", "classinput_1_1restartFile_1_1RestartFileReader.html", "classinput_1_1restartFile_1_1RestartFileReader" ],
         [ "RestartFileSection", "classinput_1_1restartFile_1_1RestartFileSection.html", "classinput_1_1restartFile_1_1RestartFileSection" ],
@@ -102,6 +114,9 @@ var annotated_dup =
         [ "RingPolymerRestartFileReader", "classinput_1_1ringPolymer_1_1RingPolymerRestartFileReader.html", "classinput_1_1ringPolymer_1_1RingPolymerRestartFileReader" ]
       ] ],
       [ "topology", "namespaceinput_1_1topology.html", [
+        [ "detail", "namespaceinput_1_1topology_1_1detail.html", [
+          [ "AtomIndexLookupGuard", "classinput_1_1topology_1_1detail_1_1AtomIndexLookupGuard.html", "classinput_1_1topology_1_1detail_1_1AtomIndexLookupGuard" ]
+        ] ],
         [ "AngleSection", "classinput_1_1topology_1_1AngleSection.html", "classinput_1_1topology_1_1AngleSection" ],
         [ "BondSection", "classinput_1_1topology_1_1BondSection.html", "classinput_1_1topology_1_1BondSection" ],
         [ "DihedralSection", "classinput_1_1topology_1_1DihedralSection.html", "classinput_1_1topology_1_1DihedralSection" ],
@@ -110,6 +125,7 @@ var annotated_dup =
         [ "JCouplingSection", "classinput_1_1topology_1_1JCouplingSection.html", "classinput_1_1topology_1_1JCouplingSection" ],
         [ "ShakeSection", "classinput_1_1topology_1_1ShakeSection.html", "classinput_1_1topology_1_1ShakeSection" ],
         [ "TopologyReader", "classinput_1_1topology_1_1TopologyReader.html", "classinput_1_1topology_1_1TopologyReader" ],
+        [ "TopologyProcessData", "structinput_1_1topology_1_1TopologyProcessData.html", "structinput_1_1topology_1_1TopologyProcessData" ],
         [ "TopologySection", "classinput_1_1topology_1_1TopologySection.html", "classinput_1_1topology_1_1TopologySection" ]
       ] ],
       [ "CellListInputParser", "classinput_1_1CellListInputParser.html", "classinput_1_1CellListInputParser" ],
@@ -128,7 +144,7 @@ var annotated_dup =
       [ "Converter&lt; T &gt;", "structinput_1_1Converter_3_01T_01_4.html", null ],
       [ "Converter&lt; mstd::File &gt;", "structinput_1_1Converter_3_01mstd_1_1File_01_4.html", null ],
       [ "Converter&lt; std::string &gt;", "structinput_1_1Converter_3_01std_1_1string_01_4.html", null ],
-      [ "Converter&lt; std::unordered_map&lt; std::string, double &gt; &gt;", "structinput_1_1Converter_3_01std_1_1unordered__map_3_01std_1_1string_00_01double_01_4_01_4.html", null ],
+      [ "Converter&lt; std::unordered_map&lt; std::string, V &gt; &gt;", "structinput_1_1Converter_3_01std_1_1unordered__map_3_01std_1_1string_00_01V_01_4_01_4.html", "structinput_1_1Converter_3_01std_1_1unordered__map_3_01std_1_1string_00_01V_01_4_01_4" ],
       [ "SelectionTag", "structinput_1_1SelectionTag.html", "structinput_1_1SelectionTag" ],
       [ "Converter&lt; SelectionTag &gt;", "structinput_1_1Converter_3_01SelectionTag_01_4.html", "structinput_1_1Converter_3_01SelectionTag_01_4" ],
       [ "InputFileParser", "classinput_1_1InputFileParser.html", "classinput_1_1InputFileParser" ],
@@ -160,8 +176,13 @@ var annotated_dup =
     ] ],
     [ "intraNonBonded", "namespaceintraNonBonded.html", [
       [ "IntraNonBonded", "classintraNonBonded_1_1IntraNonBonded.html", "classintraNonBonded_1_1IntraNonBonded" ],
+      [ "IntraNonBondedPartner", "structintraNonBonded_1_1IntraNonBondedPartner.html", "structintraNonBonded_1_1IntraNonBondedPartner" ],
       [ "IntraNonBondedContainer", "classintraNonBonded_1_1IntraNonBondedContainer.html", "classintraNonBonded_1_1IntraNonBondedContainer" ],
       [ "IntraNonBondedMap", "classintraNonBonded_1_1IntraNonBondedMap.html", "classintraNonBonded_1_1IntraNonBondedMap" ]
+    ] ],
+    [ "kinetics", "namespacekinetics.html", [
+      [ "Kinetics", "classkinetics_1_1Kinetics.html", "classkinetics_1_1Kinetics" ],
+      [ "ResetKinetics", "classkinetics_1_1ResetKinetics.html", "classkinetics_1_1ResetKinetics" ]
     ] ],
     [ "linalg", "namespacelinalg.html", [
       [ "detail", "namespacelinalg_1_1detail.html", [
@@ -170,9 +191,11 @@ var annotated_dup =
         [ "BinaryResultIf", "structlinalg_1_1detail_1_1BinaryResultIf.html", null ],
         [ "BinaryResultIf&lt; true, Op, L, R &gt;", "structlinalg_1_1detail_1_1BinaryResultIf_3_01true_00_01Op_00_01L_00_01R_01_4.html", null ]
       ] ],
-      [ "Vector3D", "classlinalg_1_1Vector3D.html", "classlinalg_1_1Vector3D" ],
+      [ "InverseOfImpl", "structlinalg_1_1InverseOfImpl.html", "structlinalg_1_1InverseOfImpl" ],
+      [ "InverseOfImpl&lt; T &gt;", "structlinalg_1_1InverseOfImpl_3_01T_01_4.html", "structlinalg_1_1InverseOfImpl_3_01T_01_4" ],
       [ "Matrix", "classlinalg_1_1Matrix.html", "classlinalg_1_1Matrix" ],
-      [ "StaticMatrix3x3", "classlinalg_1_1StaticMatrix3x3.html", "classlinalg_1_1StaticMatrix3x3" ]
+      [ "StaticMatrix3x3", "classlinalg_1_1StaticMatrix3x3.html", "classlinalg_1_1StaticMatrix3x3" ],
+      [ "Vector3D", "classlinalg_1_1Vector3D.html", "classlinalg_1_1Vector3D" ]
     ] ],
     [ "manostat", "namespacemanostat.html", [
       [ "BerendsenManostat", "classmanostat_1_1BerendsenManostat.html", "classmanostat_1_1BerendsenManostat" ],
@@ -205,6 +228,7 @@ var annotated_dup =
     ] ],
     [ "mstd", "namespacemstd.html", [
       [ "EnumAliases&lt; IntegratorType &gt;", "structmstd_1_1EnumAliases_3_01IntegratorType_01_4.html", null ],
+      [ "EnumAliases&lt; JobType &gt;", "structmstd_1_1EnumAliases_3_01JobType_01_4.html", null ],
       [ "EnumAliases&lt; Isotropy &gt;", "structmstd_1_1EnumAliases_3_01Isotropy_01_4.html", null ],
       [ "EnumAliases&lt; FixedAxis &gt;", "structmstd_1_1EnumAliases_3_01FixedAxis_01_4.html", null ],
       [ "EnumAliases&lt; LearningRate &gt;", "structmstd_1_1EnumAliases_3_01LearningRate_01_4.html", null ],
@@ -215,7 +239,9 @@ var annotated_dup =
       [ "EnumNames&lt; XtbMethod &gt;", "structmstd_1_1EnumNames_3_01XtbMethod_01_4.html", null ],
       [ "EnumAliases&lt; XtbMethod &gt;", "structmstd_1_1EnumAliases_3_01XtbMethod_01_4.html", null ],
       [ "EnumNames&lt; SlakosType &gt;", "structmstd_1_1EnumNames_3_01SlakosType_01_4.html", null ],
-      [ "EnumAliases&lt; ThermostatType &gt;", "structmstd_1_1EnumAliases_3_01ThermostatType_01_4.html", null ]
+      [ "EnumAliases&lt; ThermostatType &gt;", "structmstd_1_1EnumAliases_3_01ThermostatType_01_4.html", null ],
+      [ "EnumAliases&lt; TestAliased &gt;", "structmstd_1_1EnumAliases_3_01TestAliased_01_4.html", null ],
+      [ "EnumNames&lt; TestAliased &gt;", "structmstd_1_1EnumNames_3_01TestAliased_01_4.html", null ]
     ] ],
     [ "opt", "namespaceopt.html", [
       [ "Convergence", "classopt_1_1Convergence.html", "classopt_1_1Convergence" ],
@@ -236,22 +262,39 @@ var annotated_dup =
       [ "SteepestDescent", "classopt_1_1SteepestDescent.html", "classopt_1_1SteepestDescent" ]
     ] ],
     [ "out", "namespaceout.html", [
+      [ "hdf5", "namespaceout_1_1hdf5.html", [
+        [ "Handle", "classout_1_1hdf5_1_1Handle.html", "classout_1_1hdf5_1_1Handle" ],
+        [ "Series", "classout_1_1hdf5_1_1Series.html", "classout_1_1hdf5_1_1Series" ],
+        [ "Element", "classout_1_1hdf5_1_1Element.html", "classout_1_1hdf5_1_1Element" ]
+      ] ],
+      [ "ulm", "namespaceout_1_1ulm.html", [
+        [ "Array", "structout_1_1ulm_1_1Array.html", "structout_1_1ulm_1_1Array" ],
+        [ "Writer", "classout_1_1ulm_1_1Writer.html", "classout_1_1ulm_1_1Writer" ],
+        [ "JsonObject", "classout_1_1ulm_1_1JsonObject.html", "classout_1_1ulm_1_1JsonObject" ]
+      ] ],
+      [ "AseTrajOutput", "classout_1_1AseTrajOutput.html", "classout_1_1AseTrajOutput" ],
       [ "BoxFileOutput", "classout_1_1BoxFileOutput.html", "classout_1_1BoxFileOutput" ],
+      [ "EnergyColumn", "structout_1_1EnergyColumn.html", "structout_1_1EnergyColumn" ],
+      [ "EnergyColumns", "classout_1_1EnergyColumns.html", "classout_1_1EnergyColumns" ],
       [ "EnergyOutput", "classout_1_1EnergyOutput.html", "classout_1_1EnergyOutput" ],
+      [ "ExtxyzOutput", "classout_1_1ExtxyzOutput.html", "classout_1_1ExtxyzOutput" ],
       [ "Frame", "structout_1_1Frame.html", "structout_1_1Frame" ],
+      [ "H5mdOutput", "classout_1_1H5mdOutput.html", "classout_1_1H5mdOutput" ],
       [ "InfoOutput", "classout_1_1InfoOutput.html", "classout_1_1InfoOutput" ],
       [ "LogOutput", "classout_1_1LogOutput.html", "classout_1_1LogOutput" ],
       [ "MomentumOutput", "classout_1_1MomentumOutput.html", "classout_1_1MomentumOutput" ],
       [ "OptOutput", "classout_1_1OptOutput.html", "classout_1_1OptOutput" ],
       [ "Output", "classout_1_1Output.html", "classout_1_1Output" ],
+      [ "PlainTrajectoryOutput", "classout_1_1PlainTrajectoryOutput.html", "classout_1_1PlainTrajectoryOutput" ],
       [ "RingPolymerEnergyOutput", "classout_1_1RingPolymerEnergyOutput.html", "classout_1_1RingPolymerEnergyOutput" ],
       [ "RingPolymerRestartFileOutput", "classout_1_1RingPolymerRestartFileOutput.html", "classout_1_1RingPolymerRestartFileOutput" ],
       [ "RingPolymerTrajectoryOutput", "classout_1_1RingPolymerTrajectoryOutput.html", "classout_1_1RingPolymerTrajectoryOutput" ],
       [ "RstFileOutput", "classout_1_1RstFileOutput.html", "classout_1_1RstFileOutput" ],
       [ "StdoutOutput", "classout_1_1StdoutOutput.html", "classout_1_1StdoutOutput" ],
       [ "StressOutput", "classout_1_1StressOutput.html", "classout_1_1StressOutput" ],
+      [ "TextBuffer", "classout_1_1TextBuffer.html", "classout_1_1TextBuffer" ],
       [ "TimingsOutput", "classout_1_1TimingsOutput.html", "classout_1_1TimingsOutput" ],
-      [ "TrajectoryOutput", "classout_1_1TrajectoryOutput.html", "classout_1_1TrajectoryOutput" ],
+      [ "TrajOutput", "classout_1_1TrajOutput.html", "classout_1_1TrajOutput" ],
       [ "VirialOutput", "classout_1_1VirialOutput.html", "classout_1_1VirialOutput" ]
     ] ],
     [ "physicalData", "namespacephysicalData.html", [
@@ -283,6 +326,11 @@ var annotated_dup =
       [ "Vector3DDepth", "structpq_1_1Vector3DDepth.html", null ],
       [ "Vector3DDepth&lt; linalg::Vector3D&lt; T &gt; &gt;", "structpq_1_1Vector3DDepth_3_01linalg_1_1Vector3D_3_01T_01_4_01_4.html", null ]
     ] ],
+    [ "pq_python", "namespacepq__python.html", [
+      [ "error", "namespacepq__python_1_1error.html", [
+        [ "PythonError", "structpq__python_1_1error_1_1PythonError.html", "structpq__python_1_1error_1_1PythonError" ]
+      ] ]
+    ] ],
     [ "pqviews", "namespacepqviews.html", [
       [ "detail", "namespacepqviews_1_1detail.html", [
         [ "has_difference_type", "structpqviews_1_1detail_1_1has__difference__type.html", "structpqviews_1_1detail_1_1has__difference__type" ],
@@ -298,6 +346,10 @@ var annotated_dup =
       [ "TransformView", "classpqviews_1_1TransformView.html", "classpqviews_1_1TransformView" ]
     ] ],
     [ "QM", "namespaceQM.html", [
+      [ "detail", "namespaceQM_1_1detail.html", [
+        [ "CancelState", "structQM_1_1detail_1_1CancelState.html", null ],
+        [ "ScopedCancelSignals", "classQM_1_1detail_1_1ScopedCancelSignals.html", "classQM_1_1detail_1_1ScopedCancelSignals" ]
+      ] ],
       [ "AseDftbRunner", "classQM_1_1AseDftbRunner.html", "classQM_1_1AseDftbRunner" ],
       [ "AseFennolRunner", "classQM_1_1AseFennolRunner.html", "classQM_1_1AseFennolRunner" ],
       [ "AseMaceRunner", "classQM_1_1AseMaceRunner.html", "classQM_1_1AseMaceRunner" ],
@@ -313,17 +365,8 @@ var annotated_dup =
     [ "references", "namespacereferences.html", [
       [ "ReferencesOutput", "classreferences_1_1ReferencesOutput.html", "classreferences_1_1ReferencesOutput" ]
     ] ],
-    [ "resetKinetics", "namespaceresetKinetics.html", [
-      [ "ResetKinetics", "classresetKinetics_1_1ResetKinetics.html", "classresetKinetics_1_1ResetKinetics" ]
-    ] ],
     [ "rng", "namespacerng.html", [
       [ "RandomNumberGenerator", "classrng_1_1RandomNumberGenerator.html", "classrng_1_1RandomNumberGenerator" ]
-    ] ],
-    [ "settings", "namespacesettings.html", [
-      [ "GeneralSettings", "classsettings_1_1GeneralSettings.html", null ],
-      [ "HybridSettings", "classsettings_1_1HybridSettings.html", null ],
-      [ "PotentialSettings", "classsettings_1_1PotentialSettings.html", "classsettings_1_1PotentialSettings" ],
-      [ "TimingsSettings", "classsettings_1_1TimingsSettings.html", "classsettings_1_1TimingsSettings" ]
     ] ],
     [ "setup", "namespacesetup.html", [
       [ "CellListSetup", "classsetup_1_1CellListSetup.html", "classsetup_1_1CellListSetup" ],
@@ -346,6 +389,9 @@ var annotated_dup =
     ] ],
     [ "std", null, [
       [ "formatter&lt; linalg::Vector3D&lt; T &gt; &gt;", "structstd_1_1formatter_3_01linalg_1_1Vector3D_3_01T_01_4_01_4.html", "structstd_1_1formatter_3_01linalg_1_1Vector3D_3_01T_01_4_01_4" ]
+    ] ],
+    [ "testDftbplusScript", "namespacetestDftbplusScript.html", [
+      [ "DftbplusScriptTest", "classtestDftbplusScript_1_1DftbplusScriptTest.html", "classtestDftbplusScript_1_1DftbplusScriptTest" ]
     ] ],
     [ "testOrcaScfScripts", "namespacetestOrcaScfScripts.html", [
       [ "OrcaScfScriptsTest", "classtestOrcaScfScripts_1_1OrcaScfScriptsTest.html", "classtestOrcaScfScripts_1_1OrcaScfScriptsTest" ]
@@ -377,7 +423,11 @@ var annotated_dup =
       [ "Die", "classturbomole__common_1_1Die.html", null ]
     ] ],
     [ "utilities", "namespaceutilities.html", [
-      [ "SerialWorker", "classutilities_1_1SerialWorker.html", "classutilities_1_1SerialWorker" ]
+      [ "detail", "namespaceutilities_1_1detail.html", [
+        [ "SigintRelease", "classutilities_1_1detail_1_1SigintRelease.html", "classutilities_1_1detail_1_1SigintRelease" ]
+      ] ],
+      [ "SerialWorker", "classutilities_1_1SerialWorker.html", "classutilities_1_1SerialWorker" ],
+      [ "TerminalProgressBar", "classutilities_1_1TerminalProgressBar.html", "classutilities_1_1TerminalProgressBar" ]
     ] ],
     [ "waterModel", "namespacewaterModel.html", [
       [ "InterWaterState", "structwaterModel_1_1InterWaterState.html", "structwaterModel_1_1InterWaterState" ],
@@ -412,16 +462,22 @@ var annotated_dup =
     [ "AtomTypeTag", "structAtomTypeTag.html", null ],
     [ "BondIdTag", "structBondIdTag.html", null ],
     [ "BondParams", "structBondParams.html", "structBondParams" ],
+    [ "BoxFileInfo", "structBoxFileInfo.html", "structBoxFileInfo" ],
     [ "BuckinghamParams", "structBuckinghamParams.html", "structBuckinghamParams" ],
     [ "CommandLineArgs", "classCommandLineArgs.html", "classCommandLineArgs" ],
     [ "ConstraintSettings", "classConstraintSettings.html", "classConstraintSettings" ],
+    [ "ContentFlagTest", "structContentFlagTest.html", "structContentFlagTest" ],
+    [ "ContentMeta", "structContentMeta.html", "structContentMeta" ],
     [ "ConvSettings", "classConvSettings.html", "classConvSettings" ],
     [ "ConvStrategyMeta", "structConvStrategyMeta.html", "structConvStrategyMeta" ],
     [ "CoulombLongRangeTypeMeta", "structCoulombLongRangeTypeMeta.html", "structCoulombLongRangeTypeMeta" ],
-    [ "DefaultFiles", "structDefaultFiles.html", null ],
+    [ "CoulombPotentialConfig", "structCoulombPotentialConfig.html", "structCoulombPotentialConfig" ],
+    [ "DefaultFiles", "classDefaultFiles.html", null ],
     [ "DftbSettings", "classDftbSettings.html", "classDftbSettings" ],
     [ "DihedralIdTag", "structDihedralIdTag.html", null ],
     [ "DihedralParams", "structDihedralParams.html", "structDihedralParams" ],
+    [ "EnergyLikeFileInfo", "structEnergyLikeFileInfo.html", "structEnergyLikeFileInfo" ],
+    [ "EnergyLikeFileMeta", "structEnergyLikeFileMeta.html", "structEnergyLikeFileMeta" ],
     [ "Exception", "classException.html", null ],
     [ "ExceptionTypeMeta", "structExceptionTypeMeta.html", "structExceptionTypeMeta" ],
     [ "ExtAtomTypeTag", "structExtAtomTypeTag.html", null ],
@@ -435,15 +491,26 @@ var annotated_dup =
     [ "ForceFieldSettings", "classForceFieldSettings.html", "classForceFieldSettings" ],
     [ "ForceFieldTypeMeta", "structForceFieldTypeMeta.html", "structForceFieldTypeMeta" ],
     [ "FPTypeMeta", "structFPTypeMeta.html", "structFPTypeMeta" ],
+    [ "GeneralSettings", "classGeneralSettings.html", "classGeneralSettings" ],
     [ "HessianBuilderTypeMeta", "structHessianBuilderTypeMeta.html", "structHessianBuilderTypeMeta" ],
+    [ "HessianFileInfo", "structHessianFileInfo.html", "structHessianFileInfo" ],
+    [ "HessianInfoFileInfo", "structHessianInfoFileInfo.html", "structHessianInfoFileInfo" ],
     [ "HessianSettings", "classHessianSettings.html", "classHessianSettings" ],
+    [ "HybridCenterFileInfo", "structHybridCenterFileInfo.html", "structHybridCenterFileInfo" ],
+    [ "HybridSettings", "classHybridSettings.html", "classHybridSettings" ],
     [ "InitVelocitiesMeta", "structInitVelocitiesMeta.html", "structInitVelocitiesMeta" ],
     [ "IntegratorTypeMeta", "structIntegratorTypeMeta.html", "structIntegratorTypeMeta" ],
     [ "IsotropyMeta", "structIsotropyMeta.html", "structIsotropyMeta" ],
     [ "JCouplingParams", "structJCouplingParams.html", "structJCouplingParams" ],
+    [ "JobTypeFlagTest", "structJobTypeFlagTest.html", "structJobTypeFlagTest" ],
     [ "JobTypeMeta", "structJobTypeMeta.html", "structJobTypeMeta" ],
+    [ "KeywordFuncs", "classKeywordFuncs.html", "classKeywordFuncs" ],
+    [ "KineticsSettings", "classKineticsSettings.html", "classKineticsSettings" ],
     [ "LearningRateMeta", "structLearningRateMeta.html", "structLearningRateMeta" ],
+    [ "Lifecycle", "structLifecycle.html", "structLifecycle" ],
+    [ "LifecycleStatusMeta", "structLifecycleStatusMeta.html", "structLifecycleStatusMeta" ],
     [ "LJParams", "structLJParams.html", "structLJParams" ],
+    [ "LogFileInfo", "structLogFileInfo.html", "structLogFileInfo" ],
     [ "MaceModelMeta", "structMaceModelMeta.html", "structMaceModelMeta" ],
     [ "MaceModelTypeMeta", "structMaceModelTypeMeta.html", "structMaceModelTypeMeta" ],
     [ "MaceModeMeta", "structMaceModeMeta.html", "structMaceModeMeta" ],
@@ -451,22 +518,28 @@ var annotated_dup =
     [ "ManostatSettings", "classManostatSettings.html", "classManostatSettings" ],
     [ "ManostatTypeMeta", "structManostatTypeMeta.html", "structManostatTypeMeta" ],
     [ "MolTypeTag", "structMolTypeTag.html", null ],
+    [ "MomentumFileInfo", "structMomentumFileInfo.html", "structMomentumFileInfo" ],
     [ "MorseParams", "structMorseParams.html", "structMorseParams" ],
     [ "NonCoulombTypeMeta", "structNonCoulombTypeMeta.html", "structNonCoulombTypeMeta" ],
     [ "NoseHooverSettings", "classNoseHooverSettings.html", "classNoseHooverSettings" ],
+    [ "OptimizationFileInfo", "structOptimizationFileInfo.html", "structOptimizationFileInfo" ],
     [ "OptimizerSettings", "classOptimizerSettings.html", "classOptimizerSettings" ],
     [ "OptimizerTypeMeta", "structOptimizerTypeMeta.html", "structOptimizerTypeMeta" ],
     [ "OutputFileSettings", "classOutputFileSettings.html", "classOutputFileSettings" ],
-    [ "ParameterReader", "classParameterReader.html", null ],
+    [ "PotentialSettings", "classPotentialSettings.html", "classPotentialSettings" ],
+    [ "PotentialSettingsUtils", "structPotentialSettingsUtils.html", null ],
     [ "QMChargesMeta", "structQMChargesMeta.html", "structQMChargesMeta" ],
     [ "QMForceDistMeta", "structQMForceDistMeta.html", "structQMForceDistMeta" ],
     [ "QMMethodMeta", "structQMMethodMeta.html", "structQMMethodMeta" ],
     [ "QMMMEnergiesTest", "classQMMMEnergiesTest.html", null ],
     [ "QMSettings", "classQMSettings.html", "classQMSettings" ],
     [ "QMWriterTest", "classQMWriterTest.html", "classQMWriterTest" ],
+    [ "ReferenceFileInfo", "structReferenceFileInfo.html", "structReferenceFileInfo" ],
     [ "ReferenceFiles", "structReferenceFiles.html", null ],
     [ "ReferenceSettings", "classReferenceSettings.html", "classReferenceSettings" ],
     [ "ResetKineticsSettings", "classResetKineticsSettings.html", "classResetKineticsSettings" ],
+    [ "RestartFileInfo", "structRestartFileInfo.html", "structRestartFileInfo" ],
+    [ "RestartFileMetaDataMeta", "structRestartFileMetaDataMeta.html", "structRestartFileMetaDataMeta" ],
     [ "RigidWaterGeometry", "structRigidWaterGeometry.html", "structRigidWaterGeometry" ],
     [ "RingPolymerSettings", "classRingPolymerSettings.html", "classRingPolymerSettings" ],
     [ "Runner", "classRunner.html", null ],
@@ -479,6 +552,8 @@ var annotated_dup =
     [ "Singleton", "classSingleton.html", "classSingleton" ],
     [ "SlakosTypeMeta", "structSlakosTypeMeta.html", "structSlakosTypeMeta" ],
     [ "SmoothingMethodMeta", "structSmoothingMethodMeta.html", "structSmoothingMethodMeta" ],
+    [ "StressFileInfo", "structStressFileInfo.html", "structStressFileInfo" ],
+    [ "TempDirTest", "classTempDirTest.html", "classTempDirTest" ],
     [ "TestableAnisotropicBerendsenManostat", "classTestableAnisotropicBerendsenManostat.html", "classTestableAnisotropicBerendsenManostat" ],
     [ "TestableAnisotropicStochasticRescalingManostat", "classTestableAnisotropicStochasticRescalingManostat.html", "classTestableAnisotropicStochasticRescalingManostat" ],
     [ "TestableBerendsenManostat", "classTestableBerendsenManostat.html", "classTestableBerendsenManostat" ],
@@ -488,6 +563,7 @@ var annotated_dup =
     [ "TestableSemiIsotropicStochasticRescalingManostat", "classTestableSemiIsotropicStochasticRescalingManostat.html", "classTestableSemiIsotropicStochasticRescalingManostat" ],
     [ "TestableSimSpaceScalingManostat", "classTestableSimSpaceScalingManostat.html", null ],
     [ "TestableStochasticRescalingManostat", "classTestableStochasticRescalingManostat.html", "classTestableStochasticRescalingManostat" ],
+    [ "TestAliasedMeta", "structTestAliasedMeta.html", "structTestAliasedMeta" ],
     [ "TestAngleForceField", "classTestAngleForceField.html", null ],
     [ "TestAtomSection", "classTestAtomSection.html", "classTestAtomSection" ],
     [ "TestBondConstraint", "classTestBondConstraint.html", "classTestBondConstraint" ],
@@ -507,12 +583,13 @@ var annotated_dup =
     [ "TestInputValidation", "classTestInputValidation.html", "classTestInputValidation" ],
     [ "TestIntegrator", "classTestIntegrator.html", "classTestIntegrator" ],
     [ "TestIntraNonBonded", "classTestIntraNonBonded.html", null ],
-    [ "TestIntraNonBondedMap", "classTestIntraNonBondedMap.html", null ],
+    [ "TestIntraNonBondedMap", "classTestIntraNonBondedMap.html", "classTestIntraNonBondedMap" ],
     [ "TestIntraNonBondedReader", "classTestIntraNonBondedReader.html", "classTestIntraNonBondedReader" ],
     [ "TestJobTypeMeta", "structTestJobTypeMeta.html", "structTestJobTypeMeta" ],
     [ "TestLJPairUtils", "structTestLJPairUtils.html", null ],
     [ "TestLogOutput", "classTestLogOutput.html", "classTestLogOutput" ],
     [ "TestManostat", "classTestManostat.html", "classTestManostat" ],
+    [ "TestMetaDataSection", "classTestMetaDataSection.html", "classTestMetaDataSection" ],
     [ "TestMoldescriptorReader", "classTestMoldescriptorReader.html", "classTestMoldescriptorReader" ],
     [ "TestMolecule", "classTestMolecule.html", "classTestMolecule" ],
     [ "TestMorsePairUtils", "structTestMorsePairUtils.html", null ],
@@ -531,6 +608,7 @@ var annotated_dup =
     [ "TestRingPolymerEnergyOutput", "classTestRingPolymerEnergyOutput.html", null ],
     [ "TestRingPolymerEngineOutputGating", "classTestRingPolymerEngineOutputGating.html", "classTestRingPolymerEngineOutputGating" ],
     [ "TestRingPolymerRestartFileOutput", "classTestRingPolymerRestartFileOutput.html", "classTestRingPolymerRestartFileOutput" ],
+    [ "TestRingPolymerRestartFileReader", "classTestRingPolymerRestartFileReader.html", "classTestRingPolymerRestartFileReader" ],
     [ "TestRingPolymerTrajectoryOutput", "classTestRingPolymerTrajectoryOutput.html", "classTestRingPolymerTrajectoryOutput" ],
     [ "TestRstFileOutput", "classTestRstFileOutput.html", "classTestRstFileOutput" ],
     [ "TestRstFileReader", "classTestRstFileReader.html", "classTestRstFileReader" ],
@@ -546,10 +624,16 @@ var annotated_dup =
     [ "TestTrajectoryOutput", "classTestTrajectoryOutput.html", "classTestTrajectoryOutput" ],
     [ "TestTriclinicBox", "structTestTriclinicBox.html", null ],
     [ "TestVirial", "classTestVirial.html", "classTestVirial" ],
+    [ "TestZeroVelocityWarning", "classTestZeroVelocityWarning.html", "classTestZeroVelocityWarning" ],
     [ "ThermostatSettings", "classThermostatSettings.html", "classThermostatSettings" ],
     [ "ThermostatTypeMeta", "structThermostatTypeMeta.html", "structThermostatTypeMeta" ],
     [ "TimerIdMeta", "structTimerIdMeta.html", "structTimerIdMeta" ],
+    [ "TimingsFileInfo", "structTimingsFileInfo.html", "structTimingsFileInfo" ],
+    [ "TimingsSettings", "classTimingsSettings.html", "classTimingsSettings" ],
+    [ "TrajectoryFormatMeta", "structTrajectoryFormatMeta.html", "structTrajectoryFormatMeta" ],
+    [ "TrajFileInfo", "structTrajFileInfo.html", "structTrajFileInfo" ],
     [ "VdwTypeTag", "structVdwTypeTag.html", null ],
+    [ "VirialFileInfo", "structVirialFileInfo.html", "structVirialFileInfo" ],
     [ "VirialTypeMeta", "structVirialTypeMeta.html", "structVirialTypeMeta" ],
     [ "WaterInterModelMeta", "structWaterInterModelMeta.html", "structWaterInterModelMeta" ],
     [ "WaterIntraModelMeta", "structWaterIntraModelMeta.html", "structWaterIntraModelMeta" ],

@@ -1,0 +1,5 @@
+<map id="input::InputRegistry::describeAll" name="input::InputRegistry::describeAll">
+<area shape="rect" id="Node000001" title="Provides a full inventory of every registered key in this registry, e.g. for a startup configuration ..." alt="" coords="5,5,155,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputRegistry.html#aa29d9117c8a05a87c429a470d797ba25" title="the names of all keys, aliases and deprecated keys" alt="" coords="203,5,352,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,25,190,27,185,28,155,30"/>
+</map>

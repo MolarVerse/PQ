@@ -1,6 +1,6 @@
 var classinput_1_1HybridInputParser =
 [
-    [ "HybridInputParser", "classinput_1_1HybridInputParser.html#a08ca76aeab76fddd1d987642f14fadbc", null ],
+    [ "HybridInputParser", "classinput_1_1HybridInputParser.html#aefcc86fb134075ac89699fe69d599e01", null ],
     [ "addCoreRadiusKey", "classinput_1_1HybridInputParser.html#a84e4d08ea15ed16be94bcff51ffaf50d", null ],
     [ "addForcedCoreListKey", "classinput_1_1HybridInputParser.html#aa997896200f643737fde1d6ba58ee267", null ],
     [ "addForcedLayerListKey", "classinput_1_1HybridInputParser.html#a5a9f0c59f14e9d6f29e33b3bfbec1df5", null ],
@@ -11,5 +11,6 @@ var classinput_1_1HybridInputParser =
     [ "addQMForceDistributionKey", "classinput_1_1HybridInputParser.html#a51569b09b47f9777d4ff850284996313", null ],
     [ "addSmoothingMethodKey", "classinput_1_1HybridInputParser.html#ab739e591ebf6ea4f9c0503210b30ab3d", null ],
     [ "addSmoothingRegionThicknessKey", "classinput_1_1HybridInputParser.html#ac6a8fac13599a8c0d93773d4510c8d37", null ],
-    [ "addUseQMChargesKey", "classinput_1_1HybridInputParser.html#a58630873a420ff510777f47d4d9d9db0", null ]
+    [ "addUseQMChargesKey", "classinput_1_1HybridInputParser.html#a58630873a420ff510777f47d4d9d9db0", null ],
+    [ "_hybridSettings", "classinput_1_1HybridInputParser.html#a1fbdd18846cbe0e42acb63a7ad84afa0", null ]
 ];

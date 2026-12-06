@@ -1,0 +1,5 @@
+<map id="molsys::SimulationBox::getNumberOfActiveAtoms" name="molsys::SimulationBox::getNumberOfActiveAtoms">
+<area shape="rect" id="Node000001" title="Get the number of QM atoms." alt="" coords="5,5,206,50"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBoxView.html#aeeb435a9ab0168771cd3bf0080a310af" title=" " alt="" coords="254,5,512,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,25,241,27,235,28,206,30"/>
+</map>

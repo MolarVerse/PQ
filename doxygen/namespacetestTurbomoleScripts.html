@@ -106,15 +106,21 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:a2e7c96a5668f3a33ecb089e39b68b2a8" id="r_a2e7c96a5668f3a33ecb089e39b68b2a8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e7c96a5668f3a33ecb089e39b68b2a8">SCRIPTS</a> = Path(sys.argv.pop(1)).resolve()</td></tr>
+<tr class="memitem:acd80b05ba8829a8f42ff7ee81e55bf7d" id="r_acd80b05ba8829a8f42ff7ee81e55bf7d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd80b05ba8829a8f42ff7ee81e55bf7d">REFERENCE</a> = json.loads(Path(sys.argv.pop(1)).read_text())</td></tr>
 <tr class="memitem:a5e45e424789cd48ac4dc73ea53785612" id="r_a5e45e424789cd48ac4dc73ea53785612"><td class="memItemLeft" align="right" valign="top">str&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e45e424789cd48ac4dc73ea53785612">COMMON</a></td></tr>
 <tr class="memitem:ac1ac8e5964ce9daac0dcf465ea723689" id="r_ac1ac8e5964ce9daac0dcf465ea723689"><td class="memItemLeft" align="right" valign="top">dict&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1ac8e5964ce9daac0dcf465ea723689">FAKE</a></td></tr>
 <tr class="memitem:a67ddc812c9a6cf097c4df2d7d2913861" id="r_a67ddc812c9a6cf097c4df2d7d2913861"><td class="memItemLeft" align="right" valign="top">tuple&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67ddc812c9a6cf097c4df2d7d2913861">PAIRS</a></td></tr>
-<tr class="memitem:abe233e15ea6f731700bae8be74da7d58" id="r_abe233e15ea6f731700bae8be74da7d58"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe233e15ea6f731700bae8be74da7d58">SCF_SCRIPTS</a> = [<a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> for pair in <a class="el" href="#a67ddc812c9a6cf097c4df2d7d2913861">PAIRS</a>[:2] for <a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> in pair]</td></tr>
-<tr class="memitem:ae71723d2911bc93c86b341261b753b62" id="r_ae71723d2911bc93c86b341261b753b62"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae71723d2911bc93c86b341261b753b62">ALL_SCRIPTS</a> = [<a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> for pair in <a class="el" href="#a67ddc812c9a6cf097c4df2d7d2913861">PAIRS</a> for <a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> in pair]</td></tr>
+<tr class="memitem:a6080522dbe54971bc1e09cf59045787c" id="r_a6080522dbe54971bc1e09cf59045787c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6080522dbe54971bc1e09cf59045787c">HAS_PERL</a> = shutil.which(&quot;perl&quot;) is not None</td></tr>
+<tr class="memitem:abe233e15ea6f731700bae8be74da7d58" id="r_abe233e15ea6f731700bae8be74da7d58"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe233e15ea6f731700bae8be74da7d58">SCF_SCRIPTS</a> = [<a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> for pair in <a class="el" href="#a67ddc812c9a6cf097c4df2d7d2913861">PAIRS</a>[:2] for <a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> in pair if <a class="el" href="#a6080522dbe54971bc1e09cf59045787c">HAS_PERL</a> or s.endswith(&quot;.py&quot;)]</td></tr>
+<tr class="memitem:ae71723d2911bc93c86b341261b753b62" id="r_ae71723d2911bc93c86b341261b753b62"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae71723d2911bc93c86b341261b753b62">ALL_SCRIPTS</a> = [<a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> for pair in <a class="el" href="#a67ddc812c9a6cf097c4df2d7d2913861">PAIRS</a> for <a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> in pair if <a class="el" href="#a6080522dbe54971bc1e09cf59045787c">HAS_PERL</a> or s.endswith(&quot;.py&quot;)]</td></tr>
 <tr class="memitem:a85d02a1e2db514b8e57072933ca7e10d" id="r_a85d02a1e2db514b8e57072933ca7e10d"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85d02a1e2db514b8e57072933ca7e10d">GRADIENT</a> = [[0.01, 0.0, 0.02], [-0.005, 0.0, -0.01], [-0.005, 0.0, -0.01]]</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><pre class="fragment">Run the Perl and Python Turbomole drivers against a fake Turbomole; usage: &lt;scripts dir&gt;.</pre> </div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<div class="textblock"><pre class="fragment">Run the Turbomole drivers against a fake Turbomole; usage: &lt;scripts dir&gt; &lt;perl_reference.json&gt;.
+
+The Perl drivers run only where perl is found; the Python drivers are always
+checked against the recorded Perl outputs.
+</pre> </div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="ae71723d2911bc93c86b341261b753b62" name="ae71723d2911bc93c86b341261b753b62"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae71723d2911bc93c86b341261b753b62">&#9670;&#160;</a></span>ALL_SCRIPTS</h2>
 
@@ -122,7 +128,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">list testTurbomoleScripts.ALL_SCRIPTS = [<a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> for pair in <a class="el" href="#a67ddc812c9a6cf097c4df2d7d2913861">PAIRS</a> for <a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> in pair]</td>
+          <td class="memname">list testTurbomoleScripts.ALL_SCRIPTS = [<a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> for pair in <a class="el" href="#a67ddc812c9a6cf097c4df2d7d2913861">PAIRS</a> for <a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> in pair if <a class="el" href="#a6080522dbe54971bc1e09cf59045787c">HAS_PERL</a> or s.endswith(&quot;.py&quot;)]</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -202,6 +208,20 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a6080522dbe54971bc1e09cf59045787c" name="a6080522dbe54971bc1e09cf59045787c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6080522dbe54971bc1e09cf59045787c">&#9670;&#160;</a></span>HAS_PERL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">testTurbomoleScripts.HAS_PERL = shutil.which(&quot;perl&quot;) is not None</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a67ddc812c9a6cf097c4df2d7d2913861" name="a67ddc812c9a6cf097c4df2d7d2913861"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a67ddc812c9a6cf097c4df2d7d2913861">&#9670;&#160;</a></span>PAIRS</h2>
 
@@ -219,6 +239,20 @@ Variables</h2></td></tr>
 </div><!-- fragment -->
 </div>
 </div>
+<a id="acd80b05ba8829a8f42ff7ee81e55bf7d" name="acd80b05ba8829a8f42ff7ee81e55bf7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd80b05ba8829a8f42ff7ee81e55bf7d">&#9670;&#160;</a></span>REFERENCE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">testTurbomoleScripts.REFERENCE = json.loads(Path(sys.argv.pop(1)).read_text())</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="abe233e15ea6f731700bae8be74da7d58" name="abe233e15ea6f731700bae8be74da7d58"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abe233e15ea6f731700bae8be74da7d58">&#9670;&#160;</a></span>SCF_SCRIPTS</h2>
 
@@ -226,7 +260,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">list testTurbomoleScripts.SCF_SCRIPTS = [<a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> for pair in <a class="el" href="#a67ddc812c9a6cf097c4df2d7d2913861">PAIRS</a>[:2] for <a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> in pair]</td>
+          <td class="memname">list testTurbomoleScripts.SCF_SCRIPTS = [<a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> for pair in <a class="el" href="#a67ddc812c9a6cf097c4df2d7d2913861">PAIRS</a>[:2] for <a class="el" href="units_8hpp.html#af5e9baa83c50ab6c5a8918333580860a">s</a> in pair if <a class="el" href="#a6080522dbe54971bc1e09cf59045787c">HAS_PERL</a> or s.endswith(&quot;.py&quot;)]</td>
         </tr>
       </table>
 </div><div class="memdoc">

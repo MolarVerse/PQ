@@ -1,0 +1,7 @@
+<map id="rng::RandomNumberGenerator::RandomNumberGenerator" name="rng::RandomNumberGenerator::RandomNumberGenerator">
+<area shape="rect" id="Node000001" title="constructor" alt="" coords="5,28,227,72"/>
+<area shape="rect" id="Node000002" href="$classGeneralSettings.html#aaf5b59d76af742b7972ce4eeb2d5966d" title="get the random seed value" alt="" coords="275,5,515,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="227,35,262,34,257,35,228,40"/>
+<area shape="rect" id="Node000003" href="$classGeneralSettings.html#a2f3e46cc8ba04c22b2de8c9bd65a0d19" title="get if the random seed value has been set" alt="" coords="296,57,494,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="227,59,283,67,277,67,227,64"/>
+</map>

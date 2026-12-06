@@ -1,86 +1,33 @@
 <map id="TEST_F" name="TEST_F">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,395,74,423"/>
-<area shape="rect" id="Node000002" href="$classsettings_1_1TimingsSettings.html#aed2daadb87a2ea5629e6b836e70307a7" title="Set the time step." alt="" coords="122,352,308,397"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,400,108,394,104,398,76,404"/>
-<area shape="rect" id="Node000003" href="$classsetup_1_1ThermostatSetup.html#ab32f25ad3fbb9f01454ce6d895ad6743" title="setup thermostat" alt="" coords="126,421,304,466"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="73,413,113,421,109,425,76,418"/>
-<area shape="rect" id="Node000004" href="$classsetup_1_1ThermostatSetup.html#a6675307cc5568549cc5e6df267ea939a" title="setup berendsen thermostat" alt="" coords="647,5,857,50"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="292,419,306,407,323,381,331,356,333,331,331,306,329,280,330,254,337,226,354,198,382,167,413,141,448,117,484,97,560,66,634,46,630,50,561,71,487,102,451,122,416,145,385,171,358,201,342,228,335,254,334,280,336,305,338,331,336,357,328,384,310,411,297,422"/>
-<area shape="rect" id="Node000007" href="$classsetup_1_1ThermostatSetup.html#af02b5595c3d273843fa296dee2045d50" title="setup langevin thermostat" alt="" coords="652,144,852,189"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="280,419,307,407,357,379,398,352,463,300,530,250,572,224,623,199,643,193,639,196,625,203,574,229,533,254,467,304,401,356,360,383,309,411,284,423"/>
-<area shape="rect" id="Node000009" href="$classsetup_1_1ThermostatSetup.html#ab752043b07334b29a5c5cdcf0677ee51" title="setup nose hoover thermostat" alt="" coords="356,545,576,590"/>
-<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="261,464,408,537,403,539,262,469"/>
-<area shape="rect" id="Node000010" href="$classsetup_1_1ThermostatSetup.html#a1c42969c434c72b24663a81503ede658" title="keeps target and end temperature synchronized" alt="" coords="372,920,560,965"/>
-<area shape="poly" id="edge11_Node000003_Node000010" title=" " alt="" coords="228,464,358,733,448,906,443,906,354,736,226,469"/>
-<area shape="rect" id="Node000019" href="$classsetup_1_1ThermostatSetup.html#aa99f59b269999fc808bfa602c4263f94" title="setup temperature ramp" alt="" coords="659,781,845,826"/>
-<area shape="poly" id="edge21_Node000003_Node000019" title=" " alt="" coords="233,464,287,529,321,566,358,600,427,657,484,696,544,730,625,767,647,777,642,777,623,771,542,734,481,701,423,661,354,604,317,570,283,533,233,469"/>
-<area shape="rect" id="Node000026" href="$classsetup_1_1ThermostatSetup.html#a8d5a48f60e0f30dc845ccdb4a15b7df5" title="setup velocity rescaling thermostat" alt="" coords="624,75,880,119"/>
-<area shape="poly" id="edge30_Node000003_Node000026" title=" " alt="" coords="291,419,306,407,318,392,325,378,331,348,336,317,342,300,354,283,386,249,416,222,445,202,475,187,541,161,623,129,644,123,640,127,625,134,542,166,477,191,448,207,420,227,390,253,358,287,347,303,341,318,336,349,330,379,323,395,310,411,295,422"/>
-<area shape="rect" id="Node000027" href="$classsetup_1_1ThermostatSetup.html#a76610396856794c4ad78ed4b78ddd338" title=" " alt="" coords="378,421,555,466"/>
-<area shape="poly" id="edge33_Node000003_Node000027" title=" " alt="" coords="302,441,364,442,360,445,305,446"/>
-<area shape="rect" id="Node000005" href="$classThermostatSettings.html#aaccf4e57a8900531a2baafe83c867946" title="get the relaxation time" alt="" coords="970,109,1123,154"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="842,48,881,60,984,102,979,103,879,65,843,53"/>
-<area shape="rect" id="Node000006" href="$classThermostatSettings.html#acbcccfae7bfebf7416bc00d7665d6670" title="get the target temperature" alt="" coords="960,352,1132,397"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="857,43,882,60,901,86,911,112,914,137,913,161,912,213,917,240,930,269,961,308,999,342,994,343,958,312,925,272,912,242,906,213,907,161,908,137,905,113,896,89,878,64,858,48"/>
-<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="852,183,881,199,899,215,908,232,916,249,930,269,968,307,1007,342,1001,342,964,311,926,272,912,252,903,235,894,219,878,203,853,189"/>
-<area shape="rect" id="Node000008" href="$classThermostatSettings.html#a226e768a6ba0731e3504c4307782d31c" title="get the friction" alt="" coords="972,213,1121,258"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="849,187,959,214,954,216,851,192"/>
-<area shape="poly" id="edge10_Node000009_Node000006" title=" " alt="" coords="576,581,647,585,725,582,804,570,842,560,878,545,924,517,964,481,996,443,1022,411,1025,408,1001,446,967,485,927,522,881,550,844,565,805,575,725,588,647,590,578,586"/>
-<area shape="poly" id="edge13_Node000010_Node000006" title=" " alt="" coords="475,918,495,873,527,814,570,752,595,723,623,698,657,673,689,658,750,642,811,628,843,614,878,591,925,548,965,499,999,450,1024,412,1028,408,1003,453,970,502,929,551,881,595,846,618,813,633,752,648,691,663,660,678,626,702,599,727,574,756,532,817,500,875,479,921"/>
-<area shape="rect" id="Node000011" href="$classThermostatSettings.html#a101dccef52e96a91234478ddf7d7669b" title="get the end temperature" alt="" coords="674,989,830,1034"/>
-<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="560,962,661,989,656,989,560,968"/>
-<area shape="rect" id="Node000012" href="$classThermostatSettings.html#a6d8d9de585ab81e5c2332daaa77e019b" title="is the end temperature set" alt="" coords="668,851,836,895"/>
-<area shape="poly" id="edge14_Node000010_Node000012" title=" " alt="" coords="559,917,656,896,651,898,561,922"/>
-<area shape="rect" id="Node000013" href="$classThermostatSettings.html#a52155c71c089e27c72adb4884bebb1ef" title="is the temperature set" alt="" coords="677,920,827,965"/>
-<area shape="poly" id="edge15_Node000010_Node000013" title=" " alt="" coords="560,940,665,942,659,943,561,945"/>
-<area shape="rect" id="Node000014" href="$classThermostatSettings.html#a732d642850a0fe9a9dcad32ea3a3b912" title="set the end temperature" alt="" coords="674,1128,830,1173"/>
-<area shape="poly" id="edge16_Node000010_Node000014" title=" " alt="" coords="483,963,540,1038,580,1079,626,1113,662,1133,657,1132,623,1118,577,1083,536,1041,481,968"/>
-<area shape="rect" id="Node000016" href="$classThermostatSettings.html#aec3f6c4bb78bbb8e79b9eff31ae4fa3b" title="set the target temperature" alt="" coords="666,1059,838,1103"/>
-<area shape="poly" id="edge18_Node000010_Node000016" title=" " alt="" coords="496,963,555,1004,625,1044,654,1057,649,1057,623,1049,552,1009,495,968"/>
-<area shape="rect" id="Node000015" href="$classThermostatSettings.html#a072b5a7c22b0510991ff135d8f7094e6" title="set the end temperature set" alt="" coords="958,1128,1134,1173"/>
-<area shape="poly" id="edge17_Node000014_Node000015" title=" " alt="" coords="830,1148,945,1150,940,1150,830,1153"/>
-<area shape="rect" id="Node000017" href="$classThermostatSettings.html#a5a27ed9921c19f86ec7c5ccead775550" title="set the actual target temperature" alt="" coords="940,989,1152,1034"/>
-<area shape="poly" id="edge19_Node000016_Node000017" title=" " alt="" coords="838,1058,931,1039,936,1038,839,1063"/>
-<area shape="rect" id="Node000018" href="$classThermostatSettings.html#a86ffc12bd69e8731d80593133a048c02" title="set the temperature set" alt="" coords="970,1059,1122,1103"/>
-<area shape="poly" id="edge20_Node000016_Node000018" title=" " alt="" coords="838,1078,958,1081,952,1081,838,1084"/>
-<area shape="poly" id="edge24_Node000019_Node000006" title=" " alt="" coords="844,789,862,780,878,767,898,741,908,716,912,692,912,666,911,612,915,581,925,548,945,508,968,470,1014,411,1018,407,972,473,950,511,930,550,920,582,916,612,917,666,917,692,913,718,902,744,882,771,865,784,846,794"/>
-<area shape="poly" id="edge28_Node000019_Node000017" title=" " alt="" coords="845,815,865,824,882,836,896,854,903,872,906,907,910,942,916,959,930,975,934,981,929,980,926,979,912,961,904,943,901,908,898,873,891,857,878,840,862,829,845,820"/>
-<area shape="rect" id="Node000020" href="$classsettings_1_1TimingsSettings.html#a58a13b00fa1ceae44281aed2a416e959" title="get the number of steps" alt="" coords="953,920,1140,965"/>
-<area shape="poly" id="edge22_Node000019_Node000020" title=" " alt="" coords="845,818,881,836,898,854,906,872,914,889,929,906,942,916,937,915,926,910,909,892,901,874,894,857,878,840,845,823"/>
-<area shape="rect" id="Node000021" href="$classThermostatSettings.html#adff95767d20992cd2d869b60cdf0575b" title="get the start temperature" alt="" coords="965,781,1128,826"/>
-<area shape="poly" id="edge23_Node000019_Node000021" title=" " alt="" coords="845,801,952,803,947,804,846,806"/>
-<area shape="rect" id="Node000022" href="$classThermostatSettings.html#ab2faf34eec064f60c5a62f0443404ca2" title="get the temperature ramp frequency" alt="" coords="928,643,1165,687"/>
-<area shape="poly" id="edge25_Node000019_Node000022" title=" " alt="" coords="844,784,878,767,894,751,901,733,909,715,926,698,932,697,937,694,929,702,914,718,906,736,898,754,881,771,846,789"/>
-<area shape="rect" id="Node000023" href="$classThermostatSettings.html#a2e92c3fef47e185475a06517d9b86ca7" title="get the temperature ramp steps" alt="" coords="943,712,1150,757"/>
-<area shape="poly" id="edge26_Node000019_Node000023" title=" " alt="" coords="844,779,936,760,931,762,846,784"/>
-<area shape="rect" id="Node000024" href="$classThermostatSettings.html#a4dfed947e15455768b7a9a15e7785b4e" title="is the start temperature set" alt="" coords="959,561,1134,606"/>
-<area shape="poly" id="edge27_Node000019_Node000024" title=" " alt="" coords="844,788,862,779,878,767,891,751,898,734,902,700,905,665,912,647,926,628,946,615,950,612,930,632,917,649,910,666,907,701,903,736,896,754,882,771,865,783,846,792"/>
-<area shape="rect" id="Node000025" href="$classThermostatSettings.html#aca9b9b2eb48b73d0638c45b242decd59" title="set the temperature ramp steps" alt="" coords="944,851,1149,895"/>
-<area shape="poly" id="edge29_Node000019_Node000025" title=" " alt="" coords="845,823,937,846,931,847,845,828"/>
-<area shape="poly" id="edge31_Node000026_Node000005" title=" " alt="" coords="879,110,957,120,952,122,881,115"/>
-<area shape="poly" id="edge32_Node000026_Node000006" title=" " alt="" coords="864,117,881,130,896,147,905,164,911,197,914,232,920,250,930,269,963,308,1001,342,996,343,959,312,925,272,915,252,909,233,905,198,900,165,892,150,878,134,864,122"/>
-<area shape="poly" id="edge34_Node000027_Node000024" title=" " alt="" coords="493,464,552,508,588,529,625,545,707,567,791,580,872,585,946,588,941,590,871,591,790,585,705,572,623,550,585,533,549,512,493,469"/>
-<area shape="rect" id="Node000028" href="$structThermostatTypeMeta.html#aae44edb025175e03030900672c4ed3ac" title=" " alt="" coords="672,491,832,535"/>
-<area shape="poly" id="edge35_Node000027_Node000028" title=" " alt="" coords="555,463,660,489,655,491,556,468"/>
-<area shape="rect" id="Node000029" href="$classsetup_1_1ThermostatSetup.html#aa0a206bad8d043e9225e0d4b9f7e4665" title="write berendsen thermostat info" alt="" coords="663,283,841,327"/>
-<area shape="poly" id="edge36_Node000027_Node000029" title=" " alt="" coords="494,419,552,377,623,337,651,328,647,332,625,342,555,382,498,423"/>
-<area shape="rect" id="Node000030" href="$classsetup_1_1ThermostatSetup.html#aa17305f055f21262994bb9a955601734" title="write langevin thermostat info" alt="" coords="663,352,841,397"/>
-<area shape="poly" id="edge39_Node000027_Node000030" title=" " alt="" coords="554,420,650,398,646,401,557,425"/>
-<area shape="rect" id="Node000031" href="$classsetup_1_1ThermostatSetup.html#a61eb1fcd350d883b80a06dc444ceb756" title="write nose hoover thermostat info" alt="" coords="663,421,841,466"/>
-<area shape="poly" id="edge42_Node000027_Node000031" title=" " alt="" coords="554,441,650,442,645,445,556,446"/>
-<area shape="rect" id="Node000032" href="$classsetup_1_1ThermostatSetup.html#a7e85fcedf9bebda39c21dad8c9565392" title="write temperature ramp info" alt="" coords="648,712,856,757"/>
-<area shape="poly" id="edge44_Node000027_Node000032" title=" " alt="" coords="498,464,538,495,578,531,603,560,626,590,723,700,717,700,622,593,599,563,574,535,535,499,499,469"/>
-<area shape="rect" id="Node000033" href="$classsetup_1_1ThermostatSetup.html#a94eca0ff1983d8fde4b2ca028df21682" title="write velocity rescaling thermostat info" alt="" coords="651,213,853,258"/>
-<area shape="poly" id="edge49_Node000027_Node000033" title=" " alt="" coords="480,419,536,345,577,303,623,268,639,262,635,265,626,273,580,307,540,348,484,422"/>
-<area shape="poly" id="edge37_Node000029_Node000005" title=" " alt="" coords="840,287,878,268,894,252,902,236,911,218,926,199,953,177,985,160,981,163,956,182,930,203,915,221,907,238,898,256,881,273,843,292"/>
-<area shape="poly" id="edge38_Node000029_Node000006" title=" " alt="" coords="841,323,948,350,943,351,842,329"/>
-<area shape="poly" id="edge41_Node000030_Node000006" title=" " alt="" coords="840,372,947,373,942,375,842,377"/>
-<area shape="poly" id="edge40_Node000030_Node000008" title=" " alt="" coords="840,352,879,337,944,302,1005,265,1001,269,947,307,881,342,843,356"/>
-<area shape="poly" id="edge43_Node000031_Node000006" title=" " alt="" coords="840,420,947,397,943,399,842,425"/>
-<area shape="poly" id="edge46_Node000032_Node000006" title=" " alt="" coords="852,709,878,691,892,674,901,658,908,625,912,590,925,548,970,471,1016,411,1020,407,975,474,930,550,917,591,913,626,906,660,896,677,881,695,855,714"/>
-<area shape="poly" id="edge45_Node000032_Node000021" title=" " alt="" coords="850,755,952,781,947,781,850,760"/>
-<area shape="poly" id="edge47_Node000032_Node000022" title=" " alt="" coords="849,709,936,690,931,692,851,714"/>
-<area shape="poly" id="edge48_Node000032_Node000023" title=" " alt="" coords="856,732,930,734,925,735,857,737"/>
-<area shape="poly" id="edge50_Node000033_Node000005" title=" " alt="" coords="841,211,879,198,983,159,979,162,881,204,844,215"/>
-<area shape="poly" id="edge51_Node000033_Node000006" title=" " alt="" coords="848,256,881,268,947,303,1005,343,1000,343,944,308,879,273,849,261"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,114,74,142"/>
+<area shape="rect" id="Node000002" href="$classthermostat_1_1Thermostat.html#a3ed234dfce7fd8817806f401fda38482" title="get the ThermostatType" alt="" coords="155,5,332,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="53,112,83,85,120,60,143,51,139,56,123,65,86,89,57,115"/>
+<area shape="rect" id="Node000003" href="$classsetup_1_1ThermostatSetup.html#a23dfad4692f1b69805b94fff6d766afc" title="get the engine" alt="" coords="155,75,332,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="72,120,141,111,137,115,76,125"/>
+<area shape="rect" id="Node000004" href="$classengine_1_1MDEngine.html#af9aadbdc0f8fc2279ab07be0f9f1a767" title="get the reference to the thermostat" alt="" coords="122,143,365,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="73,130,130,139,126,142,75,135"/>
+<area shape="rect" id="Node000005" href="$classsetup_1_1ThermostatSetup.html#ab32f25ad3fbb9f01454ce6d895ad6743" title="setup thermostat" alt="" coords="155,195,332,239"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="58,139,89,160,123,180,142,189,138,191,120,185,86,165,59,145"/>
+<area shape="rect" id="Node000006" href="$classsetup_1_1ThermostatSetup.html#a6675307cc5568549cc5e6df267ea939a" title="setup berendsen thermostat" alt="" coords="436,56,645,101"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="331,197,363,180,379,164,387,147,395,128,411,111,424,105,420,109,415,115,399,131,391,149,383,167,367,184,334,202"/>
+<area shape="rect" id="Node000007" href="$classsetup_1_1ThermostatSetup.html#af02b5595c3d273843fa296dee2045d50" title="setup langevin thermostat" alt="" coords="441,125,640,170"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="331,194,429,173,425,176,333,199"/>
+<area shape="rect" id="Node000008" href="$classsetup_1_1ThermostatSetup.html#ab752043b07334b29a5c5cdcf0677ee51" title="setup nose hoover thermostat" alt="" coords="430,195,651,239"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="331,214,417,216,412,218,333,220"/>
+<area shape="rect" id="Node000009" href="$classsetup_1_1ThermostatSetup.html#a8d5a48f60e0f30dc845ccdb4a15b7df5" title="setup velocity rescaling thermostat" alt="" coords="413,264,668,309"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="332,235,430,259,425,261,333,240"/>
+<area shape="rect" id="Node000010" href="$classsetup_1_1ThermostatSetup.html#a76610396856794c4ad78ed4b78ddd338" title=" " alt="" coords="452,333,629,378"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="276,237,339,278,414,319,440,330,435,331,412,323,336,283,275,242"/>
+<area shape="rect" id="Node000011" href="$structThermostatTypeMeta.html#aae44edb025175e03030900672c4ed3ac" title=" " alt="" coords="740,160,900,205"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="629,340,649,331,667,319,678,307,684,295,690,269,696,242,703,228,715,215,725,210,729,208,718,219,707,231,701,244,695,270,689,297,682,310,670,323,651,336,631,345"/>
+<area shape="rect" id="Node000012" href="$classsetup_1_1ThermostatSetup.html#aa0a206bad8d043e9225e0d4b9f7e4665" title="write berendsen thermostat info" alt="" coords="731,229,909,274"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="629,333,667,319,691,302,715,284,726,281,731,279,718,289,694,306,670,323,631,338"/>
+<area shape="rect" id="Node000013" href="$classsetup_1_1ThermostatSetup.html#aa17305f055f21262994bb9a955601734" title="write langevin thermostat info" alt="" coords="731,299,909,343"/>
+<area shape="poly" id="edge12_Node000010_Node000013" title=" " alt="" coords="629,342,719,333,713,334,630,347"/>
+<area shape="rect" id="Node000014" href="$classsetup_1_1ThermostatSetup.html#a61eb1fcd350d883b80a06dc444ceb756" title="write nose hoover thermostat info" alt="" coords="731,368,909,413"/>
+<area shape="poly" id="edge13_Node000010_Node000014" title=" " alt="" coords="630,364,719,377,713,378,630,369"/>
+<area shape="rect" id="Node000015" href="$classsetup_1_1ThermostatSetup.html#a7e85fcedf9bebda39c21dad8c9565392" title="write temperature ramp info" alt="" coords="716,437,924,482"/>
+<area shape="poly" id="edge14_Node000010_Node000015" title=" " alt="" coords="598,376,717,423,738,432,733,432,715,427,597,381"/>
+<area shape="rect" id="Node000016" href="$classsetup_1_1ThermostatSetup.html#a94eca0ff1983d8fde4b2ca028df21682" title="write velocity rescaling thermostat info" alt="" coords="719,507,921,551"/>
+<area shape="poly" id="edge15_Node000010_Node000016" title=" " alt="" coords="566,376,632,433,673,464,718,492,730,500,725,499,715,497,670,469,628,437,564,381"/>
 </map>

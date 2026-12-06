@@ -1,0 +1,5 @@
+<map id="molsys::TriclinicBox::_sinBeta" name="molsys::TriclinicBox::_sinBeta">
+<area shape="rect" id="Node000001" title="calculate sin of beta" alt="" coords="232,5,382,50"/>
+<area shape="rect" id="Node000002" href="$structTestTriclinicBox.html#aa2c063625c50eaff25c469f6a4259f51" title=" " alt="" coords="5,14,184,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,28,184,30,184,25,219,27"/>
+</map>

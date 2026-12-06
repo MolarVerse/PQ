@@ -1,5 +1,6 @@
 var dir_f33475cd9815dfd3181588c0a4426f26 =
 [
+    [ "dftbplus_periodic_stress.py", "dftbplus__periodic__stress_8py.html", "dftbplus__periodic__stress_8py" ],
     [ "orca_common.py", "orca__common_8py.html", "orca__common_8py" ],
     [ "orca_dft.py", "orca__dft_8py.html", "orca__dft_8py" ],
     [ "orca_hf.py", "orca__hf_8py.html", "orca__hf_8py" ],

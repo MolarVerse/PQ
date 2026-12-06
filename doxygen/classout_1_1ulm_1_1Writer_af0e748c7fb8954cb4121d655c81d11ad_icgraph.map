@@ -1,0 +1,18 @@
+<map id="out::ulm::Writer::_writeRaw" name="out::ulm::Writer::_writeRaw">
+<area shape="rect" id="Node000001" title="write values as raw bytes" alt="" coords="754,167,886,211"/>
+<area shape="rect" id="Node000002" href="$classout_1_1ulm_1_1Writer.html#a8080e03e9351222c1317bba78023a1ea" title="write an int64 at the current position" alt="" coords="541,56,672,101"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="769,158,705,122,666,104,667,98,708,117,775,158"/>
+<area shape="rect" id="Node000004" href="$classout_1_1ulm_1_1Writer.html#ae5020e5c43ec27e299e299824e651569" title="append the JSON of one item, register it and flush" alt="" coords="5,74,200,102"/>
+<area shape="poly" id="edge9_Node000001_Node000004" title=" " alt="" coords="736,197,639,204,515,203,380,192,313,181,247,166,211,154,177,137,124,105,124,99,179,133,213,149,248,161,314,176,381,187,515,198,639,198,741,196"/>
+<area shape="rect" id="Node000005" href="$classout_1_1ulm_1_1Writer.html#a6cfec0053e9cb10840b2fb017e124b83" title="write the header of a file without items" alt="" coords="248,124,459,152"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="737,175,706,173,460,149,460,143,707,168,742,175"/>
+<area shape="rect" id="Node000006" href="$classout_1_1ulm_1_1Writer.html#af850c55f44f590e024e9138d8f40aeb7" title="write a float64 array at the next 8&#45;byte boundary" alt="" coords="507,226,706,254"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="742,208,669,228,668,223,736,209"/>
+<area shape="rect" id="Node000007" href="$classout_1_1ulm_1_1Writer.html#ad7ddfbd489c1111a9c3b67aad042386c" title="write an int64 array at the next 8&#45;byte boundary" alt="" coords="507,278,706,306"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="781,220,746,246,707,267,674,280,673,275,705,263,743,242,776,222"/>
+<area shape="rect" id="Node000003" href="$classout_1_1ulm_1_1Writer.html#a858f60e46ed5c6248fdbd57869dddf4f" title="overwrite an int64 at position" alt="" coords="288,5,419,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="523,63,420,43,419,38,528,62"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="524,82,201,89,200,83,527,77"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="524,98,416,126,414,121,529,96"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="271,49,165,76,163,71,275,45"/>
+</map>

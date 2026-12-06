@@ -1,6 +1,6 @@
 <map id="input::mShake::MShakeReader::processAtomLines" name="input::mShake::MShakeReader::processAtomLines">
 <area shape="rect" id="Node000001" title="processes atom line" alt="" coords="5,135,225,179"/>
-<area shape="rect" id="Node000002" href="$classmolsys_1_1MoleculeType.html#aa60e195262b62b4e1ffa8e90ee9506a8" title="get the atom names of the molecule" alt="" coords="299,5,464,50"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1MoleculeType.html#abb36c216361531de3a6e52ac828f0fda" title="get the atom names of the molecule" alt="" coords="299,5,464,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,132,204,96,272,60,290,54,286,57,274,65,207,101,150,136"/>
 <area shape="rect" id="Node000003" href="$classconstraints_1_1MShakeReference.html#a2edd271ffa16991a55d1c2fb3ff48c86" title="get the molecule type" alt="" coords="273,75,491,119"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="216,132,267,122,262,125,218,137"/>

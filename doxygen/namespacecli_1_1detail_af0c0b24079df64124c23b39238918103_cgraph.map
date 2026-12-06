@@ -1,0 +1,49 @@
+<map id="cli::detail::validateEffectiveFiles" name="cli::detail::validateEffectiveFiles">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,436,205,481"/>
+<area shape="rect" id="Node000002" href="$namespacecli_1_1detail.html#ab2e62f35c3037447081487c4ea343bf5" title=" " alt="" coords="253,26,464,54"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,435,118,368,143,274,162,223,186,173,215,125,251,82,288,58,285,62,254,86,220,128,191,175,167,225,148,276,123,369,112,436"/>
+<area shape="rect" id="Node000007" href="$classGeneralSettings.html#a16b7e1b6b9a71739a1f190884dc22da5" title="get the jobtype" alt="" coords="257,281,460,308"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="121,434,175,375,211,344,251,317,266,312,263,316,254,322,215,348,179,379,126,437"/>
+<area shape="rect" id="Node000008" href="$classConstraintSettings.html#ac47e85eab6feefc1cfde6309a8106bf3" title="check if any of the constraints algorithms are activated" alt="" coords="288,332,429,377"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="149,433,252,387,275,379,271,383,254,391,153,437"/>
+<area shape="rect" id="Node000009" href="$classForceFieldSettings.html#ab97e4733fb1fc394c26a4803b9c4012f" title="Get if the force field is active." alt="" coords="288,401,428,446"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="204,442,275,434,271,437,206,447"/>
+<area shape="rect" id="Node000010" href="$classFileSettings.html#a1fc924e38eabb16b655236860a02f042" title="Check if the intra non bonded file name is set." alt="" coords="258,471,458,515"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="204,470,245,476,240,479,206,474"/>
+<area shape="rect" id="Node000011" href="$jobtype_8cpp.html#a8b556d75cc2968323185cfedf9f1f2ce" title="Returns true if the MM simulations are activated." alt="" coords="299,539,418,567"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="148,478,199,503,254,525,287,537,282,538,252,530,197,508,149,484"/>
+<area shape="rect" id="Node000012" href="$classFileSettings.html#a4ac248c7ccfdd57016d6a79cfc62e027" title="Check if the mShake file name is set by the user." alt="" coords="263,591,454,635"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="128,479,184,528,218,553,254,576,266,583,261,585,251,581,215,558,181,532,129,484"/>
+<area shape="rect" id="Node000013" href="$classForceFieldSettings.html#aa152211d73db960c12cb3af785d77008" title="Get if the non&#45;Coulombic part of the force field is active." alt="" coords="270,660,446,705"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="118,478,141,516,171,561,210,606,254,646,263,652,257,653,251,650,206,610,167,564,137,519,118,484"/>
+<area shape="rect" id="Node000014" href="$jobtype_8cpp.html#adba9dea83d857991b508c1ba9da2c07b" title="Returns true if the QM simulations are activated." alt="" coords="572,78,689,106"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="107,435,120,376,146,297,165,255,188,215,217,178,251,147,287,125,325,108,366,95,407,87,487,80,559,82,555,85,487,85,408,92,367,101,327,113,289,129,254,151,221,182,193,218,169,258,151,299,125,377,112,436"/>
+<area shape="rect" id="Node000015" href="$namespacecli_1_1detail.html#a4bacb37940c50d38ce1af084dbd3c98c" title=" " alt="" coords="253,729,464,756"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="113,478,132,530,160,594,200,660,226,689,254,715,261,721,256,721,251,719,222,693,196,663,155,596,127,532,112,484"/>
+<area shape="rect" id="Node000016" href="$classFileSettings.html#aea3741055137c6db1fdc46c1b57b2b6b" title="Check if the ring polymer start file name is set by the user." alt="" coords="259,780,458,825"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="111,478,128,538,155,614,173,655,196,695,223,733,254,766,259,771,254,771,251,770,219,736,192,698,169,658,150,616,123,539,110,484"/>
+<area shape="rect" id="Node000017" href="$namespacecli_1_1detail.html#a2b4fca0753e7b3c65925b41b8207bf6d" title=" " alt="" coords="261,849,456,876"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="108,479,120,550,143,646,162,698,186,748,217,795,254,835,259,840,253,839,251,839,213,798,182,751,157,700,138,648,115,551,108,484"/>
+<area shape="rect" id="Node000018" href="$namespacecli_1_1detail.html#a663dabda8d4d20b31c9a2133ef28cee8" title=" " alt="" coords="552,286,710,314"/>
+<area shape="poly" id="edge18_Node000001_Node000018" title=" " alt="" coords="113,434,133,395,162,348,202,302,225,282,251,267,281,254,308,248,355,248,404,257,464,266,554,281,549,283,464,272,403,262,355,253,308,253,283,259,254,271,229,287,206,306,167,351,137,398,118,436"/>
+<area shape="rect" id="Node000019" href="$namespacecli_1_1detail.html#aae72af9827b05ae5eebffdab302c40a3" title=" " alt="" coords="259,161,458,206"/>
+<area shape="poly" id="edge19_Node000001_Node000019" title=" " alt="" coords="112,435,132,390,161,334,201,275,225,248,251,223,270,212,267,216,254,227,229,251,206,278,166,337,137,393,117,436"/>
+<area shape="rect" id="Node000003" href="$namespacecli_1_1detail.html#ad5e972390af7b3dd5126f1d22857dabe" title=" " alt="" coords="797,53,1002,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="429,23,498,12,578,5,664,4,750,12,805,26,856,46,851,47,803,31,749,17,664,9,578,10,499,18,432,27"/>
+<area shape="rect" id="Node000006" href="$structSlakosTypeMeta.html#a0e6a1eceb0020c75fb0008b839b6845b" title=" " alt="" coords="538,26,723,54"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="463,37,525,38,520,41,466,42"/>
+<area shape="rect" id="Node000004" href="$namespaceutilities.html#ab45abb83fda00620da00e2a73d56f5e8" title=" " alt="" coords="1291,53,1468,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1001,64,1278,65,1273,67,1003,69"/>
+<area shape="rect" id="Node000005" href="$namespaceutilities.html#ac17a1d50b00bcf1de310062a44bca2c4" title=" " alt="" coords="1050,78,1243,106"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1002,74,1037,79,1032,81,1003,79"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="1243,79,1278,77,1273,79,1244,84"/>
+<area shape="poly" id="edge24_Node000019_Node000014" title=" " alt="" coords="405,159,511,116,559,104,555,108,513,121,408,163"/>
+<area shape="poly" id="edge25_Node000019_Node000018" title=" " alt="" coords="428,204,466,223,480,236,490,248,499,260,513,271,539,283,534,285,511,275,495,264,485,251,476,239,462,227,430,209"/>
+<area shape="rect" id="Node000020" href="$namespacecli_1_1detail.html#aac04cd96b22c92c4fdda7e7bd650391b" title=" " alt="" coords="516,130,745,158"/>
+<area shape="poly" id="edge20_Node000019_Node000020" title=" " alt="" coords="456,167,519,159,515,162,459,171"/>
+<area shape="rect" id="Node000021" href="$namespacecli.html#ae759996d8a308bf3fff58b3310640b87" title=" " alt="" coords="548,182,713,210"/>
+<area shape="poly" id="edge22_Node000019_Node000021" title=" " alt="" coords="457,186,535,190,530,193,459,191"/>
+<area shape="rect" id="Node000022" href="$classQMSettings.html#a1dfcd9c3048b4739f8a8aa10a9f71ab6" title="returns if the external qm runner is activated" alt="" coords="512,234,749,262"/>
+<area shape="poly" id="edge23_Node000019_Node000022" title=" " alt="" coords="451,204,513,218,552,229,548,231,511,224,453,209"/>
+<area shape="poly" id="edge21_Node000020_Node000003" title=" " alt="" coords="700,127,749,114,847,85,843,87,750,120,702,132"/>
+</map>

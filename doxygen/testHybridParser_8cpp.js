@@ -8,5 +8,7 @@ var testHybridParser_8cpp =
     [ "TEST_F", "testHybridParser_8cpp.html#aba542d8759d8e8a83ba7603f989bc9d4", null ],
     [ "TEST_F", "testHybridParser_8cpp.html#ac538d3bbca6c19f173a4561889881f9d", null ],
     [ "TEST_F", "testHybridParser_8cpp.html#a6dcf412996048bf706b65332e524bc9c", null ],
-    [ "TEST_F", "testHybridParser_8cpp.html#a915f0e89fb3c558f8901cb75703481ab", null ]
+    [ "TEST_F", "testHybridParser_8cpp.html#a915f0e89fb3c558f8901cb75703481ab", null ],
+    [ "TEST_F", "testHybridParser_8cpp.html#aa569234d5b726069b8af2fecc077483c", null ],
+    [ "TEST_F", "testHybridParser_8cpp.html#a75b15c7b22e9d639e6eac7615df77981", null ]
 ];

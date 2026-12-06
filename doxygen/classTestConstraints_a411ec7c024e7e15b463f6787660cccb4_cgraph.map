@@ -1,0 +1,6 @@
+<map id="TestConstraints::_makeWideTriangleBox" name="TestConstraints::_makeWideTriangleBox">
+<area shape="rect" id="Node000001" title="a box with one water&#45;like molecule (masses 16, 1, 1), O&#45;H 1 Å and H&#45;O&#45;H 140°, constrained on all thre..." alt="" coords="5,5,211,50"/>
+<area shape="rect" id="Node000002" href="$classlinalg_1_1Vector3D.html#a7ff66d35c237e49b9ceb8b6b0e7e2dc9" title=" " alt="" coords="259,5,433,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,34,245,36,240,37,211,39"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="211,16,245,19,240,19,211,21"/>
+</map>

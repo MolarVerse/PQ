@@ -1,0 +1,7 @@
+<map id="WaterModelSettings::isWaterModelSetAndNotNone" name="WaterModelSettings::isWaterModelSetAndNotNone">
+<area shape="rect" id="Node000001" title="returns whether a water model is set" alt="" coords="107,24,328,68"/>
+<area shape="rect" id="Node000002" href="$testWaterModelSettings_8cpp.html#a6cac4b38dff60f8bec7643b6045ff307" title="finalize() must add a reference file for the intramolecular water model even when no intermolecular m..." alt="" coords="5,5,59,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,29,59,26,59,20,93,26"/>
+<area shape="rect" id="Node000003" href="$testWaterModelSettings_8cpp.html#a8d1f61c09fbef0384c86eb487eab39b7" title=" " alt="" coords="5,57,59,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="89,64,60,70,59,65,94,62"/>
+</map>

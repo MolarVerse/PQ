@@ -1,0 +1,5 @@
+<map id="dftbplus_periodic_stress.FlipFlop" name="dftbplus_periodic_stress.FlipFlop">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,151,177,285"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="72,5,110,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,75,94,134,89,133,90,80"/>
+</map>

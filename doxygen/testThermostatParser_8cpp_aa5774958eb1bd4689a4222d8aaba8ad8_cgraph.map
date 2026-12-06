@@ -1,7 +1,5 @@
 <map id="TEST_F" name="TEST_F">
-<area shape="rect" id="Node000001" title="tests parsing the &quot;temp_ramp_frequency&quot; command" alt="" coords="5,48,74,76"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1InputFileParser.html#a16ec3fef193ab16777e2c5f5e3ea17e8" title="get the keyword function map" alt="" coords="158,5,322,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,54,145,42,141,47,75,59"/>
-<area shape="rect" id="Node000003" href="$classThermostatSettings.html#ab2faf34eec064f60c5a62f0443404ca2" title="get the temperature ramp frequency" alt="" coords="122,75,359,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="74,65,108,73,104,75,74,71"/>
+<area shape="rect" id="Node000001" title="tests parsing the &quot;temp_ramp_frequency&quot; command" alt="" coords="5,5,74,33"/>
+<area shape="rect" id="Node000002" href="$testInputFileReader_8hpp.html#a989910eca47fa58ed49f441bc89ec122" title="the keywords of an input file parser with their parse functions" alt="" coords="122,5,235,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,17,109,19,103,20,74,22"/>
 </map>

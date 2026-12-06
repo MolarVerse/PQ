@@ -1,7 +1,11 @@
 <map id="/home/runner/work/PQ/PQ/include/settings/referenceSettings.hpp" name="/home/runner/work/PQ/PQ/include/settings/referenceSettings.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,174,67"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="6,115,64,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,66,53,103,49,100,69,69"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="88,115,203,143"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="109,65,132,102,127,102,107,70"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="222,5,391,67"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,115,120,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,70,113,112,111,107,223,65"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="144,115,325,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="285,66,256,105,253,101,280,69"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="349,115,408,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="332,65,361,104,356,102,329,70"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="432,115,546,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="368,65,452,108,447,108,367,70"/>
 </map>

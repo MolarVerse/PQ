@@ -1,0 +1,15 @@
+<map id="TestConstraints::_makeOptShakeSettings" name="TestConstraints::_makeOptShakeSettings">
+<area shape="rect" id="Node000001" title="SHAKE settings finalized for mm&#45;opt, so they carry the mm&#45;opt defaults of shake&#45;iter and rattle&#45;iter." alt="" coords="5,75,201,119"/>
+<area shape="rect" id="Node000002" href="$classConstraintSettings.html#a90bd1cacc52b8160d90b22afea7a72eb" title="activate the shake algorithm" alt="" coords="249,40,417,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,80,235,76,230,79,202,85"/>
+<area shape="rect" id="Node000003" href="$classConstraintSettings.html#a9d327b53044ff09acbbe7732b5b0ca8f" title="finalize the constraint settings" alt="" coords="262,109,404,154"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="201,109,249,118,244,119,202,114"/>
+<area shape="rect" id="Node000004" href="$classConstraintSettings.html#a8d9e04b035cb499dff33d5b60028a58f" title="activate the shake algorithm only for the water model" alt="" coords="465,5,684,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="392,106,416,95,439,77,464,60,476,57,481,55,466,65,442,81,418,99,394,111"/>
+<area shape="rect" id="Node000005" href="$classReferenceSettings.html#a9d05a4e5b5aa7f2b28fb059d33ab00e4" title="Adds a reference file and its corresponding BibTeX file." alt="" coords="500,75,649,119"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="403,119,488,109,482,110,405,124"/>
+<area shape="rect" id="Node000006" href="$classWaterModelSettings.html#a7fc657364d6c1f19ba35a4eb776e4bfa" title="Get the rigid geometry parameters for a water model." alt="" coords="482,144,668,189"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="404,139,469,151,463,151,404,144"/>
+<area shape="rect" id="Node000007" href="$jobtype_8cpp.html#ac41ef7a06e14353ae857d9d83946518f" title="Returns true if the jobtype does is based on optimization." alt="" coords="522,212,627,240"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="371,152,416,176,466,199,510,214,504,213,464,203,414,181,370,157"/>
+</map>

@@ -1,0 +1,6 @@
+<map id="utilities::TerminalProgressBar::TerminalProgressBar" name="utilities::TerminalProgressBar::TerminalProgressBar">
+<area shape="rect" id="Node000001" title="progress bar on stdout, shown only if stdout is a terminal" alt="" coords="5,29,196,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="55,28,54,19,62,10,77,5,101,3,126,5,143,14,138,14,125,10,100,8,78,10,65,15,59,21,61,29"/>
+<area shape="rect" id="Node000002" href="$namespaceutilities.html#aac89a06d82ff9381e42041bb11503dac" title="check if stdout is a terminal" alt="" coords="244,38,431,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,49,231,51,225,52,196,54"/>
+</map>

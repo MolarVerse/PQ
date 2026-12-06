@@ -1,0 +1,60 @@
+<map id="input::molDescriptor::MoldescriptorReader::read" name="input::molDescriptor::MoldescriptorReader::read">
+<area shape="rect" id="Node000001" title="read moldescriptor file" alt="" coords="5,871,207,915"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1molDescriptor_1_1MoldescriptorReader.html#ac8df83f9fe7d7547ed788ac773928951" title="checks that either no moltype or every moltype has a QM reference energy" alt="" coords="255,508,473,569"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,869,126,814,154,739,196,658,222,620,253,586,267,576,264,581,257,590,227,623,201,661,159,741,131,815,115,871"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBox.html#a15dd25efb1a92dbf89963144b058da91" title="get all molecule types" alt="" coords="545,67,716,111"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="111,869,127,819,156,754,197,687,223,656,253,629,283,613,313,606,342,606,369,609,396,611,422,609,447,600,471,579,492,551,506,523,514,495,517,467,511,411,497,355,482,298,475,241,478,211,485,182,498,152,519,122,533,111,530,115,523,125,503,155,490,183,483,212,481,240,487,297,502,354,516,410,522,467,519,496,511,525,497,554,475,583,449,604,423,615,396,617,369,615,341,612,313,612,285,618,256,634,227,660,202,690,161,756,132,821,116,871"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1molDescriptor_1_1MoldescriptorReader.html#aba6192f1dc70fd2232dc0a6ee21a342c" title="process molecule in moldescriptor file" alt="" coords="282,644,446,705"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="132,868,315,713,314,718,136,872"/>
+<area shape="rect" id="Node000019" href="$namespaceutilities.html#abbd684a64c3b01b9a51b4fb24c072d8c" title="Removes comments from a line." alt="" coords="531,928,730,956"/>
+<area shape="poly" id="edge26_Node000001_Node000019" title=" " alt="" coords="190,868,254,856,326,850,401,854,438,861,474,872,490,881,500,893,508,904,522,915,536,923,531,923,520,919,505,908,495,896,486,885,472,877,437,866,401,859,326,856,255,861,192,872"/>
+<area shape="rect" id="Node000023" href="$namespaceutilities.html#a23accba60faf312a7eaf6df031135304" title="Splits a string into a vector of strings at every whitespace." alt="" coords="558,980,703,1008"/>
+<area shape="poly" id="edge29_Node000001_Node000023" title=" " alt="" coords="206,883,269,883,337,888,407,901,474,923,490,933,499,944,508,955,522,965,546,978,541,977,520,970,505,959,495,947,486,937,472,927,406,906,337,893,269,888,208,888"/>
+<area shape="rect" id="Node000024" href="$namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="527,1032,734,1077"/>
+<area shape="poly" id="edge31_Node000001_Node000024" title=" " alt="" coords="207,912,255,922,318,931,368,934,417,942,474,967,490,979,500,992,508,1005,523,1017,532,1025,527,1024,519,1022,504,1009,495,995,486,983,472,971,415,947,367,939,317,936,254,928,208,918"/>
+<area shape="rect" id="Node000025" href="$classmolsys_1_1SimulationBox.html#a768cf100b284a50d0536eb1abc7c7521" title="set the ammonia type" alt="" coords="278,981,450,1026"/>
+<area shape="poly" id="edge27_Node000001_Node000025" title=" " alt="" coords="153,913,256,960,289,975,284,976,254,965,153,918"/>
+<area shape="rect" id="Node000026" href="$classmolsys_1_1SimulationBox.html#a160a56125d62d59d3e0e745e9f5efb5b" title="set the water type" alt="" coords="278,1051,450,1095"/>
+<area shape="poly" id="edge28_Node000001_Node000026" title=" " alt="" coords="125,913,180,974,216,1007,256,1036,267,1044,261,1044,253,1041,213,1012,176,978,124,918"/>
+<area shape="rect" id="Node000027" href="$namespaceutilities.html#ae318e9709a69a1fc3f460347a5fbfcc7" title="converts a string to an unsigned long long int" alt="" coords="287,1119,440,1147"/>
+<area shape="poly" id="edge30_Node000001_Node000027" title=" " alt="" coords="117,913,138,956,168,1008,207,1061,230,1085,256,1105,275,1118,270,1117,253,1110,227,1089,203,1065,163,1011,133,959,116,919"/>
+<area shape="poly" id="edge18_Node000004_Node000003" title=" " alt="" coords="445,647,471,623,481,604,488,580,495,520,496,449,492,373,489,297,490,226,499,166,507,142,519,122,533,111,530,115,523,125,512,144,504,167,496,226,495,297,498,373,501,449,501,521,493,581,486,606,475,627,448,651"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1molDescriptor_1_1MoldescriptorReader.html#a5b19fbaab30cb8c795c42bb110ba8565" title="convert external to internal atom types" alt="" coords="529,204,732,283"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="445,646,471,623,494,582,503,542,502,504,496,465,490,426,488,386,496,345,519,301,530,291,527,296,523,304,501,346,493,387,495,426,501,464,507,503,508,543,499,584,475,627,448,650"/>
+<area shape="rect" id="Node000010" href="$classmolsys_1_1MoleculeType.html#a37952fab44ed1faa6bf1331ed71fa7a5" title="get the number of atoms in the molecule" alt="" coords="809,299,974,343"/>
+<area shape="poly" id="edge19_Node000004_Node000010" title=" " alt="" coords="445,646,471,623,491,587,497,551,495,516,488,480,482,445,482,411,493,377,519,344,539,332,566,323,636,313,716,310,796,313,791,316,716,316,636,319,567,329,541,337,523,348,498,380,488,412,488,445,493,479,500,515,502,551,496,589,475,627,448,650"/>
+<area shape="rect" id="Node000011" href="$classinput_1_1molDescriptor_1_1MoldescriptorReader.html#a76ab03c7e9666c69bd632ed470d3d790" title="process the optional QM reference energy line of a molecule" alt="" coords="521,358,740,420"/>
+<area shape="poly" id="edge10_Node000004_Node000011" title=" " alt="" coords="444,645,471,623,486,599,494,575,494,528,494,480,502,455,519,430,524,428,520,433,523,433,507,457,499,481,499,528,499,576,491,601,475,627,448,649"/>
+<area shape="rect" id="Node000014" href="$classmolsys_1_1MoleculeType.html#a01c9405e4cde289fbb616c5b461a9b2b" title="adds an atom name to the atomNames vector" alt="" coords="548,444,713,489"/>
+<area shape="poly" id="edge13_Node000004_Node000014" title=" " alt="" coords="445,644,471,623,483,608,489,592,493,562,499,531,506,515,519,499,536,489,532,493,523,503,510,518,504,532,499,562,494,594,487,610,475,627,448,648"/>
+<area shape="rect" id="Node000015" href="$classmolsys_1_1MoleculeType.html#adaa5ee08c79fe30771633cb3c07ec8f0" title="adds an external atom type to the externalAtomTypes vector" alt="" coords="544,513,717,558"/>
+<area shape="poly" id="edge14_Node000004_Node000015" title=" " alt="" coords="442,641,471,623,486,609,494,596,504,582,519,568,532,563,528,566,523,572,508,585,499,599,490,613,475,627,446,645"/>
+<area shape="rect" id="Node000016" href="$classmolsys_1_1MoleculeType.html#a46ce282ecb946cfd7fb071941504efb8" title="adds an external global VDW type to the externalGlobalVDWTypes vector" alt="" coords="525,583,736,627"/>
+<area shape="poly" id="edge15_Node000004_Node000016" title=" " alt="" coords="445,651,529,630,525,633,448,655"/>
+<area shape="rect" id="Node000017" href="$classmolsys_1_1SimulationBox.html#a9d8116d22c2313859e88fe94176aff21" title="Add a molecule type to the simulation box." alt="" coords="545,652,716,697"/>
+<area shape="poly" id="edge16_Node000004_Node000017" title=" " alt="" coords="446,672,532,673,527,676,447,677"/>
+<area shape="rect" id="Node000018" href="$classmolsys_1_1MoleculeType.html#ae05ca36075ffd8ff4c8d14591e870a4f" title="adds a partial charge to the partialCharges vector" alt="" coords="548,721,713,766"/>
+<area shape="poly" id="edge17_Node000004_Node000018" title=" " alt="" coords="446,693,536,718,531,719,447,698"/>
+<area shape="poly" id="edge20_Node000004_Node000019" title=" " alt="" coords="390,703,432,758,475,822,488,850,495,874,504,894,523,915,528,921,523,920,519,919,499,897,490,875,483,852,471,825,428,761,389,708"/>
+<area shape="rect" id="Node000020" href="$classmolsys_1_1MoleculeType.html#a783b830b3f523dd1fb949fb27f739697" title="sets the charge of the molecule" alt="" coords="548,791,713,835"/>
+<area shape="poly" id="edge21_Node000004_Node000020" title=" " alt="" coords="405,703,460,741,522,776,538,784,533,785,520,781,457,745,405,708"/>
+<area shape="rect" id="Node000021" href="$classmolsys_1_1MoleculeType.html#a413e6947c98d953eba635d11a082f6e5" title="sets the moltype of the molecule" alt="" coords="548,860,713,905"/>
+<area shape="poly" id="edge22_Node000004_Node000021" title=" " alt="" coords="386,703,443,775,481,813,522,845,537,855,531,855,520,850,477,817,439,779,385,708"/>
+<area shape="rect" id="Node000022" href="$classmolsys_1_1MoleculeType.html#ae7f03f01e7f27ccc4d18324bbe37bc83" title="sets the number of atoms in the molecule" alt="" coords="548,136,713,181"/>
+<area shape="poly" id="edge23_Node000004_Node000022" title=" " alt="" coords="444,647,471,623,489,595,500,567,506,539,508,512,503,459,491,406,479,353,475,300,478,273,486,246,499,218,519,190,536,177,533,181,523,193,504,221,491,248,483,274,480,300,484,353,496,405,508,458,514,512,512,540,505,568,493,597,475,627,448,651"/>
+<area shape="poly" id="edge24_Node000004_Node000023" title=" " alt="" coords="384,703,475,873,487,901,494,925,503,945,523,966,547,981,541,981,519,970,499,948,489,927,482,903,471,875,381,708"/>
+<area shape="poly" id="edge25_Node000004_Node000024" title=" " alt="" coords="380,703,461,888,501,976,523,1018,527,1024,522,1022,519,1021,496,979,456,891,377,708"/>
+<area shape="rect" id="Node000006" href="$classmolsys_1_1MoleculeType.html#a0aefbab8fe400ee04f222a9481531db4" title="adds an atom type to the atomTypes vector" alt="" coords="809,75,974,119"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="723,202,739,191,753,176,762,160,771,145,787,130,798,125,794,129,790,134,775,148,766,163,757,179,742,195,727,206"/>
+<area shape="rect" id="Node000007" href="$classmolsys_1_1MoleculeType.html#acd986de6e980302a2b75e99ac7924566" title="adds an element to the externalToInternalAtomTypes map" alt="" coords="788,144,995,205"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="731,214,776,204,771,207,734,219"/>
+<area shape="rect" id="Node000008" href="$classmolsys_1_1MoleculeType.html#a58b1dcfde69ba589282e4cc50babbd94" title="get the external atom type of an atom" alt="" coords="807,229,976,274"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="732,244,794,247,789,250,734,249"/>
+<area shape="rect" id="Node000009" href="$classmolsys_1_1MoleculeType.html#aab97d83442c07c4d276810957607fb14" title="get the internal atom type of an atom" alt="" coords="809,5,974,50"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="727,202,738,191,750,175,757,159,761,126,765,94,773,77,786,60,798,54,794,58,790,64,778,80,771,95,766,127,762,160,755,177,742,195,731,205"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="732,271,802,293,797,295,734,276"/>
+<area shape="rect" id="Node000012" href="$version_8cpp.html#a4ab3803d00cc78ed60d758e339468edd" title="Checks if the given version is valid." alt="" coords="859,436,924,464"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="740,412,846,438,841,440,741,417"/>
+<area shape="rect" id="Node000013" href="$classmolsys_1_1MoleculeType.html#a6fea972d615c25cf4e1d23fa5b2b115d" title="sets the QM reference energy of the molecule type" alt="" coords="800,368,983,413"/>
+<area shape="poly" id="edge12_Node000011_Node000013" title=" " alt="" coords="740,387,787,389,782,391,742,392"/>
+</map>

@@ -1,0 +1,20 @@
+<map id="molsys::SimulationBox::getVolume" name="molsys::SimulationBox::getVolume">
+<area shape="rect" id="Node000001" title="calculates the volume" alt="" coords="768,109,940,154"/>
+<area shape="rect" id="Node000002" href="$classmanostat_1_1BerendsenManostat.html#a7d8048a03aad0abb042ddc3de8b670bf" title="apply Berendsen manostat for NPT ensemble" alt="" coords="499,5,720,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="797,101,719,65,689,53,689,48,721,60,803,102"/>
+<area shape="rect" id="Node000004" href="$classmanostat_1_1StochasticRescalingManostat.html#a3acf18b1230d6bafff8d967eb8260fe8" title="apply Stochastic Rescaling manostat for NPT ensemble" alt="" coords="499,75,720,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="750,117,721,115,721,110,756,117"/>
+<area shape="rect" id="Node000006" href="$classQM_1_1AseQMRunner.html#a430f5cbd90020a14e23dbb41fd5ec703" title="collect the stress from the ASE QM calculation" alt="" coords="512,144,707,189"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="750,146,708,155,707,150,756,146"/>
+<area shape="rect" id="Node000009" href="$classmanostat_1_1BerendsenManostat.html#a76d6a1f9dda7f5dcc742e5bee8527375" title="Construct a new Manostat:: Manostat object." alt="" coords="499,213,720,258"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="803,161,721,203,690,215,689,210,719,199,798,163"/>
+<area shape="rect" id="Node000003" href="$testManostatRegressions_8cpp.html#a6594458f6116298ac8ad8c72c8edfbdf" title=" " alt="" coords="304,23,372,51"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="481,33,373,38,372,33,486,31"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="489,72,373,47,373,42,494,70"/>
+<area shape="rect" id="Node000005" href="$testManostatRegressions_8cpp.html#a1f756f545c116c48ec8f238211e42f1b" title=" " alt="" coords="304,83,372,111"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="481,98,373,100,372,94,486,96"/>
+<area shape="rect" id="Node000007" href="$classQM_1_1AseQMRunner.html#ac90c651d7b04e11e6396ebcffd518282" title="collect the data from the ASE QM calculation" alt="" coords="226,152,451,180"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="494,167,451,169,451,164,500,166"/>
+<area shape="rect" id="Node000008" href="$classQM_1_1AseQMRunner.html#af9d9e66accc0922fcd581f5fcac12677" title="run the ASE QM calculation" alt="" coords="5,152,178,180"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="207,167,179,169,178,164,213,166"/>
+</map>

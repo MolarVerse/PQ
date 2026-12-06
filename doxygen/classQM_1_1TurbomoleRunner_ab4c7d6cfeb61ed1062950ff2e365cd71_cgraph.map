@@ -1,6 +1,6 @@
 <map id="QM::TurbomoleRunner::_writeCoordsFile" name="QM::TurbomoleRunner::_writeCoordsFile">
 <area shape="rect" id="Node000001" title="writes the coords file in turbomole format" alt="" coords="5,36,171,81"/>
-<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBoxView.html#a7e7040ddbbd5836394efe83bf9f8210a" title="get all QM atoms using range&#45;based filtering" alt="" coords="219,36,422,81"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBoxView.html#aeeb435a9ab0168771cd3bf0080a310af" title="get all active atoms using range&#45;based filtering" alt="" coords="219,36,422,81"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,56,206,58,200,59,171,61"/>
 <area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBoxView.html#a37eacc94c194852f38efa830630d5fff" title="Get the Atoms vector reference." alt="" coords="470,5,673,50"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="422,43,457,42,452,42,423,49"/>

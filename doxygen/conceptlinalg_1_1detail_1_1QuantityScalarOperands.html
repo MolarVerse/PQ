@@ -99,20 +99,24 @@ $(function(){initNavTree('conceptlinalg_1_1detail_1_1QuantityScalarOperands.html
 </div><!--header-->
 <div class="contents">
 
-<p>a Vector3D (lhs) multiplied by a quantity-like scalar (rhs)  
+<p>a Vector3D multiplied by a quantity-like scalar (either order)  
 <a href="#details">More...</a></p>
 
 <p><code>#include &lt;vector3dDetail.hpp&gt;</code></p>
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> U, <span class="keyword">typename</span> V&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptlinalg_1_1detail_1_1QuantityScalarOperands.html">linalg::detail::QuantityScalarOperands</a> = </div>
-<div class="line">            <a class="code hl_concept" href="conceptlinalg_1_1detail_1_1NumericVector3D.html">NumericVector3D&lt;U&gt;</a> &amp;&amp; !<a class="code hl_variable" href="namespacepq.html#a5523261a06a8ce0db466f4963cc5442e">pq::isVector3D_v&lt;V&gt;</a> &amp;&amp;</div>
-<div class="line">            mstd::NonArithmeticScalar&lt;pq::InnerType_t&lt;U&gt;, V&gt;</div>
-<div class="ttc" id="aconceptlinalg_1_1detail_1_1NumericVector3D_html"><div class="ttname"><a href="conceptlinalg_1_1detail_1_1NumericVector3D.html">linalg::detail::NumericVector3D</a></div><div class="ttdoc">Vector3D of arithmetic or quantity-like values.</div><div class="ttdef"><b>Definition</b> vector3dDetail.hpp:213</div></div>
-<div class="ttc" id="aconceptlinalg_1_1detail_1_1QuantityScalarOperands_html"><div class="ttname"><a href="conceptlinalg_1_1detail_1_1QuantityScalarOperands.html">linalg::detail::QuantityScalarOperands</a></div><div class="ttdoc">a Vector3D (lhs) multiplied by a quantity-like scalar (rhs)</div><div class="ttdef"><b>Definition</b> vector3dDetail.hpp:245</div></div>
+<div class="line">            (<a class="code hl_concept" href="conceptlinalg_1_1detail_1_1NumericVector3D.html">NumericVector3D&lt;U&gt;</a> &amp;&amp; !<a class="code hl_variable" href="namespacepq.html#a5523261a06a8ce0db466f4963cc5442e">pq::isVector3D_v&lt;V&gt;</a> &amp;&amp;</div>
+<div class="line">             mstd::NonArithmeticScalar&lt;pq::InnerType_t&lt;U&gt;, V&gt;) ||</div>
+<div class="line">            (<a class="code hl_concept" href="conceptlinalg_1_1detail_1_1NumericVector3D.html">NumericVector3D&lt;V&gt;</a> &amp;&amp; !<a class="code hl_variable" href="namespacepq.html#a5523261a06a8ce0db466f4963cc5442e">pq::isVector3D_v&lt;U&gt;</a> &amp;&amp;</div>
+<div class="line">             mstd::NonArithmeticScalar&lt;<a class="code hl_define" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>, <a class="code hl_typedef" href="namespacepq.html#a894e3291a8353ce51f82ea588e55dda6">pq::InnerType_t&lt;V&gt;</a>&gt;)</div>
+<div class="ttc" id="aconceptlinalg_1_1detail_1_1NumericVector3D_html"><div class="ttname"><a href="conceptlinalg_1_1detail_1_1NumericVector3D.html">linalg::detail::NumericVector3D</a></div><div class="ttdoc">Vector3D of arithmetic or quantity-like values.</div><div class="ttdef"><b>Definition</b> vector3dDetail.hpp:210</div></div>
+<div class="ttc" id="aconceptlinalg_1_1detail_1_1QuantityScalarOperands_html"><div class="ttname"><a href="conceptlinalg_1_1detail_1_1QuantityScalarOperands.html">linalg::detail::QuantityScalarOperands</a></div><div class="ttdoc">a Vector3D multiplied by a quantity-like scalar (either order)</div><div class="ttdef"><b>Definition</b> vector3dDetail.hpp:243</div></div>
+<div class="ttc" id="ajobtype_8hpp_html_a785c5aea36b191813eb1c8e27c420ec4"><div class="ttname"><a href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a></div><div class="ttdeci">#define U(X)</div><div class="ttdef"><b>Definition</b> jobtype.hpp:37</div></div>
 <div class="ttc" id="anamespacepq_html_a5523261a06a8ce0db466f4963cc5442e"><div class="ttname"><a href="namespacepq.html#a5523261a06a8ce0db466f4963cc5442e">pq::isVector3D_v</a></div><div class="ttdeci">constexpr bool isVector3D_v</div><div class="ttdoc">Concept for Vector3D types.</div><div class="ttdef"><b>Definition</b> vector3dConcepts.hpp:43</div></div>
+<div class="ttc" id="anamespacepq_html_a894e3291a8353ce51f82ea588e55dda6"><div class="ttname"><a href="namespacepq.html#a894e3291a8353ce51f82ea588e55dda6">pq::InnerType_t</a></div><div class="ttdeci">typename InnerType&lt; T &gt;::type InnerType_t</div><div class="ttdoc">The inner type of a template class.</div><div class="ttdef"><b>Definition</b> innerType.hpp:63</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>a Vector3D (lhs) multiplied by a quantity-like scalar (rhs) </p>
+<div class="textblock"><p>a Vector3D multiplied by a quantity-like scalar (either order) </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

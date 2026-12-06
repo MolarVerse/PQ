@@ -1,7 +1,5 @@
 <map id="input::FilesInputParser::addIntraNonBondedFileKey" name="input::FilesInputParser::addIntraNonBondedFileKey">
-<area shape="rect" id="Node000001" title="Adds the intra&#45;nonBonded_file keyword to the parser." alt="" coords="5,40,211,85"/>
-<area shape="rect" id="Node000002" href="$classinput_1_1InputFileParser.html#a5ba8e47681b2606915744025a4dcd4cd" title="get the input registry" alt="" coords="273,5,432,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,45,260,40,255,42,212,50"/>
-<area shape="rect" id="Node000003" href="$classsettings_1_1GeneralSettings.html#aa3a756dbf032ca69d4c428de6a62ad61" title="activate intra non&#45;bonded interactions" alt="" coords="259,75,446,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="211,74,246,81,241,82,211,80"/>
+<area shape="rect" id="Node000001" title="Adds the intra&#45;nonBonded_file keyword to the parser." alt="" coords="5,5,211,50"/>
+<area shape="rect" id="Node000002" href="$classinput_1_1InputFileParser.html#a2492a3f9414e7afca712a9e6216b460d" title="get the input registry" alt="" coords="259,5,417,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,25,246,27,240,28,211,30"/>
 </map>

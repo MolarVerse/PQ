@@ -1,0 +1,27 @@
+<map id="out::AseTrajOutput::_addSystem" name="out::AseTrajOutput::_addSystem">
+<area shape="rect" id="Node000001" title="atomic numbers, masses and pbc of the first frame" alt="" coords="5,195,147,239"/>
+<area shape="rect" id="Node000002" href="$classout_1_1AseTrajOutput.html#a893caff25157dc82e8ee20af70e43f0d" title="store the buffer as float64 array under key of object" alt="" coords="200,5,342,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,193,132,132,161,98,193,67,210,57,207,61,196,71,165,102,136,136,94,195"/>
+<area shape="rect" id="Node000003" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="395,36,594,81"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="94,193,136,150,164,128,193,111,239,92,286,78,381,63,377,66,287,84,240,97,196,115,167,133,140,154,98,196"/>
+<area shape="rect" id="Node000005" href="$classout_1_1ulm_1_1JsonObject.html#a11913fb794e8f30bef5f2030f6db947d" title="&quot;key.&quot;: {&quot;ndarray&quot;: [shape, dtype, offset]} of a stored array" alt="" coords="195,125,347,170"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="139,192,194,174,190,177,142,196"/>
+<area shape="rect" id="Node000007" href="$classout_1_1ulm_1_1JsonObject.html#a6c24cfeb14117a2ded750ec0b06bae1a" title="&quot;key&quot;: [true, false, ...]" alt="" coords="195,195,347,239"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="146,215,181,216,177,218,148,219"/>
+<area shape="rect" id="Node000008" href="$classout_1_1ulm_1_1JsonObject.html#a6ab3288c300944472be2f5a19ff6f829" title="&quot;key&quot;: value" alt="" coords="195,264,347,309"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="140,237,194,257,190,259,141,243"/>
+<area shape="rect" id="Node000009" href="$classout_1_1ulm_1_1JsonObject.html#aa7c0a4a2ef42c0a441a05b011f6c1486" title="&quot;key&quot;: &quot;text&quot; with quotes and backslashes escaped" alt="" coords="195,333,347,378"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="99,237,143,278,196,319,205,326,199,326,193,323,140,282,99,242"/>
+<area shape="rect" id="Node000010" href="$namespaceout.html#a8d58435eeb8c80740a922b859848f43a" title="atomic number of an atom for trajectory files, 0 for atoms without an element (dummy and virtual atom..." alt="" coords="197,402,344,430"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="87,237,105,272,129,312,159,353,196,388,203,395,198,394,193,392,155,356,125,315,101,274,86,242"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="341,35,382,42,377,44,343,40"/>
+<area shape="rect" id="Node000004" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="642,44,807,72"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="594,56,629,58,624,59,596,61"/>
+<area shape="rect" id="Node000006" href="$classout_1_1ulm_1_1JsonObject.html#ae227158a7a070e17d700ff81f593ce15" title="store the value formatted in _value as member key" alt="" coords="418,229,571,274"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="322,168,348,180,434,222,429,223,346,185,322,173"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="347,226,406,237,401,238,348,231"/>
+<area shape="poly" id="edge10_Node000008_Node000006" title=" " alt="" coords="347,272,406,265,401,267,348,277"/>
+<area shape="poly" id="edge12_Node000009_Node000006" title=" " alt="" coords="321,330,346,319,429,282,434,280,348,323,323,335"/>
+<area shape="rect" id="Node000011" href="$namespaceutilities.html#afb2cdc567e8c22ea1ead02ac364db1d0" title="returns a copy of a string all lower case" alt="" coords="413,402,576,430"/>
+<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="345,413,401,416,395,416,345,418"/>
+</map>

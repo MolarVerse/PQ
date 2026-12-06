@@ -1,0 +1,5 @@
+<map id="HybridSettings::isActive" name="HybridSettings::isActive">
+<area shape="rect" id="Node000001" title="check if the hybrid settings are active based on the job type" alt="" coords="256,5,433,33"/>
+<area shape="rect" id="Node000002" href="$classQM_1_1ExternalQMRunner.html#adaa49eed2e3d6ec975e1f5a14223c823" title="run the qm engine" alt="" coords="5,5,208,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="237,19,208,22,208,17,243,19"/>
+</map>

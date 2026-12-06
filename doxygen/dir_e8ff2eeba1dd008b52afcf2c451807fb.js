@@ -10,5 +10,6 @@ var dir_e8ff2eeba1dd008b52afcf2c451807fb =
     [ "testIntraNonBondedReader.cpp", "testIntraNonBondedReader_8cpp.html", "testIntraNonBondedReader_8cpp" ],
     [ "testMoldescriptorReader.cpp", "testMoldescriptorReader_8cpp.html", "testMoldescriptorReader_8cpp" ],
     [ "testMShakeReader.cpp", "testMShakeReader_8cpp.html", "testMShakeReader_8cpp" ],
-    [ "testRestartFileReader.cpp", "testRestartFileReader_8cpp.html", "testRestartFileReader_8cpp" ]
+    [ "testRestartFileReader.cpp", "testRestartFileReader_8cpp.html", "testRestartFileReader_8cpp" ],
+    [ "testRingPolymerRestartFileReader.cpp", "testRingPolymerRestartFileReader_8cpp.html", "testRingPolymerRestartFileReader_8cpp" ]
 ];

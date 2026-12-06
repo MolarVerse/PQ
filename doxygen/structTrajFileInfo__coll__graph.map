@@ -1,0 +1,9 @@
+<map id="TrajFileInfo" name="TrajFileInfo">
+<area shape="rect" id="Node000001" title="Information about a trajectory file, including its trajectory format, content and extension." alt="" coords="120,151,246,223"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,126,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,75,80,102,93,125,110,144,105,145,89,128,75,104,70,80"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="152,5,214,78"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,75,185,135,181,133,181,79"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="262,5,301,78"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="276,75,268,104,255,128,245,141,241,136,250,125,263,101,272,79"/>
+</map>

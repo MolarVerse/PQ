@@ -1,0 +1,5 @@
+<map id="out::ulm::Writer::_writeInt" name="out::ulm::Writer::_writeInt">
+<area shape="rect" id="Node000001" title="write an int64 at the current position" alt="" coords="5,5,137,50"/>
+<area shape="rect" id="Node000002" href="$classout_1_1ulm_1_1Writer.html#af0e748c7fb8954cb4121d655c81d11ad" title="write values as raw bytes" alt="" coords="185,5,316,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,25,172,27,167,28,137,30"/>
+</map>

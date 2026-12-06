@@ -1,0 +1,11 @@
+<map id="out::Frame::totalForce" name="out::Frame::totalForce">
+<area shape="rect" id="Node000001" title="norm of the sum of all atomic forces" alt="" coords="574,36,739,64"/>
+<area shape="rect" id="Node000002" href="$testFrame_8cpp.html#a43f635fc1fc5b92e6cec7e1a0562e135" title=" " alt="" coords="404,5,458,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="556,37,458,25,459,20,562,36"/>
+<area shape="rect" id="Node000003" href="$classout_1_1PlainTrajectoryOutput.html#ae34ac30aa13ffa2bbc4de3e026ee90ff" title="Write forces file." alt="" coords="336,57,526,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="562,62,527,69,526,64,556,63"/>
+<area shape="rect" id="Node000004" href="$namespacebenchOutputWriters.html#af5c57e4e0d134d416e5335ea8e02b468" title=" " alt="" coords="108,65,288,93"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="318,79,288,82,288,77,323,79"/>
+<area shape="rect" id="Node000005" href="$perfOutputWritersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,65,60,93"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="90,80,60,82,60,77,95,78"/>
+</map>

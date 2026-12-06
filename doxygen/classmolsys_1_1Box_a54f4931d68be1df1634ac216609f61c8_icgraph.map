@@ -1,14 +1,14 @@
 <map id="molsys::Box::scaleBox" name="molsys::Box::scaleBox">
 <area shape="rect" id="Node000001" title=" " alt="" coords="795,79,963,107"/>
-<area shape="rect" id="Node000002" href="$classmanostat_1_1Manostat.html#a4b65fc81a45d80013139b247602ece8b" title="Scale and validate a candidate cell." alt="" coords="591,40,747,85"/>
+<area shape="rect" id="Node000002" href="$classmanostat_1_1Manostat.html#a919ec48c833b8a4412b92e3a0e41db04" title="Scale and validate a candidate cell." alt="" coords="591,40,747,85"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="777,78,747,76,747,71,782,79"/>
 <area shape="rect" id="Node000008" href="$testFrame_8cpp.html#a8b371284faf40a8085f699ae3ccea770" title=" " alt="" coords="642,108,696,136"/>
 <area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="782,107,697,121,696,116,777,107"/>
-<area shape="rect" id="Node000003" href="$classmanostat_1_1Manostat.html#ae9cc2078d15758378827a07a2d01fb9f" title="Validate a resize without changing the live cell or atoms." alt="" coords="391,40,543,85"/>
+<area shape="rect" id="Node000003" href="$classmanostat_1_1Manostat.html#a95639561ad25ab0f837cba4ca920c538" title="Validate a resize without changing the live cell or atoms." alt="" coords="391,40,543,85"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="573,63,544,65,544,60,579,62"/>
-<area shape="rect" id="Node000004" href="$classmanostat_1_1BerendsenManostat.html#a7a9748b3087f0741329d35036cd661e5" title="apply Berendsen manostat for NPT ensemble" alt="" coords="122,5,343,50"/>
+<area shape="rect" id="Node000004" href="$classmanostat_1_1BerendsenManostat.html#a7d8048a03aad0abb042ddc3de8b670bf" title="apply Berendsen manostat for NPT ensemble" alt="" coords="122,5,343,50"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="373,49,344,47,344,41,378,49"/>
-<area shape="rect" id="Node000006" href="$classmanostat_1_1StochasticRescalingManostat.html#adcfbf354678725eac1c03cb49e24ad07" title="apply Stochastic Rescaling manostat for NPT ensemble" alt="" coords="122,75,343,119"/>
+<area shape="rect" id="Node000006" href="$classmanostat_1_1StochasticRescalingManostat.html#a3acf18b1230d6bafff8d967eb8260fe8" title="apply Stochastic Rescaling manostat for NPT ensemble" alt="" coords="122,75,343,119"/>
 <area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="373,76,344,83,343,78,378,75"/>
 <area shape="rect" id="Node000005" href="$testManostatRegressions_8cpp.html#a6594458f6116298ac8ad8c72c8edfbdf" title=" " alt="" coords="5,23,74,51"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="104,35,75,38,73,33,109,32"/>

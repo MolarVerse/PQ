@@ -1,0 +1,5 @@
+<map id="GeneralSettings::getNumberOfCells" name="GeneralSettings::getNumberOfCells">
+<area shape="rect" id="Node000001" title="gets the number of cells for the cell list" alt="" coords="122,5,328,50"/>
+<area shape="rect" id="Node000002" href="$testCelllistParser_8cpp.html#a2927ccbfeae1e1a1bd9df60109580574" title="tests parsing the &quot;cell&#45;number&quot; command" alt="" coords="5,14,74,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,28,74,30,74,25,109,27"/>
+</map>

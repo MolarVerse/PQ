@@ -1,29 +1,25 @@
 <map id="input::guffdat::GuffDatReader::read" name="input::guffdat::GuffDatReader::read">
-<area shape="rect" id="Node000001" title="reads the guff.dat file" alt="" coords="5,283,218,327"/>
-<area shape="rect" id="Node000002" href="$namespaceutilities.html#a21ee0515bf8768bf6673fd0b376c9b3e" title="get commands from a line" alt="" coords="272,231,472,259"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,280,296,262,291,264,212,285"/>
-<area shape="rect" id="Node000003" href="$classinput_1_1guffdat_1_1GuffDatReader.html#aefc4bd9acdb570b516dfe4ad689f54f8" title="parses a line from the guff.dat file" alt="" coords="266,283,478,327"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="217,302,253,304,248,306,219,308"/>
-<area shape="rect" id="Node000014" href="$namespaceutilities.html#abbd684a64c3b01b9a51b4fb24c072d8c" title="Removes comments from a line." alt="" coords="272,351,472,379"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="211,325,296,346,291,348,211,331"/>
-<area shape="rect" id="Node000004" href="$classinput_1_1guffdat_1_1GuffDatReader.html#a5d03fbe772187c126727b9daade27d23" title="checks which nonCoulombic type is given and adds the corresponding nonCoulombic pair" alt="" coords="526,179,738,223"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="451,280,477,268,500,251,525,233,536,231,541,229,527,238,504,255,479,273,453,285"/>
-<area shape="rect" id="Node000011" href="$classinput_1_1guffdat_1_1GuffDatReader.html#a042de94cd3d7fe5789bb0d06dfa15a2b" title="Determine if both provided molecule types are of the water molecule type." alt="" coords="526,248,738,293"/>
-<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="478,288,513,286,508,287,479,293"/>
-<area shape="rect" id="Node000012" href="$classsettings_1_1PotentialSettings.html#a93d6abf4c1483aca90ed3b9e7715307b" title="get the Coulomb radius cut off" alt="" coords="536,317,729,362"/>
-<area shape="poly" id="edge11_Node000003_Node000012" title=" " alt="" coords="478,316,523,325,518,325,478,322"/>
-<area shape="rect" id="Node000013" href="$classmolsys_1_1MoleculeType.html#aab97d83442c07c4d276810957607fb14" title="get the internal atom type of an atom" alt="" coords="550,387,715,431"/>
-<area shape="poly" id="edge12_Node000003_Node000013" title=" " alt="" coords="452,325,479,337,504,355,527,372,541,381,536,380,525,377,500,359,477,342,451,331"/>
-<area shape="rect" id="Node000005" href="$classinput_1_1guffdat_1_1GuffDatReader.html#ae7302112e21e6d20d7ed89ab71927a84" title="adds a buckingham pair to the guffNonCoulombic potential" alt="" coords="786,5,999,50"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="651,176,708,119,745,87,785,60,794,58,799,56,788,65,748,92,711,123,655,180"/>
-<area shape="rect" id="Node000006" href="$classinput_1_1guffdat_1_1GuffDatReader.html#a844c28cbab8adc69d5bc94a350588d57" title="adds a guff pair to the guffNonCoulombic potential" alt="" coords="786,75,999,119"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="679,176,785,129,807,124,802,126,787,134,681,181"/>
-<area shape="rect" id="Node000007" href="$classinput_1_1guffdat_1_1GuffDatReader.html#af506f33b2d94a518918e39c31fbbabad" title="adds a lennard jones pair to the guffNonCoulombic potential" alt="" coords="786,144,999,189"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="738,184,773,182,768,183,739,189"/>
-<area shape="rect" id="Node000008" href="$classinput_1_1guffdat_1_1GuffDatReader.html#a22e6e5ac1b7601c85b2f5be4227c764a" title="adds a morse pair to the guffNonCoulombic potential" alt="" coords="786,213,999,258"/>
-<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="739,212,773,219,768,220,739,218"/>
-<area shape="rect" id="Node000009" href="$classsettings_1_1PotentialSettings.html#af2c3c43e59617c43ae4b2820a86644ee" title="get the nonCoulomb type" alt="" coords="796,283,989,327"/>
-<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="712,221,740,233,764,251,788,268,802,277,796,276,785,273,761,255,737,238,712,227"/>
-<area shape="rect" id="Node000010" href="$structNonCoulombTypeMeta.html#a30edecd996fb63bba4198e2023b17025" title=" " alt="" coords="808,352,977,397"/>
-<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="722,221,740,234,752,247,759,261,765,287,771,313,777,325,788,338,798,347,792,346,785,342,773,328,766,315,760,288,754,262,748,250,737,238,721,227"/>
+<area shape="rect" id="Node000001" title="reads the guff.dat file" alt="" coords="5,213,218,258"/>
+<area shape="rect" id="Node000002" href="$namespaceutilities.html#a21ee0515bf8768bf6673fd0b376c9b3e" title="get commands from a line" alt="" coords="272,162,472,190"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,210,296,192,291,195,212,215"/>
+<area shape="rect" id="Node000003" href="$classinput_1_1guffdat_1_1GuffDatReader.html#aefc4bd9acdb570b516dfe4ad689f54f8" title="parses a line from the guff.dat file" alt="" coords="266,213,478,258"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="218,233,253,235,248,236,218,238"/>
+<area shape="rect" id="Node000012" href="$namespaceutilities.html#abbd684a64c3b01b9a51b4fb24c072d8c" title="Removes comments from a line." alt="" coords="272,282,472,310"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="212,256,296,277,291,278,211,261"/>
+<area shape="rect" id="Node000004" href="$classinput_1_1guffdat_1_1GuffDatReader.html#a2983e67d2759b1cb06e93596fb760e56" title="checks which nonCoulombic type is given and adds the corresponding nonCoulombic pair" alt="" coords="526,144,738,189"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="458,210,528,194,534,193,459,215"/>
+<area shape="rect" id="Node000010" href="$classinput_1_1guffdat_1_1GuffDatReader.html#a042de94cd3d7fe5789bb0d06dfa15a2b" title="Determine if both provided molecule types are of the water molecule type." alt="" coords="526,213,738,258"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="478,233,513,235,508,236,479,238"/>
+<area shape="rect" id="Node000011" href="$classmolsys_1_1MoleculeType.html#aab97d83442c07c4d276810957607fb14" title="get the internal atom type of an atom" alt="" coords="550,283,715,327"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="459,256,537,279,532,279,458,261"/>
+<area shape="rect" id="Node000005" href="$classinput_1_1guffdat_1_1GuffDatReader.html#afced18dde6a5c72151be20e9ac24424c" title="adds a buckingham pair to the guffNonCoulombic potential" alt="" coords="786,5,999,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="661,141,716,101,785,60,797,57,802,55,788,65,719,105,663,146"/>
+<area shape="rect" id="Node000006" href="$classinput_1_1guffdat_1_1GuffDatReader.html#a1cbee9eec39db18ffa05eb7e5d27b417" title="adds a guff pair to the guffNonCoulombic potential" alt="" coords="786,75,999,119"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="718,141,789,125,794,123,720,146"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1guffdat_1_1GuffDatReader.html#a543300f67d2620d8d9a9fb05ca1f0731" title="adds a lennard jones pair to the guffNonCoulombic potential" alt="" coords="786,144,999,189"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="738,164,773,166,768,167,739,169"/>
+<area shape="rect" id="Node000008" href="$classinput_1_1guffdat_1_1GuffDatReader.html#ae6eafd35255b3d48f658d75df2b57729" title="adds a morse pair to the guffNonCoulombic potential" alt="" coords="786,213,999,258"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="719,187,794,209,789,209,719,192"/>
+<area shape="rect" id="Node000009" href="$structNonCoulombTypeMeta.html#a30edecd996fb63bba4198e2023b17025" title=" " alt="" coords="808,283,977,327"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="719,187,740,199,756,217,765,235,773,252,788,268,797,277,792,275,785,272,768,255,760,237,752,220,737,203,718,192"/>
 </map>

@@ -1,0 +1,7 @@
+<map id="TestOutputUtils::openFile" name="TestOutputUtils::openFile">
+<area shape="rect" id="Node000001" title=" " alt="" coords="107,32,291,60"/>
+<area shape="rect" id="Node000002" href="$testOutput_8cpp.html#a2a12d3952ec35f494e63bb8551695437" title="tests that the file is opened with the first write, not the construction" alt="" coords="5,5,59,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,30,59,26,59,21,96,28"/>
+<area shape="rect" id="Node000003" href="$testOutput_8cpp.html#a22804817e75942b612bc547e9928ea94" title="tests that a file that cannot be opened is reported" alt="" coords="5,57,59,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="89,63,60,70,59,65,94,61"/>
+</map>

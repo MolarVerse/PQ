@@ -1,0 +1,7 @@
+<map id="out::LogOutput::writeInitialMomentum" name="out::LogOutput::writeInitialMomentum">
+<area shape="rect" id="Node000001" title="write initial momentum to log file" alt="" coords="5,5,201,50"/>
+<area shape="rect" id="Node000002" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="249,5,448,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,25,236,27,231,28,201,30"/>
+<area shape="rect" id="Node000003" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="496,14,660,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="449,25,483,28,478,28,449,30"/>
+</map>

@@ -1,7 +1,9 @@
 <map id="configurator::HybridConfigurator" name="configurator::HybridConfigurator">
-<area shape="rect" id="Node000001" title=" " alt="" coords="38,151,287,491"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,149,78"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,75,81,126,83,134,78,134,76,127,75,80"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="230,5,268,78"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="240,75,223,136,218,134,237,80"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="312,486,561,848"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,173,201,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,242,161,322,215,411,257,468,304,524,299,525,253,471,210,414,156,325,119,248"/>
+<area shape="rect" id="Node000003" href="$classlinalg_1_1Vector3D.html" title=" " alt="" coords="224,5,648,413"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="438,410,439,470,434,468,435,414"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="673,173,712,245"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="694,243,689,324,679,370,663,414,623,481,574,542,571,538,619,478,658,412,674,369,683,324,691,247"/>
 </map>

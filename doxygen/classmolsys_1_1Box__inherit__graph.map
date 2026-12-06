@@ -1,7 +1,7 @@
 <map id="molsys::Box" name="molsys::Box">
 <area shape="rect" id="Node000001" title="This class represents the unit cell of a general triclinic box." alt="" coords="107,5,339,524"/>
-<area shape="rect" id="Node000002" href="$classmolsys_1_1OrthorhombicBox.html" title="This class represents the unit cell of an orthorhombic box." alt="" coords="5,748,211,1133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,536,143,749,138,748,176,542"/>
-<area shape="rect" id="Node000003" href="$classmolsys_1_1TriclinicBox.html" title="This class represents the unit cell of a triclinic box." alt="" coords="236,572,442,1309"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="270,536,278,573,273,572,270,542"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1OrthorhombicBox.html" title="This class represents the unit cell of an orthorhombic box." alt="" coords="5,760,211,1144"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,536,143,760,138,759,177,541"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1TriclinicBox.html" title="This class represents the unit cell of a triclinic box." alt="" coords="236,572,442,1332"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="269,536,278,573,272,572,269,542"/>
 </map>

@@ -1,19 +1,19 @@
 <map id="utilities::SerialWorker" name="utilities::SerialWorker">
-<area shape="rect" id="Node000001" title="runs tasks one after another on a single background thread" alt="" coords="340,318,490,592"/>
+<area shape="rect" id="Node000001" title="runs tasks one after another on a single background thread" alt="" coords="340,318,490,547"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,151,54,223"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="47,220,73,258,104,292,157,333,215,367,272,396,327,421,322,422,270,401,212,372,154,337,101,296,69,261,48,225"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="47,220,74,258,106,292,158,329,215,360,272,384,327,405,321,406,270,389,212,364,155,333,102,296,70,262,48,226"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="87,151,167,223"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="158,220,230,292,330,382,325,383,226,296,158,225"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,220,233,292,329,369,324,370,230,296,158,226"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="191,151,322,223"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="278,220,334,314,329,314,276,225"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="280,220,335,304,329,304,278,225"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="346,151,484,223"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="416,221,417,302,413,301,414,225"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="416,220,417,302,413,300,414,225"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="395,5,435,78"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="416,75,418,134,412,133,414,80"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="508,151,546,223"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="514,221,481,304,477,301,511,225"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="513,221,476,305,472,301,509,224"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="570,151,670,223"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="614,221,602,259,584,296,547,344,504,386,501,382,543,340,579,293,598,257,610,225"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="613,221,600,260,580,296,545,337,505,373,502,368,541,333,575,293,595,258,609,225"/>
 <area shape="rect" id="Node000009" title=" " alt="" coords="694,151,779,223"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="718,221,693,261,662,296,625,329,585,359,506,409,503,404,582,354,622,325,658,292,689,257,714,224"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="719,221,693,261,661,296,624,326,585,352,506,395,504,390,582,347,621,321,657,292,689,258,714,224"/>
 </map>

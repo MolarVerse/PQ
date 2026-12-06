@@ -1,0 +1,23 @@
+<map id="exc::InternalException" name="exc::InternalException">
+<area shape="rect" id="Node000001" title="Exception for internal errors that should never happen." alt="" coords="375,748,530,843"/>
+<area shape="rect" id="Node000002" href="$classexc_1_1BaseException.html" title=" " alt="" coords="254,524,467,675"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="404,686,433,749,428,747,401,691"/>
+<area shape="rect" id="Node000003" href="$classexc_1_1PQException.html" title="Base class for all custom exceptions in the application." alt="" coords="102,289,238,451"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="247,459,301,524,296,525,246,465"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,144,108,216"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="85,226,125,289,119,290,86,232"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="132,144,208,216"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="170,214,173,273,167,272,170,219"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="106,5,234,95"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="170,107,173,144,167,144,170,112"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="232,144,364,216"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="281,219,256,267,249,277,244,275,252,264,283,214"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="263,334,306,406"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="297,403,333,508,328,508,295,408"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="330,334,543,406"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="427,404,393,510,389,507,423,408"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="538,563,652,636"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="572,634,499,736,495,732,567,637"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="567,326,722,415"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="634,428,605,565,601,562,630,432"/>
+</map>

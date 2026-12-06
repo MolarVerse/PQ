@@ -1,7 +1,7 @@
 var classff_1_1AngleForceField =
 [
     [ "AngleForceField", "classff_1_1AngleForceField.html#a0450a853b262ef5acdec6c95a73eef19", null ],
-    [ "calculateEnergyAndForces", "classff_1_1AngleForceField.html#a38f710829cde3079301368cfb557740c", null ],
+    [ "calculateEnergyAndForces", "classff_1_1AngleForceField.html#ab0aed0a5cafa47353543332c6bcde564", null ],
     [ "getParams", "classff_1_1AngleForceField.html#a406be04ff900b1e0c6a495aba51251dd", null ],
     [ "getType", "classff_1_1AngleForceField.html#ab3eb9eedfe0afee23d3f627dcaf7a17d", null ],
     [ "isLinker", "classff_1_1AngleForceField.html#a78c42e358ec2a6b0e33f3459bb05fdb3", null ],

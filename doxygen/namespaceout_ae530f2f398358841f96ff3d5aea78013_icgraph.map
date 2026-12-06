@@ -1,0 +1,12 @@
+<map id="out::energyColumnLabel" name="out::energyColumnLabel">
+<area shape="rect" id="Node000001" title="column label with unit, e.g. &quot;E(TOT)[kcal/mol]&quot;" alt="" coords="620,48,801,76"/>
+<area shape="rect" id="Node000002" href="$namespaceout.html#ae3f4d47ad38246457b3771cd4ec11bc4" title="column names line of the .en file, one token per data column" alt="" coords="407,23,572,51"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="602,50,573,49,573,44,607,50"/>
+<area shape="rect" id="Node000005" href="$testEnergyColumns_8cpp.html#a1f2b05aa6631fc17b17ca96b930fb3fe" title="tests column labels and the header lines" alt="" coords="246,74,314,102"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="608,69,315,88,314,83,602,68"/>
+<area shape="rect" id="Node000003" href="$classout_1_1EnergyOutput.html#abe0dff2c0f7c9006ffd22fd4e4704d15" title="Write the marker (if not yet written) and the column names line." alt="" coords="201,5,359,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="389,33,360,34,359,29,394,32"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="417,55,315,82,314,77,412,55"/>
+<area shape="rect" id="Node000004" href="$classout_1_1EnergyOutput.html#aa91039fe7021bc1551396d4e2813a51d" title="Write the energy output." alt="" coords="5,5,153,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="182,28,153,30,152,25,188,27"/>
+</map>

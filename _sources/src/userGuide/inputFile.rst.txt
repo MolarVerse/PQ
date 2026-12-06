@@ -99,7 +99,7 @@ Possible options are:
 
    4. **qmmm-md** - Represents a hybrid quantum mechanics - molecular mechanics molecular dynamics simulation.
 
-   5. **mm-opt** - represents a geometry optimization calculation using molecular mechanics.
+   5. **mm-opt** - represents a geometry optimization calculation using molecular mechanics. If the optimizer has not converged after ``nstep`` epochs, PQ writes a warning and ends normally. With :ref:`shake <shakeKey>` = ``on`` or ``mshake`` the constrained bonds keep their length and the forces are projected onto the constraints, so convergence uses the constrained forces (see ``examples/h2o_mm_opt_shake`` and ``examples/h2o_mm_opt_mshake``). The SHAKE projection uses ``shake-iter``, ``rattle-iter`` and :ref:`opt-rattle-timestep <optrattletimestepKey>`; for rigid molecules M-SHAKE is the direct choice. ``mm-opt`` stops with an error if ``distance-constraints`` is on. See ``examples/ar3_mm_opt`` for a small input.
 
    6. **mm-hessian** - represents a molecular mechanics Hessian calculation. By default, the geometry is optimized first and the Hessian is built at the optimized structure. Set ``optimize_before_hessian = false`` to calculate the Hessian directly at the input geometry.
 
@@ -354,6 +354,59 @@ The ``charge_file`` keyword sets the name for the :ref:`chargeFile`, which store
 
 .. centered:: *default value* = "default.chrg"
 
+.. _trajformatkey:
+
+Trajectory Format
+=================
+
+.. admonition:: Key
+    :class: tip
+
+    traj_format = {string} -> "xyz"
+
+The ``traj_format`` keyword sets how MD runs write positions, velocities, forces and charges:
+
+    - **xyz** (default): the :ref:`trajectoryFile`, :ref:`velocityFile`, :ref:`forceFile` and :ref:`chargeFile`
+    - **extxyz**: one :ref:`extxyzFile` instead of these four files
+    - **h5md**: one :ref:`h5mdFile` instead of these four files (needs PQ built with ``-DBUILD_WITH_HDF5=ON``)
+    - **ase**: one :ref:`aseTrajFile` in ASE units instead of these four files
+
+.. _extxyzfilekey:
+
+Extended XYZ File
+=================
+
+.. admonition:: Key
+    :class: tip
+
+    extxyz_file = {file} -> "default.extxyz"
+
+The ``extxyz_file`` keyword sets the name of the :ref:`extxyzFile`, which is written if ``traj_format = extxyz``. Like the other output files, it follows ``file_prefix``.
+
+.. _h5mdfilekey:
+
+H5MD File
+=========
+
+.. admonition:: Key
+    :class: tip
+
+    h5md_file = {file} -> "default.h5md"
+
+The ``h5md_file`` keyword sets the name of the :ref:`h5mdFile`, which is written if ``traj_format = h5md``. Like the other output files, it follows ``file_prefix``.
+
+.. _asetrajfilekey:
+
+ASE Trajectory File
+===================
+
+.. admonition:: Key
+    :class: tip
+
+    ase_traj_file = {file} -> "default.ase.traj"
+
+The ``ase_traj_file`` keyword sets the name of the :ref:`aseTrajFile`, which is written if ``traj_format = ase``. Like the other output files, it follows ``file_prefix``.
+
 .. _energyfilekey:
 
 Energy File
@@ -438,6 +491,20 @@ The ``reference_file`` keyword sets the name for the :ref:`refFile`, which lists
 
 .. centered:: *default value* = "default.ref"
 
+.. _optfilekey:
+
+Optimization File
+=================
+
+.. admonition:: Key
+    :class: tip
+
+    opt_file = {file} -> "default.opt"
+
+The ``opt_file`` keyword sets the name of the file in which geometry optimization jobs record the convergence of every step. Each line holds the step, the absolute and relative energy difference, the maximum and the RMS force, one flag per criterion (1: converged, -1: not converged, 0: criterion not used) and the four thresholds in the same order.
+
+.. centered:: *default value* = "default.opt"
+
 .. _rstfilekey:
 
 Restart File
@@ -446,9 +513,9 @@ Restart File
 .. admonition:: Key
     :class: tip
 
-    rst_file = {file} -> "default.rst"
+    restart_file = {file} -> "default.rst"
 
-The ``rst_file`` keyword sets the name for the :ref:`restartFile`, which contains all necessary information to restart (*i.e.* continue) the calculation from its current timestamp.
+The ``restart_file`` keyword sets the name for the :ref:`restartFile`, which contains all necessary information to restart (*i.e.* continue) the calculation from its current timestamp.
 
 .. centered:: *default value* = "default.rst"
 
@@ -800,7 +867,7 @@ To initialize the velocities of the system according to the target temperature w
 
 Possible options are:
 
-   1. **false** (default) - velocities are taken from start file
+   1. **false** (default) - velocities are taken from start file; if they are all zero, the MD starts at 0 K and PQ writes a warning unless the start temperature (``start_temp``, else ``temp``) is 0 K
 
    2. **true** - velocities are initialized according to a Boltzmann distribution at the target temperature, if all velocities in the start file are zero or not given
 
@@ -841,6 +908,9 @@ Starting Temperature
     start_temp = {double} K
 
 With the ``start_temp`` keyword the initial temperature in ``K`` of the system can be set. If a value is given the PQ application will perform a temperature ramping from the ``start_temp`` to the ``temp`` value.
+
+.. Note::
+    ``start_temp`` only sets the start of the temperature ramp, it does not set the velocities. If all velocities in the start file are zero, set ``init_velocities = true``; otherwise the MD starts at 0 K and PQ writes a warning (none for a 0 K start).
 
 .. _endTemperatureKey:
 
@@ -1081,6 +1151,8 @@ Possible options are:
 
    6. **full_anisotropic** - all axes are coupled in an anisotropic way and the box angles are also scaled
 
+      This needs a box that can change its angles, so the box becomes a triclinic box also if the start file gives angles of 90°. Triclinic boxes are only supported for QM-MD and RP-QM-MD; in a classical MM-MD run ``full_anisotropic`` is refused with an error.
+
 .. _fixedAxisKey:
 
 Fixed Axis
@@ -1257,6 +1329,20 @@ With the ``freset_forces`` keyword the user can specify the frequency ``f`` at w
 
 .. centered:: *special case* = 0 -> nstep + 1
 
+.. _momentumwarnthresholdKey:
+
+Momentum Warn Threshold
+=======================
+
+.. admonition:: Key
+    :class: tip
+
+    momentum_warn_threshold = {double} -> 0.01
+
+With the ``momentum_warn_threshold`` keyword the user can set when PQ warns about a drifting total momentum: once per run, if the centre-of-mass velocity exceeds this fraction of the thermal velocity :math:`\sqrt{k_B T / m}` (mean atomic mass :math:`m`). The warning names the reset setting to change: ``freset`` if there is no periodic momentum reset (also after ``nreset``/``nscale`` have ended), or a smaller ``freset`` if the drift builds up between periodic resets. A value of 0 disables the warning.
+
+.. centered:: *default value* = 0.01
+
 .. _constraintsKeys:
 
 ****************
@@ -1307,9 +1393,9 @@ Shake Iteration
 
     shake-iter = {uint+} -> 20
 
-With the ``shake-iter`` keyword the user can specify the maximum number of iterations until the convergence of the bond lengths should be reached within the shake algorithm.
+With the ``shake-iter`` keyword the user can specify the maximum number of iterations until the convergence of the bond lengths should be reached within the shake algorithm. In ``mm-opt`` each step moves the atoms much further than an MD step, so the default there is 1000.
 
-.. centered:: *default value* = 20
+.. centered:: *default value* = 20 (1000 in ``mm-opt``)
 
 .. _rattletoleranceKey:
 
@@ -1337,9 +1423,23 @@ Rattle Iteration
 
     rattle-iter = {uint+} -> 20
 
-With the ``rattle-iter`` keyword the user can specify the maximum number of iterations until the convergence of the velocities of the shaked bonds should be reached within the rattle algorithm.
+With the ``rattle-iter`` keyword the user can specify the maximum number of iterations until the convergence of the velocities of the shaked bonds should be reached within the rattle algorithm. In ``mm-opt`` RATTLE projects the full force in each step, so the default there is 1000.
 
-.. centered:: *default value* = 20
+.. centered:: *default value* = 20 (1000 in ``mm-opt``)
+
+.. _optrattletimestepKey:
+
+Optimization Rattle Time Step
+=============================
+
+.. admonition:: Key
+    :class: tip
+
+    opt-rattle-timestep = {double} fs -> 1.0 fs
+
+``mm-opt`` has no time step, but RATTLE works on velocities. To remove the constraint components from the forces, ``mm-opt`` turns the forces into the velocities :math:`\Delta t \, F / m` with :math:`\Delta t` = ``opt-rattle-timestep``, applies RATTLE and turns them back into forces. RATTLE stops when these velocities meet ``rattle-tolerance``, so a larger ``opt-rattle-timestep`` projects the forces more tightly and needs more ``rattle-iter``. Only used in ``mm-opt`` with :ref:`shake <shakeKey>`.
+
+.. centered:: *default value* = 1.0 fs
 
 .. _mshaketoleranceKey:
 
@@ -1528,13 +1628,23 @@ NonCoulombRadiusCutoff
 
     rnoncoulomb = {double} :math:`\mathrm{\mathring{A}}` -> :ref:`rcoulomb <radialCoulombCutoffKey>`
 
-With the ``rnoncoulomb`` keyword the user can specify the cutoff radius for non-coulomb interactions between water type molecules.
-
-.. Note::
-
-    This keyword is only considered if usage of an intermolecular water model is requested.
+With the ``rnoncoulomb`` keyword the user can specify the cutoff radius for non-coulomb interactions.
 
 .. centered:: *default value* = the value of :ref:`rcoulomb <radialCoulombCutoffKey>`
+
+.. _noncoulombRadiusWaterKey:
+
+NonCoulombRadiusCutoffWater
+===========================
+
+.. admonition:: Key
+    :class: tip
+
+    rnoncoulomb_water = {double} :math:`\mathrm{\mathring{A}}` -> :ref:`rnoncoulomb <noncoulombRadiusKey>`
+
+With the ``rnoncoulomb_water`` keyword the user can specify a dedicated cutoff radius for the non-coulomb interactions of the intermolecular :ref:`water models <waterModelKeys>` only. All other non-coulomb interactions keep using :ref:`rnoncoulomb <noncoulombRadiusKey>`.
+
+.. centered:: *default value* = the value of :ref:`rnoncoulomb <noncoulombRadiusKey>`
 
 .. _longrangecorrectionKeys:
 
@@ -2192,9 +2302,49 @@ Learning Rate Decay
 .. admonition:: Key
     :class: tip
 
-    learning-rate-decay = {double}
+    learning-rate-decay = {double} -> 1.0
 
-With the ``learning-rate-decay`` keyword the user can specify the decay speed of the learning rate. Pay attention this key is used at the moment for different kind of decay strategies and therefore the value is dependent on the chosen strategy.
+With the ``learning-rate-decay`` keyword the user can specify the decay speed of the learning rate. Its meaning depends on the strategy. For ``exponential-decay`` the learning rate after step *n* is the initial learning rate times exp(-decay · *n* / ``nstep``), so the default of 1.0 lowers it by a factor of e over the run. For ``constant-decay`` the value is subtracted from the learning rate at every update; it has no default there and must be set.
+
+.. _learningrateupdatefreqKey:
+
+Learning Rate Update Frequency
+==============================
+
+.. admonition:: Key
+    :class: tip
+
+    learning-rate-update-freq = {uint+} -> 1
+
+With the ``learning-rate-update-freq`` keyword the user can specify after how many optimization steps the learning rate is updated. It is used by the **constant-decay** strategy; the **exponential-decay** strategy recalculates the learning rate in every step and the **constant** strategy never changes it.
+
+.. centered:: *default value* = 1
+
+.. _minlearningrateKey:
+
+Minimum Learning Rate
+=====================
+
+.. admonition:: Key
+    :class: tip
+
+    min-learning-rate = {double} -> 1e-15
+
+With the ``min-learning-rate`` keyword the user can specify the lowest value the learning rate may take. If a strategy would go below it, the learning rate is set to this value and a warning is written. The value has to be greater than zero and smaller than :ref:`max-learning-rate <maxlearningrateKey>`, if that is set.
+
+.. centered:: *default value* = 1e-15
+
+.. _maxlearningrateKey:
+
+Maximum Learning Rate
+=====================
+
+.. admonition:: Key
+    :class: tip
+
+    max-learning-rate = {double}
+
+With the ``max-learning-rate`` keyword the user can specify the highest value the learning rate may take. If a strategy would go above it, the learning rate is set to this value and a warning is written. The value has to be greater than zero and greater than :ref:`min-learning-rate <minlearningrateKey>`. If the keyword is not set, the learning rate has no upper limit.
 
 .. _convergenceKeys:
 
@@ -2268,21 +2418,6 @@ With the ``use-rms-force-conv`` keyword the user can enable or disable the root 
 
 .. centered:: *default value* = true
 
-.. _energyconvergencethresholdKey:
-
-Energy Convergence Threshold
-============================
-
-.. admonition:: Key
-    :class: tip
-
-    energy-conv = {double} -> 1e-6
-
-With the ``energy-conv`` keyword the user can specify the energy convergence threshold for all kind of optimization jobs.
-This keyword will set both the absolute and relative energy convergence threshold.
-
-.. centered:: *default value* = 1e-6
-
 .. _relativeenergyconvergencethresholdKey:
 
 Relative Energy Convergence Threshold
@@ -2308,20 +2443,6 @@ Absolute Energy Convergence Threshold
     abs-energy-conv = {double} -> 1e-6
 
 With the ``abs-energy-conv`` keyword the user can specify the absolute energy convergence threshold for all kind of optimization jobs. This keyword overrides the ``energy-conv`` keyword.
-
-.. centered:: *default value* = 1e-6
-
-.. _forceconvergencethresholdKeys:
-
-Force Convergence Threshold
-===========================
-
-.. admonition:: Key
-    :class: tip
-
-    force-conv = {double} -> 1e-6
-
-With the ``force-conv`` keyword the user can specify the force convergence threshold for all kind of optimization jobs. This keyword will set both the maximum and root mean square force convergence threshold.
 
 .. centered:: *default value* = 1e-6
 

@@ -211,7 +211,7 @@ Input keys and string options are case-insensitive. Dashes and underscores are t
 <li><p><strong>qm-md</strong> - Represents a full quantum mechanics molecular dynamics simulation. For more information see the <a class="reference internal" href="#qmkeys"><span class="std std-ref">QM Keys</span></a> section.</p></li>
 <li><p><strong>qm-rpmd</strong> - Represents a full quantum mechanics ring polymer molecular dynamics simulation. For more information see the <a class="reference internal" href="#ringpolymermdkeys"><span class="std std-ref">Ring Polymer MD Keys</span></a> section</p></li>
 <li><p><strong>qmmm-md</strong> - Represents a hybrid quantum mechanics - molecular mechanics molecular dynamics simulation.</p></li>
-<li><p><strong>mm-opt</strong> - represents a geometry optimization calculation using molecular mechanics.</p></li>
+<li><p><strong>mm-opt</strong> - represents a geometry optimization calculation using molecular mechanics. If the optimizer has not converged after <code class="docutils literal notranslate"><span class="pre">nstep</span></code> epochs, PQ writes a warning and ends normally. With <a class="reference internal" href="#shakekey"><span class="std std-ref">shake</span></a> = <code class="docutils literal notranslate"><span class="pre">on</span></code> or <code class="docutils literal notranslate"><span class="pre">mshake</span></code> the constrained bonds keep their length and the forces are projected onto the constraints, so convergence uses the constrained forces (see <code class="docutils literal notranslate"><span class="pre">examples/h2o_mm_opt_shake</span></code> and <code class="docutils literal notranslate"><span class="pre">examples/h2o_mm_opt_mshake</span></code>). The SHAKE projection uses <code class="docutils literal notranslate"><span class="pre">shake-iter</span></code>, <code class="docutils literal notranslate"><span class="pre">rattle-iter</span></code> and <a class="reference internal" href="#optrattletimestepkey"><span class="std std-ref">opt-rattle-timestep</span></a>; for rigid molecules M-SHAKE is the direct choice. <code class="docutils literal notranslate"><span class="pre">mm-opt</span></code> stops with an error if <code class="docutils literal notranslate"><span class="pre">distance-constraints</span></code> is on. See <code class="docutils literal notranslate"><span class="pre">examples/ar3_mm_opt</span></code> for a small input.</p></li>
 <li><p><strong>mm-hessian</strong> - represents a molecular mechanics Hessian calculation. By default, the geometry is optimized first and the Hessian is built at the optimized structure. Set <code class="docutils literal notranslate"><span class="pre">optimize_before_hessian</span> <span class="pre">=</span> <span class="pre">false</span></code> to calculate the Hessian directly at the input geometry.</p></li>
 </ol>
 </div></blockquote>
@@ -395,6 +395,46 @@ directly if there is not enough free memory to hold the queued frames.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">charge_file</span></code> keyword sets the name for the <a class="reference internal" href="outputFiles.html#chargefile"><span class="std std-ref">Charge File</span></a>, which stores the atomic partial charges throughout the MD simulation.</p>
 <p class="centered">
 <strong><em>default value</em> = “default.chrg”</strong></p></section>
+<section id="trajectory-format">
+<span id="trajformatkey"></span><h3>Trajectory Format<a class="headerlink" href="#trajectory-format" title="Link to this heading"></a></h3>
+<div class="tip admonition">
+<p class="admonition-title">Key</p>
+<p>traj_format = {string} -&gt; “xyz”</p>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">traj_format</span></code> keyword sets how MD runs write positions, velocities, forces and charges:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>xyz</strong> (default): the <a class="reference internal" href="outputFiles.html#trajectoryfile"><span class="std std-ref">Trajectory File</span></a>, <a class="reference internal" href="outputFiles.html#velocityfile"><span class="std std-ref">Velocity File</span></a>, <a class="reference internal" href="outputFiles.html#forcefile"><span class="std std-ref">Force File</span></a> and <a class="reference internal" href="outputFiles.html#chargefile"><span class="std std-ref">Charge File</span></a></p></li>
+<li><p><strong>extxyz</strong>: one <a class="reference internal" href="outputFiles.html#extxyzfile"><span class="std std-ref">Extended XYZ File</span></a> instead of these four files</p></li>
+<li><p><strong>h5md</strong>: one <a class="reference internal" href="outputFiles.html#h5mdfile"><span class="std std-ref">H5MD File</span></a> instead of these four files (needs PQ built with <code class="docutils literal notranslate"><span class="pre">-DBUILD_WITH_HDF5=ON</span></code>)</p></li>
+<li><p><strong>ase</strong>: one <a class="reference internal" href="outputFiles.html#asetrajfile"><span class="std std-ref">ASE Trajectory File</span></a> in ASE units instead of these four files</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="extended-xyz-file">
+<span id="extxyzfilekey"></span><h3>Extended XYZ File<a class="headerlink" href="#extended-xyz-file" title="Link to this heading"></a></h3>
+<div class="tip admonition">
+<p class="admonition-title">Key</p>
+<p>extxyz_file = {file} -&gt; “default.extxyz”</p>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">extxyz_file</span></code> keyword sets the name of the <a class="reference internal" href="outputFiles.html#extxyzfile"><span class="std std-ref">Extended XYZ File</span></a>, which is written if <code class="docutils literal notranslate"><span class="pre">traj_format</span> <span class="pre">=</span> <span class="pre">extxyz</span></code>. Like the other output files, it follows <code class="docutils literal notranslate"><span class="pre">file_prefix</span></code>.</p>
+</section>
+<section id="h5md-file">
+<span id="h5mdfilekey"></span><h3>H5MD File<a class="headerlink" href="#h5md-file" title="Link to this heading"></a></h3>
+<div class="tip admonition">
+<p class="admonition-title">Key</p>
+<p>h5md_file = {file} -&gt; “default.h5md”</p>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">h5md_file</span></code> keyword sets the name of the <a class="reference internal" href="outputFiles.html#h5mdfile"><span class="std std-ref">H5MD File</span></a>, which is written if <code class="docutils literal notranslate"><span class="pre">traj_format</span> <span class="pre">=</span> <span class="pre">h5md</span></code>. Like the other output files, it follows <code class="docutils literal notranslate"><span class="pre">file_prefix</span></code>.</p>
+</section>
+<section id="ase-trajectory-file">
+<span id="asetrajfilekey"></span><h3>ASE Trajectory File<a class="headerlink" href="#ase-trajectory-file" title="Link to this heading"></a></h3>
+<div class="tip admonition">
+<p class="admonition-title">Key</p>
+<p>ase_traj_file = {file} -&gt; “default.ase.traj”</p>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">ase_traj_file</span></code> keyword sets the name of the <a class="reference internal" href="outputFiles.html#asetrajfile"><span class="std std-ref">ASE Trajectory File</span></a>, which is written if <code class="docutils literal notranslate"><span class="pre">traj_format</span> <span class="pre">=</span> <span class="pre">ase</span></code>. Like the other output files, it follows <code class="docutils literal notranslate"><span class="pre">file_prefix</span></code>.</p>
+</section>
 <section id="energy-file">
 <span id="energyfilekey"></span><h3>Energy File<a class="headerlink" href="#energy-file" title="Link to this heading"></a></h3>
 <div class="tip admonition">
@@ -453,13 +493,22 @@ directly if there is not enough free memory to hold the queued frames.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">reference_file</span></code> keyword sets the name for the <a class="reference internal" href="outputFiles.html#reffile"><span class="std std-ref">Reference File</span></a>, which lists the sources to be cited when publishing data with the chosen settings.</p>
 <p class="centered">
 <strong><em>default value</em> = “default.ref”</strong></p></section>
+<section id="optimization-file">
+<span id="optfilekey"></span><h3>Optimization File<a class="headerlink" href="#optimization-file" title="Link to this heading"></a></h3>
+<div class="tip admonition">
+<p class="admonition-title">Key</p>
+<p>opt_file = {file} -&gt; “default.opt”</p>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">opt_file</span></code> keyword sets the name of the file in which geometry optimization jobs record the convergence of every step. Each line holds the step, the absolute and relative energy difference, the maximum and the RMS force, one flag per criterion (1: converged, -1: not converged, 0: criterion not used) and the four thresholds in the same order.</p>
+<p class="centered">
+<strong><em>default value</em> = “default.opt”</strong></p></section>
 <section id="restart-file">
 <span id="rstfilekey"></span><h3>Restart File<a class="headerlink" href="#restart-file" title="Link to this heading"></a></h3>
 <div class="tip admonition">
 <p class="admonition-title">Key</p>
-<p>rst_file = {file} -&gt; “default.rst”</p>
+<p>restart_file = {file} -&gt; “default.rst”</p>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">rst_file</span></code> keyword sets the name for the <a class="reference internal" href="outputFiles.html#restartfile"><span class="std std-ref">Restart File</span></a>, which contains all necessary information to restart (<em>i.e.</em> continue) the calculation from its current timestamp.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">restart_file</span></code> keyword sets the name for the <a class="reference internal" href="outputFiles.html#restartfile"><span class="std std-ref">Restart File</span></a>, which contains all necessary information to restart (<em>i.e.</em> continue) the calculation from its current timestamp.</p>
 <p class="centered">
 <strong><em>default value</em> = “default.rst”</strong></p></section>
 <section id="stress-file">
@@ -695,7 +744,7 @@ Load ORCA before running PQ, or set <code class="docutils literal notranslate"><
 <p>Possible options are:</p>
 <blockquote>
 <div><ol class="arabic simple">
-<li><p><strong>false</strong> (default) - velocities are taken from start file</p></li>
+<li><p><strong>false</strong> (default) - velocities are taken from start file; if they are all zero, the MD starts at 0 K and PQ writes a warning unless the start temperature (<code class="docutils literal notranslate"><span class="pre">start_temp</span></code>, else <code class="docutils literal notranslate"><span class="pre">temp</span></code>) is 0 K</p></li>
 <li><p><strong>true</strong> - velocities are initialized according to a Boltzmann distribution at the target temperature, if all velocities in the start file are zero or not given</p></li>
 <li><p><strong>force</strong> - velocities are initialized according to a Boltzmann distribution at the target temperature, regardless of the velocities in the start file</p></li>
 </ol>
@@ -727,6 +776,10 @@ Load ORCA before running PQ, or set <code class="docutils literal notranslate"><
 <p>start_temp = {double} K</p>
 </div>
 <p>With the <code class="docutils literal notranslate"><span class="pre">start_temp</span></code> keyword the initial temperature in <code class="docutils literal notranslate"><span class="pre">K</span></code> of the system can be set. If a value is given the PQ application will perform a temperature ramping from the <code class="docutils literal notranslate"><span class="pre">start_temp</span></code> to the <code class="docutils literal notranslate"><span class="pre">temp</span></code> value.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">start_temp</span></code> only sets the start of the temperature ramp, it does not set the velocities. If all velocities in the start file are zero, set <code class="docutils literal notranslate"><span class="pre">init_velocities</span> <span class="pre">=</span> <span class="pre">true</span></code>; otherwise the MD starts at 0 K and PQ writes a warning (none for a 0 K start).</p>
+</div>
 </section>
 <section id="end-temperature">
 <span id="endtemperaturekey"></span><h3>End Temperature<a class="headerlink" href="#end-temperature" title="Link to this heading"></a></h3>
@@ -891,13 +944,15 @@ Atomic virial is also available when pressure coupling is disabled.</p>
 <p>With the <code class="docutils literal notranslate"><span class="pre">isotropy</span></code> keyword the isotropy of the pressure coupling for all manostat types is controlled.</p>
 <p>Possible options are:</p>
 <blockquote>
-<div><ol class="arabic simple">
+<div><ol class="arabic">
 <li><p><strong>isotropic</strong> (default) - all axes are scaled with the same scaling factor</p></li>
 <li><p><strong>xy</strong> - semi-isotropic settings, with axes <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> coupled isotropic</p></li>
 <li><p><strong>xz</strong> - semi-isotropic settings, with axes <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">z</span></code> coupled isotropic</p></li>
 <li><p><strong>yz</strong> - semi-isotropic settings, with axes <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">z</span></code> coupled isotropic</p></li>
 <li><p><strong>anisotropic</strong> - all axes are coupled in an anisotropic way</p></li>
-<li><p><strong>full_anisotropic</strong> - all axes are coupled in an anisotropic way and the box angles are also scaled</p></li>
+<li><p><strong>full_anisotropic</strong> - all axes are coupled in an anisotropic way and the box angles are also scaled</p>
+<p>This needs a box that can change its angles, so the box becomes a triclinic box also if the start file gives angles of 90°. Triclinic boxes are only supported for QM-MD and RP-QM-MD; in a classical MM-MD run <code class="docutils literal notranslate"><span class="pre">full_anisotropic</span></code> is refused with an error.</p>
+</li>
 </ol>
 </div></blockquote>
 </section>
@@ -1033,6 +1088,15 @@ response of the remaining axes.</p>
 <p class="centered">
 <strong><em>default value</em> = nstep + 1 (<em>i.e.</em> never)</strong></p><p class="centered">
 <strong><em>special case</em> = 0 -&gt; nstep + 1</strong></p></section>
+<section id="momentum-warn-threshold">
+<span id="momentumwarnthresholdkey"></span><h3>Momentum Warn Threshold<a class="headerlink" href="#momentum-warn-threshold" title="Link to this heading"></a></h3>
+<div class="tip admonition">
+<p class="admonition-title">Key</p>
+<p>momentum_warn_threshold = {double} -&gt; 0.01</p>
+</div>
+<p>With the <code class="docutils literal notranslate"><span class="pre">momentum_warn_threshold</span></code> keyword the user can set when PQ warns about a drifting total momentum: once per run, if the centre-of-mass velocity exceeds this fraction of the thermal velocity <span class="math notranslate nohighlight">\(\sqrt{k_B T / m}\)</span> (mean atomic mass <span class="math notranslate nohighlight">\(m\)</span>). The warning names the reset setting to change: <code class="docutils literal notranslate"><span class="pre">freset</span></code> if there is no periodic momentum reset (also after <code class="docutils literal notranslate"><span class="pre">nreset</span></code>/<code class="docutils literal notranslate"><span class="pre">nscale</span></code> have ended), or a smaller <code class="docutils literal notranslate"><span class="pre">freset</span></code> if the drift builds up between periodic resets. A value of 0 disables the warning.</p>
+<p class="centered">
+<strong><em>default value</em> = 0.01</strong></p></section>
 </section>
 <section id="constraints-keys">
 <span id="constraintskeys"></span><h2>Constraints Keys<a class="headerlink" href="#constraints-keys" title="Link to this heading"></a></h2>
@@ -1067,9 +1131,9 @@ response of the remaining axes.</p>
 <p class="admonition-title">Key</p>
 <p>shake-iter = {uint+} -&gt; 20</p>
 </div>
-<p>With the <code class="docutils literal notranslate"><span class="pre">shake-iter</span></code> keyword the user can specify the maximum number of iterations until the convergence of the bond lengths should be reached within the shake algorithm.</p>
+<p>With the <code class="docutils literal notranslate"><span class="pre">shake-iter</span></code> keyword the user can specify the maximum number of iterations until the convergence of the bond lengths should be reached within the shake algorithm. In <code class="docutils literal notranslate"><span class="pre">mm-opt</span></code> each step moves the atoms much further than an MD step, so the default there is 1000.</p>
 <p class="centered">
-<strong><em>default value</em> = 20</strong></p></section>
+<strong><em>default value</em> = 20 (1000 in <code class="docutils literal notranslate"><span class="pre">mm-opt</span></code>)</strong></p></section>
 <section id="rattle-tolerance">
 <span id="rattletolerancekey"></span><h3>Rattle Tolerance<a class="headerlink" href="#rattle-tolerance" title="Link to this heading"></a></h3>
 <div class="tip admonition">
@@ -1085,9 +1149,18 @@ response of the remaining axes.</p>
 <p class="admonition-title">Key</p>
 <p>rattle-iter = {uint+} -&gt; 20</p>
 </div>
-<p>With the <code class="docutils literal notranslate"><span class="pre">rattle-iter</span></code> keyword the user can specify the maximum number of iterations until the convergence of the velocities of the shaked bonds should be reached within the rattle algorithm.</p>
+<p>With the <code class="docutils literal notranslate"><span class="pre">rattle-iter</span></code> keyword the user can specify the maximum number of iterations until the convergence of the velocities of the shaked bonds should be reached within the rattle algorithm. In <code class="docutils literal notranslate"><span class="pre">mm-opt</span></code> RATTLE projects the full force in each step, so the default there is 1000.</p>
 <p class="centered">
-<strong><em>default value</em> = 20</strong></p></section>
+<strong><em>default value</em> = 20 (1000 in <code class="docutils literal notranslate"><span class="pre">mm-opt</span></code>)</strong></p></section>
+<section id="optimization-rattle-time-step">
+<span id="optrattletimestepkey"></span><h3>Optimization Rattle Time Step<a class="headerlink" href="#optimization-rattle-time-step" title="Link to this heading"></a></h3>
+<div class="tip admonition">
+<p class="admonition-title">Key</p>
+<p>opt-rattle-timestep = {double} fs -&gt; 1.0 fs</p>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">mm-opt</span></code> has no time step, but RATTLE works on velocities. To remove the constraint components from the forces, <code class="docutils literal notranslate"><span class="pre">mm-opt</span></code> turns the forces into the velocities <span class="math notranslate nohighlight">\(\Delta t \, F / m\)</span> with <span class="math notranslate nohighlight">\(\Delta t\)</span> = <code class="docutils literal notranslate"><span class="pre">opt-rattle-timestep</span></code>, applies RATTLE and turns them back into forces. RATTLE stops when these velocities meet <code class="docutils literal notranslate"><span class="pre">rattle-tolerance</span></code>, so a larger <code class="docutils literal notranslate"><span class="pre">opt-rattle-timestep</span></code> projects the forces more tightly and needs more <code class="docutils literal notranslate"><span class="pre">rattle-iter</span></code>. Only used in <code class="docutils literal notranslate"><span class="pre">mm-opt</span></code> with <a class="reference internal" href="#shakekey"><span class="std std-ref">shake</span></a>.</p>
+<p class="centered">
+<strong><em>default value</em> = 1.0 fs</strong></p></section>
 <section id="mshake-tolerance">
 <span id="mshaketolerancekey"></span><h3>MShake Tolerance<a class="headerlink" href="#mshake-tolerance" title="Link to this heading"></a></h3>
 <div class="tip admonition">
@@ -1210,13 +1283,18 @@ response of the remaining axes.</p>
 <p class="admonition-title">Key</p>
 <p>rnoncoulomb = {double} <span class="math notranslate nohighlight">\(\mathrm{\mathring{A}}\)</span> -&gt; <a class="reference internal" href="#radialcoulombcutoffkey"><span class="std std-ref">rcoulomb</span></a></p>
 </div>
-<p>With the <code class="docutils literal notranslate"><span class="pre">rnoncoulomb</span></code> keyword the user can specify the cutoff radius for non-coulomb interactions between water type molecules.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This keyword is only considered if usage of an intermolecular water model is requested.</p>
-</div>
+<p>With the <code class="docutils literal notranslate"><span class="pre">rnoncoulomb</span></code> keyword the user can specify the cutoff radius for non-coulomb interactions.</p>
 <p class="centered">
 <strong><em>default value</em> = the value of <a class="reference internal" href="#radialcoulombcutoffkey"><span class="std std-ref">rcoulomb</span></a></strong></p></section>
+<section id="noncoulombradiuscutoffwater">
+<span id="noncoulombradiuswaterkey"></span><h3>NonCoulombRadiusCutoffWater<a class="headerlink" href="#noncoulombradiuscutoffwater" title="Link to this heading"></a></h3>
+<div class="tip admonition">
+<p class="admonition-title">Key</p>
+<p>rnoncoulomb_water = {double} <span class="math notranslate nohighlight">\(\mathrm{\mathring{A}}\)</span> -&gt; <a class="reference internal" href="#noncoulombradiuskey"><span class="std std-ref">rnoncoulomb</span></a></p>
+</div>
+<p>With the <code class="docutils literal notranslate"><span class="pre">rnoncoulomb_water</span></code> keyword the user can specify a dedicated cutoff radius for the non-coulomb interactions of the intermolecular <a class="reference internal" href="#watermodelkeys"><span class="std std-ref">water models</span></a> only. All other non-coulomb interactions keep using <a class="reference internal" href="#noncoulombradiuskey"><span class="std std-ref">rnoncoulomb</span></a>.</p>
+<p class="centered">
+<strong><em>default value</em> = the value of <a class="reference internal" href="#noncoulombradiuskey"><span class="std std-ref">rnoncoulomb</span></a></strong></p></section>
 </section>
 <section id="long-range-correction">
 <span id="longrangecorrectionkeys"></span><h2>Long Range Correction<a class="headerlink" href="#long-range-correction" title="Link to this heading"></a></h2>
@@ -1686,9 +1764,35 @@ The default value is 0.0 Å, which means that no point charges are included.</p>
 <span id="learningratedecaykey"></span><h3>Learning Rate Decay<a class="headerlink" href="#learning-rate-decay" title="Link to this heading"></a></h3>
 <div class="tip admonition">
 <p class="admonition-title">Key</p>
-<p>learning-rate-decay = {double}</p>
+<p>learning-rate-decay = {double} -&gt; 1.0</p>
 </div>
-<p>With the <code class="docutils literal notranslate"><span class="pre">learning-rate-decay</span></code> keyword the user can specify the decay speed of the learning rate. Pay attention this key is used at the moment for different kind of decay strategies and therefore the value is dependent on the chosen strategy.</p>
+<p>With the <code class="docutils literal notranslate"><span class="pre">learning-rate-decay</span></code> keyword the user can specify the decay speed of the learning rate. Its meaning depends on the strategy. For <code class="docutils literal notranslate"><span class="pre">exponential-decay</span></code> the learning rate after step <em>n</em> is the initial learning rate times exp(-decay · <em>n</em> / <code class="docutils literal notranslate"><span class="pre">nstep</span></code>), so the default of 1.0 lowers it by a factor of e over the run. For <code class="docutils literal notranslate"><span class="pre">constant-decay</span></code> the value is subtracted from the learning rate at every update; it has no default there and must be set.</p>
+</section>
+<section id="learning-rate-update-frequency">
+<span id="learningrateupdatefreqkey"></span><h3>Learning Rate Update Frequency<a class="headerlink" href="#learning-rate-update-frequency" title="Link to this heading"></a></h3>
+<div class="tip admonition">
+<p class="admonition-title">Key</p>
+<p>learning-rate-update-freq = {uint+} -&gt; 1</p>
+</div>
+<p>With the <code class="docutils literal notranslate"><span class="pre">learning-rate-update-freq</span></code> keyword the user can specify after how many optimization steps the learning rate is updated. It is used by the <strong>constant-decay</strong> strategy; the <strong>exponential-decay</strong> strategy recalculates the learning rate in every step and the <strong>constant</strong> strategy never changes it.</p>
+<p class="centered">
+<strong><em>default value</em> = 1</strong></p></section>
+<section id="minimum-learning-rate">
+<span id="minlearningratekey"></span><h3>Minimum Learning Rate<a class="headerlink" href="#minimum-learning-rate" title="Link to this heading"></a></h3>
+<div class="tip admonition">
+<p class="admonition-title">Key</p>
+<p>min-learning-rate = {double} -&gt; 1e-15</p>
+</div>
+<p>With the <code class="docutils literal notranslate"><span class="pre">min-learning-rate</span></code> keyword the user can specify the lowest value the learning rate may take. If a strategy would go below it, the learning rate is set to this value and a warning is written. The value has to be greater than zero and smaller than <a class="reference internal" href="#maxlearningratekey"><span class="std std-ref">max-learning-rate</span></a>, if that is set.</p>
+<p class="centered">
+<strong><em>default value</em> = 1e-15</strong></p></section>
+<section id="maximum-learning-rate">
+<span id="maxlearningratekey"></span><h3>Maximum Learning Rate<a class="headerlink" href="#maximum-learning-rate" title="Link to this heading"></a></h3>
+<div class="tip admonition">
+<p class="admonition-title">Key</p>
+<p>max-learning-rate = {double}</p>
+</div>
+<p>With the <code class="docutils literal notranslate"><span class="pre">max-learning-rate</span></code> keyword the user can specify the highest value the learning rate may take. If a strategy would go above it, the learning rate is set to this value and a warning is written. The value has to be greater than zero and greater than <a class="reference internal" href="#minlearningratekey"><span class="std std-ref">min-learning-rate</span></a>. If the keyword is not set, the learning rate has no upper limit.</p>
 </section>
 </section>
 <section id="convergence-keys">
@@ -1738,16 +1842,6 @@ The default value is 0.0 Å, which means that no point charges are included.</p>
 <p>With the <code class="docutils literal notranslate"><span class="pre">use-rms-force-conv</span></code> keyword the user can enable or disable the root mean square force convergence check for all kind of optimization jobs.</p>
 <p class="centered">
 <strong><em>default value</em> = true</strong></p></section>
-<section id="energy-convergence-threshold">
-<span id="energyconvergencethresholdkey"></span><h3>Energy Convergence Threshold<a class="headerlink" href="#energy-convergence-threshold" title="Link to this heading"></a></h3>
-<div class="tip admonition">
-<p class="admonition-title">Key</p>
-<p>energy-conv = {double} -&gt; 1e-6</p>
-</div>
-<p>With the <code class="docutils literal notranslate"><span class="pre">energy-conv</span></code> keyword the user can specify the energy convergence threshold for all kind of optimization jobs.
-This keyword will set both the absolute and relative energy convergence threshold.</p>
-<p class="centered">
-<strong><em>default value</em> = 1e-6</strong></p></section>
 <section id="relative-energy-convergence-threshold">
 <span id="relativeenergyconvergencethresholdkey"></span><h3>Relative Energy Convergence Threshold<a class="headerlink" href="#relative-energy-convergence-threshold" title="Link to this heading"></a></h3>
 <div class="tip admonition">
@@ -1764,15 +1858,6 @@ This keyword will set both the absolute and relative energy convergence threshol
 <p>abs-energy-conv = {double} -&gt; 1e-6</p>
 </div>
 <p>With the <code class="docutils literal notranslate"><span class="pre">abs-energy-conv</span></code> keyword the user can specify the absolute energy convergence threshold for all kind of optimization jobs. This keyword overrides the <code class="docutils literal notranslate"><span class="pre">energy-conv</span></code> keyword.</p>
-<p class="centered">
-<strong><em>default value</em> = 1e-6</strong></p></section>
-<section id="force-convergence-threshold">
-<span id="forceconvergencethresholdkeys"></span><h3>Force Convergence Threshold<a class="headerlink" href="#force-convergence-threshold" title="Link to this heading"></a></h3>
-<div class="tip admonition">
-<p class="admonition-title">Key</p>
-<p>force-conv = {double} -&gt; 1e-6</p>
-</div>
-<p>With the <code class="docutils literal notranslate"><span class="pre">force-conv</span></code> keyword the user can specify the force convergence threshold for all kind of optimization jobs. This keyword will set both the maximum and root mean square force convergence threshold.</p>
 <p class="centered">
 <strong><em>default value</em> = 1e-6</strong></p></section>
 <section id="maximum-force-convergence-threshold">

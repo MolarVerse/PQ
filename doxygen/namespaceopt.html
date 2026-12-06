@@ -127,33 +127,14 @@ Classes</h2></td></tr>
 <tr class="memitem:SteepestDescent" id="r_SteepestDescent"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classopt_1_1SteepestDescent.html">SteepestDescent</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Steepest Descent optimizer.  <a href="classopt_1_1SteepestDescent.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
-Typedefs</h2></td></tr>
-<tr class="memitem:a6a000c3e4592fbe52fee90d5158b764b" id="r_a6a000c3e4592fbe52fee90d5158b764b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a000c3e4592fbe52fee90d5158b764b">HessianMatrix</a> = std::vector&lt;std::vector&lt;double&gt;&gt;</td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ab8de4160c87334fb45e6fb37ac3f45a4" id="r_ab8de4160c87334fb45e6fb37ac3f45a4"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classopt_1_1HessianBuilder.html">HessianBuilder</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8de4160c87334fb45e6fb37ac3f45a4">makeHessianBuilder</a> (<a class="el" href="hessian_8hpp.html#abc2abc1f1731baf67e1a51d14167eac1">HessianBuilderType</a> builder, double displacement)</td></tr>
-<tr class="memdesc:ab8de4160c87334fb45e6fb37ac3f45a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">factory function to create a <a class="el" href="classopt_1_1HessianBuilder.html">HessianBuilder</a> object based on the settings::HessianBuilderType  <br /></td></tr>
+<tr class="memitem:a727b63999bd63810971a03bd3b75cc01" id="r_a727b63999bd63810971a03bd3b75cc01"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classopt_1_1HessianBuilder.html">HessianBuilder</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a727b63999bd63810971a03bd3b75cc01">makeHessianBuilder</a> (<a class="el" href="hessian_8hpp.html#abc2abc1f1731baf67e1a51d14167eac1">HessianBuilderType</a> builder, const <a class="el" href="unit__types_8hpp.html#af4f92cc5894f436fa708dd4290450902">Pos</a> &amp;displacement)</td></tr>
+<tr class="memdesc:a727b63999bd63810971a03bd3b75cc01"><td class="mdescLeft">&#160;</td><td class="mdescRight">factory function to create a <a class="el" href="classopt_1_1HessianBuilder.html">HessianBuilder</a> object based on the settings::HessianBuilderType  <br /></td></tr>
 </table>
-<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
-<a id="a6a000c3e4592fbe52fee90d5158b764b" name="a6a000c3e4592fbe52fee90d5158b764b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6a000c3e4592fbe52fee90d5158b764b">&#9670;&#160;</a></span>HessianMatrix</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">using <a class="el" href="#a6a000c3e4592fbe52fee90d5158b764b">opt::HessianMatrix</a> = std::vector&lt;std::vector&lt;double&gt;&gt;</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ab8de4160c87334fb45e6fb37ac3f45a4" name="ab8de4160c87334fb45e6fb37ac3f45a4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab8de4160c87334fb45e6fb37ac3f45a4">&#9670;&#160;</a></span>makeHessianBuilder()</h2>
+<a id="a727b63999bd63810971a03bd3b75cc01" name="a727b63999bd63810971a03bd3b75cc01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a727b63999bd63810971a03bd3b75cc01">&#9670;&#160;</a></span>makeHessianBuilder()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -169,7 +150,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>displacement</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="unit__types_8hpp.html#af4f92cc5894f436fa708dd4290450902">Pos</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>displacement</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -191,11 +172,17 @@ Functions</h2></td></tr>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="namespaceopt_ab8de4160c87334fb45e6fb37ac3f45a4_icgraph.png" border="0" usemap="#anamespaceopt_ab8de4160c87334fb45e6fb37ac3f45a4_icgraph" loading="lazy" alt=""/></div>
-<map name="anamespaceopt_ab8de4160c87334fb45e6fb37ac3f45a4_icgraph" id="anamespaceopt_ab8de4160c87334fb45e6fb37ac3f45a4_icgraph">
-<area shape="rect" title="factory function to create a HessianBuilder object based on the settings::HessianBuilderType" alt="" coords="107,5,291,33"/>
-<area shape="rect" href="testHessianBuilder_8cpp.html#a80309931fd0773e00341d78e7f50e469" title=" " alt="" coords="5,5,59,33"/>
-<area shape="poly" title=" " alt="" coords="89,20,59,22,59,17,94,18"/>
+<div class="center"><img src="namespaceopt_a727b63999bd63810971a03bd3b75cc01_icgraph.png" border="0" usemap="#anamespaceopt_a727b63999bd63810971a03bd3b75cc01_icgraph" loading="lazy" alt=""/></div>
+<map name="anamespaceopt_a727b63999bd63810971a03bd3b75cc01_icgraph" id="anamespaceopt_a727b63999bd63810971a03bd3b75cc01_icgraph">
+<area shape="rect" title="factory function to create a HessianBuilder object based on the settings::HessianBuilderType" alt="" coords="622,44,807,72"/>
+<area shape="rect" href="namespaceengine_1_1detail.html#af632df48ef9d04a4dbce29003cc0612d" title="setup the hessian builder based on user input" alt="" coords="368,5,574,50"/>
+<area shape="poly" title=" " alt="" coords="604,45,575,43,575,38,610,45"/>
+<area shape="rect" href="testHessianBuilder_8cpp.html#a80309931fd0773e00341d78e7f50e469" title=" " alt="" coords="444,74,498,102"/>
+<area shape="poly" title=" " alt="" coords="610,71,498,87,498,82,604,71"/>
+<area shape="rect" href="classengine_1_1HessianEngine.html#a6aab0fbfa97a93ee0eb0c236db640c4a" title=" " alt="" coords="122,14,320,42"/>
+<area shape="poly" title=" " alt="" coords="350,28,321,30,320,25,355,27"/>
+<area shape="rect" href="testOptimizerSetup_8cpp.html#add470e00111eb6b85ec2aa3e032d9634" title=" " alt="" coords="5,14,74,42"/>
+<area shape="poly" title=" " alt="" coords="104,29,75,30,73,25,109,26"/>
 </map>
 </div>
 

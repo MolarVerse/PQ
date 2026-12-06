@@ -1,0 +1,9 @@
+<map id="out::TextBuffer::fixed" name="out::TextBuffer::fixed">
+<area shape="rect" id="Node000001" title="append a double right aligned, like &quot;{:width.precisionf}&quot;" alt="" coords="107,57,262,85"/>
+<area shape="rect" id="Node000002" href="$testTextBuffer_8cpp.html#a53a86492df74f5c2bda4d51a3aad4fb6" title=" " alt="" coords="5,5,59,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,53,59,31,59,26,129,50"/>
+<area shape="rect" id="Node000003" href="$testTextBuffer_8cpp.html#af3e8500c52d2ee4c37f11f70c5c6f3fb" title=" " alt="" coords="5,57,59,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="89,73,60,74,58,69,93,70"/>
+<area shape="rect" id="Node000004" href="$testTextBuffer_8cpp.html#ab8bdb9f99ea8e36cefbc0fd2c8d21b50" title=" " alt="" coords="5,109,59,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="128,93,60,117,58,112,127,88"/>
+</map>

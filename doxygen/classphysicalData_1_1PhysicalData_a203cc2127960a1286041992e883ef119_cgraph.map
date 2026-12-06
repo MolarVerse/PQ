@@ -1,0 +1,5 @@
+<map id="physicalData::PhysicalData::getPotentialEnergy" name="physicalData::PhysicalData::getPotentialEnergy">
+<area shape="rect" id="Node000001" title="total energy without the kinetic energy" alt="" coords="5,5,205,50"/>
+<area shape="rect" id="Node000002" href="$classphysicalData_1_1PhysicalData.html#ac5e633ea003337f73a79425164cbf847" title="calculate total energy" alt="" coords="253,5,452,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,25,240,27,235,28,205,30"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="out::H5mdOutput" name="out::H5mdOutput">
+<area shape="rect" id="Node000001" title="H5MD trajectory (HDF5) with positions, velocities, forces, charges, box and potential energy of each ..." alt="" coords="20,313,151,475"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="8,151,162,240"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,237,88,296,83,296,84,242"/>
+<area shape="rect" id="Node000003" href="$structout_1_1H5mdOutput_1_1Impl.html" title=" " alt="" coords="5,5,165,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="86,75,88,134,83,134,85,80"/>
+</map>

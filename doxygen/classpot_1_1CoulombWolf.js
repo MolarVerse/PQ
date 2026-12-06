@@ -1,5 +1,5 @@
 var classpot_1_1CoulombWolf =
 [
-    [ "CoulombWolf", "classpot_1_1CoulombWolf.html#aadea4e3d09adf66dacca07f0f869dd8b", null ],
-    [ "calculate", "classpot_1_1CoulombWolf.html#a1fffb79d0f5953793c72da1833bd65d5", null ]
+    [ "CoulombWolf", "classpot_1_1CoulombWolf.html#aa65c5da80857aeec15e6862eae48dc54", null ],
+    [ "calculate", "classpot_1_1CoulombWolf.html#a4aa9e54d4901131d1734024a2ba0cd97", null ]
 ];

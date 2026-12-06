@@ -1,0 +1,9 @@
+<map id="deprecate" name="deprecate">
+<area shape="rect" id="Node000001" title="Define the deprecation and removal for a key lifecycle." alt="" coords="5,44,92,72"/>
+<area shape="rect" id="Node000002" href="$deprecations_8hpp.html#a5e8755477a0d61e6baa929b88bd2b12c" title="Check if the key lifecycle is well&#45;formed." alt="" coords="172,14,308,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,49,159,39,155,43,93,54"/>
+<area shape="rect" id="Node000004" href="$namespacedetail.html#a38259b1b745aa30a858ef37bd50a809a" title=" " alt="" coords="140,65,341,110"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="92,62,127,69,122,71,92,68"/>
+<area shape="rect" id="Node000003" href="$namespacedetail.html#af7911c7ad9650c2739c9f8fc6f10cfed" title=" " alt="" coords="389,5,604,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="309,25,376,27,371,28,309,30"/>
+</map>

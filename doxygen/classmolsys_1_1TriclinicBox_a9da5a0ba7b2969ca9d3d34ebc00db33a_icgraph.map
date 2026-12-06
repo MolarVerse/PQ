@@ -1,0 +1,7 @@
+<map id="molsys::TriclinicBox::_sinGamma" name="molsys::TriclinicBox::_sinGamma">
+<area shape="rect" id="Node000001" title="calculate sin of gamma" alt="" coords="289,36,439,81"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1TriclinicBox.html#a0963c87470c8b3cc02cfbcd54f08f783" title="Calculate the rotation matrix." alt="" coords="5,5,241,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="271,47,241,45,241,40,276,47"/>
+<area shape="rect" id="Node000003" href="$structTestTriclinicBox.html#a9a502ef8137927037c5992a307c5f332" title=" " alt="" coords="23,74,223,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="276,69,224,78,223,73,271,70"/>
+</map>

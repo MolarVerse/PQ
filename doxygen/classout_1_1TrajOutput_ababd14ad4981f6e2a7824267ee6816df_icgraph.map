@@ -1,0 +1,7 @@
+<map id="out::TrajOutput::writeForces" name="out::TrajOutput::writeForces">
+<area shape="rect" id="Node000001" title="write the forces to the plain force file" alt="" coords="253,29,453,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="394,14,381,10,353,8,327,10,313,15,309,20,315,30,310,28,304,20,309,11,326,5,353,3,382,5,399,14"/>
+<area shape="rect" id="Node000002" href="$classout_1_1TrajOutput.html#a5b73b00be9f6cfaccade799179198c9a" title="write a single frame to the appropriate trajectory output" alt="" coords="5,29,205,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="234,43,205,46,205,41,240,43"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="146,14,133,10,105,8,79,10,65,15,61,20,68,29,62,29,56,20,61,11,78,5,105,3,134,5,151,14"/>
+</map>

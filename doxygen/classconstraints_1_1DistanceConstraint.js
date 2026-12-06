@@ -1,18 +1,17 @@
 var classconstraints_1_1DistanceConstraint =
 [
-    [ "DistanceConstraint", "classconstraints_1_1DistanceConstraint.html#ac96193e4a7cbf9139d539ae773b8d8cc", null ],
+    [ "DistanceConstraint", "classconstraints_1_1DistanceConstraint.html#acb853979536b03c4214d431fee8ce347", null ],
     [ "applyDistanceConstraint", "classconstraints_1_1DistanceConstraint.html#a8ca607cdb95f67f87105576a011dc063", null ],
-    [ "getDSpringConstantDt", "classconstraints_1_1DistanceConstraint.html#afdf3640645eb3e0e3a61a87bc5c64c82", null ],
-    [ "getLowerDistance", "classconstraints_1_1DistanceConstraint.html#a29f3a918861d1e0e0537c08fdef9a009", null ],
-    [ "getLowerEnergy", "classconstraints_1_1DistanceConstraint.html#a15acd65590f8ab8b81a5df3ec39196f6", null ],
-    [ "getSpringConstant", "classconstraints_1_1DistanceConstraint.html#a5da0a26d839f090f8cacf466c6632a24", null ],
-    [ "getUpperDistance", "classconstraints_1_1DistanceConstraint.html#ae5e88902dfd57db1ee8572a6662a781d", null ],
-    [ "getUpperEnergy", "classconstraints_1_1DistanceConstraint.html#a2a6e903d6c2ae68187341f8335452511", null ],
-    [ "_dSpringConstantDt", "classconstraints_1_1DistanceConstraint.html#a5f1ee8b1c9f826189365efc77746eb9e", null ],
-    [ "_force", "classconstraints_1_1DistanceConstraint.html#ac594bb1974f5991142a5174ede554177", null ],
-    [ "_lowerDistance", "classconstraints_1_1DistanceConstraint.html#a88ad5b5f23106fb659a85519a60cb45d", null ],
-    [ "_lowerEnergy", "classconstraints_1_1DistanceConstraint.html#a0492c0eec1ae628444871f511d35a63a", null ],
-    [ "_springConstant", "classconstraints_1_1DistanceConstraint.html#a06f1232fab7c988eb6dd122017949ed4", null ],
-    [ "_upperDistance", "classconstraints_1_1DistanceConstraint.html#aade96291cee36372c92e466a1daad3e2", null ],
-    [ "_upperEnergy", "classconstraints_1_1DistanceConstraint.html#afe2cb221cf8b7a2aaf4a2bbad0a972f8", null ]
+    [ "CONST_GETTER", "classconstraints_1_1DistanceConstraint.html#a51d3d0be10105a5abece9440c5ee78b8", null ],
+    [ "CONST_GETTER", "classconstraints_1_1DistanceConstraint.html#ab59b7377331044f32b0a4ac487605070", null ],
+    [ "CONST_GETTER", "classconstraints_1_1DistanceConstraint.html#abb477e2da910ac2ae8016c27c00ec42e", null ],
+    [ "CONST_GETTER", "classconstraints_1_1DistanceConstraint.html#ad8a506a88e857224b9241f243a36ed86", null ],
+    [ "CONST_GETTER", "classconstraints_1_1DistanceConstraint.html#a613976c44152785d5ffd6b75da781d24", null ],
+    [ "CONST_GETTER", "classconstraints_1_1DistanceConstraint.html#a6b4fddac01844488eaf60fa156b1f454", null ],
+    [ "_dSpringConstantDt", "classconstraints_1_1DistanceConstraint.html#a8c11eb32c448c39dca6df29eee6963ad", null ],
+    [ "_lowerDistance", "classconstraints_1_1DistanceConstraint.html#a8f763e78f9f40ea512439dec98fb5931", null ],
+    [ "_lowerEnergy", "classconstraints_1_1DistanceConstraint.html#a607d4d284e1f67076e953ef63a08aba1", null ],
+    [ "_springConstant", "classconstraints_1_1DistanceConstraint.html#a4a27b30b19e37246b98153eab072d5cc", null ],
+    [ "_upperDistance", "classconstraints_1_1DistanceConstraint.html#aa064b2e1cf455ec745bf95b56d63eb85", null ],
+    [ "_upperEnergy", "classconstraints_1_1DistanceConstraint.html#a6696868dce79819a9dae4f20c11bfc9e", null ]
 ];

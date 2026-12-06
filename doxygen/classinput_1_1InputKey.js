@@ -10,6 +10,7 @@ var classinput_1_1InputKey =
     [ "parse", "classinput_1_1InputKey.html#a726f05613b1dd7d7cb98efbe08f8eab7", null ],
     [ "tryValue", "classinput_1_1InputKey.html#abf1fa5206b2b624c926fee08be99cec0", null ],
     [ "value", "classinput_1_1InputKey.html#aa5654e2502daffa8a41634d4b581aaa2", null ],
+    [ "InputKey", "classinput_1_1InputKey.html#a6b02ab6c2b77b4423b104816797b9303", null ],
     [ "_customParser", "classinput_1_1InputKey.html#aab196f27b0d27d136e886dbe9086c133", null ],
     [ "_default", "classinput_1_1InputKey.html#a407de03d4b978f9c8d4eb358424c3959", null ],
     [ "_finalizer", "classinput_1_1InputKey.html#a1dea417ef614a0720afc70de7fd9e169", null ],

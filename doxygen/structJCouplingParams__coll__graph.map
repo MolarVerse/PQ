@@ -1,5 +1,7 @@
 <map id="JCouplingParams" name="JCouplingParams">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,262,125,335"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="38,5,92,78"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,77,68,245,63,245,63,79"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="44,257,163,329"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,60,86"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="25,89,23,119,22,156,26,195,37,232,44,244,39,245,32,234,20,196,16,156,18,118,25,83"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="98,5,250,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="174,92,167,162,159,198,147,234,142,244,138,241,142,232,154,197,162,161,171,97"/>
 </map>

@@ -1,26 +1,26 @@
 <map id="timings::TimingsSectionGuard" name="timings::TimingsSectionGuard">
-<area shape="rect" id="Node000001" title="RAII guard that starts a named timings section on construction and stops it on destruction &#45; includin..." alt="" coords="130,1548,336,1665"/>
-<area shape="rect" id="Node000002" href="$classtimings_1_1Timer.html" title="Stores all timings information." alt="" coords="64,1068,261,1475"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,1473,220,1533,215,1532,204,1477"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="5,914,66,986"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="49,984,78,1052,73,1053,50,989"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="90,906,234,995"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="163,992,165,1051,160,1051,162,997"/>
-<area shape="rect" id="Node000005" href="$classtimings_1_1TimingsSection.html" title="Stores all timings information." alt="" coords="52,515,265,833"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="161,830,164,889,159,888,160,835"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="166,361,242,433"/>
-<area shape="poly" id="edge12_Node000001_Node000006" title=" " alt="" coords="231,430,257,464,285,518,299,563,304,611,305,672,305,1273,303,1401,295,1456,277,1525,274,1534,270,1531,272,1524,290,1455,298,1400,300,1273,300,672,299,612,294,565,280,520,252,467,232,436"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="198,436,190,499,185,498,198,430"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="138,190,266,279"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="203,292,206,361,201,361,203,297"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="93,361,141,433"/>
-<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="116,430,121,490,122,498,116,498,115,491,116,436"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="272,352,466,442"/>
-<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="335,444,277,522,272,520,337,439"/>
-<area shape="rect" id="Node000010" href="$structtimings_1_1TimingsSection_1_1Timings.html" title="Timings struct to store timing information." alt="" coords="290,190,458,279"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="373,277,374,336,368,335,372,282"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="196,5,371,95"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="305,92,348,175,343,176,305,97"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="396,14,534,86"/>
-<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="447,88,406,176,401,174,449,83"/>
+<area shape="rect" id="Node000001" title="RAII guard that starts a named timings section on construction and stops it on destruction &#45; includin..." alt="" coords="130,1531,336,1648"/>
+<area shape="rect" id="Node000002" href="$classtimings_1_1Timer.html" title="Stores all timings information." alt="" coords="64,1051,261,1458"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,1456,220,1516,215,1515,204,1460"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,897,66,970"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="49,967,78,1035,73,1036,50,972"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="90,889,234,978"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="163,975,165,1034,160,1034,162,980"/>
+<area shape="rect" id="Node000005" href="$classtimings_1_1TimingsSection.html" title="Stores all timings information." alt="" coords="52,498,265,816"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="161,813,164,872,159,871,160,818"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="166,344,242,416"/>
+<area shape="poly" id="edge12_Node000001_Node000006" title=" " alt="" coords="231,413,257,447,285,501,299,546,304,594,305,655,305,1256,303,1384,295,1439,277,1508,274,1517,270,1514,272,1507,290,1438,298,1383,300,1256,300,655,299,595,294,548,280,503,252,450,232,419"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="198,419,190,482,185,481,198,413"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="138,173,266,262"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="203,275,206,344,201,344,203,280"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="93,344,141,416"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="116,413,121,473,122,481,116,481,115,474,116,419"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="272,335,466,425"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="335,427,277,505,272,503,337,422"/>
+<area shape="rect" id="Node000010" href="$structtimings_1_1TimingsSection_1_1Timings.html" title="Timings struct to store timing information." alt="" coords="290,173,458,262"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="373,260,374,319,368,318,372,265"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="267,5,348,78"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="321,75,354,157,349,157,321,80"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="372,5,510,78"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="427,80,403,150,400,158,395,156,399,148,429,75"/>
 </map>

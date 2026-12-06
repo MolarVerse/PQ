@@ -1,0 +1,7 @@
+<map id="engine::detail::setupLearningRateStrategy" name="engine::detail::setupLearningRateStrategy">
+<area shape="rect" id="Node000001" title="setup the learning rate strategy based on user input" alt="" coords="5,5,216,50"/>
+<area shape="rect" id="Node000002" href="$classOptimizerSettings.html#a065ef7acc59b687c5d5a28006879ace7" title="validates the selected learning&#45;rate strategy" alt="" coords="264,5,479,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,25,251,28,246,28,216,30"/>
+<area shape="rect" id="Node000003" href="$classOptimizerSettings.html#ad1083c86d2e40ad70b8f4a7c71870bdf" title="returns whether the learning rate decay has been set" alt="" coords="527,5,754,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="480,25,514,28,509,28,480,30"/>
+</map>

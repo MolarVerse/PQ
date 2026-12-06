@@ -1,21 +1,34 @@
 <map id="TEST_F" name="TEST_F">
-<area shape="rect" id="Node000001" title="tests reading a topology file" alt="" coords="5,83,74,111"/>
-<area shape="rect" id="Node000002" href="$namespaceinput_1_1topology.html#a3d1f97a3ae5763b555062e9edfb7481e" title="wrapper to construct a TopologyReader and reads topology file" alt="" coords="122,83,358,111"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,94,108,95,104,99,75,100"/>
-<area shape="rect" id="Node000003" href="$namespaceinput_1_1topology.html#ac926c9f9d78ae8899010491cea8465bc" title="checks if reading topology file is needed" alt="" coords="406,23,593,51"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="302,80,424,54,419,56,303,85"/>
-<area shape="rect" id="Node000004" href="$classinput_1_1topology_1_1TopologyReader.html#a034670481fb19048b1a96a26113a86c0" title="reads topology file" alt="" coords="408,75,592,119"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="358,94,394,97,389,97,359,100"/>
-<area shape="rect" id="Node000009" href="$classout_1_1StdoutOutput.html#acd46fc539215f2385239c069524ace71" title="write a message to the stdout to inform about the start of reading a file" alt="" coords="428,152,572,197"/>
-<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="289,109,415,148,410,149,289,114"/>
-<area shape="rect" id="Node000005" href="$classinput_1_1topology_1_1TopologyReader.html#a6a3d2ffb6d4b189f01cb7b272eb9410e" title="determines which section of the topology file the header line belongs to" alt="" coords="646,5,836,50"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="579,72,644,55,649,54,580,77"/>
-<area shape="rect" id="Node000007" href="$namespaceutilities.html#abbd684a64c3b01b9a51b4fb24c072d8c" title="Removes comments from a line." alt="" coords="641,74,841,102"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="592,91,628,92,623,92,593,96"/>
-<area shape="rect" id="Node000008" href="$namespaceutilities.html#a23accba60faf312a7eaf6df031135304" title="Splits a string into a vector of strings at every whitespace." alt="" coords="669,126,813,154"/>
-<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="592,111,656,124,651,124,592,116"/>
-<area shape="rect" id="Node000006" href="$namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="889,5,1096,50"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="836,25,876,27,871,28,837,30"/>
-<area shape="rect" id="Node000010" href="$namespaceout.html#ae21e45a9e56a9f34636a6df12ee3e2f2" title="Message to inform about reading a file." alt="" coords="672,178,810,206"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="572,177,659,186,654,186,572,182"/>
+<area shape="rect" id="Node000001" title="tests reading a topology file" alt="" coords="5,364,74,392"/>
+<area shape="rect" id="Node000002" href="$namespaceinput_1_1topology.html#af77fae084d0b8a2b7612c5b043baec72" title="wrapper to construct a TopologyReader and reads topology file" alt="" coords="122,364,358,392"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,376,108,377,104,380,75,381"/>
+<area shape="rect" id="Node000003" href="$namespaceinput_1_1topology.html#ac926c9f9d78ae8899010491cea8465bc" title="checks if reading topology file is needed" alt="" coords="408,118,595,146"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="254,362,472,156,477,157,258,366"/>
+<area shape="rect" id="Node000007" href="$classinput_1_1topology_1_1TopologyReader.html#a5d829d782dbb7d38099ab8dd8d133604" title="reads topology file" alt="" coords="410,300,594,345"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="308,361,397,344,392,346,309,366"/>
+<area shape="rect" id="Node000012" href="$classout_1_1LogOutput.html#a0c355f18e511c007ef9ff89a09a429a8" title="write a message to inform about starting to read a file" alt="" coords="406,394,597,422"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="358,389,393,395,388,395,359,394"/>
+<area shape="rect" id="Node000016" href="$classout_1_1StdoutOutput.html#acd46fc539215f2385239c069524ace71" title="write a message to the stdout to inform about the start of reading a file" alt="" coords="430,445,574,490"/>
+<area shape="poly" id="edge15_Node000002_Node000016" title=" " alt="" coords="283,390,422,439,417,440,282,395"/>
+<area shape="rect" id="Node000004" href="$classConstraintSettings.html#ac47e85eab6feefc1cfde6309a8106bf3" title="check if any of the constraints algorithms are activated" alt="" coords="674,5,816,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="529,115,644,60,664,55,659,57,646,65,531,120"/>
+<area shape="rect" id="Node000005" href="$classForceFieldSettings.html#ab97e4733fb1fc394c26a4803b9c4012f" title="Get if the force field is active." alt="" coords="675,75,815,119"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="595,116,662,108,657,110,597,121"/>
+<area shape="rect" id="Node000006" href="$classConstraintSettings.html#a0928736e9828ef6f913bf1bed6a06cd8" title="check if the shake algorithm is only active for the water model" alt="" coords="662,144,828,189"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="595,142,649,152,644,153,596,148"/>
+<area shape="rect" id="Node000008" href="$classinput_1_1topology_1_1TopologyReader.html#a6a3d2ffb6d4b189f01cb7b272eb9410e" title="determines which section of the topology file the header line belongs to" alt="" coords="650,213,840,258"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="564,297,644,268,662,264,667,263,646,273,566,302"/>
+<area shape="rect" id="Node000010" href="$namespaceutilities.html#abbd684a64c3b01b9a51b4fb24c072d8c" title="Removes comments from a line." alt="" coords="645,282,845,310"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="594,310,632,308,627,309,595,315"/>
+<area shape="rect" id="Node000011" href="$namespaceutilities.html#a23accba60faf312a7eaf6df031135304" title="Splits a string into a vector of strings at every whitespace." alt="" coords="673,334,817,362"/>
+<area shape="poly" id="edge10_Node000007_Node000011" title=" " alt="" coords="594,329,660,338,654,339,594,335"/>
+<area shape="rect" id="Node000009" href="$namespaceutilities.html#a0d9f85850fd27d02a15942c73db38bb7" title="returns a copy of a string all lower case and with &#39;&#45;&#39; replaced by &#39;_&#39;" alt="" coords="893,213,1100,258"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="840,233,880,235,875,236,841,238"/>
+<area shape="rect" id="Node000013" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="645,385,845,430"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="598,405,633,407,627,408,598,410"/>
+<area shape="rect" id="Node000015" href="$namespaceout.html#ae21e45a9e56a9f34636a6df12ee3e2f2" title="Message to inform about reading a file." alt="" coords="676,454,814,482"/>
+<area shape="poly" id="edge14_Node000012_Node000015" title=" " alt="" coords="561,419,674,450,668,449,560,425"/>
+<area shape="rect" id="Node000014" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="914,394,1078,422"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="845,405,901,408,896,408,845,410"/>
+<area shape="poly" id="edge16_Node000016_Node000015" title=" " alt="" coords="574,465,663,468,658,468,574,470"/>
 </map>

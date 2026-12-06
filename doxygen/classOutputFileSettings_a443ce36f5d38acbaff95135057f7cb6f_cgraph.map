@@ -1,0 +1,7 @@
+<map id="OutputFileSettings::OutputFileSettings" name="OutputFileSettings::OutputFileSettings">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,155,50"/>
+<area shape="rect" id="Node000002" href="$classOutputFileSettings.html#acea57ecacf98e568e2a5f2fbe3318d3d" title="registers a file with the file manager" alt="" coords="203,5,344,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,25,190,27,185,28,155,30"/>
+<area shape="rect" id="Node000003" href="$classDefaultFiles.html#a23832dc0a47b2a3332b5286f1367760d" title="Get the default file name for the given file type." alt="" coords="392,5,568,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="344,25,379,28,374,28,344,30"/>
+</map>

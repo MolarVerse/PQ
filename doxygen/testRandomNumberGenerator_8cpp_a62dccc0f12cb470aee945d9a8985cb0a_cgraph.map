@@ -1,11 +1,13 @@
 <map id="TEST_F" name="TEST_F">
-<area shape="rect" id="Node000001" title="test randomNumberGenerator determinism with seed" alt="" coords="5,83,74,111"/>
-<area shape="rect" id="Node000002" href="$classrng_1_1RandomNumberGenerator.html#a26a1badea9082895ed79a0aed4863622" title="get a random double from a normal distribution" alt="" coords="122,5,343,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,80,121,60,143,54,139,57,123,65,74,85"/>
-<area shape="rect" id="Node000003" href="$classsettings_1_1GeneralSettings.html#ae256e11db193b48e1e286ec300ca3034" title="sets if the random seed value has been set" alt="" coords="140,75,325,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="73,94,126,95,122,99,75,100"/>
-<area shape="rect" id="Node000005" href="$classsettings_1_1GeneralSettings.html#a2b91ce3c3386cb4315c8aafa2fb1f300" title="sets the random seed value" alt="" coords="140,144,325,189"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="73,109,123,129,144,138,138,139,121,134,72,114"/>
-<area shape="rect" id="Node000004" href="$classsettings_1_1GeneralSettings.html#ae333019b7750ca73befd75830280ab38" title="get if the random seed value has been set" alt="" coords="391,75,576,119"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="325,94,378,97,373,97,326,100"/>
+<area shape="rect" id="Node000001" title="test randomNumberGenerator determinism with seed" alt="" coords="5,71,74,98"/>
+<area shape="rect" id="Node000002" href="$classrng_1_1RandomNumberGenerator.html#aea609f1f0f98aa8561f55d16f7436b7c" title="create a RandomNumberGenerator instance" alt="" coords="122,28,343,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,76,108,71,104,74,75,81"/>
+<area shape="rect" id="Node000006" href="$classGeneralSettings.html#a6cf948a6a7e8315dc40cdc3ef7275f6d" title="sets the random seed value" alt="" coords="129,97,336,142"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="74,88,116,97,111,99,74,93"/>
+<area shape="rect" id="Node000003" href="$classrng_1_1RandomNumberGenerator.html#a89ef8ae9ca696eae0ed3601af1af7774" title="constructor" alt="" coords="391,28,612,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="343,47,378,49,373,50,344,52"/>
+<area shape="rect" id="Node000004" href="$classGeneralSettings.html#aaf5b59d76af742b7972ce4eeb2d5966d" title="get the random seed value" alt="" coords="660,5,901,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="613,35,648,34,642,34,613,40"/>
+<area shape="rect" id="Node000005" href="$classGeneralSettings.html#a2f3e46cc8ba04c22b2de8c9bd65a0d19" title="get if the random seed value has been set" alt="" coords="681,57,880,102"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="613,59,668,67,663,67,613,64"/>
 </map>

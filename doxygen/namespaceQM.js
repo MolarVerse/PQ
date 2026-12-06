@@ -1,5 +1,6 @@
 var namespaceQM =
 [
+    [ "detail", "namespaceQM_1_1detail.html", "namespaceQM_1_1detail" ],
     [ "AseDftbRunner", "classQM_1_1AseDftbRunner.html", "classQM_1_1AseDftbRunner" ],
     [ "AseFennolRunner", "classQM_1_1AseFennolRunner.html", "classQM_1_1AseFennolRunner" ],
     [ "AseMaceRunner", "classQM_1_1AseMaceRunner.html", "classQM_1_1AseMaceRunner" ],

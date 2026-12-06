@@ -1,0 +1,31 @@
+<map id="cli::detail::writeCliCapabilities" name="cli::detail::writeCliCapabilities">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,111,222,138"/>
+<area shape="rect" id="Node000002" href="$classcli_1_1JsonWriter.html#a9d4f26d97671f00976fcdf3dfbdd84e3" title=" " alt="" coords="270,80,467,108"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="221,109,257,107,252,108,223,114"/>
+<area shape="rect" id="Node000006" href="$classcli_1_1JsonWriter.html#aac5a9817a60351669c8a2f8102fec482" title=" " alt="" coords="276,216,461,244"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="150,136,321,208,317,211,149,142"/>
+<area shape="rect" id="Node000008" href="$classcli_1_1JsonWriter.html#a12815508bc6fe0ac22b8c5e45031ba68" title=" " alt="" coords="532,29,688,57"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="145,108,202,85,269,66,333,55,398,47,519,42,514,44,399,53,334,60,270,71,204,90,148,112"/>
+<area shape="rect" id="Node000010" href="$namespacecli_1_1detail.html#a0b7f1a7459583357d069ab5b0598b0ed" title=" " alt="" coords="288,132,448,176"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="222,134,275,142,270,144,222,140"/>
+<area shape="rect" id="Node000003" href="$classcli_1_1JsonWriter.html#a32d29d9bc208fb8b6d7b353708f669d3" title=" " alt="" coords="753,129,979,157"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="467,97,706,117,764,126,759,127,705,122,468,102"/>
+<area shape="rect" id="Node000004" href="$classcli_1_1JsonWriter.html#a8343f4bee7a7af5c5c389e1e96516d28" title=" " alt="" coords="1027,118,1195,163"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="979,139,1014,141,1008,142,979,145"/>
+<area shape="rect" id="Node000005" href="$classcli_1_1JsonWriter.html#a878bba6e56d974f069f50a49df18bd18" title=" " alt="" coords="1243,157,1410,185"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1195,150,1230,157,1225,157,1195,155"/>
+<area shape="rect" id="Node000007" href="$classcli_1_1JsonWriter.html#aef7ab88810414089215197d523aee1bb" title=" " alt="" coords="759,187,973,214"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="461,228,578,226,705,219,752,217,757,217,706,224,578,231,461,233"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="973,191,1225,178,1230,177,973,196"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="686,55,1014,121,1009,122,685,60"/>
+<area shape="poly" id="edge10_Node000008_Node000008" title=" " alt="" coords="569,28,562,20,568,11,584,5,610,3,638,5,655,14,650,14,637,10,610,8,585,10,571,15,568,20,574,30"/>
+<area shape="rect" id="Node000009" href="$namespacecli.html#afdf8c1239a1f642516f42f5718368df4" title=" " alt="" coords="795,28,937,56"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="688,40,782,42,777,43,689,45"/>
+<area shape="poly" id="edge17_Node000010_Node000008" title=" " alt="" coords="437,128,466,117,569,66,574,64,468,122,439,133"/>
+<area shape="rect" id="Node000011" href="$classcli_1_1JsonWriter.html#af344b24efdd82eb8de6fef93a247315a" title=" " alt="" coords="515,131,705,158"/>
+<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="448,148,502,148,497,149,449,153"/>
+<area shape="rect" id="Node000012" href="$classcli_1_1JsonWriter.html#af687f480969467bd02575aeac3c57386" title=" " alt="" coords="521,183,699,210"/>
+<area shape="poly" id="edge15_Node000010_Node000012" title=" " alt="" coords="449,165,516,179,511,180,449,171"/>
+<area shape="poly" id="edge14_Node000011_Node000003" title=" " alt="" coords="706,141,740,144,735,144,706,147"/>
+<area shape="poly" id="edge16_Node000012_Node000007" title=" " alt="" coords="700,195,747,199,741,199,700,201"/>
+</map>

@@ -1,53 +1,55 @@
 <map id="setup::SimulationBoxSetup::setup" name="setup::SimulationBoxSetup::setup">
-<area shape="rect" id="Node000001" title="setup simulation box" alt="" coords="5,423,203,467"/>
+<area shape="rect" id="Node000001" title="setup simulation box" alt="" coords="5,409,203,454"/>
 <area shape="rect" id="Node000002" href="$classsetup_1_1SimulationBoxSetup.html#a12e7804741a4189ca25c549bf4d3837d" title="Calculates the total charge of the simulation box." alt="" coords="251,5,448,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,422,115,352,139,256,158,204,182,152,212,103,249,60,255,57,252,62,253,64,216,107,187,155,163,206,144,257,121,353,110,423"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,409,116,341,141,249,160,198,183,148,213,102,249,60,255,57,252,62,253,64,217,105,188,151,165,200,146,250,122,343,110,409"/>
 <area shape="rect" id="Node000003" href="$classsetup_1_1SimulationBoxSetup.html#a3fa0b56ee97daedf0c064952f9994dca" title="Checks if the box dimensions and density are set and calculates the missing values." alt="" coords="251,75,448,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="107,421,121,363,148,285,167,244,190,202,217,164,249,130,256,126,253,131,253,134,221,167,194,205,172,246,153,287,126,365,112,423"/>
-<area shape="rect" id="Node000006" href="$classsetup_1_1SimulationBoxSetup.html#afa84cebd5a7ef7af3b477d77c1f012e5" title="Checks if the cutoff radius is larger than half of the minimal box dimension." alt="" coords="251,307,448,351"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="140,420,192,391,250,361,267,356,263,359,252,366,194,395,144,424"/>
-<area shape="rect" id="Node000008" href="$classsetup_1_1SimulationBoxSetup.html#a6528e27ec9a4f5e6bedf11592ed320a8" title="Check if all velocities of the simulation box are 0." alt="" coords="251,144,448,189"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="110,421,129,375,158,316,198,253,222,224,249,199,257,195,254,199,252,203,226,228,202,257,162,318,133,377,115,423"/>
-<area shape="rect" id="Node000010" href="$classsetup_1_1SimulationBoxSetup.html#a0069b7e639b1dae75014cadb59afc028" title="Initialize the velocities of the simulation box." alt="" coords="496,496,693,541"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="107,465,117,537,126,582,139,630,157,679,182,726,213,767,252,801,303,828,326,835,349,837,371,834,395,827,447,801,477,778,503,749,526,717,544,682,570,613,585,558,589,554,575,615,549,684,530,719,508,753,481,782,449,806,397,832,372,839,349,842,325,840,301,833,249,806,209,771,177,729,152,681,134,632,121,583,112,538,106,471"/>
-<area shape="rect" id="Node000012" href="$classsetup_1_1SimulationBoxSetup.html#aca83e94af7b1d1c05e7ace5ea7f0bc18" title="Sets the atomic number of each atom in the simulation box." alt="" coords="251,237,448,282"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="119,421,173,358,209,323,249,292,261,287,257,291,252,297,212,327,177,361,124,424"/>
-<area shape="rect" id="Node000014" href="$classsetup_1_1SimulationBoxSetup.html#a9e517425af318b53380423f5c9d55774" title="Sets the mass of each atom in the simulation box." alt="" coords="251,469,448,514"/>
-<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="202,461,237,469,233,471,204,466"/>
-<area shape="rect" id="Node000015" href="$classsetup_1_1SimulationBoxSetup.html#af7a5d0c733ba18354f29a017ed68eaa5" title="set all atomNames in atoms from moleculeTypes" alt="" coords="251,539,448,583"/>
-<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="142,465,194,495,252,524,268,532,263,533,250,529,192,499,143,470"/>
-<area shape="rect" id="Node000016" href="$classsetup_1_1SimulationBoxSetup.html#a192bf17850bfee581939857c52458a76" title="set all external and internal atom types for _atoms from _moleculeTypes" alt="" coords="251,608,448,653"/>
-<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="122,465,177,529,212,563,252,593,262,600,256,601,249,598,209,567,173,532,122,470"/>
-<area shape="rect" id="Node000017" href="$classsetup_1_1SimulationBoxSetup.html#a20e636321b16ade92b16ae4812f464a1" title="set all external van der Waals types in atoms from moleculeTypes" alt="" coords="251,677,448,722"/>
-<area shape="poly" id="edge18_Node000001_Node000017" title=" " alt="" coords="115,465,136,508,166,561,205,616,252,663,259,669,253,669,249,667,201,619,161,564,132,511,114,470"/>
-<area shape="rect" id="Node000018" href="$classsetup_1_1SimulationBoxSetup.html#a3a8c467bfbc82592fd700c09c6ca8794" title="set all partial charges in atoms from _moleculeTypes" alt="" coords="251,747,448,791"/>
-<area shape="poly" id="edge19_Node000001_Node000018" title=" " alt="" coords="111,465,129,521,156,592,197,667,223,702,252,732,258,738,252,738,249,736,219,705,192,670,151,594,124,522,110,470"/>
-<area shape="rect" id="Node000019" href="$classsetup_1_1SimulationBoxSetup.html#a2edff668bc866fab74ccd9783bb3c646" title="write setup info to log file" alt="" coords="251,376,448,421"/>
-<area shape="poly" id="edge20_Node000001_Node000019" title=" " alt="" coords="201,424,237,418,233,422,205,428"/>
-<area shape="rect" id="Node000004" href="$classout_1_1StdoutOutput.html#af4713bb1061ff99252d0d3973c1a2bc4" title="write a warning message to the stdout if density and box dimensions are set" alt="" coords="516,75,673,119"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="447,95,503,96,499,98,450,99"/>
-<area shape="rect" id="Node000005" href="$classexc_1_1BaseException.html#a2258989a5b44af646fdaa2de145f822d" title=" " alt="" coords="766,75,914,119"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="673,95,753,96,748,98,675,99"/>
-<area shape="rect" id="Node000007" href="$classsettings_1_1PotentialSettings.html#a93d6abf4c1483aca90ed3b9e7715307b" title="get the Coulomb radius cut off" alt="" coords="498,307,691,351"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="447,327,485,328,480,330,449,331"/>
-<area shape="rect" id="Node000009" href="$classsetup_1_1SimulationBoxSetup.html#a47e2a8dd736aee135a41b2e153391976" title="sets if the velocities in the start file are zero" alt="" coords="496,144,693,189"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="447,164,483,165,478,168,450,169"/>
-<area shape="rect" id="Node000011" href="$classsetup_1_1SimulationBoxSetup.html#aefee9580f5dfc37bcbb810a262f7cf09" title="returns if the velocities in the start file are zero" alt="" coords="741,483,939,527"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="693,510,728,511,723,512,694,516"/>
-<area shape="poly" id="edge12_Node000012_Node000012" title=" " alt="" coords="303,236,301,227,309,218,325,213,349,211,376,213,393,221,388,223,375,218,349,216,326,218,312,223,306,229,308,237"/>
-<area shape="rect" id="Node000013" href="$namespaceutilities.html#afb2cdc567e8c22ea1ead02ac364db1d0" title="returns a copy of a string all lower case" alt="" coords="513,246,676,274"/>
-<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="447,257,500,258,495,261,449,262"/>
-<area shape="poly" id="edge15_Node000014_Node000014" title=" " alt="" coords="303,468,301,459,309,450,325,445,349,443,376,445,393,454,388,455,375,450,349,448,326,450,312,455,306,461,308,469"/>
-<area shape="poly" id="edge26_Node000019_Node000007" title=" " alt="" coords="430,373,501,355,496,358,432,378"/>
-<area shape="poly" id="edge28_Node000019_Node000010" title=" " alt="" coords="425,419,449,431,464,442,474,453,498,475,519,489,514,489,494,479,470,457,461,446,447,435,425,424"/>
-<area shape="poly" id="edge27_Node000019_Node000011" title=" " alt="" coords="445,419,497,430,729,481,724,483,495,436,446,424"/>
-<area shape="rect" id="Node000020" href="$classsetup_1_1SetupBase.html#a362d3b56078a056d79b12450cf15b13b" title="Writes a setup warning to the log and stdout." alt="" coords="519,376,670,421"/>
-<area shape="poly" id="edge21_Node000019_Node000020" title=" " alt="" coords="447,396,506,397,501,399,449,401"/>
-<area shape="rect" id="Node000021" href="$classout_1_1LogOutput.html#a5deed49b92569a735e96b4ad626cb2c7" title="write a message to issue a warning about the setup" alt="" coords="742,401,938,446"/>
-<area shape="poly" id="edge22_Node000020_Node000021" title=" " alt="" coords="670,404,729,411,724,413,671,409"/>
-<area shape="rect" id="Node000023" href="$classout_1_1StdoutOutput.html#a7614a4229387a5ac36fdea4cb176ae67" title="write a message to the stdout to issue a warning about the setup" alt="" coords="768,332,912,377"/>
-<area shape="poly" id="edge25_Node000020_Node000023" title=" " alt="" coords="670,382,755,369,750,371,672,387"/>
-<area shape="rect" id="Node000022" href="$classout_1_1Output.html#ae611096f30d0d89358bf1a71f7e65e27" title=" " alt="" coords="987,410,1186,438"/>
-<area shape="poly" id="edge23_Node000021_Node000022" title=" " alt="" coords="937,421,974,423,968,424,939,426"/>
-<area shape="poly" id="edge24_Node000022_Node000022" title=" " alt="" coords="1044,409,1038,401,1043,391,1059,385,1086,383,1115,386,1132,395,1127,395,1114,391,1086,388,1061,390,1046,395,1043,401,1049,410"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="108,408,123,352,150,278,191,199,218,162,249,130,256,126,253,131,252,134,222,166,196,202,155,280,128,354,113,410"/>
+<area shape="rect" id="Node000006" href="$classsetup_1_1SimulationBoxSetup.html#afa84cebd5a7ef7af3b477d77c1f012e5" title="Checks if the cutoff radius is larger than half of the minimal box dimension." alt="" coords="251,144,448,189"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="111,408,130,364,160,308,199,250,223,223,249,199,258,195,255,199,252,203,227,227,203,253,164,311,135,366,116,410"/>
+<area shape="rect" id="Node000007" href="$classsetup_1_1SimulationBoxSetup.html#a6528e27ec9a4f5e6bedf11592ed320a8" title="Check if all velocities of the simulation box are 0." alt="" coords="251,213,448,258"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="118,408,171,339,208,301,249,268,260,264,257,268,252,273,211,305,175,343,122,410"/>
+<area shape="rect" id="Node000009" href="$classsetup_1_1SimulationBoxSetup.html#a0069b7e639b1dae75014cadb59afc028" title="Initialize the velocities of the simulation box." alt="" coords="497,647,694,691"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="168,407,231,391,304,382,341,382,379,387,415,396,449,412,478,433,504,458,525,487,544,517,571,579,588,632,583,631,566,581,539,520,521,490,500,462,475,437,447,417,413,401,378,392,341,388,304,387,232,396,171,411"/>
+<area shape="rect" id="Node000011" href="$classsetup_1_1SimulationBoxSetup.html#aca83e94af7b1d1c05e7ace5ea7f0bc18" title="Sets the atomic number of each atom in the simulation box." alt="" coords="251,307,448,351"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="157,407,282,356,279,360,161,411"/>
+<area shape="rect" id="Node000013" href="$classsetup_1_1SimulationBoxSetup.html#a9e517425af318b53380423f5c9d55774" title="Sets the mass of each atom in the simulation box." alt="" coords="251,451,448,495"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="202,446,237,452,233,455,204,451"/>
+<area shape="rect" id="Node000014" href="$classsetup_1_1SimulationBoxSetup.html#af7a5d0c733ba18354f29a017ed68eaa5" title="set all atomNames in atoms from moleculeTypes" alt="" coords="251,520,448,565"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="145,452,252,505,269,513,264,515,250,510,146,457"/>
+<area shape="rect" id="Node000015" href="$classsetup_1_1SimulationBoxSetup.html#a192bf17850bfee581939857c52458a76" title="set all external and internal atom types for _atoms from _moleculeTypes" alt="" coords="251,589,448,634"/>
+<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="122,452,178,513,213,546,252,575,262,582,257,583,249,579,210,550,174,517,123,457"/>
+<area shape="rect" id="Node000016" href="$classsetup_1_1SimulationBoxSetup.html#a20e636321b16ade92b16ae4812f464a1" title="set all external van der Waals types in atoms from moleculeTypes" alt="" coords="251,659,448,703"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="115,452,137,494,167,545,205,598,252,644,260,650,254,651,249,648,201,602,162,548,132,497,115,457"/>
+<area shape="rect" id="Node000017" href="$classsetup_1_1SimulationBoxSetup.html#a3a8c467bfbc82592fd700c09c6ca8794" title="set all partial charges in atoms from _moleculeTypes" alt="" coords="251,728,448,773"/>
+<area shape="poly" id="edge18_Node000001_Node000017" title=" " alt="" coords="111,452,129,506,157,576,198,650,223,684,252,714,258,719,252,719,249,718,219,687,193,653,152,579,124,508,111,457"/>
+<area shape="rect" id="Node000018" href="$classsetup_1_1SimulationBoxSetup.html#a2edff668bc866fab74ccd9783bb3c646" title="write setup info to log file" alt="" coords="251,797,448,842"/>
+<area shape="poly" id="edge19_Node000001_Node000018" title=" " alt="" coords="108,452,123,518,148,606,167,654,190,701,218,744,253,783,256,788,251,788,249,787,214,748,185,703,162,656,143,608,118,519,108,457"/>
+<area shape="rect" id="Node000004" href="$classout_1_1StdoutOutput.html#af4713bb1061ff99252d0d3973c1a2bc4" title="write a warning message to the stdout if density and box dimensions are set" alt="" coords="517,75,674,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="447,95,504,96,499,98,450,99"/>
+<area shape="rect" id="Node000005" href="$classexc_1_1BaseException.html#a2258989a5b44af646fdaa2de145f822d" title=" " alt="" coords="768,75,916,119"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="674,95,755,96,750,98,676,99"/>
+<area shape="rect" id="Node000008" href="$classsetup_1_1SimulationBoxSetup.html#a47e2a8dd736aee135a41b2e153391976" title="sets if the velocities in the start file are zero" alt="" coords="497,213,694,258"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="447,233,484,234,479,237,450,238"/>
+<area shape="rect" id="Node000010" href="$classsetup_1_1SimulationBoxSetup.html#aefee9580f5dfc37bcbb810a262f7cf09" title="returns if the velocities in the start file are zero" alt="" coords="743,660,941,705"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="694,672,731,676,725,677,695,677"/>
+<area shape="poly" id="edge11_Node000011_Node000011" title=" " alt="" coords="303,306,301,297,309,288,325,282,349,280,376,283,393,291,388,292,375,288,349,285,326,287,312,292,306,298,308,306"/>
+<area shape="rect" id="Node000012" href="$namespaceutilities.html#afb2cdc567e8c22ea1ead02ac364db1d0" title="returns a copy of a string all lower case" alt="" coords="514,315,677,343"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="447,327,501,328,496,330,449,331"/>
+<area shape="poly" id="edge14_Node000013_Node000013" title=" " alt="" coords="303,450,301,441,309,432,325,426,349,424,376,427,393,435,388,436,375,432,349,429,326,431,312,436,306,442,308,451"/>
+<area shape="poly" id="edge26_Node000018_Node000009" title=" " alt="" coords="428,794,446,783,462,765,470,747,478,728,494,708,509,700,514,698,498,712,482,731,475,749,467,768,450,787,431,799"/>
+<area shape="poly" id="edge25_Node000018_Node000010" title=" " alt="" coords="420,794,447,783,470,767,495,752,537,738,596,724,731,701,726,702,597,730,539,744,497,757,473,771,449,787,422,799"/>
+<area shape="rect" id="Node000019" href="$classsetup_1_1SetupBase.html#a362d3b56078a056d79b12450cf15b13b" title="Writes a setup warning to the log and stdout." alt="" coords="520,767,671,811"/>
+<area shape="poly" id="edge20_Node000018_Node000019" title=" " alt="" coords="448,805,507,800,502,801,449,810"/>
+<area shape="rect" id="Node000024" href="$jobtype_8cpp.html#a3d697408494a3a9e54ae201abc007d75" title="Returns true if the jobtype performs an MD simulation." alt="" coords="544,835,648,863"/>
+<area shape="poly" id="edge27_Node000018_Node000024" title=" " alt="" coords="448,829,531,841,525,841,448,834"/>
+<area shape="rect" id="Node000025" href="$jobtype_8cpp.html#a252a95ebafcecc0927c88656de995f0a" title="Returns true if the ring polymer MD simulations are activated." alt="" coords="496,887,695,915"/>
+<area shape="poly" id="edge28_Node000018_Node000025" title=" " alt="" coords="408,840,497,872,526,883,520,882,495,877,407,845"/>
+<area shape="rect" id="Node000020" href="$classout_1_1LogOutput.html#a5deed49b92569a735e96b4ad626cb2c7" title="write a message to issue a warning about the setup" alt="" coords="744,755,940,799"/>
+<area shape="poly" id="edge21_Node000019_Node000020" title=" " alt="" coords="671,783,732,782,726,783,672,788"/>
+<area shape="rect" id="Node000023" href="$classout_1_1StdoutOutput.html#a7614a4229387a5ac36fdea4cb176ae67" title="write a message to the stdout to issue a warning about the setup" alt="" coords="770,824,914,869"/>
+<area shape="poly" id="edge24_Node000019_Node000023" title=" " alt="" coords="672,804,757,826,752,826,671,809"/>
+<area shape="rect" id="Node000021" href="$classout_1_1Output.html#aeef4139eba9d439d6f583d666103e5b5" title="Get the file pointer and open the file if it is not already open." alt="" coords="989,755,1188,799"/>
+<area shape="poly" id="edge22_Node000020_Node000021" title=" " alt="" coords="940,774,976,777,970,777,940,780"/>
+<area shape="rect" id="Node000022" href="$classout_1_1Output.html#a9a08c675b2c324bc35868587de8df6fe" title="Opens the output file." alt="" coords="1236,763,1400,791"/>
+<area shape="poly" id="edge23_Node000021_Node000022" title=" " alt="" coords="1188,774,1223,777,1218,777,1189,780"/>
 </map>

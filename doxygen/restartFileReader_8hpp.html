@@ -100,6 +100,7 @@ $(function(){initNavTree('restartFileReader_8hpp.html','',''); });
 <div class="contents">
 <div class="textblock"><code>#include &lt;fstream&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;mstd/types.hpp&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
@@ -107,15 +108,17 @@ Include dependency graph for restartFileReader.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="restartFileReader_8hpp__incl.png" border="0" usemap="#a_2home_2runner_2work_2PQ_2PQ_2include_2input_2restartFileReader_2restartFileReader_8hpp" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2PQ_2PQ_2include_2input_2restartFileReader_2restartFileReader_8hpp" id="a_2home_2runner_2work_2PQ_2PQ_2include_2input_2restartFileReader_2restartFileReader_8hpp">
-<area shape="rect" title=" " alt="" coords="80,5,291,67"/>
+<area shape="rect" title=" " alt="" coords="159,5,369,67"/>
 <area shape="rect" title=" " alt="" coords="5,115,78,143"/>
-<area shape="poly" title=" " alt="" coords="140,67,76,109,74,104,135,68"/>
+<area shape="poly" title=" " alt="" coords="191,70,89,111,87,106,189,65"/>
 <area shape="rect" title=" " alt="" coords="102,115,178,143"/>
-<area shape="poly" title=" " alt="" coords="173,66,155,103,152,99,168,69"/>
-<area shape="rect" title=" " alt="" coords="203,115,261,143"/>
-<area shape="poly" title=" " alt="" coords="202,65,221,102,216,100,200,70"/>
-<area shape="rect" title=" " alt="" coords="285,115,347,143"/>
-<area shape="poly" title=" " alt="" coords="230,65,288,106,282,106,228,70"/>
+<area shape="poly" title=" " alt="" coords="225,67,172,108,169,103,220,68"/>
+<area shape="rect" title=" " alt="" coords="203,115,325,143"/>
+<area shape="poly" title=" " alt="" coords="266,66,266,101,262,98,262,69"/>
+<area shape="rect" title=" " alt="" coords="350,115,408,143"/>
+<area shape="poly" title=" " alt="" coords="303,65,353,106,348,105,301,70"/>
+<area shape="rect" title=" " alt="" coords="432,115,494,143"/>
+<area shape="poly" title=" " alt="" coords="331,65,423,108,418,108,330,70"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -149,14 +152,17 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:engine" id="r_engine"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceengine.html">engine</a></td></tr>
+<tr class="memitem:molsys" id="r_molsys"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacemolsys.html">molsys</a></td></tr>
+<tr class="memdesc:namespacemolsys"><td class="mdescLeft">&#160;</td><td class="mdescRight">contains class: <a class="el" href="classmolsys_1_1SimulationBox.html" title="contains all particles and the simulation box">SimulationBox</a> <a class="el" href="classmolsys_1_1Box.html" title="This class represents the unit cell of a general triclinic box.">Box</a> <a class="el" href="classmolsys_1_1CellList.html" title="CellList is a class for cell list.">CellList</a> <a class="el" href="classmolsys_1_1Cell.html" title="Cell is a class for a single cell in the cellList.">Cell</a> <a class="el" href="classmolsys_1_1Molecule.html" title="containing all information about a molecule">Molecule</a> <br /></td></tr>
+<tr class="memitem:out" id="r_out"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceout.html">out</a></td></tr>
 <tr class="memitem:input" id="r_input"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceinput.html">input</a></td></tr>
 <tr class="memdesc:namespaceinput"><td class="mdescLeft">&#160;</td><td class="mdescRight">namespace for reading input files <br /></td></tr>
 <tr class="memitem:input_3A_3ArestartFile" id="r_input_3A_3ArestartFile"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceinput_1_1restartFile.html">input::restartFile</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:aa44e901407c17de1d25b220d38143f95" id="r_aa44e901407c17de1d25b220d38143f95"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceinput_1_1restartFile.html#aa44e901407c17de1d25b220d38143f95">input::restartFile::readRestartFile</a> (<a class="el" href="classengine_1_1Engine.html">engine::Engine</a> &amp;<a class="el" href="namespaceengine.html">engine</a>, <a class="el" href="classNoseHooverSettings.html">NoseHooverSettings</a> &amp;noseHooverSettings)</td></tr>
-<tr class="memdesc:aa44e901407c17de1d25b220d38143f95"><td class="mdescLeft">&#160;</td><td class="mdescRight">wrapper function to construct a <a class="el" href="classinput_1_1restartFile_1_1RestartFileReader.html" title="Reads a .rst file and sets the simulation box in the engine.">RestartFileReader</a> object and call the read function  <br /></td></tr>
+<tr class="memitem:a9954d237849a8a2dd02328d2c5f8e79b" id="r_a9954d237849a8a2dd02328d2c5f8e79b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceinput_1_1restartFile.html#a9954d237849a8a2dd02328d2c5f8e79b">input::restartFile::readRestartFile</a> (<a class="el" href="structSettings.html">Settings</a> &amp;settings, <a class="el" href="classmolsys_1_1SimulationBox.html">molsys::SimulationBox</a> &amp;simulationBox, <a class="el" href="classout_1_1LogOutput.html">out::LogOutput</a> &amp;logOutput)</td></tr>
+<tr class="memdesc:a9954d237849a8a2dd02328d2c5f8e79b"><td class="mdescLeft">&#160;</td><td class="mdescRight">wrapper function to construct a <a class="el" href="classinput_1_1restartFile_1_1RestartFileReader.html" title="Reads a .rst file and sets the simulation box in the engine.">RestartFileReader</a> object and call the read function  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

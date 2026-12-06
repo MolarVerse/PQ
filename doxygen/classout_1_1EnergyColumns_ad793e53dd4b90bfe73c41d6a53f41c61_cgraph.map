@@ -1,0 +1,17 @@
+<map id="out::EnergyColumns::EnergyColumns" name="out::EnergyColumns::EnergyColumns">
+<area shape="rect" id="Node000001" title="collect the active energy columns in output order" alt="" coords="5,195,158,239"/>
+<area shape="rect" id="Node000002" href="$classout_1_1EnergyColumns.html#a603573b12e2c9a568348230ea874262d" title="append a column" alt="" coords="246,5,398,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,193,136,127,167,91,204,60,234,46,230,50,207,65,171,95,140,131,97,196"/>
+<area shape="rect" id="Node000003" href="$classGeneralSettings.html#a16b7e1b6b9a71739a1f190884dc22da5" title="get the jobtype" alt="" coords="221,74,424,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="101,193,146,150,174,129,204,111,221,105,217,109,207,115,177,133,149,154,105,196"/>
+<area shape="rect" id="Node000004" href="$classForceFieldSettings.html#ab97e4733fb1fc394c26a4803b9c4012f" title="Get if the force field is active." alt="" coords="252,125,392,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="157,193,239,170,235,174,159,197"/>
+<area shape="rect" id="Node000005" href="$classConstraintSettings.html#affaa66e65707ef0eb92f1c124bec589f" title="check if the distance constraints are activated" alt="" coords="206,195,439,239"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="157,214,192,216,188,218,159,220"/>
+<area shape="rect" id="Node000006" href="$jobtype_8cpp.html#a4caf30a915835b5eba790e041cf74403" title="Returns true if the jobtype is a hybrid type simulation." alt="" coords="260,263,384,291"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="158,236,206,249,248,260,243,262,205,254,158,242"/>
+<area shape="rect" id="Node000007" href="$jobtype_8cpp.html#a8b556d75cc2968323185cfedf9f1f2ce" title="Returns true if the MM simulations are activated." alt="" coords="263,315,382,343"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="110,237,154,270,207,300,251,316,245,317,205,305,151,275,109,243"/>
+<area shape="rect" id="Node000008" href="$jobtype_8cpp.html#adba9dea83d857991b508c1ba9da2c07b" title="Returns true if the QM simulations are activated." alt="" coords="264,367,380,395"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="98,237,142,296,173,327,207,352,252,372,246,371,204,357,169,331,138,300,96,242"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title="without HDF5 the H5MD output writes nothing; with it, a file is written (its content is checked in te..." alt="" coords="5,57,59,85"/>
+<area shape="rect" id="Node000002" href="$classout_1_1H5mdOutput.html#a4d9427c328bc6cc066204ebaa93d55af" title="whether PQ was built with HDF5" alt="" coords="107,5,308,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,59,106,43,137,36,133,39,107,48,61,64"/>
+<area shape="rect" id="Node000003" href="$classout_1_1H5mdOutput.html#aee592fe728f55c6e63d18e87abfdff7b" title="write everything and close the file" alt="" coords="120,57,295,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="59,69,106,69,102,73,60,74"/>
+<area shape="rect" id="Node000004" href="$classout_1_1H5mdOutput.html#ac5664a2e19736a1ff0ba5e9ff46badc8" title="without HDF5 there is no file to write to" alt="" coords="120,109,294,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="60,78,107,94,137,104,132,105,106,99,59,83"/>
+</map>

@@ -10,6 +10,7 @@ var dir_dcba6dfd410a966f3c2ecded9b1039f6 =
     [ "output", "dir_6515ebdcde21278e8450e0d406b2ecb5.html", "dir_6515ebdcde21278e8450e0d406b2ecb5" ],
     [ "physicalData", "dir_f541808b3ae57dba8bbe0aa397e34e22.html", "dir_f541808b3ae57dba8bbe0aa397e34e22" ],
     [ "potential", "dir_831eb7ba3f40cbdd3583923ae770af2d.html", "dir_831eb7ba3f40cbdd3583923ae770af2d" ],
+    [ "privateHelper", "dir_7d6089a4bc9a8c0d4bb7cd6661b18a85.html", "dir_7d6089a4bc9a8c0d4bb7cd6661b18a85" ],
     [ "resetKinetics", "dir_9cd0589298afc8c60d44d6449340efca.html", "dir_9cd0589298afc8c60d44d6449340efca" ],
     [ "setup", "dir_9d9cfa242280b506212e58f7b855be0b.html", "dir_9d9cfa242280b506212e58f7b855be0b" ],
     [ "testUtils", "dir_4961e30b5675c41b5d30631cdc81a415.html", "dir_4961e30b5675c41b5d30631cdc81a415" ],

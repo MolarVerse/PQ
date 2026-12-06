@@ -1,0 +1,17 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,84,59,112"/>
+<area shape="rect" id="Node000002" href="$classout_1_1TextBuffer.html#a450d1638d6b77b9b7a8484629c1273b7" title="append a double right aligned in fixed notation with the fewest digits that read back as exactly the ..." alt="" coords="119,5,314,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="48,82,74,62,106,43,128,37,124,40,108,48,77,66,52,85"/>
+<area shape="rect" id="Node000005" href="$classout_1_1TextBuffer.html#ab4e936a781b5c2850b082aceca9350ee" title="append a double right aligned in scientific notation with the fewest digits that read back as exactly..." alt="" coords="107,57,326,85"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="58,92,104,86,100,90,60,97"/>
+<area shape="rect" id="Node000006" href="$classout_1_1TextBuffer.html#a7a02ff29d14cd043e088e2f9ad6c7d41" title="append one character" alt="" coords="144,109,289,137"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="59,99,130,109,126,113,59,104"/>
+<area shape="rect" id="Node000007" href="$classout_1_1TextBuffer.html#a0e821097a066a59d861012ad590afc5a" title=" " alt="" coords="139,161,294,189"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="51,110,77,129,108,146,129,156,124,157,106,151,75,133,50,115"/>
+<area shape="rect" id="Node000003" href="$classout_1_1TextBuffer.html#a7e44ce85df15efb28d67e2d3b2d55dba" title="append spaces so that a field of the given length fills width" alt="" coords="387,5,542,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="314,17,374,18,369,20,315,22"/>
+<area shape="rect" id="Node000004" href="$classout_1_1TextBuffer.html#a3cbd2d7bdedce80a1eaa57a12a2e6860" title="format an integer into the scratch buffer" alt="" coords="374,57,555,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="286,31,383,53,378,54,286,36"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="285,54,383,36,378,38,287,59"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="326,69,361,71,356,72,327,74"/>
+</map>

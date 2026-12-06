@@ -1,0 +1,5 @@
+<map id="input::topology::detail::AtomIndexLookupGuard" name="input::topology::detail::AtomIndexLookupGuard">
+<area shape="rect" id="Node000001" title="builds the atom index lookup of the simulation box and clears it again when the topology file is read..." alt="" coords="10,151,214,285"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,218,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,75,114,134,109,133,111,80"/>
+</map>

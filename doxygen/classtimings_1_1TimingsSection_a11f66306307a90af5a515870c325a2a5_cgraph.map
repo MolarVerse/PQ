@@ -4,11 +4,11 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,217,159,155,193,121,230,91,253,79,250,83,233,95,196,125,163,159,114,220"/>
 <area shape="rect" id="Node000003" href="$classtimings_1_1TimingsSection.html#adf8297130402fe5666118eb15866818e" title="Construct a new Timings Section:: Timings Section object." alt="" coords="485,60,663,105"/>
 <area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="116,217,166,174,197,152,231,135,290,113,352,99,472,84,467,87,353,104,292,119,233,139,200,157,169,178,120,220"/>
-<area shape="rect" id="Node000004" href="$classtimings_1_1TimingsSection.html#a7adecd489dff329a3ab02296cd90032e" title=" " alt="" coords="232,149,437,194"/>
+<area shape="rect" id="Node000004" href="$classtimings_1_1TimingsSection.html#a9754482728b52c761dcdbd4aad31315c" title="calculates the average loop time in ms" alt="" coords="232,149,437,194"/>
 <area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="173,216,242,197,238,201,175,220"/>
-<area shape="rect" id="Node000005" href="$classtimings_1_1TimingsSection.html#a9a02e2d7838e5c06b7f5712516473d50" title="calculates the elapsed time in ms" alt="" coords="245,219,424,263"/>
+<area shape="rect" id="Node000005" href="$classtimings_1_1TimingsSection.html#a39155942972fca33d80011c1a15d4bfd" title="calculates the elapsed time in ms" alt="" coords="245,219,424,263"/>
 <area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="183,238,232,240,227,242,185,244"/>
-<area shape="rect" id="Node000006" href="$classtimings_1_1TimingsSection.html#a0627f723cfa158bb3a54bef19089db46" title="calculates the loop time in s" alt="" coords="245,288,424,333"/>
+<area shape="rect" id="Node000006" href="$classtimings_1_1TimingsSection.html#aeb6b1b055974fe79822aa4429aacd5f3" title="calculates the loop time in s" alt="" coords="245,288,424,333"/>
 <area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="174,261,243,282,238,284,174,267"/>
 <area shape="rect" id="Node000007" href="$classtimings_1_1TimingsSection.html#a6a061d14d84b6e55b8455e9b78a85918" title="end the timer" alt="" coords="245,357,424,402"/>
 <area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="120,261,171,302,233,343,246,351,241,351,230,347,168,307,120,266"/>

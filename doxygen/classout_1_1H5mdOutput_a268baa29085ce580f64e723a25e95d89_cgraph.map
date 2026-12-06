@@ -1,0 +1,5 @@
+<map id="out::H5mdOutput::~H5mdOutput" name="out::H5mdOutput::~H5mdOutput">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,241,33"/>
+<area shape="rect" id="Node000002" href="$classout_1_1H5mdOutput.html#abc23ce226a2205dca68c1fd39250ecf0" title="without HDF5 there is no file; TrajOutput refuses traj_format = h5md before" alt="" coords="289,5,513,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,17,276,19,271,19,241,22"/>
+</map>

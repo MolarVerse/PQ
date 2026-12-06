@@ -1,0 +1,14 @@
+<map id="out::Output::_isOpen" name="out::Output::_isOpen">
+<area shape="rect" id="Node000001" title="whether the output file is currently open" alt="" coords="546,60,701,88"/>
+<area shape="rect" id="Node000002" href="$classout_1_1Output.html#ac274f5b633dd1615aace0e574f5cdf3e" title=" " alt="" coords="296,29,498,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="528,61,499,60,499,54,534,61"/>
+<area shape="rect" id="Node000003" href="$classout_1_1AseTrajOutput.html#ab6093eece40c1c4b64b1ba46f842e892" title="check that the file is open and the number of atoms did not change since the first frame" alt="" coords="326,81,468,126"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="534,85,469,97,468,91,528,86"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="433,14,422,10,397,8,374,10,362,15,359,20,364,30,359,28,353,20,358,11,373,5,397,3,423,5,439,14"/>
+<area shape="rect" id="Node000004" href="$classout_1_1AseTrajOutput.html#ab696c7fed2aff17532660f5d3e5e022a" title="append one frame like ase.io.Trajectory.write and flush" alt="" coords="107,81,248,126"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="308,103,249,106,248,101,314,103"/>
+<area shape="rect" id="Node000005" href="$testAseTrajOutput_8cpp.html#a4f6b070c97e46e577377084fec40ac85" title="errors are reported, not silently ignored" alt="" coords="5,63,59,90"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="89,89,59,84,59,79,94,86"/>
+<area shape="rect" id="Node000006" href="$testAseTrajOutput_8cpp.html#a625e13db158a9457afc9ee9b32cc51da" title="header, offsets, JSON and arrays as ASE writes them, in ASE units" alt="" coords="5,115,59,142"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="89,119,60,127,59,121,94,117"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="out::TextBuffer::left" name="out::TextBuffer::left">
+<area shape="rect" id="Node000001" title="append text left aligned, like &quot;{:&lt;width}&quot;" alt="" coords="199,32,344,60"/>
+<area shape="rect" id="Node000002" href="$classout_1_1TextBuffer.html#a5c5de9b0dc9ed0ab3babbcf31a93b0ce" title="append an integer left aligned, like &quot;{:&lt;width}&quot;" alt="" coords="5,5,151,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,34,151,32,151,27,186,33"/>
+<area shape="rect" id="Node000003" href="$testTextBuffer_8cpp.html#a5a2dbcaa947c7bd0bd1603664cb4c70d" title=" " alt="" coords="51,57,105,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="181,58,105,70,105,65,186,57"/>
+</map>

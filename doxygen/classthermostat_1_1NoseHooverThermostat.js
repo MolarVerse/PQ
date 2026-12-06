@@ -1,13 +1,12 @@
 var classthermostat_1_1NoseHooverThermostat =
 [
-    [ "NoseHooverThermostat", "classthermostat_1_1NoseHooverThermostat.html#a223503122f8ef311d32c08089b182799", null ],
-    [ "_requireCoupling", "classthermostat_1_1NoseHooverThermostat.html#aecf021dd5e429590015d255f232dee08", null ],
-    [ "applyThermostat", "classthermostat_1_1NoseHooverThermostat.html#acfd67b9b8239efb85592928ed1d2bce1", null ],
-    [ "applyThermostatOnForces", "classthermostat_1_1NoseHooverThermostat.html#a9d96197913c151a95e7ea548a93463d1", null ],
-    [ "getChi", "classthermostat_1_1NoseHooverThermostat.html#ae9a2be25e8ed3cc9884c96948f0421ed", null ],
-    [ "getThermostatType", "classthermostat_1_1NoseHooverThermostat.html#ae7aa93cbfa3e50402dfea7c33d289967", null ],
-    [ "getZeta", "classthermostat_1_1NoseHooverThermostat.html#a727fbbda547b48287e4c11a19bda39da", null ],
-    [ "_chi", "classthermostat_1_1NoseHooverThermostat.html#a5c39da3145ef7c2d72efb3e4791bab36", null ],
+    [ "NoseHooverThermostat", "classthermostat_1_1NoseHooverThermostat.html#a4a3bbd1d58321a938327b7cd1301e035", null ],
+    [ "applyThermostat", "classthermostat_1_1NoseHooverThermostat.html#abccc34c8a45489926ca9e7ab023ac4a4", null ],
+    [ "applyThermostatOnForces", "classthermostat_1_1NoseHooverThermostat.html#a1b19e3b04b14b4ef02edb55082785f24", null ],
+    [ "get_thermostatType", "classthermostat_1_1NoseHooverThermostat.html#a73a54d6d844843d29730ada91ab685a3", null ],
+    [ "getChi", "classthermostat_1_1NoseHooverThermostat.html#a47b65b4a0377b30a11c465b405a79cbc", null ],
+    [ "getZeta", "classthermostat_1_1NoseHooverThermostat.html#a5ff82feb699d58cc27e41d2ad48637d4", null ],
+    [ "_chi", "classthermostat_1_1NoseHooverThermostat.html#ad75cf5c7f2eb29b52357a3e0107487f1", null ],
     [ "_nhSettings", "classthermostat_1_1NoseHooverThermostat.html#abe7e56057dfeecc356da381c91a30dc2", null ],
-    [ "_zeta", "classthermostat_1_1NoseHooverThermostat.html#a9c086919cc5cd380a147db4a4f745b49", null ]
+    [ "_zeta", "classthermostat_1_1NoseHooverThermostat.html#a146bc24b462e29472a1af3f55dfcbd06", null ]
 ];

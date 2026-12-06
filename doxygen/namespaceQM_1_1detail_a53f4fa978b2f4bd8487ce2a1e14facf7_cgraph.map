@@ -1,0 +1,7 @@
+<map id="QM::detail::aseAtomicNumbers" name="QM::detail::aseAtomicNumbers">
+<area shape="rect" id="Node000001" title="get the atomic numbers of the atoms in the ASE Atoms object" alt="" coords="5,48,230,76"/>
+<area shape="rect" id="Node000002" href="$classmolsys_1_1SimulationBox.html#ad751a99c1ab9259adedfe92e1f4d88b9" title="get all atomic numbers of all atoms" alt="" coords="278,5,449,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,45,265,41,260,43,221,50"/>
+<area shape="rect" id="Node000003" href="$classmolsys_1_1SimulationBox.html#ae16dde6520118fd796cbf4145da598be" title="Get the number of atoms." alt="" coords="278,75,449,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="220,74,265,83,260,83,220,79"/>
+</map>

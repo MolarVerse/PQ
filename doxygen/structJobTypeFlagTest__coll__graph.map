@@ -1,0 +1,5 @@
+<map id="JobTypeFlagTest" name="JobTypeFlagTest">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,151,151,245"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="50,5,106,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,75,81,134,76,133,77,80"/>
+</map>

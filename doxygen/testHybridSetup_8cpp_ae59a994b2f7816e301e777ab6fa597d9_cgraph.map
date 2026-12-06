@@ -1,65 +1,35 @@
 <map id="TEST_F" name="TEST_F">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,446,74,474"/>
-<area shape="rect" id="Node000002" href="$namespacesetup.html#aa14c54b2ab4ae12626428ffd9a74f95c" title="wrapper to build HybridSetup object and call setup" alt="" coords="122,446,266,474"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,458,108,458,104,461,76,462"/>
-<area shape="rect" id="Node000003" href="$classsettings_1_1GeneralSettings.html#a5b6c55783018fc3a9a8234ec902ca594" title="Returns true if the jobtype is a hybrid type simulation." alt="" coords="314,368,499,413"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="237,443,323,416,319,420,240,448"/>
-<area shape="rect" id="Node000004" href="$classsetup_1_1HybridSetup.html#a81c880d06d1396655908b6eb0fa21af5" title="setup Hybrid&#45;MD" alt="" coords="334,437,479,482"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="265,457,321,458,316,461,267,462"/>
-<area shape="rect" id="Node000027" href="$classout_1_1StdoutOutput.html#a2e4ef80695e5ad79973120d3696cb7de" title="write a message to the stdout to inform about the setup" alt="" coords="334,605,479,650"/>
-<area shape="poly" id="edge34_Node000002_Node000027" title=" " alt="" coords="214,471,367,594,363,596,213,477"/>
-<area shape="rect" id="Node000005" href="$classsetup_1_1HybridSetup.html#a64796815aa17add603b47b074645ce36" title="Validate zone radii configuration for hybrid calculations." alt="" coords="588,319,733,363"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="473,434,498,423,522,406,546,388,589,369,585,372,549,393,525,410,501,427,476,439"/>
-<area shape="rect" id="Node000010" href="$classsetup_1_1HybridSetup.html#a40f232fc8068755436c9f73e54f0ada7" title="setup forced core list" alt="" coords="580,403,741,447"/>
-<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="479,447,567,437,562,439,481,452"/>
-<area shape="rect" id="Node000012" href="$classsetup_1_1HybridSetup.html#af8f7d99fb8edb0d2ea2beab7485b621d" title="setup forced layer list" alt="" coords="577,21,744,66"/>
-<area shape="poly" id="edge11_Node000004_Node000012" title=" " alt="" coords="478,439,497,423,521,383,531,345,530,307,524,269,518,231,516,191,523,150,545,106,562,87,586,72,582,76,566,91,550,109,528,151,521,191,523,230,529,268,535,307,536,345,526,385,501,427,482,443"/>
-<area shape="rect" id="Node000014" href="$classsetup_1_1HybridSetup.html#a8c9f739c5fc204b6d88511f139e7cd2a" title="setup forced outer list" alt="" coords="577,541,744,586"/>
-<area shape="poly" id="edge13_Node000004_Node000014" title=" " alt="" coords="449,480,548,527,568,536,563,536,546,531,449,485"/>
-<area shape="rect" id="Node000016" href="$classsetup_1_1HybridSetup.html#ab91347d94f50301b5e911ae7d3ab49ae" title="setup inner region center" alt="" coords="567,611,754,655"/>
-<area shape="poly" id="edge15_Node000004_Node000016" title=" " alt="" coords="425,480,478,538,511,569,549,596,560,604,554,604,546,601,508,573,474,542,424,485"/>
-<area shape="rect" id="Node000018" href="$classsetup_1_1HybridSetup.html#a73b86c42ad0da4cf1b4619e0996c99cf" title="write info about the hybrid setup" alt="" coords="588,472,733,517"/>
-<area shape="poly" id="edge17_Node000004_Node000018" title=" " alt="" coords="479,467,575,481,570,483,480,472"/>
-<area shape="rect" id="Node000023" href="$classsetup_1_1HybridSetup.html#adf2ffba3e76851ae4d46d9e4b567486a" title="Validate the compatibility between QM charge settings and moltype 0 presence." alt="" coords="559,680,762,725"/>
-<area shape="poly" id="edge29_Node000004_Node000023" title=" " alt="" coords="425,480,502,592,522,632,532,649,549,666,556,672,551,672,546,670,528,652,517,635,497,594,423,485"/>
-<area shape="rect" id="Node000024" href="$classsetup_1_1HybridSetup.html#a6860f8e8327bb39565580a1199078b92" title="Check if chosen QM method is available for hybrid type calculations." alt="" coords="584,120,737,165"/>
-<area shape="poly" id="edge31_Node000004_Node000024" title=" " alt="" coords="478,438,497,423,514,400,522,378,525,334,526,288,532,263,545,236,574,200,612,172,608,176,578,204,550,238,537,264,531,289,530,334,527,379,518,403,501,427,481,443"/>
-<area shape="rect" id="Node000026" href="$classsetup_1_1HybridSetup.html#a1baf2452f17066e85f1831b067dc5a0a" title="Validate that no moltype 0 atoms are present when QM reference energies are used." alt="" coords="547,249,774,294"/>
-<area shape="poly" id="edge33_Node000004_Node000026" title=" " alt="" coords="478,437,497,423,509,409,516,394,520,365,525,335,533,319,545,304,553,301,549,305,549,308,537,322,530,336,526,366,521,396,514,411,501,427,482,441"/>
-<area shape="rect" id="Node000006" href="$classsettings_1_1HybridSettings.html#aa8d4ebfd9525772b278d57e61c65469d" title="get the coreRadius" alt="" coords="848,333,1026,378"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="733,342,836,349,830,351,734,347"/>
-<area shape="rect" id="Node000007" href="$classsettings_1_1HybridSettings.html#a012ead724b28803dad533a139ddd0749" title="get the layerRadius" alt="" coords="848,125,1026,170"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="732,327,754,317,772,304,784,290,791,275,795,244,799,212,807,196,820,180,836,171,832,174,824,184,811,199,805,214,800,245,796,276,789,292,775,308,756,322,735,331"/>
-<area shape="rect" id="Node000008" href="$classsettings_1_1HybridSettings.html#a062e2f0295a32ac267132bba10163e58" title="get the pointChargeThickness" alt="" coords="840,195,1034,239"/>
-<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="732,323,772,304,787,291,795,278,804,263,820,250,833,245,828,248,823,254,809,267,800,280,791,295,775,309,735,327"/>
-<area shape="rect" id="Node000009" href="$classsettings_1_1HybridSettings.html#abee55e05df21480e2376937354bd582a" title="get the smoothingRegionThickness" alt="" coords="822,264,1052,309"/>
-<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="733,324,809,311,804,313,735,329"/>
-<area shape="rect" id="Node000011" href="$classsettings_1_1HybridSettings.html#a66d1bc8d6c2a364c3cf88b5d4d973bb1" title="get the forcedCoreList" alt="" coords="848,403,1026,447"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="741,422,835,424,830,426,742,428"/>
-<area shape="rect" id="Node000013" href="$classsettings_1_1HybridSettings.html#a356850feb4cb57311e815268ba32c5ff" title="get the forcedLayerList" alt="" coords="848,5,1026,50"/>
-<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="744,36,835,32,830,35,746,41"/>
-<area shape="rect" id="Node000015" href="$classsettings_1_1HybridSettings.html#ae4bf4bf9eaf0891e6957b44047d0e85d" title="get the forcedOuterList" alt="" coords="848,680,1026,725"/>
-<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="745,580,775,596,792,614,800,632,808,649,823,666,837,676,832,675,820,670,803,652,795,634,787,617,772,600,744,585"/>
-<area shape="rect" id="Node000017" href="$classsettings_1_1HybridSettings.html#abe8d7065b3006e32a22f990f24d44ecf" title="get the innerRegionCenter as list of int" alt="" coords="848,749,1026,794"/>
-<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="754,653,775,666,792,683,800,701,808,718,823,735,837,746,832,745,820,739,803,721,795,703,787,686,772,670,754,659"/>
-<area shape="poly" id="edge18_Node000018_Node000006" title=" " alt="" coords="733,477,772,458,787,441,795,424,803,406,820,388,832,384,837,381,823,392,808,409,800,426,792,444,775,462,735,482"/>
-<area shape="poly" id="edge23_Node000018_Node000007" title=" " alt="" coords="733,482,754,472,772,458,794,424,802,390,801,356,795,321,789,287,788,252,797,216,820,181,833,172,837,169,824,184,802,218,794,252,795,286,800,320,806,355,807,390,798,426,776,461,757,477,735,487"/>
-<area shape="poly" id="edge24_Node000018_Node000008" title=" " alt="" coords="733,482,754,472,772,458,789,432,797,407,797,382,795,356,792,330,793,303,801,277,820,250,825,249,829,245,824,253,806,279,799,304,798,330,800,355,803,382,802,408,794,435,776,461,757,476,735,486"/>
-<area shape="poly" id="edge26_Node000018_Node000009" title=" " alt="" coords="732,481,754,471,772,458,785,441,792,425,795,390,798,355,806,337,820,319,823,320,827,317,824,323,810,339,804,356,800,391,797,426,790,444,776,462,756,476,735,485"/>
-<area shape="poly" id="edge19_Node000018_Node000011" title=" " alt="" coords="733,474,836,450,831,452,735,479"/>
-<area shape="poly" id="edge20_Node000018_Node000015" title=" " alt="" coords="733,503,756,513,776,527,790,545,797,563,800,598,804,633,810,649,824,666,838,679,832,678,820,670,806,652,798,634,795,599,792,564,785,547,772,531,754,518,733,508"/>
-<area shape="poly" id="edge21_Node000018_Node000017" title=" " alt="" coords="734,502,757,512,776,527,794,554,802,581,803,607,800,633,798,659,799,685,806,710,824,735,837,749,832,747,820,739,801,712,793,685,792,659,795,633,797,607,797,581,789,556,772,531,754,517,734,507"/>
-<area shape="rect" id="Node000019" href="$classsettings_1_1GeneralSettings.html#a7394ead0e6603517c5cdc7c5f700e443" title="get the jobtype" alt="" coords="844,541,1030,586"/>
-<area shape="poly" id="edge22_Node000018_Node000019" title=" " alt="" coords="734,510,833,537,828,537,734,515"/>
-<area shape="rect" id="Node000020" href="$classsettings_1_1HybridSettings.html#a4a3a2ff456a1d0c2f29a041158a9bdcd" title="get the smoothing method" alt="" coords="848,611,1026,655"/>
-<area shape="poly" id="edge25_Node000018_Node000020" title=" " alt="" coords="734,506,775,527,792,545,800,563,808,580,823,596,837,607,832,606,820,600,803,583,795,565,787,548,772,531,734,512"/>
-<area shape="rect" id="Node000021" href="$classsettings_1_1HybridSettings.html#a64461a9aed9cce379595a293a0536478" title="get the useQMCharges" alt="" coords="848,819,1026,863"/>
-<area shape="poly" id="edge27_Node000018_Node000021" title=" " alt="" coords="734,501,757,512,776,527,798,563,807,599,806,634,800,668,795,702,794,736,802,770,824,805,838,819,833,817,820,808,797,772,788,737,789,702,795,667,801,633,802,599,794,565,772,531,754,516,734,507"/>
-<area shape="rect" id="Node000022" href="$structSmoothingMethodMeta.html#adf64bf9c91a4bb1018f517db0e11e217" title=" " alt="" coords="850,472,1024,517"/>
-<area shape="poly" id="edge28_Node000018_Node000022" title=" " alt="" coords="733,492,837,494,832,495,734,497"/>
-<area shape="poly" id="edge30_Node000023_Node000021" title=" " alt="" coords="755,723,775,735,792,753,800,771,808,788,823,804,837,815,832,814,820,808,803,791,795,773,787,756,772,739,753,728"/>
-<area shape="rect" id="Node000025" href="$structQMMethodMeta.html#ac7b17240ca445e36d9a8ba58d5ed7a7c" title=" " alt="" coords="845,74,1029,102"/>
-<area shape="poly" id="edge32_Node000024_Node000025" title=" " alt="" coords="737,125,851,104,846,106,739,130"/>
-<area shape="rect" id="Node000028" href="$namespaceout.html#a47701439cd34f53bf3a4779e236feede" title="Message to inform about starting to setup." alt="" coords="588,748,733,776"/>
-<area shape="poly" id="edge35_Node000027_Node000028" title=" " alt="" coords="431,648,483,693,515,716,548,735,576,747,571,747,546,739,512,720,480,697,430,653"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,326,74,354"/>
+<area shape="rect" id="Node000002" href="$namespacesetup.html#aa14c54b2ab4ae12626428ffd9a74f95c" title="wrapper to build HybridSetup object and call setup" alt="" coords="122,326,266,354"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,337,108,338,104,341,76,342"/>
+<area shape="rect" id="Node000003" href="$jobtype_8cpp.html#a4caf30a915835b5eba790e041cf74403" title="Returns true if the jobtype is a hybrid type simulation." alt="" coords="324,266,449,294"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="239,323,327,297,323,300,242,328"/>
+<area shape="rect" id="Node000004" href="$classsetup_1_1HybridSetup.html#a81c880d06d1396655908b6eb0fa21af5" title="setup Hybrid&#45;MD" alt="" coords="314,317,459,362"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="266,337,301,338,296,341,268,342"/>
+<area shape="rect" id="Node000016" href="$classout_1_1StdoutOutput.html#a2e4ef80695e5ad79973120d3696cb7de" title="write a message to the stdout to inform about the setup" alt="" coords="314,485,459,530"/>
+<area shape="poly" id="edge15_Node000002_Node000016" title=" " alt="" coords="212,351,351,474,346,476,211,357"/>
+<area shape="rect" id="Node000005" href="$classsetup_1_1HybridSetup.html#a64796815aa17add603b47b074645ce36" title="Validate zone radii configuration for hybrid calculations." alt="" coords="548,5,693,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="445,315,457,303,475,272,482,242,482,212,478,182,475,152,476,122,484,92,505,60,536,41,532,45,509,64,489,94,481,123,480,152,484,181,487,211,487,242,480,274,461,307,449,319"/>
+<area shape="rect" id="Node000006" href="$classsetup_1_1HybridSetup.html#a40f232fc8068755436c9f73e54f0ada7" title="setup forced core list" alt="" coords="540,75,701,119"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="445,315,457,303,471,281,478,260,479,217,481,174,489,152,505,130,528,116,524,119,509,134,494,154,486,175,484,217,483,260,476,283,461,307,448,319"/>
+<area shape="rect" id="Node000007" href="$classsetup_1_1HybridSetup.html#af8f7d99fb8edb0d2ea2beab7485b621d" title="setup forced layer list" alt="" coords="537,144,704,189"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="443,315,457,303,474,277,480,251,486,225,494,212,506,199,525,188,521,191,509,203,498,215,491,227,485,253,479,279,461,307,446,319"/>
+<area shape="rect" id="Node000008" href="$classsetup_1_1HybridSetup.html#a8c9f739c5fc204b6d88511f139e7cd2a" title="setup forced outer list" alt="" coords="537,213,704,258"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="437,314,458,303,481,285,506,268,525,262,520,265,509,273,485,289,461,307,440,319"/>
+<area shape="rect" id="Node000009" href="$classsetup_1_1HybridSetup.html#ab91347d94f50301b5e911ae7d3ab49ae" title="validate the inner region center" alt="" coords="527,283,714,327"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="459,326,515,320,510,322,461,331"/>
+<area shape="rect" id="Node000010" href="$classsetup_1_1HybridSetup.html#a73b86c42ad0da4cf1b4619e0996c99cf" title="write info about the hybrid setup" alt="" coords="548,352,693,397"/>
+<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="459,348,535,361,530,362,460,353"/>
+<area shape="rect" id="Node000012" href="$classsetup_1_1HybridSetup.html#adf2ffba3e76851ae4d46d9e4b567486a" title="Validate the compatibility between QM charge settings and moltype 0 presence." alt="" coords="519,421,722,466"/>
+<area shape="poly" id="edge11_Node000004_Node000012" title=" " alt="" coords="423,360,464,384,508,407,526,416,521,416,506,411,461,389,422,365"/>
+<area shape="rect" id="Node000013" href="$classsetup_1_1HybridSetup.html#a6860f8e8327bb39565580a1199078b92" title="Check if chosen QM method is available for hybrid type calculations." alt="" coords="544,491,697,535"/>
+<area shape="poly" id="edge12_Node000004_Node000013" title=" " alt="" coords="402,360,446,419,476,450,509,476,532,490,527,490,506,481,472,453,442,422,401,365"/>
+<area shape="rect" id="Node000015" href="$classsetup_1_1HybridSetup.html#a1baf2452f17066e85f1831b067dc5a0a" title="Validate that no moltype 0 atoms are present when QM reference energies are used." alt="" coords="507,560,734,605"/>
+<area shape="poly" id="edge14_Node000004_Node000015" title=" " alt="" coords="401,360,460,468,490,519,509,546,515,552,510,551,505,550,485,522,455,471,399,365"/>
+<area shape="rect" id="Node000011" href="$structSmoothingMethodMeta.html#adf64bf9c91a4bb1018f517db0e11e217" title=" " alt="" coords="787,352,960,397"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="693,372,774,374,769,375,694,377"/>
+<area shape="rect" id="Node000014" href="$structQMMethodMeta.html#ac7b17240ca445e36d9a8ba58d5ed7a7c" title=" " alt="" coords="782,499,966,527"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="697,510,769,513,764,513,698,516"/>
+<area shape="rect" id="Node000017" href="$namespaceout.html#a47701439cd34f53bf3a4779e236feede" title="Message to inform about starting to setup." alt="" coords="548,628,693,656"/>
+<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="407,528,451,573,479,596,509,615,536,628,531,627,506,619,475,600,447,577,405,533"/>
 </map>

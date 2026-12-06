@@ -1,9 +1,20 @@
 <map id="QM::AseXtbRunner::AseXtbRunner" name="QM::AseXtbRunner::AseXtbRunner">
 <area shape="rect" id="Node000001" title="Construct a new AseXtbRunner::AseXtbRunner object." alt="" coords="5,36,203,81"/>
 <area shape="rect" id="Node000002" href="$classQM_1_1AseQMRunner.html#a79ea5f81d1013c30929e441049ac20d8" title="set the ASE calculator" alt="" coords="271,5,474,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,44,258,40,253,42,204,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,44,258,40,253,42,204,50"/>
 <area shape="rect" id="Node000003" href="$classQM_1_1AseQMRunner.html#a14d780cf728f0d2ede91173dad38732d" title="Construct a new AseQMRunner::AseQMRunner object." alt="" coords="251,74,494,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="203,66,238,73,232,73,203,72"/>
-<area shape="rect" id="Node000004" href="$classQM_1_1QMRunner.html#ac10db8a298dfddae091119ae69324959" title="constructor for the QMRunner class" alt="" coords="542,74,737,102"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="494,85,529,88,524,88,494,90"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="203,66,238,72,233,73,203,72"/>
+<area shape="rect" id="Node000004" href="$classQM_1_1QMRunner.html#ac10db8a298dfddae091119ae69324959" title="constructor for the QMRunner class" alt="" coords="542,47,737,75"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="494,73,529,72,524,73,495,78"/>
+<area shape="rect" id="Node000005" href="$namespaceutilities.html#afeffb0470ca3a134075fc29273d34d53" title="start the embedded interpreter once, keeping PQ&#39;s SIGINT handler" alt="" coords="563,99,716,127"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="494,97,550,104,545,104,494,102"/>
+<area shape="rect" id="Node000006" href="$namespaceutilities.html#a662c9d72a9bf1275c45dd32dac4d20fc" title="interpreter Python takes its prefix from: programName on searchPath, else the build interpreter" alt="" coords="793,72,995,100"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="717,102,775,99,780,98,717,108"/>
+<area shape="rect" id="Node000009" href="$namespaceutilities.html#ab6492394fb4ae2ad7fcd4ed7ecaa8b50" title="name of the interpreter matching the linked libpython, e.g. python3.12" alt="" coords="785,124,1003,152"/>
+<area shape="poly" id="edge9_Node000005_Node000009" title=" " alt="" coords="717,118,772,126,767,126,717,123"/>
+<area shape="rect" id="Node000007" href="$namespaceutilities.html#afbf16f07b674dae5f66f64c7d6379d09" title="first executable programName in the directories of searchPath, like the shell resolves a command from..." alt="" coords="1051,47,1237,75"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="995,73,1032,72,1038,72,996,79"/>
+<area shape="rect" id="Node000008" href="$namespaceutilities.html#a647488705b2bf0d15320988b1ac02e7e" title="true if path is a regular file that someone may execute" alt="" coords="1285,72,1468,100"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="995,84,1272,86,1267,86,995,89"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1238,68,1272,75,1267,75,1237,74"/>
 </map>

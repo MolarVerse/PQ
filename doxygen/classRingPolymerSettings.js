@@ -1,6 +1,5 @@
 var classRingPolymerSettings =
 [
-    [ "getNumberOfBeads", "classRingPolymerSettings.html#aa98b080de0ee5abd0a690e2dd377dc28", null ],
-    [ "setNumberOfBeadsByUser", "classRingPolymerSettings.html#a7e49b92b03e83e2f0ab600f9b504c92c", null ],
-    [ "_numberOfBeads", "classRingPolymerSettings.html#a686ec72c0054cd371698cc61a37f3595", null ]
+    [ "SETTING_GETTER_AND_SETTER_BY_USER", "classRingPolymerSettings.html#a5989d7a8adb1fca71e119c92718cdaa0", null ],
+    [ "_numberOfBeads", "classRingPolymerSettings.html#af0d89a4dfc4c863f47f9ab245110e843", null ]
 ];

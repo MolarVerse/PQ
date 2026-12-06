@@ -1,7 +1,7 @@
 <map id="engine::MMMDEngine" name="engine::MMMDEngine">
-<area shape="rect" id="Node000001" title="Contains all the information needed to run an MM MD simulation." alt="" coords="26,1290,178,1407"/>
-<area shape="rect" id="Node000002" href="$classengine_1_1MDEngine.html" title="Molecular dynamics engine." alt="" coords="5,813,198,1242"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,1255,104,1291,99,1290,101,1260"/>
-<area shape="rect" id="Node000003" href="$classengine_1_1Engine.html" title="Contains all the information needed to run the simulation." alt="" coords="8,5,195,765"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="102,777,104,813,99,813,102,782"/>
+<area shape="rect" id="Node000001" title="Contains all the information needed to run an MM MD simulation." alt="" coords="27,1280,180,1397"/>
+<area shape="rect" id="Node000002" href="$classengine_1_1MDEngine.html" title="Molecular dynamics engine." alt="" coords="7,735,200,1232"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,1244,106,1281,101,1279,102,1249"/>
+<area shape="rect" id="Node000003" href="$classengine_1_1Engine.html" title="Contains all the information needed to run the simulation." alt="" coords="5,5,201,687"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="104,699,106,735,101,735,103,705"/>
 </map>

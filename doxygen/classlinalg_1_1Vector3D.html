@@ -108,14 +108,14 @@ Collaboration diagram for linalg::Vector3D&lt; T &gt;:</div>
 <div class="dyncontent">
 <div class="center"><img src="classlinalg_1_1Vector3D__coll__graph.png" border="0" usemap="#alinalg_1_1Vector3D_3_01T_01_4_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="alinalg_1_1Vector3D_3_01T_01_4_coll__map" id="alinalg_1_1Vector3D_3_01T_01_4_coll__map">
-<area shape="rect" title="Vector3D class." alt="" coords="39,296,190,592"/>
-<area shape="rect" title=" " alt="" coords="51,151,178,223"/>
-<area shape="poly" title=" " alt="" coords="115,220,117,279,112,279,114,226"/>
-<area shape="rect" title=" " alt="" coords="12,5,30,78"/>
-<area shape="poly" title=" " alt="" coords="14,80,9,145,9,184,14,222,35,289,30,289,9,224,3,185,3,145,14,75"/>
-<area shape="poly" title=" " alt="" coords="30,54,85,136,80,137,31,60"/>
+<area shape="rect" title="Vector3D class." alt="" coords="38,296,190,614"/>
+<area shape="rect" title=" " alt="" coords="51,151,177,223"/>
+<area shape="poly" title=" " alt="" coords="115,220,117,279,111,279,114,225"/>
+<area shape="rect" title=" " alt="" coords="11,5,30,78"/>
+<area shape="poly" title=" " alt="" coords="13,80,9,145,9,184,14,222,35,292,29,293,8,224,3,185,3,145,14,75"/>
+<area shape="poly" title=" " alt="" coords="30,54,85,136,79,137,30,60"/>
 <area shape="rect" title=" " alt="" coords="201,151,694,223"/>
-<area shape="poly" title=" " alt="" coords="401,225,206,376,202,372,403,221"/>
+<area shape="poly" title=" " alt="" coords="403,225,205,385,201,381,405,220"/>
 </map>
 </div>
 <table class="memberdecls">
@@ -127,10 +127,16 @@ Public Types</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ae4f552c3c246a8ff07039d7761c1000d" id="r_ae4f552c3c246a8ff07039d7761c1000d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae4f552c3c246a8ff07039d7761c1000d">~Vector3D</a> ()=default</td></tr>
 <tr class="memitem:a101d489f03a5d426b49ab816fd7c0fa8" id="r_a101d489f03a5d426b49ab816fd7c0fa8"><td class="memItemLeft" align="right" valign="top">constexpr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a> ()</td></tr>
-<tr class="memitem:afe954b8affd8f0f64c49bedb412041a6" id="r_afe954b8affd8f0f64c49bedb412041a6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe954b8affd8f0f64c49bedb412041a6">Vector3D</a> (const T xValue, const T yValue, const T zValue)</td></tr>
+<tr class="memitem:a59e1518c3429a684e702872321718a42" id="r_a59e1518c3429a684e702872321718a42"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59e1518c3429a684e702872321718a42">Vector3D</a> (T xValue, T yValue, T zValue)</td></tr>
 <tr class="memitem:ac8ff3e2591efd1875d92891fa435831b" id="r_ac8ff3e2591efd1875d92891fa435831b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8ff3e2591efd1875d92891fa435831b">Vector3D</a> (const Vector3D&lt; T &gt; &amp;xyz_)</td></tr>
 <tr class="memitem:a65170f5a5b99bf79ab5d4898648260ae" id="r_a65170f5a5b99bf79ab5d4898648260ae"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65170f5a5b99bf79ab5d4898648260ae">Vector3D</a> (Vector3D&lt; T &gt; &amp;&amp;xyz_) noexcept</td></tr>
-<tr class="memitem:a3e79362fced0cfe6ea2025f0ca34af27" id="r_a3e79362fced0cfe6ea2025f0ca34af27"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e79362fced0cfe6ea2025f0ca34af27">Vector3D</a> (const T xyz_)</td></tr>
+<tr class="memitem:a966e2fc1bd190272594c4657d5d8ee10" id="r_a966e2fc1bd190272594c4657d5d8ee10"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a966e2fc1bd190272594c4657d5d8ee10">Vector3D</a> (T xyz_)</td></tr>
+<tr class="memitem:aefc78bd2afe23b53d4c1fe785f563580" id="r_aefc78bd2afe23b53d4c1fe785f563580"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; <br />
+requires ( !std::same_as&lt;<a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>, T&gt; &amp;&amp; mstd::is_quantity_like_v&lt;T&gt; &amp;&amp; mstd::is_quantity_like_v&lt;<a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; &amp;&amp; std::convertible_to&lt;<a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>, T&gt; )</td></tr>
+<tr class="memitem:aefc78bd2afe23b53d4c1fe785f563580 template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aefc78bd2afe23b53d4c1fe785f563580">Vector3D</a> (const Vector3D&lt; <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &gt; &amp;vec)</td></tr>
+<tr class="memitem:a7b035dd49575cc50b78cd36573169c68" id="r_a7b035dd49575cc50b78cd36573169c68"><td class="memTemplParams" colspan="2">template&lt;typename Q&gt; <br />
+requires ( mstd::is_quantity_like_v&lt;T&gt; &amp;&amp; mstd::is_quantity_like_v&lt;Q&gt; &amp;&amp; !std::same_as&lt;Q, T&gt; &amp;&amp; std::same_as&lt;typename Q::rep, Vector3D&lt;double&gt;&gt; )</td></tr>
+<tr class="memitem:a7b035dd49575cc50b78cd36573169c68 template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b035dd49575cc50b78cd36573169c68">Vector3D</a> (const Q &amp;quantity)</td></tr>
 <tr class="memitem:a1c55fa3bd1d7f47ca4c5826900d2a495" id="r_a1c55fa3bd1d7f47ca4c5826900d2a495"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1c55fa3bd1d7f47ca4c5826900d2a495">operator=</a> (<a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a>&lt; T &gt; &amp;&amp;vec) noexcept</td></tr>
 <tr class="memitem:a62f63a769f3505477cba07caea91f8e2" id="r_a62f63a769f3505477cba07caea91f8e2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62f63a769f3505477cba07caea91f8e2">operator=</a> (const <a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a>&lt; T &gt; &amp;vec)</td></tr>
 <tr class="memitem:a6ff7e12d95a7cf11296d89bfb343841c" id="r_a6ff7e12d95a7cf11296d89bfb343841c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ff7e12d95a7cf11296d89bfb343841c">operator+=</a> (const <a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a>&lt; T &gt; &amp;vec)</td></tr>
@@ -141,18 +147,31 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a179e085be6c6da01ccd037b5beb55e93" id="r_a179e085be6c6da01ccd037b5beb55e93"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a179e085be6c6da01ccd037b5beb55e93">operator*=</a> (const T &amp;vec)</td></tr>
 <tr class="memitem:a7ada82a74207a17d41d72a2f506321c4" id="r_a7ada82a74207a17d41d72a2f506321c4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ada82a74207a17d41d72a2f506321c4">operator/=</a> (const <a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a>&lt; T &gt; &amp;vec)</td></tr>
 <tr class="memitem:a9e75fabb3499d3d7d6bb26e2de947d1b" id="r_a9e75fabb3499d3d7d6bb26e2de947d1b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e75fabb3499d3d7d6bb26e2de947d1b">operator/=</a> (const T &amp;vec)</td></tr>
+<tr class="memitem:ab53e1bd24d7c981bcd2965f16f233107" id="r_ab53e1bd24d7c981bcd2965f16f233107"><td class="memTemplParams" colspan="2">template&lt;typename S&gt; <br />
+requires ( mstd::is_quantity_like_v&lt;T&gt; &amp;&amp; !std::same_as&lt;S, T&gt; &amp;&amp; requires(T &amp;elem, const S &amp;scalar) { elem /= scalar; } )</td></tr>
+<tr class="memitem:ab53e1bd24d7c981bcd2965f16f233107 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab53e1bd24d7c981bcd2965f16f233107">operator/=</a> (const S &amp;scalar)</td></tr>
+<tr class="memitem:adc324ca9bf16f64f5fd2f68cdddc4457" id="r_adc324ca9bf16f64f5fd2f68cdddc4457"><td class="memTemplParams" colspan="2">template&lt;typename S&gt; <br />
+requires ( mstd::is_quantity_like_v&lt;T&gt; &amp;&amp; !std::same_as&lt;S, T&gt; &amp;&amp; requires(T &amp;elem, const S &amp;scalar) { elem *= scalar; } )</td></tr>
+<tr class="memitem:adc324ca9bf16f64f5fd2f68cdddc4457 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc324ca9bf16f64f5fd2f68cdddc4457">operator*=</a> (const S &amp;scalar)</td></tr>
+<tr class="memitem:a2ec938fe2625c640d9869f59d618aba4" id="r_a2ec938fe2625c640d9869f59d618aba4"><td class="memTemplParams" colspan="2">template&lt;typename S&gt; <br />
+requires ( mstd::is_quantity_like_v&lt;T&gt; &amp;&amp; !std::same_as&lt;S, T&gt; &amp;&amp; requires(T &amp;elem, const S &amp;scalar) { elem *= scalar; } )</td></tr>
+<tr class="memitem:a2ec938fe2625c640d9869f59d618aba4 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ec938fe2625c640d9869f59d618aba4">operator*=</a> (const <a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a>&lt; S &gt; &amp;vec)</td></tr>
 <tr class="memitem:ab55bec64c76e44660cb4312a06ac5e13" id="r_ab55bec64c76e44660cb4312a06ac5e13"><td class="memItemLeft" align="right" valign="top">T &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab55bec64c76e44660cb4312a06ac5e13">operator[]</a> (size_t index)</td></tr>
 <tr class="memitem:ad16e42ad4fbc557ea10ba216187b6764" id="r_ad16e42ad4fbc557ea10ba216187b6764"><td class="memItemLeft" align="right" valign="top">const T &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad16e42ad4fbc557ea10ba216187b6764">operator[]</a> (size_t index) const</td></tr>
-<tr class="memitem:a1d48777e3daf83a1653d85873991823c" id="r_a1d48777e3daf83a1653d85873991823c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d48777e3daf83a1653d85873991823c">operator-</a> () const</td></tr>
+<tr class="memitem:ac7c4965b2708e982f5010b1c4461d4a6" id="r_ac7c4965b2708e982f5010b1c4461d4a6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7c4965b2708e982f5010b1c4461d4a6">operator-</a> () const</td></tr>
 <tr class="memitem:ac95f31b6225d89ccbb9c5c025bdb23cc" id="r_ac95f31b6225d89ccbb9c5c025bdb23cc"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacelinalg.html#af6b9ef5528876bbc5562151866d7a416">const_iterator</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac95f31b6225d89ccbb9c5c025bdb23cc">begin</a> () const noexcept</td></tr>
 <tr class="memitem:a05af423f01a4d4f729fcd76d90014cdb" id="r_a05af423f01a4d4f729fcd76d90014cdb"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacelinalg.html#af6b9ef5528876bbc5562151866d7a416">const_iterator</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05af423f01a4d4f729fcd76d90014cdb">end</a> () const noexcept</td></tr>
-<tr class="memitem:a0ec3aadf06c06e4615dda242bfd07cd9" id="r_a0ec3aadf06c06e4615dda242bfd07cd9"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; </td></tr>
+<tr class="memitem:a0ec3aadf06c06e4615dda242bfd07cd9" id="r_a0ec3aadf06c06e4615dda242bfd07cd9"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; </td></tr>
 <tr class="memitem:a0ec3aadf06c06e4615dda242bfd07cd9 template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ec3aadf06c06e4615dda242bfd07cd9">operator Vector3D&lt; U &gt;</a> () const</td></tr>
 <tr class="memitem:a1968dcb4c26677bae6d867536946837b" id="r_a1968dcb4c26677bae6d867536946837b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1968dcb4c26677bae6d867536946837b">toStdVector</a> () const</td></tr>
 <tr class="memitem:a0b823bc39f685b3429e0f281cf226ed2" id="r_a0b823bc39f685b3429e0f281cf226ed2"><td class="memTemplParams" colspan="2">template&lt;mstd::UnitLike U&gt; </td></tr>
-<tr class="memitem:a0b823bc39f685b3429e0f281cf226ed2 template"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b823bc39f685b3429e0f281cf226ed2">in</a> (const <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &amp;unit) const</td></tr>
+<tr class="memitem:a0b823bc39f685b3429e0f281cf226ed2 template"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b823bc39f685b3429e0f281cf226ed2">in</a> (const <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &amp;unit) const</td></tr>
 <tr class="memitem:a954e7f8857ca38d55d96a42ab5c931d2" id="r_a954e7f8857ca38d55d96a42ab5c931d2"><td class="memTemplParams" colspan="2">template&lt;mstd::UnitLike U&gt; </td></tr>
-<tr class="memitem:a954e7f8857ca38d55d96a42ab5c931d2 template"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a954e7f8857ca38d55d96a42ab5c931d2">numerical_value_in</a> (const <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &amp;unit) const</td></tr>
+<tr class="memitem:a954e7f8857ca38d55d96a42ab5c931d2 template"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a954e7f8857ca38d55d96a42ab5c931d2">numerical_value_in</a> (const <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &amp;unit) const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a7ff66d35c237e49b9ceb8b6b0e7e2dc9" id="r_a7ff66d35c237e49b9ceb8b6b0e7e2dc9"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ff66d35c237e49b9ceb8b6b0e7e2dc9">zero</a> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -221,7 +240,7 @@ template&lt;typename T&gt; </div>
 </div>
 </div>
 <a id="a101d489f03a5d426b49ab816fd7c0fa8" name="a101d489f03a5d426b49ab816fd7c0fa8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a101d489f03a5d426b49ab816fd7c0fa8">&#9670;&#160;</a></span>Vector3D() <span class="overload">[1/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a101d489f03a5d426b49ab816fd7c0fa8">&#9670;&#160;</a></span>Vector3D() <span class="overload">[1/7]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -247,52 +266,41 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<a id="afe954b8affd8f0f64c49bedb412041a6" name="afe954b8affd8f0f64c49bedb412041a6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afe954b8affd8f0f64c49bedb412041a6">&#9670;&#160;</a></span>Vector3D() <span class="overload">[2/5]</span></h2>
+<a id="a59e1518c3429a684e702872321718a42" name="a59e1518c3429a684e702872321718a42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59e1518c3429a684e702872321718a42">&#9670;&#160;</a></span>Vector3D() <span class="overload">[2/7]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt;::Vector3D </td>
           <td>(</td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>xValue</em></span>, </td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>xValue</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>yValue</em></span>, </td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>yValue</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>zValue</em></span>&#160;)</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>zValue</em></span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 </div>
 </div>
 <a id="ac8ff3e2591efd1875d92891fa435831b" name="ac8ff3e2591efd1875d92891fa435831b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac8ff3e2591efd1875d92891fa435831b">&#9670;&#160;</a></span>Vector3D() <span class="overload">[3/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8ff3e2591efd1875d92891fa435831b">&#9670;&#160;</a></span>Vector3D() <span class="overload">[3/7]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt;::Vector3D </td>
@@ -301,17 +309,12 @@ template&lt;typename T&gt; </div>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 </div>
 </div>
 <a id="a65170f5a5b99bf79ab5d4898648260ae" name="a65170f5a5b99bf79ab5d4898648260ae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a65170f5a5b99bf79ab5d4898648260ae">&#9670;&#160;</a></span>Vector3D() <span class="overload">[4/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a65170f5a5b99bf79ab5d4898648260ae">&#9670;&#160;</a></span>Vector3D() <span class="overload">[4/7]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -330,36 +333,72 @@ template&lt;typename T&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a3e79362fced0cfe6ea2025f0ca34af27" name="a3e79362fced0cfe6ea2025f0ca34af27"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3e79362fced0cfe6ea2025f0ca34af27">&#9670;&#160;</a></span>Vector3D() <span class="overload">[5/5]</span></h2>
+<a id="a966e2fc1bd190272594c4657d5d8ee10" name="a966e2fc1bd190272594c4657d5d8ee10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a966e2fc1bd190272594c4657d5d8ee10">&#9670;&#160;</a></span>Vector3D() <span class="overload">[5/7]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt;::Vector3D </td>
           <td>(</td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>xyz_</em></span></td><td>)</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>xyz_</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aefc78bd2afe23b53d4c1fe785f563580" name="aefc78bd2afe23b53d4c1fe785f563580"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefc78bd2afe23b53d4c1fe785f563580">&#9670;&#160;</a></span>Vector3D() <span class="overload">[6/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<div class="memtemplate">
+template&lt;typename <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; <br />
+requires ( !std::same_as&lt;<a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>, T&gt; &amp;&amp; mstd::is_quantity_like_v&lt;T&gt; &amp;&amp; mstd::is_quantity_like_v&lt;<a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; &amp;&amp; std::convertible_to&lt;<a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>, T&gt; )</div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt;::Vector3D </td>
+          <td>(</td>
+          <td class="paramtype">const Vector3D&lt; <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>vec</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7b035dd49575cc50b78cd36573169c68" name="a7b035dd49575cc50b78cd36573169c68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b035dd49575cc50b78cd36573169c68">&#9670;&#160;</a></span>Vector3D() <span class="overload">[7/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<div class="memtemplate">
+template&lt;typename Q&gt; <br />
+requires ( mstd::is_quantity_like_v&lt;T&gt; &amp;&amp; mstd::is_quantity_like_v&lt;Q&gt; &amp;&amp; !std::same_as&lt;Q, T&gt; &amp;&amp; std::same_as&lt;typename Q::rep, Vector3D&lt;double&gt;&gt; )</div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt;::Vector3D </td>
+          <td>(</td>
+          <td class="paramtype">const Q &amp;</td>          <td class="paramname"><span class="paramname"><em>quantity</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
 </div><div class="memdoc">
 
 </div>
@@ -432,7 +471,7 @@ template&lt;mstd::UnitLike U&gt; </div>
         <tr>
           <td class="memname">auto <a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt;::in </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>unit</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>unit</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -453,11 +492,52 @@ template&lt;mstd::UnitLike U&gt; </div>
         <tr>
           <td class="memname">auto <a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt;::numerical_value_in </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>unit</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>unit</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="classlinalg_1_1Vector3D_a954e7f8857ca38d55d96a42ab5c931d2_icgraph.png" border="0" usemap="#aclasslinalg_1_1Vector3D_a954e7f8857ca38d55d96a42ab5c931d2_icgraph" loading="lazy" alt=""/></div>
+<map name="aclasslinalg_1_1Vector3D_a954e7f8857ca38d55d96a42ab5c931d2_icgraph" id="aclasslinalg_1_1Vector3D_a954e7f8857ca38d55d96a42ab5c931d2_icgraph">
+<area shape="rect" title=" " alt="" coords="574,257,772,302"/>
+<area shape="rect" href="testHybridConfigurator_8cpp.html#adc4f0c4a4e2f4641f0283792f764c076" title=" " alt="" coords="404,5,458,33"/>
+<area shape="poly" title=" " alt="" coords="656,242,637,198,608,145,571,93,525,48,492,32,459,24,457,19,493,27,528,44,575,89,613,143,641,196,661,243"/>
+<area shape="rect" href="testHybridConfigurator_8cpp.html#af101c1804efd9bcaf35f7299c6e4b295" title=" " alt="" coords="404,57,458,85"/>
+<area shape="poly" title=" " alt="" coords="650,243,599,171,565,133,525,100,491,85,459,77,457,72,493,80,528,96,568,129,604,168,655,244"/>
+<area shape="rect" href="testOrthorhombicBox_8cpp.html#a154ca383d2d166283f17f6a8d9bed80a" title=" " alt="" coords="404,109,458,137"/>
+<area shape="poly" title=" " alt="" coords="639,245,589,198,558,173,525,152,491,138,459,130,458,125,493,133,528,147,561,169,593,194,645,245"/>
+<area shape="rect" href="testTriclinicBox_8cpp.html#a9b39c5bc6c2b3ec4a166d89c5a84c22b" title=" " alt="" coords="404,161,458,189"/>
+<area shape="poly" title=" " alt="" coords="618,249,574,227,525,204,459,184,458,178,527,199,577,222,623,248"/>
+<area shape="rect" href="testAtomSection_8cpp.html#afb666673d119c0a7cd8c6291431df4c0" title=" " alt="" coords="397,213,465,241"/>
+<area shape="poly" title=" " alt="" coords="556,255,466,237,465,232,561,254"/>
+<area shape="rect" href="testSimulationBox_8cpp.html#a3eff80584a286575682c150e6bb3cb1c" title="tests molsys::removeNetForce()" alt="" coords="397,265,465,293"/>
+<area shape="poly" title=" " alt="" coords="556,280,466,282,465,277,561,278"/>
+<area shape="rect" href="classout_1_1AseTrajOutput.html#ab696c7fed2aff17532660f5d3e5e022a" title="append one frame like ase.io.Trajectory.write and flush" alt="" coords="360,317,502,362"/>
+<area shape="poly" title=" " alt="" coords="563,307,503,324,501,319,568,305"/>
+<area shape="rect" href="classout_1_1BoxFileOutput.html#a066291dc597ed683a0a15913d5da0ed9" title="Write the lattice parameters a, b, c, alpha, beta, gamma to file." alt="" coords="360,386,502,431"/>
+<area shape="poly" title=" " alt="" coords="631,309,582,345,528,376,501,388,499,383,525,371,579,341,627,312"/>
+<area shape="rect" href="classout_1_1ExtxyzOutput.html#ab191ccd0a588b66b1ddd1910db6ff534" title="write one frame" alt="" coords="358,456,504,500"/>
+<area shape="poly" title=" " alt="" coords="650,313,599,381,565,415,528,445,506,458,503,453,525,441,562,411,595,378,646,316"/>
+<area shape="rect" href="classout_1_1RstFileOutput.html#aaf972522583d15da32c9f1e09f2e073b" title="Write the restart file." alt="" coords="362,525,500,570"/>
+<area shape="poly" title=" " alt="" coords="660,314,640,362,611,414,574,468,528,515,502,531,499,526,525,510,570,465,607,412,635,359,656,317"/>
+<area shape="rect" href="classout_1_1PlainTrajectoryOutput.html#a2b6678a244a6c8b4b22479d2d5592ee0" title="Write xyz file." alt="" coords="336,594,526,639"/>
+<area shape="poly" title=" " alt="" coords="665,315,649,375,622,446,582,520,557,554,528,584,511,596,509,591,525,580,553,550,577,517,617,444,644,374,662,319"/>
+<area shape="rect" href="testAseTrajOutput_8cpp.html#a4f6b070c97e46e577377084fec40ac85" title="errors are reported, not silently ignored" alt="" coords="171,300,224,328"/>
+<area shape="poly" title=" " alt="" coords="343,331,226,319,224,314,347,328"/>
+<area shape="rect" href="testAseTrajOutput_8cpp.html#a625e13db158a9457afc9ee9b32cc51da" title="header, offsets, JSON and arrays as ASE writes them, in ASE units" alt="" coords="171,352,224,380"/>
+<area shape="poly" title=" " alt="" coords="343,351,226,365,224,360,347,347"/>
+<area shape="rect" href="testExtxyzOutput_8cpp.html#a087e5fb3003737a79401ed3a198d9498" title="one frame in PQ units with cell, step and energy in the comment" alt="" coords="164,464,232,492"/>
+<area shape="poly" title=" " alt="" coords="340,479,233,480,232,475,345,477"/>
+<area shape="rect" href="namespacebenchOutputWriters.html#af5c57e4e0d134d416e5335ea8e02b468" title=" " alt="" coords="108,568,288,596"/>
+<area shape="poly" title=" " alt="" coords="344,560,289,571,288,566,350,559"/>
+<area shape="rect" href="perfOutputWritersN100_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,568,60,596"/>
+<area shape="poly" title=" " alt="" coords="90,583,61,584,60,579,94,580"/>
+<area shape="poly" title=" " alt="" coords="318,600,288,598,288,593,323,600"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -469,13 +549,13 @@ template&lt;mstd::UnitLike U&gt; </div>
 <div class="memtemplate">
 template&lt;typename T&gt; </div>
 <div class="memtemplate">
-template&lt;typename <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; </div>
+template&lt;typename <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a>&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt;::operator <a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a>&lt; <a class="el" href="config_2enums_2manostat_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &gt; </td>
+          <td class="memname"><a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt;::operator <a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a>&lt; <a class="el" href="jobtype_8hpp.html#a785c5aea36b191813eb1c8e27c420ec4">U</a> &gt; </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -490,8 +570,30 @@ template&lt;typename <a class="el" href="config_2enums_2manostat_8hpp.html#a785c
 
 </div>
 </div>
+<a id="adc324ca9bf16f64f5fd2f68cdddc4457" name="adc324ca9bf16f64f5fd2f68cdddc4457"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc324ca9bf16f64f5fd2f68cdddc4457">&#9670;&#160;</a></span>operator*=() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<div class="memtemplate">
+template&lt;typename S&gt; <br />
+requires ( mstd::is_quantity_like_v&lt;T&gt; &amp;&amp; !std::same_as&lt;S, T&gt; &amp;&amp; requires(T &amp;elem, const S &amp;scalar) { elem *= scalar; } )</div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a> &amp; <a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt;::operator*= </td>
+          <td>(</td>
+          <td class="paramtype">const S &amp;</td>          <td class="paramname"><span class="paramname"><em>scalar</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a179e085be6c6da01ccd037b5beb55e93" name="a179e085be6c6da01ccd037b5beb55e93"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a179e085be6c6da01ccd037b5beb55e93">&#9670;&#160;</a></span>operator*=() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a179e085be6c6da01ccd037b5beb55e93">&#9670;&#160;</a></span>operator*=() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -509,8 +611,30 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
+<a id="a2ec938fe2625c640d9869f59d618aba4" name="a2ec938fe2625c640d9869f59d618aba4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ec938fe2625c640d9869f59d618aba4">&#9670;&#160;</a></span>operator*=() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<div class="memtemplate">
+template&lt;typename S&gt; <br />
+requires ( mstd::is_quantity_like_v&lt;T&gt; &amp;&amp; !std::same_as&lt;S, T&gt; &amp;&amp; requires(T &amp;elem, const S &amp;scalar) { elem *= scalar; } )</div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a> &amp; <a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt;::operator*= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a>&lt; S &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>vec</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ac595966c09197eca56b2f28deef89303" name="ac595966c09197eca56b2f28deef89303"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac595966c09197eca56b2f28deef89303">&#9670;&#160;</a></span>operator*=() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ac595966c09197eca56b2f28deef89303">&#9670;&#160;</a></span>operator*=() <span class="overload">[4/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -566,8 +690,8 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<a id="a1d48777e3daf83a1653d85873991823c" name="a1d48777e3daf83a1653d85873991823c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1d48777e3daf83a1653d85873991823c">&#9670;&#160;</a></span>operator-()</h2>
+<a id="ac7c4965b2708e982f5010b1c4461d4a6" name="ac7c4965b2708e982f5010b1c4461d4a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7c4965b2708e982f5010b1c4461d4a6">&#9670;&#160;</a></span>operator-()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -623,8 +747,30 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
+<a id="ab53e1bd24d7c981bcd2965f16f233107" name="ab53e1bd24d7c981bcd2965f16f233107"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab53e1bd24d7c981bcd2965f16f233107">&#9670;&#160;</a></span>operator/=() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<div class="memtemplate">
+template&lt;typename S&gt; <br />
+requires ( mstd::is_quantity_like_v&lt;T&gt; &amp;&amp; !std::same_as&lt;S, T&gt; &amp;&amp; requires(T &amp;elem, const S &amp;scalar) { elem /= scalar; } )</div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a> &amp; <a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt;::operator/= </td>
+          <td>(</td>
+          <td class="paramtype">const S &amp;</td>          <td class="paramname"><span class="paramname"><em>scalar</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a9e75fabb3499d3d7d6bb26e2de947d1b" name="a9e75fabb3499d3d7d6bb26e2de947d1b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9e75fabb3499d3d7d6bb26e2de947d1b">&#9670;&#160;</a></span>operator/=() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e75fabb3499d3d7d6bb26e2de947d1b">&#9670;&#160;</a></span>operator/=() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -643,7 +789,7 @@ template&lt;typename T&gt; </div>
 </div>
 </div>
 <a id="a7ada82a74207a17d41d72a2f506321c4" name="a7ada82a74207a17d41d72a2f506321c4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7ada82a74207a17d41d72a2f506321c4">&#9670;&#160;</a></span>operator/=() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ada82a74207a17d41d72a2f506321c4">&#9670;&#160;</a></span>operator/=() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -764,6 +910,33 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
+<a id="a7ff66d35c237e49b9ceb8b6b0e7e2dc9" name="a7ff66d35c237e49b9ceb8b6b0e7e2dc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ff66d35c237e49b9ceb8b6b0e7e2dc9">&#9670;&#160;</a></span>zero()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr <a class="el" href="#a101d489f03a5d426b49ab816fd7c0fa8">Vector3D</a> <a class="el" href="classlinalg_1_1Vector3D.html">linalg::Vector3D</a>&lt; T &gt;::zero </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="ae74dff52d68e129c448c6ce70a3677eb" name="ae74dff52d68e129c448c6ce70a3677eb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae74dff52d68e129c448c6ce70a3677eb">&#9670;&#160;</a></span>[union]</h2>
@@ -844,7 +1017,7 @@ template&lt;typename T&gt; </div>
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
-<li>/home/runner/work/PQ/PQ/include/intraNonBonded/<a class="el" href="intraNonBondedMap_8hpp.html">intraNonBondedMap.hpp</a></li>
+<li>/home/runner/work/PQ/PQ/include/linearAlgebra/vector3d/concepts/<a class="el" href="vector3dConcepts_8hpp.html">vector3dConcepts.hpp</a></li>
 <li>/home/runner/work/PQ/PQ/include/linearAlgebra/vector3d/<a class="el" href="vector3dClass_8hpp.html">vector3dClass.hpp</a></li>
 </ul>
 </div><!-- contents -->

@@ -1,5 +1,9 @@
 <map id="MorseParams" name="MorseParams">
-<area shape="rect" id="Node000001" title="Struct to hold Morse parameters dissociationEnergy, wellWidth and equilibriumDistance." alt="" coords="5,195,119,268"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="35,5,90,78"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="64,76,65,179,60,178,60,79"/>
+<area shape="rect" id="Node000001" title="Struct to hold Morse parameters dissociationEnergy, wellWidth and equilibriumDistance." alt="" coords="227,168,341,240"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,158,95"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,92,118,119,139,142,174,165,214,184,209,184,171,169,135,146,114,122,100,97"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="182,5,387,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="286,93,287,152,282,149,283,97"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="411,5,563,95"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="439,93,375,146,354,161,352,156,372,142,434,95"/>
 </map>

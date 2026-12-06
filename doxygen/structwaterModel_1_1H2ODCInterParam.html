@@ -99,7 +99,7 @@ $(function(){initNavTree('structwaterModel_1_1H2ODCInterParam.html','','structwa
 </div><!--header-->
 <div class="contents">
 
-<p><code>#include &lt;interWaterParamters.hpp&gt;</code></p>
+<p><code>#include &lt;interWaterParameters.hpp&gt;</code></p>
 <div class="dynheader">
 Collaboration diagram for waterModel::H2ODCInterParam:</div>
 <div class="dyncontent">
@@ -117,8 +117,8 @@ Collaboration diagram for waterModel::H2ODCInterParam:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
-<tr class="memitem:a94cbaaaf568bb2d6d3762ef7c070bb18" id="r_a94cbaaaf568bb2d6d3762ef7c070bb18"><td class="memItemLeft" align="right" valign="top">static constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94cbaaaf568bb2d6d3762ef7c070bb18">oxygenCharge</a> = -0.9099</td></tr>
-<tr class="memitem:a5574135eeabf45327036c054c8dc43e8" id="r_a5574135eeabf45327036c054c8dc43e8"><td class="memItemLeft" align="right" valign="top">static constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5574135eeabf45327036c054c8dc43e8">hydrogenCharge</a> = 0.45495</td></tr>
+<tr class="memitem:a94cbaaaf568bb2d6d3762ef7c070bb18" id="r_a94cbaaaf568bb2d6d3762ef7c070bb18"><td class="memItemLeft" align="right" valign="top">static constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94cbaaaf568bb2d6d3762ef7c070bb18">oxygenCharge</a></td></tr>
+<tr class="memitem:a5574135eeabf45327036c054c8dc43e8" id="r_a5574135eeabf45327036c054c8dc43e8"><td class="memItemLeft" align="right" valign="top">static constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5574135eeabf45327036c054c8dc43e8">hydrogenCharge</a></td></tr>
 <tr class="memitem:a5927b70fa0cda5ef22e5f4b7804bf7af" id="r_a5927b70fa0cda5ef22e5f4b7804bf7af"><td class="memItemLeft" align="right" valign="top">static constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5927b70fa0cda5ef22e5f4b7804bf7af">oxygenOnlyNonCoulomb</a> = true</td></tr>
 <tr class="memitem:a5e16cb48b5b8428a9d25b9058ca4d985" id="r_a5e16cb48b5b8428a9d25b9058ca4d985"><td class="memItemLeft" align="right" valign="top">static const auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e16cb48b5b8428a9d25b9058ca4d985">nonCoulombPairOO</a></td></tr>
 <tr class="memitem:adaed3548e350f8f22b46fdfb8ce97d4a" id="r_adaed3548e350f8f22b46fdfb8ce97d4a"><td class="memItemLeft" align="right" valign="top">static const auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adaed3548e350f8f22b46fdfb8ce97d4a">nonCoulombPairOH</a></td></tr>
@@ -135,7 +135,7 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto waterModel::H2ODCInterParam::hydrogenCharge = 0.45495</td>
+          <td class="memname">auto waterModel::H2ODCInterParam::hydrogenCharge</td>
         </tr>
       </table>
   </td>
@@ -144,7 +144,9 @@ Static Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
+<b>Initial value:</b><div class="fragment"><div class="line">=</div>
+<div class="line">            0.45495 * mstd::units::elementary_charge</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="ad4452d0cf3405129d63ca609b6279b23" name="ad4452d0cf3405129d63ca609b6279b23"></a>
@@ -167,9 +169,9 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">=</div>
-<div class="line">            <a class="code hl_class" href="classpot_1_1LennardJonesPair.html">pot::LennardJonesPair</a>(0.01, <a class="code hl_struct" href="structLJParams.html">LJParams</a>{})</div>
+<div class="line">            <a class="code hl_class" href="classpot_1_1LennardJonesPair.html">pot::LennardJonesPair</a>(0.01 * mstd::units::angstrom, <a class="code hl_struct" href="structLJParams.html">LJParams</a>{})</div>
 <div class="ttc" id="aclasspot_1_1LennardJonesPair_html"><div class="ttname"><a href="classpot_1_1LennardJonesPair.html">pot::LennardJonesPair</a></div><div class="ttdoc">inherits from NonCoulombPair and represents a pair of Lennard-Jones types</div><div class="ttdef"><b>Definition</b> lennardJonesPair.hpp:44</div></div>
-<div class="ttc" id="astructLJParams_html"><div class="ttname"><a href="structLJParams.html">LJParams</a></div><div class="ttdoc">Struct to hold Lennard-Jones parameters c6 and c12.</div><div class="ttdef"><b>Definition</b> strongTypes.hpp:124</div></div>
+<div class="ttc" id="astructLJParams_html"><div class="ttname"><a href="structLJParams.html">LJParams</a></div><div class="ttdoc">Struct to hold Lennard-Jones parameters c6 and c12.</div><div class="ttdef"><b>Definition</b> strongTypes.hpp:145</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -193,7 +195,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">=</div>
-<div class="line">            <a class="code hl_class" href="classpot_1_1LennardJonesPair.html">pot::LennardJonesPair</a>(0.01, <a class="code hl_struct" href="structLJParams.html">LJParams</a>{})</div>
+<div class="line">            <a class="code hl_class" href="classpot_1_1LennardJonesPair.html">pot::LennardJonesPair</a>(0.01 * mstd::units::angstrom, <a class="code hl_struct" href="structLJParams.html">LJParams</a>{})</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -233,7 +235,7 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto waterModel::H2ODCInterParam::oxygenCharge = -0.9099</td>
+          <td class="memname">auto waterModel::H2ODCInterParam::oxygenCharge</td>
         </tr>
       </table>
   </td>
@@ -242,7 +244,9 @@ Static Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
+<b>Initial value:</b><div class="fragment"><div class="line">=</div>
+<div class="line">            -0.9099 * mstd::units::elementary_charge</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a5927b70fa0cda5ef22e5f4b7804bf7af" name="a5927b70fa0cda5ef22e5f4b7804bf7af"></a>
@@ -268,7 +272,7 @@ Static Public Attributes</h2></td></tr>
 </div>
 </div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
-<li>/home/runner/work/PQ/PQ/include/waterModels/inter/<a class="el" href="interWaterParamters_8hpp.html">interWaterParamters.hpp</a></li>
+<li>/home/runner/work/PQ/PQ/include/waterModels/inter/<a class="el" href="interWaterParameters_8hpp.html">interWaterParameters.hpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

@@ -1,0 +1,5 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title="status() without argument uses the current version" alt="" coords="5,5,59,33"/>
+<area shape="rect" id="Node000002" href="$structLifecycle.html#a7d67062f821822938c05693900fdff26" title="Get the status of the key lifecycle for a specific version." alt="" coords="107,5,234,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,17,94,18,89,20,59,22"/>
+</map>

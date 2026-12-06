@@ -1,39 +1,37 @@
 <map id="TEST" name="TEST">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,566,59,594"/>
-<area shape="rect" id="Node000002" href="$classpot_1_1Potential.html#abe94218d96125716ebf4c832b10c224f" title=" " alt="" coords="122,5,312,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="31,565,33,466,43,315,52,236,65,163,82,103,104,61,111,56,109,61,109,64,87,105,70,164,57,237,48,315,38,466,36,565"/>
-<area shape="rect" id="Node000003" href="$classpot_1_1Potential.html#a6c4a29447de4e518c70bf2beba8395a4" title=" " alt="" coords="124,75,310,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="31,565,35,478,47,348,56,280,68,218,84,166,105,130,113,124,111,129,109,133,89,168,74,219,61,281,52,348,41,478,36,566"/>
-<area shape="rect" id="Node000004" href="$classmolsys_1_1Atom.html#aa5bfe562f6fd752c6c35a3cdcf6adce6" title="return the force of the atom" alt="" coords="129,143,304,171"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="31,565,36,486,48,371,58,311,70,256,86,211,105,181,117,172,114,177,109,184,90,214,75,258,63,312,54,371,42,486,37,565"/>
-<area shape="rect" id="Node000005" href="$classpot_1_1Potential.html#a7effc19f2540548b5c998c4f57e9b6b1" title=" " alt="" coords="128,195,306,239"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="32,565,40,498,54,404,75,312,89,275,105,250,116,241,114,246,109,253,94,278,80,313,59,405,45,499,37,565"/>
-<area shape="rect" id="Node000006" href="$classpot_1_1Potential.html#a219c1d57d3fae0754090818cee33d110" title=" " alt="" coords="112,264,322,309"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="30,566,32,519,41,453,50,418,64,382,81,349,105,319,111,316,108,320,109,323,86,352,69,384,56,419,47,454,37,520,36,566"/>
-<area shape="rect" id="Node000007" href="$classmolsys_1_1Atom.html#a48d922200c099c29bff83520cb3ea990" title="set the atom type (internal)" alt="" coords="115,332,319,360"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="31,565,35,526,46,474,68,418,85,392,105,370,111,367,109,371,109,374,89,395,73,420,52,475,41,527,37,566"/>
-<area shape="rect" id="Node000008" href="$classpot_1_1CoulombPotential.html#a0581178f6e449fe4fa6bda4fdfabf8aa" title="set the coulombEnergyCutOff" alt="" coords="120,384,314,429"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="34,565,57,504,78,469,105,439,113,435,110,440,108,443,82,472,62,506,40,566"/>
-<area shape="rect" id="Node000009" href="$classpot_1_1CoulombPotential.html#affde99883be627e8eafdf6c3bc4ac420" title="set the coulombForceCutOff" alt="" coords="125,453,308,498"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="42,564,70,536,105,508,118,503,115,507,108,513,73,540,47,567"/>
-<area shape="rect" id="Node000010" href="$classpot_1_1CoulombPotential.html#a08407ee16c41911dfbcbe7c820c0ee4d" title="sets the coulombRadiusCutOff and calculates the energy and force cutoff &#45; equivalent to the construct..." alt="" coords="121,523,313,567"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="57,573,107,564,104,568,61,577"/>
-<area shape="rect" id="Node000011" href="$classsettings_1_1PotentialSettings.html#a5b9c06df8d1c8f7cf0f20e1e0268df9d" title="Set the Coulomb radius cut off in the PotentialSettings class." alt="" coords="121,592,313,637"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="58,582,107,592,103,595,60,587"/>
-<area shape="rect" id="Node000012" href="$classmolsys_1_1Atom.html#a563fc6b3a0ddd0051a452652dcf4de67" title="set the force of the atom to zero" alt="" coords="108,660,326,688"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="43,591,72,620,108,647,121,653,116,656,105,651,69,624,45,596"/>
-<area shape="rect" id="Node000013" href="$classmolsys_1_1Atom.html#a9afb39697ba861a7aeaf5a30fc45346a" title="set the internal global VDW type" alt="" coords="122,712,312,757"/>
-<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="38,591,65,644,84,673,108,698,115,703,110,705,105,702,80,676,60,647,38,596"/>
-<area shape="rect" id="Node000014" href="$classmolsys_1_1Molecule.html#a8ab76a7328d90fa8b6bd04883184fd17" title="set the moltype of the molecule" alt="" coords="109,780,325,808"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="34,591,42,629,54,676,75,726,90,748,108,767,113,771,108,773,105,771,86,751,71,728,49,678,37,630,35,597"/>
-<area shape="rect" id="Node000015" href="$classpot_1_1Potential.html#aaa738f399e5cf30938e8b2a6b81274db" title="set the coulomb potential as a shared pointer" alt="" coords="107,832,327,877"/>
-<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="33,591,39,637,49,697,71,762,87,791,109,818,112,822,107,823,105,821,83,794,66,764,44,698,33,638,33,596"/>
-<area shape="rect" id="Node000016" href="$classmolsys_1_1Atom.html#a9097635520007a0955647b239314959b" title="set the partial charge of the atom" alt="" coords="127,901,307,946"/>
-<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="35,591,46,657,60,745,81,831,94,865,109,887,117,895,111,897,105,891,90,867,76,833,55,746,40,657,35,597"/>
-<area shape="rect" id="Node000017" href="$classmolsys_1_1Atom.html#a1a1169f3fe0db4650b2bf09eaf7128fe" title="set the position of the atom" alt="" coords="121,970,312,998"/>
-<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="34,591,42,669,55,779,76,887,91,929,109,957,111,960,106,961,105,960,86,931,71,888,50,780,37,670,34,596"/>
-<area shape="rect" id="Node000018" href="$classmolsys_1_1Atom.html#a7a79af823c5348891bf84938b93c8974" title="set the qm charge of the atom" alt="" coords="113,1022,320,1050"/>
-<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="34,591,41,678,52,803,61,867,74,927,89,975,109,1007,113,1012,108,1013,105,1011,85,977,68,928,56,868,47,804,35,678,34,597"/>
-<area shape="rect" id="Node000019" href="$classsettings_1_1HybridSettings.html#a258153466df6a9684d444fcc5b2c070b" title="set the useQMCharges in the settings" alt="" coords="128,1073,306,1118"/>
-<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="34,591,39,687,50,827,59,900,72,967,88,1022,109,1059,118,1070,113,1070,105,1063,83,1024,67,968,54,901,45,827,34,687,33,597"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,531,59,559"/>
+<area shape="rect" id="Node000002" href="$classpot_1_1Potential.html#ac0efa0919e9f6ee26733b057ad91db0b" title=" " alt="" coords="127,5,316,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="31,531,34,437,44,296,54,223,66,155,83,99,105,61,115,53,113,58,109,64,88,101,71,157,59,224,50,297,39,437,36,531"/>
+<area shape="rect" id="Node000003" href="$classpot_1_1Potential.html#aabae513d66279980610470d3c9983dfb" title=" " alt="" coords="129,75,314,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="31,530,36,449,48,329,70,210,86,163,105,130,117,121,115,125,109,133,91,165,75,211,54,330,42,449,37,531"/>
+<area shape="rect" id="Node000004" href="$classmolsys_1_1Atom.html#aa4031344adc3a2e2c8756439b269c1c0" title="return the force of the atom" alt="" coords="134,143,309,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="32,530,38,457,51,352,72,249,87,208,105,181,121,170,119,174,109,184,92,211,77,250,56,353,43,458,37,531"/>
+<area shape="rect" id="Node000005" href="$classpot_1_1Potential.html#ab6fc24f5e9dde219d67e378146ac6bbe" title=" " alt="" coords="132,195,310,239"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="32,530,56,386,77,305,90,272,105,250,120,239,117,244,109,253,95,275,82,306,61,387,38,531"/>
+<area shape="rect" id="Node000006" href="$classpot_1_1Potential.html#a219c1d57d3fae0754090818cee33d110" title=" " alt="" coords="116,264,326,309"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="31,530,35,489,45,433,67,372,84,344,105,319,111,316,109,321,109,323,88,347,72,374,51,434,40,490,36,531"/>
+<area shape="rect" id="Node000007" href="$classmolsys_1_1Atom.html#a48d922200c099c29bff83520cb3ea990" title="set the atom type (internal)" alt="" coords="119,332,324,360"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="32,530,38,497,51,454,72,408,87,388,105,370,112,366,109,371,108,374,91,391,77,411,56,456,44,498,38,531"/>
+<area shape="rect" id="Node000008" href="$classPotentialSettings.html#a5e418d19438320d17619dca5d3092dc5" title="Set the Coulomb radius cut off in the PotentialSettings class." alt="" coords="107,384,336,429"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="37,530,63,485,82,460,105,439,115,434,112,439,108,443,86,464,67,488,42,531"/>
+<area shape="rect" id="Node000009" href="$structPotentialSettingsUtils.html#a0b19f5250de582a44dc7c3b42ac0de7c" title=" " alt="" coords="140,453,302,498"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="57,530,106,508,128,501,124,505,108,513,61,533"/>
+<area shape="rect" id="Node000010" href="$structPotentialSettingsUtils.html#a706490c4c19d877b74b0770f67852a10" title=" " alt="" coords="140,523,302,567"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="58,543,126,543,123,547,61,547"/>
+<area shape="rect" id="Node000011" href="$classmolsys_1_1Atom.html#a563fc6b3a0ddd0051a452652dcf4de67" title="set the force of the atom to zero" alt="" coords="112,591,330,619"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="58,557,108,577,132,585,128,588,106,582,60,561"/>
+<area shape="rect" id="Node000012" href="$classmolsys_1_1Atom.html#a9afb39697ba861a7aeaf5a30fc45346a" title="set the internal global VDW type" alt="" coords="127,643,316,687"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="41,557,70,593,88,612,108,628,118,634,113,637,105,633,84,616,66,597,42,562"/>
+<area shape="rect" id="Node000013" href="$classmolsys_1_1Molecule.html#a8ab76a7328d90fa8b6bd04883184fd17" title="set the moltype of the molecule" alt="" coords="113,711,330,739"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="36,556,45,588,59,626,79,665,108,698,114,702,109,704,105,702,75,668,54,628,40,590,36,562"/>
+<area shape="rect" id="Node000014" href="$classpot_1_1Potential.html#aaa738f399e5cf30938e8b2a6b81274db" title="set the coulomb potential as a shared pointer" alt="" coords="111,763,332,807"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="34,557,41,597,53,648,74,702,90,727,109,748,113,753,108,754,105,752,85,730,70,704,48,649,36,598,34,562"/>
+<area shape="rect" id="Node000015" href="$classmolsys_1_1Atom.html#a5fd03c4727ff16e11a4470286cbcceb5" title="set the partial charge of the atom" alt="" coords="131,832,312,877"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="33,557,36,608,44,677,53,715,67,752,85,787,109,818,120,829,115,830,105,822,80,790,62,754,48,717,39,678,31,608,33,562"/>
+<area shape="rect" id="Node000016" href="$classmolsys_1_1Atom.html#adf83b860ca4bae11de17b43da9b3157f" title="set the position of the atom" alt="" coords="126,900,317,928"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="34,557,44,629,57,728,78,825,92,862,109,887,115,894,110,895,105,891,88,865,73,826,52,729,38,629,34,562"/>
+<area shape="rect" id="Node000017" href="$classmolsys_1_1Atom.html#aec167a6b9c5d48385fd6a62777179a95" title="set the qm charge of the atom" alt="" coords="118,952,325,980"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="34,557,42,638,54,752,76,865,91,909,109,938,113,943,108,943,105,941,86,911,70,866,49,753,36,638,34,562"/>
+<area shape="rect" id="Node000018" href="$classlinalg_1_1Vector3D.html#a7ff66d35c237e49b9ceb8b6b0e7e2dc9" title=" " alt="" coords="134,1004,308,1049"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="34,557,40,646,52,776,61,843,73,905,89,956,109,990,124,1004,118,1004,105,993,84,958,68,906,56,844,46,776,35,647,34,562"/>
 </map>
