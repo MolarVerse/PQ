@@ -131,7 +131,7 @@ TEST_F(TestParameterFileReader, deleteSection)
 /**
  * @brief tests readParameterFile function
  *
- * @details if filename is empty, exception should be thrown
+ * @details if fileName is empty, exception should be thrown
  *
  */
 TEST_F(TestParameterFileReader, readFileNameEmpty)

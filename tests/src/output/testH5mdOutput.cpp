@@ -69,34 +69,34 @@ namespace
  */
 TEST(TestH5mdOutput, writesOnlyWithHdf5)
 {
-    const std::string filename = "testH5mdOutput.h5md";
-    std::filesystem::remove(filename);
+    const std::string fileName = "testH5mdOutput.h5md";
+    std::filesystem::remove(fileName);
 
     if (!out::H5mdOutput::available())
     {
         {
             const auto      step = 10;
-            out::H5mdOutput output{filename, true};
+            out::H5mdOutput output{fileName, true};
             output.write(makeFrame(), step, 0.5 * fs * step);
             output.close();
         }
-        EXPECT_FALSE(std::filesystem::exists(filename));
+        EXPECT_FALSE(std::filesystem::exists(fileName));
         return;
     }
 
     {
         const auto      step = 10;
-        out::H5mdOutput output{filename, false};
+        out::H5mdOutput output{fileName, false};
         output.write(makeFrame(), step, 0.5 * fs * step);
         output.close();
     }
 
-    EXPECT_TRUE(std::filesystem::exists(filename));
+    EXPECT_TRUE(std::filesystem::exists(fileName));
     EXPECT_THROW_MSG(
-        out::H5mdOutput(filename, false),
+        out::H5mdOutput(fileName, false),
         exc::InputFileException,
-        "File already exists - fileName = " + filename
+        "File already exists - fileName = " + fileName
     );
 
-    std::filesystem::remove(filename);
+    std::filesystem::remove(fileName);
 }

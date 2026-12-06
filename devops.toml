@@ -60,7 +60,10 @@ ast_check_enabled_ids = [
 [cpp.forbidden_spellings]
 cutOff = { replacement = "cutoff", within_words = true }
 CutOff = { replacement = "Cutoff", within_words = true }
-filename = { replacement = "fileName", within_words = true }
+filename = { replacement = "fileName", within_words = true, allow = [
+    "std::filesystem::path(script).filename()",
+    "path().filename()",
+] }
 Filename = { replacement = "FileName", within_words = true }
 
 # Per-check configuration — one sub-table per check id.
@@ -117,6 +120,7 @@ allowed_names = [
     "input::InputFileParser::ParseFunc",
     "utilities::SerialWorker::Task",
     "perfAllocBegin::Begin",
+    "KeywordFuncs::ParseLine",
 ]
 
 [cpp.ast_check_config.noPlainDoubleQuantity]
