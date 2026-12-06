@@ -453,7 +453,8 @@ namespace cli::detail
                  std::nullopt}
             );
         }
-        if (isNoseHooverType(settings.thermostatSettings.get_thermostatType()) &&
+        if (isNoseHooverType(settings.thermostatSettings.get_thermostatType()
+            ) &&
             utilities::isZero(settings.noseHooverSettings.get_nhCouplingFreq()))
         {
             result.diagnostics.push_back(

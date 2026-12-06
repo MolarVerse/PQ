@@ -156,10 +156,7 @@ TEST_F(TestSetup, setupThermostatNhChainMTK)
     EXPECT_NO_THROW(thermostatSetup.setup());
 
     const auto &thermostat = thermostatSetup.getEngine().getThermostat();
-    EXPECT_EQ(
-        thermostat.getThermostatType(),
-        ThermostatType::NOSE_HOOVER_MTK
-    );
+    EXPECT_EQ(thermostat.getThermostatType(), ThermostatType::NOSE_HOOVER_MTK);
     const auto &noseHooverThermostat =
         dynamic_cast<const thermostat::NoseHooverMTKThermostat &>(thermostat);
     EXPECT_EQ(noseHooverThermostat.getChi().size(), 4);
