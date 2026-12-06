@@ -458,7 +458,7 @@ namespace molsys
      *
      * @return linalg::Vec3Dul
      */
-    linalg::Vec3Dul CellList::getNumberOfCells() const { return _nCells; }
+    linalg::Vec3Dul CellList::get_numberOfCells() const { return _nCells; }
 
     /**
      * @brief get number of neighbour cells

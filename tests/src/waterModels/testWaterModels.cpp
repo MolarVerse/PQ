@@ -1032,7 +1032,7 @@ TEST(InterWater, BruteForceAndCellListStrategiesExerciseHybridWaterRegions)
     settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
     settings.potentialSettings.set_nonCoulombRadiusCutoffWaterByUser(kCutoff);
     settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
-    settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+    settings.generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
     settings.hybridSettings.set_useQMChargesByUser(true);
     settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
     PotentialSettingsUtils::setEnergyCutoff(
@@ -1226,7 +1226,7 @@ namespace
     template <typename Strategy>
     StrategyResult runInterWater(int stage, bool spread, Settings settings)
     {
-        settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+        settings.generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
         const HybridSettings hybridSettings;
         settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
         settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
@@ -1498,7 +1498,7 @@ namespace
     template <typename Strategy>
     StrategyResult runPotential(int stage, Settings settings)
     {
-        settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+        settings.generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
         const HybridSettings hybridSettings;
         settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
         settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
@@ -1644,7 +1644,7 @@ TEST(PotentialStrategies, HybridRegionsExerciseBruteForceAndCellList)
 {
     Settings settings;
     settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
-    settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+    settings.generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
     HybridSettings hybridSettings;
     hybridSettings.set_useQMChargesByUser(true);
     settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);

@@ -69,7 +69,7 @@ class TestInputValidation : public ::testing::Test
 
 void TestInputValidation::SetUp()
 {
-    _settings.generalSettings.setJobtypeByUser(static_cast<JobType>(0));
+    _settings.generalSettings.set_jobTypeByUser(static_cast<JobType>(0));
 
     _settings.hessianSettings.set_optimizeBeforeHessianByUser(false);
 
@@ -145,7 +145,7 @@ void TestInputValidation::_setKeyword(const std::string &keyword)
 
 void TestInputValidation::_configureMDJob(JobType jobType)
 {
-    _settings.generalSettings.setJobtypeByUser(jobType);
+    _settings.generalSettings.set_jobTypeByUser(jobType);
     _settings.timings.set_numberOfStepsByUser(100U);
     _setKeyword("nstep");
     _setKeyword("timestep");
@@ -164,7 +164,7 @@ void TestInputValidation::_finalizeAndValidate()
 
 TEST_F(TestInputValidation, requiresNumberOfStepsForMD)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _setKeyword("timestep");
 
     ASSERT_THROW_MSG(
@@ -176,7 +176,7 @@ TEST_F(TestInputValidation, requiresNumberOfStepsForMD)
 
 TEST_F(TestInputValidation, requiresNumberOfStepsForOptimization)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_OPT);
 
     ASSERT_THROW_MSG(
         _reader->validateInputConfiguration(_settings),
@@ -187,7 +187,7 @@ TEST_F(TestInputValidation, requiresNumberOfStepsForOptimization)
 
 TEST_F(TestInputValidation, requiresNumberOfStepsForPreoptimizedHessian)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_HESSIAN);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_HESSIAN);
     _settings.hessianSettings.set_optimizeBeforeHessianByUser(true);
 
     ASSERT_THROW_MSG(
@@ -199,7 +199,7 @@ TEST_F(TestInputValidation, requiresNumberOfStepsForPreoptimizedHessian)
 
 TEST_F(TestInputValidation, hessianWithoutOptimizationNeedsNoTimings)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_HESSIAN);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_HESSIAN);
 
     EXPECT_NO_THROW(_reader->validateInputConfiguration(_settings));
 }
@@ -210,7 +210,7 @@ TEST_F(TestInputValidation, hessianWithoutOptimizationNeedsNoTimings)
  */
 TEST_F(TestInputValidation, hessianWithoutOptimizationRunsWithUnsetTimings)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_HESSIAN);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_HESSIAN);
     _settings.timings = TimingsSettings();
 
     EXPECT_NO_THROW(_finalizeAndValidate());
@@ -222,7 +222,7 @@ TEST_F(TestInputValidation, hessianWithoutOptimizationRunsWithUnsetTimings)
  */
 TEST_F(TestInputValidation, optimizationRunsWithoutTimeStep)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     _settings.timings = TimingsSettings();
     _settings.timings.set_numberOfStepsByUser(100U);
     _setKeyword("nstep");
@@ -237,7 +237,7 @@ TEST_F(TestInputValidation, optimizationRunsWithoutTimeStep)
  */
 TEST_F(TestInputValidation, manostatDoesNotNeedTimeStepOutsideMD)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_HESSIAN);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_HESSIAN);
     _settings.timings = TimingsSettings();
     _settings.manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
     _setKeyword("pressure");
@@ -247,7 +247,7 @@ TEST_F(TestInputValidation, manostatDoesNotNeedTimeStepOutsideMD)
 
 TEST_F(TestInputValidation, requiresTimeStepForMD)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _setKeyword("nstep");
 
     ASSERT_THROW_MSG(
@@ -285,7 +285,7 @@ TEST_F(TestInputValidation, rejectsUnstableManostatRelaxationTime)
 
 TEST_F(TestInputValidation, requiresQMProgramForQMJob)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::QM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
     _setKeyword("nstep");
     _setKeyword("timestep");
 
@@ -741,7 +741,7 @@ TEST_F(TestInputValidation, acceptsValidConditionalKeywords)
 
 TEST_F(TestInputValidation, requiresDecayForConstantDecayOptimization)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     _settings.timings.set_numberOfStepsByUser(100U);
     _settings.optimizerSettings.set_lRStrategyByUser(
         LearningRate::CONSTANT_DECAY
@@ -758,7 +758,7 @@ TEST_F(TestInputValidation, requiresDecayForConstantDecayOptimization)
 
 TEST_F(TestInputValidation, acceptsExponentialDecayWithDefaultDecay)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     _settings.timings.set_numberOfStepsByUser(100U);
     _settings.optimizerSettings.set_lRStrategyByUser(
         LearningRate::EXPONENTIAL_DECAY
@@ -774,7 +774,7 @@ TEST_F(TestInputValidation, acceptsExponentialDecayWithDefaultDecay)
 
 TEST_F(TestInputValidation, acceptsShakeInOptimization)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     _settings.constraintSettings.activateShakeByUser();
     _setKeyword("nstep");
 
@@ -783,7 +783,7 @@ TEST_F(TestInputValidation, acceptsShakeInOptimization)
 
 TEST_F(TestInputValidation, acceptsMShakeInOptimization)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     _settings.constraintSettings.activateMShakeByUser();
     _setKeyword("nstep");
 
@@ -792,7 +792,7 @@ TEST_F(TestInputValidation, acceptsMShakeInOptimization)
 
 TEST_F(TestInputValidation, acceptsDistanceConstraintsInOptimization)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     _settings.constraintSettings.activateDistanceConstraintsByUser();
     _setKeyword("nstep");
 
@@ -809,7 +809,7 @@ TEST_F(TestInputValidation, acceptsShakeInMD)
 
 TEST_F(TestInputValidation, acceptsConstantOptimizationWithoutDecay)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     _settings.timings.set_numberOfStepsByUser(100U);
     _settings.optimizerSettings.set_lRStrategyByUser(LearningRate::CONSTANT);
 
@@ -820,7 +820,7 @@ TEST_F(TestInputValidation, acceptsConstantOptimizationWithoutDecay)
 
 TEST_F(TestInputValidation, rejectsUnimplementedLineSearchOptimization)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     _settings.timings.set_numberOfStepsByUser(100U);
     _settings.optimizerSettings.set_lRStrategyByUser(
         LearningRate::LINESEARCH_WOLFE
@@ -836,7 +836,7 @@ TEST_F(TestInputValidation, rejectsUnimplementedLineSearchOptimization)
 
 TEST_F(TestInputValidation, rejectsOverlappingLearningRateBounds)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     _settings.timings.set_numberOfStepsByUser(100U);
     _settings.optimizerSettings.set_lRStrategyByUser(LearningRate::CONSTANT);
     _settings.optimizerSettings.set_minLearningRateByUser(0.5);

@@ -95,7 +95,7 @@ namespace input::guffdat
      */
     bool isNeeded(const Settings &settings)
     {
-        if (!isMMActivated(settings.generalSettings.getJobtype()))
+        if (!isMMActivated(settings.generalSettings.get_jobType()))
             return false;
 
         if (settings.forceFieldSettings.isNonCoulombicActive())

@@ -43,21 +43,18 @@ TEST_F(TestInputFileReader, testParseIntegrator)
 {
     // NOTE: this is only used because of this nonsense requirement in the input
     // file parse after all of the reworks this can be removed (HOPEFULLY)
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
-    input::IntegratorInputParser parser(
-        _settings.referenceSettings,
-        _settings.generalSettings
-    );
-    const auto funcMap = keywordFuncs(parser);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    input::IntegratorInputParser parser(_settings.generalSettings);
+    const auto                   funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("integrator"));
     const auto &parseFunc = funcMap.at("integrator");
 
-    _settings.generalSettings.setIntegratorTypeByUser(IntegratorType::NONE);
+    _settings.generalSettings.set_integratorByUser(IntegratorType::NONE);
 
     std::vector<std::string> lineElements = {"integrator", "=", "v-verlet"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(
-        _settings.generalSettings.getIntegratorType(),
+        _settings.generalSettings.get_integrator(),
         IntegratorType::VELOCITY_VERLET
     );
     EXPECT_TRUE(_settings.referenceSettings.get_referenceFileNames().contains(

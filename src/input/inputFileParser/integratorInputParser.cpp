@@ -22,14 +22,9 @@
 
 #include "integratorInputParser.hpp"
 
-#include <format>
-
-#include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
-#include "referenceSettings.hpp"
-#include "referencesOutput.hpp"
 
 namespace input
 {
@@ -41,11 +36,9 @@ namespace input
      * @details following keywords are registered: 1) integrator "<string>"
      */
     IntegratorInputParser::IntegratorInputParser(
-        ReferenceSettings& referenceSettings,
-        GeneralSettings&   generalSettings
+        GeneralSettings& generalSettings
     )
-        : _referenceSettings(referenceSettings),
-          _generalSettings(generalSettings)
+        : _generalSettings(generalSettings)
     {
         addIntegratorKey();
     }
@@ -66,22 +59,7 @@ namespace input
         };
 
         const auto setValue = [this](IntegratorType integratorType)
-        {
-            // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/908
-            if (!isMDJobType(_generalSettings->getJobtype()))
-            {
-                throw exc::InputFileException(
-                    std::format(
-                        "Integrator is only supported for MD simulations!"
-                    )
-                );
-            }
-
-            _generalSettings->setIntegratorTypeByUser(integratorType);
-            _referenceSettings->addReferenceFile(
-                ReferenceFiles::VELOCITY_VERLET_FILE
-            );
-        };
+        { _generalSettings->set_integratorByUser(integratorType); };
 
         getRegistry().registerKey(
             KeyRegistry<IntegratorType>{

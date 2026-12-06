@@ -94,7 +94,7 @@ namespace molsys
          * standard getter methods *
          ***************************/
 
-        [[nodiscard]] linalg::Vec3Dul getNumberOfCells() const;
+        [[nodiscard]] linalg::Vec3Dul get_numberOfCells() const;
         [[nodiscard]] linalg::Vec3Dul getNumberOfNeighbourCells() const;
         [[nodiscard]] const Pos3D    &getCellSize() const;
         [[nodiscard]] const std::vector<Cell> &getCells() const;

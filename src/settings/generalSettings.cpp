@@ -25,125 +25,52 @@
 #include <string>
 #include <utility>
 
-#include "version.hpp"
-
-/***************************
- *                         *
- * standard setter methods *
- *                         *
- ***************************/
+#include "enums/integrator.hpp"
+#include "enums/jobtype.hpp"
+#include "exceptions.hpp"
+#include "referenceSettings.hpp"
 
 /**
- * @brief sets the restart version in the general settings
+ * @brief Finalize the general settings by validating and setting dependent
+ * options
  *
- * @param restartVersion
+ * @param referenceSettings Reference settings to update based on the integrator
+ * type
+ *
+ * @throws exc::InputFileException if required settings are not properly
+ * specified
  */
-void GeneralSettings::setRestartVersionByUser(const SemVer& restartVersion)
+void GeneralSettings::finalize(ReferenceSettings &referenceSettings)
 {
-    _restartVersion.setByUser(restartVersion);
-}
+    if (!_jobType.isSetBySomeone())
+        throw exc::InputFileException(
+            "JobType must be specified in the input file."
+        );
 
-/**
- * @brief sets the jobtype to enum in settings
- *
- * @param jobtype
- */
-void GeneralSettings::setJobtypeByUser(JobType jobtype)
-{
-    _jobtype.setByUser(jobtype);
-}
+    if (!isMDJobType(_jobType.get()))
+    {
+        if (_integrator.isSetByUser())
+            throw exc::InputFileException(
+                "Integrator type should not be specified for non-MD job types."
+            );
 
-/**
- * @brief sets the floating point type
- *
- * @param floatingPointType
- */
-void GeneralSettings::setFloatingPointTypeByUser(FPType floatingPointType)
-{
-    _floatingPointType.setByUser(floatingPointType);
-}
-
-/**
- * @brief sets the random seed value
- *
- * @param randomSeed
- */
-void GeneralSettings::setRandomSeedByUser(uint_fast32_t randomSeed)
-{
-    _randomSeed.setByUser(randomSeed);
-}
-
-/**
- * @brief sets the integrator type
- *
- * @param integratorType
- */
-void GeneralSettings::setIntegratorTypeByUser(IntegratorType integratorType)
-{
-    _integrator.setByUser(integratorType);
-}
-
-/**
- * @brief sets the number of cells for the cell list
- *
- * @param numberOfCells
- */
-void GeneralSettings::setNumberOfCellsByUser(size_t numberOfCells)
-{
-    _numberOfCells.setByUser(numberOfCells);
-}
-
-/**
- * @brief gets the number of cells for the cell list
- *
- * @return size_t
- */
-size_t GeneralSettings::getNumberOfCells() const
-{
-    return _numberOfCells.get();
-}
-
-/***************************
- *                         *
- * standard getter methods *
- *                         *
- ***************************/
-
-/**
- * @brief get the restart version
- *
- * @return const SemVer&
- */
-const SemVer& GeneralSettings::getRestartVersion() const
-{
-    return _restartVersion.get();
-}
-
-/**
- * @brief get the jobtype
- *
- * @return JobType
- */
-JobType GeneralSettings::getJobtype() const { return _jobtype.get(); }
-
-/**
- * @brief checks if the jobtype has been set by the user
- *
- * @return true if set by user, false otherwise
- */
-bool GeneralSettings::isJobtypeSetByUser() const
-{
-    return _jobtype.isSetByUser();
-}
-
-/**
- * @brief get the floating point type
- *
- * @return FPType
- */
-FPType GeneralSettings::getFloatingPointType() const
-{
-    return _floatingPointType.get();
+        _integrator.setBySystem(IntegratorType::NONE);
+    }
+    else
+    {
+        switch (_integrator.get())
+        {
+            case IntegratorType::VELOCITY_VERLET:
+                referenceSettings.addReferenceFile(
+                    ReferenceFiles::VELOCITY_VERLET_FILE
+                );
+                break;
+            case IntegratorType::NONE:
+                throw exc::InputFileException(
+                    "Integrator type 'NONE' is not allowed for MD job types."
+                );
+        }
+    }
 }
 
 /**
@@ -161,42 +88,6 @@ std::string GeneralSettings::getFloatingPointPybindString() const
 
     std::unreachable();
 }
-
-/**
- * @brief get the random seed value
- *
- * @return uint_fast32_t
- */
-uint_fast32_t GeneralSettings::getRandomSeed() const
-{
-    return _randomSeed.get();
-}
-
-/**
- * @brief get if the random seed value has been set
- *
- * @return bool
- */
-bool GeneralSettings::isRandomSeedSetByUser() const
-{
-    return _randomSeed.isSetByUser();
-}
-
-/**
- * @brief get the integrator type
- *
- * @return IntegratorType
- */
-IntegratorType GeneralSettings::getIntegratorType() const
-{
-    return _integrator.get();
-}
-
-/******************************
- *                            *
- * standard is-active methods *
- *                            *
- ******************************/
 
 /**
  * @brief Returns true if the cell list is activated

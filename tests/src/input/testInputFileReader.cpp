@@ -126,7 +126,7 @@ TEST_F(TestInputFileReader, testRequiredKeywordsAreChecked)
         "Missing keyword \"jobtype\" in input file"
     );
 
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     ASSERT_THROW_MSG(
         _inputFileReader->validateInputConfiguration(_settings),
@@ -149,7 +149,7 @@ TEST_F(TestInputFileReader, testReadFileNotFound)
 TEST_F(TestInputFileReader, testReadInputFileFunction)
 {
     std::string filename = "data/inputFileReader/inputFile.txt";
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     ASSERT_NO_THROW(input::readInputFile(filename, _settings));
 }
 
@@ -167,7 +167,7 @@ TEST_F(TestInputFileReader, testReadInputFileReactionFieldMissingEpsilon)
         inputFile << "long_range = reaction-field;\n";
     }
 
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     ASSERT_THROW_MSG(
         input::readInputFile(_fileName, _settings),
@@ -193,7 +193,7 @@ TEST_F(TestInputFileReader, testReadInputFileReactionFieldWithEpsilon)
         inputFile << "rf_epsilon = 80.0;\n";
     }
 
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     ASSERT_NO_THROW(input::readInputFile(_fileName, _settings));
     EXPECT_EQ(
         _settings.potentialSettings.get_coulombLRType(),
@@ -224,7 +224,7 @@ TEST_F(TestInputFileReader, testAllKeywordsAcceptValidValue)
     // explicitly so this test does not depend on whatever job type a
     // previously run test left behind in the shared, static
     // GeneralSettings state.
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     for (size_t i = 0; i < keywordsRef.size(); ++i)
     {

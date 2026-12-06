@@ -64,7 +64,7 @@ namespace QM
             calculatorArgs["gpu_preprocessing"] =
                 pybind11::bool_(fennolSettings.get_useGPUPreprocessing());
             calculatorArgs["use_float64"] = pybind11::bool_(
-                generalSettings.getFloatingPointType() == FPType::DOUBLE
+                generalSettings.get_floatingPointType() == FPType::DOUBLE
             );
 
             _setAseCalculator(
