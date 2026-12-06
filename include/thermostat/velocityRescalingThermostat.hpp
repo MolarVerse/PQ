@@ -27,7 +27,7 @@
 
 #include "randomNumberGenerator.hpp"
 #include "thermostat.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace molsys
 {
@@ -67,7 +67,7 @@ namespace thermostat
         void setTau(const Time &tau);
 
         [[nodiscard]]
-        ThermostatType get_thermostatType() const override;
+        ThermostatType getThermostatType() const override;
 
         [[nodiscard]] const Time &getTau() const;
     };

@@ -56,6 +56,7 @@ namespace input
 
         void addCoulombRadiusKey();
         void addNonCoulombRadiusKey();
+        void addNonCoulombRadiusWaterKey();
         void addDensityKey();
         void addInitializeVelocitiesKey();
     };

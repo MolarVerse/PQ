@@ -23,7 +23,7 @@
 #include <gtest/gtest.h>
 
 #include "bondType.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests operator== for BondType

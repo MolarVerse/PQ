@@ -38,7 +38,7 @@ class TestRandomNumberGenerator : public ::testing::Test
 
 void TestRandomNumberGenerator::SetUp()
 {
-    _generalSettings.setRandomSeedByUser(42);
+    _generalSettings.set_randomSeedByUser(42);
 }
 
 /**
@@ -110,7 +110,7 @@ TEST_F(TestRandomNumberGenerator, normalDistributionMean)
 TEST_F(TestRandomNumberGenerator, determinismWithSeed)
 {
     GeneralSettings localSettings;
-    localSettings.setRandomSeedByUser(73);
+    localSettings.set_randomSeedByUser(73);
 
     auto rng1 = rng::RandomNumberGenerator::create(localSettings);
     auto rng2 = rng::RandomNumberGenerator::create(localSettings);

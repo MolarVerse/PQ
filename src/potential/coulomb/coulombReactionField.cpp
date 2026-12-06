@@ -23,7 +23,7 @@
 #include "coulombReactionField.hpp"
 
 #include "potentialSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace pot
 {

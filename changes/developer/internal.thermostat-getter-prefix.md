@@ -1,0 +1,1 @@
+- Rename `Thermostat::get_thermostatType` to `getThermostatType`, so all `Thermostat` getters use the same prefix and pass the devops `consistentGetterPrefix` check (#1428).

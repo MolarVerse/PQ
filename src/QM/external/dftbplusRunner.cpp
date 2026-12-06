@@ -42,7 +42,7 @@
 #include "qmSettings.hpp"
 #include "simulationBox.hpp"
 #include "stringUtilities.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace QM
 {

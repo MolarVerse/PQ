@@ -23,7 +23,7 @@
 #include <gtest/gtest.h>
 
 #include "convergenceSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST(ConvSettingsTest, EnergyConvSettersAndOptionalGetters)
 {

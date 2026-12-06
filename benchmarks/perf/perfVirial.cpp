@@ -27,7 +27,7 @@
 #include <format>
 #include <iostream>
 
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 #include "virial.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
@@ -39,8 +39,6 @@
 #include "perfAlloc.hpp"
 #include "perfBenchSetup.hpp"
 #include "physicalData.hpp"
-
-static constexpr std::uint64_t ITERATIONS = 1000;
 
 int main()
 {
@@ -55,7 +53,7 @@ int main()
 
     VirialPerMol result{VirialPerMol::zero()};
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 1000; ++i)
     {
         result = virial::calculateVirial(box);
         physicalData.set_virial(result);

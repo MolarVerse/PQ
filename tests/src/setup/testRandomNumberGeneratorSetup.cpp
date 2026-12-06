@@ -50,7 +50,7 @@ TEST(TestRandomNumberGeneratorSetup, setupWithRandomSeed)
 {
     Settings           settings;
     engine::QMMDEngine engine{settings};
-    settings.generalSettings.setRandomSeedByUser(73);
+    settings.generalSettings.set_randomSeedByUser(73);
     auto setupRandomNumberGenerator = setup::RandomNumberGeneratorSetup(engine);
 
     setupRandomNumberGenerator.setup();

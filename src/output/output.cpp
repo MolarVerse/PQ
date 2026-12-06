@@ -34,9 +34,9 @@ namespace out
     /**
      * @brief Construct a new Output object
      *
-     * @param filename name of the output file
+     * @param fileName name of the output file
      */
-    Output::Output(std::string filename) : _fileName(std::move(filename)) {}
+    Output::Output(std::string fileName) : _fileName(std::move(fileName)) {}
 
     /**
      * @brief Destroy the Output object
@@ -78,7 +78,7 @@ namespace out
 
         if (!_fp.is_open())
             throw exc::InputFileException(
-                "Could not open file - filename = " + _fileName
+                "Could not open file - fileName = " + _fileName
             );
     }
 
@@ -106,7 +106,7 @@ namespace out
 
             if (!tmp)
                 throw exc::InputFileException(
-                    "Could not write file - filename = " + tmpName
+                    "Could not write file - fileName = " + tmpName
                 );
         }
 
@@ -173,12 +173,5 @@ namespace out
      *
      */
     void Output::close() { _fp.close(); }
-
-    /**
-     * @brief get filename
-     *
-     * @return string
-     */
-    std::string Output::getFilename() const { return _fileName; }
 
 }   // namespace out

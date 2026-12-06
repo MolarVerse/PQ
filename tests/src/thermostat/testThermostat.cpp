@@ -37,8 +37,8 @@
 #include "simulationBox.hpp"
 #include "thermostatSettings.hpp"
 #include "throwWithMessage.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "velocityRescalingThermostat.hpp"
 
 namespace
@@ -153,7 +153,7 @@ TEST_F(TestThermostat, velocityRescalingThermostatType)
     auto            thermostat =
         thermostat::VelocityRescalingThermostat(100.0 * fs, generalSettings);
     EXPECT_EQ(
-        thermostat.get_thermostatType(),
+        thermostat.getThermostatType(),
         ThermostatType::VELOCITY_RESCALING
     );
 }
@@ -581,13 +581,11 @@ TEST_F(TestThermostat, langevinThermostatType)
 {
     GeneralSettings generalSettings;
     auto langevin = thermostat::LangevinThermostat(0.1 / s, generalSettings);
-    EXPECT_EQ(langevin.get_thermostatType(), ThermostatType::LANGEVIN);
+    EXPECT_EQ(langevin.getThermostatType(), ThermostatType::LANGEVIN);
 }
 
 namespace
 {
-    constexpr size_t nBathAtoms = 2000;
-
     /**
      * @brief a box of non-interacting atoms of mass 12 with zero velocity
      */
@@ -595,7 +593,7 @@ namespace
     {
         auto box = std::make_unique<molsys::SimulationBox>();
 
-        for (size_t i = 0; i < nBathAtoms; ++i)
+        for (size_t i = 0; i < 2000; ++i)
         {
             auto molecule = molsys::Molecule();
             auto atom     = std::make_shared<molsys::Atom>();
@@ -684,7 +682,7 @@ TEST_F(TestThermostat, langevinSameSeedGivesSameVelocities)
     auto run = []()
     {
         GeneralSettings generalSettings;
-        generalSettings.setRandomSeedByUser(42);
+        generalSettings.set_randomSeedByUser(42);
 
         auto bath = makeBath();
         auto langevin =
@@ -709,7 +707,7 @@ TEST_F(TestThermostat, langevinSameSeedGivesSameVelocities)
 TEST_F(TestThermostat, langevinBathEquilibratesToTargetTemperature)
 {
     GeneralSettings generalSettings;
-    generalSettings.setRandomSeedByUser(7);
+    generalSettings.set_randomSeedByUser(7);
 
     auto bath     = makeBath();
     auto data     = physicalData::PhysicalData();
@@ -761,7 +759,7 @@ TEST_F(TestThermostat, noseHooverThermostatType)
     NoseHooverSettings noseHooverSettings;
     noseHooverSettings.set_nhCouplingFreqByUser(1.0e13 * Hz);
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
-    EXPECT_EQ(thermostat.get_thermostatType(), ThermostatType::NOSE_HOOVER);
+    EXPECT_EQ(thermostat.getThermostatType(), ThermostatType::NOSE_HOOVER);
 }
 
 TEST_F(TestThermostat, noseHooverAppliesFiniteForceAndStateUpdates)
@@ -807,8 +805,8 @@ TEST_F(TestThermostat, noseHooverAppliesFiniteForceAndStateUpdates)
 
 TEST_F(TestThermostat, temperatureSetterGetter)
 {
-    _thermostat->setTemperature(mstd::units::point<K>(123.0));
-    EXPECT_EQ(_thermostat->getTemperature(), mstd::units::point<K>(123.0));
+    _thermostat->set_temperature(mstd::units::point<K>(123.0));
+    EXPECT_EQ(_thermostat->get_temperature(), mstd::units::point<K>(123.0));
 }
 
 TEST_F(TestThermostat, berendsenStoresMeasuredTemperature)
@@ -825,7 +823,7 @@ TEST_F(TestThermostat, berendsenStoresMeasuredTemperature)
         0.1 * fs
     );
 
-    EXPECT_EQ(_thermostat->getTemperature(), oldTemperature);
+    EXPECT_EQ(_thermostat->get_temperature(), oldTemperature);
 }
 
 TEST_F(TestThermostat, berendsenScalesVelocitiesBySqrtOfTemperatureRatio)
@@ -897,7 +895,7 @@ TEST_F(TestThermostat, velocityRescalingLambdaStatistics)
     const auto timeRatio = 0.1 / 10.0;
 
     GeneralSettings generalSettings;
-    generalSettings.setRandomSeedByUser(42);
+    generalSettings.set_randomSeedByUser(42);
     auto thermostat =
         thermostat::VelocityRescalingThermostat(10.0 * fs, generalSettings);
     const auto target =
@@ -938,7 +936,7 @@ TEST_F(TestThermostat, velocityRescalingLambdaStatistics)
 
     EXPECT_NEAR(mean, expectedMean, 5.0 * expectedStd / std::sqrt(nSamples));
     EXPECT_NEAR(std::sqrt(var), expectedStd, 0.1 * expectedStd);
-    EXPECT_EQ(thermostat.getTemperature(), temperature);
+    EXPECT_EQ(thermostat.get_temperature(), temperature);
 }
 
 TEST_F(TestThermostat, velocityRescalingNoStochasticTermAtEquilibriumLimit)
@@ -1043,7 +1041,7 @@ TEST_F(TestThermostat, noseHooverMatchesReferenceStep)
         _data->get_noseHooverFrictionEnergy().numerical_value_in(one),
         eFri
     );
-    EXPECT_EQ(thermostat.getTemperature(), temperature);
+    EXPECT_EQ(thermostat.get_temperature(), temperature);
 }
 
 TEST_F(TestThermostat, noseHooverForceMatchesReference)

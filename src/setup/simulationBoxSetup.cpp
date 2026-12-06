@@ -49,8 +49,8 @@
 #include "stringUtilities.hpp"
 #include "strongTypes.hpp"
 #include "thermostatSettings.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 namespace setup
 {
@@ -578,7 +578,8 @@ namespace setup
         const auto startTemperature =
             _engine.getSettings().kinetics.get_startTemperature();
 
-        const auto jobtype = _engine.getSettings().generalSettings.getJobtype();
+        const auto jobtype =
+            _engine.getSettings().generalSettings.get_jobType();
 
         // ring polymer beads get Maxwell-Boltzmann velocities on their own
         if (initVelocities == InitVelocities::FALSE && getZeroVelocities() &&

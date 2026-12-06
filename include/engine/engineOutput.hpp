@@ -67,6 +67,8 @@ namespace thermostat
 }   // namespace thermostat
 
 class OutputFileSettings;   // forward declaration
+class ReferenceSettings;    // forward declaration
+class UnitSettings;         // forward declaration
 
 namespace engine
 {
@@ -122,7 +124,8 @@ namespace engine
        public:
         explicit EngineOutput(
             const OutputFileSettings &outputFileSettings,
-            const ReferenceSettings  &referenceSettings
+            const ReferenceSettings  &referenceSettings,
+            const UnitSettings       &unitSettings
         );
 
         void writeEnergyFile(

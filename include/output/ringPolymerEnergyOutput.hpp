@@ -27,7 +27,7 @@
 #include <vector>
 
 #include "output.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 class TestRingPolymerEnergyOutput;   // forward declaration
 

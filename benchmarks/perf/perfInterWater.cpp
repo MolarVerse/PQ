@@ -32,7 +32,7 @@
 #include "orthorhombicBox.hpp"
 #include "settings.hpp"
 #include "strongTypes.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -55,17 +55,15 @@
 #include "vector3d.hpp"
 #include "waterModelSettings.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 50;
-static constexpr MolType       WATER_TYPE{1};
-static constexpr Distance      CUTOFF                 = 9.0 * angstrom;
-static constexpr auto          HYDROGEN_ATOMIC_NUMBER = AtomNumber{1};
-static constexpr auto          OXYGEN_ATOMIC_NUMBER   = AtomNumber{8};
+static constexpr MolType  WATER_TYPE{1};
+static constexpr Distance CUTOFF                 = 9.0 * angstrom;
+static constexpr auto     HYDROGEN_ATOMIC_NUMBER = AtomNumber{1};
 
 int main()
 {
     Settings settings;
     settings.potentialSettings.setCoulombRadiusCutoffByUser(CUTOFF);
-    settings.potentialSettings.setCoulombRadiusCutoffByUser(CUTOFF);
+    settings.potentialSettings.finalize(JobType::MM_MD);
     settings.waterModelSettings.set_waterInterModelByUser(
         WaterInterModel::SPC_E
     );
@@ -121,7 +119,7 @@ int main()
                     "O",
                     oxygen * angstrom,
                     -0.82 * elementary_charge,
-                    OXYGEN_ATOMIC_NUMBER
+                    AtomNumber{8}
                 ));
                 molecule.addAtom(makeAtom(
                     "H",
@@ -193,7 +191,7 @@ int main()
 
     CALLGRIND_ZERO_STATS;
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 50; ++i)
     {
         interWater.calculate(
             simBox,

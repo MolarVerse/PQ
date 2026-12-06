@@ -70,9 +70,9 @@ namespace setup
         auto &logOutput = _engine.getLogOutput();
 
         const auto &generalSettings = _engine.getSettings().generalSettings;
-        if (generalSettings.isRandomSeedSetByUser())
+        if (generalSettings.is_randomSeedSetByUser())
         {
-            const auto randomSeed = generalSettings.getRandomSeed();
+            const auto randomSeed = generalSettings.get_randomSeed();
             const auto randomNumberGeneratorMessage =
                 std::format("Random seed has been set to: {}", randomSeed);
 

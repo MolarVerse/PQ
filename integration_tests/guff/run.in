@@ -1,0 +1,10 @@
+jobtype = mm-md;
+rcoulomb = 9.0;
+start_file = start.rst;
+guff_file = guff.dat;
+moldescriptor_file = moldescriptor.dat;
+file_prefix = gf;
+nstep = 1;
+timestep = 0.000001;
+output_freq = 1;
+integrator = v-verlet;

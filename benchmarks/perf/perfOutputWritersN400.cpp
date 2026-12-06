@@ -23,12 +23,6 @@
 // Scaling benchmark: output of one frame of 400 water molecules. See
 // perfOutputWriters.hpp.
 
-#include <cstddef>
-#include <cstdint>
-
 #include "perfOutputWriters.hpp"
 
-static constexpr std::size_t   MOLECULES  = 400;
-static constexpr std::uint64_t ITERATIONS = 2;
-
-int main() { return benchOutputWriters::run(MOLECULES, ITERATIONS); }
+int main() { return benchOutputWriters::run(400, 2); }

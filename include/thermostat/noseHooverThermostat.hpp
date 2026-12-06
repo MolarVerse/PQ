@@ -71,7 +71,7 @@ namespace thermostat
         [[nodiscard]] std::vector<Quantity> getZeta() const;
 
         [[nodiscard]]
-        ThermostatType get_thermostatType() const override;
+        ThermostatType getThermostatType() const override;
 
        private:
         static void _requireCoupling(

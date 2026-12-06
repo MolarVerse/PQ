@@ -30,7 +30,7 @@
 #include <iostream>
 
 #include "settings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -47,8 +47,6 @@
 #include "physicalData.hpp"
 #include "potentialSettings.hpp"
 #include "simulationBox.hpp"
-
-static constexpr std::uint64_t ITERATIONS = 20000;
 
 int main()
 {
@@ -117,7 +115,7 @@ int main()
 
     const auto smoothing = settings.hybridSettings.get_smoothing();
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 20000; ++i)
     {
         bond.calculateEnergyAndForces(
             box,

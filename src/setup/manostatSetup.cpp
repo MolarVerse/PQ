@@ -34,7 +34,7 @@
 #include "manostatSettings.hpp"
 #include "mdEngine.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace setup
 {
@@ -46,7 +46,7 @@ namespace setup
      */
     void setupManostat(engine::Engine &engine)
     {
-        if (!isMDJobType(engine.getSettings().generalSettings.getJobtype()))
+        if (!isMDJobType(engine.getSettings().generalSettings.get_jobType()))
             return;
 
         out::StdoutOutput::writeSetup("Manostat");

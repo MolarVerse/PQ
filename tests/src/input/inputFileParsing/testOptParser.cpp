@@ -45,7 +45,7 @@ TEST_F(TestInputFileReader, parserOptimizer)
     OptimizerSettings optimizerSettings;
 
     auto       parser  = input::OptInputParser(optimizerSettings);
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("optimizer"));
     const auto& parseFunc = funcMap.at("optimizer");
 
@@ -85,7 +85,7 @@ TEST_F(TestInputFileReader, parserLearningRateStrategy)
     EXPECT_EQ(optimizerSettings.get_lRStrategy(), EXPONENTIAL_DECAY);
 
     auto       parser  = input::OptInputParser(optimizerSettings);
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("learning_rate_strategy"));
     const auto& parseFunc = funcMap.at("learning_rate_strategy");
 
@@ -140,7 +140,7 @@ TEST_F(TestInputFileReader, parserInitialLearningRate)
     optimizerSettings.set_initialLearningRateByUser(0.0);
 
     auto       parser  = input::OptInputParser(optimizerSettings);
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("initial_learning_rate"));
     const auto& parseFunc = funcMap.at("initial_learning_rate");
 
@@ -172,7 +172,7 @@ TEST_F(TestInputFileReader, parserLearningRateDecay)
     optimizerSettings.set_learningRateDecayByUser(0.0);
 
     auto       parser  = input::OptInputParser(optimizerSettings);
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("learning_rate_decay"));
     const auto& parseFunc = funcMap.at("learning_rate_decay");
 
@@ -205,7 +205,7 @@ TEST_F(TestInputFileReader, parserMaxLearningRate)
     optimizerSettings.set_maxLearningRateByUser(0.0);
 
     auto       parser  = input::OptInputParser(optimizerSettings);
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("max_learning_rate"));
     const auto& parseFunc = funcMap.at("max_learning_rate");
 
@@ -243,7 +243,7 @@ TEST_F(TestInputFileReader, parserLRUpdateFrequency)
     optimizerSettings.set_lRupdateFrequencyByUser(0);
 
     auto       parser  = input::OptInputParser(optimizerSettings);
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("learning_rate_update_freq"));
     const auto& parseFunc = funcMap.at("learning_rate_update_freq");
 
@@ -277,7 +277,7 @@ TEST_F(TestInputFileReader, parserMinLearningRate)
     optimizerSettings.set_minLearningRateByUser(0.0);
 
     auto       parser  = input::OptInputParser(optimizerSettings);
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("min_learning_rate"));
     const auto& parseFunc = funcMap.at("min_learning_rate");
 

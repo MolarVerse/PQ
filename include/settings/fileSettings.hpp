@@ -45,9 +45,10 @@ class FileSettings
         defaults::GUFF_FILE_DEFAULT
     };
 
-    Setting<std::string, "TopologyFile">       _topologyFile;
-    Setting<std::string, "ParameterFile">      _parameterFile;
-    Setting<std::string, "IntraNonBondedFile"> _intraNonBondedFile;
+    Setting<std::string, "TopologyFile">            _topologyFile;
+    Setting<std::string, "ParameterFile">           _parameterFile;
+    Setting<std::string, "IntraNonBondedFile">      _intraNonBondedFile;
+    Setting<std::string, "CollectiveVariablesFile"> _cvFile;
 
     Setting<std::string, "StartFile">     _startFile;
     Setting<std::string, "RPMDStartFile"> _rpmdStartFile;
@@ -81,6 +82,7 @@ class FileSettings
     SETTING_GETTER_AND_SETTER_BY_USER(_topologyFile);
     SETTING_GETTER_AND_SETTER_BY_USER(_parameterFile);
     SETTING_GETTER_AND_SETTER_BY_USER(_intraNonBondedFile);
+    SETTING_GETTER_AND_SETTER_BY_USER(_cvFile);
     SETTING_GETTER_AND_SETTER_BY_USER(_mShakeFile);
 
     SETTING_GETTER_AND_SETTER_BY_USER(_startFile);

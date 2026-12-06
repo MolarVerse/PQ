@@ -25,7 +25,7 @@
 
 #include "bond.hpp"
 #include "strongTypes.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace molsys
 {

@@ -32,7 +32,7 @@
 
 #include "settings.hpp"
 #include "strongTypes.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -46,8 +46,6 @@
 #include "perfAlloc.hpp"
 #include "perfBenchSetup.hpp"
 #include "simulationBox.hpp"
-
-static constexpr std::uint64_t ITERATIONS = 1000;
 
 int main()
 {
@@ -86,7 +84,7 @@ int main()
 
     CALLGRIND_ZERO_STATS;
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 1000; ++i)
     {
         // Without this the bonds are satisfied after the first call and
         // SHAKE only checks convergence; a real step needs correction passes.

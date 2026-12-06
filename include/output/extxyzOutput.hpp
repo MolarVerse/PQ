@@ -25,9 +25,9 @@
 
 #include <cstddef>
 
-#include "output.hpp"
 #include "staticMatrix.hpp"
 #include "textBuffer.hpp"
+#include "unitAwareOutput.hpp"
 
 namespace out
 {
@@ -37,13 +37,13 @@ namespace out
      * @brief extended xyz trajectory with positions, velocities, forces and
      * charges of each frame in PQ units
      */
-    class ExtxyzOutput : public Output
+    class ExtxyzOutput : public UnitAwareOutput
     {
        private:
         TextBuffer _buffer;
 
        public:
-        using Output::Output;
+        using UnitAwareOutput::UnitAwareOutput;
 
         void write(const Frame &frame, size_t step);
 

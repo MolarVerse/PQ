@@ -30,7 +30,7 @@
 #include "enums/jobtype.hpp"
 #include "enums/potential.hpp"
 #include "setting.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 /**
  * @struct CoulombPotentialConfig
@@ -64,6 +64,8 @@ class PotentialSettings
     Setting<NonCoulombType, "Non coulomb type">              _nonCoulombType;
 
     Setting<Distance, "Non coulomb radius cut off"> _nonCoulombRadiusCutoff;
+    Setting<Distance, "Non coulomb radius cut off for water models">
+        _nonCoulombRadiusCutoffWater;
 
     Setting<double, "Scale 1-4 Coulomb"> _scale14Coulomb{
         defaults::SCALE_14_COULOMB_DEFAULT
@@ -89,6 +91,7 @@ class PotentialSettings
     SETTING_GETTER_AND_SETTER_BY_USER(_coulombLRType);
     SETTING_GETTER_AND_SETTER_BY_USER(_nonCoulombType);
     SETTING_GETTER_AND_SETTER_BY_USER(_nonCoulombRadiusCutoff);
+    SETTING_GETTER_AND_SETTER_BY_USER(_nonCoulombRadiusCutoffWater);
     SETTING_GETTER_AND_SETTER_BY_USER(_scale14Coulomb);
     SETTING_GETTER_AND_SETTER_BY_USER(_scale14VDW);
     SETTING_GETTER_AND_SETTER_BY_USER(_wolfParameter);
@@ -97,7 +100,6 @@ class PotentialSettings
     void setCoulombRadiusCutoffByUser(const Pos& coulombRadiusCutoff);
 
     [[nodiscard]] const Distance& get_coulombRadiusCutoff() const;
-    [[nodiscard]] bool            isNonCoulombRadiusCutoffSetByUser() const;
 
     friend struct ::PotentialSettingsUtils;
 };
