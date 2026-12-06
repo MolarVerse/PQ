@@ -26,7 +26,6 @@
 #include <cstddef>
 #include <mstd/utils/members.hpp>
 #include <string>
-#include <string_view>
 #include <vector>
 
 #include "defaults.hpp"
