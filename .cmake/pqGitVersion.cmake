@@ -31,7 +31,7 @@ if(GIT_EXECUTABLE)
     # A release is prepared on the branch release/vX.Y.Z, which exists before
     # its tag does (the tag is created when the release is published), so
     # git describe would still give the previous release. Take the version from
-    # the branch name instead: v1.2.0-<hash> as for any build after a tag. Pull
+    # the branch name instead: v1.2.0+<hash> as for any build after a tag. Pull
     # request checkouts of CI are detached, then the name of the branch of the
     # pull request is in GITHUB_HEAD_REF.
     set(PQ_GIT_BRANCH "")
@@ -63,7 +63,7 @@ if(GIT_EXECUTABLE)
         if(hash_status OR release_hash STREQUAL "")
             set(GIT_VERSION "${release_version}")
         else()
-            set(GIT_VERSION "${release_version}-${release_hash}")
+            set(GIT_VERSION "${release_version}+${release_hash}")
         endif()
     endif()
 

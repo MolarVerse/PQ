@@ -33,7 +33,7 @@
 #include "orthorhombicBox.hpp"
 #include "ringPolymerTrajectoryOutput.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @class TestRingPolymerTrajectoryOutput

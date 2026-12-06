@@ -29,8 +29,8 @@
 #include "physicalData.hpp"
 #include "randomNumberGenerator.hpp"
 #include "simulationBox.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 namespace thermostat
 {
@@ -174,7 +174,7 @@ namespace thermostat
      *
      * @return ThermostatType
      */
-    ThermostatType LangevinThermostat::get_thermostatType() const
+    ThermostatType LangevinThermostat::getThermostatType() const
     {
         return ThermostatType::LANGEVIN;
     }

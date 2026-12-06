@@ -43,8 +43,8 @@
 #include "thermostat.hpp"
 #include "thermostatSettings.hpp"
 #include "throwWithMessage.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests writing the restart file
@@ -174,7 +174,7 @@ TEST_F(TestRstFileOutput, failedWriteKeepsPreviousFile)
     EXPECT_THROW_MSG(
         _rstFileOutput->write(frame, 11, 100 * fs),
         exc::InputFileException,
-        "Could not write file - filename = default.rst.tmp"
+        "Could not write file - fileName = default.rst.tmp"
     );
 
     std::filesystem::remove("default.rst.tmp");

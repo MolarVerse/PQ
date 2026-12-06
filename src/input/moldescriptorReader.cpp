@@ -42,7 +42,7 @@
 #include "simulationBox.hpp"
 #include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input::molDescriptor
 {
@@ -73,12 +73,12 @@ namespace input::molDescriptor
         out::LogOutput        &logOutput
     )
     {
-        const auto filename = settings.fileSettings.get_molDescriptorFile();
+        const auto fileName = settings.fileSettings.get_molDescriptorFile();
 
-        out::StdoutOutput::writeRead("Moldescriptor File", filename);
-        logOutput.writeRead("Moldescriptor File", filename);
+        out::StdoutOutput::writeRead("Moldescriptor File", fileName);
+        logOutput.writeRead("Moldescriptor File", fileName);
 
-        MoldescriptorReader reader(filename);
+        MoldescriptorReader reader(fileName);
         reader.read(
             simulationBox,
             settings.forceFieldSettings.isNonCoulombicActive()

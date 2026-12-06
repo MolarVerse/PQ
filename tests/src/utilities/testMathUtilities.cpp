@@ -25,8 +25,8 @@
 #include <limits>
 
 #include "mathUtilities.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/temperature.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 /**
@@ -74,17 +74,21 @@ TEST(TestMathUtilities, sign)
  */
 TEST(TestMathUtilities, quantities)
 {
-    const auto a = 2.0 * angstrom;
-    const auto b = -2.0 * angstrom;
+    const auto valueA = 2.0 * angstrom;
+    const auto valueB = -2.0 * angstrom;
 
-    EXPECT_EQ(utilities::sign(a), 1);
-    EXPECT_EQ(utilities::sign(b), -1);
+    EXPECT_EQ(utilities::sign(valueA), 1);
+    EXPECT_EQ(utilities::sign(valueB), -1);
     EXPECT_EQ(utilities::sign(0.0 * angstrom), 0);
 
-    EXPECT_TRUE(utilities::compare(a, a));
-    EXPECT_FALSE(utilities::compare(a, b));
-    EXPECT_TRUE(utilities::compare(a, a + 1e-9 * angstrom, 1e-8 * angstrom));
-    EXPECT_FALSE(utilities::compare(a, a + 1e-7 * angstrom, 1e-8 * angstrom));
+    EXPECT_TRUE(utilities::compare(valueA, valueA));
+    EXPECT_FALSE(utilities::compare(valueA, valueB));
+    EXPECT_TRUE(
+        utilities::compare(valueA, valueA + 1e-9 * angstrom, 1e-8 * angstrom)
+    );
+    EXPECT_FALSE(
+        utilities::compare(valueA, valueA + 1e-7 * angstrom, 1e-8 * angstrom)
+    );
 
     // different unit types, plain-number tolerance in the unit of rhs
     const auto lhs =

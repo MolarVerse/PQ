@@ -31,7 +31,7 @@
 #include "distanceConstraint.hpp"
 #include "enums/virial.hpp"
 #include "mShakeReference.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace physicalData
 {
@@ -103,6 +103,10 @@ namespace constraints
             physicalData::PhysicalData &,
             const Time &time
         );
+        void applyStaticDistanceConstraints(
+            const molsys::SimulationBox &simulationBox,
+            physicalData::PhysicalData  &physicalData
+        );
 
         /************************
          * standard add methods *
@@ -166,6 +170,11 @@ namespace constraints
         [[nodiscard]] std::vector<Vel3D> _mShakeVelocities(
             const molsys::SimulationBox &simulationBox
         ) const;
+        void _applyDistanceConstraints(
+            const molsys::SimulationBox &simulationBox,
+            physicalData::PhysicalData  &physicalData,
+            const Time                  &timeInterval
+        );
     };
 
     inline void Constraints::setStartTime(const Time &startTime)

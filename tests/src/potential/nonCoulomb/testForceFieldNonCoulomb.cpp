@@ -36,7 +36,7 @@
 #include "nonCoulombPair.hpp"
 #include "strongTypes.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST_F(TestNonCoulombPotentialFF, copyConstructorCopiesOwnedMatrix)
 {

@@ -27,7 +27,7 @@
 #include "jCouplingForceField.hpp"
 #include "jCouplingType.hpp"
 #include "molecule.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /* ---------- JCouplingType ---------- */
 

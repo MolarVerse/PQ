@@ -30,13 +30,13 @@
 
 TEST_F(TestSetup, setupResetKineticsIsNoOpWhenNotMDJob)
 {
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     EXPECT_NO_THROW(setup::setupResetKinetics(*_engine));
 }
 
 TEST_F(TestSetup, setupResetKineticsPopulatesResetKineticsOnMDEngine)
 {
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->timings.set_numberOfStepsByUser(100);
 
     EXPECT_NO_THROW(setup::setupResetKinetics(*_mdEngine));
@@ -45,7 +45,7 @@ TEST_F(TestSetup, setupResetKineticsPopulatesResetKineticsOnMDEngine)
 
 TEST_F(TestSetup, setupConvertsZeroFrequenciesToNumberOfStepsPlusOne)
 {
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->timings.set_numberOfStepsByUser(42);
 
     setup::ResetKineticsSetup setup(*_mdEngine);
@@ -54,7 +54,7 @@ TEST_F(TestSetup, setupConvertsZeroFrequenciesToNumberOfStepsPlusOne)
 
 TEST_F(TestSetup, setupAcceptsNonZeroFrequencies)
 {
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     setup::ResetKineticsSetup setup(*_mdEngine);
     EXPECT_NO_THROW(setup.setup());

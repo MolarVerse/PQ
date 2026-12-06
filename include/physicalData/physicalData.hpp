@@ -28,7 +28,9 @@
 #include <vector>
 
 #include "enums/virial.hpp"
-#include "unit_types.hpp"
+#include "units/quantity.hpp"
+#include "units/temperature.hpp"
+#include "units/unit_types.hpp"
 
 namespace molsys
 {

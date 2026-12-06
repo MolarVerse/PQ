@@ -1,0 +1,1 @@
+- The check that `integrator` is only used with MD job types no longer depends on the order of keys in the input file; it is now done after the whole input is read, and `jobtype` is reported as missing if absent.

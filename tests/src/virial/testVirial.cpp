@@ -26,7 +26,7 @@
 
 #include "enums/virial.hpp"
 #include "manostatSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "virial.hpp"
 
 TEST_F(TestVirial, calculateVirial)

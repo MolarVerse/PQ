@@ -26,8 +26,8 @@
 #include <cstddef>
 
 #include "hybridConfigurator.hpp"
-#include "output.hpp"
 #include "textBuffer.hpp"
+#include "unitAwareOutput.hpp"
 
 namespace configurator
 {
@@ -39,18 +39,18 @@ namespace out
     struct Frame;   // forward declaration
 
     /**
-     * @brief PlainTrajectoryOutput inherits from Output
+     * @brief PlainTrajectoryOutput inherits from UnitAwareOutput
      *
      * @details Output for xyz, vel, force, charges files
      *
      */
-    class PlainTrajectoryOutput : public Output
+    class PlainTrajectoryOutput : public UnitAwareOutput
     {
        private:
         TextBuffer _buffer;
 
        public:
-        using Output::Output;
+        using UnitAwareOutput::UnitAwareOutput;
 
         void writeHeader(const Frame &frame);
         void writeXyz(const Frame &frame, size_t step, bool includeMetadata);

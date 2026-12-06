@@ -39,7 +39,7 @@
 #include "strongTypes.hpp"
 #include "testSetup.hpp"
 #include "throwWithMessage.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 #include "waterModelSettings.hpp"
 #include "waterModelSetup.hpp"
 
@@ -97,7 +97,7 @@ namespace
 
     void configureNoInterModel(Settings &settings)
     {
-        settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+        settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
         settings.waterModelSettings.set_waterInterModelByUser(
             WaterInterModel::NONE
         );
@@ -239,7 +239,7 @@ TEST_F(TestSetup, waterModelSetupRejectsQmOnlyJobs)
         WaterIntraModel::NONE
     );
     addWaterSystem(*_mdEngine);
-    _settings->generalSettings.setJobtypeByUser(JobType::QM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
     EXPECT_THROW_MSG(
 
         setup::WaterModelSetup(*_mdEngine).setup(),

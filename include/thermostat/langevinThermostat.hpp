@@ -27,7 +27,7 @@
 
 #include "randomNumberGenerator.hpp"
 #include "thermostat.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace physicalData
 {
@@ -83,7 +83,7 @@ namespace thermostat
          ***************************/
 
         [[nodiscard]]
-        ThermostatType get_thermostatType() const override;
+        ThermostatType getThermostatType() const override;
     };
 
 }   // namespace thermostat

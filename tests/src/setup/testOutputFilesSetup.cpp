@@ -36,7 +36,7 @@
 #include "testSetup.hpp"
 #include "throwWithMessage.hpp"
 #include "timingsSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace
 {
@@ -68,7 +68,7 @@ namespace
 TEST_F(TestSetup, setupOutputFilesOptJobUsesPrefixedFilesAndWritesLogHeader)
 {
     cleanupPrefix();
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->timings.set_timeStepByUser(0.5 * fs);
     _settings->timings.set_numberOfStepsByUser(100U);
@@ -81,11 +81,11 @@ TEST_F(TestSetup, setupOutputFilesOptJobUsesPrefixedFilesAndWritesLogHeader)
     optEngine.getLogOutput().close();
 
     EXPECT_EQ(
-        optEngine.getLogOutput().getFilename(),
+        optEngine.getLogOutput().get_fileName(),
         std::string(PREFIX) + ".log"
     );
     EXPECT_EQ(
-        optEngine.getOptOutput().getFilename(),
+        optEngine.getOptOutput().get_fileName(),
         std::string(PREFIX) + ".opt"
     );
     EXPECT_TRUE(std::filesystem::exists(std::string(PREFIX) + ".log"));
@@ -96,7 +96,7 @@ TEST_F(TestSetup, setupOutputFilesOptJobUsesPrefixedFilesAndWritesLogHeader)
 TEST_F(TestSetup, setupOutputFilesHybridPathAssignsCenterFile)
 {
     cleanupPrefix();
-    _settings->generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->timings.set_timeStepByUser(0.5 * fs);
     _settings->timings.set_numberOfStepsByUser(100U);
@@ -107,7 +107,7 @@ TEST_F(TestSetup, setupOutputFilesHybridPathAssignsCenterFile)
     EXPECT_NO_THROW(setup.setup());
 
     EXPECT_EQ(
-        mdEngine.getXyzHybridCenterOutput().getFilename(),
+        mdEngine.getXyzHybridCenterOutput().get_fileName(),
         std::string(PREFIX) + ".center.xyz"
     );
 
@@ -117,7 +117,7 @@ TEST_F(TestSetup, setupOutputFilesHybridPathAssignsCenterFile)
 TEST_F(TestSetup, setupOutputFilesMDPathPreservesLegacyEnergyFormatByDefault)
 {
     cleanupPrefix();
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->timings.set_timeStepByUser(0.5 * fs);
     _settings->timings.set_numberOfStepsByUser(100U);
@@ -137,7 +137,7 @@ TEST_F(TestSetup, setupOutputFilesMDPathPreservesLegacyEnergyFormatByDefault)
 TEST_F(TestSetup, setupOutputFilesMDPathWritesEnabledMetadata)
 {
     cleanupPrefix();
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_includeOutputMetadataByUser(true);
     _settings->timings.set_timeStepByUser(0.5 * fs);
@@ -174,7 +174,7 @@ TEST_F(TestSetup, setupOutputFilesCreatesNoTrajectoryFilesBeforeTheFirstFrame)
     {
         cleanupPrefix();
         _settings = std::make_unique<Settings>();
-        _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+        _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
         _settings->outputFiles.set_filePrefixByUser(PREFIX);
         _settings->outputFiles.set_trajFormatByUser(format);
         _settings->timings.set_numberOfStepsByUser(100U);
@@ -199,7 +199,7 @@ TEST_F(TestSetup, setupOutputFilesCreatesNoTrajectoryFilesBeforeTheFirstFrame)
 TEST_F(TestSetup, h5mdTrajectoryNeedsHdf5)
 {
     cleanupPrefix();
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_trajFormatByUser(TrajectoryFormat::H5MD);
     _settings->timings.set_numberOfStepsByUser(100U);
@@ -227,7 +227,7 @@ TEST_F(TestSetup, h5mdTrajectoryNeedsHdf5)
 TEST_F(TestSetup, setupOutputFilesRPMDPathRunsWithoutThrowing)
 {
     cleanupPrefix();
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->timings.set_numberOfStepsByUser(100U);
 
@@ -250,7 +250,7 @@ TEST_F(TestSetup, writeEngineSetupInfo)
     setup::writeEngineSetupInfo(logOutput, JobType::MM_MD);
     logOutput.close();
 
-    const auto    fileName = logOutput.getFilename();
+    const auto    fileName = logOutput.get_fileName();
     std::ifstream file(fileName);
     std::string   line;
     getline(file, line);

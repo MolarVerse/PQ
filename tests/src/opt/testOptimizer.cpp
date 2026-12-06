@@ -31,7 +31,7 @@
 #include "simulationBox.hpp"
 #include "steepestDescent.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 namespace
@@ -74,7 +74,7 @@ namespace
 TEST(TestOptimizer, maxHistoryLengthIsTwoForSteepestDescent)
 {
     const opt::SteepestDescent opt{};
-    EXPECT_EQ(opt.maxHistoryLength(), 2U);
+    EXPECT_EQ(opt.getMaxHistoryLength(), 2U);
 }
 
 /* ---------- getHistoryIndex ---------- */
@@ -147,7 +147,7 @@ TEST(TestOptimizer, updateHistoryAppendsAndGettersReturnLast)
 TEST(TestOptimizer, updateHistoryTrimsToMaxHistoryLength)
 {
     opt::SteepestDescent opt;
-    const auto           maxLen = opt.maxHistoryLength();
+    const auto           maxLen = opt.getMaxHistoryLength();
 
     for (size_t i = 0; i < maxLen + 3; ++i)
     {

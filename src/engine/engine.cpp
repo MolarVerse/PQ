@@ -52,7 +52,11 @@ namespace engine
      * cell list, intra-non-bonded handler, force field, and constraints.
      */
     Engine::Engine(const Settings &settings)
-        : _engineOutput(settings.outputFiles, settings.referenceSettings),
+        : _engineOutput(
+              settings.outputFiles,
+              settings.referenceSettings,
+              settings.unitSettings
+          ),
           _constraints{settings.constraintSettings},
           _intraWater{
               std::make_unique<waterModel::IntraWater>(settings.hybridSettings)

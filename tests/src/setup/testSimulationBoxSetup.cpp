@@ -47,8 +47,8 @@
 #include "testSetup.hpp"
 #include "thermostatSettings.hpp"
 #include "throwWithMessage.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 TEST_F(TestSetup, setAtomNames)
 {
@@ -760,7 +760,7 @@ void TestZeroVelocityWarning::SetUp()
 std::string TestZeroVelocityWarning::_writeSetupInfoAndReadLog()
 {
     const auto logFileName =
-        _engine->getEngineOutput().getLogOutput().getFilename();
+        _engine->getEngineOutput().getLogOutput().get_fileName();
     _settings->fileSettings.set_startFileByUser("input.rst");
 
     setup::SimulationBoxSetup(*_engine).writeSetupInfo();
@@ -845,7 +845,7 @@ TEST_F(TestZeroVelocityWarning, SilentWithoutTemperature)
 
 TEST_F(TestZeroVelocityWarning, SilentForNonMDJob)
 {
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     setup::SimulationBoxSetup::setZeroVelocities(true);
 
     const auto logContent = _writeSetupInfoAndReadLog();
@@ -855,7 +855,7 @@ TEST_F(TestZeroVelocityWarning, SilentForNonMDJob)
 
 TEST_F(TestZeroVelocityWarning, SilentForRingPolymerMD)
 {
-    _settings->generalSettings.setJobtypeByUser(JobType::RING_POLYMER_QM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::RING_POLYMER_QM_MD);
     setup::SimulationBoxSetup::setZeroVelocities(true);
 
     const auto logContent = _writeSetupInfoAndReadLog();

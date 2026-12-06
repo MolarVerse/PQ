@@ -47,6 +47,26 @@ Opening the PR starts **Release Lifecycle** automatically. It takes the
 version from the title and rejects any other than the next patch. After merge,
 publication waits for BUILD.
 
+**************
+Zenodo archive
+**************
+
+After publication, **Release Lifecycle** runs **Zenodo Archive**. It adds the
+release source as a new version of the PQ record, so the DOI
+``10.5281/zenodo.14185071`` always resolves to the latest release. Each version
+also gets its own DOI. A release that is already on Zenodo is skipped, so
+re-runs are safe.
+
+To archive a missed release, open **Actions**, select **Zenodo Archive**, click
+**Run workflow**, enter the version (for example ``v1.0.2``) and run it. Archive
+missed releases from oldest to newest: Zenodo lists versions in upload order.
+
+The job needs the repository secret ``ZENODO_TOKEN``, a Zenodo token of the
+record owner with the scopes ``deposit:write`` and ``deposit:actions``. To try
+it first, check **sandbox**, enter a record id from ``sandbox.zenodo.org`` and
+add ``ZENODO_SANDBOX_TOKEN``. If the secret is missing, the job fails after the
+GitHub release is published; add the secret and re-run the failed job.
+
 ************
 Check a run
 ************

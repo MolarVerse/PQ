@@ -23,7 +23,7 @@
 #ifndef CONFIG__RIGID_WATER_GEOMETRY_HPP
 #define CONFIG__RIGID_WATER_GEOMETRY_HPP
 
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 static constexpr Distance SPC_OH_DIST = 1.0 * mstd::units::angstrom;
 static constexpr Distance SPC_HH_DIST = 1.632993162 * mstd::units::angstrom;

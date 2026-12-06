@@ -40,7 +40,7 @@
 #include "testSetup.hpp"
 #include "testUtils.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief setup the reaction-field Coulomb potential

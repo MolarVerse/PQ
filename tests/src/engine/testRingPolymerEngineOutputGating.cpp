@@ -33,7 +33,7 @@
 #include "ringPolymerqmmdEngine.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef WITH_MPI
 #include "mpi.hpp"
@@ -41,7 +41,7 @@
 
 namespace
 {
-    // settings::OutputFileSettings caches filenames after their first
+    // settings::OutputFileSettings caches fileNames after their first
     // replace from the default sentinel value, so every test in this file
     // reuses the same prefix. On-disk files are wiped before/after each test.
     constexpr const char *PREFIX = "rpmdOutputGateTest";
@@ -105,7 +105,7 @@ void TestRingPolymerEngineOutputGating::SetUp()
     cleanupPrefix();
 
     _settings = std::make_unique<Settings>();
-    _settings->generalSettings.setJobtypeByUser(JobType::RING_POLYMER_QM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::RING_POLYMER_QM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_outputFrequencyByUser(1);
     _settings->timings.set_timeStepByUser(0.5 * fs);
@@ -155,7 +155,7 @@ TEST_F(TestRingPolymerEngineOutputGating, rootRankWritesRingPolymerRstFile)
     ASSERT_FALSE(rpmdRestartFileExists());
 
     _engine->writeOutput(
-        _settings->generalSettings.getJobtype(),
+        _settings->generalSettings.get_jobType(),
         _settings->outputFiles
     );
 
@@ -181,7 +181,7 @@ TEST_F(
 
     mpi::MPI::setRank(1);
     _engine->writeOutput(
-        _settings->generalSettings.getJobtype(),
+        _settings->generalSettings.get_jobType(),
         _settings->outputFiles
     );
     mpi::MPI::setRank(0);

@@ -25,8 +25,8 @@
 #include <cmath>
 
 #include "simulationBox.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 namespace opt
 {
@@ -69,7 +69,7 @@ namespace opt
      *
      * @return size_t
      */
-    size_t Adam::maxHistoryLength() const { return _maxHistoryLength; }
+    size_t Adam::getMaxHistoryLength() const { return _maxHistoryLength; }
 
     /**
      * @brief update the optimizer

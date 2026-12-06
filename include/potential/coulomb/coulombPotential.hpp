@@ -27,7 +27,7 @@
 #include <mstd/utils/members.hpp>
 #include <utility>
 
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 class PotentialSettings;
 struct CoulombPotentialConfig;

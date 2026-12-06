@@ -39,8 +39,8 @@
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
 #include "testSetup.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 namespace
 {
@@ -279,7 +279,7 @@ TEST_F(TestSetup, constraintsSetupLogsToleranceAndMaxIterOfSettings)
     constraintsSetup.writeMaxIter();
     _engine->getEngineOutput().getLogOutput().close();
 
-    std::ifstream log(_engine->getEngineOutput().getLogOutput().getFilename());
+    std::ifstream log(_engine->getEngineOutput().getLogOutput().get_fileName());
     const std::string content(
         (std::istreambuf_iterator<char>(log)),
         std::istreambuf_iterator<char>()
