@@ -933,10 +933,10 @@ TEST_F(TestConstraints, calculateVirialAfterMShake)
         linalg::Vec3D{1.0, 0.0, 0.0} * angstrom,
         linalg::Vec3D{0.5, std::numbers::sqrt3 / 2.0, 0.0} * angstrom
     };
-    const auto shift = std::vector<linalg::Vec3D>{
-        {0.02, 0.0, 0.01},
-        {-0.03, 0.02, 0.0},
-        {0.0, -0.02, 0.01}
+    const auto shift = std::vector<Pos3D>{
+        linalg::Vec3D{0.02, 0.0, 0.01} * angstrom,
+        linalg::Vec3D{-0.03, 0.02, 0.0} * angstrom,
+        linalg::Vec3D{0.0, -0.02, 0.01} * angstrom
     };
 
     auto moltype = molsys::MoleculeType();
@@ -955,11 +955,9 @@ TEST_F(TestConstraints, calculateVirialAfterMShake)
         auto atom = std::make_shared<molsys::Atom>();
         atom->setName("H");
         atom->initMass();
-        const auto offset = linalg::Vec3D{5.0, 5.0, 5.0} * angstrom;
+        const Pos3D offset = linalg::Vec3D{5.0, 5.0, 5.0} * angstrom;
         atom->setPositionOld(positions[index] + offset);
-        atom->setPosition(
-            positions[index] + offset + (shift[index] * angstrom)
-        );
+        atom->setPosition(positions[index] + offset + shift[index]);
         atom->setVelocity(Vel3D::zero());
         molecule.addAtom(atom);
     }
