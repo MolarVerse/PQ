@@ -441,24 +441,11 @@ namespace molsys
      */
     void CellList::addCell(const Cell &cell) { _cells.push_back(cell); }
 
-    /*****************************
-     *                           *
-     * standard activate methods *
-     *                           *
-     *****************************/
-
     /***************************
      *                         *
      * standard getter methods *
      *                         *
      ***************************/
-
-    /**
-     * @brief get number of cells
-     *
-     * @return linalg::Vec3Dul
-     */
-    linalg::Vec3Dul CellList::getNumberOfCells() const { return _nCells; }
 
     /**
      * @brief get number of neighbour cells

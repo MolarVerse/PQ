@@ -67,7 +67,7 @@ namespace setup
     {
         const auto &outputFileSettings = _engine.getSettings().outputFiles;
 
-        if (isMDJobType(_engine.getSettings().generalSettings.getJobtype()))
+        if (isMDJobType(_engine.getSettings().generalSettings.get_jobType()))
         {
             auto &mdEngine = dynamic_cast<engine::MDEngine &>(_engine);
 

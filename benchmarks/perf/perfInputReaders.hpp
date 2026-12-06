@@ -133,7 +133,7 @@ namespace benchInputReaders
         writeFiles(directory, molecules);
 
         Settings settings;
-        settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+        settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
         settings.timings.set_timeStepByUser(0.5 * fs);
         settings.fileSettings.set_molDescriptorFileByUser(
             (directory / "moldescriptor.dat").string()

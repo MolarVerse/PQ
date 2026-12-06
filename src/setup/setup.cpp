@@ -81,13 +81,13 @@ namespace setup
 
         writeEngineSetupInfo(
             engine.getLogOutput(),
-            engine.getSettings().generalSettings.getJobtype()
+            engine.getSettings().generalSettings.get_jobType()
         );
 
         // needs to happen before readFiles(): the parameter file reader
         // dynamic_casts the non-Coulomb potential to its concrete type
         // while parsing the NONCOULOMBICS section
-        if (isMMActivated(engine.getSettings().generalSettings.getJobtype()))
+        if (isMMActivated(engine.getSettings().generalSettings.get_jobType()))
             setupNonCoulombPotentialType(engine);
 
         readFiles(
@@ -201,12 +201,12 @@ namespace setup
         const auto& settings        = engine.getSettings();
         const auto& generalSettings = settings.generalSettings;
 
-        if (isQMActivated(generalSettings.getJobtype()))
+        if (isQMActivated(generalSettings.get_jobType()))
             setupQM(engine);
 
-        if (isMDJobType(generalSettings.getJobtype()))
+        if (isMDJobType(generalSettings.get_jobType()))
         {
-            switch (generalSettings.getIntegratorType())
+            switch (generalSettings.get_integrator())
             {
                 case IntegratorType::VELOCITY_VERLET:
                 {
@@ -231,14 +231,14 @@ namespace setup
 
         setupCellList(engine);
 
-        if (isMDJobType(engine.getSettings().generalSettings.getJobtype()))
+        if (isMDJobType(engine.getSettings().generalSettings.get_jobType()))
         {
             setupThermostat(engine);
 
             setupManostat(engine);
         }
 
-        if (isMMActivated(engine.getSettings().generalSettings.getJobtype()))
+        if (isMMActivated(engine.getSettings().generalSettings.get_jobType()))
         {
             setupPotential(engine);
 
@@ -253,13 +253,13 @@ namespace setup
 
         setupConstraints(engine);
 
-        if (isMDJobType(engine.getSettings().generalSettings.getJobtype()))
+        if (isMDJobType(engine.getSettings().generalSettings.get_jobType()))
             setupRingPolymer(engine);
 
-        if (isHybridJobtype(engine.getSettings().generalSettings.getJobtype()))
+        if (isHybridJobtype(engine.getSettings().generalSettings.get_jobType()))
             setupHybrid(engine);
 
-        if (isOptJobType(engine.getSettings().generalSettings.getJobtype()))
+        if (isOptJobType(engine.getSettings().generalSettings.get_jobType()))
             setupOptimizer(engine);
 
         engine.getLogOutput().flushQueuedWarnings();

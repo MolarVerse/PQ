@@ -24,6 +24,7 @@
 #define MOLSYS__CELLLIST_HPP
 
 #include <cstddef>
+#include <mstd/utils/members.hpp>
 #include <vector>
 
 #include "cell.hpp"
@@ -94,7 +95,7 @@ namespace molsys
          * standard getter methods *
          ***************************/
 
-        [[nodiscard]] linalg::Vec3Dul getNumberOfCells() const;
+        CONST_GETTER(_nCells);
         [[nodiscard]] linalg::Vec3Dul getNumberOfNeighbourCells() const;
         [[nodiscard]] const Pos3D    &getCellSize() const;
         [[nodiscard]] const std::vector<Cell> &getCells() const;

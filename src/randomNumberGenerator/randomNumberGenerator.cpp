@@ -46,8 +46,8 @@ namespace rng
         const GeneralSettings& generalSettings
     )
     {
-        if (generalSettings.isRandomSeedSetByUser())
-            _generator.seed(generalSettings.getRandomSeed());
+        if (generalSettings.is_randomSeedSetByUser())
+            _generator.seed(generalSettings.get_randomSeed());
         else
             _generator.seed(_randomDevice());
     }

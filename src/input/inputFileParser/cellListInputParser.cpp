@@ -103,7 +103,7 @@ namespace input
         };
 
         const auto setValue = [this](size_t numberOfCells)
-        { _generalSettings->setNumberOfCellsByUser(numberOfCells); };
+        { _generalSettings->set_numberOfCellsByUser(numberOfCells); };
 
         const auto validator = RangeValidator<size_t>(1, std::nullopt);
 

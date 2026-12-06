@@ -77,7 +77,7 @@ inline void TestParameterFileSection::SetUp()
             _engine->getPotential()->getNonCoulombPotential()
         );
 
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.finalize();
 }
 
