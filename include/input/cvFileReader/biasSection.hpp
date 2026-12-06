@@ -7,20 +7,17 @@
 #include "exceptionTypes.hpp"
 #include "input/common/beginEndSection.hpp"
 
-namespace cv
-{
-    class BiasSpecManager;
-}   // namespace cv
-
 namespace input::cv
 {
+    class RawBiasSpecManager;
+
     class BiasSection : public BeginEndSection<ExceptionType::CVFileError>
     {
        private:
-        mstd::Ref<::cv::BiasSpecManager> _registry;
+        mstd::Ref<RawBiasSpecManager> _registry;
 
        public:
-        BiasSection(std::string fileName, ::cv::BiasSpecManager &registry);
+        BiasSection(std::string fileName, RawBiasSpecManager &registry);
 
         [[nodiscard]]
         std::string getTitle() const override;
@@ -34,6 +31,15 @@ namespace input::cv
         void _parseHarmonicBias(
             std::unordered_map<std::string, std::string> keyValueMap,
             size_t                                       lineNumber
+        ) const;
+
+        template <typename T>
+        [[nodiscard]]
+        T _getKeyValueAndErase(
+            std::unordered_map<std::string, std::string> &keyValueMap,
+            const std::string                            &key,
+            const std::string                            &context,
+            size_t                                        lineNumber
         ) const;
     };
 

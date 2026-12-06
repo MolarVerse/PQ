@@ -122,6 +122,18 @@ namespace input::cv
             .type        = type,
             .atomIndices = atomIndices
         };
+
+        const auto &existing = _registry->getCVSpec(label);
+        if (existing.has_value())
+        {
+            throw exc::CVFileException(
+                std::format(
+                    "Line {}: CV with label '{}' already exists in registry",
+                    lineNumber,
+                    label.get()
+                )
+            );
+        }
         _registry->addCVSpec(spec);
     }
 

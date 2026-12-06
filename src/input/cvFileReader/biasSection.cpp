@@ -14,10 +14,7 @@ namespace input::cv
      * @param fileName The name of the file being processed.
      * @param registry Reference to the BiasSpecManager registry.
      */
-    BiasSection::BiasSection(
-        std::string            fileName,
-        ::cv::BiasSpecManager &registry
-    )
+    BiasSection::BiasSection(std::string fileName, RawBiasSpecManager &registry)
         : BeginEndSection<ExceptionType::CVFileError>(std::move(fileName)),
           _registry(registry)
     {
@@ -76,85 +73,83 @@ namespace input::cv
         }
     }
 
+    template <>
+    std::string BiasSection::_getKeyValueAndErase(
+        std::unordered_map<std::string, std::string> &keyValueMap,
+        const std::string                            &key,
+        const std::string                            &context,
+        size_t                                        lineNumber
+    ) const
+    {
+        if (!keyValueMap.contains(key))
+        {
+            throw exc::CVFileException(
+                std::format(
+                    "Line {}: missing required key '{}' for {}",
+                    lineNumber,
+                    key,
+                    context
+                )
+            );
+        }
+        const auto &value = keyValueMap.at(key);
+        keyValueMap.erase(key);
+        return value;
+    }
+
+    template <>
+    double BiasSection::_getKeyValueAndErase(
+        std::unordered_map<std::string, std::string> &keyValueMap,
+        const std::string                            &key,
+        const std::string                            &context,
+        size_t                                        lineNumber
+    ) const
+    {
+        const auto valueStr = _getKeyValueAndErase<std::string>(
+            keyValueMap,
+            key,
+            context,
+            lineNumber
+        );
+        try
+        {
+            return std::stod(valueStr);
+        }
+        catch (const std::exception &)
+        {
+            throw exc::CVFileException(
+                std::format(
+                    "Line {}: invalid value '{}' for {}",
+                    lineNumber,
+                    valueStr,
+                    context
+                )
+            );
+        }
+    }
+
     void BiasSection::_parseHarmonicBias(
         std::unordered_map<std::string, std::string> keyValueMap,
         size_t                                       lineNumber
     ) const
     {
-        const auto *cvLabelKey = "cv";
-        if (!keyValueMap.contains(cvLabelKey))
-        {
-            throw exc::CVFileException(
-                std::format(
-                    "Line {}: missing required key '{}' for harmonic bias",
-                    lineNumber,
-                    cvLabelKey
-                )
-            );
-        }
-        const auto &cvLabelValue = CVLabel{keyValueMap.at(cvLabelKey)};
-        keyValueMap.erase(cvLabelKey);
+        const auto *context = "harmonic bias";
+        const auto  cvLabel = CVLabel{_getKeyValueAndErase<std::string>(
+            keyValueMap,
+            "cv",
+            context,
+            lineNumber
+        )};
 
-        const auto *targetValueKey = "target";
-        if (!keyValueMap.contains(targetValueKey))
-        {
-            throw exc::CVFileException(
-                std::format(
-                    "Line {}: missing required key '{}' for harmonic bias",
-                    lineNumber,
-                    targetValueKey
-                )
-            );
-        }
-        const auto &targetValueStr = keyValueMap.at(targetValueKey);
-        keyValueMap.erase(targetValueKey);
+        const auto target = _getKeyValueAndErase<double>(
+            keyValueMap,
+            "target",
+            context,
+            lineNumber
+        );
 
-        double targetValue = 0;
-
-        try
-        {
-            targetValue = std::stod(targetValueStr);
-        }
-        catch (const std::exception &)
-        {
-            throw exc::CVFileException(
-                std::format(
-                    "Line {}: invalid target value '{}' for harmonic bias",
-                    lineNumber,
-                    targetValueStr
-                )
-            );
-        }
-
-        const auto *forceConstantKey = "k";
-        if (!keyValueMap.contains(forceConstantKey))
-        {
-            throw exc::CVFileException(
-                std::format(
-                    "Line {}: missing required key '{}' for harmonic bias",
-                    lineNumber,
-                    forceConstantKey
-                )
-            );
-        }
-        const auto &forceConstantStr = keyValueMap.at(forceConstantKey);
-        keyValueMap.erase(forceConstantKey);
-
-        double forceConstant = 0;
-        try
-        {
-            forceConstant = std::stod(forceConstantStr);
-        }
-        catch (const std::exception &)
-        {
-            throw exc::CVFileException(
-                std::format(
-                    "Line {}: invalid force constant '{}' for harmonic bias",
-                    lineNumber,
-                    forceConstantStr
-                )
-            );
-        }
+        const auto forceConstant =
+            _getKeyValueAndErase<double>(keyValueMap, "k", context, lineNumber);
 
         if (!keyValueMap.empty())
         {
@@ -169,7 +164,12 @@ namespace input::cv
         }
 
         _registry->add(
-            ::cv::RawHarmonicSpec{cvLabelValue, targetValue, forceConstant}
+            RawHarmonicSpec{
+                .cv         = cvLabel,
+                .target     = target,
+                .k          = forceConstant,
+                .lineNumber = lineNumber
+            }
         );
     }
 }   // namespace input::cv

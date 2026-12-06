@@ -21,7 +21,7 @@ namespace input::cv
         mstd::Ref<::cv::CVSpecManager> _registry;
 
        public:
-        CVSection(::cv::CVSpecManager &registry);
+        CVSection(std::string fileName, ::cv::CVSpecManager &registry);
 
         [[nodiscard]]
         std::string getTitle() const override;
