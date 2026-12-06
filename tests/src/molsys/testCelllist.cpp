@@ -295,7 +295,7 @@ TEST_F(TestCellList, clonePreservesNumberOfCellsAndNeighbourCells)
     const auto cloned = _cellList->clone();
 
     ASSERT_NE(cloned, nullptr);
-    EXPECT_EQ(cloned->get_numberOfCells(), _cellList->get_numberOfCells());
+    EXPECT_EQ(cloned->get_nCells(), _cellList->get_nCells());
     EXPECT_EQ(
         cloned->getNumberOfNeighbourCells(),
         _cellList->getNumberOfNeighbourCells()
