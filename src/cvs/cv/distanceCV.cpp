@@ -43,14 +43,14 @@ namespace cv
     /**
      * @brief calculate the minimum-image distance between the two atoms
      *
-     * @param box
+     * @param simulationBox
      * @return Pos
      */
-    Pos DistanceCV::calculate(const molsys::SimulationBox &box) const
+    Pos DistanceCV::calculate(const molsys::SimulationBox &simulationBox) const
     {
         auto dPosition =
             get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
-        box.applyPBC(dPosition);
+        simulationBox.applyPBC(dPosition);
 
         return norm(dPosition);
     }
@@ -60,17 +60,17 @@ namespace cv
      *
      * @details dCV/dR1 = dPosition / |dPosition|; dCV/dR2 = -dCV/dR1
      *
-     * @param box
+     * @param simulationBox
      * @param dEdCV
      */
     void DistanceCV::applyBiasForce(
-        const molsys::SimulationBox &box,
+        const molsys::SimulationBox &simulationBox,
         const Force                 &dEdCV
     ) const
     {
         auto dPosition =
             get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
-        box.applyPBC(dPosition);
+        simulationBox.applyPBC(dPosition);
 
         const auto distance = norm(dPosition);
 
