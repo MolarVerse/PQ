@@ -23,6 +23,10 @@
 #ifndef CVS__BIAS_SPEC_HPP
 #define CVS__BIAS_SPEC_HPP
 
+#include <mstd/utils/members.hpp>
+#include <variant>
+#include <vector>
+
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 
@@ -63,6 +67,8 @@ namespace cv
 
        public:
         void add(const BiasSpec &spec);
+
+        CONST_GETTER(_specs);
     };
 }   // namespace cv
 
