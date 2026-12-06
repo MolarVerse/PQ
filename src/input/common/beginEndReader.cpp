@@ -26,6 +26,7 @@
 
 #include "exceptions.hpp"
 #include "input/common/beginEndSection.hpp"
+#include "output/stdoutOutput.hpp"
 #include "stringUtilities.hpp"
 
 namespace input
@@ -84,11 +85,12 @@ namespace input
 
         if (_possibleSectionNames.contains(foundTitle))
         {
-            throw exc::CriticalException<Exception>(
+            out::StdoutOutput::writeSetupWarning(
                 "Section with title \"" + lineElements[0] +
                 "\" is a valid Section for file \"" + _filename +
                 "\", but with the current configuration it cannot be used"
             );
+            return nullptr;
         }
 
         throw exc::CriticalException<Exception>(
@@ -131,6 +133,9 @@ namespace input
 
             auto *section = _determineSection(lineElements);
             ++lineNumber;
+            if (section == nullptr)
+                continue;
+
             section->process(lineElements, lineNumber, filePointer);
 
             _deleteSection(section);
