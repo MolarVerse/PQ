@@ -957,7 +957,9 @@ TEST_F(TestConstraints, calculateVirialAfterMShake)
         atom->initMass();
         const auto offset = linalg::Vec3D{5.0, 5.0, 5.0} * angstrom;
         atom->setPositionOld(positions[index] + offset);
-        atom->setPosition(positions[index] + offset + (shift[index] * angstrom));
+        atom->setPosition(
+            positions[index] + offset + (shift[index] * angstrom)
+        );
         atom->setVelocity(Vel3D::zero());
         molecule.addAtom(atom);
     }
