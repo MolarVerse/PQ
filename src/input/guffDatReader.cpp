@@ -30,11 +30,11 @@
 #include <memory>
 #include <ranges>
 #include <tuple>
+#include <utility>
 
 #include "buckinghamPair.hpp"
 #include "constants.hpp"
 #include "defaults.hpp"
-#include "engine.hpp"
 #include "enums/potential.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
@@ -43,11 +43,14 @@
 #include "guffNonCoulomb.hpp"
 #include "guffPair.hpp"
 #include "lennardJonesPair.hpp"
+#include "logOutput.hpp"
 #include "mathUtilities.hpp"
 #include "molecule.hpp"
 #include "morsePair.hpp"
 #include "potentialSettings.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
+#include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
@@ -64,23 +67,41 @@ namespace input::guffdat
      * 2. read()
      * 3. postProcessSetup()
      *
-     * @param engine
+     * @param settings the simulation settings containing file paths and other
+     * configuration options
+     * @param simulationBox the simulation box containing the molecular system
+     * @param guffNonCoulomb the non-coulombic guff potential object to be
+     * populated
+     * @param logOutput the log output object for writing status messages
      */
-    void readGuffDat(engine::Engine &engine)
+    void readGuffDat(
+        const Settings        &settings,
+        molsys::SimulationBox &simulationBox,
+        pot::GuffNonCoulomb   &guffNonCoulomb,
+        out::LogOutput        &logOutput
+    )
     {
-        if (!isNeeded(engine.getSettings()))
+        if (!isNeeded(settings))
             return;
 
-        const auto &guffdatFileName =
-            engine.getSettings().fileSettings.get_guffDatFile();
+        const auto &guffdatFileName = settings.fileSettings.get_guffDatFile();
 
         out::StdoutOutput::writeRead("Guffdat File", guffdatFileName);
-        engine.getLogOutput().writeRead("Guffdat File", guffdatFileName);
+        logOutput.writeRead("Guffdat File", guffdatFileName);
 
-        GuffDatReader guffDat(engine);
-        guffDat.setupGuffMaps();
-        guffDat.read();
-        guffDat.postProcessSetup();
+        bool isInterWaterModelSet =
+            settings.waterModelSettings.isInterWaterModelSetAndNotNone();
+
+        GuffDatReader guffDat(guffdatFileName);
+        guffDat.setupGuffMaps(simulationBox, guffNonCoulomb);
+        guffDat.read(
+            simulationBox,
+            settings.potentialSettings.get_nonCoulombRadiusCutoff(),
+            guffNonCoulomb,
+            settings.potentialSettings.get_nonCoulombType(),
+            isInterWaterModelSet
+        );
+        guffDat.postProcessSetup(simulationBox, isInterWaterModelSet);
     }
 
     /**
@@ -107,11 +128,11 @@ namespace input::guffdat
     /**
      * @brief Construct a new Guff Dat Reader:: Guff Dat Reader object
      *
-     * @param engine
+     * @param fileName the name of the guff.dat file to be read
      */
-    GuffDatReader::GuffDatReader(engine::Engine &engine) : _engine(engine)
+    GuffDatReader::GuffDatReader(std::string fileName)
+        : _fileName(std::move(fileName))
     {
-        _fileName = _engine.getSettings().fileSettings.get_guffDatFile();
     }
 
     /**
@@ -123,7 +144,13 @@ namespace input::guffdat
      *
      * @throws exc::GuffDatException command line has not 28 entries
      */
-    void GuffDatReader::read()
+    void GuffDatReader::read(
+        const molsys::SimulationBox &simulationBox,
+        const Distance              &nonCoulombicCutoff,
+        pot::GuffNonCoulomb         &guffNonCoulomb,
+        NonCoulombType               nonCoulombType,
+        bool                         isInterWaterModelSet
+    )
     {
         std::ifstream file(_fileName);
         std::string   line;
@@ -152,7 +179,14 @@ namespace input::guffdat
                 throw exc::GuffDatException(message);
             }
 
-            parseLine(lineCommands);
+            parseLine(
+                lineCommands,
+                simulationBox,
+                nonCoulombicCutoff,
+                guffNonCoulomb,
+                nonCoulombType,
+                isInterWaterModelSet
+            );
 
             ++_lineNumber;
         }
@@ -166,14 +200,12 @@ namespace input::guffdat
      * internal atomTypes
      *
      */
-    void GuffDatReader::setupGuffMaps()
+    void GuffDatReader::setupGuffMaps(
+        const molsys::SimulationBox &simulationBox,
+        pot::GuffNonCoulomb         &guffNonCoulomb
+    )
     {
-        auto        &simBox    = _engine.get_simulationBox();
-        const size_t nMolTypes = simBox.getMoleculeTypes().size();
-
-        auto &guffNonCoulomb = dynamic_cast<pot::GuffNonCoulomb &>(
-            _engine.getPotential()->getNonCoulombPotential()
-        );
+        const size_t nMolTypes = simulationBox.get_moleculeTypes().size();
 
         guffNonCoulomb.resizeGuff(nMolTypes);
         _guffCoulombCoeffs.resize(nMolTypes);
@@ -190,7 +222,8 @@ namespace input::guffdat
         {
             for (size_t j = 0; j < nMolTypes; ++j)
             {
-                auto      &molType    = simBox.getMoleculeType(i);
+                const auto &molType =
+                    simulationBox.get_moleculeTypes(AtomIndex{i});
                 const auto nAtomTypes = molType.getNumberOfAtomTypes();
 
                 guffNonCoulomb.resizeGuff(i, j, nAtomTypes);
@@ -203,12 +236,14 @@ namespace input::guffdat
         {
             for (size_t j = 0; j < nMolTypes; ++j)
             {
-                auto      &molType1    = simBox.getMoleculeType(i);
+                const auto &molType1 =
+                    simulationBox.get_moleculeTypes(AtomIndex{i});
                 const auto nAtomTypes1 = molType1.getNumberOfAtomTypes();
 
                 for (size_t k = 0; k < nAtomTypes1; ++k)
                 {
-                    auto        &molType2    = simBox.getMoleculeType(j);
+                    const auto &molType2 =
+                        simulationBox.get_moleculeTypes(AtomIndex{j});
                     const size_t nAtomTypes2 = molType2.getNumberOfAtomTypes();
 
                     guffNonCoulomb.resizeGuff(i, j, k, nAtomTypes2);
@@ -229,21 +264,41 @@ namespace input::guffdat
      * For further details about the entries of the line see the documentation
      * of the guff.dat file
      *
-     * @param lineCommands
+     * @param lineCommands the individual components of the line from the
+     * guff.dat file, split by whitespace
+     * @param simulationBox the simulation box containing the molecule types and
+     * atom types
+     * @param nonCoulombicCutoff the cutoff distance for non-coulombic
+     * interactions
+     * @param guffNonCoulomb the non-coulombic guff potential object to be
+     * populated
+     * @param nonCoulombType the type of non-coulombic interaction to be added
+     * @param isInterWaterModelSet flag indicating if the inter-water model is
+     * set
      *
      * æTODO: introduce keyword to ignore coulomb preFactors and use
      * moldescriptor instead
      *
      * @throws exc::GuffDatException if molecule or atom type is invalid
      */
-    void GuffDatReader::parseLine(const std::vector<std::string> &lineCommands)
+    void GuffDatReader::parseLine(
+        const std::vector<std::string> &lineCommands,
+        const molsys::SimulationBox    &simulationBox,
+        const Distance                 &nonCoulombicCutoff,
+        pot::GuffNonCoulomb            &guffNonCoulomb,
+        NonCoulombType                  nonCoulombType,
+        bool                            isInterWaterModelSet
+    )
     {
         const MolType moltype1{stoul(lineCommands[0])};
         const MolType moltype2{stoul(lineCommands[2])};
 
-        auto &simBox = _engine.get_simulationBox();
-
-        if (bothMoltypesAreWaterType(moltype1, moltype2))
+        if (bothMoltypesAreWaterType(
+                moltype1,
+                moltype2,
+                simulationBox,
+                isInterWaterModelSet
+            ))
             return;
 
         molsys::MoleculeType molecule1;
@@ -251,8 +306,8 @@ namespace input::guffdat
 
         try
         {
-            molecule1 = simBox.findMoleculeType(moltype1);
-            molecule2 = simBox.findMoleculeType(moltype2);
+            molecule1 = simulationBox.findMoleculeType(moltype1);
+            molecule2 = simulationBox.findMoleculeType(moltype2);
         }
         catch (const std::exception &)
         {
@@ -283,8 +338,7 @@ namespace input::guffdat
         Distance rncCutoff = stod(lineCommands[4]) * angstrom;
 
         if (rncCutoff < 0.0)
-            rncCutoff = _engine.getSettings()
-                            .potentialSettings.get_nonCoulombRadiusCutoff();
+            rncCutoff = nonCoulombicCutoff;
 
         constexpr auto coulombCoeffIndex = 5;
         const auto     coulombCoeff =
@@ -313,7 +367,9 @@ namespace input::guffdat
             atomType1,
             atomType2,
             guffCoefficients,
-            rncCutoff
+            rncCutoff,
+            guffNonCoulomb,
+            nonCoulombType
         );
     }
 
@@ -327,6 +383,9 @@ namespace input::guffdat
      * @param atomType2
      * @param coefficients
      * @param rncCutoff
+     * @param guffNonCoulomb the non-coulombic guff potential object to be
+     * populated
+     * @param nonCoulombType the type of non-coulombic interaction to be added
      *
      * @throws exc::UserInputException if nonCoulombic type is invalid
      */
@@ -336,10 +395,12 @@ namespace input::guffdat
         AtomType                   atomType1,
         AtomType                   atomType2,
         const std::vector<double> &coefficients,
-        const Distance            &rncCutoff
+        const Distance            &rncCutoff,
+        pot::GuffNonCoulomb       &guffNonCoulomb,
+        NonCoulombType             nonCoulombType
     )
     {
-        switch (_engine.getSettings().potentialSettings.get_nonCoulombType())
+        switch (nonCoulombType)
         {
             case NonCoulombType::LJ:
             {
@@ -349,7 +410,8 @@ namespace input::guffdat
                     atomType1,
                     atomType2,
                     coefficients,
-                    rncCutoff
+                    rncCutoff,
+                    guffNonCoulomb
                 );
                 break;
             }
@@ -361,7 +423,8 @@ namespace input::guffdat
                     atomType1,
                     atomType2,
                     coefficients,
-                    rncCutoff
+                    rncCutoff,
+                    guffNonCoulomb
                 );
                 break;
             }
@@ -373,7 +436,8 @@ namespace input::guffdat
                     atomType1,
                     atomType2,
                     coefficients,
-                    rncCutoff
+                    rncCutoff,
+                    guffNonCoulomb
                 );
                 break;
             }
@@ -389,7 +453,8 @@ namespace input::guffdat
                     atomType1,
                     atomType2,
                     coeffs,
-                    rncCutoff
+                    rncCutoff,
+                    guffNonCoulomb
                 );
                 break;
             }
@@ -399,10 +464,7 @@ namespace input::guffdat
                 throw exc::UserInputException(
                     std::format(
                         "Invalid nonCoulombic type {} given",
-                        NonCoulombTypeMeta::toString(
-                            _engine.getSettings()
-                                .potentialSettings.get_nonCoulombType()
-                        )
+                        NonCoulombTypeMeta::toString(nonCoulombType)
                     )
                 );
             }
@@ -420,6 +482,8 @@ namespace input::guffdat
      * @param atomType2
      * @param coefficients
      * @param rncCutoff
+     * @param guffNonCoulomb the non-coulombic guff potential object to be
+     * populated
      */
     void GuffDatReader::addLennardJonesPair(
         MolType                    molType1,
@@ -427,13 +491,10 @@ namespace input::guffdat
         AtomType                   atomType1,
         AtomType                   atomType2,
         const std::vector<double> &coefficients,
-        const Distance            &rncCutoff
+        const Distance            &rncCutoff,
+        pot::GuffNonCoulomb       &guffNonCoulomb
     )
     {
-        auto &guffNonCoulomb = dynamic_cast<pot::GuffNonCoulomb &>(
-            _engine.getPotential()->getNonCoulombPotential()
-        );
-
         const auto params = LJParams{
             .c6  = coefficients[0] * kcal_per_mol * angstrom6,
             .c12 = coefficients[2] * kcal_per_mol * angstrom12
@@ -474,6 +535,8 @@ namespace input::guffdat
      * @param atomType2
      * @param coefficients
      * @param rncCutoff
+     * @param guffNonCoulomb the non-coulombic guff potential object to be
+     * populated
      */
     void GuffDatReader::addBuckinghamPair(
         MolType                    molType1,
@@ -481,13 +544,10 @@ namespace input::guffdat
         AtomType                   atomType1,
         AtomType                   atomType2,
         const std::vector<double> &coefficients,
-        const Distance            &rncCutoff
+        const Distance            &rncCutoff,
+        pot::GuffNonCoulomb       &guffNonCoulomb
     )
     {
-        auto &guffNonCoulomb = dynamic_cast<pot::GuffNonCoulomb &>(
-            _engine.getPotential()->getNonCoulombPotential()
-        );
-
         const auto params = BuckinghamParams{
             .scaling = coefficients[0] * kcal_per_mol,
             .dRho    = coefficients[1] / angstrom,
@@ -529,6 +589,8 @@ namespace input::guffdat
      * @param atomType2
      * @param coefficients
      * @param rncCutoff
+     * @param guffNonCoulomb the non-coulombic guff potential object to be
+     * populated
      */
     void GuffDatReader::addMorsePair(
         MolType                    molType1,
@@ -536,13 +598,10 @@ namespace input::guffdat
         AtomType                   atomType1,
         AtomType                   atomType2,
         const std::vector<double> &coefficients,
-        const Distance            &rncCutoff
+        const Distance            &rncCutoff,
+        pot::GuffNonCoulomb       &guffNonCoulomb
     )
     {
-        auto &guffNonCoulomb = dynamic_cast<pot::GuffNonCoulomb &>(
-            _engine.getPotential()->getNonCoulombPotential()
-        );
-
         const auto params = MorseParams{
             .dissociationEnergy  = coefficients[0] * kcal_per_mol,
             .wellWidth           = coefficients[1] / angstrom,
@@ -587,6 +646,8 @@ namespace input::guffdat
      * @param atomType2
      * @param coefficients
      * @param rncCutoff
+     * @param guffNonCoulomb the non-coulombic guff potential object to be
+     * populated
      */
     void GuffDatReader::addGuffPair(
         MolType                                                    molType1,
@@ -594,13 +655,10 @@ namespace input::guffdat
         AtomType                                                   atomType1,
         AtomType                                                   atomType2,
         const std::array<double, defaults::NUM_GUFF_COEFFICIENTS> &coefficients,
-        const Distance                                            &rncCutoff
+        const Distance                                            &rncCutoff,
+        pot::GuffNonCoulomb &guffNonCoulomb
     )
     {
-        auto &guffNonCoulomb = dynamic_cast<pot::GuffNonCoulomb &>(
-            _engine.getPotential()->getNonCoulombPotential()
-        );
-
         const auto guffPair           = pot::GuffPair(rncCutoff, coefficients);
         const auto [eCutoff, fCutoff] = guffPair.calculate(rncCutoff);
 
@@ -635,14 +693,16 @@ namespace input::guffdat
      * with all guff.dat entries
      *
      */
-    void GuffDatReader::postProcessSetup()
+    void GuffDatReader::postProcessSetup(
+        molsys::SimulationBox &simulationBox,
+        bool                   isInterWaterModelSet
+    )
     {
-        checkNecessaryGuffPairs();
-        calculatePartialCharges();
-        _engine.get_simulationBox()
-            .setPartialChargesOfMoleculesFromMoleculeTypes();
+        checkNecessaryGuffPairs(simulationBox, isInterWaterModelSet);
+        calculatePartialCharges(simulationBox);
+        simulationBox.setPartialChargesOfMoleculesFromMoleculeTypes();
 
-        checkPartialCharges();
+        checkPartialCharges(simulationBox, isInterWaterModelSet);
     }
 
     /**
@@ -658,11 +718,12 @@ namespace input::guffdat
      * the partial charge.
      *
      */
-    void GuffDatReader::calculatePartialCharges()
+    void GuffDatReader::calculatePartialCharges(
+        molsys::SimulationBox &simulationBox
+    )
     {
-        auto      &simBox    = _engine.get_simulationBox();
-        const auto nMolTypes = simBox.getMoleculeTypes().size();
-        const auto waterType = simBox.getWaterType();
+        const auto nMolTypes = simulationBox.get_moleculeTypes().size();
+        const auto waterType = simulationBox.getWaterType();
 
         for (size_t i = 0; i < nMolTypes; ++i)
         {
@@ -671,8 +732,8 @@ namespace input::guffdat
             if (waterType.has_value() && molType == waterType.value())
                 continue;
 
-            auto      *moleculeType = &(simBox.findMoleculeType(molType));
-            const auto nAtoms       = moleculeType->getNumberOfAtoms();
+            auto *moleculeType = &(simulationBox.findMoleculeType(molType));
+            const auto nAtoms  = moleculeType->getNumberOfAtoms();
 
             for (AtomIndex j{0}; j.get() < nAtoms; ++j)
             {
@@ -704,15 +765,17 @@ namespace input::guffdat
      * @throws exc::GuffDatException if the partial charges are invalid
      *
      */
-    void GuffDatReader::checkPartialCharges()
+    void GuffDatReader::checkPartialCharges(
+        const molsys::SimulationBox &simulationBox,
+        bool                         isInterWaterModelSet
+    )
     {
-        auto      &simBox    = _engine.get_simulationBox();
-        const auto nMolTypes = simBox.getMoleculeTypes().size();
+        const auto nMolTypes = simulationBox.get_moleculeTypes().size();
 
         for (size_t i = 0; i < nMolTypes; ++i)
         {
             const auto moleculeType1Optional =
-                simBox.findMolecule(MolType{i + 1});
+                simulationBox.findMolecule(MolType{i + 1});
 
             molsys::Molecule moleculeType1;
 
@@ -724,7 +787,7 @@ namespace input::guffdat
             for (size_t j = 0; j < nMolTypes; ++j)
             {
                 const auto moleculeType2Optional =
-                    simBox.findMolecule(MolType{j + 1});
+                    simulationBox.findMolecule(MolType{j + 1});
 
                 molsys::Molecule moleculeType2;
 
@@ -733,7 +796,9 @@ namespace input::guffdat
 
                 if (bothMoltypesAreWaterType(
                         moleculeType1.getMoltype(),
-                        moleculeType2Optional.value().getMoltype()
+                        moleculeType2Optional.value().getMoltype(),
+                        simulationBox,
+                        isInterWaterModelSet
                     ))
                     continue;
 
@@ -795,10 +860,13 @@ namespace input::guffdat
      *
      * @throws exc::GuffDatException if a necessary guff pair is not set
      */
-    void GuffDatReader::checkNecessaryGuffPairs()
+    void GuffDatReader::checkNecessaryGuffPairs(
+        const molsys::SimulationBox &simulationBox,
+        bool                         isInterWaterModelSet
+    )
     {
-        auto      &simBox                 = _engine.get_simulationBox();
-        const auto necessaryMoleculeTypes = simBox.findNecessaryMoleculeTypes();
+        const auto necessaryMoleculeTypes =
+            simulationBox.findNecessaryMoleculeTypes();
 
         for (const auto &moleculeType1 : necessaryMoleculeTypes)
         {
@@ -806,7 +874,9 @@ namespace input::guffdat
             {
                 if (bothMoltypesAreWaterType(
                         moleculeType1.getMoltype(),
-                        moleculeType2.getMoltype()
+                        moleculeType2.getMoltype(),
+                        simulationBox,
+                        isInterWaterModelSet
                     ))
                     continue;
 
@@ -859,20 +929,22 @@ namespace input::guffdat
      *
      * @param molType1 1-based index of the first molecule type
      * @param molType2 1-based index of the second molecule type
+     * @param simulationBox the simulation box containing the molecule types and
+     * their configurations
+     * @param isInterWaterModelSet flag indicating if the inter-water model is
+     * enabled
+     *
      * @return true if the inter-water model is set and both indices equal the
      *         configured water type; false otherwise
      */
     bool GuffDatReader::bothMoltypesAreWaterType(
-        MolType molType1,
-        MolType molType2
+        MolType                      molType1,
+        MolType                      molType2,
+        const molsys::SimulationBox &simulationBox,
+        bool                         isInterWaterModelSet
     )
     {
-        auto      &simBox    = _engine.get_simulationBox();
-        const auto waterType = simBox.getWaterType();
-
-        const auto isInterWaterModelSet =
-            _engine.getSettings()
-                .waterModelSettings.isInterWaterModelSetAndNotNone();
+        const auto waterType = simulationBox.getWaterType();
 
         return isInterWaterModelSet && waterType.has_value() &&
                molType1 == waterType.value() && molType2 == waterType.value();

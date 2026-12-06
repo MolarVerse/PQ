@@ -55,6 +55,8 @@ class TestGuffDatReader : public ::testing::Test
     void SetUp() override;
 
     void TearDown() override;
+
+    void _parseLine(const std::vector<std::string> &line) const;
 };
 
 inline void TestGuffDatReader::SetUp()
@@ -125,10 +127,28 @@ inline void TestGuffDatReader::SetUp()
     _settings.fileSettings.set_guffDatFileByUser("data/guffDatReader/guff.dat");
     _settings.potentialSettings.set_nonCoulombTypeByUser(NonCoulombType::GUFF);
 
-    _guffDatReader = std::make_unique<input::guffdat::GuffDatReader>(*_engine);
-
+    _guffDatReader = std::make_unique<input::guffdat::GuffDatReader>(
+        _settings.fileSettings.get_guffDatFile()
+    );
     _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    _settings.outputFiles.set_overwriteOutputFilesByUser(true);
     _settings.finalize();
+}
+
+inline void TestGuffDatReader::_parseLine(
+    const std::vector<std::string> &line
+) const
+{
+    _guffDatReader->parseLine(
+        line,
+        _engine->get_simulationBox(),
+        _settings.potentialSettings.get_nonCoulombRadiusCutoff(),
+        dynamic_cast<pot::GuffNonCoulomb &>(
+            _engine->getPotential()->getNonCoulombPotential()
+        ),
+        _settings.potentialSettings.get_nonCoulombType(),
+        _settings.waterModelSettings.isInterWaterModelSetAndNotNone()
+    );
 }
 
 inline void TestGuffDatReader::TearDown()

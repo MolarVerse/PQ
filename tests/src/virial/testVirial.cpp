@@ -166,7 +166,7 @@ TEST_F(TestVirial, calculateQMVirialSumsOnlyQMAtomContributions)
     const auto position_mol2_atom1 =
         molecule1.getAtomPosition(AtomIndex{0}).numerical_value_in(angstrom);
 
-    // a QM-only jobtype makes every atom a QM atom, so the expected virial
+    // a QM-only jobType makes every atom a QM atom, so the expected virial
     // is the same tensor-product sum as the atomic virial, but WITHOUT any
     // shift-force contribution (calculateQMVirial does not add shift
     // forces)

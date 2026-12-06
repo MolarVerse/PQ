@@ -24,7 +24,7 @@
 #define ENGINE__ENGINE_FACTORY_HPP
 
 #include "engine.hpp"
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "hessianEngine.hpp"
 #include "mmmdEngine.hpp"
 #include "optEngine.hpp"
