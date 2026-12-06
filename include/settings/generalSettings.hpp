@@ -45,6 +45,8 @@ class GeneralSettings
 {
    private:
     Setting<SemVer, "Restart Version"> _restartVersion{v0_0_0};
+    Setting<bool, "Ignore Restart Version Mismatch">
+        _ignoreRestartVersionMismatch{false};
 
     Setting<JobType, "JobType"> _jobType;
 
@@ -83,6 +85,7 @@ class GeneralSettings
     [[nodiscard]] bool isIntraNonBondedActivated() const;
 
     SETTING_GETTER_AND_SETTER_BY_USER(_restartVersion);
+    SETTING_GETTER_AND_SETTER_BY_USER(_ignoreRestartVersionMismatch);
     SETTING_GETTER_AND_SETTER_BY_USER(_jobType);
     SETTING_GETTER_AND_SETTER_BY_USER(_floatingPointType);
     SETTING_GETTER_AND_SETTER_BY_USER(_randomSeed);
