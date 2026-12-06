@@ -25,6 +25,7 @@
 #include <algorithm>
 #include <format>
 #include <stdexcept>
+#include <utility>
 
 namespace utilities
 {
@@ -269,6 +270,8 @@ namespace utilities
             case SelectionError::Unknown:
             case SelectionError::None: return "Unknown selection error.";
         }
+
+        std::unreachable();
     }
 
 }   // namespace utilities
