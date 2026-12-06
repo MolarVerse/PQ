@@ -157,7 +157,7 @@ namespace cv
         const Angle &dihedralB
     ) const
     {
-        return utilities::angleDifference(dihedralA, dihedralB, true);
+        return utilities::angleDifference(dihedralB, dihedralA, true);
     }
 
     /**

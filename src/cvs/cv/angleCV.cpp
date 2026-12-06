@@ -134,11 +134,11 @@ namespace cv
      *
      * @param AngleA The first angle
      * @param AngleB The second angle
-     * @return Angle The difference between the two angles
+     * @return Angle the difference (AngleA - AngleB) wrapped to [-pi, pi]
      */
     Angle AngleCV::difference(const Angle &AngleA, const Angle &AngleB) const
     {
-        return utilities::angleDifference(AngleA, AngleB, true);
+        return utilities::angleDifference(AngleB, AngleA, true);
     }
 
     /**
