@@ -251,15 +251,64 @@ TEST(TestSelection, parseIndexListErrors)
 }
 
 /**
- * @brief the empty expression of the full parser is the selection of the
- * index 0 (the default of keys that take a selection)
+ * @brief an empty expression selects nothing, like in the parser without
+ * Python (a default for a key is the business of the caller)
  */
 TEST(TestSelection, parseIndexListOfAnEmptyExpression)
 {
     const auto result = utilities::parseIndexList("");
 
-    EXPECT_EQ(result.indices, Indices({0}));
-    EXPECT_EQ(result.error, SelectionError::None);
+    EXPECT_TRUE(result.indices.empty());
+    EXPECT_EQ(result.error, SelectionError::EmptySelection);
+    EXPECT_EQ(result.expression, std::string(""));
+}
+
+/**
+ * @brief characters behind a number are an error and are not ignored: a
+ * range has exactly two ends, and an index is one whole integer
+ */
+TEST(TestSelection, trailingCharactersAreRefused)
+{
+    // "2-3" is not an integer: the range 1-2-3 is not the range 1-2
+    EXPECT_EQ(
+        utilities::parseIndexListNoPython("1-2-3").error,
+        SelectionError::InvalidEndIndex
+    );
+    EXPECT_EQ(
+        utilities::parseIndexList("1-2-3").error,
+        SelectionError::InvalidEndIndex
+    );
+    EXPECT_EQ(
+        utilities::parseIndexListNoPython("1-2x").error,
+        SelectionError::InvalidEndIndex
+    );
+    EXPECT_EQ(
+        utilities::parseIndexListNoPython("1x-2").error,
+        SelectionError::InvalidStartIndex
+    );
+    EXPECT_EQ(
+        utilities::parseIndexListNoPython("12abc").error,
+        SelectionError::InvalidAtomIndex
+    );
+    EXPECT_EQ(
+        utilities::parseIndexListNoPython("1.5").error,
+        SelectionError::InvalidAtomIndex
+    );
+    EXPECT_EQ(
+        utilities::parseIndexListNoPython("1 2").error,
+        SelectionError::InvalidAtomIndex
+    );
+    EXPECT_EQ(
+        utilities::parseIndexListNoPython("+3").error,
+        SelectionError::InvalidAtomIndex
+    );
+    EXPECT_EQ(
+        utilities::parseIndexListNoPython("1,2,3x").error,
+        SelectionError::InvalidAtomIndex
+    );
+
+    // and nothing of the list is kept
+    EXPECT_TRUE(utilities::parseIndexListNoPython("1,2,3x").indices.empty());
 }
 
 /**

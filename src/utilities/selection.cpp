@@ -22,10 +22,59 @@
 
 #include "selection.hpp"
 
-#include <algorithm>
+#include <charconv>
+#include <cstdint>
 #include <format>
-#include <stdexcept>
+#include <string_view>
+#include <system_error>
 #include <utility>
+
+namespace
+{
+    enum class IntResult : std::uint8_t
+    {
+        Valid,
+        Invalid,
+        OutOfRange
+    };
+
+    /**
+     * @brief removes the blanks at both ends of a string
+     */
+    std::string_view trimBlanks(std::string_view text)
+    {
+        const auto first = text.find_first_not_of(' ');
+        if (first == std::string_view::npos)
+        {
+            return {};
+        }
+
+        return text.substr(first, text.find_last_not_of(' ') + 1 - first);
+    }
+
+    /**
+     * @brief converts a whole string to an int; trailing characters (as in
+     * "2-3" or "12abc") make it invalid, unlike std::stoi
+     */
+    IntResult toInt(std::string_view text, int &value)
+    {
+        const auto *first = text.data();
+        const auto *last  = text.data() + text.size();
+
+        const auto [end, error] = std::from_chars(first, last, value);
+
+        if (error == std::errc::result_out_of_range)
+        {
+            return IntResult::OutOfRange;
+        }
+        if (error != std::errc{} || end != last)
+        {
+            return IntResult::Invalid;
+        }
+
+        return IntResult::Valid;
+    }
+}   // namespace
 
 namespace utilities
 {
@@ -43,11 +92,6 @@ namespace utilities
      */
     SelectionTag parseIndexList(const std::string &expression)
     {
-        std::vector<int> selectionVec;
-
-        if (expression.empty())
-            return SelectionTag{.indices = {0}};
-
         auto needsPython = false;
         if (expression.find_first_not_of("0123456789,-") != std::string::npos)
             needsPython = true;
@@ -93,136 +137,79 @@ namespace utilities
     {
         std::vector<int> selectionVec;
 
+        const auto fail = [&expression](SelectionError error)
+        {
+            return SelectionTag{
+                .indices    = {},
+                .error      = error,
+                .expression = std::string(expression)
+            };
+        };
+
         size_t pos = 0;
         while (pos < expression.size())
         {
             size_t nextPos = expression.find(',', pos);
             if (nextPos == std::string::npos)
+            {
                 nextPos = expression.size();
+            }
 
-            auto atomIndexStr =
-                std::string_view(expression).substr(pos, nextPos - pos);
-
-            // remove all whitespaces from the atom index string
-            atomIndexStr.remove_prefix(
-                std::min(
-                    atomIndexStr.find_first_not_of(' '),
-                    atomIndexStr.size()
-                )
-            );
-            const auto min = std::min(
-                atomIndexStr.find_last_not_of(' ') + 1,
-                atomIndexStr.size()
-            );
-            atomIndexStr.remove_suffix(atomIndexStr.size() - min);
+            const auto atomIndexStr =
+                trimBlanks(std::string_view(expression).substr(pos, nextPos - pos));
 
             // check if the atom index string is a range of indices
-            size_t rangePos = atomIndexStr.find('-');
-            if (rangePos != std::string::npos)
+            const size_t rangePos = atomIndexStr.find('-');
+            if (rangePos != std::string_view::npos)
             {
-                const auto startString = atomIndexStr.substr(0, rangePos);
-                const auto endString   = atomIndexStr.substr(rangePos + 1);
+                int start = 0;
+                int end   = 0;
 
-                int start = -1;
-                int end   = -1;
-
-                try
+                switch (toInt(trimBlanks(atomIndexStr.substr(0, rangePos)), start))
                 {
-                    start = std::stoi(std::string(startString));
-                }
-                catch (const std::invalid_argument &)
-                {
-                    return {
-                        .indices{},
-                        .error      = SelectionError::InvalidStartIndex,
-                        .expression = std::string(expression)
-                    };
-                }
-                catch (const std::out_of_range &)
-                {
-                    return {
-                        .indices{},
-                        .error      = SelectionError::OutOfRangeStartIndex,
-                        .expression = std::string(expression)
-                    };
-                }
-                catch (const std::exception &)
-                {
-                    // unknown exception occurred while parsing start index
-                    return {
-                        .indices{},
-                        .error      = SelectionError::Unknown,
-                        .expression = std::string(expression)
-                    };
+                    case IntResult::Valid: break;
+                    case IntResult::Invalid:
+                        return fail(SelectionError::InvalidStartIndex);
+                    case IntResult::OutOfRange:
+                        return fail(SelectionError::OutOfRangeStartIndex);
                 }
 
-                try
+                switch (toInt(trimBlanks(atomIndexStr.substr(rangePos + 1)), end))
                 {
-                    end = std::stoi(std::string(endString));
-                }
-                catch (const std::invalid_argument &)
-                {
-                    return {
-                        .indices{},
-                        .error      = SelectionError::InvalidEndIndex,
-                        .expression = std::string(expression)
-                    };
-                }
-                catch (const std::out_of_range &)
-                {
-                    return {
-                        .indices{},
-                        .error      = SelectionError::OutOfRangeEndIndex,
-                        .expression = std::string(expression)
-                    };
-                }
-                catch (const std::exception &)
-                {
-                    // unknown exception occurred while parsing end index
-                    return {
-                        .indices{},
-                        .error      = SelectionError::Unknown,
-                        .expression = std::string(expression)
-                    };
+                    case IntResult::Valid: break;
+                    case IntResult::Invalid:
+                        return fail(SelectionError::InvalidEndIndex);
+                    case IntResult::OutOfRange:
+                        return fail(SelectionError::OutOfRangeEndIndex);
                 }
 
-                for (int i = start; i <= end; ++i) selectionVec.push_back(i);
+                for (int index = start; index <= end; ++index)
+                {
+                    selectionVec.push_back(index);
+                }
 
                 pos = nextPos + 1;
                 continue;
             }
 
-            try
+            int atomIndex = 0;
+            switch (toInt(atomIndexStr, atomIndex))
             {
-                selectionVec.push_back(std::stoi(std::string(atomIndexStr)));
+                case IntResult::Valid: break;
+                case IntResult::Invalid:
+                    return fail(SelectionError::InvalidAtomIndex);
+                case IntResult::OutOfRange:
+                    return fail(SelectionError::OutOfRangeAtomIndex);
             }
-            catch (const std::invalid_argument &)
-            {
-                return {
-                    .indices{},
-                    .error      = SelectionError::InvalidAtomIndex,
-                    .expression = std::string(expression)
-                };
-            }
-            catch (const std::out_of_range &)
-            {
-                return {
-                    .indices{},
-                    .error      = SelectionError::OutOfRangeAtomIndex,
-                    .expression = std::string(expression)
-                };
-            }
+            selectionVec.push_back(atomIndex);
+
             pos = nextPos + 1;
         }
 
         // check if the selection vector is empty
         if (selectionVec.empty())
         {
-            return {
-                .indices{},
-                .error      = SelectionError::EmptySelection,
-                .expression = std::string(expression)
-            };
+            return fail(SelectionError::EmptySelection);
         }
 
         return {
