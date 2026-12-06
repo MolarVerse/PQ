@@ -109,6 +109,27 @@ namespace molsys
     }
 
     /**
+     * @brief finds molecule by moleculeType if size_t
+     *
+     * @param moleculeType
+     * @return std::optional<Molecule &>
+     */
+    std::optional<Molecule> SimulationBox::findMolecule(
+        MolType moleculeType
+    ) const
+    {
+        auto isMoleculeType = [moleculeType](const Molecule& mol)
+        { return mol.getMoltype() == moleculeType; };
+
+        const auto molecule = std::ranges::find_if(_molecules, isMoleculeType);
+
+        if (molecule != _molecules.end())
+            return *molecule;
+
+        return std::nullopt;
+    }
+
+    /**
      * @brief marks molecules with the given indices as forced-core molecules
      *
      * The forced-core, forced-layer, and forced-outer regions are mutually
@@ -437,7 +458,7 @@ namespace molsys
      *
      * @return std::vector<Molecule>
      */
-    std::vector<MoleculeType> SimulationBox::findNecessaryMoleculeTypes()
+    std::vector<MoleculeType> SimulationBox::findNecessaryMoleculeTypes() const
     {
         std::vector<MoleculeType> neededMolTypes;
 
