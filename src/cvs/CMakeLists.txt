@@ -7,6 +7,8 @@ add_library(cvs
     bias/harmonicBias.cpp
     bias/biasFactory.cpp
     cv/cvUtils.cpp
+    bias/biasSpec.cpp
+    cv/cvSpec.cpp
 )
 
 target_include_directories(cvs

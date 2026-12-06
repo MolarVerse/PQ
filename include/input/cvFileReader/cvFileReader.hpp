@@ -16,6 +16,13 @@ namespace input::cv
 {
     class RawBiasSpecManager;
 
+    /**
+     * @brief Reader for CV input files
+     *
+     * This class handles the reading and parsing of CV input files. It manages
+     * the raw bias specifications and interacts with the CVSpecManager and
+     * BiasSpecManager to register the parsed specifications.
+     */
     class CVFileReader : public BeginEndReader<ExceptionType::CVFileError>
     {
         std::unique_ptr<RawBiasSpecManager> _rawBiasSpecManager;

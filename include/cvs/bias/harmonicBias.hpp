@@ -5,7 +5,7 @@
 
 #include "bias.hpp"
 #include "cvs/cv/collectiveVariable.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace molsys
 {

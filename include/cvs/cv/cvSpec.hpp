@@ -1,6 +1,8 @@
 #ifndef CVS__CV_SPEC_HPP
 #define CVS__CV_SPEC_HPP
 
+#include <optional>
+#include <unordered_map>
 #include <vector>
 
 #include "enums/cv.hpp"
@@ -34,18 +36,9 @@ namespace cv
         std::unordered_map<CVLabel, CVSpec> _specs;
 
        public:
-        void addCVSpec(CVSpec spec)
-        {
-            _specs.emplace(spec.label, std::move(spec));
-        }
+        void addCVSpec(const CVSpec &spec);
 
-        std::optional<CVSpec> getCVSpec(const CVLabel &label) const
-        {
-            if (_specs.contains(label))
-                return _specs.at(label);
-
-            return std::nullopt;
-        }
+        std::optional<CVSpec> getCVSpec(const CVLabel &label) const;
     };
 
 }   // namespace cv

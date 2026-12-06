@@ -30,7 +30,7 @@
 #include <mstd/math.hpp>
 #include <mstd/type_traits/quantity_traits.hpp>
 
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace linalg
 {

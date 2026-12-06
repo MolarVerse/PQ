@@ -27,7 +27,7 @@
 #include "cvs/cv/collectiveVariable.hpp"
 #include "mathUtilities.hpp"
 #include "simulationBox.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace cv
 {

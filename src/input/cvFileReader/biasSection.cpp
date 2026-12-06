@@ -26,6 +26,16 @@ namespace input::cv
      */
     std::string BiasSection::getTitle() const { return "bias"; }
 
+    /**
+     * @brief Processes a section of the bias input file.
+     *
+     * This function parses and validates the contents of a bias section
+     * line, and delegates the handling of specific bias types to their
+     * respective parsing functions.
+     *
+     * @param lineElements The elements of the line being processed.
+     * @param lineNumber The line number in the input file.
+     */
     void BiasSection::_processSection(
         const std::vector<std::string> &lineElements,
         size_t                          lineNumber
@@ -72,6 +82,16 @@ namespace input::cv
         }
     }
 
+    /**
+     * @brief Retrieves and erases a key-value pair from the map, specialized
+     * for std::string.
+     *
+     * @param keyValueMap The map containing key-value pairs.
+     * @param key The key to retrieve and erase.
+     * @param context The context for error messages.
+     * @param lineNumber The line number in the input file.
+     * @return The value associated with the key as a string.
+     */
     template <>
     std::string BiasSection::_getKeyValueAndErase(
         std::unordered_map<std::string, std::string> &keyValueMap,
@@ -96,6 +116,16 @@ namespace input::cv
         return value;
     }
 
+    /**
+     * @brief Retrieves and erases a key-value pair from the map, specialized
+     * for double.
+     *
+     * @param keyValueMap The map containing key-value pairs.
+     * @param key The key to retrieve and erase.
+     * @param context The context for error messages.
+     * @param lineNumber The line number in the input file.
+     * @return The value associated with the key as a double.
+     */
     template <>
     double BiasSection::_getKeyValueAndErase(
         std::unordered_map<std::string, std::string> &keyValueMap,
@@ -127,6 +157,16 @@ namespace input::cv
         }
     }
 
+    /**
+     * @brief Parses a harmonic bias specification from the key-value map.
+     *
+     * This function extracts the required parameters for a harmonic bias
+     * from the provided key-value map, validates them, and registers the
+     * bias with the internal registry.
+     *
+     * @param keyValueMap The map containing key-value pairs for the bias.
+     * @param lineNumber The line number in the input file.
+     */
     void BiasSection::_parseHarmonicBias(
         std::unordered_map<std::string, std::string> keyValueMap,
         size_t                                       lineNumber

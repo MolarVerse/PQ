@@ -6,6 +6,18 @@
 
 namespace utilities
 {
+    /**
+     * @brief Parses a list of atom indices from a string expression.
+     *
+     * This function interprets the given expression as a list of atom indices,
+     * which may include individual indices or ranges (e.g., "1,2,5-7").
+     * It returns a SelectionTag containing the parsed indices, any errors
+     * encountered during parsing, and the original expression.
+     *
+     * @param expression The string expression representing the atom indices.
+     * @return A SelectionTag containing the parsed indices and any parsing
+     * errors.
+     */
     SelectionTag parseIndexList(const std::string &expression)
     {
         std::vector<int> selectionVec;
@@ -41,6 +53,19 @@ namespace utilities
         return parseIndexListNoPython(expression);
     }
 
+    /**
+     * @brief Parses a list of atom indices from a string expression without
+     * using Python.
+     *
+     * This function interprets the given expression as a list of atom indices,
+     * which may include individual indices or ranges (e.g., "1,2,5-7").
+     * It returns a SelectionTag containing the parsed indices, any errors
+     * encountered during parsing, and the original expression.
+     *
+     * @param expression The string expression representing the atom indices.
+     * @return A SelectionTag containing the parsed indices and any parsing
+     * errors.
+     */
     SelectionTag parseIndexListNoPython(const std::string &expression)
     {
         std::vector<int> selectionVec;

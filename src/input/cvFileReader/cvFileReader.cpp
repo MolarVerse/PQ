@@ -6,7 +6,7 @@
 #include "input/cvFileReader/biasSection.hpp"
 #include "input/cvFileReader/cvSection.hpp"
 #include "input/cvFileReader/utils.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input::cv
 {
@@ -31,12 +31,30 @@ namespace input::cv
 
     CVFileReader::~CVFileReader() = default;
 
+    /**
+     * @brief Reads the CV file and populates the bias specification manager.
+     *
+     * This function reads the contents of the CV file, processes the CV and
+     * bias sections, and finalizes the bias specifications by transferring
+     * them to the provided bias specification manager.
+     *
+     * @param biasSpecManager The manager to be populated with bias
+     * specifications.
+     */
     void CVFileReader::read(::cv::BiasSpecManager &biasSpecManager)
     {
         BeginEndReader<ExceptionType::CVFileError>::read();
         _finalize(biasSpecManager);
     }
 
+    /**
+     * @brief Finalizes the bias specifications by transferring them from the
+     * raw bias specification manager to the provided bias specification
+     * manager.
+     *
+     * @param biasSpecManager The manager to be populated with finalized bias
+     * specifications.
+     */
     void CVFileReader::_finalize(::cv::BiasSpecManager &biasSpecManager)
     {
         const auto biases = _rawBiasSpecManager->getSpecs();

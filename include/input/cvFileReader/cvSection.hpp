@@ -16,6 +16,14 @@ namespace cv
 
 namespace input::cv
 {
+    /**
+     * @brief Section handler for collective variable (CV) specifications in CV
+     * input files
+     *
+     * This class is responsible for parsing and processing the CV section
+     * of a CV input file. It interacts with the CVSpecManager to register
+     * the parsed CV specifications.
+     */
     class CVSection : public BeginEndSection<ExceptionType::CVFileError>
     {
         mstd::Ref<::cv::CVSpecManager> _registry;

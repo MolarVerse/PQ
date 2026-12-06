@@ -114,6 +114,14 @@ namespace cv
 
     }   // namespace
 
+    /**
+     * @brief Factory function to create a CV of the appropriate type based on
+     * the CVSpec
+     *
+     * @param spec The specification of the collective variable
+     * @param box The simulation box containing the atoms
+     * @return An instance of AnyCV representing the created collective variable
+     */
     AnyCV makeCV(const CVSpec &spec, const molsys::SimulationBox &box)
     {
         const auto atoms = resolveAtoms(spec, box);
@@ -133,6 +141,15 @@ namespace cv
         std::unreachable();
     }
 
+    /**
+     * @brief Factory function to create multiple CVs based on their
+     * specifications
+     *
+     * @param specs A span of CV specifications to be created
+     * @param box The simulation box containing the atoms
+     * @return A registry mapping CV labels to their corresponding AnyCV
+     * instances
+     */
     CVRegistry makeCVs(
         std::span<const CVSpec>      specs,
         const molsys::SimulationBox &box
@@ -159,6 +176,13 @@ namespace cv
         return cvs;
     }
 
+    /**
+     * @brief Factory function to create a bias based on its specification
+     *
+     * @param spec The specification of the bias to be created
+     * @param cvs The registry of collective variables available for the bias
+     * @return A unique pointer to the created Bias instance
+     */
     std::unique_ptr<Bias> makeBias(const BiasSpec &spec, const CVRegistry &cvs)
     {
         return std::visit(

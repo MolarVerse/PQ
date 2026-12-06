@@ -11,6 +11,13 @@ namespace input::cv
 {
     class RawBiasSpecManager;
 
+    /**
+     * @brief Section handler for bias specifications in CV input files
+     *
+     * This class is responsible for parsing and processing the bias section
+     * of a CV input file. It interacts with the RawBiasSpecManager to register
+     * the parsed bias specifications.
+     */
     class BiasSection : public BeginEndSection<ExceptionType::CVFileError>
     {
        private:

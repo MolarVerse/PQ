@@ -14,8 +14,22 @@
 
 namespace input::cv
 {
+    /**
+     * @brief Returns the title of the CV section.
+     *
+     * @return The title of the section as a string.
+     */
     std::string CVSection::getTitle() const { return "cvs"; }
 
+    /**
+     * @brief Processes a section of the CV file.
+     *
+     * This function parses the line elements, validates them, and registers
+     * the CV with the internal registry.
+     *
+     * @param lineElements The elements of the line to be processed.
+     * @param lineNumber The line number in the input file.
+     */
     void CVSection::_processSection(
         const std::vector<std::string> &lineElements,
         size_t                          lineNumber
@@ -62,6 +76,18 @@ namespace input::cv
         }
     }
 
+    /**
+     * @brief Registers an atomic CV based on the provided key-value map and
+     * type.
+     *
+     * This function parses the atom indices, validates them, and registers
+     * the CV with the internal registry.
+     *
+     * @param keyValueMap The map containing key-value pairs for the CV.
+     * @param lineNumber The line number in the input file.
+     * @param type The type of the CV (Angle, Distance, Dihedral).
+     * @param label The label of the CV.
+     */
     void CVSection::_registerAtomicCV(
         std::unordered_map<std::string, std::string> keyValueMap,
         size_t                                       lineNumber,
@@ -137,6 +163,18 @@ namespace input::cv
         _registry->addCVSpec(spec);
     }
 
+    /**
+     * @brief Parses the atom indices for a CV from the key-value map.
+     *
+     * This function extracts the atom indices specified under the "atoms" key,
+     * validates them, and returns them as a vector of AtomIndex objects.
+     *
+     * @param keyValueMap The map containing key-value pairs for the CV.
+     * @param lineNumber The line number in the input file.
+     * @param type The type of the CV (Angle, Distance, Dihedral).
+     * @return A vector of AtomIndex objects representing the parsed atom
+     * indices.
+     */
     std::vector<AtomIndex> CVSection::_parseAtomIndices(
         std::unordered_map<std::string, std::string> &keyValueMap,
         size_t                                        lineNumber,
