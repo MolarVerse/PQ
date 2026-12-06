@@ -138,7 +138,7 @@ namespace cv
      */
     Angle AngleCV::difference(const Angle &AngleA, const Angle &AngleB) const
     {
-        return utilities::angleDifference(AngleB, AngleA, true);
+        return -utilities::angleDifference(AngleA, AngleB, true);
     }
 
     /**

@@ -37,7 +37,7 @@ namespace
 /**
  * @brief single indices and lists of indices are parsed in the given order
  */
-TEST(TestSelection, indexLists)
+TEST(TestIndexList, indexLists)
 {
     const auto single = utilities::parseIndexListNoPython("7");
     EXPECT_EQ(single.indices, Indices({7}));
@@ -60,7 +60,7 @@ TEST(TestSelection, indexLists)
 /**
  * @brief ranges are inclusive on both ends and can be mixed with indices
  */
-TEST(TestSelection, ranges)
+TEST(TestIndexList, ranges)
 {
     EXPECT_EQ(
         utilities::parseIndexListNoPython("5-7").indices,
@@ -85,7 +85,7 @@ TEST(TestSelection, ranges)
 /**
  * @brief blanks around an index or a range are ignored
  */
-TEST(TestSelection, whitespace)
+TEST(TestIndexList, whitespace)
 {
     EXPECT_EQ(
         utilities::parseIndexListNoPython(" 1 , 2 ,3 ").indices,
@@ -100,7 +100,7 @@ TEST(TestSelection, whitespace)
 /**
  * @brief a trailing comma does not add an index
  */
-TEST(TestSelection, trailingComma)
+TEST(TestIndexList, trailingComma)
 {
     const auto result = utilities::parseIndexListNoPython("1,2,");
 
@@ -111,7 +111,7 @@ TEST(TestSelection, trailingComma)
 /**
  * @brief a successful selection carries no expression and no error
  */
-TEST(TestSelection, successHasNoExpression)
+TEST(TestIndexList, successHasNoExpression)
 {
     const auto result = utilities::parseIndexListNoPython("1,2");
 
@@ -122,7 +122,7 @@ TEST(TestSelection, successHasNoExpression)
 /**
  * @brief an empty expression selects nothing and is an error
  */
-TEST(TestSelection, emptyExpression)
+TEST(TestIndexList, emptyExpression)
 {
     const auto result = utilities::parseIndexListNoPython("");
 
@@ -134,7 +134,7 @@ TEST(TestSelection, emptyExpression)
 /**
  * @brief a range from a larger to a smaller number is empty
  */
-TEST(TestSelection, reversedRange)
+TEST(TestIndexList, reversedRange)
 {
     const auto onlyRange = utilities::parseIndexListNoPython("5-3");
 
@@ -148,7 +148,7 @@ TEST(TestSelection, reversedRange)
  * @brief items that are not integers are refused, with the part that is wrong
  * named by the error and the whole expression returned
  */
-TEST(TestSelection, invalidItems)
+TEST(TestIndexList, invalidItems)
 {
     for (const auto *expression : {"a", "1,a", ",", "1,,2", "   ", "x-3"})
     {
@@ -188,7 +188,7 @@ TEST(TestSelection, invalidItems)
 /**
  * @brief numbers that do not fit into an int are refused
  */
-TEST(TestSelection, numbersOutOfRange)
+TEST(TestIndexList, numbersOutOfRange)
 {
     EXPECT_EQ(
         utilities::parseIndexListNoPython(HUGE_NUMBER).error,
@@ -210,7 +210,7 @@ TEST(TestSelection, numbersOutOfRange)
  * @brief a list that is made of numbers, commas and dashes is parsed without
  * any help of Python, the same way as the function without Python
  */
-TEST(TestSelection, parseIndexListOfNumbers)
+TEST(TestIndexList, parseIndexListOfNumbers)
 {
     const auto result = utilities::parseIndexList("1,3-5,9");
 
@@ -226,7 +226,7 @@ TEST(TestSelection, parseIndexListOfNumbers)
  * @brief the full parser reports the same errors as the parser without Python
  * for lists of numbers
  */
-TEST(TestSelection, parseIndexListErrors)
+TEST(TestIndexList, parseIndexListErrors)
 {
     EXPECT_EQ(
         utilities::parseIndexList("3-").error,
@@ -254,7 +254,7 @@ TEST(TestSelection, parseIndexListErrors)
  * @brief an empty expression selects nothing, like in the parser without
  * Python (a default for a key is the business of the caller)
  */
-TEST(TestSelection, parseIndexListOfAnEmptyExpression)
+TEST(TestIndexList, parseIndexListOfAnEmptyExpression)
 {
     const auto result = utilities::parseIndexList("");
 
@@ -267,7 +267,7 @@ TEST(TestSelection, parseIndexListOfAnEmptyExpression)
  * @brief characters behind a number are an error and are not ignored: a
  * range has exactly two ends, and an index is one whole integer
  */
-TEST(TestSelection, trailingCharactersAreRefused)
+TEST(TestIndexList, trailingCharactersAreRefused)
 {
     // "2-3" is not an integer: the range 1-2-3 is not the range 1-2
     EXPECT_EQ(
@@ -316,7 +316,7 @@ TEST(TestSelection, trailingCharactersAreRefused)
  * (also blanks) is left to the selection grammar of Python: without Python
  * bindings this is an error, with them the expression is kept for later
  */
-TEST(TestSelection, parseIndexListOfAnExpression)
+TEST(TestIndexList, parseIndexListOfAnExpression)
 {
     for (const auto *expression : {"molecule 1", "1, 2", "O*", "1;2", "1.5"})
     {
@@ -339,7 +339,7 @@ TEST(TestSelection, parseIndexListOfAnExpression)
  * @brief every error has a description; the one for the missing Python
  * bindings repeats the expression
  */
-TEST(TestSelection, describeSelectionError)
+TEST(TestIndexList, describeSelectionError)
 {
     EXPECT_EQ(
         utilities::describeSelectionError(

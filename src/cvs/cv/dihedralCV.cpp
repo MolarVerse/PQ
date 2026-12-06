@@ -128,8 +128,8 @@ namespace cv
         constexpr auto thresholdSquared =
             COLINEAR_SINALPHA_THRESHOLD * COLINEAR_SINALPHA_THRESHOLD;
         const auto distance23Squared = normSquared(dPosition23);
-        if (!(distance123Squared >
-              thresholdSquared * normSquared(dPosition12) * distance23Squared) ||
+        if (!(distance123Squared > thresholdSquared * normSquared(dPosition12) *
+                                       distance23Squared) ||
             !(distance432Squared >
               thresholdSquared * normSquared(dPosition43) * distance23Squared))
         {
@@ -172,7 +172,7 @@ namespace cv
         const Angle &dihedralB
     ) const
     {
-        return utilities::angleDifference(dihedralB, dihedralA, true);
+        return -utilities::angleDifference(dihedralA, dihedralB, true);
     }
 
     /**

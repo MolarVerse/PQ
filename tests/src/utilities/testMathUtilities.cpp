@@ -216,18 +216,23 @@ TEST(TestMathUtilities, angleDifferenceWrap)
     );
     EXPECT_NEAR(
         difference(M_PI - tenDegrees, -M_PI + tenDegrees, false),
-        -2.0 * M_PI + (2.0 * tenDegrees),
+        (-2.0 * M_PI) + (2.0 * tenDegrees),
         1e-12
     );
 
     // several turns are removed
     EXPECT_NEAR(difference(0.0, 7.0 * M_PI / 2.0, true), -M_PI / 2.0, 1e-12);
     EXPECT_NEAR(difference(0.0, -7.0 * M_PI / 2.0, true), M_PI / 2.0, 1e-12);
-    EXPECT_NEAR(difference(0.0, 7.0 * M_PI / 2.0, false), 7.0 * M_PI / 2.0, 1e-12);
+    EXPECT_NEAR(
+        difference(0.0, 7.0 * M_PI / 2.0, false),
+        7.0 * M_PI / 2.0,
+        1e-12
+    );
 
     // the result stays inside the interval
-    for (double angleB = -10.0; angleB <= 10.0; angleB += 0.37)
+    for (int step = 0; step <= 54; ++step)
     {
+        const auto angleB  = -10.0 + (0.37 * step);
         const auto wrapped = difference(0.3, angleB, true);
 
         EXPECT_LE(wrapped, M_PI + 1e-12);

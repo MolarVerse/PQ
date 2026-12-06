@@ -59,7 +59,7 @@ TEST_F(TestBiasSection, harmonicOnADistance)
     ASSERT_EQ(_biasSpecManager.get_specs().size(), 1);
 
     const auto *spec = std::get_if<::cv::HarmonicSpec<Distance>>(
-        &_biasSpecManager.get_specs()[0]
+        _biasSpecManager.get_specs().data()
     );
 
     ASSERT_NE(spec, nullptr);
@@ -87,12 +87,12 @@ TEST_F(TestBiasSection, harmonicOnAnAngleAndADihedral)
 
     ASSERT_EQ(_biasSpecManager.get_specs().size(), 2);
 
-    const auto *bend = std::get_if<::cv::HarmonicSpec<Angle>>(
-        &_biasSpecManager.get_specs()[0]
-    );
-    const auto *torsion = std::get_if<::cv::HarmonicSpec<Angle>>(
-        &_biasSpecManager.get_specs()[1]
-    );
+    const auto *bend =
+        std::get_if<::cv::HarmonicSpec<Angle>>(_biasSpecManager.get_specs().data()
+        );
+    const auto *torsion =
+        std::get_if<::cv::HarmonicSpec<Angle>>(&_biasSpecManager.get_specs()[1]
+        );
 
     ASSERT_NE(bend, nullptr);
     ASSERT_NE(torsion, nullptr);
@@ -128,7 +128,7 @@ TEST_F(TestBiasSection, caseOrderAndNotation)
     ASSERT_EQ(_biasSpecManager.get_specs().size(), 1);
 
     const auto *spec = std::get_if<::cv::HarmonicSpec<Distance>>(
-        &_biasSpecManager.get_specs()[0]
+        _biasSpecManager.get_specs().data()
     );
 
     ASSERT_NE(spec, nullptr);

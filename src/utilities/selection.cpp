@@ -155,8 +155,9 @@ namespace utilities
                 nextPos = expression.size();
             }
 
-            const auto atomIndexStr =
-                trimBlanks(std::string_view(expression).substr(pos, nextPos - pos));
+            const auto atomIndexStr = trimBlanks(
+                std::string_view(expression).substr(pos, nextPos - pos)
+            );
 
             // check if the atom index string is a range of indices
             const size_t rangePos = atomIndexStr.find('-');
@@ -165,7 +166,9 @@ namespace utilities
                 int start = 0;
                 int end   = 0;
 
-                switch (toInt(trimBlanks(atomIndexStr.substr(0, rangePos)), start))
+                switch (
+                    toInt(trimBlanks(atomIndexStr.substr(0, rangePos)), start)
+                )
                 {
                     case IntResult::Valid: break;
                     case IntResult::Invalid:
@@ -174,7 +177,9 @@ namespace utilities
                         return fail(SelectionError::OutOfRangeStartIndex);
                 }
 
-                switch (toInt(trimBlanks(atomIndexStr.substr(rangePos + 1)), end))
+                switch (
+                    toInt(trimBlanks(atomIndexStr.substr(rangePos + 1)), end)
+                )
                 {
                     case IntResult::Valid: break;
                     case IntResult::Invalid:

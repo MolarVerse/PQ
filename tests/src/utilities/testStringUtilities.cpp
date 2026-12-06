@@ -410,7 +410,6 @@ TEST(TestStringUtilities, toStringOfAnUnorderedMapWithSeveralPairs)
 
     const auto text = utilities::toString(pairs);
 
-    EXPECT_TRUE(
-        text == "first: 1, second: 2" || text == "second: 2, first: 1"
-    ) << text;
+    EXPECT_TRUE(text == "first: 1, second: 2" || text == "second: 2, first: 1")
+        << text;
 }

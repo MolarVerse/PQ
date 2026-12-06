@@ -36,6 +36,7 @@ namespace
     std::vector<AtomIndex> indices(const std::vector<size_t> &values)
     {
         std::vector<AtomIndex> result;
+        result.reserve(values.size());
         for (const auto value : values)
         {
             result.emplace_back(value);
