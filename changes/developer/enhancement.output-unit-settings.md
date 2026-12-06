@@ -1,1 +1,2 @@
 - Add `UnitSettings` with per-format default output units (PQ, ASE, H5MD) and a user override; the plain xyz header and positions, extxyz, ASE and H5MD trajectories now convert through `toUnit` and `UnitAwareOutput` instead of hard-coded units (#1371).
+- Add `UnitSettings` framework to momentum output

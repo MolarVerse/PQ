@@ -101,6 +101,10 @@ TEST_F(TestTrajectoryOutput, writeExtxyzWithUserUnits)
                 "g mol-1 Angstrom fs-1",
                 mstd::units::g / mstd::units::mol * mstd::units::angstrom /
                     mstd::units::fs>{},
+            .angularMomentum = UnitChoice<
+                "g mol-1 Angstrom2 fs-1",
+                mstd::units::g / mstd::units::mol * mstd::units::angstrom *
+                    mstd::units::angstrom / mstd::units::fs>{}
         }
     );
 
