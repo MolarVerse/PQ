@@ -24,8 +24,8 @@
 #define INPUT__GUFF_DAT_READER_HPP
 
 #include <cstddef>
+#include <mstd/utils/members.hpp>
 #include <string>
-#include <string_view>
 #include <vector>
 
 #include "defaults.hpp"
@@ -118,7 +118,7 @@ namespace input::guffdat
          * standard setters *
          ********************/
 
-        void setFilename(const std::string_view &filename);
+        SETTER(_fileName);
         void setGuffCoulombCoefficients(
             MolType                   molType1,
             MolType                   molType2,

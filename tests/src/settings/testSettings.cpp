@@ -22,7 +22,11 @@
 
 #include <gtest/gtest.h>
 
+#include "enums/integrator.hpp"
+#include "exceptions.hpp"
 #include "generalSettings.hpp"
+#include "referenceSettings.hpp"
+#include "throwWithMessage.hpp"
 
 TEST(TestSettings, stringJobtypeTest)
 {
@@ -41,20 +45,20 @@ TEST(TestSettings, setJobtypeTest)
     using enum JobType;
 
     GeneralSettings generalSettings;
-    generalSettings.setJobtypeByUser(MM_MD);
-    EXPECT_EQ(generalSettings.getJobtype(), MM_MD);
+    generalSettings.set_jobTypeByUser(MM_MD);
+    EXPECT_EQ(generalSettings.get_jobType(), MM_MD);
 
-    generalSettings.setJobtypeByUser(QM_MD);
-    EXPECT_EQ(generalSettings.getJobtype(), QM_MD);
+    generalSettings.set_jobTypeByUser(QM_MD);
+    EXPECT_EQ(generalSettings.get_jobType(), QM_MD);
 
-    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
-    EXPECT_EQ(generalSettings.getJobtype(), RING_POLYMER_QM_MD);
+    generalSettings.set_jobTypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(generalSettings.get_jobType(), RING_POLYMER_QM_MD);
 
-    generalSettings.setJobtypeByUser(QMMM_MD);
-    EXPECT_EQ(generalSettings.getJobtype(), QMMM_MD);
+    generalSettings.set_jobTypeByUser(QMMM_MD);
+    EXPECT_EQ(generalSettings.get_jobType(), QMMM_MD);
 
-    generalSettings.setJobtypeByUser(MM_OPT);
-    EXPECT_EQ(generalSettings.getJobtype(), MM_OPT);
+    generalSettings.set_jobTypeByUser(MM_OPT);
+    EXPECT_EQ(generalSettings.get_jobType(), MM_OPT);
 }
 
 TEST(TestSettings, setFloatingPointTypeTest)
@@ -62,194 +66,281 @@ TEST(TestSettings, setFloatingPointTypeTest)
     using enum FPType;
 
     GeneralSettings generalSettings;
-    generalSettings.setFloatingPointTypeByUser(FLOAT);
-    EXPECT_EQ(generalSettings.getFloatingPointType(), FLOAT);
+    generalSettings.set_floatingPointTypeByUser(FLOAT);
+    EXPECT_EQ(generalSettings.get_floatingPointType(), FLOAT);
 
-    generalSettings.setFloatingPointTypeByUser(DOUBLE);
-    EXPECT_EQ(generalSettings.getFloatingPointType(), DOUBLE);
+    generalSettings.set_floatingPointTypeByUser(DOUBLE);
+    EXPECT_EQ(generalSettings.get_floatingPointType(), DOUBLE);
 
-    generalSettings.setFloatingPointTypeByUser(FLOAT);
+    generalSettings.set_floatingPointTypeByUser(FLOAT);
     EXPECT_EQ(generalSettings.getFloatingPointPybindString(), "float32");
 
-    generalSettings.setFloatingPointTypeByUser(DOUBLE);
+    generalSettings.set_floatingPointTypeByUser(DOUBLE);
     EXPECT_EQ(generalSettings.getFloatingPointPybindString(), "float64");
 }
 
 TEST(TestSettings, setRandomSeedTest)
 {
     GeneralSettings generalSettings;
-    generalSettings.setRandomSeedByUser(73);
-    EXPECT_EQ(generalSettings.getRandomSeed(), 73);
+    generalSettings.set_randomSeedByUser(73);
+    EXPECT_EQ(generalSettings.get_randomSeed(), 73);
 }
 
 TEST(TestSettings, setIsRandomSeedTest)
 {
     GeneralSettings generalSettings;
-    generalSettings.setRandomSeedByUser(73);
-    EXPECT_EQ(generalSettings.isRandomSeedSetByUser(), true);
+    generalSettings.set_randomSeedByUser(73);
+    EXPECT_EQ(generalSettings.is_randomSeedSetByUser(), true);
 
     // There is no direct method to unset the random seed, so we simulate by
     // creating a new instance
     GeneralSettings generalSettings2;
-    EXPECT_EQ(generalSettings2.isRandomSeedSetByUser(), false);
+    EXPECT_EQ(generalSettings2.is_randomSeedSetByUser(), false);
 }
 
 TEST(TestSettings, isQMOnlyJobtypeTest)
 {
     using enum JobType;
     GeneralSettings generalSettings;
-    generalSettings.setJobtypeByUser(MM_MD);
-    EXPECT_EQ(isQMOnlyJobtype(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(MM_MD);
+    EXPECT_EQ(isQMOnlyJobtype(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(QM_MD);
-    EXPECT_EQ(isQMOnlyJobtype(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(QM_MD);
+    EXPECT_EQ(isQMOnlyJobtype(generalSettings.get_jobType()), true);
 
-    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
-    EXPECT_EQ(isQMOnlyJobtype(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isQMOnlyJobtype(generalSettings.get_jobType()), true);
 
-    generalSettings.setJobtypeByUser(QMMM_MD);
-    EXPECT_EQ(isQMOnlyJobtype(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(QMMM_MD);
+    EXPECT_EQ(isQMOnlyJobtype(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(MM_OPT);
-    EXPECT_EQ(isQMOnlyJobtype(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(MM_OPT);
+    EXPECT_EQ(isQMOnlyJobtype(generalSettings.get_jobType()), false);
 }
 
 TEST(TestSettings, isMMOnlyJobtypeTest)
 {
     using enum JobType;
     GeneralSettings generalSettings;
-    generalSettings.setJobtypeByUser(MM_MD);
-    EXPECT_EQ(isMMOnlyJobtype(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(MM_MD);
+    EXPECT_EQ(isMMOnlyJobtype(generalSettings.get_jobType()), true);
 
-    generalSettings.setJobtypeByUser(QM_MD);
-    EXPECT_EQ(isMMOnlyJobtype(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(QM_MD);
+    EXPECT_EQ(isMMOnlyJobtype(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
-    EXPECT_EQ(isMMOnlyJobtype(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isMMOnlyJobtype(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(QMMM_MD);
-    EXPECT_EQ(isMMOnlyJobtype(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(QMMM_MD);
+    EXPECT_EQ(isMMOnlyJobtype(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(MM_OPT);
-    EXPECT_EQ(isMMOnlyJobtype(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(MM_OPT);
+    EXPECT_EQ(isMMOnlyJobtype(generalSettings.get_jobType()), true);
 }
 
 TEST(TestSettings, isHybridJobtypeTest)
 {
     using enum JobType;
     GeneralSettings generalSettings;
-    generalSettings.setJobtypeByUser(MM_MD);
-    EXPECT_EQ(isHybridJobtype(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(MM_MD);
+    EXPECT_EQ(isHybridJobtype(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(QM_MD);
-    EXPECT_EQ(isHybridJobtype(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(QM_MD);
+    EXPECT_EQ(isHybridJobtype(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
-    EXPECT_EQ(isHybridJobtype(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isHybridJobtype(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(QMMM_MD);
-    EXPECT_EQ(isHybridJobtype(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(QMMM_MD);
+    EXPECT_EQ(isHybridJobtype(generalSettings.get_jobType()), true);
 
-    generalSettings.setJobtypeByUser(MM_OPT);
-    EXPECT_EQ(isHybridJobtype(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(MM_OPT);
+    EXPECT_EQ(isHybridJobtype(generalSettings.get_jobType()), false);
 }
 
 TEST(TestSettings, isMDJobtypeTest)
 {
     using enum JobType;
     GeneralSettings generalSettings;
-    generalSettings.setJobtypeByUser(MM_MD);
-    EXPECT_EQ(isMDJobType(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(MM_MD);
+    EXPECT_EQ(isMDJobType(generalSettings.get_jobType()), true);
 
-    generalSettings.setJobtypeByUser(QM_MD);
-    EXPECT_EQ(isMDJobType(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(QM_MD);
+    EXPECT_EQ(isMDJobType(generalSettings.get_jobType()), true);
 
-    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
-    EXPECT_EQ(isMDJobType(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isMDJobType(generalSettings.get_jobType()), true);
 
-    generalSettings.setJobtypeByUser(QMMM_MD);
-    EXPECT_EQ(isMDJobType(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(QMMM_MD);
+    EXPECT_EQ(isMDJobType(generalSettings.get_jobType()), true);
 
-    generalSettings.setJobtypeByUser(MM_OPT);
-    EXPECT_EQ(isMDJobType(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(MM_OPT);
+    EXPECT_EQ(isMDJobType(generalSettings.get_jobType()), false);
 }
 
 TEST(TestSettings, isOptJobtypeTest)
 {
     using enum JobType;
     GeneralSettings generalSettings;
-    generalSettings.setJobtypeByUser(MM_MD);
-    EXPECT_EQ(isOptJobType(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(MM_MD);
+    EXPECT_EQ(isOptJobType(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(QM_MD);
-    EXPECT_EQ(isOptJobType(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(QM_MD);
+    EXPECT_EQ(isOptJobType(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
-    EXPECT_EQ(isOptJobType(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isOptJobType(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(QMMM_MD);
-    EXPECT_EQ(isOptJobType(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(QMMM_MD);
+    EXPECT_EQ(isOptJobType(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(MM_OPT);
-    EXPECT_EQ(isOptJobType(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(MM_OPT);
+    EXPECT_EQ(isOptJobType(generalSettings.get_jobType()), true);
 }
 
 TEST(TestSettings, isMMActivatedTest)
 {
     using enum JobType;
     GeneralSettings generalSettings;
-    generalSettings.setJobtypeByUser(MM_MD);
-    EXPECT_EQ(isMMActivated(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(MM_MD);
+    EXPECT_EQ(isMMActivated(generalSettings.get_jobType()), true);
 
-    generalSettings.setJobtypeByUser(QM_MD);
-    EXPECT_EQ(isMMActivated(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(QM_MD);
+    EXPECT_EQ(isMMActivated(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
-    EXPECT_EQ(isMMActivated(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isMMActivated(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(QMMM_MD);
-    EXPECT_EQ(isMMActivated(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(QMMM_MD);
+    EXPECT_EQ(isMMActivated(generalSettings.get_jobType()), true);
 
-    generalSettings.setJobtypeByUser(MM_OPT);
-    EXPECT_EQ(isMMActivated(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(MM_OPT);
+    EXPECT_EQ(isMMActivated(generalSettings.get_jobType()), true);
 }
 
 TEST(TestSettings, isQMActivatedTest)
 {
     using enum JobType;
     GeneralSettings generalSettings;
-    generalSettings.setJobtypeByUser(MM_MD);
-    EXPECT_EQ(isQMActivated(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(MM_MD);
+    EXPECT_EQ(isQMActivated(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(QM_MD);
-    EXPECT_EQ(isQMActivated(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(QM_MD);
+    EXPECT_EQ(isQMActivated(generalSettings.get_jobType()), true);
 
-    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
-    EXPECT_EQ(isQMActivated(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isQMActivated(generalSettings.get_jobType()), true);
 
-    generalSettings.setJobtypeByUser(QMMM_MD);
-    EXPECT_EQ(isQMActivated(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(QMMM_MD);
+    EXPECT_EQ(isQMActivated(generalSettings.get_jobType()), true);
 
-    generalSettings.setJobtypeByUser(MM_OPT);
-    EXPECT_EQ(isQMActivated(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(MM_OPT);
+    EXPECT_EQ(isQMActivated(generalSettings.get_jobType()), false);
 }
 
 TEST(TestSettings, isRingPolymerMDActivatedTest)
 {
     using enum JobType;
     GeneralSettings generalSettings;
-    generalSettings.setJobtypeByUser(MM_MD);
-    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(MM_MD);
+    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(QM_MD);
-    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(QM_MD);
+    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(RING_POLYMER_QM_MD);
-    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.getJobtype()), true);
+    generalSettings.set_jobTypeByUser(RING_POLYMER_QM_MD);
+    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.get_jobType()), true);
 
-    generalSettings.setJobtypeByUser(QMMM_MD);
-    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(QMMM_MD);
+    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.get_jobType()), false);
 
-    generalSettings.setJobtypeByUser(MM_OPT);
-    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.getJobtype()), false);
+    generalSettings.set_jobTypeByUser(MM_OPT);
+    EXPECT_EQ(isRingPolymerMDActivated(generalSettings.get_jobType()), false);
+}
+
+TEST(TestGeneralSettingsFinalize, jobTypeMustBeSpecified)
+{
+    GeneralSettings   generalSettings;
+    ReferenceSettings referenceSettings;
+
+    ASSERT_THROW_MSG(
+        generalSettings.finalize(referenceSettings),
+        exc::InputFileException,
+        "JobType must be specified in the input file."
+    );
+}
+
+TEST(TestGeneralSettingsFinalize, mdJobTypeDefaultsToVelocityVerlet)
+{
+    for (const auto jobType :
+         {JobType::MM_MD,
+          JobType::QM_MD,
+          JobType::QMMM_MD,
+          JobType::RING_POLYMER_QM_MD})
+    {
+        GeneralSettings   generalSettings;
+        ReferenceSettings referenceSettings;
+        generalSettings.set_jobTypeByUser(jobType);
+
+        EXPECT_NO_THROW(generalSettings.finalize(referenceSettings));
+        EXPECT_EQ(
+            generalSettings.get_integrator(),
+            IntegratorType::VELOCITY_VERLET
+        );
+        EXPECT_TRUE(referenceSettings.get_referenceFileNames().contains(
+            ReferenceFiles::VELOCITY_VERLET_FILE
+        ));
+    }
+}
+
+TEST(TestGeneralSettingsFinalize, mdJobTypeWithExplicitVelocityVerlet)
+{
+    GeneralSettings   generalSettings;
+    ReferenceSettings referenceSettings;
+    generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    generalSettings.set_integratorByUser(IntegratorType::VELOCITY_VERLET);
+
+    EXPECT_NO_THROW(generalSettings.finalize(referenceSettings));
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().contains(
+        ReferenceFiles::VELOCITY_VERLET_FILE
+    ));
+}
+
+TEST(TestGeneralSettingsFinalize, mdJobTypeRejectsNoneIntegrator)
+{
+    GeneralSettings   generalSettings;
+    ReferenceSettings referenceSettings;
+    generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    generalSettings.set_integratorByUser(IntegratorType::NONE);
+
+    ASSERT_THROW_MSG(
+        generalSettings.finalize(referenceSettings),
+        exc::InputFileException,
+        "Integrator type 'NONE' is not allowed for MD job types."
+    );
+}
+
+TEST(TestGeneralSettingsFinalize, nonMDJobTypeSetsIntegratorToNone)
+{
+    GeneralSettings   generalSettings;
+    ReferenceSettings referenceSettings;
+    generalSettings.set_jobTypeByUser(JobType::MM_OPT);
+
+    EXPECT_NO_THROW(generalSettings.finalize(referenceSettings));
+    EXPECT_EQ(generalSettings.get_integrator(), IntegratorType::NONE);
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().empty());
+}
+
+TEST(TestGeneralSettingsFinalize, nonMDJobTypeRejectsUserIntegrator)
+{
+    GeneralSettings   generalSettings;
+    ReferenceSettings referenceSettings;
+    generalSettings.set_jobTypeByUser(JobType::MM_OPT);
+    generalSettings.set_integratorByUser(IntegratorType::VELOCITY_VERLET);
+
+    ASSERT_THROW_MSG(
+        generalSettings.finalize(referenceSettings),
+        exc::InputFileException,
+        "Integrator type should not be specified for non-MD job types."
+    );
 }

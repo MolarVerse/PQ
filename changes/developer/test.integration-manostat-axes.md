@@ -1,0 +1,1 @@
+- Add integration tests for the Berendsen manostat on the cgo NPT run: the scaling of the box follows the equations of every isotropy (isotropic, anisotropic, xy, xz, yz, with compressibility, p_relaxation and pressure), the fixed axes keep their length, and the refused combinations of isotropy and fixed_axis are tested.

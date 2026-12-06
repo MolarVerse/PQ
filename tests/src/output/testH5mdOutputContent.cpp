@@ -21,7 +21,8 @@
 ******************************************************************************/
 
 // only built with BUILD_WITH_HDF5; empty for tools without the HDF5 headers
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/units.hpp"
 #if __has_include(<hdf5.h>)
 
 #include <gtest/gtest.h>
@@ -140,16 +141,17 @@ namespace
  */
 TEST(TestH5mdOutputContent, writesH5mdLayout)
 {
-    const std::string filename = "testH5mdOutputContent.h5md";
-    std::filesystem::remove(filename);
+    const std::string fileName = "testH5mdOutputContent.h5md";
+    std::filesystem::remove(fileName);
 
     {
-        out::H5mdOutput output{filename, false};
+        UnitSettings    unitSettings;
+        out::H5mdOutput output{fileName, false, unitSettings};
         output.write(makeFrame(-1.5), 10, 0.5 * fs * 10);
         output.write(makeFrame(-2.5), 20, 0.5 * fs * 20);
     }
 
-    const hid_t file = H5Fopen(filename.c_str(), H5F_ACC_RDONLY, H5P_DEFAULT);
+    const hid_t file = H5Fopen(fileName.c_str(), H5F_ACC_RDONLY, H5P_DEFAULT);
     std::vector<hsize_t> dims;
 
     const auto species = readDoubles(file, "/particles/all/species", dims);
@@ -197,7 +199,7 @@ TEST(TestH5mdOutputContent, writesH5mdLayout)
     );
 
     H5Fclose(file);
-    std::filesystem::remove(filename);
+    std::filesystem::remove(fileName);
 }
 
 #endif   // __has_include(<hdf5.h>)

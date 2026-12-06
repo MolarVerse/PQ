@@ -23,9 +23,17 @@
 #ifndef INPUT__PARAMETER_FILE_READER__IMPROPER_DIHEDRAL_SECTION_HPP
 #define INPUT__PARAMETER_FILE_READER__IMPROPER_DIHEDRAL_SECTION_HPP
 
+#include <mstd/types.hpp>
 #include <string>
+#include <vector>
 
-#include "parameterFileSection.hpp"
+#include "exceptionTypes.hpp"
+#include "input/common/beginEndSection.hpp"
+
+namespace ff
+{
+    class ForceField;   // forward declaration
+}   // namespace ff
 
 namespace input::parameterFile
 {
@@ -35,21 +43,30 @@ namespace input::parameterFile
      * @brief reads improper dihedral section of parameter file
      *
      */
-    class ImproperDihedralSection : public ParameterFileSection
+    class ImproperDihedralSection
+        : public BeginEndSection<ExceptionType::ParameterFileError>
     {
-       public:
-        [[nodiscard]] std::string keyword() override;
+       private:
+        static constexpr auto    *_title = "impropers";
+        mstd::Ref<ff::ForceField> _forceField;
 
-        void processSection(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            ParamterFileProcessData  &processData
-        ) override;
-        void processHeader(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            ParamterFileProcessData  &processData
-        ) override;
+       public:
+        ImproperDihedralSection(
+            std::string     fileName,
+            ff::ForceField &forceField
+        );
+
+        [[nodiscard]]
+        std::string getTitle() const override;
+
+        [[nodiscard]]
+        static std::string getTitleStatic();
+
+       private:
+        void _processSection(
+            const std::vector<std::string> &lineElements,
+            size_t                          lineNumber
+        ) const override;
     };
 
 }   // namespace input::parameterFile

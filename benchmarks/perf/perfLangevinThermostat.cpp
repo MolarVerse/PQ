@@ -28,7 +28,7 @@
 #include <format>
 #include <iostream>
 
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -42,13 +42,11 @@
 #include "perfBenchSetup.hpp"
 #include "physicalData.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 1000;
-
 int main()
 {
     const auto      timeStep = 0.001 * fs;
     GeneralSettings generalSettings;
-    generalSettings.setRandomSeedByUser(42);
+    generalSettings.set_randomSeedByUser(42);
 
     auto box =
         benchSetup::makePopulatedBox({.nMolecules = 20, .nAtomsPerMol = 3});
@@ -61,7 +59,7 @@ int main()
 
     CALLGRIND_ZERO_STATS;
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 1000; ++i)
     {
         thermostat
             .applyThermostat(box, physicalData, targetTemperature, timeStep);

@@ -33,7 +33,7 @@
 #include "qmCapableEngine.hpp"
 #include "qmSettings.hpp"
 #include "stdoutOutput.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace setup
 {
@@ -64,7 +64,7 @@ namespace setup
      */
     void setupQM(engine::Engine &engine)
     {
-        if (!isQMActivated(engine.getSettings().generalSettings.getJobtype()))
+        if (!isQMActivated(engine.getSettings().generalSettings.get_jobType()))
             return;
 
         out::StdoutOutput::writeSetup("QM runner");
@@ -203,7 +203,7 @@ namespace setup
             const auto get_useGPUPreprocessing =
                 _settings->fennolSettings.get_useGPUPreprocessing();
             const bool useFloat64 =
-                _settings->generalSettings.getFloatingPointType() == DOUBLE;
+                _settings->generalSettings.get_floatingPointType() == DOUBLE;
 
             const auto modelPathMsg =
                 std::format("Model path:               {}", modelPath);

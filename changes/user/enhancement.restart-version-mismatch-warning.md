@@ -1,0 +1,1 @@
+- Reading a restart file now compares the PQ version stored in its `!META_DATA` line with the running version: a file written by an older version prints a warning, a file written by a newer version is an error. The new `ignore_restart_version_mismatch` key silences both, and the restart file version is written to the log file (#1447).

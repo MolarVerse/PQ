@@ -27,7 +27,7 @@
 #include <vector>
 
 #include "mShakeReference.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace molsys
 {

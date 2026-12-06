@@ -26,7 +26,7 @@
 
 #include "exceptions.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests that no force is applied while the distance is within bounds

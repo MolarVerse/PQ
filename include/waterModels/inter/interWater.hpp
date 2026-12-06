@@ -27,7 +27,7 @@
 
 #include "coulombPotential.hpp"
 #include "nonCoulombPair.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace molsys
 {

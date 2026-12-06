@@ -28,7 +28,7 @@
 #include "exceptions.hpp"
 #include "testInputFileReader.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST_F(TestInputFileReader, parserEnergyConvergenceStrategy)
 {
@@ -39,7 +39,7 @@ TEST_F(TestInputFileReader, parserEnergyConvergenceStrategy)
     );
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("energy_conv_strategy"));
     const auto& parseFunc = funcMap.at("energy_conv_strategy");
 
@@ -87,7 +87,7 @@ TEST_F(TestInputFileReader, parserUseEnergyConvergence)
     EXPECT_TRUE(settings.getUseEnergyConv());
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("use_energy_conv"));
     const auto& parseFunc = funcMap.at("use_energy_conv");
 
@@ -118,7 +118,7 @@ TEST_F(TestInputFileReader, parserUseForceConvergence)
     EXPECT_TRUE(settings.getUseForceConv());
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("use_force_conv"));
     const auto& parseFunc = funcMap.at("use_force_conv");
 
@@ -149,7 +149,7 @@ TEST_F(TestInputFileReader, parserUseMaxForceConvergence)
     EXPECT_TRUE(settings.getUseMaxForceConv());
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("use_max_force_conv"));
     const auto& parseFunc = funcMap.at("use_max_force_conv");
 
@@ -180,7 +180,7 @@ TEST_F(TestInputFileReader, parserUseRMSForceConvergence)
     EXPECT_TRUE(settings.getUseRMSForceConv());
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("use_rms_force_conv"));
     const auto& parseFunc = funcMap.at("use_rms_force_conv");
 
@@ -209,7 +209,7 @@ TEST_F(TestInputFileReader, parserRelativeEnergyConvergence)
 {
     ConvSettings settings;
     auto         parser  = input::ConvInputParser{settings};
-    const auto   funcMap = parser.getKeywordFuncMap();
+    const auto   funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rel_energy_conv"));
     const auto& parseFunc = funcMap.at("rel_energy_conv");
 
@@ -233,7 +233,7 @@ TEST_F(TestInputFileReader, parserAbsoluteEnergyConvergence)
     ConvSettings settings;
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("abs_energy_conv"));
     const auto& parseFunc = funcMap.at("abs_energy_conv");
 
@@ -257,7 +257,7 @@ TEST_F(TestInputFileReader, parserMaxForceConvergence)
     ConvSettings settings;
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("max_force_conv"));
     const auto& parseFunc = funcMap.at("max_force_conv");
 
@@ -281,7 +281,7 @@ TEST_F(TestInputFileReader, parserRMSForceConvergence)
     ConvSettings settings;
 
     auto       parser  = input::ConvInputParser{settings};
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rms_force_conv"));
     const auto& parseFunc = funcMap.at("rms_force_conv");
 

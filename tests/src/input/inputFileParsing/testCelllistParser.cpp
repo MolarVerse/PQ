@@ -41,7 +41,7 @@ TEST_F(TestInputFileReader, parseCellListActivated)
 {
     GeneralSettings            generalSettings;
     input::CellListInputParser parser(generalSettings);
-    const auto                 funcMap = parser.getKeywordFuncMap();
+    const auto                 funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("cell_list"));
     const auto& parseFunc = funcMap.at("cell_list");
 
@@ -76,13 +76,13 @@ TEST_F(TestInputFileReader, numberOfCells)
 {
     GeneralSettings            generalSettings;
     input::CellListInputParser parser(generalSettings);
-    const auto                 funcMap = parser.getKeywordFuncMap();
+    const auto                 funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("cell_number"));
     const auto& parseFunc = funcMap.at("cell_number");
 
     std::vector<std::string> lineElements = {"cell-number", "=", "3"};
     parseFunc(lineElements, 0);
-    EXPECT_EQ(generalSettings.getNumberOfCells(), 3);
+    EXPECT_EQ(generalSettings.get_numberOfCells(), 3);
 
     _clearParser(parser);
 

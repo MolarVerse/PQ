@@ -38,7 +38,7 @@
 #include "optEngine.hpp"
 #include "optimizerSettings.hpp"
 #include "steepestDescent.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace setup
 {
@@ -50,7 +50,7 @@ namespace setup
      */
     void setupOptimizer(engine::Engine &engine)
     {
-        if (!isOptJobType(engine.getSettings().generalSettings.getJobtype()))
+        if (!isOptJobType(engine.getSettings().generalSettings.get_jobType()))
             return;
 
         out::StdoutOutput::writeSetup("Optimizer");
@@ -221,7 +221,8 @@ namespace setup
     {
         std::shared_ptr<opt::Evaluator> evaluator;
 
-        if (isOptJobType(_optEngine.getSettings().generalSettings.getJobtype()))
+        if (isOptJobType(_optEngine.getSettings().generalSettings.get_jobType()
+            ))
         {
             evaluator =
                 std::make_shared<opt::MMEvaluator>(_optEngine.getSettings());

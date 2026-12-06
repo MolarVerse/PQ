@@ -37,8 +37,8 @@
 #include "hybridSettings.hpp"
 #include "orthorhombicBox.hpp"
 #include "settings.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "vector3d/vector3dClass.hpp"
 
 #if !defined(_WIN32)
@@ -206,7 +206,6 @@ class ExternalQMRunnerTest : public testing::Test
     std::unique_ptr<QM::DFTBPlusRunner>      _dftbRunner;
 
     bool        _removeNetForce;
-    double      _timeLimit;
     std::string _dftbFile;
 
     static void _readForceFile(
@@ -336,7 +335,7 @@ void ExternalQMRunnerTest::SetUp()
 
     _settings.qmSettings.set_removeNetForceByUser(false);
     _settings.qmSettings.set_qmLoopTimeLimitByUser(0.0 * s);
-    _settings.generalSettings.setJobtypeByUser(JobType::QM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
 
     auto atom = std::make_shared<molsys::Atom>();
     atom->setName("H");

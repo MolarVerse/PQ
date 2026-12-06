@@ -45,7 +45,7 @@
 #include "strongTypes.hpp"
 #include "testNonCoulombPairUtils.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests parseLine function of input::guffdat::GuffDatReader
@@ -575,7 +575,7 @@ TEST_F(TestGuffDatReader, addNonCoulombPair)
  */
 TEST_F(TestGuffDatReader, readErrorNumberOfLineArguments)
 {
-    _guffDatReader->setFilename(
+    _guffDatReader->set_fileName(
         "data/guffDatReader/guffNumberLineElementsError.dat"
     );
     EXPECT_THROW_MSG(
@@ -808,8 +808,8 @@ TEST_F(TestGuffDatReader, calculatePartialCharges)
  */
 TEST_F(TestGuffDatReader, readGuffDat)
 {
-    _guffDatReader->setFilename("data/guffDatReader/guff.dat");
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _guffDatReader->set_fileName("data/guffDatReader/guff.dat");
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings.fileSettings.set_guffDatFileByUser("data/guffDatReader/guff.dat");
     EXPECT_NO_THROW(input::guffdat::readGuffDat(*_engine));
@@ -831,16 +831,16 @@ TEST_F(TestGuffDatReader, readGuffDat)
 
 TEST_F(TestGuffDatReader, readGuffDatErrorButNoThrowNotActivated)
 {
-    _guffDatReader->setFilename("");   // just to produce any kind of error
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _guffDatReader->set_fileName("");   // just to produce any kind of error
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     EXPECT_NO_THROW(input::guffdat::readGuffDat(*_engine));
 }
 
 TEST_F(TestGuffDatReader, readGuffDatErrorButNoThrowMMNotActivated)
 {
-    _guffDatReader->setFilename("");   // just to produce any kind of error
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _guffDatReader->set_fileName("");   // just to produce any kind of error
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.forceFieldSettings.set_typeByUser(ForceFieldType::ON);
     EXPECT_NO_THROW(input::guffdat::readGuffDat(*_engine));
 }
@@ -855,10 +855,10 @@ TEST_F(TestGuffDatReader, isNeeded)
 {
     Settings settings;
 
-    settings.generalSettings.setJobtypeByUser(JobType::QM);
+    settings.generalSettings.set_jobTypeByUser(JobType::QM);
     EXPECT_FALSE(input::guffdat::isNeeded(settings));
 
-    settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     settings.forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     EXPECT_TRUE(input::guffdat::isNeeded(settings));
 

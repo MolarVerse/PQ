@@ -25,7 +25,7 @@
 #include "orthorhombicBox.hpp"
 #include "staticMatrix.hpp"
 #include "triclinicBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 namespace

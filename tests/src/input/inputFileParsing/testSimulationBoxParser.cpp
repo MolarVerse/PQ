@@ -25,13 +25,14 @@
 #include <string>
 #include <vector>
 
+#include "enums/jobtype.hpp"
 #include "exceptions.hpp"
 #include "potentialSettings.hpp"
 #include "simulationBoxInputParser.hpp"
 #include "simulationBoxSettings.hpp"
 #include "testInputFileReader.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests parsing the "density" command
@@ -44,7 +45,7 @@ TEST_F(TestInputFileReader, parseDensity)
         settings.simulationBoxSettings,
         settings.potentialSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("density"));
     const auto& parseFunc = funcMap.at("density");
 
@@ -87,7 +88,7 @@ TEST_F(TestInputFileReader, parseCoulombRadius)
         settings.simulationBoxSettings,
         settings.potentialSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rcoulomb"));
     const auto& parseFunc = funcMap.at("rcoulomb");
 
@@ -109,6 +110,112 @@ TEST_F(TestInputFileReader, parseCoulombRadius)
     );
 }
 
+/**
+ * @brief tests parsing the "rnoncoulomb" command
+ *
+ * @details it only sets the general non-Coulomb radius, not the water one
+ */
+TEST_F(TestInputFileReader, parseNonCoulombRadius)
+{
+    Settings                        settings;
+    input::SimulationBoxInputParser parser{
+        settings.simulationBoxSettings,
+        settings.potentialSettings
+    };
+    const auto funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("rnoncoulomb"));
+    const auto& parseFunc = funcMap.at("rnoncoulomb");
+
+    const std::vector<std::string> lineElements = {"rnoncoulomb", "=", "2.0"};
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(
+        settings.potentialSettings.get_nonCoulombRadiusCutoff(),
+        2.0 * angstrom
+    );
+
+    // the water radius was not set and therefore inherits the general one
+    settings.potentialSettings.finalize(JobType::MM_MD);
+    EXPECT_EQ(
+        settings.potentialSettings.get_nonCoulombRadiusCutoffWater(),
+        2.0 * angstrom
+    );
+
+    _clearParser(parser);
+
+    const std::vector<std::string> lineElements2 = {"rnoncoulomb", "=", "-1.0"};
+    EXPECT_THROW_MSG(
+        parseFunc(lineElements2, 0),
+        exc::InputFileException,
+        "Invalid value \"-1.0\" for key \"rnoncoulomb\" at line 0 in input "
+        "file: failed validation with message Value must be greater than 0"
+    );
+}
+
+/**
+ * @brief tests parsing the "rnoncoulomb_water" command
+ *
+ * @details it only sets the water non-Coulomb radius, not the general one
+ */
+TEST_F(TestInputFileReader, parseNonCoulombRadiusWater)
+{
+    Settings                        settings;
+    input::SimulationBoxInputParser parser{
+        settings.simulationBoxSettings,
+        settings.potentialSettings
+    };
+    const auto funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("rnoncoulomb_water"));
+    const auto& parseFunc = funcMap.at("rnoncoulomb_water");
+
+    const std::vector<std::string> lineElements = {
+        "rnoncoulomb_water",
+        "=",
+        "3.0"
+    };
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(
+        settings.potentialSettings.get_nonCoulombRadiusCutoffWater(),
+        3.0 * angstrom
+    );
+
+    // the general radius was not set and therefore follows rcoulomb
+    settings.potentialSettings.finalize(JobType::MM_MD);
+    EXPECT_EQ(
+        settings.potentialSettings.get_nonCoulombRadiusCutoffWater(),
+        3.0 * angstrom
+    );
+    EXPECT_EQ(
+        settings.potentialSettings.get_nonCoulombRadiusCutoff(),
+        settings.potentialSettings.get_coulombRadiusCutoff()
+    );
+
+    _clearParser(parser);
+
+    const std::vector<std::string> lineElements2 = {
+        "rnoncoulomb_water",
+        "=",
+        "-1.0"
+    };
+    EXPECT_THROW_MSG(
+        parseFunc(lineElements2, 0),
+        exc::InputFileException,
+        "Invalid value \"-1.0\" for key \"rnoncoulomb_water\" at line 0 in "
+        "input file: failed validation with message Value must be greater than "
+        "0"
+    );
+
+    _clearParser(parser);
+
+    const std::vector<std::string> zeroRadius = {"rnoncoulomb_water", "=", "0"};
+    EXPECT_THROW_MSG(
+        parseFunc(zeroRadius, 0),
+        exc::InputFileException,
+        "Invalid value \"0\" for key \"rnoncoulomb_water\" at line 0 in "
+        "input file: failed validation with message Value must be greater than "
+        "0"
+    );
+}
+
 TEST_F(TestInputFileReader, parseInitVelocities)
 {
     Settings                        settings;
@@ -116,7 +223,7 @@ TEST_F(TestInputFileReader, parseInitVelocities)
         settings.simulationBoxSettings,
         settings.potentialSettings
     };
-    const auto funcMap = parser.getKeywordFuncMap();
+    const auto funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("init_velocities"));
     const auto& parseFunc = funcMap.at("init_velocities");
 

@@ -41,6 +41,7 @@
 #include "simulationBoxSettings.hpp"
 #include "thermostatSettings.hpp"
 #include "timingsSettings.hpp"
+#include "unitSettings.hpp"
 #include "waterModelSettings.hpp"
 
 /**
@@ -77,6 +78,8 @@ struct Settings
     HybridSettings        hybridSettings;
 
     PotentialSettings potentialSettings;
+
+    UnitSettings unitSettings;
 
     void finalize();
     void validate() const;

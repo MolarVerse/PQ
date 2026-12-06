@@ -23,9 +23,16 @@
 #ifndef INPUT__PARAMETER_FILE_READER__J_COUPLING_SECTION_HPP
 #define INPUT__PARAMETER_FILE_READER__J_COUPLING_SECTION_HPP
 
+#include <mstd/types.hpp>
 #include <string>
 
-#include "parameterFileSection.hpp"
+#include "exceptionTypes.hpp"
+#include "input/common/beginEndSection.hpp"
+
+namespace ff
+{
+    class ForceField;   // forward declaration
+}   // namespace ff
 
 namespace input::parameterFile
 {
@@ -35,21 +42,27 @@ namespace input::parameterFile
      * @brief reads j-coupling section of parameter file
      *
      */
-    class JCouplingSection : public ParameterFileSection
+    class JCouplingSection
+        : public BeginEndSection<ExceptionType::ParameterFileError>
     {
-       public:
-        [[nodiscard]] std::string keyword() override;
+       private:
+        static constexpr auto    *_title = "j_couplings";
+        mstd::Ref<ff::ForceField> _forceField;
 
-        void processSection(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            ParamterFileProcessData  &processData
-        ) override;
-        void processHeader(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            ParamterFileProcessData  &processData
-        ) override;
+       public:
+        JCouplingSection(std::string fileName, ff::ForceField &forceField);
+
+        [[nodiscard]]
+        std::string getTitle() const override;
+
+        [[nodiscard]]
+        static std::string getTitleStatic();
+
+       private:
+        void _processSection(
+            const std::vector<std::string> &lineElements,
+            size_t                          lineNumber
+        ) const override;
     };
 
 }   // namespace input::parameterFile

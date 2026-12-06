@@ -22,7 +22,9 @@
 
 #include <gtest/gtest.h>
 
+#include "exceptions.hpp"
 #include "fileSettings.hpp"
+#include "throwWithMessage.hpp"
 
 TEST(FileSettingsTest, MolDescriptorRoundTrip)
 {
@@ -76,4 +78,22 @@ TEST(FileSettingsTest, IntraNonBondedRoundTrip)
     FileSettings settings;
     settings.set_intraNonBondedFileByUser("intra.dat");
     EXPECT_EQ(settings.get_intraNonBondedFile(), "intra.dat");
+}
+
+TEST(FileSettingsTest, CollectiveVariablesFileRoundTrip)
+{
+    FileSettings settings;
+    settings.set_cvFileByUser("cv.dat");
+    EXPECT_EQ(settings.get_cvFile(), "cv.dat");
+}
+
+TEST(FileSettingsTest, CollectiveVariablesFileNotSet)
+{
+    const FileSettings settings;
+    EXPECT_THROW_MSG(
+        static_cast<void>(settings.get_cvFile()),
+        exc::SettingsException,
+        "CollectiveVariablesFile: Setting value is not set and no default is "
+        "available."
+    );
 }

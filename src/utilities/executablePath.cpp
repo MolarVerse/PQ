@@ -37,15 +37,6 @@
 #include <vector>
 #endif
 
-namespace
-{
-#if defined(_WIN32)
-    constexpr char _pathSeparator = ';';
-#else
-    constexpr char _pathSeparator = ':';
-#endif
-}   // namespace
-
 std::filesystem::path utilities::executablePath()
 {
 #if defined(_WIN32)
@@ -126,7 +117,13 @@ std::optional<std::filesystem::path> utilities::findInSearchPath(
     const std::filesystem::path &programName
 )
 {
-    for (const auto entry : searchPath | std::views::split(_pathSeparator))
+#if defined(_WIN32)
+    constexpr char pathSeparator = ';';
+#else
+    constexpr char pathSeparator = ':';
+#endif
+
+    for (const auto entry : searchPath | std::views::split(pathSeparator))
     {
         const auto directory = std::string_view(entry.begin(), entry.end());
         if (directory.empty())

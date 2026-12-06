@@ -41,8 +41,8 @@
 #include "ringPolymerqmmdEngine.hpp"
 #include "simulationBox.hpp"
 #include "testSetup.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 TEST_F(TestSetup, ringPolymerSetupPhysicalDataResizesBeads)
 {
@@ -177,7 +177,7 @@ TEST_F(TestSetup, ringPolymerSetupBeadsAreIndependentCopiesOfTheBox)
 TEST_F(TestSetup, ringPolymerSetupInitializesVelocitiesAtStartTemperature)
 {
     Settings settings;
-    settings.generalSettings.setRandomSeedByUser(11);
+    settings.generalSettings.set_randomSeedByUser(11);
     settings.ringPolymerSettings.set_numberOfBeadsByUser(3);
     settings.kinetics.set_startTemperatureByUser(toTemperature(250.0));
     engine::RingPolymerQMMDEngine rpEngine{settings};
@@ -225,7 +225,7 @@ TEST_F(TestSetup, ringPolymerSetupVelocitiesAreReproducibleWithRandomSeed)
     const auto velocitiesWithSeed = [](uint_fast32_t seed)
     {
         Settings settings;
-        settings.generalSettings.setRandomSeedByUser(seed);
+        settings.generalSettings.set_randomSeedByUser(seed);
         settings.ringPolymerSettings.set_numberOfBeadsByUser(2);
         settings.kinetics.set_startTemperatureByUser(toTemperature(300.0));
         engine::RingPolymerQMMDEngine rpEngine{settings};
@@ -316,7 +316,7 @@ TEST_F(
     ringPolymerSetupRunsAllStepsAndTheWrapperUsesRingPolymerEngine
 )
 {
-    _settings->generalSettings.setJobtypeByUser(JobType::RING_POLYMER_QM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::RING_POLYMER_QM_MD);
     _settings->ringPolymerSettings.set_numberOfBeadsByUser(2);
     _settings->kinetics.set_startTemperatureByUser(toTemperature(300.0));
     engine::RingPolymerQMMDEngine rpEngine{*_settings};

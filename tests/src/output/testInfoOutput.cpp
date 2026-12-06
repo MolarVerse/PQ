@@ -35,8 +35,8 @@
 #include "settings.hpp"
 #include "testEnergyOutput.hpp"
 #include "thermostatSettings.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 /**
@@ -58,7 +58,7 @@ TEST_F(TestEnergyOutput, writeInfoForceFieldNotActive)
     _physicalData->set_loopTime(0.1 * s);
 
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     _infoOutput->write(100.0 * ps, *_physicalData, *_settings);
     _infoOutput->close();
@@ -145,7 +145,7 @@ TEST_F(TestEnergyOutput, writeInfoForceFieldActive)
     _physicalData->set_loopTime(0.1 * s);
 
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     _infoOutput->write(100.0 * ps, *_physicalData, *_settings);
     _infoOutput->close();
@@ -244,7 +244,7 @@ TEST_F(TestEnergyOutput, writeInfoManostatIsActive)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
     _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     _infoOutput->write(100.0 * ps, *_physicalData, *_settings);
     _infoOutput->close();
@@ -338,7 +338,7 @@ TEST_F(TestEnergyOutput, writeInfoManostatIsActiveWithFixedAxis)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
     _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::Z);
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     _infoOutput->write(100.0 * ps, *_physicalData, *_settings);
     _infoOutput->close();
@@ -437,7 +437,7 @@ TEST_F(TestEnergyOutput, writeInfoQmIsActive)
     _physicalData->set_loopTime(0.1 * s);
 
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
-    _settings->generalSettings.setJobtypeByUser(JobType::QM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
 
     _infoOutput->write(100.0 * ps, *_physicalData, *_settings);
@@ -522,7 +522,7 @@ TEST_F(TestEnergyOutput, writeInfoNoseHooverActive)
     _physicalData->set_loopTime(0.1 * s);
 
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
     _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::NOSE_HOOVER
@@ -611,7 +611,7 @@ TEST_F(TestEnergyOutput, writeInfoQmmmSubtractsQMReferenceEnergy)
     _physicalData->set_numberOfSmoothingMol(1.0);
 
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
-    _settings->generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
     _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::NONE
@@ -626,7 +626,7 @@ TEST_F(TestEnergyOutput, writeInfoQmmmSubtractsQMReferenceEnergy)
         std::istreambuf_iterator<char>()
     );
 
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     EXPECT_NE(
         content.find(

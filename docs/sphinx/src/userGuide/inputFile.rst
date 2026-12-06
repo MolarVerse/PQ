@@ -99,7 +99,7 @@ Possible options are:
 
    4. **qmmm-md** - Represents a hybrid quantum mechanics - molecular mechanics molecular dynamics simulation.
 
-   5. **mm-opt** - represents a geometry optimization calculation using molecular mechanics. If the optimizer has not converged after ``nstep`` epochs, PQ writes a warning and ends normally. With :ref:`shake <shakeKey>` = ``on`` or ``mshake`` the constrained bonds keep their length and the forces are projected onto the constraints, so convergence uses the constrained forces (see ``examples/h2o_mm_opt_shake`` and ``examples/h2o_mm_opt_mshake``). The SHAKE projection uses ``shake-iter``, ``rattle-iter`` and :ref:`opt-rattle-timestep <optrattletimestepKey>`; for rigid molecules M-SHAKE is the direct choice. ``mm-opt`` stops with an error if ``distance-constraints`` is on. See ``examples/ar3_mm_opt`` for a small input.
+   5. **mm-opt** - represents a geometry optimization calculation using molecular mechanics. If the optimizer has not converged after ``nstep`` epochs, PQ writes a warning and ends normally. With :ref:`shake <shakeKey>` = ``on`` or ``mshake`` the constrained bonds keep their length and the forces are projected onto the constraints, so convergence uses the constrained forces (see ``examples/h2o_mm_opt_shake`` and ``examples/h2o_mm_opt_mshake``). The SHAKE projection uses ``shake-iter``, ``rattle-iter`` and :ref:`opt-rattle-timestep <optrattletimestepKey>`; for rigid molecules M-SHAKE is the direct choice. :ref:`distance-constraints <distanceConstraintsKey>` add their penalty energy and forces with the static force constant; ``dforce_constant_dt`` is not used (see ``examples/ar3_mm_opt_distance``). See ``examples/ar3_mm_opt`` for a small input.
 
    6. **mm-hessian** - represents a molecular mechanics Hessian calculation. By default, the geometry is optimized first and the Hessian is built at the optimized structure. Set ``optimize_before_hessian = false`` to calculate the Hessian directly at the input geometry.
 
@@ -175,6 +175,26 @@ With the ``random_seed`` keyword the user can provide a seed for all random even
 
 .. Danger::
     This keyword should be used only for reproducibility purposes.
+
+.. _ignoreRestartVersionMismatchKey:
+
+Ignore Restart Version Mismatch
+===============================
+
+.. admonition:: Key
+    :class: tip
+
+    ignore_restart_version_mismatch = {bool} -> false
+
+If the :ref:`restartFile` contains the version of PQ that wrote it (in its ``!META_DATA`` line), PQ compares it with its own version while reading the file:
+
+   1. **restart file older than PQ** - PQ prints a warning (to the log file and to stdout) asking the user to read the changelog and to make sure the restart file is still compatible.
+
+   2. **restart file newer than PQ** - the restart file was probably written by a newer version of PQ and PQ stops with an error.
+
+   3. **same version** or **no version information in the restart file** - nothing happens.
+
+Only ``major.minor.patch`` decides the order; the commit hash of a development build is ignored. With ``ignore_restart_version_mismatch = true`` neither the warning nor the error is raised. The version of the restart file is written to the setup section of the log file.
 
 .. _virialKey:
 
@@ -1628,13 +1648,23 @@ NonCoulombRadiusCutoff
 
     rnoncoulomb = {double} :math:`\mathrm{\mathring{A}}` -> :ref:`rcoulomb <radialCoulombCutoffKey>`
 
-With the ``rnoncoulomb`` keyword the user can specify the cutoff radius for non-coulomb interactions between water type molecules.
-
-.. Note::
-
-    This keyword is only considered if usage of an intermolecular water model is requested.
+With the ``rnoncoulomb`` keyword the user can specify the cutoff radius for non-coulomb interactions.
 
 .. centered:: *default value* = the value of :ref:`rcoulomb <radialCoulombCutoffKey>`
+
+.. _noncoulombRadiusWaterKey:
+
+NonCoulombRadiusCutoffWater
+===========================
+
+.. admonition:: Key
+    :class: tip
+
+    rnoncoulomb_water = {double} :math:`\mathrm{\mathring{A}}` -> :ref:`rnoncoulomb <noncoulombRadiusKey>`
+
+With the ``rnoncoulomb_water`` keyword the user can specify a dedicated cutoff radius for the non-coulomb interactions of the intermolecular :ref:`water models <waterModelKeys>` only. All other non-coulomb interactions keep using :ref:`rnoncoulomb <noncoulombRadiusKey>`.
+
+.. centered:: *default value* = the value of :ref:`rnoncoulomb <noncoulombRadiusKey>`
 
 .. _longrangecorrectionKeys:
 

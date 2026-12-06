@@ -30,7 +30,7 @@
 #include "bondConstraint.hpp"
 #include "distanceConstraint.hpp"
 #include "mShakeReference.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace physicalData
 {
@@ -97,6 +97,10 @@ namespace constraints
             physicalData::PhysicalData &,
             const Time &time
         );
+        void applyStaticDistanceConstraints(
+            const molsys::SimulationBox &simulationBox,
+            physicalData::PhysicalData  &physicalData
+        );
 
         /************************
          * standard add methods *
@@ -144,6 +148,12 @@ namespace constraints
 
         void _applyRattle();
         void _applyMRattle(molsys::SimulationBox &simulationBox);
+
+        void _applyDistanceConstraints(
+            const molsys::SimulationBox &simulationBox,
+            physicalData::PhysicalData  &physicalData,
+            const Time                  &timeInterval
+        );
     };
 
     inline void Constraints::setStartTime(const Time &startTime)

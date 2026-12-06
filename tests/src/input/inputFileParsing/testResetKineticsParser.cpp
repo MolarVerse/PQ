@@ -30,7 +30,7 @@
 #include "resetKineticsSettings.hpp"
 #include "testInputFileReader.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests parsing the "nscale" command
@@ -41,7 +41,7 @@ TEST_F(TestInputFileReader, testParseNScale)
 {
     ResetKineticsSettings           settings;
     input::ResetKineticsInputParser parser(settings);
-    const auto                      funcMap = parser.getKeywordFuncMap();
+    const auto                      funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("nscale"));
     const auto &parseFunc = funcMap.at("nscale");
 
@@ -69,7 +69,7 @@ TEST_F(TestInputFileReader, testParseFScale)
 {
     ResetKineticsSettings           settings;
     input::ResetKineticsInputParser parser(settings);
-    const auto                      funcMap = parser.getKeywordFuncMap();
+    const auto                      funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("fscale"));
     const auto &parseFunc = funcMap.at("fscale");
 
@@ -97,7 +97,7 @@ TEST_F(TestInputFileReader, testParseNReset)
 {
     ResetKineticsSettings           settings;
     input::ResetKineticsInputParser parser(settings);
-    const auto                      funcMap = parser.getKeywordFuncMap();
+    const auto                      funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("nreset"));
     const auto &parseFunc = funcMap.at("nreset");
 
@@ -125,7 +125,7 @@ TEST_F(TestInputFileReader, testParseFReset)
 {
     ResetKineticsSettings           settings;
     input::ResetKineticsInputParser parser(settings);
-    const auto                      funcMap = parser.getKeywordFuncMap();
+    const auto                      funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("freset"));
     const auto &parseFunc = funcMap.at("freset");
 
@@ -153,7 +153,7 @@ TEST_F(TestInputFileReader, testParseNResetAngular)
 {
     ResetKineticsSettings           settings;
     input::ResetKineticsInputParser parser(settings);
-    const auto                      funcMap = parser.getKeywordFuncMap();
+    const auto                      funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("nreset_angular"));
     const auto &parseFunc = funcMap.at("nreset_angular");
 
@@ -181,7 +181,7 @@ TEST_F(TestInputFileReader, testParseFResetAngular)
 {
     ResetKineticsSettings           settings;
     input::ResetKineticsInputParser parser(settings);
-    const auto                      funcMap = parser.getKeywordFuncMap();
+    const auto                      funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("freset_angular"));
     const auto &parseFunc = funcMap.at("freset_angular");
 
@@ -204,7 +204,7 @@ TEST_F(TestInputFileReader, testParseMomentumWarnThreshold)
 {
     ResetKineticsSettings           settings;
     input::ResetKineticsInputParser parser(settings);
-    const auto                      funcMap = parser.getKeywordFuncMap();
+    const auto                      funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("momentum_warn_threshold"));
     const auto &parseFunc = funcMap.at("momentum_warn_threshold");
 
