@@ -35,4 +35,7 @@ namespace cv
     {
     }
 
+    template class CollectiveVariable<Pos>;
+    template class CollectiveVariable<Angle>;
+
 }   // namespace cv

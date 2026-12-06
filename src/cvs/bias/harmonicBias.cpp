@@ -59,4 +59,7 @@ namespace cv
 
         return 0.5 * _forceConstant * delta * delta;
     }
+
+    template class HarmonicBias<Pos>;
+    template class HarmonicBias<Angle>;
 }   // namespace cv

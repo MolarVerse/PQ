@@ -164,7 +164,7 @@ namespace input::cv
         );
         try
         {
-            return std::stod(valueStr);
+            return utilities::stringToFiniteDouble(valueStr);
         }
         catch (const std::exception &)
         {

@@ -31,6 +31,7 @@
 #include <mstd/file.hpp>
 #include <stdexcept>
 #include <string>
+#include <unordered_map>
 
 #include "exceptions.hpp"
 #include "gmock/gmock.h"
@@ -379,4 +380,37 @@ TEST(TestStringUtilities, stringToFiniteDouble)
             str
         )
     );
+}
+
+/**
+ * @brief an unordered map is written as "key: value" pairs separated by commas
+ */
+TEST(TestStringUtilities, toStringOfAnUnorderedMap)
+{
+    const std::unordered_map<std::string, std::string> empty;
+    EXPECT_EQ(utilities::toString(empty), "");
+
+    const std::unordered_map<std::string, std::string> single{{"atoms", "1,2"}};
+    EXPECT_EQ(utilities::toString(single), "atoms: 1,2");
+
+    const std::unordered_map<std::string, double> number{{"k", 2.5}};
+    EXPECT_EQ(utilities::toString(number), "k: 2.5");
+}
+
+/**
+ * @brief the order of an unordered map is not defined: every pair appears once
+ * and the pairs are separated by ", "
+ */
+TEST(TestStringUtilities, toStringOfAnUnorderedMapWithSeveralPairs)
+{
+    const std::unordered_map<std::string, std::string> pairs{
+        {"first", "1"},
+        {"second", "2"}
+    };
+
+    const auto text = utilities::toString(pairs);
+
+    EXPECT_TRUE(
+        text == "first: 1, second: 2" || text == "second: 2, first: 1"
+    ) << text;
 }

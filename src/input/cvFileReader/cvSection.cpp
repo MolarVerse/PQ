@@ -36,6 +36,18 @@
 namespace input::cv
 {
     /**
+     * @brief Constructs the CV section.
+     *
+     * @param fileName The name of the file that is read.
+     * @param registry The manager that receives the parsed CV specifications.
+     */
+    CVSection::CVSection(std::string fileName, ::cv::CVSpecManager &registry)
+        : BeginEndSection<ExceptionType::CVFileError>(std::move(fileName)),
+          _registry(registry)
+    {
+    }
+
+    /**
      * @brief Returns the title of the CV section.
      *
      * @return The title of the section as a string.

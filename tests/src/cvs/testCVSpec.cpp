@@ -1,0 +1,233 @@
+/*****************************************************************************
+<GPL_HEADER>
+
+    PQ
+    Copyright (C) 2023-now  Jakob Gamper
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+<GPL_HEADER>
+******************************************************************************/
+
+#include <gtest/gtest.h>
+
+#include <vector>
+
+#include "cvs/bias/biasSpec.hpp"
+#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cv/cvUtils.hpp"
+#include "enums/cv.hpp"
+#include "strongTypes.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
+
+/**
+ * @brief the number of atoms of each CV type
+ */
+TEST(TestCVUtils, getNumberOfAtoms)
+{
+    EXPECT_EQ(cv::getNumberOfAtoms(CVType::Distance), 2);
+    EXPECT_EQ(cv::getNumberOfAtoms(CVType::Angle), 3);
+    EXPECT_EQ(cv::getNumberOfAtoms(CVType::Dihedral), 4);
+}
+
+/**
+ * @brief the CV types are found by their name, in any case
+ */
+TEST(TestCVEnums, cvTypeFromString)
+{
+    EXPECT_EQ(
+        CVTypeMeta::from_stringCaseInsensitive("distance"),
+        CVType::Distance
+    );
+    EXPECT_EQ(
+        CVTypeMeta::from_stringCaseInsensitive("DISTANCE"),
+        CVType::Distance
+    );
+    EXPECT_EQ(CVTypeMeta::from_stringCaseInsensitive("Angle"), CVType::Angle);
+    EXPECT_EQ(
+        CVTypeMeta::from_stringCaseInsensitive("dIhEdRaL"),
+        CVType::Dihedral
+    );
+
+    EXPECT_FALSE(CVTypeMeta::from_stringCaseInsensitive("").has_value());
+    EXPECT_FALSE(CVTypeMeta::from_stringCaseInsensitive("dist").has_value());
+    EXPECT_FALSE(
+        CVTypeMeta::from_stringCaseInsensitive("distances").has_value()
+    );
+    EXPECT_FALSE(
+        CVTypeMeta::from_stringCaseInsensitive("harmonic").has_value()
+    );
+}
+
+/**
+ * @brief the names of the CV types
+ */
+TEST(TestCVEnums, cvTypeToString)
+{
+    EXPECT_EQ(CVTypeMeta::toString(CVType::Distance), "Distance");
+    EXPECT_EQ(CVTypeMeta::toString(CVType::Angle), "Angle");
+    EXPECT_EQ(CVTypeMeta::toString(CVType::Dihedral), "Dihedral");
+}
+
+/**
+ * @brief the bias types are found by their name, in any case
+ */
+TEST(TestCVEnums, biasTypeFromString)
+{
+    EXPECT_EQ(
+        BiasTypeMeta::from_stringCaseInsensitive("harmonic"),
+        BiasType::Harmonic
+    );
+    EXPECT_EQ(
+        BiasTypeMeta::from_stringCaseInsensitive("HARMONIC"),
+        BiasType::Harmonic
+    );
+    EXPECT_EQ(
+        BiasTypeMeta::from_stringCaseInsensitive("Harmonic"),
+        BiasType::Harmonic
+    );
+
+    EXPECT_FALSE(BiasTypeMeta::from_stringCaseInsensitive("").has_value());
+    EXPECT_FALSE(
+        BiasTypeMeta::from_stringCaseInsensitive("distance").has_value()
+    );
+    EXPECT_FALSE(
+        BiasTypeMeta::from_stringCaseInsensitive("harmonics").has_value()
+    );
+}
+
+/**
+ * @brief the name of the bias type
+ */
+TEST(TestCVEnums, biasTypeToString)
+{
+    EXPECT_EQ(BiasTypeMeta::toString(BiasType::Harmonic), "Harmonic");
+}
+
+/**
+ * @brief an empty manager knows no CV
+ */
+TEST(TestCVSpecManager, emptyManager)
+{
+    const cv::CVSpecManager manager;
+
+    EXPECT_FALSE(manager.getCVSpec(CVLabel("any")).has_value());
+    EXPECT_FALSE(manager.getCVSpec(CVLabel("")).has_value());
+}
+
+/**
+ * @brief an added spec is found by its label with all its fields
+ */
+TEST(TestCVSpecManager, addAndGet)
+{
+    cv::CVSpecManager manager;
+
+    manager.addCVSpec(
+        cv::CVSpec{
+            .label       = CVLabel("bond"),
+            .type        = CVType::Distance,
+            .atomIndices = {AtomIndex{0}, AtomIndex{3}}
+        }
+    );
+
+    const auto spec = manager.getCVSpec(CVLabel("bond"));
+
+    ASSERT_TRUE(spec.has_value());
+    EXPECT_EQ(spec->label, CVLabel("bond"));
+    EXPECT_EQ(spec->type, CVType::Distance);
+    ASSERT_EQ(spec->atomIndices.size(), 2);
+    EXPECT_EQ(spec->atomIndices[0], AtomIndex{0});
+    EXPECT_EQ(spec->atomIndices[1], AtomIndex{3});
+}
+
+/**
+ * @brief several specs are kept apart by their labels, which are case
+ * sensitive
+ */
+TEST(TestCVSpecManager, severalSpecs)
+{
+    cv::CVSpecManager manager;
+
+    manager.addCVSpec(
+        {.label       = CVLabel("a"),
+         .type        = CVType::Distance,
+         .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+    );
+    manager.addCVSpec(
+        {.label       = CVLabel("b"),
+         .type        = CVType::Angle,
+         .atomIndices = {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}}}
+    );
+    manager.addCVSpec(
+        {.label = CVLabel("A"),
+         .type  = CVType::Dihedral,
+         .atomIndices =
+             {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}}}
+    );
+
+    EXPECT_EQ(manager.getCVSpec(CVLabel("a"))->type, CVType::Distance);
+    EXPECT_EQ(manager.getCVSpec(CVLabel("b"))->type, CVType::Angle);
+    EXPECT_EQ(manager.getCVSpec(CVLabel("A"))->type, CVType::Dihedral);
+    EXPECT_EQ(manager.getCVSpec(CVLabel("A"))->atomIndices.size(), 4);
+    EXPECT_FALSE(manager.getCVSpec(CVLabel("c")).has_value());
+}
+
+/**
+ * @brief a spec with an already known label replaces the old one
+ */
+TEST(TestCVSpecManager, addReplacesTheSpecOfTheSameLabel)
+{
+    cv::CVSpecManager manager;
+
+    manager.addCVSpec(
+        {.label       = CVLabel("x"),
+         .type        = CVType::Distance,
+         .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+    );
+    manager.addCVSpec(
+        {.label       = CVLabel("x"),
+         .type        = CVType::Angle,
+         .atomIndices = {AtomIndex{4}, AtomIndex{5}, AtomIndex{6}}}
+    );
+
+    const auto spec = manager.getCVSpec(CVLabel("x"));
+
+    ASSERT_TRUE(spec.has_value());
+    EXPECT_EQ(spec->type, CVType::Angle);
+    EXPECT_EQ(spec->atomIndices.size(), 3);
+}
+
+/**
+ * @brief the bias spec manager takes specs of every value type
+ */
+TEST(TestBiasSpecManager, addAcceptsEveryAlternative)
+{
+    cv::BiasSpecManager manager;
+
+    EXPECT_NO_THROW(manager.add(
+        cv::HarmonicSpec<Distance>{
+            .cv     = CVLabel("bond"),
+            .target = 1.5 * angstrom,
+            .k      = 10.0 * kcal_per_mol / (angstrom * angstrom)
+        }
+    ));
+    EXPECT_NO_THROW(manager.add(
+        cv::HarmonicSpec<Angle>{
+            .cv     = CVLabel("bend"),
+            .target = 100.0 * deg,
+            .k      = 10.0 * kcal_per_mol / (rad * rad)
+        }
+    ));
+}

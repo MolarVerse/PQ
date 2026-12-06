@@ -13,6 +13,7 @@ target_include_directories(cvFileReader
 
 target_link_libraries(cvFileReader
     PUBLIC
+    commonInput
     settings
     cvs
 )

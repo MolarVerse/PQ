@@ -1,0 +1,1 @@
+- Add unit tests for the collective variable framework (distance, angle and dihedral CVs with forces checked against numerical gradients, the harmonic bias, the CV and bias factory, the spec managers, the CV file reader and its sections, the atom selection parser, `angleDifference` and `toString` of an unordered map).
