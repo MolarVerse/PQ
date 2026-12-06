@@ -22,7 +22,11 @@
 
 #include <gtest/gtest.h>
 
+#include "enums/integrator.hpp"
+#include "exceptions.hpp"
 #include "generalSettings.hpp"
+#include "referenceSettings.hpp"
+#include "throwWithMessage.hpp"
 
 TEST(TestSettings, stringJobtypeTest)
 {
@@ -252,4 +256,91 @@ TEST(TestSettings, isRingPolymerMDActivatedTest)
 
     generalSettings.set_jobTypeByUser(MM_OPT);
     EXPECT_EQ(isRingPolymerMDActivated(generalSettings.get_jobType()), false);
+}
+
+TEST(TestGeneralSettingsFinalize, jobTypeMustBeSpecified)
+{
+    GeneralSettings   generalSettings;
+    ReferenceSettings referenceSettings;
+
+    ASSERT_THROW_MSG(
+        generalSettings.finalize(referenceSettings),
+        exc::InputFileException,
+        "JobType must be specified in the input file."
+    );
+}
+
+TEST(TestGeneralSettingsFinalize, mdJobTypeDefaultsToVelocityVerlet)
+{
+    for (const auto jobType :
+         {JobType::MM_MD,
+          JobType::QM_MD,
+          JobType::QMMM_MD,
+          JobType::RING_POLYMER_QM_MD})
+    {
+        GeneralSettings   generalSettings;
+        ReferenceSettings referenceSettings;
+        generalSettings.set_jobTypeByUser(jobType);
+
+        EXPECT_NO_THROW(generalSettings.finalize(referenceSettings));
+        EXPECT_EQ(
+            generalSettings.get_integrator(),
+            IntegratorType::VELOCITY_VERLET
+        );
+        EXPECT_TRUE(referenceSettings.get_referenceFileNames().contains(
+            ReferenceFiles::VELOCITY_VERLET_FILE
+        ));
+    }
+}
+
+TEST(TestGeneralSettingsFinalize, mdJobTypeWithExplicitVelocityVerlet)
+{
+    GeneralSettings   generalSettings;
+    ReferenceSettings referenceSettings;
+    generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    generalSettings.set_integratorByUser(IntegratorType::VELOCITY_VERLET);
+
+    EXPECT_NO_THROW(generalSettings.finalize(referenceSettings));
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().contains(
+        ReferenceFiles::VELOCITY_VERLET_FILE
+    ));
+}
+
+TEST(TestGeneralSettingsFinalize, mdJobTypeRejectsNoneIntegrator)
+{
+    GeneralSettings   generalSettings;
+    ReferenceSettings referenceSettings;
+    generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    generalSettings.set_integratorByUser(IntegratorType::NONE);
+
+    ASSERT_THROW_MSG(
+        generalSettings.finalize(referenceSettings),
+        exc::InputFileException,
+        "Integrator type 'NONE' is not allowed for MD job types."
+    );
+}
+
+TEST(TestGeneralSettingsFinalize, nonMDJobTypeSetsIntegratorToNone)
+{
+    GeneralSettings   generalSettings;
+    ReferenceSettings referenceSettings;
+    generalSettings.set_jobTypeByUser(JobType::MM_OPT);
+
+    EXPECT_NO_THROW(generalSettings.finalize(referenceSettings));
+    EXPECT_EQ(generalSettings.get_integrator(), IntegratorType::NONE);
+    EXPECT_TRUE(referenceSettings.get_referenceFileNames().empty());
+}
+
+TEST(TestGeneralSettingsFinalize, nonMDJobTypeRejectsUserIntegrator)
+{
+    GeneralSettings   generalSettings;
+    ReferenceSettings referenceSettings;
+    generalSettings.set_jobTypeByUser(JobType::MM_OPT);
+    generalSettings.set_integratorByUser(IntegratorType::VELOCITY_VERLET);
+
+    ASSERT_THROW_MSG(
+        generalSettings.finalize(referenceSettings),
+        exc::InputFileException,
+        "Integrator type should not be specified for non-MD job types."
+    );
 }

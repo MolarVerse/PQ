@@ -219,13 +219,6 @@ TEST_F(TestInputFileReader, testAllKeywordsAcceptValidValue)
     // check and is skipped here.
     const std::vector<std::string> keywordsToSkip = {"guff_path"};
 
-    // the "integrator" key refuses to parse unless the current job type is
-    // an MD job type (IntegratorInputParser::addIntegratorKey). Pin it
-    // explicitly so this test does not depend on whatever job type a
-    // previously run test left behind in the shared, static
-    // GeneralSettings state.
-    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
-
     for (size_t i = 0; i < keywordsRef.size(); ++i)
     {
         const std::string &keyword = keywordsRef[i];
