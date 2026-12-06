@@ -26,7 +26,6 @@ implementation changes are documented in
 
 ### Changes
 
-- The first column of the `.en` header is now named `STEP[-]` instead of `SIMULATION-TIME[step]`, because it holds the step number; the data is unchanged.
 - the check for already existing output files now runs when the input is processed, before the setup starts, and covers exactly the files the job writes; output files are created when the first data is written
 - Write the restart file with every digit (positions, velocities, forces and the Nose-Hoover chain state with the fewest digits that read back as the same number), so a run continued from a restart file is no longer perturbed by rounding; the file is about 15% larger.
 - A `start_temp` given without `temp` or `end_temp` now fails with a clear error message.
@@ -34,12 +33,11 @@ implementation changes are documented in
 ### Bug Fixes
 
 - Fix the `amyloid-classical` example, which blew up after a few steps because its water molecules had no intramolecular terms; they are now kept rigid with M-SHAKE (new `mshake.top`).
-- The `energy` of the extxyz trajectory (`traj_format = extxyz`) is now the potential energy, as ASE and NEP expect; it included the kinetic energy before (#1215).
 - Fix the `full_anisotropic` manostat with a start box of 90° angles: the box now becomes a triclinic box that can change its angles (QM-MD, RP-QM-MD) instead of growing without bound in MM runs; MM-MD, which has no triclinic boxes yet, refuses `full_anisotropic` with an error.
 - Fix partner atom 1 marked as `-1` in the intra non-bonded file losing its 1-4 scaling (#1255).
 - Fix the `.log` file missing the time step, the starting step count and the number of steps (the maximum number of optimization steps for optimizer jobs); they are now written to the setup section, together with the job type of the engine.
 - The `mm-hessian` pre-optimization now writes its converged final step, so the last `.rst` is the geometry of the Hessian (#1336).
-- `mm-opt` now runs with the default `exponential-decay` learning rate, prints a warning and exits with code 0 when it does not converge within `nstep`, and stops with an error when SHAKE or distance constraints are on, as it never applied them (#1263, #1300).
+- `mm-opt` now runs with the default `exponential-decay` learning rate, prints a warning and exits with code 0 when it does not converge within `nstep`, and stops with an error when distance constraints are on, as it never applied them (#1263, #1300).
 - `mm-opt` now writes its converged final step, so the last `.rst` is the optimized geometry (#1338).
 - Fix the setup log line "Number of M-SHAKE molecules", which printed the number of M-SHAKE bonds (9 for 3 waters). The log now also lists the M-SHAKE bonds.
 - The progress bar is shown only when stdout is a terminal; redirected output no longer fills with backspaces (#1291).
@@ -50,7 +48,7 @@ implementation changes are documented in
 - Fix ring polymer MD with a fixed `random_seed`: all beads started with identical velocities; every bead now gets its own Maxwell-Boltzmann velocities and the run stays reproducible for a given seed.
 - Fix the setup section of the `.log` file, which always showed `0` for the SHAKE and RATTLE tolerances and maximum numbers of iterations instead of the values in use.
 - A start file without atoms is refused with `Start file "..." contains no atoms` for every job type. Before, `mm-opt` crashed with a segmentation fault, the Nose-Hoover chain wrote NaN into the restart file, and the thermostats stopped with a misleading message about a zero-temperature system.
-- Fix the setup section of the `.log` file: temperatures were printed with a doubled unit (`300 K K`), and the Langevin friction was printed in the wrong unit (internal 1/s labelled as 1/ps).
+- Fix the Langevin friction in the setup section of the `.log` file: it was printed in the wrong unit (internal 1/s labelled as 1/ps).
 - The box in the header of every frame of the `.xyz`, `.vel`, `.force` and `.chrg` trajectory files (also for ring polymer runs) is written with full precision instead of 6 significant digits, so box fluctuations of NPT runs are no longer rounded to 1e-4 Angstrom.
 - MD now warns when all start velocities are zero, `init_velocities` is off and `start_temp` is above 0 K (#1261).
 
@@ -79,7 +77,6 @@ implementation changes are documented in
 
 - The restart files (also for ring polymer MD) are written to a temporary file and then renamed, so a crash or kill while writing no longer leaves a broken restart file.
 - `inner_region_center` selections using the selection grammar (e.g. `resname SOL`) no longer depend on the position of `start_file`/`moldescriptor_file` in the input file; they are resolved after the whole input file has been read.
-- Fix undefined behaviour when the input file parsers are destroyed: the base class InputFileParser had no virtual destructor but the parsers are owned through a pointer to it (valgrind: mismatched new/delete size).
 - `cmake --install` now also installs `libconfig_headers.so`, so an installed `PQ` starts without a missing-library error.
 - Fix the `malondialdehyde_tm-rpmd` example, which referred to the removed Turbomole script `turbomole_rimp2` instead of `turbomole_ricc2`.
 - Turbomole drivers now stop with an error when no SCF energy is found, instead of passing an empty energy to PQ.

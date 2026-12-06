@@ -41,6 +41,8 @@ in `CHANGELOG.md`.
 - `pq_python::select` checks every Python C-API result and throws `InputFileException` with the failed step and the Python exception; the helpers live in `pq_python::error` (`pythonError.hpp`, `testPythonError`), and `testSelection` blocks PQAnalysis and `lark` with an import hook (#1334).
 - Fix the build of release branches: the version taken from a branch `release/vX.Y.Z` is `vX.Y.Z+<hash>` like every other version, `SemVer` does not parse `vX.Y.Z-<hash>`; `testPQGitVersion` checks the version of a release branch, of another branch and of a detached checkout.
 - `SimulationBoxSetup::writeSetupInfo` warns on all-zero start velocities only for non-ring-polymer MD with `init_velocities = false` and a start temperature above 0 K (#1261).
+- The `energy` of the extxyz trajectory (`traj_format = extxyz`) is now the potential energy, as ASE and NEP expect; it included the kinetic energy before (#1215).
+- Fix the setup section of the `.log` file: temperatures were printed with a doubled unit (`300 K K`), which came with the unit types of this release.
 
 ### Performance
 
@@ -151,6 +153,7 @@ in `CHANGELOG.md`.
 - add short macros for getter and setters in `QMSettings` 
 - finish adding short macros for getter and setters in all settings classes
 - introduce unitful PQ
+- The first column of the `.en` header is now named `STEP[-]` instead of `SIMULATION-TIME[step]`, because it holds the step number; the data is unchanged.
 
 ### Documentation
 
@@ -159,6 +162,10 @@ in `CHANGELOG.md`.
 - Drop the outdated second CI table from `AGENTS.md` and stop saying the release check waits for LINT; it only waits for BUILD.
 
 ## [v1.1.0](https://github.com/MolarVerse/PQ/releases/tag/v1.1.0) - 2026-11-14
+
+### Bug Fixes
+
+- Fix undefined behaviour when the input file parsers are destroyed: the base class InputFileParser had no virtual destructor but the parsers are owned through a pointer to it (valgrind: mismatched new/delete size).
 
 ### Build
 
