@@ -137,7 +137,7 @@ namespace input::parameterFile
         logOutput.writeRead("Parameter File", fileName);
 
         ParameterFileReader parameterFileReader(
-            filename,
+            fileName,
             settings.potentialSettings,
             forceFieldNonCoulomb,
             forceField

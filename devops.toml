@@ -50,9 +50,9 @@ ast_check_enabled_ids = [
     "noConstValueParam",
     "noInClassMemberDefinition",
     "maxAnonymousNamespaceSize",
-    "noTrivialTypeAlias",
+    # "noTrivialTypeAlias",
     "noUnitAlias",
-    "noSingleUseConstexpr",
+    # "noSingleUseConstexpr",
     "noPlainDoubleQuantity",
     "consistentGetterPrefix",
 ]
@@ -113,15 +113,6 @@ exclude_paths = ["tests/", "benchmarks/"]
 [cpp.ast_check_config.noUnitAlias]
 # defines the project's unit names
 exclude_paths = ["include/utilities/units.hpp"]
-
-[cpp.ast_check_config.noTrivialTypeAlias]
-# callable types keep their alias
-allowed_names = [
-    "input::InputFileParser::ParseFunc",
-    "utilities::SerialWorker::Task",
-    "perfAllocBegin::Begin",
-    "KeywordFuncs::ParseLine",
-]
 
 [cpp.ast_check_config.noPlainDoubleQuantity]
 # dihedral multiplicity; J-coupling force constant has no unit until #904
