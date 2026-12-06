@@ -22,6 +22,7 @@
 
 #include <gtest/gtest.h>
 
+#include <cmath>
 #include <limits>
 
 #include "mathUtilities.hpp"
@@ -169,4 +170,67 @@ TEST(TestMathUtilities, isZeroQuantity)
     EXPECT_FALSE(
         utilities::isZero(mstd::units::point<K>(300.0).quantity_from_zero())
     );
+}
+
+/**
+ * @brief angleDifference(A, B) is B - A: the angle that has to be added to A
+ * to get B
+ */
+TEST(TestMathUtilities, angleDifference)
+{
+    const auto difference = [](double angleA, double angleB, bool wrap)
+    {
+        return utilities::angleDifference(angleA * rad, angleB * rad, wrap)
+            .numerical_value_in(rad);
+    };
+
+    EXPECT_DOUBLE_EQ(difference(0.25, 1.0, true), 0.75);
+    EXPECT_DOUBLE_EQ(difference(1.0, 0.25, true), -0.75);
+    EXPECT_DOUBLE_EQ(difference(2.0, 2.0, true), 0.0);
+    EXPECT_DOUBLE_EQ(difference(-1.0, 1.0, true), 2.0);
+}
+
+/**
+ * @brief with wrapping the difference is mapped to [-pi, pi], without it is
+ * the plain difference
+ */
+TEST(TestMathUtilities, angleDifferenceWrap)
+{
+    const auto difference = [](double angleA, double angleB, bool wrap)
+    {
+        return utilities::angleDifference(angleA * rad, angleB * rad, wrap)
+            .numerical_value_in(rad);
+    };
+
+    // from 170 degrees to -170 degrees is 20 degrees forward
+    const auto tenDegrees = 10.0 * M_PI / 180.0;
+    EXPECT_NEAR(
+        difference(M_PI - tenDegrees, -M_PI + tenDegrees, true),
+        2.0 * tenDegrees,
+        1e-12
+    );
+    EXPECT_NEAR(
+        difference(-M_PI + tenDegrees, M_PI - tenDegrees, true),
+        -2.0 * tenDegrees,
+        1e-12
+    );
+    EXPECT_NEAR(
+        difference(M_PI - tenDegrees, -M_PI + tenDegrees, false),
+        -2.0 * M_PI + (2.0 * tenDegrees),
+        1e-12
+    );
+
+    // several turns are removed
+    EXPECT_NEAR(difference(0.0, 7.0 * M_PI / 2.0, true), -M_PI / 2.0, 1e-12);
+    EXPECT_NEAR(difference(0.0, -7.0 * M_PI / 2.0, true), M_PI / 2.0, 1e-12);
+    EXPECT_NEAR(difference(0.0, 7.0 * M_PI / 2.0, false), 7.0 * M_PI / 2.0, 1e-12);
+
+    // the result stays inside the interval
+    for (double angleB = -10.0; angleB <= 10.0; angleB += 0.37)
+    {
+        const auto wrapped = difference(0.3, angleB, true);
+
+        EXPECT_LE(wrapped, M_PI + 1e-12);
+        EXPECT_GE(wrapped, -M_PI - 1e-12);
+    }
 }
