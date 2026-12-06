@@ -230,7 +230,7 @@ TEST_F(TestSetup, setupOutputFilesMDPathZarrReplacesTrajectoryFiles)
     const std::string store = std::string(PREFIX) + ".traj.zarr";
     std::filesystem::remove_all(store);
 
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_trajFormatByUser(TrajectoryFormat::ZARR);
     _settings->timings.set_numberOfStepsByUser(100U);

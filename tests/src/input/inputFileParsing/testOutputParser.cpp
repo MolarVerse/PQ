@@ -337,7 +337,7 @@ TEST_F(TestInputFileReader, testZarrTrajFileName)
 {
     OutputFileSettings       outputFileSettings;
     input::OutputInputParser parser(outputFileSettings);
-    const auto               funcMap = parser.getKeywordFuncMap();
+    const auto               funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("zarr_traj_file"));
 
     const auto &parseFunc = funcMap.at("zarr_traj_file");
@@ -383,7 +383,7 @@ TEST_F(TestInputFileReader, testTrajectoryFormat)
     OutputFileSettings       zarrSettings;
     input::OutputInputParser zarrParser(zarrSettings);
     lineElements = {"traj_format", "=", "zarr"};
-    zarrParser.getKeywordFuncMap().at("traj_format")(lineElements, 0);
+    keywordFuncs(zarrParser).at("traj_format")(lineElements, 0);
     EXPECT_EQ(zarrSettings.get_trajFormat(), TrajectoryFormat::ZARR);
 }
 
