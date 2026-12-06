@@ -42,7 +42,7 @@ namespace cv
     /**
      * @brief build one CV from its spec
      *
-     * @details resolves the 1-based global atom indices against the box,
+     * @details resolves the global atom indices against the box,
      * checks the atom count of the CV type and constructs the CV. The CV
      * keeps references to the box's atoms, so it must only be used together
      * with exactly this box (SimulationBox::copy creates new atoms).

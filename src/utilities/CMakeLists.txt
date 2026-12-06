@@ -58,6 +58,16 @@ target_include_directories(interrupt
     ${PROJECT_SOURCE_DIR}/include/utilities
 )
 
+if(BUILD_WITH_PYTHON_BINDINGS)
+    add_definitions(-DPYTHON_ENABLED)
+
+    target_link_libraries(interrupt
+        PUBLIC
+        pq_python
+    )
+endif()
+
+
 if(BUILD_WITH_PYBIND11)
     target_link_libraries(interrupt
         PRIVATE

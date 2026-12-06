@@ -93,11 +93,12 @@ namespace cv
      * simply -dEdCV, since dCV/dR does not depend on any particular bias
      * functional form.
      *
-     * @param box
-     * @param dEdCV
+     * @param simulationBox The simulation box containing the system.
+     * @param dEdCV The derivative of the bias energy with respect to the
+     * collective variable (dEBias/dPhi).
      */
     void DihedralCV::applyBiasForce(
-        const molsys::SimulationBox &box,
+        const molsys::SimulationBox &simulationBox,
         const AngleForce            &dEdCV
     ) const
     {
@@ -110,9 +111,9 @@ namespace cv
         auto dPosition23 = position2 - position3;
         auto dPosition43 = position4 - position3;
 
-        box.applyPBC(dPosition12);
-        box.applyPBC(dPosition23);
-        box.applyPBC(dPosition43);
+        simulationBox.applyPBC(dPosition12);
+        simulationBox.applyPBC(dPosition23);
+        simulationBox.applyPBC(dPosition43);
 
         const auto crossPosition123 = cross(dPosition12, dPosition23);
         const auto crossPosition432 = cross(dPosition43, dPosition23);

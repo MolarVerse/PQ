@@ -44,7 +44,7 @@ namespace cv
     namespace
     {
         /**
-         * @brief resolve 1-based global atom indices to atoms of the box
+         * @brief resolve global atom indices to atoms of the box
          *
          * @details SimulationBox keeps one flat atom list in global order
          * (the molecules hold consecutive slices of it), so this is a plain
@@ -53,10 +53,10 @@ namespace cv
          */
         std::vector<molsys::Atom *> resolveAtoms(
             const CVSpec                &spec,
-            const molsys::SimulationBox &box
+            const molsys::SimulationBox &simulationBox
         )
         {
-            const auto &atoms = box.getAtoms();
+            const auto &atoms = simulationBox.getAtoms();
 
             std::vector<molsys::Atom *> resolved;
             resolved.reserve(spec.atomIndices.size());
@@ -119,12 +119,12 @@ namespace cv
      * the CVSpec
      *
      * @param spec The specification of the collective variable
-     * @param box The simulation box containing the atoms
+     * @param simulationBox The simulation box containing the atoms
      * @return An instance of AnyCV representing the created collective variable
      */
-    AnyCV makeCV(const CVSpec &spec, const molsys::SimulationBox &box)
+    AnyCV makeCV(const CVSpec &spec, const molsys::SimulationBox &simulationBox)
     {
-        const auto atoms = resolveAtoms(spec, box);
+        const auto atoms = resolveAtoms(spec, simulationBox);
 
         // the only switch on CVType; no default so that -Wswitch flags a
         // new enumerator
@@ -146,13 +146,13 @@ namespace cv
      * specifications
      *
      * @param specs A span of CV specifications to be created
-     * @param box The simulation box containing the atoms
+     * @param simulationBox The simulation box containing the atoms
      * @return A registry mapping CV labels to their corresponding AnyCV
      * instances
      */
     CVRegistry makeCVs(
         std::span<const CVSpec>      specs,
-        const molsys::SimulationBox &box
+        const molsys::SimulationBox &simulationBox
     )
     {
         CVRegistry cvs;
@@ -160,7 +160,8 @@ namespace cv
 
         for (const auto &spec : specs)
         {
-            const auto inserted = cvs.emplace(spec.label, makeCV(spec, box));
+            const auto inserted =
+                cvs.emplace(spec.label, makeCV(spec, simulationBox));
 
             if (!inserted.second)
             {
