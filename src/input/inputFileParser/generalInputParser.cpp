@@ -27,7 +27,6 @@
 
 #include "enums/general.hpp"
 #include "generalSettings.hpp"
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "keyValidatorBase.hpp"
@@ -41,18 +40,42 @@ namespace input
      * @brief Construct a new Input File Parser General:: Input File Parser
      * General object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) jobtype "<string>"
+     * @details following keywords are registered: 1) jobtype "<string>"
      * (required)
      *
      */
     GeneralInputParser::GeneralInputParser(GeneralSettings &generalSettings)
         : _generalSettings(generalSettings)
     {
+        addIgnoreRestartVersionMismatchKey();
         addJobTypeKey();
         addDimensionalityKey();
         addFloatingPointTypeKey();
         addRandomSeedKey();
+    }
+
+    /**
+     * @brief Adds the ignore_restart_version_mismatch key to the input parser
+     *
+     * @details This key allows the user to specify whether to ignore restart
+     * version mismatches. The value should be a boolean (true or false).
+     */
+    void GeneralInputParser::addIgnoreRestartVersionMismatchKey()
+    {
+        const auto metaData = KeyMetadata{
+            .name  = "ignore_restart_version_mismatch",
+            .title = "Ignore Restart Version Mismatch",
+            .description =
+                "Specifies whether to ignore restart version mismatches",
+            .errorMessage = "Invalid value for ignore_restart_version_mismatch"
+        };
+
+        const auto setValue = [this](bool value)
+        { _generalSettings->set_ignoreRestartVersionMismatchByUser(value); };
+
+        getRegistry().registerKey(
+            KeyRegistry<bool>{.metadata = metaData, .onSet = setValue}
+        );
     }
 
     /**
@@ -76,13 +99,11 @@ namespace input
         };
 
         const auto setValue = [this](JobType jobType)
-        { _generalSettings->setJobtypeByUser(jobType); };
+        { _generalSettings->set_jobTypeByUser(jobType); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<JobType>{.metadata = metaData, .onSet = setValue}
         );
-
-        addKeyword(metaData.name, adapt(key), true);
     }
 
     void GeneralInputParser::addDimensionalityKey()
@@ -122,15 +143,13 @@ namespace input
             // even be used wrong -- key will be removed with version 2.0.0
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<size_t>{
                 .metadata     = metaData,
                 .customParser = customParser,
                 .onSet        = setValue
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void GeneralInputParser::addFloatingPointTypeKey()
@@ -145,13 +164,11 @@ namespace input
         };
 
         const auto setValue = [this](FPType value)
-        { _generalSettings->setFloatingPointTypeByUser(value); };
+        { _generalSettings->set_floatingPointTypeByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<FPType>{.metadata = metaData, .onSet = setValue}
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     void GeneralInputParser::addRandomSeedKey()
@@ -163,22 +180,20 @@ namespace input
         };
 
         const auto setValue = [this](std::uint_fast32_t value)
-        { _generalSettings->setRandomSeedByUser(value); };
+        { _generalSettings->set_randomSeedByUser(value); };
 
         const auto validator = RangeValidator<std::uint_fast32_t>{
             0,
             std::numeric_limits<std::uint32_t>::max()
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<std::uint_fast32_t>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(validator)},
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
 }   // namespace input

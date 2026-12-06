@@ -23,11 +23,10 @@
 #ifndef INPUT__TOPOLOGY_FILE_READER__TOPOLOGY_READER_HPP
 #define INPUT__TOPOLOGY_FILE_READER__TOPOLOGY_READER_HPP
 
-#include <fstream>
-#include <memory>
+#include <mstd/types.hpp>
 #include <string>
-#include <string_view>
-#include <vector>
+
+#include "input/common/beginEndReader.hpp"
 
 struct Settings;
 
@@ -36,15 +35,32 @@ namespace out
     class LogOutput;
 }   // namespace out
 
+namespace molsys
+{
+    class SimulationBox;
+}   // namespace molsys
+
+namespace ff
+{
+    class ForceField;
+}   // namespace ff
+
+namespace constraints
+{
+    class Constraints;
+}   // namespace constraints
+
 namespace input::topology
 {
     class TopologySection;
     struct TopologyProcessData;
 
     void readTopologyFile(
-        const Settings      &settings,
-        TopologyProcessData &processData,
-        out::LogOutput      &logOutput
+        const Settings           &settings,
+        molsys::SimulationBox    &simulationBox,
+        ff::ForceField           *forceField,
+        constraints::Constraints *constraints,
+        out::LogOutput           &logOutput
     );
 
     [[nodiscard]] bool isNeeded(const Settings &settings);
@@ -55,24 +71,20 @@ namespace input::topology
      * @brief reads topology file and sets settings
      *
      */
-    class TopologyReader
+    class TopologyReader : public BeginEndReader<ExceptionType::TopologyError>
     {
        private:
-        std::string   _fileName;
-        std::ifstream _fp;
-
-        std::vector<std::unique_ptr<TopologySection>> _topologySections;
+        mstd::Ref<molsys::SimulationBox> _simBox;
 
        public:
-        explicit TopologyReader(const std::string &filename);
-
-        void read(TopologyProcessData &processData);
-
-        [[nodiscard]] TopologySection *determineSection(
-            const std::vector<std::string> &
+        explicit TopologyReader(
+            const std::string        &filename,
+            molsys::SimulationBox    &simulationBox,
+            ff::ForceField           *forceField,
+            constraints::Constraints *constraints
         );
 
-        void setFilename(const std::string_view &filename);
+        void read();
     };
 
 }   // namespace input::topology

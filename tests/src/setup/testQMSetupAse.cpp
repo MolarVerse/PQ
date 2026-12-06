@@ -255,7 +255,7 @@ class FENNIXCalculator:
     _settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
     _settings.fennolSettings.set_fennolModelPathByUser("model.fnx");
     _settings.fennolSettings.set_useGPUPreprocessingByUser(false);
-    _settings.generalSettings.setFloatingPointTypeByUser(FPType::DOUBLE);
+    _settings.generalSettings.set_floatingPointTypeByUser(FPType::DOUBLE);
 
     ASSERT_NO_THROW({
         QM::AseFennolRunner runner(
@@ -326,7 +326,7 @@ class MACECalculator:
     modules["mace"]             = maceModule;
     modules["mace.calculators"] = calculatorsModule;
 
-    _settings.generalSettings.setFloatingPointTypeByUser(FPType::DOUBLE);
+    _settings.generalSettings.set_floatingPointTypeByUser(FPType::DOUBLE);
     _settings.qmSettings.set_useDispersionCorrByUser(true);
     _settings.maceSettings.set_maceModeByUser(MaceMode::ACCURATE);
     _settings.maceSettings.set_maceModelPathByUser("model.model");

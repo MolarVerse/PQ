@@ -63,7 +63,7 @@ TEST_F(TestBoxSection, testNumberOfArguments)
 
 TEST_F(TestBoxSection, testProcess)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::QM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
 
     EXPECT_EQ(_wasBoxSetViaStartFile(), false);
 
@@ -138,7 +138,7 @@ TEST_F(TestBoxSection, testProcess)
 
 TEST_F(TestBoxSection, testFullAnisotropicManostatNeedsABoxThatCanShear)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::QM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
     _settings.manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
     _settings.manostatSettings.set_isotropyByUser(Isotropy::FULL_ANISOTROPIC);
 
@@ -165,7 +165,7 @@ TEST_F(TestBoxSection, testFullAnisotropicManostatNeedsABoxThatCanShear)
 
 TEST_F(TestBoxSection, testOtherManostatSettingsKeepAnOrthorhombicBox)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::QM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
     size_t                   lineNumber = 0;
     std::vector<std::string> line       = {"box", "1.0", "2.0", "3.0"};
 
@@ -184,7 +184,7 @@ TEST_F(TestBoxSection, testOtherManostatSettingsKeepAnOrthorhombicBox)
 
 TEST_F(TestBoxSection, testTriclinicBoxMayChangeItsAnglesOnlyForFullAnisotropy)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::QM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
     size_t                   lineNumber = 0;
     std::vector<std::string> line       = {"box", "1.0", "2.0", "3.0"};
     line.insert(line.end(), {"75", "80", "70"});
@@ -203,7 +203,7 @@ TEST_F(TestBoxSection, testTriclinicBoxMayChangeItsAnglesOnlyForFullAnisotropy)
 
 TEST_F(TestBoxSection, testMMMDRefusesATriclinicBox)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     size_t                   lineNumber = 0;
     std::vector<std::string> line       = {"box", "1.0", "2.0", "3.0"};
@@ -223,7 +223,7 @@ TEST_F(TestBoxSection, testMMMDRefusesATriclinicBox)
 
 TEST_F(TestBoxSection, testMMMDRefusesFullAnisotropicManostatForAnOrthogonalBox)
 {
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
     _settings.manostatSettings.set_isotropyByUser(Isotropy::FULL_ANISOTROPIC);
 

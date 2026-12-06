@@ -52,7 +52,7 @@ inline void TestQMSetupAse::SetUp()
     // Remove any existing default log file to ensure a clean test
     // environment
     const auto _ = std::remove("default.log");
-    _settings.generalSettings.setJobtypeByUser(JobType::QM);
+    _settings.generalSettings.set_jobTypeByUser(JobType::QM);
     _settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     _settings.timings.set_numberOfStepsByUser(100U);
     _engine  = std::make_unique<engine::QMMDEngine>(_settings);

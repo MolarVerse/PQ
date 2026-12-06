@@ -63,6 +63,9 @@ void PotentialSettings::finalize(JobType jobType)
 
     if (!_nonCoulombRadiusCutoff.isSetByUser())
         _nonCoulombRadiusCutoff.setBySystem(get_coulombRadiusCutoff());
+
+    if (!_nonCoulombRadiusCutoffWater.isSetByUser())
+        _nonCoulombRadiusCutoffWater.setBySystem(_nonCoulombRadiusCutoff.get());
 }
 
 /**

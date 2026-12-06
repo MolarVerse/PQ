@@ -131,6 +131,8 @@ jobs:
     permissions:
       contents: read
       actions: read
+    outputs:
+      version: ${{ steps.release.outputs.version }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
 
@@ -218,3 +220,10 @@ jobs:
         run: |
           gh auth setup-git
           python3 scripts/publish_release.py "$GITHUB_REPOSITORY" "$VERSION"
+
+  zenodo:
+    needs: publish-release
+    uses: ./.github/workflows/zenodo.yml
+    with:
+      version: ${{ needs.publish-release.outputs.version }}
+    secrets: inherit

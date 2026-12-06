@@ -14,6 +14,7 @@ foreach(source_file ${source_files})
     add_executable(${test_name} ${source_file})
     target_include_directories(${test_name}
         PRIVATE
+        ${PROJECT_SOURCE_DIR}/include
         ${PROJECT_SOURCE_DIR}/include/input/
         ${PROJECT_SOURCE_DIR}/tests/include/input
         ${PROJECT_SOURCE_DIR}/tests/include/macros
@@ -49,6 +50,7 @@ if(${BUILD_WITH_GCOVR})
     )
 endif()
 
+add_subdirectory(common)
 add_subdirectory(inputFileParsing)
 add_subdirectory(topologyReader)
 add_subdirectory(parameterFileReader)

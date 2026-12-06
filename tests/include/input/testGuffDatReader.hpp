@@ -54,11 +54,14 @@ class TestGuffDatReader : public ::testing::Test
 
     void SetUp() override;
 
+    void TearDown() override;
+
     void _parseLine(const std::vector<std::string> &line) const;
 };
 
 inline void TestGuffDatReader::SetUp()
 {
+    static_cast<void>(std::remove("default.log"));
     auto moleculeType1 = molsys::MoleculeType();
     moleculeType1.setNumberOfAtoms(2);
     moleculeType1.setMoltype(MolType{1});
@@ -127,7 +130,7 @@ inline void TestGuffDatReader::SetUp()
     _guffDatReader = std::make_unique<input::guffdat::GuffDatReader>(
         _settings.fileSettings.get_guffDatFile()
     );
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.outputFiles.set_overwriteOutputFilesByUser(true);
     _settings.finalize();
 }
@@ -146,6 +149,14 @@ inline void TestGuffDatReader::_parseLine(
         _settings.potentialSettings.get_nonCoulombType(),
         _settings.waterModelSettings.isInterWaterModelSetAndNotNone()
     );
+
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    _settings.finalize();
+}
+
+inline void TestGuffDatReader::TearDown()
+{
+    static_cast<void>(std::remove("default.log"));
 }
 
 #endif   // TESTS__INCLUDE__INPUT__TEST_GUFF_DAT_READER_HPP

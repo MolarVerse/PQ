@@ -43,7 +43,7 @@ TEST_F(TestInputFileReader, testParseShakeActivated)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("shake"));
     const auto &parseFunc = funcMap.at("shake");
 
@@ -99,7 +99,7 @@ TEST_F(TestInputFileReader, testParseShakeTolerance)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("shake_tolerance"));
     const auto &parseFunc = funcMap.at("shake_tolerance");
 
@@ -139,7 +139,7 @@ TEST_F(TestInputFileReader, testParseShakeIteration)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("shake_iter"));
     const auto &parseFunc = funcMap.at("shake_iter");
 
@@ -179,7 +179,7 @@ TEST_F(TestInputFileReader, testParseRattleTolerance)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rattle_tolerance"));
     const auto &parseFunc = funcMap.at("rattle_tolerance");
 
@@ -219,7 +219,7 @@ TEST_F(TestInputFileReader, testParseRattleIteration)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("rattle_iter"));
     const auto &parseFunc = funcMap.at("rattle_iter");
 
@@ -259,7 +259,7 @@ TEST_F(TestInputFileReader, testParseOptRattleTimeStep)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("opt_rattle_timestep"));
     const auto &parseFunc = funcMap.at("opt_rattle_timestep");
 
@@ -289,7 +289,7 @@ TEST_F(TestInputFileReader, testParseMShakeTolerance)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("mshake_tolerance"));
     const auto &parseFunc = funcMap.at("mshake_tolerance");
 
@@ -329,7 +329,7 @@ TEST_F(TestInputFileReader, testParseMShakeIteration)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("mshake_iter"));
     const auto &parseFunc = funcMap.at("mshake_iter");
 
@@ -367,7 +367,7 @@ TEST_F(TestInputFileReader, testParseDistanceConstraintsActivated)
 {
     ConstraintSettings            constraintSettings;
     input::ConstraintsInputParser parser{constraintSettings};
-    const auto                    funcMap = parser.getKeywordFuncMap();
+    const auto                    funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("distance_constraints"));
     const auto &parseFunc = funcMap.at("distance_constraints");
 

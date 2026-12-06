@@ -22,11 +22,20 @@
 
 #include "inputRegistry.hpp"
 
+#include <algorithm>
+#include <string>
+#include <vector>
+
 #include "parserUtils.hpp"
 #include "stringUtilities.hpp"
 
 namespace input
 {
+    std::string normalizeKeyName(const std::string &name)
+    {
+        return utilities::toLowerAndReplaceDashesCopy(name);
+    }
+
     /**
      * @brief Registers a deprecated input key.
      *
@@ -37,7 +46,60 @@ namespace input
     )
     {
         auto key = std::make_unique<DeprecatedInputKey>(deprecatedKey);
-        _deprecatedKeys[deprecatedKey.getKey()] = std::move(key);
+        _deprecatedKeys[normalizeKeyName(deprecatedKey.getKey())] =
+            std::move(key);
+    }
+
+    /**
+     * @brief checks whether a key, an alias or a deprecated key is registered
+     *
+     * @param name the normalized name (lower case, "_" instead of "-")
+     * @return true if the name is known
+     */
+    bool InputRegistry::contains(const std::string &name) const
+    {
+        const auto key = normalizeKeyName(name);
+
+        return _keys.contains(key) || _deprecatedKeys.contains(key);
+    }
+
+    /**
+     * @brief the names of all keys, aliases and deprecated keys
+     *
+     * @return the normalized names, sorted
+     */
+    std::vector<std::string> InputRegistry::keys() const
+    {
+        std::vector<std::string> names;
+        names.reserve(_keys.size() + _deprecatedKeys.size());
+
+        for (const auto &[name, key] : _keys)
+        {
+            names.push_back(name);
+        }
+
+        for (const auto &[name, key] : _deprecatedKeys)
+        {
+            names.push_back(name);
+        }
+
+        std::ranges::sort(names);
+
+        return names;
+    }
+
+    /**
+     * @brief checks whether the key has been set in the input file
+     *
+     * @param name the normalized name of the key
+     * @return true if the key is registered and has a value from the input
+     * file, false otherwise (also for unknown and deprecated keys)
+     */
+    bool InputRegistry::isSet(const std::string &name) const
+    {
+        const auto it = _keys.find(normalizeKeyName(name));
+
+        return it != _keys.end() && it->second->isSet();
     }
 
     /**
@@ -57,8 +119,14 @@ namespace input
     {
         checkCommand(lineElements, lineNumber);
 
-        const auto key =
-            utilities::toLowerAndReplaceDashesCopy(lineElements[0]);
+        const auto key          = normalizeKeyName(lineElements[0]);
+        const auto deprecatedIt = _deprecatedKeys.find(key);
+        if (deprecatedIt != _deprecatedKeys.end())
+        {
+            deprecatedIt->second->deprecated(lineNumber);
+            return;
+        }
+
         auto it = _keys.find(key);
 
         if (it == _keys.end())

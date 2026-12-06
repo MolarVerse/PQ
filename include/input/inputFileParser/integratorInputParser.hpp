@@ -27,7 +27,6 @@
 
 #include "inputFileParser.hpp"
 
-class ReferenceSettings;
 class GeneralSettings;
 
 namespace input
@@ -40,14 +39,10 @@ namespace input
      */
     class IntegratorInputParser : public InputFileParser
     {
-        mstd::Ref<ReferenceSettings> _referenceSettings;
-        mstd::Ref<GeneralSettings>   _generalSettings;
+        mstd::Ref<GeneralSettings> _generalSettings;
 
        public:
-        explicit IntegratorInputParser(
-            ReferenceSettings& referenceSettings,
-            GeneralSettings&   generalSettings
-        );
+        explicit IntegratorInputParser(GeneralSettings& generalSettings);
 
         void addIntegratorKey();
     };

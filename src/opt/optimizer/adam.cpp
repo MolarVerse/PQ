@@ -69,7 +69,7 @@ namespace opt
      *
      * @return size_t
      */
-    size_t Adam::maxHistoryLength() const { return _maxHistoryLength; }
+    size_t Adam::getMaxHistoryLength() const { return _maxHistoryLength; }
 
     /**
      * @brief update the optimizer

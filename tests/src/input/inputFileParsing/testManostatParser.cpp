@@ -40,7 +40,7 @@ TEST_F(TestInputFileReader, ParsePressure)
 {
     ManostatSettings           settings;
     input::ManostatInputParser parser(settings);
-    const auto                 funcMap = parser.getKeywordFuncMap();
+    const auto                 funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("pressure"));
     const auto& parseFunc = funcMap.at("pressure");
 
@@ -70,7 +70,7 @@ TEST_F(TestInputFileReader, ParseRelaxationTimeManostat)
 {
     ManostatSettings           settings;
     input::ManostatInputParser parser(settings);
-    const auto                 funcMap = parser.getKeywordFuncMap();
+    const auto                 funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("p_relaxation"));
     const auto& parseFunc = funcMap.at("p_relaxation");
 
@@ -111,7 +111,7 @@ TEST_F(TestInputFileReader, ParseManostat)
 {
     ManostatSettings           settings;
     input::ManostatInputParser parser(settings);
-    const auto                 funcMap = parser.getKeywordFuncMap();
+    const auto                 funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("manostat"));
     const auto& parseFunc = funcMap.at("manostat");
 
@@ -152,7 +152,7 @@ TEST_F(TestInputFileReader, ParseCompressibility)
 {
     ManostatSettings           settings;
     input::ManostatInputParser parser(settings);
-    const auto                 funcMap = parser.getKeywordFuncMap();
+    const auto                 funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("compressibility"));
     const auto& parseFunc = funcMap.at("compressibility");
 
@@ -193,7 +193,7 @@ TEST_F(TestInputFileReader, ParseIsotropy)
 {
     ManostatSettings           settings;
     input::ManostatInputParser parser(settings);
-    const auto                 funcMap = parser.getKeywordFuncMap();
+    const auto                 funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("isotropy"));
     const auto& parseFunc = funcMap.at("isotropy");
 
@@ -270,7 +270,7 @@ TEST_F(TestInputFileReader, ParseFixedAxis)
 {
     ManostatSettings           settings;
     input::ManostatInputParser parser(settings);
-    const auto                 funcMap = parser.getKeywordFuncMap();
+    const auto                 funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("fixed_axis"));
     const auto& parseFunc = funcMap.at("fixed_axis");
 

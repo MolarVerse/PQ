@@ -237,7 +237,7 @@ namespace thermostat
      *
      * @return ThermostatType
      */
-    ThermostatType NoseHooverThermostat::get_thermostatType() const
+    ThermostatType NoseHooverThermostat::getThermostatType() const
     {
         return ThermostatType::NOSE_HOOVER;
     }

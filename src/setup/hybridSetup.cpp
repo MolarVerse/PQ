@@ -45,7 +45,8 @@ namespace setup
      */
     void setupHybrid(engine::Engine &engine)
     {
-        if (!isHybridJobtype(engine.getSettings().generalSettings.getJobtype()))
+        if (!isHybridJobtype(engine.getSettings().generalSettings.get_jobType()
+            ))
             return;
 
         out::StdoutOutput::writeSetup("Hybrid Configuration");
@@ -319,7 +320,8 @@ namespace setup
     {
         auto &logOutput = _engine.getLogOutput();
 
-        const auto jobtype = _engine.getSettings().generalSettings.getJobtype();
+        const auto jobtype =
+            _engine.getSettings().generalSettings.get_jobType();
         const auto smoothingMethod =
             _engine.getSettings().hybridSettings.get_smoothing();
         const auto innerRegionCenter =

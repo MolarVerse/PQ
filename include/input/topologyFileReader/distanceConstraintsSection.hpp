@@ -25,27 +25,38 @@
 
 #include <string>
 
-#include "topologySection.hpp"
+#include "topologyFileConstraintsSection.hpp"
 
 namespace input::topology
 {
     /**
      * @class DistanceConstraintsSection
      *
-     * @brief reads the distance constraints section of the topology file
+     * @brief Class for handling the distance constraints section of a topology
+     * file.
+     *
+     * This class is responsible for parsing and processing the distance
+     * constraints section within a topology file. It inherits from
+     * TopologyFileConstraintsSection and overrides the necessary methods to
+     * handle the specific format and content of distance constraints.
      *
      */
-    class DistanceConstraintsSection : public TopologySection
+    class DistanceConstraintsSection : public TopologyFileConstraintsSection
     {
-       public:
-        void processSection(
-            std::vector<std::string> &lineElements,
-            size_t                    lineNumber,
-            TopologyProcessData      &processData
-        ) override;
+       private:
+        static constexpr const auto* _title = "dist_constraints";
 
-        [[nodiscard]] std::string keyword() override;
-        void endedNormally(bool endedNormal, size_t lineNumber) const override;
+       public:
+        using TopologyFileConstraintsSection::TopologyFileConstraintsSection;
+
+        [[nodiscard]] std::string        getTitle() const override;
+        [[nodiscard]] static std::string getTitleStatic();
+
+       private:
+        void _processSection(
+            const std::vector<std::string>& lineElements,
+            size_t                          lineNumber
+        ) const override;
     };
 }   // namespace input::topology
 

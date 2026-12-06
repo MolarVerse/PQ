@@ -42,36 +42,6 @@
 
 namespace
 {
-    // stand-ins for ase.atoms and fennol.ase: the force call takes
-    // FENNIXCalculator.delay seconds
-    constexpr auto fakeAseAtoms = R"py(
-import time
-import numpy as np
-
-class Atoms:
-    def __init__(self, positions, numbers, cell, pbc):
-        self.n = len(numbers)
-
-    def set_calculator(self, calculator):
-        self.calculator = calculator
-
-    def get_forces(self):
-        time.sleep(self.calculator.delay)
-        return np.zeros((self.n, 3))
-
-    def get_potential_energy(self):
-        return 0.0
-
-    def get_stress(self, voigt):
-        return np.zeros((3, 3))
-
-class FENNIXCalculator:
-    delay = 0.0
-
-    def __init__(self, **kwargs):
-        pass
-)py";
-
     // pybind11 types are hidden, so they cannot be fixture members.
     // numpy cannot be re-imported after Py_Finalize: one interpreter per suite
     struct Python
@@ -115,6 +85,36 @@ void AseQMRunnerTest::SetUp()
     aseModule.attr("__path__") = pybind11::list();
     aseModule.attr("atoms")    = aseAtoms;
 
+    // stand-ins for ase.atoms and fennol.ase: the force call takes
+    // FENNIXCalculator.delay seconds
+    constexpr auto fakeAseAtoms = R"py(
+import time
+import numpy as np
+
+class Atoms:
+    def __init__(self, positions, numbers, cell, pbc):
+        self.n = len(numbers)
+
+    def set_calculator(self, calculator):
+        self.calculator = calculator
+
+    def get_forces(self):
+        time.sleep(self.calculator.delay)
+        return np.zeros((self.n, 3))
+
+    def get_potential_energy(self):
+        return 0.0
+
+    def get_stress(self, voigt):
+        return np.zeros((3, 3))
+
+class FENNIXCalculator:
+    delay = 0.0
+
+    def __init__(self, **kwargs):
+        pass
+)py";
+
     pybind11::exec(fakeAseAtoms, aseAtoms.attr("__dict__"));
 
     auto fennolModule             = types.attr("ModuleType")("fennol");
@@ -140,7 +140,7 @@ QM::AseFennolRunner AseQMRunnerTest::_runner(Settings settings, double delay)
 
     settings.fennolSettings.set_fennolModelPathByUser("model.fnx");
     settings.fennolSettings.set_useGPUPreprocessingByUser(false);
-    settings.generalSettings.setFloatingPointTypeByUser(FPType::DOUBLE);
+    settings.generalSettings.set_floatingPointTypeByUser(FPType::DOUBLE);
 
     return QM::AseFennolRunner{
         settings.qmSettings,
