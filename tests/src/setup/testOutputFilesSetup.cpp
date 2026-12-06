@@ -68,7 +68,7 @@ namespace
 TEST_F(TestSetup, setupOutputFilesOptJobUsesPrefixedFilesAndWritesLogHeader)
 {
     cleanupPrefix();
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_OPT);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->timings.set_timeStepByUser(0.5 * fs);
     _settings->timings.set_numberOfStepsByUser(100U);
@@ -96,7 +96,7 @@ TEST_F(TestSetup, setupOutputFilesOptJobUsesPrefixedFilesAndWritesLogHeader)
 TEST_F(TestSetup, setupOutputFilesHybridPathAssignsCenterFile)
 {
     cleanupPrefix();
-    _settings->generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->timings.set_timeStepByUser(0.5 * fs);
     _settings->timings.set_numberOfStepsByUser(100U);
@@ -117,7 +117,7 @@ TEST_F(TestSetup, setupOutputFilesHybridPathAssignsCenterFile)
 TEST_F(TestSetup, setupOutputFilesMDPathPreservesLegacyEnergyFormatByDefault)
 {
     cleanupPrefix();
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->timings.set_timeStepByUser(0.5 * fs);
     _settings->timings.set_numberOfStepsByUser(100U);
@@ -137,7 +137,7 @@ TEST_F(TestSetup, setupOutputFilesMDPathPreservesLegacyEnergyFormatByDefault)
 TEST_F(TestSetup, setupOutputFilesMDPathWritesEnabledMetadata)
 {
     cleanupPrefix();
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_includeOutputMetadataByUser(true);
     _settings->timings.set_timeStepByUser(0.5 * fs);
@@ -174,7 +174,7 @@ TEST_F(TestSetup, setupOutputFilesCreatesNoTrajectoryFilesBeforeTheFirstFrame)
     {
         cleanupPrefix();
         _settings = std::make_unique<Settings>();
-        _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+        _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
         _settings->outputFiles.set_filePrefixByUser(PREFIX);
         _settings->outputFiles.set_trajFormatByUser(format);
         _settings->timings.set_numberOfStepsByUser(100U);
@@ -199,7 +199,7 @@ TEST_F(TestSetup, setupOutputFilesCreatesNoTrajectoryFilesBeforeTheFirstFrame)
 TEST_F(TestSetup, h5mdTrajectoryNeedsHdf5)
 {
     cleanupPrefix();
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->outputFiles.set_trajFormatByUser(TrajectoryFormat::H5MD);
     _settings->timings.set_numberOfStepsByUser(100U);
@@ -227,7 +227,7 @@ TEST_F(TestSetup, h5mdTrajectoryNeedsHdf5)
 TEST_F(TestSetup, setupOutputFilesRPMDPathRunsWithoutThrowing)
 {
     cleanupPrefix();
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->outputFiles.set_filePrefixByUser(PREFIX);
     _settings->timings.set_numberOfStepsByUser(100U);
 

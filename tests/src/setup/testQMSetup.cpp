@@ -238,7 +238,7 @@ TEST(TestQMSetup, setupQMFull)
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     setBuildCompatibleQMScript(settings.externalQMSettings);
 
-    settings.generalSettings.setJobtypeByUser(JobType::QM);
+    settings.generalSettings.set_jobTypeByUser(JobType::QM);
     engine::QMMDEngine engine(settings);
     EXPECT_NO_THROW(setup::setupQM(engine));
 
@@ -250,7 +250,7 @@ TEST(TestQMSetup, setupQMFull)
 TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderNotSet)
 {
     Settings settings;
-    settings.generalSettings.setJobtypeByUser(JobType::QM);
+    settings.generalSettings.set_jobTypeByUser(JobType::QM);
     settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
@@ -264,7 +264,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderNotSet)
 TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderSetTrue)
 {
     Settings settings;
-    settings.generalSettings.setJobtypeByUser(JobType::QM);
+    settings.generalSettings.set_jobTypeByUser(JobType::QM);
     settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
@@ -280,7 +280,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderSetFalse)
     // this test has nothing to do with the current setup approach
     // it tests now basically the functionality of settings
     Settings settings;
-    settings.generalSettings.setJobtypeByUser(JobType::QM);
+    settings.generalSettings.set_jobTypeByUser(JobType::QM);
     settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
@@ -295,7 +295,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderSetFalse)
 TEST(TestQMSetup, setupQMMethodAseDftbPlusMatsci)
 {
     Settings settings;
-    settings.generalSettings.setJobtypeByUser(JobType::QM);
+    settings.generalSettings.set_jobTypeByUser(JobType::QM);
     settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
@@ -311,7 +311,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlusMatsci)
 TEST(TestQMSetup, setupQMMethodAseDftbPlusCustom)
 {
     Settings settings;
-    settings.generalSettings.setJobtypeByUser(JobType::QM);
+    settings.generalSettings.set_jobTypeByUser(JobType::QM);
     settings.timings.set_numberOfStepsByUser(100U);
     engine::QMMDEngine engine(settings);
 
@@ -326,7 +326,7 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlusCustom)
 TEST(TestQMSetup, setupQMLoopTimeLimitDefault)
 {
     Settings settings;
-    settings.generalSettings.setJobtypeByUser(JobType::QM);
+    settings.generalSettings.set_jobTypeByUser(JobType::QM);
     std::unique_ptr<engine::QMMDEngine> engine =
         std::make_unique<engine::QMMDEngine>(settings);
     setup::QMSetup qmSetup(*engine, settings);
@@ -467,7 +467,7 @@ TEST(TestQMSetup, setupQMRunnerFennol)
         "path/To/fennol_model.fnx"
     );
     settings.fennolSettings.set_useGPUPreprocessingByUser(false);
-    settings.generalSettings.setFloatingPointTypeByUser(FPType::FLOAT);
+    settings.generalSettings.set_floatingPointTypeByUser(FPType::FLOAT);
 
     _qmSetup.setupWriteInfo();
 

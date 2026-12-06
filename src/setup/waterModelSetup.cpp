@@ -114,7 +114,8 @@ namespace setup
             );
         }
 
-        if (isQMOnlyJobtype(_engine.getSettings().generalSettings.getJobtype()))
+        if (isQMOnlyJobtype(_engine.getSettings().generalSettings.get_jobType()
+            ))
             throw exc::UserInputException(
                 "Water models are not supported for QM-only job types."
             );

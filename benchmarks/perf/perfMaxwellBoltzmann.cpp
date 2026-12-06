@@ -44,7 +44,7 @@
 int main()
 {
     GeneralSettings generalSettings;
-    generalSettings.setRandomSeedByUser(42);
+    generalSettings.set_randomSeedByUser(42);
     const auto targetTemperature = toTemperature(300.0);
 
     auto box =

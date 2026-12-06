@@ -136,7 +136,7 @@ namespace input::restartFile
 
         if (hasTriclinicAngles || needsShearableBox)
         {
-            const auto jobType = settings.generalSettings.getJobtype();
+            const auto jobType = settings.generalSettings.get_jobType();
 
             // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/910
             if (jobType != JobType::QM_MD &&

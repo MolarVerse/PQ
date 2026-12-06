@@ -127,7 +127,7 @@ namespace
 
 TEST_F(TestSetup, setupManostatSkipsNonMDJobs)
 {
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_OPT);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_OPT);
 
     EXPECT_NO_THROW(setup::setupManostat(*_engine));
 }

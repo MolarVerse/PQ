@@ -210,7 +210,7 @@ TEST_F(TestAtomSection, testProcess)
     _section
         ->process(line, lineNumber, _settings, _engine->get_simulationBox());
 
-    _settings.generalSettings.setJobtypeByUser(JobType::QM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
 
     EXPECT_EQ(_engine->get_simulationBox().getMolecules().size(), 3);
 
@@ -287,7 +287,7 @@ TEST_F(TestAtomSection, testProcessQMAtomLine)
 
     _processQMAtomLine(line, _engine->get_simulationBox());
 
-    _settings.generalSettings.setJobtypeByUser(JobType::QM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
     auto atoms      = _engine->get_simulationBox().getActiveAtoms();
     auto first_atom = *atoms.begin();
 

@@ -28,6 +28,7 @@
 #include "engine.hpp"
 #include "exceptions.hpp"
 #include "shakeSection.hpp"
+#include "testBeginEnd.hpp"
 #include "testTopologySection.hpp"
 #include "throwWithMessage.hpp"
 #include "units/units.hpp"
@@ -39,8 +40,12 @@
 TEST_F(TestTopologySection, processSectionShake)
 {
     std::vector<std::string>      lineElements = {"1", "2", "1.0", "0"};
-    input::topology::ShakeSection shakeSection;
-    shakeSection.processSection(lineElements, 0, *_data);
+    input::topology::ShakeSection shakeSection{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        _engine->get_constraints()
+    };
+    TestBeginEndSectionUtils::processSection(shakeSection, lineElements, 0);
 
     const auto& constraints = _engine->get_constraints();
 
@@ -58,14 +63,14 @@ TEST_F(TestTopologySection, processSectionShake)
 
     lineElements = {"1", "1", "1.0", "0"};
     EXPECT_THROW_MSG(
-        shakeSection.processSection(lineElements, 0, *_data),
+        TestBeginEndSectionUtils::processSection(shakeSection, lineElements, 0),
         exc::TopologyException,
         "Topology file shake section at line 0 - atoms cannot be the same!"
     );
 
     lineElements = {"1", "1", "1.0", "0", "1"};
     EXPECT_THROW_MSG(
-        shakeSection.processSection(lineElements, 0, *_data),
+        TestBeginEndSectionUtils::processSection(shakeSection, lineElements, 0),
         exc::TopologyException,
         "Wrong number of arguments in topology file shake section at line 0 - "
         "number of elements has to be 3 or 4!"
@@ -78,11 +83,18 @@ TEST_F(TestTopologySection, processSectionShake)
  */
 TEST_F(TestTopologySection, endedNormallyShake)
 {
-    input::topology::ShakeSection shakeSection;
+    input::topology::ShakeSection shakeSection{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        _engine->get_constraints()
+    };
     EXPECT_THROW_MSG(
-        shakeSection.endedNormally(false, 0),
+        TestBeginEndSectionUtils::endedNormally(shakeSection, false),
         exc::TopologyException,
-        "Topology file shake section at line 0 - no end of section found!"
+        "Section shake section ended abnormally in file " +
+            _settings.fileSettings.get_topologyFile() + "!"
     );
-    EXPECT_NO_THROW(shakeSection.endedNormally(true, 0));
+    EXPECT_NO_THROW(
+        TestBeginEndSectionUtils::endedNormally(shakeSection, true)
+    );
 }

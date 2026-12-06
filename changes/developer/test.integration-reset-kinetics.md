@@ -1,1 +1,0 @@
-- Add integration tests for the reset kinetics keys `nscale`, `fscale`, `nreset`, `freset`, `nreset_angular` and `freset_angular` on the cgo system: the temperature and the total or angular momentum (`.en`, `.mom`) are checked to be reset in exactly the selected steps, with a drifting start file and a Langevin run for the momentum.

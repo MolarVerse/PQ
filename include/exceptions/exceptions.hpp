@@ -28,89 +28,78 @@
 
 namespace exc
 {
-    using InputFileException =
-        BaseException<Color::Code::FG_RED, ExceptionType::InputFileError>;
+    template <ExceptionType Exception>
+    using CriticalException = BaseException<Color::Code::FG_RED, Exception>;
 
-    using RstFileException =
-        BaseException<Color::Code::FG_RED, ExceptionType::RstFileError>;
+    using InputFileException = CriticalException<ExceptionType::InputFileError>;
 
-    using UserInputException =
-        BaseException<Color::Code::FG_RED, ExceptionType::UserInputError>;
+    using RstFileException = CriticalException<ExceptionType::RstFileError>;
+
+    using UserInputException = CriticalException<ExceptionType::UserInputError>;
 
     using MolDescriptorException =
-        BaseException<Color::Code::FG_RED, ExceptionType::MoldescriptorError>;
+        CriticalException<ExceptionType::MoldescriptorError>;
 
     using UserInputExceptionWarning =
         BaseException<Color::Code::FG_ORANGE, ExceptionType::UserInputWarning>;
 
-    using GuffDatException =
-        BaseException<Color::Code::FG_RED, ExceptionType::GuffDatError>;
+    using GuffDatException = CriticalException<ExceptionType::GuffDatError>;
 
-    using TopologyException =
-        BaseException<Color::Code::FG_RED, ExceptionType::TopologyError>;
+    using TopologyException = CriticalException<ExceptionType::TopologyError>;
 
     using ParameterFileException =
-        BaseException<Color::Code::FG_RED, ExceptionType::ParameterFileError>;
+        CriticalException<ExceptionType::ParameterFileError>;
 
-    using ManostatException =
-        BaseException<Color::Code::FG_RED, ExceptionType::ManostatError>;
+    using ManostatException = CriticalException<ExceptionType::ManostatError>;
 
     using IntraNonBondedException =
-        BaseException<Color::Code::FG_RED, ExceptionType::IntraNonBondedError>;
+        CriticalException<ExceptionType::IntraNonBondedError>;
 
-    using ShakeException =
-        BaseException<Color::Code::FG_RED, ExceptionType::ShakeError>;
+    using ShakeException = CriticalException<ExceptionType::ShakeError>;
 
-    using CellListException =
-        BaseException<Color::Code::FG_RED, ExceptionType::CellListError>;
+    using CellListException = CriticalException<ExceptionType::CellListError>;
 
     using RingPolymerRestartFileException = BaseException<
         Color::Code::FG_RED,
         ExceptionType::RingPolymerRestartFileError>;
 
-    using QMRunnerException =
-        BaseException<Color::Code::FG_RED, ExceptionType::QmRunnerError>;
+    using QMRunnerException = CriticalException<ExceptionType::QmRunnerError>;
 
-    using MPIException =
-        BaseException<Color::Code::FG_RED, ExceptionType::MpiError>;
+    using MPIException = CriticalException<ExceptionType::MpiError>;
 
     using QMRunTimeExceeded =
-        BaseException<Color::Code::FG_RED, ExceptionType::QmRuntimeExceeded>;
+        CriticalException<ExceptionType::QmRuntimeExceeded>;
 
     using MShakeFileException =
-        BaseException<Color::Code::FG_RED, ExceptionType::MShakeFileError>;
+        CriticalException<ExceptionType::MShakeFileError>;
 
-    using MShakeException =
-        BaseException<Color::Code::FG_RED, ExceptionType::MShakeError>;
+    using MShakeException = CriticalException<ExceptionType::MShakeError>;
 
     using LinearAlgebraException =
-        BaseException<Color::Code::FG_RED, ExceptionType::LinearAlgebraError>;
+        CriticalException<ExceptionType::LinearAlgebraError>;
 
-    using OptException =
-        BaseException<Color::Code::FG_RED, ExceptionType::OptimizationError>;
+    using OptException = CriticalException<ExceptionType::OptimizationError>;
 
     using OptWarning = BaseException<
         Color::Code::FG_ORANGE,
         ExceptionType::OptimizationWarning>;
 
     using CompileTimeException =
-        BaseException<Color::Code::FG_RED, ExceptionType::CompileTimeError>;
+        CriticalException<ExceptionType::CompileTimeError>;
 
     using HybridConfiguratorException = BaseException<
         Color::Code::FG_RED,
         ExceptionType::HybridConfiguratorError>;
 
     using HybridMDEngineException =
-        BaseException<Color::Code::FG_RED, ExceptionType::HybridMDEngineError>;
+        CriticalException<ExceptionType::HybridMDEngineError>;
 
-    using TimerException =
-        BaseException<Color::Code::FG_RED, ExceptionType::TimerError>;
+    using TimerException = CriticalException<ExceptionType::TimerError>;
 
-    using SettingsException =
-        BaseException<Color::Code::FG_RED, ExceptionType::SettingsError>;
+    using SettingsException = CriticalException<ExceptionType::SettingsError>;
 
     using WaterModelException =
-        BaseException<Color::Code::FG_RED, ExceptionType::WaterModelError>;
+        CriticalException<ExceptionType::WaterModelError>;
 
     /**
      * @class InternalException

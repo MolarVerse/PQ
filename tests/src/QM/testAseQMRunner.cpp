@@ -140,7 +140,7 @@ QM::AseFennolRunner AseQMRunnerTest::_runner(Settings settings, double delay)
 
     settings.fennolSettings.set_fennolModelPathByUser("model.fnx");
     settings.fennolSettings.set_useGPUPreprocessingByUser(false);
-    settings.generalSettings.setFloatingPointTypeByUser(FPType::DOUBLE);
+    settings.generalSettings.set_floatingPointTypeByUser(FPType::DOUBLE);
 
     return QM::AseFennolRunner{
         settings.qmSettings,

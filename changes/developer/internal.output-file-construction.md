@@ -1,2 +1,0 @@
-- output classes are constructed with their final file name and open their file with the first write; `Output::setFilename`, `EngineOutput::open*Output` and the per-file getters of `EngineOutput` for the trajectory files are gone, `TrajOutput` selects the trajectory writers by format
-- `OutputFileSettings::getRequiredFiles` is the single place that decides which output files a job type writes, and `OutputFileSettings::finalize` takes the job type and throws if one of them exists and overwriting is off

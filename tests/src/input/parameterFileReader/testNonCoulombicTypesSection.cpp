@@ -31,10 +31,57 @@
 #include "nonCoulombicsSection.hpp"
 #include "potentialSettings.hpp"
 #include "strongTypes.hpp"
+#include "testBeginEnd.hpp"
 #include "testNonCoulombPairUtils.hpp"
 #include "testParameterFileSection.hpp"
 #include "throwWithMessage.hpp"
 #include "units/units.hpp"
+
+struct TestNonCoulombicsSectionUtils : public TestBeginEndSectionUtils
+{
+    static void processLJ(
+        input::parameterFile::NonCoulombicsSection &section,
+        const std::vector<std::string>             &lineElements,
+        size_t                                      lineNumber
+    );
+
+    static void processBuckingham(
+        input::parameterFile::NonCoulombicsSection &section,
+        const std::vector<std::string>             &lineElements,
+        size_t                                      lineNumber
+    );
+
+    static void processMorse(
+        input::parameterFile::NonCoulombicsSection &section,
+        const std::vector<std::string>             &lineElements,
+        size_t                                      lineNumber
+    );
+};
+
+void TestNonCoulombicsSectionUtils::processLJ(
+    input::parameterFile::NonCoulombicsSection &section,
+    const std::vector<std::string>             &lineElements,
+    size_t                                      lineNumber
+)
+{
+    section._processLJ(lineElements, lineNumber);
+}
+void TestNonCoulombicsSectionUtils::processBuckingham(
+    input::parameterFile::NonCoulombicsSection &section,
+    const std::vector<std::string>             &lineElements,
+    size_t                                      lineNumber
+)
+{
+    section._processBuckingham(lineElements, lineNumber);
+}
+void TestNonCoulombicsSectionUtils::processMorse(
+    input::parameterFile::NonCoulombicsSection &section,
+    const std::vector<std::string>             &lineElements,
+    size_t                                      lineNumber
+)
+{
+    section._processMorse(lineElements, lineNumber);
+}
 
 TEST_F(TestParameterFileSection, processSectionLennardJones)
 {
@@ -42,14 +89,20 @@ TEST_F(TestParameterFileSection, processSectionLennardJones)
         _engine->getPotential()->getNonCoulombPotential()
     );
 
-    input::parameterFile::NonCoulombicsSection nonCoulombicsSection;
+    input::parameterFile::NonCoulombicsSection nonCoulombicsSection{
+        _settings.fileSettings.get_parameterFile(),
+        _settings.potentialSettings,
+        dynamic_cast<pot::ForceFieldNonCoulomb &>(
+            _engine->getPotential()->getNonCoulombPotential()
+        )
+    };
 
     std::vector<std::string> lineElements =
         {"0", "1", "1.22", "234.3", "324.3"};
-    input::parameterFile::NonCoulombicsSection::processLJ(
+    TestNonCoulombicsSectionUtils::processLJ(
+        nonCoulombicsSection,
         lineElements,
-        0,
-        *_processData
+        0
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 1);
 
@@ -68,10 +121,10 @@ TEST_F(TestParameterFileSection, processSectionLennardJones)
     EXPECT_EQ(pair->get_radialCutoff(), 324.3 * angstrom);
 
     lineElements = {"0", "1", "1.22", "234.3"};
-    input::parameterFile::NonCoulombicsSection::processLJ(
+    TestNonCoulombicsSectionUtils::processLJ(
+        nonCoulombicsSection,
         lineElements,
-        0,
-        *_processData
+        0
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 2);
 
@@ -92,10 +145,10 @@ TEST_F(TestParameterFileSection, processSectionLennardJones)
 
     lineElements = {"1", "2", "1.0", "0", "2", "3.3"};
     EXPECT_THROW_MSG(
-        input::parameterFile::NonCoulombicsSection::processLJ(
+        TestNonCoulombicsSectionUtils::processLJ(
+            nonCoulombicsSection,
             lineElements,
-            0,
-            *_processData
+            0
         ),
         exc::ParameterFileException,
         "Wrong number of arguments in parameter file in Lennard Jones "
@@ -109,14 +162,20 @@ TEST_F(TestParameterFileSection, processSectionBuckingham)
         _engine->getPotential()->getNonCoulombPotential()
     );
 
-    input::parameterFile::NonCoulombicsSection nonCoulombicsSection;
+    input::parameterFile::NonCoulombicsSection nonCoulombicsSection{
+        "dummyFileName",
+        _settings.potentialSettings,
+        dynamic_cast<pot::ForceFieldNonCoulomb &>(
+            _engine->getPotential()->getNonCoulombPotential()
+        )
+    };
 
     std::vector<std::string> lineElements =
         {"0", "1", "1.22", "234.3", "324.3", "435"};
-    input::parameterFile::NonCoulombicsSection::processBuckingham(
+    TestNonCoulombicsSectionUtils::processBuckingham(
+        nonCoulombicsSection,
         lineElements,
-        0,
-        *_processData
+        0
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 1);
 
@@ -136,10 +195,10 @@ TEST_F(TestParameterFileSection, processSectionBuckingham)
     EXPECT_EQ(pair->get_radialCutoff(), 435.0 * angstrom);
 
     lineElements = {"0", "1", "1.22", "234.3", "324.3"};
-    input::parameterFile::NonCoulombicsSection::processBuckingham(
+    TestNonCoulombicsSectionUtils::processBuckingham(
+        nonCoulombicsSection,
         lineElements,
-        0,
-        *_processData
+        0
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 2);
 
@@ -160,10 +219,10 @@ TEST_F(TestParameterFileSection, processSectionBuckingham)
 
     lineElements = {"1", "2", "1.0", "0", "2", "3.3", "345"};
     EXPECT_THROW_MSG(
-        input::parameterFile::NonCoulombicsSection::processBuckingham(
+        TestNonCoulombicsSectionUtils::processBuckingham(
+            nonCoulombicsSection,
             lineElements,
-            0,
-            *_processData
+            0
         ),
         exc::ParameterFileException,
         "Wrong number of arguments in parameter file in Buckingham "
@@ -177,14 +236,20 @@ TEST_F(TestParameterFileSection, processSectionMorse)
         _engine->getPotential()->getNonCoulombPotential()
     );
 
-    input::parameterFile::NonCoulombicsSection nonCoulombicsSection;
+    input::parameterFile::NonCoulombicsSection nonCoulombicsSection{
+        "dummyFileName",
+        _settings.potentialSettings,
+        dynamic_cast<pot::ForceFieldNonCoulomb &>(
+            _engine->getPotential()->getNonCoulombPotential()
+        )
+    };
 
     std::vector<std::string> lineElements =
         {"0", "1", "1.22", "234.3", "324.3", "435"};
-    input::parameterFile::NonCoulombicsSection::processMorse(
+    TestNonCoulombicsSectionUtils::processMorse(
+        nonCoulombicsSection,
         lineElements,
-        0,
-        *_processData
+        0
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 1);
     const auto *pair = dynamic_cast<const pot::MorsePair *>(
@@ -200,10 +265,10 @@ TEST_F(TestParameterFileSection, processSectionMorse)
     EXPECT_EQ(pair->get_radialCutoff(), 435.0 * angstrom);
 
     lineElements = {"0", "1", "1.22", "234.3", "324.3"};
-    input::parameterFile::NonCoulombicsSection::processMorse(
+    TestNonCoulombicsSectionUtils::processMorse(
+        nonCoulombicsSection,
         lineElements,
-        0,
-        *_processData
+        0
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 2);
     const auto *pair2 = dynamic_cast<const pot::MorsePair *>(
@@ -220,10 +285,10 @@ TEST_F(TestParameterFileSection, processSectionMorse)
 
     lineElements = {"1", "2", "1.0", "0", "2", "3.3", "345"};
     EXPECT_THROW_MSG(
-        input::parameterFile::NonCoulombicsSection::processMorse(
+        TestNonCoulombicsSectionUtils::processMorse(
+            nonCoulombicsSection,
             lineElements,
-            0,
-            *_processData
+            0
         ),
         exc::ParameterFileException,
         "Wrong number of arguments in parameter file in Morse nonCoulombics "
@@ -234,29 +299,51 @@ TEST_F(TestParameterFileSection, processSectionMorse)
 TEST_F(TestParameterFileSection, processHeader)
 {
     std::vector<std::string>                   lineElements = {"noncoulombics"};
-    input::parameterFile::NonCoulombicsSection nonCoulombicsSection;
-    nonCoulombicsSection.processHeader(lineElements, 0, *_processData);
+    input::parameterFile::NonCoulombicsSection nonCoulombicsSection(
+        "dummyFileName",
+        _settings.potentialSettings,
+        dynamic_cast<pot::ForceFieldNonCoulomb &>(
+            _engine->getPotential()->getNonCoulombPotential()
+        )
+    );
+    TestNonCoulombicsSectionUtils::processHeader(
+        nonCoulombicsSection,
+        lineElements,
+        0
+    );
     EXPECT_EQ(
         _settings.potentialSettings.get_nonCoulombType(),
         NonCoulombType::LJ
     );
 
     lineElements = {"noncoulombics", "lj"};
-    nonCoulombicsSection.processHeader(lineElements, 0, *_processData);
+    TestNonCoulombicsSectionUtils::processHeader(
+        nonCoulombicsSection,
+        lineElements,
+        0
+    );
     EXPECT_EQ(
         _settings.potentialSettings.get_nonCoulombType(),
         NonCoulombType::LJ
     );
 
     lineElements = {"noncoulombics", "buckingham"};
-    nonCoulombicsSection.processHeader(lineElements, 0, *_processData);
+    TestNonCoulombicsSectionUtils::processHeader(
+        nonCoulombicsSection,
+        lineElements,
+        0
+    );
     EXPECT_EQ(
         _settings.potentialSettings.get_nonCoulombType(),
         NonCoulombType::BUCKINGHAM
     );
 
     lineElements = {"noncoulombics", "morse"};
-    nonCoulombicsSection.processHeader(lineElements, 0, *_processData);
+    TestNonCoulombicsSectionUtils::processHeader(
+        nonCoulombicsSection,
+        lineElements,
+        0
+    );
     EXPECT_EQ(
         _settings.potentialSettings.get_nonCoulombType(),
         NonCoulombType::MORSE
@@ -264,15 +351,23 @@ TEST_F(TestParameterFileSection, processHeader)
 
     lineElements = {"noncoulombics", "lj", "dummy"};
     EXPECT_NO_THROW(
-        nonCoulombicsSection.processHeader(lineElements, 0, *_processData)
+        TestNonCoulombicsSectionUtils::processHeader(
+            nonCoulombicsSection,
+            lineElements,
+            0
+        )
     );
 
     lineElements = {"noncoulombics", "noValidType"};
     EXPECT_THROW_MSG(
-        nonCoulombicsSection.processHeader(lineElements, 0, *_processData),
+        TestNonCoulombicsSectionUtils::processHeader(
+            nonCoulombicsSection,
+            lineElements,
+            0
+        ),
         exc::ParameterFileException,
-        "Invalid type of nonCoulombic in parameter file nonCoulombic section "
-        "at line 0 - has to be lj, buckingham or morse!"
+        "Invalid type of nonCoulombic in parameter file \"dummyFileName\" "
+        "nonCoulombic section at line 0 - has to be lj, buckingham or morse!"
     );
 }
 
@@ -284,9 +379,19 @@ TEST_F(TestParameterFileSection, processSectionNonCoulombics)
 
     std::vector<std::string> lineElements =
         {"0", "1", "1.22", "234.3", "324.3"};
-    input::parameterFile::NonCoulombicsSection nonCoulombicsSection;
+    input::parameterFile::NonCoulombicsSection nonCoulombicsSection{
+        "dummyFileName",
+        _settings.potentialSettings,
+        dynamic_cast<pot::ForceFieldNonCoulomb &>(
+            _engine->getPotential()->getNonCoulombPotential()
+        )
+    };
     _settings.potentialSettings.set_nonCoulombTypeByUser(NonCoulombType::LJ);
-    nonCoulombicsSection.processSection(lineElements, 0, *_processData);
+    TestNonCoulombicsSectionUtils::processSection(
+        nonCoulombicsSection,
+        lineElements,
+        0
+    );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 1);
     EXPECT_NO_THROW(
         [[maybe_unused]] auto ret = dynamic_cast<const pot::LennardJonesPair *>(
@@ -299,7 +404,11 @@ TEST_F(TestParameterFileSection, processSectionNonCoulombics)
         NonCoulombType::BUCKINGHAM
     );
     EXPECT_NO_THROW(
-        nonCoulombicsSection.processSection(lineElements, 0, *_processData)
+        TestNonCoulombicsSectionUtils::processSection(
+            nonCoulombicsSection,
+            lineElements,
+            0
+        )
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 2);
     EXPECT_NO_THROW(
@@ -311,7 +420,11 @@ TEST_F(TestParameterFileSection, processSectionNonCoulombics)
     lineElements = {"0", "1", "1.22", "234.3", "324.3"};
     _settings.potentialSettings.set_nonCoulombTypeByUser(NonCoulombType::MORSE);
     EXPECT_NO_THROW(
-        nonCoulombicsSection.processSection(lineElements, 0, *_processData)
+        TestNonCoulombicsSectionUtils::processSection(
+            nonCoulombicsSection,
+            lineElements,
+            0
+        )
     );
     EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 3);
     EXPECT_NO_THROW(
@@ -325,7 +438,11 @@ TEST_F(TestParameterFileSection, processSectionNonCoulombics)
         NonCoulombType::LJ_9_12
     );
     EXPECT_THROW_MSG(
-        nonCoulombicsSection.processSection(lineElements, 0, *_processData),
+        TestNonCoulombicsSectionUtils::processSection(
+            nonCoulombicsSection,
+            lineElements,
+            0
+        ),
         exc::ParameterFileException,
         "Wrong type of nonCoulombic in parameter file nonCoulombic section at "
         "line 0  - has to be lj, buckingham or morse!"
@@ -334,12 +451,23 @@ TEST_F(TestParameterFileSection, processSectionNonCoulombics)
 
 TEST_F(TestParameterFileSection, endedNormallyNonCoulombic)
 {
-    auto nonCoulombicsSection = input::parameterFile::NonCoulombicsSection();
-    ASSERT_NO_THROW(nonCoulombicsSection.endedNormally(true));
+    auto nonCoulombicsSection = input::parameterFile::NonCoulombicsSection(
+        "dummyFileName",
+        _settings.potentialSettings,
+        dynamic_cast<pot::ForceFieldNonCoulomb &>(
+            _engine->getPotential()->getNonCoulombPotential()
+        )
+    );
+    ASSERT_NO_THROW(
+        TestNonCoulombicsSectionUtils::endedNormally(nonCoulombicsSection, true)
+    );
 
     ASSERT_THROW_MSG(
-        nonCoulombicsSection.endedNormally(false),
+        TestNonCoulombicsSectionUtils::endedNormally(
+            nonCoulombicsSection,
+            false
+        ),
         exc::ParameterFileException,
-        "Parameter file noncoulombics section ended abnormally!"
+        "Section noncoulombics section ended abnormally in file dummyFileName!"
     );
 }

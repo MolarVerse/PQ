@@ -51,7 +51,7 @@ int main()
 {
     const auto timeStep = 0.001 * fs;
     Settings   settings;
-    settings.generalSettings.setRandomSeedByUser(42);
+    settings.generalSettings.set_randomSeedByUser(42);
 
     auto box =
         benchSetup::makePopulatedBox({.nMolecules = 20, .nAtomsPerMol = 3});

@@ -682,7 +682,7 @@ TEST_F(TestThermostat, langevinSameSeedGivesSameVelocities)
     auto run = []()
     {
         GeneralSettings generalSettings;
-        generalSettings.setRandomSeedByUser(42);
+        generalSettings.set_randomSeedByUser(42);
 
         auto bath = makeBath();
         auto langevin =
@@ -707,7 +707,7 @@ TEST_F(TestThermostat, langevinSameSeedGivesSameVelocities)
 TEST_F(TestThermostat, langevinBathEquilibratesToTargetTemperature)
 {
     GeneralSettings generalSettings;
-    generalSettings.setRandomSeedByUser(7);
+    generalSettings.set_randomSeedByUser(7);
 
     auto bath     = makeBath();
     auto data     = physicalData::PhysicalData();
@@ -895,7 +895,7 @@ TEST_F(TestThermostat, velocityRescalingLambdaStatistics)
     const auto timeRatio = 0.1 / 10.0;
 
     GeneralSettings generalSettings;
-    generalSettings.setRandomSeedByUser(42);
+    generalSettings.set_randomSeedByUser(42);
     auto thermostat =
         thermostat::VelocityRescalingThermostat(10.0 * fs, generalSettings);
     const auto target =

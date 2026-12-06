@@ -32,7 +32,6 @@
 #include "forceFieldNonCoulomb.hpp"
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
-#include "parameterFileSection.hpp"
 
 /**
  * @class TestParameterFileSection
@@ -46,7 +45,6 @@ class TestParameterFileSection : public ::testing::Test
     Settings                        _settings;
     std::unique_ptr<engine::Engine> _engine;
     std::string                     _parameterFileName = "param.param";
-    std::unique_ptr<input::parameterFile::ParamterFileProcessData> _processData;
 
     void SetUp() override;
 
@@ -70,14 +68,11 @@ inline void TestParameterFileSection::SetUp()
         pot::ForceFieldNonCoulomb()
     );
 
-    _processData =
-        std::make_unique<input::parameterFile::ParamterFileProcessData>(
-            *_engine->getForceField(),
-            _settings.potentialSettings,
-            _engine->getPotential()->getNonCoulombPotential()
-        );
+    // NOTE: the sections take the file name for their error messages,
+    //       reading an unset parameter file name throws
+    _settings.fileSettings.set_parameterFileByUser(_parameterFileName);
 
-    _settings.generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.finalize();
 }
 

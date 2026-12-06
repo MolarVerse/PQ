@@ -46,7 +46,7 @@ namespace setup
      */
     void setupManostat(engine::Engine &engine)
     {
-        if (!isMDJobType(engine.getSettings().generalSettings.getJobtype()))
+        if (!isMDJobType(engine.getSettings().generalSettings.get_jobType()))
             return;
 
         out::StdoutOutput::writeSetup("Manostat");

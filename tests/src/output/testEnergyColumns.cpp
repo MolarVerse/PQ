@@ -49,11 +49,11 @@ TEST_F(TestEnergyOutput, energyColumnsAllActive)
         ThermostatType::NOSE_HOOVER
     );
     _settings->constraintSettings.activateDistanceConstraintsByUser();
-    _settings->generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
 
     const out::EnergyColumns columns(*_physicalData, *_settings);
 
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     std::vector<std::string_view> names;
     for (const auto &column : columns.get())
@@ -103,11 +103,11 @@ TEST_F(TestEnergyOutput, energyColumnsQM)
 
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
-    _settings->generalSettings.setJobtypeByUser(JobType::QM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
 
     const out::EnergyColumns columns(*_physicalData, *_settings);
 
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     const auto active = columns.get();
 
@@ -135,11 +135,11 @@ TEST_F(TestEnergyOutput, energyColumnLabelAndHeader)
 
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
-    _settings->generalSettings.setJobtypeByUser(JobType::QM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
 
     const out::EnergyColumns columns(*_physicalData, *_settings);
 
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     EXPECT_EQ(
         out::energyFileHeader(columns),

@@ -48,7 +48,7 @@ namespace setup
     void setupRingPolymer(engine::Engine &engine)
     {
         if (!isRingPolymerMDActivated(
-                engine.getSettings().generalSettings.getJobtype()
+                engine.getSettings().generalSettings.get_jobType()
             ))
         {
 #ifdef WITH_MPI
