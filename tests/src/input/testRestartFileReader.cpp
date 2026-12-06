@@ -339,12 +339,12 @@ namespace
         catch (...)
         {
             std::ignore = testing::internal::GetCapturedStdout();
-            std::remove(filename.c_str());
+            static_cast<void>(std::remove(filename.c_str()));
             throw;
         }
         const auto output = testing::internal::GetCapturedStdout();
 
-        std::remove(filename.c_str());
+        static_cast<void>(std::remove(filename.c_str()));
         return output;
     }
 
