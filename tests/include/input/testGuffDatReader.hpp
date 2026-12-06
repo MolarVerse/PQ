@@ -149,9 +149,6 @@ inline void TestGuffDatReader::_parseLine(
         _settings.potentialSettings.get_nonCoulombType(),
         _settings.waterModelSettings.isInterWaterModelSetAndNotNone()
     );
-
-    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
-    _settings.finalize();
 }
 
 inline void TestGuffDatReader::TearDown()

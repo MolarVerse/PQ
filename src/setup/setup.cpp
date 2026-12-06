@@ -188,9 +188,9 @@ namespace setup
         {
             // should be removed at some point
             pot::ForceFieldNonCoulomb* ffPot = nullptr;
-            if (auto* ffPot_ = dynamic_cast<pot::ForceFieldNonCoulomb*>(
-                    &nonCoulombPotential
-                ))
+            if (auto* ffPot_ =
+                    dynamic_cast<pot::ForceFieldNonCoulomb*>(nonCoulombPotential
+                    ))
                 ffPot = ffPot_;
 
             input::parameterFile::readParameterFile(
