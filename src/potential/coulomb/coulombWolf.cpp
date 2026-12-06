@@ -25,8 +25,8 @@
 #include <cmath>
 
 #include "potentialSettings.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 #ifndef M_PI
 #define M_PI std::numbers::pi

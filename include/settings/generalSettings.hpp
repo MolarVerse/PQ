@@ -33,6 +33,8 @@
 #include "setting.hpp"
 #include "version.hpp"
 
+class ReferenceSettings;
+
 /**
  * @class Settings
  *
@@ -43,8 +45,10 @@ class GeneralSettings
 {
    private:
     Setting<SemVer, "Restart Version"> _restartVersion{v0_0_0};
+    Setting<bool, "Ignore Restart Version Mismatch">
+        _ignoreRestartVersionMismatch{false};
 
-    Setting<JobType, "JobType"> _jobtype;
+    Setting<JobType, "JobType"> _jobType;
 
     Setting<FPType, "FloatingPointType"> _floatingPointType{FPType::DOUBLE};
     Setting<uint_fast32_t, "RandomSeed"> _randomSeed;
@@ -68,39 +72,9 @@ class GeneralSettings
     Setting<bool, "IntraNonBondedActivated"> _isIntraNonBondedActivated{false};
 
    public:
-    /***************************
-     * standard setter methods *
-     ***************************/
+    void finalize(ReferenceSettings &referenceSettings);
 
-    void setRestartVersionByUser(const SemVer& restartVersion);
-    void setJobtypeByUser(JobType jobtype);
-
-    void setFloatingPointTypeByUser(FPType);
-    void setRandomSeedByUser(uint_fast32_t randomSeed);
-
-    void setIntegratorTypeByUser(IntegratorType integratorType);
-    void setNumberOfCellsByUser(size_t numberOfCells);
-
-    /***************************
-     * standard getter methods *
-     ***************************/
-
-    [[nodiscard]] const SemVer& getRestartVersion() const;
-    [[nodiscard]] JobType       getJobtype() const;
-    [[nodiscard]] bool          isJobtypeSetByUser() const;
-
-    [[nodiscard]] FPType      getFloatingPointType() const;
     [[nodiscard]] std::string getFloatingPointPybindString() const;
-
-    [[nodiscard]] uint_fast32_t getRandomSeed() const;
-    [[nodiscard]] bool          isRandomSeedSetByUser() const;
-
-    [[nodiscard]] IntegratorType getIntegratorType() const;
-    [[nodiscard]] size_t         getNumberOfCells() const;
-
-    /******************************
-     * standard is-active methods *
-     ******************************/
 
     void activateCellListByUser();
     void deactivateCellListByUser();
@@ -109,6 +83,17 @@ class GeneralSettings
 
     [[nodiscard]] bool isCellListActivated() const;
     [[nodiscard]] bool isIntraNonBondedActivated() const;
+
+    SETTING_GETTER_AND_SETTER_BY_USER(_restartVersion);
+    SETTING_GETTER_AND_SETTER_BY_USER(_ignoreRestartVersionMismatch);
+    SETTING_GETTER_AND_SETTER_BY_USER(_jobType);
+    SETTING_GETTER_AND_SETTER_BY_USER(_floatingPointType);
+    SETTING_GETTER_AND_SETTER_BY_USER(_randomSeed);
+    SETTING_GETTER_AND_SETTER_BY_USER(_integrator);
+    SETTING_GETTER_AND_SETTER_BY_USER(_numberOfCells);
+
+    SETTING_IS_SET_BY_USER(_jobType);
+    SETTING_IS_SET_BY_USER(_randomSeed);
 };
 
 #endif   // SETTINGS__GENERAL_SETTINGS_HPP

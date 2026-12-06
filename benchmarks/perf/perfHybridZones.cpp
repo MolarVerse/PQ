@@ -35,7 +35,7 @@
 #include <string>
 #include <vector>
 
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -52,10 +52,9 @@
 #include "simulationBox.hpp"
 #include "vector3d.hpp"
 
-static constexpr std::uint64_t ITERATIONS = 300;
-static constexpr std::size_t   PER_SIDE   = 8;
-static constexpr double        SPACING    = 3.0;
-static constexpr double        WOBBLE     = 0.4;
+static constexpr std::size_t PER_SIDE = 8;
+static constexpr double      SPACING  = 3.0;
+static constexpr double      WOBBLE   = 0.4;
 
 namespace
 {
@@ -135,7 +134,7 @@ int main()
     perfAllocBegin();
     CALLGRIND_ZERO_STATS;
 
-    for (std::uint64_t i = 0; i < ITERATIONS; ++i)
+    for (std::uint64_t i = 0; i < 300; ++i)
     {
         // without this the zones are fixed after the first call
         const auto shift = (i % 2 == 0) ? WOBBLE : -WOBBLE;

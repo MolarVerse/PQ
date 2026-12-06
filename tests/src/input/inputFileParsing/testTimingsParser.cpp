@@ -30,7 +30,7 @@
 #include "throwWithMessage.hpp"
 #include "timingsInputParser.hpp"
 #include "timingsSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests parsing the "timestep" command
@@ -40,7 +40,7 @@ TEST_F(TestInputFileReader, testParseTimestep)
 {
     TimingsSettings           settings;
     input::TimingsInputParser parser{settings};
-    const auto                funcMap = parser.getKeywordFuncMap();
+    const auto                funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("timestep"));
     const auto &timeStepFunc = funcMap.at("timestep");
 
@@ -85,7 +85,7 @@ TEST_F(TestInputFileReader, testParseNumberOfSteps)
 {
     TimingsSettings           settings;
     input::TimingsInputParser parser{settings};
-    const auto                funcMap = parser.getKeywordFuncMap();
+    const auto                funcMap = keywordFuncs(parser);
     ASSERT_TRUE(funcMap.contains("nstep"));
     const auto &nstepsFunc = funcMap.at("nstep");
 

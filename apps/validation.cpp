@@ -290,7 +290,7 @@ namespace cli::detail
         validateExternalQMScriptSelection(
             settings.qmSettings,
             settings.externalQMSettings,
-            settings.generalSettings.getJobtype()
+            settings.generalSettings.get_jobType()
         );
     }
 
@@ -314,7 +314,7 @@ namespace cli::detail
             );
         }
 
-        if (isMMActivated(settings.generalSettings.getJobtype()) ||
+        if (isMMActivated(settings.generalSettings.get_jobType()) ||
             settings.manostatSettings.get_manostatType() != ManostatType::NONE)
         {
             requireFile(
@@ -323,7 +323,7 @@ namespace cli::detail
             );
         }
 
-        if (isMMActivated(settings.generalSettings.getJobtype()) &&
+        if (isMMActivated(settings.generalSettings.get_jobType()) &&
             !settings.forceFieldSettings.isNonCoulombicActive())
         {
             requireFile(settings.fileSettings.get_guffDatFile(), "Guff file");
@@ -351,7 +351,7 @@ namespace cli::detail
             requireFile(settings.fileSettings.get_mShakeFile(), "M-SHAKE file");
         }
 
-        if (!isQMActivated(settings.generalSettings.getJobtype()))
+        if (!isQMActivated(settings.generalSettings.get_jobType()))
             return;
 
         const auto method = settings.qmSettings.get_qmMethod();
@@ -400,7 +400,7 @@ namespace cli::detail
                 requireFile(modelPath, "MACE model file");
         }
 
-        if (isQMActivated(settings.generalSettings.getJobtype()) &&
+        if (isQMActivated(settings.generalSettings.get_jobType()) &&
             settings.qmSettings.get_qmMethod() == QMMethod::ORCA)
         {
             requireFile(settings.fileSettings.get_orcaFile(), "ORCA template");
@@ -409,7 +409,7 @@ namespace cli::detail
         validateInstalledExternalQMScript(
             settings.qmSettings,
             settings.externalQMSettings,
-            settings.generalSettings.getJobtype()
+            settings.generalSettings.get_jobType()
         );
     }
 
@@ -513,7 +513,6 @@ cli::ValidationResult cli::validateInputFile(
             false
         );
         reader.read();
-        reader.postProcess();
         reader.validateInputConfiguration(settings);
         // only the kinetics are resolved here: a full Settings::finalize()
         // would also rewrite e.g. the qm_script into its full path
@@ -524,7 +523,7 @@ cli::ValidationResult cli::validateInputFile(
         {
             detail::validateCompiledCapabilities(
                 settings.qmSettings,
-                settings.generalSettings.getJobtype()
+                settings.generalSettings.get_jobType()
             );
             detail::validateEffectiveFiles(settings);
         }

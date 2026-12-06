@@ -22,13 +22,12 @@
 
 #include "simulationBoxInputParser.hpp"
 
-#include "inputKeyAdapter.hpp"
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "potentialSettings.hpp"
 #include "rangeValidator.hpp"
 #include "simulationBoxSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input
 {
@@ -37,8 +36,7 @@ namespace input
      * @brief Construct a new Input File Parser Simulation Box:: Input File
      * Parser Simulation Box object
      *
-     * @details following keywords are added to the _keywordFuncMap,
-     * _keywordRequiredMap and _keywordCountMap: 1) rcoulomb "<double>" 2)
+     * @details following keywords are registered: 1) rcoulomb "<double>" 2)
      * density
      * "<double>"
      *
@@ -55,6 +53,7 @@ namespace input
     {
         addCoulombRadiusKey();
         addNonCoulombRadiusKey();
+        addNonCoulombRadiusWaterKey();
         addDensityKey();
         addInitializeVelocitiesKey();
     }
@@ -75,15 +74,13 @@ namespace input
         const auto setValue = [this](double value)
         { _potentialSettings->setCoulombRadiusCutoffByUser(value * angstrom); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -106,15 +103,44 @@ namespace input
             );
         };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
+    }
 
-        addKeyword(metaData.name, adapt(key), false);
+    /**
+     * @brief adds the non-coulomb radius key for water models to the key
+     * registry
+     */
+    void SimulationBoxInputParser::addNonCoulombRadiusWaterKey()
+    {
+        const auto metaData = KeyMetadata{
+            .name  = "rnoncoulomb_water",
+            .title = "Non-Coulomb cutoff radius for water models",
+            .description =
+                "Specifies the cutoff radius for Non-Coulomb interactions in "
+                "water models",
+            .unit = "angstrom"
+        };
+
+        const auto setValue = [this](double value)
+        {
+            _potentialSettings->set_nonCoulombRadiusCutoffWaterByUser(
+                value * angstrom
+            );
+        };
+
+        getRegistry().registerKey(
+            KeyRegistry<double>{
+                .metadata   = metaData,
+                .onSet      = setValue,
+                .validators = {makeShared(PositiveGTDoubleValidator)}
+            }
+        );
     }
 
     /**
@@ -132,15 +158,13 @@ namespace input
         const auto setValue = [settings = _settings](double value)
         { settings->set_densityByUser(value * kg_per_litre); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<double>{
                 .metadata   = metaData,
                 .onSet      = setValue,
                 .validators = {makeShared(PositiveGTDoubleValidator)}
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
     /**
@@ -159,15 +183,13 @@ namespace input
         const auto setValue = [settings = _settings](InitVelocities value)
         { settings->set_initializeVelocitiesByUser(value); };
 
-        auto &key = _getRegistry().registerKey(
+        getRegistry().registerKey(
             KeyRegistry<InitVelocities>{
                 .metadata     = metaData,
                 .defaultValue = InitVelocities::FALSE,
                 .onSet        = setValue
             }
         );
-
-        addKeyword(metaData.name, adapt(key), false);
     }
 
 }   // namespace input

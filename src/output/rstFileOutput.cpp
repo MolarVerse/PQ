@@ -31,7 +31,7 @@
 
 #include "enums/rstMetaData.hpp"
 #include "frame.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "version.hpp"
 
 namespace out
@@ -81,8 +81,6 @@ namespace out
             }
         }
 
-        constexpr std::size_t RST_VELOCITY_WIDTH = 19;
-
     }   // namespace
 
     /**
@@ -121,6 +119,8 @@ namespace out
     {
         using textFormat::FIXED_WIDTH;
         using textFormat::NAME_WIDTH;
+
+        constexpr std::size_t velocityWidth = 19;
 
         std::ostringstream buffer;
 
@@ -170,7 +170,7 @@ namespace out
 
             for (const double value : {vel[0], vel[1], vel[2]})
             {
-                _buffer.exactScientific(readable(value), RST_VELOCITY_WIDTH)
+                _buffer.exactScientific(readable(value), velocityWidth)
                     .put('\t');
             }
 

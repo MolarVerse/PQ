@@ -49,6 +49,7 @@ namespace input
        public:
         explicit GeneralInputParser(GeneralSettings &generalSettings);
 
+        void addIgnoreRestartVersionMismatchKey();
         void addFloatingPointTypeKey();
         void addDimensionalityKey();
         void addRandomSeedKey();

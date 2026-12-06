@@ -18,6 +18,7 @@ add_library(settings
     hessianSettings.cpp
     resetKineticsSettings.cpp
     referenceSettings.cpp
+    unitSettings.cpp
 )
 
 target_include_directories(settings

@@ -31,7 +31,7 @@
 #include "hybridSettings.hpp"
 #include "resetKineticsSettings.hpp"
 #include "timingsSettings.hpp"
-#include "unit_types.hpp"
+#include "units/temperature.hpp"
 
 namespace
 {
@@ -53,7 +53,7 @@ namespace
         const auto thermostatType = thermostatSettings.get_thermostatType();
         const auto hasRamp        = kinetics.is_startTemperatureSetByUser();
 
-        if (isMDJobType(generalSettings.getJobtype()) &&
+        if (isMDJobType(generalSettings.get_jobType()) &&
             (thermostatType == ThermostatType::BERENDSEN ||
              thermostatType == ThermostatType::VELOCITY_RESCALING))
         {
@@ -144,22 +144,23 @@ namespace
  */
 void Settings::finalize()
 {
+    generalSettings.finalize(referenceSettings);
     kinetics.finalize(timings.get_numberOfSteps());
-    potentialSettings.finalize(generalSettings.getJobtype());
+    potentialSettings.finalize(generalSettings.get_jobType());
     resetKinetics.finalize(timings.get_numberOfSteps());
     manostatSettings.finalize(referenceSettings);
     outputFiles.finalize(
-        generalSettings.getJobtype(),
+        generalSettings.get_jobType(),
         hessianSettings.get_optimizeBeforeHessian()
     );
     waterModelSettings.finalize(referenceSettings);
     constraintSettings.finalize(
         referenceSettings,
         waterModelSettings,
-        generalSettings.getJobtype()
+        generalSettings.get_jobType()
     );
     thermostatSettings.finalize(referenceSettings);
-    hybridSettings.finalize(fileSettings, generalSettings.getJobtype());
+    hybridSettings.finalize(fileSettings, generalSettings.get_jobType());
 
     const auto& qmMethod = qmSettings.get_qmMethod();
 

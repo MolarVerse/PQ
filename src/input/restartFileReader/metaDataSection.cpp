@@ -135,7 +135,7 @@ namespace input::restartFile
     {
         try
         {
-            settings.generalSettings.setRestartVersionByUser(
+            settings.generalSettings.set_restartVersionByUser(
                 SemVer::from_string(version)
             );
         }

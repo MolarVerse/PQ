@@ -28,7 +28,7 @@
 
 #include "outputMessages.hpp"
 #include "systemInfo.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests writing header to stdout

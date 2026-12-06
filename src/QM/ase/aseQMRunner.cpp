@@ -33,7 +33,7 @@
 #include <vector>
 
 #include "aseQMRunnerDetail.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 #if !defined(_WIN32)
 #include <pthread.h>
@@ -441,7 +441,7 @@ namespace QM
                 _ase->atoms.attr("get_stress")(pybind11::arg("voigt") = false);
 
             _ase->forces = forces.cast<pybind11::array_t<double>>();
-            _energy      = energy.cast<double>();
+            _energy      = energy.cast<double>() * eV;
             _ase->stress = stress.cast<pybind11::array_t<double>>();
         }
         catch (const pybind11::error_already_set &)
@@ -512,7 +512,7 @@ namespace QM
         physicalData::PhysicalData &physicalData
     ) const
     {
-        physicalData.set_qmEnergy(_energy * eV * avogadro_constant);
+        physicalData.set_qmEnergy(_energy * avogadro_constant);
     }
 
     /**

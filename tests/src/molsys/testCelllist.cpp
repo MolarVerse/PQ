@@ -35,7 +35,7 @@
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 TEST_F(TestCellList, determineCellSize)
@@ -295,7 +295,7 @@ TEST_F(TestCellList, clonePreservesNumberOfCellsAndNeighbourCells)
     const auto cloned = _cellList->clone();
 
     ASSERT_NE(cloned, nullptr);
-    EXPECT_EQ(cloned->getNumberOfCells(), _cellList->getNumberOfCells());
+    EXPECT_EQ(cloned->get_nCells(), _cellList->get_nCells());
     EXPECT_EQ(
         cloned->getNumberOfNeighbourCells(),
         _cellList->getNumberOfNeighbourCells()

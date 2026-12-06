@@ -37,7 +37,7 @@
 #include "qmSettings.hpp"
 #include "testSetup.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace
 {
@@ -62,7 +62,7 @@ namespace
         engine::Engine &engine
     )
     {
-        settings.generalSettings.setJobtypeByUser(JobType::QMMM_MD);
+        settings.generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
         settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
         settings.hybridSettings.set_forcedCoreListByUser({});
         settings.hybridSettings.set_forcedLayerListByUser({});
@@ -88,7 +88,7 @@ namespace
 TEST_F(TestSetup, setupHybridIsNoOpWhenQMMMNotActive)
 {
     // not QMMM_MD
-    _settings->generalSettings.setJobtypeByUser(JobType::MM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     EXPECT_NO_THROW(setup::setupHybrid(*_engine));
 }
 

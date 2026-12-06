@@ -73,7 +73,7 @@ namespace input::restartFile
         std::vector<std::unique_ptr<RestartFileSection>> _sections;
 
        public:
-        explicit RestartFileReader(const std::string &filename);
+        explicit RestartFileReader(const std::string &fileName);
 
         void read(
             Settings              &settings,
@@ -85,7 +85,17 @@ namespace input::restartFile
         );
 
        private:
-        static void _writeStepInfo(
+        void _finalize(
+            Settings                    &settings,
+            const molsys::SimulationBox &simulationBox,
+            out::LogOutput              &logOutput
+        ) const;
+        void _integrityCheck(
+            Settings                    &settings,
+            const molsys::SimulationBox &simulationBox,
+            out::LogOutput              &logOutput
+        ) const;
+        static void _writeInfo(
             const Settings &settings,
             out::LogOutput &logOutput
         );

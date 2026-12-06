@@ -36,7 +36,7 @@
 #include "moleculeType.hpp"
 #include "simulationBox.hpp"
 #include "stringUtilities.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input::restartFile
 {

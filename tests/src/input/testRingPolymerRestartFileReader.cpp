@@ -39,7 +39,7 @@
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace
 {
@@ -90,7 +90,7 @@ class TestRingPolymerRestartFileReader : public ::testing::Test
 void TestRingPolymerRestartFileReader::SetUp()
 {
     _settings = std::make_unique<Settings>();
-    _settings->generalSettings.setJobtypeByUser(JobType::RING_POLYMER_QM_MD);
+    _settings->generalSettings.set_jobTypeByUser(JobType::RING_POLYMER_QM_MD);
     _settings->ringPolymerSettings.set_numberOfBeadsByUser(2);
     _settings->fileSettings.set_rpmdStartFileByUser(FILE_NAME);
     _settings->timings.set_numberOfStepsByUser(1);

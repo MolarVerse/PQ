@@ -37,7 +37,7 @@
 #include "moleculeType.hpp"
 #include "potentialBruteForce.hpp"
 #include "potentialSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @class TestGuffDatReader
@@ -53,10 +53,13 @@ class TestGuffDatReader : public ::testing::Test
     std::unique_ptr<engine::Engine>                _engine;
 
     void SetUp() override;
+
+    void TearDown() override;
 };
 
 inline void TestGuffDatReader::SetUp()
 {
+    static_cast<void>(std::remove("default.log"));
     auto moleculeType1 = molsys::MoleculeType();
     moleculeType1.setNumberOfAtoms(2);
     moleculeType1.setMoltype(MolType{1});
@@ -123,6 +126,14 @@ inline void TestGuffDatReader::SetUp()
     _settings.potentialSettings.set_nonCoulombTypeByUser(NonCoulombType::GUFF);
 
     _guffDatReader = std::make_unique<input::guffdat::GuffDatReader>(*_engine);
+
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    _settings.finalize();
+}
+
+inline void TestGuffDatReader::TearDown()
+{
+    static_cast<void>(std::remove("default.log"));
 }
 
 #endif   // TESTS__INCLUDE__INPUT__TEST_GUFF_DAT_READER_HPP

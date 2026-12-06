@@ -28,9 +28,10 @@
 #include "dihedralSection.hpp"
 #include "engine.hpp"
 #include "exceptions.hpp"
+#include "testBeginEnd.hpp"
 #include "testParameterFileSection.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief test bonds section processing one line
@@ -39,8 +40,11 @@
 TEST_F(TestParameterFileSection, processSectionDihedral)
 {
     std::vector<std::string> lineElements = {"0", "1.22", "234.3", "324.3"};
-    input::parameterFile::DihedralSection dihedralSection;
-    dihedralSection.processSection(lineElements, 0, *_processData);
+    input::parameterFile::DihedralSection dihedralSection(
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    );
+    TestBeginEndSectionUtils::processSection(dihedralSection, lineElements, 0);
 
     const auto &dihedralTypes = _engine->getForceField()->getDihedralTypes();
 
@@ -52,7 +56,11 @@ TEST_F(TestParameterFileSection, processSectionDihedral)
 
     lineElements = {"1", "2", "1.0", "0", "2"};
     EXPECT_THROW_MSG(
-        dihedralSection.processSection(lineElements, 0, *_processData),
+        TestBeginEndSectionUtils::processSection(
+            dihedralSection,
+            lineElements,
+            0
+        ),
         exc::ParameterFileException,
         "Wrong number of arguments in parameter file dihedral section at line "
         "0 - number of elements has to be 4!"
@@ -60,7 +68,11 @@ TEST_F(TestParameterFileSection, processSectionDihedral)
 
     lineElements = {"1", "2", "-1.0", "3"};
     EXPECT_THROW_MSG(
-        dihedralSection.processSection(lineElements, 0, *_processData),
+        TestBeginEndSectionUtils::processSection(
+            dihedralSection,
+            lineElements,
+            0
+        ),
         exc::ParameterFileException,
         "Parameter file dihedral section at line 0 - periodicity has to be "
         "positive!"
@@ -69,12 +81,18 @@ TEST_F(TestParameterFileSection, processSectionDihedral)
 
 TEST_F(TestParameterFileSection, endedNormallyDihedral)
 {
-    auto dihedralSection = input::parameterFile::DihedralSection();
-    ASSERT_NO_THROW(dihedralSection.endedNormally(true));
+    auto dihedralSection = input::parameterFile::DihedralSection(
+        _settings.fileSettings.get_parameterFile(),
+        *_engine->getForceField()
+    );
+    ASSERT_NO_THROW(
+        TestBeginEndSectionUtils::endedNormally(dihedralSection, true)
+    );
 
     ASSERT_THROW_MSG(
-        dihedralSection.endedNormally(false),
+        TestBeginEndSectionUtils::endedNormally(dihedralSection, false),
         exc::ParameterFileException,
-        "Parameter file dihedrals section ended abnormally!"
+        "Section dihedrals section ended abnormally in file " +
+            _settings.fileSettings.get_parameterFile() + "!"
     );
 }
