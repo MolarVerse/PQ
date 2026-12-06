@@ -24,6 +24,7 @@
 #define INPUT__GUFF_DAT_READER_HPP
 
 #include <cstddef>
+#include <mstd/utils/members.hpp>
 #include <string>
 #include <vector>
 

@@ -31,7 +31,7 @@
 #include "testBeginEnd.hpp"
 #include "testTopologySection.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /*
  * @brief Test for the DistanceConstraintsSection class

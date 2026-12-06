@@ -22,7 +22,7 @@
 
 #include "coulombShiftedPotential.hpp"
 
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace pot
 {

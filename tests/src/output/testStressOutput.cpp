@@ -28,7 +28,7 @@
 #include "physicalData.hpp"
 #include "stressOutput.hpp"
 #include "testOutputBase.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 
 TEST(TestStressOutput, writeEmitsStepAndAllNineTensorComponents)

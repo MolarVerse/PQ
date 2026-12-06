@@ -41,7 +41,7 @@
 #include "restartFileSection.hpp"
 #include "testRestartFileSection.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests the keyword function
@@ -104,13 +104,13 @@ TEST_F(TestAtomSection, notEnoughElementsInLine)
     line[2]           = "1";
     for (size_t i = 3; i < 21; ++i) line[i] = "1.0";
 
-    std::string filename = "data/atomSection/testNotEnoughAtomsInMolecule.rst";
+    std::string fileName = "data/atomSection/testNotEnoughAtomsInMolecule.rst";
 
     auto molecule = molsys::MoleculeType(MolType{1});
     molecule.setNumberOfAtoms(3);
     _engine->get_simulationBox().get_moleculeTypes().push_back(molecule);
 
-    std::ifstream file(filename);
+    std::ifstream file(fileName);
     _section->setFilePointer(&file);
 
     ASSERT_THROW_MSG(
@@ -126,9 +126,9 @@ TEST_F(TestAtomSection, notEnoughElementsInLine)
 
     line[2] = "1";
 
-    std::string filename2 =
+    std::string fileName2 =
         "data/atomSection/testNotEnoughAtomsInMolecule2.rst";
-    std::ifstream fp2(filename2);
+    std::ifstream fp2(fileName2);
     _section->setFilePointer(&fp2);
 
     ASSERT_THROW_MSG(
@@ -149,14 +149,14 @@ TEST_F(TestAtomSection, numberOfArgumentsWithinMolecule)
     line[2]   = "1";
     for (size_t i = 3; i < 21; ++i) line[i] = "1.0";
 
-    std::string filename =
+    std::string fileName =
         "data/atomSection/testNumberOfArgumentsWithinMolecule.rst";
 
     auto molecule = molsys::MoleculeType(MolType{1});
     molecule.setNumberOfAtoms(3);
     _engine->get_simulationBox().get_moleculeTypes().push_back(molecule);
 
-    std::ifstream file(filename);
+    std::ifstream file(fileName);
     _section->setFilePointer(&file);
 
     size_t lineNumber = 0;
@@ -179,7 +179,7 @@ TEST_F(TestAtomSection, testProcess)
     line[2]   = "1";
     for (size_t i = 3; i < 21; ++i) line[i] = "1.0";
 
-    std::string filename = "data/atomSection/testProcess.rst";
+    std::string fileName = "data/atomSection/testProcess.rst";
 
     auto molecule = molsys::MoleculeType(MolType{1});
     molecule.setNumberOfAtoms(3);
@@ -189,7 +189,7 @@ TEST_F(TestAtomSection, testProcess)
     molecule2.setNumberOfAtoms(4);
     _engine->get_simulationBox().addMoleculeType(molecule2);
 
-    std::ifstream file(filename);
+    std::ifstream file(fileName);
     _section->setFilePointer(&file);
 
     size_t lineNumber = 0;

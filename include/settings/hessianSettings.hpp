@@ -25,7 +25,7 @@
 
 #include "enums/hessian.hpp"
 #include "setting.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 /**
  * @brief Class representing the settings for Hessian calculations.

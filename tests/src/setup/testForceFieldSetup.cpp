@@ -36,7 +36,7 @@
 #include "molecule.hpp"
 #include "strongTypes.hpp"
 #include "testSetup.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief test setupBonds function

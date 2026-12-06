@@ -41,13 +41,13 @@
 namespace
 {
     void readKeywordList(
-        const std::string        &filename,
+        const std::string        &fileName,
         std::vector<std::string> &keywords,
         std::vector<std::string> &values
     )
     {
         std::string   line;
-        std::ifstream inputFile(filename);
+        std::ifstream inputFile(fileName);
 
         while (getline(inputFile, line))
         {
@@ -137,8 +137,9 @@ TEST_F(TestInputFileReader, testRequiredKeywordsAreChecked)
 
 TEST_F(TestInputFileReader, testReadFileNotFound)
 {
-    std::string filename = "data/inputFileReader/inputFileNotFound.txt";
-    _inputFileReader->setFilename(filename);
+    std::string fileName = "data/inputFileReader/inputFileNotFound.txt";
+    _inputFileReader =
+        std::make_unique<input::InputFileReader>(fileName, _settings);
     ASSERT_THROW_MSG(
         _inputFileReader->read(),
         exc::InputFileException,
@@ -148,9 +149,9 @@ TEST_F(TestInputFileReader, testReadFileNotFound)
 
 TEST_F(TestInputFileReader, testReadInputFileFunction)
 {
-    std::string filename = "data/inputFileReader/inputFile.txt";
+    std::string fileName = "data/inputFileReader/inputFile.txt";
     _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
-    ASSERT_NO_THROW(input::readInputFile(filename, _settings));
+    ASSERT_NO_THROW(input::readInputFile(fileName, _settings));
 }
 
 TEST_F(TestInputFileReader, testReadInputFileReactionFieldMissingEpsilon)

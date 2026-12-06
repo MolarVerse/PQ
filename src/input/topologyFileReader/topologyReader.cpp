@@ -72,56 +72,56 @@ namespace input::topology
     /**
      * @brief constructor
      *
-     * @details Sets filename and engine - also initializes the file pointer
+     * @details Sets fileName and engine - also initializes the file pointer
      * _fp. Then all possible topology sections are added to _topologySections.
      *
-     * @param filename Name of the topology file
+     * @param fileName Name of the topology file
      * @param simulationBox Reference to the simulation box
      * @param forceField Pointer to the force field (can be nullptr)
      * @param constraints Pointer to the constraints (can be nullptr)
      */
     TopologyReader::TopologyReader(
-        const std::string        &filename,
+        const std::string        &fileName,
         molsys::SimulationBox    &simulationBox,
         ff::ForceField           *forceField,
         constraints::Constraints *constraints
     )
-        : BeginEndReader<ExceptionType::TopologyError>(filename),
+        : BeginEndReader<ExceptionType::TopologyError>(fileName),
           _simBox(simulationBox)
     {
         if (forceField != nullptr)
         {
             _addSection(
                 std::make_unique<BondSection>(
-                    filename,
+                    fileName,
                     simulationBox,
                     *forceField
                 )
             );
             _addSection(
                 std::make_unique<AngleSection>(
-                    filename,
+                    fileName,
                     simulationBox,
                     *forceField
                 )
             );
             _addSection(
                 std::make_unique<DihedralSection>(
-                    filename,
+                    fileName,
                     simulationBox,
                     *forceField
                 )
             );
             _addSection(
                 std::make_unique<ImproperDihedralSection>(
-                    filename,
+                    fileName,
                     simulationBox,
                     *forceField
                 )
             );
             _addSection(
                 std::make_unique<JCouplingSection>(
-                    filename,
+                    fileName,
                     simulationBox,
                     *forceField
                 )
@@ -140,14 +140,14 @@ namespace input::topology
         {
             _addSection(
                 std::make_unique<ShakeSection>(
-                    filename,
+                    fileName,
                     simulationBox,
                     *constraints
                 )
             );
             _addSection(
                 std::make_unique<DistanceConstraintsSection>(
-                    filename,
+                    fileName,
                     simulationBox,
                     *constraints
                 )
@@ -208,13 +208,13 @@ namespace input::topology
                 "Topology file needed for requested simulation setup"
             );
 
-        const auto filename = fileSettings.get_topologyFile();
+        const auto fileName = fileSettings.get_topologyFile();
 
-        out::StdoutOutput::writeRead("Topology File", filename);
-        logOutput.writeRead("Topology File", filename);
+        out::StdoutOutput::writeRead("Topology File", fileName);
+        logOutput.writeRead("Topology File", fileName);
 
         TopologyReader
-            topologyReader(filename, simulationBox, forceField, constraints);
+            topologyReader(fileName, simulationBox, forceField, constraints);
         topologyReader.read();
     }
 

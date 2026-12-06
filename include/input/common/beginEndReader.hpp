@@ -41,13 +41,13 @@ namespace input
     class BeginEndReader
     {
        private:
-        std::string                                              _filename;
+        std::string                                              _fileName;
         std::vector<std::unique_ptr<BeginEndSection<Exception>>> _sections;
         std::unordered_set<std::string> _possibleSectionNames;
         std::unordered_set<std::string> _parsedSectionNames;
 
        public:
-        explicit BeginEndReader(std::string filename);
+        explicit BeginEndReader(std::string fileName);
         virtual ~BeginEndReader();
 
         void read();

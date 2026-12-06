@@ -27,7 +27,7 @@
 
 #include "resetKinetics.hpp"
 #include "simulationBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 #ifdef WITH_MPI
 #include <mpi.h>

@@ -23,7 +23,7 @@
 #ifndef CONFIG__CONSTANTS_HPP
 #define CONFIG__CONSTANTS_HPP
 
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 constexpr auto COLINEAR_SINALPHA_THRESHOLD = 1.0e-10;
 constexpr auto GUFF_DAT_COULOMB_PREFACTOR_THRESHOLD =

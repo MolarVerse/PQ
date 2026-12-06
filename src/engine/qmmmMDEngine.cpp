@@ -38,7 +38,7 @@
 #include "mdEngine.hpp"
 #include "molecule.hpp"
 #include "randomNumberGenerator.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "vector3d.hpp"
 #include "virial.hpp"
 

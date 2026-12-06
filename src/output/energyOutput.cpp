@@ -28,7 +28,7 @@
 #include <ostream>
 
 #include "energyColumns.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace out
 {

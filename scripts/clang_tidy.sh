@@ -12,6 +12,9 @@ compile_db="."
 # a large change keeps growing (the headers are parsed again and again) and has
 # been killed on the CI runner; 0 checks everything in one process.
 batch_size="${CLANG_TIDY_BATCH_SIZE:-30}"
+# Optional selection of batches to run, e.g. "2", "1,3" or "2-4,6" (1-based).
+# Empty runs every batch.
+batch_select=""
 while [[ $# -gt 0 ]]; do
     case "$1" in
     --all)
@@ -38,6 +41,10 @@ while [[ $# -gt 0 ]]; do
         batch_size="$2"
         shift 2
         ;;
+    --batches)
+        batch_select="$2"
+        shift 2
+        ;;
     *)
         echo "Unknown option: $1"
         exit 1
@@ -47,6 +54,12 @@ done
 
 if ! [[ "$batch_size" =~ ^[0-9]+$ ]]; then
     echo "--batch-size needs a number of files (0 = all in one process), got: $batch_size"
+    exit 1
+fi
+
+if [[ -n "$batch_select" ]] &&
+    ! [[ "$batch_select" =~ ^[0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*$ ]]; then
+    echo "--batches needs a list like 2 or 1,3 or 2-4,6, got: $batch_select"
     exit 1
 fi
 
@@ -141,6 +154,9 @@ run_clangd_tidy() {
 
 total=${#files[@]}
 if ((batch_size == 0 || batch_size >= total)); then
+    if [[ -n "$batch_select" ]]; then
+        echo "  Only one batch exists; ignoring --batches $batch_select"
+    fi
     run_clangd_tidy "${files[@]}"
     exit $?
 fi
@@ -149,11 +165,29 @@ fi
 # the exit status is the first failing one.
 batches=$(((total + batch_size - 1) / batch_size))
 echo "  Batches: $batches of up to $batch_size files"
+
+batch_selected() {
+    local number="$1" part low high
+    [[ -z "$batch_select" ]] && return 0
+    local IFS=','
+    for part in $batch_select; do
+        low="${part%-*}"
+        high="${part#*-}"
+        ((number >= low && number <= high)) && return 0
+    done
+    return 1
+}
+
+if [[ -n "$batch_select" ]]; then
+    echo "  Selected batches: $batch_select"
+fi
 status=0
 for ((start = 0; start < total; start += batch_size)); do
+    number=$((start / batch_size + 1))
+    batch_selected "$number" || continue
     last=$((start + batch_size))
     ((last > total)) && last=$total
-    echo "  Batch $((start / batch_size + 1)) of $batches: files $((start + 1))-$last"
+    echo "  Batch $number of $batches: files $((start + 1))-$last"
     run_clangd_tidy "${files[@]:start:batch_size}"
     code=$?
     ((status == 0)) && status=$code

@@ -26,7 +26,7 @@
 #include "manostatSettings.hpp"
 #include "simulationBox.hpp"
 #include "timerId.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 namespace virial
 {

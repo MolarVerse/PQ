@@ -32,10 +32,12 @@
 
 #include "atomicNumber.hpp"
 #include "box.hpp"
+#include "enums/units.hpp"
 #include "exceptions.hpp"
 #include "frame.hpp"
 #include "staticMatrix.hpp"
-#include "units.hpp"
+#include "unitSettings.hpp"
+#include "units/units.hpp"
 #include "version.hpp"
 
 #ifdef WITH_HDF5
@@ -81,7 +83,13 @@ namespace out
 
         std::vector<float> buffer;
 
-        Impl(const std::string &filename, bool overwrite);
+        mstd::ConstRef<UnitSettings> unitSettings;
+
+        Impl(
+            const std::string  &fileName,
+            bool                overwrite,
+            const UnitSettings &unitSettings
+        );
 
         void init(const Frame &frame);
         void write(const Frame &frame, std::size_t step, const Time &time);
@@ -98,20 +106,25 @@ namespace out
     /**
      * @brief create the file and write the H5MD header
      *
-     * @param filename
+     * @param fileName
      * @param overwrite whether an existing file may be replaced
-     * @param timeStepInFs
+     * @param unitSettings units of the written datasets, only referenced
      */
-    H5mdOutput::Impl::Impl(const std::string &filename, bool overwrite)
+    H5mdOutput::Impl::Impl(
+        const std::string  &fileName,
+        bool                overwrite,
+        const UnitSettings &unitSettings_
+    )
         : file(
               H5Fcreate(
-                  filename.c_str(),
+                  fileName.c_str(),
                   overwrite ? H5F_ACC_TRUNC : H5F_ACC_EXCL,
                   H5P_DEFAULT,
                   H5P_DEFAULT
               ),
               H5Fclose
-          )
+          ),
+          unitSettings(unitSettings_)
     {
         const auto h5md = hdf5::createGroup(file.get(), "h5md");
         hdf5::writeAttribute(h5md.get(), "version", std::vector<int>{1, 1});
@@ -160,33 +173,35 @@ namespace out
 
         const auto nAtomsShape = static_cast<hsize_t>(nAtoms);
 
+        const auto units = unitSettings->getH5MDOutputUnits();
+
         box = std::make_unique<hdf5::Element<double>>(
             boxGroup.get(),
             "edges",
             H5T_IEEE_F64LE,
             hdf5::Shape{3, 3},
-            "Angstrom"
+            unitLabel(units.box, UnitLabelStyle::H5MD)
         );
         position = std::make_unique<hdf5::Element<float>>(
             all.get(),
             "position",
             H5T_IEEE_F32LE,
             hdf5::Shape{nAtomsShape, 3},
-            "Angstrom"
+            unitLabel(units.position, UnitLabelStyle::H5MD)
         );
         velocity = std::make_unique<hdf5::Element<float>>(
             all.get(),
             "velocity",
             H5T_IEEE_F32LE,
             hdf5::Shape{nAtomsShape, 3},
-            "Angstrom fs-1"
+            unitLabel(units.velocity, UnitLabelStyle::H5MD)
         );
         force = std::make_unique<hdf5::Element<float>>(
             all.get(),
             "force",
             H5T_IEEE_F32LE,
             hdf5::Shape{nAtomsShape, 3},
-            "kcal mol-1 Angstrom-1"
+            unitLabel(units.force, UnitLabelStyle::H5MD)
         );
         charge = std::make_unique<hdf5::Element<float>>(
             all.get(),
@@ -268,8 +283,10 @@ namespace out
         const auto stepValue = static_cast<std::int64_t>(step);
 
         // H5MD edges are the box vectors as rows
-        const auto edges = linalg::transpose(frame.box->getBoxMatrix())
-                               .numerical_value_in(angstrom)
+        const auto edges = toUnit(
+                               linalg::transpose(frame.box->getBoxMatrix()),
+                               unitSettings->getH5MDOutputUnits().box
+        )
                                .toStdVector();
 
         box->append(
@@ -279,37 +296,32 @@ namespace out
         );
 
         const auto &atoms = frame.atoms;
+        const auto &units = unitSettings->getH5MDOutputUnits();
         appendVectors(
             *position,
             stepValue,
             time.numerical_value_in(fs),
-            [&](std::size_t atomIndex)
+            [&, positionUnit = units.position](std::size_t atomIndex)
             {
-                return frame.box->wrapPositionIntoBox(atoms[atomIndex].position)
-                    .numerical_value_in(angstrom);
+                return toUnit(
+                    frame.box->wrapPositionIntoBox(atoms[atomIndex].position),
+                    positionUnit
+                );
             }
         );
         appendVectors(
             *velocity,
             stepValue,
             time.numerical_value_in(fs),
-            [&](std::size_t atomIndex)
-            {
-                return atoms[atomIndex].velocity.numerical_value_in(
-                    angstrom / fs
-                );
-            }
+            [&, velocityUnit = units.velocity](std::size_t atomIndex)
+            { return toUnit(atoms[atomIndex].velocity, velocityUnit); }
         );
         appendVectors(
             *force,
             stepValue,
             time.numerical_value_in(fs),
-            [&](std::size_t atomIndex)
-            {
-                return atoms[atomIndex].force.numerical_value_in(
-                    kcal_per_mol / angstrom
-                );
-            }
+            [&, forceUnit = units.force](std::size_t atomIndex)
+            { return toUnit(atoms[atomIndex].force, forceUnit); }
         );
 
         for (std::size_t atomIndex = 0; atomIndex < nAtoms; ++atomIndex)
@@ -338,22 +350,28 @@ namespace out
     /**
      * @brief create the H5MD file
      *
-     * @param filename
+     * @param fileName
      * @param overwrite whether an existing file may be replaced
-     * @param timeStep in fs, for the time of each frame
+     * @param unitSettings units of the written datasets, only referenced
      *
      * @throw InputFileException if the file exists and overwrite is false
      */
-    H5mdOutput::H5mdOutput(const std::string &filename, bool overwrite)
+    H5mdOutput::H5mdOutput(
+        const std::string  &fileName,
+        bool                overwrite,
+        const UnitSettings &unitSettings
+    )
     {
-        if (!overwrite && std::filesystem::exists(filename))
+        // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/1399
+        // remove exception from constructor
+        if (!overwrite && std::filesystem::exists(fileName))
         {
             throw exc::InputFileException(
-                "File already exists - filename = " + filename
+                "File already exists - fileName = " + fileName
             );
         }
 
-        _impl = std::make_unique<Impl>(filename, overwrite);
+        _impl = std::make_unique<Impl>(fileName, overwrite, unitSettings);
     }
 
     /**
@@ -382,8 +400,9 @@ namespace out
      * refuses traj_format = h5md before
      */
     H5mdOutput::H5mdOutput(
-        const std::string & /*filename*/,
-        bool /*overwrite*/
+        const std::string & /*fileName*/,
+        bool /*overwrite*/,
+        const UnitSettings & /*unitSettings*/
     )
     {
     }

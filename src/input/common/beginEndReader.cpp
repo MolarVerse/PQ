@@ -34,11 +34,11 @@ namespace input
     /**
      * @brief Construct a new Begin End Reader object
      *
-     * @param filename the name of the parameter file to read
+     * @param fileName the name of the parameter file to read
      */
     template <ExceptionType Exception>
-    BeginEndReader<Exception>::BeginEndReader(std::string filename)
-        : _filename(std::move(filename))
+    BeginEndReader<Exception>::BeginEndReader(std::string fileName)
+        : _fileName(std::move(fileName))
     {
     }
 
@@ -79,7 +79,7 @@ namespace input
         {
             throw exc::CriticalException<Exception>(
                 "Section with title \"" + lineElements[0] +
-                "\" has already been parsed in file \"" + _filename + "\""
+                "\" has already been parsed in file \"" + _fileName + "\""
             );
         }
 
@@ -87,7 +87,7 @@ namespace input
         {
             out::StdoutOutput::writeSetupWarning(
                 "Section with title \"" + lineElements[0] +
-                "\" is a valid Section for file \"" + _filename +
+                "\" is a valid Section for file \"" + _fileName +
                 "\", but with the current configuration it cannot be used"
             );
             return nullptr;
@@ -95,7 +95,7 @@ namespace input
 
         throw exc::CriticalException<Exception>(
             "Unknown section \"" + lineElements[0] + "\" in file \"" +
-            _filename + "\""
+            _fileName + "\""
         );
     }
 
@@ -103,7 +103,7 @@ namespace input
      * @brief reads a file and processes its sections according to the defined
      * begin-end structure
      *
-     * @details This function reads the file specified by _filename line by
+     * @details This function reads the file specified by _fileName line by
      * line. For each line, it removes comments and splits the line into
      * elements. It then determines the corresponding section based on the first
      * element and processes the line using that section. After processing, the
@@ -118,7 +118,7 @@ namespace input
         std::string line;
         size_t      lineNumber = 1;
 
-        std::fstream filePointer{_filename};
+        std::fstream filePointer{_fileName};
 
         while (getline(filePointer, line))
         {
@@ -189,7 +189,7 @@ namespace input
         {
             throw exc::InternalException(
                 "Section with title " + section->getTitle() +
-                " already exists when setting up reader for file " + _filename +
+                " already exists when setting up reader for file " + _fileName +
                 "!. This is definitely a developer error and should be fixed "
                 "in the code."
             );
@@ -213,7 +213,7 @@ namespace input
         {
             throw exc::InternalException(
                 "Possible section name " + sectionName +
-                " already exists when setting up reader for file " + _filename +
+                " already exists when setting up reader for file " + _fileName +
                 "!. This is definitely a developer error and should be fixed "
                 "in the code."
             );

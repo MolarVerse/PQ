@@ -37,7 +37,7 @@
 #include "simulationBox.hpp"
 #include "stringUtilities.hpp"
 #include "triclinicBox.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 namespace input::restartFile
 {

@@ -15,6 +15,7 @@ target_link_libraries(kinetics
     physicalData
     settings
     timings
+    units
 )
 
 install(TARGETS kinetics
