@@ -44,7 +44,7 @@ namespace cv
     namespace
     {
         /**
-         * @brief resolve 1-based global atom indices to atoms of the box
+         * @brief resolve global atom indices to atoms of the box
          *
          * @details SimulationBox keeps one flat atom list in global order
          * (the molecules hold consecutive slices of it), so this is a plain
