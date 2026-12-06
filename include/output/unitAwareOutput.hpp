@@ -50,7 +50,7 @@ namespace out
         UnitAwareOutput(std::string filename, const UnitSettings& unitSettings);
 
        protected:
-        INTERNAL_CONST_MSTD_CONST_REF_GETTER(_unitSettings);
+        INTERNAL_CONST_MSTD_REF_GETTER(_unitSettings);
     };
 }   // namespace out
 
