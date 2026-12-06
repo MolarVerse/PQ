@@ -40,7 +40,7 @@
 #include "interWaterParameters.hpp"
 #include "mTRIntraWater.hpp"
 #include "mdEngine.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "waterModelSettings.hpp"
 
 namespace setup

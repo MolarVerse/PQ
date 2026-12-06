@@ -30,8 +30,8 @@
 #include "defaults.hpp"
 #include "orthorhombicBox.hpp"
 #include "triclinicBox.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 #include "vector3d/vector3dClass.hpp"
 #include "vectorNear.hpp"
 

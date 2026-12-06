@@ -25,7 +25,7 @@
 #include <vector>
 
 #include "hybridSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 TEST(HybridSettingsTest, InnerRegionCenterRoundTrip)
 {

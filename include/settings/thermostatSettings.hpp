@@ -30,7 +30,8 @@
 #include "defaults.hpp"
 #include "enums/thermostat.hpp"
 #include "setting.hpp"
-#include "unit_types.hpp"
+#include "units/temperature.hpp"
+#include "units/unit_types.hpp"
 
 class ReferenceSettings;
 

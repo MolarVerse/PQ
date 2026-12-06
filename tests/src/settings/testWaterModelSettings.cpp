@@ -29,7 +29,7 @@
 #include <utility>
 
 #include "referenceSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "waterModelSettings.hpp"
 
 TEST(TestWaterModelSettings, FlagsAndEnumSettersRoundTrip)

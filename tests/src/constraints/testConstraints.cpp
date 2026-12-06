@@ -38,8 +38,8 @@
 #include "physicalData.hpp"
 #include "testSettings.hpp"
 #include "throwWithMessage.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests calculation of all bond constraints ref bond lengths

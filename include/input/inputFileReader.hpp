@@ -32,7 +32,7 @@
 #include "enums/jobType.hpp"
 #include "enums/potential.hpp"
 #include "inputFileParser.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 struct Settings;               // forward declaration
 class SimulationBoxSettings;   // forward declaration
@@ -84,12 +84,6 @@ namespace input
         void read();
         void process(const std::vector<std::string> &lineElements);
         void validateInputConfiguration(const Settings &settings) const;
-
-        /***************************
-         * standard setter methods *
-         ***************************/
-
-        void setFilename(std::string_view fileName);
 
         /***************************
          * standard getter methods *

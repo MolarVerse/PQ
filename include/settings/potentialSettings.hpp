@@ -30,7 +30,7 @@
 #include "enums/jobType.hpp"
 #include "enums/potential.hpp"
 #include "setting.hpp"
-#include "unit_types.hpp"
+#include "units/unit_types.hpp"
 
 /**
  * @struct CoulombPotentialConfig

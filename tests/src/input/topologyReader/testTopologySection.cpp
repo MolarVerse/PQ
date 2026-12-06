@@ -25,10 +25,12 @@
 #include <ostream>
 #include <vector>
 
+#include "bondSection.hpp"
 #include "exceptions.hpp"
 #include "shakeSection.hpp"
+#include "testBeginEnd.hpp"
 #include "throwWithMessage.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests full process function
@@ -36,7 +38,11 @@
  */
 TEST_F(TestTopologySection, processShakeSection)
 {
-    input::topology::ShakeSection shakeSection;
+    input::topology::ShakeSection shakeSection{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        _engine->get_constraints()
+    };
 
     std::ofstream outputStream(_topologyFileName.c_str());
 
@@ -48,14 +54,13 @@ TEST_F(TestTopologySection, processShakeSection)
 
     outputStream.close();
 
-    auto          lineElements = std::vector{std::string("")};
-    std::ifstream file(_topologyFileName.c_str());
+    auto         lineElements = std::vector{std::string("")};
+    std::fstream file(_topologyFileName.c_str());
     getline(file, lineElements[0]);
 
-    shakeSection.setFp(&file);
     size_t lineNumber = 1;
 
-    EXPECT_NO_THROW(shakeSection.process(lineElements, lineNumber, *_data));
+    EXPECT_NO_THROW(shakeSection.process(lineElements, lineNumber, file));
     const auto& constraints = _engine->get_constraints();
 
     EXPECT_EQ(constraints.getBondConstraints().size(), 2);
@@ -96,7 +101,11 @@ TEST_F(TestTopologySection, processShakeSection)
  */
 TEST_F(TestTopologySection, processShakeSectionIncorrectNumberOfElements)
 {
-    input::topology::ShakeSection shakeSection;
+    input::topology::ShakeSection shakeSection{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        _engine->get_constraints()
+    };
 
     std::ofstream outputStream(_topologyFileName.c_str());
 
@@ -106,14 +115,13 @@ TEST_F(TestTopologySection, processShakeSectionIncorrectNumberOfElements)
 
     outputStream.close();
 
-    auto          lineElements = std::vector{std::string("")};
-    std::ifstream file(_topologyFileName.c_str());
+    auto         lineElements = std::vector{std::string("")};
+    std::fstream file(_topologyFileName.c_str());
     getline(file, lineElements[0]);
-    shakeSection.setFp(&file);
 
     size_t lineNumber = 0;
     EXPECT_THROW_MSG(
-        shakeSection.process(lineElements, lineNumber, *_data),
+        shakeSection.process(lineElements, lineNumber, file),
         exc::TopologyException,
         "Wrong number of arguments in topology file shake section at line 0 - "
         "number of elements has to be 3 or 4!"
@@ -126,7 +134,11 @@ TEST_F(TestTopologySection, processShakeSectionIncorrectNumberOfElements)
  */
 TEST_F(TestTopologySection, processShakeSectionSameAtomTwice)
 {
-    input::topology::ShakeSection shakeSection;
+    input::topology::ShakeSection shakeSection{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        _engine->get_constraints()
+    };
 
     std::ofstream outputStream(_topologyFileName.c_str());
 
@@ -136,13 +148,12 @@ TEST_F(TestTopologySection, processShakeSectionSameAtomTwice)
 
     outputStream.close();
 
-    auto          lineElements = std::vector{std::string("")};
-    std::ifstream file(_topologyFileName.c_str());
+    auto         lineElements = std::vector{std::string("")};
+    std::fstream file(_topologyFileName.c_str());
     getline(file, lineElements[0]);
-    shakeSection.setFp(&file);
     size_t lineNumber = 0;
     EXPECT_THROW_MSG(
-        shakeSection.process(lineElements, lineNumber, *_data),
+        shakeSection.process(lineElements, lineNumber, file),
         exc::TopologyException,
         "Topology file shake section at line 0 - atoms cannot be the same!"
     );
@@ -154,7 +165,11 @@ TEST_F(TestTopologySection, processShakeSectionSameAtomTwice)
  */
 TEST_F(TestTopologySection, processShakeSectionMissingEnd)
 {
-    input::topology::ShakeSection shakeSection;
+    input::topology::ShakeSection shakeSection{
+        _settings.fileSettings.get_topologyFile(),
+        _engine->get_simulationBox(),
+        _engine->get_constraints()
+    };
 
     std::ofstream outputStream(_topologyFileName.c_str());
 
@@ -166,16 +181,52 @@ TEST_F(TestTopologySection, processShakeSectionMissingEnd)
 
     outputStream.close();
 
-    auto          lineElements = std::vector{std::string("")};
-    std::ifstream file(_topologyFileName.c_str());
+    auto         lineElements = std::vector{std::string("")};
+    std::fstream file(_topologyFileName.c_str());
     getline(file, lineElements[0]);
-    shakeSection.setFp(&file);
 
     size_t lineNumber = 0;
 
     EXPECT_THROW_MSG(
-        shakeSection.process(lineElements, lineNumber, *_data),
+        shakeSection.process(lineElements, lineNumber, file),
         exc::TopologyException,
-        "Topology file shake section at line 4 - no end of section found!"
+        "Section shake section ended abnormally in file " +
+            _settings.fileSettings.get_topologyFile() + "!"
+    );
+}
+
+/**
+ * @brief the header has to match the title of the section
+ */
+TEST_F(TestTopologySection, processHeaderTitle)
+{
+    const auto fileName = _settings.fileSettings.get_topologyFile();
+
+    input::topology::ShakeSection shakeSection{
+        fileName,
+        _engine->get_simulationBox(),
+        _engine->get_constraints()
+    };
+    EXPECT_NO_THROW(
+        TestBeginEndSectionUtils::processHeader(shakeSection, {"SHAKE"}, 1)
+    );
+    EXPECT_THROW_MSG(
+        TestBeginEndSectionUtils::processHeader(shakeSection, {"bonds"}, 3),
+        exc::TopologyException,
+        "Expected section shake not found at line 3 in file " + fileName + "!"
+    );
+
+    input::topology::BondSection bondSection{
+        fileName,
+        _engine->get_simulationBox(),
+        *_engine->getForceField()
+    };
+    EXPECT_NO_THROW(
+        TestBeginEndSectionUtils::processHeader(bondSection, {"Bonds"}, 1)
+    );
+    EXPECT_THROW_MSG(
+        TestBeginEndSectionUtils::processHeader(bondSection, {}, 2),
+        exc::TopologyException,
+        "Expected section bonds not found at line 2 in file " + fileName + "!"
     );
 }

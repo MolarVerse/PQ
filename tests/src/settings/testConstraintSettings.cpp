@@ -26,7 +26,7 @@
 #include "defaults.hpp"
 #include "enums/jobType.hpp"
 #include "referenceSettings.hpp"
-#include "units.hpp"
+#include "units/units.hpp"
 #include "waterModelSettings.hpp"
 
 TEST(ConstraintSettingsTest, ShakeMaxIterRoundTrip)

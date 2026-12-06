@@ -28,8 +28,8 @@
 #include "exceptions.hpp"
 #include "potentialSettings.hpp"
 #include "throwWithMessage.hpp"
-#include "unit_types.hpp"
-#include "units.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 /**
  * @brief tests the default values after construction

@@ -36,11 +36,11 @@
 /**
  * @brief tests parsing the "topology_file" command
  *
- * @details if the filename is empty  or does not exist it throws
+ * @details if the fileName is empty  or does not exist it throws
  * inputFileException
  *
  */
-TEST_F(TestInputFileReader, testParseTopologyFilename)
+TEST_F(TestInputFileReader, testParseTopologyFileName)
 {
     Settings                settings;
     input::FilesInputParser parser{
@@ -77,11 +77,11 @@ TEST_F(TestInputFileReader, testParseTopologyFilename)
 /**
  * @brief tests parsing the "parameter_file" command
  *
- * @details if the filename is empty or does not exist it throws
+ * @details if the fileName is empty or does not exist it throws
  * inputFileException
  *
  */
-TEST_F(TestInputFileReader, testParseParameterFilename)
+TEST_F(TestInputFileReader, testParseParameterFileName)
 {
     Settings                settings;
     input::FilesInputParser parser{
@@ -266,7 +266,7 @@ TEST_F(TestInputFileReader, testGuffPath)
  * @brief tests parsing the "guffdat_file" command
  *
  */
-TEST_F(TestInputFileReader, guffDatFilename)
+TEST_F(TestInputFileReader, guffDatFileName)
 {
     Settings                settings;
     input::FilesInputParser parser{

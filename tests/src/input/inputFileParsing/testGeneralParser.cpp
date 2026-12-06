@@ -99,6 +99,46 @@ TEST_F(TestInputFileReader, JobType)
 }
 
 /**
+ * @brief tests parsing the "ignore_restart_version_mismatch" command
+ *
+ */
+TEST_F(TestInputFileReader, parseIgnoreRestartVersionMismatch)
+{
+    GeneralSettings           generalSettings;
+    input::GeneralInputParser parser{generalSettings};
+    const auto                funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("ignore_restart_version_mismatch"));
+    const auto& parseFunc = funcMap.at("ignore_restart_version_mismatch");
+
+    EXPECT_FALSE(generalSettings.get_ignoreRestartVersionMismatch());
+
+    std::vector<std::string> lineElements = {
+        "ignore_restart_version_mismatch",
+        "=",
+        "true"
+    };
+    parseFunc(lineElements, 0);
+    EXPECT_TRUE(generalSettings.get_ignoreRestartVersionMismatch());
+
+    _clearParser(parser);
+
+    lineElements = {"ignore_restart_version_mismatch", "=", "false"};
+    parseFunc(lineElements, 0);
+    EXPECT_FALSE(generalSettings.get_ignoreRestartVersionMismatch());
+
+    _clearParser(parser);
+
+    lineElements = {"ignore_restart_version_mismatch", "=", "maybe"};
+    EXPECT_THROW_MSG(
+        parseFunc(lineElements, 0),
+        exc::InputFileException,
+        "Invalid value \"maybe\" for key \"ignore_restart_version_mismatch\" "
+        "at line 0 in input file: Invalid value for "
+        "ignore_restart_version_mismatch"
+    );
+}
+
+/**
  * @brief tests parsing the "floatingPointType" command
  *
  */
