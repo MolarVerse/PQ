@@ -294,11 +294,17 @@ TEST_F(TestCVSection, invalidAtoms)
         "Line 2: invalid atom indices '-1,2' for CV type Distance: The start "
         "index of the selection is invalid. Must be a valid integer."
     );
-    // an empty list is the selection of atom 0, which does not exist
     EXPECT_THROW_MSG(
         _read("cvs\nbond distance atoms=\nend\n"),
         exc::CVFileException,
-        "Line 2: atom index 0 is invalid, indices are 1-based"
+        "Line 2: invalid atom indices '' for CV type Distance: The selection "
+        "is empty."
+    );
+    EXPECT_THROW_MSG(
+        _read("cvs\nbend angle atoms=1-2-3\nend\n"),
+        exc::CVFileException,
+        "Line 2: invalid atom indices '1-2-3' for CV type Angle: The end "
+        "index of the selection is invalid. Must be a valid integer."
     );
 }
 

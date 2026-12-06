@@ -115,6 +115,12 @@ namespace input
         std::string_view raw
     )
     {
+        // an empty value selects the first atom
+        if (raw.empty())
+        {
+            return SelectionTag{.indices = {0}};
+        }
+
         auto selection = utilities::parseIndexList(std::string(raw));
         if (selection.error != SelectionError::None)
         {
