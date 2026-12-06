@@ -43,6 +43,8 @@ class GeneralSettings
 {
    private:
     Setting<SemVer, "Restart Version"> _restartVersion{v0_0_0};
+    Setting<bool, "Ignore Restart Version Mismatch">
+        _ignoreRestartVersionMismatch{false};
 
     Setting<JobType, "JobType"> _jobtype;
 
@@ -68,6 +70,8 @@ class GeneralSettings
     Setting<bool, "IntraNonBondedActivated"> _isIntraNonBondedActivated{false};
 
    public:
+    SETTING_GETTER_AND_SETTER_BY_USER(_ignoreRestartVersionMismatch);
+
     /***************************
      * standard setter methods *
      ***************************/
