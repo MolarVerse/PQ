@@ -123,6 +123,9 @@ TEST_F(TestRstFileOutput, frameWithNoseHooverMTKKeepsTheChain)
         2.5
     );
     EXPECT_EQ(frame.noseHooverChain[1].second.numerical_value_in(one), 4.0);
+
+    _rstFileOutput->write(frame, 10, 100 * fs);
+    _rstFileOutput->close();
 }
 
 TEST_F(TestRstFileOutput, writeWithNoseHoover)
