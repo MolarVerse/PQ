@@ -44,7 +44,7 @@ namespace thermostat
      * the Nose-Hoover chain parameters such as chi, zeta, and coupling
      * frequency.
      */
-    NoseHooverMTKThermostat::NoseHooverThermostat(
+    NoseHooverMTKThermostat::NoseHooverMTKThermostat(
         const NoseHooverSettings &nhSettings
     )
         : _nhSettings(nhSettings)
@@ -149,7 +149,7 @@ namespace thermostat
         );
 
         physicalData.calculateTemperature(simulationBox);
-        setTemperature(physicalData.get_temperature());
+        set_temperature(physicalData.get_temperature());
 
         const auto degreesOfFreedom =
             static_cast<double>(simulationBox.getDegreesOfFreedom());
