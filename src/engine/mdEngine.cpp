@@ -174,6 +174,7 @@ namespace engine
 
         get_physicalData().addVirial(
             get_constraints().calculateVirial(
+                get_simulationBox(),
                 getSettings().manostatSettings.get_virial(),
                 timeStep
             )

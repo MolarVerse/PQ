@@ -31,8 +31,8 @@
 #include <utility>
 #include <vector>
 
-#include "enums/virial.hpp"
 #include "distanceConstraint.hpp"
+#include "enums/virial.hpp"
 #include "exceptions.hpp"
 #include "gmock/gmock.h"
 #include "mShakeReference.hpp"
@@ -704,10 +704,16 @@ TEST_F(TestConstraints, calculateVirialAfterShakeInOneMolecule)
     auto expected  = VirialPerMol::zero();
     expected      += tensorProduct(bondVector, impulse) / timeStep;
 
-    const auto atomic =
-        constraints.calculateVirial(VirialType::ATOMIC, timeStep);
-    const auto molecular =
-        constraints.calculateVirial(VirialType::MOLECULAR, timeStep);
+    const auto atomic = constraints.calculateVirial(
+        *simulationBox,
+        VirialType::ATOMIC,
+        timeStep
+    );
+    const auto molecular = constraints.calculateVirial(
+        *simulationBox,
+        VirialType::MOLECULAR,
+        timeStep
+    );
 
     EXPECT_NE(expected[0][0].numerical_value_in(kcal_per_mol), 0.0);
 
@@ -768,8 +774,11 @@ TEST_F(TestConstraints, calculateVirialAfterShakeBetweenMolecules)
     auto expected  = VirialPerMol::zero();
     expected      += tensorProduct(centerOfMassVector, impulse) / timeStep;
 
-    const auto molecular =
-        constraints.calculateVirial(VirialType::MOLECULAR, timeStep);
+    const auto molecular = constraints.calculateVirial(
+        *simulationBox,
+        VirialType::MOLECULAR,
+        timeStep
+    );
 
     EXPECT_NE(expected[0][0].numerical_value_in(kcal_per_mol), 0.0);
 
@@ -817,14 +826,213 @@ TEST_F(TestConstraints, calculateVirialStartsFromZeroEachStep)
     constraints.calculateConstraintBondRefs(*simulationBox);
     constraints.applyShake(*simulationBox, 2.0 * fs);
 
-    const auto atomic =
-        constraints.calculateVirial(VirialType::ATOMIC, 2.0 * fs);
+    const auto atomic = constraints.calculateVirial(
+        *simulationBox,
+        VirialType::ATOMIC,
+        2.0 * fs
+    );
 
     for (size_t row = 0; row < 3; ++row)
     {
         for (size_t col = 0; col < 3; ++col)
         {
             EXPECT_EQ(atomic[row][col].numerical_value_in(kcal_per_mol), 0.0);
+        }
+    }
+}
+
+/**
+ * SHAKE and RATTLE of the same step add their impulses on one bond.
+ */
+TEST_F(TestConstraints, calculateVirialSumsShakeAndRattle)
+{
+    const auto settings =
+        testSettings::make<ConstraintSettings>()
+            .with(&ConstraintSettings::set_shakeMaxIterByUser, 1000)
+            .with(&ConstraintSettings::set_shakeToleranceByUser, 1.0e-10)
+            .with(&ConstraintSettings::set_rattleMaxIterByUser, 1000)
+            .with(
+                &ConstraintSettings::set_rattleToleranceByUser,
+                1.0e-10 * g_per_mol / s
+            )
+            .apply([](auto &config) { config.activateShakeByUser(); })
+            .build();
+    auto  simulationBox = _makeDimerBox();
+    auto &molecule      = simulationBox->getMolecules()[0];
+
+    constraints::Constraints constraints(settings);
+    constraints.addBondConstraint(
+        constraints::BondConstraint(
+            &molecule,
+            &molecule,
+            AtomIndex{0},
+            AtomIndex{1},
+            1.0 * angstrom
+        )
+    );
+    constraints.calculateConstraintBondRefs(*simulationBox);
+
+    const auto bondVector = molecule.getAtomPosition(AtomIndex{0}) -
+                            molecule.getAtomPosition(AtomIndex{1});
+    const auto mass     = molecule.getAtomMass(AtomIndex{0});
+    const auto timeStep = 2.0 * fs;
+
+    const auto velocityBeforeShake = molecule.getAtomVelocity(AtomIndex{0});
+    constraints.applyShake(*simulationBox, timeStep);
+    const auto shakeImpulse =
+        mass * (molecule.getAtomVelocity(AtomIndex{0}) - velocityBeforeShake);
+
+    molecule.setAtomVelocity(
+        AtomIndex{0},
+        linalg::Vec3D(1.0e13, 0.0, 0.0) * angstrom / s
+    );
+    const auto velocityBeforeRattle = molecule.getAtomVelocity(AtomIndex{0});
+    constraints.applyRattle(*simulationBox);
+    const auto rattleImpulse =
+        mass * (molecule.getAtomVelocity(AtomIndex{0}) - velocityBeforeRattle);
+
+    const auto expected =
+        tensorProduct(bondVector, shakeImpulse + rattleImpulse) / timeStep;
+    const auto atomic = constraints.calculateVirial(
+        *simulationBox,
+        VirialType::ATOMIC,
+        timeStep
+    );
+
+    const auto scale =
+        std::abs(expected[0][0].numerical_value_in(kcal_per_mol));
+    EXPECT_GT(scale, 0.0);
+
+    for (size_t row = 0; row < 3; ++row)
+    {
+        for (size_t col = 0; col < 3; ++col)
+        {
+            EXPECT_NEAR(
+                atomic[row][col].numerical_value_in(kcal_per_mol),
+                expected[row][col].numerical_value_in(kcal_per_mol),
+                1e-9 * scale
+            );
+        }
+    }
+}
+
+/**
+ * The M-SHAKE impulses sum to zero, so the virial does not depend on the
+ * origin; only the M-SHAKE molecule counts, and only for the atomic virial.
+ */
+TEST_F(TestConstraints, calculateVirialAfterMShake)
+{
+    const auto settings =
+        testSettings::make<ConstraintSettings>()
+            .apply([](auto &config) { config.activateMShakeByUser(); })
+            .build();
+    constraints::Constraints constraints(settings);
+
+    const auto positions = std::vector<Pos3D>{
+        linalg::Vec3D{0.0, 0.0, 0.0} * angstrom,
+        linalg::Vec3D{1.0, 0.0, 0.0} * angstrom,
+        linalg::Vec3D{0.5, std::numbers::sqrt3 / 2.0, 0.0} * angstrom
+    };
+    const auto shift = std::vector<linalg::Vec3D>{
+        {0.02, 0.0, 0.01},
+        {-0.03, 0.02, 0.0},
+        {0.0, -0.02, 0.01}
+    };
+
+    auto moltype = molsys::MoleculeType();
+    moltype.setMoltype(MolType{1});
+    moltype.setNumberOfAtoms(3);
+
+    auto refAtoms = std::vector<molsys::Atom>(3);
+    auto molecule = molsys::Molecule();
+    molecule.setMoltype(MolType{1});
+
+    for (size_t index = 0; index < positions.size(); ++index)
+    {
+        refAtoms[index].setName("H");
+        refAtoms[index].setPosition(positions[index]);
+
+        auto atom = std::make_shared<molsys::Atom>();
+        atom->setName("H");
+        atom->initMass();
+        atom->setPositionOld(positions[index] + (5.0 * angstrom));
+        atom->setPosition(
+            positions[index] + (5.0 * angstrom) + (shift[index] * angstrom)
+        );
+        atom->setVelocity(Vel3D::zero());
+        molecule.addAtom(atom);
+    }
+
+    auto other = molsys::Molecule();
+    other.setMoltype(MolType{2});
+    auto lone = std::make_shared<molsys::Atom>();
+    lone->setName("H");
+    lone->initMass();
+    lone->setPosition(linalg::Vec3D(8.0, 8.0, 8.0) * angstrom);
+    lone->setPositionOld(lone->getPosition());
+    lone->setVelocity(Vel3D::zero());
+    other.addAtom(lone);
+
+    auto mShakeRef = constraints::MShakeReference();
+    mShakeRef.setMoleculeType(moltype);
+    mShakeRef.setAtoms(refAtoms);
+    constraints.addMShakeReference(mShakeRef);
+    constraints.initMShake();
+
+    auto simulationBox = molsys::SimulationBox();
+    simulationBox.setBox(
+        molsys::OrthorhombicBox{
+            {100.0 * angstrom, 100.0 * angstrom, 100.0 * angstrom}
+        },
+        false
+    );
+    simulationBox.addMolecule(molecule);
+    simulationBox.addMolecule(other);
+    for (const auto &atom : simulationBox.getMolecules()[0].getAtoms())
+        simulationBox.addAtom(atom);
+    simulationBox.addAtom(lone);
+
+    const auto timeStep = 1.0 * fs;
+    constraints.applyShake(simulationBox, timeStep);
+
+    auto expected = VirialPerMol::zero();
+    for (const auto &atom : simulationBox.getMolecules()[0].getAtoms())
+    {
+        expected += tensorProduct(
+                        atom->getPositionOld(),
+                        atom->getMass() * atom->getVelocity()
+                    ) /
+                    timeStep;
+    }
+
+    const auto atomic = constraints.calculateVirial(
+        simulationBox,
+        VirialType::ATOMIC,
+        timeStep
+    );
+    const auto molecular = constraints.calculateVirial(
+        simulationBox,
+        VirialType::MOLECULAR,
+        timeStep
+    );
+
+    const auto scale =
+        std::abs(expected[0][0].numerical_value_in(kcal_per_mol));
+    EXPECT_GT(scale, 0.0);
+
+    for (size_t row = 0; row < 3; ++row)
+    {
+        for (size_t col = 0; col < 3; ++col)
+        {
+            EXPECT_NEAR(
+                atomic[row][col].numerical_value_in(kcal_per_mol),
+                expected[row][col].numerical_value_in(kcal_per_mol),
+                1e-6 * scale
+            );
+            EXPECT_EQ(
+                molecular[row][col].numerical_value_in(kcal_per_mol),
+                0.0
+            );
         }
     }
 }

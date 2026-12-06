@@ -91,8 +91,7 @@ namespace constraints
         if (!_constraintSettings->isShakeLikeActive())
             return;
 
-        _atomicImpulseVirial    = linalg::StaticMatrix3x3<Action>::zero();
-        _molecularImpulseVirial = linalg::StaticMatrix3x3<Action>::zero();
+        _mShakeImpulseVirial = linalg::StaticMatrix3x3<Action>::zero();
 
         if (_constraintSettings->isShakeActivated())
             _applyShake(simulationBox, timeStep);
@@ -159,8 +158,6 @@ namespace constraints
                 )
             );
         }
-
-        _addBondImpulseVirial(simulationBox);
     }
 
     /**
@@ -204,7 +201,7 @@ namespace constraints
             return;
 
         if (_constraintSettings->isShakeActivated())
-            _applyRattle(simulationBox);
+            _applyRattle();
 
         if (_constraintSettings->isMShakeActivated())
             _applyMRattle(simulationBox);
@@ -213,16 +210,12 @@ namespace constraints
     /**
      * @brief applies the rattle algorithm to all bond constraints
      *
-     * @param simulationBox the simulation box for the constraint virial
-     *
      * @throws exc::ShakeException if rattle algorithm does not
      * converge
      */
-    void Constraints::_applyRattle(const molsys::SimulationBox &simulationBox)
+    void Constraints::_applyRattle()
     {
         auto _ = scopedTimer(TimerId::Constraints, "Rattle");
-
-        _resetConstraintMomenta();
 
         std::vector<bool> convergedVector;
         bool              converged = false;
@@ -260,8 +253,6 @@ namespace constraints
                 )
             );
         }
-
-        _addBondImpulseVirial(simulationBox);
     }
 
     /**
@@ -343,34 +334,61 @@ namespace constraints
     /**
      * @brief the virial of the constraint forces of the last step
      *
-     * @details SHAKE and RATTLE each give the atoms half a step of constraint
-     * impulse, so the constraint force is the impulse of both divided by the
-     * time step. With the molecular virial only bonds between two molecules
-     * count, through their centers of mass; M-SHAKE acts inside a molecule
-     * and only counts for the atomic virial.
+     * @details SHAKE and RATTLE give the atoms constraint impulses along the
+     * same bond vector, and the atoms do not move between them, so the virial
+     * is built once here from the summed impulse of each bond. With the
+     * molecular virial only bonds between two molecules count, through their
+     * centers of mass; M-SHAKE acts inside a molecule and only counts for the
+     * atomic virial.
      *
+     * @param simulationBox the simulation box for periodic boundary conditions
      * @param virialType atomic or molecular virial
      * @param timeStep the integration time step
      *
      * @return VirialPerMol
      */
     VirialPerMol Constraints::calculateVirial(
-        VirialType  virialType,
-        const Time &timeStep
+        const molsys::SimulationBox &simulationBox,
+        VirialType                   virialType,
+        const Time                  &timeStep
     ) const
     {
-        auto virial = VirialPerMol::zero();
+        auto impulseVirial = linalg::StaticMatrix3x3<Action>::zero();
 
         if (virialType == VirialType::ATOMIC)
         {
-            virial += _atomicImpulseVirial / timeStep;
-        }
-        else
-        {
-            virial += _molecularImpulseVirial / timeStep;
+            impulseVirial += _mShakeImpulseVirial;
+
+            for (const auto &bondConstraint : _bondConstraints)
+            {
+                impulseVirial += tensorProduct(
+                    bondConstraint.getShakeDistanceRef(),
+                    bondConstraint.getConstraintMomentum()
+                );
+            }
+
+            return impulseVirial / timeStep;
         }
 
-        return virial;
+        for (const auto &bondConstraint : _bondConstraints)
+        {
+            const auto *molecule1 = bondConstraint.get_molecules()[0];
+            const auto *molecule2 = bondConstraint.get_molecules()[1];
+
+            if (molecule1 == molecule2)
+                continue;
+
+            auto centerOfMassDistance =
+                molecule1->getCenterOfMass() - molecule2->getCenterOfMass();
+            simulationBox.applyPBC(centerOfMassDistance);
+
+            impulseVirial += tensorProduct(
+                centerOfMassDistance,
+                bondConstraint.getConstraintMomentum()
+            );
+        }
+
+        return impulseVirial / timeStep;
     }
 
     /**
@@ -383,42 +401,6 @@ namespace constraints
             [](auto &bondConstraint)
             { bondConstraint.resetConstraintMomentum(); }
         );
-    }
-
-    /**
-     * @brief adds the impulse virial of the bond constraints
-     *
-     * @details uses the bond vector of SHAKE and RATTLE for the atomic virial
-     * and the vector between the two centers of mass for the molecular virial
-     *
-     * @param simulationBox the simulation box for periodic boundary conditions
-     */
-    void Constraints::_addBondImpulseVirial(
-        const molsys::SimulationBox &simulationBox
-    )
-    {
-        for (const auto &bondConstraint : _bondConstraints)
-        {
-            const auto &momentum = bondConstraint.getConstraintMomentum();
-
-            _atomicImpulseVirial +=
-                tensorProduct(bondConstraint.getShakeDistanceRef(), momentum);
-
-            const auto *molecule1 = bondConstraint.get_molecules()[0];
-            const auto *molecule2 = bondConstraint.get_molecules()[1];
-
-            if (molecule1 == molecule2)
-            {
-                continue;
-            }
-
-            auto centerOfMassDistance =
-                molecule1->getCenterOfMass() - molecule2->getCenterOfMass();
-            simulationBox.applyPBC(centerOfMassDistance);
-
-            _molecularImpulseVirial +=
-                tensorProduct(centerOfMassDistance, momentum);
-        }
     }
 
     /**
@@ -463,7 +445,7 @@ namespace constraints
                     atom->getMass() *
                     (atom->getVelocity() - velocitiesBefore[index]);
 
-                _atomicImpulseVirial += tensorProduct(position, momentum);
+                _mShakeImpulseVirial += tensorProduct(position, momentum);
 
                 ++index;
             }

@@ -72,9 +72,7 @@ namespace constraints
         std::vector<BondConstraint>     _bondConstraints;
         std::vector<DistanceConstraint> _distanceConstraints;
 
-        linalg::StaticMatrix3x3<Action> _atomicImpulseVirial =
-            linalg::StaticMatrix3x3<Action>::zero();
-        linalg::StaticMatrix3x3<Action> _molecularImpulseVirial =
+        linalg::StaticMatrix3x3<Action> _mShakeImpulseVirial =
             linalg::StaticMatrix3x3<Action>::zero();
 
        public:
@@ -141,8 +139,9 @@ namespace constraints
          ***************************/
 
         [[nodiscard]] VirialPerMol calculateVirial(
-            VirialType  virialType,
-            const Time &timeStep
+            const molsys::SimulationBox &simulationBox,
+            VirialType                   virialType,
+            const Time                  &timeStep
         ) const;
 
         void setStartTime(const Time &startTime);
@@ -157,11 +156,10 @@ namespace constraints
             const Time            &timeStep
         );
 
-        void _applyRattle(const molsys::SimulationBox &simulationBox);
+        void _applyRattle();
         void _applyMRattle(molsys::SimulationBox &simulationBox);
 
         void _resetConstraintMomenta();
-        void _addBondImpulseVirial(const molsys::SimulationBox &simulationBox);
         void _addMShakeImpulseVirial(
             const molsys::SimulationBox &simulationBox,
             const std::vector<Vel3D>    &velocitiesBefore,
