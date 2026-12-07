@@ -265,7 +265,7 @@ namespace engine
      * @param simulationBox
      * @param thermostat
      * @param step
-     * @param physicalData potential energy, virial and stress of the frame
+     * @param physicalData potential energy and virial of the frame
      * @param finalTime
      *
      * @throw the first error of an earlier frame write
@@ -289,7 +289,6 @@ namespace engine
         auto frame            = out::Frame{simulationBox, thermostat};
         frame.potentialEnergy = physicalData.getPotentialEnergy();
         frame.virial          = physicalData.get_virial();
-        frame.stress          = physicalData.get_stressTensor();
 
         const auto metadata = _outputFileSettings->get_includeOutputMetadata();
 

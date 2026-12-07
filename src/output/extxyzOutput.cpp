@@ -39,7 +39,7 @@ namespace out
      * @brief write one frame
      *
      * @details the comment line holds the cell vectors, the step, the
-     * potential energy, virial, stress (if the forces gave one) and units=pq;
+     * potential energy, virial and units=pq;
      * atoms are written in molecule order
      *
      * @param frame
@@ -87,13 +87,6 @@ namespace out
             );
         _buffer.append(" virial=");
         _appendTensor(frame.virial.numerical_value_in(kcal_per_mol));
-        if (frame.stress)
-        {
-            _buffer.append(" stress=");
-            _appendTensor(
-                frame.stress->numerical_value_in(kcal_per_mol / angstrom3)
-            );
-        }
         _buffer.append(" units=pq\n");
 
         for (const auto &atom : frame.atoms)

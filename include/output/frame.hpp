@@ -25,7 +25,6 @@
 
 #include <cstddef>
 #include <memory>
-#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -71,7 +70,6 @@ namespace out
         std::vector<ChainLink>       noseHooverChain;
         EnergyPerMol                 potentialEnergy = EnergyPerMol::zero();
         VirialPerMol                 virial          = VirialPerMol::zero();
-        std::optional<Stress>        stress;
 
         explicit Frame(const molsys::SimulationBox &simulationBox);
         Frame(

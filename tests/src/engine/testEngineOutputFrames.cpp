@@ -127,9 +127,6 @@ namespace
                 physicalData.set_virial(
                     linalg::tensor3D{static_cast<double>(step)} * kcal_per_mol
                 );
-                physicalData.set_stressTensor(
-                    linalg::tensor3D{0.5} * kcal_per_mol / angstrom3
-                );
 
                 output.writeFrame(
                     simulationBox,
@@ -187,10 +184,7 @@ TEST(TestEngineOutputFrames, extxyzReplacesTheXyzFiles)
         content.find(
             R"(virial="3.00000000e+00 3.00000000e+00 3.00000000e+00 )"
             R"(3.00000000e+00 3.00000000e+00 3.00000000e+00 )"
-            R"(3.00000000e+00 3.00000000e+00 3.00000000e+00" )"
-            R"(stress="5.00000000e-01 5.00000000e-01 5.00000000e-01 )"
-            R"(5.00000000e-01 5.00000000e-01 5.00000000e-01 )"
-            R"(5.00000000e-01 5.00000000e-01 5.00000000e-01" units=pq)"
+            R"(3.00000000e+00 3.00000000e+00 3.00000000e+00" units=pq)"
         ),
         std::string::npos
     );
