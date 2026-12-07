@@ -169,7 +169,7 @@ TEST_F(TestSetup, constraintsSetupComputesRefBondLengthsForShake)
         linalg::Vec3D(-1.0, 0.0, 0.0) * angstrom
     );
     EXPECT_EQ(constraints.getNumberOfBondConstraints(), 1);
-    EXPECT_EQ(simBox.getDegreesOfFreedom(), 9);
+    EXPECT_EQ(simBox.get_degreesOfFreedom(), 9);
 }
 
 /**
@@ -195,7 +195,7 @@ TEST_F(TestSetup, constraintsSetupRunsMShakeAndReducesDegreesOfFreedom)
 
     EXPECT_EQ(constraints.getMShakeReferences().size(), 1);
     EXPECT_EQ(constraints.getNumberOfMShakeConstraints(simBox), 1);
-    EXPECT_EQ(simBox.getDegreesOfFreedom(), 9);
+    EXPECT_EQ(simBox.get_degreesOfFreedom(), 9);
 }
 
 /**
@@ -215,7 +215,7 @@ TEST_F(TestSetup, constraintsSetupNoOpWhenNoConstraintsActive)
 
     EXPECT_EQ(constraints.getNumberOfBondConstraints(), 0);
     EXPECT_TRUE(constraints.getMShakeReferences().empty());
-    EXPECT_EQ(simBox.getDegreesOfFreedom(), 10);
+    EXPECT_EQ(simBox.get_degreesOfFreedom(), 10);
 }
 
 /**
@@ -229,7 +229,7 @@ TEST_F(TestSetup, setupConstraintsWrapperSkipsWhenInactive)
 
     EXPECT_NO_THROW(setup::setupConstraints(*_engine));
 
-    EXPECT_EQ(simBox.getDegreesOfFreedom(), 5);
+    EXPECT_EQ(simBox.get_degreesOfFreedom(), 5);
 }
 
 /**
@@ -258,7 +258,7 @@ TEST_F(TestSetup, setupConstraintsWrapperRunsWhenShakeActive)
         constraints.getBondConstraints()[0].getShakeDistanceRef(),
         linalg::Vec3D(-1.0, 0.0, 0.0) * angstrom
     );
-    EXPECT_EQ(simBox.getDegreesOfFreedom(), 9);
+    EXPECT_EQ(simBox.get_degreesOfFreedom(), 9);
 }
 
 /**

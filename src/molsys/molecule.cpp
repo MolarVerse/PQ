@@ -536,7 +536,7 @@ namespace molsys
      *
      * @return size_t
      */
-    size_t Molecule::getDegreesOfFreedom() const
+    size_t Molecule::get_degreesOfFreedom() const
     {
         return 3 * getNumberOfAtoms();
     }

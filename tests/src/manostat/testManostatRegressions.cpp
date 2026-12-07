@@ -111,7 +111,7 @@ namespace
         _box.calculateDensity();
         _box.calculateDegreesOfFreedom();
         _data.set_volume(_box.getVolume());
-        _data.set_density(_box.getDensity());
+        _data.set_density(_box.get_density());
     }
 }   // namespace
 
@@ -367,7 +367,7 @@ TEST_F(ManostatRegression, invalidScalingPreservesSimulationState)
         );
         _addMolecule({4.95, -4.85}, 1.0);
         const auto oldCenter  = _box.getMolecule(0).getCenterOfMass();
-        const auto oldDensity = _box.getDensity();
+        const auto oldDensity = _box.get_density();
         proposalSettings.at(i)->set_isotropyByUser(
             i == 0 ? Isotropy::SEMI_ISOTROPIC_XY : Isotropy::ISOTROPIC
         );
@@ -391,7 +391,7 @@ TEST_F(ManostatRegression, invalidScalingPreservesSimulationState)
             1000.0
         );
         EXPECT_DOUBLE_EQ(
-            _box.getDensity().numerical_value_in(kg_per_litre),
+            _box.get_density().numerical_value_in(kg_per_litre),
             oldDensity.numerical_value_in(kg_per_litre)
         );
         EXPECT_DOUBLE_EQ(

@@ -203,7 +203,7 @@ TEST_F(TestPhysicalData, calculateTemperature)
         mass_mol1_atom2 * velocity_mol1_atom2 * velocity_mol1_atom2 +
         mass_mol2_atom1 * velocity_mol2_atom1 * velocity_mol2_atom1;
 
-    const auto nDOF = _simulationBox->getDegreesOfFreedom();
+    const auto nDOF = _simulationBox->get_degreesOfFreedom();
     // K per (g/mol * A^2/s^2)
     const auto temperatureFactor = ((1.0 * g_per_mol) * (1.0 * angstrom / s) *
                                     (1.0 * angstrom / s) / gas_constant)

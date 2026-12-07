@@ -140,7 +140,7 @@ namespace
     {
         const auto tolerance =
             velocityTolerance(simulationBox) *
-            mstd::max(1.0 * g_per_mol, simulationBox.getTotalMass());
+            mstd::max(1.0 * g_per_mol, simulationBox.get_totalMass());
 
         const auto momentum        = simulationBox.calculateMomentum();
         const auto angularMomentum = angularMomentumOf(simulationBox);
@@ -651,7 +651,7 @@ TEST(TestResetKinetics, resetMomentumShiftsAllVelocitiesByCentreOfMassVelocity)
     const auto before    = velocitiesOf(*box);
     const auto positions = positionsOf(*box);
     const auto momentum  = box->calculateMomentum();
-    const auto vCom      = momentum / box->getTotalMass();
+    const auto vCom      = momentum / box->get_totalMass();
 
     kinetics::ResetKinetics::resetMomentum(*box, momentum);
 
@@ -1065,7 +1065,7 @@ TEST(TestResetKinetics, resetTemperatureBranchScalesAndRemovesMomentum)
     const kinetics::ResetKinetics reset{settings};
 
     const auto before = velocitiesOf(*box);
-    const auto vCom   = box->calculateMomentum() / box->getTotalMass();
+    const auto vCom   = box->calculateMomentum() / box->get_totalMass();
     const auto lambda = ::sqrt(
         300.0 /
         data.get_temperature().quantity_from_zero().numerical_value_in(K)
@@ -1119,7 +1119,7 @@ TEST(TestResetKinetics, resetMomentumBranchOnlyShiftsVelocities)
     const kinetics::ResetKinetics reset{settings};
 
     const auto before = velocitiesOf(*box);
-    const auto vCom   = box->calculateMomentum() / box->getTotalMass();
+    const auto vCom   = box->calculateMomentum() / box->get_totalMass();
 
     reset.reset(7U, data, *box, toTemperature(300.0));
 

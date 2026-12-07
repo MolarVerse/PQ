@@ -184,6 +184,10 @@ namespace molsys
         void deFlattenForces(const std::vector<Force>& forces);
 #endif
 
+        [[nodiscard]] size_t getNumberOfMolecules() const;
+        [[nodiscard]] size_t getNumberOfAtoms() const;
+        [[nodiscard]] size_t getNumberOfActiveAtoms() const;
+
         /************************
          * QMMM related methods *
          ************************/
@@ -206,13 +210,11 @@ namespace molsys
 
         CONST_GETTER(_waterType);
         CONST_GETTER(_ammoniaType);
-        [[nodiscard]] size_t              getNumberOfMolecules() const;
-        [[nodiscard]] size_t              getDegreesOfFreedom() const;
-        [[nodiscard]] size_t              getNumberOfAtoms() const;
-        [[nodiscard]] size_t              getNumberOfActiveAtoms() const;
-        [[nodiscard]] const Mass&         getTotalMass() const;
-        [[nodiscard]] const Charge&       getTotalCharge() const;
-        [[nodiscard]] const Density&      getDensity() const;
+        CONST_GETTER(_degreesOfFreedom);
+        CONST_GETTER(_totalMass);
+        CONST_GETTER(_totalCharge);
+        CONST_GETTER(_density);
+
         [[nodiscard]] const Pos3D&        getCenterOfMass() const;
         [[nodiscard]] std::vector<size_t> getInnerRegionCenterAtomIndices();
 

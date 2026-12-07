@@ -116,7 +116,7 @@ namespace setup
         _shakeConstraints  = constraints.getNumberOfBondConstraints();
         _mShakeConstraints = constraints.getNumberOfMShakeConstraints(simBox);
 
-        auto dof  = simBox.getDegreesOfFreedom();
+        auto dof  = simBox.get_degreesOfFreedom();
         dof      -= _shakeConstraints;
         dof      -= _mShakeConstraints;
 
@@ -176,7 +176,7 @@ namespace setup
     {
         auto &simBox = _engine.get_simulationBox();
 
-        const auto totalDof = simBox.getDegreesOfFreedom();
+        const auto totalDof = simBox.get_degreesOfFreedom();
 
         const auto shakeDofMsg =
             std::format("SHAKE DOF:   {}", _shakeConstraints);

@@ -114,7 +114,7 @@ namespace thermostat
             targetTemperature.quantity_from_zero() * gas_constant;
 
         const auto degreesOfFreedom =
-            static_cast<double>(simulationBox.getDegreesOfFreedom());
+            static_cast<double>(simulationBox.get_degreesOfFreedom());
         const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
         const auto couplingFreqSquared = (couplingFreq * couplingFreq);
 
@@ -154,7 +154,7 @@ namespace thermostat
         set_temperature(physicalData.get_temperature());
 
         const auto degreesOfFreedom =
-            static_cast<double>(simulationBox.getDegreesOfFreedom());
+            static_cast<double>(simulationBox.get_degreesOfFreedom());
 
         const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
         const auto couplingFreqSquared = couplingFreq * couplingFreq;

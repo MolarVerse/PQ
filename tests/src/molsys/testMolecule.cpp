@@ -210,12 +210,12 @@ TEST_F(TestMolecule, moleculeTypeCountsNonAdjacentDuplicates)
 TEST_F(TestMolecule, getNumberOfAtomsIsDerivedFromAtoms)
 {
     EXPECT_EQ(_molecule->getNumberOfAtoms(), 3);
-    EXPECT_EQ(_molecule->getDegreesOfFreedom(), 9);
+    EXPECT_EQ(_molecule->get_degreesOfFreedom(), 9);
 
     _molecule->addAtom(std::make_shared<molsys::Atom>());
 
     EXPECT_EQ(_molecule->getNumberOfAtoms(), 4);
-    EXPECT_EQ(_molecule->getDegreesOfFreedom(), 12);
+    EXPECT_EQ(_molecule->get_degreesOfFreedom(), 12);
 
     EXPECT_EQ(molsys::Molecule().getNumberOfAtoms(), 0);
 }

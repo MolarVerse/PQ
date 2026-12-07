@@ -100,7 +100,7 @@ namespace manostat
         );
 
         physicalData.set_volume(simulationBox.getVolume());
-        physicalData.set_density(simulationBox.getDensity());
+        physicalData.set_density(simulationBox.get_density());
 
         auto scaleMolecule = [&muSimSpace, &box](auto &molecule)
         { molecule.scale(muSimSpace, box); };

@@ -316,7 +316,7 @@ TEST(
             reference->getAtoms()[i]->getMass()
         );
     }
-    EXPECT_EQ(box->getTotalMass(), reference->getTotalMass());
+    EXPECT_EQ(box->get_totalMass(), reference->get_totalMass());
 
     delete reference;
     delete box;

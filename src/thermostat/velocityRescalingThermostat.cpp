@@ -93,7 +93,7 @@ namespace thermostat
         const auto tempRatio =
             targetTemperature.quantity_from_zero() / temp.quantity_from_zero();
         const auto dof =
-            static_cast<double>(simulationBox.getDegreesOfFreedom());
+            static_cast<double>(simulationBox.get_degreesOfFreedom());
 
         auto lambda =
             1.0 + (timeRatio * (tempRatio - 1.0)).numerical_value_in(one);

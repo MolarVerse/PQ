@@ -173,7 +173,7 @@ namespace molsys
 
         [[nodiscard]] MolType getMoltype() const;
         [[nodiscard]] size_t  getNumberOfAtoms() const;
-        [[nodiscard]] size_t  getDegreesOfFreedom() const;
+        [[nodiscard]] size_t  get_degreesOfFreedom() const;
 
         [[nodiscard]] int         getCharge() const;
         [[nodiscard]] std::string getName() const;

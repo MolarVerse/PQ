@@ -96,16 +96,6 @@ namespace molsys
     }
 
     /**
-     * @brief Get degrees of freedom
-     *
-     * @return size_t
-     */
-    size_t SimulationBox::getDegreesOfFreedom() const
-    {
-        return _degreesOfFreedom;
-    }
-
-    /**
      * @brief Get the number of atoms
      *
      * @return size_t
@@ -134,27 +124,6 @@ namespace molsys
             uniqueQMAtomNames.insert(atom->getName());
         return uniqueQMAtomNames;
     }
-
-    /**
-     * @brief get the total mass
-     *
-     * @return const Mass&
-     */
-    const Mass &SimulationBox::getTotalMass() const { return _totalMass; }
-
-    /**
-     * @brief get the total charge
-     *
-     * @return const Charge&
-     */
-    const Charge &SimulationBox::getTotalCharge() const { return _totalCharge; }
-
-    /**
-     * @brief get the density
-     *
-     * @return const Density&
-     */
-    const Density &SimulationBox::getDensity() const { return _density; }
 
     /**
      * @brief get the center of mass

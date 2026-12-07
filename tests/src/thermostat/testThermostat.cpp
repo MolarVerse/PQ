@@ -79,7 +79,7 @@ TEST_F(TestThermostat, calculateTemperature)
         mass_mol1_atom2 * velocity_mol1_atom2 * velocity_mol1_atom2 +
         mass_mol2_atom1 * velocity_mol2_atom1 * velocity_mol2_atom1;
 
-    const auto nDOF = _simulationBox->getDegreesOfFreedom();
+    const auto nDOF = _simulationBox->get_degreesOfFreedom();
 
     EXPECT_EQ(
         _data->get_temperature().quantity_from_zero().numerical_value_in(K),
@@ -113,7 +113,7 @@ TEST_F(TestThermostat, applyThermostatBerendsen)
         mass_mol1_atom2 * velocity_mol1_atom2 * velocity_mol1_atom2 +
         mass_mol2_atom1 * velocity_mol2_atom1 * velocity_mol2_atom1;
 
-    const auto nDOF = _simulationBox->getDegreesOfFreedom();
+    const auto nDOF = _simulationBox->get_degreesOfFreedom();
 
     const auto oldTemperature = sum(kineticEnergyAtomicVector) *
                                 temperatureFactor / static_cast<double>(nDOF);
@@ -889,7 +889,8 @@ TEST_F(TestThermostat, velocityRescalingLambdaStatistics)
     _data->calculateTemperature(*_simulationBox);
     const auto temperature = _data->get_temperature();
     const auto initial     = saveVelocities(*_simulationBox);
-    const auto dof = static_cast<double>(_simulationBox->getDegreesOfFreedom());
+    const auto dof =
+        static_cast<double>(_simulationBox->get_degreesOfFreedom());
 
     const auto tempRatio = 10.0;
     const auto timeRatio = 0.1 / 10.0;
@@ -991,7 +992,8 @@ TEST_F(TestThermostat, noseHooverMatchesReferenceStep)
     );
 
     const auto temperature = _data->get_temperature();
-    const auto dof = static_cast<double>(_simulationBox->getDegreesOfFreedom());
+    const auto dof =
+        static_cast<double>(_simulationBox->get_degreesOfFreedom());
     const auto timeStep = 0.1e-15;
     const auto freq2    = freq * freq;
     const auto kineticEnergy =
@@ -1074,7 +1076,8 @@ TEST_F(TestThermostat, noseHooverForceMatchesReference)
         toTemperature(targetTemp)
     );
 
-    const auto dof = static_cast<double>(_simulationBox->getDegreesOfFreedom());
+    const auto dof =
+        static_cast<double>(_simulationBox->get_degreesOfFreedom());
     const auto thermalEnergy =
         (1.0 * gas_constant).numerical_value_in(kcal_per_mol / K) * targetTemp *
         kcal_per_mol;

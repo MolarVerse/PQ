@@ -355,7 +355,7 @@ namespace setup
         {
             const auto volume = simBox.getVolume();
             const auto density =
-                simBox.getTotalMass() / volume / avogadro_constant;
+                simBox.get_totalMass() / volume / avogadro_constant;
 
             simBox.setDensity(density);
         }
@@ -366,7 +366,7 @@ namespace setup
             );
             const auto volume = simBox.getVolume();
             const auto density =
-                simBox.getTotalMass() / volume / avogadro_constant;
+                simBox.get_totalMass() / volume / avogadro_constant;
 
             simBox.setDensity(density);
 
@@ -375,7 +375,7 @@ namespace setup
         }
 
         _engine.get_physicalData().set_volume(simBox.getVolume());
-        _engine.get_physicalData().set_density(simBox.getDensity());
+        _engine.get_physicalData().set_density(simBox.get_density());
     }
 
     /**
@@ -465,9 +465,9 @@ namespace setup
         auto &simBox = _engine.get_simulationBox();
 
         const auto nAtoms = simBox.getNumberOfAtoms();
-        const auto mass   = simBox.getTotalMass();
-        const auto charge = simBox.getTotalCharge();
-        const auto dof    = simBox.getDegreesOfFreedom();
+        const auto mass   = simBox.get_totalMass();
+        const auto charge = simBox.get_totalCharge();
+        const auto dof    = simBox.get_degreesOfFreedom();
 
         log.writeSetupInfo(std::format("number of atoms:   {:8d}", nAtoms));
         log.writeSetupInfo(
@@ -485,7 +485,7 @@ namespace setup
         log.writeSetupInfo(std::format("unconstrained DOF: {:8d}", dof));
         log.writeEmptyLine();
 
-        const auto density   = simBox.getDensity();
+        const auto density   = simBox.get_density();
         const auto volume    = simBox.getVolume();
         const auto volumeStr = std::format(
             "{:14.5f} {}³",

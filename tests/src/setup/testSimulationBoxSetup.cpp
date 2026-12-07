@@ -367,7 +367,7 @@ TEST_F(TestSetup, testSetTotalCharge)
     simulationBoxSetup.calculateTotalCharge();
 
     EXPECT_DOUBLE_EQ(
-        _engine->get_simulationBox().getTotalCharge().numerical_value_in(
+        _engine->get_simulationBox().get_totalCharge().numerical_value_in(
             elementary_charge
         ),
         -0.1
@@ -402,7 +402,7 @@ TEST_F(TestSetup, noDensity)
         6000.0
     );
     EXPECT_DOUBLE_EQ(
-        _engine->get_simulationBox().getDensity().numerical_value_in(
+        _engine->get_simulationBox().get_density().numerical_value_in(
             kg_per_litre
         ),
         (1.0 * g_per_mol / angstrom3 / avogadro_constant)
@@ -455,7 +455,7 @@ TEST_F(TestSetup, testBoxAndDensitySet)
         6000.0
     );
     EXPECT_DOUBLE_EQ(
-        _engine->get_simulationBox().getDensity().numerical_value_in(
+        _engine->get_simulationBox().get_density().numerical_value_in(
             kg_per_litre
         ),
         (1.0 * g_per_mol / angstrom3 / avogadro_constant)

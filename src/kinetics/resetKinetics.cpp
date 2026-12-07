@@ -163,7 +163,8 @@ namespace kinetics
         const Momentum3D      &momentum
     )
     {
-        const auto momentumCorrection = momentum / simulationBox.getTotalMass();
+        const auto momentumCorrection =
+            momentum / simulationBox.get_totalMass();
 
         std::ranges::for_each(
             simulationBox.getAtoms(),
@@ -283,7 +284,7 @@ namespace kinetics
         // momentum in amu*Angstrom/s, the velocity unit of TEMPERATURE_FACTOR
         const auto momentumSquared = normSquared(momentum);
         const auto thermalMomentumSquared =
-            temperature * nAtoms * simulationBox.getTotalMass() * gas_constant;
+            temperature * nAtoms * simulationBox.get_totalMass() * gas_constant;
 
         if (momentumSquared <= threshold * threshold * thermalMomentumSquared)
         {

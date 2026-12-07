@@ -56,7 +56,7 @@ TEST_F(TestSimulationBox, numberOfAtoms)
 TEST_F(TestSimulationBox, calculateDegreesOfFreedom)
 {
     _simulationBox->calculateDegreesOfFreedom();
-    EXPECT_EQ(_simulationBox->getDegreesOfFreedom(), 12);
+    EXPECT_EQ(_simulationBox->get_degreesOfFreedom(), 12);
 }
 
 /**
