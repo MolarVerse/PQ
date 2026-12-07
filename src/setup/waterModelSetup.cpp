@@ -91,7 +91,7 @@ namespace setup
      */
     void WaterModelSetup::setup()
     {
-        const auto waterType = _engine.get_simulationBox().getWaterType();
+        const auto waterType = _engine.get_simulationBox().get_waterType();
 
         if (!waterType.has_value())
         {

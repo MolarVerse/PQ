@@ -142,7 +142,7 @@ namespace waterModel
         auto totalCoulombEnergy = EnergyPerMol::zero();
 
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
 
         for (auto &water1 :
              simulationBox.getMoleculesInsideZone(molsys::HybridZone::CORE))
@@ -225,7 +225,7 @@ namespace waterModel
         auto totalNonCoulombEnergy = EnergyPerMol::zero();
 
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
 
         for (auto &water1 : simulationBox.getInactiveMolecules())
         {
@@ -346,7 +346,7 @@ namespace waterModel
         auto totalNonCoulombEnergy = EnergyPerMol::zero();
 
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
 
         for (auto &water1 : simulationBox.getMoleculesInsideZone(
                  molsys::HybridZone::SMOOTHING

@@ -156,7 +156,7 @@ TEST_F(TestMoldescriptorReader, moldescriptorReader)
 TEST_F(TestMoldescriptorReader, specialTypes)
 {
     auto engine = _makeEngine(*_settings);
-    ASSERT_EQ(engine->get_simulationBox().getWaterType(), std::nullopt);
+    ASSERT_EQ(engine->get_simulationBox().get_waterType(), std::nullopt);
     _settings->fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
@@ -165,8 +165,8 @@ TEST_F(TestMoldescriptorReader, specialTypes)
         *_settings,
         engine->getLogOutput()
     );
-    ASSERT_EQ(engine->get_simulationBox().getWaterType(), MolType{1});
-    ASSERT_EQ(engine->get_simulationBox().getAmmoniaType(), MolType{2});
+    ASSERT_EQ(engine->get_simulationBox().get_waterType(), MolType{1});
+    ASSERT_EQ(engine->get_simulationBox().get_ammoniaType(), MolType{2});
 }
 
 /**

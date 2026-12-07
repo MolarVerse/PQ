@@ -723,7 +723,7 @@ namespace input::guffdat
     )
     {
         const auto nMolTypes = simulationBox.get_moleculeTypes().size();
-        const auto waterType = simulationBox.getWaterType();
+        const auto waterType = simulationBox.get_waterType();
 
         for (size_t i = 0; i < nMolTypes; ++i)
         {
@@ -944,7 +944,7 @@ namespace input::guffdat
         bool                         isInterWaterModelSet
     )
     {
-        const auto waterType = simulationBox.getWaterType();
+        const auto waterType = simulationBox.get_waterType();
 
         return isInterWaterModelSet && waterType.has_value() &&
                molType1 == waterType.value() && molType2 == waterType.value();

@@ -146,7 +146,7 @@ namespace molsys
 
         const auto nMol = getNumberOfMolecules();
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
 
         for (size_t mol = 0; mol < nMol; ++mol)
         {

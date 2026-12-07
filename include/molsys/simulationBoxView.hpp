@@ -322,7 +322,7 @@ namespace molsys
         return _getMolecules() |
                pqviews::filter(
                    [waterType =
-                        static_cast<Derived&>(*this).getWaterType()](auto& mol)
+                        static_cast<Derived&>(*this).get_waterType()](auto& mol)
                    {
                        return waterType && mol.getMoltype() == *waterType &&
                               mol.isActive();
@@ -345,8 +345,9 @@ namespace molsys
     {
         return _getMolecules() |
                pqviews::filter(
-                   [waterType = static_cast<const Derived&>(*this).getWaterType(
-                    )](const auto& mol)
+                   [waterType =
+                        static_cast<const Derived&>(*this).get_waterType(
+                        )](const auto& mol)
                    {
                        return waterType && mol.getMoltype() == *waterType &&
                               mol.isActive();

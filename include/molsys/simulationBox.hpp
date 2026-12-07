@@ -204,17 +204,17 @@ namespace molsys
          * standard getter methods *
          ***************************/
 
-        [[nodiscard]] std::optional<MolType> getWaterType() const;
-        [[nodiscard]] std::optional<MolType> getAmmoniaType() const;
-        [[nodiscard]] size_t                 getNumberOfMolecules() const;
-        [[nodiscard]] size_t                 getDegreesOfFreedom() const;
-        [[nodiscard]] size_t                 getNumberOfAtoms() const;
-        [[nodiscard]] size_t                 getNumberOfActiveAtoms() const;
-        [[nodiscard]] const Mass&            getTotalMass() const;
-        [[nodiscard]] const Charge&          getTotalCharge() const;
-        [[nodiscard]] const Density&         getDensity() const;
-        [[nodiscard]] const Pos3D&           getCenterOfMass() const;
-        [[nodiscard]] std::vector<size_t>    getInnerRegionCenterAtomIndices();
+        CONST_GETTER(_waterType);
+        CONST_GETTER(_ammoniaType);
+        [[nodiscard]] size_t              getNumberOfMolecules() const;
+        [[nodiscard]] size_t              getDegreesOfFreedom() const;
+        [[nodiscard]] size_t              getNumberOfAtoms() const;
+        [[nodiscard]] size_t              getNumberOfActiveAtoms() const;
+        [[nodiscard]] const Mass&         getTotalMass() const;
+        [[nodiscard]] const Charge&       getTotalCharge() const;
+        [[nodiscard]] const Density&      getDensity() const;
+        [[nodiscard]] const Pos3D&        getCenterOfMass() const;
+        [[nodiscard]] std::vector<size_t> getInnerRegionCenterAtomIndices();
 
         [[nodiscard]] Atom&     getAtom(size_t index);
         [[nodiscard]] Molecule& getMolecule(size_t index);

@@ -86,26 +86,6 @@ namespace molsys
      ***************************/
 
     /**
-     * @brief Get the water type
-     *
-     * @return std::optional<MolType>
-     */
-    std::optional<MolType> SimulationBox::getWaterType() const
-    {
-        return _waterType;
-    }
-
-    /**
-     * @brief Get the ammonia type
-     *
-     * @return std::optional<MolType>
-     */
-    std::optional<MolType> SimulationBox::getAmmoniaType() const
-    {
-        return _ammoniaType;
-    }
-
-    /**
      * @brief Get the number of molecules
      *
      * @return size_t

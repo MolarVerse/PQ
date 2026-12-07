@@ -65,7 +65,7 @@ namespace pot
 
         const auto box = simulationBox.getBoxPtr();
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
         const auto isWaterInterModelSet =
             waterModelSettings.isInterWaterModelSetAndNotNone();
 
@@ -148,7 +148,7 @@ namespace pot
         auto totalCoulombEnergy = EnergyPerMol::zero();
 
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
         const auto isWaterInterModelSet =
             waterModelSettings.isInterWaterModelSetAndNotNone();
 
@@ -207,7 +207,7 @@ namespace pot
 
         const auto box = simulationBox.getBoxPtr();
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
         const auto isWaterInterModelSet =
             waterModelSettings.isInterWaterModelSetAndNotNone();
 
@@ -306,7 +306,7 @@ namespace pot
 
         const auto box = simulationBox.getBoxPtr();
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
         const auto isWaterInterModelSet =
             waterModelSettings.isInterWaterModelSetAndNotNone();
 

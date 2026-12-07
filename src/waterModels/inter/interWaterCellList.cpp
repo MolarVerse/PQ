@@ -63,7 +63,7 @@ namespace waterModel
         auto totalCoulombEnergy    = EnergyPerMol::zero();
         auto totalNonCoulombEnergy = EnergyPerMol::zero();
 
-        const auto waterType = simulationBox.getWaterType();
+        const auto waterType = simulationBox.get_waterType();
 
         const auto singleInteraction =
             [&](auto &atomA, auto &atomB, bool isOxygenA, bool isOxygenB)
