@@ -33,6 +33,7 @@
 #include "qmCapableEngine.hpp"
 #include "qmSettings.hpp"
 #include "stdoutOutput.hpp"
+#include "stringUtilities.hpp"
 #include "units/units.hpp"
 
 namespace setup
@@ -262,7 +263,7 @@ namespace setup
             {
                 const auto hubbardDerivsMsg = std::format(
                     "Hubbard derivatives:  {}",
-                    string(hubbardDerivs.value())
+                    utilities::toString(hubbardDerivs.value())
                 );
                 logOutput.writeSetupInfo(hubbardDerivsMsg);
             }

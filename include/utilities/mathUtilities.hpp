@@ -30,6 +30,8 @@
 #include <mstd/math.hpp>
 #include <mstd/type_traits/quantity_traits.hpp>
 
+#include "units/unit_types.hpp"
+
 namespace linalg
 {
     template <typename T>
@@ -200,6 +202,9 @@ namespace utilities
     }
 
     [[nodiscard]] size_t kroneckerDelta(size_t lhs, size_t rhs);
+
+    [[nodiscard]]
+    Angle angleDifference(const Angle &AngleA, const Angle &AngleB, bool wrap);
 
 }   // namespace utilities
 

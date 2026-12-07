@@ -1,6 +1,7 @@
 set(source_files
     testExecutablePath.cpp
     testStringUtilities.cpp
+    testIndexList.cpp
     testMathUtilities.cpp
     testCollectionUtilities.cpp
     testProgressbar.cpp

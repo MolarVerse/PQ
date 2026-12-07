@@ -48,6 +48,7 @@ add_subdirectory(hybridConfigurator)
 add_subdirectory(driver)
 add_subdirectory(file)
 add_subdirectory(units)
+add_subdirectory(cvs)
 
 if(BUILD_WITH_PYTHON_BINDINGS)
     add_subdirectory(python)
