@@ -127,7 +127,7 @@ namespace engine
 
             case NONE:
                 throw exc::InputFileException(
-                    "A QM based jobtype was requested but no valid external "
+                    "A QM based jobType was requested but no valid external "
                     "program via \"qm_prog\" provided"
                 );
         }

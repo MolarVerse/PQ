@@ -32,7 +32,7 @@
 #include <streambuf>
 #include <string_view>
 
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "enums/qm.hpp"
 
 enum class ValidationScope : std::uint8_t;   // forward declaration

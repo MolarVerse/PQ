@@ -56,11 +56,14 @@ class TestEnergyOutput : public ::testing::Test
 
 inline void TestEnergyOutput::SetUp()
 {
+    _settings       = std::make_unique<Settings>();
     _infoOutput     = std::make_unique<out::InfoOutput>("default.info");
     _energyOutput   = std::make_unique<out::EnergyOutput>("default.en");
-    _momentumOutput = std::make_unique<out::MomentumOutput>("default.mom");
-    _physicalData   = std::make_unique<physicalData::PhysicalData>();
-    _settings       = std::make_unique<Settings>();
+    _momentumOutput = std::make_unique<out::MomentumOutput>(
+        "default.mom",
+        _settings->unitSettings
+    );
+    _physicalData = std::make_unique<physicalData::PhysicalData>();
 }
 
 inline void TestEnergyOutput::TearDown()

@@ -82,7 +82,10 @@ namespace engine
           _rstFileOutput(outputFileSettings.getFileName(RestartFile)),
           _logOutput(outputFileSettings.getFileName(LogFile)),
           _stdoutOutput("stdout"),
-          _momentumOutput(outputFileSettings.getFileName(MomentumFile)),
+          _momentumOutput(
+              outputFileSettings.getFileName(MomentumFile),
+              unitSettings
+          ),
           _virialOutput(outputFileSettings.getFileName(VirialFile)),
           _stressOutput(outputFileSettings.getFileName(StressFile)),
           _boxFileOutput(outputFileSettings.getFileName(BoxFile)),

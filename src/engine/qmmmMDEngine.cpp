@@ -546,7 +546,7 @@ namespace engine
     void QMMMMDEngine::_calculateQMReferenceEnergy()
     {
         auto        &simBox          = get_simulationBox();
-        auto        &moleculeTypes   = simBox.getMoleculeTypes();
+        auto        &moleculeTypes   = simBox.get_moleculeTypes();
         EnergyPerMol referenceEnergy = EnergyPerMol::zero();
 
         for (const auto &mol : simBox.getMolecules())

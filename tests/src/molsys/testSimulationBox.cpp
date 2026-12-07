@@ -470,8 +470,8 @@ TEST_F(TestSimulationBox, setupExternalToInternalGlobalVdwTypesMap)
  */
 TEST_F(TestSimulationBox, moleculeTypeExists)
 {
-    _simulationBox->getMoleculeTypes()[0].setMoltype(MolType{1});
-    _simulationBox->getMoleculeTypes()[1].setMoltype(MolType{2});
+    _simulationBox->get_moleculeTypes(AtomIndex{0}).setMoltype(MolType{1});
+    _simulationBox->get_moleculeTypes(AtomIndex{1}).setMoltype(MolType{2});
 
     EXPECT_TRUE(_simulationBox->moleculeTypeExists(MolType{1}));
     EXPECT_FALSE(_simulationBox->moleculeTypeExists(MolType{3}));
@@ -485,8 +485,8 @@ TEST_F(TestSimulationBox, moleculeTypeExists)
  */
 TEST_F(TestSimulationBox, findMoleculeTypeByString)
 {
-    _simulationBox->getMoleculeTypes()[0].setName("mol1");
-    _simulationBox->getMoleculeTypes()[1].setName("mol2");
+    _simulationBox->get_moleculeTypes(AtomIndex{0}).setName("mol1");
+    _simulationBox->get_moleculeTypes(AtomIndex{1}).setName("mol2");
 
     EXPECT_EQ(
         _simulationBox->findMoleculeTypeByString("mol1").value(),

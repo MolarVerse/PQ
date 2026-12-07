@@ -28,7 +28,7 @@
 #include <memory>
 
 #include "atom.hpp"
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "physicalData.hpp"

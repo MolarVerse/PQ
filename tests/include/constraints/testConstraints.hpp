@@ -36,7 +36,7 @@
 #include "bondConstraint.hpp"
 #include "constraintSettings.hpp"
 #include "constraints.hpp"
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "referenceSettings.hpp"

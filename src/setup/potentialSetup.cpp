@@ -74,10 +74,10 @@ namespace setup
      * @note setupNonCoulomb() is idempotent: it only (re-)creates the
      * non-Coulomb potential if it does not already have the concrete type
      * required by the current settings. This matters because
-     * setupNonCoulombPotentialType() already creates it before the
-     * parameter file is read (see setupRequestedJob()), and calling
-     * setupNonCoulomb() again here must not discard the nonCoulombic pairs
-     * already read from the parameter file.
+     * setupRequestedJob() reads the parameter file into a non-Coulomb
+     * potential made by makeNonCoulombPotential() and installs it in the
+     * engine, and calling setupNonCoulomb() again here must not discard the
+     * nonCoulombic pairs already read from the parameter file.
      *
      */
     void PotentialSetup::setup()
@@ -92,20 +92,19 @@ namespace setup
     }
 
     /**
-     * @brief wrapper to create the non-Coulomb potential of the correct
-     * concrete type before any files are read
+     * @brief creates a non-Coulomb potential based on the current force field
+     * settings
      *
-     * @details the parameter file reader needs to dynamic_cast the
-     * non-Coulomb potential to ForceFieldNonCoulomb while reading the
-     * NONCOULOMBICS section, so the potential has to already have its
-     * final concrete type by the time readFiles() runs.
-     *
-     * @param engine
+     * @param settings
+     * @return std::unique_ptr<pot::NonCoulombPotential>
      */
-    void setupNonCoulombPotentialType(engine::Engine &engine)
+    std::unique_ptr<pot::NonCoulombPotential> PotentialSetup::
+        makeNonCoulombPotential(const ForceFieldSettings &settings)
     {
-        PotentialSetup potentialSetup(engine);
-        potentialSetup.setupNonCoulomb();
+        if (settings.isNonCoulombicActive())
+            return std::make_unique<pot::ForceFieldNonCoulomb>();
+
+        return std::make_unique<pot::GuffNonCoulomb>();
     }
 
     /**

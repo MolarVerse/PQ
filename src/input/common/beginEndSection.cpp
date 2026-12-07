@@ -156,5 +156,6 @@ namespace input
     template class BeginEndSection<ExceptionType::ParameterFileError>;
     template class BeginEndSection<ExceptionType::TopologyError>;
     template class BeginEndSection<ExceptionType::InternalError>;
+    template class BeginEndSection<ExceptionType::CVFileError>;
 
 }   // namespace input

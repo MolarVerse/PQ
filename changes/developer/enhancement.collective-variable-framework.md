@@ -1,0 +1,1 @@
+- Add basic framework structure (data handling and reading) for collective variables
