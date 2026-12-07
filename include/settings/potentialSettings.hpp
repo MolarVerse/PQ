@@ -27,7 +27,7 @@
 #include <mstd/utils/members.hpp>
 
 #include "defaults.hpp"
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "enums/potential.hpp"
 #include "setting.hpp"
 #include "units/unit_types.hpp"

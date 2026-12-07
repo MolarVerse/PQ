@@ -20,61 +20,61 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 
 /**
- * @brief Returns true if the jobtype does not use any MM type simulations
+ * @brief Returns true if the jobType does not use any MM type simulations
  *
- * @return true/false if the jobtype does not use any MM type simulations
+ * @return true/false if the jobType does not use any MM type simulations
  *
  */
-bool isQMOnlyJobtype(JobType jobtype)
+bool isQMOnlyJobType(JobType jobType)
 {
-    return (jobtype & JobType::QM_MM) == JobType::QM;
+    return (jobType & JobType::QM_MM) == JobType::QM;
 }
 
 /**
- * @brief Returns true if the jobtype does not use any QM type simulations
+ * @brief Returns true if the jobType does not use any QM type simulations
  *
- * @return true/false if the jobtype does not use any QM type simulations
+ * @return true/false if the jobType does not use any QM type simulations
  *
  */
-bool isMMOnlyJobtype(JobType jobtype)
+bool isMMOnlyJobType(JobType jobType)
 {
-    return (jobtype & JobType::QM_MM) == JobType::MM;
+    return (jobType & JobType::QM_MM) == JobType::MM;
 }
 
 /**
- * @brief Returns true if the jobtype is a hybrid type simulation
+ * @brief Returns true if the jobType is a hybrid type simulation
  *
- * @return true/false if the jobtype is a hybrid type simulation
+ * @return true/false if the jobType is a hybrid type simulation
  *
  */
-bool isHybridJobtype(JobType jobtype)
+bool isHybridJobType(JobType jobType)
 {
-    return (jobtype & JobType::QM_MM) == JobType::QM_MM;
+    return (jobType & JobType::QM_MM) == JobType::QM_MM;
 }
 
 /**
- * @brief Returns true if the jobtype performs an MD simulation
+ * @brief Returns true if the jobType performs an MD simulation
  *
  * @return true/false
  *
  */
-bool isMDJobType(JobType jobtype)
+bool isMDJobType(JobType jobType)
 {
-    return (jobtype & JobType::MD) == JobType::MD;
+    return (jobType & JobType::MD) == JobType::MD;
 }
 
 /**
- * @brief Returns true if the jobtype does is based on optimization
+ * @brief Returns true if the jobType does is based on optimization
  *
  * @return true/false
  *
  */
-bool isOptJobType(JobType jobtype)
+bool isOptJobType(JobType jobType)
 {
-    return (jobtype & JobType::OPT) == JobType::OPT;
+    return (jobType & JobType::OPT) == JobType::OPT;
 }
 
 /**
@@ -83,9 +83,9 @@ bool isOptJobType(JobType jobtype)
  * @return true/false
  *
  */
-bool isMMActivated(JobType jobtype)
+bool isMMActivated(JobType jobType)
 {
-    return (jobtype & JobType::MM) == JobType::MM;
+    return (jobType & JobType::MM) == JobType::MM;
 }
 
 /**
@@ -94,9 +94,9 @@ bool isMMActivated(JobType jobtype)
  * @return true/false
  *
  */
-bool isQMActivated(JobType jobtype)
+bool isQMActivated(JobType jobType)
 {
-    return (jobtype & JobType::QM) == JobType::QM;
+    return (jobType & JobType::QM) == JobType::QM;
 }
 
 /**
@@ -105,7 +105,7 @@ bool isQMActivated(JobType jobtype)
  * @return true/false
  *
  */
-bool isRingPolymerMDActivated(JobType jobtype)
+bool isRingPolymerMDActivated(JobType jobType)
 {
-    return (jobtype & JobType::RING_POLYMER) == JobType::RING_POLYMER;
+    return (jobType & JobType::RING_POLYMER) == JobType::RING_POLYMER;
 }

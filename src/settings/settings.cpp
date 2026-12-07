@@ -25,7 +25,7 @@
 #include <cmath>
 #include <format>
 
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "enums/thermostat.hpp"
 #include "exceptions.hpp"
 #include "generalSettings.hpp"

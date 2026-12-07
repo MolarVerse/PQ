@@ -1,0 +1,1 @@
+- Add integration tests for the MM Hessian of an angle, a dihedral, an improper dihedral and a Lennard-Jones plus Coulomb pair (each element of the five point Hessian against finite differences of the energy formula), and for the Hessian after `optimize_before_hessian = true` (built at the optimized geometry; none if the optimization does not converge).

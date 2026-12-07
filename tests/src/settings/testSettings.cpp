@@ -28,7 +28,7 @@
 #include "referenceSettings.hpp"
 #include "throwWithMessage.hpp"
 
-TEST(TestSettings, stringJobtypeTest)
+TEST(TestSettings, stringJobTypeTest)
 {
     EXPECT_EQ(JobTypeMeta::toString(JobType::MM_MD), "MM_MD");
     EXPECT_EQ(JobTypeMeta::toString(JobType::QM_MD), "QM_MD");
@@ -40,7 +40,7 @@ TEST(TestSettings, stringJobtypeTest)
     EXPECT_EQ(JobTypeMeta::toString(JobType::MM_OPT), "MM_OPT");
 }
 
-TEST(TestSettings, setJobtypeTest)
+TEST(TestSettings, setJobTypeTest)
 {
     using enum JobType;
 
@@ -98,67 +98,67 @@ TEST(TestSettings, setIsRandomSeedTest)
     EXPECT_EQ(generalSettings2.is_randomSeedSetByUser(), false);
 }
 
-TEST(TestSettings, isQMOnlyJobtypeTest)
+TEST(TestSettings, isQMOnlyJobTypeTest)
 {
     using enum JobType;
     GeneralSettings generalSettings;
     generalSettings.set_jobTypeByUser(MM_MD);
-    EXPECT_EQ(isQMOnlyJobtype(generalSettings.get_jobType()), false);
+    EXPECT_EQ(isQMOnlyJobType(generalSettings.get_jobType()), false);
 
     generalSettings.set_jobTypeByUser(QM_MD);
-    EXPECT_EQ(isQMOnlyJobtype(generalSettings.get_jobType()), true);
+    EXPECT_EQ(isQMOnlyJobType(generalSettings.get_jobType()), true);
 
     generalSettings.set_jobTypeByUser(RING_POLYMER_QM_MD);
-    EXPECT_EQ(isQMOnlyJobtype(generalSettings.get_jobType()), true);
+    EXPECT_EQ(isQMOnlyJobType(generalSettings.get_jobType()), true);
 
     generalSettings.set_jobTypeByUser(QMMM_MD);
-    EXPECT_EQ(isQMOnlyJobtype(generalSettings.get_jobType()), false);
+    EXPECT_EQ(isQMOnlyJobType(generalSettings.get_jobType()), false);
 
     generalSettings.set_jobTypeByUser(MM_OPT);
-    EXPECT_EQ(isQMOnlyJobtype(generalSettings.get_jobType()), false);
+    EXPECT_EQ(isQMOnlyJobType(generalSettings.get_jobType()), false);
 }
 
-TEST(TestSettings, isMMOnlyJobtypeTest)
+TEST(TestSettings, isMMOnlyJobTypeTest)
 {
     using enum JobType;
     GeneralSettings generalSettings;
     generalSettings.set_jobTypeByUser(MM_MD);
-    EXPECT_EQ(isMMOnlyJobtype(generalSettings.get_jobType()), true);
+    EXPECT_EQ(isMMOnlyJobType(generalSettings.get_jobType()), true);
 
     generalSettings.set_jobTypeByUser(QM_MD);
-    EXPECT_EQ(isMMOnlyJobtype(generalSettings.get_jobType()), false);
+    EXPECT_EQ(isMMOnlyJobType(generalSettings.get_jobType()), false);
 
     generalSettings.set_jobTypeByUser(RING_POLYMER_QM_MD);
-    EXPECT_EQ(isMMOnlyJobtype(generalSettings.get_jobType()), false);
+    EXPECT_EQ(isMMOnlyJobType(generalSettings.get_jobType()), false);
 
     generalSettings.set_jobTypeByUser(QMMM_MD);
-    EXPECT_EQ(isMMOnlyJobtype(generalSettings.get_jobType()), false);
+    EXPECT_EQ(isMMOnlyJobType(generalSettings.get_jobType()), false);
 
     generalSettings.set_jobTypeByUser(MM_OPT);
-    EXPECT_EQ(isMMOnlyJobtype(generalSettings.get_jobType()), true);
+    EXPECT_EQ(isMMOnlyJobType(generalSettings.get_jobType()), true);
 }
 
-TEST(TestSettings, isHybridJobtypeTest)
+TEST(TestSettings, isHybridJobTypeTest)
 {
     using enum JobType;
     GeneralSettings generalSettings;
     generalSettings.set_jobTypeByUser(MM_MD);
-    EXPECT_EQ(isHybridJobtype(generalSettings.get_jobType()), false);
+    EXPECT_EQ(isHybridJobType(generalSettings.get_jobType()), false);
 
     generalSettings.set_jobTypeByUser(QM_MD);
-    EXPECT_EQ(isHybridJobtype(generalSettings.get_jobType()), false);
+    EXPECT_EQ(isHybridJobType(generalSettings.get_jobType()), false);
 
     generalSettings.set_jobTypeByUser(RING_POLYMER_QM_MD);
-    EXPECT_EQ(isHybridJobtype(generalSettings.get_jobType()), false);
+    EXPECT_EQ(isHybridJobType(generalSettings.get_jobType()), false);
 
     generalSettings.set_jobTypeByUser(QMMM_MD);
-    EXPECT_EQ(isHybridJobtype(generalSettings.get_jobType()), true);
+    EXPECT_EQ(isHybridJobType(generalSettings.get_jobType()), true);
 
     generalSettings.set_jobTypeByUser(MM_OPT);
-    EXPECT_EQ(isHybridJobtype(generalSettings.get_jobType()), false);
+    EXPECT_EQ(isHybridJobType(generalSettings.get_jobType()), false);
 }
 
-TEST(TestSettings, isMDJobtypeTest)
+TEST(TestSettings, isMDJobTypeTest)
 {
     using enum JobType;
     GeneralSettings generalSettings;
@@ -178,7 +178,7 @@ TEST(TestSettings, isMDJobtypeTest)
     EXPECT_EQ(isMDJobType(generalSettings.get_jobType()), false);
 }
 
-TEST(TestSettings, isOptJobtypeTest)
+TEST(TestSettings, isOptJobTypeTest)
 {
     using enum JobType;
     GeneralSettings generalSettings;

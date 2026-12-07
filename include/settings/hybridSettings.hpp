@@ -30,7 +30,7 @@
 #include <vector>
 
 #include "enums/hybrid.hpp"
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "fileSettings.hpp"
 #include "setting.hpp"
 

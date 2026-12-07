@@ -1,0 +1,161 @@
+/*****************************************************************************
+<GPL_HEADER>
+
+    PQ
+    Copyright (C) 2023-now  Jakob Gamper
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+<GPL_HEADER>
+******************************************************************************/
+
+#include <gtest/gtest.h>
+
+#include <string>
+
+#include "exceptions.hpp"
+#include "strongTypes.hpp"
+#include "testCVFile.hpp"
+#include "throwWithMessage.hpp"
+
+class TestCVFileReader : public TestCVFile
+{
+};
+
+/**
+ * @brief a file with both sections fills both managers
+ */
+TEST_F(TestCVFileReader, completeFile)
+{
+    _read(
+        "cvs\n"
+        "bond distance atoms=1,2\n"
+        "bend angle atoms=1,2,3\n"
+        "end\n"
+        "\n"
+        "bias\n"
+        "harmonic cv=bond target=1.5 k=100\n"
+        "harmonic cv=bend target=109.5 k=50\n"
+        "end\n"
+    );
+
+    EXPECT_TRUE(_cvSpecManager.getCVSpec(CVLabel("bond")).has_value());
+    EXPECT_TRUE(_cvSpecManager.getCVSpec(CVLabel("bend")).has_value());
+    EXPECT_EQ(_biasSpecManager.get_specs().size(), 2);
+}
+
+/**
+ * @brief an empty file, or one with only comments, defines nothing
+ */
+TEST_F(TestCVFileReader, emptyFile)
+{
+    EXPECT_NO_THROW(_read(""));
+    EXPECT_TRUE(_biasSpecManager.get_specs().empty());
+
+    EXPECT_NO_THROW(_read("# nothing here\n\n   \n# at all\n"));
+    EXPECT_TRUE(_biasSpecManager.get_specs().empty());
+}
+
+/**
+ * @brief a file with CVs only is fine: the CVs are available without a bias
+ */
+TEST_F(TestCVFileReader, cvsWithoutBias)
+{
+    _read("cvs\nbond distance atoms=1,2\nend\n");
+
+    EXPECT_TRUE(_cvSpecManager.getCVSpec(CVLabel("bond")).has_value());
+    EXPECT_TRUE(_biasSpecManager.get_specs().empty());
+}
+
+/**
+ * @brief the managers are shared: CVs defined earlier are known to the file
+ */
+TEST_F(TestCVFileReader, preexistingCVs)
+{
+    _cvSpecManager.addCVSpec(
+        {.label       = CVLabel("known"),
+         .type        = CVType::Distance,
+         .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+    );
+
+    _read("bias\nharmonic cv=known target=1 k=1\nend\n");
+
+    EXPECT_EQ(_biasSpecManager.get_specs().size(), 1);
+}
+
+/**
+ * @brief a CV of an earlier read cannot be defined again
+ */
+TEST_F(TestCVFileReader, preexistingLabel)
+{
+    _cvSpecManager.addCVSpec(
+        {.label       = CVLabel("bond"),
+         .type        = CVType::Distance,
+         .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+    );
+
+    EXPECT_THROW_MSG(
+        _read("cvs\nbond distance atoms=3,4\nend\n"),
+        exc::CVFileException,
+        "Line 2: CV with label 'bond' already exists in registry"
+    );
+}
+
+/**
+ * @brief a section that is not part of the CV file is refused
+ */
+TEST_F(TestCVFileReader, unknownSection)
+{
+    EXPECT_THROW_MSG(
+        _read("restraints\nend\n"),
+        exc::CVFileException,
+        "Unknown section \"restraints\" in file \"" + _fileName + "\""
+    );
+}
+
+/**
+ * @brief every section may appear only once
+ */
+TEST_F(TestCVFileReader, repeatedSection)
+{
+    EXPECT_THROW_MSG(
+        _read("cvs\nend\ncvs\nend\n"),
+        exc::CVFileException,
+        "Section with title \"cvs\" has already been parsed in file \"" +
+            _fileName + "\""
+    );
+    EXPECT_THROW_MSG(
+        _read("bias\nend\nbias\nend\n"),
+        exc::CVFileException,
+        "Section with title \"bias\" has already been parsed in file \"" +
+            _fileName + "\""
+    );
+}
+
+/**
+ * @brief an error in the CV section stops the reading before the bias is
+ * checked
+ */
+TEST_F(TestCVFileReader, errorInTheCVsComesFirst)
+{
+    EXPECT_THROW_MSG(
+        _read(
+            "cvs\nbond distance atoms=1\nend\n"
+            "bias\nharmonic cv=missing target=1 k=1\nend\n"
+        ),
+        exc::CVFileException,
+        "Line 2 does not contain the correct number of atom indices for CV "
+        "type Distance. Expected 2. Found 1."
+    );
+}

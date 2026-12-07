@@ -58,7 +58,7 @@ PotentialSettings::PotentialSettings()
  */
 void PotentialSettings::finalize(JobType jobType)
 {
-    if (isQMOnlyJobtype(jobType))
+    if (isQMOnlyJobType(jobType))
         _coulombConfig = CoulombPotentialConfig(Distance::zero());
 
     if (!_nonCoulombRadiusCutoff.isSetByUser())

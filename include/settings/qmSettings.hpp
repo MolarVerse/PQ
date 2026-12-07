@@ -30,10 +30,6 @@
 #include "enums/qm.hpp"
 #include "setting.hpp"
 
-std::string string(
-    const std::unordered_map<std::string, double> &unordered_map
-);
-
 struct TestQMSetupAseUtil;
 class ReferenceSettings;
 

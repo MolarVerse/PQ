@@ -32,10 +32,10 @@
 #include "throwWithMessage.hpp"
 
 /**
- * @brief tests parsing the "jobtype" command
+ * @brief tests parsing the "jobType" command
  *
- * @details if the jobtype is not valid it throws inputFileException - possible
- * jobtypes are: mm-md
+ * @details if the jobType is not valid it throws inputFileException - possible
+ * jobTypes are: mm-md
  *
  */
 TEST_F(TestInputFileReader, JobType)
@@ -43,24 +43,24 @@ TEST_F(TestInputFileReader, JobType)
     GeneralSettings           generalSettings;
     input::GeneralInputParser parser(generalSettings);
     const auto&               funcMap = keywordFuncs(parser);
-    ASSERT_TRUE(funcMap.contains("jobtype"));
-    const auto& parseFunc = funcMap.at("jobtype");
+    ASSERT_TRUE(funcMap.contains("jobType"));
+    const auto& parseFunc = funcMap.at("jobType");
 
-    std::vector<std::string> lineElements = {"jobtype", "=", "mm-md"};
+    std::vector<std::string> lineElements = {"jobType", "=", "mm-md"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(generalSettings.get_jobType(), JobType::MM_MD);
     EXPECT_EQ(isMMActivated(generalSettings.get_jobType()), true);
 
     _clearParser(parser);
 
-    lineElements = {"jobtype", "=", "qm-md"};
+    lineElements = {"jobType", "=", "qm-md"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(generalSettings.get_jobType(), JobType::QM_MD);
     EXPECT_EQ(isQMActivated(generalSettings.get_jobType()), true);
 
     _clearParser(parser);
 
-    lineElements = {"jobtype", "=", "qm-rpmd"};
+    lineElements = {"jobType", "=", "qm-rpmd"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(generalSettings.get_jobType(), JobType::RING_POLYMER_QM_MD);
     EXPECT_EQ(isQMActivated(generalSettings.get_jobType()), true);
@@ -68,7 +68,7 @@ TEST_F(TestInputFileReader, JobType)
 
     _clearParser(parser);
 
-    lineElements = {"jobtype", "=", "mm-opt"};
+    lineElements = {"jobType", "=", "mm-opt"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(generalSettings.get_jobType(), JobType::MM_OPT);
     EXPECT_EQ(isOptJobType(generalSettings.get_jobType()), true);
@@ -76,18 +76,18 @@ TEST_F(TestInputFileReader, JobType)
 
     _clearParser(parser);
 
-    lineElements = {"jobtype", "=", "mm-hessian"};
+    lineElements = {"jobType", "=", "mm-hessian"};
     parseFunc(lineElements, 0);
     EXPECT_EQ(generalSettings.get_jobType(), JobType::MM_HESSIAN);
     EXPECT_EQ(isMMActivated(generalSettings.get_jobType()), true);
 
     _clearParser(parser);
 
-    lineElements = {"jobtype", "=", "notValid"};
+    lineElements = {"jobType", "=", "notValid"};
     EXPECT_THROW_MSG(
         parseFunc(lineElements, 0),
         exc::InputFileException,
-        "Invalid value \"notValid\" for key \"jobtype\" at line 0 in input "
+        "Invalid value \"notValid\" for key \"jobType\" at line 0 in input "
         "file: Invalid job type specified - possible values are:\n"
         "- mm-opt\n"
         "- mm-hessian\n"

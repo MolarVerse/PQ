@@ -23,7 +23,7 @@
 #include <gtest/gtest.h>
 
 #include "defaults.hpp"
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 #include "enums/potential.hpp"
 #include "exceptions.hpp"
 #include "potentialSettings.hpp"

@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CONFIG__ENUMS__JOBTYPE_HPP
-#define CONFIG__ENUMS__JOBTYPE_HPP
+#ifndef CONFIG__ENUMS__JOB_TYPE_HPP
+#define CONFIG__ENUMS__JOB_TYPE_HPP
 
 #include <cstdint>
 #include <mstd/enum.hpp>
@@ -71,30 +71,30 @@ namespace mstd
     };
 }   // namespace mstd
 
-#include "enums/jobtype.hpp"
+#include "enums/jobType.hpp"
 
 [[nodiscard]]
-bool isQMOnlyJobtype(JobType jobtype);
+bool isQMOnlyJobType(JobType jobType);
 
 [[nodiscard]]
-bool isMMOnlyJobtype(JobType jobtype);
+bool isMMOnlyJobType(JobType jobType);
 
 [[nodiscard]]
-bool isHybridJobtype(JobType jobtype);
+bool isHybridJobType(JobType jobType);
 
 [[nodiscard]]
-bool isMDJobType(JobType jobtype);
+bool isMDJobType(JobType jobType);
 
 [[nodiscard]]
-bool isOptJobType(JobType jobtype);
+bool isOptJobType(JobType jobType);
 
 [[nodiscard]]
-bool isMMActivated(JobType jobtype);
+bool isMMActivated(JobType jobType);
 
 [[nodiscard]]
-bool isQMActivated(JobType jobtype);
+bool isQMActivated(JobType jobType);
 
 [[nodiscard]]
-bool isRingPolymerMDActivated(JobType jobtype);
+bool isRingPolymerMDActivated(JobType jobType);
 
-#endif   // CONFIG__ENUMS__JOBTYPE_HPP
+#endif   // CONFIG__ENUMS__JOB_TYPE_HPP

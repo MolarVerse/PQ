@@ -508,4 +508,32 @@ namespace utilities
         return value;
     }
 
+    /**
+     * @brief returns an unordered map as string
+     *
+     * @param unordered_map
+     * @return std::string
+     */
+    template <typename K, typename V>
+    std::string toString(const std::unordered_map<K, V> &unordered_map)
+    {
+        std::string unorderedMapStr;
+        for (const auto &pair : unordered_map)
+        {
+            if (!unorderedMapStr.empty())
+                unorderedMapStr += ", ";
+            unorderedMapStr += std::format("{}: {}", pair.first, pair.second);
+        }
+
+        return unorderedMapStr;
+    }
+
+    // explicit template instantiations for commonly used unordered_map types
+    template std::string toString<std::string, double>(
+        const std::unordered_map<std::string, double> &
+    );
+    template std::string toString<std::string, std::string>(
+        const std::unordered_map<std::string, std::string> &
+    );
+
 }   // namespace utilities

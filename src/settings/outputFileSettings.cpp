@@ -174,7 +174,7 @@ std::vector<FileInfo> OutputFileSettings::_getRequiredFiles(
         case TrajectoryFormat::ASE: files.emplace_back(ASEFile); break;
     }
 
-    if (isHybridJobtype(jobType))
+    if (isHybridJobType(jobType))
     {
         files.emplace_back(HybridCenterFile);
     }

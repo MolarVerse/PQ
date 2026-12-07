@@ -1,0 +1,567 @@
+/*****************************************************************************
+<GPL_HEADER>
+
+    PQ
+    Copyright (C) 2023-now  Jakob Gamper
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+<GPL_HEADER>
+******************************************************************************/
+
+#include <gmock/gmock.h>
+#include <gtest/gtest.h>
+
+#include <cmath>
+#include <functional>
+#include <memory>
+#include <string>
+#include <variant>
+#include <vector>
+
+#include "cvs/bias/biasFactory.hpp"
+#include "cvs/bias/biasSpec.hpp"
+#include "cvs/cv/angleCV.hpp"
+#include "cvs/cv/cvRegistry.hpp"
+#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cv/dihedralCV.hpp"
+#include "cvs/cv/distanceCV.hpp"
+#include "enums/cv.hpp"
+#include "exceptions.hpp"
+#include "strongTypes.hpp"
+#include "testCV.hpp"
+#include "throwWithMessage.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
+
+namespace
+{
+    /**
+     * @brief an internal exception appends a hint to report the bug to its
+     * message, so only the beginning of the message is compared
+     */
+    void expectInternalException(
+        const std::function<void()> &callable,
+        const std::string           &message
+    )
+    {
+        try
+        {
+            callable();
+            FAIL() << "Expected an InternalException, nothing was thrown";
+        }
+        catch (const exc::InternalException &exception)
+        {
+            EXPECT_THAT(
+                std::string{exception.what()},
+                ::testing::StartsWith(message)
+            );
+        }
+    }
+}   // namespace
+
+class TestBiasFactory : public TestCV
+{
+   protected:
+    void SetUp() override;
+
+    static cv::CVSpec _spec(
+        const std::string            &label,
+        CVType                        cvType,
+        const std::vector<AtomIndex> &indices
+    );
+};
+
+void TestBiasFactory::SetUp()
+{
+    TestCV::SetUp();
+
+    // a bent chain of four atoms
+    _addAtom("C1", {0.0, 0.0, 0.0});
+    _addAtom("C2", {1.5, 0.0, 0.0});
+    _addAtom("C3", {2.0, 1.4, 0.0});
+    _addAtom("C4", {3.5, 1.4, 0.5});
+}
+
+cv::CVSpec TestBiasFactory::_spec(
+    const std::string            &label,
+    CVType                        cvType,
+    const std::vector<AtomIndex> &indices
+)
+{
+    return cv::CVSpec{
+        .label       = CVLabel(label),
+        .type        = cvType,
+        .atomIndices = indices
+    };
+}
+
+/**
+ * @brief a distance spec gives a distance CV on the right atoms
+ */
+TEST_F(TestBiasFactory, makeCVOfADistance)
+{
+    const auto anyCV = cv::makeCV(
+        _spec("bond", CVType::Distance, {AtomIndex{1}, AtomIndex{3}}),
+        _simulationBox
+    );
+
+    ASSERT_TRUE(std::holds_alternative<cv::CVPtr<Distance>>(anyCV));
+    const auto &distanceCV = *std::get<cv::CVPtr<Distance>>(anyCV);
+
+    EXPECT_EQ(
+        distanceCV.describe(),
+        R"(distance CV between atom "C2" and atom "C4")"
+    );
+    ASSERT_EQ(distanceCV.get_atoms().size(), 2);
+    EXPECT_EQ(distanceCV.get_atoms()[0], _simulationBox.getAtoms()[1].get());
+    EXPECT_EQ(distanceCV.get_atoms()[1], _simulationBox.getAtoms()[3].get());
+
+    // (1.5, 0, 0) to (3.5, 1.4, 0.5)
+    EXPECT_NEAR(
+        distanceCV.calculate(_simulationBox).numerical_value_in(angstrom),
+        std::sqrt(4.0 + 1.96 + 0.25),
+        1e-12
+    );
+}
+
+/**
+ * @brief an angle spec gives an angle CV, its first atom is the vertex
+ */
+TEST_F(TestBiasFactory, makeCVOfAnAngle)
+{
+    const auto anyCV = cv::makeCV(
+        _spec(
+            "bend",
+            CVType::Angle,
+            {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}
+        ),
+        _simulationBox
+    );
+
+    ASSERT_TRUE(std::holds_alternative<cv::CVPtr<Angle>>(anyCV));
+    const auto &angleCV = *std::get<cv::CVPtr<Angle>>(anyCV);
+
+    EXPECT_EQ(
+        angleCV.describe(),
+        R"(angle CV, vertex atom "C2", arm atoms "C1" and "C3")"
+    );
+    ASSERT_EQ(angleCV.get_atoms().size(), 3);
+    EXPECT_EQ(angleCV.get_atoms()[0], _simulationBox.getAtoms()[1].get());
+}
+
+/**
+ * @brief a dihedral spec gives a dihedral CV, which has the value type of an
+ * angle
+ */
+TEST_F(TestBiasFactory, makeCVOfADihedral)
+{
+    const auto anyCV = cv::makeCV(
+        _spec(
+            "torsion",
+            CVType::Dihedral,
+            {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}}
+        ),
+        _simulationBox
+    );
+
+    ASSERT_TRUE(std::holds_alternative<cv::CVPtr<Angle>>(anyCV));
+    const auto &dihedralCV = *std::get<cv::CVPtr<Angle>>(anyCV);
+
+    EXPECT_EQ(
+        dihedralCV.describe(),
+        R"(dihedral CV, atoms "C1"-"C2"-"C3"-"C4")"
+    );
+    ASSERT_EQ(dihedralCV.get_atoms().size(), 4);
+}
+
+/**
+ * @brief the last atom of the box can be used, the first one too
+ */
+TEST_F(TestBiasFactory, makeCVAtTheEndsOfTheAtomRange)
+{
+    EXPECT_NO_THROW(
+        static_cast<void>(cv::makeCV(
+            _spec("first", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+            _simulationBox
+        ))
+    );
+    EXPECT_NO_THROW(
+        static_cast<void>(cv::makeCV(
+            _spec("last", CVType::Distance, {AtomIndex{2}, AtomIndex{3}}),
+            _simulationBox
+        ))
+    );
+}
+
+/**
+ * @brief an atom index beyond the atoms of the box is refused
+ */
+TEST_F(TestBiasFactory, makeCVWithAnIndexOutOfRange)
+{
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::makeCV(
+            _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{4}}),
+            _simulationBox
+        )),
+        exc::UserInputException,
+        "CV 'CVLabel(bond)': atom index AtomIndex(4) out of range - total "
+        "number of atoms: 4"
+    );
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::makeCV(
+            _spec("bond", CVType::Distance, {AtomIndex{100}, AtomIndex{1}}),
+            _simulationBox
+        )),
+        exc::UserInputException,
+        "CV 'CVLabel(bond)': atom index AtomIndex(100) out of range - total "
+        "number of atoms: 4"
+    );
+}
+
+/**
+ * @brief a spec for an empty box has no valid atom
+ */
+TEST_F(TestBiasFactory, makeCVInAnEmptyBox)
+{
+    molsys::SimulationBox emptyBox;
+
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::makeCV(
+            _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+            emptyBox
+        )),
+        exc::UserInputException,
+        "CV 'CVLabel(bond)': atom index AtomIndex(0) out of range - total "
+        "number of atoms: 0"
+    );
+}
+
+/**
+ * @brief the number of atoms has to match the type of the CV
+ */
+TEST_F(TestBiasFactory, makeCVWithAWrongNumberOfAtoms)
+{
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::makeCV(
+            _spec("bond", CVType::Distance, {AtomIndex{0}}),
+            _simulationBox
+        )),
+        exc::UserInputException,
+        "CV 'CVLabel(bond)': expected 2 atoms, got 1"
+    );
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::makeCV(
+            _spec(
+                "bond",
+                CVType::Distance,
+                {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}}
+            ),
+            _simulationBox
+        )),
+        exc::UserInputException,
+        "CV 'CVLabel(bond)': expected 2 atoms, got 3"
+    );
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::makeCV(
+            _spec("bend", CVType::Angle, {AtomIndex{0}, AtomIndex{1}}),
+            _simulationBox
+        )),
+        exc::UserInputException,
+        "CV 'CVLabel(bend)': expected 3 atoms, got 2"
+    );
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::makeCV(
+            _spec(
+                "torsion",
+                CVType::Dihedral,
+                {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}}
+            ),
+            _simulationBox
+        )),
+        exc::UserInputException,
+        "CV 'CVLabel(torsion)': expected 4 atoms, got 3"
+    );
+    EXPECT_THROW_MSG(
+        static_cast<void>(
+            cv::makeCV(_spec("torsion", CVType::Dihedral, {}), _simulationBox)
+        ),
+        exc::UserInputException,
+        "CV 'CVLabel(torsion)': expected 4 atoms, got 0"
+    );
+}
+
+/**
+ * @brief the registry holds one CV per label
+ */
+TEST_F(TestBiasFactory, makeCVs)
+{
+    const std::vector<cv::CVSpec> specs{
+        _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+        _spec(
+            "bend",
+            CVType::Angle,
+            {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}
+        ),
+        _spec(
+            "torsion",
+            CVType::Dihedral,
+            {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}}
+        ),
+    };
+
+    const auto registry = cv::makeCVs(specs, _simulationBox);
+
+    ASSERT_EQ(registry.size(), 3);
+    ASSERT_TRUE(registry.contains(CVLabel("bond")));
+    ASSERT_TRUE(registry.contains(CVLabel("bend")));
+    ASSERT_TRUE(registry.contains(CVLabel("torsion")));
+    EXPECT_TRUE(
+        std::holds_alternative<cv::CVPtr<Distance>>(registry.at(CVLabel("bond"))
+        )
+    );
+    EXPECT_TRUE(
+        std::holds_alternative<cv::CVPtr<Angle>>(registry.at(CVLabel("bend")))
+    );
+    EXPECT_TRUE(
+        std::holds_alternative<cv::CVPtr<Angle>>(registry.at(CVLabel("torsion"))
+        )
+    );
+}
+
+/**
+ * @brief no specs give an empty registry
+ */
+TEST_F(TestBiasFactory, makeCVsOfNothing)
+{
+    const std::vector<cv::CVSpec> specs;
+
+    EXPECT_TRUE(cv::makeCVs(specs, _simulationBox).empty());
+}
+
+/**
+ * @brief two specs with the same label are refused, also if they are equal
+ */
+TEST_F(TestBiasFactory, makeCVsWithADuplicateLabel)
+{
+    const std::vector<cv::CVSpec> specs{
+        _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+        _spec("bond", CVType::Distance, {AtomIndex{2}, AtomIndex{3}}),
+    };
+
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::makeCVs(specs, _simulationBox)),
+        exc::UserInputException,
+        "CV label 'CVLabel(bond)' is defined more than once"
+    );
+}
+
+/**
+ * @brief the first invalid spec stops the creation of the registry
+ */
+TEST_F(TestBiasFactory, makeCVsWithAnInvalidSpec)
+{
+    const std::vector<cv::CVSpec> specs{
+        _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+        _spec(
+            "bend",
+            CVType::Angle,
+            {AtomIndex{1}, AtomIndex{0}, AtomIndex{9}}
+        ),
+    };
+
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::makeCVs(specs, _simulationBox)),
+        exc::UserInputException,
+        "CV 'CVLabel(bend)': atom index AtomIndex(9) out of range - total "
+        "number of atoms: 4"
+    );
+}
+
+/**
+ * @brief a harmonic bias on a distance applies the energy of the distance
+ */
+TEST_F(TestBiasFactory, makeBiasOnADistance)
+{
+    const std::vector<cv::CVSpec> specs{
+        _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+    };
+    const auto registry = cv::makeCVs(specs, _simulationBox);
+
+    const auto bias = cv::makeBias(
+        cv::HarmonicSpec<Distance>{
+            .cv     = CVLabel("bond"),
+            .target = 1.0 * angstrom,
+            .k      = 4.0 * kcal_per_mol / (angstrom * angstrom)
+        },
+        registry
+    );
+
+    ASSERT_NE(bias, nullptr);
+    // the atoms are 1.5 Angstrom apart: E = 0.5 * 4 * 0.25
+    EXPECT_NEAR(
+        bias->apply(_simulationBox).numerical_value_in(kcal_per_mol),
+        0.5,
+        1e-12
+    );
+    // the bias acts on the atoms of the box
+    EXPECT_NEAR(_force(_simulationBox.getAtoms()[0].get(), 0), 2.0, 1e-12);
+    EXPECT_NEAR(_force(_simulationBox.getAtoms()[1].get(), 0), -2.0, 1e-12);
+}
+
+/**
+ * @brief a harmonic bias on an angle and one on a dihedral
+ */
+TEST_F(TestBiasFactory, makeBiasOnAnAngleAndOnADihedral)
+{
+    const std::vector<cv::CVSpec> specs{
+        _spec(
+            "bend",
+            CVType::Angle,
+            {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}
+        ),
+        _spec(
+            "torsion",
+            CVType::Dihedral,
+            {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}}
+        ),
+    };
+    const auto registry = cv::makeCVs(specs, _simulationBox);
+
+    const auto angleBias = cv::makeBias(
+        cv::HarmonicSpec<Angle>{
+            .cv     = CVLabel("bend"),
+            .target = 90.0 * deg,
+            .k      = 2.0 * kcal_per_mol / (rad * rad)
+        },
+        registry
+    );
+    const auto dihedralBias = cv::makeBias(
+        cv::HarmonicSpec<Angle>{
+            .cv     = CVLabel("torsion"),
+            .target = 0.0 * deg,
+            .k      = 2.0 * kcal_per_mol / (rad * rad)
+        },
+        registry
+    );
+
+    ASSERT_NE(angleBias, nullptr);
+    ASSERT_NE(dihedralBias, nullptr);
+
+    // the angle at C2 (C1 and C3 as arms) is 90 + atan(1.4 / 0.5) - 90
+    // degrees; the energy has to be the one of the CV value
+    const auto &angleCV =
+        *std::get<cv::CVPtr<Angle>>(registry.at(CVLabel("bend")));
+    const auto angleValue =
+        angleCV.calculate(_simulationBox).numerical_value_in(rad);
+    EXPECT_NEAR(
+        angleBias->apply(_simulationBox).numerical_value_in(kcal_per_mol),
+        0.5 * 2.0 * (angleValue - M_PI / 2.0) * (angleValue - M_PI / 2.0),
+        1e-12
+    );
+
+    const auto &dihedralCV =
+        *std::get<cv::CVPtr<Angle>>(registry.at(CVLabel("torsion")));
+    const auto dihedralValue =
+        dihedralCV.calculate(_simulationBox).numerical_value_in(rad);
+    EXPECT_NEAR(
+        dihedralBias->apply(_simulationBox).numerical_value_in(kcal_per_mol),
+        0.5 * 2.0 * dihedralValue * dihedralValue,
+        1e-12
+    );
+}
+
+/**
+ * @brief a bias on a CV that does not exist is refused
+ */
+TEST_F(TestBiasFactory, makeBiasOnAnUnknownCV)
+{
+    const std::vector<cv::CVSpec> specs{
+        _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+    };
+    const auto registry = cv::makeCVs(specs, _simulationBox);
+
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::makeBias(
+            cv::HarmonicSpec<Distance>{
+                .cv     = CVLabel("missing"),
+                .target = 1.0 * angstrom,
+                .k      = 1.0 * kcal_per_mol / (angstrom * angstrom)
+            },
+            registry
+        )),
+        exc::UserInputException,
+        "harmonic bias: unknown CV label 'CVLabel(missing)'"
+    );
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::makeBias(
+            cv::HarmonicSpec<Angle>{
+                .cv     = CVLabel("missing"),
+                .target = 1.0 * deg,
+                .k      = 1.0 * kcal_per_mol / (rad * rad)
+            },
+            cv::CVRegistry{}
+        )),
+        exc::UserInputException,
+        "harmonic bias: unknown CV label 'CVLabel(missing)'"
+    );
+}
+
+/**
+ * @brief a distance bias on an angle CV, and an angle bias on a distance CV,
+ * is an internal error: the reader chooses the bias type from the CV type
+ */
+TEST_F(TestBiasFactory, makeBiasOnACVOfAnotherValueType)
+{
+    const std::vector<cv::CVSpec> specs{
+        _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+        _spec(
+            "bend",
+            CVType::Angle,
+            {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}
+        ),
+    };
+    const auto registry = cv::makeCVs(specs, _simulationBox);
+
+    expectInternalException(
+        [&]()
+        {
+            static_cast<void>(cv::makeBias(
+                cv::HarmonicSpec<Distance>{
+                    .cv     = CVLabel("bend"),
+                    .target = 1.0 * angstrom,
+                    .k      = 1.0 * kcal_per_mol / (angstrom * angstrom)
+                },
+                registry
+            ));
+        },
+        "harmonic bias on 'CVLabel(bend)': the CV has a different value type "
+        "than the bias"
+    );
+    expectInternalException(
+        [&]()
+        {
+            static_cast<void>(cv::makeBias(
+                cv::HarmonicSpec<Angle>{
+                    .cv     = CVLabel("bond"),
+                    .target = 1.0 * deg,
+                    .k      = 1.0 * kcal_per_mol / (rad * rad)
+                },
+                registry
+            ));
+        },
+        "harmonic bias on 'CVLabel(bond)': the CV has a different value type "
+        "than the bias"
+    );
+}

@@ -43,7 +43,9 @@ setting that leaves relevant variants open (the note says which); **no** = no in
   `scripts/tests/test_integration_diagnostics.py`.
 - `oh_mm_hessian` does not use reference data: it checks that the Hessian file is a finite
   6 x 6 matrix, the info file, and the error message of one invalid input (its Hessian is the zero
-  matrix). `hessian_bond` checks the values against the analytic Hessian of a harmonic bond.
+  matrix). `hessian_bond` checks the values against the analytic Hessian of a harmonic bond, `hessian_terms`
+  against finite differences of the energy formulas of an angle, a dihedral, an improper dihedral and a
+  non-bonded pair.
 - Runs are **2 to 10 steps** long. These tests find "the output changed", not "the physics is right
   over a long run".
 
@@ -88,6 +90,11 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `hessian_bond` `test_central_hessian_error_follows_the_displacement` | displacement 0.001 and 0.002 | `mm-hessian` | same | the central error grows as the displacement squared (ratio 3 to 5) |
 | `hessian_bond` `test_hessian_info_file_describes_the_run` | five_point | `mm-hessian` | same | builder, displacement, definition (-dF_i/dx_j) and unit (kcal/mol/Å²) of the info file |
 | `hessian_bond` `test_analytic_builder_is_refused_for_the_mm_evaluator` | `hessian_builder = analytic` | `mm-hessian` | same | "The selected evaluator does not support analytic Hessians" |
+| `hessian_terms` `test_hessian_of_a_harmonic_angle` (2 tests) | `run.in`, the files are written by the test; a 104° and a 160° angle | `mm-hessian` | 3 atoms, harmonic angle (k = 80 kcal/mol/rad², a0 = 104.5°), `force-field = bonded` | every element of the five point Hessian equals the Hessian of the energy formula, which is differentiated twice by fourth order finite differences in the test (within 1e-5); symmetric; a shift of the system costs no energy |
+| `hessian_terms` `test_hessian_of_a_dihedral_and_an_improper_dihedral` (12 tests) | dihedrals and improper dihedrals with periodicity 1, 2 and 3 and phases 0°, 40° and 200°, two geometries | `mm-hessian` | 4 atoms, `E = k (1 + cos(n phi - phase))` with the IUPAC angle of the atoms in topology order (an improper dihedral is the same function) | same; the sign of the phase, the periodicity, the order of the atoms and a 0.1 % error of k are each detected |
+| `hessian_terms` `test_hessian_of_a_non_bonded_pair` (4 tests) | an argon and a neon atom in two molecules, at 3.2 Å, 7.1 Å, 8.9 Å (inside) and 9.8 Å (beyond the cutoff 9 Å) | `mm-hessian` | `force-field = on`, Lennard-Jones (c6 = -800, c12 = 40000) plus the shifted Coulomb potential of the charges +0.5 and -0.5 | the Hessian of the pair with the energy and force shift of both potentials (the Hessian is 0 beyond the cutoff); a missing shift or a swapped c6/c12 is detected |
+| `hessian_terms` `test_hessian_is_built_at_the_optimized_geometry` | `optimize_before_hessian = true`, steepest descent | `mm-hessian` | the 104° angle | the angle of the written restart file is the equilibrium angle (within 1e-6°) and the Hessian equals the reference Hessian at that geometry, not at the input geometry |
+| `hessian_terms` `test_no_hessian_is_written_if_the_optimization_does_not_converge` | `nstep = 5` | `mm-hessian` | same | PQ exits with status 1 and "Optimizer did not converge after 5 epochs"; no Hessian file |
 | `optimizer` `test_steepest_descent_with_a_constant_learning_rate` | `opt.in` (template in the test): `mm-opt`, steepest descent, `initial-learning-rate = 5e-4` | `mm-opt` | the `hessian_bond` O-H bond stretched to 1.65 Å (harmonic, k = 500, r0 = 1 Å) | every written frame and every row of the `.opt` file (energy change, relative change, largest force component, RMS force) equals a Python model of the optimiser; the distance error halves with every update; the run converges (RMS force below 5) at the epoch of the model |
 | `optimizer` `test_steepest_descent_with_an_exponential_decay` | `learning-rate-strategy = exponential-decay`, `learning-rate-decay = 2` | `mm-opt` | same | the same comparison with `lr0 * exp(-decay * step / nstep)` |
 | `optimizer` `test_steepest_descent_with_a_constant_decay` (2 tests) | `constant-decay`, `learning-rate-decay = 3e-5`, `learning-rate-update-freq` 1 and 2 | `mm-opt` | same | the same with `lr - decay` after every `update-freq` steps |
@@ -110,7 +117,7 @@ intermolecular model are the same.
 | `qm-md` | yes, DFTB+, ASE DFTB+, ASE xTB, PySCF, FeNNol (MACE skipped) |
 | `qmmm-md` | partly: DFTB+ only, 2 steps, no zone changes (see coupling section) |
 | `mm-opt` | yes for a harmonic bond (`optimizer`: steepest descent and Adam against a Python model, 7 to 23 updates). Not: more than 2 atoms, other force field terms, periodic images. Elsewhere: unit (`tests/src/opt`) |
-| `mm-hessian` | yes for a harmonic bond (`hessian_bond`: values against the analytic Hessian); `oh_mm_hessian` only checks the shape (its two atoms do not interact, the Hessian is the zero matrix). Not: angles, dihedrals, non-bonded forces, periodic images, more than 2 atoms |
+| `mm-hessian` | yes for a harmonic bond (`hessian_bond`: values against the analytic Hessian), an angle, a dihedral, an improper dihedral and a Lennard-Jones plus Coulomb pair (`hessian_terms`: values against finite differences of the energy formula); `oh_mm_hessian` only checks the shape (its two atoms do not interact, the Hessian is the zero matrix). Not: periodic images, several terms at once, more than 4 atoms |
 | `qm-rpmd` (ring polymer) | no. Elsewhere: regression (`qm-rpmd-mpi-smoke`, MPI build, one smoke step), example |
 
 ### Integrator, thermostat, ramp, manostat, kinetics
@@ -187,6 +194,7 @@ intermolecular model are the same.
 | Hessian builder `central` | yes (values against the analytic Hessian, error order checked) |
 | Hessian builders forward, five-point | yes (same). Analytic: refused for the MM evaluator (tested). Elsewhere: unit |
 | `optimize_before_hessian = false` | yes |
+| `optimize_before_hessian = true` | yes (`hessian_terms`: the Hessian belongs to the optimised geometry; no Hessian if the optimisation does not converge). Elsewhere: `oh_mm_hessian` |
 
 ### Input, output and restart
 
@@ -256,7 +264,8 @@ run with the Berendsen thermostat only.
 
 **Job type x output.** The trajectory writers are shared by MD and optimisation, but the optimiser
 and Hessian engines write different files (`.opt`, `.hessian`). The Hessian of a harmonic bond is
-checked against the analytic one; angles, dihedrals and non-bonded forces are not, and
+checked against the analytic one, those of an angle, a dihedral, an improper dihedral and a
+non-bonded pair against finite differences of their energy formulas (`hessian_terms`);
 `oh_mm_hessian` only checks shape and finiteness.
 
 ## What the checks cannot see
@@ -312,8 +321,8 @@ In rough order of value for the cost; each is a **new variant** of an existing c
 5. **Water models** in a pure MM run, and the remaining models with different intra/inter pairs.
 6. **Comparison of the other outputs** (`.rst`, `.box`, `.stress`, `.vir`, `.mom`) in
    `check_pq_output`, which costs nothing but reference size.
-7. The Hessian of angles, dihedrals and non-bonded forces (analytic or against forces), and the
-   Hessian after `optimize_before_hessian = true`.
+7. The Hessian of several terms at once, of the Coulomb long-range variants (reaction field, Wolf)
+   and of periodic images.
 8. The convergence strategies (`rigorous`, `loose`, `absolute`, `relative`) and the max force and energy thresholds, an optimisation of more than 2 atoms, and the written converged geometry (issue #1323: it is not written yet).
 
 ## Adding a test

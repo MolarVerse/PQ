@@ -45,7 +45,7 @@ namespace setup
      */
     void setupHybrid(engine::Engine &engine)
     {
-        if (!isHybridJobtype(engine.getSettings().generalSettings.get_jobType()
+        if (!isHybridJobType(engine.getSettings().generalSettings.get_jobType()
             ))
             return;
 
@@ -320,7 +320,7 @@ namespace setup
     {
         auto &logOutput = _engine.getLogOutput();
 
-        const auto jobtype =
+        const auto jobType =
             _engine.getSettings().generalSettings.get_jobType();
         const auto smoothingMethod =
             _engine.getSettings().hybridSettings.get_smoothing();
@@ -355,11 +355,11 @@ namespace setup
             return formatted;
         };
 
-        if (jobtype == JobType::QMMM_MD)
+        if (jobType == JobType::QMMM_MD)
         {
-            const auto *const jobtypeMsg = "Hybrid type:                 QM/MM";
+            const auto *const jobTypeMsg = "Hybrid type:                 QM/MM";
 
-            logOutput.writeSetupInfo(jobtypeMsg);
+            logOutput.writeSetupInfo(jobTypeMsg);
         }
 
         const auto smoothingMethodMsg = std::format(

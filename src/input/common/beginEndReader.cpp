@@ -225,5 +225,6 @@ namespace input
     template class BeginEndReader<ExceptionType::ParameterFileError>;
     template class BeginEndReader<ExceptionType::TopologyError>;
     template class BeginEndReader<ExceptionType::InternalError>;
+    template class BeginEndReader<ExceptionType::CVFileError>;
 
 }   // namespace input
