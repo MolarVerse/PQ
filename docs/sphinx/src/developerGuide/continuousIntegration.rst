@@ -59,15 +59,11 @@ Workflows
     * - DevOps C++ Check
       - ``devops_cpp_check.yml``
       - pull requests to ``main``, ``dev`` and ``NEXT``, manual
-      - ``cpp_checks`` from ``external/devops``: style and AST rules, see :doc:`staticChecks`.
+      - ``cpp_checks`` from ``external/devops``: license header, style and AST rules, see :doc:`staticChecks`.
     * - Clang Format Check
       - ``clang_format.yml``
       - pull requests to ``main``, ``dev`` and ``NEXT``, manual
       - Every changed C++ file must be clean under clang-format 20.1.3, **as a whole file**, not only the changed lines.
-    * - License Header Check
-      - ``license_check.yml``
-      - pull requests (any base branch), pushes to ``main``, manual
-      - The exact GPL header of ``config/licenseHeader.txt`` in every C++ file.
     * - Changelog Fragment Check
       - ``changelog.yml``
       - pull requests to ``dev`` and ``NEXT``
