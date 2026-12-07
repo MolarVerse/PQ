@@ -29,7 +29,7 @@
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
 #include "input/cvFileReader/utils.hpp"
-#include "selection.hpp"
+#include "indexSelection.hpp"
 #include "stringUtilities.hpp"
 #include "strongTypes.hpp"
 

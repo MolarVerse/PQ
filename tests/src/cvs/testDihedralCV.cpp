@@ -133,7 +133,7 @@ void TestDihedralCV::_place(const Geometry &geometry)
 
 cv::DihedralCV TestDihedralCV::_makeCV() const
 {
-    return cv::DihedralCV(_atoms[0], _atoms[1], _atoms[2], _atoms[3]);
+    return {_atoms[0], _atoms[1], _atoms[2], _atoms[3]};
 }
 
 double TestDihedralCV::_value(

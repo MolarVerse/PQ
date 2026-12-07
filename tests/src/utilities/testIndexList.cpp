@@ -25,7 +25,7 @@
 #include <string>
 #include <vector>
 
-#include "selection.hpp"
+#include "indexSelection.hpp"
 
 using Indices = std::vector<int>;
 

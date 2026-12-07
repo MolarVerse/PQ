@@ -20,7 +20,7 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "selection.hpp"
+#include "indexSelection.hpp"
 
 #include <charconv>
 #include <cstdint>

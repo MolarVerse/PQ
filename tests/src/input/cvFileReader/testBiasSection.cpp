@@ -87,9 +87,9 @@ TEST_F(TestBiasSection, harmonicOnAnAngleAndADihedral)
 
     ASSERT_EQ(_biasSpecManager.get_specs().size(), 2);
 
-    const auto *bend =
-        std::get_if<::cv::HarmonicSpec<Angle>>(_biasSpecManager.get_specs().data()
-        );
+    const auto *bend = std::get_if<::cv::HarmonicSpec<Angle>>(
+        _biasSpecManager.get_specs().data()
+    );
     const auto *torsion =
         std::get_if<::cv::HarmonicSpec<Angle>>(&_biasSpecManager.get_specs()[1]
         );

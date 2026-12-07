@@ -5,7 +5,7 @@ add_library(utilities
     strongTypes.cpp
     systemMemory.cpp
     terminalProgressBar.cpp
-    selection.cpp
+    indexSelection.cpp
 )
 
 target_include_directories(utilities

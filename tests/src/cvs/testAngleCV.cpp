@@ -25,6 +25,7 @@
 #include <array>
 #include <cmath>
 #include <cstddef>
+#include <numbers>
 #include <vector>
 
 #include "atom.hpp"
@@ -92,7 +93,7 @@ TEST_F(TestAngleCV, calculate)
     EXPECT_NEAR(_value(angleCV, _simulationBox), 0.0, 1e-12);
 
     // 120 degrees
-    _setPosition(arm3, {-0.5, std::sqrt(3.0) / 2.0, 0.0});
+    _setPosition(arm3, {-0.5, std::numbers::sqrt3 / 2.0, 0.0});
     EXPECT_NEAR(_value(angleCV, _simulationBox), 2.0 * M_PI / 3.0, 1e-12);
 }
 

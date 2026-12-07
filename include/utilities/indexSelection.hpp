@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef UTILITIES__SELECTION_HPP
-#define UTILITIES__SELECTION_HPP
+#ifndef UTILITIES__INDEX_SELECTION_HPP
+#define UTILITIES__INDEX_SELECTION_HPP
 
 #include <cstdint>
 #include <mstd/enum.hpp>
@@ -76,4 +76,4 @@ namespace utilities
 
 }   // namespace utilities
 
-#endif   // UTILITIES__SELECTION_HPP
+#endif   // UTILITIES__INDEX_SELECTION_HPP

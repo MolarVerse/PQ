@@ -33,7 +33,7 @@
 #include <unordered_map>
 #include <vector>
 
-#include "selection.hpp"
+#include "indexSelection.hpp"
 
 class TestInputFileReader;   // forward declaration
 

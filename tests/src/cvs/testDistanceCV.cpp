@@ -25,6 +25,7 @@
 #include <array>
 #include <cmath>
 #include <cstddef>
+#include <numbers>
 #include <vector>
 
 #include "atom.hpp"
@@ -99,10 +100,10 @@ TEST_F(TestDistanceCV, calculateUsesTheMinimumImage)
     EXPECT_NEAR(_value(distanceCV, _simulationBox), 1.0, 1e-12);
 
     _setPosition(atom2, {9.5, 9.5, 0.5});
-    EXPECT_NEAR(_value(distanceCV, _simulationBox), std::sqrt(2.0), 1e-12);
+    EXPECT_NEAR(_value(distanceCV, _simulationBox), std::numbers::sqrt2, 1e-12);
 
     _setPosition(atom2, {9.5, 9.5, 9.5});
-    EXPECT_NEAR(_value(distanceCV, _simulationBox), std::sqrt(3.0), 1e-12);
+    EXPECT_NEAR(_value(distanceCV, _simulationBox), std::numbers::sqrt3, 1e-12);
 
     _setPosition(atom2, {5.5, 0.5, 0.5});
     EXPECT_NEAR(_value(distanceCV, _simulationBox), 5.0, 1e-12);
