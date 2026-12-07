@@ -32,11 +32,18 @@ MSTD_ENUM(BiasType, std::uint8_t, BIAS_TYPE_LIST)
 
 #undef BIAS_TYPE_LIST
 
+// the enumerators are the names of the CV types in the CV file; Distance and
+// Angle are also the names of the quantities of unit_types.hpp
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wshadow"
+
 #define CV_TYPE_LIST(X) X(Distance) X(Angle) X(Dihedral)
 
 MSTD_ENUM(CVType, std::uint8_t, CV_TYPE_LIST)
 
 #undef CV_TYPE_LIST
+
+#pragma GCC diagnostic pop
 
 [[nodiscard]]
 size_t getNumberOfAtoms(CVType cvType);

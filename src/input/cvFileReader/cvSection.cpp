@@ -28,8 +28,8 @@
 #include "cvs/cv/cvUtils.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
-#include "input/cvFileReader/utils.hpp"
 #include "indexSelection.hpp"
+#include "input/cvFileReader/utils.hpp"
 #include "stringUtilities.hpp"
 #include "strongTypes.hpp"
 
