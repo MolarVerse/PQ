@@ -353,11 +353,9 @@ namespace constraints
         const Time                  &timeStep
     ) const
     {
-        auto impulseVirial = linalg::StaticMatrix3x3<Action>::zero();
-
         if (virialType == VirialType::ATOMIC)
         {
-            impulseVirial += _mShakeImpulseVirial;
+            auto impulseVirial = _mShakeImpulseVirial;
 
             for (const auto &bondConstraint : _bondConstraints)
             {
@@ -369,6 +367,8 @@ namespace constraints
 
             return impulseVirial / timeStep;
         }
+
+        auto impulseVirial = linalg::StaticMatrix3x3<Action>::zero();
 
         for (const auto &bondConstraint : _bondConstraints)
         {
