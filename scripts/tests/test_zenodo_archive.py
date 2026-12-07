@@ -127,6 +127,7 @@ class ZenodoArchiveTests(unittest.TestCase):
     def test_requires_token_and_valid_version(self):
         self.assertIn("ZENODO_TOKEN is not set", self.run_script(token=None).stderr)
         self.assertIn("vX.Y.Z", self.run_script(version="1.1.0").stderr)
+        self.assertIn("vX.Y.Z", self.run_script(version="v1").stderr)
         self.assertEqual(self.requests, [])
 
 
