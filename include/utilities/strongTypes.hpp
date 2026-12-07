@@ -36,6 +36,12 @@ using StrongSizeT = mstd::StrongType<
     mstd::StrongTypeTrait::ORDERED | mstd::StrongTypeTrait::HASHABLE |
         mstd::StrongTypeTrait::INCREMENT>;
 
+template <typename Tag>
+using StrongString = mstd::StrongType<
+    std::string,
+    Tag,
+    mstd::StrongTypeTrait::ORDERED | mstd::StrongTypeTrait::HASHABLE>;
+
 struct AtomNumberTag
 {
 };
@@ -43,7 +49,14 @@ using AtomNumber = StrongSizeT<struct AtomNumberTag>;
 
 struct AtomIndexTag
 {
+    static std::string toString(const size_t &value);
 };
+
+inline std::string AtomIndexTag::toString(const size_t &value)
+{
+    return std::format("AtomIndex({})", value);
+}
+
 using AtomIndex = StrongSizeT<struct AtomIndexTag>;
 
 struct AtomTypeTag
@@ -134,6 +147,18 @@ inline std::string VdwTypeTag::toString(const size_t &value)
 }
 
 using VdwType = StrongSizeT<struct VdwTypeTag>;
+
+struct CVLabelTag
+{
+    static std::string toString(const std::string &value);
+};
+
+inline std::string CVLabelTag::toString(const std::string &value)
+{
+    return std::format("CVLabel({})", value);
+}
+
+using CVLabel = StrongString<struct CVLabelTag>;
 
 /**
  * @struct LJParams

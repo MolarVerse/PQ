@@ -54,6 +54,9 @@ struct OutputUnits
 
     /// unit of the atom momenta (mass times velocity)
     MomentumUnit momentum;
+
+    /// unit of the atom angular momenta (position cross momentum)
+    AngularMomentumUnit angularMomentum;
 };
 
 /**
@@ -75,6 +78,10 @@ constexpr auto PQUnitDefaults = OutputUnits{
         "g mol-1 Angstrom fs-1",
         mstd::units::g / mstd::units::mol * mstd::units::angstrom /
             mstd::units::fs>{},
+    .angularMomentum = UnitChoice<
+        "g mol-1 Angstrom2 fs-1",
+        mstd::units::g / mstd::units::mol * mstd::units::angstrom *
+            mstd::units::angstrom / mstd::units::fs>{},
 };
 
 /**
@@ -96,6 +103,10 @@ constexpr auto AseUnitDefaults = OutputUnits{
         "sqrt(eV/amu) g mol-1",
         sqrt(mstd::units::electronvolt / mstd::units::amu) * mstd::units::g /
             mstd::units::mol>{},
+    .angularMomentum = UnitChoice<
+        "g mol-1 Angstrom2 fs-1",
+        mstd::units::g / mstd::units::mol * mstd::units::angstrom *
+            mstd::units::angstrom / mstd::units::fs>{}
 };
 
 /**
@@ -117,6 +128,10 @@ constexpr auto H5MDUnitDefaults = OutputUnits{
         "g mol-1 Angstrom fs-1",
         mstd::units::g / mstd::units::mol * mstd::units::angstrom /
             mstd::units::fs>{},
+    .angularMomentum = UnitChoice<
+        "g mol-1 Angstrom2 fs-1",
+        mstd::units::g / mstd::units::mol * mstd::units::angstrom *
+            mstd::units::angstrom / mstd::units::fs>{},
 };
 
 /**

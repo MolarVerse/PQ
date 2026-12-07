@@ -35,6 +35,7 @@ namespace
         std::string,
         std::string,
         std::string,
+        std::string,
         std::string>;
 
     /// input spelling of every unit of the output units
@@ -48,7 +49,8 @@ namespace
             unitLabel(units.velocity, style),
             unitLabel(units.force, style),
             unitLabel(units.angle, style),
-            unitLabel(units.momentum, style)
+            unitLabel(units.momentum, style),
+            unitLabel(units.angularMomentum, style)
         };
     }
 
@@ -68,6 +70,10 @@ namespace
                 "sqrt(eV/amu) g mol-1",
                 sqrt(mstd::units::electronvolt / mstd::units::amu) *
                     mstd::units::g / mstd::units::mol>{},
+            .angularMomentum = UnitChoice<
+                "g mol-1 Angstrom2 fs-1",
+                mstd::units::g / mstd::units::mol * mstd::units::angstrom *
+                    mstd::units::angstrom / mstd::units::fs>{}
         };
     }
 }   // namespace
@@ -87,7 +93,8 @@ TEST(TestUnitSettings, defaultsPerFormat)
             "Angstrom s-1",
             "kcal mol-1 Angstrom-1",
             "deg",
-            "g mol-1 Angstrom fs-1"
+            "g mol-1 Angstrom fs-1",
+            "g mol-1 Angstrom2 fs-1"
         )
     );
     EXPECT_EQ(
@@ -98,7 +105,8 @@ TEST(TestUnitSettings, defaultsPerFormat)
             "Angstrom fs-1",
             "eV Angstrom-1",
             "deg",
-            "sqrt(eV/amu) g mol-1"
+            "sqrt(eV/amu) g mol-1",
+            "g mol-1 Angstrom2 fs-1"
         )
     );
     EXPECT_EQ(
@@ -109,7 +117,8 @@ TEST(TestUnitSettings, defaultsPerFormat)
             "Angstrom fs-1",
             "kcal mol-1 Angstrom-1",
             "deg",
-            "g mol-1 Angstrom fs-1"
+            "g mol-1 Angstrom fs-1",
+            "g mol-1 Angstrom2 fs-1"
         )
     );
 }

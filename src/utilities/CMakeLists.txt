@@ -5,6 +5,7 @@ add_library(utilities
     strongTypes.cpp
     systemMemory.cpp
     terminalProgressBar.cpp
+    indexSelection.cpp
 )
 
 target_include_directories(utilities
@@ -12,6 +13,7 @@ target_include_directories(utilities
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${PROJECT_SOURCE_DIR}/include/utilities
     ${PROJECT_SOURCE_DIR}/external/progressbar/include
+    ${PROJECT_SOURCE_DIR}/include/enums
 )
 
 target_link_libraries(utilities
@@ -55,6 +57,16 @@ target_include_directories(interrupt
     PUBLIC
     ${PROJECT_SOURCE_DIR}/include/utilities
 )
+
+if(BUILD_WITH_PYTHON_BINDINGS)
+    add_definitions(-DPYTHON_ENABLED)
+
+    target_link_libraries(interrupt
+        PUBLIC
+        pq_python
+    )
+endif()
+
 
 if(BUILD_WITH_PYBIND11)
     target_link_libraries(interrupt
