@@ -37,6 +37,8 @@ class ZenodoArchiveTests(unittest.TestCase):
                 draft = "/api/records/30/draft"
                 if self.headers.get("User-Agent") is None:
                     self.respond(403, {})
+                elif self.headers.get("Accept") != "application/vnd.inveniordm.v1+json":
+                    self.respond(500, {})
                 elif route == ("GET", "/api/records/7/versions/latest") and owner.busy:
                     owner.busy -= 1
                     self.send_response(503)

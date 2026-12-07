@@ -26,7 +26,7 @@ class Zenodo:
     def request(self, method, path, data=None, raw=None):
         headers = {
             "Authorization": f"Bearer {self.token}",
-            "Accept": "application/json",
+            "Accept": "application/vnd.inveniordm.v1+json",
             "User-Agent": "MolarVerse-zenodo-archive",
         }
         body = None
