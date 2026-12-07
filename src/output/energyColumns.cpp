@@ -160,7 +160,7 @@ namespace out
             });
         }
 
-        if (isHybridJobtype(settings.generalSettings.get_jobType()))
+        if (isHybridJobType(settings.generalSettings.get_jobType()))
         {
             _add({
                 .name  = "N(SM-MOL)",

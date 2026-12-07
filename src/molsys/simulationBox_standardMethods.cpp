@@ -206,17 +206,6 @@ namespace molsys
     }
 
     /**
-     * @brief get molecule type by index
-     *
-     * @param index
-     * @return MoleculeType&
-     */
-    MoleculeType &SimulationBox::getMoleculeType(size_t index)
-    {
-        return _moleculeTypes[index];
-    }
-
-    /**
      * @brief get atomic scalar forces
      *
      * @return std::vector<Force>
@@ -283,16 +272,6 @@ namespace molsys
     const std::vector<Molecule> &SimulationBox::getMolecules() const
     {
         return _molecules;
-    }
-
-    /**
-     * @brief get all molecule types
-     *
-     * @return std::vector<MoleculeType>&
-     */
-    std::vector<MoleculeType> &SimulationBox::getMoleculeTypes()
-    {
-        return _moleculeTypes;
     }
 
     /**

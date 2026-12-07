@@ -18,6 +18,7 @@ class ZenodoArchiveTests(unittest.TestCase):
         self.requests = []
         self.bodies = {}
         self.fail_upload = False
+        self.busy = 0
         owner = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -34,8 +35,16 @@ class ZenodoArchiveTests(unittest.TestCase):
                 owner.bodies[(self.command, self.path)] = body
                 route = (self.command, self.path.split("?")[0])
                 draft = "/api/records/30/draft"
-                if route == ("GET", "/api/records/7/versions"):
-                    self.respond(200, {"hits": {"hits": owner.versions}, "links": {}})
+                if self.headers.get("User-Agent") is None:
+                    self.respond(403, {})
+                elif route == ("GET", "/api/records/7/versions/latest") and owner.busy:
+                    owner.busy -= 1
+                    self.send_response(503)
+                    self.send_header("Retry-After", "1")
+                    self.end_headers()
+                elif route == ("GET", "/api/records/20/versions"):
+                    size = int(self.path.split("size=")[1].split("&")[0])
+                    self.respond(400 if size > 25 else 200, {"hits": {"hits": owner.versions}, "links": {}})
                 elif route == ("GET", "/api/records/7/versions/latest"):
                     self.respond(200, {"id": 20})
                 elif route == ("POST", "/api/records/20/versions"):
@@ -105,6 +114,13 @@ class ZenodoArchiveTests(unittest.TestCase):
         self.assertIn("HTTP 500", result.stderr)
         self.assertEqual(self.requests[-1], ("DELETE", "/api/records/30/draft"))
         self.assertNotIn(("POST", "/api/records/30/draft/actions/publish"), self.requests)
+
+    def test_retries_busy_server(self):
+        self.busy = 2
+        result = self.run_script()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr.count("retrying"), 2)
+        self.assertIn("10.5281/zenodo.30", result.stdout)
 
     def test_requires_token_and_valid_version(self):
         self.assertIn("ZENODO_TOKEN is not set", self.run_script(token=None).stderr)

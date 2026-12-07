@@ -27,6 +27,7 @@
 #include <string>
 
 #include "enums/rstMetaData.hpp"
+#include "enums/thermostat.hpp"
 #include "exceptions.hpp"
 #include "settings.hpp"
 #include "stringUtilities.hpp"
@@ -37,7 +38,11 @@ namespace input::restartFile
 {
 
     /**
-     * @brief checks the number of arguments in the line
+     * @brief reads one chi line of the Nose-Hoover chain
+     *
+     * @details The line is skipped without a Nose-Hoover thermostat and when
+     * its level is above the chain length of this run, so a restart file can
+     * start a run with another thermostat or a shorter chain.
      *
      * @param lineElements all elements of the line
      * @param lineNumber the line number in the rst file being processed
@@ -46,7 +51,7 @@ namespace input::restartFile
      * function)
      *
      * @throws exc::RstFileException if the number of arguments is not
-     * correct
+     * correct, the level is zero or the level appears twice
      */
     void NoseHooverSection::process(
         std::vector<std::string> &lineElements,
@@ -74,18 +79,6 @@ namespace input::restartFile
 
         auto &nhSettings = settings.noseHooverSettings;
 
-        if (idx > nhSettings.get_nhChainLength())
-        {
-            throw exc::RstFileException(
-                std::format(
-                    "Chi index {} is larger than the number of nose hoover "
-                    "chains {}",
-                    idx,
-                    nhSettings.get_nhChainLength()
-                )
-            );
-        }
-
         if (idx == 0)
         {
             throw exc::RstFileException(
@@ -95,6 +88,15 @@ namespace input::restartFile
                     lineNumber
                 )
             );
+        }
+
+        const auto thermostatType =
+            settings.thermostatSettings.get_thermostatType();
+
+        if (thermostatType != ThermostatType::NOSE_HOOVER ||
+            idx > nhSettings.get_nhChainLength())
+        {
+            return;
         }
 
         // the maps do not exist before the first chi line has been read
