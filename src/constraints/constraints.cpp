@@ -116,8 +116,6 @@ namespace constraints
     {
         auto _ = scopedTimer(TimerId::Constraints, "Shake");
 
-        _resetConstraintMomenta();
-
         std::vector<bool> convergedVector;
         bool              converged = false;
 
@@ -334,9 +332,9 @@ namespace constraints
     /**
      * @brief the virial of the constraint forces of the last step
      *
-     * @details SHAKE and RATTLE give the atoms constraint impulses along the
-     * same bond vector, and the atoms do not move between them, so the virial
-     * is built once here from the summed impulse of each bond. With the
+     * @details call after RATTLE: SHAKE acted along the reference bond that
+     * calculateConstraintBondRefs replaced, RATTLE along the new one, and each
+     * bond only sums scalar impulses so the virial is built once here. With the
      * molecular virial only bonds between two molecules count, through their
      * centers of mass; M-SHAKE acts inside a molecule and only counts for the
      * atomic virial.
@@ -360,8 +358,12 @@ namespace constraints
             for (const auto &bondConstraint : _bondConstraints)
             {
                 impulseVirial += tensorProduct(
+                    bondConstraint.getStepShakeRef(),
+                    bondConstraint.getShakeMomentum(timeStep)
+                );
+                impulseVirial += tensorProduct(
                     bondConstraint.getShakeDistanceRef(),
-                    bondConstraint.getConstraintMomentum()
+                    bondConstraint.getRattleMomentum()
                 );
             }
 
@@ -384,23 +386,12 @@ namespace constraints
 
             impulseVirial += tensorProduct(
                 centerOfMassDistance,
-                bondConstraint.getConstraintMomentum()
+                bondConstraint.getShakeMomentum(timeStep) +
+                    bondConstraint.getRattleMomentum()
             );
         }
 
         return impulseVirial / timeStep;
-    }
-
-    /**
-     * @brief sets the constraint momentum of all bond constraints to zero
-     */
-    void Constraints::_resetConstraintMomenta()
-    {
-        std::ranges::for_each(
-            _bondConstraints,
-            [](auto &bondConstraint)
-            { bondConstraint.resetConstraintMomentum(); }
-        );
     }
 
     /**

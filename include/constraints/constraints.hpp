@@ -159,7 +159,6 @@ namespace constraints
         void _applyRattle();
         void _applyMRattle(molsys::SimulationBox &simulationBox);
 
-        void _resetConstraintMomenta();
         void _addMShakeImpulseVirial(
             const molsys::SimulationBox &simulationBox,
             const std::vector<Vel3D>    &velocitiesBefore,

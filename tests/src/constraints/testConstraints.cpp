@@ -697,6 +697,7 @@ TEST_F(TestConstraints, calculateVirialAfterShakeInOneMolecule)
     const auto timeStep       = 2.0 * fs;
 
     constraints.applyShake(*simulationBox, timeStep);
+    constraints.calculateConstraintBondRefs(*simulationBox);
 
     const auto impulse =
         molecule.getAtomMass(AtomIndex{0}) *
@@ -767,6 +768,7 @@ TEST_F(TestConstraints, calculateVirialAfterShakeBetweenMolecules)
     const auto timeStep       = 2.0 * fs;
 
     constraints.applyShake(*simulationBox, timeStep);
+    constraints.calculateConstraintBondRefs(*simulationBox);
 
     const auto impulse =
         molecules[0].getAtomMass(AtomIndex{0}) *
@@ -825,6 +827,7 @@ TEST_F(TestConstraints, calculateVirialStartsFromZeroEachStep)
 
     constraints.calculateConstraintBondRefs(*simulationBox);
     constraints.applyShake(*simulationBox, 2.0 * fs);
+    constraints.calculateConstraintBondRefs(*simulationBox);
 
     const auto atomic = constraints.calculateVirial(
         *simulationBox,
@@ -881,6 +884,9 @@ TEST_F(TestConstraints, calculateVirialSumsShakeAndRattle)
     constraints.applyShake(*simulationBox, timeStep);
     const auto shakeImpulse =
         mass * (molecule.getAtomVelocity(AtomIndex{0}) - velocityBeforeShake);
+    constraints.calculateConstraintBondRefs(*simulationBox);
+    const auto newBondVector = molecule.getAtomPosition(AtomIndex{0}) -
+                               molecule.getAtomPosition(AtomIndex{1});
 
     molecule.setAtomVelocity(
         AtomIndex{0},
@@ -891,8 +897,9 @@ TEST_F(TestConstraints, calculateVirialSumsShakeAndRattle)
     const auto rattleImpulse =
         mass * (molecule.getAtomVelocity(AtomIndex{0}) - velocityBeforeRattle);
 
-    const auto expected =
-        tensorProduct(bondVector, shakeImpulse + rattleImpulse) / timeStep;
+    const auto expected = (tensorProduct(bondVector, shakeImpulse) +
+                           tensorProduct(newBondVector, rattleImpulse)) /
+                          timeStep;
     const auto atomic = constraints.calculateVirial(
         *simulationBox,
         VirialType::ATOMIC,

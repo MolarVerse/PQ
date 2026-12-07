@@ -44,7 +44,10 @@ namespace constraints
        private:
         Distance    _targetBondLength;
         Pos3D       _shakeDistanceRef;
-        MassPerTime _constraintImpulse = MassPerTime::zero();
+        Pos3D       _stepShakeRef     = Pos3D::zero();
+        Mass        _shakeImpulse     = Mass::zero();
+        Mass        _stepShakeImpulse = Mass::zero();
+        MassPerTime _rattleImpulse    = MassPerTime::zero();
 
        public:
         BondConstraint(
@@ -79,7 +82,6 @@ namespace constraints
          ***************************/
 
         void setShakeDistanceRef(const Pos3D &shakeDistanceRef);
-        void resetConstraintMomentum();
 
         /***************************
          * standard getter methods *
@@ -87,7 +89,9 @@ namespace constraints
 
         [[nodiscard]] const Distance &getTargetBondLength() const;
         [[nodiscard]] const Pos3D    &getShakeDistanceRef() const;
-        [[nodiscard]] Momentum3D      getConstraintMomentum() const;
+        [[nodiscard]] Momentum3D getShakeMomentum(const Time &timeStep) const;
+        [[nodiscard]] Momentum3D getRattleMomentum() const;
+        [[nodiscard]] const Pos3D &getStepShakeRef() const;
     };
 
 }   // namespace constraints

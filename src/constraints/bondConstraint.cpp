@@ -71,6 +71,11 @@ namespace constraints
             simulationBox
         );
 
+        _stepShakeRef     = _shakeDistanceRef;
+        _stepShakeImpulse = _shakeImpulse;
+        _shakeImpulse     = Mass::zero();
+        _rattleImpulse    = MassPerTime::zero();
+
         _shakeDistanceRef = dxyz;
     }
 
@@ -166,7 +171,7 @@ namespace constraints
 
             const auto dVelocity = dPosition / timeStep;
 
-            _constraintImpulse += shakeForce / timeStep;
+            _shakeImpulse += shakeForce;
 
             molecule1->addAtomVelocity(
                 get_atomIndices()[0],
@@ -224,7 +229,7 @@ namespace constraints
         {
             const auto dVelocity = delta * _shakeDistanceRef;
 
-            _constraintImpulse += delta;
+            _rattleImpulse += delta;
 
             const auto invMass1 =
                 1 / get_molecules()[0]->getAtomMass(get_atomIndices()[0]);
@@ -249,15 +254,6 @@ namespace constraints
     /***************************
      * standard setter methods *
      ***************************/
-
-    /**
-     * @brief sets the momentum that SHAKE and RATTLE gave the first atom to
-     * zero
-     */
-    void BondConstraint::resetConstraintMomentum()
-    {
-        _constraintImpulse = MassPerTime::zero();
-    }
 
     /**
      * @brief set the shake distance reference
@@ -296,17 +292,36 @@ namespace constraints
     }
 
     /**
-     * @brief get the momentum that SHAKE and RATTLE gave the first atom since
-     * the last reset; the second atom got the opposite momentum
+     * @brief momentum SHAKE gave the first atom in the last step, along the
+     * reference bond of that step; the second atom got the opposite
      *
-     * @details SHAKE and RATTLE of one step act along the same reference
-     * bond, so only the scalar impulse is summed
+     * @param timeStep
+     * @return Momentum3D
+     */
+    Momentum3D BondConstraint::getShakeMomentum(const Time &timeStep) const
+    {
+        return _stepShakeImpulse / timeStep * _stepShakeRef;
+    }
+
+    /**
+     * @brief momentum RATTLE gave the first atom since the last reference
+     * bond; the second atom got the opposite
      *
      * @return Momentum3D
      */
-    Momentum3D BondConstraint::getConstraintMomentum() const
+    Momentum3D BondConstraint::getRattleMomentum() const
     {
-        return _constraintImpulse * _shakeDistanceRef;
+        return _rattleImpulse * _shakeDistanceRef;
+    }
+
+    /**
+     * @brief the reference bond the last SHAKE acted along
+     *
+     * @return const Pos3D&
+     */
+    const Pos3D &BondConstraint::getStepShakeRef() const
+    {
+        return _stepShakeRef;
     }
 
 }   // namespace constraints
