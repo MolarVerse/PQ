@@ -166,7 +166,7 @@ namespace constraints
 
             const auto dVelocity = dPosition / timeStep;
 
-            _constraintMomentum += dVelocity;
+            _constraintImpulse += shakeForce / timeStep;
 
             molecule1->addAtomVelocity(
                 get_atomIndices()[0],
@@ -224,7 +224,7 @@ namespace constraints
         {
             const auto dVelocity = delta * _shakeDistanceRef;
 
-            _constraintMomentum += dVelocity;
+            _constraintImpulse += delta;
 
             const auto invMass1 =
                 1 / get_molecules()[0]->getAtomMass(get_atomIndices()[0]);
@@ -256,7 +256,7 @@ namespace constraints
      */
     void BondConstraint::resetConstraintMomentum()
     {
-        _constraintMomentum = Momentum3D::zero();
+        _constraintImpulse = MassPerTime::zero();
     }
 
     /**
@@ -299,11 +299,14 @@ namespace constraints
      * @brief get the momentum that SHAKE and RATTLE gave the first atom since
      * the last reset; the second atom got the opposite momentum
      *
-     * @return const Momentum3D&
+     * @details SHAKE and RATTLE of one step act along the same reference
+     * bond, so only the scalar impulse is summed
+     *
+     * @return Momentum3D
      */
-    const Momentum3D &BondConstraint::getConstraintMomentum() const
+    Momentum3D BondConstraint::getConstraintMomentum() const
     {
-        return _constraintMomentum;
+        return _constraintImpulse * _shakeDistanceRef;
     }
 
 }   // namespace constraints

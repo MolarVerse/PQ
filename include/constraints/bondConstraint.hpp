@@ -44,7 +44,7 @@ namespace constraints
        private:
         Distance   _targetBondLength;
         Pos3D      _shakeDistanceRef;
-        Momentum3D _constraintMomentum = Momentum3D::zero();
+        MassPerTime _constraintImpulse = MassPerTime::zero();
 
        public:
         BondConstraint(
@@ -87,7 +87,7 @@ namespace constraints
 
         [[nodiscard]] const Distance   &getTargetBondLength() const;
         [[nodiscard]] const Pos3D      &getShakeDistanceRef() const;
-        [[nodiscard]] const Momentum3D &getConstraintMomentum() const;
+        [[nodiscard]] Momentum3D getConstraintMomentum() const;
     };
 
 }   // namespace constraints
