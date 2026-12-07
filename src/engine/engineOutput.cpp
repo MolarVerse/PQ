@@ -90,8 +90,14 @@ namespace engine
               outputFileSettings.getFileName(MomentumFile),
               unitSettings
           ),
-          _virialOutput(outputFileSettings.getFileName(VirialFile)),
-          _stressOutput(outputFileSettings.getFileName(StressFile)),
+          _virialOutput(
+              outputFileSettings.getFileName(VirialFile),
+              unitSettings
+          ),
+          _stressOutput(
+              outputFileSettings.getFileName(StressFile),
+              unitSettings
+          ),
           _boxFileOutput(outputFileSettings.getFileName(BoxFile)),
           _optOutput(outputFileSettings.getFileName(OptimizationFile)),
           _rpmdRstFileOutput(outputFileSettings.getFileName(RpmdRestartFile)),

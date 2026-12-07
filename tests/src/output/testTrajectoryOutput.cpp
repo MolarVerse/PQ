@@ -28,6 +28,7 @@
 #include "frame.hpp"
 #include "hybridConfigurator.hpp"
 #include "hybridSettings.hpp"
+#include "units/unitVariants.hpp"
 
 /**
  * @brief Test the writeXyz method
@@ -59,23 +60,15 @@ TEST_F(TestTrajectoryOutput, writeXyzWithUserUnits)
 {
     _unitSettings.set_outputUnitsByUser(
         OutputUnits{
-            .box      = UnitChoice<"nm", mstd::units::nm>{},
-            .position = UnitChoice<"nm", mstd::units::nm>{},
-            .velocity = UnitChoice<
-                "Angstrom s-1",
-                mstd::units::angstrom / mstd::units::s>{},
-            .force = UnitChoice<
-                "kcal mol-1 Angstrom-1",
-                mstd::units::kcal / mstd::units::mol / mstd::units::angstrom>{},
-            .angle    = UnitChoice<"rad", mstd::units::rad>{},
-            .momentum = UnitChoice<
-                "g mol-1 Angstrom fs-1",
-                mstd::units::g / mstd::units::mol * mstd::units::angstrom /
-                    mstd::units::fs>{},
-            .angularMomentum = UnitChoice<
-                "g mol-1 Angstrom2 fs-1",
-                mstd::units::g / mstd::units::mol * mstd::units::angstrom *
-                    mstd::units::angstrom / mstd::units::fs>{}
+            .box             = UnitChoice<"nm", mstd::units::nm>{},
+            .position        = UnitChoice<"nm", mstd::units::nm>{},
+            .velocity        = PQVelocityUnit{},
+            .force           = PQForceUnit{},
+            .angle           = UnitChoice<"rad", mstd::units::rad>{},
+            .momentum        = PQMomentumUnit{},
+            .angularMomentum = PQAngularMomentumUnit{},
+            .virial          = PQVirialUnit{},
+            .stress          = PQStressUnit{}
         }
     );
 
