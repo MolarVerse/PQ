@@ -73,25 +73,6 @@ namespace
 }   // namespace
 
 /**
- * @brief returns an unordered map as string
- *
- * @param unordered_map
- * @return std::string
- */
-std::string string(const std::unordered_map<std::string, double> &unordered_map)
-{
-    std::string unorderedMapStr;
-    for (const auto &pair : unordered_map)
-    {
-        if (!unorderedMapStr.empty())
-            unorderedMapStr += ", ";
-        unorderedMapStr += std::format("{}: {}", pair.first, pair.second);
-    }
-
-    return unorderedMapStr;
-}
-
-/**
  * @brief finalizes the QM settings by performing necessary checks and setups
  *
  */
