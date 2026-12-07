@@ -89,8 +89,8 @@ namespace constraints
 
         [[nodiscard]] const Distance &getTargetBondLength() const;
         [[nodiscard]] const Pos3D    &getShakeDistanceRef() const;
-        [[nodiscard]] Momentum3D getShakeMomentum(const Time &timeStep) const;
-        [[nodiscard]] Momentum3D getRattleMomentum() const;
+        [[nodiscard]] Momentum3D   getShakeMomentum(const Time &timeStep) const;
+        [[nodiscard]] Momentum3D   getRattleMomentum() const;
         [[nodiscard]] const Pos3D &getStepShakeRef() const;
     };
 
