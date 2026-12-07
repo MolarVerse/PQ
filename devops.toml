@@ -112,7 +112,7 @@ exclude_paths = ["tests/", "benchmarks/"]
 
 [cpp.ast_check_config.noUnitAlias]
 # defines the project's unit names
-exclude_paths = ["include/units/units.hpp"]
+exclude_paths = ["include/units/units.hpp", "include/units/unitAliases.hpp"]
 
 [cpp.ast_check_config.noPlainDoubleQuantity]
 # dihedral multiplicity; J-coupling force constant has no unit until #904
