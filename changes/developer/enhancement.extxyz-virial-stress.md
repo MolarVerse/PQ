@@ -1,1 +1,1 @@
-- `out::Frame` carries the virial, `EngineOutput::writeFrame` takes the `PhysicalData` instead of the potential energy, and `ExtxyzOutput` writes the virial row-major into the comment line (#1406).
+- `out::Frame` carries the virial, `EngineOutput::writeFrame` takes the `PhysicalData` instead of the potential energy, and `ExtxyzOutput` writes the virial row-major into the comment line, converted with `toUnit` to `OutputUnits::virial` like `VirialOutput` (#1406).

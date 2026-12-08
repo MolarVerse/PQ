@@ -86,7 +86,7 @@ namespace out
                 energyPrecision
             );
         _buffer.append(" virial=");
-        _appendTensor(frame.virial.numerical_value_in(kcal_per_mol));
+        _appendTensor(toUnit(frame.virial, units.virial));
         _buffer.append(" units=pq\n");
 
         for (const auto &atom : frame.atoms)

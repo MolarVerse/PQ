@@ -66,6 +66,13 @@ set(testVirialOutput_extra_libs
     physicalData
 )
 
+set(testExtxyzOutput_extra_includes
+    ${PROJECT_SOURCE_DIR}/include/physicalData
+)
+set(testExtxyzOutput_extra_libs
+    physicalData
+)
+
 set(testRingPolymerEnergyOutput_extra_includes
     ${PROJECT_SOURCE_DIR}/include/physicalData
 )

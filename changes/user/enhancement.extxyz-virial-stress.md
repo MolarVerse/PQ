@@ -1,1 +1,1 @@
-- The extxyz trajectory (`traj_format = extxyz`) now writes the virial (kcal/mol) of every frame as `virial="..."` with 9 numbers, the same values as the .vir file; divide by the cell volume for the stress (#1406).
+- The extxyz trajectory (`traj_format = extxyz`) now writes the virial of every frame as `virial="..."` with 9 numbers, in the same unit and with the same values as the .vir file (kcal/mol by default); divide by the cell volume for the stress (#1406).

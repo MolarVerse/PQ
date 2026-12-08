@@ -23,17 +23,82 @@
 #include <gtest/gtest.h>
 
 #include <array>
+#include <cmath>
+#include <cstdio>
 #include <fstream>
 #include <sstream>
 #include <string>
 
 #include "extxyzOutput.hpp"
 #include "frame.hpp"
+#include "physicalData.hpp"
 #include "staticMatrix.hpp"
 #include "testTrajectoryOutput.hpp"
 #include "units/unitVariants.hpp"
 #include "units/units.hpp"
 #include "vector3d.hpp"
+#include "virialOutput.hpp"
+
+namespace
+{
+    /**
+     * @brief write one virial to extxyz and .vir and compare the 9 values
+     *
+     * @param simulationBox
+     * @param unitSettings
+     */
+    void expectExtxyzVirialEqualsVirFile(
+        const molsys::SimulationBox &simulationBox,
+        const UnitSettings          &unitSettings
+    )
+    {
+        const auto virial = linalg::tensor3D{
+                                linalg::Vec3D{1234.5678, -2.5e-3, 3.25},
+                                linalg::Vec3D{4.0e5, 5.5, -6.75},
+                                linalg::Vec3D{7.125, 8.0e-7, -9.875}
+                            } *
+                            kcal_per_mol;
+
+        out::ExtxyzOutput extxyzOutput{"default.xyz", unitSettings};
+        auto              frame = out::Frame{simulationBox};
+        frame.virial            = virial;
+        extxyzOutput.write(frame, 3);
+        extxyzOutput.close();
+
+        out::VirialOutput          virialOutput{"default.vir", unitSettings};
+        physicalData::PhysicalData physicalData;
+        physicalData.set_virial(virial);
+        virialOutput.write(3, physicalData);
+        virialOutput.close();
+
+        std::ifstream extxyzFile("default.xyz");
+        std::string   line;
+        getline(extxyzFile, line);
+        getline(extxyzFile, line);
+
+        const std::string key   = R"(virial=")";
+        const auto        start = line.find(key);
+        ASSERT_NE(start, std::string::npos);
+        std::istringstream extxyzValues{line.substr(start + key.size())};
+
+        std::ifstream virFile("default.vir");
+        std::size_t   step = 0;
+        virFile >> step;
+        EXPECT_EQ(step, 3U);
+
+        for (std::size_t index = 0; index < 9; ++index)
+        {
+            double extxyzValue = 0.0;
+            double virValue    = 0.0;
+            extxyzValues >> extxyzValue;
+            virFile >> virValue;
+
+            EXPECT_NEAR(extxyzValue, virValue, 1e-5 * std::abs(virValue));
+        }
+
+        EXPECT_EQ(std::remove("default.vir"), 0);
+    }
+}   // namespace
 
 /**
  * @brief one frame in PQ units with cell, step, energy and virial in
@@ -154,4 +219,34 @@ TEST_F(TestTrajectoryOutput, writeExtxyzWithUserUnits)
     EXPECT_NEAR(values[6], 2.0 * eVUnit, 1e-7);
     EXPECT_NEAR(values[7], 3.0 * eVUnit, 1e-7);
     EXPECT_NEAR(values[8], 4.0 * eVUnit, 1e-7);
+}
+
+/**
+ * @brief the extxyz virial has the same values as the .vir file
+ */
+TEST_F(TestTrajectoryOutput, extxyzVirialEqualsVirFile)
+{
+    expectExtxyzVirialEqualsVirFile(*_simulationBox, _unitSettings);
+}
+
+/**
+ * @brief also with output units set by the user
+ */
+TEST_F(TestTrajectoryOutput, extxyzVirialEqualsVirFileWithUserUnits)
+{
+    _unitSettings.set_outputUnitsByUser(
+        OutputUnits{
+            .box             = UnitChoice<"nm", mstd::units::nm>{},
+            .position        = UnitChoice<"nm", mstd::units::nm>{},
+            .velocity        = ASEVelocityUnit{},
+            .force           = ASEForceUnit{},
+            .angle           = PQOutputAngleUnit{},
+            .momentum        = PQMomentumUnit{},
+            .angularMomentum = PQAngularMomentumUnit{},
+            .virial          = PQVirialUnit{},
+            .stress          = PQStressUnit{}
+        }
+    );
+
+    expectExtxyzVirialEqualsVirFile(*_simulationBox, _unitSettings);
 }
