@@ -52,12 +52,13 @@ namespace
         const UnitSettings          &unitSettings
     )
     {
-        const auto virial = linalg::tensor3D{
-                                linalg::Vec3D{1234.5678, -2.5e-3, 3.25},
-                                linalg::Vec3D{4.0e5, 5.5, -6.75},
-                                linalg::Vec3D{7.125, 8.0e-7, -9.875}
-                            } *
-                            kcal_per_mol;
+        const auto virial =
+            linalg::tensor3D{
+                linalg::Vec3D{1234.5678, -2.5e-3, 3.25},
+                linalg::Vec3D{4.0e5, 5.5, -6.75},
+                linalg::Vec3D{7.125, 8.0e-7, -9.875}
+            } *
+            kcal_per_mol;
 
         out::ExtxyzOutput extxyzOutput{"default.xyz", unitSettings};
         auto              frame = out::Frame{simulationBox};
