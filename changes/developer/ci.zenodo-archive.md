@@ -1,1 +1,2 @@
 - Resolve the concept record before listing Zenodo versions, use pages of 25 and retry slow GETs.
+- Request the InvenioRDM JSON format from Zenodo; the legacy format made saving the new version fail.

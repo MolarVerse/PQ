@@ -37,6 +37,8 @@ class ZenodoArchiveTests(unittest.TestCase):
                 draft = "/api/records/30/draft"
                 if self.headers.get("User-Agent") is None:
                     self.respond(403, {})
+                elif self.headers.get("Accept") != "application/vnd.inveniordm.v1+json":
+                    self.respond(500, {})
                 elif route == ("GET", "/api/records/7/versions/latest") and owner.busy:
                     owner.busy -= 1
                     self.send_response(503)
@@ -125,6 +127,7 @@ class ZenodoArchiveTests(unittest.TestCase):
     def test_requires_token_and_valid_version(self):
         self.assertIn("ZENODO_TOKEN is not set", self.run_script(token=None).stderr)
         self.assertIn("vX.Y.Z", self.run_script(version="1.1.0").stderr)
+        self.assertIn("vX.Y.Z", self.run_script(version="v1").stderr)
         self.assertEqual(self.requests, [])
 
 
