@@ -77,6 +77,7 @@ namespace input
         void addMaceModelKey();
         void addMaceModeKey();
         void addMaceModelPathKey();
+        void addMaceNeighborSkinKey();
         void addSlakosTypeKey();
         void addSlakosPathKey();
         void addThirdOrderKey();

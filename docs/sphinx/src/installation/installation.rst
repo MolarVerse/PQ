@@ -65,7 +65,7 @@ Common CMake options are listed below. Boolean options are set with ``On`` or
       - Enable MPI support, mainly used for ring-polymer QM-MD.
     * - ``BUILD_WITH_ASE``
       - ``On``
-      - Build ASE-based QM runners and built-in Slater-Koster setup.
+      - Build ASE-based QM runners, built-in Slater-Koster setup and ``mace_mode = ultrafast`` (Symmetrix, on the GPU if CUDA is installed).
     * - ``PQ_SLAKOS_SOURCE_DIR``
       - unset
       - Use preseeded ``3ob`` and ``matsci`` directories instead of cloning them.

@@ -1,0 +1,99 @@
+name: MACE Ultrafast Test
+
+# mace_mode = ultrafast against the mace-torch reference of integration_tests/mace,
+# set up like a user: mace-torch installed, PQ converts the models itself (CPU).
+# Runs on changes to Symmetrix, weekly and by hand.
+
+on:
+  pull_request:
+    branches: [main, dev]
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    outputs:
+      relevant: ${{ steps.filter.outputs.relevant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            relevant:
+              - '.github/workflows/mace_ultrafast.yml'
+              - '.cmake/symmetrix*'
+              - 'src/QM/scripts/symmetrix_export.py'
+              - 'include/QM/symmetrix/**'
+              - 'src/QM/symmetrix/**'
+              - 'integration_tests/mace_ultrafast/**'
+              - 'integration_tests/mace.zip'
+
+  mace-ultrafast-test:
+    needs: changes
+    if: always() && (github.event_name != 'pull_request' || needs.changes.outputs.relevant == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup GCC
+        uses: ./.github/actions/setup-gcc
+        with:
+          packages: mold ninja-build cmake
+
+      - name: setup ccache
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: mace-ultrafast-test
+          max-size: 500MB
+
+      - name: Setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-mace-ultrafast-${{ hashFiles('.github/workflows/mace_ultrafast.yml') }}
+
+      - name: Install mace-torch, as for mace_mode = accurate
+        run: |
+          python -m venv ~/mace-venv
+          ~/mace-venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+          ~/mace-venv/bin/pip install mace-torch pytest pqanalysis
+        shell: bash
+
+      - name: Build PQ
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_WITH_NATIVE=Off \
+            -DBUILD_WITH_TESTS=Off -DBUILD_WITH_DOCS=Off \
+            -DPython3_EXECUTABLE=$HOME/mace-venv/bin/python
+          cmake --build build --parallel "$(nproc)" --target PQ
+        shell: bash
+
+      - name: Run the ultrafast integration test
+        run: PATH=~/mace-venv/bin:$PATH python -m pytest -v integration_tests/mace_ultrafast
+        shell: bash
+
+      - name: Check the models against the mace-torch reference
+        run: |
+          cd ~/.cache/mace
+          sha256sum -c - <<'SHA'
+          165cce4cfec5a34b9c64d4ebf95de15d71106bb584b7291c8470f0749977c46f  MACE-OFF23_small.model
+          2ddb079cee0e131eaaf6912ba581b394551ead283e95c99cfe78c605d10b5736  20231210mace128L0_energy_epoch249model
+          SHA
+        shell: bash

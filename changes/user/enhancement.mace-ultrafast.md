@@ -1,0 +1,1 @@
+- `mace_mode = ultrafast` runs MACE MD about 20 times faster than `mace_mode = fast` (GPU, `floating_point_type = float`), without Python or ASE in the MD loop: add the line to a MACE input; PQ converts the model once on the first run. `mace_neighbor_skin` sets its neighbor list skin (default 1.0 Å) (#1482).

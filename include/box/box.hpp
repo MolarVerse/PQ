@@ -23,6 +23,7 @@
 #ifndef BOX__BOX_HPP
 #define BOX__BOX_HPP
 
+#include <array>
 #include <memory>
 #include <mstd/types.hpp>
 #include <mstd/units.hpp>
@@ -46,6 +47,8 @@ namespace molsys
         YZ,
         XYZ
     };
+
+    [[nodiscard]] std::array<bool, 3> periodicAxes(Periodicity per);
 
     struct BoxTag
     {

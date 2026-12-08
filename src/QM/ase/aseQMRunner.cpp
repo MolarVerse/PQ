@@ -156,20 +156,7 @@ namespace QM
          */
         pybind11::array_t<bool> asePBC(molsys::Periodicity periodicity)
         {
-            std::array<bool, 3> pbc_array{true, true, true};
-
-            using enum molsys::Periodicity;
-            switch (periodicity)
-            {
-                case NON_PERIODIC: pbc_array = {false, false, false}; break;
-                case X: pbc_array = {true, false, false}; break;
-                case Y: pbc_array = {false, true, false}; break;
-                case Z: pbc_array = {false, false, true}; break;
-                case XY: pbc_array = {true, true, false}; break;
-                case XZ: pbc_array = {true, false, true}; break;
-                case YZ: pbc_array = {false, true, true}; break;
-                case XYZ: pbc_array = {true, true, true}; break;
-            }
+            const auto pbc_array = molsys::periodicAxes(periodicity);
 
             try
             {

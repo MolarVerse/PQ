@@ -129,6 +129,7 @@ void TestInputValidation::_setKeyword(const std::string &keyword)
         {"fennol_model_path", "model"},
         {"hubbard_derivs", "H:1.0"},
         {"mace_model_path", "model"},
+        {"mace_neighbor_skin", "1.0"},
         {"nstep", "100"},
         {"pressure", "1.0"},
         {"qm_prog", "dftbplus"},
@@ -719,6 +720,53 @@ TEST_F(TestInputValidation, rejectsPathForBundledMaceModel)
         exc::InputFileException,
         "You have set a custom MACE model path without requesting a custom "
         "mace model size.This setup is invalid."
+    );
+}
+
+TEST_F(TestInputValidation, rejectsDispersionForUltrafast)
+{
+    _configureMDJob(JobType::QM_MD);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _settings.qmSettings.set_useDispersionCorrByUser(true);
+    _settings.maceSettings.set_maceModeByUser(MaceMode::ULTRAFAST);
+
+    ASSERT_THROW_MSG(
+        _reader->validateInputConfiguration(_settings),
+        exc::InputFileException,
+        "mace_mode = ultrafast does not support dispersion = on"
+    );
+}
+
+TEST_F(TestInputValidation, acceptsNamedModelForUltrafast)
+{
+    _configureMDJob(JobType::QM_MD);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _settings.maceSettings.set_maceModeByUser(MaceMode::ULTRAFAST);
+
+    EXPECT_NO_THROW(_reader->validateInputConfiguration(_settings));
+}
+
+TEST_F(TestInputValidation, acceptsUltrafastWithCustomModel)
+{
+    _configureMDJob(JobType::QM_MD);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _settings.maceSettings.set_maceModeByUser(MaceMode::ULTRAFAST);
+    _settings.maceSettings.set_maceModelByUser(MaceModel::CUSTOM);
+    _setKeyword("mace_model_path");
+
+    EXPECT_NO_THROW(_reader->validateInputConfiguration(_settings));
+}
+
+TEST_F(TestInputValidation, rejectsNeighborSkinWithoutUltrafast)
+{
+    _configureMDJob(JobType::QM_MD);
+    _settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    _setKeyword("mace_neighbor_skin");
+
+    ASSERT_THROW_MSG(
+        _reader->validateInputConfiguration(_settings),
+        exc::InputFileException,
+        "mace_neighbor_skin is only used with mace_mode = ultrafast"
     );
 }
 

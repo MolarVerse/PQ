@@ -72,7 +72,7 @@ namespace engine
             const GeneralSettings &generalSettings
         );
         [[nodiscard]]
-        static std::shared_ptr<QM::QMRunner> createAseMaceRunner(
+        static std::shared_ptr<QM::QMRunner> createMaceRunner(
             const QMSettings      &qmSettings,
             const MaceSettings    &maceSettings,
             const GeneralSettings &generalSettings

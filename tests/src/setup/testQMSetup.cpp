@@ -25,6 +25,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
+#include <iterator>
 #include <string>
 
 #include "dftbplusRunner.hpp"
@@ -489,4 +490,33 @@ TEST(TestQMSetup, setupQMRunnerFennol)
 
     const auto errorCode = std::remove("default.log");
     EXPECT_EQ(errorCode, 0) << "Failed to remove file: default.log";
+}
+
+TEST(TestQMSetup, setupQMRunnerUltrafast)
+{
+    Settings                            settings;
+    std::unique_ptr<engine::QMMDEngine> engine =
+        std::make_unique<engine::QMMDEngine>(settings);
+    setup::QMSetup qmSetup(*engine, settings);
+
+    settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    settings.maceSettings.set_maceModeByUser(MaceMode::ULTRAFAST);
+    settings.maceSettings.set_maceNeighborSkinByUser(1.0 * angstrom);
+
+    qmSetup.setupWriteInfo();
+
+    std::ifstream     file("default.log");
+    const std::string log{std::istreambuf_iterator<char>(file), {}};
+
+#ifdef WITH_SYMMETRIX_CUDA
+    EXPECT_TRUE(log.contains("Device:                cuda"));
+#else
+    EXPECT_TRUE(log.contains("Device:                cpu"));
+#endif
+    EXPECT_TRUE(log.contains("Neighbor list skin:    1 Å"));
+    EXPECT_TRUE(log.contains(
+        "QM looptime limit: not applied with mace_mode = ultrafast"
+    ));
+
+    EXPECT_EQ(std::remove("default.log"), 0);
 }

@@ -1,0 +1,4 @@
+- `BUILD_WITH_ASE` also builds Symmetrix: fetched at a pinned commit with a small patch, its CUDA evaluator when CMake finds a CUDA compiler, else its CPU one, runs in `QM::SymmetrixMaceRunner` for `mace_mode = ultrafast`.
+- Add `molsys::periodicAxes`, now also used by the ASE runner.
+- `QM::SymmetrixMaceRunner` converts models on the first step in the embedded Python (`src/QM/scripts/symmetrix_export.py` with Symmetrix's `extract_mace_data.py`, cached per model, elements and Symmetrix version); the patch adds the MACE-MP-0b2 large and MACE-ANI-CC sizes to Symmetrix's presets and compiles the CPU kernels of each preset in its own translation unit, in parallel.
+- Add the MACE Ultrafast Test workflow: with mace-torch installed, it runs `integration_tests/mace_ultrafast` against the mace-torch reference of `integration_tests/mace`.
