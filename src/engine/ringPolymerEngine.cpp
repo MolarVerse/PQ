@@ -230,7 +230,10 @@ namespace engine
                 auto &atom1 = bead1.getAtom(j);
                 auto &atom2 = bead2.getAtom(j);
 
-                const auto deltaPos = atom2.getPosition() - atom1.getPosition();
+                // the beads are wrapped into the box one by one
+                const auto rawDelta = atom2.getPosition() - atom1.getPosition();
+                const auto deltaPos =
+                    rawDelta - bead1.getBox().calcShiftVector(rawDelta);
 
                 const auto forceConstant = rpmd_factor * atom1.getMass();
                 const auto force         = forceConstant * deltaPos;
@@ -248,7 +251,8 @@ namespace engine
     /**
      * @brief combining all beads into one simulation box
      *
-     * @details coords, velocities and forces are averaged over all beads
+     * @details coords, velocities and forces are averaged over all beads; the
+     * coords as the images closest to the first bead, wrapped into the box
      *
      */
     void RingPolymerEngine::combineBeads()
@@ -272,7 +276,13 @@ namespace engine
                 auto      &atom   = bead.getAtom(i);
                 const auto nBeads = static_cast<double>(numberOfBeads);
 
-                const auto pos   = atom.getPosition() / nBeads;
+                const auto first =
+                    _ringPolymerBeads[0].getAtom(i).getPosition();
+                const auto delta = atom.getPosition() - first;
+                const auto image =
+                    first + delta - bead.getBox().calcShiftVector(delta);
+
+                const auto pos   = image / nBeads;
                 const auto vel   = atom.getVelocity() / nBeads;
                 const auto force = atom.getForce() / nBeads;
 
@@ -283,6 +293,13 @@ namespace engine
         };
 
         std::ranges::for_each(_ringPolymerBeads, addCoordinates);
+
+        for (auto &atom : get_simulationBox().getAtoms())
+        {
+            auto position = atom->getPosition();
+            get_simulationBox().applyPBC(position);
+            atom->setPosition(position);
+        }
     }
 
 }   // namespace engine
