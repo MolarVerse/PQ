@@ -118,9 +118,14 @@ namespace QM
     )
     {
         _setPeriodicity(per);
+        _unwrapPositions(simulationBox);
 
-        const auto positions =
-            simulationBox.getFlattenedActiveAtomPositionsInAngstrom();
+        std::vector<double> positions;
+        for (const auto &position : _unwrappedPositions)
+        {
+            const auto value = position.numerical_value_in(angstrom);
+            positions.insert(positions.end(), {value[0], value[1], value[2]});
+        }
 
         std::vector<int> atomicNumbers;
         for (const auto &atom : simulationBox.getActiveAtoms())
@@ -304,6 +309,41 @@ namespace QM
                     error.what()
                 )
             );
+        }
+    }
+
+    /**
+     * @brief moves every active atom to its periodic image closest to the
+     * position of the last call
+     *
+     * @details PQ wraps the atoms into the box. Without this, an atom that
+     * crosses the box boundary looks to Symmetrix like a jump of one box
+     * length and makes it build its neighbor list again.
+     *
+     * @param simulationBox The simulation box
+     */
+    void SymmetrixMaceRunner::_unwrapPositions(
+        const molsys::SimulationBox &simulationBox
+    )
+    {
+        if (_unwrappedPositions.size() !=
+            simulationBox.getNumberOfActiveAtoms())
+        {
+            _unwrappedPositions.clear();
+            for (const auto &atom : simulationBox.getActiveAtoms())
+            {
+                _unwrappedPositions.push_back(atom->getPosition());
+            }
+            return;
+        }
+
+        const auto &box      = simulationBox.getBox();
+        auto        position = _unwrappedPositions.begin();
+        for (const auto &atom : simulationBox.getActiveAtoms())
+        {
+            const auto step  = atom->getPosition() - *position;
+            *position       += step - box.calcShiftVector(step);
+            ++position;
         }
     }
 }   // namespace QM

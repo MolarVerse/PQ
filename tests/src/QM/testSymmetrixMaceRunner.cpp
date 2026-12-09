@@ -25,7 +25,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <iterator>
 #include <memory>
 #include <span>
 #include <stdexcept>
@@ -79,15 +78,11 @@ double FakeEvaluator::compute(
         throw std::runtime_error("fake failure");
     }
 
-    const auto count = static_cast<std::size_t>(nAtoms);
-    std::ranges::copy(
-        std::span(coordinates, 3 * count),
-        std::back_inserter(positions)
-    );
-    std::ranges::copy(
-        std::span(numbers, count),
-        std::back_inserter(atomicNumbers)
-    );
+    const auto count      = static_cast<std::size_t>(nAtoms);
+    const auto xyz        = std::span(coordinates, 3 * count);
+    const auto numberSpan = std::span(numbers, count);
+    positions.assign(xyz.begin(), xyz.end());
+    atomicNumbers.assign(numberSpan.begin(), numberSpan.end());
     std::ranges::copy(std::span(cellVectors, 9), cell.begin());
     std::ranges::copy(std::span(pbc, 3), periodic.begin());
 
@@ -227,4 +222,19 @@ TEST_F(TestSymmetrixMaceRunner, reportsEvaluationErrors)
         exc::QMRunnerException,
         "Symmetrix evaluation failed: fake failure"
     );
+}
+
+TEST_F(TestSymmetrixMaceRunner, passesContinuousPositionsAcrossTheBoxBoundary)
+{
+    auto runner = _runner();
+    _run(runner);
+
+    // the first atom leaves the box at x = 0 and PQ wraps it to x = 9.9
+    _simulationBox.getAtoms()[0]->setPosition(
+        {9.9 * angstrom, 2.0 * angstrom, 3.0 * angstrom}
+    );
+    _run(runner);
+
+    EXPECT_NEAR(_evaluator->positions[0], -0.1, 1e-12);
+    EXPECT_NEAR(_evaluator->positions[3], 8.0, 1e-12);
 }

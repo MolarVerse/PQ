@@ -1,0 +1,1 @@
+- `QM::SymmetrixMaceRunner` passes each atom as its periodic image closest to the last call (`Box::calcShiftVector`), so the Symmetrix neighbor-list skin check sees only real motion.

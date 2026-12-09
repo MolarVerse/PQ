@@ -49,6 +49,7 @@ namespace QM
         mstd::ConstRef<MaceSettings>    _maceSettings;
         mstd::ConstRef<GeneralSettings> _generalSettings;
         std::unique_ptr<Evaluator>      _evaluator;
+        std::vector<Pos3D>              _unwrappedPositions;
 
        public:
         SymmetrixMaceRunner(
@@ -85,6 +86,8 @@ namespace QM
         [[nodiscard]] std::string _convert(
             const std::vector<int> &atomicNumbers
         ) const;
+
+        void _unwrapPositions(const molsys::SimulationBox &simulationBox);
     };
 }   // namespace QM
 
