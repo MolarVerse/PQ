@@ -27,8 +27,9 @@ import pytest
 from analysis import check_pq_output
 from conftest import execute_pq
 
-# PQ converts the models with mace-torch, as mace_mode = accurate uses it
-pytest.importorskip("mace")
+# PQ converts the models with mace-torch; plain "mace" would also find the
+# integration_tests/mace data directory
+pytest.importorskip("mace.calculators")
 
 
 @pytest.mark.parametrize(
