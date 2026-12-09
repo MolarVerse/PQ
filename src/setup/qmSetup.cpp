@@ -189,12 +189,10 @@ namespace setup
 #else
                 logOutput.writeSetupInfo("Device:                cpu");
 #endif
+                const auto skin = _settings->maceSettings.get_maceNeighborSkin()
+                                      .numerical_value_in(angstrom);
                 logOutput.writeSetupInfo(
-                    std::format(
-                        "Neighbor list skin:    {} Å",
-                        _settings->maceSettings.get_maceNeighborSkin()
-                            .numerical_value_in(angstrom)
-                    )
+                    std::format("Neighbor list skin:    {} Å", skin)
                 );
             }
 
