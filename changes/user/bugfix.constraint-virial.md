@@ -1,0 +1,1 @@
+- The pressure with SHAKE or M-SHAKE now includes the constraint forces: for rigid water `virial = atomic` was about 17000 to 25000 bar too high, and bonds between molecules (for example C-H in a MOF) shifted NPT cells (#1410).

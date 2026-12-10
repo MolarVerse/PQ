@@ -214,6 +214,11 @@ Possible options are:
 
    2. **atomic** - no intramolecular correction to the resulting virial will be applied
 
+With :ref:`shake <shakeKey>` on, the virial includes the constraint forces of SHAKE/RATTLE and M-SHAKE/M-RATTLE. For the
+atomic virial these are all constraints. For the molecular virial only constraints between two molecules count, because
+forces inside a molecule do not move its center of mass. Rigid water therefore gives the same average pressure with both
+settings.
+
 .. _startfileKey:
 
 Start File
