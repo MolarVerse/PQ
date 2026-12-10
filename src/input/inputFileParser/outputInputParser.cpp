@@ -124,6 +124,7 @@ namespace input
         addExtxyzFileNameKeyword();
         addH5mdFileNameKeyword();
         addAseTrajFileNameKeyword();
+        addZarrTrajFileNameKeyword();
         addMomentumFileNameKeyword();
         addVirialFileNameKeyword();
         addStressFileNameKeyword();
@@ -467,8 +468,9 @@ namespace input
             .description =
                 "File format of the MD trajectory: xyz (separate xyz, vel, "
                 "force and chrg files), extxyz (one extended xyz file in PQ "
-                "units), h5md (one H5MD/HDF5 file in PQ units) or ase (one "
-                "ASE .traj file in ASE units)"
+                "units), h5md (one H5MD/HDF5 file in PQ units), ase (one "
+                "ASE .traj file in ASE units) or zarr (one Zarr v3 store in "
+                "PQ units)"
         };
 
         const auto setValue = [this](TrajectoryFormat value)
@@ -535,6 +537,24 @@ namespace input
         };
 
         ADD_FILE_KEYWORD(metaData, ASEFile);
+    }
+
+    /**
+     * @brief add Zarr trajectory file name keyword to the input parser
+     *
+     * @details the Zarr store is only written if traj_format = zarr
+     */
+    void OutputInputParser::addZarrTrajFileNameKeyword()
+    {
+        const auto metaData = KeyMetadata{
+            .name  = "zarr_traj_file",
+            .title = "Zarr trajectory file name",
+            .description =
+                "Directory of the Zarr v3 trajectory store, written if "
+                "traj_format = zarr"
+        };
+
+        ADD_FILE_KEYWORD(metaData, ZarrFile);
     }
 
     /**

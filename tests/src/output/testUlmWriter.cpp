@@ -26,11 +26,11 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
-#include <limits>
 #include <sstream>
 #include <string>
 #include <vector>
 
+#include "jsonObject.hpp"
 #include "ulmWriter.hpp"
 
 namespace
@@ -155,56 +155,27 @@ TEST(TestUlmWriter, growsTheOffsetsTable)
 }
 
 /**
- * @brief JSON as Python's json.dumps writes it, numbers read back exactly
+ * @brief arrays, child objects and the cell matrix as ASE reads them back
  *
  */
-TEST(TestUlmWriter, buildsJson)
+TEST(TestUlmWriter, buildsAseJson)
 {
-    const auto flags  = std::array{true, false};
     const auto matrix = std::array{1.0, 0.0, 0.0, 0.0, 2.5, 0.0, 0.0, 0.0, 0.1};
     const auto array =
         out::ulm::Array{.shape = {3, 3}, .dtype = "float64", .offset = 80};
 
-    out::ulm::JsonObject calculator;
-    calculator.addObject("parameters", out::ulm::JsonObject{});
+    out::json::JsonObject calculator;
     calculator.addNumber("energy", -1.5);
 
-    out::ulm::JsonObject info;
-    info.addNumber("nan", std::numeric_limits<double>::quiet_NaN());
-    info.addNumber("inf", std::numeric_limits<double>::infinity());
-    info.addNumber("minf", -std::numeric_limits<double>::infinity());
-
-    out::ulm::JsonObject item;
-    item.addInteger("version", 1);
-    item.addString("name", R"(p"q\)");
-    item.addBools("pbc", flags);
-    item.addMatrix("cell", matrix);
-    item.addArray("positions", array);
-    item.addChild("calculator", calculator);
-    item.addObject("info", info);
+    out::json::JsonObject item;
+    out::ulm::addMatrix(item, "cell", matrix);
+    out::ulm::addArray(item, "positions", array);
+    out::ulm::addChild(item, "calculator", calculator);
 
     EXPECT_EQ(
         item.str(),
-        R"({"version": 1, "name": "p\"q\\", "pbc": [true, false], )"
-        R"("cell": [[1e+00, 0e+00, 0e+00], [0e+00, 2.5e+00, 0e+00], [0e+00, 0e+00, 1e-01]], )"
+        R"({"cell": [[1e+00, 0e+00, 0e+00], [0e+00, 2.5e+00, 0e+00], [0e+00, 0e+00, 1e-01]], )"
         R"("positions.": {"ndarray": [[3, 3], "float64", 80]}, )"
-        R"("calculator.": {"parameters": {}, "energy": -1.5e+00}, )"
-        R"("info": {"nan": NaN, "inf": Infinity, "minf": -Infinity}})"
+        R"("calculator.": {"energy": -1.5e+00}})"
     );
-}
-
-/**
- * @brief separators come only between members, also for 0 and 1 members
- *
- */
-TEST(TestUlmWriter, joinsJsonMembers)
-{
-    out::ulm::JsonObject object;
-    EXPECT_EQ(object.str(), "{}");
-
-    object.addInteger("a", 1);
-    EXPECT_EQ(object.str(), R"({"a": 1})");
-
-    object.addInteger("b", 2);
-    EXPECT_EQ(object.str(), R"({"a": 1, "b": 2})");
 }

@@ -30,7 +30,10 @@
 #include <mstd/utils.hpp>
 #include <span>
 #include <string>
+#include <variant>
 #include <vector>
+
+#include "h5mdLayout.hpp"
 
 /**
  * @brief RAII and typed C++ wrappers around the HDF5 C API
@@ -105,6 +108,18 @@ namespace out::hdf5
         const std::vector<std::string> &values
     );
 
+    void writeAttributes(
+        hid_t                               object,
+        const std::vector<h5md::Attribute> &attributes
+    );
+    void writeDataset(
+        hid_t                                                           parent,
+        const std::string                                              &name,
+        const std::variant<std::vector<int>, std::vector<std::string>> &values
+    );
+
+    [[nodiscard]] hid_t fileType(h5md::Precision precision);
+
     /**
      * @brief dataset that grows by one frame per append, chunked and
      * compressed along the frames
@@ -141,27 +156,30 @@ namespace out::hdf5
     };
 
     /**
-     * @brief H5MD time-dependent element: step, time in fs and value
+     * @brief H5MD time-dependent element: step, time and value series
      */
-    template <typename T>
     class Element
     {
        private:
         Handle               _group;
         Series<std::int64_t> _step;
         Series<double>       _time;
-        Series<T>            _value;
+        Series<double>       _value;
 
        public:
         Element(
-            hid_t              parent,
-            const std::string &name,
-            hid_t              fileType,
-            Shape              frameShape,
-            const std::string &unit
+            hid_t                      parent,
+            const std::string         &name,
+            const h5md::ElementSeries &series,
+            hid_t                      fileType,
+            Shape                      frameShape
         );
 
-        void append(std::int64_t step, double time, std::span<const T> value);
+        void append(
+            std::int64_t            step,
+            double                  time,
+            std::span<const double> value
+        );
     };
 
 }   // namespace out::hdf5

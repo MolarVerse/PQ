@@ -90,6 +90,7 @@ namespace engine
         }
 
         getEngineOutput().waitForFrames();
+        getEngineOutput().getTrajOutput().close();
 
         timings::GlobalTimer::get().stopSimulationTimer();
 

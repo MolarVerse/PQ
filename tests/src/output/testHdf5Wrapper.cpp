@@ -31,9 +31,11 @@
 #include <span>
 #include <string>
 #include <utility>
+#include <variant>
 #include <vector>
 
 #include "exceptions.hpp"
+#include "h5mdLayout.hpp"
 #include "hdf5Wrapper.hpp"
 #include "throwWithMessage.hpp"
 
@@ -114,12 +116,20 @@ TEST(TestHdf5Wrapper, elementWritesStepTimeAndValue)
     {
         auto file = createFile();
 
-        out::hdf5::Element<double> element{
+        const out::h5md::Element layout{
+            .name        = "energy",
+            .unit        = "kcal mol-1",
+            .precision   = out::h5md::Precision::FLOAT32,
+            .perAtom     = false,
+            .spatialAxes = 1,
+            .fill        = nullptr
+        };
+        out::hdf5::Element element{
             file.get(),
             "energy",
-            H5T_IEEE_F64LE,
-            out::hdf5::Shape{2},
-            "kcal mol-1"
+            out::h5md::elementSeries(layout),
+            out::hdf5::fileType(layout.precision),
+            out::hdf5::Shape{2}
         };
         const std::array<double, 2> first{1.0, 2.0};
         const std::array<double, 2> second{3.0, 4.0};
@@ -137,6 +147,10 @@ TEST(TestHdf5Wrapper, elementWritesStepTimeAndValue)
         EXPECT_EQ(readDoubles(value.get()), (std::vector{1.0, 2.0, 3.0, 4.0}));
         EXPECT_EQ(readDoubles(time.get()), (std::vector{5.0, 10.0}));
         EXPECT_GT(H5Aexists(value.get(), "unit"), 0);
+        EXPECT_GT(H5Aexists(time.get(), "unit"), 0);
+
+        const out::hdf5::Handle type{H5Dget_type(value.get()), H5Tclose};
+        EXPECT_GT(H5Tequal(type.get(), H5T_IEEE_F32LE), 0);
     }
     std::filesystem::remove(fileName);
 }
@@ -195,6 +209,48 @@ TEST(TestHdf5Wrapper, writesAttributesAndDatasets)
         {
             EXPECT_GT(H5Lexists(group.get(), name, H5P_DEFAULT), 0) << name;
         }
+    }
+    std::filesystem::remove(fileName);
+}
+
+TEST(TestHdf5Wrapper, writesH5mdAttributesAndDatasets)
+{
+    {
+        auto file  = createFile();
+        auto group = out::hdf5::createGroup(file.get(), "group");
+
+        const std::vector<out::h5md::Attribute> attributes{
+            {.name = "version", .value = std::vector{1, 1}},
+            {.name = "name", .value = std::string{"PQ"}},
+            {.name = "boundary", .value = std::vector<std::string>{"none"}}
+        };
+        out::hdf5::writeAttributes(group.get(), attributes);
+        out::hdf5::writeDataset(
+            group.get(),
+            "species",
+            std::variant<std::vector<int>, std::vector<std::string>>{
+                std::vector{8, 1}
+            }
+        );
+        out::hdf5::writeDataset(
+            group.get(),
+            "names",
+            std::variant<std::vector<int>, std::vector<std::string>>{
+                std::vector<std::string>{"O", "H"}
+            }
+        );
+
+        for (const auto *name : {"version", "name", "boundary"})
+        {
+            EXPECT_GT(H5Aexists(group.get(), name), 0) << name;
+        }
+
+        const out::hdf5::Handle species{
+            H5Dopen2(group.get(), "species", H5P_DEFAULT),
+            H5Dclose
+        };
+        EXPECT_EQ(readDoubles(species.get()), (std::vector{8.0, 1.0}));
+        EXPECT_GT(H5Lexists(group.get(), "names", H5P_DEFAULT), 0);
     }
     std::filesystem::remove(fileName);
 }

@@ -49,6 +49,7 @@ namespace
             {ExtXYZFile, ".extxyz"},
             {H5MDFile, ".h5md"},
             {ASEFile, ".ase.traj"},
+            {ZarrFile, ".traj.zarr"},
             {LogFile, ".log"},
             {ReferenceFile, ".ref"},
             {InfoFile, ".info"},

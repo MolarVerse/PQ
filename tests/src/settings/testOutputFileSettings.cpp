@@ -184,16 +184,19 @@ TEST(TestOutputSettings, extxyzFileNameFollowsPrefix)
     EXPECT_EQ(settings.getFileName(ExtXYZFile), "run.extxyz");
     EXPECT_EQ(settings.getFileName(H5MDFile), "run.h5md");
     EXPECT_EQ(settings.getFileName(ASEFile), "run.ase.traj");
+    EXPECT_EQ(settings.getFileName(ZarrFile), "run.traj.zarr");
 
     OutputFileSettings named;
     named.setFileNameByUser("water.extxyz", ExtXYZFile);
     named.setFileNameByUser("water.h5md", H5MDFile);
     named.setFileNameByUser("water.ase.traj", ASEFile);
+    named.setFileNameByUser("water.traj.zarr", ZarrFile);
     named.set_overwriteOutputFilesByUser(true);
     named.finalize(JobType::MM_MD, true);
     EXPECT_EQ(named.getFileName(ExtXYZFile), "water.extxyz");
     EXPECT_EQ(named.getFileName(H5MDFile), "water.h5md");
     EXPECT_EQ(named.getFileName(ASEFile), "water.ase.traj");
+    EXPECT_EQ(named.getFileName(ZarrFile), "water.traj.zarr");
     EXPECT_EQ(named.getFileName(RestartFile), "water.rst");
 }
 
@@ -235,7 +238,7 @@ TEST(TestOutputSettings, requiredFilesOfMDWithPlainTrajectory)
         EXPECT_TRUE(contains(files, file));
     }
 
-    for (const auto& file : {ExtXYZFile, H5MDFile, ASEFile})
+    for (const auto& file : {ExtXYZFile, H5MDFile, ASEFile, ZarrFile})
     {
         EXPECT_FALSE(contains(files, file));
     }
@@ -278,6 +281,16 @@ TEST(TestOutputSettings, requiredFilesOfMDWithOtherTrajectoryFormats)
     );
     EXPECT_TRUE(contains(files, ASEFile));
     EXPECT_FALSE(contains(files, H5MDFile));
+
+    settings.set_trajFormatByUser(TrajectoryFormat::ZARR);
+    files = TestOutputFileSettings::getRequiredFiles(
+        settings,
+        JobType::MM_MD,
+        true
+    );
+    EXPECT_TRUE(contains(files, ZarrFile));
+    EXPECT_FALSE(contains(files, ASEFile));
+    EXPECT_FALSE(contains(files, PositionFile));
 }
 
 TEST(TestOutputSettings, requiredFilesOfHybridAndRingPolymerJobs)
