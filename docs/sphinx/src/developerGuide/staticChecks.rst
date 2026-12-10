@@ -21,7 +21,7 @@ the :doc:`continuous integration <continuousIntegration>` page.
       - ``apps``, ``benchmarks``, ``include``, ``src``, ``tests``
     * - License header
       - ``config/licenseHeader.txt``
-      - every ``.cpp``, ``.hpp``, ``.c``, ``.h`` file in those directories
+      - every ``.cpp``, ``.hpp``, ``.tpp``, ``.c``, ``.h`` file in those directories
     * - Compiler warnings
       - ``CMakeLists.txt``
       - all targets of the project (strict set in Debug builds)
@@ -60,8 +60,8 @@ not switch formatting off with ``// clang-format off``: the DevOps checks reject
 License header
 **************
 
-Every C++ file starts with the exact header of ``config/licenseHeader.txt`` (a byte-for-byte comparison). ``bash
-scripts/addLicense.sh`` adds it to new files and repairs existing ones.
+Every C++ file starts with the exact header of ``config/licenseHeader.txt`` (a byte-for-byte comparison by the DevOps
+C++ checks, ``license_header`` in ``devops.toml``). ``bash scripts/addLicense.sh`` adds it to new files.
 
 *****************
 Compiler warnings

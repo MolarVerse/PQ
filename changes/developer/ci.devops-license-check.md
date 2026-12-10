@@ -1,0 +1,1 @@
+- Check the license header with the devops C++ checks (`license_header` in `devops.toml`, now also `.tpp` files) and remove the separate License Header Check workflow.

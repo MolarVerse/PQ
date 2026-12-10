@@ -200,7 +200,7 @@ Two gating checks fail PRs on style that neither clang-format nor a GCC build ca
 
 ## License Header (Mandatory)
 
-Every `.cpp`, `.hpp`, `.c`, `.h` file under `src/`, `tests/`, `include/`, `apps/`, `benchmarks/` must start with the **exact** GPL header from `config/licenseHeader.txt`. CI (`license_check.yml`) does a byte-for-byte comparison and fails on any mismatch. To add/fix headers:
+Every `.cpp`, `.hpp`, `.tpp`, `.c`, `.h` file under `src/`, `tests/`, `include/`, `apps/`, `benchmarks/` must start with the **exact** GPL header from `config/licenseHeader.txt`. The devops `cpp_checks` (`devops_cpp_check.yml`, `license_header` in `devops.toml`) compare it byte for byte and fail on any mismatch. To add/fix headers:
 
 ```bash
 bash scripts/addLicense.sh
@@ -239,9 +239,8 @@ All pipelines are in `.github/workflows/`:
 | --- | --- | --- |
 | `ci_build.yml` | PRs (any branch), push to `dev`/`main`/`NEXT`, nightly, manual | Linux (x86_64 + arm) build + `ctest` + coverage + integration tests + benchmark smoke test + static-LTO build (tests only in the nightly run, which builds `main`, and on PRs into `main`) + static Singularity build (nightly, manual, PRs into `main`) + MPI build + Python bindings |
 | `lint.yml` | PRs, push to `dev`/`main`/`NEXT`, manual | `clangd-tidy` on changed C++ files |
-| `devops_cpp_check.yml` | PRs to `main`/`dev`/`NEXT` | `cpp_checks` from `external/devops` (style and AST rules, `devops.toml`) |
+| `devops_cpp_check.yml` | PRs to `main`/`dev`/`NEXT` | `cpp_checks` from `external/devops` (license header, style and AST rules, `devops.toml`) |
 | `clang_format.yml` | PRs to `main`/`dev`/`NEXT` | clang-format 20.1.3 on every touched C/C++ file, as a whole file |
-| `license_check.yml` | PRs (any branch), push to `main` | Exact GPL header check on all C/C++ files |
 | `changelog.yml` | PRs to `dev`/`NEXT` | Script tests + valid changelog fragment required (unless the PR has the `skip-changelog` label) |
 | `gh_checks.yml` | PR events | PR must link an issue (`Closes/Fixes/Resolves/Related to #N`) |
 | `perf.yml` | PRs to `main`/`dev`/`NEXT` | Callgrind instruction-count regression gate |
@@ -312,7 +311,7 @@ Before submitting any change:
 - [ ] PR targets `dev` (not `main`), unless this is an explicit release PR
 - [ ] `.githooks/commit-msg` installed and all commit subjects use an approved prefix
 - [ ] Code formatted with `clang-format` (Google style, 4-space indent, 80 cols, Allman braces)
-- [ ] Every new/modified `.cpp`/`.hpp`/`.c`/`.h` file has the exact license header (`scripts/addLicense.sh`)
+- [ ] Every new/modified `.cpp`/`.hpp`/`.tpp`/`.c`/`.h` file has the exact license header (`scripts/addLicense.sh`)
 - [ ] Header guards follow `_NAME_HPP_`; namespaces match directory names
 - [ ] Tests added/updated in `tests/` mirroring the changed `src/`/`include/` module
 - [ ] A changelog fragment added under `changes/user/` and/or `changes/developer/` (or a bullet appended to an existing unreleased one)
