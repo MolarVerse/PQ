@@ -279,7 +279,7 @@ namespace engine
                 get_simulationBox(),
                 *_thermostat,
                 effStep,
-                get_physicalData().getPotentialEnergy(),
+                get_physicalData(),
                 calculateTotalSimulationTime(
                     timeStep,
                     getSettings().timings.get_startingTime()
