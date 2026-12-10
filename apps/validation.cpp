@@ -36,6 +36,7 @@
 #include "constraintSettings.hpp"
 #include "engine.hpp"
 #include "enums/qm.hpp"
+#include "enums/thermostat.hpp"
 #include "exceptions.hpp"
 #include "executablePath.hpp"
 #include "externalQMScripts.hpp"
@@ -452,8 +453,8 @@ namespace cli::detail
                  std::nullopt}
             );
         }
-        if (settings.thermostatSettings.get_thermostatType() ==
-                ThermostatType::NOSE_HOOVER &&
+        if (isNoseHooverType(settings.thermostatSettings.get_thermostatType()
+            ) &&
             utilities::isZero(settings.noseHooverSettings.get_nhCouplingFreq()))
         {
             result.diagnostics.push_back(

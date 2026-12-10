@@ -25,6 +25,7 @@
 #include <format>
 
 #include "constraintSettings.hpp"
+#include "enums/thermostat.hpp"
 #include "forceFieldSettings.hpp"
 #include "generalSettings.hpp"
 #include "manostatSettings.hpp"
@@ -202,8 +203,7 @@ namespace out
             }
         }
 
-        if (settings.thermostatSettings.get_thermostatType() ==
-            ThermostatType::NOSE_HOOVER)
+        if (isNoseHooverType(settings.thermostatSettings.get_thermostatType()))
         {
             _add({
                 .name  = "E(NH-MOMENTUM)",

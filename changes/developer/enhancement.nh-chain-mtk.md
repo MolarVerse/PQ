@@ -1,0 +1,1 @@
+- `NoseHooverMTKThermostat` (`ThermostatType::NOSE_HOOVER_MTK`) propagates the chain with the Martyna-Tuckerman-Klein Trotter scheme and three Suzuki-Yoshida sub-steps; `isNoseHooverType` covers both Nose-Hoover types for energy columns, restart output and validation (#1411).

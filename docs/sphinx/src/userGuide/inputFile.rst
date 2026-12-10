@@ -1007,6 +1007,15 @@ Possible options are:
 
    5. **nh-chain** - temperature coupling *via* `Nose Hoover extended Lagrangian <https://doi.org/10.1063/1.463940>`__. Based on modifying the forces after each time step. The length of the Nose Hoover chain and the coupling frequency can be set with the :ref:`nhchainlenghtKey` and the :ref:`couplingFrequencyKey` keywords, respectively. Enforces a canonical kinetic energy distribution.
 
+   6. **nh-chain-mtk** - the same Nose Hoover chain, integrated with the `Martyna-Tuckerman-Klein scheme <https://doi.org/10.1080/00268979600100761>`__: the chain is advanced in two half steps around each time step and scales the velocities instead of changing the forces. Use it for large time steps (for example 2 fs with constraints) or when the start temperature is far from the target, where **nh-chain** can blow up. It reads the same :ref:`nhchainlenghtKey` and :ref:`couplingFrequencyKey` keywords and restart files work with both.
+
+        .. code-block:: text
+
+            thermostat = nh-chain-mtk
+            temp = 300
+            nh-chain_length = 3
+            coupling_frequency = 1000
+
 .. _temperatureRelaxationTimeKey:
 
 Temperature Relaxation Time

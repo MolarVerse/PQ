@@ -52,6 +52,7 @@ namespace setup
         void setupBerendsenThermostat();
         void setupLangevinThermostat();
         void setupNoseHooverThermostat();
+        void setupNoseHooverMTKThermostat();
         void setupVelocityRescalingThermostat();
 
         void writeSetupInfo() const;

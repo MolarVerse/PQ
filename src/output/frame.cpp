@@ -25,7 +25,9 @@
 #include <cstddef>
 
 #include "atom.hpp"
+#include "enums/thermostat.hpp"
 #include "molecule.hpp"
+#include "noseHooverMTKThermostat.hpp"
 #include "noseHooverThermostat.hpp"
 #include "simulationBox.hpp"
 #include "thermostat.hpp"
@@ -80,7 +82,25 @@ namespace out
     )
         : Frame(simulationBox)
     {
-        if (thermostat.getThermostatType() != ThermostatType::NOSE_HOOVER)
+        const auto type = thermostat.getThermostatType();
+
+        if (type == ThermostatType::NOSE_HOOVER_MTK)
+        {
+            const auto &noseHoover =
+                dynamic_cast<const thermostat::NoseHooverMTKThermostat &>(
+                    thermostat
+                );
+
+            const auto chi  = noseHoover.getChi();
+            const auto zeta = noseHoover.getZeta();
+
+            for (std::size_t i = 0; i < chi.size(); ++i)
+                noseHooverChain.emplace_back(chi[i], zeta[i]);
+
+            return;
+        }
+
+        if (type != ThermostatType::NOSE_HOOVER)
             return;
 
         const auto &noseHoover =
