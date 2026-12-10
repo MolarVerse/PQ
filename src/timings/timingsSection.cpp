@@ -29,19 +29,20 @@
 namespace timings
 {
 
+    using ChronoTime =
+        std::chrono::time_point<std::chrono::high_resolution_clock>;
+    using ChronoDuration = std::chrono::duration<double>;
+
     /**
      * @brief Timings struct to store timing information
      *
      */
     struct TimingsSection::Timings
     {
-        std::chrono::high_resolution_clock::time_point start;
-        std::chrono::high_resolution_clock::time_point end;
-
-        std::chrono::duration<double> totalTime =
-            std::chrono::duration<double>::zero();
-        std::chrono::duration<double> lastStepTime =
-            std::chrono::duration<double>::zero();
+        ChronoTime     start;
+        ChronoTime     end;
+        ChronoDuration totalTime    = ChronoDuration::zero();
+        ChronoDuration lastStepTime = ChronoDuration::zero();
     };
 
     /**
