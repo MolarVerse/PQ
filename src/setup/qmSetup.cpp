@@ -182,6 +182,20 @@ namespace setup
             logOutput.writeSetupInfo(dispCorrMsg);
             logOutput.writeSetupInfo(modeMsg);
 
+            if (_settings->maceSettings.get_maceMode() == MaceMode::ULTRAFAST)
+            {
+#ifdef WITH_SYMMETRIX_CUDA
+                logOutput.writeSetupInfo("Device:                cuda");
+#else
+                logOutput.writeSetupInfo("Device:                cpu");
+#endif
+                const auto skin = _settings->maceSettings.get_maceNeighborSkin()
+                                      .numerical_value_in(angstrom);
+                logOutput.writeSetupInfo(
+                    std::format("Neighbor list skin:    {} Å", skin)
+                );
+            }
+
             if (_settings->maceSettings.get_maceMode() == MaceMode::FAST)
             {
                 logOutput.writeSetupInfo(
@@ -300,11 +314,18 @@ namespace setup
         const auto qm_loop_time_limit =
             _settings->qmSettings.get_qmLoopTimeLimit();
 
-        const auto qmLoopTimeLimitMsg = std::format(
+        auto qmLoopTimeLimitMsg = std::format(
             "QM looptime limit: {}",
             qm_loop_time_limit > 0 ? std::format("{}", qm_loop_time_limit.in(s))
                                    : "unlimited"
         );
+
+        if (qmMethod == MACE &&
+            _settings->maceSettings.get_maceMode() == MaceMode::ULTRAFAST)
+        {
+            qmLoopTimeLimitMsg =
+                "QM looptime limit: not applied with mace_mode = ultrafast";
+        }
 
         logOutput.writeEmptyLine();
         logOutput.writeSetupInfo(qmLoopTimeLimitMsg);

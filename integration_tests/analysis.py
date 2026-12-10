@@ -63,14 +63,14 @@ def check_pq_output(
     folder_name,
     ref_folder="ref_data",
     force_atol=0.0,
+    rtol=TRAJ_RTOL,
 ):
 
     ref_path = Path(ref_folder)
 
-    _check_trajectory(base_name, ref_path, "xyz", TRAJ_RTOL)
-    _check_trajectory(base_name, ref_path, "vel", TRAJ_RTOL,
-                      traj_format="vel")
-    _check_trajectory(base_name, ref_path, "force", TRAJ_RTOL, force_atol,
+    _check_trajectory(base_name, ref_path, "xyz", rtol)
+    _check_trajectory(base_name, ref_path, "vel", rtol, traj_format="vel")
+    _check_trajectory(base_name, ref_path, "force", rtol, force_atol,
                       traj_format="force")
     _check_trajectory(base_name, ref_path, "chrg", TRAJ_RTOL,
                       traj_format="charge")

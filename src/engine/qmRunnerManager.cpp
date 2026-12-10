@@ -39,6 +39,7 @@
 #include "aseFennolRunner.hpp"
 #include "aseMaceRunner.hpp"
 #include "aseXtbRunner.hpp"
+#include "symmetrixMaceRunner.hpp"
 #endif
 
 namespace engine
@@ -112,7 +113,7 @@ namespace engine
                 );
 
             case MACE:
-                return createAseMaceRunner(
+                return createMaceRunner(
                     qmSettings,
                     maceSettings,
                     generalSettings
@@ -136,18 +137,28 @@ namespace engine
     }
 
     /**
-     * @brief Create a MACE QM runner
+     * @brief Create a MACE QM runner: Symmetrix for mace_mode = ultrafast,
+     * otherwise ASE
      *
      * @return std::shared_ptr<QM::QMRunner> Shared pointer to the MACE runner
      * @throws exc::CompileTimeException if ASE was not enabled at compile time
      */
-    std::shared_ptr<QM::QMRunner> QMRunnerManager::createAseMaceRunner(
+    std::shared_ptr<QM::QMRunner> QMRunnerManager::createMaceRunner(
         const QMSettings      &qmSettings,
         const MaceSettings    &maceSettings,
         const GeneralSettings &generalSettings
     )
     {
 #ifdef WITH_ASE
+        if (maceSettings.get_maceMode() == MaceMode::ULTRAFAST)
+        {
+            return std::make_shared<QM::SymmetrixMaceRunner>(
+                qmSettings,
+                maceSettings,
+                generalSettings
+            );
+        }
+
         return std::make_shared<QM::AseMaceRunner>(
             qmSettings,
             maceSettings,

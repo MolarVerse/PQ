@@ -131,7 +131,8 @@ enum class MaceMode : std::uint8_t;
 
 #define MACE_MODE_LIST(X) \
     X(ACCURATE)           \
-    X(FAST)
+    X(FAST)               \
+    X(ULTRAFAST)
 
 MSTD_ENUM(MaceMode, std::uint8_t, MACE_MODE_LIST)
 
