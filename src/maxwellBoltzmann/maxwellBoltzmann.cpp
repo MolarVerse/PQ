@@ -83,7 +83,10 @@ namespace maxwellBoltzmann
 
 #ifdef WITH_MPI
         if (mpi::MPI::isRoot())
-            std::ranges::for_each(simulationBox.getAtoms(), generateVelocities);
+            std::ranges::for_each(
+                simulationBox.get_atoms(),
+                generateVelocities
+            );
 
         auto velocities = simulationBox.flattenVelocities();
 
@@ -97,7 +100,7 @@ namespace maxwellBoltzmann
 
         simulationBox.deFlattenVelocities(velocities);
 #else
-        std::ranges::for_each(simulationBox.getAtoms(), generateVelocities);
+        std::ranges::for_each(simulationBox.get_atoms(), generateVelocities);
 #endif
 
         kinetics::ResetKinetics::resetMomentum(

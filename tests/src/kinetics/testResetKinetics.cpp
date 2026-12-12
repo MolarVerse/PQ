@@ -73,7 +73,7 @@ namespace
         box->addAtom(atom1);
         box->addAtom(atom2);
         box->addAtom(atom3);
-        box->setTotalMass(3.0 * g_per_mol);
+        box->set_totalMass(3.0 * g_per_mol);
         box->calculateDegreesOfFreedom();
 
         return box;
@@ -86,7 +86,7 @@ namespace
     std::vector<Vel3D> velocitiesOf(molsys::SimulationBox &simulationBox)
     {
         std::vector<Vel3D> velocities;
-        for (const auto &atom : simulationBox.getAtoms())
+        for (const auto &atom : simulationBox.get_atoms())
             velocities.push_back(atom->getVelocity());
         return velocities;
     }
@@ -94,7 +94,7 @@ namespace
     std::vector<Pos3D> positionsOf(molsys::SimulationBox &simulationBox)
     {
         std::vector<Pos3D> positions;
-        for (const auto &atom : simulationBox.getAtoms())
+        for (const auto &atom : simulationBox.get_atoms())
             positions.push_back(atom->getPosition());
         return positions;
     }
@@ -195,9 +195,9 @@ namespace
         const std::vector<double> masses = {1.0, 2.0, 4.0};
 
         for (size_t i = 0; i < masses.size(); ++i)
-            simulationBox.getAtoms()[i]->setMass(masses[i] * g_per_mol);
+            simulationBox.get_atoms()[i]->setMass(masses[i] * g_per_mol);
 
-        simulationBox.setTotalMass(7.0 * g_per_mol);
+        simulationBox.set_totalMass(7.0 * g_per_mol);
     }
 
     ResetKineticsSettings makeSettings(
@@ -272,7 +272,7 @@ TEST(TestResetKinetics, resetTemperatureScalesFiniteTemperatureToZero)
         data.get_temperature().quantity_from_zero().numerical_value_in(K),
         0.0
     );
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
     {
         EXPECT_EQ(
             atom->getVelocity(),
@@ -287,7 +287,7 @@ TEST(TestResetKinetics, rejectsZeroTargetFromZeroTemperature)
 {
     auto *box = makeBox();
 
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
         atom->setVelocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
 
     EXPECT_THROW_MSG(
@@ -307,7 +307,7 @@ TEST(TestResetKinetics, rejectsPositiveTargetFromZeroTemperature)
 {
     auto *box = makeBox();
 
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
         atom->setVelocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
 
     EXPECT_THROW_MSG(
@@ -332,13 +332,13 @@ TEST(TestResetKinetics, resetMomentumZerosTotalLinearMomentum)
     // be the current total p = sum m_i v_i (reset() takes it from
     // data.getMomentum()).
     Momentum3D totalP = Momentum::zero();
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
         totalP += atom->getMass() * atom->getVelocity();
 
     kinetics::ResetKinetics::resetMomentum(*box, totalP);
 
     Momentum3D totalPAfter = Momentum::zero();
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
         totalPAfter += atom->getMass() * atom->getVelocity();
 
     EXPECT_NEAR(
@@ -369,7 +369,7 @@ TEST(TestResetKinetics, resetAngularMomentumLeavesVelocitiesFinite)
         AngularMomentum3D{AngularMomentum::zero()}
     );
 
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
     {
         for (size_t i = 0; i < 3; ++i)
         {
@@ -389,12 +389,12 @@ TEST(TestResetKinetics, resetForcesZerosForcesEachStep)
     kinetics::ResetKinetics reset{settings};
 
     // Seed atom forces with non-zero values.
-    for (auto &atom : box->getAtoms())
+    for (auto &atom : box->get_atoms())
         atom->setForce(linalg::Vec3D(1.0, 2.0, 3.0) * kcal_per_mol / angstrom);
 
     reset.resetForces(0U, *box);
 
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
     {
         for (size_t i = 0; i < 3; ++i)
         {
@@ -597,7 +597,7 @@ TEST(TestResetKinetics, resetTemperatureThrowsBeforeModifyingVelocities)
 TEST(TestResetKinetics, resetTemperatureOfColdBoxWithNonZeroArgumentStaysCold)
 {
     auto *box = makeBox();
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
         atom->setVelocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
 
     EXPECT_NO_THROW(
@@ -608,7 +608,7 @@ TEST(TestResetKinetics, resetTemperatureOfColdBoxWithNonZeroArgumentStaysCold)
         )
     );
 
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
     {
         EXPECT_EQ(
             atom->getVelocity(),
@@ -735,12 +735,12 @@ TEST(TestResetKinetics, resetMomentumRemovesPureTranslationCompletely)
 {
     auto *box = makeBox();
 
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
         atom->setVelocity(linalg::Vec3D(0.3, -0.7, 1.1) * angstrom / s);
 
     kinetics::ResetKinetics::resetMomentum(*box, box->calculateMomentum());
 
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
     {
         EXPECT_VECTOR_NEAR(
             atom->getVelocity().numerical_value_in(angstrom / s),
@@ -884,9 +884,9 @@ TEST(TestResetKinetics, resetAngularMomentumRemovesRigidRotationCompletely)
     // pure rigid rotation about the centre of mass: v_i = omega x (r_i - R)
     const linalg::Vector3D<mstd::quantity<one / s>> omega =
         linalg::Vec3D(0.1, 0.2, -0.3) / s;
-    const auto centerOfMass = box->getCenterOfMass();
+    const auto centerOfMass = box->get_centerOfMass();
 
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
     {
         atom->setVelocity(cross(omega, atom->getPosition() - centerOfMass));
     }
@@ -904,7 +904,7 @@ TEST(TestResetKinetics, resetAngularMomentumRemovesRigidRotationCompletely)
         angularMomentumOf(*box)
     );
 
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
     {
         EXPECT_VECTOR_NEAR(
             atom->getVelocity().numerical_value_in(angstrom / s),
@@ -920,7 +920,7 @@ TEST(TestResetKinetics, resetAngularMomentumLeavesPureTranslationUntouched)
 {
     auto *box = makeBox();
 
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
         atom->setVelocity(linalg::Vec3D(0.3, -0.7, 1.1) * angstrom / s);
 
     const auto before = velocitiesOf(*box);
@@ -948,7 +948,7 @@ TEST(TestResetKinetics, resetAngularMomentumRefreshesCentreOfMass)
 
     // positions (0,0,0), (1,0,0), (0,1,0), equal masses
     EXPECT_VECTOR_NEAR(
-        box->getCenterOfMass().numerical_value_in(angstrom),
+        box->get_centerOfMass().numerical_value_in(angstrom),
         linalg::Vec3D(1.0 / 3.0, 1.0 / 3.0, 0.0),
         1e-12
     );
@@ -1470,7 +1470,7 @@ TEST(TestResetKinetics, resetThrowsForZeroTemperatureInDataWhenScheduled)
 TEST(TestResetKinetics, resetOfMomentumAndAngularDoesNotNeedTemperature)
 {
     auto *box = makeBox();
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
         atom->setVelocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
 
     auto data = makeData(*box);
@@ -1484,7 +1484,7 @@ TEST(TestResetKinetics, resetOfMomentumAndAngularDoesNotNeedTemperature)
 
     EXPECT_NO_THROW(reset.reset(7U, data, *box, toTemperature(300.0)));
 
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
     {
         EXPECT_EQ(
             atom->getVelocity(),
@@ -1526,7 +1526,7 @@ TEST(TestResetKinetics, resetDoesNotCarryStateBetweenCalls)
 
     // first call with a very different system
     auto *boxA = makeBox();
-    for (const auto &atom : boxA->getAtoms()) atom->scaleVelocity(5.0);
+    for (const auto &atom : boxA->get_atoms()) atom->scaleVelocity(5.0);
     auto dataA = makeData(*boxA);
     reused.reset(7U, dataA, *boxA, toTemperature(300.0));
 
@@ -1560,13 +1560,13 @@ TEST(TestResetKinetics, resetForcesRespectsStepFrequency)
     const auto settings = makeSettings(0U, 0U, 0U, 0U, 0U, 0U, 3U, 100U);
     const kinetics::ResetKinetics reset{settings};
 
-    for (auto &atom : box->getAtoms())
+    for (auto &atom : box->get_atoms())
         atom->setForce(linalg::Vec3D(1.0, 2.0, 3.0) * kcal_per_mol / angstrom);
 
     // step 1 and 2 are not multiples of 3
     reset.resetForces(1U, *box);
     reset.resetForces(2U, *box);
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
     {
         EXPECT_EQ(
             atom->getForce(),
@@ -1575,7 +1575,7 @@ TEST(TestResetKinetics, resetForcesRespectsStepFrequency)
     }
 
     reset.resetForces(3U, *box);
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
     {
         EXPECT_VECTOR_NEAR(
             atom->getForce().numerical_value_in(kcal_per_mol / angstrom),
@@ -1730,7 +1730,7 @@ TEST(TestResetKinetics, momentumDriftSilentBelowThreshold)
 {
     auto *box = makeBox();
     kinetics::ResetKinetics::resetMomentum(*box, box->calculateMomentum());
-    box->getAtoms()[0]->addVelocity(
+    box->get_atoms()[0]->addVelocity(
         linalg::Vec3D(1.0e-4, 0.0, 0.0) * angstrom / s
     );
     auto data = makeData(*box);

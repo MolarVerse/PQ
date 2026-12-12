@@ -378,7 +378,7 @@ TEST_F(TestAngleCV, applyBiasForceEqualsTheNumericalGradient)
 
     for (const auto &geometry : geometries)
     {
-        _simulationBox.getAtoms().clear();
+        _simulationBox.get_atoms().clear();
         auto *vertex = _addAtom(geometry[0]);
         auto *arm2   = _addAtom(geometry[1]);
         auto *arm3   = _addAtom(geometry[2]);

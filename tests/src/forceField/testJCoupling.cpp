@@ -158,7 +158,10 @@ TEST(TestJCouplingForceField, settersAndGetters)
             &molecule
 
         },
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         42
     );
 
@@ -189,7 +192,10 @@ TEST(TestJCouplingForceField, symmetryFlagsDefaultTrue)
             &molecule,
             &molecule
         },
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         0
     );
 

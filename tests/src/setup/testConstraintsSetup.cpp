@@ -91,13 +91,13 @@ namespace
     )
     {
         auto &simBox   = engine.get_simulationBox();
-        auto &molecule = simBox.getMolecules().back();
+        auto &molecule = simBox.get_molecules().back();
 
         const constraints::BondConstraint bondConstraint(
             &molecule,
             &molecule,
-            AtomIndex{0},
-            AtomIndex{1},
+            MolecularAtomIndex{0},
+            MolecularAtomIndex{1},
             bondLength
         );
 
@@ -157,7 +157,7 @@ TEST_F(TestSetup, constraintsSetupComputesRefBondLengthsForShake)
     addBondConstraintToLastMolecule(*_engine, 1.0 * angstrom);
 
     auto &simBox = _engine->get_simulationBox();
-    simBox.setDegreesOfFreedom(10);
+    simBox.set_degreesOfFreedom(10);
 
     setup::ConstraintsSetup constraintsSetup(*_engine);
     EXPECT_NO_THROW(constraintsSetup.setup());
@@ -186,7 +186,7 @@ TEST_F(TestSetup, constraintsSetupRunsMShakeAndReducesDegreesOfFreedom)
     setupMShakeMoleculeType(*_engine);
 
     auto &simBox = _engine->get_simulationBox();
-    simBox.setDegreesOfFreedom(10);
+    simBox.set_degreesOfFreedom(10);
 
     setup::ConstraintsSetup constraintsSetup(*_engine);
     EXPECT_NO_THROW(constraintsSetup.setup());
@@ -206,7 +206,7 @@ TEST_F(TestSetup, constraintsSetupRunsMShakeAndReducesDegreesOfFreedom)
 TEST_F(TestSetup, constraintsSetupNoOpWhenNoConstraintsActive)
 {
     auto &simBox = _engine->get_simulationBox();
-    simBox.setDegreesOfFreedom(10);
+    simBox.set_degreesOfFreedom(10);
 
     setup::ConstraintsSetup constraintsSetup(*_engine);
     EXPECT_NO_THROW(constraintsSetup.setup());
@@ -225,7 +225,7 @@ TEST_F(TestSetup, constraintsSetupNoOpWhenNoConstraintsActive)
 TEST_F(TestSetup, setupConstraintsWrapperSkipsWhenInactive)
 {
     auto &simBox = _engine->get_simulationBox();
-    simBox.setDegreesOfFreedom(5);
+    simBox.set_degreesOfFreedom(5);
 
     EXPECT_NO_THROW(setup::setupConstraints(*_engine));
 
@@ -248,7 +248,7 @@ TEST_F(TestSetup, setupConstraintsWrapperRunsWhenShakeActive)
     addBondConstraintToLastMolecule(*_engine, 1.0 * angstrom);
 
     auto &simBox = _engine->get_simulationBox();
-    simBox.setDegreesOfFreedom(10);
+    simBox.set_degreesOfFreedom(10);
 
     EXPECT_NO_THROW(setup::setupConstraints(*_engine));
 

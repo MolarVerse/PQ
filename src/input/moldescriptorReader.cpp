@@ -124,13 +124,13 @@ namespace input::molDescriptor
 
                 if ("water_type" == molStr)
                 {
-                    simulationBox.setWaterType(
+                    simulationBox.set_waterType(
                         MolType{utilities::stringToULL(lineElements[1])}
                     );
                 }
                 else if ("ammonia_type" == molStr)
                 {
-                    simulationBox.setAmmoniaType(
+                    simulationBox.set_ammoniaType(
                         MolType{utilities::stringToULL(lineElements[1])}
                     );
                 }
@@ -400,7 +400,7 @@ namespace input::molDescriptor
     {
         const size_t numberOfAtoms = molecule.getNumberOfAtoms();
 
-        for (AtomIndex i{0}; i.get() < numberOfAtoms; ++i)
+        for (MolecularAtomIndex i{0}; i.get() < numberOfAtoms; ++i)
         {
             const auto externalAtomType = molecule.getExternalAtomType(i);
             molecule.addExternalToInternalAtomTypeElement(
@@ -409,7 +409,7 @@ namespace input::molDescriptor
             );
         }
 
-        for (AtomIndex i{0}; i.get() < numberOfAtoms; ++i)
+        for (MolecularAtomIndex i{0}; i.get() < numberOfAtoms; ++i)
         {
             const auto externalAtomType = molecule.getExternalAtomType(i);
             molecule.addAtomType(molecule.getInternalAtomType(externalAtomType)

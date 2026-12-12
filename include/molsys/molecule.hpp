@@ -126,46 +126,56 @@ namespace molsys
          *****************************************/
 
         void addAtom(const std::shared_ptr<Atom> &atom);
-        void addAtomPosition(AtomIndex index, const Pos3D &position);
-        void addAtomVelocity(AtomIndex index, const Vel3D &velocity);
-        void addAtomForce(AtomIndex index, const Force3D &force);
-        void addAtomShiftForce(AtomIndex index, const ShiftForce3D &shiftForce);
+        void addAtomPosition(MolecularAtomIndex index, const Pos3D &position);
+        void addAtomVelocity(MolecularAtomIndex index, const Vel3D &velocity);
+        void addAtomForce(MolecularAtomIndex index, const Force3D &force);
+        void addAtomShiftForce(
+            MolecularAtomIndex  index,
+            const ShiftForce3D &shiftForce
+        );
 
         /*****************************************
          * standard setter methods for atom data *
          ****************************************/
 
-        void setAtomPosition(AtomIndex index, const Pos3D &position);
-        void setAtomVelocity(AtomIndex index, const Vel3D &velocity);
-        void setAtomForce(AtomIndex index, const Force3D &force);
-        void setAtomShiftForce(AtomIndex index, const ShiftForce3D &shiftForce);
+        void setAtomPosition(MolecularAtomIndex index, const Pos3D &position);
+        void setAtomVelocity(MolecularAtomIndex index, const Vel3D &velocity);
+        void setAtomForce(MolecularAtomIndex index, const Force3D &force);
+        void setAtomShiftForce(
+            MolecularAtomIndex  index,
+            const ShiftForce3D &shiftForce
+        );
 
         /****************************************
          * standard getters for atom properties *
          *****************************************/
 
         [[nodiscard]]
-        const Pos3D &getAtomPosition(AtomIndex index) const;
+        const Pos3D &getAtomPosition(MolecularAtomIndex index) const;
 
         [[nodiscard]]
         std::vector<Pos3D> getAtomPositions() const;
 
         [[nodiscard]]
-        const Vel3D &getAtomVelocity(AtomIndex index) const;
+        const Vel3D &getAtomVelocity(MolecularAtomIndex index) const;
 
         [[nodiscard]]
-        const Force3D &getAtomForce(AtomIndex index) const;
+        const Force3D &getAtomForce(MolecularAtomIndex index) const;
 
         [[nodiscard]]
-        const ShiftForce3D &getAtomShiftForce(AtomIndex index) const;
+        const ShiftForce3D &getAtomShiftForce(MolecularAtomIndex index) const;
 
-        [[nodiscard]] AtomNumber    getAtomicNumber(AtomIndex index) const;
-        [[nodiscard]] const Mass   &getAtomMass(AtomIndex index) const;
-        [[nodiscard]] const Charge &getPartialCharge(AtomIndex index) const;
-        [[nodiscard]] AtomType      getAtomType(AtomIndex index) const;
-        [[nodiscard]] std::string   getAtomName(AtomIndex index) const;
+        [[nodiscard]] AtomNumber getAtomicNumber(
+            MolecularAtomIndex index
+        ) const;
+        [[nodiscard]] const Mass   &getAtomMass(MolecularAtomIndex index) const;
+        [[nodiscard]] const Charge &getPartialCharge(
+            MolecularAtomIndex index
+        ) const;
+        [[nodiscard]] AtomType    getAtomType(MolecularAtomIndex index) const;
+        [[nodiscard]] std::string getAtomName(MolecularAtomIndex index) const;
         [[nodiscard]]
-        VdwType getInternalGlobalVDWType(AtomIndex index) const;
+        VdwType getInternalGlobalVDWType(MolecularAtomIndex index) const;
 
         /***************************
          * standard getter methods *
@@ -182,7 +192,7 @@ namespace molsys
         [[nodiscard]] HybridZone   getHybridZone() const;
         [[nodiscard]] bool         isActive() const;
 
-        [[nodiscard]] Atom &getAtom(AtomIndex index);
+        [[nodiscard]] Atom &getAtom(MolecularAtomIndex index);
         [[nodiscard]] std::vector<std::shared_ptr<Atom>>       &getAtoms();
         [[nodiscard]] const std::vector<std::shared_ptr<Atom>> &getAtoms(
         ) const;

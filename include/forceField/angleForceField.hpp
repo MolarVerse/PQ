@@ -69,7 +69,7 @@ namespace ff
        public:
         AngleForceField(
             const std::vector<molsys::Molecule *> &molecules,
-            const std::vector<AtomIndex>          &atomIndices,
+            const std::vector<MolecularAtomIndex> &atomIndices,
             AngleId                                type
         );
 

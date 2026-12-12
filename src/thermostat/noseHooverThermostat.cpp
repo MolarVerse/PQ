@@ -124,7 +124,7 @@ namespace thermostat
         auto applyNoseHoover = [factor](auto &atom)
         { atom->addForce(-factor * atom->getVelocity() * atom->getMass()); };
 
-        std::ranges::for_each(simulationBox.getAtoms(), applyNoseHoover);
+        std::ranges::for_each(simulationBox.get_atoms(), applyNoseHoover);
     }
 
     /**

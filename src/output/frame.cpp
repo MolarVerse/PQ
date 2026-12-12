@@ -41,11 +41,11 @@ namespace out
      * @param simulationBox
      */
     Frame::Frame(const molsys::SimulationBox &simulationBox)
-        : box(simulationBox.getBox().clone())
+        : box(simulationBox.get_box()->clone())
     {
         atoms.reserve(simulationBox.getNumberOfAtoms());
 
-        for (const auto &molecule : simulationBox.getMolecules())
+        for (const auto &molecule : simulationBox.get_molecules())
         {
             const auto &moleculeAtoms = molecule.getAtoms();
 

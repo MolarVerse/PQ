@@ -91,7 +91,7 @@ namespace intraNonBonded
             );
         };
 
-        std::ranges::for_each(simulationBox.getMolecules(), fillSingleMap);
+        std::ranges::for_each(simulationBox.get_molecules(), fillSingleMap);
     }
 
     /**

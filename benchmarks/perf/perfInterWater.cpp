@@ -78,7 +78,7 @@ int main()
         {30.0 * angstrom, 30.0 * angstrom, 30.0 * angstrom}
     };
     simBox.setBox(orthoBox, false);
-    simBox.setWaterType(WATER_TYPE);
+    simBox.set_waterType(WATER_TYPE);
 
     molsys::MoleculeType waterType;
     waterType.setMoltype(WATER_TYPE);

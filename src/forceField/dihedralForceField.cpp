@@ -43,7 +43,7 @@ namespace ff
      */
     DihedralForceField::DihedralForceField(
         const std::vector<molsys::Molecule *> &molecules,
-        const std::vector<AtomIndex>          &atomIndices,
+        const std::vector<MolecularAtomIndex> &atomIndices,
         DihedralId                             type
     )
         : Dihedral(molecules, atomIndices), _type(type)

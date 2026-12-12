@@ -280,8 +280,9 @@ namespace input::intraNonBondedReader
                 }
 
                 partners[refAtomIdx].push_back({
-                    .atomIndex =
-                        AtomIndex{static_cast<size_t>(absAtomNumber - 1)},
+                    .atomIndex  = MolecularAtomIndex{static_cast<size_t>(
+                        absAtomNumber - 1
+                    )},
                     .isScaled14 = atomNumber < 0,
                 });
             };

@@ -51,7 +51,7 @@ namespace opt
         molsys::SimulationBox& simulationBox
     )
     {
-        const auto& atoms = simulationBox.getAtoms();
+        const auto& atoms = simulationBox.get_atoms();
 
         // we need here this special handling as the learning rate dimension
         // differs depending on the type of optimizer

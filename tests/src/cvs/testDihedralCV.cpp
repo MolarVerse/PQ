@@ -124,7 +124,7 @@ class TestDihedralCV : public TestCV
 
 void TestDihedralCV::_place(const Geometry &geometry)
 {
-    _simulationBox.getAtoms().clear();
+    _simulationBox.get_atoms().clear();
     for (std::size_t index = 0; index < 4; ++index)
     {
         _atoms.at(index) = _addAtom(geometry.at(index));

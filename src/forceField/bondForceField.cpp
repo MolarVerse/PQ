@@ -45,11 +45,11 @@ namespace ff
      * @param type
      */
     BondForceField::BondForceField(
-        molsys::Molecule *molecule1,
-        molsys::Molecule *molecule2,
-        AtomIndex         atomIndex1,
-        AtomIndex         atomIndex2,
-        BondId            type
+        molsys::Molecule  *molecule1,
+        molsys::Molecule  *molecule2,
+        MolecularAtomIndex atomIndex1,
+        MolecularAtomIndex atomIndex2,
+        BondId             type
     )
         : Bond(molecule1, molecule2, atomIndex1, atomIndex2), _type(type)
     {

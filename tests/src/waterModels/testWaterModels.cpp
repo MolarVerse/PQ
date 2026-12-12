@@ -164,7 +164,7 @@ namespace
             {20.0 * angstrom, 20.0 * angstrom, 20.0 * angstrom}
         };
         simBox.setBox(orthoBox, false);
-        simBox.setWaterType(kWaterType);
+        simBox.set_waterType(kWaterType);
         addWater(
             simBox,
             linalg::Vec3D{0.0, 0.0, 0.0} * angstrom,
@@ -185,10 +185,10 @@ namespace
 
         model.calculate(simBox, data);
 
-        const auto mol        = simBox.getMolecule(0);
-        const auto totalForce = mol.getAtomForce(AtomIndex{0}) +
-                                mol.getAtomForce(AtomIndex{1}) +
-                                mol.getAtomForce(AtomIndex{2});
+        const auto mol        = simBox.get_molecules(MoleculeIndex{0});
+        const auto totalForce = mol.getAtomForce(MolecularAtomIndex{0}) +
+                                mol.getAtomForce(MolecularAtomIndex{1}) +
+                                mol.getAtomForce(MolecularAtomIndex{2});
 
         EXPECT_NEAR(
             totalForce[0].numerical_value_in(kcal_per_mol / angstrom),
@@ -225,13 +225,13 @@ namespace
 
         model.calculate(simBox, data);
 
-        const auto mol     = simBox.getMolecule(0);
+        const auto mol     = simBox.get_molecules(MoleculeIndex{0});
         Force3D    total   = Force3D::zero();
         Force      biggest = 1.0 * kcal_per_mol / angstrom;
 
         for (std::size_t atom = 0; atom < 3; ++atom)
         {
-            const auto &force = mol.getAtomForce(AtomIndex{atom});
+            const auto &force = mol.getAtomForce(MolecularAtomIndex{atom});
             for (std::size_t axis = 0; axis < 3; ++axis)
             {
                 EXPECT_TRUE(isfinite(force[axis]))
@@ -448,7 +448,7 @@ namespace
             {15.0 * angstrom, 15.0 * angstrom, 15.0 * angstrom}
         };
         simBox.setBox(orthoBox, false);
-        simBox.setWaterType(kWaterType);
+        simBox.set_waterType(kWaterType);
 
         addWater(
             simBox,
@@ -541,7 +541,7 @@ namespace
 
     void resetForces(molsys::SimulationBox &simulationBox)
     {
-        for (auto &molecule : simulationBox.getMolecules())
+        for (auto &molecule : simulationBox.get_molecules())
             molecule.setAtomForcesToZero();
     }
 
@@ -794,7 +794,7 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
         atom2,
         coulomb,
         kCutoff * kCutoff,
-        simBox.getBox(),
+        *simBox.get_box(),
         nonCoulomb,
         coulombEnergy,
         nonCoulombEnergy
@@ -814,7 +814,7 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
             atom2,
             coulomb,
             kCutoff * kCutoff,
-            simBox.getBox(),
+            *simBox.get_box(),
             coulombEnergy
         );
     EXPECT_NE(coulombEnergy, EnergyPerMol::zero());
@@ -836,7 +836,7 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
             atom2,
             coulomb,
             kCutoff * kCutoff,
-            simBox.getBox(),
+            *simBox.get_box(),
             nonCoulomb,
             coulombEnergy,
             nonCoulombEnergy
@@ -1149,7 +1149,7 @@ namespace
         molsys::SimulationBox   simBox;
         molsys::OrthorhombicBox orthoBox{{length, length, length}};
         simBox.setBox(orthoBox, false);
-        simBox.setWaterType(kWaterType);
+        simBox.set_waterType(kWaterType);
 
         const std::array zones = {
             molsys::HybridZone::CORE,
@@ -1208,7 +1208,7 @@ namespace
     {
         auto forces = std::vector<Force3D>();
 
-        for (const auto &molecule : simulationBox.getMolecules())
+        for (const auto &molecule : simulationBox.get_molecules())
         {
             for (const auto &atom : molecule.getAtoms())
             {
@@ -1765,7 +1765,7 @@ TEST(SimulationBoxViews, ConstAndMutableWaterViewsFilterCorrectly)
         {15.0 * angstrom, 15.0 * angstrom, 15.0 * angstrom}
     };
     simBox.setBox(orthoBox, false);
-    simBox.setWaterType(kWaterType);
+    simBox.set_waterType(kWaterType);
     addWater(
         simBox,
         linalg::Vec3D{-2.0, 0.0, 0.0} * angstrom,
@@ -1826,7 +1826,9 @@ TEST(SimulationBoxViews, ConstAndMutableWaterViewsFilterCorrectly)
     for ([[maybe_unused]] const auto &molecule : waterView) ++water;
     EXPECT_EQ(water, 1);
     EXPECT_EQ(
-        simBox.getMolecule(0).getAtom(AtomIndex{0}).getAtomicNumber(),
+        simBox.get_molecules(MoleculeIndex{0})
+            .getAtom(MolecularAtomIndex{0})
+            .getAtomicNumber(),
         AtomNumber{8}
     );
 }

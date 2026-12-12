@@ -82,15 +82,16 @@ namespace manostat
         // wraps every position into the resized box.
         auto reconstructMolecule = [&simulationBox](auto &molecule)
         {
-            molecule.reconstructAtomsAroundCenterOfMass(simulationBox.getBox());
+            molecule.reconstructAtomsAroundCenterOfMass(*simulationBox.get_box()
+            );
         };
 
         std::ranges::for_each(
-            simulationBox.getMolecules(),
+            simulationBox.get_molecules(),
             reconstructMolecule
         );
 
-        const auto &box        = simulationBox.getBox();
+        const auto &box        = *simulationBox.get_box();
         const auto  muSimSpace = _toSimSpaceScaling(mu, box);
         const auto  invMuSim   = inverse(muSimSpace);
 
@@ -109,8 +110,8 @@ namespace manostat
         auto scaleVelocities = [&invMuSim](auto &molecule)
         { molecule.scaleVelocity(invMuSim); };
 
-        std::ranges::for_each(simulationBox.getMolecules(), scalePositions);
-        std::ranges::for_each(simulationBox.getMolecules(), scaleVelocities);
+        std::ranges::for_each(simulationBox.get_molecules(), scalePositions);
+        std::ranges::for_each(simulationBox.get_molecules(), scaleVelocities);
 
         physicalData.calculateKinetics(simulationBox);
         physicalData.calculateTemperature(simulationBox);

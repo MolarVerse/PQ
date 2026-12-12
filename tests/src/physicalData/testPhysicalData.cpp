@@ -117,21 +117,21 @@ TEST_F(TestPhysicalData, calculateKinetics)
 {
     _physicalData->calculateKinetics(*_simulationBox);
 
-    const auto mol1 = _simulationBox->getMolecule(0);
-    const auto velocity_mol1_atom1 =
-        mol1.getAtomVelocity(AtomIndex{0}).numerical_value_in(angstrom / s);
-    const auto velocity_mol1_atom2 =
-        mol1.getAtomVelocity(AtomIndex{1}).numerical_value_in(angstrom / s);
+    const auto mol1 = _simulationBox->get_molecules(MoleculeIndex{0});
+    const auto velocity_mol1_atom1 = mol1.getAtomVelocity(MolecularAtomIndex{0})
+                                         .numerical_value_in(angstrom / s);
+    const auto velocity_mol1_atom2 = mol1.getAtomVelocity(MolecularAtomIndex{1})
+                                         .numerical_value_in(angstrom / s);
     const auto mass_mol1_atom1 =
-        mol1.getAtomMass(AtomIndex{0}).numerical_value_in(g_per_mol);
+        mol1.getAtomMass(MolecularAtomIndex{0}).numerical_value_in(g_per_mol);
     const auto mass_mol1_atom2 =
-        mol1.getAtomMass(AtomIndex{1}).numerical_value_in(g_per_mol);
+        mol1.getAtomMass(MolecularAtomIndex{1}).numerical_value_in(g_per_mol);
 
-    const auto mol2 = _simulationBox->getMolecule(1);
-    const auto velocity_mol2_atom1 =
-        mol2.getAtomVelocity(AtomIndex{0}).numerical_value_in(angstrom / s);
+    const auto mol2 = _simulationBox->get_molecules(MoleculeIndex{1});
+    const auto velocity_mol2_atom1 = mol2.getAtomVelocity(MolecularAtomIndex{0})
+                                         .numerical_value_in(angstrom / s);
     const auto mass_mol2_atom1 =
-        mol2.getAtomMass(AtomIndex{0}).numerical_value_in(g_per_mol);
+        mol2.getAtomMass(MolecularAtomIndex{0}).numerical_value_in(g_per_mol);
 
     const auto momentumVector = velocity_mol1_atom1 * mass_mol1_atom1 +
                                 velocity_mol1_atom2 * mass_mol1_atom2 +
@@ -182,21 +182,21 @@ TEST_F(TestPhysicalData, calculateTemperature)
 {
     _physicalData->calculateTemperature(*_simulationBox);
 
-    const auto mol1 = _simulationBox->getMolecule(0);
-    const auto velocity_mol1_atom1 =
-        mol1.getAtomVelocity(AtomIndex{0}).numerical_value_in(angstrom / s);
-    const auto velocity_mol1_atom2 =
-        mol1.getAtomVelocity(AtomIndex{1}).numerical_value_in(angstrom / s);
+    const auto mol1 = _simulationBox->get_molecules(MoleculeIndex{0});
+    const auto velocity_mol1_atom1 = mol1.getAtomVelocity(MolecularAtomIndex{0})
+                                         .numerical_value_in(angstrom / s);
+    const auto velocity_mol1_atom2 = mol1.getAtomVelocity(MolecularAtomIndex{1})
+                                         .numerical_value_in(angstrom / s);
     const auto mass_mol1_atom1 =
-        mol1.getAtomMass(AtomIndex{0}).numerical_value_in(g_per_mol);
+        mol1.getAtomMass(MolecularAtomIndex{0}).numerical_value_in(g_per_mol);
     const auto mass_mol1_atom2 =
-        mol1.getAtomMass(AtomIndex{1}).numerical_value_in(g_per_mol);
+        mol1.getAtomMass(MolecularAtomIndex{1}).numerical_value_in(g_per_mol);
 
-    const auto mol2 = _simulationBox->getMolecule(1);
-    const auto velocity_mol2_atom1 =
-        mol2.getAtomVelocity(AtomIndex{0}).numerical_value_in(angstrom / s);
+    const auto mol2 = _simulationBox->get_molecules(MoleculeIndex{1});
+    const auto velocity_mol2_atom1 = mol2.getAtomVelocity(MolecularAtomIndex{0})
+                                         .numerical_value_in(angstrom / s);
     const auto mass_mol2_atom1 =
-        mol2.getAtomMass(AtomIndex{0}).numerical_value_in(g_per_mol);
+        mol2.getAtomMass(MolecularAtomIndex{0}).numerical_value_in(g_per_mol);
 
     const auto kineticEnergyAtomicVector =
         mass_mol1_atom1 * velocity_mol1_atom1 * velocity_mol1_atom1 +

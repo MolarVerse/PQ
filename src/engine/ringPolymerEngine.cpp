@@ -225,10 +225,10 @@ namespace engine
             auto &bead1 = _ringPolymerBeads[i];
             auto &bead2 = _ringPolymerBeads[(i + 1) % nBeads];
 
-            for (size_t j = 0; j < nAtoms; ++j)
+            for (GlobalAtomIndex j{0}; j < nAtoms; ++j)
             {
-                auto &atom1 = bead1.getAtom(j);
-                auto &atom2 = bead2.getAtom(j);
+                auto &atom1 = bead1.get_atoms(j);
+                auto &atom2 = bead2.get_atoms(j);
 
                 const auto deltaPos = atom2.getPosition() - atom1.getPosition();
 
@@ -256,7 +256,7 @@ namespace engine
         const auto numberOfBeads = _ringPolymerBeads.size();
 
         std::ranges::for_each(
-            get_simulationBox().getAtoms(),
+            get_simulationBox().get_atoms(),
             [](auto &atom)
             {
                 atom->setPosition(Pos3D::zero());
@@ -267,18 +267,18 @@ namespace engine
 
         auto addCoordinates = [this, numberOfBeads](auto &bead)
         {
-            for (size_t i = 0; i < bead.getNumberOfAtoms(); ++i)
+            for (GlobalAtomIndex i{0}; i < bead.getNumberOfAtoms(); ++i)
             {
-                auto      &atom   = bead.getAtom(i);
+                auto      &atom   = bead.get_atoms(i);
                 const auto nBeads = static_cast<double>(numberOfBeads);
 
                 const auto pos   = atom.getPosition() / nBeads;
                 const auto vel   = atom.getVelocity() / nBeads;
                 const auto force = atom.getForce() / nBeads;
 
-                get_simulationBox().getAtom(i).addPosition(pos);
-                get_simulationBox().getAtom(i).addVelocity(vel);
-                get_simulationBox().getAtom(i).addForce(force);
+                get_simulationBox().get_atoms(i).addPosition(pos);
+                get_simulationBox().get_atoms(i).addVelocity(vel);
+                get_simulationBox().get_atoms(i).addForce(force);
             }
         };
 

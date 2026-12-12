@@ -54,8 +54,8 @@ namespace ff
         physicalData::PhysicalData  &physicalData,
         const molsys::Molecule      *molecule_i,
         const molsys::Molecule      *molecule_j,
-        AtomIndex                    atomIndex1,
-        AtomIndex                    atomIndex2,
+        MolecularAtomIndex           atomIndex1,
+        MolecularAtomIndex           atomIndex2,
         const Distance              &distance,
         double                       scale14Coulomb,
         double                       scale14VDW

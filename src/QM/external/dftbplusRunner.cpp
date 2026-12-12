@@ -95,7 +95,7 @@ namespace QM
         if (_getPeriodicity() != molsys::Periodicity::NON_PERIODIC)
         {
             const auto boxMatrix =
-                simulationBox.getBox().getBoxMatrix(_getPeriodicity());
+                simulationBox.get_box()->getBoxMatrix(_getPeriodicity());
 
             // coordinate origin
             coordsFile << std::format(

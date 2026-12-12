@@ -43,19 +43,19 @@ TEST_F(TestIntegrator, integrateVelocities)
 {
     const auto timeStep = 0.1 * fs;
     integrator::Integrator::integrateVelocities(
-        _box->getAtoms()[0].get(),
+        _box->get_atoms()[0].get(),
         timeStep
     );
     EXPECT_EQ(
-        _molecule1->getAtomVelocity(AtomIndex{0}),
+        _molecule1->getAtomVelocity(MolecularAtomIndex{0}),
         linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s
     );
     integrator::Integrator::integrateVelocities(
-        _box->getAtoms()[1].get(),
+        _box->get_atoms()[1].get(),
         timeStep
     );
 
-    const auto vel = _molecule1->getAtomVelocity(AtomIndex{1});
+    const auto vel = _molecule1->getAtomVelocity(MolecularAtomIndex{1});
     EXPECT_DOUBLE_EQ(
         vel[0].numerical_value_in(angstrom / s),
         1.0 + (0.1 * 0.5 * velocityVerletFactor)
@@ -78,20 +78,20 @@ TEST_F(TestIntegrator, integratePositions)
 {
     const auto timeStep = 0.1 * fs;
     integrator::Integrator::integratePositions(
-        _box->getAtoms()[0].get(),
+        _box->get_atoms()[0].get(),
         *_box,
         timeStep
     );
     EXPECT_EQ(
-        _molecule1->getAtomPosition(AtomIndex{0}),
+        _molecule1->getAtomPosition(MolecularAtomIndex{0}),
         linalg::Vec3D(0.0, 0.0, 0.0) * angstrom
     );
     integrator::Integrator::integratePositions(
-        _box->getAtoms()[1].get(),
+        _box->get_atoms()[1].get(),
         *_box,
         timeStep
     );
-    const auto pos = _molecule1->getAtomPosition(AtomIndex{1});
+    const auto pos = _molecule1->getAtomPosition(MolecularAtomIndex{1});
     EXPECT_DOUBLE_EQ(
         pos[0].numerical_value_in(angstrom),
         1.0 + (0.1 * (1.0 * fs).numerical_value_in(s))
@@ -116,26 +116,28 @@ TEST_F(TestIntegrator, firstStep)
 
     _integrator->firstStep(*_box, timeStep);
 
-    const auto molecule = _box->getMolecules()[0];
+    const auto molecule = _box->get_molecules()[0];
     EXPECT_EQ(
-        molecule.getAtomVelocity(AtomIndex{0}),
+        molecule.getAtomVelocity(MolecularAtomIndex{0}),
         linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s
     );
 
     auto velocities = linalg::Vec3D(1.0, 2.0, 3.0);
     velocities += 0.1 * linalg::Vec3D(0.5, 1.5, 2.5) * velocityVerletFactor;
 
-    const auto vel = molecule.getAtomVelocity(AtomIndex{1});
+    const auto vel = molecule.getAtomVelocity(MolecularAtomIndex{1});
     EXPECT_DOUBLE_EQ(vel[0].numerical_value_in(angstrom / s), velocities[0]);
     EXPECT_DOUBLE_EQ(vel[1].numerical_value_in(angstrom / s), velocities[1]);
     EXPECT_DOUBLE_EQ(vel[2].numerical_value_in(angstrom / s), velocities[2]);
 
     EXPECT_DOUBLE_EQ(
-        molecule.getAtomPosition(AtomIndex{0})[0].numerical_value_in(angstrom),
+        molecule.getAtomPosition(MolecularAtomIndex{0})[0].numerical_value_in(
+            angstrom
+        ),
         0.0
     );
 
-    const auto pos = molecule.getAtomPosition(AtomIndex{1});
+    const auto pos = molecule.getAtomPosition(MolecularAtomIndex{1});
     EXPECT_DOUBLE_EQ(
         pos[0].numerical_value_in(angstrom),
         1.0 + (0.1 * velocities[0] * (1.0 * fs).numerical_value_in(s))
@@ -149,8 +151,8 @@ TEST_F(TestIntegrator, firstStep)
         1.0 + (0.1 * velocities[2] * (1.0 * fs).numerical_value_in(s))
     );
 
-    EXPECT_EQ(molecule.getAtomForce(AtomIndex{0}), Force3D::zero());
-    EXPECT_EQ(molecule.getAtomForce(AtomIndex{1}), Force3D::zero());
+    EXPECT_EQ(molecule.getAtomForce(MolecularAtomIndex{0}), Force3D::zero());
+    EXPECT_EQ(molecule.getAtomForce(MolecularAtomIndex{1}), Force3D::zero());
 
     EXPECT_TRUE(
         molecule.getCenterOfMass() != linalg::Vec3D(0.0, 0.0, 0.0) * angstrom
@@ -166,13 +168,13 @@ TEST_F(TestIntegrator, secondStep)
     const auto timeStep = 0.1 * fs;
     _integrator->secondStep(*_box, timeStep);
 
-    const auto molecule = _box->getMolecules()[0];
+    const auto molecule = _box->get_molecules()[0];
     EXPECT_EQ(
-        molecule.getAtomVelocity(AtomIndex{0}),
+        molecule.getAtomVelocity(MolecularAtomIndex{0}),
         linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s
     );
 
-    const auto vel = molecule.getAtomVelocity(AtomIndex{1});
+    const auto vel = molecule.getAtomVelocity(MolecularAtomIndex{1});
     EXPECT_DOUBLE_EQ(
         vel[0].numerical_value_in(angstrom / s),
         1.0 + (0.1 * 0.5 * velocityVerletFactor)
@@ -189,7 +191,7 @@ TEST_F(TestIntegrator, secondStep)
 
 TEST_F(TestIntegrator, velocityVerletZeroForceKeepsFreeParticleVelocity)
 {
-    auto *atom = _box->getAtoms()[1].get();
+    auto *atom = _box->get_atoms()[1].get();
     atom->setPosition(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
     atom->setVelocity(linalg::Vec3D(2.0, -3.0, 4.0) * angstrom / s);
     atom->setForce(Force3D::zero());

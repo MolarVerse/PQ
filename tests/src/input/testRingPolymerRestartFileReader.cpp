@@ -129,23 +129,23 @@ TEST_F(TestRingPolymerRestartFileReader, readsPositionsVelocitiesAndForces)
     const auto &beads = _engine->getRingPolymerBeads();
 
     EXPECT_EQ(
-        beads[0].getAtoms()[0]->getPosition(),
+        beads[0].get_atoms()[0]->getPosition(),
         linalg::Vec3D(1, 2, 3) * angstrom
     );
     EXPECT_EQ(
-        beads[0].getAtoms()[1]->getVelocity(),
+        beads[0].get_atoms()[1]->getVelocity(),
         linalg::Vec3D(.4, .5, .6) * angstrom / s
     );
     EXPECT_EQ(
-        beads[0].getAtoms()[1]->getForce(),
+        beads[0].get_atoms()[1]->getForce(),
         linalg::Vec3D(40, 50, 60) * kcal_per_mol / angstrom
     );
     EXPECT_EQ(
-        beads[1].getAtoms()[0]->getPosition(),
+        beads[1].get_atoms()[0]->getPosition(),
         linalg::Vec3D(7, 8, 9) * angstrom
     );
     EXPECT_EQ(
-        beads[1].getAtoms()[1]->getForce(),
+        beads[1].get_atoms()[1]->getForce(),
         linalg::Vec3D(11, 12, 13) * kcal_per_mol / angstrom
     );
 }
@@ -175,7 +175,7 @@ TEST_F(TestRingPolymerRestartFileReader, skipsCommentsAndEmptyLinesAndAccepts21)
     EXPECT_NO_THROW(reader.read(2));
     EXPECT_EQ(
         _engine->getRingPolymerBeads()[0]
-            .getAtoms()[1]
+            .get_atoms()[1]
             ->getForce()
             .numerical_value_in(kcal_per_mol / angstrom),
         linalg::Vec3D(4, 5, 6)
@@ -242,7 +242,7 @@ TEST_F(TestRingPolymerRestartFileReader, wrapperUsesSettings)
 
     ASSERT_NO_THROW(input::ringPolymer::readRingPolymerRestartFile(*_engine));
     EXPECT_EQ(
-        _engine->getRingPolymerBeads()[1].getAtoms()[0]->getPosition(),
+        _engine->getRingPolymerBeads()[1].get_atoms()[0]->getPosition(),
         linalg::Vec3D(7, 8, 9) * angstrom
     );
 }
@@ -257,7 +257,7 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
     double value = 0.25;
     for (auto &bead : beads)
     {
-        for (auto &atom : bead.getAtoms())
+        for (auto &atom : bead.get_atoms())
         {
             atom->setPosition(
                 linalg::Vec3D{value, value + 1.0, value + 2.0} * angstrom
@@ -281,7 +281,7 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
     auto expected = std::vector<linalg::Vec3D>();
     for (const auto &bead : beads)
     {
-        for (const auto &atom : bead.getAtoms())
+        for (const auto &atom : bead.get_atoms())
         {
             expected.push_back(atom->getPosition().numerical_value_in(angstrom)
             );
@@ -290,7 +290,7 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
 
     for (auto &bead : beads)
     {
-        for (auto &atom : bead.getAtoms())
+        for (auto &atom : bead.get_atoms())
         {
             atom->setPosition(Pos3D::zero());
             atom->setVelocity(Vel3D::zero());
@@ -307,7 +307,7 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
     size_t atomIndex = 0;
     for (const auto &bead : beads)
     {
-        for (const auto &atom : bead.getAtoms())
+        for (const auto &atom : bead.get_atoms())
         {
             for (size_t axis = 0; axis < 3; ++axis)
             {

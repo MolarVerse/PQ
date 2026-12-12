@@ -333,23 +333,29 @@ TEST_F(TestForceField, calculateBondedInteractions)
     auto bondForceField = ff::BondForceField(
         &molecule,
         &molecule,
-        AtomIndex{0},
-        AtomIndex{1},
+        MolecularAtomIndex{0},
+        MolecularAtomIndex{1},
         BondId{0}
     );
     auto angleForceField = ff::AngleForceField(
         {&molecule, &molecule, &molecule},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}},
+        {MolecularAtomIndex{0}, MolecularAtomIndex{1}, MolecularAtomIndex{2}},
         AngleId{0}
     );
     auto dihedralForceField = ff::DihedralForceField(
         {&molecule, &molecule, &molecule, &molecule},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         DihedralId{0}
     );
     auto improperDihedralForceField = ff::DihedralForceField(
         {&molecule, &molecule, &molecule, &molecule},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         DihedralId{0}
     );
 
@@ -460,8 +466,8 @@ TEST_F(TestForceField, correctLinker)
         physicalData,
         &molecule,
         &molecule,
-        AtomIndex{0},
-        AtomIndex{1},
+        MolecularAtomIndex{0},
+        MolecularAtomIndex{1},
         1.0 * angstrom,
         potentialSettings.get_scale14Coulomb(),
         potentialSettings.get_scale14VDW()
@@ -494,8 +500,8 @@ TEST_F(TestForceField, correctLinker)
         physicalData,
         &molecule,
         &molecule,
-        AtomIndex{0},
-        AtomIndex{1},
+        MolecularAtomIndex{0},
+        MolecularAtomIndex{1},
         1.0 * angstrom,
         potentialSettings.get_scale14Coulomb(),
         potentialSettings.get_scale14VDW()

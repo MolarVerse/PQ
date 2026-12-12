@@ -116,7 +116,7 @@ TEST_F(TestAngleForceField, calculateEnergyAndForces)
 
     auto angleFF = ff::AngleForceField(
         {&molecule, &molecule, &molecule},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}},
+        {MolecularAtomIndex{0}, MolecularAtomIndex{1}, MolecularAtomIndex{2}},
         AngleId{0}
     );
     const auto equilibrium   = 90 * M_PI / 180.0 * rad;
@@ -142,63 +142,63 @@ TEST_F(TestAngleForceField, calculateEnergyAndForces)
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -0.62105043904006785,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.20701681301335595,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         1.0350840650667796,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         1.4491176910934915,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -1.4491176910934915,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -0.82806725205342369,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -0.20701681301335595,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.41403362602671184,
@@ -223,9 +223,9 @@ TEST_F(TestAngleForceField, calculateEnergyAndForces)
         )
     );
 
-    molecule.setAtomForce(AtomIndex{0}, Force3D::zero());
-    molecule.setAtomForce(AtomIndex{1}, Force3D::zero());
-    molecule.setAtomForce(AtomIndex{2}, Force3D::zero());
+    molecule.setAtomForce(MolecularAtomIndex{0}, Force3D::zero());
+    molecule.setAtomForce(MolecularAtomIndex{1}, Force3D::zero());
+    molecule.setAtomForce(MolecularAtomIndex{2}, Force3D::zero());
     physicalData.reset();
 
     angleFF.setIsLinker(true);
@@ -245,63 +245,63 @@ TEST_F(TestAngleForceField, calculateEnergyAndForces)
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -0.62105043904006785,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.20701681301335595,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         1.0350840650667796,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         1.4491176910934915,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         7.0737262359370403,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         12.69833478078059,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -0.82806725205342369,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -7.2807430489503959,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -13.733418845847369,
@@ -378,7 +378,7 @@ TEST_F(TestAngleForceField, collinearAngleProducesFiniteForces)
 
     auto angleForceField = ff::AngleForceField(
         {&molecule, &molecule, &molecule},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}},
+        {MolecularAtomIndex{0}, MolecularAtomIndex{1}, MolecularAtomIndex{2}},
         AngleId{0}
     );
     angleForceField.setParams(
@@ -405,7 +405,7 @@ TEST_F(TestAngleForceField, collinearAngleProducesFiniteForces)
 
     // All per-atom forces must be finite. Without the guard these would
     // be NaN from dividing by sin(pi) == 0 in the cross-product block.
-    for (AtomIndex atomIdx{0}; atomIdx.get() < 3; ++atomIdx)
+    for (MolecularAtomIndex atomIdx{0}; atomIdx.get() < 3; ++atomIdx)
     {
         for (size_t i = 0; i < 3; ++i)
         {

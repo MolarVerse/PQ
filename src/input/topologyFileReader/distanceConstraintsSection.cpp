@@ -73,8 +73,8 @@ namespace input::topology
             );
         }
 
-        const auto atom1         = stoul(lineElements[0]);
-        const auto atom2         = stoul(lineElements[1]);
+        const auto atom1         = GlobalAtomIndex{stoul(lineElements[0])};
+        const auto atom2         = GlobalAtomIndex{stoul(lineElements[1])};
         const auto lowerDistance = stod(lineElements[2]) * angstrom;
         const auto upperDistance = stod(lineElements[3]) * angstrom;
         const auto springConstant =

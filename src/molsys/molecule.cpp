@@ -292,7 +292,10 @@ namespace molsys
      * @param index
      * @param position
      */
-    void Molecule::addAtomPosition(AtomIndex index, const Pos3D &position)
+    void Molecule::addAtomPosition(
+        MolecularAtomIndex index,
+        const Pos3D       &position
+    )
     {
         _atoms[index.get()]->addPosition(position);
     }
@@ -303,7 +306,10 @@ namespace molsys
      * @param index
      * @param velocity
      */
-    void Molecule::addAtomVelocity(AtomIndex index, const Vel3D &velocity)
+    void Molecule::addAtomVelocity(
+        MolecularAtomIndex index,
+        const Vel3D       &velocity
+    )
     {
         _atoms[index.get()]->addVelocity(velocity);
     }
@@ -314,7 +320,7 @@ namespace molsys
      * @param index
      * @param force
      */
-    void Molecule::addAtomForce(AtomIndex index, const Force3D &force)
+    void Molecule::addAtomForce(MolecularAtomIndex index, const Force3D &force)
     {
         _atoms[index.get()]->addForce(force);
     }
@@ -327,7 +333,7 @@ namespace molsys
      * @param shiftForce
      */
     void Molecule::addAtomShiftForce(
-        AtomIndex           index,
+        MolecularAtomIndex  index,
         const ShiftForce3D &shiftForce
     )
     {
@@ -346,7 +352,10 @@ namespace molsys
      * @param index
      * @param position
      */
-    void Molecule::setAtomPosition(AtomIndex index, const Pos3D &position)
+    void Molecule::setAtomPosition(
+        MolecularAtomIndex index,
+        const Pos3D       &position
+    )
     {
         _atoms[index.get()]->setPosition(position);
     }
@@ -357,7 +366,10 @@ namespace molsys
      * @param index
      * @param velocity
      */
-    void Molecule::setAtomVelocity(AtomIndex index, const Vel3D &velocity)
+    void Molecule::setAtomVelocity(
+        MolecularAtomIndex index,
+        const Vel3D       &velocity
+    )
     {
         _atoms[index.get()]->setVelocity(velocity);
     }
@@ -368,7 +380,7 @@ namespace molsys
      * @param index
      * @param force
      */
-    void Molecule::setAtomForce(AtomIndex index, const Force3D &force)
+    void Molecule::setAtomForce(MolecularAtomIndex index, const Force3D &force)
     {
         _atoms[index.get()]->setForce(force);
     }
@@ -380,7 +392,7 @@ namespace molsys
      * @param shiftForce
      */
     void Molecule::setAtomShiftForce(
-        AtomIndex           index,
+        MolecularAtomIndex  index,
         const ShiftForce3D &shiftForce
     )
     {
@@ -399,7 +411,7 @@ namespace molsys
      * @param index
      * @return const Pos3D&
      */
-    const Pos3D &Molecule::getAtomPosition(AtomIndex index) const
+    const Pos3D &Molecule::getAtomPosition(MolecularAtomIndex index) const
     {
         return _atoms[index.get()]->getPosition();
     }
@@ -425,7 +437,7 @@ namespace molsys
      * @param index
      * @return const Vel3D&
      */
-    const Vel3D &Molecule::getAtomVelocity(AtomIndex index) const
+    const Vel3D &Molecule::getAtomVelocity(MolecularAtomIndex index) const
     {
         return _atoms[index.get()]->getVelocity();
     }
@@ -436,7 +448,7 @@ namespace molsys
      * @param index
      * @return const Force3D&
      */
-    const Force3D &Molecule::getAtomForce(AtomIndex index) const
+    const Force3D &Molecule::getAtomForce(MolecularAtomIndex index) const
     {
         return _atoms[index.get()]->getForce();
     }
@@ -447,7 +459,9 @@ namespace molsys
      * @param index
      * @return const ShiftForce3D&
      */
-    const ShiftForce3D &Molecule::getAtomShiftForce(AtomIndex index) const
+    const ShiftForce3D &Molecule::getAtomShiftForce(
+        MolecularAtomIndex index
+    ) const
     {
         return _atoms[index.get()]->getShiftForce();
     }
@@ -458,7 +472,7 @@ namespace molsys
      * @param index
      * @return AtomNumber
      */
-    AtomNumber Molecule::getAtomicNumber(AtomIndex index) const
+    AtomNumber Molecule::getAtomicNumber(MolecularAtomIndex index) const
     {
         return _atoms[index.get()]->getAtomicNumber();
     }
@@ -469,7 +483,7 @@ namespace molsys
      * @param index
      * @return const Mass&
      */
-    const Mass &Molecule::getAtomMass(AtomIndex index) const
+    const Mass &Molecule::getAtomMass(MolecularAtomIndex index) const
     {
         return _atoms[index.get()]->getMass();
     }
@@ -480,7 +494,7 @@ namespace molsys
      * @param index
      * @return const Charge&
      */
-    const Charge &Molecule::getPartialCharge(AtomIndex index) const
+    const Charge &Molecule::getPartialCharge(MolecularAtomIndex index) const
     {
         return _atoms[index.get()]->getPartialCharge();
     }
@@ -491,7 +505,7 @@ namespace molsys
      * @param index
      * @return AtomType
      */
-    AtomType Molecule::getAtomType(AtomIndex index) const
+    AtomType Molecule::getAtomType(MolecularAtomIndex index) const
     {
         return _atoms[index.get()]->getAtomType();
     }
@@ -502,7 +516,7 @@ namespace molsys
      * @param index
      * @return VdwType
      */
-    VdwType Molecule::getInternalGlobalVDWType(AtomIndex index) const
+    VdwType Molecule::getInternalGlobalVDWType(MolecularAtomIndex index) const
     {
         return _atoms[index.get()]->getInternalGlobalVDWType();
     }
@@ -513,7 +527,7 @@ namespace molsys
      * @param index
      * @return std::string
      */
-    std::string Molecule::getAtomName(AtomIndex index) const
+    std::string Molecule::getAtomName(MolecularAtomIndex index) const
     {
         return _atoms[index.get()]->getName();
     }
@@ -607,7 +621,10 @@ namespace molsys
      * @param index
      * @return Atom
      */
-    Atom &Molecule::getAtom(AtomIndex index) { return *(_atoms[index.get()]); }
+    Atom &Molecule::getAtom(MolecularAtomIndex index)
+    {
+        return *(_atoms[index.get()]);
+    }
 
     /**
      * @brief returns the atoms of the molecule

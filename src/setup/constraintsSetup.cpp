@@ -120,7 +120,7 @@ namespace setup
         dof      -= _shakeConstraints;
         dof      -= _mShakeConstraints;
 
-        simBox.setDegreesOfFreedom(dof);
+        simBox.set_degreesOfFreedom(dof);
     }
 
     /**

@@ -111,7 +111,9 @@ int main()
 
     // the QM molecule defines the inner region center
     addWater(box, {half, half, half});
-    hybridSettings.set_innerRegionCenterByUser({0, 1, 2});
+    hybridSettings.set_innerRegionCenterByUser(
+        {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}}
+    );
 
     for (std::size_t x = 0; x < PER_SIDE; ++x)
     {
@@ -138,7 +140,7 @@ int main()
     {
         // without this the zones are fixed after the first call
         const auto shift = (i % 2 == 0) ? WOBBLE : -WOBBLE;
-        for (auto &atom : box.getAtoms())
+        for (auto &atom : box.get_atoms())
         {
             auto pos  = atom->getPosition();
             pos[0]   += shift * angstrom;

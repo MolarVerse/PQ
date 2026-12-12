@@ -47,13 +47,13 @@ TEST_F(TestDistanceConstraint, withinBoundsAppliesNoForce)
         0.0
     );
 
-    const auto molecule = _box->getMolecules()[0];
+    const auto molecule = _box->get_molecules()[0];
     EXPECT_EQ(
-        molecule.getAtomForce(AtomIndex{0}),
+        molecule.getAtomForce(MolecularAtomIndex{0}),
         linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom
     );
     EXPECT_EQ(
-        molecule.getAtomForce(AtomIndex{1}),
+        molecule.getAtomForce(MolecularAtomIndex{1}),
         linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom
     );
 }
@@ -84,9 +84,9 @@ TEST_F(TestDistanceConstraint, belowLowerBoundAppliesRestoringForce)
     const auto expectedForce =
         -_springConstant * delta * linalg::Vec3D(0.0, 0.5, 0.0) / 0.5;
 
-    const auto molecule = _box->getMolecules()[0];
-    EXPECT_EQ(molecule.getAtomForce(AtomIndex{0}), expectedForce);
-    EXPECT_EQ(molecule.getAtomForce(AtomIndex{1}), -expectedForce);
+    const auto molecule = _box->get_molecules()[0];
+    EXPECT_EQ(molecule.getAtomForce(MolecularAtomIndex{0}), expectedForce);
+    EXPECT_EQ(molecule.getAtomForce(MolecularAtomIndex{1}), -expectedForce);
 }
 
 /**
@@ -115,9 +115,9 @@ TEST_F(TestDistanceConstraint, aboveUpperBoundAppliesRestoringForce)
     const auto expectedForce =
         _springConstant * delta * linalg::Vec3D(0.0, 4.0, 0.0) / 4.0;
 
-    const auto molecule = _box->getMolecules()[0];
-    EXPECT_EQ(molecule.getAtomForce(AtomIndex{0}), expectedForce);
-    EXPECT_EQ(molecule.getAtomForce(AtomIndex{1}), -expectedForce);
+    const auto molecule = _box->get_molecules()[0];
+    EXPECT_EQ(molecule.getAtomForce(MolecularAtomIndex{0}), expectedForce);
+    EXPECT_EQ(molecule.getAtomForce(MolecularAtomIndex{1}), -expectedForce);
 }
 
 /**

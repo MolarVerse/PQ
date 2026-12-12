@@ -96,7 +96,7 @@ TEST_F(TestSimulationBox, centerOfMassOfMolecules)
 {
     _simulationBox->calculateCenterOfMassMolecules();
 
-    auto molecules = _simulationBox->getMolecules();
+    auto molecules = _simulationBox->get_molecules();
 
     EXPECT_EQ(
         molecules[0].getCenterOfMass(),
@@ -145,27 +145,27 @@ TEST_F(TestSimulationBox, findMoleculeType)
 TEST_F(TestSimulationBox, findMoleculeByAtomIndex)
 {
     const auto &[molecule1, atomIndex1] =
-        _simulationBox->findMoleculeByGlobalAtomIndex(3);
-    EXPECT_EQ(molecule1, _simulationBox->getMolecules().data());
-    EXPECT_EQ(atomIndex1, AtomIndex{2});
+        _simulationBox->findMoleculeByGlobalAtomIndex(GlobalAtomIndex{3});
+    EXPECT_EQ(molecule1, _simulationBox->get_molecules().data());
+    EXPECT_EQ(atomIndex1, MolecularAtomIndex{2});
 
     const auto &[molecule2, atomIndex2] =
-        _simulationBox->findMoleculeByGlobalAtomIndex(4);
-    EXPECT_EQ(molecule2, &(_simulationBox->getMolecules()[1]));
-    EXPECT_EQ(atomIndex2, AtomIndex{0});
+        _simulationBox->findMoleculeByGlobalAtomIndex(GlobalAtomIndex{4});
+    EXPECT_EQ(molecule2, &(_simulationBox->get_molecules()[1]));
+    EXPECT_EQ(atomIndex2, MolecularAtomIndex{0});
 
     EXPECT_THROW_MSG(
         [[maybe_unused]] const auto dummy =
-            _simulationBox->findMoleculeByGlobalAtomIndex(6),
+            _simulationBox->findMoleculeByGlobalAtomIndex(GlobalAtomIndex{6}),
         exc::UserInputException,
-        "Atom index 6 out of range - total number of atoms: 5"
+        "Atom index GlobalAtomIndex(6) out of range - total number of atoms: 5"
     );
 
     EXPECT_THROW_MSG(
         [[maybe_unused]] const auto dummy =
-            _simulationBox->findMoleculeByGlobalAtomIndex(0),
+            _simulationBox->findMoleculeByGlobalAtomIndex(GlobalAtomIndex{0}),
         exc::UserInputException,
-        "Atom index 0 out of range - total number of atoms: 3"
+        "Atom index GlobalAtomIndex(0) out of range - total number of atoms: 3"
     );
 }
 
@@ -192,8 +192,9 @@ TEST(TestSimulationBoxAtomIndexLookup, sameResultAsTheWalk)
 
     constexpr size_t totalAtoms = 6;
 
-    std::vector<std::pair<const molsys::Molecule *, AtomIndex>> walk;
-    for (size_t index = 1; index <= totalAtoms; ++index)
+    std::vector<std::pair<const molsys::Molecule *, MolecularAtomIndex>> walk;
+    for (GlobalAtomIndex index{1}; index <= GlobalAtomIndex{totalAtoms};
+         ++index)
     {
         const auto [molecule, atom] = box.findMoleculeByGlobalAtomIndex(index);
         walk.emplace_back(molecule, atom);
@@ -201,15 +202,18 @@ TEST(TestSimulationBoxAtomIndexLookup, sameResultAsTheWalk)
 
     box.buildAtomIndexLookup();
 
-    for (size_t index = 1; index <= totalAtoms; ++index)
+    for (GlobalAtomIndex index{1}; index <= GlobalAtomIndex{totalAtoms};
+         ++index)
     {
         const auto [molecule, atom] = box.findMoleculeByGlobalAtomIndex(index);
-        EXPECT_EQ(molecule, walk[index - 1].first) << "atom " << index;
-        EXPECT_EQ(atom, walk[index - 1].second) << "atom " << index;
+        EXPECT_EQ(molecule, walk[index.get() - 1].first)
+            << "atom " << index.toString();
+        EXPECT_EQ(atom, walk[index.get() - 1].second)
+            << "atom " << index.toString();
     }
 
-    EXPECT_EQ(&box.getMolecules()[2], walk[2].first);
-    EXPECT_EQ(AtomIndex{0}, walk[2].second);
+    EXPECT_EQ(&box.get_molecules()[2], walk[2].first);
+    EXPECT_EQ(MolecularAtomIndex{0}, walk[2].second);
 }
 
 /**
@@ -237,8 +241,9 @@ TEST(TestSimulationBoxAtomIndexLookup, sameResultAsTheWalkForManyMolecules)
         totalAtoms += nAtoms;
     }
 
-    std::vector<std::pair<const molsys::Molecule *, AtomIndex>> walk;
-    for (size_t index = 1; index <= totalAtoms; ++index)
+    std::vector<std::pair<const molsys::Molecule *, MolecularAtomIndex>> walk;
+    for (GlobalAtomIndex index{1}; index <= GlobalAtomIndex{totalAtoms};
+         ++index)
     {
         const auto [molecule, atom] = box.findMoleculeByGlobalAtomIndex(index);
         walk.emplace_back(molecule, atom);
@@ -247,10 +252,12 @@ TEST(TestSimulationBoxAtomIndexLookup, sameResultAsTheWalkForManyMolecules)
     box.buildAtomIndexLookup();
 
     size_t different = 0;
-    for (size_t index = 1; index <= totalAtoms; ++index)
+    for (GlobalAtomIndex index{1}; index <= GlobalAtomIndex{totalAtoms};
+         ++index)
     {
         const auto [molecule, atom] = box.findMoleculeByGlobalAtomIndex(index);
-        if (molecule != walk[index - 1].first || atom != walk[index - 1].second)
+        if (molecule != walk[index.get() - 1].first ||
+            atom != walk[index.get() - 1].second)
             ++different;
     }
 
@@ -280,15 +287,15 @@ TEST(TestSimulationBoxAtomIndexLookup, sameErrors)
 
     EXPECT_THROW_MSG(
         [[maybe_unused]] const auto dummy =
-            box.findMoleculeByGlobalAtomIndex(6),
+            box.findMoleculeByGlobalAtomIndex(GlobalAtomIndex{6}),
         exc::UserInputException,
-        "Atom index 6 out of range - total number of atoms: 5"
+        "Atom index GlobalAtomIndex(6) out of range - total number of atoms: 5"
     );
     EXPECT_THROW_MSG(
         [[maybe_unused]] const auto dummy =
-            box.findMoleculeByGlobalAtomIndex(0),
+            box.findMoleculeByGlobalAtomIndex(GlobalAtomIndex{0}),
         exc::UserInputException,
-        "Atom index 0 out of range - total number of atoms: 3"
+        "Atom index GlobalAtomIndex(0) out of range - total number of atoms: 3"
     );
 }
 
@@ -315,16 +322,18 @@ TEST(TestSimulationBoxAtomIndexLookup, staleOrClearedTableIsIgnored)
     box.buildAtomIndexLookup();
     addMolecule(2);   // the table was built for one molecule
 
-    const auto [molecule, atom] = box.findMoleculeByGlobalAtomIndex(4);
-    EXPECT_EQ(&box.getMolecules()[1], molecule);
-    EXPECT_EQ(AtomIndex{1}, atom);
+    const auto [molecule, atom] =
+        box.findMoleculeByGlobalAtomIndex(GlobalAtomIndex{4});
+    EXPECT_EQ(&box.get_molecules()[1], molecule);
+    EXPECT_EQ(MolecularAtomIndex{1}, atom);
 
     box.buildAtomIndexLookup();
     box.clearAtomIndexLookup();
 
-    const auto [molecule2, atom2] = box.findMoleculeByGlobalAtomIndex(3);
-    EXPECT_EQ(&box.getMolecules()[1], molecule2);
-    EXPECT_EQ(AtomIndex{0}, atom2);
+    const auto [molecule2, atom2] =
+        box.findMoleculeByGlobalAtomIndex(GlobalAtomIndex{3});
+    EXPECT_EQ(&box.get_molecules()[1], molecule2);
+    EXPECT_EQ(MolecularAtomIndex{0}, atom2);
 }
 
 /**
@@ -449,14 +458,14 @@ TEST_F(TestSimulationBox, setupExternalToInternalGlobalVdwTypesMap)
 
     simulationBox.setupExternalToInternalGlobalVdwTypesMap();
 
-    EXPECT_EQ(simulationBox.getExternalGlobalVdwTypes().size(), 3);
+    EXPECT_EQ(simulationBox.get_externalGlobalVdwTypes().size(), 3);
     EXPECT_EQ(
-        simulationBox.getExternalGlobalVdwTypes(),
+        simulationBox.get_externalGlobalVdwTypes(),
         std::vector<ExtVdwType>({ExtVdwType{1}, ExtVdwType{3}, ExtVdwType{5}})
     );
 
     const auto &externalToInternalMap =
-        simulationBox.getExternalToInternalGlobalVDWTypes();
+        simulationBox.get_externalToInternalGlobalVDWTypes();
 
     EXPECT_EQ(externalToInternalMap.size(), 3);
     EXPECT_EQ(externalToInternalMap.at(ExtVdwType{1}), VdwType{0});
@@ -470,8 +479,8 @@ TEST_F(TestSimulationBox, setupExternalToInternalGlobalVdwTypesMap)
  */
 TEST_F(TestSimulationBox, moleculeTypeExists)
 {
-    _simulationBox->get_moleculeTypes(AtomIndex{0}).setMoltype(MolType{1});
-    _simulationBox->get_moleculeTypes(AtomIndex{1}).setMoltype(MolType{2});
+    _simulationBox->get_moleculeTypes(MolTypeIndex{0}).setMoltype(MolType{1});
+    _simulationBox->get_moleculeTypes(MolTypeIndex{1}).setMoltype(MolType{2});
 
     EXPECT_TRUE(_simulationBox->moleculeTypeExists(MolType{1}));
     EXPECT_FALSE(_simulationBox->moleculeTypeExists(MolType{3}));
@@ -485,8 +494,8 @@ TEST_F(TestSimulationBox, moleculeTypeExists)
  */
 TEST_F(TestSimulationBox, findMoleculeTypeByString)
 {
-    _simulationBox->get_moleculeTypes(AtomIndex{0}).setName("mol1");
-    _simulationBox->get_moleculeTypes(AtomIndex{1}).setName("mol2");
+    _simulationBox->get_moleculeTypes(MolTypeIndex{0}).setName("mol1");
+    _simulationBox->get_moleculeTypes(MolTypeIndex{1}).setName("mol2");
 
     EXPECT_EQ(
         _simulationBox->findMoleculeTypeByString("mol1").value(),
@@ -553,15 +562,15 @@ TEST_F(TestSimulationBox, setPartialChargesOfMoleculesFromMoleculeTypes)
     simulationBox.setPartialChargesOfMoleculesFromMoleculeTypes();
 
     EXPECT_EQ(
-        simulationBox.getMolecule(0).getPartialCharges(),
+        simulationBox.get_molecules(MoleculeIndex{0}).getPartialCharges(),
         molecule1.getPartialCharges()
     );
     EXPECT_EQ(
-        simulationBox.getMolecule(1).getPartialCharges(),
+        simulationBox.get_molecules(MoleculeIndex{1}).getPartialCharges(),
         molecule2.getPartialCharges()
     );
     EXPECT_EQ(
-        simulationBox.getMolecule(2).getPartialCharges(),
+        simulationBox.get_molecules(MoleculeIndex{2}).getPartialCharges(),
         molecule1.getPartialCharges()
     );
 }
@@ -637,24 +646,24 @@ TEST_F(TestSimulationBox, removeNetForce)
     );
 
     EXPECT_VECTOR_NEAR(
-        simBox.getAtom(0).getForce().numerical_value_in(
-            kcal_per_mol / angstrom
-        ),
+        simBox.get_atoms(GlobalAtomIndex{0})
+            .getForce()
+            .numerical_value_in(kcal_per_mol / angstrom),
         linalg::Vec3D({1.0, -2.0, 0.0}),
         1e-10
     );
 
     EXPECT_VECTOR_NEAR(
-        simBox.getAtom(1).getForce().numerical_value_in(
-            kcal_per_mol / angstrom
-        ),
+        simBox.get_atoms(GlobalAtomIndex{1})
+            .getForce()
+            .numerical_value_in(kcal_per_mol / angstrom),
         linalg::Vec3D({0.0, 1.0, -2.0}),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
-        simBox.getAtom(2).getForce().numerical_value_in(
-            kcal_per_mol / angstrom
-        ),
+        simBox.get_atoms(GlobalAtomIndex{2})
+            .getForce()
+            .numerical_value_in(kcal_per_mol / angstrom),
         linalg::Vec3D({-1.0, 1.0, 2.0}),
         1e-10
     );
@@ -666,16 +675,16 @@ TEST_F(TestSimulationBox, removeNetForce)
  */
 TEST_F(TestSimulationBox, updateOldPositions)
 {
-    _simulationBox->getAtoms()[0]->setPositionOld(
+    _simulationBox->get_atoms()[0]->setPositionOld(
         linalg::Vec3D{9.0, 9.0, 9.0} * angstrom
     );
-    _simulationBox->getAtoms()[1]->setPositionOld(
+    _simulationBox->get_atoms()[1]->setPositionOld(
         linalg::Vec3D{9.0, 9.0, 9.0} * angstrom
     );
 
     _simulationBox->updateOldPositions();
 
-    for (const auto &atom : _simulationBox->getAtoms())
+    for (const auto &atom : _simulationBox->get_atoms())
     {
         EXPECT_VECTOR_NEAR(
             atom->getPositionOld().numerical_value_in(angstrom),
@@ -695,8 +704,14 @@ TEST_F(TestSimulationBox, copyOwnsIndependentAtoms)
         copied.getNumberOfMolecules(),
         _simulationBox->getNumberOfMolecules()
     );
-    EXPECT_NE(&copied.getAtom(0), &_simulationBox->getAtom(0));
-    EXPECT_EQ(&copied.getMolecule(0).getAtom(AtomIndex{0}), &copied.getAtom(0));
+    EXPECT_NE(
+        &copied.get_atoms(GlobalAtomIndex{0}),
+        &_simulationBox->get_atoms(GlobalAtomIndex{0})
+    );
+    EXPECT_EQ(
+        &copied.get_molecules(MoleculeIndex{0}).getAtom(MolecularAtomIndex{0}),
+        &copied.get_atoms(GlobalAtomIndex{0})
+    );
 
     const auto cloned = _simulationBox->clone();
     ASSERT_NE(cloned, nullptr);
@@ -706,7 +721,8 @@ TEST_F(TestSimulationBox, copyOwnsIndependentAtoms)
 TEST_F(TestSimulationBox, validatesHybridIndexLists)
 {
     _simulationBox->setupForcedOuterMolecules({0});
-    EXPECT_TRUE(_simulationBox->getMolecule(0).isForcedOuter());
+    EXPECT_TRUE(_simulationBox->get_molecules(MoleculeIndex{0}).isForcedOuter()
+    );
     EXPECT_THROW_MSG(
         _simulationBox->setupForcedCoreMolecules({0}),
         exc::UserInputException,
@@ -715,7 +731,7 @@ TEST_F(TestSimulationBox, validatesHybridIndexLists)
     );
 
     _simulationBox->setupForcedCoreMolecules({1});
-    EXPECT_TRUE(_simulationBox->getMolecule(1).isForcedCore());
+    EXPECT_TRUE(_simulationBox->get_molecules(MoleculeIndex{1}).isForcedCore());
     EXPECT_THROW_MSG(
         _simulationBox->setupForcedOuterMolecules({1}),
         exc::UserInputException,
@@ -745,9 +761,9 @@ TEST_F(TestSimulationBox, validatesForcedLayerList)
     simBox.setupForcedLayerMolecules({1});
     simBox.setupForcedOuterMolecules({2});
 
-    EXPECT_TRUE(simBox.getMolecule(0).isForcedCore());
-    EXPECT_TRUE(simBox.getMolecule(1).isForcedLayer());
-    EXPECT_TRUE(simBox.getMolecule(2).isForcedOuter());
+    EXPECT_TRUE(simBox.get_molecules(MoleculeIndex{0}).isForcedCore());
+    EXPECT_TRUE(simBox.get_molecules(MoleculeIndex{1}).isForcedLayer());
+    EXPECT_TRUE(simBox.get_molecules(MoleculeIndex{2}).isForcedOuter());
 
     EXPECT_THROW_MSG(
         simBox.setupForcedLayerMolecules({-1}),
@@ -809,13 +825,15 @@ TEST_F(TestSimulationBox, assignsInternalVdwTypesToAtoms)
 
     simBox.setupExternalToInternalGlobalVdwTypesMap();
 
-    auto &moleculeResult = simBox.getMolecule(0);
+    auto &moleculeResult = simBox.get_molecules(MoleculeIndex{0});
     EXPECT_EQ(
-        moleculeResult.getAtom(AtomIndex{0}).getInternalGlobalVDWType(),
+        moleculeResult.getAtom(MolecularAtomIndex{0})
+            .getInternalGlobalVDWType(),
         VdwType{0}
     );
     EXPECT_EQ(
-        moleculeResult.getAtom(AtomIndex{1}).getInternalGlobalVDWType(),
+        moleculeResult.getAtom(MolecularAtomIndex{1})
+            .getInternalGlobalVDWType(),
         VdwType{1}
     );
 }
@@ -825,7 +843,7 @@ TEST_F(TestSimulationBox, forceMetricsAndAtomStateUpdates)
     using linalg::Vec3D;
 
     size_t index = 1;
-    for (auto &atom : _simulationBox->getAtoms())
+    for (auto &atom : _simulationBox->get_atoms())
     {
         const auto value = static_cast<double>(index++);
         atom->setVelocity(linalg::Vec3D{value, 0.0, 0.0} * angstrom / s);
@@ -858,14 +876,14 @@ TEST_F(TestSimulationBox, forceMetricsAndAtomStateUpdates)
     _simulationBox->resetForcesInner();
     _simulationBox->resetForcesOuter();
     _simulationBox->resetQMCharges();
-    for (const auto &atom : _simulationBox->getAtoms())
+    for (const auto &atom : _simulationBox->get_atoms())
     {
         EXPECT_EQ(atom->getForceInner(), Force3D::zero());
         EXPECT_EQ(atom->getForceOuter(), Force3D::zero());
         EXPECT_FALSE(atom->getQMCharge().has_value());
     }
 
-    for (auto &atom : _simulationBox->getAtoms())
+    for (auto &atom : _simulationBox->get_atoms())
     {
         atom->setForceInner(
             {1.0 * kcal_per_mol / angstrom,
@@ -879,24 +897,28 @@ TEST_F(TestSimulationBox, forceMetricsAndAtomStateUpdates)
         );
     }
     _simulationBox->resetAllForces();
-    for (const auto &atom : _simulationBox->getAtoms())
+    for (const auto &atom : _simulationBox->get_atoms())
     {
         EXPECT_EQ(atom->getForce(), Force3D::zero());
         EXPECT_EQ(atom->getForceInner(), Force3D::zero());
         EXPECT_EQ(atom->getForceOuter(), Force3D::zero());
     }
 
-    const auto      firstPosition = _simulationBox->getAtom(0).getPosition();
+    const auto firstPosition =
+        _simulationBox->get_atoms(GlobalAtomIndex{0}).getPosition();
     GeneralSettings generalSettings;
     _simulationBox->initPositions(0.0, generalSettings);
-    EXPECT_EQ(_simulationBox->getAtom(0).getPosition(), firstPosition);
+    EXPECT_EQ(
+        _simulationBox->get_atoms(GlobalAtomIndex{0}).getPosition(),
+        firstPosition
+    );
 }
 
 TEST_F(TestSimulationBox, activeChargeAndEmptyForceRemoval)
 {
-    _simulationBox->getMolecule(0).setCharge(2);
-    _simulationBox->getMolecule(1).setCharge(-1);
-    _simulationBox->getMolecule(1).deactivateMolecule();
+    _simulationBox->get_molecules(MoleculeIndex{0}).setCharge(2);
+    _simulationBox->get_molecules(MoleculeIndex{1}).setCharge(-1);
+    _simulationBox->get_molecules(MoleculeIndex{1}).deactivateMolecule();
     EXPECT_EQ(_simulationBox->calcActiveMolCharge(), 2);
 
     molsys::SimulationBox empty;

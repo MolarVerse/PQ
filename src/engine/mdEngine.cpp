@@ -298,7 +298,7 @@ namespace engine
 
             getEngineOutput().writeBoxFile(
                 effStep,
-                get_simulationBox().getBox()
+                *get_simulationBox().get_box()
             );
 
             if (isHybridJobType(jobType))

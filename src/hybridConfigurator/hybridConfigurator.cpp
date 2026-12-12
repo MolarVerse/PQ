@@ -74,11 +74,11 @@ namespace configurator
         Mass      total_mass{Mass::zero()};
 
         const auto positionAtom1 =
-            simulationBox.getAtom(indices.at(0)).getPosition();
+            simulationBox.get_atoms(indices.at(0)).getPosition();
 
         for (const auto index : indices)
         {
-            const auto& atom     = simulationBox.getAtom(index);
+            const auto& atom     = simulationBox.get_atoms(index);
             const auto  mass     = atom.getMass();
             const auto  position = atom.getPosition();
             const auto  deltaPos = position - positionAtom1;
@@ -110,7 +110,7 @@ namespace configurator
         molsys::SimulationBox& simulationBox
     )
     {
-        for (auto& atom : simulationBox.getAtoms())
+        for (auto& atom : simulationBox.get_atoms())
         {
             auto position = atom->getPosition() - _innerRegionCenter;
             simulationBox.applyPBC(position);
@@ -139,7 +139,7 @@ namespace configurator
         molsys::SimulationBox& simulationBox
     )
     {
-        for (auto& atom : simulationBox.getAtoms())
+        for (auto& atom : simulationBox.get_atoms())
         {
             auto position = atom->getPosition() + _innerRegionCenter;
             simulationBox.applyPBC(position);
@@ -203,9 +203,9 @@ namespace configurator
             }
         };
 
-        for (auto& mol : simulationBox.getMolecules())
+        for (auto& mol : simulationBox.get_molecules())
         {
-            mol.calculateCenterOfMass(simulationBox.getBox());
+            mol.calculateCenterOfMass(*simulationBox.get_box());
 
             if (mol.isForcedCore())
             {
@@ -258,7 +258,7 @@ namespace configurator
         molsys::SimulationBox& simulationBox
     )
     {
-        for (auto& mol : simulationBox.getMolecules()) mol.activateMolecule();
+        for (auto& mol : simulationBox.get_molecules()) mol.activateMolecule();
     }
 
     /**
@@ -277,7 +277,7 @@ namespace configurator
 
     )
     {
-        for (auto& mol : simulationBox.getMolecules())
+        for (auto& mol : simulationBox.get_molecules())
         {
             const auto zone = mol.getHybridZone();
 
@@ -346,7 +346,7 @@ namespace configurator
         molsys::SimulationBox& simulationBox
     )
     {
-        for (auto& mol : simulationBox.getMolecules())
+        for (auto& mol : simulationBox.get_molecules())
         {
             if (mol.isActive())
                 mol.deactivateMolecule();
@@ -380,7 +380,7 @@ namespace configurator
                  molsys::HybridZone::SMOOTHING
              ))
         {
-            mol.calculateCenterOfMass(simulationBox.getBox());
+            mol.calculateCenterOfMass(*simulationBox.get_box());
             const auto com = norm(mol.getCenterOfMass());
 
             auto distanceFactor = (com - (layer - thickness)) / thickness;

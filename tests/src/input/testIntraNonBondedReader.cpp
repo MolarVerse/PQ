@@ -172,15 +172,15 @@ TEST_F(TestIntraNonBondedReader, readIntraNonBondedFile)
     EXPECT_EQ(
         partners[0],
         IntraNonBondedPartners({
-            {.atomIndex = AtomIndex{1}, .isScaled14 = false},
-            {.atomIndex = AtomIndex{2}, .isScaled14 = true},
+            {.atomIndex = MolecularAtomIndex{1}, .isScaled14 = false},
+            {.atomIndex = MolecularAtomIndex{2}, .isScaled14 = true},
         })
     );
     EXPECT_EQ(partners[1], IntraNonBondedPartners({}));
     EXPECT_EQ(
         partners[2],
         IntraNonBondedPartners({
-            {.atomIndex = AtomIndex{1}, .isScaled14 = false},
+            {.atomIndex = MolecularAtomIndex{1}, .isScaled14 = false},
         })
     );
 }
@@ -207,8 +207,8 @@ TEST_F(TestIntraNonBondedReader, scaledPartnerAtomOne)
     EXPECT_EQ(
         partners[2],
         IntraNonBondedPartners({
-            {.atomIndex = AtomIndex{0}, .isScaled14 = true},
-            {.atomIndex = AtomIndex{1}, .isScaled14 = false},
+            {.atomIndex = MolecularAtomIndex{0}, .isScaled14 = true},
+            {.atomIndex = MolecularAtomIndex{1}, .isScaled14 = false},
         })
     );
 }

@@ -55,7 +55,7 @@ namespace waterModel
         const PotentialSettings                      &potentialSettings
     )
     {
-        const auto &box = simulationBox.getBox();
+        const auto &box = *simulationBox.get_box();
 
         const auto rCut        = potentialSettings.get_coulombRadiusCutoff();
         const auto rCutSquared = rCut * rCut;
@@ -202,7 +202,7 @@ namespace waterModel
         const PotentialSettings                      &potentialSettings
     )
     {
-        const auto &box = simulationBox.getBox();
+        const auto &box = *simulationBox.get_box();
 
         const auto rCut        = potentialSettings.get_coulombRadiusCutoff();
         const auto rCutSquared = rCut * rCut;
@@ -334,7 +334,7 @@ namespace waterModel
         const PotentialSettings                      &potentialSettings
     )
     {
-        const auto &box = simulationBox.getBox();
+        const auto &box = *simulationBox.get_box();
 
         const auto rCut        = potentialSettings.get_coulombRadiusCutoff();
         const auto rCutSquared = rCut * rCut;
@@ -575,7 +575,7 @@ namespace waterModel
         const PotentialSettings                      &potentialSettings
     )
     {
-        const auto &box = simulationBox.getBox();
+        const auto &box = *simulationBox.get_box();
 
         const auto rCut        = potentialSettings.get_coulombRadiusCutoff();
         const auto rCutSquared = rCut * rCut;
@@ -761,7 +761,7 @@ namespace waterModel
         const PotentialSettings                      &potentialSettings
     )
     {
-        const auto &box = simulationBox.getBox();
+        const auto &box = *simulationBox.get_box();
 
         const auto rCut        = potentialSettings.get_coulombRadiusCutoff();
         const auto rCutSquared = rCut * rCut;

@@ -92,7 +92,7 @@ namespace benchWaterScaling
             {boxLength * angstrom, boxLength * angstrom, boxLength * angstrom}
         };
         simBox.setBox(orthoBox, false);
-        simBox.setWaterType(WATER_TYPE);
+        simBox.set_waterType(WATER_TYPE);
 
         molsys::MoleculeType waterType;
         waterType.setMoltype(WATER_TYPE);

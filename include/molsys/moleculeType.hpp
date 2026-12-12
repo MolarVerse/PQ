@@ -87,7 +87,10 @@ namespace molsys
 
         void setCharge(int charge);
         void setQMReferenceEnergy(const EnergyPerMol &qmReferenceEnergy);
-        void setPartialCharge(AtomIndex index, const Charge &partialCharge);
+        void setPartialCharge(
+            MolecularAtomIndex index,
+            const Charge      &partialCharge
+        );
         void setPartialCharges(const std::vector<Charge> &partialCharges);
 
         /***************************
@@ -96,17 +99,23 @@ namespace molsys
 
         [[nodiscard]] size_t      getNumberOfAtoms() const;
         [[nodiscard]] MolType     getMoltype() const;
-        [[nodiscard]] ExtAtomType getExternalAtomType(AtomIndex index) const;
-        [[nodiscard]] AtomType    getAtomType(AtomIndex index) const;
-        [[nodiscard]] AtomType    getInternalAtomType(ExtAtomType type) const;
+        [[nodiscard]] ExtAtomType getExternalAtomType(
+            MolecularAtomIndex index
+        ) const;
+        [[nodiscard]] AtomType getAtomType(MolecularAtomIndex index) const;
+        [[nodiscard]] AtomType getInternalAtomType(ExtAtomType type) const;
 
         [[nodiscard]] int           getCharge() const;
         [[nodiscard]] EnergyPerMol  getQMReferenceEnergy() const;
         [[nodiscard]] bool          hasQMReferenceEnergy() const;
-        [[nodiscard]] const Charge &getPartialCharge(AtomIndex index) const;
+        [[nodiscard]] const Charge &getPartialCharge(
+            MolecularAtomIndex index
+        ) const;
 
         [[nodiscard]] const std::string &getName() const;
-        [[nodiscard]] const std::string &getAtomName(AtomIndex index) const;
+        [[nodiscard]] const std::string &getAtomName(
+            MolecularAtomIndex index
+        ) const;
 
         [[nodiscard]] const std::vector<std::string> &getAtomNames() const;
         [[nodiscard]]

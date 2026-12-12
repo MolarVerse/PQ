@@ -105,7 +105,7 @@ namespace
             molecule.addAtom(atom);
             _box.addAtom(atom);
         }
-        molecule.calculateCenterOfMass(_box.getBox());
+        molecule.calculateCenterOfMass(*_box.get_box());
         _box.addMolecule(molecule);
         _box.calculateTotalMass();
         _box.calculateDensity();
@@ -145,7 +145,7 @@ TEST_F(ManostatRegression, triclinicHydrostaticBalancePreservesCell)
          std::vector<manostat::Manostat*>{&berendsen, &stochastic})
     {
         const auto oldCell =
-            _box.getBox().getBoxMatrix(molsys::Periodicity::XYZ);
+            _box.get_box()->getBoxMatrix(molsys::Periodicity::XYZ);
         const auto timeStep = 1.0 * fs;
         coupling->applyManostat(
             _box,
@@ -160,8 +160,8 @@ TEST_F(ManostatRegression, triclinicHydrostaticBalancePreservesCell)
             for (size_t j = 0; j < 3; ++j)
             {
                 EXPECT_NEAR(
-                    _box.getBox()
-                        .getBoxMatrix(molsys::Periodicity::XYZ)[i][j]
+                    _box.get_box()
+                        ->getBoxMatrix(molsys::Periodicity::XYZ)[i][j]
                         .numerical_value_in(angstrom),
                     oldCell[i][j].numerical_value_in(angstrom),
                     1e-12
@@ -281,10 +281,12 @@ TEST_F(ManostatRegression, molecularCouplingAllowsAtomicVirial)
             ));
             EXPECT_LT(_box.getVolume(), oldVolume);
             EXPECT_NEAR(
-                _box.getAtom(1).getPosition()[0].numerical_value_in(angstrom) -
-                    _box.getAtom(0).getPosition()[0].numerical_value_in(
-                        angstrom
-                    ),
+                _box.get_atoms(GlobalAtomIndex{1})
+                        .getPosition()[0]
+                        .numerical_value_in(angstrom) -
+                    _box.get_atoms(GlobalAtomIndex{0})
+                        .getPosition()[0]
+                        .numerical_value_in(angstrom),
                 0.4,
                 1e-12
             );
@@ -366,7 +368,8 @@ TEST_F(ManostatRegression, invalidScalingPreservesSimulationState)
             false
         );
         _addMolecule({4.95, -4.85}, 1.0);
-        const auto oldCenter  = _box.getMolecule(0).getCenterOfMass();
+        const auto oldCenter =
+            _box.get_molecules(MoleculeIndex{0}).getCenterOfMass();
         const auto oldDensity = _box.get_density();
         proposalSettings.at(i)->set_isotropyByUser(
             i == 0 ? Isotropy::SEMI_ISOTROPIC_XY : Isotropy::ISOTROPIC
@@ -402,17 +405,24 @@ TEST_F(ManostatRegression, invalidScalingPreservesSimulationState)
             _data.get_density().numerical_value_in(kg_per_litre),
             oldDensity.numerical_value_in(kg_per_litre)
         );
-        EXPECT_EQ(_box.getMolecule(0).getCenterOfMass(), oldCenter);
+        EXPECT_EQ(
+            _box.get_molecules(MoleculeIndex{0}).getCenterOfMass(),
+            oldCenter
+        );
         EXPECT_DOUBLE_EQ(
-            _box.getAtom(0).getPosition()[0].numerical_value_in(angstrom),
+            _box.get_atoms(GlobalAtomIndex{0})
+                .getPosition()[0]
+                .numerical_value_in(angstrom),
             4.95
         );
         EXPECT_DOUBLE_EQ(
-            _box.getAtom(1).getPosition()[0].numerical_value_in(angstrom),
+            _box.get_atoms(GlobalAtomIndex{1})
+                .getPosition()[0]
+                .numerical_value_in(angstrom),
             -4.85
         );
         EXPECT_EQ(
-            _box.getAtom(0).getVelocity(),
+            _box.get_atoms(GlobalAtomIndex{0}).getVelocity(),
             linalg::Vec3D(1.0, 0.0, 0.0) * angstrom / s
         );
     }

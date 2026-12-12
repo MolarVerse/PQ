@@ -63,7 +63,7 @@ namespace pot
     {
         auto _ = scopedTimer(TimerId::Potential, "InterNonBonded");
 
-        const auto box = simulationBox.getBoxPtr();
+        const auto box = simulationBox.get_box();
         const auto waterTypeValue =
             simulationBox.get_waterType().value_or(MolType{0});
         const auto isWaterInterModelSet =
@@ -143,7 +143,7 @@ namespace pot
     {
         auto _ = scopedTimer(TimerId::Potential, "InterNonBondedCoreToOuter");
 
-        const auto box = simulationBox.getBoxPtr();
+        const auto box = simulationBox.get_box();
 
         auto totalCoulombEnergy = EnergyPerMol::zero();
 
@@ -205,7 +205,7 @@ namespace pot
     {
         auto _ = scopedTimer(TimerId::Potential, "InterNonBondedLayerToOuter");
 
-        const auto box = simulationBox.getBoxPtr();
+        const auto box = simulationBox.get_box();
         const auto waterTypeValue =
             simulationBox.get_waterType().value_or(MolType{0});
         const auto isWaterInterModelSet =
@@ -304,7 +304,7 @@ namespace pot
     {
         auto _ = scopedTimer(TimerId::Potential, "InterNonBondedSmoothingMM");
 
-        const auto box = simulationBox.getBoxPtr();
+        const auto box = simulationBox.get_box();
         const auto waterTypeValue =
             simulationBox.get_waterType().value_or(MolType{0});
         const auto isWaterInterModelSet =

@@ -84,10 +84,10 @@ inline void TestDistanceConstraint::SetUp()
     _box->setBox(orthoBox, false);
 
     _distanceConstraint = std::make_unique<constraints::DistanceConstraint>(
-        _box->getMolecules().data(),
-        _box->getMolecules().data(),
-        AtomIndex{0},
-        AtomIndex{1},
+        _box->get_molecules().data(),
+        _box->get_molecules().data(),
+        MolecularAtomIndex{0},
+        MolecularAtomIndex{1},
         _lowerDistance,
         _upperDistance,
         _springConstant,

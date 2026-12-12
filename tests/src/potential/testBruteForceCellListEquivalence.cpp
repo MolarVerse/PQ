@@ -268,12 +268,13 @@ TEST(PotentialEquivalence, BruteForceMatchesCellList)
     ASSERT_EQ(simBoxBF.getNumberOfMolecules(), simBoxCL.getNumberOfMolecules());
     for (size_t i = 0; i < simBoxBF.getNumberOfMolecules(); ++i)
     {
-        const auto &molBF = simBoxBF.getMolecule(i);
-        const auto &molCL = simBoxCL.getMolecule(i);
+        const auto &molBF = simBoxBF.get_molecules(MoleculeIndex{i});
+        const auto &molCL = simBoxCL.get_molecules(MoleculeIndex{i});
 
         ASSERT_EQ(molBF.getNumberOfAtoms(), molCL.getNumberOfAtoms());
 
-        for (AtomIndex atomIdx{0}; atomIdx.get() < molBF.getNumberOfAtoms();
+        for (MolecularAtomIndex atomIdx{0};
+             atomIdx.get() < molBF.getNumberOfAtoms();
              ++atomIdx)
         {
             const auto fBF = molBF.getAtomForce(atomIdx);

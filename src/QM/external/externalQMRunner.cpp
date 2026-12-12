@@ -515,7 +515,7 @@ namespace QM
         {
             auto _ = scopedTimer(TimerId::QMEngine, "Read Stress Tensor");
             _readStressTensor(
-                simulationBox.getBox(),
+                *simulationBox.get_box(),
                 physicalData,
                 fileSettings.get_stressTensorTempFile()
             );

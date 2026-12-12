@@ -117,7 +117,7 @@ namespace thermostat
 
         const auto berendsenFactor = ::sqrt(lambda);
 
-        for (const auto &atom : simulationBox.getAtoms())
+        for (const auto &atom : simulationBox.get_atoms())
             atom->scaleVelocity(berendsenFactor);
 
         const Temperature temperature{

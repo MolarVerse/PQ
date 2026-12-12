@@ -33,6 +33,7 @@
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
+#include "strongTypes.hpp"
 #include "throwWithMessage.hpp"
 #include "units/units.hpp"
 #include "vector3d.hpp"
@@ -83,7 +84,9 @@ TEST(testHybridConfigurator, calculateInnerRegionCenterAndShiftAtoms)
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
     };
     simBox.setBox(orthoBox, false);
-    hybridSettings.set_innerRegionCenterByUser({0, 1, 2});
+    hybridSettings.set_innerRegionCenterByUser(
+        {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}}
+    );
 
     hybridConfigurator.calculateInnerRegionCenter(simBox);
 
@@ -96,22 +99,30 @@ TEST(testHybridConfigurator, calculateInnerRegionCenterAndShiftAtoms)
     hybridConfigurator.shiftAtomsToInnerRegionCenter(simBox);
 
     EXPECT_VECTOR_NEAR(
-        simBox.getAtom(0).getPosition().numerical_value_in(angstrom),
+        simBox.get_atoms(GlobalAtomIndex{0})
+            .getPosition()
+            .numerical_value_in(angstrom),
         linalg::Vec3D({-0.03578203672853264, -0.05063041043437561, 0.0}),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
-        simBox.getAtom(1).getPosition().numerical_value_in(angstrom),
+        simBox.get_atoms(GlobalAtomIndex{1})
+            .getPosition()
+            .numerical_value_in(angstrom),
         linalg::Vec3D({0.92421796327146732, -0.05063041043437561, 0.0}),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
-        simBox.getAtom(2).getPosition().numerical_value_in(angstrom),
+        simBox.get_atoms(GlobalAtomIndex{2})
+            .getPosition()
+            .numerical_value_in(angstrom),
         linalg::Vec3D({-0.35623661672853263, 0.85430541956562439, 0.0}),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
-        simBox.getAtom(3).getPosition().numerical_value_in(angstrom),
+        simBox.get_atoms(GlobalAtomIndex{3})
+            .getPosition()
+            .numerical_value_in(angstrom),
         linalg::Vec3D({3.5633740132714674, 4.8955335995656242, -2.0}),
         1e-10
     );
@@ -119,22 +130,30 @@ TEST(testHybridConfigurator, calculateInnerRegionCenterAndShiftAtoms)
     hybridConfigurator.shiftAtomsBackToInitialPositions(simBox);
 
     EXPECT_VECTOR_NEAR(
-        simBox.getAtom(0).getPosition().numerical_value_in(angstrom),
+        simBox.get_atoms(GlobalAtomIndex{0})
+            .getPosition()
+            .numerical_value_in(angstrom),
         atom1.getPosition().numerical_value_in(angstrom),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
-        simBox.getAtom(1).getPosition().numerical_value_in(angstrom),
+        simBox.get_atoms(GlobalAtomIndex{1})
+            .getPosition()
+            .numerical_value_in(angstrom),
         atom2.getPosition().numerical_value_in(angstrom),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
-        simBox.getAtom(2).getPosition().numerical_value_in(angstrom),
+        simBox.get_atoms(GlobalAtomIndex{2})
+            .getPosition()
+            .numerical_value_in(angstrom),
         atom3.getPosition().numerical_value_in(angstrom),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
-        simBox.getAtom(3).getPosition().numerical_value_in(angstrom),
+        simBox.get_atoms(GlobalAtomIndex{3})
+            .getPosition()
+            .numerical_value_in(angstrom),
         atom4.getPosition().numerical_value_in(angstrom),
         1e-10
     );
@@ -212,11 +231,17 @@ TEST(testHybridConfigurator, assignHybridZones)
     hybridConfigurator.assignHybridZones(simBox);
 
     using enum molsys::HybridZone;
-    EXPECT_EQ(simBox.getMolecule(0).getHybridZone(), CORE);
-    EXPECT_EQ(simBox.getMolecule(1).getHybridZone(), LAYER);
-    EXPECT_EQ(simBox.getMolecule(2).getHybridZone(), SMOOTHING);
-    EXPECT_EQ(simBox.getMolecule(3).getHybridZone(), POINT_CHARGE);
-    EXPECT_EQ(simBox.getMolecule(4).getHybridZone(), OUTER);
+    EXPECT_EQ(simBox.get_molecules(MoleculeIndex{0}).getHybridZone(), CORE);
+    EXPECT_EQ(simBox.get_molecules(MoleculeIndex{1}).getHybridZone(), LAYER);
+    EXPECT_EQ(
+        simBox.get_molecules(MoleculeIndex{2}).getHybridZone(),
+        SMOOTHING
+    );
+    EXPECT_EQ(
+        simBox.get_molecules(MoleculeIndex{3}).getHybridZone(),
+        POINT_CHARGE
+    );
+    EXPECT_EQ(simBox.get_molecules(MoleculeIndex{4}).getHybridZone(), OUTER);
 }
 
 TEST(testHybridConfigurator, assignHybridZonesCoreZero)
@@ -247,12 +272,12 @@ TEST(testHybridConfigurator, assignHybridZonesCoreZero)
     hybridConfigurator.assignHybridZones(simBox);
 
     using enum molsys::HybridZone;
-    EXPECT_EQ(simBox.getMolecule(0).getHybridZone(), LAYER);
+    EXPECT_EQ(simBox.get_molecules(MoleculeIndex{0}).getHybridZone(), LAYER);
 
     hybridSettings.set_coreRadiusByUser(0.00001 * angstrom);
     hybridConfigurator.assignHybridZones(simBox);
 
-    EXPECT_EQ(simBox.getMolecule(0).getHybridZone(), CORE);
+    EXPECT_EQ(simBox.get_molecules(MoleculeIndex{0}).getHybridZone(), CORE);
 }
 
 TEST(testHybridConfigurator, forcedZonesOverrideDistanceAssignment)
@@ -293,8 +318,8 @@ TEST(testHybridConfigurator, forcedZonesOverrideDistanceAssignment)
     hybridConfigurator.assignHybridZones(simBox);
 
     using enum molsys::HybridZone;
-    EXPECT_EQ(simBox.getMolecule(0).getHybridZone(), CORE);
-    EXPECT_EQ(simBox.getMolecule(1).getHybridZone(), LAYER);
+    EXPECT_EQ(simBox.get_molecules(MoleculeIndex{0}).getHybridZone(), CORE);
+    EXPECT_EQ(simBox.get_molecules(MoleculeIndex{1}).getHybridZone(), LAYER);
 }
 
 TEST(testHybridConfigurator, activateDeactivateMolecules)
@@ -344,12 +369,12 @@ TEST(testHybridConfigurator, activateDeactivateMolecules)
 
     configurator::HybridConfigurator::activateMolecules(simBox);
 
-    const auto &nMol = simBox.getMolecules().size();
+    const auto &nMol = simBox.get_molecules().size();
     for (size_t i = 0; i < nMol; ++i)
     {
-        auto &molecule = simBox.getMolecule(i);
+        auto &molecule = simBox.get_molecules(MoleculeIndex{i});
         EXPECT_EQ(molecule.isActive(), true);
-        EXPECT_EQ(molecule.getAtom(AtomIndex{0}).isActive(), true);
+        EXPECT_EQ(molecule.getAtom(MolecularAtomIndex{0}).isActive(), true);
     }
 
     configurator::HybridConfigurator::deactivateOuterMolecules(simBox);
@@ -357,9 +382,12 @@ TEST(testHybridConfigurator, activateDeactivateMolecules)
     std::vector<bool> expected = {true, true, true, true, false, false};
     for (size_t i = 0; i < 6; ++i)
     {
-        auto &molecule = simBox.getMolecule(i);
+        auto &molecule = simBox.get_molecules(MoleculeIndex{i});
         EXPECT_EQ(molecule.isActive(), expected[i]);
-        EXPECT_EQ(molecule.getAtom(AtomIndex{0}).isActive(), expected[i]);
+        EXPECT_EQ(
+            molecule.getAtom(MolecularAtomIndex{0}).isActive(),
+            expected[i]
+        );
     }
 
     configurator::HybridConfigurator::deactivateSmoothingMolecules(
@@ -370,9 +398,12 @@ TEST(testHybridConfigurator, activateDeactivateMolecules)
     expected = {true, true, false, true, false, false};
     for (size_t i = 0; i < 6; ++i)
     {
-        auto &molecule = simBox.getMolecule(i);
+        auto &molecule = simBox.get_molecules(MoleculeIndex{i});
         EXPECT_EQ(molecule.isActive(), expected[i]);
-        EXPECT_EQ(molecule.getAtom(AtomIndex{0}).isActive(), expected[i]);
+        EXPECT_EQ(
+            molecule.getAtom(MolecularAtomIndex{0}).isActive(),
+            expected[i]
+        );
     }
 
     configurator::HybridConfigurator::toggleMoleculeActivation(simBox);
@@ -380,9 +411,12 @@ TEST(testHybridConfigurator, activateDeactivateMolecules)
     expected = {false, false, true, false, true, true};
     for (size_t i = 0; i < 6; ++i)
     {
-        auto &molecule = simBox.getMolecule(i);
+        auto &molecule = simBox.get_molecules(MoleculeIndex{i});
         EXPECT_EQ(molecule.isActive(), expected[i]);
-        EXPECT_EQ(molecule.getAtom(AtomIndex{0}).isActive(), expected[i]);
+        EXPECT_EQ(
+            molecule.getAtom(MolecularAtomIndex{0}).isActive(),
+            expected[i]
+        );
     }
 }
 
@@ -445,22 +479,30 @@ TEST(testHybridConfigurator, calculateSmoothingFactors)
     hybridConfigurator.calculateSmoothingFactors(simBox);
 
     EXPECT_NEAR(
-        simBox.getMolecule(0).getSmoothingFactor().numerical_value_in(one),
+        simBox.get_molecules(MoleculeIndex{0})
+            .getSmoothingFactor()
+            .numerical_value_in(one),
         1.0,
         1e-10
     );
     EXPECT_NEAR(
-        simBox.getMolecule(1).getSmoothingFactor().numerical_value_in(one),
+        simBox.get_molecules(MoleculeIndex{1})
+            .getSmoothingFactor()
+            .numerical_value_in(one),
         0.5,
         1e-10
     );
     EXPECT_NEAR(
-        simBox.getMolecule(2).getSmoothingFactor().numerical_value_in(one),
+        simBox.get_molecules(MoleculeIndex{2})
+            .getSmoothingFactor()
+            .numerical_value_in(one),
         0.0,
         1e-10
     );
     EXPECT_NEAR(
-        simBox.getMolecule(3).getSmoothingFactor().numerical_value_in(one),
+        simBox.get_molecules(MoleculeIndex{3})
+            .getSmoothingFactor()
+            .numerical_value_in(one),
         0.019890532631249892,
         1e-10
     );
@@ -507,7 +549,7 @@ TEST(testHybridConfigurator, restorePositionsRefreshesMoleculeCenters)
         box.addMolecule(molecule);
     }
     HybridSettings hybridSettings;
-    hybridSettings.set_innerRegionCenterByUser({0});
+    hybridSettings.set_innerRegionCenterByUser({GlobalAtomIndex{0}});
     configurator::HybridConfigurator configurator{hybridSettings};
     configurator.calculateInnerRegionCenter(box);
     configurator.shiftAtomsToInnerRegionCenter(box);
@@ -515,23 +557,28 @@ TEST(testHybridConfigurator, restorePositionsRefreshesMoleculeCenters)
     configurator.shiftAtomsBackToInitialPositions(box);
 
     EXPECT_NEAR(
-        box.getMolecule(0).getCenterOfMass()[0].numerical_value_in(angstrom),
+        box.get_molecules(MoleculeIndex{0})
+            .getCenterOfMass()[0]
+            .numerical_value_in(angstrom),
         4.9,
         1e-12
     );
     EXPECT_NEAR(
-        box.getMolecule(1).getCenterOfMass()[0].numerical_value_in(angstrom),
+        box.get_molecules(MoleculeIndex{1})
+            .getCenterOfMass()[0]
+            .numerical_value_in(angstrom),
         0.0,
         1e-12
     );
-    auto &molecule = box.getMolecule(1);
-    molecule.reconstructAtomsAroundCenterOfMass(box.getBox());
+    auto &molecule = box.get_molecules(MoleculeIndex{1});
+    molecule.reconstructAtomsAroundCenterOfMass(*box.get_box());
     EXPECT_NEAR(
-        (molecule.getAtomPosition(AtomIndex{1})[0].numerical_value_in(
+        (molecule.getAtomPosition(MolecularAtomIndex{1})[0].numerical_value_in(
              angstrom
          ) -
-         molecule.getAtomPosition(AtomIndex{0})[0].numerical_value_in(angstrom)
-        ),
+         molecule.getAtomPosition(MolecularAtomIndex{0})[0].numerical_value_in(
+             angstrom
+         )),
         0.4,
         1e-12
     );

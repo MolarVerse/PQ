@@ -212,32 +212,32 @@ TEST_F(TestAtomSection, testProcess)
 
     _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
 
-    EXPECT_EQ(_engine->get_simulationBox().getMolecules().size(), 3);
+    EXPECT_EQ(_engine->get_simulationBox().get_molecules().size(), 3);
 
     EXPECT_EQ(
-        _engine->get_simulationBox().getMolecules()[0].getMoltype(),
+        _engine->get_simulationBox().get_molecules()[0].getMoltype(),
         MolType{1}
     );
     EXPECT_EQ(
-        _engine->get_simulationBox().getMolecules()[0].getNumberOfAtoms(),
+        _engine->get_simulationBox().get_molecules()[0].getNumberOfAtoms(),
         3
     );
 
     EXPECT_EQ(
-        _engine->get_simulationBox().getMolecules()[1].getMoltype(),
+        _engine->get_simulationBox().get_molecules()[1].getMoltype(),
         MolType{2}
     );
     EXPECT_EQ(
-        _engine->get_simulationBox().getMolecules()[1].getNumberOfAtoms(),
+        _engine->get_simulationBox().get_molecules()[1].getNumberOfAtoms(),
         4
     );
 
     EXPECT_EQ(
-        _engine->get_simulationBox().getMolecules()[2].getMoltype(),
+        _engine->get_simulationBox().get_molecules()[2].getMoltype(),
         MolType{1}
     );
     EXPECT_EQ(
-        _engine->get_simulationBox().getMolecules()[2].getNumberOfAtoms(),
+        _engine->get_simulationBox().get_molecules()[2].getNumberOfAtoms(),
         3
     );
 
@@ -259,20 +259,25 @@ TEST_F(TestAtomSection, testProcessAtomLine)
     _processAtomLine(line, _engine->get_simulationBox(), molecule);
 
     ASSERT_THAT(
-        molecule.getAtomPosition(AtomIndex{0}).numerical_value_in(angstrom),
+        molecule.getAtomPosition(MolecularAtomIndex{0})
+            .numerical_value_in(angstrom),
         testing::ElementsAre(stod(line[3]), stod(line[4]), stod(line[5]))
     );
     ASSERT_THAT(
-        molecule.getAtomVelocity(AtomIndex{0}).numerical_value_in(angstrom / s),
+        molecule.getAtomVelocity(MolecularAtomIndex{0})
+            .numerical_value_in(angstrom / s),
         testing::ElementsAre(stod(line[6]), stod(line[7]), stod(line[8]))
     );
     ASSERT_THAT(
-        molecule.getAtomForce(AtomIndex{0})
+        molecule.getAtomForce(MolecularAtomIndex{0})
             .numerical_value_in(kcal_per_mol / angstrom),
         testing::ElementsAre(stod(line[9]), stod(line[10]), stod(line[11]))
     );
 
-    ASSERT_EQ(molecule.getAtom(AtomIndex{0}).getAtomTypeName(), line[0]);
+    ASSERT_EQ(
+        molecule.getAtom(MolecularAtomIndex{0}).getAtomTypeName(),
+        line[0]
+    );
 }
 
 TEST_F(TestAtomSection, testProcessQMAtomLine)

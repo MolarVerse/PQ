@@ -87,7 +87,7 @@ namespace opt
     {
         for (size_t i = 0; i < simulationBox.getNumberOfAtoms(); ++i)
         {
-            auto&      atom  = simulationBox.getAtoms()[i];
+            auto&      atom  = simulationBox.get_atoms()[i];
             const auto force = atom->getForce();
             const auto pos   = atom->getPosition();
 

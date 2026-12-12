@@ -52,6 +52,7 @@
 #include "simulationBox.hpp"
 #include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
+#include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
 #include "waterModelSettings.hpp"
@@ -218,40 +219,43 @@ namespace input::guffdat
             _isGuffPairSet[i].resize(nMolTypes);
         }
 
-        for (size_t i = 0; i < nMolTypes; ++i)
+        for (MolTypeIndex i{0}; i < nMolTypes; ++i)
         {
-            for (size_t j = 0; j < nMolTypes; ++j)
+            for (MolTypeIndex j{0}; j < nMolTypes; ++j)
             {
-                const auto &molType =
-                    simulationBox.get_moleculeTypes(AtomIndex{i});
-                const auto nAtomTypes = molType.getNumberOfAtomTypes();
+                const auto &molType    = simulationBox.get_moleculeTypes(i);
+                const auto  nAtomTypes = molType.getNumberOfAtomTypes();
 
-                guffNonCoulomb.resizeGuff(i, j, nAtomTypes);
-                _guffCoulombCoeffs[i][j].resize(nAtomTypes);
-                _isGuffPairSet[i][j].resize(nAtomTypes);
+                guffNonCoulomb.resizeGuff(i.get(), j.get(), nAtomTypes);
+                _guffCoulombCoeffs[i.get()][j.get()].resize(nAtomTypes);
+                _isGuffPairSet[i.get()][j.get()].resize(nAtomTypes);
             }
         }
 
-        for (size_t i = 0; i < nMolTypes; ++i)
+        for (MolTypeIndex i{0}; i < nMolTypes; ++i)
         {
-            for (size_t j = 0; j < nMolTypes; ++j)
+            for (MolTypeIndex j{0}; j < nMolTypes; ++j)
             {
-                const auto &molType1 =
-                    simulationBox.get_moleculeTypes(AtomIndex{i});
-                const auto nAtomTypes1 = molType1.getNumberOfAtomTypes();
+                const auto &molType1    = simulationBox.get_moleculeTypes(i);
+                const auto  nAtomTypes1 = molType1.getNumberOfAtomTypes();
 
-                for (size_t k = 0; k < nAtomTypes1; ++k)
+                for (MolecularAtomIndex k{0}; k < nAtomTypes1; ++k)
                 {
-                    const auto &molType2 =
-                        simulationBox.get_moleculeTypes(AtomIndex{j});
+                    const auto  &molType2 = simulationBox.get_moleculeTypes(j);
                     const size_t nAtomTypes2 = molType2.getNumberOfAtomTypes();
 
-                    guffNonCoulomb.resizeGuff(i, j, k, nAtomTypes2);
-                    _guffCoulombCoeffs[i][j][k].resize(nAtomTypes2);
-                    _isGuffPairSet[i][j][k].resize(nAtomTypes2);
+                    guffNonCoulomb
+                        .resizeGuff(i.get(), j.get(), k.get(), nAtomTypes2);
+                    _guffCoulombCoeffs[i.get()][j.get()][k.get()].resize(
+                        nAtomTypes2
+                    );
+                    _isGuffPairSet[i.get()][j.get()][k.get()].resize(
+                        nAtomTypes2
+                    );
 
-                    for (size_t l = 0; l < nAtomTypes2; ++l)
-                        _isGuffPairSet[i][j][k][l] = false;
+                    for (MolecularAtomIndex l{0}; l < nAtomTypes2; ++l)
+                        _isGuffPairSet[i.get()][j.get()][k.get()][l.get()] =
+                            false;
                 }
             }
         }
@@ -725,9 +729,11 @@ namespace input::guffdat
         const auto nMolTypes = simulationBox.get_moleculeTypes().size();
         const auto waterType = simulationBox.get_waterType();
 
-        for (size_t i = 0; i < nMolTypes; ++i)
+        // ATTENTION 1 based indexing for molecule types, i.e., MolTypeIndex
+        // starts from 1
+        for (MolTypeIndex i{1}; i <= nMolTypes; ++i)
         {
-            const MolType molType{i + 1};
+            const MolType molType{i.get()};
             // Skip water type molecules - their charges come from moldescriptor
             if (waterType.has_value() && molType == waterType.value())
                 continue;
@@ -735,11 +741,12 @@ namespace input::guffdat
             auto *moleculeType = &(simulationBox.findMoleculeType(molType));
             const auto nAtoms  = moleculeType->getNumberOfAtoms();
 
-            for (AtomIndex j{0}; j.get() < nAtoms; ++j)
+            for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
             {
                 const auto atomType = moleculeType->getAtomType(j);
                 const auto coulombCoeff =
-                    _guffCoulombCoeffs[i][i][atomType.get()][atomType.get()];
+                    _guffCoulombCoeffs[i.get() - 1][i.get() - 1][atomType.get()]
+                                      [atomType.get()];
 
                 const auto prefactor     = coulombCoeff / coulomb_prefactor;
                 const auto prefactorSqrt = mstd::sqrt(prefactor);
@@ -806,11 +813,11 @@ namespace input::guffdat
 
                 const auto nAtomTypes1 = moleculeType1.getNumberOfAtomTypes();
 
-                for (AtomIndex k{0}; k.get() < nAtomTypes1; ++k)
+                for (MolecularAtomIndex k{0}; k.get() < nAtomTypes1; ++k)
                 {
                     const auto nAtomTypes2 =
                         moleculeType2.getNumberOfAtomTypes();
-                    for (AtomIndex l{0}; l.get() < nAtomTypes2; ++l)
+                    for (MolecularAtomIndex l{0}; l.get() < nAtomTypes2; ++l)
                     {
                         auto partialCharge1 = moleculeType1.getPartialCharge(k);
                         auto partialCharge2 = moleculeType2.getPartialCharge(l);
@@ -881,11 +888,13 @@ namespace input::guffdat
                     continue;
 
                 const auto nAtoms1 = moleculeType1.getNumberOfAtoms();
-                for (AtomIndex atomIndex1{0}; atomIndex1.get() < nAtoms1;
+                for (MolecularAtomIndex atomIndex1{0};
+                     atomIndex1.get() < nAtoms1;
                      ++atomIndex1)
                 {
                     const auto nAtoms2 = moleculeType2.getNumberOfAtoms();
-                    for (AtomIndex atomIndex2{0}; atomIndex2.get() < nAtoms2;
+                    for (MolecularAtomIndex atomIndex2{0};
+                         atomIndex2.get() < nAtoms2;
                          ++atomIndex2)
                     {
                         if (!_isGuffPairSet

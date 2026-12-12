@@ -583,7 +583,7 @@ TEST_F(ExternalQMRunnerTest, rejectsIncompleteStressTensor)
     EXPECT_THROW_MSG(
         _readStressTensor(
             *_dftbRunner,
-            _simulationBox.getBox(),
+            *_simulationBox.get_box(),
             _physicalData,
             fileName
         ),
@@ -602,7 +602,7 @@ TEST_F(ExternalQMRunnerTest, rejectsNonFiniteStressTensor)
     EXPECT_THROW_MSG(
         _readStressTensor(
             *_dftbRunner,
-            _simulationBox.getBox(),
+            *_simulationBox.get_box(),
             _physicalData,
             _settings.fileSettings.get_stressTensorTempFile()
         ),

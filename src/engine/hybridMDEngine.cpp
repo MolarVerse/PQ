@@ -42,7 +42,7 @@ namespace engine
      */
     void HybridMDEngine::_combineInnerOuterForces()
     {
-        for (auto& atom : get_simulationBox().getAtoms())
+        for (auto& atom : get_simulationBox().get_atoms())
         {
             const auto innerForce = atom->getForceInner();
             const auto outerForce = atom->getForceOuter();

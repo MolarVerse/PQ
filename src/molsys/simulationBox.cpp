@@ -30,6 +30,7 @@
 #include "orthorhombicBox.hpp"
 #include "randomNumberGenerator.hpp"
 #include "stlVector.hpp"
+#include "strongTypes.hpp"
 #include "units/temperature.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
@@ -378,12 +379,15 @@ namespace molsys
     {
         _atomIndexOffsets.clear();
         _atomIndexOffsets.reserve(_molecules.size() + 1);
-        _atomIndexOffsets.push_back(0);
+        _atomIndexOffsets.push_back(GlobalAtomIndex{0});
 
         for (const auto& molecule : _molecules)
-            _atomIndexOffsets.push_back(
-                _atomIndexOffsets.back() + molecule.getNumberOfAtoms()
+        {
+            _atomIndexOffsets.emplace_back(
+                _atomIndexOffsets.back().get() + molecule.getNumberOfAtoms()
+
             );
+        }
     }
 
     /**
@@ -403,9 +407,11 @@ namespace molsys
      * @param atomIndex
      * @return pair<Molecule *, AtomIndex>
      */
-    std::pair<Molecule*, AtomIndex> SimulationBox::
-        findMoleculeByGlobalAtomIndex(size_t atomIndex)
+    std::pair<Molecule*, MolecularAtomIndex> SimulationBox::
+        findMoleculeByGlobalAtomIndex(GlobalAtomIndex atomIndex)
     {
+        // TODO: implement clean split between global 0 and 1-based indexing for
+        // atom indices
         if (_atomIndexOffsets.size() == _molecules.size() + 1 &&
             atomIndex > 0 && atomIndex <= _atomIndexOffsets.back())
         {
@@ -418,9 +424,13 @@ namespace molsys
             const auto moleculeIndex = static_cast<size_t>(
                 std::distance(_atomIndexOffsets.begin() + 1, next)
             );
-            const auto index = atomIndex - _atomIndexOffsets[moleculeIndex] - 1;
+            const auto index =
+                atomIndex.get() - _atomIndexOffsets[moleculeIndex].get() - 1;
 
-            return std::make_pair(&_molecules[moleculeIndex], AtomIndex{index});
+            return std::make_pair(
+                &_molecules[moleculeIndex],
+                MolecularAtomIndex{index}
+            );
         }
 
         size_t sum = 0;
@@ -434,15 +444,16 @@ namespace molsys
             {
                 if (atomIndex == 0)
                     break;
-                const auto index = atomIndex - (sum - nAtomsInMolecule) - 1;
-                return std::make_pair(&molecule, AtomIndex{index});
+                const auto index =
+                    atomIndex.get() - (sum - nAtomsInMolecule) - 1;
+                return std::make_pair(&molecule, MolecularAtomIndex{index});
             }
         }
 
         throw exc::UserInputException(
             std::format(
                 "Atom index {} out of range - total number of atoms: {}",
-                atomIndex,
+                atomIndex.toString(),
                 sum
             )
         );
@@ -574,7 +585,8 @@ namespace molsys
             [&extToIntGlobalVDWTypes =
                  _externalToInternalGlobalVDWTypes](auto& molecule)
         {
-            for (AtomIndex i{0}; i.get() < molecule.getNumberOfAtoms(); ++i)
+            for (MolecularAtomIndex i{0}; i.get() < molecule.getNumberOfAtoms();
+                 ++i)
             {
                 auto& atom = molecule.getAtom(i);
 

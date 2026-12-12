@@ -33,9 +33,11 @@
 
 namespace
 {
-    std::vector<AtomIndex> indices(const std::vector<size_t> &values)
+    std::vector<GlobalAtomIndex> indices(
+        const std::vector<GlobalAtomIndex> &values
+    )
     {
-        std::vector<AtomIndex> result;
+        std::vector<GlobalAtomIndex> result;
         result.reserve(values.size());
         for (const auto value : values)
         {
@@ -63,7 +65,10 @@ TEST_F(TestCVSection, distance)
     ASSERT_TRUE(spec.has_value());
     EXPECT_EQ(spec->label, CVLabel("bond"));
     EXPECT_EQ(spec->type, CVType::Distance);
-    EXPECT_EQ(spec->atomIndices, indices({0, 1}));
+    EXPECT_EQ(
+        spec->atomIndices,
+        indices({GlobalAtomIndex{0}, GlobalAtomIndex{1}})
+    );
 }
 
 /**
@@ -84,9 +89,20 @@ TEST_F(TestCVSection, angleAndDihedral)
     ASSERT_TRUE(bend.has_value());
     ASSERT_TRUE(torsion.has_value());
     EXPECT_EQ(bend->type, CVType::Angle);
-    EXPECT_EQ(bend->atomIndices, indices({4, 1, 8}));
+    EXPECT_EQ(
+        bend->atomIndices,
+        indices({GlobalAtomIndex{4}, GlobalAtomIndex{1}, GlobalAtomIndex{8}})
+    );
     EXPECT_EQ(torsion->type, CVType::Dihedral);
-    EXPECT_EQ(torsion->atomIndices, indices({3, 2, 1, 0}));
+    EXPECT_EQ(
+        torsion->atomIndices,
+        indices(
+            {GlobalAtomIndex{3},
+             GlobalAtomIndex{2},
+             GlobalAtomIndex{1},
+             GlobalAtomIndex{0}}
+        )
+    );
 }
 
 /**
@@ -124,11 +140,16 @@ TEST_F(TestCVSection, atomRanges)
 
     EXPECT_EQ(
         _cvSpecManager.getCVSpec(CVLabel("bend"))->atomIndices,
-        indices({2, 3, 4})
+        indices({GlobalAtomIndex{2}, GlobalAtomIndex{3}, GlobalAtomIndex{4}})
     );
     EXPECT_EQ(
         _cvSpecManager.getCVSpec(CVLabel("torsion"))->atomIndices,
-        indices({0, 6, 7, 8})
+        indices(
+            {GlobalAtomIndex{0},
+             GlobalAtomIndex{6},
+             GlobalAtomIndex{7},
+             GlobalAtomIndex{8}}
+        )
     );
 }
 

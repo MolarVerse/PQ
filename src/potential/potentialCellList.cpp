@@ -74,8 +74,8 @@ namespace pot
     {
         auto _ = scopedTimer(TimerId::Potential, "InterNonBonded");
 
-        const auto box = simulationBox.getBoxPtr();
-        const auto waterTypeValue =
+        const auto &box = simulationBox.get_box();
+        const auto  waterTypeValue =
             simulationBox.get_waterType().value_or(MolType{0});
         const auto isWaterInterModelSet =
             waterModelSettings.isInterWaterModelSetAndNotNone();
@@ -211,8 +211,8 @@ namespace pot
     {
         auto _ = scopedTimer(TimerId::Potential, "InterNonBondedCoreToOuter");
 
-        const auto box = simulationBox.getBoxPtr();
-        const auto isWaterMolecule =
+        const auto &box = simulationBox.get_box();
+        const auto  isWaterMolecule =
             [](const std::vector<size_t> &waterMolecules,
                size_t                     molIndex) -> bool
         {
@@ -362,8 +362,8 @@ namespace pot
     {
         auto _ = scopedTimer(TimerId::Potential, "InterNonBondedLayerToOuter");
 
-        const auto box = simulationBox.getBoxPtr();
-        const auto isWaterMolecule =
+        const auto &box = simulationBox.get_box();
+        const auto  isWaterMolecule =
             [](const std::vector<size_t> &waterMolecules,
                size_t                     molIndex) -> bool
         {
@@ -537,8 +537,8 @@ namespace pot
     {
         auto _ = scopedTimer(TimerId::Potential, "InterNonBondedOuterToOuter");
 
-        const auto box = simulationBox.getBoxPtr();
-        const auto isWaterMolecule =
+        const auto &box = simulationBox.get_box();
+        const auto  isWaterMolecule =
             [](const std::vector<size_t> &waterMolecules,
                size_t                     molIndex) -> bool
         {
@@ -668,8 +668,8 @@ namespace pot
     {
         auto _ = scopedTimer(TimerId::Potential, "InterNonBondedSmoothingMM");
 
-        const auto box = simulationBox.getBoxPtr();
-        const auto isWaterMolecule =
+        const auto &box = simulationBox.get_box();
+        const auto  isWaterMolecule =
             [](const std::vector<size_t> &waterMolecules,
                size_t                     molIndex) -> bool
         {

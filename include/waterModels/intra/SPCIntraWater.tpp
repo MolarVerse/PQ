@@ -71,9 +71,9 @@ namespace waterModel
 
         for (auto& water : simulationBox.getWaterTypeMolecules())
         {
-            auto& oxygen    = water.getAtom(AtomIndex{0});
-            auto& hydrogen1 = water.getAtom(AtomIndex{1});
-            auto& hydrogen2 = water.getAtom(AtomIndex{2});
+            auto& oxygen    = water.getAtom(MolecularAtomIndex{0});
+            auto& hydrogen1 = water.getAtom(MolecularAtomIndex{1});
+            auto& hydrogen2 = water.getAtom(MolecularAtomIndex{2});
 
             const auto posO  = oxygen.getPosition();
             const auto posH1 = hydrogen1.getPosition();

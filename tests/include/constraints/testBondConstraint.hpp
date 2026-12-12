@@ -78,10 +78,10 @@ inline void TestBondConstraint::SetUp()
     _box->setBox(orthoBox, false);
 
     _bondConstraint = std::make_unique<constraints::BondConstraint>(
-        _box->getMolecules().data(),
-        _box->getMolecules().data(),
-        AtomIndex{0},
-        AtomIndex{1},
+        _box->get_molecules().data(),
+        _box->get_molecules().data(),
+        MolecularAtomIndex{0},
+        MolecularAtomIndex{1},
         _targetBondLength
     );
 }

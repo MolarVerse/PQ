@@ -285,7 +285,7 @@ namespace
 TEST_F(TestRstFileOutput, atomValuesAreWrittenExactly)
 {
     std::vector<std::shared_ptr<molsys::Atom>> atoms;
-    for (auto &molecule : _simulationBox->getMolecules())
+    for (auto &molecule : _simulationBox->get_molecules())
     {
         for (auto &atom : molecule.getAtoms())
         {
@@ -414,7 +414,7 @@ TEST_F(TestRstFileOutput, subnormalValuesAreWrittenAsZero)
     constexpr auto tiny = std::numeric_limits<double>::denorm_min();
 
     std::vector<std::shared_ptr<molsys::Atom>> atoms;
-    for (auto &molecule : _simulationBox->getMolecules())
+    for (auto &molecule : _simulationBox->get_molecules())
     {
         for (auto &atom : molecule.getAtoms())
         {

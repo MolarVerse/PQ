@@ -47,11 +47,11 @@ namespace constraints
 
        public:
         BondConstraint(
-            molsys::Molecule *molecule1,
-            molsys::Molecule *molecule2,
-            AtomIndex         atomIndex1,
-            AtomIndex         atomIndex2,
-            const Distance   &bondLength
+            molsys::Molecule  *molecule1,
+            molsys::Molecule  *molecule2,
+            MolecularAtomIndex atomIndex1,
+            MolecularAtomIndex atomIndex2,
+            const Distance    &bondLength
         );
 
         void calculateConstraintBondRef(

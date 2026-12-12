@@ -104,7 +104,7 @@ namespace benchmarkSetup
     inline void resetForces(molsys::SimulationBox& simulationBox)
     {
         simulationBox.resetForces();
-        for (const auto& atom : simulationBox.getAtoms())
+        for (const auto& atom : simulationBox.get_atoms())
             atom->setShiftForce(linalg::Vec3D{0.0, 0.0, 0.0} * kcal_per_mol);
     }
 }   // namespace benchmarkSetup

@@ -122,7 +122,10 @@ TEST_F(TestDihedralForceField, calculateEnergyAndForces)
 
     auto bondForceField = ff::DihedralForceField(
         {&molecule, &molecule, &molecule, &molecule},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         DihedralId{0}
     );
     bondForceField.setParams(
@@ -158,84 +161,84 @@ TEST_F(TestDihedralForceField, calculateEnergyAndForces)
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         3.19504825211347,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -6.39009650422694,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         3.19504825211347,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -5.1120772033815518,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         10.224154406763104,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -5.1120772033815518,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         1.9170289512680818,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -1.2780193008453877,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.63900965042269386,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{3})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{3})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{3})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{3})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -2.5560386016907759,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{3})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{3})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         1.278019300845388,
@@ -260,10 +263,10 @@ TEST_F(TestDihedralForceField, calculateEnergyAndForces)
         )
     );
 
-    molecule.setAtomForce(AtomIndex{0}, Force3D::zero());
-    molecule.setAtomForce(AtomIndex{1}, Force3D::zero());
-    molecule.setAtomForce(AtomIndex{2}, Force3D::zero());
-    molecule.setAtomForce(AtomIndex{3}, Force3D::zero());
+    molecule.setAtomForce(MolecularAtomIndex{0}, Force3D::zero());
+    molecule.setAtomForce(MolecularAtomIndex{1}, Force3D::zero());
+    molecule.setAtomForce(MolecularAtomIndex{2}, Force3D::zero());
+    molecule.setAtomForce(MolecularAtomIndex{3}, Force3D::zero());
     physicalData.reset();
 
     bondForceField.setIsLinker(false);
@@ -289,84 +292,84 @@ TEST_F(TestDihedralForceField, calculateEnergyAndForces)
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         3.19504825211347,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -6.39009650422694,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         3.19504825211347,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -5.1120772033815518,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         10.224154406763104,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -5.1120772033815518,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         1.9170289512680818,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -1.2780193008453877,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.63900965042269386,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{3})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{3})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{3})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{3})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -2.5560386016907759,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{3})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{3})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         1.278019300845388,
@@ -391,10 +394,10 @@ TEST_F(TestDihedralForceField, calculateEnergyAndForces)
         )
     );
 
-    molecule.setAtomForce(AtomIndex{0}, Force3D::zero());
-    molecule.setAtomForce(AtomIndex{1}, Force3D::zero());
-    molecule.setAtomForce(AtomIndex{2}, Force3D::zero());
-    molecule.setAtomForce(AtomIndex{3}, Force3D::zero());
+    molecule.setAtomForce(MolecularAtomIndex{0}, Force3D::zero());
+    molecule.setAtomForce(MolecularAtomIndex{1}, Force3D::zero());
+    molecule.setAtomForce(MolecularAtomIndex{2}, Force3D::zero());
+    molecule.setAtomForce(MolecularAtomIndex{3}, Force3D::zero());
     physicalData.reset();
 
     bondForceField.setIsLinker(true);
@@ -420,84 +423,84 @@ TEST_F(TestDihedralForceField, calculateEnergyAndForces)
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         2.2090108292824047,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -6.8831152156424729,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         2.4555201849901707,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -5.1120772033815518,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         10.224154406763104,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -5.1120772033815518,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         1.9170289512680818,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -1.2780193008453877,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{2})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{2})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.63900965042269386,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{3})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{3})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.98603742283106555,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{3})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{3})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -2.063019890275243,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{3})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{3})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         2.0175473679686871,

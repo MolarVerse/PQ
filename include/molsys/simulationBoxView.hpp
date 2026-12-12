@@ -75,7 +75,7 @@ namespace molsys
     template <typename Derived>
     auto& SimulationBoxView<Derived>::_getAtoms() const
     {
-        return static_cast<const Derived&>(*this).getAtoms();
+        return static_cast<const Derived&>(*this).get_atoms();
     }
 
     /**
@@ -86,7 +86,7 @@ namespace molsys
     template <typename Derived>
     auto& SimulationBoxView<Derived>::_getAtoms()
     {
-        return static_cast<Derived&>(*this).getAtoms();
+        return static_cast<Derived&>(*this).get_atoms();
     }
 
     /**
@@ -97,7 +97,7 @@ namespace molsys
     template <typename Derived>
     auto& SimulationBoxView<Derived>::_getMolecules() const
     {
-        return static_cast<const Derived&>(*this).getMolecules();
+        return static_cast<const Derived&>(*this).get_molecules();
     }
 
     /**
@@ -108,7 +108,7 @@ namespace molsys
     template <typename Derived>
     auto& SimulationBoxView<Derived>::_getMolecules()
     {
-        return static_cast<Derived&>(*this).getMolecules();
+        return static_cast<Derived&>(*this).get_molecules();
     }
 
     /**
@@ -128,12 +128,12 @@ namespace molsys
     }
 
     /**
-     * @brief get all QM atoms using range-based filtering
+     * @brief get all active atoms using range-based filtering
      *
-     * @return a view/iterator of QM atoms filtered from all atoms
+     * @return a view/iterator of active atoms filtered from all atoms
      *
      * @details This function returns a range-based view that filters atoms
-     *          from _atoms based on whether they are designated as QM
+     *          from _atoms based on whether they are designated as active
      * atoms.
      */
     template <typename Derived>

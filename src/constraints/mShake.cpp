@@ -198,7 +198,7 @@ namespace constraints
         const Time            &timeStep
     )
     {
-        auto &molecules = simulationBox.getMolecules();
+        auto &molecules = simulationBox.get_molecules();
 
         const auto timeStepValue = timeStep;
         const auto timeFactor    = 4.0 * timeStepValue * timeStepValue;
@@ -430,7 +430,7 @@ namespace constraints
             for (size_t i = 0; i < nAtoms; ++i)
                 atoms[i]->setPosition(posUnconstrained[i]);
 
-            molecule.calculateCenterOfMass(simulationBox.getBox());
+            molecule.calculateCenterOfMass(*simulationBox.get_box());
         }
     }
 
@@ -442,7 +442,7 @@ namespace constraints
      */
     void MShake::applyMRattle(molsys::SimulationBox &simulationBox)
     {
-        auto &molecules = simulationBox.getMolecules();
+        auto &molecules = simulationBox.get_molecules();
 
         for (auto &molecule : molecules)
         {
@@ -625,7 +625,7 @@ namespace constraints
     {
         size_t nMShakeMolecules = 0;
 
-        for (const auto &molecule : simulationBox.getMolecules())
+        for (const auto &molecule : simulationBox.get_molecules())
         {
             const auto moltype = molecule.getMoltype();
 
@@ -649,7 +649,7 @@ namespace constraints
     {
         size_t nBondConstraints = 0;
 
-        for (const auto &molecule : simulationBox.getMolecules())
+        for (const auto &molecule : simulationBox.get_molecules())
         {
             const auto moltype = molecule.getMoltype();
 

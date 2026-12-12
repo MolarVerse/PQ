@@ -205,7 +205,7 @@ namespace engine
 
         VirialPerMol virial     = VirialPerMol::zero();
         auto         numQMAtoms = 0.0;
-        auto        &atoms      = get_simulationBox().getAtoms();
+        auto        &atoms      = get_simulationBox().get_atoms();
         const auto   nSmMol     = static_cast<size_t>(distance(
             get_simulationBox().getMoleculesInsideZone(
                 molsys::HybridZone::SMOOTHING
@@ -365,7 +365,7 @@ namespace engine
     {
         using enum molsys::Periodicity;
 
-        auto        &atoms  = get_simulationBox().getAtoms();
+        auto        &atoms  = get_simulationBox().get_atoms();
         VirialPerMol virial = VirialPerMol::zero();
 
         // Set number of QM atoms in physical data for output purposes
@@ -549,7 +549,7 @@ namespace engine
         auto        &moleculeTypes   = simBox.get_moleculeTypes();
         EnergyPerMol referenceEnergy = EnergyPerMol::zero();
 
-        for (const auto &mol : simBox.getMolecules())
+        for (const auto &mol : simBox.get_molecules())
         {
             if (!mol.isActive())
             {
@@ -584,7 +584,7 @@ namespace engine
     void QMMMMDEngine::_moltypeCheck()
     {
         size_t count = 0;
-        for (const auto &mol : get_simulationBox().getMolecules())
+        for (const auto &mol : get_simulationBox().get_molecules())
         {
             if (mol.getMoltype() == MolType{0} &&
                 mol.getHybridZone() != molsys::HybridZone::CORE)

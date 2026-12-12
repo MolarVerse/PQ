@@ -76,13 +76,13 @@ TEST_F(TestBondConstraint, applyShake)
 
     EXPECT_FALSE(_bondConstraint->applyShake(*_box, 0.0, timestep));
 
-    const auto molecule = _box->getMolecules()[0];
+    const auto molecule = _box->get_molecules()[0];
     EXPECT_EQ(
-        molecule.getAtomPosition(AtomIndex{0}),
+        molecule.getAtomPosition(MolecularAtomIndex{0}),
         linalg::Vec3D(1.0, 1.0, 1.0) * angstrom + dPos
     );
     EXPECT_EQ(
-        molecule.getAtomPosition(AtomIndex{1}),
+        molecule.getAtomPosition(MolecularAtomIndex{1}),
         linalg::Vec3D(1.0, 2.0, 3.0) * angstrom - 0.5 * dPos
     );
 
@@ -90,8 +90,8 @@ TEST_F(TestBondConstraint, applyShake)
     const auto expectedVel1 =
         linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s - 0.5 * expectedDeltaVel;
 
-    const auto vel0 = molecule.getAtomVelocity(AtomIndex{0});
-    const auto vel1 = molecule.getAtomVelocity(AtomIndex{1});
+    const auto vel0 = molecule.getAtomVelocity(MolecularAtomIndex{0});
+    const auto vel1 = molecule.getAtomVelocity(MolecularAtomIndex{1});
 
     // the velocity is computed via a different unit conversion path than the
     // expected value, so the results may differ in the last digits
@@ -176,17 +176,17 @@ TEST_F(TestBondConstraint, applyRattle)
 
     EXPECT_FALSE(_bondConstraint->applyRattle(MassPerTime::zero()));
 
-    const auto molecule = _box->getMolecules()[0];
+    const auto molecule = _box->get_molecules()[0];
 
-    const auto mass0 = molecule.getAtomMass(AtomIndex{0});
-    const auto mass1 = molecule.getAtomMass(AtomIndex{1});
+    const auto mass0 = molecule.getAtomMass(MolecularAtomIndex{0});
+    const auto mass1 = molecule.getAtomMass(MolecularAtomIndex{1});
 
     const Vel3D initialVel1  = linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s;
     const Vel3D expectedVel0 = deltaMomentum / mass0;
     const Vel3D expectedVel1 = initialVel1 - (deltaMomentum / mass1);
 
-    const auto vel0 = molecule.getAtomVelocity(AtomIndex{0});
-    const auto vel1 = molecule.getAtomVelocity(AtomIndex{1});
+    const auto vel0 = molecule.getAtomVelocity(MolecularAtomIndex{0});
+    const auto vel1 = molecule.getAtomVelocity(MolecularAtomIndex{1});
 
     for (std::size_t i = 0; i < 3; ++i)
     {

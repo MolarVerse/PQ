@@ -31,11 +31,15 @@
 TEST(HybridSettingsTest, InnerRegionCenterRoundTrip)
 {
     HybridSettings hybridSettings;
-    hybridSettings.set_innerRegionCenterByUser({4, 2, 9});
+    hybridSettings.set_innerRegionCenterByUser(
+        {GlobalAtomIndex(4), GlobalAtomIndex(2), GlobalAtomIndex(9)}
+    );
 
     EXPECT_EQ(
         hybridSettings.get_innerRegionCenter(),
-        std::vector<size_t>({4, 2, 9})
+        std::vector<GlobalAtomIndex>(
+            {GlobalAtomIndex(4), GlobalAtomIndex(2), GlobalAtomIndex(9)}
+        )
     );
 }
 
@@ -66,7 +70,9 @@ TEST(HybridSettingsTest, FinalizeSortsAndDeduplicatesIndexLists)
     HybridSettings hybridSettings;
     FileSettings   fileSettings;
 
-    hybridSettings.set_innerRegionCenterByUser({4, 2, 2});
+    hybridSettings.set_innerRegionCenterByUser(
+        {GlobalAtomIndex(4), GlobalAtomIndex(2), GlobalAtomIndex(2)}
+    );
     hybridSettings.set_forcedCoreListByUser({3, 1, 3});
     hybridSettings.set_forcedLayerListByUser({5, 7, 8, 9, 8});
     hybridSettings.set_forcedOuterListByUser({8, 9, 10, 9});
@@ -75,7 +81,7 @@ TEST(HybridSettingsTest, FinalizeSortsAndDeduplicatesIndexLists)
 
     EXPECT_EQ(
         hybridSettings.get_innerRegionCenter(),
-        std::vector<size_t>({2, 4})
+        std::vector<GlobalAtomIndex>({GlobalAtomIndex(2), GlobalAtomIndex(4)})
     );
     EXPECT_EQ(hybridSettings.get_forcedCoreList(), std::vector<int>({1, 3}));
     EXPECT_EQ(

@@ -58,10 +58,10 @@ TEST_F(TestTopologySection, processSectionDistanceConstraints)
     const auto& constraintAtomIndices = distanceConstraint.get_atomIndices();
 
     EXPECT_EQ(constraints.getDistConstraints().size(), 1);
-    EXPECT_EQ(constraintMolecules[0], simBox.getMolecules().data());
-    EXPECT_EQ(constraintMolecules[1], &(simBox.getMolecules()[1]));
-    EXPECT_EQ(constraintAtomIndices[0], AtomIndex{0});
-    EXPECT_EQ(constraintAtomIndices[1], AtomIndex{0});
+    EXPECT_EQ(constraintMolecules[0], simBox.get_molecules().data());
+    EXPECT_EQ(constraintMolecules[1], &(simBox.get_molecules()[1]));
+    EXPECT_EQ(constraintAtomIndices[0], MolecularAtomIndex{0});
+    EXPECT_EQ(constraintAtomIndices[1], MolecularAtomIndex{0});
     EXPECT_EQ(distanceConstraint.get_lowerDistance(), 1.0 * angstrom);
     EXPECT_EQ(distanceConstraint.get_upperDistance(), 2.0 * angstrom);
     EXPECT_EQ(

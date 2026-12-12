@@ -35,6 +35,7 @@
 #include "moleculeType.hpp"
 #include "orthorhombicBox.hpp"
 #include "qmSettings.hpp"
+#include "strongTypes.hpp"
 #include "testSetup.hpp"
 #include "throwWithMessage.hpp"
 #include "units/units.hpp"
@@ -113,7 +114,7 @@ TEST_F(TestSetup, setupHybridConfiguresDefaultCenter)
     EXPECT_NO_THROW(setup::setupHybrid(*_engine));
     EXPECT_EQ(
         _settings->hybridSettings.get_innerRegionCenter(),
-        std::vector<size_t>{0}
+        std::vector<GlobalAtomIndex>{GlobalAtomIndex{0}}
     );
 }
 
@@ -121,7 +122,9 @@ TEST_F(TestSetup, setupHybridConfiguresExplicitLists)
 {
     configureValidHybridSettings(*_settings, *_engine);
     _settings->qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
-    _settings->hybridSettings.set_innerRegionCenterByUser({0, 1});
+    _settings->hybridSettings.set_innerRegionCenterByUser(
+        {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+    );
     _settings->hybridSettings.set_forcedCoreListByUser({0});
     _settings->hybridSettings.set_forcedLayerListByUser({1});
     _settings->hybridSettings.set_forcedOuterListByUser({2});
@@ -131,9 +134,15 @@ TEST_F(TestSetup, setupHybridConfiguresExplicitLists)
     addSingleAtomMolecule(*_engine, MolType{3});
 
     EXPECT_NO_THROW(setup::HybridSetup{*_engine}.setup());
-    EXPECT_TRUE(_engine->get_simulationBox().getMolecule(0).isForcedCore());
-    EXPECT_TRUE(_engine->get_simulationBox().getMolecule(1).isForcedLayer());
-    EXPECT_TRUE(_engine->get_simulationBox().getMolecule(2).isForcedOuter());
+    EXPECT_TRUE(_engine->get_simulationBox()
+                    .get_molecules(MoleculeIndex{0})
+                    .isForcedCore());
+    EXPECT_TRUE(_engine->get_simulationBox()
+                    .get_molecules(MoleculeIndex{1})
+                    .isForcedLayer());
+    EXPECT_TRUE(_engine->get_simulationBox()
+                    .get_molecules(MoleculeIndex{2})
+                    .isForcedOuter());
 }
 
 TEST_F(TestSetup, hybridSetupRejectsUnsupportedQmMethods)

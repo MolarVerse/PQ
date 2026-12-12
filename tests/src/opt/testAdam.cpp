@@ -107,7 +107,7 @@ TEST(TestAdam, updateAtStepOneReducesToLearningRateTimesSignOfForce)
     adam.update(learningRate, 1U, box);
 
     // Per-component direction is preserved (no aliasing across xyz in Adam).
-    const auto pos = box.getAtoms()[0]->getPosition();
+    const auto pos = box.get_atoms()[0]->getPosition();
     EXPECT_GT(
         pos[0].numerical_value_in(angstrom),
         0.0
@@ -152,7 +152,7 @@ TEST(TestAdam, updateStoresOldPosition)
     adam.update(0.01, 1U, box);
 
     EXPECT_EQ(
-        box.getAtoms()[0]->getPositionOld(),
+        box.get_atoms()[0]->getPositionOld(),
         linalg::Vec3D(3.0, 4.0, 5.0) * angstrom
     );
 }
@@ -173,8 +173,8 @@ TEST(TestAdam, updateAppliesPBCToNewPosition)
     adam.update(/*learningRate=*/0.5, /*step=*/1U, box);
 
     // After step pos[0] ≈ 9.99 + 0.5 ≈ 10.49 → wraps to ≈ 0.49.
-    EXPECT_LT(box.getAtoms()[0]->getPosition()[0], 1.0 * angstrom);
-    EXPECT_GE(box.getAtoms()[0]->getPosition()[0], 0.0 * angstrom);
+    EXPECT_LT(box.get_atoms()[0]->getPosition()[0], 1.0 * angstrom);
+    EXPECT_GE(box.get_atoms()[0]->getPosition()[0], 0.0 * angstrom);
 }
 
 TEST(TestAdam, updateLeavesPositionUnchangedWhenForceIsZero)
@@ -190,7 +190,7 @@ TEST(TestAdam, updateLeavesPositionUnchangedWhenForceIsZero)
     adam.update(0.1, 1U, box);
 
     EXPECT_EQ(
-        box.getAtoms()[0]->getPosition(),
+        box.get_atoms()[0]->getPosition(),
         linalg::Vec3D(1.0, 2.0, 3.0) * angstrom
     );
 }

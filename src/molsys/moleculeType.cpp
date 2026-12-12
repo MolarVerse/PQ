@@ -182,8 +182,8 @@ namespace molsys
      * @param partialCharge
      */
     void MoleculeType::setPartialCharge(
-        AtomIndex     index,
-        const Charge &partialCharge
+        MolecularAtomIndex index,
+        const Charge      &partialCharge
     )
     {
         _partialCharges[index.get()] = partialCharge;
@@ -235,7 +235,9 @@ namespace molsys
      * @param index
      * @return ExtAtomType
      */
-    ExtAtomType MoleculeType::getExternalAtomType(AtomIndex index) const
+    ExtAtomType MoleculeType::getExternalAtomType(
+        MolecularAtomIndex index
+    ) const
     {
         return _externalAtomTypes[index.get()];
     }
@@ -246,7 +248,7 @@ namespace molsys
      * @param index
      * @return AtomType
      */
-    AtomType MoleculeType::getAtomType(AtomIndex index) const
+    AtomType MoleculeType::getAtomType(MolecularAtomIndex index) const
     {
         return _atomTypes[index.get()];
     }
@@ -296,7 +298,7 @@ namespace molsys
      * @param index
      * @return const Charge&
      */
-    const Charge &MoleculeType::getPartialCharge(AtomIndex index) const
+    const Charge &MoleculeType::getPartialCharge(MolecularAtomIndex index) const
     {
         return _partialCharges[index.get()];
     }
@@ -314,7 +316,7 @@ namespace molsys
      * @param index
      * @return const std::string&
      */
-    const std::string &MoleculeType::getAtomName(AtomIndex index) const
+    const std::string &MoleculeType::getAtomName(MolecularAtomIndex index) const
     {
         return _atomNames[index.get()];
     }

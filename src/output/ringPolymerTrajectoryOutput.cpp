@@ -86,10 +86,10 @@ namespace out
 
         for (size_t i = 0; i < nBeads; ++i)
         {
-            for (const auto &molecule : beads[i].getMolecules())
+            for (const auto &molecule : beads[i].get_molecules())
             {
                 const auto nAtoms = molecule.getNumberOfAtoms();
-                for (AtomIndex j{0}; j.get() < nAtoms; ++j)
+                for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
                     const auto atomName = molecule.getAtomName(j);
                     const auto x =
@@ -141,11 +141,11 @@ namespace out
 
         for (size_t i = 0; i < nBeads; ++i)
         {
-            for (const auto &molecule : beads[i].getMolecules())
+            for (const auto &molecule : beads[i].get_molecules())
             {
                 const auto nAtoms = molecule.getNumberOfAtoms();
 
-                for (AtomIndex j{0}; j.get() < nAtoms; ++j)
+                for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
                     const auto atomName = molecule.getAtomName(j);
                     const auto vel =
@@ -202,11 +202,11 @@ namespace out
 
         for (size_t i = 0; i < beads.size(); ++i)
         {
-            for (const auto &molecule : beads[i].getMolecules())
+            for (const auto &molecule : beads[i].get_molecules())
             {
                 const auto nAtoms = molecule.getNumberOfAtoms();
 
-                for (AtomIndex j{0}; j.get() < nAtoms; ++j)
+                for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
                     const auto atomName = molecule.getAtomName(j);
                     const auto forceX   = molecule.getAtomForce(j)[0];
@@ -256,7 +256,7 @@ namespace out
 
         for (size_t i = 0; i < beads.size(); ++i)
         {
-            for (const auto &molecule : beads[i].getMolecules())
+            for (const auto &molecule : beads[i].get_molecules())
             {
                 for (const auto &atom : molecule.getAtoms())
                 {
