@@ -39,8 +39,6 @@
 #include "perfBenchSetup.hpp"
 #include "perfCVSetup.hpp"
 #include "physicalData.hpp"
-#include "simulationBox.hpp"
-#include "strongTypes.hpp"
 #include "units/units.hpp"
 
 int main()
