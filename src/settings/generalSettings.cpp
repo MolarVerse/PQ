@@ -55,6 +55,13 @@ void GeneralSettings::finalize(ReferenceSettings &referenceSettings)
             );
 
         _integrator.setBySystem(IntegratorType::NONE);
+
+        if (_cvsActivated.get())
+        {
+            throw exc::InputFileException(
+                "Enhanced sampling can only be used with MD job types."
+            );
+        }
     }
     else
     {
