@@ -1,0 +1,1 @@
+- Added an integration test of the cell list with the stochastic rescaling manostat, and made the test with the Berendsen manostat detect a stale list of neighbouring cells.

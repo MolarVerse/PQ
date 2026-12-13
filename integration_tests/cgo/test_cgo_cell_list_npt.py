@@ -34,15 +34,23 @@ cells while it is in use. Two tests cover this:
 - the same input with a fast manostat (relaxation time 0.1 ps: the box moves
   between 26.6 and 31.4 Angstrom in 10 steps) must give the same result with
   and without the cell list. No reference data is needed: the two runs are
-  compared with each other, the brute-force run is the reference.
+  compared with each other, the brute-force run is the reference. It runs with
+  the Berendsen and with the stochastic rescaling manostat (fixed seed).
 
-The second test uses 16 cells per dimension. Rebuilding the cells matters only
-when the box changes the number of neighbouring cells a pair search needs,
-ceil(cutoff / cell size). With 16 cells the box of the start file needs 6, and
-the box at its smallest needs 7: a cell list that keeps its first layout then
-misses the pairs between 9.96 and 10 Angstrom, which the forces show at once.
-(With the default of 7 cells the number stays 3 for every box of this run, a
-stale layout would still give the right result, and the test could not tell.)
+The second test uses 15 cells per dimension and a cutoff of 10.9 Angstrom.
+Rebuilding the cells matters only when the box changes the number of
+neighbouring cells a pair search needs, ceil(cutoff / cell size). With 15 cells
+the box of the start file needs 6, and every box below 27.25 Angstrom needs 7.
+Every seed of the stochastic manostat that was tried gets there (the smallest
+box of 15 seeds was between 26.6 and 27.0 Angstrom).
+
+The cutoff matters as well: a list that keeps its first 6 neighbours misses
+only pairs just below the cutoff, and cgo is a crystal, so most distances do
+not occur. Two lattice constants are 10.98 Angstrom in the start box and come
+below 10.9 Angstrom when the box shrinks, so about 100 pairs are missed. With
+the cutoff of 10 Angstrom of the input file not a single pair is, and the test
+could not tell. The same holds for the default of 7 cells, where the number of
+neighbours never changes in this run.
 """
 
 import pathlib
@@ -54,9 +62,11 @@ import pytest
 from conftest import execute_pq
 from analysis import check_pq_output
 
-FAST_MANOSTAT = 0.1  # ps, relaxation time of the Berendsen manostat
-CELL_NUMBER = 16
-CUTOFF = 10.0  # Angstrom, rcoulomb of run-01_NPT.in
+FAST_MANOSTAT = 0.1  # ps, relaxation time of the manostat
+BERENDSEN = "manostat = berendsen;"
+STOCHASTIC = "manostat = stochastic_rescaling; random_seed = 1;"
+CELL_NUMBER = 15
+CUTOFF = 10.9  # Angstrom
 
 # the cell list sums the pair interactions in a different order than the brute
 # force loop, so the results agree to rounding (measured: positions and
@@ -70,12 +80,20 @@ BOX_TOLERANCE = 1e-9  # relative
 
 
 def _write_input(target, prefix, cell_list, relaxation_time=None,
-                 every_step=False, cell_number=None):
+                 every_step=False, cell_number=None, manostat=BERENDSEN,
+                 cutoff=None):
     text = pathlib.Path("run-01_NPT.in").read_text()
+    assert BERENDSEN in text
+    text = text.replace(BERENDSEN, manostat, 1)
     text = re.sub(r"file_prefix\s*=\s*[^;]+", f"file_prefix = {prefix}", text)
 
     if every_step:
         text = re.sub(r"output_freq\s*=\s*\d+", "output_freq = 1", text)
+
+    if cutoff is not None:
+        text, count = re.subn(r"rcoulomb\s*=\s*[0-9.]+",
+                              f"rcoulomb = {cutoff}", text)
+        assert count == 1
 
     if relaxation_time is not None:
         text = re.sub(r"p_relaxation\s*=\s*[0-9.]+",
@@ -91,9 +109,9 @@ def _write_input(target, prefix, cell_list, relaxation_time=None,
 
 
 def _run(prefix, cell_list, relaxation_time=None, every_step=False,
-         cell_number=None):
+         cell_number=None, manostat=BERENDSEN, cutoff=None):
     _write_input(f"{prefix}.in", prefix, cell_list, relaxation_time,
-                 every_step, cell_number)
+                 every_step, cell_number, manostat, cutoff)
 
     _, stderr = execute_pq(f"{prefix}.in")
 
@@ -150,11 +168,14 @@ def test_cgo_NPT_cellList(test_with_data_dir):
 
 
 @pytest.mark.parametrize("example_dir", ["cgo/"], indirect=False)
-def test_cgo_NPT_cellList_follows_a_moving_box(test_with_data_dir):
+@pytest.mark.parametrize("manostat", [BERENDSEN, STOCHASTIC],
+                         ids=["berendsen", "stochastic_rescaling"])
+def test_cgo_NPT_cellList_follows_a_moving_box(test_with_data_dir, manostat):
     _run("brute_force", cell_list=False, relaxation_time=FAST_MANOSTAT,
-         every_step=True)
+         every_step=True, manostat=manostat, cutoff=CUTOFF)
     _run("cell_list", cell_list=True, relaxation_time=FAST_MANOSTAT,
-         every_step=True, cell_number=CELL_NUMBER)
+         every_step=True, cell_number=CELL_NUMBER, manostat=manostat,
+         cutoff=CUTOFF)
 
     # the test is only meaningful if the layout of the cells had to change: the
     # smallest box of the run needs more neighbouring cells than the start box
