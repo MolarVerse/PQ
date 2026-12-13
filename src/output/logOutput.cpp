@@ -227,7 +227,7 @@ namespace out
     }
 
     /**
-     * @brief set the filename for the log output
+     * @brief set the file name for the log output
      *
      * @details closes a currently open file and drops queued warnings, so the
      * singleton starts from a clean state

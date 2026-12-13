@@ -78,6 +78,12 @@ TEST_F(TestSetup, setupOutputFilesOptJobUsesPrefixedFilesAndWritesLogHeader)
     // the outputs get their final names when the engine is constructed
     engine::OptEngine optEngine(*_settings);
 
+    // what driver::Driver::openLogFile does, the driver does not run here
+    out::LogOutput::get().set_fileName(
+        _settings->outputFiles.getFileName(LogFile)
+    );
+    out::LogOutput::get().writeHeader();
+
     EXPECT_NO_THROW(setup::setupOutputFiles(optEngine));
     out::LogOutput::get().close();
 

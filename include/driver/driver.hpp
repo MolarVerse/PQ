@@ -39,7 +39,7 @@ namespace driver
         static void run(const std::string& inputFileName);
 
        private:
-        static void openLogFile(const Settings& settings);
+        static void _openLogFile(const Settings& settings);
     };
 }   // namespace driver
 

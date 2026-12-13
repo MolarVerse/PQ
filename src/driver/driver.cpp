@@ -46,7 +46,7 @@ namespace driver
         settings.finalize();
         settings.validate();
 
-        openLogFile(settings);
+        _openLogFile(settings);
 
         std::unique_ptr<engine::Engine> engine =
             engine::engineFactory.at(settings.generalSettings.get_jobType())(
@@ -66,7 +66,7 @@ namespace driver
      * @param settings The simulation settings containing the output file
      * information.
      */
-    void Driver::openLogFile(const Settings &settings)
+    void Driver::_openLogFile(const Settings &settings)
     {
         out::LogOutput::get().set_fileName(
             settings.outputFiles.getFileName(LogFile)
