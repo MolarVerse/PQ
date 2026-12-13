@@ -71,6 +71,8 @@ class GeneralSettings
 
     Setting<bool, "IntraNonBondedActivated"> _isIntraNonBondedActivated{false};
 
+    Setting<bool, "CVs Activated"> _cvsActivated{false};
+
    public:
     void finalize(ReferenceSettings &referenceSettings);
 
@@ -91,6 +93,7 @@ class GeneralSettings
     SETTING_GETTER_AND_SETTER_BY_USER(_randomSeed);
     SETTING_GETTER_AND_SETTER_BY_USER(_integrator);
     SETTING_GETTER_AND_SETTER_BY_USER(_numberOfCells);
+    SETTING_GETTER_AND_SETTER_BY_USER(_cvsActivated);
 
     SETTING_IS_SET_BY_USER(_jobType);
     SETTING_IS_SET_BY_USER(_randomSeed);

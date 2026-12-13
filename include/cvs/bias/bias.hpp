@@ -23,6 +23,9 @@
 #ifndef CVS__BIAS__BIAS_HPP
 #define CVS__BIAS__BIAS_HPP
 
+#include <string>
+
+#include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
@@ -54,6 +57,18 @@ namespace cv
         virtual EnergyPerMol apply(
             const molsys::SimulationBox& simulationBox
         ) = 0;
+
+        [[nodiscard]]
+        virtual CVLabel getCVLabel() const = 0;
+
+        /**
+         * @brief one-line description of the bias and its parameters, used as
+         * a comment line in the CV output file
+         *
+         * @return std::string
+         */
+        [[nodiscard]]
+        virtual std::string describe() const = 0;
     };
 }   // namespace cv
 

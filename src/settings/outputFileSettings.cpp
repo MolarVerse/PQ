@@ -31,6 +31,7 @@
 #include "exceptions.hpp"
 #include "fileExtensions.hpp"
 #include "fileInfo.hpp"
+#include "generalSettings.hpp"
 
 OutputFileSettings::OutputFileSettings()
 {
@@ -62,6 +63,7 @@ OutputFileSettings::OutputFileSettings()
     _register(ExtXYZFile);
     _register(H5MDFile);
     _register(ASEFile);
+    _register(CvFile);
 }
 
 /**
@@ -94,7 +96,10 @@ void OutputFileSettings::_register(const FileInfo& fileInfo)
  * @throw exc::InputFileException if a required file exists and output files
  * must not be overwritten
  */
-void OutputFileSettings::finalize(JobType jobType, bool optimizeBeforeHessian)
+void OutputFileSettings::finalize(
+    const GeneralSettings& generalSettings,
+    bool                   optimizeBeforeHessian
+)
 {
     std::string prefix;
 
@@ -108,7 +113,7 @@ void OutputFileSettings::finalize(JobType jobType, bool optimizeBeforeHessian)
 
     _replaceDefaultValues(prefix);
 
-    _throwIfRequiredFileExists(jobType, optimizeBeforeHessian);
+    _throwIfRequiredFileExists(generalSettings, optimizeBeforeHessian);
 }
 
 /**
@@ -126,8 +131,8 @@ void OutputFileSettings::finalize(JobType jobType, bool optimizeBeforeHessian)
  * @return the file infos, each of which has a registered file name
  */
 std::vector<FileInfo> OutputFileSettings::_getRequiredFiles(
-    JobType jobType,
-    bool    optimizeBeforeHessian
+    const GeneralSettings& generalSettings,
+    bool                   optimizeBeforeHessian
 ) const
 {
     std::vector<FileInfo> files = {
@@ -137,6 +142,8 @@ std::vector<FileInfo> OutputFileSettings::_getRequiredFiles(
         EnergyFile,
         InfoFile,
     };
+
+    const auto& jobType = generalSettings.get_jobType();
 
     const auto isMD   = isMDJobType(jobType);
     const auto format = _trajFormat.get();
@@ -192,6 +199,11 @@ std::vector<FileInfo> OutputFileSettings::_getRequiredFiles(
         );
     }
 
+    if (generalSettings.get_cvsActivated())
+    {
+        files.emplace_back(CvFile);
+    }
+
     return files;
 }
 
@@ -205,8 +217,8 @@ std::vector<FileInfo> OutputFileSettings::_getRequiredFiles(
  * must not be overwritten
  */
 void OutputFileSettings::_throwIfRequiredFileExists(
-    JobType jobType,
-    bool    optimizeBeforeHessian
+    const GeneralSettings& generalSettings,
+    bool                   optimizeBeforeHessian
 ) const
 {
     if (_overwriteOutputFiles.get())
@@ -215,7 +227,7 @@ void OutputFileSettings::_throwIfRequiredFileExists(
     }
 
     for (const auto& fileInfo :
-         _getRequiredFiles(jobType, optimizeBeforeHessian))
+         _getRequiredFiles(generalSettings, optimizeBeforeHessian))
     {
         const auto fileName = getFileName(fileInfo);
 

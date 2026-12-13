@@ -35,8 +35,12 @@ namespace cv
      * @param atom1
      * @param atom2
      */
-    DistanceCV::DistanceCV(molsys::Atom *atom1, molsys::Atom *atom2)
-        : CollectiveVariable({atom1, atom2})
+    DistanceCV::DistanceCV(
+        molsys::Atom *atom1,
+        molsys::Atom *atom2,
+        CVLabel       label
+    )
+        : CollectiveVariable({atom1, atom2}, std::move(label))
     {
     }
 
@@ -101,7 +105,8 @@ namespace cv
     std::string DistanceCV::describe() const
     {
         return std::format(
-            R"(distance CV between atom "{}" and atom "{}")",
+            R"({}, distance CV between atom "{}" and atom "{}")",
+            get_label().toString(),
             get_atoms()[0]->getName(),
             get_atoms()[1]->getName()
         );

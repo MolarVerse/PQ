@@ -44,9 +44,10 @@ namespace cv
         molsys::Atom *atom1,
         molsys::Atom *atom2,
         molsys::Atom *atom3,
-        molsys::Atom *atom4
+        molsys::Atom *atom4,
+        CVLabel       label
     )
-        : CollectiveVariable({atom1, atom2, atom3, atom4})
+        : CollectiveVariable({atom1, atom2, atom3, atom4}, std::move(label))
     {
     }
 
@@ -183,7 +184,8 @@ namespace cv
     std::string DihedralCV::describe() const
     {
         return std::format(
-            R"(dihedral CV, atoms "{}"-"{}"-"{}"-"{}")",
+            R"({}, dihedral CV between atoms "{}"-"{}"-"{}"-"{}")",
+            get_label().toString(),
             get_atoms()[0]->getName(),
             get_atoms()[1]->getName(),
             get_atoms()[2]->getName(),

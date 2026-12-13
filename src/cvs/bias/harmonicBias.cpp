@@ -22,6 +22,12 @@
 
 #include "cvs/bias/harmonicBias.hpp"
 
+#include <format>
+#include <string>
+#include <type_traits>
+
+#include "units/units.hpp"
+
 namespace cv
 {
     /**
@@ -58,6 +64,52 @@ namespace cv
         _cv->applyBiasForce(simulationBox, _forceConstant * delta);
 
         return 0.5 * _forceConstant * delta * delta;
+    }
+
+    /**
+     * Get the label of the collective variable associated with this bias.
+     *
+     * @return The label of the collective variable.
+     */
+    template <typename Q>
+    CVLabel HarmonicBias<Q>::getCVLabel() const
+    {
+        return _cv->get_label();
+    }
+
+    /**
+     * Describe the bias for the header of the CV output file.
+     *
+     * @details distances are given in Angstrom, angles in degrees, the force
+     * constant in kcal/mol per squared unit of the CV
+     *
+     * @return The description of the bias.
+     */
+    template <typename Q>
+    std::string HarmonicBias<Q>::describe() const
+    {
+        double target = 0.0;
+        double k      = 0.0;
+
+        if constexpr (std::is_same_v<Q, Angle>)
+        {
+            target = _target.numerical_value_in(deg);
+            k = _forceConstant.numerical_value_in(kcal_per_mol / (deg * deg));
+        }
+        else
+        {
+            target = _target.numerical_value_in(angstrom);
+            k      = _forceConstant.numerical_value_in(
+                kcal_per_mol / (angstrom * angstrom)
+            );
+        }
+
+        return std::format(
+            "bias harmonic cv={} target={:.6f} k={:.6f}",
+            _cv->get_label().get(),
+            target,
+            k
+        );
     }
 
     template class HarmonicBias<Pos>;
