@@ -88,18 +88,19 @@ namespace cv
     template <typename Q>
     std::string HarmonicBias<Q>::describe() const
     {
-        double target = 0.0;
-        double k      = 0.0;
+        double target        = 0.0;
+        double forceConstant = 0.0;
 
         if constexpr (std::is_same_v<Q, Angle>)
         {
             target = _target.numerical_value_in(deg);
-            k = _forceConstant.numerical_value_in(kcal_per_mol / (deg * deg));
+            forceConstant =
+                _forceConstant.numerical_value_in(kcal_per_mol / (deg * deg));
         }
         else
         {
-            target = _target.numerical_value_in(angstrom);
-            k      = _forceConstant.numerical_value_in(
+            target        = _target.numerical_value_in(angstrom);
+            forceConstant = _forceConstant.numerical_value_in(
                 kcal_per_mol / (angstrom * angstrom)
             );
         }
@@ -108,7 +109,7 @@ namespace cv
             "bias harmonic cv={} target={:.6f} k={:.6f}",
             _cv->get_label().get(),
             target,
-            k
+            forceConstant
         );
     }
 

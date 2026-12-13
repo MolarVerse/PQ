@@ -125,7 +125,8 @@ void OutputFileSettings::finalize(
  * these four for other MD trajectory formats, and the files of the
  * hybrid, ring polymer and optimization variants
  *
- * @param jobType
+ * @param generalSettings the general settings of the current run, used to
+ * determine which files are required
  * @param optimizeBeforeHessian whether a hessian run optimizes first
  *
  * @return the file infos, each of which has a registered file name

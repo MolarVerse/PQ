@@ -40,39 +40,43 @@
 class TestBiasManager : public TestCV
 {
    protected:
-    void SetUp() override
-    {
-        TestCV::SetUp();
-        _addAtom({0.0, 0.0, 0.0});
-        _addAtom({3.0, 0.0, 0.0});
-        _addAtom({3.0, 4.0, 0.0});
-    }
+    void SetUp() override;
 
     [[nodiscard]]
-    cv::BiasManager _makeManager() const
-    {
-        const std::vector<cv::CVSpec> cvSpecs = {
-            {.label       = CVLabel{"d2"},
-             .type        = CVType::Distance,
-             .atomIndices = {AtomIndex{1}, AtomIndex{2}}},
-            {.label       = CVLabel{"d1"},
-             .type        = CVType::Distance,
-             .atomIndices = {AtomIndex{0}, AtomIndex{1}}},
-            {.label       = CVLabel{"a1"},
-             .type        = CVType::Angle,
-             .atomIndices = {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}},
-        };
-        const std::vector<cv::BiasSpec> biasSpecs = {
-            cv::HarmonicSpec<Distance>{
-                .cv     = CVLabel{"d1"},
-                .target = 2.0 * angstrom,
-                .k      = 10.0 * kcal_per_mol / (angstrom * angstrom)
-            },
-        };
-
-        return {cv::makeCVs(cvSpecs, _simulationBox), biasSpecs};
-    }
+    cv::BiasManager _makeManager() const;
 };
+
+void TestBiasManager::SetUp()
+{
+    TestCV::SetUp();
+    _addAtom({0.0, 0.0, 0.0});
+    _addAtom({3.0, 0.0, 0.0});
+    _addAtom({3.0, 4.0, 0.0});
+}
+
+cv::BiasManager TestBiasManager::_makeManager() const
+{
+    const std::vector<cv::CVSpec> cvSpecs = {
+        {.label       = CVLabel{"d2"},
+         .type        = CVType::Distance,
+         .atomIndices = {AtomIndex{1}, AtomIndex{2}}},
+        {.label       = CVLabel{"d1"},
+         .type        = CVType::Distance,
+         .atomIndices = {AtomIndex{0}, AtomIndex{1}}},
+        {.label       = CVLabel{"a1"},
+         .type        = CVType::Angle,
+         .atomIndices = {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}},
+    };
+    const std::vector<cv::BiasSpec> biasSpecs = {
+        cv::HarmonicSpec<Distance>{
+            .cv     = CVLabel{"d1"},
+            .target = 2.0 * angstrom,
+            .k      = 10.0 * kcal_per_mol / (angstrom * angstrom)
+        },
+    };
+
+    return {cv::makeCVs(cvSpecs, _simulationBox), biasSpecs};
+}
 
 /**
  * @brief the CV entries are sorted by label and the bias entries follow the
@@ -109,12 +113,12 @@ TEST_F(TestBiasManager, applyUpdatesValuesAndEnergies)
         1.0e-12
     );
 
-    const auto &d1 =
+    const auto &distance1 =
         std::get<Distance>(manager.getCVEntry(CVLabel{"d1"}).value);
-    const auto &d2 =
+    const auto &distance2 =
         std::get<Distance>(manager.getCVEntry(CVLabel{"d2"}).value);
-    EXPECT_NEAR(d1.numerical_value_in(angstrom), 3.0, 1.0e-12);
-    EXPECT_NEAR(d2.numerical_value_in(angstrom), 4.0, 1.0e-12);
+    EXPECT_NEAR(distance1.numerical_value_in(angstrom), 3.0, 1.0e-12);
+    EXPECT_NEAR(distance2.numerical_value_in(angstrom), 4.0, 1.0e-12);
 
     // a second call must not accumulate the energy
     const auto again = manager.apply(_simulationBox);

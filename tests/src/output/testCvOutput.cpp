@@ -32,35 +32,39 @@
 #include "cvs/bias/biasManager.hpp"
 #include "cvs/bias/biasSpec.hpp"
 #include "cvs/cv/cvSpec.hpp"
+#include "cvs/testCV.hpp"
 #include "enums/cv.hpp"
 #include "strongTypes.hpp"
-#include "testCV.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
 
 class TestCvOutput : public TestCV
 {
    protected:
-    static constexpr auto FILE_NAME = "default.cv";
+    static constexpr auto _fileName = "default.cv";
 
-    void TearDown() override
-    {
-        static_cast<void>(std::filesystem::remove(FILE_NAME));
-    }
+    void TearDown() override;
 
     [[nodiscard]]
-    static std::vector<std::string> _readLines()
-    {
-        std::ifstream            file(FILE_NAME);
-        std::vector<std::string> lines;
-        std::string              line;
-        while (std::getline(file, line))
-        {
-            lines.push_back(line);
-        }
-        return lines;
-    }
+    static std::vector<std::string> _readLines();
 };
+
+void TestCvOutput::TearDown()
+{
+    static_cast<void>(std::filesystem::remove(_fileName));
+}
+
+std::vector<std::string> TestCvOutput::_readLines()
+{
+    std::ifstream            file(_fileName);
+    std::vector<std::string> lines;
+    std::string              line;
+    while (std::getline(file, line))
+    {
+        lines.push_back(line);
+    }
+    return lines;
+}
 
 /**
  * @brief header with one comment line per bias, a column line with all CVs,
@@ -91,7 +95,7 @@ TEST_F(TestCvOutput, writeHeaderAndLines)
     cv::BiasManager manager{cv::makeCVs(cvSpecs, _simulationBox), biasSpecs};
     static_cast<void>(manager.apply(_simulationBox));
 
-    out::CvOutput output(FILE_NAME);
+    out::CvOutput output(_fileName);
     output.write(0, 0.0 * ps, manager);
     output.write(10, 10.0 * ps, manager);
     output.close();
@@ -123,7 +127,7 @@ TEST_F(TestCvOutput, writeWithoutBiases)
 {
     cv::BiasManager manager;
 
-    out::CvOutput output(FILE_NAME);
+    out::CvOutput output(_fileName);
     output.write(5, 1.5 * ps, manager);
     output.close();
 
