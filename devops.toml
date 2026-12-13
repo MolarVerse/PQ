@@ -22,7 +22,7 @@ header_guard_pattern = "{path}_{ext}"
 
 #style_checks = true
 #license_header_check = true
-#license_header = <some file path>
+license_header = "config/licenseHeader.txt"
 #ast_checks = true
 ast_check_compile_args = ["-std=c++23", "-Iinclude/concepts"]
 ast_check_enabled_ids = [

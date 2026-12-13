@@ -28,6 +28,7 @@
 #include <string>
 #include <vector>
 
+#include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
@@ -66,14 +67,16 @@ namespace cv
     {
        public:
         using value_type = Q;
-        // for dEdCV
-        using gradient_type = mstd::quantity<EnergyPerMol::unit / Q::unit>;
 
        private:
         std::vector<molsys::Atom *> _atoms;
+        CVLabel                     _label;
 
        public:
-        explicit CollectiveVariable(std::vector<molsys::Atom *> atoms);
+        explicit CollectiveVariable(
+            std::vector<molsys::Atom *> atoms,
+            CVLabel                     label
+        );
         virtual ~CollectiveVariable() = default;
 
         /**
@@ -103,7 +106,7 @@ namespace cv
          */
         virtual void applyBiasForce(
             const molsys::SimulationBox &simulationBox,
-            const gradient_type         &dEdCV
+            const ForceFor<Q>           &dEdCV
         ) const = 0;
 
         /**
@@ -124,6 +127,7 @@ namespace cv
         [[nodiscard]] virtual std::string describe() const = 0;
 
         CONST_GETTER(_atoms);
+        CONST_GETTER(_label);
     };
 
 }   // namespace cv

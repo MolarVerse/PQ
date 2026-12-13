@@ -40,19 +40,13 @@ namespace molsys
     class SimulationBox;   // forward declaration
 }   // namespace molsys
 
-namespace out
-{
-    class LogOutput;   // forward declaration
-}   // namespace out
-
 struct Settings;   // forward declaration
 
 namespace input::molDescriptor
 {
     void readMolDescriptor(
         molsys::SimulationBox &simulationBox,
-        const Settings        &settings,
-        out::LogOutput        &logOutput
+        const Settings        &settings
     );
 
     /**

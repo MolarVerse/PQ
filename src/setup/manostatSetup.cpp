@@ -49,8 +49,7 @@ namespace setup
         if (!isMDJobType(engine.getSettings().generalSettings.get_jobType()))
             return;
 
-        out::StdoutOutput::writeSetup("Manostat");
-        engine.getLogOutput().writeSetup("Manostat");
+        out::LogOutput::get().writeSetup("Manostat", true);
 
         ManostatSetup manostatSetup(dynamic_cast<engine::MDEngine &>(engine));
         manostatSetup.setup();
@@ -87,8 +86,8 @@ namespace setup
                 "Atomic virial is inconsistent with molecular scaling for "
                 "multi-atom molecules. Recommended: virial = molecular. "
                 "Continuing with virial = atomic.";
-            out::StdoutOutput::writeSetupWarning(warning);
-            _engine.getLogOutput().writeSetupWarning(warning);
+
+            out::LogOutput::get().writeSetupWarning(warning, true);
         }
 
         validateIsotropyFixedAxisCombination();
@@ -139,15 +138,14 @@ namespace setup
     void ManostatSetup::_writeSetupInfo() const
     {
         const auto &manostatSettings = _engine.getSettings().manostatSettings;
-        auto       &logOutput        = _engine.getLogOutput();
 
-        _writeManostatSelection(logOutput, manostatSettings);
+        _writeManostatSelection(manostatSettings);
 
         if (manostatSettings.isBerendsenBased())
-            _writeBerendsenSetup(logOutput, manostatSettings);
+            _writeBerendsenSetup(manostatSettings);
 
         if (manostatSettings.get_manostatType() != ManostatType::NONE)
-            _writeIsotropy(logOutput, manostatSettings);
+            _writeIsotropy(manostatSettings);
     }
 
     /**
@@ -155,10 +153,10 @@ namespace setup
      *
      */
     void ManostatSetup::_writeManostatSelection(
-        out::LogOutput         &logOutput,
         const ManostatSettings &manostatSettings
     )
     {
+        auto &logOutput = out::LogOutput::get();
         switch (manostatSettings.get_manostatType())
         {
             using enum ManostatType;
@@ -183,14 +181,13 @@ namespace setup
      * @brief write berendsen setup
      *
      */
-    void ManostatSetup::_writeBerendsenSetup(
-        out::LogOutput         &logOutput,
-        const ManostatSettings &settings
-    )
+    void ManostatSetup::_writeBerendsenSetup(const ManostatSettings &settings)
     {
         const auto pressure = settings.get_targetPressure();
         const auto tau      = settings.get_tau();
         const auto compr    = settings.get_compressibility();
+
+        auto &logOutput = out::LogOutput::get();
 
         logOutput.writeSetupInfo(
             std::format("Target pressure: {}", pressure.in(bar))
@@ -208,12 +205,10 @@ namespace setup
      * @brief write isotropy setup
      *
      */
-    void ManostatSetup::_writeIsotropy(
-        out::LogOutput         &logOutput,
-        const ManostatSettings &settings
-    )
+    void ManostatSetup::_writeIsotropy(const ManostatSettings &settings)
     {
-        const auto &isotropy = settings.get_isotropy();
+        auto       &logOutput = out::LogOutput::get();
+        const auto &isotropy  = settings.get_isotropy();
 
         switch (isotropy)
         {

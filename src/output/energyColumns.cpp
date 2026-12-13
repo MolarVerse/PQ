@@ -22,9 +22,11 @@
 
 #include "energyColumns.hpp"
 
+#include <algorithm>
 #include <format>
 
 #include "constraintSettings.hpp"
+#include "enums/units.hpp"
 #include "forceFieldSettings.hpp"
 #include "generalSettings.hpp"
 #include "manostatSettings.hpp"
@@ -59,35 +61,40 @@ namespace out
     {
         using enum EnergyColumnFormat;
 
-        constexpr std::string_view kcal = "kcal/mol";
+        const auto &units = settings.unitSettings.getPQOutputUnits();
 
-        _add({
-            .name  = "TEMPERATURE",
-            .unit  = "K",
-            .value = physicalData.get_temperature()
-                         .quantity_from_zero()
-                         .numerical_value_in(K),
-        });
+        const auto energyUnitLabel =
+            unitLabel(units.energy, UnitLabelStyle::Input);
+
+        _add(
+            {.name  = "TEMPERATURE",
+             .unit  = unitLabel(units.temperature, UnitLabelStyle::Input),
+             .value = toUnit(
+                 physicalData.get_temperature().quantity_from_zero(),
+                 units.temperature
+             )}
+        );
         _add({
             .name  = "PRESSURE",
-            .unit  = "bar",
-            .value = physicalData.get_pressure().numerical_value_in(bar),
+            .unit  = unitLabel(units.pressure, UnitLabelStyle::Input),
+            .value = toUnit(physicalData.get_pressure(), units.pressure),
         });
         _add({
-            .name = "E(TOT)",
-            .unit = kcal,
-            .value =
-                physicalData.getTotalEnergy().numerical_value_in(kcal_per_mol),
+            .name  = "E(TOT)",
+            .unit  = energyUnitLabel,
+            .value = toUnit(physicalData.getTotalEnergy(), units.energy),
         });
 
         if (isQMActivated(settings.generalSettings.get_jobType()))
         {
             _add({
                 .name  = "E(QM)",
-                .unit  = kcal,
-                .value = (physicalData.get_qmEnergy() -
-                          physicalData.get_qmReferenceEnergy())
-                             .numerical_value_in(kcal_per_mol),
+                .unit  = energyUnitLabel,
+                .value = toUnit(
+                    physicalData.get_qmEnergy() -
+                        physicalData.get_qmReferenceEnergy(),
+                    units.energy
+                ),
             });
             _add({
                 .name  = "N(QM-ATOMS)",
@@ -98,33 +105,27 @@ namespace out
 
         _add({
             .name  = "E(KIN)",
-            .unit  = kcal,
-            .value = physicalData.get_kineticEnergy().numerical_value_in(
-                kcal_per_mol
-            ),
+            .unit  = energyUnitLabel,
+            .value = toUnit(physicalData.get_kineticEnergy(), units.energy),
         });
         _add({
-            .name = "E(INTRA)",
-            .unit = kcal,
-            .value =
-                physicalData.getIntraEnergy().numerical_value_in(kcal_per_mol),
+            .name  = "E(INTRA)",
+            .unit  = energyUnitLabel,
+            .value = toUnit(physicalData.getIntraEnergy(), units.energy),
         });
 
         if (isMMActivated(settings.generalSettings.get_jobType()))
         {
             _add({
                 .name  = "E(COUL)",
-                .unit  = kcal,
-                .value = physicalData.get_coulombEnergy().numerical_value_in(
-                    kcal_per_mol
-                ),
+                .unit  = energyUnitLabel,
+                .value = toUnit(physicalData.get_coulombEnergy(), units.energy),
             });
             _add({
-                .name  = "E(NON-COUL)",
-                .unit  = kcal,
-                .value = physicalData.get_nonCoulombEnergy().numerical_value_in(
-                    kcal_per_mol
-                ),
+                .name = "E(NON-COUL)",
+                .unit = energyUnitLabel,
+                .value =
+                    toUnit(physicalData.get_nonCoulombEnergy(), units.energy),
             });
         }
 
@@ -132,31 +133,25 @@ namespace out
         {
             _add({
                 .name  = "E(BOND)",
-                .unit  = kcal,
-                .value = physicalData.get_bondEnergy().numerical_value_in(
-                    kcal_per_mol
-                ),
+                .unit  = energyUnitLabel,
+                .value = toUnit(physicalData.get_bondEnergy(), units.energy),
             });
             _add({
                 .name  = "E(ANGLE)",
-                .unit  = kcal,
-                .value = physicalData.get_angleEnergy().numerical_value_in(
-                    kcal_per_mol
-                ),
+                .unit  = energyUnitLabel,
+                .value = toUnit(physicalData.get_angleEnergy(), units.energy),
             });
             _add({
-                .name  = "E(DIHEDRAL)",
-                .unit  = kcal,
-                .value = physicalData.get_dihedralEnergy().numerical_value_in(
-                    kcal_per_mol
-                ),
+                .name = "E(DIHEDRAL)",
+                .unit = energyUnitLabel,
+                .value =
+                    toUnit(physicalData.get_dihedralEnergy(), units.energy),
             });
             _add({
-                .name  = "E(IMPROPER)",
-                .unit  = kcal,
-                .value = physicalData.get_improperEnergy().numerical_value_in(
-                    kcal_per_mol
-                ),
+                .name = "E(IMPROPER)",
+                .unit = energyUnitLabel,
+                .value =
+                    toUnit(physicalData.get_improperEnergy(), units.energy),
             });
         }
 
@@ -168,35 +163,35 @@ namespace out
                 .value = physicalData.get_numberOfSmoothingMol(),
             });
             _add({
-                .name  = "E(QM-REF)",
-                .unit  = kcal,
-                .value = physicalData.get_qmReferenceEnergy()
-                             .numerical_value_in(kcal_per_mol),
+                .name = "E(QM-REF)",
+                .unit = energyUnitLabel,
+                .value =
+                    toUnit(physicalData.get_qmReferenceEnergy(), units.energy),
             });
         }
 
         if (settings.manostatSettings.get_manostatType() != ManostatType::NONE)
         {
             _add({
-                .name = "VOLUME",
-                .unit = "A^3",
-                .value =
-                    physicalData.get_volume().numerical_value_in(angstrom3),
+                .name  = "VOLUME",
+                .unit  = unitLabel(units.volume, UnitLabelStyle::Input),
+                .value = toUnit(physicalData.get_volume(), units.volume),
             });
             _add({
-                .name = "DENSITY",
-                .unit = "g/cm^3",
-                .value =
-                    physicalData.get_density().numerical_value_in(kg_per_litre),
+                .name  = "DENSITY",
+                .unit  = unitLabel(units.density, UnitLabelStyle::Input),
+                .value = toUnit(physicalData.get_density(), units.density),
             });
 
             if (settings.manostatSettings.get_fixedAxis() != FixedAxis::NONE)
             {
                 _add({
                     .name  = "P(COUPLED)",
-                    .unit  = "bar",
-                    .value = physicalData.get_coupledPressure()
-                                 .numerical_value_in(bar),
+                    .unit  = unitLabel(units.pressure, UnitLabelStyle::Input),
+                    .value = toUnit(
+                        physicalData.get_coupledPressure(),
+                        units.pressure
+                    ),
                     .aloneInInfoRow = true,
                 });
             }
@@ -207,13 +202,15 @@ namespace out
         {
             _add({
                 .name  = "E(NH-MOMENTUM)",
-                .unit  = kcal,
-                .value = physicalData.get_noseHooverMomentumEnergy()
-                             .numerical_value_in(kcal_per_mol),
+                .unit  = energyUnitLabel,
+                .value = toUnit(
+                    physicalData.get_noseHooverMomentumEnergy(),
+                    units.energy
+                ),
             });
             _add({
                 .name  = "E(NH-FRICTION)",
-                .unit  = kcal,
+                .unit  = "-",
                 .value = physicalData.get_noseHooverFrictionEnergy()
                              .numerical_value_in(one),
             });
@@ -223,23 +220,36 @@ namespace out
         {
             _add({
                 .name  = "LOWER-DIST-CONSTR",
-                .unit  = kcal,
-                .value = physicalData.get_lowerDistanceConstraints()
-                             .numerical_value_in(kcal_per_mol),
+                .unit  = energyUnitLabel,
+                .value = toUnit(
+                    physicalData.get_lowerDistanceConstraints(),
+                    units.energy
+                ),
             });
             _add({
                 .name  = "UPPER-DIST-CONSTR",
-                .unit  = kcal,
-                .value = physicalData.get_upperDistanceConstraints()
-                             .numerical_value_in(kcal_per_mol),
+                .unit  = energyUnitLabel,
+                .value = toUnit(
+                    physicalData.get_upperDistanceConstraints(),
+                    units.energy
+                ),
             });
         }
 
+        if (settings.generalSettings.get_cvsActivated())
+        {
+            _add(
+                {.name  = "TOTAL-BIAS",
+                 .unit  = energyUnitLabel,
+                 .value = toUnit(physicalData.get_biasEnergy(), units.energy),
+                 .aloneInInfoRow = true}
+            );
+        }
+
         _add({
-            .name  = "MOMENTUM",
-            .unit  = "amuA/fs",
-            .value = norm(physicalData.get_momentum())
-                         .numerical_value_in(g_per_mol * angstrom / fs),
+            .name   = "MOMENTUM",
+            .unit   = unitLabel(units.momentum, UnitLabelStyle::Input),
+            .value  = toUnit(norm(physicalData.get_momentum()), units.momentum),
             .format = SCIENTIFIC,
         });
         _add({
@@ -263,13 +273,20 @@ namespace out
     /**
      * @brief append a column
      *
+     * @details spaces in the unit are replaced by underscores, so that the
+     * unit of a column is a single word for readers that split the energy
+     * header and the info file rows on whitespace
+     *
      * @param column
      *
      * @throw std::out_of_range if more than maxColumns columns are added
      */
     void EnergyColumns::_add(const EnergyColumn &column)
     {
-        _columns.at(_size) = column;
+        auto &entry = _columns.at(_size);
+        entry       = column;
+
+        std::ranges::replace(entry.unit, ' ', '_');
         ++_size;
     }
 
@@ -307,7 +324,7 @@ namespace out
      */
     std::string energyFileHeader(const EnergyColumns &columns)
     {
-        auto header = std::format("#{}", energyStepLabel);
+        std::string header = "#STEP[-]";
 
         for (const auto &column : columns.get())
         {

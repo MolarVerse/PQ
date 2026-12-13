@@ -147,6 +147,9 @@ using ForceConstant = mstd::quantity<
     mstd::units::kcal_per_mol / mstd::units::angstrom / mstd::units::angstrom>;
 
 template <typename Q>
+using ForceFor = mstd::quantity<EnergyPerMol::unit / Q::unit>;
+
+template <typename Q>
 using ForceConstantFor = mstd::quantity<EnergyPerMol::unit / Q::unit / Q::unit>;
 
 using Hessian = std::vector<std::vector<ForceConstant>>;

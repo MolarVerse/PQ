@@ -20,28 +20,44 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef SETUP__SETUP_BASE_HPP
-#define SETUP__SETUP_BASE_HPP
+#ifndef SETUP__CV_SETUP_HPP
+#define SETUP__CV_SETUP_HPP
 
-#include "logOutput.hpp"
+namespace engine
+{
+    class Engine;   // forward declaration
+}   // namespace engine
+
+namespace cv
+{
+    class CVSpecManager;     // forward declaration
+    class BiasSpecManager;   // forward declaration
+}   // namespace cv
 
 namespace setup
 {
+    void setupCVs(
+        engine::Engine&            engine,
+        const cv::CVSpecManager&   cvSpecManager,
+        const cv::BiasSpecManager& biasSpecManager
+    );
+
     /**
-     * @brief Base class for setup-related classes
+     * @brief Class responsible for setting up collective variables (CVs) in the
+     * engine.
      *
+     * This class provides a static method to configure the CVs using the
+     * specified CV specification manager and bias specification manager.
      */
-    class SetupBase
+    class CVSetup
     {
        public:
-        virtual ~SetupBase() = default;
-
-       protected:
-        static void _writeSetupWarning(
-            out::LogOutput    &log,
-            const std::string &message
+        static void setup(
+            engine::Engine&            engine,
+            const cv::CVSpecManager&   cvSpecManager,
+            const cv::BiasSpecManager& biasSpecManager
         );
     };
 }   // namespace setup
 
-#endif   // SETUP__SETUP_BASE_HPP
+#endif   // SETUP__CV_SETUP_HPP

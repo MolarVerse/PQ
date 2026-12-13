@@ -124,6 +124,7 @@ namespace input
         addDFTBFileKey();
         addTMFileKey();
         addOrcaFileKey();
+        addCVFileKey();
     }
 
     /**
@@ -428,6 +429,33 @@ namespace input
         );
 
         getRegistry().registerDeprecatedKey(deprecatedKey);
+    }
+
+    /**
+     * @brief Adds the cv_file keyword to the parser
+     *
+     * @details registers the "cv_file" key and associates it with the
+     * appropriate callback that sets the CV file name in the settings.
+     */
+    void FilesInputParser::addCVFileKey()
+    {
+        const auto metaData = KeyMetadata{
+            .name  = "cv_file",
+            .title = "CV File",
+            .description =
+                "File containing the collective variable configuration of the "
+                "system"
+        };
+
+        const auto setValue = [this]<typename T>(const T &value) -> void
+        {
+            if constexpr (std::is_same_v<T, std::string>)
+                _fileSettings->set_cvFileByUser(value);
+            else
+                _fileSettings->set_cvFileByUser(value.fileName());
+        };
+
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
     }
 
 }   // namespace input

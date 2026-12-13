@@ -42,19 +42,13 @@ namespace molsys
     class SimulationBox;   // forward declaration
 }   // namespace molsys
 
-namespace out
-{
-    class LogOutput;   // forward declaration
-}   // namespace out
-
 namespace input::restartFile
 {
     class RestartFileSection;   // forward declaration
 
     void readRestartFile(
         Settings              &settings,
-        molsys::SimulationBox &simulationBox,
-        out::LogOutput        &logOutput
+        molsys::SimulationBox &simulationBox
     );
 
     /**
@@ -75,11 +69,8 @@ namespace input::restartFile
        public:
         explicit RestartFileReader(const std::string &fileName);
 
-        void read(
-            Settings              &settings,
-            molsys::SimulationBox &simulationBox,
-            out::LogOutput        &logOutput
-        );
+        void read(Settings &settings, molsys::SimulationBox &simulationBox);
+
         RestartFileSection *determineSection(
             std::vector<std::string> &lineElements
         );
@@ -87,18 +78,13 @@ namespace input::restartFile
        private:
         void _finalize(
             Settings                    &settings,
-            const molsys::SimulationBox &simulationBox,
-            out::LogOutput              &logOutput
+            const molsys::SimulationBox &simulationBox
         ) const;
         void _integrityCheck(
             Settings                    &settings,
-            const molsys::SimulationBox &simulationBox,
-            out::LogOutput              &logOutput
+            const molsys::SimulationBox &simulationBox
         ) const;
-        static void _writeInfo(
-            const Settings &settings,
-            out::LogOutput &logOutput
-        );
+        static void _writeInfo(const Settings &settings);
     };
 
 }   // namespace input::restartFile

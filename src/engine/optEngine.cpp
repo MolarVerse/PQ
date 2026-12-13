@@ -29,6 +29,7 @@
 #include "frame.hpp"
 #include "globalTimer.hpp"
 #include "interrupt.hpp"
+#include "logOutput.hpp"
 #include "outputFileSettings.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
@@ -49,11 +50,7 @@ namespace engine
 
         const auto nEpochs = getSettings().timings.get_numberOfSteps();
 
-        const auto &outputFileSettings = getSettings().outputFiles;
-        writeOutput(
-            getSettings().generalSettings.get_jobType(),
-            outputFileSettings
-        );
+        writeOutput();
 
         utilities::TerminalProgressBar bar(static_cast<int>(nEpochs));
 
@@ -70,10 +67,7 @@ namespace engine
                 break;
             }
 
-            writeOutput(
-                getSettings().generalSettings.get_jobType(),
-                outputFileSettings
-            );
+            writeOutput();
             deleteTmpFiles();
 
             if (_converged)
@@ -95,24 +89,22 @@ namespace engine
             timings::GlobalTimer::get().calculateElapsedTime();
 
         getEngineOutput().writeTimingsFile();
+        auto &logOutput = out::LogOutput::get();
 
         if (_converged)
         {
             const auto msg =
                 std::format("Optimizer converged after {} epochs.", getStep());
 
-            getLogOutput().writeInfo(msg);
-            out::StdoutOutput::writeInfo(msg);
+            logOutput.writeInfo(msg, true);
 
-            getLogOutput().writeEndedNormally(elapsedTime);
-            out::StdoutOutput::writeEndedNormally(elapsedTime);
+            logOutput.writeEndedNormally(elapsedTime, true);
         }
         else
         {
             const auto msg = notConvergedMessage(nEpochs);
 
-            getLogOutput().writeOptWarning(msg);
-            out::StdoutOutput::writeOptWarning(msg);
+            logOutput.writeOptWarning(msg, true);
         }
     }
 
@@ -230,14 +222,11 @@ namespace engine
                     getStep(),
                     nEpochs
                 );
-                getLogOutput().writeOptWarning(headerMessage);
-                out::StdoutOutput::writeOptWarning(headerMessage);
+                auto &logOutput = out::LogOutput::get();
+                logOutput.writeOptWarning(headerMessage, true);
 
                 for (const auto &message : msg)
-                {
-                    getLogOutput().writeOptWarning(message);
-                    out::StdoutOutput::writeOptWarning(message);
-                }
+                    logOutput.writeOptWarning(message, true);
             }
         }
 
@@ -318,31 +307,12 @@ namespace engine
      * frequency.
      *
      */
-    void OptEngine::writeOutput(
-        JobType /*jobType*/,
-        const OutputFileSettings &outputSettings
-    )
+    void OptEngine::writeOutput()
     {
-        _writeOutput(
-            outputSettings,
-            getSettings().timings.get_startingStepCount()
-        );
-    }
-
-    /**
-     * @brief Writes output files.
-     *
-     * @details output files are written if the step is a multiple of the output
-     * frequency.
-     *
-     */
-    void OptEngine::_writeOutput(
-        const OutputFileSettings &outputSettings,
-        size_t                    startingStepCount
-    )
-    {
-        const auto outputFreq = outputSettings.get_outputFrequency();
-        const auto effStep    = getStep() + startingStepCount;
+        const auto &settings   = getSettings();
+        const auto  outputFreq = settings.outputFiles.get_outputFrequency();
+        const auto startingStepCount = settings.timings.get_startingStepCount();
+        const auto effStep           = getStep() + startingStepCount;
 
         if (0 == getStep() % outputFreq)
         {

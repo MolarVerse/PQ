@@ -23,10 +23,12 @@
 #include "mdEngine.hpp"
 
 #include "constraintSettings.hpp"
+#include "cvs/bias/biasManager.hpp"
 #include "generalSettings.hpp"
 #include "globalTimer.hpp"
 #include "hybridConfigurator.hpp"
 #include "interrupt.hpp"
+#include "logOutput.hpp"
 #include "manostatFactory.hpp"
 #include "outputFileSettings.hpp"
 #include "terminalProgressBar.hpp"
@@ -69,14 +71,11 @@ namespace engine
     {
         get_physicalData().calculateKinetics(get_simulationBox());
 
-        getEngineOutput().getLogOutput().writeInitialMomentum(
-            norm(get_physicalData().get_momentum())
-        );
+        auto &logOutput = out::LogOutput::get();
+        logOutput.writeInitialMomentum(norm(get_physicalData().get_momentum()));
 
         const auto nSteps = getSettings().timings.get_numberOfSteps();
         utilities::TerminalProgressBar bar(static_cast<int>(nSteps));
-        const auto &outputFileSettings = getSettings().outputFiles;
-        const auto  jobType = getSettings().generalSettings.get_jobType();
 
         for (; getStep() <= nSteps; _setStep(getStep() + 1))
         {
@@ -85,7 +84,7 @@ namespace engine
             bar.update();
             takeStep();
 
-            writeOutput(jobType, outputFileSettings);
+            writeOutput();
             deleteTmpFiles();
         }
 
@@ -105,8 +104,7 @@ namespace engine
             getEngineOutput().writeTimingsFile();
         }
 
-        getEngineOutput().getLogOutput().writeEndedNormally(elapsedTime);
-        out::StdoutOutput::writeEndedNormally(elapsedTime);
+        logOutput.writeEndedNormally(elapsedTime, true);
     }
 
     /**
@@ -200,8 +198,7 @@ namespace engine
 
         if (driftWarning)
         {
-            getEngineOutput().getLogOutput().writeSetupWarning(*driftWarning);
-            out::StdoutOutput::writeSetupWarning(*driftWarning);
+            out::LogOutput::get().writeSetupWarning(*driftWarning, true);
         }
 
         _resetKinetics.reset(
@@ -224,6 +221,7 @@ namespace engine
     {
         get_simulationBox().resetAllForces();
         calculateForces();
+        getBiasManager().apply(get_simulationBox(), get_physicalData());
     }
 
     /**
@@ -240,50 +238,33 @@ namespace engine
     }
 
     /**
-     * @brief Writes output files using the default time step.
-     *
-     */
-    void MDEngine::writeOutput(
-        JobType                   jobType,
-        const OutputFileSettings &outputSettings
-    )
-    {
-        writeOutput(
-            jobType,
-            outputSettings,
-            getSettings().timings.get_timeStep(),
-            getSettings().timings.get_startingStepCount()
-        );
-    }
-
-    /**
      * @brief Writes output files.
      *
      * @details output files are written if the step is a multiple of the output
      * frequency.
      *
      */
-    void MDEngine::writeOutput(
-        JobType                   jobType,
-        const OutputFileSettings &outputSettings,
-        const Time               &timeStep,
-        size_t                    startingStepCount
-    )
+    void MDEngine::writeOutput()
     {
-        const auto outputFreq = outputSettings.get_outputFrequency();
-        const auto effStep    = getStep() + startingStepCount;
+        const auto &settings     = getSettings();
+        const auto  outputFreq   = settings.outputFiles.get_outputFrequency();
+        const auto  step         = getStep();
+        const auto &timeSettings = settings.timings;
+        const auto  effStep      = step + timeSettings.get_startingStepCount();
+        const auto  timeStep     = timeSettings.get_timeStep();
 
-        if (0 == getStep() % outputFreq)
+        if (0 == step % outputFreq)
         {
+            const auto totalSimulationTime = calculateTotalSimulationTime(
+                timeStep,
+                getSettings().timings.get_startingTime()
+            );
             getEngineOutput().writeFrame(
                 get_simulationBox(),
                 *_thermostat,
                 effStep,
                 get_physicalData(),
-                calculateTotalSimulationTime(
-                    timeStep,
-                    getSettings().timings.get_startingTime()
-                )
+                totalSimulationTime
             );
 
             getEngineOutput().writeVirialFile(
@@ -301,7 +282,18 @@ namespace engine
                 get_simulationBox().getBox()
             );
 
-            if (isHybridJobType(jobType))
+            // bias file is an instantaneous snapshot of the biasing variables
+            // at the current step
+            if (settings.generalSettings.get_cvsActivated())
+            {
+                getEngineOutput().writeCvFile(
+                    effStep,
+                    totalSimulationTime,
+                    getBiasManager()
+                );
+            }
+
+            if (isHybridJobType(settings.generalSettings.get_jobType()))
             {
                 getEngineOutput().writeHybridCenterXyzFile(
                     _configurator,

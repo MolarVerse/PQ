@@ -792,3 +792,25 @@ TEST_F(TestInputFileReader, testHessianInfoFileName)
     parseFunc(lineElements, 0);
     EXPECT_EQ(outputFileSettings.getFileName(HessianInfoFile), _fileName);
 }
+
+/**
+ * @brief tests parsing the "enhanced-sampling-output" command
+ *
+ */
+TEST_F(TestInputFileReader, testEnhancedSamplingOutputFileName)
+{
+    OutputFileSettings       outputFileSettings;
+    input::OutputInputParser parser(outputFileSettings);
+    const auto               funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("enhanced-sampling-output"));
+    const auto &parseFunc = funcMap.at("enhanced-sampling-output");
+
+    _fileName                             = "enhanced-sampling.txt";
+    std::vector<std::string> lineElements = {
+        "enhanced-sampling-output",
+        "=",
+        _fileName
+    };
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(outputFileSettings.getFileName(CvFile), _fileName);
+}

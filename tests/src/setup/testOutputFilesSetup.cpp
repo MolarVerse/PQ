@@ -30,6 +30,7 @@
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "h5mdOutput.hpp"
+#include "logOutput.hpp"
 #include "outputFileSettings.hpp"
 #include "outputFilesSetup.hpp"
 #include "setup.hpp"
@@ -77,11 +78,17 @@ TEST_F(TestSetup, setupOutputFilesOptJobUsesPrefixedFilesAndWritesLogHeader)
     // the outputs get their final names when the engine is constructed
     engine::OptEngine optEngine(*_settings);
 
+    // what driver::Driver::openLogFile does, the driver does not run here
+    out::LogOutput::get().set_fileName(
+        _settings->outputFiles.getFileName(LogFile)
+    );
+    out::LogOutput::get().writeHeader();
+
     EXPECT_NO_THROW(setup::setupOutputFiles(optEngine));
-    optEngine.getLogOutput().close();
+    out::LogOutput::get().close();
 
     EXPECT_EQ(
-        optEngine.getLogOutput().get_fileName(),
+        out::LogOutput::get().get_fileName(),
         std::string(PREFIX) + ".log"
     );
     EXPECT_EQ(
@@ -245,9 +252,9 @@ TEST_F(TestSetup, setupOutputFilesRPMDPathRunsWithoutThrowing)
  */
 TEST_F(TestSetup, writeEngineSetupInfo)
 {
-    auto &logOutput = _engine->getLogOutput();
+    auto &logOutput = out::LogOutput::get();
 
-    setup::writeEngineSetupInfo(logOutput, JobType::MM_MD);
+    setup::writeEngineSetupInfo(JobType::MM_MD);
     logOutput.close();
 
     const auto    fileName = logOutput.get_fileName();

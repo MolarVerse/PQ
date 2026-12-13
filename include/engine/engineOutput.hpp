@@ -31,11 +31,11 @@
 
 #include "aseTrajOutput.hpp"
 #include "boxOutput.hpp"
+#include "cvOutput.hpp"
 #include "energyOutput.hpp"
 #include "extxyzOutput.hpp"
 #include "h5mdOutput.hpp"
 #include "infoOutput.hpp"
-#include "logOutput.hpp"
 #include "momentumOutput.hpp"
 #include "optOutput.hpp"
 #include "plainTrajectoryOutput.hpp"
@@ -45,7 +45,6 @@
 #include "ringPolymerTrajectoryOutput.hpp"
 #include "rstFileOutput.hpp"
 #include "serialWorker.hpp"
-#include "stdoutOutput.hpp"
 #include "stressOutput.hpp"
 #include "timingsOutput.hpp"
 #include "trajOutput.hpp"
@@ -70,6 +69,11 @@ class OutputFileSettings;   // forward declaration
 class ReferenceSettings;    // forward declaration
 class UnitSettings;         // forward declaration
 
+namespace cv
+{
+    class BiasManager;
+}   // namespace cv
+
 namespace engine
 {
     /**
@@ -91,9 +95,6 @@ namespace engine
         out::PlainTrajectoryOutput _xyzHybridCenterOutput;
         out::RstFileOutput         _rstFileOutput;
 
-        out::LogOutput    _logOutput;
-        out::StdoutOutput _stdoutOutput;
-
         out::MomentumOutput _momentumOutput;
         out::VirialOutput   _virialOutput;
         out::StressOutput   _stressOutput;
@@ -111,6 +112,8 @@ namespace engine
         out::TimingsOutput _timingsOutput;
 
         references::ReferencesOutput _referencesOutput;
+
+        out::CvOutput _cvOutput;
 
         // created on the first frame if async output is on and fits in
         // memory; null otherwise. Declared last so it is destroyed first: its
@@ -191,6 +194,12 @@ namespace engine
             const std::vector<physicalData::PhysicalData> &
         );
 
+        void writeCvFile(
+            size_t                 step,
+            const Time            &simulationTime,
+            const cv::BiasManager &biasManager
+        );
+
         void writeTimingsFile();
         void writeReferencesFile();
 
@@ -204,9 +213,6 @@ namespace engine
         [[nodiscard]] out::PlainTrajectoryOutput &getXyzHybridCenterOutput();
         [[nodiscard]] out::RstFileOutput         &getRstFileOutput();
         [[nodiscard]] out::InfoOutput            &getInfoOutput();
-
-        [[nodiscard]] out::LogOutput    &getLogOutput();
-        [[nodiscard]] out::StdoutOutput &getStdoutOutput();
 
         [[nodiscard]] out::MomentumOutput &getMomentumOutput();
         [[nodiscard]] out::VirialOutput   &getVirialOutput();

@@ -61,10 +61,7 @@ namespace engine
 
         void run() override;
         void takeStep();
-        void writeOutput(
-            JobType                   jobType,
-            const OutputFileSettings &outputSettings
-        ) override;
+        void writeOutput() override;
 
         static void throwIfStopped(
             bool                            optStopped,
@@ -120,10 +117,6 @@ namespace engine
 
        private:
         void _evaluate();
-        void _writeOutput(
-            const OutputFileSettings &outputSettings,
-            size_t                    startingStepCount
-        );
     };
 
 }   // namespace engine

@@ -104,7 +104,8 @@ namespace
         settings.outputFiles.set_trajFormatByUser(
             extxyz ? TrajectoryFormat::EXTXYZ : TrajectoryFormat::XYZ
         );
-        settings.outputFiles.finalize(JobType::MM_MD, true);
+        settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+        settings.outputFiles.finalize(settings.generalSettings, true);
 
         std::string content;
 
@@ -199,7 +200,8 @@ TEST(TestEngineOutputFrames, aseTrajReplacesTheXyzFiles)
     settings.outputFiles.set_filePrefixByUser(prefix);
     settings.outputFiles.set_overwriteOutputFilesByUser(true);
     settings.outputFiles.set_trajFormatByUser(TrajectoryFormat::ASE);
-    settings.outputFiles.finalize(JobType::MM_MD, true);
+    settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    settings.outputFiles.finalize(settings.generalSettings, true);
 
     {
         engine::EngineOutput output{

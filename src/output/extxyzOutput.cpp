@@ -81,7 +81,7 @@ namespace out
         _buffer.append(" pbc=\"T T T\" step=").left(step, 0);
         _buffer.append(" energy=")
             .fixed(
-                frame.potentialEnergy.numerical_value_in(kcal_per_mol),
+                toUnit(frame.potentialEnergy, units.energy),
                 0,
                 energyPrecision
             );

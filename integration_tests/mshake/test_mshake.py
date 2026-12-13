@@ -29,6 +29,11 @@ Besides the comparison with a reference the test checks the constraints
 themselves, which does not depend on the reference: every water keeps its O-H
 and H-H distances of the geometry in `mshake.top` in every frame, and the
 relative velocity of two atoms of a water has no component along their bond.
+
+`test_mshake_water_with_a_manostat` runs the same system with a strongly coupled
+Berendsen manostat: the box changes, and the molecules have to move with it
+without being deformed. This needs no reference: scaling every atom with the box
+would change the bonds by far more than the tolerance.
 """
 
 import math
@@ -45,6 +50,7 @@ PREFIX = "h2o-md-01"
 OH_DISTANCE = math.hypot(0.585882, 0.756950)
 HH_DISTANCE = 2 * 0.756950
 DISTANCE_TOLERANCE = 1e-6   # Angstrom; M-SHAKE reaches about 2e-8
+MIN_BOX_CHANGE = 1e-3       # Angstrom; scales a bond by 2.5e-5 of its length
 VELOCITY_TOLERANCE = 1e-5   # relative velocity along a bond / its size
 BONDS = ((0, 1, OH_DISTANCE), (0, 2, OH_DISTANCE), (1, 2, HH_DISTANCE))
 
@@ -88,18 +94,25 @@ def _waters(atoms):
         yield first
 
 
-@pytest.mark.parametrize("example_dir", ["mshake/"], indirect=False)
-def test_mshake_water(test_with_data_dir):
-    _, stderr = execute_pq("run-01.in")
+def _box_length(start_file):
+    """The length of the cubic box of a start file."""
+    for line in pathlib.Path(start_file).read_text().splitlines():
+        if line.startswith("Box"):
+            return float(line.split()[1])
+    raise AssertionError(f"{start_file} has no box")
 
-    assert stderr == b""
+
+def _check_rigidity(prefix):
+    """Asserts that every water keeps its O-H and H-H distances of
+    `mshake.top` and has no relative velocity along a bond, in every written
+    frame. Does not depend on reference data."""
 
     for extension in ("xyz", "vel", "force", "en"):
-        text = pathlib.Path(f"{PREFIX}.{extension}").read_text().lower()
-        assert "nan" not in text, f"{PREFIX}.{extension} contains NaN"
+        text = pathlib.Path(f"{prefix}.{extension}").read_text().lower()
+        assert "nan" not in text, f"{prefix}.{extension} contains NaN"
 
-    positions = _frames(f"{PREFIX}.xyz")
-    velocities = _frames(f"{PREFIX}.vel")
+    positions = _frames(f"{prefix}.xyz")
+    velocities = _frames(f"{prefix}.vel")
     assert len(positions) == len(velocities) == 2
 
     worst_distance = 0.0
@@ -126,4 +139,37 @@ def test_mshake_water(test_with_data_dir):
         f"the relative velocity along a bond is {worst_velocity:.2e} of "
         "its size")
 
-    check_pq_output(PREFIX, "mshake")
+
+@pytest.mark.parametrize("example_dir", ["mshake/"], indirect=False)
+def test_mshake_water(test_with_data_dir):
+    _, stderr = execute_pq("run-01.in")
+
+    assert stderr == b""
+
+    _check_rigidity(PREFIX)
+
+    check_pq_output(PREFIX, "mshake", extra_outputs=())
+
+
+@pytest.mark.parametrize("example_dir", ["mshake/"], indirect=False)
+def test_mshake_water_with_a_manostat(test_with_data_dir):
+    text = pathlib.Path("run-01.in").read_text()
+    pathlib.Path("run-01_manostat.in").write_text(
+        text + "manostat = berendsen;\npressure = 1.013;\n"
+        "p_relaxation = 0.01;\n")
+
+    _, stderr = execute_pq("run-01_manostat.in")
+
+    assert stderr == b""
+
+    start = _box_length("input.rst")
+    boxes = [float(line.split()[1])
+             for line in pathlib.Path(f"{PREFIX}.xyz").read_text().splitlines()
+             if len(line.split()) == 7]
+    assert len(boxes) == 2
+    for before, after in zip([start] + boxes, boxes):
+        assert abs(after - before) > MIN_BOX_CHANGE, (
+            f"the manostat must change the box, it went from {before} to "
+            f"{after} Angstrom")
+
+    _check_rigidity(PREFIX)
