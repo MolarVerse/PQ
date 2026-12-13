@@ -186,21 +186,19 @@ namespace out::h5md
     }
 
     /**
-     * @brief potential energy in kcal mol-1
+     * @brief potential energy
      *
      * @param frame
+     * @param outputUnits
      * @param values
      */
     void potentialEnergy(
-        const Frame &frame,
-        const OutputUnits & /*outputUnits*/,
+        const Frame         &frame,
+        const OutputUnits   &outputUnits,
         std::vector<double> &values
     )
     {
-        values.assign(
-            1,
-            frame.potentialEnergy.numerical_value_in(kcal_per_mol)
-        );
+        values.assign(1, toUnit(frame.potentialEnergy, outputUnits.energy));
     }
 
     /**
@@ -292,8 +290,8 @@ namespace out::h5md
              .attributes = {},
              .datasets   = {},
              .elements =
-                 {{.name        = "potential_energy",
-                   .unit        = "kcal mol-1",
+                 {{.name = "potential_energy",
+                   .unit = unitLabel(outputUnits.energy, UnitLabelStyle::H5MD),
                    .precision   = Precision::FLOAT64,
                    .perAtom     = false,
                    .spatialAxes = 0,

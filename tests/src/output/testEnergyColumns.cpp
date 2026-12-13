@@ -143,9 +143,9 @@ TEST_F(TestEnergyOutput, energyColumnLabelAndHeader)
 
     EXPECT_EQ(
         out::energyFileHeader(columns),
-        "#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] "
-        "E(QM)[kcal/mol] N(QM-ATOMS)[-] E(KIN)[kcal/mol] E(INTRA)[kcal/mol] "
-        "MOMENTUM[amuA/fs] LOOPTIME[s]"
+        "#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal_mol-1] "
+        "E(QM)[kcal_mol-1] N(QM-ATOMS)[-] E(KIN)[kcal_mol-1] "
+        "E(INTRA)[kcal_mol-1] MOMENTUM[g_mol-1_Angstrom_fs-1] LOOPTIME[s]"
     );
     EXPECT_TRUE(out::energyFileMarker().starts_with("# PQ energy file "));
 }
