@@ -122,7 +122,7 @@ TEST_F(TestBiasFactory, makeCVOfADistance)
 
     EXPECT_EQ(
         distanceCV.describe(),
-        R"(CVLabel(bond), distance CV between atom "C2" and atom "C4")"
+        R"(bond, distance CV between atom "C2" and atom "C4")"
     );
     ASSERT_EQ(distanceCV.get_atoms().size(), 2);
     EXPECT_EQ(distanceCV.get_atoms()[0], _simulationBox.getAtoms()[1].get());
@@ -155,7 +155,7 @@ TEST_F(TestBiasFactory, makeCVOfAnAngle)
 
     EXPECT_EQ(
         angleCV.describe(),
-        R"(CVLabel(bend), Angle CV between atoms, vertex atom "C2", arm atoms "C1" and "C3")"
+        R"(bend, Angle CV between atoms, vertex atom "C2", arm atoms "C1" and "C3")"
     );
     ASSERT_EQ(angleCV.get_atoms().size(), 3);
     EXPECT_EQ(angleCV.get_atoms()[0], _simulationBox.getAtoms()[1].get());
@@ -181,7 +181,7 @@ TEST_F(TestBiasFactory, makeCVOfADihedral)
 
     EXPECT_EQ(
         dihedralCV.describe(),
-        R"(CVLabel(torsion), dihedral CV between atoms "C1"-"C2"-"C3"-"C4")"
+        R"(torsion, dihedral CV between atoms "C1"-"C2"-"C3"-"C4")"
     );
     ASSERT_EQ(dihedralCV.get_atoms().size(), 4);
 }
@@ -216,8 +216,7 @@ TEST_F(TestBiasFactory, makeCVWithAnIndexOutOfRange)
             _simulationBox
         )),
         exc::UserInputException,
-        "CV 'CVLabel(bond)': atom index AtomIndex(4) out of range - total "
-        "number of atoms: 4"
+        "CV 'bond': atom 5 does not exist - the system has 4 atoms"
     );
     EXPECT_THROW_MSG(
         static_cast<void>(cv::makeCV(
@@ -225,8 +224,7 @@ TEST_F(TestBiasFactory, makeCVWithAnIndexOutOfRange)
             _simulationBox
         )),
         exc::UserInputException,
-        "CV 'CVLabel(bond)': atom index AtomIndex(100) out of range - total "
-        "number of atoms: 4"
+        "CV 'bond': atom 101 does not exist - the system has 4 atoms"
     );
 }
 
@@ -243,8 +241,7 @@ TEST_F(TestBiasFactory, makeCVInAnEmptyBox)
             emptyBox
         )),
         exc::UserInputException,
-        "CV 'CVLabel(bond)': atom index AtomIndex(0) out of range - total "
-        "number of atoms: 0"
+        "CV 'bond': atom 1 does not exist - the system has 0 atoms"
     );
 }
 
@@ -259,7 +256,7 @@ TEST_F(TestBiasFactory, makeCVWithAWrongNumberOfAtoms)
             _simulationBox
         )),
         exc::UserInputException,
-        "CV 'CVLabel(bond)': expected 2 atoms, got 1"
+        "CV 'bond': expected 2 atoms, got 1"
     );
     EXPECT_THROW_MSG(
         static_cast<void>(cv::makeCV(
@@ -271,7 +268,7 @@ TEST_F(TestBiasFactory, makeCVWithAWrongNumberOfAtoms)
             _simulationBox
         )),
         exc::UserInputException,
-        "CV 'CVLabel(bond)': expected 2 atoms, got 3"
+        "CV 'bond': expected 2 atoms, got 3"
     );
     EXPECT_THROW_MSG(
         static_cast<void>(cv::makeCV(
@@ -279,7 +276,7 @@ TEST_F(TestBiasFactory, makeCVWithAWrongNumberOfAtoms)
             _simulationBox
         )),
         exc::UserInputException,
-        "CV 'CVLabel(bend)': expected 3 atoms, got 2"
+        "CV 'bend': expected 3 atoms, got 2"
     );
     EXPECT_THROW_MSG(
         static_cast<void>(cv::makeCV(
@@ -291,14 +288,14 @@ TEST_F(TestBiasFactory, makeCVWithAWrongNumberOfAtoms)
             _simulationBox
         )),
         exc::UserInputException,
-        "CV 'CVLabel(torsion)': expected 4 atoms, got 3"
+        "CV 'torsion': expected 4 atoms, got 3"
     );
     EXPECT_THROW_MSG(
         static_cast<void>(
             cv::makeCV(_spec("torsion", CVType::Dihedral, {}), _simulationBox)
         ),
         exc::UserInputException,
-        "CV 'CVLabel(torsion)': expected 4 atoms, got 0"
+        "CV 'torsion': expected 4 atoms, got 0"
     );
 }
 
@@ -363,7 +360,7 @@ TEST_F(TestBiasFactory, makeCVsWithADuplicateLabel)
     EXPECT_THROW_MSG(
         static_cast<void>(cv::makeCVs(specs, _simulationBox)),
         exc::UserInputException,
-        "CV label 'CVLabel(bond)' is defined more than once"
+        "CV label 'bond' is defined more than once"
     );
 }
 
@@ -384,8 +381,7 @@ TEST_F(TestBiasFactory, makeCVsWithAnInvalidSpec)
     EXPECT_THROW_MSG(
         static_cast<void>(cv::makeCVs(specs, _simulationBox)),
         exc::UserInputException,
-        "CV 'CVLabel(bend)': atom index AtomIndex(9) out of range - total "
-        "number of atoms: 4"
+        "CV 'bend': atom 10 does not exist - the system has 4 atoms"
     );
 }
 
@@ -411,7 +407,7 @@ TEST_F(TestBiasFactory, makeBiasOnADistance)
     ASSERT_NE(bias, nullptr);
     // the atoms are 1.5 Angstrom apart: E = 0.5 * 4 * 0.25
     EXPECT_NEAR(
-        bias->apply(_simulationBox).numerical_value_in(kcal_per_mol),
+        bias->evaluate(_simulationBox).numerical_value_in(kcal_per_mol),
         0.5,
         1e-12
     );
@@ -465,7 +461,7 @@ TEST_F(TestBiasFactory, makeBiasOnAnAngleAndOnADihedral)
     const auto angleValue =
         angleCV.calculate(_simulationBox).numerical_value_in(rad);
     EXPECT_NEAR(
-        angleBias->apply(_simulationBox).numerical_value_in(kcal_per_mol),
+        angleBias->evaluate(_simulationBox).numerical_value_in(kcal_per_mol),
         0.5 * 2.0 * (angleValue - M_PI / 2.0) * (angleValue - M_PI / 2.0),
         1e-12
     );
@@ -475,7 +471,7 @@ TEST_F(TestBiasFactory, makeBiasOnAnAngleAndOnADihedral)
     const auto dihedralValue =
         dihedralCV.calculate(_simulationBox).numerical_value_in(rad);
     EXPECT_NEAR(
-        dihedralBias->apply(_simulationBox).numerical_value_in(kcal_per_mol),
+        dihedralBias->evaluate(_simulationBox).numerical_value_in(kcal_per_mol),
         0.5 * 2.0 * dihedralValue * dihedralValue,
         1e-12
     );
@@ -501,7 +497,7 @@ TEST_F(TestBiasFactory, makeBiasOnAnUnknownCV)
             registry
         )),
         exc::UserInputException,
-        "harmonic bias: unknown CV label 'CVLabel(missing)'"
+        "harmonic bias: unknown CV label 'missing'"
     );
     EXPECT_THROW_MSG(
         static_cast<void>(cv::makeBias(
@@ -513,7 +509,7 @@ TEST_F(TestBiasFactory, makeBiasOnAnUnknownCV)
             cv::CVRegistry{}
         )),
         exc::UserInputException,
-        "harmonic bias: unknown CV label 'CVLabel(missing)'"
+        "harmonic bias: unknown CV label 'missing'"
     );
 }
 
@@ -545,7 +541,7 @@ TEST_F(TestBiasFactory, makeBiasOnACVOfAnotherValueType)
                 registry
             ));
         },
-        "harmonic bias on 'CVLabel(bend)': the CV has a different value type "
+        "harmonic bias on 'bend': the CV has a different value type "
         "than the bias"
     );
     expectInternalException(
@@ -560,7 +556,7 @@ TEST_F(TestBiasFactory, makeBiasOnACVOfAnotherValueType)
                 registry
             ));
         },
-        "harmonic bias on 'CVLabel(bond)': the CV has a different value type "
+        "harmonic bias on 'bond': the CV has a different value type "
         "than the bias"
     );
 }

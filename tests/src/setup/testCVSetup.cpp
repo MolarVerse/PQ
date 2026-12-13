@@ -102,6 +102,11 @@ TEST_F(TestSetup, setupCVs)
     EXPECT_TRUE(biasManager.get_cvRegistry().contains(CVLabel{"d1"}));
     EXPECT_TRUE(biasManager.get_cvRegistry().contains(CVLabel{"d2"}));
 
+    // in the order in which they were specified
+    ASSERT_EQ(biasManager.get_cvEntries().size(), 2);
+    EXPECT_EQ(biasManager.get_cvEntries()[0].label, CVLabel{"d1"});
+    EXPECT_EQ(biasManager.get_cvEntries()[1].label, CVLabel{"d2"});
+
     ASSERT_EQ(biasManager.get_biasEntries().size(), 1);
     EXPECT_EQ(
         biasManager.get_biasEntries()[0].bias->getCVLabel(),
@@ -145,7 +150,7 @@ TEST_F(TestSetup, setupCVsBiasesAreUsable)
         1.0e-12
     );
     EXPECT_NEAR(
-        std::get<Distance>(biasManager.get_biasEntries()[0].cvValue)
+        std::get<Distance>(biasManager.get_cvEntries()[0].value)
             .numerical_value_in(angstrom),
         3.0,
         1.0e-12
@@ -173,7 +178,7 @@ TEST_F(TestSetup, setupCVsUnknownCVOfABias)
     EXPECT_THROW_MSG(
         setup::CVSetup::setup(*_engine, makeCVSpecs(), biasSpecManager),
         exc::UserInputException,
-        "harmonic bias: unknown CV label 'CVLabel(missing)'"
+        "harmonic bias: unknown CV label 'missing'"
     );
 }
 

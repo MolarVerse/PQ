@@ -152,7 +152,7 @@ namespace cv
     {
         return std::format(
             R"({}, Angle CV between atoms, vertex atom "{}", arm atoms "{}" and "{}")",
-            get_label().toString(),
+            get_label().get(),
             get_atoms()[0]->getName(),
             get_atoms()[1]->getName(),
             get_atoms()[2]->getName()

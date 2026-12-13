@@ -25,6 +25,7 @@
 
 #include <mstd/types.hpp>
 
+#include "enums/cv.hpp"
 #include "exceptionTypes.hpp"
 #include "input/common/beginEndReader.hpp"
 
@@ -39,6 +40,7 @@ struct Settings;
 namespace input::cv
 {
     class RawBiasSpecManager;
+    struct RawHarmonicSpec;
 
     void readCVFile(
         const Settings        &settings,
@@ -69,6 +71,8 @@ namespace input::cv
 
        private:
         void _finalize(::cv::BiasSpecManager &biasSpecManager);
+
+        static void _checkTarget(const RawHarmonicSpec &bias, CVType type);
     };
 }   // namespace input::cv
 

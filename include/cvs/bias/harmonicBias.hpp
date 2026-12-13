@@ -64,7 +64,7 @@ namespace cv
         );
 
         [[nodiscard]]
-        BiasResult evaluate(
+        EnergyPerMol evaluate(
             const molsys::SimulationBox& simulationBox
         ) override;
 

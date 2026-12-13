@@ -167,7 +167,7 @@ TEST_F(TestDistanceCV, describe)
 
     EXPECT_EQ(
         distanceCV.describe(),
-        R"(CVLabel(distanceCV), distance CV between atom "OW" and atom "HW")"
+        R"(distanceCV, distance CV between atom "OW" and atom "HW")"
     );
 }
 

@@ -24,6 +24,7 @@
 
 #include <cmath>
 #include <utility>
+#include <variant>
 #include <vector>
 
 #include "cvs/bias/biasFactory.hpp"
@@ -74,7 +75,8 @@ std::unique_ptr<cv::BiasManager> TestBiasManager::_makeManager() const
     };
 
     auto cvRegistry = cv::makeCVs(cvSpecs, _simulationBox);
-    auto manager    = std::make_unique<cv::BiasManager>(std::move(cvRegistry));
+    auto manager =
+        std::make_unique<cv::BiasManager>(std::move(cvRegistry), cvSpecs);
     for (const auto &biasSpec : biasSpecs)
     {
         manager->addBiasEntry(
@@ -85,12 +87,24 @@ std::unique_ptr<cv::BiasManager> TestBiasManager::_makeManager() const
 }
 
 /**
- * @brief the CV entries are sorted by label and the bias entries follow the
- * order of the specs
+ * @brief the CV entries and the bias entries follow the order of the specs
  */
 TEST_F(TestBiasManager, entriesAreOrdered)
 {
     auto manager = _makeManager();
+
+    ASSERT_EQ(manager->get_cvEntries().size(), 3);
+    EXPECT_EQ(manager->get_cvEntries()[0].label, CVLabel{"d2"});
+    EXPECT_EQ(manager->get_cvEntries()[1].label, CVLabel{"d1"});
+    EXPECT_EQ(manager->get_cvEntries()[2].label, CVLabel{"a1"});
+
+    // the type of the value is known before the first calculation
+    EXPECT_TRUE(
+        std::holds_alternative<Distance>(manager->get_cvEntries()[0].value)
+    );
+    EXPECT_TRUE(
+        std::holds_alternative<Angle>(manager->get_cvEntries()[2].value)
+    );
 
     ASSERT_EQ(manager->get_biasEntries().size(), 1);
     EXPECT_EQ(manager->get_biasEntries()[0].bias->getCVLabel(), CVLabel{"d1"});
@@ -118,10 +132,24 @@ TEST_F(TestBiasManager, applyUpdatesValuesAndEnergies)
         1.0e-12
     );
 
-    // the entry stores the CV value (not the deviation from the target)
-    const auto &cvValue =
-        std::get<Distance>(manager->get_biasEntries()[0].cvValue);
-    EXPECT_NEAR(cvValue.numerical_value_in(angstrom), 3.0, 1.0e-12);
+    // the values of all CVs are stored, also of those without a bias, and
+    // not the deviation from the target
+    const auto &cvEntries = manager->get_cvEntries();
+    EXPECT_NEAR(
+        std::get<Distance>(cvEntries[0].value).numerical_value_in(angstrom),
+        4.0,
+        1.0e-12
+    );
+    EXPECT_NEAR(
+        std::get<Distance>(cvEntries[1].value).numerical_value_in(angstrom),
+        3.0,
+        1.0e-12
+    );
+    EXPECT_NEAR(
+        std::get<Angle>(cvEntries[2].value).numerical_value_in(rad),
+        M_PI / 2.0,
+        1.0e-12
+    );
 
     // a second call must not accumulate the energy
     manager->apply(_simulationBox, _physicalData);
@@ -181,8 +209,10 @@ TEST_F(TestBiasManager, virialUsesTheMinimumImage)
          .type        = CVType::Distance,
          .atomIndices = {AtomIndex{3}, AtomIndex{4}}},
     };
-    auto manager =
-        std::make_unique<cv::BiasManager>(cv::makeCVs(cvSpecs, _simulationBox));
+    auto manager = std::make_unique<cv::BiasManager>(
+        cv::makeCVs(cvSpecs, _simulationBox),
+        cvSpecs
+    );
     manager->addBiasEntry(
         cv::makeBias(
             cv::HarmonicSpec<Distance>{
@@ -207,4 +237,48 @@ TEST_F(TestBiasManager, virialUsesTheMinimumImage)
         10.0,
         1.0e-10
     );
+}
+
+/**
+ * @brief two biases on the same CV have their own energies, the total energy
+ * and the forces are the sums of both
+ */
+TEST_F(TestBiasManager, twoBiasesOnTheSameCV)
+{
+    auto manager = _makeManager();
+    manager->addBiasEntry(
+        cv::makeBias(
+            cv::HarmonicSpec<Distance>{
+                .cv     = CVLabel{"d1"},
+                .target = 4.0 * angstrom,
+                .k      = 4.0 * kcal_per_mol / (angstrom * angstrom)
+            },
+            manager->get_cvRegistry()
+        )
+    );
+
+    manager->apply(_simulationBox, _physicalData);
+
+    // d1 = 3 A: 0.5 * 10 * 1^2 = 5 and 0.5 * 4 * 1^2 = 2 kcal/mol
+    ASSERT_EQ(manager->get_cvEntries().size(), 3);
+    ASSERT_EQ(manager->get_biasEntries().size(), 2);
+    EXPECT_NEAR(
+        manager->get_biasEntries()[0].energy.numerical_value_in(kcal_per_mol),
+        5.0,
+        1.0e-12
+    );
+    EXPECT_NEAR(
+        manager->get_biasEntries()[1].energy.numerical_value_in(kcal_per_mol),
+        2.0,
+        1.0e-12
+    );
+    EXPECT_NEAR(
+        _physicalData.get_biasEnergy().numerical_value_in(kcal_per_mol),
+        7.0,
+        1.0e-12
+    );
+
+    // the first bias pulls with 10, the second one pushes with 4 kcal/mol/A
+    EXPECT_NEAR(_force(_simulationBox.getAtoms()[0].get(), 0), 6.0, 1.0e-12);
+    EXPECT_NEAR(_force(_simulationBox.getAtoms()[1].get(), 0), -6.0, 1.0e-12);
 }

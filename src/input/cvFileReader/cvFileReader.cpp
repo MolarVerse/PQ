@@ -33,6 +33,15 @@
 
 namespace input::cv
 {
+    namespace
+    {
+        // ranges of the targets in degrees
+        constexpr double MIN_ANGLE_TARGET    = 0.0;
+        constexpr double MAX_ANGLE_TARGET    = 180.0;
+        constexpr double MIN_DIHEDRAL_TARGET = -180.0;
+        constexpr double MAX_DIHEDRAL_TARGET = 360.0;
+    }   // namespace
+
     /**
      * @brief Reads the CV file and populates the CV and bias specification
      * managers.
@@ -60,7 +69,8 @@ namespace input::cv
         if (!settings.fileSettings.is_cvFileSetByUser())
         {
             throw exc::UserInputException(
-                "CV file not set by user but CVS are activated."
+                "enhanced-sampling = on needs a CV file - please set "
+                "\"cv_file\" in the input file"
             );
         }
 
@@ -132,6 +142,8 @@ namespace input::cv
                         if (cvSpecOpt.has_value())
                         {
                             const auto &cvSpec = cvSpecOpt.value();
+                            _checkTarget(arg, cvSpec.type);
+
                             switch (cvSpec.type)
                             {
                                 case CVType::Distance:
@@ -164,10 +176,10 @@ namespace input::cv
                         {
                             throw exc::CVFileException(
                                 std::format(
-                                    "CV {} not found in registry for bias in "
-                                    "line {}",
-                                    arg.cv.toString(),
-                                    arg.lineNumber
+                                    "Line {}: the bias uses the CV '{}', which "
+                                    "is not defined in the section CVS",
+                                    arg.lineNumber,
+                                    arg.cv.get()
                                 )
                             );
                         }
@@ -175,6 +187,74 @@ namespace input::cv
                 },
                 bias
             );
+        }
+    }
+
+    /**
+     * @brief Checks that a CV can reach the target of its bias.
+     *
+     * @details The bias section can precede the section of the CVs, so the type
+     * of the CV is only known after both sections are read. Dihedrals accept
+     * both common conventions, -180 to 180 and 0 to 360 degrees.
+     *
+     * @param bias The bias with the target as given in the file.
+     * @param type The type of the CV the bias acts on.
+     */
+    void CVFileReader::_checkTarget(const RawHarmonicSpec &bias, CVType type)
+    {
+        switch (type)
+        {
+            case CVType::Distance:
+            {
+                if (bias.target < 0.0)
+                {
+                    throw exc::CVFileException(
+                        std::format(
+                            "Line {}: the target of a bias on a distance "
+                            "must not be negative, got {}",
+                            bias.lineNumber,
+                            bias.target
+                        )
+                    );
+                }
+                break;
+            }
+            case CVType::Angle:
+            {
+                if (bias.target < MIN_ANGLE_TARGET ||
+                    bias.target > MAX_ANGLE_TARGET)
+                {
+                    throw exc::CVFileException(
+                        std::format(
+                            "Line {}: the target of a bias on an angle has to "
+                            "be between {} and {} degrees, got {}",
+                            bias.lineNumber,
+                            MIN_ANGLE_TARGET,
+                            MAX_ANGLE_TARGET,
+                            bias.target
+                        )
+                    );
+                }
+                break;
+            }
+            case CVType::Dihedral:
+            {
+                if (bias.target < MIN_DIHEDRAL_TARGET ||
+                    bias.target > MAX_DIHEDRAL_TARGET)
+                {
+                    throw exc::CVFileException(
+                        std::format(
+                            "Line {}: the target of a bias on a dihedral has "
+                            "to be between {} and {} degrees, got {}",
+                            bias.lineNumber,
+                            MIN_DIHEDRAL_TARGET,
+                            MAX_DIHEDRAL_TARGET,
+                            bias.target
+                        )
+                    );
+                }
+                break;
+            }
         }
     }
 

@@ -221,7 +221,7 @@ TEST_F(TestAngleCV, describe)
 
     EXPECT_EQ(
         angleCV.describe(),
-        R"(CVLabel(angleCV), Angle CV between atoms, vertex atom "OW", arm atoms "HW1" and "HW2")"
+        R"(angleCV, Angle CV between atoms, vertex atom "OW", arm atoms "HW1" and "HW2")"
     );
 }
 

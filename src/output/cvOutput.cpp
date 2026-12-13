@@ -25,6 +25,7 @@
 #include <format>
 #include <iterator>
 #include <mstd/error.hpp>
+#include <string>
 #include <type_traits>
 #include <variant>
 
@@ -70,14 +71,24 @@ namespace out
                 value
             );
         }
+
+        /**
+         * @brief label of the output unit of a CV
+         */
+        std::string cvUnitLabel(const cv::AnyCVValueType &value)
+        {
+            return std::holds_alternative<Angle>(value) ? "deg" : "Angstrom";
+        }
     }   // namespace
 
     /**
      * @brief writes the header of the file
      *
-     * @details one comment line per bias with its parameters, followed by the
-     * tab separated names of the columns: step, time, one column per CV, one
-     * column per bias energy and the total bias energy
+     * @details one comment line per bias with its number and parameters,
+     * followed by the names of the columns with their units: step, time, one
+     * column per CV, one column per bias energy and the total bias energy. The
+     * names of the bias columns start with the number of the bias, as several
+     * biases can act on the same CV.
      *
      * @param biasManager The bias manager containing the bias information.
      */
@@ -85,28 +96,46 @@ namespace out
     {
         auto out = std::ostreambuf_iterator<char>(_getFilePointerAndOpen());
 
-        for (const auto &biasEntry : biasManager.get_biasEntries())
-        {
-            std::format_to(out, "# {}\n", biasEntry.bias->describe());
-        }
+        const auto &biasEntries = biasManager.get_biasEntries();
+        const auto  energyUnit  = unitLabel(
+            _get_unitSettings().getPQOutputUnits().energy,
+            UnitLabelStyle::Symbol
+        );
 
-        std::format_to(out, "# step\ttime");
-
-        for (const auto &biasEntry : biasManager.get_biasEntries())
-        {
-            std::format_to(out, "\t{}", biasEntry.bias->getCVLabel().get());
-        }
-
-        for (const auto &biasEntry : biasManager.get_biasEntries())
+        for (size_t index = 0; index < biasEntries.size(); ++index)
         {
             std::format_to(
                 out,
-                "\tbias_{}",
-                biasEntry.bias->getCVLabel().get()
+                "# bias {}: {}\n",
+                index + 1,
+                biasEntries[index].bias->describe()
             );
         }
 
-        std::format_to(out, "\tbias_total\n");
+        std::format_to(out, "# step time[ps]");
+
+        for (const auto &cvEntry : biasManager.get_cvEntries())
+        {
+            std::format_to(
+                out,
+                " {}[{}]",
+                cvEntry.label.get(),
+                cvUnitLabel(cvEntry.value)
+            );
+        }
+
+        for (size_t index = 0; index < biasEntries.size(); ++index)
+        {
+            std::format_to(
+                out,
+                " bias_{}_{}[{}]",
+                index + 1,
+                biasEntries[index].bias->getCVLabel().get(),
+                energyUnit
+            );
+        }
+
+        std::format_to(out, " bias_total[{}]\n", energyUnit);
     }
 
     /**
@@ -114,7 +143,8 @@ namespace out
      *
      * @details on the first call the header is written. Each line contains the
      * step, the time in ps, the value of every CV (Angstrom or degrees), the
-     * energy of every bias and the total bias energy (kcal/mol).
+     * energy of every bias and the total bias energy (in the energy unit of the
+     * output, kcal/mol by default).
      *
      * @param step The current simulation step.
      * @param simulationTime The current simulation time.
@@ -137,12 +167,12 @@ namespace out
         std::format_to(out, "{:10d}", step);
         std::format_to(out, "{:12.5f}", simulationTime.numerical_value_in(ps));
 
-        for (const auto &biasEntry : biasManager.get_biasEntries())
+        for (const auto &cvEntry : biasManager.get_cvEntries())
         {
             std::format_to(
                 out,
                 "{:20.12f}",
-                cvValueInOutputUnit(biasEntry.cvValue)
+                cvValueInOutputUnit(cvEntry.value)
             );
         }
 

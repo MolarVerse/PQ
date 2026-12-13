@@ -306,7 +306,7 @@ TEST_F(TestDihedralCV, describe)
 
     EXPECT_EQ(
         dihedralCV.describe(),
-        R"(CVLabel(dihedralCV), dihedral CV between atoms "C1"-"C2"-"C3"-"C4")"
+        R"(dihedralCV, dihedral CV between atoms "C1"-"C2"-"C3"-"C4")"
     );
 }
 

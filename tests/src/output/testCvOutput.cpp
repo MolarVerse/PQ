@@ -26,7 +26,6 @@
 #include <fstream>
 #include <sstream>
 #include <string>
-#include <utility>
 #include <vector>
 
 #include "cvOutput.hpp"
@@ -70,8 +69,9 @@ std::vector<std::string> TestCvOutput::_readLines()
 }
 
 /**
- * @brief header with one comment line per bias, a column line with the CVs of
- * the biases, the bias columns and the total, followed by one line per call
+ * @brief header with one comment line per bias, a column line with all CVs in
+ * the order of the specs (also the ones without a bias), the numbered bias
+ * columns and the total, followed by one line per call
  */
 TEST_F(TestCvOutput, writeHeaderAndLines)
 {
@@ -87,16 +87,21 @@ TEST_F(TestCvOutput, writeHeaderAndLines)
          .type        = CVType::Angle,
          .atomIndices = {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}},
     };
+    // two biases on one CV, none on the angle
     const std::vector<cv::BiasSpec> biasSpecs = {
         cv::HarmonicSpec<Distance>{
             .cv     = CVLabel{"d1"},
             .target = 2.0 * angstrom,
             .k      = 10.0 * kcal_per_mol / (angstrom * angstrom)
         },
+        cv::HarmonicSpec<Distance>{
+            .cv     = CVLabel{"d1"},
+            .target = 3.5 * angstrom,
+            .k      = 4.0 * kcal_per_mol / (angstrom * angstrom)
+        },
     };
 
-    auto            registry = cv::makeCVs(cvSpecs, _simulationBox);
-    cv::BiasManager manager{std::move(registry)};
+    cv::BiasManager manager{cv::makeCVs(cvSpecs, _simulationBox), cvSpecs};
     for (const auto &biasSpec : biasSpecs)
     {
         manager.addBiasEntry(makeBias(biasSpec, manager.get_cvRegistry()));
@@ -110,31 +115,48 @@ TEST_F(TestCvOutput, writeHeaderAndLines)
     output.close();
 
     const auto lines = _readLines();
-    ASSERT_EQ(lines.size(), 4);
+    ASSERT_EQ(lines.size(), 5);
 
-    EXPECT_EQ(lines[0], "# bias harmonic cv=d1 target=2.000000 k=10.000000");
-    EXPECT_EQ(lines[1], "# step\ttime\td1\tbias_d1\tbias_total");
-
-    // a1 carries no bias and is therefore not written
+    EXPECT_EQ(
+        lines[0],
+        "# bias 1: harmonic cv=d1 target=2 Angstrom k=10 kcal/mol/Angstrom^2"
+    );
+    EXPECT_EQ(
+        lines[1],
+        "# bias 2: harmonic cv=d1 target=3.5 Angstrom k=4 kcal/mol/Angstrom^2"
+    );
     EXPECT_EQ(
         lines[2],
-        "         0     0.00000      3.000000000000"
-        "      5.000000000000      5.000000000000"
+        "# step time[ps] d1[Angstrom] a1[deg] bias_1_d1[kcal/mol] "
+        "bias_2_d1[kcal/mol] bias_total[kcal/mol]"
     );
     EXPECT_EQ(
         lines[3],
-        "        10    10.00000      3.000000000000"
-        "      5.000000000000      5.000000000000"
+        "         0     0.00000      3.000000000000     90.000000000000"
+        "      5.000000000000      0.500000000000      5.500000000000"
+    );
+    EXPECT_EQ(
+        lines[4],
+        "        10    10.00000      3.000000000000     90.000000000000"
+        "      5.000000000000      0.500000000000      5.500000000000"
     );
 }
 
 /**
- * @brief without biases only the step, the time and the total are written
+ * @brief without biases all CVs are written, the total energy is zero
  */
-TEST_F(TestCvOutput, writeWithoutBiases)
+TEST_F(TestCvOutput, writeCVsWithoutBiases)
 {
-    cv::CVRegistry  registry;
-    cv::BiasManager manager{std::move(registry)};
+    _addAtom({0.0, 0.0, 0.0});
+    _addAtom({3.0, 0.0, 0.0});
+
+    const std::vector<cv::CVSpec> cvSpecs = {
+        {.label       = CVLabel{"d1"},
+         .type        = CVType::Distance,
+         .atomIndices = {AtomIndex{0}, AtomIndex{1}}},
+    };
+    cv::BiasManager manager{cv::makeCVs(cvSpecs, _simulationBox), cvSpecs};
+    manager.apply(_simulationBox, _physicalData);
 
     UnitSettings  unitSettings;
     out::CvOutput output(_fileName, unitSettings);
@@ -143,7 +165,28 @@ TEST_F(TestCvOutput, writeWithoutBiases)
 
     const auto lines = _readLines();
     ASSERT_EQ(lines.size(), 2);
-    EXPECT_EQ(lines[0], "# step\ttime\tbias_total");
+    EXPECT_EQ(lines[0], "# step time[ps] d1[Angstrom] bias_total[kcal/mol]");
+    EXPECT_EQ(
+        lines[1],
+        "         5     1.50000      3.000000000000      0.000000000000"
+    );
+}
+
+/**
+ * @brief without CVs only the step, the time and the total are written
+ */
+TEST_F(TestCvOutput, writeWithoutCVs)
+{
+    const cv::BiasManager manager;
+
+    UnitSettings  unitSettings;
+    out::CvOutput output(_fileName, unitSettings);
+    output.write(5, 1.5 * ps, manager);
+    output.close();
+
+    const auto lines = _readLines();
+    ASSERT_EQ(lines.size(), 2);
+    EXPECT_EQ(lines[0], "# step time[ps] bias_total[kcal/mol]");
     EXPECT_EQ(lines[1], "         5     1.50000      0.000000000000");
 }
 
@@ -162,7 +205,7 @@ TEST_F(TestCvOutput, writeInTheEnergyUnitOfTheOutputUnits)
          .atomIndices = {AtomIndex{0}, AtomIndex{1}}},
     };
 
-    cv::BiasManager manager{cv::makeCVs(cvSpecs, _simulationBox)};
+    cv::BiasManager manager{cv::makeCVs(cvSpecs, _simulationBox), cvSpecs};
     manager.addBiasEntry(makeBias(
         cv::HarmonicSpec<Distance>{
             .cv     = CVLabel{"d1"},
@@ -185,6 +228,11 @@ TEST_F(TestCvOutput, writeInTheEnergyUnitOfTheOutputUnits)
 
     const auto lines = _readLines();
     ASSERT_EQ(lines.size(), 3);
+
+    EXPECT_EQ(
+        lines[1],
+        "# step time[ps] d1[Angstrom] bias_1_d1[eV] bias_total[eV]"
+    );
 
     std::istringstream stream(lines[2]);
     double             step        = 0.0;

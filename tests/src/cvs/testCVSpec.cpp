@@ -22,7 +22,7 @@
 
 #include <gtest/gtest.h>
 
-#include <algorithm>
+#include <string>
 #include <vector>
 
 #include "cvs/bias/biasSpec.hpp"
@@ -234,37 +234,35 @@ TEST(TestBiasSpecManager, addAcceptsEveryAlternative)
 }
 
 /**
- * @brief getAllCVSpecs returns every added specification
+ * @brief the specifications are kept in the order in which they were added, a
+ * replaced one keeps its place
  */
-TEST(TestCVSpecManager, getAllCVSpecs)
+TEST(TestCVSpecManager, specsKeepTheirOrder)
 {
     cv::CVSpecManager manager;
-    EXPECT_TRUE(manager.getAllCVSpecs().empty());
+    EXPECT_TRUE(manager.get_specs().empty());
 
+    const std::vector<std::string> labels{"z", "a", "m", "b", "y", "c"};
+    for (const auto &label : labels)
+    {
+        manager.addCVSpec(
+            {.label       = CVLabel{label},
+             .type        = CVType::Distance,
+             .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+        );
+    }
     manager.addCVSpec(
-        {.label       = CVLabel{"d1"},
-         .type        = CVType::Distance,
-         .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
-    );
-    manager.addCVSpec(
-        {.label       = CVLabel{"a1"},
+        {.label       = CVLabel{"a"},
          .type        = CVType::Angle,
          .atomIndices = {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}}
     );
 
-    const auto specs = manager.getAllCVSpecs();
-    ASSERT_EQ(specs.size(), 2);
-
-    const auto find = [&](const CVLabel &label)
+    const auto &specs = manager.get_specs();
+    ASSERT_EQ(specs.size(), labels.size());
+    for (size_t index = 0; index < labels.size(); ++index)
     {
-        return std::ranges::find_if(
-            specs,
-            [&](const cv::CVSpec &spec) { return spec.label == label; }
-        );
-    };
-
-    ASSERT_NE(find(CVLabel{"d1"}), specs.end());
-    EXPECT_EQ(find(CVLabel{"d1"})->type, CVType::Distance);
-    ASSERT_NE(find(CVLabel{"a1"}), specs.end());
-    EXPECT_EQ(find(CVLabel{"a1"})->type, CVType::Angle);
+        EXPECT_EQ(specs[index].label, CVLabel{labels[index]});
+    }
+    EXPECT_EQ(specs[0].type, CVType::Distance);
+    EXPECT_EQ(specs[1].type, CVType::Angle);
 }
