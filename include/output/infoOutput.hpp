@@ -23,6 +23,7 @@
 #ifndef OUTPUT__INFO_OUTPUT_HPP
 #define OUTPUT__INFO_OUTPUT_HPP
 
+#include <cstddef>
 #include <string_view>
 
 #include "energyColumns.hpp"
@@ -47,6 +48,19 @@ namespace out
      */
     class InfoOutput : public Output
     {
+       private:
+        /// minimum width of the name field of an info cell
+        static constexpr std::size_t _minNameWidth = 15;
+
+        /// minimum width of the unit field of an info cell
+        static constexpr std::size_t _minUnitWidth = 8;
+
+        /// width of the name field, grows with the longest column name
+        std::size_t _nameWidth = _minNameWidth;
+
+        /// width of the unit field, grows with the longest unit label
+        std::size_t _unitWidth = _minUnitWidth;
+
        public:
         using Output::Output;
 
@@ -62,14 +76,12 @@ namespace out
         );
 
        private:
-        void _prepare();
-        void _writeHeader();
+        void                      _prepare(const EnergyColumns &columns);
+        [[nodiscard]] std::size_t _lineWidth() const;
+        void                      _writeHeader();
         void _writeSimulationTime(const Time &simulationTime);
         void _writeEffectiveStep(double effectiveStep);
-        void _finish(
-            const physicalData::PhysicalData &physicalData,
-            const Settings                   &settings
-        );
+        void _finish(const EnergyColumns &columns);
         void _writeLeft(
             double,
             const std::string_view &,
