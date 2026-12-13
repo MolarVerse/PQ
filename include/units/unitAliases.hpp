@@ -39,6 +39,7 @@ namespace detail
     constexpr auto angstrom_per_fs = angstrom / fs;
 
     constexpr auto kcal_per_mol = mstd::units::kcal_per_mol;
+    constexpr auto ev           = mstd::units::electronvolt;
 
     constexpr auto kcal_per_mol_per_angstrom = kcal_per_mol / angstrom;
     constexpr auto ev_per_angstrom = mstd::units::electronvolt / angstrom;
@@ -54,6 +55,11 @@ namespace detail
 
     // angular momentum
     constexpr auto g_per_mol_angstrom2_per_fs = g_per_mol * angstrom2 / fs;
+
+    constexpr auto kelvin = mstd::units::kelvin;
+
+    constexpr auto bar = mstd::units::bar;
+    constexpr auto Pa  = mstd::units::Pa;
 
     // NOLINTEND(readability-identifier-length)
 }   // namespace detail

@@ -97,7 +97,10 @@ TEST_F(TestTrajectoryOutput, writeExtxyzWithUserUnits)
             .momentum        = PQMomentumUnit{},
             .angularMomentum = PQAngularMomentumUnit{},
             .virial          = PQVirialUnit{},
-            .stress          = PQStressUnit{}
+            .stress          = PQStressUnit{},
+            .energy          = PQEnergyUnit{},
+            .temperature     = PQTemperatureUnit{},
+            .pressure        = PQPressureUnit{}
         }
     );
 

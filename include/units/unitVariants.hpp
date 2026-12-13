@@ -85,6 +85,14 @@ using PQStressUnit =
     UnitChoice<"kcal mol-1 Angstrom-3", detail::kcal_per_mol_per_angstrom3>;
 using PQVirialUnit = UnitChoice<"kcal mol-1", detail::kcal_per_mol>;
 
+using PQEnergyUnit  = UnitChoice<"kcal mol-1", detail::kcal_per_mol>;
+using ASEEnergyUnit = UnitChoice<"eV", detail::ev>;
+
+using PQTemperatureUnit = UnitChoice<"K", detail::kelvin>;
+
+using PQPressureUnit  = UnitChoice<"bar", detail::bar>;
+using ASEPressureUnit = UnitChoice<"Pa", detail::Pa>;
+
 /**
  * @brief Type alias for a length unit variant, representing selectable length
  * units.
@@ -126,6 +134,12 @@ using AngularMomentumUnit = UnitVariant<PQAngularMomentumUnit>;
 using StressUnit = UnitVariant<PQStressUnit>;
 
 using VirialUnit = UnitVariant<PQVirialUnit>;
+
+using EnergyUnit = UnitVariant<PQEnergyUnit, ASEEnergyUnit>;
+
+using TemperatureUnit = UnitVariant<PQTemperatureUnit>;
+
+using PressureUnit = UnitVariant<PQPressureUnit, ASEPressureUnit>;
 
 /**
  * @brief Returns the label of the selected unit based on the specified
@@ -212,6 +226,40 @@ inline linalg::Vec3D toUnit(const Force3D &forces, const ForceUnit &inputUnit)
             else
             {
                 static_assert(sizeof(Choice) == 0, "Unsupported force unit");
+            }
+        },
+        inputUnit
+    );
+}
+
+/**
+ * @brief Converts an energy quantity per mole to the specified energy unit.
+ *
+ * @param energy The energy quantity per mole to convert.
+ * @param inputUnit The selected energy unit variant.
+ * @return double The numerical value of the energy in the specified unit.
+ */
+inline double toUnit(const EnergyPerMol &energy, const EnergyUnit &inputUnit)
+{
+    return std::visit(
+        [&](auto choice) -> double
+        {
+            using Choice = decltype(choice);
+
+            if constexpr (Choice::name == "kcal mol-1")
+            {
+                // internal energy unit is already per mol
+                return energy.numerical_value_in(Choice::unit);
+            }
+            else if constexpr (Choice::name == "eV")
+            {
+                // eV is per particle -> remove the mol
+                return (energy / mstd::units::avogadro_constant)
+                    .numerical_value_in(Choice::unit);
+            }
+            else
+            {
+                static_assert(false, "Unsupported energy unit");
             }
         },
         inputUnit

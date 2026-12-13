@@ -63,6 +63,15 @@ struct OutputUnits
 
     /// unit of the stress tensor
     StressUnit stress;
+
+    /// unit of the energy
+    EnergyUnit energy;
+
+    /// unit of the temperature
+    TemperatureUnit temperature;
+
+    /// unit of the pressure
+    PressureUnit pressure;
 };
 
 /**
@@ -80,7 +89,10 @@ constexpr auto PQUnitDefaults = OutputUnits{
     .momentum        = PQMomentumUnit{},
     .angularMomentum = PQAngularMomentumUnit{},
     .virial          = PQVirialUnit{},
-    .stress          = PQStressUnit{}
+    .stress          = PQStressUnit{},
+    .energy          = PQEnergyUnit{},
+    .temperature     = PQTemperatureUnit{},
+    .pressure        = PQPressureUnit{}
 };
 
 /**
@@ -98,7 +110,10 @@ constexpr auto AseUnitDefaults = OutputUnits{
     .momentum        = ASEMomentumUnit{},
     .angularMomentum = PQAngularMomentumUnit{},
     .virial          = PQVirialUnit{},
-    .stress          = PQStressUnit{}
+    .stress          = PQStressUnit{},
+    .energy          = ASEEnergyUnit{},
+    .temperature     = PQTemperatureUnit{},
+    .pressure        = ASEPressureUnit{}
 };
 
 /**
@@ -116,7 +131,10 @@ constexpr auto H5MDUnitDefaults = OutputUnits{
     .momentum        = PQMomentumUnit{},
     .angularMomentum = PQAngularMomentumUnit{},
     .virial          = PQVirialUnit{},
-    .stress          = PQStressUnit{}
+    .stress          = PQStressUnit{},
+    .energy          = PQEnergyUnit{},
+    .temperature     = PQTemperatureUnit{},
+    .pressure        = PQPressureUnit{}
 };
 
 /**

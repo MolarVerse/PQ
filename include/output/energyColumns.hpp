@@ -56,8 +56,8 @@ namespace out
      */
     struct EnergyColumn
     {
-        std::string_view   name;
-        std::string_view   unit;
+        std::string        name;
+        std::string        unit;
         double             value          = 0.0;
         EnergyColumnFormat format         = EnergyColumnFormat::FIXED;
         bool               aloneInInfoRow = false;
@@ -90,8 +90,6 @@ namespace out
        private:
         void _add(const EnergyColumn &column);
     };
-
-    inline constexpr std::string_view energyStepLabel = "STEP[-]";
 
     [[nodiscard]] std::string energyColumnLabel(const EnergyColumn &column);
     [[nodiscard]] std::string energyFileMarker();
