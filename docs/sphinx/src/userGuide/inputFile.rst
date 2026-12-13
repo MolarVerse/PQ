@@ -758,6 +758,8 @@ GUFF File
 
     guff_file = {file} -> "guff.dat"
 
+The file is not needed if the non-bonded interactions come from the force field, or if all MM molecules are waters of a water model (``water_inter``).
+
 .. centered:: *default value* = "guff.dat"
 
 .. _dftbfileKey:

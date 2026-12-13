@@ -49,6 +49,7 @@
 #include "qmSettings.hpp"
 #include "thermostatSettings.hpp"
 #include "validationDetail.hpp"
+#include "waterModelSettings.hpp"
 
 namespace cli::detail
 {
@@ -323,8 +324,13 @@ namespace cli::detail
             );
         }
 
+        // a water model has all interactions between the waters, so the run
+        // does not need a guff file. If other molecules need entries, the run
+        // stops with an error that names the missing ones. The parser checks
+        // that a file named with guff_file exists.
         if (isMMActivated(settings.generalSettings.get_jobType()) &&
-            !settings.forceFieldSettings.isNonCoulombicActive())
+            !settings.forceFieldSettings.isNonCoulombicActive() &&
+            !settings.waterModelSettings.isInterWaterModelSetAndNotNone())
         {
             requireFile(settings.fileSettings.get_guffDatFile(), "Guff file");
         }

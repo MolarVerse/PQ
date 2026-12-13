@@ -150,3 +150,48 @@ string(JSON message GET "${output}" diagnostics 0 message)
 if(NOT message MATCHES "missing.rst")
     message(FATAL_ERROR "Missing file diagnostic is unclear: ${output}")
 endif()
+
+# the default guff file is only optional with an intermolecular water model
+file(REMOVE "${VALIDATION_WORK_DIR}/guff.dat")
+run_pq_in(
+    "${VALIDATION_WORK_DIR}"
+    output error result
+    --validate run.in --format=json
+)
+if(NOT result EQUAL 1 OR NOT error STREQUAL "")
+    message(FATAL_ERROR "Validation ignored the missing guff file: ${output} ${error}")
+endif()
+string(JSON message GET "${output}" diagnostics 0 message)
+if(NOT message MATCHES "guff.dat")
+    message(FATAL_ERROR "Missing guff file diagnostic is unclear: ${output}")
+endif()
+
+file(READ "${VALIDATION_FIXTURE_DIR}/run.in" water_input)
+string(APPEND water_input "water_intra = spc_fw;\nwater_inter = spc_fw;\n")
+file(WRITE "${VALIDATION_WORK_DIR}/water.in" "${water_input}")
+run_pq_in(
+    "${VALIDATION_WORK_DIR}"
+    output error result
+    --validate water.in --format=json
+)
+if(NOT result EQUAL 0 OR NOT error STREQUAL "")
+    message(FATAL_ERROR "Validation needs a guff file with a water model: ${output} ${error}")
+endif()
+
+# a guff file named in the input has to exist
+file(
+    WRITE "${VALIDATION_WORK_DIR}/water_guff.in"
+    "${water_input}guff_file = other.dat;\n"
+)
+run_pq_in(
+    "${VALIDATION_WORK_DIR}"
+    output error result
+    --validate water_guff.in --format=json
+)
+if(NOT result EQUAL 1 OR NOT error STREQUAL "")
+    message(FATAL_ERROR "Validation ignored a missing named guff file: ${output} ${error}")
+endif()
+string(JSON message GET "${output}" diagnostics 0 message)
+if(NOT message MATCHES "other.dat")
+    message(FATAL_ERROR "Missing named guff file diagnostic is unclear: ${output}")
+endif()
