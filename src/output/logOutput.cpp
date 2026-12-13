@@ -47,7 +47,9 @@ namespace out
     /**
      * @brief write a message to the log file
      *
-     * @param message
+     * @param message The message to be written to the log file.
+     * @param includeStdOut Whether to also print the message to the standard
+     * output.
      */
     void LogOutput::writeInfo(const std::string &message, bool includeStdOut)
     {
@@ -100,7 +102,9 @@ namespace out
      * @brief write a warning message to the log file if the optimization did
      * not converge
      *
-     * @param message
+     * @param message The warning message to be written to the log file.
+     * @param includeStdOut Whether to also print the warning message to the
+     * standard output.
      */
     void LogOutput::writeOptWarning(
         const std::string &message,

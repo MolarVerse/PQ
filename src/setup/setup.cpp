@@ -132,7 +132,6 @@ namespace setup
     /**
      * @brief end the setup
      *
-     * @param engine
      */
     void endSetup() { out::LogOutput::get().writeSetupCompleted(true); }
 
@@ -145,7 +144,6 @@ namespace setup
      * @param simulationBox the simulation box that is filled from the files
      * @param constraints the constraints that are read from the files
      * @param forceField the force field that is read from the files
-     * @param logOutput the log output the reading is reported to
      * @param nonCoulombPotential the non Coulomb potential that is read from
      * the files
      * @param intraNonBonded the intra non bonded interactions that are read
