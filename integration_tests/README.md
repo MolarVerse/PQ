@@ -60,6 +60,7 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `cgo` `test_cgo_temperature_ramp` | `run-01_temp_ramp.in` | `mm-md` | same | Berendsen thermostat with `start_temp`, `temp_ramp_steps`, `temp_ramp_frequency`; also checks the ramp lines of the log |
 | `cgo` `test_cgo_nose_hoover_ramp` | `run-01_nose_hoover.in` | `mm-md` | same | Nose-Hoover chain (length 3, `coupling_frequency = 3000`) with a ramp from 900 to 998.15 K; deterministic, compared with `ref_data_nose_hoover`; fails on NaN (a chain driven far from the system temperature, e.g. a ramp start of 600 K, blows up) |
 | `cgo` `test_cgo_stochastic_thermostat_follows_the_seed` (2 tests) | `run-01.in` with `velocity_rescaling` or `langevin` and `random_seed` | `mm-md` | same | no reference (stochastic): the same seed gives the same xyz/vel/force/energies bit for bit, another seed another run, and the thermostat changes the run compared with NVE |
+| `cgo` `test_cgo_stochastic_thermostat_reaches_the_target_temperature` (2 tests) | `run-01.in` with `velocity_rescaling` or `langevin`, `nstep = 200` | `mm-md` | same | no reference (statistical): strong coupling cools the system from 1000 K to 500 K, the average temperature of the second half of the run is within 5 % of the target |
 | `cgo` `test_cgo_berendsen_manostat_isotropy` (2 tests) | `run-01_NPT_anisotropic.in`, `run-01_NPT_xy.in` | `mm-md` | same | the NPT run with a manostat relaxation time of 0.1 ps and `isotropy = anisotropic` or `xy` (semi-isotropic); compared with `ref_data_NPT_anisotropic` / `ref_data_NPT_xy` (the box is in every frame header); fails on NaN |
 | `cgo` `test_cgo_anisotropic_manostat_keeps_a_fixed_axis` | the anisotropic NPT run with `fixed_axis = z` | `mm-md` | same | z stays at 27.44205774 in every frame, x moves by more than 1e-3, and without the fixed axis z moves (no reference) |
 | `cgo` `test_cgo_anisotropic_manostat_with_the_cell_list` (2 tests) | the anisotropic NPT run with `cell-list = on`, with the default and with `cell-number = 16` | `mm-md` | same | three different, differently moving box lengths; must equal the brute-force reference `ref_data_NPT_anisotropic` |
@@ -128,7 +129,7 @@ intermolecular model are the same.
 | Velocity Verlet (the only integrator) | yes |
 | Thermostat Berendsen | yes (`cgo` NPT/ramp, all `qm-mm`) |
 | Thermostat Nose-Hoover chain | yes (`cgo`, with a ramp, against a reference; also the restart test) |
-| Thermostat velocity rescaling, Langevin | partly: reproducibility with `random_seed` and an effect on the run, no reference values and no check that the temperature is reached (see stochastic features). Elsewhere: unit, perf benchmarks |
+| Thermostat velocity rescaling, Langevin | yes: reproducibility with `random_seed` and an effect on the run (no reference values, as for any stochastic feature), plus a statistical check that both cool the system from 1000 K to the target of 500 K (average within 5 %). Elsewhere: unit, perf benchmarks |
 | Temperature ramp (`start_temp`, `temp_ramp_steps`, `temp_ramp_frequency`) | yes, with Berendsen and with the Nose-Hoover chain (see coupling section for the others) |
 | `end_temp` as synonym of `temp` | no. Elsewhere: unit |
 | Manostat Berendsen, isotropic | yes (`cgo` NPT) |
@@ -299,8 +300,9 @@ non-bonded pair against finite differences of their energy formulas (`hessian_te
   number generator of the standard library, so it is fragile across toolchains. Better covered by
   *statistical* tests (average temperature within a tolerance over a longer run), which do not fit
   a 10-step reference test. What is covered: Langevin and velocity rescaling are run with a fixed
-  `random_seed` and must reproduce themselves exactly (and differ for another seed); the
-  statistical test is still missing.
+  `random_seed` and must reproduce themselves exactly (and differ for another seed), and a 200-step
+  statistical run checks their average temperature against the target. Still missing: the same for
+  the stochastic rescaling manostat (average pressure).
 - **Long-run physics** (RDF, diffusion, energy conservation over thousands of steps) and
   performance. These belong in a nightly job and in the perf gate, not here.
 - **Other platforms and build types** (Windows, macOS, Debug, static/LTO builds, Singularity
@@ -311,20 +313,18 @@ non-bonded pair against finite differences of their energy formulas (`hessian_te
 In rough order of value for the cost; each is a **new variant** of an existing cheap test (the
 `cgo` pattern below), so existing references stay untouched.
 
-1. **Statistical test of the Langevin and velocity-rescaling thermostats** (average temperature
-   within a tolerance over a longer run); the seed tests only prove reproducibility.
-2. The remaining isotropies and fixed axes (`xz`, `yz`, the other `fixed_axis` values,
+1. The remaining isotropies and fixed axes (`xz`, `yz`, the other `fixed_axis` values,
    `compressibility`), a triclinic box with the ring polymer or the ASE runner, and a statistical
    test of the stochastic rescaling manostat (average pressure).
-3. **QM/MM that moves a molecule across a zone**: a start file with a molecule next to a boundary,
+2. **QM/MM that moves a molecule across a zone**: a start file with a molecule next to a boundary,
    or more steps, plus a non-zero `core_radius` and a `forced_*_list`.
-4. M-SHAKE with other molecules than TIP3P water or with the force field.
-5. **Water models** in a pure MM run, and the remaining models with different intra/inter pairs.
-6. **Comparison of the other outputs** (`.rst`, `.box`, `.stress`, `.vir`, `.mom`) in
+3. M-SHAKE with other molecules than TIP3P water or with the force field.
+4. **Water models** in a pure MM run, and the remaining models with different intra/inter pairs.
+5. **Comparison of the other outputs** (`.rst`, `.box`, `.stress`, `.vir`, `.mom`) in
    `check_pq_output`, which costs nothing but reference size.
-7. The Hessian of several terms at once, of the Coulomb long-range variants (reaction field, Wolf)
+6. The Hessian of several terms at once, of the Coulomb long-range variants (reaction field, Wolf)
    and of periodic images.
-8. The convergence strategies (`rigorous`, `loose`, `absolute`, `relative`) and the max force and energy thresholds, an optimisation of more than 2 atoms, and the written converged geometry (issue #1323: it is not written yet).
+7. The convergence strategies (`rigorous`, `loose`, `absolute`, `relative`) and the max force and energy thresholds, an optimisation of more than 2 atoms, and the written converged geometry (issue #1323: it is not written yet).
 
 ## Adding a test
 
