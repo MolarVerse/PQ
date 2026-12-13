@@ -1,0 +1,1 @@
+- Add integration tests for all 10 water models in pure MM runs: energies and forces of two waters against the formulas, with brute force and the cell list, and the geometry of the rigid models.
