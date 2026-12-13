@@ -34,6 +34,9 @@ namespace cv
     template <typename Q>
     using CVPtr = std::unique_ptr<CollectiveVariable<Q>>;
 
+    /// value type of any CV (e.g., Distance, Angle)
+    using AnyCVValueType = std::variant<Distance, Angle>;
+
     /// a CV of any value type
     using AnyCV = std::variant<CVPtr<Distance>, CVPtr<Angle>>;
 

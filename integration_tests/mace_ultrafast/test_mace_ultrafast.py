@@ -55,4 +55,4 @@ def test_mace_ultrafast(test_with_data_dir, input_file, base_name):
 
     # Symmetrix tabulates the radial functions as splines: its forces differ
     # from mace-torch by up to 3e-5 relative
-    check_pq_output(base_name, "mace", rtol=1e-4)
+    check_pq_output(base_name, "mace", rtol=1e-4, extra_outputs=())

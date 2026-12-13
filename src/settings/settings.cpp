@@ -150,7 +150,7 @@ void Settings::finalize()
     resetKinetics.finalize(timings.get_numberOfSteps());
     manostatSettings.finalize(referenceSettings);
     outputFiles.finalize(
-        generalSettings.get_jobType(),
+        generalSettings,
         hessianSettings.get_optimizeBeforeHessian()
     );
     waterModelSettings.finalize(referenceSettings);

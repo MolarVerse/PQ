@@ -133,7 +133,7 @@ void TestDihedralCV::_place(const Geometry &geometry)
 
 cv::DihedralCV TestDihedralCV::_makeCV() const
 {
-    return {_atoms[0], _atoms[1], _atoms[2], _atoms[3]};
+    return {_atoms[0], _atoms[1], _atoms[2], _atoms[3], CVLabel("dihedralCV")};
 }
 
 double TestDihedralCV::_value(
@@ -300,11 +300,12 @@ TEST_F(TestDihedralCV, describe)
     auto *atom3 = _addAtom("C3", {0.0, 0.0, 1.5});
     auto *atom4 = _addAtom("C4", {1.0, 0.0, 2.5});
 
-    const cv::DihedralCV dihedralCV(atom1, atom2, atom3, atom4);
+    const cv::DihedralCV
+        dihedralCV(atom1, atom2, atom3, atom4, CVLabel("dihedralCV"));
 
     EXPECT_EQ(
         dihedralCV.describe(),
-        R"(dihedral CV, atoms "C1"-"C2"-"C3"-"C4")"
+        R"(CVLabel(dihedralCV), dihedral CV between atoms "C1"-"C2"-"C3"-"C4")"
     );
 }
 

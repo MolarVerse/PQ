@@ -68,7 +68,7 @@ def test_cgo_berendsen_manostat_isotropy(
     assert stderr == b""
 
     _assert_finite()
-    check_pq_output("cgo-mm-01", "cgo", reference)
+    check_pq_output("cgo-mm-01", "cgo", reference, extra_outputs=())
 
 
 def _assert_finite():
@@ -184,4 +184,5 @@ def test_cgo_anisotropic_manostat_with_the_cell_list(test_with_data_dir, cells):
     assert stderr == b""
 
     _assert_finite()
-    check_pq_output("cgo-mm-01", "cgo", "ref_data_NPT_anisotropic")
+    check_pq_output("cgo-mm-01", "cgo", "ref_data_NPT_anisotropic",
+                    extra_outputs=())

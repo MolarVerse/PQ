@@ -46,7 +46,7 @@ namespace cv
        public:
         static constexpr std::size_t nAtoms = 2;
 
-        DistanceCV(molsys::Atom *atom1, molsys::Atom *atom2);
+        DistanceCV(molsys::Atom *atom1, molsys::Atom *atom2, CVLabel label);
 
         [[nodiscard]]
         Pos calculate(

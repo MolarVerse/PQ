@@ -76,8 +76,7 @@ using PQMomentumUnit =
     UnitChoice<"g mol-1 Angstrom fs-1", detail::g_per_mol_angstrom_per_fs>;
 using ASEMomentumUnit = UnitChoice<
     "sqrt(eV/amu) g mol-1",
-    sqrt(mstd::units::electronvolt / mstd::units::amu) * mstd::units::g /
-        mstd::units::mol>;
+    sqrt(detail::ev / detail::amu) * detail::g / detail::mol>;
 
 using PQAngularMomentumUnit =
     UnitChoice<"g mol-1 Angstrom2 fs-1", detail::g_per_mol_angstrom2_per_fs>;
@@ -85,16 +84,27 @@ using PQStressUnit =
     UnitChoice<"kcal mol-1 Angstrom-3", detail::kcal_per_mol_per_angstrom3>;
 using PQVirialUnit = UnitChoice<"kcal mol-1", detail::kcal_per_mol>;
 
+using PQEnergyUnit  = UnitChoice<"kcal mol-1", detail::kcal_per_mol>;
+using ASEEnergyUnit = UnitChoice<"eV", detail::ev>;
+
+using PQTemperatureUnit = UnitChoice<"K", detail::kelvin>;
+
+using PQPressureUnit  = UnitChoice<"bar", detail::bar>;
+using ASEPressureUnit = UnitChoice<"Pa", detail::Pa>;
+
+using PQVolumeUnit  = UnitChoice<"Angstrom3", detail::angstrom3>;
+using PQDensityUnit = UnitChoice<"g cm-3", detail::g_per_cm3>;
+
 /**
  * @brief Type alias for a length unit variant, representing selectable length
  * units.
  */
 using LengthUnit = UnitVariant<
     PQLengthUnit,
-    UnitChoice<"nm", mstd::units::nm>,
-    UnitChoice<"pm", mstd::units::pm>,
-    UnitChoice<"m", mstd::units::metre>,
-    UnitChoice<"Bohr", mstd::units::bohr>>;
+    UnitChoice<"nm", detail::nm>,
+    UnitChoice<"pm", detail::pm>,
+    UnitChoice<"m", detail::m>,
+    UnitChoice<"Bohr", detail::bohr>>;
 
 /**
  * @brief Type alias for a velocity unit variant, representing selectable
@@ -113,7 +123,7 @@ using ForceUnit = UnitVariant<PQForceUnit, ASEForceUnit>;
  * units.
  */
 using AngleUnit =
-    UnitVariant<PQOutputAngleUnit, UnitChoice<"rad", mstd::units::rad>>;
+    UnitVariant<PQOutputAngleUnit, UnitChoice<"rad", detail::rad>>;
 
 /**
  * @brief Type alias for a momentum unit variant, representing selectable
@@ -126,6 +136,16 @@ using AngularMomentumUnit = UnitVariant<PQAngularMomentumUnit>;
 using StressUnit = UnitVariant<PQStressUnit>;
 
 using VirialUnit = UnitVariant<PQVirialUnit>;
+
+using EnergyUnit = UnitVariant<PQEnergyUnit, ASEEnergyUnit>;
+
+using TemperatureUnit = UnitVariant<PQTemperatureUnit>;
+
+using PressureUnit = UnitVariant<PQPressureUnit, ASEPressureUnit>;
+
+using VolumeUnit = UnitVariant<PQVolumeUnit>;
+
+using DensityUnit = UnitVariant<PQDensityUnit>;
 
 /**
  * @brief Returns the label of the selected unit based on the specified
@@ -212,6 +232,40 @@ inline linalg::Vec3D toUnit(const Force3D &forces, const ForceUnit &inputUnit)
             else
             {
                 static_assert(sizeof(Choice) == 0, "Unsupported force unit");
+            }
+        },
+        inputUnit
+    );
+}
+
+/**
+ * @brief Converts an energy quantity per mole to the specified energy unit.
+ *
+ * @param energy The energy quantity per mole to convert.
+ * @param inputUnit The selected energy unit variant.
+ * @return double The numerical value of the energy in the specified unit.
+ */
+inline double toUnit(const EnergyPerMol &energy, const EnergyUnit &inputUnit)
+{
+    return std::visit(
+        [&](auto choice) -> double
+        {
+            using Choice = decltype(choice);
+
+            if constexpr (Choice::name == "kcal mol-1")
+            {
+                // internal energy unit is already per mol
+                return energy.numerical_value_in(Choice::unit);
+            }
+            else if constexpr (Choice::name == "eV")
+            {
+                // eV is per particle -> remove the mol
+                return (energy / mstd::units::avogadro_constant)
+                    .numerical_value_in(Choice::unit);
+            }
+            else
+            {
+                static_assert(false, "Unsupported energy unit");
             }
         },
         inputUnit

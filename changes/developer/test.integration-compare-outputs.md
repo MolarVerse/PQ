@@ -1,0 +1,1 @@
+- Compare the restart, box, stress, virial and momentum files with the references in the integration tests; a missing reference file is an error.

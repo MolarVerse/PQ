@@ -111,8 +111,8 @@ def _energies(prefix):
     """The lower and the upper restraint energy of every step."""
     lines = pathlib.Path(f"{prefix}.en").read_text().splitlines()
     header = next(line for line in lines if line.startswith("#STEP")).split()
-    lower = header.index("LOWER-DIST-CONSTR[kcal/mol]")
-    upper = header.index("UPPER-DIST-CONSTR[kcal/mol]")
+    lower = header.index("LOWER-DIST-CONSTR[kcal_mol-1]")
+    upper = header.index("UPPER-DIST-CONSTR[kcal_mol-1]")
     rows = [line.split() for line in lines
             if line.strip() and not line.startswith("#")]
 

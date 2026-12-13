@@ -30,11 +30,11 @@
 #include <vector>
 
 #include "enums/file.hpp"
-#include "enums/jobType.hpp"
 #include "fileInfo.hpp"
 #include "setting.hpp"
 
 struct TestOutputFileSettings;
+class GeneralSettings;
 
 /**
  * @class OutputFileSettings
@@ -59,7 +59,10 @@ class OutputFileSettings
 
    public:
     OutputFileSettings();
-    void finalize(JobType jobType, bool optimizeBeforeHessian);
+    void finalize(
+        const GeneralSettings &generalSettings,
+        bool                   optimizeBeforeHessian
+    );
 
     SETTING_GETTER_AND_SETTER_BY_USER(_outputFrequency);
     SETTING_GETTER_AND_SETTER_BY_USER(_overwriteOutputFiles);
@@ -78,16 +81,16 @@ class OutputFileSettings
     void _replaceDefaultValues(const std::string &prefix);
 
     void _throwIfRequiredFileExists(
-        JobType jobType,
-        bool    optimizeBeforeHessian
+        const GeneralSettings &generalSettings,
+        bool                   optimizeBeforeHessian
     ) const;
 
     void _register(const FileInfo &fileInfo);
 
     [[nodiscard]]
     std::vector<FileInfo> _getRequiredFiles(
-        JobType jobType,
-        bool    optimizeBeforeHessian
+        const GeneralSettings &generalSettings,
+        bool                   optimizeBeforeHessian
     ) const;
 
     friend struct TestOutputFileSettings;
