@@ -27,10 +27,10 @@
 #include "atom.hpp"
 #include "enums/thermostat.hpp"
 #include "molecule.hpp"
-#include "noseHooverMTKThermostat.hpp"
-#include "noseHooverThermostat.hpp"
 #include "simulationBox.hpp"
-#include "thermostat.hpp"
+#include "thermostat/noseHooverMTKThermostat.hpp"
+#include "thermostat/noseHooverThermostat.hpp"
+#include "thermostat/thermostat.hpp"
 
 namespace out
 {

@@ -1,0 +1,138 @@
+/*****************************************************************************
+<GPL_HEADER>
+
+    PQ
+    Copyright (C) 2023-now  Jakob Gamper
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+<GPL_HEADER>
+******************************************************************************/
+
+#include <gtest/gtest.h>
+
+#include <filesystem>
+#include <fstream>
+#include <string>
+#include <vector>
+
+#include "cvOutput.hpp"
+#include "cvs/bias/biasFactory.hpp"
+#include "cvs/bias/biasManager.hpp"
+#include "cvs/bias/biasSpec.hpp"
+#include "cvs/cv/cvSpec.hpp"
+#include "cvs/testCV.hpp"
+#include "enums/cv.hpp"
+#include "strongTypes.hpp"
+#include "units/unit_types.hpp"
+#include "units/units.hpp"
+
+class TestCvOutput : public TestCV
+{
+   protected:
+    static constexpr auto _fileName = "default.cv";
+
+    void TearDown() override;
+
+    [[nodiscard]]
+    static std::vector<std::string> _readLines();
+};
+
+void TestCvOutput::TearDown()
+{
+    static_cast<void>(std::filesystem::remove(_fileName));
+}
+
+std::vector<std::string> TestCvOutput::_readLines()
+{
+    std::ifstream            file(_fileName);
+    std::vector<std::string> lines;
+    std::string              line;
+    while (std::getline(file, line))
+    {
+        lines.push_back(line);
+    }
+    return lines;
+}
+
+/**
+ * @brief header with one comment line per bias, a column line with all CVs,
+ * the bias columns and the total, followed by one line per call
+ */
+TEST_F(TestCvOutput, writeHeaderAndLines)
+{
+    _addAtom({0.0, 0.0, 0.0});
+    _addAtom({3.0, 0.0, 0.0});
+    _addAtom({3.0, 4.0, 0.0});
+
+    const std::vector<cv::CVSpec> cvSpecs = {
+        {.label       = CVLabel{"d1"},
+         .type        = CVType::Distance,
+         .atomIndices = {AtomIndex{0}, AtomIndex{1}}},
+        {.label       = CVLabel{"a1"},
+         .type        = CVType::Angle,
+         .atomIndices = {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}},
+    };
+    const std::vector<cv::BiasSpec> biasSpecs = {
+        cv::HarmonicSpec<Distance>{
+            .cv     = CVLabel{"d1"},
+            .target = 2.0 * angstrom,
+            .k      = 10.0 * kcal_per_mol / (angstrom * angstrom)
+        },
+    };
+
+    cv::BiasManager manager{cv::makeCVs(cvSpecs, _simulationBox), biasSpecs};
+    static_cast<void>(manager.apply(_simulationBox));
+
+    out::CvOutput output(_fileName);
+    output.write(0, 0.0 * ps, manager);
+    output.write(10, 10.0 * ps, manager);
+    output.close();
+
+    const auto lines = _readLines();
+    ASSERT_EQ(lines.size(), 4);
+
+    EXPECT_EQ(lines[0], "# bias harmonic cv=d1 target=2.000000 k=10.000000");
+    EXPECT_EQ(lines[1], "# step\ttime\ta1\td1\tbias_d1\tbias_total");
+
+    // a1: vertex is atom 1 at (3, 0, 0), arms to (0, 0, 0) and (3, 4, 0) -> 90
+    // deg
+    EXPECT_EQ(
+        lines[2],
+        "         0     0.00000     90.000000000000"
+        "      3.000000000000      5.000000000000      5.000000000000"
+    );
+    EXPECT_EQ(
+        lines[3],
+        "        10    10.00000     90.000000000000"
+        "      3.000000000000      5.000000000000      5.000000000000"
+    );
+}
+
+/**
+ * @brief without biases only the step, the time and the total are written
+ */
+TEST_F(TestCvOutput, writeWithoutBiases)
+{
+    cv::BiasManager manager;
+
+    out::CvOutput output(_fileName);
+    output.write(5, 1.5 * ps, manager);
+    output.close();
+
+    const auto lines = _readLines();
+    ASSERT_EQ(lines.size(), 2);
+    EXPECT_EQ(lines[0], "# step\ttime\tbias_total");
+    EXPECT_EQ(lines[1], "         5     1.50000      0.000000000000");
+}

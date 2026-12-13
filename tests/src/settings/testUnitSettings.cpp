@@ -57,23 +57,15 @@ namespace
     OutputUnits customUnits()
     {
         return OutputUnits{
-            .box      = UnitChoice<"nm", mstd::units::nm>{},
-            .position = UnitChoice<"Bohr", mstd::units::bohr>{},
-            .velocity = UnitChoice<
-                "Angstrom fs-1",
-                mstd::units::angstrom / mstd::units::fs>{},
-            .force = UnitChoice<
-                "eV Angstrom-1",
-                mstd::units::electronvolt / mstd::units::angstrom>{},
-            .angle    = UnitChoice<"rad", mstd::units::rad>{},
-            .momentum = UnitChoice<
-                "sqrt(eV/amu) g mol-1",
-                sqrt(mstd::units::electronvolt / mstd::units::amu) *
-                    mstd::units::g / mstd::units::mol>{},
-            .angularMomentum = UnitChoice<
-                "g mol-1 Angstrom2 fs-1",
-                mstd::units::g / mstd::units::mol * mstd::units::angstrom *
-                    mstd::units::angstrom / mstd::units::fs>{}
+            .box             = UnitChoice<"nm", mstd::units::nm>{},
+            .position        = UnitChoice<"Bohr", mstd::units::bohr>{},
+            .velocity        = ASEVelocityUnit{},
+            .force           = ASEForceUnit{},
+            .angle           = UnitChoice<"rad", mstd::units::rad>{},
+            .momentum        = ASEMomentumUnit{},
+            .angularMomentum = PQAngularMomentumUnit{},
+            .virial          = PQVirialUnit{},
+            .stress          = PQStressUnit{},
         };
     }
 }   // namespace

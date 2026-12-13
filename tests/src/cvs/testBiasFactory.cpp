@@ -122,7 +122,7 @@ TEST_F(TestBiasFactory, makeCVOfADistance)
 
     EXPECT_EQ(
         distanceCV.describe(),
-        R"(distance CV between atom "C2" and atom "C4")"
+        R"(CVLabel(bond), distance CV between atom "C2" and atom "C4")"
     );
     ASSERT_EQ(distanceCV.get_atoms().size(), 2);
     EXPECT_EQ(distanceCV.get_atoms()[0], _simulationBox.getAtoms()[1].get());
@@ -155,7 +155,7 @@ TEST_F(TestBiasFactory, makeCVOfAnAngle)
 
     EXPECT_EQ(
         angleCV.describe(),
-        R"(angle CV, vertex atom "C2", arm atoms "C1" and "C3")"
+        R"(CVLabel(bend), Angle CV between atoms, vertex atom "C2", arm atoms "C1" and "C3")"
     );
     ASSERT_EQ(angleCV.get_atoms().size(), 3);
     EXPECT_EQ(angleCV.get_atoms()[0], _simulationBox.getAtoms()[1].get());
@@ -181,7 +181,7 @@ TEST_F(TestBiasFactory, makeCVOfADihedral)
 
     EXPECT_EQ(
         dihedralCV.describe(),
-        R"(dihedral CV, atoms "C1"-"C2"-"C3"-"C4")"
+        R"(CVLabel(torsion), dihedral CV between atoms "C1"-"C2"-"C3"-"C4")"
     );
     ASSERT_EQ(dihedralCV.get_atoms().size(), 4);
 }

@@ -57,7 +57,8 @@ namespace cv
             molsys::Atom *atom1,
             molsys::Atom *atom2,
             molsys::Atom *atom3,
-            molsys::Atom *atom4
+            molsys::Atom *atom4,
+            CVLabel       label
         );
 
         [[nodiscard]]

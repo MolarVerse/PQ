@@ -25,7 +25,7 @@
 
 #include <cstddef>
 
-#include "output.hpp"
+#include "unitAwareOutput.hpp"
 
 namespace physicalData
 {
@@ -40,10 +40,10 @@ namespace out
      * @details Output file for virial tensor
      *
      */
-    class VirialOutput : public Output
+    class VirialOutput : public UnitAwareOutput
     {
        public:
-        using Output::Output;
+        using UnitAwareOutput::UnitAwareOutput;
 
         void write(size_t step, const physicalData::PhysicalData &);
     };

@@ -30,6 +30,7 @@
 #include "extxyzOutput.hpp"
 #include "frame.hpp"
 #include "testTrajectoryOutput.hpp"
+#include "units/unitVariants.hpp"
 #include "units/units.hpp"
 
 /**
@@ -88,23 +89,15 @@ TEST_F(TestTrajectoryOutput, writeExtxyzWithUserUnits)
 {
     _unitSettings.set_outputUnitsByUser(
         OutputUnits{
-            .box      = UnitChoice<"nm", mstd::units::nm>{},
-            .position = UnitChoice<"nm", mstd::units::nm>{},
-            .velocity = UnitChoice<
-                "Angstrom fs-1",
-                mstd::units::angstrom / mstd::units::fs>{},
-            .force = UnitChoice<
-                "eV Angstrom-1",
-                mstd::units::electronvolt / mstd::units::angstrom>{},
-            .angle    = UnitChoice<"deg", mstd::units::deg>{},
-            .momentum = UnitChoice<
-                "g mol-1 Angstrom fs-1",
-                mstd::units::g / mstd::units::mol * mstd::units::angstrom /
-                    mstd::units::fs>{},
-            .angularMomentum = UnitChoice<
-                "g mol-1 Angstrom2 fs-1",
-                mstd::units::g / mstd::units::mol * mstd::units::angstrom *
-                    mstd::units::angstrom / mstd::units::fs>{}
+            .box             = UnitChoice<"nm", mstd::units::nm>{},
+            .position        = UnitChoice<"nm", mstd::units::nm>{},
+            .velocity        = ASEVelocityUnit{},
+            .force           = ASEForceUnit{},
+            .angle           = PQOutputAngleUnit{},
+            .momentum        = PQMomentumUnit{},
+            .angularMomentum = PQAngularMomentumUnit{},
+            .virial          = PQVirialUnit{},
+            .stress          = PQStressUnit{}
         }
     );
 
