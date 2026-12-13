@@ -10,6 +10,7 @@ add_library(cvs
     bias/biasSpec.cpp
     cv/cvSpec.cpp
     bias/biasManager.cpp
+    bias/bias.cpp
 )
 
 target_include_directories(cvs

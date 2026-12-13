@@ -23,7 +23,6 @@
 #include <gtest/gtest.h>
 
 #include <memory>
-#include <variant>
 
 #include "atom.hpp"
 #include "cvSetup.hpp"

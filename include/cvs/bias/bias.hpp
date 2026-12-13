@@ -79,10 +79,7 @@ namespace cv
          * @return EnergyPerMol The energy contribution from the bias
          */
         [[nodiscard]]
-        EnergyPerMol apply(const molsys::SimulationBox& simulationBox)
-        {
-            return evaluate(simulationBox).energy;
-        }
+        EnergyPerMol apply(const molsys::SimulationBox& simulationBox);
 
         /**
          * @brief Get the label of the collective variable associated with this

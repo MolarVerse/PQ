@@ -212,7 +212,7 @@ namespace input
                 "sampling of rare events"
         };
 
-        const auto setValue = [this](const bool value)
+        const auto setValue = [this](bool value)
         { _generalSettings->set_cvsActivatedByUser(value); };
 
         getRegistry().registerKey(
