@@ -24,7 +24,6 @@
 
 #include <cmath>
 #include <utility>
-#include <variant>
 #include <vector>
 
 #include "cvs/bias/biasFactory.hpp"
@@ -106,9 +105,13 @@ TEST_F(TestBiasManager, applyUpdatesValuesAndEnergies)
     auto manager = _makeManager();
 
     // d1 = 3 A, target 2 A, k = 10 -> 0.5 * 10 * 1^2 = 5 kcal/mol
-    const auto total = manager->apply(_simulationBox);
+    manager->apply(_simulationBox, _physicalData);
 
-    EXPECT_NEAR(total.numerical_value_in(kcal_per_mol), 5.0, 1.0e-12);
+    EXPECT_NEAR(
+        _physicalData.get_biasEnergy().numerical_value_in(kcal_per_mol),
+        5.0,
+        1.0e-12
+    );
     EXPECT_NEAR(
         manager->get_biasEntries()[0].energy.numerical_value_in(kcal_per_mol),
         5.0,
@@ -121,11 +124,43 @@ TEST_F(TestBiasManager, applyUpdatesValuesAndEnergies)
     EXPECT_NEAR(cvValue.numerical_value_in(angstrom), 3.0, 1.0e-12);
 
     // a second call must not accumulate the energy
-    const auto again = manager->apply(_simulationBox);
-    EXPECT_NEAR(again.numerical_value_in(kcal_per_mol), 5.0, 1.0e-12);
+    manager->apply(_simulationBox, _physicalData);
+    EXPECT_NEAR(
+        _physicalData.get_biasEnergy().numerical_value_in(kcal_per_mol),
+        5.0,
+        1.0e-12
+    );
     EXPECT_NEAR(
         manager->get_biasEntries()[0].energy.numerical_value_in(kcal_per_mol),
         5.0,
         1.0e-12
     );
+}
+
+/**
+ * @brief the bias adds sum_i r_i (x) F_i of its forces to the virial
+ */
+TEST_F(TestBiasManager, applyAddsTheVirialOfTheBiasForces)
+{
+    auto manager = _makeManager();
+
+    // d1 between (0, 0, 0) and (3, 0, 0), target 2 A, k = 10: the force on
+    // the second atom is (-10, 0, 0), so that the virial is
+    // (3, 0, 0) (x) (-10, 0, 0) -> xx = -30 kcal/mol
+    manager->apply(_simulationBox, _physicalData);
+
+    const auto &virial = _physicalData.get_virial();
+
+    for (size_t row = 0; row < 3; ++row)
+    {
+        for (size_t col = 0; col < 3; ++col)
+        {
+            const auto expected = (row == 0 && col == 0) ? -30.0 : 0.0;
+            EXPECT_NEAR(
+                virial[row][col].numerical_value_in(kcal_per_mol),
+                expected,
+                1.0e-10
+            );
+        }
+    }
 }

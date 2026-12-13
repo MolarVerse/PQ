@@ -100,7 +100,7 @@ TEST_F(TestCvOutput, writeHeaderAndLines)
     {
         manager.addBiasEntry(makeBias(biasSpec, manager.get_cvRegistry()));
     }
-    static_cast<void>(manager.apply(_simulationBox));
+    manager.apply(_simulationBox, _physicalData);
 
     UnitSettings  unitSettings;
     out::CvOutput output(_fileName, unitSettings);

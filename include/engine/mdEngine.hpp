@@ -31,7 +31,6 @@
 #include "kinetics.hpp"
 #include "manostat.hpp"
 #include "momentumOutput.hpp"
-#include "outputFileSettings.hpp"
 #include "resetKinetics.hpp"
 #include "ringPolymerEnergyOutput.hpp"
 #include "ringPolymerRestartFileOutput.hpp"
@@ -62,17 +61,8 @@ namespace engine
         explicit MDEngine(const Settings &settings);
         ~MDEngine() override = default;
 
-        void run() override;
-        void writeOutput(
-            JobType                   jobType,
-            const OutputFileSettings &outputSettings
-        ) override;
-        void writeOutput(
-            JobType                   jobType,
-            const OutputFileSettings &outputSettings,
-            const Time               &timeStep,
-            size_t                    startingStepCount
-        );
+        void         run() override;
+        void         writeOutput() override;
         virtual void takeStep();
 
         void takeStepBeforeForces();

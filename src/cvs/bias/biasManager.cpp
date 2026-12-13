@@ -23,8 +23,13 @@
 #include "cvs/bias/biasManager.hpp"
 
 #include <utility>
+#include <variant>
+#include <vector>
 
+#include "atom.hpp"
 #include "cvs/bias/biasFactory.hpp"
+#include "physicalData.hpp"
+#include "simulationBox.hpp"
 #include "units/unit_types.hpp"
 
 namespace cv
@@ -68,20 +73,81 @@ namespace cv
      * the total energy contribution.
      *
      * @param simulationBox The simulation box containing the system state.
-     * @return The total energy contribution from all biases.
+     * @param physicalData The physical data associated with the system.
      */
-    EnergyPerMol BiasManager::apply(const molsys::SimulationBox &simulationBox)
+    void BiasManager::apply(
+        const molsys::SimulationBox &simulationBox,
+        physicalData::PhysicalData  &physicalData
+    )
     {
         auto totalEnergy = EnergyPerMol::zero();
+        auto virial      = VirialPerMol::zero();
 
         for (auto &entry : _biasEntries)
         {
-            const auto result  = entry.bias->evaluate(simulationBox);
-            entry.energy       = result.energy;
-            entry.cvValue      = result.cvValue;
-            totalEnergy       += entry.energy;
+            virial      += _applyBias(entry, simulationBox);
+            totalEnergy += entry.energy;
         }
-        return totalEnergy;
+
+        physicalData.set_biasEnergy(totalEnergy);
+        physicalData.addVirial(virial);
+    }
+
+    /**
+     * @brief applies a single bias and returns its virial contribution
+     *
+     * @details stores energy and CV value in the entry. The virial
+     * sum_i r_i (x) F_i is built from the change of the forces on the atoms of
+     * the CV caused by this bias. As the bias forces sum up to zero, the
+     * positions are taken relative to the first atom of the CV with the
+     * minimum image convention, which makes the result independent of the
+     * periodic wrapping of the atoms. It is the atomic virial, like the one
+     * of the force calculation; the intramolecular correction of the molecular
+     * virial is calculated afterwards from all forces including the bias.
+     *
+     * @note the minimum image is taken with respect to the first atom, so the
+     * atoms of a CV must be closer than half a box length to it
+     *
+     * @param entry the bias entry to apply
+     * @param simulationBox the simulation box containing the system state
+     * @return VirialPerMol virial contribution of the bias
+     */
+    VirialPerMol BiasManager::_applyBias(
+        BiasEntry                   &entry,
+        const molsys::SimulationBox &simulationBox
+    ) const
+    {
+        const auto &atoms = std::visit(
+            [](const auto &cvPtr) -> const auto &
+            { return cvPtr->get_atoms(); },
+            _cvRegistry.at(entry.bias->getCVLabel())
+        );
+
+        std::vector<Force3D> oldForces;
+        oldForces.reserve(atoms.size());
+        for (const auto *atom : atoms)
+        {
+            oldForces.push_back(atom->getForce());
+        }
+
+        const auto result = entry.bias->evaluate(simulationBox);
+        entry.energy      = result.energy;
+        entry.cvValue     = result.cvValue;
+
+        auto virial = VirialPerMol::zero();
+
+        for (size_t index = 1; index < atoms.size(); ++index)
+        {
+            auto dPosition =
+                atoms[index]->getPosition() - atoms[0]->getPosition();
+            simulationBox.applyPBC(dPosition);
+
+            const auto dForce = atoms[index]->getForce() - oldForces[index];
+
+            virial += tensorProduct(dPosition, dForce);
+        }
+
+        return virial;
     }
 
 }   // namespace cv

@@ -70,6 +70,7 @@ namespace engine
           )},
           _forceField{std::make_shared<ff::ForceField>(settings.hybridSettings
           )},
+          _biasManager{std::make_unique<cv::BiasManager>(cv::CVRegistry{})},
           _settings{settings},
           _impl{std::make_unique<Impl>()}
     {
@@ -263,6 +264,13 @@ namespace engine
     {
         return *_biasManager;
     }
+
+    /**
+     * @brief get the non-const reference to the bias manager
+     *
+     * @return cv::BiasManager&
+     */
+    cv::BiasManager &Engine::getBiasManager() { return *_biasManager; }
 
     /**
      * @brief set the bias manager for the engine

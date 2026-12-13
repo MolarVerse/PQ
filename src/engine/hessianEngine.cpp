@@ -314,41 +314,25 @@ namespace engine
      * @brief Writes output files for the Hessian engine.
      *
      * @param outputSettings The settings for output files.
-     */
-    void HessianEngine::writeOutput(
-        JobType /*jobType*/,
-        const OutputFileSettings &outputSettings
-    )
-    {
-        _writeOutput(
-            outputSettings,
-            getSettings().timings.get_startingStepCount()
-        );
-    }
-
-    /**
-     * @brief Writes output files for the Hessian engine.
-     *
-     * @param outputSettings The settings for output files.
      * @param startingStepCount The step count from which to start writing
      * output files.
      */
-    void HessianEngine::_writeOutput(
-        const OutputFileSettings &outputSettings,
-        size_t                    startingStepCount
-    )
+    void HessianEngine::writeOutput()
     {
-        const auto outputFreq = outputSettings.get_outputFrequency();
-        const auto effStep    = getStep() + startingStepCount;
+        const auto &settings   = getSettings();
+        const auto  outputFreq = settings.outputFiles.get_outputFrequency();
+        const auto  step       = getStep();
+        const auto  effStep =
+            getStep() + settings.timings.get_startingStepCount();
 
-        if (0 == getStep() % outputFreq)
+        if (0 == step % outputFreq)
         {
             const out::Frame frame{get_simulationBox()};
 
             getEngineOutput().writeXyzFile(frame, effStep);
             getEngineOutput().writeForceFile(frame, effStep);
             getEngineOutput().writeOptRstFile(get_simulationBox(), effStep);
-            getEngineOutput().writeOptFile(getStep(), *_optimizer);
+            getEngineOutput().writeOptFile(step, *_optimizer);
         }
 
         timings::GlobalTimer::get().stopAndRestartSimulationTimer();
@@ -361,7 +345,7 @@ namespace engine
         );
         averagePhysicalData.updateAverages(physicalData);
 
-        if (0 == getStep() % outputFreq)
+        if (0 == step % outputFreq)
         {
             averagePhysicalData.makeAverages(static_cast<double>(outputFreq));
 
@@ -431,9 +415,7 @@ namespace engine
         get_constraints().applyShakeToPositions(get_simulationBox());
         _evaluateOptimization();
 
-        const auto &outputFileSettings = getSettings().outputFiles;
-        const auto &jobType = getSettings().generalSettings.get_jobType();
-        writeOutput(jobType, outputFileSettings);
+        writeOutput();
 
         const auto nSteps = getSettings().timings.get_numberOfSteps();
 
@@ -452,7 +434,7 @@ namespace engine
                 break;
             }
 
-            writeOutput(jobType, outputFileSettings);
+            writeOutput();
             deleteTmpFiles();
 
             if (_converged)

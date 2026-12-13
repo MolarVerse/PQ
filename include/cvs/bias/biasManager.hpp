@@ -36,6 +36,11 @@ namespace molsys
     class SimulationBox;   // forward declaration
 }   // namespace molsys
 
+namespace physicalData
+{
+    class PhysicalData;   // forward declaration
+}   // namespace physicalData
+
 namespace cv
 {
     class BiasSpecManager;
@@ -68,11 +73,20 @@ namespace cv
        public:
         explicit BiasManager(CVRegistry cvRegistry);
 
-        EnergyPerMol apply(const molsys::SimulationBox &simulationBox);
-        void         addBiasEntry(std::unique_ptr<Bias> bias);
+        void apply(
+            const molsys::SimulationBox &simulationBox,
+            physicalData::PhysicalData  &physicalData
+        );
+        void addBiasEntry(std::unique_ptr<Bias> bias);
 
         CONST_GETTER(_biasEntries);
         CONST_GETTER(_cvRegistry);
+
+       private:
+        [[nodiscard]] VirialPerMol _applyBias(
+            BiasEntry                   &entry,
+            const molsys::SimulationBox &simulationBox
+        ) const;
     };
 }   // namespace cv
 

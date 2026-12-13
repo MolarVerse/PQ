@@ -154,10 +154,7 @@ TEST_F(TestRingPolymerEngineOutputGating, rootRankWritesRingPolymerRstFile)
     removeRpmdRestartFile();
     ASSERT_FALSE(rpmdRestartFileExists());
 
-    _engine->writeOutput(
-        _settings->generalSettings.get_jobType(),
-        _settings->outputFiles
-    );
+    _engine->writeOutput();
 
     EXPECT_TRUE(rpmdRestartFileExists());
 }
