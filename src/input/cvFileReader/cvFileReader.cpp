@@ -28,10 +28,44 @@
 #include "input/cvFileReader/biasSection.hpp"
 #include "input/cvFileReader/cvSection.hpp"
 #include "input/cvFileReader/utils.hpp"
+#include "settings.hpp"
 #include "units/units.hpp"
 
 namespace input::cv
 {
+    /**
+     * @brief Reads the CV file and populates the CV and bias specification
+     * managers.
+     *
+     * This function checks if CVS are activated and if the CV file is set by
+     * the user. If the conditions are met, it creates a CVFileReader instance
+     * to read the file and populate the CVSpecManager and BiasSpecManager
+     * accordingly.
+     *
+     * @param settings The settings containing file and general configurations.
+     * @param cvSpecManager The manager responsible for handling CV
+     * specifications.
+     */
+    void readCVFile(
+        const Settings      &settings,
+        ::cv::CVSpecManager &cvSpecManager
+    )
+    {
+        if (!settings.generalSettings.get_cvsActivated())
+            return;
+
+        if (!settings.fileSettings.is_cvFileSetByUser())
+        {
+            throw exc::UserInputException(
+                "CV file not set by user but CVS are activated."
+            );
+        }
+
+        CVFileReader reader(settings.fileSettings.get_cvFile(), cvSpecManager);
+        ::cv::BiasSpecManager biasSpecManager;
+        reader.read(biasSpecManager);
+    }
+
     /**
      * Constructor for CVFileReader.
      *

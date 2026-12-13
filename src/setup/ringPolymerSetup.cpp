@@ -134,7 +134,7 @@ namespace setup
     {
         const auto &fileSettings = _engine.getSettings().fileSettings;
 
-        if (fileSettings.isRingPolymerStartFileNameSetByUser())
+        if (fileSettings.is_rpmdStartFileSetByUser())
         {
             auto             &log  = _engine.getLogOutput();
             const auto *const msg  = "Reading ring polymer restart file: ";

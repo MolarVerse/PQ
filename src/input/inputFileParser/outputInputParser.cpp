@@ -145,6 +145,7 @@ namespace input
         addIncludeOutputMetadataKeyword();
         addAsyncOutputKeyword();
         addTrajectoryFormatKeyword();
+        addCVFileNameKeyword();
     }
 
     /**
@@ -760,6 +761,22 @@ namespace input
         };
 
         ADD_FILE_KEYWORD(metaData, HessianInfoFile);
+    }
+
+    /**
+     * @brief add CV file keyword to the input parser
+     *
+     * @details this keyword controls the fileName for the CV output
+     */
+    void OutputInputParser::addCVFileNameKeyword()
+    {
+        const auto metaData = KeyMetadata{
+            .name        = "enhanced-sampling-output",
+            .title       = "Enhanced Sampling Output file name",
+            .description = "File name for the enhanced sampling output"
+        };
+
+        ADD_FILE_KEYWORD(metaData, CvFile);
     }
 #undef ADD_FILE_KEYWORD
 

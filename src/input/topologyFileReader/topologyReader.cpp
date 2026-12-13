@@ -203,7 +203,7 @@ namespace input::topology
             return;
 
         const auto &fileSettings = settings.fileSettings;
-        if (!fileSettings.isTopologyFileNameSetByUser())
+        if (!fileSettings.is_topologyFileSetByUser())
             throw exc::InputFileException(
                 "Topology file needed for requested simulation setup"
             );

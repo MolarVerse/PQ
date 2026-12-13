@@ -34,9 +34,16 @@ namespace cv
     class BiasSpecManager;
 }   // namespace cv
 
+struct Settings;
+
 namespace input::cv
 {
     class RawBiasSpecManager;
+
+    void readCVFile(
+        const Settings      &settings,
+        ::cv::CVSpecManager &cvSpecManager
+    );
 
     /**
      * @brief Reader for CV input files

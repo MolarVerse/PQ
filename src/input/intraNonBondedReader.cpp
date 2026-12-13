@@ -66,7 +66,7 @@ namespace input::intraNonBondedReader
 
         const auto &fileSettings = settings.fileSettings;
 
-        if (!fileSettings.isIntraNonBondedFileNameSetByUser())
+        if (!fileSettings.is_intraNonBondedFileSetByUser())
             throw exc::IntraNonBondedException(
                 "Intra non bonded file not provided by the user"
             );
