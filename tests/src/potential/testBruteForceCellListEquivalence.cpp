@@ -112,8 +112,8 @@ namespace
         {
             auto atom = std::make_shared<molsys::Atom>();
             atom->setPosition(placement.position);
-            atom->setAtomType(AtomType{0});
-            atom->setExternalAtomType(ExtAtomType{placement.molType.get()});
+            atom->set_atomType(AtomType{0});
+            atom->set_externalAtomType(ExtAtomType{placement.molType.get()});
             atom->set_partialCharge(
                 placement.molType == MolType{1} ? 0.5 * elementary_charge
                                                 : -0.3 * elementary_charge

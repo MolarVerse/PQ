@@ -145,8 +145,8 @@ namespace molsys
         SETTER(_partialCharge);
         SETTER(_qmCharge);
 
-        void setAtomType(AtomType atomType);
-        void setExternalAtomType(ExtAtomType externalAtomType);
+        void set_atomType(AtomType atomType);
+        void set_externalAtomType(ExtAtomType externalAtomType);
         void setExternalGlobalVDWType(ExtVdwType externalGlobalVDWType);
         void setInternalGlobalVDWType(VdwType internalGlobalVDWType);
 

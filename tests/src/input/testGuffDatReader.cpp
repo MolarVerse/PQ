@@ -708,10 +708,10 @@ TEST_F(TestGuffDatReader, checkNecessaryGuffPairs)
     auto atom2 = std::make_shared<molsys::Atom>();
     auto atom3 = std::make_shared<molsys::Atom>();
 
-    atom1->setAtomType(AtomType{0});
-    atom2->setAtomType(AtomType{1});
-    atom1->setExternalAtomType(ExtAtomType{1});
-    atom1->setExternalAtomType(ExtAtomType{4});
+    atom1->set_atomType(AtomType{0});
+    atom2->set_atomType(AtomType{1});
+    atom1->set_externalAtomType(ExtAtomType{1});
+    atom1->set_externalAtomType(ExtAtomType{4});
     molecule1.addAtom(atom1);
     molecule1.addAtom(atom2);
 
@@ -721,8 +721,8 @@ TEST_F(TestGuffDatReader, checkNecessaryGuffPairs)
     moleculeType1.addExternalAtomType(ExtAtomType{4});
     moleculeType1.setNumberOfAtoms(2);
 
-    atom3->setAtomType(AtomType{0});
-    atom3->setExternalAtomType(ExtAtomType{2});
+    atom3->set_atomType(AtomType{0});
+    atom3->set_externalAtomType(ExtAtomType{2});
     molecule2.addAtom(atom3);
 
     moleculeType2.addAtomType(AtomType{0});

@@ -94,7 +94,7 @@ int main()
         atom->set_name(name);
         atom->set_atomicNumber(atomicNumber);
         atom->setPosition(pos);
-        atom->setAtomType(AtomType{0});
+        atom->set_atomType(AtomType{0});
         atom->setInternalGlobalVDWType(VdwType{0});
         atom->set_partialCharge(charge);
         atom->setForceToZero();

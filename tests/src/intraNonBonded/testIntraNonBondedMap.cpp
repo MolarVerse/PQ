@@ -70,8 +70,8 @@ physicalData::PhysicalData TestIntraNonBondedMap::_calculatePair(
     atom2->setForce(Force3D::zero());
     atom1->setInternalGlobalVDWType(VdwType{0});
     atom2->setInternalGlobalVDWType(VdwType{1});
-    atom1->setAtomType(AtomType{0});
-    atom2->setAtomType(AtomType{1});
+    atom1->set_atomType(AtomType{0});
+    atom2->set_atomType(AtomType{1});
     atom1->set_partialCharge(0.5 * elementary_charge);
     atom2->set_partialCharge(-0.5 * elementary_charge);
 
@@ -139,8 +139,8 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
     atom2->setForce(Force3D::zero());
     atom1->setInternalGlobalVDWType(VdwType{0});
     atom2->setInternalGlobalVDWType(VdwType{1});
-    atom1->setAtomType(AtomType{0});
-    atom2->setAtomType(AtomType{1});
+    atom1->set_atomType(AtomType{0});
+    atom2->set_atomType(AtomType{1});
     atom1->set_partialCharge(0.5 * elementary_charge);
     atom2->set_partialCharge(-0.5 * elementary_charge);
 

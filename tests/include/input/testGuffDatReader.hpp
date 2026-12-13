@@ -97,12 +97,12 @@ inline void TestGuffDatReader::SetUp()
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
 
-    atom1->setExternalAtomType(ExtAtomType{1});
-    atom2->setExternalAtomType(ExtAtomType{2});
+    atom1->set_externalAtomType(ExtAtomType{1});
+    atom2->set_externalAtomType(ExtAtomType{2});
     atom1->set_partialCharge(0.5 * elementary_charge);
     atom2->set_partialCharge(-0.25 * elementary_charge);
-    atom1->setAtomType(AtomType{0});
-    atom2->setAtomType(AtomType{1});
+    atom1->set_atomType(AtomType{0});
+    atom2->set_atomType(AtomType{1});
 
     molecule1.addAtom(atom1);
     molecule1.addAtom(atom2);

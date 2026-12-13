@@ -76,7 +76,7 @@ namespace benchmarkSetup
                         linalg::Vec3D{0.1, -0.2, 0.05} * kcal_per_mol / angstrom
                     );
                     atom->set_mass(12.0 * g_per_mol);
-                    atom->setAtomType(AtomType{0});
+                    atom->set_atomType(AtomType{0});
                     atom->setInternalGlobalVDWType(VdwType{0});
                     const auto charge = atomIndex++ % 2 == 0 ? 0.4 : -0.4;
                     atom->set_partialCharge(charge * elementary_charge);

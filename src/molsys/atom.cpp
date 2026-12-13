@@ -276,14 +276,14 @@ namespace molsys
      *
      * @param atomType
      */
-    void Atom::setAtomType(AtomType atomType) { _atomType = atomType; }
+    void Atom::set_atomType(AtomType atomType) { _atomType = atomType; }
 
     /**
      * @brief set the external atom type
      *
      * @param externalAtomType
      */
-    void Atom::setExternalAtomType(ExtAtomType externalAtomType)
+    void Atom::set_externalAtomType(ExtAtomType externalAtomType)
     {
         _externalAtomType = externalAtomType;
     }

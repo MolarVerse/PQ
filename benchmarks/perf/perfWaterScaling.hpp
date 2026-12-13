@@ -99,16 +99,16 @@ namespace benchWaterScaling
         waterType.setNumberOfAtoms(3);
         simBox.addMoleculeType(waterType);
 
-        const auto makeAtom = [](std::string_view name,
-                                 const Pos3D     &pos,
-                                 double           charge,
-                                 AtomNumber       atomicNumber)
+        const auto makeAtom = [](const std::string& name,
+                                 const Pos3D&       pos,
+                                 double             charge,
+                                 AtomNumber         atomicNumber)
         {
             auto atom = std::make_shared<molsys::Atom>();
             atom->set_name(name);
-            atom->setAtomicNumber(atomicNumber);
+            atom->set_atomicNumber(atomicNumber);
             atom->setPosition(pos);
-            atom->setAtomType(AtomType{0});
+            atom->set_atomType(AtomType{0});
             atom->setInternalGlobalVDWType(VdwType{0});
             atom->set_partialCharge(charge * elementary_charge);
             atom->setForceToZero();

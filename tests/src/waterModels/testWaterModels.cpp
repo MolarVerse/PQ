@@ -89,7 +89,7 @@ namespace
         oxygen->set_partialCharge(-0.82 * elementary_charge);
         oxygen->set_qmCharge(-0.9 * elementary_charge);
         oxygen->setPosition(origin);
-        oxygen->setAtomType(AtomType{0});
+        oxygen->set_atomType(AtomType{0});
         oxygen->setInternalGlobalVDWType(VdwType{0});
         oxygen->setForceToZero();
 
@@ -99,7 +99,7 @@ namespace
         hydrogen1->setPosition(
             origin + Pos3D{geometry.oh1, 0.0 * angstrom, 0.0 * angstrom}
         );
-        hydrogen1->setAtomType(AtomType{1});
+        hydrogen1->set_atomType(AtomType{1});
         hydrogen1->setInternalGlobalVDWType(VdwType{0});
         hydrogen1->setForceToZero();
 
@@ -114,7 +114,7 @@ namespace
                 0.0 * angstrom
             }
         );
-        hydrogen2->setAtomType(AtomType{1});
+        hydrogen2->set_atomType(AtomType{1});
         hydrogen2->setInternalGlobalVDWType(VdwType{0});
         hydrogen2->setForceToZero();
 
@@ -1428,14 +1428,14 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
     atom1.setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
     atom1.set_partialCharge(-0.8 * elementary_charge);
     atom1.set_qmCharge(-0.9 * elementary_charge);
-    atom1.setAtomType(AtomType{0});
+    atom1.set_atomType(AtomType{0});
     atom1.setInternalGlobalVDWType(VdwType{0});
     atom1.setForceToZero();
 
     molsys::Atom atom2;
     atom2.setPosition(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
     atom2.set_partialCharge(0.4 * elementary_charge);
-    atom2.setAtomType(AtomType{0});
+    atom2.set_atomType(AtomType{0});
     atom2.setInternalGlobalVDWType(VdwType{0});
     atom2.setForceToZero();
 

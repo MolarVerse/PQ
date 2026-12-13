@@ -199,9 +199,9 @@ TEST_F(TestMolecule, getNumberOfAtomTypesCountsNonAdjacentDuplicates)
     const auto atom2 = std::make_shared<molsys::Atom>();
     const auto atom3 = std::make_shared<molsys::Atom>();
 
-    atom1->setExternalAtomType(ExtAtomType{1});
-    atom2->setExternalAtomType(ExtAtomType{2});
-    atom3->setExternalAtomType(ExtAtomType{1});
+    atom1->set_externalAtomType(ExtAtomType{1});
+    atom2->set_externalAtomType(ExtAtomType{2});
+    atom3->set_externalAtomType(ExtAtomType{1});
 
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);

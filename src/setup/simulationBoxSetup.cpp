@@ -167,7 +167,8 @@ namespace setup
             {
                 const auto externalAtomType =
                     moleculeType.getExternalAtomType(i);
-                molecule.get_atoms(i)->setAtomType(moleculeType.getAtomType(i));
+                molecule.get_atoms(i)->set_atomType(moleculeType.getAtomType(i)
+                );
                 molecule.get_atoms(i)->setExternalAtomType(externalAtomType);
             }
         };

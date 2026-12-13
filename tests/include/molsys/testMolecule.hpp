@@ -47,9 +47,9 @@ inline void TestMolecule::SetUp()
     auto _atom2 = std::make_shared<molsys::Atom>();
     auto _atom3 = std::make_shared<molsys::Atom>();
 
-    _atom1->setExternalAtomType(ExtAtomType{1});
-    _atom2->setExternalAtomType(ExtAtomType{2});
-    _atom3->setExternalAtomType(ExtAtomType{2});
+    _atom1->set_externalAtomType(ExtAtomType{1});
+    _atom2->set_externalAtomType(ExtAtomType{2});
+    _atom3->set_externalAtomType(ExtAtomType{2});
 
     _atom1->setPosition(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
     _atom2->setPosition(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);

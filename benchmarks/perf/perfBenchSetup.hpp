@@ -124,7 +124,7 @@ namespace benchSetup
             );
             atom->setShiftForce(ShiftForce3D::zero());
             atom->set_mass(12.0 * g_per_mol);
-            atom->setAtomType(AtomType{i % 2});
+            atom->set_atomType(AtomType{i % 2});
             atom->setInternalGlobalVDWType(VdwType{i % 2});
             atom->set_partialCharge(
                 (i % 2 == 0) ? 0.4 * elementary_charge
