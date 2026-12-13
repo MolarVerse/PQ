@@ -24,6 +24,7 @@
 
 #include <filesystem>
 #include <fstream>
+#include <sstream>
 #include <string>
 #include <utility>
 #include <vector>
@@ -144,4 +145,60 @@ TEST_F(TestCvOutput, writeWithoutBiases)
     ASSERT_EQ(lines.size(), 2);
     EXPECT_EQ(lines[0], "# step\ttime\tbias_total");
     EXPECT_EQ(lines[1], "         5     1.50000      0.000000000000");
+}
+
+/**
+ * @brief the bias energies follow the energy unit of the output units, the CV
+ * values keep their fixed units
+ */
+TEST_F(TestCvOutput, writeInTheEnergyUnitOfTheOutputUnits)
+{
+    _addAtom({0.0, 0.0, 0.0});
+    _addAtom({3.0, 0.0, 0.0});
+
+    const std::vector<cv::CVSpec> cvSpecs = {
+        {.label       = CVLabel{"d1"},
+         .type        = CVType::Distance,
+         .atomIndices = {AtomIndex{0}, AtomIndex{1}}},
+    };
+
+    cv::BiasManager manager{cv::makeCVs(cvSpecs, _simulationBox)};
+    manager.addBiasEntry(makeBias(
+        cv::HarmonicSpec<Distance>{
+            .cv     = CVLabel{"d1"},
+            .target = 2.0 * angstrom,
+            .k      = 10.0 * kcal_per_mol / (angstrom * angstrom)
+        },
+        manager.get_cvRegistry()
+    ));
+    manager.apply(_simulationBox, _physicalData);
+
+    auto outputUnits   = PQUnitDefaults;
+    outputUnits.energy = ASEEnergyUnit{};
+
+    UnitSettings unitSettings;
+    unitSettings.set_outputUnitsByUser(outputUnits);
+
+    out::CvOutput output(_fileName, unitSettings);
+    output.write(0, 0.0 * ps, manager);
+    output.close();
+
+    const auto lines = _readLines();
+    ASSERT_EQ(lines.size(), 3);
+
+    std::istringstream stream(lines[2]);
+    double             step        = 0.0;
+    double             time        = 0.0;
+    double             value       = 0.0;
+    double             biasEnergy  = 0.0;
+    double             totalEnergy = 0.0;
+    stream >> step >> time >> value >> biasEnergy >> totalEnergy;
+
+    // 5 kcal/mol in eV
+    const auto expected = 5.0 * 0.0433641;   // 1 kcal/mol = 0.0433641 eV
+
+    EXPECT_NEAR(value, 3.0, 1.0e-10);
+    EXPECT_NEAR(biasEnergy, expected, 1.0e-6);
+    EXPECT_NEAR(totalEnergy, expected, 1.0e-6);
+    EXPECT_NE(biasEnergy, 5.0);
 }

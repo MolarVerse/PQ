@@ -22,6 +22,7 @@
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <vector>
 
 #include "cvs/bias/biasSpec.hpp"
@@ -230,4 +231,40 @@ TEST(TestBiasSpecManager, addAcceptsEveryAlternative)
             .k      = 10.0 * kcal_per_mol / (rad * rad)
         }
     ));
+}
+
+/**
+ * @brief getAllCVSpecs returns every added specification
+ */
+TEST(TestCVSpecManager, getAllCVSpecs)
+{
+    cv::CVSpecManager manager;
+    EXPECT_TRUE(manager.getAllCVSpecs().empty());
+
+    manager.addCVSpec(
+        {.label       = CVLabel{"d1"},
+         .type        = CVType::Distance,
+         .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+    );
+    manager.addCVSpec(
+        {.label       = CVLabel{"a1"},
+         .type        = CVType::Angle,
+         .atomIndices = {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}}
+    );
+
+    const auto specs = manager.getAllCVSpecs();
+    ASSERT_EQ(specs.size(), 2);
+
+    const auto find = [&](const CVLabel &label)
+    {
+        return std::ranges::find_if(
+            specs,
+            [&](const cv::CVSpec &spec) { return spec.label == label; }
+        );
+    };
+
+    ASSERT_NE(find(CVLabel{"d1"}), specs.end());
+    EXPECT_EQ(find(CVLabel{"d1"})->type, CVType::Distance);
+    ASSERT_NE(find(CVLabel{"a1"}), specs.end());
+    EXPECT_EQ(find(CVLabel{"a1"})->type, CVType::Angle);
 }

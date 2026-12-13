@@ -504,3 +504,60 @@ TEST_F(TestPhysicalData, potentialEnergyLeavesOutKineticEnergy)
         6.5
     );   // + QM 9 - 1
 }
+
+/**
+ * @brief the bias energy is summed by updateAverages, averaged by
+ * makeAverages, copied by copy and cleared by reset
+ */
+TEST_F(TestPhysicalData, biasEnergyFollowsTheOtherEnergies)
+{
+    physicalData::PhysicalData first;
+    physicalData::PhysicalData second;
+    first.set_biasEnergy(1.0 * kcal_per_mol);
+    second.set_biasEnergy(3.0 * kcal_per_mol);
+
+    physicalData::PhysicalData sum;
+    sum.updateAverages(first);
+    sum.updateAverages(second);
+    EXPECT_EQ(sum.get_biasEnergy(), 4.0 * kcal_per_mol);
+
+    sum.makeAverages(2);
+    EXPECT_EQ(sum.get_biasEnergy(), 2.0 * kcal_per_mol);
+
+    physicalData::PhysicalData copied;
+    copied.set_biasEnergy(7.0 * kcal_per_mol);
+    copied.copy(second);
+    EXPECT_EQ(copied.get_biasEnergy(), 3.0 * kcal_per_mol);
+
+    copied.reset();
+    EXPECT_EQ(copied.get_biasEnergy(), EnergyPerMol::zero());
+}
+
+/**
+ * @brief the bias energy is part of the total and the potential energy
+ */
+TEST_F(TestPhysicalData, biasEnergyIsPartOfTheTotalEnergy)
+{
+    physicalData::PhysicalData data;
+    data.set_kineticEnergy(10.0 * kcal_per_mol);
+    data.set_biasEnergy(2.5 * kcal_per_mol);
+
+    EXPECT_DOUBLE_EQ(
+        data.getTotalEnergy().numerical_value_in(kcal_per_mol),
+        12.5
+    );
+    EXPECT_DOUBLE_EQ(
+        data.getPotentialEnergy().numerical_value_in(kcal_per_mol),
+        2.5
+    );
+}
+
+/**
+ * @brief without a bias the energies are unchanged
+ */
+TEST_F(TestPhysicalData, biasEnergyDefaultsToZero)
+{
+    const physicalData::PhysicalData data;
+
+    EXPECT_EQ(data.get_biasEnergy(), EnergyPerMol::zero());
+}

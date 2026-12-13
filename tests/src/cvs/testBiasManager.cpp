@@ -164,3 +164,47 @@ TEST_F(TestBiasManager, applyAddsTheVirialOfTheBiasForces)
         }
     }
 }
+
+/**
+ * @brief the virial of the bias forces does not depend on the periodic
+ * wrapping of the atoms
+ */
+TEST_F(TestBiasManager, virialUsesTheMinimumImage)
+{
+    // two more atoms (indices 3 and 4) on both sides of the box boundary, 1 A
+    // apart over the boundary
+    auto *atom1 = _addAtom({0.5, 0.0, 0.0});
+    auto *atom2 = _addAtom({9.5, 0.0, 0.0});
+
+    const std::vector<cv::CVSpec> cvSpecs = {
+        {.label       = CVLabel{"wrapped"},
+         .type        = CVType::Distance,
+         .atomIndices = {AtomIndex{3}, AtomIndex{4}}},
+    };
+    auto manager =
+        std::make_unique<cv::BiasManager>(cv::makeCVs(cvSpecs, _simulationBox));
+    manager->addBiasEntry(
+        cv::makeBias(
+            cv::HarmonicSpec<Distance>{
+                .cv     = CVLabel{"wrapped"},
+                .target = 2.0 * angstrom,
+                .k      = 10.0 * kcal_per_mol / (angstrom * angstrom)
+            },
+            manager->get_cvRegistry()
+        )
+    );
+
+    manager->apply(_simulationBox, _physicalData);
+
+    // d = 1 A, target 2 A, k = 10 -> the atoms are pushed apart with 10
+    // kcal/mol/A; the atom at 0.5 A is pushed to +x, the other one to -x
+    EXPECT_NEAR(_force(atom1, 0), 10.0, 1.0e-10);
+    EXPECT_NEAR(_force(atom2, 0), -10.0, 1.0e-10);
+
+    // virial = (r2 - r1)_minimumImage (x) F2 = (-1, 0, 0) (x) (-10, 0, 0)
+    EXPECT_NEAR(
+        _physicalData.get_virial()[0][0].numerical_value_in(kcal_per_mol),
+        10.0,
+        1.0e-10
+    );
+}
