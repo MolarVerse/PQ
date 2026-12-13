@@ -85,6 +85,8 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `fennol` | `run-01.in` | `qm-md` | 9 atoms, 2 steps | FeNNol ANI-1x model on CPU (`gpu_preprocessing = false`) |
 | `mace` (2 inputs) | `run-01.in`, `run-02.in` | `qm-md` | 9 atoms, 2 steps | MACE-OFF and MACE-MP, small model. **Skipped in CI** (needs `torch`, `mace` and a CUDA device) |
 | `qm-mm/*` (8 tests) | `run-01.in` in 8 directories | `qmmm-md` | one K ion + 2000 waters (6001 atoms), box 39 Å, 2 steps | DFTB+ as QM program, Berendsen thermostat; the 8 = smoothing `hotspot`/`exact` x `brute_force`/`cell_list` x (`force-field = bonded` with topology \| `force-field = off` with a water model) |
+| `qm-mm` `test_qmmm_a_molecule_changes_its_zone` | the `exact`, `brute_force`, bonded input with `nstep = 8` | `qmmm-md` | same | a water moves from outside the layer radius into the smoothing zone (the number of smoothing molecules goes from 2 to 3; no reference) |
+| `qm-mm` `test_qmmm_forced_lists_override_the_distance` | the same input with `core_radius = 3.0`, 1 step | `qmmm-md` | same | `forced_core_list` and `forced_layer_list` with a water outside the layer radius add 3 atoms to the number of QM atoms, `forced_outer_list` with a water inside the core radius removes 3 (no reference) |
 | `oh_mm_hessian` (4 tests) | `run-01.in`, `run-02-no-opt.in` | `mm-hessian` | 2 atoms | optimisation then Hessian, Hessian alone, with and without `max-learning-rate`, and the error for a minimum learning rate not below the maximum |
 | `oh_mm_hessian` `test_start_file_without_atoms` (13 tests) | `mm-md`, `mm-md` with the Nose-Hoover chain, `mm-opt` and `mm-hessian` with a start file that has a box only, is empty or has only a comment | `mm-md`, `mm-opt`, `mm-hessian` | no atoms | PQ exits with status 1 and `Start file "..." contains no atoms` (issue #1238; before: zeros, a segmentation fault in `mm-opt`, NaN in the restart file with the Nose-Hoover chain); and the example start file is still accepted |
 | `mm_without_python` | `examples/h2o_mm/run-01.in`, 5 steps | `mm-md` | water | `PATH` without any Python: an MM run must not start the embedded Python, stderr stays empty (#1264) |
@@ -117,7 +119,7 @@ intermolecular model are the same.
 |---|---|
 | `mm-md` | yes (`cgo`, `chig`) |
 | `qm-md` | yes, DFTB+, ASE DFTB+, ASE xTB, PySCF, FeNNol (MACE skipped) |
-| `qmmm-md` | partly: DFTB+ only, 2 steps, no zone changes (see coupling section) |
+| `qmmm-md` | partly: DFTB+ only, at most 8 steps, one zone change (see coupling section) |
 | `mm-opt` | yes for a harmonic bond (`optimizer`: steepest descent and Adam against a Python model, 7 to 23 updates). Not: more than 2 atoms, other force field terms, periodic images. Elsewhere: unit (`tests/src/opt`) |
 | `mm-hessian` | yes for a harmonic bond (`hessian_bond`: values against the analytic Hessian), an angle, a dihedral, an improper dihedral and a Lennard-Jones plus Coulomb pair (`hessian_terms`: values against finite differences of the energy formula); `oh_mm_hessian` only checks the shape (its two atoms do not interact, the Hessian is the zero matrix). Not: periodic images, several terms at once, more than 4 atoms |
 | `qm-rpmd` (ring polymer) | no. Elsewhere: regression (`qm-rpmd-mpi-smoke`, MPI build, one smoke step), example |
@@ -180,8 +182,9 @@ intermolecular model are the same.
 | MACE | skipped in CI |
 | Turbomole | no (commercial, see below). Elsewhere: unit (command construction), example |
 | `qm_loop_time_limit` | no. Elsewhere: unit |
-| Hybrid zones `hotspot` / `exact` smoothing | partly: both, but `core_radius = 0`, 2 steps |
-| `forced_core_list`, `forced_layer_list`, `forced_outer_list`, `inner_region_center` | no. Elsewhere: unit |
+| Hybrid zones `hotspot` / `exact` smoothing | partly: both with references for 2 steps and `core_radius = 0`; a zone change and `core_radius = 3` with `exact` only, checked by the number of molecules and atoms, not by the forces |
+| `forced_core_list`, `forced_layer_list`, `forced_outer_list` | yes (`qm-mm`): one molecule each, against its distance, by the number of QM atoms. Elsewhere: unit |
+| `inner_region_center` | partly: the first atom only. Elsewhere: unit |
 | `qm_charges` (QM or MM charges), point-charge shells | partly: default only |
 | QM/MM with a QM program other than DFTB+ | no |
 
@@ -247,9 +250,10 @@ a box of at least twice the cutoff).
 **QM x MM (does not carry over).** QM-only runs cover every QM program; MM-only runs cover the
 force field. A QM/MM run adds code that neither exercises: zone assignment and smoothing factors,
 activation/deactivation of molecules, point charges written for the QM program, the QM force
-redistribution, and removal of the net force. These are covered only by 8 runs of 2 steps with
-DFTB+, a core radius of 0 and no molecule changing its zone in two steps, so **zone changes are
-never exercised**. The other QM programs are never run in QM/MM.
+redistribution, and removal of the net force. The forces are covered only by 8 runs of 2 steps
+with DFTB+, a core radius of 0 and no molecule changing its zone. One more run has a water that moves
+into the smoothing zone, and others force molecules into a zone; they check the **number** of
+molecules and atoms in the zones, not the forces after a zone change. The other QM programs are never run in QM/MM.
 
 **Water model x smoothing x neighbour search (confounded).** Four of the eleven water models are
 covered, each in one fixed combination, and always with identical intra/inter model. A fault that
@@ -316,8 +320,8 @@ In rough order of value for the cost; each is a **new variant** of an existing c
 1. The remaining isotropies and fixed axes (`xz`, `yz`, the other `fixed_axis` values,
    `compressibility`), a triclinic box with the ring polymer or the ASE runner, and a statistical
    test of the stochastic rescaling manostat (average pressure).
-2. **QM/MM that moves a molecule across a zone**: a start file with a molecule next to a boundary,
-   or more steps, plus a non-zero `core_radius` and a `forced_*_list`.
+2. QM/MM with a zone change: the forces after the change, `hotspot` smoothing, and a molecule that
+   leaves the QM region.
 3. M-SHAKE with other molecules than TIP3P water or with the force field.
 4. **Water models** in a pure MM run, and the remaining models with different intra/inter pairs.
 5. **Comparison of the other outputs** (`.rst`, `.box`, `.stress`, `.vir`, `.mom`) in
