@@ -74,13 +74,13 @@ namespace configurator
         Mass      total_mass{Mass::zero()};
 
         const auto positionAtom1 =
-            simulationBox.get_atoms(indices.at(0)).getPosition();
+            simulationBox.get_atoms(indices.at(0)).get_position();
 
         for (const auto index : indices)
         {
             const auto& atom     = simulationBox.get_atoms(index);
-            const auto  mass     = atom.getMass();
-            const auto  position = atom.getPosition();
+            const auto  mass     = atom.get_mass();
+            const auto  position = atom.get_position();
             const auto  deltaPos = position - positionAtom1;
 
             center +=
@@ -112,7 +112,7 @@ namespace configurator
     {
         for (auto& atom : simulationBox.get_atoms())
         {
-            auto position = atom->getPosition() - _innerRegionCenter;
+            auto position = atom->get_position() - _innerRegionCenter;
             simulationBox.applyPBC(position);
             atom->set_position(position);
         }
@@ -141,7 +141,7 @@ namespace configurator
     {
         for (auto& atom : simulationBox.get_atoms())
         {
-            auto position = atom->getPosition() + _innerRegionCenter;
+            auto position = atom->get_position() + _innerRegionCenter;
             simulationBox.applyPBC(position);
             atom->set_position(position);
         }

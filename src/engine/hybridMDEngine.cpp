@@ -44,8 +44,8 @@ namespace engine
     {
         for (auto& atom : get_simulationBox().get_atoms())
         {
-            const auto innerForce = atom->getForceInner();
-            const auto outerForce = atom->getForceOuter();
+            const auto innerForce = atom->get_forceInner();
+            const auto outerForce = atom->get_forceOuter();
             atom->set_force(innerForce + outerForce);
         }
     }
@@ -65,7 +65,7 @@ namespace engine
     {
         for (auto& atom : atoms)
         {
-            const auto force = atom->getForce();
+            const auto force = atom->get_force();
             atom->addForceInner(force);
         }
 
@@ -93,7 +93,7 @@ namespace engine
     {
         for (auto& atom : atoms)
         {
-            const auto force = atom->getForce();
+            const auto force = atom->get_force();
             atom->addForceInner(force * globalSmF);
         }
 
@@ -115,7 +115,7 @@ namespace engine
     {
         for (auto& atom : atoms)
         {
-            const auto force = atom->getForce();
+            const auto force = atom->get_force();
             atom->addForceOuter(force);
         }
 
@@ -143,7 +143,7 @@ namespace engine
     {
         for (auto& atom : atoms)
         {
-            const auto force = atom->getForce();
+            const auto force = atom->get_force();
             atom->addForceOuter(force * globalSmF);
         }
 

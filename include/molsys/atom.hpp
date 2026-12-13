@@ -101,23 +101,6 @@ namespace molsys
         void addForceOuter(const Force3D &force);
         void addShiftForce(const ShiftForce3D &shiftForce);
 
-        /***************************
-         * standard getter methods *
-         ***************************/
-
-        [[nodiscard]] const Mass                  &getMass() const;
-        [[nodiscard]] const Charge                &getPartialCharge() const;
-        [[nodiscard]] const std::optional<Charge> &getQMCharge() const;
-
-        [[nodiscard]] const Pos3D        &getPosition() const;
-        [[nodiscard]] const Pos3D        &getPositionOld() const;
-        [[nodiscard]] const Vel3D        &getVelocity() const;
-        [[nodiscard]] const Force3D      &getForce() const;
-        [[nodiscard]] const Force3D      &getForceOld() const;
-        [[nodiscard]] const Force3D      &getForceInner() const;
-        [[nodiscard]] const Force3D      &getForceOuter() const;
-        [[nodiscard]] const ShiftForce3D &getShiftForce() const;
-
         void resetQMCharge();
 
         void set_forceToZero();
@@ -130,39 +113,45 @@ namespace molsys
         CONST_GETTER_SETTER(_atomTypeName);
         CONST_GETTER_SETTER(_atomicNumber);
 
-        SETTER(_mass);
-        SETTER(_partialCharge);
-        SETTER(_qmCharge);
+        CONST_GETTER_SETTER(_mass);
+        CONST_GETTER_SETTER(_partialCharge);
+        CONST_GETTER_SETTER(_qmCharge);
 
         CONST_GETTER_SETTER(_atomType);
         CONST_GETTER_SETTER(_externalAtomType);
         CONST_GETTER_SETTER(_externalGlobalVDWType);
         CONST_GETTER_SETTER(_internalGlobalVDWType);
 
-        SETTER(_position);
-        SETTER(_positionOld);
-        SETTER(_velocity);
-        SETTER(_velocityOld);
-        SETTER(_force);
-        SETTER(_forceOld);
-        SETTER(_forceInner);
-        SETTER(_forceOuter);
-        SETTER(_shiftForce);
+        CONST_GETTER_SETTER(_position);
+        CONST_GETTER_SETTER(_positionOld);
+        CONST_GETTER_SETTER(_velocity);
+        CONST_GETTER_SETTER(_velocityOld);
+        CONST_GETTER_SETTER(_force);
+        CONST_GETTER_SETTER(_forceOld);
+        CONST_GETTER_SETTER(_forceInner);
+        CONST_GETTER_SETTER(_forceOuter);
+        CONST_GETTER_SETTER(_shiftForce);
     };
 
+    /**
+     * @brief Adds the specified force vector to the current total force acting
+     * on the atom.
+     *
+     * @param force
+     */
     inline void Atom::addForce(const Force3D &force) { _force += force; }
 
+    /**
+     * @brief Adds the specified shift force vector to the current shift force
+     * acting on the atom.
+     *
+     * @param shiftForce
+     */
     inline void Atom::addShiftForce(const ShiftForce3D &shiftForce)
     {
         _shiftForce += shiftForce;
     }
 
-    inline const Charge &Atom::getPartialCharge() const
-    {
-        return _partialCharge;
-    }
-
-    inline const Pos3D &Atom::getPosition() const { return _position; }
 }   // namespace molsys
 
 #endif   // MOLSYS__ATOM_HPP

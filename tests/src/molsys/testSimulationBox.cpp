@@ -647,7 +647,7 @@ TEST_F(TestSimulationBox, removeNetForce)
 
     EXPECT_VECTOR_NEAR(
         simBox.get_atoms(GlobalAtomIndex{0})
-            .getForce()
+            .get_force()
             .numerical_value_in(kcal_per_mol / angstrom),
         linalg::Vec3D({1.0, -2.0, 0.0}),
         1e-10
@@ -655,14 +655,14 @@ TEST_F(TestSimulationBox, removeNetForce)
 
     EXPECT_VECTOR_NEAR(
         simBox.get_atoms(GlobalAtomIndex{1})
-            .getForce()
+            .get_force()
             .numerical_value_in(kcal_per_mol / angstrom),
         linalg::Vec3D({0.0, 1.0, -2.0}),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
         simBox.get_atoms(GlobalAtomIndex{2})
-            .getForce()
+            .get_force()
             .numerical_value_in(kcal_per_mol / angstrom),
         linalg::Vec3D({-1.0, 1.0, 2.0}),
         1e-10
@@ -687,8 +687,8 @@ TEST_F(TestSimulationBox, updateOldPositions)
     for (const auto &atom : _simulationBox->get_atoms())
     {
         EXPECT_VECTOR_NEAR(
-            atom->getPositionOld().numerical_value_in(angstrom),
-            atom->getPosition().numerical_value_in(angstrom),
+            atom->get_positionOld().numerical_value_in(angstrom),
+            atom->get_position().numerical_value_in(angstrom),
             1e-10
         );
     }
@@ -833,12 +833,12 @@ TEST_F(TestSimulationBox, assignsInternalVdwTypesToAtoms)
     auto &moleculeResult = simBox.get_molecules(MoleculeIndex{0});
     EXPECT_EQ(
         moleculeResult.get_atoms(MolecularAtomIndex{0})
-            ->getInternalGlobalVDWType(),
+            ->get_internalGlobalVDWType(),
         VdwType{0}
     );
     EXPECT_EQ(
         moleculeResult.get_atoms(MolecularAtomIndex{1})
-            ->getInternalGlobalVDWType(),
+            ->get_internalGlobalVDWType(),
         VdwType{1}
     );
 }
@@ -883,9 +883,9 @@ TEST_F(TestSimulationBox, forceMetricsAndAtomStateUpdates)
     _simulationBox->resetQMCharges();
     for (const auto &atom : _simulationBox->get_atoms())
     {
-        EXPECT_EQ(atom->getForceInner(), Force3D::zero());
-        EXPECT_EQ(atom->getForceOuter(), Force3D::zero());
-        EXPECT_FALSE(atom->getQMCharge().has_value());
+        EXPECT_EQ(atom->get_forceInner(), Force3D::zero());
+        EXPECT_EQ(atom->get_forceOuter(), Force3D::zero());
+        EXPECT_FALSE(atom->get_qmCharge().has_value());
     }
 
     for (auto &atom : _simulationBox->get_atoms())
@@ -904,17 +904,17 @@ TEST_F(TestSimulationBox, forceMetricsAndAtomStateUpdates)
     _simulationBox->resetAllForces();
     for (const auto &atom : _simulationBox->get_atoms())
     {
-        EXPECT_EQ(atom->getForce(), Force3D::zero());
-        EXPECT_EQ(atom->getForceInner(), Force3D::zero());
-        EXPECT_EQ(atom->getForceOuter(), Force3D::zero());
+        EXPECT_EQ(atom->get_force(), Force3D::zero());
+        EXPECT_EQ(atom->get_forceInner(), Force3D::zero());
+        EXPECT_EQ(atom->get_forceOuter(), Force3D::zero());
     }
 
     const auto firstPosition =
-        _simulationBox->get_atoms(GlobalAtomIndex{0}).getPosition();
+        _simulationBox->get_atoms(GlobalAtomIndex{0}).get_position();
     GeneralSettings generalSettings;
     _simulationBox->initPositions(0.0, generalSettings);
     EXPECT_EQ(
-        _simulationBox->get_atoms(GlobalAtomIndex{0}).getPosition(),
+        _simulationBox->get_atoms(GlobalAtomIndex{0}).get_position(),
         firstPosition
     );
 }
@@ -956,17 +956,17 @@ TEST_F(TestSimulationBox, removeNetForceTouchesOnlyQMAtoms)
     simBox.removeNetForce();
 
     EXPECT_VECTOR_NEAR(
-        qmAtom1->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        qmAtom1->get_force().numerical_value_in(kcal_per_mol / angstrom),
         linalg::Vec3D({1.0, 0.0, 0.0}),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
-        qmAtom2->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        qmAtom2->get_force().numerical_value_in(kcal_per_mol / angstrom),
         linalg::Vec3D({-1.0, 0.0, 0.0}),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
-        mmAtom->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        mmAtom->get_force().numerical_value_in(kcal_per_mol / angstrom),
         linalg::Vec3D({0.0, 0.0, 0.0}),
         1e-10
     );

@@ -148,47 +148,47 @@ TEST_F(TestMShakeReader, testProcessAtomLines)
     EXPECT_EQ(atoms[1].get_name(), "O");
     EXPECT_EQ(atoms[2].get_name(), "C");
     EXPECT_NEAR(
-        atoms[0].getPosition()[0].numerical_value_in(angstrom),
+        atoms[0].get_position()[0].numerical_value_in(angstrom),
         0.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[0].getPosition()[1].numerical_value_in(angstrom),
+        atoms[0].get_position()[1].numerical_value_in(angstrom),
         0.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[0].getPosition()[2].numerical_value_in(angstrom),
+        atoms[0].get_position()[2].numerical_value_in(angstrom),
         0.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[1].getPosition()[0].numerical_value_in(angstrom),
+        atoms[1].get_position()[0].numerical_value_in(angstrom),
         1.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[1].getPosition()[1].numerical_value_in(angstrom),
+        atoms[1].get_position()[1].numerical_value_in(angstrom),
         1.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[1].getPosition()[2].numerical_value_in(angstrom),
+        atoms[1].get_position()[2].numerical_value_in(angstrom),
         1.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[2].getPosition()[0].numerical_value_in(angstrom),
+        atoms[2].get_position()[0].numerical_value_in(angstrom),
         2.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[2].getPosition()[1].numerical_value_in(angstrom),
+        atoms[2].get_position()[1].numerical_value_in(angstrom),
         2.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[2].getPosition()[2].numerical_value_in(angstrom),
+        atoms[2].get_position()[2].numerical_value_in(angstrom),
         2.0,
         1e-15
     );
@@ -224,63 +224,63 @@ TEST_F(TestMShakeReader, testReadMemberFunction)
     EXPECT_EQ(mShakeReferences[1].getAtoms()[0].get_name(), "H");
     EXPECT_EQ(mShakeReferences[1].getAtoms()[1].get_name(), "O");
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[0].getPosition()[0],
+        mShakeReferences[0].getAtoms()[0].get_position()[0],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[0].getPosition()[1],
+        mShakeReferences[0].getAtoms()[0].get_position()[1],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[0].getPosition()[2],
+        mShakeReferences[0].getAtoms()[0].get_position()[2],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[1].getPosition()[0],
+        mShakeReferences[0].getAtoms()[1].get_position()[0],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[1].getPosition()[1],
+        mShakeReferences[0].getAtoms()[1].get_position()[1],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[1].getPosition()[2],
+        mShakeReferences[0].getAtoms()[1].get_position()[2],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[2].getPosition()[0],
+        mShakeReferences[0].getAtoms()[2].get_position()[0],
         2.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[2].getPosition()[1],
+        mShakeReferences[0].getAtoms()[2].get_position()[1],
         2.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[2].getPosition()[2],
+        mShakeReferences[0].getAtoms()[2].get_position()[2],
         2.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[0].getPosition()[0],
+        mShakeReferences[1].getAtoms()[0].get_position()[0],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[0].getPosition()[1],
+        mShakeReferences[1].getAtoms()[0].get_position()[1],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[0].getPosition()[2],
+        mShakeReferences[1].getAtoms()[0].get_position()[2],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[1].getPosition()[0],
+        mShakeReferences[1].getAtoms()[1].get_position()[0],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[1].getPosition()[1],
+        mShakeReferences[1].getAtoms()[1].get_position()[1],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[1].getPosition()[2],
+        mShakeReferences[1].getAtoms()[1].get_position()[2],
         1.0 * angstrom
     );
 }
@@ -316,63 +316,63 @@ TEST_F(TestMShakeReader, testRead)
     EXPECT_EQ(mShakeReferences[1].getAtoms()[0].get_name(), "H");
     EXPECT_EQ(mShakeReferences[1].getAtoms()[1].get_name(), "O");
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[0].getPosition()[0],
+        mShakeReferences[0].getAtoms()[0].get_position()[0],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[0].getPosition()[1],
+        mShakeReferences[0].getAtoms()[0].get_position()[1],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[0].getPosition()[2],
+        mShakeReferences[0].getAtoms()[0].get_position()[2],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[1].getPosition()[0],
+        mShakeReferences[0].getAtoms()[1].get_position()[0],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[1].getPosition()[1],
+        mShakeReferences[0].getAtoms()[1].get_position()[1],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[1].getPosition()[2],
+        mShakeReferences[0].getAtoms()[1].get_position()[2],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[2].getPosition()[0],
+        mShakeReferences[0].getAtoms()[2].get_position()[0],
         2.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[2].getPosition()[1],
+        mShakeReferences[0].getAtoms()[2].get_position()[1],
         2.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[2].getPosition()[2],
+        mShakeReferences[0].getAtoms()[2].get_position()[2],
         2.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[0].getPosition()[0],
+        mShakeReferences[1].getAtoms()[0].get_position()[0],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[0].getPosition()[1],
+        mShakeReferences[1].getAtoms()[0].get_position()[1],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[0].getPosition()[2],
+        mShakeReferences[1].getAtoms()[0].get_position()[2],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[1].getPosition()[0],
+        mShakeReferences[1].getAtoms()[1].get_position()[0],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[1].getPosition()[1],
+        mShakeReferences[1].getAtoms()[1].get_position()[1],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[1].getPosition()[2],
+        mShakeReferences[1].getAtoms()[1].get_position()[2],
         1.0 * angstrom
     );
 }

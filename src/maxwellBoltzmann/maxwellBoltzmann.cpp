@@ -67,7 +67,7 @@ namespace maxwellBoltzmann
     {
         auto generateVelocities = [this, &targetTemperature](auto &atom)
         {
-            const auto mass = atom->getMass();
+            const auto mass = atom->get_mass();
             const auto temp = targetTemperature.quantity_from_zero();
 
             const Vel stddev{mstd::sqrt((temp / mass) * gas_constant)};

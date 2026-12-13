@@ -57,9 +57,9 @@ namespace cv
     Angle AngleCV::calculate(const molsys::SimulationBox &simulationBox) const
     {
         auto dPosition12 =
-            get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
+            get_atoms()[0]->get_position() - get_atoms()[1]->get_position();
         auto dPosition13 =
-            get_atoms()[0]->getPosition() - get_atoms()[2]->getPosition();
+            get_atoms()[0]->get_position() - get_atoms()[2]->get_position();
 
         simulationBox.applyPBC(dPosition12);
         simulationBox.applyPBC(dPosition13);
@@ -87,9 +87,9 @@ namespace cv
     ) const
     {
         auto dPosition12 =
-            get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
+            get_atoms()[0]->get_position() - get_atoms()[1]->get_position();
         auto dPosition13 =
-            get_atoms()[0]->getPosition() - get_atoms()[2]->getPosition();
+            get_atoms()[0]->get_position() - get_atoms()[2]->get_position();
 
         simulationBox.applyPBC(dPosition12);
         simulationBox.applyPBC(dPosition13);

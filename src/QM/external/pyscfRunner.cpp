@@ -55,9 +55,9 @@ namespace QM
             coordsFile << std::format(
                 "{:5s}\t{:16.12f}\t{:16.12f}\t{:16.12f}\n",
                 atom->get_name(),
-                atom->getPosition().numerical_value_in(angstrom)[0],
-                atom->getPosition().numerical_value_in(angstrom)[1],
-                atom->getPosition().numerical_value_in(angstrom)[2]
+                atom->get_position().numerical_value_in(angstrom)[0],
+                atom->get_position().numerical_value_in(angstrom)[1],
+                atom->get_position().numerical_value_in(angstrom)[2]
             );
         }
 

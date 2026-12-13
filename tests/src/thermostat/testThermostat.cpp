@@ -192,8 +192,8 @@ TEST_F(TestThermostat, velocityRescalingApplyDoesNotNaN)
     {
         for (size_t i = 0; i < 3; ++i)
         {
-            EXPECT_FALSE(isnan(atom->getVelocity()[i]));
-            EXPECT_FALSE(isinf(atom->getVelocity()[i]));
+            EXPECT_FALSE(isnan(atom->get_velocity()[i]));
+            EXPECT_FALSE(isinf(atom->get_velocity()[i]));
         }
     }
 }
@@ -219,7 +219,7 @@ TEST_F(TestThermostat, berendsenZeroTemperatureDoesNotNaN)
     );
     for (const auto &atom : _simulationBox->get_atoms())
         for (size_t dimension = 0; dimension < 3; ++dimension)
-            EXPECT_TRUE(isfinite(atom->getVelocity()[dimension]));
+            EXPECT_TRUE(isfinite(atom->get_velocity()[dimension]));
 }
 
 TEST_F(TestThermostat, berendsenRejectsPositiveTargetFromZero)
@@ -267,7 +267,7 @@ TEST_F(TestThermostat, velocityRescalingZeroTemperatureDoesNotNaN)
     );
     for (const auto &atom : _simulationBox->get_atoms())
         for (size_t dimension = 0; dimension < 3; ++dimension)
-            EXPECT_TRUE(isfinite(atom->getVelocity()[dimension]));
+            EXPECT_TRUE(isfinite(atom->get_velocity()[dimension]));
 }
 
 TEST_F(TestThermostat, velocityRescalingRejectsPositiveTargetFromZero)
@@ -302,7 +302,7 @@ namespace
         {
             for (size_t axis = 0; axis < 3; ++axis)
             {
-                if (!isfinite(atom->getVelocity()[axis]))
+                if (!isfinite(atom->get_velocity()[axis]))
                 {
                     return false;
                 }
@@ -642,15 +642,15 @@ TEST_F(TestThermostat, langevinWithoutFrictionLeavesVelocitiesUnchanged)
 
     const auto &atoms = _simulationBox->get_atoms();
     EXPECT_EQ(
-        atoms[0]->getVelocity(),
+        atoms[0]->get_velocity(),
         linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s
     );
     EXPECT_EQ(
-        atoms[1]->getVelocity(),
+        atoms[1]->get_velocity(),
         linalg::Vec3D(1.0, 2.0, 3.0) * angstrom / s
     );
     EXPECT_EQ(
-        atoms[2]->getVelocity(),
+        atoms[2]->get_velocity(),
         linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s
     );
 }
@@ -676,8 +676,8 @@ TEST_F(TestThermostat, langevinAtZeroTemperatureOnlyDampsVelocities)
         // the damping shrinks every component towards zero, never flips it
         for (size_t axis = 0; axis < 3; ++axis)
         {
-            EXPECT_GT(atom->getVelocity()[axis], Vel::zero());
-            EXPECT_LT(atom->getVelocity()[axis], before[axis]);
+            EXPECT_GT(atom->get_velocity()[axis], Vel::zero());
+            EXPECT_LT(atom->get_velocity()[axis], before[axis]);
         }
     }
 }
@@ -699,7 +699,7 @@ TEST_F(TestThermostat, langevinSameSeedGivesSameVelocities)
             langevin.applyLangevin(*bath, target, 0.5 * fs);
         }
 
-        return bath->get_atoms()[0]->getVelocity();
+        return bath->get_atoms()[0]->get_velocity();
     };
 
     const auto first  = run();
@@ -784,7 +784,7 @@ TEST_F(TestThermostat, noseHooverAppliesFiniteForceAndStateUpdates)
     thermostat.applyThermostatOnForces(*_simulationBox, toTemperature(300.0));
     for (const auto &atom : _simulationBox->get_atoms())
         for (size_t axis = 0; axis < 3; ++axis)
-            EXPECT_TRUE(isfinite(atom->getForce()[axis]));
+            EXPECT_TRUE(isfinite(atom->get_force()[axis]));
 
     const auto chiBefore  = thermostat.getChi();
     const auto zetaBefore = thermostat.getZeta();
@@ -838,7 +838,7 @@ TEST_F(TestThermostat, berendsenScalesVelocitiesBySqrtOfTemperatureRatio)
     _data->calculateTemperature(*_simulationBox);
     const auto oldTemperature = _data->get_temperature();
     const auto oldVelocity =
-        _simulationBox->get_atoms()[1]->getVelocity().numerical_value_in(
+        _simulationBox->get_atoms()[1]->get_velocity().numerical_value_in(
             angstrom / s
         );
 
@@ -854,7 +854,7 @@ TEST_F(TestThermostat, berendsenScalesVelocitiesBySqrtOfTemperatureRatio)
                    oldTemperature.quantity_from_zero())
                       .numerical_value_in(one));
     const auto newVelocity =
-        _simulationBox->get_atoms()[1]->getVelocity().numerical_value_in(
+        _simulationBox->get_atoms()[1]->get_velocity().numerical_value_in(
             angstrom / s
         );
     for (size_t axis = 0; axis < 3; ++axis)
@@ -869,7 +869,7 @@ namespace
     {
         std::vector<Vel3D> velocities;
         for (const auto &atom : simulationBox.get_atoms())
-            velocities.push_back(atom->getVelocity());
+            velocities.push_back(atom->get_velocity());
         return velocities;
     }
 
@@ -925,7 +925,7 @@ TEST_F(TestThermostat, velocityRescalingLambdaStatistics)
         sum   += lambda;
         sumSq += lambda * lambda;
 
-        const auto scaled = _simulationBox->get_atoms()[1]->getVelocity();
+        const auto scaled = _simulationBox->get_atoms()[1]->get_velocity();
         for (size_t axis = 0; axis < 3; ++axis)
         {
             ASSERT_NEAR(
@@ -1093,11 +1093,11 @@ TEST_F(TestThermostat, noseHooverForceMatchesReference)
     {
         for (size_t axis = 0; axis < 3; ++axis)
         {
-            const auto momentum = atom->getMass() * atom->getVelocity()[axis];
+            const auto momentum = atom->get_mass() * atom->get_velocity()[axis];
             const auto expected = -factor * momentum;
 
             EXPECT_DOUBLE_EQ(
-                atom->getForce()[axis].numerical_value_in(
+                atom->get_force()[axis].numerical_value_in(
                     kcal_per_mol / angstrom
                 ),
                 expected.numerical_value_in(kcal_per_mol / angstrom)

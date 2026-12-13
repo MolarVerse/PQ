@@ -802,7 +802,7 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
 
     EXPECT_NE(coulombEnergy, EnergyPerMol::zero());
     EXPECT_NE(nonCoulombEnergy, EnergyPerMol::zero());
-    EXPECT_EQ(atom1.getForce(), -atom2.getForce());
+    EXPECT_EQ(atom1.get_force(), -atom2.get_force());
 
     atom1.set_forceToZero();
     atom2.set_forceToZero();
@@ -818,7 +818,7 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
             coulombEnergy
         );
     EXPECT_NE(coulombEnergy, EnergyPerMol::zero());
-    EXPECT_EQ(atom1.getForce(), -atom2.getForce());
+    EXPECT_EQ(atom1.get_force(), -atom2.get_force());
     EXPECT_DOUBLE_EQ(
         strategy.getPartialCharge<pot::QMChargeTag>(atom1).numerical_value_in(
             elementary_charge
@@ -841,8 +841,8 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
             coulombEnergy,
             nonCoulombEnergy
         );
-    EXPECT_NE(atom1.getForce(), Force3D::zero());
-    EXPECT_EQ(atom2.getForce(), Force3D::zero());
+    EXPECT_NE(atom1.get_force(), Force3D::zero());
+    EXPECT_EQ(atom2.get_force(), Force3D::zero());
 
     hybridSettings.set_useQMChargesByUser(false);
     EXPECT_DOUBLE_EQ(
@@ -1212,7 +1212,7 @@ namespace
         {
             for (const auto &atom : molecule.get_atoms())
             {
-                forces.push_back(atom->getForce());
+                forces.push_back(atom->get_force());
             }
         }
 
@@ -1449,7 +1449,7 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
         potentialSettings.get_coulombConfig()
     );
     EXPECT_NE(coulombEnergy, EnergyPerMol::zero());
-    EXPECT_EQ(atom1.getForce(), -atom2.getForce());
+    EXPECT_EQ(atom1.get_force(), -atom2.get_force());
 
     atom1.set_forceToZero();
     atom2.set_forceToZero();
@@ -1465,8 +1465,8 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
     );
     EXPECT_NE(energies.first, EnergyPerMol::zero());
     EXPECT_NE(energies.second, EnergyPerMol::zero());
-    EXPECT_NE(atom1.getForce(), Force3D::zero());
-    EXPECT_EQ(atom2.getForce(), Force3D::zero());
+    EXPECT_NE(atom1.get_force(), Force3D::zero());
+    EXPECT_EQ(atom2.get_force(), Force3D::zero());
 
     hybridSettings.set_useQMChargesByUser(false);
     EXPECT_DOUBLE_EQ(

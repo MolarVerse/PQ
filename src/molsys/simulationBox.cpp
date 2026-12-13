@@ -592,7 +592,7 @@ namespace molsys
             {
                 auto& atom = molecule.get_atoms(i);
 
-                const auto extType = atom->getExternalGlobalVDWType();
+                const auto extType = atom->get_externalGlobalVDWType();
 
                 atom->set_internalGlobalVDWType(
                     extToIntGlobalVDWTypes.at(extType)
@@ -623,7 +623,7 @@ namespace molsys
         _totalMass = Mass::zero();
 
         auto accumulateMass = [this](const auto& atom)
-        { _totalMass += atom->getMass(); };
+        { _totalMass += atom->get_mass(); };
 
         std::ranges::for_each(_atoms, accumulateMass);
     }
@@ -637,7 +637,7 @@ namespace molsys
         PosMass3D comHelper = PosMass::zero();
 
         auto accumulateMassWeightedPos = [&comHelper](const auto& atom)
-        { comHelper += atom->getMass() * atom->getPosition(); };
+        { comHelper += atom->get_mass() * atom->get_position(); };
 
         std::ranges::for_each(_atoms, accumulateMassWeightedPos);
 
@@ -666,7 +666,7 @@ namespace molsys
         Momentum3D momentum = Momentum::zero();
 
         auto accumulateAtomicMomentum = [&momentum](const auto& atom)
-        { momentum += atom->getMass() * atom->getVelocity(); };
+        { momentum += atom->get_mass() * atom->get_velocity(); };
 
         std::ranges::for_each(_atoms, accumulateAtomicMomentum);
 
@@ -687,9 +687,9 @@ namespace molsys
 
         auto accumulateAngularMomentum = [&angularMom](const auto& atom)
         {
-            const auto mass = atom->getMass();
+            const auto mass = atom->get_mass();
             angularMom +=
-                mass * cross(atom->getPosition(), atom->getVelocity());
+                mass * cross(atom->get_position(), atom->get_velocity());
         };
 
         std::ranges::for_each(_atoms, accumulateAngularMomentum);
@@ -721,7 +721,7 @@ namespace molsys
         Force3D totalForce = Force::zero();
 
         auto accumulateForce = [&totalForce](const auto& atom)
-        { totalForce += atom->getForce(); };
+        { totalForce += atom->get_force(); };
 
         std::ranges::for_each(_atoms, accumulateForce);
 
@@ -785,7 +785,7 @@ namespace molsys
         MassVelSquared twoEkinSum = MassVelSquared::zero();
 
         auto accumulateTemperature = [&twoEkinSum](const auto& atom)
-        { twoEkinSum += atom->getMass() * normSquared(atom->getVelocity()); };
+        { twoEkinSum += atom->get_mass() * normSquared(atom->get_velocity()); };
 
         std::ranges::for_each(_atoms, accumulateTemperature);
 
@@ -875,7 +875,7 @@ namespace molsys
 
         auto displacePositions = [&rng, displacement, this](auto& atom)
         {
-            Pos3D position = atom->getPosition();
+            Pos3D position = atom->get_position();
 
             const auto random =
                 linalg::Vec3D{
@@ -1010,7 +1010,7 @@ namespace molsys
         Force3D totalForce = Force::zero();
 
         for (const auto& atom : getActiveAtoms())
-            totalForce += atom->getForce();
+            totalForce += atom->get_force();
 
         const auto correctionForce = -totalForce / static_cast<double>(nAtoms);
 
@@ -1028,7 +1028,7 @@ namespace molsys
 
         auto addPositions = [&positions](auto& atom)
         {
-            const auto pos = atom->getPosition();
+            const auto pos = atom->get_position();
 
             positions.push_back(pos[0]);
             positions.push_back(pos[1]);
@@ -1051,7 +1051,7 @@ namespace molsys
 
         auto addForces = [&forces](auto& atom)
         {
-            const auto force = atom->getForce();
+            const auto force = atom->get_force();
 
             forces.push_back(force[0]);
             forces.push_back(force[1]);
@@ -1074,7 +1074,7 @@ namespace molsys
 
         auto addVelocities = [&velocities](auto& atom)
         {
-            const auto velocity = atom->getVelocity();
+            const auto velocity = atom->get_velocity();
 
             velocities.push_back(velocity[0]);
             velocities.push_back(velocity[1]);

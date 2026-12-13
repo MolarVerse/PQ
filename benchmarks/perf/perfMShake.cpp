@@ -134,7 +134,7 @@ int main()
         for (auto &molecule : box.get_molecules())
         {
             auto &atom  = molecule.get_atoms(MolecularAtomIndex{1});
-            auto  pos   = atom->getPosition();
+            auto  pos   = atom->get_position();
             pos[0]     += (i % 2 == 0) ? 0.02 * angstrom : -0.02 * angstrom;
             atom->set_position(pos);
         }

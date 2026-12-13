@@ -736,7 +736,7 @@ namespace engine
             auto deficitForce = Force3D::zero();
             for (auto &atom : smoothingMol.get_atoms())
             {
-                deficitForce += atom->getForce() * (1 - smF);
+                deficitForce += atom->get_force() * (1 - smF);
                 atom->scaleForce(smF);
             }
 
@@ -784,7 +784,7 @@ namespace engine
 
                 for (auto &atom : recipientMol.get_atoms())
                 {
-                    const auto massFraction = atom->getMass() / molMass;
+                    const auto massFraction = atom->get_mass() / molMass;
                     atom->addForce(
                         molShare * massFraction.numerical_value_in(one)
                     );

@@ -110,7 +110,7 @@ namespace
              ++atomIndex)
         {
             auto      &atom     = simulationBox.get_atoms(atomIndex);
-            const auto position = atom.getPosition();
+            const auto position = atom.get_position();
             const auto offset   = 3 * atomIndex.get();
             atom.set_force(
                 {-_forceConstants[offset] * position[0],
@@ -183,11 +183,11 @@ namespace
     void expectPositionsRestored(molsys::SimulationBox &simulationBox)
     {
         EXPECT_EQ(
-            simulationBox.get_atoms(GlobalAtomIndex{0}).getPosition(),
+            simulationBox.get_atoms(GlobalAtomIndex{0}).get_position(),
             linalg::Vec3D(1.0, -2.0, 3.0) * angstrom
         );
         EXPECT_EQ(
-            simulationBox.get_atoms(GlobalAtomIndex{1}).getPosition(),
+            simulationBox.get_atoms(GlobalAtomIndex{1}).get_position(),
             linalg::Vec3D(-4.0, 5.0, -6.0) * angstrom
         );
     }
@@ -235,11 +235,11 @@ TEST(TestHessianBuilder, forceDifferenceBuildersRecoverHarmonicHessian)
         expectDiagonalHessian(hessian, diagonal);
         expectPositionsRestored(box);
         EXPECT_EQ(
-            box.get_atoms(GlobalAtomIndex{0}).getForce(),
+            box.get_atoms(GlobalAtomIndex{0}).get_force(),
             linalg::Vec3D(-1.0, 4.0, -9.0) * kcal_per_mol / angstrom
         );
         EXPECT_EQ(
-            box.get_atoms(GlobalAtomIndex{1}).getForce(),
+            box.get_atoms(GlobalAtomIndex{1}).get_force(),
             linalg::Vec3D(16.0, -25.0, 36.0) * kcal_per_mol / angstrom
         );
     }

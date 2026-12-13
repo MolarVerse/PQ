@@ -82,10 +82,10 @@ namespace ff
 
         const auto molType1  = molecule_i->get_moltype();
         const auto molType2  = molecule_j->get_moltype();
-        const auto atomType1 = molecule_i->getAtomType(atomIndex1);
-        const auto atomType2 = molecule_j->getAtomType(atomIndex2);
-        const auto vdwType1  = molecule_i->getInternalGlobalVDWType(atomIndex1);
-        const auto vdwType2  = molecule_j->getInternalGlobalVDWType(atomIndex2);
+        const auto atomType1 = molecule_i->get_atomType(atomIndex1);
+        const auto atomType2 = molecule_j->get_atomType(atomIndex2);
+        const auto vdwType1 = molecule_i->get_internalGlobalVDWType(atomIndex1);
+        const auto vdwType2 = molecule_j->get_internalGlobalVDWType(atomIndex2);
 
         const std::tuple indices{molType1, molType2, atomType1, atomType2};
 

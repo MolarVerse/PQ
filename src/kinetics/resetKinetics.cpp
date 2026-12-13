@@ -194,10 +194,10 @@ namespace kinetics
 
         auto addInertiaOfAtom = [&helperMatrix, &centerOfMass](const auto &atom)
         {
-            auto       relativePosition = atom->getPosition() - centerOfMass;
+            auto       relativePosition = atom->get_position() - centerOfMass;
             const auto tensor =
                 tensorProduct(relativePosition, relativePosition);
-            helperMatrix += tensor * atom->getMass();
+            helperMatrix += tensor * atom->get_mass();
         };
 
         std::ranges::for_each(simulationBox.get_atoms(), addInertiaOfAtom);
@@ -209,7 +209,7 @@ namespace kinetics
 
         auto correctVelocities = [&angularVelocity, &centerOfMass](auto &atom)
         {
-            auto relativePosition = atom->getPosition() - centerOfMass;
+            auto relativePosition = atom->get_position() - centerOfMass;
             atom->addVelocity(-cross(angularVelocity, relativePosition));
         };
 

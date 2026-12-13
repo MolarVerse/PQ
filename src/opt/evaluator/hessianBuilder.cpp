@@ -54,7 +54,7 @@ namespace opt
             const auto atomIndex = GlobalAtomIndex{coordinateIndex / 3};
             const auto dimension = coordinateIndex % 3;
 
-            auto position = simulationBox.get_atoms(atomIndex).getPosition();
+            auto position = simulationBox.get_atoms(atomIndex).get_position();
             position[dimension] += displacement;
 
             simulationBox.get_atoms(atomIndex).set_position(position);

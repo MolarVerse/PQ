@@ -75,9 +75,9 @@ namespace waterModel
             auto& hydrogen1 = water.get_atoms(MolecularAtomIndex{1});
             auto& hydrogen2 = water.get_atoms(MolecularAtomIndex{2});
 
-            const auto posO  = oxygen->getPosition();
-            const auto posH1 = hydrogen1->getPosition();
-            const auto posH2 = hydrogen2->getPosition();
+            const auto posO  = oxygen->get_position();
+            const auto posH1 = hydrogen1->get_position();
+            const auto posH2 = hydrogen2->get_position();
 
             auto dOH1 = posO - posH1;
 

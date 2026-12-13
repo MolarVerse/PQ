@@ -218,7 +218,7 @@ TEST(TestMShake, applyMRattleRemovesBondVelocities)
     Momentum3D momentumBefore = Momentum::zero();
     for (const auto &atom : atoms)
     {
-        momentumBefore += atom->getMass() * atom->getVelocity();
+        momentumBefore += atom->get_mass() * atom->get_velocity();
     }
 
     mShake.applyMRattle(simBox);
@@ -228,9 +228,10 @@ TEST(TestMShake, applyMRattleRemovesBondVelocities)
         for (size_t j = i + 1; j < 3; ++j)
         {
             const auto bond =
-                (atoms[i]->getPosition() - atoms[j]->getPosition())
+                (atoms[i]->get_position() - atoms[j]->get_position())
                     .numerical_value_in(angstrom);
-            const auto dVel = atoms[i]->getVelocity() - atoms[j]->getVelocity();
+            const auto dVel =
+                atoms[i]->get_velocity() - atoms[j]->get_velocity();
             EXPECT_NEAR(
                 dot(bond, dVel.numerical_value_in(angstrom / s)),
                 0.0,
@@ -242,7 +243,7 @@ TEST(TestMShake, applyMRattleRemovesBondVelocities)
     Momentum3D momentumAfter = Momentum::zero();
     for (const auto &atom : atoms)
     {
-        momentumAfter += atom->getMass() * atom->getVelocity();
+        momentumAfter += atom->get_mass() * atom->get_velocity();
     }
 
     for (size_t k = 0; k < 3; ++k)

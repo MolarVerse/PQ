@@ -54,9 +54,9 @@ namespace virial
 
         for (auto &atom : simulationBox.get_atoms())
         {
-            const auto forcexyz      = atom->getForce();
-            const auto shiftForcexyz = atom->getShiftForce();
-            const auto xyz           = atom->getPosition();
+            const auto forcexyz      = atom->get_force();
+            const auto shiftForcexyz = atom->get_shiftForce();
+            const auto xyz           = atom->get_position();
 
             const auto tensor = tensorProduct(xyz, forcexyz);
 
@@ -91,8 +91,8 @@ namespace virial
 
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            const auto forcexyz = atom->getForce();
-            const auto xyz      = atom->getPosition();
+            const auto forcexyz = atom->get_force();
+            const auto xyz      = atom->get_position();
 
             virial += tensorProduct(xyz, forcexyz);
         }
@@ -134,8 +134,8 @@ namespace virial
 
             for (const auto &atom : molecule.get_atoms())
             {
-                const auto forcexyz = atom->getForce();
-                const auto xyz      = atom->getPosition();
+                const auto forcexyz = atom->get_force();
+                const auto xyz      = atom->get_position();
 
                 auto dxyz = xyz - centerOfMass;
 

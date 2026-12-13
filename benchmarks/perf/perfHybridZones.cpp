@@ -142,7 +142,7 @@ int main()
         const auto shift = (i % 2 == 0) ? WOBBLE : -WOBBLE;
         for (auto &atom : box.get_atoms())
         {
-            auto pos  = atom->getPosition();
+            auto pos  = atom->get_position();
             pos[0]   += shift * angstrom;
             atom->set_position(pos);
         }

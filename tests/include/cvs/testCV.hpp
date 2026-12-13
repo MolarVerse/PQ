@@ -159,7 +159,7 @@ inline void TestCV::_resetForces(const std::vector<molsys::Atom *> &atoms)
 
 inline double TestCV::_force(const molsys::Atom *atom, std::size_t axis)
 {
-    return atom->getForce()[axis].numerical_value_in(kcal_per_mol / angstrom);
+    return atom->get_force()[axis].numerical_value_in(kcal_per_mol / angstrom);
 }
 
 inline double TestCV::_derivative(
@@ -169,7 +169,7 @@ inline double TestCV::_derivative(
     double                         step
 )
 {
-    const auto original = atom->getPosition();
+    const auto original = atom->get_position();
 
     auto shifted = original;
 

@@ -171,14 +171,12 @@ namespace molsys
         [[nodiscard]] AtomNumber get_atomicNumber(
             MolecularAtomIndex index
         ) const;
-        [[nodiscard]] const Mass   &getAtomMass(MolecularAtomIndex index) const;
-        [[nodiscard]] const Charge &getPartialCharge(
-            MolecularAtomIndex index
-        ) const;
-        [[nodiscard]] AtomType    getAtomType(MolecularAtomIndex index) const;
+        [[nodiscard]] Mass     getAtomMass(MolecularAtomIndex index) const;
+        [[nodiscard]] Charge   getPartialCharge(MolecularAtomIndex index) const;
+        [[nodiscard]] AtomType get_atomType(MolecularAtomIndex index) const;
         [[nodiscard]] std::string getAtomName(MolecularAtomIndex index) const;
         [[nodiscard]]
-        VdwType getInternalGlobalVDWType(MolecularAtomIndex index) const;
+        VdwType get_internalGlobalVDWType(MolecularAtomIndex index) const;
 
         [[nodiscard]] size_t getNumberOfAtoms() const;
 

@@ -49,7 +49,7 @@ namespace cv
     Pos DistanceCV::calculate(const molsys::SimulationBox &simulationBox) const
     {
         auto dPosition =
-            get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
+            get_atoms()[0]->get_position() - get_atoms()[1]->get_position();
         simulationBox.applyPBC(dPosition);
 
         return norm(dPosition);
@@ -69,7 +69,7 @@ namespace cv
     ) const
     {
         auto dPosition =
-            get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
+            get_atoms()[0]->get_position() - get_atoms()[1]->get_position();
         simulationBox.applyPBC(dPosition);
 
         const auto distance = norm(dPosition);

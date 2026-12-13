@@ -60,10 +60,10 @@ namespace cv
         const molsys::SimulationBox &simulationBox
     ) const
     {
-        const auto &position1 = get_atoms()[0]->getPosition();
-        const auto &position2 = get_atoms()[1]->getPosition();
-        const auto &position3 = get_atoms()[2]->getPosition();
-        const auto &position4 = get_atoms()[3]->getPosition();
+        const auto &position1 = get_atoms()[0]->get_position();
+        const auto &position2 = get_atoms()[1]->get_position();
+        const auto &position3 = get_atoms()[2]->get_position();
+        const auto &position4 = get_atoms()[3]->get_position();
 
         auto dPosition12 = position1 - position2;
         auto dPosition23 = position2 - position3;
@@ -102,10 +102,10 @@ namespace cv
         const AngleForce            &dEdCV
     ) const
     {
-        const auto &position1 = get_atoms()[0]->getPosition();
-        const auto &position2 = get_atoms()[1]->getPosition();
-        const auto &position3 = get_atoms()[2]->getPosition();
-        const auto &position4 = get_atoms()[3]->getPosition();
+        const auto &position1 = get_atoms()[0]->get_position();
+        const auto &position2 = get_atoms()[1]->get_position();
+        const auto &position3 = get_atoms()[2]->get_position();
+        const auto &position4 = get_atoms()[3]->get_position();
 
         auto dPosition12 = position1 - position2;
         auto dPosition23 = position2 - position3;

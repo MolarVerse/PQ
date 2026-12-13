@@ -197,8 +197,8 @@ TEST_F(TestIntegrator, velocityVerletZeroForceKeepsFreeParticleVelocity)
     atom->set_force(Force3D::zero());
 
     const auto initialPosition =
-        atom->getPosition().numerical_value_in(angstrom);
-    const auto initialVelocity = atom->getVelocity();
+        atom->get_position().numerical_value_in(angstrom);
+    const auto initialVelocity = atom->get_velocity();
 
     const auto timeStep = 0.2 * fs;
     _integrator->firstStep(*_box, timeStep);
@@ -210,28 +210,28 @@ TEST_F(TestIntegrator, velocityVerletZeroForceKeepsFreeParticleVelocity)
                               (1.0 * fs).numerical_value_in(s);
 
     EXPECT_DOUBLE_EQ(
-        atom->getVelocity()[0].numerical_value_in(angstrom / s),
+        atom->get_velocity()[0].numerical_value_in(angstrom / s),
         initialVelocity[0].numerical_value_in(angstrom / s)
     );
     EXPECT_DOUBLE_EQ(
-        atom->getVelocity()[1].numerical_value_in(angstrom / s),
+        atom->get_velocity()[1].numerical_value_in(angstrom / s),
         initialVelocity[1].numerical_value_in(angstrom / s)
     );
     EXPECT_DOUBLE_EQ(
-        atom->getVelocity()[2].numerical_value_in(angstrom / s),
+        atom->get_velocity()[2].numerical_value_in(angstrom / s),
         initialVelocity[2].numerical_value_in(angstrom / s)
     );
 
     EXPECT_DOUBLE_EQ(
-        atom->getPosition()[0].numerical_value_in(angstrom),
+        atom->get_position()[0].numerical_value_in(angstrom),
         expectedPosition[0]
     );
     EXPECT_DOUBLE_EQ(
-        atom->getPosition()[1].numerical_value_in(angstrom),
+        atom->get_position()[1].numerical_value_in(angstrom),
         expectedPosition[1]
     );
     EXPECT_DOUBLE_EQ(
-        atom->getPosition()[2].numerical_value_in(angstrom),
+        atom->get_position()[2].numerical_value_in(angstrom),
         expectedPosition[2]
     );
 }

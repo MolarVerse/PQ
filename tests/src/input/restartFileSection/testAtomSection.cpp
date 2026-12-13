@@ -297,15 +297,15 @@ TEST_F(TestAtomSection, testProcessQMAtomLine)
 
     ASSERT_EQ(_engine->get_simulationBox().getNumberOfActiveAtoms(), 1);
     ASSERT_THAT(
-        first_atom->getPosition().numerical_value_in(angstrom),
+        first_atom->get_position().numerical_value_in(angstrom),
         testing::ElementsAre(stod(line[3]), stod(line[4]), stod(line[5]))
     );
     ASSERT_THAT(
-        first_atom->getVelocity().numerical_value_in(angstrom / s),
+        first_atom->get_velocity().numerical_value_in(angstrom / s),
         testing::ElementsAre(stod(line[6]), stod(line[7]), stod(line[8]))
     );
     ASSERT_THAT(
-        first_atom->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        first_atom->get_force().numerical_value_in(kcal_per_mol / angstrom),
         testing::ElementsAre(stod(line[9]), stod(line[10]), stod(line[11]))
     );
 

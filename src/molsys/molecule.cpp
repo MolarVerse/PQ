@@ -82,12 +82,12 @@ namespace molsys
     void Molecule::calculateCenterOfMass(const Box &box)
     {
         PosMass3D  comHelper     = PosMass::zero();
-        const auto positionAtom1 = _atoms[0]->getPosition();
+        const auto positionAtom1 = _atoms[0]->get_position();
 
         for (const auto &atom : _atoms)
         {
-            const auto mass     = atom->getMass();
-            const auto position = atom->getPosition();
+            const auto mass     = atom->get_mass();
+            const auto position = atom->get_position();
             const auto deltaPos = position - positionAtom1;
 
             comHelper += mass * (position - box.calcShiftVector(deltaPos));
@@ -114,7 +114,7 @@ namespace molsys
     {
         auto reconstructAtom = [&box, this](const auto &atom)
         {
-            auto position  = atom->getPosition();
+            auto position  = atom->get_position();
             position      -= box.calcShiftVector(position - _centerOfMass);
             atom->set_position(position);
         };
@@ -139,7 +139,7 @@ namespace molsys
 
         auto scaleAtomPosition = [&box, shift](const auto &atom)
         {
-            auto position  = atom->getPosition();
+            auto position  = atom->get_position();
             position      += shift;
 
             box.applyPBC(position);
@@ -168,7 +168,7 @@ namespace molsys
         Momentum3D centerOfMassVelocity = Momentum::zero();
 
         for (const auto &atom : _atoms)
-            centerOfMassVelocity += atom->getMass() * atom->getVelocity();
+            centerOfMassVelocity += atom->get_mass() * atom->get_velocity();
 
         const auto comVelocity = centerOfMassVelocity / getMolMass();
 
@@ -193,7 +193,7 @@ namespace molsys
 
         externalGlobalVDWTypes.reserve(_atoms.size());
         for (const auto &atom : _atoms)
-            externalGlobalVDWTypes.push_back(atom->getExternalGlobalVDWType());
+            externalGlobalVDWTypes.push_back(atom->get_externalGlobalVDWType());
 
         return externalGlobalVDWTypes;
     }
@@ -208,7 +208,7 @@ namespace molsys
         std::vector<Mass> atomMasses(getNumberOfAtoms());
 
         for (size_t i = 0; i < getNumberOfAtoms(); ++i)
-            atomMasses[i] = _atoms[i]->getMass();
+            atomMasses[i] = _atoms[i]->get_mass();
 
         return atomMasses;
     }
@@ -223,7 +223,7 @@ namespace molsys
         std::vector<Charge> partialCharges(getNumberOfAtoms());
 
         for (size_t i = 0; i < getNumberOfAtoms(); ++i)
-            partialCharges[i] = _atoms[i]->getPartialCharge();
+            partialCharges[i] = _atoms[i]->get_partialCharge();
 
         return partialCharges;
     }
@@ -414,7 +414,7 @@ namespace molsys
      */
     const Pos3D &Molecule::getAtomPosition(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getPosition();
+        return _atoms[index.get()]->get_position();
     }
 
     /**
@@ -427,7 +427,7 @@ namespace molsys
         std::vector<Pos3D> positions;
         positions.reserve(_atoms.size());
         for (const auto &atom : _atoms)
-            positions.push_back(atom->getPosition());
+            positions.push_back(atom->get_position());
 
         return positions;
     }
@@ -440,7 +440,7 @@ namespace molsys
      */
     const Vel3D &Molecule::getAtomVelocity(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getVelocity();
+        return _atoms[index.get()]->get_velocity();
     }
 
     /**
@@ -451,7 +451,7 @@ namespace molsys
      */
     const Force3D &Molecule::getAtomForce(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getForce();
+        return _atoms[index.get()]->get_force();
     }
 
     /**
@@ -464,7 +464,7 @@ namespace molsys
         MolecularAtomIndex index
     ) const
     {
-        return _atoms[index.get()]->getShiftForce();
+        return _atoms[index.get()]->get_shiftForce();
     }
 
     /**
@@ -482,22 +482,22 @@ namespace molsys
      * @brief returns the mass of the atom by index
      *
      * @param index
-     * @return const Mass&
+     * @return Mass
      */
-    const Mass &Molecule::getAtomMass(MolecularAtomIndex index) const
+    Mass Molecule::getAtomMass(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getMass();
+        return _atoms[index.get()]->get_mass();
     }
 
     /**
      * @brief returns the partial charge of the atom by index
      *
      * @param index
-     * @return const Charge&
+     * @return Charge
      */
-    const Charge &Molecule::getPartialCharge(MolecularAtomIndex index) const
+    Charge Molecule::getPartialCharge(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getPartialCharge();
+        return _atoms[index.get()]->get_partialCharge();
     }
 
     /**
@@ -506,9 +506,9 @@ namespace molsys
      * @param index
      * @return AtomType
      */
-    AtomType Molecule::getAtomType(MolecularAtomIndex index) const
+    AtomType Molecule::get_atomType(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getAtomType();
+        return _atoms[index.get()]->get_atomType();
     }
 
     /**
@@ -517,9 +517,9 @@ namespace molsys
      * @param index
      * @return VdwType
      */
-    VdwType Molecule::getInternalGlobalVDWType(MolecularAtomIndex index) const
+    VdwType Molecule::get_internalGlobalVDWType(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getInternalGlobalVDWType();
+        return _atoms[index.get()]->get_internalGlobalVDWType();
     }
 
     /**
@@ -557,7 +557,7 @@ namespace molsys
             _atoms.begin(),
             _atoms.end(),
             Mass::zero(),
-            [](Mass sum, const auto &atom) { return sum + atom->getMass(); }
+            [](Mass sum, const auto &atom) { return sum + atom->get_mass(); }
         );
     }
 

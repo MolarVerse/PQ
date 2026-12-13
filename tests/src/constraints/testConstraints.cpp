@@ -148,7 +148,7 @@ TEST_F(TestConstraints, applyShakeToPositionsKeepsVelocities)
     for (const auto &atom : simulationBox->get_atoms())
     {
         EXPECT_THAT(
-            atom->getVelocity().numerical_value_in(angstrom / s),
+            atom->get_velocity().numerical_value_in(angstrom / s),
             testing::ElementsAre(5.0, 5.0, 5.0)
         );
     }
@@ -183,7 +183,7 @@ TEST_F(TestConstraints, projectForcesRemovesTheBondComponent)
 
     // the bond direction keeps the force that moves both atoms together
     EXPECT_THAT(
-        atoms[0]->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        atoms[0]->get_force().numerical_value_in(kcal_per_mol / angstrom),
         testing::ElementsAre(
             testing::DoubleNear(1.0, 1e-9),
             testing::DoubleNear(2.0, 1e-9),
@@ -191,7 +191,7 @@ TEST_F(TestConstraints, projectForcesRemovesTheBondComponent)
         )
     );
     EXPECT_THAT(
-        atoms[1]->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        atoms[1]->get_force().numerical_value_in(kcal_per_mol / angstrom),
         testing::ElementsAre(
             testing::DoubleNear(3.0, 1e-9),
             testing::DoubleNear(0.0, 1e-9),
@@ -202,7 +202,7 @@ TEST_F(TestConstraints, projectForcesRemovesTheBondComponent)
     for (const auto &atom : atoms)
     {
         EXPECT_THAT(
-            atom->getVelocity().numerical_value_in(angstrom / s),
+            atom->get_velocity().numerical_value_in(angstrom / s),
             testing::ElementsAre(5.0, 5.0, 5.0)
         );
     }
@@ -272,12 +272,12 @@ TEST_F(TestConstraints, projectForcesWithMShakeKeepsTheMoleculeRigid)
     auto totalForce = Force3D::zero();
     for (size_t first = 0; first < atoms.size(); ++first)
     {
-        totalForce += atoms[first]->getForce();
+        totalForce += atoms[first]->get_force();
 
         for (size_t second = first + 1; second < atoms.size(); ++second)
         {
             const auto dForce =
-                atoms[first]->getForce() - atoms[second]->getForce();
+                atoms[first]->get_force() - atoms[second]->get_force();
             const auto bond = positions[first] - positions[second];
 
             EXPECT_NEAR(
@@ -298,7 +298,7 @@ TEST_F(TestConstraints, projectForcesWithMShakeKeepsTheMoleculeRigid)
     );
 
     EXPECT_THAT(
-        atoms[1]->getVelocity().numerical_value_in(angstrom / s),
+        atoms[1]->get_velocity().numerical_value_in(angstrom / s),
         testing::ElementsAre(5.0, 5.0, 5.0)
     );
 }
@@ -348,11 +348,11 @@ TEST_F(TestConstraints, applyStaticDistanceConstraintsIgnoresTheTimeTerm)
         EnergyPerMol::zero()
     );
     EXPECT_THAT(
-        atoms[0]->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        atoms[0]->get_force().numerical_value_in(kcal_per_mol / angstrom),
         testing::ElementsAre(testing::DoubleNear(1.0, 1e-12), 0.0, 0.0)
     );
     EXPECT_THAT(
-        atoms[1]->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        atoms[1]->get_force().numerical_value_in(kcal_per_mol / angstrom),
         testing::ElementsAre(testing::DoubleNear(-1.0, 1e-12), 0.0, 0.0)
     );
 }
@@ -385,7 +385,7 @@ TEST_F(TestConstraints, applyStaticDistanceConstraintsWhenInactiveDoesNothing)
         physicalData.get_upperDistanceConstraints(),
         EnergyPerMol::zero()
     );
-    EXPECT_EQ(simulationBox->get_atoms()[0]->getForce(), Force3D::zero());
+    EXPECT_EQ(simulationBox->get_atoms()[0]->get_force(), Force3D::zero());
 }
 
 TEST_F(TestConstraints, applyDistanceConstraintsUsesTheTimeSinceStart)
@@ -430,7 +430,7 @@ TEST_F(TestConstraints, applyDistanceConstraintsUsesTheTimeSinceStart)
         1e-12
     );
     EXPECT_THAT(
-        simulationBox->get_atoms()[0]->getForce().numerical_value_in(
+        simulationBox->get_atoms()[0]->get_force().numerical_value_in(
             kcal_per_mol / angstrom
         ),
         testing::ElementsAre(testing::DoubleNear(2.0, 1e-12), 0.0, 0.0)
@@ -450,11 +450,11 @@ TEST_F(TestConstraints, projectForcesWithoutShakeKeepsTheForces)
     constraints.applyShakeToPositions(*simulationBox);
 
     EXPECT_THAT(
-        atoms[0]->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        atoms[0]->get_force().numerical_value_in(kcal_per_mol / angstrom),
         testing::ElementsAre(4.0, 2.0, 0.0)
     );
     EXPECT_THAT(
-        atoms[1]->getPosition().numerical_value_in(angstrom),
+        atoms[1]->get_position().numerical_value_in(angstrom),
         testing::ElementsAre(2.1, 1.0, 1.0)
     );
 }
@@ -520,10 +520,10 @@ TEST_F(TestConstraints, projectForcesConvergesOnAWideTriangle)
          std::vector<std::pair<size_t, size_t>>{{0, 1}, {0, 2}, {1, 2}})
     {
         const auto dAccel =
-            atoms[first]->getForce() / atoms[first]->getMass() -
-            atoms[second]->getForce() / atoms[second]->getMass();
+            atoms[first]->get_force() / atoms[first]->get_mass() -
+            atoms[second]->get_force() / atoms[second]->get_mass();
         const auto bondVector =
-            atoms[first]->getPosition() - atoms[second]->getPosition();
+            atoms[first]->get_position() - atoms[second]->get_position();
 
         EXPECT_NEAR(
             dot(dAccel, bondVector)

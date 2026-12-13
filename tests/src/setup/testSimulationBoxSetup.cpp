@@ -118,9 +118,9 @@ TEST_F(TestSetup, setAtomTypes)
     simulationBoxSetup.setAtomTypes();
 
     auto molecule2 = _engine->get_simulationBox().get_molecules()[0];
-    EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{0}), AtomType{0});
-    EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{1}), AtomType{1});
-    EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{2}), AtomType{2});
+    EXPECT_EQ(molecule2.get_atomType(MolecularAtomIndex{0}), AtomType{0});
+    EXPECT_EQ(molecule2.get_atomType(MolecularAtomIndex{1}), AtomType{1});
+    EXPECT_EQ(molecule2.get_atomType(MolecularAtomIndex{2}), AtomType{2});
     EXPECT_EQ(
         molecule2.get_atoms(MolecularAtomIndex{0})->get_externalAtomType(),
         ExtAtomType{0}

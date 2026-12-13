@@ -100,28 +100,28 @@ TEST(testHybridConfigurator, calculateInnerRegionCenterAndShiftAtoms)
 
     EXPECT_VECTOR_NEAR(
         simBox.get_atoms(GlobalAtomIndex{0})
-            .getPosition()
+            .get_position()
             .numerical_value_in(angstrom),
         linalg::Vec3D({-0.03578203672853264, -0.05063041043437561, 0.0}),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
         simBox.get_atoms(GlobalAtomIndex{1})
-            .getPosition()
+            .get_position()
             .numerical_value_in(angstrom),
         linalg::Vec3D({0.92421796327146732, -0.05063041043437561, 0.0}),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
         simBox.get_atoms(GlobalAtomIndex{2})
-            .getPosition()
+            .get_position()
             .numerical_value_in(angstrom),
         linalg::Vec3D({-0.35623661672853263, 0.85430541956562439, 0.0}),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
         simBox.get_atoms(GlobalAtomIndex{3})
-            .getPosition()
+            .get_position()
             .numerical_value_in(angstrom),
         linalg::Vec3D({3.5633740132714674, 4.8955335995656242, -2.0}),
         1e-10
@@ -131,30 +131,30 @@ TEST(testHybridConfigurator, calculateInnerRegionCenterAndShiftAtoms)
 
     EXPECT_VECTOR_NEAR(
         simBox.get_atoms(GlobalAtomIndex{0})
-            .getPosition()
+            .get_position()
             .numerical_value_in(angstrom),
-        atom1.getPosition().numerical_value_in(angstrom),
+        atom1.get_position().numerical_value_in(angstrom),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
         simBox.get_atoms(GlobalAtomIndex{1})
-            .getPosition()
+            .get_position()
             .numerical_value_in(angstrom),
-        atom2.getPosition().numerical_value_in(angstrom),
+        atom2.get_position().numerical_value_in(angstrom),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
         simBox.get_atoms(GlobalAtomIndex{2})
-            .getPosition()
+            .get_position()
             .numerical_value_in(angstrom),
-        atom3.getPosition().numerical_value_in(angstrom),
+        atom3.get_position().numerical_value_in(angstrom),
         1e-10
     );
     EXPECT_VECTOR_NEAR(
         simBox.get_atoms(GlobalAtomIndex{3})
-            .getPosition()
+            .get_position()
             .numerical_value_in(angstrom),
-        atom4.getPosition().numerical_value_in(angstrom),
+        atom4.get_position().numerical_value_in(angstrom),
         1e-10
     );
 }

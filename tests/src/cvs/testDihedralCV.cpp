@@ -470,7 +470,7 @@ TEST_F(TestDihedralCV, applyBiasForceHasNoTorque)
     Position torque{0.0, 0.0, 0.0};
     for (const auto *atom : _atoms)
     {
-        const auto     position = atom->getPosition();
+        const auto     position = atom->get_position();
         const Position lever{
             position[0].numerical_value_in(angstrom),
             position[1].numerical_value_in(angstrom),

@@ -234,7 +234,7 @@ namespace molsys
      * @param index
      * @return AtomType
      */
-    AtomType MoleculeType::getAtomType(MolecularAtomIndex index) const
+    AtomType MoleculeType::get_atomType(MolecularAtomIndex index) const
     {
         return _atomTypes[index.get()];
     }

@@ -743,7 +743,7 @@ namespace input::guffdat
 
             for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
             {
-                const auto atomType = moleculeType->getAtomType(j);
+                const auto atomType = moleculeType->get_atomType(j);
                 const auto coulombCoeff =
                     _guffCoulombCoeffs[i.get() - 1][i.get() - 1][atomType.get()]
                                       [atomType.get()];
@@ -900,8 +900,8 @@ namespace input::guffdat
                         if (!_isGuffPairSet
                                 [moleculeType1.get_moltype().get() - 1]
                                 [moleculeType2.get_moltype().get() - 1]
-                                [moleculeType1.getAtomType(atomIndex1).get()]
-                                [moleculeType2.getAtomType(atomIndex2).get()])
+                                [moleculeType1.get_atomType(atomIndex1).get()]
+                                [moleculeType2.get_atomType(atomIndex2).get()])
                         {
                             throw exc::GuffDatException(
                                 std::format(

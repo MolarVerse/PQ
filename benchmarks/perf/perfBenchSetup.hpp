@@ -215,7 +215,7 @@ namespace benchSetup
             tempRatio(temperature, simulationBox.calculateTemperature())
         );
         for (auto& atom : simulationBox.get_atoms())
-            atom->set_velocity(atom->getVelocity() * factor);
+            atom->set_velocity(atom->get_velocity() * factor);
     }
 }   // namespace benchSetup
 

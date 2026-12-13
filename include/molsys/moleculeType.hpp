@@ -103,7 +103,7 @@ namespace molsys
         [[nodiscard]] ExtAtomType getExternalAtomType(
             MolecularAtomIndex index
         ) const;
-        [[nodiscard]] AtomType getAtomType(MolecularAtomIndex index) const;
+        [[nodiscard]] AtomType get_atomType(MolecularAtomIndex index) const;
         [[nodiscard]] AtomType getInternalAtomType(ExtAtomType type) const;
 
         [[nodiscard]] int           getCharge() const;

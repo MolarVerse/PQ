@@ -282,10 +282,10 @@ TEST_F(ManostatRegression, molecularCouplingAllowsAtomicVirial)
             EXPECT_LT(_box.getVolume(), oldVolume);
             EXPECT_NEAR(
                 _box.get_atoms(GlobalAtomIndex{1})
-                        .getPosition()[0]
+                        .get_position()[0]
                         .numerical_value_in(angstrom) -
                     _box.get_atoms(GlobalAtomIndex{0})
-                        .getPosition()[0]
+                        .get_position()[0]
                         .numerical_value_in(angstrom),
                 0.4,
                 1e-12
@@ -411,18 +411,18 @@ TEST_F(ManostatRegression, invalidScalingPreservesSimulationState)
         );
         EXPECT_DOUBLE_EQ(
             _box.get_atoms(GlobalAtomIndex{0})
-                .getPosition()[0]
+                .get_position()[0]
                 .numerical_value_in(angstrom),
             4.95
         );
         EXPECT_DOUBLE_EQ(
             _box.get_atoms(GlobalAtomIndex{1})
-                .getPosition()[0]
+                .get_position()[0]
                 .numerical_value_in(angstrom),
             -4.85
         );
         EXPECT_EQ(
-            _box.get_atoms(GlobalAtomIndex{0}).getVelocity(),
+            _box.get_atoms(GlobalAtomIndex{0}).get_velocity(),
             linalg::Vec3D(1.0, 0.0, 0.0) * angstrom / s
         );
     }

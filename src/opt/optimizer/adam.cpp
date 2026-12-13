@@ -88,8 +88,8 @@ namespace opt
         for (size_t i = 0; i < simulationBox.getNumberOfAtoms(); ++i)
         {
             auto&      atom  = simulationBox.get_atoms()[i];
-            const auto force = atom->getForce();
-            const auto pos   = atom->getPosition();
+            const auto force = atom->get_force();
+            const auto pos   = atom->get_position();
 
             _momentum1[i] = _beta1 * _momentum1[i] - (1.0 - _beta1) * force;
             _momentum2[i] =

@@ -129,23 +129,23 @@ TEST_F(TestRingPolymerRestartFileReader, readsPositionsVelocitiesAndForces)
     const auto &beads = _engine->getRingPolymerBeads();
 
     EXPECT_EQ(
-        beads[0].get_atoms()[0]->getPosition(),
+        beads[0].get_atoms()[0]->get_position(),
         linalg::Vec3D(1, 2, 3) * angstrom
     );
     EXPECT_EQ(
-        beads[0].get_atoms()[1]->getVelocity(),
+        beads[0].get_atoms()[1]->get_velocity(),
         linalg::Vec3D(.4, .5, .6) * angstrom / s
     );
     EXPECT_EQ(
-        beads[0].get_atoms()[1]->getForce(),
+        beads[0].get_atoms()[1]->get_force(),
         linalg::Vec3D(40, 50, 60) * kcal_per_mol / angstrom
     );
     EXPECT_EQ(
-        beads[1].get_atoms()[0]->getPosition(),
+        beads[1].get_atoms()[0]->get_position(),
         linalg::Vec3D(7, 8, 9) * angstrom
     );
     EXPECT_EQ(
-        beads[1].get_atoms()[1]->getForce(),
+        beads[1].get_atoms()[1]->get_force(),
         linalg::Vec3D(11, 12, 13) * kcal_per_mol / angstrom
     );
 }
@@ -176,7 +176,7 @@ TEST_F(TestRingPolymerRestartFileReader, skipsCommentsAndEmptyLinesAndAccepts21)
     EXPECT_EQ(
         _engine->getRingPolymerBeads()[0]
             .get_atoms()[1]
-            ->getForce()
+            ->get_force()
             .numerical_value_in(kcal_per_mol / angstrom),
         linalg::Vec3D(4, 5, 6)
     );
@@ -242,7 +242,7 @@ TEST_F(TestRingPolymerRestartFileReader, wrapperUsesSettings)
 
     ASSERT_NO_THROW(input::ringPolymer::readRingPolymerRestartFile(*_engine));
     EXPECT_EQ(
-        _engine->getRingPolymerBeads()[1].get_atoms()[0]->getPosition(),
+        _engine->getRingPolymerBeads()[1].get_atoms()[0]->get_position(),
         linalg::Vec3D(7, 8, 9) * angstrom
     );
 }
@@ -283,7 +283,7 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
     {
         for (const auto &atom : bead.get_atoms())
         {
-            expected.push_back(atom->getPosition().numerical_value_in(angstrom)
+            expected.push_back(atom->get_position().numerical_value_in(angstrom)
             );
         }
     }
@@ -312,14 +312,14 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
             for (size_t axis = 0; axis < 3; ++axis)
             {
                 EXPECT_NEAR(
-                    atom->getPosition()[axis].numerical_value_in(angstrom),
+                    atom->get_position()[axis].numerical_value_in(angstrom),
                     expected[atomIndex][axis],
                     1e-7
                 );
             }
 
-            EXPECT_NE(atom->getVelocity(), Vel3D::zero());
-            EXPECT_NE(atom->getForce(), Force3D::zero());
+            EXPECT_NE(atom->get_velocity(), Vel3D::zero());
+            EXPECT_NE(atom->get_force(), Force3D::zero());
             ++atomIndex;
         }
     }

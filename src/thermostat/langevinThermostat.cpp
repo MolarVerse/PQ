@@ -96,7 +96,7 @@ namespace thermostat
 
         auto applyFriction = [this, sigma, &timeStep](auto &atom)
         {
-            const auto mass = atom->getMass();
+            const auto mass = atom->get_mass();
 
             const auto propagationFactor = 0.5 * timeStep / mass;
 
@@ -106,7 +106,7 @@ namespace thermostat
                 _rng.getNormalDistribution(0.0, 1.0)
             };
 
-            const auto velocity = atom->getVelocity();
+            const auto velocity = atom->get_velocity();
             auto       deltaVelocity =
                 -propagationFactor * _friction * mass * velocity;
 

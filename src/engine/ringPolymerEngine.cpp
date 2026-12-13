@@ -230,9 +230,10 @@ namespace engine
                 auto &atom1 = bead1.get_atoms(j);
                 auto &atom2 = bead2.get_atoms(j);
 
-                const auto deltaPos = atom2.getPosition() - atom1.getPosition();
+                const auto deltaPos =
+                    atom2.get_position() - atom1.get_position();
 
-                const auto forceConstant = rpmd_factor * atom1.getMass();
+                const auto forceConstant = rpmd_factor * atom1.get_mass();
                 const auto force         = forceConstant * deltaPos;
 
                 const auto energy = 0.5 * forceConstant * normSquared(deltaPos);
@@ -272,9 +273,9 @@ namespace engine
                 auto      &atom   = bead.get_atoms(i);
                 const auto nBeads = static_cast<double>(numberOfBeads);
 
-                const auto pos   = atom.getPosition() / nBeads;
-                const auto vel   = atom.getVelocity() / nBeads;
-                const auto force = atom.getForce() / nBeads;
+                const auto pos   = atom.get_position() / nBeads;
+                const auto vel   = atom.get_velocity() / nBeads;
+                const auto force = atom.get_force() / nBeads;
 
                 get_simulationBox().get_atoms(i).addPosition(pos);
                 get_simulationBox().get_atoms(i).addVelocity(vel);

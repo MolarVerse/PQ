@@ -151,7 +151,7 @@ TEST_F(TestDistanceConstraint, rejectsZeroLengthViolatingSeparation)
 {
     // both atoms collapse onto the same position -> distance = 0.0, which
     // is below lowerDistance = 1.0
-    _atom2->set_position(_atom1->getPosition());
+    _atom2->set_position(_atom1->get_position());
 
     EXPECT_THROW_MSG(
         _distanceConstraint->applyDistanceConstraint(*_box, 1.0 * fs),

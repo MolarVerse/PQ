@@ -77,7 +77,7 @@ namespace
             );
             atom->set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
 
-            totalMass += atom->getMass();
+            totalMass += atom->get_mass();
             box->addAtom(atom);
         }
 
@@ -115,7 +115,7 @@ namespace
     {
         std::vector<Vel3D> velocities;
         for (const auto &atom : simulationBox.get_atoms())
-            velocities.push_back(atom->getVelocity());
+            velocities.push_back(atom->get_velocity());
         return velocities;
     }
 
@@ -124,7 +124,7 @@ namespace
     {
         Momentum scale = Momentum::zero();
         for (const auto &atom : simulationBox.get_atoms())
-            scale += atom->getMass() * norm(atom->getVelocity());
+            scale += atom->get_mass() * norm(atom->get_velocity());
         return scale;
     }
 
@@ -137,9 +137,9 @@ namespace
         AngularMomentum scale = AngularMomentum::zero();
         for (const auto &atom : simulationBox.get_atoms())
         {
-            const auto relativePosition = atom->getPosition() - centerOfMass;
-            scale += atom->getMass() * norm(relativePosition) *
-                     norm(atom->getVelocity());
+            const auto relativePosition = atom->get_position() - centerOfMass;
+            scale += atom->get_mass() * norm(relativePosition) *
+                     norm(atom->get_velocity());
         }
         return scale;
     }
@@ -284,7 +284,7 @@ TEST(TestMaxwellBoltzmann, initializeVelocitiesGivesFiniteNonZeroVelocities)
 
     for (const auto &atom : box->get_atoms())
     {
-        const auto velocity = atom->getVelocity();
+        const auto velocity = atom->get_velocity();
         EXPECT_GT(norm(velocity), 0.0 * angstrom / s);
         for (size_t i = 0; i < 3; ++i) EXPECT_TRUE(isfinite(velocity[i]));
     }
@@ -308,12 +308,12 @@ TEST(
     for (size_t i = 0; i < box->getNumberOfAtoms(); ++i)
     {
         EXPECT_EQ(
-            box->get_atoms()[i]->getPosition(),
-            reference->get_atoms()[i]->getPosition()
+            box->get_atoms()[i]->get_position(),
+            reference->get_atoms()[i]->get_position()
         );
         EXPECT_EQ(
-            box->get_atoms()[i]->getMass(),
-            reference->get_atoms()[i]->getMass()
+            box->get_atoms()[i]->get_mass(),
+            reference->get_atoms()[i]->get_mass()
         );
     }
     EXPECT_EQ(box->get_totalMass(), reference->get_totalMass());

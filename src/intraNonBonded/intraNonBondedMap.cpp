@@ -156,13 +156,13 @@ namespace intraNonBonded
             }
             coulombEnergy = energy;
 
-            const auto atomType1 = _molecule->getAtomType(atomIdx1);
-            const auto atomType2 = _molecule->getAtomType(atomIdx2);
+            const auto atomType1 = _molecule->get_atomType(atomIdx1);
+            const auto atomType2 = _molecule->get_atomType(atomIdx2);
 
             const auto globalVdwType1 =
-                _molecule->getInternalGlobalVDWType(atomIdx1);
+                _molecule->get_internalGlobalVDWType(atomIdx1);
             const auto globalVdwType2 =
-                _molecule->getInternalGlobalVDWType(atomIdx2);
+                _molecule->get_internalGlobalVDWType(atomIdx2);
 
             const auto moltype = _molecule->get_moltype();
 

@@ -71,8 +71,8 @@ namespace waterModel
         EnergyPerMol                                 &nonCoulombEnergy
     )
     {
-        const auto xyz_i = atom1.getPosition();
-        const auto xyz_j = atom2.getPosition();
+        const auto xyz_i = atom1.get_position();
+        const auto xyz_j = atom2.get_position();
 
         auto dxyz = (xyz_i - xyz_j);
 
@@ -129,8 +129,8 @@ namespace waterModel
         EnergyPerMol                                 &coulombEnergy
     )
     {
-        const auto xyz_i = atom1.getPosition();
-        const auto xyz_j = atom2.getPosition();
+        const auto xyz_i = atom1.get_position();
+        const auto xyz_j = atom2.get_position();
 
         auto dxyz = (xyz_i - xyz_j);
 
@@ -181,8 +181,8 @@ namespace waterModel
         EnergyPerMol                                 &nonCoulombEnergy
     )
     {
-        const auto xyz_i = atom1.getPosition();
-        const auto xyz_j = atom2.getPosition();
+        const auto xyz_i = atom1.get_position();
+        const auto xyz_j = atom2.get_position();
 
         auto dxyz = (xyz_i - xyz_j);
 

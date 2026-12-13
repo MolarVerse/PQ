@@ -60,8 +60,8 @@ namespace opt
 
         for (const auto& atom : atoms)
         {
-            const auto force = atom->getForce();
-            const auto pos   = atom->getPosition();
+            const auto force = atom->get_force();
+            const auto pos   = atom->get_position();
 
             auto pos_new = pos + learningRateQuantity * force;
             simulationBox.applyPBC(pos_new);
