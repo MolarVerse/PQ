@@ -155,7 +155,7 @@ TEST_F(TestIntegrator, firstStep)
     EXPECT_EQ(molecule.getAtomForce(MolecularAtomIndex{1}), Force3D::zero());
 
     EXPECT_TRUE(
-        molecule.getCenterOfMass() != linalg::Vec3D(0.0, 0.0, 0.0) * angstrom
+        molecule.get_centerOfMass() != linalg::Vec3D(0.0, 0.0, 0.0) * angstrom
     );
 }
 

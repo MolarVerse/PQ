@@ -69,8 +69,8 @@ inline void TestIntegrator::SetUp()
     atom1->setForce(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
     atom2->setForce(linalg::Vec3D(1.0, 3.0, 5.0) * kcal_per_mol / angstrom);
 
-    atom1->setMass(1.0 * g_per_mol);
-    atom2->setMass(2.0 * g_per_mol);
+    atom1->set_mass(1.0 * g_per_mol);
+    atom2->set_mass(2.0 * g_per_mol);
 
     _molecule1->addAtom(atom1);
     _molecule1->addAtom(atom2);

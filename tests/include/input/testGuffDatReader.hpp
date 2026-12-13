@@ -64,7 +64,7 @@ inline void TestGuffDatReader::SetUp()
     static_cast<void>(std::remove("default.log"));
     auto moleculeType1 = molsys::MoleculeType();
     moleculeType1.setNumberOfAtoms(2);
-    moleculeType1.setMoltype(MolType{1});
+    moleculeType1.set_moltype(MolType{1});
     moleculeType1.addExternalAtomType(ExtAtomType{1});
     moleculeType1.addExternalAtomType(ExtAtomType{2});
     moleculeType1.addExternalToInternalAtomTypeElement(
@@ -82,7 +82,7 @@ inline void TestGuffDatReader::SetUp()
 
     auto moleculeType2 = molsys::MoleculeType();
     moleculeType2.setNumberOfAtoms(1);
-    moleculeType2.setMoltype(MolType{2});
+    moleculeType2.set_moltype(MolType{2});
     moleculeType2.addExternalAtomType(ExtAtomType{3});
     moleculeType2.addExternalToInternalAtomTypeElement(
         ExtAtomType{3},
@@ -92,15 +92,15 @@ inline void TestGuffDatReader::SetUp()
     moleculeType2.addAtomType(AtomType{0});
 
     auto molecule1 = molsys::Molecule();
-    molecule1.setMoltype(MolType{1});
+    molecule1.set_moltype(MolType{1});
 
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
 
     atom1->setExternalAtomType(ExtAtomType{1});
     atom2->setExternalAtomType(ExtAtomType{2});
-    atom1->setPartialCharge(0.5 * elementary_charge);
-    atom2->setPartialCharge(-0.25 * elementary_charge);
+    atom1->set_partialCharge(0.5 * elementary_charge);
+    atom2->set_partialCharge(-0.25 * elementary_charge);
     atom1->setAtomType(AtomType{0});
     atom2->setAtomType(AtomType{1});
 

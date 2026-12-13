@@ -52,8 +52,8 @@ namespace
 
         auto atom1 = std::make_shared<molsys::Atom>();
         auto atom2 = std::make_shared<molsys::Atom>();
-        atom1->setMass(1.0 * g_per_mol);
-        atom2->setMass(1.0 * g_per_mol);
+        atom1->set_mass(1.0 * g_per_mol);
+        atom2->set_mass(1.0 * g_per_mol);
         atom1->setPosition(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
         atom2->setPosition(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);
         atom1->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
@@ -63,7 +63,7 @@ namespace
 
         auto molecule2 = molsys::Molecule();
         auto atom3     = std::make_shared<molsys::Atom>();
-        atom3->setMass(1.0 * g_per_mol);
+        atom3->set_mass(1.0 * g_per_mol);
         atom3->setPosition(linalg::Vec3D(0.0, 1.0, 0.0) * angstrom);
         atom3->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
         molecule2.addAtom(atom3);
@@ -195,7 +195,7 @@ namespace
         const std::vector<double> masses = {1.0, 2.0, 4.0};
 
         for (size_t i = 0; i < masses.size(); ++i)
-            simulationBox.get_atoms()[i]->setMass(masses[i] * g_per_mol);
+            simulationBox.get_atoms()[i]->set_mass(masses[i] * g_per_mol);
 
         simulationBox.set_totalMass(7.0 * g_per_mol);
     }

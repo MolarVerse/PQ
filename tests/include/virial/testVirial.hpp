@@ -62,7 +62,7 @@ inline void TestVirial::SetUp()
     atom2->setForce(linalg::Vec3D(1.0, 2.0, 3.0) * kcal_per_mol / angstrom);
     atom1->setShiftForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol);
     atom2->setShiftForce(linalg::Vec3D(1.0, 2.0, 3.0) * kcal_per_mol);
-    molecule1.setCenterOfMass(
+    molecule1.set_centerOfMass(
         Pos3D{1.0 * angstrom, 1.0 * angstrom, 1.0 * angstrom}
     );
     molecule1.addAtom(atom1);
@@ -75,7 +75,7 @@ inline void TestVirial::SetUp()
     atom3->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
     atom3->setForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
     atom3->setShiftForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol);
-    molecule2.setCenterOfMass(Pos3D{Pos::zero()});
+    molecule2.set_centerOfMass(Pos3D{Pos::zero()});
     molecule2.addAtom(atom3);
 
     _simBox->addMolecule(molecule1);

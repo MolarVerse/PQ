@@ -109,8 +109,8 @@ namespace pot
             const auto globalVdwType_i = atom1.getInternalGlobalVDWType();
             const auto globalVdwType_j = atom2.getInternalGlobalVDWType();
 
-            const auto moltype_i = mol1.getMoltype();
-            const auto moltype_j = mol2.getMoltype();
+            const auto moltype_i = mol1.get_moltype();
+            const auto moltype_j = mol2.get_moltype();
 
             const std::tuple combinedIdx{
                 moltype_i,
@@ -274,8 +274,8 @@ namespace pot
             const auto globalVdwType_i = atom1.getInternalGlobalVDWType();
             const auto globalVdwType_j = atom2.getInternalGlobalVDWType();
 
-            const auto moltype_i = mol1.getMoltype();
-            const auto moltype_j = mol2.getMoltype();
+            const auto moltype_i = mol1.get_moltype();
+            const auto moltype_j = mol2.get_moltype();
 
             const std::tuple combinedIdx{
                 moltype_i,

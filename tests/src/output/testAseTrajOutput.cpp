@@ -97,12 +97,12 @@ namespace
         {
             const auto &data = ATOMS[index];
             auto        atom = std::make_shared<molsys::Atom>();
-            atom->setName(data.name);
-            atom->setMass(data.mass);
+            atom->set_name(data.name);
+            atom->set_mass(data.mass);
             atom->setPosition(data.position);
             atom->setVelocity(data.velocity);
             atom->setForce(data.force);
-            atom->setPartialCharge(data.charge);
+            atom->set_partialCharge(data.charge);
             molecule.addAtom(atom);
             simulationBox.addAtom(atom);
         }

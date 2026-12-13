@@ -54,7 +54,7 @@ namespace out
                 for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
                     const auto atomName = molecule.getAtomName(j);
-                    const auto molType  = molecule.getMoltype();
+                    const auto molType  = molecule.get_moltype();
 
                     const auto &pos =
                         molecule.getAtomPosition(j).numerical_value_in(

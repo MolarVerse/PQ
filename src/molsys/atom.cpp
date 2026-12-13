@@ -42,7 +42,7 @@ namespace molsys
                 "Invalid atom name \"" + keyword + "\""
             );
 
-        setMass(atomMassMap.at(keyword));
+        _mass = atomMassMap.at(keyword);
     }
 
     /**
@@ -270,57 +270,6 @@ namespace molsys
      * @param isActive
      */
     void Atom::setActive(bool isActive) { _isActive = isActive; }
-
-    /**
-     * @brief set the name of the atom (element name)
-     *
-     * @param name
-     */
-    void Atom::setName(const std::string_view &name) { _name = name; }
-
-    /**
-     * @brief set the atom type name
-     *
-     * @param atomTypeName
-     */
-    void Atom::setAtomTypeName(const std::string_view &atomTypeName)
-    {
-        _atomTypeName = atomTypeName;
-    }
-
-    /**
-     * @brief set the atomic number of the atom
-     *
-     * @param atomicNumber
-     */
-    void Atom::setAtomicNumber(AtomNumber atomicNumber)
-    {
-        _atomicNumber = atomicNumber;
-    }
-
-    /**
-     * @brief set the mass of the atom
-     *
-     * @param mass
-     */
-    void Atom::setMass(const Mass &mass) { _mass = mass; }
-
-    /**
-     * @brief set the partial charge of the atom
-     *
-     * @param partialCharge
-     */
-    void Atom::setPartialCharge(const Charge &partialCharge)
-    {
-        _partialCharge = partialCharge;
-    }
-
-    /**
-     * @brief set the qm charge of the atom
-     *
-     * @param charge
-     */
-    void Atom::setQMCharge(const Charge &charge) { _qmCharge = charge; }
 
     /**
      * @brief set the atom type (internal)

@@ -287,7 +287,7 @@ TEST_F(TestRstFileOutput, atomValuesAreWrittenExactly)
     std::vector<std::shared_ptr<molsys::Atom>> atoms;
     for (auto &molecule : _simulationBox->get_molecules())
     {
-        for (auto &atom : molecule.getAtoms())
+        for (auto &atom : molecule.get_atoms())
         {
             atoms.push_back(atom);
         }
@@ -416,7 +416,7 @@ TEST_F(TestRstFileOutput, subnormalValuesAreWrittenAsZero)
     std::vector<std::shared_ptr<molsys::Atom>> atoms;
     for (auto &molecule : _simulationBox->get_molecules())
     {
-        for (auto &atom : molecule.getAtoms())
+        for (auto &atom : molecule.get_atoms())
         {
             atoms.push_back(atom);
         }

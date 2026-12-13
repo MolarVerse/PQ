@@ -338,7 +338,7 @@ void ExternalQMRunnerTest::SetUp()
     _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
 
     auto atom = std::make_shared<molsys::Atom>();
-    atom->setName("H");
+    atom->set_name("H");
     _simulationBox.addAtom(atom);
 
     molsys::OrthorhombicBox orthoBox{
@@ -540,7 +540,7 @@ TEST_F(ExternalQMRunnerTest, rejectsNonFiniteForces)
 TEST_F(ExternalQMRunnerTest, rejectsIncompleteCharges)
 {
     auto atom = std::make_shared<molsys::Atom>();
-    atom->setName("H");
+    atom->set_name("H");
     _simulationBox.addAtom(atom);
 
     writeFile(_settings.fileSettings.get_qmChargesTempFile(), "0\n");
@@ -797,7 +797,7 @@ void QMWriterTest::SetUp()
 void QMWriterTest::_addAtom(const std::string &name, const Pos3D &position)
 {
     auto atom = std::make_shared<molsys::Atom>();
-    atom->setName(name);
+    atom->set_name(name);
     atom->setPosition(position);
     _simulationBox.addAtom(atom);
 }
@@ -810,13 +810,13 @@ void QMWriterTest::_addMolecule(
 )
 {
     auto atom = std::make_shared<molsys::Atom>();
-    atom->setName("X");
+    atom->set_name("X");
     atom->setPosition(position);
-    atom->setPartialCharge(charge);
+    atom->set_partialCharge(charge);
 
     auto molecule = molsys::Molecule();
     molecule.addAtom(atom);
-    molecule.setHybridZone(zone);
+    molecule.set_hybridZone(zone);
 
     if (!active)
         molecule.deactivateMolecule();

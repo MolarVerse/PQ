@@ -47,7 +47,7 @@ namespace out
 
         for (const auto &molecule : simulationBox.get_molecules())
         {
-            const auto &moleculeAtoms = molecule.getAtoms();
+            const auto &moleculeAtoms = molecule.get_atoms();
 
             for (std::size_t i = 0; i < moleculeAtoms.size(); ++i)
             {
@@ -55,7 +55,7 @@ namespace out
 
                 atoms.push_back({
                     .name            = atom.getName(),
-                    .moltype         = molecule.getMoltype(),
+                    .moltype         = molecule.get_moltype(),
                     .indexInMolecule = i,
                     .position        = atom.getPosition(),
                     .velocity        = atom.getVelocity(),

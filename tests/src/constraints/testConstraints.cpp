@@ -223,20 +223,20 @@ TEST_F(TestConstraints, projectForcesWithMShakeKeepsTheMoleculeRigid)
     };
 
     auto moltype = molsys::MoleculeType();
-    moltype.setMoltype(MolType{1});
+    moltype.set_moltype(MolType{1});
     moltype.setNumberOfAtoms(3);
 
     auto refAtoms = std::vector<molsys::Atom>(3);
     auto molecule = molsys::Molecule();
-    molecule.setMoltype(MolType{1});
+    molecule.set_moltype(MolType{1});
 
     for (size_t index = 0; index < positions.size(); ++index)
     {
-        refAtoms[index].setName("H");
+        refAtoms[index].set_name("H");
         refAtoms[index].setPosition(positions[index]);
 
         auto atom = std::make_shared<molsys::Atom>();
-        atom->setName("H");
+        atom->set_name("H");
         atom->initMass();
         atom->setPosition(positions[index]);
         atom->setVelocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
@@ -258,7 +258,7 @@ TEST_F(TestConstraints, projectForcesWithMShakeKeepsTheMoleculeRigid)
     );
     simulationBox.addMolecule(molecule);
 
-    auto &atoms = simulationBox.get_molecules()[0].getAtoms();
+    auto &atoms = simulationBox.get_molecules()[0].get_atoms();
     atoms[0]->setForce(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
     atoms[1]->setForce(Force3D::zero());
     atoms[2]->setForce(Force3D::zero());
@@ -327,7 +327,7 @@ TEST_F(TestConstraints, applyStaticDistanceConstraintsIgnoresTheTimeTerm)
         )
     );
 
-    auto &atoms = simulationBox->get_molecules()[0].getAtoms();
+    auto &atoms = simulationBox->get_molecules()[0].get_atoms();
     for (const auto &atom : atoms)
     {
         atom->setForce(Force3D::zero());
@@ -443,7 +443,7 @@ TEST_F(TestConstraints, projectForcesWithoutShakeKeepsTheForces)
     constraints::Constraints constraints(settings);
 
     auto  simulationBox = _makeDimerBox();
-    auto &atoms         = simulationBox->get_molecules()[0].getAtoms();
+    auto &atoms         = simulationBox->get_molecules()[0].get_atoms();
     atoms[0]->setForce(linalg::Vec3D(4.0, 2.0, 0.0) * kcal_per_mol / angstrom);
 
     constraints.projectForces(*simulationBox);

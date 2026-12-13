@@ -25,17 +25,20 @@
 
 #include <cstddef>
 #include <memory>
+#include <mstd/utils/members.hpp>
 #include <string>
 #include <string_view>
 #include <vector>
 
-#include "atom.hpp"
 #include "strongTypes.hpp"
 #include "units/quantity.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
 {
+    class Atom;
+    class Box;
+
     /**
      * @enum HybridZone
      * @brief Defines the zones for hybrid type calculations
@@ -177,50 +180,25 @@ namespace molsys
         [[nodiscard]]
         VdwType getInternalGlobalVDWType(MolecularAtomIndex index) const;
 
-        /***************************
-         * standard getter methods *
-         ***************************/
+        [[nodiscard]] size_t getNumberOfAtoms() const;
 
-        [[nodiscard]] MolType getMoltype() const;
-        [[nodiscard]] size_t  getNumberOfAtoms() const;
-        [[nodiscard]] size_t  get_degreesOfFreedom() const;
+        CONST_GETTER_SETTER(_name);
+        CONST_GETTER_SETTER(_moltype);
+        CONST_GETTER_SETTER(_charge);
+        CONST_GETTER_SETTER(_centerOfMass);
+        CONST_GETTER_SETTER(_hybridZone);
+        CONST_GETTER_SETTER(_smoothingFactor);
+        CONST_GETTER(_isActive);
 
-        [[nodiscard]] int         getCharge() const;
-        [[nodiscard]] std::string getName() const;
+        CONST_GETTER_SETTER(_isForcedCore);
+        CONST_GETTER_SETTER(_isForcedLayer);
+        CONST_GETTER_SETTER(_isForcedOuter);
 
-        [[nodiscard]] const Pos3D &getCenterOfMass() const;
-        [[nodiscard]] HybridZone   getHybridZone() const;
-        [[nodiscard]] bool         isActive() const;
-
-        [[nodiscard]] Atom &getAtom(MolecularAtomIndex index);
-        [[nodiscard]] std::vector<std::shared_ptr<Atom>>       &getAtoms();
-        [[nodiscard]] const std::vector<std::shared_ptr<Atom>> &getAtoms(
-        ) const;
-
-        [[nodiscard]] bool isForcedCore() const;
-        [[nodiscard]] bool isForcedLayer() const;
-        [[nodiscard]] bool isForcedOuter() const;
-
-        /***************************
-         * standard setter methods *
-         ***************************/
-
-        void setName(std::string_view name);
-        void setMoltype(MolType moltype);
-
-        void setCharge(int charge);
-        void setCenterOfMass(const Pos3D &centerOfMass);
-        void setHybridZone(HybridZone hybridZone);
-        void setSmoothingFactor(const Quantity &factor);
-
-        void setForcedCore(bool isForcedCore);
-        void setForcedLayer(bool isForcedLayer);
-        void setForcedOuter(bool isForcedOuter);
+        GETTER(_atoms);
+        GETTER_INDEX(_atoms, MolecularAtomIndex);
     };
 
-    inline MolType Molecule::getMoltype() const { return _moltype; }
-
-    inline bool Molecule::isActive() const { return _isActive; }
+    bool allInactive(const std::vector<Molecule *> &molecules);
 
 }   // namespace molsys
 

@@ -65,12 +65,12 @@ namespace waterModel
                 if (idxJ >= idxI)
                     break;
 
-                auto &oxygen1   = water1.getAtom(MolecularAtomIndex{0});
-                auto &oxygen2   = water2.getAtom(MolecularAtomIndex{0});
-                auto &hydrogen1 = water1.getAtom(MolecularAtomIndex{1});
-                auto &hydrogen2 = water1.getAtom(MolecularAtomIndex{2});
-                auto &hydrogen3 = water2.getAtom(MolecularAtomIndex{1});
-                auto &hydrogen4 = water2.getAtom(MolecularAtomIndex{2});
+                auto &oxygen1   = water1.get_atoms(MolecularAtomIndex{0});
+                auto &oxygen2   = water2.get_atoms(MolecularAtomIndex{0});
+                auto &hydrogen1 = water1.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen2 = water1.get_atoms(MolecularAtomIndex{2});
+                auto &hydrogen3 = water2.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen4 = water2.get_atoms(MolecularAtomIndex{2});
 
                 const auto singleInteraction =
                     [&](auto &atomA, auto &atomB, const auto &nonCoulPairPtr)
@@ -80,8 +80,8 @@ namespace waterModel
                         calculateSingleInteraction<
                             pot::MMChargeTag,
                             pot::MMChargeTag>(
-                            atomA,
-                            atomB,
+                            *atomA,
+                            *atomB,
                             coulPot,
                             rCutSquared,
                             box,
@@ -147,20 +147,20 @@ namespace waterModel
         for (auto &water1 :
              simulationBox.getMoleculesInsideZone(molsys::HybridZone::CORE))
         {
-            if (water1.getMoltype() != waterTypeValue)
+            if (water1.get_moltype() != waterTypeValue)
                 continue;
 
             for (auto &water2 : simulationBox.getActiveMolecules())
             {
-                if (water2.getMoltype() != waterTypeValue)
+                if (water2.get_moltype() != waterTypeValue)
                     continue;
 
-                auto &oxygen1   = water1.getAtom(MolecularAtomIndex{0});
-                auto &oxygen2   = water2.getAtom(MolecularAtomIndex{0});
-                auto &hydrogen1 = water1.getAtom(MolecularAtomIndex{1});
-                auto &hydrogen2 = water1.getAtom(MolecularAtomIndex{2});
-                auto &hydrogen3 = water2.getAtom(MolecularAtomIndex{1});
-                auto &hydrogen4 = water2.getAtom(MolecularAtomIndex{2});
+                auto &oxygen1   = water1.get_atoms(MolecularAtomIndex{0});
+                auto &oxygen2   = water2.get_atoms(MolecularAtomIndex{0});
+                auto &hydrogen1 = water1.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen2 = water1.get_atoms(MolecularAtomIndex{2});
+                auto &hydrogen3 = water2.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen4 = water2.get_atoms(MolecularAtomIndex{2});
 
                 const auto singleCoulombInteraction =
                     [&](auto &atomA, auto &atomB)
@@ -168,8 +168,8 @@ namespace waterModel
                     calculateSingleCoulombInteraction<
                         pot::QMChargeTag,
                         pot::MMChargeTag>(
-                        atomA,
-                        atomB,
+                        *atomA,
+                        *atomB,
                         coulombPotential,
                         rCutSquared,
                         box,
@@ -229,15 +229,15 @@ namespace waterModel
 
         for (auto &water1 : simulationBox.getInactiveMolecules())
         {
-            if (water1.getHybridZone() == molsys::HybridZone::CORE)
+            if (water1.get_hybridZone() == molsys::HybridZone::CORE)
                 continue;
 
-            if (water1.getMoltype() != waterTypeValue)
+            if (water1.get_moltype() != waterTypeValue)
                 continue;
 
             for (auto &water2 : simulationBox.getActiveMolecules())
             {
-                if (water2.getMoltype() != waterTypeValue)
+                if (water2.get_moltype() != waterTypeValue)
                     continue;
 
                 const auto singleInteraction =
@@ -248,8 +248,8 @@ namespace waterModel
                         calculateSingleInteraction<
                             pot::QMChargeTag,
                             pot::MMChargeTag>(
-                            atomA,
-                            atomB,
+                            *atomA,
+                            *atomB,
                             coulombPotential,
                             rCutSquared,
                             box,
@@ -260,12 +260,12 @@ namespace waterModel
                     }
                 };
 
-                auto &oxygen1   = water1.getAtom(MolecularAtomIndex{0});
-                auto &oxygen2   = water2.getAtom(MolecularAtomIndex{0});
-                auto &hydrogen1 = water1.getAtom(MolecularAtomIndex{1});
-                auto &hydrogen2 = water1.getAtom(MolecularAtomIndex{2});
-                auto &hydrogen3 = water2.getAtom(MolecularAtomIndex{1});
-                auto &hydrogen4 = water2.getAtom(MolecularAtomIndex{2});
+                auto &oxygen1   = water1.get_atoms(MolecularAtomIndex{0});
+                auto &oxygen2   = water2.get_atoms(MolecularAtomIndex{0});
+                auto &hydrogen1 = water1.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen2 = water1.get_atoms(MolecularAtomIndex{2});
+                auto &hydrogen3 = water2.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen4 = water2.get_atoms(MolecularAtomIndex{2});
 
                 // O-O interaction
                 singleInteraction(oxygen1, oxygen2, state.nonCoulombPairOO);
@@ -352,22 +352,22 @@ namespace waterModel
                  molsys::HybridZone::SMOOTHING
              ))
         {
-            if (water1.getMoltype() != waterTypeValue)
+            if (water1.get_moltype() != waterTypeValue)
                 continue;
 
             for (auto &water2 : simulationBox.getMoleculesOutsideZone(
                      molsys::HybridZone::SMOOTHING
                  ))
             {
-                if (water2.getMoltype() != waterTypeValue)
+                if (water2.get_moltype() != waterTypeValue)
                     continue;
 
-                auto &oxygen1   = water1.getAtom(MolecularAtomIndex{0});
-                auto &oxygen2   = water2.getAtom(MolecularAtomIndex{0});
-                auto &hydrogen1 = water1.getAtom(MolecularAtomIndex{1});
-                auto &hydrogen2 = water1.getAtom(MolecularAtomIndex{2});
-                auto &hydrogen3 = water2.getAtom(MolecularAtomIndex{1});
-                auto &hydrogen4 = water2.getAtom(MolecularAtomIndex{2});
+                auto &oxygen1   = water1.get_atoms(MolecularAtomIndex{0});
+                auto &oxygen2   = water2.get_atoms(MolecularAtomIndex{0});
+                auto &hydrogen1 = water1.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen2 = water1.get_atoms(MolecularAtomIndex{2});
+                auto &hydrogen3 = water2.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen4 = water2.get_atoms(MolecularAtomIndex{2});
 
                 const auto singleInteraction =
                     [&](auto &atomA, auto &atomB, const auto &nonCoulPairPtr)
@@ -377,8 +377,8 @@ namespace waterModel
                         calculateSingleInteraction<
                             pot::MMChargeTag,
                             pot::QMChargeTag>(
-                            atomA,
-                            atomB,
+                            *atomA,
+                            *atomB,
                             coulombPotential,
                             rCutSquared,
                             box,
@@ -411,7 +411,7 @@ namespace waterModel
                  molsys::HybridZone::SMOOTHING
              ))
         {
-            if (water1.getMoltype() != waterTypeValue)
+            if (water1.get_moltype() != waterTypeValue)
             {
                 ++idxI;
                 continue;
@@ -422,7 +422,7 @@ namespace waterModel
                      molsys::HybridZone::SMOOTHING
                  ))
             {
-                if (water2.getMoltype() != waterTypeValue)
+                if (water2.get_moltype() != waterTypeValue)
                 {
                     ++idxJ;
                     continue;
@@ -442,8 +442,8 @@ namespace waterModel
                         calculateSingleInteractionOneWay<
                             pot::MMChargeTag,
                             pot::QMChargeTag>(
-                            atomA,
-                            atomB,
+                            *atomA,
+                            *atomB,
                             coulombPotential,
                             rCutSquared,
                             box,
@@ -454,12 +454,12 @@ namespace waterModel
                     }
                 };
 
-                auto &oxygen1   = water1.getAtom(MolecularAtomIndex{0});
-                auto &oxygen2   = water2.getAtom(MolecularAtomIndex{0});
-                auto &hydrogen1 = water1.getAtom(MolecularAtomIndex{1});
-                auto &hydrogen2 = water1.getAtom(MolecularAtomIndex{2});
-                auto &hydrogen3 = water2.getAtom(MolecularAtomIndex{1});
-                auto &hydrogen4 = water2.getAtom(MolecularAtomIndex{2});
+                auto &oxygen1   = water1.get_atoms(MolecularAtomIndex{0});
+                auto &oxygen2   = water2.get_atoms(MolecularAtomIndex{0});
+                auto &hydrogen1 = water1.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen2 = water1.get_atoms(MolecularAtomIndex{2});
+                auto &hydrogen3 = water2.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen4 = water2.get_atoms(MolecularAtomIndex{2});
 
                 // O-O interaction
                 singleInteractionOneWay(

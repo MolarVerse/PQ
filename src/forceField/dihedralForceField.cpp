@@ -76,17 +76,14 @@ namespace ff
     )
     {
         const auto &molecules = get_molecules();
-        auto       *molecule1 = molecules[0];
-        auto       *molecule2 = molecules[1];
-        auto       *molecule3 = molecules[2];
-        auto       *molecule4 = molecules[3];
 
-        const bool allInactive =
-            !molecule1->isActive() && !molecule2->isActive() &&
-            !molecule3->isActive() && !molecule4->isActive();
-
-        if (allInactive)
+        if (molsys::allInactive(molecules))
             return;
+
+        auto *molecule1 = molecules[0];
+        auto *molecule2 = molecules[1];
+        auto *molecule3 = molecules[2];
+        auto *molecule4 = molecules[3];
 
         const auto &atomIndices = get_atomIndices();
 
@@ -189,8 +186,8 @@ namespace ff
 
                 Quantity smF = 0.0;
 
-                if (smoothing == HOTSPOT &&
-                    molecule1->getHybridZone() == molsys::HybridZone::SMOOTHING)
+                if (smoothing == HOTSPOT && molecule1->get_hybridZone() ==
+                                                molsys::HybridZone::SMOOTHING)
                     smF = molecule1->getSmoothingFactor();
 
                 if (!isImproperDihedral)

@@ -64,7 +64,7 @@ namespace molsys
             [this](size_t runningIndex, Molecule& molecule)
         {
             const size_t numberOfAtoms = molecule.getNumberOfAtoms();
-            molecule.getAtoms().clear();
+            molecule.get_atoms().clear();
 
             for (size_t i = 0; i < numberOfAtoms; ++i)
                 molecule.addAtom(this->_atoms[runningIndex++]);
@@ -99,7 +99,7 @@ namespace molsys
     std::optional<Molecule> SimulationBox::findMolecule(MolType moleculeType)
     {
         auto isMoleculeType = [moleculeType](const Molecule& mol)
-        { return mol.getMoltype() == moleculeType; };
+        { return mol.get_moltype() == moleculeType; };
 
         const auto molecule = std::ranges::find_if(_molecules, isMoleculeType);
 
@@ -120,7 +120,7 @@ namespace molsys
     ) const
     {
         auto isMoleculeType = [moleculeType](const Molecule& mol)
-        { return mol.getMoltype() == moleculeType; };
+        { return mol.get_moltype() == moleculeType; };
 
         const auto molecule = std::ranges::find_if(_molecules, isMoleculeType);
 
@@ -162,7 +162,7 @@ namespace molsys
 
             auto& molecule = _molecules[static_cast<size_t>(index)];
 
-            if (molecule.isForcedOuter() || molecule.isForcedLayer())
+            if (molecule.get_isForcedOuter() || molecule.get_isForcedLayer())
             {
                 throw exc::UserInputException(
                     std::format(
@@ -174,7 +174,7 @@ namespace molsys
                     )
                 );
             }
-            molecule.setForcedCore(true);
+            molecule.set_isForcedCore(true);
         }
     }
 
@@ -210,7 +210,7 @@ namespace molsys
 
             auto& molecule = _molecules[static_cast<size_t>(index)];
 
-            if (molecule.isForcedCore() || molecule.isForcedOuter())
+            if (molecule.get_isForcedCore() || molecule.get_isForcedOuter())
             {
                 throw exc::UserInputException(
                     std::format(
@@ -223,7 +223,7 @@ namespace molsys
                 );
             }
 
-            molecule.setForcedLayer(true);
+            molecule.set_isForcedLayer(true);
         }
     }
 
@@ -259,7 +259,7 @@ namespace molsys
 
             auto& molecule = _molecules[static_cast<size_t>(index)];
 
-            if (molecule.isForcedCore() || molecule.isForcedLayer())
+            if (molecule.get_isForcedCore() || molecule.get_isForcedLayer())
             {
                 throw exc::UserInputException(
                     std::format(
@@ -271,7 +271,7 @@ namespace molsys
                     )
                 );
             }
-            molecule.setForcedOuter(true);
+            molecule.set_isForcedOuter(true);
         }
     }
 
@@ -286,7 +286,7 @@ namespace molsys
     const MoleculeType& SimulationBox::findMoleculeType(MolType molType) const
     {
         auto isMoleculeType = [molType](const auto& mol)
-        { return mol.getMoltype() == molType; };
+        { return mol.get_moltype() == molType; };
 
         const auto molecule =
             std::ranges::find_if(_moleculeTypes, isMoleculeType);
@@ -310,7 +310,7 @@ namespace molsys
     MoleculeType& SimulationBox::findMoleculeType(MolType molType)
     {
         auto isMoleculeType = [molType](const auto& mol)
-        { return mol.getMoltype() == molType; };
+        { return mol.get_moltype() == molType; };
 
         const auto molecule =
             std::ranges::find_if(_moleculeTypes, isMoleculeType);
@@ -333,7 +333,7 @@ namespace molsys
     bool SimulationBox::moleculeTypeExists(MolType moleculeType) const
     {
         auto isMoleculeType = [moleculeType](const auto& mol)
-        { return mol.getMoltype() == moleculeType; };
+        { return mol.get_moltype() == moleculeType; };
 
         const auto molType =
             std::ranges::find_if(_moleculeTypes, isMoleculeType);
@@ -361,7 +361,7 @@ namespace molsys
             std::ranges::find_if(_moleculeTypes, isMoleculeName);
 
         if (molecule != _moleculeTypes.end())
-            return molecule->getMoltype();
+            return molecule->get_moltype();
         return std::nullopt;
     }
 
@@ -476,15 +476,15 @@ namespace molsys
         auto searchMoleculeTypes = [&neededMolTypes, this](const auto& molecule)
         {
             auto predicate = [&molecule](const auto& moleculeType)
-            { return molecule.getMoltype() == moleculeType.getMoltype(); };
+            { return molecule.get_moltype() == moleculeType.get_moltype(); };
 
             const auto molType =
                 std::ranges::find_if(neededMolTypes, predicate);
 
             if (molType == neededMolTypes.end() &&
-                molecule.getMoltype() != MolType{0})
-                neededMolTypes.push_back(findMoleculeType(molecule.getMoltype())
-                );
+                molecule.get_moltype() != MolType{0})
+                neededMolTypes.push_back(findMoleculeType(molecule.get_moltype()
+                ));
         };
 
         std::ranges::for_each(_molecules, searchMoleculeTypes);
@@ -504,20 +504,22 @@ namespace molsys
         auto setPartialCharges =
             [&moleculeTypes = _moleculeTypes](Molecule& molecule)
         {
-            auto predicate = [&molecule](const auto& moleculeType)
-            { return molecule.getMoltype() == moleculeType.getMoltype(); };
+            const auto& moltype = molecule.get_moltype();
+
+            auto predicate = [&moltype](const auto& moleculeType)
+            { return moltype == moleculeType.get_moltype(); };
 
             const auto molType = std::ranges::find_if(moleculeTypes, predicate);
 
             if (molType != moleculeTypes.end())
                 molecule.setPartialCharges(molType->getPartialCharges());
 
-            else if (molecule.getMoltype() != MolType{0})
+            else if (moltype != MolType{0})
             {
                 throw exc::UserInputException(
                     std::format(
                         "Molecule type {} not found in molecule types",
-                        molecule.getMoltype().toString()
+                        moltype.toString()
                     )
                 );
             }
@@ -588,11 +590,12 @@ namespace molsys
             for (MolecularAtomIndex i{0}; i.get() < molecule.getNumberOfAtoms();
                  ++i)
             {
-                auto& atom = molecule.getAtom(i);
+                auto& atom = molecule.get_atoms(i);
 
-                const auto extType = atom.getExternalGlobalVDWType();
+                const auto extType = atom->getExternalGlobalVDWType();
 
-                atom.setInternalGlobalVDWType(extToIntGlobalVDWTypes.at(extType)
+                atom->setInternalGlobalVDWType(
+                    extToIntGlobalVDWTypes.at(extType)
                 );
             }
         };
@@ -845,11 +848,16 @@ namespace molsys
         return _box->calcShiftVector(position);
     }
 
+    /**
+     * @brief calculate the total charge of all active molecules
+     *
+     * @return int
+     */
     int SimulationBox::calcActiveMolCharge() const
     {
         int charge = 0;
 
-        for (const auto& mol : getActiveMolecules()) charge += mol.getCharge();
+        for (const auto& mol : getActiveMolecules()) charge += mol.get_charge();
 
         return charge;
     }

@@ -168,7 +168,7 @@ namespace engine
              ))
         {
             const auto smF = mol.getSmoothingFactor().numerical_value_in(one);
-            for (auto& atom : mol.getAtoms()) atom->scaleForce(smF);
+            for (auto& atom : mol.get_atoms()) atom->scaleForce(smF);
         }
     }
 
@@ -190,7 +190,7 @@ namespace engine
              ))
         {
             const auto smF = mol.getSmoothingFactor().numerical_value_in(one);
-            for (auto& atom : mol.getAtoms()) atom->scaleForce(1 - smF);
+            for (auto& atom : mol.get_atoms()) atom->scaleForce(1 - smF);
         }
     }
 

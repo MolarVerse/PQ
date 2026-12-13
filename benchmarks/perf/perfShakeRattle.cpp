@@ -90,10 +90,10 @@ int main()
         // SHAKE only checks convergence; a real step needs correction passes.
         for (auto &molecule : molecules)
         {
-            auto &atom  = molecule.getAtom(MolecularAtomIndex{1});
-            auto  pos   = atom.getPosition().numerical_value_in(angstrom);
+            auto &atom  = molecule.get_atoms(MolecularAtomIndex{1});
+            auto  pos   = atom->getPosition().numerical_value_in(angstrom);
             pos[0]     += (i % 2 == 0) ? 0.02 : -0.02;
-            atom.setPosition(pos * angstrom);
+            atom->setPosition(pos * angstrom);
         }
         constr.applyShake(box, timeStep);
         constr.applyRattle(box);

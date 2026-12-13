@@ -82,7 +82,7 @@ TEST_F(TestBondForceField, calculateEnergyAndForces)
 
     auto molecule = molsys::Molecule();
 
-    molecule.setMoltype(MolType{0});
+    molecule.set_moltype(MolType{0});
 
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
@@ -95,8 +95,8 @@ TEST_F(TestBondForceField, calculateEnergyAndForces)
     atom2->setInternalGlobalVDWType(VdwType{1});
     atom1->setAtomType(AtomType{0});
     atom2->setAtomType(AtomType{1});
-    atom1->setPartialCharge(1.0 * elementary_charge);
-    atom2->setPartialCharge(-0.5 * elementary_charge);
+    atom1->set_partialCharge(1.0 * elementary_charge);
+    atom2->set_partialCharge(-0.5 * elementary_charge);
 
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);

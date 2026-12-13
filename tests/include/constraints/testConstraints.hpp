@@ -120,9 +120,9 @@ inline void TestConstraints::SetUp()
     atom1->setVelocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
     atom2->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
     atom3->setVelocity(linalg::Vec3D(2.0, 2.0, 2.0) * angstrom / s);
-    atom1->setMass(1.0 * g_per_mol);
-    atom2->setMass(1.0 * g_per_mol);
-    atom3->setMass(1.0 * g_per_mol);
+    atom1->set_mass(1.0 * g_per_mol);
+    atom2->set_mass(1.0 * g_per_mol);
+    atom3->set_mass(1.0 * g_per_mol);
 
     molecule1.addAtom(atom1);
     molecule1.addAtom(atom2);
@@ -137,8 +137,8 @@ inline void TestConstraints::SetUp()
     atom5->setPosition(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
     atom4->setVelocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
     atom5->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
-    atom4->setMass(1.0 * g_per_mol);
-    atom5->setMass(1.0 * g_per_mol);
+    atom4->set_mass(1.0 * g_per_mol);
+    atom5->set_mass(1.0 * g_per_mol);
 
     molecule2.addAtom(atom4);
     molecule2.addAtom(atom5);
@@ -194,8 +194,8 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::_makeDimerBox()
     atom2->setPosition(linalg::Vec3D(2.1, 1.0, 1.0) * angstrom);
     atom1->setVelocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
     atom2->setVelocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
-    atom1->setMass(1.0 * g_per_mol);
-    atom2->setMass(3.0 * g_per_mol);
+    atom1->set_mass(1.0 * g_per_mol);
+    atom2->set_mass(3.0 * g_per_mol);
 
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
@@ -233,7 +233,7 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::
         atom->setPosition(positions[index] * angstrom);
         atom->setVelocity(Vel3D::zero());
         atom->setForce(Force3D::zero());
-        atom->setMass(masses[index] * g_per_mol);
+        atom->set_mass(masses[index] * g_per_mol);
         molecule.addAtom(atom);
         atoms.push_back(atom);
     }

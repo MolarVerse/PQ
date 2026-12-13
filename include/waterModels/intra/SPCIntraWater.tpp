@@ -71,13 +71,13 @@ namespace waterModel
 
         for (auto& water : simulationBox.getWaterTypeMolecules())
         {
-            auto& oxygen    = water.getAtom(MolecularAtomIndex{0});
-            auto& hydrogen1 = water.getAtom(MolecularAtomIndex{1});
-            auto& hydrogen2 = water.getAtom(MolecularAtomIndex{2});
+            auto& oxygen    = water.get_atoms(MolecularAtomIndex{0});
+            auto& hydrogen1 = water.get_atoms(MolecularAtomIndex{1});
+            auto& hydrogen2 = water.get_atoms(MolecularAtomIndex{2});
 
-            const auto posO  = oxygen.getPosition();
-            const auto posH1 = hydrogen1.getPosition();
-            const auto posH2 = hydrogen2.getPosition();
+            const auto posO  = oxygen->getPosition();
+            const auto posH1 = hydrogen1->getPosition();
+            const auto posH2 = hydrogen2->getPosition();
 
             auto dOH1 = posO - posH1;
 
@@ -95,8 +95,8 @@ namespace waterModel
             );
 
             const auto forceOH1 = forceMagnitudeOH1 * dOH1 / distOH1;
-            oxygen.addForce(forceOH1);
-            hydrogen1.addForce(-forceOH1);
+            oxygen->addForce(forceOH1);
+            hydrogen1->addForce(-forceOH1);
 
             auto dOH2 = (posO - posH2);
 
@@ -114,8 +114,8 @@ namespace waterModel
             );
 
             const auto forceOH2 = forceMagnitudeOH2 * dOH2 / distOH2;
-            oxygen.addForce(forceOH2);
-            hydrogen2.addForce(-forceOH2);
+            oxygen->addForce(forceOH2);
+            hydrogen2->addForce(-forceOH2);
 
             using enum molsys::HybridZone;
             using enum SmoothingMethod;
@@ -123,7 +123,7 @@ namespace waterModel
             auto       smF       = 0.0;
             const auto smoothing = _getHybridSettings().get_smoothing();
 
-            if (smoothing == HOTSPOT && water.getHybridZone() == SMOOTHING)
+            if (smoothing == HOTSPOT && water.get_hybridZone() == SMOOTHING)
                 smF = water.getSmoothingFactor().numerical_value_in(
                     mp_units::one
                 );
@@ -152,14 +152,14 @@ namespace waterModel
             auto forceAngle = forceMagnitudeAngle / (distOH1 * distOH1);
             auto forcexyz   = forceAngle * cross(dOH1, normalPosition);
 
-            oxygen.addForce(-forcexyz);
-            hydrogen1.addForce(forcexyz);
+            oxygen->addForce(-forcexyz);
+            hydrogen1->addForce(forcexyz);
 
             forceAngle = forceMagnitudeAngle / (distOH2 * distOH2);
             forcexyz   = forceAngle * cross(normalPosition, dOH2);
 
-            oxygen.addForce(-forcexyz);
-            hydrogen2.addForce(forcexyz);
+            oxygen->addForce(-forcexyz);
+            hydrogen2->addForce(forcexyz);
         }
     }
 

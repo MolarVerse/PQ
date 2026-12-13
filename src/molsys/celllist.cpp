@@ -318,7 +318,7 @@ namespace molsys
 
             for (MolecularAtomIndex j{0}; j.get() < nAtomsInMolecule; ++j)
             {
-                auto      *atom     = &molecule->getAtom(j);
+                auto      &atom     = molecule->get_atoms(j);
                 const auto position = molecule->getAtomPosition(j);
 
                 const auto atomCellIndices = getCellIndexOfAtom(box, position);
@@ -333,7 +333,8 @@ namespace molsys
                     );
                 }
 
-                mapCellIndexToAtomPointers[cellIndexScalar].push_back(atom);
+                mapCellIndexToAtomPointers[cellIndexScalar].push_back(atom.get()
+                );
             }
 
             auto addMoleculeAndAtomPointersToCell = [this, molecule](auto &pair)

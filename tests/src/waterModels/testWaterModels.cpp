@@ -85,17 +85,17 @@ namespace
         const auto hydrogen1 = std::make_shared<molsys::Atom>();
         const auto hydrogen2 = std::make_shared<molsys::Atom>();
 
-        oxygen->setAtomicNumber(AtomNumber{8});
-        oxygen->setPartialCharge(-0.82 * elementary_charge);
-        oxygen->setQMCharge(-0.9 * elementary_charge);
+        oxygen->set_atomicNumber(AtomNumber{8});
+        oxygen->set_partialCharge(-0.82 * elementary_charge);
+        oxygen->set_qmCharge(-0.9 * elementary_charge);
         oxygen->setPosition(origin);
         oxygen->setAtomType(AtomType{0});
         oxygen->setInternalGlobalVDWType(VdwType{0});
         oxygen->setForceToZero();
 
-        hydrogen1->setAtomicNumber(AtomNumber{1});
-        hydrogen1->setPartialCharge(0.41 * elementary_charge);
-        hydrogen1->setQMCharge(0.45 * elementary_charge);
+        hydrogen1->set_atomicNumber(AtomNumber{1});
+        hydrogen1->set_partialCharge(0.41 * elementary_charge);
+        hydrogen1->set_qmCharge(0.45 * elementary_charge);
         hydrogen1->setPosition(
             origin + Pos3D{geometry.oh1, 0.0 * angstrom, 0.0 * angstrom}
         );
@@ -103,9 +103,9 @@ namespace
         hydrogen1->setInternalGlobalVDWType(VdwType{0});
         hydrogen1->setForceToZero();
 
-        hydrogen2->setAtomicNumber(AtomNumber{1});
-        hydrogen2->setPartialCharge(0.41 * elementary_charge);
-        hydrogen2->setQMCharge(0.45 * elementary_charge);
+        hydrogen2->set_atomicNumber(AtomNumber{1});
+        hydrogen2->set_partialCharge(0.41 * elementary_charge);
+        hydrogen2->set_qmCharge(0.45 * elementary_charge);
         hydrogen2->setPosition(
             origin +
             Pos3D{
@@ -119,9 +119,9 @@ namespace
         hydrogen2->setForceToZero();
 
         molsys::Molecule water;
-        water.setMoltype(molType);
-        water.setHybridZone(zone);
-        water.setSmoothingFactor(0.25);
+        water.set_moltype(molType);
+        water.set_hybridZone(zone);
+        water.set_smoothingFactor(0.25);
         water.addAtom(oxygen);
         water.addAtom(hydrogen1);
         water.addAtom(hydrogen2);
@@ -759,14 +759,14 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
 
     molsys::Atom atom1;
     atom1.setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    atom1.setPartialCharge(-0.8 * elementary_charge);
-    atom1.setQMCharge(-0.9 * elementary_charge);
+    atom1.set_partialCharge(-0.8 * elementary_charge);
+    atom1.set_qmCharge(-0.9 * elementary_charge);
     atom1.setForceToZero();
 
     molsys::Atom atom2;
     atom2.setPosition(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
-    atom2.setPartialCharge(0.4 * elementary_charge);
-    atom2.setQMCharge(0.45 * elementary_charge);
+    atom2.set_partialCharge(0.4 * elementary_charge);
+    atom2.set_qmCharge(0.45 * elementary_charge);
     atom2.setForceToZero();
 
     const auto coulomb =
@@ -1210,7 +1210,7 @@ namespace
 
         for (const auto &molecule : simulationBox.get_molecules())
         {
-            for (const auto &atom : molecule.getAtoms())
+            for (const auto &atom : molecule.get_atoms())
             {
                 forces.push_back(atom->getForce());
             }
@@ -1420,21 +1420,21 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
     );
 
     molsys::Molecule mol1;
-    mol1.setMoltype(MolType{1});
+    mol1.set_moltype(MolType{1});
     molsys::Molecule mol2;
-    mol2.setMoltype(MolType{2});
+    mol2.set_moltype(MolType{2});
 
     molsys::Atom atom1;
     atom1.setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    atom1.setPartialCharge(-0.8 * elementary_charge);
-    atom1.setQMCharge(-0.9 * elementary_charge);
+    atom1.set_partialCharge(-0.8 * elementary_charge);
+    atom1.set_qmCharge(-0.9 * elementary_charge);
     atom1.setAtomType(AtomType{0});
     atom1.setInternalGlobalVDWType(VdwType{0});
     atom1.setForceToZero();
 
     molsys::Atom atom2;
     atom2.setPosition(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
-    atom2.setPartialCharge(0.4 * elementary_charge);
+    atom2.set_partialCharge(0.4 * elementary_charge);
     atom2.setAtomType(AtomType{0});
     atom2.setInternalGlobalVDWType(VdwType{0});
     atom2.setForceToZero();
@@ -1827,8 +1827,8 @@ TEST(SimulationBoxViews, ConstAndMutableWaterViewsFilterCorrectly)
     EXPECT_EQ(water, 1);
     EXPECT_EQ(
         simBox.get_molecules(MoleculeIndex{0})
-            .getAtom(MolecularAtomIndex{0})
-            .getAtomicNumber(),
+            .get_atoms(MolecularAtomIndex{0})
+            ->getAtomicNumber(),
         AtomNumber{8}
     );
 }

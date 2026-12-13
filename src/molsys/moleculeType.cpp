@@ -134,7 +134,7 @@ namespace molsys
      *
      * @param name
      */
-    void MoleculeType::setName(const std::string_view &name) { _name = name; }
+    void MoleculeType::set_name(const std::string_view &name) { _name = name; }
 
     /**
      * @brief sets the number of atoms in the molecule
@@ -145,13 +145,6 @@ namespace molsys
     {
         _numberOfAtoms = numberOfAtoms;
     }
-
-    /**
-     * @brief sets the moltype of the molecule
-     *
-     * @param moltype
-     */
-    void MoleculeType::setMoltype(MolType moltype) { _moltype = moltype; }
 
     /**
      * @brief sets the charge of the molecule
@@ -181,7 +174,7 @@ namespace molsys
      * @param index
      * @param partialCharge
      */
-    void MoleculeType::setPartialCharge(
+    void MoleculeType::set_partialCharge(
         MolecularAtomIndex index,
         const Charge      &partialCharge
     )
@@ -221,13 +214,6 @@ namespace molsys
             "Number of atoms is not set for this molecule."
         );
     }
-
-    /**
-     * @brief get the moltype of the molecule
-     *
-     * @return MolType
-     */
-    MolType MoleculeType::getMoltype() const { return _moltype; }
 
     /**
      * @brief get the external atom type of an atom

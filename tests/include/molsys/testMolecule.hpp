@@ -63,9 +63,9 @@ inline void TestMolecule::SetUp()
     _atom2->setForce(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
     _atom3->setForce(linalg::Vec3D(0.0, 1.0, 0.0) * kcal_per_mol / angstrom);
 
-    _atom1->setMass(1.0 * g_per_mol);
-    _atom2->setMass(2.0 * g_per_mol);
-    _atom3->setMass(3.0 * g_per_mol);
+    _atom1->set_mass(1.0 * g_per_mol);
+    _atom2->set_mass(2.0 * g_per_mol);
+    _atom3->set_mass(3.0 * g_per_mol);
 
     _molecule->addAtom(_atom1);
     _molecule->addAtom(_atom2);

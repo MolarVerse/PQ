@@ -89,7 +89,7 @@ namespace
         auto buildMoleculeType = [](MolType molType, const Charge &charge)
         {
             molsys::MoleculeType molType_;
-            molType_.setMoltype(molType);
+            molType_.set_moltype(molType);
             molType_.setNumberOfAtoms(1);
             molType_.addExternalAtomType(ExtAtomType{molType.get()});
             molType_.addExternalToInternalAtomTypeElement(
@@ -114,7 +114,7 @@ namespace
             atom->setPosition(placement.position);
             atom->setAtomType(AtomType{0});
             atom->setExternalAtomType(ExtAtomType{placement.molType.get()});
-            atom->setPartialCharge(
+            atom->set_partialCharge(
                 placement.molType == MolType{1} ? 0.5 * elementary_charge
                                                 : -0.3 * elementary_charge
             );
@@ -122,7 +122,7 @@ namespace
             atom->setForceToZero();
 
             molsys::Molecule molecule;
-            molecule.setMoltype(placement.molType);
+            molecule.set_moltype(placement.molType);
             molecule.addAtom(atom);
 
             simBox.addMolecule(molecule);

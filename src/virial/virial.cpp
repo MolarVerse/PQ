@@ -130,9 +130,9 @@ namespace virial
 
         for (const auto &molecule : simulationBox.get_molecules())
         {
-            const auto &centerOfMass = molecule.getCenterOfMass();
+            const auto &centerOfMass = molecule.get_centerOfMass();
 
-            for (const auto &atom : molecule.getAtoms())
+            for (const auto &atom : molecule.get_atoms())
             {
                 const auto forcexyz = atom->getForce();
                 const auto xyz      = atom->getPosition();

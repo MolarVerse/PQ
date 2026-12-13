@@ -84,7 +84,7 @@ TEST_F(TestAngleForceField, calculateEnergyAndForces)
 
     auto molecule = molsys::Molecule();
 
-    molecule.setMoltype(MolType{0});
+    molecule.set_moltype(MolType{0});
 
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
@@ -106,9 +106,9 @@ TEST_F(TestAngleForceField, calculateEnergyAndForces)
     atom2->setAtomType(AtomType{1});
     atom3->setAtomType(AtomType{1});
 
-    atom1->setPartialCharge(1.0 * elementary_charge);
-    atom2->setPartialCharge(-0.5 * elementary_charge);
-    atom3->setPartialCharge(-0.5 * elementary_charge);
+    atom1->set_partialCharge(1.0 * elementary_charge);
+    atom2->set_partialCharge(-0.5 * elementary_charge);
+    atom3->set_partialCharge(-0.5 * elementary_charge);
 
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
@@ -356,7 +356,7 @@ TEST_F(TestAngleForceField, collinearAngleProducesFiniteForces)
     auto coulombPotential = pot::CoulombShiftedPotential(potentialSettings);
 
     auto molecule = molsys::Molecule();
-    molecule.setMoltype(MolType{0});
+    molecule.set_moltype(MolType{0});
 
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();

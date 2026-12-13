@@ -68,14 +68,14 @@ int main()
     };
 
     auto moleculeType = molsys::MoleculeType();
-    moleculeType.setMoltype(MolType{1});
-    moleculeType.setName("water");
+    moleculeType.set_moltype(MolType{1});
+    moleculeType.set_name("water");
     moleculeType.setNumberOfAtoms(3);
 
     auto refAtoms = std::vector<molsys::Atom>(3);
     for (std::size_t i = 0; i < 3; ++i)
     {
-        refAtoms.at(i).setName(names.at(i));
+        refAtoms.at(i).set_name(names.at(i));
         refAtoms.at(i).setPosition(refPos.at(i));
     }
 
@@ -106,12 +106,12 @@ int main()
         };
 
         auto water = molsys::Molecule();
-        water.setMoltype(MolType{1});
+        water.set_moltype(MolType{1});
 
         for (std::size_t i = 0; i < 3; ++i)
         {
             auto atom = std::make_shared<molsys::Atom>();
-            atom->setName(names.at(i));
+            atom->set_name(names.at(i));
             atom->initMass();
             atom->setPosition(origin * angstrom + refPos.at(i));
             atom->setPositionOld(origin * angstrom + refPos.at(i));
@@ -133,10 +133,10 @@ int main()
         // without this the geometry is satisfied after the first call
         for (auto &molecule : box.get_molecules())
         {
-            auto &atom  = molecule.getAtom(MolecularAtomIndex{1});
-            auto  pos   = atom.getPosition();
+            auto &atom  = molecule.get_atoms(MolecularAtomIndex{1});
+            auto  pos   = atom->getPosition();
             pos[0]     += (i % 2 == 0) ? 0.02 * angstrom : -0.02 * angstrom;
-            atom.setPosition(pos);
+            atom->setPosition(pos);
         }
 
         mShake.applyMShake(box, 100, 1.0e-8, timeStep);

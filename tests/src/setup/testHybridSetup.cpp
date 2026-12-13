@@ -51,7 +51,7 @@ namespace
         );
 
         molsys::Molecule molecule;
-        molecule.setMoltype(molType);
+        molecule.set_moltype(molType);
         molecule.addAtom(atom);
 
         engine.get_simulationBox().addAtom(atom);
@@ -136,13 +136,13 @@ TEST_F(TestSetup, setupHybridConfiguresExplicitLists)
     EXPECT_NO_THROW(setup::HybridSetup{*_engine}.setup());
     EXPECT_TRUE(_engine->get_simulationBox()
                     .get_molecules(MoleculeIndex{0})
-                    .isForcedCore());
+                    .get_isForcedCore());
     EXPECT_TRUE(_engine->get_simulationBox()
                     .get_molecules(MoleculeIndex{1})
-                    .isForcedLayer());
+                    .get_isForcedLayer());
     EXPECT_TRUE(_engine->get_simulationBox()
                     .get_molecules(MoleculeIndex{2})
-                    .isForcedOuter());
+                    .get_isForcedOuter());
 }
 
 TEST_F(TestSetup, hybridSetupRejectsUnsupportedQmMethods)

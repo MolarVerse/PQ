@@ -57,13 +57,13 @@ namespace waterModel
 
         for (auto& water : simulationBox.getWaterTypeMolecules())
         {
-            auto& oxygen    = water.getAtom(MolecularAtomIndex{0});
-            auto& hydrogen1 = water.getAtom(MolecularAtomIndex{1});
-            auto& hydrogen2 = water.getAtom(MolecularAtomIndex{2});
+            auto& oxygen    = water.get_atoms(MolecularAtomIndex{0});
+            auto& hydrogen1 = water.get_atoms(MolecularAtomIndex{1});
+            auto& hydrogen2 = water.get_atoms(MolecularAtomIndex{2});
 
-            const auto posO  = oxygen.getPosition();
-            const auto posH1 = hydrogen1.getPosition();
-            const auto posH2 = hydrogen2.getPosition();
+            const auto posO  = oxygen->getPosition();
+            const auto posH1 = hydrogen1->getPosition();
+            const auto posH2 = hydrogen2->getPosition();
 
             auto dOH1 = (posO - posH1);
             auto dOH2 = (posO - posH2);
@@ -117,9 +117,9 @@ namespace waterModel
             const auto forceOH2   = fOH2 * dOH2 / distOH2;
             const auto forceAngle = fAngle * dHH / distHH;
 
-            oxygen.addForce(-forceOH1 - forceOH2);
-            hydrogen1.addForce(forceOH1 - forceAngle);
-            hydrogen2.addForce(forceOH2 + forceAngle);
+            oxygen->addForce(-forceOH1 - forceOH2);
+            hydrogen1->addForce(forceOH1 - forceAngle);
+            hydrogen2->addForce(forceOH2 + forceAngle);
 
             using enum molsys::HybridZone;
             using enum SmoothingMethod;
@@ -127,7 +127,7 @@ namespace waterModel
             Quantity   smF       = 0.0;
             const auto smoothing = _getHybridSettings().get_smoothing();
 
-            if (smoothing == HOTSPOT && water.getHybridZone() == SMOOTHING)
+            if (smoothing == HOTSPOT && water.get_hybridZone() == SMOOTHING)
                 smF = water.getSmoothingFactor();
 
             physicalData.addVirial(-tensorProduct(dOH1, forceOH1) * (1 - smF));

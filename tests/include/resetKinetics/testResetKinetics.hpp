@@ -61,8 +61,8 @@
 
 //         atom1->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0));
 //         atom2->setVelocity(linalg::Vec3D(1.0, 2.0, 3.0));
-//         atom1->setMass(1.0);
-//         atom2->setMass(1.0);
+//         atom1->set_mass(1.0);
+//         atom2->set_mass(1.0);
 //         molecule1.addAtom(atom1);
 //         molecule1.addAtom(atom2);
 
@@ -72,7 +72,7 @@
 
 //         molecule2.setNumberOfAtoms(1);
 //         atom3->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0));
-//         atom3->setMass(1.0);
+//         atom3->set_mass(1.0);
 //         molecule2.addAtom(atom3);
 
 //         _simulationBox->addMolecule(molecule1);

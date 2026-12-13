@@ -81,7 +81,7 @@ namespace
             auto molecule = molsys::Molecule();
             auto atom     = std::make_shared<molsys::Atom>();
 
-            atom->setMass(
+            atom->set_mass(
                 (1.0 + (static_cast<double>(index % 4) * 5.0)) * g_per_mol
             );
             const auto value = static_cast<double>(index);

@@ -59,7 +59,7 @@ namespace
         {
             const auto x    = static_cast<double>(i);
             auto       atom = std::make_shared<molsys::Atom>();
-            atom->setName(names.at(i));
+            atom->set_name(names.at(i));
             atom->setPosition(
                 {(x + 1.0) * angstrom, 2.0 * angstrom, 3.0 * angstrom}
             );
@@ -73,7 +73,7 @@ namespace
                  0.0 * kcal_per_mol / angstrom,
                  -x * kcal_per_mol / angstrom}
             );
-            atom->setPartialCharge(0.5 * x * elementary_charge);
+            atom->set_partialCharge(0.5 * x * elementary_charge);
             molecule.addAtom(atom);
             simulationBox.addAtom(atom);
         }

@@ -24,6 +24,7 @@
 #define MOLSYS__MOLECULE_TYPE_HPP
 
 #include <map>
+#include <mstd/utils/members.hpp>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -80,25 +81,25 @@ namespace molsys
          * standard setter methods *
          ***************************/
 
-        void setName(const std::string_view &name);
+        void set_name(const std::string_view &name);
 
         void setNumberOfAtoms(size_t numberOfAtoms);
-        void setMoltype(MolType moltype);
 
         void setCharge(int charge);
         void setQMReferenceEnergy(const EnergyPerMol &qmReferenceEnergy);
-        void setPartialCharge(
+        void set_partialCharge(
             MolecularAtomIndex index,
             const Charge      &partialCharge
         );
         void setPartialCharges(const std::vector<Charge> &partialCharges);
+
+        CONST_GETTER_SETTER(_moltype);
 
         /***************************
          * standard getter methods *
          ***************************/
 
         [[nodiscard]] size_t      getNumberOfAtoms() const;
-        [[nodiscard]] MolType     getMoltype() const;
         [[nodiscard]] ExtAtomType getExternalAtomType(
             MolecularAtomIndex index
         ) const;

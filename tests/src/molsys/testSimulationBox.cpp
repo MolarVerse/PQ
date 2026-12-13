@@ -99,11 +99,11 @@ TEST_F(TestSimulationBox, centerOfMassOfMolecules)
     auto molecules = _simulationBox->get_molecules();
 
     EXPECT_EQ(
-        molecules[0].getCenterOfMass(),
+        molecules[0].get_centerOfMass(),
         linalg::Vec3D(1 / 3.0, 0.5, 0.0) * angstrom
     );
     EXPECT_EQ(
-        molecules[1].getCenterOfMass(),
+        molecules[1].get_centerOfMass(),
         linalg::Vec3D(2 / 3.0, 0.0, 0.0) * angstrom
     );
 }
@@ -115,7 +115,7 @@ TEST_F(TestSimulationBox, centerOfMassOfMolecules)
 TEST_F(TestSimulationBox, findMolecule)
 {
     auto molecule = _simulationBox->findMolecule(MolType{1});
-    EXPECT_EQ(molecule.value().getMoltype(), MolType{1});
+    EXPECT_EQ(molecule.value().get_moltype(), MolType{1});
 
     molecule = _simulationBox->findMolecule(MolType{3});
     EXPECT_EQ(molecule, std::nullopt);
@@ -128,7 +128,7 @@ TEST_F(TestSimulationBox, findMolecule)
 TEST_F(TestSimulationBox, findMoleculeType)
 {
     const auto molecule = _simulationBox->findMoleculeType(MolType{1});
-    EXPECT_EQ(molecule.getMoltype(), MolType{1});
+    EXPECT_EQ(molecule.get_moltype(), MolType{1});
 
     EXPECT_THROW_MSG(
         [[maybe_unused]] auto &dummy =
@@ -182,7 +182,7 @@ TEST(TestSimulationBoxAtomIndexLookup, sameResultAsTheWalk)
     for (const size_t nAtoms : {2UL, 0UL, 3UL, 1UL})
     {
         molsys::Molecule molecule;
-        molecule.setMoltype(MolType{1});
+        molecule.set_moltype(MolType{1});
 
         for (size_t i = 0; i < nAtoms; ++i)
             molecule.addAtom(std::make_shared<molsys::Atom>());
@@ -232,7 +232,7 @@ TEST(TestSimulationBoxAtomIndexLookup, sameResultAsTheWalkForManyMolecules)
         const size_t nAtoms = ((molIndex * 7) + (molIndex / 3)) % 6;
 
         molsys::Molecule molecule;
-        molecule.setMoltype(MolType{1});
+        molecule.set_moltype(MolType{1});
 
         for (size_t i = 0; i < nAtoms; ++i)
             molecule.addAtom(std::make_shared<molsys::Atom>());
@@ -275,7 +275,7 @@ TEST(TestSimulationBoxAtomIndexLookup, sameErrors)
     for (const size_t nAtoms : {3UL, 2UL})
     {
         molsys::Molecule molecule;
-        molecule.setMoltype(MolType{1});
+        molecule.set_moltype(MolType{1});
 
         for (size_t i = 0; i < nAtoms; ++i)
             molecule.addAtom(std::make_shared<molsys::Atom>());
@@ -310,7 +310,7 @@ TEST(TestSimulationBoxAtomIndexLookup, staleOrClearedTableIsIgnored)
     const auto addMolecule = [&box](size_t nAtoms)
     {
         molsys::Molecule molecule;
-        molecule.setMoltype(MolType{1});
+        molecule.set_moltype(MolType{1});
 
         for (size_t i = 0; i < nAtoms; ++i)
             molecule.addAtom(std::make_shared<molsys::Atom>());
@@ -347,9 +347,9 @@ TEST_F(TestSimulationBox, findNecessaryMoleculeTypes)
     auto molecule2     = molsys::Molecule();
     auto molecule3     = molsys::Molecule();
 
-    molecule1.setMoltype(MolType{1});
-    molecule2.setMoltype(MolType{2});
-    molecule3.setMoltype(MolType{3});
+    molecule1.set_moltype(MolType{1});
+    molecule2.set_moltype(MolType{2});
+    molecule3.set_moltype(MolType{3});
 
     simulationBox.addMolecule(molecule1);
     simulationBox.addMolecule(molecule2);
@@ -367,9 +367,9 @@ TEST_F(TestSimulationBox, findNecessaryMoleculeTypes)
 
     auto necessaryMoleculeTypes = simulationBox.findNecessaryMoleculeTypes();
     EXPECT_EQ(necessaryMoleculeTypes.size(), 3);
-    EXPECT_EQ(necessaryMoleculeTypes[0].getMoltype(), MolType{1});
-    EXPECT_EQ(necessaryMoleculeTypes[1].getMoltype(), MolType{2});
-    EXPECT_EQ(necessaryMoleculeTypes[2].getMoltype(), MolType{3});
+    EXPECT_EQ(necessaryMoleculeTypes[0].get_moltype(), MolType{1});
+    EXPECT_EQ(necessaryMoleculeTypes[1].get_moltype(), MolType{2});
+    EXPECT_EQ(necessaryMoleculeTypes[2].get_moltype(), MolType{3});
 }
 
 /**
@@ -479,8 +479,8 @@ TEST_F(TestSimulationBox, setupExternalToInternalGlobalVdwTypesMap)
  */
 TEST_F(TestSimulationBox, moleculeTypeExists)
 {
-    _simulationBox->get_moleculeTypes(MolTypeIndex{0}).setMoltype(MolType{1});
-    _simulationBox->get_moleculeTypes(MolTypeIndex{1}).setMoltype(MolType{2});
+    _simulationBox->get_moleculeTypes(MolTypeIndex{0}).set_moltype(MolType{1});
+    _simulationBox->get_moleculeTypes(MolTypeIndex{1}).set_moltype(MolType{2});
 
     EXPECT_TRUE(_simulationBox->moleculeTypeExists(MolType{1}));
     EXPECT_FALSE(_simulationBox->moleculeTypeExists(MolType{3}));
@@ -494,8 +494,8 @@ TEST_F(TestSimulationBox, moleculeTypeExists)
  */
 TEST_F(TestSimulationBox, findMoleculeTypeByString)
 {
-    _simulationBox->get_moleculeTypes(MolTypeIndex{0}).setName("mol1");
-    _simulationBox->get_moleculeTypes(MolTypeIndex{1}).setName("mol2");
+    _simulationBox->get_moleculeTypes(MolTypeIndex{0}).set_name("mol1");
+    _simulationBox->get_moleculeTypes(MolTypeIndex{1}).set_name("mol2");
 
     EXPECT_EQ(
         _simulationBox->findMoleculeTypeByString("mol1").value(),
@@ -709,7 +709,9 @@ TEST_F(TestSimulationBox, copyOwnsIndependentAtoms)
         &_simulationBox->get_atoms(GlobalAtomIndex{0})
     );
     EXPECT_EQ(
-        &copied.get_molecules(MoleculeIndex{0}).getAtom(MolecularAtomIndex{0}),
+        copied.get_molecules(MoleculeIndex{0})
+            .get_atoms(MolecularAtomIndex{0})
+            .get(),
         &copied.get_atoms(GlobalAtomIndex{0})
     );
 
@@ -721,7 +723,8 @@ TEST_F(TestSimulationBox, copyOwnsIndependentAtoms)
 TEST_F(TestSimulationBox, validatesHybridIndexLists)
 {
     _simulationBox->setupForcedOuterMolecules({0});
-    EXPECT_TRUE(_simulationBox->get_molecules(MoleculeIndex{0}).isForcedOuter()
+    EXPECT_TRUE(
+        _simulationBox->get_molecules(MoleculeIndex{0}).get_isForcedOuter()
     );
     EXPECT_THROW_MSG(
         _simulationBox->setupForcedCoreMolecules({0}),
@@ -731,7 +734,9 @@ TEST_F(TestSimulationBox, validatesHybridIndexLists)
     );
 
     _simulationBox->setupForcedCoreMolecules({1});
-    EXPECT_TRUE(_simulationBox->get_molecules(MoleculeIndex{1}).isForcedCore());
+    EXPECT_TRUE(
+        _simulationBox->get_molecules(MoleculeIndex{1}).get_isForcedCore()
+    );
     EXPECT_THROW_MSG(
         _simulationBox->setupForcedOuterMolecules({1}),
         exc::UserInputException,
@@ -761,9 +766,9 @@ TEST_F(TestSimulationBox, validatesForcedLayerList)
     simBox.setupForcedLayerMolecules({1});
     simBox.setupForcedOuterMolecules({2});
 
-    EXPECT_TRUE(simBox.get_molecules(MoleculeIndex{0}).isForcedCore());
-    EXPECT_TRUE(simBox.get_molecules(MoleculeIndex{1}).isForcedLayer());
-    EXPECT_TRUE(simBox.get_molecules(MoleculeIndex{2}).isForcedOuter());
+    EXPECT_TRUE(simBox.get_molecules(MoleculeIndex{0}).get_isForcedCore());
+    EXPECT_TRUE(simBox.get_molecules(MoleculeIndex{1}).get_isForcedLayer());
+    EXPECT_TRUE(simBox.get_molecules(MoleculeIndex{2}).get_isForcedOuter());
 
     EXPECT_THROW_MSG(
         simBox.setupForcedLayerMolecules({-1}),
@@ -827,13 +832,13 @@ TEST_F(TestSimulationBox, assignsInternalVdwTypesToAtoms)
 
     auto &moleculeResult = simBox.get_molecules(MoleculeIndex{0});
     EXPECT_EQ(
-        moleculeResult.getAtom(MolecularAtomIndex{0})
-            .getInternalGlobalVDWType(),
+        moleculeResult.get_atoms(MolecularAtomIndex{0})
+            ->getInternalGlobalVDWType(),
         VdwType{0}
     );
     EXPECT_EQ(
-        moleculeResult.getAtom(MolecularAtomIndex{1})
-            .getInternalGlobalVDWType(),
+        moleculeResult.get_atoms(MolecularAtomIndex{1})
+            ->getInternalGlobalVDWType(),
         VdwType{1}
     );
 }
@@ -862,7 +867,7 @@ TEST_F(TestSimulationBox, forceMetricsAndAtomStateUpdates)
              value * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom}
         );
-        atom->setQMCharge(value * elementary_charge);
+        atom->set_qmCharge(value * elementary_charge);
     }
 
     _simulationBox->updateOldVelocities();
@@ -916,8 +921,8 @@ TEST_F(TestSimulationBox, forceMetricsAndAtomStateUpdates)
 
 TEST_F(TestSimulationBox, activeChargeAndEmptyForceRemoval)
 {
-    _simulationBox->get_molecules(MoleculeIndex{0}).setCharge(2);
-    _simulationBox->get_molecules(MoleculeIndex{1}).setCharge(-1);
+    _simulationBox->get_molecules(MoleculeIndex{0}).set_charge(2);
+    _simulationBox->get_molecules(MoleculeIndex{1}).set_charge(-1);
     _simulationBox->get_molecules(MoleculeIndex{1}).deactivateMolecule();
     EXPECT_EQ(_simulationBox->calcActiveMolCharge(), 2);
 

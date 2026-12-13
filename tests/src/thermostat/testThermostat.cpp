@@ -603,7 +603,7 @@ namespace
             auto molecule = molsys::Molecule();
             auto atom     = std::make_shared<molsys::Atom>();
 
-            atom->setMass(12.0 * g_per_mol);
+            atom->set_mass(12.0 * g_per_mol);
             atom->setVelocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
             molecule.addAtom(atom);
 

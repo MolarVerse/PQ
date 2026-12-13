@@ -160,11 +160,11 @@ namespace QM
 
         for (const auto &mol : simulationBox.getInactiveMolecules())
         {
-            const auto zone = mol.getHybridZone();
+            const auto zone = mol.get_hybridZone();
 
             if (zone == SMOOTHING || zone == POINT_CHARGE)
             {
-                for (const auto &atom : mol.getAtoms())
+                for (const auto &atom : mol.get_atoms())
                 {
                     pcFile << std::format(
                         "{:16.12f}\t{:16.12f}\t{:16.12f}\t{:16.12f}\n",

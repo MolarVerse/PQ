@@ -101,15 +101,15 @@ namespace waterModel
             for (size_t mol_i = 0; mol_i < nMols; ++mol_i)
             {
                 auto *molecule_i = cell_i.getMolecule(mol_i);
-                if (molecule_i->getMoltype() != waterType ||
-                    !molecule_i->isActive())
+                if (molecule_i->get_moltype() != waterType ||
+                    !molecule_i->get_isActive())
                     continue;
 
                 for (size_t mol_j = 0; mol_j < mol_i; ++mol_j)
                 {
                     auto *molecule_j = cell_i.getMolecule(mol_j);
-                    if (molecule_j->getMoltype() != waterType ||
-                        !molecule_j->isActive())
+                    if (molecule_j->get_moltype() != waterType ||
+                        !molecule_j->get_isActive())
                         continue;
 
                     for (auto *atom_i : cell_i.getAtoms(mol_i))
@@ -144,8 +144,8 @@ namespace waterModel
                 for (size_t mol_i = 0; mol_i < nMolsInCell_i; ++mol_i)
                 {
                     auto *molecule_i = cell_i.getMolecule(mol_i);
-                    if (molecule_i->getMoltype() != waterType ||
-                        !molecule_i->isActive())
+                    if (molecule_i->get_moltype() != waterType ||
+                        !molecule_i->get_isActive())
                         continue;
 
                     for (auto *atom_i : cell_i.getAtoms(mol_i))
@@ -155,8 +155,8 @@ namespace waterModel
                         for (size_t mol_j = 0; mol_j < nMolsInCell_j; ++mol_j)
                         {
                             auto *molecule_j = cell_j->getMolecule(mol_j);
-                            if (molecule_j->getMoltype() != waterType ||
-                                !molecule_j->isActive())
+                            if (molecule_j->get_moltype() != waterType ||
+                                !molecule_j->get_isActive())
                                 continue;
 
                             if (molecule_i == molecule_j)

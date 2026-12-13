@@ -258,7 +258,7 @@ namespace out
         {
             for (const auto &molecule : beads[i].get_molecules())
             {
-                for (const auto &atom : molecule.getAtoms())
+                for (const auto &atom : molecule.get_atoms())
                 {
                     const auto charge =
                         atom->getQMCharge().value_or(atom->getPartialCharge());

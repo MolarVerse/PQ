@@ -754,7 +754,7 @@ namespace input::guffdat
                     utilities::sign(moleculeType->getPartialCharge(j));
                 const auto partialCharge = prefactorSqrt * prefactorSign;
 
-                moleculeType->setPartialCharge(j, partialCharge);
+                moleculeType->set_partialCharge(j, partialCharge);
             }
         }
     }
@@ -802,8 +802,8 @@ namespace input::guffdat
                     continue;
 
                 if (bothMoltypesAreWaterType(
-                        moleculeType1.getMoltype(),
-                        moleculeType2Optional.value().getMoltype(),
+                        moleculeType1.get_moltype(),
+                        moleculeType2Optional.value().get_moltype(),
                         simulationBox,
                         isInterWaterModelSet
                     ))
@@ -880,8 +880,8 @@ namespace input::guffdat
             for (const auto &moleculeType2 : necessaryMoleculeTypes)
             {
                 if (bothMoltypesAreWaterType(
-                        moleculeType1.getMoltype(),
-                        moleculeType2.getMoltype(),
+                        moleculeType1.get_moltype(),
+                        moleculeType2.get_moltype(),
                         simulationBox,
                         isInterWaterModelSet
                     ))
@@ -898,8 +898,8 @@ namespace input::guffdat
                          ++atomIndex2)
                     {
                         if (!_isGuffPairSet
-                                [moleculeType1.getMoltype().get() - 1]
-                                [moleculeType2.getMoltype().get() - 1]
+                                [moleculeType1.get_moltype().get() - 1]
+                                [moleculeType2.get_moltype().get() - 1]
                                 [moleculeType1.getAtomType(atomIndex1).get()]
                                 [moleculeType2.getAtomType(atomIndex2).get()])
                         {
@@ -910,8 +910,8 @@ namespace input::guffdat
                                     "and "
                                     "atom types {} and "
                                     "the {}",
-                                    moleculeType1.getMoltype().toString(),
-                                    moleculeType2.getMoltype().toString(),
+                                    moleculeType1.get_moltype().toString(),
+                                    moleculeType2.get_moltype().toString(),
                                     moleculeType1
                                         .getExternalAtomType(atomIndex1)
                                         .toString(),

@@ -122,15 +122,15 @@ TEST_F(TestSetup, setAtomTypes)
     EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{1}), AtomType{1});
     EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{2}), AtomType{2});
     EXPECT_EQ(
-        molecule2.getAtom(MolecularAtomIndex{0}).getExternalAtomType(),
+        molecule2.get_atoms(MolecularAtomIndex{0})->getExternalAtomType(),
         ExtAtomType{0}
     );
     EXPECT_EQ(
-        molecule2.getAtom(MolecularAtomIndex{1}).getExternalAtomType(),
+        molecule2.get_atoms(MolecularAtomIndex{1})->getExternalAtomType(),
         ExtAtomType{1}
     );
     EXPECT_EQ(
-        molecule2.getAtom(MolecularAtomIndex{2}).getExternalAtomType(),
+        molecule2.get_atoms(MolecularAtomIndex{2})->getExternalAtomType(),
         ExtAtomType{2}
     );
 }
@@ -215,9 +215,9 @@ TEST_F(TestSetup, testSetAtomMasses)
     const auto         atom1 = std::make_shared<::molsys::Atom>();
     const auto         atom2 = std::make_shared<::molsys::Atom>();
     const auto         atom3 = std::make_shared<::molsys::Atom>();
-    atom1->setName("C");
-    atom2->setName("H");
-    atom3->setName("O");
+    atom1->set_name("C");
+    atom2->set_name("H");
+    atom3->set_name("O");
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
     molecule.addAtom(atom3);
@@ -252,9 +252,9 @@ TEST_F(TestSetup, testSetAtomMassesThrowsError)
     const auto         atom1 = std::make_shared<::molsys::Atom>();
     const auto         atom2 = std::make_shared<::molsys::Atom>();
     const auto         atom3 = std::make_shared<::molsys::Atom>();
-    atom1->setName("C");
-    atom2->setName("H");
-    atom3->setName("L");
+    atom1->set_name("C");
+    atom2->set_name("H");
+    atom3->set_name("L");
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
     molecule.addAtom(atom3);
@@ -274,9 +274,9 @@ TEST_F(TestSetup, testSetAtomicNumbers)
     const auto         atom1 = std::make_shared<::molsys::Atom>();
     const auto         atom2 = std::make_shared<::molsys::Atom>();
     const auto         atom3 = std::make_shared<::molsys::Atom>();
-    atom1->setName("C");
-    atom2->setName("H");
-    atom3->setName("O");
+    atom1->set_name("C");
+    atom2->set_name("H");
+    atom3->set_name("O");
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
     molecule.addAtom(atom3);
@@ -308,9 +308,9 @@ TEST_F(TestSetup, testSetAtomicNumbersThrowsError)
     const auto         atom1 = std::make_shared<::molsys::Atom>();
     const auto         atom2 = std::make_shared<::molsys::Atom>();
     const auto         atom3 = std::make_shared<::molsys::Atom>();
-    atom1->setName("C");
-    atom2->setName("H");
-    atom3->setName("L");
+    atom1->set_name("C");
+    atom2->set_name("H");
+    atom3->set_name("L");
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
     molecule.addAtom(atom3);
@@ -330,9 +330,9 @@ TEST_F(TestSetup, testSetMolMass)
     const auto         atom1 = std::make_shared<::molsys::Atom>();
     const auto         atom2 = std::make_shared<::molsys::Atom>();
     const auto         atom3 = std::make_shared<::molsys::Atom>();
-    atom1->setName("C");
-    atom2->setName("H");
-    atom3->setName("O");
+    atom1->set_name("C");
+    atom2->set_name("H");
+    atom3->set_name("O");
     molecule1.addAtom(atom1);
     molecule1.addAtom(atom2);
     molecule1.addAtom(atom3);
@@ -340,8 +340,8 @@ TEST_F(TestSetup, testSetMolMass)
     ::molsys::Molecule molecule2{MolType{2}};
     const auto         atom4 = std::make_shared<::molsys::Atom>();
     const auto         atom5 = std::make_shared<::molsys::Atom>();
-    atom4->setName("H");
-    atom5->setName("H");
+    atom4->set_name("H");
+    atom5->set_name("H");
     molecule2.addAtom(atom4);
     molecule2.addAtom(atom5);
 
@@ -365,9 +365,9 @@ TEST_F(TestSetup, testSetTotalCharge)
     const auto         atom1 = std::make_shared<::molsys::Atom>();
     const auto         atom2 = std::make_shared<::molsys::Atom>();
     const auto         atom3 = std::make_shared<::molsys::Atom>();
-    atom1->setName("C");
-    atom2->setName("H");
-    atom3->setName("O");
+    atom1->set_name("C");
+    atom2->set_name("H");
+    atom3->set_name("O");
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
     molecule.addAtom(atom3);
@@ -539,9 +539,9 @@ TEST_F(TestSetup, testFullSetup)
     const auto         atom1 = std::make_shared<::molsys::Atom>();
     const auto         atom2 = std::make_shared<::molsys::Atom>();
     const auto         atom3 = std::make_shared<::molsys::Atom>();
-    atom1->setName("C");
-    atom2->setName("H");
-    atom3->setName("O");
+    atom1->set_name("C");
+    atom2->set_name("H");
+    atom3->set_name("O");
     molecule1.addAtom(atom1);
     molecule1.addAtom(atom2);
     molecule1.addAtom(atom3);
@@ -555,8 +555,8 @@ TEST_F(TestSetup, testFullSetup)
     ::molsys::Molecule molecule2{MolType{2}};
     const auto         atom4 = std::make_shared<::molsys::Atom>();
     const auto         atom5 = std::make_shared<::molsys::Atom>();
-    atom4->setName("H");
-    atom5->setName("H");
+    atom4->set_name("H");
+    atom5->set_name("H");
     molecule2.addAtom(atom4);
     molecule2.addAtom(atom5);
 

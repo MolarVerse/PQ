@@ -98,7 +98,7 @@ namespace benchSetup
     inline molsys::Molecule makeMolecule(const MoleculeParams& params)
     {
         auto molecule = molsys::Molecule();
-        molecule.setMoltype(MolType{1});
+        molecule.set_moltype(MolType{1});
 
         for (std::size_t i = 0; i < params.nAtoms; ++i)
         {
@@ -123,10 +123,10 @@ namespace benchSetup
                 linalg::Vec3D{0.1, -0.2, 0.05} * kcal_per_mol / angstrom
             );
             atom->setShiftForce(ShiftForce3D::zero());
-            atom->setMass(12.0 * g_per_mol);
+            atom->set_mass(12.0 * g_per_mol);
             atom->setAtomType(AtomType{i % 2});
             atom->setInternalGlobalVDWType(VdwType{i % 2});
-            atom->setPartialCharge(
+            atom->set_partialCharge(
                 (i % 2 == 0) ? 0.4 * elementary_charge
                              : -0.4 * elementary_charge
             );
@@ -190,8 +190,7 @@ namespace benchSetup
             );
 
             for (std::size_t i = 0; i < params.nAtomsPerMol; ++i)
-                box.addAtom(molecule.getAtoms()[i]
-                );   // share the atom pointers
+                box.addAtom(molecule.get_atoms()[i]);
 
             box.addMolecule(molecule);
         }

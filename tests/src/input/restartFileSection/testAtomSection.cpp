@@ -28,7 +28,6 @@
 #include <string>
 #include <vector>
 
-#include "atom.hpp"
 #include "atomSection.hpp"
 #include "engine.hpp"
 #include "exceptions.hpp"
@@ -215,7 +214,7 @@ TEST_F(TestAtomSection, testProcess)
     EXPECT_EQ(_engine->get_simulationBox().get_molecules().size(), 3);
 
     EXPECT_EQ(
-        _engine->get_simulationBox().get_molecules()[0].getMoltype(),
+        _engine->get_simulationBox().get_molecules()[0].get_moltype(),
         MolType{1}
     );
     EXPECT_EQ(
@@ -224,7 +223,7 @@ TEST_F(TestAtomSection, testProcess)
     );
 
     EXPECT_EQ(
-        _engine->get_simulationBox().get_molecules()[1].getMoltype(),
+        _engine->get_simulationBox().get_molecules()[1].get_moltype(),
         MolType{2}
     );
     EXPECT_EQ(
@@ -233,7 +232,7 @@ TEST_F(TestAtomSection, testProcess)
     );
 
     EXPECT_EQ(
-        _engine->get_simulationBox().get_molecules()[2].getMoltype(),
+        _engine->get_simulationBox().get_molecules()[2].get_moltype(),
         MolType{1}
     );
     EXPECT_EQ(
@@ -275,7 +274,7 @@ TEST_F(TestAtomSection, testProcessAtomLine)
     );
 
     ASSERT_EQ(
-        molecule.getAtom(MolecularAtomIndex{0}).getAtomTypeName(),
+        molecule.get_atoms(MolecularAtomIndex{0})->getAtomTypeName(),
         line[0]
     );
 }

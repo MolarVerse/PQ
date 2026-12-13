@@ -231,7 +231,7 @@ namespace input::mShake
 
             molsys::Atom atom{};
 
-            atom.setName(atomName);
+            atom.set_name(atomName);
             atom.addPosition({x, y, z});
 
             atomNames.push_back(atomName);
@@ -248,7 +248,7 @@ namespace input::mShake
                     "Molecule type {} has only one atom. M-Shake requires at "
                     "least "
                     "two atoms.",
-                    molType.getMoltype().toString()
+                    molType.get_moltype().toString()
                 )
             );
         }

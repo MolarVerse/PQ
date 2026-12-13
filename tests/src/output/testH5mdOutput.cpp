@@ -52,7 +52,7 @@ namespace
         for (const auto *name : {"O", "D", "dum"})
         {
             auto atom = std::make_shared<molsys::Atom>();
-            atom->setName(name);
+            atom->set_name(name);
             atom->setPosition({1.0 * angstrom, 2.0 * angstrom, 3.0 * angstrom});
             molecule.addAtom(atom);
             simulationBox.addAtom(atom);

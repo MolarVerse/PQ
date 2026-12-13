@@ -181,14 +181,14 @@ namespace benchQMRunner
             };
 
             molsys::Molecule molecule;
-            molecule.setMoltype(MolType{1});
+            molecule.set_moltype(MolType{1});
 
             for (std::size_t i = 0; i < 3; ++i)
             {
                 auto atom = std::make_shared<molsys::Atom>();
-                atom->setName(names.at(i));
+                atom->set_name(names.at(i));
                 atom->setPosition((origin + offset.at(i)) * angstrom);
-                atom->setPartialCharge(
+                atom->set_partialCharge(
                     (i == 0) ? -0.82 * elementary_charge
                              : 0.41 * elementary_charge
                 );
@@ -199,12 +199,12 @@ namespace benchQMRunner
             // the QM region is active, everything else is a point charge
             if (mol >= QM_MOLECULES)
             {
-                molecule.setHybridZone(molsys::HybridZone::POINT_CHARGE);
+                molecule.set_hybridZone(molsys::HybridZone::POINT_CHARGE);
                 molecule.deactivateMolecule();
             }
             else
             {
-                molecule.setHybridZone(molsys::HybridZone::CORE);
+                molecule.set_hybridZone(molsys::HybridZone::CORE);
             }
 
             simulationBox.addMolecule(molecule);

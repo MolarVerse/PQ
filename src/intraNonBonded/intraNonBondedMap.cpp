@@ -120,7 +120,7 @@ namespace intraNonBonded
             const PotentialSettings     &potentialSettings
         ) const
     {
-        if (!_molecule->isActive())
+        if (!_molecule->get_isActive())
             return {EnergyPerMol::zero(), EnergyPerMol::zero()};
 
         auto coulombEnergy    = EnergyPerMol::zero();
@@ -164,7 +164,7 @@ namespace intraNonBonded
             const auto globalVdwType2 =
                 _molecule->getInternalGlobalVDWType(atomIdx2);
 
-            const auto moltype = _molecule->getMoltype();
+            const auto moltype = _molecule->get_moltype();
 
             const std::tuple combinedIdx{
                 moltype,

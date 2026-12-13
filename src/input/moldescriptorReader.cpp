@@ -259,7 +259,7 @@ namespace input::molDescriptor
             ));
         }
 
-        molecule.setMoltype(
+        molecule.set_moltype(
             MolType{simulationBox.get_moleculeTypes().size() + 1}
         );
 

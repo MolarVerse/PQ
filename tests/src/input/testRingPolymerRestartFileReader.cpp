@@ -54,7 +54,7 @@ namespace
         for (size_t i = 0; i < 2; ++i)
         {
             auto atom = std::make_shared<molsys::Atom>();
-            atom->setName(namePrefix);
+            atom->set_name(namePrefix);
             molecule.addAtom(atom);
             box.addAtom(atom);
         }

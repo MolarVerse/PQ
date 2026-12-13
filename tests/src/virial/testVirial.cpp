@@ -215,8 +215,8 @@ TEST_F(TestVirial, calculateMolecularVirial)
     const auto position_mol2_atom1 =
         molecule1.getAtomPosition(MolecularAtomIndex{0});
 
-    const auto centerOfMass_mol1 = molecule0.getCenterOfMass();
-    const auto centerOfMass_mol2 = molecule1.getCenterOfMass();
+    const auto centerOfMass_mol1 = molecule0.get_centerOfMass();
+    const auto centerOfMass_mol2 = molecule1.get_centerOfMass();
 
     const auto virial =
         -force_mol1_atom1 * (position_mol1_atom1 - centerOfMass_mol1) -

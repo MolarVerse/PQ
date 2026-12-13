@@ -95,7 +95,7 @@ namespace benchWaterScaling
         simBox.set_waterType(WATER_TYPE);
 
         molsys::MoleculeType waterType;
-        waterType.setMoltype(WATER_TYPE);
+        waterType.set_moltype(WATER_TYPE);
         waterType.setNumberOfAtoms(3);
         simBox.addMoleculeType(waterType);
 
@@ -105,12 +105,12 @@ namespace benchWaterScaling
                                  AtomNumber       atomicNumber)
         {
             auto atom = std::make_shared<molsys::Atom>();
-            atom->setName(name);
+            atom->set_name(name);
             atom->setAtomicNumber(atomicNumber);
             atom->setPosition(pos);
             atom->setAtomType(AtomType{0});
             atom->setInternalGlobalVDWType(VdwType{0});
-            atom->setPartialCharge(charge * elementary_charge);
+            atom->set_partialCharge(charge * elementary_charge);
             atom->setForceToZero();
             return atom;
         };
@@ -128,7 +128,7 @@ namespace benchWaterScaling
                     };
 
                     molsys::Molecule molecule;
-                    molecule.setMoltype(WATER_TYPE);
+                    molecule.set_moltype(WATER_TYPE);
                     molecule.addAtom(makeAtom(
                         "O",
                         oxygen * angstrom,

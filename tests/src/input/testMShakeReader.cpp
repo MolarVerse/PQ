@@ -79,7 +79,7 @@ TEST_F(TestMShakeReader, testProcessCommentLine)
     _engine->get_simulationBox().addMoleculeType(molType);
 
     reader.processCommentLine(commentLine, mShakeReference);
-    EXPECT_EQ(mShakeReference.getMoleculeType().getMoltype(), MolType{1});
+    EXPECT_EQ(mShakeReference.getMoleculeType().get_moltype(), MolType{1});
 }
 
 TEST_F(TestMShakeReader, testProcessAtomLines)
@@ -214,8 +214,8 @@ TEST_F(TestMShakeReader, testReadMemberFunction)
     auto mShakeReferences = _engine->get_constraints().getMShakeReferences();
 
     EXPECT_EQ(mShakeReferences.size(), 2);
-    EXPECT_EQ(mShakeReferences[0].getMoleculeType().getMoltype(), MolType{1});
-    EXPECT_EQ(mShakeReferences[1].getMoleculeType().getMoltype(), MolType{2});
+    EXPECT_EQ(mShakeReferences[0].getMoleculeType().get_moltype(), MolType{1});
+    EXPECT_EQ(mShakeReferences[1].getMoleculeType().get_moltype(), MolType{2});
     EXPECT_EQ(mShakeReferences[0].getAtoms().size(), 3);
     EXPECT_EQ(mShakeReferences[1].getAtoms().size(), 2);
     EXPECT_EQ(mShakeReferences[0].getAtoms()[0].getName(), "H");
@@ -306,8 +306,8 @@ TEST_F(TestMShakeReader, testRead)
     auto mShakeReferences = _engine->get_constraints().getMShakeReferences();
 
     EXPECT_EQ(mShakeReferences.size(), 2);
-    EXPECT_EQ(mShakeReferences[0].getMoleculeType().getMoltype(), MolType{1});
-    EXPECT_EQ(mShakeReferences[1].getMoleculeType().getMoltype(), MolType{2});
+    EXPECT_EQ(mShakeReferences[0].getMoleculeType().get_moltype(), MolType{1});
+    EXPECT_EQ(mShakeReferences[1].getMoleculeType().get_moltype(), MolType{2});
     EXPECT_EQ(mShakeReferences[0].getAtoms().size(), 3);
     EXPECT_EQ(mShakeReferences[1].getAtoms().size(), 2);
     EXPECT_EQ(mShakeReferences[0].getAtoms()[0].getName(), "H");

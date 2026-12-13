@@ -62,7 +62,7 @@ namespace
         {
             auto       atom = std::make_shared<molsys::Atom>();
             const auto x    = static_cast<double>(i) + 1.0;
-            atom->setName(i == 0 ? "O" : "H");
+            atom->set_name(i == 0 ? "O" : "H");
             atom->setPosition(
                 {x * angstrom, 2.0 * x * angstrom, 3.0 * x * angstrom}
             );

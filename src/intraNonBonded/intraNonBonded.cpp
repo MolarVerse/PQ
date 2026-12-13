@@ -81,7 +81,7 @@ namespace intraNonBonded
     {
         auto fillSingleMap = [this](auto &molecule)
         {
-            const auto molType = molecule.getMoltype();
+            const auto molType = molecule.get_moltype();
 
             auto *intraNonBondedContainer =
                 findIntraNonBondedContainerByMolType(molType);

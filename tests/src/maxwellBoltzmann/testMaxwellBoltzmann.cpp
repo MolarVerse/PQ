@@ -66,7 +66,7 @@ namespace
             const auto scalar = 0.1 * std::sin(static_cast<double>(i));
 
             auto atom = std::make_shared<molsys::Atom>();
-            atom->setMass(masses[i % masses.size()]);
+            atom->set_mass(masses[i % masses.size()]);
             atom->setPosition(
                 linalg::Vec3D(
                     (1.5 * x) + scalar,

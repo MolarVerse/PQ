@@ -166,7 +166,7 @@ namespace input::restartFile
     {
         auto atom = std::make_shared<molsys::Atom>();
 
-        atom->setAtomTypeName(lineElements[0]);
+        atom->set_atomTypeName(lineElements[0]);
 
         setAtomPropertyVectors(lineElements, atom);
 
@@ -190,10 +190,10 @@ namespace input::restartFile
         auto       atom     = std::make_shared<molsys::Atom>();
         const auto molecule = std::make_unique<molsys::Molecule>(MolType{0});
 
-        molecule->setName("QM");
+        molecule->set_name("QM");
 
-        atom->setAtomTypeName(lineElements[0]);
-        atom->setName(lineElements[0]);
+        atom->set_atomTypeName(lineElements[0]);
+        atom->set_name(lineElements[0]);
 
         setAtomPropertyVectors(lineElements, atom);
 
@@ -260,10 +260,10 @@ namespace input::restartFile
         }
 
         auto molecule =
-            std::make_unique<molsys::Molecule>(moleculeType->getMoltype());
+            std::make_unique<molsys::Molecule>(moleculeType->get_moltype());
 
-        molecule->setName(moleculeType->getName());
-        molecule->setCharge(moleculeType->getCharge());
+        molecule->set_name(moleculeType->getName());
+        molecule->set_charge(moleculeType->getCharge());
 
         size_t atomCounter = 0;
 
@@ -274,7 +274,7 @@ namespace input::restartFile
              *molecule type *
              ********************************************************************************/
 
-            if (molecule->getMoltype() != moltype)
+            if (molecule->get_moltype() != moltype)
             {
                 throw exc::RstFileException(
                     std::format(

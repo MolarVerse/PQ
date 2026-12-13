@@ -206,7 +206,7 @@ namespace constraints
 
         for (auto &molecule : molecules)
         {
-            const auto moltype = molecule.getMoltype();
+            const auto moltype = molecule.get_moltype();
 
             if (!isMShakeType(moltype))
                 continue;
@@ -216,7 +216,7 @@ namespace constraints
             const auto nAtoms       = molecule.getNumberOfAtoms();
             const auto nBonds =
                 _mShakeMatrices->mShakeInvMatrices[mShakeIndex].rows();
-            auto &atoms = molecule.getAtoms();
+            auto &atoms = molecule.get_atoms();
 
             std::vector<Pos3D>                bondsUnconstrained(nBonds);
             std::vector<Pos3D>                bondsPrevious(nBonds);
@@ -446,7 +446,7 @@ namespace constraints
 
         for (auto &molecule : molecules)
         {
-            const auto moltype = molecule.getMoltype();
+            const auto moltype = molecule.get_moltype();
 
             if (!isMShakeType(moltype))
                 continue;
@@ -458,7 +458,7 @@ namespace constraints
             const auto nAtoms = molecule.getNumberOfAtoms();
             const auto nBonds = mShakeInvMatrix.rows();
 
-            auto &atoms = molecule.getAtoms();
+            auto &atoms = molecule.get_atoms();
 
             std::vector<PosVel3D> rattleVector(nBonds);
             std::vector<Pos3D>    bonds(nBonds);
@@ -523,7 +523,7 @@ namespace constraints
         {
             const auto &moleculeType = mShakeReference.getMoleculeType();
 
-            if (moleculeType.getMoltype() == moltype)
+            if (moleculeType.get_moltype() == moltype)
             {
                 isMShake = true;
                 break;
@@ -549,7 +549,7 @@ namespace constraints
         {
             const auto &moleculeType = mShakeReference.getMoleculeType();
 
-            if (moleculeType.getMoltype() == moltype)
+            if (moleculeType.get_moltype() == moltype)
                 return mShakeReference;
         }
 
@@ -579,7 +579,7 @@ namespace constraints
         {
             const auto &moleculeType = mShakeReference.getMoleculeType();
 
-            if (moleculeType.getMoltype() == moltype)
+            if (moleculeType.get_moltype() == moltype)
                 return index;
 
             ++index;
@@ -627,7 +627,7 @@ namespace constraints
 
         for (const auto &molecule : simulationBox.get_molecules())
         {
-            const auto moltype = molecule.getMoltype();
+            const auto moltype = molecule.get_moltype();
 
             if (isMShakeType(moltype))
                 ++nMShakeMolecules;
@@ -651,7 +651,7 @@ namespace constraints
 
         for (const auto &molecule : simulationBox.get_molecules())
         {
-            const auto moltype = molecule.getMoltype();
+            const auto moltype = molecule.get_moltype();
 
             if (isMShakeType(moltype))
             {

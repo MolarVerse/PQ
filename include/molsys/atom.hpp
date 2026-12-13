@@ -23,9 +23,9 @@
 #ifndef MOLSYS__ATOM_HPP
 #define MOLSYS__ATOM_HPP
 
+#include <mstd/utils.hpp>
 #include <optional>
 #include <string>
-#include <string_view>
 
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
@@ -137,13 +137,13 @@ namespace molsys
 
         void setActive(bool isActive);
 
-        void setName(const std::string_view &name);
-        void setAtomTypeName(const std::string_view &atomTypeName);
-        void setAtomicNumber(AtomNumber atomicNumber);
+        SETTER(_name);
+        SETTER(_atomTypeName);
+        SETTER(_atomicNumber);
 
-        void setMass(const Mass &mass);
-        void setPartialCharge(const Charge &partialCharge);
-        void setQMCharge(const Charge &charge);
+        SETTER(_mass);
+        SETTER(_partialCharge);
+        SETTER(_qmCharge);
 
         void setAtomType(AtomType atomType);
         void setExternalAtomType(ExtAtomType externalAtomType);

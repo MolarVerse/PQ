@@ -89,8 +89,8 @@ namespace pot
         {
             if (!isWaterInterModelSet)
                 return false;
-            return mol_i->getMoltype() == waterTypeValue &&
-                   mol_j->getMoltype() == waterTypeValue;
+            return mol_i->get_moltype() == waterTypeValue &&
+                   mol_j->get_moltype() == waterTypeValue;
         };
 
         for (const auto &cell_i : cellList.getCells())
@@ -698,8 +698,8 @@ namespace pot
 
                     auto *molecule_j = cell_i.getMolecule(mol_j);
 
-                    const auto isMolJCore =
-                        molecule_j->getHybridZone() == molsys::HybridZone::CORE;
+                    const auto isMolJCore = molecule_j->get_hybridZone() ==
+                                            molsys::HybridZone::CORE;
 
                     if (isMolJCore)
                     {
@@ -770,7 +770,7 @@ namespace pot
 
                         auto *molecule_j = cell_j->getMolecule(mol_j);
 
-                        const auto isMolJCore = molecule_j->getHybridZone() ==
+                        const auto isMolJCore = molecule_j->get_hybridZone() ==
                                                 molsys::HybridZone::CORE;
 
                         if (isMolJCore)
@@ -846,7 +846,7 @@ namespace pot
 
                         auto *molecule_j = cell_i.getMolecule(mol_j);
 
-                        const auto isMolJCore = molecule_j->getHybridZone() ==
+                        const auto isMolJCore = molecule_j->get_hybridZone() ==
                                                 molsys::HybridZone::CORE;
 
                         if (isMolJCore)

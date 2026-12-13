@@ -72,8 +72,8 @@ physicalData::PhysicalData TestIntraNonBondedMap::_calculatePair(
     atom2->setInternalGlobalVDWType(VdwType{1});
     atom1->setAtomType(AtomType{0});
     atom2->setAtomType(AtomType{1});
-    atom1->setPartialCharge(0.5 * elementary_charge);
-    atom2->setPartialCharge(-0.5 * elementary_charge);
+    atom1->set_partialCharge(0.5 * elementary_charge);
+    atom2->set_partialCharge(-0.5 * elementary_charge);
 
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
@@ -141,8 +141,8 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
     atom2->setInternalGlobalVDWType(VdwType{1});
     atom1->setAtomType(AtomType{0});
     atom2->setAtomType(AtomType{1});
-    atom1->setPartialCharge(0.5 * elementary_charge);
-    atom2->setPartialCharge(-0.5 * elementary_charge);
+    atom1->set_partialCharge(0.5 * elementary_charge);
+    atom2->set_partialCharge(-0.5 * elementary_charge);
 
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
@@ -292,8 +292,10 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
     );
 
     molecule.setAtomForcesToZero();
-    molecule.getAtom(MolecularAtomIndex{0}).setShiftForce(ShiftForce3D::zero());
-    molecule.getAtom(MolecularAtomIndex{1}).setShiftForce(ShiftForce3D::zero());
+    molecule.get_atoms(MolecularAtomIndex{0})
+        ->setShiftForce(ShiftForce3D::zero());
+    molecule.get_atoms(MolecularAtomIndex{1})
+        ->setShiftForce(ShiftForce3D::zero());
     physicalData.reset();
 
     intraNonBondedMap.calculate(

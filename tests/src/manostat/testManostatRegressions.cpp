@@ -99,7 +99,7 @@ namespace
         for (const auto x : positions)
         {
             auto atom = std::make_shared<molsys::Atom>();
-            atom->setMass(1.0 * g_per_mol);
+            atom->set_mass(1.0 * g_per_mol);
             atom->setPosition(linalg::Vec3D{x, 0.0, 0.0} * angstrom);
             atom->setVelocity(linalg::Vec3D{speed, 0.0, 0.0} * angstrom / s);
             molecule.addAtom(atom);
@@ -369,7 +369,7 @@ TEST_F(ManostatRegression, invalidScalingPreservesSimulationState)
         );
         _addMolecule({4.95, -4.85}, 1.0);
         const auto oldCenter =
-            _box.get_molecules(MoleculeIndex{0}).getCenterOfMass();
+            _box.get_molecules(MoleculeIndex{0}).get_centerOfMass();
         const auto oldDensity = _box.get_density();
         proposalSettings.at(i)->set_isotropyByUser(
             i == 0 ? Isotropy::SEMI_ISOTROPIC_XY : Isotropy::ISOTROPIC
@@ -406,7 +406,7 @@ TEST_F(ManostatRegression, invalidScalingPreservesSimulationState)
             oldDensity.numerical_value_in(kg_per_litre)
         );
         EXPECT_EQ(
-            _box.get_molecules(MoleculeIndex{0}).getCenterOfMass(),
+            _box.get_molecules(MoleculeIndex{0}).get_centerOfMass(),
             oldCenter
         );
         EXPECT_DOUBLE_EQ(

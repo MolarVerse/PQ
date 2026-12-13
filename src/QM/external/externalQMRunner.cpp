@@ -425,7 +425,7 @@ namespace QM
                 );
             }
 
-            atom->setQMCharge(charge * elementary_charge);
+            atom->set_qmCharge(charge * elementary_charge);
         };
 
         std::ranges::for_each(simulationBox.getActiveAtoms(), readCharges);

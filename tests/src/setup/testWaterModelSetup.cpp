@@ -61,12 +61,12 @@ namespace
         simBox.addMoleculeType(waterType);
 
         molsys::Molecule water;
-        water.setMoltype(kWaterType);
+        water.set_moltype(kWaterType);
 
         for (size_t i = 0; i < 3; ++i)
         {
             auto atom = std::make_shared<molsys::Atom>();
-            atom->setPartialCharge(Charge::zero());
+            atom->set_partialCharge(Charge::zero());
             atom->setPosition(Pos3D::zero());
             water.addAtom(atom);
             simBox.addAtom(atom);

@@ -75,17 +75,17 @@ namespace benchmarkSetup
                     atom->setForce(
                         linalg::Vec3D{0.1, -0.2, 0.05} * kcal_per_mol / angstrom
                     );
-                    atom->setMass(12.0 * g_per_mol);
+                    atom->set_mass(12.0 * g_per_mol);
                     atom->setAtomType(AtomType{0});
                     atom->setInternalGlobalVDWType(VdwType{0});
                     const auto charge = atomIndex++ % 2 == 0 ? 0.4 : -0.4;
-                    atom->setPartialCharge(charge * elementary_charge);
+                    atom->set_partialCharge(charge * elementary_charge);
                     atom->setShiftForce(
                         linalg::Vec3D{0.0, 0.0, 0.0} * kcal_per_mol
                     );
 
                     molsys::Molecule molecule;
-                    molecule.setMoltype(MolType{1});
+                    molecule.set_moltype(MolType{1});
                     molecule.addAtom(atom);
 
                     simulationBox.addAtom(atom);

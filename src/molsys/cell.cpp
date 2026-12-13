@@ -109,9 +109,9 @@ namespace molsys
 
         for (size_t mol = 0; mol < nMol; ++mol)
         {
-            const auto hybridZone = _molecules[mol]->getHybridZone();
+            const auto hybridZone = _molecules[mol]->get_hybridZone();
             const bool isCore     = (hybridZone == CORE);
-            const auto isActive   = _molecules[mol]->isActive();
+            const auto isActive   = _molecules[mol]->get_isActive();
 
             if (hybridZone == CORE)
                 _coreMoleculeIndices.push_back(mol);
@@ -150,7 +150,7 @@ namespace molsys
 
         for (size_t mol = 0; mol < nMol; ++mol)
         {
-            const auto moltype = _molecules[mol]->getMoltype();
+            const auto moltype = _molecules[mol]->get_moltype();
 
             if (moltype == waterTypeValue)
                 _waterMoleculeIndices.push_back(mol);

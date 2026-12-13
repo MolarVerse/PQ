@@ -196,10 +196,10 @@ namespace configurator
         // Helper lambda to set zone and track changes
         auto setZone = [](auto& mol, auto newZone)
         {
-            if (mol.getHybridZone() != newZone)
+            if (mol.get_hybridZone() != newZone)
             {
                 _molChangedZone = true;
-                mol.setHybridZone(newZone);
+                mol.set_hybridZone(newZone);
             }
         };
 
@@ -207,21 +207,21 @@ namespace configurator
         {
             mol.calculateCenterOfMass(*simulationBox.get_box());
 
-            if (mol.isForcedCore())
+            if (mol.get_isForcedCore())
             {
                 setZone(mol, molsys::HybridZone::CORE);
                 continue;
             }
 
-            if (mol.isForcedLayer())
+            if (mol.get_isForcedLayer())
             {
                 setZone(mol, molsys::HybridZone::LAYER);
                 continue;
             }
 
-            const auto com = norm(mol.getCenterOfMass());
+            const auto com = norm(mol.get_centerOfMass());
 
-            if (mol.isForcedOuter())
+            if (mol.get_isForcedOuter())
             {
                 if (com <= layerRadius + pointChargeThickness)
                     setZone(mol, molsys::HybridZone::POINT_CHARGE);
@@ -279,7 +279,7 @@ namespace configurator
     {
         for (auto& mol : simulationBox.get_molecules())
         {
-            const auto zone = mol.getHybridZone();
+            const auto zone = mol.get_hybridZone();
 
             if (zone == molsys::HybridZone::POINT_CHARGE ||
                 zone == molsys::HybridZone::OUTER)
@@ -348,7 +348,7 @@ namespace configurator
     {
         for (auto& mol : simulationBox.get_molecules())
         {
-            if (mol.isActive())
+            if (mol.get_isActive())
                 mol.deactivateMolecule();
             else
                 mol.activateMolecule();
@@ -381,7 +381,7 @@ namespace configurator
              ))
         {
             mol.calculateCenterOfMass(*simulationBox.get_box());
-            const auto com = norm(mol.getCenterOfMass());
+            const auto com = norm(mol.get_centerOfMass());
 
             auto distanceFactor = (com - (layer - thickness)) / thickness;
 
@@ -400,7 +400,7 @@ namespace configurator
                               (dfSquared * (-6.0 * dfSquared + 5.0) - 1.875)) +
                              0.5;
 
-            mol.setSmoothingFactor(smF);
+            mol.set_smoothingFactor(smF);
         }
     }
 

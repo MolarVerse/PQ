@@ -204,8 +204,8 @@ TEST_F(TestIntraNonBonded, calculate)
     atom2->setInternalGlobalVDWType(VdwType{1});
     atom1->setAtomType(AtomType{0});
     atom2->setAtomType(AtomType{1});
-    atom1->setPartialCharge(0.5 * elementary_charge);
-    atom2->setPartialCharge(-0.5 * elementary_charge);
+    atom1->set_partialCharge(0.5 * elementary_charge);
+    atom2->set_partialCharge(-0.5 * elementary_charge);
 
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);

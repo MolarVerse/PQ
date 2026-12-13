@@ -79,11 +79,11 @@ inline void TestRstFileOutput::SetUp()
     atom2->setForce(linalg::Vec3D(2.0, 3.0, 4.0) * kcal_per_mol / angstrom);
     atom1->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
     atom2->setVelocity(linalg::Vec3D(3.0, 4.0, 5.0) * angstrom / s);
-    atom1->setName("H");
-    atom2->setName("O");
-    atom1->setPartialCharge(1.0 * elementary_charge);
-    atom2->setPartialCharge(-1.0 * elementary_charge);
-    molecule1.setMoltype(MolType{1});
+    atom1->set_name("H");
+    atom2->set_name("O");
+    atom1->set_partialCharge(1.0 * elementary_charge);
+    atom2->set_partialCharge(-1.0 * elementary_charge);
+    molecule1.set_moltype(MolType{1});
     molecule1.addAtom(atom1);
     molecule1.addAtom(atom2);
 
@@ -94,9 +94,9 @@ inline void TestRstFileOutput::SetUp()
     atom3->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
     atom3->setForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
     atom3->setVelocity(Vel::zero() + 1 * angstrom / s);
-    atom3->setName("Ar");
-    atom3->setPartialCharge(0.0 * elementary_charge);
-    molecule2.setMoltype(MolType{2});
+    atom3->set_name("Ar");
+    atom3->set_partialCharge(0.0 * elementary_charge);
+    molecule2.set_moltype(MolType{2});
     molecule2.addAtom(atom3);
 
     _simulationBox->addMolecule(molecule1);

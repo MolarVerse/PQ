@@ -229,8 +229,8 @@ namespace
 
         atom1->setPosition(linalg::Vec3D{4.95, 0.0, 0.0} * angstrom);
         atom2->setPosition(linalg::Vec3D{-4.85, 0.0, 0.0} * angstrom);
-        atom1->setMass(1.0 * g_per_mol);
-        atom2->setMass(1.0 * g_per_mol);
+        atom1->set_mass(1.0 * g_per_mol);
+        atom2->set_mass(1.0 * g_per_mol);
 
         auto molecule = molsys::Molecule();
         molecule.addAtom(atom1);
@@ -260,7 +260,7 @@ namespace
         simulationBox.get_molecules(MoleculeIndex{0})
             .calculateCenterOfMass(*simulationBox.get_box());
         const auto centerOfMass =
-            simulationBox.get_molecules(MoleculeIndex{0}).getCenterOfMass();
+            simulationBox.get_molecules(MoleculeIndex{0}).get_centerOfMass();
 
         EXPECT_NEAR(
             simulationBox.getBoxDimensions()[0].numerical_value_in(angstrom),
@@ -395,7 +395,7 @@ TEST_F(TestManostat, testApplyBerendsenManostat)
     const auto atom     = std::make_shared<molsys::Atom>();
     atom->setPosition(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
     molecule.addAtom(atom);
-    molecule.setCenterOfMass({1.0 * angstrom, 0.0 * angstrom, 0.0 * angstrom});
+    molecule.set_centerOfMass({1.0 * angstrom, 0.0 * angstrom, 0.0 * angstrom});
 
     _box->addMolecule(molecule);
 
@@ -519,8 +519,8 @@ TEST_F(
 
     atom1->setPosition(linalg::Vec3D{-1.0, 0.0, 0.0} * angstrom);
     atom2->setPosition(linalg::Vec3D{-0.8, 0.0, 0.0} * angstrom);
-    atom1->setMass(1.0 * g_per_mol);
-    atom2->setMass(1.0 * g_per_mol);
+    atom1->set_mass(1.0 * g_per_mol);
+    atom2->set_mass(1.0 * g_per_mol);
 
     auto molecule = molsys::Molecule();
     molecule.addAtom(atom1);
@@ -663,7 +663,7 @@ TEST_F(TestManostat, stochasticRescalingPreservesInternalMolecularVelocities)
         [this, &molecule](const Pos3D& position, const Vel3D& velocity)
     {
         auto atom = std::make_shared<molsys::Atom>();
-        atom->setMass(1.0 * g_per_mol);
+        atom->set_mass(1.0 * g_per_mol);
         atom->setPosition(position);
         atom->setVelocity(velocity);
         molecule.addAtom(atom);

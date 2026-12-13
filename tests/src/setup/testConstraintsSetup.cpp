@@ -63,13 +63,13 @@ namespace
 
         auto atom1 = std::make_shared<molsys::Atom>();
         atom1->setPosition(position1);
-        atom1->setMass(1.0 * g_per_mol);
+        atom1->set_mass(1.0 * g_per_mol);
         molecule.addAtom(atom1);
         simBox.addAtom(atom1);
 
         auto atom2 = std::make_shared<molsys::Atom>();
         atom2->setPosition(position2);
-        atom2->setMass(1.0 * g_per_mol);
+        atom2->set_mass(1.0 * g_per_mol);
         molecule.addAtom(atom2);
         simBox.addAtom(atom2);
 
@@ -120,7 +120,7 @@ namespace
         simBox.addMoleculeType(moleculeType);
 
         molsys::Molecule molecule;
-        molecule.setMoltype(kMShakeMolType);
+        molecule.set_moltype(kMShakeMolType);
 
         auto atom1 = std::make_shared<molsys::Atom>();
         atom1->setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);

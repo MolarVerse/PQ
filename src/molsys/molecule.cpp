@@ -26,6 +26,7 @@
 #include <iterator>
 #include <numeric>
 
+#include "atom.hpp"
 #include "box.hpp"
 #include "collectionUtilities.hpp"
 #include "strongTypes.hpp"
@@ -235,7 +236,7 @@ namespace molsys
     void Molecule::setPartialCharges(const std::vector<Charge> &partialCharges)
     {
         for (size_t i = 0; i < getNumberOfAtoms(); ++i)
-            _atoms[i]->setPartialCharge(partialCharges[i]);
+            _atoms[i]->set_partialCharge(partialCharges[i]);
     }
 
     /**
@@ -257,7 +258,7 @@ namespace molsys
     void Molecule::activateMolecule()
     {
         _isActive = true;
-        for (auto &atom : getAtoms()) atom->setActive(true);
+        for (auto &atom : get_atoms()) atom->setActive(true);
     }
 
     /**
@@ -267,7 +268,7 @@ namespace molsys
     void Molecule::deactivateMolecule()
     {
         _isActive = false;
-        for (auto &atom : getAtoms()) atom->setActive(false);
+        for (auto &atom : get_atoms()) atom->setActive(false);
     }
 
     /****************************************
@@ -546,24 +547,6 @@ namespace molsys
     size_t Molecule::getNumberOfAtoms() const { return _atoms.size(); }
 
     /**
-     * @brief returns the number of degrees of freedom of the molecule
-     *
-     * @return size_t
-     */
-    size_t Molecule::get_degreesOfFreedom() const
-    {
-        return 3 * getNumberOfAtoms();
-    }
-
-    /**
-     * @brief returns the charge of the molecule
-     *
-     * @return int
-     */
-
-    int Molecule::getCharge() const { return _charge; }
-
-    /**
      * @brief returns the molecular mass of the molecule
      *
      * @return Mass
@@ -577,27 +560,6 @@ namespace molsys
             [](Mass sum, const auto &atom) { return sum + atom->getMass(); }
         );
     }
-
-    /**
-     * @brief returns the name of the molecule
-     *
-     * @return std::string
-     */
-    std::string Molecule::getName() const { return _name; }
-
-    /**
-     * @brief returns the center of mass of the molecule
-     *
-     * @return const Pos3D &
-     */
-    const Pos3D &Molecule::getCenterOfMass() const { return _centerOfMass; }
-
-    /**
-     * @brief return the Hybrid zone of the molecule
-     *
-     * @return HybridZone
-     */
-    HybridZone Molecule::getHybridZone() const { return _hybridZone; }
 
     /**
      * @brief return the smoothing factor of the molecule for hybrid
@@ -616,148 +578,18 @@ namespace molsys
     }
 
     /**
-     * @brief returns the atom by index
+     * @brief checks if all molecules in the vector are inactive
      *
-     * @param index
-     * @return Atom
+     * @param molecules
+     * @return true if all molecules are inactive
+     * @return false otherwise
      */
-    Atom &Molecule::getAtom(MolecularAtomIndex index)
+    bool allInactive(const std::vector<Molecule *> &molecules)
     {
-        return *(_atoms[index.get()]);
-    }
-
-    /**
-     * @brief returns the atoms of the molecule
-     *
-     * @return std::vector<Atom>
-     */
-    std::vector<std::shared_ptr<Atom>> &Molecule::getAtoms() { return _atoms; }
-
-    /**
-     * @brief returns the atoms of the molecule
-     *
-     * @return std::vector<Atom>
-     */
-    const std::vector<std::shared_ptr<Atom>> &Molecule::getAtoms() const
-    {
-        return _atoms;
-    }
-
-    /**
-     * @brief return if the molecule is forced to be in the CORE region for
-     * hybrid calculations
-     *
-     * @return true
-     * @return false
-     */
-    bool Molecule::isForcedCore() const { return _isForcedCore; }
-
-    /**
-     * @brief return if the molecule is forced to be in the LAYER region for
-     * hybrid calculations
-     *
-     * @return true
-     * @return false
-     */
-    bool Molecule::isForcedLayer() const { return _isForcedLayer; }
-
-    /**
-     * @brief return if the molecule is forced to be in the outer region for
-     * hybrid calculations
-     *
-     * @return true
-     * @return false
-     */
-    bool Molecule::isForcedOuter() const { return _isForcedOuter; }
-
-    /***************************
-     *                         *
-     * standard setter methods *
-     *                         *
-     ***************************/
-
-    /**
-     * @brief set the name of the molecule
-     *
-     * @param name
-     */
-    void Molecule::setName(std::string_view name) { _name = name; }
-
-    /**
-     * @brief set the moltype of the molecule
-     *
-     * @param moltype
-     */
-    void Molecule::setMoltype(MolType moltype) { _moltype = moltype; }
-
-    /**
-     * @brief set the charge of the molecule
-     *
-     * @param charge
-     */
-    void Molecule::setCharge(int charge) { _charge = charge; }
-
-    /**
-     * @brief set the center of mass of the molecule
-     *
-     * @param centerOfMass
-     */
-    void Molecule::setCenterOfMass(const Pos3D &centerOfMass)
-    {
-        _centerOfMass = centerOfMass;
-    }
-
-    /**
-     * @brief set the Hybrid zone of the molecule
-     *
-     * @param hybridZone
-     */
-    void Molecule::setHybridZone(HybridZone hybridZone)
-    {
-        _hybridZone = hybridZone;
-    }
-
-    /**
-     * @brief set the smoothing factor of the molecule for hybrid calculations
-     *
-     * @param factor
-     */
-    void Molecule::setSmoothingFactor(const Quantity &factor)
-    {
-        _smoothingFactor = factor;
-    }
-
-    /**
-     * @brief set if the molecule is forced to be in the CORE region for hybrid
-     * calculations
-     *
-     * @param isForcedCore
-     */
-    void Molecule::setForcedCore(bool isForcedCore)
-    {
-        _isForcedCore = isForcedCore;
-    }
-
-    /**
-     * @brief set if the molecule is forced to be in the LAYER region for hybrid
-     * calculations
-     *
-     * @param isForcedLayer
-     */
-    void Molecule::setForcedLayer(bool isForcedLayer)
-    {
-        _isForcedLayer = isForcedLayer;
-    }
-
-    /**
-     * @brief set if the molecule is forced to be in the outer region for hybrid
-     * calculations
-     *
-     * @param isForcedOuter
-     */
-    void Molecule::setForcedOuter(bool isForcedOuter)
-    {
-        _isForcedOuter = isForcedOuter;
+        return std::ranges::all_of(
+            molecules,
+            [](const auto *molecule) { return !molecule->get_isActive(); }
+        );
     }
 
 }   // namespace molsys

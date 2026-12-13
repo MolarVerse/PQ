@@ -36,7 +36,7 @@ TEST_F(TestMolecule, calculateCenterOfMass)
     molsys::OrthorhombicBox box(boxDimensions);
 
     _molecule->calculateCenterOfMass(box);
-    EXPECT_EQ(_molecule->getCenterOfMass(), centerOfMass);
+    EXPECT_EQ(_molecule->get_centerOfMass(), centerOfMass);
 }
 
 TEST_F(TestMolecule, scaleAtoms)
@@ -55,7 +55,7 @@ TEST_F(TestMolecule, scaleAtoms)
 
     _molecule->calculateCenterOfMass(box);
 
-    const auto centerOfMassBeforeScaling = _molecule->getCenterOfMass();
+    const auto centerOfMassBeforeScaling = _molecule->get_centerOfMass();
     const auto shift = centerOfMassBeforeScaling * (diagonal(scale) - 1.0);
 
     _molecule->scale(scale, box);
@@ -95,7 +95,7 @@ TEST_F(TestMolecule, scaleAtomsWrapsIntoBox)
     );
     _molecule->calculateCenterOfMass(box);
 
-    const auto centerOfMassBeforeScaling = _molecule->getCenterOfMass();
+    const auto centerOfMassBeforeScaling = _molecule->get_centerOfMass();
     const auto shift = centerOfMassBeforeScaling * (diagonal(scale) - 1.0);
 
     box.scaleBox(scale);
@@ -224,12 +224,10 @@ TEST_F(TestMolecule, moleculeTypeCountsNonAdjacentDuplicates)
 TEST_F(TestMolecule, getNumberOfAtomsIsDerivedFromAtoms)
 {
     EXPECT_EQ(_molecule->getNumberOfAtoms(), 3);
-    EXPECT_EQ(_molecule->get_degreesOfFreedom(), 9);
 
     _molecule->addAtom(std::make_shared<molsys::Atom>());
 
     EXPECT_EQ(_molecule->getNumberOfAtoms(), 4);
-    EXPECT_EQ(_molecule->get_degreesOfFreedom(), 12);
 
     EXPECT_EQ(molsys::Molecule().getNumberOfAtoms(), 0);
 }
@@ -242,7 +240,7 @@ TEST_F(TestMolecule, getMolMassIsSumOfAtomMasses)
     );
 
     auto atom = std::make_shared<molsys::Atom>();
-    atom->setMass(4.5 * g_per_mol);
+    atom->set_mass(4.5 * g_per_mol);
     _molecule->addAtom(atom);
 
     EXPECT_DOUBLE_EQ(
@@ -258,7 +256,7 @@ TEST_F(TestMolecule, getMolMassOfEmptyMoleculeIsZero)
 
 TEST_F(TestMolecule, getSmoothingFactor)
 {
-    _molecule->setSmoothingFactor(0.25);
+    _molecule->set_smoothingFactor(0.25);
 
     EXPECT_DOUBLE_EQ(
         _molecule->getSmoothingFactor().numerical_value_in(one),
@@ -320,7 +318,7 @@ TEST_F(TestMolecule, scaleAtomsWithNonDiagonalSimSpaceTensor)
 
     _molecule->calculateCenterOfMass(box);
 
-    const auto centerOfMass = _molecule->getCenterOfMass();
+    const auto centerOfMass = _molecule->get_centerOfMass();
     const auto shift        = scale * centerOfMass - centerOfMass;
 
     _molecule->scale(scale, box);

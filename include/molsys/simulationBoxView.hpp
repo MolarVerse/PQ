@@ -173,7 +173,8 @@ namespace molsys
     auto SimulationBoxView<Derived>::getActiveMolecules()
     {
         return _getMolecules() |
-               pqviews::filter([](const auto& mol) { return mol.isActive(); });
+               pqviews::filter([](const auto& mol)
+                               { return mol.get_isActive(); });
     }
 
     /**
@@ -193,7 +194,8 @@ namespace molsys
     auto SimulationBoxView<Derived>::getActiveMolecules() const
     {
         return _getMolecules() |
-               pqviews::filter([](const auto& mol) { return mol.isActive(); });
+               pqviews::filter([](const auto& mol)
+                               { return mol.get_isActive(); });
     }
 
     /**
@@ -211,7 +213,7 @@ namespace molsys
     {
         return _getMolecules() |
                pqviews::filter([zone](auto& mol)
-                               { return mol.getHybridZone() == zone; });
+                               { return mol.get_hybridZone() == zone; });
     }
 
     /**
@@ -231,7 +233,7 @@ namespace molsys
     {
         return _getMolecules() |
                pqviews::filter([zone](const auto& mol)
-                               { return mol.getHybridZone() == zone; });
+                               { return mol.get_hybridZone() == zone; });
     }
 
     /**
@@ -250,7 +252,7 @@ namespace molsys
     {
         return _getMolecules() |
                pqviews::filter([zone](auto& mol)
-                               { return mol.getHybridZone() != zone; });
+                               { return mol.get_hybridZone() != zone; });
     }
 
     /**
@@ -271,7 +273,7 @@ namespace molsys
     {
         return _getMolecules() |
                pqviews::filter([zone](const auto& mol)
-                               { return mol.getHybridZone() != zone; });
+                               { return mol.get_hybridZone() != zone; });
     }
 
     /**
@@ -287,7 +289,7 @@ namespace molsys
     auto SimulationBoxView<Derived>::getInactiveMolecules()
     {
         return _getMolecules() |
-               pqviews::filter([](auto& mol) { return !mol.isActive(); });
+               pqviews::filter([](auto& mol) { return !mol.get_isActive(); });
     }
 
     /**
@@ -303,7 +305,8 @@ namespace molsys
     auto SimulationBoxView<Derived>::getInactiveMolecules() const
     {
         return _getMolecules() |
-               pqviews::filter([](const auto& mol) { return !mol.isActive(); });
+               pqviews::filter([](const auto& mol)
+                               { return !mol.get_isActive(); });
     }
 
     /**
@@ -324,8 +327,8 @@ namespace molsys
                    [waterType =
                         static_cast<Derived&>(*this).get_waterType()](auto& mol)
                    {
-                       return waterType && mol.getMoltype() == *waterType &&
-                              mol.isActive();
+                       return waterType && mol.get_moltype() == *waterType &&
+                              mol.get_isActive();
                    }
                );
     }
@@ -349,8 +352,8 @@ namespace molsys
                         static_cast<const Derived&>(*this).get_waterType(
                         )](const auto& mol)
                    {
-                       return waterType && mol.getMoltype() == *waterType &&
-                              mol.isActive();
+                       return waterType && mol.get_moltype() == *waterType &&
+                              mol.get_isActive();
                    }
                );
     }

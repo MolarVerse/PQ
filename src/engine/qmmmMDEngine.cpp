@@ -73,7 +73,7 @@ namespace engine
             std::vector<double> weights;
             weights.reserve(recipientMolecules.size());
 
-            const auto      &smoothingCOM = smoothingMol.getCenterOfMass();
+            const auto      &smoothingCOM = smoothingMol.get_centerOfMass();
             constexpr double x3Coeff      = 10.0;
             constexpr double x4Coeff      = 15.0;
             constexpr double x5Coeff      = 6.0;
@@ -81,7 +81,7 @@ namespace engine
             for (const auto &recipientMol : recipientMolecules)
             {
                 const auto delta =
-                    recipientMol.get().getCenterOfMass() - smoothingCOM;
+                    recipientMol.get().get_centerOfMass() - smoothingCOM;
 
                 const auto distance = linalg::norm(delta);
 
@@ -551,13 +551,11 @@ namespace engine
 
         for (const auto &mol : simBox.get_molecules())
         {
-            if (!mol.isActive())
-            {
+            if (!mol.get_isActive())
                 continue;
-            }
 
             const auto isMoltype = [&mol](const auto &moleculeType)
-            { return moleculeType.getMoltype() == mol.getMoltype(); };
+            { return moleculeType.get_moltype() == mol.get_moltype(); };
 
             const auto moleculeType =
                 std::ranges::find_if(moleculeTypes, isMoltype);
@@ -586,8 +584,8 @@ namespace engine
         size_t count = 0;
         for (const auto &mol : get_simulationBox().get_molecules())
         {
-            if (mol.getMoltype() == MolType{0} &&
-                mol.getHybridZone() != molsys::HybridZone::CORE)
+            if (mol.get_moltype() == MolType{0} &&
+                mol.get_hybridZone() != molsys::HybridZone::CORE)
             {
                 throw exc::HybridMDEngineException(
                     std::format(
@@ -736,7 +734,7 @@ namespace engine
                 smoothingMol.getSmoothingFactor().numerical_value_in(one);
 
             auto deficitForce = Force3D::zero();
-            for (auto &atom : smoothingMol.getAtoms())
+            for (auto &atom : smoothingMol.get_atoms())
             {
                 deficitForce += atom->getForce() * (1 - smF);
                 atom->scaleForce(smF);
@@ -784,7 +782,7 @@ namespace engine
                 auto      &recipientMol = recipientMolecules[i].get();
                 const auto molMass      = recipientMol.getMolMass();
 
-                for (auto &atom : recipientMol.getAtoms())
+                for (auto &atom : recipientMol.get_atoms())
                 {
                     const auto massFraction = atom->getMass() / molMass;
                     atom->addForce(

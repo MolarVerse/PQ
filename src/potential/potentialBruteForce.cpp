@@ -75,7 +75,7 @@ namespace pot
         size_t idxI = 0;
         for (auto &mol1 : simulationBox.getActiveMolecules())
         {
-            const auto isMol1Water = mol1.getMoltype() == waterTypeValue;
+            const auto isMol1Water = mol1.get_moltype() == waterTypeValue;
 
             size_t idxJ = 0;
             for (auto &mol2 : simulationBox.getActiveMolecules())
@@ -87,15 +87,15 @@ namespace pot
                     break;
 
                 if (isWaterInterModelSet && isMol1Water &&
-                    mol2.getMoltype() == waterTypeValue)
+                    mol2.get_moltype() == waterTypeValue)
                 {
                     ++idxJ;
                     continue;
                 }
 
-                for (auto &atom1 : mol1.getAtoms())
+                for (auto &atom1 : mol1.get_atoms())
                 {
-                    for (auto &atom2 : mol2.getAtoms())
+                    for (auto &atom2 : mol2.get_atoms())
                     {
                         const auto [coulombEnergy, nonCoulombEnergy] =
                             calculateSingleInteraction<
@@ -155,19 +155,19 @@ namespace pot
         for (auto &mol1 :
              simulationBox.getMoleculesInsideZone(molsys::HybridZone::CORE))
         {
-            const auto isMol1Water = mol1.getMoltype() == waterTypeValue;
+            const auto isMol1Water = mol1.get_moltype() == waterTypeValue;
 
             for (auto &mol2 : simulationBox.getActiveMolecules())
             {
                 MSTD_HOT_PATH;
 
                 if (isWaterInterModelSet && isMol1Water &&
-                    mol2.getMoltype() == waterTypeValue)
+                    mol2.get_moltype() == waterTypeValue)
                     continue;
 
-                for (auto &atom1 : mol1.getAtoms())
+                for (auto &atom1 : mol1.get_atoms())
                 {
-                    for (auto &atom2 : mol2.getAtoms())
+                    for (auto &atom2 : mol2.get_atoms())
                     {
                         totalCoulombEnergy += calculateSingleCoulombInteraction<
                             QMChargeTag,
@@ -216,22 +216,22 @@ namespace pot
 
         for (auto &mol1 : simulationBox.getInactiveMolecules())
         {
-            if (mol1.getHybridZone() == molsys::HybridZone::CORE)
+            if (mol1.get_hybridZone() == molsys::HybridZone::CORE)
                 continue;
 
-            const auto isMol1Water = mol1.getMoltype() == waterTypeValue;
+            const auto isMol1Water = mol1.get_moltype() == waterTypeValue;
 
             for (auto &mol2 : simulationBox.getActiveMolecules())
             {
                 MSTD_HOT_PATH;
 
                 if (isWaterInterModelSet && isMol1Water &&
-                    mol2.getMoltype() == waterTypeValue)
+                    mol2.get_moltype() == waterTypeValue)
                     continue;
 
-                for (auto &atom1 : mol1.getAtoms())
+                for (auto &atom1 : mol1.get_atoms())
                 {
-                    for (auto &atom2 : mol2.getAtoms())
+                    for (auto &atom2 : mol2.get_atoms())
                     {
                         const auto [coulombEnergy, nonCoulombEnergy] =
                             calculateSingleInteraction<
@@ -316,25 +316,25 @@ namespace pot
         using enum molsys::HybridZone;
         for (auto &mol1 : simulationBox.getMoleculesInsideZone(SMOOTHING))
         {
-            const auto isMol1Water = mol1.getMoltype() == waterTypeValue;
+            const auto isMol1Water = mol1.get_moltype() == waterTypeValue;
 
             for (auto &mol2 : simulationBox.getMoleculesOutsideZone(SMOOTHING))
             {
                 MSTD_HOT_PATH;
 
                 if (isWaterInterModelSet && isMol1Water &&
-                    mol2.getMoltype() == waterTypeValue)
+                    mol2.get_moltype() == waterTypeValue)
                     continue;
 
                 const auto isMol2Core =
-                    mol2.getHybridZone() == molsys::HybridZone::CORE;
+                    mol2.get_hybridZone() == molsys::HybridZone::CORE;
 
                 // SMOOTHING-CORE interaction: evaluate Coulomb term only
                 if (isMol2Core)
                 {
-                    for (auto &atom1 : mol1.getAtoms())
+                    for (auto &atom1 : mol1.get_atoms())
                     {
-                        for (auto &atom2 : mol2.getAtoms())
+                        for (auto &atom2 : mol2.get_atoms())
                         {
                             totalCoulombEnergy +=
                                 calculateSingleCoulombInteraction<
@@ -351,9 +351,9 @@ namespace pot
                 }
                 else
                 {
-                    for (auto &atom1 : mol1.getAtoms())
+                    for (auto &atom1 : mol1.get_atoms())
                     {
-                        for (auto &atom2 : mol2.getAtoms())
+                        for (auto &atom2 : mol2.get_atoms())
                         {
                             const auto [coulombEnergy, nonCoulombEnergy] =
                                 calculateSingleInteraction<
@@ -378,7 +378,7 @@ namespace pot
         size_t idxI = 0;
         for (auto &mol1 : simulationBox.getMoleculesInsideZone(SMOOTHING))
         {
-            const auto isMol1Water = mol1.getMoltype() == waterTypeValue;
+            const auto isMol1Water = mol1.get_moltype() == waterTypeValue;
 
             size_t idxJ = 0;
             for (auto &mol2 : simulationBox.getMoleculesInsideZone(SMOOTHING))
@@ -392,15 +392,15 @@ namespace pot
                 }
 
                 if (isWaterInterModelSet && isMol1Water &&
-                    mol2.getMoltype() == waterTypeValue)
+                    mol2.get_moltype() == waterTypeValue)
                 {
                     ++idxJ;
                     continue;
                 }
 
-                for (auto &atom1 : mol1.getAtoms())
+                for (auto &atom1 : mol1.get_atoms())
                 {
-                    for (auto &atom2 : mol2.getAtoms())
+                    for (auto &atom2 : mol2.get_atoms())
                     {
                         const auto [coulombEnergy, nonCoulombEnergy] =
                             calculateSingleInteractionOneWay<

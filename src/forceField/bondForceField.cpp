@@ -79,14 +79,11 @@ namespace ff
     {
         const auto &molecules = get_molecules();
 
+        if (molsys::allInactive(molecules))
+            return;
+
         auto *molecule1 = molecules[0];
         auto *molecule2 = molecules[1];
-
-        const bool bothInactive =
-            !molecule1->isActive() && !molecule2->isActive();
-
-        if (bothInactive)
-            return;
 
         const auto &atomIndices = get_atomIndices();
 
@@ -132,7 +129,7 @@ namespace ff
         Quantity smF = 0.0;
 
         if (smoothing == HOTSPOT &&
-            molecule1->getHybridZone() == molsys::HybridZone::SMOOTHING)
+            molecule1->get_hybridZone() == molsys::HybridZone::SMOOTHING)
             smF = molecule1->getSmoothingFactor();
 
         physicalData.addVirial(

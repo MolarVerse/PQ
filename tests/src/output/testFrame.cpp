@@ -48,11 +48,11 @@ namespace
     )
     {
         auto atom = std::make_shared<molsys::Atom>();
-        atom->setName(name);
+        atom->set_name(name);
         atom->setPosition(position * angstrom);
         atom->setVelocity(2.0 * position * angstrom / s);
         atom->setForce(-position * kcal_per_mol / angstrom);
-        atom->setPartialCharge(charge * elementary_charge);
+        atom->set_partialCharge(charge * elementary_charge);
         return atom;
     }
 
@@ -125,7 +125,7 @@ TEST(TestFrame, copiesAtomsInMoleculeOrder)
 TEST(TestFrame, qmChargeReplacesPartialCharge)
 {
     auto simulationBox = makeSimulationBox();
-    simulationBox.get_atoms()[1]->setQMCharge(-0.5 * elementary_charge);
+    simulationBox.get_atoms()[1]->set_qmCharge(-0.5 * elementary_charge);
 
     const out::Frame frame{simulationBox};
 

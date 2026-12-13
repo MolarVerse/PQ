@@ -84,11 +84,11 @@ inline void TestRingPolymerTrajectoryOutput::SetUp()
     atom2_1->setForce(linalg::Vec3D(2.0, 3.0, 4.0) * kcal_per_mol / angstrom);
     atom1_1->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
     atom2_1->setVelocity(linalg::Vec3D(3.0, 4.0, 5.0) * angstrom / s);
-    atom1_1->setName("H");
-    atom2_1->setName("O");
-    atom1_1->setPartialCharge(1.0 * elementary_charge);
-    atom2_1->setPartialCharge(-1.0 * elementary_charge);
-    molecule1_1.setMoltype(MolType{1});
+    atom1_1->set_name("H");
+    atom2_1->set_name("O");
+    atom1_1->set_partialCharge(1.0 * elementary_charge);
+    atom2_1->set_partialCharge(-1.0 * elementary_charge);
+    molecule1_1.set_moltype(MolType{1});
     molecule1_1.addAtom(atom1_1);
     molecule1_1.addAtom(atom2_1);
 
@@ -102,15 +102,15 @@ inline void TestRingPolymerTrajectoryOutput::SetUp()
     );
     atom1_2->setVelocity((linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * angstrom / s);
     atom2_2->setVelocity((linalg::Vec3D(3.0, 4.0, 5.0) + 1.0) * angstrom / s);
-    atom1_2->setName("H");
-    atom2_2->setName("O");
-    atom1_2->setPartialCharge(
+    atom1_2->set_name("H");
+    atom2_2->set_name("O");
+    atom1_2->set_partialCharge(
         1.0 * elementary_charge + 1.0 * elementary_charge
     );
-    atom2_2->setPartialCharge(
+    atom2_2->set_partialCharge(
         -1.0 * elementary_charge + 1.0 * elementary_charge
     );
-    molecule1_2.setMoltype(MolType{1});
+    molecule1_2.set_moltype(MolType{1});
     molecule1_2.addAtom(atom1_2);
     molecule1_2.addAtom(atom2_2);
 
@@ -123,9 +123,9 @@ inline void TestRingPolymerTrajectoryOutput::SetUp()
     atom3_1->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
     atom3_1->setForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
     atom3_1->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
-    atom3_1->setName("Ar");
-    atom3_1->setPartialCharge(0.0 * elementary_charge);
-    molecule2_1.setMoltype(MolType{2});
+    atom3_1->set_name("Ar");
+    atom3_1->set_partialCharge(0.0 * elementary_charge);
+    molecule2_1.set_moltype(MolType{2});
     molecule2_1.addAtom(atom3_1);
 
     atom3_2->setPosition((linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * angstrom);
@@ -133,11 +133,11 @@ inline void TestRingPolymerTrajectoryOutput::SetUp()
         (linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * kcal_per_mol / angstrom
     );
     atom3_2->setVelocity((linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * angstrom / s);
-    atom3_2->setName("Ar");
-    atom3_2->setPartialCharge(
+    atom3_2->set_name("Ar");
+    atom3_2->set_partialCharge(
         0.0 * elementary_charge + 1.0 * elementary_charge
     );
-    molecule2_2.setMoltype(MolType{2});
+    molecule2_2.set_moltype(MolType{2});
     molecule2_2.addAtom(atom3_2);
 
     _simulationBox1->addMolecule(molecule1_1);

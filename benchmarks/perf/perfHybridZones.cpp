@@ -68,12 +68,12 @@ namespace
         };
 
         auto water = molsys::Molecule();
-        water.setMoltype(MolType{1});
+        water.set_moltype(MolType{1});
 
         for (std::size_t i = 0; i < 3; ++i)
         {
             auto atom = std::make_shared<molsys::Atom>();
-            atom->setName(names.at(i));
+            atom->set_name(names.at(i));
             atom->initMass();
             atom->setPosition((origin + offset.at(i)) * angstrom);
             water.addAtom(atom);
@@ -88,7 +88,7 @@ namespace
     )
     {
         const auto water = makeWater(origin);
-        for (const auto &atom : water.getAtoms()) simulationBox.addAtom(atom);
+        for (const auto &atom : water.get_atoms()) simulationBox.addAtom(atom);
         simulationBox.addMolecule(water);
     }
 }   // namespace

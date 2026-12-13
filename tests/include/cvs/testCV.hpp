@@ -122,7 +122,7 @@ inline molsys::Atom *TestCV::_addAtom(
 )
 {
     auto atom = std::make_shared<molsys::Atom>();
-    atom->setName(name);
+    atom->set_name(name);
     atom->setPosition(
         linalg::Vec3D{position[0], position[1], position[2]} * angstrom
     );

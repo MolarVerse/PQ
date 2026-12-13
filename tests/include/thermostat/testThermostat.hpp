@@ -56,8 +56,8 @@ inline void TestThermostat::SetUp()
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
 
-    atom1->setMass(1.0 * g_per_mol);
-    atom2->setMass(1.0 * g_per_mol);
+    atom1->set_mass(1.0 * g_per_mol);
+    atom2->set_mass(1.0 * g_per_mol);
     atom1->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
     atom2->setVelocity(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom / s);
     molecule1.addAtom(atom1);
@@ -67,7 +67,7 @@ inline void TestThermostat::SetUp()
 
     auto atom3 = std::make_shared<molsys::Atom>();
 
-    atom3->setMass(1.0 * g_per_mol);
+    atom3->set_mass(1.0 * g_per_mol);
     atom3->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
 
     molecule2.addAtom(atom3);
