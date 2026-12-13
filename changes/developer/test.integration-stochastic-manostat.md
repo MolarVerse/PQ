@@ -1,0 +1,1 @@
+- Added an integration test that the stochastic rescaling manostat reaches its target pressure, and that the random part of the volume change has the expected size.
