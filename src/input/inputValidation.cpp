@@ -118,7 +118,7 @@ namespace input
             );
         }
 
-        if (!settings.fileSettings.isStartFileNameSetByUser())
+        if (!settings.fileSettings.is_startFileSetByUser())
         {
             throw exc::InputFileException(
                 "Missing keyword \"start_file\" in input file"

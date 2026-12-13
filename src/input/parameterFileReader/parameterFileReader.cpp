@@ -122,7 +122,7 @@ namespace input::parameterFile
         if (!settings.forceFieldSettings.isActive())
             return;
 
-        if (!settings.fileSettings.isParameterFileNameSetByUser())
+        if (!settings.fileSettings.is_parameterFileSetByUser())
             throw exc::InputFileException(
                 "Parameter file needed for requested simulation setup"
             );

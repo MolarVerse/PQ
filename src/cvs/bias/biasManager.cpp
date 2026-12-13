@@ -22,120 +22,125 @@
 
 #include "cvs/bias/biasManager.hpp"
 
-#include <algorithm>
 #include <utility>
 #include <variant>
+#include <vector>
 
+#include "atom.hpp"
 #include "cvs/bias/biasFactory.hpp"
-#include "exceptions.hpp"
+#include "physicalData.hpp"
+#include "simulationBox.hpp"
 #include "units/unit_types.hpp"
 
 namespace cv
 {
-    /**
-     * @brief Construct a new Bias Manager object
-     *
-     * @details takes over the CVs, creates one bias per spec and sets up the
-     * CV entries sorted by label. The values of the CVs are not known before
-     * the first call of apply() and are zero until then.
-     *
-     * @param cvs the registry of all CVs of the run
-     * @param biasSpecs the specifications of the biases
-     *
-     * @throws exc::UserInputException if a bias refers to an unknown CV
-     */
-    BiasManager::BiasManager(
-        CVRegistry                cvs,
-        std::span<const BiasSpec> biasSpecs
-    )
-        : _cvs(std::move(cvs))
+
+    namespace
     {
-        _cvEntries.reserve(_cvs.size());
-        for (const auto &[label, anyCV] : _cvs)
+        /**
+         * @brief the current value of a CV of any value type
+         */
+        AnyCVValueType calculateValue(
+            const AnyCV                 &cv,
+            const molsys::SimulationBox &simulationBox
+        )
         {
-            std::visit(
-                [&]<typename Q>(const CVPtr<Q> &)
-                {
-                    _cvEntries.push_back(
-                        {.label = label, .value = AnyCVValueType{Q::zero()}}
-                    );
-                },
-                anyCV
+            return std::visit(
+                [&](const auto &cvPtr)
+                { return AnyCVValueType{cvPtr->calculate(simulationBox)}; },
+                cv
             );
         }
 
-        std::ranges::sort(
-            _cvEntries,
-            [](const CVEntry &first, const CVEntry &second)
-            { return first.label < second.label; }
-        );
-
-        _biasEntries.reserve(biasSpecs.size());
-        for (const auto &spec : biasSpecs)
+        /**
+         * @brief zero in the value type of a CV, the value of an entry until
+         * the first calculation
+         */
+        AnyCVValueType zeroValue(const AnyCV &cv)
         {
-            _biasEntries.push_back(
-                {.bias = makeBias(spec, _cvs), .energy = EnergyPerMol::zero()}
+            return std::visit(
+                []<typename Q>(const CVPtr<Q> & /*cvPtr*/)
+                { return AnyCVValueType{Q::zero()}; },
+                cv
+            );
+        }
+    }   // namespace
+
+    /**
+     * @brief Constructs a BiasManager with the given CV registry.
+     *
+     * @param cvRegistry The registry of collective variables to be managed.
+     * @param cvSpecs The specifications the registry was made from. They give
+     * the order of the CV entries, which the registry does not know.
+     */
+    BiasManager::BiasManager(
+        CVRegistry              cvRegistry,
+        std::span<const CVSpec> cvSpecs
+    )
+        : _cvRegistry(std::move(cvRegistry))
+    {
+        _cvEntries.reserve(cvSpecs.size());
+
+        for (const auto &spec : cvSpecs)
+        {
+            _cvEntries.push_back(
+                {.label = spec.label,
+                 .value = zeroValue(_cvRegistry.at(spec.label))}
             );
         }
     }
 
     /**
-     * @brief Applies all biases to the collective variables and returns the
-     * total energy.
+     * @brief Adds a new bias entry to the manager.
      *
-     * This function first refreshes the values of all collective variables,
-     * then iterates over all registered bias entries, applies each bias to
-     * the given simulation box, stores the individual bias energies, and
-     * accumulates the total energy contribution.
+     * @details The bias entry is initialized with the given bias and an initial
+     * energy of zero. The bias will be applied to the collective variables
+     * during the next call to apply().
+     *
+     * @param bias A unique pointer to the bias to be added.
+     */
+    void BiasManager::addBiasEntry(std::unique_ptr<Bias> bias)
+    {
+        _biasEntries.push_back(
+            {.bias = std::move(bias), .energy = EnergyPerMol::zero()}
+        );
+    }
+
+    /**
+     * @brief Calculates all collective variables and applies all biases.
+     *
+     * This function updates the values of all CVs, also of those without a
+     * bias, applies each bias to the given simulation box, stores the
+     * individual bias energies, and adds the total energy and the virial to
+     * the physical data.
      *
      * @param simulationBox The simulation box containing the system state.
-     * @return The total energy contribution from all biases.
+     * @param physicalData The physical data associated with the system.
      */
-    EnergyPerMol BiasManager::apply(const molsys::SimulationBox &simulationBox)
+    void BiasManager::apply(
+        const molsys::SimulationBox &simulationBox,
+        physicalData::PhysicalData  &physicalData
+    )
     {
         _updateCVValues(simulationBox);
 
         auto totalEnergy = EnergyPerMol::zero();
+        auto virial      = VirialPerMol::zero();
 
         for (auto &entry : _biasEntries)
         {
-            entry.energy  = entry.bias->apply(simulationBox);
-            totalEnergy  += entry.energy;
+            virial      += _applyBias(entry, simulationBox);
+            totalEnergy += entry.energy;
         }
-        return totalEnergy;
+
+        physicalData.set_biasEnergy(totalEnergy);
+        physicalData.addVirial(virial);
     }
 
     /**
-     * @brief Retrieves the CV entry corresponding to the given label.
+     * @brief calculates the current values of all collective variables
      *
-     * This function searches through the registered CV entries and returns
-     * the one matching the specified label. If no matching entry is found,
-     * a CVException is thrown.
-     *
-     * @param label The label of the CV entry to retrieve.
-     * @return The CV entry corresponding to the given label.
-     */
-    const BiasManager::CVEntry &BiasManager::getCVEntry(
-        const CVLabel &label
-    ) const
-    {
-        for (const auto &entry : _cvEntries)
-        {
-            if (entry.label == label)
-            {
-                return entry;
-            }
-        }
-
-        throw exc::CVException(
-            "CV entry not found for label: " + label.toString()
-        );
-    }
-
-    /**
-     * @brief recalculates the current value of every collective variable
-     *
-     * @param simulationBox The simulation box containing the system state.
+     * @param simulationBox the simulation box containing the system state
      */
     void BiasManager::_updateCVValues(
         const molsys::SimulationBox &simulationBox
@@ -143,11 +148,64 @@ namespace cv
     {
         for (auto &entry : _cvEntries)
         {
-            std::visit(
-                [&](const auto &cvPtr)
-                { entry.value = cvPtr->calculate(simulationBox); },
-                _cvs.at(entry.label)
-            );
+            entry.value =
+                calculateValue(_cvRegistry.at(entry.label), simulationBox);
         }
     }
+
+    /**
+     * @brief applies a single bias and returns its virial contribution
+     *
+     * @details stores the energy in the entry. The virial
+     * sum_i r_i (x) F_i is built from the change of the forces on the atoms of
+     * the CV caused by this bias. As the bias forces sum up to zero, the
+     * positions are taken relative to the first atom of the CV with the
+     * minimum image convention, which makes the result independent of the
+     * periodic wrapping of the atoms. It is the atomic virial, like the one
+     * of the force calculation; the intramolecular correction of the molecular
+     * virial is calculated afterwards from all forces including the bias.
+     *
+     * @note the minimum image is taken with respect to the first atom, so the
+     * atoms of a CV must be closer than half a box length to it
+     *
+     * @param entry the bias entry to apply
+     * @param simulationBox the simulation box containing the system state
+     * @return VirialPerMol virial contribution of the bias
+     */
+    VirialPerMol BiasManager::_applyBias(
+        BiasEntry                   &entry,
+        const molsys::SimulationBox &simulationBox
+    ) const
+    {
+        const auto &atoms = std::visit(
+            [](const auto &cvPtr) -> const auto &
+            { return cvPtr->get_atoms(); },
+            _cvRegistry.at(entry.bias->getCVLabel())
+        );
+
+        std::vector<Force3D> oldForces;
+        oldForces.reserve(atoms.size());
+        for (const auto *atom : atoms)
+        {
+            oldForces.push_back(atom->getForce());
+        }
+
+        entry.energy = entry.bias->evaluate(simulationBox);
+
+        auto virial = VirialPerMol::zero();
+
+        for (size_t index = 1; index < atoms.size(); ++index)
+        {
+            auto dPosition =
+                atoms[index]->getPosition() - atoms[0]->getPosition();
+            simulationBox.applyPBC(dPosition);
+
+            const auto dForce = atoms[index]->getForce() - oldForces[index];
+
+            virial += tensorProduct(dPosition, dForce);
+        }
+
+        return virial;
+    }
+
 }   // namespace cv

@@ -55,35 +55,18 @@ namespace engine
     }
 
     /**
-     * @brief writes the ring polymer output files using the default time step.
-     *
-     * @param outputSettings
-     */
-    void RingPolymerEngine::writeOutput(
-        JobType /*jobType*/,
-        const OutputFileSettings &outputSettings
-    )
-    {
-        _writeOutput(
-            outputSettings,
-            getSettings().timings.get_timeStep(),
-            getSettings().timings.get_startingStepCount()
-        );
-    }
-
-    /**
      * @brief writes the ring polymer output files.
      *
      */
-    void RingPolymerEngine::_writeOutput(
-        const OutputFileSettings &outputSettings,
-        const Time               &timeStep,
-        size_t                    startingStepCount
-    )
+    void RingPolymerEngine::writeOutput()
     {
         auto &averageRPMDData = _averageRingPolymerBeadsPhysicalData;
         auto &rpmdData        = _ringPolymerBeadsPhysicalData;
 
+        const auto &outputSettings = getSettings().outputFiles;
+        const auto &timeStep       = getSettings().timings.get_timeStep();
+        const auto  startingStepCount =
+            getSettings().timings.get_startingStepCount();
         const auto outputFreq = outputSettings.get_outputFrequency();
         const auto effStep    = getStep() + startingStepCount;
 

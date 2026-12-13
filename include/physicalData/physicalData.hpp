@@ -114,6 +114,7 @@ namespace physicalData
         Stress       _stressTensor = Stress::zero();
 
         EnergyPerMol _ringPolymerEnergy = EnergyPerMol::zero();
+        EnergyPerMol _biasEnergy        = EnergyPerMol::zero();
 
        public:
         void calculateTemperature(molsys::SimulationBox&);
@@ -199,6 +200,7 @@ namespace physicalData
         CONST_GETTER_SETTER(_upperDistanceConstraints);
         CONST_GETTER_SETTER(_ringPolymerEnergy);
         CONST_GETTER_SETTER(_numberOfSmoothingMol);
+        CONST_GETTER_SETTER(_biasEnergy);
 
         /********************
          * standard setters *

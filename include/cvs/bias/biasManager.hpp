@@ -24,12 +24,14 @@
 #define CVS__BIAS__BIAS_MANAGER_HPP
 
 #include <memory>
+#include <mstd/utils/members.hpp>
 #include <span>
 #include <vector>
 
 #include "cvs/bias/bias.hpp"
-#include "cvs/bias/biasSpec.hpp"
 #include "cvs/cv/cvRegistry.hpp"
+#include "cvs/cv/cvSpec.hpp"
+#include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
@@ -37,26 +39,31 @@ namespace molsys
     class SimulationBox;   // forward declaration
 }   // namespace molsys
 
+namespace physicalData
+{
+    class PhysicalData;   // forward declaration
+}   // namespace physicalData
+
 namespace cv
 {
     /**
      * @brief Manages the application of biases to collective variables.
      *
-     * @details owns the registry of all collective variables of a run and the
-     * list of bias entries. A CV entry holds the label and the most recent
-     * value of a CV, a bias entry holds a bias and its most recent energy.
-     * apply() refreshes the values of all CVs, applies all biases and returns
-     * the total energy contribution. The entries are kept in a deterministic
-     * order (CVs sorted by label, biases in the order of their specs), so
-     * that output columns are stable.
+     * @details owns the registry of all collective variables of a run (the
+     * biases only observe them), the list of CV entries and the list of bias
+     * entries. A CV entry holds the label and the most recent value of a
+     * collective variable, whether it carries a bias or not. A bias entry holds
+     * a bias and its most recent energy. apply() updates all of them. The
+     * entries are kept in the order of the CV and bias specs, so that output
+     * columns are stable.
      */
     class BiasManager
     {
        public:
         struct CVEntry
         {
-            CVLabel            label;
-            cv::AnyCVValueType value;
+            CVLabel        label;
+            AnyCVValueType value;
         };
 
         struct BiasEntry
@@ -66,24 +73,31 @@ namespace cv
         };
 
        private:
-        CVRegistry             _cvs;
+        CVRegistry             _cvRegistry;
         std::vector<CVEntry>   _cvEntries;
         std::vector<BiasEntry> _biasEntries;
 
        public:
         BiasManager() = default;
-        BiasManager(CVRegistry cvs, std::span<const BiasSpec> biasSpecs);
+        BiasManager(CVRegistry cvRegistry, std::span<const CVSpec> cvSpecs);
 
-        EnergyPerMol apply(const molsys::SimulationBox &simulationBox);
-
-        [[nodiscard]]
-        const CVEntry &getCVEntry(const CVLabel &label) const;
+        void apply(
+            const molsys::SimulationBox &simulationBox,
+            physicalData::PhysicalData  &physicalData
+        );
+        void addBiasEntry(std::unique_ptr<Bias> bias);
 
         CONST_GETTER(_cvEntries);
         CONST_GETTER(_biasEntries);
+        CONST_GETTER(_cvRegistry);
 
        private:
         void _updateCVValues(const molsys::SimulationBox &simulationBox);
+
+        [[nodiscard]] VirialPerMol _applyBias(
+            BiasEntry                   &entry,
+            const molsys::SimulationBox &simulationBox
+        ) const;
     };
 }   // namespace cv
 

@@ -105,7 +105,7 @@ namespace engine
           _rpmdEnergyOutput(outputFileSettings.getFileName(RpmdEnergyFile)),
           _timingsOutput(outputFileSettings.getFileName(TimingsFile)),
           _referencesOutput(referenceSettings),
-          _cvOutput(outputFileSettings.getFileName(CvFile))
+          _cvOutput(outputFileSettings.getFileName(CvFile), unitSettings)
     {
     }
 

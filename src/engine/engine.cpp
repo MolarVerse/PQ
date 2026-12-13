@@ -243,4 +243,21 @@ namespace engine
         return *_biasManager;
     }
 
+    /**
+     * @brief get the non-const reference to the bias manager
+     *
+     * @return cv::BiasManager&
+     */
+    cv::BiasManager &Engine::getBiasManager() { return *_biasManager; }
+
+    /**
+     * @brief set the bias manager for the engine
+     *
+     * @param biasManager the unique pointer to the bias manager to be set
+     */
+    void Engine::setBiasManager(std::unique_ptr<cv::BiasManager> biasManager)
+    {
+        _biasManager = std::move(biasManager);
+    }
+
 }   // namespace engine

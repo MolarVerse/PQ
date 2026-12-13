@@ -115,14 +115,14 @@ TEST_F(TestHarmonicBias, distanceAboveTheTarget)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({3.0, 4.0, 0.0});
 
-    const cv::DistanceCV       distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV             distanceCV(atom1, atom2, CVLabel("distanceCV"));
     cv::HarmonicBias<Distance> bias(
         distanceCV,
         3.0 * angstrom,
         4.0 * kcal_per_mol / (angstrom * angstrom)
     );
 
-    const auto energy = bias.apply(_simulationBox);
+    const auto energy = bias.evaluate(_simulationBox);
 
     // d = 5, delta = 2: E = 0.5 * 4 * 4 = 8, |F| = k * delta = 8
     EXPECT_NEAR(energy.numerical_value_in(kcal_per_mol), 8.0, 1e-12);
@@ -140,14 +140,14 @@ TEST_F(TestHarmonicBias, distanceBelowTheTarget)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({3.0, 4.0, 0.0});
 
-    const cv::DistanceCV       distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV             distanceCV(atom1, atom2, CVLabel("distanceCV"));
     cv::HarmonicBias<Distance> bias(
         distanceCV,
         6.0 * angstrom,
         4.0 * kcal_per_mol / (angstrom * angstrom)
     );
 
-    const auto energy = bias.apply(_simulationBox);
+    const auto energy = bias.evaluate(_simulationBox);
 
     // delta = -1: E = 2, |F| = 4, directed away from the other atom
     EXPECT_NEAR(energy.numerical_value_in(kcal_per_mol), 2.0, 1e-12);
@@ -165,14 +165,14 @@ TEST_F(TestHarmonicBias, distanceAtTheTarget)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({3.0, 4.0, 0.0});
 
-    const cv::DistanceCV       distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV             distanceCV(atom1, atom2, CVLabel("distanceCV"));
     cv::HarmonicBias<Distance> bias(
         distanceCV,
         5.0 * angstrom,
         4.0 * kcal_per_mol / (angstrom * angstrom)
     );
 
-    const auto energy = bias.apply(_simulationBox);
+    const auto energy = bias.evaluate(_simulationBox);
 
     EXPECT_NEAR(energy.numerical_value_in(kcal_per_mol), 0.0, 1e-12);
     for (const auto *atom : {atom1, atom2})
@@ -193,7 +193,7 @@ TEST_F(TestHarmonicBias, distanceScaling)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({2.0, 0.0, 0.0});
 
-    const cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
 
     const auto energyOf = [&](double target, double forceConstant)
     {
@@ -202,7 +202,7 @@ TEST_F(TestHarmonicBias, distanceScaling)
             target * angstrom,
             forceConstant * kcal_per_mol / (angstrom * angstrom)
         );
-        const auto energy = bias.apply(_simulationBox);
+        const auto energy = bias.evaluate(_simulationBox);
         _resetForces({atom1, atom2});
 
         return energy.numerical_value_in(kcal_per_mol);
@@ -235,7 +235,7 @@ TEST_F(TestHarmonicBias, distanceForcesEqualMinusTheGradient)
         auto *atom1 = _addAtom(geometry[0]);
         auto *atom2 = _addAtom(geometry[1]);
 
-        const cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+        cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
         cv::HarmonicBias<Distance> bias(
             distanceCV,
             target * angstrom,
@@ -250,7 +250,7 @@ TEST_F(TestHarmonicBias, distanceForcesEqualMinusTheGradient)
             return 0.5 * forceConstant * (distance - target) *
                    (distance - target);
         };
-        const auto energy = bias.apply(_simulationBox);
+        const auto energy = bias.evaluate(_simulationBox);
 
         EXPECT_NEAR(
             energy.numerical_value_in(kcal_per_mol),
@@ -284,7 +284,7 @@ TEST_F(TestHarmonicBias, angleForcesEqualMinusTheGradient)
             auto *arm2   = _addAtom(geometry[1]);
             auto *arm3   = _addAtom(geometry[2]);
 
-            const cv::AngleCV angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
+            cv::AngleCV angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
             cv::HarmonicBias<Angle> bias(
                 angleCV,
                 targetInDeg * deg,
@@ -300,7 +300,7 @@ TEST_F(TestHarmonicBias, angleForcesEqualMinusTheGradient)
                 return 0.5 * forceConstant * (value - target) *
                        (value - target);
             };
-            const auto energy = bias.apply(_simulationBox);
+            const auto energy = bias.evaluate(_simulationBox);
 
             EXPECT_NEAR(
                 energy.numerical_value_in(kcal_per_mol),
@@ -325,14 +325,14 @@ TEST_F(TestHarmonicBias, angleAboveTheTargetIsClosed)
     auto *arm2   = _addAtom({2.0, 0.0, 0.0});
     auto *arm3   = _addAtom({0.0, 4.0, 0.0});
 
-    const cv::AngleCV       angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
+    cv::AngleCV             angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
     cv::HarmonicBias<Angle> bias(
         angleCV,
         60.0 * deg,
         3.0 * kcal_per_mol / (rad * rad)
     );
 
-    const auto energy = bias.apply(_simulationBox);
+    const auto energy = bias.evaluate(_simulationBox);
 
     const auto delta = M_PI / 2.0 - M_PI / 3.0;
     EXPECT_NEAR(
@@ -356,14 +356,14 @@ TEST_F(TestHarmonicBias, angleBelowTheTargetIsOpened)
     auto *arm2   = _addAtom({2.0, 0.0, 0.0});
     auto *arm3   = _addAtom({0.0, 4.0, 0.0});
 
-    const cv::AngleCV       angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
+    cv::AngleCV             angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
     cv::HarmonicBias<Angle> bias(
         angleCV,
         120.0 * deg,
         3.0 * kcal_per_mol / (rad * rad)
     );
 
-    static_cast<void>(bias.apply(_simulationBox));
+    static_cast<void>(bias.evaluate(_simulationBox));
 
     EXPECT_LT(_force(arm2, 1), 0.0);
     EXPECT_LT(_force(arm3, 0), 0.0);
@@ -378,14 +378,14 @@ TEST_F(TestHarmonicBias, angleAtTheTarget)
     auto *arm2   = _addAtom({2.0, 0.0, 0.0});
     auto *arm3   = _addAtom({0.0, 4.0, 0.0});
 
-    const cv::AngleCV       angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
+    cv::AngleCV             angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
     cv::HarmonicBias<Angle> bias(
         angleCV,
         90.0 * deg,
         3.0 * kcal_per_mol / (rad * rad)
     );
 
-    const auto energy = bias.apply(_simulationBox);
+    const auto energy = bias.evaluate(_simulationBox);
 
     EXPECT_NEAR(energy.numerical_value_in(kcal_per_mol), 0.0, 1e-12);
     for (const auto *atom : {vertex, arm2, arm3})
@@ -420,7 +420,7 @@ TEST_F(TestHarmonicBias, dihedralForcesEqualMinusTheGradient)
             auto *atom3 = _addAtom(geometry[2]);
             auto *atom4 = _addAtom(geometry[3]);
 
-            const cv::DihedralCV
+            cv::DihedralCV
                 dihedralCV(atom1, atom2, atom3, atom4, CVLabel("dihedralCV"));
             cv::HarmonicBias<Angle> bias(
                 dihedralCV,
@@ -437,7 +437,7 @@ TEST_F(TestHarmonicBias, dihedralForcesEqualMinusTheGradient)
 
                 return 0.5 * forceConstant * delta * delta;
             };
-            const auto energy = bias.apply(_simulationBox);
+            const auto energy = bias.evaluate(_simulationBox);
 
             EXPECT_NEAR(
                 energy.numerical_value_in(kcal_per_mol),
@@ -466,7 +466,7 @@ TEST_F(TestHarmonicBias, dihedralAcrossThePeriodicBoundary)
     auto *atom3 = _addAtom({0.0, 0.0, 1.5});
     auto *atom4 = _addAtom({std::cos(valueInRad), std::sin(valueInRad), 2.5});
 
-    const cv::DihedralCV
+    cv::DihedralCV
         dihedralCV(atom1, atom2, atom3, atom4, CVLabel("dihedralCV"));
     cv::HarmonicBias<Angle> bias(
         dihedralCV,
@@ -474,7 +474,7 @@ TEST_F(TestHarmonicBias, dihedralAcrossThePeriodicBoundary)
         2.0 * kcal_per_mol / (rad * rad)
     );
 
-    const auto energy = bias.apply(_simulationBox);
+    const auto energy = bias.evaluate(_simulationBox);
 
     const auto shortWay = 20.0 * M_PI / 180.0;
     EXPECT_NEAR(
@@ -497,21 +497,21 @@ TEST_F(TestHarmonicBias, dihedralAcrossThePeriodicBoundary)
 /**
  * @brief the bias force is added to the forces of earlier calls
  */
-TEST_F(TestHarmonicBias, applyAccumulatesTheForces)
+TEST_F(TestHarmonicBias, evaluateAccumulatesTheForces)
 {
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({2.0, 0.0, 0.0});
 
-    const cv::DistanceCV       distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV             distanceCV(atom1, atom2, CVLabel("distanceCV"));
     cv::HarmonicBias<Distance> bias(
         distanceCV,
         1.0 * angstrom,
         2.0 * kcal_per_mol / (angstrom * angstrom)
     );
 
-    static_cast<void>(bias.apply(_simulationBox));
+    static_cast<void>(bias.evaluate(_simulationBox));
     const auto once = _force(atom1, 0);
-    static_cast<void>(bias.apply(_simulationBox));
+    static_cast<void>(bias.evaluate(_simulationBox));
 
     EXPECT_NEAR(once, 2.0, 1e-12);
     EXPECT_NEAR(_force(atom1, 0), 2.0 * once, 1e-12);
@@ -525,7 +525,7 @@ TEST_F(TestHarmonicBias, usableThroughTheBaseClass)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({2.0, 0.0, 0.0});
 
-    const cv::DistanceCV      distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV            distanceCV(atom1, atom2, CVLabel("distanceCV"));
     std::unique_ptr<cv::Bias> bias =
         std::make_unique<cv::HarmonicBias<Distance>>(
             distanceCV,
@@ -534,8 +534,41 @@ TEST_F(TestHarmonicBias, usableThroughTheBaseClass)
         );
 
     EXPECT_NEAR(
-        bias->apply(_simulationBox).numerical_value_in(kcal_per_mol),
+        bias->evaluate(_simulationBox).numerical_value_in(kcal_per_mol),
         1.0,
         1e-12
+    );
+}
+
+/**
+ * @brief the description gives the parameters as in the CV file, with their
+ * units and without a loss of digits
+ */
+TEST_F(TestHarmonicBias, describe)
+{
+    auto *atom1 = _addAtom({0.0, 0.0, 0.0});
+    auto *atom2 = _addAtom({2.0, 0.0, 0.0});
+    auto *atom3 = _addAtom({0.0, 2.0, 0.0});
+
+    cv::DistanceCV                   distanceCV(atom1, atom2, CVLabel("d_OO"));
+    const cv::HarmonicBias<Distance> distanceBias(
+        distanceCV,
+        3.5 * angstrom,
+        0.0000125 * kcal_per_mol / (angstrom * angstrom)
+    );
+    EXPECT_EQ(
+        distanceBias.describe(),
+        "harmonic cv=d_OO target=3.5 Angstrom k=1.25e-05 kcal/mol/Angstrom^2"
+    );
+
+    cv::AngleCV angleCV(atom1, atom2, atom3, CVLabel("a_OHO"));
+    const cv::HarmonicBias<Angle> angleBias(
+        angleCV,
+        109.4712 * deg,
+        5.0 * kcal_per_mol / (rad * rad)
+    );
+    EXPECT_EQ(
+        angleBias.describe(),
+        "harmonic cv=a_OHO target=109.4712 deg k=5 kcal/mol/rad^2"
     );
 }

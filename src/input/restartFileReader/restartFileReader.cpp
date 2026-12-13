@@ -228,7 +228,7 @@ namespace input::restartFile
         molsys::SimulationBox &simulationBox
     )
     {
-        if (!settings.fileSettings.isStartFileNameSetByUser())
+        if (!settings.fileSettings.is_startFileSetByUser())
             throw exc::InputFileException(
                 "\"start_file\" not set in input file"
             );

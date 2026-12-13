@@ -17,6 +17,7 @@ set(source_files
     testOutputFilesSetup.cpp
     testRingPolymerSetup.cpp
     testWaterModelSetup.cpp
+    testCVSetup.cpp
 )
 
 foreach(source_file ${source_files})

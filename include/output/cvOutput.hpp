@@ -25,7 +25,7 @@
 
 #include <cstddef>
 
-#include "output.hpp"
+#include "unitAwareOutput.hpp"
 #include "units/unit_types.hpp"
 
 namespace cv
@@ -41,13 +41,13 @@ namespace out
      * @brief writes the values of the collective variables and the energies
      * of the biases applied to them
      */
-    class CvOutput : public Output
+    class CvOutput : public UnitAwareOutput
     {
        private:
         bool _headerWritten = false;
 
        public:
-        using Output::Output;
+        using UnitAwareOutput::UnitAwareOutput;
 
         void write(
             size_t                 step,
