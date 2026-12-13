@@ -1559,9 +1559,9 @@ Possible options are:
 
    1. **off** (default) - no biases; a given ``cv_file`` is ignored
 
-   2. **on** - the biases of the ``cv_file`` are applied. The key ``cv_file`` is then mandatory.
+   2. **on** - the biases of the ``cv_file`` are applied. The key ``cv_file`` is then mandatory. Without biases in the file the run is not changed, and the CVs are only written.
 
-The energy of the biases is part of the total energy, and the biases contribute to the virial and so to the pressure. The CVs and the energy of every bias are written to the :ref:`enhancedSamplingFile`, the sum of the bias energies is the column ``TOTAL-BIAS`` of the :ref:`energyFile`.
+The energy of the biases is part of the total energy, and the biases contribute to the virial and so to the pressure. All CVs and the energy of every bias are written to the :ref:`enhancedSamplingFile`, the sum of the bias energies is the column ``TOTAL-BIAS`` of the :ref:`energyFile`.
 
 Enhanced sampling works with the job types ``mm-md``, ``qm-md`` and ``qmmm-md``. PQ stops with an error for ring polymer MD, optimizations and Hessian calculations.
 

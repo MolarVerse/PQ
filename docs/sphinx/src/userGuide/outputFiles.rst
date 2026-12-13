@@ -166,18 +166,33 @@ Stores the collective variables (CVs) and the bias energies of the :ref:`cvFile`
 
 .. code-block:: text
 
-    # bias harmonic cv=d_OO target=3.500000 k=20.000000
-    # bias harmonic cv=a_OHO target=180.000000 k=0.001523
-    # step	time	d_OO	a_OHO	bias_d_OO	bias_a_OHO	bias_total
-            20     0.01000      2.800310281324    160.721800664480      4.895657024207      0.283026875480      5.178683899687
+    # bias 1: harmonic cv=d_OO target=3.5 Angstrom k=20 kcal/mol/Angstrom^2
+    # bias 2: harmonic cv=a_OHO target=180 deg k=5 kcal/mol/rad^2
+    # step time[ps] d_OO[Angstrom] a_OHO[deg] t_HOOH[deg] bias_1_d_OO[kcal/mol] bias_2_a_OHO[kcal/mol] bias_total[kcal/mol]
+            20     0.01000      2.712093195977    176.006794835162     63.705095099867      6.207971318257      0.012143335449      6.220114653706
 
-Every line has the following format, with the biases in the order of the :ref:`cvFile`:
+Every line has the following format:
 
-    step_number time CV\ :sub:`1` ... CV\ :sub:`n` *E*:sub:`1` ... *E*:sub:`n` *E*:sub:`bias`
+    step_number time CV\ :sub:`1` ... CV\ :sub:`n` *E*:sub:`1` ... *E*:sub:`m` *E*:sub:`bias`
 
-The time is given in ps, the CVs in Å (distances) or degrees (angles and dihedrals), the energy *E*:sub:`i` of every bias and their
-sum *E*:sub:`bias` in kcal/mol. The header gives the target in the same unit as the CV and the force constant in kcal/mol/Å² or
-**kcal/mol/degree²**, while the :ref:`cvFile` has it in kcal/mol/rad².
+.. list-table::
+    :header-rows: 1
+    :widths: 24 76
+
+    * - Columns
+      - Content
+    * - ``step``, ``time``
+      - number of the step and the time in ps
+    * - one per CV
+      - the value of every CV in Å (distances) or degrees (angles and dihedrals). All CVs are written once, in the order of the
+        :ref:`cvFile`, also the ones without a bias.
+    * - ``bias_<number>_<label>``
+      - the energy *E*:sub:`i` of every bias in kcal/mol. The number is that of the bias in the header and in the :ref:`cvFile`, as a
+        CV can have more than one bias.
+    * - ``bias_total``
+      - the sum *E*:sub:`bias` of all bias energies in kcal/mol; zero without biases
+
+The target and the force constant in the header have the units of the :ref:`cvFile`.
 
 .. note::
 

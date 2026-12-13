@@ -385,7 +385,6 @@ once, in any order. Everything after a ``#`` is ignored.
     BIAS
         harmonic  cv=d_OO   target=3.5    k=20.0
         harmonic  cv=a_OHO  target=180.0  k=5.0
-        harmonic  cv=t_HOOH target=0.0    k=0.0
     END
 
 Section names, types and the names of the options (``atoms``, ``cv``,
@@ -399,7 +398,9 @@ Every line defines one CV:
 
     label type atoms=i,j,...
 
-The label is a free name without blanks and has to be unique. The atoms are
+The label is a free name without blanks and has to be unique. It is the name of
+a column of the :ref:`enhancedSamplingFile`, so ``step``, ``time`` and labels
+starting with ``bias_`` are not allowed. The atoms are
 numbered from 1 in the order of the start file, over all molecules; a range
 such as ``1-4`` is possible. No atom can appear twice in a CV.
 
@@ -437,14 +438,14 @@ Every line defines one bias on a CV of the section ``CVS``:
     :widths: 16 30 54
 
     * - Option
-      - Unit for a distance
-      - Unit for an angle or a dihedral
+      - For a distance
+      - For an angle or a dihedral
     * - ``target``
-      - Å
-      - degrees
+      - in Å, not negative
+      - in degrees; 0 to 180 for an angle, -180 to 360 for a dihedral
     * - ``k``
-      - kcal/mol/Å²
-      - kcal/mol/rad² (per radian, not per degree)
+      - in kcal/mol/Å², not negative
+      - in kcal/mol/rad² (per radian, not per degree), not negative
 
 The energy is :math:`E = \frac{1}{2} k (\xi - \xi_0)^2`, with the factor 1/2.
 The difference of two dihedrals is taken over the shorter way, so a dihedral
@@ -452,8 +453,10 @@ of 175° is 10° away from a target of -175°. A CV can have more than one bias.
 
 .. Note::
 
-    Only CVs with a bias are written to the :ref:`enhancedSamplingFile`. To
-    follow a CV without influencing it, give it a bias with ``k=0``.
+    All CVs are written to the :ref:`enhancedSamplingFile`, with or without a
+    bias. The section ``BIAS`` can be left out: the run is then not biased, and
+    the file is a simple way to follow distances, angles and dihedrals during a
+    simulation.
 
 .. Note::
 

@@ -1,12 +1,13 @@
 # Collective variables: label, type and the atoms (numbered from 1 as in the
-# start file)
+# start file). All of them are written to the output file.
 
 CVS
     # distance of the two oxygen atoms
     d_OO   distance  atoms=1,4
     # O-H...O angle of the hydrogen bond; the first atom is the vertex
     a_OHO  angle     atoms=2,1,4
-    # rotation of the acceptor water about the O...O axis
+    # rotation of the acceptor water about the O...O axis; it has no bias and
+    # is only written
     t_HOOH dihedral  atoms=3,1,4,5
 END
 
@@ -18,6 +19,4 @@ BIAS
     harmonic cv=d_OO   target=3.5   k=20.0
     # weak restraint that keeps the hydrogen bond linear
     harmonic cv=a_OHO  target=180.0 k=5.0
-    # k = 0: no force, the dihedral is only written to the output file
-    harmonic cv=t_HOOH target=0.0   k=0.0
 END
