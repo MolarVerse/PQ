@@ -68,56 +68,65 @@ TEST_F(TestEnergyOutput, writeInfoForceFieldNotActive)
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|                                     PQ info file                    "
-        "                  |"
+
+        "|                                                  PQ info file   "
+        "                                                |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   SIMULATION-TIME       100.00000 ps       TEMPERATURE             "
-        "1.00000 K          |"
+
+        "|   SIMULATION-TIME       100.00000 ps                    TEMPERAT"
+        "URE             1.00000 K                       |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   PRESSURE                2.00000 bar      E(TOT)                 "
-        "12.00000 kcal/mol   |"
+
+        "|   PRESSURE                2.00000 bar                   E(TOT)  "
+        "               12.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(KIN)                  3.00000 kcal/mol E(INTRA)               "
-        "19.00000 kcal/mol   |"
+
+        "|   E(KIN)                  3.00000 kcal_mol-1            E(INTRA)"
+        "               19.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(COUL)                 4.00000 kcal/mol E(NON-COUL)             "
-        "5.00000 kcal/mol   |"
+
+        "|   E(COUL)                 4.00000 kcal_mol-1            E(NON-CO"
+        "UL)             5.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   MOMENTUM                1.0e+01 amuA/fs  LOOPTIME                "
-        "0.10000 s          |"
+
+        "|   MOMENTUM                1.0e+01 g_mol-1_Angstrom_fs-1 LOOPTIME"
+        "                0.10000 s                       |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
 }
 
@@ -155,68 +164,79 @@ TEST_F(TestEnergyOutput, writeInfoForceFieldActive)
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|                                     PQ info file                    "
-        "                  |"
+
+        "|                                                  PQ info file   "
+        "                                                |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   SIMULATION-TIME       100.00000 ps       TEMPERATURE             "
-        "1.00000 K          |"
+
+        "|   SIMULATION-TIME       100.00000 ps                    TEMPERAT"
+        "URE             1.00000 K                       |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   PRESSURE                2.00000 bar      E(TOT)                 "
-        "94.00000 kcal/mol   |"
+
+        "|   PRESSURE                2.00000 bar                   E(TOT)  "
+        "               94.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(KIN)                  3.00000 kcal/mol E(INTRA)               "
-        "19.00000 kcal/mol   |"
+
+        "|   E(KIN)                  3.00000 kcal_mol-1            E(INTRA)"
+        "               19.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(COUL)                 4.00000 kcal/mol E(NON-COUL)             "
-        "5.00000 kcal/mol   |"
+
+        "|   E(COUL)                 4.00000 kcal_mol-1            E(NON-CO"
+        "UL)             5.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(BOND)                19.00000 kcal/mol E(ANGLE)               "
-        "20.00000 kcal/mol   |"
+
+        "|   E(BOND)                19.00000 kcal_mol-1            E(ANGLE)"
+        "               20.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(DIHEDRAL)            21.00000 kcal/mol E(IMPROPER)            "
-        "22.00000 kcal/mol   |"
+
+        "|   E(DIHEDRAL)            21.00000 kcal_mol-1            E(IMPROP"
+        "ER)            22.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   MOMENTUM                1.0e+01 amuA/fs  LOOPTIME                "
-        "0.10000 s          |"
+
+        "|   MOMENTUM                1.0e+01 g_mol-1_Angstrom_fs-1 LOOPTIME"
+        "                0.10000 s                       |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
 }
 
@@ -254,62 +274,72 @@ TEST_F(TestEnergyOutput, writeInfoManostatIsActive)
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|                                     PQ info file                    "
-        "                  |"
+
+        "|                                                  PQ info file   "
+        "                                                |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   SIMULATION-TIME       100.00000 ps       TEMPERATURE             "
-        "1.00000 K          |"
+
+        "|   SIMULATION-TIME       100.00000 ps                    TEMPERAT"
+        "URE             1.00000 K                       |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   PRESSURE                2.00000 bar      E(TOT)                 "
-        "12.00000 kcal/mol   |"
+
+        "|   PRESSURE                2.00000 bar                   E(TOT)  "
+        "               12.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(KIN)                  3.00000 kcal/mol E(INTRA)               "
-        "19.00000 kcal/mol   |"
+
+        "|   E(KIN)                  3.00000 kcal_mol-1            E(INTRA)"
+        "               19.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(COUL)                 4.00000 kcal/mol E(NON-COUL)             "
-        "5.00000 kcal/mol   |"
+
+        "|   E(COUL)                 4.00000 kcal_mol-1            E(NON-CO"
+        "UL)             5.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   VOLUME                 11.00000 A^3      DENSITY                "
-        "12.00000 g/cm^3     |"
+
+        "|   VOLUME                 11.00000 Angstrom3             DENSITY "
+        "               12.00000 g_cm-3                  |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   MOMENTUM                1.0e+01 amuA/fs  LOOPTIME                "
-        "0.10000 s          |"
+
+        "|   MOMENTUM                1.0e+01 g_mol-1_Angstrom_fs-1 LOOPTIME"
+        "                0.10000 s                       |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
 }
 
@@ -348,68 +378,79 @@ TEST_F(TestEnergyOutput, writeInfoManostatIsActiveWithFixedAxis)
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|                                     PQ info file                    "
-        "                  |"
+
+        "|                                                  PQ info file   "
+        "                                                |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   SIMULATION-TIME       100.00000 ps       TEMPERATURE             "
-        "1.00000 K          |"
+
+        "|   SIMULATION-TIME       100.00000 ps                    TEMPERAT"
+        "URE             1.00000 K                       |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   PRESSURE                2.00000 bar      E(TOT)                 "
-        "12.00000 kcal/mol   |"
+
+        "|   PRESSURE                2.00000 bar                   E(TOT)  "
+        "               12.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(KIN)                  3.00000 kcal/mol E(INTRA)               "
-        "19.00000 kcal/mol   |"
+
+        "|   E(KIN)                  3.00000 kcal_mol-1            E(INTRA)"
+        "               19.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(COUL)                 4.00000 kcal/mol E(NON-COUL)             "
-        "5.00000 kcal/mol   |"
+
+        "|   E(COUL)                 4.00000 kcal_mol-1            E(NON-CO"
+        "UL)             5.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   VOLUME                 11.00000 A^3      DENSITY                "
-        "12.00000 g/cm^3     |"
+
+        "|   VOLUME                 11.00000 Angstrom3             DENSITY "
+        "               12.00000 g_cm-3                  |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   P(COUPLED)              2.50000 bar                               "
-        "                  |"
+
+        "|   P(COUPLED)              2.50000 bar                           "
+        "                                                |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   MOMENTUM                1.0e+01 amuA/fs  LOOPTIME                "
-        "0.10000 s          |"
+
+        "|   MOMENTUM                1.0e+01 g_mol-1_Angstrom_fs-1 LOOPTIME"
+        "                0.10000 s                       |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
 }
 
@@ -448,56 +489,65 @@ TEST_F(TestEnergyOutput, writeInfoQmIsActive)
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|                                     PQ info file                    "
-        "                  |"
+
+        "|                                                  PQ info file   "
+        "                                                |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   SIMULATION-TIME       100.00000 ps       TEMPERATURE             "
-        "1.00000 K          |"
+
+        "|   SIMULATION-TIME       100.00000 ps                    TEMPERAT"
+        "URE             1.00000 K                       |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   PRESSURE                2.00000 bar      E(TOT)                  "
-        "8.00000 kcal/mol   |"
+
+        "|   PRESSURE                2.00000 bar                   E(TOT)  "
+        "                8.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(QM)                   5.00000 kcal/mol N(QM-ATOMS)             "
-        "0.00000 -          |"
+
+        "|   E(QM)                   5.00000 kcal_mol-1            N(QM-ATO"
+        "MS)             0.00000 -                       |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(KIN)                  3.00000 kcal/mol E(INTRA)                "
-        "0.00000 kcal/mol   |"
+
+        "|   E(KIN)                  3.00000 kcal_mol-1            E(INTRA)"
+        "                0.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   MOMENTUM                1.0e+01 amuA/fs  LOOPTIME                "
-        "0.10000 s          |"
+
+        "|   MOMENTUM                1.0e+01 g_mol-1_Angstrom_fs-1 LOOPTIME"
+        "                0.10000 s                       |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
 }
 
@@ -536,62 +586,72 @@ TEST_F(TestEnergyOutput, writeInfoNoseHooverActive)
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|                                     PQ info file                    "
-        "                  |"
+
+        "|                                                  PQ info file   "
+        "                                                |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   SIMULATION-TIME       100.00000 ps       TEMPERATURE             "
-        "1.00000 K          |"
+
+        "|   SIMULATION-TIME       100.00000 ps                    TEMPERAT"
+        "URE             1.00000 K                       |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   PRESSURE                2.00000 bar      E(TOT)                 "
-        "12.00000 kcal/mol   |"
+
+        "|   PRESSURE                2.00000 bar                   E(TOT)  "
+        "               12.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(KIN)                  3.00000 kcal/mol E(INTRA)               "
-        "19.00000 kcal/mol   |"
+
+        "|   E(KIN)                  3.00000 kcal_mol-1            E(INTRA)"
+        "               19.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(COUL)                 4.00000 kcal/mol E(NON-COUL)             "
-        "5.00000 kcal/mol   |"
+
+        "|   E(COUL)                 4.00000 kcal_mol-1            E(NON-CO"
+        "UL)             5.00000 kcal_mol-1              |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   E(NH-MOMENTUM)         11.00000 kcal/mol E(NH-FRICTION)         "
-        "12.00000 kcal/mol   |"
+
+        "|   E(NH-MOMENTUM)         11.00000 kcal_mol-1            E(NH-FRI"
+        "CTION)         12.00000 -                       |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "|   MOMENTUM                1.0e+01 amuA/fs  LOOPTIME                "
-        "0.10000 s          |"
+
+        "|   MOMENTUM                1.0e+01 g_mol-1_Angstrom_fs-1 LOOPTIME"
+        "                0.10000 s                       |"
     );
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "----------------------------------------------------------------------"
-        "-------------------"
+
+        "------------------------------------------------------------------"
+        "-------------------------------------------------"
     );
 }
 
@@ -630,15 +690,15 @@ TEST_F(TestEnergyOutput, writeInfoQmmmSubtractsQMReferenceEnergy)
 
     EXPECT_NE(
         content.find(
-            "|   E(QM)                   5.00000 kcal/mol N(QM-ATOMS)       "
-            "      0.00000 -          |"
+            "|   E(QM)                   5.00000 kcal_mol-1            N("
+            "QM-ATOMS)             0.00000 -                       |"
         ),
         std::string::npos
     );
     EXPECT_NE(
         content.find(
-            "|   N(SM-MOL)               1.00000 -        E(QM-REF)         "
-            "      2.00000 kcal/mol   |"
+            "|   N(SM-MOL)               1.00000 -                     E("
+            "QM-REF)               2.00000 kcal_mol-1              |"
         ),
         std::string::npos
     );
