@@ -441,6 +441,20 @@ The ``energy_file`` keyword sets the name for the :ref:`energyFile`, in which th
 
 .. centered:: *default value* = "default.en"
 
+.. _enhancedSamplingFileKey:
+
+Enhanced Sampling File
+======================
+
+.. admonition:: Key
+    :class: tip
+
+    enhanced-sampling-output = {file} -> "default.enhanced-sampling"
+
+The ``enhanced-sampling-output`` keyword sets the name for the :ref:`enhancedSamplingFile`, which stores the collective variables and the bias energies. It is only written if :ref:`enhanced-sampling <enhancedSamplingKey>` is ``on``.
+
+.. centered:: *default value* = "default.enhanced-sampling"
+
 .. _forcefilekey:
 
 Force File
@@ -735,6 +749,8 @@ input file. Further information about the individual files can be found in the :
     is set to ``on`` or ``bonded``, or when :ref:`shake <shakeKey>` is set to
     ``on`` or ``shake``. ``parameter_file`` becomes mandatory when
     :ref:`force-field <forcefieldKey>` is set to ``on`` or ``bonded``.
+    ``cv_file`` becomes mandatory when
+    :ref:`enhanced-sampling <enhancedSamplingKey>` is ``on``.
 
 .. _moldescriptorfileKey:
 
@@ -836,6 +852,18 @@ Intra-NonBonded_File
     :class: tip
 
     intra-nonbonded_file = {file}
+
+.. _cvFileKey:
+
+Collective Variable File
+========================
+
+.. admonition:: Key
+    :class: tip
+
+    cv_file = {file}
+
+The :ref:`cvFile` defines the collective variables and the biases of a run with :ref:`enhanced-sampling <enhancedSamplingKey>`. It has to exist if the key is given, but its content is ignored if enhanced sampling is ``off``.
 
 .. _simulationboxKeys:
 
@@ -1502,6 +1530,50 @@ Distance Constraints
 With the ``distance-constraints`` keyword it is possible to activate distance constraints for the simulation. The distance constraints are defined *via* the :ref:`topologyFile`.
 
 .. centered:: *default value* = "off"
+
+.. _enhancedSamplingKeys:
+
+**********************
+Enhanced Sampling Keys
+**********************
+
+.. _enhancedSamplingKey:
+
+Enhanced Sampling
+=================
+
+.. admonition:: Key
+    :class: tip
+
+    enhanced-sampling = {bool} -> false
+
+With ``enhanced-sampling = on`` PQ reads collective variables (CVs) and biases from the :ref:`cvFile` given by :ref:`cv_file <cvFileKey>`, and adds the forces of the biases in every step. A CV is a distance, an angle or a dihedral between atoms; a bias is an energy that depends on one CV. At the moment there is one type, the harmonic bias
+
+.. math::
+
+    E = \frac{1}{2} k (\xi - \xi_0)^2
+
+with the CV :math:`\xi`, its target :math:`\xi_0` and the force constant :math:`k`. It can be used for umbrella sampling or as a restraint.
+
+Possible options are:
+
+   1. **off** (default) - no biases; a given ``cv_file`` is ignored
+
+   2. **on** - the biases of the ``cv_file`` are applied. The key ``cv_file`` is then mandatory.
+
+The energy of the biases is part of the total energy, and the biases contribute to the virial and so to the pressure. The CVs and the energy of every bias are written to the :ref:`enhancedSamplingFile`, the sum of the bias energies is the column ``TOTAL-BIAS`` of the :ref:`energyFile`.
+
+Enhanced sampling works with the job types ``mm-md``, ``qm-md`` and ``qmmm-md``. PQ stops with an error for ring polymer MD, optimizations and Hessian calculations.
+
+.. code-block:: text
+
+    jobtype           = mm-md;
+    enhanced-sampling = on;
+    cv_file           = bias.dat;
+
+See ``examples/h2o_mm_umbrella`` for a complete input.
+
+.. centered:: *default value* = false
 
 .. _mmKeys:
 

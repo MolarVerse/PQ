@@ -1,0 +1,4 @@
+- Add enhanced sampling for `mm-md`, `qm-md` and `qmmm-md`: `enhanced-sampling = on` applies harmonic biases (umbrella sampling, restraints) to collective variables.
+- The new `cv_file` defines the collective variables (distance, angle or dihedral between atoms) and the biases with their target and force constant.
+- The values of the collective variables and the energy of every bias are written to the new `.enhanced-sampling` file (`enhanced-sampling-output`).
+- The bias energy is part of the total energy and the new column `TOTAL-BIAS` of the energy and info files; the biases also contribute to the virial and the pressure.

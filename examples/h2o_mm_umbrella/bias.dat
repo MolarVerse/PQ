@@ -1,0 +1,23 @@
+# Collective variables: label, type and the atoms (numbered from 1 as in the
+# start file)
+
+CVS
+    # distance of the two oxygen atoms
+    d_OO   distance  atoms=1,4
+    # O-H...O angle of the hydrogen bond; the first atom is the vertex
+    a_OHO  angle     atoms=2,1,4
+    # rotation of the acceptor water about the O...O axis
+    t_HOOH dihedral  atoms=3,1,4,5
+END
+
+# Biases: E = k/2 (CV - target)^2
+# target in Angstrom or degrees, k in kcal/mol/Angstrom^2 or kcal/mol/rad^2
+
+BIAS
+    # window of the umbrella sampling
+    harmonic cv=d_OO   target=3.5   k=20.0
+    # weak restraint that keeps the hydrogen bond linear
+    harmonic cv=a_OHO  target=180.0 k=5.0
+    # k = 0: no force, the dihedral is only written to the output file
+    harmonic cv=t_HOOH target=0.0   k=0.0
+END

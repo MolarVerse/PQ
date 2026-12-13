@@ -1,2 +1,5 @@
 - Add basic framework structure (data handling and reading) for collective variables
 - Add `out::CvOutput`, `EngineOutput::writeCvFile`, `Bias::describe()` and a `BiasManager` that owns the CVs, refreshes their values in `apply()` and keeps per-step bias energies.
+- Wire the collective variables into the MD engines: the keys `enhanced-sampling`, `cv_file` and `enhanced-sampling-output`, `setup::CVSetup` building the `BiasManager` from the CV file, and `MDEngine` applying it after the force calculation.
+- Add the bias energy to `PhysicalData` (total energy, averages, `TOTAL-BIAS` column) and the bias forces to the virial; ring polymer MD, optimizations and Hessian runs are rejected with enhanced sampling.
+- Add integration tests of the biases (energies, forces and virial against formulas, energy conservation, output files, a PySCF run, error messages) and the example `h2o_mm_umbrella`.

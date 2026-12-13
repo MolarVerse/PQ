@@ -125,7 +125,7 @@ line follows the first line.
 
 Stores information about the energy and various other quantities of the system for every frame in the following format:
 
-    step_number *T* *P* *E*:sub:`tot` *E*:sub:`QM` *N*:sub:`QM-atoms` *E*:sub:`kin` *E*:sub:`intra` *E*:sub:`Coulomb` *E*:sub:`non-Coulomb` *E*:sub:`bond` *E*:sub:`angle` *E*:sub:`dihedral` *E*:sub:`improper` *N*:sub:`SM-mol` *E*:sub:`QM-ref` *V* *ρ* *P*:sub:`coupled` *E*:sub:`p-NH` *E*:sub:`χ-NH` *r*:sub:`lower` *r*:sub:`upper` *p* looptime
+    step_number *T* *P* *E*:sub:`tot` *E*:sub:`QM` *N*:sub:`QM-atoms` *E*:sub:`kin` *E*:sub:`intra` *E*:sub:`Coulomb` *E*:sub:`non-Coulomb` *E*:sub:`bond` *E*:sub:`angle` *E*:sub:`dihedral` *E*:sub:`improper` *N*:sub:`SM-mol` *E*:sub:`QM-ref` *V* *ρ* *P*:sub:`coupled` *E*:sub:`p-NH` *E*:sub:`χ-NH` *r*:sub:`lower` *r*:sub:`upper` *E*:sub:`bias` *p* looptime
 
 .. csv-table::
     :file: en_file_entries.csv
@@ -145,12 +145,44 @@ Stores information about the energy and various other quantities of the system f
         | **P***:  Only printed if pressure coupling is enabled and at least one axis is fixed (*via* the :ref:`fixedaxiskey` key in the ``.in`` file)
         | **NH**:  Only printed if the Nose Hoover chain thermostat is enabled *via* the :ref:`thermostatKey` key in the ``.in`` file
         | **DC**:  Only printed if distance constraints are applied
+        | **ES**:  Only printed if enhanced sampling is enabled *via* the :ref:`enhancedSamplingKey` key in the ``.in`` file
     
     If the interval at which the results are printed to the output files is changed *via* the :ref:`outputfreqKey` key in the ``.in`` file, 
     the values in the ``.en`` file are averaged over the respective interval.
     
     All printed quantities in correct ordering and with associated units are given in the ``.info`` output file, which 
     is described in section :ref:`infoFile`.
+
+.. _enhancedSamplingFile:
+
+**********************
+Enhanced Sampling File
+**********************
+
+**File Type:** ``.enhanced-sampling``
+
+Stores the collective variables (CVs) and the bias energies of the :ref:`cvFile`. It is only written if
+:ref:`enhanced-sampling <enhancedSamplingKey>` is ``on``. The header has one line per bias and the names of the columns:
+
+.. code-block:: text
+
+    # bias harmonic cv=d_OO target=3.500000 k=20.000000
+    # bias harmonic cv=a_OHO target=180.000000 k=0.001523
+    # step	time	d_OO	a_OHO	bias_d_OO	bias_a_OHO	bias_total
+            20     0.01000      2.800310281324    160.721800664480      4.895657024207      0.283026875480      5.178683899687
+
+Every line has the following format, with the biases in the order of the :ref:`cvFile`:
+
+    step_number time CV\ :sub:`1` ... CV\ :sub:`n` *E*:sub:`1` ... *E*:sub:`n` *E*:sub:`bias`
+
+The time is given in ps, the CVs in Å (distances) or degrees (angles and dihedrals), the energy *E*:sub:`i` of every bias and their
+sum *E*:sub:`bias` in kcal/mol. The header gives the target in the same unit as the CV and the force constant in kcal/mol/Å² or
+**kcal/mol/degree²**, while the :ref:`cvFile` has it in kcal/mol/rad².
+
+.. note::
+
+    The values belong to the printed step and are not averaged over the interval set by the :ref:`outputfreqKey` key, unlike the
+    column *E*:sub:`bias` of the :ref:`energyFile`.
 
 .. _forceFile:
 
