@@ -35,7 +35,7 @@ same run without a bias.
 * Runs of one step of 1e-6 fs from rest: nothing moves, so the output belongs
   to the start file. They check the CV, the energy, the forces and the virial.
 * Short dynamics check the energy conservation, the averages of the energy
-  file, and that a bias with k = 0 only watches its CV.
+  file, and that CVs without a bias are only watched.
 * A QM run (PySCF) checks that the bias is added to the QM forces as well.
 * Wrong input has to stop with an error message.
 """
@@ -144,10 +144,11 @@ def _bias_forces(names, atoms, step=1e-4):
 
 
 def _cv_file(names, biases=None):
-    biases = BIASES if biases is None else biases
+    """The text of a CV file; biases is a list of (name, target, k)."""
+    if biases is None:
+        biases = [(name, *BIASES[name]) for name in names]
     lines = ["CVS", *(CVS[name] for name in names), "END", "BIAS"]
-    for name in names:
-        target, k = biases[name]
+    for name, target, k in biases:
         lines.append(f"harmonic cv={name} target={target} k={k}")
     return "\n".join([*lines, "END"]) + "\n"
 
@@ -291,27 +292,48 @@ def test_the_energy_file_averages_and_the_cv_file_does_not(
         assert average == pytest.approx(
             sum(block) / 5, abs=ENERGY_TOLERANCE)
 
-    # the file says which biases it belongs to
-    header = [line for line in pathlib.Path("cvs.out").read_text().splitlines()
-              if line.startswith("#")]
-    assert len(header) == len(names) + 1
-    for line, name in zip(header, names):
-        assert line.startswith(
-            f"# bias harmonic cv={name} target={BIASES[name][0]:.6f} k=")
-    assert header[-1].split()[1:] == [
-        "step", "time", *names, *(f"bias_{name}" for name in names),
-        "bias_total"]
+
+@pytest.mark.parametrize(
+    "example_dir", ["enhanced_sampling/"], indirect=False)
+def test_every_cv_is_written_once_and_the_biases_are_numbered(
+        test_with_data_dir):
+    """The CVs are in the order of the file, with or without a bias, and two
+    biases on the same CV have their own columns."""
+    atoms = _atoms("direct")
+    names = ["tors", "dist", "bend"]
+    biases = [("dist", 3.5, 20.0), ("bend", 120.0, 15.0), ("dist", 2.5, 4.25)]
+    _run("bias", atoms, _cv_file(names, biases))
+
+    lines = pathlib.Path(OUTPUT).read_text().splitlines()
+    assert lines[:4] == [
+        "# bias 1: harmonic cv=dist target=3.5 Angstrom "
+        "k=20 kcal/mol/Angstrom^2",
+        "# bias 2: harmonic cv=bend target=120 deg k=15 kcal/mol/rad^2",
+        "# bias 3: harmonic cv=dist target=2.5 Angstrom "
+        "k=4.25 kcal/mol/Angstrom^2",
+        "# step time[ps] tors[deg] dist[Angstrom] bend[deg] "
+        "bias_1_dist[kcal/mol] bias_2_bend[kcal/mol] bias_3_dist[kcal/mol] "
+        "bias_total[kcal/mol]"]
+
+    [row] = _rows(OUTPUT)
+    energies = [_bias_energy(name, _cv(name, atoms), target, k)
+                for name, target, k in biases]
+    assert row[2:] == pytest.approx(
+        [*(_cv(name, atoms) for name in names), *energies, sum(energies)],
+        abs=ENERGY_TOLERANCE)
+    assert _energies("bias")["TOTAL-BIAS"] == pytest.approx(
+        [sum(energies)], abs=ENERGY_TOLERANCE)
 
 
 @pytest.mark.parametrize(
     "example_dir", ["enhanced_sampling/"], indirect=False)
-def test_a_bias_without_force_constant_only_watches(test_with_data_dir):
-    """k = 0 writes the CV along a trajectory that it does not change, and a
-    CV file is ignored while enhanced sampling is off."""
+def test_cvs_without_a_bias_are_only_watched(test_with_data_dir):
+    """Without a section BIAS the CVs are written along a trajectory that they
+    do not change, and a CV file is ignored while enhanced sampling is off."""
     names = list(CVS)
-    watch = {name: (target, 0.0) for name, (target, _) in BIASES.items()}
+    cv_file = "\n".join(["CVS", *CVS.values(), "END"]) + "\n"
     _run("free", _atoms("periodic"), replacements=DYNAMICS)
-    _run("bias", _atoms("periodic"), _cv_file(names, watch), DYNAMICS)
+    _run("bias", _atoms("periodic"), cv_file, DYNAMICS)
     pathlib.Path(OUTPUT).rename("watched")
     _run("off", _atoms("periodic"), replacements=DYNAMICS,
          extra="enhanced-sampling = off; cv_file = cv.dat;\n")
@@ -329,7 +351,7 @@ def test_a_bias_without_force_constant_only_watches(test_with_data_dir):
         # the coordinates have 8 digits
         assert row[2:5] == pytest.approx(
             [_cv(name, atoms) for name in names], abs=1e-5)
-        assert row[5:] == [0.0] * 4
+        assert row[5:] == [0.0]   # the sum of no biases
 
 
 @pytest.mark.parametrize("example_dir", ["pyscf/"], indirect=False)
@@ -377,22 +399,35 @@ def _harmonic(text):
 @pytest.mark.parametrize(
     "example_dir", ["enhanced_sampling/"], indirect=False)
 @pytest.mark.parametrize("cv_file, message", [
-    ("CVS\nd distance atoms=1,7\nEND\n", "out of range"),
+    ("CVS\nd distance atoms=1,7\nEND\n",
+     "CV 'd': atom 7 does not exist - the system has 6 atoms"),
     ("CVS\nd distance atoms=0,1\nEND\n", "indices are 1-based"),
     ("CVS\nd distance atoms=1,1\nEND\n", "appears more than once"),
     ("CVS\nd distance atoms=1,2,3\nEND\n", "correct number of atom indices"),
     ("CVS\nd torsion atoms=1,2\nEND\n", "invalid CV type: torsion"),
     ("CVS\nd distance atoms=1,2\nd angle atoms=1,2,3\nEND\n",
      "already exists"),
+    ("CVS\nbias_1 distance atoms=1,2\nEND\n", "'bias_1' is reserved"),
     ("CVS\nd distance atoms=1,2\n", "ended abnormally"),
-    (_harmonic("harmonic cv=x target=3 k=1"), "not found in registry"),
+    (_harmonic("harmonic cv=x target=3 k=1"),
+     "Line 5: the bias uses the CV 'x', which is not defined"),
     (_harmonic("harmonic cv=d target=3"), "missing required key 'k'"),
     (_harmonic("harmonic cv=d target=3 k=1kcal"), "invalid value '1kcal'"),
+    (_harmonic("harmonic cv=d target=3 k=-1"),
+     "Line 5: the force constant k of a harmonic bias must not be negative"),
+    (_harmonic("harmonic cv=d target=-3 k=1"),
+     "Line 5: the target of a bias on a distance must not be negative"),
+    ("CVS\na angle atoms=1,2,3\nEND\nBIAS\nharmonic cv=a target=200 k=1\nEND\n",
+     "between 0 and 180 degrees, got 200"),
+    ("CVS\nt dihedral atoms=3,1,4,5\nEND\n"
+     "BIAS\nharmonic cv=t target=400 k=1\nEND\n",
+     "between -180 and 360 degrees, got 400"),
     (_harmonic("harmonic cv=d target=3 k=1 width=2"), "unexpected keys"),
     (_harmonic("gaussian cv=d target=3 k=1"), "Invalid bias type 'gaussian'"),
 ], ids=["atom_out_of_range", "atom_0", "repeated_atom", "number_of_atoms",
-        "cv_type", "repeated_label", "missing_end", "unknown_cv", "missing_k",
-        "value", "unknown_key", "bias_type"])
+        "cv_type", "repeated_label", "reserved_label", "missing_end",
+        "unknown_cv", "missing_k", "value", "negative_k", "distance_target",
+        "angle_target", "dihedral_target", "unknown_key", "bias_type"])
 def test_a_wrong_cv_file_stops_with_an_error(
         test_with_data_dir, cv_file, message):
     _assert_error(message, cv_file)
@@ -401,7 +436,7 @@ def test_a_wrong_cv_file_stops_with_an_error(
 @pytest.mark.parametrize(
     "example_dir", ["enhanced_sampling/"], indirect=False)
 def test_enhanced_sampling_needs_md_and_a_cv_file(test_with_data_dir):
-    _assert_error("CV file not set", extra="enhanced-sampling = on;\n")
+    _assert_error("enhanced-sampling = on needs a CV file", extra="enhanced-sampling = on;\n")
     _assert_error(
         "only be used with MD job types", DISTANCE,
         replacements=(("jobtype = mm-md;", "jobtype = mm-opt;"),
