@@ -54,7 +54,6 @@
 #include "outputFileSettings.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
-#include "stdoutOutput.hpp"
 #include "steepestDescent.hpp"
 #include "terminalProgressBar.hpp"
 #include "timingsSettings.hpp"
@@ -306,8 +305,7 @@ namespace engine
         const auto elapsedTime =
             timings::GlobalTimer::get().calculateElapsedTime();
 
-        getEngineOutput().getLogOutput().writeEndedNormally(elapsedTime);
-        out::StdoutOutput::writeEndedNormally(elapsedTime);
+        out::LogOutput::get().writeEndedNormally(elapsedTime, true);
     }
 
     /**
@@ -472,8 +470,7 @@ namespace engine
         const auto msg =
             std::format("Optimizer converged after {} epochs.", getStep());
 
-        getLogOutput().writeInfo(msg);
-        out::StdoutOutput::writeInfo(msg);
+        out::LogOutput::get().writeInfo(msg, true);
     }
 
     void HessianEngine::_takeOptimizationStep()
@@ -507,14 +504,11 @@ namespace engine
                     getStep(),
                     nSteps
                 );
-                getLogOutput().writeOptWarning(headerMessage);
-                out::StdoutOutput::writeOptWarning(headerMessage);
+                auto &logOutput = out::LogOutput::get();
+                logOutput.writeOptWarning(headerMessage, true);
 
                 for (const auto &message : msg)
-                {
-                    getLogOutput().writeOptWarning(message);
-                    out::StdoutOutput::writeOptWarning(message);
-                }
+                    logOutput.writeOptWarning(message, true);
             }
         }
 
@@ -579,7 +573,8 @@ namespace engine
 
     void HessianEngine::_writeOptimizationSetupInfo()
     {
-        getEngineOutput().getLogOutput().writeSetupInfo(
+        auto &logOutput = out::LogOutput::get();
+        logOutput.writeSetupInfo(
             std::format(
                 "Optimize before Hessian:    {}",
                 getSettings().hessianSettings.get_optimizeBeforeHessian()
@@ -587,7 +582,7 @@ namespace engine
                     : "false"
             )
         );
-        getEngineOutput().getLogOutput().writeSetupInfo(
+        logOutput.writeSetupInfo(
             std::format(
                 "Optimizer:                  {}",
                 OptimizerTypeMeta::toString(
@@ -595,7 +590,7 @@ namespace engine
                 )
             )
         );
-        getEngineOutput().getLogOutput().writeSetupInfo(
+        logOutput.writeSetupInfo(
             std::format(
                 "Learning rate strategy:     {}",
                 LearningRateMeta::toString(
@@ -603,7 +598,7 @@ namespace engine
                 )
             )
         );
-        getEngineOutput().getLogOutput().writeEmptyLine();
+        logOutput.writeEmptyLine();
     }
 
     std::shared_ptr<physicalData::PhysicalData> HessianEngine::

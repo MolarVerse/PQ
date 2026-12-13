@@ -33,7 +33,6 @@
 #include "logOutput.hpp"
 #include "nonCoulombicsSection.hpp"
 #include "settings.hpp"
-#include "stdoutOutput.hpp"
 #include "typesSection.hpp"
 
 namespace input::parameterFile
@@ -113,14 +112,11 @@ namespace input::parameterFile
      * null pointer if it is not needed
      * @param forceField Force field that the file fills, a null pointer if it
      * is not needed
-     * @param logOutput Reference to the LogOutput object used for logging read
-     * operations
      */
     void readParameterFile(
         Settings                  &settings,
         pot::ForceFieldNonCoulomb *forceFieldNonCoulomb,
-        ff::ForceField            *forceField,
-        out::LogOutput            &logOutput
+        ff::ForceField            *forceField
     )
     {
         if (!settings.forceFieldSettings.isActive())
@@ -133,8 +129,7 @@ namespace input::parameterFile
 
         const auto fileName = settings.fileSettings.get_parameterFile();
 
-        out::StdoutOutput::writeRead("Parameter File", fileName);
-        logOutput.writeRead("Parameter File", fileName);
+        out::LogOutput::get().writeRead("Parameter File", fileName, true);
 
         ParameterFileReader parameterFileReader(
             fileName,

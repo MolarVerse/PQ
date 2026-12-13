@@ -82,20 +82,19 @@ namespace setup
     void setupRequestedJob(engine::Engine& engine, Settings& settings);
 
     void startSetup();
-    void endSetup(engine::Engine&);
+    void endSetup();
 
     void readFiles(
         Settings&                       settings,
         molsys::SimulationBox&          simulationBox,
         constraints::Constraints&       constraints,
         ff::ForceField&                 forceField,
-        out::LogOutput&                 logOutput,
         pot::NonCoulombPotential*       nonCoulombPotential,
         intraNonBonded::IntraNonBonded& intraNonBonded
     );
     void setupEngine(engine::Engine&);
 
-    void writeEngineSetupInfo(out::LogOutput& logOutput, JobType jobType);
+    void writeEngineSetupInfo(JobType jobType);
 }   // namespace setup
 
 #endif   // SETUP__SETUP_HPP

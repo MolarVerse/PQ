@@ -33,7 +33,7 @@
 #include "constraints.hpp"
 #include "constraintsSetup.hpp"
 #include "engine.hpp"
-#include "engineOutput.hpp"
+#include "logOutput.hpp"
 #include "molecule.hpp"
 #include "moleculeType.hpp"
 #include "orthorhombicBox.hpp"
@@ -277,9 +277,10 @@ TEST_F(TestSetup, constraintsSetupLogsToleranceAndMaxIterOfSettings)
     setup::ConstraintsSetup constraintsSetup(*_engine);
     constraintsSetup.writeTolerance();
     constraintsSetup.writeMaxIter();
-    _engine->getEngineOutput().getLogOutput().close();
+    auto &logOutput = out::LogOutput::get();
+    logOutput.close();
 
-    std::ifstream log(_engine->getEngineOutput().getLogOutput().get_fileName());
+    std::ifstream     log(logOutput.get_fileName());
     const std::string content(
         (std::istreambuf_iterator<char>(log)),
         std::istreambuf_iterator<char>()

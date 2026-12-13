@@ -36,8 +36,9 @@
  */
 TEST_F(TestLogOutput, writeHeader)
 {
-    _logOutput->writeHeader();
-    _logOutput->close();
+    auto& logOutput = out::LogOutput::get();
+    logOutput.writeHeader();
+    logOutput.close();
     std::ifstream file("default.log");
     std::string   line;
     getline(file, line);
@@ -126,8 +127,9 @@ TEST_F(TestLogOutput, writeHeader)
  */
 TEST_F(TestLogOutput, writeEndedNormally)
 {
-    _logOutput->writeEndedNormally(0.1 * s);
-    _logOutput->close();
+    auto& logOutput = out::LogOutput::get();
+    logOutput.writeEndedNormally(0.1 * s, false);
+    logOutput.close();
     std::ifstream file("default.log");
     std::string   line;
     getline(file, line);
@@ -177,8 +179,9 @@ TEST_F(TestLogOutput, writeEndedNormally)
  */
 TEST_F(TestLogOutput, writeDensityWarning)
 {
-    _logOutput->writeDensityWarning();
-    _logOutput->close();
+    auto& logOutput = out::LogOutput::get();
+    logOutput.writeDensityWarning(false);
+    logOutput.close();
     std::ifstream file("default.log");
     std::string   line;
     getline(file, line);
@@ -194,8 +197,9 @@ TEST_F(TestLogOutput, writeDensityWarning)
  */
 TEST_F(TestLogOutput, writeInitialMomentum)
 {
-    _logOutput->writeInitialMomentum(0.1 * g_per_mol * angstrom / fs);
-    _logOutput->close();
+    auto& logOutput = out::LogOutput::get();
+    logOutput.writeInitialMomentum(0.1 * g_per_mol * angstrom / fs);
+    logOutput.close();
     std::ifstream file("default.log");
     std::string   line;
     getline(file, line);
@@ -215,8 +219,9 @@ TEST_F(TestLogOutput, writeInitialMomentum)
  */
 TEST_F(TestLogOutput, TestwriteSetupWarning)
 {
-    _logOutput->writeSetupWarning("This is a warning message.");
-    _logOutput->close();
+    auto& logOutput = out::LogOutput::get();
+    logOutput.writeSetupWarning("This is a warning message.", false);
+    logOutput.close();
     std::ifstream file("default.log");
     std::string   line;
     getline(file, line);
@@ -230,11 +235,12 @@ TEST_F(TestLogOutput, TestwriteSetupWarning)
  */
 TEST_F(TestLogOutput, TestAddAndFlushQueuedWarnings)
 {
-    _logOutput->queueWarning("This keyword is deprecated and will be removed.");
-    _logOutput->queueWarning("Combining these two methods is discouraged.");
+    auto& logOutput = out::LogOutput::get();
+    logOutput.queueWarning("This keyword is deprecated and will be removed.");
+    logOutput.queueWarning("Combining these two methods is discouraged.");
 
-    _logOutput->flushQueuedWarnings();
-    _logOutput->close();
+    logOutput.flushQueuedWarnings();
+    logOutput.close();
     std::ifstream file("default.log");
     std::string   line;
     getline(file, line);
