@@ -24,7 +24,9 @@
 
 #include "engine.hpp"
 #include "engineFactory.hpp"
+#include "fileInfo.hpp"
 #include "inputFileReader.hpp"
+#include "logOutput.hpp"
 #include "settings.hpp"
 #include "setup.hpp"
 
@@ -44,6 +46,8 @@ namespace driver
         settings.finalize();
         settings.validate();
 
+        openLogFile(settings);
+
         std::unique_ptr<engine::Engine> engine =
             engine::engineFactory.at(settings.generalSettings.get_jobType())(
                 settings
@@ -52,6 +56,22 @@ namespace driver
         setup::setupRequestedJob(*engine, settings);
 
         engine->run();
+
+        out::LogOutput::get().close();
+    }
+
+    /**
+     * @brief Open the log file for writing.
+     *
+     * @param settings The simulation settings containing the output file
+     * information.
+     */
+    void Driver::openLogFile(const Settings &settings)
+    {
+        out::LogOutput::get().set_fileName(
+            settings.outputFiles.getFileName(LogFile)
+        );
+        out::LogOutput::get().writeHeader();
     }
 
 }   // namespace driver

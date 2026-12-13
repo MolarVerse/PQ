@@ -28,6 +28,7 @@
 #include "engine.hpp"
 #include "forceFieldSettings.hpp"
 #include "generalSettings.hpp"
+#include "logOutput.hpp"
 
 namespace setup
 {
@@ -45,8 +46,7 @@ namespace setup
         if (!engine.getSettings().forceFieldSettings.isActive())
             return;
 
-        out::StdoutOutput::writeSetup("Force Field");
-        engine.getLogOutput().writeSetup("Force Field");
+        out::LogOutput::get().writeSetup("Force Field", true);
 
         ForceFieldSetup forceFieldSetup(engine);
         forceFieldSetup.setup();
@@ -233,7 +233,7 @@ namespace setup
         const auto nImproperTypeMsg =
             std::format("Improper Types: {}", _nImproperTypes);
 
-        auto &logOutput = _engine.getLogOutput();
+        auto &logOutput = out::LogOutput::get();
 
         logOutput.writeSetupInfo(nBondMsg);
         logOutput.writeSetupInfo(nAngleMsg);

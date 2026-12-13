@@ -40,19 +40,13 @@ namespace out
      * @brief Base class for output files
      *
      */
-    class Output
+    class BaseOutput
     {
        private:
         std::string   _fileName;
         std::ofstream _fp;
 
        public:
-        explicit Output(std::string fileName);
-        ~Output();
-        MSTD_NO_COPY(Output);
-        Output(Output &&) noexcept            = default;
-        Output &operator=(Output &&) noexcept = default;
-
         void close();
 
         friend struct ::TestOutputUtils;
@@ -77,6 +71,24 @@ namespace out
 
         [[nodiscard]]
         bool _isOpen() const;
+
+        INTERNAL_SETTER(_fileName);
+    };
+
+    /**
+     * @class Output
+     *
+     * @brief Concrete output class derived from BaseOutput
+     *
+     */
+    class Output : public BaseOutput
+    {
+       public:
+        explicit Output(const std::string &fileName);
+        ~Output();
+        MSTD_NO_COPY(Output);
+        Output(Output &&) noexcept            = default;
+        Output &operator=(Output &&) noexcept = default;
     };
 
 }   // namespace out

@@ -115,8 +115,6 @@ namespace engine
          *************************/
 
         [[nodiscard]] EngineOutput       &getEngineOutput();
-        [[nodiscard]] out::LogOutput     &getLogOutput();
-        [[nodiscard]] out::StdoutOutput  &getStdoutOutput();
         [[nodiscard]] out::TimingsOutput &getTimingsOutput();
 
         [[nodiscard]] out::TrajOutput    &getTrajOutput();

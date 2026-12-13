@@ -164,15 +164,13 @@ namespace benchInputReaders
             );
             input::restartFile::readRestartFile(
                 settings,
-                engine.get_simulationBox(),
-                engine.getLogOutput()
+                engine.get_simulationBox()
             );
             input::topology::readTopologyFile(
                 settings,
                 engine.get_simulationBox(),
                 engine.getForceField().get(),
-                &engine.get_constraints(),
-                engine.getLogOutput()
+                &engine.get_constraints()
             );
 
             atoms = engine.get_simulationBox().getNumberOfAtoms();

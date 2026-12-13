@@ -30,6 +30,7 @@
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "h5mdOutput.hpp"
+#include "logOutput.hpp"
 #include "outputFileSettings.hpp"
 #include "outputFilesSetup.hpp"
 #include "setup.hpp"
@@ -78,10 +79,10 @@ TEST_F(TestSetup, setupOutputFilesOptJobUsesPrefixedFilesAndWritesLogHeader)
     engine::OptEngine optEngine(*_settings);
 
     EXPECT_NO_THROW(setup::setupOutputFiles(optEngine));
-    optEngine.getLogOutput().close();
+    out::LogOutput::get().close();
 
     EXPECT_EQ(
-        optEngine.getLogOutput().get_fileName(),
+        out::LogOutput::get().get_fileName(),
         std::string(PREFIX) + ".log"
     );
     EXPECT_EQ(
@@ -245,9 +246,9 @@ TEST_F(TestSetup, setupOutputFilesRPMDPathRunsWithoutThrowing)
  */
 TEST_F(TestSetup, writeEngineSetupInfo)
 {
-    auto &logOutput = _engine->getLogOutput();
+    auto &logOutput = out::LogOutput::get();
 
-    setup::writeEngineSetupInfo(logOutput, JobType::MM_MD);
+    setup::writeEngineSetupInfo(JobType::MM_MD);
     logOutput.close();
 
     const auto    fileName = logOutput.get_fileName();

@@ -25,6 +25,7 @@
 #include "celllist.hpp"
 #include "engine.hpp"
 #include "generalSettings.hpp"
+#include "logOutput.hpp"
 #include "potentialBruteForce.hpp"
 #include "potentialCellList.hpp"
 
@@ -40,8 +41,7 @@ namespace setup
     {
         if (engine.getSettings().generalSettings.isCellListActivated())
         {
-            out::StdoutOutput::writeSetup("Cell List");
-            engine.getLogOutput().writeSetup("Cell List");
+            out::LogOutput::get().writeSetup("Cell List", true);
         }
 
         CellListSetup cellListSetup(engine);

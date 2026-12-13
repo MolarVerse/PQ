@@ -27,6 +27,7 @@
 
 #include "fileSettings.hpp"
 #include "generalSettings.hpp"
+#include "logOutput.hpp"
 #include "maxwellBoltzmann.hpp"
 #include "ringPolymerEngine.hpp"
 #include "ringPolymerRestartFileReader.hpp"
@@ -62,8 +63,7 @@ namespace setup
             return;
         }
 
-        out::StdoutOutput::writeSetup("Ring Polymer MD (RPMD)");
-        engine.getLogOutput().writeSetup("Ring Polymer MD (RPMD)");
+        out::LogOutput::get().writeSetup("Ring Polymer MD (RPMD)", true);
 
         RingPolymerSetup ringPolySetup(
             dynamic_cast<engine::RingPolymerEngine &>(engine)
@@ -136,12 +136,11 @@ namespace setup
 
         if (fileSettings.isRingPolymerStartFileNameSetByUser())
         {
-            auto             &log  = _engine.getLogOutput();
+            auto             &log  = out::LogOutput::get();
             const auto *const msg  = "Reading ring polymer restart file: ";
             const auto       &file = fileSettings.get_rpmdStartFile();
 
-            log.writeRead(msg, file);
-            out::StdoutOutput::writeRead(msg, file);
+            log.writeRead(msg, file, true);
 
             input::ringPolymer::readRingPolymerRestartFile(_engine);
         }

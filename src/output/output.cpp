@@ -36,7 +36,7 @@ namespace out
      *
      * @param fileName name of the output file
      */
-    Output::Output(std::string fileName) : _fileName(std::move(fileName)) {}
+    Output::Output(const std::string& fileName) { _set_fileName(fileName); }
 
     /**
      * @brief Destroy the Output object
@@ -52,7 +52,7 @@ namespace out
      *
      * @throw InputFileException if the file cannot be opened
      */
-    std::ofstream &Output::_getFilePointerAndOpen()
+    std::ofstream& BaseOutput::_getFilePointerAndOpen()
     {
         if (!_fp.is_open())
             _openFile();
@@ -64,7 +64,7 @@ namespace out
      *
      * @return true if the file is open
      */
-    bool Output::_isOpen() const { return _fp.is_open(); }
+    bool BaseOutput::_isOpen() const { return _fp.is_open(); }
 
     /**
      * @brief Opens the output file
@@ -72,7 +72,7 @@ namespace out
      * @throw InputFileException if file cannot be opened
      *
      */
-    void Output::_openFile()
+    void BaseOutput::_openFile()
     {
         _fp.open(_fileName);
 
@@ -93,7 +93,7 @@ namespace out
      *
      * @throw InputFileException if the temporary file cannot be written
      */
-    void Output::_replaceFile(std::string_view content)
+    void BaseOutput::_replaceFile(std::string_view content)
     {
         const auto tmpName = _fileName + ".tmp";
 
@@ -119,7 +119,7 @@ namespace out
      * @param step simulation step
      * @param includeMetadata whether to include metadata in the comment
      */
-    void Output::_writeComment(size_t step, bool includeMetadata)
+    void BaseOutput::_writeComment(size_t step, bool includeMetadata)
     {
         if (includeMetadata)
             _fp << std::format("# step = {}\n", step);
@@ -134,7 +134,7 @@ namespace out
      * @param totalForce total force acting on the system
      * @param includeMetadata whether to include metadata in the comment
      */
-    void Output::_writeForceComment(
+    void BaseOutput::_writeForceComment(
         size_t step,
         double totalForce,
         bool   includeMetadata
@@ -152,7 +152,7 @@ namespace out
      * comment
      * @return formatted force comment
      */
-    std::string Output::_formatForceComment(
+    std::string BaseOutput::_formatForceComment(
         size_t step,
         double totalForce,
         bool   includeMetadata
@@ -161,7 +161,7 @@ namespace out
         const auto stepMetadata =
             includeMetadata ? std::format("step = {}; ", step) : "";
 
-        return format(
+        return std::format(
             "# {}Total force = {:.5e} kcal/mol/Angstrom\n",
             stepMetadata,
             totalForce
@@ -172,6 +172,10 @@ namespace out
      * @brief Closes the output file
      *
      */
-    void Output::close() { _fp.close(); }
+    void BaseOutput::close()
+    {
+        _fp.flush();
+        _fp.close();
+    }
 
 }   // namespace out

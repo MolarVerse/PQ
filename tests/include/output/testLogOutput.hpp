@@ -36,8 +36,6 @@
 class TestLogOutput : public ::testing::Test
 {
    protected:
-    std::unique_ptr<out::LogOutput> _logOutput;
-
     void SetUp() override;
 
     void TearDown() override;
@@ -45,7 +43,7 @@ class TestLogOutput : public ::testing::Test
 
 inline void TestLogOutput::SetUp()
 {
-    _logOutput = std::make_unique<out::LogOutput>("default.log");
+    out::LogOutput::get().set_fileName("default.log");
 }
 
 inline void TestLogOutput::TearDown()

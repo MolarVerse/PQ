@@ -38,6 +38,7 @@
 #include "generalSettings.hpp"
 #include "interWater.hpp"
 #include "interWaterParameters.hpp"
+#include "logOutput.hpp"
 #include "mTRIntraWater.hpp"
 #include "mdEngine.hpp"
 #include "units/units.hpp"
@@ -57,8 +58,7 @@ namespace setup
      */
     void setupWaterModel(engine::Engine &engine)
     {
-        out::StdoutOutput::writeSetup("Water model");
-        engine.getLogOutput().writeSetup("Water model");
+        out::LogOutput::get().writeSetup("Water model", true);
 
         WaterModelSetup waterModelSetup(
             dynamic_cast<engine::MDEngine &>(engine)
@@ -134,7 +134,9 @@ namespace setup
         if (waterModelSettings.get_waterInterModel() != WaterInterModel::NONE)
             _makeInterWater();
 
-        _engine.getLogOutput().writeSetupInfo(
+        auto &logOutput = out::LogOutput::get();
+
+        logOutput.writeSetupInfo(
             std::format(
                 "Intramolecular water model: {}",
                 WaterIntraModelMeta::toString(
@@ -143,7 +145,7 @@ namespace setup
             )
         );
 
-        _engine.getLogOutput().writeSetupInfo(
+        logOutput.writeSetupInfo(
             std::format(
                 "Intermolecular water model: {}",
                 WaterInterModelMeta::toString(
@@ -152,7 +154,7 @@ namespace setup
             )
         );
 
-        _engine.getLogOutput().writeEmptyLine();
+        logOutput.writeEmptyLine();
     }
 
     /**

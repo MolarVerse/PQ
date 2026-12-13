@@ -28,6 +28,7 @@
 #include <string>
 
 #include "outputMessages.hpp"
+#include "stdoutOutput.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
 
@@ -48,8 +49,10 @@ namespace out
      *
      * @param message
      */
-    void LogOutput::writeInfo(const std::string &message)
+    void LogOutput::writeInfo(const std::string &message, bool includeStdOut)
     {
+        if (includeStdOut)
+            StdoutOutput::writeInfo(message);
         _getFilePointerAndOpen() << message << '\n' << std::flush;
     }
 
@@ -66,8 +69,13 @@ namespace out
      * @brief write a message to the log file if the simulation ended normally
      *
      */
-    void LogOutput::writeEndedNormally(const Time &elapsedTime)
+    void LogOutput::writeEndedNormally(
+        const Time &elapsedTime,
+        bool        includeStdOut
+    )
     {
+        if (includeStdOut)
+            StdoutOutput::writeEndedNormally(elapsedTime);
         _getFilePointerAndOpen() << elapsedTimeMessage(elapsedTime) << '\n';
         _getFilePointerAndOpen() << endedNormally() << '\n' << std::flush;
     }
@@ -77,8 +85,10 @@ namespace out
      * dimensions are set
      *
      */
-    void LogOutput::writeDensityWarning()
+    void LogOutput::writeDensityWarning(bool includeStdOut)
     {
+        if (includeStdOut)
+            StdoutOutput::writeDensityWarning();
         _getFilePointerAndOpen()
             << WARNING
             << "Density and box dimensions set. Density will be ignored."
@@ -92,8 +102,13 @@ namespace out
      *
      * @param message
      */
-    void LogOutput::writeOptWarning(const std::string &message)
+    void LogOutput::writeOptWarning(
+        const std::string &message,
+        bool               includeStdOut
+    )
     {
+        if (includeStdOut)
+            StdoutOutput::writeOptWarning(message);
         _getFilePointerAndOpen() << WARNING << message << "\n\n" << std::flush;
     }
 
@@ -120,8 +135,10 @@ namespace out
      * @brief write a message to inform about the start of the setup
      *
      */
-    void LogOutput::writeSetup(const std::string &setup)
+    void LogOutput::writeSetup(const std::string &setup, bool includeStdOut)
     {
+        if (includeStdOut)
+            StdoutOutput::writeSetup(setup);
         _getFilePointerAndOpen() << setupMessage(setup) << '\n' << std::flush;
     }
 
@@ -144,8 +161,13 @@ namespace out
      * @brief write a message to issue a warning about the setup
      *
      */
-    void LogOutput::writeSetupWarning(const std::string &setupWarning)
+    void LogOutput::writeSetupWarning(
+        const std::string &setupWarning,
+        bool               includeStdOut
+    )
     {
+        if (includeStdOut)
+            StdoutOutput::writeSetupWarning(setupWarning);
         _getFilePointerAndOpen() << WARNING << setupWarning << '\n'
                                  << std::flush;
     }
@@ -155,8 +177,10 @@ namespace out
      * completed
      *
      */
-    void LogOutput::writeSetupCompleted()
+    void LogOutput::writeSetupCompleted(bool includeStdOut)
     {
+        if (includeStdOut)
+            StdoutOutput::writeSetupCompleted();
         _getFilePointerAndOpen() << setupCompletedMessage() << '\n'
                                  << std::flush;
     }
@@ -167,9 +191,12 @@ namespace out
      */
     void LogOutput::writeRead(
         const std::string &message,
-        const std::string &file
+        const std::string &file,
+        bool               includeStdOut
     )
     {
+        if (includeStdOut)
+            StdoutOutput::writeRead(message, file);
         _getFilePointerAndOpen() << readMessage(message, file) << '\n'
                                  << std::flush;
     }
@@ -192,11 +219,25 @@ namespace out
     {
         for (const auto &message : _pendingWarnings)
         {
-            writeSetupWarning(message);
+            writeSetupWarning(message, false);
             writeEmptyLine();
         }
 
         _pendingWarnings.clear();
     }
 
+    /**
+     * @brief set the filename for the log output
+     *
+     * @details closes a currently open file and drops queued warnings, so the
+     * singleton starts from a clean state
+     *
+     * @param fileName the name of the file to set
+     */
+    void LogOutput::set_fileName(const std::string &fileName)
+    {
+        close();
+        _pendingWarnings.clear();
+        _set_fileName(fileName);
+    }
 }   // namespace out
