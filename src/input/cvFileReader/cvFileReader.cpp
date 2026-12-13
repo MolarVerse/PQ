@@ -36,7 +36,6 @@ namespace input::cv
     namespace
     {
         // ranges of the targets in degrees
-        constexpr double MIN_ANGLE_TARGET    = 0.0;
         constexpr double MAX_ANGLE_TARGET    = 180.0;
         constexpr double MIN_DIHEDRAL_TARGET = -180.0;
         constexpr double MAX_DIHEDRAL_TARGET = 360.0;
@@ -221,15 +220,13 @@ namespace input::cv
             }
             case CVType::Angle:
             {
-                if (bias.target < MIN_ANGLE_TARGET ||
-                    bias.target > MAX_ANGLE_TARGET)
+                if (bias.target < 0.0 || bias.target > MAX_ANGLE_TARGET)
                 {
                     throw exc::CVFileException(
                         std::format(
                             "Line {}: the target of a bias on an angle has to "
-                            "be between {} and {} degrees, got {}",
+                            "be between 0 and {} degrees, got {}",
                             bias.lineNumber,
-                            MIN_ANGLE_TARGET,
                             MAX_ANGLE_TARGET,
                             bias.target
                         )
