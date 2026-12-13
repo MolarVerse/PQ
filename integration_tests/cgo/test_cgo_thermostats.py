@@ -31,6 +31,11 @@ The thermostats that the other cgo tests do not use (they use Berendsen).
   what must hold on any toolchain: the same seed gives the same run bit for
   bit, a different seed gives another run, and the thermostat changes the run
   compared with plain NVE.
+* The seed tests only prove reproducibility, not that the thermostats reach
+  their target temperature.
+  `test_cgo_stochastic_thermostat_reaches_the_target_temperature` cools the
+  system from its 1000 K to 500 K with a strong coupling and checks the
+  average temperature of the second half of 200 steps.
 """
 
 import pathlib
@@ -49,6 +54,25 @@ STOCHASTIC_THERMOSTATS = {
         "thermostat = velocity_rescaling; temp = 500.0; t_relaxation = 0.05;"
     ),
     "langevin": "thermostat = langevin; temp = 500.0; friction = 5.0;",
+}
+
+# The statistical test: the start file is at about 1000 K, and the coupling is
+# strong enough that the system is at the target before the second half of the
+# run, which is averaged. Without a thermostat the average stays near 1000 K.
+STATISTICAL_NSTEP = 200
+STATISTICAL_TARGET_TEMP = 500.0
+# The averages of five seeds were within 3 % of the target for both
+# thermostats.
+STATISTICAL_TOLERANCE = 0.05 * STATISTICAL_TARGET_TEMP
+STATISTICAL_THERMOSTATS = {
+    "velocity_rescaling": (
+        f"thermostat = velocity_rescaling; temp = {STATISTICAL_TARGET_TEMP}; "
+        "t_relaxation = 0.02;"
+    ),
+    "langevin": (
+        f"thermostat = langevin; temp = {STATISTICAL_TARGET_TEMP}; "
+        "friction = 20.0;"
+    ),
 }
 
 
@@ -112,3 +136,51 @@ def test_cgo_stochastic_thermostat_follows_the_seed(
     assert first[1] != other[1], "another seed must give other energies"
     assert first[0] != nve[0], "the thermostat must change the run"
     assert first[1] != nve[1], "the thermostat must change the energies"
+
+
+def _run_statistical(prefix, thermostat, seed):
+    """Run run-01.in with the thermostat keywords and the seed for
+    STATISTICAL_NSTEP steps; return the temperature column of the energy
+    file (one value per step)."""
+    text = pathlib.Path(SOURCE).read_text()
+    text = re.sub(r"file_prefix\s*=\s*[^;]+", f"file_prefix = {prefix}", text)
+    text = re.sub(r"nstep\s*=\s*[^;]+", f"nstep = {STATISTICAL_NSTEP}", text)
+    text = text.replace(
+        "integrator = v-verlet;",
+        f"integrator = v-verlet; {thermostat} random_seed = {seed};",
+        1)
+    pathlib.Path(f"{prefix}.in").write_text(text)
+
+    _, stderr = execute_pq(f"{prefix}.in")
+
+    assert stderr == b""
+
+    temperature = [
+        float(line.split()[1])
+        for line in pathlib.Path(f"{prefix}.en").read_text().splitlines()
+        if line.strip() and not line.startswith("#")
+    ]
+    assert len(temperature) == STATISTICAL_NSTEP
+
+    return temperature
+
+
+@pytest.mark.parametrize("example_dir", ["cgo/"], indirect=False)
+@pytest.mark.parametrize("thermostat", sorted(STATISTICAL_THERMOSTATS))
+def test_cgo_stochastic_thermostat_reaches_the_target_temperature(
+        test_with_data_dir, thermostat):
+    """The thermostat must bring the system from 1000 K to its target
+    temperature: the average over the second half of the run is compared with
+    the target itself, no reference data (the run is stochastic)."""
+    keywords = STATISTICAL_THERMOSTATS[thermostat]
+
+    temperature = _run_statistical(thermostat, keywords, seed=1)
+
+    second_half = temperature[len(temperature) // 2:]
+    average = sum(second_half) / len(second_half)
+
+    assert average == pytest.approx(
+        STATISTICAL_TARGET_TEMP, abs=STATISTICAL_TOLERANCE), (
+        f"{thermostat}: average temperature over the last "
+        f"{len(second_half)} steps was {average:.1f} K, expected "
+        f"{STATISTICAL_TARGET_TEMP} K within {STATISTICAL_TOLERANCE:.1f} K")
