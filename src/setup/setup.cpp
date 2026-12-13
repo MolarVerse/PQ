@@ -280,14 +280,10 @@ namespace setup
         if (isOptJobType(generalSettings.get_jobType()))
             setupOptimizer(engine);
 
-<<<<<<< HEAD
         if (generalSettings.get_cvsActivated())
             setupCVs(engine, cvSpecManager, biasSpecManager);
 
-        engine.getLogOutput().flushQueuedWarnings();
-=======
         out::LogOutput::get().flushQueuedWarnings();
->>>>>>> origin/dev
     }
 
     /**
