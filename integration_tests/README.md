@@ -71,8 +71,9 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `cgo` `test_cgo_anisotropic_manostat_keeps_a_fixed_axis` | the anisotropic NPT run with `fixed_axis = z` | `mm-md` | same | z stays at 27.44205774 in every frame, x moves by more than 1e-3, and without the fixed axis z moves (no reference) |
 | `cgo` `test_cgo_anisotropic_manostat_with_the_cell_list` (2 tests) | the anisotropic NPT run with `cell-list = on`, with the default and with `cell-number = 16` | `mm-md` | same | three different, differently moving box lengths; must equal the brute-force reference `ref_data_NPT_anisotropic` |
 | `cgo` `test_cgo_stochastic_manostat_follows_the_seed` | NPT run with `manostat = stochastic_rescaling`, `random_seed` and a temperature ramp (900 to 998.15 K) | `mm-md` | same | no reference (stochastic): the same seed gives the same xyz/vel/force/box/energies bit for bit, another seed another box, and the ramp changes the run |
+| `cgo` `test_cgo_stochastic_manostat_reaches_the_target_pressure` | NPT run with `manostat = stochastic_rescaling`, `pressure = 20000`, `nstep = 200` | `mm-md` | same | no reference (statistical): the average pressure of the second half is the target within 5000 bar (without a manostat it is negative), and the random part of every volume change has the mean and width of the equation |
 | `cgo` `test_cgo_NPT_cellList` | `run-01_NPT.in` with `cell-list = on` | `mm-md` | same | the NPT run with the cell list against the brute-force NPT reference (`ref_data_NPT`); the box hardly moves (0.01 %) |
-| `cgo` `test_cgo_NPT_cellList_follows_a_moving_box` | `run-01_NPT.in` with `cell-list = on; cell-number = 16` and a manostat relaxation time of 0.1 ps | `mm-md` | same | the box moves between 26.6 and 31.4 Angstrom in 10 steps and the neighbour cell count changes from 6 to 7; every frame (xyz, vel, force), the box and the energies must equal the same run without the cell list (no reference data) |
+| `cgo` `test_cgo_NPT_cellList_follows_a_moving_box` (2 tests) | `run-01_NPT.in` with `cell-list = on; cell-number = 15`, `rcoulomb = 10.9`, a manostat relaxation time of 0.1 ps, and the Berendsen or the stochastic rescaling manostat | `mm-md` | same | the box moves between about 26.6 and 31.5 Angstrom in 10 steps and the neighbour cell count changes from 6 to 7; every frame (xyz, vel, force), the box and the energies must equal the same run without the cell list (no reference data) |
 | `cgo` `test_cgo_restart_round_trip` (3 tests) | `run-01.in` (NVE), `run-01_NPT.in`, `run-01.in` with a Nose-Hoover chain | `mm-md` | same | a 10-step run against 5 steps plus 5 more from the `.rst` the first part wrote; the final `.rst` and the last frames of `.xyz`, `.vel` and `.force` must be **identical to the byte** (the restart file keeps every digit), and the step counter, the box and the chain levels are checked. Builds its three inputs from the existing ones, no reference data |
 | `chig` `test_chig` | `run-01.in` | `mm-md` | chignolin in water, 7382 atoms, 10 steps of 0.5 fs | `force-field = on` (bonds, angles, dihedrals, impropers, LJ from the parameter file, topology with 191 linker `*` entries), intra-nonbonded file, SHAKE/RATTLE, Wolf |
 | `chig` `test_chig_cell_list_equals_brute_force` (2 tests) | `run-01.in` with `rcoulomb = 10`, 5 steps, with and without `cell-list = on` (7 and 9 cells) | `mm-md` | same | force field, topology, intra non-bonded file, SHAKE and Wolf with the cell list; the runs must agree (no reference); the reference run's cutoff of 20 Å cannot be used because the cell list needs a box of at least twice the cutoff, the box is 40 to 43 Å |
@@ -143,7 +144,7 @@ list), `tip3p` (hotspot, brute force), `spc_e` (hotspot, cell list). In every
 | Temperature ramp (`start_temp`, `temp_ramp_steps`, `temp_ramp_frequency`) | yes, with Berendsen and with the Nose-Hoover chain (see coupling section for the others) |
 | `end_temp` as synonym of `temp` | no. Elsewhere: unit |
 | Manostat Berendsen, isotropic | yes (`cgo` NPT) |
-| Manostat stochastic rescaling | partly: reproducibility with `random_seed`, with a temperature ramp, and an effect on the box; no reference values and no check that the pressure is reached. Elsewhere: unit |
+| Manostat stochastic rescaling | yes: reproducibility with `random_seed`, with a temperature ramp, and an effect on the box (no reference values), plus a statistical check of the average pressure and of the size of the random part, isotropic only. Elsewhere: unit |
 | `isotropy` semi/anisotropic/full, `fixed_axis`, `compressibility` | Berendsen: yes. `isotropic`, `anisotropic`, `xy`, `xz` and `yz` with the factors of the box checked against the equations (`cgo`, `test_cgo_manostat_axes`: the scaling of every step follows the scalar pressure, with `compressibility`, `p_relaxation` and `pressure` in it), also `anisotropic` and `xy` against references, the anisotropic box with the cell list, every `fixed_axis` (one or two axes, with `isotropic`, `anisotropic` and the allowed semi-isotropic combinations: the fixed axes keep their length) and the refused combinations (a fixed axis inside the plane of a semi-isotropic coupling, all axes fixed). `full_anisotropic` in QM-MD (also from a box with 90° angles, see the triclinic row below) and its refusal in MM-MD. Not: the semi-isotropic and anisotropic stochastic manostat, and the scaling with fixed axes against the equations (it needs the pressure of the free axes, which is not written). Elsewhere: unit |
 | Virial `molecular` / `atomic` | yes, both, only inside the NPT run (the pressure column of `.en` is compared) |
 | `init_velocities`, `random_seed`, `density` | yes (`cgo`): `true` draws velocities only for a start file without any (exactly the target temperature) and keeps those of the file otherwise, `force` always draws, no `init_velocities` starts at 0 K with the warning; the same seed gives the same run bit for bit, another seed or none another run; `density` gives the cubic box of the total mass and is ignored with a box in the start file. Not: the distribution of the drawn velocities |
@@ -165,7 +166,7 @@ list), `tip3p` (hotspot, brute force), `spc_e` (hotspot, cell list). In every
 | Linker `*` entries | yes (`chig`, 191 entries; none in `qm-mm`) |
 | J-coupling terms | no, and the term is not part of the force calculation yet (issue #904) |
 | Intra-nonbonded file | yes (`chig`) |
-| Cell list | yes in NVE (`cgo`), with a Berendsen manostat that moves the box (`cgo`), with the water models and the hybrid code (`qm-mm`); with the force field, topology and SHAKE (`chig`, against brute force at a 10 Å cutoff) |
+| Cell list | yes in NVE (`cgo`), with a Berendsen and a stochastic rescaling manostat that move the box (`cgo`), with the water models and the hybrid code (`qm-mm`); with the force field, topology and SHAKE (`chig`, against brute force at a 10 Å cutoff) |
 | Brute force neighbours | yes |
 | Water models | yes in MM (`water_models`): all 10 models against their formulas, three mixed intra/inter pairs. In QM/MM only `spc_fw`, `spc-mtr`, `tip3p`, `spc_e`. Not: the parameters against the publications (the tests use the same numbers as PQ), a bulk water run |
 
@@ -242,13 +243,14 @@ need their *own* integration test, with or without a ramp. Nose-Hoover now has o
 Langevin and velocity rescaling only the seed test. The readers of the global value are
 exercised by none.
 
-**Neighbour search x manostat (covered for the Berendsen manostat).** A manostat changes the box
+**Neighbour search x manostat (covered).** A manostat changes the box
 every step, so the cells have to be rebuilt. `test_cgo_NPT_cellList_follows_a_moving_box` runs a
 box that moves by 15 % and crosses the point where the number of neighbouring cells changes, and
-compares with brute force. With the default 7 cells that number never changes in this run and a
-stale cell layout would still give the right result, so the cell number matters for this test. The
-anisotropic Berendsen manostat (three different box lengths) is covered with the cell list; the
-stochastic rescaling manostat is not.
+compares with brute force, with the Berendsen and the stochastic rescaling manostat. The number of
+cells and the cutoff are chosen so that a stale list of neighbouring cells misses pairs: with the
+default 7 cells the number of neighbours never changes in this run, and with a cutoff of 10 Å the
+crystal has no pairs at the distances that would be missed. The anisotropic Berendsen manostat
+(three different box lengths) is covered with the cell list too.
 
 **Neighbour search x everything that builds pair lists.** The cell list is covered for `cgo`
 (Buckingham/GUFF/Wolf), for the water models and hybrid code in `qm-mm`, and for `chig` (force
@@ -275,8 +277,8 @@ cell list); the bonded-only QM/MM runs use no SHAKE.
 
 **Thermostat x manostat x virial.** One thermostat with one manostat and both virial types. The
 stochastic manostat additionally reads the thermostat target (see ramp): it now runs with a ramp
-(seed test), but there is no reference and no check of the pressure; the anisotropic variants are
-run with the Berendsen thermostat only.
+(seed test), and a statistical run checks the average pressure; the anisotropic variants are run
+with the Berendsen thermostat only.
 
 **Job type x output.** The trajectory writers are shared by MD and optimisation, but the optimiser
 and Hessian engines write different files (`.opt`, `.hessian`). The Hessian of a harmonic bond is
@@ -315,8 +317,8 @@ non-bonded pair against finite differences of their energy formulas (`hessian_te
   *statistical* tests (average temperature within a tolerance over a longer run), which do not fit
   a 10-step reference test. What is covered: Langevin and velocity rescaling are run with a fixed
   `random_seed` and must reproduce themselves exactly (and differ for another seed), and a 200-step
-  statistical run checks their average temperature against the target. Still missing: the same for
-  the stochastic rescaling manostat (average pressure).
+  statistical run checks their average temperature against the target. The stochastic rescaling
+  manostat has the same two tests, with the average pressure and the size of the random part.
 - **Long-run physics** (RDF, diffusion, energy conservation over thousands of steps) and
   performance. These belong in a nightly job and in the perf gate, not here.
 - **Other platforms and build types** (Windows, macOS, Debug, static/LTO builds, Singularity
@@ -327,8 +329,7 @@ non-bonded pair against finite differences of their energy formulas (`hessian_te
 In rough order of value for the cost; each is a **new variant** of an existing cheap test (the
 `cgo` pattern below), so existing references stay untouched.
 
-1. A statistical test of the stochastic rescaling manostat (average pressure), and a triclinic box
-   with the ring polymer or the ASE runner.
+1. A triclinic box with the ring polymer or the ASE runner.
 2. QM/MM with a zone change: the forces after the change, `hotspot` smoothing, and a molecule that
    leaves the QM region.
 3. M-SHAKE with other molecules than TIP3P water or with the force field.

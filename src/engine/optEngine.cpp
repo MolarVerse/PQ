@@ -29,6 +29,7 @@
 #include "frame.hpp"
 #include "globalTimer.hpp"
 #include "interrupt.hpp"
+#include "logOutput.hpp"
 #include "outputFileSettings.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
@@ -88,24 +89,22 @@ namespace engine
             timings::GlobalTimer::get().calculateElapsedTime();
 
         getEngineOutput().writeTimingsFile();
+        auto &logOutput = out::LogOutput::get();
 
         if (_converged)
         {
             const auto msg =
                 std::format("Optimizer converged after {} epochs.", getStep());
 
-            getLogOutput().writeInfo(msg);
-            out::StdoutOutput::writeInfo(msg);
+            logOutput.writeInfo(msg, true);
 
-            getLogOutput().writeEndedNormally(elapsedTime);
-            out::StdoutOutput::writeEndedNormally(elapsedTime);
+            logOutput.writeEndedNormally(elapsedTime, true);
         }
         else
         {
             const auto msg = notConvergedMessage(nEpochs);
 
-            getLogOutput().writeOptWarning(msg);
-            out::StdoutOutput::writeOptWarning(msg);
+            logOutput.writeOptWarning(msg, true);
         }
     }
 
@@ -223,14 +222,11 @@ namespace engine
                     getStep(),
                     nEpochs
                 );
-                getLogOutput().writeOptWarning(headerMessage);
-                out::StdoutOutput::writeOptWarning(headerMessage);
+                auto &logOutput = out::LogOutput::get();
+                logOutput.writeOptWarning(headerMessage, true);
 
                 for (const auto &message : msg)
-                {
-                    getLogOutput().writeOptWarning(message);
-                    out::StdoutOutput::writeOptWarning(message);
-                }
+                    logOutput.writeOptWarning(message, true);
             }
         }
 

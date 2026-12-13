@@ -28,6 +28,7 @@
 #include "globalTimer.hpp"
 #include "hybridConfigurator.hpp"
 #include "interrupt.hpp"
+#include "logOutput.hpp"
 #include "manostatFactory.hpp"
 #include "outputFileSettings.hpp"
 #include "terminalProgressBar.hpp"
@@ -70,9 +71,8 @@ namespace engine
     {
         get_physicalData().calculateKinetics(get_simulationBox());
 
-        getEngineOutput().getLogOutput().writeInitialMomentum(
-            norm(get_physicalData().get_momentum())
-        );
+        auto &logOutput = out::LogOutput::get();
+        logOutput.writeInitialMomentum(norm(get_physicalData().get_momentum()));
 
         const auto nSteps = getSettings().timings.get_numberOfSteps();
         utilities::TerminalProgressBar bar(static_cast<int>(nSteps));
@@ -104,8 +104,7 @@ namespace engine
             getEngineOutput().writeTimingsFile();
         }
 
-        getEngineOutput().getLogOutput().writeEndedNormally(elapsedTime);
-        out::StdoutOutput::writeEndedNormally(elapsedTime);
+        logOutput.writeEndedNormally(elapsedTime, true);
     }
 
     /**
@@ -199,8 +198,7 @@ namespace engine
 
         if (driftWarning)
         {
-            getEngineOutput().getLogOutput().writeSetupWarning(*driftWarning);
-            out::StdoutOutput::writeSetupWarning(*driftWarning);
+            out::LogOutput::get().writeSetupWarning(*driftWarning, true);
         }
 
         _resetKinetics.reset(

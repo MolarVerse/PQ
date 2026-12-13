@@ -36,7 +36,6 @@
 #include "settings.hpp"
 #include "shakeSection.hpp"
 #include "simulationBox.hpp"
-#include "stdoutOutput.hpp"
 #include "topologyReaderDetail.hpp"
 
 namespace input::topology
@@ -189,14 +188,12 @@ namespace input::topology
      * @param simulationBox Reference to the simulation box
      * @param forceField Pointer to the force field (can be nullptr)
      * @param constraints Pointer to the constraints (can be nullptr)
-     * @param logOutput Reference to the LogOutput object for logging messages.
      */
     void readTopologyFile(
         const Settings           &settings,
         molsys::SimulationBox    &simulationBox,
         ff::ForceField           *forceField,
-        constraints::Constraints *constraints,
-        out::LogOutput           &logOutput
+        constraints::Constraints *constraints
     )
     {
         if (!isNeeded(settings))
@@ -210,8 +207,7 @@ namespace input::topology
 
         const auto fileName = fileSettings.get_topologyFile();
 
-        out::StdoutOutput::writeRead("Topology File", fileName);
-        logOutput.writeRead("Topology File", fileName);
+        out::LogOutput::get().writeRead("Topology File", fileName, true);
 
         TopologyReader
             topologyReader(fileName, simulationBox, forceField, constraints);

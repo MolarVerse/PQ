@@ -28,6 +28,7 @@
 #include <vector>
 
 #include "generalSettings.hpp"
+#include "logOutput.hpp"
 #include "outputFileSettings.hpp"
 #include "outputFilesSetup.hpp"
 #include "ringPolymerqmmdEngine.hpp"
@@ -139,8 +140,9 @@ void TestRingPolymerEngineOutputGating::TearDown()
     _engine->getMomentumOutput().close();
     _engine->getRingPolymerEnergyOutput().close();
     _engine->getTimingsOutput().close();
-    _engine->getLogOutput().close();
     _engine->getInfoOutput().close();
+
+    out::LogOutput::get().close();
 
     cleanupPrefix();
 }

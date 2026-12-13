@@ -83,10 +83,7 @@ namespace setup
 
         setupOutputFiles(engine);
 
-        writeEngineSetupInfo(
-            engine.getLogOutput(),
-            engine.getSettings().generalSettings.get_jobType()
-        );
+        writeEngineSetupInfo(settings.generalSettings.get_jobType());
 
         // needs to happen before readFiles(): the parameter file reader
         // dynamic_casts the non-Coulomb potential to its concrete type
@@ -102,7 +99,6 @@ namespace setup
             engine.get_simulationBox(),
             engine.get_constraints(),
             *engine.getForceField(),
-            engine.getLogOutput(),
             nonCoulombPotentialPtr.get(),
             engine.get_intraNonBonded()
         );
@@ -128,12 +124,11 @@ namespace setup
                 engine.get_simulationBox(),
                 dynamic_cast<pot::GuffNonCoulomb&>(
                     engine.getPotential()->getNonCoulombPotential()
-                ),
-                engine.getLogOutput()
+                )
             );
         }
 
-        endSetup(engine);
+        endSetup();
     }
 
     /**
@@ -145,13 +140,8 @@ namespace setup
     /**
      * @brief end the setup
      *
-     * @param engine
      */
-    void endSetup(engine::Engine& engine)
-    {
-        out::StdoutOutput::writeSetupCompleted();
-        engine.getLogOutput().writeSetupCompleted();
-    }
+    void endSetup() { out::LogOutput::get().writeSetupCompleted(true); }
 
     /**
      * @brief reads all the files needed for the simulation
@@ -162,7 +152,6 @@ namespace setup
      * @param simulationBox the simulation box that is filled from the files
      * @param constraints the constraints that are read from the files
      * @param forceField the force field that is read from the files
-     * @param logOutput the log output the reading is reported to
      * @param nonCoulombPotential the non Coulomb potential that is read from
      * the files
      * @param intraNonBonded the intra non bonded interactions that are read
@@ -173,18 +162,13 @@ namespace setup
         molsys::SimulationBox&          simulationBox,
         constraints::Constraints&       constraints,
         ff::ForceField&                 forceField,
-        out::LogOutput&                 logOutput,
         pot::NonCoulombPotential*       nonCoulombPotential,
         intraNonBonded::IntraNonBonded& intraNonBonded
     )
     {
-        input::molDescriptor::readMolDescriptor(
-            simulationBox,
-            settings,
-            logOutput
-        );
+        input::molDescriptor::readMolDescriptor(simulationBox, settings);
 
-        input::restartFile::readRestartFile(settings, simulationBox, logOutput);
+        input::restartFile::readRestartFile(settings, simulationBox);
 
         // topology file reading
         {
@@ -192,8 +176,7 @@ namespace setup
                 settings,
                 simulationBox,
                 &forceField,
-                &constraints,
-                logOutput
+                &constraints
             );
         }
 
@@ -211,16 +194,14 @@ namespace setup
             input::parameterFile::readParameterFile(
                 settings,
                 ffPot,
-                &forceField,
-                logOutput
+                &forceField
             );
         }
 
         input::intraNonBondedReader::readIntraNonBondedFile(
             settings,
             simulationBox,
-            intraNonBonded,
-            logOutput
+            intraNonBonded
         );
     }
 
@@ -299,10 +280,14 @@ namespace setup
         if (isOptJobType(generalSettings.get_jobType()))
             setupOptimizer(engine);
 
+<<<<<<< HEAD
         if (generalSettings.get_cvsActivated())
             setupCVs(engine, cvSpecManager, biasSpecManager);
 
         engine.getLogOutput().flushQueuedWarnings();
+=======
+        out::LogOutput::get().flushQueuedWarnings();
+>>>>>>> origin/dev
     }
 
     /**
@@ -311,18 +296,15 @@ namespace setup
      * This function logs the general engine setup information, including
      * the time step, starting step count, and the total number of steps.
      *
-     * @param logOutput The log output object to which the engine setup
-     * information will be written.
      * @param jobType The type of job for which the engine is being set up.
      */
-    void writeEngineSetupInfo(out::LogOutput& logOutput, JobType jobType)
+    void writeEngineSetupInfo(JobType jobType)
     {
         const auto msg = std::format(
             "Engine for jobType: {}",
             JobTypeMeta::toString(jobType)
         );
-        logOutput.writeSetup(msg);
-        out::StdoutOutput::writeSetup(msg);
+        out::LogOutput::get().writeSetup(msg, true);
     }
 
 }   // namespace setup

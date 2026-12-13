@@ -28,10 +28,8 @@
 #include "celllist.hpp"
 #include "cvs/bias/biasManager.hpp"
 #include "fileSettings.hpp"
-#include "logOutput.hpp"
 #include "potentialBruteForce.hpp"
 #include "settings.hpp"
-#include "stdoutOutput.hpp"
 
 namespace engine
 {
@@ -147,26 +145,6 @@ namespace engine
      * @return EngineOutput&
      */
     EngineOutput &Engine::getEngineOutput() { return _engineOutput; }
-
-    /**
-     * @brief get the reference to the log output
-     *
-     * @return LogOutput&
-     */
-    out::LogOutput &Engine::getLogOutput()
-    {
-        return _engineOutput.getLogOutput();
-    }
-
-    /**
-     * @brief get the reference to the stdout output
-     *
-     * @return StdoutOutput&
-     */
-    out::StdoutOutput &Engine::getStdoutOutput()
-    {
-        return _engineOutput.getStdoutOutput();
-    }
 
     /**
      * @brief get the TimingsOutput

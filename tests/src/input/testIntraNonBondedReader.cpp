@@ -72,8 +72,7 @@ TEST_F(TestIntraNonBondedReader, noFileSetByUser)
         input::intraNonBondedReader::readIntraNonBondedFile(
             _settings,
             _engine->get_simulationBox(),
-            _engine->get_intraNonBonded(),
-            _engine->getLogOutput()
+            _engine->get_intraNonBonded()
         ),
         exc::IntraNonBondedException,
         "Intra non bonded file not provided by the user"
@@ -159,8 +158,7 @@ TEST_F(TestIntraNonBondedReader, readIntraNonBondedFile)
     input::intraNonBondedReader::readIntraNonBondedFile(
         _settings,
         _engine->get_simulationBox(),
-        _engine->get_intraNonBonded(),
-        _engine->getLogOutput()
+        _engine->get_intraNonBonded()
     );
 
     const auto container =
@@ -193,8 +191,7 @@ TEST_F(TestIntraNonBondedReader, scaledPartnerAtomOne)
     input::intraNonBondedReader::readIntraNonBondedFile(
         _settings,
         _engine->get_simulationBox(),
-        _engine->get_intraNonBonded(),
-        _engine->getLogOutput()
+        _engine->get_intraNonBonded()
     );
 
     const auto container =

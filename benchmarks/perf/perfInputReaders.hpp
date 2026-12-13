@@ -44,6 +44,7 @@
 
 #include "fileSettings.hpp"
 #include "forceFieldSettings.hpp"
+#include "logOutput.hpp"
 #include "mmmdEngine.hpp"
 #include "moldescriptorReader.hpp"
 #include "perfAlloc.hpp"
@@ -145,6 +146,10 @@ namespace benchInputReaders
 
         settings.forceFieldSettings.set_typeByUser(ForceFieldType::BONDED);
 
+        // the readers log what they read; the driver, which normally opens the
+        // log, does not run here
+        out::LogOutput::get().set_fileName((directory / "run.log").string());
+
         std::size_t atoms = 0;
 
         perfAllocBegin();
@@ -164,20 +169,19 @@ namespace benchInputReaders
             );
             input::restartFile::readRestartFile(
                 settings,
-                engine.get_simulationBox(),
-                engine.getLogOutput()
+                engine.get_simulationBox()
             );
             input::topology::readTopologyFile(
                 settings,
                 engine.get_simulationBox(),
                 engine.getForceField().get(),
-                &engine.get_constraints(),
-                engine.getLogOutput()
+                &engine.get_constraints()
             );
 
             atoms = engine.get_simulationBox().getNumberOfAtoms();
         }
 
+        out::LogOutput::get().close();
         std::filesystem::remove_all(directory);
 
         // read state so the loop cannot be optimized away

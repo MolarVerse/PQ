@@ -27,6 +27,7 @@
 #include "cvs/bias/biasFactory.hpp"
 #include "cvs/bias/biasManager.hpp"
 #include "engine.hpp"
+#include "logOutput.hpp"
 
 namespace setup
 {
@@ -48,8 +49,7 @@ namespace setup
         const cv::BiasSpecManager& biasSpecManager
     )
     {
-        out::StdoutOutput::writeSetup("Collective Variables");
-        engine.getLogOutput().writeSetup("Collective Variables");
+        out::LogOutput::get().writeSetup("Collective Variables", true);
         CVSetup::setup(engine, cvSpecManager, biasSpecManager);
     }
 
