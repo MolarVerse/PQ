@@ -40,6 +40,11 @@
 #include "simulationBox.hpp"
 #include "virial.hpp"
 
+namespace cv
+{
+    class BiasManager;
+}   // namespace cv
+
 namespace engine
 {
 
@@ -67,6 +72,8 @@ namespace engine
 
         std::shared_ptr<pot::Potential> _potential;
         std::shared_ptr<ff::ForceField> _forceField;
+
+        std::unique_ptr<cv::BiasManager> _biasManager;
 
         mstd::ConstRef<Settings> _settings;
 
@@ -109,6 +116,8 @@ namespace engine
         const std::shared_ptr<pot::Potential> &getPotential() const;
 
         [[nodiscard]] const Settings &getSettings() const;
+
+        [[nodiscard]] const cv::BiasManager &getBiasManager() const;
 
         /*************************
          * output getter methods *

@@ -31,6 +31,7 @@
 
 #include "aseTrajOutput.hpp"
 #include "boxOutput.hpp"
+#include "cvOutput.hpp"
 #include "energyOutput.hpp"
 #include "extxyzOutput.hpp"
 #include "h5mdOutput.hpp"
@@ -67,6 +68,11 @@ namespace thermostat
 class OutputFileSettings;   // forward declaration
 class ReferenceSettings;    // forward declaration
 class UnitSettings;         // forward declaration
+
+namespace cv
+{
+    class BiasManager;
+}   // namespace cv
 
 namespace engine
 {
@@ -106,6 +112,8 @@ namespace engine
         out::TimingsOutput _timingsOutput;
 
         references::ReferencesOutput _referencesOutput;
+
+        out::CvOutput _cvOutput;
 
         // created on the first frame if async output is on and fits in
         // memory; null otherwise. Declared last so it is destroyed first: its
@@ -184,6 +192,12 @@ namespace engine
         void writeRingPolymerEnergyFile(
             size_t,
             const std::vector<physicalData::PhysicalData> &
+        );
+
+        void writeCvFile(
+            size_t                 step,
+            const Time            &simulationTime,
+            const cv::BiasManager &biasManager
         );
 
         void writeTimingsFile();

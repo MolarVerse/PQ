@@ -352,6 +352,12 @@ namespace engine
                 get_averagePhysicalData()
             );
 
+            if (getSettings().generalSettings.get_cvsActivated())
+            {
+                getEngineOutput()
+                    .writeCvFile(effStep, simTime, getBiasManager());
+            }
+
             get_averagePhysicalData() = physicalData::PhysicalData();
         }
 

@@ -1,0 +1,1 @@
+- Add a statistical integration test for the Langevin and velocity-rescaling thermostats: both must cool the `cgo` system from 1000 K to 500 K, with the average temperature of the second half of a 200-step run within 5 % of the target.

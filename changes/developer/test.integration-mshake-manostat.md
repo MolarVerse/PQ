@@ -1,0 +1,1 @@
+- Add an integration test for M-SHAKE with a Berendsen manostat: the box changes while every water keeps its bond lengths and has no relative velocity along a bond.
