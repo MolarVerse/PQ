@@ -111,15 +111,15 @@ namespace
         for (const auto &placement : placements)
         {
             auto atom = std::make_shared<molsys::Atom>();
-            atom->setPosition(placement.position);
+            atom->set_position(placement.position);
             atom->set_atomType(AtomType{0});
             atom->set_externalAtomType(ExtAtomType{placement.molType.get()});
             atom->set_partialCharge(
                 placement.molType == MolType{1} ? 0.5 * elementary_charge
                                                 : -0.3 * elementary_charge
             );
-            atom->setInternalGlobalVDWType(VdwType{0});
-            atom->setForceToZero();
+            atom->set_internalGlobalVDWType(VdwType{0});
+            atom->set_forceToZero();
 
             molsys::Molecule molecule;
             molecule.set_moltype(placement.molType);

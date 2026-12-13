@@ -123,10 +123,10 @@ inline molsys::Atom *TestCV::_addAtom(
 {
     auto atom = std::make_shared<molsys::Atom>();
     atom->set_name(name);
-    atom->setPosition(
+    atom->set_position(
         linalg::Vec3D{position[0], position[1], position[2]} * angstrom
     );
-    atom->setForce(Force3D::zero());
+    atom->set_force(Force3D::zero());
     _simulationBox.addAtom(atom);
 
     return atom.get();
@@ -144,7 +144,7 @@ inline void TestCV::_setPosition(
     const std::array<double, 3> &position
 )
 {
-    atom->setPosition(
+    atom->set_position(
         linalg::Vec3D{position[0], position[1], position[2]} * angstrom
     );
 }
@@ -153,7 +153,7 @@ inline void TestCV::_resetForces(const std::vector<molsys::Atom *> &atoms)
 {
     for (auto *atom : atoms)
     {
-        atom->setForce(Force3D::zero());
+        atom->set_force(Force3D::zero());
     }
 }
 
@@ -174,14 +174,14 @@ inline double TestCV::_derivative(
     auto shifted = original;
 
     shifted[axis] = original[axis] + (step * angstrom);
-    atom->setPosition(shifted);
+    atom->set_position(shifted);
     const auto plus = value();
 
     shifted[axis] = original[axis] - (step * angstrom);
-    atom->setPosition(shifted);
+    atom->set_position(shifted);
     const auto minus = value();
 
-    atom->setPosition(original);
+    atom->set_position(original);
 
     return (plus - minus) / (2.0 * step);
 }

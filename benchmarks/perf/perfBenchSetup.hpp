@@ -112,20 +112,20 @@ namespace benchSetup
                 (0.4 * deviation) + (0.1 * deviation * deviation),
                 0.25 * deviation
             };
-            atom->setPosition(pos * angstrom);
+            atom->set_position(pos * angstrom);
             // at-rest start (stable for constraints)
-            atom->setPositionOld(pos * angstrom);
-            atom->setVelocity(
+            atom->set_positionOld(pos * angstrom);
+            atom->set_velocity(
                 linalg::Vec3D{0.01 * (deviation + 1.0), -0.015, 0.02} *
                 angstrom / s
             );
-            atom->setForce(
+            atom->set_force(
                 linalg::Vec3D{0.1, -0.2, 0.05} * kcal_per_mol / angstrom
             );
-            atom->setShiftForce(ShiftForce3D::zero());
+            atom->set_shiftForce(ShiftForce3D::zero());
             atom->set_mass(12.0 * g_per_mol);
             atom->set_atomType(AtomType{i % 2});
-            atom->setInternalGlobalVDWType(VdwType{i % 2});
+            atom->set_internalGlobalVDWType(VdwType{i % 2});
             atom->set_partialCharge(
                 (i % 2 == 0) ? 0.4 * elementary_charge
                              : -0.4 * elementary_charge
@@ -215,7 +215,7 @@ namespace benchSetup
             tempRatio(temperature, simulationBox.calculateTemperature())
         );
         for (auto& atom : simulationBox.get_atoms())
-            atom->setVelocity(atom->getVelocity() * factor);
+            atom->set_velocity(atom->getVelocity() * factor);
     }
 }   // namespace benchSetup
 

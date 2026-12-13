@@ -192,9 +192,9 @@ TEST_F(TestIntegrator, secondStep)
 TEST_F(TestIntegrator, velocityVerletZeroForceKeepsFreeParticleVelocity)
 {
     auto *atom = _box->get_atoms()[1].get();
-    atom->setPosition(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
-    atom->setVelocity(linalg::Vec3D(2.0, -3.0, 4.0) * angstrom / s);
-    atom->setForce(Force3D::zero());
+    atom->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    atom->set_velocity(linalg::Vec3D(2.0, -3.0, 4.0) * angstrom / s);
+    atom->set_force(Force3D::zero());
 
     const auto initialPosition =
         atom->getPosition().numerical_value_in(angstrom);

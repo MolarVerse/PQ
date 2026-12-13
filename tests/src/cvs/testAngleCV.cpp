@@ -315,7 +315,7 @@ TEST_F(TestAngleCV, applyBiasForceAccumulates)
     auto *arm2   = _addAtom({2.0, 0.0, 0.0});
     auto *arm3   = _addAtom({0.0, 4.0, 0.0});
 
-    arm2->setForce(linalg::Vec3D{1.0, 1.0, 1.0} * kcal_per_mol / angstrom);
+    arm2->set_force(linalg::Vec3D{1.0, 1.0, 1.0} * kcal_per_mol / angstrom);
 
     const cv::AngleCV angleCV(vertex, arm2, arm3);
 
@@ -398,7 +398,7 @@ TEST_F(TestAngleCV, applyBiasForceEqualsTheNumericalGradient)
                 );
 
                 EXPECT_NEAR(_force(atom, axis), -slope * gradient, 1e-6)
-                    << atom->getName() << " axis " << axis;
+                    << atom->get_name() << " axis " << axis;
             }
         }
         for (std::size_t axis = 0; axis < 3; ++axis)

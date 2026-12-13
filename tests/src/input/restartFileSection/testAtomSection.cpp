@@ -274,7 +274,7 @@ TEST_F(TestAtomSection, testProcessAtomLine)
     );
 
     ASSERT_EQ(
-        molecule.get_atoms(MolecularAtomIndex{0})->getAtomTypeName(),
+        molecule.get_atoms(MolecularAtomIndex{0})->get_atomTypeName(),
         line[0]
     );
 }
@@ -309,5 +309,5 @@ TEST_F(TestAtomSection, testProcessQMAtomLine)
         testing::ElementsAre(stod(line[9]), stod(line[10]), stod(line[11]))
     );
 
-    ASSERT_EQ(first_atom->getAtomTypeName(), line[0]);
+    ASSERT_EQ(first_atom->get_atomTypeName(), line[0]);
 }

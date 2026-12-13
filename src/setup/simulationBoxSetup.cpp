@@ -138,7 +138,7 @@ namespace setup
             [](auto &atom)
             {
                 atom->set_name(
-                    utilities::firstLetterToUpperCaseCopy(atom->getName())
+                    utilities::firstLetterToUpperCaseCopy(atom->get_name())
                 );
             }
         );
@@ -169,7 +169,7 @@ namespace setup
                     moleculeType.getExternalAtomType(i);
                 molecule.get_atoms(i)->set_atomType(moleculeType.getAtomType(i)
                 );
-                molecule.get_atoms(i)->setExternalAtomType(externalAtomType);
+                molecule.get_atoms(i)->set_externalAtomType(externalAtomType);
             }
         };
 
@@ -212,7 +212,7 @@ namespace setup
             {
                 const auto extVDWType =
                     moleculeType.getExternalGlobalVDWTypes()[i.get()];
-                molecule.get_atoms(i)->setExternalGlobalVDWType(extVDWType);
+                molecule.get_atoms(i)->set_externalGlobalVDWType(extVDWType);
             }
         };
 

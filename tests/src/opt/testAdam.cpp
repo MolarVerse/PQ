@@ -47,8 +47,8 @@ namespace
         box.setBox(orthoBox, false);
 
         auto atom = std::make_shared<molsys::Atom>();
-        atom->setPosition(pos);
-        atom->setForce(force);
+        atom->set_position(pos);
+        atom->set_force(force);
         box.addAtom(atom);
 
         return box;

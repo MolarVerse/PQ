@@ -594,7 +594,7 @@ namespace molsys
 
                 const auto extType = atom->getExternalGlobalVDWType();
 
-                atom->setInternalGlobalVDWType(
+                atom->set_internalGlobalVDWType(
                     extToIntGlobalVDWTypes.at(extType)
                 );
             }
@@ -889,7 +889,7 @@ namespace molsys
 
             applyPBC(position);
 
-            atom->setPosition(position);
+            atom->set_position(position);
         };
 
         std::ranges::for_each(_atoms, displacePositions);
@@ -939,9 +939,9 @@ namespace molsys
     {
         auto resetForces = [](const auto& atom)
         {
-            atom->setForceToZero();
-            atom->setInnerForceToZero();
-            atom->setOuterForceToZero();
+            atom->set_forceToZero();
+            atom->set_innerForceToZero();
+            atom->set_outerForceToZero();
         };
 
         std::ranges::for_each(_atoms, resetForces);
@@ -953,7 +953,7 @@ namespace molsys
      */
     void SimulationBox::resetForces()
     {
-        auto resetForces = [](const auto& atom) { atom->setForceToZero(); };
+        auto resetForces = [](const auto& atom) { atom->set_forceToZero(); };
 
         std::ranges::for_each(_atoms, resetForces);
     }
@@ -965,7 +965,7 @@ namespace molsys
     void SimulationBox::resetForcesInner()
     {
         auto resetForces = [](const auto& atom)
-        { atom->setInnerForceToZero(); };
+        { atom->set_innerForceToZero(); };
 
         std::ranges::for_each(_atoms, resetForces);
     }
@@ -977,7 +977,7 @@ namespace molsys
     void SimulationBox::resetForcesOuter()
     {
         auto resetForces = [](const auto& atom)
-        { atom->setOuterForceToZero(); };
+        { atom->set_outerForceToZero(); };
 
         std::ranges::for_each(_atoms, resetForces);
     }
@@ -1104,7 +1104,7 @@ namespace molsys
             velocity[1] = velocities[index++];
             velocity[2] = velocities[index++];
 
-            atom->setVelocity(velocity);
+            atom->set_velocity(velocity);
         };
 
         std::ranges::for_each(_atoms, setVelocities);

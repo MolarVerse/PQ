@@ -63,7 +63,7 @@ namespace QM
                 pos[0],
                 pos[1],
                 pos[2],
-                atom->getName()
+                atom->get_name()
             );
         }
 

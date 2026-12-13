@@ -259,9 +259,9 @@ namespace engine
             get_simulationBox().get_atoms(),
             [](auto &atom)
             {
-                atom->setPosition(Pos3D::zero());
-                atom->setVelocity(Vel3D::zero());
-                atom->setForce(Force3D::zero());
+                atom->set_position(Pos3D::zero());
+                atom->set_velocity(Vel3D::zero());
+                atom->set_force(Force3D::zero());
             }
         );
 

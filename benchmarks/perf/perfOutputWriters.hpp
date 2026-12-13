@@ -105,12 +105,12 @@ namespace benchOutputWriters
                 const auto offset = static_cast<double>(mol % 7) * 0.001;
                 auto       atom   = std::make_shared<molsys::Atom>();
                 atom->set_name(names.at(i));
-                atom->setPosition((origin + shift.at(i)) * angstrom);
-                atom->setVelocity(
+                atom->set_position((origin + shift.at(i)) * angstrom);
+                atom->set_velocity(
                     linalg::Vec3D{0.01 + offset, -0.02, 0.005 * index} *
                     angstrom / s
                 );
-                atom->setForce(
+                atom->set_force(
                     linalg::Vec3D{1.5 - offset, 0.25 * index, -0.75} *
                     kcal_per_mol / angstrom
                 );

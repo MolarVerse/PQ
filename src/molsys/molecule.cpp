@@ -65,7 +65,7 @@ namespace molsys
 
         const auto fill                = std::back_inserter(extAtomTypes);
         auto       getExternalAtomType = [](const auto &atom)
-        { return atom->getExternalAtomType(); };
+        { return atom->get_externalAtomType(); };
 
         std::ranges::transform(_atoms, fill, getExternalAtomType);
 
@@ -116,7 +116,7 @@ namespace molsys
         {
             auto position  = atom->getPosition();
             position      -= box.calcShiftVector(position - _centerOfMass);
-            atom->setPosition(position);
+            atom->set_position(position);
         };
 
         std::ranges::for_each(_atoms, reconstructAtom);
@@ -144,7 +144,7 @@ namespace molsys
 
             box.applyPBC(position);
 
-            atom->setPosition(position);
+            atom->set_position(position);
         };
 
         std::ranges::for_each(_atoms, scaleAtomPosition);
@@ -247,7 +247,7 @@ namespace molsys
     {
         std::ranges::for_each(
             _atoms,
-            [](const auto &atom) { atom->setForceToZero(); }
+            [](const auto &atom) { atom->set_forceToZero(); }
         );
     }
 
@@ -258,7 +258,7 @@ namespace molsys
     void Molecule::activateMolecule()
     {
         _isActive = true;
-        for (auto &atom : get_atoms()) atom->setActive(true);
+        for (auto &atom : get_atoms()) atom->set_isActive(true);
     }
 
     /**
@@ -268,7 +268,7 @@ namespace molsys
     void Molecule::deactivateMolecule()
     {
         _isActive = false;
-        for (auto &atom : get_atoms()) atom->setActive(false);
+        for (auto &atom : get_atoms()) atom->set_isActive(false);
     }
 
     /****************************************
@@ -358,7 +358,7 @@ namespace molsys
         const Pos3D       &position
     )
     {
-        _atoms[index.get()]->setPosition(position);
+        _atoms[index.get()]->set_position(position);
     }
 
     /**
@@ -372,7 +372,7 @@ namespace molsys
         const Vel3D       &velocity
     )
     {
-        _atoms[index.get()]->setVelocity(velocity);
+        _atoms[index.get()]->set_velocity(velocity);
     }
 
     /**
@@ -383,7 +383,7 @@ namespace molsys
      */
     void Molecule::setAtomForce(MolecularAtomIndex index, const Force3D &force)
     {
-        _atoms[index.get()]->setForce(force);
+        _atoms[index.get()]->set_force(force);
     }
 
     /**
@@ -397,7 +397,7 @@ namespace molsys
         const ShiftForce3D &shiftForce
     )
     {
-        _atoms[index.get()]->setShiftForce(shiftForce);
+        _atoms[index.get()]->set_shiftForce(shiftForce);
     }
 
     /****************************************
@@ -473,9 +473,9 @@ namespace molsys
      * @param index
      * @return AtomNumber
      */
-    AtomNumber Molecule::getAtomicNumber(MolecularAtomIndex index) const
+    AtomNumber Molecule::get_atomicNumber(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getAtomicNumber();
+        return _atoms[index.get()]->get_atomicNumber();
     }
 
     /**
@@ -530,7 +530,7 @@ namespace molsys
      */
     std::string Molecule::getAtomName(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getName();
+        return _atoms[index.get()]->get_name();
     }
 
     /***************************

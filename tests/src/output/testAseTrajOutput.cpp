@@ -99,9 +99,9 @@ namespace
             auto        atom = std::make_shared<molsys::Atom>();
             atom->set_name(data.name);
             atom->set_mass(data.mass);
-            atom->setPosition(data.position);
-            atom->setVelocity(data.velocity);
-            atom->setForce(data.force);
+            atom->set_position(data.position);
+            atom->set_velocity(data.velocity);
+            atom->set_force(data.force);
             atom->set_partialCharge(data.charge);
             molecule.addAtom(atom);
             simulationBox.addAtom(atom);

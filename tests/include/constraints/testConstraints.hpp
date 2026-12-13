@@ -114,12 +114,12 @@ inline void TestConstraints::SetUp()
     auto atom2 = std::make_shared<molsys::Atom>();
     auto atom3 = std::make_shared<molsys::Atom>();
 
-    atom1->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    atom2->setPosition(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
-    atom3->setPosition(linalg::Vec3D(2.0, 0.0, 0.0) * angstrom);
-    atom1->setVelocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
-    atom2->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
-    atom3->setVelocity(linalg::Vec3D(2.0, 2.0, 2.0) * angstrom / s);
+    atom1->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom2->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    atom3->set_position(linalg::Vec3D(2.0, 0.0, 0.0) * angstrom);
+    atom1->set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
+    atom2->set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
+    atom3->set_velocity(linalg::Vec3D(2.0, 2.0, 2.0) * angstrom / s);
     atom1->set_mass(1.0 * g_per_mol);
     atom2->set_mass(1.0 * g_per_mol);
     atom3->set_mass(1.0 * g_per_mol);
@@ -133,10 +133,10 @@ inline void TestConstraints::SetUp()
     auto atom4 = std::make_shared<molsys::Atom>();
     auto atom5 = std::make_shared<molsys::Atom>();
 
-    atom4->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    atom5->setPosition(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
-    atom4->setVelocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
-    atom5->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
+    atom4->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom5->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    atom4->set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
+    atom5->set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
     atom4->set_mass(1.0 * g_per_mol);
     atom5->set_mass(1.0 * g_per_mol);
 
@@ -190,10 +190,10 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::_makeDimerBox()
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
 
-    atom1->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    atom2->setPosition(linalg::Vec3D(2.1, 1.0, 1.0) * angstrom);
-    atom1->setVelocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
-    atom2->setVelocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
+    atom1->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom2->set_position(linalg::Vec3D(2.1, 1.0, 1.0) * angstrom);
+    atom1->set_velocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
+    atom2->set_velocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
     atom1->set_mass(1.0 * g_per_mol);
     atom2->set_mass(3.0 * g_per_mol);
 
@@ -230,9 +230,9 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::
     for (size_t index = 0; index < positions.size(); ++index)
     {
         auto atom = std::make_shared<molsys::Atom>();
-        atom->setPosition(positions[index] * angstrom);
-        atom->setVelocity(Vel3D::zero());
-        atom->setForce(Force3D::zero());
+        atom->set_position(positions[index] * angstrom);
+        atom->set_velocity(Vel3D::zero());
+        atom->set_force(Force3D::zero());
         atom->set_mass(masses[index] * g_per_mol);
         molecule.addAtom(atom);
         atoms.push_back(atom);

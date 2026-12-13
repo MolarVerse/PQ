@@ -44,7 +44,7 @@ namespace integrator
 
         velocity += 0.5 * timeStep * force / mass;
 
-        atom->setVelocity(velocity);
+        atom->set_velocity(velocity);
     }
 
     /**
@@ -68,7 +68,7 @@ namespace integrator
 
         simulationBox.applyPBC(position);
 
-        atom->setPosition(position);
+        atom->set_position(position);
     }
 
 }   // namespace integrator

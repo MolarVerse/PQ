@@ -60,7 +60,7 @@ namespace input::restartFile
                 const auto y = utilities::stringToFiniteDouble(lineElements[4]);
                 const auto z = utilities::stringToFiniteDouble(lineElements[5]);
 
-                atom->setPosition(linalg::Vec3D(x, y, z) * angstrom);
+                atom->set_position(linalg::Vec3D(x, y, z) * angstrom);
 
                 // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
                 if (lineElements.size() > 6)
@@ -72,7 +72,7 @@ namespace input::restartFile
                     const auto velZ =
                         utilities::stringToFiniteDouble(lineElements[8]);
 
-                    atom->setVelocity(
+                    atom->set_velocity(
                         linalg::Vec3D(velX, velY, velZ) * angstrom / s
                     );
                 }
@@ -89,7 +89,7 @@ namespace input::restartFile
                         utilities::stringToFiniteDouble(lineElements[11]) *
                         kcal_per_mol / angstrom;
 
-                    atom->setForce({forceX, forceY, forceZ});
+                    atom->set_force({forceX, forceY, forceZ});
                 }
 
                 if (lineElements.size() > 12)
@@ -101,7 +101,7 @@ namespace input::restartFile
                     const auto oldZ =
                         utilities::stringToFiniteDouble(lineElements[14]);
 
-                    atom->setPositionOld(
+                    atom->set_positionOld(
                         linalg::Vec3D(oldX, oldY, oldZ) * angstrom
                     );
                 }
@@ -115,7 +115,7 @@ namespace input::restartFile
                     const auto oldVz =
                         utilities::stringToFiniteDouble(lineElements[17]);
 
-                    atom->setVelocityOld(
+                    atom->set_velocityOld(
                         linalg::Vec3D(oldVx, oldVy, oldVz) * angstrom / s
                     );
                 }
@@ -132,7 +132,7 @@ namespace input::restartFile
                         utilities::stringToFiniteDouble(lineElements[20]) *
                         kcal_per_mol / angstrom;
 
-                    atom->setForceOld({oldFx, oldFy, oldFz});
+                    atom->set_forceOld({oldFx, oldFy, oldFz});
                 }
                 // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
             }

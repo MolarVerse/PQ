@@ -409,8 +409,8 @@ TEST(PhysicalDataKinetics, molecularPressureExcludesInternalMotion)
         {
             auto atom = std::make_shared<molsys::Atom>();
             atom->set_mass(1.0 * g_per_mol);
-            atom->setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-            atom->setVelocity(
+            atom->set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+            atom->set_velocity(
                 sign * linalg::Vec3D{1.0, 2.0, 0.0} * angstrom / s
             );
             molecule.addAtom(atom);

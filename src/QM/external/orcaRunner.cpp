@@ -55,7 +55,7 @@ namespace QM
             const auto pos = atom->getPosition().numerical_value_in(angstrom);
             file << std::format(
                 "{} {:.12f} {:.12f} {:.12f}\n",
-                atom->getName(),
+                atom->get_name(),
                 pos[0],
                 pos[1],
                 pos[2]

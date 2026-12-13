@@ -203,7 +203,7 @@ TEST_F(TestThermostat, berendsenZeroTemperatureDoesNotNaN)
     _thermostat = std::make_unique<thermostat::BerendsenThermostat>(100.0 * fs);
 
     for (auto &atom : _simulationBox->get_atoms())
-        atom->setVelocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
+        atom->set_velocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
 
     _thermostat->applyThermostat(
         *_simulationBox,
@@ -227,7 +227,7 @@ TEST_F(TestThermostat, berendsenRejectsPositiveTargetFromZero)
     _thermostat = std::make_unique<thermostat::BerendsenThermostat>(100.0 * fs);
 
     for (auto &atom : _simulationBox->get_atoms())
-        atom->setVelocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
+        atom->set_velocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
 
     EXPECT_THROW_MSG(
         _thermostat->applyThermostat(
@@ -251,7 +251,7 @@ TEST_F(TestThermostat, velocityRescalingZeroTemperatureDoesNotNaN)
     );
 
     for (auto &atom : _simulationBox->get_atoms())
-        atom->setVelocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
+        atom->set_velocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
 
     _thermostat->applyThermostat(
         *_simulationBox,
@@ -279,7 +279,7 @@ TEST_F(TestThermostat, velocityRescalingRejectsPositiveTargetFromZero)
     );
 
     for (auto &atom : _simulationBox->get_atoms())
-        atom->setVelocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
+        atom->set_velocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
 
     EXPECT_THROW_MSG(
         _thermostat->applyThermostat(
@@ -333,7 +333,7 @@ TEST_F(TestThermostat, berendsenNearZeroTemperatureStaysFinite)
     _thermostat = std::make_unique<thermostat::BerendsenThermostat>(100.0 * fs);
 
     for (auto &atom : _simulationBox->get_atoms())
-        atom->setVelocity(linalg::Vec3D{1e-12, 0.0, 0.0} * angstrom / s);
+        atom->set_velocity(linalg::Vec3D{1e-12, 0.0, 0.0} * angstrom / s);
 
     _thermostat->applyThermostat(
         *_simulationBox,
@@ -604,7 +604,7 @@ namespace
             auto atom     = std::make_shared<molsys::Atom>();
 
             atom->set_mass(12.0 * g_per_mol);
-            atom->setVelocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
+            atom->set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
             molecule.addAtom(atom);
 
             box->addMolecule(molecule);
@@ -879,7 +879,7 @@ namespace
     )
     {
         for (size_t i = 0; i < velocities.size(); ++i)
-            simulationBox.get_atoms()[i]->setVelocity(velocities[i]);
+            simulationBox.get_atoms()[i]->set_velocity(velocities[i]);
     }
 }   // namespace
 
@@ -1074,7 +1074,7 @@ TEST_F(TestThermostat, noseHooverForceMatchesReference)
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
 
     for (auto &atom : _simulationBox->get_atoms())
-        atom->setForce(Force3D::zero());
+        atom->set_force(Force3D::zero());
 
     thermostat.applyThermostatOnForces(
         *_simulationBox,

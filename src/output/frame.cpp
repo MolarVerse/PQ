@@ -54,7 +54,7 @@ namespace out
                 const auto &atom = *moleculeAtoms[i];
 
                 atoms.push_back({
-                    .name            = atom.getName(),
+                    .name            = atom.get_name(),
                     .moltype         = molecule.get_moltype(),
                     .indexInMolecule = i,
                     .position        = atom.getPosition(),

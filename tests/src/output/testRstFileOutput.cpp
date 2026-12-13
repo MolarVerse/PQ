@@ -301,15 +301,15 @@ TEST_F(TestRstFileOutput, atomValuesAreWrittenExactly)
         const auto value = [shift](size_t axis)
         { return awkwardValues.at((shift + axis) % awkwardValues.size()); };
 
-        atoms.at(index)->setPosition(
+        atoms.at(index)->set_position(
             {value(0) * angstrom, value(1) * angstrom, value(2) * angstrom}
         );
-        atoms.at(index)->setVelocity(
+        atoms.at(index)->set_velocity(
             {value(3) * angstrom / s,
              value(4) * angstrom / s,
              value(5) * angstrom / s}
         );
-        atoms.at(index)->setForce(
+        atoms.at(index)->set_force(
             {value(6) * kcal_per_mol / angstrom,
              value(7) * kcal_per_mol / angstrom,
              value(8) * kcal_per_mol / angstrom}
@@ -424,13 +424,13 @@ TEST_F(TestRstFileOutput, subnormalValuesAreWrittenAsZero)
 
     ASSERT_EQ(atoms.size(), 3);
 
-    atoms.at(0)->setPosition(
+    atoms.at(0)->set_position(
         {1.0e-310 * angstrom, -1.0e-310 * angstrom, tiny * angstrom}
     );
-    atoms.at(0)->setVelocity(
+    atoms.at(0)->set_velocity(
         {-tiny * angstrom / s, 2.5e-320 * angstrom / s, 1.0 * angstrom / s}
     );
-    atoms.at(0)->setForce(
+    atoms.at(0)->set_force(
         {1.0e-309 * kcal_per_mol / angstrom,
          -2.0e-309 * kcal_per_mol / angstrom,
          0.5 * kcal_per_mol / angstrom}

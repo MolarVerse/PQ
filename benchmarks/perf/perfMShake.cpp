@@ -76,7 +76,7 @@ int main()
     for (std::size_t i = 0; i < 3; ++i)
     {
         refAtoms.at(i).set_name(names.at(i));
-        refAtoms.at(i).setPosition(refPos.at(i));
+        refAtoms.at(i).set_position(refPos.at(i));
     }
 
     auto mShakeReference = constraints::MShakeReference();
@@ -113,9 +113,9 @@ int main()
             auto atom = std::make_shared<molsys::Atom>();
             atom->set_name(names.at(i));
             atom->initMass();
-            atom->setPosition(origin * angstrom + refPos.at(i));
-            atom->setPositionOld(origin * angstrom + refPos.at(i));
-            atom->setVelocity(
+            atom->set_position(origin * angstrom + refPos.at(i));
+            atom->set_positionOld(origin * angstrom + refPos.at(i));
+            atom->set_velocity(
                 linalg::Vec3D{0.01, -0.02 * static_cast<double>(i), 0.005} *
                 angstrom / s
             );
@@ -136,7 +136,7 @@ int main()
             auto &atom  = molecule.get_atoms(MolecularAtomIndex{1});
             auto  pos   = atom->getPosition();
             pos[0]     += (i % 2 == 0) ? 0.02 * angstrom : -0.02 * angstrom;
-            atom->setPosition(pos);
+            atom->set_position(pos);
         }
 
         mShake.applyMShake(box, 100, 1.0e-8, timeStep);

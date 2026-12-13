@@ -66,8 +66,8 @@ namespace opt
             auto pos_new = pos + learningRateQuantity * force;
             simulationBox.applyPBC(pos_new);
 
-            atom->setPositionOld(pos);
-            atom->setPosition(pos_new);
+            atom->set_positionOld(pos);
+            atom->set_position(pos_new);
         }
     }
 

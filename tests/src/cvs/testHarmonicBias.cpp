@@ -91,7 +91,7 @@ void TestHarmonicBias::_expectForcesEqualMinusTheGradient(
                 _force(atom, axis),
                 -_derivative(atom, axis, energy),
                 tolerance
-            ) << atom->getName()
+            ) << atom->get_name()
               << " axis " << axis;
         }
     }

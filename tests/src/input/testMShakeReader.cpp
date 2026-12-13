@@ -144,9 +144,9 @@ TEST_F(TestMShakeReader, testProcessAtomLines)
     auto atoms = mShakeReference.getAtoms();
 
     EXPECT_EQ(atoms.size(), 3);
-    EXPECT_EQ(atoms[0].getName(), "H");
-    EXPECT_EQ(atoms[1].getName(), "O");
-    EXPECT_EQ(atoms[2].getName(), "C");
+    EXPECT_EQ(atoms[0].get_name(), "H");
+    EXPECT_EQ(atoms[1].get_name(), "O");
+    EXPECT_EQ(atoms[2].get_name(), "C");
     EXPECT_NEAR(
         atoms[0].getPosition()[0].numerical_value_in(angstrom),
         0.0,
@@ -218,11 +218,11 @@ TEST_F(TestMShakeReader, testReadMemberFunction)
     EXPECT_EQ(mShakeReferences[1].getMoleculeType().get_moltype(), MolType{2});
     EXPECT_EQ(mShakeReferences[0].getAtoms().size(), 3);
     EXPECT_EQ(mShakeReferences[1].getAtoms().size(), 2);
-    EXPECT_EQ(mShakeReferences[0].getAtoms()[0].getName(), "H");
-    EXPECT_EQ(mShakeReferences[0].getAtoms()[1].getName(), "O");
-    EXPECT_EQ(mShakeReferences[0].getAtoms()[2].getName(), "C");
-    EXPECT_EQ(mShakeReferences[1].getAtoms()[0].getName(), "H");
-    EXPECT_EQ(mShakeReferences[1].getAtoms()[1].getName(), "O");
+    EXPECT_EQ(mShakeReferences[0].getAtoms()[0].get_name(), "H");
+    EXPECT_EQ(mShakeReferences[0].getAtoms()[1].get_name(), "O");
+    EXPECT_EQ(mShakeReferences[0].getAtoms()[2].get_name(), "C");
+    EXPECT_EQ(mShakeReferences[1].getAtoms()[0].get_name(), "H");
+    EXPECT_EQ(mShakeReferences[1].getAtoms()[1].get_name(), "O");
     EXPECT_EQ(
         mShakeReferences[0].getAtoms()[0].getPosition()[0],
         0.0 * angstrom
@@ -310,11 +310,11 @@ TEST_F(TestMShakeReader, testRead)
     EXPECT_EQ(mShakeReferences[1].getMoleculeType().get_moltype(), MolType{2});
     EXPECT_EQ(mShakeReferences[0].getAtoms().size(), 3);
     EXPECT_EQ(mShakeReferences[1].getAtoms().size(), 2);
-    EXPECT_EQ(mShakeReferences[0].getAtoms()[0].getName(), "H");
-    EXPECT_EQ(mShakeReferences[0].getAtoms()[1].getName(), "O");
-    EXPECT_EQ(mShakeReferences[0].getAtoms()[2].getName(), "C");
-    EXPECT_EQ(mShakeReferences[1].getAtoms()[0].getName(), "H");
-    EXPECT_EQ(mShakeReferences[1].getAtoms()[1].getName(), "O");
+    EXPECT_EQ(mShakeReferences[0].getAtoms()[0].get_name(), "H");
+    EXPECT_EQ(mShakeReferences[0].getAtoms()[1].get_name(), "O");
+    EXPECT_EQ(mShakeReferences[0].getAtoms()[2].get_name(), "C");
+    EXPECT_EQ(mShakeReferences[1].getAtoms()[0].get_name(), "H");
+    EXPECT_EQ(mShakeReferences[1].getAtoms()[1].get_name(), "O");
     EXPECT_EQ(
         mShakeReferences[0].getAtoms()[0].getPosition()[0],
         0.0 * angstrom

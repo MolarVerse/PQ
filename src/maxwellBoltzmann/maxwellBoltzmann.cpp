@@ -72,7 +72,7 @@ namespace maxwellBoltzmann
 
             const Vel stddev{mstd::sqrt((temp / mass) * gas_constant)};
 
-            atom->setVelocity(
+            atom->set_velocity(
                 Vel3D{
                     _rng.getNormalDistribution(Vel::zero(), stddev),
                     _rng.getNormalDistribution(Vel::zero(), stddev),

@@ -67,7 +67,7 @@ namespace
 
             auto atom = std::make_shared<molsys::Atom>();
             atom->set_mass(masses[i % masses.size()]);
-            atom->setPosition(
+            atom->set_position(
                 linalg::Vec3D(
                     (1.5 * x) + scalar,
                     (1.5 * y) - scalar,
@@ -75,7 +75,7 @@ namespace
                 ) *
                 angstrom
             );
-            atom->setVelocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
+            atom->set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
 
             totalMass += atom->getMass();
             box->addAtom(atom);

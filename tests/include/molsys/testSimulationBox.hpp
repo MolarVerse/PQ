@@ -53,12 +53,12 @@ inline void TestSimulationBox::SetUp()
     auto atom2 = std::make_shared<molsys::Atom>();
     auto atom3 = std::make_shared<molsys::Atom>();
 
-    atom1->setPosition(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
-    atom2->setPosition(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);
-    atom3->setPosition(linalg::Vec3D(0.0, 1.0, 0.0) * angstrom);
-    atom1->setForce(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
-    atom2->setForce(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
-    atom3->setForce(linalg::Vec3D(0.0, 1.0, 0.0) * kcal_per_mol / angstrom);
+    atom1->set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
+    atom2->set_position(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);
+    atom3->set_position(linalg::Vec3D(0.0, 1.0, 0.0) * angstrom);
+    atom1->set_force(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    atom2->set_force(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    atom3->set_force(linalg::Vec3D(0.0, 1.0, 0.0) * kcal_per_mol / angstrom);
     atom1->set_mass(1.0 * g_per_mol);
     atom2->set_mass(2.0 * g_per_mol);
     atom3->set_mass(3.0 * g_per_mol);
@@ -71,10 +71,10 @@ inline void TestSimulationBox::SetUp()
     auto atom4 = std::make_shared<molsys::Atom>();
     auto atom5 = std::make_shared<molsys::Atom>();
 
-    atom4->setPosition(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
-    atom5->setPosition(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);
-    atom4->setForce(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
-    atom5->setForce(linalg::Vec3D(0.0, 0.0, 1.0) * kcal_per_mol / angstrom);
+    atom4->set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
+    atom5->set_position(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);
+    atom4->set_force(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    atom5->set_force(linalg::Vec3D(0.0, 0.0, 1.0) * kcal_per_mol / angstrom);
     atom4->set_mass(1.0 * g_per_mol);
     atom5->set_mass(2.0 * g_per_mol);
 

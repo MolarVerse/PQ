@@ -259,14 +259,14 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
     {
         for (auto &atom : bead.get_atoms())
         {
-            atom->setPosition(
+            atom->set_position(
                 linalg::Vec3D{value, value + 1.0, value + 2.0} * angstrom
             );
-            atom->setVelocity(
+            atom->set_velocity(
                 linalg::Vec3D{value * 1e-3, value * 2e-3, value * 3e-3} *
                 angstrom / s
             );
-            atom->setForce(
+            atom->set_force(
                 linalg::Vec3D{-value, value * 2.0, -value * 3.0} *
                 kcal_per_mol / angstrom
             );
@@ -292,9 +292,9 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
     {
         for (auto &atom : bead.get_atoms())
         {
-            atom->setPosition(Pos3D::zero());
-            atom->setVelocity(Vel3D::zero());
-            atom->setForce(Force3D::zero());
+            atom->set_position(Pos3D::zero());
+            atom->set_velocity(Vel3D::zero());
+            atom->set_force(Force3D::zero());
         }
     }
 

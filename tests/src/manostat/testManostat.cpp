@@ -227,8 +227,8 @@ namespace
         auto atom1 = std::make_shared<molsys::Atom>();
         auto atom2 = std::make_shared<molsys::Atom>();
 
-        atom1->setPosition(linalg::Vec3D{4.95, 0.0, 0.0} * angstrom);
-        atom2->setPosition(linalg::Vec3D{-4.85, 0.0, 0.0} * angstrom);
+        atom1->set_position(linalg::Vec3D{4.95, 0.0, 0.0} * angstrom);
+        atom2->set_position(linalg::Vec3D{-4.85, 0.0, 0.0} * angstrom);
         atom1->set_mass(1.0 * g_per_mol);
         atom2->set_mass(1.0 * g_per_mol);
 
@@ -393,7 +393,7 @@ TEST_F(TestManostat, testApplyBerendsenManostat)
 
     auto       molecule = molsys::Molecule();
     const auto atom     = std::make_shared<molsys::Atom>();
-    atom->setPosition(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
+    atom->set_position(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
     molecule.addAtom(atom);
     molecule.set_centerOfMass({1.0 * angstrom, 0.0 * angstrom, 0.0 * angstrom});
 
@@ -517,8 +517,8 @@ TEST_F(
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
 
-    atom1->setPosition(linalg::Vec3D{-1.0, 0.0, 0.0} * angstrom);
-    atom2->setPosition(linalg::Vec3D{-0.8, 0.0, 0.0} * angstrom);
+    atom1->set_position(linalg::Vec3D{-1.0, 0.0, 0.0} * angstrom);
+    atom2->set_position(linalg::Vec3D{-0.8, 0.0, 0.0} * angstrom);
     atom1->set_mass(1.0 * g_per_mol);
     atom2->set_mass(1.0 * g_per_mol);
 
@@ -664,8 +664,8 @@ TEST_F(TestManostat, stochasticRescalingPreservesInternalMolecularVelocities)
     {
         auto atom = std::make_shared<molsys::Atom>();
         atom->set_mass(1.0 * g_per_mol);
-        atom->setPosition(position);
-        atom->setVelocity(velocity);
+        atom->set_position(position);
+        atom->set_velocity(velocity);
         molecule.addAtom(atom);
         _box->addAtom(atom);
     };

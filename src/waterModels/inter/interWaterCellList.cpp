@@ -115,11 +115,11 @@ namespace waterModel
                     for (auto *atom_i : cell_i.getAtoms(mol_i))
                     {
                         const bool isAtom_i_O =
-                            atom_i->getAtomicNumber() == oxygenAtomicNumber;
+                            atom_i->get_atomicNumber() == oxygenAtomicNumber;
                         for (auto *atom_j : cell_i.getAtoms(mol_j))
                         {
-                            const bool isAtom_j_O =
-                                atom_j->getAtomicNumber() == oxygenAtomicNumber;
+                            const bool isAtom_j_O = atom_j->get_atomicNumber(
+                                                    ) == oxygenAtomicNumber;
 
                             singleInteraction(
                                 *atom_i,
@@ -151,7 +151,7 @@ namespace waterModel
                     for (auto *atom_i : cell_i.getAtoms(mol_i))
                     {
                         const bool isAtom_i_O =
-                            atom_i->getAtomicNumber() == oxygenAtomicNumber;
+                            atom_i->get_atomicNumber() == oxygenAtomicNumber;
                         for (size_t mol_j = 0; mol_j < nMolsInCell_j; ++mol_j)
                         {
                             auto *molecule_j = cell_j->getMolecule(mol_j);
@@ -164,8 +164,9 @@ namespace waterModel
 
                             for (auto *atom_j : cell_j->getAtoms(mol_j))
                             {
-                                const bool isAtom_j_O = atom_j->getAtomicNumber(
-                                                        ) == oxygenAtomicNumber;
+                                const bool isAtom_j_O =
+                                    atom_j->get_atomicNumber() ==
+                                    oxygenAtomicNumber;
 
                                 singleInteraction(
                                     *atom_i,
@@ -385,11 +386,11 @@ namespace waterModel
                     for (auto *atom_i : cell_i.getAtoms(mol_i))
                     {
                         const bool isAtom_i_O =
-                            atom_i->getAtomicNumber() == oxygenAtomicNumber;
+                            atom_i->get_atomicNumber() == oxygenAtomicNumber;
                         for (auto *atom_j : cell_i.getAtoms(mol_j))
                         {
-                            const bool isAtom_j_O =
-                                atom_j->getAtomicNumber() == oxygenAtomicNumber;
+                            const bool isAtom_j_O = atom_j->get_atomicNumber(
+                                                    ) == oxygenAtomicNumber;
 
                             // O-H interaction (different atom types)
                             if (isAtom_i_O != isAtom_j_O)
@@ -442,7 +443,7 @@ namespace waterModel
                     for (auto *atom_i : cell_i.getAtoms(mol_i))
                     {
                         const bool isAtom_i_O =
-                            atom_i->getAtomicNumber() == oxygenAtomicNumber;
+                            atom_i->get_atomicNumber() == oxygenAtomicNumber;
                         for (const auto mol_j :
                              cell_j->getActiveMoleculeIndices())
                         {
@@ -451,8 +452,9 @@ namespace waterModel
 
                             for (auto *atom_j : cell_j->getAtoms(mol_j))
                             {
-                                const bool isAtom_j_O = atom_j->getAtomicNumber(
-                                                        ) == oxygenAtomicNumber;
+                                const bool isAtom_j_O =
+                                    atom_j->get_atomicNumber() ==
+                                    oxygenAtomicNumber;
 
                                 // O-H interaction (different atom types)
                                 if (isAtom_i_O != isAtom_j_O)
@@ -506,7 +508,7 @@ namespace waterModel
                     for (auto *atom_i : cell_j->getAtoms(mol_i))
                     {
                         const bool isAtom_i_O =
-                            atom_i->getAtomicNumber() == oxygenAtomicNumber;
+                            atom_i->get_atomicNumber() == oxygenAtomicNumber;
                         for (const auto mol_j :
                              cell_i.getActiveMoleculeIndices())
                         {
@@ -515,8 +517,9 @@ namespace waterModel
 
                             for (auto *atom_j : cell_i.getAtoms(mol_j))
                             {
-                                const bool isAtom_j_O = atom_j->getAtomicNumber(
-                                                        ) == oxygenAtomicNumber;
+                                const bool isAtom_j_O =
+                                    atom_j->get_atomicNumber() ==
+                                    oxygenAtomicNumber;
 
                                 // O-H interaction (different atom types)
                                 if (isAtom_i_O != isAtom_j_O)
@@ -629,11 +632,11 @@ namespace waterModel
                     for (auto *atom_i : cell_i.getAtoms(mol_i))
                     {
                         const bool isAtom_i_O =
-                            atom_i->getAtomicNumber() == oxygenAtomicNumber;
+                            atom_i->get_atomicNumber() == oxygenAtomicNumber;
                         for (auto *atom_j : cell_i.getAtoms(mol_j))
                         {
-                            const bool isAtom_j_O =
-                                atom_j->getAtomicNumber() == oxygenAtomicNumber;
+                            const bool isAtom_j_O = atom_j->get_atomicNumber(
+                                                    ) == oxygenAtomicNumber;
 
                             // O-H interaction (different atom types)
                             if (isAtom_i_O != isAtom_j_O)
@@ -687,7 +690,7 @@ namespace waterModel
                     for (auto *atom_i : cell_i.getAtoms(mol_i))
                     {
                         const bool isAtom_i_O =
-                            atom_i->getAtomicNumber() == oxygenAtomicNumber;
+                            atom_i->get_atomicNumber() == oxygenAtomicNumber;
                         for (const auto mol_j :
                              cell_j->getActiveMoleculeIndices())
                         {
@@ -701,8 +704,9 @@ namespace waterModel
 
                             for (auto *atom_j : cell_j->getAtoms(mol_j))
                             {
-                                const bool isAtom_j_O = atom_j->getAtomicNumber(
-                                                        ) == oxygenAtomicNumber;
+                                const bool isAtom_j_O =
+                                    atom_j->get_atomicNumber() ==
+                                    oxygenAtomicNumber;
 
                                 // O-H interaction (different atom types)
                                 if (isAtom_i_O != isAtom_j_O)
@@ -832,11 +836,11 @@ namespace waterModel
                     for (auto *atom_i : cell_i.getAtoms(mol_i))
                     {
                         const bool isAtom_i_O =
-                            atom_i->getAtomicNumber() == oxygenAtomicNumber;
+                            atom_i->get_atomicNumber() == oxygenAtomicNumber;
                         for (auto *atom_j : cell_i.getAtoms(mol_j))
                         {
-                            const bool isAtom_j_O =
-                                atom_j->getAtomicNumber() == oxygenAtomicNumber;
+                            const bool isAtom_j_O = atom_j->get_atomicNumber(
+                                                    ) == oxygenAtomicNumber;
 
                             // O-H interaction (different atom types)
                             if (isAtom_i_O != isAtom_j_O)
@@ -888,7 +892,7 @@ namespace waterModel
                     for (auto *atom_i : cell_i.getAtoms(mol_i))
                     {
                         const bool isAtom_i_O =
-                            atom_i->getAtomicNumber() == oxygenAtomicNumber;
+                            atom_i->get_atomicNumber() == oxygenAtomicNumber;
                         for (const auto mol_j :
                              cell_j->getNonSmoothingMoleculeIndices())
                         {
@@ -897,8 +901,9 @@ namespace waterModel
 
                             for (auto *atom_j : cell_j->getAtoms(mol_j))
                             {
-                                const bool isAtom_j_O = atom_j->getAtomicNumber(
-                                                        ) == oxygenAtomicNumber;
+                                const bool isAtom_j_O =
+                                    atom_j->get_atomicNumber() ==
+                                    oxygenAtomicNumber;
 
                                 // O-H interaction (different atom types)
                                 if (isAtom_i_O != isAtom_j_O)
@@ -951,7 +956,7 @@ namespace waterModel
                     for (auto *atom_i : cell_j->getAtoms(mol_i))
                     {
                         const bool isAtom_i_O =
-                            atom_i->getAtomicNumber() == oxygenAtomicNumber;
+                            atom_i->get_atomicNumber() == oxygenAtomicNumber;
                         for (const auto mol_j :
                              cell_i.getNonSmoothingMoleculeIndices())
                         {
@@ -960,8 +965,9 @@ namespace waterModel
 
                             for (auto *atom_j : cell_i.getAtoms(mol_j))
                             {
-                                const bool isAtom_j_O = atom_j->getAtomicNumber(
-                                                        ) == oxygenAtomicNumber;
+                                const bool isAtom_j_O =
+                                    atom_j->get_atomicNumber() ==
+                                    oxygenAtomicNumber;
 
                                 // O-H interaction (different atom types)
                                 if (isAtom_i_O != isAtom_j_O)
@@ -1017,11 +1023,11 @@ namespace waterModel
                     for (auto *atom_i : cell_i.getAtoms(mol_i))
                     {
                         const bool isAtom_i_O =
-                            atom_i->getAtomicNumber() == oxygenAtomicNumber;
+                            atom_i->get_atomicNumber() == oxygenAtomicNumber;
                         for (auto *atom_j : cell_i.getAtoms(mol_j))
                         {
-                            const bool isAtom_j_O =
-                                atom_j->getAtomicNumber() == oxygenAtomicNumber;
+                            const bool isAtom_j_O = atom_j->get_atomicNumber(
+                                                    ) == oxygenAtomicNumber;
 
                             // O-H interaction (different atom types)
                             if (isAtom_i_O != isAtom_j_O)
@@ -1075,7 +1081,7 @@ namespace waterModel
                     for (auto *atom_i : cell_i.getAtoms(mol_i))
                     {
                         const bool isAtom_i_O =
-                            atom_i->getAtomicNumber() == oxygenAtomicNumber;
+                            atom_i->get_atomicNumber() == oxygenAtomicNumber;
                         for (const auto mol_j :
                              cell_j->getSmoothingMoleculeIndices())
                         {
@@ -1089,8 +1095,9 @@ namespace waterModel
 
                             for (auto *atom_j : cell_j->getAtoms(mol_j))
                             {
-                                const bool isAtom_j_O = atom_j->getAtomicNumber(
-                                                        ) == oxygenAtomicNumber;
+                                const bool isAtom_j_O =
+                                    atom_j->get_atomicNumber() ==
+                                    oxygenAtomicNumber;
 
                                 // O-H interaction (different atom types)
                                 if (isAtom_i_O != isAtom_j_O)
@@ -1145,7 +1152,7 @@ namespace waterModel
                     for (auto *atom_i : cell_j->getAtoms(mol_i))
                     {
                         const bool isAtom_i_O =
-                            atom_i->getAtomicNumber() == oxygenAtomicNumber;
+                            atom_i->get_atomicNumber() == oxygenAtomicNumber;
                         for (const auto mol_j :
                              cell_i.getSmoothingMoleculeIndices())
                         {
@@ -1159,8 +1166,9 @@ namespace waterModel
 
                             for (auto *atom_j : cell_i.getAtoms(mol_j))
                             {
-                                const bool isAtom_j_O = atom_j->getAtomicNumber(
-                                                        ) == oxygenAtomicNumber;
+                                const bool isAtom_j_O =
+                                    atom_j->get_atomicNumber() ==
+                                    oxygenAtomicNumber;
 
                                 // O-H interaction (different atom types)
                                 if (isAtom_i_O != isAtom_j_O)

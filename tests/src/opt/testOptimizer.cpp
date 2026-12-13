@@ -55,10 +55,10 @@ namespace
         auto atom1 = std::make_shared<molsys::Atom>();
         auto atom2 = std::make_shared<molsys::Atom>();
 
-        atom1->setPosition(sample.pos0);
-        atom2->setPosition(sample.pos1);
-        atom1->setForce(sample.force0);
-        atom2->setForce(sample.force1);
+        atom1->set_position(sample.pos0);
+        atom2->set_position(sample.pos1);
+        atom1->set_force(sample.force0);
+        atom2->set_force(sample.force1);
 
         box.addAtom(atom1);
         box.addAtom(atom2);

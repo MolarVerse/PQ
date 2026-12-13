@@ -93,11 +93,11 @@ int main()
         auto atom = std::make_shared<molsys::Atom>();
         atom->set_name(name);
         atom->set_atomicNumber(atomicNumber);
-        atom->setPosition(pos);
+        atom->set_position(pos);
         atom->set_atomType(AtomType{0});
-        atom->setInternalGlobalVDWType(VdwType{0});
+        atom->set_internalGlobalVDWType(VdwType{0});
         atom->set_partialCharge(charge);
-        atom->setForceToZero();
+        atom->set_forceToZero();
         return atom;
     };
 

@@ -88,25 +88,25 @@ namespace
         oxygen->set_atomicNumber(AtomNumber{8});
         oxygen->set_partialCharge(-0.82 * elementary_charge);
         oxygen->set_qmCharge(-0.9 * elementary_charge);
-        oxygen->setPosition(origin);
+        oxygen->set_position(origin);
         oxygen->set_atomType(AtomType{0});
-        oxygen->setInternalGlobalVDWType(VdwType{0});
-        oxygen->setForceToZero();
+        oxygen->set_internalGlobalVDWType(VdwType{0});
+        oxygen->set_forceToZero();
 
         hydrogen1->set_atomicNumber(AtomNumber{1});
         hydrogen1->set_partialCharge(0.41 * elementary_charge);
         hydrogen1->set_qmCharge(0.45 * elementary_charge);
-        hydrogen1->setPosition(
+        hydrogen1->set_position(
             origin + Pos3D{geometry.oh1, 0.0 * angstrom, 0.0 * angstrom}
         );
         hydrogen1->set_atomType(AtomType{1});
-        hydrogen1->setInternalGlobalVDWType(VdwType{0});
-        hydrogen1->setForceToZero();
+        hydrogen1->set_internalGlobalVDWType(VdwType{0});
+        hydrogen1->set_forceToZero();
 
         hydrogen2->set_atomicNumber(AtomNumber{1});
         hydrogen2->set_partialCharge(0.41 * elementary_charge);
         hydrogen2->set_qmCharge(0.45 * elementary_charge);
-        hydrogen2->setPosition(
+        hydrogen2->set_position(
             origin +
             Pos3D{
                 geometry.oh2 * mstd::cos(geometry.angle),
@@ -115,8 +115,8 @@ namespace
             }
         );
         hydrogen2->set_atomType(AtomType{1});
-        hydrogen2->setInternalGlobalVDWType(VdwType{0});
-        hydrogen2->setForceToZero();
+        hydrogen2->set_internalGlobalVDWType(VdwType{0});
+        hydrogen2->set_forceToZero();
 
         molsys::Molecule water;
         water.set_moltype(molType);
@@ -758,16 +758,16 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
     simBox.setBox(orthoBox, false);
 
     molsys::Atom atom1;
-    atom1.setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom1.set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
     atom1.set_partialCharge(-0.8 * elementary_charge);
     atom1.set_qmCharge(-0.9 * elementary_charge);
-    atom1.setForceToZero();
+    atom1.set_forceToZero();
 
     molsys::Atom atom2;
-    atom2.setPosition(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
+    atom2.set_position(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
     atom2.set_partialCharge(0.4 * elementary_charge);
     atom2.set_qmCharge(0.45 * elementary_charge);
-    atom2.setForceToZero();
+    atom2.set_forceToZero();
 
     const auto coulomb =
         std::make_shared<pot::CoulombShiftedPotential>(potentialSettings);
@@ -804,8 +804,8 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
     EXPECT_NE(nonCoulombEnergy, EnergyPerMol::zero());
     EXPECT_EQ(atom1.getForce(), -atom2.getForce());
 
-    atom1.setForceToZero();
-    atom2.setForceToZero();
+    atom1.set_forceToZero();
+    atom2.set_forceToZero();
     hybridSettings.set_useQMChargesByUser(true);
     coulombEnergy = EnergyPerMol::zero();
     strategy
@@ -826,8 +826,8 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
         -0.9
     );
 
-    atom1.setForceToZero();
-    atom2.setForceToZero();
+    atom1.set_forceToZero();
+    atom2.set_forceToZero();
     coulombEnergy    = EnergyPerMol::zero();
     nonCoulombEnergy = EnergyPerMol::zero();
     strategy
@@ -1425,19 +1425,19 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
     mol2.set_moltype(MolType{2});
 
     molsys::Atom atom1;
-    atom1.setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom1.set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
     atom1.set_partialCharge(-0.8 * elementary_charge);
     atom1.set_qmCharge(-0.9 * elementary_charge);
     atom1.set_atomType(AtomType{0});
-    atom1.setInternalGlobalVDWType(VdwType{0});
-    atom1.setForceToZero();
+    atom1.set_internalGlobalVDWType(VdwType{0});
+    atom1.set_forceToZero();
 
     molsys::Atom atom2;
-    atom2.setPosition(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
+    atom2.set_position(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
     atom2.set_partialCharge(0.4 * elementary_charge);
     atom2.set_atomType(AtomType{0});
-    atom2.setInternalGlobalVDWType(VdwType{0});
-    atom2.setForceToZero();
+    atom2.set_internalGlobalVDWType(VdwType{0});
+    atom2.set_forceToZero();
 
     hybridSettings.set_useQMChargesByUser(true);
     const auto coulombEnergy = potential.calculateSingleCoulombInteraction<
@@ -1451,8 +1451,8 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
     EXPECT_NE(coulombEnergy, EnergyPerMol::zero());
     EXPECT_EQ(atom1.getForce(), -atom2.getForce());
 
-    atom1.setForceToZero();
-    atom2.setForceToZero();
+    atom1.set_forceToZero();
+    atom2.set_forceToZero();
     const auto energies = potential.calculateSingleInteractionOneWay<
         pot::QMChargeTag,
         pot::MMChargeTag>(
@@ -1828,7 +1828,7 @@ TEST(SimulationBoxViews, ConstAndMutableWaterViewsFilterCorrectly)
     EXPECT_EQ(
         simBox.get_molecules(MoleculeIndex{0})
             .get_atoms(MolecularAtomIndex{0})
-            ->getAtomicNumber(),
+            ->get_atomicNumber(),
         AtomNumber{8}
     );
 }

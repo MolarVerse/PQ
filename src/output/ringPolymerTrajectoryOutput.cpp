@@ -263,7 +263,7 @@ namespace out
                     const auto charge =
                         atom->getQMCharge().value_or(atom->getPartialCharge());
 
-                    buffer << std::format("{:>5}{}\t", atom->getName(), i + 1);
+                    buffer << std::format("{:>5}{}\t", atom->get_name(), i + 1);
                     buffer << std::format(
                         "{:15.8f}\n",
                         charge.numerical_value_in(elementary_charge)

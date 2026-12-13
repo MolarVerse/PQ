@@ -150,9 +150,9 @@ namespace cv
     {
         return std::format(
             R"(angle CV, vertex atom "{}", arm atoms "{}" and "{}")",
-            get_atoms()[0]->getName(),
-            get_atoms()[1]->getName(),
-            get_atoms()[2]->getName()
+            get_atoms()[0]->get_name(),
+            get_atoms()[1]->get_name(),
+            get_atoms()[2]->get_name()
         );
     }
 }   // namespace cv

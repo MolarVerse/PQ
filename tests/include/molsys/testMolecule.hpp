@@ -51,17 +51,17 @@ inline void TestMolecule::SetUp()
     _atom2->set_externalAtomType(ExtAtomType{2});
     _atom3->set_externalAtomType(ExtAtomType{2});
 
-    _atom1->setPosition(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
-    _atom2->setPosition(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);
-    _atom3->setPosition(linalg::Vec3D(0.0, 1.0, 0.0) * angstrom);
+    _atom1->set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
+    _atom2->set_position(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);
+    _atom3->set_position(linalg::Vec3D(0.0, 1.0, 0.0) * angstrom);
 
-    _atom1->setVelocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
-    _atom2->setVelocity(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom / s);
-    _atom3->setVelocity(linalg::Vec3D(0.0, 1.0, 0.0) * angstrom / s);
+    _atom1->set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
+    _atom2->set_velocity(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom / s);
+    _atom3->set_velocity(linalg::Vec3D(0.0, 1.0, 0.0) * angstrom / s);
 
-    _atom1->setForce(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
-    _atom2->setForce(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
-    _atom3->setForce(linalg::Vec3D(0.0, 1.0, 0.0) * kcal_per_mol / angstrom);
+    _atom1->set_force(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    _atom2->set_force(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    _atom3->set_force(linalg::Vec3D(0.0, 1.0, 0.0) * kcal_per_mol / angstrom);
 
     _atom1->set_mass(1.0 * g_per_mol);
     _atom2->set_mass(2.0 * g_per_mol);

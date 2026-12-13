@@ -73,8 +73,8 @@ inline void TestPhysicalData::SetUp()
 
     atom1->set_mass(1.0 * g_per_mol);
     atom2->set_mass(1.0 * g_per_mol);
-    atom1->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
-    atom2->setVelocity(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom / s);
+    atom1->set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
+    atom2->set_velocity(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom / s);
     molecule1.addAtom(atom1);
     molecule1.addAtom(atom2);
 
@@ -82,7 +82,7 @@ inline void TestPhysicalData::SetUp()
 
     auto atom3 = std::make_shared<molsys::Atom>();
     atom3->set_mass(1.0 * g_per_mol);
-    atom3->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
+    atom3->set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
     molecule2.addAtom(atom3);
 
     _simulationBox->addMolecule(molecule1);

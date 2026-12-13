@@ -90,17 +90,17 @@ TEST_F(TestAngleForceField, calculateEnergyAndForces)
     auto atom2 = std::make_shared<molsys::Atom>();
     auto atom3 = std::make_shared<molsys::Atom>();
 
-    atom1->setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    atom2->setPosition(linalg::Vec3D{1.0, 1.0, 1.0} * angstrom);
-    atom3->setPosition(linalg::Vec3D{1.0, 2.0, 3.0} * angstrom);
+    atom1->set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom2->set_position(linalg::Vec3D{1.0, 1.0, 1.0} * angstrom);
+    atom3->set_position(linalg::Vec3D{1.0, 2.0, 3.0} * angstrom);
 
-    atom1->setForce(Force3D::zero());
-    atom2->setForce(Force3D::zero());
-    atom3->setForce(Force3D::zero());
+    atom1->set_force(Force3D::zero());
+    atom2->set_force(Force3D::zero());
+    atom3->set_force(Force3D::zero());
 
-    atom1->setInternalGlobalVDWType(VdwType{0});
-    atom2->setInternalGlobalVDWType(VdwType{1});
-    atom3->setInternalGlobalVDWType(VdwType{1});
+    atom1->set_internalGlobalVDWType(VdwType{0});
+    atom2->set_internalGlobalVDWType(VdwType{1});
+    atom3->set_internalGlobalVDWType(VdwType{1});
 
     atom1->set_atomType(AtomType{0});
     atom2->set_atomType(AtomType{1});
@@ -364,13 +364,13 @@ TEST_F(TestAngleForceField, collinearAngleProducesFiniteForces)
 
     // Strictly collinear: atom2 is the central atom, atom1 and atom3 are
     // 180 degrees apart along the x axis. alpha = pi -> sin(alpha) = 0.
-    atom1->setPosition(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
-    atom2->setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    atom3->setPosition(linalg::Vec3D{-1.0, 0.0, 0.0} * angstrom);
+    atom1->set_position(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
+    atom2->set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom3->set_position(linalg::Vec3D{-1.0, 0.0, 0.0} * angstrom);
 
-    atom1->setForce(Force3D::zero());
-    atom2->setForce(Force3D::zero());
-    atom3->setForce(Force3D::zero());
+    atom1->set_force(Force3D::zero());
+    atom2->set_force(Force3D::zero());
+    atom3->set_force(Force3D::zero());
 
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);

@@ -112,7 +112,7 @@ namespace
             auto      &atom     = simulationBox.get_atoms(atomIndex);
             const auto position = atom.getPosition();
             const auto offset   = 3 * atomIndex.get();
-            atom.setForce(
+            atom.set_force(
                 {-_forceConstants[offset] * position[0],
                  -_forceConstants[offset + 1] * position[1],
                  -_forceConstants[offset + 2] * position[2]}
@@ -140,10 +140,10 @@ namespace
         molsys::SimulationBox box;
 
         auto atom0 = std::make_shared<molsys::Atom>();
-        atom0->setPosition(linalg::Vec3D{1.0, -2.0, 3.0} * angstrom);
+        atom0->set_position(linalg::Vec3D{1.0, -2.0, 3.0} * angstrom);
 
         auto atom1 = std::make_shared<molsys::Atom>();
-        atom1->setPosition(linalg::Vec3D{-4.0, 5.0, -6.0} * angstrom);
+        atom1->set_position(linalg::Vec3D{-4.0, 5.0, -6.0} * angstrom);
 
         box.addAtom(atom0);
         box.addAtom(atom1);

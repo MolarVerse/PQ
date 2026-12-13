@@ -187,7 +187,7 @@ namespace benchQMRunner
             {
                 auto atom = std::make_shared<molsys::Atom>();
                 atom->set_name(names.at(i));
-                atom->setPosition((origin + offset.at(i)) * angstrom);
+                atom->set_position((origin + offset.at(i)) * angstrom);
                 atom->set_partialCharge(
                     (i == 0) ? -0.82 * elementary_charge
                              : 0.41 * elementary_charge

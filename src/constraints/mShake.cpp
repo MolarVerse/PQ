@@ -428,7 +428,7 @@ namespace constraints
             }
 
             for (size_t i = 0; i < nAtoms; ++i)
-                atoms[i]->setPosition(posUnconstrained[i]);
+                atoms[i]->set_position(posUnconstrained[i]);
 
             molecule.calculateCenterOfMass(*simulationBox.get_box());
         }

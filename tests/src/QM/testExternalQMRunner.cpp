@@ -798,7 +798,7 @@ void QMWriterTest::_addAtom(const std::string &name, const Pos3D &position)
 {
     auto atom = std::make_shared<molsys::Atom>();
     atom->set_name(name);
-    atom->setPosition(position);
+    atom->set_position(position);
     _simulationBox.addAtom(atom);
 }
 
@@ -811,7 +811,7 @@ void QMWriterTest::_addMolecule(
 {
     auto atom = std::make_shared<molsys::Atom>();
     atom->set_name("X");
-    atom->setPosition(position);
+    atom->set_position(position);
     atom->set_partialCharge(charge);
 
     auto molecule = molsys::Molecule();

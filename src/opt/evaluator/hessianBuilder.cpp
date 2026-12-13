@@ -57,7 +57,7 @@ namespace opt
             auto position = simulationBox.get_atoms(atomIndex).getPosition();
             position[dimension] += displacement;
 
-            simulationBox.get_atoms(atomIndex).setPosition(position);
+            simulationBox.get_atoms(atomIndex).set_position(position);
         }
 
         /**
@@ -114,7 +114,7 @@ namespace opt
         for (GlobalAtomIndex atomIndex{0}; atomIndex < positions.size();
              ++atomIndex)
         {
-            simulationBox.get_atoms(atomIndex).setPosition(
+            simulationBox.get_atoms(atomIndex).set_position(
                 positions[atomIndex.get()]
             );
         }

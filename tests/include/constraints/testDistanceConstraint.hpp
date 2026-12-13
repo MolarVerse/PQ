@@ -66,11 +66,11 @@ inline void TestDistanceConstraint::SetUp()
     _atom1 = std::make_shared<molsys::Atom>();
     _atom2 = std::make_shared<molsys::Atom>();
 
-    _atom1->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    _atom2->setPosition(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    _atom1->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    _atom2->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
 
-    _atom1->setForceToZero();
-    _atom2->setForceToZero();
+    _atom1->set_forceToZero();
+    _atom2->set_forceToZero();
 
     molecule1.addAtom(_atom1);
     molecule1.addAtom(_atom2);

@@ -120,7 +120,7 @@ namespace molsys
     {
         std::set<std::string> uniqueQMAtomNames;
         for (const auto &atom : getActiveAtoms())
-            uniqueQMAtomNames.insert(atom->getName());
+            uniqueQMAtomNames.insert(atom->get_name());
         return uniqueQMAtomNames;
     }
 
@@ -214,7 +214,7 @@ namespace molsys
         atomicNumbers.reserve(_atoms.size());
 
         for (const auto &atom : _atoms)
-            atomicNumbers.push_back(atom->getAtomicNumber());
+            atomicNumbers.push_back(atom->get_atomicNumber());
 
         return atomicNumbers;
     }

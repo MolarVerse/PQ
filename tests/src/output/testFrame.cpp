@@ -49,9 +49,9 @@ namespace
     {
         auto atom = std::make_shared<molsys::Atom>();
         atom->set_name(name);
-        atom->setPosition(position * angstrom);
-        atom->setVelocity(2.0 * position * angstrom / s);
-        atom->setForce(-position * kcal_per_mol / angstrom);
+        atom->set_position(position * angstrom);
+        atom->set_velocity(2.0 * position * angstrom / s);
+        atom->set_force(-position * kcal_per_mol / angstrom);
         atom->set_partialCharge(charge * elementary_charge);
         return atom;
     }
@@ -140,7 +140,7 @@ TEST(TestFrame, doesNotFollowLaterChanges)
     auto             simulationBox = makeSimulationBox();
     const out::Frame frame{simulationBox};
 
-    simulationBox.get_atoms()[0]->setPosition(
+    simulationBox.get_atoms()[0]->set_position(
         linalg::Vec3D(0.0, 0.0, 0.0) * angstrom
     );
     simulationBox.get_box()->scaleBox(linalg::diagonalMatrix(2.0));

@@ -385,7 +385,9 @@ TEST_F(TestDihedralCV, applyBiasForceIsLinearInTheSlope)
 TEST_F(TestDihedralCV, applyBiasForceAccumulates)
 {
     _place(rotatedAboutZ(M_PI / 2.0));
-    _atoms[3]->setForce(linalg::Vec3D{1.0, 2.0, 3.0} * kcal_per_mol / angstrom);
+    _atoms[3]->set_force(
+        linalg::Vec3D{1.0, 2.0, 3.0} * kcal_per_mol / angstrom
+    );
     const auto dihedralCV = _makeCV();
 
     dihedralCV.applyBiasForce(_simulationBox, 6.0 * kcal_per_mol / rad);
@@ -433,7 +435,7 @@ TEST_F(TestDihedralCV, applyBiasForceEqualsTheNumericalGradient)
                 );
 
                 EXPECT_NEAR(_force(atom, axis), -slope * gradient, 1e-6)
-                    << atom->getName() << " axis " << axis;
+                    << atom->get_name() << " axis " << axis;
             }
         }
 

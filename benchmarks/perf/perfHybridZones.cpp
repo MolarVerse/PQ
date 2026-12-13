@@ -75,7 +75,7 @@ namespace
             auto atom = std::make_shared<molsys::Atom>();
             atom->set_name(names.at(i));
             atom->initMass();
-            atom->setPosition((origin + offset.at(i)) * angstrom);
+            atom->set_position((origin + offset.at(i)) * angstrom);
             water.addAtom(atom);
         }
 
@@ -144,7 +144,7 @@ int main()
         {
             auto pos  = atom->getPosition();
             pos[0]   += shift * angstrom;
-            atom->setPosition(pos);
+            atom->set_position(pos);
         }
 
         configurator.calculateInnerRegionCenter(box);

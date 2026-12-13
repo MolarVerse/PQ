@@ -78,7 +78,7 @@ namespace QM
         size_t atomIndex = 1;
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            const auto iter   = find(uniqueAtomNames, atom->getName());
+            const auto iter   = find(uniqueAtomNames, atom->get_name());
             const auto atomId = distance(uniqueAtomNames.begin(), iter) + 1;
 
             coordsFile << std::format(

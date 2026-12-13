@@ -124,7 +124,7 @@ namespace molsys
     auto SimulationBoxView<Derived>::getActiveAtoms()
     {
         return _getAtoms() | pqviews::filter([](const auto& atom)
-                                             { return atom->isActive(); });
+                                             { return atom->get_isActive(); });
     }
 
     /**
@@ -140,7 +140,7 @@ namespace molsys
     auto SimulationBoxView<Derived>::getActiveAtoms() const
     {
         return _getAtoms() | pqviews::filter([](const auto& atom)
-                                             { return atom->isActive(); });
+                                             { return atom->get_isActive(); });
     }
 
     /**
@@ -153,7 +153,7 @@ namespace molsys
     {
         return getActiveAtoms() |
                pqviews::transform([](const auto& atom)
-                                  { return atom->getAtomicNumber(); });
+                                  { return atom->get_atomicNumber(); });
     }
 
     /**

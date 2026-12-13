@@ -114,7 +114,7 @@ namespace configurator
         {
             auto position = atom->getPosition() - _innerRegionCenter;
             simulationBox.applyPBC(position);
-            atom->setPosition(position);
+            atom->set_position(position);
         }
 
         simulationBox.calculateCenterOfMassMolecules();
@@ -143,7 +143,7 @@ namespace configurator
         {
             auto position = atom->getPosition() + _innerRegionCenter;
             simulationBox.applyPBC(position);
-            atom->setPosition(position);
+            atom->set_position(position);
         }
 
         simulationBox.calculateCenterOfMassMolecules();

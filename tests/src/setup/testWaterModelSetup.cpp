@@ -67,7 +67,7 @@ namespace
         {
             auto atom = std::make_shared<molsys::Atom>();
             atom->set_partialCharge(Charge::zero());
-            atom->setPosition(Pos3D::zero());
+            atom->set_position(Pos3D::zero());
             water.addAtom(atom);
             simBox.addAtom(atom);
         }

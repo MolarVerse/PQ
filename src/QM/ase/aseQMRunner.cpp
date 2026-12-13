@@ -486,7 +486,7 @@ namespace QM
 
             for (size_t i = 0; i < nAtoms; ++i)
             {
-                simulationBox.get_atoms()[i]->setForce(
+                simulationBox.get_atoms()[i]->set_force(
                     {forces(i, 0) * eV * avogadro_constant / angstrom,
                      forces(i, 1) * eV * avogadro_constant / angstrom,
                      forces(i, 2) * eV * avogadro_constant / angstrom}

@@ -93,7 +93,7 @@ int main()
             auto &atom  = molecule.get_atoms(MolecularAtomIndex{1});
             auto  pos   = atom->getPosition().numerical_value_in(angstrom);
             pos[0]     += (i % 2 == 0) ? 0.02 : -0.02;
-            atom->setPosition(pos * angstrom);
+            atom->set_position(pos * angstrom);
         }
         constr.applyShake(box, timeStep);
         constr.applyRattle(box);

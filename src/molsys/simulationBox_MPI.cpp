@@ -64,7 +64,7 @@ namespace molsys
             position[1] = positions[index++];
             position[2] = positions[index++];
 
-            atom->setPosition(position);
+            atom->set_position(position);
         };
 
         std::ranges::for_each(_atoms, setPositions);
@@ -87,7 +87,7 @@ namespace molsys
             force[1] = forces[index++];
             force[2] = forces[index++];
 
-            atom->setForce(force);
+            atom->set_force(force);
         };
 
         std::ranges::for_each(_atoms, setForces);

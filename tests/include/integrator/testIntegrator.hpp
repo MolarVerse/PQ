@@ -60,14 +60,14 @@ inline void TestIntegrator::SetUp()
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
 
-    atom1->setPosition(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
-    atom2->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom1->set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
+    atom2->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
 
-    atom1->setVelocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
-    atom2->setVelocity(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom / s);
+    atom1->set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
+    atom2->set_velocity(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom / s);
 
-    atom1->setForce(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
-    atom2->setForce(linalg::Vec3D(1.0, 3.0, 5.0) * kcal_per_mol / angstrom);
+    atom1->set_force(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    atom2->set_force(linalg::Vec3D(1.0, 3.0, 5.0) * kcal_per_mol / angstrom);
 
     atom1->set_mass(1.0 * g_per_mol);
     atom2->set_mass(2.0 * g_per_mol);

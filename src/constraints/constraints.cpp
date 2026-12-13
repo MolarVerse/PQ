@@ -292,14 +292,14 @@ namespace constraints
 
         for (const auto &atom : simulationBox.get_atoms())
         {
-            atom->setVelocity(timeStep * atom->getForce() / atom->getMass());
+            atom->set_velocity(timeStep * atom->getForce() / atom->getMass());
         }
 
         applyRattle(simulationBox);
 
         for (const auto &atom : simulationBox.get_atoms())
         {
-            atom->setForce(atom->getMass() * atom->getVelocity() / timeStep);
+            atom->set_force(atom->getMass() * atom->getVelocity() / timeStep);
         }
 
         simulationBox.deFlattenVelocities(velocities);

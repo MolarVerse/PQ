@@ -85,7 +85,7 @@ namespace
                 (1.0 + (static_cast<double>(index % 4) * 5.0)) * g_per_mol
             );
             const auto value = static_cast<double>(index);
-            atom->setPosition(
+            atom->set_position(
                 linalg::Vec3D{
                     value,
                     2.0 * std::sin(value),
@@ -93,7 +93,7 @@ namespace
                 } *
                 angstrom
             );
-            atom->setVelocity(Vel3D::zero());
+            atom->set_velocity(Vel3D::zero());
             molecule.addAtom(atom);
 
             simulationBox.addMolecule(molecule);
@@ -153,7 +153,7 @@ TEST_F(TestSetup, ringPolymerSetupBeadsAreIndependentCopiesOfTheBox)
         );
     }
 
-    beads[0].get_atoms()[5]->setPosition(
+    beads[0].get_atoms()[5]->set_position(
         linalg::Vec3D{-1.0, -2.0, -3.0} * angstrom
     );
 

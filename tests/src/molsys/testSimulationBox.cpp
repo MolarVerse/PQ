@@ -607,17 +607,17 @@ TEST_F(TestSimulationBox, removeNetForce)
     auto                  atom2 = molsys::Atom();
     auto                  atom3 = molsys::Atom();
 
-    atom1.setForce(
+    atom1.set_force(
         {3.0 * kcal_per_mol / angstrom,
          1.0 * kcal_per_mol / angstrom,
          0.0 * kcal_per_mol / angstrom}
     );
-    atom2.setForce(
+    atom2.set_force(
         {2.0 * kcal_per_mol / angstrom,
          4.0 * kcal_per_mol / angstrom,
          -2.0 * kcal_per_mol / angstrom}
     );
-    atom3.setForce(
+    atom3.set_force(
         {1.0 * kcal_per_mol / angstrom,
          4.0 * kcal_per_mol / angstrom,
          2.0 * kcal_per_mol / angstrom}
@@ -675,10 +675,10 @@ TEST_F(TestSimulationBox, removeNetForce)
  */
 TEST_F(TestSimulationBox, updateOldPositions)
 {
-    _simulationBox->get_atoms()[0]->setPositionOld(
+    _simulationBox->get_atoms()[0]->set_positionOld(
         linalg::Vec3D{9.0, 9.0, 9.0} * angstrom
     );
-    _simulationBox->get_atoms()[1]->setPositionOld(
+    _simulationBox->get_atoms()[1]->set_positionOld(
         linalg::Vec3D{9.0, 9.0, 9.0} * angstrom
     );
 
@@ -820,8 +820,8 @@ TEST_F(TestSimulationBox, assignsInternalVdwTypesToAtoms)
 
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
-    atom1->setExternalGlobalVDWType(ExtVdwType{4});
-    atom2->setExternalGlobalVDWType(ExtVdwType{9});
+    atom1->set_externalGlobalVDWType(ExtVdwType{4});
+    atom2->set_externalGlobalVDWType(ExtVdwType{9});
 
     molsys::Molecule molecule(MolType{1});
     molecule.addAtom(atom1);
@@ -851,18 +851,18 @@ TEST_F(TestSimulationBox, forceMetricsAndAtomStateUpdates)
     for (auto &atom : _simulationBox->get_atoms())
     {
         const auto value = static_cast<double>(index++);
-        atom->setVelocity(linalg::Vec3D{value, 0.0, 0.0} * angstrom / s);
-        atom->setForce(
+        atom->set_velocity(linalg::Vec3D{value, 0.0, 0.0} * angstrom / s);
+        atom->set_force(
             {value * kcal_per_mol / angstrom,
              -value * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom}
         );
-        atom->setForceInner(
+        atom->set_forceInner(
             {value * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom}
         );
-        atom->setForceOuter(
+        atom->set_forceOuter(
             {0.0 * kcal_per_mol / angstrom,
              value * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom}
@@ -890,12 +890,12 @@ TEST_F(TestSimulationBox, forceMetricsAndAtomStateUpdates)
 
     for (auto &atom : _simulationBox->get_atoms())
     {
-        atom->setForceInner(
+        atom->set_forceInner(
             {1.0 * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom}
         );
-        atom->setForceOuter(
+        atom->set_forceOuter(
             {0.0 * kcal_per_mol / angstrom,
              1.0 * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom}
@@ -937,17 +937,17 @@ TEST_F(TestSimulationBox, removeNetForceTouchesOnlyQMAtoms)
     auto                  qmAtom2 = std::make_shared<molsys::Atom>();
     auto                  mmAtom  = std::make_shared<molsys::Atom>();
 
-    qmAtom1->setForce(
+    qmAtom1->set_force(
         {3.0 * kcal_per_mol / angstrom,
          0.0 * kcal_per_mol / angstrom,
          0.0 * kcal_per_mol / angstrom}
     );
-    qmAtom2->setForce(
+    qmAtom2->set_force(
         {1.0 * kcal_per_mol / angstrom,
          0.0 * kcal_per_mol / angstrom,
          0.0 * kcal_per_mol / angstrom}
     );
-    mmAtom->setActive(false);
+    mmAtom->set_isActive(false);
 
     simBox.addAtom(qmAtom1);
     simBox.addAtom(qmAtom2);

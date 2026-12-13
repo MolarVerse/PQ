@@ -62,7 +62,7 @@ namespace virial
 
             virial += tensor + diagonalMatrix(shiftForcexyz);
 
-            atom->setShiftForce(ShiftForce::zero());
+            atom->set_shiftForce(ShiftForce::zero());
         }
 
         return virial;

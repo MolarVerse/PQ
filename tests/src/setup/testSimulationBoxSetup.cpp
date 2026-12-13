@@ -122,15 +122,15 @@ TEST_F(TestSetup, setAtomTypes)
     EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{1}), AtomType{1});
     EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{2}), AtomType{2});
     EXPECT_EQ(
-        molecule2.get_atoms(MolecularAtomIndex{0})->getExternalAtomType(),
+        molecule2.get_atoms(MolecularAtomIndex{0})->get_externalAtomType(),
         ExtAtomType{0}
     );
     EXPECT_EQ(
-        molecule2.get_atoms(MolecularAtomIndex{1})->getExternalAtomType(),
+        molecule2.get_atoms(MolecularAtomIndex{1})->get_externalAtomType(),
         ExtAtomType{1}
     );
     EXPECT_EQ(
-        molecule2.get_atoms(MolecularAtomIndex{2})->getExternalAtomType(),
+        molecule2.get_atoms(MolecularAtomIndex{2})->get_externalAtomType(),
         ExtAtomType{2}
     );
 }
@@ -289,15 +289,15 @@ TEST_F(TestSetup, testSetAtomicNumbers)
         _engine->get_simulationBox().get_molecules()[0];
 
     EXPECT_EQ(
-        moleculeResult.getAtomicNumber(MolecularAtomIndex{0}),
+        moleculeResult.get_atomicNumber(MolecularAtomIndex{0}),
         AtomNumber{6}
     );
     EXPECT_EQ(
-        moleculeResult.getAtomicNumber(MolecularAtomIndex{1}),
+        moleculeResult.get_atomicNumber(MolecularAtomIndex{1}),
         AtomNumber{1}
     );
     EXPECT_EQ(
-        moleculeResult.getAtomicNumber(MolecularAtomIndex{2}),
+        moleculeResult.get_atomicNumber(MolecularAtomIndex{2}),
         AtomNumber{8}
     );
 }
@@ -505,20 +505,20 @@ TEST_F(TestSetup, testCheckZeroVelocities)
 
     const auto atom1 = std::make_shared<::molsys::Atom>();
     const auto atom2 = std::make_shared<::molsys::Atom>();
-    atom1->setVelocity(linalg::Vec3D{8e-10, 0.0, 0.0} * angstrom / s);
-    atom2->setVelocity(linalg::Vec3D{1.0, 2.0, 3.0} * angstrom / s);
+    atom1->set_velocity(linalg::Vec3D{8e-10, 0.0, 0.0} * angstrom / s);
+    atom2->set_velocity(linalg::Vec3D{1.0, 2.0, 3.0} * angstrom / s);
     simBox.get_atoms().push_back(atom1);
     simBox.get_atoms().push_back(atom2);
     simBoxSetup.checkZeroVelocities();
 
     EXPECT_FALSE(setup::SimulationBoxSetup::getZeroVelocities());
 
-    atom2->setVelocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
+    atom2->set_velocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
     simBoxSetup.checkZeroVelocities();
 
     EXPECT_FALSE(setup::SimulationBoxSetup::getZeroVelocities());
 
-    atom1->setVelocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
+    atom1->set_velocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
     simBoxSetup.checkZeroVelocities();
 
     EXPECT_TRUE(setup::SimulationBoxSetup::getZeroVelocities());
@@ -827,7 +827,7 @@ TEST_F(TestZeroVelocityWarning, SilentWithNonZeroVelocity)
 
     const auto atom1 = std::make_shared<::molsys::Atom>();
     const auto atom2 = std::make_shared<::molsys::Atom>();
-    atom2->setVelocity(linalg::Vec3D{0.0, 0.0, 1.0} * angstrom / s);
+    atom2->set_velocity(linalg::Vec3D{0.0, 0.0, 1.0} * angstrom / s);
     simBox.get_atoms().push_back(atom1);
     simBox.get_atoms().push_back(atom2);
 

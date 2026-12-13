@@ -55,7 +55,7 @@ namespace benchOptimizers
             const auto phase  = static_cast<double>(i % 11) * 0.1;
 
             auto atom = std::make_shared<molsys::Atom>();
-            atom->setPosition(
+            atom->set_position(
                 linalg::Vec3D{
                     SPACING * static_cast<double>(column),
                     SPACING * static_cast<double>(row),
@@ -63,7 +63,7 @@ namespace benchOptimizers
                 } *
                 angstrom
             );
-            atom->setForce(
+            atom->set_force(
                 linalg::Vec3D{0.5 + phase, -0.25 * phase, 0.1 - phase} *
                 kcal_per_mol / angstrom
             );

@@ -100,12 +100,6 @@ namespace molsys
         _force *= scaleFactor;
     }
 
-    /**************************
-     *                        *
-     * standard adder methods *
-     *                        *
-     **************************/
-
     /**
      * @brief add a Pos3D to the current position of the atom
      *
@@ -135,36 +129,6 @@ namespace molsys
      * @param force
      */
     void Atom::addForceOuter(const Force3D &force) { _forceOuter += force; }
-
-    /***************************
-     *                         *
-     * standard getter methods *
-     *                         *
-     ***************************/
-
-    /**
-     * @brief return if the atom is active
-     *
-     * @return true
-     * @return false
-     *
-     * @details currently only used for hybrid calculations
-     */
-    bool Atom::isActive() const { return _isActive; }
-
-    /**
-     * @brief return the atom type name
-     *
-     * @return std::string
-     */
-    std::string Atom::getAtomTypeName() const { return _atomTypeName; }
-
-    /**
-     * @brief return the external atom type
-     *
-     * @return ExtAtomType
-     */
-    ExtAtomType Atom::getExternalAtomType() const { return _externalAtomType; }
 
     /**
      * @brief return the atom type (internal)
@@ -258,144 +222,22 @@ namespace molsys
      */
     const ShiftForce3D &Atom::getShiftForce() const { return _shiftForce; }
 
-    /***************************
-     *                         *
-     * standard setter methods *
-     *                         *
-     ***************************/
-
-    /**
-     * @brief set if the atom is active
-     *
-     * @param isActive
-     */
-    void Atom::setActive(bool isActive) { _isActive = isActive; }
-
-    /**
-     * @brief set the atom type (internal)
-     *
-     * @param atomType
-     */
-    void Atom::set_atomType(AtomType atomType) { _atomType = atomType; }
-
-    /**
-     * @brief set the external atom type
-     *
-     * @param externalAtomType
-     */
-    void Atom::set_externalAtomType(ExtAtomType externalAtomType)
-    {
-        _externalAtomType = externalAtomType;
-    }
-
-    /**
-     * @brief set the external global VDW type
-     *
-     * @param externalGlobalVDWType
-     */
-    void Atom::setExternalGlobalVDWType(ExtVdwType externalGlobalVDWType)
-    {
-        _externalGlobalVDWType = externalGlobalVDWType;
-    }
-
-    /**
-     * @brief set the internal global VDW type
-     *
-     * @param internalGlobalVDWType
-     */
-    void Atom::setInternalGlobalVDWType(VdwType internalGlobalVDWType)
-    {
-        _internalGlobalVDWType = internalGlobalVDWType;
-    }
-
-    /**
-     * @brief set the position of the atom
-     *
-     * @param position
-     */
-    void Atom::setPosition(const Pos3D &position) { _position = position; }
-
-    /**
-     * @brief set the velocity of the atom
-     *
-     * @param velocity the velocity as a Vel3D
-     */
-    void Atom::setVelocity(const Vel3D &velocity) { _velocity = velocity; }
-
-    /**
-     * @brief set the force of the atom
-     *
-     * @param force
-     */
-    void Atom::setForce(const Force3D &force) { _force = force; }
-
-    /**
-     * @brief set the force of the atom calculated from the inner region method
-     * of the hybrid calculation
-     * @param force
-     */
-    void Atom::setForceInner(const Force3D &force) { _forceInner = force; }
-
-    /**
-     * @brief set the force of the atom calculated from the outer region method
-     * of the hybrid calculation
-     * @param force
-     */
-    void Atom::setForceOuter(const Force3D &force) { _forceOuter = force; }
-
-    /**
-     * @brief set the shift force of the atom
-     *
-     * @param shiftForce
-     */
-    void Atom::setShiftForce(const ShiftForce3D &shiftForce)
-    {
-        _shiftForce = shiftForce;
-    }
-
     /**
      * @brief set the force of the atom to zero
      */
-    void Atom::setForceToZero() { _force = Force::zero(); }
+    void Atom::set_forceToZero() { _force = Force::zero(); }
 
     /**
      * @brief set the inner force of the atom calculated from the outer region
      * method of the hybrid calculation to zero
      */
-    void Atom::setInnerForceToZero() { _forceInner = Force::zero(); }
+    void Atom::set_innerForceToZero() { _forceInner = Force::zero(); }
 
     /**
      * @brief set the outer force of the atom calculated from the outer region
      * method of the hybrid calculation to zero
      */
-    void Atom::setOuterForceToZero() { _forceOuter = Force::zero(); }
-
-    /**
-     * @brief set the old position of the atom
-     *
-     * @param positionOld
-     */
-    void Atom::setPositionOld(const Pos3D &positionOld)
-    {
-        _positionOld = positionOld;
-    }
-
-    /**
-     * @brief set the old velocity of the atom
-     *
-     * @param velocityOld the old velocity as a Vel3D
-     */
-    void Atom::setVelocityOld(const Vel3D &velocityOld)
-    {
-        _velocityOld = velocityOld;
-    }
-
-    /**
-     * @brief set the old force of the atom
-     *
-     * @param forceOld
-     */
-    void Atom::setForceOld(const Force3D &forceOld) { _forceOld = forceOld; }
+    void Atom::set_outerForceToZero() { _forceOuter = Force::zero(); }
 
     /**
      * @brief reset the qm charge of the atom to its default state

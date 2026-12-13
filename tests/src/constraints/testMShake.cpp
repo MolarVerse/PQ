@@ -70,9 +70,9 @@ TEST(TestMShake, applyMShakeThreeAtomMolecule)
     refAtoms[0].set_name("H");
     refAtoms[1].set_name("H");
     refAtoms[2].set_name("H");
-    refAtoms[0].setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    refAtoms[1].setPosition(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
-    refAtoms[2].setPosition(
+    refAtoms[0].set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    refAtoms[1].set_position(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
+    refAtoms[2].set_position(
         linalg::Vec3D{0.5, std::numbers::sqrt3 / 2.0, 0.0} * angstrom
     );
 
@@ -112,17 +112,17 @@ TEST(TestMShake, applyMShakeThreeAtomMolecule)
     // back along the bond to restore the rigid triangle. The
     // perturbation is intentionally small so the algorithm converges
     // well within the iteration bound.
-    atom1->setPosition(refPos0);
-    atom2->setPosition(linalg::Vec3D{1.0001, 0.0, 0.0} * angstrom);
-    atom3->setPosition(refPos2);
+    atom1->set_position(refPos0);
+    atom2->set_position(linalg::Vec3D{1.0001, 0.0, 0.0} * angstrom);
+    atom3->set_position(refPos2);
 
-    atom1->setPositionOld(refPos0);
-    atom2->setPositionOld(refPos1);
-    atom3->setPositionOld(refPos2);
+    atom1->set_positionOld(refPos0);
+    atom2->set_positionOld(refPos1);
+    atom3->set_positionOld(refPos2);
 
-    atom1->setVelocity(Vel::zero());
-    atom2->setVelocity(Vel::zero());
-    atom3->setVelocity(Vel::zero());
+    atom1->set_velocity(Vel::zero());
+    atom2->set_velocity(Vel::zero());
+    atom3->set_velocity(Vel::zero());
 
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
@@ -168,7 +168,7 @@ TEST(TestMShake, applyMRattleRemovesBondVelocities)
     for (size_t i = 0; i < 3; ++i)
     {
         refAtoms[i].set_name(names[i]);
-        refAtoms[i].setPosition(linalg::Vec3D{refPos[i]} * angstrom);
+        refAtoms[i].set_position(linalg::Vec3D{refPos[i]} * angstrom);
     }
 
     auto mShakeRef = constraints::MShakeReference();
@@ -207,8 +207,8 @@ TEST(TestMShake, applyMRattleRemovesBondVelocities)
         auto atom = std::make_shared<molsys::Atom>();
         atom->set_name(names[i]);
         atom->initMass();
-        atom->setPosition(pos[i]);
-        atom->setVelocity(vel[i]);
+        atom->set_position(pos[i]);
+        atom->set_velocity(vel[i]);
         molecule.addAtom(atom);
         atoms.push_back(atom);
     }
@@ -271,9 +271,9 @@ TEST(TestMShake, applyMShakeThrowsWhenIterationLimitTooSmall)
     refAtoms[0].set_name("H");
     refAtoms[1].set_name("H");
     refAtoms[2].set_name("H");
-    refAtoms[0].setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    refAtoms[1].setPosition(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
-    refAtoms[2].setPosition(
+    refAtoms[0].set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    refAtoms[1].set_position(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
+    refAtoms[2].set_position(
         linalg::Vec3D{0.5, std::numbers::sqrt3 / 2.0, 0.0} * angstrom
     );
 
@@ -307,15 +307,15 @@ TEST(TestMShake, applyMShakeThrowsWhenIterationLimitTooSmall)
     atom2->set_mass(1.0 * g_per_mol);
     atom3->set_mass(1.0 * g_per_mol);
     // Large perturbation so the solver cannot converge in 1 iteration.
-    atom1->setPosition(refPos0);
-    atom2->setPosition(linalg::Vec3D{1.5, 0.0, 0.0} * angstrom);
-    atom3->setPosition(refPos2);
-    atom1->setPositionOld(refPos0);
-    atom2->setPositionOld(refPos1);
-    atom3->setPositionOld(refPos2);
-    atom1->setVelocity(Vel::zero());
-    atom2->setVelocity(Vel::zero());
-    atom3->setVelocity(Vel::zero());
+    atom1->set_position(refPos0);
+    atom2->set_position(linalg::Vec3D{1.5, 0.0, 0.0} * angstrom);
+    atom3->set_position(refPos2);
+    atom1->set_positionOld(refPos0);
+    atom2->set_positionOld(refPos1);
+    atom3->set_positionOld(refPos2);
+    atom1->set_velocity(Vel::zero());
+    atom2->set_velocity(Vel::zero());
+    atom3->set_velocity(Vel::zero());
     molecule.addAtom(atom1);
     molecule.addAtom(atom2);
     molecule.addAtom(atom3);
@@ -347,9 +347,9 @@ TEST(TestMShake, countsMShakeMoleculesSeparatelyFromBonds)
     refAtoms[0].set_name("H");
     refAtoms[1].set_name("H");
     refAtoms[2].set_name("H");
-    refAtoms[0].setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    refAtoms[1].setPosition(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
-    refAtoms[2].setPosition(
+    refAtoms[0].set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    refAtoms[1].set_position(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
+    refAtoms[2].set_position(
         linalg::Vec3D{0.5, std::numbers::sqrt3 / 2.0, 0.0} * angstrom
     );
 

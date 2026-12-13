@@ -46,7 +46,7 @@ namespace engine
         {
             const auto innerForce = atom->getForceInner();
             const auto outerForce = atom->getForceOuter();
-            atom->setForce(innerForce + outerForce);
+            atom->set_force(innerForce + outerForce);
         }
     }
 

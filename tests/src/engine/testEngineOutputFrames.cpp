@@ -63,11 +63,11 @@ namespace
             auto       atom = std::make_shared<molsys::Atom>();
             const auto x    = static_cast<double>(i) + 1.0;
             atom->set_name(i == 0 ? "O" : "H");
-            atom->setPosition(
+            atom->set_position(
                 {x * angstrom, 2.0 * x * angstrom, 3.0 * x * angstrom}
             );
-            atom->setVelocity(linalg::Vec3D{0.1 * x, 0.0, 0.0} * angstrom / s);
-            atom->setForce(
+            atom->set_velocity(linalg::Vec3D{0.1 * x, 0.0, 0.0} * angstrom / s);
+            atom->set_force(
                 linalg::Vec3D{0.0, -x, 0.0} * kcal_per_mol / angstrom
             );
             molecule.addAtom(atom);

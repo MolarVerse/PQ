@@ -168,7 +168,7 @@ namespace molsys
         [[nodiscard]]
         const ShiftForce3D &getAtomShiftForce(MolecularAtomIndex index) const;
 
-        [[nodiscard]] AtomNumber getAtomicNumber(
+        [[nodiscard]] AtomNumber get_atomicNumber(
             MolecularAtomIndex index
         ) const;
         [[nodiscard]] const Mass   &getAtomMass(MolecularAtomIndex index) const;

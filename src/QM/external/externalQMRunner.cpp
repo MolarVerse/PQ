@@ -350,7 +350,7 @@ namespace QM
                 }
             }
 
-            atom->setForce(-grad * hartree / bohr * avogadro_constant);
+            atom->set_force(-grad * hartree / bohr * avogadro_constant);
         };
 
         std::ranges::for_each(simulationBox.getActiveAtoms(), readForces);

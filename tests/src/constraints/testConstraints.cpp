@@ -176,8 +176,8 @@ TEST_F(TestConstraints, projectForcesRemovesTheBondComponent)
     constraints.calculateConstraintBondRefs(*simulationBox);
 
     auto &atoms = simulationBox->get_atoms();
-    atoms[0]->setForce(linalg::Vec3D(4.0, 2.0, 0.0) * kcal_per_mol / angstrom);
-    atoms[1]->setForce(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    atoms[0]->set_force(linalg::Vec3D(4.0, 2.0, 0.0) * kcal_per_mol / angstrom);
+    atoms[1]->set_force(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
 
     constraints.projectForces(*simulationBox);
 
@@ -233,13 +233,13 @@ TEST_F(TestConstraints, projectForcesWithMShakeKeepsTheMoleculeRigid)
     for (size_t index = 0; index < positions.size(); ++index)
     {
         refAtoms[index].set_name("H");
-        refAtoms[index].setPosition(positions[index]);
+        refAtoms[index].set_position(positions[index]);
 
         auto atom = std::make_shared<molsys::Atom>();
         atom->set_name("H");
         atom->initMass();
-        atom->setPosition(positions[index]);
-        atom->setVelocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
+        atom->set_position(positions[index]);
+        atom->set_velocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
         molecule.addAtom(atom);
     }
 
@@ -259,9 +259,9 @@ TEST_F(TestConstraints, projectForcesWithMShakeKeepsTheMoleculeRigid)
     simulationBox.addMolecule(molecule);
 
     auto &atoms = simulationBox.get_molecules()[0].get_atoms();
-    atoms[0]->setForce(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
-    atoms[1]->setForce(Force3D::zero());
-    atoms[2]->setForce(Force3D::zero());
+    atoms[0]->set_force(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    atoms[1]->set_force(Force3D::zero());
+    atoms[2]->set_force(Force3D::zero());
     for (const auto &atom : atoms)
     {
         simulationBox.addAtom(atom);
@@ -330,7 +330,7 @@ TEST_F(TestConstraints, applyStaticDistanceConstraintsIgnoresTheTimeTerm)
     auto &atoms = simulationBox->get_molecules()[0].get_atoms();
     for (const auto &atom : atoms)
     {
-        atom->setForce(Force3D::zero());
+        atom->set_force(Force3D::zero());
     }
 
     physicalData::PhysicalData physicalData;
@@ -376,7 +376,7 @@ TEST_F(TestConstraints, applyStaticDistanceConstraintsWhenInactiveDoesNothing)
             0.0 * kcal_per_mol / angstrom2 / fs
         )
     );
-    simulationBox->get_atoms()[0]->setForce(Force3D::zero());
+    simulationBox->get_atoms()[0]->set_force(Force3D::zero());
 
     physicalData::PhysicalData physicalData;
     constraints.applyStaticDistanceConstraints(*simulationBox, physicalData);
@@ -415,7 +415,7 @@ TEST_F(TestConstraints, applyDistanceConstraintsUsesTheTimeSinceStart)
 
     for (const auto &atom : simulationBox->get_atoms())
     {
-        atom->setForce(Force3D::zero());
+        atom->set_force(Force3D::zero());
     }
 
     physicalData::PhysicalData physicalData;
@@ -444,7 +444,7 @@ TEST_F(TestConstraints, projectForcesWithoutShakeKeepsTheForces)
 
     auto  simulationBox = _makeDimerBox();
     auto &atoms         = simulationBox->get_molecules()[0].get_atoms();
-    atoms[0]->setForce(linalg::Vec3D(4.0, 2.0, 0.0) * kcal_per_mol / angstrom);
+    atoms[0]->set_force(linalg::Vec3D(4.0, 2.0, 0.0) * kcal_per_mol / angstrom);
 
     constraints.projectForces(*simulationBox);
     constraints.applyShakeToPositions(*simulationBox);
@@ -507,10 +507,10 @@ TEST_F(TestConstraints, projectForcesConvergesOnAWideTriangle)
     constraints::Constraints optConstraints(optSettings);
     auto  simulationBox = _makeWideTriangleBox(optConstraints);
     auto &atoms         = simulationBox->get_atoms();
-    atoms[1]->setForce(
+    atoms[1]->set_force(
         linalg::Vec3D(100.0, 0.0, 0.0) * kcal_per_mol / angstrom
     );
-    atoms[2]->setForce(
+    atoms[2]->set_force(
         linalg::Vec3D(0.0, 100.0, 0.0) * kcal_per_mol / angstrom
     );
 
