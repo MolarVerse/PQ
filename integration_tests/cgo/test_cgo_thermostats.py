@@ -87,7 +87,8 @@ def test_cgo_nose_hoover_ramp(test_with_data_dir):
         text = pathlib.Path(f"cgo-mm-01.{extension}").read_text().lower()
         assert "nan" not in text, f"cgo-mm-01.{extension} contains NaN"
 
-    check_pq_output("cgo-mm-01", "cgo", "ref_data_nose_hoover")
+    check_pq_output("cgo-mm-01", "cgo", "ref_data_nose_hoover",
+                    extra_outputs=())
 
 
 def _run(prefix, thermostat, seed):

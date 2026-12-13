@@ -28,10 +28,16 @@ setting that leaves relevant variants open (the note says which); **no** = no in
   `dftbplus`, `xtb`, `pyscf==2.9.0`, `fennol`, `jax`, `ase` and `pqanalysis`.
 - Test data lives in `<name>.zip` next to the test directory (extracted once into `.zip_cache/`);
   each test copies it into `tmpdir/`, runs `PQ`, and asserts that `stderr` is empty.
-- `analysis.check_pq_output(prefix, folder, ref_folder="ref_data", force_atol=0.0)` compares with the reference:
+- `analysis.check_pq_output(prefix, folder, ref_folder="ref_data", force_atol=0.0, extra_outputs=EXTRA_OUTPUTS)`
+  compares with the reference:
   the **trajectory** (`.xyz`), **velocities** (`.vel`), **forces** (`.force`), **charges**
   (`.chrg`) with `isclose`, and the **energy file** (`.en`, all columns except the last two, which
   are the momentum and the loop time as far as I can tell) plus its column description.
+  It also compares the **restart** (`.rst`), **box** (`.box`), **stress** (`.stress`), **virial**
+  (`.vir`) and **momentum** (`.mom`) files (`outputs.py`, unit tested in
+  `scripts/tests/test_integration_outputs.py`); the tolerance is relative to the largest component
+  of the tensor or vector. A missing reference file is an error: reference directories that have
+  only the trajectories and the energy file are compared with `extra_outputs=()`.
   The reference files are named `ref_data*` inside each zip; a test variant uses its own
   `ref_data_<variant>` directory. Tests that use dftb+ pass `force_atol=DFTB_FORCE_ATOL`, an
   absolute tolerance for its noisy forces; all other tests compare forces with the relative one only.
@@ -210,7 +216,8 @@ list), `tip3p` (hotspot, brute force), `spc_e` (hotspot, cell list). In every
 | Start file, moldescriptor, GUFF, topology, parameter, intra-nonbonded files | yes (by use) |
 | `output_freq` | yes (`cgo`): 1, 2, 3, 4, 7 against a run that writes every step (frames, rows and the interval averages of the energy and momentum files), and 0 (a dry run: only the log is written). A restart file is the state of the last step that was written |
 | Output files compared: `.xyz .vel .force .chrg .en` | yes |
-| Output files written but **not compared**: `.rst .box .stress .vir .mom .instant_en .info` (content), `.log`, `.timings`, `.ref` | see "What the checks cannot see" |
+| Output files compared: `.rst .box .stress .vir .mom` | partly: in all tests whose reference directory has them. Not: `cgo` with the temperature ramp, Nose-Hoover and the anisotropic and `xy` manostats, `mshake`, the triclinic `dftbplus` runs. The stress is 0 in MM and QM/MM runs and with PySCF, so only the DFTB+, xTB and FeNNol runs check its values |
+| Output files written but **not compared**: `.instant_en .info` (content), `.log`, `.timings`, `.ref` | see "What the checks cannot see" |
 | `overwrite_output`, `include_output_metadata`, `async_output`, custom file names | yes (`cgo`): a second run is refused and leaves the files as they are, `overwrite_output = on` replaces them; the metadata lines in the energy file and the frames; synchronous output gives the same files; renamed output files and the `default.*` names without `file_prefix`. Not: the ring polymer and the other output file keys |
 | Restart from a file that PQ wrote | yes, exactly (byte for byte): MM state, box and Nose-Hoover chain state (NVE, Berendsen NPT, Nose-Hoover chain on `cgo`). No: a restart in the middle of a temperature ramp, with the Langevin thermostat or with the cell list, and QM or QM/MM restarts |
 | Triclinic boxes | yes for QM-MD with DFTB+ (NVE, and a manostat with `full_anisotropic` that changes the angles, `anisotropic` that keeps them). A cubic start box with `full_anisotropic` becomes a box that can change its angles (QM-MD). MM-MD does not support triclinic boxes yet (issue #910); the refusal, also for `full_anisotropic`, is tested. No: ring polymer QM-MD, ASE and the other QM programs, the cell list and `fixed_axis` with a triclinic box |
@@ -283,9 +290,9 @@ non-bonded pair against finite differences of their energy formulas (`hessian_te
   history, ramp end, neighbour-list ageing, drift of constraints) is barely exercised, and
   anything that needs hundreds of steps (equilibration, conserved quantities, thermostat
   statistics) is not.
-- **Unchecked outputs.** Restart, box, stress, virial, momentum and instant-energy files and the
-  log/timings files are written but not compared, so an error only in one of them passes. The
-  `.rst` file is only checked indirectly, by the restart round trip.
+- **Unchecked outputs.** The instant-energy and info files and the log/timings files are written but
+  not compared, so an error only in one of them passes. The reference directories without `.rst`,
+  `.box`, `.stress`, `.vir` and `.mom` (see the output table) do not check these files.
 - **Tolerance.** `isclose` defaults hide differences below its tolerances, and the last two energy
   columns are skipped on purpose.
 - **Only the final state of a short run.** Intermediate frames are compared only when
@@ -320,18 +327,15 @@ non-bonded pair against finite differences of their energy formulas (`hessian_te
 In rough order of value for the cost; each is a **new variant** of an existing cheap test (the
 `cgo` pattern below), so existing references stay untouched.
 
-1. The remaining isotropies and fixed axes (`xz`, `yz`, the other `fixed_axis` values,
-   `compressibility`), a triclinic box with the ring polymer or the ASE runner, and a statistical
-   test of the stochastic rescaling manostat (average pressure).
+1. A statistical test of the stochastic rescaling manostat (average pressure), and a triclinic box
+   with the ring polymer or the ASE runner.
 2. QM/MM with a zone change: the forces after the change, `hotspot` smoothing, and a molecule that
    leaves the QM region.
 3. M-SHAKE with other molecules than TIP3P water or with the force field.
 4. The remaining **water models** in QM/MM, and different intra/inter pairs there.
-5. **Comparison of the other outputs** (`.rst`, `.box`, `.stress`, `.vir`, `.mom`) in
-   `check_pq_output`, which costs nothing but reference size.
-6. The Hessian of several terms at once, of the Coulomb long-range variants (reaction field, Wolf)
+5. The Hessian of several terms at once, of the Coulomb long-range variants (reaction field, Wolf)
    and of periodic images.
-7. The convergence strategies (`rigorous`, `loose`, `absolute`, `relative`) and the max force and energy thresholds, an optimisation of more than 2 atoms, and the written converged geometry (issue #1323: it is not written yet).
+6. The convergence strategies (`rigorous`, `loose`, `absolute`, `relative`) and the max force and energy thresholds, an optimisation of more than 2 atoms, and the written converged geometry (issue #1323: it is not written yet).
 
 ## Adding a test
 
@@ -341,6 +345,6 @@ write a `test_<name>_<feature>` that runs the input, asserts an empty `stderr`, 
 `check_pq_output("<prefix>", "<folder>", "ref_data_<feature>")`. Generate the reference with a
 Release build with `-DBUILD_WITH_NATIVE=Off` (as CI does), run it twice to check that the files
 are identical apart from the timing columns, and store only the files the comparison reads
-(`.xyz .vel .force .chrg .en .info`). Prove that the test can fail: change the feature in the
+(`.xyz .vel .force .chrg .en .info .rst .box .stress .vir .mom`). Prove that the test can fail: change the feature in the
 extracted input and see the test go red. Keep the system small; the CI budget for these tests is
 the time of the slowest Release job.
