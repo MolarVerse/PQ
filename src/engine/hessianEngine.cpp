@@ -310,10 +310,6 @@ namespace engine
 
     /**
      * @brief Writes output files for the Hessian engine.
-     *
-     * @param outputSettings The settings for output files.
-     * @param startingStepCount The step count from which to start writing
-     * output files.
      */
     void HessianEngine::writeOutput()
     {

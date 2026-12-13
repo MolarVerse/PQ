@@ -25,15 +25,7 @@
 namespace cv
 {
     /**
-     * @brief Apply the bias to the given simulation box and return the
-     * resulting energy per mol.
-     *
-     * This function internally calls the evaluate method and extracts the
-     * energy component.
-     *
-     * @param simulationBox The simulation box containing the system
-     * configuration.
-     * @return EnergyPerMol The energy contribution from this bias.
+     * @details calls evaluate() and keeps only its energy
      */
     EnergyPerMol Bias::apply(const molsys::SimulationBox& simulationBox)
     {

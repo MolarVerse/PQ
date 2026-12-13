@@ -208,7 +208,10 @@ namespace setup
     /**
      * @brief setup the engine
      *
-     * @param engine
+     * @param engine the engine to set up
+     * @param settings the settings of the simulation
+     * @param cvSpecManager the collective variables read from the CV file
+     * @param biasSpecManager the biases read from the CV file
      */
     void setupEngine(
         engine::Engine&            engine,
