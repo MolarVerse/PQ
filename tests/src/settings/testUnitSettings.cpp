@@ -66,6 +66,11 @@ namespace
             .angularMomentum = PQAngularMomentumUnit{},
             .virial          = PQVirialUnit{},
             .stress          = PQStressUnit{},
+            .energy          = PQEnergyUnit{},
+            .temperature     = PQTemperatureUnit{},
+            .pressure        = PQPressureUnit{},
+            .volume          = PQVolumeUnit{},
+            .density         = PQDensityUnit{}
         };
     }
 }   // namespace
