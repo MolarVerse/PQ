@@ -68,7 +68,9 @@ namespace
             .stress          = PQStressUnit{},
             .energy          = PQEnergyUnit{},
             .temperature     = PQTemperatureUnit{},
-            .pressure        = PQPressureUnit{}
+            .pressure        = PQPressureUnit{},
+            .volume          = PQVolumeUnit{},
+            .density         = PQDensityUnit{}
         };
     }
 }   // namespace

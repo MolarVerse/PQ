@@ -72,6 +72,12 @@ struct OutputUnits
 
     /// unit of the pressure
     PressureUnit pressure;
+
+    /// unit of the system volume
+    VolumeUnit volume;
+
+    /// unit of the system density
+    DensityUnit density;
 };
 
 /**
@@ -92,7 +98,9 @@ constexpr auto PQUnitDefaults = OutputUnits{
     .stress          = PQStressUnit{},
     .energy          = PQEnergyUnit{},
     .temperature     = PQTemperatureUnit{},
-    .pressure        = PQPressureUnit{}
+    .pressure        = PQPressureUnit{},
+    .volume          = PQVolumeUnit{},
+    .density         = PQDensityUnit{}
 };
 
 /**
@@ -113,7 +121,9 @@ constexpr auto AseUnitDefaults = OutputUnits{
     .stress          = PQStressUnit{},
     .energy          = ASEEnergyUnit{},
     .temperature     = PQTemperatureUnit{},
-    .pressure        = ASEPressureUnit{}
+    .pressure        = ASEPressureUnit{},
+    .volume          = PQVolumeUnit{},
+    .density         = PQDensityUnit{}
 };
 
 /**
@@ -134,7 +144,9 @@ constexpr auto H5MDUnitDefaults = OutputUnits{
     .stress          = PQStressUnit{},
     .energy          = PQEnergyUnit{},
     .temperature     = PQTemperatureUnit{},
-    .pressure        = PQPressureUnit{}
+    .pressure        = PQPressureUnit{},
+    .volume          = PQVolumeUnit{},
+    .density         = PQDensityUnit{}
 };
 
 /**

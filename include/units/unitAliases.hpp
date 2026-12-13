@@ -28,38 +28,68 @@
 namespace detail
 {
     // NOLINTBEGIN(readability-identifier-length)
+
+    // amount of substance units
+    constexpr auto mol = mstd::units::mol;
+
+    // mass units
+    constexpr auto amu = mstd::units::amu;
+    constexpr auto g   = mstd::units::g;
+
+    // time units
     constexpr auto fs = mstd::units::fs;
     constexpr auto s  = mstd::units::s;
 
+    // length units
     constexpr auto angstrom  = mstd::units::angstrom;
     constexpr auto angstrom2 = angstrom * angstrom;
     constexpr auto angstrom3 = angstrom * angstrom * angstrom;
 
+    constexpr auto cm  = mstd::units::cm;
+    constexpr auto cm3 = cm * cm * cm;
+
+    constexpr auto m    = mstd::units::metre;
+    constexpr auto nm   = mstd::units::nm;
+    constexpr auto pm   = mstd::units::pm;
+    constexpr auto bohr = mstd::units::bohr;
+
+    // velocity units
     constexpr auto angstrom_per_s  = angstrom / s;
     constexpr auto angstrom_per_fs = angstrom / fs;
 
+    // energy units
     constexpr auto kcal_per_mol = mstd::units::kcal_per_mol;
     constexpr auto ev           = mstd::units::electronvolt;
 
+    // force units
     constexpr auto kcal_per_mol_per_angstrom = kcal_per_mol / angstrom;
-    constexpr auto ev_per_angstrom = mstd::units::electronvolt / angstrom;
+    constexpr auto ev_per_angstrom           = ev / angstrom;
 
+    // volumetric force units (stress)
     constexpr auto kcal_per_mol_per_angstrom3 = kcal_per_mol / angstrom3;
 
+    // angular units
     constexpr auto deg = mstd::units::deg;
+    constexpr auto rad = mstd::units::rad;
 
-    constexpr auto g_per_mol = mstd::units::g / mstd::units::mol;
+    // molar mass units
+    constexpr auto g_per_mol = g / mol;
 
-    // momentum
+    // momentum units
     constexpr auto g_per_mol_angstrom_per_fs = g_per_mol * angstrom_per_fs;
 
-    // angular momentum
+    // angular momentum units
     constexpr auto g_per_mol_angstrom2_per_fs = g_per_mol * angstrom2 / fs;
 
+    // temperature units
     constexpr auto kelvin = mstd::units::kelvin;
 
+    // pressure units
     constexpr auto bar = mstd::units::bar;
     constexpr auto Pa  = mstd::units::Pa;
+
+    // density units
+    constexpr auto g_per_cm3 = g / cm3;
 
     // NOLINTEND(readability-identifier-length)
 }   // namespace detail

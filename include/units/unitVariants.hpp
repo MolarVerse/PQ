@@ -76,8 +76,7 @@ using PQMomentumUnit =
     UnitChoice<"g mol-1 Angstrom fs-1", detail::g_per_mol_angstrom_per_fs>;
 using ASEMomentumUnit = UnitChoice<
     "sqrt(eV/amu) g mol-1",
-    sqrt(mstd::units::electronvolt / mstd::units::amu) * mstd::units::g /
-        mstd::units::mol>;
+    sqrt(detail::ev / detail::amu) * detail::g / detail::mol>;
 
 using PQAngularMomentumUnit =
     UnitChoice<"g mol-1 Angstrom2 fs-1", detail::g_per_mol_angstrom2_per_fs>;
@@ -93,16 +92,19 @@ using PQTemperatureUnit = UnitChoice<"K", detail::kelvin>;
 using PQPressureUnit  = UnitChoice<"bar", detail::bar>;
 using ASEPressureUnit = UnitChoice<"Pa", detail::Pa>;
 
+using PQVolumeUnit  = UnitChoice<"Angstrom3", detail::angstrom3>;
+using PQDensityUnit = UnitChoice<"g cm-3", detail::g_per_cm3>;
+
 /**
  * @brief Type alias for a length unit variant, representing selectable length
  * units.
  */
 using LengthUnit = UnitVariant<
     PQLengthUnit,
-    UnitChoice<"nm", mstd::units::nm>,
-    UnitChoice<"pm", mstd::units::pm>,
-    UnitChoice<"m", mstd::units::metre>,
-    UnitChoice<"Bohr", mstd::units::bohr>>;
+    UnitChoice<"nm", detail::nm>,
+    UnitChoice<"pm", detail::pm>,
+    UnitChoice<"m", detail::m>,
+    UnitChoice<"Bohr", detail::bohr>>;
 
 /**
  * @brief Type alias for a velocity unit variant, representing selectable
@@ -121,7 +123,7 @@ using ForceUnit = UnitVariant<PQForceUnit, ASEForceUnit>;
  * units.
  */
 using AngleUnit =
-    UnitVariant<PQOutputAngleUnit, UnitChoice<"rad", mstd::units::rad>>;
+    UnitVariant<PQOutputAngleUnit, UnitChoice<"rad", detail::rad>>;
 
 /**
  * @brief Type alias for a momentum unit variant, representing selectable
@@ -140,6 +142,10 @@ using EnergyUnit = UnitVariant<PQEnergyUnit, ASEEnergyUnit>;
 using TemperatureUnit = UnitVariant<PQTemperatureUnit>;
 
 using PressureUnit = UnitVariant<PQPressureUnit, ASEPressureUnit>;
+
+using VolumeUnit = UnitVariant<PQVolumeUnit>;
+
+using DensityUnit = UnitVariant<PQDensityUnit>;
 
 /**
  * @brief Returns the label of the selected unit based on the specified

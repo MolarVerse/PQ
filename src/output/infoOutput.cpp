@@ -22,7 +22,9 @@
 
 #include "infoOutput.hpp"
 
+#include <algorithm>
 #include <format>
+#include <string>
 
 #include "energyColumns.hpp"
 #include "globalTimer.hpp"
@@ -31,14 +33,36 @@
 
 namespace out
 {
+    namespace
+    {
+        /// characters of a line that do not depend on the name and unit
+        /// fields: borders, separators, two value fields of 15
+        constexpr std::size_t fixedLineWidth = 43;
+
+        /// characters of the empty right half of a row besides the name and
+        /// unit fields
+        constexpr std::size_t fixedEmptyRightWidth = 20;
+    }   // namespace
     /**
      * @brief Prepare the info output file for writing
      *
      * @details Closes the current file pointer, opens the info output file,
-     * and writes the header.
+     * sets the width of the unit field from the longest unit label and
+     * writes the header.
+     *
+     * @param columns the columns that are written to the info file
      */
-    void InfoOutput::_prepare()
+    void InfoOutput::_prepare(const EnergyColumns &columns)
     {
+        _nameWidth = _minNameWidth;
+        _unitWidth = _minUnitWidth;
+
+        for (const auto &column : columns.get())
+        {
+            _nameWidth = std::max(_nameWidth, column.name.size());
+            _unitWidth = std::max(_unitWidth, column.unit.size());
+        }
+
         _getFilePointerAndOpen().close();
         _openFile();
         _writeHeader();
@@ -75,13 +99,8 @@ namespace out
      * energy file, two per row after the time cell
      *
      */
-    void InfoOutput::_finish(
-        const physicalData::PhysicalData &physicalData,
-        const Settings                   &settings
-    )
+    void InfoOutput::_finish(const EnergyColumns &columns)
     {
-        const EnergyColumns columns(physicalData, settings);
-
         auto left = false;
 
         for (const auto &column : columns.get())
@@ -98,7 +117,8 @@ namespace out
             }
         }
 
-        _getFilePointerAndOpen() << std::format("{:-^89}", "") << "\n\n";
+        _getFilePointerAndOpen()
+            << std::format("{:-^{}}", "", _lineWidth()) << "\n\n";
 
         _getFilePointerAndOpen().flush();
     }
@@ -118,11 +138,13 @@ namespace out
     {
         auto _ = scopedTimer(TimerId::Output, "InfoOutput");
 
-        _prepare();
+        const EnergyColumns columns(physicalData, settings);
+
+        _prepare(columns);
 
         _writeSimulationTime(simulationTime);
 
-        _finish(physicalData, settings);
+        _finish(columns);
     }
 
     /**
@@ -140,11 +162,26 @@ namespace out
     {
         auto _ = scopedTimer(TimerId::Output, "InfoOutput");
 
-        _prepare();
+        const EnergyColumns columns(physicalData, settings);
+
+        _prepare(columns);
 
         _writeEffectiveStep(effectiveStep);
 
-        _finish(physicalData, settings);
+        _finish(columns);
+    }
+
+    /**
+     * @brief total width of a line of the info file
+     *
+     * @details two cells of name field + 15 (value) + unit field each, plus
+     * separators and borders; 89 for the minimum unit width of 8
+     *
+     * @return std::size_t
+     */
+    std::size_t InfoOutput::_lineWidth() const
+    {
+        return fixedLineWidth + (2 * (_nameWidth + _unitWidth));
     }
 
     /**
@@ -153,12 +190,15 @@ namespace out
      */
     void InfoOutput::_writeHeader()
     {
-        _getFilePointerAndOpen() << std::format("{:-^89}", "") << '\n';
+        const auto width = _lineWidth();
+
+        _getFilePointerAndOpen() << std::format("{:-^{}}", "", width) << '\n';
 
         _getFilePointerAndOpen()
-            << '|' << std::format("{:^87}", "PQ info file") << '|' << '\n';
+            << '|' << std::format("{:^{}}", "PQ info file", width - 2) << '|'
+            << '\n';
 
-        _getFilePointerAndOpen() << std::format("{:-^89}", "") << '\n';
+        _getFilePointerAndOpen() << std::format("{:-^{}}", "", width) << '\n';
     }
 
     /**
@@ -174,8 +214,14 @@ namespace out
         const std::string_view &unit
     )
     {
-        _getFilePointerAndOpen()
-            << std::format("|   {:<15} {:15.5f} {:<8} ", name, value, unit);
+        _getFilePointerAndOpen() << std::format(
+            "|   {:<{}} {:15.5f} {:<{}} ",
+            name,
+            _nameWidth,
+            value,
+            unit,
+            _unitWidth
+        );
     }
 
     /**
@@ -192,10 +238,12 @@ namespace out
     )
     {
         _getFilePointerAndOpen() << std::format(
-            "|   {:<15} {:15d} {:<8} ",
+            "|   {:<{}} {:15d} {:<{}} ",
             name,
+            _nameWidth,
             static_cast<int>(value),
-            unit
+            unit,
+            _unitWidth
         );
     }
 
@@ -214,19 +262,23 @@ namespace out
         if (left)
         {
             _getFilePointerAndOpen() << std::format(
-                "|   {:<15} {} {:<8} ",
+                "|   {:<{}} {} {:<{}} ",
                 column.name,
+                _nameWidth,
                 value,
-                column.unit
+                column.unit,
+                _unitWidth
             );
         }
         else
         {
             _getFilePointerAndOpen() << std::format(
-                "{:<15} {} {:<8}   |\n",
+                "{:<{}} {} {:<{}}   |\n",
                 column.name,
+                _nameWidth,
                 value,
-                column.unit
+                column.unit,
+                _unitWidth
             );
         }
     }
@@ -237,8 +289,11 @@ namespace out
      */
     void InfoOutput::_writeRight()
     {
-        _getFilePointerAndOpen()
-            << "                                           |\n";
+        _getFilePointerAndOpen() << std::format(
+            "{:<{}}|\n",
+            "",
+            fixedEmptyRightWidth + _nameWidth + _unitWidth
+        );
     }
 
 }   // namespace out

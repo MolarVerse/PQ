@@ -22,6 +22,7 @@
 
 #include "energyColumns.hpp"
 
+#include <algorithm>
 #include <format>
 
 #include "constraintSettings.hpp"
@@ -172,16 +173,14 @@ namespace out
         if (settings.manostatSettings.get_manostatType() != ManostatType::NONE)
         {
             _add({
-                .name = "VOLUME",
-                .unit = "A^3",
-                .value =
-                    physicalData.get_volume().numerical_value_in(angstrom3),
+                .name  = "VOLUME",
+                .unit  = unitLabel(units.volume, UnitLabelStyle::Input),
+                .value = toUnit(physicalData.get_volume(), units.volume),
             });
             _add({
-                .name = "DENSITY",
-                .unit = "g/cm^3",
-                .value =
-                    physicalData.get_density().numerical_value_in(kg_per_litre),
+                .name  = "DENSITY",
+                .unit  = unitLabel(units.density, UnitLabelStyle::Input),
+                .value = toUnit(physicalData.get_density(), units.density),
             });
 
             if (settings.manostatSettings.get_fixedAxis() != FixedAxis::NONE)
@@ -211,7 +210,7 @@ namespace out
             });
             _add({
                 .name  = "E(NH-FRICTION)",
-                .unit  = energyUnitLabel,
+                .unit  = "-",
                 .value = physicalData.get_noseHooverFrictionEnergy()
                              .numerical_value_in(one),
             });
@@ -264,13 +263,20 @@ namespace out
     /**
      * @brief append a column
      *
+     * @details spaces in the unit are replaced by underscores, so that the
+     * unit of a column is a single word for readers that split the energy
+     * header and the info file rows on whitespace
+     *
      * @param column
      *
      * @throw std::out_of_range if more than maxColumns columns are added
      */
     void EnergyColumns::_add(const EnergyColumn &column)
     {
-        _columns.at(_size) = column;
+        auto &entry = _columns.at(_size);
+        entry       = column;
+
+        std::ranges::replace(entry.unit, ' ', '_');
         ++_size;
     }
 

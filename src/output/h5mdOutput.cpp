@@ -217,7 +217,7 @@ namespace out
             "potential_energy",
             H5T_IEEE_F64LE,
             hdf5::Shape{},
-            "kcal mol-1"
+            unitLabel(units.energy, UnitLabelStyle::H5MD)
         );
 
         const auto parameters = hdf5::createGroup(file.get(), "parameters");
@@ -336,8 +336,7 @@ namespace out
             std::span<const float>{buffer.data(), nAtoms}
         );
 
-        const auto energy =
-            frame.potentialEnergy.numerical_value_in(kcal_per_mol);
+        const auto energy = toUnit(frame.potentialEnergy, units.energy);
         potentialEnergy->append(
             stepValue,
             time.numerical_value_in(fs),
