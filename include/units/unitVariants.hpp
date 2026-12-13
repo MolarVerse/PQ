@@ -25,10 +25,12 @@
 
 #include <mstd/types.hpp>
 #include <mstd/units.hpp>
+#include <mstd/units/new_units.hpp>
 #include <utility>
 #include <variant>
 
 #include "config/enums/units.hpp"
+#include "units/unitAliases.hpp"
 #include "units/unit_types.hpp"
 #include "vector3d.hpp"
 
@@ -60,12 +62,35 @@ struct UnitChoice
 template <typename... Choice>
 using UnitVariant = std::variant<Choice...>;
 
+using PQLengthUnit = UnitChoice<"Angstrom", detail::angstrom>;
+
+using PQVelocityUnit  = UnitChoice<"Angstrom s-1", detail::angstrom_per_s>;
+using ASEVelocityUnit = UnitChoice<"Angstrom fs-1", detail::angstrom_per_fs>;
+
+using PQForceUnit =
+    UnitChoice<"kcal mol-1 Angstrom-1", detail::kcal_per_mol_per_angstrom>;
+using ASEForceUnit = UnitChoice<"eV Angstrom-1", detail::ev_per_angstrom>;
+
+using PQOutputAngleUnit = UnitChoice<"deg", detail::deg>;
+using PQMomentumUnit =
+    UnitChoice<"g mol-1 Angstrom fs-1", detail::g_per_mol_angstrom_per_fs>;
+using ASEMomentumUnit = UnitChoice<
+    "sqrt(eV/amu) g mol-1",
+    sqrt(mstd::units::electronvolt / mstd::units::amu) * mstd::units::g /
+        mstd::units::mol>;
+
+using PQAngularMomentumUnit =
+    UnitChoice<"g mol-1 Angstrom2 fs-1", detail::g_per_mol_angstrom2_per_fs>;
+using PQStressUnit =
+    UnitChoice<"kcal mol-1 Angstrom-3", detail::kcal_per_mol_per_angstrom3>;
+using PQVirialUnit = UnitChoice<"kcal mol-1", detail::kcal_per_mol>;
+
 /**
  * @brief Type alias for a length unit variant, representing selectable length
  * units.
  */
 using LengthUnit = UnitVariant<
-    UnitChoice<"Angstrom", mstd::units::angstrom>,
+    PQLengthUnit,
     UnitChoice<"nm", mstd::units::nm>,
     UnitChoice<"pm", mstd::units::pm>,
     UnitChoice<"m", mstd::units::metre>,
@@ -75,57 +100,42 @@ using LengthUnit = UnitVariant<
  * @brief Type alias for a velocity unit variant, representing selectable
  * velocity units.
  */
-using VelocityUnit = UnitVariant<
-    UnitChoice<"Angstrom s-1", mstd::units::angstrom / mstd::units::s>,
-    UnitChoice<"Angstrom fs-1", mstd::units::angstrom / mstd::units::fs>>;
+using VelocityUnit = UnitVariant<PQVelocityUnit, ASEVelocityUnit>;
 
 /**
  * @brief Type alias for a force unit variant, representing selectable force
  * units.
  */
-using ForceUnit = UnitVariant<
-    UnitChoice<
-        "kcal mol-1 Angstrom-1",
-        mstd::units::kcal / mstd::units::mol / mstd::units::angstrom>,
-    UnitChoice<
-        "eV Angstrom-1",
-        mstd::units::electronvolt / mstd::units::angstrom>>;
+using ForceUnit = UnitVariant<PQForceUnit, ASEForceUnit>;
 
 /**
  * @brief Type alias for an angle unit variant, representing selectable angle
  * units.
  */
-using AngleUnit = UnitVariant<
-    UnitChoice<"deg", mstd::units::deg>,
-    UnitChoice<"rad", mstd::units::rad>>;
+using AngleUnit =
+    UnitVariant<PQOutputAngleUnit, UnitChoice<"rad", mstd::units::rad>>;
 
 /**
  * @brief Type alias for a momentum unit variant, representing selectable
  * momentum units.
  */
-using MomentumUnit = UnitVariant<
-    UnitChoice<
-        "sqrt(eV/amu) g mol-1",
-        sqrt(mstd::units::electronvolt / mstd::units::amu) * mstd::units::g /
-            mstd::units::mol>,
-    UnitChoice<
-        "g mol-1 Angstrom fs-1",
-        mstd::units::g / mstd::units::mol * mstd::units::angstrom /
-            mstd::units::fs>>;
+using MomentumUnit = UnitVariant<PQMomentumUnit, ASEMomentumUnit>;
 
-using AngularMomentumUnit = UnitVariant<UnitChoice<
-    "g mol-1 Angstrom2 fs-1",
-    mstd::units::g / mstd::units::mol * mstd::units::angstrom *
-        mstd::units::angstrom / mstd::units::fs>>;
+using AngularMomentumUnit = UnitVariant<PQAngularMomentumUnit>;
+
+using StressUnit = UnitVariant<PQStressUnit>;
+
+using VirialUnit = UnitVariant<PQVirialUnit>;
 
 /**
- * @brief Returns the label of the selected unit based on the specified style.
+ * @brief Returns the label of the selected unit based on the specified
+ * style.
  *
- * @tparam Choice The type of the unit choice variant, typically a UnitVariant
- * containing multiple UnitChoice types.
+ * @tparam Choice The type of the unit choice variant, typically a
+ * UnitVariant containing multiple UnitChoice types.
  * @param choice The selected unit choice variant.
- * @param style The style in which to return the unit label (e.g., H5MD, Input,
- * Symbol).
+ * @param style The style in which to return the unit label (e.g., H5MD,
+ * Input, Symbol).
  * @return std::string The label of the selected unit based on the specified
  * style.
  */

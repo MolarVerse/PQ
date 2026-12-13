@@ -101,7 +101,7 @@ TEST_F(TestRstFileOutput, writeWithNoseHoover)
     NoseHooverSettings noseHooverSettings;
     noseHooverSettings.set_nhCouplingFreqByUser(1.0e13 * Hz);
     const auto chis = std::map<size_t, Action>{
-        {0, 1.0 * kcal_per_mol * s},
+        {0, 3.9120361082906783 * kcal_per_mol * s},
         {1, 2.0 * kcal_per_mol * s},
         {2, 3.0 * kcal_per_mol * s},
         {3, 0.0 * kcal_per_mol * s}
@@ -124,7 +124,7 @@ TEST_F(TestRstFileOutput, writeWithNoseHoover)
     getline(file, line);
     EXPECT_EQ(line, "Box   10 10 10  90 90 90");
     getline(file, line);
-    EXPECT_EQ(line, "chi  1\t1\t3");
+    EXPECT_EQ(line, "chi  1\t3.9120361082906783\t3");
     getline(file, line);
     EXPECT_EQ(line, "chi  2\t2\t2");
     getline(file, line);

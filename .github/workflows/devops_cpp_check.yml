@@ -31,6 +31,7 @@ jobs:
               - '**/*.c'
               - '**/*.h'
               - 'devops.toml'
+              - 'config/licenseHeader.txt'
               - '.github/workflows/devops_cpp_check.yml'
               - '.github/actions/setup-gcc/**'
 

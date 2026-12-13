@@ -103,6 +103,8 @@ namespace exc
     using WaterModelException =
         CriticalException<ExceptionType::WaterModelError>;
 
+    using CVException = CriticalException<ExceptionType::CVError>;
+
     /**
      * @class InternalException
      *

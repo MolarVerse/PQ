@@ -27,6 +27,7 @@
 
 #include "physicalData.hpp"
 #include "testOutputBase.hpp"
+#include "unitSettings.hpp"
 #include "units/units.hpp"
 #include "vector3d.hpp"
 #include "virialOutput.hpp"
@@ -35,7 +36,8 @@ TEST(TestVirialOutput, writeEmitsStepAndAllNineTensorComponents)
 {
     const std::string path = "default.vir.test";
 
-    out::VirialOutput out(path);
+    UnitSettings      unitSettings;
+    out::VirialOutput out(path, unitSettings);
 
     physicalData::PhysicalData data;
     data.set_virial(
@@ -64,7 +66,8 @@ TEST(TestVirialOutput, writeEmitsOneLinePerCall)
 {
     const std::string path = "default.vir.test";
 
-    out::VirialOutput out(path);
+    UnitSettings      unitSettings;
+    out::VirialOutput out(path, unitSettings);
 
     physicalData::PhysicalData data;
 
