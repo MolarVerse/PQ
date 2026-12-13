@@ -72,6 +72,8 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `chig` `test_chig_cell_list_equals_brute_force` (2 tests) | `run-01.in` with `rcoulomb = 10`, 5 steps, with and without `cell-list = on` (7 and 9 cells) | `mm-md` | same | force field, topology, intra non-bonded file, SHAKE and Wolf with the cell list; the runs must agree (no reference); the reference run's cutoff of 20 Å cannot be used because the cell list needs a box of at least twice the cutoff, the box is 40 to 43 Å |
 | `mshake` `test_mshake_water` | `run-01.in` | `mm-md` | 2000 TIP3P waters (6000 atoms), box 39.4 Å, 10 steps, Berendsen thermostat, `output_freq = 5` | `shake = mshake` with `mshake_file` (the `h2o_mm-mshake` example, with a deterministic thermostat); compared with `ref_data`, and independently every water keeps its O-H and H-H distances (2e-8 Å off) and has no relative velocity along a bond (3e-7 of its size) in every frame |
 | `mshake` `test_mshake_water_with_a_manostat` | `run-01.in` with `manostat = berendsen`, `p_relaxation = 0.01` | `mm-md` | same | the box changes between all written frames, and every water keeps its distances and has no relative velocity along a bond, with the tolerances of `test_mshake_water` (no reference) |
+| `water_models` `test_the_energies_and_forces_of_a_water_model` (52 tests) | `run.in`, start file written by the test | `mm-md` | 2 waters, box 24 Å, 1 step | all 10 models with the same intra and inter model and three mixed pairs, brute force and cell list, with and without the periodic boundary between the waters: the energies against the formulas, the forces against their numerical derivative (no reference) |
+| `water_models` `test_a_rigid_water_model_keeps_its_geometry` (6 tests) | same, 50 steps of 1 fs | `mm-md` | same | the rigid models started with wrong O-H bonds: every frame has the O-H and H-H distances of the model |
 | `dftbplus` | `run-01.in` | `qm-md` | 9 atoms, 100 Å box, 2 steps | external DFTB+ runner with the periodic-stress script and a custom `dftb_file` |
 | `dftbplus` `test_dftbplus_triclinic_box` | `run-01_triclinic.in` | `qm-md` | 9 atoms, triclinic box 9 x 10 x 11 Å with angles 75, 80, 70°, 2 steps | NVE; compared with `ref_data_triclinic`, and the lattice written for DFTB+ (`geom.gen`) must have exactly these lengths and angles; the box is small so that the periodic images interact |
 | `dftbplus` `test_dftbplus_triclinic_box_full_anisotropic_manostat` | `run-01_triclinic_npt.in` | `qm-md` | same, 6 steps | Berendsen thermostat + Berendsen manostat with `isotropy = full_anisotropic` (DFTB+ stress): all three angles and lengths change; compared with `ref_data_triclinic_npt` |
@@ -106,10 +108,10 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `optimizer` `test_adam` | `optimizer = adam`, `initial-learning-rate = 0.01`, `nstep = 40` | `mm-opt` | same | 23 updates of Adam (beta 0.9 and 0.999, epsilon 1e-8, first step 1) equal the Python model; the first update moves every coordinate by the learning rate |
 | `optimizer` `test_an_optimisation_that_does_not_converge_fails_with_the_epochs` | `nstep = 3`, a threshold that is not reached | `mm-opt` | same | exit status 1 and "Optimizer did not converge after 3 epochs" |
 
-Each water model appears in exactly one QM/MM test, so it is always combined with one particular
+In the `qm-mm` tests each of four water models appears in exactly one test, so it is always combined with one particular
 smoothing method and neighbour search: `spc_fw` (exact, brute force), `spc-mtr` (exact, cell
-list), `tip3p` (hotspot, brute force), `spc_e` (hotspot, cell list). In every test intra- and
-intermolecular model are the same.
+list), `tip3p` (hotspot, brute force), `spc_e` (hotspot, cell list). In every
+`qm-mm` test intra- and intermolecular model are the same.
 
 ## Coverage by feature
 
@@ -159,14 +161,14 @@ intermolecular model are the same.
 | Intra-nonbonded file | yes (`chig`) |
 | Cell list | yes in NVE (`cgo`), with a Berendsen manostat that moves the box (`cgo`), with the water models and the hybrid code (`qm-mm`); with the force field, topology and SHAKE (`chig`, against brute force at a 10 Å cutoff) |
 | Brute force neighbours | yes |
-| Water models | partly: `spc_fw`, `spc-mtr`, `tip3p`, `spc_e`, only in QM/MM. No: `spc`, `qspc_fw`, `spc_dc`, `h2o_dc`, `opc3`, `tip3p_mtr`, and no pure-MM water run |
+| Water models | yes in MM (`water_models`): all 10 models against their formulas, three mixed intra/inter pairs. In QM/MM only `spc_fw`, `spc-mtr`, `tip3p`, `spc_e`. Not: the parameters against the publications (the tests use the same numbers as PQ), a bulk water run |
 
 ### Constraints
 
 | Feature | Status |
 |---|---|
 | SHAKE / RATTLE (topology `SHAKE` section) | yes (`chig`), with tolerances `1e-3` / `1e9` that are loose on purpose |
-| Rigid water through the water models (`shake-iter`, `rattle-iter`) | yes (`qm-mm` hotspot tests) |
+| Rigid water through the water models (`shake-iter`, `rattle-iter`) | yes (`water_models` for all six rigid models, `qm-mm` hotspot tests) |
 | M-SHAKE (`mshake_file`, `shake = mshake`) | yes (`mshake`: reference, bond lengths and bond velocities; with a Berendsen manostat the bond lengths and velocities only). Not: M-SHAKE with other molecules than TIP3P water or with the force field. Elsewhere: regression (SHAKE vs M-SHAKE give the same trajectory), unit, example |
 | Distance constraints (`DIST_CONSTRAINTS`) | yes (`distance_constraints`): flat-bottom restraints on one O-H pair, every written frame and both restraint energies against a model of the run (from outside either bound, constant and growing force constants), nothing happens between the bounds, off by default, invalid lines refused. Not: several constraints, constraints across molecules, with a thermostat or manostat, in QM-MD; in mm-opt they are refused |
 
@@ -255,9 +257,10 @@ with DFTB+, a core radius of 0 and no molecule changing its zone. One more run h
 into the smoothing zone, and others force molecules into a zone; they check the **number** of
 molecules and atoms in the zones, not the forces after a zone change. The other QM programs are never run in QM/MM.
 
-**Water model x smoothing x neighbour search (confounded).** Four of the eleven water models are
-covered, each in one fixed combination, and always with identical intra/inter model. A fault that
-depends on the pair (model, smoothing) or (intra model, inter model) would not show.
+**Water model x smoothing x neighbour search (confounded).** In QM/MM four of the ten water models
+are covered, each in one fixed combination, and always with identical intra/inter model. A fault
+that depends on the pair (model, smoothing) would not show. Pure MM (`water_models`) covers every
+model with both neighbour searches.
 
 **Force field x shake x long range (one combination).** `chig` is the only run with the force
 field and SHAKE together, and with Wolf (compared with a reference and, at a 10 Å cutoff, with the
@@ -323,7 +326,7 @@ In rough order of value for the cost; each is a **new variant** of an existing c
 2. QM/MM with a zone change: the forces after the change, `hotspot` smoothing, and a molecule that
    leaves the QM region.
 3. M-SHAKE with other molecules than TIP3P water or with the force field.
-4. **Water models** in a pure MM run, and the remaining models with different intra/inter pairs.
+4. The remaining **water models** in QM/MM, and different intra/inter pairs there.
 5. **Comparison of the other outputs** (`.rst`, `.box`, `.stress`, `.vir`, `.mom`) in
    `check_pq_output`, which costs nothing but reference size.
 6. The Hessian of several terms at once, of the Coulomb long-range variants (reaction field, Wolf)
