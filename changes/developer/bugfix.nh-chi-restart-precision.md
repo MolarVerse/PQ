@@ -1,0 +1,1 @@
+- `Action` (Nose-Hoover `chi`) is now stored in kcal/mol·s, the restart file unit, so reading and writing need no unit conversion (#1414).
