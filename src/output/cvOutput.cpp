@@ -29,6 +29,7 @@
 #include <variant>
 
 #include "cvs/bias/biasManager.hpp"
+#include "unitSettings.hpp"
 #include "units/units.hpp"
 
 namespace out
@@ -145,12 +146,13 @@ namespace out
             );
         }
 
+        const auto &units = _get_unitSettings().getPQOutputUnits();
+
         double totalEnergy = 0.0;
         for (const auto &biasEntry : biasManager.get_biasEntries())
         {
-            const auto energy =
-                biasEntry.energy.numerical_value_in(kcal_per_mol);
-            totalEnergy += energy;
+            const auto energy  = toUnit(biasEntry.energy, units.energy);
+            totalEnergy       += energy;
             std::format_to(out, "{:20.12f}", energy);
         }
 

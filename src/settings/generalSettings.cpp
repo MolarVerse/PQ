@@ -47,7 +47,10 @@ void GeneralSettings::finalize(ReferenceSettings &referenceSettings)
             "JobType must be specified in the input file."
         );
 
-    if (!isMDJobType(_jobType.get()))
+    const auto jobType = _jobType.get();
+    const auto isMDJob = isMDJobType(jobType);
+
+    if (!isMDJob)
     {
         if (_integrator.isSetByUser())
             throw exc::InputFileException(
@@ -55,13 +58,6 @@ void GeneralSettings::finalize(ReferenceSettings &referenceSettings)
             );
 
         _integrator.setBySystem(IntegratorType::NONE);
-
-        if (_cvsActivated.get())
-        {
-            throw exc::InputFileException(
-                "Enhanced sampling can only be used with MD job types."
-            );
-        }
     }
     else
     {
@@ -77,6 +73,14 @@ void GeneralSettings::finalize(ReferenceSettings &referenceSettings)
                     "Integrator type 'NONE' is not allowed for MD job types."
                 );
         }
+    }
+
+    if (_cvsActivated.get() && (!isMDJob || isRingPolymerMDActivated(jobType)))
+    {
+        throw exc::InputFileException(
+            "Enhanced sampling can only be used with MD job types and not "
+            "with ring polymer MD."
+        );
     }
 }
 
