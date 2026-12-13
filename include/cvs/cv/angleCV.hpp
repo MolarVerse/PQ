@@ -53,7 +53,8 @@ namespace cv
         AngleCV(
             molsys::Atom *vertexAtom,
             molsys::Atom *atom2,
-            molsys::Atom *atom3
+            molsys::Atom *atom3,
+            CVLabel       label
         );
 
         [[nodiscard]]

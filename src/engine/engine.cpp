@@ -26,6 +26,7 @@
 #include <memory>
 
 #include "celllist.hpp"
+#include "cvs/bias/biasManager.hpp"
 #include "fileSettings.hpp"
 #include "logOutput.hpp"
 #include "potentialBruteForce.hpp"
@@ -69,6 +70,7 @@ namespace engine
           )},
           _forceField{std::make_shared<ff::ForceField>(settings.hybridSettings
           )},
+          _biasManager{std::make_unique<cv::BiasManager>()},
           _settings{settings},
           _impl{std::make_unique<Impl>()}
     {
@@ -252,5 +254,15 @@ namespace engine
      * @return const Settings&
      */
     const Settings &Engine::getSettings() const { return _settings; }
+
+    /**
+     * @brief get the manager of the collective variables and their biases
+     *
+     * @return const cv::BiasManager&
+     */
+    const cv::BiasManager &Engine::getBiasManager() const
+    {
+        return *_biasManager;
+    }
 
 }   // namespace engine

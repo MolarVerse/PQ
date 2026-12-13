@@ -24,6 +24,7 @@
 #define CVS__BIAS__HARMONIC_BIAS_HPP
 
 #include <mstd/types.hpp>
+#include <string>
 
 #include "bias.hpp"
 #include "cvs/cv/collectiveVariable.hpp"
@@ -64,6 +65,12 @@ namespace cv
 
         [[nodiscard]]
         EnergyPerMol apply(const molsys::SimulationBox& simulationBox) override;
+
+        [[nodiscard]]
+        CVLabel getCVLabel() const override;
+
+        [[nodiscard]]
+        std::string describe() const override;
     };
 }   // namespace cv
 

@@ -90,8 +90,14 @@ namespace engine
               outputFileSettings.getFileName(MomentumFile),
               unitSettings
           ),
-          _virialOutput(outputFileSettings.getFileName(VirialFile)),
-          _stressOutput(outputFileSettings.getFileName(StressFile)),
+          _virialOutput(
+              outputFileSettings.getFileName(VirialFile),
+              unitSettings
+          ),
+          _stressOutput(
+              outputFileSettings.getFileName(StressFile),
+              unitSettings
+          ),
           _boxFileOutput(outputFileSettings.getFileName(BoxFile)),
           _optOutput(outputFileSettings.getFileName(OptimizationFile)),
           _rpmdRstFileOutput(outputFileSettings.getFileName(RpmdRestartFile)),
@@ -101,7 +107,8 @@ namespace engine
           _rpmdChargeOutput(outputFileSettings.getFileName(RpmdChargeFile)),
           _rpmdEnergyOutput(outputFileSettings.getFileName(RpmdEnergyFile)),
           _timingsOutput(outputFileSettings.getFileName(TimingsFile)),
-          _referencesOutput(referenceSettings)
+          _referencesOutput(referenceSettings),
+          _cvOutput(outputFileSettings.getFileName(CvFile))
     {
     }
 
@@ -139,6 +146,23 @@ namespace engine
     {
         auto _ = scopedTimer(TimerId::Output, "InstantEnergyOutput");
         _instantEnergyOutput.write(step, physicalData, settings);
+    }
+
+    /**
+     * @brief wrapper for CV file output function
+     *
+     * @param step The current simulation step.
+     * @param simulationTime The current simulation time.
+     * @param biasManager The bias manager holding the CVs and biases.
+     */
+    void EngineOutput::writeCvFile(
+        size_t                 step,
+        const Time            &simulationTime,
+        const cv::BiasManager &biasManager
+    )
+    {
+        auto _ = scopedTimer(TimerId::Output, "CvOutput");
+        _cvOutput.write(step, simulationTime, biasManager);
     }
 
     /**

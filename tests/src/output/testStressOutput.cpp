@@ -28,6 +28,7 @@
 #include "physicalData.hpp"
 #include "stressOutput.hpp"
 #include "testOutputBase.hpp"
+#include "unitSettings.hpp"
 #include "units/units.hpp"
 #include "vector3d.hpp"
 
@@ -35,7 +36,8 @@ TEST(TestStressOutput, writeEmitsStepAndAllNineTensorComponents)
 {
     const std::string path = "default.stress.test";
 
-    out::StressOutput out(path);
+    UnitSettings      unitSettings;
+    out::StressOutput out(path, unitSettings);
 
     physicalData::PhysicalData data;
     // Distinct values per row so we can locate them in the output.
@@ -65,7 +67,8 @@ TEST(TestStressOutput, writeEmitsOneLinePerCall)
 {
     const std::string path = "default.stress.test";
 
-    out::StressOutput out(path);
+    UnitSettings      unitSettings;
+    out::StressOutput out(path, unitSettings);
 
     physicalData::PhysicalData data;
 

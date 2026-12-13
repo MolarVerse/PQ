@@ -23,9 +23,41 @@
 #ifndef OUTPUT__CV_OUTPUT_HPP
 #define OUTPUT__CV_OUTPUT_HPP
 
-namespace output
-{
+#include <cstddef>
 
-}   // namespace output
+#include "output.hpp"
+#include "units/unit_types.hpp"
+
+namespace cv
+{
+    class BiasManager;
+}   // namespace cv
+
+namespace out
+{
+    /**
+     * @class CvOutput
+     *
+     * @brief writes the values of the collective variables and the energies
+     * of the biases applied to them
+     */
+    class CvOutput : public Output
+    {
+       private:
+        bool _headerWritten = false;
+
+       public:
+        using Output::Output;
+
+        void write(
+            size_t                 step,
+            const Time&            simulationTime,
+            const cv::BiasManager& biasManager
+        );
+
+       private:
+        void _writeHeader(const cv::BiasManager& biasManager);
+    };
+}   // namespace out
 
 #endif   // OUTPUT__CV_OUTPUT_HPP

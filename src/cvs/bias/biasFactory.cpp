@@ -108,7 +108,7 @@ namespace cv
 
             return [&]<std::size_t... I>(std::index_sequence<I...>)
             {
-                return std::make_unique<CV>(atoms[I]...);
+                return std::make_unique<CV>(atoms[I]..., spec.label);
             }(std::make_index_sequence<CV::nAtoms>{});
         }
 

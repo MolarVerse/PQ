@@ -25,7 +25,7 @@
 #include <format>
 
 #include "physicalData.hpp"
-#include "units/units.hpp"
+#include "unitSettings.hpp"
 
 namespace out
 {
@@ -53,8 +53,9 @@ namespace out
         const physicalData::PhysicalData &physicalData
     )
     {
-        const auto &stress = physicalData.get_stressTensor().numerical_value_in(
-            kcal_per_mol / angstrom3
+        const auto &stress = toUnit(
+            physicalData.get_stressTensor(),
+            _get_unitSettings().getPQOutputUnits().stress
         );
 
         _getFilePointerAndOpen() << std::format("{:10d}\t", step);

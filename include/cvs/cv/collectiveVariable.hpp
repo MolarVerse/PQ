@@ -28,6 +28,7 @@
 #include <string>
 #include <vector>
 
+#include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
@@ -71,9 +72,13 @@ namespace cv
 
        private:
         std::vector<molsys::Atom *> _atoms;
+        CVLabel                     _label;
 
        public:
-        explicit CollectiveVariable(std::vector<molsys::Atom *> atoms);
+        explicit CollectiveVariable(
+            std::vector<molsys::Atom *> atoms,
+            CVLabel                     label
+        );
         virtual ~CollectiveVariable() = default;
 
         /**
@@ -124,6 +129,7 @@ namespace cv
         [[nodiscard]] virtual std::string describe() const = 0;
 
         CONST_GETTER(_atoms);
+        CONST_GETTER(_label);
     };
 
 }   // namespace cv
