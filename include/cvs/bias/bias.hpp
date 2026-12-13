@@ -33,6 +33,8 @@ namespace molsys
     class SimulationBox;
 }   // namespace molsys
 
+class UnitSettings;
+
 namespace cv
 {
     /**
@@ -58,6 +60,12 @@ namespace cv
             const molsys::SimulationBox& simulationBox
         ) = 0;
 
+        /**
+         * @brief Get the label of the collective variable associated with this
+         * bias
+         *
+         * @return CVLabel The label of the collective variable
+         */
         [[nodiscard]]
         virtual CVLabel getCVLabel() const = 0;
 
@@ -69,6 +77,17 @@ namespace cv
          */
         [[nodiscard]]
         virtual std::string describe() const = 0;
+
+        /**
+         * @brief Get the raw value of the collective variable associated with
+         * this bias
+         *
+         * @param settings The unit settings to use for the conversion
+         * @return double The raw value of the collective variable in the
+         * specified units
+         */
+        [[nodiscard]]
+        virtual double getRawCVValue(const UnitSettings& settings) const = 0;
     };
 }   // namespace cv
 

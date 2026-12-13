@@ -23,6 +23,7 @@
 #include "cvs/bias/harmonicBias.hpp"
 
 #include <format>
+#include <mstd/error.hpp>
 #include <string>
 #include <type_traits>
 
@@ -58,12 +59,11 @@ namespace cv
         const molsys::SimulationBox& simulationBox
     )
     {
-        const auto delta =
-            _cv->difference(_cv->calculate(simulationBox), _target);
+        _currentValue = _cv->difference(_cv->calculate(simulationBox), _target);
 
-        _cv->applyBiasForce(simulationBox, _forceConstant * delta);
+        _cv->applyBiasForce(simulationBox, _forceConstant * _currentValue);
 
-        return 0.5 * _forceConstant * delta * delta;
+        return 0.5 * _forceConstant * _currentValue * _currentValue;
     }
 
     /**
@@ -111,6 +111,33 @@ namespace cv
             target,
             forceConstant
         );
+    }
+
+    /**
+     * Get the raw value of the collective variable associated with this bias.
+     *
+     * @param settings The unit settings to use for the conversion.
+     * @return The raw value of the collective variable in the specified units.
+     *
+     * @note The returned value is not yet converted to the output units as
+     * there is no output unit definition for cv values available
+     */
+    template <typename Q>
+    double HarmonicBias<
+        Q>::getRawCVValue(const UnitSettings& /*settings*/) const
+    {
+        if constexpr (std::is_same_v<Q, Angle>)
+        {
+            return _currentValue.numerical_value_in(deg);
+        }
+        else if constexpr (std::is_same_v<Q, Pos>)
+        {
+            return _currentValue.numerical_value_in(angstrom);
+        }
+        else
+        {
+            static_assert(mstd::always_false<Q>{}, "Unsupported CV unit type");
+        }
     }
 
     template class HarmonicBias<Pos>;

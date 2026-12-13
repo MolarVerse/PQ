@@ -35,6 +35,7 @@
 #include "cvs/testCV.hpp"
 #include "enums/cv.hpp"
 #include "strongTypes.hpp"
+#include "unitSettings.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
 
@@ -92,10 +93,16 @@ TEST_F(TestCvOutput, writeHeaderAndLines)
         },
     };
 
-    cv::BiasManager manager{cv::makeCVs(cvSpecs, _simulationBox), biasSpecs};
+    cv::BiasManager manager;
+    auto            registry = cv::makeCVs(cvSpecs, _simulationBox);
+    for (const auto &biasSpec : biasSpecs)
+    {
+        manager.addBiasEntry(makeBias(biasSpec, registry));
+    }
     static_cast<void>(manager.apply(_simulationBox));
 
-    out::CvOutput output(_fileName);
+    UnitSettings  unitSettings;
+    out::CvOutput output(_fileName, unitSettings);
     output.write(0, 0.0 * ps, manager);
     output.write(10, 10.0 * ps, manager);
     output.close();
@@ -127,7 +134,8 @@ TEST_F(TestCvOutput, writeWithoutBiases)
 {
     cv::BiasManager manager;
 
-    out::CvOutput output(_fileName);
+    UnitSettings  unitSettings;
+    out::CvOutput output(_fileName, unitSettings);
     output.write(5, 1.5 * ps, manager);
     output.close();
 

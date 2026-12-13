@@ -22,61 +22,27 @@
 
 #include "cvs/bias/biasManager.hpp"
 
-#include <algorithm>
 #include <utility>
-#include <variant>
 
 #include "cvs/bias/biasFactory.hpp"
-#include "exceptions.hpp"
 #include "units/unit_types.hpp"
 
 namespace cv
 {
     /**
-     * @brief Construct a new Bias Manager object
+     * @brief Adds a new bias entry to the manager.
      *
-     * @details takes over the CVs, creates one bias per spec and sets up the
-     * CV entries sorted by label. The values of the CVs are not known before
-     * the first call of apply() and are zero until then.
+     * @details The bias entry is initialized with the given bias and an initial
+     * energy of zero. The bias will be applied to the collective variables
+     * during the next call to apply().
      *
-     * @param cvs the registry of all CVs of the run
-     * @param biasSpecs the specifications of the biases
-     *
-     * @throws exc::UserInputException if a bias refers to an unknown CV
+     * @param bias A unique pointer to the bias to be added.
      */
-    BiasManager::BiasManager(
-        CVRegistry                cvs,
-        std::span<const BiasSpec> biasSpecs
-    )
-        : _cvs(std::move(cvs))
+    void BiasManager::addBiasEntry(std::unique_ptr<Bias> bias)
     {
-        _cvEntries.reserve(_cvs.size());
-        for (const auto &[label, anyCV] : _cvs)
-        {
-            std::visit(
-                [&]<typename Q>(const CVPtr<Q> &)
-                {
-                    _cvEntries.push_back(
-                        {.label = label, .value = AnyCVValueType{Q::zero()}}
-                    );
-                },
-                anyCV
-            );
-        }
-
-        std::ranges::sort(
-            _cvEntries,
-            [](const CVEntry &first, const CVEntry &second)
-            { return first.label < second.label; }
+        _biasEntries.push_back(
+            {.bias = std::move(bias), .energy = EnergyPerMol::zero()}
         );
-
-        _biasEntries.reserve(biasSpecs.size());
-        for (const auto &spec : biasSpecs)
-        {
-            _biasEntries.push_back(
-                {.bias = makeBias(spec, _cvs), .energy = EnergyPerMol::zero()}
-            );
-        }
     }
 
     /**
@@ -93,8 +59,6 @@ namespace cv
      */
     EnergyPerMol BiasManager::apply(const molsys::SimulationBox &simulationBox)
     {
-        _updateCVValues(simulationBox);
-
         auto totalEnergy = EnergyPerMol::zero();
 
         for (auto &entry : _biasEntries)
@@ -105,49 +69,4 @@ namespace cv
         return totalEnergy;
     }
 
-    /**
-     * @brief Retrieves the CV entry corresponding to the given label.
-     *
-     * This function searches through the registered CV entries and returns
-     * the one matching the specified label. If no matching entry is found,
-     * a CVException is thrown.
-     *
-     * @param label The label of the CV entry to retrieve.
-     * @return The CV entry corresponding to the given label.
-     */
-    const BiasManager::CVEntry &BiasManager::getCVEntry(
-        const CVLabel &label
-    ) const
-    {
-        for (const auto &entry : _cvEntries)
-        {
-            if (entry.label == label)
-            {
-                return entry;
-            }
-        }
-
-        throw exc::CVException(
-            "CV entry not found for label: " + label.toString()
-        );
-    }
-
-    /**
-     * @brief recalculates the current value of every collective variable
-     *
-     * @param simulationBox The simulation box containing the system state.
-     */
-    void BiasManager::_updateCVValues(
-        const molsys::SimulationBox &simulationBox
-    )
-    {
-        for (auto &entry : _cvEntries)
-        {
-            std::visit(
-                [&](const auto &cvPtr)
-                { entry.value = cvPtr->calculate(simulationBox); },
-                _cvs.at(entry.label)
-            );
-        }
-    }
 }   // namespace cv

@@ -24,39 +24,12 @@
 
 #include <format>
 #include <iterator>
-#include <type_traits>
-#include <variant>
 
 #include "cvs/bias/biasManager.hpp"
 #include "units/units.hpp"
 
 namespace out
 {
-    namespace
-    {
-        /**
-         * @brief numerical value of a CV in the output unit (Angstrom for
-         * distances, degrees for angles)
-         */
-        double cvValueInOutputUnit(const cv::AnyCVValueType &value)
-        {
-            return std::visit(
-                [](const auto &quantity)
-                {
-                    using T = std::decay_t<decltype(quantity)>;
-                    if constexpr (std::is_same_v<T, Angle>)
-                    {
-                        return quantity.numerical_value_in(deg);
-                    }
-                    else
-                    {
-                        return quantity.numerical_value_in(angstrom);
-                    }
-                },
-                value
-            );
-        }
-    }   // namespace
 
     /**
      * @brief writes the header of the file
@@ -78,9 +51,9 @@ namespace out
 
         std::format_to(out, "# step\ttime");
 
-        for (const auto &cvEntry : biasManager.get_cvEntries())
+        for (const auto &biasEntry : biasManager.get_biasEntries())
         {
-            std::format_to(out, "\t{}", cvEntry.label.get());
+            std::format_to(out, "\t{}", biasEntry.bias->getCVLabel().get());
         }
 
         for (const auto &biasEntry : biasManager.get_biasEntries())
@@ -123,12 +96,12 @@ namespace out
         std::format_to(out, "{:10d}", step);
         std::format_to(out, "{:12.5f}", simulationTime.numerical_value_in(ps));
 
-        for (const auto &cvEntry : biasManager.get_cvEntries())
+        for (const auto &biasEntry : biasManager.get_biasEntries())
         {
             std::format_to(
                 out,
                 "{:20.12f}",
-                cvValueInOutputUnit(cvEntry.value)
+                biasEntry.bias->getRawCVValue(_get_unitSettings())
             );
         }
 

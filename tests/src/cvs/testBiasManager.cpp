@@ -30,10 +30,8 @@
 #include "cvs/bias/biasSpec.hpp"
 #include "cvs/cv/cvSpec.hpp"
 #include "enums/cv.hpp"
-#include "exceptions.hpp"
 #include "strongTypes.hpp"
 #include "testCV.hpp"
-#include "throwWithMessage.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
 
@@ -42,8 +40,7 @@ class TestBiasManager : public TestCV
    protected:
     void SetUp() override;
 
-    [[nodiscard]]
-    cv::BiasManager _makeManager() const;
+    void _makeManager(cv::BiasManager &manager) const;
 };
 
 void TestBiasManager::SetUp()
@@ -54,7 +51,7 @@ void TestBiasManager::SetUp()
     _addAtom({3.0, 4.0, 0.0});
 }
 
-cv::BiasManager TestBiasManager::_makeManager() const
+void TestBiasManager::_makeManager(cv::BiasManager &manager) const
 {
     const std::vector<cv::CVSpec> cvSpecs = {
         {.label       = CVLabel{"d2"},
@@ -75,7 +72,11 @@ cv::BiasManager TestBiasManager::_makeManager() const
         },
     };
 
-    return {cv::makeCVs(cvSpecs, _simulationBox), biasSpecs};
+    auto cvRegistry = cv::makeCVs(cvSpecs, _simulationBox);
+    for (const auto &biasSpec : biasSpecs)
+    {
+        manager.addBiasEntry(cv::makeBias(biasSpec, cvRegistry));
+    }
 }
 
 /**
@@ -84,12 +85,8 @@ cv::BiasManager TestBiasManager::_makeManager() const
  */
 TEST_F(TestBiasManager, entriesAreOrdered)
 {
-    const auto manager = _makeManager();
-
-    ASSERT_EQ(manager.get_cvEntries().size(), 3);
-    EXPECT_EQ(manager.get_cvEntries()[0].label, CVLabel{"a1"});
-    EXPECT_EQ(manager.get_cvEntries()[1].label, CVLabel{"d1"});
-    EXPECT_EQ(manager.get_cvEntries()[2].label, CVLabel{"d2"});
+    cv::BiasManager manager;
+    _makeManager(manager);
 
     ASSERT_EQ(manager.get_biasEntries().size(), 1);
     EXPECT_EQ(manager.get_biasEntries()[0].bias->getCVLabel(), CVLabel{"d1"});
@@ -101,7 +98,8 @@ TEST_F(TestBiasManager, entriesAreOrdered)
  */
 TEST_F(TestBiasManager, applyUpdatesValuesAndEnergies)
 {
-    auto manager = _makeManager();
+    cv::BiasManager manager;
+    _makeManager(manager);
 
     // d1 = 3 A, target 2 A, k = 10 -> 0.5 * 10 * 1^2 = 5 kcal/mol
     const auto total = manager.apply(_simulationBox);
@@ -113,13 +111,6 @@ TEST_F(TestBiasManager, applyUpdatesValuesAndEnergies)
         1.0e-12
     );
 
-    const auto &distance1 =
-        std::get<Distance>(manager.getCVEntry(CVLabel{"d1"}).value);
-    const auto &distance2 =
-        std::get<Distance>(manager.getCVEntry(CVLabel{"d2"}).value);
-    EXPECT_NEAR(distance1.numerical_value_in(angstrom), 3.0, 1.0e-12);
-    EXPECT_NEAR(distance2.numerical_value_in(angstrom), 4.0, 1.0e-12);
-
     // a second call must not accumulate the energy
     const auto again = manager.apply(_simulationBox);
     EXPECT_NEAR(again.numerical_value_in(kcal_per_mol), 5.0, 1.0e-12);
@@ -127,19 +118,5 @@ TEST_F(TestBiasManager, applyUpdatesValuesAndEnergies)
         manager.get_biasEntries()[0].energy.numerical_value_in(kcal_per_mol),
         5.0,
         1.0e-12
-    );
-}
-
-/**
- * @brief an unknown label is reported
- */
-TEST_F(TestBiasManager, getCVEntryThrowsOnUnknownLabel)
-{
-    const auto manager = _makeManager();
-
-    EXPECT_THROW_MSG(
-        static_cast<void>(manager.getCVEntry(CVLabel{"unknown"})),
-        exc::CVException,
-        "CV entry not found for label: CVLabel(unknown)"
     );
 }

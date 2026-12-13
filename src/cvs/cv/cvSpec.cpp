@@ -49,4 +49,18 @@ namespace cv
 
         return std::nullopt;
     }
+
+    /**
+     * @brief Retrieves all collective variable specifications managed by this
+     * manager
+     *
+     * @return A vector containing all CVSpec instances
+     */
+    std::vector<CVSpec> CVSpecManager::getAllCVSpecs() const
+    {
+        std::vector<CVSpec> specs;
+        specs.reserve(_specs.size());
+        for (const auto &pair : _specs) specs.push_back(pair.second);
+        return specs;
+    }
 }   // namespace cv

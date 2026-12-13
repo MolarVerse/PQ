@@ -68,6 +68,12 @@ namespace intraNonBonded
     class IntraNonBonded;   // forward declaration
 }   // namespace intraNonBonded
 
+namespace cv
+{
+    class CVSpecManager;     // forward declaration
+    class BiasSpecManager;   // forward declaration
+}   // namespace cv
+
 /**
  * @namespace setup
  *
@@ -93,7 +99,12 @@ namespace setup
         pot::NonCoulombPotential*       nonCoulombPotential,
         intraNonBonded::IntraNonBonded& intraNonBonded
     );
-    void setupEngine(engine::Engine&);
+    void setupEngine(
+        engine::Engine&,
+        const Settings&,
+        const cv::CVSpecManager&,
+        const cv::BiasSpecManager&
+    );
 
     void writeEngineSetupInfo(out::LogOutput& logOutput, JobType jobType);
 }   // namespace setup

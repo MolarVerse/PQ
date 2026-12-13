@@ -43,6 +43,8 @@
 namespace cv
 {
     class BiasManager;
+    class CVSpecManager;
+    class BiasSpecManager;
 }   // namespace cv
 
 namespace engine
@@ -141,6 +143,8 @@ namespace engine
         void makePotential(T potential);
         template <typename T>
         void makeIntraWater(T &&intraWater);
+
+        void setBiasManager(std::unique_ptr<cv::BiasManager> biasManager);
 
         /********************************
          * standard getters and setters *

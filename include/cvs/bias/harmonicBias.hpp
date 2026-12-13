@@ -50,11 +50,13 @@ namespace cv
     template <typename Q>
     class HarmonicBias final : public Bias
     {
-        using CV = CollectiveVariable<Q>;
+        using CV         = CollectiveVariable<Q>;
+        using CVUnitType = Q;
 
         mstd::ConstRef<CV>  _cv;
         Q                   _target;
         ForceConstantFor<Q> _forceConstant;
+        Q                   _currentValue;
 
        public:
         HarmonicBias(
@@ -71,6 +73,9 @@ namespace cv
 
         [[nodiscard]]
         std::string describe() const override;
+
+        [[nodiscard]]
+        double getRawCVValue(const UnitSettings& settings) const override;
     };
 }   // namespace cv
 

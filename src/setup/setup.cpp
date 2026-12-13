@@ -26,6 +26,10 @@
 
 #include "celllistSetup.hpp"
 #include "constraintsSetup.hpp"
+#include "cvFileReader/cvFileReader.hpp"
+#include "cvSetup.hpp"
+#include "cvs/bias/biasSpec.hpp"
+#include "cvs/cv/cvSpec.hpp"
 #include "engine.hpp"
 #include "forceFieldClass.hpp"
 #include "forceFieldNonCoulomb.hpp"
@@ -103,6 +107,10 @@ namespace setup
             engine.get_intraNonBonded()
         );
 
+        cv::CVSpecManager   manager;
+        cv::BiasSpecManager biasManager;
+        input::cv::readCVFile(settings, manager, biasManager);
+
         if (nonCoulombPotentialPtr != nullptr)
         {
             engine.getPotential()->setNonCoulombPotential(
@@ -110,7 +118,7 @@ namespace setup
             );
         }
 
-        setupEngine(engine);
+        setupEngine(engine, settings, manager, biasManager);
 
         // needs setup of engine before reading guff.dat
         if (input::guffdat::isNeeded(settings))
@@ -221,9 +229,13 @@ namespace setup
      *
      * @param engine
      */
-    void setupEngine(engine::Engine& engine)
+    void setupEngine(
+        engine::Engine&            engine,
+        const Settings&            settings,
+        const cv::CVSpecManager&   cvSpecManager,
+        const cv::BiasSpecManager& biasSpecManager
+    )
     {
-        const auto& settings        = engine.getSettings();
         const auto& generalSettings = settings.generalSettings;
 
         if (isQMActivated(generalSettings.get_jobType()))
@@ -256,14 +268,14 @@ namespace setup
 
         setupCellList(engine);
 
-        if (isMDJobType(engine.getSettings().generalSettings.get_jobType()))
+        if (isMDJobType(generalSettings.get_jobType()))
         {
             setupThermostat(engine);
 
             setupManostat(engine);
         }
 
-        if (isMMActivated(engine.getSettings().generalSettings.get_jobType()))
+        if (isMMActivated(generalSettings.get_jobType()))
         {
             setupPotential(engine);
 
@@ -278,14 +290,17 @@ namespace setup
 
         setupConstraints(engine);
 
-        if (isMDJobType(engine.getSettings().generalSettings.get_jobType()))
+        if (isMDJobType(generalSettings.get_jobType()))
             setupRingPolymer(engine);
 
-        if (isHybridJobType(engine.getSettings().generalSettings.get_jobType()))
+        if (isHybridJobType(generalSettings.get_jobType()))
             setupHybrid(engine);
 
-        if (isOptJobType(engine.getSettings().generalSettings.get_jobType()))
+        if (isOptJobType(generalSettings.get_jobType()))
             setupOptimizer(engine);
+
+        if (generalSettings.get_cvsActivated())
+            setupCVs(engine, cvSpecManager, biasSpecManager);
 
         engine.getLogOutput().flushQueuedWarnings();
     }

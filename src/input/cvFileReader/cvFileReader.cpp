@@ -45,10 +45,13 @@ namespace input::cv
      * @param settings The settings containing file and general configurations.
      * @param cvSpecManager The manager responsible for handling CV
      * specifications.
+     * @param biasSpecManager The manager responsible for handling bias
+     * specifications.
      */
     void readCVFile(
-        const Settings      &settings,
-        ::cv::CVSpecManager &cvSpecManager
+        const Settings        &settings,
+        ::cv::CVSpecManager   &cvSpecManager,
+        ::cv::BiasSpecManager &biasSpecManager
     )
     {
         if (!settings.generalSettings.get_cvsActivated())
@@ -62,7 +65,6 @@ namespace input::cv
         }
 
         CVFileReader reader(settings.fileSettings.get_cvFile(), cvSpecManager);
-        ::cv::BiasSpecManager biasSpecManager;
         reader.read(biasSpecManager);
     }
 

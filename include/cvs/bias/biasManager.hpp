@@ -24,12 +24,10 @@
 #define CVS__BIAS__BIAS_MANAGER_HPP
 
 #include <memory>
-#include <span>
+#include <mstd/utils/members.hpp>
 #include <vector>
 
 #include "cvs/bias/bias.hpp"
-#include "cvs/bias/biasSpec.hpp"
-#include "cvs/cv/cvRegistry.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
@@ -39,6 +37,9 @@ namespace molsys
 
 namespace cv
 {
+    class BiasSpecManager;
+    class CVSpecManager;
+
     /**
      * @brief Manages the application of biases to collective variables.
      *
@@ -53,12 +54,6 @@ namespace cv
     class BiasManager
     {
        public:
-        struct CVEntry
-        {
-            CVLabel            label;
-            cv::AnyCVValueType value;
-        };
-
         struct BiasEntry
         {
             std::unique_ptr<Bias> bias;
@@ -66,20 +61,14 @@ namespace cv
         };
 
        private:
-        CVRegistry             _cvs;
-        std::vector<CVEntry>   _cvEntries;
         std::vector<BiasEntry> _biasEntries;
 
        public:
         BiasManager() = default;
-        BiasManager(CVRegistry cvs, std::span<const BiasSpec> biasSpecs);
 
         EnergyPerMol apply(const molsys::SimulationBox &simulationBox);
+        void         addBiasEntry(std::unique_ptr<Bias> bias);
 
-        [[nodiscard]]
-        const CVEntry &getCVEntry(const CVLabel &label) const;
-
-        CONST_GETTER(_cvEntries);
         CONST_GETTER(_biasEntries);
 
        private:

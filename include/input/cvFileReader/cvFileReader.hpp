@@ -41,8 +41,9 @@ namespace input::cv
     class RawBiasSpecManager;
 
     void readCVFile(
-        const Settings      &settings,
-        ::cv::CVSpecManager &cvSpecManager
+        const Settings        &settings,
+        ::cv::CVSpecManager   &cvSpecManager,
+        ::cv::BiasSpecManager &biasSpecManager
     );
 
     /**

@@ -46,9 +46,9 @@ namespace cv
     };
 
     /**
-     * @brief manager for CV specifications
+     * @brief Manager for CV specifications
      *
-     * @details stores CV specifications keyed by their labels. Provides
+     * @details Stores CV specifications keyed by their labels. Provides
      * methods to add and retrieve CV specifications. This class is used to
      * keep track of the CVs that are defined for a simulation run.
      */
@@ -61,6 +61,8 @@ namespace cv
         void addCVSpec(const CVSpec &spec);
 
         std::optional<CVSpec> getCVSpec(const CVLabel &label) const;
+
+        std::vector<CVSpec> getAllCVSpecs() const;
     };
 
 }   // namespace cv
