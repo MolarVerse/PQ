@@ -219,6 +219,13 @@ struct TimingsFileInfo
 
 static constexpr auto TimingsFile = TimingsFileInfo{};
 
+struct CvFileInfo
+{
+    auto operator<=>(const CvFileInfo&) const = default;
+};
+
+static constexpr auto CvFile = CvFileInfo{};
+
 struct HessianFileInfo
 {
     auto operator<=>(const HessianFileInfo&) const = default;
@@ -247,6 +254,7 @@ using FileInfo = std::variant<
     OptimizationFileInfo,
     TimingsFileInfo,
     HessianFileInfo,
-    HessianInfoFileInfo>;
+    HessianInfoFileInfo,
+    CvFileInfo>;
 
 #endif   // FILE__FILE_INFO_HPP

@@ -25,10 +25,9 @@
 #include <cstddef>
 
 #include "atom.hpp"
-#include "molecule.hpp"
-#include "noseHooverThermostat.hpp"
 #include "simulationBox.hpp"
-#include "thermostat.hpp"
+#include "thermostat/noseHooverThermostat.hpp"
+#include "thermostat/thermostat.hpp"
 
 namespace out
 {

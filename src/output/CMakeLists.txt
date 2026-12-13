@@ -31,6 +31,7 @@ add_library(output
 
     timingsOutput.cpp
     unitAwareOutput.cpp
+    cvOutput.cpp
 )
 
 target_include_directories(output
@@ -48,6 +49,7 @@ target_link_libraries(output
     optimization
     settings
     thermostat
+    cvs
 )
 
 target_precompile_headers(output REUSE_FROM pq_pch)

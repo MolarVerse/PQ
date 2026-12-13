@@ -24,6 +24,7 @@ set(source_files
     testAseTrajOutput.cpp
     testAtomicNumber.cpp
     testUlmWriter.cpp
+    testCvOutput.cpp
 )
 
 # Per-test extra include dirs and libs (defaults to empty for the legacy tests).
@@ -89,6 +90,13 @@ set(testFrame_extra_includes
 set(testFrame_extra_libs
     box
     thermostat
+)
+
+set(testCvOutput_extra_includes
+    ${PROJECT_SOURCE_DIR}/tests/include/cvs
+)
+set(testCvOutput_extra_libs
+    cvs
 )
 
 foreach(source_file ${source_files})
