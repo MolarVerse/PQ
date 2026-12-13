@@ -39,6 +39,12 @@ EXTRA_OUTPUTS = ("rst", "box", "stress", "vir", "mom")
 TABLE_RTOL = 2e-5
 RESTART_RTOL = 1e-5
 
+# A virial that is 0 (QM programs without a stress tensor) is written as noise of
+# about 1e-14; the virials of the tests are 50 and more, the stresses 1e-5 and
+# more (the virial divided by the volume)
+VIRIAL_ATOL = 1e-8           # kcal/mol
+STRESS_ATOL = 1e-12          # kcal/mol/Angstrom^3
+
 # The total momentum is 0 apart from rounding noise (amu Angstrom/fs)
 MOMENTUM_ATOL = 1e-8
 BOX_ATOL = 1e-6              # Angstrom and degree
@@ -47,8 +53,8 @@ RESTART_BOX_ATOL = 1e-4      # older restart files have six digits only
 # extension -> (start, stop, rtol, atol) of the groups after the step number
 TABLE_GROUPS = {
     "box": ((0, 3, 0.0, BOX_ATOL), (3, 6, 0.0, BOX_ATOL)),
-    "stress": ((0, 9, TABLE_RTOL, 0.0),),
-    "vir": ((0, 9, TABLE_RTOL, 0.0),),
+    "stress": ((0, 9, TABLE_RTOL, STRESS_ATOL),),
+    "vir": ((0, 9, TABLE_RTOL, VIRIAL_ATOL),),
     # the linear momentum and its norm, the angular momentum and its norm
     "mom": ((0, 4, TABLE_RTOL, MOMENTUM_ATOL),
             (4, 8, TABLE_RTOL, MOMENTUM_ATOL)),

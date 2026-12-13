@@ -59,6 +59,13 @@ class OutputComparisonTest(unittest.TestCase):
         self.assertIsNotNone(self.compare(
             "stress", zero.replace("0.0", "1e-9", 1), zero))
 
+    def test_the_noise_of_a_zero_virial_is_ignored(self):
+        noise = "2 " + " ".join(["-5.14574e-14"] * 9) + "\n"
+        other = noise.replace("-5.14574e-14", "-2.90111e-14", 3)
+        self.assertIsNone(self.compare("vir", other, noise))
+        self.assertIsNotNone(self.compare(
+            "vir", noise.replace("-5.14574e-14", "1e-6", 1), noise))
+
     def test_the_noise_of_the_total_momentum_is_ignored(self):
         self.assertIsNone(self.compare(
             "mom", MOMENTUM.replace("-2e-13", "3e-12"), MOMENTUM))
