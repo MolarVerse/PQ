@@ -9,6 +9,7 @@ add_library(cvs
     cv/cvUtils.cpp
     bias/biasSpec.cpp
     cv/cvSpec.cpp
+    bias/biasManager.cpp
 )
 
 target_include_directories(cvs

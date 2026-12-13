@@ -4,6 +4,7 @@ set(source_files
     testDihedralCV.cpp
     testHarmonicBias.cpp
     testBiasFactory.cpp
+    testBiasManager.cpp
     testCVSpec.cpp
 )
 
