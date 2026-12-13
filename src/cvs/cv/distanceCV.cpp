@@ -34,6 +34,7 @@ namespace cv
      *
      * @param atom1
      * @param atom2
+     * @param label the label identifying this collective variable
      */
     DistanceCV::DistanceCV(
         molsys::Atom *atom1,

@@ -39,6 +39,7 @@ namespace cv
      * @param atom2
      * @param atom3
      * @param atom4
+     * @param label the label identifying this collective variable
      */
     DihedralCV::DihedralCV(
         molsys::Atom *atom1,

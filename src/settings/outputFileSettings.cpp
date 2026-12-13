@@ -90,7 +90,8 @@ void OutputFileSettings::_register(const FileInfo& fileInfo)
  *        names; afterwards it checks that no file this run writes exists
  *        already, unless overwriting is enabled
  *
- * @param jobType job type of the run, decides which files are written
+ * @param generalSettings the general settings of the current run, used to
+ * determine which files are required
  * @param optimizeBeforeHessian whether a hessian run optimizes first
  *
  * @throw exc::InputFileException if a required file exists and output files
@@ -211,7 +212,8 @@ std::vector<FileInfo> OutputFileSettings::_getRequiredFiles(
 /**
  * @brief checks that the files of the run do not exist yet
  *
- * @param jobType
+ * @param generalSettings the general settings of the current run, used to
+ * determine which files are required
  * @param optimizeBeforeHessian
  *
  * @throw exc::InputFileException if a required file exists and output files
