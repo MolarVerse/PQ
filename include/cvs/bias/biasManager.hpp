@@ -28,6 +28,7 @@
 #include <vector>
 
 #include "cvs/bias/bias.hpp"
+#include "cvs/cv/cvRegistry.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
@@ -43,13 +44,12 @@ namespace cv
     /**
      * @brief Manages the application of biases to collective variables.
      *
-     * @details owns the registry of all collective variables of a run and the
-     * list of bias entries. A CV entry holds the label and the most recent
-     * value of a CV, a bias entry holds a bias and its most recent energy.
-     * apply() refreshes the values of all CVs, applies all biases and returns
-     * the total energy contribution. The entries are kept in a deterministic
-     * order (CVs sorted by label, biases in the order of their specs), so
-     * that output columns are stable.
+     * @details owns the registry of all collective variables of a run (the
+     * biases only observe them) and the list of bias entries. A bias entry
+     * holds a bias, its most recent energy and the value of its collective
+     * variable the energy was computed from. apply() applies all biases and
+     * returns the total energy contribution. The entries are kept in the
+     * order of the bias specs, so that output columns are stable.
      */
     class BiasManager
     {
@@ -58,21 +58,21 @@ namespace cv
         {
             std::unique_ptr<Bias> bias;
             EnergyPerMol          energy;
+            AnyCVValueType        cvValue;
         };
 
        private:
+        CVRegistry             _cvRegistry;
         std::vector<BiasEntry> _biasEntries;
 
        public:
-        BiasManager() = default;
+        explicit BiasManager(CVRegistry cvRegistry);
 
         EnergyPerMol apply(const molsys::SimulationBox &simulationBox);
         void         addBiasEntry(std::unique_ptr<Bias> bias);
 
         CONST_GETTER(_biasEntries);
-
-       private:
-        void _updateCVValues(const molsys::SimulationBox &simulationBox);
+        CONST_GETTER(_cvRegistry);
     };
 }   // namespace cv
 

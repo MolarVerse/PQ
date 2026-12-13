@@ -29,6 +29,17 @@
 
 namespace cv
 {
+
+    /**
+     * @brief Constructs a BiasManager with the given CV registry.
+     *
+     * @param cvRegistry The registry of collective variables to be managed.
+     */
+    BiasManager::BiasManager(CVRegistry cvRegistry)
+        : _cvRegistry(std::move(cvRegistry))
+    {
+    }
+
     /**
      * @brief Adds a new bias entry to the manager.
      *
@@ -41,7 +52,9 @@ namespace cv
     void BiasManager::addBiasEntry(std::unique_ptr<Bias> bias)
     {
         _biasEntries.push_back(
-            {.bias = std::move(bias), .energy = EnergyPerMol::zero()}
+            {.bias    = std::move(bias),
+             .energy  = EnergyPerMol::zero(),
+             .cvValue = AnyCVValueType{Distance::zero()}}
         );
     }
 
@@ -49,10 +62,10 @@ namespace cv
      * @brief Applies all biases to the collective variables and returns the
      * total energy.
      *
-     * This function first refreshes the values of all collective variables,
-     * then iterates over all registered bias entries, applies each bias to
-     * the given simulation box, stores the individual bias energies, and
-     * accumulates the total energy contribution.
+     * This function iterates over all registered bias entries, applies each
+     * bias to the given simulation box, stores the individual bias energies
+     * together with the CV values they were computed from, and accumulates
+     * the total energy contribution.
      *
      * @param simulationBox The simulation box containing the system state.
      * @return The total energy contribution from all biases.
@@ -63,8 +76,10 @@ namespace cv
 
         for (auto &entry : _biasEntries)
         {
-            entry.energy  = entry.bias->apply(simulationBox);
-            totalEnergy  += entry.energy;
+            const auto result  = entry.bias->evaluate(simulationBox);
+            entry.energy       = result.energy;
+            entry.cvValue      = result.cvValue;
+            totalEnergy       += entry.energy;
         }
         return totalEnergy;
     }

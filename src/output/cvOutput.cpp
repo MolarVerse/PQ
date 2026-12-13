@@ -24,12 +24,52 @@
 
 #include <format>
 #include <iterator>
+#include <mstd/error.hpp>
+#include <type_traits>
+#include <variant>
 
 #include "cvs/bias/biasManager.hpp"
 #include "units/units.hpp"
 
 namespace out
 {
+    namespace
+    {
+        /**
+         * @brief numerical value of a CV in the output unit (Angstrom for
+         * distances, degrees for angles)
+         *
+         * @note there is no flexible output unit handling for CV values yet
+         */
+        double cvValueInOutputUnit(const cv::AnyCVValueType &value)
+        {
+            return std::visit(
+                [](const auto &quantity)
+                {
+                    if constexpr (std::is_same_v<
+                                      std::decay_t<decltype(quantity)>,
+                                      Angle>)
+                    {
+                        return quantity.numerical_value_in(deg);
+                    }
+                    else if constexpr (std::is_same_v<
+                                           std::decay_t<decltype(quantity)>,
+                                           Distance>)
+                    {
+                        return quantity.numerical_value_in(angstrom);
+                    }
+                    else
+                    {
+                        static_assert(
+                            mstd::always_false<decltype(quantity)>{},
+                            "Unsupported CV value type"
+                        );
+                    }
+                },
+                value
+            );
+        }
+    }   // namespace
 
     /**
      * @brief writes the header of the file
@@ -101,7 +141,7 @@ namespace out
             std::format_to(
                 out,
                 "{:20.12f}",
-                biasEntry.bias->getRawCVValue(_get_unitSettings())
+                cvValueInOutputUnit(biasEntry.cvValue)
             );
         }
 

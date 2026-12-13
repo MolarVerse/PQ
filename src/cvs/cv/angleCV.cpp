@@ -33,7 +33,7 @@ namespace cv
 {
 
     /**
-     * @brief Construct a new Angle CV:: Angle CV object
+     * @brief Construct a new AngleCV object
      *
      * @param vertexAtom the central atom forming the angle
      * @param atom2 the first neighboring atom

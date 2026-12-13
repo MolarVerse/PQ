@@ -23,7 +23,6 @@
 #include "cvs/bias/harmonicBias.hpp"
 
 #include <format>
-#include <mstd/error.hpp>
 #include <string>
 #include <type_traits>
 
@@ -52,18 +51,23 @@ namespace cv
      * Apply the harmonic bias to the simulation box.
      *
      * @param simulationBox The simulation box containing the system.
-     * @return The energy contribution from the harmonic bias.
+     * @return The energy contribution from the harmonic bias and the value of
+     * the collective variable it was computed from.
      */
     template <typename Q>
-    EnergyPerMol HarmonicBias<Q>::apply(
+    BiasResult HarmonicBias<Q>::evaluate(
         const molsys::SimulationBox& simulationBox
     )
     {
-        _currentValue = _cv->difference(_cv->calculate(simulationBox), _target);
+        const auto value = _cv->calculate(simulationBox);
+        const auto delta = _cv->difference(value, _target);
 
-        _cv->applyBiasForce(simulationBox, _forceConstant * _currentValue);
+        _cv->applyBiasForce(simulationBox, _forceConstant * delta);
 
-        return 0.5 * _forceConstant * _currentValue * _currentValue;
+        return {
+            .energy  = 0.5 * _forceConstant * delta * delta,
+            .cvValue = AnyCVValueType{value}
+        };
     }
 
     /**
@@ -111,33 +115,6 @@ namespace cv
             target,
             forceConstant
         );
-    }
-
-    /**
-     * Get the raw value of the collective variable associated with this bias.
-     *
-     * @param settings The unit settings to use for the conversion.
-     * @return The raw value of the collective variable in the specified units.
-     *
-     * @note The returned value is not yet converted to the output units as
-     * there is no output unit definition for cv values available
-     */
-    template <typename Q>
-    double HarmonicBias<
-        Q>::getRawCVValue(const UnitSettings& /*settings*/) const
-    {
-        if constexpr (std::is_same_v<Q, Angle>)
-        {
-            return _currentValue.numerical_value_in(deg);
-        }
-        else if constexpr (std::is_same_v<Q, Pos>)
-        {
-            return _currentValue.numerical_value_in(angstrom);
-        }
-        else
-        {
-            static_assert(mstd::always_false<Q>{}, "Unsupported CV unit type");
-        }
     }
 
     template class HarmonicBias<Pos>;

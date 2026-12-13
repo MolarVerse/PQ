@@ -25,6 +25,7 @@
 #include <filesystem>
 #include <fstream>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "cvOutput.hpp"
@@ -68,8 +69,8 @@ std::vector<std::string> TestCvOutput::_readLines()
 }
 
 /**
- * @brief header with one comment line per bias, a column line with all CVs,
- * the bias columns and the total, followed by one line per call
+ * @brief header with one comment line per bias, a column line with the CVs of
+ * the biases, the bias columns and the total, followed by one line per call
  */
 TEST_F(TestCvOutput, writeHeaderAndLines)
 {
@@ -93,11 +94,11 @@ TEST_F(TestCvOutput, writeHeaderAndLines)
         },
     };
 
-    cv::BiasManager manager;
     auto            registry = cv::makeCVs(cvSpecs, _simulationBox);
+    cv::BiasManager manager{std::move(registry)};
     for (const auto &biasSpec : biasSpecs)
     {
-        manager.addBiasEntry(makeBias(biasSpec, registry));
+        manager.addBiasEntry(makeBias(biasSpec, manager.get_cvRegistry()));
     }
     static_cast<void>(manager.apply(_simulationBox));
 
@@ -111,19 +112,18 @@ TEST_F(TestCvOutput, writeHeaderAndLines)
     ASSERT_EQ(lines.size(), 4);
 
     EXPECT_EQ(lines[0], "# bias harmonic cv=d1 target=2.000000 k=10.000000");
-    EXPECT_EQ(lines[1], "# step\ttime\ta1\td1\tbias_d1\tbias_total");
+    EXPECT_EQ(lines[1], "# step\ttime\td1\tbias_d1\tbias_total");
 
-    // a1: vertex is atom 1 at (3, 0, 0), arms to (0, 0, 0) and (3, 4, 0) -> 90
-    // deg
+    // a1 carries no bias and is therefore not written
     EXPECT_EQ(
         lines[2],
-        "         0     0.00000     90.000000000000"
-        "      3.000000000000      5.000000000000      5.000000000000"
+        "         0     0.00000      3.000000000000"
+        "      5.000000000000      5.000000000000"
     );
     EXPECT_EQ(
         lines[3],
-        "        10    10.00000     90.000000000000"
-        "      3.000000000000      5.000000000000      5.000000000000"
+        "        10    10.00000      3.000000000000"
+        "      5.000000000000      5.000000000000"
     );
 }
 
@@ -132,7 +132,8 @@ TEST_F(TestCvOutput, writeHeaderAndLines)
  */
 TEST_F(TestCvOutput, writeWithoutBiases)
 {
-    cv::BiasManager manager;
+    cv::CVRegistry  registry;
+    cv::BiasManager manager{std::move(registry)};
 
     UnitSettings  unitSettings;
     out::CvOutput output(_fileName, unitSettings);

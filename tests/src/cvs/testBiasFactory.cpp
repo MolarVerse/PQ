@@ -118,7 +118,7 @@ TEST_F(TestBiasFactory, makeCVOfADistance)
     );
 
     ASSERT_TRUE(std::holds_alternative<cv::CVPtr<Distance>>(anyCV));
-    const auto &distanceCV = *std::get<cv::CVPtr<Distance>>(anyCV);
+    auto &distanceCV = *std::get<cv::CVPtr<Distance>>(anyCV);
 
     EXPECT_EQ(
         distanceCV.describe(),
@@ -461,8 +461,7 @@ TEST_F(TestBiasFactory, makeBiasOnAnAngleAndOnADihedral)
 
     // the angle at C2 (C1 and C3 as arms) is 90 + atan(1.4 / 0.5) - 90
     // degrees; the energy has to be the one of the CV value
-    const auto &angleCV =
-        *std::get<cv::CVPtr<Angle>>(registry.at(CVLabel("bend")));
+    auto &angleCV = *std::get<cv::CVPtr<Angle>>(registry.at(CVLabel("bend")));
     const auto angleValue =
         angleCV.calculate(_simulationBox).numerical_value_in(rad);
     EXPECT_NEAR(
@@ -471,7 +470,7 @@ TEST_F(TestBiasFactory, makeBiasOnAnAngleAndOnADihedral)
         1e-12
     );
 
-    const auto &dihedralCV =
+    auto &dihedralCV =
         *std::get<cv::CVPtr<Angle>>(registry.at(CVLabel("torsion")));
     const auto dihedralValue =
         dihedralCV.calculate(_simulationBox).numerical_value_in(rad);

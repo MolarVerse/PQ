@@ -25,6 +25,7 @@
 
 #include <string>
 
+#include "cvs/cv/cvRegistry.hpp"
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 
@@ -33,16 +34,26 @@ namespace molsys
     class SimulationBox;
 }   // namespace molsys
 
-class UnitSettings;
-
 namespace cv
 {
+    /**
+     * @brief result of a single evaluation of a bias
+     *
+     * @details the value of the collective variable is the one the energy and
+     * the forces of this evaluation were computed from
+     */
+    struct BiasResult
+    {
+        EnergyPerMol   energy;
+        AnyCVValueType cvValue;
+    };
+
     /**
      * Abstract base class for bias potentials applied to a simulation box.
      *
      * This class defines the interface for bias potentials, which contribute
      * to the energy of the system and may apply forces to the simulation box.
-     * Derived classes must implement the apply() method.
+     * Derived classes must implement the evaluate() method.
      */
     class Bias
     {
@@ -53,12 +64,25 @@ namespace cv
          * @brief Apply the bias to the given simulation box
          *
          * @param simulationBox The simulation box to which the bias is applied
+         * @return BiasResult The energy contribution from the bias and the
+         * value of the collective variable it was computed from
+         */
+        [[nodiscard]]
+        virtual BiasResult evaluate(
+            const molsys::SimulationBox& simulationBox
+        ) = 0;
+
+        /**
+         * @brief Apply the bias and return only its energy
+         *
+         * @param simulationBox The simulation box to which the bias is applied
          * @return EnergyPerMol The energy contribution from the bias
          */
         [[nodiscard]]
-        virtual EnergyPerMol apply(
-            const molsys::SimulationBox& simulationBox
-        ) = 0;
+        EnergyPerMol apply(const molsys::SimulationBox& simulationBox)
+        {
+            return evaluate(simulationBox).energy;
+        }
 
         /**
          * @brief Get the label of the collective variable associated with this
@@ -77,17 +101,6 @@ namespace cv
          */
         [[nodiscard]]
         virtual std::string describe() const = 0;
-
-        /**
-         * @brief Get the raw value of the collective variable associated with
-         * this bias
-         *
-         * @param settings The unit settings to use for the conversion
-         * @return double The raw value of the collective variable in the
-         * specified units
-         */
-        [[nodiscard]]
-        virtual double getRawCVValue(const UnitSettings& settings) const = 0;
     };
 }   // namespace cv
 

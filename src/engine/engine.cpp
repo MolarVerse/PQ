@@ -70,7 +70,6 @@ namespace engine
           )},
           _forceField{std::make_shared<ff::ForceField>(settings.hybridSettings
           )},
-          _biasManager{std::make_unique<cv::BiasManager>()},
           _settings{settings},
           _impl{std::make_unique<Impl>()}
     {

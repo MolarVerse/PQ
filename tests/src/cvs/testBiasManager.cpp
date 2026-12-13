@@ -23,6 +23,8 @@
 #include <gtest/gtest.h>
 
 #include <cmath>
+#include <utility>
+#include <variant>
 #include <vector>
 
 #include "cvs/bias/biasFactory.hpp"
@@ -40,7 +42,7 @@ class TestBiasManager : public TestCV
    protected:
     void SetUp() override;
 
-    void _makeManager(cv::BiasManager &manager) const;
+    std::unique_ptr<cv::BiasManager> _makeManager() const;
 };
 
 void TestBiasManager::SetUp()
@@ -51,7 +53,7 @@ void TestBiasManager::SetUp()
     _addAtom({3.0, 4.0, 0.0});
 }
 
-void TestBiasManager::_makeManager(cv::BiasManager &manager) const
+std::unique_ptr<cv::BiasManager> TestBiasManager::_makeManager() const
 {
     const std::vector<cv::CVSpec> cvSpecs = {
         {.label       = CVLabel{"d2"},
@@ -73,10 +75,14 @@ void TestBiasManager::_makeManager(cv::BiasManager &manager) const
     };
 
     auto cvRegistry = cv::makeCVs(cvSpecs, _simulationBox);
+    auto manager    = std::make_unique<cv::BiasManager>(std::move(cvRegistry));
     for (const auto &biasSpec : biasSpecs)
     {
-        manager.addBiasEntry(cv::makeBias(biasSpec, cvRegistry));
+        manager->addBiasEntry(
+            cv::makeBias(biasSpec, manager->get_cvRegistry())
+        );
     }
+    return manager;
 }
 
 /**
@@ -85,37 +91,40 @@ void TestBiasManager::_makeManager(cv::BiasManager &manager) const
  */
 TEST_F(TestBiasManager, entriesAreOrdered)
 {
-    cv::BiasManager manager;
-    _makeManager(manager);
+    auto manager = _makeManager();
 
-    ASSERT_EQ(manager.get_biasEntries().size(), 1);
-    EXPECT_EQ(manager.get_biasEntries()[0].bias->getCVLabel(), CVLabel{"d1"});
+    ASSERT_EQ(manager->get_biasEntries().size(), 1);
+    EXPECT_EQ(manager->get_biasEntries()[0].bias->getCVLabel(), CVLabel{"d1"});
 }
 
 /**
- * @brief apply() refreshes the CV values and stores the bias energy of the
+ * @brief apply() stores the CV value and the bias energy of the
  * current step instead of accumulating it
  */
 TEST_F(TestBiasManager, applyUpdatesValuesAndEnergies)
 {
-    cv::BiasManager manager;
-    _makeManager(manager);
+    auto manager = _makeManager();
 
     // d1 = 3 A, target 2 A, k = 10 -> 0.5 * 10 * 1^2 = 5 kcal/mol
-    const auto total = manager.apply(_simulationBox);
+    const auto total = manager->apply(_simulationBox);
 
     EXPECT_NEAR(total.numerical_value_in(kcal_per_mol), 5.0, 1.0e-12);
     EXPECT_NEAR(
-        manager.get_biasEntries()[0].energy.numerical_value_in(kcal_per_mol),
+        manager->get_biasEntries()[0].energy.numerical_value_in(kcal_per_mol),
         5.0,
         1.0e-12
     );
 
+    // the entry stores the CV value (not the deviation from the target)
+    const auto &cvValue =
+        std::get<Distance>(manager->get_biasEntries()[0].cvValue);
+    EXPECT_NEAR(cvValue.numerical_value_in(angstrom), 3.0, 1.0e-12);
+
     // a second call must not accumulate the energy
-    const auto again = manager.apply(_simulationBox);
+    const auto again = manager->apply(_simulationBox);
     EXPECT_NEAR(again.numerical_value_in(kcal_per_mol), 5.0, 1.0e-12);
     EXPECT_NEAR(
-        manager.get_biasEntries()[0].energy.numerical_value_in(kcal_per_mol),
+        manager->get_biasEntries()[0].energy.numerical_value_in(kcal_per_mol),
         5.0,
         1.0e-12
     );

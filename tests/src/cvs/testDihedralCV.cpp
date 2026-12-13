@@ -111,14 +111,14 @@ class TestDihedralCV : public TestCV
     cv::DihedralCV _makeCV() const;
 
     static double _value(
-        const cv::DihedralCV        &dihedralCV,
+        cv::DihedralCV              &dihedralCV,
         const molsys::SimulationBox &simulationBox
     );
 
     static double _differenceInRad(
-        const cv::DihedralCV &dihedralCV,
-        double                valueA,
-        double                valueB
+        cv::DihedralCV &dihedralCV,
+        double          valueA,
+        double          valueB
     );
 };
 
@@ -137,7 +137,7 @@ cv::DihedralCV TestDihedralCV::_makeCV() const
 }
 
 double TestDihedralCV::_value(
-    const cv::DihedralCV        &dihedralCV,
+    cv::DihedralCV              &dihedralCV,
     const molsys::SimulationBox &simulationBox
 )
 {
@@ -145,9 +145,9 @@ double TestDihedralCV::_value(
 }
 
 double TestDihedralCV::_differenceInRad(
-    const cv::DihedralCV &dihedralCV,
-    double                valueA,
-    double                valueB
+    cv::DihedralCV &dihedralCV,
+    double          valueA,
+    double          valueB
 )
 {
     return dihedralCV.difference(valueA * rad, valueB * rad)
@@ -166,7 +166,7 @@ TEST_F(TestDihedralCV, calculateOfARotation)
         const auto angleInRad = degrees * M_PI / 180.0;
 
         _place(rotatedAboutZ(angleInRad));
-        const auto dihedralCV = _makeCV();
+        auto dihedralCV = _makeCV();
 
         EXPECT_NEAR(_value(dihedralCV, _simulationBox), angleInRad, 1e-12)
             << degrees << " degrees";
@@ -180,7 +180,7 @@ TEST_F(TestDihedralCV, calculateOfTrans)
 {
     _place(rotatedAboutZ(M_PI));
 
-    const auto dihedralCV = _makeCV();
+    auto dihedralCV = _makeCV();
 
     EXPECT_NEAR(std::fabs(_value(dihedralCV, _simulationBox)), M_PI, 1e-12);
 }
@@ -205,7 +205,7 @@ TEST_F(TestDihedralCV, calculateEqualsTheIupacDihedral)
     for (const auto &geometry : geometries)
     {
         _place(geometry);
-        const auto dihedralCV = _makeCV();
+        auto dihedralCV = _makeCV();
 
         EXPECT_NEAR(
             _value(dihedralCV, _simulationBox),
@@ -231,7 +231,8 @@ TEST_F(TestDihedralCV, calculateUsesTheMinimumImage)
         position[2] += 5.0;
     }
     _place(geometry);
-    const auto reference = _value(_makeCV(), _simulationBox);
+    auto       dihedralCV = _makeCV();
+    const auto reference  = _value(dihedralCV, _simulationBox);
 
     EXPECT_NEAR(reference, M_PI / 3.0, 1e-12);
 
@@ -240,7 +241,7 @@ TEST_F(TestDihedralCV, calculateUsesTheMinimumImage)
     geometry[2][0] -= BOX_EDGE;
     _place(geometry);
 
-    EXPECT_NEAR(_value(_makeCV(), _simulationBox), reference, 1e-12);
+    EXPECT_NEAR(_value(dihedralCV, _simulationBox), reference, 1e-12);
 }
 
 /**
@@ -253,7 +254,7 @@ TEST_F(TestDihedralCV, calculateUsesTheMinimumImage)
 TEST_F(TestDihedralCV, difference)
 {
     _place(rotatedAboutZ(0.3));
-    const auto dihedralCV = _makeCV();
+    auto dihedralCV = _makeCV();
 
     EXPECT_NEAR(_differenceInRad(dihedralCV, 1.0, 0.25), 0.75, 1e-12);
     EXPECT_NEAR(_differenceInRad(dihedralCV, 0.25, 1.0), -0.75, 1e-12);
@@ -419,7 +420,7 @@ TEST_F(TestDihedralCV, applyBiasForceEqualsTheNumericalGradient)
     for (const auto &geometry : geometries)
     {
         _place(geometry);
-        const auto dihedralCV = _makeCV();
+        auto dihedralCV = _makeCV();
 
         dihedralCV.applyBiasForce(_simulationBox, slope * kcal_per_mol / rad);
 
