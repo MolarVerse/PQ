@@ -104,12 +104,13 @@ namespace out
         }
         _addBuffer(item, "charges", {_nAtoms});
 
-        const auto energy = frame.potentialEnergy / avogadro_constant;
-
         ulm::JsonObject calculator;
         calculator.addString("name", "pq");
         calculator.addObject("parameters", ulm::JsonObject{});
-        calculator.addNumber("energy", energy.numerical_value_in(eV));
+        calculator.addNumber(
+            "energy",
+            toUnit(frame.potentialEnergy, units.energy)
+        );
 
         _buffer.clear();
         for (const auto &atom : frame.atoms)

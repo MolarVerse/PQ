@@ -168,8 +168,8 @@ def _run(keywords="", cutoff=GLOBAL_CUTOFF, distance=5.0, section=None):
     header = next(line for line in lines if line.startswith("#STEP")).split()
     row = next(line for line in lines
                if line.strip() and not line.startswith("#")).split()
-    coulomb = float(row[header.index("E(COUL)[kcal/mol]")])
-    non_coulomb = float(row[header.index("E(NON-COUL)[kcal/mol]")])
+    coulomb = float(row[header.index("E(COUL)[kcal_mol-1]")])
+    non_coulomb = float(row[header.index("E(NON-COUL)[kcal_mol-1]")])
     force = [float(value) for value in
              pathlib.Path("pair.force").read_text().splitlines()[2].split()[1:4]]
 

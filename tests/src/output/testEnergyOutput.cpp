@@ -79,9 +79,10 @@ TEST_F(TestEnergyOutput, columnHeader)
     std::getline(file, line);
     EXPECT_EQ(
         line,
-        "#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] "
-        "E(KIN)[kcal/mol] E(INTRA)[kcal/mol] E(COUL)[kcal/mol] "
-        "E(NON-COUL)[kcal/mol] MOMENTUM[amuA/fs] LOOPTIME[s]"
+        "#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal_mol-1] "
+        "E(KIN)[kcal_mol-1] E(INTRA)[kcal_mol-1] E(COUL)[kcal_mol-1] "
+        "E(NON-COUL)[kcal_mol-1] MOMENTUM[g_mol-1_Angstrom_fs-1] "
+        "LOOPTIME[s]"
     );
 }
 
@@ -159,6 +160,7 @@ TEST_F(TestEnergyOutput, columnHeaderMatchesDataAndInfo)
     std::getline(enFile, data);
 
     ASSERT_TRUE(header.starts_with("#STEP[-] "));
+
     const auto tokens = splitWords(header.substr(1));
 
     EXPECT_EQ(tokens.size(), splitWords(data).size());

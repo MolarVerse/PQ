@@ -148,7 +148,7 @@ def test_mshake_water(test_with_data_dir):
 
     _check_rigidity(PREFIX)
 
-    check_pq_output(PREFIX, "mshake")
+    check_pq_output(PREFIX, "mshake", extra_outputs=())
 
 
 @pytest.mark.parametrize("example_dir", ["mshake/"], indirect=False)
