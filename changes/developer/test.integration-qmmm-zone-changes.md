@@ -1,0 +1,1 @@
+- Add QM/MM integration tests in which a water moves into the smoothing zone and in which `forced_core_list`, `forced_layer_list` and `forced_outer_list` override the zone given by the distance.

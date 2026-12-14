@@ -31,7 +31,6 @@
 #include <filesystem>
 #include <format>
 #include <string>
-#include <utility>
 #include <vector>
 
 #include "embeddedPython.hpp"
@@ -39,10 +38,10 @@
 #include "executablePath.hpp"
 #include "generalSettings.hpp"
 #include "globalTimer.hpp"
-#include "mace_foundation/evaluator.hpp"
 #include "physicalData.hpp"
 #include "qmSettings.hpp"
 #include "simulationBox.hpp"
+#include "symmetrixEvaluator.hpp"
 #include "units/units.hpp"
 
 namespace QM
@@ -72,27 +71,6 @@ namespace QM
         {
             _evaluator = _load(modelPath);
         }
-    }
-
-    /**
-     * @brief takes an already loaded evaluator (used by the tests)
-     *
-     * @param qmSettings The QM settings
-     * @param maceSettings The MACE settings
-     * @param generalSettings The general settings
-     * @param evaluator The Symmetrix evaluator
-     */
-    SymmetrixMaceRunner::SymmetrixMaceRunner(
-        const QMSettings          &qmSettings,
-        const MaceSettings        &maceSettings,
-        const GeneralSettings     &generalSettings,
-        std::unique_ptr<Evaluator> evaluator
-    )
-        : QMRunner(qmSettings),
-          _maceSettings(maceSettings),
-          _generalSettings(generalSettings),
-          _evaluator(std::move(evaluator))
-    {
     }
 
     SymmetrixMaceRunner::~SymmetrixMaceRunner() = default;
@@ -220,11 +198,11 @@ namespace QM
      * CUDA, else on the CPU
      *
      * @param modelFile The Symmetrix .json model
-     * @return std::unique_ptr<Evaluator>
+     * @return std::unique_ptr<symmetrix::Evaluator>
      *
      * @throw exc::QMRunnerException if Symmetrix cannot load the model
      */
-    std::unique_ptr<Evaluator> SymmetrixMaceRunner::_load(
+    std::unique_ptr<symmetrix::Evaluator> SymmetrixMaceRunner::_load(
         const std::string &modelFile
     ) const
     {

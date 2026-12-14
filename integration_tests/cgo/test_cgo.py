@@ -120,7 +120,8 @@ def test_cgo_temperature_ramp(test_with_data_dir):
     # check if stderr is empty
     assert stderr == b""
 
-    check_pq_output("cgo-mm-01", "cgo", "ref_data_temp_ramp")
+    check_pq_output("cgo-mm-01", "cgo", "ref_data_temp_ramp",
+                    extra_outputs=())
 
     # the ramp setup is reported in the log file: (998.15 - 200) / 4 updates
     with open("cgo-mm-01.log") as log:

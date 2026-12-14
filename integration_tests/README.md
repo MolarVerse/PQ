@@ -28,10 +28,16 @@ setting that leaves relevant variants open (the note says which); **no** = no in
   `dftbplus`, `xtb`, `pyscf==2.9.0`, `fennol`, `jax`, `ase` and `pqanalysis`.
 - Test data lives in `<name>.zip` next to the test directory (extracted once into `.zip_cache/`);
   each test copies it into `tmpdir/`, runs `PQ`, and asserts that `stderr` is empty.
-- `analysis.check_pq_output(prefix, folder, ref_folder="ref_data", force_atol=0.0)` compares with the reference:
+- `analysis.check_pq_output(prefix, folder, ref_folder="ref_data", force_atol=0.0, extra_outputs=EXTRA_OUTPUTS)`
+  compares with the reference:
   the **trajectory** (`.xyz`), **velocities** (`.vel`), **forces** (`.force`), **charges**
   (`.chrg`) with `isclose`, and the **energy file** (`.en`, all columns except the last two, which
   are the momentum and the loop time as far as I can tell) plus its column description.
+  It also compares the **restart** (`.rst`), **box** (`.box`), **stress** (`.stress`), **virial**
+  (`.vir`) and **momentum** (`.mom`) files (`outputs.py`, unit tested in
+  `scripts/tests/test_integration_outputs.py`); the tolerance is relative to the largest component
+  of the tensor or vector. A missing reference file is an error: reference directories that have
+  only the trajectories and the energy file are compared with `extra_outputs=()`.
   The reference files are named `ref_data*` inside each zip; a test variant uses its own
   `ref_data_<variant>` directory. Tests that use dftb+ pass `force_atol=DFTB_FORCE_ATOL`, an
   absolute tolerance for its noisy forces; all other tests compare forces with the relative one only.
@@ -60,6 +66,7 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `cgo` `test_cgo_temperature_ramp` | `run-01_temp_ramp.in` | `mm-md` | same | Berendsen thermostat with `start_temp`, `temp_ramp_steps`, `temp_ramp_frequency`; also checks the ramp lines of the log |
 | `cgo` `test_cgo_nose_hoover_ramp` | `run-01_nose_hoover.in` | `mm-md` | same | Nose-Hoover chain (length 3, `coupling_frequency = 3000`) with a ramp from 900 to 998.15 K; deterministic, compared with `ref_data_nose_hoover`; fails on NaN (a chain driven far from the system temperature, e.g. a ramp start of 600 K, blows up) |
 | `cgo` `test_cgo_stochastic_thermostat_follows_the_seed` (2 tests) | `run-01.in` with `velocity_rescaling` or `langevin` and `random_seed` | `mm-md` | same | no reference (stochastic): the same seed gives the same xyz/vel/force/energies bit for bit, another seed another run, and the thermostat changes the run compared with NVE |
+| `cgo` `test_cgo_stochastic_thermostat_reaches_the_target_temperature` (2 tests) | `run-01.in` with `velocity_rescaling` or `langevin`, `nstep = 200` | `mm-md` | same | no reference (statistical): strong coupling cools the system from 1000 K to 500 K, the average temperature of the second half of the run is within 5 % of the target |
 | `cgo` `test_cgo_berendsen_manostat_isotropy` (2 tests) | `run-01_NPT_anisotropic.in`, `run-01_NPT_xy.in` | `mm-md` | same | the NPT run with a manostat relaxation time of 0.1 ps and `isotropy = anisotropic` or `xy` (semi-isotropic); compared with `ref_data_NPT_anisotropic` / `ref_data_NPT_xy` (the box is in every frame header); fails on NaN |
 | `cgo` `test_cgo_anisotropic_manostat_keeps_a_fixed_axis` | the anisotropic NPT run with `fixed_axis = z` | `mm-md` | same | z stays at 27.44205774 in every frame, x moves by more than 1e-3, and without the fixed axis z moves (no reference) |
 | `cgo` `test_cgo_anisotropic_manostat_with_the_cell_list` (2 tests) | the anisotropic NPT run with `cell-list = on`, with the default and with `cell-number = 16` | `mm-md` | same | three different, differently moving box lengths; must equal the brute-force reference `ref_data_NPT_anisotropic` |
@@ -70,6 +77,9 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `chig` `test_chig` | `run-01.in` | `mm-md` | chignolin in water, 7382 atoms, 10 steps of 0.5 fs | `force-field = on` (bonds, angles, dihedrals, impropers, LJ from the parameter file, topology with 191 linker `*` entries), intra-nonbonded file, SHAKE/RATTLE, Wolf |
 | `chig` `test_chig_cell_list_equals_brute_force` (2 tests) | `run-01.in` with `rcoulomb = 10`, 5 steps, with and without `cell-list = on` (7 and 9 cells) | `mm-md` | same | force field, topology, intra non-bonded file, SHAKE and Wolf with the cell list; the runs must agree (no reference); the reference run's cutoff of 20 Å cannot be used because the cell list needs a box of at least twice the cutoff, the box is 40 to 43 Å |
 | `mshake` `test_mshake_water` | `run-01.in` | `mm-md` | 2000 TIP3P waters (6000 atoms), box 39.4 Å, 10 steps, Berendsen thermostat, `output_freq = 5` | `shake = mshake` with `mshake_file` (the `h2o_mm-mshake` example, with a deterministic thermostat); compared with `ref_data`, and independently every water keeps its O-H and H-H distances (2e-8 Å off) and has no relative velocity along a bond (3e-7 of its size) in every frame |
+| `mshake` `test_mshake_water_with_a_manostat` | `run-01.in` with `manostat = berendsen`, `p_relaxation = 0.01` | `mm-md` | same | the box changes between all written frames, and every water keeps its distances and has no relative velocity along a bond, with the tolerances of `test_mshake_water` (no reference) |
+| `water_models` `test_the_energies_and_forces_of_a_water_model` (52 tests) | `run.in`, start file written by the test | `mm-md` | 2 waters, box 24 Å, 1 step | all 10 models with the same intra and inter model and three mixed pairs, brute force and cell list, with and without the periodic boundary between the waters: the energies against the formulas, the forces against their numerical derivative (no reference) |
+| `water_models` `test_a_rigid_water_model_keeps_its_geometry` (6 tests) | same, 50 steps of 1 fs | `mm-md` | same | the rigid models started with wrong O-H bonds: every frame has the O-H and H-H distances of the model |
 | `dftbplus` | `run-01.in` | `qm-md` | 9 atoms, 100 Å box, 2 steps | external DFTB+ runner with the periodic-stress script and a custom `dftb_file` |
 | `dftbplus` `test_dftbplus_triclinic_box` | `run-01_triclinic.in` | `qm-md` | 9 atoms, triclinic box 9 x 10 x 11 Å with angles 75, 80, 70°, 2 steps | NVE; compared with `ref_data_triclinic`, and the lattice written for DFTB+ (`geom.gen`) must have exactly these lengths and angles; the box is small so that the periodic images interact |
 | `dftbplus` `test_dftbplus_triclinic_box_full_anisotropic_manostat` | `run-01_triclinic_npt.in` | `qm-md` | same, 6 steps | Berendsen thermostat + Berendsen manostat with `isotropy = full_anisotropic` (DFTB+ stress): all three angles and lengths change; compared with `ref_data_triclinic_npt` |
@@ -84,6 +94,8 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `mace` (2 inputs) | `run-01.in`, `run-02.in` | `qm-md` | 9 atoms, 2 steps | MACE-OFF and MACE-MP, small model. **Skipped in CI** (needs `torch`, `mace` and a CUDA device) |
 | `mace_ultrafast` (2 inputs) | the `mace` inputs with `mace_mode = ultrafast` | `qm-md` | 9 atoms, 2 steps | the same runs and reference on the CPU, `rtol = 1e-4` (Symmetrix splines); PQ converts the models with mace-torch. **Skipped in CI** (needs `mace`) |
 | `qm-mm/*` (8 tests) | `run-01.in` in 8 directories | `qmmm-md` | one K ion + 2000 waters (6001 atoms), box 39 Å, 2 steps | DFTB+ as QM program, Berendsen thermostat; the 8 = smoothing `hotspot`/`exact` x `brute_force`/`cell_list` x (`force-field = bonded` with topology \| `force-field = off` with a water model) |
+| `qm-mm` `test_qmmm_a_molecule_changes_its_zone` | the `exact`, `brute_force`, bonded input with `nstep = 8` | `qmmm-md` | same | a water moves from outside the layer radius into the smoothing zone (the number of smoothing molecules goes from 2 to 3; no reference) |
+| `qm-mm` `test_qmmm_forced_lists_override_the_distance` | the same input with `core_radius = 3.0`, 1 step | `qmmm-md` | same | `forced_core_list` and `forced_layer_list` with a water outside the layer radius add 3 atoms to the number of QM atoms, `forced_outer_list` with a water inside the core radius removes 3 (no reference) |
 | `oh_mm_hessian` (4 tests) | `run-01.in`, `run-02-no-opt.in` | `mm-hessian` | 2 atoms | optimisation then Hessian, Hessian alone, with and without `max-learning-rate`, and the error for a minimum learning rate not below the maximum |
 | `oh_mm_hessian` `test_start_file_without_atoms` (13 tests) | `mm-md`, `mm-md` with the Nose-Hoover chain, `mm-opt` and `mm-hessian` with a start file that has a box only, is empty or has only a comment | `mm-md`, `mm-opt`, `mm-hessian` | no atoms | PQ exits with status 1 and `Start file "..." contains no atoms` (issue #1238; before: zeros, a segmentation fault in `mm-opt`, NaN in the restart file with the Nose-Hoover chain); and the example start file is still accepted |
 | `mm_without_python` | `examples/h2o_mm/run-01.in`, 5 steps | `mm-md` | water | `PATH` without any Python: an MM run must not start the embedded Python, stderr stays empty (#1264) |
@@ -103,10 +115,10 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `optimizer` `test_adam` | `optimizer = adam`, `initial-learning-rate = 0.01`, `nstep = 40` | `mm-opt` | same | 23 updates of Adam (beta 0.9 and 0.999, epsilon 1e-8, first step 1) equal the Python model; the first update moves every coordinate by the learning rate |
 | `optimizer` `test_an_optimisation_that_does_not_converge_fails_with_the_epochs` | `nstep = 3`, a threshold that is not reached | `mm-opt` | same | exit status 1 and "Optimizer did not converge after 3 epochs" |
 
-Each water model appears in exactly one QM/MM test, so it is always combined with one particular
+In the `qm-mm` tests each of four water models appears in exactly one test, so it is always combined with one particular
 smoothing method and neighbour search: `spc_fw` (exact, brute force), `spc-mtr` (exact, cell
-list), `tip3p` (hotspot, brute force), `spc_e` (hotspot, cell list). In every test intra- and
-intermolecular model are the same.
+list), `tip3p` (hotspot, brute force), `spc_e` (hotspot, cell list). In every
+`qm-mm` test intra- and intermolecular model are the same.
 
 ## Coverage by feature
 
@@ -116,7 +128,7 @@ intermolecular model are the same.
 |---|---|
 | `mm-md` | yes (`cgo`, `chig`) |
 | `qm-md` | yes, DFTB+, ASE DFTB+, ASE xTB, PySCF, FeNNol (MACE skipped) |
-| `qmmm-md` | partly: DFTB+ only, 2 steps, no zone changes (see coupling section) |
+| `qmmm-md` | partly: DFTB+ only, at most 8 steps, one zone change (see coupling section) |
 | `mm-opt` | yes for a harmonic bond (`optimizer`: steepest descent and Adam against a Python model, 7 to 23 updates). Not: more than 2 atoms, other force field terms, periodic images. Elsewhere: unit (`tests/src/opt`) |
 | `mm-hessian` | yes for a harmonic bond (`hessian_bond`: values against the analytic Hessian), an angle, a dihedral, an improper dihedral and a Lennard-Jones plus Coulomb pair (`hessian_terms`: values against finite differences of the energy formula); `oh_mm_hessian` only checks the shape (its two atoms do not interact, the Hessian is the zero matrix). Not: periodic images, several terms at once, more than 4 atoms |
 | `qm-rpmd` (ring polymer) | no. Elsewhere: regression (`qm-rpmd-mpi-smoke`, MPI build, one smoke step), example |
@@ -128,7 +140,7 @@ intermolecular model are the same.
 | Velocity Verlet (the only integrator) | yes |
 | Thermostat Berendsen | yes (`cgo` NPT/ramp, all `qm-mm`) |
 | Thermostat Nose-Hoover chain | yes (`cgo`, with a ramp, against a reference; also the restart test) |
-| Thermostat velocity rescaling, Langevin | partly: reproducibility with `random_seed` and an effect on the run, no reference values and no check that the temperature is reached (see stochastic features). Elsewhere: unit, perf benchmarks |
+| Thermostat velocity rescaling, Langevin | yes: reproducibility with `random_seed` and an effect on the run (no reference values, as for any stochastic feature), plus a statistical check that both cool the system from 1000 K to the target of 500 K (average within 5 %). Elsewhere: unit, perf benchmarks |
 | Temperature ramp (`start_temp`, `temp_ramp_steps`, `temp_ramp_frequency`) | yes, with Berendsen and with the Nose-Hoover chain (see coupling section for the others) |
 | `end_temp` as synonym of `temp` | no. Elsewhere: unit |
 | Manostat Berendsen, isotropic | yes (`cgo` NPT) |
@@ -156,15 +168,15 @@ intermolecular model are the same.
 | Intra-nonbonded file | yes (`chig`) |
 | Cell list | yes in NVE (`cgo`), with a Berendsen manostat that moves the box (`cgo`), with the water models and the hybrid code (`qm-mm`); with the force field, topology and SHAKE (`chig`, against brute force at a 10 Å cutoff) |
 | Brute force neighbours | yes |
-| Water models | partly: `spc_fw`, `spc-mtr`, `tip3p`, `spc_e`, only in QM/MM. No: `spc`, `qspc_fw`, `spc_dc`, `h2o_dc`, `opc3`, `tip3p_mtr`, and no pure-MM water run |
+| Water models | yes in MM (`water_models`): all 10 models against their formulas, three mixed intra/inter pairs. In QM/MM only `spc_fw`, `spc-mtr`, `tip3p`, `spc_e`. Not: the parameters against the publications (the tests use the same numbers as PQ), a bulk water run |
 
 ### Constraints
 
 | Feature | Status |
 |---|---|
 | SHAKE / RATTLE (topology `SHAKE` section) | yes (`chig`), with tolerances `1e-3` / `1e9` that are loose on purpose |
-| Rigid water through the water models (`shake-iter`, `rattle-iter`) | yes (`qm-mm` hotspot tests) |
-| M-SHAKE (`mshake_file`, `shake = mshake`) | yes (`mshake`: reference, bond lengths and bond velocities). Not: M-SHAKE with other molecules than TIP3P water, with a manostat or with the force field. Elsewhere: regression (SHAKE vs M-SHAKE give the same trajectory), unit, example |
+| Rigid water through the water models (`shake-iter`, `rattle-iter`) | yes (`water_models` for all six rigid models, `qm-mm` hotspot tests) |
+| M-SHAKE (`mshake_file`, `shake = mshake`) | yes (`mshake`: reference, bond lengths and bond velocities; with a Berendsen manostat the bond lengths and velocities only). Not: M-SHAKE with other molecules than TIP3P water or with the force field. Elsewhere: regression (SHAKE vs M-SHAKE give the same trajectory), unit, example |
 | Distance constraints (`DIST_CONSTRAINTS`) | yes (`distance_constraints`): flat-bottom restraints on one O-H pair, every written frame and both restraint energies against a model of the run (from outside either bound, constant and growing force constants), nothing happens between the bounds, off by default, invalid lines refused. Not: several constraints, constraints across molecules, with a thermostat or manostat, in QM-MD; in mm-opt they are refused |
 
 ### QM programs and hybrid QM/MM
@@ -179,8 +191,9 @@ intermolecular model are the same.
 | MACE | skipped in CI |
 | Turbomole | no (commercial, see below). Elsewhere: unit (command construction), example |
 | `qm_loop_time_limit` | no. Elsewhere: unit |
-| Hybrid zones `hotspot` / `exact` smoothing | partly: both, but `core_radius = 0`, 2 steps |
-| `forced_core_list`, `forced_layer_list`, `forced_outer_list`, `inner_region_center` | no. Elsewhere: unit |
+| Hybrid zones `hotspot` / `exact` smoothing | partly: both with references for 2 steps and `core_radius = 0`; a zone change and `core_radius = 3` with `exact` only, checked by the number of molecules and atoms, not by the forces |
+| `forced_core_list`, `forced_layer_list`, `forced_outer_list` | yes (`qm-mm`): one molecule each, against its distance, by the number of QM atoms. Elsewhere: unit |
+| `inner_region_center` | partly: the first atom only. Elsewhere: unit |
 | `qm_charges` (QM or MM charges), point-charge shells | partly: default only |
 | QM/MM with a QM program other than DFTB+ | no |
 
@@ -204,7 +217,8 @@ intermolecular model are the same.
 | Start file, moldescriptor, GUFF, topology, parameter, intra-nonbonded files | yes (by use) |
 | `output_freq` | yes (`cgo`): 1, 2, 3, 4, 7 against a run that writes every step (frames, rows and the interval averages of the energy and momentum files), and 0 (a dry run: only the log is written). A restart file is the state of the last step that was written |
 | Output files compared: `.xyz .vel .force .chrg .en` | yes |
-| Output files written but **not compared**: `.rst .box .stress .vir .mom .instant_en .info` (content), `.log`, `.timings`, `.ref` | see "What the checks cannot see" |
+| Output files compared: `.rst .box .stress .vir .mom` | partly: in all tests whose reference directory has them. Not: `cgo` with the temperature ramp, Nose-Hoover and the anisotropic and `xy` manostats, `mshake`, the triclinic `dftbplus` runs. The stress is 0 in MM and QM/MM runs and with PySCF, so only the DFTB+, xTB and FeNNol runs check its values |
+| Output files written but **not compared**: `.instant_en .info` (content), `.log`, `.timings`, `.ref` | see "What the checks cannot see" |
 | `overwrite_output`, `include_output_metadata`, `async_output`, custom file names | yes (`cgo`): a second run is refused and leaves the files as they are, `overwrite_output = on` replaces them; the metadata lines in the energy file and the frames; synchronous output gives the same files; renamed output files and the `default.*` names without `file_prefix`. Not: the ring polymer and the other output file keys |
 | Restart from a file that PQ wrote | yes, exactly (byte for byte): MM state, box and Nose-Hoover chain state (NVE, Berendsen NPT, Nose-Hoover chain on `cgo`). No: a restart in the middle of a temperature ramp, with the Langevin thermostat or with the cell list, and QM or QM/MM restarts |
 | Triclinic boxes | yes for QM-MD with DFTB+ (NVE, and a manostat with `full_anisotropic` that changes the angles, `anisotropic` that keeps them). A cubic start box with `full_anisotropic` becomes a box that can change its angles (QM-MD). MM-MD does not support triclinic boxes yet (issue #910); the refusal, also for `full_anisotropic`, is tested. No: ring polymer QM-MD, ASE and the other QM programs, the cell list and `fixed_axis` with a triclinic box |
@@ -246,13 +260,15 @@ a box of at least twice the cutoff).
 **QM x MM (does not carry over).** QM-only runs cover every QM program; MM-only runs cover the
 force field. A QM/MM run adds code that neither exercises: zone assignment and smoothing factors,
 activation/deactivation of molecules, point charges written for the QM program, the QM force
-redistribution, and removal of the net force. These are covered only by 8 runs of 2 steps with
-DFTB+, a core radius of 0 and no molecule changing its zone in two steps, so **zone changes are
-never exercised**. The other QM programs are never run in QM/MM.
+redistribution, and removal of the net force. The forces are covered only by 8 runs of 2 steps
+with DFTB+, a core radius of 0 and no molecule changing its zone. One more run has a water that moves
+into the smoothing zone, and others force molecules into a zone; they check the **number** of
+molecules and atoms in the zones, not the forces after a zone change. The other QM programs are never run in QM/MM.
 
-**Water model x smoothing x neighbour search (confounded).** Four of the eleven water models are
-covered, each in one fixed combination, and always with identical intra/inter model. A fault that
-depends on the pair (model, smoothing) or (intra model, inter model) would not show.
+**Water model x smoothing x neighbour search (confounded).** In QM/MM four of the ten water models
+are covered, each in one fixed combination, and always with identical intra/inter model. A fault
+that depends on the pair (model, smoothing) would not show. Pure MM (`water_models`) covers every
+model with both neighbour searches.
 
 **Force field x shake x long range (one combination).** `chig` is the only run with the force
 field and SHAKE together, and with Wolf (compared with a reference and, at a 10 Å cutoff, with the
@@ -275,9 +291,9 @@ non-bonded pair against finite differences of their energy formulas (`hessian_te
   history, ramp end, neighbour-list ageing, drift of constraints) is barely exercised, and
   anything that needs hundreds of steps (equilibration, conserved quantities, thermostat
   statistics) is not.
-- **Unchecked outputs.** Restart, box, stress, virial, momentum and instant-energy files and the
-  log/timings files are written but not compared, so an error only in one of them passes. The
-  `.rst` file is only checked indirectly, by the restart round trip.
+- **Unchecked outputs.** The instant-energy and info files and the log/timings files are written but
+  not compared, so an error only in one of them passes. The reference directories without `.rst`,
+  `.box`, `.stress`, `.vir` and `.mom` (see the output table) do not check these files.
 - **Tolerance.** `isclose` defaults hide differences below its tolerances, and the last two energy
   columns are skipped on purpose.
 - **Only the final state of a short run.** Intermediate frames are compared only when
@@ -301,8 +317,9 @@ non-bonded pair against finite differences of their energy formulas (`hessian_te
   number generator of the standard library, so it is fragile across toolchains. Better covered by
   *statistical* tests (average temperature within a tolerance over a longer run), which do not fit
   a 10-step reference test. What is covered: Langevin and velocity rescaling are run with a fixed
-  `random_seed` and must reproduce themselves exactly (and differ for another seed); the
-  statistical test is still missing.
+  `random_seed` and must reproduce themselves exactly (and differ for another seed), and a 200-step
+  statistical run checks their average temperature against the target. Still missing: the same for
+  the stochastic rescaling manostat (average pressure).
 - **Long-run physics** (RDF, diffusion, energy conservation over thousands of steps) and
   performance. These belong in a nightly job and in the perf gate, not here.
 - **Other platforms and build types** (Windows, macOS, Debug, static/LTO builds, Singularity
@@ -313,20 +330,15 @@ non-bonded pair against finite differences of their energy formulas (`hessian_te
 In rough order of value for the cost; each is a **new variant** of an existing cheap test (the
 `cgo` pattern below), so existing references stay untouched.
 
-1. **Statistical test of the Langevin and velocity-rescaling thermostats** (average temperature
-   within a tolerance over a longer run); the seed tests only prove reproducibility.
-2. The remaining isotropies and fixed axes (`xz`, `yz`, the other `fixed_axis` values,
-   `compressibility`), a triclinic box with the ring polymer or the ASE runner, and a statistical
-   test of the stochastic rescaling manostat (average pressure).
-3. **QM/MM that moves a molecule across a zone**: a start file with a molecule next to a boundary,
-   or more steps, plus a non-zero `core_radius` and a `forced_*_list`.
-4. M-SHAKE with other molecules than TIP3P water, with a manostat, or with the force field.
-5. **Water models** in a pure MM run, and the remaining models with different intra/inter pairs.
-6. **Comparison of the other outputs** (`.rst`, `.box`, `.stress`, `.vir`, `.mom`) in
-   `check_pq_output`, which costs nothing but reference size.
-7. The Hessian of several terms at once, of the Coulomb long-range variants (reaction field, Wolf)
+1. A statistical test of the stochastic rescaling manostat (average pressure), and a triclinic box
+   with the ring polymer or the ASE runner.
+2. QM/MM with a zone change: the forces after the change, `hotspot` smoothing, and a molecule that
+   leaves the QM region.
+3. M-SHAKE with other molecules than TIP3P water or with the force field.
+4. The remaining **water models** in QM/MM, and different intra/inter pairs there.
+5. The Hessian of several terms at once, of the Coulomb long-range variants (reaction field, Wolf)
    and of periodic images.
-8. The convergence strategies (`rigorous`, `loose`, `absolute`, `relative`) and the max force and energy thresholds, an optimisation of more than 2 atoms, and the written converged geometry (issue #1323: it is not written yet).
+6. The convergence strategies (`rigorous`, `loose`, `absolute`, `relative`) and the max force and energy thresholds, an optimisation of more than 2 atoms, and the written converged geometry (issue #1323: it is not written yet).
 
 ## Adding a test
 
@@ -336,6 +348,6 @@ write a `test_<name>_<feature>` that runs the input, asserts an empty `stderr`, 
 `check_pq_output("<prefix>", "<folder>", "ref_data_<feature>")`. Generate the reference with a
 Release build with `-DBUILD_WITH_NATIVE=Off` (as CI does), run it twice to check that the files
 are identical apart from the timing columns, and store only the files the comparison reads
-(`.xyz .vel .force .chrg .en .info`). Prove that the test can fail: change the feature in the
+(`.xyz .vel .force .chrg .en .info .rst .box .stress .vir .mom`). Prove that the test can fail: change the feature in the
 extracted input and see the test go red. Keep the system small; the CI budget for these tests is
 the time of the slowest Release job.
