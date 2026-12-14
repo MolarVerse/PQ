@@ -195,13 +195,22 @@ TEST_F(TestInputFileReader, testParseThermostat)
 
     _clearParser(parser);
 
+    lineElements = {"thermostat", "=", "nh-chain-mtk"};
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(
+        thermostatSettings.get_thermostatType(),
+        ThermostatType::NOSE_HOOVER_MTK
+    );
+
+    _clearParser(parser);
+
     lineElements = {"thermostat", "=", "notValid"};
     EXPECT_THROW_MSG(
         parseFunc(lineElements, 0),
         exc::InputFileException,
         "Invalid value \"notValid\" for key \"thermostat\" at line 0 in input "
         "file. Allowed values: none, berendsen, velocity_rescaling (rescale), "
-        "langevin, nose_hoover (nh_chain)"
+        "langevin, nose_hoover (nh_chain), nose_hoover_mtk (nh_chain_mtk)"
     );
 }
 

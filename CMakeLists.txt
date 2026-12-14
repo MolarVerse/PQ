@@ -248,6 +248,7 @@ endif()
 if(BUILD_WITH_ASE)
     include(ase)
     include(slakos)
+    include(symmetrix)
 endif()
 
 if(BUILD_WITH_TESTS)

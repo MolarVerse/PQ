@@ -25,8 +25,10 @@
 #include <cstddef>
 
 #include "atom.hpp"
+#include "enums/thermostat.hpp"
+#include "molecule.hpp"
 #include "simulationBox.hpp"
-#include "thermostat/noseHooverThermostat.hpp"
+#include "thermostat/noseHooverChainThermostat.hpp"
 #include "thermostat/thermostat.hpp"
 
 namespace out
@@ -79,11 +81,13 @@ namespace out
     )
         : Frame(simulationBox)
     {
-        if (thermostat.getThermostatType() != ThermostatType::NOSE_HOOVER)
+        if (!isNoseHooverType(thermostat.getThermostatType()))
             return;
 
         const auto &noseHoover =
-            dynamic_cast<const thermostat::NoseHooverThermostat &>(thermostat);
+            dynamic_cast<const thermostat::NoseHooverChainThermostat &>(
+                thermostat
+            );
 
         const auto chi  = noseHoover.getChi();
         const auto zeta = noseHoover.getZeta();

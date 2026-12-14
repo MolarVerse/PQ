@@ -1,0 +1,158 @@
+diff --git i/libsymmetrix/source/mace_foundation_cuda.hpp w/libsymmetrix/source/mace_foundation_cuda.hpp
+index b041264..7447785 100644
+--- i/libsymmetrix/source/mace_foundation_cuda.hpp
++++ w/libsymmetrix/source/mace_foundation_cuda.hpp
+@@ -1741,7 +1741,7 @@ void MACEFoundationCuda<Precision, mixed>::load(const std::string& filename, con
+         const int N = int(U.size())/(4*C);
+         auto table = [&](const char* key, int p) {
+             Matrix m;
+-            for (const auto& f : js.at(key)[p]) for (const auto& v : f) m.push_back(v.get<double>());
++            for (const auto& f : js.at(key)[p]) for (const auto& v : f) m.push_back(v.template get<double>());
+             return m;
+         };
+         std::vector<Precision> host_basis((long)T*T*K*4*NB, 0.f);
+@@ -1810,7 +1810,7 @@ void MACEFoundationCuda<Precision, mixed>::load(const std::string& filename, con
+     auto contraction = [&](const std::string& l, Buffer<Precision>& buf) {
+         std::vector<Precision> w;
+         for (const auto& a : js.at("M" + l + "_weights"))
+-            for (const auto& e : a) for (const auto& x : e) w.push_back(x.get<Precision>());
++            for (const auto& e : a) for (const auto& x : e) w.push_back(x.template get<Precision>());
+         buf.upload(w, 0);
+     };
+     contraction("0", M0_weights);
+diff --git i/libsymmetrix/source/mace_foundation_tables.hpp w/libsymmetrix/source/mace_foundation_tables.hpp
+index 07602e8..222fdb9 100644
+--- i/libsymmetrix/source/mace_foundation_tables.hpp
++++ w/libsymmetrix/source/mace_foundation_tables.hpp
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <tuple>
++#include <type_traits>
+ #include <utility>
+ 
+ namespace {
+@@ -506,11 +507,16 @@ template <class Sh> constexpr int next_term(int q) {
+     return -1;
+ }
+ 
+-using Presets = std::tuple<Shape<96, 0>, Shape<128, 0>, Shape<128, 1>, Shape<224, 2>, Shape<256, 1>,
++using Presets = std::tuple<Shape<96, 0>, Shape<128, 0>, Shape<128, 1>, Shape<128, 2>, Shape<192, 2>, Shape<224, 2>, Shape<256, 1>,
+                            Shape<128, 1, 512, true>>;
+-constexpr const char* preset_names = "96/0 (MACE-OFF small), 128/0 (small), 128/1 (medium), 224/2 (MACE-OFF large), "
++constexpr const char* preset_names = "96/0 (MACE-OFF small), 128/0 (small), 128/1 (medium), 128/2 (MACE-MP-0b2 large), 192/2 (MACE-ANI-CC), 224/2 (MACE-OFF large), "
+                                      "256/1 (MACE-MP-0 large), 128/1 with 512 node channels (MACE-MH-1)";
+ 
++template <class Sh, std::size_t I = 0> constexpr int preset_index() {
++    if constexpr (std::is_same_v<std::tuple_element_t<I, Presets>, Sh>) return I;
++    else return preset_index<Sh, I + 1>();
++}
++
+ template <class F> bool with_preset(int C, int L_max, int CN, F&& f) {
+     return std::apply([&](auto... s) {
+         return ((s.C == C and s.L_max == L_max and s.CN == CN and (f(s), true)) or ...);
+diff --git i/symmetrix/source/cpp/mace_foundation/bindings.cpp w/symmetrix/source/cpp/mace_foundation/bindings.cpp
+index c458cf8..65bbd47 100644
+--- i/symmetrix/source/cpp/mace_foundation/bindings.cpp
++++ w/symmetrix/source/cpp/mace_foundation/bindings.cpp
+@@ -1,5 +1,7 @@
++#ifndef SYMMETRIX_NO_PYTHON
+ #include <pybind11/numpy.h>
+ #include <pybind11/pybind11.h>
++#endif
+ #ifdef _OPENMP
+ #include <omp.h>
+ #else
+@@ -169,6 +171,7 @@ void neighbor_list(int n, const double* x, const double* cell, const bool* pbc,
+ 
+ }  // namespace mace_foundation
+ 
++#ifndef SYMMETRIX_NO_PYTHON
+ namespace py = pybind11;
+ 
+ template <class T> using Array = py::array_t<T, py::array::c_style | py::array::forcecast>;
+@@ -229,3 +232,4 @@ PYBIND11_MODULE(_mace_foundation, m)
+         return py::make_tuple(i, j, S);
+     });
+ }
++#endif
+diff --git i/symmetrix/source/cpp/mace_foundation/cpu.cpp w/symmetrix/source/cpp/mace_foundation/cpu.cpp
+index 701046f..3741be0 100644
+--- i/symmetrix/source/cpp/mace_foundation/cpu.cpp
++++ w/symmetrix/source/cpp/mace_foundation/cpu.cpp
+@@ -1,4 +1,5 @@
+ 
++#include "cpu_preset.hpp"
+ #include "evaluator.hpp"
+ #include "mace_foundation.hpp"
+ 
+@@ -21,7 +22,6 @@ struct MACEFoundationCPU : Evaluator {
+     MACEFoundationCPU(const std::string& file, double skin);
+     double compute(int n, const double* x, const int* numbers, const double* cell, const bool* pbc,
+                    double* forces, double* virial, double* energies) override;
+-    template <class Sh> void compute_node_energies_forces();
+ 
+     MACEFoundation<Precision> mace;
+     double skin;
+@@ -164,7 +164,7 @@ double MACEFoundationCPU<Precision>::compute(int n, const double* x, const int*
+     if (short_pair) throw std::runtime_error("MACEFoundation: a pair is closer than the model's r_min");
+ 
+     with_preset(mace.num_channels, mace.L_max, mace.num_channels_node, [&](auto s) {
+-        this->template compute_node_energies_forces<decltype(s)>();
++        compute_node_energies_forces<Precision, preset_index<decltype(s)>()>(mace);
+     });
+ 
+     // forces
+@@ -201,18 +201,6 @@ double MACEFoundationCPU<Precision>::compute(int n, const double* x, const int*
+     return energy;
+ }
+ 
+-template <class Precision>
+-template <class Sh>
+-void MACEFoundationCPU<Precision>::compute_node_energies_forces()
+-{
+-    // E = \sum_i E_i,  \mathbf{r}_{ij} = \mathbf{x}_j - \mathbf{x}_i,  \mathbf{F}_{ij} = -\partial E / \partial \mathbf{r}_{ij},  \bar{X} = \partial E / \partial X
+-    mace.template compute_first_layer<Sh>();
+-    mace.template compute_second_layer<Sh>();
+-    mace.template compute_readouts<Sh>();
+-    mace.template reverse_second_layer<Sh>();
+-    mace.template reverse_first_layer<Sh>();
+-}
+-
+ }  // namespace
+ 
+ std::unique_ptr<Evaluator> mace_foundation_cpu(const std::string& file, const std::string& dtype, double skin)
+diff --git i/symmetrix/source/cpp/mace_foundation/cpu_preset.cpp w/symmetrix/source/cpp/mace_foundation/cpu_preset.cpp
+new file mode 100644
+index 0000000..6ac0718
+--- /dev/null
++++ w/symmetrix/source/cpp/mace_foundation/cpu_preset.cpp
+@@ -0,0 +1,15 @@
++#include "cpu_preset.hpp"
++
++template <class Precision, int I> void compute_node_energies_forces(MACEFoundation<Precision>& mace)
++{
++    using Sh = std::tuple_element_t<I, Presets>;
++    // E = \sum_i E_i,  \mathbf{r}_{ij} = \mathbf{x}_j - \mathbf{x}_i,  \mathbf{F}_{ij} = -\partial E / \partial \mathbf{r}_{ij},  \bar{X} = \partial E / \partial X
++    mace.template compute_first_layer<Sh>();
++    mace.template compute_second_layer<Sh>();
++    mace.template compute_readouts<Sh>();
++    mace.template reverse_second_layer<Sh>();
++    mace.template reverse_first_layer<Sh>();
++}
++
++template void compute_node_energies_forces<float, SYMMETRIX_PRESET>(MACEFoundation<float>&);
++template void compute_node_energies_forces<double, SYMMETRIX_PRESET>(MACEFoundation<double>&);
+diff --git i/symmetrix/source/cpp/mace_foundation/cpu_preset.hpp w/symmetrix/source/cpp/mace_foundation/cpu_preset.hpp
+new file mode 100644
+index 0000000..a094bbe
+--- /dev/null
++++ w/symmetrix/source/cpp/mace_foundation/cpu_preset.hpp
+@@ -0,0 +1,7 @@
++#pragma once
++
++#include "mace_foundation.hpp"
++
++// The kernels of preset I of Presets. cpu_preset.cpp defines them for one preset
++// (SYMMETRIX_PRESET), so the presets compile in parallel translation units.
++template <class Precision, int I> void compute_node_energies_forces(MACEFoundation<Precision>& mace);

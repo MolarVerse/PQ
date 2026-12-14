@@ -95,6 +95,7 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `pyscf` | `run-01.in` | `qm-md` | 9 atoms, 2 steps | PySCF runner with the Hartree-Fock script |
 | `fennol` | `run-01.in` | `qm-md` | 9 atoms, 2 steps | FeNNol ANI-1x model on CPU (`gpu_preprocessing = false`) |
 | `mace` (2 inputs) | `run-01.in`, `run-02.in` | `qm-md` | 9 atoms, 2 steps | MACE-OFF and MACE-MP, small model. **Skipped in CI** (needs `torch`, `mace` and a CUDA device) |
+| `mace_ultrafast` (2 inputs) | the `mace` inputs with `mace_mode = ultrafast` | `qm-md` | 9 atoms, 2 steps | the same runs and reference on the CPU, `rtol = 1e-4` (Symmetrix splines); PQ converts the models with mace-torch. **Skipped in CI** (needs `mace`) |
 | `qm-mm/*` (8 tests) | `run-01.in` in 8 directories | `qmmm-md` | one K ion + 2000 waters (6001 atoms), box 39 Å, 2 steps | DFTB+ as QM program, Berendsen thermostat; the 8 = smoothing `hotspot`/`exact` x `brute_force`/`cell_list` x (`force-field = bonded` with topology \| `force-field = off` with a water model) |
 | `qm-mm` `test_qmmm_a_molecule_changes_its_zone` | the `exact`, `brute_force`, bonded input with `nstep = 8` | `qmmm-md` | same | a water moves from outside the layer radius into the smoothing zone (the number of smoothing molecules goes from 2 to 3; no reference) |
 | `qm-mm` `test_qmmm_forced_lists_override_the_distance` | the same input with `core_radius = 3.0`, 1 step | `qmmm-md` | same | `forced_core_list` and `forced_layer_list` with a water outside the layer radius add 3 atoms to the number of QM atoms, `forced_outer_list` with a water inside the core radius removes 3 (no reference) |
@@ -308,6 +309,8 @@ non-bonded pair against finite differences of their energy formulas (`hessian_te
 - **Turbomole.** Commercial software; it cannot be installed in CI. Only the command/file
   handling is tested (unit).
 - **MACE.** The test exists but needs `torch`, `mace` and a CUDA device; it is skipped in CI.
+  `mace_ultrafast` runs the same inputs with `mace_mode = ultrafast` on the CPU; it needs `mace` and is
+  skipped in CI too.
 - **Ring polymer MD with several MPI ranks.** The integration tests run a non-MPI Release
   binary. This needs a `BUILD_WITH_MPI` build and `mpirun`; today only a one-step smoke test runs
   (regression, `mpi-build` job). It could become an integration test if the MPI job ran pytest.
