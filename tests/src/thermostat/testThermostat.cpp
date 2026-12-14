@@ -1338,21 +1338,23 @@ namespace
             const Temperature           &targetTemperature
         ) const;
     };
+
+    NoseHooverChainProbe::NoseHooverChainProbe(
+        const NoseHooverSettings &nhSettings
+    )
+        : NoseHooverChainThermostat(nhSettings)
+    {
+    }
+
+    void NoseHooverChainProbe::storeChainEnergies(
+        const molsys::SimulationBox &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const Temperature           &targetTemperature
+    ) const
+    {
+        _storeChainEnergies(simulationBox, physicalData, targetTemperature);
+    }
 }   // namespace
-
-NoseHooverChainProbe::NoseHooverChainProbe(const NoseHooverSettings &nhSettings)
-    : NoseHooverChainThermostat(nhSettings)
-{
-}
-
-void NoseHooverChainProbe::storeChainEnergies(
-    const molsys::SimulationBox &simulationBox,
-    physicalData::PhysicalData  &physicalData,
-    const Temperature           &targetTemperature
-) const
-{
-    _storeChainEnergies(simulationBox, physicalData, targetTemperature);
-}
 
 TEST_F(TestThermostat, noseHooverChainBothTypesReadTheSameChain)
 {
