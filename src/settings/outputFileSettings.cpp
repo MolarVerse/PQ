@@ -63,6 +63,7 @@ OutputFileSettings::OutputFileSettings()
     _register(ExtXYZFile);
     _register(H5MDFile);
     _register(ASEFile);
+    _register(ZarrFile);
     _register(CvFile);
 }
 
@@ -122,8 +123,8 @@ void OutputFileSettings::finalize(
  *
  * @details the one place that decides whether a file is needed: the
  * position and force files for every job, the velocity and charge files
- * for MD with plain xyz output, one extxyz, H5MD or ASE file instead of
- * these four for other MD trajectory formats, and the files of the
+ * for MD with plain xyz output, one extxyz, H5MD, ASE or Zarr file instead
+ * of these four for other MD trajectory formats, and the files of the
  * hybrid, ring polymer and optimization variants
  *
  * @param generalSettings the general settings of the current run, used to
@@ -181,6 +182,7 @@ std::vector<FileInfo> OutputFileSettings::_getRequiredFiles(
         case TrajectoryFormat::EXTXYZ: files.emplace_back(ExtXYZFile); break;
         case TrajectoryFormat::H5MD: files.emplace_back(H5MDFile); break;
         case TrajectoryFormat::ASE: files.emplace_back(ASEFile); break;
+        case TrajectoryFormat::ZARR: files.emplace_back(ZarrFile); break;
     }
 
     if (isHybridJobType(jobType))
