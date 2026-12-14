@@ -1,0 +1,1 @@
+- New thermostat `nh-chain-mtk`: a Nose-Hoover chain that stays stable at a 2 fs time step even far from the target temperature, for example when cooling water from 190 K to 100 K (#1411).
