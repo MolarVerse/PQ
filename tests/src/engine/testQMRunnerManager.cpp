@@ -209,4 +209,29 @@ TEST(TestQMRunnerManager, aseMethodsNeedAseAtCompileTime)
     );
 }
 
+#else
+
+TEST(TestQMRunnerManager, ultrafastModeCreatesTheSymmetrixRunner)
+{
+    Settings settings;
+    settings.qmSettings.set_qmMethodByUser(QMMethod::MACE);
+    settings.maceSettings.set_maceModeByUser(MaceMode::ULTRAFAST);
+    settings.maceSettings.set_maceModelPathByUser("missing-model.json");
+
+    EXPECT_THROW_MSG(
+        const auto _ = engine::QMRunnerManager::createQMRunner(
+            settings.qmSettings,
+            settings.maceSettings,
+            settings.fennolSettings,
+            settings.dftbSettings,
+            settings.xtbSettings,
+            settings.externalQMSettings,
+            settings.generalSettings
+        ),
+        exc::QMRunnerException,
+        "Symmetrix could not load the MACE model: "
+        "MACEFoundation: cannot open missing-model.json"
+    );
+}
+
 #endif   // WITH_ASE

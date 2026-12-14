@@ -146,6 +146,7 @@ remove_net_force                    false      true
 mace_model                          false      small
 mace_model_path                     false      mace_model.pt
 mace_mode                           false      accurate
+mace_neighbor_skin                  false      0.5
 slakos                              false      custom
 slakos_path                         false      slakos_path_dir
 third_order                         false      true

@@ -46,6 +46,9 @@ class MaceSettings
     };
     Setting<MaceMode, "MaceMode">         _maceMode{MaceMode::ACCURATE};
     Setting<std::string, "MaceModelPath"> _maceModelPath{""};
+    Setting<Distance, "MaceNeighborSkin"> _maceNeighborSkin{
+        1.0 * mstd::units::angstrom
+    };
 
     // should stay private to control testing behavior and prevent accidental
     // modification
@@ -56,6 +59,7 @@ class MaceSettings
     SETTING_GETTER_AND_SETTER_BY_USER(_maceModel);
     SETTING_GETTER_AND_SETTER_BY_USER(_maceModelType);
     SETTING_GETTER_AND_SETTER_BY_USER(_maceMode);
+    SETTING_GETTER_AND_SETTER_BY_USER(_maceNeighborSkin);
     SETTING_GETTER_AND_SETTER_BY_USER(_maceModelPath);
 
     [[nodiscard]] std::string get_maceModelName() const;

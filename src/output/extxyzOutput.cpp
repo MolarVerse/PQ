@@ -26,6 +26,7 @@
 #include <initializer_list>
 #include <ios>
 #include <ostream>
+#include <ranges>
 
 #include "box.hpp"
 #include "frame.hpp"
@@ -38,7 +39,8 @@ namespace out
      * @brief write one frame
      *
      * @details the comment line holds the cell vectors, the step, the
-     * potential energy and units=pq; atoms are written in molecule order
+     * potential energy, virial and units=pq;
+     * atoms are written in molecule order
      *
      * @param frame
      * @param step
@@ -83,6 +85,8 @@ namespace out
                 0,
                 energyPrecision
             );
+        _buffer.append(" virial=");
+        _appendTensor(toUnit(frame.virial, units.virial));
         _buffer.append(" units=pq\n");
 
         for (const auto &atom : frame.atoms)
@@ -126,6 +130,25 @@ namespace out
             static_cast<std::streamsize>(text.size())
         );
         _getFilePointerAndOpen() << std::flush;
+    }
+
+    /**
+     * @brief append a tensor as 9 quoted numbers in row-major order
+     *
+     * @param tensor
+     */
+    void ExtxyzOutput::_appendTensor(const linalg::tensor3D &tensor)
+    {
+        const auto values = tensor.toStdVector();
+
+        _buffer.put('"').scientific(values.front(), 0, textFormat::PRECISION);
+
+        for (const double value : values | std::views::drop(1))
+        {
+            _buffer.put(' ').scientific(value, 0, textFormat::PRECISION);
+        }
+
+        _buffer.put('"');
     }
 
 }   // namespace out

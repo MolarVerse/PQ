@@ -1040,6 +1040,15 @@ Possible options are:
 
    5. **nh-chain** - temperature coupling *via* `Nose Hoover extended Lagrangian <https://doi.org/10.1063/1.463940>`__. Based on modifying the forces after each time step. The length of the Nose Hoover chain and the coupling frequency can be set with the :ref:`nhchainlenghtKey` and the :ref:`couplingFrequencyKey` keywords, respectively. Enforces a canonical kinetic energy distribution.
 
+   6. **nh-chain-mtk** - the same Nose Hoover chain, integrated with the `Martyna-Tuckerman-Klein scheme <https://doi.org/10.1080/00268979600100761>`__: the chain is advanced in two half steps around each time step and scales the velocities instead of changing the forces. Use it for large time steps (for example 2 fs with constraints) or when the start temperature is far from the target, where **nh-chain** can blow up. It reads the same :ref:`nhchainlenghtKey` and :ref:`couplingFrequencyKey` keywords and restart files work with both.
+
+        .. code-block:: text
+
+            thermostat = nh-chain-mtk
+            temp = 300
+            nh-chain_length = 3
+            coupling_frequency = 1000
+
 .. _temperatureRelaxationTimeKey:
 
 Temperature Relaxation Time
@@ -1986,10 +1995,48 @@ Possible options are:
 
    2. **fast** - cuequivariance-accelerated kernels; substantially faster for MD, but the results are an approximation of (not bit-identical to) the e3nn reference
 
+   3. **ultrafast** - the native `Symmetrix <https://github.com/wcwitt/symmetrix>`_ engine; no Python or ASE during the run, and the fastest mode for MD (see below)
+
 .. Note::
     The ``fast`` mode requires ``cuequivariance``, ``cuequivariance-torch`` and the matching CUDA ops package ``cuequivariance-ops-torch-cuXX``, where ``XX`` is the CUDA major your ``torch`` was built against (e.g. ``cu13`` for a CUDA-13 ``torch`` build). The ops package is **not** pulled in automatically by ``cuequivariance-torch`` -- install it explicitly, e.g. ``pip install cuequivariance-ops-torch-cu13``. Use ``accurate`` for the exact e3nn reference.
 
 .. centered:: *default value* = "accurate"
+
+**Run MACE in ultrafast mode**
+
+Add ``mace_mode = ultrafast`` to your MACE input and run PQ as usual, for example:
+
+.. code-block:: text
+
+    qm_prog             = mace_mp;
+    mace_model          = medium-mpa-0;
+    mace_mode           = ultrafast;
+    floating_point_type = float;
+
+Every PQ build with MACE support has this mode. It runs on the GPU if CUDA was installed when PQ was built, else on the CPU. On the first run, PQ converts the model for the elements of your system with the Python packages of ``mace_mode = accurate`` (``mace-torch``). This takes up to a minute and keeps 0.1-1 GB per model in ``~/.cache/pq/symmetrix``; later runs start at once. The log file shows ``Evaluation mode: ULTRAFAST``. Use :ref:`floating_point_type <floatingpointtypeKey>` ``= float``: on consumer GPUs (for example an RTX 3080 Ti) it is about 10 times faster than the default ``double``, and in our tests the forces were as close to the original MACE model as with ``double``.
+
+A custom model works the same way (``mace_model = custom`` and the model file in ``mace_model_path``). A ``.json`` file from Symmetrix's ``symmetrix_extract_mace`` is used as it is.
+
+.. Note::
+    The ultrafast mode runs all :ref:`mace_model <maceModelKey>` models of MACE-MP and MACE-OFF, and MACE-ANI-CC as a custom model. A model you trained or fine-tuned runs if it has the size of one of these; otherwise PQ stops at the first step and lists the sizes Symmetrix supports. It does not support :ref:`dispersion <disperstoncorrectionKey>`. :ref:`qm_loop_time_limit <qmlooptimelimitKey>` is not applied, because PQ cannot stop a running native evaluation. The run stops with an error if two atoms come closer than 0.5 Å, the shortest distance the conversion covers.
+
+
+.. _maceNeighborSkinKey:
+
+MACE Neighbor Skin
+==================
+
+.. admonition:: Key
+    :class: tip
+
+    mace_neighbor_skin = {double} Å -> 1.0 Å
+
+With the ``mace_neighbor_skin`` keyword the user can set the skin of the neighbor list for ``mace_mode = ultrafast``. Symmetrix builds the neighbor list again when an atom has moved by more than half of the skin. A larger skin means fewer rebuilds, but more neighbor pairs in every step. The results do not depend on the skin, only the speed.
+
+.. Note::
+    The ``mace_neighbor_skin`` keyword can only be used with ``mace_mode = ultrafast``.
+
+.. centered:: *default value* = 1.0 Å
 
 
 .. _xtbMethodKey:
