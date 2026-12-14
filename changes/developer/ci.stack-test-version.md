@@ -1,0 +1,1 @@
+- Fetch the git tags in the stack test: without them PQ was built with an unknown version, left the version line out of the restart file, and the weekly run on `main` failed.
