@@ -30,8 +30,8 @@
 #include <vector>
 
 #include "qmRunner.hpp"
+#include "symmetrixEvaluator.hpp"
 
-struct Evaluator;   // forward declaration of the Symmetrix evaluator
 class MaceSettings;
 class GeneralSettings;
 class TestSymmetrixMaceRunner;
@@ -46,9 +46,9 @@ namespace QM
         : public QMRunner
     {
        private:
-        mstd::ConstRef<MaceSettings>    _maceSettings;
-        mstd::ConstRef<GeneralSettings> _generalSettings;
-        std::unique_ptr<Evaluator>      _evaluator;
+        mstd::ConstRef<MaceSettings>          _maceSettings;
+        mstd::ConstRef<GeneralSettings>       _generalSettings;
+        std::unique_ptr<symmetrix::Evaluator> _evaluator;
 
        public:
         SymmetrixMaceRunner(
@@ -72,14 +72,7 @@ namespace QM
         friend class ::TestSymmetrixMaceRunner;
 
        private:
-        SymmetrixMaceRunner(
-            const QMSettings          &qmSettings,
-            const MaceSettings        &maceSettings,
-            const GeneralSettings     &generalSettings,
-            std::unique_ptr<Evaluator> evaluator
-        );
-
-        [[nodiscard]] std::unique_ptr<Evaluator> _load(
+        [[nodiscard]] std::unique_ptr<symmetrix::Evaluator> _load(
             const std::string &modelFile
         ) const;
         [[nodiscard]] std::string _convert(

@@ -3,3 +3,4 @@
 - `QM::SymmetrixMaceRunner` converts models on the first step in the embedded Python (`src/QM/scripts/symmetrix_export.py` with Symmetrix's `extract_mace_data.py`, cached per model, elements and Symmetrix version).
 - The Symmetrix patch adds the MACE-MP-0b2 large and MACE-ANI-CC sizes to its presets and compiles the CPU kernels of each preset in its own translation unit, in parallel.
 - Add `integration_tests/mace_ultrafast`: the `mace` inputs with `mace_mode = ultrafast` against the mace-torch reference, skipped without `mace`.
+- PQ includes Symmetrix only through `include/QM/symmetrix/symmetrixEvaluator.hpp` (namespace `QM::symmetrix`); devops `noForbiddenInclude` rejects any other include.

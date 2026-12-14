@@ -33,16 +33,16 @@
 
 #include "exceptions.hpp"
 #include "hybridSettings.hpp"
-#include "mace_foundation/evaluator.hpp"
 #include "physicalData.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
+#include "symmetrixEvaluator.hpp"
 #include "symmetrixMaceRunner.hpp"
 #include "throwWithMessage.hpp"
 #include "triclinicBox.hpp"
 #include "units/units.hpp"
 
-class FakeEvaluator : public Evaluator
+class FakeEvaluator : public QM::symmetrix::Evaluator
 {
    public:
     std::vector<double>   positions;
@@ -103,16 +103,15 @@ double FakeEvaluator::compute(
 class TestSymmetrixMaceRunner : public ::testing::Test
 {
    protected:
-    Settings                   _settings;
-    HybridSettings             _hybridSettings;
-    molsys::SimulationBox      _simulationBox;
-    physicalData::PhysicalData _physicalData;
-    FakeEvaluator             *_evaluator = nullptr;
+    Settings                                 _settings;
+    HybridSettings                           _hybridSettings;
+    molsys::SimulationBox                    _simulationBox;
+    physicalData::PhysicalData               _physicalData;
+    std::unique_ptr<QM::SymmetrixMaceRunner> _runner;
+    FakeEvaluator                           *_evaluator = nullptr;
 
     void SetUp() override;
-
-    [[nodiscard]] QM::SymmetrixMaceRunner _runner();
-    void                                  _run(QM::SymmetrixMaceRunner &runner);
+    void _run();
 };
 
 void TestSymmetrixMaceRunner::SetUp()
@@ -135,23 +134,21 @@ void TestSymmetrixMaceRunner::SetUp()
         );
         _simulationBox.addAtom(atom);
     }
-}
 
-QM::SymmetrixMaceRunner TestSymmetrixMaceRunner::_runner()
-{
-    auto evaluator = std::make_unique<FakeEvaluator>();
-    _evaluator     = evaluator.get();
-    return {
+    // the runner converts the default model only in its first run
+    _runner = std::make_unique<QM::SymmetrixMaceRunner>(
         _settings.qmSettings,
         _settings.maceSettings,
-        _settings.generalSettings,
-        std::move(evaluator)
-    };
+        _settings.generalSettings
+    );
+    auto evaluator      = std::make_unique<FakeEvaluator>();
+    _evaluator          = evaluator.get();
+    _runner->_evaluator = std::move(evaluator);
 }
 
-void TestSymmetrixMaceRunner::_run(QM::SymmetrixMaceRunner &runner)
+void TestSymmetrixMaceRunner::_run()
 {
-    runner.run(
+    _runner->run(
         _simulationBox,
         _physicalData,
         molsys::Periodicity::XY,
@@ -162,8 +159,7 @@ void TestSymmetrixMaceRunner::_run(QM::SymmetrixMaceRunner &runner)
 
 TEST_F(TestSymmetrixMaceRunner, passesAtomsCellRowsAndPeriodicity)
 {
-    auto runner = _runner();
-    _run(runner);
+    _run();
 
     EXPECT_EQ(
         _evaluator->positions,
@@ -181,8 +177,7 @@ TEST_F(TestSymmetrixMaceRunner, passesAtomsCellRowsAndPeriodicity)
 
 TEST_F(TestSymmetrixMaceRunner, convertsEnergyForcesAndVirial)
 {
-    auto runner = _runner();
-    _run(runner);
+    _run();
 
     const auto perMol =
         (1.0 * eV * avogadro_constant).numerical_value_in(kcal_per_mol);
@@ -219,11 +214,10 @@ TEST_F(TestSymmetrixMaceRunner, convertsEnergyForcesAndVirial)
 
 TEST_F(TestSymmetrixMaceRunner, reportsEvaluationErrors)
 {
-    auto runner      = _runner();
     _evaluator->fail = true;
 
     EXPECT_THROW_MSG(
-        _run(runner),
+        _run(),
         exc::QMRunnerException,
         "Symmetrix evaluation failed: fake failure"
     );

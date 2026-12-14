@@ -150,20 +150,27 @@ namespace engine
     )
     {
 #ifdef WITH_ASE
-        if (maceSettings.get_maceMode() == MaceMode::ULTRAFAST)
+        using enum MaceMode;
+
+        switch (maceSettings.get_maceMode())
         {
-            return std::make_shared<QM::SymmetrixMaceRunner>(
-                qmSettings,
-                maceSettings,
-                generalSettings
-            );
+            case ACCURATE:
+            case FAST:
+                return std::make_shared<QM::AseMaceRunner>(
+                    qmSettings,
+                    maceSettings,
+                    generalSettings
+                );
+
+            case ULTRAFAST:
+                return std::make_shared<QM::SymmetrixMaceRunner>(
+                    qmSettings,
+                    maceSettings,
+                    generalSettings
+                );
         }
 
-        return std::make_shared<QM::AseMaceRunner>(
-            qmSettings,
-            maceSettings,
-            generalSettings
-        );
+        std::unreachable();
 #else
         // to silence unused parameter warnings when ASE is not enabled
         (void) qmSettings;
