@@ -100,10 +100,14 @@ namespace out::h5md
      */
     struct Group
     {
-        std::string_view       path;
-        std::vector<Attribute> attributes;
-        std::vector<Dataset>   datasets;
-        std::vector<Element>   elements;
+        std::string_view path;
+
+        // defaults let designated initializers omit empty members
+        // NOLINTBEGIN(readability-redundant-member-init)
+        std::vector<Attribute> attributes = {};
+        std::vector<Dataset>   datasets   = {};
+        std::vector<Element>   elements   = {};
+        // NOLINTEND(readability-redundant-member-init)
     };
 
     /**
@@ -111,8 +115,10 @@ namespace out::h5md
      */
     struct Series
     {
-        std::string_view       name;
-        std::vector<Attribute> attributes;
+        std::string_view name;
+
+        // NOLINTNEXTLINE(readability-redundant-member-init)
+        std::vector<Attribute> attributes = {};
     };
 
     /**
