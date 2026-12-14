@@ -150,7 +150,7 @@ namespace out
         {
             if (!finalTime.has_value())
             {
-                throw std::runtime_error(
+                throw exc::InternalException(
                     "Final time must be provided for Zarr output"
                 );
             }

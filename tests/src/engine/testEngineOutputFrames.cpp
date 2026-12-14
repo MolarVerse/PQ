@@ -28,18 +28,23 @@
 #include <filesystem>
 #include <fstream>
 #include <memory>
+#include <optional>
 #include <sstream>
 #include <string>
 
 #include "atom.hpp"
 #include "engineOutput.hpp"
 #include "enums/rstMetaData.hpp"
+#include "exceptions.hpp"
+#include "frame.hpp"
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "outputFileSettings.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "thermostat.hpp"
+#include "throwWithMessage.hpp"
+#include "trajOutput.hpp"
 #include "units/units.hpp"
 #include "vector3d.hpp"
 #include "version.hpp"
@@ -275,6 +280,34 @@ TEST(TestEngineOutputFrames, zarrReplacesTheXyzFiles)
 
     std::filesystem::remove_all(store);
     std::filesystem::remove(prefix + ".rst");
+}
+
+TEST(TestEngineOutputFrames, zarrNeedsTheFrameTime)
+{
+    const std::string prefix = "engineOutputZarrNoTime";
+
+    Settings settings;
+    settings.outputFiles.set_filePrefixByUser(prefix);
+    settings.outputFiles.set_overwriteOutputFilesByUser(true);
+    settings.outputFiles.set_trajFormatByUser(TrajectoryFormat::ZARR);
+    settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    settings.outputFiles.finalize(settings.generalSettings, true);
+
+    {
+        out::TrajOutput trajOutput{settings.outputFiles, settings.unitSettings};
+        const out::Frame frame{makeSimulationBox()};
+
+        EXPECT_THROW_MSG(
+            trajOutput.writeFrame(frame, 1, false, std::nullopt),
+            exc::InternalException,
+            exc::InternalException(
+                "Final time must be provided for Zarr output"
+            )
+                .what()
+        );
+    }
+
+    std::filesystem::remove_all(prefix + ".traj.zarr");
 }
 
 TEST(TestEngineOutputFrames, asyncOutputFitsInHalfOfTheMemory)
