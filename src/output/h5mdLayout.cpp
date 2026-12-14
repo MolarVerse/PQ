@@ -43,11 +43,9 @@ namespace out::h5md
      *
      * @param frame
      *
-     * @return std::variant<std::vector<int>, std::vector<std::string>>
+     * @return DatasetValues
      */
-    std::variant<std::vector<int>, std::vector<std::string>> species(
-        const Frame &frame
-    )
+    DatasetValues species(const Frame &frame)
     {
         std::vector<int> numbers;
         numbers.reserve(frame.atoms.size());
@@ -64,11 +62,9 @@ namespace out::h5md
      *
      * @param frame
      *
-     * @return std::variant<std::vector<int>, std::vector<std::string>>
+     * @return DatasetValues
      */
-    std::variant<std::vector<int>, std::vector<std::string>> atomNames(
-        const Frame &frame
-    )
+    DatasetValues atomNames(const Frame &frame)
     {
         std::vector<std::string> names;
         names.reserve(frame.atoms.size());
