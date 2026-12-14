@@ -23,10 +23,7 @@
 #ifndef THERMOSTAT__NOSE_HOOVER_MTK_THERMOSTAT_HPP
 #define THERMOSTAT__NOSE_HOOVER_MTK_THERMOSTAT_HPP
 
-#include <mstd/types.hpp>
-#include <vector>
-
-#include "thermostat.hpp"
+#include "noseHooverChainThermostat.hpp"
 
 class NoseHooverSettings;
 
@@ -39,16 +36,8 @@ namespace thermostat
      * Trotter integration
      *
      */
-    class NoseHooverMTKThermostat : public Thermostat
+    class NoseHooverMTKThermostat : public NoseHooverChainThermostat
     {
-       private:
-        mstd::ConstRef<NoseHooverSettings> _nhSettings;
-        // chainLength + 1 entries; the last one is a fixed zero boundary term
-        // for the coupling of the last real link. It is never updated and
-        // never exposed through the getters.
-        std::vector<Action>   _chi{Action::zero()};
-        std::vector<Quantity> _zeta{0.0};
-
        public:
         explicit NoseHooverMTKThermostat(const NoseHooverSettings &nhSettings);
 
@@ -66,21 +55,10 @@ namespace thermostat
             const Time                 &timeStep
         ) override;
 
-        /***************************
-         * standard getter methods *
-         ***************************/
-
-        [[nodiscard]] std::vector<Action>   getChi() const;
-        [[nodiscard]] std::vector<Quantity> getZeta() const;
-
         [[nodiscard]]
         ThermostatType getThermostatType() const override;
 
        private:
-        static void _requireCoupling(
-            const molsys::SimulationBox &simulationBox,
-            const Temperature           &targetTemperature
-        );
         void _propagateChain(
             molsys::SimulationBox      &simulationBox,
             physicalData::PhysicalData &physicalData,

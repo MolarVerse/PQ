@@ -33,6 +33,7 @@
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "langevinThermostat.hpp"
+#include "noseHooverChainThermostat.hpp"
 #include "noseHooverMTKThermostat.hpp"
 #include "noseHooverThermostat.hpp"
 #include "physicalData.hpp"
@@ -1320,4 +1321,104 @@ TEST_F(TestThermostat, noseHooverMTKLeavesForcesUnchanged)
     const auto &atoms = _simulationBox->getAtoms();
     for (size_t i = 0; i < atoms.size(); ++i)
         EXPECT_EQ(atoms[i]->getForce(), forcesBefore[i]);
+}
+
+/* ---------- NoseHooverChainThermostat ---------- */
+
+namespace
+{
+    class NoseHooverChainProbe : public thermostat::NoseHooverChainThermostat
+    {
+       public:
+        explicit NoseHooverChainProbe(const NoseHooverSettings &nhSettings);
+
+        void storeChainEnergies(
+            const molsys::SimulationBox &simulationBox,
+            physicalData::PhysicalData  &physicalData,
+            const Temperature           &targetTemperature
+        ) const;
+    };
+}   // namespace
+
+NoseHooverChainProbe::NoseHooverChainProbe(const NoseHooverSettings &nhSettings)
+    : NoseHooverChainThermostat(nhSettings)
+{
+}
+
+void NoseHooverChainProbe::storeChainEnergies(
+    const molsys::SimulationBox &simulationBox,
+    physicalData::PhysicalData  &physicalData,
+    const Temperature           &targetTemperature
+) const
+{
+    _storeChainEnergies(simulationBox, physicalData, targetTemperature);
+}
+
+TEST_F(TestThermostat, noseHooverChainBothTypesReadTheSameChain)
+{
+    NoseHooverSettings noseHooverSettings;
+    noseHooverSettings.set_nhChainLengthByUser(2);
+    noseHooverSettings.set_chiByUser(
+        {{0, 0.1 * kcal_per_mol * s}, {1, 0.2 * kcal_per_mol * s}}
+    );
+    noseHooverSettings.set_zetaByUser({{0, 0.5}, {1, 0.25}});
+
+    const auto noseHoover =
+        thermostat::NoseHooverThermostat(noseHooverSettings);
+    const auto mtk = thermostat::NoseHooverMTKThermostat(noseHooverSettings);
+
+    const thermostat::NoseHooverChainThermostat &chainNH  = noseHoover;
+    const thermostat::NoseHooverChainThermostat &chainMTK = mtk;
+
+    ASSERT_EQ(chainNH.getChi().size(), 2);
+    ASSERT_EQ(chainNH.getZeta().size(), 2);
+    EXPECT_EQ(chainNH.getChi(), chainMTK.getChi());
+    EXPECT_EQ(chainNH.getZeta(), chainMTK.getZeta());
+    EXPECT_EQ(chainNH.getChi()[1], 0.2 * kcal_per_mol * s);
+    EXPECT_EQ(chainNH.getZeta()[1].numerical_value_in(one), 0.25);
+}
+
+TEST_F(TestThermostat, noseHooverChainStoresChainEnergies)
+{
+    const auto targetTemp = 300.0;
+    const auto freq       = 2.0;
+    const auto chi        = std::vector<double>{0.1, 0.2, 0.3};
+    const auto zeta       = std::vector<double>{0.5, 0.25, 0.125};
+
+    NoseHooverSettings noseHooverSettings;
+    noseHooverSettings.set_nhChainLengthByUser(chi.size());
+    noseHooverSettings.set_nhCouplingFreqByUser(freq * Hz);
+    noseHooverSettings.set_chiByUser(
+        {{0, chi[0] * kcal_per_mol * s},
+         {1, chi[1] * kcal_per_mol * s},
+         {2, chi[2] * kcal_per_mol * s}}
+    );
+    noseHooverSettings.set_zetaByUser({{0, zeta[0]}, {1, zeta[1]}, {2, zeta[2]}}
+    );
+    const auto probe = NoseHooverChainProbe(noseHooverSettings);
+
+    probe
+        .storeChainEnergies(*_simulationBox, *_data, toTemperature(targetTemp));
+
+    const auto dof = static_cast<double>(_simulationBox->getDegreesOfFreedom());
+    const auto thermalEnergy =
+        (1.0 * gas_constant).numerical_value_in(kcal_per_mol / K) * targetTemp;
+    const auto freqSquared = freq * freq;
+
+    auto eMom = chi[0] * chi[0] * freqSquared / (thermalEnergy * dof);
+    auto eFri = dof * zeta[0];
+    for (size_t link = 1; link < chi.size(); ++link)
+    {
+        eMom += chi[link] * chi[link] * freqSquared / thermalEnergy;
+        eFri += zeta[link];
+    }
+
+    EXPECT_DOUBLE_EQ(
+        _data->get_noseHooverMomentumEnergy().numerical_value_in(kcal_per_mol),
+        eMom
+    );
+    EXPECT_DOUBLE_EQ(
+        _data->get_noseHooverFrictionEnergy().numerical_value_in(one),
+        eFri
+    );
 }

@@ -28,8 +28,7 @@
 #include "enums/thermostat.hpp"
 #include "molecule.hpp"
 #include "simulationBox.hpp"
-#include "thermostat/noseHooverMTKThermostat.hpp"
-#include "thermostat/noseHooverThermostat.hpp"
+#include "thermostat/noseHooverChainThermostat.hpp"
 #include "thermostat/thermostat.hpp"
 
 namespace out
@@ -82,29 +81,13 @@ namespace out
     )
         : Frame(simulationBox)
     {
-        const auto type = thermostat.getThermostatType();
-
-        if (type == ThermostatType::NOSE_HOOVER_MTK)
-        {
-            const auto &noseHoover =
-                dynamic_cast<const thermostat::NoseHooverMTKThermostat &>(
-                    thermostat
-                );
-
-            const auto chi  = noseHoover.getChi();
-            const auto zeta = noseHoover.getZeta();
-
-            for (std::size_t i = 0; i < chi.size(); ++i)
-                noseHooverChain.emplace_back(chi[i], zeta[i]);
-
-            return;
-        }
-
-        if (type != ThermostatType::NOSE_HOOVER)
+        if (!isNoseHooverType(thermostat.getThermostatType()))
             return;
 
         const auto &noseHoover =
-            dynamic_cast<const thermostat::NoseHooverThermostat &>(thermostat);
+            dynamic_cast<const thermostat::NoseHooverChainThermostat &>(
+                thermostat
+            );
 
         const auto chi  = noseHoover.getChi();
         const auto zeta = noseHoover.getZeta();

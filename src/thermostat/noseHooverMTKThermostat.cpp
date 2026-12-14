@@ -27,7 +27,6 @@
 #include <mstd/units.hpp>
 #include <vector>
 
-#include "exceptions.hpp"
 #include "globalTimer.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
@@ -47,50 +46,8 @@ namespace thermostat
     NoseHooverMTKThermostat::NoseHooverMTKThermostat(
         const NoseHooverSettings &nhSettings
     )
-        : _nhSettings(nhSettings)
+        : NoseHooverChainThermostat(nhSettings)
     {
-        const auto length = nhSettings.get_nhChainLength() + 1;
-        _chi.reserve(length);
-        _zeta.reserve(length);
-
-        _chi.resize(length);
-        _zeta.resize(length);
-
-        if (nhSettings.isChiAndZetaSet())
-        {
-            for (const auto &[idx, chi] : nhSettings.get_chi()) _chi[idx] = chi;
-
-            for (const auto &[idx, zeta] : nhSettings.get_zeta())
-                _zeta[idx] = zeta;
-        }
-    }
-
-    /**
-     * @brief throw if the Nose-Hoover equations divide by zero
-     *
-     * @details they divide by the thermal energy of the target temperature
-     * and by the degrees of freedom
-     *
-     * @param simulationBox
-     * @param targetTemperature The target temperature for the system
-     *
-     * @throw exc::UserInputException for a zero target temperature or zero
-     * degrees of freedom
-     */
-    void NoseHooverMTKThermostat::_requireCoupling(
-        const molsys::SimulationBox &simulationBox,
-        const Temperature           &targetTemperature
-    )
-    {
-        if (targetTemperature.quantity_from_zero() <= 0.0)
-        {
-            throw exc::UserInputException(
-                "Cannot apply the Nose-Hoover thermostat with a target "
-                "temperature of zero or below."
-            );
-        }
-
-        _requireDegreesOfFreedom(simulationBox, "the Nose-Hoover thermostat");
     }
 
     /**
@@ -151,26 +108,7 @@ namespace thermostat
         physicalData.calculateTemperature(simulationBox);
         set_temperature(physicalData.get_temperature());
 
-        const auto degreesOfFreedom =
-            static_cast<double>(simulationBox.getDegreesOfFreedom());
-        const auto thermalEnergyTarget =
-            targetTemperature.quantity_from_zero() * gas_constant;
-        const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
-        const auto couplingFreqSquared = couplingFreq * couplingFreq;
-
-        auto energyMomentum = _chi[0] * _chi[0] * couplingFreqSquared /
-                              (thermalEnergyTarget * degreesOfFreedom);
-        auto energyFriction = degreesOfFreedom * _zeta[0];
-
-        for (size_t i = 1; i < _chi.size() - 1; ++i)
-        {
-            energyMomentum +=
-                _chi[i] * _chi[i] * couplingFreqSquared / thermalEnergyTarget;
-            energyFriction += _zeta[i];
-        }
-
-        physicalData.set_noseHooverMomentumEnergy(energyMomentum);
-        physicalData.set_noseHooverFrictionEnergy(energyFriction);
+        _storeChainEnergies(simulationBox, physicalData, targetTemperature);
     }
 
     /**
@@ -202,11 +140,13 @@ namespace thermostat
             static_cast<double>(simulationBox.getDegreesOfFreedom());
         const auto thermalEnergyTarget =
             targetTemperature.quantity_from_zero() * gas_constant;
-        const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
+        const auto couplingFreq        = _getNHSettings().get_nhCouplingFreq();
         const auto couplingFreqSquared = couplingFreq * couplingFreq;
         const auto linkMass      = thermalEnergyTarget / couplingFreqSquared;
         const auto firstLinkMass = degreesOfFreedom * linkMass;
-        const auto length        = _chi.size() - 1;
+        auto      &chi           = _getChiLinks();
+        auto      &zeta          = _getZetaLinks();
+        const auto length        = chi.size() - 1;
 
         EnergyPerMol kineticEnergyTwice =
             degreesOfFreedom *
@@ -223,17 +163,17 @@ namespace thermostat
                        degreesOfFreedom * thermalEnergyTarget;
             }
 
-            return _chi[link - 1] * _chi[link - 1] / mass(link - 1) -
+            return chi[link - 1] * chi[link - 1] / mass(link - 1) -
                    thermalEnergyTarget;
         };
 
         const auto updateLink = [&](size_t link, const Time &subStep)
         {
             const auto factor =
-                mstd::exp(-0.25 * subStep * _chi[link + 1] / mass(link + 1));
+                mstd::exp(-0.25 * subStep * chi[link + 1] / mass(link + 1));
 
-            _chi[link] = _chi[link] * factor * factor +
-                         0.5 * subStep * force(link) * factor;
+            chi[link] = chi[link] * factor * factor +
+                        0.5 * subStep * force(link) * factor;
         };
 
         const double outerWeight = 1.0 / (2.0 - std::cbrt(2.0));
@@ -249,20 +189,20 @@ namespace thermostat
         {
             const auto subStep = weight * halfStep;
 
-            _chi[length - 1] += 0.5 * subStep * force(length - 1);
+            chi[length - 1] += 0.5 * subStep * force(length - 1);
 
             for (size_t link = length - 1; link-- > 0;)
             {
                 updateLink(link, subStep);
             }
 
-            const auto factor   = mstd::exp(-subStep * _chi[0] / mass(0));
+            const auto factor   = mstd::exp(-subStep * chi[0] / mass(0));
             velocityScale      *= factor;
             kineticEnergyTwice *= factor * factor;
 
             for (size_t link = 0; link < length; ++link)
             {
-                _zeta[link] += subStep * _chi[link] / mass(link);
+                zeta[link] += subStep * chi[link] / mass(link);
             }
 
             for (size_t link = 0; link + 1 < length; ++link)
@@ -270,45 +210,13 @@ namespace thermostat
                 updateLink(link, subStep);
             }
 
-            _chi[length - 1] += 0.5 * subStep * force(length - 1);
+            chi[length - 1] += 0.5 * subStep * force(length - 1);
         }
 
         for (const auto &atom : simulationBox.getAtoms())
         {
             atom->setVelocity(velocityScale * atom->getVelocity());
         }
-    }
-
-    /***************************
-     *                         *
-     * standard getter methods *
-     *                         *
-     ***************************/
-
-    /**
-     * @brief get the chi values of the Nose-Hoover thermostat
-     *
-     * @details only the real chain links are returned, not the internal zero
-     * boundary term
-     *
-     * @return std::vector<Action>
-     */
-    std::vector<Action> NoseHooverMTKThermostat::getChi() const
-    {
-        return {_chi.begin(), _chi.end() - 1};
-    }
-
-    /**
-     * @brief get the zeta values of the Nose-Hoover thermostat
-     *
-     * @details only the real chain links are returned, not the internal
-     * boundary term
-     *
-     * @return std::vector<Quantity>
-     */
-    std::vector<Quantity> NoseHooverMTKThermostat::getZeta() const
-    {
-        return {_zeta.begin(), _zeta.end() - 1};
     }
 
     /**
