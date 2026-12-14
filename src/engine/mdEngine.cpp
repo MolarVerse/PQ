@@ -271,7 +271,7 @@ namespace engine
                 get_simulationBox(),
                 *_thermostat,
                 effStep,
-                get_physicalData().getPotentialEnergy(),
+                get_physicalData(),
                 totalSimulationTime
             );
 
