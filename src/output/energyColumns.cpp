@@ -236,6 +236,16 @@ namespace out
             });
         }
 
+        if (settings.generalSettings.get_cvsActivated())
+        {
+            _add(
+                {.name  = "TOTAL-BIAS",
+                 .unit  = energyUnitLabel,
+                 .value = toUnit(physicalData.get_biasEnergy(), units.energy),
+                 .aloneInInfoRow = true}
+            );
+        }
+
         _add({
             .name   = "MOMENTUM",
             .unit   = unitLabel(units.momentum, UnitLabelStyle::Input),

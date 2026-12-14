@@ -1,0 +1,1 @@
+- Make `LogOutput` a singleton, so setup and reader code logs through `LogOutput::get()` instead of the engine's log output; the driver opens the log file, and unit tests and perf benchmarks set it up themselves.

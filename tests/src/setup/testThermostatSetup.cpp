@@ -169,9 +169,9 @@ namespace
      * what it wrote
      */
     template <typename Writer>
-    std::string readLogWrittenBy(engine::MDEngine &engine, Writer write)
+    std::string readLogWrittenBy(Writer write)
     {
-        auto &logOutput = engine.getEngineOutput().getLogOutput();
+        auto &logOutput = out::LogOutput::get();
 
         write();
         logOutput.close();
@@ -192,10 +192,8 @@ TEST_F(TestSetup, thermostatLogPrintsTheTemperatureUnitOnce)
     finalizeTargetTemperature(*_settings);
     setup::ThermostatSetup thermostatSetup(*_mdEngine);
 
-    const auto text = readLogWrittenBy(
-        *_mdEngine,
-        [&] { thermostatSetup.writeBerendsenInfo(); }
-    );
+    const auto text =
+        readLogWrittenBy([&] { thermostatSetup.writeBerendsenInfo(); });
 
     EXPECT_NE(text.find("Target temperature: 300 K\n"), std::string::npos)
         << text;
@@ -212,10 +210,8 @@ TEST_F(TestSetup, langevinLogPrintsTheFrictionInPerPicosecond)
     _settings->thermostatSettings.set_frictionByUser(2.0e12 * Hz);
     setup::ThermostatSetup thermostatSetup(*_mdEngine);
 
-    const auto text = readLogWrittenBy(
-        *_mdEngine,
-        [&] { thermostatSetup.writeLangevinInfo(); }
-    );
+    const auto text =
+        readLogWrittenBy([&] { thermostatSetup.writeLangevinInfo(); });
 
     EXPECT_NE(text.find("Friction:           2 1/ps"), std::string::npos)
         << text;
@@ -231,10 +227,8 @@ TEST_F(TestSetup, temperatureRampLogPrintsTheUnitOnce)
     finalizeTargetTemperature(*_settings);
     setup::ThermostatSetup thermostatSetup(*_mdEngine);
 
-    const auto text = readLogWrittenBy(
-        *_mdEngine,
-        [&] { thermostatSetup.writeTemperatureRampInfo(); }
-    );
+    const auto text =
+        readLogWrittenBy([&] { thermostatSetup.writeTemperatureRampInfo(); });
 
     EXPECT_NE(text.find("Start temp:          100 K\n"), std::string::npos)
         << text;

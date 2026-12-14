@@ -355,3 +355,49 @@ TEST_F(TestCVSection, missingEnd)
         "Section cvs section ended abnormally in file " + _fileName + "!"
     );
 }
+
+/**
+ * @brief labels that would clash with the other columns of the output file are
+ * refused, similar ones are allowed
+ */
+TEST_F(TestCVSection, reservedLabels)
+{
+    for (const std::string label : {"step", "time", "bias_total", "bias_1_d"})
+    {
+        EXPECT_THROW_MSG(
+            _read("cvs\n" + label + " distance atoms=1,2\nend\n"),
+            exc::CVFileException,
+            "Line 2: the CV label '" + label +
+                "' is reserved for the output file - \"step\", \"time\" and "
+                "labels starting with \"bias_\" are not allowed"
+        );
+    }
+
+    EXPECT_NO_THROW(_read(
+        "cvs\n"
+        "bias distance atoms=1,2\n"
+        "timestep distance atoms=1,2\n"
+        "my_bias_1 distance atoms=1,2\n"
+        "end\n"
+    ));
+}
+
+/**
+ * @brief the CVs are kept in the order of the file
+ */
+TEST_F(TestCVSection, orderOfTheFile)
+{
+    _read(
+        "cvs\n"
+        "zeta distance atoms=1,2\n"
+        "alpha angle atoms=1,2,3\n"
+        "mid distance atoms=2,3\n"
+        "end\n"
+    );
+
+    const auto &specs = _cvSpecManager.get_specs();
+    ASSERT_EQ(specs.size(), 3);
+    EXPECT_EQ(specs[0].label, CVLabel("zeta"));
+    EXPECT_EQ(specs[1].label, CVLabel("alpha"));
+    EXPECT_EQ(specs[2].label, CVLabel("mid"));
+}

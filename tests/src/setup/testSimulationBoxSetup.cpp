@@ -36,6 +36,7 @@
 #include "fileSettings.hpp"
 #include "forceFieldSettings.hpp"
 #include "generalSettings.hpp"
+#include "logOutput.hpp"
 #include "molecule.hpp"
 #include "moleculeType.hpp"
 #include "orthorhombicBox.hpp"
@@ -759,8 +760,7 @@ void TestZeroVelocityWarning::SetUp()
 
 std::string TestZeroVelocityWarning::_writeSetupInfoAndReadLog()
 {
-    const auto logFileName =
-        _engine->getEngineOutput().getLogOutput().get_fileName();
+    const auto logFileName = out::LogOutput::get().get_fileName();
     _settings->fileSettings.set_startFileByUser("input.rst");
 
     setup::SimulationBoxSetup(*_engine).writeSetupInfo();

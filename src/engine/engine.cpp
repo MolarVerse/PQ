@@ -28,10 +28,8 @@
 #include "celllist.hpp"
 #include "cvs/bias/biasManager.hpp"
 #include "fileSettings.hpp"
-#include "logOutput.hpp"
 #include "potentialBruteForce.hpp"
 #include "settings.hpp"
-#include "stdoutOutput.hpp"
 
 namespace engine
 {
@@ -149,26 +147,6 @@ namespace engine
     EngineOutput &Engine::getEngineOutput() { return _engineOutput; }
 
     /**
-     * @brief get the reference to the log output
-     *
-     * @return LogOutput&
-     */
-    out::LogOutput &Engine::getLogOutput()
-    {
-        return _engineOutput.getLogOutput();
-    }
-
-    /**
-     * @brief get the reference to the stdout output
-     *
-     * @return StdoutOutput&
-     */
-    out::StdoutOutput &Engine::getStdoutOutput()
-    {
-        return _engineOutput.getStdoutOutput();
-    }
-
-    /**
      * @brief get the TimingsOutput
      *
      * @return TimingsOutput&
@@ -263,6 +241,23 @@ namespace engine
     const cv::BiasManager &Engine::getBiasManager() const
     {
         return *_biasManager;
+    }
+
+    /**
+     * @brief get the non-const reference to the bias manager
+     *
+     * @return cv::BiasManager&
+     */
+    cv::BiasManager &Engine::getBiasManager() { return *_biasManager; }
+
+    /**
+     * @brief set the bias manager for the engine
+     *
+     * @param biasManager the unique pointer to the bias manager to be set
+     */
+    void Engine::setBiasManager(std::unique_ptr<cv::BiasManager> biasManager)
+    {
+        _biasManager = std::move(biasManager);
     }
 
 }   // namespace engine

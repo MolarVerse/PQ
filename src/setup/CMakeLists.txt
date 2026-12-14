@@ -1,5 +1,4 @@
 set(setup_source_files
-    setupBase.cpp
     setup.cpp
     simulationBoxSetup.cpp
     celllistSetup.cpp
@@ -21,6 +20,7 @@ set(setup_source_files
 
 add_library(setup
     ${setup_source_files}
+    cvSetup.cpp
 )
 
 target_include_directories(setup
@@ -49,6 +49,7 @@ target_link_libraries(setup
     PRIVATE
     intraWater
     file
+    cvFileReader
 )
 
 if(BUILD_WITH_MPI)

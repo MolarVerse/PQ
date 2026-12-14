@@ -22,9 +22,53 @@
 
 #include <gtest/gtest.h>
 
+#include <filesystem>
+#include <system_error>
+
+#include "logOutput.hpp"
+
 #ifdef WITH_MPI
 #include "mpi.hpp"
 #endif
+
+namespace
+{
+    /**
+     * @brief gives every test a fresh, log file named default.log
+     *
+     * @details The log output is a process-wide singleton and the driver, which
+     * normally opens it, does not run in unit tests. Without a file name,
+     * everything that logs would throw, and without a reset one test would see
+     * the file and queued warnings of the previous one.
+     */
+    class LogFileListener : public ::testing::EmptyTestEventListener
+    {
+       private:
+        std::filesystem::path _logFile;
+
+       public:
+        LogFileListener();
+
+        void OnTestStart(const ::testing::TestInfo & /*unused*/) override;
+
+        void OnTestEnd(const ::testing::TestInfo & /*unused*/) override;
+    };
+
+    LogFileListener::LogFileListener() : _logFile("default.log") {}
+
+    void LogFileListener::OnTestStart(const ::testing::TestInfo & /*unused*/)
+    {
+        out::LogOutput::get().set_fileName(_logFile.string());
+    }
+
+    void LogFileListener::OnTestEnd(const ::testing::TestInfo & /*unused*/)
+    {
+        out::LogOutput::get().close();
+
+        std::error_code errorCode;
+        std::filesystem::remove(_logFile, errorCode);
+    }
+}   // namespace
 
 int main(int argc, char **argv)
 {
@@ -35,6 +79,7 @@ int main(int argc, char **argv)
 #endif
 
     ::testing::InitGoogleTest(&argc, argv);
+    ::testing::UnitTest::GetInstance()->listeners().Append(new LogFileListener);
     const auto result = RUN_ALL_TESTS();
 
 #ifdef WITH_MPI

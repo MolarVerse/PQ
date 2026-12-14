@@ -30,6 +30,7 @@ Some setup files are only required for specific modes:
     | ``topology_file`` is required when ``force-field`` is set to ``bonded`` or ``on``, or when ``shake`` is set to ``on`` or ``shake``.
     | ``parameter_file`` is required when ``force-field`` is set to ``bonded`` or ``on``.
     | ``mshake_file`` is required when ``shake = mshake`` is selected.
+    | ``cv_file`` is required when ``enhanced-sampling = on`` is set.
     | ``dftb_file`` is required for direct DFTB+ calculations.
 
 Unknown Job Type

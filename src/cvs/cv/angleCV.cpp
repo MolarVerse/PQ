@@ -33,7 +33,7 @@ namespace cv
 {
 
     /**
-     * @brief Construct a new Angle CV:: Angle CV object
+     * @brief Construct a new AngleCV object
      *
      * @param vertexAtom the central atom forming the angle
      * @param atom2 the first neighboring atom
@@ -152,7 +152,7 @@ namespace cv
     {
         return std::format(
             R"({}, Angle CV between atoms, vertex atom "{}", arm atoms "{}" and "{}")",
-            get_label().toString(),
+            get_label().get(),
             get_atoms()[0]->getName(),
             get_atoms()[1]->getName(),
             get_atoms()[2]->getName()

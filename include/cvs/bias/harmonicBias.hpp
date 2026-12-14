@@ -64,7 +64,9 @@ namespace cv
         );
 
         [[nodiscard]]
-        EnergyPerMol apply(const molsys::SimulationBox& simulationBox) override;
+        EnergyPerMol evaluate(
+            const molsys::SimulationBox& simulationBox
+        ) override;
 
         [[nodiscard]]
         CVLabel getCVLabel() const override;

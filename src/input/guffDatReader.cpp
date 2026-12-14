@@ -50,7 +50,6 @@
 #include "potentialSettings.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
-#include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
@@ -72,13 +71,11 @@ namespace input::guffdat
      * @param simulationBox the simulation box containing the molecular system
      * @param guffNonCoulomb the non-coulombic guff potential object to be
      * populated
-     * @param logOutput the log output object for writing status messages
      */
     void readGuffDat(
         const Settings        &settings,
         molsys::SimulationBox &simulationBox,
-        pot::GuffNonCoulomb   &guffNonCoulomb,
-        out::LogOutput        &logOutput
+        pot::GuffNonCoulomb   &guffNonCoulomb
     )
     {
         if (!isNeeded(settings))
@@ -86,8 +83,7 @@ namespace input::guffdat
 
         const auto &guffdatFileName = settings.fileSettings.get_guffDatFile();
 
-        out::StdoutOutput::writeRead("Guffdat File", guffdatFileName);
-        logOutput.writeRead("Guffdat File", guffdatFileName);
+        out::LogOutput::get().writeRead("Guffdat File", guffdatFileName, true);
 
         bool isInterWaterModelSet =
             settings.waterModelSettings.isInterWaterModelSetAndNotNone();

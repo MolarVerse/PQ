@@ -270,23 +270,31 @@ namespace cli::detail
         if (settings.constraintSettings.isActive() ||
             settings.forceFieldSettings.isActive())
         {
-            if (!settings.fileSettings.isTopologyFileNameSetByUser())
+            if (!settings.fileSettings.is_topologyFileSetByUser())
                 throw exc::InputFileException(
                     "Topology file needed for requested simulation setup"
                 );
         }
 
         if (settings.forceFieldSettings.isActive() &&
-            !settings.fileSettings.isParameterFileNameSetByUser())
+            !settings.fileSettings.is_parameterFileSetByUser())
             throw exc::InputFileException(
                 "Parameter file needed for requested simulation setup"
             );
 
         if (settings.constraintSettings.isMShakeActivated() &&
-            !settings.fileSettings.isMShakeFileNameSetByUser())
+            !settings.fileSettings.is_mShakeFileSetByUser())
             throw exc::InputFileException(
                 "M-SHAKE file needed for requested simulation setup"
             );
+
+        if (settings.generalSettings.get_cvsActivated())
+        {
+            if (!settings.fileSettings.is_cvFileSetByUser())
+                throw exc::InputFileException(
+                    "CV file needed for requested simulation setup"
+                );
+        }
 
         validateExternalQMScriptSelection(
             settings.qmSettings,
@@ -299,7 +307,7 @@ namespace cli::detail
     {
         requireFile(settings.fileSettings.get_startFile(), "Start file");
 
-        if (settings.fileSettings.isRingPolymerStartFileNameSetByUser())
+        if (settings.fileSettings.is_rpmdStartFileSetByUser())
         {
             requireFile(
                 settings.fileSettings.get_rpmdStartFile(),
@@ -307,7 +315,7 @@ namespace cli::detail
             );
         }
 
-        if (settings.fileSettings.isIntraNonBondedFileNameSetByUser())
+        if (settings.fileSettings.is_intraNonBondedFileSetByUser())
         {
             requireFile(
                 settings.fileSettings.get_intraNonBondedFile(),
@@ -347,7 +355,7 @@ namespace cli::detail
             );
         }
 
-        if (settings.fileSettings.isMShakeFileNameSetByUser())
+        if (settings.fileSettings.is_mShakeFileSetByUser())
         {
             requireFile(settings.fileSettings.get_mShakeFile(), "M-SHAKE file");
         }

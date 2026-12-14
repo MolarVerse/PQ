@@ -36,6 +36,7 @@
 #include "forceFieldNonCoulomb.hpp"
 #include "forceFieldSettings.hpp"
 #include "guffNonCoulomb.hpp"
+#include "logOutput.hpp"
 #include "potential.hpp"
 #include "potentialSettings.hpp"
 #include "simulationBox.hpp"
@@ -51,8 +52,7 @@ namespace setup
      */
     void setupPotential(engine::Engine &engine)
     {
-        out::StdoutOutput::writeSetup("MM potential");
-        engine.getLogOutput().writeSetup("MM potential");
+        out::LogOutput::get().writeSetup("MM potential", true);
 
         PotentialSetup potentialSetup(engine);
         potentialSetup.setup();
@@ -251,7 +251,7 @@ namespace setup
      */
     void PotentialSetup::writeCoulombInfo() const
     {
-        auto       &log               = _engine.getLogOutput();
+        auto       &log               = out::LogOutput::get();
         const auto &potentialSettings = _engine.getSettings().potentialSettings;
 
         const auto coulLRType = potentialSettings.get_coulombLRType();
@@ -303,7 +303,7 @@ namespace setup
      */
     void PotentialSetup::writeNonCoulombInfo() const
     {
-        auto &log = _engine.getLogOutput();
+        auto &log = out::LogOutput::get();
 
         if (_engine.getSettings().forceFieldSettings.isNonCoulombicActive())
         {
