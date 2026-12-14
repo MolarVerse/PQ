@@ -25,6 +25,8 @@
 
 #include <string>
 
+struct Settings;
+
 namespace driver
 {
     /**
@@ -34,7 +36,10 @@ namespace driver
     class Driver
     {
        public:
-        static void run(const std::string &inputFileName);
+        static void run(const std::string& inputFileName);
+
+       private:
+        static void _openLogFile(const Settings& settings);
     };
 }   // namespace driver
 

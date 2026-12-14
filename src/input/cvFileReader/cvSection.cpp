@@ -35,6 +35,19 @@
 
 namespace input::cv
 {
+    namespace
+    {
+        /**
+         * @brief true if a label would clash with another column of the CV
+         * output file
+         */
+        bool isReservedLabel(const std::string &label)
+        {
+            return label == "step" || label == "time" ||
+                   label.starts_with("bias_");
+        }
+    }   // namespace
+
     /**
      * @brief Constructs the CV section.
      *
@@ -76,6 +89,20 @@ namespace input::cv
         }
 
         const auto label = CVLabel(lineElements[0]);
+
+        if (isReservedLabel(label.get()))
+        {
+            throw exc::CVFileException(
+                std::format(
+                    "Line {}: the CV label '{}' is reserved for the output "
+                    "file - \"step\", \"time\" and labels starting with "
+                    "\"bias_\" are not allowed",
+                    lineNumber,
+                    label.get()
+                )
+            );
+        }
+
         const auto typeOptional =
             CVTypeMeta::from_stringCaseInsensitive(lineElements[1]);
 

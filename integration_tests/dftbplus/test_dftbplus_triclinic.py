@@ -106,7 +106,7 @@ def test_dftbplus_triclinic_box(test_with_data_dir):
     assert angles == pytest.approx(ANGLES, abs=1e-6)
 
     check_pq_output(PREFIX, "dftbplus", "ref_data_triclinic",
-                    force_atol=DFTB_FORCE_ATOL)
+                    force_atol=DFTB_FORCE_ATOL, extra_outputs=())
 
 
 @pytest.mark.parametrize("example_dir", ["dftbplus/"], indirect=False)
@@ -127,7 +127,7 @@ def test_dftbplus_triclinic_box_full_anisotropic_manostat(test_with_data_dir):
         assert abs(boxes[-1][index] - expected) > 1e-3
 
     check_pq_output(PREFIX, "dftbplus", "ref_data_triclinic_npt",
-                    force_atol=DFTB_FORCE_ATOL)
+                    force_atol=DFTB_FORCE_ATOL, extra_outputs=())
 
 
 @pytest.mark.parametrize("example_dir", ["dftbplus/"], indirect=False)

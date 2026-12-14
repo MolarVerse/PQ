@@ -53,44 +53,30 @@ namespace
     class TestableManostatSetup : public setup::ManostatSetup
     {
        public:
-        static void writeManostatSelection(
-            out::LogOutput         &logOutput,
-            const ManostatSettings &settings
-        );
+        static void writeManostatSelection(const ManostatSettings &settings);
 
-        static void writeBerendsenSetup(
-            out::LogOutput         &logOutput,
-            const ManostatSettings &settings
-        );
+        static void writeBerendsenSetup(const ManostatSettings &settings);
 
-        static void writeIsotropy(
-            out::LogOutput         &logOutput,
-            const ManostatSettings &settings
-        );
+        static void writeIsotropy(const ManostatSettings &settings);
     };
 
     void TestableManostatSetup::writeManostatSelection(
-        out::LogOutput         &logOutput,
         const ManostatSettings &settings
     )
     {
-        _writeManostatSelection(logOutput, settings);
+        _writeManostatSelection(settings);
     }
 
     void TestableManostatSetup::writeBerendsenSetup(
-        out::LogOutput         &logOutput,
         const ManostatSettings &settings
     )
     {
-        _writeBerendsenSetup(logOutput, settings);
+        _writeBerendsenSetup(settings);
     }
 
-    void TestableManostatSetup::writeIsotropy(
-        out::LogOutput         &logOutput,
-        const ManostatSettings &settings
-    )
+    void TestableManostatSetup::writeIsotropy(const ManostatSettings &settings)
     {
-        _writeIsotropy(logOutput, settings);
+        _writeIsotropy(settings);
     }
 
     /**
@@ -108,8 +94,9 @@ namespace
             );
         }
 
-        out::LogOutput logOutput(fileName);
-        std::forward<Writer>(writer)(logOutput);
+        auto &logOutput = out::LogOutput::get();
+        logOutput.set_fileName(fileName);
+        std::forward<Writer>(writer)();
         logOutput.close();
 
         std::ifstream            file(fileName);
@@ -425,7 +412,7 @@ TEST_F(TestSetup, setupMolecularManostatsWarnForAtomicVirial)
     for (const auto type : types)
     {
         _settings->manostatSettings.set_manostatTypeByUser(type);
-        auto                &log         = _mdEngine->getLogOutput();
+        auto                &log         = out::LogOutput::get();
         const auto           logFileName = log.get_fileName();
         setup::ManostatSetup setup(*_mdEngine);
         testing::internal::CaptureStdout();
@@ -480,8 +467,8 @@ TEST(TestManostatSetupOutput, selectionNamesTheManostat)
         settings.set_manostatTypeByUser(type);
 
         const auto lines = writtenLines(
-            [&settings](auto &log)
-            { TestableManostatSetup::writeManostatSelection(log, settings); }
+            [&settings]()
+            { TestableManostatSetup::writeManostatSelection(settings); }
         );
 
         EXPECT_EQ(lines, (std::vector<std::string>{info(text), ""}));
@@ -495,10 +482,9 @@ TEST(TestManostatSetupOutput, berendsenSetupWritesPressureTauAndCompressibility)
     settings.set_tauByUser(0.2 * ps);
     settings.set_compressibilityByUser(4.0 * per_bar);
 
-    const auto lines = writtenLines(
-        [&settings](auto &log)
-        { TestableManostatSetup::writeBerendsenSetup(log, settings); }
-    );
+    const auto lines =
+        writtenLines([&settings]()
+                     { TestableManostatSetup::writeBerendsenSetup(settings); });
 
     EXPECT_EQ(
         lines,
@@ -517,10 +503,9 @@ TEST(TestManostatSetupOutput, relaxationTimeIsWrittenInPicosecondsForAnyUnit)
     settings.set_targetPressureByUser(1.0 * bar);
     settings.set_tauByUser(500.0 * fs);
 
-    const auto lines = writtenLines(
-        [&settings](auto &log)
-        { TestableManostatSetup::writeBerendsenSetup(log, settings); }
-    );
+    const auto lines =
+        writtenLines([&settings]()
+                     { TestableManostatSetup::writeBerendsenSetup(settings); });
 
     ASSERT_EQ(lines.size(), 4U);
     EXPECT_EQ(lines[1], info("Relaxation time: 0.5 ps"));
@@ -540,10 +525,9 @@ TEST(TestManostatSetupOutput, isotropyWritesOneLineForTheSimpleModes)
         ManostatSettings settings;
         settings.set_isotropyByUser(isotropy);
 
-        const auto lines = writtenLines(
-            [&settings](auto &log)
-            { TestableManostatSetup::writeIsotropy(log, settings); }
-        );
+        const auto lines =
+            writtenLines([&settings]()
+                         { TestableManostatSetup::writeIsotropy(settings); });
 
         EXPECT_EQ(lines, (std::vector<std::string>{info(text), ""}));
     }
@@ -576,10 +560,9 @@ TEST(TestManostatSetupOutput, semiIsotropicNamesTheAnisotropicAndIsotropicAxes)
         ManostatSettings settings;
         settings.set_isotropyByUser(isotropy);
 
-        const auto lines = writtenLines(
-            [&settings](auto &log)
-            { TestableManostatSetup::writeIsotropy(log, settings); }
-        );
+        const auto lines =
+            writtenLines([&settings]()
+                         { TestableManostatSetup::writeIsotropy(settings); });
 
         EXPECT_EQ(
             lines,
@@ -630,7 +613,7 @@ TEST_F(TestSetup, setupWritesSelectionParametersAndIsotropyInOrder)
         SCOPED_TRACE(static_cast<int>(type));
         _settings->manostatSettings.set_manostatTypeByUser(type);
 
-        auto             &log      = _mdEngine->getLogOutput();
+        auto             &log      = out::LogOutput::get();
         const std::string fileName = log.get_fileName();
         // Remove any existing log file before starting the test to ensure a
         // clean slate. If not present it will simply return a non-zero value,

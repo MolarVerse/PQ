@@ -6,6 +6,7 @@ target_link_libraries(pq_test_main
     PUBLIC
     gtest
     gmock
+    output
 )
 
 if(BUILD_WITH_MPI)

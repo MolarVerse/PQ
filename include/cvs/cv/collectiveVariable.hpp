@@ -67,8 +67,6 @@ namespace cv
     {
        public:
         using value_type = Q;
-        // for dEdCV
-        using gradient_type = mstd::quantity<EnergyPerMol::unit / Q::unit>;
 
        private:
         std::vector<molsys::Atom *> _atoms;
@@ -108,7 +106,7 @@ namespace cv
          */
         virtual void applyBiasForce(
             const molsys::SimulationBox &simulationBox,
-            const gradient_type         &dEdCV
+            const ForceFor<Q>           &dEdCV
         ) const = 0;
 
         /**

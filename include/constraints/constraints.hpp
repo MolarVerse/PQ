@@ -29,6 +29,7 @@
 
 #include "bondConstraint.hpp"
 #include "distanceConstraint.hpp"
+#include "enums/virial.hpp"
 #include "mShakeReference.hpp"
 #include "units/unit_types.hpp"
 
@@ -70,6 +71,9 @@ namespace constraints
 
         std::vector<BondConstraint>     _bondConstraints;
         std::vector<DistanceConstraint> _distanceConstraints;
+
+        linalg::StaticMatrix3x3<Action> _mShakeImpulseVirial =
+            linalg::StaticMatrix3x3<Action>::zero();
 
        public:
         explicit Constraints(const ConstraintSettings &constraintSettings);
@@ -134,6 +138,12 @@ namespace constraints
          * standard setter methods *
          ***************************/
 
+        [[nodiscard]] VirialPerMol calculateVirial(
+            const molsys::SimulationBox &simulationBox,
+            VirialType                   virialType,
+            const Time                  &timeStep
+        ) const;
+
         void setStartTime(const Time &startTime);
 
        private:
@@ -149,6 +159,14 @@ namespace constraints
         void _applyRattle();
         void _applyMRattle(molsys::SimulationBox &simulationBox);
 
+        void _addMShakeImpulseVirial(
+            const molsys::SimulationBox &simulationBox,
+            const std::vector<Vel3D>    &velocitiesBefore,
+            bool                         useOldPositions
+        );
+        [[nodiscard]] std::vector<Vel3D> _mShakeVelocities(
+            const molsys::SimulationBox &simulationBox
+        ) const;
         void _applyDistanceConstraints(
             const molsys::SimulationBox &simulationBox,
             physicalData::PhysicalData  &physicalData,

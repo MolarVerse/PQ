@@ -36,6 +36,7 @@
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "generalSettings.hpp"
+#include "logOutput.hpp"
 #include "moldescriptorReader.hpp"
 #include "restartFileReader.hpp"
 #include "restartFileSection.hpp"
@@ -96,8 +97,7 @@ TEST_F(TestRstFileReader, rstFileReading)
     ASSERT_NO_THROW(
         input::restartFile::readRestartFile(
             _settings,
-            _engine->get_simulationBox(),
-            _engine->getLogOutput()
+            _engine->get_simulationBox()
         )
     );
 }
@@ -127,8 +127,7 @@ TEST_F(TestRstFileReader, startFileWithoutAtomsIsRefused)
         ASSERT_THROW_MSG(
             input::restartFile::readRestartFile(
                 _settings,
-                _engine->get_simulationBox(),
-                _engine->getLogOutput()
+                _engine->get_simulationBox()
             ),
             exc::RstFileException,
             "Start file \"start_file_without_atoms.rst\" contains no atoms - a "
@@ -165,10 +164,9 @@ TEST_F(TestRstFileReader, writeStepInfoMD)
         );
     input::restartFile::readRestartFile(
         _settings,
-        _engine->get_simulationBox(),
-        _engine->getLogOutput()
+        _engine->get_simulationBox()
     );
-    _engine->getLogOutput().close();
+    out::LogOutput::get().close();
 
     std::ifstream file("default.log");
     std::string   line;
@@ -217,10 +215,9 @@ TEST_F(TestRstFileReader, writeStepInfoOpt)
         );
     input::restartFile::readRestartFile(
         _settings,
-        _engine->get_simulationBox(),
-        _engine->getLogOutput()
+        _engine->get_simulationBox()
     );
-    _engine->getLogOutput().close();
+    out::LogOutput::get().close();
 
     std::ifstream file("default.log");
     std::string   line;
@@ -279,8 +276,7 @@ TEST_F(TestRstFileReader, readsMetaData)
     ASSERT_NO_THROW(
         input::restartFile::readRestartFile(
             _settings,
-            _engine->get_simulationBox(),
-            _engine->getLogOutput()
+            _engine->get_simulationBox()
         )
     );
 
@@ -332,8 +328,7 @@ namespace
         {
             input::restartFile::readRestartFile(
                 settings,
-                engine.get_simulationBox(),
-                engine.getLogOutput()
+                engine.get_simulationBox()
             );
         }
         catch (...)
@@ -477,8 +472,7 @@ TEST_F(TestRstFileReader, noRestartVersionIsSilent)
     testing::internal::CaptureStdout();
     input::restartFile::readRestartFile(
         _settings,
-        _engine->get_simulationBox(),
-        _engine->getLogOutput()
+        _engine->get_simulationBox()
     );
     const auto output = testing::internal::GetCapturedStdout();
 
@@ -508,8 +502,7 @@ TEST_F(TestRstFileReader, noMetaDataKeepsVersionInvalid)
         );
     input::restartFile::readRestartFile(
         _settings,
-        _engine->get_simulationBox(),
-        _engine->getLogOutput()
+        _engine->get_simulationBox()
     );
 
     EXPECT_FALSE(isValid(_settings.generalSettings.get_restartVersion()));
@@ -543,8 +536,7 @@ TEST_F(TestRstFileReader, malformedMetaDataThrows)
     EXPECT_THROW_MSG(
         input::restartFile::readRestartFile(
             _settings,
-            _engine->get_simulationBox(),
-            _engine->getLogOutput()
+            _engine->get_simulationBox()
         ),
         exc::RstFileException,
         "Unrecognized metadata key 'colour' at line 1"

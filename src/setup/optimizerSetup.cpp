@@ -34,6 +34,7 @@
 #include "enums/convergence.hpp"
 #include "expDecay.hpp"
 #include "generalSettings.hpp"
+#include "logOutput.hpp"
 #include "mmEvaluator.hpp"
 #include "optEngine.hpp"
 #include "optimizerSettings.hpp"
@@ -53,8 +54,7 @@ namespace setup
         if (!isOptJobType(engine.getSettings().generalSettings.get_jobType()))
             return;
 
-        out::StdoutOutput::writeSetup("Optimizer");
-        engine.getLogOutput().writeSetup("Optimizer");
+        out::LogOutput::get().writeSetup("Optimizer", true);
 
         OptimizerSetup optimizerSetup(
             dynamic_cast<engine::OptEngine &>(engine)
@@ -377,7 +377,7 @@ namespace setup
         const auto rmsForceMsg =
             std::format("RMS Force convergence:       {}", rmsForceConvStr);
 
-        auto &logOutput = _optEngine.getLogOutput();
+        auto &logOutput = out::LogOutput::get();
 
         logOutput.writeSetupInfo(optMsg);
         logOutput.writeEmptyLine();

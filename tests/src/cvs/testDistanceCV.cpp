@@ -38,13 +38,13 @@ class TestDistanceCV : public TestCV
 {
    protected:
     static double _value(
-        const cv::DistanceCV        &distanceCV,
+        cv::DistanceCV              &distanceCV,
         const molsys::SimulationBox &simulationBox
     );
 };
 
 double TestDistanceCV::_value(
-    const cv::DistanceCV        &distanceCV,
+    cv::DistanceCV              &distanceCV,
     const molsys::SimulationBox &simulationBox
 )
 {
@@ -59,7 +59,7 @@ TEST_F(TestDistanceCV, calculate)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({3.0, 4.0, 0.0});
 
-    const cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
 
     EXPECT_DOUBLE_EQ(_value(distanceCV, _simulationBox), 5.0);
 
@@ -78,8 +78,8 @@ TEST_F(TestDistanceCV, calculateIsSymmetric)
     auto *atom1 = _addAtom({0.3, 1.2, -0.7});
     auto *atom2 = _addAtom({2.9, -0.4, 1.9});
 
-    const cv::DistanceCV forward(atom1, atom2, CVLabel("forward"));
-    const cv::DistanceCV backward(atom2, atom1, CVLabel("backward"));
+    cv::DistanceCV forward(atom1, atom2, CVLabel("forward"));
+    cv::DistanceCV backward(atom2, atom1, CVLabel("backward"));
 
     EXPECT_DOUBLE_EQ(
         _value(forward, _simulationBox),
@@ -95,7 +95,7 @@ TEST_F(TestDistanceCV, calculateUsesTheMinimumImage)
     auto *atom1 = _addAtom({0.5, 0.5, 0.5});
     auto *atom2 = _addAtom({9.5, 0.5, 0.5});
 
-    const cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
 
     EXPECT_NEAR(_value(distanceCV, _simulationBox), 1.0, 1e-12);
 
@@ -167,7 +167,7 @@ TEST_F(TestDistanceCV, describe)
 
     EXPECT_EQ(
         distanceCV.describe(),
-        R"(CVLabel(distanceCV), distance CV between atom "OW" and atom "HW")"
+        R"(distanceCV, distance CV between atom "OW" and atom "HW")"
     );
 }
 
@@ -284,7 +284,7 @@ TEST_F(TestDistanceCV, applyBiasForceEqualsTheNumericalGradient)
         auto *atom1 = _addAtom(geometry[0]);
         auto *atom2 = _addAtom(geometry[1]);
 
-        const cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+        cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
 
         distanceCV.applyBiasForce(
             _simulationBox,

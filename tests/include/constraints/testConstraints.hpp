@@ -81,6 +81,8 @@ class TestConstraints : public ::testing::Test
      * @return std::unique_ptr<molsys::SimulationBox>
      */
     [[nodiscard]] static std::unique_ptr<molsys::SimulationBox> _makeDimerBox();
+    [[nodiscard]] static std::unique_ptr<molsys::SimulationBox> _makeTwoMoleculeDimerBox(
+    );
 
     /**
      * @brief a box with one water-like molecule (masses 16, 1, 1), O-H 1 Å and
@@ -209,6 +211,45 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::_makeDimerBox()
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
     };
     simulationBox->setBox(orthoBox, false);
+
+    return simulationBox;
+}
+
+/**
+ * The dimer of _makeDimerBox with each atom in its own molecule.
+ */
+inline std::unique_ptr<molsys::SimulationBox> TestConstraints::
+    _makeTwoMoleculeDimerBox()
+{
+    auto simulationBox = std::make_unique<molsys::SimulationBox>();
+
+    const auto positions =
+        std::vector<linalg::Vec3D>{{1.0, 1.0, 1.0}, {2.1, 1.0, 1.0}};
+    const auto masses = std::vector<double>{1.0, 3.0};
+
+    for (size_t index = 0; index < positions.size(); ++index)
+    {
+        auto molecule = molsys::Molecule();
+        auto atom     = std::make_shared<molsys::Atom>();
+
+        atom->setPosition(positions[index] * angstrom);
+        atom->setVelocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
+        atom->setMass(masses[index] * g_per_mol);
+
+        molecule.addAtom(atom);
+        simulationBox->addMolecule(molecule);
+        simulationBox->addAtom(atom);
+    }
+
+    molsys::OrthorhombicBox orthoBox{
+        {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+    };
+    simulationBox->setBox(orthoBox, false);
+
+    for (auto &molecule : simulationBox->getMolecules())
+    {
+        molecule.calculateCenterOfMass(simulationBox->getBox());
+    }
 
     return simulationBox;
 }

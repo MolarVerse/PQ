@@ -22,5 +22,6 @@ step_number,overall number of simulation steps so far,\-,A
 *E*:sub:`χ-NH`,friction energy of the Nose Hoover chain thermostat,kcal/mol,NH
 *r*:sub:`lower`, lower bound of the distance constraints,Å,DC
 *r*:sub:`upper`, upper bound of the distance constraints,Å,DC
+*E*:sub:`bias`,sum of the bias energies of :ref:`enhanced sampling <enhancedSamplingKey>` (column ``TOTAL-BIAS``),kcal/mol,ES
 *p*,total momentum,amu Å/fs,A
 looptime,time taken to complete the full MD simulation step,s,A

@@ -49,6 +49,15 @@ class Singleton
     ~Singleton() = default;
 };
 
+/**
+ * @brief Retrieves the singleton instance of the specified type.
+ *
+ * This static method returns a reference to the singleton instance of type T.
+ * The instance is created on the first call and guaranteed to be unique.
+ *
+ * @tparam T The type of the singleton instance.
+ * @return Reference to the singleton instance of type T.
+ */
 template <typename T>
 T& Singleton<T>::get()
 {

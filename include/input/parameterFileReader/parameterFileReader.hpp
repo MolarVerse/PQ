@@ -28,11 +28,6 @@
 
 #include "input/common/beginEndReader.hpp"
 
-namespace out
-{
-    class LogOutput;   // forward declaration
-}   // namespace out
-
 class PotentialSettings;   // forward declaration
 struct Settings;           // forward declaration
 
@@ -52,8 +47,7 @@ namespace input::parameterFile
     void readParameterFile(
         Settings                  &settings,
         pot::ForceFieldNonCoulomb *forceFieldNonCoulomb,
-        ff::ForceField            *forceField,
-        out::LogOutput            &logOutput
+        ff::ForceField            *forceField
     );
 
     /**
