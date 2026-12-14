@@ -1,1 +1,2 @@
 - Fetch the git tags in the stack test: without them PQ was built with an unknown version, left the version line out of the restart file, and the weekly run on `main` failed.
+- Update the expected formats of the stack test to the unit labels that the energy and info files have since #1500 (`kcal_mol-1`, `g_mol-1_Angstrom_fs-1`).
