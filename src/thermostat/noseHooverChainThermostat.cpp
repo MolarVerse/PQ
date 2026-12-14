@@ -168,34 +168,4 @@ namespace thermostat
         return {_zeta.begin(), _zeta.end() - 1};
     }
 
-    /**
-     * @brief get the Nose-Hoover settings
-     *
-     * @return const NoseHooverSettings&
-     */
-    const NoseHooverSettings &NoseHooverChainThermostat::_getNHSettings() const
-    {
-        return *_nhSettings;
-    }
-
-    /**
-     * @brief get the chi values including the boundary term
-     *
-     * @return std::vector<Action>&
-     */
-    std::vector<Action> &NoseHooverChainThermostat::_getChiLinks()
-    {
-        return _chi;
-    }
-
-    /**
-     * @brief get the zeta values including the boundary term
-     *
-     * @return std::vector<Quantity>&
-     */
-    std::vector<Quantity> &NoseHooverChainThermostat::_getZetaLinks()
-    {
-        return _zeta;
-    }
-
 }   // namespace thermostat

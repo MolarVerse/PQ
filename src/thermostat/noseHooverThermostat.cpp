@@ -137,6 +137,9 @@ namespace thermostat
         zeta[0]    += helpRatio * timeStep;
         auto ratio  = helpRatio * chi[0];
 
+        auto energyMomentum = ratio;
+        auto energyFriction = degreesOfFreedom * zeta[0];
+
         for (size_t i = 1; i < chi.size() - 1; ++i)
         {
             chiHelper  = ratio;
@@ -149,9 +152,13 @@ namespace thermostat
             helpRatio  = chi[i] / thermalEnergyTarget * couplingFreqSquared;
             zeta[i]   += helpRatio * timeStep;
             ratio      = helpRatio * chi[i];
+
+            energyMomentum += ratio;
+            energyFriction += zeta[i];
         }
 
-        _storeChainEnergies(simulationBox, physicalData, targetTemperature);
+        physicalData.set_noseHooverMomentumEnergy(energyMomentum);
+        physicalData.set_noseHooverFrictionEnergy(energyFriction);
     }
 
     /**

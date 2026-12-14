@@ -80,6 +80,37 @@ namespace thermostat
             const Temperature           &targetTemperature
         ) const;
     };
+
+    /**
+     * @brief get the Nose-Hoover settings
+     *
+     * @return const NoseHooverSettings&
+     */
+    inline const NoseHooverSettings &NoseHooverChainThermostat::_getNHSettings(
+    ) const
+    {
+        return *_nhSettings;
+    }
+
+    /**
+     * @brief get the chi values including the boundary term
+     *
+     * @return std::vector<Action>&
+     */
+    inline std::vector<Action> &NoseHooverChainThermostat::_getChiLinks()
+    {
+        return _chi;
+    }
+
+    /**
+     * @brief get the zeta values including the boundary term
+     *
+     * @return std::vector<Quantity>&
+     */
+    inline std::vector<Quantity> &NoseHooverChainThermostat::_getZetaLinks()
+    {
+        return _zeta;
+    }
 }   // namespace thermostat
 
 #endif   // THERMOSTAT__NOSE_HOOVER_CHAIN_THERMOSTAT_HPP
