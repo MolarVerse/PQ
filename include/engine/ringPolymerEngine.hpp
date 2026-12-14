@@ -47,10 +47,7 @@ namespace engine
             _averageRingPolymerBeadsPhysicalData;
 
        public:
-        void writeOutput(
-            JobType /*jobType*/,
-            const OutputFileSettings &outputSettings
-        ) override;
+        void writeOutput() override;
 
         void resizeRingPolymerBeadPhysicalData(size_t numberOfBeads);
 
@@ -70,13 +67,6 @@ namespace engine
         [[nodiscard]] std::vector<molsys::SimulationBox> &getRingPolymerBeads();
 
         [[nodiscard]] std::vector<physicalData::PhysicalData> &getRingPolymerBeadsPhysicalData(
-        );
-
-       private:
-        void _writeOutput(
-            const OutputFileSettings &outputSettings,
-            const Time               &timeStep,
-            size_t                    startingStepCount
         );
     };
 

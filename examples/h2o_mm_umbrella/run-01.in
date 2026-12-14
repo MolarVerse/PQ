@@ -1,0 +1,30 @@
+# Umbrella sampling of a water dimer: one window at an O-O distance of 3.5 A
+
+    # Type of this run
+      jobtype = mm-md;
+
+    # Number of steps to be performed and timestep in fs
+      nstep = 100000; timestep = 0.5;
+      output_freq = 20;
+
+    # Temperature coupling
+      thermostat = velocity_rescaling; temp = 298.15; t_relaxation = 0.1;
+      init_velocities = true;
+
+    # Interactions: flexible SPC/Fw water
+      force-field = off;
+      water_intra = spc_fw;
+      water_inter = spc_fw;
+      rcoulomb    = 11.0;
+
+    # Enhanced sampling
+      enhanced-sampling = on;
+      cv_file           = bias.dat;
+
+      integrator = v-verlet;
+
+    # Input files
+      start_file = start.rst;
+
+    # Output files
+      file_prefix = h2o-umbrella-01;

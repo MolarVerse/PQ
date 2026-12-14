@@ -40,7 +40,7 @@ class TestAngleCV : public TestCV
 {
    protected:
     static double _value(
-        const cv::AngleCV           &angleCV,
+        cv::AngleCV                 &angleCV,
         const molsys::SimulationBox &simulationBox
     );
 
@@ -52,7 +52,7 @@ class TestAngleCV : public TestCV
 };
 
 double TestAngleCV::_value(
-    const cv::AngleCV           &angleCV,
+    cv::AngleCV                 &angleCV,
     const molsys::SimulationBox &simulationBox
 )
 {
@@ -79,7 +79,7 @@ TEST_F(TestAngleCV, calculate)
     auto *arm2   = _addAtom({1.0, 0.0, 0.0});
     auto *arm3   = _addAtom({0.0, 2.0, 0.0});
 
-    const cv::AngleCV angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
+    cv::AngleCV angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
 
     EXPECT_NEAR(_value(angleCV, _simulationBox), M_PI / 2.0, 1e-12);
 
@@ -107,9 +107,9 @@ TEST_F(TestAngleCV, calculateDependsOnTheDirectionsOnly)
     auto *arm2   = _addAtom({2.0 + 0.3, 3.0, 4.0});
     auto *arm3   = _addAtom({2.0, 3.0 + 0.1, 4.0});
 
-    const cv::AngleCV reference(vertex, arm2, arm3, CVLabel("reference"));
-    const cv::AngleCV swapped(vertex, arm3, arm2, CVLabel("swapped"));
-    const auto        value = _value(reference, _simulationBox);
+    cv::AngleCV reference(vertex, arm2, arm3, CVLabel("reference"));
+    cv::AngleCV swapped(vertex, arm3, arm2, CVLabel("swapped"));
+    const auto  value = _value(reference, _simulationBox);
 
     EXPECT_NEAR(value, M_PI / 2.0, 1e-12);
     EXPECT_NEAR(_value(swapped, _simulationBox), value, 1e-14);
@@ -129,30 +129,12 @@ TEST_F(TestAngleCV, calculateVertexIsTheFirstAtom)
     auto *atom2 = _addAtom({1.0, 0.0, 0.0});
     auto *atom3 = _addAtom({1.0, 1.0, 0.0});
 
-    EXPECT_NEAR(
-        _value(
-            cv::AngleCV(atom1, atom2, atom3, CVLabel("angle1")),
-            _simulationBox
-        ),
-        M_PI / 4.0,
-        1e-12
-    );
-    EXPECT_NEAR(
-        _value(
-            cv::AngleCV(atom2, atom1, atom3, CVLabel("angle2")),
-            _simulationBox
-        ),
-        M_PI / 2.0,
-        1e-12
-    );
-    EXPECT_NEAR(
-        _value(
-            cv::AngleCV(atom3, atom1, atom2, CVLabel("angle3")),
-            _simulationBox
-        ),
-        M_PI / 4.0,
-        1e-12
-    );
+    cv::AngleCV angle1(atom1, atom2, atom3, CVLabel("angle1"));
+    cv::AngleCV angle2(atom2, atom1, atom3, CVLabel("angle2"));
+    cv::AngleCV angle3(atom3, atom1, atom2, CVLabel("angle3"));
+    EXPECT_NEAR(_value(angle1, _simulationBox), M_PI / 4.0, 1e-12);
+    EXPECT_NEAR(_value(angle2, _simulationBox), M_PI / 2.0, 1e-12);
+    EXPECT_NEAR(_value(angle3, _simulationBox), M_PI / 4.0, 1e-12);
 }
 
 /**
@@ -165,7 +147,7 @@ TEST_F(TestAngleCV, calculateUsesTheMinimumImage)
     auto *arm2   = _addAtom({9.5, 0.5, 5.0});   // at (-0.5, 0.5, 5)
     auto *arm3   = _addAtom({0.5, 9.5, 5.0});   // at (0.5, -0.5, 5)
 
-    const cv::AngleCV angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
+    cv::AngleCV angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
 
     // directions (-1, 0, 0) and (0, -1, 0) from the vertex ... the unwrapped
     // arms are at (-1, 0, 0) and (0, -1, 0) relative to the vertex
@@ -188,7 +170,7 @@ TEST_F(TestAngleCV, difference)
     auto *arm2   = _addAtom({1.0, 0.0, 0.0});
     auto *arm3   = _addAtom({0.0, 1.0, 0.0});
 
-    const cv::AngleCV angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
+    cv::AngleCV angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
 
     EXPECT_NEAR(_differenceInRad(angleCV, 1.0, 0.25), 0.75, 1e-12);
     EXPECT_NEAR(_differenceInRad(angleCV, 0.25, 1.0), -0.75, 1e-12);
@@ -239,7 +221,7 @@ TEST_F(TestAngleCV, describe)
 
     EXPECT_EQ(
         angleCV.describe(),
-        R"(CVLabel(angleCV), Angle CV between atoms, vertex atom "OW", arm atoms "HW1" and "HW2")"
+        R"(angleCV, Angle CV between atoms, vertex atom "OW", arm atoms "HW1" and "HW2")"
     );
 }
 
@@ -392,7 +374,7 @@ TEST_F(TestAngleCV, applyBiasForceEqualsTheNumericalGradient)
         auto *arm2   = _addAtom(geometry[1]);
         auto *arm3   = _addAtom(geometry[2]);
 
-        const cv::AngleCV angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
+        cv::AngleCV angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
 
         angleCV.applyBiasForce(_simulationBox, slope * kcal_per_mol / rad);
 

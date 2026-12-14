@@ -42,11 +42,6 @@ namespace pot
     class GuffNonCoulomb;   // forward declaration
 }   // namespace pot
 
-namespace out
-{
-    class LogOutput;   // forward declaration
-}   // namespace out
-
 struct Settings;
 
 namespace input::guffdat
@@ -54,8 +49,7 @@ namespace input::guffdat
     void readGuffDat(
         const Settings        &settings,
         molsys::SimulationBox &simulationBox,
-        pot::GuffNonCoulomb   &guffNonCoulomb,
-        out::LogOutput        &logOutput
+        pot::GuffNonCoulomb   &guffNonCoulomb
     );
     [[nodiscard]] bool isNeeded(const Settings &settings);
 

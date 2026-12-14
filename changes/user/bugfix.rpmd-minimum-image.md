@@ -1,0 +1,1 @@
+- `qm-rpmd` in a periodic box no longer heats up without bound: when the bead copy of an atom crossed the box boundary, its ring polymer spring was one box length long (water, 4 beads: 300 K to over 4000 K in 6 steps). The springs and the centroid now use the nearest periodic image (#1486).

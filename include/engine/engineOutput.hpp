@@ -36,7 +36,6 @@
 #include "extxyzOutput.hpp"
 #include "h5mdOutput.hpp"
 #include "infoOutput.hpp"
-#include "logOutput.hpp"
 #include "momentumOutput.hpp"
 #include "optOutput.hpp"
 #include "plainTrajectoryOutput.hpp"
@@ -46,7 +45,6 @@
 #include "ringPolymerTrajectoryOutput.hpp"
 #include "rstFileOutput.hpp"
 #include "serialWorker.hpp"
-#include "stdoutOutput.hpp"
 #include "stressOutput.hpp"
 #include "timingsOutput.hpp"
 #include "trajOutput.hpp"
@@ -96,9 +94,6 @@ namespace engine
 
         out::PlainTrajectoryOutput _xyzHybridCenterOutput;
         out::RstFileOutput         _rstFileOutput;
-
-        out::LogOutput    _logOutput;
-        out::StdoutOutput _stdoutOutput;
 
         out::MomentumOutput _momentumOutput;
         out::VirialOutput   _virialOutput;
@@ -218,9 +213,6 @@ namespace engine
         [[nodiscard]] out::PlainTrajectoryOutput &getXyzHybridCenterOutput();
         [[nodiscard]] out::RstFileOutput         &getRstFileOutput();
         [[nodiscard]] out::InfoOutput            &getInfoOutput();
-
-        [[nodiscard]] out::LogOutput    &getLogOutput();
-        [[nodiscard]] out::StdoutOutput &getStdoutOutput();
 
         [[nodiscard]] out::MomentumOutput &getMomentumOutput();
         [[nodiscard]] out::VirialOutput   &getVirialOutput();

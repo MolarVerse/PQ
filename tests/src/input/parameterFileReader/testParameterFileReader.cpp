@@ -357,8 +357,7 @@ TEST_F(TestParameterFileReader, readFileNameEmpty)
             dynamic_cast<pot::ForceFieldNonCoulomb *>(
                 &_engine->getPotential()->getNonCoulombPotential()
             ),
-            _engine->getForceField().get(),
-            _engine->getLogOutput()
+            _engine->getForceField().get()
         ),
         exc::InputFileException,
         "Parameter file needed for requested simulation setup"
@@ -507,8 +506,7 @@ TEST_F(TestParameterFileReader, readParameterFileFreeFunction)
             dynamic_cast<pot::ForceFieldNonCoulomb *>(
                 &_engine->getPotential()->getNonCoulombPotential()
             ),
-            _engine->getForceField().get(),
-            _engine->getLogOutput()
+            _engine->getForceField().get()
         )
     );
 }
@@ -522,8 +520,7 @@ TEST_F(TestParameterFileReader, nameNotSetButNotNeeded)
             dynamic_cast<pot::ForceFieldNonCoulomb *>(
                 &_engine->getPotential()->getNonCoulombPotential()
             ),
-            _engine->getForceField().get(),
-            _engine->getLogOutput()
+            _engine->getForceField().get()
         )
     );
 }
@@ -617,11 +614,6 @@ TEST_F(TestParameterFileReader, readParameterFileFreeFunctionWithoutPointers)
         "data/parameterFileReader/param.param"
     );
     EXPECT_NO_THROW(
-        input::parameterFile::readParameterFile(
-            _settings,
-            nullptr,
-            nullptr,
-            _engine->getLogOutput()
-        )
+        input::parameterFile::readParameterFile(_settings, nullptr, nullptr)
     );
 }

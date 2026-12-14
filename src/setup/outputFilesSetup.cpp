@@ -30,7 +30,6 @@
 #include "logOutput.hpp"
 #include "mdEngine.hpp"
 #include "outputFileSettings.hpp"
-#include "stdoutOutput.hpp"
 #include "timingsSettings.hpp"
 
 namespace setup
@@ -42,12 +41,10 @@ namespace setup
      */
     void setupOutputFiles(engine::Engine &engine)
     {
-        out::StdoutOutput::writeSetup("Output Files");
-
         OutputFilesSetup outputFilesSetup(engine);
         outputFilesSetup.setup();
 
-        engine.getLogOutput().writeHeader();
+        out::LogOutput::get().writeSetup("Output Files", true);
     }
 
     /**

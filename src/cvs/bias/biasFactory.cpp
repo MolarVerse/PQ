@@ -67,10 +67,10 @@ namespace cv
                 {
                     throw exc::UserInputException(
                         std::format(
-                            "CV '{}': atom index {} out of range - total "
-                            "number of atoms: {}",
-                            spec.label.toString(),
-                            index.toString(),
+                            "CV '{}': atom {} does not exist - the system has "
+                            "{} atoms",
+                            spec.label.get(),
+                            index.get() + 1,
                             atoms.size()
                         )
                     );
@@ -99,7 +99,7 @@ namespace cv
                 throw exc::UserInputException(
                     std::format(
                         "CV '{}': expected {} atoms, got {}",
-                        spec.label.toString(),
+                        spec.label.get(),
                         CV::nAtoms,
                         atoms.size()
                     )
@@ -168,7 +168,7 @@ namespace cv
                 throw exc::UserInputException(
                     std::format(
                         "CV label '{}' is defined more than once",
-                        spec.label.toString()
+                        spec.label.get()
                     )
                 );
             }
@@ -197,7 +197,7 @@ namespace cv
                     throw exc::UserInputException(
                         std::format(
                             "harmonic bias: unknown CV label '{}'",
-                            harmonicSpec.cv.toString()
+                            harmonicSpec.cv.get()
                         )
                     );
                 }
@@ -210,7 +210,7 @@ namespace cv
                         std::format(
                             "harmonic bias on '{}': the CV has a different "
                             "value type than the bias",
-                            harmonicSpec.cv.toString()
+                            harmonicSpec.cv.get()
                         )
                     );
                 }

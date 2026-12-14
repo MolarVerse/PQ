@@ -107,7 +107,7 @@ namespace cv
     {
         return std::format(
             R"({}, distance CV between atom "{}" and atom "{}")",
-            get_label().toString(),
+            get_label().get(),
             get_atoms()[0]->getName(),
             get_atoms()[1]->getName()
         );

@@ -186,7 +186,7 @@ namespace cv
     {
         return std::format(
             R"({}, dihedral CV between atoms "{}"-"{}"-"{}"-"{}")",
-            get_label().toString(),
+            get_label().get(),
             get_atoms()[0]->getName(),
             get_atoms()[1]->getName(),
             get_atoms()[2]->getName(),

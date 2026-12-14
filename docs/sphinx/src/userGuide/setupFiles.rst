@@ -362,3 +362,109 @@ command syntax as the input file. The ``moltype`` value is the molecule type
 defined in the :ref:`moldescriptorFile`. It is followed by one atom line per
 reference atom: atom name and Cartesian coordinates. The atom names must match
 the atom names of the referenced molecule type.
+
+.. _cvFile:
+
+************************
+Collective Variable File
+************************
+
+The collective variable file defines the collective variables (CVs) and the
+biases of a run with :ref:`enhanced-sampling <enhancedSamplingKey>`. It is a
+section-based file; every section is terminated with ``END`` and can appear
+once, in any order. Everything after a ``#`` is ignored.
+
+.. code-block:: text
+
+    CVS
+        d_OO    distance  atoms=1,4
+        a_OHO   angle     atoms=2,1,4
+        t_HOOH  dihedral  atoms=3,1,4,5
+    END
+
+    BIAS
+        harmonic  cv=d_OO   target=3.5    k=20.0
+        harmonic  cv=a_OHO  target=180.0  k=5.0
+    END
+
+Section names, types and the names of the options (``atoms``, ``cv``,
+``target``, ``k``) are case-insensitive, labels are not. There must be no
+blanks around ``=`` and ``,``. Unknown options are an error.
+
+CVS
+===
+
+Every line defines one CV:
+
+    label type atoms=i,j,...
+
+The label is a free name without blanks and has to be unique. It is the name of
+a column of the :ref:`enhancedSamplingFile`, so ``step``, ``time`` and labels
+starting with ``bias_`` are not allowed. The atoms are
+numbered from 1 in the order of the start file, over all molecules; a range
+such as ``1-4`` is possible. No atom can appear twice in a CV.
+
+.. list-table::
+    :header-rows: 1
+    :widths: 16 12 72
+
+    * - Type
+      - Atoms
+      - Value
+    * - ``distance``
+      - 2
+      - distance of the two atoms
+    * - ``angle``
+      - 3
+      - angle between 0° and 180°. The **first** atom is the vertex:
+        ``atoms=2,1,4`` is the angle 1-2-4 at atom 2.
+    * - ``dihedral``
+      - 4
+      - dihedral angle i-j-k-l about the axis j-k, between -180° and 180°,
+        with the sign of the IUPAC convention
+
+All distances are taken to the nearest periodic image. The atoms of a CV have
+to be closer to its first atom than half of the box length.
+
+BIAS
+====
+
+Every line defines one bias on a CV of the section ``CVS``:
+
+    harmonic cv=label target=value k=value
+
+.. list-table::
+    :header-rows: 1
+    :widths: 16 30 54
+
+    * - Option
+      - For a distance
+      - For an angle or a dihedral
+    * - ``target``
+      - in Å, not negative
+      - in degrees; 0 to 180 for an angle, -180 to 360 for a dihedral
+    * - ``k``
+      - in kcal/mol/Å², not negative
+      - in kcal/mol/rad² (per radian, not per degree), not negative
+
+The energy is :math:`E = \frac{1}{2} k (\xi - \xi_0)^2`, with the factor 1/2.
+The difference of two dihedrals is taken over the shorter way, so a dihedral
+of 175° is 10° away from a target of -175°. A CV can have more than one bias.
+
+.. Note::
+
+    All CVs are written to the :ref:`enhancedSamplingFile`, with or without a
+    bias. The section ``BIAS`` can be left out: the run is then not biased, and
+    the file is a simple way to follow distances, angles and dihedrals during a
+    simulation.
+
+.. Note::
+
+    The force of an angle bias is not defined if the three atoms are on a
+    line (nor that of a dihedral bias if three neighbouring atoms are), and is
+    left out in such a step.
+
+.. Note::
+
+    ``cv_file`` is mandatory when
+    :ref:`enhanced-sampling <enhancedSamplingKey>` is ``on``.

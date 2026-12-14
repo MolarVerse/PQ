@@ -43,11 +43,9 @@ namespace out::h5md
      *
      * @param frame
      *
-     * @return std::variant<std::vector<int>, std::vector<std::string>>
+     * @return DatasetValues
      */
-    std::variant<std::vector<int>, std::vector<std::string>> species(
-        const Frame &frame
-    )
+    DatasetValues species(const Frame &frame)
     {
         std::vector<int> numbers;
         numbers.reserve(frame.atoms.size());
@@ -64,11 +62,9 @@ namespace out::h5md
      *
      * @param frame
      *
-     * @return std::variant<std::vector<int>, std::vector<std::string>>
+     * @return DatasetValues
      */
-    std::variant<std::vector<int>, std::vector<std::string>> atomNames(
-        const Frame &frame
-    )
+    DatasetValues atomNames(const Frame &frame)
     {
         std::vector<std::string> names;
         names.reserve(frame.atoms.size());
@@ -209,24 +205,30 @@ namespace out::h5md
      */
     std::vector<Group> fileGroups()
     {
-        const Attribute program{.name = "name", .value = std::string{"PQ"}};
-
-        return {
-            {.path       = "h5md",
-             .attributes = {{.name = "version", .value = std::vector{1, 1}}},
-             .datasets   = {},
-             .elements   = {}},
-            {.path       = "h5md/author",
-             .attributes = {program},
-             .datasets   = {},
-             .elements   = {}},
-            {.path = "h5md/creator",
-             .attributes =
-                 {program,
-                  {.name = "version", .value = CURRENT_VERSION.to_string()}},
-             .datasets = {},
-             .elements = {}},
+        const Attribute pqName{.name = "name", .value = std::string{"PQ"}};
+        const Attribute pqVersion{
+            .name  = "version",
+            .value = CURRENT_VERSION.to_string(),
         };
+        const Attribute h5mdVersion{
+            .name  = "version",
+            .value = std::vector{1, 1},
+        };
+
+        const Group h5md{
+            .path       = "h5md",
+            .attributes = {h5mdVersion},
+        };
+        const Group author{
+            .path       = "h5md/author",
+            .attributes = {pqName},
+        };
+        const Group creator{
+            .path       = "h5md/creator",
+            .attributes = {pqName, pqVersion},
+        };
+
+        return {h5md, author, creator};
     }
 
     /**
@@ -238,69 +240,89 @@ namespace out::h5md
      */
     std::vector<Group> frameGroups(const OutputUnits &outputUnits)
     {
-        return {
-            {.path       = "particles",
-             .attributes = {},
-             .datasets   = {},
-             .elements   = {}},
-            {.path       = "particles/all",
-             .attributes = {},
-             .datasets   = {{.name = "species", .read = species}},
-             .elements =
-                 {{.name = "position",
-                   .unit =
-                       unitLabel(outputUnits.position, UnitLabelStyle::H5MD),
-                   .precision   = Precision::FLOAT32,
-                   .perAtom     = true,
-                   .spatialAxes = 1,
-                   .fill        = positions},
-                  {.name = "velocity",
-                   .unit =
-                       unitLabel(outputUnits.velocity, UnitLabelStyle::H5MD),
-                   .precision   = Precision::FLOAT32,
-                   .perAtom     = true,
-                   .spatialAxes = 1,
-                   .fill        = velocities},
-                  {.name = "force",
-                   .unit = unitLabel(outputUnits.force, UnitLabelStyle::H5MD),
-                   .precision   = Precision::FLOAT32,
-                   .perAtom     = true,
-                   .spatialAxes = 1,
-                   .fill        = forces},
-                  {.name        = "charge",
-                   .unit        = "e",
-                   .precision   = Precision::FLOAT32,
-                   .perAtom     = true,
-                   .spatialAxes = 0,
-                   .fill        = charges}}},
-            {.path = "particles/all/box",
-             .attributes =
-                 {{.name = "dimension", .value = std::vector{3}},
-                  {.name  = "boundary",
-                   .value = std::vector<std::string>(3, "periodic")}},
-             .datasets = {},
-             .elements =
-                 {{.name = "edges",
-                   .unit = unitLabel(outputUnits.box, UnitLabelStyle::H5MD),
-                   .precision   = Precision::FLOAT64,
-                   .perAtom     = false,
-                   .spatialAxes = 2,
-                   .fill        = boxEdges}}},
-            {.path       = "observables",
-             .attributes = {},
-             .datasets   = {},
-             .elements =
-                 {{.name = "potential_energy",
-                   .unit = unitLabel(outputUnits.energy, UnitLabelStyle::H5MD),
-                   .precision   = Precision::FLOAT64,
-                   .perAtom     = false,
-                   .spatialAxes = 0,
-                   .fill        = potentialEnergy}}},
-            {.path       = "parameters",
-             .attributes = {},
-             .datasets   = {{.name = "atom_names", .read = atomNames}},
-             .elements   = {}},
+        using enum UnitLabelStyle;
+
+        const Element position{
+            .name        = "position",
+            .unit        = unitLabel(outputUnits.position, H5MD),
+            .precision   = Precision::FLOAT32,
+            .perAtom     = true,
+            .spatialAxes = 1,
+            .fill        = positions,
         };
+        const Element velocity{
+            .name        = "velocity",
+            .unit        = unitLabel(outputUnits.velocity, H5MD),
+            .precision   = Precision::FLOAT32,
+            .perAtom     = true,
+            .spatialAxes = 1,
+            .fill        = velocities,
+        };
+        const Element force{
+            .name        = "force",
+            .unit        = unitLabel(outputUnits.force, H5MD),
+            .precision   = Precision::FLOAT32,
+            .perAtom     = true,
+            .spatialAxes = 1,
+            .fill        = forces,
+        };
+        const Element charge{
+            .name        = "charge",
+            .unit        = "e",
+            .precision   = Precision::FLOAT32,
+            .perAtom     = true,
+            .spatialAxes = 0,
+            .fill        = charges,
+        };
+        const Element edges{
+            .name        = "edges",
+            .unit        = unitLabel(outputUnits.box, H5MD),
+            .precision   = Precision::FLOAT64,
+            .perAtom     = false,
+            .spatialAxes = 2,
+            .fill        = boxEdges,
+        };
+        const Element energy{
+            .name        = "potential_energy",
+            .unit        = unitLabel(outputUnits.energy, H5MD),
+            .precision   = Precision::FLOAT64,
+            .perAtom     = false,
+            .spatialAxes = 0,
+            .fill        = potentialEnergy,
+        };
+
+        const Attribute dimension{
+            .name  = "dimension",
+            .value = std::vector{3},
+        };
+        const Attribute boundary{
+            .name  = "boundary",
+            .value = std::vector<std::string>(3, "periodic"),
+        };
+
+        const Group particles{
+            .path = "particles",
+        };
+        const Group all{
+            .path     = "particles/all",
+            .datasets = {{.name = "species", .read = species}},
+            .elements = {position, velocity, force, charge},
+        };
+        const Group box{
+            .path       = "particles/all/box",
+            .attributes = {dimension, boundary},
+            .elements   = {edges},
+        };
+        const Group observables{
+            .path     = "observables",
+            .elements = {energy},
+        };
+        const Group parameters{
+            .path     = "parameters",
+            .datasets = {{.name = "atom_names", .read = atomNames}},
+        };
+
+        return {particles, all, box, observables, parameters};
     }
 
     /**
@@ -314,15 +336,13 @@ namespace out::h5md
     {
         const std::string_view unit = "unit";
 
+        const Attribute timeUnit{.name = unit, .value = std::string{"fs"}};
+        const Attribute valueUnit{.name = unit, .value = element.unit};
+
         return {
-            .step = {.name = "step", .attributes = {}},
-            .time =
-                {.name       = "time",
-                 .attributes = {{.name = unit, .value = std::string{"fs"}}}},
-            .value = {
-                .name       = "value",
-                .attributes = {{.name = unit, .value = element.unit}}
-            },
+            .step  = {.name = "step"},
+            .time  = {.name = "time", .attributes = {timeUnit}},
+            .value = {.name = "value", .attributes = {valueUnit}},
         };
     }
 

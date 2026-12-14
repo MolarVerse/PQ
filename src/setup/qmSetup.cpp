@@ -30,9 +30,9 @@
 #include "exceptions.hpp"
 #include "externalQMRunner.hpp"
 #include "generalSettings.hpp"
+#include "logOutput.hpp"
 #include "qmCapableEngine.hpp"
 #include "qmSettings.hpp"
-#include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
 #include "units/units.hpp"
 
@@ -68,8 +68,7 @@ namespace setup
         if (!isQMActivated(engine.getSettings().generalSettings.get_jobType()))
             return;
 
-        out::StdoutOutput::writeSetup("QM runner");
-        engine.getLogOutput().writeSetup("QM runner");
+        out::LogOutput::get().writeSetup("QM runner", true);
 
         // Try to cast to QMCapableEngine first (covers both QMMDEngine and
         // QMMMMDEngine)
@@ -124,9 +123,7 @@ namespace setup
     {
         using enum QMMethod;
 
-        // Cast QMCapableEngine to Engine to access output methods
-        auto &engine    = dynamic_cast<engine::Engine &>(_qmCapableEngine);
-        auto &logOutput = engine.getLogOutput();
+        auto &logOutput = out::LogOutput::get();
 
         const auto qmMethod = _settings->qmSettings.get_qmMethod();
         const auto qmRunnerMessage =
@@ -272,16 +269,14 @@ namespace setup
             if (slakosType == SlakosType::THREEOB && !thirdOrder)
             {
                 logOutput.writeEmptyLine();
-                logOutput.writeSetupWarning(threeOBThirdOrderMsg);
-                out::StdoutOutput::writeSetupWarning(threeOBThirdOrderMsg);
+                logOutput.writeSetupWarning(threeOBThirdOrderMsg, true);
             }
 
             if (slakosType == SlakosType::THREEOB &&
                 _settings->dftbSettings.is_hubbardDerivsSetByUser())
             {
                 logOutput.writeEmptyLine();
-                logOutput.writeSetupWarning(threeOBHubbardDerivsMsg);
-                out::StdoutOutput::writeSetupWarning(threeOBHubbardDerivsMsg);
+                logOutput.writeSetupWarning(threeOBHubbardDerivsMsg, true);
             }
         }
 

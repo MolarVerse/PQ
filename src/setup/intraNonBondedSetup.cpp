@@ -24,6 +24,7 @@
 
 #include "engine.hpp"
 #include "generalSettings.hpp"
+#include "logOutput.hpp"
 
 namespace setup
 {
@@ -39,8 +40,7 @@ namespace setup
         if (!engine.getSettings().generalSettings.isIntraNonBondedActivated())
             return;
 
-        out::StdoutOutput::writeSetup("Intra Non-Bonded Interactions");
-        engine.getLogOutput().writeSetup("Intra Non-Bonded Interactions");
+        out::LogOutput::get().writeSetup("Intra Non-Bonded Interactions", true);
 
         IntraNonBondedSetup intraNonBondedSetup(engine);
         intraNonBondedSetup.setup();

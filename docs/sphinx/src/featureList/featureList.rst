@@ -90,6 +90,10 @@ Molecular Dynamics
 * :ref:`M-SHAKE <shakeKey>`
 * :ref:`distance constraints <distanceConstraintsKey>`
 
+**Enhanced sampling**
+
+* :ref:`harmonic biases <enhancedSamplingKey>` on distances, angles and dihedrals (umbrella sampling)
+
 ************
 Optimization
 ************

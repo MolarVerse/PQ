@@ -49,11 +49,13 @@ namespace out::h5md
         FLOAT64
     };
 
-    using ReadDataset =
-        std::variant<std::vector<int>, std::vector<std::string>> (*)(
-            const Frame &frame
-        );
-    using FillValues = void (*)(
+    using AttributeValue =
+        std::variant<std::vector<int>, std::string, std::vector<std::string>>;
+    using DatasetValues =
+        std::variant<std::vector<int>, std::vector<std::string>>;
+
+    using ReadDataset = DatasetValues (*)(const Frame &frame);
+    using FillValues  = void (*)(
         const Frame         &frame,
         const OutputUnits   &outputUnits,
         std::vector<double> &values
@@ -65,8 +67,7 @@ namespace out::h5md
     struct Attribute
     {
         std::string_view name;
-        std::variant<std::vector<int>, std::string, std::vector<std::string>>
-            value;
+        AttributeValue   value;
     };
 
     /**
@@ -99,10 +100,14 @@ namespace out::h5md
      */
     struct Group
     {
-        std::string_view       path;
-        std::vector<Attribute> attributes;
-        std::vector<Dataset>   datasets;
-        std::vector<Element>   elements;
+        std::string_view path;
+
+        // defaults let designated initializers omit empty members
+        // NOLINTBEGIN(readability-redundant-member-init)
+        std::vector<Attribute> attributes = {};
+        std::vector<Dataset>   datasets   = {};
+        std::vector<Element>   elements   = {};
+        // NOLINTEND(readability-redundant-member-init)
     };
 
     /**
@@ -110,8 +115,10 @@ namespace out::h5md
      */
     struct Series
     {
-        std::string_view       name;
-        std::vector<Attribute> attributes;
+        std::string_view name;
+
+        // NOLINTNEXTLINE(readability-redundant-member-init)
+        std::vector<Attribute> attributes = {};
     };
 
     /**
@@ -124,12 +131,8 @@ namespace out::h5md
         Series value;
     };
 
-    [[nodiscard]] std::variant<std::vector<int>, std::vector<std::string>> species(
-        const Frame &frame
-    );
-    [[nodiscard]] std::variant<std::vector<int>, std::vector<std::string>> atomNames(
-        const Frame &frame
-    );
+    [[nodiscard]] DatasetValues species(const Frame &frame);
+    [[nodiscard]] DatasetValues atomNames(const Frame &frame);
 
     void boxEdges(
         const Frame         &frame,
@@ -163,12 +166,12 @@ namespace out::h5md
     );
 
     [[nodiscard]] std::vector<Group> fileGroups();
-    [[nodiscard]] std::vector<Group> frameGroups(
-        const OutputUnits &outputUnits
-    );
+    [[nodiscard]]
+    std::vector<Group> frameGroups(const OutputUnits &outputUnits);
 
     [[nodiscard]] ElementSeries elementSeries(const Element &element);
-    [[nodiscard]] std::vector<std::size_t> frameShape(
+    [[nodiscard]]
+    std::vector<std::size_t> frameShape(
         const Element &element,
         std::size_t    nAtoms
     );

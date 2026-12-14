@@ -54,7 +54,6 @@
 #include "outputFileSettings.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
-#include "stdoutOutput.hpp"
 #include "steepestDescent.hpp"
 #include "terminalProgressBar.hpp"
 #include "timingsSettings.hpp"
@@ -306,49 +305,28 @@ namespace engine
         const auto elapsedTime =
             timings::GlobalTimer::get().calculateElapsedTime();
 
-        getEngineOutput().getLogOutput().writeEndedNormally(elapsedTime);
-        out::StdoutOutput::writeEndedNormally(elapsedTime);
+        out::LogOutput::get().writeEndedNormally(elapsedTime, true);
     }
 
     /**
      * @brief Writes output files for the Hessian engine.
-     *
-     * @param outputSettings The settings for output files.
      */
-    void HessianEngine::writeOutput(
-        JobType /*jobType*/,
-        const OutputFileSettings &outputSettings
-    )
+    void HessianEngine::writeOutput()
     {
-        _writeOutput(
-            outputSettings,
-            getSettings().timings.get_startingStepCount()
-        );
-    }
+        const auto &settings   = getSettings();
+        const auto  outputFreq = settings.outputFiles.get_outputFrequency();
+        const auto  step       = getStep();
+        const auto  effStep =
+            getStep() + settings.timings.get_startingStepCount();
 
-    /**
-     * @brief Writes output files for the Hessian engine.
-     *
-     * @param outputSettings The settings for output files.
-     * @param startingStepCount The step count from which to start writing
-     * output files.
-     */
-    void HessianEngine::_writeOutput(
-        const OutputFileSettings &outputSettings,
-        size_t                    startingStepCount
-    )
-    {
-        const auto outputFreq = outputSettings.get_outputFrequency();
-        const auto effStep    = getStep() + startingStepCount;
-
-        if (0 == getStep() % outputFreq)
+        if (0 == step % outputFreq)
         {
             const out::Frame frame{get_simulationBox()};
 
             getEngineOutput().writeXyzFile(frame, effStep);
             getEngineOutput().writeForceFile(frame, effStep);
             getEngineOutput().writeOptRstFile(get_simulationBox(), effStep);
-            getEngineOutput().writeOptFile(getStep(), *_optimizer);
+            getEngineOutput().writeOptFile(step, *_optimizer);
         }
 
         timings::GlobalTimer::get().stopAndRestartSimulationTimer();
@@ -361,7 +339,7 @@ namespace engine
         );
         averagePhysicalData.updateAverages(physicalData);
 
-        if (0 == getStep() % outputFreq)
+        if (0 == step % outputFreq)
         {
             averagePhysicalData.makeAverages(static_cast<double>(outputFreq));
 
@@ -431,9 +409,7 @@ namespace engine
         get_constraints().applyShakeToPositions(get_simulationBox());
         _evaluateOptimization();
 
-        const auto &outputFileSettings = getSettings().outputFiles;
-        const auto &jobType = getSettings().generalSettings.get_jobType();
-        writeOutput(jobType, outputFileSettings);
+        writeOutput();
 
         const auto nSteps = getSettings().timings.get_numberOfSteps();
 
@@ -452,7 +428,7 @@ namespace engine
                 break;
             }
 
-            writeOutput(jobType, outputFileSettings);
+            writeOutput();
             deleteTmpFiles();
 
             if (_converged)
@@ -472,8 +448,7 @@ namespace engine
         const auto msg =
             std::format("Optimizer converged after {} epochs.", getStep());
 
-        getLogOutput().writeInfo(msg);
-        out::StdoutOutput::writeInfo(msg);
+        out::LogOutput::get().writeInfo(msg, true);
     }
 
     void HessianEngine::_takeOptimizationStep()
@@ -507,14 +482,11 @@ namespace engine
                     getStep(),
                     nSteps
                 );
-                getLogOutput().writeOptWarning(headerMessage);
-                out::StdoutOutput::writeOptWarning(headerMessage);
+                auto &logOutput = out::LogOutput::get();
+                logOutput.writeOptWarning(headerMessage, true);
 
                 for (const auto &message : msg)
-                {
-                    getLogOutput().writeOptWarning(message);
-                    out::StdoutOutput::writeOptWarning(message);
-                }
+                    logOutput.writeOptWarning(message, true);
             }
         }
 
@@ -579,7 +551,8 @@ namespace engine
 
     void HessianEngine::_writeOptimizationSetupInfo()
     {
-        getEngineOutput().getLogOutput().writeSetupInfo(
+        auto &logOutput = out::LogOutput::get();
+        logOutput.writeSetupInfo(
             std::format(
                 "Optimize before Hessian:    {}",
                 getSettings().hessianSettings.get_optimizeBeforeHessian()
@@ -587,7 +560,7 @@ namespace engine
                     : "false"
             )
         );
-        getEngineOutput().getLogOutput().writeSetupInfo(
+        logOutput.writeSetupInfo(
             std::format(
                 "Optimizer:                  {}",
                 OptimizerTypeMeta::toString(
@@ -595,7 +568,7 @@ namespace engine
                 )
             )
         );
-        getEngineOutput().getLogOutput().writeSetupInfo(
+        logOutput.writeSetupInfo(
             std::format(
                 "Learning rate strategy:     {}",
                 LearningRateMeta::toString(
@@ -603,7 +576,7 @@ namespace engine
                 )
             )
         );
-        getEngineOutput().getLogOutput().writeEmptyLine();
+        logOutput.writeEmptyLine();
     }
 
     std::shared_ptr<physicalData::PhysicalData> HessianEngine::

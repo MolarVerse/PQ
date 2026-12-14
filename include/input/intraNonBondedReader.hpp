@@ -42,18 +42,12 @@ namespace intraNonBonded
 
 struct Settings;   // forward declaration
 
-namespace out
-{
-    class LogOutput;   // forward declaration
-}   // namespace out
-
 namespace input::intraNonBondedReader
 {
     void readIntraNonBondedFile(
         const Settings                 &settings,
         const molsys::SimulationBox    &simulationBox,
-        intraNonBonded::IntraNonBonded &intraNonBonded,
-        out::LogOutput                 &logOutput
+        intraNonBonded::IntraNonBonded &intraNonBonded
     );
 
     /**

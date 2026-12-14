@@ -42,7 +42,6 @@
 #include "ringPolymerTrajectoryOutput.hpp"
 #include "rstFileOutput.hpp"
 #include "simulationBox.hpp"
-#include "stdoutOutput.hpp"
 #include "stressOutput.hpp"
 #include "systemMemory.hpp"
 #include "timingsOutput.hpp"
@@ -84,8 +83,6 @@ namespace engine
               unitSettings
           ),
           _rstFileOutput(outputFileSettings.getFileName(RestartFile)),
-          _logOutput(outputFileSettings.getFileName(LogFile)),
-          _stdoutOutput("stdout"),
           _momentumOutput(
               outputFileSettings.getFileName(MomentumFile),
               unitSettings
@@ -108,7 +105,7 @@ namespace engine
           _rpmdEnergyOutput(outputFileSettings.getFileName(RpmdEnergyFile)),
           _timingsOutput(outputFileSettings.getFileName(TimingsFile)),
           _referencesOutput(referenceSettings),
-          _cvOutput(outputFileSettings.getFileName(CvFile))
+          _cvOutput(outputFileSettings.getFileName(CvFile), unitSettings)
     {
     }
 
@@ -374,9 +371,10 @@ namespace engine
 
         if (!asyncOutputFits(nAtoms, utilities::availableMemory()))
         {
-            _logOutput.writeInfo(
+            out::LogOutput::get().writeInfo(
                 "Not enough free memory for async output: trajectory and "
-                "restart files are written before the next step."
+                "restart files are written before the next step.",
+                false
             );
             return;
         }
@@ -678,20 +676,6 @@ namespace engine
      * @return out::InfoOutput&
      */
     out::InfoOutput &EngineOutput::getInfoOutput() { return _infoOutput; }
-
-    /**
-     * @brief get the logOutput
-     *
-     * @return out::LogOutput&
-     */
-    out::LogOutput &EngineOutput::getLogOutput() { return _logOutput; }
-
-    /**
-     * @brief get the stdoutOutput
-     *
-     * @return out::StdoutOutput&
-     */
-    out::StdoutOutput &EngineOutput::getStdoutOutput() { return _stdoutOutput; }
 
     /**
      * @brief get the momentumOutput

@@ -30,11 +30,6 @@
 
 struct Settings;
 
-namespace out
-{
-    class LogOutput;
-}   // namespace out
-
 namespace molsys
 {
     class SimulationBox;
@@ -59,8 +54,7 @@ namespace input::topology
         const Settings           &settings,
         molsys::SimulationBox    &simulationBox,
         ff::ForceField           *forceField,
-        constraints::Constraints *constraints,
-        out::LogOutput           &logOutput
+        constraints::Constraints *constraints
     );
 
     [[nodiscard]] bool isNeeded(const Settings &settings);

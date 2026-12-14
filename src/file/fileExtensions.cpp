@@ -67,7 +67,7 @@ namespace
             {RpmdEnergyFile, ".rpmd.en"},
             {HessianFile, ".hessian"},
             {HessianInfoFile, ".hessian.info"},
-            {CvFile, ".cv"}
+            {CvFile, ".enhanced-sampling"}
         };
 
         return map;
