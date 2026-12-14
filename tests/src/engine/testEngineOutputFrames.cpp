@@ -274,13 +274,16 @@ TEST(TestEngineOutputFrames, zarrReplacesTheXyzFiles)
         const auto                   simulationBox = makeSimulationBox();
         const thermostat::Thermostat thermostat{};
 
+        physicalData::PhysicalData physicalData;
+        physicalData.set_qmEnergy(-1.5 * kcal_per_mol);
+
         for (std::size_t step = 1; step <= 3; ++step)
         {
             output.writeFrame(
                 simulationBox,
                 thermostat,
                 step,
-                -1.5 * kcal_per_mol,
+                physicalData,
                 100 * fs
             );
         }
