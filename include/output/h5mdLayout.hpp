@@ -124,10 +124,12 @@ namespace out::h5md
         Series value;
     };
 
-    [[nodiscard]] std::variant<std::vector<int>, std::vector<std::string>> species(
+    [[nodiscard]]
+    std::variant<std::vector<int>, std::vector<std::string>> species(
         const Frame &frame
     );
-    [[nodiscard]] std::variant<std::vector<int>, std::vector<std::string>> atomNames(
+    [[nodiscard]]
+    std::variant<std::vector<int>, std::vector<std::string>> atomNames(
         const Frame &frame
     );
 
@@ -163,12 +165,12 @@ namespace out::h5md
     );
 
     [[nodiscard]] std::vector<Group> fileGroups();
-    [[nodiscard]] std::vector<Group> frameGroups(
-        const OutputUnits &outputUnits
-    );
+    [[nodiscard]]
+    std::vector<Group> frameGroups(const OutputUnits &outputUnits);
 
     [[nodiscard]] ElementSeries elementSeries(const Element &element);
-    [[nodiscard]] std::vector<std::size_t> frameShape(
+    [[nodiscard]]
+    std::vector<std::size_t> frameShape(
         const Element &element,
         std::size_t    nAtoms
     );
