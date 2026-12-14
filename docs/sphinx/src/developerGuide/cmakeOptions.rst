@@ -43,7 +43,10 @@ values are cached in the build directory.
       - The Google Benchmark suite in ``benchmarks/``.
     * - ``BUILD_WITH_ASE``
       - ON
-      - ASE integration, which the QM runner programs use.
+      - ASE integration, which the QM runner programs use. Also builds Symmetrix for ``mace_mode = ultrafast``,
+        fetched at a pinned commit with a small patch (``.cmake/symmetrix.patch``): its GPU evaluator if CMake finds a
+        CUDA compiler, else its CPU one (``-DCMAKE_CUDA_COMPILER=NOTFOUND`` selects the CPU one). Without internet, set
+        ``FETCHCONTENT_SOURCE_DIR_SYMMETRIX`` to a recursive checkout of that commit with the patch applied.
     * - ``BUILD_WITH_SINGULARITY``
       - OFF
       - Singularity container build.
