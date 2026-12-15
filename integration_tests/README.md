@@ -25,7 +25,7 @@ setting that leaves relevant variants open (the note says which); **no** = no in
   Set `PQ_BUILD_DIR` (e.g. `PQ_BUILD_DIR=.build pytest integration_tests`) to use a different build
   directory than `build`; `os.path.join` makes an absolute path work too.
   CI runs them in the Release jobs on x86_64 and arm (`ci_build.yml`), in a conda environment with
-  `dftbplus`, `xtb`, `pyscf==2.9.0`, `fennol`, `jax`, `ase` and `pqanalysis`.
+  `dftbplus`, `xtb`, `pyscf==2.15.1`, `fennol`, `jax`, `ase` and `pqanalysis`.
 - Test data lives in `<name>.zip` next to the test directory (extracted once into `.zip_cache/`);
   each test copies it into `tmpdir/`, runs `PQ`, and asserts that `stderr` is empty.
 - `analysis.check_pq_output(prefix, folder, ref_folder="ref_data", force_atol=0.0, extra_outputs=EXTRA_OUTPUTS)`
