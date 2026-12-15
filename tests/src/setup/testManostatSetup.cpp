@@ -673,7 +673,8 @@ TEST_F(TestSetup, validateQMManostatRejectsNonPeriodicQMProgram)
         exc::UserInputException,
         "qm_prog = orca is not periodic: the box does not enter its energy, "
         "so NPT is not meaningful. Use manostat = none, or a periodic QM "
-        "program: dftbplus, ase-dftbplus, ase-xtb, mace or fennol."
+        "program: dftbplus, ase-dftbplus, ase-xtb, mace, fennol, or pyscf "
+        "with pyscf_periodic = true."
     );
 }
 
@@ -705,6 +706,28 @@ TEST_F(TestSetup, validateQMManostatAcceptsQMProgramWithStress)
     testing::internal::CaptureStdout();
     EXPECT_NO_THROW(manostatSetup.validateQMManostat());
     EXPECT_TRUE(testing::internal::GetCapturedStdout().empty());
+}
+
+TEST_F(TestSetup, validateQMManostatAcceptsOnlyPeriodicPySCF)
+{
+    _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+
+    engine::QMMDEngine qmmdEngine(*_settings);
+    setQMRunner(qmmdEngine, *_settings, QMMethod::PYSCF);
+
+    const setup::ManostatSetup manostatSetup(qmmdEngine);
+    EXPECT_THROW_MSG(
+        manostatSetup.validateQMManostat(),
+        exc::UserInputException,
+        "qm_prog = pyscf is not periodic: the box does not enter its energy, "
+        "so NPT is not meaningful. Use manostat = none, or a periodic QM "
+        "program: dftbplus, ase-dftbplus, ase-xtb, mace, fennol, or pyscf "
+        "with pyscf_periodic = true."
+    );
+
+    _settings->externalQMSettings.set_pyscfPeriodicByUser(true);
+    EXPECT_NO_THROW(manostatSetup.validateQMManostat());
 }
 
 TEST_F(TestSetup, validateQMManostatSkipsQMMM)

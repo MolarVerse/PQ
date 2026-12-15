@@ -114,6 +114,10 @@ string(
     GET "${output}" input external_qm programs pyscf scripts 1 name
 )
 string(
+    JSON pyscf_pbc_script
+    GET "${output}" input external_qm programs pyscf scripts 2 name
+)
+string(
     JSON turbomole_script
     GET "${output}" input external_qm programs turbomole scripts 0 name
 )
@@ -269,9 +273,10 @@ if(NOT dftbplus_required_keyword STREQUAL "dftb_file")
     )
 endif()
 if(
-    NOT pyscf_script_count EQUAL 2
+    NOT pyscf_script_count EQUAL 3
     OR NOT pyscf_hf_script STREQUAL "pyscf_hf.py"
     OR NOT pyscf_mp2_script STREQUAL "pyscf_mp2.py"
+    OR NOT pyscf_pbc_script STREQUAL "pyscf_pbc_dft.py"
 )
     message(FATAL_ERROR "Unexpected PySCF script catalog")
 endif()

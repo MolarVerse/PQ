@@ -52,9 +52,10 @@ TEST(ExternalQMScriptsTest, describesBundledScripts)
     );
 
     const auto pyScf = cli::externalQMScripts(QMMethod::PYSCF);
-    ASSERT_EQ(pyScf.size(), 2);
+    ASSERT_EQ(pyScf.size(), 3);
     EXPECT_EQ(pyScf.front().name, "pyscf_hf.py");
-    EXPECT_EQ(pyScf.back().name, "pyscf_mp2.py");
+    EXPECT_EQ(pyScf[1].name, "pyscf_mp2.py");
+    EXPECT_EQ(pyScf.back().name, "pyscf_pbc_dft.py");
     EXPECT_TRUE(cli::recommendedExternalQMScript(QMMethod::PYSCF).empty());
 
     const auto orca = cli::externalQMScripts(QMMethod::ORCA);

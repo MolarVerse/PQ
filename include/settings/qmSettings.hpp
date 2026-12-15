@@ -149,12 +149,14 @@ class ExternalQMSettings
    private:
     Setting<std::string, "ExternalQMScript">         _qmScript{""};
     Setting<std::string, "ExternalQMScriptFullPath"> _qmScriptFullPath{""};
+    Setting<bool, "PySCFPeriodic">                   _pyscfPeriodic{false};
 
    public:
     void finalize();
 
     SETTING_GETTER_AND_SETTER_BY_USER(_qmScript);
     SETTING_GETTER_AND_SETTER_BY_USER(_qmScriptFullPath);
+    SETTING_GETTER_AND_SETTER_BY_USER(_pyscfPeriodic);
 };
 
 /**

@@ -1,0 +1,1 @@
+- `ExternalQMRunner::_readStressTensor` now reads the `stress_tensor` file (Hartree/Bohr^3) for every runner whose `hasStress()` is true; the DFTB+ override is gone. `PySCFRunner::hasStress()` follows the new `pyscf_periodic` setting and then writes the cell into the `coords.xyz` comment line (#1563).
