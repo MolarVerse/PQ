@@ -87,6 +87,13 @@ TEST(TestH5mdOutput, writesOnlyWithHdf5)
         return;
     }
 
+    // without frames (output_freq = 0) no file is created
+    {
+        out::H5mdOutput output{fileName, false, unitSettings};
+        output.close();
+    }
+    EXPECT_FALSE(std::filesystem::exists(fileName));
+
     {
         const auto      step = 10;
         out::H5mdOutput output{fileName, false, unitSettings};
