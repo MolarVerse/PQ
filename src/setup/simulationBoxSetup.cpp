@@ -44,7 +44,6 @@
 #include "potentialSettings.hpp"
 #include "simulationBox.hpp"
 #include "simulationBoxSettings.hpp"
-#include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
 #include "strongTypes.hpp"
 #include "thermostatSettings.hpp"
@@ -61,8 +60,7 @@ namespace setup
      */
     void setupSimulationBox(engine::Engine &engine)
     {
-        out::StdoutOutput::writeSetup("simulation box");
-        engine.getLogOutput().writeSetup("simulation box");
+        out::LogOutput::get().writeSetup("simulation box", true);
 
         SimulationBoxSetup simulationBoxSetup(engine);
         simulationBoxSetup.setup();
@@ -373,8 +371,7 @@ namespace setup
 
             simBox.set_density(density);
 
-            _engine.getLogOutput().writeDensityWarning();
-            out::StdoutOutput::writeDensityWarning();
+            out::LogOutput::get().writeDensityWarning(true);
         }
 
         _engine.get_physicalData().set_volume(simBox.getVolume());
@@ -464,7 +461,7 @@ namespace setup
      */
     void SimulationBoxSetup::writeSetupInfo() const
     {
-        auto &log    = _engine.getLogOutput();
+        auto &log    = out::LogOutput::get();
         auto &simBox = _engine.get_simulationBox();
 
         const auto nAtoms = simBox.getNumberOfAtoms();
@@ -568,13 +565,13 @@ namespace setup
 
         if (initVelocities == InitVelocities::TRUE && !getZeroVelocities())
         {
-            _writeSetupWarning(
-                log,
+            log.writeSetupWarning(
                 std::format(
                     "Ignoring 'init_velocities' because non-zero velocities in "
                     "\"{}\"",
                     _engine.getSettings().fileSettings.get_startFile()
-                )
+                ),
+                true
             );
         }
 
@@ -589,15 +586,15 @@ namespace setup
             startTemperature > Temperature::zero() && isMDJobType(jobType) &&
             !isRingPolymerMDActivated(jobType))
         {
-            _writeSetupWarning(
-                log,
+            log.writeSetupWarning(
                 std::format(
                     "All velocities in \"{}\" are zero: the MD starts at 0 K. "
                     "Set 'init_velocities = true' to draw them from a "
                     "Maxwell-Boltzmann distribution; 'start_temp' only starts "
                     "the temperature ramp",
                     _engine.getSettings().fileSettings.get_startFile()
-                )
+                ),
+                true
             );
         }
 

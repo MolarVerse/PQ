@@ -26,6 +26,7 @@
 #include <string>
 
 #include "exceptions.hpp"
+#include "fileInfo.hpp"
 
 namespace
 {
@@ -64,7 +65,8 @@ namespace
             {RpmdChargeFile, ".rpmd.chrg"},
             {RpmdEnergyFile, ".rpmd.en"},
             {HessianFile, ".hessian"},
-            {HessianInfoFile, ".hessian.info"}
+            {HessianInfoFile, ".hessian.info"},
+            {CvFile, ".enhanced-sampling"}
         };
 
         return map;

@@ -23,6 +23,9 @@
 #ifndef CVS__BIAS__BIAS_HPP
 #define CVS__BIAS__BIAS_HPP
 
+#include <string>
+
+#include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
@@ -37,7 +40,7 @@ namespace cv
      *
      * This class defines the interface for bias potentials, which contribute
      * to the energy of the system and may apply forces to the simulation box.
-     * Derived classes must implement the apply() method.
+     * Derived classes must implement the evaluate() method.
      */
     class Bias
     {
@@ -51,9 +54,27 @@ namespace cv
          * @return EnergyPerMol The energy contribution from the bias
          */
         [[nodiscard]]
-        virtual EnergyPerMol apply(
+        virtual EnergyPerMol evaluate(
             const molsys::SimulationBox& simulationBox
         ) = 0;
+
+        /**
+         * @brief Get the label of the collective variable associated with this
+         * bias
+         *
+         * @return CVLabel The label of the collective variable
+         */
+        [[nodiscard]]
+        virtual CVLabel getCVLabel() const = 0;
+
+        /**
+         * @brief one-line description of the bias and its parameters, used as
+         * a comment line in the CV output file
+         *
+         * @return std::string
+         */
+        [[nodiscard]]
+        virtual std::string describe() const = 0;
     };
 }   // namespace cv
 

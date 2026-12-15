@@ -62,17 +62,10 @@ namespace setup
 
        protected:
         static void _writeManostatSelection(
-            out::LogOutput         &logOutput,
             const ManostatSettings &manostatSettings
         );
-        static void _writeBerendsenSetup(
-            out::LogOutput         &logOutput,
-            const ManostatSettings &settings
-        );
-        static void _writeIsotropy(
-            out::LogOutput         &logOutput,
-            const ManostatSettings &settings
-        );
+        static void _writeBerendsenSetup(const ManostatSettings &settings);
+        static void _writeIsotropy(const ManostatSettings &settings);
 
        private:
         void _writeSetupInfo() const;

@@ -24,6 +24,7 @@ set(source_files
     testAseTrajOutput.cpp
     testAtomicNumber.cpp
     testUlmWriter.cpp
+    testCvOutput.cpp
 )
 
 # Per-test extra include dirs and libs (defaults to empty for the legacy tests).
@@ -66,6 +67,13 @@ set(testVirialOutput_extra_libs
     physicalData
 )
 
+set(testExtxyzOutput_extra_includes
+    ${PROJECT_SOURCE_DIR}/include/physicalData
+)
+set(testExtxyzOutput_extra_libs
+    physicalData
+)
+
 set(testRingPolymerEnergyOutput_extra_includes
     ${PROJECT_SOURCE_DIR}/include/physicalData
 )
@@ -89,6 +97,13 @@ set(testFrame_extra_includes
 set(testFrame_extra_libs
     box
     thermostat
+)
+
+set(testCvOutput_extra_includes
+    ${PROJECT_SOURCE_DIR}/tests/include/cvs
+)
+set(testCvOutput_extra_libs
+    cvs
 )
 
 foreach(source_file ${source_files})

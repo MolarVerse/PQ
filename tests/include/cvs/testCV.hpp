@@ -35,6 +35,7 @@
 
 #include "atom.hpp"
 #include "orthorhombicBox.hpp"
+#include "physicalData.hpp"
 #include "simulationBox.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
@@ -59,7 +60,8 @@ class TestCV : public ::testing::Test
     static constexpr double STEP     = 1.0e-5;   // Angstrom
 
    protected:
-    molsys::SimulationBox _simulationBox;
+    molsys::SimulationBox      _simulationBox;
+    physicalData::PhysicalData _physicalData;
 
     void SetUp() override;
 

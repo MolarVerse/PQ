@@ -28,6 +28,7 @@
 #include <vector>
 
 #include "generalSettings.hpp"
+#include "logOutput.hpp"
 #include "outputFileSettings.hpp"
 #include "outputFilesSetup.hpp"
 #include "ringPolymerqmmdEngine.hpp"
@@ -139,8 +140,9 @@ void TestRingPolymerEngineOutputGating::TearDown()
     _engine->getMomentumOutput().close();
     _engine->getRingPolymerEnergyOutput().close();
     _engine->getTimingsOutput().close();
-    _engine->getLogOutput().close();
     _engine->getInfoOutput().close();
+
+    out::LogOutput::get().close();
 
     cleanupPrefix();
 }
@@ -154,10 +156,7 @@ TEST_F(TestRingPolymerEngineOutputGating, rootRankWritesRingPolymerRstFile)
     removeRpmdRestartFile();
     ASSERT_FALSE(rpmdRestartFileExists());
 
-    _engine->writeOutput(
-        _settings->generalSettings.get_jobType(),
-        _settings->outputFiles
-    );
+    _engine->writeOutput();
 
     EXPECT_TRUE(rpmdRestartFileExists());
 }
@@ -180,10 +179,7 @@ TEST_F(
     ASSERT_FALSE(rpmdRestartFileExists());
 
     mpi::MPI::setRank(1);
-    _engine->writeOutput(
-        _settings->generalSettings.get_jobType(),
-        _settings->outputFiles
-    );
+    _engine->writeOutput();
     mpi::MPI::setRank(0);
 
     EXPECT_FALSE(rpmdRestartFileExists());

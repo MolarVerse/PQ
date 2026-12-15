@@ -26,6 +26,7 @@
 
 #include "engine.hpp"
 #include "generalSettings.hpp"
+#include "logOutput.hpp"
 #include "mdEngine.hpp"
 #include "resetKineticsSettings.hpp"
 
@@ -43,8 +44,7 @@ namespace setup
         if (!isMDJobType(engine.getSettings().generalSettings.get_jobType()))
             return;
 
-        out::StdoutOutput::writeSetup("Reset Kinetics");
-        engine.getLogOutput().writeSetup("Reset Kinetics");
+        out::LogOutput::get().writeSetup("Reset Kinetics", true);
 
         ResetKineticsSetup resetKineticsSetup(
             dynamic_cast<engine::MDEngine &>(engine)
@@ -106,7 +106,7 @@ namespace setup
         const auto resetForceMsg =
             std::format("reset forces:           {}   ", fResetForcesMsg);
 
-        auto &log = _engine.getLogOutput();
+        auto &log = out::LogOutput::get();
 
         log.writeSetupInfo(scaleMsg);
         log.writeSetupInfo(resetMsg);

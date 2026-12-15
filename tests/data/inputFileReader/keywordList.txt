@@ -146,6 +146,7 @@ remove_net_force                    false      true
 mace_model                          false      small
 mace_model_path                     false      mace_model.pt
 mace_mode                           false      accurate
+mace_neighbor_skin                  false      0.5
 slakos                              false      custom
 slakos_path                         false      slakos_path_dir
 third_order                         false      true
@@ -167,3 +168,7 @@ layer_radius                        false      2.0
 smoothing_region_thickness          false      0.5
 point_charge_thickness              false      0.5
 smoothing_method                    false      hotspot
+
+enhanced-sampling                   false      false
+enhanced-sampling-output            false      "default.enhanced-sampling"
+cv-file                             false      data/atomSection/testProcess.rst

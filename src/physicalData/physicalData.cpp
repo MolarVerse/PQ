@@ -178,6 +178,8 @@ namespace physicalData
 
         _kinEnergyVirialTensor.atomic    += kinEnergyVirialTensor.atomic;
         _kinEnergyVirialTensor.molecular += kinEnergyVirialTensor.molecular;
+
+        _biasEnergy += other._biasEnergy;
     }
 
     /**
@@ -227,6 +229,7 @@ namespace physicalData
 
         _kinEnergyVirialTensor.atomic    /= outputFrequency;
         _kinEnergyVirialTensor.molecular /= outputFrequency;
+        _biasEnergy                      /= outputFrequency;
     }
 
     /**
@@ -278,6 +281,7 @@ namespace physicalData
         // isVirialAtomic flag as it is
         _kinEnergyVirialTensor.atomic    = EnergyPerMol::zero();
         _kinEnergyVirialTensor.molecular = EnergyPerMol::zero();
+        _biasEnergy                      = EnergyPerMol::zero();
     }
 
     /**
@@ -337,6 +341,8 @@ namespace physicalData
 
         totalEnergy += _qmEnergy;
         totalEnergy -= _qmReferenceEnergy;
+
+        totalEnergy += _biasEnergy;
 
         return totalEnergy;
     }

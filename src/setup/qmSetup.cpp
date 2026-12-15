@@ -30,9 +30,9 @@
 #include "exceptions.hpp"
 #include "externalQMRunner.hpp"
 #include "generalSettings.hpp"
+#include "logOutput.hpp"
 #include "qmCapableEngine.hpp"
 #include "qmSettings.hpp"
-#include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
 #include "units/units.hpp"
 
@@ -68,8 +68,7 @@ namespace setup
         if (!isQMActivated(engine.getSettings().generalSettings.get_jobType()))
             return;
 
-        out::StdoutOutput::writeSetup("QM runner");
-        engine.getLogOutput().writeSetup("QM runner");
+        out::LogOutput::get().writeSetup("QM runner", true);
 
         // Try to cast to QMCapableEngine first (covers both QMMDEngine and
         // QMMMMDEngine)
@@ -124,9 +123,7 @@ namespace setup
     {
         using enum QMMethod;
 
-        // Cast QMCapableEngine to Engine to access output methods
-        auto &engine    = dynamic_cast<engine::Engine &>(_qmCapableEngine);
-        auto &logOutput = engine.getLogOutput();
+        auto &logOutput = out::LogOutput::get();
 
         const auto qmMethod = _settings->qmSettings.get_qmMethod();
         const auto qmRunnerMessage =
@@ -181,6 +178,20 @@ namespace setup
             logOutput.writeSetupInfo(fpMsg);
             logOutput.writeSetupInfo(dispCorrMsg);
             logOutput.writeSetupInfo(modeMsg);
+
+            if (_settings->maceSettings.get_maceMode() == MaceMode::ULTRAFAST)
+            {
+#ifdef WITH_SYMMETRIX_CUDA
+                logOutput.writeSetupInfo("Device:                cuda");
+#else
+                logOutput.writeSetupInfo("Device:                cpu");
+#endif
+                const auto skin = _settings->maceSettings.get_maceNeighborSkin()
+                                      .numerical_value_in(angstrom);
+                logOutput.writeSetupInfo(
+                    std::format("Neighbor list skin:    {} Å", skin)
+                );
+            }
 
             if (_settings->maceSettings.get_maceMode() == MaceMode::FAST)
             {
@@ -272,16 +283,14 @@ namespace setup
             if (slakosType == SlakosType::THREEOB && !thirdOrder)
             {
                 logOutput.writeEmptyLine();
-                logOutput.writeSetupWarning(threeOBThirdOrderMsg);
-                out::StdoutOutput::writeSetupWarning(threeOBThirdOrderMsg);
+                logOutput.writeSetupWarning(threeOBThirdOrderMsg, true);
             }
 
             if (slakosType == SlakosType::THREEOB &&
                 _settings->dftbSettings.is_hubbardDerivsSetByUser())
             {
                 logOutput.writeEmptyLine();
-                logOutput.writeSetupWarning(threeOBHubbardDerivsMsg);
-                out::StdoutOutput::writeSetupWarning(threeOBHubbardDerivsMsg);
+                logOutput.writeSetupWarning(threeOBHubbardDerivsMsg, true);
             }
         }
 
@@ -300,11 +309,18 @@ namespace setup
         const auto qm_loop_time_limit =
             _settings->qmSettings.get_qmLoopTimeLimit();
 
-        const auto qmLoopTimeLimitMsg = std::format(
+        auto qmLoopTimeLimitMsg = std::format(
             "QM looptime limit: {}",
             qm_loop_time_limit > 0 ? std::format("{}", qm_loop_time_limit.in(s))
                                    : "unlimited"
         );
+
+        if (qmMethod == MACE &&
+            _settings->maceSettings.get_maceMode() == MaceMode::ULTRAFAST)
+        {
+            qmLoopTimeLimitMsg =
+                "QM looptime limit: not applied with mace_mode = ultrafast";
+        }
 
         logOutput.writeEmptyLine();
         logOutput.writeSetupInfo(qmLoopTimeLimitMsg);

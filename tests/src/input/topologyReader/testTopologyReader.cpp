@@ -106,8 +106,7 @@ TEST_F(TestTopologyReader, read)
             _settings,
             _engine->get_simulationBox(),
             _engine->getForceField().get(),
-            &_engine->get_constraints(),
-            _engine->getLogOutput()
+            &_engine->get_constraints()
         ),
         exc::InputFileException,
         "Topology file needed for requested simulation setup"
@@ -126,8 +125,7 @@ TEST_F(TestTopologyReader, readTopologyFile)
         _settings,
         _engine->get_simulationBox(),
         _engine->getForceField().get(),
-        &_engine->get_constraints(),
-        _engine->getLogOutput()
+        &_engine->get_constraints()
     );
 }
 
@@ -282,8 +280,7 @@ TEST_F(TestTopologyReader, readTopologyFileNotNeeded)
             settings,
             _engine->get_simulationBox(),
             nullptr,
-            nullptr,
-            _engine->getLogOutput()
+            nullptr
         )
     );
 }

@@ -40,7 +40,6 @@
 #include "moleculeType.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
-#include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
 #include "units/units.hpp"
 
@@ -69,14 +68,12 @@ namespace input::molDescriptor
      */
     void readMolDescriptor(
         molsys::SimulationBox &simulationBox,
-        const Settings        &settings,
-        out::LogOutput        &logOutput
+        const Settings        &settings
     )
     {
         const auto fileName = settings.fileSettings.get_molDescriptorFile();
 
-        out::StdoutOutput::writeRead("Moldescriptor File", fileName);
-        logOutput.writeRead("Moldescriptor File", fileName);
+        out::LogOutput::get().writeRead("Moldescriptor File", fileName, true);
 
         MoldescriptorReader reader(fileName);
         reader.read(

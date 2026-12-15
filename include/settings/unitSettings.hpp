@@ -57,6 +57,27 @@ struct OutputUnits
 
     /// unit of the atom angular momenta (position cross momentum)
     AngularMomentumUnit angularMomentum;
+
+    /// unit of the virial tensor
+    VirialUnit virial;
+
+    /// unit of the stress tensor
+    StressUnit stress;
+
+    /// unit of the energy
+    EnergyUnit energy;
+
+    /// unit of the temperature
+    TemperatureUnit temperature;
+
+    /// unit of the pressure
+    PressureUnit pressure;
+
+    /// unit of the system volume
+    VolumeUnit volume;
+
+    /// unit of the system density
+    DensityUnit density;
 };
 
 /**
@@ -66,22 +87,20 @@ struct OutputUnits
  * used throughout the simulation unless explicitly overridden.
  */
 constexpr auto PQUnitDefaults = OutputUnits{
-    .box      = UnitChoice<"Angstrom", mstd::units::angstrom>{},
-    .position = UnitChoice<"Angstrom", mstd::units::angstrom>{},
-    .velocity =
-        UnitChoice<"Angstrom s-1", mstd::units::angstrom / mstd::units::s>{},
-    .force = UnitChoice<
-        "kcal mol-1 Angstrom-1",
-        mstd::units::kcal / mstd::units::mol / mstd::units::angstrom>{},
-    .angle    = UnitChoice<"deg", mstd::units::deg>{},
-    .momentum = UnitChoice<
-        "g mol-1 Angstrom fs-1",
-        mstd::units::g / mstd::units::mol * mstd::units::angstrom /
-            mstd::units::fs>{},
-    .angularMomentum = UnitChoice<
-        "g mol-1 Angstrom2 fs-1",
-        mstd::units::g / mstd::units::mol * mstd::units::angstrom *
-            mstd::units::angstrom / mstd::units::fs>{},
+    .box             = PQLengthUnit{},
+    .position        = PQLengthUnit{},
+    .velocity        = PQVelocityUnit{},
+    .force           = PQForceUnit{},
+    .angle           = PQOutputAngleUnit{},
+    .momentum        = PQMomentumUnit{},
+    .angularMomentum = PQAngularMomentumUnit{},
+    .virial          = PQVirialUnit{},
+    .stress          = PQStressUnit{},
+    .energy          = PQEnergyUnit{},
+    .temperature     = PQTemperatureUnit{},
+    .pressure        = PQPressureUnit{},
+    .volume          = PQVolumeUnit{},
+    .density         = PQDensityUnit{}
 };
 
 /**
@@ -91,22 +110,20 @@ constexpr auto PQUnitDefaults = OutputUnits{
  * used specifically for ASE trajectory output unless explicitly overridden.
  */
 constexpr auto AseUnitDefaults = OutputUnits{
-    .box      = UnitChoice<"Angstrom", mstd::units::angstrom>{},
-    .position = UnitChoice<"Angstrom", mstd::units::angstrom>{},
-    .velocity =
-        UnitChoice<"Angstrom fs-1", mstd::units::angstrom / mstd::units::fs>{},
-    .force = UnitChoice<
-        "eV Angstrom-1",
-        mstd::units::electronvolt / mstd::units::angstrom>{},
-    .angle    = UnitChoice<"deg", mstd::units::deg>{},
-    .momentum = UnitChoice<
-        "sqrt(eV/amu) g mol-1",
-        sqrt(mstd::units::electronvolt / mstd::units::amu) * mstd::units::g /
-            mstd::units::mol>{},
-    .angularMomentum = UnitChoice<
-        "g mol-1 Angstrom2 fs-1",
-        mstd::units::g / mstd::units::mol * mstd::units::angstrom *
-            mstd::units::angstrom / mstd::units::fs>{}
+    .box             = PQLengthUnit{},
+    .position        = PQLengthUnit{},
+    .velocity        = ASEVelocityUnit{},
+    .force           = ASEForceUnit{},
+    .angle           = PQOutputAngleUnit{},
+    .momentum        = ASEMomentumUnit{},
+    .angularMomentum = PQAngularMomentumUnit{},
+    .virial          = PQVirialUnit{},
+    .stress          = PQStressUnit{},
+    .energy          = ASEEnergyUnit{},
+    .temperature     = PQTemperatureUnit{},
+    .pressure        = ASEPressureUnit{},
+    .volume          = PQVolumeUnit{},
+    .density         = PQDensityUnit{}
 };
 
 /**
@@ -116,22 +133,20 @@ constexpr auto AseUnitDefaults = OutputUnits{
  * used specifically for H5MD trajectory output unless explicitly overridden.
  */
 constexpr auto H5MDUnitDefaults = OutputUnits{
-    .box      = UnitChoice<"Angstrom", mstd::units::angstrom>{},
-    .position = UnitChoice<"Angstrom", mstd::units::angstrom>{},
-    .velocity =
-        UnitChoice<"Angstrom fs-1", mstd::units::angstrom / mstd::units::fs>{},
-    .force = UnitChoice<
-        "kcal mol-1 Angstrom-1",
-        mstd::units::kcal / mstd::units::mol / mstd::units::angstrom>{},
-    .angle    = UnitChoice<"deg", mstd::units::deg>{},
-    .momentum = UnitChoice<
-        "g mol-1 Angstrom fs-1",
-        mstd::units::g / mstd::units::mol * mstd::units::angstrom /
-            mstd::units::fs>{},
-    .angularMomentum = UnitChoice<
-        "g mol-1 Angstrom2 fs-1",
-        mstd::units::g / mstd::units::mol * mstd::units::angstrom *
-            mstd::units::angstrom / mstd::units::fs>{},
+    .box             = PQLengthUnit{},
+    .position        = PQLengthUnit{},
+    .velocity        = ASEVelocityUnit{},
+    .force           = PQForceUnit{},
+    .angle           = PQOutputAngleUnit{},
+    .momentum        = PQMomentumUnit{},
+    .angularMomentum = PQAngularMomentumUnit{},
+    .virial          = PQVirialUnit{},
+    .stress          = PQStressUnit{},
+    .energy          = PQEnergyUnit{},
+    .temperature     = PQTemperatureUnit{},
+    .pressure        = PQPressureUnit{},
+    .volume          = PQVolumeUnit{},
+    .density         = PQDensityUnit{}
 };
 
 /**

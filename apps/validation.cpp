@@ -36,6 +36,7 @@
 #include "constraintSettings.hpp"
 #include "engine.hpp"
 #include "enums/qm.hpp"
+#include "enums/thermostat.hpp"
 #include "exceptions.hpp"
 #include "executablePath.hpp"
 #include "externalQMScripts.hpp"
@@ -49,6 +50,7 @@
 #include "qmSettings.hpp"
 #include "thermostatSettings.hpp"
 #include "validationDetail.hpp"
+#include "waterModelSettings.hpp"
 
 namespace cli::detail
 {
@@ -269,23 +271,31 @@ namespace cli::detail
         if (settings.constraintSettings.isActive() ||
             settings.forceFieldSettings.isActive())
         {
-            if (!settings.fileSettings.isTopologyFileNameSetByUser())
+            if (!settings.fileSettings.is_topologyFileSetByUser())
                 throw exc::InputFileException(
                     "Topology file needed for requested simulation setup"
                 );
         }
 
         if (settings.forceFieldSettings.isActive() &&
-            !settings.fileSettings.isParameterFileNameSetByUser())
+            !settings.fileSettings.is_parameterFileSetByUser())
             throw exc::InputFileException(
                 "Parameter file needed for requested simulation setup"
             );
 
         if (settings.constraintSettings.isMShakeActivated() &&
-            !settings.fileSettings.isMShakeFileNameSetByUser())
+            !settings.fileSettings.is_mShakeFileSetByUser())
             throw exc::InputFileException(
                 "M-SHAKE file needed for requested simulation setup"
             );
+
+        if (settings.generalSettings.get_cvsActivated())
+        {
+            if (!settings.fileSettings.is_cvFileSetByUser())
+                throw exc::InputFileException(
+                    "CV file needed for requested simulation setup"
+                );
+        }
 
         validateExternalQMScriptSelection(
             settings.qmSettings,
@@ -298,7 +308,7 @@ namespace cli::detail
     {
         requireFile(settings.fileSettings.get_startFile(), "Start file");
 
-        if (settings.fileSettings.isRingPolymerStartFileNameSetByUser())
+        if (settings.fileSettings.is_rpmdStartFileSetByUser())
         {
             requireFile(
                 settings.fileSettings.get_rpmdStartFile(),
@@ -306,7 +316,7 @@ namespace cli::detail
             );
         }
 
-        if (settings.fileSettings.isIntraNonBondedFileNameSetByUser())
+        if (settings.fileSettings.is_intraNonBondedFileSetByUser())
         {
             requireFile(
                 settings.fileSettings.get_intraNonBondedFile(),
@@ -323,8 +333,13 @@ namespace cli::detail
             );
         }
 
+        // a water model has all interactions between the waters, so the run
+        // does not need a guff file. If other molecules need entries, the run
+        // stops with an error that names the missing ones. The parser checks
+        // that a file named with guff_file exists.
         if (isMMActivated(settings.generalSettings.get_jobType()) &&
-            !settings.forceFieldSettings.isNonCoulombicActive())
+            !settings.forceFieldSettings.isNonCoulombicActive() &&
+            !settings.waterModelSettings.isInterWaterModelSetAndNotNone())
         {
             requireFile(settings.fileSettings.get_guffDatFile(), "Guff file");
         }
@@ -346,7 +361,7 @@ namespace cli::detail
             );
         }
 
-        if (settings.fileSettings.isMShakeFileNameSetByUser())
+        if (settings.fileSettings.is_mShakeFileSetByUser())
         {
             requireFile(settings.fileSettings.get_mShakeFile(), "M-SHAKE file");
         }
@@ -452,8 +467,8 @@ namespace cli::detail
                  std::nullopt}
             );
         }
-        if (settings.thermostatSettings.get_thermostatType() ==
-                ThermostatType::NOSE_HOOVER &&
+        if (isNoseHooverType(settings.thermostatSettings.get_thermostatType()
+            ) &&
             utilities::isZero(settings.noseHooverSettings.get_nhCouplingFreq()))
         {
             result.diagnostics.push_back(

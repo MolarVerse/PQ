@@ -68,7 +68,7 @@ using C6           = mstd::quantity<EnergyPerMol::unit * DistanceSixth::unit>;
 using C12          = mstd::quantity<EnergyPerMol::unit * DistanceTwelfth::unit>;
 using Virial       = linalg::StaticMatrix3x3<Energy>;
 using VirialPerMol = linalg::StaticMatrix3x3<EnergyPerMol>;
-using Action       = mstd::quantity<EnergyPerMol::unit * Time::unit>;
+using Action       = mstd::quantity<EnergyPerMol::unit * mstd::units::s>;
 
 using Mass = mstd::quantity<mstd::units::g / mstd::units::mol>;
 
@@ -145,6 +145,9 @@ using AngularMomentum3D = linalg::Vector3D<AngularMomentum>;
 
 using ForceConstant = mstd::quantity<
     mstd::units::kcal_per_mol / mstd::units::angstrom / mstd::units::angstrom>;
+
+template <typename Q>
+using ForceFor = mstd::quantity<EnergyPerMol::unit / Q::unit>;
 
 template <typename Q>
 using ForceConstantFor = mstd::quantity<EnergyPerMol::unit / Q::unit / Q::unit>;

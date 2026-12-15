@@ -38,7 +38,6 @@
 #include "logOutput.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
-#include "stdoutOutput.hpp"
 #include "stringUtilities.hpp"
 
 namespace input::intraNonBondedReader
@@ -52,13 +51,11 @@ namespace input::intraNonBondedReader
      * @param simulationBox the simulation box the intra non bonded interactions
      * belong to
      * @param intraNonBonded the intra non bonded interactions that are filled
-     * @param logOutput the log output the reading is reported to
      */
     void readIntraNonBondedFile(
         const Settings                 &settings,
         const molsys::SimulationBox    &simulationBox,
-        intraNonBonded::IntraNonBonded &intraNonBonded,
-        out::LogOutput                 &logOutput
+        intraNonBonded::IntraNonBonded &intraNonBonded
     )
     {
         if (!settings.generalSettings.isIntraNonBondedActivated())
@@ -66,15 +63,15 @@ namespace input::intraNonBondedReader
 
         const auto &fileSettings = settings.fileSettings;
 
-        if (!fileSettings.isIntraNonBondedFileNameSetByUser())
+        if (!fileSettings.is_intraNonBondedFileSetByUser())
             throw exc::IntraNonBondedException(
                 "Intra non bonded file not provided by the user"
             );
 
         const auto fileName = fileSettings.get_intraNonBondedFile();
 
-        out::StdoutOutput::writeRead("Intra Non-Bonded File", fileName);
-        logOutput.writeRead("Intra Non-Bonded File", fileName);
+        out::LogOutput::get()
+            .writeRead("Intra Non-Bonded File", fileName, true);
 
         IntraNonBondedReader reader(fileName);
         reader.read(simulationBox, intraNonBonded);

@@ -93,7 +93,7 @@ namespace input::restartFile
         const auto thermostatType =
             settings.thermostatSettings.get_thermostatType();
 
-        if (thermostatType != ThermostatType::NOSE_HOOVER ||
+        if (!isNoseHooverType(thermostatType) ||
             idx > nhSettings.get_nhChainLength())
         {
             return;

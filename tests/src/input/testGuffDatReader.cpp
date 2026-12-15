@@ -889,8 +889,7 @@ TEST_F(TestGuffDatReader, readGuffDat)
             _engine->get_simulationBox(),
             dynamic_cast<pot::GuffNonCoulomb &>(
                 _engine->getPotential()->getNonCoulombPotential()
-            ),
-            _engine->getLogOutput()
+            )
         )
     );
 
@@ -921,8 +920,7 @@ TEST_F(TestGuffDatReader, readGuffDatErrorButNoThrowNotActivated)
             _engine->get_simulationBox(),
             dynamic_cast<pot::GuffNonCoulomb &>(
                 _engine->getPotential()->getNonCoulombPotential()
-            ),
-            _engine->getLogOutput()
+            )
         )
     );
 }
@@ -939,8 +937,7 @@ TEST_F(TestGuffDatReader, readGuffDatErrorButNoThrowMMNotActivated)
             _engine->get_simulationBox(),
             dynamic_cast<pot::GuffNonCoulomb &>(
                 _engine->getPotential()->getNonCoulombPotential()
-            ),
-            _engine->getLogOutput()
+            )
         )
     );
 }

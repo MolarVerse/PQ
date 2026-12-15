@@ -81,6 +81,8 @@ namespace input
 
         void addHessianFileKeyword();
         void addHessianInfoFileKeyword();
+
+        void addCVFileNameKeyword();
     };
 
 }   // namespace input

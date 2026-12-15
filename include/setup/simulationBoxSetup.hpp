@@ -23,7 +23,6 @@
 #ifndef SETUP__SIMULATION_BOX_SETUP_HPP
 #define SETUP__SIMULATION_BOX_SETUP_HPP
 
-#include "setupBase.hpp"
 namespace engine
 {
     class Engine;   // forward declaration
@@ -39,7 +38,7 @@ namespace setup
      * @brief Setup simulation box
      *
      */
-    class SimulationBoxSetup : public SetupBase
+    class SimulationBoxSetup
     {
        private:
         engine::Engine    &_engine;

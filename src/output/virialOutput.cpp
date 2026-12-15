@@ -25,7 +25,7 @@
 #include <format>
 
 #include "physicalData.hpp"
-#include "units/units.hpp"
+#include "unitSettings.hpp"
 
 namespace out
 {
@@ -53,8 +53,10 @@ namespace out
         const physicalData::PhysicalData &physicalData
     )
     {
-        const auto virial =
-            physicalData.get_virial().numerical_value_in(kcal_per_mol);
+        const auto virial = toUnit(
+            physicalData.get_virial(),
+            _get_unitSettings().getPQOutputUnits().virial
+        );
 
         _getFilePointerAndOpen() << std::format("{:10d}\t", step);
         _getFilePointerAndOpen() << std::format("{:20.5e}\t", virial[0][0]);

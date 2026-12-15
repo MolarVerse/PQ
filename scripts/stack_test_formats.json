@@ -11,7 +11,7 @@
   ".en": [
    "# # # # # # # # # #",
    "# PQ energy file vX",
-   "#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] E(KIN)[kcal/mol] E(INTRA)[kcal/mol] E(COUL)[kcal/mol] E(NON-COUL)[kcal/mol] MOMENTUM[amuA/fs] LOOPTIME[s]"
+   "#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal_mol-1] E(KIN)[kcal_mol-1] E(INTRA)[kcal_mol-1] E(COUL)[kcal_mol-1] E(NON-COUL)[kcal_mol-1] MOMENTUM[g_mol-1_Angstrom_fs-1] LOOPTIME[s]"
   ],
   ".force": [
    "# # # # # # #",
@@ -20,18 +20,18 @@
    "O # # #"
   ],
   ".info": [
-   "-----------------------------------------------------------------------------------------",
-   "| E(COUL) # kcal/mol E(NON-COUL) # kcal/mol |",
-   "| E(KIN) # kcal/mol E(INTRA) # kcal/mol |",
-   "| MOMENTUM # amuA/fs LOOPTIME # s |",
+   "-------------------------------------------------------------------------------------------------------------------",
+   "| E(COUL) # kcal_mol-1 E(NON-COUL) # kcal_mol-1 |",
+   "| E(KIN) # kcal_mol-1 E(INTRA) # kcal_mol-1 |",
+   "| MOMENTUM # g_mol-1_Angstrom_fs-1 LOOPTIME # s |",
    "| PQ info file |",
-   "| PRESSURE # bar E(TOT) # kcal/mol |",
+   "| PRESSURE # bar E(TOT) # kcal_mol-1 |",
    "| SIMULATION-TIME # ps TEMPERATURE # K |"
   ],
   ".instant_en": [
    "# # # # # # # # # #",
    "# PQ energy file vX",
-   "#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] E(KIN)[kcal/mol] E(INTRA)[kcal/mol] E(COUL)[kcal/mol] E(NON-COUL)[kcal/mol] MOMENTUM[amuA/fs] LOOPTIME[s]"
+   "#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal_mol-1] E(KIN)[kcal_mol-1] E(INTRA)[kcal_mol-1] E(COUL)[kcal_mol-1] E(NON-COUL)[kcal_mol-1] MOMENTUM[g_mol-1_Angstrom_fs-1] LOOPTIME[s]"
   ],
   ".mom": [
    "# # # # # # # # #"
@@ -64,7 +64,7 @@
   ".en": [
    "# # # # # # # # # #",
    "# PQ energy file vX",
-   "#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] E(KIN)[kcal/mol] E(INTRA)[kcal/mol] E(COUL)[kcal/mol] E(NON-COUL)[kcal/mol] MOMENTUM[amuA/fs] LOOPTIME[s]"
+   "#STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal_mol-1] E(KIN)[kcal_mol-1] E(INTRA)[kcal_mol-1] E(COUL)[kcal_mol-1] E(NON-COUL)[kcal_mol-1] MOMENTUM[g_mol-1_Angstrom_fs-1] LOOPTIME[s]"
   ],
   ".force": [
    "# # # # # # #",
@@ -87,13 +87,13 @@
    "rows = #"
   ],
   ".info": [
-   "-----------------------------------------------------------------------------------------",
-   "| E(COUL) # kcal/mol E(NON-COUL) # kcal/mol |",
-   "| E(KIN) # kcal/mol E(INTRA) # kcal/mol |",
+   "-------------------------------------------------------------------------------------------------------------------",
+   "| E(COUL) # kcal_mol-1 E(NON-COUL) # kcal_mol-1 |",
+   "| E(KIN) # kcal_mol-1 E(INTRA) # kcal_mol-1 |",
    "| EFFECTIVE STEPS # - TEMPERATURE # K |",
-   "| MOMENTUM # amuA/fs LOOPTIME # s |",
+   "| MOMENTUM # g_mol-1_Angstrom_fs-1 LOOPTIME # s |",
    "| PQ info file |",
-   "| PRESSURE # bar E(TOT) # kcal/mol |"
+   "| PRESSURE # bar E(TOT) # kcal_mol-1 |"
   ],
   ".opt": [
    "# # # # # # # # # # # # #"

@@ -26,7 +26,6 @@
 #include <memory>
 
 #include "engine.hpp"
-#include "enums/jobType.hpp"
 #include "hessianBuilder.hpp"
 #include "learningRateStrategy.hpp"
 
@@ -49,10 +48,7 @@ namespace engine
         using Engine::Engine;
 
         void run() override;
-        void writeOutput(
-            JobType /*jobType*/,
-            const OutputFileSettings &outputSettings
-        ) override;
+        void writeOutput() override;
 
         [[nodiscard]]
         std::shared_ptr<physicalData::PhysicalData> getSharedPhysicalDataOld();
@@ -67,16 +63,12 @@ namespace engine
         );
         void _runOptimization();
         void _takeOptimizationStep();
+        void _evaluateOptimization();
 
         [[nodiscard]]
         std::shared_ptr<opt::Optimizer> _setupEmptyOptimizer();
 
         void _writeOptimizationSetupInfo();
-
-        void _writeOutput(
-            const OutputFileSettings &outputSettings,
-            size_t                    startingStepCount
-        );
     };
 
 }   // namespace engine

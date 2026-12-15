@@ -283,3 +283,26 @@ TEST_F(TestInputFileReader, parseRandomSeed)
     );
     EXPECT_EQ(generalSettings.is_randomSeedSetByUser(), false);
 }
+
+TEST_F(TestInputFileReader, parseCVKey)
+{
+    GeneralSettings generalSettings;
+    EXPECT_EQ(generalSettings.get_cvsActivated(), false);
+
+    input::GeneralInputParser parser{generalSettings};
+    const auto                funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("enhanced-sampling"));
+    const auto& parseFunc = funcMap.at("enhanced-sampling");
+
+    std::vector<std::string> lineElements;
+
+    lineElements = {"cv", "=", "true"};
+    EXPECT_NO_THROW(parseFunc(lineElements, 0));
+    EXPECT_EQ(generalSettings.get_cvsActivated(), true);
+
+    _clearParser(parser);
+
+    lineElements = {"cv", "=", "false"};
+    EXPECT_NO_THROW(parseFunc(lineElements, 0));
+    EXPECT_EQ(generalSettings.get_cvsActivated(), false);
+}

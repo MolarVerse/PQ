@@ -42,10 +42,10 @@ Extended XYZ File
 Stores positions, velocities, forces and charges of every atom for every frame in the extended xyz format:
 
     | **line 1:** n_atoms
-    | **line 2:** ``Lattice="ax ay az bx by bz cx cy cz" Properties=species:S:1:pos:R:3:vel:R:3:forces:R:3:charge:R:1 pbc="T T T" step=step_number energy=potential_energy units=pq``
+    | **line 2:** ``Lattice="ax ay az bx by bz cx cy cz" Properties=species:S:1:pos:R:3:vel:R:3:forces:R:3:charge:R:1 pbc="T T T" step=step_number energy=potential_energy virial="W11 W12 W13 W21 W22 W23 W31 W32 W33" units=pq``
     | **line 3 to (n_atoms + 2):** atom_type_name x y z vx vy vz fx fy fz charge
 
-``energy`` is the potential energy of the frame (total energy without kinetic energy), as ASE and NEP expect. All values are in PQ units, marked by ``units=pq``: Å, Å/s, kcal/(mol Å), *e* and kcal/mol. ASE, MACE, FeNNol and GPUMD NEP expect eV, so convert the file with PQAnalysis before training.
+``energy`` is the potential energy of the frame (total energy without kinetic energy), as ASE and NEP expect. ``virial`` holds the nine components of the same tensor as the :ref:`virialFile`, row by row, in the same output unit as that file. For the stress, divide it by the cell volume from ``Lattice``. All values are in PQ units, marked by ``units=pq``: Å, Å/s, kcal/(mol Å), *e*, and kcal/mol for the energy and the virial. ASE, MACE, FeNNol and GPUMD NEP expect eV, so convert the file with PQAnalysis before training.
 
 .. _h5mdFile:
 
@@ -125,7 +125,7 @@ line follows the first line.
 
 Stores information about the energy and various other quantities of the system for every frame in the following format:
 
-    step_number *T* *P* *E*:sub:`tot` *E*:sub:`QM` *N*:sub:`QM-atoms` *E*:sub:`kin` *E*:sub:`intra` *E*:sub:`Coulomb` *E*:sub:`non-Coulomb` *E*:sub:`bond` *E*:sub:`angle` *E*:sub:`dihedral` *E*:sub:`improper` *N*:sub:`SM-mol` *E*:sub:`QM-ref` *V* *ρ* *P*:sub:`coupled` *E*:sub:`p-NH` *E*:sub:`χ-NH` *r*:sub:`lower` *r*:sub:`upper` *p* looptime
+    step_number *T* *P* *E*:sub:`tot` *E*:sub:`QM` *N*:sub:`QM-atoms` *E*:sub:`kin` *E*:sub:`intra` *E*:sub:`Coulomb` *E*:sub:`non-Coulomb` *E*:sub:`bond` *E*:sub:`angle` *E*:sub:`dihedral` *E*:sub:`improper` *N*:sub:`SM-mol` *E*:sub:`QM-ref` *V* *ρ* *P*:sub:`coupled` *E*:sub:`p-NH` *E*:sub:`χ-NH` *r*:sub:`lower` *r*:sub:`upper` *E*:sub:`bias` *p* looptime
 
 .. csv-table::
     :file: en_file_entries.csv
@@ -145,12 +145,59 @@ Stores information about the energy and various other quantities of the system f
         | **P***:  Only printed if pressure coupling is enabled and at least one axis is fixed (*via* the :ref:`fixedaxiskey` key in the ``.in`` file)
         | **NH**:  Only printed if the Nose Hoover chain thermostat is enabled *via* the :ref:`thermostatKey` key in the ``.in`` file
         | **DC**:  Only printed if distance constraints are applied
+        | **ES**:  Only printed if enhanced sampling is enabled *via* the :ref:`enhancedSamplingKey` key in the ``.in`` file
     
     If the interval at which the results are printed to the output files is changed *via* the :ref:`outputfreqKey` key in the ``.in`` file, 
     the values in the ``.en`` file are averaged over the respective interval.
     
     All printed quantities in correct ordering and with associated units are given in the ``.info`` output file, which 
     is described in section :ref:`infoFile`.
+
+.. _enhancedSamplingFile:
+
+**********************
+Enhanced Sampling File
+**********************
+
+**File Type:** ``.enhanced-sampling``
+
+Stores the collective variables (CVs) and the bias energies of the :ref:`cvFile`. It is only written if
+:ref:`enhanced-sampling <enhancedSamplingKey>` is ``on``. The header has one line per bias and the names of the columns:
+
+.. code-block:: text
+
+    # bias 1: harmonic cv=d_OO target=3.5 Angstrom k=20 kcal/mol/Angstrom^2
+    # bias 2: harmonic cv=a_OHO target=180 deg k=5 kcal/mol/rad^2
+    # step time[ps] d_OO[Angstrom] a_OHO[deg] t_HOOH[deg] bias_1_d_OO[kcal/mol] bias_2_a_OHO[kcal/mol] bias_total[kcal/mol]
+            20     0.01000      2.712093195977    176.006794835162     63.705095099867      6.207971318257      0.012143335449      6.220114653706
+
+Every line has the following format:
+
+    step_number time CV\ :sub:`1` ... CV\ :sub:`n` *E*:sub:`1` ... *E*:sub:`m` *E*:sub:`bias`
+
+.. list-table::
+    :header-rows: 1
+    :widths: 24 76
+
+    * - Columns
+      - Content
+    * - ``step``, ``time``
+      - number of the step and the time in ps
+    * - one per CV
+      - the value of every CV in Å (distances) or degrees (angles and dihedrals). All CVs are written once, in the order of the
+        :ref:`cvFile`, also the ones without a bias.
+    * - ``bias_<number>_<label>``
+      - the energy *E*:sub:`i` of every bias in kcal/mol. The number is that of the bias in the header and in the :ref:`cvFile`, as a
+        CV can have more than one bias.
+    * - ``bias_total``
+      - the sum *E*:sub:`bias` of all bias energies in kcal/mol; zero without biases
+
+The target and the force constant in the header have the units of the :ref:`cvFile`.
+
+.. note::
+
+    The values belong to the printed step and are not averaged over the interval set by the :ref:`outputfreqKey` key, unlike the
+    column *E*:sub:`bias` of the :ref:`energyFile`.
 
 .. _forceFile:
 

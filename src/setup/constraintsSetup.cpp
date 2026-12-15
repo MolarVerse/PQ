@@ -27,6 +27,7 @@
 #include "constraintSettings.hpp"
 #include "constraints.hpp"
 #include "engine.hpp"
+#include "logOutput.hpp"
 #include "mShakeReader.hpp"
 
 namespace setup
@@ -45,8 +46,7 @@ namespace setup
         if (!settings.isActive())
             return;
 
-        out::StdoutOutput::writeSetup("Constraints");
-        engine.getLogOutput().writeSetup("Constraints");
+        out::LogOutput::get().writeSetup("Constraints", true);
 
         ConstraintsSetup constraintsSetup(engine);
         constraintsSetup.setup();
@@ -161,7 +161,7 @@ namespace setup
         shakeMsg  = std::format("SHAKE:   {}", shakeMsg);
         mShakeMsg = std::format("M-SHAKE: {}", mShakeMsg);
 
-        auto &logOutput = _engine.getLogOutput();
+        auto &logOutput = out::LogOutput::get();
 
         logOutput.writeSetupInfo(shakeMsg);
         logOutput.writeSetupInfo(mShakeMsg);
@@ -184,7 +184,7 @@ namespace setup
             std::format("M-SHAKE DOF: {}", _mShakeConstraints);
         const auto totalDofMsg = std::format("Total DOF:   {}", totalDof);
 
-        auto &logOutput = _engine.getLogOutput();
+        auto &logOutput = out::LogOutput::get();
 
         logOutput.writeSetupInfo(shakeDofMsg);
         logOutput.writeSetupInfo(mShakeDofMsg);
@@ -205,7 +205,7 @@ namespace setup
         const auto rattleTolMsg =
             std::format("RATTLE Tolerance: {}", settings.get_rattleTolerance());
 
-        auto &logOutput = _engine.getLogOutput();
+        auto &logOutput = out::LogOutput::get();
 
         logOutput.writeSetupInfo(shakeTolMsg);
         logOutput.writeSetupInfo(rattleTolMsg);
@@ -225,7 +225,7 @@ namespace setup
         const auto rattleMaxIterMsg =
             std::format("RATTLE Max Iter: {}", settings.get_rattleMaxIter());
 
-        auto &logOutput = _engine.getLogOutput();
+        auto &logOutput = out::LogOutput::get();
 
         logOutput.writeSetupInfo(shakeMaxIterMsg);
         logOutput.writeSetupInfo(rattleMaxIterMsg);
@@ -256,7 +256,7 @@ namespace setup
         const auto nMShakeBondsMsg =
             std::format("Number of M-SHAKE bonds:     {}", nMShakeBonds);
 
-        auto &logOutput = _engine.getLogOutput();
+        auto &logOutput = out::LogOutput::get();
 
         logOutput.writeSetupInfo(nShakeBondsMsg);
         logOutput.writeSetupInfo(nMShakeTypesMsg);

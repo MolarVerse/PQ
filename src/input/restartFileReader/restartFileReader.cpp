@@ -34,7 +34,6 @@
 #include "noseHooverSection.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
-#include "stdoutOutput.hpp"
 #include "stepCountSection.hpp"
 #include "stringUtilities.hpp"
 #include "units/units.hpp"
@@ -91,8 +90,7 @@ namespace input::restartFile
      */
     void RestartFileReader::read(
         Settings              &settings,
-        molsys::SimulationBox &simulationBox,
-        out::LogOutput        &logOutput
+        molsys::SimulationBox &simulationBox
     )
     {
         std::string line;
@@ -115,23 +113,21 @@ namespace input::restartFile
             ++lineNumber;
         }
 
-        _finalize(settings, simulationBox, logOutput);
+        _finalize(settings, simulationBox);
     }
 
     void RestartFileReader::_finalize(
         Settings                    &settings,
-        const molsys::SimulationBox &simulationBox,
-        out::LogOutput              &logOutput
+        const molsys::SimulationBox &simulationBox
     ) const
     {
-        _integrityCheck(settings, simulationBox, logOutput);
-        _writeInfo(settings, logOutput);
+        _integrityCheck(settings, simulationBox);
+        _writeInfo(settings);
     }
 
     void RestartFileReader::_integrityCheck(
         Settings                    &settings,
-        const molsys::SimulationBox &simulationBox,
-        out::LogOutput              &logOutput
+        const molsys::SimulationBox &simulationBox
     ) const
     {
         if (simulationBox.getNumberOfAtoms() == 0)
@@ -179,8 +175,7 @@ namespace input::restartFile
                     settings.timings.get_timeStep().in(fs)
                 );
 
-                logOutput.writeSetupWarning(message);
-                out::StdoutOutput::writeSetupWarning(message);
+                out::LogOutput::get().writeSetupWarning(message, true);
                 settings.timings.set_startingTimeByUser(
                     settings.timings.get_timeStep() * stepCount
                 );
@@ -204,8 +199,7 @@ namespace input::restartFile
                     CURRENT_VERSION.to_string(),
                     restartVersion.to_string()
                 );
-                logOutput.writeSetupWarning(message);
-                out::StdoutOutput::writeSetupWarning(message);
+                out::LogOutput::get().writeSetupWarning(message, true);
             }
             else if (CURRENT_VERSION < restartVersion)
             {
@@ -231,34 +225,31 @@ namespace input::restartFile
      */
     void readRestartFile(
         Settings              &settings,
-        molsys::SimulationBox &simulationBox,
-        out::LogOutput        &logOutput
+        molsys::SimulationBox &simulationBox
     )
     {
-        if (!settings.fileSettings.isStartFileNameSetByUser())
+        if (!settings.fileSettings.is_startFileSetByUser())
             throw exc::InputFileException(
                 "\"start_file\" not set in input file"
             );
 
         const auto fileName = settings.fileSettings.get_startFile();
 
-        out::StdoutOutput::writeRead("Start File", fileName);
-        logOutput.writeRead("Start File", fileName);
+        out::LogOutput::get().writeRead("Start File", fileName, true);
 
         RestartFileReader rstFileReader(fileName);
-        rstFileReader.read(settings, simulationBox, logOutput);
+        rstFileReader.read(settings, simulationBox);
     }
 
     /**
      * @brief writes the step information to the log file
      *
      */
-    void RestartFileReader::_writeInfo(
-        const Settings &settings,
-        out::LogOutput &logOutput
-    )
+    void RestartFileReader::_writeInfo(const Settings &settings)
     {
         const auto &rstVersion = settings.generalSettings.get_restartVersion();
+
+        auto &logOutput = out::LogOutput::get();
 
         if (isValid(rstVersion))
         {

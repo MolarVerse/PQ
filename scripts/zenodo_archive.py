@@ -26,7 +26,7 @@ class Zenodo:
     def request(self, method, path, data=None, raw=None):
         headers = {
             "Authorization": f"Bearer {self.token}",
-            "Accept": "application/json",
+            "Accept": "application/vnd.inveniordm.v1+json",
             "User-Agent": "MolarVerse-zenodo-archive",
         }
         body = None
@@ -110,7 +110,7 @@ def main():
     parser.add_argument("--date", required=True, help="publication date YYYY-MM-DD")
     parser.add_argument("--record", required=True, help="any record id of the concept")
     args = parser.parse_args()
-    if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", args.version):
+    if not re.fullmatch(r"v[0-9]+(\.[0-9]+){1,3}", args.version):
         parser.error("version must use vX.Y.Z")
     if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", args.date):
         parser.error("date must use YYYY-MM-DD")

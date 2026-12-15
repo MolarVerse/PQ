@@ -37,8 +37,10 @@
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "outputFileSettings.hpp"
+#include "physicalData.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
+#include "staticMatrix.hpp"
 #include "thermostat.hpp"
 #include "units/units.hpp"
 #include "vector3d.hpp"
@@ -102,7 +104,8 @@ namespace
         settings.outputFiles.set_trajFormatByUser(
             extxyz ? TrajectoryFormat::EXTXYZ : TrajectoryFormat::XYZ
         );
-        settings.outputFiles.finalize(JobType::MM_MD, true);
+        settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+        settings.outputFiles.finalize(settings.generalSettings, true);
 
         std::string content;
 
@@ -118,11 +121,19 @@ namespace
 
             for (std::size_t step = 1; step <= 3; ++step)
             {
+                physicalData::PhysicalData physicalData;
+                physicalData.set_qmEnergy(
+                    -1.5 * static_cast<double>(step) * kcal_per_mol
+                );
+                physicalData.set_virial(
+                    linalg::tensor3D{static_cast<double>(step)} * kcal_per_mol
+                );
+
                 output.writeFrame(
                     simulationBox,
                     thermostat,
                     step,
-                    -1.5 * static_cast<double>(step) * kcal_per_mol,
+                    physicalData,
                     100 * fs
                 );
             }
@@ -169,7 +180,15 @@ TEST(TestEngineOutputFrames, extxyzReplacesTheXyzFiles)
         ),
         std::string::npos
     );
-    EXPECT_NE(content.find("units=pq"), std::string::npos);
+    EXPECT_NE(content.find("energy=-4.5000000000 "), std::string::npos);
+    EXPECT_NE(
+        content.find(
+            R"(virial="3.00000000e+00 3.00000000e+00 3.00000000e+00 )"
+            R"(3.00000000e+00 3.00000000e+00 3.00000000e+00 )"
+            R"(3.00000000e+00 3.00000000e+00 3.00000000e+00" units=pq)"
+        ),
+        std::string::npos
+    );
 }
 
 TEST(TestEngineOutputFrames, aseTrajReplacesTheXyzFiles)
@@ -181,7 +200,8 @@ TEST(TestEngineOutputFrames, aseTrajReplacesTheXyzFiles)
     settings.outputFiles.set_filePrefixByUser(prefix);
     settings.outputFiles.set_overwriteOutputFilesByUser(true);
     settings.outputFiles.set_trajFormatByUser(TrajectoryFormat::ASE);
-    settings.outputFiles.finalize(JobType::MM_MD, true);
+    settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    settings.outputFiles.finalize(settings.generalSettings, true);
 
     {
         engine::EngineOutput output{
@@ -193,13 +213,16 @@ TEST(TestEngineOutputFrames, aseTrajReplacesTheXyzFiles)
         const auto                   simulationBox = makeSimulationBox();
         const thermostat::Thermostat thermostat{};
 
+        physicalData::PhysicalData physicalData;
+        physicalData.set_qmEnergy(-1.5 * kcal_per_mol);
+
         for (std::size_t step = 1; step <= 3; ++step)
         {
             output.writeFrame(
                 simulationBox,
                 thermostat,
                 step,
-                -1.5 * kcal_per_mol,
+                physicalData,
                 100 * fs
             );
         }

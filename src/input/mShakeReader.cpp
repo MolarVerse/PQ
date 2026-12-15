@@ -44,7 +44,7 @@ namespace input::mShake
     {
         const auto &fileSettings = engine.getSettings().fileSettings;
 
-        if (!fileSettings.isMShakeFileNameSetByUser())
+        if (!fileSettings.is_mShakeFileSetByUser())
             throw exc::MShakeFileException("MShake file name not set by user");
 
         MShakeReader mShakeReader(engine, fileSettings.get_mShakeFile());

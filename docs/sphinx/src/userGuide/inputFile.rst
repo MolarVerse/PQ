@@ -101,7 +101,7 @@ Possible options are:
 
    5. **mm-opt** - represents a geometry optimization calculation using molecular mechanics. If the optimizer has not converged after ``nstep`` epochs, PQ writes a warning and ends normally. With :ref:`shake <shakeKey>` = ``on`` or ``mshake`` the constrained bonds keep their length and the forces are projected onto the constraints, so convergence uses the constrained forces (see ``examples/h2o_mm_opt_shake`` and ``examples/h2o_mm_opt_mshake``). The SHAKE projection uses ``shake-iter``, ``rattle-iter`` and :ref:`opt-rattle-timestep <optrattletimestepKey>`; for rigid molecules M-SHAKE is the direct choice. :ref:`distance-constraints <distanceConstraintsKey>` add their penalty energy and forces with the static force constant; ``dforce_constant_dt`` is not used (see ``examples/ar3_mm_opt_distance``). See ``examples/ar3_mm_opt`` for a small input.
 
-   6. **mm-hessian** - represents a molecular mechanics Hessian calculation. By default, the geometry is optimized first and the Hessian is built at the optimized structure. Set ``optimize_before_hessian = false`` to calculate the Hessian directly at the input geometry.
+   6. **mm-hessian** - represents a molecular mechanics Hessian calculation. By default, the geometry is optimized first and the Hessian is built at the optimized structure. Set ``optimize_before_hessian = false`` to calculate the Hessian directly at the input geometry. The pre-optimization applies SHAKE, M-SHAKE and distance constraints like ``mm-opt``. The Hessian is then the one of the unconstrained MM energy at the constrained minimum: no projection onto the constraints and no distance-constraint penalty.
 
 .. _timestepKey:
 
@@ -213,6 +213,11 @@ Possible options are:
    1. **molecular** (default) - an intramolecular correction will be applied to the resulting virial from the force contributions
 
    2. **atomic** - no intramolecular correction to the resulting virial will be applied
+
+With :ref:`shake <shakeKey>` on, the virial includes the constraint forces of SHAKE/RATTLE and M-SHAKE/M-RATTLE. For the
+atomic virial these are all constraints. For the molecular virial only constraints between two molecules count, because
+forces inside a molecule do not move its center of mass. Rigid water therefore gives the same average pressure with both
+settings.
 
 .. _startfileKey:
 
@@ -440,6 +445,20 @@ Energy File
 The ``energy_file`` keyword sets the name for the :ref:`energyFile`, in which the most important physical properties of the full simulation can be found.
 
 .. centered:: *default value* = "default.en"
+
+.. _enhancedSamplingFileKey:
+
+Enhanced Sampling File
+======================
+
+.. admonition:: Key
+    :class: tip
+
+    enhanced-sampling-output = {file} -> "default.enhanced-sampling"
+
+The ``enhanced-sampling-output`` keyword sets the name for the :ref:`enhancedSamplingFile`, which stores the collective variables and the bias energies. It is only written if :ref:`enhanced-sampling <enhancedSamplingKey>` is ``on``.
+
+.. centered:: *default value* = "default.enhanced-sampling"
 
 .. _forcefilekey:
 
@@ -735,6 +754,8 @@ input file. Further information about the individual files can be found in the :
     is set to ``on`` or ``bonded``, or when :ref:`shake <shakeKey>` is set to
     ``on`` or ``shake``. ``parameter_file`` becomes mandatory when
     :ref:`force-field <forcefieldKey>` is set to ``on`` or ``bonded``.
+    ``cv_file`` becomes mandatory when
+    :ref:`enhanced-sampling <enhancedSamplingKey>` is ``on``.
 
 .. _moldescriptorfileKey:
 
@@ -757,6 +778,8 @@ GUFF File
     :class: tip
 
     guff_file = {file} -> "guff.dat"
+
+The file is not needed if the non-bonded interactions come from the force field, or if all MM molecules are waters of a water model (``water_inter``).
 
 .. centered:: *default value* = "guff.dat"
 
@@ -836,6 +859,18 @@ Intra-NonBonded_File
     :class: tip
 
     intra-nonbonded_file = {file}
+
+.. _cvFileKey:
+
+Collective Variable File
+========================
+
+.. admonition:: Key
+    :class: tip
+
+    cv_file = {file}
+
+The :ref:`cvFile` defines the collective variables and the biases of a run with :ref:`enhanced-sampling <enhancedSamplingKey>`. It has to exist if the key is given, but its content is ignored if enhanced sampling is ``off``.
 
 .. _simulationboxKeys:
 
@@ -1006,6 +1041,15 @@ Possible options are:
             :label: LangevinThermostatEquation
 
    5. **nh-chain** - temperature coupling *via* `Nose Hoover extended Lagrangian <https://doi.org/10.1063/1.463940>`__. Based on modifying the forces after each time step. The length of the Nose Hoover chain and the coupling frequency can be set with the :ref:`nhchainlenghtKey` and the :ref:`couplingFrequencyKey` keywords, respectively. Enforces a canonical kinetic energy distribution.
+
+   6. **nh-chain-mtk** - the same Nose Hoover chain, integrated with the `Martyna-Tuckerman-Klein scheme <https://doi.org/10.1080/00268979600100761>`__: the chain is advanced in two half steps around each time step and scales the velocities instead of changing the forces. Use it for large time steps (for example 2 fs with constraints) or when the start temperature is far from the target, where **nh-chain** can blow up. It reads the same :ref:`nhchainlenghtKey` and :ref:`couplingFrequencyKey` keywords and restart files work with both.
+
+        .. code-block:: text
+
+            thermostat = nh-chain-mtk
+            temp = 300
+            nh-chain_length = 3
+            coupling_frequency = 1000
 
 .. _temperatureRelaxationTimeKey:
 
@@ -1413,9 +1457,9 @@ Shake Iteration
 
     shake-iter = {uint+} -> 20
 
-With the ``shake-iter`` keyword the user can specify the maximum number of iterations until the convergence of the bond lengths should be reached within the shake algorithm. In ``mm-opt`` each step moves the atoms much further than an MD step, so the default there is 1000.
+With the ``shake-iter`` keyword the user can specify the maximum number of iterations until the convergence of the bond lengths should be reached within the shake algorithm. In ``mm-opt`` and ``mm-hessian`` each optimization step moves the atoms much further than an MD step, so the default there is 1000.
 
-.. centered:: *default value* = 20 (1000 in ``mm-opt``)
+.. centered:: *default value* = 20 (1000 in ``mm-opt`` and ``mm-hessian``)
 
 .. _rattletoleranceKey:
 
@@ -1443,9 +1487,9 @@ Rattle Iteration
 
     rattle-iter = {uint+} -> 20
 
-With the ``rattle-iter`` keyword the user can specify the maximum number of iterations until the convergence of the velocities of the shaked bonds should be reached within the rattle algorithm. In ``mm-opt`` RATTLE projects the full force in each step, so the default there is 1000.
+With the ``rattle-iter`` keyword the user can specify the maximum number of iterations until the convergence of the velocities of the shaked bonds should be reached within the rattle algorithm. In ``mm-opt`` and ``mm-hessian`` RATTLE projects the full force in each optimization step, so the default there is 1000.
 
-.. centered:: *default value* = 20 (1000 in ``mm-opt``)
+.. centered:: *default value* = 20 (1000 in ``mm-opt`` and ``mm-hessian``)
 
 .. _optrattletimestepKey:
 
@@ -1457,7 +1501,7 @@ Optimization Rattle Time Step
 
     opt-rattle-timestep = {double} fs -> 1.0 fs
 
-``mm-opt`` has no time step, but RATTLE works on velocities. To remove the constraint components from the forces, ``mm-opt`` turns the forces into the velocities :math:`\Delta t \, F / m` with :math:`\Delta t` = ``opt-rattle-timestep``, applies RATTLE and turns them back into forces. RATTLE stops when these velocities meet ``rattle-tolerance``, so a larger ``opt-rattle-timestep`` projects the forces more tightly and needs more ``rattle-iter``. Only used in ``mm-opt`` with :ref:`shake <shakeKey>`.
+``mm-opt`` has no time step, but RATTLE works on velocities. To remove the constraint components from the forces, ``mm-opt`` turns the forces into the velocities :math:`\Delta t \, F / m` with :math:`\Delta t` = ``opt-rattle-timestep``, applies RATTLE and turns them back into forces. RATTLE stops when these velocities meet ``rattle-tolerance``, so a larger ``opt-rattle-timestep`` projects the forces more tightly and needs more ``rattle-iter``. Only used in ``mm-opt`` and the ``mm-hessian`` pre-optimization with :ref:`shake <shakeKey>`.
 
 .. centered:: *default value* = 1.0 fs
 
@@ -1502,6 +1546,50 @@ Distance Constraints
 With the ``distance-constraints`` keyword it is possible to activate distance constraints for the simulation. The distance constraints are defined *via* the :ref:`topologyFile`.
 
 .. centered:: *default value* = "off"
+
+.. _enhancedSamplingKeys:
+
+**********************
+Enhanced Sampling Keys
+**********************
+
+.. _enhancedSamplingKey:
+
+Enhanced Sampling
+=================
+
+.. admonition:: Key
+    :class: tip
+
+    enhanced-sampling = {bool} -> false
+
+With ``enhanced-sampling = on`` PQ reads collective variables (CVs) and biases from the :ref:`cvFile` given by :ref:`cv_file <cvFileKey>`, and adds the forces of the biases in every step. A CV is a distance, an angle or a dihedral between atoms; a bias is an energy that depends on one CV. At the moment there is one type, the harmonic bias
+
+.. math::
+
+    E = \frac{1}{2} k (\xi - \xi_0)^2
+
+with the CV :math:`\xi`, its target :math:`\xi_0` and the force constant :math:`k`. It can be used for umbrella sampling or as a restraint.
+
+Possible options are:
+
+   1. **off** (default) - no biases; a given ``cv_file`` is ignored
+
+   2. **on** - the biases of the ``cv_file`` are applied. The key ``cv_file`` is then mandatory. Without biases in the file the run is not changed, and the CVs are only written.
+
+The energy of the biases is part of the total energy, and the biases contribute to the virial and so to the pressure. All CVs and the energy of every bias are written to the :ref:`enhancedSamplingFile`, the sum of the bias energies is the column ``TOTAL-BIAS`` of the :ref:`energyFile`.
+
+Enhanced sampling works with the job types ``mm-md``, ``qm-md`` and ``qmmm-md``. PQ stops with an error for ring polymer MD, optimizations and Hessian calculations.
+
+.. code-block:: text
+
+    jobtype           = mm-md;
+    enhanced-sampling = on;
+    cv_file           = bias.dat;
+
+See ``examples/h2o_mm_umbrella`` for a complete input.
+
+.. centered:: *default value* = false
 
 .. _mmKeys:
 
@@ -1909,10 +1997,48 @@ Possible options are:
 
    2. **fast** - cuequivariance-accelerated kernels; substantially faster for MD, but the results are an approximation of (not bit-identical to) the e3nn reference
 
+   3. **ultrafast** - the native `Symmetrix <https://github.com/wcwitt/symmetrix>`_ engine; no Python or ASE during the run, and the fastest mode for MD (see below)
+
 .. Note::
     The ``fast`` mode requires ``cuequivariance``, ``cuequivariance-torch`` and the matching CUDA ops package ``cuequivariance-ops-torch-cuXX``, where ``XX`` is the CUDA major your ``torch`` was built against (e.g. ``cu13`` for a CUDA-13 ``torch`` build). The ops package is **not** pulled in automatically by ``cuequivariance-torch`` -- install it explicitly, e.g. ``pip install cuequivariance-ops-torch-cu13``. Use ``accurate`` for the exact e3nn reference.
 
 .. centered:: *default value* = "accurate"
+
+**Run MACE in ultrafast mode**
+
+Add ``mace_mode = ultrafast`` to your MACE input and run PQ as usual, for example:
+
+.. code-block:: text
+
+    qm_prog             = mace_mp;
+    mace_model          = medium-mpa-0;
+    mace_mode           = ultrafast;
+    floating_point_type = float;
+
+Every PQ build with MACE support has this mode. It runs on the GPU if CUDA was installed when PQ was built, else on the CPU. On the first run, PQ converts the model for the elements of your system with the Python packages of ``mace_mode = accurate`` (``mace-torch``). This takes up to a minute and keeps 0.1-1 GB per model in ``~/.cache/pq/symmetrix``; later runs start at once. The log file shows ``Evaluation mode: ULTRAFAST``. Use :ref:`floating_point_type <floatingpointtypeKey>` ``= float``: on consumer GPUs (for example an RTX 3080 Ti) it is about 10 times faster than the default ``double``, and in our tests the forces were as close to the original MACE model as with ``double``.
+
+A custom model works the same way (``mace_model = custom`` and the model file in ``mace_model_path``). A ``.json`` file from Symmetrix's ``symmetrix_extract_mace`` is used as it is.
+
+.. Note::
+    The ultrafast mode runs all :ref:`mace_model <maceModelKey>` models of MACE-MP and MACE-OFF, and MACE-ANI-CC as a custom model. A model you trained or fine-tuned runs if it has the size of one of these; otherwise PQ stops at the first step and lists the sizes Symmetrix supports. It does not support :ref:`dispersion <disperstoncorrectionKey>`. :ref:`qm_loop_time_limit <qmlooptimelimitKey>` is not applied, because PQ cannot stop a running native evaluation. The run stops with an error if two atoms come closer than 0.5 Å, the shortest distance the conversion covers.
+
+
+.. _maceNeighborSkinKey:
+
+MACE Neighbor Skin
+==================
+
+.. admonition:: Key
+    :class: tip
+
+    mace_neighbor_skin = {double} Å -> 1.0 Å
+
+With the ``mace_neighbor_skin`` keyword the user can set the skin of the neighbor list for ``mace_mode = ultrafast``. Symmetrix builds the neighbor list again when an atom has moved by more than half of the skin. A larger skin means fewer rebuilds, but more neighbor pairs in every step. The results do not depend on the skin, only the speed.
+
+.. Note::
+    The ``mace_neighbor_skin`` keyword can only be used with ``mace_mode = ultrafast``.
+
+.. centered:: *default value* = 1.0 Å
 
 
 .. _xtbMethodKey:

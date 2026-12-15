@@ -24,12 +24,12 @@
 
 #include <format>
 
-#include "constraintSettings.hpp"
 #include "constraints.hpp"
 #include "exceptions.hpp"
 #include "frame.hpp"
 #include "globalTimer.hpp"
 #include "interrupt.hpp"
+#include "logOutput.hpp"
 #include "outputFileSettings.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
@@ -50,11 +50,7 @@ namespace engine
 
         const auto nEpochs = getSettings().timings.get_numberOfSteps();
 
-        const auto &outputFileSettings = getSettings().outputFiles;
-        writeOutput(
-            getSettings().generalSettings.get_jobType(),
-            outputFileSettings
-        );
+        writeOutput();
 
         utilities::TerminalProgressBar bar(static_cast<int>(nEpochs));
 
@@ -71,10 +67,7 @@ namespace engine
                 break;
             }
 
-            writeOutput(
-                getSettings().generalSettings.get_jobType(),
-                outputFileSettings
-            );
+            writeOutput();
             deleteTmpFiles();
 
             if (_converged)
@@ -96,24 +89,22 @@ namespace engine
             timings::GlobalTimer::get().calculateElapsedTime();
 
         getEngineOutput().writeTimingsFile();
+        auto &logOutput = out::LogOutput::get();
 
         if (_converged)
         {
             const auto msg =
                 std::format("Optimizer converged after {} epochs.", getStep());
 
-            getLogOutput().writeInfo(msg);
-            out::StdoutOutput::writeInfo(msg);
+            logOutput.writeInfo(msg, true);
 
-            getLogOutput().writeEndedNormally(elapsedTime);
-            out::StdoutOutput::writeEndedNormally(elapsedTime);
+            logOutput.writeEndedNormally(elapsedTime, true);
         }
         else
         {
             const auto msg = notConvergedMessage(nEpochs);
 
-            getLogOutput().writeOptWarning(msg);
-            out::StdoutOutput::writeOptWarning(msg);
+            logOutput.writeOptWarning(msg, true);
         }
     }
 
@@ -231,14 +222,11 @@ namespace engine
                     getStep(),
                     nEpochs
                 );
-                getLogOutput().writeOptWarning(headerMessage);
-                out::StdoutOutput::writeOptWarning(headerMessage);
+                auto &logOutput = out::LogOutput::get();
+                logOutput.writeOptWarning(headerMessage, true);
 
                 for (const auto &message : msg)
-                {
-                    getLogOutput().writeOptWarning(message);
-                    out::StdoutOutput::writeOptWarning(message);
-                }
+                    logOutput.writeOptWarning(message, true);
             }
         }
 
@@ -264,32 +252,50 @@ namespace engine
     }
 
     /**
-     * @brief evaluate the forces and add the energy to the optimizer history
+     * @brief evaluate the forces with all constraints of a geometry
+     * optimization
      *
-     * @details with SHAKE or M-SHAKE the forces are projected onto the
-     * constraint surface, so the convergence checks see the constrained forces
+     * @details adds the distance constraint penalties and projects the forces
+     * onto the SHAKE or M-SHAKE constraints, so the convergence checks see the
+     * constrained forces
+     *
+     * @param evaluator
+     * @param constraints
+     * @param simulationBox
+     * @param intraNonBonded
+     * @param physicalData
+     *
+     * @return EnergyPerMol the energy to minimize
+     */
+    EnergyPerMol OptEngine::evaluateConstrained(
+        opt::Evaluator                 &evaluator,
+        constraints::Constraints       &constraints,
+        molsys::SimulationBox          &simulationBox,
+        intraNonBonded::IntraNonBonded &intraNonBonded,
+        physicalData::PhysicalData     &physicalData
+    )
+    {
+        evaluator.evaluate(physicalData, simulationBox, intraNonBonded);
+
+        constraints.applyStaticDistanceConstraints(simulationBox, physicalData);
+        constraints.projectForces(simulationBox);
+
+        return optimizedEnergy(physicalData);
+    }
+
+    /**
+     * @brief evaluate the forces and add the energy to the optimizer history
      */
     void OptEngine::_evaluate()
     {
-        _evaluator->evaluate(
-            get_physicalData(),
-            get_simulationBox(),
-            get_intraNonBonded()
-        );
-
-        get_constraints().applyStaticDistanceConstraints(
-            get_simulationBox(),
-            get_physicalData()
-        );
-
-        if (getSettings().constraintSettings.isShakeLikeActive())
-        {
-            get_constraints().calculateConstraintBondRefs(get_simulationBox());
-            get_constraints().projectForces(get_simulationBox());
-        }
-
         _optimizer->updateHistory(
-            optimizedEnergy(get_physicalData()),
+            evaluateConstrained(
+                *_evaluator,
+                get_constraints(),
+                get_simulationBox(),
+                get_intraNonBonded(),
+                get_physicalData()
+            ),
             get_simulationBox()
         );
     }
@@ -301,31 +307,12 @@ namespace engine
      * frequency.
      *
      */
-    void OptEngine::writeOutput(
-        JobType /*jobType*/,
-        const OutputFileSettings &outputSettings
-    )
+    void OptEngine::writeOutput()
     {
-        _writeOutput(
-            outputSettings,
-            getSettings().timings.get_startingStepCount()
-        );
-    }
-
-    /**
-     * @brief Writes output files.
-     *
-     * @details output files are written if the step is a multiple of the output
-     * frequency.
-     *
-     */
-    void OptEngine::_writeOutput(
-        const OutputFileSettings &outputSettings,
-        size_t                    startingStepCount
-    )
-    {
-        const auto outputFreq = outputSettings.get_outputFrequency();
-        const auto effStep    = getStep() + startingStepCount;
+        const auto &settings   = getSettings();
+        const auto  outputFreq = settings.outputFiles.get_outputFrequency();
+        const auto startingStepCount = settings.timings.get_startingStepCount();
+        const auto effStep           = getStep() + startingStepCount;
 
         if (0 == getStep() % outputFreq)
         {

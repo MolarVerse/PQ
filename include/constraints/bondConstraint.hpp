@@ -42,8 +42,12 @@ namespace constraints
     class BondConstraint : public connectivity::Bond
     {
        private:
-        Distance _targetBondLength;
-        Pos3D    _shakeDistanceRef;
+        Distance    _targetBondLength;
+        Pos3D       _shakeDistanceRef;
+        Pos3D       _stepShakeRef     = Pos3D::zero();
+        Mass        _shakeImpulse     = Mass::zero();
+        Mass        _stepShakeImpulse = Mass::zero();
+        MassPerTime _rattleImpulse    = MassPerTime::zero();
 
        public:
         BondConstraint(
@@ -85,6 +89,9 @@ namespace constraints
 
         [[nodiscard]] const Distance &getTargetBondLength() const;
         [[nodiscard]] const Pos3D    &getShakeDistanceRef() const;
+        [[nodiscard]] Momentum3D   getShakeMomentum(const Time &timeStep) const;
+        [[nodiscard]] Momentum3D   getRattleMomentum() const;
+        [[nodiscard]] const Pos3D &getStepShakeRef() const;
     };
 
 }   // namespace constraints

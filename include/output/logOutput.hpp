@@ -27,6 +27,7 @@
 #include <vector>
 
 #include "output.hpp"
+#include "singleton.hpp"
 #include "units/unit_types.hpp"
 
 namespace out
@@ -37,33 +38,40 @@ namespace out
      * @details Output file for log file
      *
      */
-    class LogOutput : public Output
+    class LogOutput : public BaseOutput, public Singleton<LogOutput>
     {
        private:
         std::vector<std::string> _pendingWarnings;
 
        public:
-        using Output::Output;
-
         void writeEmptyLine();
-        void writeInfo(const std::string &message);
+        void writeInfo(const std::string &message, bool includeStdOut);
 
         void writeHeader();
-        void writeEndedNormally(const Time &elapsedTime);
+        void writeEndedNormally(const Time &elapsedTime, bool includeStdOut);
 
-        void writeDensityWarning();
+        void writeDensityWarning(bool includeStdOut);
         void writeInitialMomentum(const Momentum &momentum);
 
-        void writeOptWarning(const std::string &message);
+        void writeOptWarning(const std::string &message, bool includeStdOut);
 
-        void writeSetup(const std::string &setup);
+        void writeSetup(const std::string &setup, bool includeStdOut);
         void writeSetupInfo(const std::string &setupInfo);
-        void writeSetupWarning(const std::string &setupWarning);
-        void writeSetupCompleted();
-        void writeRead(const std::string &message, const std::string &file);
+        void writeSetupWarning(
+            const std::string &setupWarning,
+            bool               includeStdOut
+        );
+        void writeSetupCompleted(bool includeStdOut);
+        void writeRead(
+            const std::string &message,
+            const std::string &file,
+            bool               includeStdOut
+        );
 
         void queueWarning(const std::string &warning);
         void flushQueuedWarnings();
+
+        void set_fileName(const std::string &fileName);
     };
 
 }   // namespace out

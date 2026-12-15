@@ -55,35 +55,18 @@ namespace engine
     }
 
     /**
-     * @brief writes the ring polymer output files using the default time step.
-     *
-     * @param outputSettings
-     */
-    void RingPolymerEngine::writeOutput(
-        JobType /*jobType*/,
-        const OutputFileSettings &outputSettings
-    )
-    {
-        _writeOutput(
-            outputSettings,
-            getSettings().timings.get_timeStep(),
-            getSettings().timings.get_startingStepCount()
-        );
-    }
-
-    /**
      * @brief writes the ring polymer output files.
      *
      */
-    void RingPolymerEngine::_writeOutput(
-        const OutputFileSettings &outputSettings,
-        const Time               &timeStep,
-        size_t                    startingStepCount
-    )
+    void RingPolymerEngine::writeOutput()
     {
         auto &averageRPMDData = _averageRingPolymerBeadsPhysicalData;
         auto &rpmdData        = _ringPolymerBeadsPhysicalData;
 
+        const auto &outputSettings = getSettings().outputFiles;
+        const auto &timeStep       = getSettings().timings.get_timeStep();
+        const auto  startingStepCount =
+            getSettings().timings.get_startingStepCount();
         const auto outputFreq = outputSettings.get_outputFrequency();
         const auto effStep    = getStep() + startingStepCount;
 
@@ -230,8 +213,11 @@ namespace engine
                 auto &atom1 = bead1.get_atoms(j);
                 auto &atom2 = bead2.get_atoms(j);
 
-                const auto deltaPos =
+                // the beads are wrapped into the box one by one
+                const auto rawDelta =
                     atom2.get_position() - atom1.get_position();
+                const auto deltaPos =
+                    rawDelta - bead1.getBox().calcShiftVector(rawDelta);
 
                 const auto forceConstant = rpmd_factor * atom1.get_mass();
                 const auto force         = forceConstant * deltaPos;
@@ -249,7 +235,8 @@ namespace engine
     /**
      * @brief combining all beads into one simulation box
      *
-     * @details coords, velocities and forces are averaged over all beads
+     * @details coords, velocities and forces are averaged over all beads; the
+     * coords as the images closest to the first bead, wrapped into the box
      *
      */
     void RingPolymerEngine::combineBeads()
@@ -273,7 +260,13 @@ namespace engine
                 auto      &atom   = bead.get_atoms(i);
                 const auto nBeads = static_cast<double>(numberOfBeads);
 
-                const auto pos   = atom.get_position() / nBeads;
+                const auto first =
+                    _ringPolymerBeads[0].get_atoms(i).get_position();
+                const auto delta = atom.get_position() - first;
+                const auto image =
+                    first + delta - bead.get_box()->calcShiftVector(delta);
+
+                const auto pos   = image / nBeads;
                 const auto vel   = atom.get_velocity() / nBeads;
                 const auto force = atom.get_force() / nBeads;
 
@@ -284,6 +277,13 @@ namespace engine
         };
 
         std::ranges::for_each(_ringPolymerBeads, addCoordinates);
+
+        for (auto &atom : get_simulationBox().getAtoms())
+        {
+            auto position = atom->getPosition();
+            get_simulationBox().applyPBC(position);
+            atom->setPosition(position);
+        }
     }
 
 }   // namespace engine

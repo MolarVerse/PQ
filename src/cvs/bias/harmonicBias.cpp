@@ -22,6 +22,12 @@
 
 #include "cvs/bias/harmonicBias.hpp"
 
+#include <format>
+#include <string>
+#include <type_traits>
+
+#include "units/units.hpp"
+
 namespace cv
 {
     /**
@@ -48,16 +54,62 @@ namespace cv
      * @return The energy contribution from the harmonic bias.
      */
     template <typename Q>
-    EnergyPerMol HarmonicBias<Q>::apply(
+    EnergyPerMol HarmonicBias<Q>::evaluate(
         const molsys::SimulationBox& simulationBox
     )
     {
-        const auto delta =
-            _cv->difference(_cv->calculate(simulationBox), _target);
+        const auto value = _cv->calculate(simulationBox);
+        const auto delta = _cv->difference(value, _target);
 
         _cv->applyBiasForce(simulationBox, _forceConstant * delta);
 
         return 0.5 * _forceConstant * delta * delta;
+    }
+
+    /**
+     * Get the label of the collective variable associated with this bias.
+     *
+     * @return The label of the collective variable.
+     */
+    template <typename Q>
+    CVLabel HarmonicBias<Q>::getCVLabel() const
+    {
+        return _cv->get_label();
+    }
+
+    /**
+     * Describe the bias for the header of the CV output file.
+     *
+     * @details the target and the force constant are given in the units of the
+     * CV file: Angstrom and kcal/mol/Angstrom^2 for distances, degrees and
+     * kcal/mol/rad^2 for angles
+     *
+     * @return The description of the bias.
+     */
+    template <typename Q>
+    std::string HarmonicBias<Q>::describe() const
+    {
+        if constexpr (std::is_same_v<Q, Angle>)
+        {
+            return std::format(
+                "harmonic cv={} target={:.10g} deg k={:.10g} kcal/mol/rad^2",
+                _cv->get_label().get(),
+                _target.numerical_value_in(deg),
+                _forceConstant.numerical_value_in(kcal_per_mol / (rad * rad))
+            );
+        }
+        else
+        {
+            return std::format(
+                "harmonic cv={} target={:.10g} Angstrom k={:.10g} "
+                "kcal/mol/Angstrom^2",
+                _cv->get_label().get(),
+                _target.numerical_value_in(angstrom),
+                _forceConstant.numerical_value_in(
+                    kcal_per_mol / (angstrom * angstrom)
+                )
+            );
+        }
     }
 
     template class HarmonicBias<Pos>;

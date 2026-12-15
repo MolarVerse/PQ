@@ -1,0 +1,1 @@
+- `BondConstraint` sums one scalar SHAKE and one RATTLE impulse per step; `Constraints::calculateVirial` builds the bond and M-SHAKE virial from them only when `MDEngine::takeStepAfterForces` asks for it; `regression_constraint_virial` compares atomic and molecular pressure of rigid water (#1410).

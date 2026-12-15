@@ -1,0 +1,1 @@
+- Restore the type aliases in the timings section and the input converter tests that were spelled out for the removed trivial-alias check.

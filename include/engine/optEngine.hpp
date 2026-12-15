@@ -28,11 +28,14 @@
 #include <string>
 #include <vector>
 
+#include "constraints.hpp"
 #include "engine.hpp"
 #include "evaluator.hpp"
+#include "intraNonBonded.hpp"
 #include "learningRateStrategy.hpp"
 #include "optimizer.hpp"
 #include "physicalData.hpp"
+#include "simulationBox.hpp"
 #include "units/unit_types.hpp"
 
 namespace engine
@@ -58,10 +61,7 @@ namespace engine
 
         void run() override;
         void takeStep();
-        void writeOutput(
-            JobType                   jobType,
-            const OutputFileSettings &outputSettings
-        ) override;
+        void writeOutput() override;
 
         static void throwIfStopped(
             bool                            optStopped,
@@ -79,6 +79,13 @@ namespace engine
         [[nodiscard]] static std::string  notConvergedMessage(size_t nEpochs);
         [[nodiscard]] static EnergyPerMol optimizedEnergy(
             const physicalData::PhysicalData &physicalData
+        );
+        [[nodiscard]] static EnergyPerMol evaluateConstrained(
+            opt::Evaluator                 &evaluator,
+            constraints::Constraints       &constraints,
+            molsys::SimulationBox          &simulationBox,
+            intraNonBonded::IntraNonBonded &intraNonBonded,
+            physicalData::PhysicalData     &physicalData
         );
 
         /***************************
@@ -110,10 +117,6 @@ namespace engine
 
        private:
         void _evaluate();
-        void _writeOutput(
-            const OutputFileSettings &outputSettings,
-            size_t                    startingStepCount
-        );
     };
 
 }   // namespace engine

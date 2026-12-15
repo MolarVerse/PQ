@@ -26,6 +26,7 @@
 #include <format>
 
 #include "enums/jobType.hpp"
+#include "enums/thermostat.hpp"
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "hybridSettings.hpp"
@@ -90,7 +91,7 @@ namespace
             }
         }
 
-        if (thermostatType == ThermostatType::NOSE_HOOVER)
+        if (isNoseHooverType(thermostatType))
         {
             if (kinetics.get_endTemperature() <= Temperature::zero())
                 throw exc::InputFileException(
@@ -150,7 +151,7 @@ void Settings::finalize()
     resetKinetics.finalize(timings.get_numberOfSteps());
     manostatSettings.finalize(referenceSettings);
     outputFiles.finalize(
-        generalSettings.get_jobType(),
+        generalSettings,
         hessianSettings.get_optimizeBeforeHessian()
     );
     waterModelSettings.finalize(referenceSettings);

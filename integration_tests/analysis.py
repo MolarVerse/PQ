@@ -30,6 +30,7 @@ from PQAnalysis.io import read_trajectory, EnergyFileReader
 
 from diagnostics import (describe_table_difference,
                          describe_trajectory_difference)
+from outputs import EXTRA_OUTPUTS, describe_output_difference
 
 # Relative tolerance for comparing trajectories against the reference data.
 # The output has 9 significant digits, so the pqanalysis default of 1e-9 fails
@@ -63,14 +64,20 @@ def check_pq_output(
     folder_name,
     ref_folder="ref_data",
     force_atol=0.0,
+    rtol=TRAJ_RTOL,
+    extra_outputs=EXTRA_OUTPUTS,
 ):
+    """Compare the output files of a run with the reference.
+
+    A missing reference file is an error. Reference directories that have only
+    the trajectories and the energy file need `extra_outputs=()`.
+    """
 
     ref_path = Path(ref_folder)
 
-    _check_trajectory(base_name, ref_path, "xyz", TRAJ_RTOL)
-    _check_trajectory(base_name, ref_path, "vel", TRAJ_RTOL,
-                      traj_format="vel")
-    _check_trajectory(base_name, ref_path, "force", TRAJ_RTOL, force_atol,
+    _check_trajectory(base_name, ref_path, "xyz", rtol)
+    _check_trajectory(base_name, ref_path, "vel", rtol, traj_format="vel")
+    _check_trajectory(base_name, ref_path, "force", rtol, force_atol,
                       traj_format="force")
     _check_trajectory(base_name, ref_path, "chrg", TRAJ_RTOL,
                       traj_format="charge")
@@ -93,3 +100,9 @@ def check_pq_output(
     assert energy.info == ref_energy.info, (
         f"the column description of {base_name}.en differs from the "
         f"reference:\n  {energy.info}\n  reference: {ref_energy.info}")
+
+    for extension in extra_outputs:
+        name = f"{base_name}.{extension}"
+        difference = describe_output_difference(
+            name, str(ref_path / name), extension, force_atol)
+        assert difference is None, difference

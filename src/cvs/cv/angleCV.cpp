@@ -33,18 +33,20 @@ namespace cv
 {
 
     /**
-     * @brief Construct a new Angle CV:: Angle CV object
+     * @brief Construct a new AngleCV object
      *
-     * @param vertexAtom
-     * @param atom2
-     * @param atom3
+     * @param vertexAtom the central atom forming the angle
+     * @param atom2 the first neighboring atom
+     * @param atom3 the second neighboring atom
+     * @param label the label for this collective variable
      */
     AngleCV::AngleCV(
         molsys::Atom *vertexAtom,
         molsys::Atom *atom2,
-        molsys::Atom *atom3
+        molsys::Atom *atom3,
+        CVLabel       label
     )
-        : CollectiveVariable({vertexAtom, atom2, atom3})
+        : CollectiveVariable({vertexAtom, atom2, atom3}, std::move(label))
     {
     }
 
@@ -149,7 +151,8 @@ namespace cv
     std::string AngleCV::describe() const
     {
         return std::format(
-            R"(angle CV, vertex atom "{}", arm atoms "{}" and "{}")",
+            R"({}, Angle CV between atoms, vertex atom "{}", arm atoms "{}" and "{}")",
+            get_label().get(),
             get_atoms()[0]->get_name(),
             get_atoms()[1]->get_name(),
             get_atoms()[2]->get_name()

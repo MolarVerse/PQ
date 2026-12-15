@@ -20,28 +20,15 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef SETUP__SETUP_BASE_HPP
-#define SETUP__SETUP_BASE_HPP
+#ifndef QM__SYMMETRIX__SYMMETRIX_EVALUATOR_HPP
+#define QM__SYMMETRIX__SYMMETRIX_EVALUATOR_HPP
 
-#include "logOutput.hpp"
+// the only include of Symmetrix in PQ (devops noForbiddenInclude)
+#include <mace_foundation/evaluator.hpp>   // IWYU pragma: export
 
-namespace setup
+namespace QM::symmetrix
 {
-    /**
-     * @brief Base class for setup-related classes
-     *
-     */
-    class SetupBase
-    {
-       public:
-        virtual ~SetupBase() = default;
+    using Evaluator = ::Evaluator;
+}   // namespace QM::symmetrix
 
-       protected:
-        static void _writeSetupWarning(
-            out::LogOutput    &log,
-            const std::string &message
-        );
-    };
-}   // namespace setup
-
-#endif   // SETUP__SETUP_BASE_HPP
+#endif   // QM__SYMMETRIX__SYMMETRIX_EVALUATOR_HPP

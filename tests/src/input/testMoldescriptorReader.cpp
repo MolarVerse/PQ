@@ -162,8 +162,7 @@ TEST_F(TestMoldescriptorReader, specialTypes)
     );
     input::molDescriptor::readMolDescriptor(
         engine->get_simulationBox(),
-        *_settings,
-        engine->getLogOutput()
+        *_settings
     );
     ASSERT_EQ(engine->get_simulationBox().get_waterType(), MolType{1});
     ASSERT_EQ(engine->get_simulationBox().get_ammoniaType(), MolType{2});
@@ -208,8 +207,7 @@ TEST_F(TestMoldescriptorReader, globalVdwTypes)
     EXPECT_NO_THROW(
         input::molDescriptor::readMolDescriptor(
             _makeEngine(*_settings)->get_simulationBox(),
-            *_settings,
-            _makeEngine(*_settings)->getLogOutput()
+            *_settings
         )
     );
 
@@ -219,8 +217,7 @@ TEST_F(TestMoldescriptorReader, globalVdwTypes)
     EXPECT_THROW_MSG(
         input::molDescriptor::readMolDescriptor(
             _makeEngine(*_settings)->get_simulationBox(),
-            *_settings,
-            _makeEngine(*_settings)->getLogOutput()
+            *_settings
         ),
         exc::MolDescriptorException,
         "Error in moldescriptor file at line 6 - force field noncoulombics is "
@@ -241,8 +238,7 @@ TEST_F(TestMoldescriptorReader, qmReferenceEnergy)
     );
     input::molDescriptor::readMolDescriptor(
         engine->get_simulationBox(),
-        *_settings,
-        engine->getLogOutput()
+        *_settings
     );
 
     auto &simBox = engine->get_simulationBox();
@@ -270,8 +266,7 @@ TEST_F(TestMoldescriptorReader, qmReferenceEnergy)
     EXPECT_THROW_MSG(
         input::molDescriptor::readMolDescriptor(
             _makeEngine(*_settings)->get_simulationBox(),
-            *_settings,
-            _makeEngine(*_settings)->getLogOutput()
+            *_settings
         ),
         exc::MolDescriptorException,
         "Invalid QM reference energy line in moldescriptor file at line 3 - "
@@ -284,8 +279,7 @@ TEST_F(TestMoldescriptorReader, qmReferenceEnergy)
     EXPECT_THROW_MSG(
         input::molDescriptor::readMolDescriptor(
             _makeEngine(*_settings)->get_simulationBox(),
-            *_settings,
-            _makeEngine(*_settings)->getLogOutput()
+            *_settings
         ),
         exc::MolDescriptorException,
         "Moltype K has no qm_reference_energy line - once one moltype has a "

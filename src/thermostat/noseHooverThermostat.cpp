@@ -25,7 +25,6 @@
 #include <algorithm>
 #include <cstddef>
 
-#include "exceptions.hpp"
 #include "globalTimer.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
@@ -46,50 +45,8 @@ namespace thermostat
     NoseHooverThermostat::NoseHooverThermostat(
         const NoseHooverSettings &nhSettings
     )
-        : _nhSettings(nhSettings)
+        : NoseHooverChainThermostat(nhSettings)
     {
-        const auto length = nhSettings.get_nhChainLength() + 1;
-        _chi.reserve(length);
-        _zeta.reserve(length);
-
-        _chi.resize(length);
-        _zeta.resize(length);
-
-        if (nhSettings.isChiAndZetaSet())
-        {
-            for (const auto &[idx, chi] : nhSettings.get_chi()) _chi[idx] = chi;
-
-            for (const auto &[idx, zeta] : nhSettings.get_zeta())
-                _zeta[idx] = zeta;
-        }
-    }
-
-    /**
-     * @brief throw if the Nose-Hoover equations divide by zero
-     *
-     * @details they divide by the thermal energy of the target temperature
-     * and by the degrees of freedom
-     *
-     * @param simulationBox
-     * @param targetTemperature The target temperature for the system
-     *
-     * @throw exc::UserInputException for a zero target temperature or zero
-     * degrees of freedom
-     */
-    void NoseHooverThermostat::_requireCoupling(
-        const molsys::SimulationBox &simulationBox,
-        const Temperature           &targetTemperature
-    )
-    {
-        if (targetTemperature.quantity_from_zero() <= 0.0)
-        {
-            throw exc::UserInputException(
-                "Cannot apply the Nose-Hoover thermostat with a target "
-                "temperature of zero or below."
-            );
-        }
-
-        _requireDegreesOfFreedom(simulationBox, "the Nose-Hoover thermostat");
     }
 
     /**
@@ -115,11 +72,11 @@ namespace thermostat
 
         const auto degreesOfFreedom =
             static_cast<double>(simulationBox.get_degreesOfFreedom());
-        const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
+        const auto couplingFreq        = _getNHSettings().get_nhCouplingFreq();
         const auto couplingFreqSquared = (couplingFreq * couplingFreq);
 
-        auto factor =
-            _chi[0] * couplingFreqSquared / (kT_target * degreesOfFreedom);
+        auto factor = _getChiLinks()[0] * couplingFreqSquared /
+                      (kT_target * degreesOfFreedom);
 
         auto applyNoseHoover = [factor](auto &atom)
         { atom->add_force(-factor * atom->get_velocity() * atom->get_mass()); };
@@ -156,7 +113,7 @@ namespace thermostat
         const auto degreesOfFreedom =
             static_cast<double>(simulationBox.get_degreesOfFreedom());
 
-        const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
+        const auto couplingFreq        = _getNHSettings().get_nhCouplingFreq();
         const auto couplingFreqSquared = couplingFreq * couplingFreq;
 
         const auto thermalEnergy =
@@ -164,72 +121,44 @@ namespace thermostat
         const auto thermalEnergyTarget =
             targetTemperature.quantity_from_zero() * gas_constant;
 
+        auto &chi  = _getChiLinks();
+        auto &zeta = _getZetaLinks();
+
         auto chiHelper =
             (thermalEnergy - thermalEnergyTarget) * degreesOfFreedom;
         chiHelper -=
-            _chi[0] * _chi[1] / thermalEnergyTarget * couplingFreqSquared;
+            chi[0] * chi[1] / thermalEnergyTarget * couplingFreqSquared;
 
-        _chi[0] += timeStep * chiHelper;
+        chi[0] += timeStep * chiHelper;
 
-        auto helpRatio = _chi[0] / (thermalEnergyTarget * degreesOfFreedom) *
+        auto helpRatio = chi[0] / (thermalEnergyTarget * degreesOfFreedom) *
                          couplingFreqSquared;
 
-        _zeta[0]   += helpRatio * timeStep;
-        auto ratio  = helpRatio * _chi[0];
+        zeta[0]    += helpRatio * timeStep;
+        auto ratio  = helpRatio * chi[0];
 
         auto energyMomentum = ratio;
-        auto energyFriction = degreesOfFreedom * _zeta[0];
+        auto energyFriction = degreesOfFreedom * zeta[0];
 
-        for (size_t i = 1; i < _chi.size() - 1; ++i)
+        for (size_t i = 1; i < chi.size() - 1; ++i)
         {
             chiHelper  = ratio;
             chiHelper -= thermalEnergyTarget;
-            chiHelper -= _chi[i] * _chi[i + 1] / thermalEnergyTarget *
-                         couplingFreqSquared;
+            chiHelper -=
+                chi[i] * chi[i + 1] / thermalEnergyTarget * couplingFreqSquared;
 
-            _chi[i] += timeStep * chiHelper;
+            chi[i] += timeStep * chiHelper;
 
-            helpRatio  = _chi[i] / thermalEnergyTarget * couplingFreqSquared;
-            _zeta[i]  += helpRatio * timeStep;
-            ratio      = helpRatio * _chi[i];
+            helpRatio  = chi[i] / thermalEnergyTarget * couplingFreqSquared;
+            zeta[i]   += helpRatio * timeStep;
+            ratio      = helpRatio * chi[i];
 
             energyMomentum += ratio;
-            energyFriction += _zeta[i];
+            energyFriction += zeta[i];
         }
 
         physicalData.set_noseHooverMomentumEnergy(energyMomentum);
         physicalData.set_noseHooverFrictionEnergy(energyFriction);
-    }
-    /***************************
-     *                         *
-     * standard getter methods *
-     *                         *
-     ***************************/
-
-    /**
-     * @brief get the chi values of the Nose-Hoover thermostat
-     *
-     * @details only the real chain links are returned, not the internal zero
-     * boundary term
-     *
-     * @return std::vector<Action>
-     */
-    std::vector<Action> NoseHooverThermostat::getChi() const
-    {
-        return {_chi.begin(), _chi.end() - 1};
-    }
-
-    /**
-     * @brief get the zeta values of the Nose-Hoover thermostat
-     *
-     * @details only the real chain links are returned, not the internal
-     * boundary term
-     *
-     * @return std::vector<Quantity>
-     */
-    std::vector<Quantity> NoseHooverThermostat::getZeta() const
-    {
-        return {_zeta.begin(), _zeta.end() - 1};
     }
 
     /**

@@ -33,6 +33,7 @@
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "hybridSettings.hpp"
+#include "logOutput.hpp"
 #include "qmSettings.hpp"
 
 namespace setup
@@ -49,8 +50,7 @@ namespace setup
             ))
             return;
 
-        out::StdoutOutput::writeSetup("Hybrid Configuration");
-        engine.getLogOutput().writeSetup("Hybrid Configuration");
+        out::LogOutput::get().writeSetup("Hybrid Configuration", true);
 
         HybridSetup hybridSetup(engine);
         hybridSetup.setup();
@@ -318,7 +318,7 @@ namespace setup
      */
     void HybridSetup::setupWriteInfo() const
     {
-        auto &logOutput = _engine.getLogOutput();
+        auto &logOutput = out::LogOutput::get();
 
         const auto jobType =
             _engine.getSettings().generalSettings.get_jobType();

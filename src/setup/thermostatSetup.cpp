@@ -26,8 +26,11 @@
 #include <string>
 
 #include "berendsenThermostat.hpp"
+#include "enums/thermostat.hpp"
 #include "langevinThermostat.hpp"
+#include "logOutput.hpp"
 #include "mdEngine.hpp"
+#include "noseHooverMTKThermostat.hpp"
 #include "noseHooverThermostat.hpp"
 #include "thermostat.hpp"
 #include "thermostatSettings.hpp"
@@ -47,8 +50,7 @@ namespace setup
      */
     void setupThermostat(engine::Engine &engine)
     {
-        out::StdoutOutput::writeSetup("thermostat");
-        engine.getLogOutput().writeSetup("thermostat");
+        out::LogOutput::get().writeSetup("thermostat", true);
 
         ThermostatSetup thermostatSetup(
             dynamic_cast<engine::MDEngine &>(engine)
@@ -87,6 +89,8 @@ namespace setup
             case LANGEVIN: setupLangevinThermostat(); break;
 
             case NOSE_HOOVER: setupNoseHooverThermostat(); break;
+
+            case NOSE_HOOVER_MTK: setupNoseHooverMTKThermostat(); break;
 
             case NONE: _engine.makeThermostat<thermostat::Thermostat>();
         }
@@ -156,9 +160,19 @@ namespace setup
         _engine.makeThermostat<thermostat::NoseHooverThermostat>(settings);
     }
 
+    /**
+     * @brief setup the MTK Nose-Hoover chain thermostat
+     */
+    void ThermostatSetup::setupNoseHooverMTKThermostat()
+    {
+        const auto &settings = _engine.getSettings().noseHooverSettings;
+
+        _engine.makeThermostat<thermostat::NoseHooverMTKThermostat>(settings);
+    }
+
     void ThermostatSetup::writeSetupInfo() const
     {
-        auto      &log = _engine.getLogOutput();
+        auto      &log = out::LogOutput::get();
         const auto thermostatType =
             _engine.getSettings().thermostatSettings.get_thermostatType();
 
@@ -184,7 +198,7 @@ namespace setup
         else if (thermostatType == ThermostatType::LANGEVIN)
             writeLangevinInfo();
 
-        else if (thermostatType == ThermostatType::NOSE_HOOVER)
+        else if (isNoseHooverType(thermostatType))
             writeNoseHooverInfo();
 
         if (_engine.getSettings().kinetics.is_startTemperatureSetByUser())
@@ -197,7 +211,7 @@ namespace setup
      */
     void ThermostatSetup::writeBerendsenInfo() const
     {
-        auto &log = _engine.getLogOutput();
+        auto &log = out::LogOutput::get();
 
         const auto &kineticsSettings = _engine.getSettings().kinetics;
         const auto  targetTemp       = kineticsSettings.get_endTemperature();
@@ -215,7 +229,7 @@ namespace setup
      */
     void ThermostatSetup::writeLangevinInfo() const
     {
-        auto &log = _engine.getLogOutput();
+        auto &log = out::LogOutput::get();
 
         const auto &kineticsSettings = _engine.getSettings().kinetics;
         const auto  targetTemp       = kineticsSettings.get_endTemperature();
@@ -238,7 +252,7 @@ namespace setup
      */
     void ThermostatSetup::writeNoseHooverInfo() const
     {
-        auto &log = _engine.getLogOutput();
+        auto &log = out::LogOutput::get();
 
         const auto &kineticsSettings = _engine.getSettings().kinetics;
         const auto  targetTemp       = kineticsSettings.get_endTemperature();
@@ -265,7 +279,7 @@ namespace setup
      */
     void ThermostatSetup::writeTemperatureRampInfo() const
     {
-        auto       &log              = _engine.getLogOutput();
+        auto       &log              = out::LogOutput::get();
         const auto &kineticsSettings = _engine.getSettings().kinetics;
 
         const auto startTemp  = kineticsSettings.get_startTemperature();
@@ -288,7 +302,7 @@ namespace setup
      */
     void ThermostatSetup::writeVelocityRescalingInfo() const
     {
-        auto       &log      = _engine.getLogOutput();
+        auto       &log      = out::LogOutput::get();
         const auto &settings = _engine.getSettings();
 
         const auto targetTemp = settings.kinetics.get_endTemperature();

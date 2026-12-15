@@ -32,13 +32,18 @@ isotropic Berendsen manostat).
   It runs together with a temperature ramp, because it reads the global target
   temperature that the ramp changes; the same seed must give the same run, and
   another seed another box.
+* The seed test only proves reproducibility.
+  `test_cgo_stochastic_manostat_reaches_the_target_pressure` checks the average
+  pressure of a longer run, and the size of the random part of the scaling.
 
 The relaxation time of 0.1 ps (as in the cell list tests) makes the box move by
 a few percent in the 10 steps, so a wrong coupling shows.
 """
 
+import math
 import pathlib
 import re
+import statistics
 
 import pytest
 
@@ -68,7 +73,7 @@ def test_cgo_berendsen_manostat_isotropy(
     assert stderr == b""
 
     _assert_finite()
-    check_pq_output("cgo-mm-01", "cgo", reference)
+    check_pq_output("cgo-mm-01", "cgo", reference, extra_outputs=())
 
 
 def _assert_finite():
@@ -167,6 +172,73 @@ def test_cgo_stochastic_manostat_follows_the_seed(test_with_data_dir):
                for box in _box_lengths(first[0]["box"]) for length in box)
 
 
+# The statistical test. The average pressure of a run without a manostat is
+# between about -4000 and 0 bar and scatters by about 1000 bar, so the target
+# is far above that. The relaxation time must not be as short as in the tests
+# above: cgo is much stiffer than water, whose compressibility is the default,
+# and with 0.1 ps the box overshoots more in every step until it blows up (with
+# the Berendsen manostat too).
+STATISTICAL_NSTEP = 200
+STATISTICAL_PRESSURE = 20000.0  # bar
+# The averages of 20 seeds had a standard deviation of 1100 bar.
+STATISTICAL_TOLERANCE = 5000.0  # bar
+STATISTICAL_TAU = 1.0  # ps
+STATISTICAL_TEMPERATURE = 998.15  # K
+TIMESTEP = 0.002  # ps
+COMPRESSIBILITY = 4.591e-5  # 1/bar
+BOLTZMANN = 138.0649  # bar A^3 / K
+
+
+@pytest.mark.parametrize("example_dir", ["cgo/"], indirect=False)
+def test_cgo_stochastic_manostat_reaches_the_target_pressure(
+        test_with_data_dir):
+    """The manostat must compress the system until the average pressure is the
+    target, and the random part of the volume change must have the size that
+    the equation of the stochastic cell rescaling gives it:
+
+    d ln V = -beta dt/tau (P_target - P) + sqrt(2 kB T beta dt/(tau V)) R
+
+    with a standard normal random number R. No reference data."""
+    text = pathlib.Path(SOURCE).read_text()
+    text, n_steps = re.subn(
+        r"nstep\s*=\s*[^;]+", f"nstep = {STATISTICAL_NSTEP}", text)
+    text, n_output = re.subn(
+        r"output_freq\s*=\s*[^;]+", "output_freq = 1", text)
+    assert n_steps == n_output == 1
+    pathlib.Path(SOURCE).write_text(text)
+
+    files, energies = _run(
+        "statistical",
+        f"manostat = stochastic_rescaling; pressure = {STATISTICAL_PRESSURE}; "
+        f"p_relaxation = {STATISTICAL_TAU}; "
+        f"compressibility = {COMPRESSIBILITY}; random_seed = 1;")
+
+    pressure = [float(columns[2]) for columns in energies]
+    volume = [math.prod(box) for box in _box_lengths(files["box"])]
+    assert len(pressure) == len(volume) == STATISTICAL_NSTEP
+
+    average = statistics.fmean(pressure[STATISTICAL_NSTEP // 2:])
+    assert average == pytest.approx(
+        STATISTICAL_PRESSURE, abs=STATISTICAL_TOLERANCE)
+
+    # the random numbers R, from the volume change of every step
+    coupling = COMPRESSIBILITY * TIMESTEP / STATISTICAL_TAU
+    random_numbers = [
+        (math.log(new / old)
+         + coupling * (STATISTICAL_PRESSURE - step_pressure))
+        / math.sqrt(2 * BOLTZMANN * STATISTICAL_TEMPERATURE * coupling / old)
+        for old, new, step_pressure in zip(volume, volume[1:], pressure[1:])
+    ]
+
+    # four standard deviations of the mean and of the standard deviation of
+    # this many normal random numbers
+    n_random = len(random_numbers)
+    assert statistics.fmean(random_numbers) == pytest.approx(
+        0.0, abs=4 / math.sqrt(n_random))
+    assert statistics.stdev(random_numbers) == pytest.approx(
+        1.0, abs=4 / math.sqrt(2 * n_random))
+
+
 @pytest.mark.parametrize("example_dir", ["cgo/"], indirect=False)
 @pytest.mark.parametrize("cells", ["", "cell-number = 16;"],
                          ids=["default_cells", "16_cells"])
@@ -184,4 +256,5 @@ def test_cgo_anisotropic_manostat_with_the_cell_list(test_with_data_dir, cells):
     assert stderr == b""
 
     _assert_finite()
-    check_pq_output("cgo-mm-01", "cgo", "ref_data_NPT_anisotropic")
+    check_pq_output("cgo-mm-01", "cgo", "ref_data_NPT_anisotropic",
+                    extra_outputs=())

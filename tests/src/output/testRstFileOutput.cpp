@@ -29,6 +29,7 @@
 #include <fstream>
 #include <iosfwd>
 #include <limits>
+#include <map>
 #include <memory>
 #include <optional>
 #include <sstream>
@@ -39,6 +40,7 @@
 #include "enums/rstMetaData.hpp"
 #include "exceptions.hpp"
 #include "frame.hpp"
+#include "noseHooverMTKThermostat.hpp"
 #include "noseHooverThermostat.hpp"
 #include "thermostat.hpp"
 #include "thermostatSettings.hpp"
@@ -96,12 +98,42 @@ TEST_F(TestRstFileOutput, write)
  * @brief tests writing the restart file
  *
  */
+TEST_F(TestRstFileOutput, frameWithNoseHooverMTKKeepsTheChain)
+{
+    NoseHooverSettings noseHooverSettings;
+    noseHooverSettings.set_nhCouplingFreqByUser(1.0e13 * Hz);
+    noseHooverSettings.set_chiByUser(
+        std::map<size_t, Action>{
+            {0, 1.5 * kcal_per_mol * s},
+            {1, 2.5 * kcal_per_mol * s}
+        }
+    );
+    noseHooverSettings.set_zetaByUser(
+        std::map<size_t, Quantity>{{0, 3.0}, {1, 4.0}}
+    );
+    noseHooverSettings.set_nhChainLengthByUser(2);
+    const auto thermostat =
+        thermostat::NoseHooverMTKThermostat(noseHooverSettings);
+
+    const auto frame = out::Frame{*_simulationBox, thermostat};
+
+    ASSERT_EQ(frame.noseHooverChain.size(), 2);
+    EXPECT_EQ(
+        frame.noseHooverChain[1].first.numerical_value_in(kcal_per_mol * s),
+        2.5
+    );
+    EXPECT_EQ(frame.noseHooverChain[1].second.numerical_value_in(one), 4.0);
+
+    _rstFileOutput->write(frame, 10, 100 * fs);
+    _rstFileOutput->close();
+}
+
 TEST_F(TestRstFileOutput, writeWithNoseHoover)
 {
     NoseHooverSettings noseHooverSettings;
     noseHooverSettings.set_nhCouplingFreqByUser(1.0e13 * Hz);
     const auto chis = std::map<size_t, Action>{
-        {0, 1.0 * kcal_per_mol * s},
+        {0, 3.9120361082906783 * kcal_per_mol * s},
         {1, 2.0 * kcal_per_mol * s},
         {2, 3.0 * kcal_per_mol * s},
         {3, 0.0 * kcal_per_mol * s}
@@ -124,7 +156,7 @@ TEST_F(TestRstFileOutput, writeWithNoseHoover)
     getline(file, line);
     EXPECT_EQ(line, "Box   10 10 10  90 90 90");
     getline(file, line);
-    EXPECT_EQ(line, "chi  1\t1\t3");
+    EXPECT_EQ(line, "chi  1\t3.9120361082906783\t3");
     getline(file, line);
     EXPECT_EQ(line, "chi  2\t2\t2");
     getline(file, line);
