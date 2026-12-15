@@ -1172,8 +1172,9 @@ Atomic virial is also available when pressure coupling is disabled.
 
 .. Note::
     In a QM MD run the manostat needs a periodic QM program: ``dftbplus``,
-    ``ase-dftbplus``, ``ase-xtb``, ``mace`` or ``fennol``. ``orca``,
-    ``pyscf`` and ``turbomole`` run without a cell, so the box does not enter
+    ``ase-dftbplus``, ``ase-xtb``, ``mace``, ``fennol``, or ``pyscf`` with
+    :ref:`pyscf_periodic <pyscfPeriodicKey>` = true. ``orca``, ``turbomole``
+    and molecular ``pyscf`` run without a cell, so the box does not enter
     their energy and PQ stops with an error if a manostat is set. For them PQ
     takes the QM virial from positions and forces, as in QM/MM. QM/MM runs can
     use a manostat with any QM program.
@@ -1871,8 +1872,9 @@ Possible options are:
    9. **fennol**  - `FeNNol <https://doi.org/10.1063/5.0217688>`__
 
 .. Note::
-    ``orca``, ``pyscf`` and ``turbomole`` are not periodic, so a QM MD run
-    with them cannot use a :ref:`manostat <manostatKey>`.
+    ``orca``, ``turbomole`` and ``pyscf`` are not periodic, so a QM MD run
+    with them cannot use a :ref:`manostat <manostatKey>`. ``pyscf`` becomes
+    periodic with :ref:`pyscf_periodic <pyscfPeriodicKey>` = true.
 
 .. _qmscriptKey:
 
@@ -1943,6 +1945,52 @@ With the ``remove_net_force`` keyword the user can request the removal of the ne
 Removal is achieved by distributing the net force of the QM atoms evenly across the QM atoms. In QM/MM runs these are the atoms of the
 active QM region; MM atoms are not touched.
 This can increase momentum conservation when using a QM program with limited numerical precision.
+
+.. centered:: *default value* = false
+
+.. _pyscfPeriodicKey:
+
+PySCF Periodic
+==============
+
+.. admonition:: Key
+    :class: tip
+
+    pyscf_periodic = {bool} -> false
+
+With ``pyscf_periodic = true`` PySCF runs with the simulation box as its
+cell. PQ then reads the stress tensor from PySCF, so a QM MD run can use a
+:ref:`manostat <manostatKey>` (NPT). Use it with the bundled script
+``pyscf_pbc_dft.py``. The shortest NPT input looks like this:
+
+.. code-block:: text
+
+    jobtype = qm-md; nstep = 10; timestep = 0.5;
+    thermostat = berendsen; temp = 298.15;
+    manostat = berendsen; pressure = 1.013;
+    qm_prog = pyscf; qm_script = pyscf_pbc_dft.py; pyscf_periodic = true;
+    start_file = water.rst;
+
+Run it like any other PQ job, in a directory where ``python`` finds PySCF.
+Each step writes ``coords.xyz`` with the cell in the comment line, runs the
+script and reads ``qm_forces``, ``qm_charges`` and ``stress_tensor``. The
+stress and the pressure appear in the usual ``.stress`` and energy output.
+
+To change the method, edit the lines at the top of the script: ``xc``,
+``basis``, ``pseudo``, ``charge``, ``spin``, ``kmesh`` and ``ke_cutoff``.
+The default is PBE with GTH-DZVP and GTH pseudopotentials at the Gamma point.
+
+Limits:
+
+* PySCF 2.11 or newer is needed. Older versions have no periodic stress and
+  the script stops with an error.
+* Only GTH basis sets with GTH pseudopotentials and LDA or GGA functionals
+  work: no meta-GGA, no hybrid functionals and no DFT+U.
+* The cost grows quickly with the number of atoms and the box size. A box
+  of a few water molecules takes minutes per step on a desktop CPU, so this
+  suits small boxes and short runs.
+* Small boxes need more k-points (``kmesh``) for a converged stress.
+* The key needs ``qm_prog = pyscf``; QM/MM runs do not support PySCF.
 
 .. centered:: *default value* = false
 
