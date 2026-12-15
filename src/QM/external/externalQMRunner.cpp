@@ -626,14 +626,84 @@ namespace QM
     }
 
     /**
-     * @brief reads the stress tensor; no stress tensor by default
+     * @brief reads the stress tensor of a runner with stress and adds it and
+     * its virial to the physical data
+     *
+     * @details the file holds the 3x3 tensor -dE/de / V in Hartree/Bohr^3,
+     * row by row; runners without stress read nothing
+     *
+     * @param box simulation box, its volume gives the virial
+     * @param physicalData Physical data object to which the stress tensor and
+     * virial will be added.
+     * @param stressFileName Path to the file containing the stress tensor.
+     * @throws exc::QMRunnerException if the stress tensor file cannot be
+     * opened, if it is incomplete, or if it contains invalid values.
      */
     void ExternalQMRunner::_readStressTensor(
-        const molsys::Box & /*box*/,
-        physicalData::PhysicalData & /*physicalData*/,
-        const std::string & /*stressFileName*/
+        const molsys::Box          &box,
+        physicalData::PhysicalData &physicalData,
+        const std::string          &stressFileName
     )
     {
+        if (!hasStress())
+        {
+            return;
+        }
+
+        std::ifstream stressFile(stressFileName);
+
+        if (!stressFile.is_open())
+        {
+            throw exc::QMRunnerException(
+                std::format(
+                    "Cannot open {} stress tensor \"{}\"",
+                    QMMethodMeta::toString(_getQMSettings().get_qmMethod()),
+                    stressFileName
+                )
+            );
+        }
+
+        linalg::StaticMatrix3x3<double> stress{0.0};
+
+        if (!(stressFile >> stress[0][0] >> stress[0][1] >> stress[0][2] >>
+              stress[1][0] >> stress[1][1] >> stress[1][2] >> stress[2][0] >>
+              stress[2][1] >> stress[2][2]))
+        {
+            throw exc::QMRunnerException(
+                std::format(
+                    "Incomplete {} stress tensor \"{}\"",
+                    QMMethodMeta::toString(_getQMSettings().get_qmMethod()),
+                    stressFileName
+                )
+            );
+        }
+
+        for (size_t row = 0; row < 3; ++row)
+        {
+            for (size_t column = 0; column < 3; ++column)
+            {
+                if (!std::isfinite(stress[row][column]))
+                {
+                    throw exc::QMRunnerException(
+                        std::format(
+                            "Invalid value in {} stress tensor \"{}\"",
+                            QMMethodMeta::toString(
+                                _getQMSettings().get_qmMethod()
+                            ),
+                            stressFileName
+                        )
+                    );
+                }
+            }
+        }
+
+        const Stress stress_ = stress * hartree / bohr3 * avogadro_constant;
+        const auto   virial  = stress_ * box.getVolume();
+
+        physicalData.set_stressTensor(stress_);
+        physicalData.addVirial(virial);
+
+        stressFile.close();
     }
 
     /**

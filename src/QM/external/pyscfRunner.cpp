@@ -22,11 +22,13 @@
 
 #include "pyscfRunner.hpp"
 
+#include <cstddef>
 #include <format>
 #include <fstream>
 #include <mstd/file.hpp>
 #include <string>
 
+#include "box.hpp"
 #include "exceptions.hpp"
 #include "qmSettings.hpp"
 #include "simulationBox.hpp"
@@ -39,6 +41,9 @@ namespace QM
     /**
      * @brief writes the coords file in order to run the external qm program
      *
+     * @details with stress the comment line holds the cell vectors in
+     * angstrom, one after the other, as Lattice="a_x a_y a_z b_x ... c_z"
+     *
      * @param simulationBox Simulation box containing molecules and atoms.
      */
     void PySCFRunner::_writeCoordsFile(
@@ -48,7 +53,33 @@ namespace QM
         const std::string fileName = "coords.xyz";
         std::ofstream     coordsFile(fileName);
 
-        coordsFile << simulationBox.getNumberOfActiveAtoms() << "\n\n";
+        coordsFile << simulationBox.getNumberOfActiveAtoms() << '\n';
+
+        if (hasStress() &&
+            _getPeriodicity() != molsys::Periodicity::NON_PERIODIC)
+        {
+            const auto boxMatrix =
+                simulationBox.getBox().getBoxMatrix(_getPeriodicity());
+
+            const auto cell = [&boxMatrix](size_t row, size_t column)
+            { return boxMatrix[row][column].numerical_value_in(angstrom); };
+
+            coordsFile << std::format(
+                "Lattice=\"{:.12f} {:.12f} {:.12f} {:.12f} {:.12f} {:.12f} "
+                "{:.12f} {:.12f} {:.12f}\"",
+                cell(0, 0),
+                cell(1, 0),
+                cell(2, 0),
+                cell(0, 1),
+                cell(1, 1),
+                cell(2, 1),
+                cell(0, 2),
+                cell(1, 2),
+                cell(2, 2)
+            );
+        }
+
+        coordsFile << '\n';
 
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
@@ -62,6 +93,16 @@ namespace QM
         }
 
         coordsFile.close();
+    }
+
+    /**
+     * @brief whether the runner adds the QM stress tensor and virial
+     *
+     * @return true if PySCF runs with the cell (pyscf_periodic = true)
+     */
+    bool PySCFRunner::hasStress() const
+    {
+        return _getExternalQMSettings().get_pyscfPeriodic();
     }
 
     /**

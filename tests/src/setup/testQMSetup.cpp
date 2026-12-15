@@ -207,6 +207,43 @@ TEST(TestQMSetup, setupPySCF)
     static_cast<void>(std::remove("default.log"));
 }
 
+TEST(TestQMSetup, setupPeriodicPySCF)
+{
+    Settings           settings;
+    engine::QMMDEngine engine(settings);
+    auto               setupQM = setup::QMSetup(engine, settings);
+
+    settings.externalQMSettings.set_pyscfPeriodicByUser(true);
+    settings.externalQMSettings.set_qmScriptFullPathByUser("pbc.py");
+    settings.externalQMSettings.finalize();
+    settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
+
+    ASSERT_THROW_MSG(
+        setupQM.setupQMMethod(),
+        exc::InputFileException,
+        "pyscf_periodic = true needs qm_prog = pyscf, not dftbplus."
+    );
+
+    settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
+    setupQM.setupQMMethod();
+    EXPECT_TRUE(engine.getQMRunner()->hasStress());
+
+    static_cast<void>(std::remove("default.log"));
+    setupQM.setupWriteInfo();
+
+    std::ifstream file("default.log");
+    std::string   line;
+    getline(file, line);
+    getline(file, line);
+    getline(file, line);
+    EXPECT_EQ(line, "         QM script: pbc.py");
+    getline(file, line);
+    EXPECT_EQ(line, "         PySCF cell: periodic, with stress tensor");
+    file.close();
+
+    static_cast<void>(std::remove("default.log"));
+}
+
 TEST(TestQMSetup, setupTurbomoleRunner)
 {
     Settings settings;

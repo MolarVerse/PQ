@@ -25,16 +25,6 @@
 
 #include "externalQMRunner.hpp"
 
-namespace physicalData
-{
-    class PhysicalData;   // forward declaration
-}   // namespace physicalData
-
-namespace molsys
-{
-    class Box;   // forward declaration
-}   // namespace molsys
-
 class FileSettings;   // forward declaration
 
 namespace QM
@@ -70,12 +60,6 @@ namespace QM
         void _writePointChargeFile(
             const molsys::SimulationBox &simulationBox,
             const std::string           &pointChargeFileName
-        ) override;
-
-        void _readStressTensor(
-            const molsys::Box          &box,
-            physicalData::PhysicalData &physicalData,
-            const std::string          &stressFileName
         ) override;
     };
 }   // namespace QM

@@ -190,7 +190,7 @@ list), `tip3p` (hotspot, brute force), `spc_e` (hotspot, cell list). In every
 | DFTB+ external runner | yes, with the periodic-stress script (the only DFTB+ script shipped) and a custom `dftb_file` |
 | ASE DFTB+ (`3ob`) | yes. `matsci`, custom Slater-Koster sets, `third_order`, `hubbard_derivs`: no |
 | ASE xTB | partly: GFN2 only (GFN1, IPEA1: no) |
-| PySCF | partly: the HF script only (`pyscf_mp2.py`: no) |
+| PySCF | partly: the HF script only (`pyscf_mp2.py`: no; `pyscf_pbc_dft.py`: no, CI pins PySCF 2.9.0 and the periodic stress needs 2.11. Elsewhere: unit) |
 | FeNNol | yes, one model, CPU only |
 | MACE | skipped in CI |
 | Turbomole | no (commercial, see below). Elsewhere: unit (command construction), example |

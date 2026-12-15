@@ -90,7 +90,7 @@ TEST(TestQMRunnerManager, createsTheExternalRunnerForEachMethod)
     EXPECT_NE(dynamic_cast<QM::TurbomoleRunner *>(turbomole.get()), nullptr);
 }
 
-TEST(TestQMRunnerManager, onlyDftbplusOfTheExternalRunnersGivesAStress)
+TEST(TestQMRunnerManager, onlyDftbplusAndPeriodicPySCFGiveAStress)
 {
     Settings settings;
 
@@ -113,6 +113,9 @@ TEST(TestQMRunnerManager, onlyDftbplusOfTheExternalRunnersGivesAStress)
     EXPECT_FALSE(hasStress(QMMethod::PYSCF));
     EXPECT_FALSE(hasStress(QMMethod::TURBOMOLE));
     EXPECT_FALSE(hasStress(QMMethod::ORCA));
+
+    settings.externalQMSettings.set_pyscfPeriodicByUser(true);
+    EXPECT_TRUE(hasStress(QMMethod::PYSCF));
 }
 
 TEST(TestQMRunnerManager, eachCallCreatesANewRunner)

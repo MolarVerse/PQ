@@ -83,22 +83,24 @@ namespace
         return buffer.str();
     }
 
-    class PeriodicDftbRunner : public QM::DFTBPlusRunner
+    template <typename Runner>
+    class PeriodicRunner : public Runner
     {
        public:
-        explicit PeriodicDftbRunner(
+        explicit PeriodicRunner(
             const QMSettings         &settings,
             const ExternalQMSettings &externalQMSettings
         );
     };
 
-    PeriodicDftbRunner::PeriodicDftbRunner(
+    template <typename Runner>
+    PeriodicRunner<Runner>::PeriodicRunner(
         const QMSettings         &settings,
         const ExternalQMSettings &externalQMSettings
     )
-        : QM::DFTBPlusRunner(settings, externalQMSettings)
+        : Runner(settings, externalQMSettings)
     {
-        _setPeriodicity(molsys::Periodicity::XYZ);
+        this->_setPeriodicity(molsys::Periodicity::XYZ);
     }
 
     class ExternalQMRunnerHarness : public QM::ExternalQMRunner
@@ -865,8 +867,10 @@ TEST_F(QMWriterTest, dftbCoordsOfAPeriodicSystemAppendTheCell)
 {
     Settings settings;
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
-    auto runner =
-        PeriodicDftbRunner(settings.qmSettings, settings.externalQMSettings);
+    auto runner = PeriodicRunner<QM::DFTBPlusRunner>(
+        settings.qmSettings,
+        settings.externalQMSettings
+    );
 
     _writeCoordsFile(runner, _simulationBox);
 
@@ -1031,6 +1035,121 @@ TEST_F(QMWriterTest, pyscfCoordsAreAnXyzFile)
         "O    \t  1.500000000000\t  2.250000000000\t -3.000000000000\n"
         "H    \t  0.500000000000\t  0.500000000000\t  0.500000000000\n",
         readFile("coords.xyz")
+    );
+}
+
+TEST_F(QMWriterTest, periodicPyscfCoordsHaveTheCellInTheCommentLine)
+{
+    Settings settings;
+    settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
+    settings.externalQMSettings.set_pyscfPeriodicByUser(true);
+    auto runner = PeriodicRunner<QM::PySCFRunner>(
+        settings.qmSettings,
+        settings.externalQMSettings
+    );
+
+    _writeCoordsFile(runner, _simulationBox);
+
+    EXPECT_EQ(
+        "3\n"
+        "Lattice=\"10.000000000000 0.000000000000 0.000000000000 "
+        "0.000000000000 12.000000000000 0.000000000000 0.000000000000 "
+        "0.000000000000 14.000000000000\"\n"
+        "H    \t  0.000000000000\t  0.000000000000\t  0.000000000000\n"
+        "O    \t  1.500000000000\t  2.250000000000\t -3.000000000000\n"
+        "H    \t  0.500000000000\t  0.500000000000\t  0.500000000000\n",
+        readFile("coords.xyz")
+    );
+}
+
+TEST_F(QMWriterTest, pyscfWithoutPyscfPeriodicWritesNoCell)
+{
+    Settings settings;
+    settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
+    auto runner = PeriodicRunner<QM::PySCFRunner>(
+        settings.qmSettings,
+        settings.externalQMSettings
+    );
+
+    _writeCoordsFile(runner, _simulationBox);
+
+    EXPECT_TRUE(readFile("coords.xyz").starts_with("3\n\nH"));
+}
+
+TEST_F(ExternalQMRunnerTest, periodicPyscfReadsTheStressTensorAndVirial)
+{
+    Settings settings;
+    settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
+    settings.externalQMSettings.set_pyscfPeriodicByUser(true);
+    auto runner =
+        QM::PySCFRunner(settings.qmSettings, settings.externalQMSettings);
+
+    EXPECT_TRUE(runner.hasStress());
+
+    const auto &fileName = _settings.fileSettings.get_stressTensorTempFile();
+    writeFile(fileName, "1 0 0\n0 2 0.5\n0 0.5 3\n");
+
+    _readStressTensor(runner, _simulationBox.getBox(), _physicalData, fileName);
+
+    const auto unit = (1.0 * hartree / bohr3 * avogadro_constant)
+                          .numerical_value_in(kcal_per_mol / angstrom3);
+    const auto volume =
+        _simulationBox.getVolume().numerical_value_in(angstrom3);
+    const auto &stress = _physicalData.get_stressTensor();
+    const auto &virial = _physicalData.get_virial();
+
+    EXPECT_DOUBLE_EQ(
+        stress[1][1].numerical_value_in(kcal_per_mol / angstrom3),
+        2.0 * unit
+    );
+    EXPECT_DOUBLE_EQ(
+        stress[1][2].numerical_value_in(kcal_per_mol / angstrom3),
+        0.5 * unit
+    );
+    EXPECT_DOUBLE_EQ(
+        virial[2][2].numerical_value_in(kcal_per_mol),
+        3.0 * unit * volume
+    );
+}
+
+TEST_F(ExternalQMRunnerTest, molecularPyscfReadsNoStressTensor)
+{
+    Settings settings;
+    settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
+    auto runner =
+        QM::PySCFRunner(settings.qmSettings, settings.externalQMSettings);
+
+    EXPECT_FALSE(runner.hasStress());
+
+    EXPECT_NO_THROW(_readStressTensor(
+        runner,
+        _simulationBox.getBox(),
+        _physicalData,
+        "missing_stress_tensor"
+    ));
+    EXPECT_DOUBLE_EQ(
+        _physicalData.get_virial()[0][0].numerical_value_in(kcal_per_mol),
+        0.0
+    );
+}
+
+TEST_F(ExternalQMRunnerTest, periodicPyscfRejectsAMissingStressTensor)
+{
+    Settings settings;
+    settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
+    settings.externalQMSettings.set_pyscfPeriodicByUser(true);
+    auto runner =
+        QM::PySCFRunner(settings.qmSettings, settings.externalQMSettings);
+
+    EXPECT_THROW_MSG(
+        _readStressTensor(
+            runner,
+            _simulationBox.getBox(),
+            _physicalData,
+            "missing_stress_tensor"
+        ),
+        exc::QMRunnerException,
+        "Cannot open PYSCF stress tensor \"missing_stress_tensor\""
     );
 }
 

@@ -327,6 +327,33 @@ TEST_F(TestInputFileReader, parseRemoveNetForce)
     );
 }
 
+TEST_F(TestInputFileReader, parsePySCFPeriodic)
+{
+    Settings settings;
+    EXPECT_FALSE(settings.externalQMSettings.get_pyscfPeriodic());
+    auto parser = input::QMInputParser(
+        true,
+        settings.referenceSettings,
+        settings.qmSettings,
+        settings.maceSettings,
+        settings.fennolSettings,
+        settings.dftbSettings,
+        settings.xtbSettings,
+        settings.externalQMSettings
+    );
+    const auto funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("pyscf_periodic"));
+    const auto& parseFunc = funcMap.at("pyscf_periodic");
+
+    parseFunc({"pyscf_periodic", "=", "true"}, 0);
+    EXPECT_TRUE(settings.externalQMSettings.get_pyscfPeriodic());
+
+    _clearParser(parser);
+
+    parseFunc({"pyscf_periodic", "=", "off"}, 0);
+    EXPECT_FALSE(settings.externalQMSettings.get_pyscfPeriodic());
+}
+
 TEST_F(TestInputFileReader, parseMaceQMMethod)
 {
     using enum QMMethod;
