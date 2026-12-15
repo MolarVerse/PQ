@@ -1,0 +1,15 @@
+jobtype = mm-md;
+force-field = on;
+rcoulomb = 6.5;
+timestep = 0.5;
+nstep = 400;
+output_freq = 10;
+shake = mshake;
+mshake-iter = 100;
+mshake_file = mshake.top;
+moldescriptor_file = moldescriptor.dat;
+guff_file = guff.dat;
+parameter_file = mixture.param;
+topology_file = mixture.top;
+start_file = start.rst;
+file_prefix = mixture;
