@@ -1171,12 +1171,12 @@ compatibility. For monatomic systems, both pressure estimators coincide.
 Atomic virial is also available when pressure coupling is disabled.
 
 .. Note::
-    In a QM MD run the manostat needs a QM program that gives a stress tensor:
-    ``dftbplus`` (periodic), ``ase-dftbplus``, ``ase-xtb``, ``mace`` or
-    ``fennol``. ``orca``, ``pyscf`` and ``turbomole`` give none, so PQ stops
-    with an error if a manostat is set. Without a manostat it prints a warning,
-    because the virial and pressure in the output then miss the QM part. QM/MM
-    runs are not affected.
+    In a QM MD run the manostat needs a periodic QM program: ``dftbplus``,
+    ``ase-dftbplus``, ``ase-xtb``, ``mace`` or ``fennol``. ``orca``,
+    ``pyscf`` and ``turbomole`` run without a cell, so the box does not enter
+    their energy and PQ stops with an error if a manostat is set. For them PQ
+    takes the QM virial from positions and forces, as in QM/MM. QM/MM runs can
+    use a manostat with any QM program.
 
 .. _pressureRelaxationKey:
 
@@ -1871,7 +1871,7 @@ Possible options are:
    9. **fennol**  - `FeNNol <https://doi.org/10.1063/5.0217688>`__
 
 .. Note::
-    ``orca``, ``pyscf`` and ``turbomole`` give no stress tensor, so a QM MD run
+    ``orca``, ``pyscf`` and ``turbomole`` are not periodic, so a QM MD run
     with them cannot use a :ref:`manostat <manostatKey>`.
 
 .. _qmscriptKey:

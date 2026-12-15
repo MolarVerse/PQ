@@ -1,1 +1,1 @@
-- A QM MD run with ORCA, PySCF or Turbomole and a manostat now stops with an error: these programs give no stress tensor, so the pressure missed the QM part. Without a manostat PQ warns that the virial and pressure output miss the QM part (#1408).
+- QM MD and RPMD with ORCA, PySCF or Turbomole now include the QM part in the virial and pressure output, taken from positions and forces as in QM/MM. A manostat with these programs stops with an error: they are not periodic, so NPT is not meaningful (#1408).
