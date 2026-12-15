@@ -154,6 +154,7 @@ third_order                         false      true
 hubbard_derivs                      false      H:-0.1857,O:-0.1575
 fennol_model_path                   false      fennol_model.fnl
 gpu_preprocessing                   false      true
+pyscf_periodic                      false      true
 
 xtb_method                          false      gfn2
 

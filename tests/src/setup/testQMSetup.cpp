@@ -209,7 +209,7 @@ TEST(TestQMSetup, setupPySCF)
 
 TEST(TestQMSetup, setupPeriodicPySCF)
 {
-    Settings settings;
+    Settings           settings;
     engine::QMMDEngine engine(settings);
     auto               setupQM = setup::QMSetup(engine, settings);
 

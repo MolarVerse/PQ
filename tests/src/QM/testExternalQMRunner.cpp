@@ -867,11 +867,10 @@ TEST_F(QMWriterTest, dftbCoordsOfAPeriodicSystemAppendTheCell)
 {
     Settings settings;
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
-    auto runner =
-        PeriodicRunner<QM::DFTBPlusRunner>(
-            settings.qmSettings,
-            settings.externalQMSettings
-        );
+    auto runner = PeriodicRunner<QM::DFTBPlusRunner>(
+        settings.qmSettings,
+        settings.externalQMSettings
+    );
 
     _writeCoordsFile(runner, _simulationBox);
 
@@ -1094,7 +1093,8 @@ TEST_F(ExternalQMRunnerTest, periodicPyscfReadsTheStressTensorAndVirial)
 
     const auto unit = (1.0 * hartree / bohr3 * avogadro_constant)
                           .numerical_value_in(kcal_per_mol / angstrom3);
-    const auto volume = _simulationBox.getVolume().numerical_value_in(angstrom3);
+    const auto volume =
+        _simulationBox.getVolume().numerical_value_in(angstrom3);
     const auto &stress = _physicalData.get_stressTensor();
     const auto &virial = _physicalData.get_virial();
 
