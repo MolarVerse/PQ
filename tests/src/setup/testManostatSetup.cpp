@@ -659,7 +659,7 @@ TEST_F(TestSetup, setupWritesSelectionParametersAndIsotropyInOrder)
     }
 }
 
-TEST_F(TestSetup, validateQMStressRejectsManostatWithoutQMStress)
+TEST_F(TestSetup, validateQMManostatRejectsNonPeriodicQMProgram)
 {
     _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
@@ -669,15 +669,15 @@ TEST_F(TestSetup, validateQMStressRejectsManostatWithoutQMStress)
 
     const setup::ManostatSetup manostatSetup(qmmdEngine);
     EXPECT_THROW_MSG(
-        manostatSetup.validateQMStress(),
+        manostatSetup.validateQMManostat(),
         exc::UserInputException,
-        "qm_prog = orca gives no stress tensor, so PQ cannot compute the QM "
-        "part of the pressure. Use manostat = none or a QM program that gives "
-        "a stress: dftbplus (periodic), ase-dftbplus, ase-xtb, mace or fennol."
+        "qm_prog = orca is not periodic: the box does not enter its energy, "
+        "so NPT is not meaningful. Use manostat = none, or a periodic QM "
+        "program: dftbplus, ase-dftbplus, ase-xtb, mace or fennol."
     );
 }
 
-TEST_F(TestSetup, validateQMStressWarnsWithoutManostat)
+TEST_F(TestSetup, validateQMManostatAcceptsNonPeriodicQMProgramWithoutManostat)
 {
     _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
@@ -686,20 +686,13 @@ TEST_F(TestSetup, validateQMStressWarnsWithoutManostat)
     setQMRunner(qmmdEngine, *_settings, QMMethod::PYSCF);
 
     const setup::ManostatSetup manostatSetup(qmmdEngine);
-    const std::string          warning =
-        "qm_prog = pyscf gives no stress tensor: the virial and pressure in "
-        "the output do not include the QM part.";
 
     testing::internal::CaptureStdout();
-    const auto lines =
-        writtenLines([&manostatSetup] { manostatSetup.validateQMStress(); });
-    const auto captured = testing::internal::GetCapturedStdout();
-
-    EXPECT_EQ(lines, std::vector<std::string>{out::WARNING + warning});
-    EXPECT_TRUE(captured.contains(warning));
+    EXPECT_NO_THROW(manostatSetup.validateQMManostat());
+    EXPECT_TRUE(testing::internal::GetCapturedStdout().empty());
 }
 
-TEST_F(TestSetup, validateQMStressAcceptsQMProgramWithStress)
+TEST_F(TestSetup, validateQMManostatAcceptsQMProgramWithStress)
 {
     _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
@@ -710,11 +703,11 @@ TEST_F(TestSetup, validateQMStressAcceptsQMProgramWithStress)
     const setup::ManostatSetup manostatSetup(qmmdEngine);
 
     testing::internal::CaptureStdout();
-    EXPECT_NO_THROW(manostatSetup.validateQMStress());
+    EXPECT_NO_THROW(manostatSetup.validateQMManostat());
     EXPECT_TRUE(testing::internal::GetCapturedStdout().empty());
 }
 
-TEST_F(TestSetup, validateQMStressSkipsQMMM)
+TEST_F(TestSetup, validateQMManostatSkipsQMMM)
 {
     _settings->generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
     _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
@@ -723,5 +716,5 @@ TEST_F(TestSetup, validateQMStressSkipsQMMM)
     setQMRunner(qmmdEngine, *_settings, QMMethod::TURBOMOLE);
 
     const setup::ManostatSetup manostatSetup(qmmdEngine);
-    EXPECT_NO_THROW(manostatSetup.validateQMStress());
+    EXPECT_NO_THROW(manostatSetup.validateQMManostat());
 }

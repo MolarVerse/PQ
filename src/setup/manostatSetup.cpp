@@ -97,7 +97,7 @@ namespace setup
         }
 
         validateIsotropyFixedAxisCombination();
-        validateQMStress();
+        validateQMManostat();
         _writeSetupInfo();
     }
 
@@ -139,17 +139,23 @@ namespace setup
     }
 
     /**
-     * @brief check that a QM MD run with a manostat gets a QM stress tensor
+     * @brief reject a manostat in QM MD with a QM program without stress
      *
-     * @details QM/MM is not affected: its QM region runs non-periodic and the
-     * QM virial is taken from the forces.
+     * @details The runners without stress run the QM program without a cell,
+     * so the box volume does not enter the QM energy. QM/MM is not affected:
+     * the MM part couples its QM region to the box.
      *
      * @throws UserInputException if a manostat is selected and the QM runner
      * gives no stress tensor
      */
-    void ManostatSetup::validateQMStress() const
+    void ManostatSetup::validateQMManostat() const
     {
         const auto &settings = _engine.getSettings();
+
+        if (settings.manostatSettings.get_manostatType() == ManostatType::NONE)
+        {
+            return;
+        }
 
         if (!isQMOnlyJobType(settings.generalSettings.get_jobType()))
         {
@@ -168,26 +174,14 @@ namespace setup
             QMMethodMeta::toString(settings.qmSettings.get_qmMethod())
         );
 
-        if (settings.manostatSettings.get_manostatType() != ManostatType::NONE)
-        {
-            throw exc::UserInputException(
-                std::format(
-                    "qm_prog = {} gives no stress tensor, so PQ cannot "
-                    "compute the QM part of the pressure. Use manostat = "
-                    "none or a QM program that gives a stress: dftbplus "
-                    "(periodic), ase-dftbplus, ase-xtb, mace or fennol.",
-                    program
-                )
-            );
-        }
-
-        out::LogOutput::get().writeSetupWarning(
+        throw exc::UserInputException(
             std::format(
-                "qm_prog = {} gives no stress tensor: the virial and pressure "
-                "in the output do not include the QM part.",
+                "qm_prog = {} is not periodic: the box does not enter its "
+                "energy, so NPT is not meaningful. Use manostat = none, or a "
+                "periodic QM program: dftbplus, ase-dftbplus, ase-xtb, mace "
+                "or fennol.",
                 program
-            ),
-            true
+            )
         );
     }
 
