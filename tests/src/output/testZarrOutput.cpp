@@ -422,3 +422,57 @@ TEST(TestZarrOutput, throwsOnInvalidUse)
 
     std::filesystem::remove_all(path);
 }
+
+/**
+ * @brief a run that stops before close (Ctrl-C or an error) keeps the frames
+ * of the last chunk
+ *
+ */
+TEST(TestZarrOutput, destructorWritesTheLastChunk)
+{
+    const std::filesystem::path path = "testZarrOutputStop.traj.zarr";
+    const auto value = path / "observables" / "potential_energy" / "value";
+    const UnitSettings unitSettings;
+    std::filesystem::remove_all(path);
+
+    {
+        out::ZarrOutput output{path.string(), false, unitSettings};
+        for (std::size_t step = 0; step < 3; ++step)
+        {
+            output.write(makeFrame(2), step, static_cast<double>(step) * fs);
+        }
+    }
+
+    EXPECT_TRUE(contains(metadata(value), R"("shape": [3])"));
+    auto energies =
+        zarrTest::readChunk<double>(value / "c" / "0", zarrTest::outputCodec());
+    energies.resize(3);
+    EXPECT_EQ(energies, (std::vector<double>{-1.5, -1.5, -1.5}));
+
+    std::filesystem::remove_all(path);
+}
+
+/**
+ * @brief the destructor does not throw if the last chunk cannot be written
+ *
+ */
+TEST(TestZarrOutput, destructorReportsAWriteError)
+{
+    const std::filesystem::path path = "testZarrOutputLost.traj.zarr";
+    const UnitSettings          unitSettings;
+    std::filesystem::remove_all(path);
+
+    testing::internal::CaptureStderr();
+    {
+        out::ZarrOutput output{path.string(), false, unitSettings};
+        output.write(makeFrame(2), 0, 0.0 * fs);
+
+        std::filesystem::remove_all(path);
+        std::ofstream{path} << "not a directory";
+    }
+    const auto error = testing::internal::GetCapturedStderr();
+
+    EXPECT_TRUE(contains(error, "Error while closing Zarr output: ")) << error;
+
+    std::filesystem::remove(path);
+}

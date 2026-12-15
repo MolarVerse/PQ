@@ -30,6 +30,7 @@
 #include <memory>
 #include <optional>
 #include <sstream>
+#include <stdexcept>
 #include <string>
 
 #include "atom.hpp"
@@ -301,6 +302,58 @@ TEST(TestEngineOutputFrames, zarrReplacesTheXyzFiles)
     {
         EXPECT_FALSE(std::filesystem::exists(prefix + suffix)) << suffix;
     }
+
+    std::filesystem::remove_all(store);
+    std::filesystem::remove(prefix + ".rst");
+}
+
+TEST(TestEngineOutputFrames, zarrKeepsAllFramesWhenARunStops)
+{
+    const std::string prefix = "engineOutputZarrStop";
+    const std::string store  = prefix + ".traj.zarr";
+
+    Settings settings;
+    settings.outputFiles.set_asyncOutputByUser(true);
+    settings.outputFiles.set_filePrefixByUser(prefix);
+    settings.outputFiles.set_overwriteOutputFilesByUser(true);
+    settings.outputFiles.set_trajFormatByUser(TrajectoryFormat::ZARR);
+    settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    settings.outputFiles.finalize(settings.generalSettings, true);
+
+    // like MDEngine::run on Ctrl-C: the error leaves the loop before
+    // waitForFrames and close
+    const auto stoppedRun = [&settings]
+    {
+        engine::EngineOutput output{
+            settings.outputFiles,
+            settings.referenceSettings,
+            settings.unitSettings
+        };
+
+        const auto                       simulationBox = makeSimulationBox();
+        const thermostat::Thermostat     thermostat{};
+        const physicalData::PhysicalData physicalData;
+
+        for (std::size_t step = 1; step <= 5; ++step)
+        {
+            output.writeFrame(
+                simulationBox,
+                thermostat,
+                step,
+                physicalData,
+                100 * fs
+            );
+        }
+
+        throw std::runtime_error("KeyboardInterrupt");
+    };
+
+    EXPECT_THROW_MSG(stoppedRun(), std::runtime_error, "KeyboardInterrupt");
+
+    const auto metadata =
+        readFile(store + "/particles/all/position/value/zarr.json");
+    EXPECT_NE(metadata.find(R"("shape": [5, 2, 3])"), std::string::npos)
+        << metadata;
 
     std::filesystem::remove_all(store);
     std::filesystem::remove(prefix + ".rst");

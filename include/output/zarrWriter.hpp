@@ -97,7 +97,8 @@ namespace out::zarr
         Codec                    _codec;
         json::JsonObject         _attributes;
         std::vector<T>           _chunk;
-        std::size_t              _nFrames = 0;
+        std::size_t              _nFrames        = 0;
+        std::size_t              _nFlushedFrames = 0;
 
        public:
         Array(
