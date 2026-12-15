@@ -636,6 +636,13 @@ namespace QM
     {
     }
 
+    /**
+     * @brief whether the runner adds the QM stress tensor and virial
+     *
+     * @return false, the external programs return no stress by default
+     */
+    bool ExternalQMRunner::hasStress() const { return false; }
+
     /********************************
      *                              *
      * standard getters and setters *

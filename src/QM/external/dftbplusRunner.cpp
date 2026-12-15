@@ -186,6 +186,13 @@ namespace QM
     }
 
     /**
+     * @brief whether the runner adds the QM stress tensor and virial
+     *
+     * @return true, periodic DFTB+ runs read the stress tensor
+     */
+    bool DFTBPlusRunner::hasStress() const { return true; }
+
+    /**
      * @brief executes the qm script of the external program
      *
      * @param simulationBox Simulation box containing molecules and atoms.

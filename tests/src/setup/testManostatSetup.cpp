@@ -31,7 +31,9 @@
 
 #include "atom.hpp"
 #include "berendsenManostat.hpp"
+#include "enums/jobType.hpp"
 #include "enums/manostat.hpp"
+#include "enums/qm.hpp"
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "logOutput.hpp"
@@ -41,6 +43,8 @@
 #include "mdEngine.hpp"
 #include "molecule.hpp"
 #include "outputMessages.hpp"
+#include "qmSettings.hpp"
+#include "qmmdEngine.hpp"
 #include "simulationBox.hpp"
 #include "stochasticRescalingManostat.hpp"
 #include "testSetup.hpp"
@@ -110,6 +114,25 @@ namespace
 
     // a line as the log writes it: setup info is indented by out::OUTPUT
     std::string info(const std::string &text) { return out::OUTPUT + text; }
+
+    // the QM engine with the runner of qmMethod, as setupQM leaves it
+    void setQMRunner(
+        engine::QMMDEngine &qmmdEngine,
+        Settings           &settings,
+        QMMethod            qmMethod
+    )
+    {
+        settings.qmSettings.set_qmMethodByUser(qmMethod);
+        qmmdEngine.setQMRunner(
+            settings.qmSettings,
+            settings.maceSettings,
+            settings.fennolSettings,
+            settings.dftbSettings,
+            settings.xtbSettings,
+            settings.externalQMSettings,
+            settings.generalSettings
+        );
+    }
 }   // namespace
 
 TEST_F(TestSetup, setupManostatSkipsNonMDJobs)
@@ -634,4 +657,71 @@ TEST_F(TestSetup, setupWritesSelectionParametersAndIsotropyInOrder)
         EXPECT_EQ(lines, expected);
         EXPECT_EQ(std::remove(fileName.c_str()), 0);
     }
+}
+
+TEST_F(TestSetup, validateQMStressRejectsManostatWithoutQMStress)
+{
+    _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+
+    engine::QMMDEngine qmmdEngine(*_settings);
+    setQMRunner(qmmdEngine, *_settings, QMMethod::ORCA);
+
+    const setup::ManostatSetup manostatSetup(qmmdEngine);
+    EXPECT_THROW_MSG(
+        manostatSetup.validateQMStress(),
+        exc::UserInputException,
+        "qm_prog = orca gives no stress tensor, so PQ cannot compute the QM "
+        "part of the pressure. Use manostat = none or a QM program that gives "
+        "a stress: dftbplus (periodic), ase-dftbplus, ase-xtb, mace or fennol."
+    );
+}
+
+TEST_F(TestSetup, validateQMStressWarnsWithoutManostat)
+{
+    _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
+
+    engine::QMMDEngine qmmdEngine(*_settings);
+    setQMRunner(qmmdEngine, *_settings, QMMethod::PYSCF);
+
+    const setup::ManostatSetup manostatSetup(qmmdEngine);
+    const std::string          warning =
+        "qm_prog = pyscf gives no stress tensor: the virial and pressure in "
+        "the output do not include the QM part.";
+
+    testing::internal::CaptureStdout();
+    const auto lines =
+        writtenLines([&manostatSetup] { manostatSetup.validateQMStress(); });
+    const auto captured = testing::internal::GetCapturedStdout();
+
+    EXPECT_EQ(lines, std::vector<std::string>{out::WARNING + warning});
+    EXPECT_TRUE(captured.contains(warning));
+}
+
+TEST_F(TestSetup, validateQMStressAcceptsQMProgramWithStress)
+{
+    _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+
+    engine::QMMDEngine qmmdEngine(*_settings);
+    setQMRunner(qmmdEngine, *_settings, QMMethod::DFTBPLUS);
+
+    const setup::ManostatSetup manostatSetup(qmmdEngine);
+
+    testing::internal::CaptureStdout();
+    EXPECT_NO_THROW(manostatSetup.validateQMStress());
+    EXPECT_TRUE(testing::internal::GetCapturedStdout().empty());
+}
+
+TEST_F(TestSetup, validateQMStressSkipsQMMM)
+{
+    _settings->generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
+    _settings->manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
+
+    engine::QMMDEngine qmmdEngine(*_settings);
+    setQMRunner(qmmdEngine, *_settings, QMMethod::TURBOMOLE);
+
+    const setup::ManostatSetup manostatSetup(qmmdEngine);
+    EXPECT_NO_THROW(manostatSetup.validateQMStress());
 }

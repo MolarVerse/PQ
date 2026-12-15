@@ -57,6 +57,7 @@ namespace setup
         void setup();
 
         void validateIsotropyFixedAxisCombination() const;
+        void validateQMStress() const;
 
         [[nodiscard]] engine::MDEngine &getEngine() const;
 

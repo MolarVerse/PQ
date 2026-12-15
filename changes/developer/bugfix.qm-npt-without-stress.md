@@ -1,0 +1,1 @@
+- `QMRunner::hasStress()` says whether a runner adds the QM stress and virial (false for the external runners except DFTB+); `ManostatSetup::validateQMStress` uses it to reject a manostat in QM-only MD and to warn without one (#1408).

@@ -70,6 +70,8 @@ namespace QM
             const HybridSettings & /*hybridSettings*/
         ) override;
 
+        [[nodiscard]] bool hasStress() const override;
+
         friend class ::TestSymmetrixMaceRunner;
 
        private:

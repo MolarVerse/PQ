@@ -26,14 +26,20 @@
 #include <format>
 #include <string>
 
+#include "enums/jobType.hpp"
 #include "enums/manostat.hpp"
+#include "enums/qm.hpp"
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "logOutput.hpp"
 #include "manostat.hpp"
 #include "manostatSettings.hpp"
 #include "mdEngine.hpp"
+#include "qmCapableEngine.hpp"
+#include "qmRunner.hpp"
+#include "qmSettings.hpp"
 #include "simulationBox.hpp"
+#include "stringUtilities.hpp"
 #include "units/units.hpp"
 
 namespace setup
@@ -91,6 +97,7 @@ namespace setup
         }
 
         validateIsotropyFixedAxisCombination();
+        validateQMStress();
         _writeSetupInfo();
     }
 
@@ -129,6 +136,59 @@ namespace setup
                 );
             }
         }
+    }
+
+    /**
+     * @brief check that a QM MD run with a manostat gets a QM stress tensor
+     *
+     * @details QM/MM is not affected: its QM region runs non-periodic and the
+     * QM virial is taken from the forces.
+     *
+     * @throws UserInputException if a manostat is selected and the QM runner
+     * gives no stress tensor
+     */
+    void ManostatSetup::validateQMStress() const
+    {
+        const auto &settings = _engine.getSettings();
+
+        if (!isQMOnlyJobType(settings.generalSettings.get_jobType()))
+        {
+            return;
+        }
+
+        const auto &qmEngine =
+            dynamic_cast<const engine::QMCapableEngine &>(_engine);
+
+        if (qmEngine.getQMRunner()->hasStress())
+        {
+            return;
+        }
+
+        const auto program = utilities::toLowerCopy(
+            QMMethodMeta::toString(settings.qmSettings.get_qmMethod())
+        );
+
+        if (settings.manostatSettings.get_manostatType() != ManostatType::NONE)
+        {
+            throw exc::UserInputException(
+                std::format(
+                    "qm_prog = {} gives no stress tensor, so PQ cannot "
+                    "compute the QM part of the pressure. Use manostat = "
+                    "none or a QM program that gives a stress: dftbplus "
+                    "(periodic), ase-dftbplus, ase-xtb, mace or fennol.",
+                    program
+                )
+            );
+        }
+
+        out::LogOutput::get().writeSetupWarning(
+            std::format(
+                "qm_prog = {} gives no stress tensor: the virial and pressure "
+                "in the output do not include the QM part.",
+                program
+            ),
+            true
+        );
     }
 
     /**

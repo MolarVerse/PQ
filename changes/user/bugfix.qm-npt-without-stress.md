@@ -1,0 +1,1 @@
+- A QM MD run with ORCA, PySCF or Turbomole and a manostat now stops with an error: these programs give no stress tensor, so the pressure missed the QM part. Without a manostat PQ warns that the virial and pressure output miss the QM part (#1408).
