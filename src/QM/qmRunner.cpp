@@ -27,8 +27,10 @@
 
 #include "box.hpp"
 #include "exceptions.hpp"
+#include "physicalData.hpp"
 #include "qmSettings.hpp"
 #include "units/units.hpp"
+#include "virial.hpp"
 
 namespace QM
 {
@@ -83,6 +85,10 @@ namespace QM
     /**
      * @brief run the qm engine with default periodicity XYZ (3d)
      *
+     * @details This is the QM-only entry. A runner without stress tensor adds
+     * the virial from the positions it sent to the QM program and the forces
+     * it read back, as QM/MM does for its QM region.
+     *
      * @param simulationBox the simulation box to apply periodic boundary
      * conditions
      * @param physicalData the physical data associated with the simulation
@@ -104,6 +110,11 @@ namespace QM
             molsys::Periodicity::XYZ,
             fileSettings,
             hybridSettings);
+
+        if (!hasStress())
+        {
+            physicalData.addVirial(virial::calculateQMVirial(simulationBox));
+        }
     }
 
     /**
