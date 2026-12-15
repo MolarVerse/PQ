@@ -118,14 +118,14 @@ namespace cv
         auto force    = forceMagnitude / distance12Squared;
         auto forcexyz = force * cross(dPosition12, normalPosition);
 
-        get_atoms()[0]->addForce(-forcexyz);
-        get_atoms()[1]->addForce(forcexyz);
+        get_atoms()[0]->add_force(-forcexyz);
+        get_atoms()[1]->add_force(forcexyz);
 
         force    = forceMagnitude / distance13Squared;
         forcexyz = force * cross(normalPosition, dPosition13);
 
-        get_atoms()[0]->addForce(-forcexyz);
-        get_atoms()[2]->addForce(forcexyz);
+        get_atoms()[0]->add_force(-forcexyz);
+        get_atoms()[2]->add_force(forcexyz);
     }
 
     /**

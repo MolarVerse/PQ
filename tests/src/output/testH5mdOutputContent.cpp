@@ -74,10 +74,10 @@ namespace
                  -x * kcal_per_mol / angstrom}
             );
             atom->set_partialCharge(0.5 * x * elementary_charge);
-            molecule.addAtom(atom);
-            simulationBox.addAtom(atom);
+            molecule.add_atoms(atom);
+            simulationBox.add_atoms(atom);
         }
-        simulationBox.addMolecule(molecule);
+        simulationBox.add_molecules(molecule);
 
         auto frame            = out::Frame{simulationBox};
         frame.potentialEnergy = potentialEnergy * kcal_per_mol;

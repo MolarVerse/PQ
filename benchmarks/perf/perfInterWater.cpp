@@ -83,7 +83,7 @@ int main()
     molsys::MoleculeType waterType;
     waterType.set_moltype(WATER_TYPE);
     waterType.setNumberOfAtoms(3);
-    simBox.addMoleculeType(waterType);
+    simBox.add_moleculeTypes(waterType);
 
     const auto makeAtom = [](const std::string& name,
                              const Pos3D&       pos,
@@ -97,7 +97,7 @@ int main()
         atom->set_atomType(AtomType{0});
         atom->set_internalGlobalVDWType(VdwType{0});
         atom->set_partialCharge(charge);
-        atom->set_forceToZero();
+        atom->set_force(Force3D::zero());
         return atom;
     };
 
@@ -115,25 +115,25 @@ int main()
 
                 molsys::Molecule molecule;
                 molecule.set_moltype(WATER_TYPE);
-                molecule.addAtom(makeAtom(
+                molecule.add_atoms(makeAtom(
                     "O",
                     oxygen * angstrom,
                     -0.82 * elementary_charge,
                     AtomNumber{8}
                 ));
-                molecule.addAtom(makeAtom(
+                molecule.add_atoms(makeAtom(
                     "H",
                     (oxygen + linalg::Vec3D(0.9572, 0.0, 0.0)) * angstrom,
                     0.41 * elementary_charge,
                     HYDROGEN_ATOMIC_NUMBER
                 ));
-                molecule.addAtom(makeAtom(
+                molecule.add_atoms(makeAtom(
                     "H",
                     (oxygen + linalg::Vec3D(-0.24, 0.927, 0.0)) * angstrom,
                     0.41 * elementary_charge,
                     HYDROGEN_ATOMIC_NUMBER
                 ));
-                simBox.addMolecule(molecule);
+                simBox.add_molecules(molecule);
             }
         }
     }

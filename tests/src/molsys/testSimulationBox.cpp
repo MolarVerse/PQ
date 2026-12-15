@@ -185,9 +185,9 @@ TEST(TestSimulationBoxAtomIndexLookup, sameResultAsTheWalk)
         molecule.set_moltype(MolType{1});
 
         for (size_t i = 0; i < nAtoms; ++i)
-            molecule.addAtom(std::make_shared<molsys::Atom>());
+            molecule.add_atoms(std::make_shared<molsys::Atom>());
 
-        box.addMolecule(molecule);
+        box.add_molecules(molecule);
     }
 
     constexpr size_t totalAtoms = 6;
@@ -235,9 +235,9 @@ TEST(TestSimulationBoxAtomIndexLookup, sameResultAsTheWalkForManyMolecules)
         molecule.set_moltype(MolType{1});
 
         for (size_t i = 0; i < nAtoms; ++i)
-            molecule.addAtom(std::make_shared<molsys::Atom>());
+            molecule.add_atoms(std::make_shared<molsys::Atom>());
 
-        box.addMolecule(molecule);
+        box.add_molecules(molecule);
         totalAtoms += nAtoms;
     }
 
@@ -278,9 +278,9 @@ TEST(TestSimulationBoxAtomIndexLookup, sameErrors)
         molecule.set_moltype(MolType{1});
 
         for (size_t i = 0; i < nAtoms; ++i)
-            molecule.addAtom(std::make_shared<molsys::Atom>());
+            molecule.add_atoms(std::make_shared<molsys::Atom>());
 
-        box.addMolecule(molecule);
+        box.add_molecules(molecule);
     }
 
     box.buildAtomIndexLookup();
@@ -313,9 +313,9 @@ TEST(TestSimulationBoxAtomIndexLookup, staleOrClearedTableIsIgnored)
         molecule.set_moltype(MolType{1});
 
         for (size_t i = 0; i < nAtoms; ++i)
-            molecule.addAtom(std::make_shared<molsys::Atom>());
+            molecule.add_atoms(std::make_shared<molsys::Atom>());
 
-        box.addMolecule(molecule);
+        box.add_molecules(molecule);
     };
 
     addMolecule(2);
@@ -351,19 +351,19 @@ TEST_F(TestSimulationBox, findNecessaryMoleculeTypes)
     molecule2.set_moltype(MolType{2});
     molecule3.set_moltype(MolType{3});
 
-    simulationBox.addMolecule(molecule1);
-    simulationBox.addMolecule(molecule2);
-    simulationBox.addMolecule(molecule3);
-    simulationBox.addMolecule(molecule2);
-    simulationBox.addMolecule(molecule1);
+    simulationBox.add_molecules(molecule1);
+    simulationBox.add_molecules(molecule2);
+    simulationBox.add_molecules(molecule3);
+    simulationBox.add_molecules(molecule2);
+    simulationBox.add_molecules(molecule1);
 
     const auto moleculeType1 = molsys::MoleculeType(MolType{1});
     const auto moleculeType2 = molsys::MoleculeType(MolType{2});
     const auto moleculeType3 = molsys::MoleculeType(MolType{3});
 
-    simulationBox.addMoleculeType(moleculeType1);
-    simulationBox.addMoleculeType(moleculeType2);
-    simulationBox.addMoleculeType(moleculeType3);
+    simulationBox.add_moleculeTypes(moleculeType1);
+    simulationBox.add_moleculeTypes(moleculeType2);
+    simulationBox.add_moleculeTypes(moleculeType3);
 
     auto necessaryMoleculeTypes = simulationBox.findNecessaryMoleculeTypes();
     EXPECT_EQ(necessaryMoleculeTypes.size(), 3);
@@ -446,15 +446,15 @@ TEST_F(TestSimulationBox, setupExternalToInternalGlobalVdwTypesMap)
     molsys::MoleculeType  molecule1(MolType{1});
     molsys::MoleculeType  molecule2(MolType{2});
 
-    molecule1.addExternalGlobalVDWType(ExtVdwType{1});
-    molecule1.addExternalGlobalVDWType(ExtVdwType{3});
-    molecule1.addExternalGlobalVDWType(ExtVdwType{5});
+    molecule1.add_externalGlobalVDWTypes(ExtVdwType{1});
+    molecule1.add_externalGlobalVDWTypes(ExtVdwType{3});
+    molecule1.add_externalGlobalVDWTypes(ExtVdwType{5});
 
-    molecule2.addExternalGlobalVDWType(ExtVdwType{3});
-    molecule2.addExternalGlobalVDWType(ExtVdwType{5});
+    molecule2.add_externalGlobalVDWTypes(ExtVdwType{3});
+    molecule2.add_externalGlobalVDWTypes(ExtVdwType{5});
 
-    simulationBox.addMoleculeType(molecule1);
-    simulationBox.addMoleculeType(molecule2);
+    simulationBox.add_moleculeTypes(molecule1);
+    simulationBox.add_moleculeTypes(molecule2);
 
     simulationBox.setupExternalToInternalGlobalVdwTypesMap();
 
@@ -521,12 +521,12 @@ TEST_F(TestSimulationBox, setPartialChargesOfMoleculesFromMoleculeTypes)
     molsys::MoleculeType  molecule1(MolType{1});
     molsys::MoleculeType  molecule2(MolType{2});
 
-    molecule1.setPartialCharges(
+    molecule1.set_partialCharges(
         {0.1 * elementary_charge,
          0.2 * elementary_charge,
          0.3 * elementary_charge}
     );
-    molecule2.setPartialCharges(
+    molecule2.set_partialCharges(
         {0.4 * elementary_charge, 0.5 * elementary_charge}
     );
 
@@ -543,35 +543,35 @@ TEST_F(TestSimulationBox, setPartialChargesOfMoleculesFromMoleculeTypes)
     molsys::Molecule molecule4(MolType{2});
     molsys::Molecule molecule5(MolType{1});
 
-    molecule3.addAtom(atom1);
-    molecule3.addAtom(atom2);
-    molecule3.addAtom(atom3);
-    molecule4.addAtom(atom4);
-    molecule4.addAtom(atom5);
-    molecule5.addAtom(atom6);
-    molecule5.addAtom(atom7);
-    molecule5.addAtom(atom8);
+    molecule3.add_atoms(atom1);
+    molecule3.add_atoms(atom2);
+    molecule3.add_atoms(atom3);
+    molecule4.add_atoms(atom4);
+    molecule4.add_atoms(atom5);
+    molecule5.add_atoms(atom6);
+    molecule5.add_atoms(atom7);
+    molecule5.add_atoms(atom8);
 
-    simulationBox.addMoleculeType(molecule1);
-    simulationBox.addMoleculeType(molecule2);
+    simulationBox.add_moleculeTypes(molecule1);
+    simulationBox.add_moleculeTypes(molecule2);
 
-    simulationBox.addMolecule(molecule3);
-    simulationBox.addMolecule(molecule4);
-    simulationBox.addMolecule(molecule5);
+    simulationBox.add_molecules(molecule3);
+    simulationBox.add_molecules(molecule4);
+    simulationBox.add_molecules(molecule5);
 
     simulationBox.setPartialChargesOfMoleculesFromMoleculeTypes();
 
     EXPECT_EQ(
         simulationBox.get_molecules(MoleculeIndex{0}).getPartialCharges(),
-        molecule1.getPartialCharges()
+        molecule1.get_partialCharges()
     );
     EXPECT_EQ(
         simulationBox.get_molecules(MoleculeIndex{1}).getPartialCharges(),
-        molecule2.getPartialCharges()
+        molecule2.get_partialCharges()
     );
     EXPECT_EQ(
         simulationBox.get_molecules(MoleculeIndex{2}).getPartialCharges(),
-        molecule1.getPartialCharges()
+        molecule1.get_partialCharges()
     );
 }
 
@@ -587,7 +587,7 @@ TEST_F(
     molsys::SimulationBox  simulationBox;
     const molsys::Molecule molecule1{MolType{1}};
 
-    simulationBox.addMolecule(molecule1);
+    simulationBox.add_molecules(molecule1);
 
     EXPECT_THROW_MSG(
         simulationBox.setPartialChargesOfMoleculesFromMoleculeTypes(),
@@ -623,9 +623,9 @@ TEST_F(TestSimulationBox, removeNetForce)
          2.0 * kcal_per_mol / angstrom}
     );
 
-    simBox.addAtom(std::make_shared<molsys::Atom>(atom1));
-    simBox.addAtom(std::make_shared<molsys::Atom>(atom2));
-    simBox.addAtom(std::make_shared<molsys::Atom>(atom3));
+    simBox.add_atoms(std::make_shared<molsys::Atom>(atom1));
+    simBox.add_atoms(std::make_shared<molsys::Atom>(atom2));
+    simBox.add_atoms(std::make_shared<molsys::Atom>(atom3));
 
     EXPECT_VECTOR_NEAR(
         simBox.calculateTotalForceVector().numerical_value_in(
@@ -758,9 +758,9 @@ TEST_F(TestSimulationBox, validatesHybridIndexLists)
 TEST_F(TestSimulationBox, validatesForcedLayerList)
 {
     molsys::SimulationBox simBox;
-    simBox.addMolecule(molsys::Molecule{});
-    simBox.addMolecule(molsys::Molecule{});
-    simBox.addMolecule(molsys::Molecule{});
+    simBox.add_molecules(molsys::Molecule{});
+    simBox.add_molecules(molsys::Molecule{});
+    simBox.add_molecules(molsys::Molecule{});
 
     simBox.setupForcedCoreMolecules({0});
     simBox.setupForcedLayerMolecules({1});
@@ -814,9 +814,9 @@ TEST_F(TestSimulationBox, assignsInternalVdwTypesToAtoms)
 {
     molsys::SimulationBox simBox;
     molsys::MoleculeType  type(MolType{1});
-    type.addExternalGlobalVDWType(ExtVdwType{4});
-    type.addExternalGlobalVDWType(ExtVdwType{9});
-    simBox.addMoleculeType(type);
+    type.add_externalGlobalVDWTypes(ExtVdwType{4});
+    type.add_externalGlobalVDWTypes(ExtVdwType{9});
+    simBox.add_moleculeTypes(type);
 
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
@@ -824,9 +824,9 @@ TEST_F(TestSimulationBox, assignsInternalVdwTypesToAtoms)
     atom2->set_externalGlobalVDWType(ExtVdwType{9});
 
     molsys::Molecule molecule(MolType{1});
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
-    simBox.addMolecule(molecule);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
+    simBox.add_molecules(molecule);
 
     simBox.setupExternalToInternalGlobalVdwTypesMap();
 
@@ -949,9 +949,9 @@ TEST_F(TestSimulationBox, removeNetForceTouchesOnlyQMAtoms)
     );
     mmAtom->set_isActive(false);
 
-    simBox.addAtom(qmAtom1);
-    simBox.addAtom(qmAtom2);
-    simBox.addAtom(mmAtom);
+    simBox.add_atoms(qmAtom1);
+    simBox.add_atoms(qmAtom2);
+    simBox.add_atoms(mmAtom);
 
     simBox.removeNetForce();
 

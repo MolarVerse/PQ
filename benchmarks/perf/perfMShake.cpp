@@ -119,10 +119,10 @@ int main()
                 linalg::Vec3D{0.01, -0.02 * static_cast<double>(i), 0.005} *
                 angstrom / s
             );
-            water.addAtom(atom);
+            water.add_atoms(atom);
         }
 
-        box.addMolecule(water);
+        box.add_molecules(water);
     }
 
     perfAllocBegin();

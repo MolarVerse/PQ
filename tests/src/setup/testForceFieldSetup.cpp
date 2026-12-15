@@ -47,8 +47,8 @@ TEST_F(TestSetup, forceFieldSetupSetupBonds)
     auto molecule1 = molsys::Molecule();
     auto molecule2 = molsys::Molecule();
 
-    _engine->get_simulationBox().addMolecule(molecule1);
-    _engine->get_simulationBox().addMolecule(molecule2);
+    _engine->get_simulationBox().add_molecules(molecule1);
+    _engine->get_simulationBox().add_molecules(molecule2);
 
     auto *molecule1Ptr =
         &_engine->get_simulationBox().get_molecules(MoleculeIndex{0});
@@ -137,8 +137,8 @@ TEST_F(TestSetup, forceFieldSetupSetupAngles)
     auto molecule1 = molsys::Molecule();
     auto molecule2 = molsys::Molecule();
 
-    _engine->get_simulationBox().addMolecule(molecule1);
-    _engine->get_simulationBox().addMolecule(molecule2);
+    _engine->get_simulationBox().add_molecules(molecule1);
+    _engine->get_simulationBox().add_molecules(molecule2);
 
     auto *molecule1Ptr =
         &_engine->get_simulationBox().get_molecules(MoleculeIndex{0});
@@ -221,8 +221,8 @@ TEST_F(TestSetup, forceFieldSetupSetupDihedrals)
     auto molecule1 = molsys::Molecule();
     auto molecule2 = molsys::Molecule();
 
-    _engine->get_simulationBox().addMolecule(molecule1);
-    _engine->get_simulationBox().addMolecule(molecule2);
+    _engine->get_simulationBox().add_molecules(molecule1);
+    _engine->get_simulationBox().add_molecules(molecule2);
 
     auto *molecule1Ptr =
         &_engine->get_simulationBox().get_molecules(MoleculeIndex{0});
@@ -310,8 +310,8 @@ TEST_F(TestSetup, forceFieldSetupSetupImproperDihedrals)
     auto molecule1 = molsys::Molecule();
     auto molecule2 = molsys::Molecule();
 
-    _engine->get_simulationBox().addMolecule(molecule1);
-    _engine->get_simulationBox().addMolecule(molecule2);
+    _engine->get_simulationBox().add_molecules(molecule1);
+    _engine->get_simulationBox().add_molecules(molecule2);
 
     auto *molecule1Ptr =
         &_engine->get_simulationBox().get_molecules(MoleculeIndex{0});
@@ -410,7 +410,7 @@ TEST_F(TestSetup, forceFieldSetupSetupForceField)
     _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     auto molecule1 = molsys::Molecule();
-    _engine->get_simulationBox().addMolecule(molecule1);
+    _engine->get_simulationBox().add_molecules(molecule1);
     auto *molecule1Ptr =
         &_engine->get_simulationBox().get_molecules(MoleculeIndex{0});
 
@@ -529,7 +529,7 @@ TEST_F(TestSetup, forceFieldSetupSetupForceFieldDoNothing)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
 
     auto molecule1 = molsys::Molecule();
-    _engine->get_simulationBox().addMolecule(molecule1);
+    _engine->get_simulationBox().add_molecules(molecule1);
     auto *molecule1Ptr =
         &_engine->get_simulationBox().get_molecules(MoleculeIndex{0});
 

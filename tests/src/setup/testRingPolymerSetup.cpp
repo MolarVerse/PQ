@@ -94,10 +94,10 @@ namespace
                 angstrom
             );
             atom->set_velocity(Vel3D::zero());
-            molecule.addAtom(atom);
+            molecule.add_atoms(atom);
 
-            simulationBox.addMolecule(molecule);
-            simulationBox.addAtom(atom);
+            simulationBox.add_molecules(molecule);
+            simulationBox.add_atoms(atom);
         }
 
         simulationBox.calculateDegreesOfFreedom();

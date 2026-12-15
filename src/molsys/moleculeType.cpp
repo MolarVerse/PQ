@@ -50,55 +50,6 @@ namespace molsys
         return utilities::getUniqueElements(_atomTypes).size();
     }
 
-    /**************************
-     *                        *
-     * standard adder methods *
-     *                        *
-     **************************/
-
-    /**
-     * @brief adds an atom name to the atomNames vector
-     *
-     * @param atomName
-     */
-    void MoleculeType::addAtomName(const std::string &atomName)
-    {
-        _atomNames.push_back(atomName);
-    }
-
-    /**
-     * @brief adds an external atom type to the externalAtomTypes vector
-     *
-     * @param externalAtomType
-     */
-    void MoleculeType::addExternalAtomType(ExtAtomType externalAtomType)
-    {
-        _externalAtomTypes.push_back(externalAtomType);
-    }
-
-    /**
-     * @brief adds a partial charge to the partialCharges vector
-     *
-     * @param partialCharge
-     */
-    void MoleculeType::addPartialCharge(const Charge &partialCharge)
-    {
-        _partialCharges.push_back(partialCharge);
-    }
-
-    /**
-     * @brief adds an external global VDW type to the externalGlobalVDWTypes
-     * vector
-     *
-     * @param externalGlobalVDWType
-     */
-    void MoleculeType::addExternalGlobalVDWType(
-        ExtVdwType externalGlobalVDWType
-    )
-    {
-        _externalGlobalVDWTypes.push_back(externalGlobalVDWType);
-    }
-
     /**
      * @brief adds an element to the externalToInternalAtomTypes map
      *
@@ -114,29 +65,6 @@ namespace molsys
     }
 
     /**
-     * @brief adds an atom type to the atomTypes vector
-     *
-     * @param atomType
-     */
-    void MoleculeType::addAtomType(AtomType atomType)
-    {
-        _atomTypes.push_back(atomType);
-    }
-
-    /***************************
-     *                         *
-     * standard setter methods *
-     *                         *
-     ***************************/
-
-    /**
-     * @brief sets the name of the molecule
-     *
-     * @param name
-     */
-    void MoleculeType::set_name(const std::string_view &name) { _name = name; }
-
-    /**
      * @brief sets the number of atoms in the molecule
      *
      * @param numberOfAtoms
@@ -145,13 +73,6 @@ namespace molsys
     {
         _numberOfAtoms = numberOfAtoms;
     }
-
-    /**
-     * @brief sets the charge of the molecule
-     *
-     * @param charge
-     */
-    void MoleculeType::setCharge(int charge) { _charge = charge; }
 
     /**
      * @brief sets the QM reference energy of the molecule type
@@ -183,24 +104,6 @@ namespace molsys
     }
 
     /**
-     * @brief sets the partial charges of the molecule
-     *
-     * @param partialCharges
-     */
-    void MoleculeType::setPartialCharges(
-        const std::vector<Charge> &partialCharges
-    )
-    {
-        _partialCharges = partialCharges;
-    }
-
-    /***************************
-     *                         *
-     * standard getter methods *
-     *                         *
-     ***************************/
-
-    /**
      * @brief get the number of atoms in the molecule
      *
      * @return size_t
@@ -216,30 +119,6 @@ namespace molsys
     }
 
     /**
-     * @brief get the external atom type of an atom
-     *
-     * @param index
-     * @return ExtAtomType
-     */
-    ExtAtomType MoleculeType::getExternalAtomType(
-        MolecularAtomIndex index
-    ) const
-    {
-        return _externalAtomTypes[index.get()];
-    }
-
-    /**
-     * @brief get the atom type of an atom
-     *
-     * @param index
-     * @return AtomType
-     */
-    AtomType MoleculeType::get_atomType(MolecularAtomIndex index) const
-    {
-        return _atomTypes[index.get()];
-    }
-
-    /**
      * @brief get the internal atom type of an atom
      *
      * @param type
@@ -249,13 +128,6 @@ namespace molsys
     {
         return _externalToInternalAtomTypes.at(type);
     }
-
-    /**
-     * @brief get the charge of the molecule
-     *
-     * @return int
-     */
-    int MoleculeType::getCharge() const { return _charge; }
 
     /**
      * @brief get the QM reference energy of the molecule type
@@ -276,87 +148,6 @@ namespace molsys
     bool MoleculeType::hasQMReferenceEnergy() const
     {
         return _qmReferenceEnergy.has_value();
-    }
-
-    /**
-     * @brief get the partial charge of an atom
-     *
-     * @param index
-     * @return const Charge&
-     */
-    const Charge &MoleculeType::getPartialCharge(MolecularAtomIndex index) const
-    {
-        return _partialCharges[index.get()];
-    }
-
-    /**
-     * @brief get the name of the molecule
-     *
-     * @return const std::string&
-     */
-    const std::string &MoleculeType::getName() const { return _name; }
-
-    /**
-     * @brief get the name of an atom
-     *
-     * @param index
-     * @return const std::string&
-     */
-    const std::string &MoleculeType::getAtomName(MolecularAtomIndex index) const
-    {
-        return _atomNames[index.get()];
-    }
-
-    /**
-     * @brief get the atom names of the molecule
-     *
-     * @return const std::vector<std::string>&
-     */
-    const std::vector<std::string> &MoleculeType::getAtomNames() const
-    {
-        return _atomNames;
-    }
-
-    /**
-     * @brief get the external atom types of the molecule
-     *
-     * @return const std::vector<ExtAtomType>&
-     */
-    const std::vector<ExtAtomType> &MoleculeType::getExternalAtomTypes() const
-    {
-        return _externalAtomTypes;
-    }
-
-    /**
-     * @brief get the external global VDW types of the molecule
-     *
-     * @return const std::vector<ExtVdwType>&
-     */
-    const std::vector<ExtVdwType> &MoleculeType::getExternalGlobalVDWTypes(
-    ) const
-    {
-        return _externalGlobalVDWTypes;
-    }
-
-    /**
-     * @brief get the partial charges of the molecule
-     *
-     * @return const std::vector<Charge>&
-     */
-    const std::vector<Charge> &MoleculeType::getPartialCharges() const
-    {
-        return _partialCharges;
-    }
-
-    /**
-     * @brief get the external to internal atom types of the molecule
-     *
-     * @return std::map<ExtAtomType, AtomType>
-     */
-    const std::map<ExtAtomType, AtomType> &MoleculeType::
-        getExternalToInternalAtomTypes() const
-    {
-        return _externalToInternalAtomTypes;
     }
 
 }   // namespace molsys

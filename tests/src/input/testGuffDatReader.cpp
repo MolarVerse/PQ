@@ -712,36 +712,36 @@ TEST_F(TestGuffDatReader, checkNecessaryGuffPairs)
     atom2->set_atomType(AtomType{1});
     atom1->set_externalAtomType(ExtAtomType{1});
     atom1->set_externalAtomType(ExtAtomType{4});
-    molecule1.addAtom(atom1);
-    molecule1.addAtom(atom2);
+    molecule1.add_atoms(atom1);
+    molecule1.add_atoms(atom2);
 
-    moleculeType1.addAtomType(AtomType{0});
-    moleculeType1.addAtomType(AtomType{1});
-    moleculeType1.addExternalAtomType(ExtAtomType{1});
-    moleculeType1.addExternalAtomType(ExtAtomType{4});
+    moleculeType1.add_atomTypes(AtomType{0});
+    moleculeType1.add_atomTypes(AtomType{1});
+    moleculeType1.add_externalAtomTypes(ExtAtomType{1});
+    moleculeType1.add_externalAtomTypes(ExtAtomType{4});
     moleculeType1.setNumberOfAtoms(2);
 
     atom3->set_atomType(AtomType{0});
     atom3->set_externalAtomType(ExtAtomType{2});
-    molecule2.addAtom(atom3);
+    molecule2.add_atoms(atom3);
 
-    moleculeType2.addAtomType(AtomType{0});
-    moleculeType2.addExternalAtomType(ExtAtomType{2});
+    moleculeType2.add_atomTypes(AtomType{0});
+    moleculeType2.add_externalAtomTypes(ExtAtomType{2});
     moleculeType2.setNumberOfAtoms(1);
 
-    moleculeType3.addAtomType(AtomType{0});
-    moleculeType3.addAtomType(AtomType{1});
-    moleculeType3.addAtomType(AtomType{1});
-    moleculeType3.addExternalAtomType(ExtAtomType{1});
-    moleculeType3.addExternalAtomType(ExtAtomType{2});
-    moleculeType3.addExternalAtomType(ExtAtomType{2});
+    moleculeType3.add_atomTypes(AtomType{0});
+    moleculeType3.add_atomTypes(AtomType{1});
+    moleculeType3.add_atomTypes(AtomType{1});
+    moleculeType3.add_externalAtomTypes(ExtAtomType{1});
+    moleculeType3.add_externalAtomTypes(ExtAtomType{2});
+    moleculeType3.add_externalAtomTypes(ExtAtomType{2});
     moleculeType3.setNumberOfAtoms(3);
 
-    engine.get_simulationBox().addMolecule(molecule1);
-    engine.get_simulationBox().addMolecule(molecule2);
-    engine.get_simulationBox().addMoleculeType(moleculeType1);
-    engine.get_simulationBox().addMoleculeType(moleculeType2);
-    engine.get_simulationBox().addMoleculeType(moleculeType3);
+    engine.get_simulationBox().add_molecules(molecule1);
+    engine.get_simulationBox().add_molecules(molecule2);
+    engine.get_simulationBox().add_moleculeTypes(moleculeType1);
+    engine.get_simulationBox().add_moleculeTypes(moleculeType2);
+    engine.get_simulationBox().add_moleculeTypes(moleculeType3);
 
     input::guffdat::GuffDatReader guffDatReader(
         _settings.fileSettings.get_guffDatFile()

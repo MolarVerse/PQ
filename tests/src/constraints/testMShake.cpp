@@ -124,11 +124,11 @@ TEST(TestMShake, applyMShakeThreeAtomMolecule)
     atom2->set_velocity(Vel::zero());
     atom3->set_velocity(Vel::zero());
 
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
-    molecule.addAtom(atom3);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
+    molecule.add_atoms(atom3);
 
-    simBox.addMolecule(molecule);
+    simBox.add_molecules(molecule);
 
     const auto maxIter   = 100;
     const auto tolerance = 1.0e-5;
@@ -209,11 +209,11 @@ TEST(TestMShake, applyMRattleRemovesBondVelocities)
         atom->initMass();
         atom->set_position(pos[i]);
         atom->set_velocity(vel[i]);
-        molecule.addAtom(atom);
+        molecule.add_atoms(atom);
         atoms.push_back(atom);
     }
 
-    simBox.addMolecule(molecule);
+    simBox.add_molecules(molecule);
 
     Momentum3D momentumBefore = Momentum::zero();
     for (const auto &atom : atoms)
@@ -317,10 +317,10 @@ TEST(TestMShake, applyMShakeThrowsWhenIterationLimitTooSmall)
     atom1->set_velocity(Vel::zero());
     atom2->set_velocity(Vel::zero());
     atom3->set_velocity(Vel::zero());
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
-    molecule.addAtom(atom3);
-    simBox.addMolecule(molecule);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
+    molecule.add_atoms(atom3);
+    simBox.add_molecules(molecule);
 
     const auto maxIter   = 1;
     const auto tolerance = -1.0;
@@ -368,7 +368,7 @@ TEST(TestMShake, countsMShakeMoleculesSeparatelyFromBonds)
     {
         auto molecule = molsys::Molecule();
         molecule.set_moltype(type);
-        simBox.addMolecule(molecule);
+        simBox.add_molecules(molecule);
     }
 
     EXPECT_EQ(mShake.calcNumberOfMShakeMolecules(simBox), 2);

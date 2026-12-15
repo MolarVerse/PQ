@@ -72,8 +72,8 @@ inline void TestIntegrator::SetUp()
     atom1->set_mass(1.0 * g_per_mol);
     atom2->set_mass(2.0 * g_per_mol);
 
-    _molecule1->addAtom(atom1);
-    _molecule1->addAtom(atom2);
+    _molecule1->add_atoms(atom1);
+    _molecule1->add_atoms(atom2);
 
     _box = std::make_unique<molsys::SimulationBox>();
 
@@ -82,9 +82,9 @@ inline void TestIntegrator::SetUp()
     };
     _box->setBox(orthoBox, false);
 
-    _box->addMolecule(*_molecule1);
-    _box->addAtom(atom1);
-    _box->addAtom(atom2);
+    _box->add_molecules(*_molecule1);
+    _box->add_atoms(atom1);
+    _box->add_atoms(atom2);
 }
 
 #endif   // TESTS__INCLUDE__INTEGRATOR__TEST_INTEGRATOR_HPP

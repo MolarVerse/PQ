@@ -170,8 +170,8 @@ namespace input::restartFile
 
         setAtomPropertyVectors(lineElements, atom);
 
-        simulationBox.addAtom(atom);
-        molecule.addAtom(atom);
+        simulationBox.add_atoms(atom);
+        molecule.add_atoms(atom);
     }
 
     /**
@@ -197,10 +197,10 @@ namespace input::restartFile
 
         setAtomPropertyVectors(lineElements, atom);
 
-        molecule->addAtom(atom);
+        molecule->add_atoms(atom);
 
-        simulationBox.addAtom(atom);
-        simulationBox.addMolecule(*molecule);
+        simulationBox.add_atoms(atom);
+        simulationBox.add_molecules(*molecule);
     }
 
     /**
@@ -262,8 +262,8 @@ namespace input::restartFile
         auto molecule =
             std::make_unique<molsys::Molecule>(moleculeType->get_moltype());
 
-        molecule->set_name(moleculeType->getName());
-        molecule->set_charge(moleculeType->getCharge());
+        molecule->set_name(moleculeType->get_name());
+        molecule->set_charge(moleculeType->get_charge());
 
         size_t atomCounter = 0;
 
@@ -311,7 +311,7 @@ namespace input::restartFile
             ++lineNumber;
         }
 
-        simulationBox.addMolecule(*molecule);
+        simulationBox.add_molecules(*molecule);
     }
 
     /**

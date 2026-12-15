@@ -127,7 +127,7 @@ inline molsys::Atom *TestCV::_addAtom(
         linalg::Vec3D{position[0], position[1], position[2]} * angstrom
     );
     atom->set_force(Force3D::zero());
-    _simulationBox.addAtom(atom);
+    _simulationBox.add_atoms(atom);
 
     return atom.get();
 }

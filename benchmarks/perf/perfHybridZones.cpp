@@ -76,7 +76,7 @@ namespace
             atom->set_name(names.at(i));
             atom->initMass();
             atom->set_position((origin + offset.at(i)) * angstrom);
-            water.addAtom(atom);
+            water.add_atoms(atom);
         }
 
         return water;
@@ -88,8 +88,9 @@ namespace
     )
     {
         const auto water = makeWater(origin);
-        for (const auto &atom : water.get_atoms()) simulationBox.addAtom(atom);
-        simulationBox.addMolecule(water);
+        for (const auto &atom : water.get_atoms())
+            simulationBox.add_atoms(atom);
+        simulationBox.add_molecules(water);
     }
 }   // namespace
 

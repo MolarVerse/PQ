@@ -69,14 +69,14 @@ inline void TestDistanceConstraint::SetUp()
     _atom1->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
     _atom2->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
 
-    _atom1->set_forceToZero();
-    _atom2->set_forceToZero();
+    _atom1->set_force(Force3D::zero());
+    _atom2->set_force(Force3D::zero());
 
-    molecule1.addAtom(_atom1);
-    molecule1.addAtom(_atom2);
+    molecule1.add_atoms(_atom1);
+    molecule1.add_atoms(_atom2);
 
     _box = std::make_unique<molsys::SimulationBox>();
-    _box->addMolecule(molecule1);
+    _box->add_molecules(molecule1);
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}

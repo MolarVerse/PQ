@@ -407,9 +407,9 @@ TEST_F(TestSetup, setupMolecularManostatsWarnForAtomicVirial)
     {
         auto atom = std::make_shared<molsys::Atom>();
         atom->set_mass(1.0 * g_per_mol);
-        molecule.addAtom(atom);
+        molecule.add_atoms(atom);
     }
-    _mdEngine->get_simulationBox().addMolecule(molecule);
+    _mdEngine->get_simulationBox().add_molecules(molecule);
     _settings->manostatSettings.set_virialByUser(VirialType::ATOMIC);
     _settings->manostatSettings.set_isotropyByUser(Isotropy::ISOTROPIC);
     _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);

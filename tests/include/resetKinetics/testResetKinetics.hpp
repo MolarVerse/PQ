@@ -63,8 +63,8 @@
 //         atom2->set_velocity(linalg::Vec3D(1.0, 2.0, 3.0));
 //         atom1->set_mass(1.0);
 //         atom2->set_mass(1.0);
-//         molecule1.addAtom(atom1);
-//         molecule1.addAtom(atom2);
+//         molecule1.add_atoms(atom1);
+//         molecule1.add_atoms(atom2);
 
 //         auto molecule2 = molsys::Molecule();
 
@@ -73,13 +73,13 @@
 //         molecule2.setNumberOfAtoms(1);
 //         atom3->set_velocity(linalg::Vec3D(1.0, 1.0, 1.0));
 //         atom3->set_mass(1.0);
-//         molecule2.addAtom(atom3);
+//         molecule2.add_atoms(atom3);
 
-//         _simulationBox->addMolecule(molecule1);
-//         _simulationBox->addMolecule(molecule2);
-//         _simulationBox->addAtom(atom1);
-//         _simulationBox->addAtom(atom2);
-//         _simulationBox->addAtom(atom3);
+//         _simulationBox->add_molecules(molecule1);
+//         _simulationBox->add_molecules(molecule2);
+//         _simulationBox->add_atoms(atom1);
+//         _simulationBox->add_atoms(atom2);
+//         _simulationBox->add_atoms(atom3);
 //         _simulationBox->setTotalMass(3.0);
 //     }
 

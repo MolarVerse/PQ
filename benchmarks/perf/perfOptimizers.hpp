@@ -67,7 +67,7 @@ namespace benchOptimizers
                 linalg::Vec3D{0.5 + phase, -0.25 * phase, 0.1 - phase} *
                 kcal_per_mol / angstrom
             );
-            box.addAtom(atom);
+            box.add_atoms(atom);
         }
 
         return box;

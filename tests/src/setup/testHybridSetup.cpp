@@ -52,10 +52,10 @@ namespace
 
         molsys::Molecule molecule;
         molecule.set_moltype(molType);
-        molecule.addAtom(atom);
+        molecule.add_atoms(atom);
 
-        engine.get_simulationBox().addAtom(atom);
-        engine.get_simulationBox().addMolecule(molecule);
+        engine.get_simulationBox().add_atoms(atom);
+        engine.get_simulationBox().add_molecules(molecule);
     }
 
     void configureValidHybridSettings(
@@ -240,7 +240,7 @@ TEST_F(TestSetup, hybridSetupValidatesZoneRadii)
 
 TEST_F(TestSetup, hybridSetupRejectsMmChargesForMoltypeZero)
 {
-    _engine->get_simulationBox().addMoleculeType(
+    _engine->get_simulationBox().add_moleculeTypes(
         molsys::MoleculeType(MolType{0})
     );
     _settings->hybridSettings.set_useQMChargesByUser(false);
@@ -262,14 +262,14 @@ TEST_F(TestSetup, hybridSetupRejectsMmChargesForMoltypeZero)
 TEST_F(TestSetup, hybridSetupRejectsMoltypeZeroWithReferenceEnergies)
 {
     auto &simBox = _engine->get_simulationBox();
-    simBox.addMoleculeType(molsys::MoleculeType(MolType{0}));
+    simBox.add_moleculeTypes(molsys::MoleculeType(MolType{0}));
     setup::HybridSetup setup{*_engine};
 
     EXPECT_NO_THROW(setup.validateQMReferenceEnergies());
 
     auto water = molsys::MoleculeType(MolType{1});
     water.setQMReferenceEnergy(-10.0 * kcal_per_mol);
-    simBox.addMoleculeType(water);
+    simBox.add_moleculeTypes(water);
 
     EXPECT_THROW_MSG(
         setup.validateQMReferenceEnergies(),

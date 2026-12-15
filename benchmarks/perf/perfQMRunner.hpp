@@ -192,8 +192,8 @@ namespace benchQMRunner
                     (i == 0) ? -0.82 * elementary_charge
                              : 0.41 * elementary_charge
                 );
-                molecule.addAtom(atom);
-                simulationBox.addAtom(atom);
+                molecule.add_atoms(atom);
+                simulationBox.add_atoms(atom);
             }
 
             // the QM region is active, everything else is a point charge
@@ -207,7 +207,7 @@ namespace benchQMRunner
                 molecule.set_hybridZone(molsys::HybridZone::CORE);
             }
 
-            simulationBox.addMolecule(molecule);
+            simulationBox.add_molecules(molecule);
         }
     }
 

@@ -75,10 +75,10 @@ TEST(testHybridConfigurator, calculateInnerRegionCenterAndShiftAtoms)
     atom4.set_name("Zr");
     atom4.initMass();
 
-    simBox.addAtom(std::make_shared<molsys::Atom>(atom1));
-    simBox.addAtom(std::make_shared<molsys::Atom>(atom2));
-    simBox.addAtom(std::make_shared<molsys::Atom>(atom3));
-    simBox.addAtom(std::make_shared<molsys::Atom>(atom4));
+    simBox.add_atoms(std::make_shared<molsys::Atom>(atom1));
+    simBox.add_atoms(std::make_shared<molsys::Atom>(atom2));
+    simBox.add_atoms(std::make_shared<molsys::Atom>(atom3));
+    simBox.add_atoms(std::make_shared<molsys::Atom>(atom4));
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -188,9 +188,9 @@ TEST(testHybridConfigurator, assignHybridZones)
 
     // mol1 com: (4.22, 3.58, 2.22), r ≈ 5.96 < 6.0 (inside core)
     auto mol1 = molsys::Molecule();
-    mol1.addAtom(atom1);
-    mol1.addAtom(atom2);
-    simBox.addMolecule(mol1);
+    mol1.add_atoms(atom1);
+    mol1.add_atoms(atom2);
+    simBox.add_molecules(mol1);
 
     auto atom3 = std::make_shared<molsys::Atom>();
     atom3->set_position(linalg::Vec3D{6.5, 5.0, 3.5} * angstrom);
@@ -198,8 +198,8 @@ TEST(testHybridConfigurator, assignHybridZones)
     atom3->initMass();
 
     auto mol2 = molsys::Molecule();
-    mol2.addAtom(atom3);
-    simBox.addMolecule(mol2);
+    mol2.add_atoms(atom3);
+    simBox.add_molecules(mol2);
 
     auto atom4 = std::make_shared<molsys::Atom>();
     atom4->set_position(linalg::Vec3D{0.0, 0.0, 12.0} * angstrom);
@@ -207,8 +207,8 @@ TEST(testHybridConfigurator, assignHybridZones)
     atom4->initMass();
 
     auto mol3 = molsys::Molecule();
-    mol3.addAtom(atom4);
-    simBox.addMolecule(mol3);
+    mol3.add_atoms(atom4);
+    simBox.add_molecules(mol3);
 
     auto atom5 = std::make_shared<molsys::Atom>();
     atom5->set_position(linalg::Vec3D{0.0, 19.0, 0.0} * angstrom);
@@ -216,8 +216,8 @@ TEST(testHybridConfigurator, assignHybridZones)
     atom5->initMass();
 
     auto mol4 = molsys::Molecule();
-    mol4.addAtom(atom5);
-    simBox.addMolecule(mol4);
+    mol4.add_atoms(atom5);
+    simBox.add_molecules(mol4);
 
     auto atom6 = std::make_shared<molsys::Atom>();
     atom6->set_position(linalg::Vec3D{19.0, 0.001, 0.0} * angstrom);
@@ -225,8 +225,8 @@ TEST(testHybridConfigurator, assignHybridZones)
     atom6->initMass();
 
     auto mol5 = molsys::Molecule();
-    mol5.addAtom(atom6);
-    simBox.addMolecule(mol5);
+    mol5.add_atoms(atom6);
+    simBox.add_molecules(mol5);
 
     hybridConfigurator.assignHybridZones(simBox);
 
@@ -266,8 +266,8 @@ TEST(testHybridConfigurator, assignHybridZonesCoreZero)
     atom->initMass();
 
     auto molecule = molsys::Molecule();
-    molecule.addAtom(atom);
-    simBox.addMolecule(molecule);
+    molecule.add_atoms(atom);
+    simBox.add_molecules(molecule);
 
     hybridConfigurator.assignHybridZones(simBox);
 
@@ -303,17 +303,17 @@ TEST(testHybridConfigurator, forcedZonesOverrideDistanceAssignment)
         atom->set_mass(1.0 * g_per_mol);
 
         auto molecule = molsys::Molecule();
-        molecule.addAtom(atom);
+        molecule.add_atoms(atom);
         return molecule;
     };
 
     auto forcedCore = makeMolecule({20.0, 0.0, 0.0});
     forcedCore.set_isForcedCore(true);
-    simBox.addMolecule(forcedCore);
+    simBox.add_molecules(forcedCore);
 
     auto forcedLayer = makeMolecule({20.0, 0.0, 0.0});
     forcedLayer.set_isForcedLayer(true);
-    simBox.addMolecule(forcedLayer);
+    simBox.add_molecules(forcedLayer);
 
     hybridConfigurator.assignHybridZones(simBox);
 
@@ -332,40 +332,40 @@ TEST(testHybridConfigurator, activateDeactivateMolecules)
 
     auto atom1 = std::make_shared<molsys::Atom>();
     auto mol1  = molsys::Molecule();
-    mol1.addAtom(atom1);
+    mol1.add_atoms(atom1);
     mol1.set_hybridZone(CORE);
 
     auto atom2 = std::make_shared<molsys::Atom>();
     auto mol2  = molsys::Molecule();
-    mol2.addAtom(atom2);
+    mol2.add_atoms(atom2);
     mol2.set_hybridZone(LAYER);
 
     auto atom3 = std::make_shared<molsys::Atom>();
     auto mol3  = molsys::Molecule();
-    mol3.addAtom(atom3);
+    mol3.add_atoms(atom3);
     mol3.set_hybridZone(SMOOTHING);
 
     auto atom4 = std::make_shared<molsys::Atom>();
     auto mol4  = molsys::Molecule();
-    mol4.addAtom(atom4);
+    mol4.add_atoms(atom4);
     mol4.set_hybridZone(SMOOTHING);
 
     auto atom5 = std::make_shared<molsys::Atom>();
     auto mol5  = molsys::Molecule();
-    mol5.addAtom(atom5);
+    mol5.add_atoms(atom5);
     mol5.set_hybridZone(POINT_CHARGE);
 
     auto atom6 = std::make_shared<molsys::Atom>();
     auto mol6  = molsys::Molecule();
-    mol6.addAtom(atom6);
+    mol6.add_atoms(atom6);
     mol6.set_hybridZone(OUTER);
 
-    simBox.addMolecule(mol1);
-    simBox.addMolecule(mol2);
-    simBox.addMolecule(mol3);
-    simBox.addMolecule(mol4);
-    simBox.addMolecule(mol5);
-    simBox.addMolecule(mol6);
+    simBox.add_molecules(mol1);
+    simBox.add_molecules(mol2);
+    simBox.add_molecules(mol3);
+    simBox.add_molecules(mol4);
+    simBox.add_molecules(mol5);
+    simBox.add_molecules(mol6);
 
     configurator::HybridConfigurator::activateMolecules(simBox);
 
@@ -445,9 +445,9 @@ TEST(testHybridConfigurator, calculateSmoothingFactors)
     atom1->initMass();
 
     auto mol1 = molsys::Molecule();
-    mol1.addAtom(atom1);
+    mol1.add_atoms(atom1);
     mol1.set_hybridZone(SMOOTHING);
-    simBox.addMolecule(mol1);
+    simBox.add_molecules(mol1);
 
     auto atom2 = std::make_shared<molsys::Atom>();
     atom2->set_position(linalg::Vec3D{11.0, 0.0, 0.0} * angstrom);
@@ -455,9 +455,9 @@ TEST(testHybridConfigurator, calculateSmoothingFactors)
     atom2->initMass();
 
     auto mol2 = molsys::Molecule();
-    mol2.addAtom(atom2);
+    mol2.add_atoms(atom2);
     mol2.set_hybridZone(SMOOTHING);
-    simBox.addMolecule(mol2);
+    simBox.add_molecules(mol2);
 
     auto atom3 = std::make_shared<molsys::Atom>();
     atom3->set_position(linalg::Vec3D{12.0, 0.0, 0.0} * angstrom);
@@ -465,9 +465,9 @@ TEST(testHybridConfigurator, calculateSmoothingFactors)
     atom3->initMass();
 
     auto mol3 = molsys::Molecule();
-    mol3.addAtom(atom3);
+    mol3.add_atoms(atom3);
     mol3.set_hybridZone(SMOOTHING);
-    simBox.addMolecule(mol3);
+    simBox.add_molecules(mol3);
 
     auto atom4 = std::make_shared<molsys::Atom>();
     atom4->set_position(linalg::Vec3D{11.73, 0.0, 0.0} * angstrom);
@@ -475,9 +475,9 @@ TEST(testHybridConfigurator, calculateSmoothingFactors)
     atom4->initMass();
 
     auto mol4 = molsys::Molecule();
-    mol4.addAtom(atom4);
+    mol4.add_atoms(atom4);
     mol4.set_hybridZone(SMOOTHING);
-    simBox.addMolecule(mol4);
+    simBox.add_molecules(mol4);
 
     hybridConfigurator.calculateSmoothingFactors(simBox);
 
@@ -516,9 +516,9 @@ TEST(testHybridConfigurator, calculateSmoothingFactors)
     atom5->initMass();
 
     auto mol5 = molsys::Molecule();
-    mol5.addAtom(atom5);
+    mol5.add_atoms(atom5);
     mol5.set_hybridZone(SMOOTHING);
-    simBox.addMolecule(mol5);
+    simBox.add_molecules(mol5);
 
     EXPECT_THROW_MSG(
         hybridConfigurator.calculateSmoothingFactors(simBox),
@@ -546,10 +546,10 @@ TEST(testHybridConfigurator, restorePositionsRefreshesMoleculeCenters)
             auto atom = std::make_shared<molsys::Atom>();
             atom->set_position(linalg::Vec3D{x, 0.0, 0.0} * angstrom);
             atom->set_mass(1.0 * g_per_mol);
-            box.addAtom(atom);
-            molecule.addAtom(atom);
+            box.add_atoms(atom);
+            molecule.add_atoms(atom);
         }
-        box.addMolecule(molecule);
+        box.add_molecules(molecule);
     }
     HybridSettings hybridSettings;
     hybridSettings.set_innerRegionCenterByUser({GlobalAtomIndex{0}});

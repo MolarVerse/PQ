@@ -65,69 +65,42 @@ namespace molsys
 
         [[nodiscard]] size_t getNumberOfAtomTypes() const;
 
-        /**************************
-         * standard adder methods *
-         **************************/
-
-        void addAtomName(const std::string &atomName);
-        void addExternalAtomType(ExtAtomType externalAtomType);
-        void addPartialCharge(const Charge &partialCharge);
-        void addExternalGlobalVDWType(ExtVdwType externalGlobalVDWType);
-
-        void addExternalToInternalAtomTypeElement(ExtAtomType, AtomType);
-        void addAtomType(AtomType atomType);
-
-        /***************************
-         * standard setter methods *
-         ***************************/
-
-        void set_name(const std::string_view &name);
-
         void setNumberOfAtoms(size_t numberOfAtoms);
 
-        void setCharge(int charge);
         void setQMReferenceEnergy(const EnergyPerMol &qmReferenceEnergy);
         void set_partialCharge(
             MolecularAtomIndex index,
             const Charge      &partialCharge
         );
-        void setPartialCharges(const std::vector<Charge> &partialCharges);
+
+        void addExternalToInternalAtomTypeElement(ExtAtomType, AtomType);
+
+        [[nodiscard]] size_t   getNumberOfAtoms() const;
+        [[nodiscard]] AtomType getInternalAtomType(ExtAtomType type) const;
+
+        [[nodiscard]] EnergyPerMol getQMReferenceEnergy() const;
+        [[nodiscard]] bool         hasQMReferenceEnergy() const;
 
         CONST_GETTER_SETTER(_moltype);
 
-        /***************************
-         * standard getter methods *
-         ***************************/
+        CONST_GETTER(_atomNames);
+        CONST_GETTER(_externalAtomTypes);
+        CONST_GETTER(_externalGlobalVDWTypes);
+        CONST_GETTER_SETTER(_partialCharges);
+        CONST_GETTER(_externalToInternalAtomTypes);
+        CONST_GETTER_SETTER(_charge);
+        CONST_GETTER_SETTER(_name);
 
-        [[nodiscard]] size_t      getNumberOfAtoms() const;
-        [[nodiscard]] ExtAtomType getExternalAtomType(
-            MolecularAtomIndex index
-        ) const;
-        [[nodiscard]] AtomType get_atomType(MolecularAtomIndex index) const;
-        [[nodiscard]] AtomType getInternalAtomType(ExtAtomType type) const;
+        CONST_GETTER_INDEX(_externalAtomTypes, MolecularAtomIndex);
+        CONST_GETTER_INDEX(_atomTypes, MolecularAtomIndex);
+        CONST_GETTER_INDEX(_partialCharges, MolecularAtomIndex);
+        CONST_GETTER_INDEX(_atomNames, MolecularAtomIndex);
 
-        [[nodiscard]] int           getCharge() const;
-        [[nodiscard]] EnergyPerMol  getQMReferenceEnergy() const;
-        [[nodiscard]] bool          hasQMReferenceEnergy() const;
-        [[nodiscard]] const Charge &getPartialCharge(
-            MolecularAtomIndex index
-        ) const;
-
-        [[nodiscard]] const std::string &getName() const;
-        [[nodiscard]] const std::string &getAtomName(
-            MolecularAtomIndex index
-        ) const;
-
-        [[nodiscard]] const std::vector<std::string> &getAtomNames() const;
-        [[nodiscard]]
-        const std::vector<ExtAtomType> &getExternalAtomTypes() const;
-        [[nodiscard]]
-        const std::vector<ExtVdwType> &getExternalGlobalVDWTypes() const;
-        [[nodiscard]] const std::vector<Charge> &getPartialCharges() const;
-
-        [[nodiscard]]
-        const std::map<ExtAtomType, AtomType> &getExternalToInternalAtomTypes(
-        ) const;
+        ADDER(_atomNames);
+        ADDER(_externalAtomTypes);
+        ADDER(_partialCharges);
+        ADDER(_externalGlobalVDWTypes);
+        ADDER(_atomTypes);
     };
 
 }   // namespace molsys

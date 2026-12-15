@@ -124,9 +124,9 @@ inline void TestConstraints::SetUp()
     atom2->set_mass(1.0 * g_per_mol);
     atom3->set_mass(1.0 * g_per_mol);
 
-    molecule1.addAtom(atom1);
-    molecule1.addAtom(atom2);
-    molecule1.addAtom(atom3);
+    molecule1.add_atoms(atom1);
+    molecule1.add_atoms(atom2);
+    molecule1.add_atoms(atom3);
 
     auto molecule2 = molsys::Molecule();
 
@@ -140,12 +140,12 @@ inline void TestConstraints::SetUp()
     atom4->set_mass(1.0 * g_per_mol);
     atom5->set_mass(1.0 * g_per_mol);
 
-    molecule2.addAtom(atom4);
-    molecule2.addAtom(atom5);
+    molecule2.add_atoms(atom4);
+    molecule2.add_atoms(atom5);
 
     _box = std::make_unique<molsys::SimulationBox>();
-    _box->addMolecule(molecule1);
-    _box->addMolecule(molecule2);
+    _box->add_molecules(molecule1);
+    _box->add_molecules(molecule2);
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -197,13 +197,13 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::_makeDimerBox()
     atom1->set_mass(1.0 * g_per_mol);
     atom2->set_mass(3.0 * g_per_mol);
 
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
 
     auto simulationBox = std::make_unique<molsys::SimulationBox>();
-    simulationBox->addMolecule(molecule);
-    simulationBox->addAtom(atom1);
-    simulationBox->addAtom(atom2);
+    simulationBox->add_molecules(molecule);
+    simulationBox->add_atoms(atom1);
+    simulationBox->add_atoms(atom2);
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -234,16 +234,16 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::
         atom->set_velocity(Vel3D::zero());
         atom->set_force(Force3D::zero());
         atom->set_mass(masses[index] * g_per_mol);
-        molecule.addAtom(atom);
+        molecule.add_atoms(atom);
         atoms.push_back(atom);
     }
 
     auto simulationBox = std::make_unique<molsys::SimulationBox>();
-    simulationBox->addMolecule(molecule);
+    simulationBox->add_molecules(molecule);
 
     for (const auto &atom : atoms)
     {
-        simulationBox->addAtom(atom);
+        simulationBox->add_atoms(atom);
     }
 
     simulationBox->setBox(

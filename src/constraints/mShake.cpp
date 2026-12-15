@@ -359,10 +359,10 @@ namespace constraints
                         posUnconstrained[i] -= posAdjustment / mass_i;
                         posUnconstrained[j] += posAdjustment / mass_j;
 
-                        atoms[i]->addVelocity(
+                        atoms[i]->add_velocity(
                             -posAdjustment / (mass_i * timeStep)
                         );
-                        atoms[j]->addVelocity(
+                        atoms[j]->add_velocity(
                             posAdjustment / (mass_j * timeStep)
                         );
 
@@ -499,8 +499,8 @@ namespace constraints
 
                     const auto velAdjustment = velConstraint * bonds[index_ij];
 
-                    atoms[i]->addVelocity(velAdjustment / mass_i);
-                    atoms[j]->addVelocity(-velAdjustment / mass_j);
+                    atoms[i]->add_velocity(velAdjustment / mass_i);
+                    atoms[j]->add_velocity(-velAdjustment / mass_j);
 
                     ++index_ij;
                 }

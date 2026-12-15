@@ -117,9 +117,9 @@ namespace waterModel
             const auto forceOH2   = fOH2 * dOH2 / distOH2;
             const auto forceAngle = fAngle * dHH / distHH;
 
-            oxygen->addForce(-forceOH1 - forceOH2);
-            hydrogen1->addForce(forceOH1 - forceAngle);
-            hydrogen2->addForce(forceOH2 + forceAngle);
+            oxygen->add_force(-forceOH1 - forceOH2);
+            hydrogen1->add_force(forceOH1 - forceAngle);
+            hydrogen2->add_force(forceOH2 + forceAngle);
 
             using enum molsys::HybridZone;
             using enum SmoothingMethod;

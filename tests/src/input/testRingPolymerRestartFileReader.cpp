@@ -55,11 +55,11 @@ namespace
         {
             auto atom = std::make_shared<molsys::Atom>();
             atom->set_name(namePrefix);
-            molecule.addAtom(atom);
-            box.addAtom(atom);
+            molecule.add_atoms(atom);
+            box.add_atoms(atom);
         }
 
-        box.addMolecule(molecule);
+        box.add_molecules(molecule);
 
         return box;
     }

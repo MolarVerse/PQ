@@ -81,31 +81,19 @@ namespace molsys
         void updateOldVelocity();
         void updateOldForce();
 
-        /*******************
-         * scaling methods *
-         *******************/
-
         void scaleVelocity(double scaleFactor);
         void scaleVelocity(const linalg::Vec3D &scaleFactor);
         void scaleForce(double scaleFactor);
         void scaleForce(const linalg::Vec3D &scaleFactor);
 
-        /**************************
-         * standard adder methods *
-         **************************/
-
-        void addPosition(const Pos3D &position);
-        void addVelocity(const Vel3D &velocity);
-        void addForce(const Force3D &force);
-        void addForceInner(const Force3D &force);
-        void addForceOuter(const Force3D &force);
-        void addShiftForce(const ShiftForce3D &shiftForce);
-
         void resetQMCharge();
 
-        void set_forceToZero();
-        void set_innerForceToZero();
-        void set_outerForceToZero();
+        ADDER(_position);
+        ADDER(_velocity);
+        ADDER(_force);
+        ADDER(_forceInner);
+        ADDER(_forceOuter);
+        ADDER(_shiftForce);
 
         CONST_GETTER_SETTER(_isActive);
 
@@ -132,25 +120,6 @@ namespace molsys
         CONST_GETTER_SETTER(_forceOuter);
         CONST_GETTER_SETTER(_shiftForce);
     };
-
-    /**
-     * @brief Adds the specified force vector to the current total force acting
-     * on the atom.
-     *
-     * @param force
-     */
-    inline void Atom::addForce(const Force3D &force) { _force += force; }
-
-    /**
-     * @brief Adds the specified shift force vector to the current shift force
-     * acting on the atom.
-     *
-     * @param shiftForce
-     */
-    inline void Atom::addShiftForce(const ShiftForce3D &shiftForce)
-    {
-        _shiftForce += shiftForce;
-    }
 
 }   // namespace molsys
 

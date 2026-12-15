@@ -84,8 +84,8 @@ inline void TestRstFileOutput::SetUp()
     atom1->set_partialCharge(1.0 * elementary_charge);
     atom2->set_partialCharge(-1.0 * elementary_charge);
     molecule1.set_moltype(MolType{1});
-    molecule1.addAtom(atom1);
-    molecule1.addAtom(atom2);
+    molecule1.add_atoms(atom1);
+    molecule1.add_atoms(atom2);
 
     auto molecule2 = molsys::Molecule();
 
@@ -97,10 +97,10 @@ inline void TestRstFileOutput::SetUp()
     atom3->set_name("Ar");
     atom3->set_partialCharge(0.0 * elementary_charge);
     molecule2.set_moltype(MolType{2});
-    molecule2.addAtom(atom3);
+    molecule2.add_atoms(atom3);
 
-    _simulationBox->addMolecule(molecule1);
-    _simulationBox->addMolecule(molecule2);
+    _simulationBox->add_molecules(molecule1);
+    _simulationBox->add_molecules(molecule2);
 }
 
 inline std::string TestRstFileOutput::_expectedMetaDataLine()

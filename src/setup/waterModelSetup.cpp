@@ -105,7 +105,7 @@ namespace setup
             _engine.get_simulationBox().findMoleculeType(waterType.value());
 
         // water atoms have to be in this order for calculation
-        if (water.getAtomNames() != std::vector<std::string>{"O", "H", "H"})
+        if (water.get_atomNames() != std::vector<std::string>{"O", "H", "H"})
         {
             throw exc::MolDescriptorException(
                 "Water molecule type must have exactly 3 atoms in the "

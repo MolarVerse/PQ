@@ -98,8 +98,8 @@ TEST_F(TestBondForceField, calculateEnergyAndForces)
     atom1->set_partialCharge(1.0 * elementary_charge);
     atom2->set_partialCharge(-0.5 * elementary_charge);
 
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
 
     auto bondForceField = ff::BondForceField(
         &molecule,

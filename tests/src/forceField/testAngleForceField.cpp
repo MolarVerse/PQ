@@ -110,9 +110,9 @@ TEST_F(TestAngleForceField, calculateEnergyAndForces)
     atom2->set_partialCharge(-0.5 * elementary_charge);
     atom3->set_partialCharge(-0.5 * elementary_charge);
 
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
-    molecule.addAtom(atom3);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
+    molecule.add_atoms(atom3);
 
     auto angleFF = ff::AngleForceField(
         {&molecule, &molecule, &molecule},
@@ -372,9 +372,9 @@ TEST_F(TestAngleForceField, collinearAngleProducesFiniteForces)
     atom2->set_force(Force3D::zero());
     atom3->set_force(Force3D::zero());
 
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
-    molecule.addAtom(atom3);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
+    molecule.add_atoms(atom3);
 
     auto angleForceField = ff::AngleForceField(
         {&molecule, &molecule, &molecule},

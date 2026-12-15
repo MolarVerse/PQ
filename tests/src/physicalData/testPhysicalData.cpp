@@ -413,10 +413,10 @@ TEST(PhysicalDataKinetics, molecularPressureExcludesInternalMotion)
             atom->set_velocity(
                 sign * linalg::Vec3D{1.0, 2.0, 0.0} * angstrom / s
             );
-            molecule.addAtom(atom);
-            box.addAtom(atom);
+            molecule.add_atoms(atom);
+            box.add_atoms(atom);
         }
-        box.addMolecule(molecule);
+        box.add_molecules(molecule);
         box.calculateTotalMass();
         physicalData::PhysicalData data;
         data.calculateKinetics(box);

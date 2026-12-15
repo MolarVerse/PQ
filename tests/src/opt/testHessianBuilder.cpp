@@ -145,8 +145,8 @@ namespace
         auto atom1 = std::make_shared<molsys::Atom>();
         atom1->set_position(linalg::Vec3D{-4.0, 5.0, -6.0} * angstrom);
 
-        box.addAtom(atom0);
-        box.addAtom(atom1);
+        box.add_atoms(atom0);
+        box.add_atoms(atom1);
 
         return box;
     }

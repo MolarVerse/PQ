@@ -67,7 +67,7 @@ namespace molsys
             molecule.get_atoms().clear();
 
             for (size_t i = 0; i < numberOfAtoms; ++i)
-                molecule.addAtom(this->_atoms[runningIndex++]);
+                molecule.add_atoms(this->_atoms[runningIndex++]);
 
             return runningIndex;
         };
@@ -355,7 +355,7 @@ namespace molsys
     ) const
     {
         auto isMoleculeName = [&moleculeType](const auto& mol)
-        { return mol.getName() == moleculeType; };
+        { return mol.get_name() == moleculeType; };
 
         const auto molecule =
             std::ranges::find_if(_moleculeTypes, isMoleculeName);
@@ -410,8 +410,9 @@ namespace molsys
     std::pair<Molecule*, MolecularAtomIndex> SimulationBox::
         findMoleculeByGlobalAtomIndex(GlobalAtomIndex atomIndex)
     {
-        // TODO: implement clean split between global 0 and 1-based indexing for
-        // atom indices
+        // TODO(97gamjal): https://github.com/MolarVerse/PQ/issues/1519
+        // implement clean split between global 0 and 1-based indexing for atom
+        // indices
         if (_atomIndexOffsets.size() == _molecules.size() + 1 &&
             atomIndex > 0 && atomIndex <= _atomIndexOffsets.back())
         {
@@ -512,7 +513,7 @@ namespace molsys
             const auto molType = std::ranges::find_if(moleculeTypes, predicate);
 
             if (molType != moleculeTypes.end())
-                molecule.setPartialCharges(molType->getPartialCharges());
+                molecule.setPartialCharges(molType->get_partialCharges());
 
             else if (moltype != MolType{0})
             {
@@ -551,8 +552,8 @@ namespace molsys
         {
             extGlobalVdwTypes.insert(
                 extGlobalVdwTypes.end(),
-                molType.getExternalGlobalVDWTypes().begin(),
-                molType.getExternalGlobalVDWTypes().end()
+                molType.get_externalGlobalVDWTypes().begin(),
+                molType.get_externalGlobalVDWTypes().end()
             );
         };
 
@@ -939,9 +940,9 @@ namespace molsys
     {
         auto resetForces = [](const auto& atom)
         {
-            atom->set_forceToZero();
-            atom->set_innerForceToZero();
-            atom->set_outerForceToZero();
+            atom->set_force(Force3D::zero());
+            atom->set_forceInner(Force3D::zero());
+            atom->set_forceOuter(Force3D::zero());
         };
 
         std::ranges::for_each(_atoms, resetForces);
@@ -953,7 +954,8 @@ namespace molsys
      */
     void SimulationBox::resetForces()
     {
-        auto resetForces = [](const auto& atom) { atom->set_forceToZero(); };
+        auto resetForces = [](const auto& atom)
+        { atom->set_force(Force3D::zero()); };
 
         std::ranges::for_each(_atoms, resetForces);
     }
@@ -965,7 +967,7 @@ namespace molsys
     void SimulationBox::resetForcesInner()
     {
         auto resetForces = [](const auto& atom)
-        { atom->set_innerForceToZero(); };
+        { atom->set_forceInner(Force3D::zero()); };
 
         std::ranges::for_each(_atoms, resetForces);
     }
@@ -977,7 +979,7 @@ namespace molsys
     void SimulationBox::resetForcesOuter()
     {
         auto resetForces = [](const auto& atom)
-        { atom->set_outerForceToZero(); };
+        { atom->set_forceOuter(Force3D::zero()); };
 
         std::ranges::for_each(_atoms, resetForces);
     }
@@ -1014,7 +1016,7 @@ namespace molsys
 
         const auto correctionForce = -totalForce / static_cast<double>(nAtoms);
 
-        for (auto& atom : getActiveAtoms()) atom->addForce(correctionForce);
+        for (auto& atom : getActiveAtoms()) atom->add_force(correctionForce);
     }
 
     /**

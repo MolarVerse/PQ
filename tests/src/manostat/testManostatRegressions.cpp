@@ -102,11 +102,11 @@ namespace
             atom->set_mass(1.0 * g_per_mol);
             atom->set_position(linalg::Vec3D{x, 0.0, 0.0} * angstrom);
             atom->set_velocity(linalg::Vec3D{speed, 0.0, 0.0} * angstrom / s);
-            molecule.addAtom(atom);
-            _box.addAtom(atom);
+            molecule.add_atoms(atom);
+            _box.add_atoms(atom);
         }
         molecule.calculateCenterOfMass(*_box.get_box());
-        _box.addMolecule(molecule);
+        _box.add_molecules(molecule);
         _box.calculateTotalMass();
         _box.calculateDensity();
         _box.calculateDegreesOfFreedom();

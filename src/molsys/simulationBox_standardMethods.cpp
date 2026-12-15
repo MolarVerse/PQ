@@ -42,42 +42,6 @@ namespace molsys
     {
     }
 
-    /************************
-     *                      *
-     * standard add methods *
-     *                      *
-     ************************/
-
-    /**
-     * @brief Add an atom to the simulation box
-     *
-     * @param atom
-     */
-    void SimulationBox::addAtom(const std::shared_ptr<Atom> &atom)
-    {
-        _atoms.push_back(atom);
-    }
-
-    /**
-     * @brief Add a molecule to the simulation box
-     *
-     * @param molecule
-     */
-    void SimulationBox::addMolecule(const Molecule &molecule)
-    {
-        _molecules.push_back(molecule);
-    }
-
-    /**
-     * @brief Add a molecule type to the simulation box
-     *
-     * @param molecule
-     */
-    void SimulationBox::addMoleculeType(const MoleculeType &molecule)
-    {
-        _moleculeTypes.push_back(molecule);
-    }
-
     /***************************
      *                         *
      * standard getter methods *

@@ -605,10 +605,10 @@ namespace
 
             atom->set_mass(12.0 * g_per_mol);
             atom->set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
-            molecule.addAtom(atom);
+            molecule.add_atoms(atom);
 
-            box->addMolecule(molecule);
-            box->addAtom(atom);
+            box->add_molecules(molecule);
+            box->add_atoms(atom);
         }
 
         box->calculateDegreesOfFreedom();

@@ -65,8 +65,8 @@ inline void TestGuffDatReader::SetUp()
     auto moleculeType1 = molsys::MoleculeType();
     moleculeType1.setNumberOfAtoms(2);
     moleculeType1.set_moltype(MolType{1});
-    moleculeType1.addExternalAtomType(ExtAtomType{1});
-    moleculeType1.addExternalAtomType(ExtAtomType{2});
+    moleculeType1.add_externalAtomTypes(ExtAtomType{1});
+    moleculeType1.add_externalAtomTypes(ExtAtomType{2});
     moleculeType1.addExternalToInternalAtomTypeElement(
         ExtAtomType{1},
         AtomType{0}
@@ -75,21 +75,21 @@ inline void TestGuffDatReader::SetUp()
         ExtAtomType{2},
         AtomType{1}
     );
-    moleculeType1.addPartialCharge(0.5 * elementary_charge);
-    moleculeType1.addPartialCharge(-0.25 * elementary_charge);
-    moleculeType1.addAtomType(AtomType{0});
-    moleculeType1.addAtomType(AtomType{1});
+    moleculeType1.add_partialCharges(0.5 * elementary_charge);
+    moleculeType1.add_partialCharges(-0.25 * elementary_charge);
+    moleculeType1.add_atomTypes(AtomType{0});
+    moleculeType1.add_atomTypes(AtomType{1});
 
     auto moleculeType2 = molsys::MoleculeType();
     moleculeType2.setNumberOfAtoms(1);
     moleculeType2.set_moltype(MolType{2});
-    moleculeType2.addExternalAtomType(ExtAtomType{3});
+    moleculeType2.add_externalAtomTypes(ExtAtomType{3});
     moleculeType2.addExternalToInternalAtomTypeElement(
         ExtAtomType{3},
         AtomType{0}
     );
-    moleculeType2.addPartialCharge(0.25 * elementary_charge);
-    moleculeType2.addAtomType(AtomType{0});
+    moleculeType2.add_partialCharges(0.25 * elementary_charge);
+    moleculeType2.add_atomTypes(AtomType{0});
 
     auto molecule1 = molsys::Molecule();
     molecule1.set_moltype(MolType{1});
@@ -104,17 +104,17 @@ inline void TestGuffDatReader::SetUp()
     atom1->set_atomType(AtomType{0});
     atom2->set_atomType(AtomType{1});
 
-    molecule1.addAtom(atom1);
-    molecule1.addAtom(atom2);
+    molecule1.add_atoms(atom1);
+    molecule1.add_atoms(atom2);
 
     // NOTE: use dummy engine for testing
     //       this is implemented by base class Engine
     //       and works therefore for all derived classes
     _engine = std::make_unique<engine::MMMDEngine>(_settings);
 
-    _engine->get_simulationBox().addMoleculeType(moleculeType1);
-    _engine->get_simulationBox().addMoleculeType(moleculeType2);
-    _engine->get_simulationBox().addMolecule(molecule1);
+    _engine->get_simulationBox().add_moleculeTypes(moleculeType1);
+    _engine->get_simulationBox().add_moleculeTypes(moleculeType2);
+    _engine->get_simulationBox().add_molecules(molecule1);
 
     _settings.potentialSettings.setCoulombRadiusCutoffByUser(12.5 * angstrom);
 

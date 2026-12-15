@@ -77,8 +77,8 @@ namespace cv
         // force = -dE/dR = -dEdCV * dCV/dR
         const auto forceOnAtom1 = -dEdCV / distance * dPosition;
 
-        get_atoms()[0]->addForce(forceOnAtom1);
-        get_atoms()[1]->addForce(-forceOnAtom1);
+        get_atoms()[0]->add_force(forceOnAtom1);
+        get_atoms()[1]->add_force(-forceOnAtom1);
     }
 
     /**

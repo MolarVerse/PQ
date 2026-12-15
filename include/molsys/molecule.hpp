@@ -111,7 +111,8 @@ namespace molsys
         void scaleVelocity(const QuantityTensor3D &);
 
         [[nodiscard]] size_t                  getNumberOfAtomTypes() const;
-        [[nodiscard]] std::vector<ExtVdwType> getExternalGlobalVDWTypes() const;
+        [[nodiscard]] std::vector<ExtVdwType> get_externalGlobalVDWTypes(
+        ) const;
 
         [[nodiscard]] std::vector<Mass>   getAtomMasses() const;
         [[nodiscard]] Mass                getMolMass() const;
@@ -128,7 +129,6 @@ namespace molsys
          * standard adder methods for atom data *
          *****************************************/
 
-        void addAtom(const std::shared_ptr<Atom> &atom);
         void addAtomPosition(MolecularAtomIndex index, const Pos3D &position);
         void addAtomVelocity(MolecularAtomIndex index, const Vel3D &velocity);
         void addAtomForce(MolecularAtomIndex index, const Force3D &force);
@@ -179,6 +179,8 @@ namespace molsys
         VdwType get_internalGlobalVDWType(MolecularAtomIndex index) const;
 
         [[nodiscard]] size_t getNumberOfAtoms() const;
+
+        ADDER(_atoms);
 
         CONST_GETTER_SETTER(_name);
         CONST_GETTER_SETTER(_moltype);

@@ -133,11 +133,11 @@ TEST_F(TestIntraNonBonded, fillIntraNonBondedMaps)
     auto molecule4     = molsys::Molecule{MolType{1}};
     auto molecule5     = molsys::Molecule{MolType{2}};
 
-    simulationBox.addMolecule(molecule1);
-    simulationBox.addMolecule(molecule2);
-    simulationBox.addMolecule(molecule3);
-    simulationBox.addMolecule(molecule4);
-    simulationBox.addMolecule(molecule5);
+    simulationBox.add_molecules(molecule1);
+    simulationBox.add_molecules(molecule2);
+    simulationBox.add_molecules(molecule3);
+    simulationBox.add_molecules(molecule4);
+    simulationBox.add_molecules(molecule5);
 
     intraNonBonded.fillIntraNonBondedMaps(simulationBox);
 
@@ -207,8 +207,8 @@ TEST_F(TestIntraNonBonded, calculate)
     atom1->set_partialCharge(0.5 * elementary_charge);
     atom2->set_partialCharge(-0.5 * elementary_charge);
 
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
 
     PotentialSettings potentialSettings;
     potentialSettings.set_scale14CoulombByUser(0.75);

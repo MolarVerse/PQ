@@ -67,9 +67,9 @@ inline void TestMolecule::SetUp()
     _atom2->set_mass(2.0 * g_per_mol);
     _atom3->set_mass(3.0 * g_per_mol);
 
-    _molecule->addAtom(_atom1);
-    _molecule->addAtom(_atom2);
-    _molecule->addAtom(_atom3);
+    _molecule->add_atoms(_atom1);
+    _molecule->add_atoms(_atom2);
+    _molecule->add_atoms(_atom3);
 }
 
 #endif   // TESTS__INCLUDE__MOLSYS__TEST_MOLECULE_HPP

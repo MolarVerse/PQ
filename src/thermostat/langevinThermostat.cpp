@@ -113,7 +113,7 @@ namespace thermostat
             deltaVelocity +=
                 propagationFactor * sigma * mstd::sqrt(mass) * randomFactor;
 
-            atom->addVelocity(deltaVelocity);
+            atom->add_velocity(deltaVelocity);
         };
 
         std::ranges::for_each(simulationBox.get_atoms(), applyFriction);

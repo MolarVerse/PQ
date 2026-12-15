@@ -71,17 +71,17 @@ namespace
         const auto argon    = makeAtom("Ar", {7.0, 8.0, 9.0}, 0.0);
 
         molsys::Molecule water{MolType{1}};
-        water.addAtom(hydrogen);
-        water.addAtom(oxygen);
+        water.add_atoms(hydrogen);
+        water.add_atoms(oxygen);
 
         molsys::Molecule noble{MolType{2}};
-        noble.addAtom(argon);
+        noble.add_atoms(argon);
 
-        simulationBox.addMolecule(water);
-        simulationBox.addMolecule(noble);
-        simulationBox.addAtom(hydrogen);
-        simulationBox.addAtom(oxygen);
-        simulationBox.addAtom(argon);
+        simulationBox.add_molecules(water);
+        simulationBox.add_molecules(noble);
+        simulationBox.add_atoms(hydrogen);
+        simulationBox.add_atoms(oxygen);
+        simulationBox.add_atoms(argon);
 
         return simulationBox;
     }

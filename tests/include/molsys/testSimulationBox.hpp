@@ -64,9 +64,9 @@ inline void TestSimulationBox::SetUp()
     atom3->set_mass(3.0 * g_per_mol);
 
     molecule1.set_moltype(MolType{1});
-    molecule1.addAtom(atom1);
-    molecule1.addAtom(atom2);
-    molecule1.addAtom(atom3);
+    molecule1.add_atoms(atom1);
+    molecule1.add_atoms(atom2);
+    molecule1.add_atoms(atom3);
 
     auto atom4 = std::make_shared<molsys::Atom>();
     auto atom5 = std::make_shared<molsys::Atom>();
@@ -79,22 +79,22 @@ inline void TestSimulationBox::SetUp()
     atom5->set_mass(2.0 * g_per_mol);
 
     molecule2.set_moltype(MolType{2});
-    molecule2.addAtom(atom4);
-    molecule2.addAtom(atom5);
+    molecule2.add_atoms(atom4);
+    molecule2.add_atoms(atom5);
 
-    _simulationBox->addMolecule(molecule1);
-    _simulationBox->addMolecule(molecule2);
+    _simulationBox->add_molecules(molecule1);
+    _simulationBox->add_molecules(molecule2);
 
     const auto moleculeType1 = molsys::MoleculeType(MolType{1});
     const auto moleculeType2 = molsys::MoleculeType(MolType{2});
 
-    _simulationBox->addMoleculeType(moleculeType1);
-    _simulationBox->addMoleculeType(moleculeType2);
-    _simulationBox->addAtom(atom1);
-    _simulationBox->addAtom(atom2);
-    _simulationBox->addAtom(atom3);
-    _simulationBox->addAtom(atom4);
-    _simulationBox->addAtom(atom5);
+    _simulationBox->add_moleculeTypes(moleculeType1);
+    _simulationBox->add_moleculeTypes(moleculeType2);
+    _simulationBox->add_atoms(atom1);
+    _simulationBox->add_atoms(atom2);
+    _simulationBox->add_atoms(atom3);
+    _simulationBox->add_atoms(atom4);
+    _simulationBox->add_atoms(atom5);
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}

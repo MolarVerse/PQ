@@ -785,7 +785,7 @@ namespace engine
                 for (auto &atom : recipientMol.get_atoms())
                 {
                     const auto massFraction = atom->get_mass() / molMass;
-                    atom->addForce(
+                    atom->add_force(
                         molShare * massFraction.numerical_value_in(one)
                     );
                 }

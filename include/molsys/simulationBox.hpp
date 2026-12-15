@@ -192,10 +192,6 @@ namespace molsys
         void setupForcedLayerMolecules(const std::vector<int>& moleculeIndices);
         void setupForcedOuterMolecules(const std::vector<int>& moleculeIndices);
 
-        void addAtom(const std::shared_ptr<Atom>& atom);
-        void addMolecule(const Molecule& molecule);
-        void addMoleculeType(const MoleculeType& molecule);
-
         [[nodiscard]] std::vector<Force> getAtomicScalarForces() const;
         [[nodiscard]] std::vector<Force> getAtomicScalarForcesOld() const;
 
@@ -218,6 +214,10 @@ namespace molsys
 
         [[nodiscard]] const Pos3D&   getBoxDimensions() const;
         [[nodiscard]] const Angle3D& getBoxAngles() const;
+
+        ADDER(_atoms);
+        ADDER(_molecules);
+        ADDER(_moleculeTypes);
 
         CONST_GETTER_SETTER(_waterType);
         CONST_GETTER_SETTER(_ammoniaType);

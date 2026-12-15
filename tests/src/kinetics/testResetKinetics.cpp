@@ -58,21 +58,21 @@ namespace
         atom2->set_position(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);
         atom1->set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
         atom2->set_velocity(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom / s);
-        molecule.addAtom(atom1);
-        molecule.addAtom(atom2);
+        molecule.add_atoms(atom1);
+        molecule.add_atoms(atom2);
 
         auto molecule2 = molsys::Molecule();
         auto atom3     = std::make_shared<molsys::Atom>();
         atom3->set_mass(1.0 * g_per_mol);
         atom3->set_position(linalg::Vec3D(0.0, 1.0, 0.0) * angstrom);
         atom3->set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
-        molecule2.addAtom(atom3);
+        molecule2.add_atoms(atom3);
 
-        box->addMolecule(molecule);
-        box->addMolecule(molecule2);
-        box->addAtom(atom1);
-        box->addAtom(atom2);
-        box->addAtom(atom3);
+        box->add_molecules(molecule);
+        box->add_molecules(molecule2);
+        box->add_atoms(atom1);
+        box->add_atoms(atom2);
+        box->add_atoms(atom3);
         box->set_totalMass(3.0 * g_per_mol);
         box->calculateDegreesOfFreedom();
 
@@ -1732,7 +1732,7 @@ TEST(TestResetKinetics, momentumDriftSilentBelowThreshold)
 {
     auto *box = makeBox();
     kinetics::ResetKinetics::resetMomentum(*box, box->calculateMomentum());
-    box->get_atoms()[0]->addVelocity(
+    box->get_atoms()[0]->add_velocity(
         linalg::Vec3D(1.0e-4, 0.0, 0.0) * angstrom / s
     );
     auto data = makeData(*box);

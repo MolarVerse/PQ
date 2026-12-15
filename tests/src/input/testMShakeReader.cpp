@@ -76,7 +76,7 @@ TEST_F(TestMShakeReader, testProcessCommentLine)
     );
 
     auto molType = molsys::MoleculeType(MolType{1});
-    _engine->get_simulationBox().addMoleculeType(molType);
+    _engine->get_simulationBox().add_moleculeTypes(molType);
 
     reader.processCommentLine(commentLine, mShakeReference);
     EXPECT_EQ(mShakeReference.getMoleculeType().get_moltype(), MolType{1});
@@ -133,9 +133,9 @@ TEST_F(TestMShakeReader, testProcessAtomLines)
         "match the atom names of the molecule type from the restart file."
     );
 
-    molType.addAtomName("H");
-    molType.addAtomName("O");
-    molType.addAtomName("C");
+    molType.add_atomNames("H");
+    molType.add_atomNames("O");
+    molType.add_atomNames("C");
 
     mShakeReference.setMoleculeType(molType);
 
@@ -199,15 +199,15 @@ TEST_F(TestMShakeReader, testReadMemberFunction)
     _settings.fileSettings.set_mShakeFileByUser("data/mshakeReader/mshake.dat");
 
     auto molType = molsys::MoleculeType(MolType{1});
-    molType.addAtomName("H");
-    molType.addAtomName("O");
-    molType.addAtomName("C");
-    _engine->get_simulationBox().addMoleculeType(molType);
+    molType.add_atomNames("H");
+    molType.add_atomNames("O");
+    molType.add_atomNames("C");
+    _engine->get_simulationBox().add_moleculeTypes(molType);
 
     auto molType2 = molsys::MoleculeType(MolType{2});
-    molType2.addAtomName("H");
-    molType2.addAtomName("O");
-    _engine->get_simulationBox().addMoleculeType(molType2);
+    molType2.add_atomNames("H");
+    molType2.add_atomNames("O");
+    _engine->get_simulationBox().add_moleculeTypes(molType2);
 
     input::mShake::readMShake(*_engine);
 
@@ -291,15 +291,15 @@ TEST_F(TestMShakeReader, testRead)
         input::mShake::MShakeReader(*_engine, "data/mshakeReader/mshake.dat");
 
     auto molType = molsys::MoleculeType(MolType{1});
-    molType.addAtomName("H");
-    molType.addAtomName("O");
-    molType.addAtomName("C");
-    _engine->get_simulationBox().addMoleculeType(molType);
+    molType.add_atomNames("H");
+    molType.add_atomNames("O");
+    molType.add_atomNames("C");
+    _engine->get_simulationBox().add_moleculeTypes(molType);
 
     auto molType2 = molsys::MoleculeType(MolType{2});
-    molType2.addAtomName("H");
-    molType2.addAtomName("O");
-    _engine->get_simulationBox().addMoleculeType(molType2);
+    molType2.add_atomNames("H");
+    molType2.add_atomNames("O");
+    _engine->get_simulationBox().add_moleculeTypes(molType2);
 
     reader.read();
 

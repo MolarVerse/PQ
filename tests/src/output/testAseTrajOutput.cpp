@@ -103,10 +103,10 @@ namespace
             atom->set_velocity(data.velocity);
             atom->set_force(data.force);
             atom->set_partialCharge(data.charge);
-            molecule.addAtom(atom);
-            simulationBox.addAtom(atom);
+            molecule.add_atoms(atom);
+            simulationBox.add_atoms(atom);
         }
-        simulationBox.addMolecule(molecule);
+        simulationBox.add_molecules(molecule);
 
         auto frame            = out::Frame{simulationBox};
         frame.potentialEnergy = -1.5 * kcal_per_mol;

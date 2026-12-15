@@ -91,20 +91,20 @@ namespace
             molsys::MoleculeType molType_;
             molType_.set_moltype(molType);
             molType_.setNumberOfAtoms(1);
-            molType_.addExternalAtomType(ExtAtomType{molType.get()});
+            molType_.add_externalAtomTypes(ExtAtomType{molType.get()});
             molType_.addExternalToInternalAtomTypeElement(
                 ExtAtomType{molType.get()},
                 AtomType{0}
             );
-            molType_.addPartialCharge(charge);
-            molType_.addAtomType(AtomType{0});
+            molType_.add_partialCharges(charge);
+            molType_.add_atomTypes(AtomType{0});
             return molType_;
         };
 
-        simBox.addMoleculeType(
+        simBox.add_moleculeTypes(
             buildMoleculeType(MolType{1}, 0.5 * elementary_charge)
         );
-        simBox.addMoleculeType(
+        simBox.add_moleculeTypes(
             buildMoleculeType(MolType{2}, -0.3 * elementary_charge)
         );
 
@@ -119,13 +119,13 @@ namespace
                                                 : -0.3 * elementary_charge
             );
             atom->set_internalGlobalVDWType(VdwType{0});
-            atom->set_forceToZero();
+            atom->set_force(Force3D::zero());
 
             molsys::Molecule molecule;
             molecule.set_moltype(placement.molType);
-            molecule.addAtom(atom);
+            molecule.add_atoms(atom);
 
-            simBox.addMolecule(molecule);
+            simBox.add_molecules(molecule);
         }
 
         return simBox;

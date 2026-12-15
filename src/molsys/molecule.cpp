@@ -177,7 +177,7 @@ namespace molsys
         const auto velocityShift = scaledCenterOfMassVelocity - comVelocity;
 
         auto shiftAtomVelocity = [velocityShift](const auto &atom)
-        { atom->addVelocity(velocityShift); };
+        { atom->add_velocity(velocityShift); };
 
         std::ranges::for_each(_atoms, shiftAtomVelocity);
     }
@@ -187,7 +187,7 @@ namespace molsys
      *
      * @return std::vector<ExtVdwType>
      */
-    std::vector<ExtVdwType> Molecule::getExternalGlobalVDWTypes() const
+    std::vector<ExtVdwType> Molecule::get_externalGlobalVDWTypes() const
     {
         std::vector<ExtVdwType> externalGlobalVDWTypes;
 
@@ -247,7 +247,7 @@ namespace molsys
     {
         std::ranges::for_each(
             _atoms,
-            [](const auto &atom) { atom->set_forceToZero(); }
+            [](const auto &atom) { atom->set_force(Force3D::zero()); }
         );
     }
 
@@ -278,16 +278,6 @@ namespace molsys
      *****************************************/
 
     /**
-     * @brief adds an atom to the molecule
-     *
-     * @param atom
-     */
-    void Molecule::addAtom(const std::shared_ptr<Atom> &atom)
-    {
-        _atoms.push_back(atom);
-    }
-
-    /**
      * @brief add a linalg::Vec3D to the current position of the atom by index
      *
      * @param index
@@ -298,7 +288,7 @@ namespace molsys
         const Pos3D       &position
     )
     {
-        _atoms[index.get()]->addPosition(position);
+        _atoms[index.get()]->add_position(position);
     }
 
     /**
@@ -312,7 +302,7 @@ namespace molsys
         const Vel3D       &velocity
     )
     {
-        _atoms[index.get()]->addVelocity(velocity);
+        _atoms[index.get()]->add_velocity(velocity);
     }
 
     /**
@@ -323,7 +313,7 @@ namespace molsys
      */
     void Molecule::addAtomForce(MolecularAtomIndex index, const Force3D &force)
     {
-        _atoms[index.get()]->addForce(force);
+        _atoms[index.get()]->add_force(force);
     }
 
     /**
@@ -338,7 +328,7 @@ namespace molsys
         const ShiftForce3D &shiftForce
     )
     {
-        _atoms[index.get()]->addShiftForce(shiftForce);
+        _atoms[index.get()]->add_shiftForce(shiftForce);
     }
 
     /*****************************************

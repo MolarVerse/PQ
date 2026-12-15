@@ -86,10 +86,10 @@ namespace benchmarkSetup
 
                     molsys::Molecule molecule;
                     molecule.set_moltype(MolType{1});
-                    molecule.addAtom(atom);
+                    molecule.add_atoms(atom);
 
-                    simulationBox.addAtom(atom);
-                    simulationBox.addMolecule(molecule);
+                    simulationBox.add_atoms(atom);
+                    simulationBox.add_molecules(molecule);
                 }
             }
         }

@@ -232,14 +232,14 @@ namespace input::mShake
             molsys::Atom atom{};
 
             atom.set_name(atomName);
-            atom.addPosition({x, y, z});
+            atom.add_position({x, y, z});
 
             atomNames.push_back(atomName);
             atoms.push_back(atom);
         }
 
         const auto &molType      = mShakeReference.getMoleculeType();
-        const auto  refAtomNames = molType.getAtomNames();
+        const auto  refAtomNames = molType.get_atomNames();
 
         if (atoms.size() == 1)
         {

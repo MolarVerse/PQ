@@ -55,10 +55,10 @@ namespace
             atom->set_name(name);
             atom->set_position({1.0 * angstrom, 2.0 * angstrom, 3.0 * angstrom}
             );
-            molecule.addAtom(atom);
-            simulationBox.addAtom(atom);
+            molecule.add_atoms(atom);
+            simulationBox.add_atoms(atom);
         }
-        simulationBox.addMolecule(molecule);
+        simulationBox.add_molecules(molecule);
 
         return out::Frame{simulationBox};
     }

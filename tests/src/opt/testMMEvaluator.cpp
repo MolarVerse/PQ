@@ -69,12 +69,12 @@ namespace
         atom1->set_mass(1.0 * g_per_mol);
         atom2->set_mass(1.0 * g_per_mol);
 
-        mol.addAtom(atom1);
-        mol.addAtom(atom2);
+        mol.add_atoms(atom1);
+        mol.add_atoms(atom2);
 
-        box.addMolecule(mol);
-        box.addAtom(atom1);
-        box.addAtom(atom2);
+        box.add_molecules(mol);
+        box.add_atoms(atom1);
+        box.add_atoms(atom2);
 
         eval.setCellList(cellList);
         Settings settings;
@@ -143,10 +143,10 @@ TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
     atom->set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
     atom->set_force(linalg::Vec3D(7.0, 7.0, 7.0) * kcal_per_mol / angstrom);
     atom->set_mass(1.0 * g_per_mol);
-    molecule.addAtom(atom);
+    molecule.add_atoms(atom);
 
-    box.addMolecule(molecule);
-    box.addAtom(atom);
+    box.add_molecules(molecule);
+    box.add_atoms(atom);
 
     Settings         settings2;
     opt::MMEvaluator eval2{settings2};

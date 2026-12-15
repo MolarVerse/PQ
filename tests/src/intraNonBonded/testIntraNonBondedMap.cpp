@@ -75,8 +75,8 @@ physicalData::PhysicalData TestIntraNonBondedMap::_calculatePair(
     atom1->set_partialCharge(0.5 * elementary_charge);
     atom2->set_partialCharge(-0.5 * elementary_charge);
 
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
 
     PotentialSettings potentialSettings;
     potentialSettings.set_scale14CoulombByUser(0.75);
@@ -144,8 +144,8 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
     atom1->set_partialCharge(0.5 * elementary_charge);
     atom2->set_partialCharge(-0.5 * elementary_charge);
 
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
 
     PotentialSettings potentialSettings;
     potentialSettings.set_scale14CoulombByUser(0.75);

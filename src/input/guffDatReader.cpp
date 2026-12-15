@@ -743,7 +743,7 @@ namespace input::guffdat
 
             for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
             {
-                const auto atomType = moleculeType->get_atomType(j);
+                const auto atomType = moleculeType->get_atomTypes(j);
                 const auto coulombCoeff =
                     _guffCoulombCoeffs[i.get() - 1][i.get() - 1][atomType.get()]
                                       [atomType.get()];
@@ -751,7 +751,7 @@ namespace input::guffdat
                 const auto prefactor     = coulombCoeff / coulomb_prefactor;
                 const auto prefactorSqrt = mstd::sqrt(prefactor);
                 const auto prefactorSign =
-                    utilities::sign(moleculeType->getPartialCharge(j));
+                    utilities::sign(moleculeType->get_partialCharges(j));
                 const auto partialCharge = prefactorSqrt * prefactorSign;
 
                 moleculeType->set_partialCharge(j, partialCharge);
@@ -900,8 +900,8 @@ namespace input::guffdat
                         if (!_isGuffPairSet
                                 [moleculeType1.get_moltype().get() - 1]
                                 [moleculeType2.get_moltype().get() - 1]
-                                [moleculeType1.get_atomType(atomIndex1).get()]
-                                [moleculeType2.get_atomType(atomIndex2).get()])
+                                [moleculeType1.get_atomTypes(atomIndex1).get()]
+                                [moleculeType2.get_atomTypes(atomIndex2).get()])
                         {
                             throw exc::GuffDatException(
                                 std::format(
@@ -913,10 +913,10 @@ namespace input::guffdat
                                     moleculeType1.get_moltype().toString(),
                                     moleculeType2.get_moltype().toString(),
                                     moleculeType1
-                                        .getExternalAtomType(atomIndex1)
+                                        .get_externalAtomTypes(atomIndex1)
                                         .toString(),
                                     moleculeType2
-                                        .getExternalAtomType(atomIndex2)
+                                        .get_externalAtomTypes(atomIndex2)
                                         .toString()
                                 )
                             );

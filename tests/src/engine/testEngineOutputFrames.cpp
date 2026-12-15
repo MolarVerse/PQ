@@ -70,11 +70,11 @@ namespace
             atom->set_force(
                 linalg::Vec3D{0.0, -x, 0.0} * kcal_per_mol / angstrom
             );
-            molecule.addAtom(atom);
-            simulationBox.addAtom(atom);
+            molecule.add_atoms(atom);
+            simulationBox.add_atoms(atom);
         }
 
-        simulationBox.addMolecule(molecule);
+        simulationBox.add_molecules(molecule);
 
         return simulationBox;
     }

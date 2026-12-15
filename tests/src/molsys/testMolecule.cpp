@@ -203,9 +203,9 @@ TEST_F(TestMolecule, getNumberOfAtomTypesCountsNonAdjacentDuplicates)
     atom2->set_externalAtomType(ExtAtomType{2});
     atom3->set_externalAtomType(ExtAtomType{1});
 
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
-    molecule.addAtom(atom3);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
+    molecule.add_atoms(atom3);
 
     EXPECT_EQ(molecule.getNumberOfAtomTypes(), 2);
 }
@@ -214,9 +214,9 @@ TEST_F(TestMolecule, moleculeTypeCountsNonAdjacentDuplicates)
 {
     auto moleculeType = molsys::MoleculeType();
 
-    moleculeType.addAtomType(AtomType{1});
-    moleculeType.addAtomType(AtomType{2});
-    moleculeType.addAtomType(AtomType{1});
+    moleculeType.add_atomTypes(AtomType{1});
+    moleculeType.add_atomTypes(AtomType{2});
+    moleculeType.add_atomTypes(AtomType{1});
 
     EXPECT_EQ(moleculeType.getNumberOfAtomTypes(), 2);
 }
@@ -225,7 +225,7 @@ TEST_F(TestMolecule, getNumberOfAtomsIsDerivedFromAtoms)
 {
     EXPECT_EQ(_molecule->getNumberOfAtoms(), 3);
 
-    _molecule->addAtom(std::make_shared<molsys::Atom>());
+    _molecule->add_atoms(std::make_shared<molsys::Atom>());
 
     EXPECT_EQ(_molecule->getNumberOfAtoms(), 4);
 
@@ -241,7 +241,7 @@ TEST_F(TestMolecule, getMolMassIsSumOfAtomMasses)
 
     auto atom = std::make_shared<molsys::Atom>();
     atom->set_mass(4.5 * g_per_mol);
-    _molecule->addAtom(atom);
+    _molecule->add_atoms(atom);
 
     EXPECT_DOUBLE_EQ(
         _molecule->getMolMass().numerical_value_in(g_per_mol),
@@ -295,7 +295,7 @@ TEST_F(TestMolecule, moleculeTypeGetNumberOfAtomsThrowsIfNotSet)
 
 TEST_F(TestMolecule, moleculeTypeChargeDefaultsToZero)
 {
-    EXPECT_EQ(molsys::MoleculeType().getCharge(), 0);
+    EXPECT_EQ(molsys::MoleculeType().get_charge(), 0);
 }
 
 TEST_F(TestMolecule, scaleAtomsWithNonDiagonalSimSpaceTensor)

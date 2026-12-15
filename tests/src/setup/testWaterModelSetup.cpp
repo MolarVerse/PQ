@@ -57,8 +57,8 @@ namespace
 
         molsys::MoleculeType waterType{kWaterType};
         waterType.setNumberOfAtoms(3);
-        for (const auto &name : atomNames) waterType.addAtomName(name);
-        simBox.addMoleculeType(waterType);
+        for (const auto &name : atomNames) waterType.add_atomNames(name);
+        simBox.add_moleculeTypes(waterType);
 
         molsys::Molecule water;
         water.set_moltype(kWaterType);
@@ -68,11 +68,11 @@ namespace
             auto atom = std::make_shared<molsys::Atom>();
             atom->set_partialCharge(Charge::zero());
             atom->set_position(Pos3D::zero());
-            water.addAtom(atom);
-            simBox.addAtom(atom);
+            water.add_atoms(atom);
+            simBox.add_atoms(atom);
         }
 
-        simBox.addMolecule(water);
+        simBox.add_molecules(water);
     }
 
     void addWaterSystem(engine::MDEngine &engine)

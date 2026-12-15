@@ -91,7 +91,7 @@ namespace
         oxygen->set_position(origin);
         oxygen->set_atomType(AtomType{0});
         oxygen->set_internalGlobalVDWType(VdwType{0});
-        oxygen->set_forceToZero();
+        oxygen->set_force(Force::zero());
 
         hydrogen1->set_atomicNumber(AtomNumber{1});
         hydrogen1->set_partialCharge(0.41 * elementary_charge);
@@ -101,7 +101,7 @@ namespace
         );
         hydrogen1->set_atomType(AtomType{1});
         hydrogen1->set_internalGlobalVDWType(VdwType{0});
-        hydrogen1->set_forceToZero();
+        hydrogen1->set_force(Force::zero());
 
         hydrogen2->set_atomicNumber(AtomNumber{1});
         hydrogen2->set_partialCharge(0.41 * elementary_charge);
@@ -116,23 +116,23 @@ namespace
         );
         hydrogen2->set_atomType(AtomType{1});
         hydrogen2->set_internalGlobalVDWType(VdwType{0});
-        hydrogen2->set_forceToZero();
+        hydrogen2->set_force(Force::zero());
 
         molsys::Molecule water;
         water.set_moltype(molType);
         water.set_hybridZone(zone);
         water.set_smoothingFactor(0.25);
-        water.addAtom(oxygen);
-        water.addAtom(hydrogen1);
-        water.addAtom(hydrogen2);
+        water.add_atoms(oxygen);
+        water.add_atoms(hydrogen1);
+        water.add_atoms(hydrogen2);
 
         if (!active)
             water.deactivateMolecule();
 
-        simulationBox.addAtom(oxygen);
-        simulationBox.addAtom(hydrogen1);
-        simulationBox.addAtom(hydrogen2);
-        simulationBox.addMolecule(water);
+        simulationBox.add_atoms(oxygen);
+        simulationBox.add_atoms(hydrogen1);
+        simulationBox.add_atoms(hydrogen2);
+        simulationBox.add_molecules(water);
     }
 
     void addWater(
@@ -761,13 +761,13 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
     atom1.set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
     atom1.set_partialCharge(-0.8 * elementary_charge);
     atom1.set_qmCharge(-0.9 * elementary_charge);
-    atom1.set_forceToZero();
+    atom1.set_force(Force::zero());
 
     molsys::Atom atom2;
     atom2.set_position(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
     atom2.set_partialCharge(0.4 * elementary_charge);
     atom2.set_qmCharge(0.45 * elementary_charge);
-    atom2.set_forceToZero();
+    atom2.set_force(Force::zero());
 
     const auto coulomb =
         std::make_shared<pot::CoulombShiftedPotential>(potentialSettings);
@@ -804,8 +804,8 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
     EXPECT_NE(nonCoulombEnergy, EnergyPerMol::zero());
     EXPECT_EQ(atom1.get_force(), -atom2.get_force());
 
-    atom1.set_forceToZero();
-    atom2.set_forceToZero();
+    atom1.set_force(Force::zero());
+    atom2.set_force(Force::zero());
     hybridSettings.set_useQMChargesByUser(true);
     coulombEnergy = EnergyPerMol::zero();
     strategy
@@ -826,8 +826,8 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
         -0.9
     );
 
-    atom1.set_forceToZero();
-    atom2.set_forceToZero();
+    atom1.set_force(Force::zero());
+    atom2.set_force(Force::zero());
     coulombEnergy    = EnergyPerMol::zero();
     nonCoulombEnergy = EnergyPerMol::zero();
     strategy
@@ -1430,14 +1430,14 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
     atom1.set_qmCharge(-0.9 * elementary_charge);
     atom1.set_atomType(AtomType{0});
     atom1.set_internalGlobalVDWType(VdwType{0});
-    atom1.set_forceToZero();
+    atom1.set_force(Force::zero());
 
     molsys::Atom atom2;
     atom2.set_position(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
     atom2.set_partialCharge(0.4 * elementary_charge);
     atom2.set_atomType(AtomType{0});
     atom2.set_internalGlobalVDWType(VdwType{0});
-    atom2.set_forceToZero();
+    atom2.set_force(Force::zero());
 
     hybridSettings.set_useQMChargesByUser(true);
     const auto coulombEnergy = potential.calculateSingleCoulombInteraction<
@@ -1451,8 +1451,8 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
     EXPECT_NE(coulombEnergy, EnergyPerMol::zero());
     EXPECT_EQ(atom1.get_force(), -atom2.get_force());
 
-    atom1.set_forceToZero();
-    atom2.set_forceToZero();
+    atom1.set_force(Force::zero());
+    atom2.set_force(Force::zero());
     const auto energies = potential.calculateSingleInteractionOneWay<
         pot::QMChargeTag,
         pot::MMChargeTag>(

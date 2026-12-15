@@ -233,13 +233,13 @@ namespace
         atom2->set_mass(1.0 * g_per_mol);
 
         auto molecule = molsys::Molecule();
-        molecule.addAtom(atom1);
-        molecule.addAtom(atom2);
+        molecule.add_atoms(atom1);
+        molecule.add_atoms(atom2);
         molecule.calculateCenterOfMass(*simulationBox.get_box());
 
-        simulationBox.addAtom(atom1);
-        simulationBox.addAtom(atom2);
-        simulationBox.addMolecule(molecule);
+        simulationBox.add_atoms(atom1);
+        simulationBox.add_atoms(atom2);
+        simulationBox.add_molecules(molecule);
     }
 
     Pos3D getMinimumImageDistance(molsys::SimulationBox& simulationBox)
@@ -394,10 +394,10 @@ TEST_F(TestManostat, testApplyBerendsenManostat)
     auto       molecule = molsys::Molecule();
     const auto atom     = std::make_shared<molsys::Atom>();
     atom->set_position(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
-    molecule.addAtom(atom);
+    molecule.add_atoms(atom);
     molecule.set_centerOfMass({1.0 * angstrom, 0.0 * angstrom, 0.0 * angstrom});
 
-    _box->addMolecule(molecule);
+    _box->add_molecules(molecule);
 
     _settings->manostatSettings.set_tauByUser(0.1 * fs);
     _settings->manostatSettings.set_compressibilityByUser(4.5 * per_bar);
@@ -523,13 +523,13 @@ TEST_F(
     atom2->set_mass(1.0 * g_per_mol);
 
     auto molecule = molsys::Molecule();
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
     molecule.calculateCenterOfMass(*_box->get_box());
 
-    _box->addAtom(atom1);
-    _box->addAtom(atom2);
-    _box->addMolecule(molecule);
+    _box->add_atoms(atom1);
+    _box->add_atoms(atom2);
+    _box->add_molecules(molecule);
     _box->set_totalMass(4.0 * g_per_mol);
 
     _settings->manostatSettings.set_targetPressureByUser(
@@ -666,8 +666,8 @@ TEST_F(TestManostat, stochasticRescalingPreservesInternalMolecularVelocities)
         atom->set_mass(1.0 * g_per_mol);
         atom->set_position(position);
         atom->set_velocity(velocity);
-        molecule.addAtom(atom);
-        _box->addAtom(atom);
+        molecule.add_atoms(atom);
+        _box->add_atoms(atom);
     };
 
     addAtom(
@@ -680,7 +680,7 @@ TEST_F(TestManostat, stochasticRescalingPreservesInternalMolecularVelocities)
     );
 
     molecule.calculateCenterOfMass(*_box->get_box());
-    _box->addMolecule(molecule);
+    _box->add_molecules(molecule);
 
     _settings->manostatSettings.set_targetPressureByUser(7.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.25 * fs);

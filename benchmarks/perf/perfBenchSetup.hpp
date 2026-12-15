@@ -131,7 +131,7 @@ namespace benchSetup
                              : -0.4 * elementary_charge
             );
 
-            molecule.addAtom(atom);
+            molecule.add_atoms(atom);
         }
 
         return molecule;
@@ -190,9 +190,9 @@ namespace benchSetup
             );
 
             for (std::size_t i = 0; i < params.nAtomsPerMol; ++i)
-                box.addAtom(molecule.get_atoms()[i]);
+                box.add_atoms(molecule.get_atoms()[i]);
 
-            box.addMolecule(molecule);
+            box.add_molecules(molecule);
         }
 
         box.calculateTotalMass();

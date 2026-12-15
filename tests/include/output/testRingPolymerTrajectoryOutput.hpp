@@ -89,8 +89,8 @@ inline void TestRingPolymerTrajectoryOutput::SetUp()
     atom1_1->set_partialCharge(1.0 * elementary_charge);
     atom2_1->set_partialCharge(-1.0 * elementary_charge);
     molecule1_1.set_moltype(MolType{1});
-    molecule1_1.addAtom(atom1_1);
-    molecule1_1.addAtom(atom2_1);
+    molecule1_1.add_atoms(atom1_1);
+    molecule1_1.add_atoms(atom2_1);
 
     atom1_2->set_position((linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * angstrom);
     atom2_2->set_position((linalg::Vec3D(1.0, 2.0, 3.0) + 1.0) * angstrom);
@@ -111,8 +111,8 @@ inline void TestRingPolymerTrajectoryOutput::SetUp()
         -1.0 * elementary_charge + 1.0 * elementary_charge
     );
     molecule1_2.set_moltype(MolType{1});
-    molecule1_2.addAtom(atom1_2);
-    molecule1_2.addAtom(atom2_2);
+    molecule1_2.add_atoms(atom1_2);
+    molecule1_2.add_atoms(atom2_2);
 
     auto molecule2_1 = molsys::Molecule();
     auto molecule2_2 = molsys::Molecule();
@@ -126,7 +126,7 @@ inline void TestRingPolymerTrajectoryOutput::SetUp()
     atom3_1->set_name("Ar");
     atom3_1->set_partialCharge(0.0 * elementary_charge);
     molecule2_1.set_moltype(MolType{2});
-    molecule2_1.addAtom(atom3_1);
+    molecule2_1.add_atoms(atom3_1);
 
     atom3_2->set_position((linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * angstrom);
     atom3_2->set_force(
@@ -138,19 +138,19 @@ inline void TestRingPolymerTrajectoryOutput::SetUp()
         0.0 * elementary_charge + 1.0 * elementary_charge
     );
     molecule2_2.set_moltype(MolType{2});
-    molecule2_2.addAtom(atom3_2);
+    molecule2_2.add_atoms(atom3_2);
 
-    _simulationBox1->addMolecule(molecule1_1);
-    _simulationBox1->addMolecule(molecule2_1);
-    _simulationBox1->addAtom(atom1_1);
-    _simulationBox1->addAtom(atom2_1);
-    _simulationBox1->addAtom(atom3_1);
+    _simulationBox1->add_molecules(molecule1_1);
+    _simulationBox1->add_molecules(molecule2_1);
+    _simulationBox1->add_atoms(atom1_1);
+    _simulationBox1->add_atoms(atom2_1);
+    _simulationBox1->add_atoms(atom3_1);
 
-    _simulationBox2->addMolecule(molecule1_2);
-    _simulationBox2->addMolecule(molecule2_2);
-    _simulationBox2->addAtom(atom1_2);
-    _simulationBox2->addAtom(atom2_2);
-    _simulationBox2->addAtom(atom3_2);
+    _simulationBox2->add_molecules(molecule1_2);
+    _simulationBox2->add_molecules(molecule2_2);
+    _simulationBox2->add_atoms(atom1_2);
+    _simulationBox2->add_atoms(atom2_2);
+    _simulationBox2->add_atoms(atom3_2);
 
     _beads.push_back(*_simulationBox1);
     _beads.push_back(*_simulationBox2);

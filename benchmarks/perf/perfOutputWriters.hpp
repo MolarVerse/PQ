@@ -118,11 +118,11 @@ namespace benchOutputWriters
                     i == 0 ? -0.82 * elementary_charge
                            : 0.41 * elementary_charge
                 );
-                molecule.addAtom(atom);
-                simBox.addAtom(atom);
+                molecule.add_atoms(atom);
+                simBox.add_atoms(atom);
             }
 
-            simBox.addMolecule(molecule);
+            simBox.add_molecules(molecule);
         }
 
         const auto directory =

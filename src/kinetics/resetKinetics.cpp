@@ -169,7 +169,7 @@ namespace kinetics
         std::ranges::for_each(
             simulationBox.get_atoms(),
             [momentumCorrection](auto &atom)
-            { atom->addVelocity(-momentumCorrection); }
+            { atom->add_velocity(-momentumCorrection); }
         );
     }
 
@@ -210,7 +210,7 @@ namespace kinetics
         auto correctVelocities = [&angularVelocity, &centerOfMass](auto &atom)
         {
             auto relativePosition = atom->get_position() - centerOfMass;
-            atom->addVelocity(-cross(angularVelocity, relativePosition));
+            atom->add_velocity(-cross(angularVelocity, relativePosition));
         };
 
         std::ranges::for_each(simulationBox.get_atoms(), correctVelocities);
@@ -239,7 +239,7 @@ namespace kinetics
 
         std::ranges::for_each(
             simulationBox.get_atoms(),
-            [forceCorrection](auto &atom) { atom->addForce(-forceCorrection); }
+            [forceCorrection](auto &atom) { atom->add_force(-forceCorrection); }
         );
     }
 

@@ -182,11 +182,11 @@ TEST_F(TestAtomSection, testProcess)
 
     auto molecule = molsys::MoleculeType(MolType{1});
     molecule.setNumberOfAtoms(3);
-    _engine->get_simulationBox().addMoleculeType(molecule);
+    _engine->get_simulationBox().add_moleculeTypes(molecule);
 
     auto molecule2 = molsys::MoleculeType(MolType{2});
     molecule2.setNumberOfAtoms(4);
-    _engine->get_simulationBox().addMoleculeType(molecule2);
+    _engine->get_simulationBox().add_moleculeTypes(molecule2);
 
     std::ifstream file(fileName);
     _section->setFilePointer(&file);

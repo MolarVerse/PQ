@@ -185,7 +185,7 @@ namespace input::molDescriptor
                     "Moltype {} has no qm_reference_energy line - once one "
                     "moltype has a QM reference energy, every moltype needs "
                     "one",
-                    missing->getName()
+                    missing->get_name()
                 )
             );
         }
@@ -240,7 +240,7 @@ namespace input::molDescriptor
 
         try
         {
-            molecule.setCharge(stoi(lineElements[2]));
+            molecule.set_charge(stoi(lineElements[2]));
         }
         catch (const std::invalid_argument &)
         {
@@ -295,11 +295,11 @@ namespace input::molDescriptor
 
             if ((3 == lineElements.size()) || (4 == lineElements.size()))
             {
-                molecule.addAtomName(lineElements[0]);
-                molecule.addExternalAtomType(
+                molecule.add_atomNames(lineElements[0]);
+                molecule.add_externalAtomTypes(
                     ExtAtomType{stoul(lineElements[1])}
                 );
-                molecule.addPartialCharge(
+                molecule.add_partialCharges(
                     stod(lineElements[2]) * elementary_charge
                 );
 
@@ -336,13 +336,13 @@ namespace input::molDescriptor
                 }
 
                 const auto vdwType = ExtVdwType{stoul(lineElements[3])};
-                molecule.addExternalGlobalVDWType(vdwType);
+                molecule.add_externalGlobalVDWTypes(vdwType);
             }
         }
 
         _convertExternalToInternalAtomTypes(molecule);
 
-        simulationBox.addMoleculeType(molecule);
+        simulationBox.add_moleculeTypes(molecule);
     }
 
     /**
@@ -402,7 +402,7 @@ namespace input::molDescriptor
 
         for (MolecularAtomIndex i{0}; i.get() < numberOfAtoms; ++i)
         {
-            const auto externalAtomType = molecule.getExternalAtomType(i);
+            const auto externalAtomType = molecule.get_externalAtomTypes(i);
             molecule.addExternalToInternalAtomTypeElement(
                 externalAtomType,
                 AtomType{i.get()}
@@ -411,8 +411,9 @@ namespace input::molDescriptor
 
         for (MolecularAtomIndex i{0}; i.get() < numberOfAtoms; ++i)
         {
-            const auto externalAtomType = molecule.getExternalAtomType(i);
-            molecule.addAtomType(molecule.getInternalAtomType(externalAtomType)
+            const auto externalAtomType = molecule.get_externalAtomTypes(i);
+            molecule.add_atomTypes(
+                molecule.getInternalAtomType(externalAtomType)
             );
         }
     }

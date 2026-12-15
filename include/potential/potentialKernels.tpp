@@ -147,10 +147,10 @@ namespace pot
 
             const auto shiftForcexyz = forcexyz * txyz;
 
-            atom1.addForce(forcexyz);
-            atom2.addForce(-forcexyz);
+            atom1.add_force(forcexyz);
+            atom2.add_force(-forcexyz);
 
-            atom1.addShiftForce(shiftForcexyz);
+            atom1.add_shiftForce(shiftForcexyz);
         }
 
         return {coulombEnergy, nonCoulombEnergy};
@@ -210,10 +210,10 @@ namespace pot
 
             const auto shiftForcexyz = forcexyz * txyz;
 
-            atom1.addForce(forcexyz);
-            atom2.addForce(-forcexyz);
+            atom1.add_force(forcexyz);
+            atom2.add_force(-forcexyz);
 
-            atom1.addShiftForce(shiftForcexyz);
+            atom1.add_shiftForce(shiftForcexyz);
         }
 
         return coulombEnergy;
@@ -312,9 +312,9 @@ namespace pot
 
             const auto shiftForcexyz = forcexyz * txyz;
 
-            atom1.addForce(forcexyz);
+            atom1.add_force(forcexyz);
 
-            atom1.addShiftForce(shiftForcexyz);
+            atom1.add_shiftForce(shiftForcexyz);
         }
 
         return {coulombEnergy, nonCoulombEnergy};

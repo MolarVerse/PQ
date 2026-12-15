@@ -78,7 +78,7 @@ namespace
             atom->set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
 
             totalMass += atom->get_mass();
-            box->addAtom(atom);
+            box->add_atoms(atom);
         }
 
         box->set_totalMass(totalMass);

@@ -122,7 +122,7 @@ namespace thermostat
             _chi[0] * couplingFreqSquared / (kT_target * degreesOfFreedom);
 
         auto applyNoseHoover = [factor](auto &atom)
-        { atom->addForce(-factor * atom->get_velocity() * atom->get_mass()); };
+        { atom->add_force(-factor * atom->get_velocity() * atom->get_mass()); };
 
         std::ranges::for_each(simulationBox.get_atoms(), applyNoseHoover);
     }

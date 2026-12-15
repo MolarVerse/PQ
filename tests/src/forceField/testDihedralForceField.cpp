@@ -115,10 +115,10 @@ TEST_F(TestDihedralForceField, calculateEnergyAndForces)
     atom3->set_partialCharge(1.0 * elementary_charge);
     atom4->set_partialCharge(-0.5 * elementary_charge);
 
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
-    molecule.addAtom(atom3);
-    molecule.addAtom(atom4);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
+    molecule.add_atoms(atom3);
+    molecule.add_atoms(atom4);
 
     auto bondForceField = ff::DihedralForceField(
         {&molecule, &molecule, &molecule, &molecule},

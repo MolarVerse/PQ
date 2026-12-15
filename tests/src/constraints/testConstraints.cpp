@@ -240,7 +240,7 @@ TEST_F(TestConstraints, projectForcesWithMShakeKeepsTheMoleculeRigid)
         atom->initMass();
         atom->set_position(positions[index]);
         atom->set_velocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
-        molecule.addAtom(atom);
+        molecule.add_atoms(atom);
     }
 
     auto mShakeRef = constraints::MShakeReference();
@@ -256,7 +256,7 @@ TEST_F(TestConstraints, projectForcesWithMShakeKeepsTheMoleculeRigid)
         },
         false
     );
-    simulationBox.addMolecule(molecule);
+    simulationBox.add_molecules(molecule);
 
     auto &atoms = simulationBox.get_molecules()[0].get_atoms();
     atoms[0]->set_force(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
@@ -264,7 +264,7 @@ TEST_F(TestConstraints, projectForcesWithMShakeKeepsTheMoleculeRigid)
     atoms[2]->set_force(Force3D::zero());
     for (const auto &atom : atoms)
     {
-        simulationBox.addAtom(atom);
+        simulationBox.add_atoms(atom);
     }
 
     constraints.projectForces(simulationBox);
@@ -470,8 +470,8 @@ TEST_F(TestConstraints, applyShakeToPositionsConvergesOnAWideTriangle)
     const auto displace = [](molsys::SimulationBox &simulationBox)
     {
         auto &atoms = simulationBox.get_atoms();
-        atoms[1]->addPosition(linalg::Vec3D(0.01, 0.0, 0.0) * angstrom);
-        atoms[2]->addPosition(linalg::Vec3D(0.0, 0.01, 0.0) * angstrom);
+        atoms[1]->add_position(linalg::Vec3D(0.01, 0.0, 0.0) * angstrom);
+        atoms[2]->add_position(linalg::Vec3D(0.0, 0.01, 0.0) * angstrom);
     };
 
     constraints::Constraints mdConstraints(mdSettings);

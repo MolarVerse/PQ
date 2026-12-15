@@ -240,8 +240,8 @@ namespace engine
 
                 _ringPolymerBeadsPhysicalData[i].addRingPolymerEnergy(energy);
 
-                atom1.addForce(force);
-                atom2.addForce(-force);
+                atom1.add_force(force);
+                atom2.add_force(-force);
             }
         }
     }
@@ -277,9 +277,9 @@ namespace engine
                 const auto vel   = atom.get_velocity() / nBeads;
                 const auto force = atom.get_force() / nBeads;
 
-                get_simulationBox().get_atoms(i).addPosition(pos);
-                get_simulationBox().get_atoms(i).addVelocity(vel);
-                get_simulationBox().get_atoms(i).addForce(force);
+                get_simulationBox().get_atoms(i).add_position(pos);
+                get_simulationBox().get_atoms(i).add_velocity(vel);
+                get_simulationBox().get_atoms(i).add_force(force);
             }
         };
 

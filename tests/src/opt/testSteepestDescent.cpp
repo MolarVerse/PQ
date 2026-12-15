@@ -54,8 +54,8 @@ namespace
         atom1->set_force(force0);
         atom2->set_force(force1);
 
-        box.addAtom(atom1);
-        box.addAtom(atom2);
+        box.add_atoms(atom1);
+        box.add_atoms(atom2);
 
         return box;
     }

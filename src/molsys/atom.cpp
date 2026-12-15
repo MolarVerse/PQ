@@ -60,12 +60,6 @@ namespace molsys
      */
     void Atom::updateOldForce() { _forceOld = _force; }
 
-    /*******************
-     *                 *
-     * scaling methods *
-     *                 *
-     *******************/
-
     /**
      * @brief scales the velocity of the atom
      *
@@ -99,53 +93,6 @@ namespace molsys
     {
         _force *= scaleFactor;
     }
-
-    /**
-     * @brief add a Pos3D to the current position of the atom
-     *
-     * @param position
-     */
-    void Atom::addPosition(const Pos3D &position) { _position += position; }
-
-    /**
-     * @brief  add a Vel3D to the current velocity of the atom
-     *
-     * @param velocity
-     */
-    void Atom::addVelocity(const Vel3D &velocity) { _velocity += velocity; }
-
-    /**
-     * @brief add a Force3D to the current force of the atom calculated
-     * from the inner region method of the hybrid calculation
-     *
-     * @param force
-     */
-    void Atom::addForceInner(const Force3D &force) { _forceInner += force; }
-
-    /**
-     * @brief add a Force3D to the current force of the atom calculated
-     * from the outer region method of the hybrid calculation
-     *
-     * @param force
-     */
-    void Atom::addForceOuter(const Force3D &force) { _forceOuter += force; }
-
-    /**
-     * @brief set the force of the atom to zero
-     */
-    void Atom::set_forceToZero() { _force = Force::zero(); }
-
-    /**
-     * @brief set the inner force of the atom calculated from the outer region
-     * method of the hybrid calculation to zero
-     */
-    void Atom::set_innerForceToZero() { _forceInner = Force::zero(); }
-
-    /**
-     * @brief set the outer force of the atom calculated from the outer region
-     * method of the hybrid calculation to zero
-     */
-    void Atom::set_outerForceToZero() { _forceOuter = Force::zero(); }
 
     /**
      * @brief reset the qm charge of the atom to its default state

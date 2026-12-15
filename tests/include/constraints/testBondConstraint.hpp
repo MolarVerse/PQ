@@ -66,11 +66,11 @@ inline void TestBondConstraint::SetUp()
     atom1->set_velocity(Vel::zero());
     atom2->set_velocity(Vel::zero() + 1.0 * angstrom / s);
 
-    molecule1.addAtom(atom1);
-    molecule1.addAtom(atom2);
+    molecule1.add_atoms(atom1);
+    molecule1.add_atoms(atom2);
 
     _box = std::make_unique<molsys::SimulationBox>();
-    _box->addMolecule(molecule1);
+    _box->add_molecules(molecule1);
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}

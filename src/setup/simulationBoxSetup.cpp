@@ -128,7 +128,7 @@ namespace setup
             const auto numberOfAtoms = molecule.getNumberOfAtoms();
 
             for (MolecularAtomIndex i{0}; i.get() < numberOfAtoms; ++i)
-                molecule.get_atoms(i)->set_name(moleculeType.getAtomName(i));
+                molecule.get_atoms(i)->set_name(moleculeType.get_atomNames(i));
         };
 
         std::ranges::for_each(simBox.get_molecules(), setAtomNamesOfMolecule);
@@ -166,8 +166,9 @@ namespace setup
             for (MolecularAtomIndex i{0}; i.get() < nAtoms; ++i)
             {
                 const auto externalAtomType =
-                    moleculeType.getExternalAtomType(i);
-                molecule.get_atoms(i)->set_atomType(moleculeType.get_atomType(i)
+                    moleculeType.get_externalAtomTypes(i);
+                molecule.get_atoms(i)->set_atomType(
+                    moleculeType.get_atomTypes(i)
                 );
                 molecule.get_atoms(i)->set_externalAtomType(externalAtomType);
             }
@@ -194,14 +195,14 @@ namespace setup
             auto       moleculeType = simBox.findMoleculeType(molType);
             const auto nAtoms       = molecule.getNumberOfAtoms();
 
-            if (moleculeType.getExternalGlobalVDWTypes().size() != nAtoms)
+            if (moleculeType.get_externalGlobalVDWTypes().size() != nAtoms)
             {
                 throw exc::InternalException(
                     std::format(
                         "\nin simulationBoxSetup.cpp: setExternalVDWTypes()\n"
                         "Number of external VDW types ({}) does not match "
                         "number of atoms ({}) in molecule type {}",
-                        moleculeType.getExternalGlobalVDWTypes().size(),
+                        moleculeType.get_externalGlobalVDWTypes().size(),
                         nAtoms,
                         molType.toString()
                     )
@@ -211,7 +212,7 @@ namespace setup
             for (MolecularAtomIndex i{0}; i.get() < nAtoms; ++i)
             {
                 const auto extVDWType =
-                    moleculeType.getExternalGlobalVDWTypes()[i.get()];
+                    moleculeType.get_externalGlobalVDWTypes()[i.get()];
                 molecule.get_atoms(i)->set_externalGlobalVDWType(extVDWType);
             }
         };
@@ -243,7 +244,7 @@ namespace setup
             for (MolecularAtomIndex i{0}; i.get() < nAtoms; ++i)
             {
                 const auto partialCharge =
-                    moleculeType.getPartialCharges()[i.get()];
+                    moleculeType.get_partialCharges()[i.get()];
                 molecule.get_atoms(i)->set_partialCharge(partialCharge);
             }
         };

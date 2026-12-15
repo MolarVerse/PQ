@@ -65,8 +65,8 @@ inline void TestVirial::SetUp()
     molecule1.set_centerOfMass(
         Pos3D{1.0 * angstrom, 1.0 * angstrom, 1.0 * angstrom}
     );
-    molecule1.addAtom(atom1);
-    molecule1.addAtom(atom2);
+    molecule1.add_atoms(atom1);
+    molecule1.add_atoms(atom2);
 
     auto molecule2 = molsys::Molecule();
 
@@ -76,14 +76,14 @@ inline void TestVirial::SetUp()
     atom3->set_force(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
     atom3->set_shiftForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol);
     molecule2.set_centerOfMass(Pos3D{Pos::zero()});
-    molecule2.addAtom(atom3);
+    molecule2.add_atoms(atom3);
 
-    _simBox->addMolecule(molecule1);
-    _simBox->addMolecule(molecule2);
+    _simBox->add_molecules(molecule1);
+    _simBox->add_molecules(molecule2);
 
-    _simBox->addAtom(atom1);
-    _simBox->addAtom(atom2);
-    _simBox->addAtom(atom3);
+    _simBox->add_atoms(atom1);
+    _simBox->add_atoms(atom2);
+    _simBox->add_atoms(atom3);
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
