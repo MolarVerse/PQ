@@ -119,9 +119,9 @@ TEST_F(TestSetup, setAtomTypes)
     simulationBoxSetup.setAtomTypes();
 
     auto molecule2 = _engine->get_simulationBox().get_molecules()[0];
-    EXPECT_EQ(molecule2.get_atomType(MolecularAtomIndex{0}), AtomType{0});
-    EXPECT_EQ(molecule2.get_atomType(MolecularAtomIndex{1}), AtomType{1});
-    EXPECT_EQ(molecule2.get_atomType(MolecularAtomIndex{2}), AtomType{2});
+    EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{0}), AtomType{0});
+    EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{1}), AtomType{1});
+    EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{2}), AtomType{2});
     EXPECT_EQ(
         molecule2.get_atoms(MolecularAtomIndex{0})->get_externalAtomType(),
         ExtAtomType{0}
@@ -168,9 +168,9 @@ TEST_F(TestSetup, setExternalVDWTypes)
     const auto &moleculeResult =
         _engine->get_simulationBox().get_molecules()[0];
 
-    EXPECT_EQ(moleculeResult.get_externalGlobalVDWTypes()[0], ExtVdwType{0});
-    EXPECT_EQ(moleculeResult.get_externalGlobalVDWTypes()[1], ExtVdwType{1});
-    EXPECT_EQ(moleculeResult.get_externalGlobalVDWTypes()[2], ExtVdwType{2});
+    EXPECT_EQ(moleculeResult.getExternalGlobalVDWTypes()[0], ExtVdwType{0});
+    EXPECT_EQ(moleculeResult.getExternalGlobalVDWTypes()[1], ExtVdwType{1});
+    EXPECT_EQ(moleculeResult.getExternalGlobalVDWTypes()[2], ExtVdwType{2});
 }
 
 TEST_F(TestSetup, setPartialCharges)
@@ -290,15 +290,15 @@ TEST_F(TestSetup, testSetAtomicNumbers)
         _engine->get_simulationBox().get_molecules()[0];
 
     EXPECT_EQ(
-        moleculeResult.get_atomicNumber(MolecularAtomIndex{0}),
+        moleculeResult.getAtomicNumber(MolecularAtomIndex{0}),
         AtomNumber{6}
     );
     EXPECT_EQ(
-        moleculeResult.get_atomicNumber(MolecularAtomIndex{1}),
+        moleculeResult.getAtomicNumber(MolecularAtomIndex{1}),
         AtomNumber{1}
     );
     EXPECT_EQ(
-        moleculeResult.get_atomicNumber(MolecularAtomIndex{2}),
+        moleculeResult.getAtomicNumber(MolecularAtomIndex{2}),
         AtomNumber{8}
     );
 }

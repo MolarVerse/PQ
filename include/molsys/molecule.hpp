@@ -111,8 +111,7 @@ namespace molsys
         void scaleVelocity(const QuantityTensor3D &);
 
         [[nodiscard]] size_t                  getNumberOfAtomTypes() const;
-        [[nodiscard]] std::vector<ExtVdwType> get_externalGlobalVDWTypes(
-        ) const;
+        [[nodiscard]] std::vector<ExtVdwType> getExternalGlobalVDWTypes() const;
 
         [[nodiscard]] std::vector<Mass>   getAtomMasses() const;
         [[nodiscard]] Mass                getMolMass() const;
@@ -168,15 +167,14 @@ namespace molsys
         [[nodiscard]]
         const ShiftForce3D &getAtomShiftForce(MolecularAtomIndex index) const;
 
-        [[nodiscard]] AtomNumber get_atomicNumber(
-            MolecularAtomIndex index
-        ) const;
+        [[nodiscard]]
+        AtomNumber             getAtomicNumber(MolecularAtomIndex index) const;
         [[nodiscard]] Mass     getAtomMass(MolecularAtomIndex index) const;
         [[nodiscard]] Charge   getPartialCharge(MolecularAtomIndex index) const;
-        [[nodiscard]] AtomType get_atomType(MolecularAtomIndex index) const;
+        [[nodiscard]] AtomType getAtomType(MolecularAtomIndex index) const;
         [[nodiscard]] std::string getAtomName(MolecularAtomIndex index) const;
         [[nodiscard]]
-        VdwType get_internalGlobalVDWType(MolecularAtomIndex index) const;
+        VdwType getInternalGlobalVDWType(MolecularAtomIndex index) const;
 
         [[nodiscard]] size_t getNumberOfAtoms() const;
 

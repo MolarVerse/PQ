@@ -187,7 +187,7 @@ namespace molsys
      *
      * @return std::vector<ExtVdwType>
      */
-    std::vector<ExtVdwType> Molecule::get_externalGlobalVDWTypes() const
+    std::vector<ExtVdwType> Molecule::getExternalGlobalVDWTypes() const
     {
         std::vector<ExtVdwType> externalGlobalVDWTypes;
 
@@ -463,7 +463,7 @@ namespace molsys
      * @param index
      * @return AtomNumber
      */
-    AtomNumber Molecule::get_atomicNumber(MolecularAtomIndex index) const
+    AtomNumber Molecule::getAtomicNumber(MolecularAtomIndex index) const
     {
         return _atoms[index.get()]->get_atomicNumber();
     }
@@ -496,7 +496,7 @@ namespace molsys
      * @param index
      * @return AtomType
      */
-    AtomType Molecule::get_atomType(MolecularAtomIndex index) const
+    AtomType Molecule::getAtomType(MolecularAtomIndex index) const
     {
         return _atoms[index.get()]->get_atomType();
     }
@@ -507,7 +507,7 @@ namespace molsys
      * @param index
      * @return VdwType
      */
-    VdwType Molecule::get_internalGlobalVDWType(MolecularAtomIndex index) const
+    VdwType Molecule::getInternalGlobalVDWType(MolecularAtomIndex index) const
     {
         return _atoms[index.get()]->get_internalGlobalVDWType();
     }
