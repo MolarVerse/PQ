@@ -382,7 +382,8 @@ namespace engine
 
     /**
      * @brief write the trajectory files (xyz, velocity, force and charge,
-     * or one extxyz, H5MD or ASE file) and the restart file of one frame
+     * or one extxyz, H5MD, ASE or Zarr file) and the restart file of one
+     * frame
      *
      * @param frame
      * @param step

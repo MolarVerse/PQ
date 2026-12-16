@@ -1,0 +1,1 @@
+- The ASE trajectory writer builds its JSON with a generic `out::json::JsonObject`, and the H5MD output takes its groups, attributes, units and per-frame values from one layout description in `out::h5md`, so other formats can share both (#1382).
