@@ -109,7 +109,7 @@ namespace QM
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
             atomicNumbers.push_back(
-                static_cast<int>(atom->getAtomicNumber().get())
+                static_cast<int>(atom->get_atomicNumber().get())
             );
         }
 
@@ -122,7 +122,7 @@ namespace QM
         constexpr auto virialSize = std::size_t{6};
 
         // Symmetrix takes the lattice vectors as rows, PQ keeps them as columns
-        const auto boxMatrix = simulationBox.getBox().getBoxMatrix();
+        const auto boxMatrix = simulationBox.get_box()->getBoxMatrix();
         std::array<double, cellSize> cell{};
         for (std::size_t row = 0; row < 3; ++row)
         {
@@ -164,7 +164,7 @@ namespace QM
         auto offset = std::size_t{0};
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            atom->setForce(
+            atom->set_force(
                 {forces[offset] * eV * avogadro_constant / angstrom,
                  forces[offset + 1] * eV * avogadro_constant / angstrom,
                  forces[offset + 2] * eV * avogadro_constant / angstrom}
@@ -310,17 +310,17 @@ namespace QM
             _unwrappedPositions.clear();
             for (const auto &atom : simulationBox.getActiveAtoms())
             {
-                _unwrappedPositions.push_back(atom->getPosition());
+                _unwrappedPositions.push_back(atom->get_position());
             }
             return;
         }
 
-        const auto &box      = simulationBox.getBox();
+        const auto &box      = simulationBox.get_box();
         auto        position = _unwrappedPositions.begin();
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            const auto step  = atom->getPosition() - *position;
-            *position       += step - box.calcShiftVector(step);
+            const auto step  = atom->get_position() - *position;
+            *position       += step - box->calcShiftVector(step);
             ++position;
         }
     }

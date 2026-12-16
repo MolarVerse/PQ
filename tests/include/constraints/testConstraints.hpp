@@ -232,13 +232,13 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::
         auto molecule = molsys::Molecule();
         auto atom     = std::make_shared<molsys::Atom>();
 
-        atom->setPosition(positions[index] * angstrom);
-        atom->setVelocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
-        atom->setMass(masses[index] * g_per_mol);
+        atom->set_position(positions[index] * angstrom);
+        atom->set_velocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
+        atom->set_mass(masses[index] * g_per_mol);
 
-        molecule.addAtom(atom);
-        simulationBox->addMolecule(molecule);
-        simulationBox->addAtom(atom);
+        molecule.add_atoms(atom);
+        simulationBox->add_molecules(molecule);
+        simulationBox->add_atoms(atom);
     }
 
     molsys::OrthorhombicBox orthoBox{
@@ -246,9 +246,9 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::
     };
     simulationBox->setBox(orthoBox, false);
 
-    for (auto &molecule : simulationBox->getMolecules())
+    for (auto &molecule : simulationBox->get_molecules())
     {
-        molecule.calculateCenterOfMass(simulationBox->getBox());
+        molecule.calculateCenterOfMass(*simulationBox->get_box());
     }
 
     return simulationBox;

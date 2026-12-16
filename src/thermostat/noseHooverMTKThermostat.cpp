@@ -137,7 +137,7 @@ namespace thermostat
         physicalData.calculateTemperature(simulationBox);
 
         const auto degreesOfFreedom =
-            static_cast<double>(simulationBox.getDegreesOfFreedom());
+            static_cast<double>(simulationBox.get_degreesOfFreedom());
         const auto thermalEnergyTarget =
             targetTemperature.quantity_from_zero() * gas_constant;
         const auto couplingFreq        = _getNHSettings().get_nhCouplingFreq();
@@ -213,9 +213,9 @@ namespace thermostat
             chi[length - 1] += 0.5 * subStep * force(length - 1);
         }
 
-        for (const auto &atom : simulationBox.getAtoms())
+        for (const auto &atom : simulationBox.get_atoms())
         {
-            atom->setVelocity(velocityScale * atom->getVelocity());
+            atom->set_velocity(velocityScale * atom->get_velocity());
         }
     }
 

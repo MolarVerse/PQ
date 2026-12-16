@@ -43,9 +43,9 @@ namespace
     void addAtom(engine::Engine &engine, double xPosition)
     {
         auto atom = std::make_shared<molsys::Atom>();
-        atom->setPosition(linalg::Vec3D{xPosition, 0.0, 0.0} * angstrom);
+        atom->set_position(linalg::Vec3D{xPosition, 0.0, 0.0} * angstrom);
 
-        engine.get_simulationBox().addAtom(atom);
+        engine.get_simulationBox().add_atoms(atom);
     }
 
     cv::CVSpecManager makeCVSpecs()
@@ -54,12 +54,12 @@ namespace
         cvSpecManager.addCVSpec(
             {.label       = CVLabel{"d1"},
              .type        = CVType::Distance,
-             .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+             .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
         );
         cvSpecManager.addCVSpec(
             {.label       = CVLabel{"d2"},
              .type        = CVType::Distance,
-             .atomIndices = {AtomIndex{1}, AtomIndex{2}}}
+             .atomIndices = {GlobalAtomIndex{1}, GlobalAtomIndex{2}}}
         );
         return cvSpecManager;
     }

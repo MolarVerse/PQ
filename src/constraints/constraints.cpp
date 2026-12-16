@@ -384,7 +384,7 @@ namespace constraints
                 continue;
 
             auto centerOfMassDistance =
-                molecule1->getCenterOfMass() - molecule2->getCenterOfMass();
+                molecule1->get_centerOfMass() - molecule2->get_centerOfMass();
             simulationBox.applyPBC(centerOfMassDistance);
 
             impulseVirial += tensorProduct(
@@ -417,27 +417,27 @@ namespace constraints
     {
         size_t index = 0;
 
-        for (const auto &molecule : simulationBox.getMolecules())
+        for (const auto &molecule : simulationBox.get_molecules())
         {
-            if (!_mShake->isMShakeType(molecule.getMoltype()))
+            if (!_mShake->isMShakeType(molecule.get_moltype()))
             {
                 continue;
             }
 
-            const auto &atoms  = molecule.getAtoms();
-            const auto  origin = useOldPositions ? atoms[0]->getPositionOld()
-                                                 : atoms[0]->getPosition();
+            const auto &atoms  = molecule.get_atoms();
+            const auto  origin = useOldPositions ? atoms[0]->get_positionOld()
+                                                 : atoms[0]->get_position();
 
             for (const auto &atom : atoms)
             {
-                auto position  = useOldPositions ? atom->getPositionOld()
-                                                 : atom->getPosition();
+                auto position  = useOldPositions ? atom->get_positionOld()
+                                                 : atom->get_position();
                 position      -= origin;
                 simulationBox.applyPBC(position);
 
                 const auto momentum =
-                    atom->getMass() *
-                    (atom->getVelocity() - velocitiesBefore[index]);
+                    atom->get_mass() *
+                    (atom->get_velocity() - velocitiesBefore[index]);
 
                 _mShakeImpulseVirial += tensorProduct(position, momentum);
 
@@ -459,16 +459,16 @@ namespace constraints
     {
         std::vector<Vel3D> velocities;
 
-        for (const auto &molecule : simulationBox.getMolecules())
+        for (const auto &molecule : simulationBox.get_molecules())
         {
-            if (!_mShake->isMShakeType(molecule.getMoltype()))
+            if (!_mShake->isMShakeType(molecule.get_moltype()))
             {
                 continue;
             }
 
-            for (const auto &atom : molecule.getAtoms())
+            for (const auto &atom : molecule.get_atoms())
             {
-                velocities.push_back(atom->getVelocity());
+                velocities.push_back(atom->get_velocity());
             }
         }
 

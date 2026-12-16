@@ -54,10 +54,10 @@ namespace benchSetup
 
         for (std::size_t mol = 0; mol < nMolecules; ++mol)
         {
-            const AtomIndex atom1{4 * mol};
-            const AtomIndex atom2{(4 * mol) + 1};
-            const AtomIndex atom3{(4 * mol) + 2};
-            const AtomIndex atom4{(4 * mol) + 3};
+            const GlobalAtomIndex atom1{4 * mol};
+            const GlobalAtomIndex atom2{(4 * mol) + 1};
+            const GlobalAtomIndex atom3{(4 * mol) + 2};
+            const GlobalAtomIndex atom4{(4 * mol) + 3};
 
             const CVLabel distance{std::format("distance_{}", mol)};
             const CVLabel angle{std::format("angle_{}", mol)};

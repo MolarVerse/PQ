@@ -187,7 +187,7 @@ namespace cv
         oldForces.reserve(atoms.size());
         for (const auto *atom : atoms)
         {
-            oldForces.push_back(atom->getForce());
+            oldForces.push_back(atom->get_force());
         }
 
         entry.energy = entry.bias->evaluate(simulationBox);
@@ -197,10 +197,10 @@ namespace cv
         for (size_t index = 1; index < atoms.size(); ++index)
         {
             auto dPosition =
-                atoms[index]->getPosition() - atoms[0]->getPosition();
+                atoms[index]->get_position() - atoms[0]->get_position();
             simulationBox.applyPBC(dPosition);
 
-            const auto dForce = atoms[index]->getForce() - oldForces[index];
+            const auto dForce = atoms[index]->get_force() - oldForces[index];
 
             virial += tensorProduct(dPosition, dForce);
         }

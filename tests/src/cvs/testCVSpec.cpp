@@ -253,13 +253,14 @@ TEST(TestCVSpecManager, specsKeepTheirOrder)
         manager.addCVSpec(
             {.label       = CVLabel{label},
              .type        = CVType::Distance,
-             .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+             .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
         );
     }
     manager.addCVSpec(
-        {.label       = CVLabel{"a"},
-         .type        = CVType::Angle,
-         .atomIndices = {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}}
+        {.label = CVLabel{"a"},
+         .type  = CVType::Angle,
+         .atomIndices =
+             {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}}
     );
 
     const auto &specs = manager.get_specs();

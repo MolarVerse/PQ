@@ -217,7 +217,7 @@ namespace engine
                 const auto rawDelta =
                     atom2.get_position() - atom1.get_position();
                 const auto deltaPos =
-                    rawDelta - bead1.getBox().calcShiftVector(rawDelta);
+                    rawDelta - bead1.get_box()->calcShiftVector(rawDelta);
 
                 const auto forceConstant = rpmd_factor * atom1.get_mass();
                 const auto force         = forceConstant * deltaPos;
@@ -278,11 +278,11 @@ namespace engine
 
         std::ranges::for_each(_ringPolymerBeads, addCoordinates);
 
-        for (auto &atom : get_simulationBox().getAtoms())
+        for (auto &atom : get_simulationBox().get_atoms())
         {
-            auto position = atom->getPosition();
+            auto position = atom->get_position();
             get_simulationBox().applyPBC(position);
-            atom->setPosition(position);
+            atom->set_position(position);
         }
     }
 
