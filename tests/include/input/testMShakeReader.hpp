@@ -26,6 +26,7 @@
 #include <gtest/gtest.h>
 
 #include "mmmdEngine.hpp"
+#include "simulationBox.hpp"
 
 /**
  * @class TestMShakeReader
@@ -38,6 +39,7 @@ class TestMShakeReader : public ::testing::Test
    protected:
     Settings                        _settings;
     std::unique_ptr<engine::Engine> _engine;
+    molsys::SimulationBox           _simulationBox;
 
     void SetUp() override;
 };

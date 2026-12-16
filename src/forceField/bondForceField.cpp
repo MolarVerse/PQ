@@ -69,12 +69,12 @@ namespace ff
      * @param potentialSettings the settings for the potential calculations
      */
     void BondForceField::calculateEnergyAndForces(
-        const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData,
-        const pot::CoulombPotential &coulombPot,
-        pot::NonCoulombPotential    &nonCoulombPot,
-        SmoothingMethod              smoothing,
-        const PotentialSettings     &potentialSettings
+        const molsys::SimulationBox    &simulationBox,
+        physicalData::PhysicalData     &physicalData,
+        const pot::CoulombPotential    &coulombPot,
+        const pot::NonCoulombPotential &nonCoulombPot,
+        SmoothingMethod                 smoothing,
+        const PotentialSettings        &potentialSettings
     )
     {
         const auto &molecules = get_molecules();

@@ -67,13 +67,15 @@ namespace opt
         intraNonBonded.calculate(
             simulationBox,
             physicalData,
-            _getSettings().potentialSettings
+            _getSettings().potentialSettings,
+            *_getPotential().get_nonCoulombPot()
         );
 
         _getForceField().calculateBondedInteractions(
             simulationBox,
             physicalData,
-            _getSettings().potentialSettings
+            _getSettings().potentialSettings,
+            *_getPotential().get_nonCoulombPot()
         );
     }
 

@@ -32,21 +32,21 @@ namespace ff
 {
     template <typename T>
     Force correctLinker(
-        const pot::CoulombPotential &coulombPotential,
-        pot::NonCoulombPotential    &nonCoulombPotential,
-        physicalData::PhysicalData  &physicalData,
-        const molsys::Molecule      *molecule_i,
-        const molsys::Molecule      *molecule_j,
-        AtomIndex                    atomIndex1,
-        AtomIndex                    atomIndex2,
-        const Distance              &distance,
-        double                       scale14Coulomb,
-        double                       scale14VDW
+        const pot::CoulombPotential    &coulombPotential,
+        const pot::NonCoulombPotential &nonCoulombPotential,
+        physicalData::PhysicalData     &physicalData,
+        const molsys::Molecule         *molecule_i,
+        const molsys::Molecule         *molecule_j,
+        AtomIndex                       atomIndex1,
+        AtomIndex                       atomIndex2,
+        const Distance                 &distance,
+        double                          scale14Coulomb,
+        double                          scale14VDW
     );
 }   // namespace ff
 
-#ifndef FORCE_FIELD__FORCEFIELD_TPP
-#include "forcefield.tpp"   // IWYU pragma: export
+#ifndef FORCE_FIELD__FORCE_FIELD_TPP
+#include "forceField.tpp"   // IWYU pragma: export
 #endif
 
 #endif   // FORCE_FIELD__FORCE_FIELD_HPP

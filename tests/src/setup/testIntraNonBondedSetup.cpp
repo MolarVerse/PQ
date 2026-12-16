@@ -45,15 +45,15 @@ TEST_F(TestSetup, setupIntraNonBonded)
 
     auto& intraNonBonded = _engine->get_intraNonBonded();
     intraNonBonded.addIntraNonBondedContainer(intraNonBondedContainer);
-    _engine->get_simulationBox().addMolecule(molecule);
+    _simulationBox.addMolecule(molecule);
 
     _settings->generalSettings.deactivateIntraNonBondedByUser();
-    setup::setupIntraNonBonded(*_engine);
+    setup::setupIntraNonBonded(*_engine, *_settings, _simulationBox);
 
     EXPECT_EQ(intraNonBonded.getIntraNonBondedMaps().size(), 0);
 
     _settings->generalSettings.activateIntraNonBondedByUser();
-    setup::setupIntraNonBonded(*_engine);
+    setup::setupIntraNonBonded(*_engine, *_settings, _simulationBox);
 
     EXPECT_EQ(intraNonBonded.getIntraNonBondedMaps().size(), 1);
 }

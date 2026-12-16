@@ -165,10 +165,10 @@ namespace pot
      * @param pot
      */
     void Potential::setNonCoulombPotential(
-        const std::shared_ptr<NonCoulombPotential> &pot
+        std::unique_ptr<NonCoulombPotential> pot
     )
     {
-        _nonCoulombPot = pot;
+        _nonCoulombPot = std::move(pot);
     }
 
     /***************************
@@ -188,16 +188,6 @@ namespace pot
     }
 
     /**
-     * @brief get the non-coulomb potential
-     *
-     * @return NonCoulombPotential&
-     */
-    NonCoulombPotential &Potential::getNonCoulombPotential() const
-    {
-        return *_nonCoulombPot;
-    }
-
-    /**
      * @brief get the coulomb potential as a shared pointer
      *
      * @return std::shared_ptr<pot::CoulombPotential>
@@ -205,17 +195,6 @@ namespace pot
     std::shared_ptr<CoulombPotential> Potential::getCoulombPotSharedPtr() const
     {
         return _coulombPotential;
-    }
-
-    /**
-     * @brief get the non-coulomb potential as a shared pointer
-     *
-     * @return SharedNonCoulombPot
-     */
-    std::shared_ptr<NonCoulombPotential> Potential::getNonCoulombPotSharedPtr(
-    ) const
-    {
-        return _nonCoulombPot;
     }
 
 }   // namespace pot

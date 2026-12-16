@@ -395,12 +395,13 @@ TEST_F(TestForceField, calculateBondedInteractions)
     forceField.setCoulombPotential(
         std::make_shared<pot::CoulombShiftedPotential>(coulombPotential)
     );
-    forceField.setNonCoulombPotential(
-        std::make_shared<pot::ForceFieldNonCoulomb>(*_nonCoulombPotential)
-    );
 
-    forceField
-        .calculateBondedInteractions(box, physicalData, potentialSettings);
+    forceField.calculateBondedInteractions(
+        box,
+        physicalData,
+        potentialSettings,
+        *_nonCoulombPotential
+    );
 
     EXPECT_NE(physicalData.get_bondEnergy(), EnergyPerMol::zero());
     EXPECT_NE(physicalData.get_angleEnergy(), EnergyPerMol::zero());

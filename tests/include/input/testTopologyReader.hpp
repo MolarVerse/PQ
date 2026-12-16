@@ -30,6 +30,7 @@
 #include "fileSettings.hpp"
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
+#include "simulationBox.hpp"
 #include "topologyReader.hpp"
 
 /**
@@ -44,6 +45,7 @@ class TestTopologyReader : public ::testing::Test
     Settings                                         _settings;
     std::unique_ptr<engine::Engine>                  _engine;
     std::unique_ptr<input::topology::TopologyReader> _topologyReader;
+    molsys::SimulationBox                            _simulationBox;
 
     void SetUp() override;
 };
@@ -66,15 +68,15 @@ inline void TestTopologyReader::SetUp()
     //       and works therefore for all derived classes
     _engine = std::make_unique<engine::MMMDEngine>(_settings);
 
-    _engine->get_simulationBox().addMolecule(molecule1);
-    _engine->get_simulationBox().addMolecule(molecule2);
+    _simulationBox.addMolecule(molecule1);
+    _simulationBox.addMolecule(molecule2);
 
     _settings.fileSettings.set_topologyFileByUser(
         "data/topologyReader/topology.top"
     );
     _topologyReader = std::make_unique<input::topology::TopologyReader>(
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         _engine->getForceField().get(),
         &_engine->get_constraints()
     );

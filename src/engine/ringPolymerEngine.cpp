@@ -87,13 +87,16 @@ namespace engine
         const auto outputFreq = outputSettings.get_outputFrequency();
         const auto effStep    = getStep() + startingStepCount;
 
+        auto &simBox   = *_get_simulationBox();
+        auto &physData = *_get_physicalData();
+
         if (0 == getStep() % outputFreq)
         {
 #ifdef WITH_MPI
             if (mpi::MPI::isRoot())
 #endif
             {
-                const out::Frame frame{get_simulationBox(), getThermostat()};
+                const out::Frame frame{simBox, *_get_thermostat()};
 
                 // the centroid text files exist only for plain xyz output
                 if (outputSettings.get_trajFormat() == TrajectoryFormat::XYZ)
@@ -150,13 +153,14 @@ namespace engine
 
         if (0 == getStep() % outputFreq)
         {
+            auto &averagePhysData = *_get_averagePhysicalData();
             for (size_t i = 0; i < _ringPolymerBeads.size(); ++i)
                 averageRPMDData[i].makeAverages(
                     static_cast<double>(outputFreq)
                 );
 
-            get_physicalData().copy(mean(rpmdData));
-            get_averagePhysicalData() = mean(averageRPMDData);
+            physData.copy(mean(rpmdData));
+            averagePhysData = mean(averageRPMDData);
 
             const auto simTime = calculateTotalSimulationTime(
                 timeStep,
@@ -167,23 +171,14 @@ namespace engine
             if (mpi::MPI::isRoot())
 #endif
             {
-                getEngineOutput().writeEnergyFile(
-                    effStep,
-                    get_averagePhysicalData(),
-                    getSettings()
-                );
-                getEngineOutput().writeInstantEnergyFile(
-                    effStep,
-                    get_physicalData(),
-                    getSettings()
-                );
-                getEngineOutput().writeMomentumFile(
-                    effStep,
-                    get_averagePhysicalData()
-                );
+                getEngineOutput()
+                    .writeEnergyFile(effStep, averagePhysData, getSettings());
+                getEngineOutput()
+                    .writeInstantEnergyFile(effStep, physData, getSettings());
+                getEngineOutput().writeMomentumFile(effStep, averagePhysData);
                 getEngineOutput().getInfoOutput().write(
                     simTime,
-                    get_averagePhysicalData(),
+                    averagePhysData,
                     getSettings()
                 );
 
@@ -196,7 +191,7 @@ namespace engine
             for (size_t i = 0; i < _ringPolymerBeads.size(); ++i)
                 averageRPMDData[i] = physicalData::PhysicalData();
 
-            get_averagePhysicalData() = physicalData::PhysicalData();
+            averagePhysData = physicalData::PhysicalData();
         }
 
         for (size_t i = 0; i < _ringPolymerBeads.size(); ++i)
@@ -256,7 +251,7 @@ namespace engine
         const auto numberOfBeads = _ringPolymerBeads.size();
 
         std::ranges::for_each(
-            get_simulationBox().getAtoms(),
+            _get_simulationBox()->getAtoms(),
             [](auto &atom)
             {
                 atom->setPosition(Pos3D::zero());
@@ -276,9 +271,10 @@ namespace engine
                 const auto vel   = atom.getVelocity() / nBeads;
                 const auto force = atom.getForce() / nBeads;
 
-                get_simulationBox().getAtom(i).addPosition(pos);
-                get_simulationBox().getAtom(i).addVelocity(vel);
-                get_simulationBox().getAtom(i).addForce(force);
+                auto &atomFromSimulationBox = _get_simulationBox()->getAtom(i);
+                atomFromSimulationBox.addPosition(pos);
+                atomFromSimulationBox.addVelocity(vel);
+                atomFromSimulationBox.addForce(force);
             }
         };
 

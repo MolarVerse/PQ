@@ -28,8 +28,11 @@
 #include "celllist.hpp"
 #include "cvs/bias/biasManager.hpp"
 #include "fileSettings.hpp"
+#include "interWater.hpp"
+#include "intraWater.hpp"
 #include "potentialBruteForce.hpp"
 #include "settings.hpp"
+#include "simulationBox.hpp"
 
 namespace engine
 {
@@ -56,6 +59,8 @@ namespace engine
               settings.referenceSettings,
               settings.unitSettings
           ),
+          _averagePhysicalData{std::make_unique<physicalData::PhysicalData>()},
+          _physicalData{std::make_unique<physicalData::PhysicalData>()},
           _constraints{settings.constraintSettings},
           _intraWater{
               std::make_unique<waterModel::IntraWater>(settings.hybridSettings)
@@ -69,6 +74,9 @@ namespace engine
           _forceField{std::make_shared<ff::ForceField>(settings.hybridSettings
           )},
           _biasManager{std::make_unique<cv::BiasManager>()},
+          _simulationBox{
+              std::make_unique<molsys::SimulationBox>(molsys::SimulationBox())
+          },
           _settings{settings},
           _impl{std::make_unique<Impl>()}
     {
@@ -137,6 +145,21 @@ namespace engine
     )
     {
         _interWater = std::move(interWater);
+    }
+
+    /**
+     * @brief take ownership of the simulation box
+     *
+     * @details defined out of line, because destroying the old box needs the
+     * complete type, while engine.hpp only forward declares it
+     *
+     * @param simulationBox
+     */
+    void Engine::set_simulationBox(
+        std::unique_ptr<molsys::SimulationBox> simulationBox
+    )
+    {
+        _simulationBox = std::move(simulationBox);
     }
 
     /**
@@ -241,6 +264,18 @@ namespace engine
     const cv::BiasManager &Engine::getBiasManager() const
     {
         return *_biasManager;
+    }
+
+    /**
+     * @brief set the current physical data
+     *
+     * @param physicalData
+     */
+    void Engine::setPhysicalData(
+        std::unique_ptr<physicalData::PhysicalData> physicalData
+    )
+    {
+        _physicalData = std::move(physicalData);
     }
 
 }   // namespace engine

@@ -28,15 +28,15 @@
 #include <memory>
 
 #include "atom.hpp"
-#include "coulombShiftedPotential.hpp"
 #include "fileSettings.hpp"
 #include "guffDatReader.hpp"
 #include "guffNonCoulomb.hpp"
-#include "mmmdEngine.hpp"
 #include "molecule.hpp"
 #include "moleculeType.hpp"
 #include "potentialBruteForce.hpp"
 #include "potentialSettings.hpp"
+#include "settings.hpp"
+#include "simulationBox.hpp"
 #include "units/units.hpp"
 
 /**
@@ -50,13 +50,14 @@ class TestGuffDatReader : public ::testing::Test
    protected:
     Settings                                       _settings;
     std::unique_ptr<input::guffdat::GuffDatReader> _guffDatReader;
-    std::unique_ptr<engine::Engine>                _engine;
+    pot::GuffNonCoulomb                            _guffNonCoulomb;
+    molsys::SimulationBox                          _simulationBox;
 
     void SetUp() override;
 
     void TearDown() override;
 
-    void _parseLine(const std::vector<std::string> &line) const;
+    void _parseLine(const std::vector<std::string> &line);
 };
 
 inline void TestGuffDatReader::SetUp()
@@ -107,22 +108,11 @@ inline void TestGuffDatReader::SetUp()
     molecule1.addAtom(atom1);
     molecule1.addAtom(atom2);
 
-    // NOTE: use dummy engine for testing
-    //       this is implemented by base class Engine
-    //       and works therefore for all derived classes
-    _engine = std::make_unique<engine::MMMDEngine>(_settings);
-
-    _engine->get_simulationBox().addMoleculeType(moleculeType1);
-    _engine->get_simulationBox().addMoleculeType(moleculeType2);
-    _engine->get_simulationBox().addMolecule(molecule1);
+    _simulationBox.addMoleculeType(moleculeType1);
+    _simulationBox.addMoleculeType(moleculeType2);
+    _simulationBox.addMolecule(molecule1);
 
     _settings.potentialSettings.setCoulombRadiusCutoffByUser(12.5 * angstrom);
-
-    _engine->makePotential(pot::PotentialBruteForce(_settings.hybridSettings));
-    _engine->getPotential()->makeNonCoulombPotential(pot::GuffNonCoulomb());
-    _engine->getPotential()->makeCoulombPotential(
-        pot::CoulombShiftedPotential(_settings.potentialSettings)
-    );
 
     _settings.fileSettings.set_guffDatFileByUser("data/guffDatReader/guff.dat");
     _settings.potentialSettings.set_nonCoulombTypeByUser(NonCoulombType::GUFF);
@@ -135,17 +125,13 @@ inline void TestGuffDatReader::SetUp()
     _settings.finalize();
 }
 
-inline void TestGuffDatReader::_parseLine(
-    const std::vector<std::string> &line
-) const
+inline void TestGuffDatReader::_parseLine(const std::vector<std::string> &line)
 {
     _guffDatReader->parseLine(
         line,
-        _engine->get_simulationBox(),
+        _simulationBox,
         _settings.potentialSettings.get_nonCoulombRadiusCutoff(),
-        dynamic_cast<pot::GuffNonCoulomb &>(
-            _engine->getPotential()->getNonCoulombPotential()
-        ),
+        _guffNonCoulomb,
         _settings.potentialSettings.get_nonCoulombType(),
         _settings.waterModelSettings.isInterWaterModelSetAndNotNone()
     );

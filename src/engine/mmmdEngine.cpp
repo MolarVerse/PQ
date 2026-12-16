@@ -23,6 +23,8 @@
 #include "mmmdEngine.hpp"
 
 #include "celllist.hpp"
+#include "interWater.hpp"
+#include "intraWater.hpp"
 #include "virial.hpp"
 
 namespace engine
@@ -34,44 +36,49 @@ namespace engine
      */
     void MMMDEngine::calculateForces()
     {
+        auto& simBox   = *_get_simulationBox();
+        auto& physData = *_get_physicalData();
+
         getCellList().updateCellList(
-            get_simulationBox(),
+            simBox,
             getSettings().potentialSettings.get_coulombRadiusCutoff(),
             getSettings().generalSettings
         );
 
         getPotential()->calculateForces(
-            get_simulationBox(),
-            get_physicalData(),
+            simBox,
+            physData,
             getCellList(),
             getSettings().waterModelSettings,
             getSettings().potentialSettings
         );
 
-        _get_interWater().calculate(
-            get_simulationBox(),
-            get_physicalData(),
+        _get_interWater()->calculate(
+            simBox,
+            physData,
             getPotential()->getCoulombPotSharedPtr(),
             getCellList(),
             getSettings().potentialSettings
         );
 
         get_intraNonBonded().calculate(
-            get_simulationBox(),
-            get_physicalData(),
-            getSettings().potentialSettings
+            simBox,
+            physData,
+            getSettings().potentialSettings,
+            *getPotential()->get_nonCoulombPot()
         );
 
-        const auto virial = virial::calculateVirial(get_simulationBox());
-        get_physicalData().set_virial(virial);
+        const auto virial = virial::calculateVirial(*_get_simulationBox());
+        physData.set_virial(virial);
 
         getForceField()->calculateBondedInteractions(
-            get_simulationBox(),
-            get_physicalData(),
-            getSettings().potentialSettings
+            simBox,
+            physData,
+            getSettings().potentialSettings,
+            *getPotential()->get_nonCoulombPot()
         );
 
-        _get_intraWater().calculate(get_simulationBox(), get_physicalData());
+        _get_intraWater()->calculate(simBox, physData);
     }
 
 }   // namespace engine

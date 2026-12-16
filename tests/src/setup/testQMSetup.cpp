@@ -34,6 +34,7 @@
 #include "generalSettings.hpp"
 #include "physicalData.hpp"
 #include "pyscfRunner.hpp"
+#include "qmRunner.hpp"
 #include "qmSettings.hpp"
 #include "qmSetup.hpp"
 #include "qmmdEngine.hpp"
@@ -158,19 +159,20 @@ TEST(TestQMSetup, setupDftbplus)
 {
     Settings settings;
     settings.timings.set_numberOfStepsByUser(100U);
-    engine::QMMDEngine engine(settings);
-    auto               setupQM = setup::QMSetup(engine, settings);
+    auto setupQM = setup::QMSetup(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     setBuildCompatibleQMScript(settings.externalQMSettings);
-    setupQM.setup();
 
-    test::checkType(*engine.getQMRunner(), typeid(QM::DFTBPlusRunner));
+    std::unique_ptr<QM::QMRunner> runner;
+    setupQM.setup(runner);
+
+    test::checkType(*runner, typeid(QM::DFTBPlusRunner));
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::NONE);
 
     ASSERT_THROW_MSG(
-        setupQM.setup(),
+        setupQM.setup(runner),
         exc::InputFileException,
         "A QM based jobType was requested but no valid external program via "
         "\"qm_prog\" provided"
@@ -184,19 +186,19 @@ TEST(TestQMSetup, setupPySCF)
 {
     Settings settings;
     settings.timings.set_numberOfStepsByUser(100U);
-    engine::QMMDEngine engine(settings);
-    auto               setupQM = setup::QMSetup(engine, settings);
+    std::unique_ptr<QM::QMRunner> runner;
+    auto                          setupQM = setup::QMSetup(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::PYSCF);
     setBuildCompatibleQMScript(settings.externalQMSettings);
-    setupQM.setup();
+    setupQM.setup(runner);
 
-    test::checkType(*engine.getQMRunner(), typeid(QM::PySCFRunner));
+    test::checkType(*runner, typeid(QM::PySCFRunner));
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::NONE);
 
     ASSERT_THROW_MSG(
-        setupQM.setup(),
+        setupQM.setup(runner),
         exc::InputFileException,
         "A QM based jobType was requested but no valid external program via "
         "\"qm_prog\" provided"
@@ -210,19 +212,19 @@ TEST(TestQMSetup, setupTurbomoleRunner)
 {
     Settings settings;
     settings.timings.set_numberOfStepsByUser(100U);
-    engine::QMMDEngine engine(settings);
-    auto               setupQM = setup::QMSetup(engine, settings);
+    std::unique_ptr<QM::QMRunner> runner;
+    auto                          setupQM = setup::QMSetup(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
     setBuildCompatibleQMScript(settings.externalQMSettings);
-    setupQM.setup();
+    setupQM.setup(runner);
 
-    test::checkType(*engine.getQMRunner(), typeid(QM::TurbomoleRunner));
+    test::checkType(*runner, typeid(QM::TurbomoleRunner));
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::NONE);
 
     ASSERT_THROW_MSG(
-        setupQM.setup(),
+        setupQM.setup(runner),
         exc::InputFileException,
         "A QM based jobType was requested but no valid external program via "
         "\"qm_prog\" provided"
@@ -239,8 +241,8 @@ TEST(TestQMSetup, setupQMFull)
     setBuildCompatibleQMScript(settings.externalQMSettings);
 
     settings.generalSettings.set_jobTypeByUser(JobType::QM);
-    engine::QMMDEngine engine(settings);
-    EXPECT_NO_THROW(setup::setupQM(engine));
+    std::unique_ptr<QM::QMRunner> runner;
+    EXPECT_NO_THROW(setup::setupQM(runner, settings));
 
     // the log is created by its first write
     static_cast<void>(std::remove("default.log"));
@@ -327,9 +329,9 @@ TEST(TestQMSetup, setupQMLoopTimeLimitDefault)
 {
     Settings settings;
     settings.generalSettings.set_jobTypeByUser(JobType::QM);
-    std::unique_ptr<engine::QMMDEngine> engine =
-        std::make_unique<engine::QMMDEngine>(settings);
-    setup::QMSetup qmSetup(*engine, settings);
+
+    std::unique_ptr<QM::QMRunner> runner;
+    setup::QMSetup                qmSetup(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     settings.externalQMSettings.set_qmScriptFullPathByUser(
@@ -358,10 +360,8 @@ TEST(TestQMSetup, setupQMLoopTimeLimitDefault)
 
 TEST(TestQMSetup, setupQMLoopTimeLimitNegative)
 {
-    Settings                            settings;
-    std::unique_ptr<engine::QMMDEngine> engine =
-        std::make_unique<engine::QMMDEngine>(settings);
-    setup::QMSetup qmSetup(*engine, settings);
+    Settings       settings;
+    setup::QMSetup qmSetup(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     settings.externalQMSettings.set_qmScriptFullPathByUser(
@@ -391,10 +391,8 @@ TEST(TestQMSetup, setupQMLoopTimeLimitNegative)
 
 TEST(TestQMSetup, setupQMLoopTimeLimitZero)
 {
-    Settings                            settings;
-    std::unique_ptr<engine::QMMDEngine> engine =
-        std::make_unique<engine::QMMDEngine>(settings);
-    setup::QMSetup qmSetup(*engine, settings);
+    Settings       settings;
+    setup::QMSetup qmSetup(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     settings.externalQMSettings.set_qmScriptFullPathByUser(
@@ -424,10 +422,8 @@ TEST(TestQMSetup, setupQMLoopTimeLimitZero)
 
 TEST(TestQMSetup, setupQMLoopTimeLimitPositive)
 {
-    Settings                            settings;
-    std::unique_ptr<engine::QMMDEngine> engine =
-        std::make_unique<engine::QMMDEngine>(settings);
-    setup::QMSetup qmSetup(*engine, settings);
+    Settings       settings;
+    setup::QMSetup qmSetup(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::DFTBPLUS);
     settings.externalQMSettings.set_qmScriptFullPathByUser(
@@ -457,10 +453,9 @@ TEST(TestQMSetup, setupQMLoopTimeLimitPositive)
 
 TEST(TestQMSetup, setupQMRunnerFennol)
 {
-    Settings                            settings;
-    std::unique_ptr<engine::QMMDEngine> _engine =
-        std::make_unique<engine::QMMDEngine>(settings);
-    setup::QMSetup _qmSetup(*_engine, settings);
+    Settings                      settings;
+    std::unique_ptr<QM::QMRunner> qmRunner;
+    setup::QMSetup                _qmSetup(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::FENNOL);
     settings.fennolSettings.set_fennolModelPathByUser(

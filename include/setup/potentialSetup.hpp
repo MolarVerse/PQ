@@ -24,6 +24,7 @@
 #define SETUP__POTENTIAL_SETUP_HPP
 
 #include <memory>
+#include <mstd/types.hpp>
 
 namespace engine
 {
@@ -35,11 +36,21 @@ namespace pot
     class NonCoulombPotential;   // forward declaration
 }   // namespace pot
 
+struct Settings;
 class ForceFieldSettings;   // forward declaration
+
+namespace molsys
+{
+    class SimulationBox;   // forward declaration
+}   // namespace molsys
 
 namespace setup
 {
-    void setupPotential(engine::Engine &);
+    void setupPotential(
+        const Settings        &settings,
+        engine::Engine        &engine,
+        molsys::SimulationBox &simulationBox
+    );
 
     /**
      * @class PotentialSetup
@@ -50,10 +61,16 @@ namespace setup
     class PotentialSetup
     {
        private:
-        engine::Engine &_engine;
+        engine::Engine                  &_engine;
+        mstd::ConstRef<Settings>         _settings;
+        mstd::Ref<molsys::SimulationBox> _simulationBox;
 
        public:
-        explicit PotentialSetup(engine::Engine &engine);
+        explicit PotentialSetup(
+            engine::Engine        &engine,
+            const Settings        &settings,
+            molsys::SimulationBox &simulationBox
+        );
 
         static std::unique_ptr<pot::NonCoulombPotential> makeNonCoulombPotential(
             const ForceFieldSettings &settings

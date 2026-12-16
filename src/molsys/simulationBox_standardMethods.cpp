@@ -289,8 +289,8 @@ namespace molsys
      *
      * @return std::unordered_map<ExtVdwType, VdwType>&
      */
-    std::unordered_map<ExtVdwType, VdwType> &SimulationBox::
-        getExternalToInternalGlobalVDWTypes()
+    const std::unordered_map<ExtVdwType, VdwType> &SimulationBox::
+        getExternalToInternalGlobalVDWTypes() const
     {
         return _externalToInternalGlobalVDWTypes;
     }

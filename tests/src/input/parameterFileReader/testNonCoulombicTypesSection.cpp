@@ -86,14 +86,14 @@ void TestNonCoulombicsSectionUtils::processMorse(
 TEST_F(TestParameterFileSection, processSectionLennardJones)
 {
     auto &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
+        *_engine->getPotential()->get_nonCoulombPot()
     );
 
     input::parameterFile::NonCoulombicsSection nonCoulombicsSection{
         _settings.fileSettings.get_parameterFile(),
         _settings.potentialSettings,
         dynamic_cast<pot::ForceFieldNonCoulomb &>(
-            _engine->getPotential()->getNonCoulombPotential()
+            *_engine->getPotential()->get_nonCoulombPot()
         )
     };
 
@@ -159,14 +159,14 @@ TEST_F(TestParameterFileSection, processSectionLennardJones)
 TEST_F(TestParameterFileSection, processSectionBuckingham)
 {
     auto &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
+        *_engine->getPotential()->get_nonCoulombPot()
     );
 
     input::parameterFile::NonCoulombicsSection nonCoulombicsSection{
         "dummyFileName",
         _settings.potentialSettings,
         dynamic_cast<pot::ForceFieldNonCoulomb &>(
-            _engine->getPotential()->getNonCoulombPotential()
+            *_engine->getPotential()->get_nonCoulombPot()
         )
     };
 
@@ -233,14 +233,14 @@ TEST_F(TestParameterFileSection, processSectionBuckingham)
 TEST_F(TestParameterFileSection, processSectionMorse)
 {
     auto &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
+        *_engine->getPotential()->get_nonCoulombPot()
     );
 
     input::parameterFile::NonCoulombicsSection nonCoulombicsSection{
         "dummyFileName",
         _settings.potentialSettings,
         dynamic_cast<pot::ForceFieldNonCoulomb &>(
-            _engine->getPotential()->getNonCoulombPotential()
+            *_engine->getPotential()->get_nonCoulombPot()
         )
     };
 
@@ -303,7 +303,7 @@ TEST_F(TestParameterFileSection, processHeader)
         "dummyFileName",
         _settings.potentialSettings,
         dynamic_cast<pot::ForceFieldNonCoulomb &>(
-            _engine->getPotential()->getNonCoulombPotential()
+            *_engine->getPotential()->get_nonCoulombPot()
         )
     );
     TestNonCoulombicsSectionUtils::processHeader(
@@ -374,7 +374,7 @@ TEST_F(TestParameterFileSection, processHeader)
 TEST_F(TestParameterFileSection, processSectionNonCoulombics)
 {
     auto &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
+        *_engine->getPotential()->get_nonCoulombPot()
     );
 
     std::vector<std::string> lineElements =
@@ -383,7 +383,7 @@ TEST_F(TestParameterFileSection, processSectionNonCoulombics)
         "dummyFileName",
         _settings.potentialSettings,
         dynamic_cast<pot::ForceFieldNonCoulomb &>(
-            _engine->getPotential()->getNonCoulombPotential()
+            *_engine->getPotential()->get_nonCoulombPot()
         )
     };
     _settings.potentialSettings.set_nonCoulombTypeByUser(NonCoulombType::LJ);
@@ -455,7 +455,7 @@ TEST_F(TestParameterFileSection, endedNormallyNonCoulombic)
         "dummyFileName",
         _settings.potentialSettings,
         dynamic_cast<pot::ForceFieldNonCoulomb &>(
-            _engine->getPotential()->getNonCoulombPotential()
+            *_engine->getPotential()->get_nonCoulombPot()
         )
     );
     ASSERT_NO_THROW(

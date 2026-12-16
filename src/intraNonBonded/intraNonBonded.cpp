@@ -104,9 +104,10 @@ namespace intraNonBonded
      * to configure interaction cutoffs and other potential-related parameters
      */
     void IntraNonBonded::calculate(
-        const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData,
-        const PotentialSettings     &potentialSettings
+        const molsys::SimulationBox    &simulationBox,
+        physicalData::PhysicalData     &physicalData,
+        const PotentialSettings        &potentialSettings,
+        const pot::NonCoulombPotential &nonCoulombPot
     )
     {
         auto _ = scopedTimer(TimerId::IntraNonBonded, "IntraNonBonded");
@@ -114,11 +115,12 @@ namespace intraNonBonded
         auto calculateSingleContr = [this,
                                      &simulationBox,
                                      &physicalData,
-                                     &potentialSettings](auto &intraMap)
+                                     &potentialSettings,
+                                     &nonCoulombPot](auto &intraMap)
         {
             intraMap.calculate(
                 _coulombPotential.get(),
-                _nonCoulombPot.get(),
+                nonCoulombPot,
                 simulationBox,
                 physicalData,
                 potentialSettings
@@ -159,24 +161,6 @@ namespace intraNonBonded
         _intraNonBondedMaps.push_back(interaction);
     }
 
-    /***************************
-     *                         *
-     * standard setter methods *
-     *                         *
-     ***************************/
-
-    /**
-     * @brief set the nonCoulomb potential
-     *
-     * @param pot
-     */
-    void IntraNonBonded::setNonCoulombPotential(
-        const std::shared_ptr<pot::NonCoulombPotential> &pot
-    )
-    {
-        _nonCoulombPot = pot;
-    }
-
     /**
      * @brief set the Coulomb potential
      *
@@ -188,12 +172,6 @@ namespace intraNonBonded
     {
         _coulombPotential = pot;
     }
-
-    /***************************
-     *                         *
-     * standard getter methods *
-     *                         *
-     ***************************/
 
     /**
      * @brief get the IntraNonBondedType

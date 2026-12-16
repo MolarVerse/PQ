@@ -41,13 +41,13 @@ TEST_F(TestTopologySection, processSectionBond)
     std::vector<std::string>     lineElements = {"1", "2", "7"};
     input::topology::BondSection bondSection{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         *_engine->getForceField()
     };
     TestBeginEndSectionUtils::processSection(bondSection, lineElements, 0);
 
     const auto& bonds  = _engine->getForceField()->getBonds();
-    const auto& simBox = _engine->get_simulationBox();
+    const auto& simBox = _simulationBox;
 
     EXPECT_EQ(bonds.size(), 1);
     EXPECT_EQ(bonds[0].get_molecules()[0], simBox.getMolecules().data());
@@ -93,7 +93,7 @@ TEST_F(TestTopologySection, endedNormallyBond)
 {
     input::topology::BondSection bondSection{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         *_engine->getForceField()
     };
     EXPECT_THROW_MSG(

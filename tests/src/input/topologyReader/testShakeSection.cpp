@@ -42,7 +42,7 @@ TEST_F(TestTopologySection, processSectionShake)
     std::vector<std::string>      lineElements = {"1", "2", "1.0", "0"};
     input::topology::ShakeSection shakeSection{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         _engine->get_constraints()
     };
     TestBeginEndSectionUtils::processSection(shakeSection, lineElements, 0);
@@ -55,8 +55,8 @@ TEST_F(TestTopologySection, processSectionShake)
     const auto& molecules       = bondConstraint0.get_molecules();
     const auto& atomIndices     = bondConstraint0.get_atomIndices();
 
-    EXPECT_EQ(molecules[0], _engine->get_simulationBox().getMolecules().data());
-    EXPECT_EQ(molecules[1], &(_engine->get_simulationBox().getMolecules()[1]));
+    EXPECT_EQ(molecules[0], _simulationBox.getMolecules().data());
+    EXPECT_EQ(molecules[1], &(_simulationBox.getMolecules()[1]));
     EXPECT_EQ(atomIndices[0], AtomIndex{0});
     EXPECT_EQ(atomIndices[1], AtomIndex{0});
     EXPECT_EQ(bondConstraint0.getTargetBondLength(), 1.0 * angstrom);
@@ -85,7 +85,7 @@ TEST_F(TestTopologySection, endedNormallyShake)
 {
     input::topology::ShakeSection shakeSection{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         _engine->get_constraints()
     };
     EXPECT_THROW_MSG(

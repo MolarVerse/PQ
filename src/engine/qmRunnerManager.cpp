@@ -63,12 +63,12 @@ namespace engine
      * configuration for general computational resources and execution
      * preferences
      *
-     * @return std::shared_ptr<QM::QMRunner> Shared pointer to the created QM
+     * @return std::unique_ptr<QM::QMRunner> Shared pointer to the created QM
      * runner
      *
      * @throws InputFileException if the method is not supported
      */
-    std::shared_ptr<QM::QMRunner> QMRunnerManager::createQMRunner(
+    std::unique_ptr<QM::QMRunner> QMRunnerManager::createQMRunner(
         const QMSettings         &qmSettings,
         const MaceSettings       &maceSettings,
         const FennolSettings     &fennolSettings,
@@ -83,7 +83,7 @@ namespace engine
         switch (qmSettings.get_qmMethod())
         {
             case DFTBPLUS:
-                return std::make_shared<QM::DFTBPlusRunner>(
+                return std::make_unique<QM::DFTBPlusRunner>(
                     qmSettings,
                     externalQMSettings
                 );
@@ -94,19 +94,19 @@ namespace engine
             case ASE_XTB: return createAseXtbRunner(qmSettings, xtbSettings);
 
             case PYSCF:
-                return std::make_shared<QM::PySCFRunner>(
+                return std::make_unique<QM::PySCFRunner>(
                     qmSettings,
                     externalQMSettings
                 );
 
             case TURBOMOLE:
-                return std::make_shared<QM::TurbomoleRunner>(
+                return std::make_unique<QM::TurbomoleRunner>(
                     qmSettings,
                     externalQMSettings
                 );
 
             case ORCA:
-                return std::make_shared<QM::OrcaRunner>(
+                return std::make_unique<QM::OrcaRunner>(
                     qmSettings,
                     externalQMSettings
                 );
@@ -138,17 +138,17 @@ namespace engine
     /**
      * @brief Create a MACE QM runner
      *
-     * @return std::shared_ptr<QM::QMRunner> Shared pointer to the MACE runner
+     * @return std::unique_ptr<QM::QMRunner> Shared pointer to the MACE runner
      * @throws exc::CompileTimeException if ASE was not enabled at compile time
      */
-    std::shared_ptr<QM::QMRunner> QMRunnerManager::createAseMaceRunner(
+    std::unique_ptr<QM::QMRunner> QMRunnerManager::createAseMaceRunner(
         const QMSettings      &qmSettings,
         const MaceSettings    &maceSettings,
         const GeneralSettings &generalSettings
     )
     {
 #ifdef WITH_ASE
-        return std::make_shared<QM::AseMaceRunner>(
+        return std::make_unique<QM::AseMaceRunner>(
             qmSettings,
             maceSettings,
             generalSettings
@@ -169,17 +169,17 @@ namespace engine
     /**
      * @brief Create an ASE DFTB+ QM runner
      *
-     * @return std::shared_ptr<QM::QMRunner> Shared pointer to the ASE DFTB+
+     * @return std::unique_ptr<QM::QMRunner> Shared pointer to the ASE DFTB+
      * runner
      * @throws exc::CompileTimeException if ASE was not enabled at compile time
      */
-    std::shared_ptr<QM::QMRunner> QMRunnerManager::createAseDftbRunner(
+    std::unique_ptr<QM::QMRunner> QMRunnerManager::createAseDftbRunner(
         const QMSettings   &qmSettings,
         const DftbSettings &dftbSettings
     )
     {
 #ifdef WITH_ASE
-        return std::make_shared<QM::AseDftbRunner>(qmSettings, dftbSettings);
+        return std::make_unique<QM::AseDftbRunner>(qmSettings, dftbSettings);
 #else
         // to silence unused parameter warnings when ASE is not enabled
         (void) qmSettings;
@@ -195,11 +195,11 @@ namespace engine
     /**
      * @brief Create an ASE xTB QM runner
      *
-     * @return std::shared_ptr<QM::QMRunner> Shared pointer to the ASE xTB
+     * @return std::unique_ptr<QM::QMRunner> Shared pointer to the ASE xTB
      * runner
      * @throws exc::CompileTimeException if ASE was not enabled at compile time
      */
-    std::shared_ptr<QM::QMRunner> QMRunnerManager::createAseXtbRunner(
+    std::unique_ptr<QM::QMRunner> QMRunnerManager::createAseXtbRunner(
         const QMSettings  &qmSettings,
         const XtbSettings &xtbSettings
     )
@@ -208,7 +208,7 @@ namespace engine
         const auto xtbMethod =
             XtbMethodMeta::toString(xtbSettings.get_xtbMethod());
 
-        return std::make_shared<QM::AseXtbRunner>(qmSettings, xtbMethod);
+        return std::make_unique<QM::AseXtbRunner>(qmSettings, xtbMethod);
 #else
         // to silence unused parameter warnings when ASE is not enabled
         (void) qmSettings;
@@ -224,18 +224,18 @@ namespace engine
     /**
      * @brief Create an ASE FeNNol QM runner
      *
-     * @return std::shared_ptr<QM::QMRunner> Shared pointer to the ASE FeNNol
+     * @return std::unique_ptr<QM::QMRunner> Shared pointer to the ASE FeNNol
      * runner
      * @throws exc::CompileTimeException if ASE was not enabled at compile time
      */
-    std::shared_ptr<QM::QMRunner> QMRunnerManager::createAseFennolRunner(
+    std::unique_ptr<QM::QMRunner> QMRunnerManager::createAseFennolRunner(
         const QMSettings      &qmSettings,
         const FennolSettings  &fennolSettings,
         const GeneralSettings &generalSettings
     )
     {
 #ifdef WITH_ASE
-        return std::make_shared<QM::AseFennolRunner>(
+        return std::make_unique<QM::AseFennolRunner>(
             qmSettings,
             fennolSettings,
             generalSettings

@@ -23,13 +23,35 @@
 #ifndef SETUP__WATER_MODEL_SETUP_HPP
 #define SETUP__WATER_MODEL_SETUP_HPP
 
-#include "interWater.hpp"
-#include "mdEngine.hpp"
+#include <mstd/types.hpp>
+
+namespace engine
+{
+    class MDEngine;   // forward declaration
+    class Engine;     // forward declaration
+}   // namespace engine
+
+namespace molsys
+{
+    class SimulationBox;   // forward declaration
+}   // namespace molsys
+
+namespace waterModel
+{
+    struct InterWaterState;   // forward declaration
+}   // namespace waterModel
+
+struct Settings;             // forward declaration
+struct RigidWaterGeometry;   // forward declaration
 
 namespace setup
 {
 
-    void setupWaterModel(engine::Engine &);
+    void setupWaterModel(
+        const Settings &settings,
+        engine::Engine &,
+        molsys::SimulationBox &
+    );
 
     /**
      * @class WaterModelSetup
@@ -40,10 +62,16 @@ namespace setup
     class WaterModelSetup
     {
        private:
-        engine::Engine &_engine;
+        engine::Engine                  &_engine;
+        mstd::Ref<molsys::SimulationBox> _simulationBox;
+        mstd::ConstRef<Settings>         _settings;
 
        public:
-        explicit WaterModelSetup(engine::MDEngine &engine);
+        explicit WaterModelSetup(
+            const Settings        &settings,
+            engine::MDEngine      &engine,
+            molsys::SimulationBox &simulationBox
+        );
 
         void setup();
 

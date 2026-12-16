@@ -23,14 +23,28 @@
 #ifndef SETUP__CELLLIST_SETUP_HPP
 #define SETUP__CELLLIST_SETUP_HPP
 
-namespace engine
+#include <memory>
+namespace pot
 {
-    class Engine;   // forward declaration
-}   // namespace engine
+    class Potential;   // forward declaration
+}   // namespace pot
+
+namespace molsys
+{
+    class SimulationBox;   // forward declaration
+    class CellList;        // forward declaration
+}   // namespace molsys
+
+struct Settings;   // forward declaration
 
 namespace setup
 {
-    void setupCellList(engine::Engine &);
+    void setupCellList(
+        const Settings&                  settings,
+        std::unique_ptr<pot::Potential>& potential,
+        molsys::CellList&                cellList,
+        const molsys::SimulationBox&     simulationBox
+    );
 
     /**
      * @class SetupCellList
@@ -38,13 +52,13 @@ namespace setup
      */
     class CellListSetup
     {
-       private:
-        engine::Engine &_engine;
-
        public:
-        explicit CellListSetup(engine::Engine &engine);
-
-        void setup();
+        static void setup(
+            const Settings&                  settings,
+            std::unique_ptr<pot::Potential>& potential,
+            molsys::CellList&                cellList,
+            const molsys::SimulationBox&     simulationBox
+        );
     };
 
 }   // namespace setup

@@ -91,14 +91,11 @@ TEST_F(TestRstFileReader, rstFileReading)
     _settings.fileSettings.set_startFileByUser(fileName);
 
     moldescriptor.read(
-        _engine->get_simulationBox(),
+        _simulationBox,
         _settings.forceFieldSettings.isNonCoulombicActive()
     );
     ASSERT_NO_THROW(
-        input::restartFile::readRestartFile(
-            _settings,
-            _engine->get_simulationBox()
-        )
+        input::restartFile::readRestartFile(_settings, _simulationBox)
     );
 }
 
@@ -125,10 +122,7 @@ TEST_F(TestRstFileReader, startFileWithoutAtomsIsRefused)
         _settings.fileSettings.set_startFileByUser(fileName);
 
         ASSERT_THROW_MSG(
-            input::restartFile::readRestartFile(
-                _settings,
-                _engine->get_simulationBox()
-            ),
+            input::restartFile::readRestartFile(_settings, _simulationBox),
             exc::RstFileException,
             "Start file \"start_file_without_atoms.rst\" contains no atoms - a "
             "simulation needs at least one atom"
@@ -159,13 +153,10 @@ TEST_F(TestRstFileReader, writeStepInfoMD)
         _settings.fileSettings.get_molDescriptorFile()
     )
         .read(
-            _engine->get_simulationBox(),
+            _simulationBox,
             _settings.forceFieldSettings.isNonCoulombicActive()
         );
-    input::restartFile::readRestartFile(
-        _settings,
-        _engine->get_simulationBox()
-    );
+    input::restartFile::readRestartFile(_settings, _simulationBox);
     out::LogOutput::get().close();
 
     std::ifstream file("default.log");
@@ -210,13 +201,10 @@ TEST_F(TestRstFileReader, writeStepInfoOpt)
         _settings.fileSettings.get_molDescriptorFile()
     )
         .read(
-            _engine->get_simulationBox(),
+            _simulationBox,
             _settings.forceFieldSettings.isNonCoulombicActive()
         );
-    input::restartFile::readRestartFile(
-        _settings,
-        _engine->get_simulationBox()
-    );
+    input::restartFile::readRestartFile(_settings, _simulationBox);
     out::LogOutput::get().close();
 
     std::ifstream file("default.log");
@@ -269,15 +257,12 @@ TEST_F(TestRstFileReader, readsMetaData)
         _settings.fileSettings.get_molDescriptorFile()
     )
         .read(
-            _engine->get_simulationBox(),
+            _simulationBox,
             _settings.forceFieldSettings.isNonCoulombicActive()
         );
 
     ASSERT_NO_THROW(
-        input::restartFile::readRestartFile(
-            _settings,
-            _engine->get_simulationBox()
-        )
+        input::restartFile::readRestartFile(_settings, _simulationBox)
     );
 
     EXPECT_EQ(
@@ -296,9 +281,9 @@ namespace
     // reads a restart file with the given restart version in its metadata and
     // returns everything that was written to stdout while reading
     std::string readWithRestartVersion(
-        Settings          &settings,
-        engine::Engine    &engine,
-        const std::string &version
+        Settings              &settings,
+        molsys::SimulationBox &simulationBox,
+        const std::string     &version
     )
     {
         settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
@@ -319,17 +304,14 @@ namespace
             settings.fileSettings.get_molDescriptorFile()
         )
             .read(
-                engine.get_simulationBox(),
+                simulationBox,
                 settings.forceFieldSettings.isNonCoulombicActive()
             );
 
         testing::internal::CaptureStdout();
         try
         {
-            input::restartFile::readRestartFile(
-                settings,
-                engine.get_simulationBox()
-            );
+            input::restartFile::readRestartFile(settings, simulationBox);
         }
         catch (...)
         {
@@ -359,7 +341,7 @@ TEST_F(TestRstFileReader, olderRestartVersionWarns)
 {
     std::string output;
     ASSERT_NO_THROW(
-        output = readWithRestartVersion(_settings, *_engine, "v0.0.1")
+        output = readWithRestartVersion(_settings, _simulationBox, "v0.0.1")
     );
 
     EXPECT_THAT(
@@ -386,7 +368,7 @@ TEST_F(TestRstFileReader, olderRestartVersionWarns)
 TEST_F(TestRstFileReader, newerRestartVersionThrows)
 {
     EXPECT_THROW_MSG(
-        readWithRestartVersion(_settings, *_engine, "v999.0.0"),
+        readWithRestartVersion(_settings, _simulationBox, "v999.0.0"),
         exc::InputFileException,
         std::format(
             "{}: current version ({}) is less than the restart file version "
@@ -412,7 +394,7 @@ TEST_F(TestRstFileReader, ignoreRestartVersionMismatch)
 
     std::string output;
     ASSERT_NO_THROW(
-        output = readWithRestartVersion(_settings, *_engine, "v999.0.0")
+        output = readWithRestartVersion(_settings, _simulationBox, "v999.0.0")
     );
     EXPECT_THAT(output, ::testing::Not(::testing::HasSubstr(MISMATCH_TEXT)));
 }
@@ -427,7 +409,7 @@ TEST_F(TestRstFileReader, ignoreRestartVersionMismatchOlder)
 
     std::string output;
     ASSERT_NO_THROW(
-        output = readWithRestartVersion(_settings, *_engine, "v0.0.1")
+        output = readWithRestartVersion(_settings, _simulationBox, "v0.0.1")
     );
     EXPECT_THAT(output, ::testing::Not(::testing::HasSubstr(MISMATCH_TEXT)));
 }
@@ -441,8 +423,11 @@ TEST_F(TestRstFileReader, sameRestartVersionIsSilent)
 {
     std::string output;
     ASSERT_NO_THROW(
-        output =
-            readWithRestartVersion(_settings, *_engine, currentBaseVersion())
+        output = readWithRestartVersion(
+            _settings,
+            _simulationBox,
+            currentBaseVersion()
+        )
     );
     EXPECT_THAT(output, ::testing::Not(::testing::HasSubstr(MISMATCH_TEXT)));
 }
@@ -465,15 +450,12 @@ TEST_F(TestRstFileReader, noRestartVersionIsSilent)
         _settings.fileSettings.get_molDescriptorFile()
     )
         .read(
-            _engine->get_simulationBox(),
+            _simulationBox,
             _settings.forceFieldSettings.isNonCoulombicActive()
         );
 
     testing::internal::CaptureStdout();
-    input::restartFile::readRestartFile(
-        _settings,
-        _engine->get_simulationBox()
-    );
+    input::restartFile::readRestartFile(_settings, _simulationBox);
     const auto output = testing::internal::GetCapturedStdout();
 
     EXPECT_THAT(output, ::testing::Not(::testing::HasSubstr(MISMATCH_TEXT)));
@@ -497,13 +479,10 @@ TEST_F(TestRstFileReader, noMetaDataKeepsVersionInvalid)
         _settings.fileSettings.get_molDescriptorFile()
     )
         .read(
-            _engine->get_simulationBox(),
+            _simulationBox,
             _settings.forceFieldSettings.isNonCoulombicActive()
         );
-    input::restartFile::readRestartFile(
-        _settings,
-        _engine->get_simulationBox()
-    );
+    input::restartFile::readRestartFile(_settings, _simulationBox);
 
     EXPECT_FALSE(isValid(_settings.generalSettings.get_restartVersion()));
 }
@@ -529,15 +508,12 @@ TEST_F(TestRstFileReader, malformedMetaDataThrows)
         _settings.fileSettings.get_molDescriptorFile()
     )
         .read(
-            _engine->get_simulationBox(),
+            _simulationBox,
             _settings.forceFieldSettings.isNonCoulombicActive()
         );
 
     EXPECT_THROW_MSG(
-        input::restartFile::readRestartFile(
-            _settings,
-            _engine->get_simulationBox()
-        ),
+        input::restartFile::readRestartFile(_settings, _simulationBox),
         exc::RstFileException,
         "Unrecognized metadata key 'colour' at line 1"
     );

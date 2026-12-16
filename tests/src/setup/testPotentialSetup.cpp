@@ -50,7 +50,7 @@ TEST_F(TestSetup, setupReactionFieldPotential)
     _settings->potentialSettings.set_coulombLRTypeByUser(
         CoulombLongRangeType::REACTION_FIELD
     );
-    setup::PotentialSetup potentialSetup(*_engine);
+    setup::PotentialSetup potentialSetup(*_engine, *_settings, _simulationBox);
 
     _settings->potentialSettings.set_reactionFieldEpsilonByUser(80.0);
     EXPECT_NO_THROW(potentialSetup.setup());
@@ -72,7 +72,7 @@ TEST_F(TestSetup, setupCoulombPotential)
     _settings->potentialSettings.set_coulombLRTypeByUser(
         CoulombLongRangeType::SHIFTED
     );
-    setup::PotentialSetup potentialSetup(*_engine);
+    setup::PotentialSetup potentialSetup(*_engine, *_settings, _simulationBox);
     potentialSetup.setupCoulomb();
 
     test::checkType(
@@ -83,7 +83,7 @@ TEST_F(TestSetup, setupCoulombPotential)
     _settings->potentialSettings.set_coulombLRTypeByUser(
         CoulombLongRangeType::WOLF
     );
-    setup::PotentialSetup potentialSetup2(*_engine);
+    setup::PotentialSetup potentialSetup2(*_engine, *_settings, _simulationBox);
     potentialSetup2.setup();
 
     test::checkType(
@@ -98,23 +98,23 @@ TEST_F(TestSetup, setupCoulombPotential)
 TEST_F(TestSetup, setupNonCoulombPotential)
 {
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
-    _engine->getPotential()->makeNonCoulombPotential(
-        pot::ForceFieldNonCoulomb()
+    _engine->getPotential()->setNonCoulombPotential(
+        std::make_unique<pot::ForceFieldNonCoulomb>()
     );
-    setup::PotentialSetup potentialSetup(*_engine);
+    setup::PotentialSetup potentialSetup(*_engine, *_settings, _simulationBox);
     potentialSetup.setupNonCoulomb();
 
     test::checkType(
-        &_engine->getPotential()->getNonCoulombPotential(),
+        _engine->getPotential()->get_nonCoulombPot().get(),
         typeid(pot::ForceFieldNonCoulomb)
     );
 
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
-    setup::PotentialSetup potentialSetup2(*_engine);
+    setup::PotentialSetup potentialSetup2(*_engine, *_settings, _simulationBox);
     potentialSetup2.setupNonCoulomb();
 
     test::checkType(
-        &_engine->getPotential()->getNonCoulombPotential(),
+        _engine->getPotential()->get_nonCoulombPot().get(),
         typeid(pot::GuffNonCoulomb)
     );
 }
@@ -125,16 +125,16 @@ TEST_F(TestSetup, setupNonCoulombPotential)
 TEST_F(TestSetup, setupNonCoulombicPairs)
 {
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
-    _engine->getPotential()->makeNonCoulombPotential(
-        pot::ForceFieldNonCoulomb()
+    _engine->getPotential()->setNonCoulombPotential(
+        std::make_unique<pot::ForceFieldNonCoulomb>()
     );
-    setup::PotentialSetup potentialSetup(*_engine);
+    setup::PotentialSetup potentialSetup(*_engine, *_settings, _simulationBox);
 
     auto molecule = molsys::MoleculeType(MolType{1});
     molecule.addExternalGlobalVDWType(ExtVdwType{0});
     molecule.addExternalGlobalVDWType(ExtVdwType{1});
 
-    _engine->get_simulationBox().addMoleculeType(molecule);
+    _simulationBox.addMoleculeType(molecule);
 
     EXPECT_THROW_MSG(
         potentialSetup.setupNonCoulombicPairs(),
@@ -144,7 +144,7 @@ TEST_F(TestSetup, setupNonCoulombicPairs)
     );
 
     auto nonCoulombPotential = dynamic_cast<pot::ForceFieldNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
+        *_engine->getPotential()->get_nonCoulombPot()
     );
 
     auto nonCoulombPair1 = pot::LennardJonesPair(
@@ -197,8 +197,10 @@ TEST_F(TestSetup, setupNonCoulombicPairs)
         std::make_shared<pot::LennardJonesPair>(nonCoulombPair4)
     );
 
-    _engine->getPotential()->makeNonCoulombPotential(nonCoulombPotential);
-    setup::PotentialSetup potentialSetup2(*_engine);
+    _engine->getPotential()->setNonCoulombPotential(
+        std::make_unique<pot::ForceFieldNonCoulomb>(nonCoulombPotential)
+    );
+    setup::PotentialSetup potentialSetup2(*_engine, *_settings, _simulationBox);
 
     EXPECT_NO_THROW(potentialSetup2.setupNonCoulombicPairs());
 }
@@ -210,11 +212,15 @@ TEST_F(TestSetup, setupNonCoulombicPairs)
  */
 TEST_F(TestSetup, setupPotential)
 {
-    EXPECT_NO_THROW(setup::setupPotential(*_engine));
+    EXPECT_NO_THROW(
+        setup::setupPotential(*_settings, *_engine, _simulationBox)
+    );
 
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
-    _engine->getPotential()->makeNonCoulombPotential(
-        pot::ForceFieldNonCoulomb()
+    _engine->getPotential()->setNonCoulombPotential(
+        std::make_unique<pot::ForceFieldNonCoulomb>()
     );
-    EXPECT_NO_THROW(setup::setupPotential(*_engine));
+    EXPECT_NO_THROW(
+        setup::setupPotential(*_settings, *_engine, _simulationBox)
+    );
 }

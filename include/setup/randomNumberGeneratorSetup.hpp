@@ -23,14 +23,11 @@
 #ifndef SETUP__RANDOM_NUMBER_GENERATOR_SETUP_HPP
 #define SETUP__RANDOM_NUMBER_GENERATOR_SETUP_HPP
 
-namespace engine
-{
-    class Engine;   // forward declaration
-}   // namespace engine
-
+#include <mstd/types.hpp>
+struct Settings;
 namespace setup
 {
-    void setupRandomNumberGenerator(engine::Engine &);
+    void setupRandomNumberGenerator(const Settings &);
 
     /**
      * @class RandomNumberGeneratorSetup
@@ -41,10 +38,10 @@ namespace setup
     class RandomNumberGeneratorSetup
     {
        private:
-        engine::Engine &_engine;
+        mstd::ConstRef<Settings> _settings;
 
        public:
-        explicit RandomNumberGeneratorSetup(engine::Engine &engine);
+        explicit RandomNumberGeneratorSetup(const Settings &settings);
 
         void setup() const;
         void setupWriteInfo() const;

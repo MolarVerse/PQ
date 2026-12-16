@@ -23,6 +23,8 @@
 #ifndef SETUP__OPTIMIZER_SETUP_HPP
 #define SETUP__OPTIMIZER_SETUP_HPP
 
+#include <mstd/types.hpp>
+
 #include "learningRateStrategy.hpp"
 #include "optimizer.hpp"
 
@@ -32,9 +34,20 @@ namespace engine
     class OptEngine;   // forward declaration
 }   // namespace engine
 
+struct Settings;   // forward declaration
+
+namespace molsys
+{
+    class SimulationBox;   // forward declaration
+}   // namespace molsys
+
 namespace setup
 {
-    void setupOptimizer(engine::Engine &);
+    void setupOptimizer(
+        engine::Engine &,
+        const Settings &,
+        const molsys::SimulationBox &
+    );
 
     /**
      * @class OptimizerSetup
@@ -45,10 +58,16 @@ namespace setup
     class OptimizerSetup
     {
        private:
-        engine::OptEngine &_optEngine;
+        engine::OptEngine                    &_optEngine;
+        mstd::ConstRef<Settings>              _settings;
+        mstd::ConstRef<molsys::SimulationBox> _simulationBox;
 
        public:
-        explicit OptimizerSetup(engine::OptEngine &optEngine);
+        explicit OptimizerSetup(
+            engine::OptEngine           &optEngine,
+            const Settings              &settings,
+            const molsys::SimulationBox &simulationBox
+        );
 
         void setup();
         void writeSetupInfo() const;

@@ -30,6 +30,7 @@
 #include "mmmdEngine.hpp"
 #include "moleculeType.hpp"
 #include "settings.hpp"
+#include "simulationBox.hpp"
 
 /**
  * @class TestIntraNonBondedReader
@@ -43,7 +44,8 @@ class TestIntraNonBondedReader : public ::testing::Test
     Settings                        _settings;
     std::unique_ptr<engine::Engine> _engine;
     std::unique_ptr<input::intraNonBondedReader::IntraNonBondedReader>
-        _intraNonBondedReader;
+                          _intraNonBondedReader;
+    molsys::SimulationBox _simulationBox;
 
     void SetUp() override;
 };
@@ -60,7 +62,7 @@ inline void TestIntraNonBondedReader::SetUp()
     //       and works therefore for all derived classes
     _engine = std::make_unique<engine::MMMDEngine>(_settings);
 
-    _engine->get_simulationBox().addMoleculeType(molecule1);
+    _simulationBox.addMoleculeType(molecule1);
     _settings.generalSettings.activateIntraNonBondedByUser();
 
     _intraNonBondedReader =

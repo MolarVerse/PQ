@@ -286,9 +286,9 @@ namespace
         }
     }
 
-    std::shared_ptr<pot::GuffNonCoulomb> makeNonCoulombPotential()
+    std::unique_ptr<pot::GuffNonCoulomb> makeNonCoulombPotential()
     {
-        auto nonCoulomb = std::make_shared<pot::GuffNonCoulomb>();
+        auto nonCoulomb = std::make_unique<pot::GuffNonCoulomb>();
         nonCoulomb->resizeGuff(2);
 
         for (size_t mol1 = 0; mol1 < 2; ++mol1)
@@ -1725,8 +1725,6 @@ TEST(PotentialStrategies, HybridRegionsExerciseBruteForceAndCellList)
     EXPECT_TRUE(isfinite(bruteForceData.get_nonCoulombEnergy()));
     EXPECT_TRUE(isfinite(cellListData.get_coulombEnergy()));
     EXPECT_TRUE(isfinite(cellListData.get_nonCoulombEnergy()));
-    EXPECT_NE(bruteForce.clone(), nullptr);
-    EXPECT_NE(cellListPotential.clone(), nullptr);
 
     settings.waterModelSettings.set_waterInterModelByUser(
         WaterInterModel::SPC_E

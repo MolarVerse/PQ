@@ -54,8 +54,7 @@ TEST_F(TestMetaDataSection, processVersion)
 
     auto   line = std::vector<std::string>{"!meta_data", "version", "v2.1.3"};
     size_t lineNumber = 7;
-    _section
-        ->process(line, lineNumber, _settings, _engine->get_simulationBox());
+    _section->process(line, lineNumber, _settings, _simulationBox);
 
     const auto version = _settings.generalSettings.get_restartVersion();
     EXPECT_TRUE(isValid(version));
@@ -70,8 +69,7 @@ TEST_F(TestMetaDataSection, processVersionCaseInsensitive)
 {
     auto   line = std::vector<std::string>{"!meta_data", "VeRsIoN", "v1.2.0"};
     size_t lineNumber = 1;
-    _section
-        ->process(line, lineNumber, _settings, _engine->get_simulationBox());
+    _section->process(line, lineNumber, _settings, _simulationBox);
 
     EXPECT_EQ(
         _settings.generalSettings.get_restartVersion(),
@@ -92,8 +90,7 @@ TEST_F(TestMetaDataSection, processUpperCaseKeyword)
         "v1.4.0"
     };
     size_t lineNumber = 1;
-    _section
-        ->process(line, lineNumber, _settings, _engine->get_simulationBox());
+    _section->process(line, lineNumber, _settings, _simulationBox);
 
     EXPECT_EQ(
         _settings.generalSettings.get_restartVersion(),
@@ -110,8 +107,7 @@ TEST_F(TestMetaDataSection, processVersionWithHash)
     auto line =
         std::vector<std::string>{"!meta_data", "version", "v2.0.0+abc123"};
     size_t lineNumber = 1;
-    _section
-        ->process(line, lineNumber, _settings, _engine->get_simulationBox());
+    _section->process(line, lineNumber, _settings, _simulationBox);
 
     EXPECT_EQ(
         _settings.generalSettings.get_restartVersion(),
@@ -129,24 +125,14 @@ TEST_F(TestMetaDataSection, wrongKeyword)
 
     auto line = std::vector<std::string>{"box", "version", "v1.0.0"};
     ASSERT_THROW_MSG(
-        _section->process(
-            line,
-            lineNumber,
-            _settings,
-            _engine->get_simulationBox()
-        ),
+        _section->process(line, lineNumber, _settings, _simulationBox),
         exc::RstFileException,
         "Expected keyword !meta_data at line 3"
     );
 
     line = {};
     ASSERT_THROW_MSG(
-        _section->process(
-            line,
-            lineNumber,
-            _settings,
-            _engine->get_simulationBox()
-        ),
+        _section->process(line, lineNumber, _settings, _simulationBox),
         exc::RstFileException,
         "Expected keyword !meta_data at line 3"
     );
@@ -174,12 +160,7 @@ TEST_F(TestMetaDataSection, numberOfArguments)
         }
 
         ASSERT_THROW_MSG(
-            _section->process(
-                line,
-                lineNumber,
-                _settings,
-                _engine->get_simulationBox()
-            ),
+            _section->process(line, lineNumber, _settings, _simulationBox),
             exc::RstFileException,
             count == 0 ? "Expected keyword !meta_data at line 4"
                        : "Expected 3 elements for !meta_data at line 4"
@@ -197,12 +178,7 @@ TEST_F(TestMetaDataSection, unknownKey)
     size_t lineNumber = 5;
 
     ASSERT_THROW_MSG(
-        _section->process(
-            line,
-            lineNumber,
-            _settings,
-            _engine->get_simulationBox()
-        ),
+        _section->process(line, lineNumber, _settings, _simulationBox),
         exc::RstFileException,
         "Unrecognized metadata key 'colour' at line 5"
     );
@@ -216,18 +192,12 @@ TEST_F(TestMetaDataSection, duplicateKey)
 {
     size_t lineNumber = 1;
     auto   line = std::vector<std::string>{"!meta_data", "version", "v1.0.0"};
-    _section
-        ->process(line, lineNumber, _settings, _engine->get_simulationBox());
+    _section->process(line, lineNumber, _settings, _simulationBox);
 
     lineNumber = 2;
     line       = {"!meta_data", "version", "v2.0.0"};
     ASSERT_THROW_MSG(
-        _section->process(
-            line,
-            lineNumber,
-            _settings,
-            _engine->get_simulationBox()
-        ),
+        _section->process(line, lineNumber, _settings, _simulationBox),
         exc::RstFileException,
         "Duplicate metadata key 'version' at line 2"
     );
@@ -253,12 +223,7 @@ TEST_F(TestMetaDataSection, invalidVersion)
         size_t lineNumber = 9;
 
         ASSERT_THROW_MSG(
-            section.process(
-                line,
-                lineNumber,
-                _settings,
-                _engine->get_simulationBox()
-            ),
+            section.process(line, lineNumber, _settings, _simulationBox),
             exc::RstFileException,
             "Invalid version '" + std::string(version) +
                 "' at line 9, expected format 'vMAJOR.MINOR.PATCH'"

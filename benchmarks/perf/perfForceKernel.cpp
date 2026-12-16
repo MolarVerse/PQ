@@ -89,7 +89,7 @@ int main()
                 partner,
                 box,
                 &coulombPotential,
-                &nonCoulombPotential,
+                nonCoulombPotential,
                 settings.potentialSettings
             );
 

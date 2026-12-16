@@ -49,22 +49,15 @@ namespace engine
     class QMCapableEngine
     {
        private:
-        std::shared_ptr<QM::QMRunner> _qmRunner;
+        std::unique_ptr<QM::QMRunner> _qmRunner;
 
        public:
         virtual ~QMCapableEngine() = default;
 
-        void setQMRunner(
-            const QMSettings         &settings,
-            const MaceSettings       &maceSettings,
-            const FennolSettings     &fennolSettings,
-            const DftbSettings       &dftbSettings,
-            const XtbSettings        &xtbSettings,
-            const ExternalQMSettings &externalQMSettings,
-            const GeneralSettings    &generalSettings
-        );
-        [[nodiscard]] std::shared_ptr<QM::QMRunner> getQMRunner() const;
-        [[nodiscard]] bool                          hasQMRunner() const;
+        void setQMRunner(std::unique_ptr<QM::QMRunner> qmRunner);
+
+       protected:
+        INTERNAL_GETTER(_qmRunner);
     };
 
 }   // namespace engine

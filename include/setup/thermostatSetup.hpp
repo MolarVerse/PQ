@@ -23,15 +23,21 @@
 #ifndef SETUP__THERMOSTAT_SETUP_HPP
 #define SETUP__THERMOSTAT_SETUP_HPP
 
-namespace engine
+#include <memory>
+#include <mstd/types.hpp>
+namespace thermostat
 {
-    class Engine;     // forward declaration
-    class MDEngine;   // forward declaration
-}   // namespace engine
+    class Thermostat;   // forward declaration
+}   // namespace thermostat
+
+struct Settings;
 
 namespace setup
 {
-    void setupThermostat(engine::Engine &);
+    void setupThermostat(
+        const Settings                          &settings,
+        std::unique_ptr<thermostat::Thermostat> &thermostat
+    );
 
     /**
      * @class ThermostatSetup
@@ -42,17 +48,22 @@ namespace setup
     class ThermostatSetup
     {
        private:
-        engine::MDEngine &_engine;
+        mstd::ConstRef<Settings> _settings;
 
        public:
-        explicit ThermostatSetup(engine::MDEngine &engine);
+        explicit ThermostatSetup(const Settings &settings);
 
-        void setup();
+        void setup(std::unique_ptr<thermostat::Thermostat> &thermostat);
 
-        void setupBerendsenThermostat();
-        void setupLangevinThermostat();
-        void setupNoseHooverThermostat();
-        void setupVelocityRescalingThermostat();
+        [[nodiscard]]
+        std::unique_ptr<thermostat::Thermostat> setupBerendsenThermostat();
+        [[nodiscard]]
+        std::unique_ptr<thermostat::Thermostat> setupLangevinThermostat();
+        [[nodiscard]]
+        std::unique_ptr<thermostat::Thermostat> setupNoseHooverThermostat();
+        [[nodiscard]]
+        std::unique_ptr<
+            thermostat::Thermostat> setupVelocityRescalingThermostat();
 
         void writeSetupInfo() const;
         void writeBerendsenInfo() const;
@@ -60,8 +71,6 @@ namespace setup
         void writeLangevinInfo() const;
         void writeNoseHooverInfo() const;
         void writeTemperatureRampInfo() const;
-
-        [[nodiscard]] engine::MDEngine &getEngine() const;
     };
 
 }   // namespace setup

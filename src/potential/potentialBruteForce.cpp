@@ -426,14 +426,4 @@ namespace pot
         physicalData.addNonCoulombEnergy(totalNonCoulombEnergy);
     }
 
-    /**
-     * @brief clone the potential
-     *
-     * @return std::shared_ptr<PotentialBruteForce>
-     */
-    std::shared_ptr<Potential> PotentialBruteForce::clone() const
-    {
-        return std::make_shared<PotentialBruteForce>(*this);
-    }
-
 }   // namespace pot

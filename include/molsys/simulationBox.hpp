@@ -231,9 +231,9 @@ namespace molsys
         [[nodiscard]]
         std::vector<ExtVdwType>& getExternalGlobalVdwTypes();
         [[nodiscard]]
-        std::unordered_map<
+        const std::unordered_map<
             ExtVdwType,
-            VdwType>& getExternalToInternalGlobalVDWTypes();
+            VdwType>& getExternalToInternalGlobalVDWTypes() const;
 
         [[nodiscard]] Box&                 getBox();
         [[nodiscard]] Box&                 getBox() const;

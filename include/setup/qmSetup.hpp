@@ -25,19 +25,17 @@
 
 #include <mstd/types.hpp>
 
-#include "qmCapableEngine.hpp"
-namespace engine
-{
-    class Engine;       // forward declaration
-    class QMMDEngine;   // forward declaration
-}   // namespace engine
-
 struct Settings;
 struct TestQMSetupUtils;
 
+namespace QM
+{
+    class QMRunner;
+}   // namespace QM
+
 namespace setup
 {
-    void setupQM(engine::Engine &);
+    void setupQM(std::unique_ptr<QM::QMRunner> &, const Settings &);
 
     /**
      * @class QMSetup
@@ -48,17 +46,13 @@ namespace setup
     class QMSetup
     {
        private:
-        engine::QMCapableEngine &_qmCapableEngine;
         mstd::ConstRef<Settings> _settings;
 
        public:
-        explicit QMSetup(
-            engine::QMCapableEngine &qmCapableEngine,
-            const Settings          &settings
-        );
+        explicit QMSetup(const Settings &settings);
 
-        void setup();
-        void setupQMMethod();
+        void setup(std::unique_ptr<QM::QMRunner> &qmRunner);
+        void setupQMMethod(std::unique_ptr<QM::QMRunner> &qmRunner);
         void setupWriteInfo() const;
 
         friend struct ::TestQMSetupUtils;

@@ -48,17 +48,16 @@ namespace
     constexpr MolType kWaterType{1};
 
     void addWaterSystem(
-        engine::MDEngine               &engine,
+        molsys::SimulationBox          &simulationBox,
         const std::vector<std::string> &atomNames
     )
     {
-        auto &simBox = engine.get_simulationBox();
-        simBox.setWaterType(kWaterType);
+        simulationBox.setWaterType(kWaterType);
 
         molsys::MoleculeType waterType{kWaterType};
         waterType.setNumberOfAtoms(3);
         for (const auto &name : atomNames) waterType.addAtomName(name);
-        simBox.addMoleculeType(waterType);
+        simulationBox.addMoleculeType(waterType);
 
         molsys::Molecule water;
         water.setMoltype(kWaterType);
@@ -69,30 +68,31 @@ namespace
             atom->setPartialCharge(Charge::zero());
             atom->setPosition(Pos3D::zero());
             water.addAtom(atom);
-            simBox.addAtom(atom);
+            simulationBox.addAtom(atom);
         }
 
-        simBox.addMolecule(water);
+        simulationBox.addMolecule(water);
     }
 
-    void addWaterSystem(engine::MDEngine &engine)
+    void addWaterSystem(molsys::SimulationBox &simulationBox)
     {
-        addWaterSystem(engine, {"O", "H", "H"});
+        addWaterSystem(simulationBox, {"O", "H", "H"});
     }
 
     template <typename Parameter>
     void setupInterModel(
-        engine::MDEngine &engine,
-        Settings         &settings,
-        WaterInterModel   model
+        engine::MDEngine      &engine,
+        molsys::SimulationBox &simulationBox,
+        Settings              &settings,
+        WaterInterModel        model
     )
     {
         const auto state = waterModel::makeInterWaterState<Parameter>();
-        engine.get_simulationBox().getMolecule(0).setPartialCharges(
+        simulationBox.getMolecule(0).setPartialCharges(
             {state.oxygenCharge, state.hydrogenCharge, state.hydrogenCharge}
         );
         settings.waterModelSettings.set_waterInterModelByUser(model);
-        setup::WaterModelSetup(engine).setup();
+        setup::WaterModelSetup(settings, engine, simulationBox).setup();
     }
 
     void configureNoInterModel(Settings &settings)
@@ -111,50 +111,59 @@ TEST_F(TestSetup, waterModelSetupCoversAllIntermolecularModels)
     _settings->waterModelSettings.set_waterIntraModelByUser(
         WaterIntraModel::NONE
     );
-    addWaterSystem(*_mdEngine);
+    addWaterSystem(_simulationBox);
 
     setupInterModel<waterModel::SPCInterParam>(
         *_mdEngine,
+        _simulationBox,
         *_settings,
         WaterInterModel::SPC
     );
     setupInterModel<waterModel::SPCEInterParam>(
         *_mdEngine,
+        _simulationBox,
         *_settings,
         WaterInterModel::SPC_E
     );
     setupInterModel<waterModel::SPCFwInterParam>(
         *_mdEngine,
+        _simulationBox,
         *_settings,
         WaterInterModel::SPC_FW
     );
     setupInterModel<waterModel::qSPCFwInterParam>(
         *_mdEngine,
+        _simulationBox,
         *_settings,
         WaterInterModel::QSPC_FW
     );
     setupInterModel<waterModel::SPCDCInterParam>(
         *_mdEngine,
+        _simulationBox,
         *_settings,
         WaterInterModel::SPC_DC
     );
     setupInterModel<waterModel::H2ODCInterParam>(
         *_mdEngine,
+        _simulationBox,
         *_settings,
         WaterInterModel::H2O_DC
     );
     setupInterModel<waterModel::TIP3PInterParam>(
         *_mdEngine,
+        _simulationBox,
         *_settings,
         WaterInterModel::TIP3P
     );
     setupInterModel<waterModel::OPC3InterParam>(
         *_mdEngine,
+        _simulationBox,
         *_settings,
         WaterInterModel::OPC3
     );
     setupInterModel<waterModel::SPCmTRInterParam>(
         *_mdEngine,
+        _simulationBox,
         *_settings,
         WaterInterModel::SPC_MTR
     );
@@ -162,6 +171,7 @@ TEST_F(TestSetup, waterModelSetupCoversAllIntermolecularModels)
     _settings->generalSettings.activateCellListByUser();
     setupInterModel<waterModel::TIP3PmTRInterParam>(
         *_mdEngine,
+        _simulationBox,
         *_settings,
         WaterInterModel::TIP3P_MTR
     );
@@ -170,7 +180,7 @@ TEST_F(TestSetup, waterModelSetupCoversAllIntermolecularModels)
 TEST_F(TestSetup, waterModelSetupCoversAllIntramolecularModels)
 {
     configureNoInterModel(*_settings);
-    addWaterSystem(*_mdEngine);
+    addWaterSystem(_simulationBox);
 
     constexpr std::array models{
         WaterIntraModel::SPC,
@@ -187,12 +197,12 @@ TEST_F(TestSetup, waterModelSetupCoversAllIntramolecularModels)
     };
 
     _settings->waterModelSettings.set_waterIntraModelByUser(models.front());
-    setup::setupWaterModel(*_mdEngine);
+    setup::setupWaterModel(*_settings, *_mdEngine, _simulationBox);
 
     for (size_t i = 1; i < models.size(); ++i)
     {
         _settings->waterModelSettings.set_waterIntraModelByUser(models.at(i));
-        setup::WaterModelSetup(*_mdEngine).setup();
+        setup::WaterModelSetup(*_settings, *_mdEngine, _simulationBox).setup();
     }
 
     const auto &constraints = _mdEngine->get_constraints();
@@ -207,7 +217,7 @@ TEST_F(TestSetup, waterModelSetupRejectsMissingWaterType)
     );
     EXPECT_THROW_MSG(
 
-        setup::WaterModelSetup(*_mdEngine).setup(),
+        setup::WaterModelSetup(*_settings, *_mdEngine, _simulationBox).setup(),
 
         exc::UserInputException,
         "Use of water model has been requested in the input file, but no water "
@@ -221,10 +231,10 @@ TEST_F(TestSetup, waterModelSetupRejectsInvalidAtomOrder)
     _settings->waterModelSettings.set_waterIntraModelByUser(
         WaterIntraModel::NONE
     );
-    addWaterSystem(*_mdEngine, {"H", "O", "H"});
+    addWaterSystem(_simulationBox, {"H", "O", "H"});
     EXPECT_THROW_MSG(
 
-        setup::WaterModelSetup(*_mdEngine).setup(),
+        setup::WaterModelSetup(*_settings, *_mdEngine, _simulationBox).setup(),
 
         exc::MolDescriptorException,
         "Water molecule type must have exactly 3 atoms in the following order: "
@@ -238,11 +248,11 @@ TEST_F(TestSetup, waterModelSetupRejectsQmOnlyJobs)
     _settings->waterModelSettings.set_waterIntraModelByUser(
         WaterIntraModel::NONE
     );
-    addWaterSystem(*_mdEngine);
+    addWaterSystem(_simulationBox);
     _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
     EXPECT_THROW_MSG(
 
-        setup::WaterModelSetup(*_mdEngine).setup(),
+        setup::WaterModelSetup(*_settings, *_mdEngine, _simulationBox).setup(),
 
         exc::UserInputException,
         "Water models are not supported for QM-only job types."
@@ -259,10 +269,10 @@ TEST_F(TestSetup, waterModelSetupRejectsMismatchedCharges)
     _settings->waterModelSettings.set_waterInterModelByUser(
         WaterInterModel::SPC
     );
-    addWaterSystem(*_mdEngine);
+    addWaterSystem(_simulationBox);
     EXPECT_THROW_MSG(
 
-        setup::WaterModelSetup(*_mdEngine).setup(),
+        setup::WaterModelSetup(*_settings, *_mdEngine, _simulationBox).setup(),
 
         exc::UserInputException,
         "Water molecule partial charge mismatch for atom O: expected -0.82 e "
@@ -276,16 +286,16 @@ TEST_F(TestSetup, waterModelSetupRejectsWaterBondsInTopology)
     _settings->waterModelSettings.set_waterIntraModelByUser(
         WaterIntraModel::SPC_FW
     );
-    addWaterSystem(*_mdEngine);
+    addWaterSystem(_simulationBox);
     _settings->fileSettings.set_topologyFileByUser("topology.top");
-    auto *water = &_mdEngine->get_simulationBox().getMolecule(0);
+    auto *water = &_simulationBox.getMolecule(0);
     _mdEngine->getForceField()->addBond(
         ff::BondForceField(water, water, AtomIndex{0}, AtomIndex{1}, BondId{0})
     );
 
     EXPECT_THROW_MSG(
 
-        setup::WaterModelSetup(*_mdEngine).setup(),
+        setup::WaterModelSetup(*_settings, *_mdEngine, _simulationBox).setup(),
 
         exc::UserInputException,
         "A water type molecule is included in the bond list of the topology "
@@ -302,9 +312,9 @@ TEST_F(TestSetup, waterModelSetupRejectsWaterAnglesInTopology)
     _settings->waterModelSettings.set_waterIntraModelByUser(
         WaterIntraModel::SPC_FW
     );
-    addWaterSystem(*_mdEngine);
+    addWaterSystem(_simulationBox);
     _settings->fileSettings.set_topologyFileByUser("topology.top");
-    auto *water = &_mdEngine->get_simulationBox().getMolecule(0);
+    auto *water = &_simulationBox.getMolecule(0);
     _mdEngine->getForceField()->addAngle(
         ff::AngleForceField(
             {water, water, water},
@@ -315,7 +325,7 @@ TEST_F(TestSetup, waterModelSetupRejectsWaterAnglesInTopology)
 
     EXPECT_THROW_MSG(
 
-        setup::WaterModelSetup(*_mdEngine).setup(),
+        setup::WaterModelSetup(*_settings, *_mdEngine, _simulationBox).setup(),
 
         exc::UserInputException,
         "A water type molecule is included in the angle list of the topology "

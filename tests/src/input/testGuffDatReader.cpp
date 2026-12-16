@@ -43,6 +43,7 @@
 #include "lennardJonesPair.hpp"
 #include "morsePair.hpp"
 #include "potentialSettings.hpp"
+#include "simulationBox.hpp"
 #include "strongTypes.hpp"
 #include "testNonCoulombPairUtils.hpp"
 #include "throwWithMessage.hpp"
@@ -100,14 +101,11 @@ TEST_F(TestGuffDatReader, parseLineErrorAtomTypeNotFound)
  */
 TEST_F(TestGuffDatReader, setupGuffMaps)
 {
-    auto &potential = dynamic_cast<pot::GuffNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
-    );
     EXPECT_NO_THROW(
-        _guffDatReader->setupGuffMaps(_engine->get_simulationBox(), potential)
+        _guffDatReader->setupGuffMaps(_simulationBox, _guffNonCoulomb)
     );
 
-    const auto &nonCoulombPairs = potential.getNonCoulombPairs();
+    const auto &nonCoulombPairs = _guffNonCoulomb.getNonCoulombPairs();
 
     EXPECT_EQ(nonCoulombPairs.size(), 2);
     EXPECT_EQ(nonCoulombPairs[0].size(), 2);
@@ -168,10 +166,7 @@ TEST_F(TestGuffDatReader, parseLine)
         "2.0", "2.0", "2.0", "2.0", "2.0",  "2.0",  "2.0", "2.0", "2.0", "2.0",
         "2.0", "2.0", "2.0", "2.0", "2.0",  "2.0",  "2.0", "2.0"
     };
-    auto &potential = dynamic_cast<pot::GuffNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
-    );
-    _guffDatReader->setupGuffMaps(_engine->get_simulationBox(), potential);
+    _guffDatReader->setupGuffMaps(_simulationBox, _guffNonCoulomb);
     _settings.potentialSettings.set_nonCoulombTypeByUser(NonCoulombType::LJ);
     EXPECT_NO_THROW(_parseLine(line));
 
@@ -187,7 +182,7 @@ TEST_F(TestGuffDatReader, parseLine)
     EXPECT_TRUE(_guffDatReader->getIsGuffPairSet()[1][0][0][1]);
 
     const auto &pair =
-        dynamic_cast<pot::LennardJonesPair &>(*potential.getNonCoulPair(
+        dynamic_cast<pot::LennardJonesPair &>(*_guffNonCoulomb.getNonCoulPair(
             {MolType{1}, MolType{2}, AtomType{1}, AtomType{0}},
             {VdwType{1}, VdwType{0}}
         ));
@@ -206,10 +201,8 @@ TEST_F(TestGuffDatReader, parseLine)
 
 TEST_F(TestGuffDatReader, addLennardJonesPair)
 {
-    auto &potential = dynamic_cast<pot::GuffNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
-    );
-    _guffDatReader->setupGuffMaps(_engine->get_simulationBox(), potential);
+    auto &potential = _guffNonCoulomb;
+    _guffDatReader->setupGuffMaps(_simulationBox, potential);
 
     input::guffdat::GuffDatReader::addLennardJonesPair(
         MolType{1},
@@ -221,12 +214,11 @@ TEST_F(TestGuffDatReader, addLennardJonesPair)
         potential
     );
 
-    const auto &pair = dynamic_cast<pot::LennardJonesPair &>(
-        *(_engine->getPotential()->getNonCoulombPotential().getNonCoulPair(
+    const auto &pair =
+        dynamic_cast<pot::LennardJonesPair &>(*(_guffNonCoulomb.getNonCoulPair(
             {MolType{1}, MolType{2}, AtomType{0}, AtomType{0}},
             {VdwType{0}, VdwType{0}}
-        ))
-    );
+        )));
 
     EXPECT_EQ(
         TestLJPairUtils::params(&pair).c6,
@@ -249,22 +241,19 @@ TEST_F(TestGuffDatReader, addLennardJonesPair)
         (6.0 / ::pow(10.0, 7)) + (12.0 * 3.0 / ::pow(10.0, 13))
     );
 
-    const auto &pair2 = dynamic_cast<pot::LennardJonesPair &>(
-        *(_engine->getPotential()->getNonCoulombPotential().getNonCoulPair(
+    const auto &pair2 =
+        dynamic_cast<pot::LennardJonesPair &>(*(_guffNonCoulomb.getNonCoulPair(
             {MolType{2}, MolType{1}, AtomType{0}, AtomType{0}},
             {VdwType{0}, VdwType{1}}
-        ))
-    );
+        )));
 
     EXPECT_EQ(pair, pair2);
 }
 
 TEST_F(TestGuffDatReader, addBuckinghamPair)
 {
-    auto &potential = dynamic_cast<pot::GuffNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
-    );
-    _guffDatReader->setupGuffMaps(_engine->get_simulationBox(), potential);
+    auto &potential = _guffNonCoulomb;
+    _guffDatReader->setupGuffMaps(_simulationBox, potential);
 
     input::guffdat::GuffDatReader::addBuckinghamPair(
         MolType{1},
@@ -276,12 +265,11 @@ TEST_F(TestGuffDatReader, addBuckinghamPair)
         potential
     );
 
-    const auto &pair = dynamic_cast<pot::BuckinghamPair &>(
-        *(_engine->getPotential()->getNonCoulombPotential().getNonCoulPair(
+    const auto &pair =
+        dynamic_cast<pot::BuckinghamPair &>(*(_guffNonCoulomb.getNonCoulPair(
             {MolType{1}, MolType{2}, AtomType{0}, AtomType{0}},
             {VdwType{0}, VdwType{0}}
-        ))
-    );
+        )));
 
     EXPECT_EQ(
         TestBuckinghamPairUtils::params(&pair).scaling,
@@ -302,22 +290,19 @@ TEST_F(TestGuffDatReader, addBuckinghamPair)
         (-2.0 * ::exp(10.0 * 2.0)) + (6.0 * 3.0 / ::pow(10.0, 7))
     );
 
-    const auto &pair2 = dynamic_cast<pot::BuckinghamPair &>(
-        *(_engine->getPotential()->getNonCoulombPotential().getNonCoulPair(
+    const auto &pair2 =
+        dynamic_cast<pot::BuckinghamPair &>(*(_guffNonCoulomb.getNonCoulPair(
             {MolType{2}, MolType{1}, AtomType{0}, AtomType{0}},
             {VdwType{0}, VdwType{1}}
-        ))
-    );
+        )));
 
     EXPECT_EQ(pair, pair2);
 }
 
 TEST_F(TestGuffDatReader, addMorsePair)
 {
-    auto &potential = dynamic_cast<pot::GuffNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
-    );
-    _guffDatReader->setupGuffMaps(_engine->get_simulationBox(), potential);
+    auto &potential = _guffNonCoulomb;
+    _guffDatReader->setupGuffMaps(_simulationBox, potential);
 
     input::guffdat::GuffDatReader::addMorsePair(
         MolType{1},
@@ -329,12 +314,11 @@ TEST_F(TestGuffDatReader, addMorsePair)
         potential
     );
 
-    const auto &pair = dynamic_cast<pot::MorsePair &>(
-        *(_engine->getPotential()->getNonCoulombPotential().getNonCoulPair(
+    const auto &pair =
+        dynamic_cast<pot::MorsePair &>(*(_guffNonCoulomb.getNonCoulPair(
             {MolType{1}, MolType{2}, AtomType{0}, AtomType{0}},
             {VdwType{0}, VdwType{0}}
-        ))
-    );
+        )));
 
     const auto &params = TestMorsePairUtils::params(&pair);
 
@@ -352,22 +336,19 @@ TEST_F(TestGuffDatReader, addMorsePair)
             2.0
     );
 
-    const auto &pair2 = dynamic_cast<pot::MorsePair &>(
-        *(_engine->getPotential()->getNonCoulombPotential().getNonCoulPair(
+    const auto &pair2 =
+        dynamic_cast<pot::MorsePair &>(*(_guffNonCoulomb.getNonCoulPair(
             {MolType{2}, MolType{1}, AtomType{0}, AtomType{0}},
             {VdwType{0}, VdwType{1}}
-        ))
-    );
+        )));
 
     EXPECT_EQ(pair, pair2);
 }
 
 TEST_F(TestGuffDatReader, addGuffPair)
 {
-    auto &potential = dynamic_cast<pot::GuffNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
-    );
-    _guffDatReader->setupGuffMaps(_engine->get_simulationBox(), potential);
+    auto &potential = _guffNonCoulomb;
+    _guffDatReader->setupGuffMaps(_simulationBox, potential);
 
     input::guffdat::GuffDatReader::addGuffPair(
         MolType{1},
@@ -379,12 +360,11 @@ TEST_F(TestGuffDatReader, addGuffPair)
         potential
     );
 
-    const auto &pair = dynamic_cast<pot::GuffPair &>(
-        *(_engine->getPotential()->getNonCoulombPotential().getNonCoulPair(
+    const auto &pair =
+        dynamic_cast<pot::GuffPair &>(*(_guffNonCoulomb.getNonCoulPair(
             {MolType{1}, MolType{2}, AtomType{0}, AtomType{0}},
             {VdwType{0}, VdwType{0}}
-        ))
-    );
+        )));
 
     EXPECT_THAT(
         TestGuffPairUtils::coeffs(&pair),
@@ -420,12 +400,11 @@ TEST_F(TestGuffDatReader, addGuffPair)
         -5.4219503325061099e+36 * kcal_per_mol / angstrom
     );
 
-    const auto &pair2 = dynamic_cast<pot::GuffPair &>(
-        *(_engine->getPotential()->getNonCoulombPotential().getNonCoulPair(
+    const auto &pair2 =
+        dynamic_cast<pot::GuffPair &>(*(_guffNonCoulomb.getNonCoulPair(
             {MolType{2}, MolType{1}, AtomType{0}, AtomType{0}},
             {VdwType{0}, VdwType{1}}
-        ))
-    );
+        )));
 
     EXPECT_THAT(
         TestGuffPairUtils::coeffs(&pair2),
@@ -468,10 +447,8 @@ TEST_F(TestGuffDatReader, addNonCoulombPair)
         std::array<double, defaults::NUM_GUFF_COEFFICIENTS>{
             1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2
         };
-    auto &potential = dynamic_cast<pot::GuffNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
-    );
-    _guffDatReader->setupGuffMaps(_engine->get_simulationBox(), potential);
+    auto &potential = _guffNonCoulomb;
+    _guffDatReader->setupGuffMaps(_simulationBox, potential);
 
     _settings.potentialSettings.set_nonCoulombTypeByUser(NonCoulombType::LJ);
     input::guffdat::GuffDatReader::addNonCoulombPair(
@@ -488,8 +465,7 @@ TEST_F(TestGuffDatReader, addNonCoulombPair)
     EXPECT_NO_THROW(
         [[maybe_unused]] const auto &dummy =
             dynamic_cast<pot::LennardJonesPair &>(
-                *(_engine->getPotential()
-                      ->getNonCoulombPotential()
+                *(_guffNonCoulomb
                       .getNonCoulPair(
                           {MolType{2}, MolType{1}, AtomType{0}, AtomType{0}},
                           {VdwType{0}, VdwType{1}}
@@ -515,8 +491,7 @@ TEST_F(TestGuffDatReader, addNonCoulombPair)
     EXPECT_NO_THROW(
         [[maybe_unused]] const auto &dummy =
             dynamic_cast<pot::BuckinghamPair &>(
-                *(_engine->getPotential()
-                      ->getNonCoulombPotential()
+                *(_guffNonCoulomb
                       .getNonCoulPair(
                           {MolType{2}, MolType{1}, AtomType{0}, AtomType{0}},
                           {VdwType{0}, VdwType{1}}
@@ -539,8 +514,7 @@ TEST_F(TestGuffDatReader, addNonCoulombPair)
 
     EXPECT_NO_THROW(
         [[maybe_unused]] const auto &dummy = dynamic_cast<pot::MorsePair &>(
-            *(_engine->getPotential()
-                  ->getNonCoulombPotential()
+            *(_guffNonCoulomb
                   .getNonCoulPair(
                       {MolType{2}, MolType{1}, AtomType{0}, AtomType{0}},
                       {VdwType{0}, VdwType{1}}
@@ -563,8 +537,7 @@ TEST_F(TestGuffDatReader, addNonCoulombPair)
 
     EXPECT_NO_THROW(
         [[maybe_unused]] const auto &dummy = dynamic_cast<pot::GuffPair &>(
-            *(_engine->getPotential()
-                  ->getNonCoulombPotential()
+            *(_guffNonCoulomb
                   .getNonCoulPair(
                       {MolType{2}, MolType{1}, AtomType{0}, AtomType{0}},
                       {VdwType{1}, VdwType{2}}
@@ -611,11 +584,9 @@ TEST_F(TestGuffDatReader, readErrorNumberOfLineArguments)
     );
     EXPECT_THROW_MSG(
         _guffDatReader->read(
-            _engine->get_simulationBox(),
+            _simulationBox,
             _settings.potentialSettings.get_nonCoulombRadiusCutoff(),
-            dynamic_cast<pot::GuffNonCoulomb &>(
-                _engine->getPotential()->getNonCoulombPotential()
-            ),
+            _guffNonCoulomb,
             _settings.potentialSettings.get_nonCoulombType(),
             _settings.waterModelSettings.isInterWaterModelSetAndNotNone()
         ),
@@ -627,10 +598,8 @@ TEST_F(TestGuffDatReader, readErrorNumberOfLineArguments)
 
 TEST_F(TestGuffDatReader, checkPartialChargesNotMatchingCoefficients)
 {
-    auto &potential = dynamic_cast<pot::GuffNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
-    );
-    _guffDatReader->setupGuffMaps(_engine->get_simulationBox(), potential);
+    auto &potential = _guffNonCoulomb;
+    _guffDatReader->setupGuffMaps(_simulationBox, potential);
 
     _guffDatReader->setGuffCoulombCoefficients(
         MolType{0},
@@ -642,7 +611,7 @@ TEST_F(TestGuffDatReader, checkPartialChargesNotMatchingCoefficients)
 
     EXPECT_THROW_MSG(
         _guffDatReader->checkPartialCharges(
-            _engine->get_simulationBox(),
+            _simulationBox,
             _settings.waterModelSettings.isInterWaterModelSetAndNotNone()
         ),
         exc::GuffDatException,
@@ -654,10 +623,8 @@ TEST_F(TestGuffDatReader, checkPartialChargesNotMatchingCoefficients)
 
 TEST_F(TestGuffDatReader, checkPartialCharges)
 {
-    auto &potential = dynamic_cast<pot::GuffNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
-    );
-    _guffDatReader->setupGuffMaps(_engine->get_simulationBox(), potential);
+    auto &potential = _guffNonCoulomb;
+    _guffDatReader->setupGuffMaps(_simulationBox, potential);
 
     _guffDatReader->setGuffCoulombCoefficients(
         MolType{0},
@@ -689,20 +656,20 @@ TEST_F(TestGuffDatReader, checkPartialCharges)
     );
 
     EXPECT_NO_THROW(_guffDatReader->checkPartialCharges(
-        _engine->get_simulationBox(),
+        _simulationBox,
         _settings.waterModelSettings.isInterWaterModelSetAndNotNone()
     ));
 }
 
 TEST_F(TestGuffDatReader, checkNecessaryGuffPairs)
 {
-    Settings             settings;
-    engine::MMMDEngine   engine{settings};
-    molsys::Molecule     molecule1{MolType{1}};
-    molsys::Molecule     molecule2{MolType{2}};
-    molsys::MoleculeType moleculeType1(MolType{1});
-    molsys::MoleculeType moleculeType2(MolType{2});
-    molsys::MoleculeType moleculeType3(MolType{3});
+    Settings              settings;
+    molsys::Molecule      molecule1{MolType{1}};
+    molsys::Molecule      molecule2{MolType{2}};
+    molsys::MoleculeType  moleculeType1(MolType{1});
+    molsys::MoleculeType  moleculeType2(MolType{2});
+    molsys::MoleculeType  moleculeType3(MolType{3});
+    molsys::SimulationBox simulationBox;
 
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
@@ -737,26 +704,19 @@ TEST_F(TestGuffDatReader, checkNecessaryGuffPairs)
     moleculeType3.addExternalAtomType(ExtAtomType{2});
     moleculeType3.setNumberOfAtoms(3);
 
-    engine.get_simulationBox().addMolecule(molecule1);
-    engine.get_simulationBox().addMolecule(molecule2);
-    engine.get_simulationBox().addMoleculeType(moleculeType1);
-    engine.get_simulationBox().addMoleculeType(moleculeType2);
-    engine.get_simulationBox().addMoleculeType(moleculeType3);
+    simulationBox.addMolecule(molecule1);
+    simulationBox.addMolecule(molecule2);
+    simulationBox.addMoleculeType(moleculeType1);
+    simulationBox.addMoleculeType(moleculeType2);
+    simulationBox.addMoleculeType(moleculeType3);
 
     input::guffdat::GuffDatReader guffDatReader(
         _settings.fileSettings.get_guffDatFile()
     );
 
-    engine.getPotential()->setNonCoulombPotential(
-        std::make_shared<pot::GuffNonCoulomb>()
-    );
+    pot::GuffNonCoulomb guffNonCoulomb;
 
-    guffDatReader.setupGuffMaps(
-        engine.get_simulationBox(),
-        dynamic_cast<pot::GuffNonCoulomb &>(
-            engine.getPotential()->getNonCoulombPotential()
-        )
-    );
+    guffDatReader.setupGuffMaps(simulationBox, guffNonCoulomb);
 
     guffDatReader.setIsGuffPairSet(
         MolType{0},
@@ -817,7 +777,7 @@ TEST_F(TestGuffDatReader, checkNecessaryGuffPairs)
 
     EXPECT_THROW_MSG(
         guffDatReader.checkNecessaryGuffPairs(
-            engine.get_simulationBox(),
+            simulationBox,
             _settings.waterModelSettings.isInterWaterModelSetAndNotNone()
         ),
         exc::GuffDatException,
@@ -834,19 +794,14 @@ TEST_F(TestGuffDatReader, checkNecessaryGuffPairs)
     );
 
     EXPECT_NO_THROW(guffDatReader.checkNecessaryGuffPairs(
-        engine.get_simulationBox(),
+        simulationBox,
         _settings.waterModelSettings.isInterWaterModelSetAndNotNone()
     ));
 }
 
 TEST_F(TestGuffDatReader, calculatePartialCharges)
 {
-    _guffDatReader->setupGuffMaps(
-        _engine->get_simulationBox(),
-        dynamic_cast<pot::GuffNonCoulomb &>(
-            _engine->getPotential()->getNonCoulombPotential()
-        )
-    );
+    _guffDatReader->setupGuffMaps(_simulationBox, _guffNonCoulomb);
 
     _guffDatReader->setGuffCoulombCoefficients(
         MolType{0},
@@ -863,7 +818,7 @@ TEST_F(TestGuffDatReader, calculatePartialCharges)
         0.25 * 0.25 * coulomb_prefactor * elementary_charge * elementary_charge
     );
 
-    _guffDatReader->calculatePartialCharges(_engine->get_simulationBox());
+    _guffDatReader->calculatePartialCharges(_simulationBox);
 
     // EXPECT_EQ(_engine->get_simulationBox().getMolecule(0).getPartialCharges()[0],
     // 0.5);
@@ -884,23 +839,14 @@ TEST_F(TestGuffDatReader, readGuffDat)
     _settings.forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     _settings.fileSettings.set_guffDatFileByUser("data/guffDatReader/guff.dat");
     EXPECT_NO_THROW(
-        input::guffdat::readGuffDat(
-            _settings,
-            _engine->get_simulationBox(),
-            dynamic_cast<pot::GuffNonCoulomb &>(
-                _engine->getPotential()->getNonCoulombPotential()
-            )
-        )
+        input::guffdat::readGuffDat(_settings, _simulationBox, _guffNonCoulomb)
     );
 
-    auto &potential = dynamic_cast<pot::GuffNonCoulomb &>(
-        _engine->getPotential()->getNonCoulombPotential()
-    );
-
-    const auto &pair = dynamic_cast<pot::GuffPair &>(*potential.getNonCoulPair(
-        {MolType{1}, MolType{1}, AtomType{0}, AtomType{0}},
-        {VdwType{0}, VdwType{0}}
-    ));
+    const auto &pair =
+        dynamic_cast<pot::GuffPair &>(*_guffNonCoulomb.getNonCoulPair(
+            {MolType{1}, MolType{1}, AtomType{0}, AtomType{0}},
+            {VdwType{0}, VdwType{0}}
+        ));
 
     EXPECT_EQ(
         pair.get_radialCutoff(),
@@ -915,13 +861,7 @@ TEST_F(TestGuffDatReader, readGuffDatErrorButNoThrowNotActivated)
     _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
     EXPECT_NO_THROW(
-        input::guffdat::readGuffDat(
-            _settings,
-            _engine->get_simulationBox(),
-            dynamic_cast<pot::GuffNonCoulomb &>(
-                _engine->getPotential()->getNonCoulombPotential()
-            )
-        )
+        input::guffdat::readGuffDat(_settings, _simulationBox, _guffNonCoulomb)
     );
 }
 
@@ -932,13 +872,7 @@ TEST_F(TestGuffDatReader, readGuffDatErrorButNoThrowMMNotActivated)
     _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.forceFieldSettings.set_typeByUser(ForceFieldType::ON);
     EXPECT_NO_THROW(
-        input::guffdat::readGuffDat(
-            _settings,
-            _engine->get_simulationBox(),
-            dynamic_cast<pot::GuffNonCoulomb &>(
-                _engine->getPotential()->getNonCoulombPotential()
-            )
-        )
+        input::guffdat::readGuffDat(_settings, _simulationBox, _guffNonCoulomb)
     );
 }
 

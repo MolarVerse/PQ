@@ -26,13 +26,14 @@
 #include <gtest/gtest.h>
 
 #include "enums/thermostat.hpp"
-#include "mmmdEngine.hpp"
 #include "restartFileReader/atomSection.hpp"
 #include "restartFileReader/boxSection.hpp"
 #include "restartFileReader/metaDataSection.hpp"
 #include "restartFileReader/noseHooverSection.hpp"
 #include "restartFileReader/restartFileSection.hpp"
 #include "restartFileReader/stepCountSection.hpp"
+#include "settings.hpp"
+#include "simulationBox.hpp"
 
 /**
  * @class TestBoxSection
@@ -45,27 +46,14 @@ class TestBoxSection : public ::testing::Test
    protected:
     Settings                                                _settings;
     std::unique_ptr<input::restartFile::RestartFileSection> _section;
-    std::unique_ptr<engine::Engine>                         _engine;
+    molsys::SimulationBox                                   _simulationBox;
 
     void SetUp() override;
-
-    [[nodiscard]]
-    bool _wasBoxSetViaStartFile() const;
 };
 
 inline void TestBoxSection::SetUp()
 {
     _section = std::make_unique<input::restartFile::BoxSection>();
-
-    // NOTE: use dummy engine for testing
-    //       this is implemented by base class Engine
-    //       and works therefore for all derived classes
-    _engine = std::make_unique<engine::MMMDEngine>(_settings);
-}
-
-inline bool TestBoxSection::_wasBoxSetViaStartFile() const
-{
-    return _engine->get_simulationBox().wasBoxSetViaStartFile();
 }
 
 /**
@@ -79,7 +67,7 @@ class TestNoseHooverSection : public ::testing::Test
    protected:
     Settings                                                _settings;
     std::unique_ptr<input::restartFile::RestartFileSection> _section;
-    std::unique_ptr<engine::Engine>                         _engine;
+    molsys::SimulationBox                                   _simulationBox;
 
     void SetUp() override;
 };
@@ -90,11 +78,6 @@ inline void TestNoseHooverSection::SetUp()
     _settings.thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::NOSE_HOOVER
     );
-
-    // NOTE: use dummy engine for testing
-    //       this is implemented by base class Engine
-    //       and works therefore for all derived classes
-    _engine = std::make_unique<engine::MMMDEngine>(_settings);
 }
 
 /**
@@ -108,7 +91,7 @@ class TestStepCountSection : public ::testing::Test
    protected:
     Settings                                                _settings;
     std::unique_ptr<input::restartFile::RestartFileSection> _section;
-    std::unique_ptr<engine::Engine>                         _engine;
+    molsys::SimulationBox                                   _simulationBox;
 
     void SetUp() override;
 };
@@ -116,11 +99,6 @@ class TestStepCountSection : public ::testing::Test
 inline void TestStepCountSection::SetUp()
 {
     _section = std::make_unique<input::restartFile::StepCountSection>();
-
-    // NOTE: use dummy engine for testing
-    //       this is implemented by base class Engine
-    //       and works therefore for all derived classes
-    _engine = std::make_unique<engine::MMMDEngine>(_settings);
 }
 
 /**
@@ -134,7 +112,7 @@ class TestAtomSection : public ::testing::Test
    protected:
     Settings                                                _settings;
     std::unique_ptr<input::restartFile::RestartFileSection> _section;
-    std::unique_ptr<engine::Engine>                         _engine;
+    molsys::SimulationBox                                   _simulationBox;
 
     static void _processAtomLine(
         std::vector<std::string> &line,
@@ -174,11 +152,6 @@ inline void TestAtomSection::_processQMAtomLine(
 inline void TestAtomSection::SetUp()
 {
     _section = std::make_unique<input::restartFile::AtomSection>();
-
-    // NOTE: use dummy engine for testing
-    //       this is implemented by base class Engine
-    //       and works therefore for all derived classes
-    _engine = std::make_unique<engine::MMMDEngine>(_settings);
 }
 
 /**
@@ -192,7 +165,7 @@ class TestMetaDataSection : public ::testing::Test
    protected:
     Settings                                                _settings;
     std::unique_ptr<input::restartFile::RestartFileSection> _section;
-    std::unique_ptr<engine::Engine>                         _engine;
+    molsys::SimulationBox                                   _simulationBox;
 
     void SetUp() override;
 };
@@ -200,11 +173,6 @@ class TestMetaDataSection : public ::testing::Test
 inline void TestMetaDataSection::SetUp()
 {
     _section = std::make_unique<input::restartFile::MetaDataSection>();
-
-    // NOTE: use dummy engine for testing
-    //       this is implemented by base class Engine
-    //       and works therefore for all derived classes
-    _engine = std::make_unique<engine::MMMDEngine>(_settings);
 }
 
 #endif   // TESTS__INCLUDE__INPUT__TEST_RESTART_FILE_SECTION_HPP

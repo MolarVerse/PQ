@@ -24,9 +24,9 @@
 
 #include <format>
 
-#include "engine.hpp"
 #include "generalSettings.hpp"
 #include "logOutput.hpp"
+#include "settings.hpp"
 
 namespace setup
 {
@@ -36,11 +36,11 @@ namespace setup
      *
      * @param engine
      */
-    void setupRandomNumberGenerator(engine::Engine &engine)
+    void setupRandomNumberGenerator(const Settings &settings)
     {
         out::LogOutput::get().writeSetup("Random Number Generator", true);
 
-        RandomNumberGeneratorSetup randomNumberGeneratorSetup(engine);
+        RandomNumberGeneratorSetup randomNumberGeneratorSetup(settings);
         randomNumberGeneratorSetup.setup();
     }
 
@@ -50,9 +50,9 @@ namespace setup
      * @param engine
      */
     RandomNumberGeneratorSetup::RandomNumberGeneratorSetup(
-        engine::Engine &engine
+        const Settings &settings
     )
-        : _engine(engine)
+        : _settings(settings)
     {
     }
 
@@ -70,7 +70,7 @@ namespace setup
     {
         auto &logOutput = out::LogOutput::get();
 
-        const auto &generalSettings = _engine.getSettings().generalSettings;
+        const auto &generalSettings = _settings->generalSettings;
         if (generalSettings.is_randomSeedSetByUser())
         {
             const auto randomSeed = generalSettings.get_randomSeed();

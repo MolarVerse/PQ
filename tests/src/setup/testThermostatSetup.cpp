@@ -31,6 +31,7 @@
 #include "logOutput.hpp"
 #include "noseHooverThermostat.hpp"
 #include "testSetup.hpp"
+#include "thermostat.hpp"
 #include "thermostatSettings.hpp"
 #include "thermostatSetup.hpp"
 #include "timingsSettings.hpp"
@@ -50,14 +51,12 @@ namespace
 
 TEST_F(TestSetup, setupThermostatNoThermostat)
 {
-    setup::ThermostatSetup thermostatSetup(*_mdEngine);
+    std::unique_ptr<thermostat::Thermostat> thermostat;
+    setup::ThermostatSetup                  thermostatSetup(*_settings);
 
     _settings->timings.set_timeStepByUser(0.1 * fs);
-    EXPECT_NO_THROW(thermostatSetup.setup());
-    EXPECT_EQ(
-        thermostatSetup.getEngine().getThermostat().getThermostatType(),
-        ThermostatType::NONE
-    );
+    EXPECT_NO_THROW(thermostatSetup.setup(thermostat));
+    EXPECT_EQ(thermostat->getThermostatType(), ThermostatType::NONE);
 }
 
 TEST_F(TestSetup, setupThermostatBerendsen)
@@ -66,79 +65,72 @@ TEST_F(TestSetup, setupThermostatBerendsen)
         ThermostatType::BERENDSEN
     );
     finalizeTargetTemperature(*_settings);
-    setup::ThermostatSetup thermostatSetup(*_mdEngine);
+    std::unique_ptr<thermostat::Thermostat> thermostat;
+    setup::ThermostatSetup                  thermostatSetup(*_settings);
 
-    EXPECT_NO_THROW(thermostatSetup.setup());
+    EXPECT_NO_THROW(thermostatSetup.setup(thermostat));
 
     const auto &berendsenThermostat =
-        dynamic_cast<thermostat::BerendsenThermostat &>(
-            thermostatSetup.getEngine().getThermostat()
-        );
+        dynamic_cast<thermostat::BerendsenThermostat &>(*thermostat);
     EXPECT_EQ(berendsenThermostat.getTau(), 0.1 * 1000 * fs);
 
     _settings->thermostatSettings.set_relaxationTimeByUser(0.2 * ps);
 
-    EXPECT_NO_THROW(thermostatSetup.setup());
+    EXPECT_NO_THROW(thermostatSetup.setup(thermostat));
 
     const auto &berendsenThermostat2 =
-        dynamic_cast<thermostat::BerendsenThermostat &>(
-            thermostatSetup.getEngine().getThermostat()
-        );
+        dynamic_cast<thermostat::BerendsenThermostat &>(*thermostat);
     EXPECT_EQ(berendsenThermostat2.getTau(), 0.2 * 1000 * fs);
 }
 
 TEST_F(TestSetup, setupThermostatVelocityRescaling)
 {
-    setup::ThermostatSetup thermostatSetup(*_mdEngine);
+    std::unique_ptr<thermostat::Thermostat> thermostat;
+    setup::ThermostatSetup                  thermostatSetup(*_settings);
 
     _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::VELOCITY_RESCALING
     );
     finalizeTargetTemperature(*_settings);
     _settings->thermostatSettings.set_relaxationTimeByUser(0.2 * ps);
-    EXPECT_NO_THROW(thermostatSetup.setup());
+    EXPECT_NO_THROW(thermostatSetup.setup(thermostat));
 
     const auto &velocityRescalingThermostat =
-        dynamic_cast<thermostat::VelocityRescalingThermostat &>(
-            thermostatSetup.getEngine().getThermostat()
-        );
+        dynamic_cast<thermostat::VelocityRescalingThermostat &>(*thermostat);
     EXPECT_EQ(velocityRescalingThermostat.getTau(), 0.2 * 1000 * fs);
 }
 
 TEST_F(TestSetup, setupThermostatLangevin)
 {
-    setup::ThermostatSetup thermostatSetup(*_mdEngine);
+    std::unique_ptr<thermostat::Thermostat> thermostat;
+    setup::ThermostatSetup                  thermostatSetup(*_settings);
 
     _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::LANGEVIN
     );
     finalizeTargetTemperature(*_settings);
-    EXPECT_NO_THROW(thermostatSetup.setup());
+    EXPECT_NO_THROW(thermostatSetup.setup(thermostat));
 
-    EXPECT_EQ(
-        thermostatSetup.getEngine().getThermostat().getThermostatType(),
-        ThermostatType::LANGEVIN
-    );
+    EXPECT_EQ(thermostat->getThermostatType(), ThermostatType::LANGEVIN);
     EXPECT_EQ(_settings->thermostatSettings.get_friction(), 1.0e11 * Hz);
 
-    EXPECT_NO_THROW(setup::setupThermostat(*_mdEngine));
+    EXPECT_NO_THROW(thermostatSetup.setup(thermostat));
 }
 
 TEST_F(TestSetup, setupThermostatNhChain)
 {
-    setup::ThermostatSetup thermostatSetup(*_mdEngine);
+    std::unique_ptr<thermostat::Thermostat> thermostat;
+    setup::ThermostatSetup                  thermostatSetup(*_settings);
 
     _settings->thermostatSettings.set_thermostatTypeByUser(
         ThermostatType::NOSE_HOOVER
     );
     finalizeTargetTemperature(*_settings);
     _settings->noseHooverSettings.set_nhChainLengthByUser(5);
-    EXPECT_NO_THROW(thermostatSetup.setup());
+    EXPECT_NO_THROW(thermostatSetup.setup(thermostat));
 
     const auto &noseHooverThermostat =
-        dynamic_cast<thermostat::NoseHooverThermostat &>(
-            thermostatSetup.getEngine().getThermostat()
-        );
+        dynamic_cast<thermostat::NoseHooverThermostat &>(*thermostat);
     EXPECT_EQ(noseHooverThermostat.getChi().size(), 5);
     EXPECT_EQ(noseHooverThermostat.getZeta().size(), 5);
 }
@@ -170,8 +162,9 @@ namespace
  */
 TEST_F(TestSetup, thermostatLogPrintsTheTemperatureUnitOnce)
 {
+    std::unique_ptr<thermostat::Thermostat> thermostat;
     finalizeTargetTemperature(*_settings);
-    setup::ThermostatSetup thermostatSetup(*_mdEngine);
+    setup::ThermostatSetup thermostatSetup(*_settings);
 
     const auto text =
         readLogWrittenBy([&] { thermostatSetup.writeBerendsenInfo(); });
@@ -189,7 +182,7 @@ TEST_F(TestSetup, langevinLogPrintsTheFrictionInPerPicosecond)
 {
     finalizeTargetTemperature(*_settings);
     _settings->thermostatSettings.set_frictionByUser(2.0e12 * Hz);
-    setup::ThermostatSetup thermostatSetup(*_mdEngine);
+    setup::ThermostatSetup thermostatSetup(*_settings);
 
     const auto text =
         readLogWrittenBy([&] { thermostatSetup.writeLangevinInfo(); });
@@ -206,7 +199,7 @@ TEST_F(TestSetup, temperatureRampLogPrintsTheUnitOnce)
 {
     _settings->kinetics.set_startTemperatureByUser(toTemperature(100.0));
     finalizeTargetTemperature(*_settings);
-    setup::ThermostatSetup thermostatSetup(*_mdEngine);
+    setup::ThermostatSetup thermostatSetup(*_settings);
 
     const auto text =
         readLogWrittenBy([&] { thermostatSetup.writeTemperatureRampInfo(); });

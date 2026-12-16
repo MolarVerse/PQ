@@ -23,6 +23,8 @@
 #ifndef SETUP__SETUP_HPP
 #define SETUP__SETUP_HPP
 
+#include <memory>
+
 #include "enums/jobType.hpp"
 namespace engine
 {
@@ -92,7 +94,12 @@ namespace setup
         pot::NonCoulombPotential*       nonCoulombPotential,
         intraNonBonded::IntraNonBonded& intraNonBonded
     );
-    void setupEngine(engine::Engine&);
+    void setupEngine(
+        const Settings&                            settings,
+        engine::Engine&                            engine,
+        molsys::SimulationBox&                     simulationBox,
+        std::unique_ptr<pot::NonCoulombPotential>& nonCoulombPotential
+    );
 
     void writeEngineSetupInfo(JobType jobType);
 }   // namespace setup

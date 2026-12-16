@@ -49,7 +49,11 @@ namespace setup
      *
      * @param engine
      */
-    void setupOptimizer(engine::Engine &engine)
+    void setupOptimizer(
+        engine::Engine              &engine,
+        const Settings              &settings,
+        const molsys::SimulationBox &simulationBox
+    )
     {
         if (!isOptJobType(engine.getSettings().generalSettings.get_jobType()))
             return;
@@ -57,7 +61,9 @@ namespace setup
         out::LogOutput::get().writeSetup("Optimizer", true);
 
         OptimizerSetup optimizerSetup(
-            dynamic_cast<engine::OptEngine &>(engine)
+            dynamic_cast<engine::OptEngine &>(engine),
+            settings,
+            simulationBox
         );
         optimizerSetup.setup();
     }
@@ -67,8 +73,14 @@ namespace setup
      *
      * @param optEngine
      */
-    OptimizerSetup::OptimizerSetup(engine::OptEngine &optEngine)
-        : _optEngine(optEngine)
+    OptimizerSetup::OptimizerSetup(
+        engine::OptEngine           &optEngine,
+        const Settings              &settings,
+        const molsys::SimulationBox &simulationBox
+    )
+        : _optEngine(optEngine),
+          _settings(settings),
+          _simulationBox(simulationBox)
     {
     }
 
@@ -101,9 +113,7 @@ namespace setup
      */
     std::shared_ptr<opt::Optimizer> OptimizerSetup::setupEmptyOptimizer()
     {
-        const auto simBox = _optEngine.get_simulationBox();
-        const auto optimizerType =
-            _optEngine.getSettings().optimizerSettings.get_optimizer();
+        const auto optimizerType = _settings->optimizerSettings.get_optimizer();
 
         std::shared_ptr<opt::Optimizer> optimizer;
 
@@ -119,7 +129,7 @@ namespace setup
 
             case ADAM:
             {
-                const auto nAtoms = simBox.getNumberOfAtoms();
+                const auto nAtoms = _simulationBox->getNumberOfAtoms();
                 optimizer         = std::make_shared<opt::Adam>(nAtoms);
                 break;
             }
@@ -145,8 +155,7 @@ namespace setup
     std::shared_ptr<opt::LearningRateStrategy> OptimizerSetup::
         setupLearningRateStrategy() const
     {
-        const auto optimizerSettings =
-            _optEngine.getSettings().optimizerSettings;
+        const auto optimizerSettings = _settings->optimizerSettings;
         const auto alpha_0    = optimizerSettings.get_initialLearningRate();
         const auto lrStrategy = optimizerSettings.get_lRStrategy();
 
@@ -202,10 +211,9 @@ namespace setup
         std::shared_ptr<opt::LearningRateStrategy> &lrStrategy
     ) const
     {
-        const auto optimizerSettings =
-            _optEngine.getSettings().optimizerSettings;
-        const auto minLR = optimizerSettings.get_minLearningRate();
-        const auto maxLR = optimizerSettings.getMaxLearningRate();
+        const auto optimizerSettings = _settings->optimizerSettings;
+        const auto minLR             = optimizerSettings.get_minLearningRate();
+        const auto maxLR             = optimizerSettings.getMaxLearningRate();
 
         optimizerSettings.validateLearningRateBounds();
 
@@ -221,11 +229,9 @@ namespace setup
     {
         std::shared_ptr<opt::Evaluator> evaluator;
 
-        if (isOptJobType(_optEngine.getSettings().generalSettings.get_jobType()
-            ))
+        if (isOptJobType(_settings->generalSettings.get_jobType()))
         {
-            evaluator =
-                std::make_shared<opt::MMEvaluator>(_optEngine.getSettings());
+            evaluator = std::make_shared<opt::MMEvaluator>(_settings);
         }
         else
         {
@@ -251,7 +257,7 @@ namespace setup
         std::shared_ptr<opt::Optimizer> &optimizer
     ) const
     {
-        const auto &convSettings   = _optEngine.getSettings().convSettings;
+        const auto &convSettings   = _settings->convSettings;
         const auto  energyStrategy = convSettings.get_energyConvStrategy();
 
         const auto useEnergy   = convSettings.getUseEnergyConv();
@@ -283,10 +289,9 @@ namespace setup
      */
     void OptimizerSetup::writeSetupInfo() const
     {
-        const auto optimizerSettings =
-            _optEngine.getSettings().optimizerSettings;
-        const auto optimizer  = optimizerSettings.get_optimizer();
-        const auto lrStrategy = optimizerSettings.get_lRStrategy();
+        const auto optimizerSettings = _settings->optimizerSettings;
+        const auto optimizer         = optimizerSettings.get_optimizer();
+        const auto lrStrategy        = optimizerSettings.get_lRStrategy();
 
         const auto &convergence  = _optEngine.get_optimizer().getConvergence();
         const auto  convStrategy = convergence.getEnConvStrategy();

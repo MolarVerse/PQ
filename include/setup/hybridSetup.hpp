@@ -23,15 +23,26 @@
 #ifndef SETUP__HYBRID_SETUP_HPP
 #define SETUP__HYBRID_SETUP_HPP
 
+#include <mstd/types.hpp>
+
 #include "enums/qm.hpp"
 namespace engine
 {
     class Engine;   // forward declaration
 }   // namespace engine
 
+namespace molsys
+{
+    class SimulationBox;   // forward declaration
+}   // namespace molsys
+
+struct Settings;   // forward declaration
 namespace setup
 {
-    void setupHybrid(engine::Engine &);
+    void setupHybrid(
+        const Settings        &settings,
+        molsys::SimulationBox &simulationBox
+    );
 
     /**
      * @class HybridSetup
@@ -42,10 +53,14 @@ namespace setup
     class HybridSetup
     {
        private:
-        engine::Engine &_engine;
+        mstd::ConstRef<Settings>         _settings;
+        mstd::Ref<molsys::SimulationBox> _simulationBox;
 
        public:
-        explicit HybridSetup(engine::Engine &engine);
+        explicit HybridSetup(
+            const Settings        &settings,
+            molsys::SimulationBox &simulationBox
+        );
 
         void        setup();
         static void validateQMMethod(QMMethod qmMethod);

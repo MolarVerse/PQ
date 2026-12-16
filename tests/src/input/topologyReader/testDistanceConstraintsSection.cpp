@@ -42,7 +42,7 @@ TEST_F(TestTopologySection, processSectionDistanceConstraints)
     std::vector<std::string> lineElements = {"1", "2", "1.0", "2.0", "4", "6"};
     input::topology::DistanceConstraintsSection distanceConstraintsSection{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         _engine->get_constraints()
     };
     TestBeginEndSectionUtils::processSection(
@@ -53,7 +53,7 @@ TEST_F(TestTopologySection, processSectionDistanceConstraints)
 
     const auto& constraints           = _engine->get_constraints();
     const auto& distanceConstraint    = constraints.getDistConstraints()[0];
-    const auto& simBox                = _engine->get_simulationBox();
+    const auto& simBox                = _simulationBox;
     const auto& constraintMolecules   = distanceConstraint.get_molecules();
     const auto& constraintAtomIndices = distanceConstraint.get_atomIndices();
 
@@ -122,7 +122,7 @@ TEST_F(TestTopologySection, endedNormallyDistanceConstraints)
 {
     input::topology::DistanceConstraintsSection distanceConstraintsSection{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         _engine->get_constraints()
     };
     EXPECT_THROW_MSG(

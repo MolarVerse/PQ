@@ -36,7 +36,7 @@ TEST_F(TestTopologySection, jCouplingSectionKeyword)
 {
     input::topology::JCouplingSection section{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         *_engine->getForceField()
     };
     EXPECT_EQ(section.getTitle(), "j_couplings");
@@ -46,7 +46,7 @@ TEST_F(TestTopologySection, jCouplingSectionEndedNormally)
 {
     input::topology::JCouplingSection section{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         *_engine->getForceField()
     };
     EXPECT_NO_THROW(TestBeginEndSectionUtils::endedNormally(section, true));
@@ -62,7 +62,7 @@ TEST_F(TestTopologySection, jCouplingSectionProcessFiveElements)
 {
     input::topology::JCouplingSection section{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         *_engine->getForceField()
     };
     // atom1, atom2, atom3, atom4, type
@@ -75,7 +75,7 @@ TEST_F(TestTopologySection, jCouplingSectionProcessFiveElements)
     const auto molecules = jCouplings.front().get_molecules();
     ASSERT_EQ(molecules.size(), 4U);
 
-    auto &simBox = _engine->get_simulationBox();
+    auto &simBox = _simulationBox;
     EXPECT_EQ(molecules[0], &simBox.getMolecule(0));
     EXPECT_EQ(molecules[1], &simBox.getMolecule(1));
     EXPECT_EQ(molecules[2], &simBox.getMolecule(1));
@@ -86,7 +86,7 @@ TEST_F(TestTopologySection, jCouplingSectionThrowsOnWrongElementCount)
 {
     input::topology::JCouplingSection section{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         *_engine->getForceField()
     };
     std::vector<std::string> lineElements = {"1", "2", "3"};
@@ -110,7 +110,7 @@ TEST_F(TestTopologySection, jCouplingSectionThrowsOnDuplicateAtomIndices)
 {
     input::topology::JCouplingSection section{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         *_engine->getForceField()
     };
     // atom1 == atom2 — unique check should fire.

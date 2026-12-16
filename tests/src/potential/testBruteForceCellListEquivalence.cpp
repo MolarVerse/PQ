@@ -131,9 +131,9 @@ namespace
         return simBox;
     }
 
-    std::shared_ptr<pot::GuffNonCoulomb> buildGuffNonCoulomb()
+    std::unique_ptr<pot::GuffNonCoulomb> buildGuffNonCoulomb()
     {
-        auto guff = std::make_shared<pot::GuffNonCoulomb>();
+        auto guff = std::make_unique<pot::GuffNonCoulomb>();
         guff->resizeGuff(2);
         for (size_t m1 = 0; m1 < 2; ++m1)
         {

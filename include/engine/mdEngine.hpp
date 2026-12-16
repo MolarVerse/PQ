@@ -81,22 +81,14 @@ namespace engine
         void         calculateForcesWrapper();
         virtual void calculateForces() = 0;
 
-        /***************************
-         * make unique_ptr methods *
-         ***************************/
-
-        template <typename T>
-        void makeIntegrator(T integrator);
-        template <typename T, typename... Args>
-        void makeThermostat(Args &&...args);
+        void setIntegrator(std::unique_ptr<integrator::Integrator> integrator);
+        void setThermostat(std::unique_ptr<thermostat::Thermostat> thermostat);
 
         /***************************
          * standard getter methods *
          ***************************/
 
         [[nodiscard]] kinetics::ResetKinetics    &getResetKinetics();
-        [[nodiscard]] integrator::Integrator     &getIntegrator();
-        [[nodiscard]] thermostat::Thermostat     &getThermostat();
         [[nodiscard]] manostat::Manostat         &getManostat();
         [[nodiscard]] out::EnergyOutput          &getInstantEnergyOutput();
         [[nodiscard]] out::MomentumOutput        &getMomentumOutput();
@@ -127,11 +119,10 @@ namespace engine
         kinetics::Kinetics &_getKinetics();
         [[nodiscard]]
         const kinetics::Kinetics &_getKinetics() const;
+
+        INTERNAL_GETTER(_integrator);
+        INTERNAL_GETTER(_thermostat);
     };
 }   // namespace engine
-
-#ifndef ENGINE__MD_ENGINE_TPP
-#include "mdEngine.tpp"   // IWYU pragma: export
-#endif
 
 #endif   // ENGINE__MD_ENGINE_HPP

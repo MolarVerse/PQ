@@ -114,7 +114,7 @@ physicalData::PhysicalData TestIntraNonBondedMap::_calculatePair(
 
     intraNonBondedMap.calculate(
         &coulombPotential,
-        _nonCoulombPotential.get(),
+        *_nonCoulombPotential,
         simulationBox,
         physicalData,
         potentialSettings
@@ -192,7 +192,7 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
             intraNonBondedType.getPartners()[0][0],
             simulationBox.getBoxDimensions(),
             &coulombPotential,
-            _nonCoulombPotential.get(),
+            *_nonCoulombPotential,
             potentialSettings
         );
 
@@ -298,7 +298,7 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
 
     intraNonBondedMap.calculate(
         &coulombPotential,
-        _nonCoulombPotential.get(),
+        *_nonCoulombPotential,
         simulationBox,
         physicalData,
         potentialSettings

@@ -122,7 +122,7 @@ namespace pot
     std::shared_ptr<NonCoulombPair> GuffNonCoulomb::getNonCoulPair(
         const std::tuple<MolType, MolType, AtomType, AtomType> &indices,
         const std::pair<VdwType, VdwType> & /*vdwTypes*/
-    )
+    ) const
     {
         const auto mol1  = std::get<0>(indices).get() - 1;
         const auto mol2  = std::get<1>(indices).get() - 1;

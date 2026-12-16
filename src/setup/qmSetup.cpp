@@ -23,16 +23,15 @@
 #include "qmSetup.hpp"
 
 #include <format>
-#include <string_view>
 
-#include "engine.hpp"
 #include "enums/qm.hpp"
-#include "exceptions.hpp"
 #include "externalQMRunner.hpp"
 #include "generalSettings.hpp"
 #include "logOutput.hpp"
 #include "qmCapableEngine.hpp"
+#include "qmRunnerManager.hpp"
 #include "qmSettings.hpp"
+#include "settings.hpp"
 #include "stringUtilities.hpp"
 #include "units/units.hpp"
 
@@ -49,13 +48,7 @@ namespace setup
      * configure the QM setup.
      *
      */
-    QMSetup::QMSetup(
-        engine::QMCapableEngine &qmCapableEngine,
-        const Settings          &settings
-    )
-        : _qmCapableEngine(qmCapableEngine), _settings(settings)
-    {
-    }
+    QMSetup::QMSetup(const Settings &settings) : _settings(settings) {}
 
     /**
      * @brief wrapper to build QMSetup object and call setup
@@ -63,37 +56,27 @@ namespace setup
      * @param engine
      * TODO(97gamjak): remove references as soon as qmsettings is in place
      */
-    void setupQM(engine::Engine &engine)
+    void setupQM(
+        std::unique_ptr<QM::QMRunner> &qmRunner,
+        const Settings                &settings
+    )
     {
-        if (!isQMActivated(engine.getSettings().generalSettings.get_jobType()))
+        if (!isQMActivated(settings.generalSettings.get_jobType()))
             return;
 
         out::LogOutput::get().writeSetup("QM runner", true);
 
-        // Try to cast to QMCapableEngine first (covers both QMMDEngine and
-        // QMMMMDEngine)
-        if (auto *qmCapableEngine =
-                dynamic_cast<engine::QMCapableEngine *>(&engine))
-        {
-            const auto &settings = engine.getSettings();
-            QMSetup     qmSetup(*qmCapableEngine, settings);
-            qmSetup.setup();
-        }
-        else
-        {
-            throw exc::InputFileException(
-                "QM setup requested but engine does not support QM capabilities"
-            );
-        }
+        QMSetup qmSetup(settings);
+        qmSetup.setup(qmRunner);
     }
 
     /**
      * @brief setup QM-MD for all subtypes
      *
      */
-    void QMSetup::setup()
+    void QMSetup::setup(std::unique_ptr<QM::QMRunner> &qmRunner)
     {
-        setupQMMethod();
+        setupQMMethod(qmRunner);
 
         setupWriteInfo();
     }
@@ -102,9 +85,9 @@ namespace setup
      * @brief setup the "QM" method of the system
      *
      */
-    void QMSetup::setupQMMethod()
+    void QMSetup::setupQMMethod(std::unique_ptr<QM::QMRunner> &qmRunner)
     {
-        _qmCapableEngine.setQMRunner(
+        qmRunner = engine::QMRunnerManager::createQMRunner(
             _settings->qmSettings,
             _settings->maceSettings,
             _settings->fennolSettings,

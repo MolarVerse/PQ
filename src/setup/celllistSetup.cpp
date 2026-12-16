@@ -36,24 +36,22 @@ namespace setup
      * @brief wrapper to build SetupCellList object and call setup
      *
      * @param engine
+     * @param simulationBox
      */
-    void setupCellList(engine::Engine &engine)
+    void setupCellList(
+        const Settings                  &settings,
+        std::unique_ptr<pot::Potential> &potential,
+        molsys::CellList                &cellList,
+        const molsys::SimulationBox     &simulationBox
+    )
     {
-        if (engine.getSettings().generalSettings.isCellListActivated())
+        if (settings.generalSettings.isCellListActivated())
         {
             out::LogOutput::get().writeSetup("Cell List", true);
         }
 
-        CellListSetup cellListSetup(engine);
-        cellListSetup.setup();
+        CellListSetup::setup(settings, potential, cellList, simulationBox);
     }
-
-    /**
-     * @brief constructor
-     *
-     * @param engine
-     */
-    CellListSetup::CellListSetup(engine::Engine &engine) : _engine(engine) {}
 
     /**
      * @brief setup cell list
@@ -64,35 +62,33 @@ namespace setup
      * potential object.
      *
      */
-    void CellListSetup::setup()
+    void CellListSetup::setup(
+        const Settings                  &settings,
+        std::unique_ptr<pot::Potential> &potential,
+        molsys::CellList                &cellList,
+        const molsys::SimulationBox     &simulationBox
+    )
     {
-        const auto &potential     = _engine.getPotential();
-        const auto  nonCoulombPot = potential->getNonCoulombPotSharedPtr();
-
-        if (_engine.getSettings().generalSettings.isCellListActivated())
+        if (settings.generalSettings.isCellListActivated())
         {
-            auto &cellList = _engine.getCellList();
             cellList.setNumberOfCells(
-                _engine.getSettings().generalSettings.get_numberOfCells()
+                settings.generalSettings.get_numberOfCells()
             );
             cellList.resizeCells();
             cellList.setup(
-                _engine.get_simulationBox(),
-                _engine.getSettings().potentialSettings.get_coulombRadiusCutoff(
-                )
+                simulationBox,
+                settings.potentialSettings.get_coulombRadiusCutoff()
             );
-            _engine.makePotential(
-                pot::PotentialCellList(_engine.getSettings().hybridSettings)
-            );
+            potential =
+                std::make_unique<pot::PotentialCellList>(settings.hybridSettings
+                );
         }
         else
         {
-            _engine.makePotential(
-                pot::PotentialBruteForce(_engine.getSettings().hybridSettings)
+            potential = std::make_unique<pot::PotentialBruteForce>(
+                settings.hybridSettings
             );
         }
-
-        _engine.getPotential()->setNonCoulombPotential(nonCoulombPot);
     }
 
 }   // namespace setup

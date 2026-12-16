@@ -44,8 +44,8 @@ namespace engine
      */
     void OptEngine::run()
     {
-        get_simulationBox().updateOldPositions();
-        get_constraints().applyShakeToPositions(get_simulationBox());
+        _get_simulationBox()->updateOldPositions();
+        get_constraints().applyShakeToPositions(*_get_simulationBox());
         _evaluate();
 
         const auto nEpochs = getSettings().timings.get_numberOfSteps();
@@ -203,9 +203,9 @@ namespace engine
         _optimizer->update(
             _learningRateStrategy->getLearningRate(),
             getStep(),
-            get_simulationBox()
+            *_get_simulationBox()
         );
-        get_constraints().applyShakeToPositions(get_simulationBox());
+        get_constraints().applyShakeToPositions(*_get_simulationBox());
 
         _evaluate();
 
@@ -299,11 +299,11 @@ namespace engine
             evaluateConstrained(
                 *_evaluator,
                 get_constraints(),
-                get_simulationBox(),
+                *_get_simulationBox(),
                 get_intraNonBonded(),
-                get_physicalData()
+                *_get_physicalData()
             ),
-            get_simulationBox()
+            *_get_simulationBox()
         );
     }
 
@@ -340,13 +340,15 @@ namespace engine
         const auto outputFreq = outputSettings.get_outputFrequency();
         const auto effStep    = getStep() + startingStepCount;
 
+        auto &simBox = *_get_simulationBox();
+
         if (0 == getStep() % outputFreq)
         {
-            const out::Frame frame{get_simulationBox()};
+            const out::Frame frame{simBox};
 
             getEngineOutput().writeXyzFile(frame, effStep);
             getEngineOutput().writeForceFile(frame, effStep);
-            getEngineOutput().writeOptRstFile(get_simulationBox(), effStep);
+            getEngineOutput().writeOptRstFile(simBox, effStep);
             getEngineOutput().writeOptFile(getStep(), *_optimizer);
         }
 
@@ -358,34 +360,30 @@ namespace engine
         // problem - could also be a feature and not a bug
         timings::GlobalTimer::get().stopAndRestartSimulationTimer();
 
-        get_physicalData().set_loopTime(
-            timings::GlobalTimer::get().calculateLoopTime()
-        );
-        get_averagePhysicalData().updateAverages(get_physicalData());
+        auto &physData        = *_get_physicalData();
+        auto &averagePhysData = *_get_averagePhysicalData();
+
+        physData.set_loopTime(timings::GlobalTimer::get().calculateLoopTime());
+        averagePhysData.updateAverages(physData);
 
         if (0 == getStep() % outputFreq)
         {
-            get_averagePhysicalData().makeAverages(
-                static_cast<double>(outputFreq)
-            );
+            averagePhysData.makeAverages(static_cast<double>(outputFreq));
 
             const auto effStepDouble = static_cast<double>(effStep);
 
-            getEngineOutput().writeEnergyFile(
-                effStep,
-                get_averagePhysicalData(),
-                getSettings()
-            );
+            getEngineOutput()
+                .writeEnergyFile(effStep, averagePhysData, getSettings());
             getEngineOutput().getInfoOutput().write(
                 effStepDouble,
-                get_averagePhysicalData(),
+                averagePhysData,
                 getSettings()
             );
 
-            get_averagePhysicalData() = physicalData::PhysicalData();
+            averagePhysData = physicalData::PhysicalData();
         }
 
-        get_physicalData().reset();
+        physData.reset();
     }
 
     /***************************

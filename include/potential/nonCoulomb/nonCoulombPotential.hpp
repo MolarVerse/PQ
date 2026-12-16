@@ -62,7 +62,7 @@ namespace pot
         virtual std::shared_ptr<NonCoulombPair> getNonCoulPair(
             const std::tuple<MolType, MolType, AtomType, AtomType> &indices,
             const std::pair<VdwType, VdwType>                      &vdwTypes
-        ) = 0;
+        ) const = 0;
 
         [[nodiscard]] MixingRule getMixingRule() const;
 

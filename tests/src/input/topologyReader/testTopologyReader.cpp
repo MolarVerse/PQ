@@ -94,7 +94,7 @@ TEST_F(TestTopologyReader, read)
     _settings.constraintSettings.activateShakeByUser();
     auto topologyReader = input::topology::TopologyReader(
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         _engine->getForceField().get(),
         &_engine->get_constraints()
     );
@@ -104,7 +104,7 @@ TEST_F(TestTopologyReader, read)
     EXPECT_THROW_MSG(
         input::topology::readTopologyFile(
             _settings,
-            _engine->get_simulationBox(),
+            _simulationBox,
             _engine->getForceField().get(),
             &_engine->get_constraints()
         ),
@@ -123,7 +123,7 @@ TEST_F(TestTopologyReader, readTopologyFile)
     _settings.fileSettings.set_topologyFileByUser("topology.top");
     input::topology::readTopologyFile(
         _settings,
-        _engine->get_simulationBox(),
+        _simulationBox,
         _engine->getForceField().get(),
         &_engine->get_constraints()
     );
@@ -140,7 +140,7 @@ namespace
  */
 TEST_F(TestTopologyReader, constructorSections)
 {
-    auto &simBox = _engine->get_simulationBox();
+    auto &simBox = _simulationBox;
 
     // force field and constraints: 5 force field + 2 constraint sections
     EXPECT_EQ(TestBeginEndReaderUtils::getSections(*_topologyReader).size(), 7);
@@ -202,7 +202,7 @@ TEST_F(TestTopologyReader, determineAllSections)
  */
 TEST_F(TestTopologyReader, determineSectionNotAvailable)
 {
-    auto &simBox = _engine->get_simulationBox();
+    auto &simBox = _simulationBox;
 
     auto noForceField = input::topology::TopologyReader(
         TOPOLOGY_FILE,
@@ -245,7 +245,7 @@ TEST_F(TestTopologyReader, readSectionNotAvailable)
 {
     auto reader = input::topology::TopologyReader(
         TOPOLOGY_FILE,
-        _engine->get_simulationBox(),
+        _simulationBox,
         _engine->getForceField().get(),
         nullptr
     );
@@ -278,7 +278,7 @@ TEST_F(TestTopologyReader, readTopologyFileNotNeeded)
     EXPECT_NO_THROW(
         input::topology::readTopologyFile(
             settings,
-            _engine->get_simulationBox(),
+            _simulationBox,
             nullptr,
             nullptr
         )
@@ -291,7 +291,7 @@ TEST_F(TestTopologyReader, readTopologyFileNotNeeded)
  */
 TEST_F(TestTopologyReader, atomIndexLookupGuard)
 {
-    auto &simBox = _engine->get_simulationBox();
+    auto &simBox = _simulationBox;
 
     const auto [moleculeBefore, atomBefore] =
         simBox.findMoleculeByGlobalAtomIndex(3);

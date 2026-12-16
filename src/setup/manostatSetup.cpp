@@ -44,14 +44,22 @@ namespace setup
      *
      * @param engine
      */
-    void setupManostat(engine::Engine &engine)
+    void setupManostat(
+        engine::Engine              &engine,
+        const Settings              &settings,
+        const molsys::SimulationBox &simulationBox
+    )
     {
         if (!isMDJobType(engine.getSettings().generalSettings.get_jobType()))
             return;
 
         out::LogOutput::get().writeSetup("Manostat", true);
 
-        ManostatSetup manostatSetup(dynamic_cast<engine::MDEngine &>(engine));
+        ManostatSetup manostatSetup(
+            dynamic_cast<engine::MDEngine &>(engine),
+            settings,
+            simulationBox
+        );
         manostatSetup.setup();
     }
 
@@ -60,7 +68,14 @@ namespace setup
      *
      * @param engine
      */
-    ManostatSetup::ManostatSetup(engine::MDEngine &engine) : _engine(engine) {}
+    ManostatSetup::ManostatSetup(
+        engine::MDEngine            &engine,
+        const Settings              &settings,
+        const molsys::SimulationBox &simulationBox
+    )
+        : _engine(engine), _simulationBox(simulationBox), _settings(settings)
+    {
+    }
 
     /**
      * @brief setup manostat
@@ -72,12 +87,12 @@ namespace setup
     {
         using enum ManostatType;
 
-        const auto &manostatSettings = _engine.getSettings().manostatSettings;
+        const auto &manostatSettings = _settings->manostatSettings;
 
         if (manostatSettings.isBerendsenBased() &&
             manostatSettings.get_virial() == VirialType::ATOMIC &&
             std::ranges::any_of(
-                _engine.get_simulationBox().getMolecules(),
+                _simulationBox->getMolecules(),
                 [](const auto &molecule)
                 { return molecule.getNumberOfAtoms() > 1; }
             ))
@@ -101,7 +116,7 @@ namespace setup
      */
     void ManostatSetup::validateIsotropyFixedAxisCombination() const
     {
-        const auto &manostatSettings = _engine.getSettings().manostatSettings;
+        const auto &manostatSettings = _settings->manostatSettings;
 
         const auto isotropy     = manostatSettings.get_isotropy();
         const auto fixedAxis    = manostatSettings.get_fixedAxis();
@@ -137,7 +152,7 @@ namespace setup
      */
     void ManostatSetup::_writeSetupInfo() const
     {
-        const auto &manostatSettings = _engine.getSettings().manostatSettings;
+        const auto &manostatSettings = _settings->manostatSettings;
 
         _writeManostatSelection(manostatSettings);
 

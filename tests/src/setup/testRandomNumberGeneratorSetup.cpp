@@ -25,15 +25,15 @@
 #include <string>
 
 #include "generalSettings.hpp"
-#include "qmmdEngine.hpp"
 #include "randomNumberGeneratorSetup.hpp"
+#include "settings.hpp"
 
 TEST(TestRandomNumberGeneratorSetup, setupWithoutRandomSeed)
 {
-    Settings           settings;
-    engine::QMMDEngine engine{settings};
-    auto setupRandomNumberGenerator = setup::RandomNumberGeneratorSetup(engine);
-    settings.generalSettings        = GeneralSettings{};
+    Settings settings;
+    auto     setupRandomNumberGenerator =
+        setup::RandomNumberGeneratorSetup(settings);
+    settings.generalSettings = GeneralSettings{};
 
     setupRandomNumberGenerator.setup();
 
@@ -48,10 +48,10 @@ TEST(TestRandomNumberGeneratorSetup, setupWithoutRandomSeed)
 
 TEST(TestRandomNumberGeneratorSetup, setupWithRandomSeed)
 {
-    Settings           settings;
-    engine::QMMDEngine engine{settings};
+    Settings settings;
     settings.generalSettings.set_randomSeedByUser(73);
-    auto setupRandomNumberGenerator = setup::RandomNumberGeneratorSetup(engine);
+    auto setupRandomNumberGenerator =
+        setup::RandomNumberGeneratorSetup(settings);
 
     setupRandomNumberGenerator.setup();
 

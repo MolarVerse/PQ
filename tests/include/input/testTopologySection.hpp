@@ -31,6 +31,7 @@
 
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
+#include "simulationBox.hpp"
 
 /**
  * @class TestTopologySection
@@ -43,6 +44,7 @@ class TestTopologySection : public ::testing::Test
    protected:
     Settings                        _settings;
     std::unique_ptr<engine::Engine> _engine;
+    molsys::SimulationBox           _simulationBox;
     std::string                     _topologyFileName = "shake.top";
 
     void SetUp() override;
@@ -72,8 +74,8 @@ inline void TestTopologySection::SetUp()
     //       and works therefore for all derived classes
     _engine = std::make_unique<engine::MMMDEngine>(_settings);
 
-    _engine->get_simulationBox().addMolecule(molecule1);
-    _engine->get_simulationBox().addMolecule(molecule2);
+    _simulationBox.addMolecule(molecule1);
+    _simulationBox.addMolecule(molecule2);
 
     // NOTE: the sections take the file name for their error messages,
     //       reading an unset topology file name throws

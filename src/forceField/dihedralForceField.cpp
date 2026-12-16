@@ -66,13 +66,13 @@ namespace ff
      * @param potentialSettings the settings for the potential calculations
      */
     void DihedralForceField::calculateEnergyAndForces(
-        const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData,
-        bool                         isImproperDihedral,
-        const pot::CoulombPotential &coulombPot,
-        pot::NonCoulombPotential    &nonCoulombPot,
-        SmoothingMethod              smoothing,
-        const PotentialSettings     &potentialSettings
+        const molsys::SimulationBox    &simulationBox,
+        physicalData::PhysicalData     &physicalData,
+        bool                            isImproperDihedral,
+        const pot::CoulombPotential    &coulombPot,
+        const pot::NonCoulombPotential &nonCoulombPot,
+        SmoothingMethod                 smoothing,
+        const PotentialSettings        &potentialSettings
     )
     {
         const auto &molecules = get_molecules();

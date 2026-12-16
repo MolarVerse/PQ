@@ -62,6 +62,8 @@ namespace engine
         void _scaleAndAccumulateEnergies(double globalSmF);
         void _moveEnergiesToPhysicalData();
 
+        void _calculateQMMMForces();
+
         friend class ::QMMMEnergiesTest;   // for testing private methods
 
         void _distributeSmoothingMolQMForces();

@@ -80,8 +80,6 @@ namespace pot
             const WaterModelSettings &waterModelSettings,
             const PotentialSettings  &potentialSettings
         ) override;
-
-        [[nodiscard]] std::shared_ptr<Potential> clone() const override;
     };
 }   // namespace pot
 

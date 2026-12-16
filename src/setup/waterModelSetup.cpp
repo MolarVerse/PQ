@@ -56,12 +56,18 @@ namespace setup
      *
      * @param engine The engine that should receive the water model setup.
      */
-    void setupWaterModel(engine::Engine &engine)
+    void setupWaterModel(
+        const Settings        &settings,
+        engine::Engine        &engine,
+        molsys::SimulationBox &simulationBox
+    )
     {
         out::LogOutput::get().writeSetup("Water model", true);
 
         WaterModelSetup waterModelSetup(
-            dynamic_cast<engine::MDEngine &>(engine)
+            settings,
+            dynamic_cast<engine::MDEngine &>(engine),
+            simulationBox
         );
         waterModelSetup.setup();
     }
@@ -72,7 +78,12 @@ namespace setup
      * @param engine The MD engine used to access simulation state, constraints,
      * and force-field data during water model setup.
      */
-    WaterModelSetup::WaterModelSetup(engine::MDEngine &engine) : _engine(engine)
+    WaterModelSetup::WaterModelSetup(
+        const Settings        &settings,
+        engine::MDEngine      &engine,
+        molsys::SimulationBox &simulationBox
+    )
+        : _engine(engine), _simulationBox(simulationBox), _settings(settings)
     {
     }
 
@@ -91,7 +102,7 @@ namespace setup
      */
     void WaterModelSetup::setup()
     {
-        const auto waterType = _engine.get_simulationBox().getWaterType();
+        const auto waterType = _simulationBox->getWaterType();
 
         if (!waterType.has_value())
         {
@@ -101,8 +112,7 @@ namespace setup
             );
         }
 
-        const auto water =
-            _engine.get_simulationBox().findMoleculeType(waterType.value());
+        const auto water = _simulationBox->findMoleculeType(waterType.value());
 
         // water atoms have to be in this order for calculation
         if (water.getAtomNames() != std::vector<std::string>{"O", "H", "H"})
@@ -114,16 +124,14 @@ namespace setup
             );
         }
 
-        if (isQMOnlyJobType(_engine.getSettings().generalSettings.get_jobType()
-            ))
+        if (isQMOnlyJobType(_settings->generalSettings.get_jobType()))
             throw exc::UserInputException(
                 "Water models are not supported for QM-only job types."
             );
 
         _makeIntraWater();
 
-        const auto waterModelSettings =
-            _engine.getSettings().waterModelSettings;
+        const auto waterModelSettings = _settings->waterModelSettings;
         if (waterModelSettings.get_waterIntraModel() != WaterIntraModel::NONE)
             _checkTopologyFile();
 
@@ -172,14 +180,12 @@ namespace setup
     void WaterModelSetup::_checkTopologyFile()
     {
         std::unordered_set<const molsys::Molecule *> waterMolecules;
-        for (const auto &waterMol :
-             _engine.get_simulationBox().getWaterTypeMolecules())
+        for (const auto &waterMol : _simulationBox->getWaterTypeMolecules())
             waterMolecules.insert(&waterMol);
 
         size_t bondIndex = 1;
 
-        const auto &waterModelSettings =
-            _engine.getSettings().waterModelSettings;
+        const auto &waterModelSettings = _settings->waterModelSettings;
 
         for (const auto &bond : _engine.getForceField()->getBonds())
         {
@@ -199,7 +205,7 @@ namespace setup
                         "Requesting the use of the \"{}\" intramolecular water "
                         "type model expects the molecules of this moltype not "
                         "to appear in the topology file.",
-                        _engine.getSettings().fileSettings.get_topologyFile(),
+                        _settings->fileSettings.get_topologyFile(),
                         bondIndex,
                         WaterIntraModelMeta::toString(
                             waterModelSettings.get_waterIntraModel()
@@ -237,7 +243,7 @@ namespace setup
                         "expects the molecules of this moltype not to appear "
                         "in "
                         "the topology file.",
-                        _engine.getSettings().fileSettings.get_topologyFile(),
+                        _settings->fileSettings.get_topologyFile(),
                         angleIndex,
                         WaterIntraModelMeta::toString(
                             waterModelSettings.get_waterIntraModel()
@@ -264,9 +270,8 @@ namespace setup
         const waterModel::InterWaterState &state
     )
     {
-        const auto &waterModelSettings =
-            _engine.getSettings().waterModelSettings;
-        const auto modelName = WaterInterModelMeta::toString(
+        const auto &waterModelSettings = _settings->waterModelSettings;
+        const auto  modelName          = WaterInterModelMeta::toString(
             waterModelSettings.get_waterInterModel()
         );
         const auto checkCharge = [&modelName](
@@ -293,8 +298,7 @@ namespace setup
             }
         };
 
-        const auto &waterMolecules =
-            _engine.get_simulationBox().getWaterTypeMolecules();
+        const auto &waterMolecules = _simulationBox->getWaterTypeMolecules();
 
         for (const auto &water : waterMolecules)
         {
@@ -325,8 +329,7 @@ namespace setup
 
         auto &constraints = _engine.get_constraints();
 
-        for (auto &waterMol :
-             _engine.get_simulationBox().getWaterTypeMolecules())
+        for (auto &waterMol : _simulationBox->getWaterTypeMolecules())
         {
             auto bondConstraintOH1 = constraints::BondConstraint(
                 &waterMol,
@@ -368,38 +371,29 @@ namespace setup
     {
         using enum WaterIntraModel;
 
-        const auto &waterModelSettings =
-            _engine.getSettings().waterModelSettings;
-        const auto intraModel = waterModelSettings.get_waterIntraModel();
+        const auto &waterModelSettings = _settings->waterModelSettings;
+        const auto  intraModel = waterModelSettings.get_waterIntraModel();
 
         switch (intraModel)
         {
             case SPC_FW:
                 _engine.makeIntraWater(
-                    waterModel::SPCFwIntraWater{
-                        _engine.getSettings().hybridSettings
-                    }
+                    waterModel::SPCFwIntraWater{_settings->hybridSettings}
                 );
                 break;
             case QSPC_FW:
                 _engine.makeIntraWater(
-                    waterModel::qSPCFwIntraWater{
-                        _engine.getSettings().hybridSettings
-                    }
+                    waterModel::qSPCFwIntraWater{_settings->hybridSettings}
                 );
                 break;
             case SPC_MTR:
                 _engine.makeIntraWater(
-                    waterModel::SPCMTRIntraWater{
-                        _engine.getSettings().hybridSettings
-                    }
+                    waterModel::SPCMTRIntraWater{_settings->hybridSettings}
                 );
                 break;
             case TIP3P_MTR:
                 _engine.makeIntraWater(
-                    waterModel::TIP3PMTRIntraWater{
-                        _engine.getSettings().hybridSettings
-                    }
+                    waterModel::TIP3PMTRIntraWater{_settings->hybridSettings}
                 );
                 break;
             case SPC:
@@ -428,8 +422,7 @@ namespace setup
         using enum WaterInterModel;
         auto state = waterModel::InterWaterState();
 
-        const auto model =
-            _engine.getSettings().waterModelSettings.get_waterInterModel();
+        const auto model = _settings->waterModelSettings.get_waterInterModel();
 
         switch (model)
         {
@@ -483,24 +476,24 @@ namespace setup
 
         std::unique_ptr<waterModel::InterWaterStrategy> strategy;
 
-        if (_engine.getSettings().generalSettings.isCellListActivated())
+        if (_settings->generalSettings.isCellListActivated())
         {
             strategy = std::make_unique<waterModel::InterWaterStrategyCellList>(
-                _engine.getSettings().hybridSettings
+                _settings->hybridSettings
             );
         }
         else
         {
             strategy =
                 std::make_unique<waterModel::InterWaterStrategyBruteForce>(
-                    _engine.getSettings().hybridSettings
+                    _settings->hybridSettings
                 );
         }
 
         auto interWater = std::make_unique<waterModel::InterWater>(
             std::move(state),
             std::move(strategy),
-            _engine.getSettings().potentialSettings
+            _settings->potentialSettings
         );
 
         _engine.setInterWater(std::move(interWater));

@@ -48,22 +48,41 @@ namespace setup
     /**
      * @brief wrapper to create PotentialSetup object and call setup
      *
-     * @param engine
+     * @param settings The simulation settings containing potential and force
+     * field configurations.
+     * @param engine The engine instance where the potential will be set up.
+     * @param simulationBox The simulation box defining the system's spatial
+     * boundaries.
      */
-    void setupPotential(engine::Engine &engine)
+    void setupPotential(
+        const Settings        &settings,
+        engine::Engine        &engine,
+        molsys::SimulationBox &simulationBox
+    )
     {
         out::LogOutput::get().writeSetup("MM potential", true);
 
-        PotentialSetup potentialSetup(engine);
+        PotentialSetup potentialSetup(engine, settings, simulationBox);
         potentialSetup.setup();
     }
 
     /**
      * @brief Construct a new Potential Setup:: Potential Setup object
      *
-     * @param engine
+     * @param engine The engine instance where the potential will be set up.
+     * @param settings The simulation settings containing potential and force
+     * field configurations.
+     * @param simulationBox The simulation box defining the system's spatial
+     * boundaries.
      */
-    PotentialSetup::PotentialSetup(engine::Engine &engine) : _engine(engine) {}
+    PotentialSetup::PotentialSetup(
+        engine::Engine        &engine,
+        const Settings        &settings,
+        molsys::SimulationBox &simulationBox
+    )
+        : _engine(engine), _settings(settings), _simulationBox(simulationBox)
+    {
+    }
 
     /**
      * @brief sets all nonBonded potential types
@@ -85,7 +104,7 @@ namespace setup
         setupCoulomb();
         setupNonCoulomb();
 
-        if (_engine.getSettings().forceFieldSettings.isNonCoulombicActive())
+        if (_settings->forceFieldSettings.isNonCoulombicActive())
             setupNonCoulombicPairs();
 
         writeSetupInfo();
@@ -118,7 +137,7 @@ namespace setup
      */
     void PotentialSetup::setupCoulomb()
     {
-        const auto &potentialSettings = _engine.getSettings().potentialSettings;
+        const auto &potentialSettings = _settings->potentialSettings;
         const auto  wolfParam         = potentialSettings.get_wolfParameter();
         const auto  rfEpsilon = potentialSettings.get_reactionFieldEpsilon();
         const auto &potential = _engine.getPotential();
@@ -160,19 +179,23 @@ namespace setup
     void PotentialSetup::setupNonCoulomb()
     {
         const auto &potential   = _engine.getPotential();
-        const auto  existingPot = potential->getNonCoulombPotSharedPtr();
+        const auto &existingPot = potential->get_nonCoulombPot();
 
-        if (!_engine.getSettings().forceFieldSettings.isNonCoulombicActive())
+        if (!_settings->forceFieldSettings.isNonCoulombicActive())
         {
             if (dynamic_cast<pot::GuffNonCoulomb *>(existingPot.get()) ==
                 nullptr)
-                potential->makeNonCoulombPotential(pot::GuffNonCoulomb());
+                potential->setNonCoulombPotential(
+                    std::make_unique<pot::GuffNonCoulomb>()
+                );
         }
         else
         {
             if (dynamic_cast<pot::ForceFieldNonCoulomb *>(existingPot.get()) ==
                 nullptr)
-                potential->makeNonCoulombPotential(pot::ForceFieldNonCoulomb());
+                potential->setNonCoulombPotential(
+                    std::make_unique<pot::ForceFieldNonCoulomb>()
+                );
         }
     }
 
@@ -194,21 +217,21 @@ namespace setup
      */
     void PotentialSetup::setupNonCoulombicPairs()
     {
-        const auto &pot    = _engine.getPotential();
-        auto       &simBox = _engine.get_simulationBox();
+        const auto &pot = _engine.getPotential();
 
-        auto &nonCoulPot = dynamic_cast<pot::ForceFieldNonCoulomb &>(
-            pot->getNonCoulombPotential()
-        );
+        auto &nonCoulPot =
+            dynamic_cast<pot::ForceFieldNonCoulomb &>(*pot->get_nonCoulombPot()
+            );
         nonCoulPot.setupNonCoulombicCutoffs();
 
         const auto &extToIntVDWTypes =
-            simBox.getExternalToInternalGlobalVDWTypes();
+            _simulationBox->getExternalToInternalGlobalVDWTypes();
 
-        simBox.setupExternalToInternalGlobalVdwTypesMap();
+        _simulationBox->setupExternalToInternalGlobalVdwTypesMap();
         nonCoulPot.determineInternalGlobalVdwTypes(extToIntVDWTypes);
 
-        const auto nGlobalVdwTypes = simBox.getExternalGlobalVdwTypes().size();
+        const auto nGlobalVdwTypes =
+            _simulationBox->getExternalGlobalVdwTypes().size();
         auto selfNonCoulPairs = nonCoulPot.getSelfInteractionNonCoulPairs();
 
         if (selfNonCoulPairs.size() != nGlobalVdwTypes)
@@ -252,7 +275,7 @@ namespace setup
     void PotentialSetup::writeCoulombInfo() const
     {
         auto       &log               = out::LogOutput::get();
-        const auto &potentialSettings = _engine.getSettings().potentialSettings;
+        const auto &potentialSettings = _settings->potentialSettings;
 
         const auto coulLRType = potentialSettings.get_coulombLRType();
 
@@ -264,8 +287,7 @@ namespace setup
         );
         log.writeEmptyLine();
 
-        const auto coulRCut =
-            _engine.getSettings().potentialSettings.get_coulombRadiusCutoff();
+        const auto  coulRCut  = potentialSettings.get_coulombRadiusCutoff();
         InvDistance wolfParam = InvDistance::zero();
         auto        rfEpsilon = 0.0;
 
@@ -305,11 +327,10 @@ namespace setup
     {
         auto &log = out::LogOutput::get();
 
-        if (_engine.getSettings().forceFieldSettings.isNonCoulombicActive())
+        if (_settings->forceFieldSettings.isNonCoulombicActive())
         {
-            auto      &simBox = _engine.get_simulationBox();
             const auto nGlobalVdwTypes =
-                simBox.getExternalGlobalVdwTypes().size();
+                _simulationBox->getExternalGlobalVdwTypes().size();
 
             log.writeSetupInfo(
                 std::format("Non-coulombic potential: ForceField")

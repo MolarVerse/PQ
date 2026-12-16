@@ -28,8 +28,8 @@
 #include "berendsenThermostat.hpp"
 #include "langevinThermostat.hpp"
 #include "logOutput.hpp"
-#include "mdEngine.hpp"
 #include "noseHooverThermostat.hpp"
+#include "settings.hpp"
 #include "thermostat.hpp"
 #include "thermostatSettings.hpp"
 #include "units/units.hpp"
@@ -37,7 +37,6 @@
 
 namespace setup
 {
-
     /**
      * @brief wrapper for thermostat setup
      *
@@ -46,14 +45,15 @@ namespace setup
      *
      * @param engine
      */
-    void setupThermostat(engine::Engine &engine)
+    void setupThermostat(
+        const Settings                          &settings,
+        std::unique_ptr<thermostat::Thermostat> &thermostat
+    )
     {
         out::LogOutput::get().writeSetup("thermostat", true);
 
-        ThermostatSetup thermostatSetup(
-            dynamic_cast<engine::MDEngine &>(engine)
-        );
-        thermostatSetup.setup();
+        ThermostatSetup thermostatSetup(settings);
+        thermostatSetup.setup(thermostat);
     }
 
     /**
@@ -61,7 +61,8 @@ namespace setup
      *
      * @param engine
      */
-    ThermostatSetup::ThermostatSetup(engine::MDEngine &engine) : _engine(engine)
+    ThermostatSetup::ThermostatSetup(const Settings &settings)
+        : _settings(settings)
     {
     }
 
@@ -71,24 +72,30 @@ namespace setup
      * @note the base class Thermostat does not apply any temperature coupling
      * to the system and therefore it represents the none thermostat.
      */
-    void ThermostatSetup::setup()
+    void ThermostatSetup::setup(
+        std::unique_ptr<thermostat::Thermostat> &thermostat
+    )
     {
         using enum ThermostatType;
 
         const auto thermostatType =
-            _engine.getSettings().thermostatSettings.get_thermostatType();
+            _settings->thermostatSettings.get_thermostatType();
 
         switch (thermostatType)
         {
-            case BERENDSEN: setupBerendsenThermostat(); break;
+            case BERENDSEN: thermostat = setupBerendsenThermostat(); break;
 
-            case VELOCITY_RESCALING: setupVelocityRescalingThermostat(); break;
+            case VELOCITY_RESCALING:
+                thermostat = setupVelocityRescalingThermostat();
+                break;
 
-            case LANGEVIN: setupLangevinThermostat(); break;
+            case LANGEVIN: thermostat = setupLangevinThermostat(); break;
 
-            case NOSE_HOOVER: setupNoseHooverThermostat(); break;
+            case NOSE_HOOVER: thermostat = setupNoseHooverThermostat(); break;
 
-            case NONE: _engine.makeThermostat<thermostat::Thermostat>();
+            case NONE:
+                thermostat = std::make_unique<thermostat::Thermostat>();
+                break;
         }
 
         writeSetupInfo();
@@ -100,12 +107,12 @@ namespace setup
      * @details constructs a berendsen thermostat and adds it to the engine
      *
      */
-    void ThermostatSetup::setupBerendsenThermostat()
+    std::unique_ptr<thermostat::Thermostat> ThermostatSetup::
+        setupBerendsenThermostat()
     {
-        const auto tau =
-            _engine.getSettings().thermostatSettings.get_relaxationTime();
+        const auto tau = _settings->thermostatSettings.get_relaxationTime();
 
-        _engine.makeThermostat<thermostat::BerendsenThermostat>(tau);
+        return std::make_unique<thermostat::BerendsenThermostat>(tau);
     }
 
     /**
@@ -115,14 +122,14 @@ namespace setup
      * engine
      *
      */
-    void ThermostatSetup::setupVelocityRescalingThermostat()
+    std::unique_ptr<thermostat::Thermostat> ThermostatSetup::
+        setupVelocityRescalingThermostat()
     {
-        const auto tau =
-            _engine.getSettings().thermostatSettings.get_relaxationTime();
+        const auto tau = _settings->thermostatSettings.get_relaxationTime();
 
-        _engine.makeThermostat<thermostat::VelocityRescalingThermostat>(
+        return std::make_unique<thermostat::VelocityRescalingThermostat>(
             tau,
-            _engine.getSettings().generalSettings
+            _settings->generalSettings
         );
     }
 
@@ -132,14 +139,14 @@ namespace setup
      * @details constructs a langevin thermostat and adds it to the engine
      *
      */
-    void ThermostatSetup::setupLangevinThermostat()
+    std::unique_ptr<thermostat::Thermostat> ThermostatSetup::
+        setupLangevinThermostat()
     {
-        const auto friction =
-            _engine.getSettings().thermostatSettings.get_friction();
+        const auto friction = _settings->thermostatSettings.get_friction();
 
-        _engine.makeThermostat<thermostat::LangevinThermostat>(
+        return std::make_unique<thermostat::LangevinThermostat>(
             friction,
-            _engine.getSettings().generalSettings
+            _settings->generalSettings
         );
     }
 
@@ -149,18 +156,19 @@ namespace setup
      * @details constructs a nose hoover thermostat and adds it to the engine
      *
      */
-    void ThermostatSetup::setupNoseHooverThermostat()
+    std::unique_ptr<thermostat::Thermostat> ThermostatSetup::
+        setupNoseHooverThermostat()
     {
-        const auto &settings = _engine.getSettings().noseHooverSettings;
+        const auto &settings = _settings->noseHooverSettings;
 
-        _engine.makeThermostat<thermostat::NoseHooverThermostat>(settings);
+        return std::make_unique<thermostat::NoseHooverThermostat>(settings);
     }
 
     void ThermostatSetup::writeSetupInfo() const
     {
         auto      &log = out::LogOutput::get();
         const auto thermostatType =
-            _engine.getSettings().thermostatSettings.get_thermostatType();
+            _settings->thermostatSettings.get_thermostatType();
 
         if (thermostatType == ThermostatType::NONE)
             log.writeSetupInfo("No thermostat selected");
@@ -187,7 +195,7 @@ namespace setup
         else if (thermostatType == ThermostatType::NOSE_HOOVER)
             writeNoseHooverInfo();
 
-        if (_engine.getSettings().kinetics.is_startTemperatureSetByUser())
+        if (_settings->kinetics.is_startTemperatureSetByUser())
             writeTemperatureRampInfo();
     }
 
@@ -199,10 +207,9 @@ namespace setup
     {
         auto &log = out::LogOutput::get();
 
-        const auto &kineticsSettings = _engine.getSettings().kinetics;
+        const auto &kineticsSettings = _settings->kinetics;
         const auto  targetTemp       = kineticsSettings.get_endTemperature();
-        const auto  tau =
-            _engine.getSettings().thermostatSettings.get_relaxationTime();
+        const auto  tau = _settings->thermostatSettings.get_relaxationTime();
 
         log.writeSetupInfo(std::format("Target temperature: {}", targetTemp));
         log.writeSetupInfo(std::format("Relaxation time:    {}", tau.in(ps)));
@@ -217,10 +224,9 @@ namespace setup
     {
         auto &log = out::LogOutput::get();
 
-        const auto &kineticsSettings = _engine.getSettings().kinetics;
+        const auto &kineticsSettings = _settings->kinetics;
         const auto  targetTemp       = kineticsSettings.get_endTemperature();
-        const auto  friction =
-            _engine.getSettings().thermostatSettings.get_friction();
+        const auto  friction = _settings->thermostatSettings.get_friction();
 
         log.writeSetupInfo(std::format("Target temperature: {}", targetTemp));
         log.writeSetupInfo(
@@ -240,9 +246,9 @@ namespace setup
     {
         auto &log = out::LogOutput::get();
 
-        const auto &kineticsSettings = _engine.getSettings().kinetics;
+        const auto &kineticsSettings = _settings->kinetics;
         const auto  targetTemp       = kineticsSettings.get_endTemperature();
-        const auto &nhSettings       = _engine.getSettings().noseHooverSettings;
+        const auto &nhSettings       = _settings->noseHooverSettings;
         const auto  nhChainLength    = nhSettings.get_nhChainLength();
         const auto  couplFreq        = nhSettings.get_nhCouplingFreq();
 
@@ -266,7 +272,7 @@ namespace setup
     void ThermostatSetup::writeTemperatureRampInfo() const
     {
         auto       &log              = out::LogOutput::get();
-        const auto &kineticsSettings = _engine.getSettings().kinetics;
+        const auto &kineticsSettings = _settings->kinetics;
 
         const auto startTemp  = kineticsSettings.get_startTemperature();
         const auto targetTemp = kineticsSettings.get_endTemperature();
@@ -288,23 +294,14 @@ namespace setup
      */
     void ThermostatSetup::writeVelocityRescalingInfo() const
     {
-        auto       &log      = out::LogOutput::get();
-        const auto &settings = _engine.getSettings();
-
-        const auto targetTemp = settings.kinetics.get_endTemperature();
-        const auto tau =
-            _engine.getSettings().thermostatSettings.get_relaxationTime();
+        auto       &log              = out::LogOutput::get();
+        const auto &kineticsSettings = _settings->kinetics;
+        const auto  targetTemp       = kineticsSettings.get_endTemperature();
+        const auto  tau = _settings->thermostatSettings.get_relaxationTime();
 
         log.writeSetupInfo(std::format("Target temperature: {}", targetTemp));
         log.writeSetupInfo(std::format("Relaxation time:    {}", tau.in(ps)));
         log.writeEmptyLine();
     }
-
-    /**
-     * @brief get the engine
-     *
-     * @return const ThermostatSetup::MDEngine&
-     */
-    engine::MDEngine &ThermostatSetup::getEngine() const { return _engine; }
 
 }   // namespace setup

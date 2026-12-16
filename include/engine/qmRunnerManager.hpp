@@ -51,7 +51,7 @@ namespace engine
     {
        public:
         [[nodiscard]]
-        static std::shared_ptr<QM::QMRunner> createQMRunner(
+        static std::unique_ptr<QM::QMRunner> createQMRunner(
             const QMSettings         &qmSettings,
             const MaceSettings       &maceSettings,
             const FennolSettings     &fennolSettings,
@@ -61,24 +61,24 @@ namespace engine
             const GeneralSettings    &generalSettings
         );
         [[nodiscard]]
-        static std::shared_ptr<QM::QMRunner> createAseDftbRunner(
+        static std::unique_ptr<QM::QMRunner> createAseDftbRunner(
             const QMSettings   &qmSettings,
             const DftbSettings &dftbSettings
         );
         [[nodiscard]]
-        static std::shared_ptr<QM::QMRunner> createAseFennolRunner(
+        static std::unique_ptr<QM::QMRunner> createAseFennolRunner(
             const QMSettings      &qmSettings,
             const FennolSettings  &fennolSettings,
             const GeneralSettings &generalSettings
         );
         [[nodiscard]]
-        static std::shared_ptr<QM::QMRunner> createAseMaceRunner(
+        static std::unique_ptr<QM::QMRunner> createAseMaceRunner(
             const QMSettings      &qmSettings,
             const MaceSettings    &maceSettings,
             const GeneralSettings &generalSettings
         );
         [[nodiscard]]
-        static std::shared_ptr<QM::QMRunner> createAseXtbRunner(
+        static std::unique_ptr<QM::QMRunner> createAseXtbRunner(
             const QMSettings  &qmSettings,
             const XtbSettings &xtbSettings
         );

@@ -22,60 +22,21 @@
 
 #include "qmCapableEngine.hpp"
 
-#include "qmRunnerManager.hpp"
-
 namespace engine
 {
 
     /**
-     * @brief Set the QM runner based on the specified method
+     * @brief Set the QM runner
      *
-     * @param qmSettings The QM settings to configure the QM runner with
-     * @param maceSettings The Mace settings to configure the QM runner with
-     * @param fennolSettings The Fennol settings to configure the QM runner with
-     * @param dftbSettings The DFTB settings to configure the QM runner with
-     * @param xtbSettings The XTB settings to configure the QM runner with
-     * @param externalQMSettings The external QM settings to configure the QM
-     * runner with
-     * @param generalSettings The general settings to configure the QM runner
-     * with, such as computational resources and execution preferences
+     * @details This function sets the QM runner for the engine by taking
+     * ownership of the provided unique pointer. The QM runner is responsible
+     * for executing quantum mechanical calculations as required by the engine.
+     *
+     * @param qmRunner Unique pointer to the QM runner to be set for the engine.
      */
-    void QMCapableEngine::setQMRunner(
-        const QMSettings         &qmSettings,
-        const MaceSettings       &maceSettings,
-        const FennolSettings     &fennolSettings,
-        const DftbSettings       &dftbSettings,
-        const XtbSettings        &xtbSettings,
-        const ExternalQMSettings &externalQMSettings,
-        const GeneralSettings    &generalSettings
-    )
+    void QMCapableEngine::setQMRunner(std::unique_ptr<QM::QMRunner> qmRunner)
     {
-        _qmRunner = QMRunnerManager::createQMRunner(
-            qmSettings,
-            maceSettings,
-            fennolSettings,
-            dftbSettings,
-            xtbSettings,
-            externalQMSettings,
-            generalSettings
-        );
+        _qmRunner = std::move(qmRunner);
     }
-
-    /**
-     * @brief Get the QM runner
-     *
-     * @return shared_ptr<QMRunner> Shared pointer to the QM runner
-     */
-    std::shared_ptr<QM::QMRunner> QMCapableEngine::getQMRunner() const
-    {
-        return _qmRunner;
-    }
-
-    /**
-     * @brief Check if QM runner is set
-     *
-     * @return bool True if QM runner is set, false otherwise
-     */
-    bool QMCapableEngine::hasQMRunner() const { return _qmRunner != nullptr; }
 
 }   // namespace engine

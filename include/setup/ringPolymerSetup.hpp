@@ -23,15 +23,27 @@
 #ifndef SETUP__RING_POLYMER_SETUP_HPP
 #define SETUP__RING_POLYMER_SETUP_HPP
 
+#include <mstd/types.hpp>
 namespace engine
 {
     class Engine;              // forward declaration
     class RingPolymerEngine;   // forward declaration
 }   // namespace engine
 
+struct Settings;   // forward declaration
+
+namespace molsys
+{
+    class SimulationBox;   // forward declaration
+}   // namespace molsys
+
 namespace setup
 {
-    void setupRingPolymer(engine::Engine &);
+    void setupRingPolymer(
+        engine::Engine &,
+        const Settings &,
+        const molsys::SimulationBox &
+    );
 
     /**
      * @class RingPolymerSetup
@@ -42,10 +54,16 @@ namespace setup
     class RingPolymerSetup
     {
        private:
-        engine::RingPolymerEngine &_engine;
+        engine::RingPolymerEngine            &_engine;
+        mstd::ConstRef<Settings>              _settings;
+        mstd::ConstRef<molsys::SimulationBox> _simulationBox;
 
        public:
-        explicit RingPolymerSetup(engine::RingPolymerEngine &engine);
+        explicit RingPolymerSetup(
+            engine::RingPolymerEngine   &engine,
+            const Settings              &settings,
+            const molsys::SimulationBox &simulationBox
+        );
 
         void setup();
         void setupPhysicalData();

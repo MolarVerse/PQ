@@ -35,14 +35,22 @@ namespace setup
      *
      * @param engine
      */
-    void setupIntraNonBonded(engine::Engine &engine)
+    void setupIntraNonBonded(
+        engine::Engine        &engine,
+        const Settings        &settings,
+        molsys::SimulationBox &simulationBox
+    )
     {
-        if (!engine.getSettings().generalSettings.isIntraNonBondedActivated())
+        if (!settings.generalSettings.isIntraNonBondedActivated())
             return;
 
         out::LogOutput::get().writeSetup("Intra Non-Bonded Interactions", true);
 
-        IntraNonBondedSetup intraNonBondedSetup(engine);
+        IntraNonBondedSetup intraNonBondedSetup(
+            engine,
+            settings,
+            simulationBox
+        );
         intraNonBondedSetup.setup();
     }
 
@@ -52,8 +60,12 @@ namespace setup
      *
      * @param engine
      */
-    IntraNonBondedSetup::IntraNonBondedSetup(engine::Engine &engine)
-        : _engine(engine)
+    IntraNonBondedSetup::IntraNonBondedSetup(
+        engine::Engine        &engine,
+        const Settings        &settings,
+        molsys::SimulationBox &simulationBox
+    )
+        : _engine(engine), _settings(settings), _simulationBox(simulationBox)
     {
     }
 
@@ -71,13 +83,11 @@ namespace setup
     {
         auto       &intraNonBonded = _engine.get_intraNonBonded();
         const auto &potential      = _engine.getPotential();
-        const auto &nonCoulombPot  = potential->getNonCoulombPotSharedPtr();
         const auto &coulombPot     = potential->getCoulombPotSharedPtr();
 
-        intraNonBonded.setNonCoulombPotential(nonCoulombPot);
         intraNonBonded.setCoulombPotential(coulombPot);
 
-        intraNonBonded.fillIntraNonBondedMaps(_engine.get_simulationBox());
+        intraNonBonded.fillIntraNonBondedMaps(_simulationBox);
     }
 
 }   // namespace setup

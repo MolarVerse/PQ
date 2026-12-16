@@ -68,21 +68,21 @@ namespace intraNonBonded
         );
 
         void calculate(
-            const pot::CoulombPotential *coulombPotential,
-            pot::NonCoulombPotential    *nonCoulombPotential,
-            const molsys::SimulationBox &simulationBox,
-            physicalData::PhysicalData  &physicalData,
-            const PotentialSettings     &potentialSettings
+            const pot::CoulombPotential    *coulombPotential,
+            const pot::NonCoulombPotential &nonCoulombPotential,
+            const molsys::SimulationBox    &simulationBox,
+            physicalData::PhysicalData     &physicalData,
+            const PotentialSettings        &potentialSettings
         ) const;
 
         [[nodiscard]]
         std::pair<EnergyPerMol, EnergyPerMol> calculateSingleInteraction(
-            AtomIndex                    atomIdx1,
-            const IntraNonBondedPartner &partner,
-            const Pos3D                 &box,
-            const pot::CoulombPotential *coulPot,
-            pot::NonCoulombPotential    *nonCoulPot,
-            const PotentialSettings     &potentialSettings
+            AtomIndex                       atomIdx1,
+            const IntraNonBondedPartner    &partner,
+            const Pos3D                    &box,
+            const pot::CoulombPotential    *coulPot,
+            const pot::NonCoulombPotential &nonCoulPot,
+            const PotentialSettings        &potentialSettings
         ) const;
 
         /***************************

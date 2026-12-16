@@ -46,21 +46,19 @@
 
 TEST_F(TestSetup, ringPolymerSetupPhysicalDataResizesBeads)
 {
-    Settings settings;
-    settings.ringPolymerSettings.set_numberOfBeadsByUser(4);
-    engine::RingPolymerQMMDEngine rpEngine{settings};
+    _settings->ringPolymerSettings.set_numberOfBeadsByUser(4);
+    engine::RingPolymerQMMDEngine rpEngine{*_settings};
 
-    setup::RingPolymerSetup setup(rpEngine);
+    setup::RingPolymerSetup setup(rpEngine, *_settings, _simulationBox);
     EXPECT_NO_THROW(setup.setupPhysicalData());
 }
 
 TEST_F(TestSetup, ringPolymerSetupSimulationBoxAddsBeadsToEngine)
 {
-    Settings settings;
-    settings.ringPolymerSettings.set_numberOfBeadsByUser(3);
-    engine::RingPolymerQMMDEngine rpEngine{settings};
+    _settings->ringPolymerSettings.set_numberOfBeadsByUser(3);
+    engine::RingPolymerQMMDEngine rpEngine{*_settings};
 
-    setup::RingPolymerSetup setup(rpEngine);
+    setup::RingPolymerSetup setup(rpEngine, *_settings, _simulationBox);
     EXPECT_NO_THROW(setup.setupSimulationBox());
 }
 
@@ -72,10 +70,8 @@ namespace
      * @brief fills the simulation box of the engine with non-bonded atoms of
      * different masses at distinct positions, one atom per molecule
      */
-    void fillEngineBox(engine::RingPolymerQMMDEngine &ringPolymerEngine)
+    void fillEngineBox(molsys::SimulationBox &simulationBox)
     {
-        auto &simulationBox = ringPolymerEngine.get_simulationBox();
-
         for (size_t index = 0; index < N_TEST_ATOMS; ++index)
         {
             auto molecule = molsys::Molecule();
@@ -118,11 +114,10 @@ namespace
  */
 TEST_F(TestSetup, ringPolymerSetupPhysicalDataHasOneEntryPerBead)
 {
-    Settings settings;
-    settings.ringPolymerSettings.set_numberOfBeadsByUser(4);
-    engine::RingPolymerQMMDEngine rpEngine{settings};
+    _settings->ringPolymerSettings.set_numberOfBeadsByUser(4);
+    engine::RingPolymerQMMDEngine rpEngine{*_settings};
 
-    setup::RingPolymerSetup setup(rpEngine);
+    setup::RingPolymerSetup setup(rpEngine, *_settings, _simulationBox);
     setup.setupPhysicalData();
 
     EXPECT_EQ(rpEngine.getRingPolymerBeadsPhysicalData().size(), 4);
@@ -133,12 +128,11 @@ TEST_F(TestSetup, ringPolymerSetupPhysicalDataHasOneEntryPerBead)
  */
 TEST_F(TestSetup, ringPolymerSetupBeadsAreIndependentCopiesOfTheBox)
 {
-    Settings settings;
-    settings.ringPolymerSettings.set_numberOfBeadsByUser(3);
-    engine::RingPolymerQMMDEngine rpEngine{settings};
-    fillEngineBox(rpEngine);
+    _settings->ringPolymerSettings.set_numberOfBeadsByUser(3);
+    engine::RingPolymerQMMDEngine rpEngine{*_settings};
+    fillEngineBox(_simulationBox);
 
-    setup::RingPolymerSetup setup(rpEngine);
+    setup::RingPolymerSetup setup(rpEngine, *_settings, _simulationBox);
     setup.setupSimulationBox();
 
     auto &beads = rpEngine.getRingPolymerBeads();
@@ -147,10 +141,7 @@ TEST_F(TestSetup, ringPolymerSetupBeadsAreIndependentCopiesOfTheBox)
     for (auto &bead : beads)
     {
         ASSERT_EQ(bead.getNumberOfAtoms(), N_TEST_ATOMS);
-        EXPECT_EQ(
-            bead.getPositions(),
-            rpEngine.get_simulationBox().getPositions()
-        );
+        EXPECT_EQ(bead.getPositions(), _simulationBox.getPositions());
     }
 
     beads[0].getAtoms()[5]->setPosition(
@@ -162,7 +153,7 @@ TEST_F(TestSetup, ringPolymerSetupBeadsAreIndependentCopiesOfTheBox)
         linalg::Vec3D(5, 2.0 * std::sin(5.0), 3.0 * std::cos(3.5)) * angstrom
     );
     EXPECT_EQ(
-        rpEngine.get_simulationBox().getAtoms()[5]->getPosition(),
+        _simulationBox.getAtoms()[5]->getPosition(),
         linalg::Vec3D(5, 2.0 * std::sin(5.0), 3.0 * std::cos(3.5)) * angstrom
     );
     EXPECT_NE(beads[0].getAtoms()[5], beads[1].getAtoms()[5]);
@@ -176,14 +167,13 @@ TEST_F(TestSetup, ringPolymerSetupBeadsAreIndependentCopiesOfTheBox)
  */
 TEST_F(TestSetup, ringPolymerSetupInitializesVelocitiesAtStartTemperature)
 {
-    Settings settings;
-    settings.generalSettings.set_randomSeedByUser(11);
-    settings.ringPolymerSettings.set_numberOfBeadsByUser(3);
-    settings.kinetics.set_startTemperatureByUser(toTemperature(250.0));
-    engine::RingPolymerQMMDEngine rpEngine{settings};
-    fillEngineBox(rpEngine);
+    _settings->generalSettings.set_randomSeedByUser(11);
+    _settings->ringPolymerSettings.set_numberOfBeadsByUser(3);
+    _settings->kinetics.set_startTemperatureByUser(toTemperature(250.0));
+    engine::RingPolymerQMMDEngine rpEngine{*_settings};
+    fillEngineBox(_simulationBox);
 
-    setup::RingPolymerSetup setup(rpEngine);
+    setup::RingPolymerSetup setup(rpEngine, *_settings, _simulationBox);
     setup.setupSimulationBox();
     setup.initializeBeads();
 
@@ -222,16 +212,16 @@ TEST_F(TestSetup, ringPolymerSetupInitializesVelocitiesAtStartTemperature)
  */
 TEST_F(TestSetup, ringPolymerSetupVelocitiesAreReproducibleWithRandomSeed)
 {
-    const auto velocitiesWithSeed = [](uint_fast32_t seed)
-    {
-        Settings settings;
-        settings.generalSettings.set_randomSeedByUser(seed);
-        settings.ringPolymerSettings.set_numberOfBeadsByUser(2);
-        settings.kinetics.set_startTemperatureByUser(toTemperature(300.0));
-        engine::RingPolymerQMMDEngine rpEngine{settings};
-        fillEngineBox(rpEngine);
+    fillEngineBox(_simulationBox);
 
-        setup::RingPolymerSetup setup(rpEngine);
+    const auto velocitiesWithSeed = [this](uint_fast32_t seed)
+    {
+        _settings->generalSettings.set_randomSeedByUser(seed);
+        _settings->ringPolymerSettings.set_numberOfBeadsByUser(2);
+        _settings->kinetics.set_startTemperatureByUser(toTemperature(300.0));
+        engine::RingPolymerQMMDEngine rpEngine{*_settings};
+
+        setup::RingPolymerSetup setup(rpEngine, *_settings, _simulationBox);
         setup.setupSimulationBox();
         setup.initializeBeads();
 
@@ -276,13 +266,12 @@ TEST_F(TestSetup, ringPolymerSetupReadsBeadsFromRestartFile)
         }
     }
 
-    Settings settings;
-    settings.ringPolymerSettings.set_numberOfBeadsByUser(2);
-    settings.fileSettings.set_rpmdStartFileByUser(fileName);
-    engine::RingPolymerQMMDEngine rpEngine{settings};
-    fillEngineBox(rpEngine);
+    _settings->ringPolymerSettings.set_numberOfBeadsByUser(2);
+    _settings->fileSettings.set_rpmdStartFileByUser(fileName);
+    engine::RingPolymerQMMDEngine rpEngine{*_settings};
+    fillEngineBox(_simulationBox);
 
-    setup::RingPolymerSetup setup(rpEngine);
+    setup::RingPolymerSetup setup(rpEngine, *_settings, _simulationBox);
     setup.setupSimulationBox();
     setup.initializeBeads();
 
@@ -320,9 +309,11 @@ TEST_F(
     _settings->ringPolymerSettings.set_numberOfBeadsByUser(2);
     _settings->kinetics.set_startTemperatureByUser(toTemperature(300.0));
     engine::RingPolymerQMMDEngine rpEngine{*_settings};
-    fillEngineBox(rpEngine);
+    fillEngineBox(_simulationBox);
 
-    EXPECT_NO_THROW(setup::setupRingPolymer(rpEngine));
+    EXPECT_NO_THROW(
+        setup::setupRingPolymer(rpEngine, *_settings, _simulationBox)
+    );
 
     EXPECT_EQ(rpEngine.getRingPolymerBeads().size(), 2);
     EXPECT_EQ(rpEngine.getRingPolymerBeadsPhysicalData().size(), 2);

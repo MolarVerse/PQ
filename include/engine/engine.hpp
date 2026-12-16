@@ -31,19 +31,33 @@
 #include "constraints.hpp"
 #include "engineOutput.hpp"
 #include "forceFieldClass.hpp"
-#include "interWater.hpp"
 #include "intraNonBonded.hpp"
-#include "intraWater.hpp"
-#include "physicalData.hpp"
 #include "potential.hpp"
 #include "settings.hpp"
-#include "simulationBox.hpp"
 #include "virial.hpp"
 
 namespace cv
 {
     class BiasManager;
 }   // namespace cv
+
+namespace waterModel
+{
+    class IntraWater;
+    class InterWater;
+}   // namespace waterModel
+
+namespace molsys
+{
+    class SimulationBox;
+}   // namespace molsys
+
+namespace physicalData
+{
+    class PhysicalData;
+}   // namespace physicalData
+
+class QMMMEnergiesTest;
 
 namespace engine
 {
@@ -61,11 +75,10 @@ namespace engine
 
         EngineOutput _engineOutput;
 
-        physicalData::PhysicalData     _averagePhysicalData;
-        physicalData::PhysicalData     _physicalData;
-        molsys::SimulationBox          _simulationBox;
-        constraints::Constraints       _constraints;
-        intraNonBonded::IntraNonBonded _intraNonBonded;
+        std::unique_ptr<physicalData::PhysicalData> _averagePhysicalData;
+        std::unique_ptr<physicalData::PhysicalData> _physicalData;
+        constraints::Constraints                    _constraints;
+        intraNonBonded::IntraNonBonded              _intraNonBonded;
 
         std::unique_ptr<waterModel::IntraWater> _intraWater;
         std::unique_ptr<waterModel::InterWater> _interWater;
@@ -73,7 +86,8 @@ namespace engine
         std::shared_ptr<pot::Potential> _potential;
         std::shared_ptr<ff::ForceField> _forceField;
 
-        std::unique_ptr<cv::BiasManager> _biasManager;
+        std::unique_ptr<cv::BiasManager>       _biasManager;
+        std::unique_ptr<molsys::SimulationBox> _simulationBox;
 
         mstd::ConstRef<Settings> _settings;
 
@@ -97,17 +111,6 @@ namespace engine
             const Time &startingTime
         ) const;
 
-        /***************************
-         * standard getter methods *
-         ***************************/
-
-        GETTER(_physicalData);
-        GETTER(_averagePhysicalData);
-
-        GETTER(_simulationBox);
-        GETTER(_constraints);
-        GETTER(_intraNonBonded);
-
         [[nodiscard]] const molsys::CellList &getCellList() const;
         [[nodiscard]] molsys::CellList       &getCellList();
         [[nodiscard]]
@@ -119,10 +122,6 @@ namespace engine
 
         [[nodiscard]] const cv::BiasManager &getBiasManager() const;
 
-        /*************************
-         * output getter methods *
-         *************************/
-
         [[nodiscard]] EngineOutput       &getEngineOutput();
         [[nodiscard]] out::TimingsOutput &getTimingsOutput();
 
@@ -131,28 +130,36 @@ namespace engine
         [[nodiscard]] out::EnergyOutput  &getEnergyOutput();
         [[nodiscard]] out::RstFileOutput &getRstFileOutput();
 
-        /***************************
-         * make unique_ptr methods *
-         ***************************/
-
         template <typename T>
         void makePotential(T potential);
         template <typename T>
         void makeIntraWater(T &&intraWater);
 
-        /********************************
-         * standard getters and setters *
-         ********************************/
-
         [[nodiscard]] size_t getStep() const;
 
         void setInterWater(std::unique_ptr<waterModel::InterWater> interWater);
 
-       protected:
-        INTERNAL_GETTER_FROM_PTR(_intraWater);
-        INTERNAL_GETTER_FROM_PTR(_interWater);
+        void set_simulationBox(
+            std::unique_ptr<molsys::SimulationBox> simulationBox
+        );
 
+        void setPhysicalData(
+            std::unique_ptr<physicalData::PhysicalData> physicalData
+        );
+
+        GETTER(_constraints);
+        GETTER(_intraNonBonded);
+
+       protected:
         void _setStep(size_t step);
+
+        INTERNAL_GETTER(_intraWater);
+        INTERNAL_GETTER(_interWater);
+        INTERNAL_GETTER(_simulationBox);
+        INTERNAL_GETTER(_physicalData);
+        INTERNAL_GETTER(_averagePhysicalData);
+
+        friend class ::QMMMEnergiesTest;
     };
 
     inline size_t Engine::getStep() const { return _step; }

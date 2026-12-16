@@ -23,15 +23,13 @@
 #ifndef SETUP__RESET_KINETICS_SETUP_HPP
 #define SETUP__RESET_KINETICS_SETUP_HPP
 
-namespace engine
-{
-    class Engine;     // forward declaration
-    class MDEngine;   // forward declaration
-}   // namespace engine
+#include <mstd/types.hpp>
+
+struct Settings;
 
 namespace setup
 {
-    void setupResetKinetics(engine::Engine &);
+    void setupResetKinetics(const Settings &);
 
     /**
      * @class ResetKineticsSetup
@@ -42,10 +40,10 @@ namespace setup
     class ResetKineticsSetup
     {
        private:
-        engine::MDEngine &_engine;
+        mstd::ConstRef<Settings> _settings;
 
        public:
-        explicit ResetKineticsSetup(engine::MDEngine &engine);
+        explicit ResetKineticsSetup(const Settings &settings);
 
         void setup() const;
         void writeSetupInfo() const;

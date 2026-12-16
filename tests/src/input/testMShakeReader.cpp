@@ -37,15 +37,21 @@
 
 TEST_F(TestMShakeReader, testConstructor)
 {
-    const auto reader =
-        input::mShake::MShakeReader(*_engine, "notExistingFile");
+    const auto reader = input::mShake::MShakeReader(
+        *_engine,
+        _simulationBox,
+        "notExistingFile"
+    );
     EXPECT_EQ(reader.getFileName(), "notExistingFile");
 }
 
 TEST_F(TestMShakeReader, testProcessCommentLine)
 {
-    auto reader =
-        input::mShake::MShakeReader(*_engine, "data/mshakeReader/mshake.dat");
+    auto reader = input::mShake::MShakeReader(
+        *_engine,
+        _simulationBox,
+        "data/mshakeReader/mshake.dat"
+    );
     std::string commentLine     = "# this is a comment line";
     auto        mShakeReference = constraints::MShakeReference();
 
@@ -76,7 +82,7 @@ TEST_F(TestMShakeReader, testProcessCommentLine)
     );
 
     auto molType = molsys::MoleculeType(MolType{1});
-    _engine->get_simulationBox().addMoleculeType(molType);
+    _simulationBox.addMoleculeType(molType);
 
     reader.processCommentLine(commentLine, mShakeReference);
     EXPECT_EQ(mShakeReference.getMoleculeType().getMoltype(), MolType{1});
@@ -84,8 +90,11 @@ TEST_F(TestMShakeReader, testProcessCommentLine)
 
 TEST_F(TestMShakeReader, testProcessAtomLines)
 {
-    auto reader =
-        input::mShake::MShakeReader(*_engine, "data/mshakeReader/mshake.dat");
+    auto reader = input::mShake::MShakeReader(
+        *_engine,
+        _simulationBox,
+        "data/mshakeReader/mshake.dat"
+    );
     auto        mShakeReference = constraints::MShakeReference();
     const auto *atomLine1       = "H 0.0 0.0 0.0";
     const auto *atomLine2       = "O 1.0 1.0 1.0  #asdfasdf";
@@ -202,14 +211,14 @@ TEST_F(TestMShakeReader, testReadMemberFunction)
     molType.addAtomName("H");
     molType.addAtomName("O");
     molType.addAtomName("C");
-    _engine->get_simulationBox().addMoleculeType(molType);
+    _simulationBox.addMoleculeType(molType);
 
     auto molType2 = molsys::MoleculeType(MolType{2});
     molType2.addAtomName("H");
     molType2.addAtomName("O");
-    _engine->get_simulationBox().addMoleculeType(molType2);
+    _simulationBox.addMoleculeType(molType2);
 
-    input::mShake::readMShake(*_engine);
+    input::mShake::readMShake(*_engine, _simulationBox);
 
     auto mShakeReferences = _engine->get_constraints().getMShakeReferences();
 
@@ -287,19 +296,22 @@ TEST_F(TestMShakeReader, testReadMemberFunction)
 
 TEST_F(TestMShakeReader, testRead)
 {
-    auto reader =
-        input::mShake::MShakeReader(*_engine, "data/mshakeReader/mshake.dat");
+    auto reader = input::mShake::MShakeReader(
+        *_engine,
+        _simulationBox,
+        "data/mshakeReader/mshake.dat"
+    );
 
     auto molType = molsys::MoleculeType(MolType{1});
     molType.addAtomName("H");
     molType.addAtomName("O");
     molType.addAtomName("C");
-    _engine->get_simulationBox().addMoleculeType(molType);
+    _simulationBox.addMoleculeType(molType);
 
     auto molType2 = molsys::MoleculeType(MolType{2});
     molType2.addAtomName("H");
     molType2.addAtomName("O");
-    _engine->get_simulationBox().addMoleculeType(molType2);
+    _simulationBox.addMoleculeType(molType2);
 
     reader.read();
 

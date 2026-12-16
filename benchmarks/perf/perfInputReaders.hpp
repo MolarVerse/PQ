@@ -156,7 +156,8 @@ namespace benchInputReaders
 
         CALLGRIND_ZERO_STATS;
 
-        engine::MMMDEngine engine(settings);
+        engine::MMMDEngine    engine(settings);
+        molsys::SimulationBox simulationBox;
 
         for (std::uint64_t i = 0; i < iterations; ++i)
         {
@@ -164,21 +165,18 @@ namespace benchInputReaders
                 settings.fileSettings.get_molDescriptorFile()
             );
             moldescriptor.read(
-                engine.get_simulationBox(),
+                simulationBox,
                 settings.forceFieldSettings.isNonCoulombicActive()
             );
-            input::restartFile::readRestartFile(
-                settings,
-                engine.get_simulationBox()
-            );
+            input::restartFile::readRestartFile(settings, simulationBox);
             input::topology::readTopologyFile(
                 settings,
-                engine.get_simulationBox(),
+                simulationBox,
                 engine.getForceField().get(),
                 &engine.get_constraints()
             );
 
-            atoms = engine.get_simulationBox().getNumberOfAtoms();
+            atoms = simulationBox.getNumberOfAtoms();
         }
 
         out::LogOutput::get().close();

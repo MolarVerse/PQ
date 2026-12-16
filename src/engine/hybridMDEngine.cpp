@@ -26,6 +26,7 @@
 #include <limits>
 
 #include "exceptions.hpp"
+#include "simulationBox.hpp"
 #include "units/units.hpp"
 
 namespace engine
@@ -42,7 +43,7 @@ namespace engine
      */
     void HybridMDEngine::_combineInnerOuterForces()
     {
-        for (auto& atom : get_simulationBox().getAtoms())
+        for (auto& atom : _get_simulationBox()->getAtoms())
         {
             const auto innerForce = atom->getForceInner();
             const auto outerForce = atom->getForceOuter();
@@ -69,7 +70,7 @@ namespace engine
             atom->addForceInner(force);
         }
 
-        get_simulationBox().resetForces();
+        _get_simulationBox()->resetForces();
     }
 
     /**
@@ -97,7 +98,7 @@ namespace engine
             atom->addForceInner(force * globalSmF);
         }
 
-        get_simulationBox().resetForces();
+        _get_simulationBox()->resetForces();
     }
 
     /**
@@ -119,7 +120,7 @@ namespace engine
             atom->addForceOuter(force);
         }
 
-        get_simulationBox().resetForces();
+        _get_simulationBox()->resetForces();
     }
 
     /**
@@ -147,7 +148,7 @@ namespace engine
             atom->addForceOuter(force * globalSmF);
         }
 
-        get_simulationBox().resetForces();
+        _get_simulationBox()->resetForces();
     }
 
     /**
@@ -163,7 +164,7 @@ namespace engine
      */
     void HybridMDEngine::_scaleSmoothingMoleculeForcesInner()
     {
-        for (auto& mol : get_simulationBox().getMoleculesInsideZone(
+        for (auto& mol : _get_simulationBox()->getMoleculesInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {
@@ -185,7 +186,7 @@ namespace engine
      */
     void HybridMDEngine::_scaleSmoothingMoleculeForcesOuter()
     {
-        for (auto& mol : get_simulationBox().getMoleculesInsideZone(
+        for (auto& mol : _get_simulationBox()->getMoleculesInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {
@@ -273,7 +274,7 @@ namespace engine
         Quantity globalSmoothingFactor = 1;
 
         size_t index = 0;
-        for (const auto& mol : get_simulationBox().getMoleculesInsideZone(
+        for (const auto& mol : _get_simulationBox()->getMoleculesInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {

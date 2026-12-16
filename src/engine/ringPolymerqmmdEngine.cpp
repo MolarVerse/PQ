@@ -62,14 +62,14 @@ namespace engine
         std::ranges::for_each(
             getRingPolymerBeads(),
             [this, &timeStep](auto &bead)
-            { getIntegrator().firstStep(bead, timeStep); }
+            { _get_integrator()->firstStep(bead, timeStep); }
         );
 
         qmCalculation();
 
         get_constraints().applyDistanceConstraints(
-            get_simulationBox(),
-            get_physicalData(),
+            *_get_simulationBox(),
+            *_get_physicalData(),
             calculateTotalSimulationTime(
                 timeStep,
                 getSettings().timings.get_startingTime()
@@ -82,12 +82,12 @@ namespace engine
             getRingPolymerBeads(),
             [this, &timeStep](auto &bead)
             {
-                getThermostat().applyThermostatOnForces(
+                _get_thermostat()->applyThermostatOnForces(
                     bead,
                     _getKinetics().getCurrentTargetTemperature()
                 );
 
-                getIntegrator().secondStep(bead, timeStep);
+                _get_integrator()->secondStep(bead, timeStep);
             }
         );
 
@@ -136,7 +136,7 @@ namespace engine
                 auto &bead = getRingPolymerBeads()[i];
                 auto &data = getRingPolymerBeadsPhysicalData()[i];
 
-                getQMRunner()->run(
+                _get_qmRunner()->run(
                     bead,
                     data,
                     getSettings().fileSettings,
@@ -190,7 +190,7 @@ namespace engine
     {
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
-            getQMRunner()->run(
+            _get_qmRunner()->run(
                 getRingPolymerBeads()[i],
                 getRingPolymerBeadsPhysicalData()[i],
                 getSettings().fileSettings,
@@ -253,7 +253,7 @@ namespace engine
             auto &bead = getRingPolymerBeads()[i];
             auto &data = getRingPolymerBeadsPhysicalData()[i];
 
-            getThermostat().applyThermostatHalfStep(
+            _get_thermostat()->applyThermostatHalfStep(
                 bead,
                 data,
                 _getKinetics().getCurrentTargetTemperature(),
@@ -346,7 +346,7 @@ namespace engine
             auto &bead = getRingPolymerBeads()[i];
             auto &data = getRingPolymerBeadsPhysicalData()[i];
 
-            getThermostat().applyThermostat(
+            _get_thermostat()->applyThermostat(
                 bead,
                 data,
                 _getKinetics().getCurrentTargetTemperature(),

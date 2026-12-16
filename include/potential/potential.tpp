@@ -46,18 +46,6 @@ namespace pot
     }
 
     /**
-     * @brief make shared pointer of the non-Coulomb potential
-     *
-     * @tparam T
-     * @param nonCoulombPotential
-     */
-    template <typename T>
-    void Potential::makeNonCoulombPotential(const T &nonCoulombPotential)
-    {
-        _nonCoulombPot = std::make_shared<T>(nonCoulombPotential);
-    }
-
-    /**
      * @brief Generic template function for getting partial charge from an atom
      *
      * @details This base template should never be called directly. It serves as

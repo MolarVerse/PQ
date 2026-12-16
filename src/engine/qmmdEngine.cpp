@@ -30,9 +30,9 @@ namespace engine
      */
     void QMMDEngine::calculateForces()
     {
-        getQMRunner()->run(
-            get_simulationBox(),
-            get_physicalData(),
+        _get_qmRunner()->run(
+            *_get_simulationBox(),
+            *_get_physicalData(),
             getSettings().fileSettings,
             getSettings().hybridSettings
         );

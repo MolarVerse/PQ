@@ -32,6 +32,7 @@
 #include "forceFieldNonCoulomb.hpp"
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
+#include "simulationBox.hpp"
 
 /**
  * @class TestParameterFileSection
@@ -44,6 +45,7 @@ class TestParameterFileSection : public ::testing::Test
    protected:
     Settings                        _settings;
     std::unique_ptr<engine::Engine> _engine;
+    molsys::SimulationBox           _simulationBox;
     std::string                     _parameterFileName = "param.param";
 
     void SetUp() override;
@@ -61,11 +63,11 @@ inline void TestParameterFileSection::SetUp()
     //       and works therefore for all derived classes
     _engine = std::make_unique<engine::MMMDEngine>(_settings);
 
-    _engine->get_simulationBox().addMolecule(molecule1);
-    _engine->get_simulationBox().addMolecule(molecule2);
+    _simulationBox.addMolecule(molecule1);
+    _simulationBox.addMolecule(molecule2);
 
-    _engine->getPotential()->makeNonCoulombPotential(
-        pot::ForceFieldNonCoulomb()
+    _engine->getPotential()->setNonCoulombPotential(
+        std::make_unique<pot::ForceFieldNonCoulomb>()
     );
 
     // NOTE: the sections take the file name for their error messages,

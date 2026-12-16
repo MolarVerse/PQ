@@ -25,6 +25,7 @@
 
 #include <cstddef>
 #include <fstream>
+#include <mstd/types.hpp>
 #include <string>
 #include <vector>
 
@@ -38,9 +39,17 @@ namespace engine
     class Engine;   // forward declaration
 }   // namespace engine
 
+namespace molsys
+{
+    class SimulationBox;   // forward declaration
+}   // namespace molsys
+
 namespace input::mShake
 {
-    void readMShake(engine::Engine &engine);
+    void readMShake(
+        engine::Engine        &engine,
+        molsys::SimulationBox &simulationBox
+    );
 
     /**
      * @class MShakeReader
@@ -55,10 +64,15 @@ namespace input::mShake
         std::string   _fileName;
         std::ifstream _fp;
 
-        engine::Engine &_engine;
+        engine::Engine                  &_engine;
+        mstd::Ref<molsys::SimulationBox> _simulationBox;
 
        public:
-        explicit MShakeReader(engine::Engine &engine, std::string fileName);
+        explicit MShakeReader(
+            engine::Engine        &engine,
+            molsys::SimulationBox &simulationBox,
+            std::string            fileName
+        );
 
         void read();
         void processCommentLine(

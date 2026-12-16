@@ -77,7 +77,7 @@ namespace pot
        private:
         mstd::ConstRef<HybridSettings>       _hybridSettings;
         std::shared_ptr<CoulombPotential>    _coulombPotential;
-        std::shared_ptr<NonCoulombPotential> _nonCoulombPot;
+        std::unique_ptr<NonCoulombPotential> _nonCoulombPot;
 
        public:
         explicit Potential(const HybridSettings &hybridSettings);
@@ -131,9 +131,6 @@ namespace pot
             const PotentialSettings  &potentialSettings
         ) = 0;
 
-        [[nodiscard]]
-        virtual std::shared_ptr<Potential> clone() const = 0;
-
         template <typename ChargeTag1, typename ChargeTag2>
         [[nodiscard]]
         std::pair<EnergyPerMol, EnergyPerMol> calculateSingleInteraction(
@@ -169,30 +166,16 @@ namespace pot
         void makeCoulombPotential(T potential);
 
         template <typename T>
-        void makeNonCoulombPotential(const T &nonCoulombPot);
-
-        template <typename T>
         [[nodiscard]]
         Charge getPartialCharge(molsys::Atom &atom) const;
 
-        /***************************
-         * standard setter methods *
-         ***************************/
+        void setNonCoulombPotential(std::unique_ptr<NonCoulombPotential> pot);
 
-        void setNonCoulombPotential(
-            const std::shared_ptr<NonCoulombPotential> &pot
-        );
-
-        /***************************
-         * standard getter methods *
-         ***************************/
-
-        [[nodiscard]] CoulombPotential    &getCoulombPotential() const;
-        [[nodiscard]] NonCoulombPotential &getNonCoulombPotential() const;
+        [[nodiscard]] CoulombPotential &getCoulombPotential() const;
         [[nodiscard]]
         std::shared_ptr<CoulombPotential> getCoulombPotSharedPtr() const;
-        [[nodiscard]]
-        std::shared_ptr<NonCoulombPotential> getNonCoulombPotSharedPtr() const;
+
+        GETTER(_nonCoulombPot);
     };
 
 }   // namespace pot

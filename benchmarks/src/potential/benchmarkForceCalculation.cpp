@@ -42,9 +42,9 @@
 
 namespace
 {
-    std::shared_ptr<pot::GuffNonCoulomb> makeNonCoulombPotential()
+    std::unique_ptr<pot::GuffNonCoulomb> makeNonCoulombPotential()
     {
-        auto nonCoulomb = std::make_shared<pot::GuffNonCoulomb>();
+        auto nonCoulomb = std::make_unique<pot::GuffNonCoulomb>();
         nonCoulomb->resizeGuff(1);
         nonCoulomb->resizeGuff(0, 1);
         nonCoulomb->resizeGuff(0, 0, 1);

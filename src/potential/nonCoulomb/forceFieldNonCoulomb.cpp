@@ -415,7 +415,7 @@ namespace pot
     std::shared_ptr<NonCoulombPair> ForceFieldNonCoulomb::getNonCoulPair(
         const std::tuple<MolType, MolType, AtomType, AtomType> & /*indices*/,
         const std::pair<VdwType, VdwType> &vdwTypes
-    )
+    ) const
     {
         const auto idx1 = vdwTypes.first.get();
         const auto idx2 = vdwTypes.second.get();

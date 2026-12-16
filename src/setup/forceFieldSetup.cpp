@@ -74,14 +74,12 @@ namespace setup
      */
     void ForceFieldSetup::setup()
     {
-        const auto &forceField    = _engine.getForceField();
-        const auto &potential     = _engine.getPotential();
-        const auto &nonCoulombPot = potential->getNonCoulombPotSharedPtr();
-        const auto &coulombPot    = potential->getCoulombPotSharedPtr();
+        const auto &forceField = _engine.getForceField();
+        const auto &potential  = _engine.getPotential();
+        const auto &coulombPot = potential->getCoulombPotSharedPtr();
 
         if (isMMActivated(_engine.getSettings().generalSettings.get_jobType()))
         {
-            forceField->setNonCoulombPotential(nonCoulombPot);
             forceField->setCoulombPotential(coulombPot);
 
             setupBonds();

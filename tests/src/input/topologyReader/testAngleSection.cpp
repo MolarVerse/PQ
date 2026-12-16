@@ -42,13 +42,13 @@ TEST_F(TestTopologySection, processSectionAngle)
     std::vector<std::string>      lineElements = {"2", "1", "3", "7"};
     input::topology::AngleSection angleSection{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         *_engine->getForceField()
     };
     TestBeginEndSectionUtils::processSection(angleSection, lineElements, 0);
 
     const auto& angles = _engine->getForceField()->getAngles();
-    const auto& simBox = _engine->get_simulationBox();
+    const auto& simBox = _simulationBox;
 
     EXPECT_EQ(angles.size(), 1);
     EXPECT_EQ(angles[0].get_molecules()[0], simBox.getMolecules().data());
@@ -96,7 +96,7 @@ TEST_F(TestTopologySection, endedNormallyAngle)
 {
     input::topology::AngleSection angleSection{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         *_engine->getForceField()
     };
     EXPECT_THROW_MSG(

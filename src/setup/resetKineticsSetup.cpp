@@ -24,11 +24,10 @@
 
 #include <format>
 
-#include "engine.hpp"
 #include "generalSettings.hpp"
 #include "logOutput.hpp"
-#include "mdEngine.hpp"
 #include "resetKineticsSettings.hpp"
+#include "settings.hpp"
 
 namespace setup
 {
@@ -39,16 +38,14 @@ namespace setup
      *
      * @param engine
      */
-    void setupResetKinetics(engine::Engine &engine)
+    void setupResetKinetics(const Settings &settings)
     {
-        if (!isMDJobType(engine.getSettings().generalSettings.get_jobType()))
+        if (!isMDJobType(settings.generalSettings.get_jobType()))
             return;
 
         out::LogOutput::get().writeSetup("Reset Kinetics", true);
 
-        ResetKineticsSetup resetKineticsSetup(
-            dynamic_cast<engine::MDEngine &>(engine)
-        );
+        ResetKineticsSetup resetKineticsSetup(settings);
         resetKineticsSetup.setup();
     }
 
@@ -57,8 +54,8 @@ namespace setup
      *
      * @param engine
      */
-    ResetKineticsSetup::ResetKineticsSetup(engine::MDEngine &engine)
-        : _engine(engine)
+    ResetKineticsSetup::ResetKineticsSetup(const Settings &settings)
+        : _settings(settings)
     {
     }
 
@@ -78,7 +75,7 @@ namespace setup
      */
     void ResetKineticsSetup::writeSetupInfo() const
     {
-        const auto settings = _engine.getSettings().resetKinetics;
+        const auto settings = _settings->resetKinetics;
         const auto nScaleMsg =
             std::format("first {:5d} steps,", settings.get_nScale());
         const auto fScaleMsg =

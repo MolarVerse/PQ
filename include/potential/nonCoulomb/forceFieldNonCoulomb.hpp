@@ -91,7 +91,7 @@ namespace pot
             const std::tuple<MolType, MolType, AtomType, AtomType>
                 & /*indices*/,
             const std::pair<VdwType, VdwType> &vdwTypes
-        ) override;
+        ) const override;
 
         [[nodiscard]]
         std::vector<std::shared_ptr<NonCoulombPair>> &getNonCoulombPairsVector(

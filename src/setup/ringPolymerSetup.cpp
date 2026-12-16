@@ -46,11 +46,13 @@ namespace setup
      *
      * @param engine
      */
-    void setupRingPolymer(engine::Engine &engine)
+    void setupRingPolymer(
+        engine::Engine              &engine,
+        const Settings              &settings,
+        const molsys::SimulationBox &simulationBox
+    )
     {
-        if (!isRingPolymerMDActivated(
-                engine.getSettings().generalSettings.get_jobType()
-            ))
+        if (!isRingPolymerMDActivated(settings.generalSettings.get_jobType()))
         {
 #ifdef WITH_MPI
             if (mpi::MPI::getSize() > 1)
@@ -66,7 +68,9 @@ namespace setup
         out::LogOutput::get().writeSetup("Ring Polymer MD (RPMD)", true);
 
         RingPolymerSetup ringPolySetup(
-            dynamic_cast<engine::RingPolymerEngine &>(engine)
+            dynamic_cast<engine::RingPolymerEngine &>(engine),
+            settings,
+            simulationBox
         );
         ringPolySetup.setup();
     }
@@ -76,8 +80,12 @@ namespace setup
      *
      * @param engine
      */
-    RingPolymerSetup::RingPolymerSetup(engine::RingPolymerEngine &engine)
-        : _engine(engine)
+    RingPolymerSetup::RingPolymerSetup(
+        engine::RingPolymerEngine   &engine,
+        const Settings              &settings,
+        const molsys::SimulationBox &simulationBox
+    )
+        : _engine(engine), _settings(settings), _simulationBox(simulationBox)
     {
     }
 
@@ -100,8 +108,7 @@ namespace setup
      */
     void RingPolymerSetup::setupPhysicalData()
     {
-        const auto nBeads =
-            _engine.getSettings().ringPolymerSettings.get_numberOfBeads();
+        const auto nBeads = _settings->ringPolymerSettings.get_numberOfBeads();
         _engine.resizeRingPolymerBeadPhysicalData(nBeads);
     }
 
@@ -111,13 +118,12 @@ namespace setup
      */
     void RingPolymerSetup::setupSimulationBox()
     {
-        const auto nBeads =
-            _engine.getSettings().ringPolymerSettings.get_numberOfBeads();
+        const auto nBeads = _settings->ringPolymerSettings.get_numberOfBeads();
 
         for (size_t i = 0; i < nBeads; ++i)
         {
             molsys::SimulationBox bead;
-            bead.copy(_engine.get_simulationBox());
+            bead.copy(_simulationBox);
 
             _engine.addRingPolymerBead(bead);
         }
@@ -132,7 +138,7 @@ namespace setup
      */
     void RingPolymerSetup::initializeBeads()
     {
-        const auto &fileSettings = _engine.getSettings().fileSettings;
+        const auto &fileSettings = _settings->fileSettings;
 
         if (fileSettings.isRingPolymerStartFileNameSetByUser())
         {
@@ -159,11 +165,11 @@ namespace setup
         // one generator for all beads: a generator per bead would be seeded
         // with the same user seed and give every bead the same velocities
         maxwellBoltzmann::MaxwellBoltzmann maxwellBoltzmann{
-            _engine.getSettings().generalSettings
+            _settings->generalSettings
         };
 
         const auto &startTemperature =
-            _engine.getSettings().kinetics.get_startTemperature();
+            _settings->kinetics.get_startTemperature();
 
         auto initVelocities = [&maxwellBoltzmann, &startTemperature](auto &bead)
         { maxwellBoltzmann.initializeVelocities(bead, startTemperature); };

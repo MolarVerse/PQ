@@ -23,14 +23,27 @@
 #ifndef SETUP__SIMULATION_BOX_SETUP_HPP
 #define SETUP__SIMULATION_BOX_SETUP_HPP
 
-namespace engine
+#include <mstd/types.hpp>
+
+namespace physicalData
 {
-    class Engine;   // forward declaration
-}   // namespace engine
+    class PhysicalData;   // forward declaration
+}   // namespace physicalData
+
+struct Settings;
+
+namespace molsys
+{
+    class SimulationBox;   // forward declaration
+}   // namespace molsys
 
 namespace setup
 {
-    void setupSimulationBox(engine::Engine &);
+    void setupSimulationBox(
+        const Settings             &settings,
+        physicalData::PhysicalData &physicalData,
+        molsys::SimulationBox      &simulationBox
+    );
 
     /**
      * @class SetupSimulationBox
@@ -41,11 +54,17 @@ namespace setup
     class SimulationBoxSetup
     {
        private:
-        engine::Engine    &_engine;
-        static inline bool _zeroVelocities = false;
+        mstd::ConstRef<Settings>              _settings;
+        mstd::Ref<molsys::SimulationBox>      _simulationBox;
+        mstd::Ref<physicalData::PhysicalData> _physicalData;
+        static inline bool                    _zeroVelocities = false;
 
        public:
-        explicit SimulationBoxSetup(engine::Engine &engine);
+        explicit SimulationBoxSetup(
+            const Settings             &settings,
+            physicalData::PhysicalData &physicalData,
+            molsys::SimulationBox      &simulationBox
+        );
 
         void setup();
 

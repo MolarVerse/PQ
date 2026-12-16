@@ -60,8 +60,8 @@ namespace test
         const std::unique_ptr<engine::Engine>& engine,
         const std::type_info&                  expectedType
     );
-    template void checkType<std::shared_ptr<pot::Potential>>(
-        const std::shared_ptr<pot::Potential>& potential,
+    template void checkType<std::unique_ptr<pot::Potential>>(
+        const std::unique_ptr<pot::Potential>& potential,
         const std::type_info&                  expectedType
     );
     template void checkType<pot::CoulombPotential*>(

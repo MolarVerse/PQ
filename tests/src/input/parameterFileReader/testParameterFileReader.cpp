@@ -230,7 +230,7 @@ TEST_F(TestParameterFileReader, constructorOnlyNonCoulomb)
         "data/parameterFileReader/param.param",
         _settings.potentialSettings,
         dynamic_cast<pot::ForceFieldNonCoulomb *>(
-            &_engine->getPotential()->getNonCoulombPotential()
+            _engine->getPotential()->get_nonCoulombPot().get()
         ),
         nullptr
     );
@@ -355,7 +355,7 @@ TEST_F(TestParameterFileReader, readFileNameEmpty)
         input::parameterFile::readParameterFile(
             _settings,
             dynamic_cast<pot::ForceFieldNonCoulomb *>(
-                &_engine->getPotential()->getNonCoulombPotential()
+                _engine->getPotential()->get_nonCoulombPot().get()
             ),
             _engine->getForceField().get()
         ),
@@ -378,7 +378,7 @@ TEST_F(TestParameterFileReader, readFileDoesNotExist)
         "data/parameterFileReader/doesNotExist.param",
         _settings.potentialSettings,
         dynamic_cast<pot::ForceFieldNonCoulomb *>(
-            &_engine->getPotential()->getNonCoulombPotential()
+            _engine->getPotential()->get_nonCoulombPot().get()
         ),
         _engine->getForceField().get()
     );
@@ -432,7 +432,7 @@ TEST_F(TestParameterFileReader, readParameterFileDuplicateSection)
         "data/parameterFileReader/paramDuplicateSection.param",
         _settings.potentialSettings,
         dynamic_cast<pot::ForceFieldNonCoulomb *>(
-            &_engine->getPotential()->getNonCoulombPotential()
+            _engine->getPotential()->get_nonCoulombPot().get()
         ),
         _engine->getForceField().get()
     );
@@ -457,7 +457,7 @@ TEST_F(TestParameterFileReader, readParameterFileUnknownSection)
         "data/parameterFileReader/paramUnknownSection.param",
         _settings.potentialSettings,
         dynamic_cast<pot::ForceFieldNonCoulomb *>(
-            &_engine->getPotential()->getNonCoulombPotential()
+            _engine->getPotential()->get_nonCoulombPot().get()
         ),
         _engine->getForceField().get()
     );
@@ -482,7 +482,7 @@ TEST_F(TestParameterFileReader, readParameterFileWithComments)
         "data/parameterFileReader/paramWithComments.param",
         _settings.potentialSettings,
         dynamic_cast<pot::ForceFieldNonCoulomb *>(
-            &_engine->getPotential()->getNonCoulombPotential()
+            _engine->getPotential()->get_nonCoulombPot().get()
         ),
         _engine->getForceField().get()
     );
@@ -504,7 +504,7 @@ TEST_F(TestParameterFileReader, readParameterFileFreeFunction)
         input::parameterFile::readParameterFile(
             _settings,
             dynamic_cast<pot::ForceFieldNonCoulomb *>(
-                &_engine->getPotential()->getNonCoulombPotential()
+                _engine->getPotential()->get_nonCoulombPot().get()
             ),
             _engine->getForceField().get()
         )
@@ -518,7 +518,7 @@ TEST_F(TestParameterFileReader, nameNotSetButNotNeeded)
         input::parameterFile::readParameterFile(
             _settings,
             dynamic_cast<pot::ForceFieldNonCoulomb *>(
-                &_engine->getPotential()->getNonCoulombPotential()
+                _engine->getPotential()->get_nonCoulombPot().get()
             ),
             _engine->getForceField().get()
         )

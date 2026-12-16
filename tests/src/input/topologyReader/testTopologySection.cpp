@@ -40,7 +40,7 @@ TEST_F(TestTopologySection, processShakeSection)
 {
     input::topology::ShakeSection shakeSection{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         _engine->get_constraints()
     };
 
@@ -66,15 +66,14 @@ TEST_F(TestTopologySection, processShakeSection)
     EXPECT_EQ(constraints.getBondConstraints().size(), 2);
 
     const auto& bondConstraints = constraints.getBondConstraints();
-    const auto& simBox          = _engine->get_simulationBox();
 
     EXPECT_EQ(
         bondConstraints[0].get_molecules()[0],
-        simBox.getMolecules().data()
+        _simulationBox.getMolecules().data()
     );
     EXPECT_EQ(
         bondConstraints[0].get_molecules()[1],
-        &(simBox.getMolecules()[1])
+        &(_simulationBox.getMolecules()[1])
     );
     EXPECT_EQ(bondConstraints[0].get_atomIndices()[0], AtomIndex{0});
     EXPECT_EQ(bondConstraints[0].get_atomIndices()[1], AtomIndex{0});
@@ -82,11 +81,11 @@ TEST_F(TestTopologySection, processShakeSection)
 
     EXPECT_EQ(
         bondConstraints[1].get_molecules()[0],
-        &(simBox.getMolecules()[1])
+        &(_simulationBox.getMolecules()[1])
     );
     EXPECT_EQ(
         bondConstraints[1].get_molecules()[1],
-        &(simBox.getMolecules()[1])
+        &(_simulationBox.getMolecules()[1])
     );
     EXPECT_EQ(bondConstraints[1].get_atomIndices()[0], AtomIndex{0});
     EXPECT_EQ(bondConstraints[1].get_atomIndices()[1], AtomIndex{1});
@@ -103,7 +102,7 @@ TEST_F(TestTopologySection, processShakeSectionIncorrectNumberOfElements)
 {
     input::topology::ShakeSection shakeSection{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         _engine->get_constraints()
     };
 
@@ -136,7 +135,7 @@ TEST_F(TestTopologySection, processShakeSectionSameAtomTwice)
 {
     input::topology::ShakeSection shakeSection{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         _engine->get_constraints()
     };
 
@@ -167,7 +166,7 @@ TEST_F(TestTopologySection, processShakeSectionMissingEnd)
 {
     input::topology::ShakeSection shakeSection{
         _settings.fileSettings.get_topologyFile(),
-        _engine->get_simulationBox(),
+        _simulationBox,
         _engine->get_constraints()
     };
 
@@ -204,7 +203,7 @@ TEST_F(TestTopologySection, processHeaderTitle)
 
     input::topology::ShakeSection shakeSection{
         fileName,
-        _engine->get_simulationBox(),
+        _simulationBox,
         _engine->get_constraints()
     };
     EXPECT_NO_THROW(
@@ -218,7 +217,7 @@ TEST_F(TestTopologySection, processHeaderTitle)
 
     input::topology::BondSection bondSection{
         fileName,
-        _engine->get_simulationBox(),
+        _simulationBox,
         *_engine->getForceField()
     };
     EXPECT_NO_THROW(

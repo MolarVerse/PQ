@@ -57,11 +57,11 @@ namespace intraNonBonded
      * to configure interaction cutoffs and other potential-related parameters
      */
     void IntraNonBondedMap::calculate(
-        const pot::CoulombPotential *coulombPotential,
-        pot::NonCoulombPotential    *nonCoulombPotential,
-        const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData,
-        const PotentialSettings     &potentialSettings
+        const pot::CoulombPotential    *coulombPotential,
+        const pot::NonCoulombPotential &nonCoulombPotential,
+        const molsys::SimulationBox    &simulationBox,
+        physicalData::PhysicalData     &physicalData,
+        const PotentialSettings        &potentialSettings
     ) const
     {
         auto        coulombEnergy    = EnergyPerMol::zero();
@@ -110,12 +110,12 @@ namespace intraNonBonded
      */
     std::pair<EnergyPerMol, EnergyPerMol> IntraNonBondedMap::
         calculateSingleInteraction(
-            AtomIndex                    atomIdx1,
-            const IntraNonBondedPartner &partner,
-            const Pos3D                 &box,
-            const pot::CoulombPotential *coulPot,
-            pot::NonCoulombPotential    *nonCoulPot,
-            const PotentialSettings     &potentialSettings
+            AtomIndex                       atomIdx1,
+            const IntraNonBondedPartner    &partner,
+            const Pos3D                    &box,
+            const pot::CoulombPotential    *coulPot,
+            const pot::NonCoulombPotential &nonCoulPot,
+            const PotentialSettings        &potentialSettings
         ) const
     {
         if (!_molecule->isActive())
@@ -171,7 +171,7 @@ namespace intraNonBonded
                 atomType2
             };
 
-            const auto nonCoulombicPair = nonCoulPot->getNonCoulPair(
+            const auto nonCoulombicPair = nonCoulPot.getNonCoulPair(
                 combinedIdx,
                 {globalVdwType1, globalVdwType2}
             );

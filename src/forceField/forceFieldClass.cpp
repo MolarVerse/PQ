@@ -28,6 +28,7 @@
 #include "dihedralType.hpp"
 #include "exceptions.hpp"
 #include "hybridSettings.hpp"
+#include "nonCoulombPotential.hpp"
 
 namespace ff
 {
@@ -186,30 +187,35 @@ namespace ff
      * @param potentialSettings the settings for the potential calculations
      */
     void ForceField::calculateBondedInteractions(
-        const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData,
-        const PotentialSettings     &potentialSettings
+        const molsys::SimulationBox    &simulationBox,
+        physicalData::PhysicalData     &physicalData,
+        const PotentialSettings        &potentialSettings,
+        const pot::NonCoulombPotential &nonCoulombPot
     )
     {
         calculateBondInteractions(
             simulationBox,
             physicalData,
-            potentialSettings
+            potentialSettings,
+            nonCoulombPot
         );
         calculateAngleInteractions(
             simulationBox,
             physicalData,
-            potentialSettings
+            potentialSettings,
+            nonCoulombPot
         );
         calculateDihedralInteractions(
             simulationBox,
             physicalData,
-            potentialSettings
+            potentialSettings,
+            nonCoulombPot
         );
         calculateImproperDihedralInteractions(
             simulationBox,
             physicalData,
-            potentialSettings
+            potentialSettings,
+            nonCoulombPot
         );
     }
 
@@ -221,21 +227,23 @@ namespace ff
      * @param potentialSettings the settings for the potential calculations
      */
     void ForceField::calculateBondInteractions(
-        const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData,
-        const PotentialSettings     &potentialSettings
+        const molsys::SimulationBox    &simulationBox,
+        physicalData::PhysicalData     &physicalData,
+        const PotentialSettings        &potentialSettings,
+        const pot::NonCoulombPotential &nonCoulombPot
     )
     {
         auto calculateBondInteraction = [&simulationBox,
                                          &physicalData,
                                          &potentialSettings,
+                                         &nonCoulombPot,
                                          this](auto &bond)
         {
             bond.calculateEnergyAndForces(
                 simulationBox,
                 physicalData,
                 *_coulombPotential,
-                *_nonCoulombPot,
+                nonCoulombPot,
                 _hybridSettings->get_smoothing(),
                 potentialSettings
             );
@@ -252,21 +260,23 @@ namespace ff
      * @param potentialSettings the settings for the potential calculations
      */
     void ForceField::calculateAngleInteractions(
-        const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData,
-        const PotentialSettings     &potentialSettings
+        const molsys::SimulationBox    &simulationBox,
+        physicalData::PhysicalData     &physicalData,
+        const PotentialSettings        &potentialSettings,
+        const pot::NonCoulombPotential &nonCoulombPot
     )
     {
         auto calculateAngleInteraction = [&simulationBox,
                                           &physicalData,
                                           &potentialSettings,
+                                          &nonCoulombPot,
                                           this](auto &angle)
         {
             angle.calculateEnergyAndForces(
                 simulationBox,
                 physicalData,
                 *_coulombPotential,
-                *_nonCoulombPot,
+                nonCoulombPot,
                 _hybridSettings->get_smoothing(),
                 potentialSettings
             );
@@ -284,14 +294,16 @@ namespace ff
      * @param potentialSettings the settings for the potential calculations
      */
     void ForceField::calculateDihedralInteractions(
-        const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData,
-        const PotentialSettings     &potentialSettings
+        const molsys::SimulationBox    &simulationBox,
+        physicalData::PhysicalData     &physicalData,
+        const PotentialSettings        &potentialSettings,
+        const pot::NonCoulombPotential &nonCoulombPot
     )
     {
         auto calculateDihedralInteraction = [&simulationBox,
                                              &physicalData,
                                              &potentialSettings,
+                                             &nonCoulombPot,
                                              this](auto &dihedral)
         {
             dihedral.calculateEnergyAndForces(
@@ -299,7 +311,7 @@ namespace ff
                 physicalData,
                 false,
                 *_coulombPotential,
-                *_nonCoulombPot,
+                nonCoulombPot,
                 _hybridSettings->get_smoothing(),
                 potentialSettings
             );
@@ -318,14 +330,16 @@ namespace ff
      * @param potentialSettings the settings for the potential calculations
      */
     void ForceField::calculateImproperDihedralInteractions(
-        const molsys::SimulationBox &simulationBox,
-        physicalData::PhysicalData  &physicalData,
-        const PotentialSettings     &potentialSettings
+        const molsys::SimulationBox    &simulationBox,
+        physicalData::PhysicalData     &physicalData,
+        const PotentialSettings        &potentialSettings,
+        const pot::NonCoulombPotential &nonCoulombPot
     )
     {
         auto calculateImproperDihedralInteraction = [&simulationBox,
                                                      &physicalData,
                                                      &potentialSettings,
+                                                     &nonCoulombPot,
                                                      this](auto &dihedral)
         {
             dihedral.calculateEnergyAndForces(
@@ -333,7 +347,7 @@ namespace ff
                 physicalData,
                 true,
                 *_coulombPotential,
-                *_nonCoulombPot,
+                nonCoulombPot,
                 _hybridSettings->get_smoothing(),
                 potentialSettings
             );
@@ -352,7 +366,8 @@ namespace ff
     void ForceField::calculateJCouplingInteractions(
         const molsys::SimulationBox & /*simulationBox*/,
         physicalData::PhysicalData & /*physicalData*/,
-        const PotentialSettings & /*potentialSettings*/
+        const PotentialSettings & /*potentialSettings*/,
+        const pot::NonCoulombPotential & /*nonCoulombPot*/
     )
     {
         if (!_jCouplings.empty())
@@ -527,18 +542,6 @@ namespace ff
      * standard setters *
      *                  *
      ********************/
-
-    /**
-     * @brief set non-coulomb potential
-     *
-     * @param pot
-     */
-    void ForceField::setNonCoulombPotential(
-        const std::shared_ptr<pot::NonCoulombPotential> &pot
-    )
-    {
-        _nonCoulombPot = pot;
-    }
 
     /**
      * @brief set coulomb potential

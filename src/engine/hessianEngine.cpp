@@ -285,8 +285,8 @@ namespace engine
 
         const auto hessian = builder->build(
             *evaluator,
-            get_simulationBox(),
-            get_physicalData(),
+            *_get_simulationBox(),
+            *_get_physicalData(),
             get_intraNonBonded()
         );
 
@@ -341,18 +341,18 @@ namespace engine
 
         if (0 == getStep() % outputFreq)
         {
-            const out::Frame frame{get_simulationBox()};
+            const out::Frame frame{*_get_simulationBox()};
 
             getEngineOutput().writeXyzFile(frame, effStep);
             getEngineOutput().writeForceFile(frame, effStep);
-            getEngineOutput().writeOptRstFile(get_simulationBox(), effStep);
+            getEngineOutput().writeOptRstFile(*_get_simulationBox(), effStep);
             getEngineOutput().writeOptFile(getStep(), *_optimizer);
         }
 
         timings::GlobalTimer::get().stopAndRestartSimulationTimer();
 
-        auto &physicalData        = get_physicalData();
-        auto &averagePhysicalData = get_averagePhysicalData();
+        auto &physicalData        = *_get_physicalData();
+        auto &averagePhysicalData = *_get_averagePhysicalData();
 
         physicalData.set_loopTime(
             timings::GlobalTimer::get().calculateLoopTime()
@@ -425,8 +425,8 @@ namespace engine
         _converged  = false;
         _optStopped = false;
 
-        get_simulationBox().updateOldPositions();
-        get_constraints().applyShakeToPositions(get_simulationBox());
+        _get_simulationBox()->updateOldPositions();
+        get_constraints().applyShakeToPositions(*_get_simulationBox());
         _evaluateOptimization();
 
         const auto &outputFileSettings = getSettings().outputFiles;
@@ -478,9 +478,9 @@ namespace engine
         _optimizer->update(
             _learningRateStrategy->getLearningRate(),
             getStep(),
-            get_simulationBox()
+            *_get_simulationBox()
         );
-        get_constraints().applyShakeToPositions(get_simulationBox());
+        get_constraints().applyShakeToPositions(*_get_simulationBox());
 
         _evaluateOptimization();
 
@@ -525,11 +525,11 @@ namespace engine
             OptEngine::evaluateConstrained(
                 *_evaluator,
                 get_constraints(),
-                get_simulationBox(),
+                *_get_simulationBox(),
                 get_intraNonBonded(),
-                get_physicalData()
+                *_get_physicalData()
             ),
-            get_simulationBox()
+            *_get_simulationBox()
         );
     }
 
@@ -552,7 +552,7 @@ namespace engine
 
             case ADAM:
             {
-                const auto nAtoms = get_simulationBox().getNumberOfAtoms();
+                const auto nAtoms = _get_simulationBox()->getNumberOfAtoms();
                 optimizer         = std::make_shared<opt::Adam>(nAtoms);
                 break;
             }

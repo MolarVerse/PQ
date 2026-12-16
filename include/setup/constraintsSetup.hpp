@@ -24,15 +24,27 @@
 #define SETUP__CONSTRAINTS_SETUP_HPP
 
 #include <cstddef>
+#include <mstd/types.hpp>
 
 namespace engine
 {
     class Engine;   // forward declaration
 }   // namespace engine
 
+struct Settings;   // forward declaration
+
+namespace molsys
+{
+    class SimulationBox;   // forward declaration
+}   // namespace molsys
+
 namespace setup
 {
-    void setupConstraints(engine::Engine &);
+    void setupConstraints(
+        const Settings &settings,
+        engine::Engine &,
+        molsys::SimulationBox &
+    );
 
     /**
      * @class ConstraintsSetup
@@ -43,13 +55,19 @@ namespace setup
     class ConstraintsSetup
     {
        private:
-        engine::Engine &_engine;
+        engine::Engine                  &_engine;
+        mstd::ConstRef<Settings>         _settings;
+        mstd::Ref<molsys::SimulationBox> _simulationBox;
 
         size_t _shakeConstraints  = 0;
         size_t _mShakeConstraints = 0;
 
        public:
-        explicit ConstraintsSetup(engine::Engine &engine);
+        explicit ConstraintsSetup(
+            const Settings        &settings,
+            engine::Engine        &engine,
+            molsys::SimulationBox &simulationBox
+        );
 
         void setup();
 

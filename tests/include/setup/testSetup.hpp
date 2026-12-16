@@ -39,6 +39,8 @@ class TestSetup : public ::testing::Test
     std::unique_ptr<Settings>         _settings;
     std::unique_ptr<engine::Engine>   _engine;
     std::unique_ptr<engine::MDEngine> _mdEngine;
+    molsys::SimulationBox             _simulationBox;
+    physicalData::PhysicalData        _physicalData;
 
     void SetUp() override;
     void TearDown() override;

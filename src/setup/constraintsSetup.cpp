@@ -29,6 +29,7 @@
 #include "engine.hpp"
 #include "logOutput.hpp"
 #include "mShakeReader.hpp"
+#include "simulationBox.hpp"
 
 namespace setup
 {
@@ -39,16 +40,18 @@ namespace setup
      *
      * @param engine
      */
-    void setupConstraints(engine::Engine &engine)
+    void setupConstraints(
+        const Settings        &settings,
+        engine::Engine        &engine,
+        molsys::SimulationBox &simulationBox
+    )
     {
-        const auto &settings = engine.getSettings().constraintSettings;
-
-        if (!settings.isActive())
+        if (!settings.constraintSettings.isActive())
             return;
 
         out::LogOutput::get().writeSetup("Constraints", true);
 
-        ConstraintsSetup constraintsSetup(engine);
+        ConstraintsSetup constraintsSetup(settings, engine, simulationBox);
         constraintsSetup.setup();
     }
 
@@ -57,7 +60,12 @@ namespace setup
      *
      * @param engine
      */
-    ConstraintsSetup::ConstraintsSetup(engine::Engine &engine) : _engine(engine)
+    ConstraintsSetup::ConstraintsSetup(
+        const Settings        &settings,
+        engine::Engine        &engine,
+        molsys::SimulationBox &simulationBox
+    )
+        : _engine(engine), _settings(settings), _simulationBox(simulationBox)
     {
     }
 
@@ -84,10 +92,10 @@ namespace setup
     {
         auto &constraints = _engine.get_constraints();
 
-        if (!_engine.getSettings().constraintSettings.isMShakeActivated())
+        if (!_settings->constraintSettings.isMShakeActivated())
             return;
 
-        input::mShake::readMShake(_engine);
+        input::mShake::readMShake(_engine, _simulationBox.get());
 
         constraints.initMShake();
     }
@@ -98,10 +106,9 @@ namespace setup
      */
     void ConstraintsSetup::setupRefBondLengths()
     {
-        auto       &constraints = _engine.get_constraints();
-        const auto &simBox      = _engine.get_simulationBox();
+        auto &constraints = _engine.get_constraints();
 
-        constraints.calculateConstraintBondRefs(simBox);
+        constraints.calculateConstraintBondRefs(_simulationBox.get());
     }
 
     /**
@@ -110,17 +117,17 @@ namespace setup
      */
     void ConstraintsSetup::setupDegreesOfFreedom()
     {
-        auto &simBox      = _engine.get_simulationBox();
         auto &constraints = _engine.get_constraints();
 
-        _shakeConstraints  = constraints.getNumberOfBondConstraints();
-        _mShakeConstraints = constraints.getNumberOfMShakeConstraints(simBox);
+        _shakeConstraints = constraints.getNumberOfBondConstraints();
+        _mShakeConstraints =
+            constraints.getNumberOfMShakeConstraints(_simulationBox.get());
 
-        auto dof  = simBox.getDegreesOfFreedom();
+        auto dof  = _simulationBox->getDegreesOfFreedom();
         dof      -= _shakeConstraints;
         dof      -= _mShakeConstraints;
 
-        simBox.setDegreesOfFreedom(dof);
+        _simulationBox->setDegreesOfFreedom(dof);
     }
 
     /**
@@ -131,7 +138,7 @@ namespace setup
     {
         writeEnabled();
 
-        const auto settings = _engine.getSettings().constraintSettings;
+        const auto settings = _settings->constraintSettings;
 
         if (settings.isShakeLikeActive())
         {
@@ -151,7 +158,7 @@ namespace setup
      */
     void ConstraintsSetup::writeEnabled()
     {
-        const auto &settings = _engine.getSettings().constraintSettings;
+        const auto &settings = _settings->constraintSettings;
 
         std::string shakeMsg =
             settings.isShakeActivated() ? "enabled" : "disabled";
@@ -174,9 +181,7 @@ namespace setup
      */
     void ConstraintsSetup::writeDof()
     {
-        auto &simBox = _engine.get_simulationBox();
-
-        const auto totalDof = simBox.getDegreesOfFreedom();
+        const auto totalDof = _simulationBox->getDegreesOfFreedom();
 
         const auto shakeDofMsg =
             std::format("SHAKE DOF:   {}", _shakeConstraints);
@@ -198,7 +203,7 @@ namespace setup
      */
     void ConstraintsSetup::writeTolerance()
     {
-        const auto &settings = _engine.getSettings().constraintSettings;
+        const auto &settings = _settings->constraintSettings;
 
         const auto shakeTolMsg =
             std::format("SHAKE Tolerance:  {}", settings.get_shakeTolerance());
@@ -218,7 +223,7 @@ namespace setup
      */
     void ConstraintsSetup::writeMaxIter()
     {
-        const auto &settings = _engine.getSettings().constraintSettings;
+        const auto &settings = _settings->constraintSettings;
 
         const auto shakeMaxIterMsg =
             std::format("SHAKE Max Iter:  {}", settings.get_shakeMaxIter());
@@ -239,13 +244,13 @@ namespace setup
     void ConstraintsSetup::writeNConstraintBonds()
     {
         auto &constraints = _engine.get_constraints();
-        auto &simBox      = _engine.get_simulationBox();
 
         const auto nShakeBonds  = constraints.getNumberOfBondConstraints();
         const auto nMShakeTypes = constraints.getMShakeReferences().size();
-        const auto nMShakeMols = constraints.getNumberOfMShakeMolecules(simBox);
+        const auto nMShakeMols =
+            constraints.getNumberOfMShakeMolecules(_simulationBox.get());
         const auto nMShakeBonds =
-            constraints.getNumberOfMShakeConstraints(simBox);
+            constraints.getNumberOfMShakeConstraints(_simulationBox.get());
 
         const auto nShakeBondsMsg =
             std::format("Number of SHAKE bonds:       {}", nShakeBonds);

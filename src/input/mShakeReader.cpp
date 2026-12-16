@@ -29,6 +29,8 @@
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "mShakeReference.hpp"
+#include "moleculeType.hpp"
+#include "simulationBox.hpp"
 #include "stringUtilities.hpp"
 #include "units/units.hpp"
 
@@ -39,15 +41,25 @@ namespace input::mShake
      * @brief Wrapper to construct MShakeReader and read mShake file
      *
      * @param engine
+     * @param simulationBox - the simulation box to which the mShake constraints
+     * will be applied
+     *
      */
-    void readMShake(engine::Engine &engine)
+    void readMShake(
+        engine::Engine        &engine,
+        molsys::SimulationBox &simulationBox
+    )
     {
         const auto &fileSettings = engine.getSettings().fileSettings;
 
         if (!fileSettings.isMShakeFileNameSetByUser())
             throw exc::MShakeFileException("MShake file name not set by user");
 
-        MShakeReader mShakeReader(engine, fileSettings.get_mShakeFile());
+        MShakeReader mShakeReader(
+            engine,
+            simulationBox,
+            fileSettings.get_mShakeFile()
+        );
         mShakeReader.read();
     }
 
@@ -59,8 +71,14 @@ namespace input::mShake
      * @param engine
      * @param fileName - the name of the mShake file to be read
      */
-    MShakeReader::MShakeReader(engine::Engine &engine, std::string fileName)
-        : _fileName(std::move(fileName)), _engine(engine)
+    MShakeReader::MShakeReader(
+        engine::Engine        &engine,
+        molsys::SimulationBox &simulationBox,
+        std::string            fileName
+    )
+        : _fileName(std::move(fileName)),
+          _engine(engine),
+          _simulationBox(simulationBox)
     {
         _fp.open(_fileName);
     }
@@ -140,8 +158,7 @@ namespace input::mShake
                 const auto molType = std::stoi(configElements[2]);
                 try
                 {
-                    auto  simBox       = _engine.get_simulationBox();
-                    auto &moleculeType = simBox.findMoleculeType(
+                    auto &moleculeType = _simulationBox->findMoleculeType(
                         MolType{static_cast<size_t>(molType)}
                     );
 

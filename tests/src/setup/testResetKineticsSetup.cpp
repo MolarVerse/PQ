@@ -23,7 +23,6 @@
 #include <gtest/gtest.h>
 
 #include "generalSettings.hpp"
-#include "mdEngine.hpp"
 #include "resetKineticsSetup.hpp"
 #include "testSetup.hpp"
 #include "timingsSettings.hpp"
@@ -31,7 +30,7 @@
 TEST_F(TestSetup, setupResetKineticsIsNoOpWhenNotMDJob)
 {
     _settings->generalSettings.set_jobTypeByUser(JobType::MM_OPT);
-    EXPECT_NO_THROW(setup::setupResetKinetics(*_engine));
+    EXPECT_NO_THROW(setup::setupResetKinetics(*_settings));
 }
 
 TEST_F(TestSetup, setupResetKineticsPopulatesResetKineticsOnMDEngine)
@@ -39,8 +38,8 @@ TEST_F(TestSetup, setupResetKineticsPopulatesResetKineticsOnMDEngine)
     _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->timings.set_numberOfStepsByUser(100);
 
-    EXPECT_NO_THROW(setup::setupResetKinetics(*_mdEngine));
-    EXPECT_NO_THROW((void) _mdEngine->getResetKinetics());
+    EXPECT_NO_THROW(setup::setupResetKinetics(*_settings));
+    EXPECT_NO_THROW((void) _settings->resetKinetics);
 }
 
 TEST_F(TestSetup, setupConvertsZeroFrequenciesToNumberOfStepsPlusOne)
@@ -48,7 +47,7 @@ TEST_F(TestSetup, setupConvertsZeroFrequenciesToNumberOfStepsPlusOne)
     _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->timings.set_numberOfStepsByUser(42);
 
-    setup::ResetKineticsSetup setup(*_mdEngine);
+    setup::ResetKineticsSetup setup(*_settings);
     EXPECT_NO_THROW(setup.setup());
 }
 
@@ -56,6 +55,6 @@ TEST_F(TestSetup, setupAcceptsNonZeroFrequencies)
 {
     _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
-    setup::ResetKineticsSetup setup(*_mdEngine);
+    setup::ResetKineticsSetup setup(*_settings);
     EXPECT_NO_THROW(setup.setup());
 }

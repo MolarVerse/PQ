@@ -28,6 +28,7 @@
 #include "exceptions.hpp"
 #include "molecule.hpp"
 #include "moleculeType.hpp"
+#include "physicalData.hpp"
 #include "qmmmMDEngine.hpp"
 #include "simulationBox.hpp"
 #include "throwWithMessage.hpp"
@@ -36,6 +37,9 @@
 class QMMMEnergiesTest : public ::testing::Test
 {
    protected:
+    molsys::SimulationBox      _simulationBox;
+    physicalData::PhysicalData _physicalData;
+
     static void _scaleAndAccumulate(engine::QMMMMDEngine &engine, double smF);
 
     static void _moveEnergies(engine::QMMMMDEngine &engine);
@@ -48,6 +52,10 @@ class QMMMEnergiesTest : public ::testing::Test
     );
 
     static size_t _numberOfConfigurations(size_t nMolecules);
+
+    static physicalData::PhysicalData _getPhysicalData(
+        engine::QMMMMDEngine &engine
+    );
 };
 
 void QMMMEnergiesTest::_scaleAndAccumulate(
@@ -84,50 +92,64 @@ size_t QMMMEnergiesTest::_numberOfConfigurations(size_t nMolecules)
     return engine::QMMMMDEngine::_numberOfSmoothingConfigurations(nMolecules);
 }
 
+physicalData::PhysicalData QMMMEnergiesTest::_getPhysicalData(
+    engine::QMMMMDEngine &engine
+)
+{
+    return *engine._get_physicalData();
+}
+
 TEST_F(QMMMEnergiesTest, exactSmoothingCountsIntraEnergyOnce)
 {
     Settings             settings;
     engine::QMMMMDEngine engine{settings};
-    auto                &data = engine.get_physicalData();
 
-    data.resetEnergies();
-    data.addCoulombEnergy(10.0 * kcal_per_mol);
-    data.addIntraCoulombEnergy(1.0 * kcal_per_mol);
-    data.addNonCoulombEnergy(20.0 * kcal_per_mol);
-    data.addIntraNonCoulombEnergy(2.0 * kcal_per_mol);
-    data.set_qmReferenceEnergy(-4.0 * kcal_per_mol);
+    _physicalData.resetEnergies();
+    _physicalData.addCoulombEnergy(10.0 * kcal_per_mol);
+    _physicalData.addIntraCoulombEnergy(1.0 * kcal_per_mol);
+    _physicalData.addNonCoulombEnergy(20.0 * kcal_per_mol);
+    _physicalData.addIntraNonCoulombEnergy(2.0 * kcal_per_mol);
+    _physicalData.set_qmReferenceEnergy(-4.0 * kcal_per_mol);
 
     ASSERT_DOUBLE_EQ(
-        data.get_coulombEnergy().numerical_value_in(kcal_per_mol),
+        _physicalData.get_coulombEnergy().numerical_value_in(kcal_per_mol),
         11.0
     );
     ASSERT_DOUBLE_EQ(
-        data.get_nonCoulombEnergy().numerical_value_in(kcal_per_mol),
+        _physicalData.get_nonCoulombEnergy().numerical_value_in(kcal_per_mol),
         22.0
+    );
+
+    engine.setPhysicalData(
+        std::make_unique<physicalData::PhysicalData>(_physicalData)
     );
 
     _scaleAndAccumulate(engine, 0.5);
     _scaleAndAccumulate(engine, 0.5);
     _moveEnergies(engine);
 
+    auto physicalData = _getPhysicalData(engine);
+
     EXPECT_DOUBLE_EQ(
-        data.get_coulombEnergy().numerical_value_in(kcal_per_mol),
+        physicalData.get_coulombEnergy().numerical_value_in(kcal_per_mol),
         11.0
     );
     EXPECT_DOUBLE_EQ(
-        data.get_nonCoulombEnergy().numerical_value_in(kcal_per_mol),
+        physicalData.get_nonCoulombEnergy().numerical_value_in(kcal_per_mol),
         22.0
     );
     EXPECT_DOUBLE_EQ(
-        data.get_intraCoulombEnergy().numerical_value_in(kcal_per_mol),
+        physicalData.get_intraCoulombEnergy().numerical_value_in(kcal_per_mol),
         1.0
     );
     EXPECT_DOUBLE_EQ(
-        data.get_intraNonCoulombEnergy().numerical_value_in(kcal_per_mol),
+        physicalData.get_intraNonCoulombEnergy().numerical_value_in(
+            kcal_per_mol
+        ),
         2.0
     );
     EXPECT_DOUBLE_EQ(
-        data.get_qmReferenceEnergy().numerical_value_in(kcal_per_mol),
+        physicalData.get_qmReferenceEnergy().numerical_value_in(kcal_per_mol),
         -4.0
     );
 }
@@ -153,40 +175,46 @@ TEST_F(QMMMEnergiesTest, sumsReferenceEnergiesOfActiveMolecules)
 {
     Settings             settings;
     engine::QMMMMDEngine engine{settings};
-    auto                &simBox = engine.get_simulationBox();
 
     auto water = molsys::MoleculeType{MolType{1}};
     water.setQMReferenceEnergy(-10.0 * kcal_per_mol);
     auto ion = molsys::MoleculeType{MolType{2}};
     ion.setQMReferenceEnergy(3.0 * kcal_per_mol);
-    simBox.addMoleculeType(water);
-    simBox.addMoleculeType(ion);
+    _simulationBox.addMoleculeType(water);
+    _simulationBox.addMoleculeType(ion);
 
     auto inactiveWater = molsys::Molecule{MolType{1}};
     inactiveWater.deactivateMolecule();
 
-    simBox.addMolecule(molsys::Molecule{MolType{1}});
-    simBox.addMolecule(molsys::Molecule{MolType{1}});
-    simBox.addMolecule(inactiveWater);
-    simBox.addMolecule(molsys::Molecule{MolType{2}});
-    simBox.addMolecule(molsys::Molecule{MolType{0}});
+    _simulationBox.addMolecule(molsys::Molecule{MolType{1}});
+    _simulationBox.addMolecule(molsys::Molecule{MolType{1}});
+    _simulationBox.addMolecule(inactiveWater);
+    _simulationBox.addMolecule(molsys::Molecule{MolType{2}});
+    _simulationBox.addMolecule(molsys::Molecule{MolType{0}});
 
-    auto &data = engine.get_physicalData();
-    data.set_qmEnergy(100.0 * kcal_per_mol);
+    _physicalData.set_qmEnergy(100.0 * kcal_per_mol);
 
+    engine.set_simulationBox(
+        std::make_unique<molsys::SimulationBox>(_simulationBox)
+    );
+    engine.setPhysicalData(
+        std::make_unique<physicalData::PhysicalData>(_physicalData)
+    );
     _calculateReference(engine);
+
+    auto physicalData = _getPhysicalData(engine);
 
     // 2 * -10 + 3; inactive and moltype-0 molecules add nothing
     EXPECT_DOUBLE_EQ(
-        data.get_qmEnergy().numerical_value_in(kcal_per_mol),
+        physicalData.get_qmEnergy().numerical_value_in(kcal_per_mol),
         100.0
     );
     EXPECT_DOUBLE_EQ(
-        data.get_qmReferenceEnergy().numerical_value_in(kcal_per_mol),
+        physicalData.get_qmReferenceEnergy().numerical_value_in(kcal_per_mol),
         -17.0
     );
     EXPECT_DOUBLE_EQ(
-        data.getTotalEnergy().numerical_value_in(kcal_per_mol),
+        physicalData.getTotalEnergy().numerical_value_in(kcal_per_mol),
         117.0
     );
 }

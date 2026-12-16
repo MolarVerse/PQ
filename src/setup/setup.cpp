@@ -23,10 +23,13 @@
 #include "setup.hpp"
 
 #include <format>
+#include <memory>
 
+#include "celllist.hpp"
 #include "celllistSetup.hpp"
 #include "constraintsSetup.hpp"
 #include "engine.hpp"
+#include "enums/jobType.hpp"
 #include "forceFieldClass.hpp"
 #include "forceFieldNonCoulomb.hpp"
 #include "forceFieldSettings.hpp"
@@ -41,19 +44,23 @@
 #include "intraNonBondedSetup.hpp"
 #include "logOutput.hpp"
 #include "manostatSetup.hpp"
+#include "mdEngine.hpp"
 #include "moldescriptorReader.hpp"
 #include "nonCoulombPotential.hpp"
 #include "optimizerSetup.hpp"
 #include "outputFilesSetup.hpp"
 #include "parameterFileReader.hpp"
 #include "potentialSetup.hpp"
+#include "qmCapableEngine.hpp"
 #include "qmSetup.hpp"
 #include "randomNumberGeneratorSetup.hpp"
 #include "resetKineticsSetup.hpp"
 #include "restartFileReader.hpp"
 #include "ringPolymerSetup.hpp"
+#include "simulationBox.hpp"
 #include "simulationBoxSetup.hpp"
 #include "stdoutOutput.hpp"
+#include "thermostat.hpp"
 #include "thermostatSetup.hpp"
 #include "topologyReader.hpp"
 #include "velocityVerlet.hpp"
@@ -77,48 +84,53 @@ namespace setup
 
         startSetup();
 
-        setupOutputFiles(engine);
+        const auto& jobType = settings.generalSettings.get_jobType();
 
-        writeEngineSetupInfo(settings.generalSettings.get_jobType());
+        writeEngineSetupInfo(jobType);
 
         // needs to happen before readFiles(): the parameter file reader
         // dynamic_casts the non-Coulomb potential to its concrete type
         // while parsing the NONCOULOMBICS section
-        std::unique_ptr<pot::NonCoulombPotential> nonCoulombPotentialPtr;
-        if (isMMActivated(engine.getSettings().generalSettings.get_jobType()))
-            nonCoulombPotentialPtr = PotentialSetup::makeNonCoulombPotential(
-                engine.getSettings().forceFieldSettings
+        std::unique_ptr<pot::NonCoulombPotential> nonCoulombPotential;
+        if (isMMActivated(jobType))
+            nonCoulombPotential = PotentialSetup::makeNonCoulombPotential(
+                settings.forceFieldSettings
             );
+
+        molsys::SimulationBox simulationBox;
 
         readFiles(
             settings,
-            engine.get_simulationBox(),
+            simulationBox,
             engine.get_constraints(),
             *engine.getForceField(),
-            nonCoulombPotentialPtr.get(),
+            nonCoulombPotential.get(),
             engine.get_intraNonBonded()
         );
 
-        if (nonCoulombPotentialPtr != nullptr)
+        if (nonCoulombPotential != nullptr)
         {
             engine.getPotential()->setNonCoulombPotential(
-                std::move(nonCoulombPotentialPtr)
+                std::move(nonCoulombPotential)
             );
         }
 
-        setupEngine(engine);
+        setupEngine(settings, engine, simulationBox, nonCoulombPotential);
 
         // needs setup of engine before reading guff.dat
         if (input::guffdat::isNeeded(settings))
         {
             input::guffdat::readGuffDat(
                 settings,
-                engine.get_simulationBox(),
-                dynamic_cast<pot::GuffNonCoulomb&>(
-                    engine.getPotential()->getNonCoulombPotential()
-                )
+                simulationBox,
+                dynamic_cast<pot::GuffNonCoulomb&>(*nonCoulombPotential)
             );
         }
+
+        setupOutputFiles(engine);
+        engine.set_simulationBox(
+            std::make_unique<molsys::SimulationBox>(std::move(simulationBox))
+        );
 
         endSetup();
     }
@@ -202,22 +214,95 @@ namespace setup
      *
      * @param engine
      */
-    void setupEngine(engine::Engine& engine)
+    void setupEngine(
+        const Settings&                            settings,
+        engine::Engine&                            engine,
+        molsys::SimulationBox&                     simulationBox,
+        std::unique_ptr<pot::NonCoulombPotential>& nonCoulombPotential
+    )
     {
-        const auto& settings        = engine.getSettings();
         const auto& generalSettings = settings.generalSettings;
+        const auto& jobType         = generalSettings.get_jobType();
 
-        if (isQMActivated(generalSettings.get_jobType()))
-            setupQM(engine);
+        std::unique_ptr<QM::QMRunner> qmRunner;
+        if (isQMActivated(jobType))
+            setupQM(qmRunner, settings);
 
-        if (isMDJobType(generalSettings.get_jobType()))
+        if (isMDJobType(jobType))
         {
+            setupRandomNumberGenerator(settings);
+            setupResetKinetics(settings);
+        }
+
+        physicalData::PhysicalData physicalData;
+        setupSimulationBox(settings, physicalData, simulationBox);
+
+        std::unique_ptr<pot::Potential> potential;
+        molsys::CellList                cellList;
+        setupCellList(settings, potential, cellList, simulationBox);
+        potential->setNonCoulombPotential(std::move(nonCoulombPotential));
+
+        std::unique_ptr<thermostat::Thermostat> thermostat;
+        if (isMDJobType(jobType))
+        {
+            setupThermostat(settings, thermostat);
+
+            setupManostat(engine, settings, simulationBox);
+        }
+
+        if (isMMActivated(jobType))
+        {
+            setupPotential(settings, engine, simulationBox);
+
+            setupIntraNonBonded(engine, settings, simulationBox);
+        }
+
+        if (settings.forceFieldSettings.isActive())
+            setupForceField(engine);
+
+        if (settings.waterModelSettings.isWaterModelSetAndNotNone())
+            setupWaterModel(settings, engine, simulationBox);
+
+        setupConstraints(settings, engine, simulationBox);
+
+        if (isMDJobType(jobType))
+            setupRingPolymer(engine, settings, simulationBox);
+
+        if (isHybridJobType(jobType))
+            setupHybrid(settings, simulationBox);
+
+        if (isOptJobType(jobType))
+            setupOptimizer(engine, settings, simulationBox);
+
+        engine.setPhysicalData(
+            std::make_unique<physicalData::PhysicalData>(physicalData)
+        );
+        if (isQMActivated(jobType))
+        {
+            // TODO: move this to a different place as soon as rework is done
+            auto* qmEngine = dynamic_cast<engine::QMCapableEngine*>(&engine);
+            if (qmEngine == nullptr)
+                throw exc::InputFileException(
+                    "QM engine is not properly initialized for QM job type"
+                );
+
+            qmEngine->setQMRunner(std::move(qmRunner));
+        }
+        if (isMDJobType(jobType))
+        {
+            auto* mdEngine = dynamic_cast<engine::MDEngine*>(&engine);
+            if (mdEngine == nullptr)
+                throw exc::InputFileException(
+                    "MD engine is not properly initialized for MD job type"
+                );
+
             switch (generalSettings.get_integrator())
             {
                 case IntegratorType::VELOCITY_VERLET:
                 {
-                    auto& mdEngine = dynamic_cast<engine::MDEngine&>(engine);
-                    mdEngine.makeIntegrator(integrator::VelocityVerlet());
+                    mdEngine->setIntegrator(
+                        std::make_unique<integrator::VelocityVerlet>()
+                    );
                     break;
                 }
                 case IntegratorType::NONE:
@@ -229,44 +314,8 @@ namespace setup
                     );
                 }
             }
-            setupRandomNumberGenerator(engine);
-            setupResetKinetics(engine);
+            mdEngine->setThermostat(std::move(thermostat));
         }
-
-        setupSimulationBox(engine);
-
-        setupCellList(engine);
-
-        if (isMDJobType(engine.getSettings().generalSettings.get_jobType()))
-        {
-            setupThermostat(engine);
-
-            setupManostat(engine);
-        }
-
-        if (isMMActivated(engine.getSettings().generalSettings.get_jobType()))
-        {
-            setupPotential(engine);
-
-            setupIntraNonBonded(engine);
-        }
-
-        if (settings.forceFieldSettings.isActive())
-            setupForceField(engine);
-
-        if (settings.waterModelSettings.isWaterModelSetAndNotNone())
-            setupWaterModel(engine);
-
-        setupConstraints(engine);
-
-        if (isMDJobType(engine.getSettings().generalSettings.get_jobType()))
-            setupRingPolymer(engine);
-
-        if (isHybridJobType(engine.getSettings().generalSettings.get_jobType()))
-            setupHybrid(engine);
-
-        if (isOptJobType(engine.getSettings().generalSettings.get_jobType()))
-            setupOptimizer(engine);
 
         out::LogOutput::get().flushQueuedWarnings();
     }

@@ -254,10 +254,10 @@ TEST_F(TestIntraNonBonded, calculate)
     intraNonBonded.setCoulombPotential(
         std::make_shared<pot::CoulombShiftedPotential>(coulombPotential)
     );
-    intraNonBonded.setNonCoulombPotential(
-        std::make_shared<pot::ForceFieldNonCoulomb>(*_nonCoulombPotential)
-    );
-    EXPECT_NO_THROW(
-        intraNonBonded.calculate(simulationBox, physicalData, potentialSettings)
-    );
+    EXPECT_NO_THROW(intraNonBonded.calculate(
+        simulationBox,
+        physicalData,
+        potentialSettings,
+        *_nonCoulombPotential
+    ));
 }
