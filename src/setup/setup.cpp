@@ -108,13 +108,6 @@ namespace setup
             engine.get_intraNonBonded()
         );
 
-        if (nonCoulombPotential != nullptr)
-        {
-            engine.getPotential()->setNonCoulombPotential(
-                std::move(nonCoulombPotential)
-            );
-        }
-
         setupEngine(settings, engine, simulationBox, nonCoulombPotential);
 
         // needs setup of engine before reading guff.dat
@@ -131,6 +124,12 @@ namespace setup
         engine.set_simulationBox(
             std::make_unique<molsys::SimulationBox>(std::move(simulationBox))
         );
+        if (nonCoulombPotential != nullptr)
+        {
+            engine.getPotential()->setNonCoulombPotential(
+                std::move(nonCoulombPotential)
+            );
+        }
 
         endSetup();
     }
