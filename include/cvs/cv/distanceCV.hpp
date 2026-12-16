@@ -46,7 +46,7 @@ namespace cv
        public:
         static constexpr std::size_t nAtoms = 2;
 
-        DistanceCV(molsys::Atom *atom1, molsys::Atom *atom2, CVLabel label);
+        using CollectiveVariable<Pos>::CollectiveVariable;
 
         [[nodiscard]]
         Pos calculate(
@@ -62,6 +62,10 @@ namespace cv
         Pos difference(const Pos &valueA, const Pos &valueB) const override;
 
         [[nodiscard]] std::string describe() const override;
+
+       private:
+        [[nodiscard]]
+        Pos3D _calculate(const molsys::SimulationBox &simulationBox) const;
     };
 
 }   // namespace cv

@@ -3,12 +3,13 @@ add_library(cvs
     cv/distanceCV.cpp
     cv/angleCV.cpp
     cv/dihedralCV.cpp
+    cv/cvUtils.cpp
+    cv/gyrationRadiusCV.cpp
+    cv/cvSpec.cpp
     
     bias/harmonicBias.cpp
     bias/biasFactory.cpp
-    cv/cvUtils.cpp
     bias/biasSpec.cpp
-    cv/cvSpec.cpp
     bias/biasManager.cpp
 )
 

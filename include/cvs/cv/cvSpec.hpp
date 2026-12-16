@@ -27,6 +27,7 @@
 #include <optional>
 #include <vector>
 
+#include "cvSettings.hpp"
 #include "enums/cv.hpp"
 #include "strongTypes.hpp"
 
@@ -43,6 +44,7 @@ namespace cv
         CVLabel                label;
         CVType                 type;
         std::vector<AtomIndex> atomIndices;
+        CVSettings             settings = std::monostate{};
     };
 
     /**

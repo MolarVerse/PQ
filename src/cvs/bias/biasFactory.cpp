@@ -22,7 +22,6 @@
 
 #include "cvs/bias/biasFactory.hpp"
 
-#include <cstddef>
 #include <format>
 #include <memory>
 #include <mstd/types/ref.hpp>
@@ -35,6 +34,7 @@
 #include "cvs/cv/angleCV.hpp"
 #include "cvs/cv/dihedralCV.hpp"
 #include "cvs/cv/distanceCV.hpp"
+#include "cvs/cv/gyrationRadiusCV.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
 #include "simulationBox.hpp"
@@ -83,13 +83,18 @@ namespace cv
         }
 
         /**
-         * @brief construct a CV of concrete type CV from resolved atoms
+         * @brief check that the number of atoms matches the expected count for
+         * CV
          *
-         * @details CV::nAtoms is the number of constructor arguments, one
-         * Atom* each
+         * @tparam CV The type of the collective variable
+         * @param spec The specification of the collective variable
+         * @param atoms The resolved atoms
+         *
+         * @throws exc::UserInputException if the number of atoms does not match
+         * CV::nAtoms
          */
         template <typename CV>
-        std::unique_ptr<CV> makeCVOf(
+        void checkAtomCount(
             const CVSpec                      &spec,
             const std::vector<molsys::Atom *> &atoms
         )
@@ -105,11 +110,25 @@ namespace cv
                     )
                 );
             }
+        }
 
-            return [&]<std::size_t... I>(std::index_sequence<I...>)
-            {
-                return std::make_unique<CV>(atoms[I]..., spec.label);
-            }(std::make_index_sequence<CV::nAtoms>{});
+        /**
+         * @brief construct a CV of concrete type CV from resolved atoms
+         *
+         * @details CV::nAtoms is the number of constructor arguments, one
+         * Atom* each
+         */
+        template <typename CV>
+        std::unique_ptr<CV> makeCVOf(
+            const CVSpec                      &spec,
+            const std::vector<molsys::Atom *> &atoms
+        )
+        {
+            // check if CV has nAtoms member and validate the atom count
+            if constexpr (requires { CV::nAtoms; })
+                checkAtomCount<CV>(spec, atoms);
+
+            return std::make_unique<CV>(atoms, spec.label, spec.settings);
         }
 
     }   // namespace
@@ -136,6 +155,8 @@ namespace cv
                 return CVPtr<Angle>(makeCVOf<AngleCV>(spec, atoms));
             case CVType::Dihedral:
                 return CVPtr<Angle>(makeCVOf<DihedralCV>(spec, atoms));
+            case CVType::GyrationRadius:
+                return CVPtr<Distance>(makeCVOf<GyrationRadiusCV>(spec, atoms));
         }
 
         std::unreachable();

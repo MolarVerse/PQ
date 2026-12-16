@@ -30,19 +30,21 @@
 namespace cv
 {
     /**
-     * @brief Construct a new Distance CV:: Distance CV object
+     * @brief calculate the minimum-image displacement vector between the two
+     * atoms
      *
-     * @param atom1
-     * @param atom2
-     * @param label the label identifying this collective variable
+     * @param simulationBox
+     * @return Pos3D
      */
-    DistanceCV::DistanceCV(
-        molsys::Atom *atom1,
-        molsys::Atom *atom2,
-        CVLabel       label
-    )
-        : CollectiveVariable({atom1, atom2}, std::move(label))
+    Pos3D DistanceCV::_calculate(
+        const molsys::SimulationBox &simulationBox
+    ) const
     {
+        auto dPosition =
+            get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
+        simulationBox.applyPBC(dPosition);
+
+        return dPosition;
     }
 
     /**
@@ -53,11 +55,7 @@ namespace cv
      */
     Pos DistanceCV::calculate(const molsys::SimulationBox &simulationBox) const
     {
-        auto dPosition =
-            get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
-        simulationBox.applyPBC(dPosition);
-
-        return norm(dPosition);
+        return norm(_calculate(simulationBox));
     }
 
     /**
@@ -73,9 +71,7 @@ namespace cv
         const Force                 &dEdCV
     ) const
     {
-        auto dPosition =
-            get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
-        simulationBox.applyPBC(dPosition);
+        auto dPosition = _calculate(simulationBox);
 
         const auto distance = norm(dPosition);
 

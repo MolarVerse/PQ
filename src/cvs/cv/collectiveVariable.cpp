@@ -33,10 +33,13 @@ namespace cv
      */
     template <typename Q>
     CollectiveVariable<Q>::CollectiveVariable(
-        std::vector<molsys::Atom *> atoms,
-        CVLabel                     label
+        std::vector<molsys::Atom*> atoms,
+        CVLabel                    label,
+        const CVSettings&          settings
     )
-        : _atoms(std::move(atoms)), _label(std::move(label))
+        : _atoms(std::move(atoms)),
+          _label(std::move(label)),
+          _settings(settings)
     {
     }
 

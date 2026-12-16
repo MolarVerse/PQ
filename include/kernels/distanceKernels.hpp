@@ -28,6 +28,7 @@
 namespace molsys
 {
     class SimulationBox;   // forward declaration
+    class Atom;            // forward declaration
 }   // namespace molsys
 
 namespace kernel
@@ -55,6 +56,18 @@ namespace kernel
         const Pos3D &,
         const Pos3D &,
         const molsys::SimulationBox &
+    );
+
+    [[nodiscard]]
+    Pos3D calcGeometricalCenter(
+        const std::vector<molsys::Atom *> &atoms,
+        const molsys::SimulationBox       &simulationBox
+    );
+
+    [[nodiscard]]
+    Pos3D calcCenterOfMass(
+        const std::vector<molsys::Atom *> &atoms,
+        const molsys::SimulationBox       &simulationBox
     );
 
 }   // namespace kernel
