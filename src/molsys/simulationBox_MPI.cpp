@@ -40,7 +40,7 @@ namespace molsys
         std::vector<Charge> partialCharges;
 
         auto addPartialCharges = [&partialCharges](auto &atom)
-        { partialCharges.push_back(atom->getPartialCharge()); };
+        { partialCharges.push_back(atom->get_partialCharge()); };
 
         std::ranges::for_each(_atoms, addPartialCharges);
 
