@@ -31,7 +31,6 @@
 #include "molecule.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
-#include "units/unit_types.hpp"
 #include "units/units.hpp"
 
 /**

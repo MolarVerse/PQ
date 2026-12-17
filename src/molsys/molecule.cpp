@@ -567,19 +567,4 @@ namespace molsys
         );
     }
 
-    /**
-     * @brief checks if all molecules in the vector are inactive
-     *
-     * @param molecules
-     * @return true if all molecules are inactive
-     * @return false otherwise
-     */
-    bool allInactive(const std::vector<Molecule *> &molecules)
-    {
-        return std::ranges::all_of(
-            molecules,
-            [](const auto *molecule) { return !molecule->get_isActive(); }
-        );
-    }
-
 }   // namespace molsys

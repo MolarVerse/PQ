@@ -379,7 +379,7 @@ namespace molsys
     {
         _atomIndexOffsets.clear();
         _atomIndexOffsets.reserve(_molecules.size() + 1);
-        _atomIndexOffsets.push_back(GlobalAtomIndex{0});
+        _atomIndexOffsets.emplace_back(size_t{0});
 
         for (const auto& molecule : _molecules)
         {

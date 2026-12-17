@@ -23,6 +23,7 @@
 #ifndef MOLSYS__MOLECULE_HPP
 #define MOLSYS__MOLECULE_HPP
 
+#include <algorithm>
 #include <cstddef>
 #include <memory>
 #include <mstd/utils/members.hpp>
@@ -196,7 +197,30 @@ namespace molsys
         GETTER_INDEX(_atoms, MolecularAtomIndex);
     };
 
-    bool allInactive(const std::vector<Molecule *> &molecules);
+    /**
+     * @brief checks if all molecules in the vector are inactive
+     *
+     * @details defined in the header so that the force fields, which call it
+     * for every bond, angle and dihedral, can inline it
+     *
+     * @param molecules
+     * @return true if all molecules are inactive
+     * @return false otherwise
+     */
+    [[nodiscard]] inline bool allInactive(
+        const std::vector<Molecule *> &molecules
+    )
+    {
+        // nearly every molecule is active: answer from the first one, as the
+        // inline checks of the force fields did, before looping
+        if (molecules.front()->get_isActive())
+            return false;
+
+        return std::ranges::all_of(
+            molecules,
+            [](const auto *molecule) { return !molecule->get_isActive(); }
+        );
+    }
 
 }   // namespace molsys
 
