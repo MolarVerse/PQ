@@ -117,6 +117,8 @@ namespace molsys
         void calculateCenterOfMassMolecules();
         void calculateDensity();
 
+        void unwrapActiveMolecules();
+
         void updateOldPositions();
         void updateOldVelocities();
         void updateOldForces();

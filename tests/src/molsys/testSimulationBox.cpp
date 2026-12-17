@@ -944,3 +944,80 @@ TEST_F(TestSimulationBox, removeNetForceTouchesOnlyQMAtoms)
         1e-10
     );
 }
+
+TEST_F(TestSimulationBox, unwrapActiveMoleculesGathersWholeMolecules)
+{
+    molsys::SimulationBox simBox;
+    simBox.setBox(
+        molsys::OrthorhombicBox{
+            {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+        },
+        false
+    );
+
+    auto addMolecule = [&simBox](const std::vector<double> &xPositions)
+    {
+        molsys::Molecule molecule;
+        for (const auto xPosition : xPositions)
+        {
+            const auto atom = std::make_shared<molsys::Atom>();
+            atom->setPosition(linalg::Vec3D{xPosition, 1.0, -2.0} * angstrom);
+            molecule.addAtom(atom);
+            simBox.addAtom(atom);
+        }
+        simBox.addMolecule(molecule);
+    };
+
+    // split molecule, a one-atom molecule across the edge, an MM molecule
+    addMolecule({4.8, -4.6});
+    addMolecule({-4.0});
+    addMolecule({-4.9});
+    simBox.getMolecule(2).deactivateMolecule();
+
+    simBox.unwrapActiveMolecules();
+
+    const auto expected = std::vector<double>{4.8, 5.4, 6.0, -4.9};
+    for (std::size_t index = 0; index < expected.size(); ++index)
+    {
+        EXPECT_VECTOR_NEAR(
+            simBox.getAtom(index).getPosition().numerical_value_in(angstrom),
+            linalg::Vec3D({expected.at(index), 1.0, -2.0}),
+            1e-12
+        );
+    }
+}
+
+TEST_F(TestSimulationBox, unwrapActiveMoleculesKeepsWholeMoleculesExactly)
+{
+    molsys::SimulationBox simBox;
+    simBox.setBox(
+        molsys::OrthorhombicBox{
+            {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+        },
+        false
+    );
+
+    molsys::Molecule molecule;
+    const auto       positions = std::vector<linalg::Vec3D>{
+        {0.1, 0.2, 0.3},
+        {0.7, -1.1, 0.4}
+    };
+    for (const auto &position : positions)
+    {
+        const auto atom = std::make_shared<molsys::Atom>();
+        atom->setPosition(position * angstrom);
+        molecule.addAtom(atom);
+        simBox.addAtom(atom);
+    }
+    simBox.addMolecule(molecule);
+
+    simBox.unwrapActiveMolecules();
+
+    for (std::size_t index = 0; index < positions.size(); ++index)
+    {
+        EXPECT_EQ(
+            simBox.getAtom(index).getPosition(),
+            positions.at(index) * angstrom
+        );
+    }
+}

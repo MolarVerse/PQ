@@ -2,6 +2,11 @@ add_executable(testQMRunner
     testQMRunner.cpp
 )
 
+target_include_directories(testQMRunner
+    PRIVATE
+    ${PROJECT_SOURCE_DIR}/tests/include/macros
+)
+
 target_link_libraries(testQMRunner
     PRIVATE
     QM
