@@ -309,8 +309,9 @@ Asynchronous Output
 
     async_output = {bool} -> true
 
-MD runs write the trajectory, velocity, force, charge and restart files on a
-separate thread, so the simulation does not wait for them. If PQ crashes, the
+MD runs write the trajectory, velocity, force, charge and restart files (or,
+with :ref:`trajformatkey`, the extxyz, H5MD, ASE or Zarr file and the restart
+file) on a separate thread, so the simulation does not wait for them. If PQ crashes, the
 last one or two frames may be missing from these files. Set ``async_output``
 to false to write them before the next step instead. PQ also writes them
 directly if there is not enough free memory to hold the queued frames.
