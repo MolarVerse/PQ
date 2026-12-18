@@ -64,19 +64,19 @@ physicalData::PhysicalData TestIntraNonBondedMap::_calculatePair(
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
 
-    atom1->setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    atom2->setPosition(linalg::Vec3D{0.0, 0.0, 11.0} * angstrom);
-    atom1->setForce(Force3D::zero());
-    atom2->setForce(Force3D::zero());
-    atom1->setInternalGlobalVDWType(VdwType{0});
-    atom2->setInternalGlobalVDWType(VdwType{1});
-    atom1->setAtomType(AtomType{0});
-    atom2->setAtomType(AtomType{1});
-    atom1->setPartialCharge(0.5 * elementary_charge);
-    atom2->setPartialCharge(-0.5 * elementary_charge);
+    atom1->set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom2->set_position(linalg::Vec3D{0.0, 0.0, 11.0} * angstrom);
+    atom1->set_force(Force3D::zero());
+    atom2->set_force(Force3D::zero());
+    atom1->set_internalGlobalVDWType(VdwType{0});
+    atom2->set_internalGlobalVDWType(VdwType{1});
+    atom1->set_atomType(AtomType{0});
+    atom2->set_atomType(AtomType{1});
+    atom1->set_partialCharge(0.5 * elementary_charge);
+    atom2->set_partialCharge(-0.5 * elementary_charge);
 
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
 
     PotentialSettings potentialSettings;
     potentialSettings.set_scale14CoulombByUser(0.75);
@@ -133,19 +133,19 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
     auto atom1 = std::make_shared<molsys::Atom>();
     auto atom2 = std::make_shared<molsys::Atom>();
 
-    atom1->setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    atom2->setPosition(linalg::Vec3D{0.0, 0.0, 11.0} * angstrom);
-    atom1->setForce(Force3D::zero());
-    atom2->setForce(Force3D::zero());
-    atom1->setInternalGlobalVDWType(VdwType{0});
-    atom2->setInternalGlobalVDWType(VdwType{1});
-    atom1->setAtomType(AtomType{0});
-    atom2->setAtomType(AtomType{1});
-    atom1->setPartialCharge(0.5 * elementary_charge);
-    atom2->setPartialCharge(-0.5 * elementary_charge);
+    atom1->set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom2->set_position(linalg::Vec3D{0.0, 0.0, 11.0} * angstrom);
+    atom1->set_force(Force3D::zero());
+    atom2->set_force(Force3D::zero());
+    atom1->set_internalGlobalVDWType(VdwType{0});
+    atom2->set_internalGlobalVDWType(VdwType{1});
+    atom1->set_atomType(AtomType{0});
+    atom2->set_atomType(AtomType{1});
+    atom1->set_partialCharge(0.5 * elementary_charge);
+    atom2->set_partialCharge(-0.5 * elementary_charge);
 
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
 
     PotentialSettings potentialSettings;
     potentialSettings.set_scale14CoulombByUser(0.75);
@@ -153,7 +153,7 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
 
     auto intraNonBondedType = intraNonBonded::IntraNonBondedContainer(
         MolType{0},
-        {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+        {{{.atomIndex = MolecularAtomIndex{1}, .isScaled14 = true}}}
     );
     auto intraNonBondedMap =
         intraNonBonded::IntraNonBondedMap(&molecule, &intraNonBondedType);
@@ -188,7 +188,7 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
 
     const auto [coulombEnergy, nonCoulombEnergy] =
         intraNonBondedMap.calculateSingleInteraction(
-            AtomIndex{0},
+            MolecularAtomIndex{0},
             intraNonBondedType.getPartners()[0][0],
             simulationBox.getBoxDimensions(),
             &coulombPotential,
@@ -207,84 +207,84 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         34.185768993269036 * 0.75,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -34.185768993269036 * 0.75,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomShiftForce(AtomIndex{0})[0].numerical_value_in(
+        molecule.getAtomShiftForce(MolecularAtomIndex{0})[0].numerical_value_in(
             kcal_per_mol
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomShiftForce(AtomIndex{0})[1].numerical_value_in(
+        molecule.getAtomShiftForce(MolecularAtomIndex{0})[1].numerical_value_in(
             kcal_per_mol
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomShiftForce(AtomIndex{0})[2].numerical_value_in(
+        molecule.getAtomShiftForce(MolecularAtomIndex{0})[2].numerical_value_in(
             kcal_per_mol
         ),
         341.85768993269039 * 0.75,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomShiftForce(AtomIndex{1})[0].numerical_value_in(
+        molecule.getAtomShiftForce(MolecularAtomIndex{1})[0].numerical_value_in(
             kcal_per_mol
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomShiftForce(AtomIndex{1})[1].numerical_value_in(
+        molecule.getAtomShiftForce(MolecularAtomIndex{1})[1].numerical_value_in(
             kcal_per_mol
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomShiftForce(AtomIndex{1})[2].numerical_value_in(
+        molecule.getAtomShiftForce(MolecularAtomIndex{1})[2].numerical_value_in(
             kcal_per_mol
         ),
         0.0,
@@ -292,8 +292,10 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
     );
 
     molecule.setAtomForcesToZero();
-    molecule.getAtom(AtomIndex{0}).setShiftForce(ShiftForce3D::zero());
-    molecule.getAtom(AtomIndex{1}).setShiftForce(ShiftForce3D::zero());
+    molecule.get_atoms(MolecularAtomIndex{0})
+        ->set_shiftForce(ShiftForce3D::zero());
+    molecule.get_atoms(MolecularAtomIndex{1})
+        ->set_shiftForce(ShiftForce3D::zero());
     physicalData.reset();
 
     intraNonBondedMap.calculate(
@@ -327,84 +329,84 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         34.185768993269036 * 0.75,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[0].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[1].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[1].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -34.185768993269036 * 0.75,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomShiftForce(AtomIndex{0})[0].numerical_value_in(
+        molecule.getAtomShiftForce(MolecularAtomIndex{0})[0].numerical_value_in(
             kcal_per_mol
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomShiftForce(AtomIndex{0})[1].numerical_value_in(
+        molecule.getAtomShiftForce(MolecularAtomIndex{0})[1].numerical_value_in(
             kcal_per_mol
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomShiftForce(AtomIndex{0})[2].numerical_value_in(
+        molecule.getAtomShiftForce(MolecularAtomIndex{0})[2].numerical_value_in(
             kcal_per_mol
         ),
         341.85768993269039 * 0.75,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomShiftForce(AtomIndex{1})[0].numerical_value_in(
+        molecule.getAtomShiftForce(MolecularAtomIndex{1})[0].numerical_value_in(
             kcal_per_mol
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomShiftForce(AtomIndex{1})[1].numerical_value_in(
+        molecule.getAtomShiftForce(MolecularAtomIndex{1})[1].numerical_value_in(
             kcal_per_mol
         ),
         0.0,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomShiftForce(AtomIndex{1})[2].numerical_value_in(
+        molecule.getAtomShiftForce(MolecularAtomIndex{1})[2].numerical_value_in(
             kcal_per_mol
         ),
         0.0,
@@ -417,7 +419,7 @@ TEST_F(TestIntraNonBondedMap, scaledPartnerAtomOne)
     auto molecule  = molsys::Molecule{MolType{0}};
     auto container = intraNonBonded::IntraNonBondedContainer(
         MolType{0},
-        {{}, {{.atomIndex = AtomIndex{0}, .isScaled14 = true}}}
+        {{}, {{.atomIndex = MolecularAtomIndex{0}, .isScaled14 = true}}}
     );
 
     const auto physicalData = _calculatePair(molecule, container);
@@ -435,14 +437,14 @@ TEST_F(TestIntraNonBondedMap, scaledPartnerAtomOne)
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         34.185768993269036 * 0.75,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -34.185768993269036 * 0.75,
@@ -455,7 +457,7 @@ TEST_F(TestIntraNonBondedMap, unscaledPartner)
     auto molecule  = molsys::Molecule{MolType{0}};
     auto container = intraNonBonded::IntraNonBondedContainer(
         MolType{0},
-        {{}, {{.atomIndex = AtomIndex{0}, .isScaled14 = false}}}
+        {{}, {{.atomIndex = MolecularAtomIndex{0}, .isScaled14 = false}}}
     );
 
     const auto physicalData = _calculatePair(molecule, container);
@@ -473,14 +475,14 @@ TEST_F(TestIntraNonBondedMap, unscaledPartner)
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{0})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         34.185768993269036,
         1e-6
     );
     EXPECT_NEAR(
-        molecule.getAtomForce(AtomIndex{1})[2].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{1})[2].numerical_value_in(
             kcal_per_mol / angstrom
         ),
         -34.185768993269036,

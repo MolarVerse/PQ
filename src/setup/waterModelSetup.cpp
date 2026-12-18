@@ -91,7 +91,7 @@ namespace setup
      */
     void WaterModelSetup::setup()
     {
-        const auto waterType = _engine.get_simulationBox().getWaterType();
+        const auto waterType = _engine.get_simulationBox().get_waterType();
 
         if (!waterType.has_value())
         {
@@ -105,7 +105,7 @@ namespace setup
             _engine.get_simulationBox().findMoleculeType(waterType.value());
 
         // water atoms have to be in this order for calculation
-        if (water.getAtomNames() != std::vector<std::string>{"O", "H", "H"})
+        if (water.get_atomNames() != std::vector<std::string>{"O", "H", "H"})
         {
             throw exc::MolDescriptorException(
                 "Water molecule type must have exactly 3 atoms in the "
@@ -271,7 +271,7 @@ namespace setup
         );
         const auto checkCharge = [&modelName](
                                      const molsys::Molecule &water,
-                                     AtomIndex               atomIndex,
+                                     MolecularAtomIndex      atomIndex,
                                      const Charge           &expected,
                                      const std::string      &atomName
                                  )
@@ -298,9 +298,19 @@ namespace setup
 
         for (const auto &water : waterMolecules)
         {
-            checkCharge(water, AtomIndex{0}, state.oxygenCharge, "O");
-            checkCharge(water, AtomIndex{1}, state.hydrogenCharge, "H1");
-            checkCharge(water, AtomIndex{2}, state.hydrogenCharge, "H2");
+            checkCharge(water, MolecularAtomIndex{0}, state.oxygenCharge, "O");
+            checkCharge(
+                water,
+                MolecularAtomIndex{1},
+                state.hydrogenCharge,
+                "H1"
+            );
+            checkCharge(
+                water,
+                MolecularAtomIndex{2},
+                state.hydrogenCharge,
+                "H2"
+            );
         };
     }
 
@@ -317,11 +327,11 @@ namespace setup
         const RigidWaterGeometry &geometry
     )
     {
-        const auto      dOH = geometry.dOH;
-        const auto      dHH = geometry.dHH;
-        const AtomIndex OIndex{0};
-        const AtomIndex H1Index{1};
-        const AtomIndex H2Index{2};
+        const auto               dOH = geometry.dOH;
+        const auto               dHH = geometry.dHH;
+        const MolecularAtomIndex OIndex{0};
+        const MolecularAtomIndex H1Index{1};
+        const MolecularAtomIndex H2Index{2};
 
         auto &constraints = _engine.get_constraints();
 

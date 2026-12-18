@@ -61,8 +61,8 @@ inline void TestParameterFileSection::SetUp()
     //       and works therefore for all derived classes
     _engine = std::make_unique<engine::MMMDEngine>(_settings);
 
-    _engine->get_simulationBox().addMolecule(molecule1);
-    _engine->get_simulationBox().addMolecule(molecule2);
+    _engine->get_simulationBox().add_molecules(molecule1);
+    _engine->get_simulationBox().add_molecules(molecule2);
 
     _engine->getPotential()->makeNonCoulombPotential(
         pot::ForceFieldNonCoulomb()

@@ -35,6 +35,7 @@
 #include "moleculeType.hpp"
 #include "orthorhombicBox.hpp"
 #include "qmSettings.hpp"
+#include "strongTypes.hpp"
 #include "testSetup.hpp"
 #include "throwWithMessage.hpp"
 #include "units/units.hpp"
@@ -44,17 +45,17 @@ namespace
     void addSingleAtomMolecule(engine::Engine &engine, MolType molType)
     {
         auto atom = std::make_shared<molsys::Atom>();
-        atom->setPosition(
+        atom->set_position(
             linalg::Vec3D{static_cast<double>(molType.get()), 0.0, 0.0} *
             angstrom
         );
 
         molsys::Molecule molecule;
-        molecule.setMoltype(molType);
-        molecule.addAtom(atom);
+        molecule.set_moltype(molType);
+        molecule.add_atoms(atom);
 
-        engine.get_simulationBox().addAtom(atom);
-        engine.get_simulationBox().addMolecule(molecule);
+        engine.get_simulationBox().add_atoms(atom);
+        engine.get_simulationBox().add_molecules(molecule);
     }
 
     void configureValidHybridSettings(
@@ -113,7 +114,7 @@ TEST_F(TestSetup, setupHybridConfiguresDefaultCenter)
     EXPECT_NO_THROW(setup::setupHybrid(*_engine));
     EXPECT_EQ(
         _settings->hybridSettings.get_innerRegionCenter(),
-        std::vector<size_t>{0}
+        std::vector<GlobalAtomIndex>{GlobalAtomIndex{0}}
     );
 }
 
@@ -121,7 +122,9 @@ TEST_F(TestSetup, setupHybridConfiguresExplicitLists)
 {
     configureValidHybridSettings(*_settings, *_engine);
     _settings->qmSettings.set_qmMethodByUser(QMMethod::TURBOMOLE);
-    _settings->hybridSettings.set_innerRegionCenterByUser({0, 1});
+    _settings->hybridSettings.set_innerRegionCenterByUser(
+        {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+    );
     _settings->hybridSettings.set_forcedCoreListByUser({0});
     _settings->hybridSettings.set_forcedLayerListByUser({1});
     _settings->hybridSettings.set_forcedOuterListByUser({2});
@@ -131,9 +134,15 @@ TEST_F(TestSetup, setupHybridConfiguresExplicitLists)
     addSingleAtomMolecule(*_engine, MolType{3});
 
     EXPECT_NO_THROW(setup::HybridSetup{*_engine}.setup());
-    EXPECT_TRUE(_engine->get_simulationBox().getMolecule(0).isForcedCore());
-    EXPECT_TRUE(_engine->get_simulationBox().getMolecule(1).isForcedLayer());
-    EXPECT_TRUE(_engine->get_simulationBox().getMolecule(2).isForcedOuter());
+    EXPECT_TRUE(_engine->get_simulationBox()
+                    .get_molecules(MoleculeIndex{0})
+                    .get_isForcedCore());
+    EXPECT_TRUE(_engine->get_simulationBox()
+                    .get_molecules(MoleculeIndex{1})
+                    .get_isForcedLayer());
+    EXPECT_TRUE(_engine->get_simulationBox()
+                    .get_molecules(MoleculeIndex{2})
+                    .get_isForcedOuter());
 }
 
 TEST_F(TestSetup, hybridSetupRejectsUnsupportedQmMethods)
@@ -231,7 +240,7 @@ TEST_F(TestSetup, hybridSetupValidatesZoneRadii)
 
 TEST_F(TestSetup, hybridSetupRejectsMmChargesForMoltypeZero)
 {
-    _engine->get_simulationBox().addMoleculeType(
+    _engine->get_simulationBox().add_moleculeTypes(
         molsys::MoleculeType(MolType{0})
     );
     _settings->hybridSettings.set_useQMChargesByUser(false);
@@ -253,14 +262,14 @@ TEST_F(TestSetup, hybridSetupRejectsMmChargesForMoltypeZero)
 TEST_F(TestSetup, hybridSetupRejectsMoltypeZeroWithReferenceEnergies)
 {
     auto &simBox = _engine->get_simulationBox();
-    simBox.addMoleculeType(molsys::MoleculeType(MolType{0}));
+    simBox.add_moleculeTypes(molsys::MoleculeType(MolType{0}));
     setup::HybridSetup setup{*_engine};
 
     EXPECT_NO_THROW(setup.validateQMReferenceEnergies());
 
     auto water = molsys::MoleculeType(MolType{1});
     water.setQMReferenceEnergy(-10.0 * kcal_per_mol);
-    simBox.addMoleculeType(water);
+    simBox.add_moleculeTypes(water);
 
     EXPECT_THROW_MSG(
         setup.validateQMReferenceEnergies(),

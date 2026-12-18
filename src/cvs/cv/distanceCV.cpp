@@ -54,7 +54,7 @@ namespace cv
     Pos DistanceCV::calculate(const molsys::SimulationBox &simulationBox) const
     {
         auto dPosition =
-            get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
+            get_atoms()[0]->get_position() - get_atoms()[1]->get_position();
         simulationBox.applyPBC(dPosition);
 
         return norm(dPosition);
@@ -74,7 +74,7 @@ namespace cv
     ) const
     {
         auto dPosition =
-            get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
+            get_atoms()[0]->get_position() - get_atoms()[1]->get_position();
         simulationBox.applyPBC(dPosition);
 
         const auto distance = norm(dPosition);
@@ -82,8 +82,8 @@ namespace cv
         // force = -dE/dR = -dEdCV * dCV/dR
         const auto forceOnAtom1 = -dEdCV / distance * dPosition;
 
-        get_atoms()[0]->addForce(forceOnAtom1);
-        get_atoms()[1]->addForce(-forceOnAtom1);
+        get_atoms()[0]->add_force(forceOnAtom1);
+        get_atoms()[1]->add_force(-forceOnAtom1);
     }
 
     /**
@@ -108,8 +108,8 @@ namespace cv
         return std::format(
             R"({}, distance CV between atom "{}" and atom "{}")",
             get_label().get(),
-            get_atoms()[0]->getName(),
-            get_atoms()[1]->getName()
+            get_atoms()[0]->get_name(),
+            get_atoms()[1]->get_name()
         );
     }
 }   // namespace cv

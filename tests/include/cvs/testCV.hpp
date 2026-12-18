@@ -124,19 +124,19 @@ inline molsys::Atom *TestCV::_addAtom(
 )
 {
     auto atom = std::make_shared<molsys::Atom>();
-    atom->setName(name);
-    atom->setPosition(
+    atom->set_name(name);
+    atom->set_position(
         linalg::Vec3D{position[0], position[1], position[2]} * angstrom
     );
-    atom->setForce(Force3D::zero());
-    _simulationBox.addAtom(atom);
+    atom->set_force(Force3D::zero());
+    _simulationBox.add_atoms(atom);
 
     return atom.get();
 }
 
 inline molsys::Atom *TestCV::_addAtom(const std::array<double, 3> &position)
 {
-    const auto number = _simulationBox.getAtoms().size() + 1;
+    const auto number = _simulationBox.get_atoms().size() + 1;
 
     return _addAtom("A" + std::to_string(number), position);
 }
@@ -146,7 +146,7 @@ inline void TestCV::_setPosition(
     const std::array<double, 3> &position
 )
 {
-    atom->setPosition(
+    atom->set_position(
         linalg::Vec3D{position[0], position[1], position[2]} * angstrom
     );
 }
@@ -155,13 +155,13 @@ inline void TestCV::_resetForces(const std::vector<molsys::Atom *> &atoms)
 {
     for (auto *atom : atoms)
     {
-        atom->setForce(Force3D::zero());
+        atom->set_force(Force3D::zero());
     }
 }
 
 inline double TestCV::_force(const molsys::Atom *atom, std::size_t axis)
 {
-    return atom->getForce()[axis].numerical_value_in(kcal_per_mol / angstrom);
+    return atom->get_force()[axis].numerical_value_in(kcal_per_mol / angstrom);
 }
 
 inline double TestCV::_derivative(
@@ -171,19 +171,19 @@ inline double TestCV::_derivative(
     double                         step
 )
 {
-    const auto original = atom->getPosition();
+    const auto original = atom->get_position();
 
     auto shifted = original;
 
     shifted[axis] = original[axis] + (step * angstrom);
-    atom->setPosition(shifted);
+    atom->set_position(shifted);
     const auto plus = value();
 
     shifted[axis] = original[axis] - (step * angstrom);
-    atom->setPosition(shifted);
+    atom->set_position(shifted);
     const auto minus = value();
 
-    atom->setPosition(original);
+    atom->set_position(original);
 
     return (plus - minus) / (2.0 * step);
 }

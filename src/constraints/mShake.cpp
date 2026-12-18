@@ -126,13 +126,13 @@ namespace constraints
 
             for (size_t i = 0; i < nAtoms - 1; ++i)
             {
-                const auto mass_i = atoms[i].getMass();
+                const auto mass_i = atoms[i].get_mass();
 
                 for (size_t j = i + 1; j < nAtoms; ++j)
                 {
-                    const auto mass_j = atoms[j].getMass();
-                    const auto pos_i  = atoms[i].getPosition();
-                    const auto pos_j  = atoms[j].getPosition();
+                    const auto mass_j = atoms[j].get_mass();
+                    const auto pos_i  = atoms[i].get_position();
+                    const auto pos_j  = atoms[j].get_position();
 
                     const auto [dxyz_ij, r2_ij] =
                         kernel::distVecAndDist2(pos_i, pos_j);
@@ -144,8 +144,8 @@ namespace constraints
                     {
                         for (size_t l = k + 1; l < nAtoms; ++l)
                         {
-                            const auto pos_k = atoms[k].getPosition();
-                            const auto pos_l = atoms[l].getPosition();
+                            const auto pos_k = atoms[k].get_position();
+                            const auto pos_l = atoms[l].get_position();
 
                             const auto dxyz_kl = kernel::distVec(pos_k, pos_l);
 
@@ -198,7 +198,7 @@ namespace constraints
         const Time            &timeStep
     )
     {
-        auto &molecules = simulationBox.getMolecules();
+        auto &molecules = simulationBox.get_molecules();
 
         const auto timeStepValue = timeStep;
         const auto timeFactor    = 4.0 * timeStepValue * timeStepValue;
@@ -206,7 +206,7 @@ namespace constraints
 
         for (auto &molecule : molecules)
         {
-            const auto moltype = molecule.getMoltype();
+            const auto moltype = molecule.get_moltype();
 
             if (!isMShakeType(moltype))
                 continue;
@@ -216,7 +216,7 @@ namespace constraints
             const auto nAtoms       = molecule.getNumberOfAtoms();
             const auto nBonds =
                 _mShakeMatrices->mShakeInvMatrices[mShakeIndex].rows();
-            auto &atoms = molecule.getAtoms();
+            auto &atoms = molecule.get_atoms();
 
             std::vector<Pos3D>                bondsUnconstrained(nBonds);
             std::vector<Pos3D>                bondsPrevious(nBonds);
@@ -231,7 +231,7 @@ namespace constraints
 
             posUnconstrained.reserve(atoms.size());
             for (const auto &atom : atoms)
-                posUnconstrained.push_back(atom->getPosition());
+                posUnconstrained.push_back(atom->get_position());
 
             /****************************************
              * initialize pre while loop iterations *
@@ -247,8 +247,8 @@ namespace constraints
                      * determine bond vector of integrated positions *
                      *************************************************/
 
-                    const auto pos_i = atoms[i]->getPosition();
-                    const auto pos_j = atoms[j]->getPosition();
+                    const auto pos_i = atoms[i]->get_position();
+                    const auto pos_j = atoms[j]->get_position();
 
                     const auto [dxyz, rSquared] =
                         kernel::distVecAndDist2(pos_i, pos_j, simulationBox);
@@ -272,8 +272,8 @@ namespace constraints
                      * determine bond vector of not integrated positions *
                      *****************************************************/
 
-                    const auto posOld_i = atoms[i]->getPositionOld();
-                    const auto posOld_j = atoms[j]->getPositionOld();
+                    const auto posOld_i = atoms[i]->get_positionOld();
+                    const auto posOld_j = atoms[j]->get_positionOld();
 
                     const auto dxyz_prev =
                         kernel::distVec(posOld_i, posOld_j, simulationBox);
@@ -299,11 +299,11 @@ namespace constraints
 
                 for (size_t i = 0; i < nAtoms - 1; ++i)
                 {
-                    const auto mass_i = atoms[i]->getMass();
+                    const auto mass_i = atoms[i]->get_mass();
 
                     for (size_t j = i + 1; j < nAtoms; ++j)
                     {
-                        const auto mass_j   = atoms[j]->getMass();
+                        const auto mass_j   = atoms[j]->get_mass();
                         size_t     index_kl = 0;
 
                         for (size_t k = 0; k < nAtoms - 1; ++k)
@@ -345,11 +345,11 @@ namespace constraints
 
                 for (size_t i = 0; i < nAtoms - 1; ++i)
                 {
-                    const auto mass_i = atoms[i]->getMass();
+                    const auto mass_i = atoms[i]->get_mass();
 
                     for (size_t j = i + 1; j < nAtoms; ++j)
                     {
-                        const auto mass_j = atoms[j]->getMass();
+                        const auto mass_j = atoms[j]->get_mass();
 
                         const auto &bondPrev = bondsPrevious[index_ij];
                         const auto &solution = solutionVector[index_ij];
@@ -359,10 +359,10 @@ namespace constraints
                         posUnconstrained[i] -= posAdjustment / mass_i;
                         posUnconstrained[j] += posAdjustment / mass_j;
 
-                        atoms[i]->addVelocity(
+                        atoms[i]->add_velocity(
                             -posAdjustment / (mass_i * timeStep)
                         );
-                        atoms[j]->addVelocity(
+                        atoms[j]->add_velocity(
                             posAdjustment / (mass_j * timeStep)
                         );
 
@@ -428,9 +428,9 @@ namespace constraints
             }
 
             for (size_t i = 0; i < nAtoms; ++i)
-                atoms[i]->setPosition(posUnconstrained[i]);
+                atoms[i]->set_position(posUnconstrained[i]);
 
-            molecule.calculateCenterOfMass(simulationBox.getBox());
+            molecule.calculateCenterOfMass(*simulationBox.get_box());
         }
     }
 
@@ -442,11 +442,11 @@ namespace constraints
      */
     void MShake::applyMRattle(molsys::SimulationBox &simulationBox)
     {
-        auto &molecules = simulationBox.getMolecules();
+        auto &molecules = simulationBox.get_molecules();
 
         for (auto &molecule : molecules)
         {
-            const auto moltype = molecule.getMoltype();
+            const auto moltype = molecule.get_moltype();
 
             if (!isMShakeType(moltype))
                 continue;
@@ -458,7 +458,7 @@ namespace constraints
             const auto nAtoms = molecule.getNumberOfAtoms();
             const auto nBonds = mShakeInvMatrix.rows();
 
-            auto &atoms = molecule.getAtoms();
+            auto &atoms = molecule.get_atoms();
 
             std::vector<PosVel3D> rattleVector(nBonds);
             std::vector<Pos3D>    bonds(nBonds);
@@ -469,13 +469,13 @@ namespace constraints
                 for (size_t j = i + 1; j < nAtoms; ++j)
                 {
                     const auto dxyz = kernel::distVec(
-                        atoms[i]->getPosition(),
-                        atoms[j]->getPosition(),
+                        atoms[i]->get_position(),
+                        atoms[j]->get_position(),
                         simulationBox
                     );
 
-                    const auto v_i     = atoms[i]->getVelocity();
-                    const auto v_j     = atoms[j]->getVelocity();
+                    const auto v_i     = atoms[i]->get_velocity();
+                    const auto v_j     = atoms[j]->get_velocity();
                     const auto delta_v = v_i - v_j;
 
                     bonds[index_ij]        = dxyz;
@@ -488,19 +488,19 @@ namespace constraints
             index_ij = 0;
             for (size_t i = 0; i < nAtoms - 1; ++i)
             {
-                const auto mass_i = atoms[i]->getMass();
+                const auto mass_i = atoms[i]->get_mass();
 
                 for (size_t j = i + 1; j < nAtoms; ++j)
                 {
-                    const auto mass_j = atoms[j]->getMass();
+                    const auto mass_j = atoms[j]->get_mass();
 
                     auto velConstraint =
                         -stl::dot(mShakeInvMatrix(index_ij), rattleVector);
 
                     const auto velAdjustment = velConstraint * bonds[index_ij];
 
-                    atoms[i]->addVelocity(velAdjustment / mass_i);
-                    atoms[j]->addVelocity(-velAdjustment / mass_j);
+                    atoms[i]->add_velocity(velAdjustment / mass_i);
+                    atoms[j]->add_velocity(-velAdjustment / mass_j);
 
                     ++index_ij;
                 }
@@ -523,7 +523,7 @@ namespace constraints
         {
             const auto &moleculeType = mShakeReference.getMoleculeType();
 
-            if (moleculeType.getMoltype() == moltype)
+            if (moleculeType.get_moltype() == moltype)
             {
                 isMShake = true;
                 break;
@@ -549,7 +549,7 @@ namespace constraints
         {
             const auto &moleculeType = mShakeReference.getMoleculeType();
 
-            if (moleculeType.getMoltype() == moltype)
+            if (moleculeType.get_moltype() == moltype)
                 return mShakeReference;
         }
 
@@ -579,7 +579,7 @@ namespace constraints
         {
             const auto &moleculeType = mShakeReference.getMoleculeType();
 
-            if (moleculeType.getMoltype() == moltype)
+            if (moleculeType.get_moltype() == moltype)
                 return index;
 
             ++index;
@@ -625,9 +625,9 @@ namespace constraints
     {
         size_t nMShakeMolecules = 0;
 
-        for (const auto &molecule : simulationBox.getMolecules())
+        for (const auto &molecule : simulationBox.get_molecules())
         {
-            const auto moltype = molecule.getMoltype();
+            const auto moltype = molecule.get_moltype();
 
             if (isMShakeType(moltype))
                 ++nMShakeMolecules;
@@ -649,9 +649,9 @@ namespace constraints
     {
         size_t nBondConstraints = 0;
 
-        for (const auto &molecule : simulationBox.getMolecules())
+        for (const auto &molecule : simulationBox.get_molecules())
         {
-            const auto moltype = molecule.getMoltype();
+            const auto moltype = molecule.get_moltype();
 
             if (isMShakeType(moltype))
             {

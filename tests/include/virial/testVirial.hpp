@@ -56,34 +56,34 @@ inline void TestVirial::SetUp()
     const auto atom1 = std::make_shared<molsys::Atom>();
     const auto atom2 = std::make_shared<molsys::Atom>();
 
-    atom1->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    atom2->setPosition(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
-    atom1->setForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
-    atom2->setForce(linalg::Vec3D(1.0, 2.0, 3.0) * kcal_per_mol / angstrom);
-    atom1->setShiftForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol);
-    atom2->setShiftForce(linalg::Vec3D(1.0, 2.0, 3.0) * kcal_per_mol);
-    molecule1.setCenterOfMass(
+    atom1->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom2->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    atom1->set_force(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
+    atom2->set_force(linalg::Vec3D(1.0, 2.0, 3.0) * kcal_per_mol / angstrom);
+    atom1->set_shiftForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol);
+    atom2->set_shiftForce(linalg::Vec3D(1.0, 2.0, 3.0) * kcal_per_mol);
+    molecule1.set_centerOfMass(
         Pos3D{1.0 * angstrom, 1.0 * angstrom, 1.0 * angstrom}
     );
-    molecule1.addAtom(atom1);
-    molecule1.addAtom(atom2);
+    molecule1.add_atoms(atom1);
+    molecule1.add_atoms(atom2);
 
     auto molecule2 = molsys::Molecule();
 
     auto atom3 = std::make_shared<molsys::Atom>();
 
-    atom3->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    atom3->setForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
-    atom3->setShiftForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol);
-    molecule2.setCenterOfMass(Pos3D{Pos::zero()});
-    molecule2.addAtom(atom3);
+    atom3->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom3->set_force(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
+    atom3->set_shiftForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol);
+    molecule2.set_centerOfMass(Pos3D{Pos::zero()});
+    molecule2.add_atoms(atom3);
 
-    _simBox->addMolecule(molecule1);
-    _simBox->addMolecule(molecule2);
+    _simBox->add_molecules(molecule1);
+    _simBox->add_molecules(molecule2);
 
-    _simBox->addAtom(atom1);
-    _simBox->addAtom(atom2);
-    _simBox->addAtom(atom3);
+    _simBox->add_atoms(atom1);
+    _simBox->add_atoms(atom2);
+    _simBox->add_atoms(atom3);
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}

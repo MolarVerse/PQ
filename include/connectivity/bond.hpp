@@ -24,6 +24,7 @@
 #define CONNECTIVITY__BOND_HPP
 
 #include "connectivityElement.hpp"
+#include "strongTypes.hpp"
 
 namespace connectivity
 {
@@ -38,7 +39,12 @@ namespace connectivity
        public:
         using ConnectivityElement::ConnectivityElement;
 
-        Bond(molsys::Molecule *, molsys::Molecule *, AtomIndex, AtomIndex);
+        Bond(
+            molsys::Molecule *,
+            molsys::Molecule *,
+            MolecularAtomIndex,
+            MolecularAtomIndex
+        );
     };
 
 }   // namespace connectivity

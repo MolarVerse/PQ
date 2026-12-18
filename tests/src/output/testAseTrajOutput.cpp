@@ -97,16 +97,16 @@ namespace
         {
             const auto &data = ATOMS[index];
             auto        atom = std::make_shared<molsys::Atom>();
-            atom->setName(data.name);
-            atom->setMass(data.mass);
-            atom->setPosition(data.position);
-            atom->setVelocity(data.velocity);
-            atom->setForce(data.force);
-            atom->setPartialCharge(data.charge);
-            molecule.addAtom(atom);
-            simulationBox.addAtom(atom);
+            atom->set_name(data.name);
+            atom->set_mass(data.mass);
+            atom->set_position(data.position);
+            atom->set_velocity(data.velocity);
+            atom->set_force(data.force);
+            atom->set_partialCharge(data.charge);
+            molecule.add_atoms(atom);
+            simulationBox.add_atoms(atom);
         }
-        simulationBox.addMolecule(molecule);
+        simulationBox.add_molecules(molecule);
 
         auto frame            = out::Frame{simulationBox};
         frame.potentialEnergy = -1.5 * kcal_per_mol;

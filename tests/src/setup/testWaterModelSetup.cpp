@@ -53,26 +53,26 @@ namespace
     )
     {
         auto &simBox = engine.get_simulationBox();
-        simBox.setWaterType(kWaterType);
+        simBox.set_waterType(kWaterType);
 
         molsys::MoleculeType waterType{kWaterType};
         waterType.setNumberOfAtoms(3);
-        for (const auto &name : atomNames) waterType.addAtomName(name);
-        simBox.addMoleculeType(waterType);
+        for (const auto &name : atomNames) waterType.add_atomNames(name);
+        simBox.add_moleculeTypes(waterType);
 
         molsys::Molecule water;
-        water.setMoltype(kWaterType);
+        water.set_moltype(kWaterType);
 
         for (size_t i = 0; i < 3; ++i)
         {
             auto atom = std::make_shared<molsys::Atom>();
-            atom->setPartialCharge(Charge::zero());
-            atom->setPosition(Pos3D::zero());
-            water.addAtom(atom);
-            simBox.addAtom(atom);
+            atom->set_partialCharge(Charge::zero());
+            atom->set_position(Pos3D::zero());
+            water.add_atoms(atom);
+            simBox.add_atoms(atom);
         }
 
-        simBox.addMolecule(water);
+        simBox.add_molecules(water);
     }
 
     void addWaterSystem(engine::MDEngine &engine)
@@ -88,9 +88,11 @@ namespace
     )
     {
         const auto state = waterModel::makeInterWaterState<Parameter>();
-        engine.get_simulationBox().getMolecule(0).setPartialCharges(
-            {state.oxygenCharge, state.hydrogenCharge, state.hydrogenCharge}
-        );
+        engine.get_simulationBox()
+            .get_molecules(MoleculeIndex{0})
+            .setPartialCharges(
+                {state.oxygenCharge, state.hydrogenCharge, state.hydrogenCharge}
+            );
         settings.waterModelSettings.set_waterInterModelByUser(model);
         setup::WaterModelSetup(engine).setup();
     }
@@ -278,9 +280,16 @@ TEST_F(TestSetup, waterModelSetupRejectsWaterBondsInTopology)
     );
     addWaterSystem(*_mdEngine);
     _settings->fileSettings.set_topologyFileByUser("topology.top");
-    auto *water = &_mdEngine->get_simulationBox().getMolecule(0);
+    auto *water =
+        &_mdEngine->get_simulationBox().get_molecules(MoleculeIndex{0});
     _mdEngine->getForceField()->addBond(
-        ff::BondForceField(water, water, AtomIndex{0}, AtomIndex{1}, BondId{0})
+        ff::BondForceField(
+            water,
+            water,
+            MolecularAtomIndex{0},
+            MolecularAtomIndex{1},
+            BondId{0}
+        )
     );
 
     EXPECT_THROW_MSG(
@@ -304,11 +313,14 @@ TEST_F(TestSetup, waterModelSetupRejectsWaterAnglesInTopology)
     );
     addWaterSystem(*_mdEngine);
     _settings->fileSettings.set_topologyFileByUser("topology.top");
-    auto *water = &_mdEngine->get_simulationBox().getMolecule(0);
+    auto *water =
+        &_mdEngine->get_simulationBox().get_molecules(MoleculeIndex{0});
     _mdEngine->getForceField()->addAngle(
         ff::AngleForceField(
             {water, water, water},
-            {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}},
+            {MolecularAtomIndex{0},
+             MolecularAtomIndex{1},
+             MolecularAtomIndex{2}},
             AngleId{0}
         )
     );

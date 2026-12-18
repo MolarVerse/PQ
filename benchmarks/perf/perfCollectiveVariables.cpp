@@ -56,15 +56,15 @@ int main()
 
     // the first two atoms are at x = 4.0 and 4.7, the others are wrapped
     auto molecule = benchSetup::makeMolecule({.nAtoms = 4, .origin = 3.0});
-    for (const auto &atom : molecule.getAtoms())
+    for (const auto &atom : molecule.get_atoms())
     {
-        auto position = atom->getPosition();
+        auto position = atom->get_position();
         simulationBox.applyPBC(position);
-        atom->setPosition(position);
+        atom->set_position(position);
     }
 
     const auto atomOf = [&molecule](size_t index)
-    { return molecule.getAtoms()[index].get(); };
+    { return molecule.get_atoms()[index].get(); };
 
     const cv::DistanceCV distance(atomOf(0), atomOf(3), CVLabel("distance"));
     const cv::AngleCV angle(atomOf(1), atomOf(0), atomOf(2), CVLabel("angle"));
@@ -106,7 +106,7 @@ int main()
     // read state so the loop cannot be optimized away
     std::cout << std::format(
         "{:.6f}\n",
-        molecule.getAtomForce(AtomIndex{0})[0].numerical_value_in(
+        molecule.getAtomForce(MolecularAtomIndex{0})[0].numerical_value_in(
             kcal_per_mol / angstrom
         )
     );

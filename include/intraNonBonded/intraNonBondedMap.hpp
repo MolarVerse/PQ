@@ -77,7 +77,7 @@ namespace intraNonBonded
 
         [[nodiscard]]
         std::pair<EnergyPerMol, EnergyPerMol> calculateSingleInteraction(
-            AtomIndex                    atomIdx1,
+            MolecularAtomIndex           atomIdx1,
             const IntraNonBondedPartner &partner,
             const Pos3D                 &box,
             const pot::CoulombPotential *coulPot,

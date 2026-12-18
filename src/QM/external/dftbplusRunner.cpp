@@ -78,16 +78,16 @@ namespace QM
         size_t atomIndex = 1;
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            const auto iter   = find(uniqueAtomNames, atom->getName());
+            const auto iter   = find(uniqueAtomNames, atom->get_name());
             const auto atomId = distance(uniqueAtomNames.begin(), iter) + 1;
 
             coordsFile << std::format(
                 "{:5d} {:5d}\t{:16.12f}\t{:16.12f}\t{:16.12f}\n",
                 atomIndex,
                 atomId,
-                atom->getPosition()[0].numerical_value_in(angstrom),
-                atom->getPosition()[1].numerical_value_in(angstrom),
-                atom->getPosition()[2].numerical_value_in(angstrom)
+                atom->get_position()[0].numerical_value_in(angstrom),
+                atom->get_position()[1].numerical_value_in(angstrom),
+                atom->get_position()[2].numerical_value_in(angstrom)
             );
             ++atomIndex;
         }
@@ -95,7 +95,7 @@ namespace QM
         if (_getPeriodicity() != molsys::Periodicity::NON_PERIODIC)
         {
             const auto boxMatrix =
-                simulationBox.getBox().getBoxMatrix(_getPeriodicity());
+                simulationBox.get_box()->getBoxMatrix(_getPeriodicity());
 
             // coordinate origin
             coordsFile << std::format(
@@ -160,18 +160,21 @@ namespace QM
 
         for (const auto &mol : simulationBox.getInactiveMolecules())
         {
-            const auto zone = mol.getHybridZone();
+            const auto zone = mol.get_hybridZone();
 
             if (zone == SMOOTHING || zone == POINT_CHARGE)
             {
-                for (const auto &atom : mol.getAtoms())
+                for (const auto &atom : mol.get_atoms())
                 {
+                    const auto &pos =
+                        atom->get_position().numerical_value_in(angstrom);
+
                     pcFile << std::format(
                         "{:16.12f}\t{:16.12f}\t{:16.12f}\t{:16.12f}\n",
-                        atom->getPosition()[0].numerical_value_in(angstrom),
-                        atom->getPosition()[1].numerical_value_in(angstrom),
-                        atom->getPosition()[2].numerical_value_in(angstrom),
-                        atom->getPartialCharge().numerical_value_in(
+                        pos[0],
+                        pos[1],
+                        pos[2],
+                        atom->get_partialCharge().numerical_value_in(
                             elementary_charge
                         )
                     );

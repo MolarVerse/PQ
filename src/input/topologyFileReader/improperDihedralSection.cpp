@@ -31,6 +31,7 @@
 #include "exceptions.hpp"
 #include "forceFieldClass.hpp"
 #include "simulationBox.hpp"
+#include "strongTypes.hpp"
 
 namespace input::topology
 {
@@ -73,10 +74,10 @@ namespace input::topology
         }
         // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
-        auto atom1                = stoul(lineElements[0]);
-        auto atom2                = stoul(lineElements[1]);
-        auto atom3                = stoul(lineElements[2]);
-        auto atom4                = stoul(lineElements[3]);
+        auto atom1                = GlobalAtomIndex{stoul(lineElements[0])};
+        auto atom2                = GlobalAtomIndex{stoul(lineElements[1])};
+        auto atom3                = GlobalAtomIndex{stoul(lineElements[2])};
+        auto atom4                = GlobalAtomIndex{stoul(lineElements[3])};
         auto improperDihedralType = DihedralId{stoul(lineElements[4])};
 
         auto atoms = std::vector{atom1, atom2, atom3, atom4};

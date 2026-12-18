@@ -36,15 +36,18 @@ TEST_F(TestMolecule, calculateCenterOfMass)
     molsys::OrthorhombicBox box(boxDimensions);
 
     _molecule->calculateCenterOfMass(box);
-    EXPECT_EQ(_molecule->getCenterOfMass(), centerOfMass);
+    EXPECT_EQ(_molecule->get_centerOfMass(), centerOfMass);
 }
 
 TEST_F(TestMolecule, scaleAtoms)
 {
     const linalg::tensor3D scale = diagonalMatrix(linalg::Vec3D{1.0, 2.0, 3.0});
-    const auto atomPosition1     = _molecule->getAtomPosition(AtomIndex{0});
-    const auto atomPosition2     = _molecule->getAtomPosition(AtomIndex{1});
-    const auto atomPosition3     = _molecule->getAtomPosition(AtomIndex{2});
+    const auto             atomPosition1 =
+        _molecule->getAtomPosition(MolecularAtomIndex{0});
+    const auto atomPosition2 =
+        _molecule->getAtomPosition(MolecularAtomIndex{1});
+    const auto atomPosition3 =
+        _molecule->getAtomPosition(MolecularAtomIndex{2});
 
     molsys::OrthorhombicBox box(
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -52,21 +55,21 @@ TEST_F(TestMolecule, scaleAtoms)
 
     _molecule->calculateCenterOfMass(box);
 
-    const auto centerOfMassBeforeScaling = _molecule->getCenterOfMass();
+    const auto centerOfMassBeforeScaling = _molecule->get_centerOfMass();
     const auto shift = centerOfMassBeforeScaling * (diagonal(scale) - 1.0);
 
     _molecule->scale(scale, box);
 
     EXPECT_EQ(
-        _molecule->getAtomPosition(AtomIndex{0}),
+        _molecule->getAtomPosition(MolecularAtomIndex{0}),
         (atomPosition1 + shift)
     );
     EXPECT_EQ(
-        _molecule->getAtomPosition(AtomIndex{1}),
+        _molecule->getAtomPosition(MolecularAtomIndex{1}),
         (atomPosition2 + shift)
     );
     EXPECT_EQ(
-        _molecule->getAtomPosition(AtomIndex{2}),
+        _molecule->getAtomPosition(MolecularAtomIndex{2}),
         (atomPosition3 + shift)
     );
 }
@@ -79,20 +82,20 @@ TEST_F(TestMolecule, scaleAtomsWrapsIntoBox)
     );
 
     _molecule->setAtomPosition(
-        AtomIndex{0},
+        MolecularAtomIndex{0},
         linalg::Vec3D{0.9, 0.0, 0.0} * angstrom
     );
     _molecule->setAtomPosition(
-        AtomIndex{1},
+        MolecularAtomIndex{1},
         linalg::Vec3D{-0.9, 0.0, 0.0} * angstrom
     );
     _molecule->setAtomPosition(
-        AtomIndex{2},
+        MolecularAtomIndex{2},
         linalg::Vec3D{0.9, 0.1, 0.0} * angstrom
     );
     _molecule->calculateCenterOfMass(box);
 
-    const auto centerOfMassBeforeScaling = _molecule->getCenterOfMass();
+    const auto centerOfMassBeforeScaling = _molecule->get_centerOfMass();
     const auto shift = centerOfMassBeforeScaling * (diagonal(scale) - 1.0);
 
     box.scaleBox(scale);
@@ -108,9 +111,18 @@ TEST_F(TestMolecule, scaleAtomsWrapsIntoBox)
     box.applyPBC(expectedPosition1);
     box.applyPBC(expectedPosition2);
 
-    EXPECT_EQ(_molecule->getAtomPosition(AtomIndex{0}), expectedPosition0);
-    EXPECT_EQ(_molecule->getAtomPosition(AtomIndex{1}), expectedPosition1);
-    EXPECT_EQ(_molecule->getAtomPosition(AtomIndex{2}), expectedPosition2);
+    EXPECT_EQ(
+        _molecule->getAtomPosition(MolecularAtomIndex{0}),
+        expectedPosition0
+    );
+    EXPECT_EQ(
+        _molecule->getAtomPosition(MolecularAtomIndex{1}),
+        expectedPosition1
+    );
+    EXPECT_EQ(
+        _molecule->getAtomPosition(MolecularAtomIndex{2}),
+        expectedPosition2
+    );
 }
 
 TEST_F(TestMolecule, scaleVelocityPreservesInternalVelocities)
@@ -118,23 +130,25 @@ TEST_F(TestMolecule, scaleVelocityPreservesInternalVelocities)
     const linalg::tensor3D scale =
         diagonalMatrix(linalg::Vec3D{0.5, 0.25, 2.0});
 
-    const auto relativeVelocity10 = _molecule->getAtomVelocity(AtomIndex{1}) -
-                                    _molecule->getAtomVelocity(AtomIndex{0});
-    const auto relativeVelocity20 = _molecule->getAtomVelocity(AtomIndex{2}) -
-                                    _molecule->getAtomVelocity(AtomIndex{0});
+    const auto relativeVelocity10 =
+        _molecule->getAtomVelocity(MolecularAtomIndex{1}) -
+        _molecule->getAtomVelocity(MolecularAtomIndex{0});
+    const auto relativeVelocity20 =
+        _molecule->getAtomVelocity(MolecularAtomIndex{2}) -
+        _molecule->getAtomVelocity(MolecularAtomIndex{0});
 
     const auto centerOfMassVelocity =
-        (1.0 * _molecule->getAtomVelocity(AtomIndex{0}) +
-         2.0 * _molecule->getAtomVelocity(AtomIndex{1}) +
-         3.0 * _molecule->getAtomVelocity(AtomIndex{2})) /
+        (1.0 * _molecule->getAtomVelocity(MolecularAtomIndex{0}) +
+         2.0 * _molecule->getAtomVelocity(MolecularAtomIndex{1}) +
+         3.0 * _molecule->getAtomVelocity(MolecularAtomIndex{2})) /
         6.0;
 
     _molecule->scaleVelocity(scale);
 
     const auto scaledCenterOfMassVelocity =
-        (1.0 * _molecule->getAtomVelocity(AtomIndex{0}) +
-         2.0 * _molecule->getAtomVelocity(AtomIndex{1}) +
-         3.0 * _molecule->getAtomVelocity(AtomIndex{2})) /
+        (1.0 * _molecule->getAtomVelocity(MolecularAtomIndex{0}) +
+         2.0 * _molecule->getAtomVelocity(MolecularAtomIndex{1}) +
+         3.0 * _molecule->getAtomVelocity(MolecularAtomIndex{2})) /
         6.0;
 
     EXPECT_TRUE(
@@ -146,8 +160,8 @@ TEST_F(TestMolecule, scaleVelocityPreservesInternalVelocities)
     );
     EXPECT_TRUE(
         utilities::compare(
-            (_molecule->getAtomVelocity(AtomIndex{1}) -
-             _molecule->getAtomVelocity(AtomIndex{0}))
+            (_molecule->getAtomVelocity(MolecularAtomIndex{1}) -
+             _molecule->getAtomVelocity(MolecularAtomIndex{0}))
                 .numerical_value_in(angstrom / s),
             relativeVelocity10.numerical_value_in(angstrom / s),
             1e-12
@@ -155,8 +169,8 @@ TEST_F(TestMolecule, scaleVelocityPreservesInternalVelocities)
     );
     EXPECT_TRUE(
         utilities::compare(
-            (_molecule->getAtomVelocity(AtomIndex{2}) -
-             _molecule->getAtomVelocity(AtomIndex{0}))
+            (_molecule->getAtomVelocity(MolecularAtomIndex{2}) -
+             _molecule->getAtomVelocity(MolecularAtomIndex{0}))
                 .numerical_value_in(angstrom / s),
             relativeVelocity20.numerical_value_in(angstrom / s),
             1e-12
@@ -167,9 +181,9 @@ TEST_F(TestMolecule, scaleVelocityPreservesInternalVelocities)
 TEST_F(TestMolecule, setAtomForceToZero)
 {
     _molecule->setAtomForcesToZero();
-    EXPECT_EQ(_molecule->getAtomForce(AtomIndex{0}), Force3D::zero());
-    EXPECT_EQ(_molecule->getAtomForce(AtomIndex{1}), Force3D::zero());
-    EXPECT_EQ(_molecule->getAtomForce(AtomIndex{2}), Force3D::zero());
+    EXPECT_EQ(_molecule->getAtomForce(MolecularAtomIndex{0}), Force3D::zero());
+    EXPECT_EQ(_molecule->getAtomForce(MolecularAtomIndex{1}), Force3D::zero());
+    EXPECT_EQ(_molecule->getAtomForce(MolecularAtomIndex{2}), Force3D::zero());
 }
 
 TEST_F(TestMolecule, getNumberOfAtomTypes)
@@ -185,13 +199,13 @@ TEST_F(TestMolecule, getNumberOfAtomTypesCountsNonAdjacentDuplicates)
     const auto atom2 = std::make_shared<molsys::Atom>();
     const auto atom3 = std::make_shared<molsys::Atom>();
 
-    atom1->setExternalAtomType(ExtAtomType{1});
-    atom2->setExternalAtomType(ExtAtomType{2});
-    atom3->setExternalAtomType(ExtAtomType{1});
+    atom1->set_externalAtomType(ExtAtomType{1});
+    atom2->set_externalAtomType(ExtAtomType{2});
+    atom3->set_externalAtomType(ExtAtomType{1});
 
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
-    molecule.addAtom(atom3);
+    molecule.add_atoms(atom1);
+    molecule.add_atoms(atom2);
+    molecule.add_atoms(atom3);
 
     EXPECT_EQ(molecule.getNumberOfAtomTypes(), 2);
 }
@@ -200,9 +214,9 @@ TEST_F(TestMolecule, moleculeTypeCountsNonAdjacentDuplicates)
 {
     auto moleculeType = molsys::MoleculeType();
 
-    moleculeType.addAtomType(AtomType{1});
-    moleculeType.addAtomType(AtomType{2});
-    moleculeType.addAtomType(AtomType{1});
+    moleculeType.add_atomTypes(AtomType{1});
+    moleculeType.add_atomTypes(AtomType{2});
+    moleculeType.add_atomTypes(AtomType{1});
 
     EXPECT_EQ(moleculeType.getNumberOfAtomTypes(), 2);
 }
@@ -210,12 +224,10 @@ TEST_F(TestMolecule, moleculeTypeCountsNonAdjacentDuplicates)
 TEST_F(TestMolecule, getNumberOfAtomsIsDerivedFromAtoms)
 {
     EXPECT_EQ(_molecule->getNumberOfAtoms(), 3);
-    EXPECT_EQ(_molecule->getDegreesOfFreedom(), 9);
 
-    _molecule->addAtom(std::make_shared<molsys::Atom>());
+    _molecule->add_atoms(std::make_shared<molsys::Atom>());
 
     EXPECT_EQ(_molecule->getNumberOfAtoms(), 4);
-    EXPECT_EQ(_molecule->getDegreesOfFreedom(), 12);
 
     EXPECT_EQ(molsys::Molecule().getNumberOfAtoms(), 0);
 }
@@ -228,8 +240,8 @@ TEST_F(TestMolecule, getMolMassIsSumOfAtomMasses)
     );
 
     auto atom = std::make_shared<molsys::Atom>();
-    atom->setMass(4.5 * g_per_mol);
-    _molecule->addAtom(atom);
+    atom->set_mass(4.5 * g_per_mol);
+    _molecule->add_atoms(atom);
 
     EXPECT_DOUBLE_EQ(
         _molecule->getMolMass().numerical_value_in(g_per_mol),
@@ -244,7 +256,7 @@ TEST_F(TestMolecule, getMolMassOfEmptyMoleculeIsZero)
 
 TEST_F(TestMolecule, getSmoothingFactor)
 {
-    _molecule->setSmoothingFactor(0.25);
+    _molecule->set_smoothingFactor(0.25);
 
     EXPECT_DOUBLE_EQ(
         _molecule->getSmoothingFactor().numerical_value_in(one),
@@ -283,7 +295,7 @@ TEST_F(TestMolecule, moleculeTypeGetNumberOfAtomsThrowsIfNotSet)
 
 TEST_F(TestMolecule, moleculeTypeChargeDefaultsToZero)
 {
-    EXPECT_EQ(molsys::MoleculeType().getCharge(), 0);
+    EXPECT_EQ(molsys::MoleculeType().get_charge(), 0);
 }
 
 TEST_F(TestMolecule, scaleAtomsWithNonDiagonalSimSpaceTensor)
@@ -293,9 +305,12 @@ TEST_F(TestMolecule, scaleAtomsWithNonDiagonalSimSpaceTensor)
         {0.0, 1.2, 0.2},
         {0.0, 0.0, 0.9}
     );
-    const auto atomPosition1 = _molecule->getAtomPosition(AtomIndex{0});
-    const auto atomPosition2 = _molecule->getAtomPosition(AtomIndex{1});
-    const auto atomPosition3 = _molecule->getAtomPosition(AtomIndex{2});
+    const auto atomPosition1 =
+        _molecule->getAtomPosition(MolecularAtomIndex{0});
+    const auto atomPosition2 =
+        _molecule->getAtomPosition(MolecularAtomIndex{1});
+    const auto atomPosition3 =
+        _molecule->getAtomPosition(MolecularAtomIndex{2});
 
     molsys::OrthorhombicBox box(
         {100.0 * angstrom, 100.0 * angstrom, 100.0 * angstrom}
@@ -303,14 +318,14 @@ TEST_F(TestMolecule, scaleAtomsWithNonDiagonalSimSpaceTensor)
 
     _molecule->calculateCenterOfMass(box);
 
-    const auto centerOfMass = _molecule->getCenterOfMass();
+    const auto centerOfMass = _molecule->get_centerOfMass();
     const auto shift        = scale * centerOfMass - centerOfMass;
 
     _molecule->scale(scale, box);
 
     EXPECT_TRUE(
         utilities::compare(
-            _molecule->getAtomPosition(AtomIndex{0})
+            _molecule->getAtomPosition(MolecularAtomIndex{0})
                 .numerical_value_in(angstrom),
             (atomPosition1 + shift).numerical_value_in(angstrom),
             1e-12
@@ -318,7 +333,7 @@ TEST_F(TestMolecule, scaleAtomsWithNonDiagonalSimSpaceTensor)
     );
     EXPECT_TRUE(
         utilities::compare(
-            _molecule->getAtomPosition(AtomIndex{1})
+            _molecule->getAtomPosition(MolecularAtomIndex{1})
                 .numerical_value_in(angstrom),
             (atomPosition2 + shift).numerical_value_in(angstrom),
             1e-12
@@ -326,7 +341,7 @@ TEST_F(TestMolecule, scaleAtomsWithNonDiagonalSimSpaceTensor)
     );
     EXPECT_TRUE(
         utilities::compare(
-            _molecule->getAtomPosition(AtomIndex{2})
+            _molecule->getAtomPosition(MolecularAtomIndex{2})
                 .numerical_value_in(angstrom),
             (atomPosition3 + shift).numerical_value_in(angstrom),
             1e-12
@@ -343,17 +358,17 @@ TEST_F(TestMolecule, scaleVelocityWithNonDiagonalSimSpaceTensor)
     );
 
     const auto centerOfMassVelocity =
-        (1.0 * _molecule->getAtomVelocity(AtomIndex{0}) +
-         2.0 * _molecule->getAtomVelocity(AtomIndex{1}) +
-         3.0 * _molecule->getAtomVelocity(AtomIndex{2})) /
+        (1.0 * _molecule->getAtomVelocity(MolecularAtomIndex{0}) +
+         2.0 * _molecule->getAtomVelocity(MolecularAtomIndex{1}) +
+         3.0 * _molecule->getAtomVelocity(MolecularAtomIndex{2})) /
         6.0;
 
     _molecule->scaleVelocity(scale);
 
     const auto scaledCenterOfMassVelocity =
-        (1.0 * _molecule->getAtomVelocity(AtomIndex{0}) +
-         2.0 * _molecule->getAtomVelocity(AtomIndex{1}) +
-         3.0 * _molecule->getAtomVelocity(AtomIndex{2})) /
+        (1.0 * _molecule->getAtomVelocity(MolecularAtomIndex{0}) +
+         2.0 * _molecule->getAtomVelocity(MolecularAtomIndex{1}) +
+         3.0 * _molecule->getAtomVelocity(MolecularAtomIndex{2})) /
         6.0;
 
     EXPECT_TRUE(

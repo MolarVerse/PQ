@@ -27,27 +27,10 @@ namespace connectivity
 
     ConnectivityElement::ConnectivityElement(
         const std::vector<molsys::Molecule *> &molecules,
-        const std::vector<AtomIndex>          &atomIndices
+        const std::vector<MolecularAtomIndex> &atomIndices
     )
         : _molecules(molecules), _atomIndices(atomIndices)
     {
     }
-
-    /***************************
-     *                         *
-     * standard getter methods *
-     *                         *
-     ***************************/
-
-    // const std::vector<molsys::Molecule *> &ConnectivityElement::getMolecules(
-    // ) const
-    // {
-    //     return _molecules;
-    // }
-
-    // const std::vector<AtomIndex> &ConnectivityElement::getAtomIndices() const
-    // {
-    //     return _atomIndices;
-    // }
 
 }   // namespace connectivity

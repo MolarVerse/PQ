@@ -82,15 +82,16 @@ namespace manostat
         // wraps every position into the resized box.
         auto reconstructMolecule = [&simulationBox](auto &molecule)
         {
-            molecule.reconstructAtomsAroundCenterOfMass(simulationBox.getBox());
+            molecule.reconstructAtomsAroundCenterOfMass(*simulationBox.get_box()
+            );
         };
 
         std::ranges::for_each(
-            simulationBox.getMolecules(),
+            simulationBox.get_molecules(),
             reconstructMolecule
         );
 
-        const auto &box        = simulationBox.getBox();
+        const auto &box        = *simulationBox.get_box();
         const auto  muSimSpace = _toSimSpaceScaling(mu, box);
 
         simulationBox.scaleBox(mu);
@@ -100,12 +101,12 @@ namespace manostat
         );
 
         physicalData.set_volume(simulationBox.getVolume());
-        physicalData.set_density(simulationBox.getDensity());
+        physicalData.set_density(simulationBox.get_density());
 
         auto scaleMolecule = [&muSimSpace, &box](auto &molecule)
         { molecule.scale(muSimSpace, box); };
 
-        std::ranges::for_each(simulationBox.getMolecules(), scaleMolecule);
+        std::ranges::for_each(simulationBox.get_molecules(), scaleMolecule);
     }
 
     /**

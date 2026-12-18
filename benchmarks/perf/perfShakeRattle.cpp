@@ -53,7 +53,7 @@ int main()
 
     auto box =
         benchSetup::makePopulatedBox({.nMolecules = 20, .nAtomsPerMol = 3});
-    auto &molecules = box.getMolecules();
+    auto &molecules = box.get_molecules();
 
     Settings settings;
     settings.constraintSettings.set_shakeMaxIterByUser(100);
@@ -71,8 +71,8 @@ int main()
             constraints::BondConstraint(
                 &molecule,
                 &molecule,
-                AtomIndex{0},
-                AtomIndex{1},
+                MolecularAtomIndex{0},
+                MolecularAtomIndex{1},
                 0.85 * angstrom
             )
         );
@@ -90,10 +90,10 @@ int main()
         // SHAKE only checks convergence; a real step needs correction passes.
         for (auto &molecule : molecules)
         {
-            auto &atom  = molecule.getAtom(AtomIndex{1});
-            auto  pos   = atom.getPosition().numerical_value_in(angstrom);
+            auto &atom  = molecule.get_atoms(MolecularAtomIndex{1});
+            auto  pos   = atom->get_position().numerical_value_in(angstrom);
             pos[0]     += (i % 2 == 0) ? 0.02 : -0.02;
-            atom.setPosition(pos * angstrom);
+            atom->set_position(pos * angstrom);
         }
         constr.applyShake(box, timeStep);
         constr.applyRattle(box);

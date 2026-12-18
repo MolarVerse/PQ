@@ -89,43 +89,43 @@ namespace
         auto buildMoleculeType = [](MolType molType, const Charge &charge)
         {
             molsys::MoleculeType molType_;
-            molType_.setMoltype(molType);
+            molType_.set_moltype(molType);
             molType_.setNumberOfAtoms(1);
-            molType_.addExternalAtomType(ExtAtomType{molType.get()});
+            molType_.add_externalAtomTypes(ExtAtomType{molType.get()});
             molType_.addExternalToInternalAtomTypeElement(
                 ExtAtomType{molType.get()},
                 AtomType{0}
             );
-            molType_.addPartialCharge(charge);
-            molType_.addAtomType(AtomType{0});
+            molType_.add_partialCharges(charge);
+            molType_.add_atomTypes(AtomType{0});
             return molType_;
         };
 
-        simBox.addMoleculeType(
+        simBox.add_moleculeTypes(
             buildMoleculeType(MolType{1}, 0.5 * elementary_charge)
         );
-        simBox.addMoleculeType(
+        simBox.add_moleculeTypes(
             buildMoleculeType(MolType{2}, -0.3 * elementary_charge)
         );
 
         for (const auto &placement : placements)
         {
             auto atom = std::make_shared<molsys::Atom>();
-            atom->setPosition(placement.position);
-            atom->setAtomType(AtomType{0});
-            atom->setExternalAtomType(ExtAtomType{placement.molType.get()});
-            atom->setPartialCharge(
+            atom->set_position(placement.position);
+            atom->set_atomType(AtomType{0});
+            atom->set_externalAtomType(ExtAtomType{placement.molType.get()});
+            atom->set_partialCharge(
                 placement.molType == MolType{1} ? 0.5 * elementary_charge
                                                 : -0.3 * elementary_charge
             );
-            atom->setInternalGlobalVDWType(VdwType{0});
-            atom->setForceToZero();
+            atom->set_internalGlobalVDWType(VdwType{0});
+            atom->set_force(Force3D::zero());
 
             molsys::Molecule molecule;
-            molecule.setMoltype(placement.molType);
-            molecule.addAtom(atom);
+            molecule.set_moltype(placement.molType);
+            molecule.add_atoms(atom);
 
-            simBox.addMolecule(molecule);
+            simBox.add_molecules(molecule);
         }
 
         return simBox;
@@ -268,12 +268,13 @@ TEST(PotentialEquivalence, BruteForceMatchesCellList)
     ASSERT_EQ(simBoxBF.getNumberOfMolecules(), simBoxCL.getNumberOfMolecules());
     for (size_t i = 0; i < simBoxBF.getNumberOfMolecules(); ++i)
     {
-        const auto &molBF = simBoxBF.getMolecule(i);
-        const auto &molCL = simBoxCL.getMolecule(i);
+        const auto &molBF = simBoxBF.get_molecules(MoleculeIndex{i});
+        const auto &molCL = simBoxCL.get_molecules(MoleculeIndex{i});
 
         ASSERT_EQ(molBF.getNumberOfAtoms(), molCL.getNumberOfAtoms());
 
-        for (AtomIndex atomIdx{0}; atomIdx.get() < molBF.getNumberOfAtoms();
+        for (MolecularAtomIndex atomIdx{0};
+             atomIdx.get() < molBF.getNumberOfAtoms();
              ++atomIdx)
         {
             const auto fBF = molBF.getAtomForce(atomIdx);

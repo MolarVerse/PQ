@@ -23,9 +23,9 @@
 #ifndef MOLSYS__ATOM_HPP
 #define MOLSYS__ATOM_HPP
 
+#include <mstd/utils.hpp>
 #include <optional>
 #include <string>
-#include <string_view>
 
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
@@ -81,110 +81,46 @@ namespace molsys
         void updateOldVelocity();
         void updateOldForce();
 
-        /*******************
-         * scaling methods *
-         *******************/
-
         void scaleVelocity(double scaleFactor);
         void scaleVelocity(const linalg::Vec3D &scaleFactor);
         void scaleForce(double scaleFactor);
         void scaleForce(const linalg::Vec3D &scaleFactor);
 
-        /**************************
-         * standard adder methods *
-         **************************/
-
-        void addPosition(const Pos3D &position);
-        void addVelocity(const Vel3D &velocity);
-        void addForce(const Force3D &force);
-        void addForceInner(const Force3D &force);
-        void addForceOuter(const Force3D &force);
-        void addShiftForce(const ShiftForce3D &shiftForce);
-
-        /***************************
-         * standard getter methods *
-         ***************************/
-
-        [[nodiscard]] bool isActive() const;
-
-        [[nodiscard]] const std::string &getName() const;
-        [[nodiscard]] std::string        getAtomTypeName() const;
-
-        [[nodiscard]] ExtAtomType getExternalAtomType() const;
-        [[nodiscard]] AtomType    getAtomType() const;
-
-        [[nodiscard]] ExtVdwType getExternalGlobalVDWType() const;
-        [[nodiscard]] VdwType    getInternalGlobalVDWType() const;
-
-        [[nodiscard]] AtomNumber getAtomicNumber() const;
-
-        [[nodiscard]] const Mass                  &getMass() const;
-        [[nodiscard]] const Charge                &getPartialCharge() const;
-        [[nodiscard]] const std::optional<Charge> &getQMCharge() const;
-
-        [[nodiscard]] const Pos3D        &getPosition() const;
-        [[nodiscard]] const Pos3D        &getPositionOld() const;
-        [[nodiscard]] const Vel3D        &getVelocity() const;
-        [[nodiscard]] const Force3D      &getForce() const;
-        [[nodiscard]] const Force3D      &getForceOld() const;
-        [[nodiscard]] const Force3D      &getForceInner() const;
-        [[nodiscard]] const Force3D      &getForceOuter() const;
-        [[nodiscard]] const ShiftForce3D &getShiftForce() const;
-
-        /***************************
-         * standard setter methods *
-         ***************************/
-
-        void setActive(bool isActive);
-
-        void setName(const std::string_view &name);
-        void setAtomTypeName(const std::string_view &atomTypeName);
-        void setAtomicNumber(AtomNumber atomicNumber);
-
-        void setMass(const Mass &mass);
-        void setPartialCharge(const Charge &partialCharge);
-        void setQMCharge(const Charge &charge);
-
-        void setAtomType(AtomType atomType);
-        void setExternalAtomType(ExtAtomType externalAtomType);
-        void setExternalGlobalVDWType(ExtVdwType externalGlobalVDWType);
-        void setInternalGlobalVDWType(VdwType internalGlobalVDWType);
-
-        void setPosition(const Pos3D &position);
-        void setVelocity(const Vel3D &velocity);
-        void setForce(const Force3D &force);
-        void setForceInner(const Force3D &force);
-        void setForceOuter(const Force3D &force);
-        void setShiftForce(const ShiftForce3D &shiftForce);
-
-        void setPositionOld(const Pos3D &positionOld);
-        void setVelocityOld(const Vel3D &velocityOld);
-        void setForceOld(const Force3D &forceOld);
-
-        void setForceToZero();
-        void setInnerForceToZero();
-        void setOuterForceToZero();
-
         void resetQMCharge();
+
+        ADDER(_position);
+        ADDER(_velocity);
+        ADDER(_force);
+        ADDER(_forceInner);
+        ADDER(_forceOuter);
+        ADDER(_shiftForce);
+
+        CONST_GETTER_SETTER(_isActive);
+
+        CONST_GETTER_SETTER(_name);
+        CONST_GETTER_SETTER(_atomTypeName);
+        CONST_GETTER_SETTER(_atomicNumber);
+
+        CONST_GETTER_SETTER(_mass);
+        CONST_GETTER_SETTER(_partialCharge);
+        CONST_GETTER_SETTER(_qmCharge);
+
+        CONST_GETTER_SETTER(_atomType);
+        CONST_GETTER_SETTER(_externalAtomType);
+        CONST_GETTER_SETTER(_externalGlobalVDWType);
+        CONST_GETTER_SETTER(_internalGlobalVDWType);
+
+        CONST_GETTER_SETTER(_position);
+        CONST_GETTER_SETTER(_positionOld);
+        CONST_GETTER_SETTER(_velocity);
+        CONST_GETTER_SETTER(_velocityOld);
+        CONST_GETTER_SETTER(_force);
+        CONST_GETTER_SETTER(_forceOld);
+        CONST_GETTER_SETTER(_forceInner);
+        CONST_GETTER_SETTER(_forceOuter);
+        CONST_GETTER_SETTER(_shiftForce);
     };
 
-    inline void Atom::addForce(const Force3D &force) { _force += force; }
-
-    inline void Atom::addShiftForce(const ShiftForce3D &shiftForce)
-    {
-        _shiftForce += shiftForce;
-    }
-
-    inline const std::string &Atom::getName() const { return _name; }
-
-    inline AtomNumber Atom::getAtomicNumber() const { return _atomicNumber; }
-
-    inline const Charge &Atom::getPartialCharge() const
-    {
-        return _partialCharge;
-    }
-
-    inline const Pos3D &Atom::getPosition() const { return _position; }
 }   // namespace molsys
 
 #endif   // MOLSYS__ATOM_HPP

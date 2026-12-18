@@ -97,32 +97,32 @@ namespace benchOutputWriters
             };
 
             molsys::Molecule molecule;
-            molecule.setMoltype(MolType{1});
+            molecule.set_moltype(MolType{1});
 
             for (std::size_t i = 0; i < 3; ++i)
             {
                 const auto index  = static_cast<double>(i);
                 const auto offset = static_cast<double>(mol % 7) * 0.001;
                 auto       atom   = std::make_shared<molsys::Atom>();
-                atom->setName(names.at(i));
-                atom->setPosition((origin + shift.at(i)) * angstrom);
-                atom->setVelocity(
+                atom->set_name(names.at(i));
+                atom->set_position((origin + shift.at(i)) * angstrom);
+                atom->set_velocity(
                     linalg::Vec3D{0.01 + offset, -0.02, 0.005 * index} *
                     angstrom / s
                 );
-                atom->setForce(
+                atom->set_force(
                     linalg::Vec3D{1.5 - offset, 0.25 * index, -0.75} *
                     kcal_per_mol / angstrom
                 );
-                atom->setPartialCharge(
+                atom->set_partialCharge(
                     i == 0 ? -0.82 * elementary_charge
                            : 0.41 * elementary_charge
                 );
-                molecule.addAtom(atom);
-                simBox.addAtom(atom);
+                molecule.add_atoms(atom);
+                simBox.add_atoms(atom);
             }
 
-            simBox.addMolecule(molecule);
+            simBox.add_molecules(molecule);
         }
 
         const auto directory =

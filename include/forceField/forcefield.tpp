@@ -54,8 +54,8 @@ namespace ff
         physicalData::PhysicalData  &physicalData,
         const molsys::Molecule      *molecule_i,
         const molsys::Molecule      *molecule_j,
-        AtomIndex                    atomIndex1,
-        AtomIndex                    atomIndex2,
+        MolecularAtomIndex           atomIndex1,
+        MolecularAtomIndex           atomIndex2,
         const Distance              &distance,
         double                       scale14Coulomb,
         double                       scale14VDW
@@ -80,8 +80,8 @@ namespace ff
         auto forceMagnitude = -coulombForce;
         physicalData.addCoulombEnergy(-coulombEnergy);
 
-        const auto molType1  = molecule_i->getMoltype();
-        const auto molType2  = molecule_j->getMoltype();
+        const auto molType1  = molecule_i->get_moltype();
+        const auto molType2  = molecule_j->get_moltype();
         const auto atomType1 = molecule_i->getAtomType(atomIndex1);
         const auto atomType2 = molecule_j->getAtomType(atomIndex2);
         const auto vdwType1  = molecule_i->getInternalGlobalVDWType(atomIndex1);

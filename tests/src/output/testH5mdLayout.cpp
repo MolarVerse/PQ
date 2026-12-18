@@ -54,24 +54,24 @@ namespace
         );
 
         auto oxygen = std::make_shared<molsys::Atom>();
-        oxygen->setName("O");
-        oxygen->setPosition(linalg::Vec3D{12.0, 2.0, 3.0} * angstrom);
-        oxygen->setVelocity(linalg::Vec3D{0.01, 0.02, 0.03} * angstrom / fs);
-        oxygen->setForce(
+        oxygen->set_name("O");
+        oxygen->set_position(linalg::Vec3D{12.0, 2.0, 3.0} * angstrom);
+        oxygen->set_velocity(linalg::Vec3D{0.01, 0.02, 0.03} * angstrom / fs);
+        oxygen->set_force(
             linalg::Vec3D{1.0, 2.0, 3.0} * kcal_per_mol / angstrom
         );
-        oxygen->setPartialCharge(-0.8 * elementary_charge);
+        oxygen->set_partialCharge(-0.8 * elementary_charge);
 
         auto dummy = std::make_shared<molsys::Atom>();
-        dummy->setName("dum");
+        dummy->set_name("dum");
 
         molsys::Molecule molecule{MolType{1}};
         for (const auto &atom : {oxygen, dummy})
         {
-            molecule.addAtom(atom);
-            simulationBox.addAtom(atom);
+            molecule.add_atoms(atom);
+            simulationBox.add_atoms(atom);
         }
-        simulationBox.addMolecule(molecule);
+        simulationBox.add_molecules(molecule);
 
         auto frame            = out::Frame{simulationBox};
         frame.potentialEnergy = -1.5 * kcal_per_mol;

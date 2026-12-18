@@ -30,6 +30,7 @@
 #include "hybridInputParser.hpp"
 #include "hybridSettings.hpp"
 #include "inputConverter.hpp"
+#include "strongTypes.hpp"
 #include "testInputFileReader.hpp"
 #include "throwWithMessage.hpp"
 #include "units/units.hpp"
@@ -45,7 +46,9 @@ TEST_F(TestInputFileReader, parseInnerRegionCenter)
     parseFunc({"inner_region_center", "=", "4,2,2"}, 0);
     EXPECT_EQ(
         hybridSettings.get_innerRegionCenter(),
-        std::vector<size_t>({4, 2, 2})
+        std::vector<GlobalAtomIndex>(
+            {GlobalAtomIndex{4}, GlobalAtomIndex{2}, GlobalAtomIndex{2}}
+        )
     );
 }
 
@@ -361,5 +364,8 @@ TEST_F(TestInputFileReader, innerRegionCenterAcceptsFirstAtom)
     EXPECT_NO_THROW(
         funcMap.at("inner_region_center")({"inner_region_center", "=", "0"}, 0)
     );
-    EXPECT_EQ(hybridSettings.get_innerRegionCenter(), std::vector<size_t>({0}));
+    EXPECT_EQ(
+        hybridSettings.get_innerRegionCenter(),
+        std::vector<GlobalAtomIndex>({GlobalAtomIndex{0}})
+    );
 }

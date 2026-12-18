@@ -208,25 +208,26 @@ namespace engine
             auto &bead1 = _ringPolymerBeads[i];
             auto &bead2 = _ringPolymerBeads[(i + 1) % nBeads];
 
-            for (size_t j = 0; j < nAtoms; ++j)
+            for (GlobalAtomIndex j{0}; j < nAtoms; ++j)
             {
-                auto &atom1 = bead1.getAtom(j);
-                auto &atom2 = bead2.getAtom(j);
+                auto &atom1 = bead1.get_atoms(j);
+                auto &atom2 = bead2.get_atoms(j);
 
                 // the beads are wrapped into the box one by one
-                const auto rawDelta = atom2.getPosition() - atom1.getPosition();
+                const auto rawDelta =
+                    atom2.get_position() - atom1.get_position();
                 const auto deltaPos =
-                    rawDelta - bead1.getBox().calcShiftVector(rawDelta);
+                    rawDelta - bead1.get_box()->calcShiftVector(rawDelta);
 
-                const auto forceConstant = rpmd_factor * atom1.getMass();
+                const auto forceConstant = rpmd_factor * atom1.get_mass();
                 const auto force         = forceConstant * deltaPos;
 
                 const auto energy = 0.5 * forceConstant * normSquared(deltaPos);
 
                 _ringPolymerBeadsPhysicalData[i].addRingPolymerEnergy(energy);
 
-                atom1.addForce(force);
-                atom2.addForce(-force);
+                atom1.add_force(force);
+                atom2.add_force(-force);
             }
         }
     }
@@ -243,45 +244,45 @@ namespace engine
         const auto numberOfBeads = _ringPolymerBeads.size();
 
         std::ranges::for_each(
-            get_simulationBox().getAtoms(),
+            get_simulationBox().get_atoms(),
             [](auto &atom)
             {
-                atom->setPosition(Pos3D::zero());
-                atom->setVelocity(Vel3D::zero());
-                atom->setForce(Force3D::zero());
+                atom->set_position(Pos3D::zero());
+                atom->set_velocity(Vel3D::zero());
+                atom->set_force(Force3D::zero());
             }
         );
 
         auto addCoordinates = [this, numberOfBeads](auto &bead)
         {
-            for (size_t i = 0; i < bead.getNumberOfAtoms(); ++i)
+            for (GlobalAtomIndex i{0}; i < bead.getNumberOfAtoms(); ++i)
             {
-                auto      &atom   = bead.getAtom(i);
+                auto      &atom   = bead.get_atoms(i);
                 const auto nBeads = static_cast<double>(numberOfBeads);
 
                 const auto first =
-                    _ringPolymerBeads[0].getAtom(i).getPosition();
-                const auto delta = atom.getPosition() - first;
+                    _ringPolymerBeads[0].get_atoms(i).get_position();
+                const auto delta = atom.get_position() - first;
                 const auto image =
-                    first + delta - bead.getBox().calcShiftVector(delta);
+                    first + delta - bead.get_box()->calcShiftVector(delta);
 
                 const auto pos   = image / nBeads;
-                const auto vel   = atom.getVelocity() / nBeads;
-                const auto force = atom.getForce() / nBeads;
+                const auto vel   = atom.get_velocity() / nBeads;
+                const auto force = atom.get_force() / nBeads;
 
-                get_simulationBox().getAtom(i).addPosition(pos);
-                get_simulationBox().getAtom(i).addVelocity(vel);
-                get_simulationBox().getAtom(i).addForce(force);
+                get_simulationBox().get_atoms(i).add_position(pos);
+                get_simulationBox().get_atoms(i).add_velocity(vel);
+                get_simulationBox().get_atoms(i).add_force(force);
             }
         };
 
         std::ranges::for_each(_ringPolymerBeads, addCoordinates);
 
-        for (auto &atom : get_simulationBox().getAtoms())
+        for (auto &atom : get_simulationBox().get_atoms())
         {
-            auto position = atom->getPosition();
+            auto position = atom->get_position();
             get_simulationBox().applyPBC(position);
-            atom->setPosition(position);
+            atom->set_position(position);
         }
     }
 

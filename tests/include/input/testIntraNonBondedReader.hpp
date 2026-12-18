@@ -52,15 +52,15 @@ inline void TestIntraNonBondedReader::SetUp()
 {
     auto molecule1 = molsys::MoleculeType();
     molecule1.setNumberOfAtoms(3);
-    molecule1.setMoltype(MolType{0});
-    molecule1.setName("molecule1");
+    molecule1.set_moltype(MolType{0});
+    molecule1.set_name("molecule1");
 
     // NOTE: use dummy engine for testing
     //       this is implemented by base class Engine
     //       and works therefore for all derived classes
     _engine = std::make_unique<engine::MMMDEngine>(_settings);
 
-    _engine->get_simulationBox().addMoleculeType(molecule1);
+    _engine->get_simulationBox().add_moleculeTypes(molecule1);
     _settings.generalSettings.activateIntraNonBondedByUser();
 
     _intraNonBondedReader =

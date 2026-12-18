@@ -26,13 +26,13 @@
 #include <gtest/gtest.h>
 
 #include "enums/thermostat.hpp"
+#include "input/restartFileReader/atomSection.hpp"
+#include "input/restartFileReader/boxSection.hpp"
+#include "input/restartFileReader/metaDataSection.hpp"
+#include "input/restartFileReader/noseHooverSection.hpp"
+#include "input/restartFileReader/restartFileSection.hpp"
+#include "input/restartFileReader/stepCountSection.hpp"
 #include "mmmdEngine.hpp"
-#include "restartFileReader/atomSection.hpp"
-#include "restartFileReader/boxSection.hpp"
-#include "restartFileReader/metaDataSection.hpp"
-#include "restartFileReader/noseHooverSection.hpp"
-#include "restartFileReader/restartFileSection.hpp"
-#include "restartFileReader/stepCountSection.hpp"
 
 /**
  * @class TestBoxSection
@@ -65,7 +65,7 @@ inline void TestBoxSection::SetUp()
 
 inline bool TestBoxSection::_wasBoxSetViaStartFile() const
 {
-    return _engine->get_simulationBox().wasBoxSetViaStartFile();
+    return _engine->get_simulationBox().get_boxSetViaStartFile();
 }
 
 /**

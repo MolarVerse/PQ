@@ -232,7 +232,7 @@ TEST_F(TestDistanceCV, applyBiasForceAccumulates)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({2.0, 0.0, 0.0});
 
-    atom1->setForce(linalg::Vec3D{1.0, 2.0, 3.0} * kcal_per_mol / angstrom);
+    atom1->set_force(linalg::Vec3D{1.0, 2.0, 3.0} * kcal_per_mol / angstrom);
 
     const cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
 
@@ -280,7 +280,7 @@ TEST_F(TestDistanceCV, applyBiasForceEqualsTheNumericalGradient)
 
     for (const auto &geometry : geometries)
     {
-        _simulationBox.getAtoms().clear();
+        _simulationBox.get_atoms().clear();
         auto *atom1 = _addAtom(geometry[0]);
         auto *atom2 = _addAtom(geometry[1]);
 
@@ -302,7 +302,7 @@ TEST_F(TestDistanceCV, applyBiasForceEqualsTheNumericalGradient)
                 );
 
                 EXPECT_NEAR(_force(atom, axis), -slope * gradient, 1e-7)
-                    << atom->getName() << " axis " << axis;
+                    << atom->get_name() << " axis " << axis;
             }
         }
         for (std::size_t axis = 0; axis < 3; ++axis)
