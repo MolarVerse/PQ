@@ -998,10 +998,8 @@ TEST_F(TestSimulationBox, unwrapActiveMoleculesKeepsWholeMoleculesExactly)
     );
 
     molsys::Molecule molecule;
-    const auto       positions = std::vector<linalg::Vec3D>{
-        {0.1, 0.2, 0.3},
-        {0.7, -1.1, 0.4}
-    };
+    const auto       positions =
+        std::vector<linalg::Vec3D>{{0.1, 0.2, 0.3}, {0.7, -1.1, 0.4}};
     for (const auto &position : positions)
     {
         const auto atom = std::make_shared<molsys::Atom>();
