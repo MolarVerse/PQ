@@ -24,11 +24,13 @@
 
 #include <cmath>
 #include <thread>
+#include <vector>
 
 #include "box.hpp"
 #include "exceptions.hpp"
 #include "physicalData.hpp"
 #include "qmSettings.hpp"
+#include "simulationBox.hpp"
 #include "units/units.hpp"
 #include "virial.hpp"
 
@@ -85,9 +87,11 @@ namespace QM
     /**
      * @brief run the qm engine with default periodicity XYZ (3d)
      *
-     * @details This is the QM-only entry. A runner without stress tensor adds
-     * the virial from the positions it sent to the QM program and the forces
-     * it read back, as QM/MM does for its QM region.
+     * @details This is the QM-only entry. A runner without stress tensor has
+     * no cell, so it gets whole molecules (see
+     * SimulationBox::unwrapActiveMolecules) and adds the virial from these
+     * positions and the forces it read back, as QM/MM does for its QM region.
+     * The wrapped positions are restored afterwards.
      *
      * @param simulationBox the simulation box to apply periodic boundary
      * conditions
@@ -105,15 +109,37 @@ namespace QM
         const HybridSettings       &hybridSettings
     )
     {
+        if (hasStress())
+        {
+            run(simulationBox,
+                physicalData,
+                molsys::Periodicity::XYZ,
+                fileSettings,
+                hybridSettings);
+            return;
+        }
+
+        std::vector<Pos3D> wrappedPositions;
+        for (const auto &atom : simulationBox.getActiveAtoms())
+        {
+            wrappedPositions.push_back(atom->getPosition());
+        }
+
+        simulationBox.unwrapActiveMolecules();
+
         run(simulationBox,
             physicalData,
             molsys::Periodicity::XYZ,
             fileSettings,
             hybridSettings);
 
-        if (!hasStress())
+        physicalData.addVirial(virial::calculateQMVirial(simulationBox));
+
+        auto wrappedPosition = wrappedPositions.cbegin();
+        for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            physicalData.addVirial(virial::calculateQMVirial(simulationBox));
+            atom->setPosition(*wrappedPosition);
+            ++wrappedPosition;
         }
     }
 

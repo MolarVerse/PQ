@@ -25,6 +25,7 @@
 #include <algorithm>
 #include <format>
 #include <numeric>
+#include <optional>
 
 #include "exceptions.hpp"
 #include "orthorhombicBox.hpp"
@@ -639,6 +640,41 @@ namespace molsys
         { molecule.calculateCenterOfMass(*_box); };
 
         std::ranges::for_each(_molecules, calcCenterOfMassMolecule);
+    }
+
+    /**
+     * @brief moves the active atoms to whole molecules next to each other
+     *
+     * @details Each atom goes to its minimum image relative to the first atom
+     * of its molecule, and each molecule to the minimum image of its first
+     * atom relative to the first active atom. Programs without a cell need
+     * this, because PQ wraps every atom into the box on its own. Atoms that
+     * are already whole and close together keep their positions exactly.
+     */
+    void SimulationBox::unwrapActiveMolecules()
+    {
+        std::optional<Pos3D> reference;
+
+        for (auto& molecule : getActiveMolecules())
+        {
+            const auto anchor = molecule.getAtomPosition(AtomIndex{0});
+
+            if (!reference)
+            {
+                reference = anchor;
+            }
+
+            const auto moleculeShift = calcShiftVector(anchor - *reference);
+
+            for (auto& atom : molecule.getAtoms())
+            {
+                const auto position = atom->getPosition();
+                atom->setPosition(
+                    position - calcShiftVector(position - anchor) -
+                    moleculeShift
+                );
+            }
+        }
     }
 
     /**

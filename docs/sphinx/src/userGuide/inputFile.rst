@@ -1873,6 +1873,11 @@ Possible options are:
 .. Note::
     ``orca``, ``pyscf`` and ``turbomole`` are not periodic, so a QM MD run
     with them cannot use a :ref:`manostat <manostatKey>`.
+    In QM MD and RPMD, PQ sends them the system as one piece: each molecule
+    whole around its first atom, and each molecule at the image nearest to the
+    first QM atom. Atoms with moltype 0 count as one-atom molecules. This
+    works if the system spans less than half the box; the trajectory keeps the
+    wrapped positions.
 
 .. _qmscriptKey:
 
