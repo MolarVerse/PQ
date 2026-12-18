@@ -78,26 +78,26 @@ int main()
         {30.0 * angstrom, 30.0 * angstrom, 30.0 * angstrom}
     };
     simBox.setBox(orthoBox, false);
-    simBox.setWaterType(WATER_TYPE);
+    simBox.set_waterType(WATER_TYPE);
 
     molsys::MoleculeType waterType;
-    waterType.setMoltype(WATER_TYPE);
+    waterType.set_moltype(WATER_TYPE);
     waterType.setNumberOfAtoms(3);
-    simBox.addMoleculeType(waterType);
+    simBox.add_moleculeTypes(waterType);
 
-    const auto makeAtom = [](std::string_view name,
-                             const Pos3D&     pos,
-                             const Charge&    charge,
-                             AtomNumber       atomicNumber)
+    const auto makeAtom = [](const std::string& name,
+                             const Pos3D&       pos,
+                             const Charge&      charge,
+                             AtomNumber         atomicNumber)
     {
         auto atom = std::make_shared<molsys::Atom>();
-        atom->setName(name);
-        atom->setAtomicNumber(atomicNumber);
-        atom->setPosition(pos);
-        atom->setAtomType(AtomType{0});
-        atom->setInternalGlobalVDWType(VdwType{0});
-        atom->setPartialCharge(charge);
-        atom->setForceToZero();
+        atom->set_name(name);
+        atom->set_atomicNumber(atomicNumber);
+        atom->set_position(pos);
+        atom->set_atomType(AtomType{0});
+        atom->set_internalGlobalVDWType(VdwType{0});
+        atom->set_partialCharge(charge);
+        atom->set_force(Force3D::zero());
         return atom;
     };
 
@@ -114,26 +114,26 @@ int main()
                 };
 
                 molsys::Molecule molecule;
-                molecule.setMoltype(WATER_TYPE);
-                molecule.addAtom(makeAtom(
+                molecule.set_moltype(WATER_TYPE);
+                molecule.add_atoms(makeAtom(
                     "O",
                     oxygen * angstrom,
                     -0.82 * elementary_charge,
                     AtomNumber{8}
                 ));
-                molecule.addAtom(makeAtom(
+                molecule.add_atoms(makeAtom(
                     "H",
                     (oxygen + linalg::Vec3D(0.9572, 0.0, 0.0)) * angstrom,
                     0.41 * elementary_charge,
                     HYDROGEN_ATOMIC_NUMBER
                 ));
-                molecule.addAtom(makeAtom(
+                molecule.add_atoms(makeAtom(
                     "H",
                     (oxygen + linalg::Vec3D(-0.24, 0.927, 0.0)) * angstrom,
                     0.41 * elementary_charge,
                     HYDROGEN_ATOMIC_NUMBER
                 ));
-                simBox.addMolecule(molecule);
+                simBox.add_molecules(molecule);
             }
         }
     }

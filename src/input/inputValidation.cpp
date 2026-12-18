@@ -272,6 +272,24 @@ namespace input
                 "This setup is invalid."
             );
         }
+
+        if (maceSettings.get_maceMode() != MaceMode::ULTRAFAST)
+        {
+            if (getKeywordSet("mace_neighbor_skin"))
+            {
+                throw exc::InputFileException(
+                    "mace_neighbor_skin is only used with mace_mode = ultrafast"
+                );
+            }
+            return;
+        }
+
+        if (qmSettings.get_useDispersionCorr())
+        {
+            throw exc::InputFileException(
+                "mace_mode = ultrafast does not support dispersion = on"
+            );
+        }
     }
 
     /**

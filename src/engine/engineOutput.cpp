@@ -37,6 +37,7 @@
 #include "momentumOutput.hpp"
 #include "optOutput.hpp"
 #include "outputFileSettings.hpp"
+#include "physicalData.hpp"
 #include "ringPolymerEnergyOutput.hpp"
 #include "ringPolymerRestartFileOutput.hpp"
 #include "ringPolymerTrajectoryOutput.hpp"
@@ -46,11 +47,6 @@
 #include "systemMemory.hpp"
 #include "timingsOutput.hpp"
 #include "virialOutput.hpp"
-
-namespace physicalData
-{
-    class PhysicalData;   // forward declaration
-}   // namespace physicalData
 
 namespace molsys
 {
@@ -290,17 +286,17 @@ namespace engine
      * @param simulationBox
      * @param thermostat
      * @param step
-     * @param potentialEnergy written to the extxyz, H5MD and ASE files
+     * @param physicalData potential energy and virial of the frame
      * @param finalTime
      *
      * @throw the first error of an earlier frame write
      */
     void EngineOutput::writeFrame(
-        const molsys::SimulationBox  &simulationBox,
-        const thermostat::Thermostat &thermostat,
-        size_t                        step,
-        const EnergyPerMol           &potentialEnergy,
-        const std::optional<Time>    &finalTime
+        const molsys::SimulationBox      &simulationBox,
+        const thermostat::Thermostat     &thermostat,
+        size_t                            step,
+        const physicalData::PhysicalData &physicalData,
+        const std::optional<Time>        &finalTime
     )
     {
         if (!_frameWriterChecked)
@@ -312,7 +308,8 @@ namespace engine
         auto _ = scopedTimer(TimerId::Output, "FrameOutput");
 
         auto frame            = out::Frame{simulationBox, thermostat};
-        frame.potentialEnergy = potentialEnergy;
+        frame.potentialEnergy = physicalData.getPotentialEnergy();
+        frame.virial          = physicalData.get_virial();
 
         const auto metadata = _outputFileSettings->get_includeOutputMetadata();
 
@@ -385,7 +382,8 @@ namespace engine
 
     /**
      * @brief write the trajectory files (xyz, velocity, force and charge,
-     * or one extxyz, H5MD or ASE file) and the restart file of one frame
+     * or one extxyz, H5MD, ASE or Zarr file) and the restart file of one
+     * frame
      *
      * @param frame
      * @param step

@@ -21,7 +21,6 @@
 ******************************************************************************/
 
 #include <algorithm>
-#include <optional>
 
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
@@ -43,67 +42,11 @@ namespace molsys
     {
     }
 
-    /************************
-     *                      *
-     * standard add methods *
-     *                      *
-     ************************/
-
-    /**
-     * @brief Add an atom to the simulation box
-     *
-     * @param atom
-     */
-    void SimulationBox::addAtom(const std::shared_ptr<Atom> &atom)
-    {
-        _atoms.push_back(atom);
-    }
-
-    /**
-     * @brief Add a molecule to the simulation box
-     *
-     * @param molecule
-     */
-    void SimulationBox::addMolecule(const Molecule &molecule)
-    {
-        _molecules.push_back(molecule);
-    }
-
-    /**
-     * @brief Add a molecule type to the simulation box
-     *
-     * @param molecule
-     */
-    void SimulationBox::addMoleculeType(const MoleculeType &molecule)
-    {
-        _moleculeTypes.push_back(molecule);
-    }
-
     /***************************
      *                         *
      * standard getter methods *
      *                         *
      ***************************/
-
-    /**
-     * @brief Get the water type
-     *
-     * @return std::optional<MolType>
-     */
-    std::optional<MolType> SimulationBox::getWaterType() const
-    {
-        return _waterType;
-    }
-
-    /**
-     * @brief Get the ammonia type
-     *
-     * @return std::optional<MolType>
-     */
-    std::optional<MolType> SimulationBox::getAmmoniaType() const
-    {
-        return _ammoniaType;
-    }
 
     /**
      * @brief Get the number of molecules
@@ -113,16 +56,6 @@ namespace molsys
     size_t SimulationBox::getNumberOfMolecules() const
     {
         return _molecules.size();
-    }
-
-    /**
-     * @brief Get degrees of freedom
-     *
-     * @return size_t
-     */
-    size_t SimulationBox::getDegreesOfFreedom() const
-    {
-        return _degreesOfFreedom;
     }
 
     /**
@@ -151,58 +84,8 @@ namespace molsys
     {
         std::set<std::string> uniqueQMAtomNames;
         for (const auto &atom : getActiveAtoms())
-            uniqueQMAtomNames.insert(atom->getName());
+            uniqueQMAtomNames.insert(atom->get_name());
         return uniqueQMAtomNames;
-    }
-
-    /**
-     * @brief get the total mass
-     *
-     * @return const Mass&
-     */
-    const Mass &SimulationBox::getTotalMass() const { return _totalMass; }
-
-    /**
-     * @brief get the total charge
-     *
-     * @return const Charge&
-     */
-    const Charge &SimulationBox::getTotalCharge() const { return _totalCharge; }
-
-    /**
-     * @brief get the density
-     *
-     * @return const Density&
-     */
-    const Density &SimulationBox::getDensity() const { return _density; }
-
-    /**
-     * @brief get the center of mass
-     *
-     * @return const Pos3D&
-     */
-    const Pos3D &SimulationBox::getCenterOfMass() const
-    {
-        return _centerOfMass;
-    }
-
-    /**
-     * @brief get atom by index
-     *
-     * @param index
-     * @return Atom&
-     */
-    Atom &SimulationBox::getAtom(size_t index) { return *(_atoms[index]); }
-
-    /**
-     * @brief get molecule by index
-     *
-     * @param index
-     * @return Molecule&
-     */
-    Molecule &SimulationBox::getMolecule(size_t index)
-    {
-        return _molecules[index];
     }
 
     /**
@@ -216,7 +99,7 @@ namespace molsys
         atomicScalarForces.reserve(_atoms.size());
 
         for (const auto &atom : _atoms)
-            atomicScalarForces.push_back(norm(atom->getForce()));
+            atomicScalarForces.push_back(norm(atom->get_force()));
 
         return atomicScalarForces;
     }
@@ -232,96 +115,10 @@ namespace molsys
         atomicScalarForces.reserve(_atoms.size());
 
         for (const auto &atom : _atoms)
-            atomicScalarForces.push_back(norm(atom->getForceOld()));
+            atomicScalarForces.push_back(norm(atom->get_forceOld()));
 
         return atomicScalarForces;
     }
-
-    /**
-     * @brief get all atoms
-     *
-     * @return std::vector<std::shared_ptr<Atom>>&
-     */
-    std::vector<std::shared_ptr<Atom>> &SimulationBox::getAtoms()
-    {
-        return _atoms;
-    }
-
-    /**
-     * @brief get all atoms
-     *
-     * @return std::vector<std::shared_ptr<Atom>>&
-     */
-    const std::vector<std::shared_ptr<Atom>> &SimulationBox::getAtoms() const
-    {
-        return _atoms;
-    }
-
-    /**
-     * @brief get all molecules
-     *
-     * @return std::vector<Molecule>&
-     */
-    std::vector<Molecule> &SimulationBox::getMolecules() { return _molecules; }
-
-    /**
-     * @brief get all molecules
-     *
-     * @return std::vector<Molecule>&
-     */
-    const std::vector<Molecule> &SimulationBox::getMolecules() const
-    {
-        return _molecules;
-    }
-
-    /**
-     * @brief get the external global VDW types
-     *
-     * @return std::vector<ExtVdwType>&
-     */
-    std::vector<ExtVdwType> &SimulationBox::getExternalGlobalVdwTypes()
-    {
-        return _externalGlobalVdwTypes;
-    }
-
-    /**
-     * @brief get the external to internal global VDW types map
-     *
-     * @return std::unordered_map<ExtVdwType, VdwType>&
-     */
-    std::unordered_map<ExtVdwType, VdwType> &SimulationBox::
-        getExternalToInternalGlobalVDWTypes()
-    {
-        return _externalToInternalGlobalVDWTypes;
-    }
-
-    /**
-     * @brief get the Box/Cell
-     *
-     * @return Box&
-     */
-    Box &SimulationBox::getBox() { return *_box; }
-
-    /**
-     * @brief get the Box/Cell
-     *
-     * @return Box&
-     */
-    Box &SimulationBox::getBox() const { return *_box; }
-
-    /**
-     * @brief get the Box/Cell pointer
-     *
-     * @return std::shared_ptr<Box>
-     */
-    std::shared_ptr<Box> SimulationBox::getBoxPtr() { return _box; }
-
-    /**
-     * @brief get the Box/Cell pointer
-     *
-     * @return std::shared_ptr<Box>
-     */
-    std::shared_ptr<Box> SimulationBox::getBoxPtr() const { return _box; }
 
     /**
      * @brief get all positions of all atoms
@@ -334,7 +131,7 @@ namespace molsys
         positions.reserve(_atoms.size());
 
         for (const auto &atom : _atoms)
-            positions.push_back(atom->getPosition());
+            positions.push_back(atom->get_position());
 
         return positions;
     }
@@ -350,7 +147,7 @@ namespace molsys
         velocities.reserve(_atoms.size());
 
         for (const auto &atom : _atoms)
-            velocities.push_back(atom->getVelocity());
+            velocities.push_back(atom->get_velocity());
 
         return velocities;
     }
@@ -365,7 +162,7 @@ namespace molsys
         std::vector<Force3D> forces;
         forces.reserve(_atoms.size());
 
-        for (const auto &atom : _atoms) forces.push_back(atom->getForce());
+        for (const auto &atom : _atoms) forces.push_back(atom->get_force());
 
         return forces;
     }
@@ -381,7 +178,7 @@ namespace molsys
         atomicNumbers.reserve(_atoms.size());
 
         for (const auto &atom : _atoms)
-            atomicNumbers.push_back(atom->getAtomicNumber());
+            atomicNumbers.push_back(atom->get_atomicNumber());
 
         return atomicNumbers;
     }
@@ -399,7 +196,7 @@ namespace molsys
         auto addPositions = [&positions](const auto &atom)
         {
             const auto position =
-                atom->getPosition().numerical_value_in(angstrom);
+                atom->get_position().numerical_value_in(angstrom);
 
             positions.push_back(position[0]);
             positions.push_back(position[1]);
@@ -409,82 +206,6 @@ namespace molsys
         std::ranges::for_each(getActiveAtoms(), addPositions);
 
         return positions;
-    }
-
-    /**
-     * @brief check if the box was set via a start file
-     *
-     * @return true if the box was set via a start file, false otherwise
-     */
-    bool SimulationBox::wasBoxSetViaStartFile() const
-    {
-        return _boxSetViaStartFile;
-    }
-
-    /***************************
-     *                         *
-     * standard setter methods *
-     *                         *
-     ***************************/
-
-    /**
-     * @brief set the water type
-     *
-     * @param waterType
-     */
-    void SimulationBox::setWaterType(MolType waterType)
-    {
-        _waterType = waterType;
-    }
-
-    /**
-     * @brief set the ammonia type
-     *
-     * @param ammoniaType
-     */
-    void SimulationBox::setAmmoniaType(MolType ammoniaType)
-    {
-        _ammoniaType = ammoniaType;
-    }
-
-    /**
-     * @brief set the total mass
-     *
-     * @param totalMass
-     */
-    void SimulationBox::setTotalMass(const Mass &totalMass)
-    {
-        _totalMass = totalMass;
-    }
-
-    /**
-     * @brief set the total charge
-     *
-     * @param totalCharge
-     */
-    void SimulationBox::setTotalCharge(const Charge &totalCharge)
-    {
-        _totalCharge = totalCharge;
-    }
-
-    /**
-     * @brief set the density
-     *
-     * @param density
-     */
-    void SimulationBox::setDensity(const Density &density)
-    {
-        _density = density;
-    }
-
-    /**
-     * @brief set the degrees of freedom
-     *
-     * @param degreesOfFreedom
-     */
-    void SimulationBox::setDegreesOfFreedom(size_t degreesOfFreedom)
-    {
-        _degreesOfFreedom = degreesOfFreedom;
     }
 
     /**********************************************

@@ -29,6 +29,7 @@
 #include <fstream>
 #include <iosfwd>
 #include <limits>
+#include <map>
 #include <memory>
 #include <optional>
 #include <sstream>
@@ -39,6 +40,7 @@
 #include "enums/rstMetaData.hpp"
 #include "exceptions.hpp"
 #include "frame.hpp"
+#include "noseHooverMTKThermostat.hpp"
 #include "noseHooverThermostat.hpp"
 #include "thermostat.hpp"
 #include "thermostatSettings.hpp"
@@ -96,6 +98,36 @@ TEST_F(TestRstFileOutput, write)
  * @brief tests writing the restart file
  *
  */
+TEST_F(TestRstFileOutput, frameWithNoseHooverMTKKeepsTheChain)
+{
+    NoseHooverSettings noseHooverSettings;
+    noseHooverSettings.set_nhCouplingFreqByUser(1.0e13 * Hz);
+    noseHooverSettings.set_chiByUser(
+        std::map<size_t, Action>{
+            {0, 1.5 * kcal_per_mol * s},
+            {1, 2.5 * kcal_per_mol * s}
+        }
+    );
+    noseHooverSettings.set_zetaByUser(
+        std::map<size_t, Quantity>{{0, 3.0}, {1, 4.0}}
+    );
+    noseHooverSettings.set_nhChainLengthByUser(2);
+    const auto thermostat =
+        thermostat::NoseHooverMTKThermostat(noseHooverSettings);
+
+    const auto frame = out::Frame{*_simulationBox, thermostat};
+
+    ASSERT_EQ(frame.noseHooverChain.size(), 2);
+    EXPECT_EQ(
+        frame.noseHooverChain[1].first.numerical_value_in(kcal_per_mol * s),
+        2.5
+    );
+    EXPECT_EQ(frame.noseHooverChain[1].second.numerical_value_in(one), 4.0);
+
+    _rstFileOutput->write(frame, 10, 100 * fs);
+    _rstFileOutput->close();
+}
+
 TEST_F(TestRstFileOutput, writeWithNoseHoover)
 {
     NoseHooverSettings noseHooverSettings;
@@ -285,9 +317,9 @@ namespace
 TEST_F(TestRstFileOutput, atomValuesAreWrittenExactly)
 {
     std::vector<std::shared_ptr<molsys::Atom>> atoms;
-    for (auto &molecule : _simulationBox->getMolecules())
+    for (auto &molecule : _simulationBox->get_molecules())
     {
-        for (auto &atom : molecule.getAtoms())
+        for (auto &atom : molecule.get_atoms())
         {
             atoms.push_back(atom);
         }
@@ -301,15 +333,15 @@ TEST_F(TestRstFileOutput, atomValuesAreWrittenExactly)
         const auto value = [shift](size_t axis)
         { return awkwardValues.at((shift + axis) % awkwardValues.size()); };
 
-        atoms.at(index)->setPosition(
+        atoms.at(index)->set_position(
             {value(0) * angstrom, value(1) * angstrom, value(2) * angstrom}
         );
-        atoms.at(index)->setVelocity(
+        atoms.at(index)->set_velocity(
             {value(3) * angstrom / s,
              value(4) * angstrom / s,
              value(5) * angstrom / s}
         );
-        atoms.at(index)->setForce(
+        atoms.at(index)->set_force(
             {value(6) * kcal_per_mol / angstrom,
              value(7) * kcal_per_mol / angstrom,
              value(8) * kcal_per_mol / angstrom}
@@ -414,9 +446,9 @@ TEST_F(TestRstFileOutput, subnormalValuesAreWrittenAsZero)
     constexpr auto tiny = std::numeric_limits<double>::denorm_min();
 
     std::vector<std::shared_ptr<molsys::Atom>> atoms;
-    for (auto &molecule : _simulationBox->getMolecules())
+    for (auto &molecule : _simulationBox->get_molecules())
     {
-        for (auto &atom : molecule.getAtoms())
+        for (auto &atom : molecule.get_atoms())
         {
             atoms.push_back(atom);
         }
@@ -424,13 +456,13 @@ TEST_F(TestRstFileOutput, subnormalValuesAreWrittenAsZero)
 
     ASSERT_EQ(atoms.size(), 3);
 
-    atoms.at(0)->setPosition(
+    atoms.at(0)->set_position(
         {1.0e-310 * angstrom, -1.0e-310 * angstrom, tiny * angstrom}
     );
-    atoms.at(0)->setVelocity(
+    atoms.at(0)->set_velocity(
         {-tiny * angstrom / s, 2.5e-320 * angstrom / s, 1.0 * angstrom / s}
     );
-    atoms.at(0)->setForce(
+    atoms.at(0)->set_force(
         {1.0e-309 * kcal_per_mol / angstrom,
          -2.0e-309 * kcal_per_mol / angstrom,
          0.5 * kcal_per_mol / angstrom}

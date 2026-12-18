@@ -139,8 +139,8 @@ TEST_F(TestTrajectoryOutput, writeHybridCenterXyz)
     HybridSettings                   hybridSettings;
     configurator::HybridConfigurator hybridConfigurator{hybridSettings};
 
-    _simulationBox->getAtom(1).setMass(1.0 * g_per_mol);
-    hybridSettings.set_innerRegionCenterByUser({1});
+    _simulationBox->get_atoms(GlobalAtomIndex{1}).set_mass(1.0 * g_per_mol);
+    hybridSettings.set_innerRegionCenterByUser({GlobalAtomIndex{1}});
     hybridConfigurator.calculateInnerRegionCenter(*_simulationBox);
 
     _trajectoryOutput->writeHybridCenterXyz(hybridConfigurator, 7, false);
@@ -165,8 +165,8 @@ TEST_F(TestTrajectoryOutput, writeHybridCenterXyzMetadata)
     HybridSettings                   hybridSettings;
     configurator::HybridConfigurator hybridConfigurator{hybridSettings};
 
-    _simulationBox->getAtom(1).setMass(1.0 * g_per_mol);
-    hybridSettings.set_innerRegionCenterByUser({1});
+    _simulationBox->get_atoms(GlobalAtomIndex{1}).set_mass(1.0 * g_per_mol);
+    hybridSettings.set_innerRegionCenterByUser({GlobalAtomIndex{1}});
     hybridConfigurator.calculateInnerRegionCenter(*_simulationBox);
 
     _trajectoryOutput->writeHybridCenterXyz(hybridConfigurator, 42, true);

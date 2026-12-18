@@ -30,6 +30,7 @@
 #include "exceptions.hpp"
 #include "globalTimer.hpp"
 #include "mShake.hpp"
+#include "molecule.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
 #include "units/unit_types.hpp"
@@ -89,6 +90,8 @@ namespace constraints
     {
         if (!_constraintSettings->isShakeLikeActive())
             return;
+
+        _mShakeImpulseVirial = linalg::StaticMatrix3x3<Action>::zero();
 
         if (_constraintSettings->isShakeActivated())
             _applyShake(simulationBox, timeStep);
@@ -168,12 +171,17 @@ namespace constraints
     )
     {
         auto _ = scopedTimer(TimerId::Constraints, "MShake - Shake");
+
+        const auto velocitiesBefore = _mShakeVelocities(simulationBox);
+
         _mShake->applyMShake(
             simulationBox,
             _constraintSettings->get_mshakeMaxIter(),
             _constraintSettings->get_mshakeTolerance(),
             timeStep
         );
+
+        _addMShakeImpulseVirial(simulationBox, velocitiesBefore, true);
     }
 
     /**
@@ -293,16 +301,16 @@ namespace constraints
         const auto  velocities = simulationBox.flattenVelocities();
         const auto &timeStep   = _constraintSettings->get_optRattleTimeStep();
 
-        for (const auto &atom : simulationBox.getAtoms())
+        for (const auto &atom : simulationBox.get_atoms())
         {
-            atom->setVelocity(timeStep * atom->getForce() / atom->getMass());
+            atom->set_velocity(timeStep * atom->get_force() / atom->get_mass());
         }
 
         applyRattle(simulationBox);
 
-        for (const auto &atom : simulationBox.getAtoms())
+        for (const auto &atom : simulationBox.get_atoms())
         {
-            atom->setForce(atom->getMass() * atom->getVelocity() / timeStep);
+            atom->set_force(atom->get_mass() * atom->get_velocity() / timeStep);
         }
 
         simulationBox.deFlattenVelocities(velocities);
@@ -316,7 +324,155 @@ namespace constraints
     void Constraints::_applyMRattle(molsys::SimulationBox &simulationBox)
     {
         auto _ = scopedTimer(TimerId::Constraints, "MShake - Rattle");
+
+        const auto velocitiesBefore = _mShakeVelocities(simulationBox);
+
         _mShake->applyMRattle(simulationBox);
+
+        _addMShakeImpulseVirial(simulationBox, velocitiesBefore, false);
+    }
+
+    /**
+     * @brief the virial of the constraint forces of the last step
+     *
+     * @details call after RATTLE: SHAKE acted along the reference bond that
+     * calculateConstraintBondRefs replaced, RATTLE along the new one, and each
+     * bond only sums scalar impulses so the virial is built once here. With the
+     * molecular virial only bonds between two molecules count, through their
+     * centers of mass; M-SHAKE acts inside a molecule and only counts for the
+     * atomic virial.
+     *
+     * @param simulationBox the simulation box for periodic boundary conditions
+     * @param virialType atomic or molecular virial
+     * @param timeStep the integration time step
+     *
+     * @return VirialPerMol
+     */
+    VirialPerMol Constraints::calculateVirial(
+        const molsys::SimulationBox &simulationBox,
+        VirialType                   virialType,
+        const Time                  &timeStep
+    ) const
+    {
+        if (virialType == VirialType::ATOMIC)
+        {
+            auto impulseVirial = _mShakeImpulseVirial;
+
+            for (const auto &bondConstraint : _bondConstraints)
+            {
+                impulseVirial += tensorProduct(
+                    bondConstraint.getStepShakeRef(),
+                    bondConstraint.getShakeMomentum(timeStep)
+                );
+                impulseVirial += tensorProduct(
+                    bondConstraint.getShakeDistanceRef(),
+                    bondConstraint.getRattleMomentum()
+                );
+            }
+
+            return impulseVirial / timeStep;
+        }
+
+        auto impulseVirial = linalg::StaticMatrix3x3<Action>::zero();
+
+        for (const auto &bondConstraint : _bondConstraints)
+        {
+            const auto *molecule1 = bondConstraint.get_molecules()[0];
+            const auto *molecule2 = bondConstraint.get_molecules()[1];
+
+            if (molecule1 == molecule2)
+                continue;
+
+            auto centerOfMassDistance =
+                molecule1->get_centerOfMass() - molecule2->get_centerOfMass();
+            simulationBox.applyPBC(centerOfMassDistance);
+
+            impulseVirial += tensorProduct(
+                centerOfMassDistance,
+                bondConstraint.getShakeMomentum(timeStep) +
+                    bondConstraint.getRattleMomentum()
+            );
+        }
+
+        return impulseVirial / timeStep;
+    }
+
+    /**
+     * @brief adds the atomic impulse virial of M-SHAKE or M-RATTLE
+     *
+     * @details the impulse of each atom is its mass times its velocity
+     * change; positions are taken relative to the first atom of the molecule
+     *
+     * @param simulationBox the simulation box
+     * @param velocitiesBefore velocities of the M-SHAKE atoms before the
+     * correction, in the order of _mShakeVelocities
+     * @param useOldPositions true for M-SHAKE, which acts along the bonds of
+     * the previous step
+     */
+    void Constraints::_addMShakeImpulseVirial(
+        const molsys::SimulationBox &simulationBox,
+        const std::vector<Vel3D>    &velocitiesBefore,
+        bool                         useOldPositions
+    )
+    {
+        size_t index = 0;
+
+        for (const auto &molecule : simulationBox.get_molecules())
+        {
+            if (!_mShake->isMShakeType(molecule.get_moltype()))
+            {
+                continue;
+            }
+
+            const auto &atoms  = molecule.get_atoms();
+            const auto  origin = useOldPositions ? atoms[0]->get_positionOld()
+                                                 : atoms[0]->get_position();
+
+            for (const auto &atom : atoms)
+            {
+                auto position  = useOldPositions ? atom->get_positionOld()
+                                                 : atom->get_position();
+                position      -= origin;
+                simulationBox.applyPBC(position);
+
+                const auto momentum =
+                    atom->get_mass() *
+                    (atom->get_velocity() - velocitiesBefore[index]);
+
+                _mShakeImpulseVirial += tensorProduct(position, momentum);
+
+                ++index;
+            }
+        }
+    }
+
+    /**
+     * @brief velocities of all atoms in M-SHAKE molecules
+     *
+     * @param simulationBox the simulation box
+     *
+     * @return std::vector<Vel3D> in the order of molecules and their atoms
+     */
+    std::vector<Vel3D> Constraints::_mShakeVelocities(
+        const molsys::SimulationBox &simulationBox
+    ) const
+    {
+        std::vector<Vel3D> velocities;
+
+        for (const auto &molecule : simulationBox.get_molecules())
+        {
+            if (!_mShake->isMShakeType(molecule.get_moltype()))
+            {
+                continue;
+            }
+
+            for (const auto &atom : molecule.get_atoms())
+            {
+                velocities.push_back(atom->get_velocity());
+            }
+        }
+
+        return velocities;
     }
 
     /**

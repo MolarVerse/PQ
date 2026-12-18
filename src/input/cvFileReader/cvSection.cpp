@@ -235,7 +235,7 @@ namespace input::cv
      * @return A vector of AtomIndex objects representing the parsed atom
      * indices.
      */
-    std::vector<AtomIndex> CVSection::_parseAtomIndices(
+    std::vector<GlobalAtomIndex> CVSection::_parseAtomIndices(
         std::unordered_map<std::string, std::string> &keyValueMap,
         size_t                                        lineNumber,
         CVType                                        type
@@ -272,7 +272,7 @@ namespace input::cv
             );
         }
 
-        std::vector<AtomIndex> atomIndices;
+        std::vector<GlobalAtomIndex> atomIndices;
         atomIndices.reserve(selection.indices.size());
 
         for (const auto index : selection.indices)

@@ -25,6 +25,7 @@
 #include <string>
 
 #include "exceptions.hpp"
+#include "settings.hpp"
 #include "strongTypes.hpp"
 #include "testCVFile.hpp"
 #include "throwWithMessage.hpp"
@@ -86,7 +87,7 @@ TEST_F(TestCVFileReader, preexistingCVs)
     _cvSpecManager.addCVSpec(
         {.label       = CVLabel("known"),
          .type        = CVType::Distance,
-         .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
     );
 
     _read("bias\nharmonic cv=known target=1 k=1\nend\n");
@@ -102,7 +103,7 @@ TEST_F(TestCVFileReader, preexistingLabel)
     _cvSpecManager.addCVSpec(
         {.label       = CVLabel("bond"),
          .type        = CVType::Distance,
-         .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
     );
 
     EXPECT_THROW_MSG(
@@ -158,4 +159,56 @@ TEST_F(TestCVFileReader, errorInTheCVsComesFirst)
         "Line 2 does not contain the correct number of atom indices for CV "
         "type Distance. Expected 2. Found 1."
     );
+}
+
+/**
+ * @brief a CV file is ignored as long as enhanced sampling is off
+ */
+TEST_F(TestCVFileReader, readCVFileInactive)
+{
+    _write("cvs\nbond distance atoms=1,2\nend\n");
+
+    Settings settings;
+    settings.fileSettings.set_cvFileByUser(_fileName);
+
+    input::cv::readCVFile(settings, _cvSpecManager, _biasSpecManager);
+
+    EXPECT_TRUE(_cvSpecManager.get_specs().empty());
+    EXPECT_TRUE(_biasSpecManager.get_specs().empty());
+}
+
+/**
+ * @brief enhanced sampling without a CV file is an error
+ */
+TEST_F(TestCVFileReader, readCVFileMissingKey)
+{
+    Settings settings;
+    settings.generalSettings.set_cvsActivatedByUser(true);
+
+    EXPECT_THROW_MSG(
+        input::cv::readCVFile(settings, _cvSpecManager, _biasSpecManager),
+        exc::UserInputException,
+        "enhanced-sampling = on needs a CV file - please set \"cv_file\" in "
+        "the input file"
+    );
+}
+
+/**
+ * @brief with enhanced sampling on, the file of the settings is read
+ */
+TEST_F(TestCVFileReader, readCVFileActive)
+{
+    _write(
+        "cvs\nbond distance atoms=1,2\nend\n"
+        "bias\nharmonic cv=bond target=1.5 k=100\nend\n"
+    );
+
+    Settings settings;
+    settings.generalSettings.set_cvsActivatedByUser(true);
+    settings.fileSettings.set_cvFileByUser(_fileName);
+
+    input::cv::readCVFile(settings, _cvSpecManager, _biasSpecManager);
+
+    EXPECT_EQ(_cvSpecManager.get_specs().size(), 1);
+    EXPECT_EQ(_biasSpecManager.get_specs().size(), 1);
 }

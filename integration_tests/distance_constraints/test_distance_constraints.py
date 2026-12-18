@@ -241,7 +241,7 @@ def test_distance_constraints_are_off_by_default(test_with_data_dir):
          b"lower distance cannot be greater than upper distance"),
         ("1 1 0.9 1.1 100.0 0.0", b"atoms cannot be the same"),
         ("1 3 0.9 1.1 100.0 0.0",
-         b"Atom index 3 out of range - total number of atoms: 2"),
+         b"Atom index GlobalAtomIndex(3) out of range - total number of atoms: 2"),
     ],
     ids=["lower_above_upper", "same_atom", "atom_out_of_range"],
 )

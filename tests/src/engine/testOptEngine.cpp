@@ -72,11 +72,11 @@ namespace
         intraNonBonded::IntraNonBonded & /*intraNonBonded*/
     )
     {
-        auto &atoms = simulationBox.getAtoms();
-        atoms[0]->setForce(
+        auto &atoms = simulationBox.get_atoms();
+        atoms[0]->set_force(
             linalg::Vec3D(4.0, 2.0, 0.0) * kcal_per_mol / angstrom
         );
-        atoms[1]->setForce(Force3D::zero());
+        atoms[1]->set_force(Force3D::zero());
         physicalData.addBondEnergy(1.0 * kcal_per_mol);
     }
 
@@ -89,19 +89,19 @@ namespace
         auto atom1    = std::make_shared<molsys::Atom>();
         auto atom2    = std::make_shared<molsys::Atom>();
 
-        atom1->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-        atom2->setPosition(linalg::Vec3D(2.1, 1.0, 1.0) * angstrom);
-        atom1->setVelocity(Vel3D::zero());
-        atom2->setVelocity(Vel3D::zero());
-        atom1->setMass(1.0 * g_per_mol);
-        atom2->setMass(3.0 * g_per_mol);
-        molecule.addAtom(atom1);
-        molecule.addAtom(atom2);
+        atom1->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+        atom2->set_position(linalg::Vec3D(2.1, 1.0, 1.0) * angstrom);
+        atom1->set_velocity(Vel3D::zero());
+        atom2->set_velocity(Vel3D::zero());
+        atom1->set_mass(1.0 * g_per_mol);
+        atom2->set_mass(3.0 * g_per_mol);
+        molecule.add_atoms(atom1);
+        molecule.add_atoms(atom2);
 
         auto simulationBox = std::make_shared<molsys::SimulationBox>();
-        simulationBox->addMolecule(molecule);
-        simulationBox->addAtom(atom1);
-        simulationBox->addAtom(atom2);
+        simulationBox->add_molecules(molecule);
+        simulationBox->add_atoms(atom1);
+        simulationBox->add_atoms(atom2);
         simulationBox->setBox(
             molsys::OrthorhombicBox{
                 {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -109,13 +109,13 @@ namespace
             false
         );
 
-        auto *moleculePtr = simulationBox->getMolecules().data();
+        auto *moleculePtr = simulationBox->get_molecules().data();
         constraints.addBondConstraint(
             constraints::BondConstraint(
                 moleculePtr,
                 moleculePtr,
-                AtomIndex{0},
-                AtomIndex{1},
+                MolecularAtomIndex{0},
+                MolecularAtomIndex{1},
                 1.1 * angstrom
             )
         );
@@ -233,9 +233,9 @@ TEST(TestOptEngine, evaluateConstrainedProjectsTheForcesOntoShake)
 
     EXPECT_NEAR(energy.numerical_value_in(kcal_per_mol), 1.0, 1e-12);
 
-    const auto &atoms = simulationBox->getAtoms();
+    const auto &atoms = simulationBox->get_atoms();
     EXPECT_THAT(
-        atoms[0]->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        atoms[0]->get_force().numerical_value_in(kcal_per_mol / angstrom),
         testing::ElementsAre(
             testing::DoubleNear(1.0, 1e-9),
             testing::DoubleNear(2.0, 1e-9),
@@ -243,7 +243,7 @@ TEST(TestOptEngine, evaluateConstrainedProjectsTheForcesOntoShake)
         )
     );
     EXPECT_THAT(
-        atoms[1]->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        atoms[1]->get_force().numerical_value_in(kcal_per_mol / angstrom),
         testing::ElementsAre(
             testing::DoubleNear(3.0, 1e-9),
             testing::DoubleNear(0.0, 1e-9),
@@ -273,7 +273,7 @@ TEST(TestOptEngine, evaluateConstrainedWithoutConstraintsKeepsTheForces)
     );
 
     EXPECT_THAT(
-        simulationBox->getAtoms()[0]->getForce().numerical_value_in(
+        simulationBox->get_atoms()[0]->get_force().numerical_value_in(
             kcal_per_mol / angstrom
         ),
         testing::ElementsAre(4.0, 2.0, 0.0)

@@ -54,5 +54,13 @@
     "steps": 1,
     "count_steps": 1,
     "description": "chignolin in water, 7382 atoms, force field with SHAKE/RATTLE, Wolf Coulomb"
+  },
+  {
+    "name": "example_h2o_mm_umbrella",
+    "source": "examples/h2o_mm_umbrella",
+    "input": "run-01.in",
+    "steps": 200000,
+    "count_steps": 2000,
+    "description": "two waters with three collective variables and two harmonic biases, output every 20th step"
   }
 ]

@@ -67,8 +67,8 @@ namespace input::topology
             );
         }
 
-        auto atom1      = stoul(lineElements[0]);
-        auto atom2      = stoul(lineElements[1]);
+        auto atom1      = GlobalAtomIndex{stoul(lineElements[0])};
+        auto atom2      = GlobalAtomIndex{stoul(lineElements[1])};
         auto bondLength = stod(lineElements[2]) * angstrom;
         // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/912
         // auto linker = lineElements[3];

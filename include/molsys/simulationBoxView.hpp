@@ -75,7 +75,7 @@ namespace molsys
     template <typename Derived>
     auto& SimulationBoxView<Derived>::_getAtoms() const
     {
-        return static_cast<const Derived&>(*this).getAtoms();
+        return static_cast<const Derived&>(*this).get_atoms();
     }
 
     /**
@@ -86,7 +86,7 @@ namespace molsys
     template <typename Derived>
     auto& SimulationBoxView<Derived>::_getAtoms()
     {
-        return static_cast<Derived&>(*this).getAtoms();
+        return static_cast<Derived&>(*this).get_atoms();
     }
 
     /**
@@ -97,7 +97,7 @@ namespace molsys
     template <typename Derived>
     auto& SimulationBoxView<Derived>::_getMolecules() const
     {
-        return static_cast<const Derived&>(*this).getMolecules();
+        return static_cast<const Derived&>(*this).get_molecules();
     }
 
     /**
@@ -108,7 +108,7 @@ namespace molsys
     template <typename Derived>
     auto& SimulationBoxView<Derived>::_getMolecules()
     {
-        return static_cast<Derived&>(*this).getMolecules();
+        return static_cast<Derived&>(*this).get_molecules();
     }
 
     /**
@@ -124,23 +124,23 @@ namespace molsys
     auto SimulationBoxView<Derived>::getActiveAtoms()
     {
         return _getAtoms() | pqviews::filter([](const auto& atom)
-                                             { return atom->isActive(); });
+                                             { return atom->get_isActive(); });
     }
 
     /**
-     * @brief get all QM atoms using range-based filtering
+     * @brief get all active atoms using range-based filtering
      *
-     * @return a view/iterator of QM atoms filtered from all atoms
+     * @return a view/iterator of active atoms filtered from all atoms
      *
      * @details This function returns a range-based view that filters atoms
-     *          from _atoms based on whether they are designated as QM
+     *          from _atoms based on whether they are designated as active
      * atoms.
      */
     template <typename Derived>
     auto SimulationBoxView<Derived>::getActiveAtoms() const
     {
         return _getAtoms() | pqviews::filter([](const auto& atom)
-                                             { return atom->isActive(); });
+                                             { return atom->get_isActive(); });
     }
 
     /**
@@ -153,7 +153,7 @@ namespace molsys
     {
         return getActiveAtoms() |
                pqviews::transform([](const auto& atom)
-                                  { return atom->getAtomicNumber(); });
+                                  { return atom->get_atomicNumber(); });
     }
 
     /**
@@ -173,7 +173,8 @@ namespace molsys
     auto SimulationBoxView<Derived>::getActiveMolecules()
     {
         return _getMolecules() |
-               pqviews::filter([](const auto& mol) { return mol.isActive(); });
+               pqviews::filter([](const auto& mol)
+                               { return mol.get_isActive(); });
     }
 
     /**
@@ -193,7 +194,8 @@ namespace molsys
     auto SimulationBoxView<Derived>::getActiveMolecules() const
     {
         return _getMolecules() |
-               pqviews::filter([](const auto& mol) { return mol.isActive(); });
+               pqviews::filter([](const auto& mol)
+                               { return mol.get_isActive(); });
     }
 
     /**
@@ -211,7 +213,7 @@ namespace molsys
     {
         return _getMolecules() |
                pqviews::filter([zone](auto& mol)
-                               { return mol.getHybridZone() == zone; });
+                               { return mol.get_hybridZone() == zone; });
     }
 
     /**
@@ -231,7 +233,7 @@ namespace molsys
     {
         return _getMolecules() |
                pqviews::filter([zone](const auto& mol)
-                               { return mol.getHybridZone() == zone; });
+                               { return mol.get_hybridZone() == zone; });
     }
 
     /**
@@ -250,7 +252,7 @@ namespace molsys
     {
         return _getMolecules() |
                pqviews::filter([zone](auto& mol)
-                               { return mol.getHybridZone() != zone; });
+                               { return mol.get_hybridZone() != zone; });
     }
 
     /**
@@ -271,7 +273,7 @@ namespace molsys
     {
         return _getMolecules() |
                pqviews::filter([zone](const auto& mol)
-                               { return mol.getHybridZone() != zone; });
+                               { return mol.get_hybridZone() != zone; });
     }
 
     /**
@@ -287,7 +289,7 @@ namespace molsys
     auto SimulationBoxView<Derived>::getInactiveMolecules()
     {
         return _getMolecules() |
-               pqviews::filter([](auto& mol) { return !mol.isActive(); });
+               pqviews::filter([](auto& mol) { return !mol.get_isActive(); });
     }
 
     /**
@@ -303,7 +305,8 @@ namespace molsys
     auto SimulationBoxView<Derived>::getInactiveMolecules() const
     {
         return _getMolecules() |
-               pqviews::filter([](const auto& mol) { return !mol.isActive(); });
+               pqviews::filter([](const auto& mol)
+                               { return !mol.get_isActive(); });
     }
 
     /**
@@ -322,10 +325,10 @@ namespace molsys
         return _getMolecules() |
                pqviews::filter(
                    [waterType =
-                        static_cast<Derived&>(*this).getWaterType()](auto& mol)
+                        static_cast<Derived&>(*this).get_waterType()](auto& mol)
                    {
-                       return waterType && mol.getMoltype() == *waterType &&
-                              mol.isActive();
+                       return waterType && mol.get_moltype() == *waterType &&
+                              mol.get_isActive();
                    }
                );
     }
@@ -345,11 +348,12 @@ namespace molsys
     {
         return _getMolecules() |
                pqviews::filter(
-                   [waterType = static_cast<const Derived&>(*this).getWaterType(
-                    )](const auto& mol)
+                   [waterType =
+                        static_cast<const Derived&>(*this).get_waterType(
+                        )](const auto& mol)
                    {
-                       return waterType && mol.getMoltype() == *waterType &&
-                              mol.isActive();
+                       return waterType && mol.get_moltype() == *waterType &&
+                              mol.get_isActive();
                    }
                );
     }

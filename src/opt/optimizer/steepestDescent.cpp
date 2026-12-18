@@ -51,7 +51,7 @@ namespace opt
         molsys::SimulationBox& simulationBox
     )
     {
-        const auto& atoms = simulationBox.getAtoms();
+        const auto& atoms = simulationBox.get_atoms();
 
         // we need here this special handling as the learning rate dimension
         // differs depending on the type of optimizer
@@ -60,14 +60,14 @@ namespace opt
 
         for (const auto& atom : atoms)
         {
-            const auto force = atom->getForce();
-            const auto pos   = atom->getPosition();
+            const auto force = atom->get_force();
+            const auto pos   = atom->get_position();
 
             auto pos_new = pos + learningRateQuantity * force;
             simulationBox.applyPBC(pos_new);
 
-            atom->setPositionOld(pos);
-            atom->setPosition(pos_new);
+            atom->set_positionOld(pos);
+            atom->set_position(pos_new);
         }
     }
 

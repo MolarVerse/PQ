@@ -89,6 +89,7 @@ namespace engine
         }
 
         getEngineOutput().waitForFrames();
+        getEngineOutput().getTrajOutput().close();
 
         timings::GlobalTimer::get().stopSimulationTimer();
 
@@ -169,6 +170,14 @@ namespace engine
         _integrator->secondStep(get_simulationBox(), timeStep);
 
         get_constraints().applyRattle(get_simulationBox());
+
+        get_physicalData().addVirial(
+            get_constraints().calculateVirial(
+                get_simulationBox(),
+                getSettings().manostatSettings.get_virial(),
+                timeStep
+            )
+        );
 
         _thermostat->applyThermostat(
             get_simulationBox(),
@@ -263,7 +272,7 @@ namespace engine
                 get_simulationBox(),
                 *_thermostat,
                 effStep,
-                get_physicalData().getPotentialEnergy(),
+                get_physicalData(),
                 totalSimulationTime
             );
 
@@ -279,7 +288,7 @@ namespace engine
 
             getEngineOutput().writeBoxFile(
                 effStep,
-                get_simulationBox().getBox()
+                *get_simulationBox().get_box()
             );
 
             // bias file is an instantaneous snapshot of the biasing variables

@@ -31,4 +31,5 @@ add_subdirectory(external)
 
 if(BUILD_WITH_ASE)
     add_subdirectory(ase)
+    add_subdirectory(symmetrix)
 endif()

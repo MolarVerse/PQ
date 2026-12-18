@@ -1,0 +1,1 @@
+- `PQ --validate` accepts an input with a water model (`water_inter`) and without a `guff.dat`, which the simulation itself always did.

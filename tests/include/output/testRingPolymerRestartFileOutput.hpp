@@ -79,37 +79,37 @@ inline void TestRingPolymerRestartFileOutput::SetUp()
     const auto atom1_2 = std::make_shared<molsys::Atom>();
     const auto atom2_2 = std::make_shared<molsys::Atom>();
 
-    atom1_1->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    atom2_1->setPosition(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
-    atom1_1->setForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
-    atom2_1->setForce(linalg::Vec3D(2.0, 3.0, 4.0) * kcal_per_mol / angstrom);
-    atom1_1->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
-    atom2_1->setVelocity(linalg::Vec3D(3.0, 4.0, 5.0) * angstrom / s);
-    atom1_1->setName("H");
-    atom2_1->setName("O");
-    atom1_1->setPartialCharge(1.0 * elementary_charge);
-    atom2_1->setPartialCharge(-1.0 * elementary_charge);
-    molecule1_1.setMoltype(MolType{1});
-    molecule1_1.addAtom(atom1_1);
-    molecule1_1.addAtom(atom2_1);
+    atom1_1->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom2_1->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    atom1_1->set_force(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
+    atom2_1->set_force(linalg::Vec3D(2.0, 3.0, 4.0) * kcal_per_mol / angstrom);
+    atom1_1->set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
+    atom2_1->set_velocity(linalg::Vec3D(3.0, 4.0, 5.0) * angstrom / s);
+    atom1_1->set_name("H");
+    atom2_1->set_name("O");
+    atom1_1->set_partialCharge(1.0 * elementary_charge);
+    atom2_1->set_partialCharge(-1.0 * elementary_charge);
+    molecule1_1.set_moltype(MolType{1});
+    molecule1_1.add_atoms(atom1_1);
+    molecule1_1.add_atoms(atom2_1);
 
-    atom1_2->setPosition((linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * angstrom);
-    atom2_2->setPosition((linalg::Vec3D(1.0, 2.0, 3.0) + 1.0) * angstrom);
-    atom1_2->setForce(
+    atom1_2->set_position((linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * angstrom);
+    atom2_2->set_position((linalg::Vec3D(1.0, 2.0, 3.0) + 1.0) * angstrom);
+    atom1_2->set_force(
         (linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * kcal_per_mol / angstrom
     );
-    atom2_2->setForce(
+    atom2_2->set_force(
         (linalg::Vec3D(2.0, 3.0, 4.0) + 1.0) * kcal_per_mol / angstrom
     );
-    atom1_2->setVelocity((linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * angstrom / s);
-    atom2_2->setVelocity((linalg::Vec3D(3.0, 4.0, 5.0) + 1.0) * angstrom / s);
-    atom1_2->setName("H");
-    atom2_2->setName("O");
-    atom1_2->setPartialCharge(1.0 * elementary_charge);
-    atom2_2->setPartialCharge(-1.0 * elementary_charge);
-    molecule1_2.setMoltype(MolType{1});
-    molecule1_2.addAtom(atom1_2);
-    molecule1_2.addAtom(atom2_2);
+    atom1_2->set_velocity((linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * angstrom / s);
+    atom2_2->set_velocity((linalg::Vec3D(3.0, 4.0, 5.0) + 1.0) * angstrom / s);
+    atom1_2->set_name("H");
+    atom2_2->set_name("O");
+    atom1_2->set_partialCharge(1.0 * elementary_charge);
+    atom2_2->set_partialCharge(-1.0 * elementary_charge);
+    molecule1_2.set_moltype(MolType{1});
+    molecule1_2.add_atoms(atom1_2);
+    molecule1_2.add_atoms(atom2_2);
 
     auto molecule2_1 = molsys::Molecule();
     auto molecule2_2 = molsys::Molecule();
@@ -117,29 +117,29 @@ inline void TestRingPolymerRestartFileOutput::SetUp()
     const auto atom3_1 = std::make_shared<molsys::Atom>();
     const auto atom3_2 = std::make_shared<molsys::Atom>();
 
-    atom3_1->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    atom3_1->setForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
-    atom3_1->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
-    atom3_1->setName("Ar");
-    atom3_1->setPartialCharge(0.0 * elementary_charge);
-    molecule2_1.setMoltype(MolType{2});
-    molecule2_1.addAtom(atom3_1);
+    atom3_1->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom3_1->set_force(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
+    atom3_1->set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
+    atom3_1->set_name("Ar");
+    atom3_1->set_partialCharge(0.0 * elementary_charge);
+    molecule2_1.set_moltype(MolType{2});
+    molecule2_1.add_atoms(atom3_1);
 
-    atom3_2->setPosition((linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * angstrom);
-    atom3_2->setForce(
+    atom3_2->set_position((linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * angstrom);
+    atom3_2->set_force(
         (linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * kcal_per_mol / angstrom
     );
-    atom3_2->setVelocity((linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * angstrom / s);
-    atom3_2->setName("Ar");
-    atom3_2->setPartialCharge(0.0 * elementary_charge);
-    molecule2_2.setMoltype(MolType{2});
-    molecule2_2.addAtom(atom3_2);
+    atom3_2->set_velocity((linalg::Vec3D(1.0, 1.0, 1.0) + 1.0) * angstrom / s);
+    atom3_2->set_name("Ar");
+    atom3_2->set_partialCharge(0.0 * elementary_charge);
+    molecule2_2.set_moltype(MolType{2});
+    molecule2_2.add_atoms(atom3_2);
 
-    _simulationBox1->addMolecule(molecule1_1);
-    _simulationBox1->addMolecule(molecule2_1);
+    _simulationBox1->add_molecules(molecule1_1);
+    _simulationBox1->add_molecules(molecule2_1);
 
-    _simulationBox2->addMolecule(molecule1_2);
-    _simulationBox2->addMolecule(molecule2_2);
+    _simulationBox2->add_molecules(molecule1_2);
+    _simulationBox2->add_molecules(molecule2_2);
 
     _beads.push_back(*_simulationBox1);
     _beads.push_back(*_simulationBox2);

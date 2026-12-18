@@ -1,0 +1,1 @@
+- `mace_mode = ultrafast` no longer rebuilds its neighbor list when PQ wraps an atom into the box: about 40% less time per step when atoms cross the box boundary (SrTiO3, 320 atoms: 1.82 → 1.09 ms per step) (#1484).

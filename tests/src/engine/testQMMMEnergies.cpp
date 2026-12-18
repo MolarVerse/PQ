@@ -159,17 +159,17 @@ TEST_F(QMMMEnergiesTest, sumsReferenceEnergiesOfActiveMolecules)
     water.setQMReferenceEnergy(-10.0 * kcal_per_mol);
     auto ion = molsys::MoleculeType{MolType{2}};
     ion.setQMReferenceEnergy(3.0 * kcal_per_mol);
-    simBox.addMoleculeType(water);
-    simBox.addMoleculeType(ion);
+    simBox.add_moleculeTypes(water);
+    simBox.add_moleculeTypes(ion);
 
     auto inactiveWater = molsys::Molecule{MolType{1}};
     inactiveWater.deactivateMolecule();
 
-    simBox.addMolecule(molsys::Molecule{MolType{1}});
-    simBox.addMolecule(molsys::Molecule{MolType{1}});
-    simBox.addMolecule(inactiveWater);
-    simBox.addMolecule(molsys::Molecule{MolType{2}});
-    simBox.addMolecule(molsys::Molecule{MolType{0}});
+    simBox.add_molecules(molsys::Molecule{MolType{1}});
+    simBox.add_molecules(molsys::Molecule{MolType{1}});
+    simBox.add_molecules(inactiveWater);
+    simBox.add_molecules(molsys::Molecule{MolType{2}});
+    simBox.add_molecules(molsys::Molecule{MolType{0}});
 
     auto &data = engine.get_physicalData();
     data.set_qmEnergy(100.0 * kcal_per_mol);

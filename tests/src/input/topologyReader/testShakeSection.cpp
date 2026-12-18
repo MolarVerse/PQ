@@ -55,10 +55,13 @@ TEST_F(TestTopologySection, processSectionShake)
     const auto& molecules       = bondConstraint0.get_molecules();
     const auto& atomIndices     = bondConstraint0.get_atomIndices();
 
-    EXPECT_EQ(molecules[0], _engine->get_simulationBox().getMolecules().data());
-    EXPECT_EQ(molecules[1], &(_engine->get_simulationBox().getMolecules()[1]));
-    EXPECT_EQ(atomIndices[0], AtomIndex{0});
-    EXPECT_EQ(atomIndices[1], AtomIndex{0});
+    EXPECT_EQ(
+        molecules[0],
+        _engine->get_simulationBox().get_molecules().data()
+    );
+    EXPECT_EQ(molecules[1], &(_engine->get_simulationBox().get_molecules()[1]));
+    EXPECT_EQ(atomIndices[0], MolecularAtomIndex{0});
+    EXPECT_EQ(atomIndices[1], MolecularAtomIndex{0});
     EXPECT_EQ(bondConstraint0.getTargetBondLength(), 1.0 * angstrom);
 
     lineElements = {"1", "1", "1.0", "0"};

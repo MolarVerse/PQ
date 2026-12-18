@@ -308,17 +308,17 @@ namespace molsys
         const auto &box        = simulationBox.getBoxDimensions();
         const auto  nMolecules = simulationBox.getNumberOfMolecules();
 
-        for (size_t i = 0; i < nMolecules; ++i)
+        for (MoleculeIndex i{0}; i < nMolecules; ++i)
         {
-            auto *molecule = &simulationBox.getMolecule(i);
+            auto *molecule = &simulationBox.get_molecules(i);
             auto  mapCellIndexToAtomPointers =
                 std::map<size_t, std::vector<Atom *>>();
 
             const auto nAtomsInMolecule = molecule->getNumberOfAtoms();
 
-            for (AtomIndex j{0}; j.get() < nAtomsInMolecule; ++j)
+            for (MolecularAtomIndex j{0}; j.get() < nAtomsInMolecule; ++j)
             {
-                auto      *atom     = &molecule->getAtom(j);
+                auto      &atom     = molecule->get_atoms(j);
                 const auto position = molecule->getAtomPosition(j);
 
                 const auto atomCellIndices = getCellIndexOfAtom(box, position);
@@ -333,7 +333,8 @@ namespace molsys
                     );
                 }
 
-                mapCellIndexToAtomPointers[cellIndexScalar].push_back(atom);
+                mapCellIndexToAtomPointers[cellIndexScalar].push_back(atom.get()
+                );
             }
 
             auto addMoleculeAndAtomPointersToCell = [this, molecule](auto &pair)

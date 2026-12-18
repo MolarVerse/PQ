@@ -62,9 +62,9 @@ namespace benchmarkSetup
                         (-boxEdge / 2.0) +
                             ((static_cast<double>(z) + 0.5) * cellEdge),
                     };
-                    atom->setPosition(position);
-                    atom->setPositionOld(position);
-                    atom->setVelocity(
+                    atom->set_position(position);
+                    atom->set_positionOld(position);
+                    atom->set_velocity(
                         linalg::Vec3D{
                             0.001 * static_cast<double>(atomIndex + 1),
                             -0.015,
@@ -72,24 +72,24 @@ namespace benchmarkSetup
                         } *
                         angstrom / s
                     );
-                    atom->setForce(
+                    atom->set_force(
                         linalg::Vec3D{0.1, -0.2, 0.05} * kcal_per_mol / angstrom
                     );
-                    atom->setMass(12.0 * g_per_mol);
-                    atom->setAtomType(AtomType{0});
-                    atom->setInternalGlobalVDWType(VdwType{0});
+                    atom->set_mass(12.0 * g_per_mol);
+                    atom->set_atomType(AtomType{0});
+                    atom->set_internalGlobalVDWType(VdwType{0});
                     const auto charge = atomIndex++ % 2 == 0 ? 0.4 : -0.4;
-                    atom->setPartialCharge(charge * elementary_charge);
-                    atom->setShiftForce(
+                    atom->set_partialCharge(charge * elementary_charge);
+                    atom->set_shiftForce(
                         linalg::Vec3D{0.0, 0.0, 0.0} * kcal_per_mol
                     );
 
                     molsys::Molecule molecule;
-                    molecule.setMoltype(MolType{1});
-                    molecule.addAtom(atom);
+                    molecule.set_moltype(MolType{1});
+                    molecule.add_atoms(atom);
 
-                    simulationBox.addAtom(atom);
-                    simulationBox.addMolecule(molecule);
+                    simulationBox.add_atoms(atom);
+                    simulationBox.add_molecules(molecule);
                 }
             }
         }
@@ -104,8 +104,8 @@ namespace benchmarkSetup
     inline void resetForces(molsys::SimulationBox& simulationBox)
     {
         simulationBox.resetForces();
-        for (const auto& atom : simulationBox.getAtoms())
-            atom->setShiftForce(linalg::Vec3D{0.0, 0.0, 0.0} * kcal_per_mol);
+        for (const auto& atom : simulationBox.get_atoms())
+            atom->set_shiftForce(linalg::Vec3D{0.0, 0.0, 0.0} * kcal_per_mol);
     }
 }   // namespace benchmarkSetup
 

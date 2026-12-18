@@ -66,8 +66,8 @@ namespace
             const auto scalar = 0.1 * std::sin(static_cast<double>(i));
 
             auto atom = std::make_shared<molsys::Atom>();
-            atom->setMass(masses[i % masses.size()]);
-            atom->setPosition(
+            atom->set_mass(masses[i % masses.size()]);
+            atom->set_position(
                 linalg::Vec3D(
                     (1.5 * x) + scalar,
                     (1.5 * y) - scalar,
@@ -75,13 +75,13 @@ namespace
                 ) *
                 angstrom
             );
-            atom->setVelocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
+            atom->set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
 
-            totalMass += atom->getMass();
-            box->addAtom(atom);
+            totalMass += atom->get_mass();
+            box->add_atoms(atom);
         }
 
-        box->setTotalMass(totalMass);
+        box->set_totalMass(totalMass);
         box->calculateDegreesOfFreedom();
         box->calculateCenterOfMass();
 
@@ -114,8 +114,8 @@ namespace
     std::vector<Vel3D> velocitiesOf(molsys::SimulationBox &simulationBox)
     {
         std::vector<Vel3D> velocities;
-        for (const auto &atom : simulationBox.getAtoms())
-            velocities.push_back(atom->getVelocity());
+        for (const auto &atom : simulationBox.get_atoms())
+            velocities.push_back(atom->get_velocity());
         return velocities;
     }
 
@@ -123,8 +123,8 @@ namespace
     Momentum momentumScale(molsys::SimulationBox &simulationBox)
     {
         Momentum scale = Momentum::zero();
-        for (const auto &atom : simulationBox.getAtoms())
-            scale += atom->getMass() * norm(atom->getVelocity());
+        for (const auto &atom : simulationBox.get_atoms())
+            scale += atom->get_mass() * norm(atom->get_velocity());
         return scale;
     }
 
@@ -132,14 +132,14 @@ namespace
     AngularMomentum angularMomentumScale(molsys::SimulationBox &simulationBox)
     {
         simulationBox.calculateCenterOfMass();
-        const auto centerOfMass = simulationBox.getCenterOfMass();
+        const auto centerOfMass = simulationBox.get_centerOfMass();
 
         AngularMomentum scale = AngularMomentum::zero();
-        for (const auto &atom : simulationBox.getAtoms())
+        for (const auto &atom : simulationBox.get_atoms())
         {
-            const auto relativePosition = atom->getPosition() - centerOfMass;
-            scale += atom->getMass() * norm(relativePosition) *
-                     norm(atom->getVelocity());
+            const auto relativePosition = atom->get_position() - centerOfMass;
+            scale += atom->get_mass() * norm(relativePosition) *
+                     norm(atom->get_velocity());
         }
         return scale;
     }
@@ -282,9 +282,9 @@ TEST(TestMaxwellBoltzmann, initializeVelocitiesGivesFiniteNonZeroVelocities)
     maxwellBoltzmann::MaxwellBoltzmann(generalSettings)
         .initializeVelocities(*box, toTemperature(300.0));
 
-    for (const auto &atom : box->getAtoms())
+    for (const auto &atom : box->get_atoms())
     {
-        const auto velocity = atom->getVelocity();
+        const auto velocity = atom->get_velocity();
         EXPECT_GT(norm(velocity), 0.0 * angstrom / s);
         for (size_t i = 0; i < 3; ++i) EXPECT_TRUE(isfinite(velocity[i]));
     }
@@ -308,15 +308,15 @@ TEST(
     for (size_t i = 0; i < box->getNumberOfAtoms(); ++i)
     {
         EXPECT_EQ(
-            box->getAtoms()[i]->getPosition(),
-            reference->getAtoms()[i]->getPosition()
+            box->get_atoms()[i]->get_position(),
+            reference->get_atoms()[i]->get_position()
         );
         EXPECT_EQ(
-            box->getAtoms()[i]->getMass(),
-            reference->getAtoms()[i]->getMass()
+            box->get_atoms()[i]->get_mass(),
+            reference->get_atoms()[i]->get_mass()
         );
     }
-    EXPECT_EQ(box->getTotalMass(), reference->getTotalMass());
+    EXPECT_EQ(box->get_totalMass(), reference->get_totalMass());
 
     delete reference;
     delete box;

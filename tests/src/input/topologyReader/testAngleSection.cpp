@@ -51,12 +51,12 @@ TEST_F(TestTopologySection, processSectionAngle)
     const auto& simBox = _engine->get_simulationBox();
 
     EXPECT_EQ(angles.size(), 1);
-    EXPECT_EQ(angles[0].get_molecules()[0], simBox.getMolecules().data());
-    EXPECT_EQ(angles[0].get_molecules()[1], &(simBox.getMolecules()[1]));
-    EXPECT_EQ(angles[0].get_molecules()[2], &(simBox.getMolecules()[1]));
-    EXPECT_EQ(angles[0].get_atomIndices()[0], AtomIndex{0});
-    EXPECT_EQ(angles[0].get_atomIndices()[1], AtomIndex{0});
-    EXPECT_EQ(angles[0].get_atomIndices()[2], AtomIndex{1});
+    EXPECT_EQ(angles[0].get_molecules()[0], simBox.get_molecules().data());
+    EXPECT_EQ(angles[0].get_molecules()[1], &(simBox.get_molecules()[1]));
+    EXPECT_EQ(angles[0].get_molecules()[2], &(simBox.get_molecules()[1]));
+    EXPECT_EQ(angles[0].get_atomIndices()[0], MolecularAtomIndex{0});
+    EXPECT_EQ(angles[0].get_atomIndices()[1], MolecularAtomIndex{0});
+    EXPECT_EQ(angles[0].get_atomIndices()[2], MolecularAtomIndex{1});
     EXPECT_EQ(angles[0].getType(), AngleId{7});
     EXPECT_EQ(angles[0].isLinker(), false);
 

@@ -58,13 +58,14 @@ std::unique_ptr<cv::BiasManager> TestBiasManager::_makeManager() const
     const std::vector<cv::CVSpec> cvSpecs = {
         {.label       = CVLabel{"d2"},
          .type        = CVType::Distance,
-         .atomIndices = {AtomIndex{1}, AtomIndex{2}}},
+         .atomIndices = {GlobalAtomIndex{1}, GlobalAtomIndex{2}}},
         {.label       = CVLabel{"d1"},
          .type        = CVType::Distance,
-         .atomIndices = {AtomIndex{0}, AtomIndex{1}}},
-        {.label       = CVLabel{"a1"},
-         .type        = CVType::Angle,
-         .atomIndices = {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}},
+         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}},
+        {.label = CVLabel{"a1"},
+         .type  = CVType::Angle,
+         .atomIndices =
+             {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}},
     };
     const std::vector<cv::BiasSpec> biasSpecs = {
         cv::HarmonicSpec<Distance>{
@@ -207,7 +208,7 @@ TEST_F(TestBiasManager, virialUsesTheMinimumImage)
     const std::vector<cv::CVSpec> cvSpecs = {
         {.label       = CVLabel{"wrapped"},
          .type        = CVType::Distance,
-         .atomIndices = {AtomIndex{3}, AtomIndex{4}}},
+         .atomIndices = {GlobalAtomIndex{3}, GlobalAtomIndex{4}}},
     };
     auto manager = std::make_unique<cv::BiasManager>(
         cv::makeCVs(cvSpecs, _simulationBox),
@@ -279,6 +280,6 @@ TEST_F(TestBiasManager, twoBiasesOnTheSameCV)
     );
 
     // the first bias pulls with 10, the second one pushes with 4 kcal/mol/A
-    EXPECT_NEAR(_force(_simulationBox.getAtoms()[0].get(), 0), 6.0, 1.0e-12);
-    EXPECT_NEAR(_force(_simulationBox.getAtoms()[1].get(), 0), -6.0, 1.0e-12);
+    EXPECT_NEAR(_force(_simulationBox.get_atoms()[0].get(), 0), 6.0, 1.0e-12);
+    EXPECT_NEAR(_force(_simulationBox.get_atoms()[1].get(), 0), -6.0, 1.0e-12);
 }

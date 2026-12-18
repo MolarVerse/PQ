@@ -30,6 +30,7 @@
 #include "evaluator.hpp"
 #include "exceptions.hpp"
 #include "interrupt.hpp"
+#include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 
 namespace opt
@@ -50,13 +51,13 @@ namespace opt
             const Pos             &displacement
         )
         {
-            const auto atomIndex = coordinateIndex / 3;
+            const auto atomIndex = GlobalAtomIndex{coordinateIndex / 3};
             const auto dimension = coordinateIndex % 3;
 
-            auto position = simulationBox.getAtom(atomIndex).getPosition();
+            auto position = simulationBox.get_atoms(atomIndex).get_position();
             position[dimension] += displacement;
 
-            simulationBox.getAtom(atomIndex).setPosition(position);
+            simulationBox.get_atoms(atomIndex).set_position(position);
         }
 
         /**
@@ -110,8 +111,13 @@ namespace opt
         const std::vector<Pos3D> &positions
     )
     {
-        for (size_t atomIndex = 0; atomIndex < positions.size(); ++atomIndex)
-            simulationBox.getAtom(atomIndex).setPosition(positions[atomIndex]);
+        for (GlobalAtomIndex atomIndex{0}; atomIndex < positions.size();
+             ++atomIndex)
+        {
+            simulationBox.get_atoms(atomIndex).set_position(
+                positions[atomIndex.get()]
+            );
+        }
     }
 
     /**
