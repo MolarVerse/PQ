@@ -83,7 +83,7 @@ Stores every frame as an `ASE <https://wiki.fysik.dtu.dk/ase/>`_ trajectory (ULM
 
 All values are in ASE units: Å, eV, eV/Å, amu, *e* and momenta in amu Å per ASE time unit, so ``atoms.get_velocities()`` gives velocities in Å per ASE time unit (multiply by ``ase.units.fs`` for Å/fs).
 
-PQ's box is centred on the origin: every position is wrapped to fractional coordinates from −0.5 to 0.5 (−L/2 to L/2 in an orthorhombic box). ASE's cell goes from 0 to L, so ``atoms.wrap()`` moves about half of the atoms by one box vector. Call ``atoms.wrap()`` once after reading to get ASE's convention; distances between atoms with periodic boundaries do not change.
+PQ's box is centred on the origin: every position is wrapped to fractional coordinates from −0.5 to 0.5 (−L/2 to L/2 in an orthorhombic box). ASE's cell goes from 0 to L. Call ``atoms.wrap()`` once after reading to get ASE's convention. This moves every atom with a negative fractional coordinate, but distances between atoms with periodic boundaries do not change.
 
 .. _zarrTrajFile:
 
