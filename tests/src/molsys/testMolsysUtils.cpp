@@ -37,7 +37,7 @@ namespace
     struct AtomSpec
     {
         double x;
-        double mass;
+        double weightInGPerMol;
     };
 
     std::vector<std::shared_ptr<molsys::Atom>> makeAtoms(
@@ -45,11 +45,12 @@ namespace
     )
     {
         std::vector<std::shared_ptr<molsys::Atom>> atoms;
+        atoms.reserve(specs.size());
         for (const auto &spec : specs)
         {
             auto atom = std::make_shared<molsys::Atom>();
             atom->set_position(linalg::Vec3D{spec.x, 0.0, 0.0} * angstrom);
-            atom->set_mass(spec.mass * g_per_mol);
+            atom->set_mass(spec.weightInGPerMol * g_per_mol);
             atoms.push_back(atom);
         }
         return atoms;
@@ -60,6 +61,7 @@ namespace
     )
     {
         std::vector<molsys::Atom *> pointers;
+        pointers.reserve(atoms.size());
         for (const auto &atom : atoms)
         {
             pointers.push_back(atom.get());
@@ -76,9 +78,9 @@ namespace
 
     void expectPosition(
         const Pos3D &position,
-        const double xValue,
-        const double yValue,
-        const double zValue
+        double       xValue,
+        double       yValue,
+        double       zValue
     )
     {
         EXPECT_NEAR(
@@ -101,8 +103,9 @@ namespace
 
 TEST(TestMolsysUtils, centerOfMassWithoutReferenceIsThePlainWeightedMean)
 {
-    const auto atoms =
-        makeAtoms({{.x = 9.5, .mass = 1.0}, {.x = 0.5, .mass = 3.0}});
+    const auto atoms = makeAtoms(
+        {{.x = 9.5, .weightInGPerMol = 1.0}, {.x = 0.5, .weightInGPerMol = 3.0}}
+    );
     const auto box = makeBox();
 
     const auto center =
@@ -114,8 +117,9 @@ TEST(TestMolsysUtils, centerOfMassWithoutReferenceIsThePlainWeightedMean)
 
 TEST(TestMolsysUtils, centerOfMassWithReferenceUsesTheMinimumImage)
 {
-    const auto atoms =
-        makeAtoms({{.x = 9.5, .mass = 1.0}, {.x = 0.5, .mass = 3.0}});
+    const auto atoms = makeAtoms(
+        {{.x = 9.5, .weightInGPerMol = 1.0}, {.x = 0.5, .weightInGPerMol = 3.0}}
+    );
     const auto box = makeBox();
 
     const auto center = molsys::calcCenter<molsys::CenterType::CenterOfMass>(
@@ -131,8 +135,9 @@ TEST(TestMolsysUtils, centerOfMassWithReferenceUsesTheMinimumImage)
 
 TEST(TestMolsysUtils, centerOfMassInsideTheBoxDoesNotDependOnTheReference)
 {
-    const auto atoms =
-        makeAtoms({{.x = 2.0, .mass = 1.0}, {.x = 4.0, .mass = 3.0}});
+    const auto atoms = makeAtoms(
+        {{.x = 2.0, .weightInGPerMol = 1.0}, {.x = 4.0, .weightInGPerMol = 3.0}}
+    );
     const auto box = makeBox();
 
     const auto first = molsys::calcCenter<molsys::CenterType::CenterOfMass>(
@@ -156,9 +161,9 @@ TEST(TestMolsysUtils, centerOfMassInsideTheBoxDoesNotDependOnTheReference)
 TEST(TestMolsysUtils, centerOfMassOfRawAndSharedPointersAgree)
 {
     const auto atoms = makeAtoms(
-        {{.x = 9.5, .mass = 1.0},
-         {.x = 0.5, .mass = 3.0},
-         {.x = 9.0, .mass = 2.0}}
+        {{.x = 9.5, .weightInGPerMol = 1.0},
+         {.x = 0.5, .weightInGPerMol = 3.0},
+         {.x = 9.0, .weightInGPerMol = 2.0}}
     );
     const auto pointers = rawPointers(atoms);
     const auto box      = makeBox();
@@ -182,8 +187,10 @@ TEST(TestMolsysUtils, centerOfMassOfRawAndSharedPointersAgree)
 
 TEST(TestMolsysUtils, geometricalCenterIgnoresTheMasses)
 {
-    const auto atoms =
-        makeAtoms({{.x = 9.0, .mass = 1.0}, {.x = 0.5, .mass = 100.0}});
+    const auto atoms = makeAtoms(
+        {{.x = 9.0, .weightInGPerMol = 1.0},
+         {.x = 0.5, .weightInGPerMol = 100.0}}
+    );
     const auto pointers = rawPointers(atoms);
     const auto box      = makeBox();
 
@@ -200,8 +207,9 @@ TEST(TestMolsysUtils, geometricalCenterIgnoresTheMasses)
 
 TEST(TestMolsysUtils, fullBlownCenterOfMassHasDisplacementsAndMassFractions)
 {
-    const auto atoms =
-        makeAtoms({{.x = 9.5, .mass = 1.0}, {.x = 0.5, .mass = 3.0}});
+    const auto atoms = makeAtoms(
+        {{.x = 9.5, .weightInGPerMol = 1.0}, {.x = 0.5, .weightInGPerMol = 3.0}}
+    );
     const auto pointers = rawPointers(atoms);
     const auto box      = makeBox();
 
@@ -234,9 +242,9 @@ TEST(TestMolsysUtils, fullBlownCenterOfMassHasDisplacementsAndMassFractions)
 TEST(TestMolsysUtils, fullBlownGeometricalCenterHasEqualWeights)
 {
     const auto atoms = makeAtoms(
-        {{.x = 1.0, .mass = 1.0},
-         {.x = 2.0, .mass = 5.0},
-         {.x = 6.0, .mass = 2.0}}
+        {{.x = 1.0, .weightInGPerMol = 1.0},
+         {.x = 2.0, .weightInGPerMol = 5.0},
+         {.x = 6.0, .weightInGPerMol = 2.0}}
     );
     const auto pointers = rawPointers(atoms);
     const auto box      = makeBox();
