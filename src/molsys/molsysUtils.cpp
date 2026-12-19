@@ -243,7 +243,7 @@ namespace molsys
      * of atoms
      *
      * @param atoms The group of atoms to calculate the center for
-     * @param box The simulation box containing the atoms
+     * @param simulationBox The simulation box containing the atoms
      * @param referencePoint The reference point for applying periodic
      * boundary conditions
      * @return Pos3D The calculated center position
@@ -267,7 +267,7 @@ namespace molsys
      * of atoms and return additional information
      *
      * @param atoms The group of atoms to calculate the center for
-     * @param box The simulation box containing the atoms
+     * @param simulationBox The simulation box containing the atoms
      * @param referencePoint The reference point for applying periodic
      * boundary conditions
      * @return CenterResult The result structure containing displacements,
