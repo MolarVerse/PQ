@@ -1,3 +1,19 @@
+add_executable(testQMRunner
+    testQMRunner.cpp
+)
+
+target_link_libraries(testQMRunner
+    PRIVATE
+    QM
+    virial
+    gtest
+    pq_test_main
+)
+
+add_test_with_gcda_cleanup(testQMRunner testQMRunner)
+
+set_property(TEST testQMRunner PROPERTY LABELS QM)
+
 add_executable(testExternalQMRunner
     testExternalQMRunner.cpp
 )

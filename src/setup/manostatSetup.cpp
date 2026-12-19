@@ -26,14 +26,20 @@
 #include <format>
 #include <string>
 
+#include "enums/jobType.hpp"
 #include "enums/manostat.hpp"
+#include "enums/qm.hpp"
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "logOutput.hpp"
 #include "manostat.hpp"
 #include "manostatSettings.hpp"
 #include "mdEngine.hpp"
+#include "qmCapableEngine.hpp"
+#include "qmRunner.hpp"
+#include "qmSettings.hpp"
 #include "simulationBox.hpp"
+#include "stringUtilities.hpp"
 #include "units/units.hpp"
 
 namespace setup
@@ -91,6 +97,7 @@ namespace setup
         }
 
         validateIsotropyFixedAxisCombination();
+        validateQMManostat();
         _writeSetupInfo();
     }
 
@@ -129,6 +136,53 @@ namespace setup
                 );
             }
         }
+    }
+
+    /**
+     * @brief reject a manostat in QM MD with a QM program without stress
+     *
+     * @details The runners without stress run the QM program without a cell,
+     * so the box volume does not enter the QM energy. QM/MM is not affected:
+     * the MM part couples its QM region to the box.
+     *
+     * @throws UserInputException if a manostat is selected and the QM runner
+     * gives no stress tensor
+     */
+    void ManostatSetup::validateQMManostat() const
+    {
+        const auto &settings = _engine.getSettings();
+
+        if (settings.manostatSettings.get_manostatType() == ManostatType::NONE)
+        {
+            return;
+        }
+
+        if (!isQMOnlyJobType(settings.generalSettings.get_jobType()))
+        {
+            return;
+        }
+
+        const auto &qmEngine =
+            dynamic_cast<const engine::QMCapableEngine &>(_engine);
+
+        if (qmEngine.getQMRunner()->hasStress())
+        {
+            return;
+        }
+
+        const auto program = utilities::toLowerCopy(
+            QMMethodMeta::toString(settings.qmSettings.get_qmMethod())
+        );
+
+        throw exc::UserInputException(
+            std::format(
+                "qm_prog = {} is not periodic: the box does not enter its "
+                "energy, so NPT is not meaningful. Use manostat = none, or a "
+                "periodic QM program: dftbplus, ase-dftbplus, ase-xtb, mace "
+                "or fennol.",
+                program
+            )
+        );
     }
 
     /**

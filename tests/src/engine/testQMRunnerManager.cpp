@@ -90,6 +90,31 @@ TEST(TestQMRunnerManager, createsTheExternalRunnerForEachMethod)
     EXPECT_NE(dynamic_cast<QM::TurbomoleRunner *>(turbomole.get()), nullptr);
 }
 
+TEST(TestQMRunnerManager, onlyDftbplusOfTheExternalRunnersGivesAStress)
+{
+    Settings settings;
+
+    const auto hasStress = [&settings](QMMethod qmMethod)
+    {
+        settings.qmSettings.set_qmMethodByUser(qmMethod);
+        return engine::QMRunnerManager::createQMRunner(
+                   settings.qmSettings,
+                   settings.maceSettings,
+                   settings.fennolSettings,
+                   settings.dftbSettings,
+                   settings.xtbSettings,
+                   settings.externalQMSettings,
+                   settings.generalSettings
+        )
+            ->hasStress();
+    };
+
+    EXPECT_TRUE(hasStress(QMMethod::DFTBPLUS));
+    EXPECT_FALSE(hasStress(QMMethod::PYSCF));
+    EXPECT_FALSE(hasStress(QMMethod::TURBOMOLE));
+    EXPECT_FALSE(hasStress(QMMethod::ORCA));
+}
+
 TEST(TestQMRunnerManager, eachCallCreatesANewRunner)
 {
     Settings settings;

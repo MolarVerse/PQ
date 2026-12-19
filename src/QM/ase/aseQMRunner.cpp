@@ -411,6 +411,13 @@ namespace QM
     }
 
     /**
+     * @brief whether the runner adds the QM stress tensor and virial
+     *
+     * @return true, every ASE calculation asks the calculator for the stress
+     */
+    bool AseQMRunner::hasStress() const { return true; }
+
+    /**
      * @brief execute the ASE QM calculation
      *
      * @throw pybind11::error_already_set if the execution of the ASE QM

@@ -76,6 +76,13 @@ namespace QM
     SymmetrixMaceRunner::~SymmetrixMaceRunner() = default;
 
     /**
+     * @brief whether the runner adds the QM stress tensor and virial
+     *
+     * @return true, Symmetrix returns the virial with every evaluation
+     */
+    bool SymmetrixMaceRunner::hasStress() const { return true; }
+
+    /**
      * @brief evaluates energy, forces and virial of the active atoms
      *
      * @details qm_loop_time_limit is not applied: a native evaluation cannot

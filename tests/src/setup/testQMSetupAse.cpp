@@ -263,6 +263,7 @@ class FENNIXCalculator:
             _settings.fennolSettings,
             _settings.generalSettings
         );
+        EXPECT_TRUE(runner.hasStress());
     });
 
     auto lastKwargs = fennolAseModule.attr("FENNIXCalculator")
