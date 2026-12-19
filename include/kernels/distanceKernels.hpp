@@ -58,18 +58,6 @@ namespace kernel
         const molsys::SimulationBox &
     );
 
-    [[nodiscard]]
-    Pos3D calcGeometricalCenter(
-        const std::vector<molsys::Atom *> &atoms,
-        const molsys::SimulationBox       &simulationBox
-    );
-
-    [[nodiscard]]
-    Pos3D calcCenterOfMass(
-        const std::vector<molsys::Atom *> &atoms,
-        const molsys::SimulationBox       &simulationBox
-    );
-
 }   // namespace kernel
 
 #endif   // KERNELS__DISTANCE_KERNELS_HPP

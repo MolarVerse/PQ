@@ -32,25 +32,6 @@
 
 namespace cv
 {
-    /**
-     * @brief Construct a new Dihedral CV:: Dihedral CV object
-     *
-     * @param atom1
-     * @param atom2
-     * @param atom3
-     * @param atom4
-     * @param label the label identifying this collective variable
-     */
-    DihedralCV::DihedralCV(
-        molsys::Atom *atom1,
-        molsys::Atom *atom2,
-        molsys::Atom *atom3,
-        molsys::Atom *atom4,
-        CVLabel       label
-    )
-        : CollectiveVariable({atom1, atom2, atom3, atom4}, std::move(label))
-    {
-    }
 
     /**
      * @brief calculate the dihedral angle phi, same convention as

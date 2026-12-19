@@ -56,22 +56,24 @@ namespace cv
         const auto forcePerAtom = -dEdCV / distance;
 
         const auto settings = std::get<GyrationRadiusSettings>(_get_settings());
-        const auto totalMass = std::accumulate(
-            get_atoms().begin(),
-            get_atoms().end(),
-            Mass::zero(),
-            [](double sum, const auto *atom) { return sum + atom->getMass(); }
-        );
+        // const auto totalMass = std::accumulate(
+        //     get_atoms().begin(),
+        //     get_atoms().end(),
+        //     Mass::zero(),
+        //     [](double sum, const auto *atom) { return sum + atom->get_mass();
+        //     }
+        // );
+        const auto totalMass = Mass::zero();
 
         for (auto *atom : get_atoms())
         {
-            auto displacement = atom->getPosition() - center;
+            auto displacement = atom->get_position() - center;
             simulationBox.applyPBC(displacement);
 
             if (settings.massWeighted)
-                displacement *= atom->getMass() / totalMass;
+                displacement *= atom->get_mass() / totalMass;
 
-            atom->addForce(forcePerAtom * displacement);
+            atom->add_force(forcePerAtom * displacement);
         }
     }
 
