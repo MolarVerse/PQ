@@ -67,18 +67,6 @@ namespace opt
      ***************************/
 
     /**
-     * @brief set the potential as shared pointer
-     *
-     * @param potential - std::shared_ptr<Potential>
-     */
-    void Evaluator::setPotential(
-        const std::shared_ptr<pot::Potential>& potential
-    )
-    {
-        _potential = potential;
-    }
-
-    /**
      * @brief set the cell list
      *
      * @param cellList - CellList&
@@ -115,23 +103,6 @@ namespace opt
     const ff::ForceField& Evaluator::_getForceField() const
     {
         return *_forceField;
-    }
-
-    /**
-     * @brief Get the potential as a reference
-     *
-     * @return pot::Potential&
-     */
-    pot::Potential& Evaluator::_getPotential() { return *_potential; }
-
-    /**
-     * @brief Get the potential as a const reference
-     *
-     * @return const pot::Potential&
-     */
-    const pot::Potential& Evaluator::_getPotential() const
-    {
-        return *_potential;
     }
 
     /**

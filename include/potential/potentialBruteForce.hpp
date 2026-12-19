@@ -47,7 +47,7 @@ namespace pot
             const molsys::CellList & /*cellList*/,
             const WaterModelSettings &waterModelSettings,
             const PotentialSettings  &potentialSettings
-        ) override;
+        ) const override;
 
         void calculateCoreToOuterForces(
             molsys::SimulationBox      &simulationBox,

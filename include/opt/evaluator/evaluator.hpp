@@ -54,19 +54,17 @@ namespace opt
        private:
         mstd::ConstRef<Settings>        _settings;
         molsys::CellList*               _cellList;
-        std::shared_ptr<pot::Potential> _potential;
         std::shared_ptr<ff::ForceField> _forceField;
 
        public:
         explicit Evaluator(const Settings& settings);
         virtual ~Evaluator();
 
-        [[nodiscard]] virtual std::shared_ptr<Evaluator> clone() const = 0;
-
         virtual void evaluate(
             physicalData::PhysicalData&     physicalData,
             molsys::SimulationBox&          simulationBox,
-            intraNonBonded::IntraNonBonded& intraNonBonded
+            intraNonBonded::IntraNonBonded& intraNonBonded,
+            const pot::Potential&           potential
         ) = 0;
 
         [[nodiscard]] virtual bool    supportsAnalyticHessian() const;
@@ -76,7 +74,6 @@ namespace opt
          * standard setter methods *
          ***************************/
 
-        void setPotential(const std::shared_ptr<pot::Potential>&);
         void setCellList(molsys::CellList&);
 
         void setForceField(const std::shared_ptr<ff::ForceField>&);
@@ -86,11 +83,6 @@ namespace opt
         molsys::CellList& _getCellList();
         [[nodiscard]]
         const molsys::CellList& _getCellList() const;
-
-        [[nodiscard]]
-        pot::Potential& _getPotential();
-        [[nodiscard]]
-        const pot::Potential& _getPotential() const;
 
         [[nodiscard]]
         ff::ForceField& _getForceField();

@@ -32,6 +32,7 @@
 #include "bondConstraint.hpp"
 #include "constraintSettings.hpp"
 #include "constraints.hpp"
+#include "engineUtils.hpp"
 #include "evaluator.hpp"
 #include "exceptions.hpp"
 #include "intraNonBonded.hpp"
@@ -39,6 +40,7 @@
 #include "optEngine.hpp"
 #include "orthorhombicBox.hpp"
 #include "physicalData.hpp"
+#include "potentialBruteForce.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "testSettings.hpp"
@@ -53,23 +55,19 @@ namespace
        public:
         using opt::Evaluator::Evaluator;
 
-        [[nodiscard]] std::shared_ptr<Evaluator> clone() const override;
-        void                                     evaluate(
-                                                physicalData::PhysicalData &physicalData,
-                                                molsys::SimulationBox      &simulationBox,
-                                                intraNonBonded::IntraNonBonded                                     &/*intraNonBonded*/
-                                            ) override;
+        void evaluate(
+            physicalData::PhysicalData &physicalData,
+            molsys::SimulationBox      &simulationBox,
+            intraNonBonded::IntraNonBonded & /*intraNonBonded*/,
+            const pot::Potential &potential
+        ) override;
     };
-
-    std::shared_ptr<opt::Evaluator> ConstantForceEvaluator::clone() const
-    {
-        return std::make_shared<ConstantForceEvaluator>(*this);
-    }
 
     void ConstantForceEvaluator::evaluate(
         physicalData::PhysicalData &physicalData,
         molsys::SimulationBox      &simulationBox,
-        intraNonBonded::IntraNonBonded & /*intraNonBonded*/
+        intraNonBonded::IntraNonBonded & /*intraNonBonded*/,
+        const pot::Potential & /*potential*/
     )
     {
         auto &atoms = simulationBox.getAtoms();
@@ -202,7 +200,7 @@ TEST(TestOptEngine, theOptimizedEnergyAddsTheDistanceConstraintPenalties)
     physicalData.set_upperDistanceConstraints(0.5 * kcal_per_mol);
 
     EXPECT_NEAR(
-        engine::OptEngine::optimizedEnergy(physicalData)
+        engine::EngineUtils::optimizedEnergy(physicalData)
             .numerical_value_in(kcal_per_mol),
         1.75,
         1e-12
@@ -223,12 +221,14 @@ TEST(TestOptEngine, evaluateConstrainedProjectsTheForcesOntoShake)
 
     intraNonBonded::IntraNonBonded intraNonBonded;
     physicalData::PhysicalData     physicalData;
-    const auto energy = engine::OptEngine::evaluateConstrained(
+    pot::PotentialBruteForce       potential(settings.hybridSettings);
+    const auto energy = engine::EngineUtils::evaluateOptConstrained(
         evaluator,
         constraints,
         *simulationBox,
         intraNonBonded,
-        physicalData
+        physicalData,
+        potential
     );
 
     EXPECT_NEAR(energy.numerical_value_in(kcal_per_mol), 1.0, 1e-12);
@@ -263,13 +263,15 @@ TEST(TestOptEngine, evaluateConstrainedWithoutConstraintsKeepsTheForces)
     ConstantForceEvaluator evaluator(settings);
 
     intraNonBonded::IntraNonBonded intraNonBonded;
+    pot::PotentialBruteForce       potential(settings.hybridSettings);
     physicalData::PhysicalData     physicalData;
-    std::ignore = engine::OptEngine::evaluateConstrained(
+    std::ignore = engine::EngineUtils::evaluateOptConstrained(
         evaluator,
         constraints,
         *simulationBox,
         intraNonBonded,
-        physicalData
+        physicalData,
+        potential
     );
 
     EXPECT_THAT(

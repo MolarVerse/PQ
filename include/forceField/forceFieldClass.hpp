@@ -66,8 +66,6 @@ namespace ff
         std::vector<DihedralType>  _improperDihedralTypes;
         std::vector<JCouplingType> _jCouplingTypes;
 
-        std::shared_ptr<pot::CoulombPotential> _coulombPotential;
-
        public:
         explicit ForceField(const HybridSettings &hybridSettings);
 
@@ -77,42 +75,48 @@ namespace ff
             const molsys::SimulationBox &,
             physicalData::PhysicalData &,
             const PotentialSettings &,
-            const pot::NonCoulombPotential &nonCoulombPot
+            const pot::NonCoulombPotential &nonCoulombPot,
+            const pot::CoulombPotential    &coulombPot
         );
 
         void calculateBondInteractions(
             const molsys::SimulationBox &,
             physicalData::PhysicalData &,
             const PotentialSettings &,
-            const pot::NonCoulombPotential &nonCoulombPot
+            const pot::NonCoulombPotential &nonCoulombPot,
+            const pot::CoulombPotential    &coulombPot
         );
 
         void calculateAngleInteractions(
             const molsys::SimulationBox &,
             physicalData::PhysicalData &,
             const PotentialSettings &,
-            const pot::NonCoulombPotential &nonCoulombPot
+            const pot::NonCoulombPotential &nonCoulombPot,
+            const pot::CoulombPotential    &coulombPot
         );
 
         void calculateDihedralInteractions(
             const molsys::SimulationBox &,
             physicalData::PhysicalData &,
             const PotentialSettings &,
-            const pot::NonCoulombPotential &nonCoulombPot
+            const pot::NonCoulombPotential &nonCoulombPot,
+            const pot::CoulombPotential    &coulombPot
         );
 
         void calculateImproperDihedralInteractions(
             const molsys::SimulationBox &,
             physicalData::PhysicalData &,
             const PotentialSettings &,
-            const pot::NonCoulombPotential &nonCoulombPot
+            const pot::NonCoulombPotential &nonCoulombPot,
+            const pot::CoulombPotential    &coulombPot
         );
 
         void calculateJCouplingInteractions(
             const molsys::SimulationBox &,
             physicalData::PhysicalData &,
             const PotentialSettings &,
-            const pot::NonCoulombPotential &nonCoulombPot
+            const pot::NonCoulombPotential &nonCoulombPot,
+            const pot::CoulombPotential    &coulombPot
         );
 
         [[nodiscard]] const BondType     &findBondTypeById(BondId id) const;
@@ -155,14 +159,6 @@ namespace ff
         void clearDihedralTypes();
         void clearImproperDihedralTypes();
         void clearJCouplingTypes();
-
-        /********************
-         * standard setters *
-         ********************/
-
-        void setCoulombPotential(
-            const std::shared_ptr<pot::CoulombPotential> &pot
-        );
 
         /********************
          * standard getters *

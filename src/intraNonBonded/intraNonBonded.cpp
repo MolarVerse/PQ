@@ -34,16 +34,6 @@ namespace intraNonBonded
 {
 
     /**
-     * @brief clones the IntraNonBonded object
-     *
-     * @return std::shared_ptr<IntraNonBonded>
-     */
-    std::shared_ptr<IntraNonBonded> IntraNonBonded::clone() const
-    {
-        return std::make_shared<IntraNonBonded>(*this);
-    }
-
-    /**
      * @brief find a intraNonBondedContainer by molType and return a pointer to
      * it
      *
@@ -107,19 +97,20 @@ namespace intraNonBonded
         const molsys::SimulationBox    &simulationBox,
         physicalData::PhysicalData     &physicalData,
         const PotentialSettings        &potentialSettings,
-        const pot::NonCoulombPotential &nonCoulombPot
+        const pot::NonCoulombPotential &nonCoulombPot,
+        const pot::CoulombPotential    &coulombPot
     )
     {
         auto _ = scopedTimer(TimerId::IntraNonBonded, "IntraNonBonded");
 
-        auto calculateSingleContr = [this,
-                                     &simulationBox,
+        auto calculateSingleContr = [&simulationBox,
                                      &physicalData,
                                      &potentialSettings,
-                                     &nonCoulombPot](auto &intraMap)
+                                     &nonCoulombPot,
+                                     &coulombPot](auto &intraMap)
         {
             intraMap.calculate(
-                _coulombPotential.get(),
+                &coulombPot,
                 nonCoulombPot,
                 simulationBox,
                 physicalData,
@@ -159,18 +150,6 @@ namespace intraNonBonded
     )
     {
         _intraNonBondedMaps.push_back(interaction);
-    }
-
-    /**
-     * @brief set the Coulomb potential
-     *
-     * @param pot
-     */
-    void IntraNonBonded::setCoulombPotential(
-        const std::shared_ptr<pot::CoulombPotential> &pot
-    )
-    {
-        _coulombPotential = pot;
     }
 
     /**

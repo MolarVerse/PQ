@@ -23,10 +23,8 @@
 #ifndef INTRA_NON_BONDED__INTRA_NON_BONDED_HPP
 #define INTRA_NON_BONDED__INTRA_NON_BONDED_HPP
 
-#include <memory>
 #include <vector>
 
-#include "coulombPotential.hpp"
 #include "intraNonBondedContainer.hpp"
 #include "intraNonBondedMap.hpp"
 
@@ -54,19 +52,16 @@ namespace intraNonBonded
        private:
         IntraNonBondedType _intraNonBondedType = IntraNonBondedType::NONE;
 
-        std::shared_ptr<pot::CoulombPotential> _coulombPotential;
-        std::vector<IntraNonBondedMap>         _intraNonBondedMaps;
-
+        std::vector<IntraNonBondedMap>       _intraNonBondedMaps;
         std::vector<IntraNonBondedContainer> _intraNonBondedContainers;
 
        public:
-        [[nodiscard]] std::shared_ptr<IntraNonBonded> clone() const;
-
         void calculate(
             const molsys::SimulationBox &,
             physicalData::PhysicalData &,
             const PotentialSettings &,
-            const pot::NonCoulombPotential &
+            const pot::NonCoulombPotential &,
+            const pot::CoulombPotential &
         );
         void fillIntraNonBondedMaps(molsys::SimulationBox &);
 
@@ -82,15 +77,12 @@ namespace intraNonBonded
         void addIntraNonBondedContainer(const IntraNonBondedContainer &type);
         void addIntraNonBondedMap(const IntraNonBondedMap &interaction);
 
-        void setCoulombPotential(
-            const std::shared_ptr<pot::CoulombPotential> &pot
-        );
-
         [[nodiscard]] IntraNonBondedType getIntraNonBondedType() const;
-        [[nodiscard]] std::vector<IntraNonBondedContainer> getIntraNonBondedContainers(
+        [[nodiscard]]
+        std::vector<IntraNonBondedContainer> getIntraNonBondedContainers(
         ) const;
-        [[nodiscard]] std::vector<IntraNonBondedMap> getIntraNonBondedMaps(
-        ) const;
+        [[nodiscard]]
+        std::vector<IntraNonBondedMap> getIntraNonBondedMaps() const;
     };
 
 }   // namespace intraNonBonded

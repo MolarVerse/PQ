@@ -210,7 +210,7 @@ TEST_F(TestParameterFileReader, constructorOnlyForceField)
         "data/parameterFileReader/param.param",
         _settings.potentialSettings,
         nullptr,
-        _engine->getForceField().get()
+        _forceField.get()
     );
 
     EXPECT_EQ(TestBeginEndReaderUtils::getSections(reader).size(), 6);
@@ -229,9 +229,7 @@ TEST_F(TestParameterFileReader, constructorOnlyNonCoulomb)
     auto reader = input::parameterFile::ParameterFileReader(
         "data/parameterFileReader/param.param",
         _settings.potentialSettings,
-        dynamic_cast<pot::ForceFieldNonCoulomb *>(
-            _engine->getPotential()->get_nonCoulombPot().get()
-        ),
+        &_nonCoulPotential,
         nullptr
     );
 
@@ -354,10 +352,8 @@ TEST_F(TestParameterFileReader, readFileNameEmpty)
     EXPECT_THROW_MSG(
         input::parameterFile::readParameterFile(
             _settings,
-            dynamic_cast<pot::ForceFieldNonCoulomb *>(
-                _engine->getPotential()->get_nonCoulombPot().get()
-            ),
-            _engine->getForceField().get()
+            &_nonCoulPotential,
+            _forceField.get()
         ),
         exc::InputFileException,
         "Parameter file needed for requested simulation setup"
@@ -377,10 +373,8 @@ TEST_F(TestParameterFileReader, readFileDoesNotExist)
     auto reader = input::parameterFile::ParameterFileReader(
         "data/parameterFileReader/doesNotExist.param",
         _settings.potentialSettings,
-        dynamic_cast<pot::ForceFieldNonCoulomb *>(
-            _engine->getPotential()->get_nonCoulombPot().get()
-        ),
-        _engine->getForceField().get()
+        &_nonCoulPotential,
+        _forceField.get()
     );
     EXPECT_NO_THROW(reader.read());
     EXPECT_EQ(TestBeginEndReaderUtils::getSections(reader).size(), 7);
@@ -431,10 +425,8 @@ TEST_F(TestParameterFileReader, readParameterFileDuplicateSection)
     auto reader = input::parameterFile::ParameterFileReader(
         "data/parameterFileReader/paramDuplicateSection.param",
         _settings.potentialSettings,
-        dynamic_cast<pot::ForceFieldNonCoulomb *>(
-            _engine->getPotential()->get_nonCoulombPot().get()
-        ),
-        _engine->getForceField().get()
+        &_nonCoulPotential,
+        _forceField.get()
     );
     EXPECT_THROW_MSG(
         reader.read(),
@@ -456,10 +448,8 @@ TEST_F(TestParameterFileReader, readParameterFileUnknownSection)
     auto reader = input::parameterFile::ParameterFileReader(
         "data/parameterFileReader/paramUnknownSection.param",
         _settings.potentialSettings,
-        dynamic_cast<pot::ForceFieldNonCoulomb *>(
-            _engine->getPotential()->get_nonCoulombPot().get()
-        ),
-        _engine->getForceField().get()
+        &_nonCoulPotential,
+        _forceField.get()
     );
     EXPECT_THROW_MSG(
         reader.read(),
@@ -481,10 +471,8 @@ TEST_F(TestParameterFileReader, readParameterFileWithComments)
     auto reader = input::parameterFile::ParameterFileReader(
         "data/parameterFileReader/paramWithComments.param",
         _settings.potentialSettings,
-        dynamic_cast<pot::ForceFieldNonCoulomb *>(
-            _engine->getPotential()->get_nonCoulombPot().get()
-        ),
-        _engine->getForceField().get()
+        &_nonCoulPotential,
+        _forceField.get()
     );
     EXPECT_NO_THROW(reader.read());
     EXPECT_EQ(TestBeginEndReaderUtils::getSections(reader).size(), 2);
@@ -503,10 +491,8 @@ TEST_F(TestParameterFileReader, readParameterFileFreeFunction)
     EXPECT_NO_THROW(
         input::parameterFile::readParameterFile(
             _settings,
-            dynamic_cast<pot::ForceFieldNonCoulomb *>(
-                _engine->getPotential()->get_nonCoulombPot().get()
-            ),
-            _engine->getForceField().get()
+            &_nonCoulPotential,
+            _forceField.get()
         )
     );
 }
@@ -517,10 +503,8 @@ TEST_F(TestParameterFileReader, nameNotSetButNotNeeded)
     EXPECT_NO_THROW(
         input::parameterFile::readParameterFile(
             _settings,
-            dynamic_cast<pot::ForceFieldNonCoulomb *>(
-                _engine->getPotential()->get_nonCoulombPot().get()
-            ),
-            _engine->getForceField().get()
+            &_nonCoulPotential,
+            _forceField.get()
         )
     );
 }

@@ -83,7 +83,7 @@ namespace engine
         std::unique_ptr<waterModel::IntraWater> _intraWater;
         std::unique_ptr<waterModel::InterWater> _interWater;
 
-        std::shared_ptr<pot::Potential> _potential;
+        std::unique_ptr<pot::Potential> _potential;
         std::shared_ptr<ff::ForceField> _forceField;
 
         std::unique_ptr<cv::BiasManager>       _biasManager;
@@ -115,8 +115,6 @@ namespace engine
         [[nodiscard]] molsys::CellList       &getCellList();
         [[nodiscard]]
         const std::shared_ptr<ff::ForceField> &getForceField() const;
-        [[nodiscard]]
-        const std::shared_ptr<pot::Potential> &getPotential() const;
 
         [[nodiscard]] const Settings &getSettings() const;
 
@@ -131,15 +129,15 @@ namespace engine
         [[nodiscard]] out::RstFileOutput &getRstFileOutput();
 
         template <typename T>
-        void makePotential(T potential);
-        template <typename T>
         void makeIntraWater(T &&intraWater);
 
         [[nodiscard]] size_t getStep() const;
 
+        void setPotential(std::unique_ptr<pot::Potential> potential);
+
         void setInterWater(std::unique_ptr<waterModel::InterWater> interWater);
 
-        void set_simulationBox(
+        void setSimulationBox(
             std::unique_ptr<molsys::SimulationBox> simulationBox
         );
 
@@ -158,6 +156,7 @@ namespace engine
         INTERNAL_GETTER(_simulationBox);
         INTERNAL_GETTER(_physicalData);
         INTERNAL_GETTER(_averagePhysicalData);
+        INTERNAL_GETTER(_potential);
 
         friend class ::QMMMEnergiesTest;
     };

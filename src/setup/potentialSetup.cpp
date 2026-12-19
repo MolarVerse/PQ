@@ -24,6 +24,7 @@
 
 #include <algorithm>
 #include <format>
+#include <memory>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -56,31 +57,29 @@ namespace setup
      */
     void setupPotential(
         const Settings        &settings,
-        engine::Engine        &engine,
+        pot::Potential        &potential,
         molsys::SimulationBox &simulationBox
     )
     {
         out::LogOutput::get().writeSetup("MM potential", true);
 
-        PotentialSetup potentialSetup(engine, settings, simulationBox);
-        potentialSetup.setup();
+        PotentialSetup potentialSetup(settings, simulationBox);
+        potentialSetup.setup(potential);
     }
 
     /**
      * @brief Construct a new Potential Setup:: Potential Setup object
      *
-     * @param engine The engine instance where the potential will be set up.
      * @param settings The simulation settings containing potential and force
      * field configurations.
      * @param simulationBox The simulation box defining the system's spatial
      * boundaries.
      */
     PotentialSetup::PotentialSetup(
-        engine::Engine        &engine,
         const Settings        &settings,
         molsys::SimulationBox &simulationBox
     )
-        : _engine(engine), _settings(settings), _simulationBox(simulationBox)
+        : _settings(settings), _simulationBox(simulationBox)
     {
     }
 
@@ -99,13 +98,13 @@ namespace setup
      * nonCoulombic pairs already read from the parameter file.
      *
      */
-    void PotentialSetup::setup()
+    void PotentialSetup::setup(pot::Potential &potential)
     {
-        setupCoulomb();
-        setupNonCoulomb();
+        setupCoulomb(potential);
+        setupNonCoulomb(potential);
 
         if (_settings->forceFieldSettings.isNonCoulombicActive())
-            setupNonCoulombicPairs();
+            setupNonCoulombicPairs(potential);
 
         writeSetupInfo();
     }
@@ -135,34 +134,39 @@ namespace setup
      * 2) wolf long range correction
      *
      */
-    void PotentialSetup::setupCoulomb()
+    void PotentialSetup::setupCoulomb(pot::Potential &potential)
     {
         const auto &potentialSettings = _settings->potentialSettings;
         const auto  wolfParam         = potentialSettings.get_wolfParameter();
         const auto  rfEpsilon = potentialSettings.get_reactionFieldEpsilon();
-        const auto &potential = _engine.getPotential();
 
         switch (potentialSettings.get_coulombLRType())
         {
             using enum CoulombLongRangeType;
 
             case REACTION_FIELD:
-                potential->makeCoulombPotential(
-                    pot::CoulombReactionField(potentialSettings, rfEpsilon)
+                potential.setCoulombPotential(
+                    std::make_unique<pot::CoulombReactionField>(
+                        potentialSettings,
+                        rfEpsilon
+                    )
                 );
                 return;
 
             case WOLF:
-                potential->makeCoulombPotential(
-                    pot::CoulombWolf(potentialSettings, wolfParam)
+                potential.setCoulombPotential(
+                    std::make_unique<pot::CoulombWolf>(
+                        potentialSettings,
+                        wolfParam
+                    )
                 );
                 return;
 
             case SHIFTED: break;
         }
 
-        potential->makeCoulombPotential(
-            pot::CoulombShiftedPotential(potentialSettings)
+        potential.setCoulombPotential(
+            std::make_unique<pot::CoulombShiftedPotential>(potentialSettings)
         );
     }
 
@@ -176,16 +180,15 @@ namespace setup
      * nonCoulombic pairs already added to it are not discarded.
      *
      */
-    void PotentialSetup::setupNonCoulomb()
+    void PotentialSetup::setupNonCoulomb(pot::Potential &potential)
     {
-        const auto &potential   = _engine.getPotential();
-        const auto &existingPot = potential->get_nonCoulombPot();
+        const auto &existingPot = potential.get_nonCoulombPot();
 
         if (!_settings->forceFieldSettings.isNonCoulombicActive())
         {
             if (dynamic_cast<pot::GuffNonCoulomb *>(existingPot.get()) ==
                 nullptr)
-                potential->setNonCoulombPotential(
+                potential.setNonCoulombPotential(
                     std::make_unique<pot::GuffNonCoulomb>()
                 );
         }
@@ -193,7 +196,7 @@ namespace setup
         {
             if (dynamic_cast<pot::ForceFieldNonCoulomb *>(existingPot.get()) ==
                 nullptr)
-                potential->setNonCoulombPotential(
+                potential.setNonCoulombPotential(
                     std::make_unique<pot::ForceFieldNonCoulomb>()
                 );
         }
@@ -215,13 +218,11 @@ namespace setup
      * non coulombics are set
      *
      */
-    void PotentialSetup::setupNonCoulombicPairs()
+    void PotentialSetup::setupNonCoulombicPairs(pot::Potential &potential)
     {
-        const auto &pot = _engine.getPotential();
-
-        auto &nonCoulPot =
-            dynamic_cast<pot::ForceFieldNonCoulomb &>(*pot->get_nonCoulombPot()
-            );
+        auto &nonCoulPot = dynamic_cast<pot::ForceFieldNonCoulomb &>(
+            *potential.get_nonCoulombPot()
+        );
         nonCoulPot.setupNonCoulombicCutoffs();
 
         const auto &extToIntVDWTypes =

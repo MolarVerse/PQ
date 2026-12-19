@@ -74,9 +74,6 @@ namespace
 
         eval.setCellList(cellList);
         Settings settings;
-        eval.setPotential(
-            std::make_shared<pot::PotentialBruteForce>(settings.hybridSettings)
-        );
         eval.setForceField(
             std::make_shared<ff::ForceField>(settings.hybridSettings)
         );
@@ -84,15 +81,6 @@ namespace
         settings.manostatSettings.set_virialByUser(VirialType::MOLECULAR);
     }
 }   // namespace
-
-TEST(TestMMEvaluator, cloneProducesMMEvaluatorInstance)
-{
-    Settings               settings;
-    const opt::MMEvaluator src{settings};
-    const auto             cloned = src.clone();
-    ASSERT_NE(cloned, nullptr);
-    EXPECT_NE(std::dynamic_pointer_cast<opt::MMEvaluator>(cloned), nullptr);
-}
 
 TEST(TestMMEvaluator, evaluateRunsWithMinimalDependencies)
 {
@@ -103,7 +91,9 @@ TEST(TestMMEvaluator, evaluateRunsWithMinimalDependencies)
     wireUp(eval, cellList);
     molsys::SimulationBox          box;
     intraNonBonded::IntraNonBonded intraNonBonded;
-    EXPECT_NO_THROW(eval.evaluate(physicalData, box, intraNonBonded));
+    pot::PotentialBruteForce       potential{settings.hybridSettings};
+    EXPECT_NO_THROW(eval.evaluate(physicalData, box, intraNonBonded, potential)
+    );
 }
 
 TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
@@ -126,7 +116,12 @@ TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
     // Borrow the wired-up simulation box back from a fresh setup by re-wiring
     // a second evaluator on the same shared structures isn't trivial, so test
     // the post-condition via the evaluator's own evaluate() exit state.
-    eval.evaluate(physicalData, box, intraNonBonded);
+    eval.evaluate(
+        physicalData,
+        box,
+        intraNonBonded,
+        pot::PotentialBruteForce{settings.hybridSettings}
+    );
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -148,16 +143,14 @@ TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
     opt::MMEvaluator eval2{settings2};
     molsys::CellList cellList2;
     eval2.setCellList(cellList2);
-    eval2.setPotential(
-        std::make_shared<pot::PotentialBruteForce>(settings.hybridSettings)
-    );
+    pot::PotentialBruteForce potential{settings2.hybridSettings};
     eval2.setForceField(
         std::make_shared<ff::ForceField>(settings.hybridSettings)
     );
 
     settings.manostatSettings.set_virialByUser(VirialType::MOLECULAR);
 
-    eval2.evaluate(physicalData, box, intraNonBonded);
+    eval2.evaluate(physicalData, box, intraNonBonded, potential);
 
     EXPECT_EQ(box.getAtoms()[0]->getForce(), Force3D::zero());
 }

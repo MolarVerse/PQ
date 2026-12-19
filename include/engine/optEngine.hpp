@@ -28,15 +28,10 @@
 #include <string>
 #include <vector>
 
-#include "constraints.hpp"
 #include "engine.hpp"
 #include "evaluator.hpp"
-#include "intraNonBonded.hpp"
 #include "learningRateStrategy.hpp"
 #include "optimizer.hpp"
-#include "physicalData.hpp"
-#include "simulationBox.hpp"
-#include "units/unit_types.hpp"
 
 namespace engine
 {
@@ -79,17 +74,7 @@ namespace engine
             size_t                          nEpochs,
             const std::vector<std::string> &errorMessages
         );
-        [[nodiscard]] static std::string  notConvergedMessage(size_t nEpochs);
-        [[nodiscard]] static EnergyPerMol optimizedEnergy(
-            const physicalData::PhysicalData &physicalData
-        );
-        [[nodiscard]] static EnergyPerMol evaluateConstrained(
-            opt::Evaluator                 &evaluator,
-            constraints::Constraints       &constraints,
-            molsys::SimulationBox          &simulationBox,
-            intraNonBonded::IntraNonBonded &intraNonBonded,
-            physicalData::PhysicalData     &physicalData
-        );
+        [[nodiscard]] static std::string notConvergedMessage(size_t nEpochs);
 
         /***************************
          * standard setter methods *

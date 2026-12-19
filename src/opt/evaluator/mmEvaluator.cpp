@@ -29,53 +29,49 @@ namespace opt
 {
 
     /**
-     * @brief clones the evaluator
-     *
-     */
-    std::shared_ptr<Evaluator> MMEvaluator::clone() const
-    {
-        return std::make_shared<MMEvaluator>(*this);
-    }
-
-    /**
      * @brief update forces
      *
      */
     void MMEvaluator::evaluate(
         physicalData::PhysicalData&     physicalData,
         molsys::SimulationBox&          simulationBox,
-        intraNonBonded::IntraNonBonded& intraNonBonded
+        intraNonBonded::IntraNonBonded& intraNonBonded,
+        const pot::Potential&           potential
     )
     {
         simulationBox.updateOldForces();
         simulationBox.resetForces();
 
+        const auto& potentialSettings = _getSettings().potentialSettings;
+
         _getCellList().updateCellList(
             simulationBox,
-            _getSettings().potentialSettings.get_coulombRadiusCutoff(),
+            potentialSettings.get_coulombRadiusCutoff(),
             _getSettings().generalSettings
         );
 
-        _getPotential().calculateForces(
+        potential.calculateForces(
             simulationBox,
             physicalData,
             _getCellList(),
             _getSettings().waterModelSettings,
-            _getSettings().potentialSettings
+            potentialSettings
         );
 
         intraNonBonded.calculate(
             simulationBox,
             physicalData,
-            _getSettings().potentialSettings,
-            *_getPotential().get_nonCoulombPot()
+            potentialSettings,
+            *potential.get_nonCoulombPot(),
+            *potential.get_coulombPotential()
         );
 
         _getForceField().calculateBondedInteractions(
             simulationBox,
             physicalData,
-            _getSettings().potentialSettings,
-            *_getPotential().get_nonCoulombPot()
+            potentialSettings,
+            *potential.get_nonCoulombPot(),
+            *potential.get_coulombPotential()
         );
     }
 

@@ -42,7 +42,6 @@
  */
 
 #include <cmath>
-#include <memory>
 
 #include "atom.hpp"
 #include "box.hpp"
@@ -61,14 +60,14 @@ namespace waterModel
      */
     template <typename ChargeTag1, typename ChargeTag2>
     void InterWaterStrategy::calculateSingleInteraction(
-        molsys::Atom                                 &atom1,
-        molsys::Atom                                 &atom2,
-        const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-        const DistanceSquared                        &rCutSquared,
-        const molsys::Box                            &box,
-        const pot::NonCoulombPair                    &nonCoulPair,
-        EnergyPerMol                                 &coulombEnergy,
-        EnergyPerMol                                 &nonCoulombEnergy
+        molsys::Atom                &atom1,
+        molsys::Atom                &atom2,
+        const pot::CoulombPotential &coulombPotential,
+        const DistanceSquared       &rCutSquared,
+        const molsys::Box           &box,
+        const pot::NonCoulombPair   &nonCoulPair,
+        EnergyPerMol                &coulombEnergy,
+        EnergyPerMol                &nonCoulombEnergy
     )
     {
         const auto xyz_i = atom1.getPosition();
@@ -91,7 +90,7 @@ namespace waterModel
 
             const auto chargeProduct = charge_i * charge_j;
 
-            auto [e, f] = coulombPotential->calculate(distance, chargeProduct);
+            auto [e, f] = coulombPotential.calculate(distance, chargeProduct);
             coulombEnergy += e;
 
             if (distance < nonCoulPair.get_radialCutoff())
@@ -121,12 +120,12 @@ namespace waterModel
      */
     template <typename ChargeTag1, typename ChargeTag2>
     void InterWaterStrategy::calculateSingleCoulombInteraction(
-        molsys::Atom                                 &atom1,
-        molsys::Atom                                 &atom2,
-        const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-        const DistanceSquared                        &rCutSquared,
-        const molsys::Box                            &box,
-        EnergyPerMol                                 &coulombEnergy
+        molsys::Atom                &atom1,
+        molsys::Atom                &atom2,
+        const pot::CoulombPotential &coulombPotential,
+        const DistanceSquared       &rCutSquared,
+        const molsys::Box           &box,
+        EnergyPerMol                &coulombEnergy
     )
     {
         const auto xyz_i = atom1.getPosition();
@@ -149,7 +148,7 @@ namespace waterModel
 
             const auto chargeProduct = charge_i * charge_j;
 
-            auto [e, f] = coulombPotential->calculate(distance, chargeProduct);
+            auto [e, f] = coulombPotential.calculate(distance, chargeProduct);
             coulombEnergy += e;
 
             const auto forcexyz = dxyz * (f / distance);
@@ -171,14 +170,14 @@ namespace waterModel
      */
     template <typename ChargeTag1, typename ChargeTag2>
     void InterWaterStrategy::calculateSingleInteractionOneWay(
-        molsys::Atom                                 &atom1,
-        molsys::Atom                                 &atom2,
-        const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-        const DistanceSquared                        &rCutSquared,
-        const molsys::Box                            &box,
-        const pot::NonCoulombPair                    &nonCoulPair,
-        EnergyPerMol                                 &coulombEnergy,
-        EnergyPerMol                                 &nonCoulombEnergy
+        molsys::Atom                &atom1,
+        molsys::Atom                &atom2,
+        const pot::CoulombPotential &coulombPotential,
+        const DistanceSquared       &rCutSquared,
+        const molsys::Box           &box,
+        const pot::NonCoulombPair   &nonCoulPair,
+        EnergyPerMol                &coulombEnergy,
+        EnergyPerMol                &nonCoulombEnergy
     )
     {
         const auto xyz_i = atom1.getPosition();
@@ -201,7 +200,7 @@ namespace waterModel
 
             const auto chargeProduct = charge_i * charge_j;
 
-            auto [e, f] = coulombPotential->calculate(distance, chargeProduct);
+            auto [e, f] = coulombPotential.calculate(distance, chargeProduct);
             coulombEnergy += e;
 
             if (distance < nonCoulPair.get_radialCutoff())

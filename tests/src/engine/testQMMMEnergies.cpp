@@ -194,7 +194,7 @@ TEST_F(QMMMEnergiesTest, sumsReferenceEnergiesOfActiveMolecules)
 
     _physicalData.set_qmEnergy(100.0 * kcal_per_mol);
 
-    engine.set_simulationBox(
+    engine.setSimulationBox(
         std::make_unique<molsys::SimulationBox>(_simulationBox)
     );
     engine.setPhysicalData(

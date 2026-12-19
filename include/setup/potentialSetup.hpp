@@ -26,14 +26,10 @@
 #include <memory>
 #include <mstd/types.hpp>
 
-namespace engine
-{
-    class Engine;   // forward declaration
-}   // namespace engine
-
 namespace pot
 {
     class NonCoulombPotential;   // forward declaration
+    class Potential;             // forward declaration
 }   // namespace pot
 
 struct Settings;
@@ -48,7 +44,7 @@ namespace setup
 {
     void setupPotential(
         const Settings        &settings,
-        engine::Engine        &engine,
+        pot::Potential        &potential,
         molsys::SimulationBox &simulationBox
     );
 
@@ -61,13 +57,11 @@ namespace setup
     class PotentialSetup
     {
        private:
-        engine::Engine                  &_engine;
         mstd::ConstRef<Settings>         _settings;
         mstd::Ref<molsys::SimulationBox> _simulationBox;
 
        public:
         explicit PotentialSetup(
-            engine::Engine        &engine,
             const Settings        &settings,
             molsys::SimulationBox &simulationBox
         );
@@ -76,10 +70,10 @@ namespace setup
             const ForceFieldSettings &settings
         );
 
-        void setup();
-        void setupCoulomb();
-        void setupNonCoulomb();
-        void setupNonCoulombicPairs();
+        void setup(pot::Potential &potential);
+        void setupCoulomb(pot::Potential &potential);
+        void setupNonCoulomb(pot::Potential &potential);
+        void setupNonCoulombicPairs(pot::Potential &potential);
 
         void writeSetupInfo() const;
         void writeCoulombInfo() const;

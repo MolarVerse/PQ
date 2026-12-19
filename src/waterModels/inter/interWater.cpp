@@ -66,11 +66,11 @@ namespace waterModel
      * to configure interaction cutoffs and other potential-related parameters
      */
     void InterWater::calculate(
-        molsys::SimulationBox                        &simulationBox,
-        physicalData::PhysicalData                   &physicalData,
-        const std::shared_ptr<pot::CoulombPotential> &sharedCoulombPot,
-        const molsys::CellList                       &cellList,
-        const PotentialSettings                      &potentialSettings
+        molsys::SimulationBox       &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const pot::CoulombPotential &sharedCoulombPot,
+        const molsys::CellList      &cellList,
+        const PotentialSettings     &potentialSettings
     )
     {
         if (_strategy == nullptr)
@@ -99,11 +99,11 @@ namespace waterModel
      * to configure interaction cutoffs and other potential-related parameters
      */
     void InterWater::calculateQMMMForces(
-        molsys::SimulationBox                        &simulationBox,
-        physicalData::PhysicalData                   &physicalData,
-        const std::shared_ptr<pot::CoulombPotential> &sharedCoulombPot,
-        const molsys::CellList                       &cellList,
-        const PotentialSettings                      &potentialSettings
+        molsys::SimulationBox       &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const pot::CoulombPotential &sharedCoulombPot,
+        const molsys::CellList      &cellList,
+        const PotentialSettings     &potentialSettings
     )
     {
         if (_strategy == nullptr)
@@ -166,11 +166,11 @@ namespace waterModel
      * to configure interaction cutoffs and other potential-related parameters
      */
     void InterWater::calculateHotspotSmoothingMMForces(
-        molsys::SimulationBox                        &simulationBox,
-        physicalData::PhysicalData                   &physicalData,
-        const std::shared_ptr<pot::CoulombPotential> &sharedCoulombPot,
-        const molsys::CellList                       &cellList,
-        const PotentialSettings                      &potentialSettings
+        molsys::SimulationBox       &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const pot::CoulombPotential &sharedCoulombPot,
+        const molsys::CellList      &cellList,
+        const PotentialSettings     &potentialSettings
     )
     {
         if (_strategy == nullptr)

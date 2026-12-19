@@ -210,14 +210,18 @@ TEST(PotentialEquivalence, BruteForceMatchesCellList)
 
     const HybridSettings     hybridSettings;
     pot::PotentialBruteForce bruteForce(hybridSettings);
-    bruteForce.makeCoulombPotential(
-        pot::CoulombShiftedPotential(settings.potentialSettings)
+    bruteForce.setCoulombPotential(
+        std::make_unique<pot::CoulombShiftedPotential>(
+            settings.potentialSettings
+        )
     );
     bruteForce.setNonCoulombPotential(buildGuffNonCoulomb());
 
     pot::PotentialCellList cellListPotential(hybridSettings);
-    cellListPotential.makeCoulombPotential(
-        pot::CoulombShiftedPotential(settings.potentialSettings)
+    cellListPotential.setCoulombPotential(
+        std::make_unique<pot::CoulombShiftedPotential>(
+            settings.potentialSettings
+        )
     );
     cellListPotential.setNonCoulombPotential(buildGuffNonCoulomb());
 

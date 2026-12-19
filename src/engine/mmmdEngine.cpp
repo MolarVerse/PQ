@@ -45,7 +45,7 @@ namespace engine
             getSettings().generalSettings
         );
 
-        getPotential()->calculateForces(
+        _get_potential()->calculateForces(
             simBox,
             physData,
             getCellList(),
@@ -56,7 +56,7 @@ namespace engine
         _get_interWater()->calculate(
             simBox,
             physData,
-            getPotential()->getCoulombPotSharedPtr(),
+            *_get_potential()->get_coulombPotential(),
             getCellList(),
             getSettings().potentialSettings
         );
@@ -65,7 +65,8 @@ namespace engine
             simBox,
             physData,
             getSettings().potentialSettings,
-            *getPotential()->get_nonCoulombPot()
+            *_get_potential()->get_nonCoulombPot(),
+            *_get_potential()->get_coulombPotential()
         );
 
         const auto virial = virial::calculateVirial(*_get_simulationBox());
@@ -75,7 +76,8 @@ namespace engine
             simBox,
             physData,
             getSettings().potentialSettings,
-            *getPotential()->get_nonCoulombPot()
+            *_get_potential()->get_nonCoulombPot(),
+            *_get_potential()->get_coulombPotential()
         );
 
         _get_intraWater()->calculate(simBox, physData);

@@ -26,7 +26,6 @@
 #include <vector>
 
 #include "angleSection.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "testBeginEnd.hpp"
 #include "testParameterFileSection.hpp"
@@ -42,11 +41,11 @@ TEST_F(TestParameterFileSection, processSectionAngle)
     std::vector<std::string>           lineElements = {"0", "1.22", "234.3"};
     input::parameterFile::AngleSection angleSection{
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     };
     TestBeginEndSectionUtils::processSection(angleSection, lineElements, 0);
 
-    const auto &angleTypes = _engine->getForceField()->getAngleTypes();
+    const auto &angleTypes = _forceField->getAngleTypes();
 
     EXPECT_EQ(angleTypes.size(), 1);
     EXPECT_EQ(angleTypes[0].getId(), AngleId{0});
@@ -69,7 +68,7 @@ TEST_F(TestParameterFileSection, endedNormallyAngle)
 {
     auto angleSection = input::parameterFile::AngleSection(
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     );
     ASSERT_NO_THROW(
         TestBeginEndSectionUtils::endedNormally(angleSection, true)

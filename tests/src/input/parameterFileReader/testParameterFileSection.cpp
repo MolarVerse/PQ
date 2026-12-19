@@ -47,7 +47,7 @@ TEST_F(TestParameterFileSection, processParameterSection)
 {
     input::parameterFile::BondSection section{
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     };
 
     std::ofstream outputStream(_parameterFileName.c_str());
@@ -79,7 +79,7 @@ TEST_F(TestParameterFileSection, processHeaderTitleMatches)
 {
     input::parameterFile::BondSection bondSection{
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     };
 
     EXPECT_NO_THROW(
@@ -91,7 +91,7 @@ TEST_F(TestParameterFileSection, processHeaderTitleMatches)
 
     input::parameterFile::JCouplingSection jCouplingSection{
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     };
     EXPECT_NO_THROW(
         TestBeginEndSectionUtils::processHeader(
@@ -109,10 +109,7 @@ TEST_F(TestParameterFileSection, processHeaderWrongTitle)
 {
     const auto fileName = _settings.fileSettings.get_parameterFile();
 
-    input::parameterFile::BondSection bondSection{
-        fileName,
-        *_engine->getForceField()
-    };
+    input::parameterFile::BondSection bondSection{fileName, *_forceField};
     EXPECT_THROW_MSG(
         TestBeginEndSectionUtils::processHeader(bondSection, {"angles"}, 3),
         exc::ParameterFileException,
@@ -124,10 +121,7 @@ TEST_F(TestParameterFileSection, processHeaderWrongTitle)
         "Expected section bonds not found at line 4 in file " + fileName + "!"
     );
 
-    input::parameterFile::AngleSection angleSection{
-        fileName,
-        *_engine->getForceField()
-    };
+    input::parameterFile::AngleSection angleSection{fileName, *_forceField};
     EXPECT_THROW_MSG(
         TestBeginEndSectionUtils::processHeader(angleSection, {"bonds"}, 1),
         exc::ParameterFileException,
@@ -136,7 +130,7 @@ TEST_F(TestParameterFileSection, processHeaderWrongTitle)
 
     input::parameterFile::DihedralSection dihedralSection{
         fileName,
-        *_engine->getForceField()
+        *_forceField
     };
     EXPECT_THROW_MSG(
         TestBeginEndSectionUtils::processHeader(
@@ -151,7 +145,7 @@ TEST_F(TestParameterFileSection, processHeaderWrongTitle)
 
     input::parameterFile::ImproperDihedralSection improperSection{
         fileName,
-        *_engine->getForceField()
+        *_forceField
     };
     EXPECT_THROW_MSG(
         TestBeginEndSectionUtils::processHeader(
@@ -166,7 +160,7 @@ TEST_F(TestParameterFileSection, processHeaderWrongTitle)
 
     input::parameterFile::JCouplingSection jCouplingSection{
         fileName,
-        *_engine->getForceField()
+        *_forceField
     };
     EXPECT_THROW_MSG(
         TestBeginEndSectionUtils::processHeader(jCouplingSection, {"bonds"}, 1),
@@ -182,7 +176,7 @@ TEST_F(TestParameterFileSection, processHeaderWrongTitle)
 TEST_F(TestParameterFileSection, sectionTitles)
 {
     const auto fileName   = _settings.fileSettings.get_parameterFile();
-    auto      &forceField = *_engine->getForceField();
+    auto      &forceField = *_forceField;
 
     EXPECT_EQ(
         input::parameterFile::BondSection(fileName, forceField).getTitle(),

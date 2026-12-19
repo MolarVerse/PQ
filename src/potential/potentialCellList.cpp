@@ -70,7 +70,7 @@ namespace pot
         const molsys::CellList     &cellList,
         const WaterModelSettings   &waterModelSettings,
         const PotentialSettings    &potentialSettings
-    )
+    ) const
     {
         auto _ = scopedTimer(TimerId::Potential, "InterNonBonded");
 

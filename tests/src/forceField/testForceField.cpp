@@ -392,15 +392,13 @@ TEST_F(TestForceField, calculateBondedInteractions)
     forceField.addAngle(angleForceField);
     forceField.addDihedral(dihedralForceField);
     forceField.addImproperDihedral(improperDihedralForceField);
-    forceField.setCoulombPotential(
-        std::make_shared<pot::CoulombShiftedPotential>(coulombPotential)
-    );
 
     forceField.calculateBondedInteractions(
         box,
         physicalData,
         potentialSettings,
-        *_nonCoulombPotential
+        *_nonCoulombPotential,
+        *_coulombPotential
     );
 
     EXPECT_NE(physicalData.get_bondEnergy(), EnergyPerMol::zero());

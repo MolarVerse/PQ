@@ -36,17 +36,6 @@ namespace engine
      ***************************/
 
     /**
-     * @brief make unique_ptr for potential
-     *
-     * @tparam T
-     */
-    template <typename T>
-    inline void Engine::makePotential(T potential)
-    {
-        _potential = std::make_shared<T>(std::move(potential));
-    }
-
-    /**
      * @brief make unique_ptr for waterIntra
      *
      * @tparam T

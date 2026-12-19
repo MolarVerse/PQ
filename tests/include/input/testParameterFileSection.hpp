@@ -29,9 +29,10 @@
 #include <memory>
 #include <string>
 
+#include "forceFieldClass.hpp"
 #include "forceFieldNonCoulomb.hpp"
-#include "mmmdEngine.hpp"
 #include "molecule.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 
 /**
@@ -44,8 +45,9 @@ class TestParameterFileSection : public ::testing::Test
 {
    protected:
     Settings                        _settings;
-    std::unique_ptr<engine::Engine> _engine;
     molsys::SimulationBox           _simulationBox;
+    pot::ForceFieldNonCoulomb       _nonCoulPotential;
+    std::unique_ptr<ff::ForceField> _forceField;
     std::string                     _parameterFileName = "param.param";
 
     void SetUp() override;
@@ -58,17 +60,8 @@ inline void TestParameterFileSection::SetUp()
     auto molecule1 = molsys::Molecule();
     auto molecule2 = molsys::Molecule();
 
-    // NOTE: use dummy engine for testing
-    //       this is implemented by base class Engine
-    //       and works therefore for all derived classes
-    _engine = std::make_unique<engine::MMMDEngine>(_settings);
-
     _simulationBox.addMolecule(molecule1);
     _simulationBox.addMolecule(molecule2);
-
-    _engine->getPotential()->setNonCoulombPotential(
-        std::make_unique<pot::ForceFieldNonCoulomb>()
-    );
 
     // NOTE: the sections take the file name for their error messages,
     //       reading an unset parameter file name throws
@@ -76,6 +69,8 @@ inline void TestParameterFileSection::SetUp()
 
     _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.finalize();
+
+    _forceField = std::make_unique<ff::ForceField>(_settings.hybridSettings);
 }
 
 inline void TestParameterFileSection::TearDown()

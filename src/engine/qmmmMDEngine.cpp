@@ -280,7 +280,8 @@ namespace engine
                 simBox,
                 physData,
                 getSettings().potentialSettings,
-                *getPotential()->get_nonCoulombPot()
+                *_get_potential()->get_nonCoulombPot(),
+                *_get_potential()->get_coulombPotential()
             );
 
             virial += virial::calculateVirial(simBox) * globalSmF;
@@ -298,7 +299,8 @@ namespace engine
                 simBox,
                 physData,
                 getSettings().potentialSettings,
-                *getPotential()->get_nonCoulombPot()
+                *_get_potential()->get_nonCoulombPot(),
+                *_get_potential()->get_coulombPotential()
             );
 
             _get_intraWater()->calculate(simBox, physData);
@@ -402,7 +404,7 @@ namespace engine
         // STEP 3: Calculate inter-nonbonded forces between SMOOTHING
         // molecules and scale forces of smoothing molecules with (1 - smF)
 
-        getPotential()->calculateHotspotSmoothingMMForces(
+        _get_potential()->calculateHotspotSmoothingMMForces(
             simBox,
             physData,
             getCellList(),
@@ -413,7 +415,7 @@ namespace engine
         _get_interWater()->calculateHotspotSmoothingMMForces(
             simBox,
             physData,
-            getPotential()->getCoulombPotSharedPtr(),
+            *_get_potential()->get_coulombPotential(),
             getCellList(),
             getSettings().potentialSettings
         );
@@ -435,7 +437,8 @@ namespace engine
             simBox,
             physData,
             getSettings().potentialSettings,
-            *getPotential()->get_nonCoulombPot()
+            *_get_potential()->get_nonCoulombPot(),
+            *_get_potential()->get_coulombPotential()
         );
 
         _scaleSmoothingMoleculeForcesOuter();
@@ -456,7 +459,8 @@ namespace engine
             simBox,
             physData,
             getSettings().potentialSettings,
-            *getPotential()->get_nonCoulombPot()
+            *_get_potential()->get_nonCoulombPot(),
+            *_get_potential()->get_coulombPotential()
         );
 
         _get_intraWater()->calculate(simBox, physData);
@@ -777,7 +781,7 @@ namespace engine
         const auto &settings = getSettings();
         const auto &cellList = getCellList();
 
-        getPotential()->calculateQMMMForces(
+        _get_potential()->calculateQMMMForces(
             simBox,
             physData,
             cellList,
@@ -788,7 +792,7 @@ namespace engine
         _get_interWater()->calculateQMMMForces(
             simBox,
             physData,
-            getPotential()->getCoulombPotSharedPtr(),
+            *_get_potential()->get_coulombPotential(),
             cellList,
             settings.potentialSettings
         );

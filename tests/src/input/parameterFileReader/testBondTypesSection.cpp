@@ -26,7 +26,6 @@
 #include <vector>
 
 #include "bondSection.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "testBeginEnd.hpp"
 #include "testParameterFileSection.hpp"
@@ -42,10 +41,10 @@ TEST_F(TestParameterFileSection, processSectionBonds)
     std::vector<std::string>          lineElements = {"0", "1.22", "234.3"};
     input::parameterFile::BondSection bondSection{
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     };
     TestBeginEndSectionUtils::processSection(bondSection, lineElements, 0);
-    const auto &bondTypes = _engine->getForceField()->getBondTypes();
+    const auto &bondTypes = _forceField->getBondTypes();
     EXPECT_EQ(bondTypes.size(), 1);
     EXPECT_EQ(bondTypes[0].getId(), BondId{0});
     EXPECT_EQ(bondTypes[0].getParams().equilibrium, 1.22 * angstrom);
@@ -75,7 +74,7 @@ TEST_F(TestParameterFileSection, endedNormallyBonds)
 {
     auto bondSection = input::parameterFile::BondSection{
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     };
     ASSERT_NO_THROW(TestBeginEndSectionUtils::endedNormally(bondSection, true));
 

@@ -39,10 +39,10 @@ namespace waterModel
      * atoms.
      */
     void InterWaterStrategyBruteForce::calculate(
-        const InterWaterState                        &state,
-        molsys::SimulationBox                        &simulationBox,
-        physicalData::PhysicalData                   &physicalData,
-        const std::shared_ptr<pot::CoulombPotential> &coulPot,
+        const InterWaterState       &state,
+        molsys::SimulationBox       &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const pot::CoulombPotential &coulPot,
         const molsys::CellList & /*cellList*/,
         const PotentialSettings &potentialSettings
     )
@@ -127,9 +127,9 @@ namespace waterModel
      */
     void InterWaterStrategyBruteForce::calculateCoreToOuterForces(
         const InterWaterState & /*state*/,
-        molsys::SimulationBox                        &simulationBox,
-        physicalData::PhysicalData                   &physicalData,
-        const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
+        molsys::SimulationBox       &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const pot::CoulombPotential &coulombPotential,
         const molsys::CellList & /*cellList*/,
         const PotentialSettings &potentialSettings
     )
@@ -208,10 +208,10 @@ namespace waterModel
      * to configure interaction cutoffs and other potential-related parameters
      */
     void InterWaterStrategyBruteForce::calculateLayerToOuterForces(
-        const InterWaterState                        &state,
-        molsys::SimulationBox                        &simulationBox,
-        physicalData::PhysicalData                   &physicalData,
-        const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
+        const InterWaterState       &state,
+        molsys::SimulationBox       &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const pot::CoulombPotential &coulombPotential,
         const molsys::CellList & /*cellList*/,
         const PotentialSettings &potentialSettings
     )
@@ -300,12 +300,12 @@ namespace waterModel
      * to configure interaction cutoffs and other potential-related parameters
      */
     void InterWaterStrategyBruteForce::calculateOuterToOuterForces(
-        const InterWaterState                        &state,
-        molsys::SimulationBox                        &simulationBox,
-        physicalData::PhysicalData                   &physicalData,
-        const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-        const molsys::CellList                       &cellList,
-        const PotentialSettings                      &potentialSettings
+        const InterWaterState       &state,
+        molsys::SimulationBox       &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const pot::CoulombPotential &coulombPotential,
+        const molsys::CellList      &cellList,
+        const PotentialSettings     &potentialSettings
     )
     {
         calculate(
@@ -329,10 +329,10 @@ namespace waterModel
      * to configure interaction cutoffs and other potential-related parameters
      */
     void InterWaterStrategyBruteForce::calculateHotspotSmoothingMMForces(
-        const InterWaterState                        &state,
-        molsys::SimulationBox                        &simulationBox,
-        physicalData::PhysicalData                   &physicalData,
-        const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
+        const InterWaterState       &state,
+        molsys::SimulationBox       &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const pot::CoulombPotential &coulombPotential,
         const molsys::CellList & /*cellList*/,
         const PotentialSettings &potentialSettings
     )

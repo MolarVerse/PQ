@@ -32,6 +32,7 @@
 #include "exceptions.hpp"
 #include "hessianBuilder.hpp"
 #include "intraNonBonded.hpp"
+#include "potentialBruteForce.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "throwWithMessage.hpp"
@@ -60,13 +61,11 @@ namespace
             const std::vector<ForceConstant> &forceConstants
         );
 
-        [[nodiscard]]
-        std::shared_ptr<Evaluator> clone() const override;
-
         void evaluate(
             physicalData::PhysicalData & /*physicalData*/,
             molsys::SimulationBox & /*simulationBox*/,
-            intraNonBonded::IntraNonBonded & /*intraNonBonded*/
+            intraNonBonded::IntraNonBonded & /*intraNonBonded*/,
+            const pot::Potential & /*potential*/
         ) override;
 
         [[nodiscard]] bool supportsAnalyticHessian() const override;
@@ -93,15 +92,11 @@ namespace
     {
     }
 
-    std::shared_ptr<opt::Evaluator> HarmonicEvaluator::clone() const
-    {
-        return std::make_shared<HarmonicEvaluator>(*this);
-    }
-
     void HarmonicEvaluator::evaluate(
         physicalData::PhysicalData & /*physicalData*/,
         molsys::SimulationBox &simulationBox,
-        intraNonBonded::IntraNonBonded & /*intraNonBonded*/
+        intraNonBonded::IntraNonBonded & /*intraNonBonded*/,
+        const pot::Potential & /*potential*/
     )
     {
         for (size_t atomIndex = 0; atomIndex < simulationBox.getNumberOfAtoms();
@@ -225,10 +220,16 @@ TEST(TestHessianBuilder, forceDifferenceBuildersRecoverHarmonicHessian)
         Settings                       settings;
         HarmonicEvaluator              evaluator(settings, diagonal);
         intraNonBonded::IntraNonBonded intraNonBonded;
+        pot::PotentialBruteForce       potential{settings.hybridSettings};
 
         physicalData::PhysicalData physicalData;
-        const auto                 hessian =
-            builder->build(evaluator, box, physicalData, intraNonBonded);
+        const auto                 hessian = builder->build(
+            evaluator,
+            box,
+            physicalData,
+            intraNonBonded,
+            potential
+        );
 
         expectDiagonalHessian(hessian, diagonal);
         expectPositionsRestored(box);
@@ -252,6 +253,7 @@ TEST(TestHessianBuilder, pendingSigintStopsForceDifferenceBuilder)
     Settings                       settings;
     physicalData::PhysicalData     physicalData;
     intraNonBonded::IntraNonBonded intraNonBonded;
+    pot::PotentialBruteForce       potential{settings.hybridSettings};
     HarmonicEvaluator              evaluator(
         settings,
         {1.0 * kcal_per_mol / angstrom / angstrom,
@@ -270,7 +272,8 @@ TEST(TestHessianBuilder, pendingSigintStopsForceDifferenceBuilder)
     try
     {
         static_cast<void>(
-            builder.build(evaluator, box, physicalData, intraNonBonded)
+            builder
+                .build(evaluator, box, physicalData, intraNonBonded, potential)
         );
         FAIL() << "pending SIGINT was not reported";
     }
@@ -299,9 +302,11 @@ TEST(TestHessianBuilder, analyticBuilderRequiresEvaluatorSupport)
                       6.0 * kcal_per_mol / angstrom / angstrom}
     );
     opt::AnalyticHessianBuilder builder;
+    pot::PotentialBruteForce    potential{settings.hybridSettings};
 
     EXPECT_THROW_MSG(
-        (void) builder.build(evaluator, box, physicalData, intraNonBonded),
+        (void) builder
+            .build(evaluator, box, physicalData, intraNonBonded, potential),
         exc::UserInputException,
         "The selected evaluator does not support analytic Hessians."
     );
@@ -324,9 +329,10 @@ TEST(TestHessianBuilder, analyticBuilderSymmetrizesEvaluatorHessian)
         true
     );
     opt::AnalyticHessianBuilder builder;
+    pot::PotentialBruteForce    potential{settings.hybridSettings};
 
     const auto hessian =
-        builder.build(evaluator, box, physicalData, intraNonBonded);
+        builder.build(evaluator, box, physicalData, intraNonBonded, potential);
 
     ASSERT_EQ(hessian.size(), 2U);
     ASSERT_EQ(hessian[0].size(), 2U);

@@ -44,6 +44,11 @@ namespace physicalData
     class PhysicalData;   // forward declaration
 }   // namespace physicalData
 
+namespace pot
+{
+    class Potential;   // forward declaration
+}   // namespace pot
+
 namespace opt
 {
     class Evaluator;   // forward declaration
@@ -59,7 +64,8 @@ namespace opt
             Evaluator                      &evaluator,
             molsys::SimulationBox          &simulationBox,
             physicalData::PhysicalData     &physicalData,
-            intraNonBonded::IntraNonBonded &intraNonBonded
+            intraNonBonded::IntraNonBonded &intraNonBonded,
+            const pot::Potential           &potential
         ) const = 0;
     };
 
@@ -94,7 +100,8 @@ namespace opt
             Evaluator                      &evaluator,
             molsys::SimulationBox          &simulationBox,
             physicalData::PhysicalData     &physicalData,
-            intraNonBonded::IntraNonBonded &intraNonBonded
+            intraNonBonded::IntraNonBonded &intraNonBonded,
+            const pot::Potential           &potential
         ) const override;
     };
 
@@ -109,7 +116,8 @@ namespace opt
             Evaluator                      &evaluator,
             molsys::SimulationBox          &simulationBox,
             physicalData::PhysicalData     &physicalData,
-            intraNonBonded::IntraNonBonded &intraNonBonded
+            intraNonBonded::IntraNonBonded &intraNonBonded,
+            const pot::Potential           &potential
         ) const override;
     };
 
@@ -124,7 +132,8 @@ namespace opt
             Evaluator                      &evaluator,
             molsys::SimulationBox          &simulationBox,
             physicalData::PhysicalData     &physicalData,
-            intraNonBonded::IntraNonBonded &intraNonBonded
+            intraNonBonded::IntraNonBonded &intraNonBonded,
+            const pot::Potential           &potential
         ) const override;
     };
 
@@ -136,7 +145,8 @@ namespace opt
             Evaluator                      &evaluator,
             molsys::SimulationBox          &simulationBox,
             physicalData::PhysicalData     &physicalData,
-            intraNonBonded::IntraNonBonded &intraNonBonded
+            intraNonBonded::IntraNonBonded &intraNonBonded,
+            const pot::Potential           &potential
         ) const override;
     };
 

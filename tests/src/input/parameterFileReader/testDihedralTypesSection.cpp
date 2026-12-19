@@ -26,7 +26,6 @@
 #include <vector>
 
 #include "dihedralSection.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "testBeginEnd.hpp"
 #include "testParameterFileSection.hpp"
@@ -42,11 +41,11 @@ TEST_F(TestParameterFileSection, processSectionDihedral)
     std::vector<std::string> lineElements = {"0", "1.22", "234.3", "324.3"};
     input::parameterFile::DihedralSection dihedralSection(
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     );
     TestBeginEndSectionUtils::processSection(dihedralSection, lineElements, 0);
 
-    const auto &dihedralTypes = _engine->getForceField()->getDihedralTypes();
+    const auto &dihedralTypes = _forceField->getDihedralTypes();
 
     EXPECT_EQ(dihedralTypes.size(), 1);
     EXPECT_EQ(dihedralTypes[0].getId(), DihedralId{0});
@@ -83,7 +82,7 @@ TEST_F(TestParameterFileSection, endedNormallyDihedral)
 {
     auto dihedralSection = input::parameterFile::DihedralSection(
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     );
     ASSERT_NO_THROW(
         TestBeginEndSectionUtils::endedNormally(dihedralSection, true)

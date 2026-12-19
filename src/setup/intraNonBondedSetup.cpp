@@ -81,11 +81,7 @@ namespace setup
      */
     void IntraNonBondedSetup::setup()
     {
-        auto       &intraNonBonded = _engine.get_intraNonBonded();
-        const auto &potential      = _engine.getPotential();
-        const auto &coulombPot     = potential->getCoulombPotSharedPtr();
-
-        intraNonBonded.setCoulombPotential(coulombPot);
+        auto &intraNonBonded = _engine.get_intraNonBonded();
 
         intraNonBonded.fillIntraNonBondedMaps(_simulationBox);
     }

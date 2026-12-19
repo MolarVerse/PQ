@@ -171,30 +171,13 @@ namespace pot
         _nonCoulombPot = std::move(pot);
     }
 
-    /***************************
-     *                         *
-     * standard setter methods *
-     *                         *
-     ***************************/
-
     /**
-     * @brief get the coulomb potential
+     * @brief set the coulomb potential as a shared pointer
      *
-     * @return CoulombPotential&
+     * @param pot
      */
-    CoulombPotential &Potential::getCoulombPotential() const
+    void Potential::setCoulombPotential(std::unique_ptr<CoulombPotential> pot)
     {
-        return *_coulombPotential;
+        _coulombPotential = std::move(pot);
     }
-
-    /**
-     * @brief get the coulomb potential as a shared pointer
-     *
-     * @return std::shared_ptr<pot::CoulombPotential>
-     */
-    std::shared_ptr<CoulombPotential> Potential::getCoulombPotSharedPtr() const
-    {
-        return _coulombPotential;
-    }
-
 }   // namespace pot

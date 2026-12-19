@@ -20,6 +20,7 @@ set(engine_source_files
 
 add_library(engine
     ${engine_source_files}
+    engineUtils.cpp
 )
 
 target_include_directories(engine

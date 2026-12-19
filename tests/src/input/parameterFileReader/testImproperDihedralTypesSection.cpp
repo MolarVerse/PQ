@@ -25,7 +25,6 @@
 #include <string>
 #include <vector>
 
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "improperDihedralSection.hpp"
 #include "testBeginEnd.hpp"
@@ -42,7 +41,7 @@ TEST_F(TestParameterFileSection, processSectionImproperDihedral)
     std::vector<std::string> lineElements = {"0", "1.22", "234.3", "324.3"};
     input::parameterFile::ImproperDihedralSection improperDihedralSection(
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     );
     TestBeginEndSectionUtils::processSection(
         improperDihedralSection,
@@ -50,8 +49,7 @@ TEST_F(TestParameterFileSection, processSectionImproperDihedral)
         0
     );
 
-    const auto &improperDihedralTypes =
-        _engine->getForceField()->getImproperTypes();
+    const auto &improperDihedralTypes = _forceField->getImproperTypes();
 
     EXPECT_EQ(improperDihedralTypes.size(), 1);
     EXPECT_EQ(improperDihedralTypes[0].getId(), DihedralId{0});
@@ -95,7 +93,7 @@ TEST_F(TestParameterFileSection, endedNormallyDihedral)
     auto improperDihedralSection =
         input::parameterFile::ImproperDihedralSection(
             _settings.fileSettings.get_parameterFile(),
-            *_engine->getForceField()
+            *_forceField
         );
     ASSERT_NO_THROW(
         TestBeginEndSectionUtils::endedNormally(improperDihedralSection, true)

@@ -47,12 +47,12 @@ namespace waterModel
      *
      */
     void InterWaterStrategyCellList::calculate(
-        const InterWaterState                        &state,
-        molsys::SimulationBox                        &simulationBox,
-        physicalData::PhysicalData                   &physicalData,
-        const std::shared_ptr<pot::CoulombPotential> &coulPot,
-        const molsys::CellList                       &cellList,
-        const PotentialSettings                      &potentialSettings
+        const InterWaterState       &state,
+        molsys::SimulationBox       &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const pot::CoulombPotential &coulPot,
+        const molsys::CellList      &cellList,
+        const PotentialSettings     &potentialSettings
     )
     {
         const auto &box = simulationBox.getBox();
@@ -195,11 +195,11 @@ namespace waterModel
      */
     void InterWaterStrategyCellList::calculateCoreToOuterForces(
         const InterWaterState & /*state*/,
-        molsys::SimulationBox                        &simulationBox,
-        physicalData::PhysicalData                   &physicalData,
-        const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-        const molsys::CellList                       &cellList,
-        const PotentialSettings                      &potentialSettings
+        molsys::SimulationBox       &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const pot::CoulombPotential &coulombPotential,
+        const molsys::CellList      &cellList,
+        const PotentialSettings     &potentialSettings
     )
     {
         const auto &box = simulationBox.getBox();
@@ -326,12 +326,12 @@ namespace waterModel
      * to configure interaction cutoffs and other potential-related parameters
      */
     void InterWaterStrategyCellList::calculateLayerToOuterForces(
-        const InterWaterState                        &state,
-        molsys::SimulationBox                        &simulationBox,
-        physicalData::PhysicalData                   &physicalData,
-        const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
-        const molsys::CellList                       &cellList,
-        const PotentialSettings                      &potentialSettings
+        const InterWaterState       &state,
+        molsys::SimulationBox       &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const pot::CoulombPotential &coulombPotential,
+        const molsys::CellList      &cellList,
+        const PotentialSettings     &potentialSettings
     )
     {
         const auto &box = simulationBox.getBox();
@@ -567,12 +567,12 @@ namespace waterModel
      * to configure interaction cutoffs and other potential-related parameters
      */
     void InterWaterStrategyCellList::calculateOuterToOuterForces(
-        const InterWaterState                        &state,
-        molsys::SimulationBox                        &simulationBox,
-        physicalData::PhysicalData                   &physicalData,
-        const std::shared_ptr<pot::CoulombPotential> &coulPot,
-        const molsys::CellList                       &cellList,
-        const PotentialSettings                      &potentialSettings
+        const InterWaterState       &state,
+        molsys::SimulationBox       &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const pot::CoulombPotential &coulPot,
+        const molsys::CellList      &cellList,
+        const PotentialSettings     &potentialSettings
     )
     {
         const auto &box = simulationBox.getBox();
@@ -753,12 +753,12 @@ namespace waterModel
      * to configure interaction cutoffs and other potential-related parameters
      */
     void InterWaterStrategyCellList::calculateHotspotSmoothingMMForces(
-        const InterWaterState                        &state,
-        molsys::SimulationBox                        &simulationBox,
-        physicalData::PhysicalData                   &physicalData,
-        const std::shared_ptr<pot::CoulombPotential> &coulPot,
-        const molsys::CellList                       &cellList,
-        const PotentialSettings                      &potentialSettings
+        const InterWaterState       &state,
+        molsys::SimulationBox       &simulationBox,
+        physicalData::PhysicalData  &physicalData,
+        const pot::CoulombPotential &coulPot,
+        const molsys::CellList      &cellList,
+        const PotentialSettings     &potentialSettings
     )
     {
         const auto &box = simulationBox.getBox();

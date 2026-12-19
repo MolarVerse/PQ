@@ -121,15 +121,9 @@ namespace setup
         }
 
         setupOutputFiles(engine);
-        engine.set_simulationBox(
+        engine.setSimulationBox(
             std::make_unique<molsys::SimulationBox>(std::move(simulationBox))
         );
-        if (nonCoulombPotential != nullptr)
-        {
-            engine.getPotential()->setNonCoulombPotential(
-                std::move(nonCoulombPotential)
-            );
-        }
 
         endSetup();
     }
@@ -236,10 +230,10 @@ namespace setup
         physicalData::PhysicalData physicalData;
         setupSimulationBox(settings, physicalData, simulationBox);
 
-        std::unique_ptr<pot::Potential> potential;
         molsys::CellList                cellList;
+        std::unique_ptr<pot::Potential> potential;
+        // probably we should check this earlier for potentialsetup of celllist
         setupCellList(settings, potential, cellList, simulationBox);
-        potential->setNonCoulombPotential(std::move(nonCoulombPotential));
 
         std::unique_ptr<thermostat::Thermostat> thermostat;
         if (isMDJobType(jobType))
@@ -251,7 +245,10 @@ namespace setup
 
         if (isMMActivated(jobType))
         {
-            setupPotential(settings, engine, simulationBox);
+            potential->setNonCoulombPotential(std::move(nonCoulombPotential));
+
+            setupPotential(settings, *potential, simulationBox);
+            engine.setPotential(std::move(potential));
 
             setupIntraNonBonded(engine, settings, simulationBox);
         }

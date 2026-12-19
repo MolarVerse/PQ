@@ -74,14 +74,8 @@ namespace setup
      */
     void ForceFieldSetup::setup()
     {
-        const auto &forceField = _engine.getForceField();
-        const auto &potential  = _engine.getPotential();
-        const auto &coulombPot = potential->getCoulombPotSharedPtr();
-
         if (isMMActivated(_engine.getSettings().generalSettings.get_jobType()))
         {
-            forceField->setCoulombPotential(coulombPot);
-
             setupBonds();
             setupAngles();
             setupDihedrals();

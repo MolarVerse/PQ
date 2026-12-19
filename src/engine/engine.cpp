@@ -68,7 +68,7 @@ namespace engine
           _interWater{
               std::make_unique<waterModel::InterWater>(settings.hybridSettings)
           },
-          _potential{std::make_shared<pot::PotentialBruteForce>(
+          _potential{std::make_unique<pot::PotentialBruteForce>(
               settings.hybridSettings
           )},
           _forceField{std::make_shared<ff::ForceField>(settings.hybridSettings
@@ -127,15 +127,6 @@ namespace engine
     }
 
     /**
-     * @brief get the reference to the potential
-     *
-     * @return const Potential&
-     */
-    const std::shared_ptr<pot::Potential> &Engine::getPotential() const
-    {
-        return _potential;
-    }
-    /**
      * @brief set the inter-water interactions handler
      *
      * @param interWater The new inter-water handler to use
@@ -155,11 +146,21 @@ namespace engine
      *
      * @param simulationBox
      */
-    void Engine::set_simulationBox(
+    void Engine::setSimulationBox(
         std::unique_ptr<molsys::SimulationBox> simulationBox
     )
     {
         _simulationBox = std::move(simulationBox);
+    }
+
+    /**
+     * @brief set the potential
+     *
+     * @param potential The new potential to use
+     */
+    void Engine::setPotential(std::unique_ptr<pot::Potential> potential)
+    {
+        _potential = std::move(potential);
     }
 
     /**

@@ -242,7 +242,6 @@ namespace setup
         }
 
         evaluator->setCellList(_optEngine.getCellList());
-        evaluator->setPotential(_optEngine.getPotential());
         evaluator->setForceField(_optEngine.getForceField());
 
         return evaluator;

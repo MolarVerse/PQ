@@ -71,6 +71,7 @@ namespace opt
             molsys::SimulationBox          &simulationBox,
             physicalData::PhysicalData     &physicalData,
             intraNonBonded::IntraNonBonded &intraNonBonded,
+            const pot::Potential           &potential,
             size_t                          coordinateIndex,
             const Pos                      &displacement
         )
@@ -78,7 +79,12 @@ namespace opt
             utilities::throwIfInterrupted();
 
             displaceCoordinate(simulationBox, coordinateIndex, displacement);
-            evaluator.evaluate(physicalData, simulationBox, intraNonBonded);
+            evaluator.evaluate(
+                physicalData,
+                simulationBox,
+                intraNonBonded,
+                potential
+            );
             const auto forces = simulationBox.flattenForces();
             displaceCoordinate(simulationBox, coordinateIndex, -displacement);
 
@@ -146,7 +152,8 @@ namespace opt
         Evaluator                      &evaluator,
         molsys::SimulationBox          &simulationBox,
         physicalData::PhysicalData     &physicalData,
-        intraNonBonded::IntraNonBonded &intraNonBonded
+        intraNonBonded::IntraNonBonded &intraNonBonded,
+        const pot::Potential           &potential
     ) const
     {
         const auto numberOfCoordinates = 3 * simulationBox.getNumberOfAtoms();
@@ -168,6 +175,7 @@ namespace opt
                 simulationBox,
                 physicalData,
                 intraNonBonded,
+                potential,
                 col,
                 displacement
             );
@@ -176,6 +184,7 @@ namespace opt
                 simulationBox,
                 physicalData,
                 intraNonBonded,
+                potential,
                 col,
                 -displacement
             );
@@ -187,7 +196,8 @@ namespace opt
             _restorePositions(simulationBox, originalPositions);
         }
 
-        evaluator.evaluate(physicalData, simulationBox, intraNonBonded);
+        evaluator
+            .evaluate(physicalData, simulationBox, intraNonBonded, potential);
         symmetrize(hessian);
 
         return hessian;
@@ -207,7 +217,8 @@ namespace opt
         Evaluator                      &evaluator,
         molsys::SimulationBox          &simulationBox,
         physicalData::PhysicalData     &physicalData,
-        intraNonBonded::IntraNonBonded &intraNonBonded
+        intraNonBonded::IntraNonBonded &intraNonBonded,
+        const pot::Potential           &potential
     ) const
     {
         const auto numberOfCoordinates = 3 * simulationBox.getNumberOfAtoms();
@@ -220,7 +231,8 @@ namespace opt
         );
 
         const auto originalPositions = simulationBox.getPositions();
-        evaluator.evaluate(physicalData, simulationBox, intraNonBonded);
+        evaluator
+            .evaluate(physicalData, simulationBox, intraNonBonded, potential);
         const auto forces0 = simulationBox.flattenForces();
 
         const auto displacement = _getDisplacement();
@@ -232,6 +244,7 @@ namespace opt
                 simulationBox,
                 physicalData,
                 intraNonBonded,
+                potential,
                 col,
                 displacement
             );
@@ -242,7 +255,8 @@ namespace opt
             _restorePositions(simulationBox, originalPositions);
         }
 
-        evaluator.evaluate(physicalData, simulationBox, intraNonBonded);
+        evaluator
+            .evaluate(physicalData, simulationBox, intraNonBonded, potential);
         symmetrize(hessian);
 
         return hessian;
@@ -262,7 +276,8 @@ namespace opt
         Evaluator                      &evaluator,
         molsys::SimulationBox          &simulationBox,
         physicalData::PhysicalData     &physicalData,
-        intraNonBonded::IntraNonBonded &intraNonBonded
+        intraNonBonded::IntraNonBonded &intraNonBonded,
+        const pot::Potential           &potential
     ) const
     {
         const auto numberOfCoordinates = 3 * simulationBox.getNumberOfAtoms();
@@ -285,6 +300,7 @@ namespace opt
                 simulationBox,
                 physicalData,
                 intraNonBonded,
+                potential,
                 col,
                 displacement
             );
@@ -293,6 +309,7 @@ namespace opt
                 simulationBox,
                 physicalData,
                 intraNonBonded,
+                potential,
                 col,
                 -displacement
             );
@@ -301,6 +318,7 @@ namespace opt
                 simulationBox,
                 physicalData,
                 intraNonBonded,
+                potential,
                 col,
                 2.0 * displacement
             );
@@ -309,6 +327,7 @@ namespace opt
                 simulationBox,
                 physicalData,
                 intraNonBonded,
+                potential,
                 col,
                 -2.0 * displacement
             );
@@ -325,7 +344,8 @@ namespace opt
             _restorePositions(simulationBox, originalPositions);
         }
 
-        evaluator.evaluate(physicalData, simulationBox, intraNonBonded);
+        evaluator
+            .evaluate(physicalData, simulationBox, intraNonBonded, potential);
         symmetrize(hessian);
 
         return hessian;
@@ -339,7 +359,8 @@ namespace opt
         Evaluator &evaluator,
         molsys::SimulationBox & /*simulationBox*/,
         physicalData::PhysicalData & /*physicalData*/,
-        intraNonBonded::IntraNonBonded & /*intraNonBonded*/
+        intraNonBonded::IntraNonBonded & /*intraNonBonded*/,
+        const pot::Potential & /*potential*/
     ) const
     {
         if (!evaluator.supportsAnalyticHessian())

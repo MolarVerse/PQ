@@ -38,12 +38,11 @@ namespace opt
        public:
         using Evaluator::Evaluator;
 
-        [[nodiscard]] std::shared_ptr<Evaluator> clone() const override;
-
         void evaluate(
             physicalData::PhysicalData&     physicalData,
             molsys::SimulationBox&          simulationBox,
-            intraNonBonded::IntraNonBonded& intraNonBonded
+            intraNonBonded::IntraNonBonded& intraNonBonded,
+            const pot::Potential&           potential
         ) override;
     };
 

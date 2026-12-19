@@ -33,6 +33,7 @@
 #include "constantDecay.hpp"
 #include "constraints.hpp"
 #include "convergenceSettings.hpp"
+#include "engineUtils.hpp"
 #include "enums/hessian.hpp"
 #include "enums/optimizer.hpp"
 #include "evaluator.hpp"
@@ -287,7 +288,8 @@ namespace engine
             *evaluator,
             *_get_simulationBox(),
             *_get_physicalData(),
-            get_intraNonBonded()
+            get_intraNonBonded(),
+            *_get_potential()
         );
 
         detail::writeHessian(hessian, getSettings().outputFiles);
@@ -392,7 +394,6 @@ namespace engine
             );
 
         evaluator->setCellList(getCellList());
-        evaluator->setPotential(getPotential());
         evaluator->setForceField(getForceField());
 
         return evaluator;
@@ -521,16 +522,15 @@ namespace engine
      */
     void HessianEngine::_evaluateOptimization()
     {
-        _optimizer->updateHistory(
-            OptEngine::evaluateConstrained(
-                *_evaluator,
-                get_constraints(),
-                *_get_simulationBox(),
-                get_intraNonBonded(),
-                *_get_physicalData()
-            ),
-            *_get_simulationBox()
+        const auto energy = EngineUtils::evaluateOptConstrained(
+            *_evaluator,
+            get_constraints(),
+            *_get_simulationBox(),
+            get_intraNonBonded(),
+            *_get_physicalData(),
+            *_get_potential()
         );
+        _optimizer->updateHistory(energy, *_get_simulationBox());
     }
 
     std::shared_ptr<opt::Optimizer> HessianEngine::_setupEmptyOptimizer()

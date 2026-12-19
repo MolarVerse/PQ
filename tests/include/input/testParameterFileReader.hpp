@@ -30,8 +30,8 @@
 
 #include "engine.hpp"
 #include "fileSettings.hpp"
+#include "forceFieldClass.hpp"
 #include "forceFieldNonCoulomb.hpp"
-#include "mmmdEngine.hpp"
 #include "molecule.hpp"
 #include "parameterFileReader.hpp"
 #include "simulationBox.hpp"
@@ -45,11 +45,12 @@
 class TestParameterFileReader : public ::testing::Test
 {
    protected:
-    Settings                        _settings;
-    std::unique_ptr<engine::Engine> _engine;
+    Settings _settings;
     std::unique_ptr<input::parameterFile::ParameterFileReader>
-                          _parameterFileReader;
-    molsys::SimulationBox _simulationBox;
+                                    _parameterFileReader;
+    molsys::SimulationBox           _simulationBox;
+    pot::ForceFieldNonCoulomb       _nonCoulPotential;
+    std::unique_ptr<ff::ForceField> _forceField;
 
     void SetUp() override;
     void TearDown() override;
@@ -61,35 +62,23 @@ inline void TestParameterFileReader::SetUp()
     auto molecule1 = molsys::Molecule();
     auto molecule2 = molsys::Molecule();
 
-    // NOTE: use dummy engine for testing
-    //       this is implemented by base class Engine
-    //       and works therefore for all derived classes
-    _engine = std::make_unique<engine::MMMDEngine>(_settings);
+    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    _settings.finalize();
 
     _simulationBox.addMolecule(molecule1);
     _simulationBox.addMolecule(molecule2);
 
-    // NOTE: the non-coulomb potential has to exist before _processData
-    //       binds a reference to it
-    _engine->getPotential()->setNonCoulombPotential(
-        std::make_unique<pot::ForceFieldNonCoulomb>()
-    );
-
     _settings.fileSettings.set_parameterFileByUser(
         "data/parameterFileReader/param.param"
     );
+    _forceField = std::make_unique<ff::ForceField>(_settings.hybridSettings);
     _parameterFileReader =
         std::make_unique<input::parameterFile::ParameterFileReader>(
             "data/parameterFileReader/param.param",
             _settings.potentialSettings,
-            dynamic_cast<pot::ForceFieldNonCoulomb *>(
-                _engine->getPotential()->get_nonCoulombPot().get()
-            ),
-            _engine->getForceField().get()
+            &_nonCoulPotential,
+            _forceField.get()
         );
-
-    _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
-    _settings.finalize();
 }
 
 inline void TestParameterFileReader::TearDown()

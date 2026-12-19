@@ -23,7 +23,6 @@
 #include <gtest/gtest.h>
 
 #include "buckinghamPair.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "forceFieldNonCoulomb.hpp"
 #include "lennardJonesPair.hpp"
@@ -85,16 +84,10 @@ void TestNonCoulombicsSectionUtils::processMorse(
 
 TEST_F(TestParameterFileSection, processSectionLennardJones)
 {
-    auto &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(
-        *_engine->getPotential()->get_nonCoulombPot()
-    );
-
     input::parameterFile::NonCoulombicsSection nonCoulombicsSection{
         _settings.fileSettings.get_parameterFile(),
         _settings.potentialSettings,
-        dynamic_cast<pot::ForceFieldNonCoulomb &>(
-            *_engine->getPotential()->get_nonCoulombPot()
-        )
+        _nonCoulPotential
     };
 
     std::vector<std::string> lineElements =
@@ -104,9 +97,10 @@ TEST_F(TestParameterFileSection, processSectionLennardJones)
         lineElements,
         0
     );
-    EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 1);
+    EXPECT_EQ(_nonCoulPotential.getNonCoulombPairsVector().size(), 1);
 
-    const auto *pairVector = potential.getNonCoulombPairsVector()[0].get();
+    const auto *pairVector =
+        _nonCoulPotential.getNonCoulombPairsVector()[0].get();
     const auto *pair = dynamic_cast<const pot::LennardJonesPair *>(pairVector);
     EXPECT_EQ(pair->getVanDerWaalsType1(), ExtVdwType{0});
     EXPECT_EQ(pair->getVanDerWaalsType2(), ExtVdwType{1});
@@ -126,9 +120,10 @@ TEST_F(TestParameterFileSection, processSectionLennardJones)
         lineElements,
         0
     );
-    EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 2);
+    EXPECT_EQ(_nonCoulPotential.getNonCoulombPairsVector().size(), 2);
 
-    const auto *pairVector2 = potential.getNonCoulombPairsVector()[1].get();
+    const auto *pairVector2 =
+        _nonCoulPotential.getNonCoulombPairsVector()[1].get();
     const auto *pair2 =
         dynamic_cast<const pot::LennardJonesPair *>(pairVector2);
     EXPECT_EQ(pair2->getVanDerWaalsType1(), ExtVdwType{0});
@@ -158,16 +153,10 @@ TEST_F(TestParameterFileSection, processSectionLennardJones)
 
 TEST_F(TestParameterFileSection, processSectionBuckingham)
 {
-    auto &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(
-        *_engine->getPotential()->get_nonCoulombPot()
-    );
-
     input::parameterFile::NonCoulombicsSection nonCoulombicsSection{
         "dummyFileName",
         _settings.potentialSettings,
-        dynamic_cast<pot::ForceFieldNonCoulomb &>(
-            *_engine->getPotential()->get_nonCoulombPot()
-        )
+        _nonCoulPotential
     };
 
     std::vector<std::string> lineElements =
@@ -177,9 +166,10 @@ TEST_F(TestParameterFileSection, processSectionBuckingham)
         lineElements,
         0
     );
-    EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 1);
+    EXPECT_EQ(_nonCoulPotential.getNonCoulombPairsVector().size(), 1);
 
-    const auto *pairVector = potential.getNonCoulombPairsVector()[0].get();
+    const auto *pairVector =
+        _nonCoulPotential.getNonCoulombPairsVector()[0].get();
     const auto *pair = dynamic_cast<const pot::BuckinghamPair *>(pairVector);
     EXPECT_EQ(pair->getVanDerWaalsType1(), ExtVdwType{0});
     EXPECT_EQ(pair->getVanDerWaalsType2(), ExtVdwType{1});
@@ -200,9 +190,10 @@ TEST_F(TestParameterFileSection, processSectionBuckingham)
         lineElements,
         0
     );
-    EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 2);
+    EXPECT_EQ(_nonCoulPotential.getNonCoulombPairsVector().size(), 2);
 
-    const auto *pairVector2 = potential.getNonCoulombPairsVector()[1].get();
+    const auto *pairVector2 =
+        _nonCoulPotential.getNonCoulombPairsVector()[1].get();
     const auto *pair2 = dynamic_cast<const pot::BuckinghamPair *>(pairVector2);
     EXPECT_EQ(pair2->getVanDerWaalsType1(), ExtVdwType{0});
     EXPECT_EQ(pair2->getVanDerWaalsType2(), ExtVdwType{1});
@@ -232,16 +223,10 @@ TEST_F(TestParameterFileSection, processSectionBuckingham)
 
 TEST_F(TestParameterFileSection, processSectionMorse)
 {
-    auto &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(
-        *_engine->getPotential()->get_nonCoulombPot()
-    );
-
     input::parameterFile::NonCoulombicsSection nonCoulombicsSection{
         "dummyFileName",
         _settings.potentialSettings,
-        dynamic_cast<pot::ForceFieldNonCoulomb &>(
-            *_engine->getPotential()->get_nonCoulombPot()
-        )
+        _nonCoulPotential
     };
 
     std::vector<std::string> lineElements =
@@ -251,9 +236,9 @@ TEST_F(TestParameterFileSection, processSectionMorse)
         lineElements,
         0
     );
-    EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 1);
+    EXPECT_EQ(_nonCoulPotential.getNonCoulombPairsVector().size(), 1);
     const auto *pair = dynamic_cast<const pot::MorsePair *>(
-        potential.getNonCoulombPairsVector()[0].get()
+        _nonCoulPotential.getNonCoulombPairsVector()[0].get()
     );
     EXPECT_EQ(pair->getVanDerWaalsType1(), ExtVdwType{0});
     EXPECT_EQ(pair->getVanDerWaalsType2(), ExtVdwType{1});
@@ -270,9 +255,9 @@ TEST_F(TestParameterFileSection, processSectionMorse)
         lineElements,
         0
     );
-    EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 2);
+    EXPECT_EQ(_nonCoulPotential.getNonCoulombPairsVector().size(), 2);
     const auto *pair2 = dynamic_cast<const pot::MorsePair *>(
-        potential.getNonCoulombPairsVector()[1].get()
+        _nonCoulPotential.getNonCoulombPairsVector()[1].get()
     );
     EXPECT_EQ(pair2->getVanDerWaalsType1(), ExtVdwType{0});
     EXPECT_EQ(pair2->getVanDerWaalsType2(), ExtVdwType{1});
@@ -302,9 +287,7 @@ TEST_F(TestParameterFileSection, processHeader)
     input::parameterFile::NonCoulombicsSection nonCoulombicsSection(
         "dummyFileName",
         _settings.potentialSettings,
-        dynamic_cast<pot::ForceFieldNonCoulomb &>(
-            *_engine->getPotential()->get_nonCoulombPot()
-        )
+        _nonCoulPotential
     );
     TestNonCoulombicsSectionUtils::processHeader(
         nonCoulombicsSection,
@@ -373,18 +356,12 @@ TEST_F(TestParameterFileSection, processHeader)
 
 TEST_F(TestParameterFileSection, processSectionNonCoulombics)
 {
-    auto &potential = dynamic_cast<pot::ForceFieldNonCoulomb &>(
-        *_engine->getPotential()->get_nonCoulombPot()
-    );
-
     std::vector<std::string> lineElements =
         {"0", "1", "1.22", "234.3", "324.3"};
     input::parameterFile::NonCoulombicsSection nonCoulombicsSection{
         "dummyFileName",
         _settings.potentialSettings,
-        dynamic_cast<pot::ForceFieldNonCoulomb &>(
-            *_engine->getPotential()->get_nonCoulombPot()
-        )
+        _nonCoulPotential
     };
     _settings.potentialSettings.set_nonCoulombTypeByUser(NonCoulombType::LJ);
     TestNonCoulombicsSectionUtils::processSection(
@@ -392,10 +369,10 @@ TEST_F(TestParameterFileSection, processSectionNonCoulombics)
         lineElements,
         0
     );
-    EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 1);
+    EXPECT_EQ(_nonCoulPotential.getNonCoulombPairsVector().size(), 1);
     EXPECT_NO_THROW(
         [[maybe_unused]] auto ret = dynamic_cast<const pot::LennardJonesPair *>(
-            potential.getNonCoulombPairsVector()[0].get()
+            _nonCoulPotential.getNonCoulombPairsVector()[0].get()
         )
     );
 
@@ -410,10 +387,10 @@ TEST_F(TestParameterFileSection, processSectionNonCoulombics)
             0
         )
     );
-    EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 2);
+    EXPECT_EQ(_nonCoulPotential.getNonCoulombPairsVector().size(), 2);
     EXPECT_NO_THROW(
         [[maybe_unused]] auto ret = dynamic_cast<const pot::BuckinghamPair *>(
-            potential.getNonCoulombPairsVector()[0].get()
+            _nonCoulPotential.getNonCoulombPairsVector()[0].get()
         )
     );
 
@@ -426,10 +403,10 @@ TEST_F(TestParameterFileSection, processSectionNonCoulombics)
             0
         )
     );
-    EXPECT_EQ(potential.getNonCoulombPairsVector().size(), 3);
+    EXPECT_EQ(_nonCoulPotential.getNonCoulombPairsVector().size(), 3);
     EXPECT_NO_THROW(
         [[maybe_unused]] auto ret = dynamic_cast<const pot::MorsePair *>(
-            potential.getNonCoulombPairsVector()[0].get()
+            _nonCoulPotential.getNonCoulombPairsVector()[0].get()
         )
     );
 
@@ -454,9 +431,7 @@ TEST_F(TestParameterFileSection, endedNormallyNonCoulombic)
     auto nonCoulombicsSection = input::parameterFile::NonCoulombicsSection(
         "dummyFileName",
         _settings.potentialSettings,
-        dynamic_cast<pot::ForceFieldNonCoulomb &>(
-            *_engine->getPotential()->get_nonCoulombPot()
-        )
+        _nonCoulPotential
     );
     ASSERT_NO_THROW(
         TestNonCoulombicsSectionUtils::endedNormally(nonCoulombicsSection, true)

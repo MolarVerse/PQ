@@ -25,6 +25,7 @@
 #include <format>
 
 #include "constraints.hpp"
+#include "engineUtils.hpp"
 #include "exceptions.hpp"
 #include "frame.hpp"
 #include "globalTimer.hpp"
@@ -241,70 +242,19 @@ namespace engine
     }
 
     /**
-     * @brief the energy that the optimizer minimizes
-     *
-     * @details the total energy plus the distance constraint penalties
-     *
-     * @param physicalData
-     *
-     * @return EnergyPerMol
-     */
-    EnergyPerMol OptEngine::optimizedEnergy(
-        const physicalData::PhysicalData &physicalData
-    )
-    {
-        return physicalData.getTotalEnergy() +
-               physicalData.get_lowerDistanceConstraints() +
-               physicalData.get_upperDistanceConstraints();
-    }
-
-    /**
-     * @brief evaluate the forces with all constraints of a geometry
-     * optimization
-     *
-     * @details adds the distance constraint penalties and projects the forces
-     * onto the SHAKE or M-SHAKE constraints, so the convergence checks see the
-     * constrained forces
-     *
-     * @param evaluator
-     * @param constraints
-     * @param simulationBox
-     * @param intraNonBonded
-     * @param physicalData
-     *
-     * @return EnergyPerMol the energy to minimize
-     */
-    EnergyPerMol OptEngine::evaluateConstrained(
-        opt::Evaluator                 &evaluator,
-        constraints::Constraints       &constraints,
-        molsys::SimulationBox          &simulationBox,
-        intraNonBonded::IntraNonBonded &intraNonBonded,
-        physicalData::PhysicalData     &physicalData
-    )
-    {
-        evaluator.evaluate(physicalData, simulationBox, intraNonBonded);
-
-        constraints.applyStaticDistanceConstraints(simulationBox, physicalData);
-        constraints.projectForces(simulationBox);
-
-        return optimizedEnergy(physicalData);
-    }
-
-    /**
      * @brief evaluate the forces and add the energy to the optimizer history
      */
     void OptEngine::_evaluate()
     {
-        _optimizer->updateHistory(
-            evaluateConstrained(
-                *_evaluator,
-                get_constraints(),
-                *_get_simulationBox(),
-                get_intraNonBonded(),
-                *_get_physicalData()
-            ),
-            *_get_simulationBox()
+        const auto energy = EngineUtils::evaluateOptConstrained(
+            *_evaluator,
+            get_constraints(),
+            *_get_simulationBox(),
+            get_intraNonBonded(),
+            *_get_physicalData(),
+            *_get_potential()
         );
+        _optimizer->updateHistory(energy, *_get_simulationBox());
     }
 
     /**

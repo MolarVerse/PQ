@@ -338,7 +338,7 @@ namespace
             const waterModel::InterWaterState & /*state*/,
             molsys::SimulationBox & /*simBox*/,
             physicalData::PhysicalData & /*data*/,
-            const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+            const pot::CoulombPotential & /*coulomb*/,
             const molsys::CellList & /*cellList*/,
             const PotentialSettings & /*potentialSettings*/
         ) override;
@@ -347,7 +347,7 @@ namespace
             const waterModel::InterWaterState & /*state*/,
             molsys::SimulationBox & /*simBox*/,
             physicalData::PhysicalData & /*data*/,
-            const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+            const pot::CoulombPotential & /*coulomb*/,
             const molsys::CellList & /*cellList*/,
             const PotentialSettings & /*potentialSettings*/
         ) override;
@@ -356,7 +356,7 @@ namespace
             const waterModel::InterWaterState & /*state*/,
             molsys::SimulationBox & /*simBox*/,
             physicalData::PhysicalData & /*data*/,
-            const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+            const pot::CoulombPotential & /*coulomb*/,
             const molsys::CellList & /*cellList*/,
             const PotentialSettings & /*potentialSettings*/
         ) override;
@@ -365,7 +365,7 @@ namespace
             const waterModel::InterWaterState & /*state*/,
             molsys::SimulationBox & /*simBox*/,
             physicalData::PhysicalData & /*data*/,
-            const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+            const pot::CoulombPotential & /*coulomb*/,
             const molsys::CellList & /*cellList*/,
             const PotentialSettings & /*potentialSettings*/
         ) override;
@@ -374,7 +374,7 @@ namespace
             const waterModel::InterWaterState & /*state*/,
             molsys::SimulationBox & /*simBox*/,
             physicalData::PhysicalData & /*data*/,
-            const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+            const pot::CoulombPotential & /*coulomb*/,
             const molsys::CellList & /*cellList*/,
             const PotentialSettings & /*potentialSettings*/
         ) override;
@@ -384,7 +384,7 @@ namespace
         const waterModel::InterWaterState & /*state*/,
         molsys::SimulationBox & /*simBox*/,
         physicalData::PhysicalData & /*data*/,
-        const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+        const pot::CoulombPotential & /*coulomb*/,
         const molsys::CellList & /*cellList*/,
         const PotentialSettings & /*potentialSettings*/
     )
@@ -395,7 +395,7 @@ namespace
         const waterModel::InterWaterState & /*state*/,
         molsys::SimulationBox & /*simBox*/,
         physicalData::PhysicalData & /*data*/,
-        const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+        const pot::CoulombPotential & /*coulomb*/,
         const molsys::CellList & /*cellList*/,
         const PotentialSettings & /*potentialSettings*/
     )
@@ -406,7 +406,7 @@ namespace
         const waterModel::InterWaterState & /*state*/,
         molsys::SimulationBox & /*simBox*/,
         physicalData::PhysicalData & /*data*/,
-        const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+        const pot::CoulombPotential & /*coulomb*/,
         const molsys::CellList & /*cellList*/,
         const PotentialSettings & /*potentialSettings*/
     )
@@ -417,7 +417,7 @@ namespace
         const waterModel::InterWaterState & /*state*/,
         molsys::SimulationBox & /*simBox*/,
         physicalData::PhysicalData & /*data*/,
-        const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+        const pot::CoulombPotential & /*coulomb*/,
         const molsys::CellList & /*cellList*/,
         const PotentialSettings & /*potentialSettings*/
     )
@@ -428,7 +428,7 @@ namespace
         const waterModel::InterWaterState & /*state*/,
         molsys::SimulationBox & /*simBox*/,
         physicalData::PhysicalData & /*data*/,
-        const std::shared_ptr<pot::CoulombPotential> & /*coulomb*/,
+        const pot::CoulombPotential & /*coulomb*/,
         const molsys::CellList & /*cellList*/,
         const PotentialSettings & /*potentialSettings*/
     )
@@ -769,8 +769,7 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
     atom2.setQMCharge(0.45 * elementary_charge);
     atom2.setForceToZero();
 
-    const auto coulomb =
-        std::make_shared<pot::CoulombShiftedPotential>(potentialSettings);
+    const auto coulomb = pot::CoulombShiftedPotential(potentialSettings);
     const pot::LennardJonesPair nonCoulomb(
         kCutoff,
         LJParams{
@@ -913,9 +912,8 @@ TEST(InterWater, NonOxygenOnlyStateInitializesEveryPair)
     molsys::SimulationBox      simBox;
     physicalData::PhysicalData physicalData;
     molsys::CellList           cellList;
-    const auto coulomb = std::make_shared<pot::CoulombShiftedPotential>(
-        settings.potentialSettings
-    );
+    const auto                 coulomb =
+        pot::CoulombShiftedPotential(settings.potentialSettings);
 
     interWater.calculate(
         simBox,
@@ -997,9 +995,8 @@ TEST(InterWater, UsesWaterSpecificNonCoulombCutoffRadius)
     molsys::SimulationBox      simBox;
     physicalData::PhysicalData physicalData;
     molsys::CellList           cellList;
-    const auto coulomb = std::make_shared<pot::CoulombShiftedPotential>(
-        settings.potentialSettings
-    );
+    const auto                 coulomb =
+        pot::CoulombShiftedPotential(settings.potentialSettings);
 
     interWater.calculate(
         simBox,
@@ -1045,9 +1042,8 @@ TEST(InterWater, BruteForceAndCellListStrategiesExerciseHybridWaterRegions)
     );
     settings.waterModelSettings.set_waterInterModelByUser(WaterInterModel::SPC);
 
-    const auto coulomb = std::make_shared<pot::CoulombShiftedPotential>(
-        settings.potentialSettings
-    );
+    const auto coulomb =
+        pot::CoulombShiftedPotential(settings.potentialSettings);
 
     auto                       simBoxBruteForce = makeHybridWaterBox();
     molsys::CellList           unusedCellList;
@@ -1246,9 +1242,8 @@ namespace
             WaterInterModel::SPC
         );
 
-        const auto coulomb = std::make_shared<pot::CoulombShiftedPotential>(
-            settings.potentialSettings
-        );
+        const auto coulomb =
+            pot::CoulombShiftedPotential(settings.potentialSettings);
 
         auto simulationBox =
             spread ? makeSpreadWaterBox(false) : makeHybridWaterBox();
@@ -1410,8 +1405,8 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
 
     HybridSettings           hybridSettings;
     pot::PotentialBruteForce potential{hybridSettings};
-    potential.makeCoulombPotential(
-        pot::CoulombShiftedPotential(potentialSettings)
+    potential.setCoulombPotential(
+        std::make_unique<pot::CoulombShiftedPotential>(potentialSettings)
     );
     potential.setNonCoulombPotential(makeNonCoulombPotential());
 
@@ -1524,8 +1519,10 @@ namespace
         }
 
         Strategy potential(hybridSettings);
-        potential.makeCoulombPotential(
-            pot::CoulombShiftedPotential(settings.potentialSettings)
+        potential.setCoulombPotential(
+            std::make_unique<pot::CoulombShiftedPotential>(
+                settings.potentialSettings
+            )
         );
         potential.setNonCoulombPotential(makeNonCoulombPotential());
 
@@ -1661,8 +1658,10 @@ TEST(PotentialStrategies, HybridRegionsExerciseBruteForceAndCellList)
     molsys::CellList           unusedCellList;
     physicalData::PhysicalData bruteForceData;
     pot::PotentialBruteForce   bruteForce{hybridSettings};
-    bruteForce.makeCoulombPotential(
-        pot::CoulombShiftedPotential(settings.potentialSettings)
+    bruteForce.setCoulombPotential(
+        std::make_unique<pot::CoulombShiftedPotential>(
+            settings.potentialSettings
+        )
     );
     bruteForce.setNonCoulombPotential(makeNonCoulombPotential());
 
@@ -1693,8 +1692,10 @@ TEST(PotentialStrategies, HybridRegionsExerciseBruteForceAndCellList)
     auto cellList       = makeCellList(simBoxCellList, settings);
     physicalData::PhysicalData cellListData;
     pot::PotentialCellList     cellListPotential{hybridSettings};
-    cellListPotential.makeCoulombPotential(
-        pot::CoulombShiftedPotential(settings.potentialSettings)
+    cellListPotential.setCoulombPotential(
+        std::make_unique<pot::CoulombShiftedPotential>(
+            settings.potentialSettings
+        )
     );
     cellListPotential.setNonCoulombPotential(makeNonCoulombPotential());
 

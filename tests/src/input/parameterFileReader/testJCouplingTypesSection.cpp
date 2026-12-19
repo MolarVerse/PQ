@@ -25,7 +25,6 @@
 #include <string>
 #include <vector>
 
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "jCouplingSection.hpp"
 #include "testBeginEnd.hpp"
@@ -36,7 +35,7 @@ TEST_F(TestParameterFileSection, jCouplingSectionKeyword)
 {
     input::parameterFile::JCouplingSection section{
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     };
     EXPECT_EQ(section.getTitle(), "j_couplings");
 }
@@ -45,14 +44,14 @@ TEST_F(TestParameterFileSection, jCouplingSectionProcessSevenElements)
 {
     input::parameterFile::JCouplingSection section{
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     };
     // id, J0, fc, a, b, c, phase
     std::vector<std::string> lineElements =
         {"7", "1.0", "2.0", "3.0", "4.0", "5.0", "30.0"};
     TestBeginEndSectionUtils::processSection(section, lineElements, 0);
 
-    const auto &types = _engine->getForceField()->getJCouplTypes();
+    const auto &types = _forceField->getJCouplTypes();
     ASSERT_EQ(types.size(), 1U);
     EXPECT_EQ(types[0].getId(), 7U);
     EXPECT_DOUBLE_EQ(types[0].getParams().J0, 1.0);
@@ -66,21 +65,21 @@ TEST_F(TestParameterFileSection, jCouplingSectionAcceptsZeroSymmetry)
 {
     input::parameterFile::JCouplingSection section{
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     };
     std::vector<std::string> lineElements =
         {"1", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0"};
     EXPECT_NO_THROW(
         TestBeginEndSectionUtils::processSection(section, lineElements, 0)
     );
-    EXPECT_EQ(_engine->getForceField()->getJCouplTypes().size(), 1U);
+    EXPECT_EQ(_forceField->getJCouplTypes().size(), 1U);
 }
 
 TEST_F(TestParameterFileSection, jCouplingSectionAcceptsPlusSymmetry)
 {
     input::parameterFile::JCouplingSection section{
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     };
     std::vector<std::string> lineElements =
         {"2", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "+"};
@@ -93,7 +92,7 @@ TEST_F(TestParameterFileSection, jCouplingSectionAcceptsMinusSymmetry)
 {
     input::parameterFile::JCouplingSection section{
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     };
     std::vector<std::string> lineElements =
         {"3", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "-"};
@@ -106,7 +105,7 @@ TEST_F(TestParameterFileSection, jCouplingSectionThrowsOnTooFewElements)
 {
     input::parameterFile::JCouplingSection section{
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     };
     std::vector<std::string> lineElements = {"1", "2", "3"};
     EXPECT_THROW_MSG(
@@ -121,7 +120,7 @@ TEST_F(TestParameterFileSection, jCouplingSectionThrowsOnTooManyElements)
 {
     input::parameterFile::JCouplingSection section{
         _settings.fileSettings.get_parameterFile(),
-        *_engine->getForceField()
+        *_forceField
     };
     std::vector<std::string> lineElements =
         {"1", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "+", "extra"};

@@ -76,7 +76,7 @@ namespace pot
     {
        private:
         mstd::ConstRef<HybridSettings>       _hybridSettings;
-        std::shared_ptr<CoulombPotential>    _coulombPotential;
+        std::unique_ptr<CoulombPotential>    _coulombPotential;
         std::unique_ptr<NonCoulombPotential> _nonCoulombPot;
 
        public:
@@ -89,7 +89,7 @@ namespace pot
             const molsys::CellList &,
             const WaterModelSettings &waterModelSettings,
             const PotentialSettings  &potentialSettings
-        ) = 0;
+        ) const = 0;
 
         void calculateQMMMForces(
             molsys::SimulationBox &,
@@ -163,19 +163,14 @@ namespace pot
         ) const;
 
         template <typename T>
-        void makeCoulombPotential(T potential);
-
-        template <typename T>
         [[nodiscard]]
         Charge getPartialCharge(molsys::Atom &atom) const;
 
         void setNonCoulombPotential(std::unique_ptr<NonCoulombPotential> pot);
-
-        [[nodiscard]] CoulombPotential &getCoulombPotential() const;
-        [[nodiscard]]
-        std::shared_ptr<CoulombPotential> getCoulombPotSharedPtr() const;
+        void setCoulombPotential(std::unique_ptr<CoulombPotential> pot);
 
         GETTER(_nonCoulombPot);
+        GETTER(_coulombPotential);
     };
 
 }   // namespace pot

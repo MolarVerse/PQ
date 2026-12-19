@@ -34,18 +34,6 @@ namespace pot
 {
 
     /**
-     * @brief make shared pointer of the Coulomb potential
-     *
-     * @tparam T
-     * @param potential
-     */
-    template <typename T>
-    void Potential::makeCoulombPotential(T potential)
-    {
-        _coulombPotential = std::make_shared<T>(potential);
-    }
-
-    /**
      * @brief Generic template function for getting partial charge from an atom
      *
      * @details This base template should never be called directly. It serves as
