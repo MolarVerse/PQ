@@ -43,6 +43,9 @@ namespace configurator
     HybridConfigurator::HybridConfigurator(const HybridSettings& hybridSettings)
         : _hybridSettings(hybridSettings)
     {
+        _innerRegionCenterAtoms.reserve(
+            _hybridSettings->get_innerRegionCenter().size()
+        );
     }
 
     /**
@@ -71,16 +74,17 @@ namespace configurator
             );
         }
 
-        std::vector<molsys::Atom*> centerAtoms;
-        centerAtoms.reserve(indices.size());
+        _innerRegionCenterAtoms.clear();
         for (const auto index : indices)
-            centerAtoms.push_back(&simulationBox.get_atoms(index));
+        {
+            _innerRegionCenterAtoms.push_back(&simulationBox.get_atoms(index));
+        }
 
         _innerRegionCenter =
             molsys::calcCenter<molsys::CenterType::CenterOfMass>(
-                centerAtoms,
+                _innerRegionCenterAtoms,
                 *simulationBox.get_box(),
-                centerAtoms[0]->get_position()
+                _innerRegionCenterAtoms[0]->get_position()
             );
 
     }   // TODO(ape): https://github.com/MolarVerse/PQ/issues/196

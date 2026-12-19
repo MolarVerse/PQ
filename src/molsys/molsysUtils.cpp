@@ -72,8 +72,15 @@ namespace molsys
             static Pos3D calc(
                 const std::vector<AtomPtr> &atoms,
                 const Box                  &box,
+                const Pos3D                &referencePoint
+            );
+
+            template <AtomPointer AtomPtr>
+            static Pos3D calc(
+                const std::vector<AtomPtr> &atoms,
+                const Box                  &box,
                 const Pos3D                &referencePoint,
-                const std::optional<Mass>  &knownTotalMass = std::nullopt
+                const std::optional<Mass>  &knownTotalMass
             );
 
             template <AtomPointer AtomPtr>
@@ -137,12 +144,35 @@ namespace molsys
         }
 
         /**
+         * @brief Calculate the center of mass of the group of atoms, summing
+         * up the total mass
+         *
+         * @param atoms The group of atoms to calculate the center of mass for
+         * @param box The simulation box containing the atoms
+         * @param referencePoint The reference point for applying periodic
+         * boundary conditions
+         * @return Pos3D The calculated center of mass position
+         */
+        template <bool UsePBC>
+        template <AtomPointer AtomPtr>
+        Pos3D CenterCalculator<CenterType::CenterOfMass, UsePBC>::calc(
+            const std::vector<AtomPtr> &atoms,
+            const Box                  &box,
+            const Pos3D                &referencePoint
+        )
+        {
+            return calc(atoms, box, referencePoint, std::nullopt);
+        }
+
+        /**
          * @brief Calculate the center of mass of the group of atoms
          *
          * @param atoms The group of atoms to calculate the center of mass for
          * @param box The simulation box containing the atoms
          * @param referencePoint The reference point for applying periodic
          * boundary conditions
+         * @param knownTotalMass The total mass of the atoms, summed up if it
+         * is not given
          * @return Pos3D The calculated center of mass position
          */
         template <bool UsePBC>
@@ -405,6 +435,21 @@ namespace molsys
         );
     }
 
+    /**
+     * @brief Calculate the center of mass of the group of atoms without
+     * periodic images, summing up the total mass
+     *
+     * @param atoms The group of atoms to calculate the center of mass for
+     * @param box The simulation box containing the atoms (not used)
+     * @return Pos3D The calculated center of mass position
+     */
+    template <CenterType centerType, AtomPointer AtomPtr>
+    requires(centerType == CenterType::CenterOfMass)
+    Pos3D calcCenter(const std::vector<AtomPtr> &atoms, const Box &box)
+    {
+        return calcCenter<centerType>(atoms, box, std::nullopt);
+    }
+
     template Pos3D calcCenter<CenterType::CenterOfMass, std::shared_ptr<Atom>>(
         const std::vector<std::shared_ptr<Atom>> &,
         const Box &,
@@ -419,6 +464,10 @@ namespace molsys
         const std::vector<std::shared_ptr<Atom>> &,
         const Box &,
         std::optional<Mass>
+    );
+    template Pos3D calcCenter<CenterType::CenterOfMass, std::shared_ptr<Atom>>(
+        const std::vector<std::shared_ptr<Atom>> &,
+        const Box &
     );
 
     template Pos3D calcCenter<CenterType::GeometricalCenter, Atom *>(

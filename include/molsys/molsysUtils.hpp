@@ -71,7 +71,15 @@ namespace molsys
     Pos3D calcCenter(
         const std::vector<AtomPtr> &atoms,
         const Box                  &simulationBox,
-        std::optional<Mass>         totalMass = std::nullopt
+        std::optional<Mass>         totalMass
+    );
+
+    template <CenterType centerType, AtomPointer AtomPtr>
+    requires(centerType == CenterType::CenterOfMass)
+    [[nodiscard]]
+    Pos3D calcCenter(
+        const std::vector<AtomPtr> &atoms,
+        const Box                  &simulationBox
     );
 
     template <CenterType centerType, AtomPointer AtomPtr>
