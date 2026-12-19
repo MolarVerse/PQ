@@ -1,0 +1,323 @@
+#include "molsysUtils.hpp"
+
+#include "atom.hpp"
+#include "box.hpp"
+#include "units/unit_types.hpp"
+
+namespace molsys
+{
+
+    namespace detail
+    {
+        // Primary template (deliberately undefined to catch invalid CenterType)
+        template <CenterType type, bool UsePBC>
+        struct CenterCalculator;
+
+        /**
+         * @brief Specialization for calculating the geometrical center of a
+         * group of atoms
+         *
+         * @tparam
+         */
+        template <bool UsePBC>
+        struct CenterCalculator<CenterType::GeometricalCenter, UsePBC>
+        {
+            template <AtomPointer AtomPtr>
+            static Pos3D calc(
+                const std::vector<AtomPtr> &atoms,
+                const Box                  &box,
+                const Pos3D                &referencePoint
+            );
+
+            template <AtomPointer AtomPtr>
+            static CenterResult calcFullBlown(
+                const std::vector<AtomPtr> &atoms,
+                const Box                  &box,
+                const Pos3D                &referencePoint
+            );
+        };
+
+        /**
+         * @brief Specialization for calculating the center of mass of a
+         * group of atoms
+         *
+         * @tparam
+         */
+        template <bool UsePBC>
+        struct CenterCalculator<CenterType::CenterOfMass, UsePBC>
+        {
+            template <AtomPointer AtomPtr>
+            static Pos3D calc(
+                const std::vector<AtomPtr> &atoms,
+                const Box                  &box,
+                const Pos3D                &referencePoint
+            );
+
+            template <AtomPointer AtomPtr>
+            static CenterResult calcFullBlown(
+                const std::vector<AtomPtr> &atoms,
+                const Box                  &box,
+                const Pos3D                &referencePoint
+            );
+        };
+
+        /**
+         * @brief Calculate the geometrical center of the group of atoms
+         *
+         * @param atoms The group of atoms to calculate the center for
+         * @param box The simulation box containing the atoms
+         * @param referencePoint The reference point for applying periodic
+         * boundary conditions
+         * @return Pos3D The calculated geometrical center position
+         */
+        template <bool UsePBC>
+        template <AtomPointer AtomPtr>
+        Pos3D CenterCalculator<CenterType::GeometricalCenter, UsePBC>::calc(
+            const std::vector<AtomPtr> &atoms,
+            const Box                  &box,
+            const Pos3D                &referencePoint
+        )
+        {
+            Pos3D center = Pos3D::zero();
+
+            for (const auto *atom : atoms)
+            {
+                auto displacement = atom->get_position() - referencePoint;
+
+                if (UsePBC)
+                    box.applyPBC(displacement);
+
+                center += displacement;
+            }
+
+            center =
+                center / static_cast<double>(atoms.size()) + referencePoint;
+
+            if (UsePBC)
+                box.applyPBC(center);
+
+            return center;
+        }
+
+        /**
+         * @brief Calculate the center of mass of the group of atoms
+         *
+         * @param atoms The group of atoms to calculate the center of mass for
+         * @param box The simulation box containing the atoms
+         * @param referencePoint The reference point for applying periodic
+         * boundary conditions
+         * @return Pos3D The calculated center of mass position
+         */
+        template <bool UsePBC>
+        template <AtomPointer AtomPtr>
+        Pos3D CenterCalculator<CenterType::CenterOfMass, UsePBC>::calc(
+            const std::vector<AtomPtr> &atoms,
+            const Box                  &box,
+            const Pos3D                &referencePoint
+        )
+        {
+            PosMass3D centerHelper = PosMass3D::zero();
+            Mass      totalMass    = Mass::zero();
+
+            for (const auto &atom : atoms)
+            {
+                const auto mass         = atom->get_mass();
+                auto       displacement = atom->get_position() - referencePoint;
+                if (UsePBC)
+                    box.applyPBC(displacement);
+                centerHelper += mass * displacement;
+                totalMass    += mass;
+            }
+
+            Pos3D center = centerHelper / totalMass + referencePoint;
+            if (UsePBC)
+                box.applyPBC(center);
+
+            return center;
+        }
+
+        /**
+         * @brief Calculate the center (geometrical or center of mass) of the
+         * group of atoms and return additional information
+         *
+         * @param atoms The group of atoms to calculate the center for
+         * @param box The simulation box containing the atoms
+         * @param referencePoint The reference point for applying periodic
+         * boundary conditions
+         * @return CenterResult The result structure containing displacements,
+         * weights, and the calculated center position
+         */
+        template <bool UsePBC>
+        template <AtomPointer AtomPtr>
+        CenterResult CenterCalculator<CenterType::GeometricalCenter, UsePBC>::
+            calcFullBlown(
+                const std::vector<AtomPtr> &atoms,
+                const Box                  &box,
+                const Pos3D                &referencePoint
+            )
+        {
+            CenterResult result;
+
+            result.displacements.reserve(atoms.size());
+            result.weights.reserve(atoms.size());
+            // fill all weights with 1 / atoms.size()
+            result.weights.assign(
+                atoms.size(),
+                1.0 / static_cast<double>(atoms.size())
+            );
+
+            for (const auto *atom : atoms)
+            {
+                auto displacement = atom->get_position() - referencePoint;
+                if (UsePBC)
+                    box.applyPBC(displacement);
+                result.displacements.push_back(displacement);
+                result.center += displacement;
+            }
+            result.center = result.center / static_cast<double>(atoms.size()) +
+                            referencePoint;
+            if (UsePBC)
+                box.applyPBC(result.center);
+
+            return result;
+        }
+
+        /**
+         * @brief Calculate the center of mass of the group of atoms and return
+         * additional information
+         *
+         * @param atoms The group of atoms to calculate the center of mass for
+         * @param box The simulation box containing the atoms
+         * @param referencePoint The reference point for applying periodic
+         * boundary conditions
+         * @return CenterResult The result structure containing displacements,
+         * weights, and the calculated center position
+         */
+        template <bool UsePBC>
+        template <AtomPointer AtomPtr>
+        CenterResult CenterCalculator<CenterType::CenterOfMass, UsePBC>::
+            calcFullBlown(
+                const std::vector<AtomPtr> &atoms,
+                const Box                  &box,
+                const Pos3D                &referencePoint
+            )
+        {
+            CenterResult result;
+
+            result.displacements.reserve(atoms.size());
+            std::vector<Mass> weights;
+            weights.reserve(atoms.size());
+
+            Mass      totalMass    = Mass::zero();
+            PosMass3D centerHelper = PosMass3D::zero();
+
+            for (const auto *atom : atoms)
+            {
+                const auto mass         = atom->get_mass();
+                auto       displacement = atom->get_position() - referencePoint;
+                if (UsePBC)
+                    box.applyPBC(displacement);
+                result.displacements.push_back(displacement);
+                weights.push_back(mass);
+                centerHelper += mass * displacement;
+                totalMass    += mass;
+            }
+            result.center = centerHelper / totalMass + referencePoint;
+            if (UsePBC)
+                box.applyPBC(result.center);
+
+            // normalize weights
+            result.weights.reserve(weights.size());
+            for (auto &weight : weights)
+            {
+                result.weights.push_back(weight / totalMass);
+            }
+
+            return result;
+        }
+
+    }   // namespace detail
+
+    /**
+     * @brief Calculate the center (geometrical or center of mass) of the group
+     * of atoms
+     *
+     * @param atoms The group of atoms to calculate the center for
+     * @param box The simulation box containing the atoms
+     * @param referencePoint The reference point for applying periodic
+     * boundary conditions
+     * @return Pos3D The calculated center position
+     */
+    template <CenterType centerType, AtomPointer AtomPtr>
+    Pos3D calcCenter(
+        const std::vector<AtomPtr> &atoms,
+        const Box                  &simulationBox,
+        const Pos3D                &referencePoint
+    )
+    {
+        return detail::CenterCalculator<centerType, true>::calc(
+            atoms,
+            simulationBox,
+            referencePoint
+        );
+    }
+
+    /**
+     * @brief Calculate the center (geometrical or center of mass) of the group
+     * of atoms and return additional information
+     *
+     * @param atoms The group of atoms to calculate the center for
+     * @param box The simulation box containing the atoms
+     * @param referencePoint The reference point for applying periodic
+     * boundary conditions
+     * @return CenterResult The result structure containing displacements,
+     * weights, and the calculated center position
+     */
+    template <CenterType centerType, AtomPointer AtomPtr>
+    CenterResult calcCenterFullBlown(
+        const std::vector<AtomPtr> &atoms,
+        const Box                  &simulationBox,
+        const Pos3D                &referencePoint
+    )
+    {
+        return detail::CenterCalculator<centerType, true>::calcFullBlown(
+            atoms,
+            simulationBox,
+            referencePoint
+        );
+    }
+
+    /**
+     * @brief Calculate the center (geometrical or center of mass) of the group
+     * of atoms
+     *
+     * @param atoms The group of atoms to calculate the center for
+     * @param box The simulation box containing the atoms
+     * @return Pos3D The calculated center position
+     */
+    template <CenterType centerType, AtomPointer AtomPtr>
+    Pos3D calcCenter(const std::vector<AtomPtr> &atoms, const Box &box)
+    {
+        return detail::CenterCalculator<centerType, false>::calc(
+            atoms,
+            box,
+            Pos3D::zero()
+        );
+    }
+
+    template Pos3D calcCenter<CenterType::CenterOfMass, std::shared_ptr<Atom>>(
+        const std::vector<std::shared_ptr<Atom>> &,
+        const Box &,
+        const Pos3D &
+    );
+    template Pos3D calcCenter<CenterType::CenterOfMass, Atom *>(
+        const std::vector<Atom *> &,
+        const Box &,
+        const Pos3D &
+    );
+    template Pos3D calcCenter<CenterType::CenterOfMass, std::shared_ptr<Atom>>(
+        const std::vector<std::shared_ptr<Atom>> &,
+        const Box &
+    );
+
+}   // namespace molsys
