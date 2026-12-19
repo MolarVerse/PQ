@@ -24,12 +24,13 @@
 #define SETUP__INTRA_NON_BONDED_SETUP_HPP
 
 #include <mstd/types.hpp>
-namespace engine
-{
-    class Engine;   // forward declaration
-}   // namespace engine
 
 struct Settings;
+
+namespace intraNonBonded
+{
+    class IntraNonBonded;   // forward declaration
+}   // namespace intraNonBonded
 
 namespace molsys
 {
@@ -39,7 +40,7 @@ namespace molsys
 namespace setup
 {
     void setupIntraNonBonded(
-        engine::Engine &,
+        intraNonBonded::IntraNonBonded &intraNonBonded,
         const Settings &,
         molsys::SimulationBox &
     );
@@ -52,19 +53,11 @@ namespace setup
      */
     class IntraNonBondedSetup
     {
-       private:
-        engine::Engine                  &_engine;
-        mstd::ConstRef<Settings>         _settings;
-        mstd::Ref<molsys::SimulationBox> _simulationBox;
-
        public:
-        explicit IntraNonBondedSetup(
-            engine::Engine        &engine,
-            const Settings        &settings,
-            molsys::SimulationBox &simulationBox
+        static void setup(
+            intraNonBonded::IntraNonBonded &intraNonBonded,
+            molsys::SimulationBox          &simulationBox
         );
-
-        void setup();
     };
 
 }   // namespace setup

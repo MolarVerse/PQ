@@ -35,6 +35,7 @@
 #include "engineUtils.hpp"
 #include "evaluator.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
 #include "intraNonBonded.hpp"
 #include "molecule.hpp"
 #include "optEngine.hpp"
@@ -59,7 +60,9 @@ namespace
             physicalData::PhysicalData &physicalData,
             molsys::SimulationBox      &simulationBox,
             intraNonBonded::IntraNonBonded & /*intraNonBonded*/,
-            const pot::Potential &potential
+            const pot::Potential &potential,
+            molsys::CellList     &cellList,
+            ff::ForceField       &forceField
         ) override;
     };
 
@@ -67,7 +70,9 @@ namespace
         physicalData::PhysicalData &physicalData,
         molsys::SimulationBox      &simulationBox,
         intraNonBonded::IntraNonBonded & /*intraNonBonded*/,
-        const pot::Potential & /*potential*/
+        const pot::Potential & /*potential*/,
+        molsys::CellList & /*cellList*/,
+        ff::ForceField & /*forceField*/
     )
     {
         auto &atoms = simulationBox.getAtoms();
@@ -221,14 +226,18 @@ TEST(TestOptEngine, evaluateConstrainedProjectsTheForcesOntoShake)
 
     intraNonBonded::IntraNonBonded intraNonBonded;
     physicalData::PhysicalData     physicalData;
-    pot::PotentialBruteForce       potential(settings.hybridSettings);
+    pot::PotentialBruteForce       potential(settings);
+    molsys::CellList               cellList;
+    ff::ForceField                 forceField{settings.hybridSettings};
     const auto energy = engine::EngineUtils::evaluateOptConstrained(
         evaluator,
         constraints,
         *simulationBox,
         intraNonBonded,
         physicalData,
-        potential
+        potential,
+        cellList,
+        forceField
     );
 
     EXPECT_NEAR(energy.numerical_value_in(kcal_per_mol), 1.0, 1e-12);
@@ -263,15 +272,19 @@ TEST(TestOptEngine, evaluateConstrainedWithoutConstraintsKeepsTheForces)
     ConstantForceEvaluator evaluator(settings);
 
     intraNonBonded::IntraNonBonded intraNonBonded;
-    pot::PotentialBruteForce       potential(settings.hybridSettings);
+    pot::PotentialBruteForce       potential(settings);
     physicalData::PhysicalData     physicalData;
+    molsys::CellList               cellList;
+    ff::ForceField                 forceField{settings.hybridSettings};
     std::ignore = engine::EngineUtils::evaluateOptConstrained(
         evaluator,
         constraints,
         *simulationBox,
         intraNonBonded,
         physicalData,
-        potential
+        potential,
+        cellList,
+        forceField
     );
 
     EXPECT_THAT(

@@ -1403,8 +1403,8 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
     PotentialSettingsUtils::setEnergyCutoff(potentialSettings, 0.0 / angstrom);
     PotentialSettingsUtils::setForceCutoff(potentialSettings, 0.0 / angstrom2);
 
-    HybridSettings           hybridSettings;
-    pot::PotentialBruteForce potential{hybridSettings};
+    Settings                 settings;
+    pot::PotentialBruteForce potential{settings};
     potential.setCoulombPotential(
         std::make_unique<pot::CoulombShiftedPotential>(potentialSettings)
     );
@@ -1434,7 +1434,7 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
     atom2.setInternalGlobalVDWType(VdwType{0});
     atom2.setForceToZero();
 
-    hybridSettings.set_useQMChargesByUser(true);
+    settings.hybridSettings.set_useQMChargesByUser(true);
     const auto coulombEnergy = potential.calculateSingleCoulombInteraction<
         pot::QMChargeTag,
         pot::MMChargeTag>(
@@ -1463,7 +1463,7 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
     EXPECT_NE(atom1.getForce(), Force3D::zero());
     EXPECT_EQ(atom2.getForce(), Force3D::zero());
 
-    hybridSettings.set_useQMChargesByUser(false);
+    settings.hybridSettings.set_useQMChargesByUser(false);
     EXPECT_DOUBLE_EQ(
         potential.getPartialCharge<pot::QMChargeTag>(atom1).numerical_value_in(
             elementary_charge
@@ -1494,7 +1494,6 @@ namespace
     StrategyResult runPotential(int stage, Settings settings)
     {
         settings.generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
-        const HybridSettings hybridSettings;
         settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
         settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
         settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
@@ -1518,7 +1517,7 @@ namespace
             cellList = makeCellList(simulationBox, settings);
         }
 
-        Strategy potential(hybridSettings);
+        Strategy potential(settings);
         potential.setCoulombPotential(
             std::make_unique<pot::CoulombShiftedPotential>(
                 settings.potentialSettings
@@ -1642,8 +1641,7 @@ TEST(PotentialStrategies, HybridRegionsExerciseBruteForceAndCellList)
     Settings settings;
     settings.potentialSettings.set_nonCoulombRadiusCutoffByUser(kCutoff);
     settings.generalSettings.set_jobTypeByUser(JobType::QMMM_MD);
-    HybridSettings hybridSettings;
-    hybridSettings.set_useQMChargesByUser(true);
+    settings.hybridSettings.set_useQMChargesByUser(true);
     settings.potentialSettings.setCoulombRadiusCutoffByUser(kCutoff);
     PotentialSettingsUtils::setEnergyCutoff(
         settings.potentialSettings,
@@ -1657,7 +1655,7 @@ TEST(PotentialStrategies, HybridRegionsExerciseBruteForceAndCellList)
     auto                       simBoxBruteForce = makeHybridWaterBox();
     molsys::CellList           unusedCellList;
     physicalData::PhysicalData bruteForceData;
-    pot::PotentialBruteForce   bruteForce{hybridSettings};
+    pot::PotentialBruteForce   bruteForce{settings};
     bruteForce.setCoulombPotential(
         std::make_unique<pot::CoulombShiftedPotential>(
             settings.potentialSettings
@@ -1691,7 +1689,7 @@ TEST(PotentialStrategies, HybridRegionsExerciseBruteForceAndCellList)
     auto simBoxCellList = makeHybridWaterBox();
     auto cellList       = makeCellList(simBoxCellList, settings);
     physicalData::PhysicalData cellListData;
-    pot::PotentialCellList     cellListPotential{hybridSettings};
+    pot::PotentialCellList     cellListPotential{settings};
     cellListPotential.setCoulombPotential(
         std::make_unique<pot::CoulombShiftedPotential>(
             settings.potentialSettings

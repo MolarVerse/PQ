@@ -26,8 +26,8 @@
 #include <gtest/gtest.h>
 
 #include "generalSettings.hpp"
+#include "intraNonBonded.hpp"
 #include "intraNonBondedReader.hpp"
-#include "mmmdEngine.hpp"
 #include "moleculeType.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
@@ -41,11 +41,11 @@
 class TestIntraNonBondedReader : public ::testing::Test
 {
    protected:
-    Settings                        _settings;
-    std::unique_ptr<engine::Engine> _engine;
+    Settings _settings;
     std::unique_ptr<input::intraNonBondedReader::IntraNonBondedReader>
-                          _intraNonBondedReader;
-    molsys::SimulationBox _simulationBox;
+                                   _intraNonBondedReader;
+    molsys::SimulationBox          _simulationBox;
+    intraNonBonded::IntraNonBonded _intraNonBonded;
 
     void SetUp() override;
 };
@@ -56,11 +56,6 @@ inline void TestIntraNonBondedReader::SetUp()
     molecule1.setNumberOfAtoms(3);
     molecule1.setMoltype(MolType{0});
     molecule1.setName("molecule1");
-
-    // NOTE: use dummy engine for testing
-    //       this is implemented by base class Engine
-    //       and works therefore for all derived classes
-    _engine = std::make_unique<engine::MMMDEngine>(_settings);
 
     _simulationBox.addMoleculeType(molecule1);
     _settings.generalSettings.activateIntraNonBondedByUser();

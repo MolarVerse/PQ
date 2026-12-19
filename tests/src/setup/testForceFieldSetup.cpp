@@ -75,9 +75,9 @@ TEST_F(TestSetup, forceFieldSetupSetupBonds)
         BondId{0}
     );
 
-    _engine->getForceField()->addBond(bond1);
-    _engine->getForceField()->addBond(bond2);
-    _engine->getForceField()->addBond(bond3);
+    _forceField->addBond(bond1);
+    _forceField->addBond(bond2);
+    _forceField->addBond(bond3);
 
     auto bondType1 = ff::BondType(
         BondId{0},
@@ -94,13 +94,13 @@ TEST_F(TestSetup, forceFieldSetupSetupBonds)
         }
     );
 
-    _engine->getForceField()->addBondType(bondType1);
-    _engine->getForceField()->addBondType(bondType2);
+    _forceField->addBondType(bondType1);
+    _forceField->addBondType(bondType2);
 
-    auto setup = setup::ForceFieldSetup(*_engine);
+    auto setup = setup::ForceFieldSetup(*_settings, *_forceField);
     setup.setupBonds();
 
-    const auto &bonds = _engine->getForceField()->getBonds();
+    const auto &bonds = _forceField->get_bonds();
 
     EXPECT_EQ(bonds[0].getType(), BondId{0});
     EXPECT_EQ(bonds[0].getParams().equilibrium, 1.0 * angstrom);
@@ -123,7 +123,7 @@ TEST_F(TestSetup, forceFieldSetupSetupBonds)
         1.0 * kcal_per_mol / angstrom / angstrom
     );
 
-    EXPECT_EQ(_engine->getForceField()->getBondTypes().size(), 0);
+    EXPECT_EQ(_forceField->get_bondTypes().size(), 0);
 }
 
 /**
@@ -157,9 +157,9 @@ TEST_F(TestSetup, forceFieldSetupSetupAngles)
         AngleId{0}
     );
 
-    _engine->getForceField()->addAngle(angle1);
-    _engine->getForceField()->addAngle(angle2);
-    _engine->getForceField()->addAngle(angle3);
+    _forceField->addAngle(angle1);
+    _forceField->addAngle(angle2);
+    _forceField->addAngle(angle3);
 
     auto angleType1 = ff::AngleType(
         AngleId{0},
@@ -176,13 +176,13 @@ TEST_F(TestSetup, forceFieldSetupSetupAngles)
         }
     );
 
-    _engine->getForceField()->addAngleType(angleType1);
-    _engine->getForceField()->addAngleType(angleType2);
+    _forceField->addAngleType(angleType1);
+    _forceField->addAngleType(angleType2);
 
-    auto setup = setup::ForceFieldSetup(*_engine);
+    auto setup = setup::ForceFieldSetup(*_settings, *_forceField);
     setup.setupAngles();
 
-    const auto &angles = _engine->getForceField()->getAngles();
+    const auto &angles = _forceField->get_angles();
 
     EXPECT_EQ(angles[0].getType(), AngleId{0});
     EXPECT_EQ(angles[0].getParams().equilibrium, 1.0 * rad);
@@ -205,7 +205,7 @@ TEST_F(TestSetup, forceFieldSetupSetupAngles)
         1.0 * kcal_per_mol / rad / rad
     );
 
-    EXPECT_EQ(_engine->getForceField()->getAngleTypes().size(), 0);
+    EXPECT_EQ(_forceField->get_angleTypes().size(), 0);
 }
 
 /**
@@ -239,9 +239,9 @@ TEST_F(TestSetup, forceFieldSetupSetupDihedrals)
         DihedralId{0}
     );
 
-    _engine->getForceField()->addDihedral(dihedral1);
-    _engine->getForceField()->addDihedral(dihedral2);
-    _engine->getForceField()->addDihedral(dihedral3);
+    _forceField->addDihedral(dihedral1);
+    _forceField->addDihedral(dihedral2);
+    _forceField->addDihedral(dihedral3);
 
     auto dihedralType1 = ff::DihedralType(
         DihedralId{0},
@@ -260,13 +260,13 @@ TEST_F(TestSetup, forceFieldSetupSetupDihedrals)
         }
     );
 
-    _engine->getForceField()->addDihedralType(dihedralType1);
-    _engine->getForceField()->addDihedralType(dihedralType2);
+    _forceField->addDihedralType(dihedralType1);
+    _forceField->addDihedralType(dihedralType2);
 
-    auto setup = setup::ForceFieldSetup(*_engine);
+    auto setup = setup::ForceFieldSetup(*_settings, *_forceField);
     setup.setupDihedrals();
 
-    const auto &dihedrals = _engine->getForceField()->getDihedrals();
+    const auto &dihedrals = _forceField->get_dihedrals();
 
     EXPECT_EQ(dihedrals[0].getType(), DihedralId{0});
     EXPECT_EQ(dihedrals[0].getParams().forceConstant, 1.0 * kcal_per_mol);
@@ -283,7 +283,7 @@ TEST_F(TestSetup, forceFieldSetupSetupDihedrals)
     EXPECT_EQ(dihedrals[2].getParams().phaseShift, 1.0 * rad);
     EXPECT_EQ(dihedrals[2].getParams().frequency, 1.0);
 
-    EXPECT_EQ(_engine->getForceField()->getDihedralTypes().size(), 0);
+    EXPECT_EQ(_forceField->get_dihedralTypes().size(), 0);
 }
 
 /**
@@ -317,9 +317,9 @@ TEST_F(TestSetup, forceFieldSetupSetupImproperDihedrals)
         DihedralId{0}
     );
 
-    _engine->getForceField()->addImproperDihedral(dihedral1);
-    _engine->getForceField()->addImproperDihedral(dihedral2);
-    _engine->getForceField()->addImproperDihedral(dihedral3);
+    _forceField->addImproperDihedral(dihedral1);
+    _forceField->addImproperDihedral(dihedral2);
+    _forceField->addImproperDihedral(dihedral3);
 
     auto dihedralType1 = ff::DihedralType(
         DihedralId{0},
@@ -338,14 +338,13 @@ TEST_F(TestSetup, forceFieldSetupSetupImproperDihedrals)
         }
     );
 
-    _engine->getForceField()->addImproperDihedralType(dihedralType1);
-    _engine->getForceField()->addImproperDihedralType(dihedralType2);
+    _forceField->addImproperDihedralType(dihedralType1);
+    _forceField->addImproperDihedralType(dihedralType2);
 
-    auto setup = setup::ForceFieldSetup(*_engine);
+    auto setup = setup::ForceFieldSetup(*_settings, *_forceField);
     setup.setupImproperDihedrals();
 
-    const auto &improperDihedrals =
-        _engine->getForceField()->getImproperDihedrals();
+    const auto &improperDihedrals = _forceField->get_improperDihedrals();
 
     EXPECT_EQ(improperDihedrals[0].getType(), DihedralId{0});
     EXPECT_EQ(
@@ -371,7 +370,7 @@ TEST_F(TestSetup, forceFieldSetupSetupImproperDihedrals)
     EXPECT_EQ(improperDihedrals[2].getParams().phaseShift, 1.0 * rad);
     EXPECT_EQ(improperDihedrals[2].getParams().frequency, 1.0);
 
-    EXPECT_EQ(_engine->getForceField()->getImproperTypes().size(), 0);
+    EXPECT_EQ(_forceField->get_improperDihedralTypes().size(), 0);
 }
 
 /**
@@ -410,10 +409,10 @@ TEST_F(TestSetup, forceFieldSetupSetupForceField)
         DihedralId{0}
     );
 
-    _engine->getForceField()->addBond(bond);
-    _engine->getForceField()->addAngle(angle);
-    _engine->getForceField()->addDihedral(dihedral);
-    _engine->getForceField()->addImproperDihedral(improperDihedral);
+    _forceField->addBond(bond);
+    _forceField->addAngle(angle);
+    _forceField->addDihedral(dihedral);
+    _forceField->addImproperDihedral(improperDihedral);
 
     auto bondType = ff::BondType(
         BondId{0},
@@ -446,18 +445,17 @@ TEST_F(TestSetup, forceFieldSetupSetupForceField)
         }
     );
 
-    _engine->getForceField()->addBondType(bondType);
-    _engine->getForceField()->addAngleType(angleType);
-    _engine->getForceField()->addDihedralType(dihedralType);
-    _engine->getForceField()->addImproperDihedralType(improperDihedralType);
+    _forceField->addBondType(bondType);
+    _forceField->addAngleType(angleType);
+    _forceField->addDihedralType(dihedralType);
+    _forceField->addImproperDihedralType(improperDihedralType);
 
-    setup::setupForceField(*_engine);
+    setup::setupForceField(*_settings, *_forceField);
 
-    const auto &bonds     = _engine->getForceField()->getBonds();
-    const auto &angles    = _engine->getForceField()->getAngles();
-    const auto &dihedrals = _engine->getForceField()->getDihedrals();
-    const auto &improperDihedrals =
-        _engine->getForceField()->getImproperDihedrals();
+    const auto &bonds             = _forceField->get_bonds();
+    const auto &angles            = _forceField->get_angles();
+    const auto &dihedrals         = _forceField->get_dihedrals();
+    const auto &improperDihedrals = _forceField->get_improperDihedrals();
 
     EXPECT_EQ(bonds[0].getType(), BondId{0});
     EXPECT_EQ(bonds[0].getParams().equilibrium, 1.0 * angstrom);
@@ -522,10 +520,10 @@ TEST_F(TestSetup, forceFieldSetupSetupForceFieldDoNothing)
         DihedralId{0}
     );
 
-    _engine->getForceField()->addBond(bond);
-    _engine->getForceField()->addAngle(angle);
-    _engine->getForceField()->addDihedral(dihedral);
-    _engine->getForceField()->addImproperDihedral(improperDihedral);
+    _forceField->addBond(bond);
+    _forceField->addAngle(angle);
+    _forceField->addDihedral(dihedral);
+    _forceField->addImproperDihedral(improperDihedral);
 
     auto bondType = ff::BondType(
         BondId{0},
@@ -558,19 +556,18 @@ TEST_F(TestSetup, forceFieldSetupSetupForceFieldDoNothing)
         }
     );
 
-    _engine->getForceField()->addBondType(bondType);
-    _engine->getForceField()->addAngleType(angleType);
-    _engine->getForceField()->addDihedralType(dihedralType);
-    _engine->getForceField()->addImproperDihedralType(improperDihedralType);
+    _forceField->addBondType(bondType);
+    _forceField->addAngleType(angleType);
+    _forceField->addDihedralType(dihedralType);
+    _forceField->addImproperDihedralType(improperDihedralType);
 
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::OFF);
-    setup::setupForceField(*_engine);
+    setup::setupForceField(*_settings, *_forceField);
 
-    const auto &bonds     = _engine->getForceField()->getBonds();
-    const auto &angles    = _engine->getForceField()->getAngles();
-    const auto &dihedrals = _engine->getForceField()->getDihedrals();
-    const auto &improperDihedrals =
-        _engine->getForceField()->getImproperDihedrals();
+    const auto &bonds             = _forceField->get_bonds();
+    const auto &angles            = _forceField->get_angles();
+    const auto &dihedrals         = _forceField->get_dihedrals();
+    const auto &improperDihedrals = _forceField->get_improperDihedrals();
 
     EXPECT_NE(bonds[0].getParams().equilibrium, 1.0 * angstrom);
     EXPECT_NE(

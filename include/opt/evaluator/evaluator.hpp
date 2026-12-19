@@ -23,7 +23,6 @@
 #ifndef OPT__EVALUATOR__EVALUATOR_HPP
 #define OPT__EVALUATOR__EVALUATOR_HPP
 
-#include <memory>
 #include <mstd/types.hpp>
 
 #include "celllist.hpp"
@@ -52,9 +51,7 @@ namespace opt
     class Evaluator
     {
        private:
-        mstd::ConstRef<Settings>        _settings;
-        molsys::CellList*               _cellList;
-        std::shared_ptr<ff::ForceField> _forceField;
+        mstd::ConstRef<Settings> _settings;
 
        public:
         explicit Evaluator(const Settings& settings);
@@ -64,31 +61,15 @@ namespace opt
             physicalData::PhysicalData&     physicalData,
             molsys::SimulationBox&          simulationBox,
             intraNonBonded::IntraNonBonded& intraNonBonded,
-            const pot::Potential&           potential
+            const pot::Potential&           potential,
+            molsys::CellList&               cellList,
+            ff::ForceField&                 forceField
         ) = 0;
 
         [[nodiscard]] virtual bool    supportsAnalyticHessian() const;
         [[nodiscard]] virtual Hessian calculateAnalyticHessian();
 
-        /***************************
-         * standard setter methods *
-         ***************************/
-
-        void setCellList(molsys::CellList&);
-
-        void setForceField(const std::shared_ptr<ff::ForceField>&);
-
        protected:
-        [[nodiscard]]
-        molsys::CellList& _getCellList();
-        [[nodiscard]]
-        const molsys::CellList& _getCellList() const;
-
-        [[nodiscard]]
-        ff::ForceField& _getForceField();
-        [[nodiscard]]
-        const ff::ForceField& _getForceField() const;
-
         [[nodiscard]]
         const Settings& _getSettings() const;
     };

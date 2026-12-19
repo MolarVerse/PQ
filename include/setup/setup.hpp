@@ -98,7 +98,9 @@ namespace setup
         const Settings&                            settings,
         engine::Engine&                            engine,
         molsys::SimulationBox&                     simulationBox,
-        std::unique_ptr<pot::NonCoulombPotential>& nonCoulombPotential
+        std::unique_ptr<pot::NonCoulombPotential>& nonCoulombPotential,
+        ff::ForceField&                            forceField,
+        intraNonBonded::IntraNonBonded&            intraNonBonded
     );
 
     void writeEngineSetupInfo(JobType jobType);

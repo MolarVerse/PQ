@@ -40,7 +40,6 @@
 #include "interWaterParameters.hpp"
 #include "logOutput.hpp"
 #include "mTRIntraWater.hpp"
-#include "mdEngine.hpp"
 #include "units/units.hpp"
 #include "waterModelSettings.hpp"
 
@@ -57,19 +56,24 @@ namespace setup
      * @param engine The engine that should receive the water model setup.
      */
     void setupWaterModel(
-        const Settings        &settings,
-        engine::Engine        &engine,
-        molsys::SimulationBox &simulationBox
+        const Settings                          &settings,
+        molsys::SimulationBox                   &simulationBox,
+        const ff::ForceField                    &forceField,
+        constraints::Constraints                &constraints,
+        std::unique_ptr<waterModel::IntraWater> &intraWater,
+        std::unique_ptr<waterModel::InterWater> &interWater
     )
     {
         out::LogOutput::get().writeSetup("Water model", true);
 
         WaterModelSetup waterModelSetup(
             settings,
-            dynamic_cast<engine::MDEngine &>(engine),
-            simulationBox
+            simulationBox,
+            forceField,
+            constraints
+
         );
-        waterModelSetup.setup();
+        waterModelSetup.setup(intraWater, interWater);
     }
 
     /**
@@ -79,11 +83,15 @@ namespace setup
      * and force-field data during water model setup.
      */
     WaterModelSetup::WaterModelSetup(
-        const Settings        &settings,
-        engine::MDEngine      &engine,
-        molsys::SimulationBox &simulationBox
+        const Settings           &settings,
+        molsys::SimulationBox    &simulationBox,
+        const ff::ForceField     &forceField,
+        constraints::Constraints &constraints
     )
-        : _engine(engine), _simulationBox(simulationBox), _settings(settings)
+        : _settings(settings),
+          _simulationBox(simulationBox),
+          _forceField(forceField),
+          _constraints(constraints)
     {
     }
 
@@ -100,7 +108,10 @@ namespace setup
      * @throws MolDescriptorException If the selected water molecule does not
      * contain exactly three atoms in O-H-H order.
      */
-    void WaterModelSetup::setup()
+    void WaterModelSetup::setup(
+        std::unique_ptr<waterModel::IntraWater> &intraWater,
+        std::unique_ptr<waterModel::InterWater> &interWater
+    )
     {
         const auto waterType = _simulationBox->getWaterType();
 
@@ -129,7 +140,7 @@ namespace setup
                 "Water models are not supported for QM-only job types."
             );
 
-        _makeIntraWater();
+        _makeIntraWater(intraWater);
 
         const auto waterModelSettings = _settings->waterModelSettings;
         if (waterModelSettings.get_waterIntraModel() != WaterIntraModel::NONE)
@@ -140,7 +151,7 @@ namespace setup
             _shakeSetupForRigidWater(geometry.value());
 
         if (waterModelSettings.get_waterInterModel() != WaterInterModel::NONE)
-            _makeInterWater();
+            _makeInterWater(interWater);
 
         auto &logOutput = out::LogOutput::get();
 
@@ -187,7 +198,7 @@ namespace setup
 
         const auto &waterModelSettings = _settings->waterModelSettings;
 
-        for (const auto &bond : _engine.getForceField()->getBonds())
+        for (const auto &bond : _forceField->get_bonds())
         {
             const auto *mol1 = bond.get_molecules()[0];
             const auto *mol2 = bond.get_molecules()[1];
@@ -219,9 +230,9 @@ namespace setup
 
         size_t angleIndex = 1;
 
-        for (const auto &angle : _engine.getForceField()->getAngles())
+        for (const auto &angle : _forceField->get_angles())
         {
-            const auto  molecules = angle.get_molecules();
+            const auto &molecules = angle.get_molecules();
             const auto *mol1      = molecules[0];
             const auto *mol2      = molecules[1];
             const auto *mol3      = molecules[2];
@@ -327,8 +338,6 @@ namespace setup
         const AtomIndex H1Index{1};
         const AtomIndex H2Index{2};
 
-        auto &constraints = _engine.get_constraints();
-
         for (auto &waterMol : _simulationBox->getWaterTypeMolecules())
         {
             auto bondConstraintOH1 = constraints::BondConstraint(
@@ -353,9 +362,9 @@ namespace setup
                 dHH
             );
 
-            constraints.addBondConstraint(bondConstraintOH1);
-            constraints.addBondConstraint(bondConstraintOH2);
-            constraints.addBondConstraint(bondConstraintHH);
+            _constraints->addBondConstraint(bondConstraintOH1);
+            _constraints->addBondConstraint(bondConstraintOH2);
+            _constraints->addBondConstraint(bondConstraintHH);
         }
     }
 
@@ -367,7 +376,9 @@ namespace setup
      * water models are handled by constraints and do not require an IntraWater
      * object.
      */
-    void WaterModelSetup::_makeIntraWater()
+    void WaterModelSetup::_makeIntraWater(
+        std::unique_ptr<waterModel::IntraWater> &intraWater
+    )
     {
         using enum WaterIntraModel;
 
@@ -377,23 +388,23 @@ namespace setup
         switch (intraModel)
         {
             case SPC_FW:
-                _engine.makeIntraWater(
-                    waterModel::SPCFwIntraWater{_settings->hybridSettings}
+                intraWater = std::make_unique<waterModel::SPCFwIntraWater>(
+                    _settings->hybridSettings
                 );
                 break;
             case QSPC_FW:
-                _engine.makeIntraWater(
-                    waterModel::qSPCFwIntraWater{_settings->hybridSettings}
+                intraWater = std::make_unique<waterModel::qSPCFwIntraWater>(
+                    _settings->hybridSettings
                 );
                 break;
             case SPC_MTR:
-                _engine.makeIntraWater(
-                    waterModel::SPCMTRIntraWater{_settings->hybridSettings}
+                intraWater = std::make_unique<waterModel::SPCMTRIntraWater>(
+                    _settings->hybridSettings
                 );
                 break;
             case TIP3P_MTR:
-                _engine.makeIntraWater(
-                    waterModel::TIP3PMTRIntraWater{_settings->hybridSettings}
+                intraWater = std::make_unique<waterModel::TIP3PMTRIntraWater>(
+                    _settings->hybridSettings
                 );
                 break;
             case SPC:
@@ -417,7 +428,9 @@ namespace setup
      * @throws UserInputException If water molecule partial charges do not match
      * the expected values for the selected intermolecular model.
      */
-    void WaterModelSetup::_makeInterWater()
+    void WaterModelSetup::_makeInterWater(
+        std::unique_ptr<waterModel::InterWater> &interWater
+    )
     {
         using enum WaterInterModel;
         auto state = waterModel::InterWaterState();
@@ -490,13 +503,11 @@ namespace setup
                 );
         }
 
-        auto interWater = std::make_unique<waterModel::InterWater>(
+        interWater = std::make_unique<waterModel::InterWater>(
             std::move(state),
             std::move(strategy),
             _settings->potentialSettings
         );
-
-        _engine.setInterWater(std::move(interWater));
     }
 
 }   // namespace setup

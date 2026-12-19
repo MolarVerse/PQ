@@ -43,11 +43,11 @@ TEST_F(TestTopologySection, processSectionDihedral)
     input::topology::DihedralSection dihedralSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        *_engine->getForceField(),
+        *_forceField
     };
     TestBeginEndSectionUtils::processSection(dihedralSection, lineElements, 0);
 
-    const auto &dihedrals = _engine->getForceField()->getDihedrals();
+    const auto &dihedrals = _forceField->get_dihedrals();
     const auto &molecules = _simulationBox.getMolecules();
 
     EXPECT_EQ(dihedrals.size(), 1);
@@ -112,7 +112,7 @@ TEST_F(TestTopologySection, endedNormallyDihedral)
     input::topology::DihedralSection dihedralSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        *_engine->getForceField()
+        *_forceField
     };
     EXPECT_THROW_MSG(
         TestBeginEndSectionUtils::endedNormally(dihedralSection, false),

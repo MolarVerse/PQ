@@ -32,12 +32,14 @@
 #include "forceFieldNonCoulombImpl.hpp"
 #include "lennardJonesPair.hpp"
 #include "matrix.hpp"
+#include "settings.hpp"
 
 class TestNonCoulombPotentialFF : public ::testing::Test
 {
    protected:
     std::unique_ptr<pot::ForceFieldNonCoulomb>    _nonCoulombPotential;
     std::unique_ptr<pot::CoulombShiftedPotential> _coulombPotential;
+    Settings                                      _settings;
 
     void SetUp() override;
 
@@ -76,6 +78,9 @@ class TestNonCoulombPotentialFF : public ::testing::Test
 
 inline void TestNonCoulombPotentialFF::SetUp()
 {
+    _coulombPotential = std::make_unique<pot::CoulombShiftedPotential>(
+        _settings.potentialSettings
+    );
     _nonCoulombPotential = std::make_unique<pot::ForceFieldNonCoulomb>();
 }
 

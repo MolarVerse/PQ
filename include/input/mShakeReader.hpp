@@ -32,23 +32,22 @@
 namespace constraints
 {
     class MShakeReference;   // forward declaration
+    class Constraints;       // forward declaration
 }   // namespace constraints
-
-namespace engine
-{
-    class Engine;   // forward declaration
-}   // namespace engine
 
 namespace molsys
 {
     class SimulationBox;   // forward declaration
 }   // namespace molsys
 
+struct Settings;   // forward declaration
+
 namespace input::mShake
 {
     void readMShake(
-        engine::Engine        &engine,
-        molsys::SimulationBox &simulationBox
+        const Settings           &settings,
+        constraints::Constraints &constraints,
+        molsys::SimulationBox    &simulationBox
     );
 
     /**
@@ -64,14 +63,16 @@ namespace input::mShake
         std::string   _fileName;
         std::ifstream _fp;
 
-        engine::Engine                  &_engine;
-        mstd::Ref<molsys::SimulationBox> _simulationBox;
+        mstd::ConstRef<Settings>            _settings;
+        mstd::Ref<constraints::Constraints> _constraints;
+        mstd::Ref<molsys::SimulationBox>    _simulationBox;
 
        public:
         explicit MShakeReader(
-            engine::Engine        &engine,
-            molsys::SimulationBox &simulationBox,
-            std::string            fileName
+            const Settings           &settings,
+            constraints::Constraints &constraints,
+            molsys::SimulationBox    &simulationBox,
+            std::string               fileName
         );
 
         void read();

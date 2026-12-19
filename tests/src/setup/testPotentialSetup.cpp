@@ -54,7 +54,7 @@ TEST_F(TestSetup, setupReactionFieldPotential)
     setup::PotentialSetup potentialSetup(*_settings, _simulationBox);
 
     _settings->potentialSettings.set_reactionFieldEpsilonByUser(80.0);
-    pot::PotentialBruteForce potential(_settings->hybridSettings);
+    pot::PotentialBruteForce potential(*_settings);
     EXPECT_NO_THROW(potentialSetup.setup(potential));
     test::checkType(
         potential.get_coulombPotential().get(),
@@ -75,7 +75,7 @@ TEST_F(TestSetup, setupCoulombPotential)
         CoulombLongRangeType::SHIFTED
     );
     setup::PotentialSetup    potentialSetup(*_settings, _simulationBox);
-    pot::PotentialBruteForce potential(_settings->hybridSettings);
+    pot::PotentialBruteForce potential(*_settings);
     potentialSetup.setupCoulomb(potential);
 
     test::checkType(
@@ -101,7 +101,7 @@ TEST_F(TestSetup, setupCoulombPotential)
 TEST_F(TestSetup, setupNonCoulombPotential)
 {
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
-    pot::PotentialBruteForce potential(_settings->hybridSettings);
+    pot::PotentialBruteForce potential(*_settings);
     potential.setNonCoulombPotential(
         std::make_unique<pot::ForceFieldNonCoulomb>()
     );
@@ -137,7 +137,7 @@ TEST_F(TestSetup, setupNonCoulombicPairs)
 
     _simulationBox.addMoleculeType(molecule);
 
-    pot::PotentialBruteForce potential(_settings->hybridSettings);
+    pot::PotentialBruteForce potential(*_settings);
     potential.setNonCoulombPotential(
         std::make_unique<pot::ForceFieldNonCoulomb>()
     );
@@ -216,7 +216,7 @@ TEST_F(TestSetup, setupNonCoulombicPairs)
  */
 TEST_F(TestSetup, setupPotential)
 {
-    pot::PotentialBruteForce potential(_settings->hybridSettings);
+    pot::PotentialBruteForce potential(*_settings);
     EXPECT_NO_THROW(
         setup::setupPotential(*_settings, potential, _simulationBox)
     );

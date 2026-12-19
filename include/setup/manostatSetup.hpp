@@ -24,11 +24,6 @@
 #define SETUP__MANOSTAT_SETUP_HPP
 
 #include <mstd/types.hpp>
-namespace engine
-{
-    class Engine;     // forward declaration
-    class MDEngine;   // forward declaration
-}   // namespace engine
 
 class ManostatSettings;   // forward declaration
 
@@ -45,11 +40,7 @@ namespace molsys
 struct Settings;   // forward declaration
 namespace setup
 {
-    void setupManostat(
-        engine::Engine &,
-        const Settings &,
-        const molsys::SimulationBox &
-    );
+    void setupManostat(const Settings &, const molsys::SimulationBox &);
 
     /**
      * @class ManostatSetup
@@ -60,13 +51,11 @@ namespace setup
     class ManostatSetup
     {
        private:
-        engine::MDEngine                     &_engine;
         mstd::ConstRef<molsys::SimulationBox> _simulationBox;
         mstd::ConstRef<Settings>              _settings;
 
        public:
         explicit ManostatSetup(
-            engine::MDEngine            &engine,
             const Settings              &settings,
             const molsys::SimulationBox &simulationBox
         );
@@ -74,8 +63,6 @@ namespace setup
         void setup();
 
         void validateIsotropyFixedAxisCombination() const;
-
-        [[nodiscard]] engine::MDEngine &getEngine() const;
 
        protected:
         static void _writeManostatSelection(

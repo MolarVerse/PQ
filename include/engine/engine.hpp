@@ -75,10 +75,10 @@ namespace engine
 
         EngineOutput _engineOutput;
 
-        std::unique_ptr<physicalData::PhysicalData> _averagePhysicalData;
-        std::unique_ptr<physicalData::PhysicalData> _physicalData;
-        constraints::Constraints                    _constraints;
-        intraNonBonded::IntraNonBonded              _intraNonBonded;
+        std::unique_ptr<physicalData::PhysicalData>     _averagePhysicalData;
+        std::unique_ptr<physicalData::PhysicalData>     _physicalData;
+        constraints::Constraints                        _constraints;
+        std::unique_ptr<intraNonBonded::IntraNonBonded> _intraNonBonded;
 
         std::unique_ptr<waterModel::IntraWater> _intraWater;
         std::unique_ptr<waterModel::InterWater> _interWater;
@@ -113,8 +113,6 @@ namespace engine
 
         [[nodiscard]] const molsys::CellList &getCellList() const;
         [[nodiscard]] molsys::CellList       &getCellList();
-        [[nodiscard]]
-        const std::shared_ptr<ff::ForceField> &getForceField() const;
 
         [[nodiscard]] const Settings &getSettings() const;
 
@@ -136,6 +134,7 @@ namespace engine
         void setPotential(std::unique_ptr<pot::Potential> potential);
 
         void setInterWater(std::unique_ptr<waterModel::InterWater> interWater);
+        void setIntraWater(std::unique_ptr<waterModel::IntraWater> intraWater);
 
         void setSimulationBox(
             std::unique_ptr<molsys::SimulationBox> simulationBox
@@ -144,9 +143,15 @@ namespace engine
         void setPhysicalData(
             std::unique_ptr<physicalData::PhysicalData> physicalData
         );
+        void setIntraNonBonded(
+            std::unique_ptr<intraNonBonded::IntraNonBonded> intraNonBonded
+        );
+        void setForceField(std::shared_ptr<ff::ForceField> forceField);
+        void setConstraints(
+            std::unique_ptr<constraints::Constraints> constraints
+        );
 
         GETTER(_constraints);
-        GETTER(_intraNonBonded);
 
        protected:
         void _setStep(size_t step);
@@ -157,6 +162,8 @@ namespace engine
         INTERNAL_GETTER(_physicalData);
         INTERNAL_GETTER(_averagePhysicalData);
         INTERNAL_GETTER(_potential);
+        INTERNAL_GETTER(_intraNonBonded);
+        INTERNAL_GETTER(_forceField);
 
         friend class ::QMMMEnergiesTest;
     };

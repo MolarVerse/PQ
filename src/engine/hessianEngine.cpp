@@ -288,8 +288,10 @@ namespace engine
             *evaluator,
             *_get_simulationBox(),
             *_get_physicalData(),
-            get_intraNonBonded(),
-            *_get_potential()
+            *_get_intraNonBonded(),
+            *_get_potential(),
+            getCellList(),
+            *_get_forceField()
         );
 
         detail::writeHessian(hessian, getSettings().outputFiles);
@@ -392,9 +394,6 @@ namespace engine
             throw exc::UserInputException(
                 "Unknown job type for Hessian evaluator setup."
             );
-
-        evaluator->setCellList(getCellList());
-        evaluator->setForceField(getForceField());
 
         return evaluator;
     }
@@ -526,9 +525,11 @@ namespace engine
             *_evaluator,
             get_constraints(),
             *_get_simulationBox(),
-            get_intraNonBonded(),
+            *_get_intraNonBonded(),
             *_get_physicalData(),
-            *_get_potential()
+            *_get_potential(),
+            getCellList(),
+            *_get_forceField()
         );
         _optimizer->updateHistory(energy, *_get_simulationBox());
     }

@@ -26,11 +26,6 @@
 #include <cstddef>
 #include <mstd/types.hpp>
 
-namespace engine
-{
-    class Engine;   // forward declaration
-}   // namespace engine
-
 struct Settings;   // forward declaration
 
 namespace molsys
@@ -38,12 +33,17 @@ namespace molsys
     class SimulationBox;   // forward declaration
 }   // namespace molsys
 
+namespace constraints
+{
+    class Constraints;   // forward declaration
+}   // namespace constraints
+
 namespace setup
 {
     void setupConstraints(
-        const Settings &settings,
-        engine::Engine &,
-        molsys::SimulationBox &
+        const Settings           &settings,
+        constraints::Constraints &constraints,
+        molsys::SimulationBox    &simulationBox
     );
 
     /**
@@ -55,18 +55,18 @@ namespace setup
     class ConstraintsSetup
     {
        private:
-        engine::Engine                  &_engine;
-        mstd::ConstRef<Settings>         _settings;
-        mstd::Ref<molsys::SimulationBox> _simulationBox;
+        mstd::ConstRef<Settings>            _settings;
+        mstd::Ref<constraints::Constraints> _constraints;
+        mstd::Ref<molsys::SimulationBox>    _simulationBox;
 
         size_t _shakeConstraints  = 0;
         size_t _mShakeConstraints = 0;
 
        public:
         explicit ConstraintsSetup(
-            const Settings        &settings,
-            engine::Engine        &engine,
-            molsys::SimulationBox &simulationBox
+            const Settings           &settings,
+            constraints::Constraints &constraints,
+            molsys::SimulationBox    &simulationBox
         );
 
         void setup();

@@ -27,11 +27,19 @@ namespace engine
         molsys::SimulationBox          &simulationBox,
         intraNonBonded::IntraNonBonded &intraNonBonded,
         physicalData::PhysicalData     &physicalData,
-        const pot::Potential           &potential
+        const pot::Potential           &potential,
+        molsys::CellList               &cellList,
+        ff::ForceField                 &forceField
     )
     {
-        evaluator
-            .evaluate(physicalData, simulationBox, intraNonBonded, potential);
+        evaluator.evaluate(
+            physicalData,
+            simulationBox,
+            intraNonBonded,
+            potential,
+            cellList,
+            forceField
+        );
 
         constraints.applyStaticDistanceConstraints(simulationBox, physicalData);
         constraints.projectForces(simulationBox);

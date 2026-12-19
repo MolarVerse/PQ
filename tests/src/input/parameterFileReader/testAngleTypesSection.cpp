@@ -45,7 +45,7 @@ TEST_F(TestParameterFileSection, processSectionAngle)
     };
     TestBeginEndSectionUtils::processSection(angleSection, lineElements, 0);
 
-    const auto &angleTypes = _forceField->getAngleTypes();
+    const auto &angleTypes = _forceField->get_angleTypes();
 
     EXPECT_EQ(angleTypes.size(), 1);
     EXPECT_EQ(angleTypes[0].getId(), AngleId{0});

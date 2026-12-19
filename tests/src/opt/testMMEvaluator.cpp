@@ -43,7 +43,7 @@ namespace
 {
     // Wire an opt::MMEvaluator with the minimum set of dependencies needed for
     // evaluate() to walk through all of its calls without throwing.
-    void wireUp(opt::MMEvaluator& eval, molsys::CellList& cellList)
+    void wireUp()
     {
         molsys::SimulationBox box;
 
@@ -72,11 +72,7 @@ namespace
         box.addAtom(atom1);
         box.addAtom(atom2);
 
-        eval.setCellList(cellList);
         Settings settings;
-        eval.setForceField(
-            std::make_shared<ff::ForceField>(settings.hybridSettings)
-        );
 
         settings.manostatSettings.set_virialByUser(VirialType::MOLECULAR);
     }
@@ -88,12 +84,19 @@ TEST(TestMMEvaluator, evaluateRunsWithMinimalDependencies)
     physicalData::PhysicalData physicalData;
     opt::MMEvaluator           eval{settings};
     molsys::CellList           cellList;
-    wireUp(eval, cellList);
+    wireUp();
     molsys::SimulationBox          box;
     intraNonBonded::IntraNonBonded intraNonBonded;
-    pot::PotentialBruteForce       potential{settings.hybridSettings};
-    EXPECT_NO_THROW(eval.evaluate(physicalData, box, intraNonBonded, potential)
-    );
+    pot::PotentialBruteForce       potential{settings};
+    ff::ForceField                 forceField{settings.hybridSettings};
+    EXPECT_NO_THROW(eval.evaluate(
+        physicalData,
+        box,
+        intraNonBonded,
+        potential,
+        cellList,
+        forceField
+    ));
 }
 
 TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
@@ -104,7 +107,7 @@ TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
     Settings         settings;
     opt::MMEvaluator eval{settings};
     molsys::CellList cellList;
-    wireUp(eval, cellList);
+    wireUp();
 
     physicalData::PhysicalData     physicalData;
     intraNonBonded::IntraNonBonded intraNonBonded;
@@ -113,6 +116,8 @@ TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
     // re-wire a fresh evaluator with a known shared box and check the box.
     molsys::SimulationBox box;
 
+    ff::ForceField forceField{settings.hybridSettings};
+
     // Borrow the wired-up simulation box back from a fresh setup by re-wiring
     // a second evaluator on the same shared structures isn't trivial, so test
     // the post-condition via the evaluator's own evaluate() exit state.
@@ -120,7 +125,9 @@ TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
         physicalData,
         box,
         intraNonBonded,
-        pot::PotentialBruteForce{settings.hybridSettings}
+        pot::PotentialBruteForce{settings},
+        cellList,
+        forceField
     );
 
     molsys::OrthorhombicBox orthoBox{
@@ -139,18 +146,21 @@ TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
     box.addMolecule(molecule);
     box.addAtom(atom);
 
-    Settings         settings2;
-    opt::MMEvaluator eval2{settings2};
-    molsys::CellList cellList2;
-    eval2.setCellList(cellList2);
-    pot::PotentialBruteForce potential{settings2.hybridSettings};
-    eval2.setForceField(
-        std::make_shared<ff::ForceField>(settings.hybridSettings)
-    );
+    Settings                 settings2;
+    opt::MMEvaluator         eval2{settings2};
+    molsys::CellList         cellList2;
+    pot::PotentialBruteForce potential{settings2};
 
     settings.manostatSettings.set_virialByUser(VirialType::MOLECULAR);
 
-    eval2.evaluate(physicalData, box, intraNonBonded, potential);
+    eval2.evaluate(
+        physicalData,
+        box,
+        intraNonBonded,
+        potential,
+        cellList,
+        forceField
+    );
 
     EXPECT_EQ(box.getAtoms()[0]->getForce(), Force3D::zero());
 }

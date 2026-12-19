@@ -250,9 +250,11 @@ namespace engine
             *_evaluator,
             get_constraints(),
             *_get_simulationBox(),
-            get_intraNonBonded(),
+            *_get_intraNonBonded(),
             *_get_physicalData(),
-            *_get_potential()
+            *_get_potential(),
+            getCellList(),
+            *_get_forceField()
         );
         _optimizer->updateHistory(energy, *_get_simulationBox());
     }

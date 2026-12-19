@@ -25,7 +25,10 @@
 
 #include <gtest/gtest.h>
 
-#include "mmmdEngine.hpp"
+#include <memory>
+
+#include "constraints.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 
 /**
@@ -37,19 +40,18 @@
 class TestMShakeReader : public ::testing::Test
 {
    protected:
-    Settings                        _settings;
-    std::unique_ptr<engine::Engine> _engine;
-    molsys::SimulationBox           _simulationBox;
+    Settings                                  _settings;
+    std::unique_ptr<constraints::Constraints> _constraints;
+    molsys::SimulationBox                     _simulationBox;
 
     void SetUp() override;
 };
 
 inline void TestMShakeReader::SetUp()
 {
-    // NOTE: use dummy engine for testing
-    //       this is implemented by base class Engine
-    //       and works therefore for all derived classes
-    _engine = std::make_unique<engine::MMMDEngine>(_settings);
+    _constraints =
+        std::make_unique<constraints::Constraints>(_settings.constraintSettings
+        );
 }
 
 #endif   // TESTS__INCLUDE__INPUT__TEST_M_SHAKE_READER_HPP

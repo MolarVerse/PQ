@@ -34,6 +34,7 @@
 #include "forceFieldSettings.hpp"
 #include "improperDihedralSection.hpp"
 #include "jCouplingSection.hpp"
+#include "settings.hpp"
 #include "shakeSection.hpp"
 #include "testBeginEnd.hpp"
 #include "throwWithMessage.hpp"
@@ -95,8 +96,8 @@ TEST_F(TestTopologyReader, read)
     auto topologyReader = input::topology::TopologyReader(
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        _engine->getForceField().get(),
-        &_engine->get_constraints()
+        _forceField.get(),
+        _constraints.get()
     );
     EXPECT_NO_THROW(topologyReader.read());
 
@@ -105,8 +106,8 @@ TEST_F(TestTopologyReader, read)
         input::topology::readTopologyFile(
             _settings,
             _simulationBox,
-            _engine->getForceField().get(),
-            &_engine->get_constraints()
+            _forceField.get(),
+            _constraints.get()
         ),
         exc::InputFileException,
         "Topology file needed for requested simulation setup"
@@ -124,8 +125,8 @@ TEST_F(TestTopologyReader, readTopologyFile)
     input::topology::readTopologyFile(
         _settings,
         _simulationBox,
-        _engine->getForceField().get(),
-        &_engine->get_constraints()
+        _forceField.get(),
+        _constraints.get()
     );
 }
 
@@ -148,7 +149,7 @@ TEST_F(TestTopologyReader, constructorSections)
     auto onlyForceField = input::topology::TopologyReader(
         TOPOLOGY_FILE,
         simBox,
-        _engine->getForceField().get(),
+        _forceField.get(),
         nullptr
     );
     EXPECT_EQ(TestBeginEndReaderUtils::getSections(onlyForceField).size(), 5);
@@ -157,7 +158,7 @@ TEST_F(TestTopologyReader, constructorSections)
         TOPOLOGY_FILE,
         simBox,
         nullptr,
-        &_engine->get_constraints()
+        _constraints.get()
     );
     EXPECT_EQ(TestBeginEndReaderUtils::getSections(onlyConstraints).size(), 2);
 
@@ -208,7 +209,7 @@ TEST_F(TestTopologyReader, determineSectionNotAvailable)
         TOPOLOGY_FILE,
         simBox,
         nullptr,
-        &_engine->get_constraints()
+        _constraints.get()
     );
     for (const auto *title :
          {"bonds", "angles", "dihedrals", "impropers", "j_couplings"})
@@ -226,7 +227,7 @@ TEST_F(TestTopologyReader, determineSectionNotAvailable)
     auto noConstraints = input::topology::TopologyReader(
         TOPOLOGY_FILE,
         simBox,
-        _engine->getForceField().get(),
+        _forceField.get(),
         nullptr
     );
     for (const auto *title : {"shake", "dist_constraints"})
@@ -246,7 +247,7 @@ TEST_F(TestTopologyReader, readSectionNotAvailable)
     auto reader = input::topology::TopologyReader(
         TOPOLOGY_FILE,
         _simulationBox,
-        _engine->getForceField().get(),
+        _forceField.get(),
         nullptr
     );
     EXPECT_NO_THROW(reader.read());

@@ -33,12 +33,11 @@ namespace setup
      * @brief wrapper to construct IntraNonBondedSetup object and setup the
      * intra non bonded interactions
      *
-     * @param engine
      */
     void setupIntraNonBonded(
-        engine::Engine        &engine,
-        const Settings        &settings,
-        molsys::SimulationBox &simulationBox
+        intraNonBonded::IntraNonBonded &intraNonBonded,
+        const Settings                 &settings,
+        molsys::SimulationBox          &simulationBox
     )
     {
         if (!settings.generalSettings.isIntraNonBondedActivated())
@@ -46,27 +45,7 @@ namespace setup
 
         out::LogOutput::get().writeSetup("Intra Non-Bonded Interactions", true);
 
-        IntraNonBondedSetup intraNonBondedSetup(
-            engine,
-            settings,
-            simulationBox
-        );
-        intraNonBondedSetup.setup();
-    }
-
-    /**
-     * @brief Construct a new Intra Non Bonded Setup:: Intra Non Bonded Setup
-     * object
-     *
-     * @param engine
-     */
-    IntraNonBondedSetup::IntraNonBondedSetup(
-        engine::Engine        &engine,
-        const Settings        &settings,
-        molsys::SimulationBox &simulationBox
-    )
-        : _engine(engine), _settings(settings), _simulationBox(simulationBox)
-    {
+        IntraNonBondedSetup::setup(intraNonBonded, simulationBox);
     }
 
     /**
@@ -79,11 +58,12 @@ namespace setup
      * represents the molecule type of the molecule pointer.
      *
      */
-    void IntraNonBondedSetup::setup()
+    void IntraNonBondedSetup::setup(
+        intraNonBonded::IntraNonBonded &intraNonBonded,
+        molsys::SimulationBox          &simulationBox
+    )
     {
-        auto &intraNonBonded = _engine.get_intraNonBonded();
-
-        intraNonBonded.fillIntraNonBondedMaps(_simulationBox);
+        intraNonBonded.fillIntraNonBondedMaps(simulationBox);
     }
 
 }   // namespace setup

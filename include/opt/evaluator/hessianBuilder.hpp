@@ -26,6 +26,7 @@
 #include <memory>
 #include <vector>
 
+#include "celllist.hpp"
 #include "enums/hessian.hpp"
 #include "units/unit_types.hpp"
 
@@ -49,6 +50,11 @@ namespace pot
     class Potential;   // forward declaration
 }   // namespace pot
 
+namespace ff
+{
+    class ForceField;
+}   // namespace ff
+
 namespace opt
 {
     class Evaluator;   // forward declaration
@@ -65,7 +71,9 @@ namespace opt
             molsys::SimulationBox          &simulationBox,
             physicalData::PhysicalData     &physicalData,
             intraNonBonded::IntraNonBonded &intraNonBonded,
-            const pot::Potential           &potential
+            const pot::Potential           &potential,
+            molsys::CellList               &cellList,
+            ff::ForceField                 &forceField
         ) const = 0;
     };
 
@@ -101,7 +109,9 @@ namespace opt
             molsys::SimulationBox          &simulationBox,
             physicalData::PhysicalData     &physicalData,
             intraNonBonded::IntraNonBonded &intraNonBonded,
-            const pot::Potential           &potential
+            const pot::Potential           &potential,
+            molsys::CellList               &cellList,
+            ff::ForceField                 &forceField
         ) const override;
     };
 
@@ -117,7 +127,9 @@ namespace opt
             molsys::SimulationBox          &simulationBox,
             physicalData::PhysicalData     &physicalData,
             intraNonBonded::IntraNonBonded &intraNonBonded,
-            const pot::Potential           &potential
+            const pot::Potential           &potential,
+            molsys::CellList               &cellList,
+            ff::ForceField                 &forceField
         ) const override;
     };
 
@@ -133,7 +145,9 @@ namespace opt
             molsys::SimulationBox          &simulationBox,
             physicalData::PhysicalData     &physicalData,
             intraNonBonded::IntraNonBonded &intraNonBonded,
-            const pot::Potential           &potential
+            const pot::Potential           &potential,
+            molsys::CellList               &cellList,
+            ff::ForceField                 &forceField
         ) const override;
     };
 
@@ -146,7 +160,9 @@ namespace opt
             molsys::SimulationBox          &simulationBox,
             physicalData::PhysicalData     &physicalData,
             intraNonBonded::IntraNonBonded &intraNonBonded,
-            const pot::Potential           &potential
+            const pot::Potential           &potential,
+            molsys::CellList               &cellList,
+            ff::ForceField                 &forceField
         ) const override;
     };
 

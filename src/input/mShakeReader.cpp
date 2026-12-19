@@ -46,17 +46,19 @@ namespace input::mShake
      *
      */
     void readMShake(
-        engine::Engine        &engine,
-        molsys::SimulationBox &simulationBox
+        const Settings           &settings,
+        constraints::Constraints &constraints,
+        molsys::SimulationBox    &simulationBox
     )
     {
-        const auto &fileSettings = engine.getSettings().fileSettings;
+        const auto &fileSettings = settings.fileSettings;
 
         if (!fileSettings.isMShakeFileNameSetByUser())
             throw exc::MShakeFileException("MShake file name not set by user");
 
         MShakeReader mShakeReader(
-            engine,
+            settings,
+            constraints,
             simulationBox,
             fileSettings.get_mShakeFile()
         );
@@ -72,12 +74,14 @@ namespace input::mShake
      * @param fileName - the name of the mShake file to be read
      */
     MShakeReader::MShakeReader(
-        engine::Engine        &engine,
-        molsys::SimulationBox &simulationBox,
-        std::string            fileName
+        const Settings           &settings,
+        constraints::Constraints &constraints,
+        molsys::SimulationBox    &simulationBox,
+        std::string               fileName
     )
         : _fileName(std::move(fileName)),
-          _engine(engine),
+          _settings(settings),
+          _constraints(constraints),
           _simulationBox(simulationBox)
     {
         _fp.open(_fileName);
@@ -117,7 +121,7 @@ namespace input::mShake
 
             processAtomLines(atomLines, mShakeReference);
 
-            _engine.get_constraints().addMShakeReference(mShakeReference);
+            _constraints->addMShakeReference(mShakeReference);
         }
     }
 

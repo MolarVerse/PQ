@@ -79,15 +79,11 @@ namespace setup
                 simulationBox,
                 settings.potentialSettings.get_coulombRadiusCutoff()
             );
-            potential =
-                std::make_unique<pot::PotentialCellList>(settings.hybridSettings
-                );
+            potential = std::make_unique<pot::PotentialCellList>(settings);
         }
         else
         {
-            potential = std::make_unique<pot::PotentialBruteForce>(
-                settings.hybridSettings
-            );
+            potential = std::make_unique<pot::PotentialBruteForce>(settings);
         }
     }
 

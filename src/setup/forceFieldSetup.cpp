@@ -25,10 +25,11 @@
 #include <algorithm>
 #include <format>
 
-#include "engine.hpp"
+#include "forceFieldClass.hpp"
 #include "forceFieldSettings.hpp"
 #include "generalSettings.hpp"
 #include "logOutput.hpp"
+#include "settings.hpp"
 
 namespace setup
 {
@@ -39,16 +40,15 @@ namespace setup
      *
      * @details the setup is only performed if the force field is activated
      *
-     * @param engine
      */
-    void setupForceField(engine::Engine &engine)
+    void setupForceField(const Settings &settings, ff::ForceField &forceField)
     {
-        if (!engine.getSettings().forceFieldSettings.isActive())
+        if (!settings.forceFieldSettings.isActive())
             return;
 
         out::LogOutput::get().writeSetup("Force Field", true);
 
-        ForceFieldSetup forceFieldSetup(engine);
+        ForceFieldSetup forceFieldSetup(settings, forceField);
         forceFieldSetup.setup();
     }
 
@@ -57,7 +57,11 @@ namespace setup
      *
      * @param engine
      */
-    ForceFieldSetup::ForceFieldSetup(engine::Engine &engine) : _engine(engine)
+    ForceFieldSetup::ForceFieldSetup(
+        const Settings &settings,
+        ff::ForceField &forceField
+    )
+        : _settings(settings), _forceField(forceField)
     {
     }
 
@@ -74,7 +78,7 @@ namespace setup
      */
     void ForceFieldSetup::setup()
     {
-        if (isMMActivated(_engine.getSettings().generalSettings.get_jobType()))
+        if (isMMActivated(_settings->generalSettings.get_jobType()))
         {
             setupBonds();
             setupAngles();
@@ -96,19 +100,20 @@ namespace setup
      */
     void ForceFieldSetup::setupBonds()
     {
-        const auto &forceField = _engine.getForceField();
-
-        auto addForceFieldParameters = [&forceField](auto &bond)
+        auto addForceFieldParameters = [this](auto &bond)
         {
-            const auto bondType = forceField->findBondTypeById(bond.getType());
+            const auto bondType = _forceField->findBondTypeById(bond.getType());
             bond.setParams(bondType.getParams());
         };
 
-        std::ranges::for_each(forceField->getBonds(), addForceFieldParameters);
+        std::ranges::for_each(
+            _forceField->get_bonds(),
+            addForceFieldParameters
+        );
 
-        _nBondTypes = forceField->getBondTypes().size();
+        _nBondTypes = _forceField->get_bondTypes().size();
 
-        forceField->clearBondTypes();
+        _forceField->clearBondTypes();
     }
 
     /**
@@ -122,20 +127,21 @@ namespace setup
      */
     void ForceFieldSetup::setupAngles()
     {
-        const auto &forceField = _engine.getForceField();
-
-        auto addForceFieldParameters = [&forceField](auto &angle)
+        auto addForceFieldParameters = [this](auto &angle)
         {
             const auto angleType =
-                forceField->findAngleTypeById(angle.getType());
+                _forceField->findAngleTypeById(angle.getType());
             angle.setParams(angleType.getParams());
         };
 
-        std::ranges::for_each(forceField->getAngles(), addForceFieldParameters);
+        std::ranges::for_each(
+            _forceField->get_angles(),
+            addForceFieldParameters
+        );
 
-        _nAngleTypes = forceField->getAngleTypes().size();
+        _nAngleTypes = _forceField->get_angleTypes().size();
 
-        forceField->clearAngleTypes();
+        _forceField->clearAngleTypes();
     }
 
     /**
@@ -148,23 +154,21 @@ namespace setup
      */
     void ForceFieldSetup::setupDihedrals()
     {
-        const auto &forecField = _engine.getForceField();
-
-        auto addForceFieldParameters = [&forecField](auto &dihedral)
+        auto addForceFieldParameters = [this](auto &dihedral)
         {
             const auto dihedralType =
-                forecField->findDihedralTypeById(dihedral.getType());
+                _forceField->findDihedralTypeById(dihedral.getType());
             dihedral.setParams(dihedralType.getParams());
         };
 
         std::ranges::for_each(
-            forecField->getDihedrals(),
+            _forceField->get_dihedrals(),
             addForceFieldParameters
         );
 
-        _nDihedralTypes = forecField->getDihedralTypes().size();
+        _nDihedralTypes = _forceField->get_dihedralTypes().size();
 
-        forecField->clearDihedralTypes();
+        _forceField->clearDihedralTypes();
     }
 
     /**
@@ -177,23 +181,21 @@ namespace setup
      */
     void ForceFieldSetup::setupImproperDihedrals()
     {
-        const auto &forceField = _engine.getForceField();
-
-        auto addForceFieldParameters = [&forceField](auto &improper)
+        auto addForceFieldParameters = [this](auto &improper)
         {
             const auto improperType =
-                forceField->findImproperTypeById(improper.getType());
+                _forceField->findImproperTypeById(improper.getType());
             improper.setParams(improperType.getParams());
         };
 
         std::ranges::for_each(
-            forceField->getImproperDihedrals(),
+            _forceField->get_improperDihedrals(),
             addForceFieldParameters
         );
 
-        _nImproperTypes = forceField->getImproperTypes().size();
+        _nImproperTypes = _forceField->get_improperDihedralTypes().size();
 
-        forceField->clearImproperDihedralTypes();
+        _forceField->clearImproperDihedralTypes();
     }
 
     /**
@@ -202,13 +204,11 @@ namespace setup
      */
     void ForceFieldSetup::writeSetupInfo()
     {
-        const auto &forceField = _engine.getForceField();
-
-        const auto nBonds     = forceField->getBonds().size();
-        const auto nAngles    = forceField->getAngles().size();
-        const auto nDihedrals = forceField->getDihedrals().size();
+        const auto nBonds     = _forceField->get_bonds().size();
+        const auto nAngles    = _forceField->get_angles().size();
+        const auto nDihedrals = _forceField->get_dihedrals().size();
         const auto nImproperDihedrals =
-            forceField->getImproperDihedrals().size();
+            _forceField->get_improperDihedrals().size();
 
         const auto nBondMsg     = std::format("Bonds:     {}", nBonds);
         const auto nAngleMsg    = std::format("Angles:    {}", nAngles);

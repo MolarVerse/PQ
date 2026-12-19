@@ -22,6 +22,8 @@
 
 #include "mmEvaluator.hpp"
 
+#include "celllist.hpp"
+#include "forceFieldClass.hpp"
 #include "intraNonBonded.hpp"
 #include "settings.hpp"
 
@@ -36,7 +38,9 @@ namespace opt
         physicalData::PhysicalData&     physicalData,
         molsys::SimulationBox&          simulationBox,
         intraNonBonded::IntraNonBonded& intraNonBonded,
-        const pot::Potential&           potential
+        const pot::Potential&           potential,
+        molsys::CellList&               cellList,
+        ff::ForceField&                 forceField
     )
     {
         simulationBox.updateOldForces();
@@ -44,7 +48,7 @@ namespace opt
 
         const auto& potentialSettings = _getSettings().potentialSettings;
 
-        _getCellList().updateCellList(
+        cellList.updateCellList(
             simulationBox,
             potentialSettings.get_coulombRadiusCutoff(),
             _getSettings().generalSettings
@@ -53,7 +57,7 @@ namespace opt
         potential.calculateForces(
             simulationBox,
             physicalData,
-            _getCellList(),
+            cellList,
             _getSettings().waterModelSettings,
             potentialSettings
         );
@@ -66,7 +70,7 @@ namespace opt
             *potential.get_coulombPotential()
         );
 
-        _getForceField().calculateBondedInteractions(
+        forceField.calculateBondedInteractions(
             simulationBox,
             physicalData,
             potentialSettings,

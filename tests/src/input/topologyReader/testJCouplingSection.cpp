@@ -37,7 +37,7 @@ TEST_F(TestTopologySection, jCouplingSectionKeyword)
     input::topology::JCouplingSection section{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        *_engine->getForceField()
+        *_forceField
     };
     EXPECT_EQ(section.getTitle(), "j_couplings");
 }
@@ -47,7 +47,7 @@ TEST_F(TestTopologySection, jCouplingSectionEndedNormally)
     input::topology::JCouplingSection section{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        *_engine->getForceField()
+        *_forceField
     };
     EXPECT_NO_THROW(TestBeginEndSectionUtils::endedNormally(section, true));
     EXPECT_THROW_MSG(
@@ -63,13 +63,13 @@ TEST_F(TestTopologySection, jCouplingSectionProcessFiveElements)
     input::topology::JCouplingSection section{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        *_engine->getForceField()
+        *_forceField
     };
     // atom1, atom2, atom3, atom4, type
     std::vector<std::string> lineElements = {"1", "2", "3", "4", "9"};
     TestBeginEndSectionUtils::processSection(section, lineElements, 0);
 
-    const auto &jCouplings = _engine->getForceField()->getJCouplings();
+    const auto &jCouplings = _forceField->get_jCouplings();
     ASSERT_EQ(jCouplings.size(), 1U);
 
     const auto molecules = jCouplings.front().get_molecules();
@@ -87,7 +87,7 @@ TEST_F(TestTopologySection, jCouplingSectionThrowsOnWrongElementCount)
     input::topology::JCouplingSection section{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        *_engine->getForceField()
+        *_forceField
     };
     std::vector<std::string> lineElements = {"1", "2", "3"};
     EXPECT_THROW_MSG(
@@ -111,7 +111,7 @@ TEST_F(TestTopologySection, jCouplingSectionThrowsOnDuplicateAtomIndices)
     input::topology::JCouplingSection section{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        *_engine->getForceField()
+        *_forceField
     };
     // atom1 == atom2 — unique check should fire.
     std::vector<std::string> lineElements = {"1", "1", "2", "3", "9"};

@@ -241,9 +241,6 @@ namespace setup
             );
         }
 
-        evaluator->setCellList(_optEngine.getCellList());
-        evaluator->setForceField(_optEngine.getForceField());
-
         return evaluator;
     }
 

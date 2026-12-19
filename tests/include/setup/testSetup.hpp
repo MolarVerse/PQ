@@ -28,6 +28,7 @@
 #include <cstdio>
 #include <memory>
 
+#include "constraints.hpp"
 #include "engine.hpp"
 #include "generalSettings.hpp"
 #include "mmmdEngine.hpp"
@@ -36,11 +37,13 @@
 class TestSetup : public ::testing::Test
 {
    protected:
-    std::unique_ptr<Settings>         _settings;
-    std::unique_ptr<engine::Engine>   _engine;
-    std::unique_ptr<engine::MDEngine> _mdEngine;
-    molsys::SimulationBox             _simulationBox;
-    physicalData::PhysicalData        _physicalData;
+    std::unique_ptr<Settings>                 _settings;
+    std::unique_ptr<engine::Engine>           _engine;
+    std::unique_ptr<engine::MDEngine>         _mdEngine;
+    molsys::SimulationBox                     _simulationBox;
+    physicalData::PhysicalData                _physicalData;
+    std::unique_ptr<ff::ForceField>           _forceField;
+    std::unique_ptr<constraints::Constraints> _constraints;
 
     void SetUp() override;
     void TearDown() override;
@@ -58,6 +61,11 @@ inline void TestSetup::SetUp()
 
     _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->finalize();
+
+    _forceField = std::make_unique<ff::ForceField>(_settings->hybridSettings);
+    _constraints =
+        std::make_unique<constraints::Constraints>(_settings->constraintSettings
+        );
 }
 
 /**

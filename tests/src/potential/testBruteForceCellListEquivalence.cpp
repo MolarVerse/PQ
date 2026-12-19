@@ -32,7 +32,6 @@
 #include "coulombShiftedPotential.hpp"
 #include "generalSettings.hpp"
 #include "guffNonCoulomb.hpp"
-#include "hybridSettings.hpp"
 #include "lennardJonesPair.hpp"
 #include "molecule.hpp"
 #include "moleculeType.hpp"
@@ -208,8 +207,7 @@ TEST(PotentialEquivalence, BruteForceMatchesCellList)
     physicalData::PhysicalData physicalDataBF;
     physicalData::PhysicalData physicalDataCL;
 
-    const HybridSettings     hybridSettings;
-    pot::PotentialBruteForce bruteForce(hybridSettings);
+    pot::PotentialBruteForce bruteForce(settings);
     bruteForce.setCoulombPotential(
         std::make_unique<pot::CoulombShiftedPotential>(
             settings.potentialSettings
@@ -217,7 +215,7 @@ TEST(PotentialEquivalence, BruteForceMatchesCellList)
     );
     bruteForce.setNonCoulombPotential(buildGuffNonCoulomb());
 
-    pot::PotentialCellList cellListPotential(hybridSettings);
+    pot::PotentialCellList cellListPotential(settings);
     cellListPotential.setCoulombPotential(
         std::make_unique<pot::CoulombShiftedPotential>(
             settings.potentialSettings

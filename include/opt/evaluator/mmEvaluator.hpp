@@ -42,7 +42,9 @@ namespace opt
             physicalData::PhysicalData&     physicalData,
             molsys::SimulationBox&          simulationBox,
             intraNonBonded::IntraNonBonded& intraNonBonded,
-            const pot::Potential&           potential
+            const pot::Potential&           potential,
+            molsys::CellList&               cellList,
+            ff::ForceField&                 forceField
         ) override;
     };
 

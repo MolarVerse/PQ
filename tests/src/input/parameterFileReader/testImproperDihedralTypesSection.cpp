@@ -49,7 +49,8 @@ TEST_F(TestParameterFileSection, processSectionImproperDihedral)
         0
     );
 
-    const auto &improperDihedralTypes = _forceField->getImproperTypes();
+    const auto &improperDihedralTypes =
+        _forceField->get_improperDihedralTypes();
 
     EXPECT_EQ(improperDihedralTypes.size(), 1);
     EXPECT_EQ(improperDihedralTypes[0].getId(), DihedralId{0});

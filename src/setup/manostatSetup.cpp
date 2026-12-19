@@ -32,7 +32,7 @@
 #include "logOutput.hpp"
 #include "manostat.hpp"
 #include "manostatSettings.hpp"
-#include "mdEngine.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "units/units.hpp"
 
@@ -45,35 +45,28 @@ namespace setup
      * @param engine
      */
     void setupManostat(
-        engine::Engine              &engine,
         const Settings              &settings,
         const molsys::SimulationBox &simulationBox
     )
     {
-        if (!isMDJobType(engine.getSettings().generalSettings.get_jobType()))
+        if (!isMDJobType(settings.generalSettings.get_jobType()))
             return;
 
         out::LogOutput::get().writeSetup("Manostat", true);
 
-        ManostatSetup manostatSetup(
-            dynamic_cast<engine::MDEngine &>(engine),
-            settings,
-            simulationBox
-        );
+        ManostatSetup manostatSetup(settings, simulationBox);
         manostatSetup.setup();
     }
 
     /**
      * @brief Construct a new Manostat Setup:: Manostat Setup object
      *
-     * @param engine
      */
     ManostatSetup::ManostatSetup(
-        engine::MDEngine            &engine,
         const Settings              &settings,
         const molsys::SimulationBox &simulationBox
     )
-        : _engine(engine), _simulationBox(simulationBox), _settings(settings)
+        : _simulationBox(simulationBox), _settings(settings)
     {
     }
 
@@ -279,12 +272,5 @@ namespace setup
 
         logOutput.writeEmptyLine();
     }
-
-    /**
-     * @brief Get the Engine object
-     *
-     * @return MDEngine&
-     */
-    engine::MDEngine &ManostatSetup::getEngine() const { return _engine; }
 
 }   // namespace setup

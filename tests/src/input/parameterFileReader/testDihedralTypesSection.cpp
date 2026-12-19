@@ -45,7 +45,7 @@ TEST_F(TestParameterFileSection, processSectionDihedral)
     );
     TestBeginEndSectionUtils::processSection(dihedralSection, lineElements, 0);
 
-    const auto &dihedralTypes = _forceField->getDihedralTypes();
+    const auto &dihedralTypes = _forceField->get_dihedralTypes();
 
     EXPECT_EQ(dihedralTypes.size(), 1);
     EXPECT_EQ(dihedralTypes[0].getId(), DihedralId{0});

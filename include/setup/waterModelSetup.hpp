@@ -25,12 +25,6 @@
 
 #include <mstd/types.hpp>
 
-namespace engine
-{
-    class MDEngine;   // forward declaration
-    class Engine;     // forward declaration
-}   // namespace engine
-
 namespace molsys
 {
     class SimulationBox;   // forward declaration
@@ -44,13 +38,32 @@ namespace waterModel
 struct Settings;             // forward declaration
 struct RigidWaterGeometry;   // forward declaration
 
+namespace ff
+{
+    class ForceField;   // forward declaration
+}   // namespace ff
+
+namespace constraints
+{
+    class Constraints;   // forward declaration
+}   // namespace constraints
+
+namespace waterModel
+{
+    class IntraWater;   // forward declaration
+    class InterWater;   // forward declaration
+}   // namespace waterModel
+
 namespace setup
 {
 
     void setupWaterModel(
-        const Settings &settings,
-        engine::Engine &,
-        molsys::SimulationBox &
+        const Settings                          &settings,
+        molsys::SimulationBox                   &simulationBox,
+        const ff::ForceField                    &forceField,
+        constraints::Constraints                &constraints,
+        std::unique_ptr<waterModel::IntraWater> &intraWater,
+        std::unique_ptr<waterModel::InterWater> &interWater
     );
 
     /**
@@ -62,22 +75,31 @@ namespace setup
     class WaterModelSetup
     {
        private:
-        engine::Engine                  &_engine;
-        mstd::Ref<molsys::SimulationBox> _simulationBox;
-        mstd::ConstRef<Settings>         _settings;
+        mstd::ConstRef<Settings>            _settings;
+        mstd::Ref<molsys::SimulationBox>    _simulationBox;
+        mstd::ConstRef<ff::ForceField>      _forceField;
+        mstd::Ref<constraints::Constraints> _constraints;
 
        public:
         explicit WaterModelSetup(
-            const Settings        &settings,
-            engine::MDEngine      &engine,
-            molsys::SimulationBox &simulationBox
+            const Settings           &settings,
+            molsys::SimulationBox    &simulationBox,
+            const ff::ForceField     &forceField,
+            constraints::Constraints &constraints
         );
 
-        void setup();
+        void setup(
+            std::unique_ptr<waterModel::IntraWater> &intraWater,
+            std::unique_ptr<waterModel::InterWater> &interWater
+        );
 
        private:
-        void _makeInterWater();
-        void _makeIntraWater();
+        void _makeInterWater(
+            std::unique_ptr<waterModel::InterWater> &interWater
+        );
+        void _makeIntraWater(
+            std::unique_ptr<waterModel::IntraWater> &intraWater
+        );
         void _checkTopologyFile();
         void _checkMoldescriptorWaterCharge(
             const waterModel::InterWaterState &

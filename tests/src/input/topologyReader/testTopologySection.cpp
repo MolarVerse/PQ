@@ -41,7 +41,7 @@ TEST_F(TestTopologySection, processShakeSection)
     input::topology::ShakeSection shakeSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        _engine->get_constraints()
+        *_constraints
     };
 
     std::ofstream outputStream(_topologyFileName.c_str());
@@ -61,11 +61,10 @@ TEST_F(TestTopologySection, processShakeSection)
     size_t lineNumber = 1;
 
     EXPECT_NO_THROW(shakeSection.process(lineElements, lineNumber, file));
-    const auto& constraints = _engine->get_constraints();
 
-    EXPECT_EQ(constraints.getBondConstraints().size(), 2);
+    EXPECT_EQ(_constraints->getBondConstraints().size(), 2);
 
-    const auto& bondConstraints = constraints.getBondConstraints();
+    const auto& bondConstraints = _constraints->getBondConstraints();
 
     EXPECT_EQ(
         bondConstraints[0].get_molecules()[0],
@@ -103,7 +102,7 @@ TEST_F(TestTopologySection, processShakeSectionIncorrectNumberOfElements)
     input::topology::ShakeSection shakeSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        _engine->get_constraints()
+        *_constraints
     };
 
     std::ofstream outputStream(_topologyFileName.c_str());
@@ -136,7 +135,7 @@ TEST_F(TestTopologySection, processShakeSectionSameAtomTwice)
     input::topology::ShakeSection shakeSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        _engine->get_constraints()
+        *_constraints
     };
 
     std::ofstream outputStream(_topologyFileName.c_str());
@@ -167,7 +166,7 @@ TEST_F(TestTopologySection, processShakeSectionMissingEnd)
     input::topology::ShakeSection shakeSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        _engine->get_constraints()
+        *_constraints
     };
 
     std::ofstream outputStream(_topologyFileName.c_str());
@@ -204,7 +203,7 @@ TEST_F(TestTopologySection, processHeaderTitle)
     input::topology::ShakeSection shakeSection{
         fileName,
         _simulationBox,
-        _engine->get_constraints()
+        *_constraints
     };
     EXPECT_NO_THROW(
         TestBeginEndSectionUtils::processHeader(shakeSection, {"SHAKE"}, 1)
@@ -218,7 +217,7 @@ TEST_F(TestTopologySection, processHeaderTitle)
     input::topology::BondSection bondSection{
         fileName,
         _simulationBox,
-        *_engine->getForceField()
+        *_forceField
     };
     EXPECT_NO_THROW(
         TestBeginEndSectionUtils::processHeader(bondSection, {"Bonds"}, 1)

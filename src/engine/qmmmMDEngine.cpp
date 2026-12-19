@@ -276,7 +276,7 @@ namespace engine
 
             _calculateQMMMForces();
 
-            get_intraNonBonded().calculate(
+            _get_intraNonBonded()->calculate(
                 simBox,
                 physData,
                 getSettings().potentialSettings,
@@ -295,7 +295,7 @@ namespace engine
             // bonded interactions directly add to physical data virial
             physData.set_virial(VirialPerMol::zero());
 
-            getForceField()->calculateBondedInteractions(
+            _get_forceField()->calculateBondedInteractions(
                 simBox,
                 physData,
                 getSettings().potentialSettings,
@@ -433,7 +433,7 @@ namespace engine
 
         configurator::HybridConfigurator::activateSmoothingMolecules(simBox);
 
-        get_intraNonBonded().calculate(
+        _get_intraNonBonded()->calculate(
             simBox,
             physData,
             getSettings().potentialSettings,
@@ -455,7 +455,7 @@ namespace engine
         // bonded interactions directly add to physical data virial
         _get_physicalData()->set_virial(VirialPerMol::zero());
 
-        getForceField()->calculateBondedInteractions(
+        _get_forceField()->calculateBondedInteractions(
             simBox,
             physData,
             getSettings().potentialSettings,

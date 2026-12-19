@@ -61,7 +61,7 @@ namespace engine
             getSettings().potentialSettings
         );
 
-        get_intraNonBonded().calculate(
+        _get_intraNonBonded()->calculate(
             simBox,
             physData,
             getSettings().potentialSettings,
@@ -72,7 +72,7 @@ namespace engine
         const auto virial = virial::calculateVirial(*_get_simulationBox());
         physData.set_virial(virial);
 
-        getForceField()->calculateBondedInteractions(
+        _get_forceField()->calculateBondedInteractions(
             simBox,
             physData,
             getSettings().potentialSettings,

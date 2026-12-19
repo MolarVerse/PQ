@@ -51,7 +51,7 @@ TEST_F(TestParameterFileSection, jCouplingSectionProcessSevenElements)
         {"7", "1.0", "2.0", "3.0", "4.0", "5.0", "30.0"};
     TestBeginEndSectionUtils::processSection(section, lineElements, 0);
 
-    const auto &types = _forceField->getJCouplTypes();
+    const auto &types = _forceField->get_jCouplingTypes();
     ASSERT_EQ(types.size(), 1U);
     EXPECT_EQ(types[0].getId(), 7U);
     EXPECT_DOUBLE_EQ(types[0].getParams().J0, 1.0);
@@ -72,7 +72,7 @@ TEST_F(TestParameterFileSection, jCouplingSectionAcceptsZeroSymmetry)
     EXPECT_NO_THROW(
         TestBeginEndSectionUtils::processSection(section, lineElements, 0)
     );
-    EXPECT_EQ(_forceField->getJCouplTypes().size(), 1U);
+    EXPECT_EQ(_forceField->get_jCouplingTypes().size(), 1U);
 }
 
 TEST_F(TestParameterFileSection, jCouplingSectionAcceptsPlusSymmetry)

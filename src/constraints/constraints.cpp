@@ -48,6 +48,9 @@ namespace constraints
     {
     }
 
+    Constraints::Constraints(Constraints &&other) noexcept            = default;
+    Constraints &Constraints::operator=(Constraints &&other) noexcept = default;
+
     Constraints::~Constraints() = default;
 
     /**

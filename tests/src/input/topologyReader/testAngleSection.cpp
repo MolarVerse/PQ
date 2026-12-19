@@ -43,17 +43,25 @@ TEST_F(TestTopologySection, processSectionAngle)
     input::topology::AngleSection angleSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        *_engine->getForceField()
+        *_forceField
     };
     TestBeginEndSectionUtils::processSection(angleSection, lineElements, 0);
 
-    const auto& angles = _engine->getForceField()->getAngles();
-    const auto& simBox = _simulationBox;
+    const auto& angles = _forceField->get_angles();
 
     EXPECT_EQ(angles.size(), 1);
-    EXPECT_EQ(angles[0].get_molecules()[0], simBox.getMolecules().data());
-    EXPECT_EQ(angles[0].get_molecules()[1], &(simBox.getMolecules()[1]));
-    EXPECT_EQ(angles[0].get_molecules()[2], &(simBox.getMolecules()[1]));
+    EXPECT_EQ(
+        angles[0].get_molecules()[0],
+        _simulationBox.getMolecules().data()
+    );
+    EXPECT_EQ(
+        angles[0].get_molecules()[1],
+        &(_simulationBox.getMolecules()[1])
+    );
+    EXPECT_EQ(
+        angles[0].get_molecules()[2],
+        &(_simulationBox.getMolecules()[1])
+    );
     EXPECT_EQ(angles[0].get_atomIndices()[0], AtomIndex{0});
     EXPECT_EQ(angles[0].get_atomIndices()[1], AtomIndex{0});
     EXPECT_EQ(angles[0].get_atomIndices()[2], AtomIndex{1});
@@ -97,7 +105,7 @@ TEST_F(TestTopologySection, endedNormallyAngle)
     input::topology::AngleSection angleSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        *_engine->getForceField()
+        *_forceField
     };
     EXPECT_THROW_MSG(
         TestBeginEndSectionUtils::endedNormally(angleSection, false),

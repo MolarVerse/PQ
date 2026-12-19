@@ -24,15 +24,18 @@
 #define SETUP__FORCE_FIELD_SETUP_HPP
 
 #include <cstddef>
+#include <mstd/types.hpp>
 
-namespace engine
+struct Settings;   // forward declaration
+
+namespace ff
 {
-    class Engine;   // forward declaration
-}   // namespace engine
+    class ForceField;   // forward declaration
+}   // namespace ff
 
 namespace setup
 {
-    void setupForceField(engine::Engine &);
+    void setupForceField(const Settings& settings, ff::ForceField& forceField);
 
     /**
      * @class ForceFieldSetup
@@ -43,7 +46,8 @@ namespace setup
     class ForceFieldSetup
     {
        private:
-        engine::Engine &_engine;
+        mstd::ConstRef<Settings>  _settings;
+        mstd::Ref<ff::ForceField> _forceField;
 
         size_t _nBondTypes     = 0;
         size_t _nAngleTypes    = 0;
@@ -51,7 +55,10 @@ namespace setup
         size_t _nImproperTypes = 0;
 
        public:
-        explicit ForceFieldSetup(engine::Engine &engine);
+        explicit ForceFieldSetup(
+            const Settings& settings,
+            ff::ForceField& forceField
+        );
 
         void setup();
         void setupBonds();

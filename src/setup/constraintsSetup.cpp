@@ -41,9 +41,9 @@ namespace setup
      * @param engine
      */
     void setupConstraints(
-        const Settings        &settings,
-        engine::Engine        &engine,
-        molsys::SimulationBox &simulationBox
+        const Settings           &settings,
+        constraints::Constraints &constraints,
+        molsys::SimulationBox    &simulationBox
     )
     {
         if (!settings.constraintSettings.isActive())
@@ -51,7 +51,7 @@ namespace setup
 
         out::LogOutput::get().writeSetup("Constraints", true);
 
-        ConstraintsSetup constraintsSetup(settings, engine, simulationBox);
+        ConstraintsSetup constraintsSetup(settings, constraints, simulationBox);
         constraintsSetup.setup();
     }
 
@@ -61,11 +61,13 @@ namespace setup
      * @param engine
      */
     ConstraintsSetup::ConstraintsSetup(
-        const Settings        &settings,
-        engine::Engine        &engine,
-        molsys::SimulationBox &simulationBox
+        const Settings           &settings,
+        constraints::Constraints &constraints,
+        molsys::SimulationBox    &simulationBox
     )
-        : _engine(engine), _settings(settings), _simulationBox(simulationBox)
+        : _settings(settings),
+          _constraints(constraints),
+          _simulationBox(simulationBox)
     {
     }
 
@@ -90,14 +92,18 @@ namespace setup
      */
     void ConstraintsSetup::setupMShake()
     {
-        auto &constraints = _engine.get_constraints();
-
         if (!_settings->constraintSettings.isMShakeActivated())
             return;
 
-        input::mShake::readMShake(_engine, _simulationBox.get());
+        // TODO(97gamjak): https://github.com/MolarVerse/PQ/issues/1598 move
+        // this to file reading section
+        input::mShake::readMShake(
+            _settings,
+            _constraints.get(),
+            _simulationBox.get()
+        );
 
-        constraints.initMShake();
+        _constraints->initMShake();
     }
 
     /**
@@ -106,9 +112,7 @@ namespace setup
      */
     void ConstraintsSetup::setupRefBondLengths()
     {
-        auto &constraints = _engine.get_constraints();
-
-        constraints.calculateConstraintBondRefs(_simulationBox.get());
+        _constraints->calculateConstraintBondRefs(_simulationBox.get());
     }
 
     /**
@@ -117,11 +121,9 @@ namespace setup
      */
     void ConstraintsSetup::setupDegreesOfFreedom()
     {
-        auto &constraints = _engine.get_constraints();
-
-        _shakeConstraints = constraints.getNumberOfBondConstraints();
+        _shakeConstraints = _constraints->getNumberOfBondConstraints();
         _mShakeConstraints =
-            constraints.getNumberOfMShakeConstraints(_simulationBox.get());
+            _constraints->getNumberOfMShakeConstraints(_simulationBox.get());
 
         auto dof  = _simulationBox->getDegreesOfFreedom();
         dof      -= _shakeConstraints;
@@ -243,14 +245,12 @@ namespace setup
      */
     void ConstraintsSetup::writeNConstraintBonds()
     {
-        auto &constraints = _engine.get_constraints();
-
-        const auto nShakeBonds  = constraints.getNumberOfBondConstraints();
-        const auto nMShakeTypes = constraints.getMShakeReferences().size();
+        const auto nShakeBonds  = _constraints->getNumberOfBondConstraints();
+        const auto nMShakeTypes = _constraints->getMShakeReferences().size();
         const auto nMShakeMols =
-            constraints.getNumberOfMShakeMolecules(_simulationBox.get());
+            _constraints->getNumberOfMShakeMolecules(_simulationBox.get());
         const auto nMShakeBonds =
-            constraints.getNumberOfMShakeConstraints(_simulationBox.get());
+            _constraints->getNumberOfMShakeConstraints(_simulationBox.get());
 
         const auto nShakeBondsMsg =
             std::format("Number of SHAKE bonds:       {}", nShakeBonds);

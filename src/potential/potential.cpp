@@ -22,9 +22,13 @@
 
 #include "potential.hpp"
 
+#include <memory>
+
 #include "coulombPotential.hpp"
+#include "coulombShiftedPotential.hpp"
 #include "nonCoulombPotential.hpp"
 #include "potentialKernels.tpp"   // IWYU pragma: keep -- for template specialization
+#include "settings.hpp"
 
 namespace pot
 {
@@ -33,8 +37,14 @@ namespace pot
      *
      * @param hybridSettings Hybrid settings to be used by the potential.
      */
-    Potential::Potential(const HybridSettings &hybridSettings)
-        : _hybridSettings(hybridSettings)
+    Potential::Potential(const Settings &settings)
+        : _hybridSettings(settings.hybridSettings),
+          _coulombPotential(
+              std::make_unique<CoulombShiftedPotential>(
+                  settings.potentialSettings
+              )
+          ),
+          _nonCoulombPot(nullptr)
     {
     }
 

@@ -115,7 +115,7 @@ TEST_F(TestSetup, setupManostatSkipsNonMDJobs)
 {
     _settings->generalSettings.set_jobTypeByUser(JobType::MM_OPT);
 
-    EXPECT_NO_THROW(setup::setupManostat(*_engine, *_settings, _simulationBox));
+    EXPECT_NO_THROW(setup::setupManostat(*_settings, _simulationBox));
 }
 
 TEST_F(TestSetup, setupManostatNone)
@@ -123,7 +123,7 @@ TEST_F(TestSetup, setupManostatNone)
     _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
-    setup::ManostatSetup manostatSetup(*_mdEngine, *_settings, _simulationBox);
+    setup::ManostatSetup manostatSetup(*_settings, _simulationBox);
     manostatSetup.setup();
 
     EXPECT_EQ(
@@ -145,7 +145,7 @@ TEST_F(TestSetup, setupManostatBerendsen)
     // The manostat's concrete type is picked by the factory when the engine
     // is constructed, so settings must be configured before construction.
     engine::MMMDEngine mdEngine(*_settings);
-    EXPECT_NO_THROW(setup::setupManostat(mdEngine, *_settings, _simulationBox));
+    EXPECT_NO_THROW(setup::setupManostat(*_settings, _simulationBox));
 
     const auto &manostat = mdEngine.getManostat();
     EXPECT_NO_THROW((void
@@ -163,7 +163,7 @@ TEST_F(TestSetup, setupManostatNoneIsotropyDefaultsToIsotropic)
     _settings->finalize();
 
     engine::MMMDEngine   mdEngine(*_settings);
-    setup::ManostatSetup manostatSetup(mdEngine, *_settings, _simulationBox);
+    setup::ManostatSetup manostatSetup(*_settings, _simulationBox);
     EXPECT_NO_THROW(manostatSetup.setup());
 
     const auto &manostat = mdEngine.getManostat();
@@ -182,7 +182,7 @@ TEST_F(TestSetup, setupManostatSemiIsotropicBerendsen)
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
-    EXPECT_NO_THROW(setup::setupManostat(mdEngine, *_settings, _simulationBox));
+    EXPECT_NO_THROW(setup::setupManostat(*_settings, _simulationBox));
 
     const auto &manostat = mdEngine.getManostat();
     using SEMI           = manostat::SemiIsotropicBerendsenManostat;
@@ -200,7 +200,7 @@ TEST_F(TestSetup, setupManostatAnisotropicBerendsen)
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
-    EXPECT_NO_THROW(setup::setupManostat(mdEngine, *_settings, _simulationBox));
+    EXPECT_NO_THROW(setup::setupManostat(*_settings, _simulationBox));
 
     const auto &manostat = mdEngine.getManostat();
     using ANISO          = manostat::AnisotropicBerendsenManostat;
@@ -218,7 +218,7 @@ TEST_F(TestSetup, setupManostatFullAnisotropicBerendsen)
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
-    EXPECT_NO_THROW(setup::setupManostat(mdEngine, *_settings, _simulationBox));
+    EXPECT_NO_THROW(setup::setupManostat(*_settings, _simulationBox));
 
     const auto &manostat = mdEngine.getManostat();
     using FULL_ANISO     = manostat::FullAnisotropicBerendsenManostat;
@@ -238,7 +238,7 @@ TEST_F(TestSetup, setupManostatSStochasticRescaling)
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
-    EXPECT_NO_THROW(setup::setupManostat(mdEngine, *_settings, _simulationBox));
+    EXPECT_NO_THROW(setup::setupManostat(*_settings, _simulationBox));
 
     const auto &manostat = mdEngine.getManostat();
     using Stochastic     = manostat::StochasticRescalingManostat;
@@ -258,7 +258,7 @@ TEST_F(TestSetup, setupManostatSemiIsotropicSStochasticRescaling)
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
-    EXPECT_NO_THROW(setup::setupManostat(mdEngine, *_settings, _simulationBox));
+    EXPECT_NO_THROW(setup::setupManostat(*_settings, _simulationBox));
 
     const auto &manostat = mdEngine.getManostat();
     using SEMI           = manostat::SemiIsotropicStochasticRescalingManostat;
@@ -278,7 +278,7 @@ TEST_F(TestSetup, setupManostatAnisotropicSStochasticRescaling)
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
-    EXPECT_NO_THROW(setup::setupManostat(mdEngine, *_settings, _simulationBox));
+    EXPECT_NO_THROW(setup::setupManostat(*_settings, _simulationBox));
 
     const auto &manostat = mdEngine.getManostat();
     using ANISO          = manostat::AnisotropicStochasticRescalingManostat;
@@ -298,7 +298,7 @@ TEST_F(TestSetup, setupManostatFullAnisotropicSStochasticRescaling)
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
-    EXPECT_NO_THROW(setup::setupManostat(mdEngine, *_settings, _simulationBox));
+    EXPECT_NO_THROW(setup::setupManostat(*_settings, _simulationBox));
 
     const auto &manostat = mdEngine.getManostat();
     using FULL_ANISO     = manostat::FullAnisotropicStochasticRescalingManostat;
@@ -315,7 +315,7 @@ TEST_F(TestSetup, validateIsotropyFixedAxisCombinationSemiIsotropic)
 
     // Fixing Z (anisotropic axis) is allowed
     _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::Z);
-    setup::ManostatSetup manostatSetup(*_mdEngine, *_settings, _simulationBox);
+    setup::ManostatSetup manostatSetup(*_settings, _simulationBox);
     EXPECT_NO_THROW(manostatSetup.setup());
 
     // Fixing X or Y or XY should throw
@@ -344,7 +344,7 @@ TEST_F(TestSetup, validateFixedAxisThrowsWhenAllAxesFixedWithManostat)
     _settings->manostatSettings.set_isotropyByUser(Isotropy::ISOTROPIC);
     _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::ALL);
 
-    setup::ManostatSetup manostatSetup(*_mdEngine, *_settings, _simulationBox);
+    setup::ManostatSetup manostatSetup(*_settings, _simulationBox);
     EXPECT_THROW_MSG(
         manostatSetup.setup(),
         exc::UserInputException,
@@ -377,7 +377,7 @@ TEST_F(TestSetup, setupManostatWithFixedAxis)
     _settings->finalize();
 
     engine::MMMDEngine mdEngine(*_settings);
-    EXPECT_NO_THROW(setup::setupManostat(mdEngine, *_settings, _simulationBox));
+    EXPECT_NO_THROW(setup::setupManostat(*_settings, _simulationBox));
 
     const auto &manostat = mdEngine.getManostat();
     EXPECT_NO_THROW((void
@@ -413,7 +413,7 @@ TEST_F(TestSetup, setupMolecularManostatsWarnForAtomicVirial)
         _settings->manostatSettings.set_manostatTypeByUser(type);
         auto                &log         = out::LogOutput::get();
         const auto           logFileName = log.get_fileName();
-        setup::ManostatSetup setup(*_mdEngine, *_settings, _simulationBox);
+        setup::ManostatSetup setup(*_settings, _simulationBox);
         testing::internal::CaptureStdout();
         EXPECT_NO_THROW(setup.setup());
         const auto output = testing::internal::GetCapturedStdout();
@@ -619,7 +619,7 @@ TEST_F(TestSetup, setupWritesSelectionParametersAndIsotropyInOrder)
         // which we ignore here.
         const auto _ = std::remove(fileName.c_str());
 
-        setup::ManostatSetup setup(*_mdEngine, *_settings, _simulationBox);
+        setup::ManostatSetup setup(*_settings, _simulationBox);
         testing::internal::CaptureStdout();
         EXPECT_NO_THROW(setup.setup());
         testing::internal::GetCapturedStdout();

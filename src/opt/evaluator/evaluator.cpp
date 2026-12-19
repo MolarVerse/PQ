@@ -22,9 +22,7 @@
 
 #include "evaluator.hpp"
 
-#include "celllist.hpp"
 #include "exceptions.hpp"
-#include "forceFieldClass.hpp"
 #include "potential.hpp"
 
 namespace opt
@@ -62,71 +60,5 @@ namespace opt
         );
     }
 
-    /***************************
-     * standard setter methods *
-     ***************************/
-
-    /**
-     * @brief set the cell list
-     *
-     * @param cellList - CellList&
-     */
-    void Evaluator::setCellList(molsys::CellList& cellList)
-    {
-        _cellList = &cellList;
-    }
-
-    /**
-     * @brief set the force field as shared pointer
-     *
-     * @param forceField - std::shared_ptr<ForceField>
-     */
-    void Evaluator::setForceField(
-        const std::shared_ptr<ff::ForceField>& forceField
-    )
-    {
-        _forceField = forceField;
-    }
-
-    /**
-     * @brief Get the force field as a reference
-     *
-     * @return ff::ForceField&
-     */
-    ff::ForceField& Evaluator::_getForceField() { return *_forceField; }
-
-    /**
-     * @brief Get the force field as a const reference
-     *
-     * @return const ff::ForceField&
-     */
-    const ff::ForceField& Evaluator::_getForceField() const
-    {
-        return *_forceField;
-    }
-
-    /**
-     * @brief Get the cell list as a reference
-     *
-     * @return molsys::CellList&
-     */
-    molsys::CellList& Evaluator::_getCellList() { return *_cellList; }
-
-    /**
-     * @brief Get the cell list as a const reference
-     *
-     * @return const molsys::CellList&
-     */
-    const molsys::CellList& Evaluator::_getCellList() const
-    {
-        return *_cellList;
-    }
-
-    /**
-     * @brief Get the settings associated with this evaluator as a const
-     * reference
-     *
-     * @return const Settings&
-     */
     const Settings& Evaluator::_getSettings() const { return _settings.get(); }
 }   // namespace opt

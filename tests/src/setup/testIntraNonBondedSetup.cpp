@@ -25,6 +25,7 @@
 #include <vector>
 
 #include "engine.hpp"
+#include "intraNonBonded.hpp"
 #include "intraNonBondedContainer.hpp"
 #include "intraNonBondedSetup.hpp"
 #include "molecule.hpp"
@@ -42,18 +43,26 @@ TEST_F(TestSetup, setupIntraNonBonded)
         MolType{1},
         {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
     );
+    intraNonBonded::IntraNonBonded intraNonBondedInstance;
 
-    auto& intraNonBonded = _engine->get_intraNonBonded();
-    intraNonBonded.addIntraNonBondedContainer(intraNonBondedContainer);
+    intraNonBondedInstance.addIntraNonBondedContainer(intraNonBondedContainer);
     _simulationBox.addMolecule(molecule);
 
     _settings->generalSettings.deactivateIntraNonBondedByUser();
-    setup::setupIntraNonBonded(*_engine, *_settings, _simulationBox);
+    setup::setupIntraNonBonded(
+        intraNonBondedInstance,
+        *_settings,
+        _simulationBox
+    );
 
-    EXPECT_EQ(intraNonBonded.getIntraNonBondedMaps().size(), 0);
+    EXPECT_EQ(intraNonBondedInstance.getIntraNonBondedMaps().size(), 0);
 
     _settings->generalSettings.activateIntraNonBondedByUser();
-    setup::setupIntraNonBonded(*_engine, *_settings, _simulationBox);
+    setup::setupIntraNonBonded(
+        intraNonBondedInstance,
+        *_settings,
+        _simulationBox
+    );
 
-    EXPECT_EQ(intraNonBonded.getIntraNonBondedMaps().size(), 1);
+    EXPECT_EQ(intraNonBondedInstance.getIntraNonBondedMaps().size(), 1);
 }

@@ -43,7 +43,7 @@ TEST_F(TestTopologySection, processSectionDistanceConstraints)
     input::topology::DistanceConstraintsSection distanceConstraintsSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        _engine->get_constraints()
+        *_constraints
     };
     TestBeginEndSectionUtils::processSection(
         distanceConstraintsSection,
@@ -51,13 +51,12 @@ TEST_F(TestTopologySection, processSectionDistanceConstraints)
         0
     );
 
-    const auto& constraints           = _engine->get_constraints();
-    const auto& distanceConstraint    = constraints.getDistConstraints()[0];
+    const auto& distanceConstraint    = _constraints->getDistConstraints()[0];
     const auto& simBox                = _simulationBox;
     const auto& constraintMolecules   = distanceConstraint.get_molecules();
     const auto& constraintAtomIndices = distanceConstraint.get_atomIndices();
 
-    EXPECT_EQ(constraints.getDistConstraints().size(), 1);
+    EXPECT_EQ(_constraints->getDistConstraints().size(), 1);
     EXPECT_EQ(constraintMolecules[0], simBox.getMolecules().data());
     EXPECT_EQ(constraintMolecules[1], &(simBox.getMolecules()[1]));
     EXPECT_EQ(constraintAtomIndices[0], AtomIndex{0});
@@ -123,7 +122,7 @@ TEST_F(TestTopologySection, endedNormallyDistanceConstraints)
     input::topology::DistanceConstraintsSection distanceConstraintsSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        _engine->get_constraints()
+        *_constraints
     };
     EXPECT_THROW_MSG(
         TestBeginEndSectionUtils::endedNormally(

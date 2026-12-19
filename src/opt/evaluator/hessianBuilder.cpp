@@ -26,9 +26,11 @@
 #include <utility>
 
 #include "atom.hpp"
+#include "celllist.hpp"
 #include "enums/hessian.hpp"
 #include "evaluator.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
 #include "interrupt.hpp"
 #include "units/unit_types.hpp"
 
@@ -73,7 +75,9 @@ namespace opt
             intraNonBonded::IntraNonBonded &intraNonBonded,
             const pot::Potential           &potential,
             size_t                          coordinateIndex,
-            const Pos                      &displacement
+            const Pos                      &displacement,
+            molsys::CellList               &cellList,
+            ff::ForceField                 &forceField
         )
         {
             utilities::throwIfInterrupted();
@@ -83,7 +87,9 @@ namespace opt
                 physicalData,
                 simulationBox,
                 intraNonBonded,
-                potential
+                potential,
+                cellList,
+                forceField
             );
             const auto forces = simulationBox.flattenForces();
             displaceCoordinate(simulationBox, coordinateIndex, -displacement);
@@ -153,7 +159,9 @@ namespace opt
         molsys::SimulationBox          &simulationBox,
         physicalData::PhysicalData     &physicalData,
         intraNonBonded::IntraNonBonded &intraNonBonded,
-        const pot::Potential           &potential
+        const pot::Potential           &potential,
+        molsys::CellList               &cellList,
+        ff::ForceField                 &forceField
     ) const
     {
         const auto numberOfCoordinates = 3 * simulationBox.getNumberOfAtoms();
@@ -177,7 +185,9 @@ namespace opt
                 intraNonBonded,
                 potential,
                 col,
-                displacement
+                displacement,
+                cellList,
+                forceField
             );
             const auto fMinus = evaluateForces(
                 evaluator,
@@ -186,7 +196,9 @@ namespace opt
                 intraNonBonded,
                 potential,
                 col,
-                -displacement
+                -displacement,
+                cellList,
+                forceField
             );
 
             for (size_t row = 0; row < numberOfCoordinates; ++row)
@@ -196,8 +208,14 @@ namespace opt
             _restorePositions(simulationBox, originalPositions);
         }
 
-        evaluator
-            .evaluate(physicalData, simulationBox, intraNonBonded, potential);
+        evaluator.evaluate(
+            physicalData,
+            simulationBox,
+            intraNonBonded,
+            potential,
+            cellList,
+            forceField
+        );
         symmetrize(hessian);
 
         return hessian;
@@ -218,7 +236,9 @@ namespace opt
         molsys::SimulationBox          &simulationBox,
         physicalData::PhysicalData     &physicalData,
         intraNonBonded::IntraNonBonded &intraNonBonded,
-        const pot::Potential           &potential
+        const pot::Potential           &potential,
+        molsys::CellList               &cellList,
+        ff::ForceField                 &forceField
     ) const
     {
         const auto numberOfCoordinates = 3 * simulationBox.getNumberOfAtoms();
@@ -231,8 +251,14 @@ namespace opt
         );
 
         const auto originalPositions = simulationBox.getPositions();
-        evaluator
-            .evaluate(physicalData, simulationBox, intraNonBonded, potential);
+        evaluator.evaluate(
+            physicalData,
+            simulationBox,
+            intraNonBonded,
+            potential,
+            cellList,
+            forceField
+        );
         const auto forces0 = simulationBox.flattenForces();
 
         const auto displacement = _getDisplacement();
@@ -246,7 +272,9 @@ namespace opt
                 intraNonBonded,
                 potential,
                 col,
-                displacement
+                displacement,
+                cellList,
+                forceField
             );
 
             for (size_t row = 0; row < numberOfCoordinates; ++row)
@@ -255,8 +283,14 @@ namespace opt
             _restorePositions(simulationBox, originalPositions);
         }
 
-        evaluator
-            .evaluate(physicalData, simulationBox, intraNonBonded, potential);
+        evaluator.evaluate(
+            physicalData,
+            simulationBox,
+            intraNonBonded,
+            potential,
+            cellList,
+            forceField
+        );
         symmetrize(hessian);
 
         return hessian;
@@ -277,7 +311,9 @@ namespace opt
         molsys::SimulationBox          &simulationBox,
         physicalData::PhysicalData     &physicalData,
         intraNonBonded::IntraNonBonded &intraNonBonded,
-        const pot::Potential           &potential
+        const pot::Potential           &potential,
+        molsys::CellList               &cellList,
+        ff::ForceField                 &forceField
     ) const
     {
         const auto numberOfCoordinates = 3 * simulationBox.getNumberOfAtoms();
@@ -302,7 +338,9 @@ namespace opt
                 intraNonBonded,
                 potential,
                 col,
-                displacement
+                displacement,
+                cellList,
+                forceField
             );
             const auto fMinus = evaluateForces(
                 evaluator,
@@ -311,7 +349,9 @@ namespace opt
                 intraNonBonded,
                 potential,
                 col,
-                -displacement
+                -displacement,
+                cellList,
+                forceField
             );
             const auto fPlus2 = evaluateForces(
                 evaluator,
@@ -320,7 +360,9 @@ namespace opt
                 intraNonBonded,
                 potential,
                 col,
-                2.0 * displacement
+                2.0 * displacement,
+                cellList,
+                forceField
             );
             const auto fMinus2 = evaluateForces(
                 evaluator,
@@ -329,7 +371,9 @@ namespace opt
                 intraNonBonded,
                 potential,
                 col,
-                -2.0 * displacement
+                -2.0 * displacement,
+                cellList,
+                forceField
             );
 
             for (size_t row = 0; row < numberOfCoordinates; ++row)
@@ -344,8 +388,14 @@ namespace opt
             _restorePositions(simulationBox, originalPositions);
         }
 
-        evaluator
-            .evaluate(physicalData, simulationBox, intraNonBonded, potential);
+        evaluator.evaluate(
+            physicalData,
+            simulationBox,
+            intraNonBonded,
+            potential,
+            cellList,
+            forceField
+        );
         symmetrize(hessian);
 
         return hessian;
@@ -360,7 +410,9 @@ namespace opt
         molsys::SimulationBox & /*simulationBox*/,
         physicalData::PhysicalData & /*physicalData*/,
         intraNonBonded::IntraNonBonded & /*intraNonBonded*/,
-        const pot::Potential & /*potential*/
+        const pot::Potential & /*potential*/,
+        molsys::CellList & /*cellList*/,
+        ff::ForceField & /*forceField*/
     ) const
     {
         if (!evaluator.supportsAnalyticHessian())

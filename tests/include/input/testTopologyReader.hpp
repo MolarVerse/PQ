@@ -27,9 +27,11 @@
 
 #include <memory>
 
+#include "constraints.hpp"
 #include "fileSettings.hpp"
-#include "mmmdEngine.hpp"
+#include "forceFieldClass.hpp"
 #include "molecule.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "topologyReader.hpp"
 
@@ -43,9 +45,10 @@ class TestTopologyReader : public ::testing::Test
 {
    protected:
     Settings                                         _settings;
-    std::unique_ptr<engine::Engine>                  _engine;
     std::unique_ptr<input::topology::TopologyReader> _topologyReader;
     molsys::SimulationBox                            _simulationBox;
+    std::unique_ptr<ff::ForceField>                  _forceField;
+    std::unique_ptr<constraints::Constraints>        _constraints;
 
     void SetUp() override;
 };
@@ -63,10 +66,7 @@ inline void TestTopologyReader::SetUp()
     molecule2.addAtom(std::make_shared<molsys::Atom>(atom2_1));
     molecule2.addAtom(std::make_shared<molsys::Atom>(atom2_2));
 
-    // NOTE: use dummy engine for testing
-    //       this is implemented by base class Engine
-    //       and works therefore for all derived classes
-    _engine = std::make_unique<engine::MMMDEngine>(_settings);
+    _forceField = std::make_unique<ff::ForceField>(_settings.hybridSettings);
 
     _simulationBox.addMolecule(molecule1);
     _simulationBox.addMolecule(molecule2);
@@ -77,8 +77,8 @@ inline void TestTopologyReader::SetUp()
     _topologyReader = std::make_unique<input::topology::TopologyReader>(
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        _engine->getForceField().get(),
-        &_engine->get_constraints()
+        _forceField.get(),
+        _constraints.get()
     );
 }
 

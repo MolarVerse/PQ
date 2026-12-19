@@ -40,8 +40,11 @@
 #include "guffNonCoulomb.hpp"
 #include "hybridSetup.hpp"
 #include "inputFileReader.hpp"
+#include "interWater.hpp"
+#include "intraNonBonded.hpp"
 #include "intraNonBondedReader.hpp"
 #include "intraNonBondedSetup.hpp"
+#include "intraWater.hpp"
 #include "logOutput.hpp"
 #include "manostatSetup.hpp"
 #include "mdEngine.hpp"
@@ -97,18 +100,27 @@ namespace setup
                 settings.forceFieldSettings
             );
 
-        molsys::SimulationBox simulationBox;
+        molsys::SimulationBox          simulationBox;
+        ff::ForceField                 forceField{settings.hybridSettings};
+        intraNonBonded::IntraNonBonded intraNonBonded;
 
         readFiles(
             settings,
             simulationBox,
             engine.get_constraints(),
-            *engine.getForceField(),
+            forceField,
             nonCoulombPotential.get(),
-            engine.get_intraNonBonded()
+            intraNonBonded
         );
 
-        setupEngine(settings, engine, simulationBox, nonCoulombPotential);
+        setupEngine(
+            settings,
+            engine,
+            simulationBox,
+            nonCoulombPotential,
+            forceField,
+            intraNonBonded
+        );
 
         // needs setup of engine before reading guff.dat
         if (input::guffdat::isNeeded(settings))
@@ -211,7 +223,9 @@ namespace setup
         const Settings&                            settings,
         engine::Engine&                            engine,
         molsys::SimulationBox&                     simulationBox,
-        std::unique_ptr<pot::NonCoulombPotential>& nonCoulombPotential
+        std::unique_ptr<pot::NonCoulombPotential>& nonCoulombPotential,
+        ff::ForceField&                            forceField,
+        intraNonBonded::IntraNonBonded&            intraNonBonded
     )
     {
         const auto& generalSettings = settings.generalSettings;
@@ -240,7 +254,7 @@ namespace setup
         {
             setupThermostat(settings, thermostat);
 
-            setupManostat(engine, settings, simulationBox);
+            setupManostat(settings, simulationBox);
         }
 
         if (isMMActivated(jobType))
@@ -250,19 +264,43 @@ namespace setup
             setupPotential(settings, *potential, simulationBox);
             engine.setPotential(std::move(potential));
 
-            setupIntraNonBonded(engine, settings, simulationBox);
+            setupIntraNonBonded(intraNonBonded, settings, simulationBox);
+            engine.setIntraNonBonded(
+                std::make_unique<intraNonBonded::IntraNonBonded>(intraNonBonded)
+            );
         }
 
         if (settings.forceFieldSettings.isActive())
-            setupForceField(engine);
+        {
+            setupForceField(settings, forceField);
+        }
 
+        constraints::Constraints constraints{settings.constraintSettings};
+        std::unique_ptr<waterModel::IntraWater> intraWater;
+        std::unique_ptr<waterModel::InterWater> interWater;
         if (settings.waterModelSettings.isWaterModelSetAndNotNone())
-            setupWaterModel(settings, engine, simulationBox);
+        {
+            setupWaterModel(
+                settings,
+                simulationBox,
+                forceField,
+                constraints,
+                intraWater,
+                interWater
+            );
+            engine.setInterWater(std::move(interWater));
+            engine.setIntraWater(std::move(intraWater));
+        }
 
-        setupConstraints(settings, engine, simulationBox);
+        engine.setForceField(
+            std::make_shared<ff::ForceField>(std::move(forceField))
+        );
 
-        if (isMDJobType(jobType))
-            setupRingPolymer(engine, settings, simulationBox);
+        setupConstraints(settings, constraints, simulationBox);
+
+        engine.setConstraints(
+            std::make_unique<constraints::Constraints>(std::move(constraints))
+        );
 
         if (isHybridJobType(jobType))
             setupHybrid(settings, simulationBox);
@@ -311,6 +349,9 @@ namespace setup
                 }
             }
             mdEngine->setThermostat(std::move(thermostat));
+
+            if (isMDJobType(jobType))
+                setupRingPolymer(engine, settings, simulationBox);
         }
 
         out::LogOutput::get().flushQueuedWarnings();

@@ -43,7 +43,7 @@ TEST_F(TestSetup, setupCellList)
 {
     molsys::CellList                cellList;
     std::unique_ptr<pot::Potential> potential =
-        std::make_unique<pot::PotentialBruteForce>(_settings->hybridSettings);
+        std::make_unique<pot::PotentialBruteForce>(*_settings);
     setup::CellListSetup::setup(
         *_settings,
         potential,

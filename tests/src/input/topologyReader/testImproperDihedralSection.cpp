@@ -42,7 +42,7 @@ TEST_F(TestTopologySection, processSectionImproperDihedral)
     input::topology::ImproperDihedralSection improperDihedralSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        *_engine->getForceField()
+        *_forceField
     };
     TestBeginEndSectionUtils::processSection(
         improperDihedralSection,
@@ -50,9 +50,8 @@ TEST_F(TestTopologySection, processSectionImproperDihedral)
         0
     );
 
-    const auto &improperDihedrals =
-        _engine->getForceField()->getImproperDihedrals();
-    const auto &molecules = _simulationBox.getMolecules();
+    const auto &improperDihedrals = _forceField->get_improperDihedrals();
+    const auto &molecules         = _simulationBox.getMolecules();
 
     EXPECT_EQ(improperDihedrals.size(), 1);
     EXPECT_EQ(improperDihedrals[0].get_molecules()[0], molecules.data());
@@ -99,7 +98,7 @@ TEST_F(TestTopologySection, endedNormallyImproperDihedral)
     input::topology::ImproperDihedralSection improperDihedralSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        *_engine->getForceField()
+        *_forceField
     };
     EXPECT_THROW_MSG(
         TestBeginEndSectionUtils::endedNormally(improperDihedralSection, false),

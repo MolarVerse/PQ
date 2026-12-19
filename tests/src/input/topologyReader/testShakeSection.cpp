@@ -43,15 +43,13 @@ TEST_F(TestTopologySection, processSectionShake)
     input::topology::ShakeSection shakeSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        _engine->get_constraints()
+        *_constraints
     };
     TestBeginEndSectionUtils::processSection(shakeSection, lineElements, 0);
 
-    const auto& constraints = _engine->get_constraints();
+    EXPECT_EQ(_constraints->getBondConstraints().size(), 1);
 
-    EXPECT_EQ(constraints.getBondConstraints().size(), 1);
-
-    const auto& bondConstraint0 = constraints.getBondConstraints()[0];
+    const auto& bondConstraint0 = _constraints->getBondConstraints()[0];
     const auto& molecules       = bondConstraint0.get_molecules();
     const auto& atomIndices     = bondConstraint0.get_atomIndices();
 
@@ -86,7 +84,7 @@ TEST_F(TestTopologySection, endedNormallyShake)
     input::topology::ShakeSection shakeSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        _engine->get_constraints()
+        *_constraints
     };
     EXPECT_THROW_MSG(
         TestBeginEndSectionUtils::endedNormally(shakeSection, false),

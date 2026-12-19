@@ -42,11 +42,11 @@ TEST_F(TestTopologySection, processSectionBond)
     input::topology::BondSection bondSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        *_engine->getForceField()
+        *_forceField
     };
     TestBeginEndSectionUtils::processSection(bondSection, lineElements, 0);
 
-    const auto& bonds  = _engine->getForceField()->getBonds();
+    const auto& bonds  = _forceField->get_bonds();
     const auto& simBox = _simulationBox;
 
     EXPECT_EQ(bonds.size(), 1);
@@ -94,7 +94,7 @@ TEST_F(TestTopologySection, endedNormallyBond)
     input::topology::BondSection bondSection{
         _settings.fileSettings.get_topologyFile(),
         _simulationBox,
-        *_engine->getForceField()
+        *_forceField
     };
     EXPECT_THROW_MSG(
         TestBeginEndSectionUtils::endedNormally(bondSection, false),

@@ -27,9 +27,11 @@
 #include <vector>
 
 #include "atom.hpp"
+#include "celllist.hpp"
 #include "enums/hessian.hpp"
 #include "evaluator.hpp"
 #include "exceptions.hpp"
+#include "forceFieldClass.hpp"
 #include "hessianBuilder.hpp"
 #include "intraNonBonded.hpp"
 #include "potentialBruteForce.hpp"
@@ -65,7 +67,9 @@ namespace
             physicalData::PhysicalData & /*physicalData*/,
             molsys::SimulationBox & /*simulationBox*/,
             intraNonBonded::IntraNonBonded & /*intraNonBonded*/,
-            const pot::Potential & /*potential*/
+            const pot::Potential & /*potential*/,
+            molsys::CellList & /*cellList*/,
+            ff::ForceField & /*forceField*/
         ) override;
 
         [[nodiscard]] bool supportsAnalyticHessian() const override;
@@ -96,7 +100,9 @@ namespace
         physicalData::PhysicalData & /*physicalData*/,
         molsys::SimulationBox &simulationBox,
         intraNonBonded::IntraNonBonded & /*intraNonBonded*/,
-        const pot::Potential & /*potential*/
+        const pot::Potential & /*potential*/,
+        molsys::CellList & /*cellList*/,
+        ff::ForceField & /*forceField*/
     )
     {
         for (size_t atomIndex = 0; atomIndex < simulationBox.getNumberOfAtoms();
@@ -220,7 +226,9 @@ TEST(TestHessianBuilder, forceDifferenceBuildersRecoverHarmonicHessian)
         Settings                       settings;
         HarmonicEvaluator              evaluator(settings, diagonal);
         intraNonBonded::IntraNonBonded intraNonBonded;
-        pot::PotentialBruteForce       potential{settings.hybridSettings};
+        pot::PotentialBruteForce       potential{settings};
+        molsys::CellList               cellList;
+        ff::ForceField                 forceField{settings.hybridSettings};
 
         physicalData::PhysicalData physicalData;
         const auto                 hessian = builder->build(
@@ -228,7 +236,9 @@ TEST(TestHessianBuilder, forceDifferenceBuildersRecoverHarmonicHessian)
             box,
             physicalData,
             intraNonBonded,
-            potential
+            potential,
+            cellList,
+            forceField
         );
 
         expectDiagonalHessian(hessian, diagonal);
@@ -253,15 +263,18 @@ TEST(TestHessianBuilder, pendingSigintStopsForceDifferenceBuilder)
     Settings                       settings;
     physicalData::PhysicalData     physicalData;
     intraNonBonded::IntraNonBonded intraNonBonded;
-    pot::PotentialBruteForce       potential{settings.hybridSettings};
-    HarmonicEvaluator              evaluator(
+    pot::PotentialBruteForce       potential{settings};
+
+    molsys::CellList  cellList;
+    ff::ForceField    forceField{settings.hybridSettings};
+    HarmonicEvaluator evaluator(
         settings,
         {1.0 * kcal_per_mol / angstrom / angstrom,
-                      2.0 * kcal_per_mol / angstrom / angstrom,
-                      3.0 * kcal_per_mol / angstrom / angstrom,
-                      4.0 * kcal_per_mol / angstrom / angstrom,
-                      5.0 * kcal_per_mol / angstrom / angstrom,
-                      6.0 * kcal_per_mol / angstrom / angstrom}
+         2.0 * kcal_per_mol / angstrom / angstrom,
+         3.0 * kcal_per_mol / angstrom / angstrom,
+         4.0 * kcal_per_mol / angstrom / angstrom,
+         5.0 * kcal_per_mol / angstrom / angstrom,
+         6.0 * kcal_per_mol / angstrom / angstrom}
     );
 
     const auto builder =
@@ -271,10 +284,15 @@ TEST(TestHessianBuilder, pendingSigintStopsForceDifferenceBuilder)
 
     try
     {
-        static_cast<void>(
-            builder
-                .build(evaluator, box, physicalData, intraNonBonded, potential)
-        );
+        static_cast<void>(builder.build(
+            evaluator,
+            box,
+            physicalData,
+            intraNonBonded,
+            potential,
+            cellList,
+            forceField
+        ));
         FAIL() << "pending SIGINT was not reported";
     }
     catch (const pybind11::error_already_set &error)
@@ -302,11 +320,21 @@ TEST(TestHessianBuilder, analyticBuilderRequiresEvaluatorSupport)
                       6.0 * kcal_per_mol / angstrom / angstrom}
     );
     opt::AnalyticHessianBuilder builder;
-    pot::PotentialBruteForce    potential{settings.hybridSettings};
+    pot::PotentialBruteForce    potential{settings};
+
+    molsys::CellList cellList;
+    ff::ForceField   forceField{settings.hybridSettings};
 
     EXPECT_THROW_MSG(
-        (void) builder
-            .build(evaluator, box, physicalData, intraNonBonded, potential),
+        (void) builder.build(
+            evaluator,
+            box,
+            physicalData,
+            intraNonBonded,
+            potential,
+            cellList,
+            forceField
+        ),
         exc::UserInputException,
         "The selected evaluator does not support analytic Hessians."
     );
@@ -329,10 +357,19 @@ TEST(TestHessianBuilder, analyticBuilderSymmetrizesEvaluatorHessian)
         true
     );
     opt::AnalyticHessianBuilder builder;
-    pot::PotentialBruteForce    potential{settings.hybridSettings};
+    pot::PotentialBruteForce    potential{settings};
+    molsys::CellList            cellList;
+    ff::ForceField              forceField{settings.hybridSettings};
 
-    const auto hessian =
-        builder.build(evaluator, box, physicalData, intraNonBonded, potential);
+    const auto hessian = builder.build(
+        evaluator,
+        box,
+        physicalData,
+        intraNonBonded,
+        potential,
+        cellList,
+        forceField
+    );
 
     ASSERT_EQ(hessian.size(), 2U);
     ASSERT_EQ(hessian[0].size(), 2U);

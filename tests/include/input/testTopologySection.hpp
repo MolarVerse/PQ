@@ -29,6 +29,8 @@
 #include <memory>
 #include <string>
 
+#include "constraints.hpp"
+#include "forceFieldClass.hpp"
 #include "mmmdEngine.hpp"
 #include "molecule.hpp"
 #include "simulationBox.hpp"
@@ -42,10 +44,11 @@
 class TestTopologySection : public ::testing::Test
 {
    protected:
-    Settings                        _settings;
-    std::unique_ptr<engine::Engine> _engine;
-    molsys::SimulationBox           _simulationBox;
-    std::string                     _topologyFileName = "shake.top";
+    Settings                                  _settings;
+    molsys::SimulationBox                     _simulationBox;
+    std::string                               _topologyFileName = "shake.top";
+    std::unique_ptr<ff::ForceField>           _forceField;
+    std::unique_ptr<constraints::Constraints> _constraints;
 
     void SetUp() override;
 
@@ -69,17 +72,17 @@ inline void TestTopologySection::SetUp()
     molecule2.addAtom(std::make_shared<molsys::Atom>(atom2_3));
     molecule2.addAtom(std::make_shared<molsys::Atom>(atom2_4));
 
-    // NOTE: use dummy engine for testing
-    //       this is implemented by base class Engine
-    //       and works therefore for all derived classes
-    _engine = std::make_unique<engine::MMMDEngine>(_settings);
-
     _simulationBox.addMolecule(molecule1);
     _simulationBox.addMolecule(molecule2);
 
     // NOTE: the sections take the file name for their error messages,
     //       reading an unset topology file name throws
     _settings.fileSettings.set_topologyFileByUser(_topologyFileName);
+
+    _forceField = std::make_unique<ff::ForceField>(_settings.hybridSettings);
+    _constraints =
+        std::make_unique<constraints::Constraints>(_settings.constraintSettings
+        );
 }
 
 inline void TestTopologySection::TearDown()

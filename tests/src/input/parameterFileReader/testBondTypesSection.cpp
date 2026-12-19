@@ -44,7 +44,7 @@ TEST_F(TestParameterFileSection, processSectionBonds)
         *_forceField
     };
     TestBeginEndSectionUtils::processSection(bondSection, lineElements, 0);
-    const auto &bondTypes = _forceField->getBondTypes();
+    const auto &bondTypes = _forceField->get_bondTypes();
     EXPECT_EQ(bondTypes.size(), 1);
     EXPECT_EQ(bondTypes[0].getId(), BondId{0});
     EXPECT_EQ(bondTypes[0].getParams().equilibrium, 1.22 * angstrom);

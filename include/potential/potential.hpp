@@ -47,6 +47,7 @@ namespace molsys
 
 class WaterModelSettings;   // forward declaration
 class HybridSettings;       // forward declaration
+struct Settings;            // forward declaration
 
 namespace pot
 {
@@ -80,7 +81,7 @@ namespace pot
         std::unique_ptr<NonCoulombPotential> _nonCoulombPot;
 
        public:
-        explicit Potential(const HybridSettings &hybridSettings);
+        explicit Potential(const Settings &settings);
         virtual ~Potential();
 
         virtual void calculateForces(

@@ -160,21 +160,17 @@ namespace ff
         void clearImproperDihedralTypes();
         void clearJCouplingTypes();
 
-        /********************
-         * standard getters *
-         ********************/
+        GETTER(_bonds);
+        GETTER(_angles);
+        GETTER(_dihedrals);
+        GETTER(_improperDihedrals);
+        GETTER(_jCouplings);
 
-        [[nodiscard]] std::vector<BondForceField>      &getBonds();
-        [[nodiscard]] std::vector<AngleForceField>     &getAngles();
-        [[nodiscard]] std::vector<DihedralForceField>  &getDihedrals();
-        [[nodiscard]] std::vector<DihedralForceField>  &getImproperDihedrals();
-        [[nodiscard]] std::vector<JCouplingForceField> &getJCouplings();
-
-        [[nodiscard]] const std::vector<BondType>     &getBondTypes() const;
-        [[nodiscard]] const std::vector<AngleType>    &getAngleTypes() const;
-        [[nodiscard]] const std::vector<DihedralType> &getDihedralTypes() const;
-        [[nodiscard]] const std::vector<DihedralType> &getImproperTypes() const;
-        [[nodiscard]] const std::vector<JCouplingType> &getJCouplTypes() const;
+        GETTER(_bondTypes);
+        GETTER(_angleTypes);
+        GETTER(_dihedralTypes);
+        GETTER(_improperDihedralTypes);
+        GETTER(_jCouplingTypes);
     };
 
 }   // namespace ff

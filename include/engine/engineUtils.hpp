@@ -16,6 +16,7 @@ namespace constraints
 namespace molsys
 {
     class SimulationBox;   // forward declaration
+    class CellList;        // forward declaration
 }   // namespace molsys
 
 namespace intraNonBonded
@@ -32,6 +33,11 @@ namespace pot
 {
     class Potential;   // forward declaration
 }   // namespace pot
+
+namespace ff
+{
+    class ForceField;   // forward declaration
+}   // namespace ff
 
 namespace engine
 {
@@ -50,7 +56,9 @@ namespace engine
             molsys::SimulationBox          &simulationBox,
             intraNonBonded::IntraNonBonded &intraNonBonded,
             physicalData::PhysicalData     &physicalData,
-            const pot::Potential           &potential
+            const pot::Potential           &potential,
+            molsys::CellList               &cellList,
+            ff::ForceField                 &forceField
         );
 
         static EnergyPerMol optimizedEnergy(

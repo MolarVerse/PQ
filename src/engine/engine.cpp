@@ -68,9 +68,7 @@ namespace engine
           _interWater{
               std::make_unique<waterModel::InterWater>(settings.hybridSettings)
           },
-          _potential{std::make_unique<pot::PotentialBruteForce>(
-              settings.hybridSettings
-          )},
+          _potential{std::make_unique<pot::PotentialBruteForce>(settings)},
           _forceField{std::make_shared<ff::ForceField>(settings.hybridSettings
           )},
           _biasManager{std::make_unique<cv::BiasManager>()},
@@ -117,16 +115,6 @@ namespace engine
     }
 
     /**
-     * @brief get the reference to the force field
-     *
-     * @return const std::shared_ptr<ff::ForceField>&
-     */
-    const std::shared_ptr<ff::ForceField> &Engine::getForceField() const
-    {
-        return _forceField;
-    }
-
-    /**
      * @brief set the inter-water interactions handler
      *
      * @param interWater The new inter-water handler to use
@@ -136,6 +124,18 @@ namespace engine
     )
     {
         _interWater = std::move(interWater);
+    }
+
+    /**
+     * @brief set the intra-water interactions handler
+     *
+     * @param intraWater The new intra-water handler to use
+     */
+    void Engine::setIntraWater(
+        std::unique_ptr<waterModel::IntraWater> intraWater
+    )
+    {
+        _intraWater = std::move(intraWater);
     }
 
     /**
@@ -277,6 +277,40 @@ namespace engine
     )
     {
         _physicalData = std::move(physicalData);
+    }
+
+    /**
+     * @brief set the force field for the engine
+     *
+     * @param forceField
+     */
+    void Engine::setForceField(std::shared_ptr<ff::ForceField> forceField)
+    {
+        _forceField = std::move(forceField);
+    }
+
+    /**
+     * @brief set the constraints for the engine
+     *
+     * @param constraints
+     */
+    void Engine::setConstraints(
+        std::unique_ptr<constraints::Constraints> constraints
+    )
+    {
+        _constraints = std::move(*constraints);
+    }
+
+    /**
+     * @brief set the intra-non-bonded interactions handler
+     *
+     * @param intraNonBonded
+     */
+    void Engine::setIntraNonBonded(
+        std::unique_ptr<intraNonBonded::IntraNonBonded> intraNonBonded
+    )
+    {
+        _intraNonBonded = std::move(intraNonBonded);
     }
 
 }   // namespace engine
