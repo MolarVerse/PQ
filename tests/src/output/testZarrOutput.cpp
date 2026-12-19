@@ -373,6 +373,24 @@ TEST(TestZarrOutput, writesFullChunksBeforeClose)
 }
 
 /**
+ * @brief without frames (output_freq = 0) no store is created
+ *
+ */
+TEST(TestZarrOutput, writesNothingWithoutFrames)
+{
+    const std::filesystem::path path = "testZarrOutputEmpty.traj.zarr";
+    const UnitSettings          unitSettings;
+    std::filesystem::remove_all(path);
+
+    {
+        out::ZarrOutput output{path.string(), false, unitSettings};
+        output.close();
+    }
+
+    EXPECT_FALSE(std::filesystem::exists(path));
+}
+
+/**
  * @brief errors are reported, not silently ignored
  *
  */
@@ -400,12 +418,18 @@ TEST(TestZarrOutput, throwsOnInvalidUse)
         "File already exists - fileName = " + fileName
     );
 
-    // an existing store is replaced
+    // an existing store is replaced with the first frame
     {
         out::ZarrOutput output{fileName, true, unitSettings};
+        EXPECT_TRUE(std::filesystem::exists(path / "particles"));
+
+        output.write(makeFrame(1), 0, 0.0 * fs);
+        output.close();
     }
-    EXPECT_TRUE(std::filesystem::exists(path / "zarr.json"));
-    EXPECT_FALSE(std::filesystem::exists(path / "particles"));
+    EXPECT_TRUE(contains(
+        metadata(path / "particles" / "all" / "position" / "value"),
+        R"("shape": [1, 1, 3])"
+    ));
 
     // a directory that is not a store is kept
     std::filesystem::remove_all(path);
