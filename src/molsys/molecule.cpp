@@ -26,6 +26,7 @@
 #include <iterator>
 #include <numeric>
 
+#include "atom.hpp"
 #include "box.hpp"
 #include "collectionUtilities.hpp"
 #include "strongTypes.hpp"
@@ -64,7 +65,7 @@ namespace molsys
 
         const auto fill                = std::back_inserter(extAtomTypes);
         auto       getExternalAtomType = [](const auto &atom)
-        { return atom->getExternalAtomType(); };
+        { return atom->get_externalAtomType(); };
 
         std::ranges::transform(_atoms, fill, getExternalAtomType);
 
@@ -81,12 +82,12 @@ namespace molsys
     void Molecule::calculateCenterOfMass(const Box &box)
     {
         PosMass3D  comHelper     = PosMass::zero();
-        const auto positionAtom1 = _atoms[0]->getPosition();
+        const auto positionAtom1 = _atoms[0]->get_position();
 
         for (const auto &atom : _atoms)
         {
-            const auto mass     = atom->getMass();
-            const auto position = atom->getPosition();
+            const auto mass     = atom->get_mass();
+            const auto position = atom->get_position();
             const auto deltaPos = position - positionAtom1;
 
             comHelper += mass * (position - box.calcShiftVector(deltaPos));
@@ -113,9 +114,9 @@ namespace molsys
     {
         auto reconstructAtom = [&box, this](const auto &atom)
         {
-            auto position  = atom->getPosition();
+            auto position  = atom->get_position();
             position      -= box.calcShiftVector(position - _centerOfMass);
-            atom->setPosition(position);
+            atom->set_position(position);
         };
 
         std::ranges::for_each(_atoms, reconstructAtom);
@@ -138,12 +139,12 @@ namespace molsys
 
         auto scaleAtomPosition = [&box, shift](const auto &atom)
         {
-            auto position  = atom->getPosition();
+            auto position  = atom->get_position();
             position      += shift;
 
             box.applyPBC(position);
 
-            atom->setPosition(position);
+            atom->set_position(position);
         };
 
         std::ranges::for_each(_atoms, scaleAtomPosition);
@@ -167,7 +168,7 @@ namespace molsys
         Momentum3D centerOfMassVelocity = Momentum::zero();
 
         for (const auto &atom : _atoms)
-            centerOfMassVelocity += atom->getMass() * atom->getVelocity();
+            centerOfMassVelocity += atom->get_mass() * atom->get_velocity();
 
         const auto comVelocity = centerOfMassVelocity / getMolMass();
 
@@ -176,7 +177,7 @@ namespace molsys
         const auto velocityShift = scaledCenterOfMassVelocity - comVelocity;
 
         auto shiftAtomVelocity = [velocityShift](const auto &atom)
-        { atom->addVelocity(velocityShift); };
+        { atom->add_velocity(velocityShift); };
 
         std::ranges::for_each(_atoms, shiftAtomVelocity);
     }
@@ -192,7 +193,7 @@ namespace molsys
 
         externalGlobalVDWTypes.reserve(_atoms.size());
         for (const auto &atom : _atoms)
-            externalGlobalVDWTypes.push_back(atom->getExternalGlobalVDWType());
+            externalGlobalVDWTypes.push_back(atom->get_externalGlobalVDWType());
 
         return externalGlobalVDWTypes;
     }
@@ -207,7 +208,7 @@ namespace molsys
         std::vector<Mass> atomMasses(getNumberOfAtoms());
 
         for (size_t i = 0; i < getNumberOfAtoms(); ++i)
-            atomMasses[i] = _atoms[i]->getMass();
+            atomMasses[i] = _atoms[i]->get_mass();
 
         return atomMasses;
     }
@@ -222,7 +223,7 @@ namespace molsys
         std::vector<Charge> partialCharges(getNumberOfAtoms());
 
         for (size_t i = 0; i < getNumberOfAtoms(); ++i)
-            partialCharges[i] = _atoms[i]->getPartialCharge();
+            partialCharges[i] = _atoms[i]->get_partialCharge();
 
         return partialCharges;
     }
@@ -235,7 +236,7 @@ namespace molsys
     void Molecule::setPartialCharges(const std::vector<Charge> &partialCharges)
     {
         for (size_t i = 0; i < getNumberOfAtoms(); ++i)
-            _atoms[i]->setPartialCharge(partialCharges[i]);
+            _atoms[i]->set_partialCharge(partialCharges[i]);
     }
 
     /**
@@ -246,7 +247,7 @@ namespace molsys
     {
         std::ranges::for_each(
             _atoms,
-            [](const auto &atom) { atom->setForceToZero(); }
+            [](const auto &atom) { atom->set_force(Force3D::zero()); }
         );
     }
 
@@ -257,7 +258,7 @@ namespace molsys
     void Molecule::activateMolecule()
     {
         _isActive = true;
-        for (auto &atom : getAtoms()) atom->setActive(true);
+        for (auto &atom : get_atoms()) atom->set_isActive(true);
     }
 
     /**
@@ -267,7 +268,7 @@ namespace molsys
     void Molecule::deactivateMolecule()
     {
         _isActive = false;
-        for (auto &atom : getAtoms()) atom->setActive(false);
+        for (auto &atom : get_atoms()) atom->set_isActive(false);
     }
 
     /****************************************
@@ -277,24 +278,17 @@ namespace molsys
      *****************************************/
 
     /**
-     * @brief adds an atom to the molecule
-     *
-     * @param atom
-     */
-    void Molecule::addAtom(const std::shared_ptr<Atom> &atom)
-    {
-        _atoms.push_back(atom);
-    }
-
-    /**
      * @brief add a linalg::Vec3D to the current position of the atom by index
      *
      * @param index
      * @param position
      */
-    void Molecule::addAtomPosition(AtomIndex index, const Pos3D &position)
+    void Molecule::addAtomPosition(
+        MolecularAtomIndex index,
+        const Pos3D       &position
+    )
     {
-        _atoms[index.get()]->addPosition(position);
+        _atoms[index.get()]->add_position(position);
     }
 
     /**
@@ -303,9 +297,12 @@ namespace molsys
      * @param index
      * @param velocity
      */
-    void Molecule::addAtomVelocity(AtomIndex index, const Vel3D &velocity)
+    void Molecule::addAtomVelocity(
+        MolecularAtomIndex index,
+        const Vel3D       &velocity
+    )
     {
-        _atoms[index.get()]->addVelocity(velocity);
+        _atoms[index.get()]->add_velocity(velocity);
     }
 
     /**
@@ -314,9 +311,9 @@ namespace molsys
      * @param index
      * @param force
      */
-    void Molecule::addAtomForce(AtomIndex index, const Force3D &force)
+    void Molecule::addAtomForce(MolecularAtomIndex index, const Force3D &force)
     {
-        _atoms[index.get()]->addForce(force);
+        _atoms[index.get()]->add_force(force);
     }
 
     /**
@@ -327,11 +324,11 @@ namespace molsys
      * @param shiftForce
      */
     void Molecule::addAtomShiftForce(
-        AtomIndex           index,
+        MolecularAtomIndex  index,
         const ShiftForce3D &shiftForce
     )
     {
-        _atoms[index.get()]->addShiftForce(shiftForce);
+        _atoms[index.get()]->add_shiftForce(shiftForce);
     }
 
     /*****************************************
@@ -346,9 +343,12 @@ namespace molsys
      * @param index
      * @param position
      */
-    void Molecule::setAtomPosition(AtomIndex index, const Pos3D &position)
+    void Molecule::setAtomPosition(
+        MolecularAtomIndex index,
+        const Pos3D       &position
+    )
     {
-        _atoms[index.get()]->setPosition(position);
+        _atoms[index.get()]->set_position(position);
     }
 
     /**
@@ -357,9 +357,12 @@ namespace molsys
      * @param index
      * @param velocity
      */
-    void Molecule::setAtomVelocity(AtomIndex index, const Vel3D &velocity)
+    void Molecule::setAtomVelocity(
+        MolecularAtomIndex index,
+        const Vel3D       &velocity
+    )
     {
-        _atoms[index.get()]->setVelocity(velocity);
+        _atoms[index.get()]->set_velocity(velocity);
     }
 
     /**
@@ -368,9 +371,9 @@ namespace molsys
      * @param index
      * @param force
      */
-    void Molecule::setAtomForce(AtomIndex index, const Force3D &force)
+    void Molecule::setAtomForce(MolecularAtomIndex index, const Force3D &force)
     {
-        _atoms[index.get()]->setForce(force);
+        _atoms[index.get()]->set_force(force);
     }
 
     /**
@@ -380,11 +383,11 @@ namespace molsys
      * @param shiftForce
      */
     void Molecule::setAtomShiftForce(
-        AtomIndex           index,
+        MolecularAtomIndex  index,
         const ShiftForce3D &shiftForce
     )
     {
-        _atoms[index.get()]->setShiftForce(shiftForce);
+        _atoms[index.get()]->set_shiftForce(shiftForce);
     }
 
     /****************************************
@@ -399,9 +402,9 @@ namespace molsys
      * @param index
      * @return const Pos3D&
      */
-    const Pos3D &Molecule::getAtomPosition(AtomIndex index) const
+    const Pos3D &Molecule::getAtomPosition(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getPosition();
+        return _atoms[index.get()]->get_position();
     }
 
     /**
@@ -414,7 +417,7 @@ namespace molsys
         std::vector<Pos3D> positions;
         positions.reserve(_atoms.size());
         for (const auto &atom : _atoms)
-            positions.push_back(atom->getPosition());
+            positions.push_back(atom->get_position());
 
         return positions;
     }
@@ -425,9 +428,9 @@ namespace molsys
      * @param index
      * @return const Vel3D&
      */
-    const Vel3D &Molecule::getAtomVelocity(AtomIndex index) const
+    const Vel3D &Molecule::getAtomVelocity(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getVelocity();
+        return _atoms[index.get()]->get_velocity();
     }
 
     /**
@@ -436,9 +439,9 @@ namespace molsys
      * @param index
      * @return const Force3D&
      */
-    const Force3D &Molecule::getAtomForce(AtomIndex index) const
+    const Force3D &Molecule::getAtomForce(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getForce();
+        return _atoms[index.get()]->get_force();
     }
 
     /**
@@ -447,9 +450,11 @@ namespace molsys
      * @param index
      * @return const ShiftForce3D&
      */
-    const ShiftForce3D &Molecule::getAtomShiftForce(AtomIndex index) const
+    const ShiftForce3D &Molecule::getAtomShiftForce(
+        MolecularAtomIndex index
+    ) const
     {
-        return _atoms[index.get()]->getShiftForce();
+        return _atoms[index.get()]->get_shiftForce();
     }
 
     /**
@@ -458,31 +463,31 @@ namespace molsys
      * @param index
      * @return AtomNumber
      */
-    AtomNumber Molecule::getAtomicNumber(AtomIndex index) const
+    AtomNumber Molecule::getAtomicNumber(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getAtomicNumber();
+        return _atoms[index.get()]->get_atomicNumber();
     }
 
     /**
      * @brief returns the mass of the atom by index
      *
      * @param index
-     * @return const Mass&
+     * @return Mass
      */
-    const Mass &Molecule::getAtomMass(AtomIndex index) const
+    Mass Molecule::getAtomMass(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getMass();
+        return _atoms[index.get()]->get_mass();
     }
 
     /**
      * @brief returns the partial charge of the atom by index
      *
      * @param index
-     * @return const Charge&
+     * @return Charge
      */
-    const Charge &Molecule::getPartialCharge(AtomIndex index) const
+    Charge Molecule::getPartialCharge(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getPartialCharge();
+        return _atoms[index.get()]->get_partialCharge();
     }
 
     /**
@@ -491,9 +496,9 @@ namespace molsys
      * @param index
      * @return AtomType
      */
-    AtomType Molecule::getAtomType(AtomIndex index) const
+    AtomType Molecule::getAtomType(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getAtomType();
+        return _atoms[index.get()]->get_atomType();
     }
 
     /**
@@ -502,9 +507,9 @@ namespace molsys
      * @param index
      * @return VdwType
      */
-    VdwType Molecule::getInternalGlobalVDWType(AtomIndex index) const
+    VdwType Molecule::getInternalGlobalVDWType(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getInternalGlobalVDWType();
+        return _atoms[index.get()]->get_internalGlobalVDWType();
     }
 
     /**
@@ -513,9 +518,9 @@ namespace molsys
      * @param index
      * @return std::string
      */
-    std::string Molecule::getAtomName(AtomIndex index) const
+    std::string Molecule::getAtomName(MolecularAtomIndex index) const
     {
-        return _atoms[index.get()]->getName();
+        return _atoms[index.get()]->get_name();
     }
 
     /***************************
@@ -532,24 +537,6 @@ namespace molsys
     size_t Molecule::getNumberOfAtoms() const { return _atoms.size(); }
 
     /**
-     * @brief returns the number of degrees of freedom of the molecule
-     *
-     * @return size_t
-     */
-    size_t Molecule::getDegreesOfFreedom() const
-    {
-        return 3 * getNumberOfAtoms();
-    }
-
-    /**
-     * @brief returns the charge of the molecule
-     *
-     * @return int
-     */
-
-    int Molecule::getCharge() const { return _charge; }
-
-    /**
      * @brief returns the molecular mass of the molecule
      *
      * @return Mass
@@ -560,30 +547,9 @@ namespace molsys
             _atoms.begin(),
             _atoms.end(),
             Mass::zero(),
-            [](Mass sum, const auto &atom) { return sum + atom->getMass(); }
+            [](Mass sum, const auto &atom) { return sum + atom->get_mass(); }
         );
     }
-
-    /**
-     * @brief returns the name of the molecule
-     *
-     * @return std::string
-     */
-    std::string Molecule::getName() const { return _name; }
-
-    /**
-     * @brief returns the center of mass of the molecule
-     *
-     * @return const Pos3D &
-     */
-    const Pos3D &Molecule::getCenterOfMass() const { return _centerOfMass; }
-
-    /**
-     * @brief return the Hybrid zone of the molecule
-     *
-     * @return HybridZone
-     */
-    HybridZone Molecule::getHybridZone() const { return _hybridZone; }
 
     /**
      * @brief return the smoothing factor of the molecule for hybrid
@@ -599,148 +565,6 @@ namespace molsys
         throw std::runtime_error(
             "Smoothing factor is not set for this molecule."
         );
-    }
-
-    /**
-     * @brief returns the atom by index
-     *
-     * @param index
-     * @return Atom
-     */
-    Atom &Molecule::getAtom(AtomIndex index) { return *(_atoms[index.get()]); }
-
-    /**
-     * @brief returns the atoms of the molecule
-     *
-     * @return std::vector<Atom>
-     */
-    std::vector<std::shared_ptr<Atom>> &Molecule::getAtoms() { return _atoms; }
-
-    /**
-     * @brief returns the atoms of the molecule
-     *
-     * @return std::vector<Atom>
-     */
-    const std::vector<std::shared_ptr<Atom>> &Molecule::getAtoms() const
-    {
-        return _atoms;
-    }
-
-    /**
-     * @brief return if the molecule is forced to be in the CORE region for
-     * hybrid calculations
-     *
-     * @return true
-     * @return false
-     */
-    bool Molecule::isForcedCore() const { return _isForcedCore; }
-
-    /**
-     * @brief return if the molecule is forced to be in the LAYER region for
-     * hybrid calculations
-     *
-     * @return true
-     * @return false
-     */
-    bool Molecule::isForcedLayer() const { return _isForcedLayer; }
-
-    /**
-     * @brief return if the molecule is forced to be in the outer region for
-     * hybrid calculations
-     *
-     * @return true
-     * @return false
-     */
-    bool Molecule::isForcedOuter() const { return _isForcedOuter; }
-
-    /***************************
-     *                         *
-     * standard setter methods *
-     *                         *
-     ***************************/
-
-    /**
-     * @brief set the name of the molecule
-     *
-     * @param name
-     */
-    void Molecule::setName(std::string_view name) { _name = name; }
-
-    /**
-     * @brief set the moltype of the molecule
-     *
-     * @param moltype
-     */
-    void Molecule::setMoltype(MolType moltype) { _moltype = moltype; }
-
-    /**
-     * @brief set the charge of the molecule
-     *
-     * @param charge
-     */
-    void Molecule::setCharge(int charge) { _charge = charge; }
-
-    /**
-     * @brief set the center of mass of the molecule
-     *
-     * @param centerOfMass
-     */
-    void Molecule::setCenterOfMass(const Pos3D &centerOfMass)
-    {
-        _centerOfMass = centerOfMass;
-    }
-
-    /**
-     * @brief set the Hybrid zone of the molecule
-     *
-     * @param hybridZone
-     */
-    void Molecule::setHybridZone(HybridZone hybridZone)
-    {
-        _hybridZone = hybridZone;
-    }
-
-    /**
-     * @brief set the smoothing factor of the molecule for hybrid calculations
-     *
-     * @param factor
-     */
-    void Molecule::setSmoothingFactor(const Quantity &factor)
-    {
-        _smoothingFactor = factor;
-    }
-
-    /**
-     * @brief set if the molecule is forced to be in the CORE region for hybrid
-     * calculations
-     *
-     * @param isForcedCore
-     */
-    void Molecule::setForcedCore(bool isForcedCore)
-    {
-        _isForcedCore = isForcedCore;
-    }
-
-    /**
-     * @brief set if the molecule is forced to be in the LAYER region for hybrid
-     * calculations
-     *
-     * @param isForcedLayer
-     */
-    void Molecule::setForcedLayer(bool isForcedLayer)
-    {
-        _isForcedLayer = isForcedLayer;
-    }
-
-    /**
-     * @brief set if the molecule is forced to be in the outer region for hybrid
-     * calculations
-     *
-     * @param isForcedOuter
-     */
-    void Molecule::setForcedOuter(bool isForcedOuter)
-    {
-        _isForcedOuter = isForcedOuter;
     }
 
 }   // namespace molsys

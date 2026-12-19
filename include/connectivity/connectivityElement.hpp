@@ -46,12 +46,12 @@ namespace connectivity
     {
        private:
         std::vector<molsys::Molecule *> _molecules;
-        std::vector<AtomIndex>          _atomIndices;
+        std::vector<MolecularAtomIndex> _atomIndices;
 
        public:
         ConnectivityElement(
             const std::vector<molsys::Molecule *> &,
-            const std::vector<AtomIndex> &
+            const std::vector<MolecularAtomIndex> &
         );
 
         CONST_GETTER(_molecules);

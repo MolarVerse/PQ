@@ -28,12 +28,15 @@
 #include <filesystem>
 #include <fstream>
 #include <memory>
+#include <optional>
 #include <sstream>
 #include <string>
 
 #include "atom.hpp"
 #include "engineOutput.hpp"
 #include "enums/rstMetaData.hpp"
+#include "exceptions.hpp"
+#include "frame.hpp"
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "outputFileSettings.hpp"
@@ -42,6 +45,8 @@
 #include "simulationBox.hpp"
 #include "staticMatrix.hpp"
 #include "thermostat.hpp"
+#include "throwWithMessage.hpp"
+#include "trajOutput.hpp"
 #include "units/units.hpp"
 #include "vector3d.hpp"
 #include "version.hpp"
@@ -64,19 +69,19 @@ namespace
         {
             auto       atom = std::make_shared<molsys::Atom>();
             const auto x    = static_cast<double>(i) + 1.0;
-            atom->setName(i == 0 ? "O" : "H");
-            atom->setPosition(
+            atom->set_name(i == 0 ? "O" : "H");
+            atom->set_position(
                 {x * angstrom, 2.0 * x * angstrom, 3.0 * x * angstrom}
             );
-            atom->setVelocity(linalg::Vec3D{0.1 * x, 0.0, 0.0} * angstrom / s);
-            atom->setForce(
+            atom->set_velocity(linalg::Vec3D{0.1 * x, 0.0, 0.0} * angstrom / s);
+            atom->set_force(
                 linalg::Vec3D{0.0, -x, 0.0} * kcal_per_mol / angstrom
             );
-            molecule.addAtom(atom);
-            simulationBox.addAtom(atom);
+            molecule.add_atoms(atom);
+            simulationBox.add_atoms(atom);
         }
 
-        simulationBox.addMolecule(molecule);
+        simulationBox.add_molecules(molecule);
 
         return simulationBox;
     }
@@ -244,6 +249,89 @@ TEST(TestEngineOutputFrames, aseTrajReplacesTheXyzFiles)
 
     std::filesystem::remove(prefix + ".ase.traj");
     std::filesystem::remove(prefix + ".rst");
+}
+
+TEST(TestEngineOutputFrames, zarrReplacesTheXyzFiles)
+{
+    const std::string prefix = "engineOutputZarr";
+    const std::string store  = prefix + ".traj.zarr";
+
+    Settings settings;
+    settings.outputFiles.set_asyncOutputByUser(false);
+    settings.outputFiles.set_filePrefixByUser(prefix);
+    settings.outputFiles.set_overwriteOutputFilesByUser(true);
+    settings.outputFiles.set_trajFormatByUser(TrajectoryFormat::ZARR);
+    settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    settings.outputFiles.finalize(settings.generalSettings, true);
+
+    {
+        engine::EngineOutput output{
+            settings.outputFiles,
+            settings.referenceSettings,
+            settings.unitSettings
+        };
+
+        const auto                   simulationBox = makeSimulationBox();
+        const thermostat::Thermostat thermostat{};
+
+        physicalData::PhysicalData physicalData;
+        physicalData.set_qmEnergy(-1.5 * kcal_per_mol);
+
+        for (std::size_t step = 1; step <= 3; ++step)
+        {
+            output.writeFrame(
+                simulationBox,
+                thermostat,
+                step,
+                physicalData,
+                100 * fs
+            );
+        }
+
+        output.waitForFrames();
+        output.getTrajOutput().close();
+    }
+
+    const auto metadata =
+        readFile(store + "/particles/all/position/value/zarr.json");
+    EXPECT_NE(metadata.find(R"("shape": [3, 2, 3])"), std::string::npos)
+        << metadata;
+
+    for (const auto *suffix : {".xyz", ".vel", ".force", ".chrg"})
+    {
+        EXPECT_FALSE(std::filesystem::exists(prefix + suffix)) << suffix;
+    }
+
+    std::filesystem::remove_all(store);
+    std::filesystem::remove(prefix + ".rst");
+}
+
+TEST(TestEngineOutputFrames, zarrNeedsTheFrameTime)
+{
+    const std::string prefix = "engineOutputZarrNoTime";
+
+    Settings settings;
+    settings.outputFiles.set_filePrefixByUser(prefix);
+    settings.outputFiles.set_overwriteOutputFilesByUser(true);
+    settings.outputFiles.set_trajFormatByUser(TrajectoryFormat::ZARR);
+    settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    settings.outputFiles.finalize(settings.generalSettings, true);
+
+    {
+        out::TrajOutput trajOutput{settings.outputFiles, settings.unitSettings};
+        const out::Frame frame{makeSimulationBox()};
+
+        EXPECT_THROW_MSG(
+            trajOutput.writeFrame(frame, 1, false, std::nullopt),
+            exc::InternalException,
+            exc::InternalException(
+                "Final time must be provided for Zarr output"
+            )
+                .what()
+        );
+    }
+
+    std::filesystem::remove_all(prefix + ".traj.zarr");
 }
 
 TEST(TestEngineOutputFrames, asyncOutputFitsInHalfOfTheMemory)

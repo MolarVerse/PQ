@@ -98,7 +98,7 @@ namespace benchSetup
     inline molsys::Molecule makeMolecule(const MoleculeParams& params)
     {
         auto molecule = molsys::Molecule();
-        molecule.setMoltype(MolType{1});
+        molecule.set_moltype(MolType{1});
 
         for (std::size_t i = 0; i < params.nAtoms; ++i)
         {
@@ -112,26 +112,26 @@ namespace benchSetup
                 (0.4 * deviation) + (0.1 * deviation * deviation),
                 0.25 * deviation
             };
-            atom->setPosition(pos * angstrom);
+            atom->set_position(pos * angstrom);
             // at-rest start (stable for constraints)
-            atom->setPositionOld(pos * angstrom);
-            atom->setVelocity(
+            atom->set_positionOld(pos * angstrom);
+            atom->set_velocity(
                 linalg::Vec3D{0.01 * (deviation + 1.0), -0.015, 0.02} *
                 angstrom / s
             );
-            atom->setForce(
+            atom->set_force(
                 linalg::Vec3D{0.1, -0.2, 0.05} * kcal_per_mol / angstrom
             );
-            atom->setShiftForce(ShiftForce3D::zero());
-            atom->setMass(12.0 * g_per_mol);
-            atom->setAtomType(AtomType{i % 2});
-            atom->setInternalGlobalVDWType(VdwType{i % 2});
-            atom->setPartialCharge(
+            atom->set_shiftForce(ShiftForce3D::zero());
+            atom->set_mass(12.0 * g_per_mol);
+            atom->set_atomType(AtomType{i % 2});
+            atom->set_internalGlobalVDWType(VdwType{i % 2});
+            atom->set_partialCharge(
                 (i % 2 == 0) ? 0.4 * elementary_charge
                              : -0.4 * elementary_charge
             );
 
-            molecule.addAtom(atom);
+            molecule.add_atoms(atom);
         }
 
         return molecule;
@@ -190,10 +190,9 @@ namespace benchSetup
             );
 
             for (std::size_t i = 0; i < params.nAtomsPerMol; ++i)
-                box.addAtom(molecule.getAtoms()[i]
-                );   // share the atom pointers
+                box.add_atoms(molecule.get_atoms()[i]);
 
-            box.addMolecule(molecule);
+            box.add_molecules(molecule);
         }
 
         box.calculateTotalMass();
@@ -215,8 +214,8 @@ namespace benchSetup
         const auto factor = mstd::sqrt(
             tempRatio(temperature, simulationBox.calculateTemperature())
         );
-        for (auto& atom : simulationBox.getAtoms())
-            atom->setVelocity(atom->getVelocity() * factor);
+        for (auto& atom : simulationBox.get_atoms())
+            atom->set_velocity(atom->get_velocity() * factor);
     }
 }   // namespace benchSetup
 

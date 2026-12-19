@@ -89,6 +89,7 @@ namespace engine
         }
 
         getEngineOutput().waitForFrames();
+        getEngineOutput().getTrajOutput().close();
 
         timings::GlobalTimer::get().stopSimulationTimer();
 
@@ -287,7 +288,7 @@ namespace engine
 
             getEngineOutput().writeBoxFile(
                 effStep,
-                get_simulationBox().getBox()
+                *get_simulationBox().get_box()
             );
 
             // bias file is an instantaneous snapshot of the biasing variables

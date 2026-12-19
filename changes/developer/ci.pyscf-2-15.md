@@ -1,0 +1,1 @@
+- Raise the PySCF version of the integration tests in CI from 2.9.0 to 2.15.1 (#1565).

@@ -23,19 +23,23 @@
 #ifndef MOLSYS__MOLECULE_HPP
 #define MOLSYS__MOLECULE_HPP
 
+#include <algorithm>
 #include <cstddef>
 #include <memory>
+#include <mstd/utils/members.hpp>
 #include <string>
 #include <string_view>
 #include <vector>
 
-#include "atom.hpp"
 #include "strongTypes.hpp"
 #include "units/quantity.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
 {
+    class Atom;
+    class Box;
+
     /**
      * @enum HybridZone
      * @brief Defines the zones for hybrid type calculations
@@ -125,92 +129,98 @@ namespace molsys
          * standard adder methods for atom data *
          *****************************************/
 
-        void addAtom(const std::shared_ptr<Atom> &atom);
-        void addAtomPosition(AtomIndex index, const Pos3D &position);
-        void addAtomVelocity(AtomIndex index, const Vel3D &velocity);
-        void addAtomForce(AtomIndex index, const Force3D &force);
-        void addAtomShiftForce(AtomIndex index, const ShiftForce3D &shiftForce);
+        void addAtomPosition(MolecularAtomIndex index, const Pos3D &position);
+        void addAtomVelocity(MolecularAtomIndex index, const Vel3D &velocity);
+        void addAtomForce(MolecularAtomIndex index, const Force3D &force);
+        void addAtomShiftForce(
+            MolecularAtomIndex  index,
+            const ShiftForce3D &shiftForce
+        );
 
         /*****************************************
          * standard setter methods for atom data *
          ****************************************/
 
-        void setAtomPosition(AtomIndex index, const Pos3D &position);
-        void setAtomVelocity(AtomIndex index, const Vel3D &velocity);
-        void setAtomForce(AtomIndex index, const Force3D &force);
-        void setAtomShiftForce(AtomIndex index, const ShiftForce3D &shiftForce);
+        void setAtomPosition(MolecularAtomIndex index, const Pos3D &position);
+        void setAtomVelocity(MolecularAtomIndex index, const Vel3D &velocity);
+        void setAtomForce(MolecularAtomIndex index, const Force3D &force);
+        void setAtomShiftForce(
+            MolecularAtomIndex  index,
+            const ShiftForce3D &shiftForce
+        );
 
         /****************************************
          * standard getters for atom properties *
          *****************************************/
 
         [[nodiscard]]
-        const Pos3D &getAtomPosition(AtomIndex index) const;
+        const Pos3D &getAtomPosition(MolecularAtomIndex index) const;
 
         [[nodiscard]]
         std::vector<Pos3D> getAtomPositions() const;
 
         [[nodiscard]]
-        const Vel3D &getAtomVelocity(AtomIndex index) const;
+        const Vel3D &getAtomVelocity(MolecularAtomIndex index) const;
 
         [[nodiscard]]
-        const Force3D &getAtomForce(AtomIndex index) const;
+        const Force3D &getAtomForce(MolecularAtomIndex index) const;
 
         [[nodiscard]]
-        const ShiftForce3D &getAtomShiftForce(AtomIndex index) const;
+        const ShiftForce3D &getAtomShiftForce(MolecularAtomIndex index) const;
 
-        [[nodiscard]] AtomNumber    getAtomicNumber(AtomIndex index) const;
-        [[nodiscard]] const Mass   &getAtomMass(AtomIndex index) const;
-        [[nodiscard]] const Charge &getPartialCharge(AtomIndex index) const;
-        [[nodiscard]] AtomType      getAtomType(AtomIndex index) const;
-        [[nodiscard]] std::string   getAtomName(AtomIndex index) const;
         [[nodiscard]]
-        VdwType getInternalGlobalVDWType(AtomIndex index) const;
+        AtomNumber             getAtomicNumber(MolecularAtomIndex index) const;
+        [[nodiscard]] Mass     getAtomMass(MolecularAtomIndex index) const;
+        [[nodiscard]] Charge   getPartialCharge(MolecularAtomIndex index) const;
+        [[nodiscard]] AtomType getAtomType(MolecularAtomIndex index) const;
+        [[nodiscard]] std::string getAtomName(MolecularAtomIndex index) const;
+        [[nodiscard]]
+        VdwType getInternalGlobalVDWType(MolecularAtomIndex index) const;
 
-        /***************************
-         * standard getter methods *
-         ***************************/
+        [[nodiscard]] size_t getNumberOfAtoms() const;
 
-        [[nodiscard]] MolType getMoltype() const;
-        [[nodiscard]] size_t  getNumberOfAtoms() const;
-        [[nodiscard]] size_t  getDegreesOfFreedom() const;
+        ADDER(_atoms);
 
-        [[nodiscard]] int         getCharge() const;
-        [[nodiscard]] std::string getName() const;
+        CONST_GETTER_SETTER(_name);
+        CONST_GETTER_SETTER(_moltype);
+        CONST_GETTER_SETTER(_charge);
+        CONST_GETTER_SETTER(_centerOfMass);
+        CONST_GETTER_SETTER(_hybridZone);
+        CONST_GETTER_SETTER(_smoothingFactor);
+        CONST_GETTER(_isActive);
 
-        [[nodiscard]] const Pos3D &getCenterOfMass() const;
-        [[nodiscard]] HybridZone   getHybridZone() const;
-        [[nodiscard]] bool         isActive() const;
+        CONST_GETTER_SETTER(_isForcedCore);
+        CONST_GETTER_SETTER(_isForcedLayer);
+        CONST_GETTER_SETTER(_isForcedOuter);
 
-        [[nodiscard]] Atom &getAtom(AtomIndex index);
-        [[nodiscard]] std::vector<std::shared_ptr<Atom>>       &getAtoms();
-        [[nodiscard]] const std::vector<std::shared_ptr<Atom>> &getAtoms(
-        ) const;
-
-        [[nodiscard]] bool isForcedCore() const;
-        [[nodiscard]] bool isForcedLayer() const;
-        [[nodiscard]] bool isForcedOuter() const;
-
-        /***************************
-         * standard setter methods *
-         ***************************/
-
-        void setName(std::string_view name);
-        void setMoltype(MolType moltype);
-
-        void setCharge(int charge);
-        void setCenterOfMass(const Pos3D &centerOfMass);
-        void setHybridZone(HybridZone hybridZone);
-        void setSmoothingFactor(const Quantity &factor);
-
-        void setForcedCore(bool isForcedCore);
-        void setForcedLayer(bool isForcedLayer);
-        void setForcedOuter(bool isForcedOuter);
+        GETTER(_atoms);
+        GETTER_INDEX(_atoms, MolecularAtomIndex);
     };
 
-    inline MolType Molecule::getMoltype() const { return _moltype; }
+    /**
+     * @brief checks if all molecules in the vector are inactive
+     *
+     * @details defined in the header so that the force fields, which call it
+     * for every bond, angle and dihedral, can inline it
+     *
+     * @param molecules
+     * @return true if all molecules are inactive
+     * @return false otherwise
+     */
+    [[nodiscard]] inline bool allInactive(
+        const std::vector<Molecule *> &molecules
+    )
+    {
+        // nearly every molecule is active: answer from the first one, as the
+        // inline checks of the force fields did, before looping
+        if (molecules.front()->get_isActive())
+            return false;
 
-    inline bool Molecule::isActive() const { return _isActive; }
+        return std::ranges::all_of(
+            molecules,
+            [](const auto *molecule) { return !molecule->get_isActive(); }
+        );
+    }
 
 }   // namespace molsys
 

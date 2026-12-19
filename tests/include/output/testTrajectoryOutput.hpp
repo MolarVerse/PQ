@@ -72,37 +72,37 @@ inline void TestTrajectoryOutput::SetUp()
     const auto atom1 = std::make_shared<molsys::Atom>();
     const auto atom2 = std::make_shared<molsys::Atom>();
 
-    atom1->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    atom2->setPosition(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
-    atom1->setForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
-    atom2->setForce(linalg::Vec3D(2.0, 3.0, 4.0) * kcal_per_mol / angstrom);
-    atom1->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
-    atom2->setVelocity(linalg::Vec3D(3.0, 4.0, 5.0) * angstrom / s);
-    atom1->setName("H");
-    atom2->setName("O");
-    atom1->setPartialCharge(1.0 * elementary_charge);
-    atom2->setPartialCharge(-1.0 * elementary_charge);
-    molecule1.setMoltype(MolType{1});
-    molecule1.addAtom(atom1);
-    molecule1.addAtom(atom2);
+    atom1->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom2->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    atom1->set_force(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
+    atom2->set_force(linalg::Vec3D(2.0, 3.0, 4.0) * kcal_per_mol / angstrom);
+    atom1->set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
+    atom2->set_velocity(linalg::Vec3D(3.0, 4.0, 5.0) * angstrom / s);
+    atom1->set_name("H");
+    atom2->set_name("O");
+    atom1->set_partialCharge(1.0 * elementary_charge);
+    atom2->set_partialCharge(-1.0 * elementary_charge);
+    molecule1.set_moltype(MolType{1});
+    molecule1.add_atoms(atom1);
+    molecule1.add_atoms(atom2);
 
     auto molecule2 = molsys::Molecule();
 
     auto atom3 = std::make_shared<molsys::Atom>();
 
-    atom3->setPosition(Pos::zero() + 1 * angstrom);
-    atom3->setForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
-    atom3->setVelocity(Vel::zero() + 1 * angstrom / s);
-    atom3->setName("Ar");
-    atom3->setPartialCharge(0.0 * elementary_charge);
-    molecule2.setMoltype(MolType{2});
-    molecule2.addAtom(atom3);
+    atom3->set_position(Pos::zero() + 1 * angstrom);
+    atom3->set_force(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
+    atom3->set_velocity(Vel::zero() + 1 * angstrom / s);
+    atom3->set_name("Ar");
+    atom3->set_partialCharge(0.0 * elementary_charge);
+    molecule2.set_moltype(MolType{2});
+    molecule2.add_atoms(atom3);
 
-    _simulationBox->addMolecule(molecule1);
-    _simulationBox->addMolecule(molecule2);
-    _simulationBox->addAtom(atom1);
-    _simulationBox->addAtom(atom2);
-    _simulationBox->addAtom(atom3);
+    _simulationBox->add_molecules(molecule1);
+    _simulationBox->add_molecules(molecule2);
+    _simulationBox->add_atoms(atom1);
+    _simulationBox->add_atoms(atom2);
+    _simulationBox->add_atoms(atom3);
 }
 
 inline void TestTrajectoryOutput::TearDown()

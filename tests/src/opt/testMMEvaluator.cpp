@@ -58,19 +58,23 @@ namespace
 
         auto atom1 = std::make_shared<molsys::Atom>();
         auto atom2 = std::make_shared<molsys::Atom>();
-        atom1->setPosition(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
-        atom2->setPosition(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-        atom1->setForce(linalg::Vec3D(0.5, 0.0, 0.0) * kcal_per_mol / angstrom);
-        atom2->setForce(linalg::Vec3D(0.0, 0.5, 0.0) * kcal_per_mol / angstrom);
-        atom1->setMass(1.0 * g_per_mol);
-        atom2->setMass(1.0 * g_per_mol);
+        atom1->set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
+        atom2->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+        atom1->set_force(
+            linalg::Vec3D(0.5, 0.0, 0.0) * kcal_per_mol / angstrom
+        );
+        atom2->set_force(
+            linalg::Vec3D(0.0, 0.5, 0.0) * kcal_per_mol / angstrom
+        );
+        atom1->set_mass(1.0 * g_per_mol);
+        atom2->set_mass(1.0 * g_per_mol);
 
-        mol.addAtom(atom1);
-        mol.addAtom(atom2);
+        mol.add_atoms(atom1);
+        mol.add_atoms(atom2);
 
-        box.addMolecule(mol);
-        box.addAtom(atom1);
-        box.addAtom(atom2);
+        box.add_molecules(mol);
+        box.add_atoms(atom1);
+        box.add_atoms(atom2);
 
         eval.setCellList(cellList);
         Settings settings;
@@ -136,13 +140,13 @@ TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
     auto molecule = molsys::Molecule();
 
     auto atom = std::make_shared<molsys::Atom>();
-    atom->setPosition(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
-    atom->setForce(linalg::Vec3D(7.0, 7.0, 7.0) * kcal_per_mol / angstrom);
-    atom->setMass(1.0 * g_per_mol);
-    molecule.addAtom(atom);
+    atom->set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
+    atom->set_force(linalg::Vec3D(7.0, 7.0, 7.0) * kcal_per_mol / angstrom);
+    atom->set_mass(1.0 * g_per_mol);
+    molecule.add_atoms(atom);
 
-    box.addMolecule(molecule);
-    box.addAtom(atom);
+    box.add_molecules(molecule);
+    box.add_atoms(atom);
 
     Settings         settings2;
     opt::MMEvaluator eval2{settings2};
@@ -159,5 +163,5 @@ TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
 
     eval2.evaluate(physicalData, box, intraNonBonded);
 
-    EXPECT_EQ(box.getAtoms()[0]->getForce(), Force3D::zero());
+    EXPECT_EQ(box.get_atoms()[0]->get_force(), Force3D::zero());
 }

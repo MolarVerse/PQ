@@ -40,9 +40,9 @@ namespace cv
      */
     struct CVSpec
     {
-        CVLabel                label;
-        CVType                 type;
-        std::vector<AtomIndex> atomIndices;
+        CVLabel                      label;
+        CVType                       type;
+        std::vector<GlobalAtomIndex> atomIndices;
     };
 
     /**

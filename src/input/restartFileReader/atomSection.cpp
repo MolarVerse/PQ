@@ -60,7 +60,7 @@ namespace input::restartFile
                 const auto y = utilities::stringToFiniteDouble(lineElements[4]);
                 const auto z = utilities::stringToFiniteDouble(lineElements[5]);
 
-                atom->setPosition(linalg::Vec3D(x, y, z) * angstrom);
+                atom->set_position(linalg::Vec3D(x, y, z) * angstrom);
 
                 // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
                 if (lineElements.size() > 6)
@@ -72,7 +72,7 @@ namespace input::restartFile
                     const auto velZ =
                         utilities::stringToFiniteDouble(lineElements[8]);
 
-                    atom->setVelocity(
+                    atom->set_velocity(
                         linalg::Vec3D(velX, velY, velZ) * angstrom / s
                     );
                 }
@@ -89,7 +89,7 @@ namespace input::restartFile
                         utilities::stringToFiniteDouble(lineElements[11]) *
                         kcal_per_mol / angstrom;
 
-                    atom->setForce({forceX, forceY, forceZ});
+                    atom->set_force({forceX, forceY, forceZ});
                 }
 
                 if (lineElements.size() > 12)
@@ -101,7 +101,7 @@ namespace input::restartFile
                     const auto oldZ =
                         utilities::stringToFiniteDouble(lineElements[14]);
 
-                    atom->setPositionOld(
+                    atom->set_positionOld(
                         linalg::Vec3D(oldX, oldY, oldZ) * angstrom
                     );
                 }
@@ -115,7 +115,7 @@ namespace input::restartFile
                     const auto oldVz =
                         utilities::stringToFiniteDouble(lineElements[17]);
 
-                    atom->setVelocityOld(
+                    atom->set_velocityOld(
                         linalg::Vec3D(oldVx, oldVy, oldVz) * angstrom / s
                     );
                 }
@@ -132,7 +132,7 @@ namespace input::restartFile
                         utilities::stringToFiniteDouble(lineElements[20]) *
                         kcal_per_mol / angstrom;
 
-                    atom->setForceOld({oldFx, oldFy, oldFz});
+                    atom->set_forceOld({oldFx, oldFy, oldFz});
                 }
                 // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
             }
@@ -166,12 +166,12 @@ namespace input::restartFile
     {
         auto atom = std::make_shared<molsys::Atom>();
 
-        atom->setAtomTypeName(lineElements[0]);
+        atom->set_atomTypeName(lineElements[0]);
 
         setAtomPropertyVectors(lineElements, atom);
 
-        simulationBox.addAtom(atom);
-        molecule.addAtom(atom);
+        simulationBox.add_atoms(atom);
+        molecule.add_atoms(atom);
     }
 
     /**
@@ -190,17 +190,17 @@ namespace input::restartFile
         auto       atom     = std::make_shared<molsys::Atom>();
         const auto molecule = std::make_unique<molsys::Molecule>(MolType{0});
 
-        molecule->setName("QM");
+        molecule->set_name("QM");
 
-        atom->setAtomTypeName(lineElements[0]);
-        atom->setName(lineElements[0]);
+        atom->set_atomTypeName(lineElements[0]);
+        atom->set_name(lineElements[0]);
 
         setAtomPropertyVectors(lineElements, atom);
 
-        molecule->addAtom(atom);
+        molecule->add_atoms(atom);
 
-        simulationBox.addAtom(atom);
-        simulationBox.addMolecule(*molecule);
+        simulationBox.add_atoms(atom);
+        simulationBox.add_molecules(*molecule);
     }
 
     /**
@@ -260,10 +260,10 @@ namespace input::restartFile
         }
 
         auto molecule =
-            std::make_unique<molsys::Molecule>(moleculeType->getMoltype());
+            std::make_unique<molsys::Molecule>(moleculeType->get_moltype());
 
-        molecule->setName(moleculeType->getName());
-        molecule->setCharge(moleculeType->getCharge());
+        molecule->set_name(moleculeType->get_name());
+        molecule->set_charge(moleculeType->get_charge());
 
         size_t atomCounter = 0;
 
@@ -274,7 +274,7 @@ namespace input::restartFile
              *molecule type *
              ********************************************************************************/
 
-            if (molecule->getMoltype() != moltype)
+            if (molecule->get_moltype() != moltype)
             {
                 throw exc::RstFileException(
                     std::format(
@@ -311,7 +311,7 @@ namespace input::restartFile
             ++lineNumber;
         }
 
-        simulationBox.addMolecule(*molecule);
+        simulationBox.add_molecules(*molecule);
     }
 
     /**

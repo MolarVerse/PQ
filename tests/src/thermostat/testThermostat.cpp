@@ -61,28 +61,30 @@ TEST_F(TestThermostat, calculateTemperature)
         0.1 * fs
     );
 
-    const auto mol1 = _simulationBox->getMolecule(0);
+    const auto mol1 = _simulationBox->get_molecules(MoleculeIndex{0});
+    const auto idx1 = MolecularAtomIndex{0};
+    const auto idx2 = MolecularAtomIndex{1};
     const auto velocity_mol1_atom1 =
-        mol1.getAtomVelocity(AtomIndex{0}).numerical_value_in(angstrom / s);
+        mol1.getAtomVelocity(idx1).numerical_value_in(angstrom / s);
     const auto velocity_mol1_atom2 =
-        mol1.getAtomVelocity(AtomIndex{1}).numerical_value_in(angstrom / s);
+        mol1.getAtomVelocity(idx2).numerical_value_in(angstrom / s);
     const auto mass_mol1_atom1 =
-        mol1.getAtomMass(AtomIndex{0}).numerical_value_in(g_per_mol);
+        mol1.getAtomMass(idx1).numerical_value_in(g_per_mol);
     const auto mass_mol1_atom2 =
-        mol1.getAtomMass(AtomIndex{1}).numerical_value_in(g_per_mol);
+        mol1.getAtomMass(idx2).numerical_value_in(g_per_mol);
 
-    const auto mol2 = _simulationBox->getMolecule(1);
+    const auto mol2 = _simulationBox->get_molecules(MoleculeIndex{1});
     const auto velocity_mol2_atom1 =
-        mol2.getAtomVelocity(AtomIndex{0}).numerical_value_in(angstrom / s);
+        mol2.getAtomVelocity(idx1).numerical_value_in(angstrom / s);
     const auto mass_mol2_atom1 =
-        mol2.getAtomMass(AtomIndex{0}).numerical_value_in(g_per_mol);
+        mol2.getAtomMass(idx1).numerical_value_in(g_per_mol);
 
     const auto kineticEnergyAtomicVector =
         mass_mol1_atom1 * velocity_mol1_atom1 * velocity_mol1_atom1 +
         mass_mol1_atom2 * velocity_mol1_atom2 * velocity_mol1_atom2 +
         mass_mol2_atom1 * velocity_mol2_atom1 * velocity_mol2_atom1;
 
-    const auto nDOF = _simulationBox->getDegreesOfFreedom();
+    const auto nDOF = _simulationBox->get_degreesOfFreedom();
 
     EXPECT_EQ(
         _data->get_temperature().quantity_from_zero().numerical_value_in(K),
@@ -95,28 +97,31 @@ TEST_F(TestThermostat, applyThermostatBerendsen)
 {
     _thermostat = std::make_unique<thermostat::BerendsenThermostat>(100.0 * fs);
 
-    const auto mol1 = _simulationBox->getMolecule(0);
-    const auto velocity_mol1_atom1 =
-        mol1.getAtomVelocity(AtomIndex{0}).numerical_value_in(angstrom / s);
-    const auto velocity_mol1_atom2 =
-        mol1.getAtomVelocity(AtomIndex{1}).numerical_value_in(angstrom / s);
-    const auto mass_mol1_atom1 =
-        mol1.getAtomMass(AtomIndex{0}).numerical_value_in(g_per_mol);
-    const auto mass_mol1_atom2 =
-        mol1.getAtomMass(AtomIndex{1}).numerical_value_in(g_per_mol);
+    const auto mol1 = _simulationBox->get_molecules(MoleculeIndex{0});
 
-    const auto mol2 = _simulationBox->getMolecule(1);
+    const auto idx1 = MolecularAtomIndex{0};
+    const auto idx2 = MolecularAtomIndex{1};
+    const auto velocity_mol1_atom1 =
+        mol1.getAtomVelocity(idx1).numerical_value_in(angstrom / s);
+    const auto velocity_mol1_atom2 =
+        mol1.getAtomVelocity(idx2).numerical_value_in(angstrom / s);
+    const auto mass_mol1_atom1 =
+        mol1.getAtomMass(idx1).numerical_value_in(g_per_mol);
+    const auto mass_mol1_atom2 =
+        mol1.getAtomMass(idx2).numerical_value_in(g_per_mol);
+
+    const auto mol2 = _simulationBox->get_molecules(MoleculeIndex{1});
     const auto velocity_mol2_atom1 =
-        mol2.getAtomVelocity(AtomIndex{0}).numerical_value_in(angstrom / s);
+        mol2.getAtomVelocity(idx1).numerical_value_in(angstrom / s);
     const auto mass_mol2_atom1 =
-        mol2.getAtomMass(AtomIndex{0}).numerical_value_in(g_per_mol);
+        mol2.getAtomMass(idx1).numerical_value_in(g_per_mol);
 
     const auto kineticEnergyAtomicVector =
         mass_mol1_atom1 * velocity_mol1_atom1 * velocity_mol1_atom1 +
         mass_mol1_atom2 * velocity_mol1_atom2 * velocity_mol1_atom2 +
         mass_mol2_atom1 * velocity_mol2_atom1 * velocity_mol2_atom1;
 
-    const auto nDOF = _simulationBox->getDegreesOfFreedom();
+    const auto nDOF = _simulationBox->get_degreesOfFreedom();
 
     const auto oldTemperature = sum(kineticEnergyAtomicVector) *
                                 temperatureFactor / static_cast<double>(nDOF);
@@ -186,12 +191,12 @@ TEST_F(TestThermostat, velocityRescalingApplyDoesNotNaN)
             _data->get_temperature().quantity_from_zero().numerical_value_in(K)
         )
     );
-    for (const auto &atom : _simulationBox->getAtoms())
+    for (const auto &atom : _simulationBox->get_atoms())
     {
         for (size_t i = 0; i < 3; ++i)
         {
-            EXPECT_FALSE(isnan(atom->getVelocity()[i]));
-            EXPECT_FALSE(isinf(atom->getVelocity()[i]));
+            EXPECT_FALSE(isnan(atom->get_velocity()[i]));
+            EXPECT_FALSE(isinf(atom->get_velocity()[i]));
         }
     }
 }
@@ -200,8 +205,8 @@ TEST_F(TestThermostat, berendsenZeroTemperatureDoesNotNaN)
 {
     _thermostat = std::make_unique<thermostat::BerendsenThermostat>(100.0 * fs);
 
-    for (auto &atom : _simulationBox->getAtoms())
-        atom->setVelocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
+    for (auto &atom : _simulationBox->get_atoms())
+        atom->set_velocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
 
     _thermostat->applyThermostat(
         *_simulationBox,
@@ -215,17 +220,17 @@ TEST_F(TestThermostat, berendsenZeroTemperatureDoesNotNaN)
             _data->get_temperature().quantity_from_zero().numerical_value_in(K)
         )
     );
-    for (const auto &atom : _simulationBox->getAtoms())
+    for (const auto &atom : _simulationBox->get_atoms())
         for (size_t dimension = 0; dimension < 3; ++dimension)
-            EXPECT_TRUE(isfinite(atom->getVelocity()[dimension]));
+            EXPECT_TRUE(isfinite(atom->get_velocity()[dimension]));
 }
 
 TEST_F(TestThermostat, berendsenRejectsPositiveTargetFromZero)
 {
     _thermostat = std::make_unique<thermostat::BerendsenThermostat>(100.0 * fs);
 
-    for (auto &atom : _simulationBox->getAtoms())
-        atom->setVelocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
+    for (auto &atom : _simulationBox->get_atoms())
+        atom->set_velocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
 
     EXPECT_THROW_MSG(
         _thermostat->applyThermostat(
@@ -248,8 +253,8 @@ TEST_F(TestThermostat, velocityRescalingZeroTemperatureDoesNotNaN)
         generalSettings
     );
 
-    for (auto &atom : _simulationBox->getAtoms())
-        atom->setVelocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
+    for (auto &atom : _simulationBox->get_atoms())
+        atom->set_velocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
 
     _thermostat->applyThermostat(
         *_simulationBox,
@@ -263,9 +268,9 @@ TEST_F(TestThermostat, velocityRescalingZeroTemperatureDoesNotNaN)
             _data->get_temperature().quantity_from_zero().numerical_value_in(K)
         )
     );
-    for (const auto &atom : _simulationBox->getAtoms())
+    for (const auto &atom : _simulationBox->get_atoms())
         for (size_t dimension = 0; dimension < 3; ++dimension)
-            EXPECT_TRUE(isfinite(atom->getVelocity()[dimension]));
+            EXPECT_TRUE(isfinite(atom->get_velocity()[dimension]));
 }
 
 TEST_F(TestThermostat, velocityRescalingRejectsPositiveTargetFromZero)
@@ -276,8 +281,8 @@ TEST_F(TestThermostat, velocityRescalingRejectsPositiveTargetFromZero)
         generalSettings
     );
 
-    for (auto &atom : _simulationBox->getAtoms())
-        atom->setVelocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
+    for (auto &atom : _simulationBox->get_atoms())
+        atom->set_velocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
 
     EXPECT_THROW_MSG(
         _thermostat->applyThermostat(
@@ -296,11 +301,11 @@ namespace
 {
     bool velocitiesAreFinite(const molsys::SimulationBox &simulationBox)
     {
-        for (const auto &atom : simulationBox.getAtoms())
+        for (const auto &atom : simulationBox.get_atoms())
         {
             for (size_t axis = 0; axis < 3; ++axis)
             {
-                if (!isfinite(atom->getVelocity()[axis]))
+                if (!isfinite(atom->get_velocity()[axis]))
                 {
                     return false;
                 }
@@ -330,8 +335,8 @@ TEST_F(TestThermostat, berendsenNearZeroTemperatureStaysFinite)
 {
     _thermostat = std::make_unique<thermostat::BerendsenThermostat>(100.0 * fs);
 
-    for (auto &atom : _simulationBox->getAtoms())
-        atom->setVelocity(linalg::Vec3D{1e-12, 0.0, 0.0} * angstrom / s);
+    for (auto &atom : _simulationBox->get_atoms())
+        atom->set_velocity(linalg::Vec3D{1e-12, 0.0, 0.0} * angstrom / s);
 
     _thermostat->applyThermostat(
         *_simulationBox,
@@ -355,7 +360,7 @@ TEST_F(TestThermostat, velocityRescalingRejectsZeroDegreesOfFreedom)
         100.0 * fs,
         generalSettings
     );
-    _simulationBox->setDegreesOfFreedom(0);
+    _simulationBox->set_degreesOfFreedom(0);
 
     EXPECT_THROW_MSG(
         _thermostat->applyThermostat(
@@ -458,7 +463,7 @@ TEST_F(TestThermostat, noseHooverRejectsZeroDegreesOfFreedom)
 {
     const auto nhSettings = noseHooverSettings();
     auto       thermostat = noseHoover(nhSettings);
-    _simulationBox->setDegreesOfFreedom(0);
+    _simulationBox->set_degreesOfFreedom(0);
 
     EXPECT_THROW_MSG(
         thermostat.applyThermostat(
@@ -601,12 +606,12 @@ namespace
             auto molecule = molsys::Molecule();
             auto atom     = std::make_shared<molsys::Atom>();
 
-            atom->setMass(12.0 * g_per_mol);
-            atom->setVelocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
-            molecule.addAtom(atom);
+            atom->set_mass(12.0 * g_per_mol);
+            atom->set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
+            molecule.add_atoms(atom);
 
-            box->addMolecule(molecule);
-            box->addAtom(atom);
+            box->add_molecules(molecule);
+            box->add_atoms(atom);
         }
 
         box->calculateDegreesOfFreedom();
@@ -638,17 +643,17 @@ TEST_F(TestThermostat, langevinWithoutFrictionLeavesVelocitiesUnchanged)
         0.5 * fs
     );
 
-    const auto &atoms = _simulationBox->getAtoms();
+    const auto &atoms = _simulationBox->get_atoms();
     EXPECT_EQ(
-        atoms[0]->getVelocity(),
+        atoms[0]->get_velocity(),
         linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s
     );
     EXPECT_EQ(
-        atoms[1]->getVelocity(),
+        atoms[1]->get_velocity(),
         linalg::Vec3D(1.0, 2.0, 3.0) * angstrom / s
     );
     EXPECT_EQ(
-        atoms[2]->getVelocity(),
+        atoms[2]->get_velocity(),
         linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s
     );
 }
@@ -665,17 +670,17 @@ TEST_F(TestThermostat, langevinAtZeroTemperatureOnlyDampsVelocities)
         0.5 * fs
     );
 
-    for (const auto &atom : _simulationBox->getAtoms())
+    for (const auto &atom : _simulationBox->get_atoms())
     {
-        const Vel3D before = (atom == _simulationBox->getAtoms()[1])
+        const Vel3D before = (atom == _simulationBox->get_atoms()[1])
                                  ? linalg::Vec3D(1.0, 2.0, 3.0) * angstrom / s
                                  : linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s;
 
         // the damping shrinks every component towards zero, never flips it
         for (size_t axis = 0; axis < 3; ++axis)
         {
-            EXPECT_GT(atom->getVelocity()[axis], Vel::zero());
-            EXPECT_LT(atom->getVelocity()[axis], before[axis]);
+            EXPECT_GT(atom->get_velocity()[axis], Vel::zero());
+            EXPECT_LT(atom->get_velocity()[axis], before[axis]);
         }
     }
 }
@@ -697,7 +702,7 @@ TEST_F(TestThermostat, langevinSameSeedGivesSameVelocities)
             langevin.applyLangevin(*bath, target, 0.5 * fs);
         }
 
-        return bath->getAtoms()[0]->getVelocity();
+        return bath->get_atoms()[0]->get_velocity();
     };
 
     const auto first  = run();
@@ -780,9 +785,9 @@ TEST_F(TestThermostat, noseHooverAppliesFiniteForceAndStateUpdates)
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
 
     thermostat.applyThermostatOnForces(*_simulationBox, toTemperature(300.0));
-    for (const auto &atom : _simulationBox->getAtoms())
+    for (const auto &atom : _simulationBox->get_atoms())
         for (size_t axis = 0; axis < 3; ++axis)
-            EXPECT_TRUE(isfinite(atom->getForce()[axis]));
+            EXPECT_TRUE(isfinite(atom->get_force()[axis]));
 
     const auto chiBefore  = thermostat.getChi();
     const auto zetaBefore = thermostat.getZeta();
@@ -836,7 +841,7 @@ TEST_F(TestThermostat, berendsenScalesVelocitiesBySqrtOfTemperatureRatio)
     _data->calculateTemperature(*_simulationBox);
     const auto oldTemperature = _data->get_temperature();
     const auto oldVelocity =
-        _simulationBox->getAtoms()[1]->getVelocity().numerical_value_in(
+        _simulationBox->get_atoms()[1]->get_velocity().numerical_value_in(
             angstrom / s
         );
 
@@ -852,7 +857,7 @@ TEST_F(TestThermostat, berendsenScalesVelocitiesBySqrtOfTemperatureRatio)
                    oldTemperature.quantity_from_zero())
                       .numerical_value_in(one));
     const auto newVelocity =
-        _simulationBox->getAtoms()[1]->getVelocity().numerical_value_in(
+        _simulationBox->get_atoms()[1]->get_velocity().numerical_value_in(
             angstrom / s
         );
     for (size_t axis = 0; axis < 3; ++axis)
@@ -866,8 +871,8 @@ namespace
     )
     {
         std::vector<Vel3D> velocities;
-        for (const auto &atom : simulationBox.getAtoms())
-            velocities.push_back(atom->getVelocity());
+        for (const auto &atom : simulationBox.get_atoms())
+            velocities.push_back(atom->get_velocity());
         return velocities;
     }
 
@@ -877,7 +882,7 @@ namespace
     )
     {
         for (size_t i = 0; i < velocities.size(); ++i)
-            simulationBox.getAtoms()[i]->setVelocity(velocities[i]);
+            simulationBox.get_atoms()[i]->set_velocity(velocities[i]);
     }
 }   // namespace
 
@@ -892,7 +897,8 @@ TEST_F(TestThermostat, velocityRescalingLambdaStatistics)
     _data->calculateTemperature(*_simulationBox);
     const auto temperature = _data->get_temperature();
     const auto initial     = saveVelocities(*_simulationBox);
-    const auto dof = static_cast<double>(_simulationBox->getDegreesOfFreedom());
+    const auto dof =
+        static_cast<double>(_simulationBox->get_degreesOfFreedom());
 
     const auto tempRatio = 10.0;
     const auto timeRatio = 0.1 / 10.0;
@@ -922,7 +928,7 @@ TEST_F(TestThermostat, velocityRescalingLambdaStatistics)
         sum   += lambda;
         sumSq += lambda * lambda;
 
-        const auto scaled = _simulationBox->getAtoms()[1]->getVelocity();
+        const auto scaled = _simulationBox->get_atoms()[1]->get_velocity();
         for (size_t axis = 0; axis < 3; ++axis)
         {
             ASSERT_NEAR(
@@ -994,7 +1000,8 @@ TEST_F(TestThermostat, noseHooverMatchesReferenceStep)
     );
 
     const auto temperature = _data->get_temperature();
-    const auto dof = static_cast<double>(_simulationBox->getDegreesOfFreedom());
+    const auto dof =
+        static_cast<double>(_simulationBox->get_degreesOfFreedom());
     const auto timeStep = 0.1e-15;
     const auto freq2    = freq * freq;
     const auto kineticEnergy =
@@ -1069,30 +1076,31 @@ TEST_F(TestThermostat, noseHooverForceMatchesReference)
     noseHooverSettings.set_zetaByUser(zetas);
     auto thermostat = thermostat::NoseHooverThermostat(noseHooverSettings);
 
-    for (auto &atom : _simulationBox->getAtoms())
-        atom->setForce(Force3D::zero());
+    for (auto &atom : _simulationBox->get_atoms())
+        atom->set_force(Force3D::zero());
 
     thermostat.applyThermostatOnForces(
         *_simulationBox,
         toTemperature(targetTemp)
     );
 
-    const auto dof = static_cast<double>(_simulationBox->getDegreesOfFreedom());
+    const auto dof =
+        static_cast<double>(_simulationBox->get_degreesOfFreedom());
     const auto thermalEnergy =
         (1.0 * gas_constant).numerical_value_in(kcal_per_mol / K) * targetTemp *
         kcal_per_mol;
     const auto factor =
         (chis.at(0) * (freq * Hz) * (freq * Hz)) / (thermalEnergy * dof);
 
-    for (const auto &atom : _simulationBox->getAtoms())
+    for (const auto &atom : _simulationBox->get_atoms())
     {
         for (size_t axis = 0; axis < 3; ++axis)
         {
-            const auto momentum = atom->getMass() * atom->getVelocity()[axis];
+            const auto momentum = atom->get_mass() * atom->get_velocity()[axis];
             const auto expected = -factor * momentum;
 
             EXPECT_DOUBLE_EQ(
-                atom->getForce()[axis].numerical_value_in(
+                atom->get_force()[axis].numerical_value_in(
                     kcal_per_mol / angstrom
                 ),
                 expected.numerical_value_in(kcal_per_mol / angstrom)
@@ -1189,8 +1197,8 @@ TEST_F(TestThermostat, noseHooverMTKStaysFiniteFarFromTarget)
     auto thermostat = thermostat::NoseHooverMTKThermostat(noseHooverSettings);
 
     // about 180 K, far from the 1 K target
-    for (auto &atom : _simulationBox->getAtoms())
-        atom->setVelocity(linalg::Vec3D(0.01, 0.01, 0.01) * angstrom / fs);
+    for (auto &atom : _simulationBox->get_atoms())
+        atom->set_velocity(linalg::Vec3D(0.01, 0.01, 0.01) * angstrom / fs);
 
     const auto chiBefore  = thermostat.getChi();
     const auto zetaBefore = thermostat.getZeta();
@@ -1211,9 +1219,9 @@ TEST_F(TestThermostat, noseHooverMTKStaysFiniteFarFromTarget)
         );
     }
 
-    for (const auto &atom : _simulationBox->getAtoms())
+    for (const auto &atom : _simulationBox->get_atoms())
         for (size_t axis = 0; axis < 3; ++axis)
-            EXPECT_TRUE(isfinite(atom->getVelocity()[axis]));
+            EXPECT_TRUE(isfinite(atom->get_velocity()[axis]));
 
     EXPECT_TRUE(
         std::isfinite(
@@ -1246,7 +1254,7 @@ TEST_F(TestThermostat, noseHooverMTKHalfStepMatchesReference)
     _data->calculateTemperature(*_simulationBox);
     const auto startTemp =
         _data->get_temperature().quantity_from_zero().numerical_value_in(K);
-    const auto velocity = _simulationBox->getAtoms()[0]->getVelocity();
+    const auto velocity = _simulationBox->get_atoms()[0]->get_velocity();
 
     thermostat.applyThermostatHalfStep(
         *_simulationBox,
@@ -1255,7 +1263,8 @@ TEST_F(TestThermostat, noseHooverMTKHalfStepMatchesReference)
         timeStep * fs
     );
 
-    const auto dof = static_cast<double>(_simulationBox->getDegreesOfFreedom());
+    const auto dof =
+        static_cast<double>(_simulationBox->get_degreesOfFreedom());
     const auto gasConstant =
         (1.0 * gas_constant).numerical_value_in(kcal_per_mol / K);
     const auto thermalEnergy = gasConstant * targetTemp;
@@ -1293,7 +1302,7 @@ TEST_F(TestThermostat, noseHooverMTKHalfStepMatchesReference)
     );
 
     using VelocityUnit      = std::remove_cvref_t<decltype(velocity[0])>;
-    const auto &newVelocity = _simulationBox->getAtoms()[0]->getVelocity();
+    const auto &newVelocity = _simulationBox->get_atoms()[0]->get_velocity();
     for (size_t axis = 0; axis < 3; ++axis)
     {
         const auto expected =
@@ -1313,14 +1322,14 @@ TEST_F(TestThermostat, noseHooverMTKLeavesForcesUnchanged)
     auto thermostat = thermostat::NoseHooverMTKThermostat(noseHooverSettings);
 
     auto forcesBefore = std::vector<Force3D>();
-    for (const auto &atom : _simulationBox->getAtoms())
-        forcesBefore.push_back(atom->getForce());
+    for (const auto &atom : _simulationBox->get_atoms())
+        forcesBefore.push_back(atom->get_force());
 
     thermostat.applyThermostatOnForces(*_simulationBox, toTemperature(250.0));
 
-    const auto &atoms = _simulationBox->getAtoms();
+    const auto &atoms = _simulationBox->get_atoms();
     for (size_t i = 0; i < atoms.size(); ++i)
-        EXPECT_EQ(atoms[i]->getForce(), forcesBefore[i]);
+        EXPECT_EQ(atoms[i]->get_force(), forcesBefore[i]);
 }
 
 /* ---------- NoseHooverChainThermostat ---------- */
@@ -1402,7 +1411,8 @@ TEST_F(TestThermostat, noseHooverChainStoresChainEnergies)
     probe
         .storeChainEnergies(*_simulationBox, *_data, toTemperature(targetTemp));
 
-    const auto dof = static_cast<double>(_simulationBox->getDegreesOfFreedom());
+    const auto dof =
+        static_cast<double>(_simulationBox->get_degreesOfFreedom());
     const auto thermalEnergy =
         (1.0 * gas_constant).numerical_value_in(kcal_per_mol / K) * targetTemp;
     const auto freqSquared = freq * freq;

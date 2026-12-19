@@ -61,7 +61,7 @@ int main()
 
     auto intraNonBondedType = intraNonBonded::IntraNonBondedContainer(
         MolType{0},
-        {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+        {{{.atomIndex = MolecularAtomIndex{1}, .isScaled14 = true}}}
     );
     auto intraNonBondedMap =
         intraNonBonded::IntraNonBondedMap(&molecule, &intraNonBondedType);
@@ -85,7 +85,7 @@ int main()
     {
         const auto [coulombEnergy, nonCoulombEnergy] =
             intraNonBondedMap.calculateSingleInteraction(
-                AtomIndex{0},
+                MolecularAtomIndex{0},
                 partner,
                 box,
                 &coulombPotential,

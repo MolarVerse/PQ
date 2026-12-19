@@ -56,14 +56,14 @@ namespace QM
 
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            const auto pos = atom->getPosition().numerical_value_in(bohr);
+            const auto pos = atom.get_position().numerical_value_in(bohr);
 
             coordsFile << std::format(
                 "   {:16.12f}   {:16.12f}   {:16.12f}   {}\n",
                 pos[0],
                 pos[1],
                 pos[2],
-                atom->getName()
+                atom.get_name()
             );
         }
 
@@ -93,20 +93,20 @@ namespace QM
 
         for (const auto &mol : simulationBox.getInactiveMolecules())
         {
-            const auto zone = mol.getHybridZone();
+            const auto zone = mol.get_hybridZone();
 
             if (zone == SMOOTHING || zone == POINT_CHARGE)
             {
-                for (const auto &atom : mol.getAtoms())
+                for (const auto &atom : mol.get_atoms())
                 {
                     const auto pos =
-                        atom->getPosition().numerical_value_in(bohr);
+                        atom->get_position().numerical_value_in(bohr);
                     pcFile << std::format(
                         "{:16.12f}\t{:16.12f}\t{:16.12f}\t{:16.12f}\n",
                         pos[0],
                         pos[1],
                         pos[2],
-                        atom->getPartialCharge().numerical_value_in(
+                        atom->get_partialCharge().numerical_value_in(
                             elementary_charge
                         )
                     );

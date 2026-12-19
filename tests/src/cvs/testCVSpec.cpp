@@ -139,7 +139,7 @@ TEST(TestCVSpecManager, addAndGet)
         cv::CVSpec{
             .label       = CVLabel("bond"),
             .type        = CVType::Distance,
-            .atomIndices = {AtomIndex{0}, AtomIndex{3}}
+            .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{3}}
         }
     );
 
@@ -149,8 +149,8 @@ TEST(TestCVSpecManager, addAndGet)
     EXPECT_EQ(spec->label, CVLabel("bond"));
     EXPECT_EQ(spec->type, CVType::Distance);
     ASSERT_EQ(spec->atomIndices.size(), 2);
-    EXPECT_EQ(spec->atomIndices[0], AtomIndex{0});
-    EXPECT_EQ(spec->atomIndices[1], AtomIndex{3});
+    EXPECT_EQ(spec->atomIndices[0], GlobalAtomIndex{0});
+    EXPECT_EQ(spec->atomIndices[1], GlobalAtomIndex{3});
 }
 
 /**
@@ -164,18 +164,22 @@ TEST(TestCVSpecManager, severalSpecs)
     manager.addCVSpec(
         {.label       = CVLabel("a"),
          .type        = CVType::Distance,
-         .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
     );
     manager.addCVSpec(
-        {.label       = CVLabel("b"),
-         .type        = CVType::Angle,
-         .atomIndices = {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}}}
+        {.label = CVLabel("b"),
+         .type  = CVType::Angle,
+         .atomIndices =
+             {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}}}
     );
     manager.addCVSpec(
         {.label = CVLabel("A"),
          .type  = CVType::Dihedral,
          .atomIndices =
-             {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}}}
+             {GlobalAtomIndex{0},
+              GlobalAtomIndex{1},
+              GlobalAtomIndex{2},
+              GlobalAtomIndex{3}}}
     );
 
     EXPECT_EQ(manager.getCVSpec(CVLabel("a"))->type, CVType::Distance);
@@ -195,12 +199,13 @@ TEST(TestCVSpecManager, addReplacesTheSpecOfTheSameLabel)
     manager.addCVSpec(
         {.label       = CVLabel("x"),
          .type        = CVType::Distance,
-         .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
     );
     manager.addCVSpec(
-        {.label       = CVLabel("x"),
-         .type        = CVType::Angle,
-         .atomIndices = {AtomIndex{4}, AtomIndex{5}, AtomIndex{6}}}
+        {.label = CVLabel("x"),
+         .type  = CVType::Angle,
+         .atomIndices =
+             {GlobalAtomIndex{4}, GlobalAtomIndex{5}, GlobalAtomIndex{6}}}
     );
 
     const auto spec = manager.getCVSpec(CVLabel("x"));
@@ -248,13 +253,14 @@ TEST(TestCVSpecManager, specsKeepTheirOrder)
         manager.addCVSpec(
             {.label       = CVLabel{label},
              .type        = CVType::Distance,
-             .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+             .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
         );
     }
     manager.addCVSpec(
-        {.label       = CVLabel{"a"},
-         .type        = CVType::Angle,
-         .atomIndices = {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}}
+        {.label = CVLabel{"a"},
+         .type  = CVType::Angle,
+         .atomIndices =
+             {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}}
     );
 
     const auto &specs = manager.get_specs();

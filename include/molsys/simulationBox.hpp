@@ -93,7 +93,7 @@ namespace molsys
 
         // cumulative number of atoms per molecule (0, n0, n0 + n1, ...), only
         // filled between buildAtomIndexLookup() and clearAtomIndexLookup()
-        std::vector<size_t> _atomIndexOffsets;
+        std::vector<GlobalAtomIndex> _atomIndexOffsets;
 
         std::vector<ExtVdwType> _externalGlobalVdwTypes;
         std::unordered_map<ExtVdwType, VdwType>
@@ -102,8 +102,7 @@ namespace molsys
        public:
         SimulationBox();
 
-        void                                         copy(const SimulationBox&);
-        [[nodiscard]] std::shared_ptr<SimulationBox> clone() const;
+        void copy(const SimulationBox&);
 
         void checkCoulRadiusCutoff(
             const ExceptionType&,
@@ -165,8 +164,8 @@ namespace molsys
             const std::string& moleculeType
         ) const;
         [[nodiscard]]
-        std::pair<Molecule*, AtomIndex> findMoleculeByGlobalAtomIndex(
-            size_t atomIndex
+        std::pair<Molecule*, MolecularAtomIndex> findMoleculeByGlobalAtomIndex(
+            GlobalAtomIndex atomIndex
         );
         void buildAtomIndexLookup();
         void clearAtomIndexLookup();
@@ -184,61 +183,16 @@ namespace molsys
         void deFlattenForces(const std::vector<Force>& forces);
 #endif
 
-        /************************
-         * QMMM related methods *
-         ************************/
+        [[nodiscard]] size_t getNumberOfMolecules() const;
+        [[nodiscard]] size_t getNumberOfAtoms() const;
+        [[nodiscard]] size_t getNumberOfActiveAtoms() const;
 
         void setupForcedCoreMolecules(const std::vector<int>& moleculeIndices);
         void setupForcedLayerMolecules(const std::vector<int>& moleculeIndices);
         void setupForcedOuterMolecules(const std::vector<int>& moleculeIndices);
 
-        /************************
-         * standard add methods *
-         ************************/
-
-        void addAtom(const std::shared_ptr<Atom>& atom);
-        void addMolecule(const Molecule& molecule);
-        void addMoleculeType(const MoleculeType& molecule);
-
-        /***************************
-         * standard getter methods *
-         ***************************/
-
-        [[nodiscard]] std::optional<MolType> getWaterType() const;
-        [[nodiscard]] std::optional<MolType> getAmmoniaType() const;
-        [[nodiscard]] size_t                 getNumberOfMolecules() const;
-        [[nodiscard]] size_t                 getDegreesOfFreedom() const;
-        [[nodiscard]] size_t                 getNumberOfAtoms() const;
-        [[nodiscard]] size_t                 getNumberOfActiveAtoms() const;
-        [[nodiscard]] const Mass&            getTotalMass() const;
-        [[nodiscard]] const Charge&          getTotalCharge() const;
-        [[nodiscard]] const Density&         getDensity() const;
-        [[nodiscard]] const Pos3D&           getCenterOfMass() const;
-        [[nodiscard]] std::vector<size_t>    getInnerRegionCenterAtomIndices();
-
-        [[nodiscard]] Atom&     getAtom(size_t index);
-        [[nodiscard]] Molecule& getMolecule(size_t index);
-
         [[nodiscard]] std::vector<Force> getAtomicScalarForces() const;
         [[nodiscard]] std::vector<Force> getAtomicScalarForcesOld() const;
-
-        [[nodiscard]] std::vector<std::shared_ptr<Atom>>&       getAtoms();
-        [[nodiscard]] const std::vector<std::shared_ptr<Atom>>& getAtoms(
-        ) const;
-        [[nodiscard]] std::vector<Molecule>&       getMolecules();
-        [[nodiscard]] const std::vector<Molecule>& getMolecules() const;
-
-        [[nodiscard]]
-        std::vector<ExtVdwType>& getExternalGlobalVdwTypes();
-        [[nodiscard]]
-        std::unordered_map<
-            ExtVdwType,
-            VdwType>& getExternalToInternalGlobalVDWTypes();
-
-        [[nodiscard]] Box&                 getBox();
-        [[nodiscard]] Box&                 getBox() const;
-        [[nodiscard]] std::shared_ptr<Box> getBoxPtr();
-        [[nodiscard]] std::shared_ptr<Box> getBoxPtr() const;
 
         [[nodiscard]] std::vector<Pos3D>      getPositions() const;
         [[nodiscard]] std::vector<Vel3D>      getVelocities() const;
@@ -248,25 +202,8 @@ namespace molsys
         [[nodiscard]]
         std::vector<double> getFlattenedActiveAtomPositionsInAngstrom() const;
 
-        [[nodiscard]] bool wasBoxSetViaStartFile() const;
-
-        /***************************
-         * standard setter methods *
-         ***************************/
-
-        void setWaterType(MolType waterType);
-        void setAmmoniaType(MolType ammoniaType);
-        void setTotalMass(const Mass& totalMass);
-        void setTotalCharge(const Charge& totalCharge);
-        void setDensity(const Density& density);
-        void setDegreesOfFreedom(size_t degreesOfFreedom);
-
         template <typename T>
         void setBox(const T& box, bool boxSetViaStartFile);
-
-        /**********************************************
-         * Forwards the box methods to the box object *
-         **********************************************/
 
         void applyPBC(Pos3D& position) const;
         void scaleBox(const QuantityTensor3D& scalingTensor);
@@ -277,8 +214,29 @@ namespace molsys
         [[nodiscard]] const Pos3D&   getBoxDimensions() const;
         [[nodiscard]] const Angle3D& getBoxAngles() const;
 
+        ADDER(_atoms);
+        ADDER(_molecules);
+        ADDER(_moleculeTypes);
+
+        CONST_GETTER_SETTER(_waterType);
+        CONST_GETTER_SETTER(_ammoniaType);
+        CONST_GETTER_SETTER(_degreesOfFreedom);
+        CONST_GETTER_SETTER(_totalMass);
+        CONST_GETTER_SETTER(_totalCharge);
+        CONST_GETTER_SETTER(_density);
+        CONST_GETTER(_centerOfMass);
+        CONST_GETTER(_externalGlobalVdwTypes);
+        CONST_GETTER(_externalToInternalGlobalVDWTypes);
+        CONST_GETTER(_boxSetViaStartFile);
+
+        GETTER(_atoms);
+        GETTER(_molecules);
+        GETTER(_box);
         GETTER(_moleculeTypes);
-        GETTER_INDEX(_moleculeTypes, AtomIndex);
+
+        GETTER_INDEX_FROM_PTR(_atoms, GlobalAtomIndex);
+        GETTER_INDEX(_molecules, MoleculeIndex);
+        GETTER_INDEX(_moleculeTypes, MolTypeIndex);
     };
 
 }   // namespace molsys

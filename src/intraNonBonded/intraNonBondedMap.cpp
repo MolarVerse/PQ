@@ -70,13 +70,15 @@ namespace intraNonBonded
 
         const auto &partners = _intraNonBondedContainer->getPartners();
 
-        for (size_t atomIndex1 = 0; atomIndex1 < partners.size(); ++atomIndex1)
+        for (MolecularAtomIndex atomIndex1{0};
+             atomIndex1.get() < partners.size();
+             ++atomIndex1)
         {
-            for (const auto &partner : partners[atomIndex1])
+            for (const auto &partner : partners[atomIndex1.get()])
             {
                 const auto [coulombEnergyTemp, nonCoulombEnergyTemp] =
                     calculateSingleInteraction(
-                        AtomIndex{atomIndex1},
+                        atomIndex1,
                         partner,
                         box,
                         coulombPotential,
@@ -110,7 +112,7 @@ namespace intraNonBonded
      */
     std::pair<EnergyPerMol, EnergyPerMol> IntraNonBondedMap::
         calculateSingleInteraction(
-            AtomIndex                    atomIdx1,
+            MolecularAtomIndex           atomIdx1,
             const IntraNonBondedPartner &partner,
             const Pos3D                 &box,
             const pot::CoulombPotential *coulPot,
@@ -118,7 +120,7 @@ namespace intraNonBonded
             const PotentialSettings     &potentialSettings
         ) const
     {
-        if (!_molecule->isActive())
+        if (!_molecule->get_isActive())
             return {EnergyPerMol::zero(), EnergyPerMol::zero()};
 
         auto coulombEnergy    = EnergyPerMol::zero();
@@ -162,7 +164,7 @@ namespace intraNonBonded
             const auto globalVdwType2 =
                 _molecule->getInternalGlobalVDWType(atomIdx2);
 
-            const auto moltype = _molecule->getMoltype();
+            const auto moltype = _molecule->get_moltype();
 
             const std::tuple combinedIdx{
                 moltype,

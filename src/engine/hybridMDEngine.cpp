@@ -42,11 +42,11 @@ namespace engine
      */
     void HybridMDEngine::_combineInnerOuterForces()
     {
-        for (auto& atom : get_simulationBox().getAtoms())
+        for (auto& atom : get_simulationBox().get_atoms())
         {
-            const auto innerForce = atom->getForceInner();
-            const auto outerForce = atom->getForceOuter();
-            atom->setForce(innerForce + outerForce);
+            const auto innerForce = atom->get_forceInner();
+            const auto outerForce = atom->get_forceOuter();
+            atom->set_force(innerForce + outerForce);
         }
     }
 
@@ -65,8 +65,8 @@ namespace engine
     {
         for (auto& atom : atoms)
         {
-            const auto force = atom->getForce();
-            atom->addForceInner(force);
+            const auto force = atom->get_force();
+            atom->add_forceInner(force);
         }
 
         get_simulationBox().resetForces();
@@ -93,8 +93,8 @@ namespace engine
     {
         for (auto& atom : atoms)
         {
-            const auto force = atom->getForce();
-            atom->addForceInner(force * globalSmF);
+            const auto force = atom->get_force();
+            atom->add_forceInner(force * globalSmF);
         }
 
         get_simulationBox().resetForces();
@@ -115,8 +115,8 @@ namespace engine
     {
         for (auto& atom : atoms)
         {
-            const auto force = atom->getForce();
-            atom->addForceOuter(force);
+            const auto force = atom->get_force();
+            atom->add_forceOuter(force);
         }
 
         get_simulationBox().resetForces();
@@ -143,8 +143,8 @@ namespace engine
     {
         for (auto& atom : atoms)
         {
-            const auto force = atom->getForce();
-            atom->addForceOuter(force * globalSmF);
+            const auto force = atom->get_force();
+            atom->add_forceOuter(force * globalSmF);
         }
 
         get_simulationBox().resetForces();
@@ -168,7 +168,7 @@ namespace engine
              ))
         {
             const auto smF = mol.getSmoothingFactor().numerical_value_in(one);
-            for (auto& atom : mol.getAtoms()) atom->scaleForce(smF);
+            for (auto& atom : mol.get_atoms()) atom->scaleForce(smF);
         }
     }
 
@@ -190,7 +190,7 @@ namespace engine
              ))
         {
             const auto smF = mol.getSmoothingFactor().numerical_value_in(one);
-            for (auto& atom : mol.getAtoms()) atom->scaleForce(1 - smF);
+            for (auto& atom : mol.get_atoms()) atom->scaleForce(1 - smF);
         }
     }
 

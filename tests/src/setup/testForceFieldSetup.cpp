@@ -47,31 +47,33 @@ TEST_F(TestSetup, forceFieldSetupSetupBonds)
     auto molecule1 = molsys::Molecule();
     auto molecule2 = molsys::Molecule();
 
-    _engine->get_simulationBox().addMolecule(molecule1);
-    _engine->get_simulationBox().addMolecule(molecule2);
+    _engine->get_simulationBox().add_molecules(molecule1);
+    _engine->get_simulationBox().add_molecules(molecule2);
 
-    auto *molecule1Ptr = &_engine->get_simulationBox().getMolecule(0);
-    auto *molecule2Ptr = &_engine->get_simulationBox().getMolecule(1);
+    auto *molecule1Ptr =
+        &_engine->get_simulationBox().get_molecules(MoleculeIndex{0});
+    auto *molecule2Ptr =
+        &_engine->get_simulationBox().get_molecules(MoleculeIndex{1});
 
     auto bond1 = ff::BondForceField(
         molecule1Ptr,
         molecule2Ptr,
-        AtomIndex{0},
-        AtomIndex{1},
+        MolecularAtomIndex{0},
+        MolecularAtomIndex{1},
         BondId{0}
     );
     auto bond2 = ff::BondForceField(
         molecule1Ptr,
         molecule1Ptr,
-        AtomIndex{0},
-        AtomIndex{1},
+        MolecularAtomIndex{0},
+        MolecularAtomIndex{1},
         BondId{1}
     );
     auto bond3 = ff::BondForceField(
         molecule1Ptr,
         molecule2Ptr,
-        AtomIndex{0},
-        AtomIndex{1},
+        MolecularAtomIndex{0},
+        MolecularAtomIndex{1},
         BondId{0}
     );
 
@@ -135,25 +137,27 @@ TEST_F(TestSetup, forceFieldSetupSetupAngles)
     auto molecule1 = molsys::Molecule();
     auto molecule2 = molsys::Molecule();
 
-    _engine->get_simulationBox().addMolecule(molecule1);
-    _engine->get_simulationBox().addMolecule(molecule2);
+    _engine->get_simulationBox().add_molecules(molecule1);
+    _engine->get_simulationBox().add_molecules(molecule2);
 
-    auto *molecule1Ptr = &_engine->get_simulationBox().getMolecule(0);
-    auto *molecule2Ptr = &_engine->get_simulationBox().getMolecule(1);
+    auto *molecule1Ptr =
+        &_engine->get_simulationBox().get_molecules(MoleculeIndex{0});
+    auto *molecule2Ptr =
+        &_engine->get_simulationBox().get_molecules(MoleculeIndex{1});
 
     auto angle1 = ff::AngleForceField(
         {molecule1Ptr, molecule2Ptr, molecule2Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}},
+        {MolecularAtomIndex{0}, MolecularAtomIndex{1}, MolecularAtomIndex{2}},
         AngleId{0}
     );
     auto angle2 = ff::AngleForceField(
         {molecule1Ptr, molecule1Ptr, molecule2Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}},
+        {MolecularAtomIndex{0}, MolecularAtomIndex{1}, MolecularAtomIndex{2}},
         AngleId{1}
     );
     auto angle3 = ff::AngleForceField(
         {molecule1Ptr, molecule2Ptr, molecule2Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}},
+        {MolecularAtomIndex{0}, MolecularAtomIndex{1}, MolecularAtomIndex{2}},
         AngleId{0}
     );
 
@@ -217,25 +221,36 @@ TEST_F(TestSetup, forceFieldSetupSetupDihedrals)
     auto molecule1 = molsys::Molecule();
     auto molecule2 = molsys::Molecule();
 
-    _engine->get_simulationBox().addMolecule(molecule1);
-    _engine->get_simulationBox().addMolecule(molecule2);
+    _engine->get_simulationBox().add_molecules(molecule1);
+    _engine->get_simulationBox().add_molecules(molecule2);
 
-    auto *molecule1Ptr = &_engine->get_simulationBox().getMolecule(0);
-    auto *molecule2Ptr = &_engine->get_simulationBox().getMolecule(1);
+    auto *molecule1Ptr =
+        &_engine->get_simulationBox().get_molecules(MoleculeIndex{0});
+    auto *molecule2Ptr =
+        &_engine->get_simulationBox().get_molecules(MoleculeIndex{1});
 
     auto dihedral1 = ff::DihedralForceField(
         {molecule1Ptr, molecule2Ptr, molecule2Ptr, molecule2Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         DihedralId{0}
     );
     auto dihedral2 = ff::DihedralForceField(
         {molecule1Ptr, molecule1Ptr, molecule2Ptr, molecule2Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         DihedralId{1}
     );
     auto dihedral3 = ff::DihedralForceField(
         {molecule1Ptr, molecule2Ptr, molecule2Ptr, molecule2Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         DihedralId{0}
     );
 
@@ -295,25 +310,36 @@ TEST_F(TestSetup, forceFieldSetupSetupImproperDihedrals)
     auto molecule1 = molsys::Molecule();
     auto molecule2 = molsys::Molecule();
 
-    _engine->get_simulationBox().addMolecule(molecule1);
-    _engine->get_simulationBox().addMolecule(molecule2);
+    _engine->get_simulationBox().add_molecules(molecule1);
+    _engine->get_simulationBox().add_molecules(molecule2);
 
-    auto *molecule1Ptr = &_engine->get_simulationBox().getMolecule(0);
-    auto *molecule2Ptr = &_engine->get_simulationBox().getMolecule(1);
+    auto *molecule1Ptr =
+        &_engine->get_simulationBox().get_molecules(MoleculeIndex{0});
+    auto *molecule2Ptr =
+        &_engine->get_simulationBox().get_molecules(MoleculeIndex{1});
 
     auto dihedral1 = ff::DihedralForceField(
         {molecule1Ptr, molecule2Ptr, molecule2Ptr, molecule2Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         DihedralId{0}
     );
     auto dihedral2 = ff::DihedralForceField(
         {molecule1Ptr, molecule1Ptr, molecule2Ptr, molecule2Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         DihedralId{1}
     );
     auto dihedral3 = ff::DihedralForceField(
         {molecule1Ptr, molecule2Ptr, molecule2Ptr, molecule2Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         DihedralId{0}
     );
 
@@ -384,29 +410,36 @@ TEST_F(TestSetup, forceFieldSetupSetupForceField)
     _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
 
     auto molecule1 = molsys::Molecule();
-    _engine->get_simulationBox().addMolecule(molecule1);
-    auto *molecule1Ptr = &_engine->get_simulationBox().getMolecule(0);
+    _engine->get_simulationBox().add_molecules(molecule1);
+    auto *molecule1Ptr =
+        &_engine->get_simulationBox().get_molecules(MoleculeIndex{0});
 
     auto bond = ff::BondForceField(
         molecule1Ptr,
         molecule1Ptr,
-        AtomIndex{0},
-        AtomIndex{1},
+        MolecularAtomIndex{0},
+        MolecularAtomIndex{1},
         BondId{0}
     );
     auto angle = ff::AngleForceField(
         {molecule1Ptr, molecule1Ptr, molecule1Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}},
+        {MolecularAtomIndex{0}, MolecularAtomIndex{1}, MolecularAtomIndex{2}},
         AngleId{0}
     );
     auto dihedral = ff::DihedralForceField(
         {molecule1Ptr, molecule1Ptr, molecule1Ptr, molecule1Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         DihedralId{0}
     );
     auto improperDihedral = ff::DihedralForceField(
         {molecule1Ptr, molecule1Ptr, molecule1Ptr, molecule1Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         DihedralId{0}
     );
 
@@ -496,29 +529,36 @@ TEST_F(TestSetup, forceFieldSetupSetupForceFieldDoNothing)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
 
     auto molecule1 = molsys::Molecule();
-    _engine->get_simulationBox().addMolecule(molecule1);
-    auto *molecule1Ptr = &_engine->get_simulationBox().getMolecule(0);
+    _engine->get_simulationBox().add_molecules(molecule1);
+    auto *molecule1Ptr =
+        &_engine->get_simulationBox().get_molecules(MoleculeIndex{0});
 
     auto bond = ff::BondForceField(
         molecule1Ptr,
         molecule1Ptr,
-        AtomIndex{0},
-        AtomIndex{1},
+        MolecularAtomIndex{0},
+        MolecularAtomIndex{1},
         BondId{0}
     );
     auto angle = ff::AngleForceField(
         {molecule1Ptr, molecule1Ptr, molecule1Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}},
+        {MolecularAtomIndex{0}, MolecularAtomIndex{1}, MolecularAtomIndex{2}},
         AngleId{0}
     );
     auto dihedral = ff::DihedralForceField(
         {molecule1Ptr, molecule1Ptr, molecule1Ptr, molecule1Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         DihedralId{0}
     );
     auto improperDihedral = ff::DihedralForceField(
         {molecule1Ptr, molecule1Ptr, molecule1Ptr, molecule1Ptr},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         DihedralId{0}
     );
 

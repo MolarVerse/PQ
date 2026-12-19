@@ -68,15 +68,15 @@ namespace
         };
 
         auto water = molsys::Molecule();
-        water.setMoltype(MolType{1});
+        water.set_moltype(MolType{1});
 
         for (std::size_t i = 0; i < 3; ++i)
         {
             auto atom = std::make_shared<molsys::Atom>();
-            atom->setName(names.at(i));
+            atom->set_name(names.at(i));
             atom->initMass();
-            atom->setPosition((origin + offset.at(i)) * angstrom);
-            water.addAtom(atom);
+            atom->set_position((origin + offset.at(i)) * angstrom);
+            water.add_atoms(atom);
         }
 
         return water;
@@ -88,8 +88,9 @@ namespace
     )
     {
         const auto water = makeWater(origin);
-        for (const auto &atom : water.getAtoms()) simulationBox.addAtom(atom);
-        simulationBox.addMolecule(water);
+        for (const auto &atom : water.get_atoms())
+            simulationBox.add_atoms(atom);
+        simulationBox.add_molecules(water);
     }
 }   // namespace
 
@@ -111,7 +112,9 @@ int main()
 
     // the QM molecule defines the inner region center
     addWater(box, {half, half, half});
-    hybridSettings.set_innerRegionCenterByUser({0, 1, 2});
+    hybridSettings.set_innerRegionCenterByUser(
+        {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}}
+    );
 
     for (std::size_t x = 0; x < PER_SIDE; ++x)
     {
@@ -138,11 +141,11 @@ int main()
     {
         // without this the zones are fixed after the first call
         const auto shift = (i % 2 == 0) ? WOBBLE : -WOBBLE;
-        for (auto &atom : box.getAtoms())
+        for (auto &atom : box.get_atoms())
         {
-            auto pos  = atom->getPosition();
+            auto pos  = atom->get_position();
             pos[0]   += shift * angstrom;
-            atom->setPosition(pos);
+            atom->set_position(pos);
         }
 
         configurator.calculateInnerRegionCenter(box);

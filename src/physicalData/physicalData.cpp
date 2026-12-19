@@ -74,7 +74,7 @@ namespace physicalData
             const auto numberOfAtoms     = molecule.getNumberOfAtoms();
             Momentum3D molecularMomentum = Momentum::zero();
 
-            for (AtomIndex i{0}; i.get() < numberOfAtoms; ++i)
+            for (MolecularAtomIndex i{0}; i.get() < numberOfAtoms; ++i)
             {
                 const auto& velocities = molecule.getAtomVelocity(i);
 
@@ -93,7 +93,7 @@ namespace physicalData
         };
 
         std::ranges::for_each(
-            simulationBox.getMolecules(),
+            simulationBox.get_molecules(),
             kinEnergyAndMomOfMol
         );
 

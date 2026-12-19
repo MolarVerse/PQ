@@ -184,6 +184,13 @@ static constexpr auto ExtXYZFile = TrajFileInfo{
     .rpmd = false,
 };
 
+static constexpr auto ZarrFile = TrajFileInfo{
+    .trajFormat = TrajectoryFormat::ZARR,
+    .content    = Content::POSITIONS | Content::VELOCITIES | Content::FORCES |
+               Content::CHARGES,
+    .rpmd = false,
+};
+
 struct VirialFileInfo
 {
     auto operator<=>(const VirialFileInfo&) const = default;

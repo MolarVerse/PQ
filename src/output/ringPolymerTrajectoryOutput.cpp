@@ -86,10 +86,10 @@ namespace out
 
         for (size_t i = 0; i < nBeads; ++i)
         {
-            for (const auto &molecule : beads[i].getMolecules())
+            for (const auto &molecule : beads[i].get_molecules())
             {
                 const auto nAtoms = molecule.getNumberOfAtoms();
-                for (AtomIndex j{0}; j.get() < nAtoms; ++j)
+                for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
                     const auto atomName = molecule.getAtomName(j);
                     const auto x =
@@ -141,11 +141,11 @@ namespace out
 
         for (size_t i = 0; i < nBeads; ++i)
         {
-            for (const auto &molecule : beads[i].getMolecules())
+            for (const auto &molecule : beads[i].get_molecules())
             {
                 const auto nAtoms = molecule.getNumberOfAtoms();
 
-                for (AtomIndex j{0}; j.get() < nAtoms; ++j)
+                for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
                     const auto atomName = molecule.getAtomName(j);
                     const auto vel =
@@ -202,11 +202,11 @@ namespace out
 
         for (size_t i = 0; i < beads.size(); ++i)
         {
-            for (const auto &molecule : beads[i].getMolecules())
+            for (const auto &molecule : beads[i].get_molecules())
             {
                 const auto nAtoms = molecule.getNumberOfAtoms();
 
-                for (AtomIndex j{0}; j.get() < nAtoms; ++j)
+                for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
                     const auto atomName = molecule.getAtomName(j);
                     const auto forceX   = molecule.getAtomForce(j)[0];
@@ -256,14 +256,15 @@ namespace out
 
         for (size_t i = 0; i < beads.size(); ++i)
         {
-            for (const auto &molecule : beads[i].getMolecules())
+            for (const auto &molecule : beads[i].get_molecules())
             {
-                for (const auto &atom : molecule.getAtoms())
+                for (const auto &atom : molecule.get_atoms())
                 {
                     const auto charge =
-                        atom->getQMCharge().value_or(atom->getPartialCharge());
+                        atom->get_qmCharge().value_or(atom->get_partialCharge()
+                        );
 
-                    buffer << std::format("{:>5}{}\t", atom->getName(), i + 1);
+                    buffer << std::format("{:>5}{}\t", atom->get_name(), i + 1);
                     buffer << std::format(
                         "{:15.8f}\n",
                         charge.numerical_value_in(elementary_charge)

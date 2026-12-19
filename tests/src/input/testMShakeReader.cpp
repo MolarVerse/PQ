@@ -76,10 +76,10 @@ TEST_F(TestMShakeReader, testProcessCommentLine)
     );
 
     auto molType = molsys::MoleculeType(MolType{1});
-    _engine->get_simulationBox().addMoleculeType(molType);
+    _engine->get_simulationBox().add_moleculeTypes(molType);
 
     reader.processCommentLine(commentLine, mShakeReference);
-    EXPECT_EQ(mShakeReference.getMoleculeType().getMoltype(), MolType{1});
+    EXPECT_EQ(mShakeReference.getMoleculeType().get_moltype(), MolType{1});
 }
 
 TEST_F(TestMShakeReader, testProcessAtomLines)
@@ -133,9 +133,9 @@ TEST_F(TestMShakeReader, testProcessAtomLines)
         "match the atom names of the molecule type from the restart file."
     );
 
-    molType.addAtomName("H");
-    molType.addAtomName("O");
-    molType.addAtomName("C");
+    molType.add_atomNames("H");
+    molType.add_atomNames("O");
+    molType.add_atomNames("C");
 
     mShakeReference.setMoleculeType(molType);
 
@@ -144,51 +144,51 @@ TEST_F(TestMShakeReader, testProcessAtomLines)
     auto atoms = mShakeReference.getAtoms();
 
     EXPECT_EQ(atoms.size(), 3);
-    EXPECT_EQ(atoms[0].getName(), "H");
-    EXPECT_EQ(atoms[1].getName(), "O");
-    EXPECT_EQ(atoms[2].getName(), "C");
+    EXPECT_EQ(atoms[0].get_name(), "H");
+    EXPECT_EQ(atoms[1].get_name(), "O");
+    EXPECT_EQ(atoms[2].get_name(), "C");
     EXPECT_NEAR(
-        atoms[0].getPosition()[0].numerical_value_in(angstrom),
+        atoms[0].get_position()[0].numerical_value_in(angstrom),
         0.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[0].getPosition()[1].numerical_value_in(angstrom),
+        atoms[0].get_position()[1].numerical_value_in(angstrom),
         0.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[0].getPosition()[2].numerical_value_in(angstrom),
+        atoms[0].get_position()[2].numerical_value_in(angstrom),
         0.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[1].getPosition()[0].numerical_value_in(angstrom),
+        atoms[1].get_position()[0].numerical_value_in(angstrom),
         1.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[1].getPosition()[1].numerical_value_in(angstrom),
+        atoms[1].get_position()[1].numerical_value_in(angstrom),
         1.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[1].getPosition()[2].numerical_value_in(angstrom),
+        atoms[1].get_position()[2].numerical_value_in(angstrom),
         1.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[2].getPosition()[0].numerical_value_in(angstrom),
+        atoms[2].get_position()[0].numerical_value_in(angstrom),
         2.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[2].getPosition()[1].numerical_value_in(angstrom),
+        atoms[2].get_position()[1].numerical_value_in(angstrom),
         2.0,
         1e-15
     );
     EXPECT_NEAR(
-        atoms[2].getPosition()[2].numerical_value_in(angstrom),
+        atoms[2].get_position()[2].numerical_value_in(angstrom),
         2.0,
         1e-15
     );
@@ -199,88 +199,88 @@ TEST_F(TestMShakeReader, testReadMemberFunction)
     _settings.fileSettings.set_mShakeFileByUser("data/mshakeReader/mshake.dat");
 
     auto molType = molsys::MoleculeType(MolType{1});
-    molType.addAtomName("H");
-    molType.addAtomName("O");
-    molType.addAtomName("C");
-    _engine->get_simulationBox().addMoleculeType(molType);
+    molType.add_atomNames("H");
+    molType.add_atomNames("O");
+    molType.add_atomNames("C");
+    _engine->get_simulationBox().add_moleculeTypes(molType);
 
     auto molType2 = molsys::MoleculeType(MolType{2});
-    molType2.addAtomName("H");
-    molType2.addAtomName("O");
-    _engine->get_simulationBox().addMoleculeType(molType2);
+    molType2.add_atomNames("H");
+    molType2.add_atomNames("O");
+    _engine->get_simulationBox().add_moleculeTypes(molType2);
 
     input::mShake::readMShake(*_engine);
 
     auto mShakeReferences = _engine->get_constraints().getMShakeReferences();
 
     EXPECT_EQ(mShakeReferences.size(), 2);
-    EXPECT_EQ(mShakeReferences[0].getMoleculeType().getMoltype(), MolType{1});
-    EXPECT_EQ(mShakeReferences[1].getMoleculeType().getMoltype(), MolType{2});
+    EXPECT_EQ(mShakeReferences[0].getMoleculeType().get_moltype(), MolType{1});
+    EXPECT_EQ(mShakeReferences[1].getMoleculeType().get_moltype(), MolType{2});
     EXPECT_EQ(mShakeReferences[0].getAtoms().size(), 3);
     EXPECT_EQ(mShakeReferences[1].getAtoms().size(), 2);
-    EXPECT_EQ(mShakeReferences[0].getAtoms()[0].getName(), "H");
-    EXPECT_EQ(mShakeReferences[0].getAtoms()[1].getName(), "O");
-    EXPECT_EQ(mShakeReferences[0].getAtoms()[2].getName(), "C");
-    EXPECT_EQ(mShakeReferences[1].getAtoms()[0].getName(), "H");
-    EXPECT_EQ(mShakeReferences[1].getAtoms()[1].getName(), "O");
+    EXPECT_EQ(mShakeReferences[0].getAtoms()[0].get_name(), "H");
+    EXPECT_EQ(mShakeReferences[0].getAtoms()[1].get_name(), "O");
+    EXPECT_EQ(mShakeReferences[0].getAtoms()[2].get_name(), "C");
+    EXPECT_EQ(mShakeReferences[1].getAtoms()[0].get_name(), "H");
+    EXPECT_EQ(mShakeReferences[1].getAtoms()[1].get_name(), "O");
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[0].getPosition()[0],
+        mShakeReferences[0].getAtoms()[0].get_position()[0],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[0].getPosition()[1],
+        mShakeReferences[0].getAtoms()[0].get_position()[1],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[0].getPosition()[2],
+        mShakeReferences[0].getAtoms()[0].get_position()[2],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[1].getPosition()[0],
+        mShakeReferences[0].getAtoms()[1].get_position()[0],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[1].getPosition()[1],
+        mShakeReferences[0].getAtoms()[1].get_position()[1],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[1].getPosition()[2],
+        mShakeReferences[0].getAtoms()[1].get_position()[2],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[2].getPosition()[0],
+        mShakeReferences[0].getAtoms()[2].get_position()[0],
         2.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[2].getPosition()[1],
+        mShakeReferences[0].getAtoms()[2].get_position()[1],
         2.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[2].getPosition()[2],
+        mShakeReferences[0].getAtoms()[2].get_position()[2],
         2.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[0].getPosition()[0],
+        mShakeReferences[1].getAtoms()[0].get_position()[0],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[0].getPosition()[1],
+        mShakeReferences[1].getAtoms()[0].get_position()[1],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[0].getPosition()[2],
+        mShakeReferences[1].getAtoms()[0].get_position()[2],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[1].getPosition()[0],
+        mShakeReferences[1].getAtoms()[1].get_position()[0],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[1].getPosition()[1],
+        mShakeReferences[1].getAtoms()[1].get_position()[1],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[1].getPosition()[2],
+        mShakeReferences[1].getAtoms()[1].get_position()[2],
         1.0 * angstrom
     );
 }
@@ -291,88 +291,88 @@ TEST_F(TestMShakeReader, testRead)
         input::mShake::MShakeReader(*_engine, "data/mshakeReader/mshake.dat");
 
     auto molType = molsys::MoleculeType(MolType{1});
-    molType.addAtomName("H");
-    molType.addAtomName("O");
-    molType.addAtomName("C");
-    _engine->get_simulationBox().addMoleculeType(molType);
+    molType.add_atomNames("H");
+    molType.add_atomNames("O");
+    molType.add_atomNames("C");
+    _engine->get_simulationBox().add_moleculeTypes(molType);
 
     auto molType2 = molsys::MoleculeType(MolType{2});
-    molType2.addAtomName("H");
-    molType2.addAtomName("O");
-    _engine->get_simulationBox().addMoleculeType(molType2);
+    molType2.add_atomNames("H");
+    molType2.add_atomNames("O");
+    _engine->get_simulationBox().add_moleculeTypes(molType2);
 
     reader.read();
 
     auto mShakeReferences = _engine->get_constraints().getMShakeReferences();
 
     EXPECT_EQ(mShakeReferences.size(), 2);
-    EXPECT_EQ(mShakeReferences[0].getMoleculeType().getMoltype(), MolType{1});
-    EXPECT_EQ(mShakeReferences[1].getMoleculeType().getMoltype(), MolType{2});
+    EXPECT_EQ(mShakeReferences[0].getMoleculeType().get_moltype(), MolType{1});
+    EXPECT_EQ(mShakeReferences[1].getMoleculeType().get_moltype(), MolType{2});
     EXPECT_EQ(mShakeReferences[0].getAtoms().size(), 3);
     EXPECT_EQ(mShakeReferences[1].getAtoms().size(), 2);
-    EXPECT_EQ(mShakeReferences[0].getAtoms()[0].getName(), "H");
-    EXPECT_EQ(mShakeReferences[0].getAtoms()[1].getName(), "O");
-    EXPECT_EQ(mShakeReferences[0].getAtoms()[2].getName(), "C");
-    EXPECT_EQ(mShakeReferences[1].getAtoms()[0].getName(), "H");
-    EXPECT_EQ(mShakeReferences[1].getAtoms()[1].getName(), "O");
+    EXPECT_EQ(mShakeReferences[0].getAtoms()[0].get_name(), "H");
+    EXPECT_EQ(mShakeReferences[0].getAtoms()[1].get_name(), "O");
+    EXPECT_EQ(mShakeReferences[0].getAtoms()[2].get_name(), "C");
+    EXPECT_EQ(mShakeReferences[1].getAtoms()[0].get_name(), "H");
+    EXPECT_EQ(mShakeReferences[1].getAtoms()[1].get_name(), "O");
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[0].getPosition()[0],
+        mShakeReferences[0].getAtoms()[0].get_position()[0],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[0].getPosition()[1],
+        mShakeReferences[0].getAtoms()[0].get_position()[1],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[0].getPosition()[2],
+        mShakeReferences[0].getAtoms()[0].get_position()[2],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[1].getPosition()[0],
+        mShakeReferences[0].getAtoms()[1].get_position()[0],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[1].getPosition()[1],
+        mShakeReferences[0].getAtoms()[1].get_position()[1],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[1].getPosition()[2],
+        mShakeReferences[0].getAtoms()[1].get_position()[2],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[2].getPosition()[0],
+        mShakeReferences[0].getAtoms()[2].get_position()[0],
         2.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[2].getPosition()[1],
+        mShakeReferences[0].getAtoms()[2].get_position()[1],
         2.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[0].getAtoms()[2].getPosition()[2],
+        mShakeReferences[0].getAtoms()[2].get_position()[2],
         2.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[0].getPosition()[0],
+        mShakeReferences[1].getAtoms()[0].get_position()[0],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[0].getPosition()[1],
+        mShakeReferences[1].getAtoms()[0].get_position()[1],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[0].getPosition()[2],
+        mShakeReferences[1].getAtoms()[0].get_position()[2],
         0.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[1].getPosition()[0],
+        mShakeReferences[1].getAtoms()[1].get_position()[0],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[1].getPosition()[1],
+        mShakeReferences[1].getAtoms()[1].get_position()[1],
         1.0 * angstrom
     );
     EXPECT_EQ(
-        mShakeReferences[1].getAtoms()[1].getPosition()[2],
+        mShakeReferences[1].getAtoms()[1].get_position()[2],
         1.0 * angstrom
     );
 }

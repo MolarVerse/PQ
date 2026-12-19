@@ -85,28 +85,28 @@ namespace
         const auto hydrogen1 = std::make_shared<molsys::Atom>();
         const auto hydrogen2 = std::make_shared<molsys::Atom>();
 
-        oxygen->setAtomicNumber(AtomNumber{8});
-        oxygen->setPartialCharge(-0.82 * elementary_charge);
-        oxygen->setQMCharge(-0.9 * elementary_charge);
-        oxygen->setPosition(origin);
-        oxygen->setAtomType(AtomType{0});
-        oxygen->setInternalGlobalVDWType(VdwType{0});
-        oxygen->setForceToZero();
+        oxygen->set_atomicNumber(AtomNumber{8});
+        oxygen->set_partialCharge(-0.82 * elementary_charge);
+        oxygen->set_qmCharge(-0.9 * elementary_charge);
+        oxygen->set_position(origin);
+        oxygen->set_atomType(AtomType{0});
+        oxygen->set_internalGlobalVDWType(VdwType{0});
+        oxygen->set_force(Force::zero());
 
-        hydrogen1->setAtomicNumber(AtomNumber{1});
-        hydrogen1->setPartialCharge(0.41 * elementary_charge);
-        hydrogen1->setQMCharge(0.45 * elementary_charge);
-        hydrogen1->setPosition(
+        hydrogen1->set_atomicNumber(AtomNumber{1});
+        hydrogen1->set_partialCharge(0.41 * elementary_charge);
+        hydrogen1->set_qmCharge(0.45 * elementary_charge);
+        hydrogen1->set_position(
             origin + Pos3D{geometry.oh1, 0.0 * angstrom, 0.0 * angstrom}
         );
-        hydrogen1->setAtomType(AtomType{1});
-        hydrogen1->setInternalGlobalVDWType(VdwType{0});
-        hydrogen1->setForceToZero();
+        hydrogen1->set_atomType(AtomType{1});
+        hydrogen1->set_internalGlobalVDWType(VdwType{0});
+        hydrogen1->set_force(Force::zero());
 
-        hydrogen2->setAtomicNumber(AtomNumber{1});
-        hydrogen2->setPartialCharge(0.41 * elementary_charge);
-        hydrogen2->setQMCharge(0.45 * elementary_charge);
-        hydrogen2->setPosition(
+        hydrogen2->set_atomicNumber(AtomNumber{1});
+        hydrogen2->set_partialCharge(0.41 * elementary_charge);
+        hydrogen2->set_qmCharge(0.45 * elementary_charge);
+        hydrogen2->set_position(
             origin +
             Pos3D{
                 geometry.oh2 * mstd::cos(geometry.angle),
@@ -114,25 +114,25 @@ namespace
                 0.0 * angstrom
             }
         );
-        hydrogen2->setAtomType(AtomType{1});
-        hydrogen2->setInternalGlobalVDWType(VdwType{0});
-        hydrogen2->setForceToZero();
+        hydrogen2->set_atomType(AtomType{1});
+        hydrogen2->set_internalGlobalVDWType(VdwType{0});
+        hydrogen2->set_force(Force::zero());
 
         molsys::Molecule water;
-        water.setMoltype(molType);
-        water.setHybridZone(zone);
-        water.setSmoothingFactor(0.25);
-        water.addAtom(oxygen);
-        water.addAtom(hydrogen1);
-        water.addAtom(hydrogen2);
+        water.set_moltype(molType);
+        water.set_hybridZone(zone);
+        water.set_smoothingFactor(0.25);
+        water.add_atoms(oxygen);
+        water.add_atoms(hydrogen1);
+        water.add_atoms(hydrogen2);
 
         if (!active)
             water.deactivateMolecule();
 
-        simulationBox.addAtom(oxygen);
-        simulationBox.addAtom(hydrogen1);
-        simulationBox.addAtom(hydrogen2);
-        simulationBox.addMolecule(water);
+        simulationBox.add_atoms(oxygen);
+        simulationBox.add_atoms(hydrogen1);
+        simulationBox.add_atoms(hydrogen2);
+        simulationBox.add_molecules(water);
     }
 
     void addWater(
@@ -164,7 +164,7 @@ namespace
             {20.0 * angstrom, 20.0 * angstrom, 20.0 * angstrom}
         };
         simBox.setBox(orthoBox, false);
-        simBox.setWaterType(kWaterType);
+        simBox.set_waterType(kWaterType);
         addWater(
             simBox,
             linalg::Vec3D{0.0, 0.0, 0.0} * angstrom,
@@ -185,10 +185,10 @@ namespace
 
         model.calculate(simBox, data);
 
-        const auto mol        = simBox.getMolecule(0);
-        const auto totalForce = mol.getAtomForce(AtomIndex{0}) +
-                                mol.getAtomForce(AtomIndex{1}) +
-                                mol.getAtomForce(AtomIndex{2});
+        const auto mol        = simBox.get_molecules(MoleculeIndex{0});
+        const auto totalForce = mol.getAtomForce(MolecularAtomIndex{0}) +
+                                mol.getAtomForce(MolecularAtomIndex{1}) +
+                                mol.getAtomForce(MolecularAtomIndex{2});
 
         EXPECT_NEAR(
             totalForce[0].numerical_value_in(kcal_per_mol / angstrom),
@@ -225,13 +225,13 @@ namespace
 
         model.calculate(simBox, data);
 
-        const auto mol     = simBox.getMolecule(0);
+        const auto mol     = simBox.get_molecules(MoleculeIndex{0});
         Force3D    total   = Force3D::zero();
         Force      biggest = 1.0 * kcal_per_mol / angstrom;
 
         for (std::size_t atom = 0; atom < 3; ++atom)
         {
-            const auto &force = mol.getAtomForce(AtomIndex{atom});
+            const auto &force = mol.getAtomForce(MolecularAtomIndex{atom});
             for (std::size_t axis = 0; axis < 3; ++axis)
             {
                 EXPECT_TRUE(isfinite(force[axis]))
@@ -448,7 +448,7 @@ namespace
             {15.0 * angstrom, 15.0 * angstrom, 15.0 * angstrom}
         };
         simBox.setBox(orthoBox, false);
-        simBox.setWaterType(kWaterType);
+        simBox.set_waterType(kWaterType);
 
         addWater(
             simBox,
@@ -541,7 +541,7 @@ namespace
 
     void resetForces(molsys::SimulationBox &simulationBox)
     {
-        for (auto &molecule : simulationBox.getMolecules())
+        for (auto &molecule : simulationBox.get_molecules())
             molecule.setAtomForcesToZero();
     }
 
@@ -758,16 +758,16 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
     simBox.setBox(orthoBox, false);
 
     molsys::Atom atom1;
-    atom1.setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    atom1.setPartialCharge(-0.8 * elementary_charge);
-    atom1.setQMCharge(-0.9 * elementary_charge);
-    atom1.setForceToZero();
+    atom1.set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom1.set_partialCharge(-0.8 * elementary_charge);
+    atom1.set_qmCharge(-0.9 * elementary_charge);
+    atom1.set_force(Force::zero());
 
     molsys::Atom atom2;
-    atom2.setPosition(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
-    atom2.setPartialCharge(0.4 * elementary_charge);
-    atom2.setQMCharge(0.45 * elementary_charge);
-    atom2.setForceToZero();
+    atom2.set_position(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
+    atom2.set_partialCharge(0.4 * elementary_charge);
+    atom2.set_qmCharge(0.45 * elementary_charge);
+    atom2.set_force(Force::zero());
 
     const auto coulomb =
         std::make_shared<pot::CoulombShiftedPotential>(potentialSettings);
@@ -794,7 +794,7 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
         atom2,
         coulomb,
         kCutoff * kCutoff,
-        simBox.getBox(),
+        *simBox.get_box(),
         nonCoulomb,
         coulombEnergy,
         nonCoulombEnergy
@@ -802,10 +802,10 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
 
     EXPECT_NE(coulombEnergy, EnergyPerMol::zero());
     EXPECT_NE(nonCoulombEnergy, EnergyPerMol::zero());
-    EXPECT_EQ(atom1.getForce(), -atom2.getForce());
+    EXPECT_EQ(atom1.get_force(), -atom2.get_force());
 
-    atom1.setForceToZero();
-    atom2.setForceToZero();
+    atom1.set_force(Force::zero());
+    atom2.set_force(Force::zero());
     hybridSettings.set_useQMChargesByUser(true);
     coulombEnergy = EnergyPerMol::zero();
     strategy
@@ -814,11 +814,11 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
             atom2,
             coulomb,
             kCutoff * kCutoff,
-            simBox.getBox(),
+            *simBox.get_box(),
             coulombEnergy
         );
     EXPECT_NE(coulombEnergy, EnergyPerMol::zero());
-    EXPECT_EQ(atom1.getForce(), -atom2.getForce());
+    EXPECT_EQ(atom1.get_force(), -atom2.get_force());
     EXPECT_DOUBLE_EQ(
         strategy.getPartialCharge<pot::QMChargeTag>(atom1).numerical_value_in(
             elementary_charge
@@ -826,8 +826,8 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
         -0.9
     );
 
-    atom1.setForceToZero();
-    atom2.setForceToZero();
+    atom1.set_force(Force::zero());
+    atom2.set_force(Force::zero());
     coulombEnergy    = EnergyPerMol::zero();
     nonCoulombEnergy = EnergyPerMol::zero();
     strategy
@@ -836,13 +836,13 @@ TEST(InterWater, PairEvaluatorsApplySymmetricAndOneWayForces)
             atom2,
             coulomb,
             kCutoff * kCutoff,
-            simBox.getBox(),
+            *simBox.get_box(),
             nonCoulomb,
             coulombEnergy,
             nonCoulombEnergy
         );
-    EXPECT_NE(atom1.getForce(), Force3D::zero());
-    EXPECT_EQ(atom2.getForce(), Force3D::zero());
+    EXPECT_NE(atom1.get_force(), Force3D::zero());
+    EXPECT_EQ(atom2.get_force(), Force3D::zero());
 
     hybridSettings.set_useQMChargesByUser(false);
     EXPECT_DOUBLE_EQ(
@@ -1149,7 +1149,7 @@ namespace
         molsys::SimulationBox   simBox;
         molsys::OrthorhombicBox orthoBox{{length, length, length}};
         simBox.setBox(orthoBox, false);
-        simBox.setWaterType(kWaterType);
+        simBox.set_waterType(kWaterType);
 
         const std::array zones = {
             molsys::HybridZone::CORE,
@@ -1208,11 +1208,11 @@ namespace
     {
         auto forces = std::vector<Force3D>();
 
-        for (const auto &molecule : simulationBox.getMolecules())
+        for (const auto &molecule : simulationBox.get_molecules())
         {
-            for (const auto &atom : molecule.getAtoms())
+            for (const auto &atom : molecule.get_atoms())
             {
-                forces.push_back(atom->getForce());
+                forces.push_back(atom->get_force());
             }
         }
 
@@ -1420,24 +1420,24 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
     );
 
     molsys::Molecule mol1;
-    mol1.setMoltype(MolType{1});
+    mol1.set_moltype(MolType{1});
     molsys::Molecule mol2;
-    mol2.setMoltype(MolType{2});
+    mol2.set_moltype(MolType{2});
 
     molsys::Atom atom1;
-    atom1.setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    atom1.setPartialCharge(-0.8 * elementary_charge);
-    atom1.setQMCharge(-0.9 * elementary_charge);
-    atom1.setAtomType(AtomType{0});
-    atom1.setInternalGlobalVDWType(VdwType{0});
-    atom1.setForceToZero();
+    atom1.set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom1.set_partialCharge(-0.8 * elementary_charge);
+    atom1.set_qmCharge(-0.9 * elementary_charge);
+    atom1.set_atomType(AtomType{0});
+    atom1.set_internalGlobalVDWType(VdwType{0});
+    atom1.set_force(Force::zero());
 
     molsys::Atom atom2;
-    atom2.setPosition(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
-    atom2.setPartialCharge(0.4 * elementary_charge);
-    atom2.setAtomType(AtomType{0});
-    atom2.setInternalGlobalVDWType(VdwType{0});
-    atom2.setForceToZero();
+    atom2.set_position(linalg::Vec3D{1.2, 0.1, 0.0} * angstrom);
+    atom2.set_partialCharge(0.4 * elementary_charge);
+    atom2.set_atomType(AtomType{0});
+    atom2.set_internalGlobalVDWType(VdwType{0});
+    atom2.set_force(Force::zero());
 
     hybridSettings.set_useQMChargesByUser(true);
     const auto coulombEnergy = potential.calculateSingleCoulombInteraction<
@@ -1449,10 +1449,10 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
         potentialSettings.get_coulombConfig()
     );
     EXPECT_NE(coulombEnergy, EnergyPerMol::zero());
-    EXPECT_EQ(atom1.getForce(), -atom2.getForce());
+    EXPECT_EQ(atom1.get_force(), -atom2.get_force());
 
-    atom1.setForceToZero();
-    atom2.setForceToZero();
+    atom1.set_force(Force::zero());
+    atom2.set_force(Force::zero());
     const auto energies = potential.calculateSingleInteractionOneWay<
         pot::QMChargeTag,
         pot::MMChargeTag>(
@@ -1465,8 +1465,8 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
     );
     EXPECT_NE(energies.first, EnergyPerMol::zero());
     EXPECT_NE(energies.second, EnergyPerMol::zero());
-    EXPECT_NE(atom1.getForce(), Force3D::zero());
-    EXPECT_EQ(atom2.getForce(), Force3D::zero());
+    EXPECT_NE(atom1.get_force(), Force3D::zero());
+    EXPECT_EQ(atom2.get_force(), Force3D::zero());
 
     hybridSettings.set_useQMChargesByUser(false);
     EXPECT_DOUBLE_EQ(
@@ -1765,7 +1765,7 @@ TEST(SimulationBoxViews, ConstAndMutableWaterViewsFilterCorrectly)
         {15.0 * angstrom, 15.0 * angstrom, 15.0 * angstrom}
     };
     simBox.setBox(orthoBox, false);
-    simBox.setWaterType(kWaterType);
+    simBox.set_waterType(kWaterType);
     addWater(
         simBox,
         linalg::Vec3D{-2.0, 0.0, 0.0} * angstrom,
@@ -1826,7 +1826,9 @@ TEST(SimulationBoxViews, ConstAndMutableWaterViewsFilterCorrectly)
     for ([[maybe_unused]] const auto &molecule : waterView) ++water;
     EXPECT_EQ(water, 1);
     EXPECT_EQ(
-        simBox.getMolecule(0).getAtom(AtomIndex{0}).getAtomicNumber(),
+        simBox.get_molecules(MoleculeIndex{0})
+            .get_atoms(MolecularAtomIndex{0})
+            ->get_atomicNumber(),
         AtomNumber{8}
     );
 }

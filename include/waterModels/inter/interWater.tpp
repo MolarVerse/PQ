@@ -43,6 +43,14 @@ namespace waterModel
         std::abort();
     }
 
+    /**
+     * @brief Specialization for QM charge tag.
+     *
+     * This function returns the partial charge of an atom when the QM charge
+     * tag is used. If the atom has a QM charge and the hybrid settings allow
+     * the use of QM charges, it returns the QM charge. Otherwise, it falls back
+     * to the atom's standard partial charge.
+     */
     template <>
     inline Charge InterWaterStrategy::getPartialCharge<pot::QMChargeTag>(
         molsys::Atom &atom
@@ -50,18 +58,24 @@ namespace waterModel
     {
         const auto useQMCharges = _hybridSettings->get_useQMCharges();
 
-        if (atom.getQMCharge() && useQMCharges)
-            return atom.getQMCharge().value();
+        if (atom.get_qmCharge() && useQMCharges)
+            return atom.get_qmCharge().value();
 
-        return atom.getPartialCharge();
+        return atom.get_partialCharge();
     }
 
+    /**
+     * @brief Specialization for MM charge tag.
+     *
+     * This function returns the partial charge of an atom when the MM charge
+     * tag is used. It always returns the atom's standard partial charge.
+     */
     template <>
     inline Charge InterWaterStrategy::getPartialCharge<pot::MMChargeTag>(
         molsys::Atom &atom
     ) const
     {
-        return atom.getPartialCharge();
+        return atom.get_partialCharge();
     }
 
 }   // namespace waterModel

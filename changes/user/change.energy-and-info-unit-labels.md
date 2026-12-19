@@ -1,0 +1,1 @@
+- The `.en`, `.instant_en` and `.info` files name their units like the unit settings: `kcal_mol-1` (was `kcal/mol`), `g_mol-1_Angstrom_fs-1` (was `amuA/fs`), `Angstrom3` (was `A^3`) and `g_cm-3` (was `g/cm^3`). Scripts that match these labels need updating; the values are unchanged.

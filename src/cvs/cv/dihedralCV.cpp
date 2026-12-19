@@ -62,10 +62,10 @@ namespace cv
         const molsys::SimulationBox &simulationBox
     ) const
     {
-        const auto &position1 = get_atoms()[0]->getPosition();
-        const auto &position2 = get_atoms()[1]->getPosition();
-        const auto &position3 = get_atoms()[2]->getPosition();
-        const auto &position4 = get_atoms()[3]->getPosition();
+        const auto &position1 = get_atoms()[0]->get_position();
+        const auto &position2 = get_atoms()[1]->get_position();
+        const auto &position3 = get_atoms()[2]->get_position();
+        const auto &position4 = get_atoms()[3]->get_position();
 
         auto dPosition12 = position1 - position2;
         auto dPosition23 = position2 - position3;
@@ -104,10 +104,10 @@ namespace cv
         const AngleForce            &dEdCV
     ) const
     {
-        const auto &position1 = get_atoms()[0]->getPosition();
-        const auto &position2 = get_atoms()[1]->getPosition();
-        const auto &position3 = get_atoms()[2]->getPosition();
-        const auto &position4 = get_atoms()[3]->getPosition();
+        const auto &position1 = get_atoms()[0]->get_position();
+        const auto &position2 = get_atoms()[1]->get_position();
+        const auto &position3 = get_atoms()[2]->get_position();
+        const auto &position4 = get_atoms()[3]->get_position();
 
         auto dPosition12 = position1 - position2;
         auto dPosition23 = position2 - position3;
@@ -163,10 +163,10 @@ namespace cv
         const auto force2 = force * (-forceVector43 - diffForce123_432);
         const auto force3 = force * forceVector43;
 
-        get_atoms()[0]->addForce(force0);
-        get_atoms()[1]->addForce(force1);
-        get_atoms()[2]->addForce(force2);
-        get_atoms()[3]->addForce(force3);
+        get_atoms()[0]->add_force(force0);
+        get_atoms()[1]->add_force(force1);
+        get_atoms()[2]->add_force(force2);
+        get_atoms()[3]->add_force(force3);
     }
 
     Angle DihedralCV::difference(
@@ -187,10 +187,10 @@ namespace cv
         return std::format(
             R"({}, dihedral CV between atoms "{}"-"{}"-"{}"-"{}")",
             get_label().get(),
-            get_atoms()[0]->getName(),
-            get_atoms()[1]->getName(),
-            get_atoms()[2]->getName(),
-            get_atoms()[3]->getName()
+            get_atoms()[0]->get_name(),
+            get_atoms()[1]->get_name(),
+            get_atoms()[2]->get_name(),
+            get_atoms()[3]->get_name()
         );
     }
 

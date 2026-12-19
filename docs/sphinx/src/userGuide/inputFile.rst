@@ -309,8 +309,10 @@ Asynchronous Output
 
     async_output = {bool} -> true
 
-MD runs write the trajectory, velocity, force, charge and restart files on a
-separate thread, so the simulation does not wait for them. If PQ crashes, the
+MD runs write the trajectory files and the restart file on a separate thread,
+so the simulation does not wait for them. The trajectory files are the
+trajectory, velocity, force and charge files, or the one extxyz, H5MD, ASE or
+Zarr file chosen with :ref:`trajformatkey`. If PQ crashes, the
 last one or two frames may be missing from these files. Set ``async_output``
 to false to write them before the next step instead. PQ also writes them
 directly if there is not enough free memory to hold the queued frames.
@@ -395,6 +397,7 @@ The ``traj_format`` keyword sets how MD runs write positions, velocities, forces
     - **extxyz**: one :ref:`extxyzFile` instead of these four files
     - **h5md**: one :ref:`h5mdFile` instead of these four files (needs PQ built with ``-DBUILD_WITH_HDF5=ON``)
     - **ase**: one :ref:`aseTrajFile` in ASE units instead of these four files
+    - **zarr**: one :ref:`zarrTrajFile` (a directory) instead of these four files
 
 .. _extxyzfilekey:
 
@@ -431,6 +434,18 @@ ASE Trajectory File
     ase_traj_file = {file} -> "default.ase.traj"
 
 The ``ase_traj_file`` keyword sets the name of the :ref:`aseTrajFile`, which is written if ``traj_format = ase``. Like the other output files, it follows ``file_prefix``.
+
+.. _zarrtrajfilekey:
+
+Zarr Trajectory File
+====================
+
+.. admonition:: Key
+    :class: tip
+
+    zarr_traj_file = {file} -> "default.traj.zarr"
+
+The ``zarr_traj_file`` keyword sets the directory of the :ref:`zarrTrajFile`, which is written if ``traj_format = zarr``. Like the other output files, it follows ``file_prefix``.
 
 .. _energyfilekey:
 

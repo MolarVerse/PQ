@@ -144,7 +144,7 @@ namespace kinetics
         const auto lambda = mstd::sqrt(tempRatio(targetTemp, temperature));
 
         std::ranges::for_each(
-            simulationBox.getAtoms(),
+            simulationBox.get_atoms(),
             [lambda](auto &atom) { atom->scaleVelocity(lambda); }
         );
     }
@@ -163,12 +163,13 @@ namespace kinetics
         const Momentum3D      &momentum
     )
     {
-        const auto momentumCorrection = momentum / simulationBox.getTotalMass();
+        const auto momentumCorrection =
+            momentum / simulationBox.get_totalMass();
 
         std::ranges::for_each(
-            simulationBox.getAtoms(),
+            simulationBox.get_atoms(),
             [momentumCorrection](auto &atom)
-            { atom->addVelocity(-momentumCorrection); }
+            { atom->add_velocity(-momentumCorrection); }
         );
     }
 
@@ -187,19 +188,19 @@ namespace kinetics
     )
     {
         simulationBox.calculateCenterOfMass();
-        const auto centerOfMass = simulationBox.getCenterOfMass();
+        const auto centerOfMass = simulationBox.get_centerOfMass();
 
         InertiaTensor3D helperMatrix{Pos::zero() * Pos::zero() * Mass::zero()};
 
         auto addInertiaOfAtom = [&helperMatrix, &centerOfMass](const auto &atom)
         {
-            auto       relativePosition = atom->getPosition() - centerOfMass;
+            auto       relativePosition = atom->get_position() - centerOfMass;
             const auto tensor =
                 tensorProduct(relativePosition, relativePosition);
-            helperMatrix += tensor * atom->getMass();
+            helperMatrix += tensor * atom->get_mass();
         };
 
-        std::ranges::for_each(simulationBox.getAtoms(), addInertiaOfAtom);
+        std::ranges::for_each(simulationBox.get_atoms(), addInertiaOfAtom);
 
         const auto inertia =
             -helperMatrix + linalg::diagonalMatrix(linalg::trace(helperMatrix));
@@ -208,11 +209,11 @@ namespace kinetics
 
         auto correctVelocities = [&angularVelocity, &centerOfMass](auto &atom)
         {
-            auto relativePosition = atom->getPosition() - centerOfMass;
-            atom->addVelocity(-cross(angularVelocity, relativePosition));
+            auto relativePosition = atom->get_position() - centerOfMass;
+            atom->add_velocity(-cross(angularVelocity, relativePosition));
         };
 
-        std::ranges::for_each(simulationBox.getAtoms(), correctVelocities);
+        std::ranges::for_each(simulationBox.get_atoms(), correctVelocities);
     }
 
     /**
@@ -237,8 +238,8 @@ namespace kinetics
             forceVector / simulationBox.getNumberOfAtoms();
 
         std::ranges::for_each(
-            simulationBox.getAtoms(),
-            [forceCorrection](auto &atom) { atom->addForce(-forceCorrection); }
+            simulationBox.get_atoms(),
+            [forceCorrection](auto &atom) { atom->add_force(-forceCorrection); }
         );
     }
 
@@ -283,7 +284,7 @@ namespace kinetics
         // momentum in amu*Angstrom/s, the velocity unit of TEMPERATURE_FACTOR
         const auto momentumSquared = normSquared(momentum);
         const auto thermalMomentumSquared =
-            temperature * nAtoms * simulationBox.getTotalMass() * gas_constant;
+            temperature * nAtoms * simulationBox.get_totalMass() * gas_constant;
 
         if (momentumSquared <= threshold * threshold * thermalMomentumSquared)
         {

@@ -42,28 +42,28 @@ namespace out
      * @param simulationBox
      */
     Frame::Frame(const molsys::SimulationBox &simulationBox)
-        : box(simulationBox.getBox().clone())
+        : box(simulationBox.get_box()->clone())
     {
         atoms.reserve(simulationBox.getNumberOfAtoms());
 
-        for (const auto &molecule : simulationBox.getMolecules())
+        for (const auto &molecule : simulationBox.get_molecules())
         {
-            const auto &moleculeAtoms = molecule.getAtoms();
+            const auto &moleculeAtoms = molecule.get_atoms();
 
             for (std::size_t i = 0; i < moleculeAtoms.size(); ++i)
             {
                 const auto &atom = *moleculeAtoms[i];
 
                 atoms.push_back({
-                    .name            = atom.getName(),
-                    .moltype         = molecule.getMoltype(),
+                    .name            = atom.get_name(),
+                    .moltype         = molecule.get_moltype(),
                     .indexInMolecule = i,
-                    .position        = atom.getPosition(),
-                    .velocity        = atom.getVelocity(),
-                    .force           = atom.getForce(),
+                    .position        = atom.get_position(),
+                    .velocity        = atom.get_velocity(),
+                    .force           = atom.get_force(),
                     .charge =
-                        atom.getQMCharge().value_or(atom.getPartialCharge()),
-                    .mass = atom.getMass(),
+                        atom.get_qmCharge().value_or(atom.get_partialCharge()),
+                    .mass = atom.get_mass(),
                 });
             }
         }

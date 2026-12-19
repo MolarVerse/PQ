@@ -71,7 +71,7 @@ namespace thermostat
             targetTemperature.quantity_from_zero() * gas_constant;
 
         const auto degreesOfFreedom =
-            static_cast<double>(simulationBox.getDegreesOfFreedom());
+            static_cast<double>(simulationBox.get_degreesOfFreedom());
         const auto couplingFreq        = _getNHSettings().get_nhCouplingFreq();
         const auto couplingFreqSquared = (couplingFreq * couplingFreq);
 
@@ -79,9 +79,9 @@ namespace thermostat
                       (kT_target * degreesOfFreedom);
 
         auto applyNoseHoover = [factor](auto &atom)
-        { atom->addForce(-factor * atom->getVelocity() * atom->getMass()); };
+        { atom->add_force(-factor * atom->get_velocity() * atom->get_mass()); };
 
-        std::ranges::for_each(simulationBox.getAtoms(), applyNoseHoover);
+        std::ranges::for_each(simulationBox.get_atoms(), applyNoseHoover);
     }
 
     /**
@@ -111,7 +111,7 @@ namespace thermostat
         set_temperature(physicalData.get_temperature());
 
         const auto degreesOfFreedom =
-            static_cast<double>(simulationBox.getDegreesOfFreedom());
+            static_cast<double>(simulationBox.get_degreesOfFreedom());
 
         const auto couplingFreq        = _getNHSettings().get_nhCouplingFreq();
         const auto couplingFreqSquared = couplingFreq * couplingFreq;
