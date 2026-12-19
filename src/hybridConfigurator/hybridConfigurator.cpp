@@ -29,6 +29,7 @@
 #include "exceptions.hpp"
 #include "hybridSettings.hpp"
 #include "molecule.hpp"
+#include "molsysUtils.hpp"
 #include "simulationBox.hpp"
 
 namespace configurator
@@ -42,6 +43,9 @@ namespace configurator
     HybridConfigurator::HybridConfigurator(const HybridSettings& hybridSettings)
         : _hybridSettings(hybridSettings)
     {
+        _innerRegionCenterAtoms.reserve(
+            _hybridSettings->get_innerRegionCenter().size()
+        );
     }
 
     /**
@@ -70,26 +74,19 @@ namespace configurator
             );
         }
 
-        PosMass3D center{PosMass::zero()};
-        Mass      total_mass{Mass::zero()};
-
-        const auto positionAtom1 =
-            simulationBox.get_atoms(indices.at(0)).get_position();
-
+        _innerRegionCenterAtoms.clear();
         for (const auto index : indices)
         {
-            const auto& atom     = simulationBox.get_atoms(index);
-            const auto  mass     = atom.get_mass();
-            const auto  position = atom.get_position();
-            const auto  deltaPos = position - positionAtom1;
-
-            center +=
-                mass * (position - simulationBox.calcShiftVector(deltaPos));
-            total_mass += mass;
+            _innerRegionCenterAtoms.push_back(&simulationBox.get_atoms(index));
         }
 
-        const auto com     = center / total_mass;
-        _innerRegionCenter = com - simulationBox.calcShiftVector(com);
+        _innerRegionCenter =
+            molsys::calcCenter<molsys::CenterType::CenterOfMass>(
+                _innerRegionCenterAtoms,
+                *simulationBox.get_box(),
+                _innerRegionCenterAtoms[0]->get_position()
+            );
+
     }   // TODO(ape): https://github.com/MolarVerse/PQ/issues/196
 
     /**
