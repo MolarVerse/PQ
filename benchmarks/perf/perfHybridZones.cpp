@@ -141,11 +141,11 @@ int main()
     {
         // without this the zones are fixed after the first call
         const auto shift = (i % 2 == 0) ? WOBBLE : -WOBBLE;
-        for (auto &atom : box.get_atoms())
+        for (auto &atom : box.getAtomsNew())
         {
-            auto pos  = atom->get_position();
+            auto pos  = atom.get_position();
             pos[0]   += shift * angstrom;
-            atom->set_position(pos);
+            atom.set_position(pos);
         }
 
         configurator.calculateInnerRegionCenter(box);

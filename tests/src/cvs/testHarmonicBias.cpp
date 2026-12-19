@@ -231,7 +231,7 @@ TEST_F(TestHarmonicBias, distanceForcesEqualMinusTheGradient)
 
     for (const auto &geometry : geometries)
     {
-        _simulationBox.get_atoms().clear();
+        _simulationBox.clearAtoms();
         auto *atom1 = _addAtom(geometry[0]);
         auto *atom2 = _addAtom(geometry[1]);
 
@@ -279,7 +279,7 @@ TEST_F(TestHarmonicBias, angleForcesEqualMinusTheGradient)
     {
         for (const auto targetInDeg : {20.0, 60.0, 120.0, 170.0})
         {
-            _simulationBox.get_atoms().clear();
+            _simulationBox.clearAtoms();
             auto *vertex = _addAtom(geometry[0]);
             auto *arm2   = _addAtom(geometry[1]);
             auto *arm3   = _addAtom(geometry[2]);
@@ -414,7 +414,7 @@ TEST_F(TestHarmonicBias, dihedralForcesEqualMinusTheGradient)
         for (const auto targetInDeg :
              {-170.0, -90.0, -10.0, 0.0, 25.0, 90.0, 179.0})
         {
-            _simulationBox.get_atoms().clear();
+            _simulationBox.clearAtoms();
             auto *atom1 = _addAtom(geometry[0]);
             auto *atom2 = _addAtom(geometry[1]);
             auto *atom3 = _addAtom(geometry[2]);

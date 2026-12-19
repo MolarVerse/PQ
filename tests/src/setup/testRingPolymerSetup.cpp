@@ -153,19 +153,19 @@ TEST_F(TestSetup, ringPolymerSetupBeadsAreIndependentCopiesOfTheBox)
         );
     }
 
-    beads[0].get_atoms()[5]->set_position(
+    beads[0].getAtomsNew()[5].set_position(
         linalg::Vec3D{-1.0, -2.0, -3.0} * angstrom
     );
 
     EXPECT_EQ(
-        beads[1].get_atoms()[5]->get_position(),
+        beads[1].getAtomsNew()[5].get_position(),
         linalg::Vec3D(5, 2.0 * std::sin(5.0), 3.0 * std::cos(3.5)) * angstrom
     );
     EXPECT_EQ(
-        rpEngine.get_simulationBox().get_atoms()[5]->get_position(),
+        rpEngine.get_simulationBox().getAtomsNew()[5].get_position(),
         linalg::Vec3D(5, 2.0 * std::sin(5.0), 3.0 * std::cos(3.5)) * angstrom
     );
-    EXPECT_NE(beads[0].get_atoms()[5], beads[1].get_atoms()[5]);
+    EXPECT_NE(&beads[0].getAtomsNew()[5], &beads[1].getAtomsNew()[5]);
 }
 
 /**
@@ -196,9 +196,9 @@ TEST_F(TestSetup, ringPolymerSetupInitializesVelocitiesAtStartTemperature)
 
         // velocities are in A/s, so compare with the thermal momentum scale
         Momentum momentumScale = Momentum::zero();
-        for (const auto &atom : bead.get_atoms())
+        for (const auto &atom : bead.getAtomsNew())
         {
-            momentumScale += atom->get_mass() * norm(atom->get_velocity());
+            momentumScale += atom.get_mass() * norm(atom.get_velocity());
         }
 
         EXPECT_GT(momentumScale, Momentum::zero());
@@ -207,12 +207,12 @@ TEST_F(TestSetup, ringPolymerSetupInitializesVelocitiesAtStartTemperature)
 
     // the beads must not all start with the same velocities
     EXPECT_NE(
-        beads[0].get_atoms()[0]->get_velocity(),
-        beads[1].get_atoms()[0]->get_velocity()
+        beads[0].getAtomsNew()[0].get_velocity(),
+        beads[1].getAtomsNew()[0].get_velocity()
     );
     EXPECT_NE(
-        beads[1].get_atoms()[0]->get_velocity(),
-        beads[2].get_atoms()[0]->get_velocity()
+        beads[1].getAtomsNew()[0].get_velocity(),
+        beads[2].getAtomsNew()[0].get_velocity()
     );
 }
 
@@ -238,7 +238,7 @@ TEST_F(TestSetup, ringPolymerSetupVelocitiesAreReproducibleWithRandomSeed)
         auto velocities = std::vector<Vel3D>();
         for (const auto &bead : rpEngine.getRingPolymerBeads())
         {
-            velocities.push_back(bead.get_atoms()[0]->get_velocity());
+            velocities.push_back(bead.getAtomsNew()[0].get_velocity());
         }
 
         return velocities;
@@ -289,19 +289,19 @@ TEST_F(TestSetup, ringPolymerSetupReadsBeadsFromRestartFile)
     const auto &beads = rpEngine.getRingPolymerBeads();
 
     EXPECT_EQ(
-        beads[0].get_atoms()[0]->get_position(),
+        beads[0].getAtomsNew()[0].get_position(),
         linalg::Vec3D(100, 1, 0.5) * angstrom
     );
     EXPECT_EQ(
-        beads[1].get_atoms()[2]->get_position(),
+        beads[1].getAtomsNew()[2].get_position(),
         linalg::Vec3D(200, 3, 0.5) * angstrom
     );
     EXPECT_EQ(
-        beads[1].get_atoms()[2]->get_velocity(),
+        beads[1].getAtomsNew()[2].get_velocity(),
         linalg::Vec3D(.1, .2, .3) * angstrom / s
     );
     EXPECT_EQ(
-        beads[1].get_atoms()[2]->get_force(),
+        beads[1].getAtomsNew()[2].get_force(),
         linalg::Vec3D(1, 2, 3) * kcal_per_mol / angstrom
     );
 
@@ -327,7 +327,7 @@ TEST_F(
     EXPECT_EQ(rpEngine.getRingPolymerBeads().size(), 2);
     EXPECT_EQ(rpEngine.getRingPolymerBeadsPhysicalData().size(), 2);
     EXPECT_NE(
-        rpEngine.getRingPolymerBeads()[0].get_atoms()[0]->get_velocity(),
+        rpEngine.getRingPolymerBeads()[0].getAtomsNew()[0].get_velocity(),
         Vel3D::zero()
     );
 }

@@ -56,7 +56,7 @@ namespace cv
             const molsys::SimulationBox &simulationBox
         )
         {
-            const auto &atoms = simulationBox.get_atoms();
+            const auto atoms = simulationBox.getAtomsNew();
 
             std::vector<molsys::Atom *> resolved;
             resolved.reserve(spec.atomIndices.size());
@@ -76,7 +76,9 @@ namespace cv
                     );
                 }
 
-                resolved.emplace_back(atoms[index.get()].get());
+                resolved.emplace_back(
+                    &atoms[static_cast<std::ptrdiff_t>(index.get())]
+                );
             }
 
             return resolved;

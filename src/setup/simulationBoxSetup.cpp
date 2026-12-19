@@ -132,11 +132,11 @@ namespace setup
         std::ranges::for_each(simBox.get_molecules(), setAtomNamesOfMolecule);
 
         std::ranges::for_each(
-            simBox.get_atoms(),
+            simBox.getAtomsNew(),
             [](auto &atom)
             {
-                atom->set_name(
-                    utilities::firstLetterToUpperCaseCopy(atom->get_name())
+                atom.set_name(
+                    utilities::firstLetterToUpperCaseCopy(atom.get_name())
                 );
             }
         );

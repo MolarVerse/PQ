@@ -169,6 +169,7 @@ namespace molsys
         );
         void buildAtomIndexLookup();
         void clearAtomIndexLookup();
+        void clearAtoms();
 
         [[nodiscard]] std::vector<Pos>   flattenPositions() const;
         [[nodiscard]] std::vector<Force> flattenForces() const;
@@ -229,7 +230,6 @@ namespace molsys
         CONST_GETTER(_externalToInternalGlobalVDWTypes);
         CONST_GETTER(_boxSetViaStartFile);
 
-        GETTER(_atoms);
         GETTER(_molecules);
         GETTER(_box);
         GETTER(_moleculeTypes);

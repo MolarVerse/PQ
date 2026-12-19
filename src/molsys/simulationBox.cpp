@@ -386,6 +386,11 @@ namespace molsys
     void SimulationBox::clearAtomIndexLookup() { _atomIndexOffsets.clear(); }
 
     /**
+     * @brief removes all atoms from the flat atom storage
+     */
+    void SimulationBox::clearAtoms() { _atoms.clear(); }
+
+    /**
      * @brief find molecule by atom index
      *
      * @details return a pair of a pointer to the molecule and the index of the

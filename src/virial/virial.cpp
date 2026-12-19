@@ -52,17 +52,17 @@ namespace virial
 
         VirialPerMol virial = VirialPerMol::zero();
 
-        for (auto &atom : simulationBox.get_atoms())
+        for (auto &atom : simulationBox.getAtomsNew())
         {
-            const auto forcexyz      = atom->get_force();
-            const auto shiftForcexyz = atom->get_shiftForce();
-            const auto xyz           = atom->get_position();
+            const auto forcexyz      = atom.get_force();
+            const auto shiftForcexyz = atom.get_shiftForce();
+            const auto xyz           = atom.get_position();
 
             const auto tensor = tensorProduct(xyz, forcexyz);
 
             virial += tensor + diagonalMatrix(shiftForcexyz);
 
-            atom->set_shiftForce(ShiftForce::zero());
+            atom.set_shiftForce(ShiftForce::zero());
         }
 
         return virial;

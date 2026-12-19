@@ -508,8 +508,8 @@ TEST_F(TestSetup, testCheckZeroVelocities)
     const auto atom2 = std::make_shared<molsys::Atom>();
     atom1->set_velocity(linalg::Vec3D{8e-10, 0.0, 0.0} * angstrom / s);
     atom2->set_velocity(linalg::Vec3D{1.0, 2.0, 3.0} * angstrom / s);
-    simBox.get_atoms().push_back(atom1);
-    simBox.get_atoms().push_back(atom2);
+    simBox.add_atoms(atom1);
+    simBox.add_atoms(atom2);
     simBoxSetup.checkZeroVelocities();
 
     EXPECT_FALSE(setup::SimulationBoxSetup::getZeroVelocities());
@@ -624,8 +624,8 @@ TEST_F(TestSetup, testWriteSetupInfo)
 
     const auto atom1 = std::make_shared<molsys::Atom>();
     const auto atom2 = std::make_shared<molsys::Atom>();
-    simBox.get_atoms().push_back(atom1);
-    simBox.get_atoms().push_back(atom2);
+    simBox.add_atoms(atom1);
+    simBox.add_atoms(atom2);
     auto simBox2 = simBox;
     simBox.copy(simBox2);
 
@@ -828,8 +828,8 @@ TEST_F(TestZeroVelocityWarning, SilentWithNonZeroVelocity)
     const auto atom1 = std::make_shared<molsys::Atom>();
     const auto atom2 = std::make_shared<molsys::Atom>();
     atom2->set_velocity(linalg::Vec3D{0.0, 0.0, 1.0} * angstrom / s);
-    simBox.get_atoms().push_back(atom1);
-    simBox.get_atoms().push_back(atom2);
+    simBox.add_atoms(atom1);
+    simBox.add_atoms(atom2);
 
     setup::SimulationBoxSetup simBoxSetup(*_engine);
     simBoxSetup.checkZeroVelocities();

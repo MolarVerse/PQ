@@ -48,21 +48,11 @@ namespace engine
        protected:
         void _combineInnerOuterForces();
 
-        void _addCurrentForcesToInnerAndReset(
-            std::vector<std::shared_ptr<molsys::Atom>>& atoms
-        );
-        void _addScaledCurrentForcesToInnerAndReset(
-            std::vector<std::shared_ptr<molsys::Atom>>& atoms,
-            double                                      globalSmF
-        );
+        void _addCurrentForcesToInnerAndReset();
+        void _addScaledCurrentForcesToInnerAndReset(double globalSmF);
 
-        void _addCurrentForcesToOuterAndReset(
-            std::vector<std::shared_ptr<molsys::Atom>>& atoms
-        );
-        void _addScaledCurrentForcesToOuterAndReset(
-            std::vector<std::shared_ptr<molsys::Atom>>& atoms,
-            double                                      globalSmF
-        );
+        void _addCurrentForcesToOuterAndReset();
+        void _addScaledCurrentForcesToOuterAndReset(double globalSmF);
 
         void _scaleSmoothingMoleculeForcesInner();
         void _scaleSmoothingMoleculeForcesOuter();

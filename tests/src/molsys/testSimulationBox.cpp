@@ -675,20 +675,20 @@ TEST_F(TestSimulationBox, removeNetForce)
  */
 TEST_F(TestSimulationBox, updateOldPositions)
 {
-    _simulationBox->get_atoms()[0]->set_positionOld(
+    _simulationBox->getAtomsNew()[0].set_positionOld(
         linalg::Vec3D{9.0, 9.0, 9.0} * angstrom
     );
-    _simulationBox->get_atoms()[1]->set_positionOld(
+    _simulationBox->getAtomsNew()[1].set_positionOld(
         linalg::Vec3D{9.0, 9.0, 9.0} * angstrom
     );
 
     _simulationBox->updateOldPositions();
 
-    for (const auto &atom : _simulationBox->get_atoms())
+    for (const auto &atom : _simulationBox->getAtomsNew())
     {
         EXPECT_VECTOR_NEAR(
-            atom->get_positionOld().numerical_value_in(angstrom),
-            atom->get_position().numerical_value_in(angstrom),
+            atom.get_positionOld().numerical_value_in(angstrom),
+            atom.get_position().numerical_value_in(angstrom),
             1e-10
         );
     }
@@ -844,26 +844,26 @@ TEST_F(TestSimulationBox, forceMetricsAndAtomStateUpdates)
     using linalg::Vec3D;
 
     size_t index = 1;
-    for (auto &atom : _simulationBox->get_atoms())
+    for (auto &atom : _simulationBox->getAtomsNew())
     {
         const auto value = static_cast<double>(index++);
-        atom->set_velocity(linalg::Vec3D{value, 0.0, 0.0} * angstrom / s);
-        atom->set_force(
+        atom.set_velocity(linalg::Vec3D{value, 0.0, 0.0} * angstrom / s);
+        atom.set_force(
             {value * kcal_per_mol / angstrom,
              -value * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom}
         );
-        atom->set_forceInner(
+        atom.set_forceInner(
             {value * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom}
         );
-        atom->set_forceOuter(
+        atom.set_forceOuter(
             {0.0 * kcal_per_mol / angstrom,
              value * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom}
         );
-        atom->set_qmCharge(value * elementary_charge);
+        atom.set_qmCharge(value * elementary_charge);
     }
 
     _simulationBox->updateOldVelocities();
@@ -877,32 +877,32 @@ TEST_F(TestSimulationBox, forceMetricsAndAtomStateUpdates)
     _simulationBox->resetForcesInner();
     _simulationBox->resetForcesOuter();
     _simulationBox->resetQMCharges();
-    for (const auto &atom : _simulationBox->get_atoms())
+    for (const auto &atom : _simulationBox->getAtomsNew())
     {
-        EXPECT_EQ(atom->get_forceInner(), Force3D::zero());
-        EXPECT_EQ(atom->get_forceOuter(), Force3D::zero());
-        EXPECT_FALSE(atom->get_qmCharge().has_value());
+        EXPECT_EQ(atom.get_forceInner(), Force3D::zero());
+        EXPECT_EQ(atom.get_forceOuter(), Force3D::zero());
+        EXPECT_FALSE(atom.get_qmCharge().has_value());
     }
 
-    for (auto &atom : _simulationBox->get_atoms())
+    for (auto &atom : _simulationBox->getAtomsNew())
     {
-        atom->set_forceInner(
+        atom.set_forceInner(
             {1.0 * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom}
         );
-        atom->set_forceOuter(
+        atom.set_forceOuter(
             {0.0 * kcal_per_mol / angstrom,
              1.0 * kcal_per_mol / angstrom,
              0.0 * kcal_per_mol / angstrom}
         );
     }
     _simulationBox->resetAllForces();
-    for (const auto &atom : _simulationBox->get_atoms())
+    for (const auto &atom : _simulationBox->getAtomsNew())
     {
-        EXPECT_EQ(atom->get_force(), Force3D::zero());
-        EXPECT_EQ(atom->get_forceInner(), Force3D::zero());
-        EXPECT_EQ(atom->get_forceOuter(), Force3D::zero());
+        EXPECT_EQ(atom.get_force(), Force3D::zero());
+        EXPECT_EQ(atom.get_forceInner(), Force3D::zero());
+        EXPECT_EQ(atom.get_forceOuter(), Force3D::zero());
     }
 
     const auto firstPosition =

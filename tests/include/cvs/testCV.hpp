@@ -136,7 +136,7 @@ inline molsys::Atom *TestCV::_addAtom(
 
 inline molsys::Atom *TestCV::_addAtom(const std::array<double, 3> &position)
 {
-    const auto number = _simulationBox.get_atoms().size() + 1;
+    const auto number = _simulationBox.getAtomsNew().size() + 1;
 
     return _addAtom("A" + std::to_string(number), position);
 }

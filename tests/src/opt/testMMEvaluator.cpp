@@ -163,5 +163,5 @@ TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
 
     eval2.evaluate(physicalData, box, intraNonBonded);
 
-    EXPECT_EQ(box.get_atoms()[0]->get_force(), Force3D::zero());
+    EXPECT_EQ(box.getAtomsNew()[0].get_force(), Force3D::zero());
 }

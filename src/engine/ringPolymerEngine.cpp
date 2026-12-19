@@ -244,12 +244,12 @@ namespace engine
         const auto numberOfBeads = _ringPolymerBeads.size();
 
         std::ranges::for_each(
-            get_simulationBox().get_atoms(),
+            get_simulationBox().getAtomsNew(),
             [](auto &atom)
             {
-                atom->set_position(Pos3D::zero());
-                atom->set_velocity(Vel3D::zero());
-                atom->set_force(Force3D::zero());
+                atom.set_position(Pos3D::zero());
+                atom.set_velocity(Vel3D::zero());
+                atom.set_force(Force3D::zero());
             }
         );
 
@@ -278,11 +278,11 @@ namespace engine
 
         std::ranges::for_each(_ringPolymerBeads, addCoordinates);
 
-        for (auto &atom : get_simulationBox().get_atoms())
+        for (auto &atom : get_simulationBox().getAtomsNew())
         {
-            auto position = atom->get_position();
+            auto position = atom.get_position();
             get_simulationBox().applyPBC(position);
-            atom->set_position(position);
+            atom.set_position(position);
         }
     }
 

@@ -7,6 +7,7 @@ set(molsys_source_files
     celllist.cpp
     cell.cpp
     atom.cpp
+    molView.cpp
 )
 
 if(BUILD_WITH_MPI)

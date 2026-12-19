@@ -114,8 +114,8 @@ namespace
     std::vector<Vel3D> velocitiesOf(molsys::SimulationBox &simulationBox)
     {
         std::vector<Vel3D> velocities;
-        for (const auto &atom : simulationBox.get_atoms())
-            velocities.push_back(atom->get_velocity());
+        for (const auto &atom : simulationBox.getAtomsNew())
+            velocities.push_back(atom.get_velocity());
         return velocities;
     }
 
@@ -123,8 +123,8 @@ namespace
     Momentum momentumScale(molsys::SimulationBox &simulationBox)
     {
         Momentum scale = Momentum::zero();
-        for (const auto &atom : simulationBox.get_atoms())
-            scale += atom->get_mass() * norm(atom->get_velocity());
+        for (const auto &atom : simulationBox.getAtomsNew())
+            scale += atom.get_mass() * norm(atom.get_velocity());
         return scale;
     }
 
@@ -135,11 +135,11 @@ namespace
         const auto centerOfMass = simulationBox.get_centerOfMass();
 
         AngularMomentum scale = AngularMomentum::zero();
-        for (const auto &atom : simulationBox.get_atoms())
+        for (const auto &atom : simulationBox.getAtomsNew())
         {
-            const auto relativePosition = atom->get_position() - centerOfMass;
-            scale += atom->get_mass() * norm(relativePosition) *
-                     norm(atom->get_velocity());
+            const auto relativePosition = atom.get_position() - centerOfMass;
+            scale += atom.get_mass() * norm(relativePosition) *
+                     norm(atom.get_velocity());
         }
         return scale;
     }
@@ -282,9 +282,9 @@ TEST(TestMaxwellBoltzmann, initializeVelocitiesGivesFiniteNonZeroVelocities)
     maxwellBoltzmann::MaxwellBoltzmann(generalSettings)
         .initializeVelocities(*box, toTemperature(300.0));
 
-    for (const auto &atom : box->get_atoms())
+    for (const auto &atom : box->getAtomsNew())
     {
-        const auto velocity = atom->get_velocity();
+        const auto velocity = atom.get_velocity();
         EXPECT_GT(norm(velocity), 0.0 * angstrom / s);
         for (size_t i = 0; i < 3; ++i) EXPECT_TRUE(isfinite(velocity[i]));
     }
@@ -308,12 +308,12 @@ TEST(
     for (size_t i = 0; i < box->getNumberOfAtoms(); ++i)
     {
         EXPECT_EQ(
-            box->get_atoms()[i]->get_position(),
-            reference->get_atoms()[i]->get_position()
+            box->getAtomsNew()[static_cast<std::ptrdiff_t>(i)].get_position(),
+            reference->getAtomsNew()[static_cast<std::ptrdiff_t>(i)].get_position()
         );
         EXPECT_EQ(
-            box->get_atoms()[i]->get_mass(),
-            reference->get_atoms()[i]->get_mass()
+            box->getAtomsNew()[static_cast<std::ptrdiff_t>(i)].get_mass(),
+            reference->getAtomsNew()[static_cast<std::ptrdiff_t>(i)].get_mass()
         );
     }
     EXPECT_EQ(box->get_totalMass(), reference->get_totalMass());

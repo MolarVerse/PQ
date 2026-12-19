@@ -301,16 +301,16 @@ namespace constraints
         const auto  velocities = simulationBox.flattenVelocities();
         const auto &timeStep   = _constraintSettings->get_optRattleTimeStep();
 
-        for (const auto &atom : simulationBox.get_atoms())
+        for (auto &atom : simulationBox.getAtomsNew())
         {
-            atom->set_velocity(timeStep * atom->get_force() / atom->get_mass());
+            atom.set_velocity(timeStep * atom.get_force() / atom.get_mass());
         }
 
         applyRattle(simulationBox);
 
-        for (const auto &atom : simulationBox.get_atoms())
+        for (auto &atom : simulationBox.getAtomsNew())
         {
-            atom->set_force(atom->get_mass() * atom->get_velocity() / timeStep);
+            atom.set_force(atom.get_mass() * atom.get_velocity() / timeStep);
         }
 
         simulationBox.deFlattenVelocities(velocities);

@@ -110,11 +110,11 @@ namespace configurator
         molsys::SimulationBox& simulationBox
     )
     {
-        for (auto& atom : simulationBox.get_atoms())
+        for (auto& atom : simulationBox.getAtomsNew())
         {
-            auto position = atom->get_position() - _innerRegionCenter;
+            auto position = atom.get_position() - _innerRegionCenter;
             simulationBox.applyPBC(position);
-            atom->set_position(position);
+            atom.set_position(position);
         }
 
         simulationBox.calculateCenterOfMassMolecules();
@@ -139,11 +139,11 @@ namespace configurator
         molsys::SimulationBox& simulationBox
     )
     {
-        for (auto& atom : simulationBox.get_atoms())
+        for (auto& atom : simulationBox.getAtomsNew())
         {
-            auto position = atom->get_position() + _innerRegionCenter;
+            auto position = atom.get_position() + _innerRegionCenter;
             simulationBox.applyPBC(position);
-            atom->set_position(position);
+            atom.set_position(position);
         }
 
         simulationBox.calculateCenterOfMassMolecules();

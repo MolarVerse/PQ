@@ -42,7 +42,7 @@ namespace
         for (auto _ : state)
         {
             integrator.firstStep(simBox, timeStep);
-            benchmark::DoNotOptimize(simBox.get_atoms().data());
+            benchmark::DoNotOptimize(simBox.getAtomsNew());
         }
 
         state.SetItemsProcessed(
@@ -62,7 +62,7 @@ namespace
         for (auto _ : state)
         {
             integrator.secondStep(simBox, timeStep);
-            benchmark::DoNotOptimize(simBox.get_atoms().data());
+            benchmark::DoNotOptimize(simBox.getAtomsNew());
         }
 
         state.SetItemsProcessed(

@@ -280,6 +280,6 @@ TEST_F(TestBiasManager, twoBiasesOnTheSameCV)
     );
 
     // the first bias pulls with 10, the second one pushes with 4 kcal/mol/A
-    EXPECT_NEAR(_force(_simulationBox.get_atoms()[0].get(), 0), 6.0, 1.0e-12);
-    EXPECT_NEAR(_force(_simulationBox.get_atoms()[1].get(), 0), -6.0, 1.0e-12);
+    EXPECT_NEAR(_force(&_simulationBox.getAtomsNew()[0], 0), 6.0, 1.0e-12);
+    EXPECT_NEAR(_force(&_simulationBox.getAtomsNew()[1], 0), -6.0, 1.0e-12);
 }

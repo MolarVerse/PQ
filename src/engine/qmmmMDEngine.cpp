@@ -205,7 +205,6 @@ namespace engine
 
         VirialPerMol virial     = VirialPerMol::zero();
         auto         numQMAtoms = 0.0;
-        auto        &atoms      = get_simulationBox().get_atoms();
         const auto   nSmMol     = static_cast<size_t>(distance(
             get_simulationBox().getMoleculesInsideZone(
                 molsys::HybridZone::SMOOTHING
@@ -263,7 +262,7 @@ namespace engine
                           getSettings().manostatSettings
                       ) *
                       globalSmF;
-            _addScaledCurrentForcesToInnerAndReset(atoms, globalSmF);
+            _addScaledCurrentForcesToInnerAndReset(globalSmF);
 
             // STEP 3: Setup and run MM calculation, accumulate MM forces
             // and MM virial contribution
@@ -308,7 +307,7 @@ namespace engine
                           getSettings().manostatSettings
                       ) *
                       globalSmF;
-            _addScaledCurrentForcesToOuterAndReset(atoms, globalSmF);
+            _addScaledCurrentForcesToOuterAndReset(globalSmF);
 
             // bonded interactions directly add to physical data virial
             get_physicalData().set_virial(VirialPerMol::zero());
@@ -330,7 +329,7 @@ namespace engine
                           getSettings().manostatSettings
                       ) *
                       globalSmF;
-            _addScaledCurrentForcesToOuterAndReset(atoms, globalSmF);
+            _addScaledCurrentForcesToOuterAndReset(globalSmF);
 
             // STEP 4: Scale and accumulate hybrid energies and delete temp
             // files --> following configs cannot continue if the QM calc
@@ -365,7 +364,6 @@ namespace engine
     {
         using enum molsys::Periodicity;
 
-        auto        &atoms  = get_simulationBox().get_atoms();
         VirialPerMol virial = VirialPerMol::zero();
 
         // Set number of QM atoms in physical data for output purposes
@@ -395,7 +393,7 @@ namespace engine
             get_simulationBox(),
             getSettings().manostatSettings
         );
-        _addCurrentForcesToInnerAndReset(atoms);
+        _addCurrentForcesToInnerAndReset();
 
         // STEP 2: Setup and run inter-nonbonded calculation between
         // MM-MM , CORE-MM , LAYER+SMOOTHING-MM and scale forces of
@@ -435,7 +433,7 @@ namespace engine
             get_simulationBox(),
             getSettings().manostatSettings
         );
-        _addCurrentForcesToOuterAndReset(atoms);
+        _addCurrentForcesToOuterAndReset();
 
         // STEP 3: Calculate inter-nonbonded forces between SMOOTHING
         // molecules and scale forces of smoothing molecules with (1 - smF)
@@ -462,7 +460,7 @@ namespace engine
             get_simulationBox(),
             getSettings().manostatSettings
         );
-        _addCurrentForcesToOuterAndReset(atoms);
+        _addCurrentForcesToOuterAndReset();
 
         // STEP 4: Setup and run intra-nonbonded calculation and scale
         // forces of smoothing molecules with (1 - smF)
@@ -483,7 +481,7 @@ namespace engine
             get_simulationBox(),
             getSettings().manostatSettings
         );
-        _addCurrentForcesToOuterAndReset(atoms);
+        _addCurrentForcesToOuterAndReset();
 
         // STEP 5: Run intra-bonded calculation and scale forces of
         // smoothing molecules with (1 - smF)
@@ -505,7 +503,7 @@ namespace engine
             get_simulationBox(),
             getSettings().manostatSettings
         );
-        _addCurrentForcesToOuterAndReset(atoms);
+        _addCurrentForcesToOuterAndReset();
 
         get_physicalData().set_virial(virial);
     }

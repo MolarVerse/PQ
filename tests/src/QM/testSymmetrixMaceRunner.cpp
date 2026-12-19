@@ -177,7 +177,9 @@ TEST_F(TestSymmetrixMaceRunner, convertsEnergyForcesAndVirial)
     const auto perMol =
         (1.0 * eV * avogadro_constant).numerical_value_in(kcal_per_mol);
     const auto &virial = _physicalData.get_virial();
-    const auto &force  = _simulationBox.get_atoms()[1]->get_force();
+    const auto  force =
+        _simulationBox.getAtomsNew()[static_cast<std::ptrdiff_t>(1)].get_force(
+        );
 
     EXPECT_DOUBLE_EQ(
         _physicalData.get_qmEnergy().numerical_value_in(kcal_per_mol),
@@ -223,7 +225,7 @@ TEST_F(TestSymmetrixMaceRunner, passesContinuousPositionsAcrossTheBoxBoundary)
     _run();
 
     // the first atom leaves the box at x = 0 and PQ wraps it to x = 9.9
-    _simulationBox.get_atoms()[0]->set_position(
+    _simulationBox.getAtomsNew()[0].set_position(
         {9.9 * angstrom, 2.0 * angstrom, 3.0 * angstrom}
     );
     _run();

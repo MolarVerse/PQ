@@ -72,11 +72,11 @@ namespace
         intraNonBonded::IntraNonBonded & /*intraNonBonded*/
     )
     {
-        auto &atoms = simulationBox.get_atoms();
-        atoms[0]->set_force(
+        auto atoms = simulationBox.getAtomsNew();
+        atoms[0].set_force(
             linalg::Vec3D(4.0, 2.0, 0.0) * kcal_per_mol / angstrom
         );
-        atoms[1]->set_force(Force3D::zero());
+        atoms[1].set_force(Force3D::zero());
         physicalData.addBondEnergy(1.0 * kcal_per_mol);
     }
 
@@ -233,9 +233,9 @@ TEST(TestOptEngine, evaluateConstrainedProjectsTheForcesOntoShake)
 
     EXPECT_NEAR(energy.numerical_value_in(kcal_per_mol), 1.0, 1e-12);
 
-    const auto &atoms = simulationBox->get_atoms();
+    const auto atoms = simulationBox->getAtomsNew();
     EXPECT_THAT(
-        atoms[0]->get_force().numerical_value_in(kcal_per_mol / angstrom),
+        atoms[0].get_force().numerical_value_in(kcal_per_mol / angstrom),
         testing::ElementsAre(
             testing::DoubleNear(1.0, 1e-9),
             testing::DoubleNear(2.0, 1e-9),
@@ -243,7 +243,7 @@ TEST(TestOptEngine, evaluateConstrainedProjectsTheForcesOntoShake)
         )
     );
     EXPECT_THAT(
-        atoms[1]->get_force().numerical_value_in(kcal_per_mol / angstrom),
+        atoms[1].get_force().numerical_value_in(kcal_per_mol / angstrom),
         testing::ElementsAre(
             testing::DoubleNear(3.0, 1e-9),
             testing::DoubleNear(0.0, 1e-9),
@@ -273,7 +273,7 @@ TEST(TestOptEngine, evaluateConstrainedWithoutConstraintsKeepsTheForces)
     );
 
     EXPECT_THAT(
-        simulationBox->get_atoms()[0]->get_force().numerical_value_in(
+        simulationBox->getAtomsNew()[0].get_force().numerical_value_in(
             kcal_per_mol / angstrom
         ),
         testing::ElementsAre(4.0, 2.0, 0.0)

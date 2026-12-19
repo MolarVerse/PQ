@@ -125,7 +125,7 @@ TEST(TestFrame, copiesAtomsInMoleculeOrder)
 TEST(TestFrame, qmChargeReplacesPartialCharge)
 {
     auto simulationBox = makeSimulationBox();
-    simulationBox.get_atoms()[1]->set_qmCharge(-0.5 * elementary_charge);
+    simulationBox.getAtomsNew()[1].set_qmCharge(-0.5 * elementary_charge);
 
     const out::Frame frame{simulationBox};
 
@@ -140,7 +140,7 @@ TEST(TestFrame, doesNotFollowLaterChanges)
     auto             simulationBox = makeSimulationBox();
     const out::Frame frame{simulationBox};
 
-    simulationBox.get_atoms()[0]->set_position(
+    simulationBox.getAtomsNew()[0].set_position(
         linalg::Vec3D(0.0, 0.0, 0.0) * angstrom
     );
     simulationBox.get_box()->scaleBox(linalg::diagonalMatrix(2.0));

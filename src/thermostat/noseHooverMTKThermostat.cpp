@@ -213,9 +213,9 @@ namespace thermostat
             chi[length - 1] += 0.5 * subStep * force(length - 1);
         }
 
-        for (const auto &atom : simulationBox.get_atoms())
+        for (auto &atom : simulationBox.getAtomsNew())
         {
-            atom->set_velocity(velocityScale * atom->get_velocity());
+            atom.set_velocity(velocityScale * atom.get_velocity());
         }
     }
 

@@ -214,8 +214,8 @@ namespace benchSetup
         const auto factor = mstd::sqrt(
             tempRatio(temperature, simulationBox.calculateTemperature())
         );
-        for (auto& atom : simulationBox.get_atoms())
-            atom->set_velocity(atom->get_velocity() * factor);
+        for (auto& atom : simulationBox.getAtomsNew())
+            atom.set_velocity(atom.get_velocity() * factor);
     }
 }   // namespace benchSetup
 

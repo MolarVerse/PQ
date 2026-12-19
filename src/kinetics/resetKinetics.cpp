@@ -144,8 +144,8 @@ namespace kinetics
         const auto lambda = mstd::sqrt(tempRatio(targetTemp, temperature));
 
         std::ranges::for_each(
-            simulationBox.get_atoms(),
-            [lambda](auto &atom) { atom->scaleVelocity(lambda); }
+            simulationBox.getAtomsNew(),
+            [lambda](auto &atom) { atom.scaleVelocity(lambda); }
         );
     }
 
@@ -167,9 +167,9 @@ namespace kinetics
             momentum / simulationBox.get_totalMass();
 
         std::ranges::for_each(
-            simulationBox.get_atoms(),
+            simulationBox.getAtomsNew(),
             [momentumCorrection](auto &atom)
-            { atom->add_velocity(-momentumCorrection); }
+            { atom.add_velocity(-momentumCorrection); }
         );
     }
 
@@ -194,13 +194,13 @@ namespace kinetics
 
         auto addInertiaOfAtom = [&helperMatrix, &centerOfMass](const auto &atom)
         {
-            auto       relativePosition = atom->get_position() - centerOfMass;
+            auto       relativePosition = atom.get_position() - centerOfMass;
             const auto tensor =
                 tensorProduct(relativePosition, relativePosition);
-            helperMatrix += tensor * atom->get_mass();
+            helperMatrix += tensor * atom.get_mass();
         };
 
-        std::ranges::for_each(simulationBox.get_atoms(), addInertiaOfAtom);
+        std::ranges::for_each(simulationBox.getAtomsNew(), addInertiaOfAtom);
 
         const auto inertia =
             -helperMatrix + linalg::diagonalMatrix(linalg::trace(helperMatrix));
@@ -209,11 +209,11 @@ namespace kinetics
 
         auto correctVelocities = [&angularVelocity, &centerOfMass](auto &atom)
         {
-            auto relativePosition = atom->get_position() - centerOfMass;
-            atom->add_velocity(-cross(angularVelocity, relativePosition));
+            auto relativePosition = atom.get_position() - centerOfMass;
+            atom.add_velocity(-cross(angularVelocity, relativePosition));
         };
 
-        std::ranges::for_each(simulationBox.get_atoms(), correctVelocities);
+        std::ranges::for_each(simulationBox.getAtomsNew(), correctVelocities);
     }
 
     /**
@@ -238,8 +238,8 @@ namespace kinetics
             forceVector / simulationBox.getNumberOfAtoms();
 
         std::ranges::for_each(
-            simulationBox.get_atoms(),
-            [forceCorrection](auto &atom) { atom->add_force(-forceCorrection); }
+            simulationBox.getAtomsNew(),
+            [forceCorrection](auto &atom) { atom.add_force(-forceCorrection); }
         );
     }
 

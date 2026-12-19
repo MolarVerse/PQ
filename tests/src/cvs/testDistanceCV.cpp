@@ -280,7 +280,7 @@ TEST_F(TestDistanceCV, applyBiasForceEqualsTheNumericalGradient)
 
     for (const auto &geometry : geometries)
     {
-        _simulationBox.get_atoms().clear();
+        _simulationBox.clearAtoms();
         auto *atom1 = _addAtom(geometry[0]);
         auto *atom2 = _addAtom(geometry[1]);
 

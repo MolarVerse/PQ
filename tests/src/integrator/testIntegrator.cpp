@@ -43,7 +43,7 @@ TEST_F(TestIntegrator, integrateVelocities)
 {
     const auto timeStep = 0.1 * fs;
     integrator::Integrator::integrateVelocities(
-        _box->get_atoms()[0].get(),
+        _box->getAtomsNew()[0],
         timeStep
     );
     EXPECT_EQ(
@@ -51,7 +51,7 @@ TEST_F(TestIntegrator, integrateVelocities)
         linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s
     );
     integrator::Integrator::integrateVelocities(
-        _box->get_atoms()[1].get(),
+        _box->getAtomsNew()[1],
         timeStep
     );
 
@@ -78,7 +78,7 @@ TEST_F(TestIntegrator, integratePositions)
 {
     const auto timeStep = 0.1 * fs;
     integrator::Integrator::integratePositions(
-        _box->get_atoms()[0].get(),
+        _box->getAtomsNew()[0],
         *_box,
         timeStep
     );
@@ -87,7 +87,7 @@ TEST_F(TestIntegrator, integratePositions)
         linalg::Vec3D(0.0, 0.0, 0.0) * angstrom
     );
     integrator::Integrator::integratePositions(
-        _box->get_atoms()[1].get(),
+        _box->getAtomsNew()[1],
         *_box,
         timeStep
     );
@@ -191,14 +191,14 @@ TEST_F(TestIntegrator, secondStep)
 
 TEST_F(TestIntegrator, velocityVerletZeroForceKeepsFreeParticleVelocity)
 {
-    auto *atom = _box->get_atoms()[1].get();
-    atom->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
-    atom->set_velocity(linalg::Vec3D(2.0, -3.0, 4.0) * angstrom / s);
-    atom->set_force(Force3D::zero());
+    auto atom = _box->getAtomsNew()[1];
+    atom.set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    atom.set_velocity(linalg::Vec3D(2.0, -3.0, 4.0) * angstrom / s);
+    atom.set_force(Force3D::zero());
 
     const auto initialPosition =
-        atom->get_position().numerical_value_in(angstrom);
-    const auto initialVelocity = atom->get_velocity();
+        atom.get_position().numerical_value_in(angstrom);
+    const auto initialVelocity = atom.get_velocity();
 
     const auto timeStep = 0.2 * fs;
     _integrator->firstStep(*_box, timeStep);
@@ -210,28 +210,28 @@ TEST_F(TestIntegrator, velocityVerletZeroForceKeepsFreeParticleVelocity)
                               (1.0 * fs).numerical_value_in(s);
 
     EXPECT_DOUBLE_EQ(
-        atom->get_velocity()[0].numerical_value_in(angstrom / s),
+        atom.get_velocity()[0].numerical_value_in(angstrom / s),
         initialVelocity[0].numerical_value_in(angstrom / s)
     );
     EXPECT_DOUBLE_EQ(
-        atom->get_velocity()[1].numerical_value_in(angstrom / s),
+        atom.get_velocity()[1].numerical_value_in(angstrom / s),
         initialVelocity[1].numerical_value_in(angstrom / s)
     );
     EXPECT_DOUBLE_EQ(
-        atom->get_velocity()[2].numerical_value_in(angstrom / s),
+        atom.get_velocity()[2].numerical_value_in(angstrom / s),
         initialVelocity[2].numerical_value_in(angstrom / s)
     );
 
     EXPECT_DOUBLE_EQ(
-        atom->get_position()[0].numerical_value_in(angstrom),
+        atom.get_position()[0].numerical_value_in(angstrom),
         expectedPosition[0]
     );
     EXPECT_DOUBLE_EQ(
-        atom->get_position()[1].numerical_value_in(angstrom),
+        atom.get_position()[1].numerical_value_in(angstrom),
         expectedPosition[1]
     );
     EXPECT_DOUBLE_EQ(
-        atom->get_position()[2].numerical_value_in(angstrom),
+        atom.get_position()[2].numerical_value_in(angstrom),
         expectedPosition[2]
     );
 }

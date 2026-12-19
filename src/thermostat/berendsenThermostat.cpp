@@ -83,8 +83,8 @@ namespace thermostat
             1.0 + (timeRatio * (tempRatio - 1.0)).numerical_value_in(one)
         );
 
-        for (const auto &atom : simulationBox.get_atoms())
-            atom->scaleVelocity(berendsenFactor);
+        for (auto &atom : simulationBox.getAtomsNew())
+            atom.scaleVelocity(berendsenFactor);
 
         physicalData.set_temperature(
             Temperature{

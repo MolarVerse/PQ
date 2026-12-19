@@ -42,11 +42,11 @@ namespace engine
      */
     void HybridMDEngine::_combineInnerOuterForces()
     {
-        for (auto& atom : get_simulationBox().get_atoms())
+        for (auto& atom : get_simulationBox().getAtomsNew())
         {
-            const auto innerForce = atom->get_forceInner();
-            const auto outerForce = atom->get_forceOuter();
-            atom->set_force(innerForce + outerForce);
+            const auto innerForce = atom.get_forceInner();
+            const auto outerForce = atom.get_forceOuter();
+            atom.set_force(innerForce + outerForce);
         }
     }
 
@@ -59,14 +59,12 @@ namespace engine
      * force accumulator using addForceInner(), then resets all forces in the
      * simulation box to zero.
      */
-    void HybridMDEngine::_addCurrentForcesToInnerAndReset(
-        std::vector<std::shared_ptr<molsys::Atom>>& atoms
-    )
+    void HybridMDEngine::_addCurrentForcesToInnerAndReset()
     {
-        for (auto& atom : atoms)
+        for (auto& atom : get_simulationBox().getAtomsNew())
         {
-            const auto force = atom->get_force();
-            atom->add_forceInner(force);
+            const auto force = atom.get_force();
+            atom.add_forceInner(force);
         }
 
         get_simulationBox().resetForces();
@@ -87,14 +85,13 @@ namespace engine
      * global smoothing factor.
      */
     void HybridMDEngine::_addScaledCurrentForcesToInnerAndReset(
-        std::vector<std::shared_ptr<molsys::Atom>>& atoms,
-        double                                      globalSmF
+        double globalSmF
     )
     {
-        for (auto& atom : atoms)
+        for (auto& atom : get_simulationBox().getAtomsNew())
         {
-            const auto force = atom->get_force();
-            atom->add_forceInner(force * globalSmF);
+            const auto force = atom.get_force();
+            atom.add_forceInner(force * globalSmF);
         }
 
         get_simulationBox().resetForces();
@@ -109,14 +106,12 @@ namespace engine
      * force accumulator using addForceOuter(), then resets all forces in the
      * simulation box to zero.
      */
-    void HybridMDEngine::_addCurrentForcesToOuterAndReset(
-        std::vector<std::shared_ptr<molsys::Atom>>& atoms
-    )
+    void HybridMDEngine::_addCurrentForcesToOuterAndReset()
     {
-        for (auto& atom : atoms)
+        for (auto& atom : get_simulationBox().getAtomsNew())
         {
-            const auto force = atom->get_force();
-            atom->add_forceOuter(force);
+            const auto force = atom.get_force();
+            atom.add_forceOuter(force);
         }
 
         get_simulationBox().resetForces();
@@ -137,14 +132,13 @@ namespace engine
      * global smoothing factor.
      */
     void HybridMDEngine::_addScaledCurrentForcesToOuterAndReset(
-        std::vector<std::shared_ptr<molsys::Atom>>& atoms,
-        double                                      globalSmF
+        double globalSmF
     )
     {
-        for (auto& atom : atoms)
+        for (auto& atom : get_simulationBox().getAtomsNew())
         {
-            const auto force = atom->get_force();
-            atom->add_forceOuter(force * globalSmF);
+            const auto force = atom.get_force();
+            atom.add_forceOuter(force * globalSmF);
         }
 
         get_simulationBox().resetForces();

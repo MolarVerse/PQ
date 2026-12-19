@@ -98,28 +98,28 @@ TEST(TestSteepestDescent, updateMovesAtomsByLearningRateTimesForce)
     opt.update(learningRate, 1U, box);
 
     EXPECT_DOUBLE_EQ(
-        box.get_atoms()[0]->get_position()[0].numerical_value_in(angstrom),
+        box.getAtomsNew()[0].get_position()[0].numerical_value_in(angstrom),
         0.0 + (learningRate * 0.5)
     );
     EXPECT_DOUBLE_EQ(
-        box.get_atoms()[0]->get_position()[1].numerical_value_in(angstrom),
+        box.getAtomsNew()[0].get_position()[1].numerical_value_in(angstrom),
         0.0 + (learningRate * 1.0)
     );
     EXPECT_DOUBLE_EQ(
-        box.get_atoms()[0]->get_position()[2].numerical_value_in(angstrom),
+        box.getAtomsNew()[0].get_position()[2].numerical_value_in(angstrom),
         0.0 + (learningRate * -1.0)
     );
 
     EXPECT_DOUBLE_EQ(
-        box.get_atoms()[1]->get_position()[0].numerical_value_in(angstrom),
+        box.getAtomsNew()[1].get_position()[0].numerical_value_in(angstrom),
         1.0 + (learningRate * -0.2)
     );
     EXPECT_DOUBLE_EQ(
-        box.get_atoms()[1]->get_position()[1].numerical_value_in(angstrom),
+        box.getAtomsNew()[1].get_position()[1].numerical_value_in(angstrom),
         2.0 + (learningRate * 0.3)
     );
     EXPECT_DOUBLE_EQ(
-        box.get_atoms()[1]->get_position()[2].numerical_value_in(angstrom),
+        box.getAtomsNew()[1].get_position()[2].numerical_value_in(angstrom),
         3.0 + (learningRate * 0.7)
     );
 }
@@ -141,11 +141,11 @@ TEST(TestSteepestDescent, updateStoresOldPosition)
     opt.update(0.05, 1U, box);
 
     EXPECT_EQ(
-        box.get_atoms()[0]->get_positionOld(),
+        box.getAtomsNew()[0].get_positionOld(),
         linalg::Vec3D(1.0, 2.0, 3.0) * angstrom
     );
     EXPECT_EQ(
-        box.get_atoms()[1]->get_positionOld(),
+        box.getAtomsNew()[1].get_positionOld(),
         linalg::Vec3D(4.0, 5.0, 6.0) * angstrom
     );
 }
@@ -170,7 +170,7 @@ TEST(TestSteepestDescent, updateAppliesPBCToNewPosition)
     opt.update(1.0, 1U, box);
 
     EXPECT_DOUBLE_EQ(
-        box.get_atoms()[0]->get_position()[0].numerical_value_in(angstrom),
+        box.getAtomsNew()[0].get_position()[0].numerical_value_in(angstrom),
         1.0
     );
 }
@@ -192,11 +192,11 @@ TEST(TestSteepestDescent, updateIsNoOpWithZeroLearningRate)
     opt.update(0.0, 1U, box);
 
     EXPECT_EQ(
-        box.get_atoms()[0]->get_position(),
+        box.getAtomsNew()[0].get_position(),
         linalg::Vec3D(1.0, 2.0, 3.0) * angstrom
     );
     EXPECT_EQ(
-        box.get_atoms()[1]->get_position(),
+        box.getAtomsNew()[1].get_position(),
         linalg::Vec3D(4.0, 5.0, 6.0) * angstrom
     );
 }
