@@ -91,8 +91,8 @@ namespace virial
 
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            const auto forcexyz = atom->get_force();
-            const auto xyz      = atom->get_position();
+            const auto forcexyz = atom.get_force();
+            const auto xyz      = atom.get_position();
 
             virial += tensorProduct(xyz, forcexyz);
         }

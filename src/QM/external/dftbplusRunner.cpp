@@ -78,16 +78,16 @@ namespace QM
         size_t atomIndex = 1;
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            const auto iter   = find(uniqueAtomNames, atom->get_name());
+            const auto iter   = find(uniqueAtomNames, atom.get_name());
             const auto atomId = distance(uniqueAtomNames.begin(), iter) + 1;
 
             coordsFile << std::format(
                 "{:5d} {:5d}\t{:16.12f}\t{:16.12f}\t{:16.12f}\n",
                 atomIndex,
                 atomId,
-                atom->get_position()[0].numerical_value_in(angstrom),
-                atom->get_position()[1].numerical_value_in(angstrom),
-                atom->get_position()[2].numerical_value_in(angstrom)
+                atom.get_position()[0].numerical_value_in(angstrom),
+                atom.get_position()[1].numerical_value_in(angstrom),
+                atom.get_position()[2].numerical_value_in(angstrom)
             );
             ++atomIndex;
         }

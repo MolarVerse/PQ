@@ -81,16 +81,6 @@ namespace molsys
     }
 
     /**
-     * @brief clone simulationBox object
-     *
-     * @return std::shared_ptr<SimulationBox>
-     */
-    std::shared_ptr<SimulationBox> SimulationBox::clone() const
-    {
-        return std::make_shared<SimulationBox>(*this);
-    }
-
-    /**
      * @brief finds molecule by moleculeType if size_t
      *
      * @param moleculeType
@@ -1012,11 +1002,11 @@ namespace molsys
         Force3D totalForce = Force::zero();
 
         for (const auto& atom : getActiveAtoms())
-            totalForce += atom->get_force();
+            totalForce += atom.get_force();
 
         const auto correctionForce = -totalForce / static_cast<double>(nAtoms);
 
-        for (auto& atom : getActiveAtoms()) atom->add_force(correctionForce);
+        for (auto& atom : getActiveAtoms()) atom.add_force(correctionForce);
     }
 
     /**

@@ -84,7 +84,7 @@ namespace molsys
     {
         std::set<std::string> uniqueQMAtomNames;
         for (const auto &atom : getActiveAtoms())
-            uniqueQMAtomNames.insert(atom->get_name());
+            uniqueQMAtomNames.insert(atom.get_name());
         return uniqueQMAtomNames;
     }
 
@@ -196,7 +196,7 @@ namespace molsys
         auto addPositions = [&positions](const auto &atom)
         {
             const auto position =
-                atom->get_position().numerical_value_in(angstrom);
+                atom.get_position().numerical_value_in(angstrom);
 
             positions.push_back(position[0]);
             positions.push_back(position[1]);
