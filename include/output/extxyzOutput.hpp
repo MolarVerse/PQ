@@ -24,10 +24,13 @@
 #define OUTPUT__EXTXYZ_OUTPUT_HPP
 
 #include <cstddef>
+#include <string_view>
 
 #include "staticMatrix.hpp"
 #include "textBuffer.hpp"
 #include "unitAwareOutput.hpp"
+
+struct OutputUnits;   // forward declaration
 
 namespace out
 {
@@ -35,7 +38,7 @@ namespace out
 
     /**
      * @brief extended xyz trajectory with positions, velocities, forces and
-     * charges of each frame in PQ units
+     * charges of each frame in the configured output units
      */
     class ExtxyzOutput : public UnitAwareOutput
     {
@@ -49,6 +52,11 @@ namespace out
 
        private:
         void _appendTensor(const linalg::tensor3D &tensor);
+        void _appendUnits(const OutputUnits &outputUnits);
+        void _appendUnitKey(std::string_view key, std::string_view unit);
+
+        [[nodiscard]]
+        static bool _isPQUnits(const OutputUnits &outputUnits);
     };
 
 }   // namespace out
