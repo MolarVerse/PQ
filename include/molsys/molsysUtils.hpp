@@ -23,6 +23,8 @@
 #ifndef MOLSYS__MOLSYS_UTILS_HPP
 #define MOLSYS__MOLSYS_UTILS_HPP
 
+#include <optional>
+
 #include "units/quantity.hpp"
 #include "units/unit_types.hpp"
 
@@ -64,10 +66,12 @@ namespace molsys
     );
 
     template <CenterType centerType, AtomPointer AtomPtr>
+    requires(centerType == CenterType::CenterOfMass)
     [[nodiscard]]
     Pos3D calcCenter(
         const std::vector<AtomPtr> &atoms,
-        const Box                  &simulationBox
+        const Box                  &simulationBox,
+        std::optional<Mass>         totalMass = std::nullopt
     );
 
     template <CenterType centerType, AtomPointer AtomPtr>

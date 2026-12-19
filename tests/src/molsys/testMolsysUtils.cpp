@@ -115,6 +115,45 @@ TEST(TestMolsysUtils, centerOfMassWithoutReferenceIsThePlainWeightedMean)
     expectPosition(center, 2.75, 0.0, 0.0);
 }
 
+TEST(TestMolsysUtils, centerOfMassWithTheGivenTotalMassEqualsTheSummedOne)
+{
+    const auto atoms = makeAtoms(
+        {{.x = 9.5, .weightInGPerMol = 1.0},
+         {.x = 0.5, .weightInGPerMol = 3.0},
+         {.x = 4.0, .weightInGPerMol = 2.0}}
+    );
+    const auto box = makeBox();
+
+    const auto summed =
+        molsys::calcCenter<molsys::CenterType::CenterOfMass>(atoms, box);
+    const auto given = molsys::calcCenter<molsys::CenterType::CenterOfMass>(
+        atoms,
+        box,
+        6.0 * g_per_mol
+    );
+
+    // (1 * 9.5 + 3 * 0.5 + 2 * 4.0) / 6
+    expectPosition(summed, 19.0 / 6.0, 0.0, 0.0);
+    expectPosition(given, 19.0 / 6.0, 0.0, 0.0);
+}
+
+TEST(TestMolsysUtils, centerOfMassUsesTheGivenTotalMassWithoutSummingUp)
+{
+    const auto atoms = makeAtoms(
+        {{.x = 9.5, .weightInGPerMol = 1.0}, {.x = 0.5, .weightInGPerMol = 3.0}}
+    );
+    const auto box = makeBox();
+
+    const auto center = molsys::calcCenter<molsys::CenterType::CenterOfMass>(
+        atoms,
+        box,
+        8.0 * g_per_mol
+    );
+
+    // the given mass is taken as it is: (1 * 9.5 + 3 * 0.5) / 8
+    expectPosition(center, 11.0 / 8.0, 0.0, 0.0);
+}
+
 TEST(TestMolsysUtils, centerOfMassWithReferenceUsesTheMinimumImage)
 {
     const auto atoms = makeAtoms(

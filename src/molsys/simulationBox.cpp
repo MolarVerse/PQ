@@ -626,7 +626,8 @@ namespace molsys
      */
     void SimulationBox::calculateCenterOfMass()
     {
-        _centerOfMass = calcCenter<CenterType::CenterOfMass>(_atoms, *_box);
+        _centerOfMass =
+            calcCenter<CenterType::CenterOfMass>(_atoms, *_box, _totalMass);
     }
 
     /**
