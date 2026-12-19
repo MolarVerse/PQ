@@ -52,10 +52,10 @@ namespace QM
         file << simulationBox.getNumberOfActiveAtoms() << "\n\n";
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            const auto pos = atom->get_position().numerical_value_in(angstrom);
+            const auto pos = atom.get_position().numerical_value_in(angstrom);
             file << std::format(
                 "{} {:.12f} {:.12f} {:.12f}\n",
-                atom->get_name(),
+                atom.get_name(),
                 pos[0],
                 pos[1],
                 pos[2]

@@ -102,8 +102,7 @@ namespace molsys
        public:
         SimulationBox();
 
-        void                                         copy(const SimulationBox&);
-        [[nodiscard]] std::shared_ptr<SimulationBox> clone() const;
+        void copy(const SimulationBox&);
 
         void checkCoulRadiusCutoff(
             const ExceptionType&,

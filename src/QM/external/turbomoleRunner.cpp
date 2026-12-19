@@ -56,14 +56,14 @@ namespace QM
 
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            const auto pos = atom->get_position().numerical_value_in(bohr);
+            const auto pos = atom.get_position().numerical_value_in(bohr);
 
             coordsFile << std::format(
                 "   {:16.12f}   {:16.12f}   {:16.12f}   {}\n",
                 pos[0],
                 pos[1],
                 pos[2],
-                atom->get_name()
+                atom.get_name()
             );
         }
 

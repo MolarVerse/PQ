@@ -714,10 +714,6 @@ TEST_F(TestSimulationBox, copyOwnsIndependentAtoms)
             .get(),
         &copied.get_atoms(GlobalAtomIndex{0})
     );
-
-    const auto cloned = _simulationBox->clone();
-    ASSERT_NE(cloned, nullptr);
-    EXPECT_EQ(cloned->getNumberOfAtoms(), _simulationBox->getNumberOfAtoms());
 }
 
 TEST_F(TestSimulationBox, validatesHybridIndexLists)
