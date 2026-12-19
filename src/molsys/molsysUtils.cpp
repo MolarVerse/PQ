@@ -17,7 +17,7 @@ namespace molsys
          * @brief Specialization for calculating the geometrical center of a
          * group of atoms
          *
-         * @tparam
+         * @tparam UsePBC Whether the distances are minimum-imaged in the box
          */
         template <bool UsePBC>
         struct CenterCalculator<CenterType::GeometricalCenter, UsePBC>
@@ -41,7 +41,7 @@ namespace molsys
          * @brief Specialization for calculating the center of mass of a
          * group of atoms
          *
-         * @tparam
+         * @tparam UsePBC Whether the distances are minimum-imaged in the box
          */
         template <bool UsePBC>
         struct CenterCalculator<CenterType::CenterOfMass, UsePBC>
