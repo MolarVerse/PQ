@@ -81,6 +81,9 @@ namespace cv
         GyrationRadiusResult _computeCache(
             const molsys::SimulationBox &simulationBox
         ) const override;
+
+        [[nodiscard]]
+        Pos3D _getReferencePoint() const;
     };
 
 }   // namespace cv

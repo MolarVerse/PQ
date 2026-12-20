@@ -122,6 +122,8 @@ namespace cv
         physicalData::PhysicalData  &physicalData
     )
     {
+        CVCacheManager cvCacheManager(_cvRegistry);
+
         _updateCVValues(simulationBox);
 
         auto totalEnergy = EnergyPerMol::zero();
@@ -208,4 +210,29 @@ namespace cv
         return virial;
     }
 
+    /**
+     * @brief Constructs a CVCacheManager with the given CV registry reference.
+     *
+     * @param cvRegistry Reference to the CV registry to be used by the cache
+     * manager.
+     */
+    CVCacheManager::CVCacheManager(CVRegistry &cvRegistry)
+        : _cvRegistry(cvRegistry)
+    {
+    }
+
+    /**
+     * @brief Destructs the CVCacheManager.
+     *
+     * @details This destructor is responsible for any necessary cleanup
+     * related to the CV cache management. Currently, it relies on the default
+     * behavior provided by the compiler.
+     */
+    CVCacheManager::~CVCacheManager()
+    {
+        for (auto &[label, cvEntry] : _cvRegistry.get())
+        {
+            std::visit([](auto &cvPtr) { cvPtr->clearCache(); }, cvEntry);
+        }
+    }
 }   // namespace cv

@@ -28,7 +28,7 @@ namespace cv
             result.centerResult = calcCenterFullBlown<CenterType::CenterOfMass>(
                 get_atoms(),
                 *simulationBox.get_box(),
-                Pos3D::zero()
+                _getReferencePoint()
             );
         }
         else
@@ -37,21 +37,24 @@ namespace cv
                 calcCenterFullBlown<CenterType::GeometricalCenter>(
                     get_atoms(),
                     *simulationBox.get_box(),
-                    Pos3D::zero()
+                    _getReferencePoint()
                 );
         }
 
-        const auto      center       = result.centerResult.center;
-        DistanceSquared sumDistances = DistanceSquared::zero();
-        for (size_t i = 0; i < result.centerResult.displacements.size(); ++i)
+        // center in the frame of the displacements (both relative to ref)
+        auto center = result.centerResult.center - _getReferencePoint();
+        simulationBox.applyPBC(center);
+
+        DistanceSquared sum = DistanceSquared::zero();
+        for (size_t idx = 0; idx < result.centerResult.displacements.size();
+             ++idx)
         {
-            const auto &displacement = result.centerResult.displacements[i];
-            const auto &weight       = result.centerResult.weights[i];
-            sumDistances += weight * normSquared(displacement - center);
+            auto &disp  = result.centerResult.displacements[idx];
+            disp       -= center;   // now: r_i - r_center, what the force needs
+            sum        += result.centerResult.weights[idx] * normSquared(disp);
         }
 
-        result.radius = sqrt(sumDistances);
-
+        result.radius = sqrt(sum);
         return result;
     }
     /**
@@ -94,7 +97,10 @@ namespace cv
                 gyrationRadius.centerResult.displacements[i];
             const auto weight = gyrationRadius.centerResult.weights[i];
 
-            get_atoms()[i]->add_force(forcePerAtom * weight * displacement);
+            get_atoms()[i]->add_force(
+                forcePerAtom * weight *
+                (displacement - gyrationRadius.centerResult.center)
+            );
         }
     }
 
@@ -108,6 +114,17 @@ namespace cv
     Pos GyrationRadiusCV::difference(const Pos &valueA, const Pos &valueB) const
     {
         return valueA - valueB;
+    }
+
+    /**
+     * @brief Get the reference point for the radius of gyration calculation
+     *
+     * @return Pos3D The reference point (position of the first atom in the
+     * group)
+     */
+    Pos3D GyrationRadiusCV::_getReferencePoint() const
+    {
+        return get_atoms().front()->get_position();
     }
 
 }   // namespace cv
