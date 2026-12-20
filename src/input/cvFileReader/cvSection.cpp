@@ -56,7 +56,7 @@ namespace input::cv
         void checkReservedLabel(const CVLabel &label, size_t lineNumber)
         {
             if (label == "step" || label == "time" ||
-                label.toString().starts_with("bias_"))
+                label.get().starts_with("bias_"))
             {
                 throw exc::CVFileException(
                     std::format(
@@ -205,7 +205,8 @@ namespace input::cv
         ::cv::CVSpec spec{
             .label       = label,
             .type        = type,
-            .atomIndices = atomIndices
+            .atomIndices = atomIndices,
+            .settings    = settings
         };
 
         const auto &existing = _registry->getCVSpec(label);
