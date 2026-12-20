@@ -135,8 +135,8 @@ namespace virial
 
             for (const auto &atom : molecule.get_atoms())
             {
-                const auto forcexyz = atom->get_force();
-                const auto xyz      = atom->get_position();
+                const auto &forcexyz = atom.get_force();
+                const auto &xyz      = atom.get_position();
 
                 auto dxyz = xyz - centerOfMass;
 

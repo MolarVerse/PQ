@@ -1212,7 +1212,7 @@ namespace
         {
             for (const auto &atom : molecule.get_atoms())
             {
-                forces.push_back(atom->get_force());
+                forces.push_back(atom.get_force());
             }
         }
 
@@ -1789,7 +1789,7 @@ TEST(SimulationBoxViews, ConstAndMutableWaterViewsFilterCorrectly)
     );
 
     auto mutableOutsideView =
-        simBox.getMoleculesOutsideZone(molsys::HybridZone::CORE);
+        simBox.getMolViewsOutsideZone(molsys::HybridZone::CORE);
     auto       mutableOutsideIt  = mutableOutsideView.begin();
     const auto mutableOutsideEnd = mutableOutsideView.end();
 
@@ -1806,7 +1806,7 @@ TEST(SimulationBoxViews, ConstAndMutableWaterViewsFilterCorrectly)
     EXPECT_EQ(mutableOutside, 2);
 
     size_t mutableInactive = 0;
-    for ([[maybe_unused]] auto &molecule : simBox.getInactiveMolecules())
+    for ([[maybe_unused]] auto molecule : simBox.getInactiveMolViews())
         ++mutableInactive;
     EXPECT_EQ(mutableInactive, 1);
 
@@ -1816,7 +1816,7 @@ TEST(SimulationBoxViews, ConstAndMutableWaterViewsFilterCorrectly)
     EXPECT_EQ(mutableWater, 1);
 
     const molsys::SimulationBox &constBox   = simBox;
-    const auto                   activeView = constBox.getActiveMolecules();
+    const auto                   activeView = constBox.getActiveMolViews();
     size_t                       active     = 0;
     for ([[maybe_unused]] const auto &molecule : activeView) ++active;
     EXPECT_EQ(active, 2);

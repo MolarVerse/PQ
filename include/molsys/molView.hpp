@@ -38,8 +38,20 @@ namespace molsys
 
         GETTER(_molInfo);
 
-        GETTER(_atoms);
-        GETTER_INDEX_FROM_PTR(_atoms, MolecularAtomIndex);
+        [[nodiscard]]
+        auto get_atoms() const
+        {
+            return _atoms | std::views::transform(
+                                [](const std::shared_ptr<Atom> &atomPtr
+                                ) -> AtomT & { return *atomPtr; }
+                            );
+        }
+
+        [[nodiscard]]
+        auto get_atoms(MolecularAtomIndex index) const -> AtomT &
+        {
+            return *_atoms[index.get()];
+        }
     };
 
     using MolView      = BasicMolView<false>;

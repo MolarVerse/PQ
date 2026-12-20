@@ -157,12 +157,13 @@ namespace engine
      */
     void HybridMDEngine::_scaleSmoothingMoleculeForcesInner()
     {
-        for (auto& mol : get_simulationBox().getMoleculesInsideZone(
+        for (auto mol : get_simulationBox().getMolViewsInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {
-            const auto smF = mol.getSmoothingFactor().numerical_value_in(one);
-            for (auto& atom : mol.get_atoms()) atom->scaleForce(smF);
+            const auto smF =
+                mol.get_molInfo()->getSmoothingFactor().numerical_value_in(one);
+            for (auto& atom : mol.get_atoms()) atom.scaleForce(smF);
         }
     }
 
@@ -179,12 +180,13 @@ namespace engine
      */
     void HybridMDEngine::_scaleSmoothingMoleculeForcesOuter()
     {
-        for (auto& mol : get_simulationBox().getMoleculesInsideZone(
+        for (auto mol : get_simulationBox().getMolViewsInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {
-            const auto smF = mol.getSmoothingFactor().numerical_value_in(one);
-            for (auto& atom : mol.get_atoms()) atom->scaleForce(1 - smF);
+            const auto smF = mol.get_molInfo()->getSmoothingFactor();
+            for (auto& atom : mol.get_atoms())
+                atom.scaleForce(1 - smF.numerical_value_in(one));
         }
     }
 
@@ -267,14 +269,16 @@ namespace engine
         Quantity globalSmoothingFactor = 1;
 
         size_t index = 0;
-        for (const auto& mol : get_simulationBox().getMoleculesInsideZone(
+        for (const auto& mol : get_simulationBox().getMolViewsInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {
             if (inactiveForInnerCalcMolecules.contains(index))
-                globalSmoothingFactor *= 1 - mol.getSmoothingFactor();
+                globalSmoothingFactor *=
+                    1 - mol.get_molInfo()->getSmoothingFactor();
             else
-                globalSmoothingFactor *= mol.getSmoothingFactor();
+                globalSmoothingFactor *=
+                    mol.get_molInfo()->getSmoothingFactor();
 
             ++index;
         }

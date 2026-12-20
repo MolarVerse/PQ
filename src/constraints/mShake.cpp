@@ -30,6 +30,7 @@
 #include "matrix.hpp"
 #include "simulationBox.hpp"
 #include "stlVector.hpp"
+#include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 #include "vector3d.hpp"
 
@@ -214,7 +215,6 @@ namespace constraints
             const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
             const auto nBonds =
                 _mShakeMatrices->mShakeInvMatrices[mShakeIndex].rows();
-            auto &atoms = molecule.get_atoms();
 
             std::vector<Pos3D>                bondsUnconstrained(nBonds);
             std::vector<Pos3D>                bondsPrevious(nBonds);
@@ -227,9 +227,8 @@ namespace constraints
              * initialize the unconstrained positions of all atoms *
              *******************************************************/
 
-            posUnconstrained.reserve(atoms.size());
-            for (const auto &atom : atoms)
-                posUnconstrained.push_back(atom->get_position());
+            for (const auto &atom : molecule.get_atoms())
+                posUnconstrained.push_back(atom.get_position());
 
             /****************************************
              * initialize pre while loop iterations *
@@ -239,14 +238,19 @@ namespace constraints
 
             for (size_t i = 0; i < nAtoms - 1; ++i)
             {
+                const auto &atom_i = molecule.get_atoms(MolecularAtomIndex(i));
+
                 for (size_t j = i + 1; j < nAtoms; ++j)
                 {
+                    const auto &atom_j =
+                        molecule.get_atoms(MolecularAtomIndex(j));
+
                     /*************************************************
                      * determine bond vector of integrated positions *
                      *************************************************/
 
-                    const auto pos_i = atoms[i]->get_position();
-                    const auto pos_j = atoms[j]->get_position();
+                    const auto pos_i = atom_i.get_position();
+                    const auto pos_j = atom_j.get_position();
 
                     const auto [dxyz, rSquared] =
                         kernel::distVecAndDist2(pos_i, pos_j, simulationBox);
@@ -270,8 +274,8 @@ namespace constraints
                      * determine bond vector of not integrated positions *
                      *****************************************************/
 
-                    const auto posOld_i = atoms[i]->get_positionOld();
-                    const auto posOld_j = atoms[j]->get_positionOld();
+                    const auto posOld_i = atom_i.get_positionOld();
+                    const auto posOld_j = atom_j.get_positionOld();
 
                     const auto dxyz_prev =
                         kernel::distVec(posOld_i, posOld_j, simulationBox);
@@ -297,11 +301,15 @@ namespace constraints
 
                 for (size_t i = 0; i < nAtoms - 1; ++i)
                 {
-                    const auto mass_i = atoms[i]->get_mass();
+                    const auto &atom_i =
+                        molecule.get_atoms(MolecularAtomIndex(i));
+                    const auto mass_i = atom_i.get_mass();
 
                     for (size_t j = i + 1; j < nAtoms; ++j)
                     {
-                        const auto mass_j   = atoms[j]->get_mass();
+                        const auto &atom_j =
+                            molecule.get_atoms(MolecularAtomIndex(j));
+                        const auto mass_j   = atom_j.get_mass();
                         size_t     index_kl = 0;
 
                         for (size_t k = 0; k < nAtoms - 1; ++k)
@@ -343,11 +351,14 @@ namespace constraints
 
                 for (size_t i = 0; i < nAtoms - 1; ++i)
                 {
-                    const auto mass_i = atoms[i]->get_mass();
+                    auto &atom_i = molecule.get_atoms(MolecularAtomIndex(i));
+                    const auto mass_i = atom_i.get_mass();
 
                     for (size_t j = i + 1; j < nAtoms; ++j)
                     {
-                        const auto mass_j = atoms[j]->get_mass();
+                        auto &atom_j =
+                            molecule.get_atoms(MolecularAtomIndex(j));
+                        const auto mass_j = atom_j.get_mass();
 
                         const auto &bondPrev = bondsPrevious[index_ij];
                         const auto &solution = solutionVector[index_ij];
@@ -357,10 +368,10 @@ namespace constraints
                         posUnconstrained[i] -= posAdjustment / mass_i;
                         posUnconstrained[j] += posAdjustment / mass_j;
 
-                        atoms[i]->add_velocity(
+                        atom_i.add_velocity(
                             -posAdjustment / (mass_i * timeStep)
                         );
-                        atoms[j]->add_velocity(
+                        atom_j.add_velocity(
                             posAdjustment / (mass_j * timeStep)
                         );
 
@@ -426,7 +437,8 @@ namespace constraints
             }
 
             for (size_t i = 0; i < nAtoms; ++i)
-                atoms[i]->set_position(posUnconstrained[i]);
+                molecule.get_atoms(MolecularAtomIndex(i))
+                    .set_position(posUnconstrained[i]);
 
             molecule.get_molInfo()->calculateCenterOfMass(
                 *simulationBox.get_box()
@@ -456,25 +468,26 @@ namespace constraints
             const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
             const auto nBonds = mShakeInvMatrix.rows();
 
-            auto &atoms = molecule.get_atoms();
-
             std::vector<PosVel3D> rattleVector(nBonds);
             std::vector<Pos3D>    bonds(nBonds);
 
             size_t index_ij = 0;
             for (size_t i = 0; i < nAtoms - 1; ++i)
             {
+                const auto &atom_i = molecule.get_atoms(MolecularAtomIndex(i));
                 for (size_t j = i + 1; j < nAtoms; ++j)
                 {
+                    const auto &atom_j =
+                        molecule.get_atoms(MolecularAtomIndex(j));
                     const auto dxyz = kernel::distVec(
-                        atoms[i]->get_position(),
-                        atoms[j]->get_position(),
+                        atom_i.get_position(),
+                        atom_j.get_position(),
                         simulationBox
                     );
 
-                    const auto v_i     = atoms[i]->get_velocity();
-                    const auto v_j     = atoms[j]->get_velocity();
-                    const auto delta_v = v_i - v_j;
+                    const auto &v_i     = atom_i.get_velocity();
+                    const auto &v_j     = atom_j.get_velocity();
+                    const auto  delta_v = v_i - v_j;
 
                     bonds[index_ij]        = dxyz;
                     rattleVector[index_ij] = dot(dxyz, delta_v);
@@ -486,19 +499,21 @@ namespace constraints
             index_ij = 0;
             for (size_t i = 0; i < nAtoms - 1; ++i)
             {
-                const auto mass_i = atoms[i]->get_mass();
+                auto      &atom_i = molecule.get_atoms(MolecularAtomIndex(i));
+                const auto mass_i = atom_i.get_mass();
 
                 for (size_t j = i + 1; j < nAtoms; ++j)
                 {
-                    const auto mass_j = atoms[j]->get_mass();
+                    auto &atom_j = molecule.get_atoms(MolecularAtomIndex(j));
+                    const auto mass_j = atom_j.get_mass();
 
                     auto velConstraint =
                         -stl::dot(mShakeInvMatrix(index_ij), rattleVector);
 
                     const auto velAdjustment = velConstraint * bonds[index_ij];
 
-                    atoms[i]->add_velocity(velAdjustment / mass_i);
-                    atoms[j]->add_velocity(-velAdjustment / mass_j);
+                    atom_i.add_velocity(velAdjustment / mass_i);
+                    atom_j.add_velocity(-velAdjustment / mass_j);
 
                     ++index_ij;
                 }

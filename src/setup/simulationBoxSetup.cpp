@@ -28,7 +28,6 @@
 #include <numeric>
 #include <string>
 #include <string_view>
-#include <vector>
 
 #include "atomNumberMap.hpp"
 #include "engine.hpp"
@@ -38,7 +37,6 @@
 #include "generalSettings.hpp"
 #include "logOutput.hpp"
 #include "maxwellBoltzmann.hpp"
-#include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "outputMessages.hpp"
 #include "potentialSettings.hpp"
@@ -262,7 +260,7 @@ namespace setup
     {
         auto setAtomMasses = [](auto molecule)
         {
-            for (auto &atom : molecule.get_atoms()) atom->initMass();
+            for (auto &atom : molecule.get_atoms()) atom.initMass();
         };
 
         std::ranges::for_each(

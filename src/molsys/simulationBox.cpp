@@ -853,7 +853,8 @@ namespace molsys
     {
         int charge = 0;
 
-        for (const auto& mol : getActiveMolecules()) charge += mol.get_charge();
+        for (const auto& mol : getActiveMolViews())
+            charge += mol.get_molInfo()->get_charge();
 
         return charge;
     }

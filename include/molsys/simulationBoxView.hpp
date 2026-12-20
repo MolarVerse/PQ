@@ -45,26 +45,26 @@ namespace molsys
 
         [[nodiscard]] decltype(auto) getActiveAtomicNumbers() const;
 
+        [[nodiscard]] auto getAtomsNew();
+        [[nodiscard]] auto getAtomsNew() const;
+
         [[nodiscard]] auto getMolViews();
         [[nodiscard]] auto getMolViews() const;
-
-        [[nodiscard]] auto getActiveMolecules();
-        [[nodiscard]] auto getActiveMolecules() const;
-
-        [[nodiscard]] auto getMoleculesInsideZone(HybridZone zone) const;
-        [[nodiscard]] auto getMoleculesInsideZone(HybridZone zone);
-
-        [[nodiscard]] auto getMoleculesOutsideZone(HybridZone zone) const;
-        [[nodiscard]] auto getMoleculesOutsideZone(HybridZone zone);
-
-        [[nodiscard]] auto getInactiveMolecules();
-        [[nodiscard]] auto getInactiveMolecules() const;
 
         [[nodiscard]] auto getWaterTypeMolViews();
         [[nodiscard]] auto getWaterTypeMolViews() const;
 
-        [[nodiscard]] auto getAtomsNew();
-        [[nodiscard]] auto getAtomsNew() const;
+        [[nodiscard]] auto getActiveMolViews();
+        [[nodiscard]] auto getActiveMolViews() const;
+
+        [[nodiscard]] auto getInactiveMolViews();
+        [[nodiscard]] auto getInactiveMolViews() const;
+
+        [[nodiscard]] auto getMolViewsInsideZone(HybridZone zone) const;
+        [[nodiscard]] auto getMolViewsInsideZone(HybridZone zone);
+
+        [[nodiscard]] auto getMolViewsOutsideZone(HybridZone zone) const;
+        [[nodiscard]] auto getMolViewsOutsideZone(HybridZone zone);
 
        private:
         [[nodiscard]] auto& _getMolecules() const;
@@ -72,6 +72,18 @@ namespace molsys
 
         [[nodiscard]] auto _getWaterTypeMolecules();
         [[nodiscard]] auto _getWaterTypeMolecules() const;
+
+        [[nodiscard]] auto _getActiveMolecules();
+        [[nodiscard]] auto _getActiveMolecules() const;
+
+        [[nodiscard]] auto _getMoleculesInsideZone(HybridZone zone) const;
+        [[nodiscard]] auto _getMoleculesInsideZone(HybridZone zone);
+
+        [[nodiscard]] auto _getMoleculesOutsideZone(HybridZone zone) const;
+        [[nodiscard]] auto _getMoleculesOutsideZone(HybridZone zone);
+
+        [[nodiscard]] auto _getInactiveMolecules();
+        [[nodiscard]] auto _getInactiveMolecules() const;
     };
 
     /**
@@ -212,7 +224,7 @@ namespace molsys
      *          - Hybrid QM/MM simulations: active molecules are MM molecules
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getActiveMolecules()
+    auto SimulationBoxView<Derived>::_getActiveMolecules()
     {
         return _getMolecules() |
                pqviews::filter([](const auto& mol)
@@ -233,7 +245,7 @@ namespace molsys
      *          - Hybrid QM/MM simulations: active molecules are active
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getActiveMolecules() const
+    auto SimulationBoxView<Derived>::_getActiveMolecules() const
     {
         return _getMolecules() |
                pqviews::filter([](const auto& mol)
@@ -251,7 +263,7 @@ namespace molsys
      * from _molecules based on whether they are in the specified HybridZone
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getMoleculesInsideZone(HybridZone zone)
+    auto SimulationBoxView<Derived>::_getMoleculesInsideZone(HybridZone zone)
     {
         return _getMolecules() |
                pqviews::filter([zone](auto& mol)
@@ -269,7 +281,7 @@ namespace molsys
      * from _molecules based on whether they are in the specified HybridZone
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getMoleculesInsideZone(
+    auto SimulationBoxView<Derived>::_getMoleculesInsideZone(
         HybridZone zone
     ) const
     {
@@ -290,7 +302,7 @@ namespace molsys
      * HybridZone
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getMoleculesOutsideZone(HybridZone zone)
+    auto SimulationBoxView<Derived>::_getMoleculesOutsideZone(HybridZone zone)
     {
         return _getMolecules() |
                pqviews::filter([zone](auto& mol)
@@ -309,7 +321,7 @@ namespace molsys
      * HybridZone
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getMoleculesOutsideZone(
+    auto SimulationBoxView<Derived>::_getMoleculesOutsideZone(
         HybridZone zone
     ) const
     {
@@ -328,7 +340,7 @@ namespace molsys
      * from _molecules based on whether they are inactive (i.e., not active).
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getInactiveMolecules()
+    auto SimulationBoxView<Derived>::_getInactiveMolecules()
     {
         return _getMolecules() |
                pqviews::filter([](auto& mol) { return !mol.get_isActive(); });
@@ -344,7 +356,7 @@ namespace molsys
      * from _molecules based on whether they are inactive (i.e., not active).
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getInactiveMolecules() const
+    auto SimulationBoxView<Derived>::_getInactiveMolecules() const
     {
         return _getMolecules() |
                pqviews::filter([](const auto& mol)
@@ -432,6 +444,146 @@ namespace molsys
     auto SimulationBoxView<Derived>::getWaterTypeMolViews()
     {
         return _getWaterTypeMolecules() |
+               pqviews::transform([](auto& mol) { return MolView{mol}; });
+    }
+
+    /**
+     * @brief Get molecule views inside the specified hybrid zone.
+     *
+     * @details Returns a filtered view over all molecules and keeps only the
+     * molecules that are inside the specified hybrid zone.
+     *
+     * @param zone The hybrid zone to filter molecules by.
+     *
+     * @return A filtered view containing only molecule views inside the
+     * specified hybrid zone.
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getMolViewsInsideZone(
+        HybridZone zone
+    ) const
+    {
+        return _getMoleculesInsideZone(zone) |
+               pqviews::transform([](const auto& mol)
+                                  { return ConstMolView{mol}; });
+    }
+
+    /**
+     * @brief Get molecule views inside the specified hybrid zone.
+     *
+     * @details Returns a filtered view over all molecules and keeps only the
+     * molecules that are inside the specified hybrid zone.
+     *
+     * @param zone The hybrid zone to filter molecules by.
+     *
+     * @return A filtered view containing only molecule views inside the
+     * specified hybrid zone.
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getMolViewsInsideZone(HybridZone zone)
+    {
+        return _getMoleculesInsideZone(zone) |
+               pqviews::transform([](auto& mol) { return MolView{mol}; });
+    }
+
+    /**
+     * @brief Get molecule views outside the specified hybrid zone.
+     *
+     * @details Returns a filtered view over all molecules and keeps only the
+     * molecules that are outside the specified hybrid zone.
+     *
+     * @param zone The hybrid zone to filter molecules by.
+     *
+     * @return A filtered view containing only molecule views outside the
+     * specified hybrid zone.
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getMolViewsOutsideZone(
+        HybridZone zone
+    ) const
+    {
+        return _getMoleculesOutsideZone(zone) |
+               pqviews::transform([](const auto& mol)
+                                  { return ConstMolView{mol}; });
+    }
+
+    /**
+     * @brief Get molecule views outside the specified hybrid zone.
+     *
+     * @details Returns a filtered view over all molecules and keeps only the
+     * molecules that are outside the specified hybrid zone.
+     *
+     * @param zone The hybrid zone to filter molecules by.
+     *
+     * @return A filtered view containing only molecule views outside the
+     * specified hybrid zone.
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getMolViewsOutsideZone(HybridZone zone)
+    {
+        return _getMoleculesOutsideZone(zone) |
+               pqviews::transform([](auto& mol) { return MolView{mol}; });
+    }
+
+    /**
+     * @brief Get active molecule views.
+     *
+     * @details Returns a filtered view over all molecules and keeps only the
+     * molecules that are active.
+     *
+     * @return A filtered view containing only active molecule views.
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getActiveMolViews() const
+    {
+        return _getActiveMolecules() |
+               pqviews::transform([](const auto& mol)
+                                  { return ConstMolView{mol}; });
+    }
+
+    /**
+     * @brief Get active molecule views.
+     *
+     * @details Returns a filtered view over all molecules and keeps only the
+     * molecules that are active.
+     *
+     * @return A filtered view containing only active molecule views.
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getActiveMolViews()
+    {
+        return _getActiveMolecules() |
+               pqviews::transform([](auto& mol) { return MolView{mol}; });
+    }
+
+    /**
+     * @brief Get inactive molecule views.
+     *
+     * @details Returns a filtered view over all molecules and keeps only the
+     * molecules that are inactive.
+     *
+     * @return A filtered view containing only inactive molecule views.
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getInactiveMolViews() const
+    {
+        return _getInactiveMolecules() |
+               pqviews::transform([](const auto& mol)
+                                  { return ConstMolView{mol}; });
+    }
+
+    /**
+     * @brief Get inactive molecule views.
+     *
+     * @details Returns a filtered view over all molecules and keeps only the
+     * molecules that are inactive.
+     *
+     * @return A filtered view containing only inactive molecule views.
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getInactiveMolViews()
+    {
+        return _getInactiveMolecules() |
                pqviews::transform([](auto& mol) { return MolView{mol}; });
     }
 

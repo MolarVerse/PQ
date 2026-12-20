@@ -263,10 +263,9 @@ namespace out
                 for (const auto &atom : molecule.get_atoms())
                 {
                     const auto charge =
-                        atom->get_qmCharge().value_or(atom->get_partialCharge()
-                        );
+                        atom.get_qmCharge().value_or(atom.get_partialCharge());
 
-                    buffer << std::format("{:>5}{}\t", atom->get_name(), i + 1);
+                    buffer << std::format("{:>5}{}\t", atom.get_name(), i + 1);
                     buffer << std::format(
                         "{:15.8f}\n",
                         charge.numerical_value_in(elementary_charge)

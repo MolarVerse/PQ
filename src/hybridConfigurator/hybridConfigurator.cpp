@@ -297,10 +297,9 @@ namespace configurator
         molsys::SimulationBox& simulationBox
     )
     {
-        for (auto& mol : simulationBox.getMoleculesInsideZone(
-                 molsys::HybridZone::SMOOTHING
-             ))
-            mol.activateMolecule();
+        for (auto mol :
+             simulationBox.getMolViewsInsideZone(molsys::HybridZone::SMOOTHING))
+            mol.get_molInfo()->activateMolecule();
     }
 
     /**
@@ -320,12 +319,11 @@ namespace configurator
     )
     {
         size_t count{0};
-        for (auto& mol : simulationBox.getMoleculesInsideZone(
-                 molsys::HybridZone::SMOOTHING
-             ))
+        for (auto mol :
+             simulationBox.getMolViewsInsideZone(molsys::HybridZone::SMOOTHING))
         {
             if (inactiveMolecules.contains(count))
-                mol.deactivateMolecule();
+                mol.get_molInfo()->deactivateMolecule();
 
             ++count;
         }
@@ -377,12 +375,11 @@ namespace configurator
         const auto layer     = _hybridSettings->get_layerRadius();
         const auto thickness = _hybridSettings->get_smoothingRegionThickness();
 
-        for (auto& mol : simulationBox.getMoleculesInsideZone(
-                 molsys::HybridZone::SMOOTHING
-             ))
+        for (auto mol :
+             simulationBox.getMolViewsInsideZone(molsys::HybridZone::SMOOTHING))
         {
-            mol.calculateCenterOfMass(*simulationBox.get_box());
-            const auto com = norm(mol.get_centerOfMass());
+            mol.get_molInfo()->calculateCenterOfMass(*simulationBox.get_box());
+            const auto com = norm(mol.get_molInfo()->get_centerOfMass());
 
             auto distanceFactor = (com - (layer - thickness)) / thickness;
 
@@ -401,7 +398,7 @@ namespace configurator
                               (dfSquared * (-6.0 * dfSquared + 5.0) - 1.875)) +
                              0.5;
 
-            mol.set_smoothingFactor(smF);
+            mol.get_molInfo()->set_smoothingFactor(smF);
         }
     }
 

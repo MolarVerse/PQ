@@ -146,7 +146,7 @@ namespace engine
         );
         get_physicalData().set_numberOfSmoothingMol(
             static_cast<double>(std::ranges::distance(
-                get_simulationBox().getMoleculesInsideZone(
+                get_simulationBox().getMolViewsInsideZone(
                     molsys::HybridZone::SMOOTHING
                 )
             ))
@@ -206,7 +206,7 @@ namespace engine
         VirialPerMol virial     = VirialPerMol::zero();
         auto         numQMAtoms = 0.0;
         const auto   nSmMol     = static_cast<size_t>(distance(
-            get_simulationBox().getMoleculesInsideZone(
+            get_simulationBox().getMolViewsInsideZone(
                 molsys::HybridZone::SMOOTHING
             )
         ));
@@ -709,15 +709,15 @@ namespace engine
         std::vector<std::reference_wrapper<molsys::Molecule>>
             recipientMolecules;
 
-        for (auto &mol : get_simulationBox().getMoleculesInsideZone(
+        for (auto mol : get_simulationBox().getMolViewsInsideZone(
                  molsys::HybridZone::CORE
              ))
-            recipientMolecules.emplace_back(mol);
+            recipientMolecules.emplace_back(*mol.get_molInfo());
 
-        for (auto &mol : get_simulationBox().getMoleculesInsideZone(
+        for (auto mol : get_simulationBox().getMolViewsInsideZone(
                  molsys::HybridZone::LAYER
              ))
-            recipientMolecules.emplace_back(mol);
+            recipientMolecules.emplace_back(*mol.get_molInfo());
 
         if (recipientMolecules.empty())
         {
@@ -727,18 +727,19 @@ namespace engine
             );
         }
 
-        for (auto &smoothingMol : get_simulationBox().getMoleculesInsideZone(
+        for (auto smoothingMol : get_simulationBox().getMolViewsInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {
-            const auto smF =
-                smoothingMol.getSmoothingFactor().numerical_value_in(one);
+            const auto smF = smoothingMol.get_molInfo()
+                                 ->getSmoothingFactor()
+                                 .numerical_value_in(one);
 
             auto deficitForce = Force3D::zero();
             for (auto &atom : smoothingMol.get_atoms())
             {
-                deficitForce += atom->get_force() * (1 - smF);
-                atom->scaleForce(smF);
+                deficitForce += atom.get_force() * (1 - smF);
+                atom.scaleForce(smF);
             }
 
             auto weights = std::vector<double>(recipientMolecules.size(), 0.0);
@@ -755,7 +756,7 @@ namespace engine
                     break;
                 case DISTANCE_WEIGHTED:
                     weights = getDistanceWeights(
-                        smoothingMol,
+                        *smoothingMol.get_molInfo(),
                         recipientMolecules,
                         getSettings().hybridSettings.get_layerRadius()
                     );

@@ -161,8 +161,8 @@ int main()
     // smoothing factors of the last iteration
     Quantity sum = 0.0;
     for (const auto &molecule :
-         box.getMoleculesInsideZone(molsys::HybridZone::SMOOTHING))
-        sum += molecule.getSmoothingFactor();
+         box.getMolViewsInsideZone(molsys::HybridZone::SMOOTHING))
+        sum += molecule.get_molInfo()->getSmoothingFactor();
 
     std::cout << std::format("{:.6f}\n", sum.numerical_value_in(one));
     return 0;
