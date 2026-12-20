@@ -40,6 +40,9 @@ namespace cvtest
 {
     /**
      * @brief value of a CV in its natural unit (Angstrom or rad)
+     *
+     * @param value the value of the CV
+     * @return the number in Angstrom or rad
      */
     template <typename Q>
     double numericalValue(const Q &value)
@@ -56,6 +59,8 @@ namespace cvtest
 
     /**
      * @brief a bias slope of one kcal/mol per unit of the CV
+     *
+     * @return the slope dE/dCV
      */
     template <typename Q>
     ForceFor<Q> unitSlope()
@@ -73,6 +78,10 @@ namespace cvtest
     /**
      * @brief value of the CV for the current positions, the cache is dropped
      * first so that the geometry is evaluated anew
+     *
+     * @param collectiveVariable the CV
+     * @param simulationBox the box with the atoms of the CV
+     * @return the value in Angstrom or rad
      */
     template <typename CVType>
     double freshValue(
@@ -91,6 +100,10 @@ namespace cvtest
      * force is applied on zeroed forces and compared with
      * -(CV(x+h) - CV(x-h)) / 2h for every coordinate of every atom.
      *
+     * @param collectiveVariable the CV to check
+     * @param simulationBox the box with the atoms of the CV
+     * @param atoms the atoms whose forces are checked
+     * @param step displacement h of a coordinate in Angstrom
      * @param tolerance relative tolerance, scaled with max(1, |expected|)
      */
     template <typename CVType>
@@ -147,6 +160,14 @@ namespace cvtest
         }
     }
 
+    /**
+     * @brief like the overload with all arguments, with a step of 1e-5
+     * Angstrom and a tolerance of 1e-6
+     *
+     * @param collectiveVariable the CV to check
+     * @param simulationBox the box with the atoms of the CV
+     * @param atoms the atoms whose forces are checked
+     */
     template <typename CVType>
     void expectForcesMatchFiniteDifferences(
         CVType                            &collectiveVariable,

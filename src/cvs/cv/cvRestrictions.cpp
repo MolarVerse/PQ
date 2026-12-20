@@ -22,6 +22,8 @@
 
 #include "cvs/cv/cvRestrictions.hpp"
 
+#include <utility>
+
 #include "exceptions.hpp"
 
 namespace cv
@@ -68,6 +70,8 @@ namespace cv
                     .massWeightedAllowed    = true
                 };
         }
+
+        std::unreachable();
     }
 
     /**
