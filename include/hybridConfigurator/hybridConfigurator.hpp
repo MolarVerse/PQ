@@ -25,6 +25,7 @@
 
 #include <mstd/types.hpp>
 #include <unordered_set>
+#include <vector>
 
 #include "units/unit_types.hpp"
 
@@ -32,6 +33,7 @@ class ExternalQMRunnerTest;   // forward declaration
 
 namespace molsys
 {
+    class Atom;            // forward declaration
     class SimulationBox;   // forward declaration
 }   // namespace molsys
 
@@ -45,6 +47,7 @@ namespace configurator
        private:
         mstd::ConstRef<HybridSettings> _hybridSettings;
         Pos3D                          _innerRegionCenter{Pos::zero()};
+        std::vector<molsys::Atom *>    _innerRegionCenterAtoms;
         static inline bool             _molChangedZone = false;
 
        public:

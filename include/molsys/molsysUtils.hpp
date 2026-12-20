@@ -1,0 +1,95 @@
+/*****************************************************************************
+<GPL_HEADER>
+
+    PQ
+    Copyright (C) 2023-now  Jakob Gamper
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+<GPL_HEADER>
+******************************************************************************/
+
+#ifndef MOLSYS__MOLSYS_UTILS_HPP
+#define MOLSYS__MOLSYS_UTILS_HPP
+
+#include <optional>
+
+#include "units/quantity.hpp"
+#include "units/unit_types.hpp"
+
+namespace molsys
+{
+    class Atom;   // forward declaration
+    class Box;    // forward declaration
+
+    template <typename Ptr>
+    concept AtomPointer = requires(const Ptr &ptr) {
+        { std::to_address(ptr) } -> std::convertible_to<const Atom *>;
+    };
+
+    enum class CenterType : std::uint8_t
+    {
+        GeometricalCenter,
+        CenterOfMass
+    };
+
+    /**
+     * @brief Result structure for center calculation
+     *
+     * @details This structure holds the results of the center calculation,
+     * including displacements, weights, and the calculated center position.
+     */
+    struct CenterResult
+    {
+        std::vector<Pos3D>    displacements;
+        std::vector<Quantity> weights;
+        Pos3D                 center;
+    };
+
+    template <CenterType centerType, AtomPointer AtomPtr>
+    [[nodiscard]]
+    Pos3D calcCenter(
+        const std::vector<AtomPtr> &atoms,
+        const Box                  &simulationBox,
+        const Pos3D                &referencePoint
+    );
+
+    template <CenterType centerType, AtomPointer AtomPtr>
+    requires(centerType == CenterType::CenterOfMass)
+    [[nodiscard]]
+    Pos3D calcCenter(
+        const std::vector<AtomPtr> &atoms,
+        const Box                  &simulationBox,
+        std::optional<Mass>         totalMass
+    );
+
+    template <CenterType centerType, AtomPointer AtomPtr>
+    requires(centerType == CenterType::CenterOfMass)
+    [[nodiscard]]
+    Pos3D calcCenter(
+        const std::vector<AtomPtr> &atoms,
+        const Box                  &simulationBox
+    );
+
+    template <CenterType centerType, AtomPointer AtomPtr>
+    [[nodiscard]]
+    CenterResult calcCenterFullBlown(
+        const std::vector<AtomPtr> &atoms,
+        const Box                  &simulationBox,
+        const Pos3D                &referencePoint
+    );
+
+}   // namespace molsys
+
+#endif   // MOLSYS__MOLSYS_UTILS_HPP

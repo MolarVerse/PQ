@@ -29,6 +29,7 @@
 #include "atom.hpp"
 #include "box.hpp"
 #include "collectionUtilities.hpp"
+#include "molsysUtils.hpp"
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 
@@ -81,21 +82,14 @@ namespace molsys
      */
     void Molecule::calculateCenterOfMass(const Box &box)
     {
-        PosMass3D  comHelper     = PosMass::zero();
-        const auto positionAtom1 = _atoms[0]->get_position();
+        if (_atoms.empty())
+            return;
 
-        for (const auto &atom : _atoms)
-        {
-            const auto mass     = atom->get_mass();
-            const auto position = atom->get_position();
-            const auto deltaPos = position - positionAtom1;
-
-            comHelper += mass * (position - box.calcShiftVector(deltaPos));
-        }
-
-        _centerOfMass = comHelper / getMolMass();
-
-        _centerOfMass -= box.calcShiftVector(_centerOfMass);
+        _centerOfMass = calcCenter<CenterType::CenterOfMass>(
+            _atoms,
+            box,
+            _atoms[0]->get_position()
+        );
     }
 
     /**
