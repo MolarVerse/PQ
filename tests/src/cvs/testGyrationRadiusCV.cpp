@@ -297,7 +297,7 @@ TEST_F(TestGyrationRadiusCV, independentOfTheReferenceAtom)
 
             EXPECT_NEAR(_value(other), referenceValue, 1e-12);
 
-            _forces(other, _atoms);
+            static_cast<void>(_forces(other, _atoms));
             for (std::size_t atomIndex = 0; atomIndex < _atoms.size();
                  ++atomIndex)
             {
