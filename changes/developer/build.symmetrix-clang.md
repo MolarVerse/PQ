@@ -1,0 +1,1 @@
+- Fix the Symmetrix build with clang by raising the fold expression nesting limit (`-fbracket-depth=2048`) for the `symmetrix_foundation` target.

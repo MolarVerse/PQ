@@ -27,6 +27,7 @@
 #include <numeric>
 
 #include "exceptions.hpp"
+#include "molsysUtils.hpp"
 #include "orthorhombicBox.hpp"
 #include "randomNumberGenerator.hpp"
 #include "stlVector.hpp"
@@ -78,16 +79,6 @@ namespace molsys
             0,
             fillAtomsInMolecules
         );
-    }
-
-    /**
-     * @brief clone simulationBox object
-     *
-     * @return std::shared_ptr<SimulationBox>
-     */
-    std::shared_ptr<SimulationBox> SimulationBox::clone() const
-    {
-        return std::make_shared<SimulationBox>(*this);
     }
 
     /**
@@ -635,14 +626,8 @@ namespace molsys
      */
     void SimulationBox::calculateCenterOfMass()
     {
-        PosMass3D comHelper = PosMass::zero();
-
-        auto accumulateMassWeightedPos = [&comHelper](const auto& atom)
-        { comHelper += atom->get_mass() * atom->get_position(); };
-
-        std::ranges::for_each(_atoms, accumulateMassWeightedPos);
-
-        _centerOfMass = comHelper / _totalMass;
+        _centerOfMass =
+            calcCenter<CenterType::CenterOfMass>(_atoms, *_box, _totalMass);
     }
 
     /**
@@ -1012,11 +997,11 @@ namespace molsys
         Force3D totalForce = Force::zero();
 
         for (const auto& atom : getActiveAtoms())
-            totalForce += atom->get_force();
+            totalForce += atom.get_force();
 
         const auto correctionForce = -totalForce / static_cast<double>(nAtoms);
 
-        for (auto& atom : getActiveAtoms()) atom->add_force(correctionForce);
+        for (auto& atom : getActiveAtoms()) atom.add_force(correctionForce);
     }
 
     /**

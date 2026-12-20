@@ -39,32 +39,32 @@ namespace molsys
     class SimulationBoxView
     {
        public:
-        auto getActiveAtoms();
-        auto getActiveAtoms() const;
+        [[nodiscard]] decltype(auto) getActiveAtoms();
+        [[nodiscard]] decltype(auto) getActiveAtoms() const;
 
-        auto getActiveAtomicNumbers() const;
+        [[nodiscard]] decltype(auto) getActiveAtomicNumbers() const;
 
-        auto getActiveMolecules();
-        auto getActiveMolecules() const;
+        [[nodiscard]] auto getActiveMolecules();
+        [[nodiscard]] auto getActiveMolecules() const;
 
-        auto getMoleculesInsideZone(HybridZone zone) const;
-        auto getMoleculesInsideZone(HybridZone zone);
+        [[nodiscard]] auto getMoleculesInsideZone(HybridZone zone) const;
+        [[nodiscard]] auto getMoleculesInsideZone(HybridZone zone);
 
-        auto getMoleculesOutsideZone(HybridZone zone) const;
-        auto getMoleculesOutsideZone(HybridZone zone);
+        [[nodiscard]] auto getMoleculesOutsideZone(HybridZone zone) const;
+        [[nodiscard]] auto getMoleculesOutsideZone(HybridZone zone);
 
-        auto getInactiveMolecules();
-        auto getInactiveMolecules() const;
+        [[nodiscard]] auto getInactiveMolecules();
+        [[nodiscard]] auto getInactiveMolecules() const;
 
-        auto getWaterTypeMolecules();
-        auto getWaterTypeMolecules() const;
+        [[nodiscard]] auto getWaterTypeMolecules();
+        [[nodiscard]] auto getWaterTypeMolecules() const;
+
+        [[nodiscard]] auto getAtomsNew();
+        [[nodiscard]] auto getAtomsNew() const;
 
        private:
-        auto& _getAtoms() const;
-        auto& _getAtoms();
-
-        auto& _getMolecules() const;
-        auto& _getMolecules();
+        [[nodiscard]] auto& _getMolecules() const;
+        [[nodiscard]] auto& _getMolecules();
     };
 
     /**
@@ -73,20 +73,30 @@ namespace molsys
      * @return const auto& a reference to the atoms vector
      */
     template <typename Derived>
-    auto& SimulationBoxView<Derived>::_getAtoms() const
+    auto SimulationBoxView<Derived>::getAtomsNew()
     {
-        return static_cast<const Derived&>(*this).get_atoms();
+        // return a view of atoms that is compatible with the old getAtoms()
+        // function
+        return std::views::transform(
+            static_cast<Derived&>(*this)._atoms,
+            [](const auto& atomPtr) -> Atom& { return *atomPtr; }
+        );
     }
 
     /**
      * @brief Get the Atoms vector reference
      *
-     * @return auto& a reference to the atoms vector
+     * @return const auto& a reference to the atoms vector
      */
     template <typename Derived>
-    auto& SimulationBoxView<Derived>::_getAtoms()
+    auto SimulationBoxView<Derived>::getAtomsNew() const
     {
-        return static_cast<Derived&>(*this).get_atoms();
+        // return a view of atoms that is compatible with the old getAtoms()
+        // function
+        return std::views::transform(
+            static_cast<const Derived&>(*this)._atoms,
+            [](const auto& atomPtr) -> Atom& { return *atomPtr; }
+        );
     }
 
     /**
@@ -121,10 +131,10 @@ namespace molsys
      * atoms.
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getActiveAtoms()
+    decltype(auto) SimulationBoxView<Derived>::getActiveAtoms()
     {
-        return _getAtoms() | pqviews::filter([](const auto& atom)
-                                             { return atom->get_isActive(); });
+        return getAtomsNew() | pqviews::filter([](const auto& atom)
+                                               { return atom.get_isActive(); });
     }
 
     /**
@@ -137,10 +147,10 @@ namespace molsys
      * atoms.
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getActiveAtoms() const
+    decltype(auto) SimulationBoxView<Derived>::getActiveAtoms() const
     {
-        return _getAtoms() | pqviews::filter([](const auto& atom)
-                                             { return atom->get_isActive(); });
+        return getAtomsNew() | pqviews::filter([](const auto& atom)
+                                               { return atom.get_isActive(); });
     }
 
     /**
@@ -149,11 +159,11 @@ namespace molsys
      * @return a view/iterator of active atomic numbers
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getActiveAtomicNumbers() const
+    decltype(auto) SimulationBoxView<Derived>::getActiveAtomicNumbers() const
     {
         return getActiveAtoms() |
                pqviews::transform([](const auto& atom)
-                                  { return atom->get_atomicNumber(); });
+                                  { return atom.get_atomicNumber(); });
     }
 
     /**

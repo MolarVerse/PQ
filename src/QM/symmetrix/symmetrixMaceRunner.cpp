@@ -109,7 +109,7 @@ namespace QM
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
             atomicNumbers.push_back(
-                static_cast<int>(atom->get_atomicNumber().get())
+                static_cast<int>(atom.get_atomicNumber().get())
             );
         }
 
@@ -162,9 +162,9 @@ namespace QM
         }
 
         auto offset = std::size_t{0};
-        for (const auto &atom : simulationBox.getActiveAtoms())
+        for (auto &atom : simulationBox.getActiveAtoms())
         {
-            atom->set_force(
+            atom.set_force(
                 {forces[offset] * eV * avogadro_constant / angstrom,
                  forces[offset + 1] * eV * avogadro_constant / angstrom,
                  forces[offset + 2] * eV * avogadro_constant / angstrom}
@@ -310,7 +310,7 @@ namespace QM
             _unwrappedPositions.clear();
             for (const auto &atom : simulationBox.getActiveAtoms())
             {
-                _unwrappedPositions.push_back(atom->get_position());
+                _unwrappedPositions.push_back(atom.get_position());
             }
             return;
         }
@@ -319,7 +319,7 @@ namespace QM
         auto        position = _unwrappedPositions.begin();
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            const auto step  = atom->get_position() - *position;
+            const auto step  = atom.get_position() - *position;
             *position       += step - box->calcShiftVector(step);
             ++position;
         }

@@ -1,0 +1,1 @@
+- Correct the output file docs (#1558): ASE positions use PQ's box centred on 0, `async_output` also covers the extxyz, H5MD, ASE and Zarr files, and the restart file starts with a `!META_DATA Version` line.

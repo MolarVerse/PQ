@@ -26,8 +26,11 @@
 The water models in pure MM runs: every intramolecular and intermolecular
 model against its energy formula, and the rigid models in a short dynamics.
 
-The system is two waters in a box of 24 Angstrom. The second one is across the
-periodic boundary in one of the two arrangements.
+The system is two waters in a box of 24 Angstrom, shifted along x to three
+places: in the middle of the box ("direct"), with the boundary between the two
+molecules ("periodic") and with the boundary through the first molecule
+("split"). PQ moves every atom into the box, so the atoms of a pair then lie on
+opposite sides of it.
 
 * `test_the_energies_and_forces_of_a_water_model` runs one step of 1e-6 fs from
   rest, so that nothing moves and the energies and the first forces are those of
@@ -98,9 +101,10 @@ TOUKAN_RAHMAN = {
 MODELS = [(name, name) for name in INTER] + [
     ("tip3p", "opc3"), ("spc_fw", "tip3p"), ("tip3p_mtr", "spc_e")]
 
-# the position of the oxygen of the second water; the first is at the origin,
-# the second arrangement is moved by a box length along x
-ARRANGEMENTS = {"direct": (2.7, 0.6, 0.5), "periodic": (2.7 - BOX, 0.6, 0.5)}
+# the position of the oxygen of the second water; the first is at the origin
+SECOND_OXYGEN = (2.7, 0.6, 0.5)
+# the shift of both waters along x; the box ends at BOX / 2
+SHIFTS = {"direct": 0.0, "periodic": BOX / 2 - 1.35, "split": BOX / 2 - 0.3}
 
 
 def _minimum_image(first, second):
@@ -183,20 +187,24 @@ def _forces(intra, inter, atoms, step=1e-4):
     return forces
 
 
-def _waters(oh_distances, hh_distance, second_oxygen):
+def _waters(oh_distances, hh_distance, shift=0.0):
     """Two waters with these O-H distances and the angle that the mean O-H
-    distance and the H-H distance give; the second one is turned."""
+    distance and the H-H distance give; the second one is turned. Both are
+    moved by `shift` along x."""
+    second_oxygen = SECOND_OXYGEN
     half = math.asin(hh_distance / sum(oh_distances))
     first, second = oh_distances
     x1, y1 = first * math.cos(half), first * math.sin(half)
     x2, y2 = second * math.cos(half), -second * math.sin(half)
 
-    return [
+    atoms = [
         [0.0, 0.0, 0.0], [x1, y1, 0.0], [x2, y2, 0.0],
         list(second_oxygen),
         [second_oxygen[0] + y1, second_oxygen[1], second_oxygen[2] + x1],
         [second_oxygen[0] + y2, second_oxygen[1], second_oxygen[2] + x2],
     ]
+
+    return [[x + shift, y, z] for x, y, z in atoms]
 
 
 def _run(intra, inter, atoms, velocities=None, replacements=()):
@@ -245,7 +253,7 @@ def _frames(path):
 
 
 @pytest.mark.parametrize("example_dir", ["water_models/"], indirect=False)
-@pytest.mark.parametrize("arrangement", list(ARRANGEMENTS))
+@pytest.mark.parametrize("arrangement", list(SHIFTS))
 @pytest.mark.parametrize("cell_list", ["off", "on"])
 @pytest.mark.parametrize("intra,inter", MODELS)
 def test_the_energies_and_forces_of_a_water_model(
@@ -256,7 +264,7 @@ def test_the_energies_and_forces_of_a_water_model(
     else:
         # away from the minimum, with two different bonds
         oh_distances, hh_distance = (1.03, 0.95), 1.55
-    atoms = _waters(oh_distances, hh_distance, ARRANGEMENTS[arrangement])
+    atoms = _waters(oh_distances, hh_distance, SHIFTS[arrangement])
 
     _run(intra, inter, atoms, replacements=(
         ("rcoulomb = 9.0;", f"rcoulomb = {CUTOFF}; cell-list = {cell_list}; "
@@ -280,8 +288,7 @@ def test_the_energies_and_forces_of_a_water_model(
 @pytest.mark.parametrize("model", list(RIGID))
 def test_a_rigid_water_model_keeps_its_geometry(test_with_data_dir, model):
     oh_distance, hh_distance = RIGID[model]
-    atoms = _waters((oh_distance + 0.01, oh_distance - 0.005), hh_distance,
-                    ARRANGEMENTS["direct"])
+    atoms = _waters((oh_distance + 0.01, oh_distance - 0.005), hh_distance)
     # Angstrom/s, different for every atom
     velocities = [[4e12 * math.sin(3 * atom + axis) for axis in range(3)]
                   for atom in range(6)]
