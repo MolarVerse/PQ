@@ -27,6 +27,7 @@
 #include <numeric>
 
 #include "exceptions.hpp"
+#include "molsysUtils.hpp"
 #include "orthorhombicBox.hpp"
 #include "randomNumberGenerator.hpp"
 #include "stlVector.hpp"
@@ -625,14 +626,8 @@ namespace molsys
      */
     void SimulationBox::calculateCenterOfMass()
     {
-        PosMass3D comHelper = PosMass::zero();
-
-        auto accumulateMassWeightedPos = [&comHelper](const auto& atom)
-        { comHelper += atom->get_mass() * atom->get_position(); };
-
-        std::ranges::for_each(_atoms, accumulateMassWeightedPos);
-
-        _centerOfMass = comHelper / _totalMass;
+        _centerOfMass =
+            calcCenter<CenterType::CenterOfMass>(_atoms, *_box, _totalMass);
     }
 
     /**
