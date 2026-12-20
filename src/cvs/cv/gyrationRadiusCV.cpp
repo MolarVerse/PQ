@@ -1,7 +1,6 @@
 #include "cvs/cv/gyrationRadiusCV.hpp"
 
 #include "cvs/cv/cvSettings.hpp"
-#include "kernels/distanceKernels.hpp"
 #include "mathUtilities.hpp"
 #include "molsysUtils.hpp"
 #include "simulationBox.hpp"
@@ -23,40 +22,50 @@ namespace cv
         const auto settings = std::get<GyrationRadiusSettings>(_get_settings());
 
         GyrationRadiusResult result;
-        if (settings.massWeighted)
+        Pos3D                center;
+
         {
-            result.centerResult = calcCenterFullBlown<CenterType::CenterOfMass>(
-                get_atoms(),
-                *simulationBox.get_box(),
-                _getReferencePoint()
-            );
-        }
-        else
-        {
-            result.centerResult =
-                calcCenterFullBlown<CenterType::GeometricalCenter>(
+            const auto &refPoint = _getReferencePoint();
+
+            molsys::CenterResult centerResult;
+            if (settings.massWeighted)
+            {
+                centerResult = calcCenterFullBlown<CenterType::CenterOfMass>(
                     get_atoms(),
                     *simulationBox.get_box(),
-                    _getReferencePoint()
+                    refPoint
                 );
+            }
+            else
+            {
+                centerResult =
+                    calcCenterFullBlown<CenterType::GeometricalCenter>(
+                        get_atoms(),
+                        *simulationBox.get_box(),
+                        refPoint
+                    );
+            }
+
+            // center in the frame of the displacements (both relative to ref)
+            center = centerResult.center - refPoint;
+            simulationBox.applyPBC(center);
+
+            result.displacements = std::move(centerResult.displacements);
+            result.weights       = std::move(centerResult.weights);
         }
 
-        // center in the frame of the displacements (both relative to ref)
-        auto center = result.centerResult.center - _getReferencePoint();
-        simulationBox.applyPBC(center);
-
         DistanceSquared sum = DistanceSquared::zero();
-        for (size_t idx = 0; idx < result.centerResult.displacements.size();
-             ++idx)
+        for (size_t idx = 0; idx < result.displacements.size(); ++idx)
         {
-            auto &disp  = result.centerResult.displacements[idx];
+            auto &disp  = result.displacements[idx];
             disp       -= center;   // now: r_i - r_center, what the force needs
-            sum        += result.centerResult.weights[idx] * normSquared(disp);
+            sum        += result.weights[idx] * normSquared(disp);
         }
 
         result.radius = sqrt(sum);
         return result;
     }
+
     /**
      * @brief Calculate the radius of gyration of the group of atoms
      *
@@ -82,8 +91,8 @@ namespace cv
         const Force                 &dEdCV
     ) const
     {
-        const auto gyrationRadius = _getCache(simulationBox);
-        const auto distance       = calculate(simulationBox);
+        const auto &gyrationRadius = _getCache(simulationBox);
+        const auto &distance       = calculate(simulationBox);
 
         if (utilities::isZero(distance))
             return;
@@ -93,14 +102,10 @@ namespace cv
 
         for (size_t i = 0; i < get_atoms().size(); ++i)
         {
-            const auto &displacement =
-                gyrationRadius.centerResult.displacements[i];
-            const auto weight = gyrationRadius.centerResult.weights[i];
+            const auto &displacement = gyrationRadius.displacements[i];
+            const auto  weight       = gyrationRadius.weights[i];
 
-            get_atoms()[i]->add_force(
-                forcePerAtom * weight *
-                (displacement - gyrationRadius.centerResult.center)
-            );
+            get_atoms()[i]->add_force(forcePerAtom * weight * displacement);
         }
     }
 
@@ -125,6 +130,28 @@ namespace cv
     Pos3D GyrationRadiusCV::_getReferencePoint() const
     {
         return get_atoms().front()->get_position();
+    }
+
+    /**
+     * @brief Describe the radius of gyration collective variable
+     *
+     * @return std::string A string describing the CV and the atoms involved
+     */
+    std::string GyrationRadiusCV::describe() const
+    {
+        auto result = std::format(
+            "{}, gyration radius CV between atoms:\n",
+            get_label().get()
+        );
+        for (const auto &atom : get_atoms())
+        {
+            result += std::format(
+                " - {} {}\n",
+                atom->get_name(),
+                atom->get_externalAtomType().toString()
+            );
+        }
+        return result;
     }
 
 }   // namespace cv

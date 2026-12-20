@@ -26,6 +26,7 @@
 #include <cmath>
 #include <cstddef>
 #include <functional>
+#include <variant>
 #include <vector>
 
 #include "atom.hpp"
@@ -115,7 +116,11 @@ TEST_F(TestHarmonicBias, distanceAboveTheTarget)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({3.0, 4.0, 0.0});
 
-    cv::DistanceCV             distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
     cv::HarmonicBias<Distance> bias(
         distanceCV,
         3.0 * angstrom,
@@ -140,7 +145,11 @@ TEST_F(TestHarmonicBias, distanceBelowTheTarget)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({3.0, 4.0, 0.0});
 
-    cv::DistanceCV             distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
     cv::HarmonicBias<Distance> bias(
         distanceCV,
         6.0 * angstrom,
@@ -165,7 +174,11 @@ TEST_F(TestHarmonicBias, distanceAtTheTarget)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({3.0, 4.0, 0.0});
 
-    cv::DistanceCV             distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
     cv::HarmonicBias<Distance> bias(
         distanceCV,
         5.0 * angstrom,
@@ -193,7 +206,11 @@ TEST_F(TestHarmonicBias, distanceScaling)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({2.0, 0.0, 0.0});
 
-    cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
 
     const auto energyOf = [&](double target, double forceConstant)
     {
@@ -235,7 +252,11 @@ TEST_F(TestHarmonicBias, distanceForcesEqualMinusTheGradient)
         auto *atom1 = _addAtom(geometry[0]);
         auto *atom2 = _addAtom(geometry[1]);
 
-        cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+        cv::DistanceCV distanceCV(
+            {atom1, atom2},
+            CVLabel("distanceCV"),
+            std::monostate{}
+        );
         cv::HarmonicBias<Distance> bias(
             distanceCV,
             target * angstrom,
@@ -284,7 +305,11 @@ TEST_F(TestHarmonicBias, angleForcesEqualMinusTheGradient)
             auto *arm2   = _addAtom(geometry[1]);
             auto *arm3   = _addAtom(geometry[2]);
 
-            cv::AngleCV angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
+            cv::AngleCV angleCV(
+                {vertex, arm2, arm3},
+                CVLabel("angleCV"),
+                std::monostate{}
+            );
             cv::HarmonicBias<Angle> bias(
                 angleCV,
                 targetInDeg * deg,
@@ -325,7 +350,11 @@ TEST_F(TestHarmonicBias, angleAboveTheTargetIsClosed)
     auto *arm2   = _addAtom({2.0, 0.0, 0.0});
     auto *arm3   = _addAtom({0.0, 4.0, 0.0});
 
-    cv::AngleCV             angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
+    cv::AngleCV angleCV(
+        {vertex, arm2, arm3},
+        CVLabel("angleCV"),
+        std::monostate{}
+    );
     cv::HarmonicBias<Angle> bias(
         angleCV,
         60.0 * deg,
@@ -356,7 +385,11 @@ TEST_F(TestHarmonicBias, angleBelowTheTargetIsOpened)
     auto *arm2   = _addAtom({2.0, 0.0, 0.0});
     auto *arm3   = _addAtom({0.0, 4.0, 0.0});
 
-    cv::AngleCV             angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
+    cv::AngleCV angleCV(
+        {vertex, arm2, arm3},
+        CVLabel("angleCV"),
+        std::monostate{}
+    );
     cv::HarmonicBias<Angle> bias(
         angleCV,
         120.0 * deg,
@@ -378,7 +411,11 @@ TEST_F(TestHarmonicBias, angleAtTheTarget)
     auto *arm2   = _addAtom({2.0, 0.0, 0.0});
     auto *arm3   = _addAtom({0.0, 4.0, 0.0});
 
-    cv::AngleCV             angleCV(vertex, arm2, arm3, CVLabel("angleCV"));
+    cv::AngleCV angleCV(
+        {vertex, arm2, arm3},
+        CVLabel("angleCV"),
+        std::monostate{}
+    );
     cv::HarmonicBias<Angle> bias(
         angleCV,
         90.0 * deg,
@@ -420,8 +457,11 @@ TEST_F(TestHarmonicBias, dihedralForcesEqualMinusTheGradient)
             auto *atom3 = _addAtom(geometry[2]);
             auto *atom4 = _addAtom(geometry[3]);
 
-            cv::DihedralCV
-                dihedralCV(atom1, atom2, atom3, atom4, CVLabel("dihedralCV"));
+            cv::DihedralCV dihedralCV(
+                {atom1, atom2, atom3, atom4},
+                CVLabel("dihedralCV"),
+                std::monostate{}
+            );
             cv::HarmonicBias<Angle> bias(
                 dihedralCV,
                 targetInDeg * deg,
@@ -466,8 +506,11 @@ TEST_F(TestHarmonicBias, dihedralAcrossThePeriodicBoundary)
     auto *atom3 = _addAtom({0.0, 0.0, 1.5});
     auto *atom4 = _addAtom({std::cos(valueInRad), std::sin(valueInRad), 2.5});
 
-    cv::DihedralCV
-        dihedralCV(atom1, atom2, atom3, atom4, CVLabel("dihedralCV"));
+    cv::DihedralCV dihedralCV(
+        {atom1, atom2, atom3, atom4},
+        CVLabel("dihedralCV"),
+        std::monostate{}
+    );
     cv::HarmonicBias<Angle> bias(
         dihedralCV,
         -170.0 * deg,
@@ -502,7 +545,11 @@ TEST_F(TestHarmonicBias, evaluateAccumulatesTheForces)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({2.0, 0.0, 0.0});
 
-    cv::DistanceCV             distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
     cv::HarmonicBias<Distance> bias(
         distanceCV,
         1.0 * angstrom,
@@ -525,7 +572,11 @@ TEST_F(TestHarmonicBias, usableThroughTheBaseClass)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({2.0, 0.0, 0.0});
 
-    cv::DistanceCV            distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
     std::unique_ptr<cv::Bias> bias =
         std::make_unique<cv::HarmonicBias<Distance>>(
             distanceCV,
@@ -550,7 +601,11 @@ TEST_F(TestHarmonicBias, describe)
     auto *atom2 = _addAtom({2.0, 0.0, 0.0});
     auto *atom3 = _addAtom({0.0, 2.0, 0.0});
 
-    cv::DistanceCV                   distanceCV(atom1, atom2, CVLabel("d_OO"));
+    cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("d_OO"),
+        std::monostate{}
+    );
     const cv::HarmonicBias<Distance> distanceBias(
         distanceCV,
         3.5 * angstrom,
@@ -561,7 +616,11 @@ TEST_F(TestHarmonicBias, describe)
         "harmonic cv=d_OO target=3.5 Angstrom k=1.25e-05 kcal/mol/Angstrom^2"
     );
 
-    cv::AngleCV angleCV(atom1, atom2, atom3, CVLabel("a_OHO"));
+    cv::AngleCV angleCV(
+        {atom1, atom2, atom3},
+        CVLabel("a_OHO"),
+        std::monostate{}
+    );
     const cv::HarmonicBias<Angle> angleBias(
         angleCV,
         109.4712 * deg,

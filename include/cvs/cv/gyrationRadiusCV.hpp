@@ -25,8 +25,8 @@
 
 #include <string>
 
-#include "cvs/cv/cachedCollectiveVariable.hpp"
-#include "molsysUtils.hpp"
+#include "cachedCollectiveVariable.hpp"
+#include "cvCacheTypes.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
@@ -37,17 +37,6 @@ namespace molsys
 
 namespace cv
 {
-    /**
-     * @struct GyrationRadiusResult
-     *
-     * @brief Holds the result of the radius of gyration calculation, including
-     * the center result and the calculated radius.
-     */
-    struct GyrationRadiusResult
-    {
-        molsys::CenterResult centerResult;
-        Distance             radius;
-    };
 
     /**
      * @class GyrationRadiusCV

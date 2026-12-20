@@ -219,6 +219,7 @@ namespace cv
     CVCacheManager::CVCacheManager(CVRegistry &cvRegistry)
         : _cvRegistry(cvRegistry)
     {
+        _clearCache();
     }
 
     /**
@@ -228,7 +229,15 @@ namespace cv
      * related to the CV cache management. Currently, it relies on the default
      * behavior provided by the compiler.
      */
-    CVCacheManager::~CVCacheManager()
+    CVCacheManager::~CVCacheManager() { _clearCache(); }
+
+    /**
+     * @brief Clears the cache of all collective variables in the registry.
+     *
+     * @details This function iterates over all entries in the CV registry and
+     * invokes the clearCache() method on each collective variable.
+     */
+    void CVCacheManager::_clearCache()
     {
         for (auto &[label, cvEntry] : _cvRegistry.get())
         {

@@ -3,6 +3,8 @@
 
 #include <variant>
 
+#include "enums/cv.hpp"
+
 namespace cv
 {
     /**
@@ -16,6 +18,11 @@ namespace cv
     };
 
     using CVSettings = std::variant<std::monostate, GyrationRadiusSettings>;
+
+    [[nodiscard]]
+    CVSettings makeCVSettings(CVType type);
+
+    void setMassWeighting(CVSettings &settings, bool massWeighted);
 
 }   // namespace cv
 

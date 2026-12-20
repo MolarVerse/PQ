@@ -1,5 +1,7 @@
 #include "cvs/cv/cachedCollectiveVariable.hpp"
 
+#include "cvs/cv/cvCacheTypes.hpp"
+
 namespace cv
 {
     /**
@@ -32,4 +34,6 @@ namespace cv
 
         return *_cache;
     }
+
+    template class CachedCollectiveVariable<Pos, GyrationRadiusResult>;
 }   // namespace cv

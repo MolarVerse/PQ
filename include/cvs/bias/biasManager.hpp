@@ -59,6 +59,9 @@ namespace cv
        public:
         explicit CVCacheManager(CVRegistry &cvRegistry);
         ~CVCacheManager();
+
+       private:
+        void _clearCache();
     };
 
     /**

@@ -16,7 +16,7 @@ namespace cv
     class CachedCollectiveVariable : public CollectiveVariable<Q>
     {
        private:
-        std::optional<Cache> _cache;
+        mutable std::optional<Cache> _cache;
 
        public:
         using CollectiveVariable<Q>::CollectiveVariable;

@@ -32,6 +32,7 @@
 #include "atom.hpp"
 #include "cvs/bias/harmonicBias.hpp"
 #include "cvs/cv/angleCV.hpp"
+#include "cvs/cv/cvRestrictions.hpp"
 #include "cvs/cv/dihedralCV.hpp"
 #include "cvs/cv/distanceCV.hpp"
 #include "cvs/cv/gyrationRadiusCV.hpp"
@@ -83,36 +84,6 @@ namespace cv
         }
 
         /**
-         * @brief check that the number of atoms matches the expected count for
-         * CV
-         *
-         * @tparam CV The type of the collective variable
-         * @param spec The specification of the collective variable
-         * @param atoms The resolved atoms
-         *
-         * @throws exc::UserInputException if the number of atoms does not match
-         * CV::nAtoms
-         */
-        template <typename CV>
-        void checkAtomCount(
-            const CVSpec                      &spec,
-            const std::vector<molsys::Atom *> &atoms
-        )
-        {
-            if (atoms.size() != CV::nAtoms)
-            {
-                throw exc::UserInputException(
-                    std::format(
-                        "CV '{}': expected {} atoms, got {}",
-                        spec.label.get(),
-                        CV::nAtoms,
-                        atoms.size()
-                    )
-                );
-            }
-        }
-
-        /**
          * @brief construct a CV of concrete type CV from resolved atoms
          *
          * @details CV::nAtoms is the number of constructor arguments, one
@@ -124,9 +95,11 @@ namespace cv
             const std::vector<molsys::Atom *> &atoms
         )
         {
-            // check if CV has nAtoms member and validate the atom count
-            if constexpr (requires { CV::nAtoms; })
-                checkAtomCount<CV>(spec, atoms);
+            checkNumberOfAtoms<ExceptionType::InternalError>(
+                getCVRestrictions(spec.type),
+                atoms.size(),
+                spec.label
+            );
 
             return std::make_unique<CV>(atoms, spec.label, spec.settings);
         }

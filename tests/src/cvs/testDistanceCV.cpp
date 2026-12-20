@@ -59,7 +59,11 @@ TEST_F(TestDistanceCV, calculate)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({3.0, 4.0, 0.0});
 
-    cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
 
     EXPECT_DOUBLE_EQ(_value(distanceCV, _simulationBox), 5.0);
 
@@ -78,8 +82,16 @@ TEST_F(TestDistanceCV, calculateIsSymmetric)
     auto *atom1 = _addAtom({0.3, 1.2, -0.7});
     auto *atom2 = _addAtom({2.9, -0.4, 1.9});
 
-    cv::DistanceCV forward(atom1, atom2, CVLabel("forward"));
-    cv::DistanceCV backward(atom2, atom1, CVLabel("backward"));
+    cv::DistanceCV forward(
+        {atom1, atom2},
+        CVLabel("forward"),
+        std::monostate{}
+    );
+    cv::DistanceCV backward(
+        {atom2, atom1},
+        CVLabel("backward"),
+        std::monostate{}
+    );
 
     EXPECT_DOUBLE_EQ(
         _value(forward, _simulationBox),
@@ -95,7 +107,11 @@ TEST_F(TestDistanceCV, calculateUsesTheMinimumImage)
     auto *atom1 = _addAtom({0.5, 0.5, 0.5});
     auto *atom2 = _addAtom({9.5, 0.5, 0.5});
 
-    cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
 
     EXPECT_NEAR(_value(distanceCV, _simulationBox), 1.0, 1e-12);
 
@@ -120,7 +136,11 @@ TEST_F(TestDistanceCV, difference)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({1.0, 0.0, 0.0});
 
-    const cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    const cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
 
     EXPECT_DOUBLE_EQ(
         distanceCV.difference(5.0 * angstrom, 3.0 * angstrom)
@@ -147,7 +167,11 @@ TEST_F(TestDistanceCV, atoms)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({1.0, 0.0, 0.0});
 
-    const cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    const cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
 
     ASSERT_EQ(distanceCV.get_atoms().size(), cv::DistanceCV::nAtoms);
     EXPECT_EQ(cv::DistanceCV::nAtoms, 2);
@@ -163,7 +187,11 @@ TEST_F(TestDistanceCV, describe)
     auto *atom1 = _addAtom("OW", {0.0, 0.0, 0.0});
     auto *atom2 = _addAtom("HW", {1.0, 0.0, 0.0});
 
-    const cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    const cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
 
     EXPECT_EQ(
         distanceCV.describe(),
@@ -180,7 +208,11 @@ TEST_F(TestDistanceCV, applyBiasForceAlongTheBond)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({3.0, 4.0, 0.0});
 
-    const cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    const cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
 
     distanceCV.applyBiasForce(_simulationBox, 10.0 * kcal_per_mol / angstrom);
 
@@ -202,7 +234,11 @@ TEST_F(TestDistanceCV, applyBiasForceDirection)
     auto *atom1 = _addAtom({0.0, 0.0, 0.0});
     auto *atom2 = _addAtom({2.0, 0.0, 0.0});
 
-    const cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    const cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
 
     distanceCV.applyBiasForce(_simulationBox, 1.5 * kcal_per_mol / angstrom);
     EXPECT_NEAR(_force(atom1, 0), 1.5, 1e-12);
@@ -234,7 +270,11 @@ TEST_F(TestDistanceCV, applyBiasForceAccumulates)
 
     atom1->set_force(linalg::Vec3D{1.0, 2.0, 3.0} * kcal_per_mol / angstrom);
 
-    const cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    const cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
 
     distanceCV.applyBiasForce(_simulationBox, 1.0 * kcal_per_mol / angstrom);
     distanceCV.applyBiasForce(_simulationBox, 1.0 * kcal_per_mol / angstrom);
@@ -253,7 +293,11 @@ TEST_F(TestDistanceCV, applyBiasForceUsesTheMinimumImage)
     auto *atom1 = _addAtom({0.5, 5.0, 5.0});
     auto *atom2 = _addAtom({9.5, 5.0, 5.0});
 
-    const cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+    const cv::DistanceCV distanceCV(
+        {atom1, atom2},
+        CVLabel("distanceCV"),
+        std::monostate{}
+    );
 
     // the image of the second atom is at -0.5: atom 1 is at +1 from it
     distanceCV.applyBiasForce(_simulationBox, 2.0 * kcal_per_mol / angstrom);
@@ -284,7 +328,11 @@ TEST_F(TestDistanceCV, applyBiasForceEqualsTheNumericalGradient)
         auto *atom1 = _addAtom(geometry[0]);
         auto *atom2 = _addAtom(geometry[1]);
 
-        cv::DistanceCV distanceCV(atom1, atom2, CVLabel("distanceCV"));
+        cv::DistanceCV distanceCV(
+            {atom1, atom2},
+            CVLabel("distanceCV"),
+            std::monostate{}
+        );
 
         distanceCV.applyBiasForce(
             _simulationBox,

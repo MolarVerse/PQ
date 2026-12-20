@@ -43,6 +43,12 @@ MSTD_ENUM(CVType, std::uint8_t, CV_TYPE_LIST)
 
 #undef CV_TYPE_LIST
 
+#define EQUALITY_LIST(X) X(EQ) X(MIN)
+
+MSTD_ENUM(Equality, std::uint8_t, EQUALITY_LIST);
+
+#undef EQUALITY_LIST
+
 #pragma GCC diagnostic pop
 
 #endif   // CONFIG__ENUMS__CV_HPP
