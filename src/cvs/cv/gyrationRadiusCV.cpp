@@ -2,6 +2,8 @@
 
 #include "cvs/cv/cvSettings.hpp"
 #include "kernels/distanceKernels.hpp"
+#include "mathUtilities.hpp"
+#include "molsysUtils.hpp"
 #include "simulationBox.hpp"
 
 namespace cv
@@ -13,16 +15,32 @@ namespace cv
      * @param simulationBox The simulation box containing the atoms
      * @return Pos3D The calculated center position
      */
-    Pos3D GyrationRadiusCV::_calculate(
+    molsys::CenterResult GyrationRadiusCV::_computeCache(
         const molsys::SimulationBox &simulationBox
     ) const
     {
         const auto settings = std::get<GyrationRadiusSettings>(_get_settings());
 
+        molsys::CenterResult centerResult;
         if (settings.massWeighted)
-            return kernel::calcCenterOfMass(get_atoms(), simulationBox);
+        {
+            centerResult = calcCenterFullBlown<CenterType::CenterOfMass>(
+                get_atoms(),
+                *simulationBox.get_box(),
+                _getRefPosition()
+            );
+        }
+        else
+        {
+            centerResult = calcCenterFullBlown<CenterType::GeometricalCenter>(
+                get_atoms(),
+                *simulationBox.get_box(),
+                _getRefPosition()
+            );
+        }
 
-        return kernel::calcGeometricalCenter(get_atoms(), simulationBox);
+        centerResult.center -= _getRefPosition();
+        return centerResult;
     }
     /**
      * @brief Calculate the radius of gyration of the group of atoms
@@ -34,7 +52,10 @@ namespace cv
         const molsys::SimulationBox &simulationBox
     ) const
     {
-        return norm(_calculate(simulationBox));
+        return norm(
+            _getCache(simulationBox).center -
+            get_atoms().front()->get_position()
+        );
     }
 
     /**
@@ -49,31 +70,21 @@ namespace cv
         const Force                 &dEdCV
     ) const
     {
-        const auto center   = _calculate(simulationBox);
-        const auto distance = norm(center);
+        const auto centerResult = _getCache(simulationBox);
+        const auto distance     = calculate(simulationBox);
+
+        if (utilities::isZero(distance))
+            return;
 
         // force = -dE/dR = -dEdCV * dCV/dR
         const auto forcePerAtom = -dEdCV / distance;
 
-        const auto settings = std::get<GyrationRadiusSettings>(_get_settings());
-        // const auto totalMass = std::accumulate(
-        //     get_atoms().begin(),
-        //     get_atoms().end(),
-        //     Mass::zero(),
-        //     [](double sum, const auto *atom) { return sum + atom->get_mass();
-        //     }
-        // );
-        const auto totalMass = Mass::zero();
-
-        for (auto *atom : get_atoms())
+        for (size_t i = 0; i < get_atoms().size(); ++i)
         {
-            auto displacement = atom->get_position() - center;
-            simulationBox.applyPBC(displacement);
+            const auto &displacement = centerResult.displacements[i];
+            const auto  weight       = centerResult.weights[i];
 
-            if (settings.massWeighted)
-                displacement *= atom->get_mass() / totalMass;
-
-            atom->add_force(forcePerAtom * displacement);
+            get_atoms()[i]->add_force(forcePerAtom * weight * displacement);
         }
     }
 
@@ -87,6 +98,17 @@ namespace cv
     Pos GyrationRadiusCV::difference(const Pos &valueA, const Pos &valueB) const
     {
         return valueA - valueB;
+    }
+
+    /**
+     * @brief Get the reference position used for the radius of gyration
+     * calculation
+     *
+     * @return const Pos3D& The reference position
+     */
+    const Pos3D &GyrationRadiusCV::_getRefPosition() const
+    {
+        return get_atoms().front()->get_position();
     }
 
 }   // namespace cv

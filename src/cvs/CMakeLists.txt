@@ -1,5 +1,6 @@
 add_library(cvs
     cv/collectiveVariable.cpp
+    cv/cachedCollectiveVariable.cpp
     cv/distanceCV.cpp
     cv/angleCV.cpp
     cv/dihedralCV.cpp

@@ -129,6 +129,8 @@ namespace cv
          */
         [[nodiscard]] virtual std::string describe() const = 0;
 
+        virtual void clearCache();
+
         CONST_GETTER(_atoms);
         CONST_GETTER(_label);
 

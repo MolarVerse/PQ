@@ -25,7 +25,8 @@
 
 #include <string>
 
-#include "collectiveVariable.hpp"
+#include "cvs/cv/cachedCollectiveVariable.hpp"
+#include "molsysUtils.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
@@ -41,10 +42,12 @@ namespace cv
      *
      * @brief collective variable: radius of gyration of a group of atoms
      */
-    class GyrationRadiusCV : public CollectiveVariable<Pos>
+    class GyrationRadiusCV
+        : public CachedCollectiveVariable<Pos, molsys::CenterResult>
     {
        public:
-        using CollectiveVariable<Pos>::CollectiveVariable;
+        using CachedCollectiveVariable<Pos, molsys::CenterResult>::
+            CachedCollectiveVariable;
 
         [[nodiscard]]
         Pos calculate(
@@ -63,7 +66,12 @@ namespace cv
 
        private:
         [[nodiscard]]
-        Pos3D _calculate(const molsys::SimulationBox &simulationBox) const;
+        molsys::CenterResult _computeCache(
+            const molsys::SimulationBox &simulationBox
+        ) const override;
+
+        [[nodiscard]]
+        const Pos3D &_getRefPosition() const;
     };
 
 }   // namespace cv

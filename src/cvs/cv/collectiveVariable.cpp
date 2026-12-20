@@ -43,6 +43,17 @@ namespace cv
     {
     }
 
+    /**
+     * @brief Clear any cached intermediate computations
+     *
+     * @note The base implementation does nothing. Derived classes that
+     * maintain caches should override this method to clear them.
+     */
+    template <typename Q>
+    void CollectiveVariable<Q>::clearCache()
+    {
+    }
+
     template class CollectiveVariable<Pos>;
     template class CollectiveVariable<Angle>;
 
