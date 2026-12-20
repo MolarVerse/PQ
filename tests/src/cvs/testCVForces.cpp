@@ -47,18 +47,20 @@ class TestCVForces : public TestCV
    protected:
     std::vector<molsys::Atom *> _atoms;
 
-    void _build(const std::vector<std::array<double, 3>> &positions)
-    {
-        double massInGPerMol = 1.0;
-        for (const auto &position : positions)
-        {
-            auto *atom = _addAtom(position);
-            atom->set_mass(massInGPerMol * g_per_mol);
-            massInGPerMol += 2.5;
-            _atoms.push_back(atom);
-        }
-    }
+    void _build(const std::vector<std::array<double, 3>> &positions);
 };
+
+void TestCVForces::_build(const std::vector<std::array<double, 3>> &positions)
+{
+    double massInGPerMol = 1.0;
+    for (const auto &position : positions)
+    {
+        auto *atom = _addAtom(position);
+        atom->set_mass(massInGPerMol * g_per_mol);
+        massInGPerMol += 2.5;
+        _atoms.push_back(atom);
+    }
+}
 
 TEST_F(TestCVForces, distance)
 {

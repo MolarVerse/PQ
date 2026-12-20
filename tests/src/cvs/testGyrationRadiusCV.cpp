@@ -50,68 +50,86 @@ class TestGyrationRadiusCV : public TestCV
    protected:
     std::vector<molsys::Atom *> _atoms;
 
-    molsys::Atom *_add(const Position &position, const double massInGPerMol)
-    {
-        auto *atom = _addAtom(position);
-        atom->set_mass(massInGPerMol * g_per_mol);
-        _atoms.push_back(atom);
-
-        return atom;
-    }
+    molsys::Atom *_add(const Position &position, double massInGPerMol);
 
     static cv::GyrationRadiusCV _makeCV(
         const std::vector<molsys::Atom *> &atoms,
-        const bool                         massWeighted
-    )
-    {
-        return cv::GyrationRadiusCV(
-            atoms,
-            CVLabel("rg"),
-            cv::GyrationRadiusSettings{.massWeighted = massWeighted}
-        );
-    }
+        bool                               massWeighted
+    );
 
-    static void _translate(molsys::Atom *atom, const double direction)
-    {
-        const std::array<double, 3> shift = {1.3, -0.7, 2.2};
+    static void _translate(molsys::Atom *atom, double direction);
 
-        auto position = atom->get_position();
-        for (std::size_t axis = 0; axis < 3; ++axis)
-        {
-            position[axis] += direction * shift.at(axis) * angstrom;
-        }
-        atom->set_position(position);
-    }
-
-    double _value(cv::GyrationRadiusCV gyrationCV) const
-    {
-        return cvtest::freshValue(gyrationCV, _simulationBox);
-    }
+    [[nodiscard]] double _value(cv::GyrationRadiusCV gyrationCV) const;
 
     /**
      * @brief per-atom forces for dE/dRg = 1
      */
-    std::vector<Position> _forces(
+    [[nodiscard]] std::vector<Position> _forces(
         cv::GyrationRadiusCV              &gyrationCV,
         const std::vector<molsys::Atom *> &atoms
-    ) const
-    {
-        _resetForces(atoms);
-        gyrationCV.clearCache();
-        gyrationCV.applyBiasForce(_simulationBox, cvtest::unitSlope<Pos>());
-        gyrationCV.clearCache();
-
-        std::vector<Position> forces;
-        forces.reserve(atoms.size());
-        for (const auto *atom : atoms)
-        {
-            forces.push_back({_force(atom, 0), _force(atom, 1), _force(atom, 2)}
-            );
-        }
-
-        return forces;
-    }
+    ) const;
 };
+
+molsys::Atom *TestGyrationRadiusCV::_add(
+    const Position &position,
+    double          massInGPerMol
+)
+{
+    auto *atom = _addAtom(position);
+    atom->set_mass(massInGPerMol * g_per_mol);
+    _atoms.push_back(atom);
+
+    return atom;
+}
+
+cv::GyrationRadiusCV TestGyrationRadiusCV::_makeCV(
+    const std::vector<molsys::Atom *> &atoms,
+    bool                               massWeighted
+)
+{
+    return cv::GyrationRadiusCV(
+        atoms,
+        CVLabel("rg"),
+        cv::GyrationRadiusSettings{.massWeighted = massWeighted}
+    );
+}
+
+void TestGyrationRadiusCV::_translate(molsys::Atom *atom, double direction)
+{
+    const std::array<double, 3> shift = {1.3, -0.7, 2.2};
+
+    auto position = atom->get_position();
+    for (std::size_t axis = 0; axis < 3; ++axis)
+    {
+        position[axis] += direction * shift.at(axis) * angstrom;
+    }
+    atom->set_position(position);
+}
+
+double TestGyrationRadiusCV::_value(cv::GyrationRadiusCV gyrationCV) const
+{
+    return cvtest::freshValue(gyrationCV, _simulationBox);
+}
+
+std::vector<Position> TestGyrationRadiusCV::_forces(
+    cv::GyrationRadiusCV              &gyrationCV,
+    const std::vector<molsys::Atom *> &atoms
+) const
+{
+    _resetForces(atoms);
+    gyrationCV.clearCache();
+    gyrationCV.applyBiasForce(_simulationBox, cvtest::unitSlope<Pos>());
+    gyrationCV.clearCache();
+
+    std::vector<Position> forces;
+    forces.reserve(atoms.size());
+    for (const auto *atom : atoms)
+    {
+        forces.push_back({_force(atom, 0), _force(atom, 1), _force(atom, 2)});
+    }
+
+    return forces;
+}
 
 TEST_F(TestGyrationRadiusCV, twoEqualMassesGiveHalfTheDistance)
 {

@@ -111,8 +111,8 @@ namespace cvtest
         CVType                            &collectiveVariable,
         const molsys::SimulationBox       &simulationBox,
         const std::vector<molsys::Atom *> &atoms,
-        const double                       step,
-        const double                       tolerance
+        double                             step,
+        double                             tolerance
     )
     {
         using Q = typename CVType::value_type;

@@ -62,51 +62,62 @@ namespace
         mutable int computeCount = 0;
 
         [[nodiscard]]
-        Pos calculate(const molsys::SimulationBox &simulationBox) const override
-        {
-            return _getCache(simulationBox).radius;
-        }
+        Pos calculate(
+            const molsys::SimulationBox &simulationBox
+        ) const override;
 
         void applyBiasForce(
             const molsys::SimulationBox &simulationBox,
             const Force                 &dEdCV
-        ) const override
-        {
-            const auto &cache = _getCache(simulationBox);
-
-            get_atoms()[0]->add_force(
-                Force3D{-dEdCV, 0.0 * dEdCV, 0.0 * dEdCV}
-            );
-            get_atoms()[1]->add_force(Force3D{dEdCV, 0.0 * dEdCV, 0.0 * dEdCV});
-            static_cast<void>(cache);
-        }
+        ) const override;
 
         [[nodiscard]]
-        Pos difference(const Pos &valueA, const Pos &valueB) const override
-        {
-            return valueA - valueB;
-        }
+        Pos difference(const Pos &valueA, const Pos &valueB) const override;
 
-        [[nodiscard]] std::string describe() const override
-        {
-            return "counting";
-        }
+        [[nodiscard]] std::string describe() const override;
 
        private:
         [[nodiscard]]
         cv::GyrationRadiusResult _computeCache(
             const molsys::SimulationBox &simulationBox
-        ) const override
-        {
-            static_cast<void>(simulationBox);
-            ++computeCount;
-
-            const auto separation = get_atoms()[1]->get_position()[0] -
-                                    get_atoms()[0]->get_position()[0];
-
-            return {.displacements = {}, .weights = {}, .radius = separation};
-        }
+        ) const override;
     };
+
+    Pos CountingCV::calculate(const molsys::SimulationBox &simulationBox) const
+    {
+        return _getCache(simulationBox).radius;
+    }
+
+    void CountingCV::applyBiasForce(
+        const molsys::SimulationBox &simulationBox,
+        const Force                 &dEdCV
+    ) const
+    {
+        static_cast<void>(_getCache(simulationBox));
+
+        get_atoms()[0]->add_force(Force3D{-dEdCV, 0.0 * dEdCV, 0.0 * dEdCV});
+        get_atoms()[1]->add_force(Force3D{dEdCV, 0.0 * dEdCV, 0.0 * dEdCV});
+    }
+
+    Pos CountingCV::difference(const Pos &valueA, const Pos &valueB) const
+    {
+        return valueA - valueB;
+    }
+
+    std::string CountingCV::describe() const { return "counting"; }
+
+    cv::GyrationRadiusResult CountingCV::_computeCache(
+        const molsys::SimulationBox &simulationBox
+    ) const
+    {
+        static_cast<void>(simulationBox);
+        ++computeCount;
+
+        const auto separation = get_atoms()[1]->get_position()[0] -
+                                get_atoms()[0]->get_position()[0];
+
+        return {.displacements = {}, .weights = {}, .radius = separation};
+    }
 }   // namespace
 
 class TestCVCache : public TestCV
@@ -115,28 +126,22 @@ class TestCVCache : public TestCV
     molsys::Atom *_first  = nullptr;
     molsys::Atom *_second = nullptr;
 
-    void SetUp() override
-    {
-        TestCV::SetUp();
-        _first  = _addAtom({1.0, 2.0, 3.0});
-        _second = _addAtom({4.0, 2.0, 3.0});
-    }
+    void SetUp() override;
 
-    CountingCV _makeCV() const
-    {
-        return CountingCV(
-            {_first, _second},
-            CVLabel("counting"),
-            std::monostate{}
-        );
-    }
-
-    double _separation() const
-    {
-        return (_second->get_position()[0] - _first->get_position()[0])
-            .numerical_value_in(angstrom);
-    }
+    [[nodiscard]] CountingCV _makeCV() const;
 };
+
+void TestCVCache::SetUp()
+{
+    TestCV::SetUp();
+    _first  = _addAtom({1.0, 2.0, 3.0});
+    _second = _addAtom({4.0, 2.0, 3.0});
+}
+
+CountingCV TestCVCache::_makeCV() const
+{
+    return CountingCV({_first, _second}, CVLabel("counting"), std::monostate{});
+}
 
 TEST_F(TestCVCache, calculateTwiceComputesOnce)
 {
@@ -206,48 +211,51 @@ class TestCVCacheInBiasManager : public TestCVCache
     std::unique_ptr<cv::BiasManager> _manager;
     CountingCV                      *_counting = nullptr;
 
-    void SetUp() override
-    {
-        TestCVCache::SetUp();
+    void SetUp() override;
 
-        auto counting = std::make_unique<CountingCV>(
-            std::vector<molsys::Atom *>{_first, _second},
-            CVLabel("counting"),
-            std::monostate{}
-        );
-        _counting = counting.get();
-
-        cv::CVRegistry registry;
-        registry.emplace(
-            CVLabel("counting"),
-            cv::CVPtr<Distance>(std::move(counting))
-        );
-
-        const std::vector<cv::CVSpec> cvSpecs = {
-            {.label       = CVLabel{"counting"},
-             .type        = CVType::Distance,
-             .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
-        };
-
-        _manager =
-            std::make_unique<cv::BiasManager>(std::move(registry), cvSpecs);
-        _manager->addBiasEntry(
-            cv::makeBias(
-                cv::HarmonicSpec<Distance>{
-                    .cv     = CVLabel{"counting"},
-                    .target = 2.0 * angstrom,
-                    .k      = 10.0 * kcal_per_mol / (angstrom * angstrom)
-                },
-                _manager->get_cvRegistry()
-            )
-        );
-    }
-
-    double _biasEnergy() const
-    {
-        return _physicalData.get_biasEnergy().numerical_value_in(kcal_per_mol);
-    }
+    [[nodiscard]] double _biasEnergy() const;
 };
+
+void TestCVCacheInBiasManager::SetUp()
+{
+    TestCVCache::SetUp();
+
+    auto counting = std::make_unique<CountingCV>(
+        std::vector<molsys::Atom *>{_first, _second},
+        CVLabel("counting"),
+        std::monostate{}
+    );
+    _counting = counting.get();
+
+    cv::CVRegistry registry;
+    registry.emplace(
+        CVLabel("counting"),
+        cv::CVPtr<Distance>(std::move(counting))
+    );
+
+    const std::vector<cv::CVSpec> cvSpecs = {
+        {.label       = CVLabel{"counting"},
+         .type        = CVType::Distance,
+         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
+    };
+
+    _manager = std::make_unique<cv::BiasManager>(std::move(registry), cvSpecs);
+    _manager->addBiasEntry(
+        cv::makeBias(
+            cv::HarmonicSpec<Distance>{
+                .cv     = CVLabel{"counting"},
+                .target = 2.0 * angstrom,
+                .k      = 10.0 * kcal_per_mol / (angstrom * angstrom)
+            },
+            _manager->get_cvRegistry()
+        )
+    );
+}
+
+double TestCVCacheInBiasManager::_biasEnergy() const
+{
+    return _physicalData.get_biasEnergy().numerical_value_in(kcal_per_mol);
+}
 
 TEST_F(TestCVCacheInBiasManager, oneApplyComputesTheCVOnce)
 {
