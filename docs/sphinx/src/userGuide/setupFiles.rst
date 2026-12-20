@@ -380,6 +380,7 @@ once, in any order. Everything after a ``#`` is ignored.
         d_OO    distance  atoms=1,4
         a_OHO   angle     atoms=2,1,4
         t_HOOH  dihedral  atoms=3,1,4,5
+        rg_all  gyrationradius  atoms=1-120  mass_weighted=true
     END
 
     BIAS
@@ -387,8 +388,8 @@ once, in any order. Everything after a ``#`` is ignored.
         harmonic  cv=a_OHO  target=180.0  k=5.0
     END
 
-Section names, types and the names of the options (``atoms``, ``cv``,
-``target``, ``k``) are case-insensitive, labels are not. There must be no
+Section names, types and the names of the options (``atoms``, ``mass_weighted``,
+``cv``, ``target``, ``k``) are case-insensitive, labels are not. There must be no
 blanks around ``=`` and ``,``. Unknown options are an error.
 
 CVS
@@ -396,13 +397,14 @@ CVS
 
 Every line defines one CV:
 
-    label type atoms=i,j,...
+    label type atoms=i,j,... [mass_weighted=true|false]
 
 The label is a free name without blanks and has to be unique. It is the name of
 a column of the :ref:`enhancedSamplingFile`, so ``step``, ``time`` and labels
 starting with ``bias_`` are not allowed. The atoms are
-numbered from 1 in the order of the start file, over all molecules; a range
-such as ``1-4`` is possible. No atom can appear twice in a CV.
+numbered from 1 in the order of the start file, over all molecules; ranges
+such as ``1-4`` and lists of ranges such as ``1,5,9-12`` are possible (a range
+must not run backwards, ``10-5`` is an error). No atom can appear twice in a CV.
 
 .. list-table::
     :header-rows: 1
@@ -422,9 +424,42 @@ such as ``1-4`` is possible. No atom can appear twice in a CV.
       - 4
       - dihedral angle i-j-k-l about the axis j-k, between -180° and 180°,
         with the sign of the IUPAC convention
+    * - ``gyrationradius``
+      - at least 2
+      - radius of gyration in Å of the group of atoms, see below
 
 All distances are taken to the nearest periodic image. The atoms of a CV have
 to be closer to its first atom than half of the box length.
+
+Radius of gyration
+------------------
+
+The CV ``gyrationradius`` measures how compact a group of atoms is, for
+example a protein or a polymer chain:
+
+.. math::
+
+    R_g = \sqrt{\sum_i w_i \, |\mathbf{r}_i - \mathbf{R}|^2}, \qquad
+    \mathbf{R} = \sum_i w_i \mathbf{r}_i
+
+With ``mass_weighted=true`` the weights are :math:`w_i = m_i / \sum_j m_j` and
+:math:`\mathbf{R}` is the center of mass of the group; with
+``mass_weighted=false`` all atoms have the same weight :math:`w_i = 1/N` and
+:math:`\mathbf{R}` is the geometrical center. The default is
+``mass_weighted=false``. The key ``mass_weighted`` accepts ``true`` or ``false``
+and is only allowed for ``gyrationradius``; any other value, or the key in a
+CV of another type, is an error.
+
+The atoms can be given as lists and ranges, for example
+``atoms=1-120`` or ``atoms=1,5,9-12``, but at least two different atoms are
+needed. Groups that cross the periodic boundary are handled: the positions are
+taken relative to the first atom of the list with the nearest periodic image,
+so the group must be smaller than half of the box length. The value does not
+depend on the order of the atoms. The CV is a distance, so a bias on it has the
+same ``target`` (in Å, not negative) and ``k`` (in kcal/mol/Å²) as a bias on a
+``distance``. The force on atom :math:`i` is
+:math:`-\partial E/\partial R_g \; w_i (\mathbf{r}_i - \mathbf{R}) / R_g`;
+it vanishes if all atoms are at the same position, where :math:`R_g = 0`.
 
 BIAS
 ====
@@ -455,8 +490,8 @@ of 175° is 10° away from a target of -175°. A CV can have more than one bias.
 
     All CVs are written to the :ref:`enhancedSamplingFile`, with or without a
     bias. The section ``BIAS`` can be left out: the run is then not biased, and
-    the file is a simple way to follow distances, angles and dihedrals during a
-    simulation.
+    the file is a simple way to follow distances, angles, dihedrals and radii of
+    gyration during a simulation.
 
 .. Note::
 

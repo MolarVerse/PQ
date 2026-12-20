@@ -22,7 +22,6 @@
 
 #include "cvs/bias/biasFactory.hpp"
 
-#include <cstddef>
 #include <format>
 #include <memory>
 #include <mstd/types/ref.hpp>
@@ -33,8 +32,10 @@
 #include "atom.hpp"
 #include "cvs/bias/harmonicBias.hpp"
 #include "cvs/cv/angleCV.hpp"
+#include "cvs/cv/cvRestrictions.hpp"
 #include "cvs/cv/dihedralCV.hpp"
 #include "cvs/cv/distanceCV.hpp"
+#include "cvs/cv/gyrationRadiusCV.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
 #include "simulationBox.hpp"
@@ -94,22 +95,13 @@ namespace cv
             const std::vector<molsys::Atom *> &atoms
         )
         {
-            if (atoms.size() != CV::nAtoms)
-            {
-                throw exc::UserInputException(
-                    std::format(
-                        "CV '{}': expected {} atoms, got {}",
-                        spec.label.get(),
-                        CV::nAtoms,
-                        atoms.size()
-                    )
-                );
-            }
+            checkNumberOfAtoms<ExceptionType::InternalError>(
+                getCVRestrictions(spec.type),
+                atoms.size(),
+                spec.label
+            );
 
-            return [&]<std::size_t... I>(std::index_sequence<I...>)
-            {
-                return std::make_unique<CV>(atoms[I]..., spec.label);
-            }(std::make_index_sequence<CV::nAtoms>{});
+            return std::make_unique<CV>(atoms, spec.label, spec.settings);
         }
 
     }   // namespace
@@ -136,6 +128,8 @@ namespace cv
                 return CVPtr<Angle>(makeCVOf<AngleCV>(spec, atoms));
             case CVType::Dihedral:
                 return CVPtr<Angle>(makeCVOf<DihedralCV>(spec, atoms));
+            case CVType::GyrationRadius:
+                return CVPtr<Distance>(makeCVOf<GyrationRadiusCV>(spec, atoms));
         }
 
         std::unreachable();

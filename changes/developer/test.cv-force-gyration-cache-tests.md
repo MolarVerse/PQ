@@ -1,0 +1,2 @@
+- Add a generic finite-difference force check (`tests/include/cvs/cvForceCheck.hpp`) for all CVs, analytic tests of the gyration radius (masses, cube, polygon, translation, reference atom, periodic images), tests of the CV cache, the CV restrictions and settings, and CV file parser tests for `gyrationradius`.
+- Adapt the tests of the reader and of `parseIndexList` to the new error messages and to the error for ranges that run backwards.

@@ -156,8 +156,7 @@ TEST_F(TestCVFileReader, errorInTheCVsComesFirst)
             "bias\nharmonic cv=missing target=1 k=1\nend\n"
         ),
         exc::CVFileException,
-        "Line 2 does not contain the correct number of atom indices for CV "
-        "type Distance. Expected 2. Found 1."
+        "CVInputFile line 2: CV 'bond': expected 2 atoms, got 1"
     );
 }
 

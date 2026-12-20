@@ -23,8 +23,10 @@
 #include <gtest/gtest.h>
 
 #include <string>
+#include <variant>
 #include <vector>
 
+#include "cvs/cv/cvSettings.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
 #include "strongTypes.hpp"
@@ -241,20 +243,17 @@ TEST_F(TestCVSection, wrongNumberOfAtoms)
     EXPECT_THROW_MSG(
         _read("cvs\nbond distance atoms=1,2,3\nend\n"),
         exc::CVFileException,
-        "Line 2 does not contain the correct number of atom indices for CV "
-        "type Distance. Expected 2. Found 3."
+        "CVInputFile line 2: CV 'bond': expected 2 atoms, got 3"
     );
     EXPECT_THROW_MSG(
         _read("cvs\nbend angle atoms=1,2\nend\n"),
         exc::CVFileException,
-        "Line 2 does not contain the correct number of atom indices for CV "
-        "type Angle. Expected 3. Found 2."
+        "CVInputFile line 2: CV 'bend': expected 3 atoms, got 2"
     );
     EXPECT_THROW_MSG(
         _read("cvs\ntorsion dihedral atoms=1,2,3\nend\n"),
         exc::CVFileException,
-        "Line 2 does not contain the correct number of atom indices for CV "
-        "type Dihedral. Expected 4. Found 3."
+        "CVInputFile line 2: CV 'torsion': expected 4 atoms, got 3"
     );
 }
 
@@ -266,12 +265,12 @@ TEST_F(TestCVSection, repeatedAtom)
     EXPECT_THROW_MSG(
         _read("cvs\nbond distance atoms=3,3\nend\n"),
         exc::CVFileException,
-        "Line 2: atom 3 appears more than once in CV 'bond'"
+        "CVInputFile line 2: CV 'bond': atom 3 appears more than once"
     );
     EXPECT_THROW_MSG(
         _read("cvs\ntorsion dihedral atoms=1,2,3,1\nend\n"),
         exc::CVFileException,
-        "Line 2: atom 1 appears more than once in CV 'torsion'"
+        "CVInputFile line 2: CV 'torsion': atom 1 appears more than once"
     );
 }
 
@@ -388,7 +387,7 @@ TEST_F(TestCVSection, reservedLabels)
         EXPECT_THROW_MSG(
             _read("cvs\n" + label + " distance atoms=1,2\nend\n"),
             exc::CVFileException,
-            "Line 2: the CV label '" + label +
+            "CVInputFile line 2: the CV label '" + label +
                 "' is reserved for the output file - \"step\", \"time\" and "
                 "labels starting with \"bias_\" are not allowed"
         );
@@ -421,4 +420,197 @@ TEST_F(TestCVSection, orderOfTheFile)
     EXPECT_EQ(specs[0].label, CVLabel("zeta"));
     EXPECT_EQ(specs[1].label, CVLabel("alpha"));
     EXPECT_EQ(specs[2].label, CVLabel("mid"));
+}
+
+/**
+ * @brief a gyration radius takes any number of atoms, given as lists and
+ * ranges, counted from 1 in the file
+ */
+TEST_F(TestCVSection, gyrationRadiusAtoms)
+{
+    _read(
+        "cvs\n"
+        "rgAll gyrationradius atoms=1-120\n"
+        "rgMixed GyrationRadius atoms=1,5,9-12\n"
+        "rgPair gyrationradius atoms=7,3\n"
+        "end\n"
+    );
+
+    const auto all = _cvSpecManager.getCVSpec(CVLabel("rgAll"));
+    ASSERT_TRUE(all.has_value());
+    EXPECT_EQ(all->type, CVType::GyrationRadius);
+    ASSERT_EQ(all->atomIndices.size(), 120);
+    EXPECT_EQ(all->atomIndices.front(), GlobalAtomIndex{0});
+    EXPECT_EQ(all->atomIndices.back(), GlobalAtomIndex{119});
+
+    EXPECT_EQ(
+        _cvSpecManager.getCVSpec(CVLabel("rgMixed"))->atomIndices,
+        indices(
+            {GlobalAtomIndex{0},
+             GlobalAtomIndex{4},
+             GlobalAtomIndex{8},
+             GlobalAtomIndex{9},
+             GlobalAtomIndex{10},
+             GlobalAtomIndex{11}}
+        )
+    );
+
+    // the order of the atoms is kept, the first one is the reference
+    EXPECT_EQ(
+        _cvSpecManager.getCVSpec(CVLabel("rgPair"))->atomIndices,
+        indices({GlobalAtomIndex{6}, GlobalAtomIndex{2}})
+    );
+}
+
+/**
+ * @brief mass_weighted reaches the settings of the CV, without the key the
+ * default of the settings is used
+ */
+TEST_F(TestCVSection, gyrationRadiusMassWeighting)
+{
+    _read(
+        "cvs\n"
+        "rgDefault gyrationradius atoms=1-4\n"
+        "rgMass gyrationradius atoms=1-4 mass_weighted=true\n"
+        "rgGeo gyrationradius atoms=1-4 mass_weighted=false\n"
+        "rgKey gyrationradius mass_weighted=true atoms=1-4\n"
+        "end\n"
+    );
+
+    const auto massWeighted = [this](const std::string &label)
+    {
+        const auto spec = _cvSpecManager.getCVSpec(CVLabel(label));
+        EXPECT_TRUE(spec.has_value());
+        const auto *settings =
+            std::get_if<cv::GyrationRadiusSettings>(&spec->settings);
+        EXPECT_NE(settings, nullptr) << label;
+
+        return settings != nullptr && settings->massWeighted;
+    };
+
+    EXPECT_EQ(
+        massWeighted("rgDefault"),
+        cv::GyrationRadiusSettings{}.massWeighted
+    );
+    EXPECT_TRUE(massWeighted("rgMass"));
+    EXPECT_FALSE(massWeighted("rgGeo"));
+    EXPECT_TRUE(massWeighted("rgKey"));
+}
+
+/**
+ * @brief the CVs with a fixed number of atoms have no settings
+ */
+TEST_F(TestCVSection, fixedSizeCVsHaveNoSettings)
+{
+    _read("cvs\nbond distance atoms=1,2\nbend angle atoms=1,2,3\nend\n");
+
+    EXPECT_TRUE(
+        std::holds_alternative<std::monostate>(
+            _cvSpecManager.getCVSpec(CVLabel("bond"))->settings
+        )
+    );
+    EXPECT_TRUE(
+        std::holds_alternative<std::monostate>(
+            _cvSpecManager.getCVSpec(CVLabel("bend"))->settings
+        )
+    );
+}
+
+/**
+ * @brief a gyration radius needs at least two atoms
+ */
+TEST_F(TestCVSection, gyrationRadiusTooFewAtoms)
+{
+    EXPECT_THROW_MSG(
+        _read("cvs\nrg gyrationradius atoms=4\nend\n"),
+        exc::CVFileException,
+        "CVInputFile line 2: CV 'rg': expected at least 2 atoms, got 1"
+    );
+}
+
+/**
+ * @brief an atom appears only once in the gyration radius
+ */
+TEST_F(TestCVSection, gyrationRadiusDuplicatedAtoms)
+{
+    EXPECT_THROW_MSG(
+        _read("cvs\nrg gyrationradius atoms=1-4,3\nend\n"),
+        exc::CVFileException,
+        "CVInputFile line 2: CV 'rg': atom 3 appears more than once"
+    );
+}
+
+/**
+ * @brief the same checks as for the other CVs hold for the atoms of a
+ * gyration radius, the line is named
+ */
+TEST_F(TestCVSection, gyrationRadiusInvalidAtoms)
+{
+    EXPECT_THROW_MSG(
+        _read("cvs\nrg gyrationradius atoms=0-3\nend\n"),
+        exc::CVFileException,
+        "Line 2: atom index 0 is invalid, indices are 1-based"
+    );
+    EXPECT_THROW_MSG(
+        _read("cvs\nrg gyrationradius atoms=10-5\nend\n"),
+        exc::CVFileException,
+        "Line 2: invalid atom indices '10-5' for CV type GyrationRadius: The "
+        "end index of the selection is before the start index."
+    );
+    EXPECT_THROW_MSG(
+        _read("cvs\nrg gyrationradius\nend\n"),
+        exc::CVFileException,
+        "Line 2: missing required key 'atoms' for CV type GyrationRadius"
+    );
+}
+
+/**
+ * @brief only true and false are accepted for mass_weighted
+ */
+TEST_F(TestCVSection, gyrationRadiusInvalidMassWeighting)
+{
+    EXPECT_THROW_MSG(
+        _read("cvs\nrg gyrationradius atoms=1-3 mass_weighted=maybe\nend\n"),
+        exc::CVFileException,
+        "Line 2: invalid value 'maybe' for key 'mass_weighted' for CV type "
+        "GyrationRadius"
+    );
+}
+
+/**
+ * @brief mass_weighted only exists for the gyration radius
+ */
+TEST_F(TestCVSection, massWeightedOfAFixedSizeCV)
+{
+    EXPECT_THROW_MSG(
+        _read("cvs\nbond distance atoms=1,2 mass_weighted=true\nend\n"),
+        exc::CVFileException,
+        "Line 2: unexpected keys found in CV specification: mass_weighted: "
+        "true"
+    );
+}
+
+/**
+ * @brief a key the gyration radius does not know is refused
+ */
+TEST_F(TestCVSection, gyrationRadiusUnexpectedKey)
+{
+    EXPECT_THROW_MSG(
+        _read("cvs\nrg gyrationradius atoms=1-3 unit=nm\nend\n"),
+        exc::CVFileException,
+        "Line 2: unexpected keys found in CV specification: unit: nm"
+    );
+}
+
+/**
+ * @brief a gyration radius can be biased like a distance
+ */
+TEST_F(TestCVSection, gyrationRadiusWithABias)
+{
+    _read(
+        "cvs\nrg gyrationradius atoms=1-6 mass_weighted=true\nend\n"
+        "bias\nharmonic cv=rg target=4.5 k=10.0\nend\n"
+    );
+
+    ASSERT_EQ(_biasSpecManager.get_specs().size(), 1);
 }

@@ -50,12 +50,7 @@ namespace cv
        public:
         static constexpr std::size_t nAtoms = 3;
 
-        AngleCV(
-            molsys::Atom *vertexAtom,
-            molsys::Atom *atom2,
-            molsys::Atom *atom3,
-            CVLabel       label
-        );
+        using CollectiveVariable<Angle>::CollectiveVariable;
 
         [[nodiscard]]
         Angle calculate(
