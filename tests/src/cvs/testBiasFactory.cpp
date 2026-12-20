@@ -23,6 +23,7 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
+#include <array>
 #include <cmath>
 #include <functional>
 #include <memory>
@@ -34,9 +35,11 @@
 #include "cvs/bias/biasSpec.hpp"
 #include "cvs/cv/angleCV.hpp"
 #include "cvs/cv/cvRegistry.hpp"
+#include "cvs/cv/cvSettings.hpp"
 #include "cvs/cv/cvSpec.hpp"
 #include "cvs/cv/dihedralCV.hpp"
 #include "cvs/cv/distanceCV.hpp"
+#include "cvs/cv/gyrationRadiusCV.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
 #include "strongTypes.hpp"
@@ -105,6 +108,101 @@ cv::CVSpec TestBiasFactory::_spec(
         .type        = cvType,
         .atomIndices = indices
     };
+}
+
+/**
+ * @brief a gyration radius spec gives a CV over all listed atoms, with the
+ * settings of the spec: the masses decide for the mass weighted radius
+ */
+TEST_F(TestBiasFactory, makeCVOfAGyrationRadius)
+{
+    const std::vector<double> masses = {1.0, 4.0, 2.0, 9.0};
+    for (std::size_t atomIndex = 0; atomIndex < masses.size(); ++atomIndex)
+    {
+        _simulationBox.get_atoms()[atomIndex]->set_mass(
+            masses[atomIndex] * g_per_mol
+        );
+    }
+
+    const std::vector<GlobalAtomIndex> indices = {
+        GlobalAtomIndex{0},
+        GlobalAtomIndex{1},
+        GlobalAtomIndex{2},
+        GlobalAtomIndex{3}
+    };
+
+    auto weightedSpec     = _spec("rgMass", CVType::GyrationRadius, indices);
+    weightedSpec.settings = cv::GyrationRadiusSettings{.massWeighted = true};
+
+    auto geometricalSpec = _spec("rgGeo", CVType::GyrationRadius, indices);
+    geometricalSpec.settings =
+        cv::GyrationRadiusSettings{.massWeighted = false};
+
+    const auto weightedCV    = cv::makeCV(weightedSpec, _simulationBox);
+    const auto geometricalCV = cv::makeCV(geometricalSpec, _simulationBox);
+
+    ASSERT_TRUE(std::holds_alternative<cv::CVPtr<Distance>>(weightedCV));
+    ASSERT_TRUE(std::holds_alternative<cv::CVPtr<Distance>>(geometricalCV));
+
+    auto &weighted    = *std::get<cv::CVPtr<Distance>>(weightedCV);
+    auto &geometrical = *std::get<cv::CVPtr<Distance>>(geometricalCV);
+
+    ASSERT_EQ(weighted.get_atoms().size(), 4);
+    for (std::size_t atomIndex = 0; atomIndex < 4; ++atomIndex)
+    {
+        EXPECT_EQ(
+            weighted.get_atoms()[atomIndex],
+            _simulationBox.get_atoms()[atomIndex].get()
+        );
+    }
+
+    // reference values of the plain and of the mass weighted radius
+    double                weightedSum    = 0.0;
+    double                geometricalSum = 0.0;
+    double                totalMass      = 0.0;
+    std::array<double, 3> massCenter{};
+    std::array<double, 3> geometricalCenter{};
+    for (std::size_t atomIndex = 0; atomIndex < 4; ++atomIndex)
+    {
+        const auto position =
+            _simulationBox.get_atoms()[atomIndex]->get_position();
+        for (std::size_t axis = 0; axis < 3; ++axis)
+        {
+            const auto coordinate = position[axis].numerical_value_in(angstrom);
+            massCenter.at(axis)        += masses[atomIndex] * coordinate;
+            geometricalCenter.at(axis) += coordinate / 4.0;
+        }
+        totalMass += masses[atomIndex];
+    }
+    for (auto &component : massCenter)
+    {
+        component /= totalMass;
+    }
+    for (std::size_t atomIndex = 0; atomIndex < 4; ++atomIndex)
+    {
+        const auto position =
+            _simulationBox.get_atoms()[atomIndex]->get_position();
+        for (std::size_t axis = 0; axis < 3; ++axis)
+        {
+            const auto coordinate = position[axis].numerical_value_in(angstrom);
+            weightedSum += masses[atomIndex] / totalMass *
+                           std::pow(coordinate - massCenter.at(axis), 2);
+            geometricalSum +=
+                std::pow(coordinate - geometricalCenter.at(axis), 2) / 4.0;
+        }
+    }
+
+    EXPECT_NEAR(
+        weighted.calculate(_simulationBox).numerical_value_in(angstrom),
+        std::sqrt(weightedSum),
+        1e-12
+    );
+    EXPECT_NEAR(
+        geometrical.calculate(_simulationBox).numerical_value_in(angstrom),
+        std::sqrt(geometricalSum),
+        1e-12
+    );
+    EXPECT_GT(std::abs(weightedSum - geometricalSum), 1e-3);
 }
 
 /**
@@ -273,60 +371,64 @@ TEST_F(TestBiasFactory, makeCVInAnEmptyBox)
 }
 
 /**
- * @brief the number of atoms has to match the type of the CV
+ * @brief the number of atoms has to match the type of the CV, the CV file
+ * reader checks it already, so a wrong number is an internal error here
  */
 TEST_F(TestBiasFactory, makeCVWithAWrongNumberOfAtoms)
 {
-    EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeCV(
-            _spec("bond", CVType::Distance, {GlobalAtomIndex{0}}),
-            _simulationBox
-        )),
-        exc::UserInputException,
+    using InternalError = exc::CriticalException<ExceptionType::InternalError>;
+
+    const auto expectError = [this](
+                                 const std::string                  &label,
+                                 CVType                              type,
+                                 const std::vector<GlobalAtomIndex> &indices,
+                                 const std::string                  &message
+                             )
+    {
+        const auto spec = _spec(label, type, indices);
+
+        EXPECT_THROW_MSG(
+            static_cast<void>(cv::makeCV(spec, _simulationBox)),
+            InternalError,
+            message
+        );
+    };
+
+    expectError(
+        "bond",
+        CVType::Distance,
+        {GlobalAtomIndex{0}},
         "CV 'bond': expected 2 atoms, got 1"
     );
-    EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeCV(
-            _spec(
-                "bond",
-                CVType::Distance,
-                {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}}
-            ),
-            _simulationBox
-        )),
-        exc::UserInputException,
+    expectError(
+        "bond",
+        CVType::Distance,
+        {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}},
         "CV 'bond': expected 2 atoms, got 3"
     );
-    EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeCV(
-            _spec(
-                "bend",
-                CVType::Angle,
-                {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
-            ),
-            _simulationBox
-        )),
-        exc::UserInputException,
+    expectError(
+        "bend",
+        CVType::Angle,
+        {GlobalAtomIndex{0}, GlobalAtomIndex{1}},
         "CV 'bend': expected 3 atoms, got 2"
     );
-    EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeCV(
-            _spec(
-                "torsion",
-                CVType::Dihedral,
-                {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}}
-            ),
-            _simulationBox
-        )),
-        exc::UserInputException,
+    expectError(
+        "torsion",
+        CVType::Dihedral,
+        {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}},
         "CV 'torsion': expected 4 atoms, got 3"
     );
-    EXPECT_THROW_MSG(
-        static_cast<void>(
-            cv::makeCV(_spec("torsion", CVType::Dihedral, {}), _simulationBox)
-        ),
-        exc::UserInputException,
+    expectError(
+        "torsion",
+        CVType::Dihedral,
+        {},
         "CV 'torsion': expected 4 atoms, got 0"
+    );
+    expectError(
+        "rg",
+        CVType::GyrationRadius,
+        {GlobalAtomIndex{0}},
+        "CV 'rg': expected at least 2 atoms, got 1"
     );
 }
 

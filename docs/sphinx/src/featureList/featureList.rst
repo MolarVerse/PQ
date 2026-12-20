@@ -92,7 +92,7 @@ Molecular Dynamics
 
 **Enhanced sampling**
 
-* :ref:`harmonic biases <enhancedSamplingKey>` on distances, angles and dihedrals (umbrella sampling)
+* :ref:`harmonic biases <enhancedSamplingKey>` on distances, angles, dihedrals and the radius of gyration (umbrella sampling)
 
 ************
 Optimization

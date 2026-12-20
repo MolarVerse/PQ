@@ -132,16 +132,22 @@ TEST(TestIndexList, emptyExpression)
 }
 
 /**
- * @brief a range from a larger to a smaller number is empty
+ * @brief a range from a larger to a smaller number is refused, and the
+ * rest of the expression is not parsed
  */
 TEST(TestIndexList, reversedRange)
 {
     const auto onlyRange = utilities::parseIndexListNoPython("5-3");
 
     EXPECT_TRUE(onlyRange.indices.empty());
-    EXPECT_EQ(onlyRange.error, SelectionError::EmptySelection);
+    EXPECT_EQ(onlyRange.error, SelectionError::EndIndexBeforeStartIndex);
 
-    EXPECT_EQ(utilities::parseIndexListNoPython("5-3,9").indices, Indices({9}));
+    const auto withOthers = utilities::parseIndexListNoPython("5-3,9");
+    EXPECT_TRUE(withOthers.indices.empty());
+    EXPECT_EQ(withOthers.error, SelectionError::EndIndexBeforeStartIndex);
+
+    // a range of one number is fine
+    EXPECT_EQ(utilities::parseIndexListNoPython("4-4").indices, Indices({4}));
 }
 
 /**
@@ -246,7 +252,7 @@ TEST(TestIndexList, parseIndexListErrors)
     );
     EXPECT_EQ(
         utilities::parseIndexList("5-3").error,
-        SelectionError::EmptySelection
+        SelectionError::EndIndexBeforeStartIndex
     );
 }
 

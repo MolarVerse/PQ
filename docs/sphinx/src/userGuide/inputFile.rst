@@ -1578,7 +1578,7 @@ Enhanced Sampling
 
     enhanced-sampling = {bool} -> false
 
-With ``enhanced-sampling = on`` PQ reads collective variables (CVs) and biases from the :ref:`cvFile` given by :ref:`cv_file <cvFileKey>`, and adds the forces of the biases in every step. A CV is a distance, an angle or a dihedral between atoms; a bias is an energy that depends on one CV. At the moment there is one type, the harmonic bias
+With ``enhanced-sampling = on`` PQ reads collective variables (CVs) and biases from the :ref:`cvFile` given by :ref:`cv_file <cvFileKey>`, and adds the forces of the biases in every step. A CV is a distance, an angle or a dihedral between atoms, or the radius of gyration of a group of atoms; a bias is an energy that depends on one CV. At the moment there is one type, the harmonic bias
 
 .. math::
 
