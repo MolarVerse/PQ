@@ -1,0 +1,1 @@
+- The `DevOps C++ Checks` and clang build workflows verify the apt packages after the cached install and install what is missing, as the GCC setup action does, instead of failing later with "clang++-20 not found" when the mirror returns a 404 (#1599).
