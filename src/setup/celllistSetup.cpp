@@ -23,11 +23,11 @@
 #include "celllistSetup.hpp"
 
 #include "celllist.hpp"
-#include "engine.hpp"
 #include "generalSettings.hpp"
 #include "logOutput.hpp"
 #include "potentialBruteForce.hpp"
 #include "potentialCellList.hpp"
+#include "settings.hpp"
 
 namespace setup
 {

@@ -24,11 +24,11 @@
 
 #include <vector>
 
-#include "engine.hpp"
 #include "intraNonBonded.hpp"
 #include "intraNonBondedContainer.hpp"
 #include "intraNonBondedSetup.hpp"
 #include "molecule.hpp"
+#include "settings.hpp"
 #include "strongTypes.hpp"
 #include "testSetup.hpp"
 

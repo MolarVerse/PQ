@@ -46,13 +46,6 @@ TEST(TestConstantLRStrategy, updateLearningRateIsNoOp)
     EXPECT_DOUBLE_EQ(learningRate.getLearningRate(), 0.1);
 }
 
-TEST(TestConstantLRStrategy, cloneProducesEquivalentObject)
-{
-    const auto learningRate = opt::ConstantLRStrategy(0.42);
-    const auto cloned       = learningRate.clone();
-    EXPECT_DOUBLE_EQ(cloned->getLearningRate(), 0.42);
-}
-
 /* ---------- opt::ConstantDecayLRStrategy ---------- */
 
 TEST(TestConstantDecayLRStrategy, decaysOnFrequencyHit)
@@ -67,13 +60,6 @@ TEST(TestConstantDecayLRStrategy, decaysOnFrequencyHit)
     // step 4: hits frequency again
     learningRate.updateLearningRate(4U, 100U);
     EXPECT_DOUBLE_EQ(learningRate.getLearningRate(), 0.8);
-}
-
-TEST(TestConstantDecayLRStrategy, cloneProducesEquivalentObject)
-{
-    const auto learningRate = opt::ConstantDecayLRStrategy(0.5, 0.05, 1U);
-    const auto cloned       = learningRate.clone();
-    EXPECT_DOUBLE_EQ(cloned->getLearningRate(), 0.5);
 }
 
 /* ---------- opt::ExpDecayLR ---------- */

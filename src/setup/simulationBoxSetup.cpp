@@ -32,7 +32,6 @@
 
 #include "atom.hpp"
 #include "atomNumberMap.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "forceFieldSettings.hpp"
@@ -42,7 +41,9 @@
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "outputMessages.hpp"
+#include "physicalData.hpp"
 #include "potentialSettings.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "simulationBoxSettings.hpp"
 #include "stringUtilities.hpp"

@@ -22,17 +22,23 @@
 
 #include <gtest/gtest.h>
 
+#include <memory>
+
 #include "adam.hpp"
 #include "convergence.hpp"
 #include "convergenceSettings.hpp"
 #include "enums/optimizer.hpp"
+#include "evaluator.hpp"
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "hessianEngine.hpp"
 #include "hessianSettings.hpp"
+#include "learningRateStrategy.hpp"
 #include "optEngine.hpp"
+#include "optimizer.hpp"
 #include "optimizerSettings.hpp"
 #include "optimizerSetup.hpp"
+#include "settings.hpp"
 #include "steepestDescent.hpp"
 #include "testSetup.hpp"
 #include "throwWithMessage.hpp"
@@ -50,34 +56,48 @@ namespace
         settings.set_maxLearningRateByUser(1.0);
         settings.set_lRupdateFrequencyByUser(1);
     }
+
+    class TestOptimizerSetup : public TestSetup
+    {
+       protected:
+        std::unique_ptr<opt::LearningRateStrategy> _learningRateStrategy;
+        std::unique_ptr<opt::Optimizer>            _optimizer;
+        std::unique_ptr<opt::Evaluator>            _evaluator;
+    };
 }   // namespace
 
 /* ---------- free function ---------- */
 
-TEST_F(TestSetup, setupOptimizerIsNoOpWhenNotOptJob)
+TEST_F(TestOptimizerSetup, setupOptimizerIsNoOpWhenNotOptJob)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     EXPECT_NO_THROW(
-        setup::setupOptimizer(*_engine, *_settings, _simulationBox)
+        setup::setupOptimizer(
+            _learningRateStrategy,
+            _evaluator,
+            _optimizer,
+            *_settings,
+            _simulationBox
+        )
     );
 }
 
 /* ---------- setupLearningRateStrategy ---------- */
 
-TEST_F(TestSetup, setupLearningRateStrategyConstant)
+TEST_F(TestOptimizerSetup, setupLearningRateStrategyConstant)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->optimizerSettings.set_lRStrategyByUser(LearningRate::CONSTANT);
     _settings->optimizerSettings.set_initialLearningRateByUser(0.25);
 
     engine::OptEngine     optEngine{*_settings};
-    setup::OptimizerSetup setup(optEngine, *_settings, _simulationBox);
-    const auto            learningRate = setup.setupLearningRateStrategy();
-    EXPECT_DOUBLE_EQ(learningRate->getLearningRate(), 0.25);
+    setup::OptimizerSetup setup(*_settings, _simulationBox);
+    setup.setupLearningRateStrategy(_learningRateStrategy);
+    EXPECT_DOUBLE_EQ(_learningRateStrategy->getLearningRate(), 0.25);
 }
 
-TEST_F(TestSetup, setupLearningRateStrategyConstantDecay)
+TEST_F(TestOptimizerSetup, setupLearningRateStrategyConstantDecay)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->optimizerSettings.set_lRStrategyByUser(
@@ -89,12 +109,12 @@ TEST_F(TestSetup, setupLearningRateStrategyConstantDecay)
 
     engine::OptEngine optEngine{*_settings};
 
-    setup::OptimizerSetup setup(optEngine, *_settings, _simulationBox);
-    const auto            learningRate = setup.setupLearningRateStrategy();
-    EXPECT_DOUBLE_EQ(learningRate->getLearningRate(), 0.5);
+    setup::OptimizerSetup setup(*_settings, _simulationBox);
+    setup.setupLearningRateStrategy(_learningRateStrategy);
+    EXPECT_DOUBLE_EQ(_learningRateStrategy->getLearningRate(), 0.5);
 }
 
-TEST_F(TestSetup, setupLearningRateStrategyExpDecay)
+TEST_F(TestOptimizerSetup, setupLearningRateStrategyExpDecay)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->optimizerSettings.set_lRStrategyByUser(
@@ -105,12 +125,15 @@ TEST_F(TestSetup, setupLearningRateStrategyExpDecay)
     _settings->optimizerSettings.set_lRupdateFrequencyByUser(2);
 
     engine::OptEngine     optEngine{*_settings};
-    setup::OptimizerSetup setup(optEngine, *_settings, _simulationBox);
-    const auto            learningRate = setup.setupLearningRateStrategy();
-    EXPECT_DOUBLE_EQ(learningRate->getLearningRate(), 1.0);
+    setup::OptimizerSetup setup(*_settings, _simulationBox);
+    setup.setupLearningRateStrategy(_learningRateStrategy);
+    EXPECT_DOUBLE_EQ(_learningRateStrategy->getLearningRate(), 1.0);
 }
 
-TEST_F(TestSetup, setupLearningRateStrategyConstantDecayMissingDecayThrows)
+TEST_F(
+    TestOptimizerSetup,
+    setupLearningRateStrategyConstantDecayMissingDecayThrows
+)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->optimizerSettings.set_lRStrategyByUser(
@@ -121,7 +144,7 @@ TEST_F(TestSetup, setupLearningRateStrategyConstantDecayMissingDecayThrows)
     // baseline from resetOptimizerSettings() above not setting it.
 
     engine::OptEngine     optEngine{*_settings};
-    setup::OptimizerSetup setup(optEngine, *_settings, _simulationBox);
+    setup::OptimizerSetup setup(*_settings, _simulationBox);
 
     // Set decay then unset is not possible; this test only runs successfully
     // before LearningRateDecay has been set in this process. To stay robust
@@ -129,7 +152,7 @@ TEST_F(TestSetup, setupLearningRateStrategyConstantDecayMissingDecayThrows)
     if (!_settings->optimizerSettings.isLearningRateDecaySetByUser())
     {
         EXPECT_THROW_MSG(
-            const auto _ = setup.setupLearningRateStrategy(),
+            setup.setupLearningRateStrategy(_learningRateStrategy),
             exc::UserInputException,
             "The constant-decay learning rate strategy requires "
             "learning-rate-decay."
@@ -137,16 +160,16 @@ TEST_F(TestSetup, setupLearningRateStrategyConstantDecayMissingDecayThrows)
     }
 }
 
-TEST_F(TestSetup, setupLearningRateStrategyLineSearchThrows)
+TEST_F(TestOptimizerSetup, setupLearningRateStrategyLineSearchThrows)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->optimizerSettings.set_lRStrategyByUser(
         LearningRate::LINESEARCH_WOLFE
     );
     engine::OptEngine     optEngine{*_settings};
-    setup::OptimizerSetup setup(optEngine, *_settings, _simulationBox);
+    setup::OptimizerSetup setup(*_settings, _simulationBox);
     EXPECT_THROW_MSG(
-        const auto _ = setup.setupLearningRateStrategy(),
+        setup.setupLearningRateStrategy(_learningRateStrategy),
         exc::UserInputException,
         "The Wolfe line search learning rate strategy is not yet implemented"
     );
@@ -154,7 +177,7 @@ TEST_F(TestSetup, setupLearningRateStrategyLineSearchThrows)
 
 /* ---------- setupMinMaxLR ---------- */
 
-TEST_F(TestSetup, setupMinMaxLRAcceptsValidRange)
+TEST_F(TestOptimizerSetup, setupMinMaxLRAcceptsValidRange)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->optimizerSettings.set_lRStrategyByUser(LearningRate::CONSTANT);
@@ -162,12 +185,12 @@ TEST_F(TestSetup, setupMinMaxLRAcceptsValidRange)
     _settings->optimizerSettings.set_maxLearningRateByUser(1.0);
 
     engine::OptEngine     optEngine{*_settings};
-    setup::OptimizerSetup setup(optEngine, *_settings, _simulationBox);
-    auto                  learningRate = setup.setupLearningRateStrategy();
-    EXPECT_NO_THROW(setup.setupMinMaxLR(learningRate));
+    setup::OptimizerSetup setup(*_settings, _simulationBox);
+    setup.setupLearningRateStrategy(_learningRateStrategy);
+    EXPECT_NO_THROW(setup.setupMinMaxLR(_learningRateStrategy));
 }
 
-TEST_F(TestSetup, setupMinMaxLRWorksWithoutAMaxLearningRate)
+TEST_F(TestOptimizerSetup, setupMinMaxLRWorksWithoutAMaxLearningRate)
 {
     // max-learning-rate is optional: an input that does not set it must not
     // fail (it has no default, so reading it unconditionally throws)
@@ -179,12 +202,12 @@ TEST_F(TestSetup, setupMinMaxLRWorksWithoutAMaxLearningRate)
     ASSERT_FALSE(optimizerSettings.isMaxLearningRateSetByUser());
 
     engine::OptEngine     optEngine{*_settings};
-    setup::OptimizerSetup setup(optEngine, *_settings, _simulationBox);
-    auto                  learningRate = setup.setupLearningRateStrategy();
-    EXPECT_NO_THROW(setup.setupMinMaxLR(learningRate));
+    setup::OptimizerSetup setup(*_settings, _simulationBox);
+    setup.setupLearningRateStrategy(_learningRateStrategy);
+    EXPECT_NO_THROW(setup.setupMinMaxLR(_learningRateStrategy));
 }
 
-TEST_F(TestSetup, setupMinMaxLRThrowsWhenMinGreaterThanMax)
+TEST_F(TestOptimizerSetup, setupMinMaxLRThrowsWhenMinGreaterThanMax)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->optimizerSettings.set_lRStrategyByUser(LearningRate::CONSTANT);
@@ -192,10 +215,10 @@ TEST_F(TestSetup, setupMinMaxLRThrowsWhenMinGreaterThanMax)
     _settings->optimizerSettings.set_maxLearningRateByUser(0.5);
 
     engine::OptEngine     optEngine{*_settings};
-    setup::OptimizerSetup setup(optEngine, *_settings, _simulationBox);
-    auto                  learningRate = setup.setupLearningRateStrategy();
+    setup::OptimizerSetup setup(*_settings, _simulationBox);
+    setup.setupLearningRateStrategy(_learningRateStrategy);
     EXPECT_THROW_MSG(
-        setup.setupMinMaxLR(learningRate),
+        setup.setupMinMaxLR(_learningRateStrategy),
         exc::UserInputException,
         "The minimum learning rate 1 is greater or equal to the maximum "
         "learning rate 0.5, which is not allowed."
@@ -204,7 +227,7 @@ TEST_F(TestSetup, setupMinMaxLRThrowsWhenMinGreaterThanMax)
 
 /* ---------- setupEmptyOptimizer ---------- */
 
-TEST_F(TestSetup, setupEmptyOptimizerSteepestDescent)
+TEST_F(TestOptimizerSetup, setupEmptyOptimizerSteepestDescent)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->optimizerSettings.set_optimizerByUser(
@@ -212,27 +235,27 @@ TEST_F(TestSetup, setupEmptyOptimizerSteepestDescent)
     );
 
     engine::OptEngine     optEngine{*_settings};
-    setup::OptimizerSetup setup(optEngine, *_settings, _simulationBox);
-    const auto            opt = setup.setupEmptyOptimizer();
-    ASSERT_NE(opt, nullptr);
-    EXPECT_NE(std::dynamic_pointer_cast<opt::SteepestDescent>(opt), nullptr);
+    setup::OptimizerSetup setup(*_settings, _simulationBox);
+    setup.setupEmptyOptimizer(_optimizer);
+    ASSERT_NE(_optimizer, nullptr);
+    EXPECT_NE(dynamic_cast<opt::SteepestDescent *>(_optimizer.get()), nullptr);
 }
 
-TEST_F(TestSetup, setupEmptyOptimizerAdam)
+TEST_F(TestOptimizerSetup, setupEmptyOptimizerAdam)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->optimizerSettings.set_optimizerByUser(OptimizerType::ADAM);
 
     engine::OptEngine     optEngine{*_settings};
-    setup::OptimizerSetup setup(optEngine, *_settings, _simulationBox);
-    const auto            opt = setup.setupEmptyOptimizer();
-    ASSERT_NE(opt, nullptr);
-    EXPECT_NE(std::dynamic_pointer_cast<opt::Adam>(opt), nullptr);
+    setup::OptimizerSetup setup(*_settings, _simulationBox);
+    setup.setupEmptyOptimizer(_optimizer);
+    ASSERT_NE(_optimizer, nullptr);
+    EXPECT_NE(dynamic_cast<opt::Adam *>(_optimizer.get()), nullptr);
 }
 
 /* ---------- setupConvergence ---------- */
 
-TEST_F(TestSetup, setupConvergenceWritesIntoOptimizer)
+TEST_F(TestOptimizerSetup, setupConvergenceWritesIntoOptimizer)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->optimizerSettings.set_optimizerByUser(
@@ -246,38 +269,36 @@ TEST_F(TestSetup, setupConvergenceWritesIntoOptimizer)
     _settings->convSettings.set_useRMSForceConvByUser(true);
 
     engine::OptEngine     optEngine{*_settings};
-    setup::OptimizerSetup setup(optEngine, *_settings, _simulationBox);
-    auto                  opt = setup.setupEmptyOptimizer();
-    EXPECT_NO_THROW(setup.setupConvergence(opt));
+    setup::OptimizerSetup setup(*_settings, _simulationBox);
+    setup.setupEmptyOptimizer(_optimizer);
+    EXPECT_NO_THROW(setup.setupConvergence(_optimizer));
     EXPECT_EQ(
-        opt->getConvergence().getEnConvStrategy(),
+        _optimizer->getConvergence().getEnConvStrategy(),
         ConvStrategy::RIGOROUS
     );
 }
 
 /* ---------- setupEvaluator ---------- */
 
-TEST_F(TestSetup, setupEvaluatorMMOpt)
+TEST_F(TestOptimizerSetup, setupEvaluatorMMOpt)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->generalSettings.set_jobTypeByUser(JobType::MM_OPT);
 
     engine::OptEngine     optEngine{*_settings};
-    setup::OptimizerSetup setup(optEngine, *_settings, _simulationBox);
-    EXPECT_NO_THROW(const auto _ = setup.setupEvaluator());
+    setup::OptimizerSetup setup(*_settings, _simulationBox);
+    EXPECT_NO_THROW(setup.setupEvaluator(_evaluator));
 }
 
-TEST_F(TestSetup, setupEvaluatorUnknownJobThrows)
+TEST_F(TestOptimizerSetup, setupEvaluatorUnknownJobThrows)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
 
     engine::OptEngine     optEngine{*_settings};
-    setup::OptimizerSetup setup(optEngine, *_settings, _simulationBox);
+    setup::OptimizerSetup setup(*_settings, _simulationBox);
     EXPECT_THROW_MSG(
-
-        const auto _ = setup.setupEvaluator(),
-
+        setup.setupEvaluator(_evaluator),
         exc::UserInputException,
         "Unknown job type for the optimizer in order to setup up the evaluator"
 
@@ -286,7 +307,7 @@ TEST_F(TestSetup, setupEvaluatorUnknownJobThrows)
 
 /* ---------- full setup ---------- */
 
-TEST_F(TestSetup, setupWiresOptimizerAndLearningRateAndEvaluator)
+TEST_F(TestOptimizerSetup, setupWiresOptimizerAndLearningRateAndEvaluator)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->generalSettings.set_jobTypeByUser(JobType::MM_OPT);
@@ -297,13 +318,13 @@ TEST_F(TestSetup, setupWiresOptimizerAndLearningRateAndEvaluator)
     _settings->optimizerSettings.set_initialLearningRateByUser(0.05);
 
     engine::OptEngine     optEngine{*_settings};
-    setup::OptimizerSetup setup(optEngine, *_settings, _simulationBox);
-    EXPECT_NO_THROW(setup.setup());
+    setup::OptimizerSetup setup(*_settings, _simulationBox);
+    EXPECT_NO_THROW(setup.setup(_learningRateStrategy, _evaluator, _optimizer));
 }
 
 /* ---------- Hessian optimization ---------- */
 
-TEST_F(TestSetup, hessianOptimizationValidatesLearningRateBounds)
+TEST_F(TestOptimizerSetup, hessianOptimizationValidatesLearningRateBounds)
 {
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->generalSettings.set_jobTypeByUser(JobType::MM_HESSIAN);

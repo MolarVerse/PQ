@@ -26,9 +26,9 @@
 
 #include "constraintSettings.hpp"
 #include "constraints.hpp"
-#include "engine.hpp"
 #include "logOutput.hpp"
 #include "mShakeReader.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 
 namespace setup

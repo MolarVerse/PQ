@@ -24,16 +24,12 @@
 #define OPT__LEARNING_RATE_STRATEGY__LEARNING_RATE_STRATEGY_HPP
 
 #include <cstddef>
-#include <memory>
 #include <optional>
 #include <string>
 #include <vector>
 
 namespace opt
 {
-    class Evaluator;   // forward declaration
-    class Optimizer;   // forward declaration
-
     /**
      * @class LearningRateStrategy
      *
@@ -46,9 +42,6 @@ namespace opt
         size_t _frequency = 1;
         double _initialLearningRate;
         double _learningRate;
-
-        std::shared_ptr<opt::Evaluator> _evaluator;
-        std::shared_ptr<opt::Optimizer> _optimizer;
 
         double                _minLearningRate = 0.0;
         std::optional<double> _maxLearningRate;
@@ -63,9 +56,6 @@ namespace opt
         LearningRateStrategy()          = default;
         virtual ~LearningRateStrategy() = default;
 
-        [[nodiscard]]
-        virtual std::shared_ptr<LearningRateStrategy> clone() const = 0;
-
         virtual void updateLearningRate(size_t step, size_t nEpochs) = 0;
 
         void checkLearningRate();
@@ -77,13 +67,6 @@ namespace opt
         [[nodiscard]] double                   getLearningRate() const;
         [[nodiscard]] std::vector<std::string> getWarningMessages() const;
         [[nodiscard]] std::vector<std::string> getErrorMessages() const;
-
-        /***************************
-         * standard setter methods *
-         ***************************/
-
-        void setEvaluator(const std::shared_ptr<opt::Evaluator>&);
-        void setOptimizer(const std::shared_ptr<opt::Optimizer>&);
 
         void setMinLearningRate(double);
         void setMaxLearningRate(std::optional<double>);

@@ -38,9 +38,19 @@ namespace molsys
 }   // namespace molsys
 
 struct Settings;   // forward declaration
+
+namespace manostat
+{
+    class Manostat;   // forward declaration
+}   // namespace manostat
+
 namespace setup
 {
-    void setupManostat(const Settings &, const molsys::SimulationBox &);
+    void setupManostat(
+        const Settings &,
+        const molsys::SimulationBox &,
+        std::unique_ptr<manostat::Manostat> &
+    );
 
     /**
      * @class ManostatSetup
@@ -60,7 +70,7 @@ namespace setup
             const molsys::SimulationBox &simulationBox
         );
 
-        void setup();
+        void setup(std::unique_ptr<manostat::Manostat> &manostat);
 
         void validateIsotropyFixedAxisCombination() const;
 

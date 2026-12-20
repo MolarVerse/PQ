@@ -23,8 +23,12 @@
 #include "mmmdEngine.hpp"
 
 #include "celllist.hpp"
+#include "forceFieldClass.hpp"
 #include "interWater.hpp"
+#include "intraNonBonded.hpp"
 #include "intraWater.hpp"
+#include "physicalData.hpp"
+#include "settings.hpp"
 #include "virial.hpp"
 
 namespace engine
@@ -39,32 +43,32 @@ namespace engine
         auto& simBox   = *_get_simulationBox();
         auto& physData = *_get_physicalData();
 
-        getCellList().updateCellList(
+        _get_cellList()->updateCellList(
             simBox,
-            getSettings().potentialSettings.get_coulombRadiusCutoff(),
-            getSettings().generalSettings
+            _get_settings()->potentialSettings.get_coulombRadiusCutoff(),
+            _get_settings()->generalSettings
         );
 
         _get_potential()->calculateForces(
             simBox,
             physData,
-            getCellList(),
-            getSettings().waterModelSettings,
-            getSettings().potentialSettings
+            *_get_cellList(),
+            _get_settings()->waterModelSettings,
+            _get_settings()->potentialSettings
         );
 
         _get_interWater()->calculate(
             simBox,
             physData,
             *_get_potential()->get_coulombPotential(),
-            getCellList(),
-            getSettings().potentialSettings
+            *_get_cellList(),
+            _get_settings()->potentialSettings
         );
 
         _get_intraNonBonded()->calculate(
             simBox,
             physData,
-            getSettings().potentialSettings,
+            _get_settings()->potentialSettings,
             *_get_potential()->get_nonCoulombPot(),
             *_get_potential()->get_coulombPotential()
         );
@@ -75,7 +79,7 @@ namespace engine
         _get_forceField()->calculateBondedInteractions(
             simBox,
             physData,
-            getSettings().potentialSettings,
+            _get_settings()->potentialSettings,
             *_get_potential()->get_nonCoulombPot(),
             *_get_potential()->get_coulombPotential()
         );

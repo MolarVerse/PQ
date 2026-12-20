@@ -38,6 +38,7 @@
 #include "qmSettings.hpp"
 #include "qmSetup.hpp"
 #include "qmmdEngine.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "testUtils.hpp"
 #include "throwWithMessage.hpp"

@@ -24,16 +24,22 @@
 #define INPUT__RING_POLYMER_RESTART_FILE_READER__RING_POLYMER_RESTART_FILE_READER_HPP
 
 #include <fstream>
+#include <mstd/types.hpp>
 #include <string>
 
-namespace engine
+struct Settings;
+
+namespace molsys
 {
-    class RingPolymerEngine;   // forward declaration
-}   // namespace engine
+    class SimulationBox;
+}
 
 namespace input::ringPolymer
 {
-    void readRingPolymerRestartFile(engine::RingPolymerEngine &);
+    void readRingPolymerRestartFile(
+        const Settings                     &settings,
+        std::vector<molsys::SimulationBox> &beads
+    );
 
     /**
      * @class RingPolymerRestartFileReader
@@ -44,17 +50,17 @@ namespace input::ringPolymer
     class RingPolymerRestartFileReader
     {
        private:
-        const std::string          _fileName;
-        std::ifstream              _fp;
-        engine::RingPolymerEngine &_engine;
+        const std::string        _fileName;
+        std::ifstream            _fp;
+        mstd::ConstRef<Settings> _settings;
 
        public:
         RingPolymerRestartFileReader(
             const std::string &,
-            engine::RingPolymerEngine &
+            const Settings &settings
         );
 
-        void read(size_t numberOfBeads);
+        void read(std::vector<molsys::SimulationBox> &beads);
     };
 }   // namespace input::ringPolymer
 

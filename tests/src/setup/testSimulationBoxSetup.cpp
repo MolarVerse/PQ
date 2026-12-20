@@ -31,7 +31,6 @@
 #include <vector>
 
 #include "atom.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "forceFieldSettings.hpp"
@@ -41,6 +40,7 @@
 #include "moleculeType.hpp"
 #include "orthorhombicBox.hpp"
 #include "potentialSettings.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "simulationBoxSettings.hpp"
 #include "simulationBoxSetup.hpp"

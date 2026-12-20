@@ -22,6 +22,8 @@
 
 #include "qmmdEngine.hpp"
 
+#include "settings.hpp"
+
 namespace engine
 {
     /**
@@ -33,8 +35,8 @@ namespace engine
         _get_qmRunner()->run(
             *_get_simulationBox(),
             *_get_physicalData(),
-            getSettings().fileSettings,
-            getSettings().hybridSettings
+            _get_settings()->fileSettings,
+            _get_settings()->hybridSettings
         );
     }
 }   // namespace engine

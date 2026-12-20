@@ -26,11 +26,11 @@
 
 #include "celllist.hpp"
 #include "celllistSetup.hpp"
-#include "engine.hpp"
 #include "orthorhombicBox.hpp"
 #include "potentialBruteForce.hpp"
 #include "potentialCellList.hpp"
 #include "potentialSettings.hpp"
+#include "settings.hpp"
 #include "testSetup.hpp"
 #include "testUtils.hpp"
 #include "units/units.hpp"

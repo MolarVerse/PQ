@@ -27,7 +27,6 @@
 #include <string>
 #include <vector>
 
-#include "engine.hpp"
 #include "enums/hybrid.hpp"
 #include "enums/qm.hpp"
 #include "exceptions.hpp"
@@ -35,6 +34,7 @@
 #include "hybridSettings.hpp"
 #include "logOutput.hpp"
 #include "qmSettings.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 
 namespace setup

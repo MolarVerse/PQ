@@ -22,20 +22,38 @@
 
 #include "ringPolymerRestartFileReader.hpp"
 
-#include <cstddef>
 #include <format>
 #include <string_view>
 #include <vector>
 
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
-#include "ringPolymerEngine.hpp"
-#include "ringPolymerSettings.hpp"
+#include "settings.hpp"
+#include "simulationBox.hpp"
 #include "stringUtilities.hpp"
 #include "units/units.hpp"
 
 namespace input::ringPolymer
 {
+    /**
+     * @brief wrapper function to construct a RingPolymerRestartFileReader
+     * object and call the read function
+     *
+     * @param engine
+     */
+    void readRingPolymerRestartFile(
+        const Settings                     &settings,
+        std::vector<molsys::SimulationBox> &beads
+    )
+    {
+        const auto &fileSettings = settings.fileSettings;
+
+        const auto fileName = fileSettings.get_rpmdStartFile();
+
+        RingPolymerRestartFileReader reader(fileName, settings);
+
+        reader.read(beads);
+    }
 
     /**
      * @brief Construct a new Ring Polymer Restart File Reader:: Ring Polymer
@@ -45,10 +63,10 @@ namespace input::ringPolymer
      * @param engine
      */
     RingPolymerRestartFileReader::RingPolymerRestartFileReader(
-        const std::string         &fileName,
-        engine::RingPolymerEngine &engine
+        const std::string &fileName,
+        const Settings    &settings
     )
-        : _fileName(fileName), _fp(fileName), _engine(engine)
+        : _fileName(fileName), _fp(fileName), _settings(settings)
     {
     }
 
@@ -56,15 +74,17 @@ namespace input::ringPolymer
      * @brief Reads a .rpmd.rst file sets the ring polymer beads in the engine
      *
      */
-    void RingPolymerRestartFileReader::read(size_t numberOfBeads)
+    void RingPolymerRestartFileReader::read(
+        std::vector<molsys::SimulationBox> &beads
+    )
     {
         std::string              line;
         std::vector<std::string> lineElements;
         int                      lineNumber = 0;
 
-        for (size_t i = 0; i < numberOfBeads; ++i)
+        for (auto &bead : beads)
         {
-            for (auto &atom : _engine.getRingPolymerBeads()[i].getAtoms())
+            for (auto &atom : bead.getAtoms())
             {
                 while (true)
                 {
@@ -113,24 +133,6 @@ namespace input::ringPolymer
                 // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
             }
         }
-    }
-
-    /**
-     * @brief wrapper function to construct a RingPolymerRestartFileReader
-     * object and call the read function
-     *
-     * @param engine
-     */
-    void readRingPolymerRestartFile(engine::RingPolymerEngine &engine)
-    {
-        const auto &fileSettings = engine.getSettings().fileSettings;
-
-        const auto fileName = fileSettings.get_rpmdStartFile();
-
-        RingPolymerRestartFileReader reader(fileName, engine);
-
-        reader.read(engine.getSettings().ringPolymerSettings.get_numberOfBeads()
-        );
     }
 
 }   // namespace input::ringPolymer

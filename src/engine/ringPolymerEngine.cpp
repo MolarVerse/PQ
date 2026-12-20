@@ -31,6 +31,7 @@
 #include "globalTimer.hpp"
 #include "outputFileSettings.hpp"
 #include "physicalData.hpp"
+#include "settings.hpp"
 #include "timingsSettings.hpp"
 #include "units/units.hpp"
 
@@ -66,8 +67,8 @@ namespace engine
     {
         _writeOutput(
             outputSettings,
-            getSettings().timings.get_timeStep(),
-            getSettings().timings.get_startingStepCount()
+            _get_settings()->timings.get_timeStep(),
+            _get_settings()->timings.get_startingStepCount()
         );
     }
 
@@ -101,34 +102,34 @@ namespace engine
                 // the centroid text files exist only for plain xyz output
                 if (outputSettings.get_trajFormat() == TrajectoryFormat::XYZ)
                 {
-                    getEngineOutput().writeXyzFile(frame, effStep);
-                    getEngineOutput().writeVelFile(frame, effStep);
-                    getEngineOutput().writeForceFile(frame, effStep);
-                    getEngineOutput().writeChargeFile(frame, effStep);
+                    get_engineOutput()->writeXyzFile(frame, effStep);
+                    get_engineOutput()->writeVelFile(frame, effStep);
+                    get_engineOutput()->writeForceFile(frame, effStep);
+                    get_engineOutput()->writeChargeFile(frame, effStep);
                 }
-                getEngineOutput().writeRstFile(
+                get_engineOutput()->writeRstFile(
                     frame,
                     effStep,
                     calculateTotalSimulationTime(
                         timeStep,
-                        getSettings().timings.get_startingTime()
+                        _get_settings()->timings.get_startingTime()
                     )
                 );
 
-                getEngineOutput().writeRingPolymerRstFile(_ringPolymerBeads);
-                getEngineOutput().writeRingPolymerXyzFile(
+                get_engineOutput()->writeRingPolymerRstFile(_ringPolymerBeads);
+                get_engineOutput()->writeRingPolymerXyzFile(
                     _ringPolymerBeads,
                     effStep
                 );
-                getEngineOutput().writeRingPolymerVelFile(
+                get_engineOutput()->writeRingPolymerVelFile(
                     _ringPolymerBeads,
                     effStep
                 );
-                getEngineOutput().writeRingPolymerForceFile(
+                get_engineOutput()->writeRingPolymerForceFile(
                     _ringPolymerBeads,
                     effStep
                 );
-                getEngineOutput().writeRingPolymerChargeFile(
+                get_engineOutput()->writeRingPolymerChargeFile(
                     _ringPolymerBeads,
                     effStep
                 );
@@ -164,25 +165,31 @@ namespace engine
 
             const auto simTime = calculateTotalSimulationTime(
                 timeStep,
-                getSettings().timings.get_startingTime()
+                _get_settings()->timings.get_startingTime()
             );
 
 #ifdef WITH_MPI
             if (mpi::MPI::isRoot())
 #endif
             {
-                getEngineOutput()
-                    .writeEnergyFile(effStep, averagePhysData, getSettings());
-                getEngineOutput()
-                    .writeInstantEnergyFile(effStep, physData, getSettings());
-                getEngineOutput().writeMomentumFile(effStep, averagePhysData);
-                getEngineOutput().getInfoOutput().write(
+                get_engineOutput()->writeEnergyFile(
+                    effStep,
+                    averagePhysData,
+                    _get_settings()
+                );
+                get_engineOutput()->writeInstantEnergyFile(
+                    effStep,
+                    physData,
+                    _get_settings()
+                );
+                get_engineOutput()->writeMomentumFile(effStep, averagePhysData);
+                get_engineOutput()->getInfoOutput().write(
                     simTime,
                     averagePhysData,
-                    getSettings()
+                    _get_settings()
                 );
 
-                getEngineOutput().writeRingPolymerEnergyFile(
+                get_engineOutput()->writeRingPolymerEnergyFile(
                     startingStepCount + getStep(),
                     averageRPMDData
                 );

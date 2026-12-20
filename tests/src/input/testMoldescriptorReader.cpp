@@ -24,13 +24,13 @@
 
 #include <cstddef>
 
-#include "engine.hpp"
 #include "enums/potential.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "forceFieldSettings.hpp"
 #include "moldescriptorReader.hpp"
 #include "moleculeType.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "testMoldesctripotReader.hpp"
 #include "throwWithMessage.hpp"

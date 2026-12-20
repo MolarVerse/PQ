@@ -37,6 +37,7 @@
 #include "intraWater.hpp"
 #include "molecule.hpp"
 #include "moleculeType.hpp"
+#include "settings.hpp"
 #include "strongTypes.hpp"
 #include "testSetup.hpp"
 #include "throwWithMessage.hpp"
@@ -181,8 +182,7 @@ TEST_F(TestWaterModelSetup, waterModelSetupCoversAllIntramolecularModels)
             .setup(_intraWater, _interWater);
     }
 
-    const auto &constraints = _mdEngine->get_constraints();
-    EXPECT_EQ(constraints.getNumberOfBondConstraints(), 18);
+    EXPECT_EQ(_constraints->getNumberOfBondConstraints(), 18);
 }
 
 TEST_F(TestWaterModelSetup, waterModelSetupRejectsMissingWaterType)

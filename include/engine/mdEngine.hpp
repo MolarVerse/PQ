@@ -23,22 +23,15 @@
 #ifndef ENGINE__MD_ENGINE_HPP
 #define ENGINE__MD_ENGINE_HPP
 
-#include "boxOutput.hpp"
 #include "energyOutput.hpp"
 #include "engine.hpp"
 #include "hybridConfigurator.hpp"
 #include "integrator.hpp"
 #include "kinetics.hpp"
 #include "manostat.hpp"
-#include "momentumOutput.hpp"
 #include "outputFileSettings.hpp"
 #include "resetKinetics.hpp"
-#include "ringPolymerEnergyOutput.hpp"
-#include "ringPolymerRestartFileOutput.hpp"
-#include "ringPolymerTrajectoryOutput.hpp"
-#include "stressOutput.hpp"
 #include "thermostat.hpp"
-#include "virialOutput.hpp"
 
 namespace engine
 {
@@ -50,9 +43,9 @@ namespace engine
     class MDEngine : public Engine
     {
        private:
-        kinetics::ResetKinetics          _resetKinetics;
-        kinetics::Kinetics               _kinetics;
-        configurator::HybridConfigurator _configurator;
+        std::unique_ptr<kinetics::ResetKinetics> _resetKinetics;
+        kinetics::Kinetics                       _kinetics;
+        configurator::HybridConfigurator         _configurator;
 
         std::unique_ptr<integrator::Integrator> _integrator;
         std::unique_ptr<thermostat::Thermostat> _thermostat;
@@ -83,32 +76,11 @@ namespace engine
 
         void setIntegrator(std::unique_ptr<integrator::Integrator> integrator);
         void setThermostat(std::unique_ptr<thermostat::Thermostat> thermostat);
+        void setManostat(std::unique_ptr<manostat::Manostat> manostat);
 
         /***************************
          * standard getter methods *
          ***************************/
-
-        [[nodiscard]] kinetics::ResetKinetics    &getResetKinetics();
-        [[nodiscard]] manostat::Manostat         &getManostat();
-        [[nodiscard]] out::EnergyOutput          &getInstantEnergyOutput();
-        [[nodiscard]] out::MomentumOutput        &getMomentumOutput();
-        [[nodiscard]] out::PlainTrajectoryOutput &getXyzHybridCenterOutput();
-        [[nodiscard]] out::VirialOutput          &getVirialOutput();
-        [[nodiscard]] out::StressOutput          &getStressOutput();
-        [[nodiscard]] out::BoxFileOutput         &getBoxFileOutput();
-
-        [[nodiscard]]
-        out::RingPolymerRestartFileOutput &getRingPolymerRstFileOutput();
-        [[nodiscard]]
-        out::RingPolymerTrajectoryOutput &getRingPolymerXyzOutput();
-        [[nodiscard]]
-        out::RingPolymerTrajectoryOutput &getRingPolymerVelOutput();
-        [[nodiscard]]
-        out::RingPolymerTrajectoryOutput &getRingPolymerForceOutput();
-        [[nodiscard]]
-        out::RingPolymerTrajectoryOutput &getRingPolymerChargeOutput();
-        [[nodiscard]]
-        out::RingPolymerEnergyOutput &getRingPolymerEnergyOutput();
 
        protected:
         [[nodiscard]]
@@ -122,6 +94,8 @@ namespace engine
 
         INTERNAL_GETTER(_integrator);
         INTERNAL_GETTER(_thermostat);
+        INTERNAL_GETTER(_manostat);
+        INTERNAL_GETTER(_resetKinetics);
     };
 }   // namespace engine
 

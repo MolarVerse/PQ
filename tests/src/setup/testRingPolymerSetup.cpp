@@ -39,6 +39,7 @@
 #include "ringPolymerSettings.hpp"
 #include "ringPolymerSetup.hpp"
 #include "ringPolymerqmmdEngine.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "testSetup.hpp"
 #include "units/unit_types.hpp"

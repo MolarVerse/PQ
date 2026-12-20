@@ -30,14 +30,14 @@
 #include "constant.hpp"
 #include "constantDecay.hpp"
 #include "convergenceSettings.hpp"
-#include "engine.hpp"
 #include "enums/convergence.hpp"
 #include "expDecay.hpp"
 #include "generalSettings.hpp"
+#include "learningRateStrategy.hpp"
 #include "logOutput.hpp"
 #include "mmEvaluator.hpp"
-#include "optEngine.hpp"
 #include "optimizerSettings.hpp"
+#include "settings.hpp"
 #include "steepestDescent.hpp"
 #include "units/units.hpp"
 
@@ -50,22 +50,20 @@ namespace setup
      * @param engine
      */
     void setupOptimizer(
-        engine::Engine              &engine,
-        const Settings              &settings,
-        const molsys::SimulationBox &simulationBox
+        std::unique_ptr<opt::LearningRateStrategy> &learningRateStrategy,
+        std::unique_ptr<opt::Evaluator>            &evaluator,
+        std::unique_ptr<opt::Optimizer>            &optimizer,
+        const Settings                             &settings,
+        const molsys::SimulationBox                &simulationBox
     )
     {
-        if (!isOptJobType(engine.getSettings().generalSettings.get_jobType()))
+        if (!isOptJobType(settings.generalSettings.get_jobType()))
             return;
 
         out::LogOutput::get().writeSetup("Optimizer", true);
 
-        OptimizerSetup optimizerSetup(
-            dynamic_cast<engine::OptEngine &>(engine),
-            settings,
-            simulationBox
-        );
-        optimizerSetup.setup();
+        OptimizerSetup optimizerSetup(settings, simulationBox);
+        optimizerSetup.setup(learningRateStrategy, evaluator, optimizer);
     }
 
     /**
@@ -74,13 +72,10 @@ namespace setup
      * @param optEngine
      */
     OptimizerSetup::OptimizerSetup(
-        engine::OptEngine           &optEngine,
         const Settings              &settings,
         const molsys::SimulationBox &simulationBox
     )
-        : _optEngine(optEngine),
-          _settings(settings),
-          _simulationBox(simulationBox)
+        : _settings(settings), _simulationBox(simulationBox)
     {
     }
 
@@ -88,34 +83,31 @@ namespace setup
      * @brief Setup the optimizer
      *
      */
-    void OptimizerSetup::setup()
+    void OptimizerSetup::setup(
+        std::unique_ptr<opt::LearningRateStrategy> &learningRateStrategy,
+        std::unique_ptr<opt::Evaluator>            &evaluator,
+        std::unique_ptr<opt::Optimizer>            &optimizer
+    ) const
     {
-        auto       learningRateStrategy = setupLearningRateStrategy();
-        auto       optimizer            = setupEmptyOptimizer();
-        const auto evaluator            = setupEvaluator();
+        setupLearningRateStrategy(learningRateStrategy);
+        setupEmptyOptimizer(optimizer);
+        setupEvaluator(evaluator);
 
         setupConvergence(optimizer);
         setupMinMaxLR(learningRateStrategy);
 
-        learningRateStrategy->setEvaluator(evaluator);
-        learningRateStrategy->setOptimizer(optimizer);
-
-        _optEngine.setLearningRateStrategy(learningRateStrategy);
-        _optEngine.setOptimizer(optimizer);
-        _optEngine.setEvaluator(evaluator);
-
-        writeSetupInfo();
+        writeSetupInfo(optimizer);
     }
 
     /**
      * @brief Setup an empty optimizer
      *
      */
-    std::shared_ptr<opt::Optimizer> OptimizerSetup::setupEmptyOptimizer()
+    void OptimizerSetup::setupEmptyOptimizer(
+        std::unique_ptr<opt::Optimizer> &optimizer
+    ) const
     {
         const auto optimizerType = _settings->optimizerSettings.get_optimizer();
-
-        std::shared_ptr<opt::Optimizer> optimizer;
 
         switch (optimizerType)
         {
@@ -123,14 +115,14 @@ namespace setup
 
             case STEEPEST_DESCENT:
             {
-                optimizer = std::make_shared<opt::SteepestDescent>();
+                optimizer = std::make_unique<opt::SteepestDescent>();
                 break;
             }
 
             case ADAM:
             {
                 const auto nAtoms = _simulationBox->getNumberOfAtoms();
-                optimizer         = std::make_shared<opt::Adam>(nAtoms);
+                optimizer         = std::make_unique<opt::Adam>(nAtoms);
                 break;
             }
         }
@@ -144,16 +136,15 @@ namespace setup
                 )
             );
         }
-
-        return optimizer;
     }
 
     /**
      * @brief Setup the learning rate strategy
      *
      */
-    std::shared_ptr<opt::LearningRateStrategy> OptimizerSetup::
-        setupLearningRateStrategy() const
+    void OptimizerSetup::setupLearningRateStrategy(
+        std::unique_ptr<opt::LearningRateStrategy> &learningRateStrategy
+    ) const
     {
         const auto optimizerSettings = _settings->optimizerSettings;
         const auto alpha_0    = optimizerSettings.get_initialLearningRate();
@@ -166,7 +157,9 @@ namespace setup
             using enum LearningRate;
 
             case CONSTANT:
-                return std::make_shared<opt::ConstantLRStrategy>(alpha_0);
+                learningRateStrategy =
+                    std::make_unique<opt::ConstantLRStrategy>(alpha_0);
+                return;
 
             case CONSTANT_DECAY:
             {
@@ -175,11 +168,13 @@ namespace setup
                 const auto alphaFreq =
                     optimizerSettings.get_lRupdateFrequency();
 
-                return std::make_shared<opt::ConstantDecayLRStrategy>(
-                    alpha_0,
-                    alphaDecayValue,
-                    alphaFreq
-                );
+                learningRateStrategy =
+                    std::make_unique<opt::ConstantDecayLRStrategy>(
+                        alpha_0,
+                        alphaDecayValue,
+                        alphaFreq
+                    );
+                return;
             }
 
             case EXPONENTIAL_DECAY:
@@ -189,14 +184,19 @@ namespace setup
                 const auto alphaFreq =
                     optimizerSettings.get_lRupdateFrequency();
 
-                return std::make_shared<opt::ExpDecayLR>(
+                learningRateStrategy = std::make_unique<opt::ExpDecayLR>(
                     alpha_0,
                     alphaDecayValue,
                     alphaFreq
                 );
+                return;
             }
 
-            case LINESEARCH_WOLFE: break;
+            case LINESEARCH_WOLFE:
+                throw exc::UserInputException(
+                    "Line search Wolfe learning rate strategy is not yet "
+                    "implemented"
+                );
         }
 
         std::unreachable();
@@ -208,7 +208,7 @@ namespace setup
      * @param lrStrategy as shared pointer reference
      */
     void OptimizerSetup::setupMinMaxLR(
-        std::shared_ptr<opt::LearningRateStrategy> &lrStrategy
+        std::unique_ptr<opt::LearningRateStrategy> &lrStrategy
     ) const
     {
         const auto optimizerSettings = _settings->optimizerSettings;
@@ -225,13 +225,13 @@ namespace setup
      * @brief Setup the evaluator
      *
      */
-    std::shared_ptr<opt::Evaluator> OptimizerSetup::setupEvaluator()
+    void OptimizerSetup::setupEvaluator(
+        std::unique_ptr<opt::Evaluator> &evaluator
+    ) const
     {
-        std::shared_ptr<opt::Evaluator> evaluator;
-
         if (isOptJobType(_settings->generalSettings.get_jobType()))
         {
-            evaluator = std::make_shared<opt::MMEvaluator>(_settings);
+            evaluator = std::make_unique<opt::MMEvaluator>(_settings);
         }
         else
         {
@@ -240,8 +240,6 @@ namespace setup
                 "evaluator"
             );
         }
-
-        return evaluator;
     }
 
     /**
@@ -250,7 +248,7 @@ namespace setup
      * @param optimizer as shared pointer reference
      */
     void OptimizerSetup::setupConvergence(
-        std::shared_ptr<opt::Optimizer> &optimizer
+        std::unique_ptr<opt::Optimizer> &optimizer
     ) const
     {
         const auto &convSettings   = _settings->convSettings;
@@ -283,13 +281,15 @@ namespace setup
      * @brief write setup info
      *
      */
-    void OptimizerSetup::writeSetupInfo() const
+    void OptimizerSetup::writeSetupInfo(
+        const std::unique_ptr<opt::Optimizer> &optimizer
+    ) const
     {
         const auto optimizerSettings = _settings->optimizerSettings;
-        const auto optimizer         = optimizerSettings.get_optimizer();
+        const auto optimizerType     = optimizerSettings.get_optimizer();
         const auto lrStrategy        = optimizerSettings.get_lRStrategy();
 
-        const auto &convergence  = _optEngine.get_optimizer().getConvergence();
+        const auto &convergence  = optimizer->getConvergence();
         const auto  convStrategy = convergence.getEnConvStrategy();
 
         const auto isEnergyConvEnabled   = convergence.isEnergyConvEnabled();
@@ -351,7 +351,7 @@ namespace setup
 
         const auto optMsg = std::format(
             "Optimizer:                   {}",
-            OptimizerTypeMeta::toString(optimizer)
+            OptimizerTypeMeta::toString(optimizerType)
         );
 
         const auto lrMsg = std::format(

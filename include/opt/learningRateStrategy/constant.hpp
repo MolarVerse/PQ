@@ -41,9 +41,6 @@ namespace opt
         ConstantLRStrategy()           = default;
         ~ConstantLRStrategy() override = default;
 
-        [[nodiscard]]
-        std::shared_ptr<LearningRateStrategy> clone() const override;
-
         void updateLearningRate(size_t currentStep, size_t totalSteps) override;
     };
 

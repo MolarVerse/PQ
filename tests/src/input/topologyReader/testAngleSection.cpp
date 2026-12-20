@@ -26,7 +26,6 @@
 #include <vector>
 
 #include "angleSection.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "strongTypes.hpp"
 #include "testBeginEnd.hpp"

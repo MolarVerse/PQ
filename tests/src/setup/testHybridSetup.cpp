@@ -35,6 +35,7 @@
 #include "moleculeType.hpp"
 #include "orthorhombicBox.hpp"
 #include "qmSettings.hpp"
+#include "settings.hpp"
 #include "testSetup.hpp"
 #include "throwWithMessage.hpp"
 #include "units/units.hpp"

@@ -27,26 +27,31 @@
 
 #include "engine.hpp"
 #include "enums/jobType.hpp"
-#include "hessianBuilder.hpp"
-#include "learningRateStrategy.hpp"
+
+namespace opt
+{
+    class Optimizer;
+    class LearningRateStrategy;
+    class Evaluator;
+}   // namespace opt
 
 namespace engine
 {
     class HessianEngine : public Engine
     {
        private:
-        std::shared_ptr<physicalData::PhysicalData> _physicalDataOld =
-            std::make_shared<physicalData::PhysicalData>();
+        std::unique_ptr<physicalData::PhysicalData> _physicalDataOld;
 
-        std::shared_ptr<opt::Optimizer>            _optimizer;
-        std::shared_ptr<opt::LearningRateStrategy> _learningRateStrategy;
-        std::shared_ptr<opt::Evaluator>            _evaluator;
+        std::unique_ptr<opt::Optimizer>            _optimizer;
+        std::unique_ptr<opt::LearningRateStrategy> _learningRateStrategy;
+        std::unique_ptr<opt::Evaluator>            _evaluator;
 
         bool _converged  = false;
         bool _optStopped = false;
 
        public:
-        using Engine::Engine;
+        explicit HessianEngine(const Settings &settings);
+        ~HessianEngine() override;
 
         void run() override;
         void writeOutput(
@@ -54,23 +59,15 @@ namespace engine
             const OutputFileSettings &outputSettings
         ) override;
 
-        [[nodiscard]]
-        std::shared_ptr<physicalData::PhysicalData> getSharedPhysicalDataOld();
-        [[nodiscard]] out::OptOutput               &getOptOutput();
-
        private:
-        [[nodiscard]]
-        std::shared_ptr<opt::Evaluator> _setupEvaluator();
+        void _setupEvaluator();
 
-        void _setupOptimization(
-            const std::shared_ptr<opt::Evaluator> &evaluator
-        );
+        void _setupOptimization();
         void _runOptimization();
         void _takeOptimizationStep();
         void _evaluateOptimization();
 
-        [[nodiscard]]
-        std::shared_ptr<opt::Optimizer> _setupEmptyOptimizer();
+        void _setupEmptyOptimizer();
 
         void _writeOptimizationSetupInfo();
 

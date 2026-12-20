@@ -25,14 +25,19 @@
 #include <format>
 
 #include "constraints.hpp"
+#include "engineOutput.hpp"
 #include "engineUtils.hpp"
+#include "evaluator.hpp"
 #include "exceptions.hpp"
 #include "frame.hpp"
 #include "globalTimer.hpp"
 #include "interrupt.hpp"
+#include "learningRateStrategy.hpp"
 #include "logOutput.hpp"
+#include "optimizer.hpp"
 #include "outputFileSettings.hpp"
 #include "physicalData.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "terminalProgressBar.hpp"
 #include "timingsSettings.hpp"
@@ -41,19 +46,34 @@ namespace engine
 {
 
     /**
+     * @brief Construct an OptEngine with the given settings
+     *
+     * @param settings the settings to configure the engine
+     */
+    OptEngine::OptEngine(const Settings &settings)
+        : Engine(settings),
+          _optimizer(nullptr),
+          _learningRateStrategy(nullptr),
+          _evaluator(nullptr)
+    {
+    }
+
+    OptEngine::~OptEngine() = default;
+
+    /**
      * @brief run the optimizer
      */
     void OptEngine::run()
     {
         _get_simulationBox()->updateOldPositions();
-        get_constraints().applyShakeToPositions(*_get_simulationBox());
+        _get_constraints()->applyShakeToPositions(*_get_simulationBox());
         _evaluate();
 
-        const auto nEpochs = getSettings().timings.get_numberOfSteps();
+        const auto nEpochs = _get_settings()->timings.get_numberOfSteps();
 
-        const auto &outputFileSettings = getSettings().outputFiles;
+        const auto &outputFileSettings = _get_settings()->outputFiles;
         writeOutput(
-            getSettings().generalSettings.get_jobType(),
+            _get_settings()->generalSettings.get_jobType(),
             outputFileSettings
         );
 
@@ -73,7 +93,7 @@ namespace engine
             }
 
             writeOutput(
-                getSettings().generalSettings.get_jobType(),
+                _get_settings()->generalSettings.get_jobType(),
                 outputFileSettings
             );
             deleteTmpFiles();
@@ -96,7 +116,7 @@ namespace engine
         const auto elapsedTime =
             timings::GlobalTimer::get().calculateElapsedTime();
 
-        getEngineOutput().writeTimingsFile();
+        get_engineOutput()->writeTimingsFile();
         auto &logOutput = out::LogOutput::get();
 
         if (_converged)
@@ -206,7 +226,7 @@ namespace engine
             getStep(),
             *_get_simulationBox()
         );
-        get_constraints().applyShakeToPositions(*_get_simulationBox());
+        _get_constraints()->applyShakeToPositions(*_get_simulationBox());
 
         _evaluate();
 
@@ -214,7 +234,7 @@ namespace engine
 
         if (!_converged)
         {
-            const auto nEpochs = getSettings().timings.get_numberOfSteps();
+            const auto nEpochs = _get_settings()->timings.get_numberOfSteps();
             _learningRateStrategy->updateLearningRate(getStep(), nEpochs);
 
             if (!_learningRateStrategy->getErrorMessages().empty())
@@ -248,12 +268,12 @@ namespace engine
     {
         const auto energy = EngineUtils::evaluateOptConstrained(
             *_evaluator,
-            get_constraints(),
+            *_get_constraints(),
             *_get_simulationBox(),
             *_get_intraNonBonded(),
             *_get_physicalData(),
             *_get_potential(),
-            getCellList(),
+            *_get_cellList(),
             *_get_forceField()
         );
         _optimizer->updateHistory(energy, *_get_simulationBox());
@@ -273,7 +293,7 @@ namespace engine
     {
         _writeOutput(
             outputSettings,
-            getSettings().timings.get_startingStepCount()
+            _get_settings()->timings.get_startingStepCount()
         );
     }
 
@@ -298,10 +318,10 @@ namespace engine
         {
             const out::Frame frame{simBox};
 
-            getEngineOutput().writeXyzFile(frame, effStep);
-            getEngineOutput().writeForceFile(frame, effStep);
-            getEngineOutput().writeOptRstFile(simBox, effStep);
-            getEngineOutput().writeOptFile(getStep(), *_optimizer);
+            get_engineOutput()->writeXyzFile(frame, effStep);
+            get_engineOutput()->writeForceFile(frame, effStep);
+            get_engineOutput()->writeOptRstFile(simBox, effStep);
+            get_engineOutput()->writeOptFile(getStep(), *_optimizer);
         }
 
         // NOTE:
@@ -324,12 +344,12 @@ namespace engine
 
             const auto effStepDouble = static_cast<double>(effStep);
 
-            getEngineOutput()
-                .writeEnergyFile(effStep, averagePhysData, getSettings());
-            getEngineOutput().getInfoOutput().write(
+            get_engineOutput()
+                ->writeEnergyFile(effStep, averagePhysData, _get_settings());
+            get_engineOutput()->getInfoOutput().write(
                 effStepDouble,
                 averagePhysData,
-                getSettings()
+                _get_settings()
             );
 
             averagePhysData = physicalData::PhysicalData();
@@ -349,11 +369,9 @@ namespace engine
      *
      * @param optimizer
      */
-    void OptEngine::setOptimizer(
-        const std::shared_ptr<opt::Optimizer> &optimizer
-    )
+    void OptEngine::setOptimizer(std::unique_ptr<opt::Optimizer> optimizer)
     {
-        _optimizer = optimizer;
+        _optimizer = std::move(optimizer);
     }
 
     /**
@@ -362,102 +380,20 @@ namespace engine
      * @param learningRateStrategy
      */
     void OptEngine::setLearningRateStrategy(
-        const std::shared_ptr<opt::LearningRateStrategy> &learningRateStrategy
+        std::unique_ptr<opt::LearningRateStrategy> learningRateStrategy
     )
     {
-        _learningRateStrategy = learningRateStrategy;
+        _learningRateStrategy = std::move(learningRateStrategy);
     }
 
     /**
-     * @brief set the evaluator from a shared pointer
+     * @brief set the evaluator from a unique pointer
      *
      * @param evaluator
      */
-    void OptEngine::setEvaluator(
-        const std::shared_ptr<opt::Evaluator> &evaluator
-    )
+    void OptEngine::setEvaluator(std::unique_ptr<opt::Evaluator> evaluator)
     {
-        _evaluator = evaluator;
-    }
-
-    /***************************
-     *                         *
-     * standard getter methods *
-     *                         *
-     ***************************/
-
-    /**
-     * @brief get the optimizer
-     *
-     */
-    opt::Optimizer &OptEngine::get_optimizer() { return *_optimizer; }
-
-    /**
-     * @brief get the learning rate strategy
-     *
-     * @return LearningRate&
-     */
-    opt::LearningRateStrategy &OptEngine::getLearningRate()
-    {
-        return *_learningRateStrategy;
-    }
-
-    /**
-     * @brief get the evaluator
-     *
-     * @return Evaluator&
-     */
-    opt::Evaluator &OptEngine::getEvaluator() { return *_evaluator; }
-
-    /**
-     * @brief get the convergence
-     *
-     * @return Convergence&
-     */
-    opt::Convergence &OptEngine::getConvergence()
-    {
-        return _optimizer->getConvergence();
-    }
-
-    /**
-     * @brief get the optimizer as a shared pointer
-     *
-     * @return std::shared_ptr<Optimizer>
-     */
-    std::shared_ptr<opt::Optimizer> OptEngine::getSharedOptimizer()
-    {
-        return _optimizer;
-    }
-
-    /**
-     * @brief get the learning rate strategy as a shared pointer
-     *
-     * @return std::shared_ptr<LearningRateStrategy>
-     */
-    std::shared_ptr<opt::LearningRateStrategy> OptEngine::getSharedLearningRate(
-    )
-    {
-        return _learningRateStrategy;
-    }
-
-    /**
-     * @brief get the evaluator as a shared pointer
-     *
-     * @return std::shared_ptr<Evaluator>
-     */
-    std::shared_ptr<opt::Evaluator> OptEngine::getSharedEvaluator()
-    {
-        return _evaluator;
-    }
-
-    /**
-     * @brief get the optimizer output
-     *
-     * @return out::OptOutput&
-     */
-    out::OptOutput &OptEngine::getOptOutput()
-    {
-        return getEngineOutput().getOptOutput();
+        _evaluator = std::move(evaluator);
     }
 
 }   // namespace engine

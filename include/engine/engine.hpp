@@ -28,13 +28,28 @@
 #include <mstd/types.hpp>
 #include <mstd/utils/members.hpp>
 
-#include "constraints.hpp"
-#include "engineOutput.hpp"
-#include "forceFieldClass.hpp"
-#include "intraNonBonded.hpp"
-#include "potential.hpp"
-#include "settings.hpp"
-#include "virial.hpp"
+#include "enums/jobType.hpp"
+#include "units/unit_types.hpp"
+
+namespace constraints
+{
+    class Constraints;
+}   // namespace constraints
+
+namespace intraNonBonded
+{
+    class IntraNonBonded;
+}   // namespace intraNonBonded
+
+namespace pot
+{
+    class Potential;
+}   // namespace pot
+
+namespace ff
+{
+    class ForceField;
+}   // namespace ff
 
 namespace cv
 {
@@ -50,6 +65,7 @@ namespace waterModel
 namespace molsys
 {
     class SimulationBox;
+    class CellList;
 }   // namespace molsys
 
 namespace physicalData
@@ -59,8 +75,12 @@ namespace physicalData
 
 class QMMMEnergiesTest;
 
+struct Settings;
+class OutputFileSettings;
+
 namespace engine
 {
+    class EngineOutput;
 
     /**
      * @class Engine
@@ -73,26 +93,24 @@ namespace engine
        private:
         size_t _step = 1;
 
-        EngineOutput _engineOutput;
+        std::unique_ptr<EngineOutput> _engineOutput;
 
         std::unique_ptr<physicalData::PhysicalData>     _averagePhysicalData;
         std::unique_ptr<physicalData::PhysicalData>     _physicalData;
-        constraints::Constraints                        _constraints;
+        std::unique_ptr<constraints::Constraints>       _constraints;
         std::unique_ptr<intraNonBonded::IntraNonBonded> _intraNonBonded;
 
         std::unique_ptr<waterModel::IntraWater> _intraWater;
         std::unique_ptr<waterModel::InterWater> _interWater;
 
         std::unique_ptr<pot::Potential> _potential;
-        std::shared_ptr<ff::ForceField> _forceField;
+        std::unique_ptr<ff::ForceField> _forceField;
 
         std::unique_ptr<cv::BiasManager>       _biasManager;
         std::unique_ptr<molsys::SimulationBox> _simulationBox;
+        std::unique_ptr<molsys::CellList>      _cellList;
 
         mstd::ConstRef<Settings> _settings;
-
-        struct Impl;
-        std::unique_ptr<Impl> _impl;
 
        public:
         explicit Engine(const Settings &settings);
@@ -111,24 +129,6 @@ namespace engine
             const Time &startingTime
         ) const;
 
-        [[nodiscard]] const molsys::CellList &getCellList() const;
-        [[nodiscard]] molsys::CellList       &getCellList();
-
-        [[nodiscard]] const Settings &getSettings() const;
-
-        [[nodiscard]] const cv::BiasManager &getBiasManager() const;
-
-        [[nodiscard]] EngineOutput       &getEngineOutput();
-        [[nodiscard]] out::TimingsOutput &getTimingsOutput();
-
-        [[nodiscard]] out::TrajOutput    &getTrajOutput();
-        [[nodiscard]] out::InfoOutput    &getInfoOutput();
-        [[nodiscard]] out::EnergyOutput  &getEnergyOutput();
-        [[nodiscard]] out::RstFileOutput &getRstFileOutput();
-
-        template <typename T>
-        void makeIntraWater(T &&intraWater);
-
         [[nodiscard]] size_t getStep() const;
 
         void setPotential(std::unique_ptr<pot::Potential> potential);
@@ -146,12 +146,13 @@ namespace engine
         void setIntraNonBonded(
             std::unique_ptr<intraNonBonded::IntraNonBonded> intraNonBonded
         );
-        void setForceField(std::shared_ptr<ff::ForceField> forceField);
+        void setForceField(std::unique_ptr<ff::ForceField> forceField);
         void setConstraints(
             std::unique_ptr<constraints::Constraints> constraints
         );
 
-        GETTER(_constraints);
+        // TODO: make this private as soon as rework is done
+        GETTER(_engineOutput);
 
        protected:
         void _setStep(size_t step);
@@ -164,15 +165,15 @@ namespace engine
         INTERNAL_GETTER(_potential);
         INTERNAL_GETTER(_intraNonBonded);
         INTERNAL_GETTER(_forceField);
+        INTERNAL_GETTER(_constraints);
+        INTERNAL_GETTER(_settings);
+        INTERNAL_GETTER(_cellList);
+        INTERNAL_GETTER(_biasManager);
 
         friend class ::QMMMEnergiesTest;
     };
 
     inline size_t Engine::getStep() const { return _step; }
 }   // namespace engine
-
-#ifndef ENGINE__ENGINE_TPP
-#include "engine.tpp"   // IWYU pragma: export
-#endif
 
 #endif   // ENGINE__ENGINE_HPP

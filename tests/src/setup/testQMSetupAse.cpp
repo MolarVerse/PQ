@@ -30,6 +30,7 @@
 #include "enums/qm.hpp"
 #include "generalSettings.hpp"
 #include "qmSettings.hpp"
+#include "settings.hpp"
 
 #ifdef WITH_ASE
 #include "aseFennolRunner.hpp"

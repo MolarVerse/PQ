@@ -24,8 +24,10 @@
 
 #include <algorithm>
 
+#include "constraints.hpp"
 #include "integrator.hpp"
 #include "manostat.hpp"
+#include "settings.hpp"
 #include "thermostat.hpp"
 
 #ifdef WITH_MPI
@@ -57,7 +59,7 @@ namespace engine
     {
         applyThermostatHalfStep();
 
-        const auto &timeStep = getSettings().timings.get_timeStep();
+        const auto &timeStep = _get_settings()->timings.get_timeStep();
 
         std::ranges::for_each(
             getRingPolymerBeads(),
@@ -67,12 +69,12 @@ namespace engine
 
         qmCalculation();
 
-        get_constraints().applyDistanceConstraints(
+        _get_constraints()->applyDistanceConstraints(
             *_get_simulationBox(),
             *_get_physicalData(),
             calculateTotalSimulationTime(
                 timeStep,
-                getSettings().timings.get_startingTime()
+                _get_settings()->timings.get_startingTime()
             )
         );
 
@@ -106,7 +108,7 @@ namespace engine
             auto &data = getRingPolymerBeadsPhysicalData()[i];
             auto &bead = getRingPolymerBeads()[i];
 
-            getResetKinetics().reset(
+            _get_resetKinetics()->reset(
                 getStep(),
                 data,
                 bead,
@@ -139,8 +141,8 @@ namespace engine
                 _get_qmRunner()->run(
                     bead,
                     data,
-                    getSettings().fileSettings,
-                    getSettings().hybridSettings
+                    _get_settings()->fileSettings,
+                    _get_settings()->hybridSettings
                 );
             }
         }
@@ -193,8 +195,8 @@ namespace engine
             _get_qmRunner()->run(
                 getRingPolymerBeads()[i],
                 getRingPolymerBeadsPhysicalData()[i],
-                getSettings().fileSettings,
-                getSettings().hybridSettings
+                _get_settings()->fileSettings,
+                _get_settings()->hybridSettings
             );
         }
     }
@@ -210,7 +212,7 @@ namespace engine
 #ifdef WITH_MPI
     void RingPolymerQMMDEngine::applyThermostatHalfStep()
     {
-        const auto &timeStep = getSettings().timings.get_timeStep();
+        const auto &timeStep = _get_settings()->timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             if (i % mpi::MPI::getSize() == mpi::MPI::getRank())
@@ -247,7 +249,7 @@ namespace engine
 #else
     void RingPolymerQMMDEngine::applyThermostatHalfStep()
     {
-        const auto &timeStep = getSettings().timings.get_timeStep();
+        const auto &timeStep = _get_settings()->timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             auto &bead = getRingPolymerBeads()[i];
@@ -273,7 +275,7 @@ namespace engine
 #ifdef WITH_MPI
     void RingPolymerQMMDEngine::applyThermostat()
     {
-        const auto &timeStep = getSettings().timings.get_timeStep();
+        const auto &timeStep = _get_settings()->timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             if (i % mpi::MPI::getSize() == mpi::MPI::getRank())
@@ -340,7 +342,7 @@ namespace engine
 #else
     void RingPolymerQMMDEngine::applyThermostat()
     {
-        const auto &timeStep = getSettings().timings.get_timeStep();
+        const auto &timeStep = _get_settings()->timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             auto &bead = getRingPolymerBeads()[i];
@@ -366,7 +368,7 @@ namespace engine
 #ifdef WITH_MPI
     void RingPolymerQMMDEngine::applyManostat()
     {
-        const auto &timeStep = getSettings().timings.get_timeStep();
+        const auto &timeStep = _get_settings()->timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             if (i % mpi::MPI::getSize() == mpi::MPI::getRank())
@@ -379,7 +381,7 @@ namespace engine
                     data,
                     _getKinetics().getCurrentTargetTemperature(),
                     timeStep,
-                    getSettings().potentialSettings.get_coulombRadiusCutoff()
+                    _get_settings()->potentialSettings.get_coulombRadiusCutoff()
                 );
             }
         }
@@ -452,18 +454,18 @@ namespace engine
 #else
     void RingPolymerQMMDEngine::applyManostat()
     {
-        const auto &timeStep = getSettings().timings.get_timeStep();
+        const auto &timeStep = _get_settings()->timings.get_timeStep();
         for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
         {
             auto &bead = getRingPolymerBeads()[i];
             auto &data = getRingPolymerBeadsPhysicalData()[i];
 
-            getManostat().applyManostat(
+            _get_manostat()->applyManostat(
                 bead,
                 data,
                 _getKinetics().getCurrentTargetTemperature(),
                 timeStep,
-                getSettings().potentialSettings.get_coulombRadiusCutoff()
+                _get_settings()->potentialSettings.get_coulombRadiusCutoff()
             );
         }
     }

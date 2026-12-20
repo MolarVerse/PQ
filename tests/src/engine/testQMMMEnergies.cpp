@@ -30,6 +30,7 @@
 #include "moleculeType.hpp"
 #include "physicalData.hpp"
 #include "qmmmMDEngine.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "throwWithMessage.hpp"
 #include "units/units.hpp"

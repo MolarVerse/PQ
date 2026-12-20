@@ -26,27 +26,21 @@
 #include <memory>
 
 #include "celllist.hpp"
+#include "constraints.hpp"
 #include "cvs/bias/biasManager.hpp"
+#include "engineOutput.hpp"
 #include "fileSettings.hpp"
+#include "forceFieldClass.hpp"
 #include "interWater.hpp"
+#include "intraNonBonded.hpp"
 #include "intraWater.hpp"
+#include "physicalData.hpp"
 #include "potentialBruteForce.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
 
 namespace engine
 {
-    /**
-     * @brief Implementation details for the Engine class.
-     *
-     * @details This struct holds the private members that are hidden
-     * from the public interface of the Engine class.
-     */
-    struct Engine::Impl
-    {
-        molsys::CellList cellList;
-    };
-
     /**
      * @brief Construct an Engine object with default simulation components.
      *
@@ -55,13 +49,17 @@ namespace engine
      */
     Engine::Engine(const Settings &settings)
         : _engineOutput(
-              settings.outputFiles,
-              settings.referenceSettings,
-              settings.unitSettings
+              std::make_unique<EngineOutput>(
+                  settings.outputFiles,
+                  settings.referenceSettings,
+                  settings.unitSettings
+              )
           ),
           _averagePhysicalData{std::make_unique<physicalData::PhysicalData>()},
           _physicalData{std::make_unique<physicalData::PhysicalData>()},
-          _constraints{settings.constraintSettings},
+          _constraints{std::make_unique<constraints::Constraints>(
+              settings.constraintSettings
+          )},
           _intraWater{
               std::make_unique<waterModel::IntraWater>(settings.hybridSettings)
           },
@@ -69,14 +67,14 @@ namespace engine
               std::make_unique<waterModel::InterWater>(settings.hybridSettings)
           },
           _potential{std::make_unique<pot::PotentialBruteForce>(settings)},
-          _forceField{std::make_shared<ff::ForceField>(settings.hybridSettings
+          _forceField{std::make_unique<ff::ForceField>(settings.hybridSettings
           )},
           _biasManager{std::make_unique<cv::BiasManager>()},
           _simulationBox{
               std::make_unique<molsys::SimulationBox>(molsys::SimulationBox())
           },
-          _settings{settings},
-          _impl{std::make_unique<Impl>()}
+          _cellList{std::make_unique<molsys::CellList>()},
+          _settings{settings}
     {
     }
 
@@ -106,7 +104,7 @@ namespace engine
     {
         using std::filesystem::remove;
 
-        const auto &fileSettings = getSettings().fileSettings;
+        const auto &fileSettings = _settings->fileSettings;
 
         remove(fileSettings.get_qmForcesTempFile());
         remove(fileSettings.get_qmChargesTempFile());
@@ -164,108 +162,11 @@ namespace engine
     }
 
     /**
-     * @brief get the reference to the engine output
-     *
-     * @return EngineOutput&
-     */
-    EngineOutput &Engine::getEngineOutput() { return _engineOutput; }
-
-    /**
-     * @brief get the TimingsOutput
-     *
-     * @return TimingsOutput&
-     */
-    out::TimingsOutput &Engine::getTimingsOutput()
-    {
-        return _engineOutput.getTimingsOutput();
-    }
-
-    /**
-     * @brief get the reference to the energy output
-     *
-     * @return EnergyOutput&
-     */
-    out::EnergyOutput &Engine::getEnergyOutput()
-    {
-        return _engineOutput.getEnergyOutput();
-    }
-
-    /**
-     * @brief get the trajectory output
-     *
-     * @return out::TrajOutput&
-     */
-    out::TrajOutput &Engine::getTrajOutput()
-    {
-        return _engineOutput.getTrajOutput();
-    }
-
-    /**
-     * @brief get the reference to the rst file output
-     *
-     * @return RstFileOutput&
-     */
-    out::RstFileOutput &Engine::getRstFileOutput()
-    {
-        return _engineOutput.getRstFileOutput();
-    }
-
-    /**
-     * @brief get the reference to the info output
-     *
-     * @return InfoOutput&
-     */
-    out::InfoOutput &Engine::getInfoOutput()
-    {
-        return _engineOutput.getInfoOutput();
-    }
-
-    /******************************
-     *                            *
-     * get shared pointer methods *
-     *                            *
-     ******************************/
-
-    /**
-     * @brief get the shared pointer to the cell list
-     *
-     * @return const molsys::CellList&
-     */
-    const molsys::CellList &Engine::getCellList() const
-    {
-        return _impl->cellList;
-    }
-
-    /**
-     * @brief get the reference to the cell list
-     *
-     * @return molsys::CellList&
-     */
-    molsys::CellList &Engine::getCellList() { return _impl->cellList; }
-
-    /**
      * @brief set the current step
      *
      * @param step
      */
     void Engine::_setStep(size_t step) { _step = step; }
-
-    /**
-     * @brief get the reference to the settings
-     *
-     * @return const Settings&
-     */
-    const Settings &Engine::getSettings() const { return _settings; }
-
-    /**
-     * @brief get the manager of the collective variables and their biases
-     *
-     * @return const cv::BiasManager&
-     */
-    const cv::BiasManager &Engine::getBiasManager() const
-    {
-        return *_biasManager;
-    }
 
     /**
      * @brief set the current physical data
@@ -284,7 +185,7 @@ namespace engine
      *
      * @param forceField
      */
-    void Engine::setForceField(std::shared_ptr<ff::ForceField> forceField)
+    void Engine::setForceField(std::unique_ptr<ff::ForceField> forceField)
     {
         _forceField = std::move(forceField);
     }
@@ -298,7 +199,7 @@ namespace engine
         std::unique_ptr<constraints::Constraints> constraints
     )
     {
-        _constraints = std::move(*constraints);
+        _constraints = std::move(constraints);
     }
 
     /**

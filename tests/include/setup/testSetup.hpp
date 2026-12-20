@@ -30,9 +30,14 @@
 
 #include "constraints.hpp"
 #include "engine.hpp"
+#include "evaluator.hpp"
 #include "generalSettings.hpp"
 #include "mmmdEngine.hpp"
 #include "optEngine.hpp"
+#include "optimizer.hpp"
+#include "physicalData.hpp"
+#include "settings.hpp"
+#include "simulationBox.hpp"
 
 class TestSetup : public ::testing::Test
 {

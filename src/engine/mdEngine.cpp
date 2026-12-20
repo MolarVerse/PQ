@@ -23,6 +23,8 @@
 #include "mdEngine.hpp"
 
 #include "constraintSettings.hpp"
+#include "constraints.hpp"
+#include "engineOutput.hpp"
 #include "generalSettings.hpp"
 #include "globalTimer.hpp"
 #include "hybridConfigurator.hpp"
@@ -30,10 +32,13 @@
 #include "logOutput.hpp"
 #include "manostatFactory.hpp"
 #include "outputFileSettings.hpp"
+#include "physicalData.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "terminalProgressBar.hpp"
 #include "timingsSettings.hpp"
 #include "velocityVerlet.hpp"
+#include "virial.hpp"
 
 #ifdef WITH_MPI
 #include "mpi.hpp"
@@ -49,16 +54,15 @@ namespace engine
      */
     MDEngine::MDEngine(const Settings &settings)
         : Engine(settings),
-          _resetKinetics(settings.resetKinetics),
+          _resetKinetics(
+              std::make_unique<kinetics::ResetKinetics>(settings.resetKinetics)
+          ),
           _kinetics(settings.kinetics),
           _configurator(settings.hybridSettings),
           _integrator(std::make_unique<integrator::VelocityVerlet>()),
           _thermostat(std::make_unique<thermostat::Thermostat>()),
           _manostat(
-              manostat::ManostatFactory::createManostat(
-                  settings.manostatSettings,
-                  settings.generalSettings
-              )
+              std::make_unique<manostat::Manostat>(settings.manostatSettings)
           )
     {
     }
@@ -75,10 +79,10 @@ namespace engine
         auto &logOutput = out::LogOutput::get();
         logOutput.writeInitialMomentum(norm(physData.get_momentum()));
 
-        const auto nSteps = getSettings().timings.get_numberOfSteps();
+        const auto nSteps = _get_settings()->timings.get_numberOfSteps();
         utilities::TerminalProgressBar bar(static_cast<int>(nSteps));
-        const auto &outputFileSettings = getSettings().outputFiles;
-        const auto  jobType = getSettings().generalSettings.get_jobType();
+        const auto &outputFileSettings = _get_settings()->outputFiles;
+        const auto  jobType = _get_settings()->generalSettings.get_jobType();
 
         for (; getStep() <= nSteps; _setStep(getStep() + 1))
         {
@@ -91,7 +95,7 @@ namespace engine
             deleteTmpFiles();
         }
 
-        getEngineOutput().waitForFrames();
+        get_engineOutput()->waitForFrames();
 
         timings::GlobalTimer::get().stopSimulationTimer();
 
@@ -102,9 +106,9 @@ namespace engine
         if (mpi::MPI::isRoot())
 #endif
         {
-            getEngineOutput().writeReferencesFile();
+            get_engineOutput()->writeReferencesFile();
 
-            getEngineOutput().writeTimingsFile();
+            get_engineOutput()->writeTimingsFile();
         }
 
         logOutput.writeEndedNormally(elapsedTime, true);
@@ -117,7 +121,7 @@ namespace engine
     void MDEngine::takeStepBeforeForces()
     {
         auto       &simBox   = *_get_simulationBox();
-        const auto &timeStep = getSettings().timings.get_timeStep();
+        const auto &timeStep = _get_settings()->timings.get_timeStep();
         _thermostat->applyThermostatHalfStep(
             simBox,
             *_get_physicalData(),
@@ -125,12 +129,12 @@ namespace engine
             timeStep
         );
 
-        if (getSettings().constraintSettings.isMShakeActivated())
+        if (_get_settings()->constraintSettings.isMShakeActivated())
             simBox.updateOldPositions();
 
         _integrator->firstStep(simBox, timeStep);
 
-        get_constraints().applyShake(simBox, timeStep);
+        _get_constraints()->applyShake(simBox, timeStep);
     }
 
     /**
@@ -142,12 +146,12 @@ namespace engine
         auto &simBox   = *_get_simulationBox();
         auto &physData = *_get_physicalData();
 
-        _resetKinetics.resetForces(getStep(), simBox);
+        _resetKinetics->resetForces(getStep(), simBox);
 
-        const auto &timingsSettings = getSettings().timings;
+        const auto &timingsSettings = _get_settings()->timings;
         const auto &timeStep        = timingsSettings.get_timeStep();
 
-        get_constraints().applyDistanceConstraints(
+        _get_constraints()->applyDistanceConstraints(
             simBox,
             physData,
             calculateTotalSimulationTime(
@@ -156,14 +160,14 @@ namespace engine
             )
         );
 
-        get_constraints().calculateConstraintBondRefs(simBox);
+        _get_constraints()->calculateConstraintBondRefs(simBox);
 
-        const auto jobType = getSettings().generalSettings.get_jobType();
+        const auto jobType = _get_settings()->generalSettings.get_jobType();
         if (!isHybridJobType(jobType))
         {
             const auto virial = virial::intraMolecularVirialCorrection(
                 simBox,
-                getSettings().manostatSettings
+                _get_settings()->manostatSettings
             );
             physData.addVirial(virial);
         }
@@ -175,7 +179,7 @@ namespace engine
 
         _integrator->secondStep(*_get_simulationBox(), timeStep);
 
-        get_constraints().applyRattle(*_get_simulationBox());
+        _get_constraints()->applyRattle(*_get_simulationBox());
 
         _thermostat->applyThermostat(
             simBox,
@@ -194,11 +198,11 @@ namespace engine
             physData,
             currentTargetTemperature,
             timeStep,
-            getSettings().potentialSettings.get_coulombRadiusCutoff()
+            _get_settings()->potentialSettings.get_coulombRadiusCutoff()
         );
 
         const auto driftWarning =
-            _resetKinetics.checkMomentumDrift(getStep(), physData, simBox);
+            _resetKinetics->checkMomentumDrift(getStep(), physData, simBox);
 
         if (driftWarning)
         {
@@ -206,7 +210,7 @@ namespace engine
         }
 
         _resetKinetics
-            .reset(getStep(), physData, simBox, currentTargetTemperature);
+            ->reset(getStep(), physData, simBox, currentTargetTemperature);
 
         _kinetics.applyTemperatureRamping();
 
@@ -254,8 +258,8 @@ namespace engine
         writeOutput(
             jobType,
             outputSettings,
-            getSettings().timings.get_timeStep(),
-            getSettings().timings.get_startingStepCount()
+            _get_settings()->timings.get_timeStep(),
+            _get_settings()->timings.get_startingStepCount()
         );
     }
 
@@ -281,32 +285,32 @@ namespace engine
 
         if (0 == getStep() % outputFreq)
         {
-            getEngineOutput().writeFrame(
+            get_engineOutput()->writeFrame(
                 simBox,
                 *_thermostat,
                 effStep,
                 physData.getPotentialEnergy(),
                 calculateTotalSimulationTime(
                     timeStep,
-                    getSettings().timings.get_startingTime()
+                    _get_settings()->timings.get_startingTime()
                 )
             );
 
-            getEngineOutput().writeVirialFile(
+            get_engineOutput()->writeVirialFile(
                 effStep,
                 physData
             );   // use physicalData instead of averagePhysicalData
 
-            getEngineOutput().writeStressFile(
+            get_engineOutput()->writeStressFile(
                 effStep,
                 physData
             );   // use physicalData instead of averagePhysicalData
 
-            getEngineOutput().writeBoxFile(effStep, simBox.getBox());
+            get_engineOutput()->writeBoxFile(effStep, simBox.getBox());
 
             if (isHybridJobType(jobType))
             {
-                getEngineOutput().writeHybridCenterXyzFile(
+                get_engineOutput()->writeHybridCenterXyzFile(
                     _configurator,
                     effStep
                 );
@@ -332,167 +336,30 @@ namespace engine
 
             const auto simTime = calculateTotalSimulationTime(
                 timeStep,
-                getSettings().timings.get_startingTime()
+                _get_settings()->timings.get_startingTime()
             );
 
-            getEngineOutput()
-                .writeEnergyFile(effStep, averagePhysData, getSettings());
-            getEngineOutput()
-                .writeInstantEnergyFile(effStep, physData, getSettings());
-            getEngineOutput().getInfoOutput().write(
+            get_engineOutput()
+                ->writeEnergyFile(effStep, averagePhysData, _get_settings());
+            get_engineOutput()
+                ->writeInstantEnergyFile(effStep, physData, _get_settings());
+            get_engineOutput()->getInfoOutput().write(
                 simTime,
                 averagePhysData,
-                getSettings()
+                _get_settings()
             );
-            getEngineOutput().writeMomentumFile(effStep, averagePhysData);
+            get_engineOutput()->writeMomentumFile(effStep, averagePhysData);
 
-            if (getSettings().generalSettings.get_cvsActivated())
+            if (_get_settings()->generalSettings.get_cvsActivated())
             {
-                getEngineOutput()
-                    .writeCvFile(effStep, simTime, getBiasManager());
+                get_engineOutput()
+                    ->writeCvFile(effStep, simTime, *_get_biasManager());
             }
 
             averagePhysData = physicalData::PhysicalData();
         }
 
         physData.reset();
-    }
-
-    /**
-     * @brief get the reference to the reset kinetics
-     *
-     * @return kinetics::ResetKinetics&
-     */
-    kinetics::ResetKinetics &MDEngine::getResetKinetics()
-    {
-        return _resetKinetics;
-    }
-
-    /**
-     * @brief get the reference to the manostat
-     *
-     * @return manostat::Manostat&
-     */
-    manostat::Manostat &MDEngine::getManostat() { return *_manostat; }
-
-    /**
-     * @brief get the reference to the instant energy output
-     *
-     * @return out::EnergyOutput&
-     */
-    out::EnergyOutput &MDEngine::getInstantEnergyOutput()
-    {
-        return getEngineOutput().getInstantEnergyOutput();
-    }
-
-    /**
-     * @brief get the reference to the momentum output
-     *
-     * @return out::MomentumOutput&
-     */
-    out::MomentumOutput &MDEngine::getMomentumOutput()
-    {
-        return getEngineOutput().getMomentumOutput();
-    }
-
-    /**
-     * @brief get the reference to the xyz hybrid center output
-     *
-     * @return out::TrajectoryOutput&
-     */
-    out::PlainTrajectoryOutput &MDEngine::getXyzHybridCenterOutput()
-    {
-        return getEngineOutput().getXyzHybridCenterOutput();
-    }
-
-    /**
-     * @brief get the reference to the virial output
-     *
-     * @return out::VirialOutput&
-     */
-    out::VirialOutput &MDEngine::getVirialOutput()
-    {
-        return getEngineOutput().getVirialOutput();
-    }
-
-    /**
-     * @brief get the reference to the stress output
-     *
-     * @return out::StressOutput&
-     */
-    out::StressOutput &MDEngine::getStressOutput()
-    {
-        return getEngineOutput().getStressOutput();
-    }
-
-    /**
-     * @brief get the reference to the box file output
-     *
-     * @return out::BoxFileOutput&
-     */
-    out::BoxFileOutput &MDEngine::getBoxFileOutput()
-    {
-        return getEngineOutput().getBoxFileOutput();
-    }
-
-    /**
-     * @brief get the reference to the ring polymer rst file output
-     *
-     * @return out::RingPolymerRestartFileOutput&
-     */
-    out::RingPolymerRestartFileOutput &MDEngine::getRingPolymerRstFileOutput()
-    {
-        return getEngineOutput().getRingPolymerRstFileOutput();
-    }
-
-    /**
-     * @brief get the reference to the ring polymer xyz output
-     *
-     * @return out::RingPolymerTrajectoryOutput&
-     */
-    out::RingPolymerTrajectoryOutput &MDEngine::getRingPolymerXyzOutput()
-    {
-        return getEngineOutput().getRingPolymerXyzOutput();
-    }
-
-    /**
-     * @brief get the reference to the ring polymer vel output
-     *
-     * @return out::RingPolymerTrajectoryOutput&
-     */
-    out::RingPolymerTrajectoryOutput &MDEngine::getRingPolymerVelOutput()
-    {
-        return getEngineOutput().getRingPolymerVelOutput();
-    }
-
-    /**
-     * @brief get the reference to the ring polymer force output
-     *
-     * @return out::RingPolymerTrajectoryOutput&
-     */
-    out::RingPolymerTrajectoryOutput &MDEngine::getRingPolymerForceOutput()
-    {
-        return getEngineOutput().getRingPolymerForceOutput();
-    }
-
-    /**
-     * @brief get the reference to the ring polymer charge output
-     *
-     * @return out::RingPolymerTrajectoryOutput&
-     */
-    out::RingPolymerTrajectoryOutput &MDEngine::getRingPolymerChargeOutput()
-    {
-        return getEngineOutput().getRingPolymerChargeOutput();
-    }
-
-    /**
-     * @brief get the reference to the ring polymer energy output
-     *
-     * @return out::RingPolymerEnergyOutput&
-     */
-    out::RingPolymerEnergyOutput &MDEngine::getRingPolymerEnergyOutput()
-    {
-        return getEngineOutput().getRingPolymerEnergyOutput();
     }
 
     /**
@@ -555,6 +422,16 @@ namespace engine
     )
     {
         _thermostat = std::move(thermostat);
+    }
+
+    /**
+     * @brief set the manostat for the MD engine
+     *
+     * @param manostat unique pointer to the manostat
+     */
+    void MDEngine::setManostat(std::unique_ptr<manostat::Manostat> manostat)
+    {
+        _manostat = std::move(manostat);
     }
 
 }   // namespace engine

@@ -28,6 +28,7 @@
 #include "dftbplusRunner.hpp"   // IWYU pragma: keep -- for template specialization
 #include "engine.hpp"   // IWYU pragma: keep -- for template specialization
 #include "nonCoulombPotential.hpp"   // IWYU pragma: keep -- for template specialization
+#include "potential.hpp"     // IWYU pragma: keep -- for template specialization
 #include "pyscfRunner.hpp"   // IWYU pragma: keep -- for template specialization
 #include "qmRunner.hpp"      // IWYU pragma: keep -- for template specialization
 #include "turbomoleRunner.hpp"   // IWYU pragma: keep -- for template specialization

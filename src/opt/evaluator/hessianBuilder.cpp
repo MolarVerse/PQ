@@ -432,9 +432,9 @@ namespace opt
      *
      * @param builder
      * @param displacement
-     * @return std::shared_ptr<HessianBuilder>
+     * @return std::unique_ptr<HessianBuilder>
      */
-    std::shared_ptr<HessianBuilder> makeHessianBuilder(
+    std::unique_ptr<HessianBuilder> makeHessianBuilder(
         HessianBuilderType builder,
         const Pos         &displacement
     )
@@ -444,18 +444,18 @@ namespace opt
             using enum HessianBuilderType;
 
             case CENTRAL:
-                return std::make_shared<CentralForceDifferenceHessianBuilder>(
+                return std::make_unique<CentralForceDifferenceHessianBuilder>(
                     displacement
                 );
             case FORWARD:
-                return std::make_shared<ForwardForceDifferenceHessianBuilder>(
+                return std::make_unique<ForwardForceDifferenceHessianBuilder>(
                     displacement
                 );
             case FIVE_POINT:
-                return std::make_shared<FivePointForceDifferenceHessianBuilder>(
+                return std::make_unique<FivePointForceDifferenceHessianBuilder>(
                     displacement
                 );
-            case ANALYTIC: return std::make_shared<AnalyticHessianBuilder>();
+            case ANALYTIC: return std::make_unique<AnalyticHessianBuilder>();
         }
 
         std::unreachable();

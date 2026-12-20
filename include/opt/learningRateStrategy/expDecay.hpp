@@ -42,9 +42,6 @@ namespace opt
         ExpDecayLR() = default;
         ExpDecayLR(double, double, size_t);
 
-        [[nodiscard]]
-        std::shared_ptr<LearningRateStrategy> clone() const override;
-
         void updateLearningRate(size_t step, size_t nEpochs) override;
     };
 

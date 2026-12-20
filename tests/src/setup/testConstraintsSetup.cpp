@@ -32,11 +32,11 @@
 #include "constraintSettings.hpp"
 #include "constraints.hpp"
 #include "constraintsSetup.hpp"
-#include "engine.hpp"
 #include "logOutput.hpp"
 #include "molecule.hpp"
 #include "moleculeType.hpp"
 #include "orthorhombicBox.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "testSetup.hpp"
 #include "units/unit_types.hpp"
@@ -84,9 +84,9 @@ namespace
      * molecule added to the engine's simulation box
      */
     void addBondConstraintToLastMolecule(
-        engine::Engine        &engine,
-        molsys::SimulationBox &simulationBox,
-        Distance               bondLength
+        constraints::Constraints &constraints,
+        molsys::SimulationBox    &simulationBox,
+        Distance                  bondLength
     )
     {
         auto &molecule = simulationBox.getMolecules().back();
@@ -99,7 +99,7 @@ namespace
             bondLength
         );
 
-        engine.get_constraints().addBondConstraint(bondConstraint);
+        constraints.addBondConstraint(bondConstraint);
     }
 
     /**
@@ -150,7 +150,11 @@ TEST_F(TestSetup, constraintsSetupComputesRefBondLengthsForShake)
         linalg::Vec3D{0.0, 0.0, 0.0} * angstrom,
         linalg::Vec3D{1.0, 0.0, 0.0} * angstrom
     );
-    addBondConstraintToLastMolecule(*_engine, _simulationBox, 1.0 * angstrom);
+    addBondConstraintToLastMolecule(
+        *_constraints,
+        _simulationBox,
+        1.0 * angstrom
+    );
 
     _simulationBox.setDegreesOfFreedom(10);
 
@@ -245,7 +249,11 @@ TEST_F(TestSetup, setupConstraintsWrapperRunsWhenShakeActive)
         linalg::Vec3D{0.0, 0.0, 0.0} * angstrom,
         linalg::Vec3D{1.0, 0.0, 0.0} * angstrom
     );
-    addBondConstraintToLastMolecule(*_engine, _simulationBox, 1.0 * angstrom);
+    addBondConstraintToLastMolecule(
+        *_constraints,
+        _simulationBox,
+        1.0 * angstrom
+    );
 
     _simulationBox.setDegreesOfFreedom(10);
 

@@ -167,7 +167,7 @@ namespace opt
     };
 
     [[nodiscard]]
-    std::shared_ptr<HessianBuilder> makeHessianBuilder(
+    std::unique_ptr<HessianBuilder> makeHessianBuilder(
         HessianBuilderType builder,
         const Pos         &displacement
     );

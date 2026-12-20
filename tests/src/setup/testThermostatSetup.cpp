@@ -30,6 +30,7 @@
 #include "engineOutput.hpp"
 #include "logOutput.hpp"
 #include "noseHooverThermostat.hpp"
+#include "settings.hpp"
 #include "testSetup.hpp"
 #include "thermostat.hpp"
 #include "thermostatSettings.hpp"

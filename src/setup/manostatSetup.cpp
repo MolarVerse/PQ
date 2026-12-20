@@ -31,6 +31,7 @@
 #include "generalSettings.hpp"
 #include "logOutput.hpp"
 #include "manostat.hpp"
+#include "manostatFactory.hpp"
 #include "manostatSettings.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
@@ -45,8 +46,9 @@ namespace setup
      * @param engine
      */
     void setupManostat(
-        const Settings              &settings,
-        const molsys::SimulationBox &simulationBox
+        const Settings                      &settings,
+        const molsys::SimulationBox         &simulationBox,
+        std::unique_ptr<manostat::Manostat> &manostat
     )
     {
         if (!isMDJobType(settings.generalSettings.get_jobType()))
@@ -55,7 +57,7 @@ namespace setup
         out::LogOutput::get().writeSetup("Manostat", true);
 
         ManostatSetup manostatSetup(settings, simulationBox);
-        manostatSetup.setup();
+        manostatSetup.setup(manostat);
     }
 
     /**
@@ -76,7 +78,7 @@ namespace setup
      * @note the base class manostat does not apply any pressure coupling to the
      * system and therefore it represents the none manostat.
      */
-    void ManostatSetup::setup()
+    void ManostatSetup::setup(std::unique_ptr<manostat::Manostat> &manostat)
     {
         using enum ManostatType;
 
@@ -99,6 +101,12 @@ namespace setup
         }
 
         validateIsotropyFixedAxisCombination();
+
+        manostat = manostat::ManostatFactory::createManostat(
+            _settings->manostatSettings,
+            _settings->generalSettings
+        );
+
         _writeSetupInfo();
     }
 

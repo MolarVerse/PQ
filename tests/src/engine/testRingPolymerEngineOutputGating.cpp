@@ -27,6 +27,7 @@
 #include <string>
 #include <vector>
 
+#include "engineOutput.hpp"
 #include "generalSettings.hpp"
 #include "logOutput.hpp"
 #include "outputFileSettings.hpp"
@@ -120,7 +121,7 @@ void TestRingPolymerEngineOutputGating::SetUp()
     _engine->addRingPolymerBead(molsys::SimulationBox());
     _engine->resizeRingPolymerBeadPhysicalData(2);
 
-    setup::setupOutputFiles(*_engine);
+    setup::setupOutputFiles(*_settings, *_engine);
 }
 
 void TestRingPolymerEngineOutputGating::TearDown()
@@ -128,19 +129,19 @@ void TestRingPolymerEngineOutputGating::TearDown()
 #ifdef WITH_MPI
     mpi::MPI::setRank(0);
 #endif
-    _engine->getTrajOutput().close();
-    _engine->getRstFileOutput().close();
-    _engine->getRingPolymerRstFileOutput().close();
-    _engine->getRingPolymerXyzOutput().close();
-    _engine->getRingPolymerVelOutput().close();
-    _engine->getRingPolymerForceOutput().close();
-    _engine->getRingPolymerChargeOutput().close();
-    _engine->getEnergyOutput().close();
-    _engine->getInstantEnergyOutput().close();
-    _engine->getMomentumOutput().close();
-    _engine->getRingPolymerEnergyOutput().close();
-    _engine->getTimingsOutput().close();
-    _engine->getInfoOutput().close();
+    _engine->get_engineOutput()->getTrajOutput().close();
+    _engine->get_engineOutput()->getRstFileOutput().close();
+    _engine->get_engineOutput()->getRingPolymerRstFileOutput().close();
+    _engine->get_engineOutput()->getRingPolymerXyzOutput().close();
+    _engine->get_engineOutput()->getRingPolymerVelOutput().close();
+    _engine->get_engineOutput()->getRingPolymerForceOutput().close();
+    _engine->get_engineOutput()->getRingPolymerChargeOutput().close();
+    _engine->get_engineOutput()->getEnergyOutput().close();
+    _engine->get_engineOutput()->getInstantEnergyOutput().close();
+    _engine->get_engineOutput()->getMomentumOutput().close();
+    _engine->get_engineOutput()->getRingPolymerEnergyOutput().close();
+    _engine->get_engineOutput()->getTimingsOutput().close();
+    _engine->get_engineOutput()->getInfoOutput().close();
 
     out::LogOutput::get().close();
 

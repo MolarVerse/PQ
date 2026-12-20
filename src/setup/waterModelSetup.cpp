@@ -32,14 +32,16 @@
 
 #include "SPCIntraWater.hpp"
 #include "bondConstraint.hpp"
-#include "engine.hpp"
+#include "constraints.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
+#include "forceFieldClass.hpp"
 #include "generalSettings.hpp"
 #include "interWater.hpp"
 #include "interWaterParameters.hpp"
 #include "logOutput.hpp"
 #include "mTRIntraWater.hpp"
+#include "settings.hpp"
 #include "units/units.hpp"
 #include "waterModelSettings.hpp"
 

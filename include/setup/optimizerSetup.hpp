@@ -25,15 +25,6 @@
 
 #include <mstd/types.hpp>
 
-#include "learningRateStrategy.hpp"
-#include "optimizer.hpp"
-
-namespace engine
-{
-    class Engine;      // forward declaration
-    class OptEngine;   // forward declaration
-}   // namespace engine
-
 struct Settings;   // forward declaration
 
 namespace molsys
@@ -41,10 +32,19 @@ namespace molsys
     class SimulationBox;   // forward declaration
 }   // namespace molsys
 
+namespace opt
+{
+    class Optimizer;              // forward declaration
+    class LearningRateStrategy;   // forward declaration
+    class Evaluator;              // forward declaration
+}   // namespace opt
+
 namespace setup
 {
     void setupOptimizer(
-        engine::Engine &,
+        std::unique_ptr<opt::LearningRateStrategy> &,
+        std::unique_ptr<opt::Evaluator> &,
+        std::unique_ptr<opt::Optimizer> &,
         const Settings &,
         const molsys::SimulationBox &
     );
@@ -58,30 +58,34 @@ namespace setup
     class OptimizerSetup
     {
        private:
-        engine::OptEngine                    &_optEngine;
         mstd::ConstRef<Settings>              _settings;
         mstd::ConstRef<molsys::SimulationBox> _simulationBox;
 
        public:
         explicit OptimizerSetup(
-            engine::OptEngine           &optEngine,
             const Settings              &settings,
             const molsys::SimulationBox &simulationBox
         );
 
-        void setup();
-        void writeSetupInfo() const;
-
-        void setupConvergence(std::shared_ptr<opt::Optimizer> &) const;
-        void setupMinMaxLR(std::shared_ptr<opt::LearningRateStrategy> &) const;
-
-        [[nodiscard]]
-        std::shared_ptr<opt::Optimizer> setupEmptyOptimizer();
-        [[nodiscard]]
-        std::shared_ptr<opt::LearningRateStrategy> setupLearningRateStrategy(
+        void setup(
+            std::unique_ptr<opt::LearningRateStrategy> &learningRateStrategy,
+            std::unique_ptr<opt::Evaluator>            &evaluator,
+            std::unique_ptr<opt::Optimizer>            &optimizer
         ) const;
-        [[nodiscard]]
-        std::shared_ptr<opt::Evaluator> setupEvaluator();
+        void writeSetupInfo(
+            const std::unique_ptr<opt::Optimizer> &optimizer
+        ) const;
+
+        void setupConvergence(std::unique_ptr<opt::Optimizer> &) const;
+        void setupMinMaxLR(std::unique_ptr<opt::LearningRateStrategy> &) const;
+
+        void setupLearningRateStrategy(
+            std::unique_ptr<opt::LearningRateStrategy> &learningRateStrategy
+        ) const;
+        void setupEmptyOptimizer(
+            std::unique_ptr<opt::Optimizer> &optimizer
+        ) const;
+        void setupEvaluator(std::unique_ptr<opt::Evaluator> &evaluator) const;
     };
 
 }   // namespace setup

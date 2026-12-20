@@ -43,16 +43,6 @@ namespace opt
     }
 
     /**
-     * @brief make a clone of the learning rate strategy
-     *
-     * @return std::shared_ptr<LearningRateStrategy>
-     */
-    std::shared_ptr<LearningRateStrategy> ExpDecayLR::clone() const
-    {
-        return std::make_shared<ExpDecayLR>(*this);
-    }
-
-    /**
      * @brief Update the learning rate
      */
     void ExpDecayLR::updateLearningRate(size_t step, size_t nEpochs)

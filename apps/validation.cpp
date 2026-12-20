@@ -47,6 +47,7 @@
 #include "manostatSettings.hpp"
 #include "mathUtilities.hpp"
 #include "qmSettings.hpp"
+#include "settings.hpp"
 #include "thermostatSettings.hpp"
 #include "validationDetail.hpp"
 

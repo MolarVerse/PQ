@@ -67,6 +67,9 @@ inline void TestTopologyReader::SetUp()
     molecule2.addAtom(std::make_shared<molsys::Atom>(atom2_2));
 
     _forceField = std::make_unique<ff::ForceField>(_settings.hybridSettings);
+    _constraints =
+        std::make_unique<constraints::Constraints>(_settings.constraintSettings
+        );
 
     _simulationBox.addMolecule(molecule1);
     _simulationBox.addMolecule(molecule2);

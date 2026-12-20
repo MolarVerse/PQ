@@ -22,9 +22,10 @@
 
 #include "intraNonBondedSetup.hpp"
 
-#include "engine.hpp"
 #include "generalSettings.hpp"
+#include "intraNonBonded.hpp"
 #include "logOutput.hpp"
+#include "settings.hpp"
 
 namespace setup
 {

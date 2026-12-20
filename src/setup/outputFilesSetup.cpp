@@ -24,12 +24,13 @@
 
 #include <string>
 
-#include "engine.hpp"
+#include "engineOutput.hpp"
 #include "generalSettings.hpp"
 #include "infoOutput.hpp"
 #include "logOutput.hpp"
 #include "mdEngine.hpp"
 #include "outputFileSettings.hpp"
+#include "settings.hpp"
 #include "timingsSettings.hpp"
 
 namespace setup
@@ -39,9 +40,9 @@ namespace setup
      * @brief wrapper function to setup output files
      *
      */
-    void setupOutputFiles(engine::Engine &engine)
+    void setupOutputFiles(const Settings &settings, engine::Engine &engine)
     {
-        OutputFilesSetup outputFilesSetup(engine);
+        OutputFilesSetup outputFilesSetup(settings, engine);
         outputFilesSetup.setup();
 
         out::LogOutput::get().writeSetup("Output Files", true);
@@ -52,7 +53,11 @@ namespace setup
      *
      * @param engine
      */
-    OutputFilesSetup::OutputFilesSetup(engine::Engine &engine) : _engine(engine)
+    OutputFilesSetup::OutputFilesSetup(
+        const Settings &settings,
+        engine::Engine &engine
+    )
+        : _settings(settings), _engine(engine)
     {
     }
 
@@ -62,18 +67,21 @@ namespace setup
      */
     void OutputFilesSetup::setup()
     {
-        const auto &outputFileSettings = _engine.getSettings().outputFiles;
+        const auto &outputFileSettings = _settings->outputFiles;
 
-        if (isMDJobType(_engine.getSettings().generalSettings.get_jobType()))
+        if (isMDJobType(_settings->generalSettings.get_jobType()))
         {
             auto &mdEngine = dynamic_cast<engine::MDEngine &>(_engine);
 
             if (outputFileSettings.get_includeOutputMetadata())
             {
-                const auto timeStep =
-                    _engine.getSettings().timings.get_timeStep();
-                _engine.getEnergyOutput().writeHeader(timeStep);
-                mdEngine.getInstantEnergyOutput().writeHeader(timeStep);
+                const auto timeStep = _settings->timings.get_timeStep();
+                _engine.get_engineOutput()->getEnergyOutput().writeHeader(
+                    timeStep
+                );
+                mdEngine.get_engineOutput()
+                    ->getInstantEnergyOutput()
+                    .writeHeader(timeStep);
             }
         }
     }

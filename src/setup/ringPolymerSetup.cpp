@@ -32,6 +32,7 @@
 #include "ringPolymerEngine.hpp"
 #include "ringPolymerRestartFileReader.hpp"
 #include "ringPolymerSettings.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 
 #ifdef WITH_MPI
@@ -148,7 +149,10 @@ namespace setup
 
             log.writeRead(msg, file, true);
 
-            input::ringPolymer::readRingPolymerRestartFile(_engine);
+            input::ringPolymer::readRingPolymerRestartFile(
+                _settings,
+                _engine.getRingPolymerBeads()
+            );
         }
         else
         {

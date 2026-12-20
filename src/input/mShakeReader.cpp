@@ -25,11 +25,12 @@
 #include <format>
 #include <utility>
 
-#include "engine.hpp"
+#include "constraints.hpp"
 #include "exceptions.hpp"
 #include "fileSettings.hpp"
 #include "mShakeReference.hpp"
 #include "moleculeType.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "stringUtilities.hpp"
 #include "units/units.hpp"
@@ -40,7 +41,6 @@ namespace input::mShake
     /**
      * @brief Wrapper to construct MShakeReader and read mShake file
      *
-     * @param engine
      * @param simulationBox - the simulation box to which the mShake constraints
      * will be applied
      *

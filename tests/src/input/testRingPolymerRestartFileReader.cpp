@@ -122,9 +122,9 @@ TEST_F(TestRingPolymerRestartFileReader, readsPositionsVelocitiesAndForces)
 
     input::ringPolymer::RingPolymerRestartFileReader reader(
         FILE_NAME,
-        *_engine
+        *_settings
     );
-    ASSERT_NO_THROW(reader.read(2));
+    ASSERT_NO_THROW(reader.read(_engine->getRingPolymerBeads()));
 
     const auto &beads = _engine->getRingPolymerBeads();
 
@@ -169,10 +169,10 @@ TEST_F(TestRingPolymerRestartFileReader, skipsCommentsAndEmptyLinesAndAccepts21)
 
     input::ringPolymer::RingPolymerRestartFileReader reader(
         FILE_NAME,
-        *_engine
+        *_settings
     );
 
-    EXPECT_NO_THROW(reader.read(2));
+    EXPECT_NO_THROW(reader.read(_engine->getRingPolymerBeads()));
     EXPECT_EQ(
         _engine->getRingPolymerBeads()[0]
             .getAtoms()[1]
@@ -195,11 +195,11 @@ TEST_F(TestRingPolymerRestartFileReader, tooFewLinesThrow)
 
     input::ringPolymer::RingPolymerRestartFileReader reader(
         FILE_NAME,
-        *_engine
+        *_settings
     );
 
     ASSERT_THROW_MSG(
-        reader.read(2),
+        reader.read(_engine->getRingPolymerBeads()),
         exc::RingPolymerRestartFileException,
         "Error reading ring polymer restart file"
     );
@@ -217,11 +217,11 @@ TEST_F(TestRingPolymerRestartFileReader, wrongNumberOfElementsThrows)
 
     input::ringPolymer::RingPolymerRestartFileReader reader(
         FILE_NAME,
-        *_engine
+        *_settings
     );
 
     ASSERT_THROW_MSG(
-        reader.read(2),
+        reader.read(_engine->getRingPolymerBeads()),
         exc::RingPolymerRestartFileException,
         "Error in line 2: Atom section must have 12 or 21 elements"
     );
@@ -240,7 +240,12 @@ TEST_F(TestRingPolymerRestartFileReader, wrapperUsesSettings)
         "O2 2 1  1 2 3  .1 .2 .3  4 5 6\n"
     );
 
-    ASSERT_NO_THROW(input::ringPolymer::readRingPolymerRestartFile(*_engine));
+    ASSERT_NO_THROW(
+        input::ringPolymer::readRingPolymerRestartFile(
+            *_settings,
+            _engine->getRingPolymerBeads()
+        )
+    );
     EXPECT_EQ(
         _engine->getRingPolymerBeads()[1].getAtoms()[0]->getPosition(),
         linalg::Vec3D(7, 8, 9) * angstrom
@@ -300,9 +305,9 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
 
     input::ringPolymer::RingPolymerRestartFileReader reader(
         FILE_NAME,
-        *_engine
+        *_settings
     );
-    ASSERT_NO_THROW(reader.read(2));
+    ASSERT_NO_THROW(reader.read(beads));
 
     size_t atomIndex = 0;
     for (const auto &bead : beads)

@@ -28,12 +28,12 @@
 #include <memory>
 #include <string>
 
-#include "engine.hpp"
 #include "fileSettings.hpp"
 #include "forceFieldClass.hpp"
 #include "forceFieldNonCoulomb.hpp"
 #include "molecule.hpp"
 #include "parameterFileReader.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 
 /**

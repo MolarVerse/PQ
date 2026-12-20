@@ -26,6 +26,7 @@
 #include <gtest/gtest.h>
 
 #include "mmmdEngine.hpp"
+#include "settings.hpp"
 
 /**
  * @class TestEngine

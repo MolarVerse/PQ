@@ -38,6 +38,7 @@
 #include "optimizerSettings.hpp"
 #include "potentialSettings.hpp"
 #include "qmSettings.hpp"
+#include "settings.hpp"
 #include "simulationBoxSettings.hpp"
 #include "thermostatSettings.hpp"
 #include "throwWithMessage.hpp"

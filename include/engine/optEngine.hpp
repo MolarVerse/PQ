@@ -29,9 +29,13 @@
 #include <vector>
 
 #include "engine.hpp"
-#include "evaluator.hpp"
-#include "learningRateStrategy.hpp"
-#include "optimizer.hpp"
+
+namespace opt
+{
+    class Optimizer;
+    class LearningRateStrategy;
+    class Evaluator;
+}   // namespace opt
 
 namespace engine
 {
@@ -44,15 +48,16 @@ namespace engine
     class OptEngine : public Engine
     {
        private:
-        std::shared_ptr<opt::Optimizer>            _optimizer;
-        std::shared_ptr<opt::LearningRateStrategy> _learningRateStrategy;
-        std::shared_ptr<opt::Evaluator>            _evaluator;
+        std::unique_ptr<opt::Optimizer>            _optimizer;
+        std::unique_ptr<opt::LearningRateStrategy> _learningRateStrategy;
+        std::unique_ptr<opt::Evaluator>            _evaluator;
 
         bool _converged  = false;
         bool _optStopped = false;
 
        public:
-        using Engine::Engine;
+        explicit OptEngine(const Settings &settings);
+        ~OptEngine() override;
 
         void run() override;
         void takeStep();
@@ -74,34 +79,15 @@ namespace engine
             size_t                          nEpochs,
             const std::vector<std::string> &errorMessages
         );
-        [[nodiscard]] static std::string notConvergedMessage(size_t nEpochs);
 
-        /***************************
-         * standard setter methods *
-         ***************************/
+        [[nodiscard]]
+        static std::string notConvergedMessage(size_t nEpochs);
 
-        void setOptimizer(const std::shared_ptr<opt::Optimizer> &optimizer);
+        void setOptimizer(std::unique_ptr<opt::Optimizer> optimizer);
         void setLearningRateStrategy(
-            const std::shared_ptr<opt::LearningRateStrategy>
-                &learningRateStrategy
+            std::unique_ptr<opt::LearningRateStrategy> learningRateStrategy
         );
-        void setEvaluator(const std::shared_ptr<opt::Evaluator> &evaluator);
-
-        /***************************
-         * standard getter methods *
-         ***************************/
-
-        [[nodiscard]] opt::Optimizer            &get_optimizer();
-        [[nodiscard]] opt::LearningRateStrategy &getLearningRate();
-        [[nodiscard]] opt::Evaluator            &getEvaluator();
-        [[nodiscard]] opt::Convergence          &getConvergence();
-
-        [[nodiscard]] std::shared_ptr<opt::Optimizer> getSharedOptimizer();
-        [[nodiscard]] std::shared_ptr<opt::LearningRateStrategy> getSharedLearningRate(
-        );
-        [[nodiscard]] std::shared_ptr<opt::Evaluator> getSharedEvaluator();
-
-        [[nodiscard]] out::OptOutput &getOptOutput();
+        void setEvaluator(std::unique_ptr<opt::Evaluator> evaluator);
 
        private:
         void _evaluate();

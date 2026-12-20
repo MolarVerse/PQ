@@ -26,7 +26,6 @@
 #include <vector>
 
 #include "bondSection.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "testBeginEnd.hpp"
 #include "testTopologySection.hpp"

@@ -32,7 +32,6 @@
 #include "coulombReactionField.hpp"
 #include "coulombShiftedPotential.hpp"
 #include "coulombWolf.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "forceFieldNonCoulomb.hpp"
 #include "forceFieldSettings.hpp"
@@ -40,6 +39,7 @@
 #include "logOutput.hpp"
 #include "potential.hpp"
 #include "potentialSettings.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "units/unit_types.hpp"
 

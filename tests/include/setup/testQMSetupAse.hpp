@@ -28,6 +28,7 @@
 #include "qmSettings.hpp"
 #include "qmSetup.hpp"
 #include "qmmdEngine.hpp"
+#include "settings.hpp"
 
 /**
  * @class TestQMSetupAse

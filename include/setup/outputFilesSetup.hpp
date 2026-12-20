@@ -23,14 +23,17 @@
 #ifndef SETUP__OUTPUT_FILES_SETUP_HPP
 #define SETUP__OUTPUT_FILES_SETUP_HPP
 
+#include <mstd/types.hpp>
 namespace engine
 {
     class Engine;   // forward declaration
 }   // namespace engine
 
+struct Settings;   // forward declaration
+
 namespace setup
 {
-    void setupOutputFiles(engine::Engine &engine);
+    void setupOutputFiles(const Settings &settings, engine::Engine &engine);
 
     /**
      * @class OutputFilesSetup
@@ -41,10 +44,14 @@ namespace setup
     class OutputFilesSetup
     {
        private:
-        engine::Engine &_engine;
+        mstd::ConstRef<Settings> _settings;
+        engine::Engine          &_engine;
 
        public:
-        explicit OutputFilesSetup(engine::Engine &engine);
+        explicit OutputFilesSetup(
+            const Settings &settings,
+            engine::Engine &engine
+        );
 
         void setup();
     };

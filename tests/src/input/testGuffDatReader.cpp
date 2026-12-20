@@ -32,7 +32,6 @@
 
 #include "buckinghamPair.hpp"
 #include "defaults.hpp"
-#include "engine.hpp"
 #include "enums/potential.hpp"
 #include "exceptions.hpp"
 #include "forceFieldSettings.hpp"

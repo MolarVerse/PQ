@@ -24,6 +24,7 @@
 
 #include "generalSettings.hpp"
 #include "resetKineticsSetup.hpp"
+#include "settings.hpp"
 #include "testSetup.hpp"
 #include "timingsSettings.hpp"
 

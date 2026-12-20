@@ -31,8 +31,8 @@
 
 #include "constraints.hpp"
 #include "forceFieldClass.hpp"
-#include "mmmdEngine.hpp"
 #include "molecule.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 
 /**

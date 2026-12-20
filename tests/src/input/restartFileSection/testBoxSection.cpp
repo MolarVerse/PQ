@@ -27,7 +27,6 @@
 #include <vector>
 
 #include "box.hpp"
-#include "engine.hpp"
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "gmock/gmock.h"

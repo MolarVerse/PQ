@@ -394,38 +394,42 @@ TEST(TestHessianBuilder, analyticBuilderSymmetrizesEvaluatorHessian)
 TEST(TestHessianBuilder, makeHessianBuilderSelectsConcreteStrategies)
 {
     EXPECT_NE(
-        std::dynamic_pointer_cast<opt::CentralForceDifferenceHessianBuilder>(
+        dynamic_cast<opt::CentralForceDifferenceHessianBuilder *>(
             opt::makeHessianBuilder(
                 HessianBuilderType::CENTRAL,
                 1.0e-3 * angstrom
             )
+                .get()
         ),
         nullptr
     );
     EXPECT_NE(
-        std::dynamic_pointer_cast<opt::ForwardForceDifferenceHessianBuilder>(
+        dynamic_cast<opt::ForwardForceDifferenceHessianBuilder *>(
             opt::makeHessianBuilder(
                 HessianBuilderType::FORWARD,
                 1.0e-3 * angstrom
             )
+                .get()
         ),
         nullptr
     );
     EXPECT_NE(
-        std::dynamic_pointer_cast<opt::FivePointForceDifferenceHessianBuilder>(
+        dynamic_cast<opt::FivePointForceDifferenceHessianBuilder *>(
             opt::makeHessianBuilder(
                 HessianBuilderType::FIVE_POINT,
                 1.0e-3 * angstrom
             )
+                .get()
         ),
         nullptr
     );
     EXPECT_NE(
-        std::dynamic_pointer_cast<opt::AnalyticHessianBuilder>(
+        dynamic_cast<opt::AnalyticHessianBuilder *>(
             opt::makeHessianBuilder(
                 HessianBuilderType::ANALYTIC,
                 1.0e-3 * angstrom
             )
+                .get()
         ),
         nullptr
     );

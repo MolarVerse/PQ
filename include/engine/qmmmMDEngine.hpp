@@ -28,6 +28,11 @@
 
 class QMMMEnergiesTest;   // forward declaration for friend
 
+namespace molsys
+{
+    class Molecule;   // forward declaration
+}   // namespace molsys
+
 namespace engine
 {
     /**
@@ -40,8 +45,8 @@ namespace engine
     class QMMMMDEngine : public HybridMDEngine
     {
        private:
-        rng::RandomNumberGenerator _rng;
-        physicalData::PhysicalData _qmmmPhysicalData{};
+        rng::RandomNumberGenerator                  _rng;
+        std::unique_ptr<physicalData::PhysicalData> _qmmmPhysicalData;
 
        public:
         explicit QMMMMDEngine(const Settings &settings);
