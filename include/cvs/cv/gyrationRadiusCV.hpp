@@ -38,15 +38,27 @@ namespace molsys
 namespace cv
 {
     /**
+     * @struct GyrationRadiusResult
+     *
+     * @brief Holds the result of the radius of gyration calculation, including
+     * the center result and the calculated radius.
+     */
+    struct GyrationRadiusResult
+    {
+        molsys::CenterResult centerResult;
+        Distance             radius;
+    };
+
+    /**
      * @class GyrationRadiusCV
      *
      * @brief collective variable: radius of gyration of a group of atoms
      */
     class GyrationRadiusCV
-        : public CachedCollectiveVariable<Pos, molsys::CenterResult>
+        : public CachedCollectiveVariable<Pos, GyrationRadiusResult>
     {
        public:
-        using CachedCollectiveVariable<Pos, molsys::CenterResult>::
+        using CachedCollectiveVariable<Pos, GyrationRadiusResult>::
             CachedCollectiveVariable;
 
         [[nodiscard]]
@@ -66,12 +78,9 @@ namespace cv
 
        private:
         [[nodiscard]]
-        molsys::CenterResult _computeCache(
+        GyrationRadiusResult _computeCache(
             const molsys::SimulationBox &simulationBox
         ) const override;
-
-        [[nodiscard]]
-        const Pos3D &_getRefPosition() const;
     };
 
 }   // namespace cv
