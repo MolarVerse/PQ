@@ -79,6 +79,68 @@ namespace
         return box;
     }
 
+    // Atoms on a line (x axis) with the given masses, and perpendicular
+    // velocities: the inertia tensor of such a system is singular (no moment of
+    // inertia around the axis).
+    molsys::SimulationBox *makeLinearBox(
+        const std::vector<double> &masses,
+        const std::vector<double> &velocitiesY
+    )
+    {
+        auto *box       = new molsys::SimulationBox();
+        auto  molecule  = molsys::Molecule();
+        auto  totalMass = Mass::zero();
+
+        for (size_t index = 0; index < masses.size(); ++index)
+        {
+            auto atom = std::make_shared<molsys::Atom>();
+            atom->set_mass(masses[index] * g_per_mol);
+            atom->set_position(
+                linalg::Vec3D(static_cast<double>(index), 0.0, 0.0) * angstrom
+            );
+            atom->set_velocity(
+                linalg::Vec3D(0.0, velocitiesY[index], 0.0) * angstrom / s
+            );
+            molecule.add_atoms(atom);
+            box->add_atoms(atom);
+            totalMass += atom->get_mass();
+        }
+
+        box->add_molecules(molecule);
+        box->set_totalMass(totalMass);
+        box->calculateDegreesOfFreedom();
+
+        return box;
+    }
+
+    // Atoms with free positions and velocities, all of mass one.
+    molsys::SimulationBox *makeBoxOf(
+        const std::vector<linalg::Vec3D> &positions,
+        const std::vector<linalg::Vec3D> &velocities
+    )
+    {
+        auto *box       = new molsys::SimulationBox();
+        auto  molecule  = molsys::Molecule();
+        auto  totalMass = Mass::zero();
+
+        for (size_t index = 0; index < positions.size(); ++index)
+        {
+            auto atom = std::make_shared<molsys::Atom>();
+            atom->set_mass(1.0 * g_per_mol);
+            atom->set_position(positions[index] * angstrom);
+            atom->set_velocity(velocities[index] * angstrom / s);
+            molecule.add_atoms(atom);
+            box->add_atoms(atom);
+            totalMass += atom->get_mass();
+        }
+
+        box->add_molecules(molecule);
+        box->set_totalMass(totalMass);
+        box->calculateDegreesOfFreedom();
+
+        return box;
+    }
+
     // A frequency that never fires for the (small) steps used in the tests:
     // step % never != 0 for 0 < step < never.
     constexpr size_t never = 1'000'000U;
@@ -820,6 +882,202 @@ TEST(TestResetKinetics, resetAngularMomentumPreservesLinearMomentum)
         momentum.numerical_value_in(g_per_mol * angstrom / s),
         1e-12
     );
+
+    delete box;
+}
+
+/**********************************
+ *                                *
+ * calculateAngularMomentum       *
+ *                                *
+ *********************************/
+
+TEST(
+    TestResetKinetics,
+    angularMomentumOfARigidRotationIsMomentOfInertiaTimesOmega
+)
+{
+    // four unit masses on a circle of radius one in the xy plane, rotating
+    // with omega = 2 / s around z: L = 4 * 1 * 1^2 * 2 = 8 along z
+    const auto positions = std::vector<linalg::Vec3D>{
+        {1.0, 0.0, 0.0},
+        {0.0, 1.0, 0.0},
+        {-1.0, 0.0, 0.0},
+        {0.0, -1.0, 0.0}
+    };
+    const auto velocities = std::vector<linalg::Vec3D>{
+        {0.0, 2.0, 0.0},
+        {-2.0, 0.0, 0.0},
+        {0.0, -2.0, 0.0},
+        {2.0, 0.0, 0.0}
+    };
+
+    auto *box = makeBoxOf(positions, velocities);
+
+    EXPECT_VECTOR_NEAR(
+        angularMomentumOf(*box).numerical_value_in(
+            g_per_mol * angstrom * angstrom / s
+        ),
+        linalg::Vec3D(0.0, 0.0, 8.0),
+        1e-12
+    );
+
+    delete box;
+}
+
+TEST(TestResetKinetics, angularMomentumIsIndependentOfTheOrigin)
+{
+    // the same rotation, all atoms shifted and drifting with a common
+    // velocity: the angular momentum around the center of mass does not change
+    const auto shift = linalg::Vec3D(30.0, -20.0, 50.0);
+
+    auto positions = std::vector<linalg::Vec3D>{
+        {1.0, 0.0, 0.0},
+        {0.0, 1.0, 0.0},
+        {-1.0, 0.0, 0.0},
+        {0.0, -1.0, 0.0}
+    };
+    for (auto &position : positions)
+    {
+        position = position + shift;
+    }
+    const auto drift      = linalg::Vec3D(3.0, -1.0, 2.0);
+    auto       velocities = std::vector<linalg::Vec3D>{
+        {0.0, 2.0, 0.0},
+        {-2.0, 0.0, 0.0},
+        {0.0, -2.0, 0.0},
+        {2.0, 0.0, 0.0}
+    };
+    for (auto &velocity : velocities)
+    {
+        velocity = velocity + drift;
+    }
+
+    auto *box = makeBoxOf(positions, velocities);
+
+    EXPECT_VECTOR_NEAR(
+        angularMomentumOf(*box).numerical_value_in(
+            g_per_mol * angstrom * angstrom / s
+        ),
+        linalg::Vec3D(0.0, 0.0, 8.0),
+        1e-9
+    );
+
+    delete box;
+}
+
+TEST(TestResetKinetics, angularMomentumOfAPureTranslationIsZero)
+{
+    const auto positions = std::vector<linalg::Vec3D>{
+        {1.0, 0.0, 0.0},
+        {0.0, 3.0, 0.0},
+        {-2.0, 1.0, 4.0}
+    };
+    const auto velocities = std::vector<linalg::Vec3D>(3, {1.0, -2.0, 3.0});
+
+    auto *box = makeBoxOf(positions, velocities);
+
+    EXPECT_VECTOR_NEAR(
+        angularMomentumOf(*box).numerical_value_in(
+            g_per_mol * angstrom * angstrom / s
+        ),
+        linalg::Vec3D(0.0, 0.0, 0.0),
+        1e-12
+    );
+
+    delete box;
+}
+
+TEST(TestResetKinetics, resetAngularMomentumRemovesARigidRotationCompletely)
+{
+    const auto positions = std::vector<linalg::Vec3D>{
+        {1.0, 0.0, 0.0},
+        {0.0, 1.0, 0.0},
+        {-1.0, 0.0, 0.0},
+        {0.0, -1.0, 0.0}
+    };
+    const auto velocities = std::vector<linalg::Vec3D>{
+        {0.0, 2.0, 0.0},
+        {-2.0, 0.0, 0.0},
+        {0.0, -2.0, 0.0},
+        {2.0, 0.0, 0.0}
+    };
+
+    auto *box = makeBoxOf(positions, velocities);
+
+    kinetics::ResetKinetics::resetAngularMomentum(
+        *box,
+        angularMomentumOf(*box)
+    );
+
+    for (const auto &atom : box->get_atoms())
+    {
+        for (size_t i = 0; i < 3; ++i)
+        {
+            EXPECT_NEAR(
+                atom->get_velocity()[i].numerical_value_in(angstrom / s),
+                0.0,
+                1e-12
+            );
+        }
+    }
+
+    delete box;
+}
+
+TEST(TestResetKinetics, resetAngularMomentumOfALinearSystemRemovesTheRotation)
+{
+    auto *box = makeLinearBox({1.0, 2.0, 1.0}, {1.0, 0.0, -1.0});
+    box->calculateCenterOfMass();
+
+    const auto angularMomentum = angularMomentumOf(*box);
+    ASSERT_GT(norm(angularMomentum), 1e-3 * angularMomentum[0].unit);
+
+    kinetics::ResetKinetics::resetAngularMomentum(*box, angularMomentum);
+
+    for (const auto &atom : box->get_atoms())
+    {
+        for (size_t i = 0; i < 3; ++i)
+        {
+            EXPECT_FALSE(isnan(atom->get_velocity()[i]));
+            EXPECT_FALSE(isinf(atom->get_velocity()[i]));
+        }
+    }
+
+    EXPECT_VECTOR_NEAR(
+        angularMomentumOf(*box).numerical_value_in(
+            g_per_mol * angstrom * angstrom / s
+        ),
+        linalg::Vec3D(0.0, 0.0, 0.0),
+        1e-12
+    );
+
+    delete box;
+}
+
+TEST(TestResetKinetics, resetAngularMomentumOfASingleAtomLeavesItUnchanged)
+{
+    auto *box = makeLinearBox({3.0}, {2.0});
+    box->calculateCenterOfMass();
+
+    const auto before = velocitiesOf(*box);
+
+    kinetics::ResetKinetics::resetAngularMomentum(
+        *box,
+        angularMomentumOf(*box)
+    );
+
+    const auto after = velocitiesOf(*box);
+    for (size_t i = 0; i < 3; ++i)
+    {
+        EXPECT_FALSE(isnan(after[0][i]));
+        EXPECT_FALSE(isinf(after[0][i]));
+        EXPECT_NEAR(
+            after[0][i].numerical_value_in(angstrom / s),
+            before[0][i].numerical_value_in(angstrom / s),
+            1e-12
+        );
+    }
 
     delete box;
 }
