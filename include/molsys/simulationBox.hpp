@@ -230,13 +230,15 @@ namespace molsys
         CONST_GETTER(_externalToInternalGlobalVDWTypes);
         CONST_GETTER(_boxSetViaStartFile);
 
-        GETTER(_molecules);
         GETTER(_box);
         GETTER(_moleculeTypes);
 
         GETTER_INDEX_FROM_PTR(_atoms, GlobalAtomIndex);
         GETTER_INDEX(_molecules, MoleculeIndex);
         GETTER_INDEX(_moleculeTypes, MolTypeIndex);
+
+       private:
+        INTERNAL_GETTER(_molecules);
     };
 
 }   // namespace molsys

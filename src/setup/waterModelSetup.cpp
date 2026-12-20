@@ -173,8 +173,8 @@ namespace setup
     {
         std::unordered_set<const molsys::Molecule *> waterMolecules;
         for (const auto &waterMol :
-             _engine.get_simulationBox().getWaterTypeMolecules())
-            waterMolecules.insert(&waterMol);
+             _engine.get_simulationBox().getWaterTypeMolViews())
+            waterMolecules.insert(waterMol.get_molInfo());
 
         size_t bondIndex = 1;
 
@@ -293,11 +293,11 @@ namespace setup
             }
         };
 
-        const auto &waterMolecules =
-            _engine.get_simulationBox().getWaterTypeMolecules();
-
-        for (const auto &water : waterMolecules)
+        for (const auto &waterView :
+             _engine.get_simulationBox().getWaterTypeMolViews())
         {
+            const auto &water = *waterView.get_molInfo();
+
             checkCharge(water, MolecularAtomIndex{0}, state.oxygenCharge, "O");
             checkCharge(
                 water,
@@ -335,26 +335,27 @@ namespace setup
 
         auto &constraints = _engine.get_constraints();
 
-        for (auto &waterMol :
-             _engine.get_simulationBox().getWaterTypeMolecules())
+        for (auto waterView :
+             _engine.get_simulationBox().getWaterTypeMolViews())
         {
-            auto bondConstraintOH1 = constraints::BondConstraint(
-                &waterMol,
-                &waterMol,
+            auto *waterMol          = waterView.get_molInfo();
+            auto  bondConstraintOH1 = constraints::BondConstraint(
+                waterMol,
+                waterMol,
                 OIndex,
                 H1Index,
                 dOH
             );
             auto bondConstraintOH2 = constraints::BondConstraint(
-                &waterMol,
-                &waterMol,
+                waterMol,
+                waterMol,
                 OIndex,
                 H2Index,
                 dOH
             );
             auto bondConstraintHH = constraints::BondConstraint(
-                &waterMol,
-                &waterMol,
+                waterMol,
+                waterMol,
                 H1Index,
                 H2Index,
                 dHH

@@ -70,11 +70,11 @@ TEST_F(TestTopologySection, processShakeSection)
 
     EXPECT_EQ(
         bondConstraints[0].get_molecules()[0],
-        simBox.get_molecules().data()
+        &simBox.get_molecules(MoleculeIndex{0})
     );
     EXPECT_EQ(
         bondConstraints[0].get_molecules()[1],
-        &(simBox.get_molecules()[1])
+        &(simBox.get_molecules(MoleculeIndex{1}))
     );
     EXPECT_EQ(bondConstraints[0].get_atomIndices()[0], MolecularAtomIndex{0});
     EXPECT_EQ(bondConstraints[0].get_atomIndices()[1], MolecularAtomIndex{0});
@@ -82,11 +82,11 @@ TEST_F(TestTopologySection, processShakeSection)
 
     EXPECT_EQ(
         bondConstraints[1].get_molecules()[0],
-        &(simBox.get_molecules()[1])
+        &(simBox.get_molecules(MoleculeIndex{1}))
     );
     EXPECT_EQ(
         bondConstraints[1].get_molecules()[1],
-        &(simBox.get_molecules()[1])
+        &(simBox.get_molecules(MoleculeIndex{1}))
     );
     EXPECT_EQ(bondConstraints[1].get_atomIndices()[0], MolecularAtomIndex{0});
     EXPECT_EQ(bondConstraints[1].get_atomIndices()[1], MolecularAtomIndex{1});

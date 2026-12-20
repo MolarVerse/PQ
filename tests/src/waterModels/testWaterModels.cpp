@@ -541,8 +541,8 @@ namespace
 
     void resetForces(molsys::SimulationBox &simulationBox)
     {
-        for (auto &molecule : simulationBox.get_molecules())
-            molecule.setAtomForcesToZero();
+        for (auto molecule : simulationBox.getMolViews())
+            molecule.get_molInfo()->setAtomForcesToZero();
     }
 
 }   // namespace
@@ -1208,7 +1208,7 @@ namespace
     {
         auto forces = std::vector<Force3D>();
 
-        for (const auto &molecule : simulationBox.get_molecules())
+        for (const auto &molecule : simulationBox.getMolViews())
         {
             for (const auto &atom : molecule.get_atoms())
             {
@@ -1811,7 +1811,7 @@ TEST(SimulationBoxViews, ConstAndMutableWaterViewsFilterCorrectly)
     EXPECT_EQ(mutableInactive, 1);
 
     size_t mutableWater = 0;
-    for ([[maybe_unused]] auto &molecule : simBox.getWaterTypeMolecules())
+    for ([[maybe_unused]] auto molecule : simBox.getWaterTypeMolViews())
         ++mutableWater;
     EXPECT_EQ(mutableWater, 1);
 
@@ -1821,7 +1821,7 @@ TEST(SimulationBoxViews, ConstAndMutableWaterViewsFilterCorrectly)
     for ([[maybe_unused]] const auto &molecule : activeView) ++active;
     EXPECT_EQ(active, 2);
 
-    const auto waterView = constBox.getWaterTypeMolecules();
+    const auto waterView = constBox.getWaterTypeMolViews();
     size_t     water     = 0;
     for ([[maybe_unused]] const auto &molecule : waterView) ++water;
     EXPECT_EQ(water, 1);

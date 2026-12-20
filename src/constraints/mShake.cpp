@@ -198,22 +198,20 @@ namespace constraints
         const Time            &timeStep
     )
     {
-        auto &molecules = simulationBox.get_molecules();
-
         const auto timeStepValue = timeStep;
         const auto timeFactor    = 4.0 * timeStepValue * timeStepValue;
         const auto shakeFactor   = 2.0 * timeStepValue * timeStepValue;
 
-        for (auto &molecule : molecules)
+        for (auto molecule : simulationBox.getMolViews())
         {
-            const auto moltype = molecule.get_moltype();
+            const auto moltype = molecule.get_molInfo()->get_moltype();
 
             if (!isMShakeType(moltype))
                 continue;
 
             const auto mShakeIndex  = findMShakeReferenceIndex(moltype);
             const auto mShakeR2Refs = _mShakeRSquaredRefs[mShakeIndex];
-            const auto nAtoms       = molecule.getNumberOfAtoms();
+            const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
             const auto nBonds =
                 _mShakeMatrices->mShakeInvMatrices[mShakeIndex].rows();
             auto &atoms = molecule.get_atoms();
@@ -430,7 +428,9 @@ namespace constraints
             for (size_t i = 0; i < nAtoms; ++i)
                 atoms[i]->set_position(posUnconstrained[i]);
 
-            molecule.calculateCenterOfMass(*simulationBox.get_box());
+            molecule.get_molInfo()->calculateCenterOfMass(
+                *simulationBox.get_box()
+            );
         }
     }
 
@@ -442,11 +442,9 @@ namespace constraints
      */
     void MShake::applyMRattle(molsys::SimulationBox &simulationBox)
     {
-        auto &molecules = simulationBox.get_molecules();
-
-        for (auto &molecule : molecules)
+        for (auto molecule : simulationBox.getMolViews())
         {
-            const auto moltype = molecule.get_moltype();
+            const auto moltype = molecule.get_molInfo()->get_moltype();
 
             if (!isMShakeType(moltype))
                 continue;
@@ -455,7 +453,7 @@ namespace constraints
             const auto mShakeR2Refs = _mShakeRSquaredRefs[mShakeIndex];
             auto       mShakeInvMatrix =
                 _mShakeMatrices->mShakeInvMatrices[mShakeIndex];
-            const auto nAtoms = molecule.getNumberOfAtoms();
+            const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
             const auto nBonds = mShakeInvMatrix.rows();
 
             auto &atoms = molecule.get_atoms();
@@ -625,9 +623,9 @@ namespace constraints
     {
         size_t nMShakeMolecules = 0;
 
-        for (const auto &molecule : simulationBox.get_molecules())
+        for (const auto &molecule : simulationBox.getMolViews())
         {
-            const auto moltype = molecule.get_moltype();
+            const auto moltype = molecule.get_molInfo()->get_moltype();
 
             if (isMShakeType(moltype))
                 ++nMShakeMolecules;
@@ -649,9 +647,9 @@ namespace constraints
     {
         size_t nBondConstraints = 0;
 
-        for (const auto &molecule : simulationBox.get_molecules())
+        for (const auto &molecule : simulationBox.getMolViews())
         {
-            const auto moltype = molecule.get_moltype();
+            const auto moltype = molecule.get_molInfo()->get_moltype();
 
             if (isMShakeType(moltype))
             {

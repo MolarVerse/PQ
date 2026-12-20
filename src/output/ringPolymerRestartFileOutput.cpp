@@ -48,34 +48,34 @@ namespace out
 
         for (size_t i = 0; i < nBeads; ++i)
         {
-            for (const auto &molecule : beads[i].get_molecules())
+            for (const auto &molecule : beads[i].getMolViews())
             {
-                const size_t nAtoms = molecule.getNumberOfAtoms();
+                const size_t nAtoms =
+                    molecule.get_molInfo()->getNumberOfAtoms();
                 for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
-                    const auto atomName = molecule.getAtomName(j);
-                    const auto molType  = molecule.get_moltype();
+                    const auto atomName =
+                        molecule.get_molInfo()->getAtomName(j);
+                    const auto molType = molecule.get_molInfo()->get_moltype();
 
-                    const auto &pos =
-                        molecule.getAtomPosition(j).numerical_value_in(
-                            angstrom
-                        );
+                    const auto &pos = molecule.get_molInfo()
+                                          ->getAtomPosition(j)
+                                          .numerical_value_in(angstrom);
                     const auto x = pos[0];
                     const auto y = pos[1];
                     const auto z = pos[2];
 
-                    const auto vel =
-                        molecule.getAtomVelocity(j).numerical_value_in(
-                            angstrom / s
-                        );
+                    const auto vel = molecule.get_molInfo()
+                                         ->getAtomVelocity(j)
+                                         .numerical_value_in(angstrom / s);
                     const auto velX = vel[0];
                     const auto velY = vel[1];
                     const auto velZ = vel[2];
 
                     const auto force =
-                        molecule.getAtomForce(j).numerical_value_in(
-                            kcal_per_mol / angstrom
-                        );
+                        molecule.get_molInfo()
+                            ->getAtomForce(j)
+                            .numerical_value_in(kcal_per_mol / angstrom);
                     const auto forceX = force[0];
                     const auto forceY = force[1];
                     const auto forceZ = force[2];

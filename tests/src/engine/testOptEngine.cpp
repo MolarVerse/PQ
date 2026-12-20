@@ -109,7 +109,7 @@ namespace
             false
         );
 
-        auto *moleculePtr = simulationBox->get_molecules().data();
+        auto *moleculePtr = &simulationBox->get_molecules(MoleculeIndex{0});
         constraints.addBondConstraint(
             constraints::BondConstraint(
                 moleculePtr,

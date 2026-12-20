@@ -23,6 +23,7 @@
 #ifndef MOLSYS__SIMULATION_BOX_VIEW_HPP
 #define MOLSYS__SIMULATION_BOX_VIEW_HPP
 
+#include "molView.hpp"
 #include "molecule.hpp"
 #include "views.hpp"
 
@@ -44,6 +45,9 @@ namespace molsys
 
         [[nodiscard]] decltype(auto) getActiveAtomicNumbers() const;
 
+        [[nodiscard]] auto getMolViews();
+        [[nodiscard]] auto getMolViews() const;
+
         [[nodiscard]] auto getActiveMolecules();
         [[nodiscard]] auto getActiveMolecules() const;
 
@@ -56,8 +60,8 @@ namespace molsys
         [[nodiscard]] auto getInactiveMolecules();
         [[nodiscard]] auto getInactiveMolecules() const;
 
-        [[nodiscard]] auto getWaterTypeMolecules();
-        [[nodiscard]] auto getWaterTypeMolecules() const;
+        [[nodiscard]] auto getWaterTypeMolViews();
+        [[nodiscard]] auto getWaterTypeMolViews() const;
 
         [[nodiscard]] auto getAtomsNew();
         [[nodiscard]] auto getAtomsNew() const;
@@ -65,6 +69,9 @@ namespace molsys
        private:
         [[nodiscard]] auto& _getMolecules() const;
         [[nodiscard]] auto& _getMolecules();
+
+        [[nodiscard]] auto _getWaterTypeMolecules();
+        [[nodiscard]] auto _getWaterTypeMolecules() const;
     };
 
     /**
@@ -107,7 +114,7 @@ namespace molsys
     template <typename Derived>
     auto& SimulationBoxView<Derived>::_getMolecules() const
     {
-        return static_cast<const Derived&>(*this).get_molecules();
+        return static_cast<const Derived&>(*this)._get_molecules();
     }
 
     /**
@@ -118,7 +125,32 @@ namespace molsys
     template <typename Derived>
     auto& SimulationBoxView<Derived>::_getMolecules()
     {
-        return static_cast<Derived&>(*this).get_molecules();
+        return static_cast<Derived&>(*this)._get_molecules();
+    }
+
+    /**
+     * @brief Get all molecule views
+     *
+     * @return a view/iterator of all molecules
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getMolViews()
+    {
+        return _getMolecules() |
+               pqviews::transform([](auto& molPtr) { return MolView{molPtr}; });
+    }
+
+    /**
+     * @brief Get all molecule views (const version)
+     *
+     * @return a view/iterator of all molecules
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getMolViews() const
+    {
+        return _getMolecules() |
+               pqviews::transform([](const auto& molPtr)
+                                  { return ConstMolView{molPtr}; });
     }
 
     /**
@@ -330,7 +362,7 @@ namespace molsys
      * water type.
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getWaterTypeMolecules()
+    auto SimulationBoxView<Derived>::_getWaterTypeMolecules()
     {
         return _getMolecules() |
                pqviews::filter(
@@ -354,7 +386,7 @@ namespace molsys
      * water type.
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getWaterTypeMolecules() const
+    auto SimulationBoxView<Derived>::_getWaterTypeMolecules() const
     {
         return _getMolecules() |
                pqviews::filter(
@@ -366,6 +398,41 @@ namespace molsys
                               mol.get_isActive();
                    }
                );
+    }
+
+    /**
+     * @brief Get molecule views of the configured water type.
+     *
+     * @details Returns a filtered view over all molecules and keeps only the
+     * molecules whose moltype matches the water type configured on the derived
+     * simulation box view.
+     *
+     * @return A filtered view containing only molecule views of the configured
+     * water type.
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getWaterTypeMolViews() const
+    {
+        return _getWaterTypeMolecules() |
+               pqviews::transform([](const auto& mol)
+                                  { return ConstMolView{mol}; });
+    }
+
+    /**
+     * @brief Get constant molecule views of the configured water type.
+     *
+     * @details Returns a filtered view over all molecules and keeps only the
+     * molecules whose moltype matches the water type configured on the derived
+     * simulation box view.
+     *
+     * @return A filtered view containing only constant molecule views of the
+     * configured water type.
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getWaterTypeMolViews()
+    {
+        return _getWaterTypeMolecules() |
+               pqviews::transform([](auto& mol) { return MolView{mol}; });
     }
 
 }   // namespace molsys

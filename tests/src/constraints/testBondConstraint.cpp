@@ -76,7 +76,7 @@ TEST_F(TestBondConstraint, applyShake)
 
     EXPECT_FALSE(_bondConstraint->applyShake(*_box, 0.0, timestep));
 
-    const auto molecule = _box->get_molecules()[0];
+    const auto molecule = _box->get_molecules(MoleculeIndex{0});
     EXPECT_EQ(
         molecule.getAtomPosition(MolecularAtomIndex{0}),
         linalg::Vec3D(1.0, 1.0, 1.0) * angstrom + dPos
@@ -176,7 +176,7 @@ TEST_F(TestBondConstraint, applyRattle)
 
     EXPECT_FALSE(_bondConstraint->applyRattle(MassPerTime::zero()));
 
-    const auto molecule = _box->get_molecules()[0];
+    const auto molecule = _box->get_molecules(MoleculeIndex{0});
 
     const auto mass0 = molecule.getAtomMass(MolecularAtomIndex{0});
     const auto mass1 = molecule.getAtomMass(MolecularAtomIndex{1});

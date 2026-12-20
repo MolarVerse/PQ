@@ -77,9 +77,9 @@ namespace setup
         if (manostatSettings.isBerendsenBased() &&
             manostatSettings.get_virial() == VirialType::ATOMIC &&
             std::ranges::any_of(
-                _engine.get_simulationBox().get_molecules(),
+                _engine.get_simulationBox().getMolViews(),
                 [](const auto &molecule)
-                { return molecule.getNumberOfAtoms() > 1; }
+                { return molecule.get_molInfo()->getNumberOfAtoms() > 1; }
             ))
         {
             const std::string warning =

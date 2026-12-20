@@ -196,32 +196,32 @@ namespace configurator
         // Helper lambda to set zone and track changes
         auto setZone = [](auto& mol, auto newZone)
         {
-            if (mol.get_hybridZone() != newZone)
+            if (mol.get_molInfo()->get_hybridZone() != newZone)
             {
                 _molChangedZone = true;
-                mol.set_hybridZone(newZone);
+                mol.get_molInfo()->set_hybridZone(newZone);
             }
         };
 
-        for (auto& mol : simulationBox.get_molecules())
+        for (auto mol : simulationBox.getMolViews())
         {
-            mol.calculateCenterOfMass(*simulationBox.get_box());
+            mol.get_molInfo()->calculateCenterOfMass(*simulationBox.get_box());
 
-            if (mol.get_isForcedCore())
+            if (mol.get_molInfo()->get_isForcedCore())
             {
                 setZone(mol, molsys::HybridZone::CORE);
                 continue;
             }
 
-            if (mol.get_isForcedLayer())
+            if (mol.get_molInfo()->get_isForcedLayer())
             {
                 setZone(mol, molsys::HybridZone::LAYER);
                 continue;
             }
 
-            const auto com = norm(mol.get_centerOfMass());
+            const auto com = norm(mol.get_molInfo()->get_centerOfMass());
 
-            if (mol.get_isForcedOuter())
+            if (mol.get_molInfo()->get_isForcedOuter())
             {
                 if (com <= layerRadius + pointChargeThickness)
                     setZone(mol, molsys::HybridZone::POINT_CHARGE);
@@ -258,7 +258,8 @@ namespace configurator
         molsys::SimulationBox& simulationBox
     )
     {
-        for (auto& mol : simulationBox.get_molecules()) mol.activateMolecule();
+        for (auto mol : simulationBox.getMolViews())
+            mol.get_molInfo()->activateMolecule();
     }
 
     /**
@@ -277,13 +278,13 @@ namespace configurator
 
     )
     {
-        for (auto& mol : simulationBox.get_molecules())
+        for (auto mol : simulationBox.getMolViews())
         {
-            const auto zone = mol.get_hybridZone();
+            const auto zone = mol.get_molInfo()->get_hybridZone();
 
             if (zone == molsys::HybridZone::POINT_CHARGE ||
                 zone == molsys::HybridZone::OUTER)
-                mol.deactivateMolecule();
+                mol.get_molInfo()->deactivateMolecule();
         }
     }
 
@@ -346,12 +347,12 @@ namespace configurator
         molsys::SimulationBox& simulationBox
     )
     {
-        for (auto& mol : simulationBox.get_molecules())
+        for (auto mol : simulationBox.getMolViews())
         {
-            if (mol.get_isActive())
-                mol.deactivateMolecule();
+            if (mol.get_molInfo()->get_isActive())
+                mol.get_molInfo()->deactivateMolecule();
             else
-                mol.activateMolecule();
+                mol.get_molInfo()->activateMolecule();
         }
     }
 

@@ -96,14 +96,15 @@ TEST_F(TestSimulationBox, centerOfMassOfMolecules)
 {
     _simulationBox->calculateCenterOfMassMolecules();
 
-    auto molecules = _simulationBox->get_molecules();
+    const auto &molecule0 = _simulationBox->get_molecules(MoleculeIndex{0});
+    const auto &molecule1 = _simulationBox->get_molecules(MoleculeIndex{1});
 
     EXPECT_EQ(
-        molecules[0].get_centerOfMass(),
+        molecule0.get_centerOfMass(),
         linalg::Vec3D(1 / 3.0, 0.5, 0.0) * angstrom
     );
     EXPECT_EQ(
-        molecules[1].get_centerOfMass(),
+        molecule1.get_centerOfMass(),
         linalg::Vec3D(2 / 3.0, 0.0, 0.0) * angstrom
     );
 }
@@ -146,12 +147,12 @@ TEST_F(TestSimulationBox, findMoleculeByAtomIndex)
 {
     const auto &[molecule1, atomIndex1] =
         _simulationBox->findMoleculeByGlobalAtomIndex(GlobalAtomIndex{3});
-    EXPECT_EQ(molecule1, _simulationBox->get_molecules().data());
+    EXPECT_EQ(molecule1, &_simulationBox->get_molecules(MoleculeIndex{0}));
     EXPECT_EQ(atomIndex1, MolecularAtomIndex{2});
 
     const auto &[molecule2, atomIndex2] =
         _simulationBox->findMoleculeByGlobalAtomIndex(GlobalAtomIndex{4});
-    EXPECT_EQ(molecule2, &(_simulationBox->get_molecules()[1]));
+    EXPECT_EQ(molecule2, &(_simulationBox->get_molecules(MoleculeIndex{1})));
     EXPECT_EQ(atomIndex2, MolecularAtomIndex{0});
 
     EXPECT_THROW_MSG(
@@ -212,7 +213,7 @@ TEST(TestSimulationBoxAtomIndexLookup, sameResultAsTheWalk)
             << "atom " << index.toString();
     }
 
-    EXPECT_EQ(&box.get_molecules()[2], walk[2].first);
+    EXPECT_EQ(&box.get_molecules(MoleculeIndex{2}), walk[2].first);
     EXPECT_EQ(MolecularAtomIndex{0}, walk[2].second);
 }
 
@@ -324,7 +325,7 @@ TEST(TestSimulationBoxAtomIndexLookup, staleOrClearedTableIsIgnored)
 
     const auto [molecule, atom] =
         box.findMoleculeByGlobalAtomIndex(GlobalAtomIndex{4});
-    EXPECT_EQ(&box.get_molecules()[1], molecule);
+    EXPECT_EQ(&box.get_molecules(MoleculeIndex{1}), molecule);
     EXPECT_EQ(MolecularAtomIndex{1}, atom);
 
     box.buildAtomIndexLookup();
@@ -332,7 +333,7 @@ TEST(TestSimulationBoxAtomIndexLookup, staleOrClearedTableIsIgnored)
 
     const auto [molecule2, atom2] =
         box.findMoleculeByGlobalAtomIndex(GlobalAtomIndex{3});
-    EXPECT_EQ(&box.get_molecules()[1], molecule2);
+    EXPECT_EQ(&box.get_molecules(MoleculeIndex{1}), molecule2);
     EXPECT_EQ(MolecularAtomIndex{0}, atom2);
 }
 

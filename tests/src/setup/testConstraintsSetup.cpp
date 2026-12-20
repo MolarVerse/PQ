@@ -91,7 +91,9 @@ namespace
     )
     {
         auto &simBox   = engine.get_simulationBox();
-        auto &molecule = simBox.get_molecules().back();
+        auto &molecule = simBox.get_molecules(
+            MoleculeIndex{simBox.getNumberOfMolecules() - 1}
+        );
 
         const constraints::BondConstraint bondConstraint(
             &molecule,

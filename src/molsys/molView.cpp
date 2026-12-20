@@ -10,8 +10,10 @@ namespace molsys
      */
     template <bool Const>
     BasicMolView<Const>::BasicMolView(MolT& mol)
-        : _mol{mol}, _atoms{mol.getAtoms()}
+        : _molInfo{&mol}, _atoms{mol.get_atoms()}
     {
-        mol.getAtoms();
     }
+
+    template class BasicMolView<true>;
+    template class BasicMolView<false>;
 }   // namespace molsys

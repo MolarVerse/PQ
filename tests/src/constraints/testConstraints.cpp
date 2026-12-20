@@ -78,7 +78,7 @@ TEST_F(TestConstraints, applyShakeConverged)
 
     EXPECT_NO_THROW(constraints.applyShake(*_box, 2.0 * fs));
 
-    const auto molecule = _box->get_molecules()[0];
+    const auto molecule = _box->get_molecules(MoleculeIndex{0});
     EXPECT_THAT(
         molecule.getAtomPosition(MolecularAtomIndex{0})
             .numerical_value_in(angstrom),
@@ -127,7 +127,7 @@ TEST_F(TestConstraints, applyShakeToPositionsKeepsVelocities)
     constraints::Constraints constraints(settings);
 
     auto  simulationBox = _makeDimerBox();
-    auto *molecule      = simulationBox->get_molecules().data();
+    auto *molecule      = &simulationBox->get_molecules(MoleculeIndex{0});
     constraints.addBondConstraint(
         constraints::BondConstraint(
             molecule,
@@ -165,7 +165,7 @@ TEST_F(TestConstraints, projectForcesRemovesTheBondComponent)
     constraints::Constraints constraints(settings);
 
     auto  simulationBox = _makeDimerBox();
-    auto *molecule      = simulationBox->get_molecules().data();
+    auto *molecule      = &simulationBox->get_molecules(MoleculeIndex{0});
     constraints.addBondConstraint(
         constraints::BondConstraint(
             molecule,
@@ -260,7 +260,7 @@ TEST_F(TestConstraints, projectForcesWithMShakeKeepsTheMoleculeRigid)
     );
     simulationBox.add_molecules(molecule);
 
-    auto &atoms = simulationBox.get_molecules()[0].get_atoms();
+    auto &atoms = simulationBox.get_molecules(MoleculeIndex{0}).get_atoms();
     atoms[0]->set_force(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
     atoms[1]->set_force(Force3D::zero());
     atoms[2]->set_force(Force3D::zero());
@@ -315,7 +315,7 @@ TEST_F(TestConstraints, applyStaticDistanceConstraintsIgnoresTheTimeTerm)
     constraints::Constraints constraints(settings);
 
     auto  simulationBox = _makeDimerBox();
-    auto *molecule      = simulationBox->get_molecules().data();
+    auto *molecule      = &simulationBox->get_molecules(MoleculeIndex{0});
     constraints.addDistanceConstraint(
         constraints::DistanceConstraint(
             molecule,
@@ -329,7 +329,7 @@ TEST_F(TestConstraints, applyStaticDistanceConstraintsIgnoresTheTimeTerm)
         )
     );
 
-    auto &atoms = simulationBox->get_molecules()[0].get_atoms();
+    auto &atoms = simulationBox->get_molecules(MoleculeIndex{0}).get_atoms();
     for (const auto &atom : atoms)
     {
         atom->set_force(Force3D::zero());
@@ -365,7 +365,7 @@ TEST_F(TestConstraints, applyStaticDistanceConstraintsWhenInactiveDoesNothing)
     constraints::Constraints constraints(settings);
 
     auto  simulationBox = _makeDimerBox();
-    auto *molecule      = simulationBox->get_molecules().data();
+    auto *molecule      = &simulationBox->get_molecules(MoleculeIndex{0});
     constraints.addDistanceConstraint(
         constraints::DistanceConstraint(
             molecule,
@@ -401,7 +401,7 @@ TEST_F(TestConstraints, applyDistanceConstraintsUsesTheTimeSinceStart)
     constraints.setStartTime(1.0 * fs);
 
     auto  simulationBox = _makeDimerBox();
-    auto *molecule      = simulationBox->get_molecules().data();
+    auto *molecule      = &simulationBox->get_molecules(MoleculeIndex{0});
     constraints.addDistanceConstraint(
         constraints::DistanceConstraint(
             molecule,
@@ -445,7 +445,7 @@ TEST_F(TestConstraints, projectForcesWithoutShakeKeepsTheForces)
     constraints::Constraints constraints(settings);
 
     auto  simulationBox = _makeDimerBox();
-    auto &atoms         = simulationBox->get_molecules()[0].get_atoms();
+    auto &atoms = simulationBox->get_molecules(MoleculeIndex{0}).get_atoms();
     atoms[0]->set_force(linalg::Vec3D(4.0, 2.0, 0.0) * kcal_per_mol / angstrom);
 
     constraints.projectForces(*simulationBox);
@@ -604,7 +604,7 @@ TEST_F(TestConstraints, applyRattleConverged)
 
     EXPECT_NO_THROW(_constraints->applyRattle(*_box));
 
-    const auto molecule = _box->get_molecules()[0];
+    const auto molecule = _box->get_molecules(MoleculeIndex{0});
     EXPECT_THAT(
         molecule.getAtomVelocity(MolecularAtomIndex{0})
             .numerical_value_in(angstrom / s),
@@ -687,7 +687,7 @@ TEST_F(TestConstraints, calculateVirialAfterShakeInOneMolecule)
             .apply([](auto &config) { config.activateShakeByUser(); })
             .build();
     auto  simulationBox = _makeDimerBox();
-    auto &molecule      = simulationBox->get_molecules()[0];
+    auto &molecule      = simulationBox->get_molecules(MoleculeIndex{0});
 
     constraints::Constraints constraints(settings);
     constraints.addBondConstraint(
@@ -757,14 +757,13 @@ TEST_F(TestConstraints, calculateVirialAfterShakeBetweenMolecules)
             .with(&ConstraintSettings::set_shakeToleranceByUser, 1.0e-10)
             .apply([](auto &config) { config.activateShakeByUser(); })
             .build();
-    auto  simulationBox = _makeTwoMoleculeDimerBox();
-    auto &molecules     = simulationBox->get_molecules();
+    auto simulationBox = _makeTwoMoleculeDimerBox();
 
     constraints::Constraints constraints(settings);
     constraints.addBondConstraint(
         constraints::BondConstraint(
-            molecules.data(),
-            &molecules[1],
+            &simulationBox->get_molecules(MoleculeIndex{0}),
+            &simulationBox->get_molecules(MoleculeIndex{1}),
             MolecularAtomIndex{0},
             MolecularAtomIndex{0},
             1.0 * angstrom
@@ -773,17 +772,20 @@ TEST_F(TestConstraints, calculateVirialAfterShakeBetweenMolecules)
     constraints.calculateConstraintBondRefs(*simulationBox);
 
     const auto centerOfMassVector =
-        molecules[0].get_centerOfMass() - molecules[1].get_centerOfMass();
-    const auto velocityBefore =
-        molecules[0].getAtomVelocity(MolecularAtomIndex{0});
+        simulationBox->get_molecules(MoleculeIndex{0}).get_centerOfMass() -
+        simulationBox->get_molecules(MoleculeIndex{1}).get_centerOfMass();
+    const auto velocityBefore = simulationBox->get_molecules(MoleculeIndex{0})
+                                    .getAtomVelocity(MolecularAtomIndex{0});
     const auto timeStep = 2.0 * fs;
 
     constraints.applyShake(*simulationBox, timeStep);
     constraints.calculateConstraintBondRefs(*simulationBox);
 
-    const auto impulse =
-        molecules[0].getAtomMass(MolecularAtomIndex{0}) *
-        (molecules[0].getAtomVelocity(MolecularAtomIndex{0}) - velocityBefore);
+    const auto impulse = simulationBox->get_molecules(MoleculeIndex{0})
+                             .getAtomMass(MolecularAtomIndex{0}) *
+                         (simulationBox->get_molecules(MoleculeIndex{0})
+                              .getAtomVelocity(MolecularAtomIndex{0}) -
+                          velocityBefore);
     auto expected  = VirialPerMol::zero();
     expected      += tensorProduct(centerOfMassVector, impulse) / timeStep;
 
@@ -821,7 +823,7 @@ TEST_F(TestConstraints, calculateVirialStartsFromZeroEachStep)
             .apply([](auto &config) { config.activateShakeByUser(); })
             .build();
     auto  simulationBox = _makeDimerBox();
-    auto &molecule      = simulationBox->get_molecules()[0];
+    auto &molecule      = simulationBox->get_molecules(MoleculeIndex{0});
 
     constraints::Constraints constraints(settings);
     constraints.addBondConstraint(
@@ -872,7 +874,7 @@ TEST_F(TestConstraints, calculateVirialSumsShakeAndRattle)
             .apply([](auto &config) { config.activateShakeByUser(); })
             .build();
     auto  simulationBox = _makeDimerBox();
-    auto &molecule      = simulationBox->get_molecules()[0];
+    auto &molecule      = simulationBox->get_molecules(MoleculeIndex{0});
 
     constraints::Constraints constraints(settings);
     constraints.addBondConstraint(
@@ -1009,7 +1011,8 @@ TEST_F(TestConstraints, calculateVirialAfterMShake)
     );
     simulationBox.add_molecules(molecule);
     simulationBox.add_molecules(other);
-    for (const auto &atom : simulationBox.get_molecules()[0].get_atoms())
+    for (const auto &atom :
+         simulationBox.get_molecules(MoleculeIndex{0}).get_atoms())
         simulationBox.add_atoms(atom);
     simulationBox.add_atoms(lone);
 
@@ -1017,7 +1020,8 @@ TEST_F(TestConstraints, calculateVirialAfterMShake)
     constraints.applyShake(simulationBox, timeStep);
 
     auto expected = VirialPerMol::zero();
-    for (const auto &atom : simulationBox.get_molecules()[0].get_atoms())
+    for (const auto &atom :
+         simulationBox.get_molecules(MoleculeIndex{0}).get_atoms())
     {
         expected += tensorProduct(
                         atom->get_positionOld(),

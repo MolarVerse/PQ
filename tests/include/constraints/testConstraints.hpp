@@ -167,15 +167,15 @@ inline void TestConstraints::_addDefaultBondConstraints(
 ) const
 {
     auto bondConstraint1 = constraints::BondConstraint(
-        _box->get_molecules().data(),
-        _box->get_molecules().data(),
+        &_box->get_molecules(MoleculeIndex{0}),
+        &_box->get_molecules(MoleculeIndex{0}),
         MolecularAtomIndex{0},
         MolecularAtomIndex{1},
         1.2 * angstrom
     );
     auto bondConstraint2 = constraints::BondConstraint(
-        _box->get_molecules().data(),
-        &(_box->get_molecules()[1]),
+        &_box->get_molecules(MoleculeIndex{0}),
+        &(_box->get_molecules(MoleculeIndex{1})),
         MolecularAtomIndex{2},
         MolecularAtomIndex{1},
         1.3 * angstrom
@@ -246,9 +246,10 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::
     };
     simulationBox->setBox(orthoBox, false);
 
-    for (auto &molecule : simulationBox->get_molecules())
+    for (auto molecule : simulationBox->getMolViews())
     {
-        molecule.calculateCenterOfMass(*simulationBox->get_box());
+        molecule.get_molInfo()->calculateCenterOfMass(*simulationBox->get_box()
+        );
     }
 
     return simulationBox;
@@ -294,7 +295,7 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::
         false
     );
 
-    auto *moleculePtr = simulationBox->get_molecules().data();
+    auto *moleculePtr = &simulationBox->get_molecules(MoleculeIndex{0});
 
     for (const auto &[first, second] :
          std::vector<std::pair<size_t, size_t>>{{0, 1}, {0, 2}, {1, 2}})

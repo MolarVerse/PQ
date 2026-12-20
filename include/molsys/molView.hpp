@@ -2,6 +2,7 @@
 #define MOLSYS__MOLVIEW_HPP
 
 #include <memory>
+#include <mstd/utils/members.hpp>
 #include <type_traits>
 
 #include "atom.hpp"
@@ -28,12 +29,17 @@ namespace molsys
         using MolT  = std::conditional_t<Const, const Molecule, Molecule>;
         using AtomT = std::conditional_t<Const, const Atom, Atom>;
 
-        MolT *_mol;
+        MolT *_molInfo;
         std::span<const std::shared_ptr<Atom>>
             _atoms;   // gets changed to AtomT
 
        public:
         explicit BasicMolView(MolT &mol);
+
+        GETTER(_molInfo);
+
+        GETTER(_atoms);
+        GETTER_INDEX_FROM_PTR(_atoms, MolecularAtomIndex);
     };
 
     using MolView      = BasicMolView<false>;

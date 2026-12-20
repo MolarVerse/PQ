@@ -50,8 +50,14 @@ TEST_F(TestTopologySection, processSectionBond)
     const auto& simBox = _engine->get_simulationBox();
 
     EXPECT_EQ(bonds.size(), 1);
-    EXPECT_EQ(bonds[0].get_molecules()[0], simBox.get_molecules().data());
-    EXPECT_EQ(bonds[0].get_molecules()[1], &(simBox.get_molecules()[1]));
+    EXPECT_EQ(
+        bonds[0].get_molecules()[0],
+        &simBox.get_molecules(MoleculeIndex{0})
+    );
+    EXPECT_EQ(
+        bonds[0].get_molecules()[1],
+        &(simBox.get_molecules(MoleculeIndex{1}))
+    );
     EXPECT_EQ(bonds[0].get_atomIndices()[0], MolecularAtomIndex{0});
     EXPECT_EQ(bonds[0].get_atomIndices()[1], MolecularAtomIndex{0});
     EXPECT_EQ(bonds[0].getType(), BondId{7});

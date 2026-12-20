@@ -417,14 +417,14 @@ namespace constraints
     {
         size_t index = 0;
 
-        for (const auto &molecule : simulationBox.get_molecules())
+        for (const auto &molecule : simulationBox.getMolViews())
         {
-            if (!_mShake->isMShakeType(molecule.get_moltype()))
+            if (!_mShake->isMShakeType(molecule.get_molInfo()->get_moltype()))
             {
                 continue;
             }
 
-            const auto &atoms  = molecule.get_atoms();
+            const auto &atoms  = molecule.get_molInfo()->get_atoms();
             const auto  origin = useOldPositions ? atoms[0]->get_positionOld()
                                                  : atoms[0]->get_position();
 
@@ -459,14 +459,14 @@ namespace constraints
     {
         std::vector<Vel3D> velocities;
 
-        for (const auto &molecule : simulationBox.get_molecules())
+        for (const auto &molecule : simulationBox.getMolViews())
         {
-            if (!_mShake->isMShakeType(molecule.get_moltype()))
+            if (!_mShake->isMShakeType(molecule.get_molInfo()->get_moltype()))
             {
                 continue;
             }
 
-            for (const auto &atom : molecule.get_atoms())
+            for (const auto &atom : molecule.get_molInfo()->get_atoms())
             {
                 velocities.push_back(atom->get_velocity());
             }

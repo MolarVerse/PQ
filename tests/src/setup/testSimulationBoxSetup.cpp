@@ -80,7 +80,8 @@ TEST_F(TestSetup, setAtomNames)
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.setAtomNames();
 
-    const auto molceule = _engine->get_simulationBox().get_molecules()[0];
+    const auto molceule =
+        _engine->get_simulationBox().get_molecules(MoleculeIndex{0});
     EXPECT_EQ(molceule.getAtomName(MolecularAtomIndex{0}), "Zn");
     EXPECT_EQ(molceule.getAtomName(MolecularAtomIndex{1}), "H");
     EXPECT_EQ(molceule.getAtomName(MolecularAtomIndex{2}), "H");
@@ -118,7 +119,8 @@ TEST_F(TestSetup, setAtomTypes)
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.setAtomTypes();
 
-    auto molecule2 = _engine->get_simulationBox().get_molecules()[0];
+    auto molecule2 =
+        _engine->get_simulationBox().get_molecules(MoleculeIndex{0});
     EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{0}), AtomType{0});
     EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{1}), AtomType{1});
     EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{2}), AtomType{2});
@@ -166,7 +168,7 @@ TEST_F(TestSetup, setExternalVDWTypes)
     simulationBoxSetup.setExternalVDWTypes();
 
     const auto &moleculeResult =
-        _engine->get_simulationBox().get_molecules()[0];
+        _engine->get_simulationBox().get_molecules(MoleculeIndex{0});
 
     EXPECT_EQ(moleculeResult.getExternalGlobalVDWTypes()[0], ExtVdwType{0});
     EXPECT_EQ(moleculeResult.getExternalGlobalVDWTypes()[1], ExtVdwType{1});
@@ -203,7 +205,7 @@ TEST_F(TestSetup, setPartialCharges)
     simulationBoxSetup.setPartialCharges();
 
     const auto &moleculeResult =
-        _engine->get_simulationBox().get_molecules()[0];
+        _engine->get_simulationBox().get_molecules(MoleculeIndex{0});
 
     EXPECT_EQ(moleculeResult.getPartialCharges()[0], 0.0 * elementary_charge);
     EXPECT_EQ(moleculeResult.getPartialCharges()[1], 1.0 * elementary_charge);
@@ -223,12 +225,12 @@ TEST_F(TestSetup, testSetAtomMasses)
     molecule.add_atoms(atom2);
     molecule.add_atoms(atom3);
 
-    _engine->get_simulationBox().get_molecules().push_back(molecule);
+    _engine->get_simulationBox().add_molecules(molecule);
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.setAtomMasses();
 
     const auto &moleculeResult =
-        _engine->get_simulationBox().get_molecules()[0];
+        _engine->get_simulationBox().get_molecules(MoleculeIndex{0});
 
     EXPECT_DOUBLE_EQ(
         moleculeResult.getAtomMass(MolecularAtomIndex{0})
@@ -260,7 +262,7 @@ TEST_F(TestSetup, testSetAtomMassesThrowsError)
     molecule.add_atoms(atom2);
     molecule.add_atoms(atom3);
 
-    _engine->get_simulationBox().get_molecules().push_back(molecule);
+    _engine->get_simulationBox().add_molecules(molecule);
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     ASSERT_THROW_MSG(
         simulationBoxSetup.setAtomMasses(),
@@ -282,12 +284,12 @@ TEST_F(TestSetup, testSetAtomicNumbers)
     molecule.add_atoms(atom2);
     molecule.add_atoms(atom3);
 
-    _engine->get_simulationBox().get_molecules().push_back(molecule);
+    _engine->get_simulationBox().add_molecules(molecule);
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.setAtomicNumbers();
 
     const auto &moleculeResult =
-        _engine->get_simulationBox().get_molecules()[0];
+        _engine->get_simulationBox().get_molecules(MoleculeIndex{0});
 
     EXPECT_EQ(
         moleculeResult.getAtomicNumber(MolecularAtomIndex{0}),
@@ -316,7 +318,7 @@ TEST_F(TestSetup, testSetAtomicNumbersThrowsError)
     molecule.add_atoms(atom2);
     molecule.add_atoms(atom3);
 
-    _engine->get_simulationBox().get_molecules().push_back(molecule);
+    _engine->get_simulationBox().add_molecules(molecule);
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     ASSERT_THROW_MSG(
         simulationBoxSetup.setAtomicNumbers(),
@@ -346,14 +348,14 @@ TEST_F(TestSetup, testSetMolMass)
     molecule2.add_atoms(atom4);
     molecule2.add_atoms(atom5);
 
-    _engine->get_simulationBox().get_molecules().push_back(molecule1);
-    _engine->get_simulationBox().get_molecules().push_back(molecule2);
+    _engine->get_simulationBox().add_molecules(molecule1);
+    _engine->get_simulationBox().add_molecules(molecule2);
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.setAtomMasses();
 
     EXPECT_DOUBLE_EQ(
         _engine->get_simulationBox()
-            .get_molecules()[0]
+            .get_molecules(MoleculeIndex{0})
             .getMolMass()
             .numerical_value_in(g_per_mol),
         12.0107 + (1 * 1.00794) + 15.9994
@@ -379,7 +381,7 @@ TEST_F(TestSetup, testSetTotalCharge)
          -0.4 * elementary_charge}
     );
 
-    _engine->get_simulationBox().get_molecules().push_back(molecule);
+    _engine->get_simulationBox().add_molecules(molecule);
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.calculateTotalCharge();
 
@@ -565,8 +567,8 @@ TEST_F(TestSetup, testFullSetup)
         {0.1 * elementary_charge, 0.2 * elementary_charge}
     );
 
-    _engine->get_simulationBox().get_molecules().push_back(molecule1);
-    _engine->get_simulationBox().get_molecules().push_back(molecule2);
+    _engine->get_simulationBox().add_molecules(molecule1);
+    _engine->get_simulationBox().add_molecules(molecule2);
 
     auto moleculeType1 = molsys::MoleculeType(MolType{1});
     auto moleculeType2 = molsys::MoleculeType(MolType{2});

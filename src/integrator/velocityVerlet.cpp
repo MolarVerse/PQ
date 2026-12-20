@@ -52,13 +52,13 @@ namespace integrator
 
         const auto box = simulationBox.get_box();
 
-        auto calculateCOM = [&box](auto &molecule)
+        auto calculateCOM = [&box](auto molecule)
         {
-            molecule.calculateCenterOfMass(*box);
-            molecule.setAtomForcesToZero();
+            molecule.get_molInfo()->calculateCenterOfMass(*box);
+            molecule.get_molInfo()->setAtomForcesToZero();
         };
 
-        std::ranges::for_each(simulationBox.get_molecules(), calculateCOM);
+        std::ranges::for_each(simulationBox.getMolViews(), calculateCOM);
     }
 
     /**

@@ -211,32 +211,44 @@ TEST_F(TestAtomSection, testProcess)
 
     _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
 
-    EXPECT_EQ(_engine->get_simulationBox().get_molecules().size(), 3);
+    EXPECT_EQ(_engine->get_simulationBox().getNumberOfMolecules(), 3);
 
     EXPECT_EQ(
-        _engine->get_simulationBox().get_molecules()[0].get_moltype(),
+        _engine->get_simulationBox()
+            .get_molecules(MoleculeIndex{0})
+            .get_moltype(),
         MolType{1}
     );
     EXPECT_EQ(
-        _engine->get_simulationBox().get_molecules()[0].getNumberOfAtoms(),
+        _engine->get_simulationBox()
+            .get_molecules(MoleculeIndex{0})
+            .getNumberOfAtoms(),
         3
     );
 
     EXPECT_EQ(
-        _engine->get_simulationBox().get_molecules()[1].get_moltype(),
+        _engine->get_simulationBox()
+            .get_molecules(MoleculeIndex{1})
+            .get_moltype(),
         MolType{2}
     );
     EXPECT_EQ(
-        _engine->get_simulationBox().get_molecules()[1].getNumberOfAtoms(),
+        _engine->get_simulationBox()
+            .get_molecules(MoleculeIndex{1})
+            .getNumberOfAtoms(),
         4
     );
 
     EXPECT_EQ(
-        _engine->get_simulationBox().get_molecules()[2].get_moltype(),
+        _engine->get_simulationBox()
+            .get_molecules(MoleculeIndex{2})
+            .get_moltype(),
         MolType{1}
     );
     EXPECT_EQ(
-        _engine->get_simulationBox().get_molecules()[2].getNumberOfAtoms(),
+        _engine->get_simulationBox()
+            .get_molecules(MoleculeIndex{2})
+            .getNumberOfAtoms(),
         3
     );
 

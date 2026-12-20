@@ -128,9 +128,10 @@ namespace virial
         if (manostatSettings.get_virial() == VirialType::ATOMIC)
             return virial;
 
-        for (const auto &molecule : simulationBox.get_molecules())
+        for (const auto &molecule : simulationBox.getMolViews())
         {
-            const auto &centerOfMass = molecule.get_centerOfMass();
+            const auto &centerOfMass =
+                molecule.get_molInfo()->get_centerOfMass();
 
             for (const auto &atom : molecule.get_atoms())
             {

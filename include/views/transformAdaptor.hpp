@@ -45,10 +45,19 @@ namespace pqviews
     template <typename Range>
     auto TransformAdaptor<Func>::operator()(Range&& range) const
     {
-        return TransformView<std::decay_t<Range>, Func>{
-            std::forward<Range>(range),
-            func
-        };
+        if constexpr (std::is_lvalue_reference_v<Range>)
+        {
+            // For lvalue references, store a reference to avoid copying
+            return TransformView<Range, Func>{std::forward<Range>(range), func};
+        }
+        else
+        {
+            // For rvalue references, decay
+            return TransformView<std::decay_t<Range>, Func>{
+                std::forward<Range>(range),
+                func
+            };
+        }
     }
 
     /**

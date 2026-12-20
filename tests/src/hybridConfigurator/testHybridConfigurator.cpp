@@ -369,7 +369,7 @@ TEST(testHybridConfigurator, activateDeactivateMolecules)
 
     configurator::HybridConfigurator::activateMolecules(simBox);
 
-    const auto &nMol = simBox.get_molecules().size();
+    const auto &nMol = simBox.getNumberOfMolecules();
     for (size_t i = 0; i < nMol; ++i)
     {
         auto &molecule = simBox.get_molecules(MoleculeIndex{i});

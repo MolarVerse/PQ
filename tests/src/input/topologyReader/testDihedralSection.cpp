@@ -48,13 +48,25 @@ TEST_F(TestTopologySection, processSectionDihedral)
     TestBeginEndSectionUtils::processSection(dihedralSection, lineElements, 0);
 
     const auto &dihedrals = _engine->getForceField()->getDihedrals();
-    const auto &molecules = _engine->get_simulationBox().get_molecules();
+    const auto &simBox    = _engine->get_simulationBox();
 
     EXPECT_EQ(dihedrals.size(), 1);
-    EXPECT_EQ(dihedrals[0].get_molecules()[0], molecules.data());
-    EXPECT_EQ(dihedrals[0].get_molecules()[1], &(molecules[1]));
-    EXPECT_EQ(dihedrals[0].get_molecules()[2], &(molecules[1]));
-    EXPECT_EQ(dihedrals[0].get_molecules()[3], &(molecules[1]));
+    EXPECT_EQ(
+        dihedrals[0].get_molecules()[0],
+        &simBox.get_molecules(MoleculeIndex{0})
+    );
+    EXPECT_EQ(
+        dihedrals[0].get_molecules()[1],
+        &simBox.get_molecules(MoleculeIndex{1})
+    );
+    EXPECT_EQ(
+        dihedrals[0].get_molecules()[2],
+        &simBox.get_molecules(MoleculeIndex{1})
+    );
+    EXPECT_EQ(
+        dihedrals[0].get_molecules()[3],
+        &simBox.get_molecules(MoleculeIndex{1})
+    );
     EXPECT_EQ(dihedrals[0].get_atomIndices()[0], MolecularAtomIndex{0});
     EXPECT_EQ(dihedrals[0].get_atomIndices()[1], MolecularAtomIndex{0});
     EXPECT_EQ(dihedrals[0].get_atomIndices()[2], MolecularAtomIndex{1});

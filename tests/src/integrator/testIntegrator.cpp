@@ -22,8 +22,6 @@
 
 #include "testIntegrator.hpp"
 
-#include <vector>
-
 #include "units/units.hpp"
 
 namespace
@@ -116,7 +114,7 @@ TEST_F(TestIntegrator, firstStep)
 
     _integrator->firstStep(*_box, timeStep);
 
-    const auto molecule = _box->get_molecules()[0];
+    const auto molecule = _box->get_molecules(MoleculeIndex{0});
     EXPECT_EQ(
         molecule.getAtomVelocity(MolecularAtomIndex{0}),
         linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s
@@ -168,7 +166,7 @@ TEST_F(TestIntegrator, secondStep)
     const auto timeStep = 0.1 * fs;
     _integrator->secondStep(*_box, timeStep);
 
-    const auto molecule = _box->get_molecules()[0];
+    const auto molecule = _box->get_molecules(MoleculeIndex{0});
     EXPECT_EQ(
         molecule.getAtomVelocity(MolecularAtomIndex{0}),
         linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s

@@ -57,9 +57,12 @@ TEST_F(TestTopologySection, processSectionShake)
 
     EXPECT_EQ(
         molecules[0],
-        _engine->get_simulationBox().get_molecules().data()
+        &_engine->get_simulationBox().get_molecules(MoleculeIndex{0})
     );
-    EXPECT_EQ(molecules[1], &(_engine->get_simulationBox().get_molecules()[1]));
+    EXPECT_EQ(
+        molecules[1],
+        &(_engine->get_simulationBox().get_molecules(MoleculeIndex{1}))
+    );
     EXPECT_EQ(atomIndices[0], MolecularAtomIndex{0});
     EXPECT_EQ(atomIndices[1], MolecularAtomIndex{0});
     EXPECT_EQ(bondConstraint0.getTargetBondLength(), 1.0 * angstrom);

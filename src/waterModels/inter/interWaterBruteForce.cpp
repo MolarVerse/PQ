@@ -56,10 +56,10 @@ namespace waterModel
         auto totalNonCoulombEnergy = EnergyPerMol::zero();
 
         size_t idxI = 0;
-        for (auto &water1 : simulationBox.getWaterTypeMolecules())
+        for (auto water1 : simulationBox.getWaterTypeMolViews())
         {
             size_t idxJ = 0;
-            for (auto &water2 : simulationBox.getWaterTypeMolecules())
+            for (auto water2 : simulationBox.getWaterTypeMolViews())
             {
                 // avoid double counting and self interaction
                 if (idxJ >= idxI)
@@ -80,8 +80,8 @@ namespace waterModel
                         calculateSingleInteraction<
                             pot::MMChargeTag,
                             pot::MMChargeTag>(
-                            *atomA,
-                            *atomB,
+                            atomA,
+                            atomB,
                             coulPot,
                             rCutSquared,
                             box,

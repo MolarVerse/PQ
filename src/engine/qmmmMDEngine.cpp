@@ -547,13 +547,16 @@ namespace engine
         auto        &moleculeTypes   = simBox.get_moleculeTypes();
         EnergyPerMol referenceEnergy = EnergyPerMol::zero();
 
-        for (const auto &mol : simBox.get_molecules())
+        for (const auto &mol : simBox.getMolViews())
         {
-            if (!mol.get_isActive())
+            if (!mol.get_molInfo()->get_isActive())
                 continue;
 
             const auto isMoltype = [&mol](const auto &moleculeType)
-            { return moleculeType.get_moltype() == mol.get_moltype(); };
+            {
+                return moleculeType.get_moltype() ==
+                       mol.get_molInfo()->get_moltype();
+            };
 
             const auto moleculeType =
                 std::ranges::find_if(moleculeTypes, isMoltype);
@@ -580,10 +583,10 @@ namespace engine
     void QMMMMDEngine::_moltypeCheck()
     {
         size_t count = 0;
-        for (const auto &mol : get_simulationBox().get_molecules())
+        for (const auto &mol : get_simulationBox().getMolViews())
         {
-            if (mol.get_moltype() == MolType{0} &&
-                mol.get_hybridZone() != molsys::HybridZone::CORE)
+            if (mol.get_molInfo()->get_moltype() == MolType{0} &&
+                mol.get_molInfo()->get_hybridZone() != molsys::HybridZone::CORE)
             {
                 throw exc::HybridMDEngineException(
                     std::format(

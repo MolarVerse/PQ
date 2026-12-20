@@ -116,20 +116,21 @@ namespace setup
     {
         auto &simBox = _engine.get_simulationBox();
 
-        auto setAtomNamesOfMolecule = [&simBox](auto &molecule)
+        auto setAtomNamesOfMolecule = [&simBox](auto molecule)
         {
-            const auto &molType = molecule.get_moltype();
+            const auto &molType = molecule.get_molInfo()->get_moltype();
             if (molType == MolType{0})
                 return;
 
-            const auto moleculeType  = simBox.findMoleculeType(molType);
-            const auto numberOfAtoms = molecule.getNumberOfAtoms();
+            const auto moleculeType = simBox.findMoleculeType(molType);
+            const auto numberOfAtoms =
+                molecule.get_molInfo()->getNumberOfAtoms();
 
             for (MolecularAtomIndex i{0}; i.get() < numberOfAtoms; ++i)
-                molecule.get_atoms(i)->set_name(moleculeType.get_atomNames(i));
+                molecule.get_atoms(i).set_name(moleculeType.get_atomNames(i));
         };
 
-        std::ranges::for_each(simBox.get_molecules(), setAtomNamesOfMolecule);
+        std::ranges::for_each(simBox.getMolViews(), setAtomNamesOfMolecule);
 
         std::ranges::for_each(
             simBox.getAtomsNew(),
@@ -151,28 +152,27 @@ namespace setup
     {
         auto &simBox = _engine.get_simulationBox();
 
-        auto setAtomTypesOfMolecule = [&simBox](auto &molecule)
+        auto setAtomTypesOfMolecule = [&simBox](auto molecule)
         {
-            const auto &molType = molecule.get_moltype();
+            const auto &molType = molecule.get_molInfo()->get_moltype();
 
             if (molType == MolType{0})
                 return;
 
             auto       moleculeType = simBox.findMoleculeType(molType);
-            const auto nAtoms       = molecule.getNumberOfAtoms();
+            const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
 
             for (MolecularAtomIndex i{0}; i.get() < nAtoms; ++i)
             {
                 const auto externalAtomType =
                     moleculeType.get_externalAtomTypes(i);
-                molecule.get_atoms(i)->set_atomType(
-                    moleculeType.get_atomTypes(i)
+                molecule.get_atoms(i).set_atomType(moleculeType.get_atomTypes(i)
                 );
-                molecule.get_atoms(i)->set_externalAtomType(externalAtomType);
+                molecule.get_atoms(i).set_externalAtomType(externalAtomType);
             }
         };
 
-        std::ranges::for_each(simBox.get_molecules(), setAtomTypesOfMolecule);
+        std::ranges::for_each(simBox.getMolViews(), setAtomTypesOfMolecule);
     }
 
     /**
@@ -183,15 +183,15 @@ namespace setup
     {
         auto &simBox = _engine.get_simulationBox();
 
-        auto setExternalVDWTypesOfMolecule = [&simBox](auto &molecule)
+        auto setExternalVDWTypesOfMolecule = [&simBox](auto molecule)
         {
-            const auto &molType = molecule.get_moltype();
+            const auto &molType = molecule.get_molInfo()->get_moltype();
 
             if (molType == MolType{0})
                 return;
 
             auto       moleculeType = simBox.findMoleculeType(molType);
-            const auto nAtoms       = molecule.getNumberOfAtoms();
+            const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
 
             if (moleculeType.get_externalGlobalVDWTypes().size() != nAtoms)
             {
@@ -211,12 +211,12 @@ namespace setup
             {
                 const auto extVDWType =
                     moleculeType.get_externalGlobalVDWTypes()[i.get()];
-                molecule.get_atoms(i)->set_externalGlobalVDWType(extVDWType);
+                molecule.get_atoms(i).set_externalGlobalVDWType(extVDWType);
             }
         };
 
         std::ranges::for_each(
-            simBox.get_molecules(),
+            simBox.getMolViews(),
             setExternalVDWTypesOfMolecule
         );
     }
@@ -229,26 +229,26 @@ namespace setup
     {
         auto &simBox = _engine.get_simulationBox();
 
-        auto setPartialChargesOfMolecule = [&simBox](auto &molecule)
+        auto setPartialChargesOfMolecule = [&simBox](auto molecule)
         {
-            const auto &molType = molecule.get_moltype();
+            const auto &molType = molecule.get_molInfo()->get_moltype();
 
             if (molType == MolType{0})
                 return;
 
             auto        moleculeType = simBox.findMoleculeType(molType);
-            const auto &nAtoms       = molecule.getNumberOfAtoms();
+            const auto &nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
 
             for (MolecularAtomIndex i{0}; i.get() < nAtoms; ++i)
             {
                 const auto partialCharge =
                     moleculeType.get_partialCharges()[i.get()];
-                molecule.get_atoms(i)->set_partialCharge(partialCharge);
+                molecule.get_atoms(i).set_partialCharge(partialCharge);
             }
         };
 
         std::ranges::for_each(
-            simBox.get_molecules(),
+            simBox.getMolViews(),
             setPartialChargesOfMolecule
         );
     }
@@ -260,13 +260,15 @@ namespace setup
      */
     void SimulationBoxSetup::setAtomMasses()
     {
-        auto setAtomMasses = [](::molsys::Molecule &molecule)
+        auto setAtomMasses = [](auto molecule)
         {
             for (auto &atom : molecule.get_atoms()) atom->initMass();
         };
 
-        auto &molecules = _engine.get_simulationBox().get_molecules();
-        std::ranges::for_each(molecules, setAtomMasses);
+        std::ranges::for_each(
+            _engine.get_simulationBox().getMolViews(),
+            setAtomMasses
+        );
     }
 
     /**
@@ -276,13 +278,14 @@ namespace setup
      */
     void SimulationBoxSetup::setAtomicNumbers()
     {
-        auto setAtomicNumbers = [](::molsys::Molecule &molecule)
+        auto setAtomicNumbers = [](auto molecule)
         {
-            const auto nAtoms = molecule.getNumberOfAtoms();
+            const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
             for (MolecularAtomIndex i{0}; i.get() < nAtoms; ++i)
             {
-                const auto keyword =
-                    utilities::toLowerCopy(molecule.getAtomName(i));
+                const auto keyword = utilities::toLowerCopy(
+                    molecule.get_molInfo()->getAtomName(i)
+                );
 
                 if (!atomNumberMap.contains(keyword))
                 {
@@ -291,14 +294,15 @@ namespace setup
                     );
                 }
 
-                molecule.get_atoms(i)->set_atomicNumber(
-                    atomNumberMap.at(keyword)
+                molecule.get_atoms(i).set_atomicNumber(atomNumberMap.at(keyword)
                 );
             }
         };
 
-        auto &molecules = _engine.get_simulationBox().get_molecules();
-        std::ranges::for_each(molecules, setAtomicNumbers);
+        std::ranges::for_each(
+            _engine.get_simulationBox().getMolViews(),
+            setAtomicNumbers
+        );
     }
 
     /**
@@ -308,15 +312,17 @@ namespace setup
     {
         Charge totalCharge = Charge::zero();
 
-        auto calcMolCharge = [&totalCharge](const ::molsys::Molecule &mol)
+        auto calcMolCharge = [&totalCharge](auto mol)
         {
-            const auto &charges = mol.getPartialCharges();
+            const auto &charges = mol.get_molInfo()->getPartialCharges();
             totalCharge +=
                 std::accumulate(charges.begin(), charges.end(), Charge::zero());
         };
 
-        auto &molecules = _engine.get_simulationBox().get_molecules();
-        std::ranges::for_each(molecules, calcMolCharge);
+        std::ranges::for_each(
+            _engine.get_simulationBox().getMolViews(),
+            calcMolCharge
+        );
 
         _engine.get_simulationBox().set_totalCharge(totalCharge);
     }

@@ -150,8 +150,8 @@ TEST_F(TestVirial, intramolecularCorrection)
 
 TEST_F(TestVirial, calculateQMVirialWithNoQMAtomsIsZero)
 {
-    for (auto &molecule : _simBox->get_molecules())
-        molecule.deactivateMolecule();
+    for (auto molecule : _simBox->getMolViews())
+        molecule.get_molInfo()->deactivateMolecule();
 
     EXPECT_EQ(virial::calculateQMVirial(*_simBox), VirialPerMol::zero());
 }
