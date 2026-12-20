@@ -14,6 +14,11 @@ namespace molsys
     {
     }
 
+    template <bool Const>
+    void BasicMolView<Const>::calculateCenterOfMass(const Box& box)
+    {
+    }
+
     template class BasicMolView<true>;
     template class BasicMolView<false>;
 }   // namespace molsys

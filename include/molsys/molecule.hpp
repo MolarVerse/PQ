@@ -106,7 +106,6 @@ namespace molsys
         explicit Molecule(std::string_view name);
         explicit Molecule(MolType moltype);
 
-        void calculateCenterOfMass(const Box &);
         void reconstructAtomsAroundCenterOfMass(const Box &);
         void scale(const QuantityTensor3D &, const Box &);
         void scaleVelocity(const QuantityTensor3D &);

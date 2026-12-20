@@ -38,6 +38,8 @@ namespace molsys
 
         GETTER(_molInfo);
 
+        void calculateCenterOfMass(const Box &);
+
         [[nodiscard]]
         auto get_atoms() const
         {
