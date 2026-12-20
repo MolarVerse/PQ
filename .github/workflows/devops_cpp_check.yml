@@ -69,6 +69,35 @@ jobs:
           packages: clang-20 libclang-rt-20-dev g++-14 libhdf5-dev libzstd-dev
           version: 1.0
 
+      # The cache action reports success even when its apt install failed (a
+      # mirror 404 on a dependency of libhdf5-dev once made it save an empty
+      # cache entry, after which every run restored zero packages and CMake
+      # found no clang++-20, #1599). Check what was asked for, and install
+      # what is missing, as in .github/actions/setup-gcc.
+      - name: Verify packages
+        env:
+          PACKAGES: clang-20 libclang-rt-20-dev g++-14 libhdf5-dev libzstd-dev
+        run: |
+          missing() {
+            for package in $PACKAGES; do
+              dpkg -s "$package" > /dev/null 2>&1 || echo "$package"
+            done
+          }
+          missing_now="$(missing)"
+          [ -z "$missing_now" ] && exit 0
+          echo "::warning::not installed after the cached restore: $(echo $missing_now). Installing with apt."
+          for attempt in 1 2 3; do
+            sudo apt-get update || true
+            # shellcheck disable=SC2086
+            sudo apt-get install -y --fix-missing $missing_now && break
+            sleep $((attempt * 10))
+          done
+          missing_now="$(missing)"
+          if [ -n "$missing_now" ]; then
+            echo "::error::could not install: $(echo $missing_now)"
+            exit 1
+          fi
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
