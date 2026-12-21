@@ -32,6 +32,7 @@
 #include "generalSettings.hpp"
 #include "intraNonBondedMap.hpp"
 #include "molecule.hpp"
+#include "qmRunner.hpp"
 #include "ringPolymerRestartFileOutput.hpp"
 #include "ringPolymerRestartFileReader.hpp"
 #include "ringPolymerSettings.hpp"

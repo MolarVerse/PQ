@@ -24,16 +24,12 @@
 #define ENGINE__QM_CAPABLE_ENGINE_HPP
 
 #include <memory>
+#include <mstd/utils/members.hpp>
 
-#include "qmRunner.hpp"
-
-class QMSettings;
-class MaceSettings;
-class FennolSettings;
-class DftbSettings;
-class XtbSettings;
-class ExternalQMSettings;
-class GeneralSettings;
+namespace QM
+{
+    class QMRunner;
+}   // namespace QM
 
 namespace engine
 {
@@ -52,7 +48,8 @@ namespace engine
         std::unique_ptr<QM::QMRunner> _qmRunner;
 
        public:
-        virtual ~QMCapableEngine() = default;
+        QMCapableEngine();
+        virtual ~QMCapableEngine();
 
         void setQMRunner(std::unique_ptr<QM::QMRunner> qmRunner);
 

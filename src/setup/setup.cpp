@@ -49,6 +49,7 @@
 #include "intraWater.hpp"
 #include "learningRateStrategy.hpp"
 #include "logOutput.hpp"
+#include "manostat.hpp"
 #include "manostatSetup.hpp"
 #include "mdEngine.hpp"
 #include "moldescriptorReader.hpp"
@@ -60,6 +61,7 @@
 #include "parameterFileReader.hpp"
 #include "potentialSetup.hpp"
 #include "qmCapableEngine.hpp"
+#include "qmRunner.hpp"
 #include "qmSetup.hpp"
 #include "randomNumberGeneratorSetup.hpp"
 #include "resetKineticsSetup.hpp"
@@ -322,8 +324,15 @@ namespace setup
         engine.setIntraNonBonded(
             std::make_unique<intraNonBonded::IntraNonBonded>(intraNonBonded)
         );
-        engine.setInterWater(std::move(interWater));
-        engine.setIntraWater(std::move(intraWater));
+        // keep the engine's default water objects unless a water model is set
+        if (interWater != nullptr)
+        {
+            engine.setInterWater(std::move(interWater));
+        }
+        if (intraWater != nullptr)
+        {
+            engine.setIntraWater(std::move(intraWater));
+        }
         engine.setPhysicalData(
             std::make_unique<physicalData::PhysicalData>(physicalData)
         );

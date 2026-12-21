@@ -30,20 +30,27 @@
 #include <limits>
 #include <vector>
 
+#include "box.hpp"
 #include "celllist.hpp"
 #include "exceptions.hpp"
 #include "forceFieldClass.hpp"
 #include "generalSettings.hpp"
+#include "hybridConfigurator.hpp"
 #include "hybridSettings.hpp"
+#include "integrator.hpp"
 #include "interWater.hpp"
 #include "intraNonBonded.hpp"
 #include "intraNonBondedMap.hpp"
 #include "intraWater.hpp"
+#include "manostat.hpp"
 #include "mdEngine.hpp"
 #include "molecule.hpp"
 #include "physicalData.hpp"
+#include "qmRunner.hpp"
 #include "randomNumberGenerator.hpp"
+#include "resetKinetics.hpp"
 #include "settings.hpp"
+#include "thermostat.hpp"
 #include "units/units.hpp"
 #include "vector3d.hpp"
 #include "virial.hpp"
@@ -131,20 +138,24 @@ namespace engine
     {
     }
 
+    QMMMMDEngine::~QMMMMDEngine() = default;
+
     /**
      * @brief calculate QM/MM forces
      *
      */
     void QMMMMDEngine::calculateForces()
     {
-        _getHybridConfigurator().calculateInnerRegionCenter(*_get_simulationBox(
-        ));
-        _getHybridConfigurator().shiftAtomsToInnerRegionCenter(
+        _get_hybridConfigurator()->calculateInnerRegionCenter(
             *_get_simulationBox()
         );
-        _getHybridConfigurator().assignHybridZones(*_get_simulationBox());
+        _get_hybridConfigurator()->shiftAtomsToInnerRegionCenter(
+            *_get_simulationBox()
+        );
+        _get_hybridConfigurator()->assignHybridZones(*_get_simulationBox());
         _moltypeCheck();
-        _getHybridConfigurator().calculateSmoothingFactors(*_get_simulationBox()
+        _get_hybridConfigurator()->calculateSmoothingFactors(
+            *_get_simulationBox()
         );
         _get_cellList()->updateCellList(
             *_get_simulationBox(),
@@ -162,7 +173,7 @@ namespace engine
         _applySmoothing();
 
         _combineInnerOuterForces();
-        _getHybridConfigurator().shiftAtomsBackToInitialPositions(
+        _get_hybridConfigurator()->shiftAtomsBackToInitialPositions(
             *_get_simulationBox()
         );
     }

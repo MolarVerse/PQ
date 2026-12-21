@@ -26,11 +26,14 @@
 #include <limits>
 
 #include "exceptions.hpp"
+#include "qmRunner.hpp"
 #include "simulationBox.hpp"
 #include "units/units.hpp"
 
 namespace engine
 {
+    HybridMDEngine::~HybridMDEngine() = default;
+
     /**
      * @brief Combine inner (QM) and outer (MM) forces into final atomic forces
      *

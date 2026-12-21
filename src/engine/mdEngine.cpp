@@ -29,13 +29,17 @@
 #include "globalTimer.hpp"
 #include "hybridConfigurator.hpp"
 #include "interrupt.hpp"
+#include "kinetics.hpp"
 #include "logOutput.hpp"
+#include "manostat.hpp"
 #include "manostatFactory.hpp"
 #include "outputFileSettings.hpp"
 #include "physicalData.hpp"
+#include "resetKinetics.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "terminalProgressBar.hpp"
+#include "thermostat.hpp"
 #include "timingsSettings.hpp"
 #include "velocityVerlet.hpp"
 #include "virial.hpp"
@@ -57,8 +61,12 @@ namespace engine
           _resetKinetics(
               std::make_unique<kinetics::ResetKinetics>(settings.resetKinetics)
           ),
-          _kinetics(settings.kinetics),
-          _configurator(settings.hybridSettings),
+          _kinetics(std::make_unique<kinetics::Kinetics>(settings.kinetics)),
+          _hybridConfigurator(
+              std::make_unique<configurator::HybridConfigurator>(
+                  settings.hybridSettings
+              )
+          ),
           _integrator(std::make_unique<integrator::VelocityVerlet>()),
           _thermostat(std::make_unique<thermostat::Thermostat>()),
           _manostat(
@@ -66,6 +74,8 @@ namespace engine
           )
     {
     }
+
+    MDEngine::~MDEngine() = default;
 
     /**
      * @brief Run the simulation for numberOfSteps steps.
@@ -125,7 +135,7 @@ namespace engine
         _thermostat->applyThermostatHalfStep(
             simBox,
             *_get_physicalData(),
-            _kinetics.getCurrentTargetTemperature(),
+            _kinetics->getCurrentTargetTemperature(),
             timeStep
         );
 
@@ -174,7 +184,7 @@ namespace engine
 
         _thermostat->applyThermostatOnForces(
             simBox,
-            _kinetics.getCurrentTargetTemperature()
+            _kinetics->getCurrentTargetTemperature()
         );
 
         _integrator->secondStep(*_get_simulationBox(), timeStep);
@@ -184,14 +194,14 @@ namespace engine
         _thermostat->applyThermostat(
             simBox,
             physData,
-            _kinetics.getCurrentTargetTemperature(),
+            _kinetics->getCurrentTargetTemperature(),
             timeStep
         );
 
         physData.calculateKinetics(simBox);
 
         const auto &currentTargetTemperature =
-            _kinetics.getCurrentTargetTemperature();
+            _kinetics->getCurrentTargetTemperature();
 
         _manostat->applyManostat(
             simBox,
@@ -212,7 +222,7 @@ namespace engine
         _resetKinetics
             ->reset(getStep(), physData, simBox, currentTargetTemperature);
 
-        _kinetics.applyTemperatureRamping();
+        _kinetics->applyTemperatureRamping();
 
         if (isQMOnlyJobType(jobType))
         {
@@ -311,7 +321,7 @@ namespace engine
             if (isHybridJobType(jobType))
             {
                 get_engineOutput()->writeHybridCenterXyzFile(
-                    _configurator,
+                    *_hybridConfigurator,
                     effStep
                 );
             }
@@ -361,44 +371,6 @@ namespace engine
 
         physData.reset();
     }
-
-    /**
-     * @brief get the reference to the hybrid configurator
-     *
-     * @return configurator::HybridConfigurator&
-     */
-    configurator::HybridConfigurator &MDEngine::_getHybridConfigurator()
-    {
-        return _configurator;
-    }
-
-    /**
-     * @brief get the reference to the hybrid configurator (const)
-     *
-     * @return const configurator::HybridConfigurator&
-     */
-    const configurator::HybridConfigurator &MDEngine::_getHybridConfigurator(
-    ) const
-    {
-        return _configurator;
-    }
-
-    /**
-     * @brief get the reference to the kinetics (const)
-     *
-     * @return const kinetics::Kinetics&
-     */
-    const kinetics::Kinetics &MDEngine::_getKinetics() const
-    {
-        return _kinetics;
-    }
-
-    /**
-     * @brief get the reference to the kinetics
-     *
-     * @return kinetics::Kinetics&
-     */
-    kinetics::Kinetics &MDEngine::_getKinetics() { return _kinetics; }
 
     /**
      * @brief set the integrator for the MD engine

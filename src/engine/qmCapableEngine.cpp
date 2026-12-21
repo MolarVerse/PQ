@@ -22,8 +22,14 @@
 
 #include "qmCapableEngine.hpp"
 
+#include "qmRunner.hpp"
+
 namespace engine
 {
+
+    QMCapableEngine::QMCapableEngine() = default;
+
+    QMCapableEngine::~QMCapableEngine() = default;
 
     /**
      * @brief Set the QM runner

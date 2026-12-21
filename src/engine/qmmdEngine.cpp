@@ -22,10 +22,14 @@
 
 #include "qmmdEngine.hpp"
 
+#include "qmRunner.hpp"
 #include "settings.hpp"
 
 namespace engine
 {
+
+    QMMDEngine::~QMMDEngine() = default;
+
     /**
      * @brief calculate QM forces
      *

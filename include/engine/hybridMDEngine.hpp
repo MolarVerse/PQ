@@ -23,8 +23,15 @@
 #ifndef ENGINE__HYBRID_MD_ENGINE_HPP
 #define ENGINE__HYBRID_MD_ENGINE_HPP
 
+#include <unordered_set>
+
 #include "mdEngine.hpp"
 #include "qmCapableEngine.hpp"
+
+namespace molsys
+{
+    class Atom;
+}   // namespace molsys
 
 namespace engine
 {
@@ -41,7 +48,7 @@ namespace engine
        public:
         using MDEngine::MDEngine;
 
-        ~HybridMDEngine() override = default;
+        ~HybridMDEngine() override;
 
         void calculateForces() override = 0;
 

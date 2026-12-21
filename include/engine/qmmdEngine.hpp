@@ -40,7 +40,7 @@ namespace engine
        public:
         using MDEngine::MDEngine;
 
-        ~QMMDEngine() override = default;
+        ~QMMDEngine() override;
 
         void calculateForces() override;
     };

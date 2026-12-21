@@ -26,7 +26,10 @@
 
 #include "constraints.hpp"
 #include "integrator.hpp"
+#include "kinetics.hpp"
 #include "manostat.hpp"
+#include "qmRunner.hpp"
+#include "resetKinetics.hpp"
 #include "settings.hpp"
 #include "thermostat.hpp"
 
@@ -86,7 +89,7 @@ namespace engine
             {
                 _get_thermostat()->applyThermostatOnForces(
                     bead,
-                    _getKinetics().getCurrentTargetTemperature()
+                    _get_kinetics()->getCurrentTargetTemperature()
                 );
 
                 _get_integrator()->secondStep(bead, timeStep);
@@ -112,13 +115,13 @@ namespace engine
                 getStep(),
                 data,
                 bead,
-                _getKinetics().getCurrentTargetTemperature()
+                _get_kinetics()->getCurrentTargetTemperature()
             );
         }
 
         combineBeads();
 
-        _getKinetics().applyTemperatureRamping();
+        _get_kinetics()->applyTemperatureRamping();
     }
 
 /**
@@ -223,7 +226,7 @@ namespace engine
                 getThermostat().applyThermostatHalfStep(
                     bead,
                     data,
-                    _getKinetics().getCurrentTargetTemperature(),
+                    _get_kinetics()->getCurrentTargetTemperature(),
                     timeStep
                 );
             }
@@ -258,7 +261,7 @@ namespace engine
             _get_thermostat()->applyThermostatHalfStep(
                 bead,
                 data,
-                _getKinetics().getCurrentTargetTemperature(),
+                _get_kinetics()->getCurrentTargetTemperature(),
                 timeStep
             );
         }
@@ -286,7 +289,7 @@ namespace engine
                 getThermostat().applyThermostat(
                     bead,
                     data,
-                    _getKinetics().getCurrentTargetTemperature(),
+                    _get_kinetics()->getCurrentTargetTemperature(),
                     timeStep
                 );
             }
@@ -351,7 +354,7 @@ namespace engine
             _get_thermostat()->applyThermostat(
                 bead,
                 data,
-                _getKinetics().getCurrentTargetTemperature(),
+                _get_kinetics()->getCurrentTargetTemperature(),
                 timeStep
             );
         }
@@ -379,7 +382,7 @@ namespace engine
                 getManostat().applyManostat(
                     bead,
                     data,
-                    _getKinetics().getCurrentTargetTemperature(),
+                    _get_kinetics()->getCurrentTargetTemperature(),
                     timeStep,
                     _get_settings()->potentialSettings.get_coulombRadiusCutoff()
                 );
@@ -463,7 +466,7 @@ namespace engine
             _get_manostat()->applyManostat(
                 bead,
                 data,
-                _getKinetics().getCurrentTargetTemperature(),
+                _get_kinetics()->getCurrentTargetTemperature(),
                 timeStep,
                 _get_settings()->potentialSettings.get_coulombRadiusCutoff()
             );

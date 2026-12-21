@@ -23,15 +23,33 @@
 #ifndef ENGINE__MD_ENGINE_HPP
 #define ENGINE__MD_ENGINE_HPP
 
-#include "energyOutput.hpp"
 #include "engine.hpp"
-#include "hybridConfigurator.hpp"
-#include "integrator.hpp"
-#include "kinetics.hpp"
-#include "manostat.hpp"
-#include "outputFileSettings.hpp"
-#include "resetKinetics.hpp"
-#include "thermostat.hpp"
+
+namespace kinetics
+{
+    class Kinetics;
+    class ResetKinetics;
+}   // namespace kinetics
+
+namespace configurator
+{
+    class HybridConfigurator;
+}   // namespace configurator
+
+namespace integrator
+{
+    class Integrator;
+}   // namespace integrator
+
+namespace thermostat
+{
+    class Thermostat;
+}   // namespace thermostat
+
+namespace manostat
+{
+    class Manostat;
+}   // namespace manostat
 
 namespace engine
 {
@@ -43,9 +61,9 @@ namespace engine
     class MDEngine : public Engine
     {
        private:
-        std::unique_ptr<kinetics::ResetKinetics> _resetKinetics;
-        kinetics::Kinetics                       _kinetics;
-        configurator::HybridConfigurator         _configurator;
+        std::unique_ptr<kinetics::ResetKinetics>          _resetKinetics;
+        std::unique_ptr<kinetics::Kinetics>               _kinetics;
+        std::unique_ptr<configurator::HybridConfigurator> _hybridConfigurator;
 
         std::unique_ptr<integrator::Integrator> _integrator;
         std::unique_ptr<thermostat::Thermostat> _thermostat;
@@ -53,7 +71,7 @@ namespace engine
 
        public:
         explicit MDEngine(const Settings &settings);
-        ~MDEngine() override = default;
+        ~MDEngine() override;
 
         void run() override;
         void writeOutput(
@@ -83,19 +101,12 @@ namespace engine
          ***************************/
 
        protected:
-        [[nodiscard]]
-        configurator::HybridConfigurator &_getHybridConfigurator();
-        [[nodiscard]]
-        const configurator::HybridConfigurator &_getHybridConfigurator() const;
-        [[nodiscard]]
-        kinetics::Kinetics &_getKinetics();
-        [[nodiscard]]
-        const kinetics::Kinetics &_getKinetics() const;
-
         INTERNAL_GETTER(_integrator);
         INTERNAL_GETTER(_thermostat);
         INTERNAL_GETTER(_manostat);
         INTERNAL_GETTER(_resetKinetics);
+        INTERNAL_GETTER(_kinetics);
+        INTERNAL_GETTER(_hybridConfigurator);
     };
 }   // namespace engine
 

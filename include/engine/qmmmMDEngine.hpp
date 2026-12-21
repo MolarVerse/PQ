@@ -51,7 +51,7 @@ namespace engine
        public:
         explicit QMMMMDEngine(const Settings &settings);
 
-        ~QMMMMDEngine() override = default;
+        ~QMMMMDEngine() override;
 
         void calculateForces() override;
 

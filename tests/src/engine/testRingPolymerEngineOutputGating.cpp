@@ -32,6 +32,7 @@
 #include "logOutput.hpp"
 #include "outputFileSettings.hpp"
 #include "outputFilesSetup.hpp"
+#include "qmRunner.hpp"
 #include "ringPolymerqmmdEngine.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"

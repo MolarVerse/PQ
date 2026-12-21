@@ -29,6 +29,7 @@
 #include "engineOutput.hpp"
 #include "frame.hpp"
 #include "globalTimer.hpp"
+#include "kinetics.hpp"
 #include "outputFileSettings.hpp"
 #include "physicalData.hpp"
 #include "settings.hpp"
@@ -214,7 +215,7 @@ namespace engine
         const auto nBeads = _ringPolymerBeads.size();
         const auto nAtoms = _ringPolymerBeads[0].getNumberOfAtoms();
         const auto temp =
-            _getKinetics().getCurrentTargetTemperature().quantity_from_zero();
+            _get_kinetics()->getCurrentTargetTemperature().quantity_from_zero();
 
         // to silence narrowing conversion warning -- here not a problem
         const auto nBeads_ = static_cast<double>(nBeads);

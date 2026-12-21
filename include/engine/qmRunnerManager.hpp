@@ -25,7 +25,10 @@
 
 #include <memory>
 
-#include "qmRunner.hpp"
+namespace QM
+{
+    class QMRunner;
+}   // namespace QM
 
 class QMSettings;
 class MaceSettings;
