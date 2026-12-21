@@ -263,7 +263,7 @@ Output Frequency
 
     output_freq = {uint} -> 1
 
-The ``output_freq`` keyword sets the frequency (*i.e.* every n-th step) of how often the application should write into the :ref:`outputFiles`. For a complete dry run without any output files the output frequency can be set to ``0``.
+The ``output_freq`` keyword sets the frequency (*i.e.* every n-th step) of how often the application should write into the :ref:`outputFiles`. For a dry run the output frequency can be set to ``0``: then no trajectory (in any ``traj_format``), energy or restart files are created, only the log, timings and references files.
 
 .. centered:: *default value* = 1
 

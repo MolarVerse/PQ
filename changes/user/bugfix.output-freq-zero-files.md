@@ -1,0 +1,1 @@
+- Fix `output_freq = 0` creating an empty H5MD file or Zarr store: like the other trajectory formats, these are now created with the first frame (#1557).

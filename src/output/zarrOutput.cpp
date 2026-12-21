@@ -42,7 +42,8 @@
 namespace out
 {
     /**
-     * @brief create the store directory, its root group and the H5MD header
+     * @brief check that the store may be written; the store is created with
+     * the first frame, so a run without frames leaves no directory
      *
      * @details the chunks are zstd compressed if PQ was built with zstd
      *
@@ -83,17 +84,6 @@ namespace out
                     fileName
                 );
             }
-
-            std::filesystem::remove_all(_path);
-        }
-
-        zarr::writeGroup(_path, {});
-        for (const auto &group : h5md::fileGroups())
-        {
-            zarr::writeGroup(
-                _path / group.path,
-                zarr::jsonAttributes(group.attributes)
-            );
         }
     }
 
@@ -145,7 +135,8 @@ namespace out
     }
 
     /**
-     * @brief create the groups, arrays and elements of the first frame
+     * @brief replace an old store by the root group, the H5MD header and the
+     * groups, arrays and elements of the first frame
      *
      * @details datasets of names are attributes of their group, numbers
      * are arrays
@@ -156,6 +147,16 @@ namespace out
     {
         _nAtoms      = frame.atoms.size();
         _outputUnits = _unitSettings->getH5MDOutputUnits();
+
+        std::filesystem::remove_all(_path);
+        zarr::writeGroup(_path, {});
+        for (const auto &group : h5md::fileGroups())
+        {
+            zarr::writeGroup(
+                _path / group.path,
+                zarr::jsonAttributes(group.attributes)
+            );
+        }
 
         for (const auto &group : h5md::frameGroups(_outputUnits))
         {
