@@ -57,6 +57,9 @@ namespace QM
             const FileSettings & /*fileSettings*/,
             const HybridSettings & /*hybridSettings*/
         ) override;
+
+        [[nodiscard]] bool hasStress() const override;
+
         void buildAseAtoms(const molsys::SimulationBox &);
         void execute();
 

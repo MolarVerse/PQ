@@ -77,6 +77,8 @@ namespace QM
             const HybridSettings &
         ) = 0;
 
+        [[nodiscard]] bool hasStress() const override;
+
         /*******************************
          * standard getter and setters *
          *******************************/

@@ -80,6 +80,8 @@ namespace QM
             const HybridSettings &hybridSettings
         ) = 0;
 
+        [[nodiscard]] virtual bool hasStress() const = 0;
+
        protected:
         [[nodiscard]]
         molsys::Periodicity _getPeriodicity() const;
