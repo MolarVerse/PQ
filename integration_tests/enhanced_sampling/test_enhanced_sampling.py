@@ -251,12 +251,15 @@ def test_a_harmonic_bias_adds_its_energy_forces_and_virial(
 MASSES = {"O": 15.9994, "H": 1.00794}
 
 
-def _gyration_radius(atoms, mass_weighted):
-    """Radius of gyration with the minimum image relative to the first atom."""
+def _gyration_radius(atoms, mass_weighted, indices=None):
+    """Radius of gyration of the atoms with the 0-based indices (all atoms by
+    default); the first one is the reference of the minimum image."""
+    indices = list(range(len(atoms))) if indices is None else indices
     weights = [MASSES["OHH"[index % 3]] if mass_weighted else 1.0
-               for index in range(len(atoms))]
+               for index in indices]
     total = sum(weights)
-    relative = [_difference(position, atoms[0]) for position in atoms]
+    relative = [_difference(atoms[index], atoms[indices[0]])
+                for index in indices]
     center = [sum(weight * vector[axis]
                   for weight, vector in zip(weights, relative)) / total
               for axis in range(3)]
@@ -416,6 +419,123 @@ def test_cvs_without_a_bias_are_only_watched(test_with_data_dir):
         assert row[2:5] == pytest.approx(
             [_cv(name, atoms) for name in names], abs=1e-5)
         assert row[5:] == [0.0]   # the sum of no biases
+
+
+@pytest.mark.parametrize(
+    "example_dir", ["enhanced_sampling/"], indirect=False)
+@pytest.mark.parametrize("arrangement", list(ARRANGEMENTS))
+def test_the_atoms_of_a_gyration_radius_are_lists_and_ranges(
+        test_with_data_dir, arrangement):
+    """Lists and ranges select the atoms, the order of the atoms (and so the
+    reference atom) does not matter, and without mass_weighted all atoms have
+    the same weight."""
+    atoms = _atoms(arrangement)
+    groups = {"all": ("1-6", [0, 1, 2, 3, 4, 5]),
+              "mixed": ("1,3-5", [0, 2, 3, 4]),
+              "shuffled": ("5,1,4,3", [4, 0, 3, 2])}
+    lines = ["CVS"]
+    for name, (selection, _) in groups.items():
+        lines.append(f"{name} gyrationradius atoms={selection}")
+        lines.append(f"{name}_m gyrationradius atoms={selection} "
+                     "mass_weighted=true")
+    _run("bias", atoms, "\n".join([*lines, "END"]) + "\n")
+
+    [row] = _rows(OUTPUT)
+    values = dict(zip(
+        [f"{name}{suffix}" for name in groups for suffix in ("", "_m")],
+        row[2:]))
+    for name, (_, indices) in groups.items():
+        assert values[name] == pytest.approx(
+            _gyration_radius(atoms, False, indices), abs=ENERGY_TOLERANCE)
+        assert values[f"{name}_m"] == pytest.approx(
+            _gyration_radius(atoms, True, indices), abs=2e-3)
+
+    assert values["shuffled"] == pytest.approx(
+        values["mixed"], abs=ENERGY_TOLERANCE)
+    assert values["shuffled_m"] == pytest.approx(
+        values["mixed_m"], abs=ENERGY_TOLERANCE)
+    # another group, so another radius
+    assert abs(values["mixed"] - values["all"]) > 1e-2
+
+
+@pytest.mark.parametrize(
+    "example_dir", ["enhanced_sampling/"], indirect=False)
+def test_a_gyration_radius_is_written_with_its_unit_among_other_cvs(
+        test_with_data_dir):
+    """The gyration radius is a length: Angstrom in the header and in the
+    description of its bias, and the groups can be a molecule each."""
+    atoms = _atoms("direct")
+    cv_file = ("CVS\n"
+               "rg1 gyrationradius atoms=1-3 mass_weighted=true\n"
+               "dist distance atoms=1,4\n"
+               "rg2 gyrationradius atoms=4-6\n"
+               "END\n"
+               "BIAS\n"
+               "harmonic cv=rg1 target=1.5 k=10\n"
+               "harmonic cv=rg2 target=0.1 k=4.25\n"
+               "END\n")
+    _run("bias", atoms, cv_file)
+
+    lines = pathlib.Path(OUTPUT).read_text().splitlines()
+    assert lines[:3] == [
+        "# bias 1: harmonic cv=rg1 target=1.5 Angstrom "
+        "k=10 kcal/mol/Angstrom^2",
+        "# bias 2: harmonic cv=rg2 target=0.1 Angstrom "
+        "k=4.25 kcal/mol/Angstrom^2",
+        "# step time[ps] rg1[Angstrom] dist[Angstrom] rg2[Angstrom] "
+        "bias_1_rg1[kcal/mol] bias_2_rg2[kcal/mol] bias_total[kcal/mol]"]
+
+    [row] = _rows(OUTPUT)
+    rg1 = _gyration_radius(atoms, True, [0, 1, 2])
+    rg2 = _gyration_radius(atoms, False, [3, 4, 5])
+    energies = [0.5 * 10.0 * (rg1 - 1.5) ** 2, 0.5 * 4.25 * (rg2 - 0.1) ** 2]
+    assert row[2:] == pytest.approx(
+        [rg1, _cv("dist", atoms), rg2, *energies, sum(energies)], abs=2e-3)
+
+
+@pytest.mark.parametrize(
+    "example_dir", ["enhanced_sampling/"], indirect=False)
+def test_the_total_energy_with_a_gyration_bias_is_conserved(
+        test_with_data_dir):
+    """The forces of the radius of gyration belong to its bias energy, also
+    for a group across the periodic boundary, and mass weighting and
+    geometrical center both conserve the energy."""
+    for mass_weighted in ("true", "false"):
+        cv_file = ("CVS\nrg gyrationradius atoms=1-6 "
+                   f"mass_weighted={mass_weighted}\nEND\n"
+                   "BIAS\nharmonic cv=rg target=3.5 k=20\nEND\n")
+        _run(f"rg{mass_weighted}", _atoms("periodic"), cv_file, DYNAMICS)
+
+        energies = _energies(f"rg{mass_weighted}")
+        total, bias = energies["E(TOT)"], energies["TOTAL-BIAS"]
+
+        assert len(total) == 400
+        assert max(bias) - min(bias) > 1.0
+        assert max(total) - min(total) < 0.01 * (max(bias) - min(bias))
+
+
+@pytest.mark.parametrize(
+    "example_dir", ["enhanced_sampling/"], indirect=False)
+def test_a_gyration_radius_without_a_bias_is_only_watched(test_with_data_dir):
+    """Along a trajectory the written radius is the one of the written
+    coordinates, and the bias that is not there changes nothing."""
+    cv_file = ("CVS\nrg gyrationradius atoms=1-6\n"
+               "rgm gyrationradius atoms=1-6 mass_weighted=true\nEND\n")
+    _run("free", _atoms("periodic"), replacements=DYNAMICS)
+    _run("bias", _atoms("periodic"), cv_file, DYNAMICS)
+
+    for extension in ("xyz", "vel", "force"):
+        assert (pathlib.Path(f"bias.{extension}").read_text()
+                == pathlib.Path(f"free.{extension}").read_text())
+
+    rows, frames = _rows(OUTPUT), _frames("free.xyz")
+    assert len(rows) == len(frames) == 400
+    for row, atoms in zip(rows, frames):
+        assert row[2] == pytest.approx(
+            _gyration_radius(atoms, False), abs=1e-5)
+        assert row[3] == pytest.approx(
+            _gyration_radius(atoms, True), abs=2e-3)
+        assert row[4:] == [0.0]
 
 
 @pytest.mark.parametrize("example_dir", ["pyscf/"], indirect=False)
