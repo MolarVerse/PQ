@@ -24,7 +24,9 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <exception>
 #include <filesystem>
+#include <iostream>
 #include <ranges>
 #include <span>
 #include <string>
@@ -97,7 +99,25 @@ namespace out
         }
     }
 
-    ZarrOutput::~ZarrOutput() = default;
+    /**
+     * @brief write the last chunk, also when a run stops on Ctrl-C or an
+     * error before close
+     *
+     * @details a destructor must not throw, so an error is printed to stderr
+     * and the error that stopped the run is kept
+     */
+    ZarrOutput::~ZarrOutput()
+    {
+        try
+        {
+            close();
+        }
+        catch (const std::exception &error)
+        {
+            std::cerr << "Error while closing Zarr output: " << error.what()
+                      << '\n';
+        }
+    }
 
     /**
      * @brief append one frame
@@ -134,7 +154,8 @@ namespace out
     }
 
     /**
-     * @brief write the frames of the last chunk
+     * @brief write the frames of the last chunk; calling it again without
+     * new frames does nothing
      */
     void ZarrOutput::close()
     {

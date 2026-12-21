@@ -392,17 +392,20 @@ namespace out::zarr
 
     /**
      * @brief write the frames of the chunk that is not full yet
+     *
+     * @details does nothing if no frame was appended since the last flush
      */
     template <typename T>
     void Array<T>::flush()
     {
-        if (_chunk.empty())
+        if (_chunk.empty() || _nFlushedFrames == _nFrames)
         {
             return;
         }
 
         _writeChunk();
         _writeMetadata();
+        _nFlushedFrames = _nFrames;
     }
 
     /**

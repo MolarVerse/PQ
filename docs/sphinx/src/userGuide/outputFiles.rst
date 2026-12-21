@@ -101,7 +101,7 @@ Stores every frame as a `Zarr v3 <https://zarr.dev/>`_ store with the groups, ar
     - ``observables/potential_energy``: the potential energy of every frame
     - the PQ atom names in the ``atom_names`` attribute of the ``parameters`` group
 
-Every ``value`` array has a ``unit`` attribute; the units are those of the :ref:`h5mdFile`. Frames are stored in chunks of 100 frames along the first axis, compressed with zstd if PQ was built with ``-DBUILD_WITH_ZSTD=ON``. A full chunk is on disk as soon as it is complete and the last one when the run ends, so the store of a run that stops early holds every frame up to the last full chunk.
+Every ``value`` array has a ``unit`` attribute; the units are those of the :ref:`h5mdFile`. Frames are stored in chunks of 100 frames along the first axis, compressed with zstd if PQ was built with ``-DBUILD_WITH_ZSTD=ON``. A full chunk is on disk as soon as it is complete and the last one when the run ends. A run stopped by one Ctrl-C or by an error also writes the last chunk, so the store holds every frame up to the last step in the :ref:`energyFile`. A second Ctrl-C or a killed process (``SIGKILL``) exits at once, and the store then holds the frames up to the last full chunk.
 
 .. _chargeFile:
 

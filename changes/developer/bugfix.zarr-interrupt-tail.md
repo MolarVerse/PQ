@@ -1,0 +1,1 @@
+- `~ZarrOutput` now calls `close()`, so the last partial chunk is written when `MDEngine::run` leaves the loop by Ctrl-C or an error; `zarr::Array::flush` skips a second call without new frames, and a write error in the destructor goes to stderr instead of replacing the original error (#1556).
