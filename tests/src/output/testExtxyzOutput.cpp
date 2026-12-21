@@ -34,6 +34,7 @@
 #include "physicalData.hpp"
 #include "staticMatrix.hpp"
 #include "testTrajectoryOutput.hpp"
+#include "unitSettings.hpp"
 #include "units/unitVariants.hpp"
 #include "units/units.hpp"
 #include "vector3d.hpp"
@@ -199,6 +200,12 @@ TEST_F(TestTrajectoryOutput, writeExtxyzWithUserUnits)
         line.find(R"(Lattice="1.00000000 0.00000000 0.00000000)"),
         std::string::npos
     );
+    EXPECT_EQ(line.find("units=pq"), std::string::npos);
+    EXPECT_TRUE(line.ends_with(
+        R"( units=custom Lattice_units="nm" pos_units="nm" )"
+        R"(vel_units="Angstrom fs-1" forces_units="eV Angstrom-1" )"
+        R"(energy_units="kcal mol-1" virial_units="kcal mol-1")"
+    ));
 
     getline(file, line);
     getline(file, line);   // O: 1 2 3 Angstrom, 3 4 5 Angstrom/s, 2 3 4 force
@@ -225,6 +232,50 @@ TEST_F(TestTrajectoryOutput, writeExtxyzWithUserUnits)
     EXPECT_NEAR(values[6], 2.0 * eVUnit, 1e-7);
     EXPECT_NEAR(values[7], 3.0 * eVUnit, 1e-7);
     EXPECT_NEAR(values[8], 4.0 * eVUnit, 1e-7);
+}
+
+/**
+ * @brief user units equal to the PQ defaults keep units=pq
+ */
+TEST_F(TestTrajectoryOutput, writeExtxyzWithUserPQUnits)
+{
+    _unitSettings.set_outputUnitsByUser(PQUnitDefaults);
+
+    out::ExtxyzOutput output{"default.xyz", _unitSettings};
+    output.write(out::Frame{*_simulationBox}, 7);
+    output.close();
+
+    std::ifstream file("default.xyz");
+    std::string   line;
+
+    getline(file, line);
+    getline(file, line);
+    EXPECT_TRUE(line.ends_with(R"(" units=pq)"));
+}
+
+/**
+ * @brief one quantity in eV is enough to drop units=pq
+ */
+TEST_F(TestTrajectoryOutput, writeExtxyzWithUserEnergyUnit)
+{
+    auto outputUnits   = PQUnitDefaults;
+    outputUnits.energy = ASEEnergyUnit{};
+    _unitSettings.set_outputUnitsByUser(outputUnits);
+
+    out::ExtxyzOutput output{"default.xyz", _unitSettings};
+    output.write(out::Frame{*_simulationBox}, 7);
+    output.close();
+
+    std::ifstream file("default.xyz");
+    std::string   line;
+
+    getline(file, line);
+    getline(file, line);
+    EXPECT_TRUE(line.ends_with(
+        R"( units=custom Lattice_units="Angstrom" pos_units="Angstrom" )"
+        R"(vel_units="Angstrom s-1" forces_units="kcal mol-1 Angstrom-1" )"
+        R"(energy_units="eV" virial_units="kcal mol-1")"
+    ));
 }
 
 /**
