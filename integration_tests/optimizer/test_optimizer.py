@@ -339,3 +339,194 @@ def test_an_optimisation_that_does_not_converge_ends_with_a_warning(opt_input):
     assert b"Optimizer converged after" not in stdout
     assert b"Optimizer did not converge after 3 epochs" in (
         pathlib.Path("opt.log").read_bytes())
+
+
+# ---------------------------------------------------------------------------
+# Convergence criteria
+#
+# With the constant learning rate the error of the bond halves in every update,
+# so the energy falls by a factor of 4: the absolute energy change of update n
+# is 0.75 E(n-1) and the relative change is always 0.75. A relative threshold
+# above 0.75 is met by the first update, one below never. The thresholds below
+# are chosen with this in mind, and the Python model decides when each
+# combination of criteria converges.
+# ---------------------------------------------------------------------------
+
+ISOLATED = {
+    # a threshold that every step meets, to take a criterion out of the way
+    "abs-energy-conv": 1e10, "rel-energy-conv": 1e10,
+    "max-force-conv": 1e10, "rms-force-conv": 1e10,
+}
+
+
+def energy_changes(trajectory):
+    """(absolute, relative) energy change of every update, from update 1."""
+    energies = [bond_forces(positions)[2] for positions in trajectory]
+    return [(abs(new - old), abs(new - old) / abs(old))
+            for old, new in zip(energies, energies[1:])]
+
+
+def first_update(trajectory, converged):
+    """The first update n >= 1 for which converged(n) is true, else None."""
+    for number in range(1, len(trajectory)):
+        if converged(number):
+            return number
+    return None
+
+
+def energy_criterion(strategy, absolute, relative, change):
+    """Whether the energy change meets the criterion of the strategy."""
+    is_absolute = change[0] < absolute
+    is_relative = change[1] < relative
+
+    return {"rigorous": is_absolute and is_relative,
+            "loose": is_absolute or is_relative,
+            "absolute": is_absolute,
+            "relative": is_relative}[strategy]
+
+
+def assert_ends(trajectory, converged, frames, opt_rows, stdout):
+    """The run follows the model and converges after the given update, or
+    does not converge (None) and ends after nstep updates."""
+    if converged is not None:
+        assert_follows(trajectory, converged, frames, opt_rows, stdout)
+        return
+
+    assert b"Optimizer converged after" not in stdout
+    assert f"Optimizer did not converge after {NSTEP}".encode() in stdout
+    assert len(frames) == NSTEP + 1
+    for number, frame in enumerate(frames):
+        for atom in range(2):
+            assert frame[atom] == pytest.approx(
+                trajectory[number][atom], abs=POSITION_TOLERANCE)
+
+
+# the thresholds are 1.0 kcal/mol and 0.5 / 1.0 for the relative change
+@pytest.mark.parametrize("example_dir", ["hessian_bond/"], indirect=False)
+@pytest.mark.parametrize("strategy", ["rigorous", "loose", "absolute",
+                                      "relative"])
+@pytest.mark.parametrize("absolute", [1.0, 1e-6], ids=["abs-met", "abs-never"])
+@pytest.mark.parametrize("relative", [1.0, 0.5], ids=["rel-met", "rel-never"])
+def test_the_energy_convergence_strategies(
+        opt_input, strategy, absolute, relative):
+    trajectory = steepest_descent(lambda number: LR0, NSTEP)
+    changes = energy_changes(trajectory)
+    converged = first_update(trajectory, lambda number: energy_criterion(
+        strategy, absolute, relative, changes[number - 1]))
+
+    stdout, frames, opt_rows = run_opt({
+        **ISOLATED, "energy-conv-strategy": strategy,
+        "abs-energy-conv": absolute, "rel-energy-conv": relative})
+
+    assert_ends(trajectory, converged, frames, opt_rows, stdout)
+
+
+def test_the_models_of_the_energy_strategies_differ():
+    """The parameters above give every strategy a different outcome, so a
+    strategy that is swapped for another one fails a test."""
+    trajectory = steepest_descent(lambda number: LR0, NSTEP)
+    changes = energy_changes(trajectory)
+    outcomes = {
+        (strategy, absolute, relative): first_update(
+            trajectory, lambda number: energy_criterion(
+                strategy, absolute, relative, changes[number - 1]))
+        for strategy in ("rigorous", "loose", "absolute", "relative")
+        for absolute in (1.0, 1e-6) for relative in (1.0, 0.5)}
+
+    assert outcomes[("rigorous", 1.0, 1.0)] == outcomes[("absolute", 1.0, 0.5)]
+    assert outcomes[("loose", 1.0, 0.5)] != outcomes[("loose", 1e-6, 1.0)]
+    assert outcomes[("rigorous", 1.0, 0.5)] is None
+    assert outcomes[("loose", 1e-6, 1.0)] == 1
+    assert outcomes[("absolute", 1.0, 0.5)] > 1
+
+
+def max_force(positions):
+    """The largest component of the force, the number the .opt file shows."""
+    return max(abs(value) for force in bond_forces(positions)[:2]
+               for value in force)
+
+
+@pytest.mark.parametrize("example_dir", ["hessian_bond/"], indirect=False)
+@pytest.mark.parametrize("maximum, rms", [(5.0, 1e10), (1.0, 50.0),
+                                          (50.0, 1.0), (1.0, 1.0)])
+def test_the_force_criteria_converge_together(opt_input, maximum, rms):
+    """The maximum and the RMS force both have to be below their thresholds;
+    the largest component is never above the RMS of the force vectors."""
+    trajectory = steepest_descent(lambda number: LR0, NSTEP)
+    converged = first_update(trajectory, lambda number: (
+        max_force(trajectory[number]) < maximum
+        and rms_force(trajectory[number]) < rms))
+    assert converged is not None
+
+    stdout, frames, opt_rows = run_opt({
+        **ISOLATED, "max-force-conv": maximum, "rms-force-conv": rms})
+
+    assert_follows(trajectory, converged, frames, opt_rows, stdout)
+
+
+@pytest.mark.parametrize("example_dir", ["hessian_bond/"], indirect=False)
+def test_the_force_thresholds_converge_at_different_updates(opt_input):
+    trajectory = steepest_descent(lambda number: LR0, NSTEP)
+
+    def update(threshold, force):
+        return first_update(
+            trajectory, lambda number: force(trajectory[number]) < threshold)
+
+    assert update(1.0, rms_force) > update(50.0, rms_force)
+    assert update(1.0, max_force) > update(50.0, max_force)
+    assert update(1.0, max_force) <= update(1.0, rms_force)
+
+
+@pytest.mark.parametrize("example_dir", ["hessian_bond/"], indirect=False)
+@pytest.mark.parametrize("criteria", [
+    {"max-force-conv": 1.0},
+    {"rms-force-conv": 1.0},
+    {"abs-energy-conv": 1.0, "energy-conv-strategy": "absolute"},
+    {"rel-energy-conv": 1.0, "energy-conv-strategy": "relative"},
+], ids=["max-force", "rms-force", "abs-energy", "rel-energy"])
+def test_only_the_criteria_set_by_the_input_are_used(opt_input, criteria):
+    """A criterion that the input does not mention is left out, so a run with
+    one threshold converges as soon as this one is met."""
+    text = pathlib.Path("opt.in").read_text()
+    for key in ISOLATED:
+        text = re.sub(rf"^{key} = .*;\n", "", text, flags=re.MULTILINE)
+    text = re.sub(r"^energy-conv-strategy = .*;\n", "", text,
+                  flags=re.MULTILINE)
+    pathlib.Path("opt.in").write_text(text)
+
+    trajectory = steepest_descent(lambda number: LR0, NSTEP)
+    changes = energy_changes(trajectory)
+    converged = first_update(trajectory, lambda number: {
+        "max-force-conv": max_force(trajectory[number]) < 1.0,
+        "rms-force-conv": rms_force(trajectory[number]) < 1.0,
+        "abs-energy-conv": changes[number - 1][0] < 1.0,
+        "rel-energy-conv": changes[number - 1][1] < 1.0,
+    }[next(key for key in criteria if key.endswith("-conv"))])
+
+    stdout, frames, opt_rows = run_opt(criteria)
+
+    # the defaults of the other thresholds (a relative energy change of 1e-6,
+    # which this system never reaches) would stop the run from converging
+    assert converged is not None
+    assert_follows(trajectory, converged, frames, opt_rows, stdout)
+
+
+@pytest.mark.parametrize("example_dir", ["hessian_bond/"], indirect=False)
+def test_a_criterion_can_be_switched_off(opt_input):
+    """use-rms-force-conv = false drops a threshold that is never met."""
+    trajectory = steepest_descent(lambda number: LR0, NSTEP)
+    converged = first_update(
+        trajectory, lambda number: max_force(trajectory[number]) < 1.0)
+
+    stdout, frames, opt_rows = run_opt({
+        **ISOLATED, "max-force-conv": 1.0, "rms-force-conv": 1e-12,
+        "use-rms-force-conv": "false"})
+
+    assert_follows(trajectory, converged, frames, opt_rows, stdout)
+
+    # the same thresholds without the switch: the RMS force never gets there
+    stdout, _, _ = run_opt({
+        **ISOLATED, "max-force-conv": 1.0, "rms-force-conv": 1e-12,
+        "overwrite_output": "on"})
+
+    assert b"Optimizer did not converge after" in stdout

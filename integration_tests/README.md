@@ -117,6 +117,10 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `optimizer` `test_the_minimum_learning_rate_stops_a_decay` | `constant-decay` with `min-learning-rate = 2e-4` | `mm-opt` | same | the learning rate stays at the minimum, with the warning in the log |
 | `optimizer` `test_adam` | `optimizer = adam`, `initial-learning-rate = 0.01`, `nstep = 40` | `mm-opt` | same | 23 updates of Adam (beta 0.9 and 0.999, epsilon 1e-8, first step 1) equal the Python model; the first update moves every coordinate by the learning rate |
 | `optimizer` `test_an_optimisation_that_does_not_converge_fails_with_the_epochs` | `nstep = 3`, a threshold that is not reached | `mm-opt` | same | exit status 1 and "Optimizer did not converge after 3 epochs" |
+| `optimizer` `test_the_energy_convergence_strategies` | `energy-conv-strategy` rigorous, loose, absolute, relative with `abs-energy-conv` 1.0 or 1e-6 and `rel-energy-conv` 1.0 or 0.5 (16 runs) | `mm-opt` | same | the energy change of the Python model decides: it is 0.75 of the energy in every update, so a relative threshold of 1.0 is met by the first update and 0.5 never; the run converges at the epoch of the model or ends with "did not converge after 20 epochs" |
+| `optimizer` `test_the_force_criteria_converge_together` | `max-force-conv` and `rms-force-conv` of 5/1e10, 1/50, 50/1 and 1/1 | `mm-opt` | same | converged at the first update with both forces below their thresholds |
+| `optimizer` `test_only_the_criteria_set_by_the_input_are_used` | only one of `max-force-conv`, `rms-force-conv`, `abs-energy-conv`, `rel-energy-conv` | `mm-opt` | same | converged by that criterion alone; the defaults of the others would never be met |
+| `optimizer` `test_a_criterion_can_be_switched_off` | `use-rms-force-conv = false` next to an `rms-force-conv` that is never met | `mm-opt` | same | converges by the max force; without the switch the run does not converge |
 
 In the `qm-mm` tests each of four water models appears in exactly one test, so it is always combined with one particular
 smoothing method and neighbour search: `spc_fw` (exact, brute force), `spc-mtr` (exact, cell
@@ -207,7 +211,7 @@ list), `tip3p` (hotspot, brute force), `spc_e` (hotspot, cell list). In every
 |---|---|
 | Steepest descent, constant learning rate | yes (7 updates against the model; also `nstep = 1` in `oh_mm_hessian`) |
 | Adam, exponential decay and constant decay (with frequency and `min-learning-rate`) | yes (against the model). Line search: no. Elsewhere: unit |
-| Convergence strategies and thresholds | partly: the RMS force threshold (the run ends at the epoch of the model) and the failure when it is not reached; the energy and max force thresholds are set so they never decide. Elsewhere: unit |
+| Convergence strategies and thresholds | yes (`optimizer`): the four energy strategies with an absolute and a relative threshold that is met or never met, the max force and RMS force thresholds alone and together, only the criteria set by the input being used, and `use-rms-force-conv = false`; the run ends at the epoch of the model or does not converge. Not covered: the default thresholds, an optimisation of more than 2 atoms. Elsewhere: unit |
 | `max-learning-rate` | yes, with and without, plus the error message |
 | Hessian builder `central` | yes (values against the analytic Hessian, error order checked) |
 | Hessian builders forward, five-point | yes (same). Analytic: refused for the MM evaluator (tested). Elsewhere: unit |
@@ -342,7 +346,7 @@ In rough order of value for the cost; each is a **new variant** of an existing c
 4. The remaining **water models** in QM/MM, and different intra/inter pairs there.
 5. The Hessian of several terms at once, of the Coulomb long-range variants (reaction field, Wolf)
    and of periodic images.
-6. The convergence strategies (`rigorous`, `loose`, `absolute`, `relative`) and the max force and energy thresholds, an optimisation of more than 2 atoms, and the written converged geometry (issue #1323: it is not written yet).
+6. The default convergence thresholds, an optimisation of more than 2 atoms, and the written converged geometry (issue #1323: it is not written yet).
 
 ## Adding a test
 
