@@ -1,2 +1,3 @@
 - Add a generic finite-difference force check (`tests/include/cvs/cvForceCheck.hpp`) for all CVs, analytic tests of the gyration radius (masses, cube, polygon, translation, reference atom, periodic images), tests of the CV cache, the CV restrictions and settings, and CV file parser tests for `gyrationradius`.
 - Adapt the tests of the reader and of `parseIndexList` to the new error messages and to the error for ranges that run backwards.
+- Add integration tests of the gyration radius CV: bias energy and forces against Python (periodic images, mass weighting), lists and ranges of atoms, output header and units next to other CVs, energy conservation, watching without a bias, and its CV file errors.
