@@ -4,6 +4,7 @@ add_library(externalQM
     dftbplusRunner.cpp
     turbomoleRunner.cpp
     orcaRunner.cpp
+    cp2kRunner.cpp
     pyscfRunner.cpp
 )
 

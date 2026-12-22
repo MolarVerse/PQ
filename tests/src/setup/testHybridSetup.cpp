@@ -150,6 +150,7 @@ TEST_F(TestSetup, hybridSetupRejectsUnsupportedQmMethods)
     setup::HybridSetup   setup{*_engine};
     constexpr std::array unsupported{
         QMMethod::PYSCF,
+        QMMethod::CP2K,
         QMMethod::ASE_DFTBPLUS,
         QMMethod::ASE_XTB,
         QMMethod::MACE,

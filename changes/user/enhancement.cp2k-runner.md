@@ -1,0 +1,1 @@
+- Added CP2K as an external QM program (`qm_prog = cp2k`, `qm_script = cp2k_dft.py`, `cp2k_file` for the input template): DFT energies, forces and Mulliken charges for periodic systems, including the analytical stress tensor for NPT runs. QM/MM is not supported yet. See `examples/cp2k`.

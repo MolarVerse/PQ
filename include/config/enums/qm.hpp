@@ -41,6 +41,7 @@ enum class QMMethod : std::uint8_t;
     X(PYSCF)              \
     X(TURBOMOLE)          \
     X(ORCA)               \
+    X(CP2K)               \
     X(MACE)               \
     X(FENNOL)
 

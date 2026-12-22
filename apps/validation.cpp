@@ -421,6 +421,12 @@ namespace cli::detail
             requireFile(settings.fileSettings.get_orcaFile(), "ORCA template");
         }
 
+        if (isQMActivated(settings.generalSettings.get_jobType()) &&
+            settings.qmSettings.get_qmMethod() == QMMethod::CP2K)
+        {
+            requireFile(settings.fileSettings.get_cp2kFile(), "CP2K template");
+        }
+
         validateInstalledExternalQMScript(
             settings.qmSettings,
             settings.externalQMSettings,

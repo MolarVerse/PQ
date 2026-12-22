@@ -326,6 +326,39 @@ add_test(
 set_property(TEST regression_mm_opt_constraints PROPERTY LABELS "regression;examples")
 set_property(TEST regression_mm_opt_constraints PROPERTY TIMEOUT 300)
 
+# CP2K: real PQ binary and bundled CP2K driver, fake CP2K executable. The
+# case selects the driver with 'qm_script', which static and Singularity
+# builds reject (qm_script_full_path is required there).
+if(BUILD_SHARED_LIBS AND NOT BUILD_WITH_SINGULARITY)
+    set(CP2K_FIXTURE ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/cp2k-fake)
+    set(CP2K_EXAMPLE ${PROJECT_SOURCE_DIR}/examples/cp2k)
+    pq_add_orca_regression(regression_cp2k_qm_fake manifest.json 60
+        ${CP2K_FIXTURE}/fake_cp2k.py
+        ${CP2K_FIXTURE}/check_cp2k.py
+        ${CP2K_FIXTURE}/manifest.json
+        ${CP2K_FIXTURE}/qm.in
+        ${CP2K_EXAMPLE}/cp2k.template
+        ${CP2K_EXAMPLE}/water.rst
+    )
+endif()
+
+# Real CP2K, only where it is installed: -DCP2K_EXECUTABLE=/path/to/cp2k.psmp.
+find_program(CP2K_EXECUTABLE NAMES cp2k.psmp cp2k.ssmp cp2k)
+if(CP2K_EXECUTABLE)
+    add_test(
+        NAME regression_cp2k_real
+        COMMAND
+            ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/cp2k-real/validate_cp2k.py
+            ${PROJECT_SOURCE_DIR}/src/QM/scripts/cp2k_dft.py
+            ${PROJECT_SOURCE_DIR}/examples/cp2k/cp2k.template
+            ${CP2K_EXECUTABLE}
+            ${CMAKE_CURRENT_BINARY_DIR}/cp2k-real
+    )
+    set_property(TEST regression_cp2k_real PROPERTY LABELS "regression;QM;cp2k")
+    set_property(TEST regression_cp2k_real PROPERTY TIMEOUT 600)
+endif()
+
 # Real ORCA, only where it is installed: -DORCA_EXECUTABLE=/path/to/orca.
 # Only the quantum chemistry ORCA banner counts (not the GNOME screen reader).
 find_program(ORCA_EXECUTABLE orca)

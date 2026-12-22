@@ -1,0 +1,1 @@
+- Added tests for the CP2K runner: coordinate and command unit tests, a script test with a fake CP2K executable, a fake-CP2K end-to-end regression case, and a finite-difference validation against a real CP2K that runs where CP2K is installed.

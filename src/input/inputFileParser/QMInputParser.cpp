@@ -131,6 +131,11 @@ namespace input
                         ReferenceFiles::ORCA_FILE
                     );
                     break;
+                case QMMethod::CP2K:
+                    _referenceSettings->addReferenceFile(
+                        ReferenceFiles::CP2K_FILE
+                    );
+                    break;
                 case QMMethod::FENNOL:
                     _referenceSettings->addReferenceFile(
                         ReferenceFiles::FENNOL_FILE

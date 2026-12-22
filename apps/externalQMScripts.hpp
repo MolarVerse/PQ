@@ -106,11 +106,19 @@ namespace cli
         }
     };
 
+    inline constexpr auto cp2kScripts = std::array{ExternalQMScriptInfo{
+        .name                = "cp2k_dft.py",
+        .label               = "DFT (Quickstep, periodic + stress)",
+        .requiredFileKeyword = "cp2k_file",
+        .requiredWorkingFile = ""
+    }};
+
     inline constexpr auto externalQMMethods = std::array{
         QMMethod::DFTBPLUS,
         QMMethod::PYSCF,
         QMMethod::TURBOMOLE,
-        QMMethod::ORCA
+        QMMethod::ORCA,
+        QMMethod::CP2K
     };
 
     inline std::span<const ExternalQMScriptInfo> externalQMScripts(
@@ -125,6 +133,7 @@ namespace cli
             case PYSCF: return pyScfScripts;
             case TURBOMOLE: return turbomoleScripts;
             case ORCA: return orcaScripts;
+            case CP2K: return cp2kScripts;
 
             case NONE:
             case ASE_DFTBPLUS:
@@ -146,6 +155,7 @@ namespace cli
             case PYSCF: return "pyscf";
             case TURBOMOLE: return "turbomole";
             case ORCA: return "orca";
+            case CP2K: return "cp2k";
 
             case NONE:
             case ASE_DFTBPLUS:
@@ -166,6 +176,7 @@ namespace cli
             case DFTBPLUS: return dftbPlusScripts.front().name;
             case TURBOMOLE: return turbomoleScripts.front().name;
             case ORCA: return orcaScripts.front().name;
+            case CP2K: return cp2kScripts.front().name;
 
             case NONE:
             case ASE_DFTBPLUS:

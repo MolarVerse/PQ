@@ -341,7 +341,7 @@ namespace cli::detail
         json.beginArray("qm_programs");
 
         for (const auto *const program :
-             {"dftbplus", "pyscf", "turbomole", "orca"})
+             {"dftbplus", "pyscf", "turbomole", "orca", "cp2k"})
             json.value(program);
 
         if (withAse)

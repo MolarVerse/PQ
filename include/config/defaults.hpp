@@ -42,6 +42,7 @@ namespace defaults
     static constexpr auto*  CV_FILE_DEFAULT            = "cv.dat";
     static constexpr auto*  DFTB_FILE_DEFAULT          = "dftb_in.template";
     static constexpr auto*  ORCA_FILE_DEFAULT          = "orca.template";
+    static constexpr auto*  CP2K_FILE_DEFAULT          = "cp2k.template";
     static constexpr auto*  TM_FILE_DEFAULT            = "tm_define.template";
     static constexpr auto*  POINTCHARGE_FILE_DEFAULT   = "pointcharges";
     static constexpr size_t NUMBER_OF_GUFF_ENTRIES     = 28;

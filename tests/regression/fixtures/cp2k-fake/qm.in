@@ -1,0 +1,14 @@
+# Pure QM water, PQ + cp2k_dft.py + fake CP2K.
+jobtype = qm-md;
+nstep = 2;
+timestep = 0.1;
+force-field = off;
+qm_prog = cp2k;
+qm_script = cp2k_dft.py;
+cp2k_file = cp2k.template;
+start_file = water.rst;
+file_prefix = water-cp2k;
+force_file = water-cp2k.force;
+charge_file = water-cp2k.chrg;
+stress_file = water-cp2k.stress;
+overwrite_output = on;

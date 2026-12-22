@@ -177,6 +177,7 @@ void Settings::finalize()
         case QMMethod::PYSCF:
         case QMMethod::TURBOMOLE:
         case QMMethod::ORCA:
+        case QMMethod::CP2K:
         case QMMethod::NONE: break;
     }
 

@@ -1,0 +1,10 @@
+{
+  "input": ["qm.in"],
+  "timeout_seconds": 60,
+  "env": {"CP2K_EXE": "fake_cp2k.py"},
+  "executables": ["fake_cp2k.py"],
+  "stdout_contains": ["PQ ended normally"],
+  "stdout_rejects": ["Exception:"],
+  "expected_files": ["water-cp2k.info", "water-cp2k.stress"],
+  "check_command": ["check_cp2k.py"]
+}

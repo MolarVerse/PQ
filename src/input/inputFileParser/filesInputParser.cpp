@@ -124,6 +124,7 @@ namespace input
         addDFTBFileKey();
         addTMFileKey();
         addOrcaFileKey();
+        addCp2kFileKey();
         addCVFileKey();
     }
 
@@ -408,6 +409,32 @@ namespace input
                 _fileSettings->set_orcaFileByUser(value);
             else
                 _fileSettings->set_orcaFileByUser(value.fileName());
+        };
+
+        addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);
+    }
+
+    /**
+     * @brief Adds the cp2k_file keyword to the parser
+     *
+     * @details registers the "cp2k_file" key and associates it with the
+     * appropriate callback that sets the CP2K file name in the settings.
+     */
+    void FilesInputParser::addCp2kFileKey()
+    {
+        const auto metaData = KeyMetadata{
+            .name  = "cp2k_file",
+            .title = "CP2K File",
+            .description =
+                "File containing the CP2K configuration of the system"
+        };
+
+        const auto setValue = [this]<typename T>(const T &value) -> void
+        {
+            if constexpr (std::is_same_v<T, std::string>)
+                _fileSettings->set_cp2kFileByUser(value);
+            else
+                _fileSettings->set_cp2kFileByUser(value.fileName());
         };
 
         addFileKeyword(metaData, setValue, getRegistry(), _validateFilePaths);

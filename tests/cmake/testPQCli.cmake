@@ -128,6 +128,11 @@ string(JSON orca_dft_script GET "${output}" input external_qm programs orca scri
 if(NOT orca_script_count EQUAL 3 OR NOT orca_hf_script STREQUAL "orca_hf.py" OR NOT orca_dft_script STREQUAL "orca_dft.py")
     message(FATAL_ERROR "Missing HF/DFT ORCA script metadata")
 endif()
+string(JSON cp2k_script GET "${output}" input external_qm programs cp2k scripts 0 name)
+string(JSON cp2k_required_keyword GET "${output}" input external_qm programs cp2k scripts 0 required_file_keywords 0)
+if(NOT cp2k_script STREQUAL "cp2k_dft.py" OR NOT cp2k_required_keyword STREQUAL "cp2k_file")
+    message(FATAL_ERROR "Unexpected CP2K script metadata")
+endif()
 string(JSON orca_script GET "${output}" input external_qm programs orca scripts 0 name)
 string(JSON orca_required_keyword GET "${output}" input external_qm programs orca scripts 0 required_file_keywords 0)
 if(NOT orca_script STREQUAL "orca_rimp2.py" OR NOT orca_required_keyword STREQUAL "orca_file")
@@ -289,7 +294,7 @@ assert_input_array(
     job_types
     "mm-md;mm-hessian;mm-opt;qm-md;qm-rpmd"
 )
-set(expected_qm_programs "dftbplus;pyscf;turbomole;orca")
+set(expected_qm_programs "dftbplus;pyscf;turbomole;orca;cp2k")
 if(EXPECTED_ASE)
     list(
         APPEND expected_qm_programs

@@ -837,6 +837,32 @@ this shared template. An example
 and the stage-placeholder contract are provided in ``examples/orca/``.
 Load ORCA before running PQ, or set ``ORCA_EXE`` to its full executable path.
 
+.. _cp2kfileKey:
+
+CP2K Setup File
+===============
+
+.. admonition:: Key
+    :class: tip
+
+    cp2k_file = {file} -> "cp2k.template"
+
+The external ``cp2k_dft.py`` runner reads this CP2K input template and fills in
+the geometry in every step. The template must contain the placeholders
+``__CHARGE__`` (total charge of the QM region), ``__CELL__`` (the ``&CELL``
+block, taken from the simulation box), ``__COORD__`` (the ``&COORD`` block) and,
+inside ``&DFT``, optionally ``__POISSON__`` (the matching ``&POISSON`` block:
+periodic for a periodic system, wavelet solver for an isolated one). It has to
+use ``RUN_TYPE ENERGY_FORCE``, print the forces (``&FORCE_EVAL/&PRINT/&FORCES``)
+and the Mulliken charges (``&DFT/&PRINT/&MULLIKEN``), and, for periodic systems,
+set ``STRESS_TENSOR ANALYTICAL`` with ``&FORCE_EVAL/&PRINT/&STRESS_TENSOR``.
+Set ``SCF_GUESS RESTART`` to start every step from the previous wave function.
+Periodic (3D) simulations return the analytical stress tensor, so the virial
+and pressure are available in NPT runs. QM/MM point charges are not supported.
+An example is provided in ``examples/cp2k/``. Load CP2K before running PQ, or
+set ``CP2K_EXE`` to its full executable path (``cp2k.psmp``, ``cp2k.ssmp`` and
+``cp2k`` are searched on the ``PATH`` otherwise).
+
 .. _topologyFileKey:
 
 Topology File
@@ -1863,6 +1889,8 @@ Possible options are:
    8. **ase-xtb** - `xTB <https://xtb-docs.readthedocs.io/en/latest/>`__ called by `ASE <https://wiki.fysik.dtu.dk/ase/>`__ 
 
    9. **fennol**  - `FeNNol <https://doi.org/10.1063/5.0217688>`__
+
+   10. **cp2k** - `CP2K <https://www.cp2k.org/>`__ (periodic DFT with stress tensor, no QM/MM)
 
 .. _qmscriptKey:
 

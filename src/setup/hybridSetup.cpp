@@ -106,6 +106,7 @@ namespace setup
             case TURBOMOLE:
             case ORCA: break;
             case PYSCF:
+            case CP2K:
             case ASE_DFTBPLUS:
             case ASE_XTB:
             case MACE:

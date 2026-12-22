@@ -51,6 +51,7 @@
 #endif
 
 #include "atom.hpp"
+#include "cp2kRunner.hpp"
 #include "dftbplusRunner.hpp"
 #include "exceptions.hpp"
 #include "externalQMRunner.hpp"
@@ -97,6 +98,24 @@ namespace
         const ExternalQMSettings &externalQMSettings
     )
         : QM::DFTBPlusRunner(settings, externalQMSettings)
+    {
+        _setPeriodicity(molsys::Periodicity::XYZ);
+    }
+
+    class PeriodicCp2kRunner : public QM::Cp2kRunner
+    {
+       public:
+        explicit PeriodicCp2kRunner(
+            const QMSettings         &settings,
+            const ExternalQMSettings &externalQMSettings
+        );
+    };
+
+    PeriodicCp2kRunner::PeriodicCp2kRunner(
+        const QMSettings         &settings,
+        const ExternalQMSettings &externalQMSettings
+    )
+        : QM::Cp2kRunner(settings, externalQMSettings)
     {
         _setPeriodicity(molsys::Periodicity::XYZ);
     }
@@ -1296,6 +1315,97 @@ TEST_F(ExternalQMRunnerTest, orcaRejectsMissingScript)
         exc::InputFileException,
         std::format(
             "ORCA script file \"{}/orca_rimp2.py\" does not exist.",
+            scriptDirectory
+        )
+    );
+}
+
+TEST_F(QMWriterTest, cp2kCoordsAreXyzInAngstromWithAnEmptyCommentLine)
+{
+    Settings settings;
+    settings.qmSettings.set_qmMethodByUser(QMMethod::CP2K);
+    auto runner =
+        QM::Cp2kRunner(settings.qmSettings, settings.externalQMSettings);
+    _writeCoordsFile(runner, _simulationBox);
+    EXPECT_EQ(
+        "3\n\nH 0.000000000000 0.000000000000 0.000000000000\n"
+        "O 1.500000000000 2.250000000000 -3.000000000000\n"
+        "H 0.500000000000 0.500000000000 0.500000000000\n",
+        readFile("cp2k_coord.xyz")
+    );
+}
+
+TEST_F(QMWriterTest, cp2kCoordsOfAPeriodicSystemCarryTheLatticeVectors)
+{
+    Settings settings;
+    settings.qmSettings.set_qmMethodByUser(QMMethod::CP2K);
+    auto runner =
+        PeriodicCp2kRunner(settings.qmSettings, settings.externalQMSettings);
+    _writeCoordsFile(runner, _simulationBox);
+    EXPECT_EQ(
+        "3\nLattice=\"10.000000000000 0.000000000000 0.000000000000 "
+        "0.000000000000 12.000000000000 0.000000000000 0.000000000000 "
+        "0.000000000000 14.000000000000\" pbc=\"T T T\"\n"
+        "H 0.000000000000 0.000000000000 0.000000000000\n"
+        "O 1.500000000000 2.250000000000 -3.000000000000\n"
+        "H 0.500000000000 0.500000000000 0.500000000000\n",
+        readFile("cp2k_coord.xyz")
+    );
+}
+
+TEST_F(ExternalQMRunnerTest, cp2kQuotesArgumentsAndPassesNoPointCharges)
+{
+    Settings settings;
+    settings.qmSettings.set_qmMethodByUser(QMMethod::CP2K);
+    auto runner = CommandCaptureRunner<QM::Cp2kRunner>(
+        settings.qmSettings,
+        settings.externalQMSettings
+    );
+    const auto path = _configureQuotedScript(settings.externalQMSettings);
+    settings.fileSettings.set_cp2kFileByUser(
+        "template's name; touch qm-injected"
+    );
+
+    runner.execute(
+        _simulationBox,
+        settings.fileSettings,
+        settings.hybridSettings
+    );
+
+    EXPECT_EQ(
+        std::format(
+            "{} 0 0 0 {} {}",
+            utilities::shellQuote(path.string()),
+            utilities::shellQuote(settings.fileSettings.get_cp2kFile()),
+            utilities::shellQuote(settings.fileSettings.get_pointChargeFile())
+        ),
+        runner.getCommand()
+    );
+    EXPECT_FALSE(std::filesystem::exists(_workPath / "qm-injected"));
+}
+
+TEST_F(ExternalQMRunnerTest, cp2kRejectsMissingScript)
+{
+    const auto scriptDirectory = (_workPath / "missing").string();
+
+    Settings settings;
+    settings.qmSettings.set_qmMethodByUser(QMMethod::CP2K);
+    auto runner =
+        QM::Cp2kRunner(settings.qmSettings, settings.externalQMSettings);
+    settings.externalQMSettings.set_qmScriptFullPathByUser(
+        scriptDirectory + "/cp2k_dft.py"
+    );
+    settings.externalQMSettings.finalize();
+
+    EXPECT_THROW_MSG(
+        runner.execute(
+            _simulationBox,
+            settings.fileSettings,
+            settings.hybridSettings
+        ),
+        exc::InputFileException,
+        std::format(
+            "CP2K script file \"{}/cp2k_dft.py\" does not exist.",
             scriptDirectory
         )
     );
