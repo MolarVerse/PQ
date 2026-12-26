@@ -243,6 +243,7 @@ All pipelines are in `.github/workflows/`:
 | `clang_format.yml` | PRs to `main`/`dev`/`NEXT` | clang-format 20.1.3 on every touched C/C++ file, as a whole file |
 | `changelog.yml` | PRs to `dev`/`NEXT` | Script tests + valid changelog fragment required (unless the PR has the `skip-changelog` label) |
 | `gh_checks.yml` | PR events | PR must link an issue (`Closes/Fixes/Resolves/Related to #N`) |
+| `submodule_releases.yml` | PRs to `main`/`dev`/`NEXT`, manual | `external/mstd` and `external/devops` must be pinned to a released tag |
 | `perf.yml` | PRs to `main`/`dev`/`NEXT` | Callgrind instruction-count regression gate |
 | `clang_build.yml` | PRs touching C++/build files | Non-gating clang 20 build and tests |
 | `jekyll-gh-pages.yml` | PRs to `main`/`dev` touching docs/include/src; push to `main` | Sphinx + Doxygen build; deploys the site from `main` |
