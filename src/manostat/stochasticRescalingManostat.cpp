@@ -82,8 +82,7 @@ namespace manostat
         // wraps every position into the resized box.
         auto reconstructMolecule = [&simulationBox](auto molecule)
         {
-            molecule.get_molInfo()->reconstructAtomsAroundCenterOfMass(
-                *simulationBox.get_box()
+            molecule.reconstructAtomsAroundCenterOfMass(*simulationBox.get_box()
             );
         };
 
@@ -103,10 +102,10 @@ namespace manostat
         physicalData.set_density(simulationBox.get_density());
 
         auto scalePositions = [&muSimSpace, &box](auto molecule)
-        { molecule.get_molInfo()->scale(muSimSpace, box); };
+        { molecule.scale(muSimSpace, box); };
 
         auto scaleVelocities = [&invMuSim](auto molecule)
-        { molecule.get_molInfo()->scaleVelocity(invMuSim); };
+        { molecule.scaleVelocity(invMuSim); };
 
         std::ranges::for_each(simulationBox.getMolViews(), scalePositions);
         std::ranges::for_each(simulationBox.getMolViews(), scaleVelocities);

@@ -86,10 +86,9 @@ namespace intraNonBonded
             auto *intraNonBondedContainer =
                 findIntraNonBondedContainerByMolType(molType);
 
-            _intraNonBondedMaps.push_back(IntraNonBondedMap(
-                molecule.get_molInfo(),
-                intraNonBondedContainer
-            ));
+            _intraNonBondedMaps.push_back(
+                IntraNonBondedMap(molecule, intraNonBondedContainer)
+            );
         };
 
         std::ranges::for_each(simulationBox.getMolViews(), fillSingleMap);

@@ -88,20 +88,22 @@ namespace out
         {
             for (const auto &molecule : beads[i].getMolViews())
             {
-                const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
+                const auto nAtoms = molecule.get_molInfo()->get_numberOfAtoms();
                 for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
-                    const auto atomName =
-                        molecule.get_molInfo()->getAtomName(j);
-                    const auto x = molecule.get_molInfo()
-                                       ->getAtomPosition(j)[0]
-                                       .numerical_value_in(angstrom);
-                    const auto y = molecule.get_molInfo()
-                                       ->getAtomPosition(j)[1]
-                                       .numerical_value_in(angstrom);
-                    const auto z = molecule.get_molInfo()
-                                       ->getAtomPosition(j)[2]
-                                       .numerical_value_in(angstrom);
+                    const auto atomName = molecule.getAtomName(j);
+                    const auto x =
+                        molecule.getAtomPosition(j)[0].numerical_value_in(
+                            angstrom
+                        );
+                    const auto y =
+                        molecule.getAtomPosition(j)[1].numerical_value_in(
+                            angstrom
+                        );
+                    const auto z =
+                        molecule.getAtomPosition(j)[2].numerical_value_in(
+                            angstrom
+                        );
 
                     buffer << std::format("{:>5}{}\t", atomName, i + 1);
 
@@ -141,15 +143,15 @@ namespace out
         {
             for (const auto &molecule : beads[i].getMolViews())
             {
-                const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
+                const auto nAtoms = molecule.get_molInfo()->get_numberOfAtoms();
 
                 for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
-                    const auto atomName =
-                        molecule.get_molInfo()->getAtomName(j);
-                    const auto vel = molecule.get_molInfo()
-                                         ->getAtomVelocity(j)
-                                         .numerical_value_in(angstrom / s);
+                    const auto atomName = molecule.getAtomName(j);
+                    const auto vel =
+                        molecule.getAtomVelocity(j).numerical_value_in(
+                            angstrom / s
+                        );
                     const auto velX = vel[0];
                     const auto velY = vel[1];
                     const auto velZ = vel[2];
@@ -202,18 +204,14 @@ namespace out
         {
             for (const auto &molecule : beads[i].getMolViews())
             {
-                const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
+                const auto nAtoms = molecule.get_molInfo()->get_numberOfAtoms();
 
                 for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
-                    const auto atomName =
-                        molecule.get_molInfo()->getAtomName(j);
-                    const auto forceX =
-                        molecule.get_molInfo()->getAtomForce(j)[0];
-                    const auto forceY =
-                        molecule.get_molInfo()->getAtomForce(j)[1];
-                    const auto forceZ =
-                        molecule.get_molInfo()->getAtomForce(j)[2];
+                    const auto atomName = molecule.getAtomName(j);
+                    const auto forceX   = molecule.getAtomForce(j)[0];
+                    const auto forceY   = molecule.getAtomForce(j)[1];
+                    const auto forceZ   = molecule.getAtomForce(j)[2];
 
                     buffer << std::format("{:>5}{}\t", atomName, i + 1);
 

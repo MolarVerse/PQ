@@ -81,32 +81,32 @@ namespace
         MolType                molType
     )
     {
-        const auto oxygen    = std::make_shared<molsys::Atom>();
-        const auto hydrogen1 = std::make_shared<molsys::Atom>();
-        const auto hydrogen2 = std::make_shared<molsys::Atom>();
+        molsys::Atom oxygen;
+        molsys::Atom hydrogen1;
+        molsys::Atom hydrogen2;
 
-        oxygen->set_atomicNumber(AtomNumber{8});
-        oxygen->set_partialCharge(-0.82 * elementary_charge);
-        oxygen->set_qmCharge(-0.9 * elementary_charge);
-        oxygen->set_position(origin);
-        oxygen->set_atomType(AtomType{0});
-        oxygen->set_internalGlobalVDWType(VdwType{0});
-        oxygen->set_force(Force::zero());
+        oxygen.set_atomicNumber(AtomNumber{8});
+        oxygen.set_partialCharge(-0.82 * elementary_charge);
+        oxygen.set_qmCharge(-0.9 * elementary_charge);
+        oxygen.set_position(origin);
+        oxygen.set_atomType(AtomType{0});
+        oxygen.set_internalGlobalVDWType(VdwType{0});
+        oxygen.set_force(Force::zero());
 
-        hydrogen1->set_atomicNumber(AtomNumber{1});
-        hydrogen1->set_partialCharge(0.41 * elementary_charge);
-        hydrogen1->set_qmCharge(0.45 * elementary_charge);
-        hydrogen1->set_position(
+        hydrogen1.set_atomicNumber(AtomNumber{1});
+        hydrogen1.set_partialCharge(0.41 * elementary_charge);
+        hydrogen1.set_qmCharge(0.45 * elementary_charge);
+        hydrogen1.set_position(
             origin + Pos3D{geometry.oh1, 0.0 * angstrom, 0.0 * angstrom}
         );
-        hydrogen1->set_atomType(AtomType{1});
-        hydrogen1->set_internalGlobalVDWType(VdwType{0});
-        hydrogen1->set_force(Force::zero());
+        hydrogen1.set_atomType(AtomType{1});
+        hydrogen1.set_internalGlobalVDWType(VdwType{0});
+        hydrogen1.set_force(Force::zero());
 
-        hydrogen2->set_atomicNumber(AtomNumber{1});
-        hydrogen2->set_partialCharge(0.41 * elementary_charge);
-        hydrogen2->set_qmCharge(0.45 * elementary_charge);
-        hydrogen2->set_position(
+        hydrogen2.set_atomicNumber(AtomNumber{1});
+        hydrogen2.set_partialCharge(0.41 * elementary_charge);
+        hydrogen2.set_qmCharge(0.45 * elementary_charge);
+        hydrogen2.set_position(
             origin +
             Pos3D{
                 geometry.oh2 * mstd::cos(geometry.angle),
@@ -114,25 +114,27 @@ namespace
                 0.0 * angstrom
             }
         );
-        hydrogen2->set_atomType(AtomType{1});
-        hydrogen2->set_internalGlobalVDWType(VdwType{0});
-        hydrogen2->set_force(Force::zero());
+        hydrogen2.set_atomType(AtomType{1});
+        hydrogen2.set_internalGlobalVDWType(VdwType{0});
+        hydrogen2.set_force(Force::zero());
 
-        molsys::Molecule water;
+        molsys::Molecule water{MolType{0}};
         water.set_moltype(molType);
         water.set_hybridZone(zone);
         water.set_smoothingFactor(0.25);
-        water.add_atoms(oxygen);
-        water.add_atoms(hydrogen1);
-        water.add_atoms(hydrogen2);
+
+        simulationBox.addMolecule(
+            {.molecule = water, .atoms = {oxygen, hydrogen1, hydrogen2}}
+        );
 
         if (!active)
-            water.deactivateMolecule();
-
-        simulationBox.add_atoms(oxygen);
-        simulationBox.add_atoms(hydrogen1);
-        simulationBox.add_atoms(hydrogen2);
-        simulationBox.add_molecules(water);
+        {
+            simulationBox
+                .getMolView(
+                    MoleculeIndex{simulationBox.getNumberOfMolecules() - 1}
+                )
+                .deactivateMolecule();
+        }
     }
 
     void addWater(
@@ -185,7 +187,7 @@ namespace
 
         model.calculate(simBox, data);
 
-        const auto mol        = simBox.get_molecules(MoleculeIndex{0});
+        const auto mol        = simBox.getMolView(MoleculeIndex{0});
         const auto totalForce = mol.getAtomForce(MolecularAtomIndex{0}) +
                                 mol.getAtomForce(MolecularAtomIndex{1}) +
                                 mol.getAtomForce(MolecularAtomIndex{2});
@@ -225,7 +227,7 @@ namespace
 
         model.calculate(simBox, data);
 
-        const auto mol     = simBox.get_molecules(MoleculeIndex{0});
+        const auto mol     = simBox.getMolView(MoleculeIndex{0});
         Force3D    total   = Force3D::zero();
         Force      biggest = 1.0 * kcal_per_mol / angstrom;
 
@@ -542,7 +544,7 @@ namespace
     void resetForces(molsys::SimulationBox &simulationBox)
     {
         for (auto molecule : simulationBox.getMolViews())
-            molecule.get_molInfo()->setAtomForcesToZero();
+            molecule.setAtomForcesToZero();
     }
 
 }   // namespace
@@ -1419,9 +1421,9 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
         {15.0 * angstrom, 15.0 * angstrom, 15.0 * angstrom}
     );
 
-    molsys::Molecule mol1;
+    molsys::Molecule mol1{MolType{0}};
     mol1.set_moltype(MolType{1});
-    molsys::Molecule mol2;
+    molsys::Molecule mol2{MolType{0}};
     mol2.set_moltype(MolType{2});
 
     molsys::Atom atom1;
@@ -1826,9 +1828,9 @@ TEST(SimulationBoxViews, ConstAndMutableWaterViewsFilterCorrectly)
     for ([[maybe_unused]] const auto &molecule : waterView) ++water;
     EXPECT_EQ(water, 1);
     EXPECT_EQ(
-        simBox.get_molecules(MoleculeIndex{0})
+        simBox.getMolView(MoleculeIndex{0})
             .get_atoms(MolecularAtomIndex{0})
-            ->get_atomicNumber(),
+            .get_atomicNumber(),
         AtomNumber{8}
     );
 }

@@ -27,6 +27,7 @@
 
 #include "adam.hpp"
 #include "atom.hpp"
+#include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
 #include "units/unit_types.hpp"
@@ -46,10 +47,13 @@ namespace
         molsys::OrthorhombicBox orthoBox{boxDims};
         box.setBox(orthoBox, false);
 
-        auto atom = std::make_shared<molsys::Atom>();
-        atom->set_position(pos);
-        atom->set_force(force);
-        box.add_atoms(atom);
+        molsys::Atom atom;
+        atom.set_position(pos);
+        atom.set_force(force);
+
+        box.addMolecule(
+            {.molecule = molsys::Molecule{MolType{0}}, .atoms = {atom}}
+        );
 
         return box;
     }
@@ -107,7 +111,7 @@ TEST(TestAdam, updateAtStepOneReducesToLearningRateTimesSignOfForce)
     adam.update(learningRate, 1U, box);
 
     // Per-component direction is preserved (no aliasing across xyz in Adam).
-    const auto pos = box.getAtomsNew()[0].get_position();
+    const auto pos = box.get_atoms()[0].get_position();
     EXPECT_GT(
         pos[0].numerical_value_in(angstrom),
         0.0
@@ -152,7 +156,7 @@ TEST(TestAdam, updateStoresOldPosition)
     adam.update(0.01, 1U, box);
 
     EXPECT_EQ(
-        box.getAtomsNew()[0].get_positionOld(),
+        box.get_atoms()[0].get_positionOld(),
         linalg::Vec3D(3.0, 4.0, 5.0) * angstrom
     );
 }
@@ -173,8 +177,8 @@ TEST(TestAdam, updateAppliesPBCToNewPosition)
     adam.update(/*learningRate=*/0.5, /*step=*/1U, box);
 
     // After step pos[0] ≈ 9.99 + 0.5 ≈ 10.49 → wraps to ≈ 0.49.
-    EXPECT_LT(box.getAtomsNew()[0].get_position()[0], 1.0 * angstrom);
-    EXPECT_GE(box.getAtomsNew()[0].get_position()[0], 0.0 * angstrom);
+    EXPECT_LT(box.get_atoms()[0].get_position()[0], 1.0 * angstrom);
+    EXPECT_GE(box.get_atoms()[0].get_position()[0], 0.0 * angstrom);
 }
 
 TEST(TestAdam, updateLeavesPositionUnchangedWhenForceIsZero)
@@ -190,7 +194,7 @@ TEST(TestAdam, updateLeavesPositionUnchangedWhenForceIsZero)
     adam.update(0.1, 1U, box);
 
     EXPECT_EQ(
-        box.getAtomsNew()[0].get_position(),
+        box.get_atoms()[0].get_position(),
         linalg::Vec3D(1.0, 2.0, 3.0) * angstrom
     );
 }

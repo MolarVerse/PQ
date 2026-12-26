@@ -24,7 +24,7 @@
 #define FORCE_FIELD__FORCE_FIELD_HPP
 
 #include "coulombPotential.hpp"
-#include "molecule.hpp"
+#include "molView.hpp"
 #include "nonCoulombPotential.hpp"
 #include "physicalData.hpp"
 
@@ -35,8 +35,8 @@ namespace ff
         const pot::CoulombPotential &coulombPotential,
         pot::NonCoulombPotential    &nonCoulombPotential,
         physicalData::PhysicalData  &physicalData,
-        const molsys::Molecule      *molecule_i,
-        const molsys::Molecule      *molecule_j,
+        molsys::MolView              molecule_i,
+        molsys::MolView              molecule_j,
         MolecularAtomIndex           atomIndex1,
         MolecularAtomIndex           atomIndex2,
         const Distance              &distance,

@@ -40,8 +40,8 @@ namespace connectivity
         using ConnectivityElement::ConnectivityElement;
 
         Bond(
-            molsys::Molecule *,
-            molsys::Molecule *,
+            molsys::MolView,
+            molsys::MolView,
             MolecularAtomIndex,
             MolecularAtomIndex
         );

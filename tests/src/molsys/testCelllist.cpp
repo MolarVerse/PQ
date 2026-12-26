@@ -306,14 +306,13 @@ TEST_F(TestCellList, addMoleculesToCellsRejectsNonFinitePositions)
 {
     _cellList->determineCellSize(_simulationBox->getBoxDimensions());
 
-    auto molecule = molsys::Molecule();
+    molsys::Molecule molecule{MolType{0}};
 
-    const auto atom = std::make_shared<molsys::Atom>();
-    const auto nan  = std::numeric_limits<double>::quiet_NaN();
-    atom->set_position(linalg::Vec3D(nan, nan, nan) * angstrom);
+    molsys::Atom atom;
+    const auto   nan = std::numeric_limits<double>::quiet_NaN();
+    atom.set_position(linalg::Vec3D(nan, nan, nan) * angstrom);
 
-    molecule.add_atoms(atom);
-    _simulationBox->add_molecules(molecule);
+    _simulationBox->addMolecule({.molecule = molecule, .atoms = {atom}});
 
     EXPECT_THROW_MSG(
         _cellList->addMoleculesToCells(*_simulationBox),
@@ -341,13 +340,12 @@ TEST_F(TestCellList, addMoleculesToCellsRejectsUninitializedCells)
     auto cellList = molsys::CellList();
     cellList.determineCellSize(_simulationBox->getBoxDimensions());
 
-    auto molecule = molsys::Molecule();
+    molsys::Molecule molecule{MolType{0}};
 
-    const auto atom = std::make_shared<molsys::Atom>();
-    atom->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    molsys::Atom atom;
+    atom.set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
 
-    molecule.add_atoms(atom);
-    _simulationBox->add_molecules(molecule);
+    _simulationBox->addMolecule({.molecule = molecule, .atoms = {atom}});
 
     EXPECT_THROW_MSG(
         cellList.addMoleculesToCells(*_simulationBox),
@@ -377,18 +375,16 @@ TEST_F(TestCellList, updateCellList)
         settings.generalSettings
     ));
 
-    auto molecule = molsys::Molecule();
+    molsys::Molecule molecule{MolType{0}};
 
-    const auto atom1 = std::make_shared<molsys::Atom>();
-    const auto atom2 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
 
-    atom1->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
-    atom2->set_position(linalg::Vec3D(6.0, 7.0, 8.0) * angstrom);
+    atom1.set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    atom2.set_position(linalg::Vec3D(6.0, 7.0, 8.0) * angstrom);
 
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-
-    _simulationBox->add_molecules(molecule);
+    _simulationBox->addMolecule({.molecule = molecule, .atoms = {atom1, atom2}}
+    );
 
     _cellList->setup(*_simulationBox, coulombRadiusCutoff);
     auto cellSizeOld = _cellList->getCellSize();

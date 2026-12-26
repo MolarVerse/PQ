@@ -52,11 +52,11 @@ namespace cv
          * SimulationBox::findMoleculeByGlobalAtomIndex but names the CV.
          */
         std::vector<molsys::Atom *> resolveAtoms(
-            const CVSpec                &spec,
-            const molsys::SimulationBox &simulationBox
+            const CVSpec          &spec,
+            molsys::SimulationBox &simulationBox
         )
         {
-            const auto atoms = simulationBox.getAtomsNew();
+            auto &atoms{simulationBox.get_atoms()};
 
             std::vector<molsys::Atom *> resolved;
             resolved.reserve(spec.atomIndices.size());
@@ -76,9 +76,7 @@ namespace cv
                     );
                 }
 
-                resolved.emplace_back(
-                    &atoms[static_cast<std::ptrdiff_t>(index.get())]
-                );
+                resolved.emplace_back(&atoms[index.get()]);
             }
 
             return resolved;
@@ -124,7 +122,7 @@ namespace cv
      * @param simulationBox The simulation box containing the atoms
      * @return An instance of AnyCV representing the created collective variable
      */
-    AnyCV makeCV(const CVSpec &spec, const molsys::SimulationBox &simulationBox)
+    AnyCV makeCV(const CVSpec &spec, molsys::SimulationBox &simulationBox)
     {
         const auto atoms = resolveAtoms(spec, simulationBox);
 
@@ -153,8 +151,8 @@ namespace cv
      * instances
      */
     CVRegistry makeCVs(
-        std::span<const CVSpec>      specs,
-        const molsys::SimulationBox &simulationBox
+        std::span<const CVSpec> specs,
+        molsys::SimulationBox  &simulationBox
     )
     {
         CVRegistry cvs;

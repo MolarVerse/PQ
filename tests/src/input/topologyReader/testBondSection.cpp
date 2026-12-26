@@ -51,12 +51,12 @@ TEST_F(TestTopologySection, processSectionBond)
 
     EXPECT_EQ(bonds.size(), 1);
     EXPECT_EQ(
-        bonds[0].get_molecules()[0],
-        &simBox.get_molecules(MoleculeIndex{0})
+        bonds[0].get_molecules()[0].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{0}).get_molInfo()
     );
     EXPECT_EQ(
-        bonds[0].get_molecules()[1],
-        &(simBox.get_molecules(MoleculeIndex{1}))
+        bonds[0].get_molecules()[1].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()
     );
     EXPECT_EQ(bonds[0].get_atomIndices()[0], MolecularAtomIndex{0});
     EXPECT_EQ(bonds[0].get_atomIndices()[1], MolecularAtomIndex{0});

@@ -213,7 +213,7 @@ namespace thermostat
             chi[length - 1] += 0.5 * subStep * force(length - 1);
         }
 
-        for (auto &atom : simulationBox.getAtomsNew())
+        for (auto &atom : simulationBox.get_atoms())
         {
             atom.set_velocity(velocityScale * atom.get_velocity());
         }

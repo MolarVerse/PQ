@@ -54,12 +54,9 @@
 TEST_F(TestSetup, setAtomNames)
 {
     molsys::Molecule molecule{MolType{1}};
-    const auto       atom1 = std::make_shared<molsys::Atom>();
-    const auto       atom2 = std::make_shared<molsys::Atom>();
-    const auto       atom3 = std::make_shared<molsys::Atom>();
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-    molecule.add_atoms(atom3);
+    molsys::Atom     atom1;
+    molsys::Atom     atom2;
+    molsys::Atom     atom3;
 
     const molsys::Molecule qmMolecule{MolType{0}};
 
@@ -69,19 +66,19 @@ TEST_F(TestSetup, setAtomNames)
     moleculeType.add_atomNames("H");
     moleculeType.add_atomNames("H");
 
-    _engine->get_simulationBox().add_molecules(molecule);
-    _engine->get_simulationBox().add_molecules(qmMolecule);
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule, .atoms = {atom1, atom2, atom3}}
+    );
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = qmMolecule, .atoms = {}}
+    );
     _engine->get_simulationBox().add_moleculeTypes(moleculeType);
-
-    _engine->get_simulationBox().add_atoms(atom1);
-    _engine->get_simulationBox().add_atoms(atom2);
-    _engine->get_simulationBox().add_atoms(atom3);
 
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.setAtomNames();
 
     const auto molceule =
-        _engine->get_simulationBox().get_molecules(MoleculeIndex{0});
+        _engine->get_simulationBox().getMolView(MoleculeIndex{0});
     EXPECT_EQ(molceule.getAtomName(MolecularAtomIndex{0}), "Zn");
     EXPECT_EQ(molceule.getAtomName(MolecularAtomIndex{1}), "H");
     EXPECT_EQ(molceule.getAtomName(MolecularAtomIndex{2}), "H");
@@ -90,12 +87,9 @@ TEST_F(TestSetup, setAtomNames)
 TEST_F(TestSetup, setAtomTypes)
 {
     molsys::Molecule molecule{MolType{1}};
-    const auto       atom1 = std::make_shared<molsys::Atom>();
-    const auto       atom2 = std::make_shared<molsys::Atom>();
-    const auto       atom3 = std::make_shared<molsys::Atom>();
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-    molecule.add_atoms(atom3);
+    molsys::Atom     atom1;
+    molsys::Atom     atom2;
+    molsys::Atom     atom3;
 
     const molsys::Molecule qmMolecule{MolType{0}};
 
@@ -108,32 +102,31 @@ TEST_F(TestSetup, setAtomTypes)
     moleculeType.add_externalAtomTypes(ExtAtomType{1});
     moleculeType.add_externalAtomTypes(ExtAtomType{2});
 
-    _engine->get_simulationBox().add_molecules(molecule);
-    _engine->get_simulationBox().add_molecules(qmMolecule);
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule, .atoms = {atom1, atom2, atom3}}
+    );
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = qmMolecule, .atoms = {}}
+    );
     _engine->get_simulationBox().add_moleculeTypes(moleculeType);
-
-    _engine->get_simulationBox().add_atoms(atom1);
-    _engine->get_simulationBox().add_atoms(atom2);
-    _engine->get_simulationBox().add_atoms(atom3);
 
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.setAtomTypes();
 
-    auto molecule2 =
-        _engine->get_simulationBox().get_molecules(MoleculeIndex{0});
+    auto molecule2 = _engine->get_simulationBox().getMolView(MoleculeIndex{0});
     EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{0}), AtomType{0});
     EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{1}), AtomType{1});
     EXPECT_EQ(molecule2.getAtomType(MolecularAtomIndex{2}), AtomType{2});
     EXPECT_EQ(
-        molecule2.get_atoms(MolecularAtomIndex{0})->get_externalAtomType(),
+        molecule2.get_atoms(MolecularAtomIndex{0}).get_externalAtomType(),
         ExtAtomType{0}
     );
     EXPECT_EQ(
-        molecule2.get_atoms(MolecularAtomIndex{1})->get_externalAtomType(),
+        molecule2.get_atoms(MolecularAtomIndex{1}).get_externalAtomType(),
         ExtAtomType{1}
     );
     EXPECT_EQ(
-        molecule2.get_atoms(MolecularAtomIndex{2})->get_externalAtomType(),
+        molecule2.get_atoms(MolecularAtomIndex{2}).get_externalAtomType(),
         ExtAtomType{2}
     );
 }
@@ -141,12 +134,9 @@ TEST_F(TestSetup, setAtomTypes)
 TEST_F(TestSetup, setExternalVDWTypes)
 {
     molsys::Molecule molecule{MolType{1}};
-    const auto       atom1 = std::make_shared<molsys::Atom>();
-    const auto       atom2 = std::make_shared<molsys::Atom>();
-    const auto       atom3 = std::make_shared<molsys::Atom>();
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-    molecule.add_atoms(atom3);
+    molsys::Atom     atom1;
+    molsys::Atom     atom2;
+    molsys::Atom     atom3;
 
     const molsys::Molecule qmMolecule{MolType{0}};
 
@@ -156,19 +146,19 @@ TEST_F(TestSetup, setExternalVDWTypes)
     moleculeType.add_externalGlobalVDWTypes(ExtVdwType{1});
     moleculeType.add_externalGlobalVDWTypes(ExtVdwType{2});
 
-    _engine->get_simulationBox().add_molecules(molecule);
-    _engine->get_simulationBox().add_molecules(qmMolecule);
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule, .atoms = {atom1, atom2, atom3}}
+    );
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = qmMolecule, .atoms = {}}
+    );
     _engine->get_simulationBox().add_moleculeTypes(moleculeType);
-
-    _engine->get_simulationBox().add_atoms(atom1);
-    _engine->get_simulationBox().add_atoms(atom2);
-    _engine->get_simulationBox().add_atoms(atom3);
 
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.setExternalVDWTypes();
 
-    const auto &moleculeResult =
-        _engine->get_simulationBox().get_molecules(MoleculeIndex{0});
+    const auto moleculeResult =
+        _engine->get_simulationBox().getMolView(MoleculeIndex{0});
 
     EXPECT_EQ(moleculeResult.getExternalGlobalVDWTypes()[0], ExtVdwType{0});
     EXPECT_EQ(moleculeResult.getExternalGlobalVDWTypes()[1], ExtVdwType{1});
@@ -178,12 +168,9 @@ TEST_F(TestSetup, setExternalVDWTypes)
 TEST_F(TestSetup, setPartialCharges)
 {
     molsys::Molecule molecule{MolType{1}};
-    const auto       atom1 = std::make_shared<molsys::Atom>();
-    const auto       atom2 = std::make_shared<molsys::Atom>();
-    const auto       atom3 = std::make_shared<molsys::Atom>();
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-    molecule.add_atoms(atom3);
+    molsys::Atom     atom1;
+    molsys::Atom     atom2;
+    molsys::Atom     atom3;
 
     const molsys::Molecule qmMolecule{MolType{0}};
 
@@ -193,19 +180,19 @@ TEST_F(TestSetup, setPartialCharges)
     moleculeType.add_partialCharges(1.0 * elementary_charge);
     moleculeType.add_partialCharges(2.0 * elementary_charge);
 
-    _engine->get_simulationBox().add_molecules(molecule);
-    _engine->get_simulationBox().add_molecules(qmMolecule);
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule, .atoms = {atom1, atom2, atom3}}
+    );
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = qmMolecule, .atoms = {}}
+    );
     _engine->get_simulationBox().add_moleculeTypes(moleculeType);
-
-    _engine->get_simulationBox().add_atoms(atom1);
-    _engine->get_simulationBox().add_atoms(atom2);
-    _engine->get_simulationBox().add_atoms(atom3);
 
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.setPartialCharges();
 
-    const auto &moleculeResult =
-        _engine->get_simulationBox().get_molecules(MoleculeIndex{0});
+    const auto moleculeResult =
+        _engine->get_simulationBox().getMolView(MoleculeIndex{0});
 
     EXPECT_EQ(moleculeResult.getPartialCharges()[0], 0.0 * elementary_charge);
     EXPECT_EQ(moleculeResult.getPartialCharges()[1], 1.0 * elementary_charge);
@@ -215,22 +202,21 @@ TEST_F(TestSetup, setPartialCharges)
 TEST_F(TestSetup, testSetAtomMasses)
 {
     molsys::Molecule molecule{MolType{1}};
-    const auto       atom1 = std::make_shared<molsys::Atom>();
-    const auto       atom2 = std::make_shared<molsys::Atom>();
-    const auto       atom3 = std::make_shared<molsys::Atom>();
-    atom1->set_name("C");
-    atom2->set_name("H");
-    atom3->set_name("O");
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-    molecule.add_atoms(atom3);
+    molsys::Atom     atom1;
+    molsys::Atom     atom2;
+    molsys::Atom     atom3;
+    atom1.set_name("C");
+    atom2.set_name("H");
+    atom3.set_name("O");
 
-    _engine->get_simulationBox().add_molecules(molecule);
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule, .atoms = {atom1, atom2, atom3}}
+    );
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.setAtomMasses();
 
-    const auto &moleculeResult =
-        _engine->get_simulationBox().get_molecules(MoleculeIndex{0});
+    const auto moleculeResult =
+        _engine->get_simulationBox().getMolView(MoleculeIndex{0});
 
     EXPECT_DOUBLE_EQ(
         moleculeResult.getAtomMass(MolecularAtomIndex{0})
@@ -252,17 +238,16 @@ TEST_F(TestSetup, testSetAtomMasses)
 TEST_F(TestSetup, testSetAtomMassesThrowsError)
 {
     molsys::Molecule molecule{MolType{1}};
-    const auto       atom1 = std::make_shared<molsys::Atom>();
-    const auto       atom2 = std::make_shared<molsys::Atom>();
-    const auto       atom3 = std::make_shared<molsys::Atom>();
-    atom1->set_name("C");
-    atom2->set_name("H");
-    atom3->set_name("L");
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-    molecule.add_atoms(atom3);
+    molsys::Atom     atom1;
+    molsys::Atom     atom2;
+    molsys::Atom     atom3;
+    atom1.set_name("C");
+    atom2.set_name("H");
+    atom3.set_name("L");
 
-    _engine->get_simulationBox().add_molecules(molecule);
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule, .atoms = {atom1, atom2, atom3}}
+    );
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     ASSERT_THROW_MSG(
         simulationBoxSetup.setAtomMasses(),
@@ -274,22 +259,21 @@ TEST_F(TestSetup, testSetAtomMassesThrowsError)
 TEST_F(TestSetup, testSetAtomicNumbers)
 {
     molsys::Molecule molecule{MolType{1}};
-    const auto       atom1 = std::make_shared<molsys::Atom>();
-    const auto       atom2 = std::make_shared<molsys::Atom>();
-    const auto       atom3 = std::make_shared<molsys::Atom>();
-    atom1->set_name("C");
-    atom2->set_name("H");
-    atom3->set_name("O");
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-    molecule.add_atoms(atom3);
+    molsys::Atom     atom1;
+    molsys::Atom     atom2;
+    molsys::Atom     atom3;
+    atom1.set_name("C");
+    atom2.set_name("H");
+    atom3.set_name("O");
 
-    _engine->get_simulationBox().add_molecules(molecule);
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule, .atoms = {atom1, atom2, atom3}}
+    );
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.setAtomicNumbers();
 
-    const auto &moleculeResult =
-        _engine->get_simulationBox().get_molecules(MoleculeIndex{0});
+    const auto moleculeResult =
+        _engine->get_simulationBox().getMolView(MoleculeIndex{0});
 
     EXPECT_EQ(
         moleculeResult.getAtomicNumber(MolecularAtomIndex{0}),
@@ -308,17 +292,16 @@ TEST_F(TestSetup, testSetAtomicNumbers)
 TEST_F(TestSetup, testSetAtomicNumbersThrowsError)
 {
     molsys::Molecule molecule{MolType{1}};
-    const auto       atom1 = std::make_shared<molsys::Atom>();
-    const auto       atom2 = std::make_shared<molsys::Atom>();
-    const auto       atom3 = std::make_shared<molsys::Atom>();
-    atom1->set_name("C");
-    atom2->set_name("H");
-    atom3->set_name("L");
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-    molecule.add_atoms(atom3);
+    molsys::Atom     atom1;
+    molsys::Atom     atom2;
+    molsys::Atom     atom3;
+    atom1.set_name("C");
+    atom2.set_name("H");
+    atom3.set_name("L");
 
-    _engine->get_simulationBox().add_molecules(molecule);
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule, .atoms = {atom1, atom2, atom3}}
+    );
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     ASSERT_THROW_MSG(
         simulationBoxSetup.setAtomicNumbers(),
@@ -330,32 +313,31 @@ TEST_F(TestSetup, testSetAtomicNumbersThrowsError)
 TEST_F(TestSetup, testSetMolMass)
 {
     molsys::Molecule molecule1{MolType{1}};
-    const auto       atom1 = std::make_shared<molsys::Atom>();
-    const auto       atom2 = std::make_shared<molsys::Atom>();
-    const auto       atom3 = std::make_shared<molsys::Atom>();
-    atom1->set_name("C");
-    atom2->set_name("H");
-    atom3->set_name("O");
-    molecule1.add_atoms(atom1);
-    molecule1.add_atoms(atom2);
-    molecule1.add_atoms(atom3);
+    molsys::Atom     atom1;
+    molsys::Atom     atom2;
+    molsys::Atom     atom3;
+    atom1.set_name("C");
+    atom2.set_name("H");
+    atom3.set_name("O");
 
     molsys::Molecule molecule2{MolType{2}};
-    const auto       atom4 = std::make_shared<molsys::Atom>();
-    const auto       atom5 = std::make_shared<molsys::Atom>();
-    atom4->set_name("H");
-    atom5->set_name("H");
-    molecule2.add_atoms(atom4);
-    molecule2.add_atoms(atom5);
+    molsys::Atom     atom4;
+    molsys::Atom     atom5;
+    atom4.set_name("H");
+    atom5.set_name("H");
 
-    _engine->get_simulationBox().add_molecules(molecule1);
-    _engine->get_simulationBox().add_molecules(molecule2);
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule1, .atoms = {atom1, atom2, atom3}}
+    );
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule2, .atoms = {atom4, atom5}}
+    );
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.setAtomMasses();
 
     EXPECT_DOUBLE_EQ(
         _engine->get_simulationBox()
-            .get_molecules(MoleculeIndex{0})
+            .getMolView(MoleculeIndex{0})
             .getMolMass()
             .numerical_value_in(g_per_mol),
         12.0107 + (1 * 1.00794) + 15.9994
@@ -365,23 +347,27 @@ TEST_F(TestSetup, testSetMolMass)
 TEST_F(TestSetup, testSetTotalCharge)
 {
     molsys::Molecule molecule{MolType{1}};
-    const auto       atom1 = std::make_shared<molsys::Atom>();
-    const auto       atom2 = std::make_shared<molsys::Atom>();
-    const auto       atom3 = std::make_shared<molsys::Atom>();
-    atom1->set_name("C");
-    atom2->set_name("H");
-    atom3->set_name("O");
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-    molecule.add_atoms(atom3);
+    molsys::Atom     atom1;
+    molsys::Atom     atom2;
+    molsys::Atom     atom3;
+    atom1.set_name("C");
+    atom2.set_name("H");
+    atom3.set_name("O");
 
-    molecule.setPartialCharges(
-        {0.1 * elementary_charge,
-         0.2 * elementary_charge,
-         -0.4 * elementary_charge}
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule, .atoms = {atom1, atom2, atom3}}
     );
-
-    _engine->get_simulationBox().add_molecules(molecule);
+    _engine->get_simulationBox()
+        .getMolView(
+            MoleculeIndex{
+                _engine->get_simulationBox().getNumberOfMolecules() - 1
+            }
+        )
+        .setPartialCharges(
+            {0.1 * elementary_charge,
+             0.2 * elementary_charge,
+             -0.4 * elementary_charge}
+        );
     setup::SimulationBoxSetup simulationBoxSetup(*_engine);
     simulationBoxSetup.calculateTotalCharge();
 
@@ -506,22 +492,26 @@ TEST_F(TestSetup, testCheckZeroVelocities)
     setup::SimulationBoxSetup simBoxSetup(*_engine);
     auto                     &simBox = _engine->get_simulationBox();
 
-    const auto atom1 = std::make_shared<molsys::Atom>();
-    const auto atom2 = std::make_shared<molsys::Atom>();
-    atom1->set_velocity(linalg::Vec3D{8e-10, 0.0, 0.0} * angstrom / s);
-    atom2->set_velocity(linalg::Vec3D{1.0, 2.0, 3.0} * angstrom / s);
-    simBox.add_atoms(atom1);
-    simBox.add_atoms(atom2);
+    molsys::Atom atom1;
+    molsys::Atom atom2;
+    atom1.set_velocity(linalg::Vec3D{8e-10, 0.0, 0.0} * angstrom / s);
+    atom2.set_velocity(linalg::Vec3D{1.0, 2.0, 3.0} * angstrom / s);
+    molsys::Molecule molecule{MolType{0}};
+    simBox.addMolecule({.molecule = molecule, .atoms = {atom1, atom2}});
     simBoxSetup.checkZeroVelocities();
 
     EXPECT_FALSE(setup::SimulationBoxSetup::getZeroVelocities());
 
-    atom2->set_velocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
+    simBox.getMolView(MoleculeIndex{simBox.getNumberOfMolecules() - 1})
+        .get_atoms()[1]
+        .set_velocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
     simBoxSetup.checkZeroVelocities();
 
     EXPECT_FALSE(setup::SimulationBoxSetup::getZeroVelocities());
 
-    atom1->set_velocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
+    simBox.getMolView(MoleculeIndex{simBox.getNumberOfMolecules() - 1})
+        .get_atoms()[0]
+        .set_velocity(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom / s);
     simBoxSetup.checkZeroVelocities();
 
     EXPECT_TRUE(setup::SimulationBoxSetup::getZeroVelocities());
@@ -539,36 +529,45 @@ TEST_F(TestSetup, testFullSetup)
     _settings->forceFieldSettings.set_typeByUser(ForceFieldType::ON);
 
     molsys::Molecule molecule1{MolType{1}};
-    const auto       atom1 = std::make_shared<molsys::Atom>();
-    const auto       atom2 = std::make_shared<molsys::Atom>();
-    const auto       atom3 = std::make_shared<molsys::Atom>();
-    atom1->set_name("C");
-    atom2->set_name("H");
-    atom3->set_name("O");
-    molecule1.add_atoms(atom1);
-    molecule1.add_atoms(atom2);
-    molecule1.add_atoms(atom3);
+    molsys::Atom     atom1;
+    molsys::Atom     atom2;
+    molsys::Atom     atom3;
+    atom1.set_name("C");
+    atom2.set_name("H");
+    atom3.set_name("O");
 
-    molecule1.setPartialCharges(
-        {0.1 * elementary_charge,
-         0.2 * elementary_charge,
-         -0.4 * elementary_charge}
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule1, .atoms = {atom1, atom2, atom3}}
     );
+
+    _engine->get_simulationBox()
+        .getMolView(
+            MoleculeIndex{
+                _engine->get_simulationBox().getNumberOfMolecules() - 1
+            }
+        )
+        .setPartialCharges(
+            {0.1 * elementary_charge,
+             0.2 * elementary_charge,
+             -0.4 * elementary_charge}
+        );
 
     molsys::Molecule molecule2{MolType{2}};
-    const auto       atom4 = std::make_shared<molsys::Atom>();
-    const auto       atom5 = std::make_shared<molsys::Atom>();
-    atom4->set_name("H");
-    atom5->set_name("H");
-    molecule2.add_atoms(atom4);
-    molecule2.add_atoms(atom5);
-
-    molecule2.setPartialCharges(
-        {0.1 * elementary_charge, 0.2 * elementary_charge}
+    molsys::Atom     atom4;
+    molsys::Atom     atom5;
+    atom4.set_name("H");
+    atom5.set_name("H");
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule2, .atoms = {atom4, atom5}}
     );
 
-    _engine->get_simulationBox().add_molecules(molecule1);
-    _engine->get_simulationBox().add_molecules(molecule2);
+    _engine->get_simulationBox()
+        .getMolView(
+            MoleculeIndex{
+                _engine->get_simulationBox().getNumberOfMolecules() - 1
+            }
+        )
+        .setPartialCharges({0.1 * elementary_charge, 0.2 * elementary_charge});
 
     auto moleculeType1 = molsys::MoleculeType(MolType{1});
     auto moleculeType2 = molsys::MoleculeType(MolType{2});
@@ -624,12 +623,13 @@ TEST_F(TestSetup, testWriteSetupInfo)
 {
     auto &simBox = _engine->get_simulationBox();
 
-    const auto atom1 = std::make_shared<molsys::Atom>();
-    const auto atom2 = std::make_shared<molsys::Atom>();
-    simBox.add_atoms(atom1);
-    simBox.add_atoms(atom2);
+    molsys::Atom atom1;
+    molsys::Atom atom2;
+    simBox.addMolecule(
+        {.molecule = molsys::Molecule{MolType{0}}, .atoms = {atom1, atom2}}
+    );
     auto simBox2 = simBox;
-    simBox.copy(simBox2);
+    simBox       = simBox2;
 
     simBox.set_totalMass(13.05 * g_per_mol);
     simBox.set_totalCharge(-7.03 * elementary_charge);
@@ -827,11 +827,12 @@ TEST_F(TestZeroVelocityWarning, SilentWithNonZeroVelocity)
 {
     auto &simBox = _engine->get_simulationBox();
 
-    const auto atom1 = std::make_shared<molsys::Atom>();
-    const auto atom2 = std::make_shared<molsys::Atom>();
-    atom2->set_velocity(linalg::Vec3D{0.0, 0.0, 1.0} * angstrom / s);
-    simBox.add_atoms(atom1);
-    simBox.add_atoms(atom2);
+    molsys::Atom atom1;
+    molsys::Atom atom2;
+    atom2.set_velocity(linalg::Vec3D{0.0, 0.0, 1.0} * angstrom / s);
+    simBox.addMolecule(
+        {.molecule = molsys::Molecule{MolType{0}}, .atoms = {atom1, atom2}}
+    );
 
     setup::SimulationBoxSetup simBoxSetup(*_engine);
     simBoxSetup.checkZeroVelocities();

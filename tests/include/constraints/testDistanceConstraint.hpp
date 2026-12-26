@@ -47,8 +47,9 @@ class TestDistanceConstraint : public ::testing::Test
     std::unique_ptr<molsys::SimulationBox>           _box;
     std::unique_ptr<constraints::DistanceConstraint> _distanceConstraint;
 
-    std::shared_ptr<molsys::Atom> _atom1;
-    std::shared_ptr<molsys::Atom> _atom2;
+    // point into the atoms of _box, which are not reallocated after SetUp
+    molsys::Atom *_atom1 = nullptr;
+    molsys::Atom *_atom2 = nullptr;
 
     Distance             _lowerDistance  = 1.0 * angstrom;
     Distance             _upperDistance  = 3.0 * angstrom;
@@ -61,22 +62,22 @@ class TestDistanceConstraint : public ::testing::Test
 
 inline void TestDistanceConstraint::SetUp()
 {
-    auto molecule1 = molsys::Molecule();
+    molsys::Molecule molecule1{MolType{0}};
 
-    _atom1 = std::make_shared<molsys::Atom>();
-    _atom2 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
 
-    _atom1->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    _atom2->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    atom1.set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom2.set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
 
-    _atom1->set_force(Force3D::zero());
-    _atom2->set_force(Force3D::zero());
-
-    molecule1.add_atoms(_atom1);
-    molecule1.add_atoms(_atom2);
+    atom1.set_force(Force3D::zero());
+    atom2.set_force(Force3D::zero());
 
     _box = std::make_unique<molsys::SimulationBox>();
-    _box->add_molecules(molecule1);
+    _box->addMolecule({.molecule = molecule1, .atoms = {atom1, atom2}});
+
+    _atom1 = &_box->get_atoms()[0];
+    _atom2 = &_box->get_atoms()[1];
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -84,8 +85,8 @@ inline void TestDistanceConstraint::SetUp()
     _box->setBox(orthoBox, false);
 
     _distanceConstraint = std::make_unique<constraints::DistanceConstraint>(
-        &_box->get_molecules(MoleculeIndex{0}),
-        &_box->get_molecules(MoleculeIndex{0}),
+        _box->getMolView(MoleculeIndex{0}),
+        _box->getMolView(MoleculeIndex{0}),
         MolecularAtomIndex{0},
         MolecularAtomIndex{1},
         _lowerDistance,

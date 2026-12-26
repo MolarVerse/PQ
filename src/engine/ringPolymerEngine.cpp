@@ -244,7 +244,7 @@ namespace engine
         const auto numberOfBeads = _ringPolymerBeads.size();
 
         std::ranges::for_each(
-            get_simulationBox().getAtomsNew(),
+            get_simulationBox().get_atoms(),
             [](auto &atom)
             {
                 atom.set_position(Pos3D::zero());
@@ -278,7 +278,7 @@ namespace engine
 
         std::ranges::for_each(_ringPolymerBeads, addCoordinates);
 
-        for (auto &atom : get_simulationBox().getAtomsNew())
+        for (auto &atom : get_simulationBox().get_atoms())
         {
             auto position = atom.get_position();
             get_simulationBox().applyPBC(position);

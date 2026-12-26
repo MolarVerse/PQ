@@ -23,12 +23,9 @@
 #ifndef MOLSYS__MOLECULE_HPP
 #define MOLSYS__MOLECULE_HPP
 
-#include <algorithm>
 #include <cstddef>
-#include <memory>
 #include <mstd/utils/members.hpp>
 #include <string>
-#include <string_view>
 #include <vector>
 
 #include "strongTypes.hpp"
@@ -90,7 +87,8 @@ namespace molsys
 
         Pos3D _centerOfMass;
 
-        std::vector<std::shared_ptr<Atom>> _atoms;
+        GlobalAtomIndex _firstAtomIndex;
+        size_t          _numberOfAtoms;
 
         // hybrid calculation related member variables
         HybridZone _hybridZone    = HybridZone::NOT_HYBRID;
@@ -102,83 +100,20 @@ namespace molsys
         std::optional<Quantity> _smoothingFactor;
 
        public:
-        Molecule();
-        explicit Molecule(std::string_view name);
         explicit Molecule(MolType moltype);
 
-        void reconstructAtomsAroundCenterOfMass(const Box &);
-        void scale(const QuantityTensor3D &, const Box &);
-        void scaleVelocity(const QuantityTensor3D &);
+        bool operator==(const Molecule &other) const;
 
-        [[nodiscard]] size_t                  getNumberOfAtomTypes() const;
-        [[nodiscard]] std::vector<ExtVdwType> getExternalGlobalVDWTypes() const;
-
-        [[nodiscard]] std::vector<Mass>   getAtomMasses() const;
-        [[nodiscard]] Mass                getMolMass() const;
-        [[nodiscard]] std::vector<Charge> getPartialCharges() const;
+        [[nodiscard]]
+        Molecule reconstruct(
+            GlobalAtomIndex firstAtomIndex,
+            size_t          numberOfAtoms
+        ) const;
 
         [[nodiscard]] Quantity getSmoothingFactor() const;
 
-        void setPartialCharges(const std::vector<Charge> &partialCharges);
-        void setAtomForcesToZero();
-        void activateMolecule();
-        void deactivateMolecule();
-
-        /****************************************
-         * standard adder methods for atom data *
-         *****************************************/
-
-        void addAtomPosition(MolecularAtomIndex index, const Pos3D &position);
-        void addAtomVelocity(MolecularAtomIndex index, const Vel3D &velocity);
-        void addAtomForce(MolecularAtomIndex index, const Force3D &force);
-        void addAtomShiftForce(
-            MolecularAtomIndex  index,
-            const ShiftForce3D &shiftForce
-        );
-
-        /*****************************************
-         * standard setter methods for atom data *
-         ****************************************/
-
-        void setAtomPosition(MolecularAtomIndex index, const Pos3D &position);
-        void setAtomVelocity(MolecularAtomIndex index, const Vel3D &velocity);
-        void setAtomForce(MolecularAtomIndex index, const Force3D &force);
-        void setAtomShiftForce(
-            MolecularAtomIndex  index,
-            const ShiftForce3D &shiftForce
-        );
-
-        /****************************************
-         * standard getters for atom properties *
-         *****************************************/
-
-        [[nodiscard]]
-        const Pos3D &getAtomPosition(MolecularAtomIndex index) const;
-
-        [[nodiscard]]
-        std::vector<Pos3D> getAtomPositions() const;
-
-        [[nodiscard]]
-        const Vel3D &getAtomVelocity(MolecularAtomIndex index) const;
-
-        [[nodiscard]]
-        const Force3D &getAtomForce(MolecularAtomIndex index) const;
-
-        [[nodiscard]]
-        const ShiftForce3D &getAtomShiftForce(MolecularAtomIndex index) const;
-
-        [[nodiscard]]
-        AtomNumber             getAtomicNumber(MolecularAtomIndex index) const;
-        [[nodiscard]] Mass     getAtomMass(MolecularAtomIndex index) const;
-        [[nodiscard]] Charge   getPartialCharge(MolecularAtomIndex index) const;
-        [[nodiscard]] AtomType getAtomType(MolecularAtomIndex index) const;
-        [[nodiscard]] std::string getAtomName(MolecularAtomIndex index) const;
-        [[nodiscard]]
-        VdwType getInternalGlobalVDWType(MolecularAtomIndex index) const;
-
-        [[nodiscard]] size_t getNumberOfAtoms() const;
-
-        ADDER(_atoms);
+        CONST_GETTER(_firstAtomIndex);
+        CONST_GETTER(_numberOfAtoms);
 
         CONST_GETTER_SETTER(_name);
         CONST_GETTER_SETTER(_moltype);
@@ -186,40 +121,12 @@ namespace molsys
         CONST_GETTER_SETTER(_centerOfMass);
         CONST_GETTER_SETTER(_hybridZone);
         CONST_GETTER_SETTER(_smoothingFactor);
-        CONST_GETTER(_isActive);
+        CONST_GETTER_SETTER(_isActive);
 
         CONST_GETTER_SETTER(_isForcedCore);
         CONST_GETTER_SETTER(_isForcedLayer);
         CONST_GETTER_SETTER(_isForcedOuter);
-
-        GETTER(_atoms);
-        GETTER_INDEX(_atoms, MolecularAtomIndex);
     };
-
-    /**
-     * @brief checks if all molecules in the vector are inactive
-     *
-     * @details defined in the header so that the force fields, which call it
-     * for every bond, angle and dihedral, can inline it
-     *
-     * @param molecules
-     * @return true if all molecules are inactive
-     * @return false otherwise
-     */
-    [[nodiscard]] inline bool allInactive(
-        const std::vector<Molecule *> &molecules
-    )
-    {
-        // nearly every molecule is active: answer from the first one, as the
-        // inline checks of the force fields did, before looping
-        if (molecules.front()->get_isActive())
-            return false;
-
-        return std::ranges::all_of(
-            molecules,
-            [](const auto *molecule) { return !molecule->get_isActive(); }
-        );
-    }
 
 }   // namespace molsys
 

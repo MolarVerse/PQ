@@ -26,7 +26,6 @@
 #include <cstddef>
 #include <cstdlib>
 #include <format>
-#include <functional>
 #include <limits>
 #include <vector>
 
@@ -36,6 +35,7 @@
 #include "hybridSettings.hpp"
 #include "intraNonBondedMap.hpp"
 #include "mdEngine.hpp"
+#include "molView.hpp"
 #include "molecule.hpp"
 #include "randomNumberGenerator.hpp"
 #include "units/units.hpp"
@@ -63,25 +63,26 @@ namespace engine
          * the caller.
          */
         std::vector<double> getDistanceWeights(
-            const molsys::Molecule &smoothingMol,
-            const std::vector<std::reference_wrapper<molsys::Molecule>>
-                           &recipientMolecules,
-            const Distance &layerRadius
+            molsys::MolView                     smoothingMol,
+            const std::vector<molsys::MolView> &recipientMolecules,
+            const Distance                     &layerRadius
         )
         {
             const auto          weightingRadius = 2.0 * layerRadius;
             std::vector<double> weights;
             weights.reserve(recipientMolecules.size());
 
-            const auto      &smoothingCOM = smoothingMol.get_centerOfMass();
-            constexpr double x3Coeff      = 10.0;
-            constexpr double x4Coeff      = 15.0;
-            constexpr double x5Coeff      = 6.0;
+            const auto &smoothingCOM =
+                smoothingMol.get_molInfo()->get_centerOfMass();
+            constexpr double x3Coeff = 10.0;
+            constexpr double x4Coeff = 15.0;
+            constexpr double x5Coeff = 6.0;
 
             for (const auto &recipientMol : recipientMolecules)
             {
                 const auto delta =
-                    recipientMol.get().get_centerOfMass() - smoothingCOM;
+                    recipientMol.get_molInfo()->get_centerOfMass() -
+                    smoothingCOM;
 
                 const auto distance = linalg::norm(delta);
 
@@ -706,18 +707,17 @@ namespace engine
     void QMMMMDEngine::_distributeSmoothingMolQMForces()
     {
         const auto type = getSettings().hybridSettings.get_qmForceDist();
-        std::vector<std::reference_wrapper<molsys::Molecule>>
-            recipientMolecules;
+        std::vector<molsys::MolView> recipientMolecules;
 
         for (auto mol : get_simulationBox().getMolViewsInsideZone(
                  molsys::HybridZone::CORE
              ))
-            recipientMolecules.emplace_back(*mol.get_molInfo());
+            recipientMolecules.emplace_back(mol);
 
         for (auto mol : get_simulationBox().getMolViewsInsideZone(
                  molsys::HybridZone::LAYER
              ))
-            recipientMolecules.emplace_back(*mol.get_molInfo());
+            recipientMolecules.emplace_back(mol);
 
         if (recipientMolecules.empty())
         {
@@ -756,7 +756,7 @@ namespace engine
                     break;
                 case DISTANCE_WEIGHTED:
                     weights = getDistanceWeights(
-                        *smoothingMol.get_molInfo(),
+                        smoothingMol,
                         recipientMolecules,
                         getSettings().hybridSettings.get_layerRadius()
                     );
@@ -781,13 +781,13 @@ namespace engine
             for (size_t i = 0; i < recipientMolecules.size(); ++i)
             {
                 const auto molShare     = deficitForce * weights[i];
-                auto      &recipientMol = recipientMolecules[i].get();
+                auto      &recipientMol = recipientMolecules[i];
                 const auto molMass      = recipientMol.getMolMass();
 
                 for (auto &atom : recipientMol.get_atoms())
                 {
-                    const auto massFraction = atom->get_mass() / molMass;
-                    atom->add_force(
+                    const auto massFraction = atom.get_mass() / molMass;
+                    atom.add_force(
                         molShare * massFraction.numerical_value_in(one)
                     );
                 }
@@ -807,8 +807,7 @@ namespace engine
      * caller performs normalization and handles zero-sum fallback logic.
      */
     std::vector<double> QMMMMDEngine::_getRandomWeights(
-        const std::vector<std::reference_wrapper<molsys::Molecule>>
-            &recipientMolecules
+        const std::vector<molsys::MolView> &recipientMolecules
     )
     {
         std::vector<double> randomWeights(recipientMolecules.size(), 0.0);

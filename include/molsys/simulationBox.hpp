@@ -54,6 +54,18 @@ class GeneralSettings;
  */
 namespace molsys
 {
+
+    /**
+     * @struct MoleculeAtomsPair
+     *
+     * @brief A simple structure to hold a molecule and its associated atoms
+     */
+    struct MoleculeAtomsPair
+    {
+        Molecule          molecule;
+        std::vector<Atom> atoms;
+    };
+
     /**
      * @class SimulationBox
      *
@@ -86,10 +98,10 @@ namespace molsys
         std::shared_ptr<Box> _box;
         bool                 _boxSetViaStartFile = false;
 
-        Pos3D                              _centerOfMass = {Pos::zero()};
-        std::vector<std::shared_ptr<Atom>> _atoms;
-        std::vector<Molecule>              _molecules;
-        std::vector<MoleculeType>          _moleculeTypes;
+        Pos3D                     _centerOfMass = {Pos::zero()};
+        std::vector<Atom>         _atoms;
+        std::vector<Molecule>     _molecules;
+        std::vector<MoleculeType> _moleculeTypes;
 
         // cumulative number of atoms per molecule (0, n0, n0 + n1, ...), only
         // filled between buildAtomIndexLookup() and clearAtomIndexLookup()
@@ -101,8 +113,6 @@ namespace molsys
 
        public:
         SimulationBox();
-
-        void copy(const SimulationBox&);
 
         void checkCoulRadiusCutoff(
             const ExceptionType&,
@@ -150,9 +160,7 @@ namespace molsys
         [[nodiscard]]
         bool moleculeTypeExists(MolType moleculeType) const;
         [[nodiscard]]
-        std::optional<Molecule> findMolecule(MolType moleculeType);
-        [[nodiscard]]
-        std::optional<Molecule> findMolecule(MolType moleculeType) const;
+        std::optional<ConstMolView> findMolecule(MolType moleculeType) const;
         [[nodiscard]]
         const MoleculeType& findMoleculeType(MolType molType) const;
         [[nodiscard]]
@@ -164,7 +172,7 @@ namespace molsys
             const std::string& moleculeType
         ) const;
         [[nodiscard]]
-        std::pair<Molecule*, MolecularAtomIndex> findMoleculeByGlobalAtomIndex(
+        std::pair<MolView, MolecularAtomIndex> findMoleculeByGlobalAtomIndex(
             GlobalAtomIndex atomIndex
         );
         void buildAtomIndexLookup();
@@ -215,8 +223,8 @@ namespace molsys
         [[nodiscard]] const Pos3D&   getBoxDimensions() const;
         [[nodiscard]] const Angle3D& getBoxAngles() const;
 
-        ADDER(_atoms);
-        ADDER(_molecules);
+        void addMolecule(const MoleculeAtomsPair& molecule);
+
         ADDER(_moleculeTypes);
 
         CONST_GETTER_SETTER(_waterType);
@@ -230,15 +238,16 @@ namespace molsys
         CONST_GETTER(_externalToInternalGlobalVDWTypes);
         CONST_GETTER(_boxSetViaStartFile);
 
+        GETTER(_atoms);
         GETTER(_box);
         GETTER(_moleculeTypes);
 
-        GETTER_INDEX_FROM_PTR(_atoms, GlobalAtomIndex);
-        GETTER_INDEX(_molecules, MoleculeIndex);
+        GETTER_INDEX(_atoms, GlobalAtomIndex);
         GETTER_INDEX(_moleculeTypes, MolTypeIndex);
 
        private:
         INTERNAL_GETTER(_molecules);
+        INTERNAL_GETTER_INDEX(_molecules, MoleculeIndex);
     };
 
 }   // namespace molsys

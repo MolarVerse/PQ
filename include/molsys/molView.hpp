@@ -1,15 +1,18 @@
 #ifndef MOLSYS__MOLVIEW_HPP
 #define MOLSYS__MOLVIEW_HPP
 
-#include <memory>
 #include <mstd/utils/members.hpp>
 #include <type_traits>
 
-#include "atom.hpp"
-#include "molecule.hpp"
+#include "strongTypes.hpp"
+#include "units/quantity.hpp"
 
 namespace molsys
 {
+    class Molecule;
+    class Atom;
+    class Box;
+
     /**
      * @class BasicMolView
      * @brief Provides a view into a Molecule object, allowing access to its
@@ -29,32 +32,104 @@ namespace molsys
         using MolT  = std::conditional_t<Const, const Molecule, Molecule>;
         using AtomT = std::conditional_t<Const, const Atom, Atom>;
 
-        MolT *_molInfo;
-        std::span<const std::shared_ptr<Atom>>
-            _atoms;   // gets changed to AtomT
+        MolT            *_molInfo;
+        std::span<AtomT> _atoms;
 
        public:
-        explicit BasicMolView(MolT &mol);
+        BasicMolView(MolT &mol, std::span<AtomT> atoms);
+
+        [[nodiscard]]
+        const Pos3D &getAtomPosition(MolecularAtomIndex index) const;
+        [[nodiscard]]
+        std::vector<Pos3D> getAtomPositions() const;
+        [[nodiscard]]
+        const Vel3D &getAtomVelocity(MolecularAtomIndex index) const;
+        [[nodiscard]]
+        const Force3D &getAtomForce(MolecularAtomIndex index) const;
+        [[nodiscard]]
+        const ShiftForce3D &getAtomShiftForce(MolecularAtomIndex index) const;
+        [[nodiscard]]
+        Mass getMolMass() const;
+        [[nodiscard]]
+        size_t getNumberOfAtomTypes() const;
+        [[nodiscard]]
+        std::string getAtomName(MolecularAtomIndex index) const;
+        [[nodiscard]]
+        AtomNumber getAtomicNumber(MolecularAtomIndex index) const;
+        [[nodiscard]]
+        Mass getAtomMass(MolecularAtomIndex index) const;
+        [[nodiscard]]
+        Charge getPartialCharge(MolecularAtomIndex index) const;
+        [[nodiscard]]
+        AtomType getAtomType(MolecularAtomIndex index) const;
+        [[nodiscard]]
+        VdwType getInternalGlobalVDWType(MolecularAtomIndex index) const;
+        [[nodiscard]]
+        ExtVdwType getExternalGlobalVDWType(MolecularAtomIndex index) const;
+        [[nodiscard]]
+        std::vector<ExtVdwType> getExternalGlobalVDWTypes() const;
+        [[nodiscard]]
+        std::vector<Mass> getAtomMasses() const;
+        [[nodiscard]]
+        std::vector<Charge> getPartialCharges() const;
+        [[nodiscard]]
+        std::vector<AtomType> getAtomTypes() const;
+        [[nodiscard]]
+        std::vector<VdwType> getInternalGlobalVDWTypes() const;
+
+        void calculateCenterOfMass(const Box &);
+        void reconstructAtomsAroundCenterOfMass(const Box &);
+        void scale(const QuantityTensor3D &scalingTensor, const Box &box);
+        void scaleVelocity(const QuantityTensor3D &scalingTensor);
+        void setPartialCharges(const std::vector<Charge> &partialCharges);
+        void setAtomForcesToZero();
+        void activateMolecule();
+        void deactivateMolecule();
+        void addAtomPosition(MolecularAtomIndex index, const Pos3D &position);
+        void addAtomVelocity(MolecularAtomIndex index, const Vel3D &velocity);
+        void addAtomForce(MolecularAtomIndex index, const Force3D &force);
+        void addAtomShiftForce(
+            MolecularAtomIndex  index,
+            const ShiftForce3D &shiftForce
+        );
+        void setAtomPosition(MolecularAtomIndex index, const Pos3D &position);
+        void setAtomVelocity(MolecularAtomIndex index, const Vel3D &velocity);
+        void setAtomForce(MolecularAtomIndex index, const Force3D &force);
+        void setAtomShiftForce(
+            MolecularAtomIndex  index,
+            const ShiftForce3D &shiftForce
+        );
 
         GETTER(_molInfo);
 
-        void calculateCenterOfMass(const Box &);
-
-        [[nodiscard]]
-        auto get_atoms() const
-        {
-            return _atoms | std::views::transform(
-                                [](const std::shared_ptr<Atom> &atomPtr
-                                ) -> AtomT & { return *atomPtr; }
-                            );
-        }
-
-        [[nodiscard]]
-        auto get_atoms(MolecularAtomIndex index) const -> AtomT &
-        {
-            return *_atoms[index.get()];
-        }
+        GETTER(_atoms);
+        GETTER_INDEX(_atoms, MolecularAtomIndex);
     };
+
+    /**
+     * @brief checks if all molecules in the vector are inactive
+     *
+     * @details defined in the header so that the force fields, which call it
+     * for every bond, angle and dihedral, can inline it
+     *
+     * @param molecules
+     * @return true if all molecules are inactive
+     * @return false otherwise
+     */
+    template <typename T>
+    [[nodiscard]] inline bool allInactive(const std::vector<T> &molecules)
+    {
+        // nearly every molecule is active: answer from the first one, as the
+        // inline checks of the force fields did, before looping
+        if (molecules.front().get_molInfo()->get_isActive())
+            return false;
+
+        return std::ranges::all_of(
+            molecules,
+            [](const auto &molecule)
+            { return !molecule.get_molInfo()->get_isActive(); }
+        );
+    }
 
     using MolView      = BasicMolView<false>;
     using ConstMolView = BasicMolView<true>;

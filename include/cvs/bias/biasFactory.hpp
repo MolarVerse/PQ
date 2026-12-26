@@ -51,10 +51,7 @@ namespace cv
      * wrong number of atoms
      */
     [[nodiscard]]
-    AnyCV makeCV(
-        const CVSpec                &spec,
-        const molsys::SimulationBox &simulationBox
-    );
+    AnyCV makeCV(const CVSpec &spec, molsys::SimulationBox &simulationBox);
 
     /**
      * @brief build all CVs of a run
@@ -64,8 +61,8 @@ namespace cv
      */
     [[nodiscard]]
     CVRegistry makeCVs(
-        std::span<const CVSpec>      specs,
-        const molsys::SimulationBox &simulationBox
+        std::span<const CVSpec> specs,
+        molsys::SimulationBox  &simulationBox
     );
 
     /**

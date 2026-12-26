@@ -45,9 +45,6 @@ namespace molsys
 
         [[nodiscard]] decltype(auto) getActiveAtomicNumbers() const;
 
-        [[nodiscard]] auto getAtomsNew();
-        [[nodiscard]] auto getAtomsNew() const;
-
         [[nodiscard]] auto getMolViews();
         [[nodiscard]] auto getMolViews() const;
 
@@ -66,9 +63,17 @@ namespace molsys
         [[nodiscard]] auto getMolViewsOutsideZone(HybridZone zone) const;
         [[nodiscard]] auto getMolViewsOutsideZone(HybridZone zone);
 
+        [[nodiscard]] auto getAtoms(std::vector<GlobalAtomIndex> indices) const;
+
+        [[nodiscard]] ConstMolView getMolView(MoleculeIndex index) const;
+        [[nodiscard]] MolView      getMolView(MoleculeIndex index);
+
        private:
-        [[nodiscard]] auto& _getMolecules() const;
-        [[nodiscard]] auto& _getMolecules();
+        [[nodiscard]] auto&       _getAtoms();
+        [[nodiscard]] const auto& _getAtoms() const;
+
+        [[nodiscard]] auto&       _getMolecules();
+        [[nodiscard]] const auto& _getMolecules() const;
 
         [[nodiscard]] auto _getWaterTypeMolecules();
         [[nodiscard]] auto _getWaterTypeMolecules() const;
@@ -89,17 +94,12 @@ namespace molsys
     /**
      * @brief Get the Atoms vector reference
      *
-     * @return const auto& a reference to the atoms vector
+     * @return auto& a reference to the atoms vector
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getAtomsNew()
+    auto& SimulationBoxView<Derived>::_getAtoms()
     {
-        // return a view of atoms that is compatible with the old getAtoms()
-        // function
-        return std::views::transform(
-            static_cast<Derived&>(*this)._atoms,
-            [](const auto& atomPtr) -> Atom& { return *atomPtr; }
-        );
+        return static_cast<Derived&>(*this)._atoms;
     }
 
     /**
@@ -108,14 +108,9 @@ namespace molsys
      * @return const auto& a reference to the atoms vector
      */
     template <typename Derived>
-    auto SimulationBoxView<Derived>::getAtomsNew() const
+    const auto& SimulationBoxView<Derived>::_getAtoms() const
     {
-        // return a view of atoms that is compatible with the old getAtoms()
-        // function
-        return std::views::transform(
-            static_cast<const Derived&>(*this)._atoms,
-            [](const auto& atomPtr) -> Atom& { return *atomPtr; }
-        );
+        return static_cast<const Derived&>(*this)._atoms;
     }
 
     /**
@@ -124,7 +119,7 @@ namespace molsys
      * @return const auto& a reference to the molecules vector
      */
     template <typename Derived>
-    auto& SimulationBoxView<Derived>::_getMolecules() const
+    const auto& SimulationBoxView<Derived>::_getMolecules() const
     {
         return static_cast<const Derived&>(*this)._get_molecules();
     }
@@ -148,8 +143,20 @@ namespace molsys
     template <typename Derived>
     auto SimulationBoxView<Derived>::getMolViews()
     {
-        return _getMolecules() |
-               pqviews::transform([](auto& molPtr) { return MolView{molPtr}; });
+        std::span<Atom> atoms = _getAtoms();
+
+        return _getMolecules() | pqviews::transform(
+                                     [atoms](auto& mol)
+                                     {
+                                         return MolView{
+                                             mol,
+                                             atoms.subspan(
+                                                 mol.get_firstAtomIndex().get(),
+                                                 mol.get_numberOfAtoms()
+                                             )
+                                         };
+                                     }
+                                 );
     }
 
     /**
@@ -160,9 +167,20 @@ namespace molsys
     template <typename Derived>
     auto SimulationBoxView<Derived>::getMolViews() const
     {
-        return _getMolecules() |
-               pqviews::transform([](const auto& molPtr)
-                                  { return ConstMolView{molPtr}; });
+        std::span<const Atom> atoms = _getAtoms();
+
+        return _getMolecules() | pqviews::transform(
+                                     [atoms](const auto& mol)
+                                     {
+                                         return ConstMolView{
+                                             mol,
+                                             atoms.subspan(
+                                                 mol.get_firstAtomIndex().get(),
+                                                 mol.get_numberOfAtoms()
+                                             )
+                                         };
+                                     }
+                                 );
     }
 
     /**
@@ -177,8 +195,8 @@ namespace molsys
     template <typename Derived>
     decltype(auto) SimulationBoxView<Derived>::getActiveAtoms()
     {
-        return getAtomsNew() | pqviews::filter([](const auto& atom)
-                                               { return atom.get_isActive(); });
+        return _getAtoms() | pqviews::filter([](const auto& atom)
+                                             { return atom.get_isActive(); });
     }
 
     /**
@@ -193,8 +211,8 @@ namespace molsys
     template <typename Derived>
     decltype(auto) SimulationBoxView<Derived>::getActiveAtoms() const
     {
-        return getAtomsNew() | pqviews::filter([](const auto& atom)
-                                               { return atom.get_isActive(); });
+        return _getAtoms() | pqviews::filter([](const auto& atom)
+                                             { return atom.get_isActive(); });
     }
 
     /**
@@ -425,9 +443,21 @@ namespace molsys
     template <typename Derived>
     auto SimulationBoxView<Derived>::getWaterTypeMolViews() const
     {
+        std::span<const Atom> atoms = _getAtoms();
+
         return _getWaterTypeMolecules() |
-               pqviews::transform([](const auto& mol)
-                                  { return ConstMolView{mol}; });
+               pqviews::transform(
+                   [atoms](const auto& mol)
+                   {
+                       return ConstMolView{
+                           mol,
+                           atoms.subspan(
+                               mol.get_firstAtomIndex().get(),
+                               mol.get_numberOfAtoms()
+                           )
+                       };
+                   }
+               );
     }
 
     /**
@@ -443,8 +473,21 @@ namespace molsys
     template <typename Derived>
     auto SimulationBoxView<Derived>::getWaterTypeMolViews()
     {
+        std::span<Atom> atoms = _getAtoms();
+
         return _getWaterTypeMolecules() |
-               pqviews::transform([](auto& mol) { return MolView{mol}; });
+               pqviews::transform(
+                   [atoms](auto& mol)
+                   {
+                       return MolView{
+                           mol,
+                           atoms.subspan(
+                               mol.get_firstAtomIndex().get(),
+                               mol.get_numberOfAtoms()
+                           )
+                       };
+                   }
+               );
     }
 
     /**
@@ -463,9 +506,21 @@ namespace molsys
         HybridZone zone
     ) const
     {
+        std::span<const Atom> atoms = _getAtoms();
+
         return _getMoleculesInsideZone(zone) |
-               pqviews::transform([](const auto& mol)
-                                  { return ConstMolView{mol}; });
+               pqviews::transform(
+                   [atoms](const auto& mol)
+                   {
+                       return ConstMolView{
+                           mol,
+                           atoms.subspan(
+                               mol.get_firstAtomIndex().get(),
+                               mol.get_numberOfAtoms()
+                           )
+                       };
+                   }
+               );
     }
 
     /**
@@ -482,8 +537,20 @@ namespace molsys
     template <typename Derived>
     auto SimulationBoxView<Derived>::getMolViewsInsideZone(HybridZone zone)
     {
+        std::span<Atom> atoms = _getAtoms();
         return _getMoleculesInsideZone(zone) |
-               pqviews::transform([](auto& mol) { return MolView{mol}; });
+               pqviews::transform(
+                   [atoms](auto& mol)
+                   {
+                       return MolView{
+                           mol,
+                           atoms.subspan(
+                               mol.get_firstAtomIndex().get(),
+                               mol.get_numberOfAtoms()
+                           )
+                       };
+                   }
+               );
     }
 
     /**
@@ -502,9 +569,20 @@ namespace molsys
         HybridZone zone
     ) const
     {
+        std::span<const Atom> atoms = _getAtoms();
         return _getMoleculesOutsideZone(zone) |
-               pqviews::transform([](const auto& mol)
-                                  { return ConstMolView{mol}; });
+               pqviews::transform(
+                   [atoms](const auto& mol)
+                   {
+                       return ConstMolView{
+                           mol,
+                           atoms.subspan(
+                               mol.get_firstAtomIndex().get(),
+                               mol.get_numberOfAtoms()
+                           )
+                       };
+                   }
+               );
     }
 
     /**
@@ -521,8 +599,20 @@ namespace molsys
     template <typename Derived>
     auto SimulationBoxView<Derived>::getMolViewsOutsideZone(HybridZone zone)
     {
+        std::span<Atom> atoms = _getAtoms();
         return _getMoleculesOutsideZone(zone) |
-               pqviews::transform([](auto& mol) { return MolView{mol}; });
+               pqviews::transform(
+                   [atoms](auto& mol)
+                   {
+                       return MolView{
+                           mol,
+                           atoms.subspan(
+                               mol.get_firstAtomIndex().get(),
+                               mol.get_numberOfAtoms()
+                           )
+                       };
+                   }
+               );
     }
 
     /**
@@ -536,9 +626,21 @@ namespace molsys
     template <typename Derived>
     auto SimulationBoxView<Derived>::getActiveMolViews() const
     {
+        std::span<const Atom> atoms = _getAtoms();
+
         return _getActiveMolecules() |
-               pqviews::transform([](const auto& mol)
-                                  { return ConstMolView{mol}; });
+               pqviews::transform(
+                   [atoms](const auto& mol)
+                   {
+                       return ConstMolView{
+                           mol,
+                           atoms.subspan(
+                               mol.get_firstAtomIndex().get(),
+                               mol.get_numberOfAtoms()
+                           )
+                       };
+                   }
+               );
     }
 
     /**
@@ -552,8 +654,21 @@ namespace molsys
     template <typename Derived>
     auto SimulationBoxView<Derived>::getActiveMolViews()
     {
+        std::span<Atom> atoms = _getAtoms();
+
         return _getActiveMolecules() |
-               pqviews::transform([](auto& mol) { return MolView{mol}; });
+               pqviews::transform(
+                   [atoms](auto& mol)
+                   {
+                       return MolView{
+                           mol,
+                           atoms.subspan(
+                               mol.get_firstAtomIndex().get(),
+                               mol.get_numberOfAtoms()
+                           )
+                       };
+                   }
+               );
     }
 
     /**
@@ -567,9 +682,21 @@ namespace molsys
     template <typename Derived>
     auto SimulationBoxView<Derived>::getInactiveMolViews() const
     {
+        std::span<const Atom> atoms = _getAtoms();
+
         return _getInactiveMolecules() |
-               pqviews::transform([](const auto& mol)
-                                  { return ConstMolView{mol}; });
+               pqviews::transform(
+                   [atoms](const auto& mol)
+                   {
+                       return ConstMolView{
+                           mol,
+                           atoms.subspan(
+                               mol.get_firstAtomIndex().get(),
+                               mol.get_numberOfAtoms()
+                           )
+                       };
+                   }
+               );
     }
 
     /**
@@ -583,8 +710,92 @@ namespace molsys
     template <typename Derived>
     auto SimulationBoxView<Derived>::getInactiveMolViews()
     {
+        std::span<Atom> atoms = _getAtoms();
+
         return _getInactiveMolecules() |
-               pqviews::transform([](auto& mol) { return MolView{mol}; });
+               pqviews::transform(
+                   [atoms](auto& mol)
+                   {
+                       return MolView{
+                           mol,
+                           atoms.subspan(
+                               mol.get_firstAtomIndex().get(),
+                               mol.get_numberOfAtoms()
+                           )
+                       };
+                   }
+               );
+    }
+
+    /**
+     * @brief Get atoms by their global indices.
+     *
+     * @details Returns a view over the atoms corresponding to the specified
+     * global atom indices.
+     *
+     * @param indices A vector of global atom indices.
+     *
+     * @return A view over the atoms corresponding to the specified indices.
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getAtoms(
+        std::vector<GlobalAtomIndex> indices
+    ) const
+    {
+        return indices |
+               std::views::transform(
+                   [this](GlobalAtomIndex index) -> const Atom&
+                   {
+                       return static_cast<Derived const&>(*this).get_atoms(
+                           index
+                       );
+                   }
+               );
+    }
+
+    /**
+     * @brief Get a molecule view by its index.
+     *
+     * @param index The index of the molecule.
+     *
+     * @return A view of the specified molecule.
+     */
+    template <typename Derived>
+    MolView SimulationBoxView<Derived>::getMolView(MoleculeIndex index)
+    {
+        auto& mol = static_cast<Derived&>(*this)._get_molecules(index);
+        std::span<Atom> atoms = _getAtoms();
+        return MolView{
+            mol,
+            atoms.subspan(
+                mol.get_firstAtomIndex().get(),
+                mol.get_numberOfAtoms()
+            )
+        };
+    }
+
+    /**
+     * @brief Get a const molecule view by its index.
+     *
+     * @param index The index of the molecule.
+     *
+     * @return A const view of the specified molecule.
+     */
+    template <typename Derived>
+    ConstMolView SimulationBoxView<Derived>::getMolView(
+        MoleculeIndex index
+    ) const
+    {
+        const auto& mol =
+            static_cast<Derived const&>(*this)._get_molecules(index);
+        std::span<const Atom> atoms = _getAtoms();
+        return ConstMolView{
+            mol,
+            atoms.subspan(
+                mol.get_firstAtomIndex().get(),
+                mol.get_numberOfAtoms()
+            )
+        };
     }
 
 }   // namespace molsys

@@ -47,13 +47,12 @@ namespace configurator
        private:
         mstd::ConstRef<HybridSettings> _hybridSettings;
         Pos3D                          _innerRegionCenter{Pos::zero()};
-        std::vector<molsys::Atom *>    _innerRegionCenterAtoms;
         static inline bool             _molChangedZone = false;
 
        public:
         explicit HybridConfigurator(const HybridSettings &hybridSettings);
 
-        void        calculateInnerRegionCenter(molsys::SimulationBox &);
+        void        calculateInnerRegionCenter(const molsys::SimulationBox &);
         void        shiftAtomsToInnerRegionCenter(molsys::SimulationBox &);
         void        shiftAtomsBackToInitialPositions(molsys::SimulationBox &);
         void        assignHybridZones(molsys::SimulationBox &) const;

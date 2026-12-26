@@ -122,7 +122,7 @@ namespace setup
 
             const auto moleculeType = simBox.findMoleculeType(molType);
             const auto numberOfAtoms =
-                molecule.get_molInfo()->getNumberOfAtoms();
+                molecule.get_molInfo()->get_numberOfAtoms();
 
             for (MolecularAtomIndex i{0}; i.get() < numberOfAtoms; ++i)
                 molecule.get_atoms(i).set_name(moleculeType.get_atomNames(i));
@@ -131,7 +131,7 @@ namespace setup
         std::ranges::for_each(simBox.getMolViews(), setAtomNamesOfMolecule);
 
         std::ranges::for_each(
-            simBox.getAtomsNew(),
+            simBox.get_atoms(),
             [](auto &atom)
             {
                 atom.set_name(
@@ -158,7 +158,7 @@ namespace setup
                 return;
 
             auto       moleculeType = simBox.findMoleculeType(molType);
-            const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
+            const auto nAtoms = molecule.get_molInfo()->get_numberOfAtoms();
 
             for (MolecularAtomIndex i{0}; i.get() < nAtoms; ++i)
             {
@@ -189,7 +189,7 @@ namespace setup
                 return;
 
             auto       moleculeType = simBox.findMoleculeType(molType);
-            const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
+            const auto nAtoms = molecule.get_molInfo()->get_numberOfAtoms();
 
             if (moleculeType.get_externalGlobalVDWTypes().size() != nAtoms)
             {
@@ -235,7 +235,7 @@ namespace setup
                 return;
 
             auto        moleculeType = simBox.findMoleculeType(molType);
-            const auto &nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
+            const auto &nAtoms = molecule.get_molInfo()->get_numberOfAtoms();
 
             for (MolecularAtomIndex i{0}; i.get() < nAtoms; ++i)
             {
@@ -278,12 +278,11 @@ namespace setup
     {
         auto setAtomicNumbers = [](auto molecule)
         {
-            const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
+            const auto nAtoms = molecule.get_molInfo()->get_numberOfAtoms();
             for (MolecularAtomIndex i{0}; i.get() < nAtoms; ++i)
             {
-                const auto keyword = utilities::toLowerCopy(
-                    molecule.get_molInfo()->getAtomName(i)
-                );
+                const auto keyword =
+                    utilities::toLowerCopy(molecule.getAtomName(i));
 
                 if (!atomNumberMap.contains(keyword))
                 {
@@ -312,7 +311,7 @@ namespace setup
 
         auto calcMolCharge = [&totalCharge](auto mol)
         {
-            const auto &charges = mol.get_molInfo()->getPartialCharges();
+            const auto &charges = mol.getPartialCharges();
             totalCharge +=
                 std::accumulate(charges.begin(), charges.end(), Charge::zero());
         };

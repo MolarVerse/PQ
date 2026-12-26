@@ -144,7 +144,7 @@ namespace kinetics
         const auto lambda = mstd::sqrt(tempRatio(targetTemp, temperature));
 
         std::ranges::for_each(
-            simulationBox.getAtomsNew(),
+            simulationBox.get_atoms(),
             [lambda](auto &atom) { atom.scaleVelocity(lambda); }
         );
     }
@@ -167,7 +167,7 @@ namespace kinetics
             momentum / simulationBox.get_totalMass();
 
         std::ranges::for_each(
-            simulationBox.getAtomsNew(),
+            simulationBox.get_atoms(),
             [momentumCorrection](auto &atom)
             { atom.add_velocity(-momentumCorrection); }
         );
@@ -200,7 +200,7 @@ namespace kinetics
             helperMatrix += tensor * atom.get_mass();
         };
 
-        std::ranges::for_each(simulationBox.getAtomsNew(), addInertiaOfAtom);
+        std::ranges::for_each(simulationBox.get_atoms(), addInertiaOfAtom);
 
         const auto inertia =
             -helperMatrix + linalg::diagonalMatrix(linalg::trace(helperMatrix));
@@ -213,7 +213,7 @@ namespace kinetics
             atom.add_velocity(-cross(angularVelocity, relativePosition));
         };
 
-        std::ranges::for_each(simulationBox.getAtomsNew(), correctVelocities);
+        std::ranges::for_each(simulationBox.get_atoms(), correctVelocities);
     }
 
     /**
@@ -238,7 +238,7 @@ namespace kinetics
             forceVector / simulationBox.getNumberOfAtoms();
 
         std::ranges::for_each(
-            simulationBox.getAtomsNew(),
+            simulationBox.get_atoms(),
             [forceCorrection](auto &atom) { atom.add_force(-forceCorrection); }
         );
     }

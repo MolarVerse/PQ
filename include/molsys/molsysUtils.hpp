@@ -33,10 +33,9 @@ namespace molsys
     class Atom;   // forward declaration
     class Box;    // forward declaration
 
-    template <typename Ptr>
-    concept AtomPointer = requires(const Ptr &ptr) {
-        { std::to_address(ptr) } -> std::convertible_to<const Atom *>;
-    };
+    template <typename Range>
+    concept AtomRange = std::ranges::range<Range> &&
+                        std::same_as<std::ranges::range_value_t<Range>, Atom>;
 
     enum class CenterType : std::uint8_t
     {
@@ -57,39 +56,40 @@ namespace molsys
         Pos3D                 center;
     };
 
-    template <CenterType centerType, AtomPointer AtomPtr>
+    template <CenterType centerType, AtomRange Range>
     [[nodiscard]]
     Pos3D calcCenter(
-        const std::vector<AtomPtr> &atoms,
-        const Box                  &simulationBox,
-        const Pos3D                &referencePoint
+        const Range &atoms,
+        const Box   &simulationBox,
+        const Pos3D &referencePoint
     );
 
-    template <CenterType centerType, AtomPointer AtomPtr>
+    template <CenterType centerType, AtomRange Range>
     requires(centerType == CenterType::CenterOfMass)
     [[nodiscard]]
     Pos3D calcCenter(
-        const std::vector<AtomPtr> &atoms,
-        const Box                  &simulationBox,
-        std::optional<Mass>         totalMass
+        const Range        &atoms,
+        const Box          &simulationBox,
+        std::optional<Mass> totalMass
     );
 
-    template <CenterType centerType, AtomPointer AtomPtr>
+    template <CenterType centerType, AtomRange Range>
     requires(centerType == CenterType::CenterOfMass)
     [[nodiscard]]
-    Pos3D calcCenter(
-        const std::vector<AtomPtr> &atoms,
-        const Box                  &simulationBox
-    );
+    Pos3D calcCenter(const Range &atoms, const Box &simulationBox);
 
-    template <CenterType centerType, AtomPointer AtomPtr>
+    template <CenterType centerType, AtomRange Range>
     [[nodiscard]]
     CenterResult calcCenterFullBlown(
-        const std::vector<AtomPtr> &atoms,
-        const Box                  &simulationBox,
-        const Pos3D                &referencePoint
+        const Range &atoms,
+        const Box   &simulationBox,
+        const Pos3D &referencePoint
     );
 
 }   // namespace molsys
+
+#ifndef MOLSYS__MOLSYS_UTILS_TPP
+#include "molsysUtils.tpp"
+#endif   // MOLSYS__MOLSYS_UTILS_TPP
 
 #endif   // MOLSYS__MOLSYS_UTILS_HPP

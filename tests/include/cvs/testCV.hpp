@@ -29,11 +29,11 @@
 #include <cmath>
 #include <cstddef>
 #include <functional>
-#include <memory>
 #include <string>
 #include <vector>
 
 #include "atom.hpp"
+#include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
@@ -56,8 +56,9 @@
 class TestCV : public ::testing::Test
 {
    public:
-    static constexpr double BOX_EDGE = 10.0;     // Angstrom
-    static constexpr double STEP     = 1.0e-5;   // Angstrom
+    static constexpr double      BOX_EDGE  = 10.0;   // Angstrom
+    static constexpr std::size_t MAX_ATOMS = 64;
+    static constexpr double      STEP      = 1.0e-5;   // Angstrom
 
    protected:
     molsys::SimulationBox      _simulationBox;
@@ -116,6 +117,10 @@ inline void TestCV::SetUp()
         {BOX_EDGE * angstrom, BOX_EDGE * angstrom, BOX_EDGE * angstrom}
     };
     _simulationBox.setBox(orthoBox, false);
+
+    // the tests keep the atom pointers returned by _addAtom, so the atom
+    // storage must never reallocate
+    _simulationBox.get_atoms().reserve(MAX_ATOMS);
 }
 
 inline molsys::Atom *TestCV::_addAtom(
@@ -123,20 +128,22 @@ inline molsys::Atom *TestCV::_addAtom(
     const std::array<double, 3> &position
 )
 {
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->set_name(name);
-    atom->set_position(
+    molsys::Atom atom;
+    atom.set_name(name);
+    atom.set_position(
         linalg::Vec3D{position[0], position[1], position[2]} * angstrom
     );
-    atom->set_force(Force3D::zero());
-    _simulationBox.add_atoms(atom);
+    atom.set_force(Force3D::zero());
 
-    return atom.get();
+    const molsys::Molecule molecule{MolType{1}};
+    _simulationBox.addMolecule({.molecule = molecule, .atoms = {atom}});
+
+    return &_simulationBox.get_atoms().back();
 }
 
 inline molsys::Atom *TestCV::_addAtom(const std::array<double, 3> &position)
 {
-    const auto number = _simulationBox.getAtomsNew().size() + 1;
+    const auto number = _simulationBox.get_atoms().size() + 1;
 
     return _addAtom("A" + std::to_string(number), position);
 }

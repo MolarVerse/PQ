@@ -52,25 +52,22 @@ class TestBondConstraint : public ::testing::Test
 
 inline void TestBondConstraint::SetUp()
 {
-    auto molecule1 = molsys::Molecule();
+    molsys::Molecule molecule1{MolType{0}};
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
 
-    atom1->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    atom2->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    atom1.set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom2.set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
 
-    atom1->set_mass(1.0 * g_per_mol);
-    atom2->set_mass(2.0 * g_per_mol);
+    atom1.set_mass(1.0 * g_per_mol);
+    atom2.set_mass(2.0 * g_per_mol);
 
-    atom1->set_velocity(Vel::zero());
-    atom2->set_velocity(Vel::zero() + 1.0 * angstrom / s);
-
-    molecule1.add_atoms(atom1);
-    molecule1.add_atoms(atom2);
+    atom1.set_velocity(Vel::zero());
+    atom2.set_velocity(Vel::zero() + 1.0 * angstrom / s);
 
     _box = std::make_unique<molsys::SimulationBox>();
-    _box->add_molecules(molecule1);
+    _box->addMolecule({.molecule = molecule1, .atoms = {atom1, atom2}});
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -78,8 +75,8 @@ inline void TestBondConstraint::SetUp()
     _box->setBox(orthoBox, false);
 
     _bondConstraint = std::make_unique<constraints::BondConstraint>(
-        &_box->get_molecules(MoleculeIndex{0}),
-        &_box->get_molecules(MoleculeIndex{0}),
+        _box->getMolView(MoleculeIndex{0}),
+        _box->getMolView(MoleculeIndex{0}),
         MolecularAtomIndex{0},
         MolecularAtomIndex{1},
         _targetBondLength

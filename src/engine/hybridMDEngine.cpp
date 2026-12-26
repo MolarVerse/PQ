@@ -42,7 +42,7 @@ namespace engine
      */
     void HybridMDEngine::_combineInnerOuterForces()
     {
-        for (auto& atom : get_simulationBox().getAtomsNew())
+        for (auto& atom : get_simulationBox().get_atoms())
         {
             const auto innerForce = atom.get_forceInner();
             const auto outerForce = atom.get_forceOuter();
@@ -61,7 +61,7 @@ namespace engine
      */
     void HybridMDEngine::_addCurrentForcesToInnerAndReset()
     {
-        for (auto& atom : get_simulationBox().getAtomsNew())
+        for (auto& atom : get_simulationBox().get_atoms())
         {
             const auto force = atom.get_force();
             atom.add_forceInner(force);
@@ -88,7 +88,7 @@ namespace engine
         double globalSmF
     )
     {
-        for (auto& atom : get_simulationBox().getAtomsNew())
+        for (auto& atom : get_simulationBox().get_atoms())
         {
             const auto force = atom.get_force();
             atom.add_forceInner(force * globalSmF);
@@ -108,7 +108,7 @@ namespace engine
      */
     void HybridMDEngine::_addCurrentForcesToOuterAndReset()
     {
-        for (auto& atom : get_simulationBox().getAtomsNew())
+        for (auto& atom : get_simulationBox().get_atoms())
         {
             const auto force = atom.get_force();
             atom.add_forceOuter(force);
@@ -135,7 +135,7 @@ namespace engine
         double globalSmF
     )
     {
-        for (auto& atom : get_simulationBox().getAtomsNew())
+        for (auto& atom : get_simulationBox().get_atoms())
         {
             const auto force = atom.get_force();
             atom.add_forceOuter(force * globalSmF);

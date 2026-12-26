@@ -42,7 +42,7 @@ namespace ff
      * @param type
      */
     DihedralForceField::DihedralForceField(
-        const std::vector<molsys::Molecule *> &molecules,
+        const std::vector<molsys::MolView>    &molecules,
         const std::vector<MolecularAtomIndex> &atomIndices,
         DihedralId                             type
     )
@@ -80,18 +80,18 @@ namespace ff
         if (molsys::allInactive(molecules))
             return;
 
-        auto *molecule1 = molecules[0];
-        auto *molecule2 = molecules[1];
-        auto *molecule3 = molecules[2];
-        auto *molecule4 = molecules[3];
+        auto molecule1 = molecules[0];
+        auto molecule2 = molecules[1];
+        auto molecule3 = molecules[2];
+        auto molecule4 = molecules[3];
 
         const auto &atomIndices = get_atomIndices();
 
-        const auto position2 = molecule2->getAtomPosition(atomIndices[1]);
-        const auto position3 = molecule3->getAtomPosition(atomIndices[2]);
+        const auto position2 = molecule2.getAtomPosition(atomIndices[1]);
+        const auto position3 = molecule3.getAtomPosition(atomIndices[2]);
 
-        const auto position1 = molecule1->getAtomPosition(atomIndices[0]);
-        const auto position4 = molecule4->getAtomPosition(atomIndices[3]);
+        const auto position1 = molecule1.getAtomPosition(atomIndices[0]);
+        const auto position4 = molecule4.getAtomPosition(atomIndices[3]);
 
         auto dPosition12 = (position1 - position2);
         auto dPosition23 = (position2 - position3);
@@ -150,10 +150,10 @@ namespace ff
             +forceMagnitudeEnergy * (-forceVector43 - diffForce123_432);
         const auto force_3 = forceMagnitudeEnergy * forceVector43;
 
-        molecule1->addAtomForce(atomIndices[0], force_0);
-        molecule2->addAtomForce(atomIndices[1], force_1);
-        molecule3->addAtomForce(atomIndices[2], force_2);
-        molecule4->addAtomForce(atomIndices[3], force_3);
+        molecule1.addAtomForce(atomIndices[0], force_0);
+        molecule2.addAtomForce(atomIndices[1], force_1);
+        molecule3.addAtomForce(atomIndices[2], force_2);
+        molecule4.addAtomForce(atomIndices[3], force_3);
 
         if (_isLinker)
         {
@@ -186,17 +186,18 @@ namespace ff
 
                 Quantity smF = 0.0;
 
-                if (smoothing == HOTSPOT && molecule1->get_hybridZone() ==
-                                                molsys::HybridZone::SMOOTHING)
-                    smF = molecule1->getSmoothingFactor();
+                if (smoothing == HOTSPOT &&
+                    molecule1.get_molInfo()->get_hybridZone() ==
+                        molsys::HybridZone::SMOOTHING)
+                    smF = molecule1.get_molInfo()->getSmoothingFactor();
 
                 if (!isImproperDihedral)
                     physicalData.addVirial(
                         tensorProduct(dPosition14, forcexyz) * (1 - smF)
                     );
 
-                molecule1->addAtomForce(atomIndices[0], forcexyz);
-                molecule4->addAtomForce(atomIndices[3], -forcexyz);
+                molecule1.addAtomForce(atomIndices[0], forcexyz);
+                molecule4.addAtomForce(atomIndices[3], -forcexyz);
             }
         }
     }

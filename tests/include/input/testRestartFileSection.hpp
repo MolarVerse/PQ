@@ -136,11 +136,7 @@ class TestAtomSection : public ::testing::Test
     std::unique_ptr<input::restartFile::RestartFileSection> _section;
     std::unique_ptr<engine::Engine>                         _engine;
 
-    static void _processAtomLine(
-        std::vector<std::string> &line,
-        molsys::SimulationBox    &simulationBox,
-        molsys::Molecule         &molecule
-    );
+    static molsys::Atom _processAtomLine(std::vector<std::string> &line);
 
     static void _processQMAtomLine(
         std::vector<std::string> &line,
@@ -150,17 +146,11 @@ class TestAtomSection : public ::testing::Test
     void SetUp() override;
 };
 
-inline void TestAtomSection::_processAtomLine(
-    std::vector<std::string> &line,
-    molsys::SimulationBox    &simulationBox,
-    molsys::Molecule         &molecule
+inline molsys::Atom TestAtomSection::_processAtomLine(
+    std::vector<std::string> &line
 )
 {
-    input::restartFile::AtomSection::_processAtomLine(
-        line,
-        simulationBox,
-        molecule
-    );
+    return input::restartFile::AtomSection::_processAtomLine(line);
 }
 
 inline void TestAtomSection::_processQMAtomLine(

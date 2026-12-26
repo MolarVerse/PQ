@@ -79,7 +79,7 @@ namespace setup
             std::ranges::any_of(
                 _engine.get_simulationBox().getMolViews(),
                 [](const auto &molecule)
-                { return molecule.get_molInfo()->getNumberOfAtoms() > 1; }
+                { return molecule.get_molInfo()->get_numberOfAtoms() > 1; }
             ))
         {
             const std::string warning =

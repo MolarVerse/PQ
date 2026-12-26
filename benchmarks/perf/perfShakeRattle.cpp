@@ -68,8 +68,8 @@ int main()
     {
         constr.addBondConstraint(
             constraints::BondConstraint(
-                molecule.get_molInfo(),
-                molecule.get_molInfo(),
+                molecule,
+                molecule,
                 MolecularAtomIndex{0},
                 MolecularAtomIndex{1},
                 0.85 * angstrom

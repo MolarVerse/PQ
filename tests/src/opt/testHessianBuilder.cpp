@@ -32,6 +32,7 @@
 #include "exceptions.hpp"
 #include "hessianBuilder.hpp"
 #include "intraNonBonded.hpp"
+#include "molecule.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "strongTypes.hpp"
@@ -139,14 +140,15 @@ namespace
     {
         molsys::SimulationBox box;
 
-        auto atom0 = std::make_shared<molsys::Atom>();
-        atom0->set_position(linalg::Vec3D{1.0, -2.0, 3.0} * angstrom);
+        molsys::Atom atom0;
+        atom0.set_position(linalg::Vec3D{1.0, -2.0, 3.0} * angstrom);
 
-        auto atom1 = std::make_shared<molsys::Atom>();
-        atom1->set_position(linalg::Vec3D{-4.0, 5.0, -6.0} * angstrom);
+        molsys::Atom atom1;
+        atom1.set_position(linalg::Vec3D{-4.0, 5.0, -6.0} * angstrom);
 
-        box.add_atoms(atom0);
-        box.add_atoms(atom1);
+        box.addMolecule(
+            {.molecule = molsys::Molecule{MolType{0}}, .atoms = {atom0, atom1}}
+        );
 
         return box;
     }

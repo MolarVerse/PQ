@@ -31,7 +31,6 @@
 #include <cstdint>
 #include <format>
 #include <iostream>
-#include <memory>
 #include <string>
 #include <vector>
 
@@ -58,7 +57,10 @@ static constexpr double      WOBBLE   = 0.4;
 
 namespace
 {
-    auto makeWater(const linalg::Vec3D &origin) -> molsys::Molecule
+    auto makeWater(
+        const linalg::Vec3D   &origin,
+        molsys::SimulationBox &simulationBox
+    ) -> molsys::MolView
     {
         static const auto names  = std::vector<std::string>{"O", "H", "H"};
         static const auto offset = std::vector<linalg::Vec3D>{
@@ -67,19 +69,22 @@ namespace
             {0.585882, -0.756950, 0.0}
         };
 
-        auto water = molsys::Molecule();
-        water.set_moltype(MolType{1});
+        auto water = molsys::Molecule{MolType{1}};
 
+        std::vector<molsys::Atom> atomsVec;
         for (std::size_t i = 0; i < 3; ++i)
         {
-            auto atom = std::make_shared<molsys::Atom>();
-            atom->set_name(names.at(i));
-            atom->initMass();
-            atom->set_position((origin + offset.at(i)) * angstrom);
-            water.add_atoms(atom);
+            molsys::Atom atom;
+            atom.set_name(names.at(i));
+            atom.initMass();
+            atom.set_position((origin + offset.at(i)) * angstrom);
+            atomsVec.push_back(atom);
         }
+        simulationBox.addMolecule({.molecule = water, .atoms = atomsVec});
 
-        return water;
+        return simulationBox.getMolView(
+            MoleculeIndex{simulationBox.getNumberOfMolecules() - 1}
+        );
     }
 
     void addWater(
@@ -87,10 +92,7 @@ namespace
         const linalg::Vec3D   &origin
     )
     {
-        const auto water = makeWater(origin);
-        for (const auto &atom : water.get_atoms())
-            simulationBox.add_atoms(atom);
-        simulationBox.add_molecules(water);
+        makeWater(origin, simulationBox);
     }
 }   // namespace
 
@@ -141,7 +143,7 @@ int main()
     {
         // without this the zones are fixed after the first call
         const auto shift = (i % 2 == 0) ? WOBBLE : -WOBBLE;
-        for (auto &atom : box.getAtomsNew())
+        for (auto &atom : box.get_atoms())
         {
             auto pos  = atom.get_position();
             pos[0]   += shift * angstrom;

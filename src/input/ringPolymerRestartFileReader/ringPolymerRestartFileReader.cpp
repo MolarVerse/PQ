@@ -64,7 +64,7 @@ namespace input::ringPolymer
 
         for (size_t i = 0; i < numberOfBeads; ++i)
         {
-            for (auto &atom : _engine.getRingPolymerBeads()[i].getAtomsNew())
+            for (auto &atom : _engine.getRingPolymerBeads()[i].get_atoms())
             {
                 while (true)
                 {

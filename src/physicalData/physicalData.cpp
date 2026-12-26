@@ -71,17 +71,13 @@ namespace physicalData
                                      &kineticEnergyMolecularTensor,
                                      this](auto molecule)
         {
-            const auto numberOfAtoms =
-                molecule.get_molInfo()->getNumberOfAtoms();
             Momentum3D molecularMomentum = Momentum::zero();
 
-            for (MolecularAtomIndex i{0}; i.get() < numberOfAtoms; ++i)
+            for (const auto& atom : molecule.get_atoms())
             {
-                const auto& velocities =
-                    molecule.get_molInfo()->getAtomVelocity(i);
+                const auto& velocities = atom.get_velocity();
 
-                const auto momentum =
-                    velocities * molecule.get_molInfo()->getAtomMass(i);
+                const auto momentum = velocities * atom.get_mass();
 
                 _momentum         += momentum;
                 molecularMomentum += momentum;
@@ -92,7 +88,7 @@ namespace physicalData
 
             kineticEnergyMolecularTensor +=
                 tensorProduct(molecularMomentum, molecularMomentum) /
-                molecule.get_molInfo()->getMolMass();
+                molecule.getMolMass();
         };
 
         std::ranges::for_each(

@@ -52,8 +52,7 @@ namespace out
 
             for (std::size_t i = 0; i < moleculeAtoms.size(); ++i)
             {
-                const auto &atom =
-                    moleculeAtoms[static_cast<std::ptrdiff_t>(i)];
+                const auto &atom = moleculeAtoms[i];
 
                 atoms.push_back({
                     .name            = atom.get_name(),

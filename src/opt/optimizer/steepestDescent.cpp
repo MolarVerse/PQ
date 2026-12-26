@@ -56,7 +56,7 @@ namespace opt
         const auto learningRateQuantity =
             learningRate / kcal_per_mol * angstrom2;
 
-        for (auto& atom : simulationBox.getAtomsNew())
+        for (auto& atom : simulationBox.get_atoms())
         {
             const auto force = atom.get_force();
             const auto pos   = atom.get_position();

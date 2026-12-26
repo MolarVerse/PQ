@@ -212,7 +212,7 @@ namespace constraints
 
             const auto mShakeIndex  = findMShakeReferenceIndex(moltype);
             const auto mShakeR2Refs = _mShakeRSquaredRefs[mShakeIndex];
-            const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
+            const auto nAtoms = molecule.get_molInfo()->get_numberOfAtoms();
             const auto nBonds =
                 _mShakeMatrices->mShakeInvMatrices[mShakeIndex].rows();
 
@@ -440,9 +440,7 @@ namespace constraints
                 molecule.get_atoms(MolecularAtomIndex(i))
                     .set_position(posUnconstrained[i]);
 
-            molecule.get_molInfo()->calculateCenterOfMass(
-                *simulationBox.get_box()
-            );
+            molecule.calculateCenterOfMass(*simulationBox.get_box());
         }
     }
 
@@ -465,7 +463,7 @@ namespace constraints
             const auto mShakeR2Refs = _mShakeRSquaredRefs[mShakeIndex];
             auto       mShakeInvMatrix =
                 _mShakeMatrices->mShakeInvMatrices[mShakeIndex];
-            const auto nAtoms = molecule.get_molInfo()->getNumberOfAtoms();
+            const auto nAtoms = molecule.get_molInfo()->get_numberOfAtoms();
             const auto nBonds = mShakeInvMatrix.rows();
 
             std::vector<PosVel3D> rattleVector(nBonds);

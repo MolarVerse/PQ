@@ -52,16 +52,16 @@ TEST_F(TestTopologySection, processSectionShake)
     EXPECT_EQ(constraints.getBondConstraints().size(), 1);
 
     const auto& bondConstraint0 = constraints.getBondConstraints()[0];
-    const auto& molecules       = bondConstraint0.get_molecules();
+    const auto  molecules       = bondConstraint0.get_molecules();
     const auto& atomIndices     = bondConstraint0.get_atomIndices();
 
     EXPECT_EQ(
-        molecules[0],
-        &_engine->get_simulationBox().get_molecules(MoleculeIndex{0})
+        molecules[0].get_molInfo(),
+        _engine->get_simulationBox().getMolView(MoleculeIndex{0}).get_molInfo()
     );
     EXPECT_EQ(
-        molecules[1],
-        &(_engine->get_simulationBox().get_molecules(MoleculeIndex{1}))
+        molecules[1].get_molInfo(),
+        _engine->get_simulationBox().getMolView(MoleculeIndex{1}).get_molInfo()
     );
     EXPECT_EQ(atomIndices[0], MolecularAtomIndex{0});
     EXPECT_EQ(atomIndices[1], MolecularAtomIndex{0});

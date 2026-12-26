@@ -48,14 +48,14 @@ namespace integrator
             integratePositions(atom, simulationBox, timeStep);
         };
 
-        std::ranges::for_each(simulationBox.getAtomsNew(), integrate);
+        std::ranges::for_each(simulationBox.get_atoms(), integrate);
 
         const auto box = simulationBox.get_box();
 
         auto calculateCOM = [&box](auto molecule)
         {
-            molecule.get_molInfo()->calculateCenterOfMass(*box);
-            molecule.get_molInfo()->setAtomForcesToZero();
+            molecule.calculateCenterOfMass(*box);
+            molecule.setAtomForcesToZero();
         };
 
         std::ranges::for_each(simulationBox.getMolViews(), calculateCOM);
@@ -77,7 +77,7 @@ namespace integrator
             scopedTimer(TimerId::Integrator, "Velocity Verlet - Second Step");
 
         std::ranges::for_each(
-            simulationBox.getAtomsNew(),
+            simulationBox.get_atoms(),
             [&timeStep](auto &atom) { integrateVelocities(atom, timeStep); }
         );
     }

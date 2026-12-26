@@ -29,7 +29,6 @@
 #include <cstdint>
 #include <format>
 #include <iostream>
-#include <memory>
 #include <string>
 #include <vector>
 
@@ -105,24 +104,24 @@ int main()
             SPACING * static_cast<double>(layer)
         };
 
-        auto water = molsys::Molecule();
-        water.set_moltype(MolType{1});
+        auto water = molsys::Molecule(MolType{1});
 
+        std::vector<molsys::Atom> atoms;
         for (std::size_t i = 0; i < 3; ++i)
         {
-            auto atom = std::make_shared<molsys::Atom>();
-            atom->set_name(names.at(i));
-            atom->initMass();
-            atom->set_position(origin * angstrom + refPos.at(i));
-            atom->set_positionOld(origin * angstrom + refPos.at(i));
-            atom->set_velocity(
+            molsys::Atom atom;
+            atom.set_name(names.at(i));
+            atom.initMass();
+            atom.set_position(origin * angstrom + refPos.at(i));
+            atom.set_positionOld(origin * angstrom + refPos.at(i));
+            atom.set_velocity(
                 linalg::Vec3D{0.01, -0.02 * static_cast<double>(i), 0.005} *
                 angstrom / s
             );
-            water.add_atoms(atom);
+            atoms.push_back(atom);
         }
 
-        box.add_molecules(water);
+        box.addMolecule({.molecule = water, .atoms = atoms});
     }
 
     perfAllocBegin();
@@ -146,10 +145,9 @@ int main()
     // read state so the loop cannot be optimized away: the O-H bond length of
     // the first molecule (the reference value is restored by M-SHAKE)
     const auto first = *box.getMolViews().begin();
-    const auto bond =
-        norm((first.get_molInfo()->getAtomPosition(MolecularAtomIndex{1}) -
-              first.get_molInfo()->getAtomPosition(MolecularAtomIndex{0}))
-                 .numerical_value_in(angstrom));
+    const auto bond  = norm((first.getAtomPosition(MolecularAtomIndex{1}) -
+                            first.getAtomPosition(MolecularAtomIndex{0}))
+                               .numerical_value_in(angstrom));
     std::cout << std::format("{:.6f}\n", bond);
     return 0;
 }

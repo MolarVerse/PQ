@@ -43,9 +43,6 @@ namespace configurator
     HybridConfigurator::HybridConfigurator(const HybridSettings& hybridSettings)
         : _hybridSettings(hybridSettings)
     {
-        _innerRegionCenterAtoms.reserve(
-            _hybridSettings->get_innerRegionCenter().size()
-        );
     }
 
     /**
@@ -61,7 +58,7 @@ namespace configurator
      * (empty indices list)
      */
     void HybridConfigurator::calculateInnerRegionCenter(
-        molsys::SimulationBox& simulationBox
+        const molsys::SimulationBox& simulationBox
     )
     {
         const auto& indices = _hybridSettings->get_innerRegionCenter();
@@ -74,17 +71,11 @@ namespace configurator
             );
         }
 
-        _innerRegionCenterAtoms.clear();
-        for (const auto index : indices)
-        {
-            _innerRegionCenterAtoms.push_back(&simulationBox.get_atoms(index));
-        }
-
         _innerRegionCenter =
             molsys::calcCenter<molsys::CenterType::CenterOfMass>(
-                _innerRegionCenterAtoms,
+                simulationBox.getAtoms(indices),
                 *simulationBox.get_box(),
-                _innerRegionCenterAtoms[0]->get_position()
+                simulationBox.get_atoms(indices[0]).get_position()
             );
 
     }   // TODO(ape): https://github.com/MolarVerse/PQ/issues/196
@@ -107,7 +98,7 @@ namespace configurator
         molsys::SimulationBox& simulationBox
     )
     {
-        for (auto& atom : simulationBox.getAtomsNew())
+        for (auto& atom : simulationBox.get_atoms())
         {
             auto position = atom.get_position() - _innerRegionCenter;
             simulationBox.applyPBC(position);
@@ -136,7 +127,7 @@ namespace configurator
         molsys::SimulationBox& simulationBox
     )
     {
-        for (auto& atom : simulationBox.getAtomsNew())
+        for (auto& atom : simulationBox.get_atoms())
         {
             auto position = atom.get_position() + _innerRegionCenter;
             simulationBox.applyPBC(position);
@@ -202,7 +193,7 @@ namespace configurator
 
         for (auto mol : simulationBox.getMolViews())
         {
-            mol.get_molInfo()->calculateCenterOfMass(*simulationBox.get_box());
+            mol.calculateCenterOfMass(*simulationBox.get_box());
 
             if (mol.get_molInfo()->get_isForcedCore())
             {
@@ -255,8 +246,7 @@ namespace configurator
         molsys::SimulationBox& simulationBox
     )
     {
-        for (auto mol : simulationBox.getMolViews())
-            mol.get_molInfo()->activateMolecule();
+        for (auto mol : simulationBox.getMolViews()) mol.activateMolecule();
     }
 
     /**
@@ -281,7 +271,7 @@ namespace configurator
 
             if (zone == molsys::HybridZone::POINT_CHARGE ||
                 zone == molsys::HybridZone::OUTER)
-                mol.get_molInfo()->deactivateMolecule();
+                mol.deactivateMolecule();
         }
     }
 
@@ -296,7 +286,7 @@ namespace configurator
     {
         for (auto mol :
              simulationBox.getMolViewsInsideZone(molsys::HybridZone::SMOOTHING))
-            mol.get_molInfo()->activateMolecule();
+            mol.activateMolecule();
     }
 
     /**
@@ -320,7 +310,7 @@ namespace configurator
              simulationBox.getMolViewsInsideZone(molsys::HybridZone::SMOOTHING))
         {
             if (inactiveMolecules.contains(count))
-                mol.get_molInfo()->deactivateMolecule();
+                mol.deactivateMolecule();
 
             ++count;
         }
@@ -345,9 +335,9 @@ namespace configurator
         for (auto mol : simulationBox.getMolViews())
         {
             if (mol.get_molInfo()->get_isActive())
-                mol.get_molInfo()->deactivateMolecule();
+                mol.deactivateMolecule();
             else
-                mol.get_molInfo()->activateMolecule();
+                mol.activateMolecule();
         }
     }
 
@@ -375,7 +365,7 @@ namespace configurator
         for (auto mol :
              simulationBox.getMolViewsInsideZone(molsys::HybridZone::SMOOTHING))
         {
-            mol.get_molInfo()->calculateCenterOfMass(*simulationBox.get_box());
+            mol.calculateCenterOfMass(*simulationBox.get_box());
             const auto com = norm(mol.get_molInfo()->get_centerOfMass());
 
             auto distanceFactor = (com - (layer - thickness)) / thickness;

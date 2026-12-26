@@ -116,7 +116,7 @@ namespace thermostat
             atom.add_velocity(deltaVelocity);
         };
 
-        std::ranges::for_each(simulationBox.getAtomsNew(), applyFriction);
+        std::ranges::for_each(simulationBox.get_atoms(), applyFriction);
     }
 
     /**

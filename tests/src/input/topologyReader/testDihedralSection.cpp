@@ -52,20 +52,20 @@ TEST_F(TestTopologySection, processSectionDihedral)
 
     EXPECT_EQ(dihedrals.size(), 1);
     EXPECT_EQ(
-        dihedrals[0].get_molecules()[0],
-        &simBox.get_molecules(MoleculeIndex{0})
+        dihedrals[0].get_molecules()[0].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{0}).get_molInfo()
     );
     EXPECT_EQ(
-        dihedrals[0].get_molecules()[1],
-        &simBox.get_molecules(MoleculeIndex{1})
+        dihedrals[0].get_molecules()[1].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()
     );
     EXPECT_EQ(
-        dihedrals[0].get_molecules()[2],
-        &simBox.get_molecules(MoleculeIndex{1})
+        dihedrals[0].get_molecules()[2].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()
     );
     EXPECT_EQ(
-        dihedrals[0].get_molecules()[3],
-        &simBox.get_molecules(MoleculeIndex{1})
+        dihedrals[0].get_molecules()[3].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()
     );
     EXPECT_EQ(dihedrals[0].get_atomIndices()[0], MolecularAtomIndex{0});
     EXPECT_EQ(dihedrals[0].get_atomIndices()[1], MolecularAtomIndex{0});
