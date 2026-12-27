@@ -1,5 +1,6 @@
 set(source_files
     testDistanceCV.cpp
+    testDifferenceCV.cpp
     testAngleCV.cpp
     testDihedralCV.cpp
     testHarmonicBias.cpp

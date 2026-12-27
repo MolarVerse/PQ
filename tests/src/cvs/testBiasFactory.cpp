@@ -98,6 +98,19 @@ class TestBiasFactory : public TestCV
         const cv::CVSpec            &spec,
         const molsys::SimulationBox &simulationBox
     );
+
+    [[nodiscard]]
+    static cv::AnyCV _makePendingCV(
+        const cv::CVSpec &spec,
+        cv::CVRegistry   &registry
+    );
+
+    [[nodiscard]]
+    static cv::CVSpec _differenceSpec(
+        const std::string &label,
+        const std::string &first,
+        const std::string &second
+    );
 };
 
 void TestBiasFactory::SetUp()
@@ -140,6 +153,27 @@ cv::AnyCV TestBiasFactory::_makeAnyCV(
 {
     std::vector<cv::CVSpec> pendingSpecs;
     return _makeCV(spec, simulationBox, pendingSpecs).value();
+}
+
+cv::AnyCV TestBiasFactory::_makePendingCV(
+    const cv::CVSpec &spec,
+    cv::CVRegistry   &registry
+)
+{
+    return cv::BiasFactory::_makePendingCV(spec, registry);
+}
+
+cv::CVSpec TestBiasFactory::_differenceSpec(
+    const std::string &label,
+    const std::string &first,
+    const std::string &second
+)
+{
+    return cv::CVSpec{
+        .label        = CVLabel(label),
+        .type         = CVType::DifferenceCV,
+        .dependencies = cv::CVofCVDependency{{CVLabel(first), CVLabel(second)}}
+    };
 }
 
 /**
@@ -771,4 +805,280 @@ TEST_F(TestBiasFactory, makeBiasOnACVOfAnotherValueType)
         "harmonic bias on 'bond': the CV has a different value type "
         "than the bias"
     );
+}
+
+/**
+ * @brief a difference CV is pending: it is not built but handed back
+ */
+TEST_F(TestBiasFactory, makeCVOfADifferenceIsPending)
+{
+    std::vector<cv::CVSpec> pendingSpecs;
+    const auto              spec = _differenceSpec("delta", "bondA", "bondB");
+
+    EXPECT_FALSE(_makeCV(spec, _simulationBox, pendingSpecs).has_value());
+    ASSERT_EQ(pendingSpecs.size(), 1);
+    EXPECT_EQ(pendingSpecs.front().label, CVLabel("delta"));
+
+    // an atomic CV is never pending
+    EXPECT_TRUE(_makeCV(
+                    _spec(
+                        "bond",
+                        CVType::Distance,
+                        {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+                    ),
+                    _simulationBox,
+                    pendingSpecs
+    )
+                    .has_value());
+    EXPECT_EQ(pendingSpecs.size(), 1);
+}
+
+/**
+ * @brief the difference of two distances is a distance CV, whatever the order
+ * of the specs
+ */
+TEST_F(TestBiasFactory, makeCVsWithADifferenceOfDistances)
+{
+    const std::vector<cv::CVSpec> specs{
+        _differenceSpec("delta", "bondA", "bondB"),
+        _spec(
+            "bondA",
+            CVType::Distance,
+            {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+        ),
+        _spec(
+            "bondB",
+            CVType::Distance,
+            {GlobalAtomIndex{1}, GlobalAtomIndex{2}}
+        ),
+    };
+
+    const auto registry = cv::BiasFactory::makeCVs(specs, _simulationBox);
+
+    ASSERT_EQ(registry.size(), 3);
+    const auto *delta =
+        std::get_if<cv::CVPtr<Distance>>(&registry.at(CVLabel("delta")));
+    ASSERT_NE(delta, nullptr);
+
+    const auto &bondA =
+        *std::get<cv::CVPtr<Distance>>(registry.at(CVLabel("bondA")));
+    const auto &bondB =
+        *std::get<cv::CVPtr<Distance>>(registry.at(CVLabel("bondB")));
+
+    EXPECT_NEAR(
+        (*delta)->calculate(_simulationBox).numerical_value_in(angstrom),
+        (bondA.calculate(_simulationBox) - bondB.calculate(_simulationBox))
+            .numerical_value_in(angstrom),
+        1e-12
+    );
+}
+
+/**
+ * @brief the difference of two angles is an angle CV
+ */
+TEST_F(TestBiasFactory, makeCVsWithADifferenceOfAngles)
+{
+    const std::vector<cv::CVSpec> specs{
+        _spec(
+            "bendA",
+            CVType::Angle,
+            {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}
+        ),
+        _spec(
+            "torsion",
+            CVType::Dihedral,
+            {GlobalAtomIndex{0},
+             GlobalAtomIndex{1},
+             GlobalAtomIndex{2},
+             GlobalAtomIndex{3}}
+        ),
+        _differenceSpec("delta", "bendA", "torsion"),
+    };
+
+    const auto registry = cv::BiasFactory::makeCVs(specs, _simulationBox);
+
+    EXPECT_TRUE(
+        std::holds_alternative<cv::CVPtr<Angle>>(registry.at(CVLabel("delta")))
+    );
+}
+
+/**
+ * @brief a difference of differences is resolved over several rounds
+ */
+TEST_F(TestBiasFactory, makeCVsWithAChainOfDifferences)
+{
+    const std::vector<cv::CVSpec> specs{
+        _differenceSpec("outer", "inner", "bondC"),
+        _differenceSpec("inner", "bondA", "bondB"),
+        _spec(
+            "bondA",
+            CVType::Distance,
+            {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+        ),
+        _spec(
+            "bondB",
+            CVType::Distance,
+            {GlobalAtomIndex{1}, GlobalAtomIndex{2}}
+        ),
+        _spec(
+            "bondC",
+            CVType::Distance,
+            {GlobalAtomIndex{2}, GlobalAtomIndex{3}}
+        ),
+    };
+
+    const auto registry = cv::BiasFactory::makeCVs(specs, _simulationBox);
+
+    ASSERT_EQ(registry.size(), 5);
+    EXPECT_TRUE(registry.contains(CVLabel("inner")));
+    EXPECT_TRUE(registry.contains(CVLabel("outer")));
+}
+
+/**
+ * @brief a difference of an unknown or of itself cannot be resolved
+ */
+TEST_F(TestBiasFactory, makeCVsWithAnUnresolvableDifference)
+{
+    const std::vector<cv::CVSpec> unknown{
+        _spec(
+            "bondA",
+            CVType::Distance,
+            {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+        ),
+        _differenceSpec("delta", "bondA", "missing"),
+    };
+    expectInternalException(
+        [&]()
+        {
+            static_cast<void>(cv::BiasFactory::makeCVs(unknown, _simulationBox)
+            );
+        },
+        "CV dependencies cannot be resolved (cycle?)"
+    );
+
+    const std::vector<cv::CVSpec> cycle{
+        _differenceSpec("first", "second", "second"),
+        _differenceSpec("second", "first", "first"),
+    };
+    expectInternalException(
+        [&]()
+        { static_cast<void>(cv::BiasFactory::makeCVs(cycle, _simulationBox)); },
+        "CV dependencies cannot be resolved (cycle?)"
+    );
+}
+
+/**
+ * @brief a difference may not reuse the label of another CV
+ */
+TEST_F(TestBiasFactory, makeCVsWithADifferenceOfADuplicateLabel)
+{
+    const std::vector<cv::CVSpec> specs{
+        _spec(
+            "bondA",
+            CVType::Distance,
+            {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+        ),
+        _spec(
+            "bondB",
+            CVType::Distance,
+            {GlobalAtomIndex{1}, GlobalAtomIndex{2}}
+        ),
+        _differenceSpec("bondA", "bondA", "bondB"),
+    };
+
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::BiasFactory::makeCVs(specs, _simulationBox)),
+        exc::UserInputException,
+        "CV label 'bondA' is defined more than once"
+    );
+}
+
+/**
+ * @brief the CVs of a difference must have the same value type
+ */
+TEST_F(TestBiasFactory, makeCVsWithADifferenceOfMixedTypes)
+{
+    const std::vector<cv::CVSpec> specs{
+        _spec(
+            "bond",
+            CVType::Distance,
+            {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+        ),
+        _spec(
+            "bend",
+            CVType::Angle,
+            {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}
+        ),
+        _differenceSpec("delta", "bond", "bend"),
+    };
+
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::BiasFactory::makeCVs(specs, _simulationBox)),
+        exc::UserInputException,
+        "CV 'delta': all dependent CVs must have the same value type"
+    );
+}
+
+/**
+ * @brief a pending CV whose dependency is not in the registry is refused, and
+ * only a CV of CVs can be pending
+ */
+TEST_F(TestBiasFactory, makePendingCVWithoutItsDependenciesOrOfAnAtomicType)
+{
+    cv::CVRegistry registry;
+
+    EXPECT_THROW_MSG(
+        static_cast<void>(
+            _makePendingCV(_differenceSpec("delta", "a", "b"), registry)
+        ),
+        exc::UserInputException,
+        "CV 'delta': dependent CV 'a' does not exist in the registry"
+    );
+
+    expectInternalException(
+        [&]()
+        {
+            static_cast<void>(_makePendingCV(
+                _spec(
+                    "bond",
+                    CVType::Distance,
+                    {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+                ),
+                registry
+            ));
+        },
+        "CV of type"
+    );
+}
+
+/**
+ * @brief a bias can act on a difference CV
+ */
+TEST_F(TestBiasFactory, makeBiasOnADifference)
+{
+    const std::vector<cv::CVSpec> specs{
+        _spec(
+            "bondA",
+            CVType::Distance,
+            {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+        ),
+        _spec(
+            "bondB",
+            CVType::Distance,
+            {GlobalAtomIndex{1}, GlobalAtomIndex{2}}
+        ),
+        _differenceSpec("delta", "bondA", "bondB"),
+    };
+    const auto registry = cv::BiasFactory::makeCVs(specs, _simulationBox);
+
+    const auto bias = cv::BiasFactory::makeBias(
+        cv::HarmonicSpec<Distance>{
+            .cv     = CVLabel("delta"),
+            .target = 0.0 * angstrom,
+            .k      = 1.0 * kcal_per_mol / (angstrom * angstrom)
+        },
+        registry
+    );
+
+    EXPECT_NE(bias, nullptr);
 }

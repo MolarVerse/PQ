@@ -20,16 +20,24 @@
 <GPL_HEADER>
 ******************************************************************************/
 
+#include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
+#include <functional>
 #include <string>
+#include <tuple>
+#include <variant>
 #include <vector>
 
 #include "cvs/bias/biasSpec.hpp"
+#include "cvs/cvInfo/cvRestrictions.hpp"
 #include "cvs/cvInfo/cvSettings.hpp"
 #include "cvs/cvInfo/cvSpec.hpp"
 #include "cvs/cvInfo/cvSpecManager.hpp"
+#include "cvs/cvInfo/cvValueInfo.hpp"
 #include "enums/cv.hpp"
+#include "exceptions.hpp"
+#include "macros/throwWithMessage.hpp"
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
@@ -281,4 +289,89 @@ TEST(TestCVSpecManager, specsKeepTheirOrder)
     }
     EXPECT_EQ(specs[0].type, CVType::Distance);
     EXPECT_EQ(specs[1].type, CVType::Angle);
+}
+
+/**
+ * @brief a difference of CVs has no atoms of its own and no value info that
+ * does not depend on the CVs it is made of
+ */
+namespace
+{
+    /**
+     * @brief expects an InternalException whose message starts with the given
+     * text, the exception appends a request to report the issue
+     */
+    void expectInternalException(
+        const std::function<void()> &callable,
+        const std::string           &message
+    )
+    {
+        try
+        {
+            callable();
+            FAIL() << "Expected an InternalException, nothing was thrown";
+        }
+        catch (const exc::InternalException &exception)
+        {
+            EXPECT_THAT(
+                std::string{exception.what()},
+                ::testing::StartsWith(message)
+            );
+        }
+    }
+}   // namespace
+
+TEST(TestCVInfo, differenceCVHasNeitherAtomsRestrictionsNorValueInfo)
+{
+    expectInternalException(
+        [&]()
+        { std::ignore = cv::getCVAtomsRestrictions(CVType::DifferenceCV); },
+        "CVAtomsRestrictions not defined for DifferenceCV type"
+    );
+
+    EXPECT_FALSE(cv::CVValueInfo::create(CVType::DifferenceCV).has_value());
+    EXPECT_TRUE(cv::CVValueInfo::create(CVType::Distance).has_value());
+}
+
+/**
+ * @brief the atom indices are only available for specs with atomic
+ * dependencies
+ */
+TEST(TestCVInfo, getAtomIndices)
+{
+    const cv::CVSpec atomic{
+        .label = CVLabel("bond"),
+        .type  = CVType::Distance,
+        .dependencies =
+            cv::AtomicCVDependency({GlobalAtomIndex{0}, GlobalAtomIndex{3}})
+    };
+    EXPECT_EQ(cv::getAtomIndices(atomic).size(), 2);
+
+    const cv::CVSpec difference{
+        .label        = CVLabel("delta"),
+        .type         = CVType::DifferenceCV,
+        .dependencies = cv::CVofCVDependency({CVLabel("a"), CVLabel("b")})
+    };
+    expectInternalException(
+        [&]() { std::ignore = cv::getAtomIndices(difference); },
+        "CV 'delta': the dependencies do not hold atom indices"
+    );
+}
+
+/**
+ * @brief the mass weighting flag is only available for settings that hold it
+ */
+TEST(TestCVInfo, isMassWeighted)
+{
+    EXPECT_TRUE(
+        cv::isMassWeighted(cv::CVSettings{cv::MassWeightedSettings(true)})
+    );
+    EXPECT_FALSE(
+        cv::isMassWeighted(cv::CVSettings{cv::MassWeightedSettings(false)})
+    );
+    expectInternalException(
+        [&]()
+        { std::ignore = cv::isMassWeighted(cv::CVSettings{std::monostate{}}); },
+        "The settings do not have a massWeighted flag"
+    );
 }
