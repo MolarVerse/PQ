@@ -25,8 +25,8 @@
 
 #include <string>
 
-#include "cachedCollectiveVariable.hpp"
-#include "cvCacheTypes.hpp"
+#include "cvs/cv/atomicCV.hpp"
+#include "units/quantity.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
@@ -39,25 +39,31 @@ namespace cv
 {
 
     /**
+     * @struct GyrationRadiusResult
+     *
+     * @brief Holds the result of the radius of gyration calculation, including
+     * the center result and the calculated radius.
+     */
+    struct GyrationRadiusResult
+    {
+        std::vector<Pos3D>    displacements;
+        std::vector<Quantity> weights;
+        Distance              radius;
+    };
+
+    /**
      * @class GyrationRadiusCV
      *
      * @brief collective variable: radius of gyration of a group of atoms
      */
-    class GyrationRadiusCV
-        : public CachedCollectiveVariable<Pos, GyrationRadiusResult>
+    class GyrationRadiusCV : public AtomicCV<Pos, GyrationRadiusResult>
     {
        public:
-        using CachedCollectiveVariable<Pos, GyrationRadiusResult>::
-            CachedCollectiveVariable;
+        using AtomicCV<Pos, GyrationRadiusResult>::AtomicCV;
 
         [[nodiscard]]
         Pos calculate(
             const molsys::SimulationBox &simulationBox
-        ) const override;
-
-        void applyBiasForce(
-            const molsys::SimulationBox &simulationBox,
-            const Force                 &dEdCV
         ) const override;
 
         [[nodiscard]]
@@ -73,6 +79,11 @@ namespace cv
 
         [[nodiscard]]
         Pos3D _getReferencePoint() const;
+
+        void _addForces(
+            const molsys::SimulationBox &simulationBox,
+            const Force                 &dEdCV
+        ) const override;
     };
 
 }   // namespace cv

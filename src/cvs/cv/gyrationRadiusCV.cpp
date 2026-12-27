@@ -108,7 +108,7 @@ namespace cv
      * @param dEdCV The derivative of the energy with respect to the collective
      * variable
      */
-    void GyrationRadiusCV::applyBiasForce(
+    void GyrationRadiusCV::_addForces(
         const molsys::SimulationBox &simulationBox,
         const Force                 &dEdCV
     ) const

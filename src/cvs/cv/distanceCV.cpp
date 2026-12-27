@@ -30,13 +30,13 @@
 namespace cv
 {
     /**
-     * @brief calculate the minimum-image displacement vector between the two
+     * @brief compute the minimum-image displacement vector between the two
      * atoms
      *
      * @param simulationBox
      * @return Pos3D
      */
-    Pos3D DistanceCV::_calculate(
+    Pos3D DistanceCV::_computeCache(
         const molsys::SimulationBox &simulationBox
     ) const
     {
@@ -55,7 +55,7 @@ namespace cv
      */
     Pos DistanceCV::calculate(const molsys::SimulationBox &simulationBox) const
     {
-        return norm(_calculate(simulationBox));
+        return norm(_getCache(simulationBox));
     }
 
     /**
@@ -66,12 +66,12 @@ namespace cv
      * @param simulationBox
      * @param dEdCV
      */
-    void DistanceCV::applyBiasForce(
+    void DistanceCV::_addForces(
         const molsys::SimulationBox &simulationBox,
         const Force                 &dEdCV
     ) const
     {
-        auto dPosition = _calculate(simulationBox);
+        auto dPosition = _getCache(simulationBox);
 
         const auto distance = norm(dPosition);
 

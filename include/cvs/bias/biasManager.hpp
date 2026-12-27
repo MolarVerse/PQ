@@ -112,10 +112,11 @@ namespace cv
        private:
         void _updateCVValues(const molsys::SimulationBox &simulationBox);
 
-        [[nodiscard]] VirialPerMol _applyBias(
+        [[nodiscard]]
+        static VirialPerMol _applyBias(
             BiasEntry                   &entry,
             const molsys::SimulationBox &simulationBox
-        ) const;
+        );
     };
 }   // namespace cv
 

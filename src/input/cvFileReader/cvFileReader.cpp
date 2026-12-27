@@ -23,9 +23,11 @@
 #include "input/cvFileReader/cvFileReader.hpp"
 
 #include "cvs/bias/biasSpec.hpp"
+#include "cvs/cv/cvSettings.hpp"
 #include "cvs/cv/cvSpec.hpp"
 #include "exceptions.hpp"
 #include "input/cvFileReader/biasSection.hpp"
+#include "input/cvFileReader/cvFileFinalizer.hpp"
 #include "input/cvFileReader/cvSection.hpp"
 #include "input/cvFileReader/utils.hpp"
 #include "settings.hpp"
@@ -39,6 +41,56 @@ namespace input::cv
         constexpr double MAX_ANGLE_TARGET    = 180.0;
         constexpr double MIN_DIHEDRAL_TARGET = -180.0;
         constexpr double MAX_DIHEDRAL_TARGET = 360.0;
+
+        /**
+         * @brief Adds a harmonic bias specification to the bias spec manager.
+         *
+         * This function converts the raw harmonic specification into the
+         * appropriate unit system and adds it to the bias specification manager
+         * based on the CV type.
+         *
+         * @param biasSpecManager The manager responsible for handling bias
+         * specifications.
+         * @param rawBiasSpec The raw harmonic specification to be added.
+         * @param cvType The type of collective variable (CV) associated with
+         * the harmonic specification.
+         */
+        void addHarmonic(
+            ::cv::BiasSpecManager &biasSpecManager,
+            const RawHarmonicSpec &rawBiasSpec,
+            CVType                 cvType
+        )
+        {
+            switch (cvType)
+            {
+                case CVType::Distance:
+                case CVType::GyrationRadius:
+                {
+                    biasSpecManager.add(
+                        ::cv::HarmonicSpec<Distance>{
+                            .cv     = rawBiasSpec.cv,
+                            .target = rawBiasSpec.target * angstrom,
+                            .k      = rawBiasSpec.k * kcal_per_mol /
+                                 (angstrom * angstrom)
+                        }
+                    );
+                    break;
+                }
+                case CVType::Angle:
+                case CVType::Dihedral:
+                {
+                    biasSpecManager.add(
+                        ::cv::HarmonicSpec<Angle>{
+                            .cv     = rawBiasSpec.cv,
+                            .target = rawBiasSpec.target * deg,
+                            .k      = rawBiasSpec.k * kcal_per_mol / (rad * rad)
+                        }
+                    );
+                    break;
+                }
+                case CVType::DifferenceCV: break;
+            }
+        }
     }   // namespace
 
     /**
@@ -73,8 +125,8 @@ namespace input::cv
             );
         }
 
-        CVFileReader reader(settings.fileSettings.get_cvFile(), cvSpecManager);
-        reader.read(biasSpecManager);
+        CVFileReader reader(settings.fileSettings.get_cvFile());
+        reader.read(cvSpecManager, biasSpecManager);
     }
 
     /**
@@ -84,15 +136,12 @@ namespace input::cv
      * @param cvSpecManager The manager responsible for handling CV
      * specifications.
      */
-    CVFileReader::CVFileReader(
-        const std::string   &fileName,
-        ::cv::CVSpecManager &cvSpecManager
-    )
+    CVFileReader::CVFileReader(const std::string &fileName)
         : BeginEndReader<ExceptionType::CVFileError>(fileName),
-          _rawBiasSpecManager(std::make_unique<RawBiasSpecManager>()),
-          _cvSpecManager(cvSpecManager)
+          _rawCVSpecManager(std::make_unique<RawCVSpecManager>()),
+          _rawBiasSpecManager(std::make_unique<RawBiasSpecManager>())
     {
-        _addSection(std::make_unique<CVSection>(fileName, cvSpecManager));
+        _addSection(std::make_unique<CVSection>(fileName, *_rawCVSpecManager));
         _addSection(
             std::make_unique<BiasSection>(fileName, *_rawBiasSpecManager)
         );
@@ -110,10 +159,18 @@ namespace input::cv
      * @param biasSpecManager The manager to be populated with bias
      * specifications.
      */
-    void CVFileReader::read(::cv::BiasSpecManager &biasSpecManager)
+    void CVFileReader::read(
+        ::cv::CVSpecManager   &cvSpecManager,
+        ::cv::BiasSpecManager &biasSpecManager
+    )
     {
         BeginEndReader<ExceptionType::CVFileError>::read();
-        _finalize(biasSpecManager);
+        CVFileFinalizer::finalize(
+            *_rawCVSpecManager,
+            *_rawBiasSpecManager,
+            cvSpecManager,
+            biasSpecManager
+        );
     }
 
     /**
@@ -141,7 +198,7 @@ namespace input::cv
                         if (cvSpecOpt.has_value())
                         {
                             const auto &cvSpec = cvSpecOpt.value();
-                            _checkTarget(arg, cvSpec.type);
+                            _checkTarget(arg, cvSpec);
 
                             switch (cvSpec.type)
                             {
@@ -200,9 +257,12 @@ namespace input::cv
      * @param bias The bias with the target as given in the file.
      * @param type The type of the CV the bias acts on.
      */
-    void CVFileReader::_checkTarget(const RawHarmonicSpec &bias, CVType type)
+    void CVFileReader::_checkTarget(
+        const RawHarmonicSpec &bias,
+        const ::cv::CVSpec    &spec
+    )
     {
-        switch (type)
+        switch (spec.type)
         {
             case CVType::Distance:
             case CVType::GyrationRadius:
@@ -254,6 +314,7 @@ namespace input::cv
                 }
                 break;
             }
+            case CVType::DifferenceCV: break;
         }
     }
 

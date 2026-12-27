@@ -123,7 +123,9 @@ namespace cvtest
         }
 
         collectiveVariable.clearCache();
-        collectiveVariable.applyBiasForce(simulationBox, unitSlope<Q>());
+        static_cast<void>(
+            collectiveVariable.applyBiasForce(simulationBox, unitSlope<Q>())
+        );
         collectiveVariable.clearCache();
 
         for (auto *atom : atoms)

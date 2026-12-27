@@ -88,9 +88,9 @@ cv::GyrationRadiusCV TestGyrationRadiusCV::_makeCV(
 )
 {
     return cv::GyrationRadiusCV(
-        atoms,
         CVLabel("rg"),
-        cv::GyrationRadiusSettings{.massWeighted = massWeighted}
+        cv::GyrationRadiusSettings{.massWeighted = massWeighted},
+        atoms
     );
 }
 
@@ -118,7 +118,9 @@ std::vector<Position> TestGyrationRadiusCV::_forces(
 {
     _resetForces(atoms);
     gyrationCV.clearCache();
-    gyrationCV.applyBiasForce(_simulationBox, cvtest::unitSlope<Pos>());
+    static_cast<void>(
+        gyrationCV.applyBiasForce(_simulationBox, cvtest::unitSlope<Pos>())
+    );
     gyrationCV.clearCache();
 
     std::vector<Position> forces;

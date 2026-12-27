@@ -4,6 +4,10 @@ add_library(cvFileReader
     cvSection.cpp
     biasSection.cpp
     utils.cpp
+    cvFileFinalizer.cpp
+    cvFileAtomsSection.cpp
+    cvFileMassWeightedSection.cpp
+    cvFileCvsSection.cpp
 )
 
 target_include_directories(cvFileReader

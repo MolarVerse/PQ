@@ -41,6 +41,28 @@ namespace cv
     using AnyCV = std::variant<CVPtr<Distance>, CVPtr<Angle>>;
 
     /**
+     * @brief concept to check if a CV is a CV of CV
+     *
+     * @details A CV of CV is one that has the static member `isCVofCV` set to
+     * true. This concept can be used to constrain templates that should only
+     * accept CVs of CVs.
+     */
+    template <typename CV>
+    concept IsCVofCV = requires {
+        requires CV::isCVofCV;   // false if the member is missing or false
+    };
+
+    /**
+     * @brief concept to check if a CV is a simple CV (not a CV of CV)
+     *
+     * @details A simple CV is one that has the static member `isCVofCV` set to
+     * false. This concept can be used to constrain templates that should only
+     * accept simple CVs.
+     */
+    template <typename CV>
+    concept IsSimpleCV = !IsCVofCV<CV>;
+
+    /**
      * @brief all CVs of a run, keyed by label
      *
      * @details sole owner of the CVs. Biases and the output only observe

@@ -32,7 +32,9 @@
 #include "atom.hpp"
 #include "cvs/bias/harmonicBias.hpp"
 #include "cvs/cv/angleCV.hpp"
+#include "cvs/cv/cvRegistry.hpp"
 #include "cvs/cv/cvRestrictions.hpp"
+#include "cvs/cv/differenceCV.hpp"
 #include "cvs/cv/dihedralCV.hpp"
 #include "cvs/cv/distanceCV.hpp"
 #include "cvs/cv/gyrationRadiusCV.hpp"
@@ -89,19 +91,104 @@ namespace cv
          * @details CV::nAtoms is the number of constructor arguments, one
          * Atom* each
          */
-        template <typename CV>
+        template <IsSimpleCV CV>
         std::unique_ptr<CV> makeCVOf(
             const CVSpec                      &spec,
             const std::vector<molsys::Atom *> &atoms
         )
         {
-            checkNumberOfAtoms<ExceptionType::InternalError>(
+            return std::make_unique<CV>(spec.label, spec.settings, atoms);
+        }
+
+        /**
+         * @brief construct a CV of CV from resolved dependent CVs
+         *
+         * @details CV::nDependentCVs is the number of constructor arguments,
+         * one dependent CV each
+         */
+        template <template <typename> class CVTemplate>   // e.g. DifferenceCV
+        AnyCV makeCVOfCV(const CVSpec &spec, const CVRegistry &registry)
+        {
+            const auto cVofCVSettings = std::get<CVofCVSettings>(spec.settings);
+
+            checkNumberOfDependentCVs<ExceptionType::InternalError>(
                 getCVRestrictions(spec.type),
-                atoms.size(),
+                cVofCVSettings.cvs.size(),
                 spec.label
             );
 
-            return std::make_unique<CV>(atoms, spec.label, spec.settings);
+            std::vector<const AnyCV *> resolvedCVs;
+            resolvedCVs.reserve(cVofCVSettings.cvs.size());
+
+            for (const auto &cvLabel : cVofCVSettings.cvs)
+            {
+                if (!registry.contains(cvLabel))
+                {
+                    throw exc::UserInputException(
+                        std::format(
+                            "CV '{}': dependent CV '{}' does not exist "
+                            "in the "
+                            "registry",
+                            spec.label.get(),
+                            cvLabel.get()
+                        )
+                    );
+                }
+                resolvedCVs.push_back(&registry.at(cvLabel));
+            }
+
+            return std::visit(
+                [&]<typename Q>(const CVPtr<Q> &) -> AnyCV
+                {
+                    std::vector<mstd::Ref<CollectiveVariable<Q>>> dependents;
+                    dependents.reserve(resolvedCVs.size());
+
+                    for (const AnyCV *entry : resolvedCVs)
+                    {
+                        const auto *cvPtr = std::get_if<CVPtr<Q>>(entry);
+                        if (cvPtr == nullptr)
+                        {
+                            throw exc::UserInputException(
+                                std::format(
+                                    "CV '{}': all dependent CVs must have the "
+                                    "same value type",
+                                    spec.label.get()
+                                )
+                            );
+                        }
+                        dependents.emplace_back(**cvPtr);
+                    }
+
+                    using Result = CVTemplate<Q>;   // DifferenceCV<Q>
+                    return CVPtr<typename Result::value_type>(
+                        std::make_unique<Result>(
+                            dependents,
+                            spec.label,
+                            cVofCVSettings
+                        )
+                    );
+                },
+                *resolvedCVs.front()
+            );
+        }
+
+        /**
+         * @brief Check if a CV can be pending based on its type
+         *
+         * @param spec The specification of the collective variable
+         * @return true if the CV can be pending, false otherwise
+         */
+        [[nodiscard]]
+        bool canBePendingCV(const CVSpec &spec)
+        {
+            switch (spec.type)
+            {
+                case CVType::DifferenceCV: return true;
+                case CVType::Distance:
+                case CVType::Angle:
+                case CVType::Dihedral:
+                case CVType::GyrationRadius: return false;
+            }
         }
 
     }   // namespace
@@ -114,8 +201,18 @@ namespace cv
      * @param simulationBox The simulation box containing the atoms
      * @return An instance of AnyCV representing the created collective variable
      */
-    AnyCV makeCV(const CVSpec &spec, const molsys::SimulationBox &simulationBox)
+    std::optional<AnyCV> makeCV(
+        const CVSpec                &spec,
+        const molsys::SimulationBox &simulationBox,
+        std::vector<CVSpec>         &pendingSpecs
+    )
     {
+        if (canBePendingCV(spec))
+        {
+            pendingSpecs.push_back(spec);
+            return std::nullopt;
+        }
+
         const auto atoms = resolveAtoms(spec, simulationBox);
 
         // the only switch on CVType; no default so that -Wswitch flags a
@@ -130,9 +227,54 @@ namespace cv
                 return CVPtr<Angle>(makeCVOf<DihedralCV>(spec, atoms));
             case CVType::GyrationRadius:
                 return CVPtr<Distance>(makeCVOf<GyrationRadiusCV>(spec, atoms));
+            case CVType::DifferenceCV: break;
         }
 
-        std::unreachable();
+        throw exc::InternalException(
+            std::format("Unsupported CV type '{}'", spec.label.toString())
+        );
+    }
+
+    /**
+     * @brief Factory function to create a pending CV of the appropriate type
+     * based on the CVSpec
+     *
+     * @param spec The specification of the collective variable
+     * @param simulationBox The simulation box containing the atoms
+     * @param pendingSpecs A vector to store pending CV specifications
+     * @return An instance of AnyCV representing the created collective
+     * variable, or std::nullopt if pending
+     */
+    AnyCV makePendingCV(const CVSpec &spec, CVRegistry &cvRegistry)
+    {
+        if (!canBePendingCV(spec))
+        {
+            throw exc::InternalException(
+                std::format(
+                    "CV of type '{}' cannot be pending",
+                    spec.label.toString()
+                )
+            );
+        }
+
+        // the only switch on CVType; no default so that -Wswitch flags a
+        // new enumerator
+        switch (spec.type)
+        {
+            case CVType::DifferenceCV:
+                return makeCVOfCV<DifferenceCV>(spec, cvRegistry);
+            case CVType::Distance:
+            case CVType::Angle:
+            case CVType::Dihedral:
+            case CVType::GyrationRadius: break;
+        }
+
+        throw exc::InternalException(
+            std::format(
+                "Failed to create pending CV for type '{}'",
+                spec.label.toString()
+            )
+        );
     }
 
     /**
@@ -152,10 +294,17 @@ namespace cv
         CVRegistry cvs;
         cvs.reserve(specs.size());
 
+        std::vector<CVSpec> pendingSpecs;
+
         for (const auto &spec : specs)
         {
+            auto cv = makeCV(spec, simulationBox, pendingSpecs);
+
+            if (!cv.has_value())
+                continue;
+
             const auto inserted =
-                cvs.emplace(spec.label, makeCV(spec, simulationBox));
+                cvs.emplace(spec.label, std::move(cv.value()));
 
             if (!inserted.second)
             {
@@ -168,7 +317,37 @@ namespace cv
             }
         }
 
+        if (!pendingSpecs.empty())
+            addPendingCVs(pendingSpecs, cvs);
+
         return cvs;
+    }
+
+    /**
+     * @brief Add pending CVs to the registry
+     *
+     * @param pendingSpecs The list of CV specifications that are pending
+     * creation
+     * @param cvs The registry to which the pending CVs will be added
+     */
+    void addPendingCVs(const std::vector<CVSpec> &pendingSpecs, CVRegistry &cvs)
+    {
+        for (const auto &spec : pendingSpecs)
+        {
+            auto cv = makePendingCV(spec, cvs);
+
+            const auto inserted = cvs.emplace(spec.label, std::move(cv));
+
+            if (!inserted.second)
+            {
+                throw exc::UserInputException(
+                    std::format(
+                        "CV label '{}' is defined more than once",
+                        spec.label.get()
+                    )
+                );
+            }
+        }
     }
 
     /**

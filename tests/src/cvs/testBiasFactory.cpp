@@ -74,6 +74,20 @@ namespace
     }
 }   // namespace
 
+namespace
+{
+    /**
+     * @brief create a CV that cannot be pending, the CV is never empty
+     */
+    cv::AnyCV makeAnyCV(
+        const cv::CVSpec            &spec,
+        const molsys::SimulationBox &simulationBox
+    )
+    {
+        std::vector<cv::CVSpec> pendingSpecs;
+        return cv::makeCV(spec, simulationBox, pendingSpecs).value();
+    }
+}   // namespace
 class TestBiasFactory : public TestCV
 {
    protected:
@@ -138,14 +152,25 @@ TEST_F(TestBiasFactory, makeCVOfAGyrationRadius)
     geometricalSpec.settings =
         cv::GyrationRadiusSettings{.massWeighted = false};
 
-    const auto weightedCV    = cv::makeCV(weightedSpec, _simulationBox);
-    const auto geometricalCV = cv::makeCV(geometricalSpec, _simulationBox);
+    std::vector<cv::CVSpec> pendingSpecs;
+    const auto              weightedCV =
+        cv::makeCV(weightedSpec, _simulationBox, pendingSpecs);
+    const auto geometricalCV =
+        cv::makeCV(geometricalSpec, _simulationBox, pendingSpecs);
 
-    ASSERT_TRUE(std::holds_alternative<cv::CVPtr<Distance>>(weightedCV));
-    ASSERT_TRUE(std::holds_alternative<cv::CVPtr<Distance>>(geometricalCV));
+    ASSERT_TRUE(
+        std::holds_alternative<cv::CVPtr<Distance>>(weightedCV.value())
+    );
+    ASSERT_TRUE(
+        std::holds_alternative<cv::CVPtr<Distance>>(geometricalCV.value())
+    );
 
-    auto &weighted    = *std::get<cv::CVPtr<Distance>>(weightedCV);
-    auto &geometrical = *std::get<cv::CVPtr<Distance>>(geometricalCV);
+    auto &weighted = dynamic_cast<cv::GyrationRadiusCV &>(
+        *std::get<cv::CVPtr<Distance>>(weightedCV.value())
+    );
+    auto &geometrical = dynamic_cast<cv::GyrationRadiusCV &>(
+        *std::get<cv::CVPtr<Distance>>(geometricalCV.value())
+    );
 
     ASSERT_EQ(weighted.get_atoms().size(), 4);
     for (std::size_t atomIndex = 0; atomIndex < 4; ++atomIndex)
@@ -210,7 +235,7 @@ TEST_F(TestBiasFactory, makeCVOfAGyrationRadius)
  */
 TEST_F(TestBiasFactory, makeCVOfADistance)
 {
-    const auto anyCV = cv::makeCV(
+    const auto anyCV = makeAnyCV(
         _spec(
             "bond",
             CVType::Distance,
@@ -220,7 +245,9 @@ TEST_F(TestBiasFactory, makeCVOfADistance)
     );
 
     ASSERT_TRUE(std::holds_alternative<cv::CVPtr<Distance>>(anyCV));
-    auto &distanceCV = *std::get<cv::CVPtr<Distance>>(anyCV);
+    const auto &distanceCV = dynamic_cast<const cv::DistanceCV &>(
+        *std::get<cv::CVPtr<Distance>>(anyCV)
+    );
 
     EXPECT_EQ(
         distanceCV.describe(),
@@ -243,7 +270,7 @@ TEST_F(TestBiasFactory, makeCVOfADistance)
  */
 TEST_F(TestBiasFactory, makeCVOfAnAngle)
 {
-    const auto anyCV = cv::makeCV(
+    const auto anyCV = makeAnyCV(
         _spec(
             "bend",
             CVType::Angle,
@@ -253,7 +280,8 @@ TEST_F(TestBiasFactory, makeCVOfAnAngle)
     );
 
     ASSERT_TRUE(std::holds_alternative<cv::CVPtr<Angle>>(anyCV));
-    const auto &angleCV = *std::get<cv::CVPtr<Angle>>(anyCV);
+    const auto &angleCV =
+        dynamic_cast<const cv::AngleCV &>(*std::get<cv::CVPtr<Angle>>(anyCV));
 
     EXPECT_EQ(
         angleCV.describe(),
@@ -269,7 +297,7 @@ TEST_F(TestBiasFactory, makeCVOfAnAngle)
  */
 TEST_F(TestBiasFactory, makeCVOfADihedral)
 {
-    const auto anyCV = cv::makeCV(
+    const auto anyCV = makeAnyCV(
         _spec(
             "torsion",
             CVType::Dihedral,
@@ -282,7 +310,9 @@ TEST_F(TestBiasFactory, makeCVOfADihedral)
     );
 
     ASSERT_TRUE(std::holds_alternative<cv::CVPtr<Angle>>(anyCV));
-    const auto &dihedralCV = *std::get<cv::CVPtr<Angle>>(anyCV);
+    const auto &dihedralCV =
+        dynamic_cast<const cv::DihedralCV &>(*std::get<cv::CVPtr<Angle>>(anyCV)
+        );
 
     EXPECT_EQ(
         dihedralCV.describe(),
@@ -297,7 +327,7 @@ TEST_F(TestBiasFactory, makeCVOfADihedral)
 TEST_F(TestBiasFactory, makeCVAtTheEndsOfTheAtomRange)
 {
     EXPECT_NO_THROW(
-        static_cast<void>(cv::makeCV(
+        static_cast<void>(makeAnyCV(
             _spec(
                 "first",
                 CVType::Distance,
@@ -307,7 +337,7 @@ TEST_F(TestBiasFactory, makeCVAtTheEndsOfTheAtomRange)
         ))
     );
     EXPECT_NO_THROW(
-        static_cast<void>(cv::makeCV(
+        static_cast<void>(makeAnyCV(
             _spec(
                 "last",
                 CVType::Distance,
@@ -324,7 +354,7 @@ TEST_F(TestBiasFactory, makeCVAtTheEndsOfTheAtomRange)
 TEST_F(TestBiasFactory, makeCVWithAnIndexOutOfRange)
 {
     EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeCV(
+        static_cast<void>(makeAnyCV(
             _spec(
                 "bond",
                 CVType::Distance,
@@ -336,7 +366,7 @@ TEST_F(TestBiasFactory, makeCVWithAnIndexOutOfRange)
         "CV 'bond': atom 5 does not exist - the system has 4 atoms"
     );
     EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeCV(
+        static_cast<void>(makeAnyCV(
             _spec(
                 "bond",
                 CVType::Distance,
@@ -357,7 +387,7 @@ TEST_F(TestBiasFactory, makeCVInAnEmptyBox)
     molsys::SimulationBox emptyBox;
 
     EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeCV(
+        static_cast<void>(makeAnyCV(
             _spec(
                 "bond",
                 CVType::Distance,
@@ -388,7 +418,7 @@ TEST_F(TestBiasFactory, makeCVWithAWrongNumberOfAtoms)
         const auto spec = _spec(label, type, indices);
 
         EXPECT_THROW_MSG(
-            static_cast<void>(cv::makeCV(spec, _simulationBox)),
+            static_cast<void>(makeAnyCV(spec, _simulationBox)),
             InternalError,
             message
         );
@@ -563,7 +593,7 @@ TEST_F(TestBiasFactory, makeBiasOnADistance)
     ASSERT_NE(bias, nullptr);
     // the atoms are 1.5 Angstrom apart: E = 0.5 * 4 * 0.25
     EXPECT_NEAR(
-        bias->evaluate(_simulationBox).numerical_value_in(kcal_per_mol),
+        bias->evaluate(_simulationBox).first.numerical_value_in(kcal_per_mol),
         0.5,
         1e-12
     );
@@ -620,7 +650,8 @@ TEST_F(TestBiasFactory, makeBiasOnAnAngleAndOnADihedral)
     const auto angleValue =
         angleCV.calculate(_simulationBox).numerical_value_in(rad);
     EXPECT_NEAR(
-        angleBias->evaluate(_simulationBox).numerical_value_in(kcal_per_mol),
+        angleBias->evaluate(_simulationBox)
+            .first.numerical_value_in(kcal_per_mol),
         0.5 * 2.0 * (angleValue - M_PI / 2.0) * (angleValue - M_PI / 2.0),
         1e-12
     );
@@ -630,7 +661,8 @@ TEST_F(TestBiasFactory, makeBiasOnAnAngleAndOnADihedral)
     const auto dihedralValue =
         dihedralCV.calculate(_simulationBox).numerical_value_in(rad);
     EXPECT_NEAR(
-        dihedralBias->evaluate(_simulationBox).numerical_value_in(kcal_per_mol),
+        dihedralBias->evaluate(_simulationBox)
+            .first.numerical_value_in(kcal_per_mol),
         0.5 * 2.0 * dihedralValue * dihedralValue,
         1e-12
     );

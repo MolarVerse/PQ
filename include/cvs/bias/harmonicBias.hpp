@@ -64,7 +64,7 @@ namespace cv
         );
 
         [[nodiscard]]
-        EnergyPerMol evaluate(
+        std::pair<EnergyPerMol, VirialPerMol> evaluate(
             const molsys::SimulationBox& simulationBox
         ) override;
 

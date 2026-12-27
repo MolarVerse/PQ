@@ -41,10 +41,9 @@ namespace cv
      */
     struct CVSpec
     {
-        CVLabel                      label;
-        CVType                       type;
-        std::vector<GlobalAtomIndex> atomIndices;
-        CVSettings                   settings = std::monostate{};
+        CVLabel    label;
+        CVType     type;
+        CVSettings settings = std::monostate{};
     };
 
     /**

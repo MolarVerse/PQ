@@ -27,12 +27,24 @@
 
 namespace input
 {
+    /**
+     * @brief Constructs a BeginEndSection with the given file name
+     *
+     * @param fileName Name of the input file
+     */
     template <ExceptionType Exception>
     BeginEndSection<Exception>::BeginEndSection(std::string fileName)
         : _fileName(std::move(fileName))
     {
     }
 
+    /**
+     * @brief Processes a section of the input file
+     *
+     * @param lineElements Elements of the current line
+     * @param lineNumber Current line number
+     * @param filePointer File stream pointing to the input file
+     */
     template <ExceptionType Exception>
     void BeginEndSection<Exception>::process(
         const std::vector<std::string> &lineElements,
@@ -71,14 +83,25 @@ namespace input
             ++lineNumber;
         }
 
+        for (const auto &pendingLine : _pendingLines)
+            _processPendingSection(pendingLine.first, pendingLine.second);
+
         _endedNormally(endedNormal);
     }
 
+    /**
+     * @brief Default implementation for processing a section
+     *
+     * @param lineElements Elements of the current line
+     * @param lineNumber Current line number
+     *
+     * @throws exc::InternalException if the section is not header only
+     */
     template <ExceptionType Exception>
     void BeginEndSection<Exception>::_processSection(
         const std::vector<std::string> & /*lineElements*/,
         size_t /*lineNumber*/
-    ) const
+    )
     {
         if (!_isHeaderOnly())
         {
@@ -87,6 +110,37 @@ namespace input
                 ", but it is not a header only section!"
             );
         }
+    }
+
+    /**
+     * @brief Default implementation for processing a pending section
+     *
+     * @param lineElements Elements of the current line
+     * @param lineNumber Current line number
+     *
+     * @throws exc::InternalException if the section is not header only
+     */
+    template <ExceptionType Exception>
+    void BeginEndSection<Exception>::_processPendingSection(
+        const LineElements & /*lineElements*/,
+        size_t /*lineNumber*/
+    ) const
+    {
+    }
+
+    /**
+     * @brief Adds a pending line to be processed later
+     *
+     * @param lineElements Elements of the current line
+     * @param lineNumber Current line number
+     */
+    template <ExceptionType Exception>
+    void BeginEndSection<Exception>::_addPendingLine(
+        const std::vector<std::string> &lineElements,
+        size_t                          lineNumber
+    )
+    {
+        _pendingLines.emplace_back(lineElements, lineNumber);
     }
 
     /**

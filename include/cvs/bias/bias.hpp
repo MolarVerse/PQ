@@ -51,10 +51,11 @@ namespace cv
          * @brief Apply the bias to the given simulation box
          *
          * @param simulationBox The simulation box to which the bias is applied
-         * @return EnergyPerMol The energy contribution from the bias
+         * @return std::pair<EnergyPerMol, VirialPerMol> The energy and virial
+         * contribution from the bias
          */
         [[nodiscard]]
-        virtual EnergyPerMol evaluate(
+        virtual std::pair<EnergyPerMol, VirialPerMol> evaluate(
             const molsys::SimulationBox& simulationBox
         ) = 0;
 

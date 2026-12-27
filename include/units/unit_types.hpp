@@ -83,6 +83,8 @@ using InvDistanceCubed = mstd::quantity<
     (mstd::units::angstrom * mstd::units::angstrom * mstd::units::angstrom)>;
 
 using Pos = mstd::quantity<mstd::units::angstrom>;
+using PosSquared =
+    mstd::quantity<mstd::units::angstrom * mstd::units::angstrom>;
 using PosMass =
     mstd::quantity<mstd::units::angstrom * mstd::units::g / mstd::units::mol>;
 using PosMass3D      = linalg::Vector3D<PosMass>;
@@ -90,6 +92,7 @@ using InvPos         = mstd::quantity<mstd::units::one / mstd::units::angstrom>;
 using Pos3D          = linalg::Vector3D<Pos>;
 using PosTensor3D    = linalg::StaticMatrix3x3<Pos>;
 using InvPosTensor3D = linalg::StaticMatrix3x3<InvPos>;
+using PosSquared3D   = linalg::Vector3D<PosSquared>;
 
 using Force          = mstd::quantity<EnergyPerMol::unit / Distance::unit>;
 using ForceSquared   = mstd::quantity<Force::unit * Force::unit>;
@@ -148,6 +151,9 @@ using ForceConstant = mstd::quantity<
 
 template <typename Q>
 using ForceFor = mstd::quantity<EnergyPerMol::unit / Q::unit>;
+
+template <typename Q>
+using Force3DFor = linalg::Vector3D<ForceFor<Q>>;
 
 template <typename Q>
 using ForceConstantFor = mstd::quantity<EnergyPerMol::unit / Q::unit / Q::unit>;

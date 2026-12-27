@@ -20,9 +20,10 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "cvs/cv/cachedCollectiveVariable.hpp"
+#ifndef CVS__CV__CACHED_COLLECTIVE_VARIABLE_TPP
+#define CVS__CV__CACHED_COLLECTIVE_VARIABLE_TPP
 
-#include "cvs/cv/cvCacheTypes.hpp"
+#include "cvs/cv/cachedCollectiveVariable.hpp"
 
 namespace cv
 {
@@ -57,5 +58,6 @@ namespace cv
         return *_cache;
     }
 
-    template class CachedCollectiveVariable<Pos, GyrationRadiusResult>;
 }   // namespace cv
+
+#endif   // CVS__CV__CACHED_COLLECTIVE_VARIABLE_TPP

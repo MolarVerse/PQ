@@ -22,6 +22,8 @@
 
 #include "input/cvFileReader/utils.hpp"
 
+#include <unordered_set>
+
 #include "exceptions.hpp"
 #include "stringUtilities.hpp"
 
@@ -106,4 +108,112 @@ namespace input::cv
         }
         return result;
     }
+
+    /**
+     * @brief Finds a raw CV specification by its label.
+     *
+     * @param label The label of the CV to find.
+     * @return A pointer to the raw CV specification if found, nullptr
+     * otherwise.
+     */
+    const RawCVSpec *RawCVSpecManager::_find(const CVLabel &label) const
+    {
+        const auto iter = std::ranges::find(_cvs, label, &RawCVSpec::label);
+        return iter == _cvs.end() ? nullptr : &*iter;
+    }
+
+    /**
+     * @brief Formats a cycle of CV dependencies for error reporting.
+     *
+     * @param path The current path of CV labels being traversed.
+     * @param label The CV label where the cycle was detected.
+     * @return A string representation of the cycle.
+     */
+    std::string RawCVSpecManager::_formatCycle(
+        const std::vector<CVLabel> &path,
+        const CVLabel              &label
+    )
+    {
+        std::string cycle;
+        bool        found = false;
+        for (const auto &subPath : path)
+        {
+            if (subPath == label)
+                found = true;
+            if (found)
+            {
+                if (!cycle.empty())
+                    cycle += " -> ";
+                cycle += subPath.get();
+            }
+        }
+        if (!cycle.empty())
+            cycle += " -> " + label.get();
+
+        return cycle;
+    }
+
+    /**
+     * @brief Checks for cyclic dependencies in the raw CV specifications.
+     *
+     * This function is called recursively to traverse the dependency graph
+     * of CVs and detect cycles.
+     *
+     * @param rawCV The current raw CV specification being checked.
+     * @param done A set of CV labels that have already been processed.
+     * @param path The current path of CV labels being traversed.
+     * @throws std::runtime_error if a cyclic dependency is detected.
+     */
+    // NOLINTBEGIN(misc-no-recursion)
+    void RawCVSpecManager::checkCyclicDependencies(
+        const RawCVSpec             &rawCV,
+        std::unordered_set<CVLabel> &done,
+        std::vector<CVLabel>        &path
+    ) const
+    {
+        if (done.contains(rawCV.label))
+            return;
+
+        // check if reached again while in progress
+        if (std::ranges::contains(path, rawCV.label))
+        {
+            throw exc::CVFileException(
+                std::format(
+                    "Line {}: the CV '{}' depends on itself: {}",
+                    rawCV.lineNumber,
+                    rawCV.label.get(),
+                    _formatCycle(path, rawCV.label)
+                )
+            );
+        }
+
+        path.push_back(rawCV.label);
+
+        const auto inputs = rawCV.dependentCVs.isSetBySomeone()
+                                ? rawCV.dependentCVs.get()
+                                : std::vector<CVLabel>{};
+
+        for (const auto &input : inputs)
+        {
+            const auto *inputSpec = _find(input);
+            if (inputSpec == nullptr)
+            {
+                throw exc::CVFileException(
+                    std::format(
+                        "Line {}: the CV '{}' uses '{}', which is not defined "
+                        "in the section CVS",
+                        rawCV.lineNumber,
+                        rawCV.label.get(),
+                        input.get()
+                    )
+                );
+            }
+            _checkCyclicDependencies(*inputSpec, done, path);
+        }
+
+        path.pop_back();
+        done.insert(rawCV.label);
+    }
+    // NOLINTEND(misc-no-recursion)
+
 }   // namespace input::cv
