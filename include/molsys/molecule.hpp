@@ -26,7 +26,6 @@
 #include <cstddef>
 #include <mstd/utils/members.hpp>
 #include <string>
-#include <vector>
 
 #include "strongTypes.hpp"
 #include "units/quantity.hpp"

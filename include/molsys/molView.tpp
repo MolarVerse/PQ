@@ -1,8 +1,32 @@
-#include "molView.hpp"
+/*****************************************************************************
+<GPL_HEADER>
+
+    PQ
+    Copyright (C) 2023-now  Jakob Gamper
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+<GPL_HEADER>
+******************************************************************************/
+
+#ifndef MOLSYS__MOL_VIEW_TPP
+#define MOLSYS__MOL_VIEW_TPP
 
 #include "atom.hpp"
 #include "box.hpp"
 #include "collectionUtilities.hpp"
+#include "molView.hpp"
 #include "molecule.hpp"
 #include "molsysUtils.hpp"
 
@@ -213,7 +237,7 @@ namespace molsys
      * @param box
      */
     template <>
-    void BasicMolView<false>::calculateCenterOfMass(const Box &box)
+    inline void BasicMolView<false>::calculateCenterOfMass(const Box &box)
     {
         if (_atoms.empty())
             return;
@@ -240,7 +264,9 @@ namespace molsys
      * @param box current simulation box
      */
     template <>
-    void BasicMolView<false>::reconstructAtomsAroundCenterOfMass(const Box &box)
+    inline void BasicMolView<false>::reconstructAtomsAroundCenterOfMass(
+        const Box &box
+    )
     {
         auto reconstructAtom = [&box, this](auto &atom)
         {
@@ -265,7 +291,7 @@ namespace molsys
      * @param box
      */
     template <>
-    void BasicMolView<false>::scale(
+    inline void BasicMolView<false>::scale(
         const QuantityTensor3D &scalingTensor,
         const Box              &box
     )
@@ -300,7 +326,7 @@ namespace molsys
      * @param scalingTensor scaling tensor in simulation space
      */
     template <>
-    void BasicMolView<false>::scaleVelocity(
+    inline void BasicMolView<false>::scaleVelocity(
         const QuantityTensor3D &scalingTensor
     )
     {
@@ -379,7 +405,7 @@ namespace molsys
      * @param partialCharges
      */
     template <>
-    void BasicMolView<false>::setPartialCharges(
+    inline void BasicMolView<false>::setPartialCharges(
         const std::vector<Charge> &partialCharges
     )
     {
@@ -392,7 +418,7 @@ namespace molsys
      *
      */
     template <>
-    void BasicMolView<false>::setAtomForcesToZero()
+    inline void BasicMolView<false>::setAtomForcesToZero()
     {
         std::ranges::for_each(
             _atoms,
@@ -405,7 +431,7 @@ namespace molsys
      *
      */
     template <>
-    void BasicMolView<false>::activateMolecule()
+    inline void BasicMolView<false>::activateMolecule()
     {
         _molInfo->set_isActive(true);
         for (auto &atom : _atoms) atom.set_isActive(true);
@@ -416,7 +442,7 @@ namespace molsys
      *
      */
     template <>
-    void BasicMolView<false>::deactivateMolecule()
+    inline void BasicMolView<false>::deactivateMolecule()
     {
         _molInfo->set_isActive(false);
         for (auto &atom : _atoms) atom.set_isActive(false);
@@ -429,7 +455,7 @@ namespace molsys
      * @param position
      */
     template <>
-    void BasicMolView<false>::addAtomPosition(
+    inline void BasicMolView<false>::addAtomPosition(
         MolecularAtomIndex index,
         const Pos3D       &position
     )
@@ -444,7 +470,7 @@ namespace molsys
      * @param velocity
      */
     template <>
-    void BasicMolView<false>::addAtomVelocity(
+    inline void BasicMolView<false>::addAtomVelocity(
         MolecularAtomIndex index,
         const Vel3D       &velocity
     )
@@ -459,7 +485,7 @@ namespace molsys
      * @param force
      */
     template <>
-    void BasicMolView<false>::addAtomForce(
+    inline void BasicMolView<false>::addAtomForce(
         MolecularAtomIndex index,
         const Force3D     &force
     )
@@ -475,7 +501,7 @@ namespace molsys
      * @param shiftForce
      */
     template <>
-    void BasicMolView<false>::addAtomShiftForce(
+    inline void BasicMolView<false>::addAtomShiftForce(
         MolecularAtomIndex  index,
         const ShiftForce3D &shiftForce
     )
@@ -490,7 +516,7 @@ namespace molsys
      * @param position
      */
     template <>
-    void BasicMolView<false>::setAtomPosition(
+    inline void BasicMolView<false>::setAtomPosition(
         MolecularAtomIndex index,
         const Pos3D       &position
     )
@@ -505,7 +531,7 @@ namespace molsys
      * @param velocity
      */
     template <>
-    void BasicMolView<false>::setAtomVelocity(
+    inline void BasicMolView<false>::setAtomVelocity(
         MolecularAtomIndex index,
         const Vel3D       &velocity
     )
@@ -520,7 +546,7 @@ namespace molsys
      * @param force
      */
     template <>
-    void BasicMolView<false>::setAtomForce(
+    inline void BasicMolView<false>::setAtomForce(
         MolecularAtomIndex index,
         const Force3D     &force
     )
@@ -535,7 +561,7 @@ namespace molsys
      * @param shiftForce
      */
     template <>
-    void BasicMolView<false>::setAtomShiftForce(
+    inline void BasicMolView<false>::setAtomShiftForce(
         MolecularAtomIndex  index,
         const ShiftForce3D &shiftForce
     )
@@ -543,6 +569,6 @@ namespace molsys
         _atoms[index.get()].set_shiftForce(shiftForce);
     }
 
-    template class BasicMolView<true>;
-    template class BasicMolView<false>;
 }   // namespace molsys
+
+#endif   // MOLSYS__MOL_VIEW_TPP

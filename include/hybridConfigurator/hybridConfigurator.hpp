@@ -25,7 +25,6 @@
 
 #include <mstd/types.hpp>
 #include <unordered_set>
-#include <vector>
 
 #include "units/unit_types.hpp"
 

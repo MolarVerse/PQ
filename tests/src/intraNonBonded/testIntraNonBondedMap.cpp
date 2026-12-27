@@ -51,14 +51,14 @@ class TestIntraNonBondedMap : public TestNonCoulombPotentialFF
 {
    protected:
     physicalData::PhysicalData _calculatePair(
-        molsys::SimulationBox                   &molBox,
+        molsys::SimulationBox                   &simulationBox,
         molsys::Molecule                        &molecule,
         intraNonBonded::IntraNonBondedContainer &container
     );
 };
 
 physicalData::PhysicalData TestIntraNonBondedMap::_calculatePair(
-    molsys::SimulationBox                   &molBox,
+    molsys::SimulationBox                   &simulationBox,
     molsys::Molecule                        &molecule,
     intraNonBonded::IntraNonBondedContainer &container
 )
@@ -99,8 +99,6 @@ physicalData::PhysicalData TestIntraNonBondedMap::_calculatePair(
     _setNonCoulombPairsMatrix(0, 1, nonCoulombPair);
     _setNonCoulombPairsMatrix(1, 0, nonCoulombPair);
 
-    auto simulationBox = molsys::SimulationBox();
-
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
     };
@@ -108,10 +106,10 @@ physicalData::PhysicalData TestIntraNonBondedMap::_calculatePair(
 
     auto physicalData = physicalData::PhysicalData();
 
-    molBox.addMolecule({.molecule = molecule, .atoms = {atom1, atom2}});
+    simulationBox.addMolecule({.molecule = molecule, .atoms = {atom1, atom2}});
 
     auto intraNonBondedMap = intraNonBonded::IntraNonBondedMap(
-        molBox.getMolView(MoleculeIndex{0}),
+        simulationBox.getMolView(MoleculeIndex{0}),
         &container
     );
 

@@ -76,7 +76,7 @@ inline void TestDistanceConstraint::SetUp()
     _box = std::make_unique<molsys::SimulationBox>();
     _box->addMolecule({.molecule = molecule1, .atoms = {atom1, atom2}});
 
-    _atom1 = &_box->get_atoms()[0];
+    _atom1 = _box->get_atoms().data();
     _atom2 = &_box->get_atoms()[1];
 
     molsys::OrthorhombicBox orthoBox{

@@ -146,7 +146,8 @@ namespace benchWaterScaling
                         HYDROGEN_ATOMIC_NUMBER
                     );
                     simBox.addMolecule(
-                        {molecule, {oxygenAtom, hydrogenAtom1, hydrogenAtom2}}
+                        {.molecule = molecule,
+                         .atoms    = {oxygenAtom, hydrogenAtom1, hydrogenAtom2}}
                     );
                 }
             }
