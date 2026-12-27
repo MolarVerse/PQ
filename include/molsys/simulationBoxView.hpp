@@ -63,7 +63,8 @@ namespace molsys
         [[nodiscard]] auto getMolViewsOutsideZone(HybridZone zone) const;
         [[nodiscard]] auto getMolViewsOutsideZone(HybridZone zone);
 
-        [[nodiscard]] auto getAtoms(std::vector<GlobalAtomIndex> indices) const;
+        [[nodiscard]]
+        auto getAtoms(const std::vector<GlobalAtomIndex>& indices) const;
 
         [[nodiscard]] ConstMolView getMolView(MoleculeIndex index) const;
         [[nodiscard]] MolView      getMolView(MoleculeIndex index);
@@ -739,7 +740,7 @@ namespace molsys
      */
     template <typename Derived>
     auto SimulationBoxView<Derived>::getAtoms(
-        std::vector<GlobalAtomIndex> indices
+        const std::vector<GlobalAtomIndex>& indices
     ) const
     {
         return indices |
