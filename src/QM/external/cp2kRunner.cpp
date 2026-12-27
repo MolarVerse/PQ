@@ -96,6 +96,8 @@ namespace QM
      *
      * @param simulationBox the simulation box providing the QM charge
      * @param fileSettings the file settings containing the CP2K template name
+     * @param hybridSettings the hybrid settings (unused, point charges are not
+     * supported)
      *
      * @throws exc::InputFileException if the script does not exist
      */
