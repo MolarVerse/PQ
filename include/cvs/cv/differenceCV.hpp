@@ -34,11 +34,6 @@ namespace cv
         using CVofCV<Q, CollectiveVariable<Q>>::CVofCV;
 
         [[nodiscard]]
-        Q _computeCache(
-            const molsys::SimulationBox &simulationBox
-        ) const override;
-
-        [[nodiscard]]
         Q calculate(const molsys::SimulationBox &simulationBox) const override;
 
         [[nodiscard]]
@@ -51,6 +46,12 @@ namespace cv
         Q difference(const Q &valueA, const Q &valueB) const override;
 
         [[nodiscard]] std::string describe() const override;
+
+       private:
+        [[nodiscard]]
+        Q _computeCache(
+            const molsys::SimulationBox &simulationBox
+        ) const override;
     };
 }   // namespace cv
 

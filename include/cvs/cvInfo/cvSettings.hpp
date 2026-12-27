@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__CV__CV_SETTINGS_HPP
-#define CVS__CV__CV_SETTINGS_HPP
+#ifndef CVS__CV_INFO__CV_SETTINGS_HPP
+#define CVS__CV_INFO__CV_SETTINGS_HPP
 
 #include <variant>
 #include <vector>
@@ -95,4 +95,4 @@ namespace cv
 
 }   // namespace cv
 
-#endif   // CVS__CV__CV_SETTINGS_HPP
+#endif   // CVS__CV_INFO__CV_SETTINGS_HPP

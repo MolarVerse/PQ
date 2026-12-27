@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__CV__CV_ALIASES_HPP
-#define CVS__CV__CV_ALIASES_HPP
+#ifndef CVS__CV_INFO__CV_ALIASES_HPP
+#define CVS__CV_INFO__CV_ALIASES_HPP
 
 #include <unordered_map>
 
@@ -76,4 +76,4 @@ namespace cv
 
 }   // namespace cv
 
-#endif   // CVS__CV__CV_ALIASES_HPP
+#endif   // CVS__CV_INFO__CV_ALIASES_HPP

@@ -396,7 +396,7 @@ namespace cv
         }
 
         if (!pendingSpecs.empty())
-            addPendingCVs(pendingSpecs, cvs);
+            addPendingCVs(std::move(pendingSpecs), cvs);
 
         return cvs;
     }
@@ -426,13 +426,20 @@ namespace cv
                             { return cvs.contains(dep); }
                         ))
                     {
-                        return false;   // an input is not built yet
+                        return false;
                     }
 
-                    cvs.emplace(
-                        spec.label,
-                        makePendingCV(spec, cvs)
-                    );   // keep your duplicate-label check here
+                    if (cvs.contains(spec.label))
+                    {
+                        throw exc::UserInputException(
+                            std::format(
+                                "CV label '{}' is defined more than once",
+                                spec.label.get()
+                            )
+                        );
+                    }
+
+                    cvs.emplace(spec.label, makePendingCV(spec, cvs));
                     return true;
                 }
             );

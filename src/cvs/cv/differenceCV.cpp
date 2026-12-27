@@ -39,9 +39,6 @@ namespace cv
         const molsys::SimulationBox &simulationBox
     ) const
     {
-        // Compute the difference between the two underlying collective
-        // variables. This is a placeholder implementation and should be
-        // replaced with the actual computation.
         Q valueA = this->_get_cvs()[0]->calculate(simulationBox);
         Q valueB = this->_get_cvs()[1]->calculate(simulationBox);
         return difference(valueA, valueB);

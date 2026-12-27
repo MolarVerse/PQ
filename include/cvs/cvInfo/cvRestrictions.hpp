@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__CV__CV_RESTRICTIONS_HPP
-#define CVS__CV__CV_RESTRICTIONS_HPP
+#ifndef CVS__CV_INFO__CV_RESTRICTIONS_HPP
+#define CVS__CV_INFO__CV_RESTRICTIONS_HPP
 
 #include "enums/cv.hpp"
 
@@ -43,4 +43,4 @@ namespace cv
 
 }   // namespace cv
 
-#endif   // CVS__CV__CV_RESTRICTIONS_HPP
+#endif   // CVS__CV_INFO__CV_RESTRICTIONS_HPP

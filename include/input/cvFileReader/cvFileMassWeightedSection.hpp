@@ -20,8 +20,8 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef INPUT_CVFILE_READER_CVFILEMASSWEIGHTEDSECTION_HPP
-#define INPUT_CVFILE_READER_CVFILEMASSWEIGHTEDSECTION_HPP
+#ifndef INPUT__CV_FILE_READER__CV_FILE_MASS_WEIGHTED_SECTION_HPP
+#define INPUT__CV_FILE_READER__CV_FILE_MASS_WEIGHTED_SECTION_HPP
 
 namespace input::cv
 {
@@ -45,4 +45,4 @@ namespace input::cv
     };
 }   // namespace input::cv
 
-#endif   // INPUT_CVFILE_READER_CVFILEMASSWEIGHTEDSECTION_HPP
+#endif   // INPUT__CV_FILE_READER__CV_FILE_MASS_WEIGHTED_SECTION_HPP

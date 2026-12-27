@@ -116,12 +116,17 @@ namespace input::cv
             return std::nullopt;
         }
 
-        return _findValueInfo(
+        auto info = _findValueInfo(
             settings->cvs.front(),
             registry,
             valueTypes,
             cvSpecManager
         );
+
+        if (info.has_value())
+            info->isSigned = true;
+
+        return info;
     }
 
     /**
