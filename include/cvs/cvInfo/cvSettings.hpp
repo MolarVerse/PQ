@@ -40,62 +40,48 @@ namespace cv
      */
     struct MassWeightedSettings
     {
-        bool massWeighted;
+        static constexpr bool defaultMassWeighted = false;
+        bool                  massWeighted;
 
         explicit MassWeightedSettings(bool massWeighted);
     };
 
     /**
-     * @brief Settings for a CV that is composed of other CVs
+     * @brief Dependency specification for a CV that is composed of other CVs
      *
      * @details Specifies the list of CVs that make up this CV.
      */
-    struct CVofCVSettings
+    struct CVofCVDependency
     {
         std::vector<CVLabel> cvs;
 
-        explicit CVofCVSettings(const std::vector<CVLabel> &cvs);
+        explicit CVofCVDependency(const std::vector<CVLabel> &cvs);
     };
 
     /**
-     * @brief Settings for an atomic CV
+     * @brief Dependency specification for an atomic CV
      *
      * @details Specifies the list of atom indices that define this CV.
      */
-    struct AtomicCVSettings
+    struct AtomicCVDependency
     {
         std::vector<GlobalAtomIndex> atomIndices;
 
-        explicit AtomicCVSettings(
+        explicit AtomicCVDependency(
             const std::vector<GlobalAtomIndex> &atomIndices
         );
     };
 
-    /**
-     * @brief Settings for the gyration radius CV
-     *
-     * @details Inherits mass-weighted and atomic CV settings, as the gyration
-     * radius CV can be mass-weighted and is defined by a set of atoms.
-     */
-    struct GyrationRadiusSettings : public MassWeightedSettings,
-                                    public AtomicCVSettings
-    {
-        static constexpr bool defaultMassWeighted = false;
+    using CVSettings = std::variant<std::monostate, MassWeightedSettings>;
 
-        explicit GyrationRadiusSettings(
-            bool                                massWeighted,
-            const std::vector<GlobalAtomIndex> &atomIndices
-        );
-    };
-
-    using CVSettings = std::variant<
-        std::monostate,
-        AtomicCVSettings,
-        GyrationRadiusSettings,
-        CVofCVSettings>;
+    using CVDependencies =
+        std::variant<std::monostate, AtomicCVDependency, CVofCVDependency>;
 
     [[nodiscard]]
     const std::vector<GlobalAtomIndex> &getAtomIndices(const CVSpec &spec);
+
+    [[nodiscard]]
+    bool isMassWeighted(const CVSettings &spec);
 
 }   // namespace cv
 

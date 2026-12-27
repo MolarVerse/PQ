@@ -235,8 +235,8 @@ void TestCVCacheInBiasManager::SetUp()
     const std::vector<cv::CVSpec> cvSpecs = {
         {.label = CVLabel{"counting"},
          .type  = CVType::Distance,
-         .settings =
-             cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
     };
 
     _manager = std::make_unique<cv::BiasManager>(std::move(registry), cvSpecs);

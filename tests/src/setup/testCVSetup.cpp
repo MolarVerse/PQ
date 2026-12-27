@@ -56,14 +56,18 @@ namespace
         cvSpecManager.addCVSpec(
             {.label = CVLabel{"d1"},
              .type  = CVType::Distance,
-             .settings =
-                 cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
+             .dependencies =
+                 cv::AtomicCVDependency{
+                     {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+                 }}
         );
         cvSpecManager.addCVSpec(
             {.label = CVLabel{"d2"},
              .type  = CVType::Distance,
-             .settings =
-                 cv::AtomicCVSettings{{GlobalAtomIndex{1}, GlobalAtomIndex{2}}}}
+             .dependencies =
+                 cv::AtomicCVDependency{
+                     {GlobalAtomIndex{1}, GlobalAtomIndex{2}}
+                 }}
         );
         return cvSpecManager;
     }

@@ -41,7 +41,7 @@ namespace cv
         const molsys::SimulationBox &simulationBox
     ) const
     {
-        const auto settings = std::get<GyrationRadiusSettings>(_get_settings());
+        bool isMassWeighted = cv::isMassWeighted(_get_settings());
 
         GyrationRadiusResult result;
         Pos3D                center;
@@ -50,7 +50,7 @@ namespace cv
             const auto &refPoint = _getReferencePoint();
 
             molsys::CenterResult centerResult;
-            if (settings.massWeighted)
+            if (isMassWeighted)
             {
                 centerResult = calcCenterFullBlown<CenterType::CenterOfMass>(
                     get_atoms(),

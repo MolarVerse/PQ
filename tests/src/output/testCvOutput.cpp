@@ -82,11 +82,11 @@ TEST_F(TestCvOutput, writeHeaderAndLines)
     const std::vector<cv::CVSpec> cvSpecs = {
         {.label = CVLabel{"d1"},
          .type  = CVType::Distance,
-         .settings =
-             cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
-        {.label    = CVLabel{"a1"},
-         .type     = CVType::Angle,
-         .settings = cv::AtomicCVSettings{
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
+        {.label        = CVLabel{"a1"},
+         .type         = CVType::Angle,
+         .dependencies = cv::AtomicCVDependency{
              {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}
          }},
     };
@@ -161,8 +161,8 @@ TEST_F(TestCvOutput, writeCVsWithoutBiases)
     const std::vector<cv::CVSpec> cvSpecs = {
         {.label = CVLabel{"d1"},
          .type  = CVType::Distance,
-         .settings =
-             cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
     };
     cv::BiasManager manager{
         cv::BiasFactory::makeCVs(cvSpecs, _simulationBox),
@@ -214,8 +214,8 @@ TEST_F(TestCvOutput, writeInTheEnergyUnitOfTheOutputUnits)
     const std::vector<cv::CVSpec> cvSpecs = {
         {.label = CVLabel{"d1"},
          .type  = CVType::Distance,
-         .settings =
-             cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
     };
 
     cv::BiasManager manager{

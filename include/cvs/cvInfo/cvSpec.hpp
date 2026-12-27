@@ -39,9 +39,10 @@ namespace cv
      */
     struct CVSpec
     {
-        CVLabel    label;
-        CVType     type;
-        CVSettings settings = std::monostate{};
+        CVLabel        label;
+        CVType         type;
+        CVSettings     settings     = std::monostate{};
+        CVDependencies dependencies = std::monostate{};
     };
 
 }   // namespace cv

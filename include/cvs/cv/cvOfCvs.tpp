@@ -38,7 +38,7 @@ namespace cv
     CVofCV<Q, CV>::CVofCV(
         const typename CVofCV<Q, CV>::CVs &cvs,
         const CVLabel                     &cvLabel,
-        const CVofCVSettings              &settings
+        const CVSettings                  &settings
     )
         : CachedCollectiveVariable<Q>(cvLabel, settings), _cvs(cvs)
     {

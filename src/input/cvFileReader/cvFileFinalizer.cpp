@@ -22,6 +22,8 @@
 
 #include "input/cvFileReader/cvFileFinalizer.hpp"
 
+#include <variant>
+
 #include "cvs/bias/biasSpec.hpp"
 #include "cvs/cvInfo/cvSettings.hpp"
 #include "cvs/cvInfo/cvSpec.hpp"
@@ -54,16 +56,39 @@ namespace input::cv
             switch (rawCVSpec.type)
             {
                 case CVType::GyrationRadius:
-                    return ::cv::GyrationRadiusSettings{
-                        rawCVSpec.massWeighted.get(),
-                        rawCVSpec.atoms.get()
+                    return ::cv::MassWeightedSettings{
+                        rawCVSpec.massWeighted.get()
                     };
                 case CVType::DifferenceCV:
-                    return ::cv::CVofCVSettings{rawCVSpec.dependentCVs.get()};
+                case CVType::Distance:
+                case CVType::Angle:
+                case CVType::Dihedral: return std::monostate{};
+            }
+
+            std::unreachable();
+        }
+
+        /**
+         * @brief Constructs the CVDependencies object for the given raw CV
+         * specification.
+         *
+         * This function generates the appropriate CVDependencies based on the
+         * type of the CV and its associated atom indices or dependent CVs.
+         *
+         * @param rawCVSpec The raw CV specification.
+         * @return The constructed CVDependencies object.
+         */
+        ::cv::CVDependencies makeCVDependencies(const RawCVSpec &rawCVSpec)
+        {
+            switch (rawCVSpec.type)
+            {
+                case CVType::GyrationRadius:
                 case CVType::Distance:
                 case CVType::Angle:
                 case CVType::Dihedral:
-                    return ::cv::AtomicCVSettings{rawCVSpec.atoms.get()};
+                    return ::cv::AtomicCVDependency{rawCVSpec.atoms.get()};
+                case CVType::DifferenceCV:
+                    return ::cv::CVofCVDependency{rawCVSpec.dependentCVs.get()};
             }
 
             std::unreachable();
@@ -104,15 +129,15 @@ namespace input::cv
         }
 
         // a CV of CVs has the value type of its dependent CVs
-        const auto *settings =
-            std::get_if<::cv::CVofCVSettings>(&spec->settings);
-        if (settings == nullptr || settings->cvs.empty())
+        const auto *dependencies =
+            std::get_if<::cv::CVofCVDependency>(&spec->dependencies);
+        if (dependencies == nullptr || dependencies->cvs.empty())
         {
             return std::nullopt;
         }
 
         auto info = _findValueInfo(
-            settings->cvs.front(),
+            dependencies->cvs.front(),
             registry,
             valueTypes,
             cvSpecManager
@@ -173,9 +198,10 @@ namespace input::cv
 
             cvSpecManager.addCVSpec(
                 ::cv::CVSpec{
-                    .label    = rawCVSpec.label,
-                    .type     = rawCVSpec.type,
-                    .settings = makeCVSettings(rawCVSpec)
+                    .label        = rawCVSpec.label,
+                    .type         = rawCVSpec.type,
+                    .settings     = makeCVSettings(rawCVSpec),
+                    .dependencies = makeCVDependencies(rawCVSpec)
                 }
             );
         }

@@ -37,6 +37,8 @@
 #include "cvs/cv/distanceCV.hpp"
 #include "cvs/cv/gyrationRadiusCV.hpp"
 #include "cvs/cvInfo/cvAliases.hpp"
+#include "cvs/cvInfo/cvRestrictions.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
 #include "simulationBox.hpp"
@@ -203,7 +205,7 @@ namespace cv
                 [&](const CVSpec &spec)
                 {
                     const auto &deps =
-                        std::get<CVofCVSettings>(spec.settings).cvs;
+                        std::get<CVofCVDependency>(spec.dependencies).cvs;
 
                     if (!std::ranges::all_of(
                             deps,
@@ -302,9 +304,57 @@ namespace cv
     {
         const auto &atomIndices = getAtomIndices(spec);
 
+        _checkNumberOfAtoms(spec, atomIndices.size());
+
         const auto atoms = _resolveAtoms(spec, atomIndices, simulationBox);
 
         return std::make_unique<CV>(spec.label, spec.settings, atoms);
+    }
+
+    /**
+     * @brief the number of atoms has to match the type of the CV
+     *
+     * @details The CV file reader checks the number of atoms already, so a
+     * wrong number is an internal error here.
+     *
+     * @throws exc::InternalException if the number of atoms is not allowed
+     */
+    void BiasFactory::_checkNumberOfAtoms(
+        const CVSpec &spec,
+        std::size_t   nAtoms
+    )
+    {
+        const auto restrictions = getCVAtomsRestrictions(spec.type);
+
+        switch (restrictions.nAtomsCondition)
+        {
+            case Equality::EQ:
+                if (nAtoms != restrictions.nAtoms)
+                {
+                    throw exc::InternalException(
+                        std::format(
+                            "CV '{}': expected {} atoms, got {}",
+                            spec.label.get(),
+                            restrictions.nAtoms,
+                            nAtoms
+                        )
+                    );
+                }
+                break;
+            case Equality::MIN:
+                if (nAtoms < restrictions.nAtoms)
+                {
+                    throw exc::InternalException(
+                        std::format(
+                            "CV '{}': expected at least {} atoms, got {}",
+                            spec.label.get(),
+                            restrictions.nAtoms,
+                            nAtoms
+                        )
+                    );
+                }
+                break;
+        }
     }
 
     /**
@@ -359,7 +409,8 @@ namespace cv
         const CVRegistry &registry
     )
     {
-        const auto cVofCVSettings = std::get<CVofCVSettings>(spec.settings);
+        const auto cVofCVSettings =
+            std::get<CVofCVDependency>(spec.dependencies);
 
         std::vector<const AnyCV *> resolvedCVs;
         resolvedCVs.reserve(cVofCVSettings.cvs.size());
@@ -408,7 +459,7 @@ namespace cv
                     std::make_unique<Result>(
                         dependents,
                         spec.label,
-                        cVofCVSettings
+                        spec.settings
                     )
                 );
             },

@@ -82,6 +82,8 @@ namespace cv
         [[nodiscard]]
         static AnyCV _makePendingCV(const CVSpec &spec, CVRegistry &cvRegistry);
 
+        static void _checkNumberOfAtoms(const CVSpec &spec, std::size_t nAtoms);
+
         [[nodiscard]]
         static std::vector<molsys::Atom *> _resolveAtoms(
             const CVSpec                       &spec,

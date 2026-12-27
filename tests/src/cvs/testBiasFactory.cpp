@@ -118,9 +118,9 @@ cv::CVSpec TestBiasFactory::_spec(
 )
 {
     return cv::CVSpec{
-        .label    = CVLabel(label),
-        .type     = cvType,
-        .settings = cv::AtomicCVSettings{indices}
+        .label        = CVLabel(label),
+        .type         = cvType,
+        .dependencies = cv::AtomicCVDependency{indices}
     };
 }
 
@@ -164,10 +164,10 @@ TEST_F(TestBiasFactory, makeCVOfAGyrationRadius)
     };
 
     auto weightedSpec     = _spec("rgMass", CVType::GyrationRadius, indices);
-    weightedSpec.settings = cv::GyrationRadiusSettings{true, indices};
+    weightedSpec.settings = cv::MassWeightedSettings{true};
 
     auto geometricalSpec     = _spec("rgGeo", CVType::GyrationRadius, indices);
-    geometricalSpec.settings = cv::GyrationRadiusSettings{false, indices};
+    geometricalSpec.settings = cv::MassWeightedSettings{false};
 
     std::vector<cv::CVSpec> pendingSpecs;
     const auto weightedCV = _makeCV(weightedSpec, _simulationBox, pendingSpecs);

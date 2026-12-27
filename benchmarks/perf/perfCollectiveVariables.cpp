@@ -70,17 +70,17 @@ int main()
 
     const cv::DistanceCV distance(
         CVLabel("distance"),
-        cv::AtomicCVSettings{{}},
+        std::monostate{},
         {atomOf(0), atomOf(3)}
     );
     const cv::AngleCV angle(
         CVLabel("angle"),
-        cv::AtomicCVSettings{{}},
+        std::monostate{},
         {atomOf(1), atomOf(0), atomOf(2)}
     );
     const cv::DihedralCV dihedral(
         CVLabel("dihedral"),
-        cv::AtomicCVSettings{{}},
+        std::monostate{},
         {atomOf(0), atomOf(1), atomOf(2), atomOf(3)}
     );
 

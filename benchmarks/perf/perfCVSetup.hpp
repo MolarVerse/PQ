@@ -64,19 +64,20 @@ namespace benchSetup
             const CVLabel angle{std::format("angle_{}", mol)};
 
             cvSpecs.push_back(
-                {.label    = distance,
-                 .type     = CVType::Distance,
-                 .settings = cv::AtomicCVSettings{{atom1, atom4}}}
+                {.label        = distance,
+                 .type         = CVType::Distance,
+                 .dependencies = cv::AtomicCVDependency{{atom1, atom4}}}
             );
             cvSpecs.push_back(
-                {.label    = angle,
-                 .type     = CVType::Angle,
-                 .settings = cv::AtomicCVSettings{{atom2, atom1, atom3}}}
+                {.label        = angle,
+                 .type         = CVType::Angle,
+                 .dependencies = cv::AtomicCVDependency{{atom2, atom1, atom3}}}
             );
             cvSpecs.push_back(
-                {.label    = CVLabel{std::format("dihedral_{}", mol)},
-                 .type     = CVType::Dihedral,
-                 .settings = cv::AtomicCVSettings{{atom1, atom2, atom3, atom4}}}
+                {.label = CVLabel{std::format("dihedral_{}", mol)},
+                 .type  = CVType::Dihedral,
+                 .dependencies =
+                     cv::AtomicCVDependency{{atom1, atom2, atom3, atom4}}}
             );
 
             for (const auto target : {2.0, 3.5})

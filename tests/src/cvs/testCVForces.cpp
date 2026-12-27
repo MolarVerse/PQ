@@ -139,7 +139,7 @@ TEST_F(TestCVForces, gyrationRadiusMassWeighted)
 
     cv::GyrationRadiusCV gyrationCV(
         CVLabel("rg"),
-        cv::GyrationRadiusSettings{true, {}},
+        cv::MassWeightedSettings{true},
         _atoms
     );
 
@@ -162,7 +162,7 @@ TEST_F(TestCVForces, gyrationRadiusGeometrical)
 
     cv::GyrationRadiusCV gyrationCV(
         CVLabel("rg"),
-        cv::GyrationRadiusSettings{false, {}},
+        cv::MassWeightedSettings{false},
         _atoms
     );
 
@@ -180,7 +180,7 @@ TEST_F(TestCVForces, gyrationRadiusAcrossThePeriodicBoundary)
 
     cv::GyrationRadiusCV gyrationCV(
         CVLabel("rg"),
-        cv::GyrationRadiusSettings{true, {}},
+        cv::MassWeightedSettings{true},
         _atoms
     );
 

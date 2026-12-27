@@ -59,15 +59,15 @@ std::unique_ptr<cv::BiasManager> TestBiasManager::_makeManager() const
     const std::vector<cv::CVSpec> cvSpecs = {
         {.label = CVLabel{"d2"},
          .type  = CVType::Distance,
-         .settings =
-             cv::AtomicCVSettings{{GlobalAtomIndex{1}, GlobalAtomIndex{2}}}},
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{1}, GlobalAtomIndex{2}}}},
         {.label = CVLabel{"d1"},
          .type  = CVType::Distance,
-         .settings =
-             cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
-        {.label    = CVLabel{"a1"},
-         .type     = CVType::Angle,
-         .settings = cv::AtomicCVSettings{
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
+        {.label        = CVLabel{"a1"},
+         .type         = CVType::Angle,
+         .dependencies = cv::AtomicCVDependency{
              {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}
          }},
     };
@@ -212,8 +212,8 @@ TEST_F(TestBiasManager, virialUsesTheMinimumImage)
     const std::vector<cv::CVSpec> cvSpecs = {
         {.label = CVLabel{"wrapped"},
          .type  = CVType::Distance,
-         .settings =
-             cv::AtomicCVSettings{{GlobalAtomIndex{3}, GlobalAtomIndex{4}}}},
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{3}, GlobalAtomIndex{4}}}},
     };
     auto manager = std::make_unique<cv::BiasManager>(
         cv::BiasFactory::makeCVs(cvSpecs, _simulationBox),

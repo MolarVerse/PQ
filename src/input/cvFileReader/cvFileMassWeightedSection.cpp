@@ -103,7 +103,7 @@ namespace input::cv
                 if (!rawCV.massWeighted.isSetBySomeone())
                 {
                     rawCV.massWeighted.setBySystem(
-                        ::cv::GyrationRadiusSettings::defaultMassWeighted
+                        ::cv::MassWeightedSettings::defaultMassWeighted
                     );
                 }
                 break;

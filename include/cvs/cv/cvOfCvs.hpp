@@ -48,7 +48,7 @@ namespace cv
             const std::vector<
                 mstd::Ref<CollectiveVariable<underlyingCVValueType>>> &cvs,
             const CVLabel                                             &cvLabel,
-            const CVofCVSettings                                      &settings
+            const CVSettings                                          &settings
         );
 
        protected:

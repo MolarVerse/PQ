@@ -24,6 +24,7 @@
 
 #include <string>
 
+#include "cvs/cvInfo/cvSettings.hpp"
 #include "exceptions.hpp"
 #include "settings.hpp"
 #include "strongTypes.hpp"
@@ -87,8 +88,8 @@ TEST_F(TestCVFileReader, preexistingCVs)
     _cvSpecManager.addCVSpec(
         {.label = CVLabel("known"),
          .type  = CVType::Distance,
-         .settings =
-             cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
     );
 
     _read("bias\nharmonic cv=known target=1 k=1\nend\n");
@@ -104,8 +105,8 @@ TEST_F(TestCVFileReader, preexistingLabel)
     _cvSpecManager.addCVSpec(
         {.label = CVLabel("bond"),
          .type  = CVType::Distance,
-         .settings =
-             cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
     );
 
     EXPECT_THROW_MSG(
