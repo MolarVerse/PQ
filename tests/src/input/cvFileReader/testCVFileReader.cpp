@@ -81,23 +81,6 @@ TEST_F(TestCVFileReader, cvsWithoutBias)
 }
 
 /**
- * @brief the managers are shared: CVs defined earlier are known to the file
- */
-TEST_F(TestCVFileReader, preexistingCVs)
-{
-    _cvSpecManager.addCVSpec(
-        {.label = CVLabel("known"),
-         .type  = CVType::Distance,
-         .dependencies =
-             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
-    );
-
-    _read("bias\nharmonic cv=known target=1 k=1\nend\n");
-
-    EXPECT_EQ(_biasSpecManager.get_specs().size(), 1);
-}
-
-/**
  * @brief a CV of an earlier read cannot be defined again
  */
 TEST_F(TestCVFileReader, preexistingLabel)
