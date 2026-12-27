@@ -61,7 +61,7 @@ namespace input::cv
     void BiasSection::_processSection(
         const std::vector<std::string> &lineElements,
         size_t                          lineNumber
-    )
+    ) const
     {
         if (lineElements.empty())
         {

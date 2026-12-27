@@ -27,7 +27,8 @@
 #include <cstdint>
 #include <format>
 #include <iostream>
-#include <variant>
+
+#include "cvs/cvInfo/cvSettings.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -68,19 +69,19 @@ int main()
     { return molecule.get_atoms()[index].get(); };
 
     const cv::DistanceCV distance(
-        {atomOf(0), atomOf(3)},
         CVLabel("distance"),
-        std::monostate{}
+        cv::AtomicCVSettings{{}},
+        {atomOf(0), atomOf(3)}
     );
     const cv::AngleCV angle(
-        {atomOf(1), atomOf(0), atomOf(2)},
         CVLabel("angle"),
-        std::monostate{}
+        cv::AtomicCVSettings{{}},
+        {atomOf(1), atomOf(0), atomOf(2)}
     );
     const cv::DihedralCV dihedral(
-        {atomOf(0), atomOf(1), atomOf(2), atomOf(3)},
         CVLabel("dihedral"),
-        std::monostate{}
+        cv::AtomicCVSettings{{}},
+        {atomOf(0), atomOf(1), atomOf(2), atomOf(3)}
     );
 
     const auto distanceConstant = 20.0 * kcal_per_mol / (angstrom * angstrom);

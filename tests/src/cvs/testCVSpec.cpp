@@ -26,7 +26,9 @@
 #include <vector>
 
 #include "cvs/bias/biasSpec.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
+#include "cvs/cvInfo/cvSpec.hpp"
+#include "cvs/cvInfo/cvSpecManager.hpp"
 #include "enums/cv.hpp"
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
@@ -126,9 +128,10 @@ TEST(TestCVSpecManager, addAndGet)
 
     manager.addCVSpec(
         cv::CVSpec{
-            .label       = CVLabel("bond"),
-            .type        = CVType::Distance,
-            .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{3}}
+            .label = CVLabel("bond"),
+            .type  = CVType::Distance,
+            .settings =
+                cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{3}}}
         }
     );
 
@@ -137,9 +140,10 @@ TEST(TestCVSpecManager, addAndGet)
     ASSERT_TRUE(spec.has_value());
     EXPECT_EQ(spec->label, CVLabel("bond"));
     EXPECT_EQ(spec->type, CVType::Distance);
-    ASSERT_EQ(spec->atomIndices.size(), 2);
-    EXPECT_EQ(spec->atomIndices[0], GlobalAtomIndex{0});
-    EXPECT_EQ(spec->atomIndices[1], GlobalAtomIndex{3});
+    const auto settings = std::get<cv::AtomicCVSettings>(spec->settings);
+    ASSERT_EQ(settings.atomIndices.size(), 2);
+    EXPECT_EQ(settings.atomIndices[0], GlobalAtomIndex{0});
+    EXPECT_EQ(settings.atomIndices[1], GlobalAtomIndex{3});
 }
 
 /**
@@ -151,30 +155,38 @@ TEST(TestCVSpecManager, severalSpecs)
     cv::CVSpecManager manager;
 
     manager.addCVSpec(
-        {.label       = CVLabel("a"),
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
+        {.label = CVLabel("a"),
+         .type  = CVType::Distance,
+         .settings =
+             cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
     );
     manager.addCVSpec(
         {.label = CVLabel("b"),
          .type  = CVType::Angle,
-         .atomIndices =
-             {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}}}
+         .settings =
+             cv::AtomicCVSettings{
+                 {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}}
+             }}
     );
     manager.addCVSpec(
         {.label = CVLabel("A"),
          .type  = CVType::Dihedral,
-         .atomIndices =
-             {GlobalAtomIndex{0},
-              GlobalAtomIndex{1},
-              GlobalAtomIndex{2},
-              GlobalAtomIndex{3}}}
+         .settings =
+             cv::AtomicCVSettings{
+                 {GlobalAtomIndex{0},
+                  GlobalAtomIndex{1},
+                  GlobalAtomIndex{2},
+                  GlobalAtomIndex{3}}
+             }}
     );
 
     EXPECT_EQ(manager.getCVSpec(CVLabel("a"))->type, CVType::Distance);
     EXPECT_EQ(manager.getCVSpec(CVLabel("b"))->type, CVType::Angle);
     EXPECT_EQ(manager.getCVSpec(CVLabel("A"))->type, CVType::Dihedral);
-    EXPECT_EQ(manager.getCVSpec(CVLabel("A"))->atomIndices.size(), 4);
+    const auto settingsA =
+        std::get<cv::AtomicCVSettings>(manager.getCVSpec(CVLabel("A"))->settings
+        );
+    EXPECT_EQ(settingsA.atomIndices.size(), 4);
     EXPECT_FALSE(manager.getCVSpec(CVLabel("c")).has_value());
 }
 
@@ -186,22 +198,26 @@ TEST(TestCVSpecManager, addReplacesTheSpecOfTheSameLabel)
     cv::CVSpecManager manager;
 
     manager.addCVSpec(
-        {.label       = CVLabel("x"),
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
+        {.label = CVLabel("x"),
+         .type  = CVType::Distance,
+         .settings =
+             cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
     );
     manager.addCVSpec(
         {.label = CVLabel("x"),
          .type  = CVType::Angle,
-         .atomIndices =
-             {GlobalAtomIndex{4}, GlobalAtomIndex{5}, GlobalAtomIndex{6}}}
+         .settings =
+             cv::AtomicCVSettings{
+                 {GlobalAtomIndex{4}, GlobalAtomIndex{5}, GlobalAtomIndex{6}}
+             }}
     );
 
     const auto spec = manager.getCVSpec(CVLabel("x"));
 
     ASSERT_TRUE(spec.has_value());
     EXPECT_EQ(spec->type, CVType::Angle);
-    EXPECT_EQ(spec->atomIndices.size(), 3);
+    const auto settings = std::get<cv::AtomicCVSettings>(spec->settings);
+    EXPECT_EQ(settings.atomIndices.size(), 3);
 }
 
 /**
@@ -240,16 +256,19 @@ TEST(TestCVSpecManager, specsKeepTheirOrder)
     for (const auto &label : labels)
     {
         manager.addCVSpec(
-            {.label       = CVLabel{label},
-             .type        = CVType::Distance,
-             .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
+            {.label = CVLabel{label},
+             .type  = CVType::Distance,
+             .settings =
+                 cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
         );
     }
     manager.addCVSpec(
         {.label = CVLabel{"a"},
          .type  = CVType::Angle,
-         .atomIndices =
-             {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}}
+         .settings =
+             cv::AtomicCVSettings{
+                 {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}
+             }}
     );
 
     const auto &specs = manager.get_specs();

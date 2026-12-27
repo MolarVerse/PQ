@@ -1,6 +1,6 @@
 #include "input/cvFileReader/cvFileAtomsSection.hpp"
 
-#include "cvs/cv/cvRestrictions.hpp"
+#include "cvs/cvInfo/cvRestrictions.hpp"
 #include "indexSelection.hpp"
 #include "input/cvFileReader/utils.hpp"
 
@@ -85,7 +85,7 @@ namespace input::cv
                         std::format(
                             "Atoms not specified for CV {} of type {} in CV "
                             "file in line {}",
-                            rawCVSpec.label.toString(),
+                            rawCVSpec.label.get(),
                             static_cast<int>(rawCVSpec.type),
                             rawCVSpec.lineNumber
                         )
@@ -106,7 +106,7 @@ namespace input::cv
                         std::format(
                             "Atoms specified for CV {} of type {} in CV file "
                             "in line {} are not allowed",
-                            rawCVSpec.label.toString(),
+                            rawCVSpec.label.get(),
                             static_cast<int>(rawCVSpec.type),
                             rawCVSpec.lineNumber
                         )
@@ -142,8 +142,10 @@ namespace input::cv
                 if (nAtoms != restrictions.nAtoms)
                 {
                     errorMessage = std::format(
-                        "CV '{}': expected {} atoms, got {}",
-                        rawCVSpec.label.toString(),
+                        "CVInputFile line {}: CV '{}': expected {} atoms, got "
+                        "{}",
+                        rawCVSpec.lineNumber,
+                        rawCVSpec.label.get(),
                         restrictions.nAtoms,
                         nAtoms
                     );
@@ -153,8 +155,11 @@ namespace input::cv
                 if (nAtoms < restrictions.nAtoms)
                 {
                     errorMessage = std::format(
-                        "CV '{}': expected at least {} atoms, got {}",
-                        rawCVSpec.label.toString(),
+                        "CVInputFile line {}: CV '{}': expected at least {} "
+                        "atoms, "
+                        "got {}",
+                        rawCVSpec.lineNumber,
+                        rawCVSpec.label.get(),
                         restrictions.nAtoms,
                         nAtoms
                     );
@@ -191,8 +196,11 @@ namespace input::cv
                     if (atoms[first] == atoms[second])
                     {
                         std::string errorMessage = std::format(
-                            "CV '{}': atom {} appears more than once",
-                            rawCVSpec.label.toString(),
+                            "CVInputFile line {}: CV '{}': atom {} appears "
+                            "more than "
+                            "once",
+                            rawCVSpec.lineNumber,
+                            rawCVSpec.label.get(),
                             atoms[first].get() + 1
                         );
                         throw exc::CVFileException(errorMessage);

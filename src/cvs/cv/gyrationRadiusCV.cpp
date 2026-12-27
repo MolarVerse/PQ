@@ -22,7 +22,7 @@
 
 #include "cvs/cv/gyrationRadiusCV.hpp"
 
-#include "cvs/cv/cvSettings.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
 #include "mathUtilities.hpp"
 #include "molsysUtils.hpp"
 #include "simulationBox.hpp"

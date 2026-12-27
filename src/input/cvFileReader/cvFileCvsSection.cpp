@@ -1,6 +1,10 @@
 #include "input/cvFileReader/cvFileCvsSection.hpp"
 
+#include <unordered_map>
+
+#include "cvs/cvInfo/cvValueInfo.hpp"
 #include "exceptions.hpp"
+#include "input/cvFileReader/rawCvSpecManager.hpp"
 #include "input/cvFileReader/utils.hpp"
 #include "strongTypes.hpp"
 
@@ -64,31 +68,197 @@ namespace input::cv
                             "Line {}: dependent CVs specified for CV {} of "
                             "type {} where it is not applicable",
                             rawCV.lineNumber,
-                            rawCV.label.toString(),
+                            rawCV.label.get(),
                             CVTypeMeta::toString(rawCV.type)
                         )
                     );
                 }
                 break;
             case CVType::DifferenceCV:
-                if (!rawCV.massWeighted.isSetBySomeone())
+                if (!rawCV.dependentCVs.isSetBySomeone())
                 {
                     throw exc::CVFileException(
                         std::format(
-                            "Line {}: mass weighting not specified for CV {} "
-                            "of "
-                            "type {} where it is required",
+                            "Line {}: dependent CVs not specified for CV {} "
+                            "of type {} where it is required",
                             rawCV.lineNumber,
-                            rawCV.label.toString(),
+                            rawCV.label.get(),
                             CVTypeMeta::toString(rawCV.type)
                         )
                     );
                 }
                 _checkNumberOfDependentCVs(rawCV, rawCV.dependentCVs.get());
                 _checkDependentCVs(rawCV, rawCV.dependentCVs.get(), registry);
-                _checkCyclicDependencies(rawCV, registry);
                 break;
         }
+    }
+
+    /**
+     * @brief Resolves the value types for all CVs in the registry.
+     *
+     * This function iterates over all raw CV specifications in the registry
+     * and determines their corresponding value types, taking into account
+     * dependencies between CVs.
+     *
+     * @param registry The registry containing all known raw CV specifications.
+     * @return std::unordered_map<CVLabel, ::cv::CVValueInfo> A mapping from CV
+     * labels to their resolved value types.
+     */
+    std::unordered_map<CVLabel, ::cv::CVValueInfo> CVFileCvsSection::
+        resolveValueTypes(const RawCVSpecManager &registry)
+    {
+        std::unordered_map<CVLabel, ::cv::CVValueInfo>
+                             done;   // finished CVs and their value type
+        std::vector<CVLabel> path;   // current chain
+
+        for (const auto &rawCV : registry.getCVs())
+        {
+            _resolveValueType(rawCV, registry, done, path);
+        }
+        return done;
+    }
+
+    /**
+     * @brief Recursively resolves the value type for a single raw CV.
+     *
+     * This function determines the value type of the given raw CV by
+     * considering its dependencies and combining their value types.
+     *
+     * @param rawCV The raw CV specification to resolve.
+     * @param registry The registry containing all known raw CV specifications.
+     * @param done A mapping of already resolved CVs to their value types.
+     * @param path The current chain of CVs being resolved, used to detect
+     * cycles.
+     */
+    // NOLINTNEXTLINE(misc-no-recursion):
+    void CVFileCvsSection::_resolveValueType(
+        const RawCVSpec                                &rawCV,
+        const RawCVSpecManager                         &registry,
+        std::unordered_map<CVLabel, ::cv::CVValueInfo> &done,
+        std::vector<CVLabel>                           &path
+    )
+    {
+        if (done.contains(rawCV.label))
+        {
+            return;
+        }   // finished (shared input)
+
+        if (std::ranges::contains(
+                path,
+                rawCV.label
+            ))   // reached again while in progress
+        {
+            throw exc::CVFileException(
+                std::format(
+                    "Line {}: the CV '{}' depends on itself: {}",
+                    rawCV.lineNumber,
+                    rawCV.label.get(),
+                    _formatCycle(path, rawCV.label)
+                )
+            );
+        }
+
+        path.push_back(rawCV.label);
+
+        const auto inputs = rawCV.dependentCVs.isSetBySomeone()
+                                ? rawCV.dependentCVs.get()
+                                : std::vector<CVLabel>{};
+        for (const auto &input : inputs)
+        {
+            const auto *inputSpec = registry.find(input);
+            if (inputSpec == nullptr)
+            {
+                throw exc::CVFileException(
+                    std::format(
+                        "Line {}: the CV '{}' uses '{}', which is not defined "
+                        "in the section CVS",
+                        rawCV.lineNumber,
+                        rawCV.label.get(),
+                        input.get()
+                    )
+                );
+            }
+            _resolveValueType(*inputSpec, registry, done, path);
+        }
+
+        path.pop_back();
+        done.emplace(
+            rawCV.label,
+            _combineValueTypes(rawCV, inputs, done)
+        );   // inputs are finished
+    }
+
+    /**
+     * @brief Combines the value types of the input CVs to determine the value
+     * type of the current CV.
+     *
+     * This function checks the value types of the input CVs and ensures they
+     * are consistent. If the current CV has a direct value type, it is
+     * returned. Otherwise, the value type is inferred from the inputs.
+     *
+     * @param rawCV The raw CV specification for which to combine value types.
+     * @param inputs The list of input CV labels.
+     * @param done A mapping of already resolved CVs to their value types.
+     * @return ::cv::CVValueInfo The resolved value type for the current CV.
+     */
+    ::cv::CVValueInfo CVFileCvsSection::_combineValueTypes(
+        const RawCVSpec                                      &rawCV,
+        const std::vector<CVLabel>                           &inputs,
+        const std::unordered_map<CVLabel, ::cv::CVValueInfo> &done
+    )
+    {
+        if (const auto valueType = ::cv::CVValueInfo::create(rawCV.type))
+            return *valueType;
+
+        const auto cvValueInfo = done.at(inputs.front());
+        for (const auto &input : inputs)
+        {
+            if (done.at(input).valueType != cvValueInfo.valueType)
+            {
+                throw exc::CVFileException(
+                    std::format(
+                        "Line {}: the CV '{}' combines CVs of different kinds: "
+                        "'{}' and '{}'",
+                        rawCV.lineNumber,
+                        rawCV.label.get(),
+                        inputs.front().get(),
+                        input.get()
+                    )
+                );
+            }
+        }
+        return cvValueInfo;
+    }
+
+    /**
+     * @brief Formats a cycle of CV dependencies for error reporting.
+     *
+     * @param path The current path of CV labels being traversed.
+     * @param label The CV label where the cycle was detected.
+     * @return A string representation of the cycle.
+     */
+    std::string CVFileCvsSection::_formatCycle(
+        const std::vector<CVLabel> &path,
+        const CVLabel              &label
+    )
+    {
+        std::string cycle;
+        bool        found = false;
+        for (const auto &subPath : path)
+        {
+            if (subPath == label)
+                found = true;
+            if (found)
+            {
+                if (!cycle.empty())
+                    cycle += " -> ";
+                cycle += subPath.get();
+            }
+        }
+        if (!cycle.empty())
+            cycle += " -> " + label.get();
+
+        return cycle;
     }
 
     /**
@@ -113,12 +283,12 @@ namespace input::cv
             case CVType::Angle:
             case CVType::Dihedral:
             case CVType::GyrationRadius:
-                throw exc::InternalException(
+                throw exc::CVFileException(
                     std::format(
                         "Line {}: dependent CVs specified for CV {} of "
                         "type {} where it is not applicable",
                         rawCV.lineNumber,
-                        rawCV.label.toString(),
+                        rawCV.label.get(),
                         CVTypeMeta::toString(rawCV.type)
                     )
                 );
@@ -126,12 +296,12 @@ namespace input::cv
             case CVType::DifferenceCV:
                 if (dependentCVNames.size() != 2)
                 {
-                    throw exc::InternalException(
+                    throw exc::CVFileException(
                         std::format(
                             "Line {}: dependent CVs for CV {} of type {} must "
                             "contain exactly 2 entries",
                             rawCV.lineNumber,
-                            rawCV.label.toString(),
+                            rawCV.label.get(),
                             CVTypeMeta::toString(rawCV.type)
                         )
                     );
@@ -167,8 +337,8 @@ namespace input::cv
                         "Line {}: dependent CV {} for CV {} of type {} not "
                         "found in registry",
                         rawCV.lineNumber,
-                        cvName.toString(),
-                        rawCV.label.toString(),
+                        cvName.get(),
+                        rawCV.label.get(),
                         CVTypeMeta::toString(rawCV.type)
                     )
                 );
@@ -176,23 +346,4 @@ namespace input::cv
         }
     }
 
-    /**
-     * @brief Checks for cyclic dependencies for a given raw CV using the
-     * registry.
-     *
-     * This function initializes the necessary data structures and delegates
-     * the actual cyclic dependency check to the registry.
-     *
-     * @param rawCV The raw CV specification to check.
-     * @param registry The registry containing all known raw CV specifications.
-     */
-    void CVFileCvsSection::_checkCyclicDependencies(
-        const RawCVSpec        &rawCV,
-        const RawCVSpecManager &registry
-    )
-    {
-        std::unordered_set<CVLabel> done;
-        std::vector<CVLabel>        path;
-        registry.checkCyclicDependencies(rawCV, done, path);
-    }
 }   // namespace input::cv

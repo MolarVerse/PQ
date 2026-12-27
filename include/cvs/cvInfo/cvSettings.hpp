@@ -26,7 +26,6 @@
 #include <variant>
 #include <vector>
 
-#include "enums/cv.hpp"
 #include "strongTypes.hpp"
 
 namespace cv

@@ -23,13 +23,19 @@
 #include "input/cvFileReader/cvSection.hpp"
 
 #include <mstd/string/join.hpp>
+#include <optional>
+#include <string>
+#include <unordered_map>
+#include <utility>
 
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
 #include "input/cvFileReader/cvFileAtomsSection.hpp"
 #include "input/cvFileReader/cvFileCvsSection.hpp"
 #include "input/cvFileReader/cvFileMassWeightedSection.hpp"
+#include "input/cvFileReader/rawCvSpecManager.hpp"
 #include "input/cvFileReader/utils.hpp"
+#include "stringUtilities.hpp"
 #include "strongTypes.hpp"
 
 namespace input::cv
@@ -69,6 +75,40 @@ namespace input::cv
             }
         }
 
+        /**
+         * @brief the keys of the CV file are written with underscores, the
+         * enumerators of the keys are not: mass_weighted -> MassWeighted
+         */
+        std::optional<CVSectionKey> parseKey(const std::string &key)
+        {
+            std::string normalized;
+            for (const char character : key)
+            {
+                if (character != '_')
+                {
+                    normalized += character;
+                }
+            }
+
+            return CVSectionKeyMeta::from_stringCaseInsensitive(normalized);
+        }
+
+        /**
+         * @brief true if the CV type knows the key
+         */
+        bool isKeyAllowed(CVType type, CVSectionKey key)
+        {
+            switch (key)
+            {
+                case CVSectionKey::Atoms: return type != CVType::DifferenceCV;
+                case CVSectionKey::MassWeighted:
+                    return type == CVType::GyrationRadius;
+                case CVSectionKey::CVS: return type == CVType::DifferenceCV;
+            }
+
+            std::unreachable();
+        }
+
     }   // namespace
 
     /**
@@ -102,7 +142,7 @@ namespace input::cv
     void CVSection::_processSection(
         const std::vector<std::string> &lineElements,
         size_t                          lineNumber
-    )
+    ) const
     {
         if (lineElements.size() < 2)
         {
@@ -142,9 +182,9 @@ namespace input::cv
         {
             throw exc::CVFileException(
                 std::format(
-                    "Line {}: CV with label '{}' is already defined",
+                    "Line {}: CV with label '{}' already exists in registry",
                     lineNumber,
-                    label.toString()
+                    label.get()
                 )
             );
         }
@@ -176,36 +216,80 @@ namespace input::cv
         rawCV.lineNumber = lineNumber;
         rawCV.type       = type;
 
+        std::unordered_map<std::string, std::string> unexpectedKeys;
+
         for (const auto &[key, value] : keyValueMap)
         {
-            const auto &optKey =
-                CVSectionKeyMeta::from_stringCaseInsensitive(key);
-            if (!optKey.has_value())
+            if (!_registerKey(rawCV, key, value))
             {
-                throw exc::CVFileException(
-                    std::format(
-                        "Line {} has an invalid CV key: {}",
-                        lineNumber,
-                        key
-                    )
-                );
-            }
-
-            switch (optKey.value())
-            {
-                case CVSectionKey::Atoms:
-                    CVFileAtomsSection::parseAtomIndices(rawCV, value);
-                    break;
-                case CVSectionKey::MassWeighted:
-                    CVFileMassWeightedSection::parseMassWeighting(rawCV, value);
-                    break;
-                case CVSectionKey::CVS:
-                    CVFileCvsSection::parseDependentCVs(rawCV, value);
-                    break;
+                unexpectedKeys.emplace(key, value);
             }
         }
 
+        _checkRequiredKeys(rawCV);
+
+        if (!unexpectedKeys.empty())
+        {
+            throw exc::CVFileException(
+                std::format(
+                    "Line {}: unexpected keys found in CV specification: {}",
+                    lineNumber,
+                    utilities::toString(unexpectedKeys)
+                )
+            );
+        }
+
         _registry->add(rawCV);
+    }
+
+    /**
+     * @brief Parses the value of one key of a CV line into the raw CV.
+     *
+     * @return false if the CV type does not know the key
+     */
+    bool CVSection::_registerKey(
+        RawCVSpec         &rawCV,
+        const std::string &key,
+        const std::string &value
+    )
+    {
+        const auto optKey = parseKey(key);
+        if (!optKey.has_value() || !isKeyAllowed(rawCV.type, optKey.value()))
+        {
+            return false;
+        }
+
+        switch (optKey.value())
+        {
+            case CVSectionKey::Atoms:
+                CVFileAtomsSection::parseAtomIndices(rawCV, value);
+                break;
+            case CVSectionKey::MassWeighted:
+                CVFileMassWeightedSection::parseMassWeighting(rawCV, value);
+                break;
+            case CVSectionKey::CVS:
+                CVFileCvsSection::parseDependentCVs(rawCV, value);
+                break;
+        }
+
+        return true;
+    }
+
+    /**
+     * @brief CVs on atoms need the key atoms
+     */
+    void CVSection::_checkRequiredKeys(const RawCVSpec &rawCV)
+    {
+        if (rawCV.type != CVType::DifferenceCV && !rawCV.atoms.isSetBySomeone())
+        {
+            throw exc::CVFileException(
+                std::format(
+                    "Line {}: missing required key 'atoms' for CV type {}",
+                    rawCV.lineNumber,
+                    CVTypeMeta::toString(rawCV.type)
+                )
+            );
+        }
     }
 
 }   // namespace input::cv

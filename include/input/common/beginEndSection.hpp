@@ -46,8 +46,7 @@ namespace input
     {
        private:
         using LineElements = std::vector<std::string>;
-        std::string                                  _fileName;
-        std::vector<std::pair<LineElements, size_t>> _pendingLines;
+        std::string _fileName;
 
        public:
         explicit BeginEndSection(std::string fileName);
@@ -60,7 +59,7 @@ namespace input
             const LineElements &lineElements,
             size_t             &lineNumber,
             std::fstream       &filePointer
-        );
+        ) const;
 
        protected:
         virtual void _processHeader(
@@ -79,20 +78,10 @@ namespace input
         virtual void _processSection(
             const LineElements &lineElements,
             size_t              lineNumber
-        );
-
-        virtual void _processPendingSection(
-            const LineElements &lineElements,
-            size_t              lineNumber
         ) const;
 
         [[nodiscard]]
         virtual bool _isHeaderOnly() const;
-
-        void _addPendingLine(
-            const LineElements &lineElements,
-            size_t              lineNumber
-        );
 
         INTERNAL_CONST_GETTER(_fileName);
 

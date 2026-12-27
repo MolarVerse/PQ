@@ -30,7 +30,8 @@
 #include "cvs/bias/biasFactory.hpp"
 #include "cvs/bias/biasManager.hpp"
 #include "cvs/bias/biasSpec.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
+#include "cvs/cvInfo/cvSpec.hpp"
 #include "enums/cv.hpp"
 #include "strongTypes.hpp"
 #include "testCV.hpp"
@@ -56,16 +57,19 @@ void TestBiasManager::SetUp()
 std::unique_ptr<cv::BiasManager> TestBiasManager::_makeManager() const
 {
     const std::vector<cv::CVSpec> cvSpecs = {
-        {.label       = CVLabel{"d2"},
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{1}, GlobalAtomIndex{2}}},
-        {.label       = CVLabel{"d1"},
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}},
-        {.label = CVLabel{"a1"},
-         .type  = CVType::Angle,
-         .atomIndices =
-             {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}},
+        {.label = CVLabel{"d2"},
+         .type  = CVType::Distance,
+         .settings =
+             cv::AtomicCVSettings{{GlobalAtomIndex{1}, GlobalAtomIndex{2}}}},
+        {.label = CVLabel{"d1"},
+         .type  = CVType::Distance,
+         .settings =
+             cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
+        {.label    = CVLabel{"a1"},
+         .type     = CVType::Angle,
+         .settings = cv::AtomicCVSettings{
+             {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}
+         }},
     };
     const std::vector<cv::BiasSpec> biasSpecs = {
         cv::HarmonicSpec<Distance>{
@@ -206,9 +210,10 @@ TEST_F(TestBiasManager, virialUsesTheMinimumImage)
     auto *atom2 = _addAtom({9.5, 0.0, 0.0});
 
     const std::vector<cv::CVSpec> cvSpecs = {
-        {.label       = CVLabel{"wrapped"},
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{3}, GlobalAtomIndex{4}}},
+        {.label = CVLabel{"wrapped"},
+         .type  = CVType::Distance,
+         .settings =
+             cv::AtomicCVSettings{{GlobalAtomIndex{3}, GlobalAtomIndex{4}}}},
     };
     auto manager = std::make_unique<cv::BiasManager>(
         cv::makeCVs(cvSpecs, _simulationBox),

@@ -50,6 +50,12 @@ MSTD_ENUM(Equality, std::uint8_t, EQUALITY_LIST);
 
 #undef EQUALITY_LIST
 
+#define CV_VALUE_TYPE_LIST(X) X(Distance) X(Angle)
+
+MSTD_ENUM(CVValueType, std::uint8_t, CV_VALUE_TYPE_LIST)
+
+#undef CV_VALUE_TYPE_LIST
+
 #pragma GCC diagnostic pop
 
 #endif   // CONFIG__ENUMS__CV_HPP

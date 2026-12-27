@@ -26,7 +26,6 @@
 #include <mstd/types.hpp>
 #include <string>
 
-#include "cvs/cv/cvSettings.hpp"
 #include "enums/cv.hpp"
 #include "exceptionTypes.hpp"
 #include "input/common/beginEndSection.hpp"
@@ -59,7 +58,7 @@ namespace input::cv
         void _processSection(
             const std::vector<std::string> &lineElements,
             size_t                          lineNumber
-        ) override;
+        ) const override;
 
         void _registerCV(
             const std::unordered_map<std::string, std::string> &keyValueMap,
@@ -67,6 +66,14 @@ namespace input::cv
             CVType                                              type,
             const CVLabel                                      &label
         ) const;
+
+        static bool _registerKey(
+            RawCVSpec         &rawCV,
+            const std::string &key,
+            const std::string &value
+        );
+
+        static void _checkRequiredKeys(const RawCVSpec &rawCV);
     };
 }   // namespace input::cv
 

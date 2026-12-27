@@ -69,14 +69,6 @@ namespace input::cv
             ::cv::CVSpecManager   &cvSpecManager,
             ::cv::BiasSpecManager &biasSpecManager
         );
-
-       private:
-        void _finalize(::cv::BiasSpecManager &biasSpecManager);
-
-        static void _checkTarget(
-            const RawHarmonicSpec &bias,
-            const ::cv::CVSpec    &spec
-        );
     };
 }   // namespace input::cv
 

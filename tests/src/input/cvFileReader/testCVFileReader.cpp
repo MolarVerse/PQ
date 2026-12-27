@@ -85,9 +85,10 @@ TEST_F(TestCVFileReader, cvsWithoutBias)
 TEST_F(TestCVFileReader, preexistingCVs)
 {
     _cvSpecManager.addCVSpec(
-        {.label       = CVLabel("known"),
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
+        {.label = CVLabel("known"),
+         .type  = CVType::Distance,
+         .settings =
+             cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
     );
 
     _read("bias\nharmonic cv=known target=1 k=1\nend\n");
@@ -101,9 +102,10 @@ TEST_F(TestCVFileReader, preexistingCVs)
 TEST_F(TestCVFileReader, preexistingLabel)
 {
     _cvSpecManager.addCVSpec(
-        {.label       = CVLabel("bond"),
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
+        {.label = CVLabel("bond"),
+         .type  = CVType::Distance,
+         .settings =
+             cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
     );
 
     EXPECT_THROW_MSG(

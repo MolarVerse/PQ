@@ -33,9 +33,9 @@
 #include "cvs/bias/biasManager.hpp"
 #include "cvs/bias/biasSpec.hpp"
 #include "cvs/cv/atomicCV.hpp"
-#include "cvs/cv/cvRegistry.hpp"
-#include "cvs/cv/cvSpec.hpp"
 #include "cvs/cv/gyrationRadiusCV.hpp"
+#include "cvs/cvInfo/cvAliases.hpp"
+#include "cvs/cvInfo/cvSpec.hpp"
 #include "enums/cv.hpp"
 #include "simulationBox.hpp"
 #include "strongTypes.hpp"
@@ -233,9 +233,10 @@ void TestCVCacheInBiasManager::SetUp()
     );
 
     const std::vector<cv::CVSpec> cvSpecs = {
-        {.label       = CVLabel{"counting"},
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
+        {.label = CVLabel{"counting"},
+         .type  = CVType::Distance,
+         .settings =
+             cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
     };
 
     _manager = std::make_unique<cv::BiasManager>(std::move(registry), cvSpecs);

@@ -48,7 +48,8 @@ int main()
     const auto simulationBox = benchSetup::makePopulatedBox(
         {.nMolecules = nMolecules, .nAtomsPerMol = 4}
     );
-    auto biasManager  = benchSetup::makeBiasManager(simulationBox, nMolecules);
+    std::unique_ptr<cv::BiasManager> biasManager;
+    benchSetup::makeBiasManager(biasManager, simulationBox, nMolecules);
     auto physicalData = physicalData::PhysicalData();
 
     perfAllocBegin();
@@ -57,7 +58,7 @@ int main()
 
     for (std::uint64_t i = 0; i < 2000; ++i)
     {
-        biasManager.apply(simulationBox, physicalData);
+        biasManager->apply(simulationBox, physicalData);
     }
 
     // read state so the loop cannot be optimized away

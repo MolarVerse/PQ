@@ -26,6 +26,7 @@
 
 #include "cvs/bias/biasFactory.hpp"
 #include "cvs/bias/biasManager.hpp"
+#include "cvs/cvInfo/cvSpecManager.hpp"
 #include "engine.hpp"
 #include "logOutput.hpp"
 

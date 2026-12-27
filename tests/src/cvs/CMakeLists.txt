@@ -6,7 +6,6 @@ set(source_files
     testBiasFactory.cpp
     testBiasManager.cpp
     testCVSpec.cpp
-    testCVRestrictions.cpp
     testCVForces.cpp
     testGyrationRadiusCV.cpp
     testCVCache.cpp

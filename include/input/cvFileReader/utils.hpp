@@ -26,7 +26,6 @@
 #include <mstd/enum.hpp>
 #include <string>
 #include <unordered_map>
-#include <unordered_set>
 #include <variant>
 #include <vector>
 
@@ -37,6 +36,7 @@
 namespace input::cv
 {
 
+// NOLINTNEXTLINE(cppcoreguidelines-macro-usage)
 #define CV_SECTION_KEYS(X) X(Atoms) X(MassWeighted) X(CVS)
 
     MSTD_ENUM(CVSectionKey, std::uint8_t, CV_SECTION_KEYS);
@@ -92,43 +92,6 @@ namespace input::cv
 
         [[nodiscard]]
         const std::vector<RawBiasSpec> &getSpecs() const;
-    };
-
-    /**
-     * @brief Manager for raw collective variable (CV) specifications
-     *
-     * This class provides functionality to store and retrieve raw CV
-     * specifications before they are resolved into concrete types.
-     */
-    class RawCVSpecManager
-    {
-       private:
-        std::vector<RawCVSpec> _cvs;
-
-       public:
-        void add(const RawCVSpec &cv);
-
-        [[nodiscard]]
-        const std::vector<RawCVSpec> &getCVs() const;
-
-        [[nodiscard]]
-        bool contains(const CVLabel &label) const;
-
-        void checkCyclicDependencies(
-            const RawCVSpec             &rawCV,
-            std::unordered_set<CVLabel> &done,
-            std::vector<CVLabel>        &path
-        ) const;
-
-       private:
-        [[nodiscard]]
-        const RawCVSpec *_find(const CVLabel &label) const;
-
-        [[nodiscard]]
-        static std::string _formatCycle(
-            const std::vector<CVLabel> &path,
-            const CVLabel              &label
-        );
     };
 
     std::unordered_map<std::string, std::string> parseKeyValueLine(

@@ -4,16 +4,17 @@ add_library(cvs
     cv/angleCV.cpp
     cv/dihedralCV.cpp
     cv/gyrationRadiusCV.cpp
-    cv/cvSpec.cpp
-    cv/cvSettings.cpp
-    cv/cvRestrictions.cpp
     cv/differenceCV.cpp
+    
+    cvInfo/cvRestrictions.cpp
+    cvInfo/cvValueInfo.cpp
+    cvInfo/cvSpecManager.cpp
     
     bias/harmonicBias.cpp
     bias/biasFactory.cpp
     bias/biasSpec.cpp
     bias/biasManager.cpp
-
+    cvInfo/cvSettings.cpp
 )
 
 target_include_directories(cvs

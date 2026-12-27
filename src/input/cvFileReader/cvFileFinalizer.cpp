@@ -1,14 +1,107 @@
 #include "input/cvFileReader/cvFileFinalizer.hpp"
 
-#include "cvs/cv/cvSettings.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/bias/biasSpec.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
+#include "cvs/cvInfo/cvSpec.hpp"
+#include "cvs/cvInfo/cvSpecManager.hpp"
+#include "cvs/cvInfo/cvValueInfo.hpp"
 #include "input/cvFileReader/cvFileAtomsSection.hpp"
 #include "input/cvFileReader/cvFileCvsSection.hpp"
 #include "input/cvFileReader/cvFileMassWeightedSection.hpp"
+#include "input/cvFileReader/rawCvSpecManager.hpp"
 #include "input/cvFileReader/utils.hpp"
+#include "units/units.hpp"
 
 namespace input::cv
 {
+
+    namespace
+    {
+        // ranges of the targets in degrees
+        constexpr double MAX_ANGLE_TARGET    = 180.0;
+        constexpr double MIN_DIHEDRAL_TARGET = -180.0;
+        constexpr double MAX_DIHEDRAL_TARGET = 360.0;
+
+        /**
+         * @brief Constructs the CVSettings object for the given raw CV
+         * specification.
+         *
+         * This function generates the appropriate CVSettings based on the type
+         * of the CV and its associated atom indices.
+         *
+         * @param rawCVSpec The raw CV specification.
+         * @return The constructed CVSettings object.
+         */
+        ::cv::CVSettings makeCVSettings(const RawCVSpec &rawCVSpec)
+        {
+            switch (rawCVSpec.type)
+            {
+                case CVType::GyrationRadius:
+                    return ::cv::GyrationRadiusSettings{
+                        rawCVSpec.massWeighted.get(),
+                        rawCVSpec.atoms.get()
+                    };
+                case CVType::DifferenceCV:
+                    return ::cv::CVofCVSettings{rawCVSpec.dependentCVs.get()};
+                case CVType::Distance:
+                case CVType::Angle:
+                case CVType::Dihedral:
+                    return ::cv::AtomicCVSettings{rawCVSpec.atoms.get()};
+            }
+
+            std::unreachable();
+        }
+
+    }   // namespace
+
+    /**
+     * @brief Finds the value info of the CV a bias acts on.
+     *
+     * @details The CV is either defined in the file that is read or was
+     * defined by an earlier read, which is only known by the CV spec manager.
+     *
+     * @return std::nullopt if no CV with the label exists
+     */
+    // NOLINTNEXTLINE(misc-no-recursion)
+    std::optional<::cv::CVValueInfo> CVFileFinalizer::_findValueInfo(
+        const CVLabel                                        &label,
+        const RawCVSpecManager                               &registry,
+        const std::unordered_map<CVLabel, ::cv::CVValueInfo> &valueTypes,
+        const ::cv::CVSpecManager                            &cvSpecManager
+    )
+    {
+        if (registry.find(label) != nullptr)
+        {
+            return valueTypes.at(label);
+        }
+
+        const auto spec = cvSpecManager.getCVSpec(label);
+        if (!spec.has_value())
+        {
+            return std::nullopt;
+        }
+
+        if (const auto valueInfo = ::cv::CVValueInfo::create(spec->type))
+        {
+            return valueInfo;
+        }
+
+        // a CV of CVs has the value type of its dependent CVs
+        const auto *settings =
+            std::get_if<::cv::CVofCVSettings>(&spec->settings);
+        if (settings == nullptr || settings->cvs.empty())
+        {
+            return std::nullopt;
+        }
+
+        return _findValueInfo(
+            settings->cvs.front(),
+            registry,
+            valueTypes,
+            cvSpecManager
+        );
+    }
+
     /**
      * @brief Finalizes the CV and bias specifications.
      *
@@ -29,56 +122,259 @@ namespace input::cv
         ::cv::BiasSpecManager    &biasSpecManager
     )
     {
-        for (auto rawCVSpec : registry.getCVs())
+        // the checks complete the specs, e.g. by defaults of the system
+        auto rawCVSpecs = registry.getCVs();
+
+        for (auto &rawCVSpec : rawCVSpecs)
         {
-            ::cv::CVSpec cvSpec;
-            cvSpec.label = rawCVSpec.label;
-            cvSpec.type  = rawCVSpec.type;
+            if (cvSpecManager.getCVSpec(rawCVSpec.label).has_value())
+            {
+                throw exc::CVFileException(
+                    std::format(
+                        "Line {}: CV with label '{}' already exists in "
+                        "registry",
+                        rawCVSpec.lineNumber,
+                        rawCVSpec.label.get()
+                    )
+                );
+            }
 
             CVFileAtomsSection::checkAtoms(rawCVSpec);
             CVFileMassWeightedSection::checkMassWeighting(rawCVSpec);
             CVFileCvsSection::checkDependentCVs(rawCVSpec, registry);
-
-            cvSpec.settings = _makeCVSettings(rawCVSpec);
-
-            cvSpecManager.addCVSpec(cvSpec);
         }
 
-        // check for cyclic dependencies and validate all raw CV specifications
-        // before finalizing
-        registry.validate();
+        const auto valueTypes =
+            CVFileCvsSection::resolveValueTypes(registry);   // whole-file check
+
+        for (const auto &rawCVSpec : rawCVSpecs)
+        {
+            cvSpecManager.addCVSpec(
+                ::cv::CVSpec{
+                    .label    = rawCVSpec.label,
+                    .type     = rawCVSpec.type,
+                    .settings = makeCVSettings(rawCVSpec)
+                }
+            );
+        }
+
+        _finalizeBiases(
+            registry,
+            biasRegistry,
+            valueTypes,
+            cvSpecManager,
+            biasSpecManager
+        );
     }
 
     /**
-     * @brief Constructs the CVSettings object for the given raw CV
-     * specification.
+     * @brief Finalizes the bias specifications based on the CV and bias
+     * registries.
      *
-     * This function generates the appropriate CVSettings based on the type of
-     * the CV and its associated atom indices.
+     * This function processes the raw CV and bias specifications and generates
+     * the finalized bias specifications, taking into account the resolved value
+     * types of the CVs.
      *
-     * @param rawCVSpec The raw CV specification.
-     * @return The constructed CVSettings object.
+     * @param registry The manager containing all known raw CV specifications.
+     * @param biasRegistry The manager containing all known raw bias
+     * specifications.
+     * @param valueTypes The resolved value types for all CVs.
+     * @param biasSpecManager The manager to store finalized bias
+     * specifications.
      */
-    ::cv::CVSettings CVFileFinalizer::_makeCVSettings(
-        const RawCVSpec &rawCVSpec
+    void CVFileFinalizer::_finalizeBiases(
+        const RawCVSpecManager                               &registry,
+        const RawBiasSpecManager                             &biasRegistry,
+        const std::unordered_map<CVLabel, ::cv::CVValueInfo> &valueTypes,
+        const ::cv::CVSpecManager                            &cvSpecManager,
+        ::cv::BiasSpecManager                                &biasSpecManager
     )
     {
-        switch (rawCVSpec.type)
+        const auto &biases = biasRegistry.getSpecs();
+
+        for (const auto &bias : biases)
         {
-            case CVType::GyrationRadius:
-                return ::cv::GyrationRadiusSettings{
-                    rawCVSpec.massWeighted.get(),
-                    rawCVSpec.atoms.get()
-                };
-            case CVType::DifferenceCV:
-                return ::cv::CVofCVSettings{rawCVSpec.dependentCVs.get()};
+            std::visit(
+                [&](auto &&arg)
+                {
+                    using T = std::decay_t<decltype(arg)>;
+                    if constexpr (std::is_same_v<T, RawHarmonicSpec>)
+                    {
+                        const auto valueInfo = _findValueInfo(
+                            arg.cv,
+                            registry,
+                            valueTypes,
+                            cvSpecManager
+                        );
+                        if (valueInfo.has_value())
+                        {
+                            _checkTarget(arg, valueInfo.value());
+
+                            switch (valueInfo->valueType)
+                            {
+                                case CVValueType::Distance:
+                                {
+                                    biasSpecManager.add(
+                                        ::cv::HarmonicSpec<Distance>{
+                                            arg.cv,
+                                            arg.target * angstrom,
+                                            arg.k * kcal_per_mol /
+                                                (angstrom * angstrom)
+                                        }
+                                    );
+                                    break;
+                                }
+                                case CVValueType::Angle:
+                                {
+                                    biasSpecManager.add(
+                                        ::cv::HarmonicSpec<Angle>{
+                                            arg.cv,
+                                            arg.target * deg,
+                                            arg.k * kcal_per_mol / (rad * rad)
+                                        }
+                                    );
+                                    break;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            throw exc::CVFileException(
+                                std::format(
+                                    "Line {}: the bias uses the CV '{}', which "
+                                    "is not defined in the section CVS",
+                                    arg.lineNumber,
+                                    arg.cv.get()
+                                )
+                            );
+                        }
+                    }
+                },
+                bias
+            );
+        }
+    }
+
+    /**
+     * @brief Checks that a CV can reach the target of its bias.
+     *
+     * @details The bias section can precede the section of the CVs, so the type
+     * of the CV is only known after both sections are read. Dihedrals accept
+     * both common conventions, -180 to 180 and 0 to 360 degrees.
+     *
+     * @param bias The bias with the target as given in the file.
+     * @param type The type of the CV the bias acts on.
+     */
+    void input::cv::CVFileFinalizer::_checkTarget(
+        const RawHarmonicSpec   &bias,
+        const ::cv::CVValueInfo &cvValueInfo
+    )
+    {
+        switch (cvValueInfo.valueType)
+        {
+            case CVValueType::Distance:
+            {
+                if (bias.target < 0.0)
+                {
+                    throw exc::CVFileException(
+                        std::format(
+                            "Line {}: the target of a bias on a distance "
+                            "must not be negative, got {}",
+                            bias.lineNumber,
+                            bias.target
+                        )
+                    );
+                }
+                break;
+            }
+            case CVValueType::Angle:
+            {
+                if (cvValueInfo.isPeriodic)
+                {
+                    if (bias.target < MIN_DIHEDRAL_TARGET ||
+                        bias.target > MAX_DIHEDRAL_TARGET)
+                    {
+                        throw exc::CVFileException(
+                            std::format(
+                                "Line {}: the target of a bias on a periodic "
+                                "angle has to be between {} and {} degrees, "
+                                "got {}",
+                                bias.lineNumber,
+                                MIN_DIHEDRAL_TARGET,
+                                MAX_DIHEDRAL_TARGET,
+                                bias.target
+                            )
+                        );
+                    }
+                }
+                else
+                {
+                    if (bias.target < 0.0 || bias.target > MAX_ANGLE_TARGET)
+                    {
+                        throw exc::CVFileException(
+                            std::format(
+                                "Line {}: the target of a bias on a "
+                                "non-periodic angle has to be between 0 and {} "
+                                "degrees, got {}",
+                                bias.lineNumber,
+                                MAX_ANGLE_TARGET,
+                                bias.target
+                            )
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * @brief Adds a harmonic bias specification to the bias spec manager.
+     *
+     * This function converts the raw harmonic specification into the
+     * appropriate unit system and adds it to the bias specification manager
+     * based on the CV type.
+     *
+     * @param biasSpecManager The manager responsible for handling bias
+     * specifications.
+     * @param rawBiasSpec The raw harmonic specification to be added.
+     * @param cvType The type of collective variable (CV) associated with
+     * the harmonic specification.
+     */
+    void CVFileFinalizer::_addHarmonic(
+        ::cv::BiasSpecManager &biasSpecManager,
+        const RawHarmonicSpec &rawBiasSpec,
+        CVType                 cvType
+    )
+    {
+        switch (cvType)
+        {
             case CVType::Distance:
+            case CVType::GyrationRadius:
+            {
+                biasSpecManager.add(
+                    ::cv::HarmonicSpec<Distance>{
+                        .cv     = rawBiasSpec.cv,
+                        .target = rawBiasSpec.target * angstrom,
+                        .k =
+                            rawBiasSpec.k * kcal_per_mol / (angstrom * angstrom)
+                    }
+                );
+                break;
+            }
             case CVType::Angle:
             case CVType::Dihedral:
-                return ::cv::AtomicCVSettings{rawCVSpec.atoms.get()};
+            {
+                biasSpecManager.add(
+                    ::cv::HarmonicSpec<Angle>{
+                        .cv     = rawBiasSpec.cv,
+                        .target = rawBiasSpec.target * deg,
+                        .k      = rawBiasSpec.k * kcal_per_mol / (rad * rad)
+                    }
+                );
+                break;
+            }
+            case CVType::DifferenceCV: break;
         }
-
-        std::unreachable();
     }
 
 }   // namespace input::cv

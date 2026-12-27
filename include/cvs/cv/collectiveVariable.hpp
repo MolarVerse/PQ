@@ -27,7 +27,7 @@
 #include <mstd/utils.hpp>
 #include <string>
 
-#include "cvs/cv/cvSettings.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 

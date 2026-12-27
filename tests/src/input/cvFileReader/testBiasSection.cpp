@@ -353,8 +353,8 @@ TEST_F(TestBiasSection, targetOutOfRange)
         EXPECT_THROW_MSG(
             _readFresh(file("bend", target)),
             exc::CVFileException,
-            "Line 7: the target of a bias on an angle has to be between 0 and "
-            "180 degrees, got " +
+            "Line 7: the target of a bias on a non-periodic angle has to be "
+            "between 0 and 180 degrees, got " +
                 std::string(target)
         );
     }
@@ -364,7 +364,8 @@ TEST_F(TestBiasSection, targetOutOfRange)
         EXPECT_THROW_MSG(
             _readFresh(file("torsion", target)),
             exc::CVFileException,
-            "Line 7: the target of a bias on a dihedral has to be between "
+            "Line 7: the target of a bias on a periodic angle has to be "
+            "between "
             "-180 and 360 degrees, got " +
                 std::string(target)
         );
@@ -398,7 +399,8 @@ TEST_F(TestBiasSection, targetOutOfRangeBeforeTheCVs)
     EXPECT_THROW_MSG(
         _readFresh("bias\nharmonic cv=bend target=200 k=1\nend\n" + CVS),
         exc::CVFileException,
-        "Line 2: the target of a bias on an angle has to be between 0 and 180 "
-        "degrees, got 200"
+        "Line 2: the target of a bias on a non-periodic angle has to be "
+        "between 0 "
+        "and 180 degrees, got 200"
     );
 }

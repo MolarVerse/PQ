@@ -29,8 +29,8 @@
 #include "cvs/bias/bias.hpp"
 #include "cvs/bias/biasSpec.hpp"
 #include "cvs/cv/collectiveVariable.hpp"
-#include "cvs/cv/cvRegistry.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvAliases.hpp"
+#include "cvs/cvInfo/cvSpec.hpp"
 
 namespace molsys
 {

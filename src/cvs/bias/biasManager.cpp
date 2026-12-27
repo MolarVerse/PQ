@@ -89,6 +89,9 @@ namespace cv
         }
     }
 
+    BiasManager::BiasManager()  = default;
+    BiasManager::~BiasManager() = default;
+
     /**
      * @brief Adds a new bias entry to the manager.
      *

@@ -1,6 +1,6 @@
 #include "input/cvFileReader/cvFileMassWeightedSection.hpp"
 
-#include "cvs/cv/cvSettings.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
 #include "exceptions.hpp"
 #include "input/cvFileReader/utils.hpp"
 #include "input/inputFileParser/inputConverter.hpp"
@@ -35,7 +35,7 @@ namespace input::cv
                     "Line {}: invalid value '{}' for key '{}' for CV type {}",
                     rawCV.lineNumber,
                     value,
-                    "massWeighted",
+                    "mass_weighted",
                     CVTypeMeta::toString(rawCV.type)
                 )
             );
@@ -71,7 +71,7 @@ namespace input::cv
                             "Line {}: mass weighting specified for CV {} of "
                             "type {} where it is not applicable",
                             rawCV.lineNumber,
-                            rawCV.label.toString(),
+                            rawCV.label.get(),
                             CVTypeMeta::toString(rawCV.type)
                         )
                     );

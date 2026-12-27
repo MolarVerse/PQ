@@ -31,8 +31,8 @@
 
 #include "atom.hpp"
 #include "cvForceCheck.hpp"
-#include "cvs/cv/cvSettings.hpp"
 #include "cvs/cv/gyrationRadiusCV.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
 #include "strongTypes.hpp"
 #include "testCV.hpp"
 #include "units/unit_types.hpp"
@@ -89,7 +89,7 @@ cv::GyrationRadiusCV TestGyrationRadiusCV::_makeCV(
 {
     return cv::GyrationRadiusCV(
         CVLabel("rg"),
-        cv::GyrationRadiusSettings{.massWeighted = massWeighted},
+        cv::GyrationRadiusSettings{massWeighted, {}},
         atoms
     );
 }

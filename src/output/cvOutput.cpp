@@ -29,6 +29,7 @@
 #include <type_traits>
 #include <variant>
 
+#include "cvs/bias/bias.hpp"
 #include "cvs/bias/biasManager.hpp"
 #include "unitSettings.hpp"
 #include "units/units.hpp"

@@ -34,12 +34,12 @@
 #include "cvs/bias/biasFactory.hpp"
 #include "cvs/bias/biasSpec.hpp"
 #include "cvs/cv/angleCV.hpp"
-#include "cvs/cv/cvRegistry.hpp"
-#include "cvs/cv/cvSettings.hpp"
-#include "cvs/cv/cvSpec.hpp"
 #include "cvs/cv/dihedralCV.hpp"
 #include "cvs/cv/distanceCV.hpp"
 #include "cvs/cv/gyrationRadiusCV.hpp"
+#include "cvs/cvInfo/cvAliases.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
+#include "cvs/cvInfo/cvSpec.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
 #include "strongTypes.hpp"
@@ -118,9 +118,9 @@ cv::CVSpec TestBiasFactory::_spec(
 )
 {
     return cv::CVSpec{
-        .label       = CVLabel(label),
-        .type        = cvType,
-        .atomIndices = indices
+        .label    = CVLabel(label),
+        .type     = cvType,
+        .settings = cv::AtomicCVSettings{indices}
     };
 }
 
@@ -146,11 +146,10 @@ TEST_F(TestBiasFactory, makeCVOfAGyrationRadius)
     };
 
     auto weightedSpec     = _spec("rgMass", CVType::GyrationRadius, indices);
-    weightedSpec.settings = cv::GyrationRadiusSettings{.massWeighted = true};
+    weightedSpec.settings = cv::GyrationRadiusSettings{true, indices};
 
-    auto geometricalSpec = _spec("rgGeo", CVType::GyrationRadius, indices);
-    geometricalSpec.settings =
-        cv::GyrationRadiusSettings{.massWeighted = false};
+    auto geometricalSpec     = _spec("rgGeo", CVType::GyrationRadius, indices);
+    geometricalSpec.settings = cv::GyrationRadiusSettings{false, indices};
 
     std::vector<cv::CVSpec> pendingSpecs;
     const auto              weightedCV =
@@ -406,8 +405,6 @@ TEST_F(TestBiasFactory, makeCVInAnEmptyBox)
  */
 TEST_F(TestBiasFactory, makeCVWithAWrongNumberOfAtoms)
 {
-    using InternalError = exc::CriticalException<ExceptionType::InternalError>;
-
     const auto expectError = [this](
                                  const std::string                  &label,
                                  CVType                              type,
@@ -417,9 +414,8 @@ TEST_F(TestBiasFactory, makeCVWithAWrongNumberOfAtoms)
     {
         const auto spec = _spec(label, type, indices);
 
-        EXPECT_THROW_MSG(
-            static_cast<void>(makeAnyCV(spec, _simulationBox)),
-            InternalError,
+        expectInternalException(
+            [&]() { static_cast<void>(makeAnyCV(spec, _simulationBox)); },
             message
         );
     };

@@ -28,10 +28,10 @@
 #include "atom.hpp"
 #include "cvForceCheck.hpp"
 #include "cvs/cv/angleCV.hpp"
-#include "cvs/cv/cvSettings.hpp"
 #include "cvs/cv/dihedralCV.hpp"
 #include "cvs/cv/distanceCV.hpp"
 #include "cvs/cv/gyrationRadiusCV.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
 #include "strongTypes.hpp"
 #include "testCV.hpp"
 #include "units/units.hpp"
@@ -139,7 +139,7 @@ TEST_F(TestCVForces, gyrationRadiusMassWeighted)
 
     cv::GyrationRadiusCV gyrationCV(
         CVLabel("rg"),
-        cv::GyrationRadiusSettings{.massWeighted = true},
+        cv::GyrationRadiusSettings{true, {}},
         _atoms
     );
 
@@ -162,7 +162,7 @@ TEST_F(TestCVForces, gyrationRadiusGeometrical)
 
     cv::GyrationRadiusCV gyrationCV(
         CVLabel("rg"),
-        cv::GyrationRadiusSettings{.massWeighted = false},
+        cv::GyrationRadiusSettings{false, {}},
         _atoms
     );
 
@@ -180,7 +180,7 @@ TEST_F(TestCVForces, gyrationRadiusAcrossThePeriodicBoundary)
 
     cv::GyrationRadiusCV gyrationCV(
         CVLabel("rg"),
-        cv::GyrationRadiusSettings{.massWeighted = true},
+        cv::GyrationRadiusSettings{true, {}},
         _atoms
     );
 

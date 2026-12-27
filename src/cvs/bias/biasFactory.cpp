@@ -32,12 +32,12 @@
 #include "atom.hpp"
 #include "cvs/bias/harmonicBias.hpp"
 #include "cvs/cv/angleCV.hpp"
-#include "cvs/cv/cvRegistry.hpp"
-#include "cvs/cv/cvRestrictions.hpp"
 #include "cvs/cv/differenceCV.hpp"
 #include "cvs/cv/dihedralCV.hpp"
 #include "cvs/cv/distanceCV.hpp"
 #include "cvs/cv/gyrationRadiusCV.hpp"
+#include "cvs/cvInfo/cvAliases.hpp"
+#include "cvs/cvInfo/cvRestrictions.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
 #include "simulationBox.hpp"
@@ -55,16 +55,17 @@ namespace cv
          * SimulationBox::findMoleculeByGlobalAtomIndex but names the CV.
          */
         std::vector<molsys::Atom *> resolveAtoms(
-            const CVSpec                &spec,
-            const molsys::SimulationBox &simulationBox
+            const CVSpec                       &spec,
+            const std::vector<GlobalAtomIndex> &atomIndices,
+            const molsys::SimulationBox        &simulationBox
         )
         {
             const auto &atoms = simulationBox.get_atoms();
 
             std::vector<molsys::Atom *> resolved;
-            resolved.reserve(spec.atomIndices.size());
+            resolved.reserve(atomIndices.size());
 
-            for (const auto index : spec.atomIndices)
+            for (const auto index : atomIndices)
             {
                 if (index.get() >= atoms.size())
                 {
@@ -86,17 +87,93 @@ namespace cv
         }
 
         /**
+         * @brief get the atom indices of a spec of an atomic CV
+         *
+         * @details GyrationRadiusSettings is an AtomicCVSettings as well, but
+         * a different alternative of the settings variant
+         */
+        const std::vector<GlobalAtomIndex> &_getAtomIndices(const CVSpec &spec)
+        {
+            if (const auto *atomic =
+                    std::get_if<AtomicCVSettings>(&spec.settings))
+            {
+                return atomic->atomIndices;
+            }
+
+            if (const auto *gyration =
+                    std::get_if<GyrationRadiusSettings>(&spec.settings))
+            {
+                return gyration->atomIndices;
+            }
+
+            throw exc::InternalException(
+                std::format(
+                    "CV '{}': the settings do not hold atom indices",
+                    spec.label.get()
+                )
+            );
+        }
+
+        /**
+         * @brief the CV file reader checks the number of atoms already, so a
+         * wrong number is an internal error here
+         */
+        void _checkNumberOfAtoms(
+            const CVSpec              &spec,
+            std::size_t                nAtoms,
+            const CVAtomsRestrictions &restrictions
+        )
+        {
+            switch (restrictions.nAtomsCondition)
+            {
+                case Equality::EQ:
+                    if (nAtoms != restrictions.nAtoms)
+                    {
+                        throw exc::InternalException(
+                            std::format(
+                                "CV '{}': expected {} atoms, got {}",
+                                spec.label.get(),
+                                restrictions.nAtoms,
+                                nAtoms
+                            )
+                        );
+                    }
+                    break;
+                case Equality::MIN:
+                    if (nAtoms < restrictions.nAtoms)
+                    {
+                        throw exc::InternalException(
+                            std::format(
+                                "CV '{}': expected at least {} atoms, got {}",
+                                spec.label.get(),
+                                restrictions.nAtoms,
+                                nAtoms
+                            )
+                        );
+                    }
+                    break;
+            }
+        }
+
+        /**
          * @brief construct a CV of concrete type CV from resolved atoms
          *
          * @details CV::nAtoms is the number of constructor arguments, one
          * Atom* each
          */
         template <IsSimpleCV CV>
-        std::unique_ptr<CV> makeCVOf(
-            const CVSpec                      &spec,
-            const std::vector<molsys::Atom *> &atoms
+        std::unique_ptr<CV> makeAtomicCVOf(
+            const CVSpec                &spec,
+            const molsys::SimulationBox &simulationBox
         )
         {
+            const auto &atomIndices = _getAtomIndices(spec);
+
+            const auto restrictions = getCVAtomsRestrictions(spec.type);
+            _checkNumberOfAtoms(spec, atomIndices.size(), restrictions);
+
+            const auto atoms = resolveAtoms(spec, atomIndices, simulationBox);
+
             return std::make_unique<CV>(spec.label, spec.settings, atoms);
         }
 
@@ -110,12 +187,6 @@ namespace cv
         AnyCV makeCVOfCV(const CVSpec &spec, const CVRegistry &registry)
         {
             const auto cVofCVSettings = std::get<CVofCVSettings>(spec.settings);
-
-            checkNumberOfDependentCVs<ExceptionType::InternalError>(
-                getCVRestrictions(spec.type),
-                cVofCVSettings.cvs.size(),
-                spec.label
-            );
 
             std::vector<const AnyCV *> resolvedCVs;
             resolvedCVs.reserve(cVofCVSettings.cvs.size());
@@ -189,6 +260,8 @@ namespace cv
                 case CVType::Dihedral:
                 case CVType::GyrationRadius: return false;
             }
+
+            std::unreachable();
         }
 
     }   // namespace
@@ -213,20 +286,25 @@ namespace cv
             return std::nullopt;
         }
 
-        const auto atoms = resolveAtoms(spec, simulationBox);
-
         // the only switch on CVType; no default so that -Wswitch flags a
         // new enumerator
         switch (spec.type)
         {
             case CVType::Distance:
-                return CVPtr<Distance>(makeCVOf<DistanceCV>(spec, atoms));
+                return CVPtr<Distance>(
+                    makeAtomicCVOf<DistanceCV>(spec, simulationBox)
+                );
             case CVType::Angle:
-                return CVPtr<Angle>(makeCVOf<AngleCV>(spec, atoms));
+                return CVPtr<Angle>(makeAtomicCVOf<AngleCV>(spec, simulationBox)
+                );
             case CVType::Dihedral:
-                return CVPtr<Angle>(makeCVOf<DihedralCV>(spec, atoms));
+                return CVPtr<Angle>(
+                    makeAtomicCVOf<DihedralCV>(spec, simulationBox)
+                );
             case CVType::GyrationRadius:
-                return CVPtr<Distance>(makeCVOf<GyrationRadiusCV>(spec, atoms));
+                return CVPtr<Distance>(
+                    makeAtomicCVOf<GyrationRadiusCV>(spec, simulationBox)
+                );
             case CVType::DifferenceCV: break;
         }
 

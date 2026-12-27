@@ -31,6 +31,8 @@
 #include <fstream>
 #include <iostream>
 
+#include "cvs/cvInfo/cvSpecManager.hpp"
+
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
 #else
@@ -38,7 +40,6 @@
 #endif
 
 #include "cvs/bias/biasSpec.hpp"
-#include "cvs/cv/cvSpec.hpp"
 #include "input/cvFileReader/cvFileReader.hpp"
 #include "perfAlloc.hpp"
 
@@ -102,8 +103,8 @@ int main()
         cv::CVSpecManager   cvSpecManager;
         cv::BiasSpecManager biasSpecManager;
 
-        input::cv::CVFileReader reader(fileName.string(), cvSpecManager);
-        reader.read(biasSpecManager);
+        input::cv::CVFileReader reader(fileName.string());
+        reader.read(cvSpecManager, biasSpecManager);
 
         specs += cvSpecManager.get_specs().size() +
                  biasSpecManager.get_specs().size();

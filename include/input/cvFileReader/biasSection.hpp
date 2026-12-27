@@ -55,7 +55,7 @@ namespace input::cv
         void _processSection(
             const std::vector<std::string> &lineElements,
             size_t                          lineNumber
-        ) override;
+        ) const override;
 
         void _parseHarmonicBias(
             std::unordered_map<std::string, std::string> keyValueMap,

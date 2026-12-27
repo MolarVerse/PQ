@@ -20,7 +20,7 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "cvs/cv/cvRestrictions.hpp"
+#include "cvs/cvInfo/cvRestrictions.hpp"
 
 #include <utility>
 

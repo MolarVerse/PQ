@@ -20,25 +20,27 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__CV__CV_REGISTRY_HPP
-#define CVS__CV__CV_REGISTRY_HPP
+#ifndef CVS__CV__CV_ALIASES_HPP
+#define CVS__CV__CV_ALIASES_HPP
 
 #include <unordered_map>
 
-#include "cvs/cv/collectiveVariable.hpp"
 #include "strongTypes.hpp"
 
 namespace cv
 {
+    template <typename Q>
+    class CollectiveVariable;
+
     /// owning pointer to a CV with value type Q
     template <typename Q>
     using CVPtr = std::unique_ptr<CollectiveVariable<Q>>;
 
-    /// value type of any CV (e.g., Distance, Angle)
-    using AnyCVValueType = std::variant<Distance, Angle>;
-
     /// a CV of any value type
     using AnyCV = std::variant<CVPtr<Distance>, CVPtr<Angle>>;
+
+    /// the value type of any CV
+    using AnyCVValueType = std::variant<Distance, Angle>;
 
     /**
      * @brief concept to check if a CV is a CV of CV
@@ -74,4 +76,4 @@ namespace cv
 
 }   // namespace cv
 
-#endif   // CVS__CV__CV_REGISTRY_HPP
+#endif   // CVS__CV__CV_ALIASES_HPP

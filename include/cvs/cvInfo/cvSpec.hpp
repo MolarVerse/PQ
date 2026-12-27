@@ -20,4 +20,30 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "cvs/cv/cvSettings.hpp"
+#ifndef CVS__CV_INFO__CV_SPEC_HPP
+#define CVS__CV_INFO__CV_SPEC_HPP
+
+#include <mstd/utils/members.hpp>
+
+#include "cvSettings.hpp"
+#include "enums/cv.hpp"
+#include "strongTypes.hpp"
+
+namespace cv
+{
+    /**
+     * @brief Specification for a collective variable (CV)
+     *
+     * This structure defines the properties of a CV, including its label,
+     * type, and the atoms associated with it.
+     */
+    struct CVSpec
+    {
+        CVLabel    label;
+        CVType     type;
+        CVSettings settings = std::monostate{};
+    };
+
+}   // namespace cv
+
+#endif   // CVS__CV_INFO__CV_SPEC_HPP

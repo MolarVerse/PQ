@@ -26,9 +26,11 @@
 
 #include "atom.hpp"
 #include "cvSetup.hpp"
+#include "cvs/bias/bias.hpp"
 #include "cvs/bias/biasManager.hpp"
 #include "cvs/bias/biasSpec.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
+#include "cvs/cvInfo/cvSpecManager.hpp"
 #include "engine.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
@@ -52,14 +54,16 @@ namespace
     {
         cv::CVSpecManager cvSpecManager;
         cvSpecManager.addCVSpec(
-            {.label       = CVLabel{"d1"},
-             .type        = CVType::Distance,
-             .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
+            {.label = CVLabel{"d1"},
+             .type  = CVType::Distance,
+             .settings =
+                 cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
         );
         cvSpecManager.addCVSpec(
-            {.label       = CVLabel{"d2"},
-             .type        = CVType::Distance,
-             .atomIndices = {GlobalAtomIndex{1}, GlobalAtomIndex{2}}}
+            {.label = CVLabel{"d2"},
+             .type  = CVType::Distance,
+             .settings =
+                 cv::AtomicCVSettings{{GlobalAtomIndex{1}, GlobalAtomIndex{2}}}}
         );
         return cvSpecManager;
     }
