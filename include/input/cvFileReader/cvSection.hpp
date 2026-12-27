@@ -26,6 +26,7 @@
 #include <mstd/types.hpp>
 #include <string>
 
+#include "cvFileReader/cvSectionKey.hpp"
 #include "enums/cv.hpp"
 #include "exceptionTypes.hpp"
 #include "input/common/beginEndSection.hpp"
@@ -74,6 +75,9 @@ namespace input::cv
         );
 
         static void _checkRequiredKeys(const RawCVSpec &rawCV);
+
+        [[nodiscard]]
+        static bool _isKeyAllowed(CVType type, CVSectionKey key);
     };
 }   // namespace input::cv
 

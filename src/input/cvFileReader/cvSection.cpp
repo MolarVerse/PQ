@@ -93,22 +93,6 @@ namespace input::cv
             return CVSectionKeyMeta::from_stringCaseInsensitive(normalized);
         }
 
-        /**
-         * @brief true if the CV type knows the key
-         */
-        bool isKeyAllowed(CVType type, CVSectionKey key)
-        {
-            switch (key)
-            {
-                case CVSectionKey::Atoms: return type != CVType::DifferenceCV;
-                case CVSectionKey::MassWeighted:
-                    return type == CVType::GyrationRadius;
-                case CVSectionKey::CVS: return type == CVType::DifferenceCV;
-            }
-
-            std::unreachable();
-        }
-
     }   // namespace
 
     /**
@@ -254,7 +238,7 @@ namespace input::cv
     )
     {
         const auto optKey = parseKey(key);
-        if (!optKey.has_value() || !isKeyAllowed(rawCV.type, optKey.value()))
+        if (!optKey.has_value() || !_isKeyAllowed(rawCV.type, optKey.value()))
         {
             return false;
         }
@@ -290,6 +274,22 @@ namespace input::cv
                 )
             );
         }
+    }
+
+    /**
+     * @brief true if the CV type knows the key
+     */
+    bool CVSection::_isKeyAllowed(CVType type, CVSectionKey key)
+    {
+        switch (key)
+        {
+            case CVSectionKey::Atoms: return type != CVType::DifferenceCV;
+            case CVSectionKey::MassWeighted:
+                return type == CVType::GyrationRadius;
+            case CVSectionKey::CVS: return type == CVType::DifferenceCV;
+        }
+
+        std::unreachable();
     }
 
 }   // namespace input::cv

@@ -104,10 +104,15 @@ TEST_F(TestCvOutput, writeHeaderAndLines)
         },
     };
 
-    cv::BiasManager manager{cv::makeCVs(cvSpecs, _simulationBox), cvSpecs};
+    cv::BiasManager manager{
+        cv::BiasFactory::makeCVs(cvSpecs, _simulationBox),
+        cvSpecs
+    };
     for (const auto &biasSpec : biasSpecs)
     {
-        manager.addBiasEntry(makeBias(biasSpec, manager.get_cvRegistry()));
+        manager.addBiasEntry(
+            cv::BiasFactory::makeBias(biasSpec, manager.get_cvRegistry())
+        );
     }
     manager.apply(_simulationBox, _physicalData);
 
@@ -159,7 +164,10 @@ TEST_F(TestCvOutput, writeCVsWithoutBiases)
          .settings =
              cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
     };
-    cv::BiasManager manager{cv::makeCVs(cvSpecs, _simulationBox), cvSpecs};
+    cv::BiasManager manager{
+        cv::BiasFactory::makeCVs(cvSpecs, _simulationBox),
+        cvSpecs
+    };
     manager.apply(_simulationBox, _physicalData);
 
     UnitSettings  unitSettings;
@@ -210,15 +218,20 @@ TEST_F(TestCvOutput, writeInTheEnergyUnitOfTheOutputUnits)
              cv::AtomicCVSettings{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
     };
 
-    cv::BiasManager manager{cv::makeCVs(cvSpecs, _simulationBox), cvSpecs};
-    manager.addBiasEntry(makeBias(
-        cv::HarmonicSpec<Distance>{
-            .cv     = CVLabel{"d1"},
-            .target = 2.0 * angstrom,
-            .k      = 10.0 * kcal_per_mol / (angstrom * angstrom)
-        },
-        manager.get_cvRegistry()
-    ));
+    cv::BiasManager manager{
+        cv::BiasFactory::makeCVs(cvSpecs, _simulationBox),
+        cvSpecs
+    };
+    manager.addBiasEntry(
+        cv::BiasFactory::makeBias(
+            cv::HarmonicSpec<Distance>{
+                .cv     = CVLabel{"d1"},
+                .target = 2.0 * angstrom,
+                .k      = 10.0 * kcal_per_mol / (angstrom * angstrom)
+            },
+            manager.get_cvRegistry()
+        )
+    );
     manager.apply(_simulationBox, _physicalData);
 
     auto outputUnits   = PQUnitDefaults;

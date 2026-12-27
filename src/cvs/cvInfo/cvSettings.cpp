@@ -22,6 +22,8 @@
 
 #include "cvs/cvInfo/cvSettings.hpp"
 
+#include "cvs/cvInfo/cvSpec.hpp"
+
 namespace cv
 {
     /**
@@ -69,5 +71,37 @@ namespace cv
     )
         : MassWeightedSettings(massWeighted_), AtomicCVSettings(atomIndices_)
     {
+    }
+
+    /**
+     * @brief get the atom indices of a spec of an atomic CV
+     *
+     * @details This function retrieves the atom indices from the CV settings of
+     * the given specification. It works for any CV settings that contain atom
+     * indices, such as AtomicCVSettings and GyrationRadiusSettings. If the
+     * settings do not contain atom indices, an exception is thrown.
+     */
+    const std::vector<GlobalAtomIndex> &getAtomIndices(const CVSpec &spec)
+    {
+        return std::visit(
+            [&spec](const auto &settings)
+                -> const std::vector<GlobalAtomIndex> &
+            {
+                if constexpr (requires { settings.atomIndices; })
+                {
+                    return settings.atomIndices;
+                }
+                else
+                {
+                    throw exc::InternalException(
+                        std::format(
+                            "CV '{}': the settings do not hold atom indices",
+                            spec.label.get()
+                        )
+                    );
+                }
+            },
+            spec.settings
+        );
     }
 }   // namespace cv

@@ -79,13 +79,13 @@ std::unique_ptr<cv::BiasManager> TestBiasManager::_makeManager() const
         },
     };
 
-    auto cvRegistry = cv::makeCVs(cvSpecs, _simulationBox);
+    auto cvRegistry = cv::BiasFactory::makeCVs(cvSpecs, _simulationBox);
     auto manager =
         std::make_unique<cv::BiasManager>(std::move(cvRegistry), cvSpecs);
     for (const auto &biasSpec : biasSpecs)
     {
         manager->addBiasEntry(
-            cv::makeBias(biasSpec, manager->get_cvRegistry())
+            cv::BiasFactory::makeBias(biasSpec, manager->get_cvRegistry())
         );
     }
     return manager;
@@ -216,11 +216,11 @@ TEST_F(TestBiasManager, virialUsesTheMinimumImage)
              cv::AtomicCVSettings{{GlobalAtomIndex{3}, GlobalAtomIndex{4}}}},
     };
     auto manager = std::make_unique<cv::BiasManager>(
-        cv::makeCVs(cvSpecs, _simulationBox),
+        cv::BiasFactory::makeCVs(cvSpecs, _simulationBox),
         cvSpecs
     );
     manager->addBiasEntry(
-        cv::makeBias(
+        cv::BiasFactory::makeBias(
             cv::HarmonicSpec<Distance>{
                 .cv     = CVLabel{"wrapped"},
                 .target = 2.0 * angstrom,
@@ -253,7 +253,7 @@ TEST_F(TestBiasManager, twoBiasesOnTheSameCV)
 {
     auto manager = _makeManager();
     manager->addBiasEntry(
-        cv::makeBias(
+        cv::BiasFactory::makeBias(
             cv::HarmonicSpec<Distance>{
                 .cv     = CVLabel{"d1"},
                 .target = 4.0 * angstrom,

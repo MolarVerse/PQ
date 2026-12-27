@@ -99,13 +99,16 @@ namespace benchSetup
         }
 
         biasManager = std::make_unique<cv::BiasManager>(
-            cv::makeCVs(cvSpecs, simulationBox),
+            cv::BiasFactory::makeCVs(cvSpecs, simulationBox),
             cvSpecs
         );
         for (const auto &biasSpec : biasSpecs)
         {
             biasManager->addBiasEntry(
-                cv::makeBias(biasSpec, biasManager->get_cvRegistry())
+                cv::BiasFactory::makeBias(
+                    biasSpec,
+                    biasManager->get_cvRegistry()
+                )
             );
         }
     }

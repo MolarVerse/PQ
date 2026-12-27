@@ -241,7 +241,7 @@ void TestCVCacheInBiasManager::SetUp()
 
     _manager = std::make_unique<cv::BiasManager>(std::move(registry), cvSpecs);
     _manager->addBiasEntry(
-        cv::makeBias(
+        cv::BiasFactory::makeBias(
             cv::HarmonicSpec<Distance>{
                 .cv     = CVLabel{"counting"},
                 .target = 2.0 * angstrom,

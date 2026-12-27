@@ -30,6 +30,7 @@
 
 namespace cv
 {
+    struct CVSpec;
 
     /**
      * @brief Settings for mass-weighted CVs
@@ -92,6 +93,9 @@ namespace cv
         AtomicCVSettings,
         GyrationRadiusSettings,
         CVofCVSettings>;
+
+    [[nodiscard]]
+    const std::vector<GlobalAtomIndex> &getAtomIndices(const CVSpec &spec);
 
 }   // namespace cv
 

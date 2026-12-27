@@ -71,14 +71,17 @@ namespace setup
         const auto& cvSpecs = cvSpecManager.get_specs();
 
         auto biasManager = std::make_unique<cv::BiasManager>(
-            cv::makeCVs(cvSpecs, engine.get_simulationBox()),
+            cv::BiasFactory::makeCVs(cvSpecs, engine.get_simulationBox()),
             cvSpecs
         );
 
         for (const auto& biasSpec : biasSpecManager.get_specs())
         {
             biasManager->addBiasEntry(
-                cv::makeBias(biasSpec, biasManager->get_cvRegistry())
+                cv::BiasFactory::makeBias(
+                    biasSpec,
+                    biasManager->get_cvRegistry()
+                )
             );
         }
 

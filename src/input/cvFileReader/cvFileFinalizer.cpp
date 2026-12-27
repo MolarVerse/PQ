@@ -39,11 +39,6 @@ namespace input::cv
 
     namespace
     {
-        // ranges of the targets in degrees
-        constexpr double MAX_ANGLE_TARGET    = 180.0;
-        constexpr double MIN_DIHEDRAL_TARGET = -180.0;
-        constexpr double MAX_DIHEDRAL_TARGET = 360.0;
-
         /**
          * @brief Constructs the CVSettings object for the given raw CV
          * specification.
@@ -297,8 +292,8 @@ namespace input::cv
             {
                 if (cvValueInfo.isPeriodic)
                 {
-                    if (bias.target < MIN_DIHEDRAL_TARGET ||
-                        bias.target > MAX_DIHEDRAL_TARGET)
+                    if (bias.target < _minDihedralTarget ||
+                        bias.target > _maxDihedralTarget)
                     {
                         throw exc::CVFileException(
                             std::format(
@@ -306,8 +301,8 @@ namespace input::cv
                                 "angle has to be between {} and {} degrees, "
                                 "got {}",
                                 bias.lineNumber,
-                                MIN_DIHEDRAL_TARGET,
-                                MAX_DIHEDRAL_TARGET,
+                                _minDihedralTarget,
+                                _maxDihedralTarget,
                                 bias.target
                             )
                         );
@@ -317,8 +312,8 @@ namespace input::cv
                 {
                     const auto angleLimits =
                         cvValueInfo.isSigned
-                            ? std::pair{-MAX_ANGLE_TARGET, MAX_ANGLE_TARGET}
-                            : std::pair{0.0, MAX_ANGLE_TARGET};
+                            ? std::pair{-_maxAngleTarget, _maxAngleTarget}
+                            : std::pair{0.0, _maxAngleTarget};
 
                     if (bias.target < angleLimits.first ||
                         bias.target > angleLimits.second)

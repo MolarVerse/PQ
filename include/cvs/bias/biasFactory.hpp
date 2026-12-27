@@ -37,30 +37,77 @@ namespace molsys
     class SimulationBox;   // forward declaration
 }   // namespace molsys
 
+class TestBiasFactory;
+
 namespace cv
 {
-    [[nodiscard]]
-    std::optional<AnyCV> makeCV(
-        const CVSpec                &spec,
-        const molsys::SimulationBox &simulationBox,
-        std::vector<CVSpec>         &pendingSpecs
-    );
 
-    void addPendingCVs(std::vector<CVSpec> pendingSpecs, CVRegistry &cvs);
+    /**
+     * @brief Factory class for creating Bias objects and managing CV
+     * construction
+     *
+     * @details All methods are static and intended to be used without
+     * instantiating the class. The factory handles the creation of Bias objects
+     * based on BiasSpec and manages the construction of CVs, including
+     * resolving dependencies and handling pending CVs.
+     */
+    class BiasFactory
+    {
+       public:
+        [[nodiscard]]
+        static std::unique_ptr<Bias> makeBias(
+            const BiasSpec   &spec,
+            const CVRegistry &cvs
+        );
 
-    [[nodiscard]]
-    CVRegistry makeCVs(
-        std::span<const CVSpec>      specs,
-        const molsys::SimulationBox &simulationBox
-    );
+        [[nodiscard]]
+        static CVRegistry makeCVs(
+            std::span<const CVSpec>      specs,
+            const molsys::SimulationBox &simulationBox
+        );
 
-    [[nodiscard]]
-    AnyCV makePendingCV(const CVSpec &spec, CVRegistry &cvRegistry);
+       private:
+        [[nodiscard]]
+        static std::optional<AnyCV> _makeCV(
+            const CVSpec                &spec,
+            const molsys::SimulationBox &simulationBox,
+            std::vector<CVSpec>         &pendingSpecs
+        );
 
-    [[nodiscard]] std::unique_ptr<Bias> makeBias(
-        const BiasSpec   &spec,
-        const CVRegistry &cvs
-    );
+        static void _addPendingCVs(
+            std::vector<CVSpec> pendingSpecs,
+            CVRegistry         &cvs
+        );
+
+        [[nodiscard]]
+        static AnyCV _makePendingCV(const CVSpec &spec, CVRegistry &cvRegistry);
+
+        [[nodiscard]]
+        static std::vector<molsys::Atom *> _resolveAtoms(
+            const CVSpec                       &spec,
+            const std::vector<GlobalAtomIndex> &atomIndices,
+            const molsys::SimulationBox        &simulationBox
+        );
+
+        template <IsSimpleCV CV>
+        [[nodiscard]]
+        static std::unique_ptr<CV> _makeAtomicCVOf(
+            const CVSpec                &spec,
+            const molsys::SimulationBox &simulationBox
+        );
+
+        [[nodiscard]]
+        static bool _canBePendingCV(const CVSpec &spec);
+
+        template <template <typename> class CVTemplate>
+        [[nodiscard]]
+        static AnyCV _makeCVOfCV(
+            const CVSpec     &spec,
+            const CVRegistry &registry
+        );
+
+        friend class ::TestBiasFactory;
+    };
 
 }   // namespace cv
 

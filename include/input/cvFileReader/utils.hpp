@@ -36,11 +36,6 @@
 namespace input::cv
 {
 
-// NOLINTNEXTLINE(cppcoreguidelines-macro-usage)
-#define CV_SECTION_KEYS(X) X(Atoms) X(MassWeighted) X(CVS)
-
-    MSTD_ENUM(CVSectionKey, std::uint8_t, CV_SECTION_KEYS);
-
     /**
      * @brief Raw specification for a collective variable (CV)
      *

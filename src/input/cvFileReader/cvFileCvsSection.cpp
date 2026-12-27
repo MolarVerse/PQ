@@ -22,6 +22,7 @@
 
 #include "input/cvFileReader/cvFileCvsSection.hpp"
 
+#include <algorithm>
 #include <unordered_map>
 
 #include "cvs/cvInfo/cvValueInfo.hpp"
@@ -366,6 +367,7 @@ namespace input::cv
         const RawCVSpecManager     &registry
     )
     {
+        std::vector<CVLabel> visitedCVs;
         for (const auto &cvName : dependentCVNames)
         {
             if (!registry.contains(cvName))
@@ -381,6 +383,20 @@ namespace input::cv
                     )
                 );
             }
+            if (std::ranges::find(visitedCVs, cvName) != visitedCVs.end())
+            {
+                throw exc::CVFileException(
+                    std::format(
+                        "Line {}: dependent CV {} for CV {} of type {} is "
+                        "specified multiple times",
+                        rawCV.lineNumber,
+                        cvName.get(),
+                        rawCV.label.get(),
+                        CVTypeMeta::toString(rawCV.type)
+                    )
+                );
+            }
+            visitedCVs.push_back(cvName);
         }
     }
 

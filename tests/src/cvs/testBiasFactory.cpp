@@ -74,29 +74,29 @@ namespace
     }
 }   // namespace
 
-namespace
-{
-    /**
-     * @brief create a CV that cannot be pending, the CV is never empty
-     */
-    cv::AnyCV makeAnyCV(
-        const cv::CVSpec            &spec,
-        const molsys::SimulationBox &simulationBox
-    )
-    {
-        std::vector<cv::CVSpec> pendingSpecs;
-        return cv::makeCV(spec, simulationBox, pendingSpecs).value();
-    }
-}   // namespace
 class TestBiasFactory : public TestCV
 {
    protected:
     void SetUp() override;
 
+    [[nodiscard]]
     static cv::CVSpec _spec(
         const std::string                  &label,
         CVType                              cvType,
         const std::vector<GlobalAtomIndex> &indices
+    );
+
+    [[nodiscard]]
+    static std::optional<cv::AnyCV> _makeCV(
+        const cv::CVSpec            &spec,
+        const molsys::SimulationBox &simulationBox,
+        std::vector<cv::CVSpec>     &pendingSpecs
+    );
+
+    [[nodiscard]]
+    static cv::AnyCV _makeAnyCV(
+        const cv::CVSpec            &spec,
+        const molsys::SimulationBox &simulationBox
     );
 };
 
@@ -122,6 +122,24 @@ cv::CVSpec TestBiasFactory::_spec(
         .type     = cvType,
         .settings = cv::AtomicCVSettings{indices}
     };
+}
+
+std::optional<cv::AnyCV> TestBiasFactory::_makeCV(
+    const cv::CVSpec            &spec,
+    const molsys::SimulationBox &simulationBox,
+    std::vector<cv::CVSpec>     &pendingSpecs
+)
+{
+    return cv::BiasFactory::_makeCV(spec, simulationBox, pendingSpecs);
+}
+
+cv::AnyCV TestBiasFactory::_makeAnyCV(
+    const cv::CVSpec            &spec,
+    const molsys::SimulationBox &simulationBox
+)
+{
+    std::vector<cv::CVSpec> pendingSpecs;
+    return _makeCV(spec, simulationBox, pendingSpecs).value();
 }
 
 /**
@@ -152,10 +170,9 @@ TEST_F(TestBiasFactory, makeCVOfAGyrationRadius)
     geometricalSpec.settings = cv::GyrationRadiusSettings{false, indices};
 
     std::vector<cv::CVSpec> pendingSpecs;
-    const auto              weightedCV =
-        cv::makeCV(weightedSpec, _simulationBox, pendingSpecs);
+    const auto weightedCV = _makeCV(weightedSpec, _simulationBox, pendingSpecs);
     const auto geometricalCV =
-        cv::makeCV(geometricalSpec, _simulationBox, pendingSpecs);
+        _makeCV(geometricalSpec, _simulationBox, pendingSpecs);
 
     ASSERT_TRUE(
         std::holds_alternative<cv::CVPtr<Distance>>(weightedCV.value())
@@ -234,7 +251,7 @@ TEST_F(TestBiasFactory, makeCVOfAGyrationRadius)
  */
 TEST_F(TestBiasFactory, makeCVOfADistance)
 {
-    const auto anyCV = makeAnyCV(
+    const auto anyCV = _makeAnyCV(
         _spec(
             "bond",
             CVType::Distance,
@@ -269,7 +286,7 @@ TEST_F(TestBiasFactory, makeCVOfADistance)
  */
 TEST_F(TestBiasFactory, makeCVOfAnAngle)
 {
-    const auto anyCV = makeAnyCV(
+    const auto anyCV = _makeAnyCV(
         _spec(
             "bend",
             CVType::Angle,
@@ -296,7 +313,7 @@ TEST_F(TestBiasFactory, makeCVOfAnAngle)
  */
 TEST_F(TestBiasFactory, makeCVOfADihedral)
 {
-    const auto anyCV = makeAnyCV(
+    const auto anyCV = _makeAnyCV(
         _spec(
             "torsion",
             CVType::Dihedral,
@@ -326,7 +343,7 @@ TEST_F(TestBiasFactory, makeCVOfADihedral)
 TEST_F(TestBiasFactory, makeCVAtTheEndsOfTheAtomRange)
 {
     EXPECT_NO_THROW(
-        static_cast<void>(makeAnyCV(
+        static_cast<void>(_makeAnyCV(
             _spec(
                 "first",
                 CVType::Distance,
@@ -336,7 +353,7 @@ TEST_F(TestBiasFactory, makeCVAtTheEndsOfTheAtomRange)
         ))
     );
     EXPECT_NO_THROW(
-        static_cast<void>(makeAnyCV(
+        static_cast<void>(_makeAnyCV(
             _spec(
                 "last",
                 CVType::Distance,
@@ -353,7 +370,7 @@ TEST_F(TestBiasFactory, makeCVAtTheEndsOfTheAtomRange)
 TEST_F(TestBiasFactory, makeCVWithAnIndexOutOfRange)
 {
     EXPECT_THROW_MSG(
-        static_cast<void>(makeAnyCV(
+        static_cast<void>(_makeAnyCV(
             _spec(
                 "bond",
                 CVType::Distance,
@@ -365,7 +382,7 @@ TEST_F(TestBiasFactory, makeCVWithAnIndexOutOfRange)
         "CV 'bond': atom 5 does not exist - the system has 4 atoms"
     );
     EXPECT_THROW_MSG(
-        static_cast<void>(makeAnyCV(
+        static_cast<void>(_makeAnyCV(
             _spec(
                 "bond",
                 CVType::Distance,
@@ -386,7 +403,7 @@ TEST_F(TestBiasFactory, makeCVInAnEmptyBox)
     molsys::SimulationBox emptyBox;
 
     EXPECT_THROW_MSG(
-        static_cast<void>(makeAnyCV(
+        static_cast<void>(_makeAnyCV(
             _spec(
                 "bond",
                 CVType::Distance,
@@ -415,7 +432,7 @@ TEST_F(TestBiasFactory, makeCVWithAWrongNumberOfAtoms)
         const auto spec = _spec(label, type, indices);
 
         expectInternalException(
-            [&]() { static_cast<void>(makeAnyCV(spec, _simulationBox)); },
+            [&]() { static_cast<void>(_makeAnyCV(spec, _simulationBox)); },
             message
         );
     };
@@ -484,7 +501,7 @@ TEST_F(TestBiasFactory, makeCVs)
         ),
     };
 
-    const auto registry = cv::makeCVs(specs, _simulationBox);
+    const auto registry = cv::BiasFactory::makeCVs(specs, _simulationBox);
 
     ASSERT_EQ(registry.size(), 3);
     ASSERT_TRUE(registry.contains(CVLabel("bond")));
@@ -510,7 +527,7 @@ TEST_F(TestBiasFactory, makeCVsOfNothing)
 {
     const std::vector<cv::CVSpec> specs;
 
-    EXPECT_TRUE(cv::makeCVs(specs, _simulationBox).empty());
+    EXPECT_TRUE(cv::BiasFactory::makeCVs(specs, _simulationBox).empty());
 }
 
 /**
@@ -532,7 +549,7 @@ TEST_F(TestBiasFactory, makeCVsWithADuplicateLabel)
     };
 
     EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeCVs(specs, _simulationBox)),
+        static_cast<void>(cv::BiasFactory::makeCVs(specs, _simulationBox)),
         exc::UserInputException,
         "CV label 'bond' is defined more than once"
     );
@@ -557,7 +574,7 @@ TEST_F(TestBiasFactory, makeCVsWithAnInvalidSpec)
     };
 
     EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeCVs(specs, _simulationBox)),
+        static_cast<void>(cv::BiasFactory::makeCVs(specs, _simulationBox)),
         exc::UserInputException,
         "CV 'bend': atom 10 does not exist - the system has 4 atoms"
     );
@@ -575,9 +592,9 @@ TEST_F(TestBiasFactory, makeBiasOnADistance)
             {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
         ),
     };
-    const auto registry = cv::makeCVs(specs, _simulationBox);
+    const auto registry = cv::BiasFactory::makeCVs(specs, _simulationBox);
 
-    const auto bias = cv::makeBias(
+    const auto bias = cv::BiasFactory::makeBias(
         cv::HarmonicSpec<Distance>{
             .cv     = CVLabel("bond"),
             .target = 1.0 * angstrom,
@@ -618,9 +635,9 @@ TEST_F(TestBiasFactory, makeBiasOnAnAngleAndOnADihedral)
              GlobalAtomIndex{3}}
         ),
     };
-    const auto registry = cv::makeCVs(specs, _simulationBox);
+    const auto registry = cv::BiasFactory::makeCVs(specs, _simulationBox);
 
-    const auto angleBias = cv::makeBias(
+    const auto angleBias = cv::BiasFactory::makeBias(
         cv::HarmonicSpec<Angle>{
             .cv     = CVLabel("bend"),
             .target = 90.0 * deg,
@@ -628,7 +645,7 @@ TEST_F(TestBiasFactory, makeBiasOnAnAngleAndOnADihedral)
         },
         registry
     );
-    const auto dihedralBias = cv::makeBias(
+    const auto dihedralBias = cv::BiasFactory::makeBias(
         cv::HarmonicSpec<Angle>{
             .cv     = CVLabel("torsion"),
             .target = 0.0 * deg,
@@ -676,10 +693,10 @@ TEST_F(TestBiasFactory, makeBiasOnAnUnknownCV)
             {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
         ),
     };
-    const auto registry = cv::makeCVs(specs, _simulationBox);
+    const auto registry = cv::BiasFactory::makeCVs(specs, _simulationBox);
 
     EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeBias(
+        static_cast<void>(cv::BiasFactory::makeBias(
             cv::HarmonicSpec<Distance>{
                 .cv     = CVLabel("missing"),
                 .target = 1.0 * angstrom,
@@ -691,7 +708,7 @@ TEST_F(TestBiasFactory, makeBiasOnAnUnknownCV)
         "harmonic bias: unknown CV label 'missing'"
     );
     EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeBias(
+        static_cast<void>(cv::BiasFactory::makeBias(
             cv::HarmonicSpec<Angle>{
                 .cv     = CVLabel("missing"),
                 .target = 1.0 * deg,
@@ -722,12 +739,12 @@ TEST_F(TestBiasFactory, makeBiasOnACVOfAnotherValueType)
             {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}
         ),
     };
-    const auto registry = cv::makeCVs(specs, _simulationBox);
+    const auto registry = cv::BiasFactory::makeCVs(specs, _simulationBox);
 
     expectInternalException(
         [&]()
         {
-            static_cast<void>(cv::makeBias(
+            static_cast<void>(cv::BiasFactory::makeBias(
                 cv::HarmonicSpec<Distance>{
                     .cv     = CVLabel("bend"),
                     .target = 1.0 * angstrom,
@@ -742,7 +759,7 @@ TEST_F(TestBiasFactory, makeBiasOnACVOfAnotherValueType)
     expectInternalException(
         [&]()
         {
-            static_cast<void>(cv::makeBias(
+            static_cast<void>(cv::BiasFactory::makeBias(
                 cv::HarmonicSpec<Angle>{
                     .cv     = CVLabel("bond"),
                     .target = 1.0 * deg,
