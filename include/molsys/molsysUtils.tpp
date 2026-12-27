@@ -221,18 +221,20 @@ namespace molsys
 
             for (const auto &atom : atoms)
             {
-                Mass  mass;
-                Pos3D displacement;
-                if constexpr (isAtomPointerRange<Range>)
+                const Atom &atomRef = [&atom]() -> const Atom &
                 {
-                    mass         = atom->get_mass();
-                    displacement = atom->get_position();
-                }
-                else
-                {
-                    mass         = atom.get_mass();
-                    displacement = atom.get_position();
-                }
+                    if constexpr (isAtomPointerRange<Range>)
+                    {
+                        return *atom;
+                    }
+                    else
+                    {
+                        return atom;
+                    }
+                }();
+
+                const auto mass         = atomRef.get_mass();
+                auto       displacement = atomRef.get_position();
                 if constexpr (UsePBC)
                 {
                     displacement = displacement - referencePoint;
