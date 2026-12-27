@@ -46,10 +46,7 @@ namespace cv
         std::vector<CVSpec>         &pendingSpecs
     );
 
-    void addPendingCVs(
-        const std::vector<CVSpec> &pendingSpecs,
-        CVRegistry                &cvs
-    );
+    void addPendingCVs(std::vector<CVSpec> pendingSpecs, CVRegistry &cvs);
 
     [[nodiscard]]
     CVRegistry makeCVs(

@@ -408,21 +408,38 @@ namespace cv
      * creation
      * @param cvs The registry to which the pending CVs will be added
      */
-    void addPendingCVs(const std::vector<CVSpec> &pendingSpecs, CVRegistry &cvs)
+    void addPendingCVs(std::vector<CVSpec> pendingSpecs, CVRegistry &cvs)
     {
-        for (const auto &spec : pendingSpecs)
+        while (!pendingSpecs.empty())
         {
-            auto cv = makePendingCV(spec, cvs);
+            const auto before = pendingSpecs.size();
+            std::erase_if(
+                pendingSpecs,
+                [&](const CVSpec &spec)
+                {
+                    const auto &deps =
+                        std::get<CVofCVSettings>(spec.settings).cvs;
 
-            const auto inserted = cvs.emplace(spec.label, std::move(cv));
+                    if (!std::ranges::all_of(
+                            deps,
+                            [&](const CVLabel &dep)
+                            { return cvs.contains(dep); }
+                        ))
+                    {
+                        return false;   // an input is not built yet
+                    }
 
-            if (!inserted.second)
+                    cvs.emplace(
+                        spec.label,
+                        makePendingCV(spec, cvs)
+                    );   // keep your duplicate-label check here
+                    return true;
+                }
+            );
+            if (pendingSpecs.size() == before)
             {
-                throw exc::UserInputException(
-                    std::format(
-                        "CV label '{}' is defined more than once",
-                        spec.label.get()
-                    )
+                throw exc::InternalException(
+                    "CV dependencies cannot be resolved (cycle?)"
                 );
             }
         }

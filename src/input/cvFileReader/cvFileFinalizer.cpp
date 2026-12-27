@@ -1,3 +1,25 @@
+/*****************************************************************************
+<GPL_HEADER>
+
+    PQ
+    Copyright (C) 2023-now  Jakob Gamper
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+<GPL_HEADER>
+******************************************************************************/
+
 #include "input/cvFileReader/cvFileFinalizer.hpp"
 
 #include "cvs/bias/biasSpec.hpp"
@@ -127,6 +149,16 @@ namespace input::cv
 
         for (auto &rawCVSpec : rawCVSpecs)
         {
+            CVFileAtomsSection::checkAtoms(rawCVSpec);
+            CVFileMassWeightedSection::checkMassWeighting(rawCVSpec);
+            CVFileCvsSection::checkDependentCVs(rawCVSpec, registry);
+        }
+
+        const auto valueTypes =
+            CVFileCvsSection::resolveValueTypes(registry);   // whole-file check
+
+        for (const auto &rawCVSpec : rawCVSpecs)
+        {
             if (cvSpecManager.getCVSpec(rawCVSpec.label).has_value())
             {
                 throw exc::CVFileException(
@@ -139,16 +171,6 @@ namespace input::cv
                 );
             }
 
-            CVFileAtomsSection::checkAtoms(rawCVSpec);
-            CVFileMassWeightedSection::checkMassWeighting(rawCVSpec);
-            CVFileCvsSection::checkDependentCVs(rawCVSpec, registry);
-        }
-
-        const auto valueTypes =
-            CVFileCvsSection::resolveValueTypes(registry);   // whole-file check
-
-        for (const auto &rawCVSpec : rawCVSpecs)
-        {
             cvSpecManager.addCVSpec(
                 ::cv::CVSpec{
                     .label    = rawCVSpec.label,
@@ -210,32 +232,11 @@ namespace input::cv
                         {
                             _checkTarget(arg, valueInfo.value());
 
-                            switch (valueInfo->valueType)
-                            {
-                                case CVValueType::Distance:
-                                {
-                                    biasSpecManager.add(
-                                        ::cv::HarmonicSpec<Distance>{
-                                            arg.cv,
-                                            arg.target * angstrom,
-                                            arg.k * kcal_per_mol /
-                                                (angstrom * angstrom)
-                                        }
-                                    );
-                                    break;
-                                }
-                                case CVValueType::Angle:
-                                {
-                                    biasSpecManager.add(
-                                        ::cv::HarmonicSpec<Angle>{
-                                            arg.cv,
-                                            arg.target * deg,
-                                            arg.k * kcal_per_mol / (rad * rad)
-                                        }
-                                    );
-                                    break;
-                                }
-                            }
+                            _addHarmonic(
+                                biasSpecManager,
+                                arg,
+                                valueInfo->valueType
+                            );
                         }
                         else
                         {
@@ -274,7 +275,7 @@ namespace input::cv
         {
             case CVValueType::Distance:
             {
-                if (bias.target < 0.0)
+                if (!cvValueInfo.isSigned && bias.target < 0.0)
                 {
                     throw exc::CVFileException(
                         std::format(
@@ -309,15 +310,22 @@ namespace input::cv
                 }
                 else
                 {
-                    if (bias.target < 0.0 || bias.target > MAX_ANGLE_TARGET)
+                    const auto angleLimits =
+                        cvValueInfo.isSigned
+                            ? std::pair{-MAX_ANGLE_TARGET, MAX_ANGLE_TARGET}
+                            : std::pair{0.0, MAX_ANGLE_TARGET};
+
+                    if (bias.target < angleLimits.first ||
+                        bias.target > angleLimits.second)
                     {
                         throw exc::CVFileException(
                             std::format(
                                 "Line {}: the target of a bias on a "
-                                "non-periodic angle has to be between 0 and {} "
-                                "degrees, got {}",
+                                "non-periodic angle has to be between {} and "
+                                "{} degrees, got {}",
                                 bias.lineNumber,
-                                MAX_ANGLE_TARGET,
+                                angleLimits.first,
+                                angleLimits.second,
                                 bias.target
                             )
                         );
@@ -343,13 +351,12 @@ namespace input::cv
     void CVFileFinalizer::_addHarmonic(
         ::cv::BiasSpecManager &biasSpecManager,
         const RawHarmonicSpec &rawBiasSpec,
-        CVType                 cvType
+        CVValueType            cvType
     )
     {
         switch (cvType)
         {
-            case CVType::Distance:
-            case CVType::GyrationRadius:
+            case CVValueType::Distance:
             {
                 biasSpecManager.add(
                     ::cv::HarmonicSpec<Distance>{
@@ -361,8 +368,7 @@ namespace input::cv
                 );
                 break;
             }
-            case CVType::Angle:
-            case CVType::Dihedral:
+            case CVValueType::Angle:
             {
                 biasSpecManager.add(
                     ::cv::HarmonicSpec<Angle>{
@@ -373,7 +379,6 @@ namespace input::cv
                 );
                 break;
             }
-            case CVType::DifferenceCV: break;
         }
     }
 

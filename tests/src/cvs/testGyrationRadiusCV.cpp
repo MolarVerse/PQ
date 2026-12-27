@@ -87,11 +87,7 @@ cv::GyrationRadiusCV TestGyrationRadiusCV::_makeCV(
     bool                               massWeighted
 )
 {
-    return cv::GyrationRadiusCV(
-        CVLabel("rg"),
-        cv::GyrationRadiusSettings{massWeighted, {}},
-        atoms
-    );
+    return {CVLabel("rg"), cv::GyrationRadiusSettings{massWeighted, {}}, atoms};
 }
 
 void TestGyrationRadiusCV::_translate(molsys::Atom *atom, double direction)
