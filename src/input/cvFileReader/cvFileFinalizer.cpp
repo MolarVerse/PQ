@@ -97,59 +97,6 @@ namespace input::cv
     }   // namespace
 
     /**
-     * @brief Finds the value info of the CV a bias acts on.
-     *
-     * @details The CV is either defined in the file that is read or was
-     * defined by an earlier read, which is only known by the CV spec manager.
-     *
-     * @return std::nullopt if no CV with the label exists
-     */
-    // NOLINTNEXTLINE(misc-no-recursion)
-    std::optional<::cv::CVValueInfo> CVFileFinalizer::_findValueInfo(
-        const CVLabel                                        &label,
-        const RawCVSpecManager                               &registry,
-        const std::unordered_map<CVLabel, ::cv::CVValueInfo> &valueTypes,
-        const ::cv::CVSpecManager                            &cvSpecManager
-    )
-    {
-        if (registry.find(label) != nullptr)
-        {
-            return valueTypes.at(label);
-        }
-
-        const auto spec = cvSpecManager.getCVSpec(label);
-        if (!spec.has_value())
-        {
-            return std::nullopt;
-        }
-
-        if (const auto valueInfo = ::cv::CVValueInfo::create(spec->type))
-        {
-            return valueInfo;
-        }
-
-        // a CV of CVs has the value type of its dependent CVs
-        const auto *dependencies =
-            std::get_if<::cv::CVofCVDependency>(&spec->dependencies);
-        if (dependencies == nullptr || dependencies->cvs.empty())
-        {
-            return std::nullopt;
-        }
-
-        auto info = _findValueInfo(
-            dependencies->cvs.front(),
-            registry,
-            valueTypes,
-            cvSpecManager
-        );
-
-        if (info.has_value())
-            info->isSigned = true;
-
-        return info;
-    }
-
-    /**
      * @brief Finalizes the CV and bias specifications.
      *
      * This function processes the raw CV and bias specifications, performs
@@ -206,13 +153,7 @@ namespace input::cv
             );
         }
 
-        _finalizeBiases(
-            registry,
-            biasRegistry,
-            valueTypes,
-            cvSpecManager,
-            biasSpecManager
-        );
+        _finalizeBiases(biasRegistry, valueTypes, biasSpecManager);
     }
 
     /**
@@ -231,10 +172,8 @@ namespace input::cv
      * specifications.
      */
     void CVFileFinalizer::_finalizeBiases(
-        const RawCVSpecManager                               &registry,
         const RawBiasSpecManager                             &biasRegistry,
         const std::unordered_map<CVLabel, ::cv::CVValueInfo> &valueTypes,
-        const ::cv::CVSpecManager                            &cvSpecManager,
         ::cv::BiasSpecManager                                &biasSpecManager
     )
     {
@@ -248,20 +187,15 @@ namespace input::cv
                     using T = std::decay_t<decltype(arg)>;
                     if constexpr (std::is_same_v<T, RawHarmonicSpec>)
                     {
-                        const auto valueInfo = _findValueInfo(
-                            arg.cv,
-                            registry,
-                            valueTypes,
-                            cvSpecManager
-                        );
-                        if (valueInfo.has_value())
+                        if (valueTypes.contains(arg.cv))
                         {
-                            _checkTarget(arg, valueInfo.value());
+                            const auto &valueInfo = valueTypes.at(arg.cv);
+                            _checkTarget(arg, valueInfo);
 
                             _addHarmonic(
                                 biasSpecManager,
                                 arg,
-                                valueInfo->valueType
+                                valueInfo.valueType
                             );
                         }
                         else

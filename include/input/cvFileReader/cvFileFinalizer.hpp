@@ -65,18 +65,9 @@ namespace input::cv
 
        private:
         static void _finalizeBiases(
-            const RawCVSpecManager                               &registry,
             const RawBiasSpecManager                             &biasRegistry,
             const std::unordered_map<CVLabel, ::cv::CVValueInfo> &valueTypes,
-            const ::cv::CVSpecManager                            &cvSpecManager,
             ::cv::BiasSpecManager &biasSpecManager
-        );
-
-        static std::optional<::cv::CVValueInfo> _findValueInfo(
-            const CVLabel                                        &label,
-            const RawCVSpecManager                               &registry,
-            const std::unordered_map<CVLabel, ::cv::CVValueInfo> &valueTypes,
-            const ::cv::CVSpecManager                            &cvSpecManager
         );
 
         static void _checkTarget(

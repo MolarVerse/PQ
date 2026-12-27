@@ -233,8 +233,11 @@ namespace input::cv
         if (const auto valueType = ::cv::CVValueInfo::create(rawCV.type))
             return *valueType;
 
-        auto cvValueInfo     = done.at(inputs.front());
+        auto cvValueInfo = done.at(inputs.front());
+        // Mark the CV as signed because it is derived from other CVs, which
+        // implies it can take both positive and negative values.
         cvValueInfo.isSigned = true;
+
         for (const auto &input : inputs)
         {
             if (done.at(input).valueType != cvValueInfo.valueType)
