@@ -28,6 +28,7 @@
 #include <string>
 #include <vector>
 
+#include "cvs/cv/cvSettings.hpp"
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 
@@ -71,11 +72,13 @@ namespace cv
        private:
         std::vector<molsys::Atom *> _atoms;
         CVLabel                     _label;
+        CVSettings                  _settings;
 
        public:
         explicit CollectiveVariable(
             std::vector<molsys::Atom *> atoms,
-            CVLabel                     label
+            CVLabel                     label,
+            const CVSettings           &settings
         );
         virtual ~CollectiveVariable() = default;
 
@@ -126,8 +129,13 @@ namespace cv
          */
         [[nodiscard]] virtual std::string describe() const = 0;
 
+        virtual void clearCache();
+
         CONST_GETTER(_atoms);
         CONST_GETTER(_label);
+
+       protected:
+        INTERNAL_CONST_GETTER(_settings);
     };
 
 }   // namespace cv

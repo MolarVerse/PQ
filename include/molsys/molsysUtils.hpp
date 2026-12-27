@@ -28,6 +28,18 @@
 #include "units/quantity.hpp"
 #include "units/unit_types.hpp"
 
+/**
+ * @brief Enumeration for the type of center calculation
+ *
+ * @details This enum defines the types of center calculations that can be
+ * performed, either geometrical center or center of mass.
+ */
+enum class CenterType : std::uint8_t
+{
+    GeometricalCenter,
+    CenterOfMass
+};
+
 namespace molsys
 {
     class Atom;   // forward declaration
@@ -36,12 +48,6 @@ namespace molsys
     template <typename Range>
     concept AtomRange = std::ranges::range<Range> &&
                         std::same_as<std::ranges::range_value_t<Range>, Atom>;
-
-    enum class CenterType : std::uint8_t
-    {
-        GeometricalCenter,
-        CenterOfMass
-    };
 
     /**
      * @brief Result structure for center calculation

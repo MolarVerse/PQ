@@ -146,6 +146,7 @@ namespace input::cv
                             switch (cvSpec.type)
                             {
                                 case CVType::Distance:
+                                case CVType::GyrationRadius:
                                 {
                                     biasSpecManager.add(
                                         ::cv::HarmonicSpec<Distance>{
@@ -204,6 +205,7 @@ namespace input::cv
         switch (type)
         {
             case CVType::Distance:
+            case CVType::GyrationRadius:
             {
                 if (bias.target < 0.0)
                 {

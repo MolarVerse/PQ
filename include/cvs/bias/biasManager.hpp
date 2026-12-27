@@ -47,6 +47,24 @@ namespace physicalData
 namespace cv
 {
     /**
+     * @brief Manages the caching of collective variable values.
+     *
+     * @details This class is responsible for clearing the cv caches
+     */
+    class CVCacheManager
+    {
+       private:
+        mstd::Ref<CVRegistry> _cvRegistry;
+
+       public:
+        explicit CVCacheManager(CVRegistry &cvRegistry);
+        ~CVCacheManager();
+
+       private:
+        void _clearCache();
+    };
+
+    /**
      * @brief Manages the application of biases to collective variables.
      *
      * @details owns the registry of all collective variables of a run (the

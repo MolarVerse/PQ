@@ -27,21 +27,10 @@
 
 #include "cvs/bias/biasSpec.hpp"
 #include "cvs/cv/cvSpec.hpp"
-#include "cvs/cv/cvUtils.hpp"
 #include "enums/cv.hpp"
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
-
-/**
- * @brief the number of atoms of each CV type
- */
-TEST(TestCVUtils, getNumberOfAtoms)
-{
-    EXPECT_EQ(cv::getNumberOfAtoms(CVType::Distance), 2);
-    EXPECT_EQ(cv::getNumberOfAtoms(CVType::Angle), 3);
-    EXPECT_EQ(cv::getNumberOfAtoms(CVType::Dihedral), 4);
-}
 
 /**
  * @brief the CV types are found by their name, in any case

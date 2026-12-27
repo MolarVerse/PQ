@@ -20,31 +20,42 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "cvs/cv/cvUtils.hpp"
+#include "cvs/cv/cachedCollectiveVariable.hpp"
 
-#include "cvs/cv/angleCV.hpp"
-#include "cvs/cv/dihedralCV.hpp"
-#include "cvs/cv/distanceCV.hpp"
+#include "cvs/cv/cvCacheTypes.hpp"
 
 namespace cv
 {
     /**
-     * @brief Get the number of atoms associated with a given collective
-     * variable type.
+     * @brief Clear the cached value for this collective variable
      *
-     * @param type The type of collective variable.
-     * @return size_t The number of atoms involved in the collective variable.
+     * @tparam Q
+     * @tparam Cache
      */
-    [[nodiscard]]
-    size_t getNumberOfAtoms(CVType type)
+    template <typename Q, typename Cache>
+    void CachedCollectiveVariable<Q, Cache>::clearCache()
     {
-        switch (type)
-        {
-            case CVType::Distance: return DistanceCV::nAtoms;
-            case CVType::Angle: return AngleCV::nAtoms;
-            case CVType::Dihedral: return DihedralCV::nAtoms;
-        }
-
-        std::unreachable();
+        _cache.reset();
     }
+
+    /**
+     * @brief Get the cached value for this collective variable, computing it if
+     * necessary
+     *
+     * @tparam Q
+     * @tparam Cache
+     * @return const Cache&
+     */
+    template <typename Q, typename Cache>
+    const Cache& CachedCollectiveVariable<Q, Cache>::_getCache(
+        const molsys::SimulationBox& simulationBox
+    ) const
+    {
+        if (!_cache.has_value())
+            _cache = _computeCache(simulationBox);
+
+        return *_cache;
+    }
+
+    template class CachedCollectiveVariable<Pos, GyrationRadiusResult>;
 }   // namespace cv

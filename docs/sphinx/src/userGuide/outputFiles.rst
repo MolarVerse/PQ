@@ -204,7 +204,7 @@ Every line has the following format:
     * - ``step``, ``time``
       - number of the step and the time in ps
     * - one per CV
-      - the value of every CV in Å (distances) or degrees (angles and dihedrals). All CVs are written once, in the order of the
+      - the value of every CV in Å (distances and radii of gyration) or degrees (angles and dihedrals). All CVs are written once, in the order of the
         :ref:`cvFile`, also the ones without a bias.
     * - ``bias_<number>_<label>``
       - the energy *E*:sub:`i` of every bias in kcal/mol. The number is that of the bias in the header and in the :ref:`cvFile`, as a

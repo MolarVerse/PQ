@@ -24,8 +24,8 @@
 
 #include <mstd/string/join.hpp>
 
+#include "cvs/cv/cvRestrictions.hpp"
 #include "cvs/cv/cvSpec.hpp"
-#include "cvs/cv/cvUtils.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
 #include "indexSelection.hpp"
@@ -38,14 +38,38 @@ namespace input::cv
     namespace
     {
         /**
+         * @brief Constructs an error message for a specific line in the CV
+         * input file.
+         *
+         * @param lineNumber The line number in the input file.
+         * @return A formatted error message string indicating the line number.
+         */
+        std::string lineErrorMessage(size_t lineNumber)
+        {
+            return std::format("CVInputFile line {}", lineNumber);
+        }
+
+        /**
          * @brief true if a label would clash with another column of the CV
          * output file
          */
-        bool isReservedLabel(const std::string &label)
+        void checkReservedLabel(const CVLabel &label, size_t lineNumber)
         {
-            return label == "step" || label == "time" ||
-                   label.starts_with("bias_");
+            if (label == "step" || label == "time" ||
+                label.get().starts_with("bias_"))
+            {
+                throw exc::CVFileException(
+                    std::format(
+                        "{}: the CV label '{}' is reserved for the output "
+                        "file - \"step\", \"time\" and labels starting with "
+                        "\"bias_\" are not allowed",
+                        lineErrorMessage(lineNumber),
+                        label.get()
+                    )
+                );
+            }
         }
+
     }   // namespace
 
     /**
@@ -90,18 +114,7 @@ namespace input::cv
 
         const auto label = CVLabel(lineElements[0]);
 
-        if (isReservedLabel(label.get()))
-        {
-            throw exc::CVFileException(
-                std::format(
-                    "Line {}: the CV label '{}' is reserved for the output "
-                    "file - \"step\", \"time\" and labels starting with "
-                    "\"bias_\" are not allowed",
-                    lineNumber,
-                    label.get()
-                )
-            );
-        }
+        checkReservedLabel(label, lineNumber);
 
         const auto typeOptional =
             CVTypeMeta::from_stringCaseInsensitive(lineElements[1]);
@@ -131,6 +144,7 @@ namespace input::cv
             case CVType::Angle:
             case CVType::Distance:
             case CVType::Dihedral:
+            case CVType::GyrationRadius:
                 _registerAtomicCV(keyValueMap, lineNumber, type, label);
                 break;
         }
@@ -145,7 +159,7 @@ namespace input::cv
      *
      * @param keyValueMap The map containing key-value pairs for the CV.
      * @param lineNumber The line number in the input file.
-     * @param type The type of the CV (Angle, Distance, Dihedral).
+     * @param type The type of the CV
      * @param label The label of the CV.
      */
     void CVSection::_registerAtomicCV(
@@ -157,40 +171,25 @@ namespace input::cv
     {
         const auto atomIndices =
             _parseAtomIndices(keyValueMap, lineNumber, type);
+        const auto lineError = lineErrorMessage(lineNumber);
 
-        if (atomIndices.size() != ::cv::getNumberOfAtoms(type))
-        {
-            throw exc::CVFileException(
-                std::format(
-                    "Line {} does not contain the correct number of atom "
-                    "indices for CV type {}. Expected {}. Found {}.",
-                    lineNumber,
-                    CVTypeMeta::toString(type),
-                    ::cv::getNumberOfAtoms(type),
-                    atomIndices.size()
-                )
-            );
-        }
+        const auto restrictions = ::cv::getCVRestrictions(type);
+        ::cv::checkNumberOfAtoms<ExceptionType::CVFileError>(
+            restrictions,
+            atomIndices.size(),
+            label,
+            lineError
+        );
+        ::cv::checkDuplicatedAtoms<ExceptionType::CVFileError>(
+            atomIndices,
+            restrictions,
+            label,
+            lineError
+        );
 
-        for (size_t first = 0; first < atomIndices.size(); ++first)
-        {
-            for (size_t second = first + 1; second < atomIndices.size();
-                 ++second)
-            {
-                if (atomIndices[first] == atomIndices[second])
-                {
-                    throw exc::CVFileException(
-                        std::format(
-                            "Line {}: atom {} appears more than once in CV "
-                            "'{}'",
-                            lineNumber,
-                            atomIndices[first].get() + 1,
-                            label.get()
-                        )
-                    );
-                }
-            }
-        }
+        auto settings = ::cv::makeCVSettings(type);
+        if (restrictions.massWeightedAllowed)
+            _parseMassWeighting(keyValueMap, lineNumber, type, settings);
 
         if (!keyValueMap.empty())
         {
@@ -206,7 +205,8 @@ namespace input::cv
         ::cv::CVSpec spec{
             .label       = label,
             .type        = type,
-            .atomIndices = atomIndices
+            .atomIndices = atomIndices,
+            .settings    = settings
         };
 
         const auto &existing = _registry->getCVSpec(label);
@@ -293,6 +293,55 @@ namespace input::cv
 
         keyValueMap.erase(key);
         return atomIndices;
+    }
+
+    /**
+     * @brief Parse the mass weighting option from the CV section
+     *
+     * @param keyValueMap The map of key-value pairs from the CV section
+     * @param lineNumber The line number in the input file for error reporting
+     * @param type The type of collective variable
+     * @param settings The CVSettings object to modify
+     *
+     * @throws exc::CVFileException if the value for the mass_weighted key is
+     * invalid
+     */
+    void CVSection::_parseMassWeighting(
+        std::unordered_map<std::string, std::string> &keyValueMap,
+        size_t                                        lineNumber,
+        CVType                                        type,
+        ::cv::CVSettings                             &settings
+    )
+    {
+        const auto *key = "mass_weighted";
+        if (!keyValueMap.contains(key))
+        {
+            return;
+        }
+
+        const auto value = keyValueMap.at(key);
+        if (value == "true")
+        {
+            ::cv::setMassWeighting(settings, true);
+        }
+        else if (value == "false")
+        {
+            ::cv::setMassWeighting(settings, false);
+        }
+        else
+        {
+            throw exc::CVFileException(
+                std::format(
+                    "Line {}: invalid value '{}' for key '{}' for CV type {}",
+                    lineNumber,
+                    value,
+                    key,
+                    CVTypeMeta::toString(type)
+                )
+            );
+        }
+
+        keyValueMap.erase(key);
     }
 
 }   // namespace input::cv

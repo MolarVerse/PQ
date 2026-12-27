@@ -33,24 +33,6 @@ namespace cv
 {
 
     /**
-     * @brief Construct a new AngleCV object
-     *
-     * @param vertexAtom the central atom forming the angle
-     * @param atom2 the first neighboring atom
-     * @param atom3 the second neighboring atom
-     * @param label the label for this collective variable
-     */
-    AngleCV::AngleCV(
-        molsys::Atom *vertexAtom,
-        molsys::Atom *atom2,
-        molsys::Atom *atom3,
-        CVLabel       label
-    )
-        : CollectiveVariable({vertexAtom, atom2, atom3}, std::move(label))
-    {
-    }
-
-    /**
      * @brief calculate the bond angle at the vertex atom (atoms[0])
      *
      * @param simulationBox

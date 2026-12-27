@@ -22,6 +22,7 @@
 
 #include "resetKinetics.hpp"
 
+#include <Eigen/Dense>
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
@@ -37,6 +38,83 @@
 #include "staticMatrix.hpp"
 #include "units/units.hpp"
 #include "vector3d.hpp"
+
+namespace
+{
+    using AngularVelocity3D =
+        linalg::Vector3D<mstd::quantity<mstd::units::one / mstd::units::s>>;
+
+    /**
+     * @brief angular velocity of the rigid rotation with the given inertia
+     * tensor and angular momentum
+     *
+     * @details Solves inertia * angularVelocity = angularMomentum. The
+     * inverse of the inertia tensor is used as long as the tensor is well
+     * conditioned. The tensor is singular for a linear system (no moment of
+     * inertia around the axis) and zero for a single atom, where the plain
+     * inverse is infinite: then the pseudo inverse of the symmetric tensor is
+     * used. Directions without a moment of inertia cannot carry angular
+     * momentum and are left out, they do not move any atom either.
+     *
+     * @param inertia inertia tensor around the center of mass
+     * @param angularMomentum angular momentum around the center of mass
+     * @return the angular velocity in 1/s
+     */
+    AngularVelocity3D angularVelocityOf(
+        const InertiaTensor3D   &inertia,
+        const AngularMomentum3D &angularMomentum
+    )
+    {
+        // determinant relative to the cube of the trace of a well
+        // conditioned tensor (a sphere has 1 / 27)
+        constexpr double wellConditioned = 1e-6;
+        // eigenvalues below this fraction of the largest one count as zero
+        constexpr double relativeCutoff = 1e-12;
+
+        const auto traceValue = linalg::trace(inertia);
+
+        if (det(inertia) >
+            wellConditioned * traceValue * traceValue * traceValue)
+        {
+            const auto omega = inverse(inertia) * angularMomentum;
+            return AngularVelocity3D{omega[0], omega[1], omega[2]};
+        }
+
+        Eigen::Matrix3d inertiaValues;
+        Eigen::Vector3d momentumValues;
+        for (Eigen::Index row = 0; row < 3; ++row)
+        {
+            momentumValues[row] =
+                angularMomentum[static_cast<size_t>(row)].numerical_value_in(
+                    g_per_mol * angstrom * angstrom / s
+                );
+            for (Eigen::Index col = 0; col < 3; ++col)
+            {
+                inertiaValues(row, col) =
+                    inertia[static_cast<size_t>(row)][static_cast<size_t>(col)]
+                        .numerical_value_in(g_per_mol * angstrom * angstrom);
+            }
+        }
+
+        const Eigen::SelfAdjointEigenSolver<Eigen::Matrix3d> solver(
+            inertiaValues
+        );
+        const auto &moments = solver.eigenvalues();   // ascending
+        const auto &axes    = solver.eigenvectors();
+
+        Eigen::Vector3d omega = Eigen::Vector3d::Zero();
+        for (Eigen::Index axis = 0; axis < 3; ++axis)
+        {
+            if (moments[axis] > relativeCutoff * moments[2])
+            {
+                omega += axes.col(axis) *
+                         (axes.col(axis).dot(momentumValues) / moments[axis]);
+            }
+        }
+
+        return AngularVelocity3D{omega[0] / s, omega[1] / s, omega[2] / s};
+    }
+}   // namespace
 
 namespace kinetics
 {
@@ -176,8 +254,11 @@ namespace kinetics
     /**
      * @brief reset the angular momentum of the system
      *
-     * @details subtract angular momentum correction from all velocities -
-     * correction is the total angular momentum divided by the total mass
+     * @details subtract the velocity field of the rigid rotation with the
+     * given angular momentum (angular velocity = inverse inertia tensor *
+     * angular momentum, around the center of mass) from all velocities. The
+     * inertia tensor may be singular (linear system, single atom), see
+     * angularVelocityOf.
      *
      * @param simulationBox The simulation box containing the system
      * @param angularMomentum the current angular momentum of the system
@@ -204,8 +285,8 @@ namespace kinetics
 
         const auto inertia =
             -helperMatrix + linalg::diagonalMatrix(linalg::trace(helperMatrix));
-        const auto inverseInertia  = inverse(inertia);
-        const auto angularVelocity = inverseInertia * angularMomentum;
+        const auto angularVelocity =
+            angularVelocityOf(inertia, angularMomentum);
 
         auto correctVelocities = [&angularVelocity, &centerOfMass](auto &atom)
         {

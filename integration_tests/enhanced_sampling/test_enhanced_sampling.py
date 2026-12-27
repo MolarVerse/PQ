@@ -248,6 +248,70 @@ def test_a_harmonic_bias_adds_its_energy_forces_and_virial(
     assert added_virial == pytest.approx(virial, abs=VIRIAL_TOLERANCE)
 
 
+MASSES = {"O": 15.9994, "H": 1.00794}
+
+
+def _gyration_radius(atoms, mass_weighted):
+    """Radius of gyration with the minimum image relative to the first atom."""
+    weights = [MASSES["OHH"[index % 3]] if mass_weighted else 1.0
+               for index in range(len(atoms))]
+    total = sum(weights)
+    relative = [_difference(position, atoms[0]) for position in atoms]
+    center = [sum(weight * vector[axis]
+                  for weight, vector in zip(weights, relative)) / total
+              for axis in range(3)]
+    return math.sqrt(sum(
+        weight * sum((vector[axis] - center[axis]) ** 2 for axis in range(3))
+        for weight, vector in zip(weights, relative)) / total)
+
+
+@pytest.mark.parametrize(
+    "example_dir", ["enhanced_sampling/"], indirect=False)
+@pytest.mark.parametrize("arrangement", list(ARRANGEMENTS))
+@pytest.mark.parametrize("mass_weighted", [False, True])
+def test_a_gyration_radius_is_biased_like_a_distance(
+        test_with_data_dir, arrangement, mass_weighted):
+    """The value, the energy and the forces of a harmonic bias on the radius of
+    gyration of both waters, with the second one across the boundary."""
+    atoms = _atoms(arrangement)
+    target, k = 3.5, 20.0
+    # the masses of the reference are rounded: looser than the exact case
+    tolerance = 2e-3 if mass_weighted else ENERGY_TOLERANCE
+    force_tolerance = 2e-3 if mass_weighted else FORCE_TOLERANCE
+
+    cv_file = (f"CVS\nrg gyrationradius atoms=1-6 "
+               f"mass_weighted={str(mass_weighted).lower()}\nEND\n"
+               f"BIAS\nharmonic cv=rg target={target} k={k}\nEND\n")
+    _run("free", atoms)
+    _run("bias", atoms, cv_file)
+
+    [row] = _rows(OUTPUT)
+    value = _gyration_radius(atoms, mass_weighted)
+    energy = 0.5 * k * (value - target) ** 2
+    assert energy > 0.1
+    assert row[2:] == pytest.approx([value, energy, energy], abs=tolerance)
+
+    step, expected = 1e-4, []
+    for atom in range(len(atoms)):
+        for axis in range(3):
+            energies = {}
+            for shift in (-2, -1, 1, 2):
+                moved = [list(position) for position in atoms]
+                moved[atom][axis] += shift * step
+                radius = _gyration_radius(moved, mass_weighted)
+                energies[shift] = 0.5 * k * (radius - target) ** 2
+            expected.append(-(energies[-2] - 8 * energies[-1]
+                              + 8 * energies[1] - energies[2]) / (12 * step))
+    added = [after - before
+             for pair in zip(_frames("free.force")[0],
+                             _frames("bias.force")[0])
+             for before, after in zip(*pair)]
+    assert added == pytest.approx(expected, abs=force_tolerance)
+    # the bias is internal: the forces of the radius add up to zero
+    for axis in range(3):
+        assert sum(added[axis::3]) == pytest.approx(0.0, abs=1e-6)
+
+
 DYNAMICS = (("nstep = 1;", "nstep = 400;"),
             ("timestep = 0.000001;", "timestep = 0.25;"))
 
@@ -403,7 +467,15 @@ def _harmonic(text):
      "CV 'd': atom 7 does not exist - the system has 6 atoms"),
     ("CVS\nd distance atoms=0,1\nEND\n", "indices are 1-based"),
     ("CVS\nd distance atoms=1,1\nEND\n", "appears more than once"),
-    ("CVS\nd distance atoms=1,2,3\nEND\n", "correct number of atom indices"),
+    ("CVS\nd distance atoms=1,2,3\nEND\n", "expected 2 atoms, got 3"),
+    ("CVS\nrg gyrationradius atoms=2\nEND\n",
+     "expected at least 2 atoms, got 1"),
+    ("CVS\nrg gyrationradius atoms=1-3,2\nEND\n", "appears more than once"),
+    ("CVS\nrg gyrationradius atoms=5-2\nEND\n", "before the start index"),
+    ("CVS\nrg gyrationradius atoms=1-3 mass_weighted=maybe\nEND\n",
+     "invalid value 'maybe' for key 'mass_weighted'"),
+    ("CVS\nd distance atoms=1,2 mass_weighted=true\nEND\n",
+     "unexpected keys"),
     ("CVS\nd torsion atoms=1,2\nEND\n", "invalid CV type: torsion"),
     ("CVS\nd distance atoms=1,2\nd angle atoms=1,2,3\nEND\n",
      "already exists"),
@@ -425,6 +497,8 @@ def _harmonic(text):
     (_harmonic("harmonic cv=d target=3 k=1 width=2"), "unexpected keys"),
     (_harmonic("gaussian cv=d target=3 k=1"), "Invalid bias type 'gaussian'"),
 ], ids=["atom_out_of_range", "atom_0", "repeated_atom", "number_of_atoms",
+        "rg_one_atom", "rg_repeated_atom", "rg_backwards_range",
+        "rg_mass_weighted_value", "distance_mass_weighted",
         "cv_type", "repeated_label", "reserved_label", "missing_end",
         "unknown_cv", "missing_k", "value", "negative_k", "distance_target",
         "angle_target", "dihedral_target", "unknown_key", "bias_type"])

@@ -71,12 +71,11 @@ namespace configurator
             );
         }
 
-        _innerRegionCenter =
-            molsys::calcCenter<molsys::CenterType::CenterOfMass>(
-                simulationBox.getAtoms(indices),
-                *simulationBox.get_box(),
-                simulationBox.get_atoms(indices[0]).get_position()
-            );
+        _innerRegionCenter = molsys::calcCenter<CenterType::CenterOfMass>(
+            simulationBox.getAtoms(indices),
+            *simulationBox.get_box(),
+            simulationBox.get_atoms(indices[0]).get_position()
+        );
 
     }   // TODO(ape): https://github.com/MolarVerse/PQ/issues/196
 
