@@ -221,8 +221,18 @@ namespace molsys
 
             for (const auto &atom : atoms)
             {
-                const auto mass         = atom.get_mass();
-                auto       displacement = atom.get_position();
+                Mass  mass;
+                Pos3D displacement;
+                if constexpr (isAtomPointerRange<Range>)
+                {
+                    mass         = atom->get_mass();
+                    displacement = atom->get_position();
+                }
+                else
+                {
+                    mass         = atom.get_mass();
+                    displacement = atom.get_position();
+                }
                 if constexpr (UsePBC)
                 {
                     displacement = displacement - referencePoint;
@@ -277,7 +287,12 @@ namespace molsys
 
             for (const auto &atom : atoms)
             {
-                auto displacement = atom.get_position();
+                Pos3D displacement;
+                if constexpr (isAtomPointerRange<Range>)
+                    displacement = atom->get_position();
+                else
+                    displacement = atom.get_position();
+
                 if constexpr (UsePBC)
                 {
                     displacement = displacement - referencePoint;
@@ -327,8 +342,18 @@ namespace molsys
 
             for (const auto &atom : atoms)
             {
-                const auto mass         = atom.get_mass();
-                auto       displacement = atom.get_position();
+                Mass  mass;
+                Pos3D displacement;
+                if constexpr (isAtomPointerRange<Range>)
+                {
+                    mass         = atom->get_mass();
+                    displacement = atom->get_position();
+                }
+                else
+                {
+                    mass         = atom.get_mass();
+                    displacement = atom.get_position();
+                }
                 if constexpr (UsePBC)
                 {
                     displacement = displacement - referencePoint;

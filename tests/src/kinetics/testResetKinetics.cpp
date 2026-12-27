@@ -83,25 +83,25 @@ namespace
     )
     {
         auto *box       = new molsys::SimulationBox();
-        auto  molecule  = molsys::Molecule();
+        auto  molecule  = molsys::Molecule(MolType{0});
         auto  totalMass = Mass::zero();
 
+        std::vector<molsys::Atom> atoms;
         for (size_t index = 0; index < masses.size(); ++index)
         {
-            auto atom = std::make_shared<molsys::Atom>();
-            atom->set_mass(masses[index] * g_per_mol);
-            atom->set_position(
+            molsys::Atom atom;
+            atom.set_mass(masses[index] * g_per_mol);
+            atom.set_position(
                 linalg::Vec3D(static_cast<double>(index), 0.0, 0.0) * angstrom
             );
-            atom->set_velocity(
+            atom.set_velocity(
                 linalg::Vec3D(0.0, velocitiesY[index], 0.0) * angstrom / s
             );
-            molecule.add_atoms(atom);
-            box->add_atoms(atom);
-            totalMass += atom->get_mass();
+            atoms.push_back(atom);
+            totalMass += atom.get_mass();
         }
 
-        box->add_molecules(molecule);
+        box->addMolecule({.molecule = molecule, .atoms = atoms});
         box->set_totalMass(totalMass);
         box->calculateDegreesOfFreedom();
 
@@ -115,21 +115,21 @@ namespace
     )
     {
         auto *box       = new molsys::SimulationBox();
-        auto  molecule  = molsys::Molecule();
+        auto  molecule  = molsys::Molecule(MolType{0});
         auto  totalMass = Mass::zero();
 
+        std::vector<molsys::Atom> atoms;
         for (size_t index = 0; index < positions.size(); ++index)
         {
-            auto atom = std::make_shared<molsys::Atom>();
-            atom->set_mass(1.0 * g_per_mol);
-            atom->set_position(positions[index] * angstrom);
-            atom->set_velocity(velocities[index] * angstrom / s);
-            molecule.add_atoms(atom);
-            box->add_atoms(atom);
-            totalMass += atom->get_mass();
+            molsys::Atom atom;
+            atom.set_mass(1.0 * g_per_mol);
+            atom.set_position(positions[index] * angstrom);
+            atom.set_velocity(velocities[index] * angstrom / s);
+            atoms.push_back(atom);
+            totalMass += atom.get_mass();
         }
 
-        box->add_molecules(molecule);
+        box->addMolecule({.molecule = molecule, .atoms = atoms});
         box->set_totalMass(totalMass);
         box->calculateDegreesOfFreedom();
 
@@ -1008,7 +1008,7 @@ TEST(TestResetKinetics, resetAngularMomentumRemovesARigidRotationCompletely)
         for (size_t i = 0; i < 3; ++i)
         {
             EXPECT_NEAR(
-                atom->get_velocity()[i].numerical_value_in(angstrom / s),
+                atom.get_velocity()[i].numerical_value_in(angstrom / s),
                 0.0,
                 1e-12
             );
@@ -1032,8 +1032,8 @@ TEST(TestResetKinetics, resetAngularMomentumOfALinearSystemRemovesTheRotation)
     {
         for (size_t i = 0; i < 3; ++i)
         {
-            EXPECT_FALSE(isnan(atom->get_velocity()[i]));
-            EXPECT_FALSE(isinf(atom->get_velocity()[i]));
+            EXPECT_FALSE(isnan(atom.get_velocity()[i]));
+            EXPECT_FALSE(isinf(atom.get_velocity()[i]));
         }
     }
 

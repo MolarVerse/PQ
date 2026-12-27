@@ -46,8 +46,14 @@ namespace molsys
     class Box;    // forward declaration
 
     template <typename Range>
-    concept AtomRange = std::ranges::range<Range> &&
-                        std::same_as<std::ranges::range_value_t<Range>, Atom>;
+    concept AtomRange =
+        std::ranges::range<Range> &&
+        (std::same_as<std::ranges::range_value_t<Range>, Atom> ||
+         std::same_as<std::ranges::range_value_t<Range>, Atom *>);
+
+    template <typename Range>
+    constexpr bool isAtomPointerRange =
+        std::same_as<std::ranges::range_value_t<Range>, Atom *>;
 
     /**
      * @brief Result structure for center calculation

@@ -75,6 +75,8 @@ namespace molsys
        public:
         Atom() = default;
 
+        constexpr bool operator==(const Atom &other) const noexcept = default;
+
         void initMass();
 
         void updateOldPosition();
