@@ -30,8 +30,7 @@ namespace molsys
      * @brief Construct a new Molecule object with the given first atom index
      * and number of atoms
      *
-     * @param firstAtomIndex Index of the first atom in the molecule
-     * @param numberOfAtoms Total number of atoms in the molecule
+     * @param moltype Type of the molecule being constructed
      */
     Molecule::Molecule(MolType moltype) : _moltype(moltype) {}
 

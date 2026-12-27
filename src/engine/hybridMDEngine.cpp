@@ -53,8 +53,6 @@ namespace engine
     /**
      * @brief Accumulate current forces to inner force storage and reset forces
      *
-     * @param atoms Vector of atoms whose forces should be accumulated
-     *
      * @details This function copies the current force on each atom to the inner
      * force accumulator using addForceInner(), then resets all forces in the
      * simulation box to zero.
@@ -73,7 +71,6 @@ namespace engine
     /**
      * @brief Accumulate scaled forces to inner force storage and reset forces
      *
-     * @param atoms Vector of atoms whose forces should be accumulated
      * @param globalSmF Global smoothing factor to scale forces before
      * accumulation
      *
@@ -100,8 +97,6 @@ namespace engine
     /**
      * @brief Accumulate current forces to outer force storage and reset forces
      *
-     * @param atoms Vector of atoms whose forces should be accumulated
-     *
      * @details This function copies the current force on each atom to the outer
      * force accumulator using addForceOuter(), then resets all forces in the
      * simulation box to zero.
@@ -120,7 +115,6 @@ namespace engine
     /**
      * @brief Accumulate scaled forces to outer force storage and reset forces
      *
-     * @param atoms Vector of atoms whose forces should be accumulated
      * @param globalSmF Global smoothing factor to scale forces before
      * accumulation
      *
