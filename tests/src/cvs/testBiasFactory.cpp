@@ -151,8 +151,8 @@ TEST_F(TestBiasFactory, makeCVOfAGyrationRadius)
     for (std::size_t atomIndex = 0; atomIndex < 4; ++atomIndex)
     {
         EXPECT_EQ(
-            *weighted.get_atoms()[atomIndex],
-            _simulationBox.get_atoms()[atomIndex]
+            weighted.get_atoms()[atomIndex],
+            &_simulationBox.get_atoms()[atomIndex]
         );
     }
 
