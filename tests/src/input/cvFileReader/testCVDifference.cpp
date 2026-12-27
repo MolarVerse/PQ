@@ -274,7 +274,8 @@ TEST_F(TestCVDifference, biasOnADistanceDifference)
 
     const auto &specs = _biasSpecManager.get_specs();
     ASSERT_EQ(specs.size(), 1);
-    const auto *harmonic = std::get_if<cv::HarmonicSpec<Distance>>(&specs[0]);
+    const auto *harmonic =
+        std::get_if<cv::HarmonicSpec<Distance>>(specs.data());
     ASSERT_NE(harmonic, nullptr);
     EXPECT_EQ(harmonic->cv, CVLabel("delta"));
     EXPECT_DOUBLE_EQ(harmonic->target.numerical_value_in(angstrom), -0.5);

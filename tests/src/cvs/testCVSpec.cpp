@@ -37,7 +37,6 @@
 #include "cvs/cvInfo/cvValueInfo.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
-#include "macros/throwWithMessage.hpp"
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
