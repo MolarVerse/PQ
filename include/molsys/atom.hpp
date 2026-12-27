@@ -56,21 +56,21 @@ namespace molsys
         bool _isActive = true;
 
         AtomNumber            _atomicNumber;
-        Mass                  _mass;
-        Charge                _partialCharge;
-        std::optional<Charge> _qmCharge;
+        Mass                  _mass          = Mass::zero();
+        Charge                _partialCharge = Charge::zero();
+        std::optional<Charge> _qmCharge      = std::nullopt;
 
-        Pos3D _position;
-        Pos3D _positionOld;
+        Pos3D _position    = Pos3D::zero();
+        Pos3D _positionOld = Pos3D::zero();
 
-        Vel3D _velocity;
-        Vel3D _velocityOld;
+        Vel3D _velocity    = Vel3D::zero();
+        Vel3D _velocityOld = Vel3D::zero();
 
-        Force3D      _force;
-        Force3D      _forceOld;
-        Force3D      _forceInner;
-        Force3D      _forceOuter;
-        ShiftForce3D _shiftForce;
+        Force3D      _force      = Force3D::zero();
+        Force3D      _forceOld   = Force3D::zero();
+        Force3D      _forceInner = Force3D::zero();
+        Force3D      _forceOuter = Force3D::zero();
+        ShiftForce3D _shiftForce = ShiftForce3D::zero();
 
        public:
         Atom() = default;
