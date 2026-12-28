@@ -84,13 +84,21 @@ namespace cv
         const molsys::SimulationBox& simulationBox
     )
     {
-        const auto value = _cv->calculate(simulationBox);
-        const auto delta = _cv->difference(value, _target);
+        const auto value  = _cv->calculate(simulationBox);
+        const auto energy = _energyAt(value, _steerProtocol.atStep(_step));
+        const auto delta = _cv->difference(value, _steerProtocol.atStep(_step));
 
         const auto virial =
             _cv->applyBiasForce(simulationBox, _forceConstant * delta);
 
-        return {0.5 * _forceConstant * delta * delta, virial};
+        if (_steerProtocol.isMoving())
+        {
+            _work +=
+                _energyAt(value, _steerProtocol.atStep(_step + 1)) - energy;
+            ++_step;
+        }
+
+        return {energy, virial};
     }
 
     /**
@@ -137,6 +145,23 @@ namespace cv
                 )
             );
         }
+    }
+
+    /**
+     * Compute the harmonic bias energy at a given value and target.
+     *
+     * @param value The current value of the collective variable.
+     * @param target The target value of the collective variable.
+     * @return The harmonic bias energy.
+     */
+    template <typename Q>
+    EnergyPerMol HarmonicBias<Q>::_energyAt(
+        const Q& value,
+        const Q& target
+    ) const
+    {
+        const auto delta = _cv->difference(value, target);
+        return 0.5 * _forceConstant * delta * delta;
     }
 
     template class HarmonicBias<Pos>;

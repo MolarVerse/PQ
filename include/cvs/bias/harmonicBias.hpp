@@ -60,6 +60,8 @@ namespace cv
         Q                   _target;
         ForceConstantFor<Q> _forceConstant;
         SteerProtocol<Q>    _steerProtocol;
+        size_t              _step = 0;
+        EnergyPerMol        _work = EnergyPerMol::zero();
 
        public:
         HarmonicBias(
@@ -84,6 +86,10 @@ namespace cv
 
         [[nodiscard]]
         std::string getDescription() const override;
+
+       private:
+        [[nodiscard]]
+        EnergyPerMol _energyAt(const Q& value, const Q& target) const;
     };
 }   // namespace cv
 
