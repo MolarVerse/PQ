@@ -313,8 +313,6 @@ namespace setup
             setupForceField(settings, *engineData.forceField);
         }
 
-        std::unique_ptr<waterModel::IntraWater> intraWater;
-        std::unique_ptr<waterModel::InterWater> interWater;
         if (settings.waterModelSettings.isWaterModelSetAndNotNone())
         {
             setupWaterModel(
@@ -322,8 +320,8 @@ namespace setup
                 *engineData.simulationBox,
                 *engineData.forceField,
                 *engineData.constraints,
-                intraWater,
-                interWater
+                engineData.intraWater,
+                engineData.interWater
             );
         }
 

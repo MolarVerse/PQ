@@ -67,8 +67,13 @@ namespace engine
                   settings.constraintSettings
               )
           ),
-          intraWater(nullptr),
-          interWater(nullptr),
+          intraNonBonded(std::make_unique<intraNonBonded::IntraNonBonded>()),
+          intraWater(
+              std::make_unique<waterModel::IntraWater>(settings.hybridSettings)
+          ),
+          interWater(
+              std::make_unique<waterModel::InterWater>(settings.hybridSettings)
+          ),
           potential(nullptr),
           forceField(std::make_unique<ff::ForceField>(settings.hybridSettings)),
           biasManager(std::make_unique<cv::BiasManager>()),
@@ -90,12 +95,9 @@ namespace engine
           _averagePhysicalData{std::move(engineData.averagePhysicalData)},
           _physicalData{std::move(engineData.physicalData)},
           _constraints{std::move(engineData.constraints)},
-          _intraWater{
-              engineData.intraWater ? std::move(engineData.intraWater) : nullptr
-          },
-          _interWater{
-              engineData.interWater ? std::move(engineData.interWater) : nullptr
-          },
+          _intraNonBonded{std::move(engineData.intraNonBonded)},
+          _intraWater{std::move(engineData.intraWater)},
+          _interWater{std::move(engineData.interWater)},
           _potential{
               engineData.potential ? std::move(engineData.potential) : nullptr
           },
