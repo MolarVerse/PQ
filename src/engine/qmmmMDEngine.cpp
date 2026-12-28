@@ -130,9 +130,18 @@ namespace engine
      * provided settings and sets up the random number generator based on
      * the general settings.
      */
-    QMMMMDEngine::QMMMMDEngine(const Settings &settings)
-        : MDEngine(settings),
-          HybridMDEngine(settings),
+    QMMMMDEngine::QMMMMDEngine(
+        const Settings      &settings,
+        EngineData          &engineData,
+        MDEngineData        &mdEngineData,
+        QMCapableEngineData &qmCapableEngineData
+    )
+        : HybridMDEngine(
+              settings,
+              engineData,
+              mdEngineData,
+              qmCapableEngineData
+          ),
           _rng(rng::RandomNumberGenerator::create(settings.generalSettings)),
           _qmmmPhysicalData(std::make_unique<physicalData::PhysicalData>())
     {

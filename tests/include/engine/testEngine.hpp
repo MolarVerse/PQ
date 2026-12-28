@@ -39,8 +39,10 @@
 class TestEngine : public ::testing::Test
 {
    protected:
-    Settings                            _settings;
-    std::unique_ptr<engine::MMMDEngine> _engine;
+    Settings                              _settings;
+    std::unique_ptr<engine::MMMDEngine>   _engine;
+    std::unique_ptr<engine::EngineData>   _engineData;
+    std::unique_ptr<engine::MDEngineData> _mdEngineData;
 
     void SetUp() override;
 
@@ -49,7 +51,13 @@ class TestEngine : public ::testing::Test
 
 inline void TestEngine::SetUp()
 {
-    _engine = std::make_unique<engine::MMMDEngine>(_settings);
+    _engineData   = std::make_unique<engine::EngineData>(_settings);
+    _mdEngineData = std::make_unique<engine::MDEngineData>(_settings);
+    _engine       = std::make_unique<engine::MMMDEngine>(
+        _settings,
+        *_engineData,
+        *_mdEngineData
+    );
 }
 
 inline void TestEngine::TearDown() {}

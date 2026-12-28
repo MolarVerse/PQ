@@ -26,9 +26,11 @@
 #include <unordered_set>
 
 #include "exceptions.hpp"
+#include "mdEngine.hpp"
 #include "molecule.hpp"
 #include "moleculeType.hpp"
 #include "physicalData.hpp"
+#include "qmCapableEngine.hpp"
 #include "qmmmMDEngine.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
@@ -102,28 +104,37 @@ physicalData::PhysicalData QMMMEnergiesTest::_getPhysicalData(
 
 TEST_F(QMMMEnergiesTest, exactSmoothingCountsIntraEnergyOnce)
 {
-    Settings             settings;
-    engine::QMMMMDEngine engine{settings};
+    Settings                    settings;
+    engine::EngineData          engineData{settings};
+    engine::MDEngineData        mdEngineData{settings};
+    engine::QMCapableEngineData qmCapableEngineData;
 
-    _physicalData.resetEnergies();
-    _physicalData.addCoulombEnergy(10.0 * kcal_per_mol);
-    _physicalData.addIntraCoulombEnergy(1.0 * kcal_per_mol);
-    _physicalData.addNonCoulombEnergy(20.0 * kcal_per_mol);
-    _physicalData.addIntraNonCoulombEnergy(2.0 * kcal_per_mol);
-    _physicalData.set_qmReferenceEnergy(-4.0 * kcal_per_mol);
+    engineData.physicalData->resetEnergies();
+    engineData.physicalData->addCoulombEnergy(10.0 * kcal_per_mol);
+    engineData.physicalData->addIntraCoulombEnergy(1.0 * kcal_per_mol);
+    engineData.physicalData->addNonCoulombEnergy(20.0 * kcal_per_mol);
+    engineData.physicalData->addIntraNonCoulombEnergy(2.0 * kcal_per_mol);
+    engineData.physicalData->set_qmReferenceEnergy(-4.0 * kcal_per_mol);
 
     ASSERT_DOUBLE_EQ(
-        _physicalData.get_coulombEnergy().numerical_value_in(kcal_per_mol),
+        engineData.physicalData->get_coulombEnergy().numerical_value_in(
+            kcal_per_mol
+        ),
         11.0
     );
     ASSERT_DOUBLE_EQ(
-        _physicalData.get_nonCoulombEnergy().numerical_value_in(kcal_per_mol),
+        engineData.physicalData->get_nonCoulombEnergy().numerical_value_in(
+            kcal_per_mol
+        ),
         22.0
     );
 
-    engine.setPhysicalData(
-        std::make_unique<physicalData::PhysicalData>(_physicalData)
-    );
+    engine::QMMMMDEngine engine{
+        settings,
+        engineData,
+        mdEngineData,
+        qmCapableEngineData
+    };
 
     _scaleAndAccumulate(engine, 0.5);
     _scaleAndAccumulate(engine, 0.5);
@@ -174,33 +185,35 @@ TEST_F(QMMMEnergiesTest, exactSmoothingHandlesMoleculeIndicesAbove31)
 
 TEST_F(QMMMEnergiesTest, sumsReferenceEnergiesOfActiveMolecules)
 {
-    Settings             settings;
-    engine::QMMMMDEngine engine{settings};
+    Settings                    settings;
+    engine::EngineData          engineData{settings};
+    engine::MDEngineData        mdEngineData{settings};
+    engine::QMCapableEngineData qmCapableEngineData;
 
     auto water = molsys::MoleculeType{MolType{1}};
     water.setQMReferenceEnergy(-10.0 * kcal_per_mol);
     auto ion = molsys::MoleculeType{MolType{2}};
     ion.setQMReferenceEnergy(3.0 * kcal_per_mol);
-    _simulationBox.addMoleculeType(water);
-    _simulationBox.addMoleculeType(ion);
+    engineData.simulationBox->addMoleculeType(water);
+    engineData.simulationBox->addMoleculeType(ion);
 
     auto inactiveWater = molsys::Molecule{MolType{1}};
     inactiveWater.deactivateMolecule();
 
-    _simulationBox.addMolecule(molsys::Molecule{MolType{1}});
-    _simulationBox.addMolecule(molsys::Molecule{MolType{1}});
-    _simulationBox.addMolecule(inactiveWater);
-    _simulationBox.addMolecule(molsys::Molecule{MolType{2}});
-    _simulationBox.addMolecule(molsys::Molecule{MolType{0}});
+    engineData.simulationBox->addMolecule(molsys::Molecule{MolType{1}});
+    engineData.simulationBox->addMolecule(molsys::Molecule{MolType{1}});
+    engineData.simulationBox->addMolecule(inactiveWater);
+    engineData.simulationBox->addMolecule(molsys::Molecule{MolType{2}});
+    engineData.simulationBox->addMolecule(molsys::Molecule{MolType{0}});
 
-    _physicalData.set_qmEnergy(100.0 * kcal_per_mol);
+    engineData.physicalData->set_qmEnergy(100.0 * kcal_per_mol);
 
-    engine.setSimulationBox(
-        std::make_unique<molsys::SimulationBox>(_simulationBox)
-    );
-    engine.setPhysicalData(
-        std::make_unique<physicalData::PhysicalData>(_physicalData)
-    );
+    engine::QMMMMDEngine engine{
+        settings,
+        engineData,
+        mdEngineData,
+        qmCapableEngineData
+    };
     _calculateReference(engine);
 
     auto physicalData = _getPhysicalData(engine);

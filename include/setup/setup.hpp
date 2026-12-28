@@ -28,7 +28,11 @@
 #include "enums/jobType.hpp"
 namespace engine
 {
-    class Engine;   // forward declaration
+    class Engine;                 // forward declaration
+    struct MDEngineData;          // forward declaration
+    struct EngineData;            // forward declaration
+    struct OptEngineData;         // forward declaration
+    struct QMCapableEngineData;   // forward declaration
 }   // namespace engine
 
 struct Settings;
@@ -81,7 +85,10 @@ namespace intraNonBonded
  */
 namespace setup
 {
-    void setupRequestedJob(engine::Engine& engine, Settings& settings);
+    void setupRequestedJob(
+        std::unique_ptr<engine::Engine>& engine,
+        Settings&                        settings
+    );
 
     void startSetup();
     void endSetup();
@@ -96,12 +103,11 @@ namespace setup
     );
     void setupEngine(
         const Settings&                            settings,
-        engine::Engine&                            engine,
-        molsys::SimulationBox&                     simulationBox,
         std::unique_ptr<pot::NonCoulombPotential>& nonCoulombPotential,
-        ff::ForceField&                            forceField,
-        intraNonBonded::IntraNonBonded&            intraNonBonded,
-        constraints::Constraints&                  constraints
+        engine::MDEngineData&                      mdEngineData,
+        engine::EngineData&                        engineData,
+        engine::OptEngineData&                     optEngineData,
+        engine::QMCapableEngineData&               qmCapableEngineData
     );
 
     void writeEngineSetupInfo(JobType jobType);

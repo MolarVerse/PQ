@@ -23,7 +23,6 @@
 #include "driver.hpp"
 
 #include "engine.hpp"
-#include "engineFactory.hpp"
 #include "fileInfo.hpp"
 #include "inputFileReader.hpp"
 #include "logOutput.hpp"
@@ -48,12 +47,9 @@ namespace driver
 
         _openLogFile(settings);
 
-        std::unique_ptr<engine::Engine> engine =
-            engine::engineFactory.at(settings.generalSettings.get_jobType())(
-                settings
-            );
+        std::unique_ptr<engine::Engine> engine;
 
-        setup::setupRequestedJob(*engine, settings);
+        setup::setupRequestedJob(engine, settings);
 
         engine->run();
 

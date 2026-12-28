@@ -38,7 +38,12 @@ namespace engine
     class QMMDEngine : virtual public MDEngine, public QMCapableEngine
     {
        public:
-        using MDEngine::MDEngine;
+        QMMDEngine(
+            const Settings      &settings,
+            EngineData          &engineData,
+            MDEngineData        &mdEngineData,
+            QMCapableEngineData &qmCapableEngineData
+        );
 
         ~QMMDEngine() override;
 

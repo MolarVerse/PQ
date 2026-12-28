@@ -213,7 +213,7 @@ namespace benchWaterScaling
             interWater.calculate(
                 simBox,
                 physicalData,
-                coulombPot,
+                *coulombPot,
                 cellList,
                 settings.potentialSettings
             );

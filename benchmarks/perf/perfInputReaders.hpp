@@ -36,6 +36,9 @@
 #include <fstream>
 #include <iostream>
 
+#include "constraints.hpp"
+#include "forceFieldClass.hpp"
+
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
 #else
@@ -45,7 +48,6 @@
 #include "fileSettings.hpp"
 #include "forceFieldSettings.hpp"
 #include "logOutput.hpp"
-#include "mmmdEngine.hpp"
 #include "moldescriptorReader.hpp"
 #include "perfAlloc.hpp"
 #include "restartFileReader.hpp"
@@ -156,8 +158,9 @@ namespace benchInputReaders
 
         CALLGRIND_ZERO_STATS;
 
-        engine::MMMDEngine    engine(settings);
-        molsys::SimulationBox simulationBox;
+        molsys::SimulationBox    simulationBox;
+        ff::ForceField           forceField{settings.hybridSettings};
+        constraints::Constraints constraints{settings.constraintSettings};
 
         for (std::uint64_t i = 0; i < iterations; ++i)
         {
@@ -172,8 +175,8 @@ namespace benchInputReaders
             input::topology::readTopologyFile(
                 settings,
                 simulationBox,
-                engine.getForceField().get(),
-                &engine.get_constraints()
+                &forceField,
+                &constraints
             );
 
             atoms = simulationBox.getNumberOfAtoms();

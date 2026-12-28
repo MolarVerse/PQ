@@ -54,6 +54,23 @@ namespace manostat
 namespace engine
 {
     /**
+     * @brief Data structure for MD engine components
+     *
+     * @details This struct holds unique pointers to various components required
+     * for molecular dynamics simulations, including kinetics, hybrid
+     * configurator, integrator, thermostat, and manostat.
+     */
+    struct MDEngineData
+    {
+        std::unique_ptr<integrator::Integrator> integrator;
+        std::unique_ptr<thermostat::Thermostat> thermostat;
+        std::unique_ptr<manostat::Manostat>     manostat;
+
+        explicit MDEngineData(const Settings &settings);
+        ~MDEngineData();
+    };
+
+    /**
      * @brief Molecular dynamics engine
      *
      * @details This engine is used to perform molecular dynamics simulations.
@@ -70,7 +87,11 @@ namespace engine
         std::unique_ptr<manostat::Manostat>     _manostat;
 
        public:
-        explicit MDEngine(const Settings &settings);
+        explicit MDEngine(
+            const Settings &settings,
+            EngineData     &engineData,
+            MDEngineData   &mdEngineData
+        );
         ~MDEngine() override;
 
         void run() override;
@@ -91,10 +112,6 @@ namespace engine
 
         void         calculateForcesWrapper();
         virtual void calculateForces() = 0;
-
-        void setIntegrator(std::unique_ptr<integrator::Integrator> integrator);
-        void setThermostat(std::unique_ptr<thermostat::Thermostat> thermostat);
-        void setManostat(std::unique_ptr<manostat::Manostat> manostat);
 
         /***************************
          * standard getter methods *

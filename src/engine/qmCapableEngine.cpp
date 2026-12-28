@@ -22,27 +22,31 @@
 
 #include "qmCapableEngine.hpp"
 
+#include <type_traits>
+
 #include "qmRunner.hpp"
 
 namespace engine
 {
+    // the destructors below destroy a unique_ptr<QM::QMRunner>, which
+    // requires the complete type
+    // need otherwise clang-tidy complains of unused includes
+    static_assert(std::is_destructible_v<QM::QMRunner>);
 
-    QMCapableEngine::QMCapableEngine() = default;
-
-    QMCapableEngine::~QMCapableEngine() = default;
+    QMCapableEngineData::QMCapableEngineData()  = default;
+    QMCapableEngineData::~QMCapableEngineData() = default;
 
     /**
-     * @brief Set the QM runner
+     * @brief Construct a new QM Capable Engine object
      *
-     * @details This function sets the QM runner for the engine by taking
-     * ownership of the provided unique pointer. The QM runner is responsible
-     * for executing quantum mechanical calculations as required by the engine.
-     *
-     * @param qmRunner Unique pointer to the QM runner to be set for the engine.
+     * @param qmCapableEngineData Pointer to the QMCapableEngineData containing
+     * the QM runner.
      */
-    void QMCapableEngine::setQMRunner(std::unique_ptr<QM::QMRunner> qmRunner)
+    QMCapableEngine::QMCapableEngine(QMCapableEngineData& qmCapableEngineData)
+        : _qmRunner(std::move(qmCapableEngineData.qmRunner))
     {
-        _qmRunner = std::move(qmRunner);
     }
+
+    QMCapableEngine::~QMCapableEngine() = default;
 
 }   // namespace engine

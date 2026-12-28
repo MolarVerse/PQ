@@ -44,17 +44,23 @@
 
 namespace engine
 {
+    OptEngineData::OptEngineData()  = default;
+    OptEngineData::~OptEngineData() = default;
 
     /**
      * @brief Construct an OptEngine with the given settings
      *
      * @param settings the settings to configure the engine
      */
-    OptEngine::OptEngine(const Settings &settings)
-        : Engine(settings),
-          _optimizer(nullptr),
-          _learningRateStrategy(nullptr),
-          _evaluator(nullptr)
+    OptEngine::OptEngine(
+        const Settings &settings,
+        EngineData     &engineData,
+        OptEngineData  &optEngineData
+    )
+        : Engine(settings, engineData),
+          _optimizer(std::move(optEngineData.optimizer)),
+          _learningRateStrategy(std::move(optEngineData.learningRateStrategy)),
+          _evaluator(std::move(optEngineData.evaluator))
     {
     }
 
@@ -356,44 +362,6 @@ namespace engine
         }
 
         physData.reset();
-    }
-
-    /***************************
-     *                         *
-     * standard setter methods *
-     *                         *
-     ***************************/
-
-    /**
-     * @brief set the optimizer from a shared pointer
-     *
-     * @param optimizer
-     */
-    void OptEngine::setOptimizer(std::unique_ptr<opt::Optimizer> optimizer)
-    {
-        _optimizer = std::move(optimizer);
-    }
-
-    /**
-     * @brief set the learning rate strategy from a shared pointer
-     *
-     * @param learningRateStrategy
-     */
-    void OptEngine::setLearningRateStrategy(
-        std::unique_ptr<opt::LearningRateStrategy> learningRateStrategy
-    )
-    {
-        _learningRateStrategy = std::move(learningRateStrategy);
-    }
-
-    /**
-     * @brief set the evaluator from a unique pointer
-     *
-     * @param evaluator
-     */
-    void OptEngine::setEvaluator(std::unique_ptr<opt::Evaluator> evaluator)
-    {
-        _evaluator = std::move(evaluator);
     }
 
 }   // namespace engine

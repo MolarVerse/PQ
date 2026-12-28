@@ -32,8 +32,6 @@
 #include "engine.hpp"
 #include "evaluator.hpp"
 #include "generalSettings.hpp"
-#include "mmmdEngine.hpp"
-#include "optEngine.hpp"
 #include "optimizer.hpp"
 #include "physicalData.hpp"
 #include "settings.hpp"
@@ -43,8 +41,6 @@ class TestSetup : public ::testing::Test
 {
    protected:
     std::unique_ptr<Settings>                 _settings;
-    std::unique_ptr<engine::Engine>           _engine;
-    std::unique_ptr<engine::MDEngine>         _mdEngine;
     molsys::SimulationBox                     _simulationBox;
     physicalData::PhysicalData                _physicalData;
     std::unique_ptr<ff::ForceField>           _forceField;
@@ -57,12 +53,6 @@ class TestSetup : public ::testing::Test
 inline void TestSetup::SetUp()
 {
     _settings = std::make_unique<Settings>();
-    // NOTE: here the MMOPTEngine is used as dummy engine
-    //       for testing the InputFileReader class
-    //       The mdEngine is used only for special cases
-    //       where optEngine is not supported
-    _engine   = std::make_unique<engine::OptEngine>(*_settings);
-    _mdEngine = std::make_unique<engine::MMMDEngine>(*_settings);
 
     _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings->finalize();

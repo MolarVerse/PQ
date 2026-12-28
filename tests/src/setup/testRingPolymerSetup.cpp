@@ -34,21 +34,32 @@
 #include "enums/jobType.hpp"
 #include "fileSettings.hpp"
 #include "generalSettings.hpp"
+#include "integrator.hpp"
 #include "intraNonBondedMap.hpp"
 #include "molecule.hpp"
+#include "qmCapableEngine.hpp"
 #include "ringPolymerSettings.hpp"
 #include "ringPolymerSetup.hpp"
 #include "ringPolymerqmmdEngine.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "testSetup.hpp"
+#include "thermostat.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
 
 TEST_F(TestSetup, ringPolymerSetupPhysicalDataResizesBeads)
 {
     _settings->ringPolymerSettings.set_numberOfBeadsByUser(4);
-    engine::RingPolymerQMMDEngine rpEngine{*_settings};
+    engine::EngineData            engineData{*_settings};
+    engine::MDEngineData          mdEngineData{*_settings};
+    engine::QMCapableEngineData   qmCapableEngineData;
+    engine::RingPolymerQMMDEngine rpEngine{
+        *_settings,
+        engineData,
+        mdEngineData,
+        qmCapableEngineData
+    };
 
     setup::RingPolymerSetup setup(rpEngine, *_settings, _simulationBox);
     EXPECT_NO_THROW(setup.setupPhysicalData());
@@ -57,7 +68,15 @@ TEST_F(TestSetup, ringPolymerSetupPhysicalDataResizesBeads)
 TEST_F(TestSetup, ringPolymerSetupSimulationBoxAddsBeadsToEngine)
 {
     _settings->ringPolymerSettings.set_numberOfBeadsByUser(3);
-    engine::RingPolymerQMMDEngine rpEngine{*_settings};
+    engine::EngineData            engineData{*_settings};
+    engine::MDEngineData          mdEngineData{*_settings};
+    engine::QMCapableEngineData   qmCapableEngineData;
+    engine::RingPolymerQMMDEngine rpEngine{
+        *_settings,
+        engineData,
+        mdEngineData,
+        qmCapableEngineData
+    };
 
     setup::RingPolymerSetup setup(rpEngine, *_settings, _simulationBox);
     EXPECT_NO_THROW(setup.setupSimulationBox());
@@ -116,7 +135,15 @@ namespace
 TEST_F(TestSetup, ringPolymerSetupPhysicalDataHasOneEntryPerBead)
 {
     _settings->ringPolymerSettings.set_numberOfBeadsByUser(4);
-    engine::RingPolymerQMMDEngine rpEngine{*_settings};
+    engine::EngineData            engineData{*_settings};
+    engine::MDEngineData          mdEngineData{*_settings};
+    engine::QMCapableEngineData   qmCapableEngineData;
+    engine::RingPolymerQMMDEngine rpEngine{
+        *_settings,
+        engineData,
+        mdEngineData,
+        qmCapableEngineData
+    };
 
     setup::RingPolymerSetup setup(rpEngine, *_settings, _simulationBox);
     setup.setupPhysicalData();
@@ -130,7 +157,15 @@ TEST_F(TestSetup, ringPolymerSetupPhysicalDataHasOneEntryPerBead)
 TEST_F(TestSetup, ringPolymerSetupBeadsAreIndependentCopiesOfTheBox)
 {
     _settings->ringPolymerSettings.set_numberOfBeadsByUser(3);
-    engine::RingPolymerQMMDEngine rpEngine{*_settings};
+    engine::EngineData            engineData{*_settings};
+    engine::MDEngineData          mdEngineData{*_settings};
+    engine::QMCapableEngineData   qmCapableEngineData;
+    engine::RingPolymerQMMDEngine rpEngine{
+        *_settings,
+        engineData,
+        mdEngineData,
+        qmCapableEngineData
+    };
     fillEngineBox(_simulationBox);
 
     setup::RingPolymerSetup setup(rpEngine, *_settings, _simulationBox);
@@ -171,7 +206,15 @@ TEST_F(TestSetup, ringPolymerSetupInitializesVelocitiesAtStartTemperature)
     _settings->generalSettings.set_randomSeedByUser(11);
     _settings->ringPolymerSettings.set_numberOfBeadsByUser(3);
     _settings->kinetics.set_startTemperatureByUser(toTemperature(250.0));
-    engine::RingPolymerQMMDEngine rpEngine{*_settings};
+    engine::EngineData            engineData{*_settings};
+    engine::MDEngineData          mdEngineData{*_settings};
+    engine::QMCapableEngineData   qmCapableEngineData;
+    engine::RingPolymerQMMDEngine rpEngine{
+        *_settings,
+        engineData,
+        mdEngineData,
+        qmCapableEngineData
+    };
     fillEngineBox(_simulationBox);
 
     setup::RingPolymerSetup setup(rpEngine, *_settings, _simulationBox);
@@ -220,7 +263,15 @@ TEST_F(TestSetup, ringPolymerSetupVelocitiesAreReproducibleWithRandomSeed)
         _settings->generalSettings.set_randomSeedByUser(seed);
         _settings->ringPolymerSettings.set_numberOfBeadsByUser(2);
         _settings->kinetics.set_startTemperatureByUser(toTemperature(300.0));
-        engine::RingPolymerQMMDEngine rpEngine{*_settings};
+        engine::EngineData            engineData{*_settings};
+        engine::MDEngineData          mdEngineData{*_settings};
+        engine::QMCapableEngineData   qmCapableEngineData;
+        engine::RingPolymerQMMDEngine rpEngine{
+            *_settings,
+            engineData,
+            mdEngineData,
+            qmCapableEngineData
+        };
 
         setup::RingPolymerSetup setup(rpEngine, *_settings, _simulationBox);
         setup.setupSimulationBox();
@@ -269,7 +320,15 @@ TEST_F(TestSetup, ringPolymerSetupReadsBeadsFromRestartFile)
 
     _settings->ringPolymerSettings.set_numberOfBeadsByUser(2);
     _settings->fileSettings.set_rpmdStartFileByUser(fileName);
-    engine::RingPolymerQMMDEngine rpEngine{*_settings};
+    engine::EngineData            engineData{*_settings};
+    engine::MDEngineData          mdEngineData{*_settings};
+    engine::QMCapableEngineData   qmCapableEngineData;
+    engine::RingPolymerQMMDEngine rpEngine{
+        *_settings,
+        engineData,
+        mdEngineData,
+        qmCapableEngineData
+    };
     fillEngineBox(_simulationBox);
 
     setup::RingPolymerSetup setup(rpEngine, *_settings, _simulationBox);
@@ -309,7 +368,15 @@ TEST_F(
     _settings->generalSettings.set_jobTypeByUser(JobType::RING_POLYMER_QM_MD);
     _settings->ringPolymerSettings.set_numberOfBeadsByUser(2);
     _settings->kinetics.set_startTemperatureByUser(toTemperature(300.0));
-    engine::RingPolymerQMMDEngine rpEngine{*_settings};
+    engine::EngineData            engineData{*_settings};
+    engine::MDEngineData          mdEngineData{*_settings};
+    engine::QMCapableEngineData   qmCapableEngineData;
+    engine::RingPolymerQMMDEngine rpEngine{
+        *_settings,
+        engineData,
+        mdEngineData,
+        qmCapableEngineData
+    };
     fillEngineBox(_simulationBox);
 
     EXPECT_NO_THROW(

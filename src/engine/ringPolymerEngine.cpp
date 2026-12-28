@@ -44,6 +44,22 @@ namespace engine
 {
 
     /**
+     * @brief Constructs a RingPolymerEngine object with the given settings and
+     * engine data.
+     *
+     * @param settings The simulation settings.
+     * @param engineData The engine data required for the simulation.
+     */
+    RingPolymerEngine::RingPolymerEngine(
+        const Settings &settings,
+        EngineData     &engineData,
+        MDEngineData   &mdEngineData
+    )
+        : MDEngine(settings, engineData, mdEngineData)
+    {
+    }
+
+    /**
      * @brief resizes the vector of physical data for the ring polymer beads
      *
      * @param numberOfBeads

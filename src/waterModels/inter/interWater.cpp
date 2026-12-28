@@ -60,7 +60,7 @@ namespace waterModel
      *
      * @param simulationBox Simulation box containing molecules.
      * @param physicalData Physical data to store energy results.
-     * @param sharedCoulombPot Shared Coulomb potential used by the strategy.
+     * @param coulombPot Shared Coulomb potential used by the strategy.
      * @param cellList Cell list structure used for neighbor searching.
      * @param potentialSettings Reference to the PotentialSettings object used
      * to configure interaction cutoffs and other potential-related parameters
@@ -68,7 +68,7 @@ namespace waterModel
     void InterWater::calculate(
         molsys::SimulationBox       &simulationBox,
         physicalData::PhysicalData  &physicalData,
-        const pot::CoulombPotential &sharedCoulombPot,
+        const pot::CoulombPotential &coulombPot,
         const molsys::CellList      &cellList,
         const PotentialSettings     &potentialSettings
     )
@@ -81,7 +81,7 @@ namespace waterModel
             _state,
             simulationBox,
             physicalData,
-            sharedCoulombPot,
+            coulombPot,
             cellList,
             potentialSettings
         );
@@ -93,7 +93,7 @@ namespace waterModel
      *
      * @param simulationBox Simulation box containing molecules.
      * @param physicalData Physical data to store energy results.
-     * @param sharedCoulombPot Shared Coulomb potential used by the strategy.
+     * @param coulombPot Shared Coulomb potential used by the strategy.
      * @param cellList Cell list structure used for neighbor searching.
      * @param potentialSettings Reference to the PotentialSettings object used
      * to configure interaction cutoffs and other potential-related parameters
@@ -101,7 +101,7 @@ namespace waterModel
     void InterWater::calculateQMMMForces(
         molsys::SimulationBox       &simulationBox,
         physicalData::PhysicalData  &physicalData,
-        const pot::CoulombPotential &sharedCoulombPot,
+        const pot::CoulombPotential &coulombPot,
         const molsys::CellList      &cellList,
         const PotentialSettings     &potentialSettings
     )
@@ -118,7 +118,7 @@ namespace waterModel
                 _state,
                 simulationBox,
                 physicalData,
-                sharedCoulombPot,
+                coulombPot,
                 cellList,
                 potentialSettings
             );
@@ -133,7 +133,7 @@ namespace waterModel
                 _state,
                 simulationBox,
                 physicalData,
-                sharedCoulombPot,
+                coulombPot,
                 cellList,
                 potentialSettings
             );
@@ -148,7 +148,7 @@ namespace waterModel
                 _state,
                 simulationBox,
                 physicalData,
-                sharedCoulombPot,
+                coulombPot,
                 cellList,
                 potentialSettings
             );
@@ -160,7 +160,7 @@ namespace waterModel
      *
      * @param simulationBox Simulation box containing molecules.
      * @param physicalData Physical data to store energy results.
-     * @param sharedCoulombPot Shared Coulomb potential used by the strategy.
+     * @param coulombPot Shared Coulomb potential used by the strategy.
      * @param cellList Cell list structure used for neighbor searching.
      * @param potentialSettings Reference to the PotentialSettings object used
      * to configure interaction cutoffs and other potential-related parameters
@@ -168,7 +168,7 @@ namespace waterModel
     void InterWater::calculateHotspotSmoothingMMForces(
         molsys::SimulationBox       &simulationBox,
         physicalData::PhysicalData  &physicalData,
-        const pot::CoulombPotential &sharedCoulombPot,
+        const pot::CoulombPotential &coulombPot,
         const molsys::CellList      &cellList,
         const PotentialSettings     &potentialSettings
     )
@@ -182,7 +182,7 @@ namespace waterModel
             _state,
             simulationBox,
             physicalData,
-            sharedCoulombPot,
+            coulombPot,
             cellList,
             potentialSettings
         );

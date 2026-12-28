@@ -25,9 +25,12 @@
 
 #include <vector>
 
+#include "enums/jobType.hpp"
 #include "mdEngine.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
+
+class OutputFileSettings;
 
 namespace engine
 {
@@ -47,6 +50,12 @@ namespace engine
             _averageRingPolymerBeadsPhysicalData;
 
        public:
+        RingPolymerEngine(
+            const Settings &settings,
+            EngineData     &engineData,
+            MDEngineData   &mdEngineData
+        );
+
         void writeOutput(
             JobType /*jobType*/,
             const OutputFileSettings &outputSettings

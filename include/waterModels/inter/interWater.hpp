@@ -174,7 +174,7 @@ namespace waterModel
         void calculate(
             molsys::SimulationBox       &simulationBox,
             physicalData::PhysicalData  &physicalData,
-            const pot::CoulombPotential &sharedCoulombPot,
+            const pot::CoulombPotential &coulombPot,
             const molsys::CellList      &cellList,
             const PotentialSettings     &potentialSettings
         );
@@ -182,7 +182,7 @@ namespace waterModel
         void calculateQMMMForces(
             molsys::SimulationBox       &simulationBox,
             physicalData::PhysicalData  &physicalData,
-            const pot::CoulombPotential &sharedCoulombPot,
+            const pot::CoulombPotential &coulombPot,
             const molsys::CellList      &cellList,
             const PotentialSettings     &potentialSettings
         );
@@ -190,7 +190,7 @@ namespace waterModel
         void calculateHotspotSmoothingMMForces(
             molsys::SimulationBox       &simulationBox,
             physicalData::PhysicalData  &physicalData,
-            const pot::CoulombPotential &sharedCoulombPot,
+            const pot::CoulombPotential &coulombPot,
             const molsys::CellList      &cellList,
             const PotentialSettings     &potentialSettings
         );

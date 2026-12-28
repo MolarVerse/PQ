@@ -43,10 +43,15 @@ namespace engine
      * backbone that can run in general combinations of MM and QM engines.
      *
      */
-    class HybridMDEngine : virtual public MDEngine, public QMCapableEngine
+    class HybridMDEngine : public MDEngine, public QMCapableEngine
     {
        public:
-        using MDEngine::MDEngine;
+        explicit HybridMDEngine(
+            const Settings&      settings,
+            EngineData&          engineData,
+            MDEngineData&        mdEngineData,
+            QMCapableEngineData& qmCapableEngineData
+        );
 
         ~HybridMDEngine() override;
 

@@ -41,6 +41,7 @@
 #include "ringPolymerRestartFileOutput.hpp"
 #include "ringPolymerTrajectoryOutput.hpp"
 #include "rstFileOutput.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 #include "stressOutput.hpp"
 #include "systemMemory.hpp"
@@ -61,51 +62,45 @@ namespace engine
 {
 
     /**
-     * @brief constructor
+     * @brief constructor for EngineOutput
      *
-     * @param outputFileSettings
-     * @param referenceSettings
-     * @param unitSettings units of the output files, only referenced, so they
-     * must outlive the output
+     * @param settings The simulation settings containing relevant configuration
+     * for output.
      */
-    EngineOutput::EngineOutput(
-        const OutputFileSettings &outputFileSettings,
-        const ReferenceSettings  &referenceSettings,
-        const UnitSettings       &unitSettings
-    )
-        : _outputFileSettings(outputFileSettings),
-          _energyOutput(outputFileSettings.getFileName(EnergyFile)),
-          _instantEnergyOutput(outputFileSettings.getFileName(InstEnFile)),
-          _infoOutput(outputFileSettings.getFileName(InfoFile)),
-          _trajOutput(outputFileSettings, unitSettings),
+    EngineOutput::EngineOutput(const Settings &settings)
+        : _outputFileSettings(settings.outputFiles),
+          _energyOutput(settings.outputFiles.getFileName(EnergyFile)),
+          _instantEnergyOutput(settings.outputFiles.getFileName(InstEnFile)),
+          _infoOutput(settings.outputFiles.getFileName(InfoFile)),
+          _trajOutput(settings.outputFiles, settings.unitSettings),
           _xyzHybridCenterOutput(
-              outputFileSettings.getFileName(HybridCenterFile),
-              unitSettings
+              settings.outputFiles.getFileName(HybridCenterFile),
+              settings.unitSettings
           ),
-          _rstFileOutput(outputFileSettings.getFileName(RestartFile)),
+          _rstFileOutput(settings.outputFiles.getFileName(RestartFile)),
           _momentumOutput(
-              outputFileSettings.getFileName(MomentumFile),
-              unitSettings
+              settings.outputFiles.getFileName(MomentumFile),
+              settings.unitSettings
           ),
           _virialOutput(
-              outputFileSettings.getFileName(VirialFile),
-              unitSettings
+              settings.outputFiles.getFileName(VirialFile),
+              settings.unitSettings
           ),
           _stressOutput(
-              outputFileSettings.getFileName(StressFile),
-              unitSettings
+              settings.outputFiles.getFileName(StressFile),
+              settings.unitSettings
           ),
-          _boxFileOutput(outputFileSettings.getFileName(BoxFile)),
-          _optOutput(outputFileSettings.getFileName(OptimizationFile)),
-          _rpmdRstFileOutput(outputFileSettings.getFileName(RpmdRestartFile)),
-          _rpmdXyzOutput(outputFileSettings.getFileName(RpmdPositionFile)),
-          _rpmdVelOutput(outputFileSettings.getFileName(RpmdVelocityFile)),
-          _rpmdForceOutput(outputFileSettings.getFileName(RpmdForceFile)),
-          _rpmdChargeOutput(outputFileSettings.getFileName(RpmdChargeFile)),
-          _rpmdEnergyOutput(outputFileSettings.getFileName(RpmdEnergyFile)),
-          _timingsOutput(outputFileSettings.getFileName(TimingsFile)),
-          _referencesOutput(referenceSettings),
-          _cvOutput(outputFileSettings.getFileName(CvFile))
+          _boxFileOutput(settings.outputFiles.getFileName(BoxFile)),
+          _optOutput(settings.outputFiles.getFileName(OptimizationFile)),
+          _rpmdRstFileOutput(settings.outputFiles.getFileName(RpmdRestartFile)),
+          _rpmdXyzOutput(settings.outputFiles.getFileName(RpmdPositionFile)),
+          _rpmdVelOutput(settings.outputFiles.getFileName(RpmdVelocityFile)),
+          _rpmdForceOutput(settings.outputFiles.getFileName(RpmdForceFile)),
+          _rpmdChargeOutput(settings.outputFiles.getFileName(RpmdChargeFile)),
+          _rpmdEnergyOutput(settings.outputFiles.getFileName(RpmdEnergyFile)),
+          _timingsOutput(settings.outputFiles.getFileName(TimingsFile)),
+          _referencesOutput(settings.referenceSettings),
+          _cvOutput(settings.outputFiles.getFileName(CvFile))
     {
     }
 

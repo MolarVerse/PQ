@@ -26,6 +26,7 @@
 #include "engine.hpp"
 #include "enums/jobType.hpp"
 #include "hessianEngine.hpp"
+#include "mdEngine.hpp"
 #include "mmmdEngine.hpp"
 #include "optEngine.hpp"
 #include "qmmdEngine.hpp"
@@ -35,6 +36,7 @@
 
 namespace engine
 {
+
     /**
      * @brief Engine factory
      *
@@ -45,26 +47,89 @@ namespace engine
      */
     static const std::unordered_map<
         JobType,
-        std::function<std::unique_ptr<Engine>(const Settings &settings)>>
+        std::function<std::unique_ptr<Engine>(
+            const Settings      &settings,
+            EngineData          &engineData,
+            MDEngineData        &mdEngineData,
+            OptEngineData       &optEngineData,
+            QMCapableEngineData &qmCapableEngineData
+        )>>
         engineFactory{
             {JobType::MM_OPT,
-             [](const Settings &settings)
-             { return std::make_unique<OptEngine>(settings); }},
+             [](const Settings &settings,
+                EngineData     &engineData,
+                MDEngineData & /*mdEngineData*/,
+                OptEngineData &optEngineData,
+                QMCapableEngineData & /*qmCapableEngineData*/)
+             {
+                 return std::make_unique<OptEngine>(
+                     settings,
+                     engineData,
+                     optEngineData
+                 );
+             }},
             {JobType::MM_HESSIAN,
-             [](const Settings &settings)
-             { return std::make_unique<HessianEngine>(settings); }},
+             [](const Settings &settings,
+                EngineData     &engineData,
+                MDEngineData & /*mdEngineData*/,
+                OptEngineData & /*optEngineData*/,
+                QMCapableEngineData & /*qmCapableEngineData*/)
+             { return std::make_unique<HessianEngine>(settings, engineData); }},
             {JobType::MM_MD,
-             [](const Settings &settings)
-             { return std::make_unique<MMMDEngine>(settings); }},
+             [](const Settings &settings,
+                EngineData     &engineData,
+                MDEngineData   &mdEngineData,
+                OptEngineData & /*optEngineData*/,
+                QMCapableEngineData & /*qmCapableEngineData*/)
+             {
+                 return std::make_unique<MMMDEngine>(
+                     settings,
+                     engineData,
+                     mdEngineData
+                 );
+             }},
             {JobType::QM_MD,
-             [](const Settings &settings)
-             { return std::make_unique<QMMDEngine>(settings); }},
+             [](const Settings &settings,
+                EngineData     &engineData,
+                MDEngineData   &mdEngineData,
+                OptEngineData & /*optEngineData*/,
+                QMCapableEngineData &qmCapableEngineData)
+             {
+                 return std::make_unique<QMMDEngine>(
+                     settings,
+                     engineData,
+                     mdEngineData,
+                     qmCapableEngineData
+                 );
+             }},
             {JobType::RING_POLYMER_QM_MD,
-             [](const Settings &settings)
-             { return std::make_unique<RingPolymerQMMDEngine>(settings); }},
+             [](const Settings &settings,
+                EngineData     &engineData,
+                MDEngineData   &mdEngineData,
+                OptEngineData & /*optEngineData*/,
+                QMCapableEngineData &qmCapableEngineData)
+             {
+                 return std::make_unique<RingPolymerQMMDEngine>(
+                     settings,
+                     engineData,
+                     mdEngineData,
+                     qmCapableEngineData
+                 );
+             }},
             {JobType::QMMM_MD,
-             [](const Settings &settings)
-             { return std::make_unique<QMMMMDEngine>(settings); }},
+             [](const Settings &settings,
+                EngineData     &engineData,
+                MDEngineData   &mdEngineData,
+                OptEngineData & /*optEngineData*/,
+                QMCapableEngineData &qmCapableEngineData)
+             {
+                 return std::make_unique<QMMMMDEngine>(
+                     settings,
+                     engineData,
+                     mdEngineData,
+                     qmCapableEngineData
+                 );
+             }},
         };
 }   // namespace engine
 

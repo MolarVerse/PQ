@@ -116,13 +116,19 @@ void TestRingPolymerEngineOutputGating::SetUp()
     _settings->timings.set_startingTimeByUser(Time::zero());
     _settings->finalize();
 
-    _engine = std::make_unique<engine::RingPolymerQMMDEngine>(*_settings);
+    engine::EngineData          engineData{*_settings};
+    engine::MDEngineData        mdEngineData{*_settings};
+    engine::QMCapableEngineData qmCapableEngineData;
+    _engine = std::make_unique<engine::RingPolymerQMMDEngine>(
+        *_settings,
+        engineData,
+        mdEngineData,
+        qmCapableEngineData
+    );
 
     _engine->addRingPolymerBead(molsys::SimulationBox());
     _engine->addRingPolymerBead(molsys::SimulationBox());
     _engine->resizeRingPolymerBeadPhysicalData(2);
-
-    setup::setupOutputFiles(*_settings, *_engine);
 }
 
 void TestRingPolymerEngineOutputGating::TearDown()

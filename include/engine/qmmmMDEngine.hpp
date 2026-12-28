@@ -49,7 +49,12 @@ namespace engine
         std::unique_ptr<physicalData::PhysicalData> _qmmmPhysicalData;
 
        public:
-        explicit QMMMMDEngine(const Settings &settings);
+        explicit QMMMMDEngine(
+            const Settings      &settings,
+            EngineData          &engineData,
+            MDEngineData        &mdEngineData,
+            QMCapableEngineData &qmCapableEngineData
+        );
 
         ~QMMMMDEngine() override;
 

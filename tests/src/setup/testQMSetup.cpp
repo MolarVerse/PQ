@@ -37,7 +37,6 @@
 #include "qmRunner.hpp"
 #include "qmSettings.hpp"
 #include "qmSetup.hpp"
-#include "qmmdEngine.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "testUtils.hpp"
@@ -255,7 +254,6 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderNotSet)
     Settings settings;
     settings.generalSettings.set_jobTypeByUser(JobType::QM);
     settings.timings.set_numberOfStepsByUser(100U);
-    engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     settings.dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
@@ -269,7 +267,6 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderSetTrue)
     Settings settings;
     settings.generalSettings.set_jobTypeByUser(JobType::QM);
     settings.timings.set_numberOfStepsByUser(100U);
-    engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     settings.dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
@@ -285,7 +282,6 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlus3ob3rdOrderSetFalse)
     Settings settings;
     settings.generalSettings.set_jobTypeByUser(JobType::QM);
     settings.timings.set_numberOfStepsByUser(100U);
-    engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     settings.dftbSettings.setSlakosTypeByUser(SlakosType::THREEOB);
@@ -300,7 +296,6 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlusMatsci)
     Settings settings;
     settings.generalSettings.set_jobTypeByUser(JobType::QM);
     settings.timings.set_numberOfStepsByUser(100U);
-    engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     settings.dftbSettings.setSlakosTypeByUser(SlakosType::MATSCI);
@@ -316,7 +311,6 @@ TEST(TestQMSetup, setupQMMethodAseDftbPlusCustom)
     Settings settings;
     settings.generalSettings.set_jobTypeByUser(JobType::QM);
     settings.timings.set_numberOfStepsByUser(100U);
-    engine::QMMDEngine engine(settings);
 
     settings.qmSettings.set_qmMethodByUser(QMMethod::ASE_DFTBPLUS);
     settings.dftbSettings.setSlakosTypeByUser(SlakosType::CUSTOM);

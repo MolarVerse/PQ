@@ -125,11 +125,7 @@ namespace engine
         static constexpr std::size_t _frameCapacity = 2;
 
        public:
-        explicit EngineOutput(
-            const OutputFileSettings &outputFileSettings,
-            const ReferenceSettings  &referenceSettings,
-            const UnitSettings       &unitSettings
-        );
+        explicit EngineOutput(const Settings &settings);
 
         void writeEnergyFile(
             size_t step,

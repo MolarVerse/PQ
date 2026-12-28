@@ -24,7 +24,7 @@
 #define ENGINE__QM_CAPABLE_ENGINE_HPP
 
 #include <memory>
-#include <mstd/utils/members.hpp>
+#include <mstd/utils.hpp>
 
 namespace QM
 {
@@ -33,6 +33,21 @@ namespace QM
 
 namespace engine
 {
+    /**
+     * @brief Data structure holding QM runner for QM capable engines
+     *
+     * @details This struct encapsulates the QM runner used by QM capable
+     * engines, allowing for proper management and initialization of QM
+     * functionality within the engine.
+     */
+    struct QMCapableEngineData
+    {
+        std::unique_ptr<QM::QMRunner> qmRunner;
+
+        QMCapableEngineData();
+        ~QMCapableEngineData();
+    };
+
     /**
      * @class QMCapableEngine
      *
@@ -48,10 +63,8 @@ namespace engine
         std::unique_ptr<QM::QMRunner> _qmRunner;
 
        public:
-        QMCapableEngine();
+        explicit QMCapableEngine(QMCapableEngineData& qmCapableEngineData);
         virtual ~QMCapableEngine();
-
-        void setQMRunner(std::unique_ptr<QM::QMRunner> qmRunner);
 
        protected:
         INTERNAL_GETTER(_qmRunner);

@@ -77,16 +77,14 @@ TEST_F(TestSetup, setupOutputFilesOptJobUsesPrefixedFilesAndWritesLogHeader)
     _settings->timings.set_numberOfStepsByUser(100U);
     _settings->finalize();
 
-    // the outputs get their final names when the engine is constructed
-    engine::OptEngine optEngine(*_settings);
-
     // what driver::Driver::openLogFile does, the driver does not run here
     out::LogOutput::get().set_fileName(
         _settings->outputFiles.getFileName(LogFile)
     );
     out::LogOutput::get().writeHeader();
+    engine::EngineOutput engineOutput{*_settings};
 
-    EXPECT_NO_THROW(setup::setupOutputFiles(*_settings, optEngine));
+    EXPECT_NO_THROW(setup::setupOutputFiles(*_settings, engineOutput));
     out::LogOutput::get().close();
 
     EXPECT_EQ(
@@ -94,7 +92,7 @@ TEST_F(TestSetup, setupOutputFilesOptJobUsesPrefixedFilesAndWritesLogHeader)
         std::string(PREFIX) + ".log"
     );
     EXPECT_EQ(
-        optEngine.get_engineOutput()->getOptOutput().get_fileName(),
+        engineOutput.getOptOutput().get_fileName(),
         std::string(PREFIX) + ".opt"
     );
     EXPECT_TRUE(std::filesystem::exists(std::string(PREFIX) + ".log"));
@@ -111,12 +109,12 @@ TEST_F(TestSetup, setupOutputFilesHybridPathAssignsCenterFile)
     _settings->timings.set_numberOfStepsByUser(100U);
 
     _settings->finalize();
-    engine::MMMDEngine      mdEngine(*_settings);
-    setup::OutputFilesSetup setup(*_settings, mdEngine);
+    engine::EngineOutput    engineOutput(*_settings);
+    setup::OutputFilesSetup setup(*_settings, engineOutput);
     EXPECT_NO_THROW(setup.setup());
 
     EXPECT_EQ(
-        mdEngine.get_engineOutput()->getXyzHybridCenterOutput().get_fileName(),
+        engineOutput.getXyzHybridCenterOutput().get_fileName(),
         std::string(PREFIX) + ".center.xyz"
     );
 
@@ -132,8 +130,8 @@ TEST_F(TestSetup, setupOutputFilesMDPathPreservesLegacyEnergyFormatByDefault)
     _settings->timings.set_numberOfStepsByUser(100U);
 
     _settings->finalize();
-    engine::MMMDEngine      mdEngine(*_settings);
-    setup::OutputFilesSetup setup(*_settings, mdEngine);
+    engine::EngineOutput    engineOutput(*_settings);
+    setup::OutputFilesSetup setup(*_settings, engineOutput);
     EXPECT_NO_THROW(setup.setup());
 
     // without metadata nothing is written, so the files are not created
@@ -153,12 +151,12 @@ TEST_F(TestSetup, setupOutputFilesMDPathWritesEnabledMetadata)
     _settings->timings.set_numberOfStepsByUser(100U);
 
     _settings->finalize();
-    engine::MMMDEngine      mdEngine(*_settings);
-    setup::OutputFilesSetup setup(*_settings, mdEngine);
+    engine::EngineOutput    engineOutput(*_settings);
+    setup::OutputFilesSetup setup(*_settings, engineOutput);
     EXPECT_NO_THROW(setup.setup());
 
-    mdEngine.get_engineOutput()->getEnergyOutput().close();
-    mdEngine.get_engineOutput()->getInstantEnergyOutput().close();
+    engineOutput.getEnergyOutput().close();
+    engineOutput.getInstantEnergyOutput().close();
 
     std::ifstream energyFile(std::string(PREFIX) + ".en");
     std::ifstream instantEnergyFile(std::string(PREFIX) + ".instant_en");
@@ -189,8 +187,8 @@ TEST_F(TestSetup, setupOutputFilesCreatesNoTrajectoryFilesBeforeTheFirstFrame)
         _settings->timings.set_numberOfStepsByUser(100U);
 
         _settings->finalize();
-        engine::MMMDEngine      mdEngine(*_settings);
-        setup::OutputFilesSetup setup(*_settings, mdEngine);
+        engine::EngineOutput    engineOutput(*_settings);
+        setup::OutputFilesSetup setup(*_settings, engineOutput);
         EXPECT_NO_THROW(setup.setup());
 
         const std::string prefix = PREFIX;
@@ -217,7 +215,7 @@ TEST_F(TestSetup, h5mdTrajectoryNeedsHdf5)
     if (!out::H5mdOutput::available())
     {
         EXPECT_THROW_MSG(
-            engine::MMMDEngine{*_settings},
+            engine::EngineOutput{*_settings},
             exc::CompileTimeException,
             "traj_format = h5md needs PQ built with -DBUILD_WITH_HDF5=ON"
         );
@@ -226,7 +224,7 @@ TEST_F(TestSetup, h5mdTrajectoryNeedsHdf5)
     }
 
     {
-        engine::MMMDEngine mdEngine(*_settings);
+        engine::EngineOutput engineOutput(*_settings);
         EXPECT_TRUE(std::filesystem::exists(std::string(PREFIX) + ".h5md"));
     }
 
@@ -241,8 +239,8 @@ TEST_F(TestSetup, setupOutputFilesRPMDPathRunsWithoutThrowing)
     _settings->timings.set_numberOfStepsByUser(100U);
 
     _settings->finalize();
-    engine::MMMDEngine      mdEngine(*_settings);
-    setup::OutputFilesSetup setup(*_settings, mdEngine);
+    engine::EngineOutput    engineOutput(*_settings);
+    setup::OutputFilesSetup setup(*_settings, engineOutput);
     EXPECT_NO_THROW(setup.setup());
 
     cleanupPrefix();

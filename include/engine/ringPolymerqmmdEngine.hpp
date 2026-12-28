@@ -38,7 +38,12 @@ namespace engine
     class RingPolymerQMMDEngine : public QMMDEngine, public RingPolymerEngine
     {
        public:
-        using QMMDEngine::QMMDEngine;
+        RingPolymerQMMDEngine(
+            const Settings      &settings,
+            EngineData          &engineData,
+            MDEngineData        &mdEngineData,
+            QMCapableEngineData &qmCapableEngineData
+        );
 
         void takeStep() override;
 

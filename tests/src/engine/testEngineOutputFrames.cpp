@@ -108,11 +108,7 @@ namespace
         std::string content;
 
         {
-            engine::EngineOutput output{
-                settings.outputFiles,
-                settings.referenceSettings,
-                settings.unitSettings
-            };
+            engine::EngineOutput output{settings};
 
             const auto                   simulationBox = makeSimulationBox();
             const thermostat::Thermostat thermostat{};
@@ -186,11 +182,7 @@ TEST(TestEngineOutputFrames, aseTrajReplacesTheXyzFiles)
     settings.outputFiles.finalize(settings.generalSettings, true);
 
     {
-        engine::EngineOutput output{
-            settings.outputFiles,
-            settings.referenceSettings,
-            settings.unitSettings
-        };
+        engine::EngineOutput output{settings};
 
         const auto                   simulationBox = makeSimulationBox();
         const thermostat::Thermostat thermostat{};

@@ -16,11 +16,11 @@ set(engine_source_files
     qmmmMDEngine.cpp
 
     engineOutput.cpp
+    engineUtils.cpp
 )
 
 add_library(engine
     ${engine_source_files}
-    engineUtils.cpp
 )
 
 target_include_directories(engine

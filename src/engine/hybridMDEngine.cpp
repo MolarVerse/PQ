@@ -32,6 +32,31 @@
 
 namespace engine
 {
+    /**
+     * @brief Construct a new Hybrid M D Engine object
+     *
+     * @param settings Reference to the global settings object
+     * @param engineData Reference to the engine data object
+     * @param mdEngineData Reference to the MD engine specific data
+     * @param qmCapableEngineData Reference to the QM capable engine specific
+     * data
+     *
+     * @details This constructor initializes the HybridMDEngine by invoking the
+     * constructors of its base classes MDEngine and QMCapableEngine with the
+     * appropriate settings and engine data. It sets up the hybrid MD engine
+     * backbone capable of handling combined QM/MM simulations.
+     */
+    HybridMDEngine::HybridMDEngine(
+        const Settings&      settings,
+        EngineData&          engineData,
+        MDEngineData&        mdEngineData,
+        QMCapableEngineData& qmCapableEngineData
+    )
+        : MDEngine(settings, engineData, mdEngineData),
+          QMCapableEngine(qmCapableEngineData)
+    {
+    }
+
     HybridMDEngine::~HybridMDEngine() = default;
 
     /**

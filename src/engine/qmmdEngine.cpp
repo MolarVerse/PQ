@@ -31,6 +31,25 @@ namespace engine
     QMMDEngine::~QMMDEngine() = default;
 
     /**
+     * @brief Construct a new QM MD Engine object
+     *
+     * @param settings Reference to the simulation settings
+     * @param engineData Reference to the engine data
+     * @param mdEngineData Reference to the MD engine data
+     * @param qmCapableEngineData Reference to the QM capable engine data
+     */
+    QMMDEngine::QMMDEngine(
+        const Settings      &settings,
+        EngineData          &engineData,
+        MDEngineData        &mdEngineData,
+        QMCapableEngineData &qmCapableEngineData
+    )
+        : MDEngine(settings, engineData, mdEngineData),
+          QMCapableEngine(qmCapableEngineData)
+    {
+    }
+
+    /**
      * @brief calculate QM forces
      *
      */

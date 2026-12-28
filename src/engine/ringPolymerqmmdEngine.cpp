@@ -43,6 +43,26 @@ namespace engine
 {
 
     /**
+     * @brief Constructs a RingPolymerQMMDEngine object.
+     *
+     * @param settings The simulation settings.
+     * @param engineData The engine data.
+     * @param mdEngineData The MD engine data.
+     * @param qmCapableEngineData The QM capable engine data.
+     */
+    RingPolymerQMMDEngine::RingPolymerQMMDEngine(
+        const Settings      &settings,
+        EngineData          &engineData,
+        MDEngineData        &mdEngineData,
+        QMCapableEngineData &qmCapableEngineData
+    )
+        : MDEngine(settings, engineData, mdEngineData),
+          QMMDEngine(settings, engineData, mdEngineData, qmCapableEngineData),
+          RingPolymerEngine(settings, engineData, mdEngineData)
+    {
+    }
+
+    /**
      * @brief Takes one step in a ring polymer QM MD simulation.
      *
      * @details The step is taken in the following order:

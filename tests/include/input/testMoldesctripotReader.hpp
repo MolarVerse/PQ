@@ -25,9 +25,7 @@
 
 #include <gtest/gtest.h>
 
-#include <memory>
-
-#include "mmmdEngine.hpp"
+#include "settings.hpp"
 #include "simulationBox.hpp"
 
 /**
@@ -39,27 +37,8 @@
 class TestMoldescriptorReader : public ::testing::Test
 {
    protected:
-    std::unique_ptr<Settings> _settings;
-    molsys::SimulationBox     _simulationBox;
-
-    [[nodiscard]]
-    static std::unique_ptr<engine::Engine> _makeEngine(
-        const Settings &settings
-    );
-
-    void SetUp() override;
+    Settings              _settings;
+    molsys::SimulationBox _simulationBox;
 };
-
-inline std::unique_ptr<engine::Engine> TestMoldescriptorReader::_makeEngine(
-    const Settings &settings
-)
-{
-    return std::make_unique<engine::MMMDEngine>(settings);
-}
-
-inline void TestMoldescriptorReader::SetUp()
-{
-    _settings = std::make_unique<Settings>();
-}
 
 #endif

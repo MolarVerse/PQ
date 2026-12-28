@@ -278,8 +278,11 @@ namespace engine
      *
      * @param settings The settings object containing simulation parameters.
      */
-    HessianEngine::HessianEngine(const Settings &settings)
-        : Engine(settings),
+    HessianEngine::HessianEngine(
+        const Settings &settings,
+        EngineData     &engineData
+    )
+        : Engine(settings, engineData),
           _physicalDataOld(std::make_unique<physicalData::PhysicalData>())
     {
     }

@@ -28,6 +28,7 @@
 #include "generalSettings.hpp"
 #include "globalTimer.hpp"
 #include "hybridConfigurator.hpp"
+#include "integrator.hpp"
 #include "interrupt.hpp"
 #include "kinetics.hpp"
 #include "logOutput.hpp"
@@ -41,7 +42,6 @@
 #include "terminalProgressBar.hpp"
 #include "thermostat.hpp"
 #include "timingsSettings.hpp"
-#include "velocityVerlet.hpp"
 #include "virial.hpp"
 
 #ifdef WITH_MPI
@@ -52,12 +52,34 @@ namespace engine
 {
 
     /**
+     * @brief Constructor for MDEngineData
+     *
+     * @details Initializes the integrator, thermostat, and manostat components
+     * required for molecular dynamics simulations. The integrator is set to
+     * nullptr, while the thermostat and manostat are initialized with default
+     * settings or settings provided by the user.
+     */
+    MDEngineData::MDEngineData(const Settings &settings)
+        : integrator(nullptr),
+          thermostat(std::make_unique<thermostat::Thermostat>()),
+          manostat(
+              std::make_unique<manostat::Manostat>(settings.manostatSettings)
+          )
+    {
+    }
+    MDEngineData::~MDEngineData() = default;
+
+    /**
      * @brief Constructor for MDEngine
      *
      * @details This constructor initializes the MDEngine with default settings.
      */
-    MDEngine::MDEngine(const Settings &settings)
-        : Engine(settings),
+    MDEngine::MDEngine(
+        const Settings &settings,
+        EngineData     &engineData,
+        MDEngineData   &mdEngineData
+    )
+        : Engine(settings, engineData),
           _resetKinetics(
               std::make_unique<kinetics::ResetKinetics>(settings.resetKinetics)
           ),
@@ -67,11 +89,12 @@ namespace engine
                   settings.hybridSettings
               )
           ),
-          _integrator(std::make_unique<integrator::VelocityVerlet>()),
-          _thermostat(std::make_unique<thermostat::Thermostat>()),
-          _manostat(
-              std::make_unique<manostat::Manostat>(settings.manostatSettings)
-          )
+          _integrator(
+              mdEngineData.integrator ? std::move(mdEngineData.integrator)
+                                      : nullptr
+          ),
+          _thermostat(std::move(mdEngineData.thermostat)),
+          _manostat(std::move(mdEngineData.manostat))
     {
     }
 
@@ -370,40 +393,6 @@ namespace engine
         }
 
         physData.reset();
-    }
-
-    /**
-     * @brief set the integrator for the MD engine
-     *
-     * @param integrator unique pointer to the integrator
-     */
-    void MDEngine::setIntegrator(
-        std::unique_ptr<integrator::Integrator> integrator
-    )
-    {
-        _integrator = std::move(integrator);
-    }
-
-    /**
-     * @brief set the thermostat for the MD engine
-     *
-     * @param thermostat unique pointer to the thermostat
-     */
-    void MDEngine::setThermostat(
-        std::unique_ptr<thermostat::Thermostat> thermostat
-    )
-    {
-        _thermostat = std::move(thermostat);
-    }
-
-    /**
-     * @brief set the manostat for the MD engine
-     *
-     * @param manostat unique pointer to the manostat
-     */
-    void MDEngine::setManostat(std::unique_ptr<manostat::Manostat> manostat)
-    {
-        _manostat = std::move(manostat);
     }
 
 }   // namespace engine

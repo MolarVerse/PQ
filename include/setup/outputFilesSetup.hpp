@@ -26,14 +26,17 @@
 #include <mstd/types.hpp>
 namespace engine
 {
-    class Engine;   // forward declaration
+    class EngineOutput;   // forward declaration
 }   // namespace engine
 
 struct Settings;   // forward declaration
 
 namespace setup
 {
-    void setupOutputFiles(const Settings &settings, engine::Engine &engine);
+    void setupOutputFiles(
+        const Settings       &settings,
+        engine::EngineOutput &engineOutput
+    );
 
     /**
      * @class OutputFilesSetup
@@ -44,13 +47,13 @@ namespace setup
     class OutputFilesSetup
     {
        private:
-        mstd::ConstRef<Settings> _settings;
-        engine::Engine          &_engine;
+        mstd::ConstRef<Settings>        _settings;
+        mstd::Ref<engine::EngineOutput> _engineOutput;
 
        public:
         explicit OutputFilesSetup(
-            const Settings &settings,
-            engine::Engine &engine
+            const Settings       &settings,
+            engine::EngineOutput &engineOutput
         );
 
         void setup();

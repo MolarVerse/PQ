@@ -39,6 +39,25 @@ namespace opt
 
 namespace engine
 {
+
+    /**
+     * @brief Data structure for initializing OptEngine with pre-constructed
+     * components.
+     *
+     * @details This structure holds unique pointers to the optimizer, learning
+     * rate strategy, and evaluator, allowing for flexible initialization of the
+     * OptEngine.
+     */
+    struct OptEngineData
+    {
+        std::unique_ptr<opt::Optimizer>            optimizer;
+        std::unique_ptr<opt::LearningRateStrategy> learningRateStrategy;
+        std::unique_ptr<opt::Evaluator>            evaluator;
+
+        OptEngineData();
+        ~OptEngineData();
+    };
+
     /**
      * @class OptEngine
      *
@@ -56,7 +75,11 @@ namespace engine
         bool _optStopped = false;
 
        public:
-        explicit OptEngine(const Settings &settings);
+        explicit OptEngine(
+            const Settings &settings,
+            EngineData     &engineData,
+            OptEngineData  &optEngineData
+        );
         ~OptEngine() override;
 
         void run() override;
@@ -82,12 +105,6 @@ namespace engine
 
         [[nodiscard]]
         static std::string notConvergedMessage(size_t nEpochs);
-
-        void setOptimizer(std::unique_ptr<opt::Optimizer> optimizer);
-        void setLearningRateStrategy(
-            std::unique_ptr<opt::LearningRateStrategy> learningRateStrategy
-        );
-        void setEvaluator(std::unique_ptr<opt::Evaluator> evaluator);
 
        private:
         void _evaluate();

@@ -28,7 +28,6 @@
 #include "generalSettings.hpp"
 #include "infoOutput.hpp"
 #include "logOutput.hpp"
-#include "mdEngine.hpp"
 #include "outputFileSettings.hpp"
 #include "settings.hpp"
 #include "timingsSettings.hpp"
@@ -40,9 +39,12 @@ namespace setup
      * @brief wrapper function to setup output files
      *
      */
-    void setupOutputFiles(const Settings &settings, engine::Engine &engine)
+    void setupOutputFiles(
+        const Settings       &settings,
+        engine::EngineOutput &engineOutput
+    )
     {
-        OutputFilesSetup outputFilesSetup(settings, engine);
+        OutputFilesSetup outputFilesSetup(settings, engineOutput);
         outputFilesSetup.setup();
 
         out::LogOutput::get().writeSetup("Output Files", true);
@@ -54,10 +56,10 @@ namespace setup
      * @param engine
      */
     OutputFilesSetup::OutputFilesSetup(
-        const Settings &settings,
-        engine::Engine &engine
+        const Settings       &settings,
+        engine::EngineOutput &engineOutput
     )
-        : _settings(settings), _engine(engine)
+        : _settings(settings), _engineOutput(engineOutput)
     {
     }
 
@@ -71,17 +73,11 @@ namespace setup
 
         if (isMDJobType(_settings->generalSettings.get_jobType()))
         {
-            auto &mdEngine = dynamic_cast<engine::MDEngine &>(_engine);
-
             if (outputFileSettings.get_includeOutputMetadata())
             {
                 const auto timeStep = _settings->timings.get_timeStep();
-                _engine.get_engineOutput()->getEnergyOutput().writeHeader(
-                    timeStep
-                );
-                mdEngine.get_engineOutput()
-                    ->getInstantEnergyOutput()
-                    .writeHeader(timeStep);
+                _engineOutput->getEnergyOutput().writeHeader(timeStep);
+                _engineOutput->getInstantEnergyOutput().writeHeader(timeStep);
             }
         }
     }

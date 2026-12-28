@@ -34,7 +34,6 @@
 #include "hessianSettings.hpp"
 #include "inputFileReader.hpp"
 #include "manostatSettings.hpp"
-#include "optEngine.hpp"
 #include "optimizerSettings.hpp"
 #include "potentialSettings.hpp"
 #include "qmSettings.hpp"
@@ -54,7 +53,6 @@ class TestInputValidation : public ::testing::Test
     // the reader parses into its own settings, so that marking a keyword as
     // set does not change the values that a test put into _settings
     Settings                                _readerSettings;
-    std::unique_ptr<engine::OptEngine>      _engine;
     std::unique_ptr<input::InputFileReader> _reader;
 
     void SetUp() override;
@@ -106,7 +104,6 @@ void TestInputValidation::SetUp()
     _settings.dftbSettings.set_useThirdOrderDftbByUser(false);
     _settings.fennolSettings.set_fennolModelPathByUser("");
 
-    _engine = std::make_unique<engine::OptEngine>(_settings);
     _reader = std::make_unique<input::InputFileReader>(
         "input.in",
         _readerSettings,

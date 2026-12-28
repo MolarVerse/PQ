@@ -24,6 +24,7 @@
 
 #include <filesystem>
 #include <memory>
+#include <type_traits>
 
 #include "celllist.hpp"
 #include "constraints.hpp"
@@ -35,45 +36,73 @@
 #include "intraNonBonded.hpp"
 #include "intraWater.hpp"
 #include "physicalData.hpp"
-#include "potentialBruteForce.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
 
 namespace engine
 {
+    static_assert(std::is_destructible_v<physicalData::PhysicalData>);
+    static_assert(std::is_destructible_v<constraints::Constraints>);
+    static_assert(std::is_destructible_v<waterModel::IntraWater>);
+    static_assert(std::is_destructible_v<waterModel::InterWater>);
+    static_assert(std::is_destructible_v<pot::Potential>);
+    static_assert(std::is_destructible_v<ff::ForceField>);
+    static_assert(std::is_destructible_v<cv::BiasManager>);
+    static_assert(std::is_destructible_v<molsys::SimulationBox>);
+    static_assert(std::is_destructible_v<molsys::CellList>);
+    static_assert(std::is_destructible_v<intraNonBonded::IntraNonBonded>);
+
+    /**
+     * @brief Construct an EngineData object with default components.
+     *
+     * @param settings The simulation settings used to initialize the engine
+     * data.
+     */
+    EngineData::EngineData(const Settings &settings)
+        : engineOutput(std::make_unique<EngineOutput>(settings)),
+          averagePhysicalData(std::make_unique<physicalData::PhysicalData>()),
+          physicalData(std::make_unique<physicalData::PhysicalData>()),
+          constraints(
+              std::make_unique<constraints::Constraints>(
+                  settings.constraintSettings
+              )
+          ),
+          intraWater(nullptr),
+          interWater(nullptr),
+          potential(nullptr),
+          forceField(std::make_unique<ff::ForceField>(settings.hybridSettings)),
+          biasManager(std::make_unique<cv::BiasManager>()),
+          simulationBox(std::make_unique<molsys::SimulationBox>()),
+          cellList(std::make_unique<molsys::CellList>())
+    {
+    }
+
+    EngineData::~EngineData() = default;
+
     /**
      * @brief Construct an Engine object with default simulation components.
      *
      * @details Initializes virial, potential, physical data, simulation box,
      * cell list, intra-non-bonded handler, force field, and constraints.
      */
-    Engine::Engine(const Settings &settings)
-        : _engineOutput(
-              std::make_unique<EngineOutput>(
-                  settings.outputFiles,
-                  settings.referenceSettings,
-                  settings.unitSettings
-              )
-          ),
-          _averagePhysicalData{std::make_unique<physicalData::PhysicalData>()},
-          _physicalData{std::make_unique<physicalData::PhysicalData>()},
-          _constraints{std::make_unique<constraints::Constraints>(
-              settings.constraintSettings
-          )},
+    Engine::Engine(const Settings &settings, EngineData &engineData)
+        : _engineOutput(std::move(engineData.engineOutput)),
+          _averagePhysicalData{std::move(engineData.averagePhysicalData)},
+          _physicalData{std::move(engineData.physicalData)},
+          _constraints{std::move(engineData.constraints)},
           _intraWater{
-              std::make_unique<waterModel::IntraWater>(settings.hybridSettings)
+              engineData.intraWater ? std::move(engineData.intraWater) : nullptr
           },
           _interWater{
-              std::make_unique<waterModel::InterWater>(settings.hybridSettings)
+              engineData.interWater ? std::move(engineData.interWater) : nullptr
           },
-          _potential{std::make_unique<pot::PotentialBruteForce>(settings)},
-          _forceField{std::make_unique<ff::ForceField>(settings.hybridSettings
-          )},
-          _biasManager{std::make_unique<cv::BiasManager>()},
-          _simulationBox{
-              std::make_unique<molsys::SimulationBox>(molsys::SimulationBox())
+          _potential{
+              engineData.potential ? std::move(engineData.potential) : nullptr
           },
-          _cellList{std::make_unique<molsys::CellList>()},
+          _forceField{std::move(engineData.forceField)},
+          _biasManager{std::move(engineData.biasManager)},
+          _simulationBox{std::move(engineData.simulationBox)},
+          _cellList{std::move(engineData.cellList)},
           _settings{settings}
     {
     }
@@ -113,105 +142,10 @@ namespace engine
     }
 
     /**
-     * @brief set the inter-water interactions handler
-     *
-     * @param interWater The new inter-water handler to use
-     */
-    void Engine::setInterWater(
-        std::unique_ptr<waterModel::InterWater> interWater
-    )
-    {
-        _interWater = std::move(interWater);
-    }
-
-    /**
-     * @brief set the intra-water interactions handler
-     *
-     * @param intraWater The new intra-water handler to use
-     */
-    void Engine::setIntraWater(
-        std::unique_ptr<waterModel::IntraWater> intraWater
-    )
-    {
-        _intraWater = std::move(intraWater);
-    }
-
-    /**
-     * @brief take ownership of the simulation box
-     *
-     * @details defined out of line, because destroying the old box needs the
-     * complete type, while engine.hpp only forward declares it
-     *
-     * @param simulationBox
-     */
-    void Engine::setSimulationBox(
-        std::unique_ptr<molsys::SimulationBox> simulationBox
-    )
-    {
-        _simulationBox = std::move(simulationBox);
-    }
-
-    /**
-     * @brief set the potential
-     *
-     * @param potential The new potential to use
-     */
-    void Engine::setPotential(std::unique_ptr<pot::Potential> potential)
-    {
-        _potential = std::move(potential);
-    }
-
-    /**
      * @brief set the current step
      *
      * @param step
      */
     void Engine::_setStep(size_t step) { _step = step; }
-
-    /**
-     * @brief set the current physical data
-     *
-     * @param physicalData
-     */
-    void Engine::setPhysicalData(
-        std::unique_ptr<physicalData::PhysicalData> physicalData
-    )
-    {
-        _physicalData = std::move(physicalData);
-    }
-
-    /**
-     * @brief set the force field for the engine
-     *
-     * @param forceField
-     */
-    void Engine::setForceField(std::unique_ptr<ff::ForceField> forceField)
-    {
-        _forceField = std::move(forceField);
-    }
-
-    /**
-     * @brief set the constraints for the engine
-     *
-     * @param constraints
-     */
-    void Engine::setConstraints(
-        std::unique_ptr<constraints::Constraints> constraints
-    )
-    {
-        _constraints = std::move(constraints);
-    }
-
-    /**
-     * @brief set the intra-non-bonded interactions handler
-     *
-     * @param intraNonBonded
-     */
-    void Engine::setIntraNonBonded(
-        std::unique_ptr<intraNonBonded::IntraNonBonded> intraNonBonded
-    )
-    {
-        _intraNonBonded = std::move(intraNonBonded);
-    }
 
 }   // namespace engine

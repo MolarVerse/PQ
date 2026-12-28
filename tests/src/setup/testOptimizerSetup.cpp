@@ -91,7 +91,6 @@ TEST_F(TestOptimizerSetup, setupLearningRateStrategyConstant)
     _settings->optimizerSettings.set_lRStrategyByUser(LearningRate::CONSTANT);
     _settings->optimizerSettings.set_initialLearningRateByUser(0.25);
 
-    engine::OptEngine     optEngine{*_settings};
     setup::OptimizerSetup setup(*_settings, _simulationBox);
     setup.setupLearningRateStrategy(_learningRateStrategy);
     EXPECT_DOUBLE_EQ(_learningRateStrategy->getLearningRate(), 0.25);
@@ -106,8 +105,6 @@ TEST_F(TestOptimizerSetup, setupLearningRateStrategyConstantDecay)
     _settings->optimizerSettings.set_initialLearningRateByUser(0.5);
     _settings->optimizerSettings.set_learningRateDecayByUser(0.1);
     _settings->optimizerSettings.set_lRupdateFrequencyByUser(1);
-
-    engine::OptEngine optEngine{*_settings};
 
     setup::OptimizerSetup setup(*_settings, _simulationBox);
     setup.setupLearningRateStrategy(_learningRateStrategy);
@@ -124,7 +121,6 @@ TEST_F(TestOptimizerSetup, setupLearningRateStrategyExpDecay)
     _settings->optimizerSettings.set_learningRateDecayByUser(0.3);
     _settings->optimizerSettings.set_lRupdateFrequencyByUser(2);
 
-    engine::OptEngine     optEngine{*_settings};
     setup::OptimizerSetup setup(*_settings, _simulationBox);
     setup.setupLearningRateStrategy(_learningRateStrategy);
     EXPECT_DOUBLE_EQ(_learningRateStrategy->getLearningRate(), 1.0);
@@ -143,7 +139,6 @@ TEST_F(
     // workflow — no setter for clearing the optional. So we rely on the
     // baseline from resetOptimizerSettings() above not setting it.
 
-    engine::OptEngine     optEngine{*_settings};
     setup::OptimizerSetup setup(*_settings, _simulationBox);
 
     // Set decay then unset is not possible; this test only runs successfully
@@ -166,7 +161,6 @@ TEST_F(TestOptimizerSetup, setupLearningRateStrategyLineSearchThrows)
     _settings->optimizerSettings.set_lRStrategyByUser(
         LearningRate::LINESEARCH_WOLFE
     );
-    engine::OptEngine     optEngine{*_settings};
     setup::OptimizerSetup setup(*_settings, _simulationBox);
     EXPECT_THROW_MSG(
         setup.setupLearningRateStrategy(_learningRateStrategy),
@@ -184,7 +178,6 @@ TEST_F(TestOptimizerSetup, setupMinMaxLRAcceptsValidRange)
     _settings->optimizerSettings.set_minLearningRateByUser(0.01);
     _settings->optimizerSettings.set_maxLearningRateByUser(1.0);
 
-    engine::OptEngine     optEngine{*_settings};
     setup::OptimizerSetup setup(*_settings, _simulationBox);
     setup.setupLearningRateStrategy(_learningRateStrategy);
     EXPECT_NO_THROW(setup.setupMinMaxLR(_learningRateStrategy));
@@ -201,7 +194,6 @@ TEST_F(TestOptimizerSetup, setupMinMaxLRWorksWithoutAMaxLearningRate)
     optimizerSettings.set_minLearningRateByUser(0.001);
     ASSERT_FALSE(optimizerSettings.isMaxLearningRateSetByUser());
 
-    engine::OptEngine     optEngine{*_settings};
     setup::OptimizerSetup setup(*_settings, _simulationBox);
     setup.setupLearningRateStrategy(_learningRateStrategy);
     EXPECT_NO_THROW(setup.setupMinMaxLR(_learningRateStrategy));
@@ -214,7 +206,6 @@ TEST_F(TestOptimizerSetup, setupMinMaxLRThrowsWhenMinGreaterThanMax)
     _settings->optimizerSettings.set_minLearningRateByUser(1.0);
     _settings->optimizerSettings.set_maxLearningRateByUser(0.5);
 
-    engine::OptEngine     optEngine{*_settings};
     setup::OptimizerSetup setup(*_settings, _simulationBox);
     setup.setupLearningRateStrategy(_learningRateStrategy);
     EXPECT_THROW_MSG(
@@ -234,7 +225,6 @@ TEST_F(TestOptimizerSetup, setupEmptyOptimizerSteepestDescent)
         OptimizerType::STEEPEST_DESCENT
     );
 
-    engine::OptEngine     optEngine{*_settings};
     setup::OptimizerSetup setup(*_settings, _simulationBox);
     setup.setupEmptyOptimizer(_optimizer);
     ASSERT_NE(_optimizer, nullptr);
@@ -246,7 +236,6 @@ TEST_F(TestOptimizerSetup, setupEmptyOptimizerAdam)
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->optimizerSettings.set_optimizerByUser(OptimizerType::ADAM);
 
-    engine::OptEngine     optEngine{*_settings};
     setup::OptimizerSetup setup(*_settings, _simulationBox);
     setup.setupEmptyOptimizer(_optimizer);
     ASSERT_NE(_optimizer, nullptr);
@@ -268,7 +257,6 @@ TEST_F(TestOptimizerSetup, setupConvergenceWritesIntoOptimizer)
     _settings->convSettings.set_useMaxForceConvByUser(true);
     _settings->convSettings.set_useRMSForceConvByUser(true);
 
-    engine::OptEngine     optEngine{*_settings};
     setup::OptimizerSetup setup(*_settings, _simulationBox);
     setup.setupEmptyOptimizer(_optimizer);
     EXPECT_NO_THROW(setup.setupConvergence(_optimizer));
@@ -285,7 +273,6 @@ TEST_F(TestOptimizerSetup, setupEvaluatorMMOpt)
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->generalSettings.set_jobTypeByUser(JobType::MM_OPT);
 
-    engine::OptEngine     optEngine{*_settings};
     setup::OptimizerSetup setup(*_settings, _simulationBox);
     EXPECT_NO_THROW(setup.setupEvaluator(_evaluator));
 }
@@ -295,7 +282,6 @@ TEST_F(TestOptimizerSetup, setupEvaluatorUnknownJobThrows)
     resetOptimizerSettings(_settings->optimizerSettings);
     _settings->generalSettings.set_jobTypeByUser(JobType::QM_MD);
 
-    engine::OptEngine     optEngine{*_settings};
     setup::OptimizerSetup setup(*_settings, _simulationBox);
     EXPECT_THROW_MSG(
         setup.setupEvaluator(_evaluator),
@@ -317,7 +303,6 @@ TEST_F(TestOptimizerSetup, setupWiresOptimizerAndLearningRateAndEvaluator)
     _settings->optimizerSettings.set_lRStrategyByUser(LearningRate::CONSTANT);
     _settings->optimizerSettings.set_initialLearningRateByUser(0.05);
 
-    engine::OptEngine     optEngine{*_settings};
     setup::OptimizerSetup setup(*_settings, _simulationBox);
     EXPECT_NO_THROW(setup.setup(_learningRateStrategy, _evaluator, _optimizer));
 }
@@ -332,7 +317,8 @@ TEST_F(TestOptimizerSetup, hessianOptimizationValidatesLearningRateBounds)
     _settings->optimizerSettings.set_maxLearningRateByUser(0.5);
 
     _settings->hessianSettings.set_optimizeBeforeHessianByUser(true);
-    engine::HessianEngine hessianEngine{*_settings};
+    engine::EngineData    engineData{*_settings};
+    engine::HessianEngine hessianEngine{*_settings, engineData};
     EXPECT_THROW_MSG(
         hessianEngine.run(),
         exc::UserInputException,

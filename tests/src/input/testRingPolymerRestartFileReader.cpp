@@ -36,7 +36,6 @@
 #include "ringPolymerRestartFileOutput.hpp"
 #include "ringPolymerRestartFileReader.hpp"
 #include "ringPolymerSettings.hpp"
-#include "ringPolymerqmmdEngine.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "throwWithMessage.hpp"
@@ -80,8 +79,8 @@ namespace
 class TestRingPolymerRestartFileReader : public ::testing::Test
 {
    protected:
-    std::unique_ptr<Settings>                      _settings;
-    std::unique_ptr<engine::RingPolymerQMMDEngine> _engine;
+    std::unique_ptr<Settings>          _settings;
+    std::vector<molsys::SimulationBox> _beads;
 
     void SetUp() override;
 
@@ -98,9 +97,8 @@ void TestRingPolymerRestartFileReader::SetUp()
 
     _settings->finalize();
 
-    _engine = std::make_unique<engine::RingPolymerQMMDEngine>(*_settings);
-    _engine->addRingPolymerBead(makeBead("H"));
-    _engine->addRingPolymerBead(makeBead("O"));
+    _beads.push_back(makeBead("H"));
+    _beads.push_back(makeBead("O"));
 }
 
 void TestRingPolymerRestartFileReader::TearDown()
@@ -125,28 +123,26 @@ TEST_F(TestRingPolymerRestartFileReader, readsPositionsVelocitiesAndForces)
         FILE_NAME,
         *_settings
     );
-    ASSERT_NO_THROW(reader.read(_engine->getRingPolymerBeads()));
-
-    const auto &beads = _engine->getRingPolymerBeads();
+    ASSERT_NO_THROW(reader.read(_beads));
 
     EXPECT_EQ(
-        beads[0].getAtoms()[0]->getPosition(),
+        _beads[0].getAtoms()[0]->getPosition(),
         linalg::Vec3D(1, 2, 3) * angstrom
     );
     EXPECT_EQ(
-        beads[0].getAtoms()[1]->getVelocity(),
+        _beads[0].getAtoms()[1]->getVelocity(),
         linalg::Vec3D(.4, .5, .6) * angstrom / s
     );
     EXPECT_EQ(
-        beads[0].getAtoms()[1]->getForce(),
+        _beads[0].getAtoms()[1]->getForce(),
         linalg::Vec3D(40, 50, 60) * kcal_per_mol / angstrom
     );
     EXPECT_EQ(
-        beads[1].getAtoms()[0]->getPosition(),
+        _beads[1].getAtoms()[0]->getPosition(),
         linalg::Vec3D(7, 8, 9) * angstrom
     );
     EXPECT_EQ(
-        beads[1].getAtoms()[1]->getForce(),
+        _beads[1].getAtoms()[1]->getForce(),
         linalg::Vec3D(11, 12, 13) * kcal_per_mol / angstrom
     );
 }
@@ -173,12 +169,11 @@ TEST_F(TestRingPolymerRestartFileReader, skipsCommentsAndEmptyLinesAndAccepts21)
         *_settings
     );
 
-    EXPECT_NO_THROW(reader.read(_engine->getRingPolymerBeads()));
+    EXPECT_NO_THROW(reader.read(_beads));
     EXPECT_EQ(
-        _engine->getRingPolymerBeads()[0]
-            .getAtoms()[1]
-            ->getForce()
-            .numerical_value_in(kcal_per_mol / angstrom),
+        _beads[0].getAtoms()[1]->getForce().numerical_value_in(
+            kcal_per_mol / angstrom
+        ),
         linalg::Vec3D(4, 5, 6)
     );
 }
@@ -200,7 +195,7 @@ TEST_F(TestRingPolymerRestartFileReader, tooFewLinesThrow)
     );
 
     ASSERT_THROW_MSG(
-        reader.read(_engine->getRingPolymerBeads()),
+        reader.read(_beads),
         exc::RingPolymerRestartFileException,
         "Error reading ring polymer restart file"
     );
@@ -222,7 +217,7 @@ TEST_F(TestRingPolymerRestartFileReader, wrongNumberOfElementsThrows)
     );
 
     ASSERT_THROW_MSG(
-        reader.read(_engine->getRingPolymerBeads()),
+        reader.read(_beads),
         exc::RingPolymerRestartFileException,
         "Error in line 2: Atom section must have 12 or 21 elements"
     );
@@ -242,13 +237,10 @@ TEST_F(TestRingPolymerRestartFileReader, wrapperUsesSettings)
     );
 
     ASSERT_NO_THROW(
-        input::ringPolymer::readRingPolymerRestartFile(
-            *_settings,
-            _engine->getRingPolymerBeads()
-        )
+        input::ringPolymer::readRingPolymerRestartFile(*_settings, _beads)
     );
     EXPECT_EQ(
-        _engine->getRingPolymerBeads()[1].getAtoms()[0]->getPosition(),
+        _beads[1].getAtoms()[0]->getPosition(),
         linalg::Vec3D(7, 8, 9) * angstrom
     );
 }
@@ -258,10 +250,8 @@ TEST_F(TestRingPolymerRestartFileReader, wrapperUsesSettings)
  */
 TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
 {
-    auto &beads = _engine->getRingPolymerBeads();
-
     double value = 0.25;
-    for (auto &bead : beads)
+    for (auto &bead : _beads)
     {
         for (auto &atom : bead.getAtoms())
         {
@@ -281,11 +271,11 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
     }
 
     out::RingPolymerRestartFileOutput writer(FILE_NAME);
-    writer.write(beads);
+    writer.write(_beads);
     writer.close();
 
     auto expected = std::vector<linalg::Vec3D>();
-    for (const auto &bead : beads)
+    for (const auto &bead : _beads)
     {
         for (const auto &atom : bead.getAtoms())
         {
@@ -294,7 +284,7 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
         }
     }
 
-    for (auto &bead : beads)
+    for (auto &bead : _beads)
     {
         for (auto &atom : bead.getAtoms())
         {
@@ -308,10 +298,10 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
         FILE_NAME,
         *_settings
     );
-    ASSERT_NO_THROW(reader.read(beads));
+    ASSERT_NO_THROW(reader.read(_beads));
 
     size_t atomIndex = 0;
-    for (const auto &bead : beads)
+    for (const auto &bead : _beads)
     {
         for (const auto &atom : bead.getAtoms())
         {

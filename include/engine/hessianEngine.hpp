@@ -50,7 +50,10 @@ namespace engine
         bool _optStopped = false;
 
        public:
-        explicit HessianEngine(const Settings &settings);
+        explicit HessianEngine(
+            const Settings &settings,
+            EngineData     &engineData
+        );
         ~HessianEngine() override;
 
         void run() override;

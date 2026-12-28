@@ -76,9 +76,11 @@ namespace
             benchmarkSetup::cutoff
         );
 
-        PotentialType forceCalculation{settings.hybridSettings};
-        forceCalculation.makeCoulombPotential(
-            pot::CoulombShiftedPotential(settings.potentialSettings)
+        PotentialType forceCalculation{settings};
+        forceCalculation.setCoulombPotential(
+            std::make_unique<pot::CoulombShiftedPotential>(
+                settings.potentialSettings
+            )
         );
         forceCalculation.setNonCoulombPotential(makeNonCoulombPotential());
 

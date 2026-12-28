@@ -82,6 +82,27 @@ namespace engine
 {
     class EngineOutput;
 
+    struct EngineData
+    {
+        std::unique_ptr<EngineOutput>                   engineOutput;
+        std::unique_ptr<physicalData::PhysicalData>     averagePhysicalData;
+        std::unique_ptr<physicalData::PhysicalData>     physicalData;
+        std::unique_ptr<constraints::Constraints>       constraints;
+        std::unique_ptr<intraNonBonded::IntraNonBonded> intraNonBonded;
+
+        std::unique_ptr<waterModel::IntraWater> intraWater;
+        std::unique_ptr<waterModel::InterWater> interWater;
+
+        std::unique_ptr<pot::Potential>        potential;
+        std::unique_ptr<ff::ForceField>        forceField;
+        std::unique_ptr<cv::BiasManager>       biasManager;
+        std::unique_ptr<molsys::SimulationBox> simulationBox;
+        std::unique_ptr<molsys::CellList>      cellList;
+
+        explicit EngineData(const Settings &settings);
+        ~EngineData();
+    };
+
     /**
      * @class Engine
      *
@@ -113,7 +134,7 @@ namespace engine
         mstd::ConstRef<Settings> _settings;
 
        public:
-        explicit Engine(const Settings &settings);
+        explicit Engine(const Settings &settings, EngineData &engineData);
         virtual ~Engine();
 
         virtual void run() = 0;
@@ -130,26 +151,6 @@ namespace engine
         ) const;
 
         [[nodiscard]] size_t getStep() const;
-
-        void setPotential(std::unique_ptr<pot::Potential> potential);
-
-        void setInterWater(std::unique_ptr<waterModel::InterWater> interWater);
-        void setIntraWater(std::unique_ptr<waterModel::IntraWater> intraWater);
-
-        void setSimulationBox(
-            std::unique_ptr<molsys::SimulationBox> simulationBox
-        );
-
-        void setPhysicalData(
-            std::unique_ptr<physicalData::PhysicalData> physicalData
-        );
-        void setIntraNonBonded(
-            std::unique_ptr<intraNonBonded::IntraNonBonded> intraNonBonded
-        );
-        void setForceField(std::unique_ptr<ff::ForceField> forceField);
-        void setConstraints(
-            std::unique_ptr<constraints::Constraints> constraints
-        );
 
         // TODO: make this private as soon as rework is done
         GETTER(_engineOutput);
