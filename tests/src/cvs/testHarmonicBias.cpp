@@ -615,7 +615,7 @@ TEST_F(TestHarmonicBias, describe)
         0.0000125 * kcal_per_mol / (angstrom * angstrom)
     );
     EXPECT_EQ(
-        distanceBias.describe(),
+        distanceBias.getDescription(),
         "harmonic cv=d_OO target=3.5 Angstrom k=1.25e-05 kcal/mol/Angstrom^2"
     );
 
@@ -630,7 +630,7 @@ TEST_F(TestHarmonicBias, describe)
         5.0 * kcal_per_mol / (rad * rad)
     );
     EXPECT_EQ(
-        angleBias.describe(),
+        angleBias.getDescription(),
         "harmonic cv=a_OHO target=109.4712 deg k=5 kcal/mol/rad^2"
     );
 }

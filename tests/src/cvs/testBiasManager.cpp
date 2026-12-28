@@ -22,7 +22,6 @@
 
 #include <gtest/gtest.h>
 
-#include <cmath>
 #include <utility>
 #include <variant>
 #include <vector>

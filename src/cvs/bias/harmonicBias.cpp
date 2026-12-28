@@ -88,7 +88,7 @@ namespace cv
      * @return The description of the bias.
      */
     template <typename Q>
-    std::string HarmonicBias<Q>::describe() const
+    std::string HarmonicBias<Q>::getDescription() const
     {
         if constexpr (std::is_same_v<Q, Angle>)
         {

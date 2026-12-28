@@ -72,7 +72,7 @@ namespace cv
         CVLabel getCVLabel() const override;
 
         [[nodiscard]]
-        std::string describe() const override;
+        std::string getDescription() const override;
     };
 }   // namespace cv
 

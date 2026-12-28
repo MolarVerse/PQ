@@ -38,7 +38,7 @@ namespace cv
         CVLabel    label,
         CVSettings settings
     )
-        : _label(std::move(label)), _settings(std::move(settings))
+        : _label(std::move(label)), _settings(settings)
     {
     }
 

@@ -23,6 +23,7 @@
 #ifndef INPUT__CV_FILE_READER__CV_SECTION_KEY_HPP
 #define INPUT__CV_FILE_READER__CV_SECTION_KEY_HPP
 
+#include <cstdint>
 #include <mstd/enum.hpp>
 
 #define CV_SECTION_KEYS(X) X(Atoms) X(MassWeighted) X(CVS)

@@ -109,7 +109,7 @@ namespace out
                 out,
                 "# bias {}: {}\n",
                 index + 1,
-                biasEntries[index].bias->describe()
+                biasEntries[index].bias->getDescription()
             );
         }
 

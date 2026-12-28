@@ -75,7 +75,7 @@ namespace cv
          * @return std::string
          */
         [[nodiscard]]
-        virtual std::string describe() const = 0;
+        virtual std::string getDescription() const = 0;
     };
 }   // namespace cv
 

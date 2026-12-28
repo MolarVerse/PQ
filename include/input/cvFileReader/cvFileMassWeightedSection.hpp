@@ -23,6 +23,8 @@
 #ifndef INPUT__CV_FILE_READER__CV_FILE_MASS_WEIGHTED_SECTION_HPP
 #define INPUT__CV_FILE_READER__CV_FILE_MASS_WEIGHTED_SECTION_HPP
 
+#include <string>
+
 namespace input::cv
 {
     struct RawCVSpec;

@@ -95,10 +95,10 @@ int main()
                          )
     {
         const auto value = variable.calculate(simulationBox);
-        variable.applyBiasForce(
+        static_cast<void>(variable.applyBiasForce(
             simulationBox,
             forceConstant * variable.difference(value, target)
-        );
+        ));
     };
 
     perfAllocBegin();
