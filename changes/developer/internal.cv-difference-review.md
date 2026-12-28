@@ -1,1 +1,0 @@
-- Harden the difference CV: the factory and `DifferenceCV` check the number of dependent CVs, unresolved or mismatched CVs are reported as user input errors, duplicate-label and pending-CV handling are simplified, and error messages and stale docs are fixed.
