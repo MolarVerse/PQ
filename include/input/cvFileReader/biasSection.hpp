@@ -62,9 +62,24 @@ namespace input::cv
             size_t                                       lineNumber
         ) const;
 
+        std::optional<std::pair<double, size_t>> _parseSteeredBiasAddons(
+            std::unordered_map<std::string, std::string> &keyValueMap,
+            const std::string                            &originalContext,
+            size_t                                        lineNumber
+        ) const;
+
         template <typename T>
         [[nodiscard]]
         T _getKeyValueAndErase(
+            std::unordered_map<std::string, std::string> &keyValueMap,
+            const std::string                            &key,
+            const std::string                            &context,
+            size_t                                        lineNumber
+        ) const;
+
+        template <typename T>
+        [[nodiscard]]
+        std::optional<T> _getKeyValueAndEraseIfPresent(
             std::unordered_map<std::string, std::string> &keyValueMap,
             const std::string                            &key,
             const std::string                            &context,

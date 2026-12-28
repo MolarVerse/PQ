@@ -63,10 +63,11 @@ namespace input::cv
      */
     struct RawHarmonicSpec
     {
-        CVLabel cv;
-        double  target;
-        double  k;
-        size_t  lineNumber;
+        CVLabel                                  cv;
+        double                                   target;
+        double                                   k;
+        size_t                                   lineNumber;
+        std::optional<std::pair<double, size_t>> steeredAddons = std::nullopt;
     };
 
     using RawBiasSpec = std::variant<RawHarmonicSpec>;

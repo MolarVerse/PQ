@@ -342,7 +342,7 @@ namespace utilities
             throw std::out_of_range(rangeMessage);
         }
 
-        unsigned long long value{};
+        std::uint64_t value{};
         try
         {
             value = std::stoull(str);
