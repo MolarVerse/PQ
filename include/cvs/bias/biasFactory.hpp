@@ -74,6 +74,18 @@ namespace cv
             std::vector<CVSpec>         &pendingSpecs
         );
 
+        static void _addToRegistry(
+            CVRegistry    &cvs,
+            const CVLabel &label,
+            AnyCV        &&cv
+        );
+
+        [[nodiscard]]
+        static bool _dependenciesExist(
+            const CVSpec     &spec,
+            const CVRegistry &cvs
+        );
+
         static void _addPendingCVs(
             std::vector<CVSpec> pendingSpecs,
             CVRegistry         &cvs

@@ -27,11 +27,25 @@
 
 namespace cv
 {
+    /**
+     * @brief The difference of two CVs of the same value type: first - second
+     *
+     * @details The CVs are referred to, not owned, see CVofCV.
+     *
+     * @tparam Q the value type of both CVs
+     */
     template <typename Q>
     class DifferenceCV : public CVofCV<Q, CollectiveVariable<Q>>
     {
        public:
-        using CVofCV<Q, CollectiveVariable<Q>>::CVofCV;
+        /// the number of CVs the difference is made of
+        static constexpr std::size_t nDependentCVs = 2;
+
+        explicit DifferenceCV(
+            const typename CVofCV<Q, CollectiveVariable<Q>>::CVs &cvs,
+            const CVLabel                                        &cvLabel,
+            const CVSettings                                     &settings
+        );
 
         [[nodiscard]]
         Q calculate(const molsys::SimulationBox &simulationBox) const override;
@@ -48,6 +62,12 @@ namespace cv
         [[nodiscard]] std::string describe() const override;
 
        private:
+        [[nodiscard]]
+        const CollectiveVariable<Q> &_first() const;
+
+        [[nodiscard]]
+        const CollectiveVariable<Q> &_second() const;
+
         [[nodiscard]]
         Q _computeCache(
             const molsys::SimulationBox &simulationBox

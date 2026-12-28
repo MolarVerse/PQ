@@ -22,9 +22,11 @@
 
 #include "cvs/bias/biasFactory.hpp"
 
+#include <algorithm>
 #include <format>
 #include <memory>
 #include <mstd/types/ref.hpp>
+#include <string>
 #include <utility>
 #include <variant>
 #include <vector>
@@ -86,23 +88,24 @@ namespace cv
                 return CVPtr<Distance>(
                     _makeAtomicCVOf<GyrationRadiusCV>(spec, simulationBox)
                 );
-            case CVType::DifferenceCV: break;
+            case CVType::DifferenceCV: break;   // pending, handled above
         }
 
-        throw exc::InternalException(
-            std::format("Unsupported CV type '{}'", spec.label.toString())
-        );
+        std::unreachable();
     }
 
     /**
      * @brief Factory function to create a pending CV of the appropriate type
      * based on the CVSpec
      *
+     * @details A pending CV is made of other CVs, which have to exist already.
+     *
      * @param spec The specification of the collective variable
-     * @param simulationBox The simulation box containing the atoms
-     * @param pendingSpecs A vector to store pending CV specifications
+     * @param cvRegistry The registry of the CVs created so far
      * @return An instance of AnyCV representing the created collective
-     * variable, or std::nullopt if pending
+     * variable
+     *
+     * @throws exc::InternalException if the type of the CV cannot be pending
      */
     AnyCV BiasFactory::_makePendingCV(
         const CVSpec &spec,
@@ -128,15 +131,10 @@ namespace cv
             case CVType::Distance:
             case CVType::Angle:
             case CVType::Dihedral:
-            case CVType::GyrationRadius: break;
+            case CVType::GyrationRadius: break;   // excluded above
         }
 
-        throw exc::InternalException(
-            std::format(
-                "Failed to create pending CV for type '{}'",
-                spec.label.toString()
-            )
-        );
+        std::unreachable();
     }
 
     /**
@@ -165,18 +163,7 @@ namespace cv
             if (!cv.has_value())
                 continue;
 
-            const auto inserted =
-                cvs.emplace(spec.label, std::move(cv.value()));
-
-            if (!inserted.second)
-            {
-                throw exc::UserInputException(
-                    std::format(
-                        "CV label '{}' is defined more than once",
-                        spec.label.get()
-                    )
-                );
-            }
+            _addToRegistry(cvs, spec.label, std::move(cv.value()));
         }
 
         if (!pendingSpecs.empty())
@@ -186,11 +173,75 @@ namespace cv
     }
 
     /**
+     * @brief Add a CV to the registry
+     *
+     * @param cvs The registry to which the CV is added
+     * @param label The label of the CV
+     * @param cv The CV to add
+     *
+     * @throws exc::UserInputException if the label is already in use
+     */
+    void BiasFactory::_addToRegistry(
+        CVRegistry    &cvs,
+        const CVLabel &label,
+        AnyCV        &&cv
+    )
+    {
+        if (!cvs.emplace(label, std::move(cv)).second)
+        {
+            throw exc::UserInputException(
+                std::format(
+                    "CV label '{}' is defined more than once",
+                    label.get()
+                )
+            );
+        }
+    }
+
+    /**
+     * @brief Check if all CVs a pending CV is made of are in the registry
+     *
+     * @param spec The specification of the pending CV
+     * @param cvs The registry of the CVs created so far
+     * @return true if all dependencies exist
+     */
+    bool BiasFactory::_dependenciesExist(
+        const CVSpec     &spec,
+        const CVRegistry &cvs
+    )
+    {
+        const auto *dependency =
+            std::get_if<CVofCVDependency>(&spec.dependencies);
+
+        if (dependency == nullptr)
+        {
+            throw exc::InternalException(
+                std::format(
+                    "CV '{}': the dependencies do not name any CVs",
+                    spec.label.get()
+                )
+            );
+        }
+
+        return std::ranges::all_of(
+            dependency->cvs,
+            [&cvs](const CVLabel &label) { return cvs.contains(label); }
+        );
+    }
+
+    /**
      * @brief Add pending CVs to the registry
+     *
+     * @details A pending CV is created as soon as all the CVs it is made of
+     * exist. The pending CVs are passed over until no further CV can be
+     * created.
      *
      * @param pendingSpecs The list of CV specifications that are pending
      * creation
      * @param cvs The registry to which the pending CVs will be added
+     *
+     * @throws exc::UserInputException if a CV depends on an undefined CV or
+     * the dependencies are cyclic
      */
     void BiasFactory::_addPendingCVs(
         std::vector<CVSpec> pendingSpecs,
@@ -199,41 +250,37 @@ namespace cv
     {
         while (!pendingSpecs.empty())
         {
-            const auto before = pendingSpecs.size();
-            std::erase_if(
-                pendingSpecs,
-                [&](const CVSpec &spec)
-                {
-                    const auto &deps =
-                        std::get<CVofCVDependency>(spec.dependencies).cvs;
+            bool progress = false;
 
-                    if (!std::ranges::all_of(
-                            deps,
-                            [&](const CVLabel &dep)
-                            { return cvs.contains(dep); }
-                        ))
-                    {
-                        return false;
-                    }
-
-                    if (cvs.contains(spec.label))
-                    {
-                        throw exc::UserInputException(
-                            std::format(
-                                "CV label '{}' is defined more than once",
-                                spec.label.get()
-                            )
-                        );
-                    }
-
-                    cvs.emplace(spec.label, _makePendingCV(spec, cvs));
-                    return true;
-                }
-            );
-            if (pendingSpecs.size() == before)
+            for (auto spec = pendingSpecs.begin(); spec != pendingSpecs.end();)
             {
-                throw exc::InternalException(
-                    "CV dependencies cannot be resolved (cycle?)"
+                if (!_dependenciesExist(*spec, cvs))
+                {
+                    ++spec;
+                    continue;
+                }
+
+                _addToRegistry(cvs, spec->label, _makePendingCV(*spec, cvs));
+                spec     = pendingSpecs.erase(spec);
+                progress = true;
+            }
+
+            if (!progress)
+            {
+                std::string unresolved;
+                for (const auto &spec : pendingSpecs)
+                {
+                    unresolved +=
+                        (unresolved.empty() ? "" : ", ") + spec.label.get();
+                }
+
+                throw exc::UserInputException(
+                    std::format(
+                        "CV dependencies cannot be resolved for: {} (a "
+                        "dependency is not defined or the dependencies are "
+                        "cyclic)",
+                        unresolved
+                    )
                 );
             }
         }
@@ -271,7 +318,7 @@ namespace cv
 
                 if (cv == nullptr)
                 {
-                    throw exc::InternalException(
+                    throw exc::UserInputException(
                         std::format(
                             "harmonic bias on '{}': the CV has a different "
                             "value type than the bias",
@@ -409,20 +456,43 @@ namespace cv
         const CVRegistry &registry
     )
     {
-        const auto cVofCVSettings =
-            std::get<CVofCVDependency>(spec.dependencies);
+        const auto *dependency =
+            std::get_if<CVofCVDependency>(&spec.dependencies);
+
+        if (dependency == nullptr)
+        {
+            throw exc::InternalException(
+                std::format(
+                    "CV '{}': the dependencies do not name any CVs",
+                    spec.label.get()
+                )
+            );
+        }
+
+        constexpr auto nDependentCVs = CVTemplate<Distance>::nDependentCVs;
+
+        if (dependency->cvs.size() != nDependentCVs)
+        {
+            throw exc::UserInputException(
+                std::format(
+                    "CV '{}': expected {} dependent CVs, got {}",
+                    spec.label.get(),
+                    nDependentCVs,
+                    dependency->cvs.size()
+                )
+            );
+        }
 
         std::vector<const AnyCV *> resolvedCVs;
-        resolvedCVs.reserve(cVofCVSettings.cvs.size());
+        resolvedCVs.reserve(dependency->cvs.size());
 
-        for (const auto &cvLabel : cVofCVSettings.cvs)
+        for (const auto &cvLabel : dependency->cvs)
         {
             if (!registry.contains(cvLabel))
             {
                 throw exc::UserInputException(
                     std::format(
-                        "CV '{}': dependent CV '{}' does not exist "
-                        "in the "
+                        "CV '{}': dependent CV '{}' does not exist in the "
                         "registry",
                         spec.label.get(),
                         cvLabel.get()

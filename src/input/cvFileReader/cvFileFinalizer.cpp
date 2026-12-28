@@ -157,14 +157,12 @@ namespace input::cv
     }
 
     /**
-     * @brief Finalizes the bias specifications based on the CV and bias
-     * registries.
+     * @brief Finalizes the bias specifications based on the resolved CVs.
      *
-     * This function processes the raw CV and bias specifications and generates
-     * the finalized bias specifications, taking into account the resolved value
+     * This function processes the raw bias specifications and generates the
+     * finalized bias specifications, taking into account the resolved value
      * types of the CVs.
      *
-     * @param registry The manager containing all known raw CV specifications.
      * @param biasRegistry The manager containing all known raw bias
      * specifications.
      * @param valueTypes The resolved value types for all CVs.
@@ -177,39 +175,37 @@ namespace input::cv
         ::cv::BiasSpecManager                                &biasSpecManager
     )
     {
-        const auto &biases = biasRegistry.getSpecs();
-
-        for (const auto &bias : biases)
+        for (const auto &bias : biasRegistry.getSpecs())
         {
             std::visit(
-                [&](auto &&arg)
+                [&](const auto &arg)
                 {
                     using T = std::decay_t<decltype(arg)>;
-                    if constexpr (std::is_same_v<T, RawHarmonicSpec>)
-                    {
-                        if (valueTypes.contains(arg.cv))
-                        {
-                            const auto &valueInfo = valueTypes.at(arg.cv);
-                            _checkTarget(arg, valueInfo);
+                    static_assert(
+                        std::is_same_v<T, RawHarmonicSpec>,
+                        "a new bias type needs to be finalized here"
+                    );
 
-                            _addHarmonic(
-                                biasSpecManager,
-                                arg,
-                                valueInfo.valueType
-                            );
-                        }
-                        else
-                        {
-                            throw exc::CVFileException(
-                                std::format(
-                                    "Line {}: the bias uses the CV '{}', which "
-                                    "is not defined in the section CVS",
-                                    arg.lineNumber,
-                                    arg.cv.get()
-                                )
-                            );
-                        }
+                    const auto valueInfo = valueTypes.find(arg.cv);
+
+                    if (valueInfo == valueTypes.end())
+                    {
+                        throw exc::CVFileException(
+                            std::format(
+                                "Line {}: the bias uses the CV '{}', which is "
+                                "not defined in the section CVS",
+                                arg.lineNumber,
+                                arg.cv.get()
+                            )
+                        );
                     }
+
+                    _checkTarget(arg, valueInfo->second);
+                    _addHarmonic(
+                        biasSpecManager,
+                        arg,
+                        valueInfo->second.valueType
+                    );
                 },
                 bias
             );
@@ -224,9 +220,9 @@ namespace input::cv
      * both common conventions, -180 to 180 and 0 to 360 degrees.
      *
      * @param bias The bias with the target as given in the file.
-     * @param type The type of the CV the bias acts on.
+     * @param cvValueInfo The value type of the CV the bias acts on.
      */
-    void input::cv::CVFileFinalizer::_checkTarget(
+    void CVFileFinalizer::_checkTarget(
         const RawHarmonicSpec   &bias,
         const ::cv::CVValueInfo &cvValueInfo
     )
@@ -252,8 +248,8 @@ namespace input::cv
             {
                 if (cvValueInfo.isPeriodic)
                 {
-                    if (bias.target < _minDihedralTarget ||
-                        bias.target > _maxDihedralTarget)
+                    if (bias.target < _minPeriodicAngleTarget ||
+                        bias.target > _maxPeriodicAngleTarget)
                     {
                         throw exc::CVFileException(
                             std::format(
@@ -261,8 +257,8 @@ namespace input::cv
                                 "angle has to be between {} and {} degrees, "
                                 "got {}",
                                 bias.lineNumber,
-                                _minDihedralTarget,
-                                _maxDihedralTarget,
+                                _minPeriodicAngleTarget,
+                                _maxPeriodicAngleTarget,
                                 bias.target
                             )
                         );

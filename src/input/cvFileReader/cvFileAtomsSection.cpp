@@ -105,11 +105,10 @@ namespace input::cv
                 {
                     throw exc::CVFileException(
                         std::format(
-                            "Atoms not specified for CV {} of type {} in CV "
-                            "file in line {}",
+                            "Line {}: atoms not specified for CV {} of type {}",
+                            rawCVSpec.lineNumber,
                             rawCVSpec.label.get(),
-                            static_cast<int>(rawCVSpec.type),
-                            rawCVSpec.lineNumber
+                            CVTypeMeta::toString(rawCVSpec.type)
                         )
                     );
                 }
@@ -126,11 +125,11 @@ namespace input::cv
                 {
                     throw exc::CVFileException(
                         std::format(
-                            "Atoms specified for CV {} of type {} in CV file "
-                            "in line {} are not allowed",
+                            "Line {}: atoms specified for CV {} of type {} "
+                            "are not allowed",
+                            rawCVSpec.lineNumber,
                             rawCVSpec.label.get(),
-                            static_cast<int>(rawCVSpec.type),
-                            rawCVSpec.lineNumber
+                            CVTypeMeta::toString(rawCVSpec.type)
                         )
                     );
                 }

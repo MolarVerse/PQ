@@ -304,12 +304,11 @@ namespace input::cv
     }
 
     /**
-     * @brief Checks the number of dependent CVs for a given raw CV
-     * specification.
+     * @brief Checks the number of dependent CVs of a difference CV.
      *
-     * This function verifies that the number of dependent CVs specified for a
-     * raw CV matches the expected count based on the CV type. It throws an
-     * exception if the number of dependent CVs is incorrect.
+     * This function is only called for CVs that are made of other CVs, the
+     * other types are rejected by checkDependentCVs. It throws an exception if
+     * the number of dependent CVs is incorrect.
      *
      * @param rawCV The raw CV specification to check.
      * @param dependentCVNames The list of dependent CV names to validate.
@@ -319,36 +318,18 @@ namespace input::cv
         const std::vector<CVLabel> &dependentCVNames
     )
     {
-        switch (rawCV.type)
+        if (dependentCVNames.size() != _nDifferenceDependentCVs)
         {
-            case CVType::Distance:
-            case CVType::Angle:
-            case CVType::Dihedral:
-            case CVType::GyrationRadius:
-                throw exc::CVFileException(
-                    std::format(
-                        "Line {}: dependent CVs specified for CV {} of "
-                        "type {} where it is not applicable",
-                        rawCV.lineNumber,
-                        rawCV.label.get(),
-                        CVTypeMeta::toString(rawCV.type)
-                    )
-                );
-                break;
-            case CVType::DifferenceCV:
-                if (dependentCVNames.size() != 2)
-                {
-                    throw exc::CVFileException(
-                        std::format(
-                            "Line {}: dependent CVs for CV {} of type {} must "
-                            "contain exactly 2 entries",
-                            rawCV.lineNumber,
-                            rawCV.label.get(),
-                            CVTypeMeta::toString(rawCV.type)
-                        )
-                    );
-                }
-                break;
+            throw exc::CVFileException(
+                std::format(
+                    "Line {}: dependent CVs for CV {} of type {} must "
+                    "contain exactly {} entries",
+                    rawCV.lineNumber,
+                    rawCV.label.get(),
+                    CVTypeMeta::toString(rawCV.type),
+                    _nDifferenceDependentCVs
+                )
+            );
         }
     }
 

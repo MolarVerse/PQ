@@ -29,6 +29,17 @@
 namespace cv
 {
 
+    /**
+     * @brief Base class of the CVs that are made of other CVs
+     *
+     * @details The CV refers to the CVs it is made of, it does not own them.
+     * They are owned by the CVRegistry (see BiasFactory), so the registry has
+     * to outlive this CV and must not replace or erase the CVs while this CV is
+     * in use.
+     *
+     * @tparam Q the value type of this CV
+     * @tparam CV the type of the CVs it is made of
+     */
     template <typename Q, typename CV>
     class CVofCV : public CachedCollectiveVariable<Q>
     {

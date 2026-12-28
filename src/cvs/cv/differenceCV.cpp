@@ -22,8 +22,61 @@
 
 #include "cvs/cv/differenceCV.hpp"
 
+#include <format>
+
+#include "exceptions.hpp"
+
 namespace cv
 {
+    /**
+     * Constructor for DifferenceCV.
+     *
+     * @param cvs The two collective variables, the second is subtracted from
+     * the first.
+     * @param cvLabel The label of this collective variable.
+     * @param settings The settings of this collective variable.
+     *
+     * @throws exc::InternalException if there are not exactly two CVs.
+     */
+    template <typename Q>
+    DifferenceCV<Q>::DifferenceCV(
+        const typename CVofCV<Q, CollectiveVariable<Q>>::CVs &cvs,
+        const CVLabel                                        &cvLabel,
+        const CVSettings                                     &settings
+    )
+        : CVofCV<Q, CollectiveVariable<Q>>(cvs, cvLabel, settings)
+    {
+        if (cvs.size() != nDependentCVs)
+        {
+            throw exc::InternalException(
+                std::format(
+                    "DifferenceCV '{}' needs exactly {} CVs, got {}",
+                    cvLabel.get(),
+                    nDependentCVs,
+                    cvs.size()
+                )
+            );
+        }
+    }
+
+    /**
+     * @return The CV the second one is subtracted from.
+     */
+    template <typename Q>
+    const CollectiveVariable<Q> &DifferenceCV<Q>::_first() const
+    {
+        return *this->_get_cvs()[0];
+    }
+
+    /**
+     * @return The CV that is subtracted.
+     */
+    template <typename Q>
+    const CollectiveVariable<Q> &DifferenceCV<Q>::_second() const
+    {
+        return *this->_get_cvs()[1];
+    }
+
     /**
      * Compute the cached value of the difference between the two underlying
      * collective variables.
@@ -39,8 +92,8 @@ namespace cv
         const molsys::SimulationBox &simulationBox
     ) const
     {
-        Q valueA = this->_get_cvs()[0]->calculate(simulationBox);
-        Q valueB = this->_get_cvs()[1]->calculate(simulationBox);
+        Q valueA = _first().calculate(simulationBox);
+        Q valueB = _second().calculate(simulationBox);
         return difference(valueA, valueB);
     }
 
@@ -76,10 +129,8 @@ namespace cv
         const ForceFor<Q>           &dEdCV
     ) const
     {
-        VirialPerMol virial0 =
-            this->_get_cvs()[0]->applyBiasForce(simulationBox, dEdCV);
-        VirialPerMol virial1 =
-            this->_get_cvs()[1]->applyBiasForce(simulationBox, -dEdCV);
+        VirialPerMol virial0 = _first().applyBiasForce(simulationBox, dEdCV);
+        VirialPerMol virial1 = _second().applyBiasForce(simulationBox, -dEdCV);
         return virial0 + virial1;
     }
 
@@ -95,7 +146,7 @@ namespace cv
     template <typename Q>
     Q DifferenceCV<Q>::difference(const Q &valueA, const Q &valueB) const
     {
-        return this->_get_cvs()[0]->difference(valueA, valueB);
+        return _first().difference(valueA, valueB);
     }
 
     /**
@@ -109,8 +160,8 @@ namespace cv
         return std::format(
             "DifferenceCV {} of cvs: {}, {}",
             this->get_label().toString(),
-            this->_get_cvs()[0]->get_label().toString(),
-            this->_get_cvs()[1]->get_label().toString()
+            _first().get_label().toString(),
+            _second().get_label().toString()
         );
     }
 

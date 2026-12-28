@@ -37,6 +37,7 @@
 #include "input/cvFileReader/utils.hpp"
 #include "strongTypes.hpp"
 #include "testCVFile.hpp"
+#include "throwWithMessage.hpp"
 #include "units/units.hpp"
 
 namespace
@@ -65,22 +66,24 @@ class TestCVDifference : public TestCVFile
      * @brief reads the content and expects a CV file error that contains the
      * text
      */
-    void _expectError(const std::string &content, const std::string &text)
-    {
-        try
-        {
-            _readFresh(content);
-            FAIL() << "Expected a CVFileException, nothing was thrown";
-        }
-        catch (const exc::CVFileException &exception)
-        {
-            EXPECT_THAT(
-                std::string{exception.what()},
-                ::testing::HasSubstr(text)
-            );
-        }
-    }
+    void _expectError(const std::string &content, const std::string &text);
 };
+
+void TestCVDifference::_expectError(
+    const std::string &content,
+    const std::string &text
+)
+{
+    try
+    {
+        _readFresh(content);
+        FAIL() << "Expected a CVFileException, nothing was thrown";
+    }
+    catch (const exc::CVFileException &exception)
+    {
+        EXPECT_THAT(std::string{exception.what()}, ::testing::HasSubstr(text));
+    }
+}
 
 /**
  * @brief the difference is stored with the labels of its two CVs
@@ -349,9 +352,11 @@ TEST_F(TestCVDifference, sectionChecks)
     auto differenceWithAtoms = makeSpec(CVType::DifferenceCV, "delta");
     differenceWithAtoms.atoms.setByUser({GlobalAtomIndex{0}, GlobalAtomIndex{1}}
     );
-    EXPECT_THROW(
+    EXPECT_THROW_MSG(
         input::cv::CVFileAtomsSection::checkAtoms(differenceWithAtoms),
-        exc::CVFileException
+        exc::CVFileException,
+        "Line 7: atoms specified for CV delta of type DifferenceCV are not "
+        "allowed"
     );
     EXPECT_NO_THROW(
         input::cv::CVFileAtomsSection::checkAtoms(
@@ -360,21 +365,24 @@ TEST_F(TestCVDifference, sectionChecks)
     );
 
     // atoms are required for a distance
-    EXPECT_THROW(
+    EXPECT_THROW_MSG(
         input::cv::CVFileAtomsSection::checkAtoms(
             makeSpec(CVType::Distance, "bond")
         ),
-        exc::CVFileException
+        exc::CVFileException,
+        "Line 7: atoms not specified for CV bond of type Distance"
     );
 
     // mass weighting is not applicable to a difference
     auto differenceMassWeighted = makeSpec(CVType::DifferenceCV, "delta");
     differenceMassWeighted.massWeighted.setByUser(true);
-    EXPECT_THROW(
+    EXPECT_THROW_MSG(
         input::cv::CVFileMassWeightedSection::checkMassWeighting(
             differenceMassWeighted
         ),
-        exc::CVFileException
+        exc::CVFileException,
+        "Line 7: mass weighting specified for CV delta of type DifferenceCV "
+        "where it is not applicable"
     );
     auto differencePlain = makeSpec(CVType::DifferenceCV, "delta");
     EXPECT_NO_THROW(
@@ -387,8 +395,10 @@ TEST_F(TestCVDifference, sectionChecks)
     input::cv::RawCVSpecManager registry;
     auto                        distance = makeSpec(CVType::Distance, "bond");
     distance.dependentCVs.setByUser({CVLabel("a"), CVLabel("b")});
-    EXPECT_THROW(
+    EXPECT_THROW_MSG(
         input::cv::CVFileCvsSection::checkDependentCVs(distance, registry),
-        exc::CVFileException
+        exc::CVFileException,
+        "Line 7: dependent CVs specified for CV bond of type Distance where it "
+        "is not applicable"
     );
 }

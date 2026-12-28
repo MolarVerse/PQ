@@ -51,9 +51,9 @@ namespace input::cv
     class CVFileFinalizer
     {
        private:
-        static constexpr double _maxAngleTarget    = 180.0;
-        static constexpr double _minDihedralTarget = -180.0;
-        static constexpr double _maxDihedralTarget = 360.0;
+        static constexpr double _maxAngleTarget         = 180.0;
+        static constexpr double _minPeriodicAngleTarget = -180.0;
+        static constexpr double _maxPeriodicAngleTarget = 360.0;
 
        public:
         static void finalize(

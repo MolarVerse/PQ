@@ -775,33 +775,29 @@ TEST_F(TestBiasFactory, makeBiasOnACVOfAnotherValueType)
     };
     const auto registry = cv::BiasFactory::makeCVs(specs, _simulationBox);
 
-    expectInternalException(
-        [&]()
-        {
-            static_cast<void>(cv::BiasFactory::makeBias(
-                cv::HarmonicSpec<Distance>{
-                    .cv     = CVLabel("bend"),
-                    .target = 1.0 * angstrom,
-                    .k      = 1.0 * kcal_per_mol / (angstrom * angstrom)
-                },
-                registry
-            ));
-        },
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::BiasFactory::makeBias(
+            cv::HarmonicSpec<Distance>{
+                .cv     = CVLabel("bend"),
+                .target = 1.0 * angstrom,
+                .k      = 1.0 * kcal_per_mol / (angstrom * angstrom)
+            },
+            registry
+        )),
+        exc::UserInputException,
         "harmonic bias on 'bend': the CV has a different value type "
         "than the bias"
     );
-    expectInternalException(
-        [&]()
-        {
-            static_cast<void>(cv::BiasFactory::makeBias(
-                cv::HarmonicSpec<Angle>{
-                    .cv     = CVLabel("bond"),
-                    .target = 1.0 * deg,
-                    .k      = 1.0 * kcal_per_mol / (rad * rad)
-                },
-                registry
-            ));
-        },
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::BiasFactory::makeBias(
+            cv::HarmonicSpec<Angle>{
+                .cv     = CVLabel("bond"),
+                .target = 1.0 * deg,
+                .k      = 1.0 * kcal_per_mol / (rad * rad)
+            },
+            registry
+        )),
+        exc::UserInputException,
         "harmonic bias on 'bond': the CV has a different value type "
         "than the bias"
     );
@@ -947,23 +943,22 @@ TEST_F(TestBiasFactory, makeCVsWithAnUnresolvableDifference)
         ),
         _differenceSpec("delta", "bondA", "missing"),
     };
-    expectInternalException(
-        [&]()
-        {
-            static_cast<void>(cv::BiasFactory::makeCVs(unknown, _simulationBox)
-            );
-        },
-        "CV dependencies cannot be resolved (cycle?)"
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::BiasFactory::makeCVs(unknown, _simulationBox)),
+        exc::UserInputException,
+        "CV dependencies cannot be resolved for: delta (a dependency is not "
+        "defined or the dependencies are cyclic)"
     );
 
     const std::vector<cv::CVSpec> cycle{
         _differenceSpec("first", "second", "second"),
         _differenceSpec("second", "first", "first"),
     };
-    expectInternalException(
-        [&]()
-        { static_cast<void>(cv::BiasFactory::makeCVs(cycle, _simulationBox)); },
-        "CV dependencies cannot be resolved (cycle?)"
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::BiasFactory::makeCVs(cycle, _simulationBox)),
+        exc::UserInputException,
+        "CV dependencies cannot be resolved for: first, second (a dependency "
+        "is not defined or the dependencies are cyclic)"
     );
 }
 
@@ -1048,6 +1043,74 @@ TEST_F(TestBiasFactory, makePendingCVWithoutItsDependenciesOrOfAnAtomicType)
             ));
         },
         "CV of type"
+    );
+}
+
+/**
+ * @brief a difference is made of exactly two CVs
+ */
+TEST_F(TestBiasFactory, makeCVsWithADifferenceOfTheWrongNumberOfCVs)
+{
+    const auto atomic = [](const std::string &label)
+    {
+        return _spec(
+            label,
+            CVType::Distance,
+            {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+        );
+    };
+    const auto difference = [](const std::vector<CVLabel> &labels)
+    {
+        return cv::CVSpec{
+            .label        = CVLabel("delta"),
+            .type         = CVType::DifferenceCV,
+            .dependencies = cv::CVofCVDependency{labels}
+        };
+    };
+
+    const std::vector<cv::CVSpec> three{
+        atomic("a"),
+        atomic("b"),
+        atomic("c"),
+        difference({CVLabel("a"), CVLabel("b"), CVLabel("c")}),
+    };
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::BiasFactory::makeCVs(three, _simulationBox)),
+        exc::UserInputException,
+        "CV 'delta': expected 2 dependent CVs, got 3"
+    );
+
+    const std::vector<cv::CVSpec> none{difference({})};
+    EXPECT_THROW_MSG(
+        static_cast<void>(cv::BiasFactory::makeCVs(none, _simulationBox)),
+        exc::UserInputException,
+        "CV 'delta': expected 2 dependent CVs, got 0"
+    );
+}
+
+/**
+ * @brief the dependencies of a difference have to name CVs
+ */
+TEST_F(TestBiasFactory, makeCVsWithADifferenceOfAtoms)
+{
+    const std::vector<cv::CVSpec> specs{
+        _spec(
+            "delta",
+            CVType::DifferenceCV,
+            {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+        ),
+    };
+
+    expectInternalException(
+        [&]()
+        { static_cast<void>(cv::BiasFactory::makeCVs(specs, _simulationBox)); },
+        "CV 'delta': the dependencies do not name any CVs"
+    );
+
+    cv::CVRegistry registry;
+    expectInternalException(
+        [&]() { static_cast<void>(_makePendingCV(specs[0], registry)); },
+        "CV 'delta': the dependencies do not name any CVs"
     );
 }
 

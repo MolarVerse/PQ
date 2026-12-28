@@ -20,8 +20,10 @@
 <GPL_HEADER>
 ******************************************************************************/
 
+#include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
+#include <functional>
 #include <numbers>
 #include <string>
 #include <variant>
@@ -33,6 +35,7 @@
 #include "cvs/cv/differenceCV.hpp"
 #include "cvs/cv/distanceCV.hpp"
 #include "cvs/cvInfo/cvSettings.hpp"
+#include "exceptions.hpp"
 #include "strongTypes.hpp"
 #include "testCV.hpp"
 #include "units/unit_types.hpp"
@@ -50,15 +53,44 @@ namespace
        public:
         using cv::DifferenceCV<Q>::DifferenceCV;
 
-        void clearCache() override
-        {
-            for (auto &underlying : this->_get_cvs())
-            {
-                underlying->clearCache();
-            }
-            cv::DifferenceCV<Q>::clearCache();
-        }
+        void clearCache() override;
     };
+
+    template <typename Q>
+    void FreshDifferenceCV<Q>::clearCache()
+    {
+        for (auto &underlying : this->_get_cvs())
+        {
+            underlying->clearCache();
+        }
+        cv::DifferenceCV<Q>::clearCache();
+    }
+}   // namespace
+
+namespace
+{
+    /**
+     * @brief an internal exception appends a hint to report the bug to its
+     * message, so only the beginning of the message is compared
+     */
+    void expectInternalException(
+        const std::function<void()> &callable,
+        const std::string           &message
+    )
+    {
+        try
+        {
+            callable();
+            FAIL() << "Expected an InternalException, nothing was thrown";
+        }
+        catch (const exc::InternalException &exception)
+        {
+            EXPECT_THAT(
+                std::string{exception.what()},
+                ::testing::StartsWith(message)
+            );
+        }
+    }
 }   // namespace
 
 /**
@@ -71,18 +103,22 @@ class TestDifferenceCV : public TestCV
    protected:
     std::vector<molsys::Atom *> _atoms;
 
-    void _build(const std::vector<std::array<double, 3>> &positions)
-    {
-        double massInGPerMol = 1.0;
-        for (const auto &position : positions)
-        {
-            auto *atom = _addAtom(position);
-            atom->set_mass(massInGPerMol * g_per_mol);
-            massInGPerMol += 2.5;
-            _atoms.push_back(atom);
-        }
-    }
+    void _build(const std::vector<std::array<double, 3>> &positions);
 };
+
+void TestDifferenceCV::_build(
+    const std::vector<std::array<double, 3>> &positions
+)
+{
+    double massInGPerMol = 1.0;
+    for (const auto &position : positions)
+    {
+        auto *atom = _addAtom(position);
+        atom->set_mass(massInGPerMol * g_per_mol);
+        massInGPerMol += 2.5;
+        _atoms.push_back(atom);
+    }
+}
 
 /**
  * @brief the value is the first CV minus the second CV
@@ -337,6 +373,44 @@ TEST_F(TestDifferenceCV, forcesWithASharedAtomMatchFiniteDifferences)
         difference,
         _simulationBox,
         _atoms
+    );
+}
+
+/**
+ * @brief a difference is made of exactly two CVs
+ */
+TEST_F(TestDifferenceCV, constructionNeedsTwoCVs)
+{
+    _build({{0.0, 0.0, 0.0}, {1.0, 0.0, 0.0}, {0.0, 0.0, 1.0}});
+
+    cv::DistanceCV first(
+        CVLabel("first"),
+        std::monostate{},
+        {_atoms[0], _atoms[1]}
+    );
+
+    const mstd::Ref<cv::CollectiveVariable<Pos>> ref(first);
+
+    expectInternalException(
+        [&]()
+        {
+            static_cast<void>(
+                cv::DifferenceCV<Pos>({ref}, CVLabel("delta"), std::monostate{})
+            );
+        },
+        "DifferenceCV 'delta' needs exactly 2 CVs, got 1"
+    );
+    expectInternalException(
+        [&]()
+        {
+            static_cast<void>(
+                cv::DifferenceCV<Pos>({}, CVLabel("delta"), std::monostate{})
+            );
+        },
+        "DifferenceCV 'delta' needs exactly 2 CVs, got 0"
+    );
+    EXPECT_NO_THROW(
+        cv::DifferenceCV<Pos>({ref, ref}, CVLabel("delta"), std::monostate{})
     );
 }
 

@@ -44,6 +44,10 @@ namespace input::cv
      */
     class CVFileCvsSection
     {
+       private:
+        /// the number of CVs a difference CV is made of
+        static constexpr std::size_t _nDifferenceDependentCVs = 2;
+
        public:
         static void parseDependentCVs(
             RawCVSpec         &rawCV,
