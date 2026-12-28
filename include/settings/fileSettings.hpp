@@ -97,14 +97,13 @@ class FileSettings
     SETTING_GETTER_AND_SETTER_BY_USER(_qmChargesTempFile);
     SETTING_GETTER_AND_SETTER_BY_USER(_stressTensorTempFile);
 
-    [[nodiscard]] bool isTopologyFileNameSetByUser() const;
-    [[nodiscard]] bool isParameterFileNameSetByUser() const;
-    [[nodiscard]] bool isIntraNonBondedFileNameSetByUser() const;
-
-    [[nodiscard]] bool isStartFileNameSetByUser() const;
-    [[nodiscard]] bool isRingPolymerStartFileNameSetByUser() const;
-
-    [[nodiscard]] bool isMShakeFileNameSetByUser() const;
+    SETTING_IS_SET_BY_USER(_topologyFile);
+    SETTING_IS_SET_BY_USER(_parameterFile);
+    SETTING_IS_SET_BY_USER(_intraNonBondedFile);
+    SETTING_IS_SET_BY_USER(_cvFile);
+    SETTING_IS_SET_BY_USER(_startFile);
+    SETTING_IS_SET_BY_USER(_rpmdStartFile);
+    SETTING_IS_SET_BY_USER(_mShakeFile);
 };
 
 #endif   // SETTINGS__FILE_SETTINGS_HPP

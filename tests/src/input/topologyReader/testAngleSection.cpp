@@ -50,20 +50,20 @@ TEST_F(TestTopologySection, processSectionAngle)
 
     EXPECT_EQ(angles.size(), 1);
     EXPECT_EQ(
-        angles[0].get_molecules()[0],
-        _simulationBox.getMolecules().data()
+        angles[0].get_molecules()[0].get_molInfo(),
+        _simulationBox.getMolView(MoleculeIndex{0}).get_molInfo()
     );
     EXPECT_EQ(
-        angles[0].get_molecules()[1],
-        &(_simulationBox.getMolecules()[1])
+        angles[0].get_molecules()[1].get_molInfo(),
+        _simulationBox.getMolView(MoleculeIndex{1}).get_molInfo()
     );
     EXPECT_EQ(
-        angles[0].get_molecules()[2],
-        &(_simulationBox.getMolecules()[1])
+        angles[0].get_molecules()[2].get_molInfo(),
+        _simulationBox.getMolView(MoleculeIndex{1}).get_molInfo()
     );
-    EXPECT_EQ(angles[0].get_atomIndices()[0], AtomIndex{0});
-    EXPECT_EQ(angles[0].get_atomIndices()[1], AtomIndex{0});
-    EXPECT_EQ(angles[0].get_atomIndices()[2], AtomIndex{1});
+    EXPECT_EQ(angles[0].get_atomIndices()[0], MolecularAtomIndex{0});
+    EXPECT_EQ(angles[0].get_atomIndices()[1], MolecularAtomIndex{0});
+    EXPECT_EQ(angles[0].get_atomIndices()[2], MolecularAtomIndex{1});
     EXPECT_EQ(angles[0].getType(), AngleId{7});
     EXPECT_EQ(angles[0].isLinker(), false);
 

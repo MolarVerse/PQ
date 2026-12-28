@@ -59,7 +59,7 @@ TEST_F(TestBoxSection, testProcess)
 {
     _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
 
-    EXPECT_EQ(_simulationBox.wasBoxSetViaStartFile(), false);
+    EXPECT_EQ(_simulationBox.get_boxSetViaStartFile(), false);
 
     size_t lineNumber = 0;
 
@@ -106,7 +106,7 @@ TEST_F(TestBoxSection, testProcess)
         "Box angles must be positive and smaller than 180°"
     );
 
-    EXPECT_EQ(_simulationBox.wasBoxSetViaStartFile(), true);
+    EXPECT_EQ(_simulationBox.get_boxSetViaStartFile(), true);
 }
 
 TEST_F(TestBoxSection, testFullAnisotropicManostatNeedsABoxThatCanShear)
@@ -120,7 +120,7 @@ TEST_F(TestBoxSection, testFullAnisotropicManostatNeedsABoxThatCanShear)
     std::vector<std::string> line = {"box", "1.0", "2.0", "3.0"};
     _section->process(line, lineNumber, _settings, _simulationBox);
 
-    const auto &box = _simulationBox.getBox();
+    const auto &box = *_simulationBox.get_box();
     EXPECT_FALSE(box.isOrthorhombic());
     EXPECT_TRUE(box.allowChangeOfAngles());
     ASSERT_THAT(
@@ -142,12 +142,12 @@ TEST_F(TestBoxSection, testOtherManostatSettingsKeepAnOrthorhombicBox)
     _settings.manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
     _settings.manostatSettings.set_isotropyByUser(Isotropy::ANISOTROPIC);
     _section->process(line, lineNumber, _settings, _simulationBox);
-    EXPECT_TRUE(_simulationBox.getBox().isOrthorhombic());
+    EXPECT_TRUE(_simulationBox.get_box()->isOrthorhombic());
 
     _settings.manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
     _settings.manostatSettings.set_isotropyByUser(Isotropy::FULL_ANISOTROPIC);
     _section->process(line, lineNumber, _settings, _simulationBox);
-    EXPECT_TRUE(_simulationBox.getBox().isOrthorhombic());
+    EXPECT_TRUE(_simulationBox.get_box()->isOrthorhombic());
 }
 
 TEST_F(TestBoxSection, testTriclinicBoxMayChangeItsAnglesOnlyForFullAnisotropy)
@@ -158,13 +158,13 @@ TEST_F(TestBoxSection, testTriclinicBoxMayChangeItsAnglesOnlyForFullAnisotropy)
     line.insert(line.end(), {"75", "80", "70"});
 
     _section->process(line, lineNumber, _settings, _simulationBox);
-    EXPECT_FALSE(_simulationBox.getBox().isOrthorhombic());
-    EXPECT_FALSE(_simulationBox.getBox().allowChangeOfAngles());
+    EXPECT_FALSE(_simulationBox.get_box()->isOrthorhombic());
+    EXPECT_FALSE(_simulationBox.get_box()->allowChangeOfAngles());
 
     _settings.manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
     _settings.manostatSettings.set_isotropyByUser(Isotropy::FULL_ANISOTROPIC);
     _section->process(line, lineNumber, _settings, _simulationBox);
-    EXPECT_TRUE(_simulationBox.getBox().allowChangeOfAngles());
+    EXPECT_TRUE(_simulationBox.get_box()->allowChangeOfAngles());
 }
 
 TEST_F(TestBoxSection, testMMMDRefusesATriclinicBox)

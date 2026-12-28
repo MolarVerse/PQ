@@ -41,12 +41,12 @@ TEST_F(TestSetup, setupIntraNonBonded)
     auto molecule                = molsys::Molecule{MolType{1}};
     auto intraNonBondedContainer = intraNonBonded::IntraNonBondedContainer(
         MolType{1},
-        {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+        {{{.atomIndex = MolecularAtomIndex{1}, .isScaled14 = true}}}
     );
     intraNonBonded::IntraNonBonded intraNonBondedInstance;
 
     intraNonBondedInstance.addIntraNonBondedContainer(intraNonBondedContainer);
-    _simulationBox.addMolecule(molecule);
+    _simulationBox.addMolecule({.molecule = molecule, .atoms = {}});
 
     _settings->generalSettings.deactivateIntraNonBondedByUser();
     setup::setupIntraNonBonded(

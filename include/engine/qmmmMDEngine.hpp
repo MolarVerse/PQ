@@ -24,14 +24,10 @@
 #define ENGINE__QMMM_MD_ENGINE_HPP
 
 #include "hybridMDEngine.hpp"
+#include "molView.hpp"
 #include "randomNumberGenerator.hpp"
 
 class QMMMEnergiesTest;   // forward declaration for friend
-
-namespace molsys
-{
-    class Molecule;   // forward declaration
-}   // namespace molsys
 
 namespace engine
 {
@@ -80,8 +76,7 @@ namespace engine
 
         [[nodiscard]]
         std::vector<double> _getRandomWeights(
-            const std::vector<std::reference_wrapper<molsys::Molecule>>
-                &recipientMolecules
+            const std::vector<molsys::MolView> &recipientMolecules
         );
     };
 

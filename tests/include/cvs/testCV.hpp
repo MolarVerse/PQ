@@ -29,12 +29,13 @@
 #include <cmath>
 #include <cstddef>
 #include <functional>
-#include <memory>
 #include <string>
 #include <vector>
 
 #include "atom.hpp"
+#include "molecule.hpp"
 #include "orthorhombicBox.hpp"
+#include "physicalData.hpp"
 #include "simulationBox.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
@@ -55,11 +56,13 @@
 class TestCV : public ::testing::Test
 {
    public:
-    static constexpr double BOX_EDGE = 10.0;     // Angstrom
-    static constexpr double STEP     = 1.0e-5;   // Angstrom
+    static constexpr double      BOX_EDGE  = 10.0;   // Angstrom
+    static constexpr std::size_t MAX_ATOMS = 64;
+    static constexpr double      STEP      = 1.0e-5;   // Angstrom
 
    protected:
-    molsys::SimulationBox _simulationBox;
+    molsys::SimulationBox      _simulationBox;
+    physicalData::PhysicalData _physicalData;
 
     void SetUp() override;
 
@@ -114,6 +117,10 @@ inline void TestCV::SetUp()
         {BOX_EDGE * angstrom, BOX_EDGE * angstrom, BOX_EDGE * angstrom}
     };
     _simulationBox.setBox(orthoBox, false);
+
+    // the tests keep the atom pointers returned by _addAtom, so the atom
+    // storage must never reallocate
+    _simulationBox.get_atoms().reserve(MAX_ATOMS);
 }
 
 inline molsys::Atom *TestCV::_addAtom(
@@ -121,20 +128,22 @@ inline molsys::Atom *TestCV::_addAtom(
     const std::array<double, 3> &position
 )
 {
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->setName(name);
-    atom->setPosition(
+    molsys::Atom atom;
+    atom.set_name(name);
+    atom.set_position(
         linalg::Vec3D{position[0], position[1], position[2]} * angstrom
     );
-    atom->setForce(Force3D::zero());
-    _simulationBox.addAtom(atom);
+    atom.set_force(Force3D::zero());
 
-    return atom.get();
+    const molsys::Molecule molecule{MolType{1}};
+    _simulationBox.addMolecule({.molecule = molecule, .atoms = {atom}});
+
+    return &_simulationBox.get_atoms().back();
 }
 
 inline molsys::Atom *TestCV::_addAtom(const std::array<double, 3> &position)
 {
-    const auto number = _simulationBox.getAtoms().size() + 1;
+    const auto number = _simulationBox.get_atoms().size() + 1;
 
     return _addAtom("A" + std::to_string(number), position);
 }
@@ -144,7 +153,7 @@ inline void TestCV::_setPosition(
     const std::array<double, 3> &position
 )
 {
-    atom->setPosition(
+    atom->set_position(
         linalg::Vec3D{position[0], position[1], position[2]} * angstrom
     );
 }
@@ -153,13 +162,13 @@ inline void TestCV::_resetForces(const std::vector<molsys::Atom *> &atoms)
 {
     for (auto *atom : atoms)
     {
-        atom->setForce(Force3D::zero());
+        atom->set_force(Force3D::zero());
     }
 }
 
 inline double TestCV::_force(const molsys::Atom *atom, std::size_t axis)
 {
-    return atom->getForce()[axis].numerical_value_in(kcal_per_mol / angstrom);
+    return atom->get_force()[axis].numerical_value_in(kcal_per_mol / angstrom);
 }
 
 inline double TestCV::_derivative(
@@ -169,19 +178,19 @@ inline double TestCV::_derivative(
     double                         step
 )
 {
-    const auto original = atom->getPosition();
+    const auto original = atom->get_position();
 
     auto shifted = original;
 
     shifted[axis] = original[axis] + (step * angstrom);
-    atom->setPosition(shifted);
+    atom->set_position(shifted);
     const auto plus = value();
 
     shifted[axis] = original[axis] - (step * angstrom);
-    atom->setPosition(shifted);
+    atom->set_position(shifted);
     const auto minus = value();
 
-    atom->setPosition(original);
+    atom->set_position(original);
 
     return (plus - minus) / (2.0 * step);
 }

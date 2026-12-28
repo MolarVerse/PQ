@@ -224,3 +224,15 @@ TEST(TestOrthoRhombicBox, periodicityMasksBoxDimensions)
         }
     }
 }
+
+TEST(TestPeriodicity, periodicAxes)
+{
+    using enum molsys::Periodicity;
+
+    EXPECT_EQ(
+        molsys::periodicAxes(NON_PERIODIC),
+        (std::array{false, false, false})
+    );
+    EXPECT_EQ(molsys::periodicAxes(XZ), (std::array{true, false, true}));
+    EXPECT_EQ(molsys::periodicAxes(XYZ), (std::array{true, true, true}));
+}

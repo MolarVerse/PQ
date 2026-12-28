@@ -54,6 +54,7 @@ namespace input
         void addDimensionalityKey();
         void addRandomSeedKey();
         void addJobTypeKey();
+        void addCVKey();
     };
 
 }   // namespace input

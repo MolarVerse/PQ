@@ -77,11 +77,7 @@ namespace engine
 
         const auto nEpochs = _get_settings()->timings.get_numberOfSteps();
 
-        const auto &outputFileSettings = _get_settings()->outputFiles;
-        writeOutput(
-            _get_settings()->generalSettings.get_jobType(),
-            outputFileSettings
-        );
+        writeOutput();
 
         utilities::TerminalProgressBar bar(static_cast<int>(nEpochs));
 
@@ -98,10 +94,7 @@ namespace engine
                 break;
             }
 
-            writeOutput(
-                _get_settings()->generalSettings.get_jobType(),
-                outputFileSettings
-            );
+            writeOutput();
             deleteTmpFiles();
 
             if (_converged)
@@ -293,31 +286,12 @@ namespace engine
      * frequency.
      *
      */
-    void OptEngine::writeOutput(
-        JobType /*jobType*/,
-        const OutputFileSettings &outputSettings
-    )
+    void OptEngine::writeOutput()
     {
-        _writeOutput(
-            outputSettings,
-            _get_settings()->timings.get_startingStepCount()
-        );
-    }
-
-    /**
-     * @brief Writes output files.
-     *
-     * @details output files are written if the step is a multiple of the output
-     * frequency.
-     *
-     */
-    void OptEngine::_writeOutput(
-        const OutputFileSettings &outputSettings,
-        size_t                    startingStepCount
-    )
-    {
-        const auto outputFreq = outputSettings.get_outputFrequency();
-        const auto effStep    = getStep() + startingStepCount;
+        const auto &settings   = *_get_settings();
+        const auto  outputFreq = settings.outputFiles.get_outputFrequency();
+        const auto startingStepCount = settings.timings.get_startingStepCount();
+        const auto effStep           = getStep() + startingStepCount;
 
         auto &simBox = *_get_simulationBox();
 

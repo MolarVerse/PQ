@@ -20,6 +20,9 @@ be run from its own directory so relative setup-file paths resolve as intended.
     * - ``examples/h2o_mm-mshake``
       - MM-MD water with M-SHAKE
       - Rigid TIP3P water with M-SHAKE (``mshake.top``); see the ``README.md`` in the folder.
+    * - ``examples/h2o_mm_umbrella``
+      - Umbrella sampling
+      - One window of a water dimer with harmonic biases on a distance and an angle; see the ``README.md`` in the folder.
     * - ``examples/amyloid-classical``
       - Classical force-field setup
       - Uses topology, parameter and intramolecular non-bonded setup files; the solvent water is kept rigid with M-SHAKE (``mshake.top``).

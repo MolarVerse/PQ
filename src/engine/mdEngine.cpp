@@ -24,6 +24,7 @@
 
 #include "constraintSettings.hpp"
 #include "constraints.hpp"
+#include "cvs/bias/biasManager.hpp"
 #include "engineOutput.hpp"
 #include "generalSettings.hpp"
 #include "globalTimer.hpp"
@@ -114,8 +115,6 @@ namespace engine
 
         const auto nSteps = _get_settings()->timings.get_numberOfSteps();
         utilities::TerminalProgressBar bar(static_cast<int>(nSteps));
-        const auto &outputFileSettings = _get_settings()->outputFiles;
-        const auto  jobType = _get_settings()->generalSettings.get_jobType();
 
         for (; getStep() <= nSteps; _setStep(getStep() + 1))
         {
@@ -124,12 +123,13 @@ namespace engine
             bar.update();
             takeStep();
 
-            writeOutput(jobType, outputFileSettings);
+            writeOutput();
             deleteTmpFiles();
         }
 
         auto &engineOutput = *_get_engineOutput();
         engineOutput.waitForFrames();
+        engineOutput.getTrajOutput().close();
 
         timings::GlobalTimer::get().stopSimulationTimer();
 
@@ -215,6 +215,14 @@ namespace engine
 
         _get_constraints()->applyRattle(*_get_simulationBox());
 
+        _get_physicalData()->addVirial(
+            _get_constraints()->calculateVirial(
+                (*_get_simulationBox()),
+                _get_settings()->manostatSettings.get_virial(),
+                timeStep
+            )
+        );
+
         _thermostat->applyThermostat(
             simBox,
             physData,
@@ -265,6 +273,10 @@ namespace engine
     {
         _get_simulationBox()->resetAllForces();
         calculateForces();
+        _get_biasManager()->apply(
+            (*_get_simulationBox()),
+            (*_get_physicalData())
+        );
     }
 
     /**
@@ -281,69 +293,57 @@ namespace engine
     }
 
     /**
-     * @brief Writes output files using the default time step.
-     *
-     */
-    void MDEngine::writeOutput(
-        JobType                   jobType,
-        const OutputFileSettings &outputSettings
-    )
-    {
-        writeOutput(
-            jobType,
-            outputSettings,
-            _get_settings()->timings.get_timeStep(),
-            _get_settings()->timings.get_startingStepCount()
-        );
-    }
-
-    /**
      * @brief Writes output files.
      *
      * @details output files are written if the step is a multiple of the output
      * frequency.
      *
      */
-    void MDEngine::writeOutput(
-        JobType                   jobType,
-        const OutputFileSettings &outputSettings,
-        const Time               &timeStep,
-        size_t                    startingStepCount
-    )
+    void MDEngine::writeOutput()
     {
-        const auto outputFreq = outputSettings.get_outputFrequency();
-        const auto effStep    = getStep() + startingStepCount;
+        const auto &settings     = *_get_settings();
+        const auto  outputFreq   = settings.outputFiles.get_outputFrequency();
+        const auto  step         = getStep();
+        const auto &timeSettings = settings.timings;
+        const auto  effStep      = step + timeSettings.get_startingStepCount();
+        const auto  timeStep     = timeSettings.get_timeStep();
 
-        auto &simBox   = *_get_simulationBox();
-        auto &physData = *_get_physicalData();
+        auto &simBox       = *_get_simulationBox();
+        auto &physData     = *_get_physicalData();
+        auto &engineOutput = *_get_engineOutput();
 
-        if (0 == getStep() % outputFreq)
+        if (0 == step % outputFreq)
         {
-            auto &engineOutput = *_get_engineOutput();
+            const auto totalSimulationTime = calculateTotalSimulationTime(
+                timeStep,
+                timeSettings.get_startingTime()
+            );
             engineOutput.writeFrame(
                 simBox,
                 *_thermostat,
                 effStep,
-                physData.getPotentialEnergy(),
-                calculateTotalSimulationTime(
-                    timeStep,
-                    _get_settings()->timings.get_startingTime()
-                )
+                physData,
+                totalSimulationTime
             );
 
-            engineOutput.writeVirialFile(
-                effStep,
-                physData
-            );   // use physicalData instead of averagePhysicalData
+            // use physicalData instead of averagePhysicalData
+            engineOutput.writeVirialFile(effStep, physData);
+            engineOutput.writeStressFile(effStep, physData);
 
-            engineOutput.writeStressFile(
-                effStep,
-                physData
-            );   // use physicalData instead of averagePhysicalData
+            engineOutput.writeBoxFile(effStep, *simBox.get_box());
 
-            engineOutput.writeBoxFile(effStep, simBox.getBox());
+            // bias file is an instantaneous snapshot of the biasing variables
+            // at the current step
+            if (settings.generalSettings.get_cvsActivated())
+            {
+                engineOutput.writeCvFile(
+                    effStep,
+                    totalSimulationTime,
+                    *_get_biasManager()
+                );
+            }
 
-            if (isHybridJobType(jobType))
+            if (isHybridJobType(settings.generalSettings.get_jobType()))
             {
                 engineOutput.writeHybridCenterXyzFile(
                     *_hybridConfigurator,
@@ -365,16 +365,14 @@ namespace engine
         physData.set_loopTime(timings::GlobalTimer::get().calculateLoopTime());
         averagePhysData.updateAverages(physData);
 
-        if (0 == getStep() % outputFreq)
+        if (0 == step % outputFreq)
         {
             averagePhysData.makeAverages(static_cast<double>(outputFreq));
 
             const auto simTime = calculateTotalSimulationTime(
                 timeStep,
-                _get_settings()->timings.get_startingTime()
+                timeSettings.get_startingTime()
             );
-
-            auto &engineOutput = *_get_engineOutput();
 
             engineOutput
                 .writeEnergyFile(effStep, averagePhysData, _get_settings());
@@ -383,11 +381,6 @@ namespace engine
             engineOutput.getInfoOutput()
                 .write(simTime, averagePhysData, _get_settings());
             engineOutput.writeMomentumFile(effStep, averagePhysData);
-
-            if (_get_settings()->generalSettings.get_cvsActivated())
-            {
-                engineOutput.writeCvFile(effStep, simTime, *_get_biasManager());
-            }
 
             averagePhysData = physicalData::PhysicalData();
         }

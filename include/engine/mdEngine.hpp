@@ -94,17 +94,8 @@ namespace engine
         );
         ~MDEngine() override;
 
-        void run() override;
-        void writeOutput(
-            JobType                   jobType,
-            const OutputFileSettings &outputSettings
-        ) override;
-        void writeOutput(
-            JobType                   jobType,
-            const OutputFileSettings &outputSettings,
-            const Time               &timeStep,
-            size_t                    startingStepCount
-        );
+        void         run() override;
+        void         writeOutput() override;
         virtual void takeStep();
 
         void takeStepBeforeForces();

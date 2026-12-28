@@ -1,0 +1,1 @@
+- Added unit tests of `readCVFile`, the entry point of the CV file reader: enhanced sampling switched off, switched on without a `cv_file`, and switched on with one.

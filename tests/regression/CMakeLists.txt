@@ -109,6 +109,17 @@ set_property(
 set_property(TEST regression_shake_mshake_equivalence_zip PROPERTY TIMEOUT 60)
 
 add_test(
+    NAME regression_constraint_virial
+    COMMAND
+        ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/check_constraint_virial.py
+        --pq $<TARGET_FILE:PQ>
+        --fixture ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/mm-md-shake-mshake
+)
+set_property(TEST regression_constraint_virial PROPERTY LABELS regression)
+set_property(TEST regression_constraint_virial PROPERTY TIMEOUT 120)
+
+add_test(
     NAME regression_mm_hessian_final_step
     COMMAND
         ${Python3_EXECUTABLE}

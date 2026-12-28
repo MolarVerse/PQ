@@ -22,6 +22,7 @@
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <string_view>
 #include <vector>
 
@@ -148,4 +149,40 @@ TEST_F(TestEnergyOutput, energyColumnLabelAndHeader)
         "E(INTRA)[kcal_mol-1] MOMENTUM[g_mol-1_Angstrom_fs-1] LOOPTIME[s]"
     );
     EXPECT_TRUE(out::energyFileMarker().starts_with("# PQ energy file "));
+}
+
+/**
+ * @brief the bias energy column only exists when CVs are activated
+ */
+TEST_F(TestEnergyOutput, energyColumnTotalBias)
+{
+    _physicalData->set_biasEnergy(3.0 * kcal_per_mol);
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
+
+    {
+        const out::EnergyColumns columns(*_physicalData, *_settings);
+
+        for (const auto &column : columns.get())
+        {
+            EXPECT_NE(column.name, "TOTAL-BIAS");
+        }
+    }
+
+    _settings->generalSettings.set_cvsActivatedByUser(true);
+
+    const out::EnergyColumns columns(*_physicalData, *_settings);
+    const auto               active = columns.get();
+
+    const auto bias = std::ranges::find_if(
+        active,
+        [](const auto &column) { return column.name == "TOTAL-BIAS"; }
+    );
+
+    ASSERT_NE(bias, active.end());
+    EXPECT_DOUBLE_EQ(bias->value, 3.0);
+    EXPECT_TRUE(bias->aloneInInfoRow);
+
+    // the bias column sits right before the momentum column
+    ASSERT_NE(bias + 1, active.end());
+    EXPECT_EQ((bias + 1)->name, "MOMENTUM");
 }

@@ -27,11 +27,10 @@
 #include <cstdint>
 #include <ostream>
 #include <span>
-#include <string>
 #include <string_view>
 #include <vector>
 
-#include "textBuffer.hpp"
+#include "jsonObject.hpp"
 
 /**
  * @brief typed writer of the ULM container used by ASE trajectories
@@ -105,37 +104,21 @@ namespace out::ulm
         void _writeRaw(std::ostream &stream, std::span<const T> values);
     };
 
-    /**
-     * @brief JSON object of one item, written like Python's json.dumps
-     *
-     * @details every add appends one complete "key": value member; str()
-     * joins the members with ", "
-     */
-    class JsonObject
-    {
-       private:
-        std::vector<std::string> _members;
-        TextBuffer               _value;
-
-       public:
-        void addString(std::string_view key, std::string_view text);
-        void addInteger(std::string_view key, std::size_t value);
-        void addNumber(std::string_view key, double value);
-        void addBools(std::string_view key, std::span<const bool> values);
-        void addMatrix(
-            std::string_view                     key,
-            std::span<const double, MATRIX_SIZE> values
-        );
-        void addArray(std::string_view key, const Array &array);
-        void addObject(std::string_view key, const JsonObject &object);
-        void addChild(std::string_view key, const JsonObject &object);
-
-        [[nodiscard]] std::string str() const;
-
-       private:
-        void _add(std::string_view key);
-        void _number(double value);
-    };
+    void addArray(
+        json::JsonObject &object,
+        std::string_view  key,
+        const Array      &array
+    );
+    void addChild(
+        json::JsonObject       &object,
+        std::string_view        key,
+        const json::JsonObject &child
+    );
+    void addMatrix(
+        json::JsonObject                    &object,
+        std::string_view                     key,
+        std::span<const double, MATRIX_SIZE> values
+    );
 
 }   // namespace out::ulm
 

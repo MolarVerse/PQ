@@ -30,19 +30,21 @@
 namespace cv
 {
     /**
-     * @brief Construct a new Distance CV:: Distance CV object
+     * @brief calculate the minimum-image displacement vector between the two
+     * atoms
      *
-     * @param atom1
-     * @param atom2
-     * @param label the label identifying this collective variable
+     * @param simulationBox
+     * @return Pos3D
      */
-    DistanceCV::DistanceCV(
-        molsys::Atom *atom1,
-        molsys::Atom *atom2,
-        CVLabel       label
-    )
-        : CollectiveVariable({atom1, atom2}, std::move(label))
+    Pos3D DistanceCV::_calculate(
+        const molsys::SimulationBox &simulationBox
+    ) const
     {
+        auto dPosition =
+            get_atoms()[0]->get_position() - get_atoms()[1]->get_position();
+        simulationBox.applyPBC(dPosition);
+
+        return dPosition;
     }
 
     /**
@@ -53,11 +55,7 @@ namespace cv
      */
     Pos DistanceCV::calculate(const molsys::SimulationBox &simulationBox) const
     {
-        auto dPosition =
-            get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
-        simulationBox.applyPBC(dPosition);
-
-        return norm(dPosition);
+        return norm(_calculate(simulationBox));
     }
 
     /**
@@ -73,17 +71,15 @@ namespace cv
         const Force                 &dEdCV
     ) const
     {
-        auto dPosition =
-            get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
-        simulationBox.applyPBC(dPosition);
+        auto dPosition = _calculate(simulationBox);
 
         const auto distance = norm(dPosition);
 
         // force = -dE/dR = -dEdCV * dCV/dR
         const auto forceOnAtom1 = -dEdCV / distance * dPosition;
 
-        get_atoms()[0]->addForce(forceOnAtom1);
-        get_atoms()[1]->addForce(-forceOnAtom1);
+        get_atoms()[0]->add_force(forceOnAtom1);
+        get_atoms()[1]->add_force(-forceOnAtom1);
     }
 
     /**
@@ -107,9 +103,9 @@ namespace cv
     {
         return std::format(
             R"({}, distance CV between atom "{}" and atom "{}")",
-            get_label().toString(),
-            get_atoms()[0]->getName(),
-            get_atoms()[1]->getName()
+            get_label().get(),
+            get_atoms()[0]->get_name(),
+            get_atoms()[1]->get_name()
         );
     }
 }   // namespace cv

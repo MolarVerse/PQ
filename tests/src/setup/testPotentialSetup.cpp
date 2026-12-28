@@ -132,10 +132,10 @@ TEST_F(TestSetup, setupNonCoulombicPairs)
     setup::PotentialSetup potentialSetup(*_settings, _simulationBox);
 
     auto molecule = molsys::MoleculeType(MolType{1});
-    molecule.addExternalGlobalVDWType(ExtVdwType{0});
-    molecule.addExternalGlobalVDWType(ExtVdwType{1});
+    molecule.add_externalGlobalVDWTypes(ExtVdwType{0});
+    molecule.add_externalGlobalVDWTypes(ExtVdwType{1});
 
-    _simulationBox.addMoleculeType(molecule);
+    _simulationBox.add_moleculeTypes(molecule);
 
     pot::PotentialBruteForce potential(*_settings);
     potential.setNonCoulombPotential(

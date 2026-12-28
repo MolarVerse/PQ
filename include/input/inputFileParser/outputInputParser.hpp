@@ -65,6 +65,7 @@ namespace input
         void addExtxyzFileNameKeyword();
         void addH5mdFileNameKeyword();
         void addAseTrajFileNameKeyword();
+        void addZarrTrajFileNameKeyword();
         void addMomentumFileNameKeyword();
         void addVirialFileNameKeyword();
         void addStressFileNameKeyword();
@@ -81,6 +82,8 @@ namespace input
 
         void addHessianFileKeyword();
         void addHessianInfoFileKeyword();
+
+        void addCVFileNameKeyword();
     };
 
 }   // namespace input

@@ -25,7 +25,7 @@ setting that leaves relevant variants open (the note says which); **no** = no in
   Set `PQ_BUILD_DIR` (e.g. `PQ_BUILD_DIR=.build pytest integration_tests`) to use a different build
   directory than `build`; `os.path.join` makes an absolute path work too.
   CI runs them in the Release jobs on x86_64 and arm (`ci_build.yml`), in a conda environment with
-  `dftbplus`, `xtb`, `pyscf==2.9.0`, `fennol`, `jax`, `ase` and `pqanalysis`.
+  `dftbplus`, `xtb`, `pyscf==2.15.1`, `fennol`, `jax`, `ase` and `pqanalysis`.
 - Test data lives in `<name>.zip` next to the test directory (extracted once into `.zip_cache/`);
   each test copies it into `tmpdir/`, runs `PQ`, and asserts that `stderr` is empty.
 - `analysis.check_pq_output(prefix, folder, ref_folder="ref_data", force_atol=0.0, extra_outputs=EXTRA_OUTPUTS)`
@@ -79,8 +79,11 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `chig` `test_chig_cell_list_equals_brute_force` (2 tests) | `run-01.in` with `rcoulomb = 10`, 5 steps, with and without `cell-list = on` (7 and 9 cells) | `mm-md` | same | force field, topology, intra non-bonded file, SHAKE and Wolf with the cell list; the runs must agree (no reference); the reference run's cutoff of 20 Å cannot be used because the cell list needs a box of at least twice the cutoff, the box is 40 to 43 Å |
 | `mshake` `test_mshake_water` | `run-01.in` | `mm-md` | 2000 TIP3P waters (6000 atoms), box 39.4 Å, 10 steps, Berendsen thermostat, `output_freq = 5` | `shake = mshake` with `mshake_file` (the `h2o_mm-mshake` example, with a deterministic thermostat); compared with `ref_data`, and independently every water keeps its O-H and H-H distances (2e-8 Å off) and has no relative velocity along a bond (3e-7 of its size) in every frame |
 | `mshake` `test_mshake_water_with_a_manostat` | `run-01.in` with `manostat = berendsen`, `p_relaxation = 0.01` | `mm-md` | same | the box changes between all written frames, and every water keeps its distances and has no relative velocity along a bond, with the tolerances of `test_mshake_water` (no reference) |
-| `water_models` `test_the_energies_and_forces_of_a_water_model` (52 tests) | `run.in`, start file written by the test | `mm-md` | 2 waters, box 24 Å, 1 step | all 10 models with the same intra and inter model and three mixed pairs, brute force and cell list, with and without the periodic boundary between the waters: the energies against the formulas, the forces against their numerical derivative (no reference) |
+| `mshake_molecules` `test_mshake_with_several_molecule_types` | `run.in`, the other files are written by the test | `mm-md` | 27 molecules of 4 types (water, N2, ammonia, a diatomic with a harmonic bond), box 14 Å, 400 steps of 0.5 fs, `force-field = on` | M-SHAKE with several types, listed in another order than the moldescriptor, molecules across the boundary: distances and bond velocities of the constrained molecules, the free bond vibrates, total energy and momentum are conserved, the temperature counts one degree of freedom less per constraint (no reference) |
+| `water_models` `test_the_energies_and_forces_of_a_water_model` (78 tests) | `run.in`, start file written by the test | `mm-md` | 2 waters, box 24 Å, 1 step | all 10 models with the same intra and inter model and three mixed pairs, brute force and cell list, in the middle of the box, with the periodic boundary between the waters and with the boundary through a water: the energies against the formulas, the forces against their numerical derivative (no reference) |
 | `water_models` `test_a_rigid_water_model_keeps_its_geometry` (6 tests) | same, 50 steps of 1 fs | `mm-md` | same | the rigid models started with wrong O-H bonds: every frame has the O-H and H-H distances of the model |
+| `enhanced_sampling` (30 tests) | `run.in`, start file and CV file written by the test | `mm-md` | 2 SPC/Fw waters, box 24 Å, 1 to 400 steps | harmonic biases on a distance, an angle and a dihedral, also across the periodic boundary: CV, energy, forces and atomic virial against the formulas, energy conservation, averages of the energy file, the columns of the CV file with two biases on one CV, CVs without a bias change nothing, and the error messages of wrong input; no reference data |
+| `enhanced_sampling` `test_a_bias_acts_on_a_qm_run` | `pyscf/run-01.in`, 1 step | `qm-md` | 9 atoms | a bias on the O-O distance is added to the Hartree-Fock forces |
 | `dftbplus` | `run-01.in` | `qm-md` | 9 atoms, 100 Å box, 2 steps | external DFTB+ runner with the periodic-stress script and a custom `dftb_file` |
 | `dftbplus` `test_dftbplus_triclinic_box` | `run-01_triclinic.in` | `qm-md` | 9 atoms, triclinic box 9 x 10 x 11 Å with angles 75, 80, 70°, 2 steps | NVE; compared with `ref_data_triclinic`, and the lattice written for DFTB+ (`geom.gen`) must have exactly these lengths and angles; the box is small so that the periodic images interact |
 | `dftbplus` `test_dftbplus_triclinic_box_full_anisotropic_manostat` | `run-01_triclinic_npt.in` | `qm-md` | same, 6 steps | Berendsen thermostat + Berendsen manostat with `isotropy = full_anisotropic` (DFTB+ stress): all three angles and lengths change; compared with `ref_data_triclinic_npt` |
@@ -93,6 +96,7 @@ setting that leaves relevant variants open (the note says which); **no** = no in
 | `pyscf` | `run-01.in` | `qm-md` | 9 atoms, 2 steps | PySCF runner with the Hartree-Fock script |
 | `fennol` | `run-01.in` | `qm-md` | 9 atoms, 2 steps | FeNNol ANI-1x model on CPU (`gpu_preprocessing = false`) |
 | `mace` (2 inputs) | `run-01.in`, `run-02.in` | `qm-md` | 9 atoms, 2 steps | MACE-OFF and MACE-MP, small model. **Skipped in CI** (needs `torch`, `mace` and a CUDA device) |
+| `mace_ultrafast` (2 inputs) | the `mace` inputs with `mace_mode = ultrafast` | `qm-md` | 9 atoms, 2 steps | the same runs and reference on the CPU, `rtol = 1e-4` (Symmetrix splines); PQ converts the models with mace-torch. **Skipped in CI** (needs `mace`) |
 | `qm-mm/*` (8 tests) | `run-01.in` in 8 directories | `qmmm-md` | one K ion + 2000 waters (6001 atoms), box 39 Å, 2 steps | DFTB+ as QM program, Berendsen thermostat; the 8 = smoothing `hotspot`/`exact` x `brute_force`/`cell_list` x (`force-field = bonded` with topology \| `force-field = off` with a water model) |
 | `qm-mm` `test_qmmm_a_molecule_changes_its_zone` | the `exact`, `brute_force`, bonded input with `nstep = 8` | `qmmm-md` | same | a water moves from outside the layer radius into the smoothing zone (the number of smoothing molecules goes from 2 to 3; no reference) |
 | `qm-mm` `test_qmmm_forced_lists_override_the_distance` | the same input with `core_radius = 3.0`, 1 step | `qmmm-md` | same | `forced_core_list` and `forced_layer_list` with a water outside the layer radius add 3 atoms to the number of QM atoms, `forced_outer_list` with a water inside the core radius removes 3 (no reference) |
@@ -167,6 +171,7 @@ list), `tip3p` (hotspot, brute force), `spc_e` (hotspot, cell list). In every
 | J-coupling terms | no, and the term is not part of the force calculation yet (issue #904) |
 | Intra-nonbonded file | yes (`chig`) |
 | Cell list | yes in NVE (`cgo`), with a Berendsen and a stochastic rescaling manostat that move the box (`cgo`), with the water models and the hybrid code (`qm-mm`); with the force field, topology and SHAKE (`chig`, against brute force at a 10 Å cutoff) |
+| Enhanced sampling (harmonic bias on distance, angle, dihedral) | yes: `mm-md` and `qm-md` with PySCF. Not: `qmmm-md`, together with a manostat, constraints or the molecular virial, and a restart |
 | Brute force neighbours | yes |
 | Water models | yes in MM (`water_models`): all 10 models against their formulas, three mixed intra/inter pairs. In QM/MM only `spc_fw`, `spc-mtr`, `tip3p`, `spc_e`. Not: the parameters against the publications (the tests use the same numbers as PQ), a bulk water run |
 
@@ -176,7 +181,7 @@ list), `tip3p` (hotspot, brute force), `spc_e` (hotspot, cell list). In every
 |---|---|
 | SHAKE / RATTLE (topology `SHAKE` section) | yes (`chig`), with tolerances `1e-3` / `1e9` that are loose on purpose |
 | Rigid water through the water models (`shake-iter`, `rattle-iter`) | yes (`water_models` for all six rigid models, `qm-mm` hotspot tests) |
-| M-SHAKE (`mshake_file`, `shake = mshake`) | yes (`mshake`: reference, bond lengths and bond velocities; with a Berendsen manostat the bond lengths and velocities only). Not: M-SHAKE with other molecules than TIP3P water or with the force field. Elsewhere: regression (SHAKE vs M-SHAKE give the same trajectory), unit, example |
+| M-SHAKE (`mshake_file`, `shake = mshake`) | yes (`mshake`: reference, bond lengths and bond velocities; with a Berendsen manostat the bond lengths and velocities only). With other molecules (diatomic, pyramidal, several types at once) and the force field (`mshake_molecules`, NVE). Not: molecules of more than 4 atoms, with a thermostat or manostat for mixtures. Elsewhere: regression (SHAKE vs M-SHAKE give the same trajectory), unit, example |
 | Distance constraints (`DIST_CONSTRAINTS`) | yes (`distance_constraints`): flat-bottom restraints on one O-H pair, every written frame and both restraint energies against a model of the run (from outside either bound, constant and growing force constants), nothing happens between the bounds, off by default, invalid lines refused. Not: several constraints, constraints across molecules, with a thermostat or manostat, in QM-MD; in mm-opt they are refused |
 
 ### QM programs and hybrid QM/MM
@@ -305,6 +310,8 @@ non-bonded pair against finite differences of their energy formulas (`hessian_te
 - **Turbomole.** Commercial software; it cannot be installed in CI. Only the command/file
   handling is tested (unit).
 - **MACE.** The test exists but needs `torch`, `mace` and a CUDA device; it is skipped in CI.
+  `mace_ultrafast` runs the same inputs with `mace_mode = ultrafast` on the CPU; it needs `mace` and is
+  skipped in CI too.
 - **Ring polymer MD with several MPI ranks.** The integration tests run a non-MPI Release
   binary. This needs a `BUILD_WITH_MPI` build and `mpirun`; today only a one-step smoke test runs
   (regression, `mpi-build` job). It could become an integration test if the MPI job ran pytest.
@@ -332,11 +339,10 @@ In rough order of value for the cost; each is a **new variant** of an existing c
 1. A triclinic box with the ring polymer or the ASE runner.
 2. QM/MM with a zone change: the forces after the change, `hotspot` smoothing, and a molecule that
    leaves the QM region.
-3. M-SHAKE with other molecules than TIP3P water or with the force field.
-4. The remaining **water models** in QM/MM, and different intra/inter pairs there.
-5. The Hessian of several terms at once, of the Coulomb long-range variants (reaction field, Wolf)
+3. The remaining **water models** in QM/MM, and different intra/inter pairs there.
+4. The Hessian of several terms at once, of the Coulomb long-range variants (reaction field, Wolf)
    and of periodic images.
-6. The convergence strategies (`rigorous`, `loose`, `absolute`, `relative`) and the max force and energy thresholds, an optimisation of more than 2 atoms, and the written converged geometry (issue #1323: it is not written yet).
+5. The convergence strategies (`rigorous`, `loose`, `absolute`, `relative`) and the max force and energy thresholds, an optimisation of more than 2 atoms, and the written converged geometry (issue #1323: it is not written yet).
 
 ## Adding a test
 

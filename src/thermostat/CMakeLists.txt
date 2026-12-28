@@ -3,7 +3,9 @@ add_library(thermostat
     berendsenThermostat.cpp
     velocityRescalingThermostat.cpp
     langevinThermostat.cpp
+    noseHooverChainThermostat.cpp
     noseHooverThermostat.cpp
+    noseHooverMTKThermostat.cpp
 )
 
 target_include_directories(thermostat

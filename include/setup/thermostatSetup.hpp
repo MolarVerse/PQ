@@ -62,6 +62,8 @@ namespace setup
         [[nodiscard]]
         std::unique_ptr<thermostat::Thermostat> setupNoseHooverThermostat();
         [[nodiscard]]
+        std::unique_ptr<thermostat::Thermostat> setupNoseHooverMTKThermostat();
+        [[nodiscard]]
         std::unique_ptr<
             thermostat::Thermostat> setupVelocityRescalingThermostat();
 

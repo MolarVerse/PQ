@@ -26,6 +26,7 @@
 #include <mstd/types.hpp>
 #include <string>
 
+#include "cvs/cv/cvSettings.hpp"
 #include "enums/cv.hpp"
 #include "exceptionTypes.hpp"
 #include "input/common/beginEndSection.hpp"
@@ -70,10 +71,17 @@ namespace input::cv
         ) const;
 
         [[nodiscard]]
-        static std::vector<AtomIndex> _parseAtomIndices(
+        static std::vector<GlobalAtomIndex> _parseAtomIndices(
             std::unordered_map<std::string, std::string> &keyValueMap,
             size_t                                        lineNumber,
             CVType                                        type
+        );
+
+        static void _parseMassWeighting(
+            std::unordered_map<std::string, std::string> &keyValueMap,
+            size_t                                        lineNumber,
+            CVType                                        type,
+            ::cv::CVSettings                             &settings
         );
     };
 }   // namespace input::cv

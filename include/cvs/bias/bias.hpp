@@ -40,7 +40,7 @@ namespace cv
      *
      * This class defines the interface for bias potentials, which contribute
      * to the energy of the system and may apply forces to the simulation box.
-     * Derived classes must implement the apply() method.
+     * Derived classes must implement the evaluate() method.
      */
     class Bias
     {
@@ -54,10 +54,16 @@ namespace cv
          * @return EnergyPerMol The energy contribution from the bias
          */
         [[nodiscard]]
-        virtual EnergyPerMol apply(
+        virtual EnergyPerMol evaluate(
             const molsys::SimulationBox& simulationBox
         ) = 0;
 
+        /**
+         * @brief Get the label of the collective variable associated with this
+         * bias
+         *
+         * @return CVLabel The label of the collective variable
+         */
         [[nodiscard]]
         virtual CVLabel getCVLabel() const = 0;
 

@@ -35,6 +35,21 @@ if(BUILD_WITH_ASE)
     add_test_with_gcda_cleanup(testAseQMRunner testAseQMRunner)
 
     set_property(TEST testAseQMRunner PROPERTY LABELS QM)
+
+    add_executable(testSymmetrixMaceRunner
+        testSymmetrixMaceRunner.cpp
+    )
+
+    target_link_libraries(testSymmetrixMaceRunner
+        PRIVATE
+        symmetrixQM
+        gtest
+        pq_test_main
+    )
+
+    add_test_with_gcda_cleanup(testSymmetrixMaceRunner testSymmetrixMaceRunner)
+
+    set_property(TEST testSymmetrixMaceRunner PROPERTY LABELS QM)
 endif()
 
 find_package(Python3 COMPONENTS Interpreter REQUIRED)

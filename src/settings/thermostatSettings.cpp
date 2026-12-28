@@ -46,6 +46,7 @@ void ThermostatSettings::finalize(ReferenceSettings& referenceSettings)
             referenceSettings.addReferenceFile(ReferenceFiles::LANGEVIN_FILE);
             break;
         case ThermostatType::NOSE_HOOVER:
+        case ThermostatType::NOSE_HOOVER_MTK:
             referenceSettings.addReferenceFile(
                 ReferenceFiles::NOSE_HOOVER_CHAIN_FILE
             );

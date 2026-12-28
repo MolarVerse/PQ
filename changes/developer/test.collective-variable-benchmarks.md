@@ -1,0 +1,1 @@
+- Add performance benchmarks of the collective variables: values and bias forces, `BiasManager::apply()`, the CV file reader and the enhanced sampling file, and a scenario with the umbrella sampling example.

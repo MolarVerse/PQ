@@ -1,15 +1,18 @@
 add_library(cvs
     cv/collectiveVariable.cpp
+    cv/cachedCollectiveVariable.cpp
     cv/distanceCV.cpp
     cv/angleCV.cpp
     cv/dihedralCV.cpp
+    cv/gyrationRadiusCV.cpp
+    cv/cvSpec.cpp
+    cv/cvSettings.cpp
     
     bias/harmonicBias.cpp
     bias/biasFactory.cpp
-    cv/cvUtils.cpp
     bias/biasSpec.cpp
-    cv/cvSpec.cpp
     bias/biasManager.cpp
+    cv/cvRestrictions.cpp
 )
 
 target_include_directories(cvs

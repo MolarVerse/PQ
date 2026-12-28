@@ -52,6 +52,7 @@ namespace input
         addDimensionalityKey();
         addFloatingPointTypeKey();
         addRandomSeedKey();
+        addCVKey();
     }
 
     /**
@@ -193,6 +194,29 @@ namespace input
                 .onSet      = setValue,
                 .validators = {makeShared(validator)},
             }
+        );
+    }
+
+    /**
+     * @brief Add the key for enabling collective variables (enhanced sampling)
+     *
+     */
+    void GeneralInputParser::addCVKey()
+    {
+        const auto metaData = KeyMetadata{
+            .name  = "enhanced-sampling",
+            .title = "Enable Enhanced Sampling",
+            .description =
+                "Enables enhanced sampling techniques in the simulation, "
+                "allowing for the use of collective variables to accelerate "
+                "sampling of rare events"
+        };
+
+        const auto setValue = [this](bool value)
+        { _generalSettings->set_cvsActivatedByUser(value); };
+
+        getRegistry().registerKey(
+            KeyRegistry<bool>{.metadata = metaData, .onSet = setValue}
         );
     }
 

@@ -31,6 +31,7 @@
 #include "keyMetaData.hpp"
 #include "keyRegistry.hpp"
 #include "qmSettings.hpp"
+#include "rangeValidator.hpp"
 #include "referenceSettings.hpp"
 #include "stringUtilities.hpp"
 #include "units/units.hpp"
@@ -89,6 +90,7 @@ namespace input
         addMaceModelKey();
         addMaceModeKey();
         addMaceModelPathKey();
+        addMaceNeighborSkinKey();
         addSlakosTypeKey();
         addSlakosPathKey();
         addThirdOrderKey();
@@ -310,6 +312,29 @@ namespace input
             KeyRegistry<std::string>{
                 .metadata = metaData,
                 .onSet    = setValue,
+            }
+        );
+    }
+
+    void QMInputParser::addMaceNeighborSkinKey()
+    {
+        const auto metaData = KeyMetadata{
+            .name  = "mace_neighbor_skin",
+            .title = "MACE Neighbor Skin",
+            .description =
+                "Specifies the neighbor list skin for mace_mode = "
+                "ultrafast.",
+            .unit = "angstrom",
+        };
+
+        const auto setValue = [this](double value)
+        { _maceSettings->set_maceNeighborSkinByUser(value * angstrom); };
+
+        getRegistry().registerKey(
+            KeyRegistry<double>{
+                .metadata   = metaData,
+                .onSet      = setValue,
+                .validators = {makeShared(PositiveGTEZeroDoubleValidator)}
             }
         );
     }

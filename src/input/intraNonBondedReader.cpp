@@ -63,7 +63,7 @@ namespace input::intraNonBondedReader
 
         const auto &fileSettings = settings.fileSettings;
 
-        if (!fileSettings.isIntraNonBondedFileNameSetByUser())
+        if (!fileSettings.is_intraNonBondedFileSetByUser())
             throw exc::IntraNonBondedException(
                 "Intra non bonded file not provided by the user"
             );
@@ -277,8 +277,9 @@ namespace input::intraNonBondedReader
                 }
 
                 partners[refAtomIdx].push_back({
-                    .atomIndex =
-                        AtomIndex{static_cast<size_t>(absAtomNumber - 1)},
+                    .atomIndex  = MolecularAtomIndex{static_cast<size_t>(
+                        absAtomNumber - 1
+                    )},
                     .isScaled14 = atomNumber < 0,
                 });
             };

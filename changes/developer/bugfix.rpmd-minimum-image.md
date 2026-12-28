@@ -1,0 +1,1 @@
+- `RingPolymerEngine::coupleRingPolymerBeads` and `combineBeads` use the minimum image (`Box::calcShiftVector`) between the bead copies of an atom; the centroid is wrapped into the box.

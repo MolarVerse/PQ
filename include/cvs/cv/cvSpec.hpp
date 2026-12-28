@@ -23,10 +23,11 @@
 #ifndef CVS__CV__CV_SPEC_HPP
 #define CVS__CV__CV_SPEC_HPP
 
+#include <mstd/utils/members.hpp>
 #include <optional>
-#include <unordered_map>
 #include <vector>
 
+#include "cvSettings.hpp"
 #include "enums/cv.hpp"
 #include "strongTypes.hpp"
 
@@ -40,27 +41,32 @@ namespace cv
      */
     struct CVSpec
     {
-        CVLabel                label;
-        CVType                 type;
-        std::vector<AtomIndex> atomIndices;
+        CVLabel                      label;
+        CVType                       type;
+        std::vector<GlobalAtomIndex> atomIndices;
+        CVSettings                   settings = std::monostate{};
     };
 
     /**
-     * @brief manager for CV specifications
+     * @brief Manager for CV specifications
      *
-     * @details stores CV specifications keyed by their labels. Provides
+     * @details Stores CV specifications in the order in which they were added
+     * (the order of the CV file, and thus of the output columns). Provides
      * methods to add and retrieve CV specifications. This class is used to
      * keep track of the CVs that are defined for a simulation run.
      */
     class CVSpecManager
     {
        private:
-        std::unordered_map<CVLabel, CVSpec> _specs;
+        std::vector<CVSpec> _specs;
 
        public:
         void addCVSpec(const CVSpec &spec);
 
+        [[nodiscard]]
         std::optional<CVSpec> getCVSpec(const CVLabel &label) const;
+
+        CONST_GETTER(_specs);
     };
 
 }   // namespace cv

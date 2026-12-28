@@ -188,6 +188,9 @@ namespace utilities
                         return fail(SelectionError::OutOfRangeEndIndex);
                 }
 
+                if (end < start)
+                    return fail(SelectionError::EndIndexBeforeStartIndex);
+
                 for (int index = start; index <= end; ++index)
                 {
                     selectionVec.push_back(index);
@@ -259,6 +262,9 @@ namespace utilities
                 return "An atom index in the selection is out of range.";
             case SelectionError::EmptySelection:
                 return "The selection is empty.";
+            case SelectionError::EndIndexBeforeStartIndex:
+                return "The end index of the selection is before the start "
+                       "index.";
             case SelectionError::Unknown:
             case SelectionError::None: return "Unknown selection error.";
         }

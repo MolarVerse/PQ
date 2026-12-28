@@ -55,24 +55,22 @@ class TestTopologyReader : public ::testing::Test
 
 inline void TestTopologyReader::SetUp()
 {
-    molsys::Molecule molecule1;
-    molsys::Molecule molecule2;
+    molsys::Molecule molecule1{MolType{0}};
+    molsys::Molecule molecule2{MolType{0}};
 
     molsys::Atom atom1_1;
     molsys::Atom atom2_1;
     molsys::Atom atom2_2;
-
-    molecule1.addAtom(std::make_shared<molsys::Atom>(atom1_1));
-    molecule2.addAtom(std::make_shared<molsys::Atom>(atom2_1));
-    molecule2.addAtom(std::make_shared<molsys::Atom>(atom2_2));
 
     _forceField = std::make_unique<ff::ForceField>(_settings.hybridSettings);
     _constraints =
         std::make_unique<constraints::Constraints>(_settings.constraintSettings
         );
 
-    _simulationBox.addMolecule(molecule1);
-    _simulationBox.addMolecule(molecule2);
+    _simulationBox.addMolecule({.molecule = molecule1, .atoms = {atom1_1}});
+    _simulationBox.addMolecule(
+        {.molecule = molecule2, .atoms = {atom2_1, atom2_2}}
+    );
 
     _settings.fileSettings.set_topologyFileByUser(
         "data/topologyReader/topology.top"

@@ -58,6 +58,11 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # the tags give PQ its version, which the restart file contains;
+          # old file contents are not needed
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Setup GCC
         uses: ./.github/actions/setup-gcc

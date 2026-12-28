@@ -53,7 +53,7 @@ namespace input::mShake
     {
         const auto &fileSettings = settings.fileSettings;
 
-        if (!fileSettings.isMShakeFileNameSetByUser())
+        if (!fileSettings.is_mShakeFileSetByUser())
             throw exc::MShakeFileException("MShake file name not set by user");
 
         MShakeReader mShakeReader(
@@ -252,15 +252,15 @@ namespace input::mShake
 
             molsys::Atom atom{};
 
-            atom.setName(atomName);
-            atom.addPosition({x, y, z});
+            atom.set_name(atomName);
+            atom.add_position({x, y, z});
 
             atomNames.push_back(atomName);
             atoms.push_back(atom);
         }
 
         const auto &molType      = mShakeReference.getMoleculeType();
-        const auto  refAtomNames = molType.getAtomNames();
+        const auto  refAtomNames = molType.get_atomNames();
 
         if (atoms.size() == 1)
         {
@@ -269,7 +269,7 @@ namespace input::mShake
                     "Molecule type {} has only one atom. M-Shake requires at "
                     "least "
                     "two atoms.",
-                    molType.getMoltype().toString()
+                    molType.get_moltype().toString()
                 )
             );
         }

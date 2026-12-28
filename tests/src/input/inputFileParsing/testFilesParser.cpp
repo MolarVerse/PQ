@@ -614,3 +614,37 @@ TEST_F(TestInputFileReader, intraNonBondedKeywordActivatesInteractions)
         ) << validate;
     }
 }
+
+/**
+ * @brief tests parsing the "cv_file" command
+ *
+ */
+TEST_F(TestInputFileReader, testCVFileName)
+{
+    Settings                settings;
+    input::FilesInputParser parser{
+        true,
+        settings.fileSettings,
+        settings.generalSettings
+    };
+    const auto funcMap = keywordFuncs(parser);
+    ASSERT_TRUE(funcMap.contains("cv_file"));
+    const auto &parseFunc = funcMap.at("cv_file");
+
+    std::vector<std::string> lineElements = {"cv_file", "=", "start.xyz"};
+    EXPECT_THROW_MSG(
+        parseFunc(lineElements, 0),
+        exc::InputFileException,
+        "Invalid value \"start.xyz\" for key \"cv_file\" at line 0 in "
+        "input file. Value must be an existing file path."
+    );
+
+    _clearParser(parser);
+
+    lineElements = {"cv_file", "=", "data/atomSection/testProcess.rst"};
+    parseFunc(lineElements, 0);
+    EXPECT_EQ(
+        settings.fileSettings.get_cvFile(),
+        "data/atomSection/testProcess.rst"
+    );
+}

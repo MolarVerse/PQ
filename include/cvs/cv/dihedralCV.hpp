@@ -53,13 +53,7 @@ namespace cv
        public:
         static constexpr std::size_t nAtoms = 4;
 
-        DihedralCV(
-            molsys::Atom *atom1,
-            molsys::Atom *atom2,
-            molsys::Atom *atom3,
-            molsys::Atom *atom4,
-            CVLabel       label
-        );
+        using CollectiveVariable<Angle>::CollectiveVariable;
 
         [[nodiscard]]
         Angle calculate(

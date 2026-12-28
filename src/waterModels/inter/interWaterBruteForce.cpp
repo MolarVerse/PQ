@@ -47,7 +47,7 @@ namespace waterModel
         const PotentialSettings &potentialSettings
     )
     {
-        const auto &box = simulationBox.getBox();
+        const auto &box = *simulationBox.get_box();
 
         const auto rCut        = potentialSettings.get_coulombRadiusCutoff();
         const auto rCutSquared = rCut * rCut;
@@ -56,21 +56,21 @@ namespace waterModel
         auto totalNonCoulombEnergy = EnergyPerMol::zero();
 
         size_t idxI = 0;
-        for (auto &water1 : simulationBox.getWaterTypeMolecules())
+        for (auto water1 : simulationBox.getWaterTypeMolViews())
         {
             size_t idxJ = 0;
-            for (auto &water2 : simulationBox.getWaterTypeMolecules())
+            for (auto water2 : simulationBox.getWaterTypeMolViews())
             {
                 // avoid double counting and self interaction
                 if (idxJ >= idxI)
                     break;
 
-                auto &oxygen1   = water1.getAtom(AtomIndex{0});
-                auto &oxygen2   = water2.getAtom(AtomIndex{0});
-                auto &hydrogen1 = water1.getAtom(AtomIndex{1});
-                auto &hydrogen2 = water1.getAtom(AtomIndex{2});
-                auto &hydrogen3 = water2.getAtom(AtomIndex{1});
-                auto &hydrogen4 = water2.getAtom(AtomIndex{2});
+                auto &oxygen1   = water1.get_atoms(MolecularAtomIndex{0});
+                auto &oxygen2   = water2.get_atoms(MolecularAtomIndex{0});
+                auto &hydrogen1 = water1.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen2 = water1.get_atoms(MolecularAtomIndex{2});
+                auto &hydrogen3 = water2.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen4 = water2.get_atoms(MolecularAtomIndex{2});
 
                 const auto singleInteraction =
                     [&](auto &atomA, auto &atomB, const auto &nonCoulPairPtr)
@@ -134,7 +134,7 @@ namespace waterModel
         const PotentialSettings &potentialSettings
     )
     {
-        const auto &box = simulationBox.getBox();
+        const auto &box = *simulationBox.get_box();
 
         const auto rCut        = potentialSettings.get_coulombRadiusCutoff();
         const auto rCutSquared = rCut * rCut;
@@ -142,25 +142,25 @@ namespace waterModel
         auto totalCoulombEnergy = EnergyPerMol::zero();
 
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
 
-        for (auto &water1 :
-             simulationBox.getMoleculesInsideZone(molsys::HybridZone::CORE))
+        for (auto water1 :
+             simulationBox.getMolViewsInsideZone(molsys::HybridZone::CORE))
         {
-            if (water1.getMoltype() != waterTypeValue)
+            if (water1.get_molInfo()->get_moltype() != waterTypeValue)
                 continue;
 
-            for (auto &water2 : simulationBox.getActiveMolecules())
+            for (auto water2 : simulationBox.getActiveMolViews())
             {
-                if (water2.getMoltype() != waterTypeValue)
+                if (water2.get_molInfo()->get_moltype() != waterTypeValue)
                     continue;
 
-                auto &oxygen1   = water1.getAtom(AtomIndex{0});
-                auto &oxygen2   = water2.getAtom(AtomIndex{0});
-                auto &hydrogen1 = water1.getAtom(AtomIndex{1});
-                auto &hydrogen2 = water1.getAtom(AtomIndex{2});
-                auto &hydrogen3 = water2.getAtom(AtomIndex{1});
-                auto &hydrogen4 = water2.getAtom(AtomIndex{2});
+                auto &oxygen1   = water1.get_atoms(MolecularAtomIndex{0});
+                auto &oxygen2   = water2.get_atoms(MolecularAtomIndex{0});
+                auto &hydrogen1 = water1.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen2 = water1.get_atoms(MolecularAtomIndex{2});
+                auto &hydrogen3 = water2.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen4 = water2.get_atoms(MolecularAtomIndex{2});
 
                 const auto singleCoulombInteraction =
                     [&](auto &atomA, auto &atomB)
@@ -216,7 +216,7 @@ namespace waterModel
         const PotentialSettings &potentialSettings
     )
     {
-        const auto &box = simulationBox.getBox();
+        const auto &box = *simulationBox.get_box();
 
         const auto rCut        = potentialSettings.get_coulombRadiusCutoff();
         const auto rCutSquared = rCut * rCut;
@@ -225,19 +225,20 @@ namespace waterModel
         auto totalNonCoulombEnergy = EnergyPerMol::zero();
 
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
 
-        for (auto &water1 : simulationBox.getInactiveMolecules())
+        for (auto water1 : simulationBox.getInactiveMolViews())
         {
-            if (water1.getHybridZone() == molsys::HybridZone::CORE)
+            if (water1.get_molInfo()->get_hybridZone() ==
+                molsys::HybridZone::CORE)
                 continue;
 
-            if (water1.getMoltype() != waterTypeValue)
+            if (water1.get_molInfo()->get_moltype() != waterTypeValue)
                 continue;
 
-            for (auto &water2 : simulationBox.getActiveMolecules())
+            for (auto water2 : simulationBox.getActiveMolViews())
             {
-                if (water2.getMoltype() != waterTypeValue)
+                if (water2.get_molInfo()->get_moltype() != waterTypeValue)
                     continue;
 
                 const auto singleInteraction =
@@ -260,12 +261,12 @@ namespace waterModel
                     }
                 };
 
-                auto &oxygen1   = water1.getAtom(AtomIndex{0});
-                auto &oxygen2   = water2.getAtom(AtomIndex{0});
-                auto &hydrogen1 = water1.getAtom(AtomIndex{1});
-                auto &hydrogen2 = water1.getAtom(AtomIndex{2});
-                auto &hydrogen3 = water2.getAtom(AtomIndex{1});
-                auto &hydrogen4 = water2.getAtom(AtomIndex{2});
+                auto &oxygen1   = water1.get_atoms(MolecularAtomIndex{0});
+                auto &oxygen2   = water2.get_atoms(MolecularAtomIndex{0});
+                auto &hydrogen1 = water1.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen2 = water1.get_atoms(MolecularAtomIndex{2});
+                auto &hydrogen3 = water2.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen4 = water2.get_atoms(MolecularAtomIndex{2});
 
                 // O-O interaction
                 singleInteraction(oxygen1, oxygen2, state.nonCoulombPairOO);
@@ -337,7 +338,7 @@ namespace waterModel
         const PotentialSettings &potentialSettings
     )
     {
-        const auto &box = simulationBox.getBox();
+        const auto &box = *simulationBox.get_box();
 
         const auto rCut        = potentialSettings.get_coulombRadiusCutoff();
         const auto rCutSquared = rCut * rCut;
@@ -346,28 +347,27 @@ namespace waterModel
         auto totalNonCoulombEnergy = EnergyPerMol::zero();
 
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
 
-        for (auto &water1 : simulationBox.getMoleculesInsideZone(
-                 molsys::HybridZone::SMOOTHING
-             ))
+        for (auto water1 :
+             simulationBox.getMolViewsInsideZone(molsys::HybridZone::SMOOTHING))
         {
-            if (water1.getMoltype() != waterTypeValue)
+            if (water1.get_molInfo()->get_moltype() != waterTypeValue)
                 continue;
 
-            for (auto &water2 : simulationBox.getMoleculesOutsideZone(
+            for (auto water2 : simulationBox.getMolViewsOutsideZone(
                      molsys::HybridZone::SMOOTHING
                  ))
             {
-                if (water2.getMoltype() != waterTypeValue)
+                if (water2.get_molInfo()->get_moltype() != waterTypeValue)
                     continue;
 
-                auto &oxygen1   = water1.getAtom(AtomIndex{0});
-                auto &oxygen2   = water2.getAtom(AtomIndex{0});
-                auto &hydrogen1 = water1.getAtom(AtomIndex{1});
-                auto &hydrogen2 = water1.getAtom(AtomIndex{2});
-                auto &hydrogen3 = water2.getAtom(AtomIndex{1});
-                auto &hydrogen4 = water2.getAtom(AtomIndex{2});
+                auto &oxygen1   = water1.get_atoms(MolecularAtomIndex{0});
+                auto &oxygen2   = water2.get_atoms(MolecularAtomIndex{0});
+                auto &hydrogen1 = water1.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen2 = water1.get_atoms(MolecularAtomIndex{2});
+                auto &hydrogen3 = water2.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen4 = water2.get_atoms(MolecularAtomIndex{2});
 
                 const auto singleInteraction =
                     [&](auto &atomA, auto &atomB, const auto &nonCoulPairPtr)
@@ -407,22 +407,21 @@ namespace waterModel
         }
 
         size_t idxI = 0;
-        for (auto &water1 : simulationBox.getMoleculesInsideZone(
-                 molsys::HybridZone::SMOOTHING
-             ))
+        for (auto water1 :
+             simulationBox.getMolViewsInsideZone(molsys::HybridZone::SMOOTHING))
         {
-            if (water1.getMoltype() != waterTypeValue)
+            if (water1.get_molInfo()->get_moltype() != waterTypeValue)
             {
                 ++idxI;
                 continue;
             }
 
             size_t idxJ = 0;
-            for (auto &water2 : simulationBox.getMoleculesInsideZone(
+            for (auto water2 : simulationBox.getMolViewsInsideZone(
                      molsys::HybridZone::SMOOTHING
                  ))
             {
-                if (water2.getMoltype() != waterTypeValue)
+                if (water2.get_molInfo()->get_moltype() != waterTypeValue)
                 {
                     ++idxJ;
                     continue;
@@ -454,12 +453,12 @@ namespace waterModel
                     }
                 };
 
-                auto &oxygen1   = water1.getAtom(AtomIndex{0});
-                auto &oxygen2   = water2.getAtom(AtomIndex{0});
-                auto &hydrogen1 = water1.getAtom(AtomIndex{1});
-                auto &hydrogen2 = water1.getAtom(AtomIndex{2});
-                auto &hydrogen3 = water2.getAtom(AtomIndex{1});
-                auto &hydrogen4 = water2.getAtom(AtomIndex{2});
+                auto &oxygen1   = water1.get_atoms(MolecularAtomIndex{0});
+                auto &oxygen2   = water2.get_atoms(MolecularAtomIndex{0});
+                auto &hydrogen1 = water1.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen2 = water1.get_atoms(MolecularAtomIndex{2});
+                auto &hydrogen3 = water2.get_atoms(MolecularAtomIndex{1});
+                auto &hydrogen4 = water2.get_atoms(MolecularAtomIndex{2});
 
                 // O-O interaction
                 singleInteractionOneWay(

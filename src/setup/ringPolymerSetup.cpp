@@ -123,8 +123,7 @@ namespace setup
 
         for (size_t i = 0; i < nBeads; ++i)
         {
-            molsys::SimulationBox bead;
-            bead.copy(_simulationBox);
+            molsys::SimulationBox bead = _simulationBox.get();
 
             _engine.addRingPolymerBead(bead);
         }
@@ -141,7 +140,7 @@ namespace setup
     {
         const auto &fileSettings = _settings->fileSettings;
 
-        if (fileSettings.isRingPolymerStartFileNameSetByUser())
+        if (fileSettings.is_rpmdStartFileSetByUser())
         {
             auto             &log  = out::LogOutput::get();
             const auto *const msg  = "Reading ring polymer restart file: ";

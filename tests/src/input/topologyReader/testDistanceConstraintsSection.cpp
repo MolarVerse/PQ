@@ -50,16 +50,23 @@ TEST_F(TestTopologySection, processSectionDistanceConstraints)
         0
     );
 
-    const auto& distanceConstraint    = _constraints->getDistConstraints()[0];
+    const auto& constraints           = (*_constraints);
+    const auto& distanceConstraint    = constraints.getDistConstraints()[0];
     const auto& simBox                = _simulationBox;
-    const auto& constraintMolecules   = distanceConstraint.get_molecules();
+    const auto  constraintMolecules   = distanceConstraint.get_molecules();
     const auto& constraintAtomIndices = distanceConstraint.get_atomIndices();
 
-    EXPECT_EQ(_constraints->getDistConstraints().size(), 1);
-    EXPECT_EQ(constraintMolecules[0], simBox.getMolecules().data());
-    EXPECT_EQ(constraintMolecules[1], &(simBox.getMolecules()[1]));
-    EXPECT_EQ(constraintAtomIndices[0], AtomIndex{0});
-    EXPECT_EQ(constraintAtomIndices[1], AtomIndex{0});
+    EXPECT_EQ(constraints.getDistConstraints().size(), 1);
+    EXPECT_EQ(
+        constraintMolecules[0].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{0}).get_molInfo()
+    );
+    EXPECT_EQ(
+        constraintMolecules[1].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()
+    );
+    EXPECT_EQ(constraintAtomIndices[0], MolecularAtomIndex{0});
+    EXPECT_EQ(constraintAtomIndices[1], MolecularAtomIndex{0});
     EXPECT_EQ(distanceConstraint.get_lowerDistance(), 1.0 * angstrom);
     EXPECT_EQ(distanceConstraint.get_upperDistance(), 2.0 * angstrom);
     EXPECT_EQ(

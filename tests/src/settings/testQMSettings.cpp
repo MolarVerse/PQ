@@ -29,6 +29,7 @@
 #include "exceptions.hpp"
 #include "qmSettings.hpp"
 #include "throwWithMessage.hpp"
+#include "units/units.hpp"
 
 TEST(QMSettingsTest, SetMaceModelTypeTest)
 {
@@ -213,6 +214,11 @@ TEST(QMSettingsTest, ReturnMaceModeTest)
 {
     EXPECT_EQ(MaceModeMeta::toString(MaceMode::ACCURATE), "ACCURATE");
     EXPECT_EQ(MaceModeMeta::toString(MaceMode::FAST), "FAST");
+    EXPECT_EQ(MaceModeMeta::toString(MaceMode::ULTRAFAST), "ULTRAFAST");
+    EXPECT_DOUBLE_EQ(
+        MaceSettings{}.get_maceNeighborSkin().numerical_value_in(angstrom),
+        1.0
+    );
 }
 
 TEST(QMSettingsTest, ReturnXtbMethodTest)

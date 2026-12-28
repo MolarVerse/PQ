@@ -670,44 +670,41 @@ TEST_F(TestGuffDatReader, checkNecessaryGuffPairs)
     molsys::MoleculeType  moleculeType3(MolType{3});
     molsys::SimulationBox simulationBox;
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
-    auto atom3 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
+    molsys::Atom atom3;
 
-    atom1->setAtomType(AtomType{0});
-    atom2->setAtomType(AtomType{1});
-    atom1->setExternalAtomType(ExtAtomType{1});
-    atom1->setExternalAtomType(ExtAtomType{4});
-    molecule1.addAtom(atom1);
-    molecule1.addAtom(atom2);
+    atom1.set_atomType(AtomType{0});
+    atom2.set_atomType(AtomType{1});
+    atom1.set_externalAtomType(ExtAtomType{1});
+    atom1.set_externalAtomType(ExtAtomType{4});
 
-    moleculeType1.addAtomType(AtomType{0});
-    moleculeType1.addAtomType(AtomType{1});
-    moleculeType1.addExternalAtomType(ExtAtomType{1});
-    moleculeType1.addExternalAtomType(ExtAtomType{4});
+    moleculeType1.add_atomTypes(AtomType{0});
+    moleculeType1.add_atomTypes(AtomType{1});
+    moleculeType1.add_externalAtomTypes(ExtAtomType{1});
+    moleculeType1.add_externalAtomTypes(ExtAtomType{4});
     moleculeType1.setNumberOfAtoms(2);
 
-    atom3->setAtomType(AtomType{0});
-    atom3->setExternalAtomType(ExtAtomType{2});
-    molecule2.addAtom(atom3);
+    atom3.set_atomType(AtomType{0});
+    atom3.set_externalAtomType(ExtAtomType{2});
 
-    moleculeType2.addAtomType(AtomType{0});
-    moleculeType2.addExternalAtomType(ExtAtomType{2});
+    moleculeType2.add_atomTypes(AtomType{0});
+    moleculeType2.add_externalAtomTypes(ExtAtomType{2});
     moleculeType2.setNumberOfAtoms(1);
 
-    moleculeType3.addAtomType(AtomType{0});
-    moleculeType3.addAtomType(AtomType{1});
-    moleculeType3.addAtomType(AtomType{1});
-    moleculeType3.addExternalAtomType(ExtAtomType{1});
-    moleculeType3.addExternalAtomType(ExtAtomType{2});
-    moleculeType3.addExternalAtomType(ExtAtomType{2});
+    moleculeType3.add_atomTypes(AtomType{0});
+    moleculeType3.add_atomTypes(AtomType{1});
+    moleculeType3.add_atomTypes(AtomType{1});
+    moleculeType3.add_externalAtomTypes(ExtAtomType{1});
+    moleculeType3.add_externalAtomTypes(ExtAtomType{2});
+    moleculeType3.add_externalAtomTypes(ExtAtomType{2});
     moleculeType3.setNumberOfAtoms(3);
 
-    simulationBox.addMolecule(molecule1);
-    simulationBox.addMolecule(molecule2);
-    simulationBox.addMoleculeType(moleculeType1);
-    simulationBox.addMoleculeType(moleculeType2);
-    simulationBox.addMoleculeType(moleculeType3);
+    simulationBox.addMolecule({.molecule = molecule1, .atoms = {atom1, atom2}});
+    simulationBox.addMolecule({.molecule = molecule2, .atoms = {atom3}});
+    simulationBox.add_moleculeTypes(moleculeType1);
+    simulationBox.add_moleculeTypes(moleculeType2);
+    simulationBox.add_moleculeTypes(moleculeType3);
 
     input::guffdat::GuffDatReader guffDatReader(
         _settings.fileSettings.get_guffDatFile()

@@ -57,10 +57,7 @@ namespace engine
             MDEngineData   &mdEngineData
         );
 
-        void writeOutput(
-            JobType /*jobType*/,
-            const OutputFileSettings &outputSettings
-        ) override;
+        void writeOutput() override;
 
         void resizeRingPolymerBeadPhysicalData(size_t numberOfBeads);
 
@@ -83,12 +80,6 @@ namespace engine
         );
 
        private:
-        void _writeOutput(
-            const OutputFileSettings &outputSettings,
-            const Time               &timeStep,
-            size_t                    startingStepCount
-        );
-
         friend class ::TestRingPolymerEngineOutputGating;
     };
 

@@ -3,6 +3,7 @@ set(source_files
     testOptEngine.cpp
     testQMRunnerManager.cpp
     testQMMMEnergies.cpp
+    testRingPolymerEngine.cpp
     testRingPolymerEngineOutputGating.cpp
     testEngineOutputFrames.cpp
 )

@@ -115,7 +115,7 @@ namespace setup
         std::unique_ptr<waterModel::InterWater> &interWater
     )
     {
-        const auto waterType = _simulationBox->getWaterType();
+        const auto waterType = _simulationBox->get_waterType();
 
         if (!waterType.has_value())
         {
@@ -128,7 +128,7 @@ namespace setup
         const auto water = _simulationBox->findMoleculeType(waterType.value());
 
         // water atoms have to be in this order for calculation
-        if (water.getAtomNames() != std::vector<std::string>{"O", "H", "H"})
+        if (water.get_atomNames() != std::vector<std::string>{"O", "H", "H"})
         {
             throw exc::MolDescriptorException(
                 "Water molecule type must have exactly 3 atoms in the "
@@ -193,8 +193,8 @@ namespace setup
     void WaterModelSetup::_checkTopologyFile()
     {
         std::unordered_set<const molsys::Molecule *> waterMolecules;
-        for (const auto &waterMol : _simulationBox->getWaterTypeMolecules())
-            waterMolecules.insert(&waterMol);
+        for (const auto &waterMol : _simulationBox->getWaterTypeMolViews())
+            waterMolecules.insert(waterMol.get_molInfo());
 
         size_t bondIndex = 1;
 
@@ -202,8 +202,8 @@ namespace setup
 
         for (const auto &bond : _forceField->get_bonds())
         {
-            const auto *mol1 = bond.get_molecules()[0];
-            const auto *mol2 = bond.get_molecules()[1];
+            const auto *mol1 = bond.get_molecules()[0].get_molInfo();
+            const auto *mol2 = bond.get_molecules()[1].get_molInfo();
 
             const bool involvesWater =
                 (mol1 != nullptr && waterMolecules.contains(mol1)) ||
@@ -234,10 +234,10 @@ namespace setup
 
         for (const auto &angle : _forceField->get_angles())
         {
-            const auto &molecules = angle.get_molecules();
-            const auto *mol1      = molecules[0];
-            const auto *mol2      = molecules[1];
-            const auto *mol3      = molecules[2];
+            const auto  molecules = angle.get_molecules();
+            const auto *mol1      = molecules[0].get_molInfo();
+            const auto *mol2      = molecules[1].get_molInfo();
+            const auto *mol3      = molecules[2].get_molInfo();
 
             const bool involvesWater =
                 (mol1 != nullptr && waterMolecules.contains(mol1)) ||
@@ -288,10 +288,10 @@ namespace setup
             waterModelSettings.get_waterInterModel()
         );
         const auto checkCharge = [&modelName](
-                                     const molsys::Molecule &water,
-                                     AtomIndex               atomIndex,
-                                     const Charge           &expected,
-                                     const std::string      &atomName
+                                     const molsys::MolView &water,
+                                     MolecularAtomIndex     atomIndex,
+                                     const Charge          &expected,
+                                     const std::string     &atomName
                                  )
         {
             constexpr auto tol    = 1e-8 * elementary_charge;
@@ -311,13 +311,26 @@ namespace setup
             }
         };
 
-        const auto &waterMolecules = _simulationBox->getWaterTypeMolecules();
-
-        for (const auto &water : waterMolecules)
+        for (const auto &waterView : _simulationBox->getWaterTypeMolViews())
         {
-            checkCharge(water, AtomIndex{0}, state.oxygenCharge, "O");
-            checkCharge(water, AtomIndex{1}, state.hydrogenCharge, "H1");
-            checkCharge(water, AtomIndex{2}, state.hydrogenCharge, "H2");
+            checkCharge(
+                waterView,
+                MolecularAtomIndex{0},
+                state.oxygenCharge,
+                "O"
+            );
+            checkCharge(
+                waterView,
+                MolecularAtomIndex{1},
+                state.hydrogenCharge,
+                "H1"
+            );
+            checkCharge(
+                waterView,
+                MolecularAtomIndex{2},
+                state.hydrogenCharge,
+                "H2"
+            );
         };
     }
 
@@ -334,31 +347,31 @@ namespace setup
         const RigidWaterGeometry &geometry
     )
     {
-        const auto      dOH = geometry.dOH;
-        const auto      dHH = geometry.dHH;
-        const AtomIndex OIndex{0};
-        const AtomIndex H1Index{1};
-        const AtomIndex H2Index{2};
+        const auto               dOH = geometry.dOH;
+        const auto               dHH = geometry.dHH;
+        const MolecularAtomIndex OIndex{0};
+        const MolecularAtomIndex H1Index{1};
+        const MolecularAtomIndex H2Index{2};
 
-        for (auto &waterMol : _simulationBox->getWaterTypeMolecules())
+        for (auto waterView : _simulationBox->getWaterTypeMolViews())
         {
             auto bondConstraintOH1 = constraints::BondConstraint(
-                &waterMol,
-                &waterMol,
+                waterView,
+                waterView,
                 OIndex,
                 H1Index,
                 dOH
             );
             auto bondConstraintOH2 = constraints::BondConstraint(
-                &waterMol,
-                &waterMol,
+                waterView,
+                waterView,
                 OIndex,
                 H2Index,
                 dOH
             );
             auto bondConstraintHH = constraints::BondConstraint(
-                &waterMol,
-                &waterMol,
+                waterView,
+                waterView,
                 H1Index,
                 H2Index,
                 dHH

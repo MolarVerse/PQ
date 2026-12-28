@@ -57,10 +57,7 @@ namespace engine
         ~HessianEngine() override;
 
         void run() override;
-        void writeOutput(
-            JobType /*jobType*/,
-            const OutputFileSettings &outputSettings
-        ) override;
+        void writeOutput() override;
 
        private:
         void _setupEvaluator();
@@ -73,11 +70,6 @@ namespace engine
         void _setupEmptyOptimizer();
 
         void _writeOptimizationSetupInfo();
-
-        void _writeOutput(
-            const OutputFileSettings &outputSettings,
-            size_t                    startingStepCount
-        );
     };
 
 }   // namespace engine

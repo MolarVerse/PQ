@@ -125,11 +125,11 @@ namespace setup
         _mShakeConstraints =
             _constraints->getNumberOfMShakeConstraints(_simulationBox.get());
 
-        auto dof  = _simulationBox->getDegreesOfFreedom();
+        auto dof  = _simulationBox->get_degreesOfFreedom();
         dof      -= _shakeConstraints;
         dof      -= _mShakeConstraints;
 
-        _simulationBox->setDegreesOfFreedom(dof);
+        _simulationBox->set_degreesOfFreedom(dof);
     }
 
     /**
@@ -183,7 +183,7 @@ namespace setup
      */
     void ConstraintsSetup::writeDof()
     {
-        const auto totalDof = _simulationBox->getDegreesOfFreedom();
+        const auto totalDof = _simulationBox->get_degreesOfFreedom();
 
         const auto shakeDofMsg =
             std::format("SHAKE DOF:   {}", _shakeConstraints);

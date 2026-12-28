@@ -62,17 +62,17 @@ TEST_F(TestIntraNonBonded, findIntraNonBondedContainerByMolType)
     const auto intraNonBondedContainer1 =
         intraNonBonded::IntraNonBondedContainer(
             MolType{0},
-            {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+            {{{.atomIndex = MolecularAtomIndex{1}, .isScaled14 = true}}}
         );
     const auto intraNonBondedContainer2 =
         intraNonBonded::IntraNonBondedContainer(
             MolType{1},
-            {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+            {{{.atomIndex = MolecularAtomIndex{1}, .isScaled14 = true}}}
         );
     const auto intraNonBondedContainer3 =
         intraNonBonded::IntraNonBondedContainer(
             MolType{2},
-            {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+            {{{.atomIndex = MolecularAtomIndex{1}, .isScaled14 = true}}}
         );
 
     auto intraNonBonded = intraNonBonded::IntraNonBonded();
@@ -108,17 +108,17 @@ TEST_F(TestIntraNonBonded, fillIntraNonBondedMaps)
     const auto intraNonBondedContainer1 =
         intraNonBonded::IntraNonBondedContainer(
             MolType{0},
-            {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+            {{{.atomIndex = MolecularAtomIndex{1}, .isScaled14 = true}}}
         );
     const auto intraNonBondedContainer2 =
         intraNonBonded::IntraNonBondedContainer(
             MolType{1},
-            {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+            {{{.atomIndex = MolecularAtomIndex{1}, .isScaled14 = true}}}
         );
     const auto intraNonBondedContainer3 =
         intraNonBonded::IntraNonBondedContainer(
             MolType{2},
-            {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+            {{{.atomIndex = MolecularAtomIndex{1}, .isScaled14 = true}}}
         );
 
     auto intraNonBonded = intraNonBonded::IntraNonBonded();
@@ -133,50 +133,50 @@ TEST_F(TestIntraNonBonded, fillIntraNonBondedMaps)
     auto molecule4     = molsys::Molecule{MolType{1}};
     auto molecule5     = molsys::Molecule{MolType{2}};
 
-    simulationBox.addMolecule(molecule1);
-    simulationBox.addMolecule(molecule2);
-    simulationBox.addMolecule(molecule3);
-    simulationBox.addMolecule(molecule4);
-    simulationBox.addMolecule(molecule5);
+    simulationBox.addMolecule({.molecule = molecule1, .atoms = {}});
+    simulationBox.addMolecule({.molecule = molecule2, .atoms = {}});
+    simulationBox.addMolecule({.molecule = molecule3, .atoms = {}});
+    simulationBox.addMolecule({.molecule = molecule4, .atoms = {}});
+    simulationBox.addMolecule({.molecule = molecule5, .atoms = {}});
 
     intraNonBonded.fillIntraNonBondedMaps(simulationBox);
 
     EXPECT_EQ(intraNonBonded.getIntraNonBondedMaps().size(), 5);
     EXPECT_EQ(
-        intraNonBonded.getIntraNonBondedMaps()[0].getMolecule(),
-        &simulationBox.getMolecule(0)
+        intraNonBonded.getIntraNonBondedMaps()[0].get_molecule().get_molInfo(),
+        simulationBox.getMolView(MoleculeIndex{0}).get_molInfo()
     );
     EXPECT_EQ(
         intraNonBonded.getIntraNonBondedMaps()[0].getPartners(),
         intraNonBondedContainer1.getPartners()
     );
     EXPECT_EQ(
-        intraNonBonded.getIntraNonBondedMaps()[1].getMolecule(),
-        &simulationBox.getMolecule(1)
+        intraNonBonded.getIntraNonBondedMaps()[1].get_molecule().get_molInfo(),
+        simulationBox.getMolView(MoleculeIndex{1}).get_molInfo()
     );
     EXPECT_EQ(
         intraNonBonded.getIntraNonBondedMaps()[1].getPartners(),
         intraNonBondedContainer2.getPartners()
     );
     EXPECT_EQ(
-        intraNonBonded.getIntraNonBondedMaps()[2].getMolecule(),
-        &simulationBox.getMolecule(2)
+        intraNonBonded.getIntraNonBondedMaps()[2].get_molecule().get_molInfo(),
+        simulationBox.getMolView(MoleculeIndex{2}).get_molInfo()
     );
     EXPECT_EQ(
         intraNonBonded.getIntraNonBondedMaps()[2].getPartners(),
         intraNonBondedContainer3.getPartners()
     );
     EXPECT_EQ(
-        intraNonBonded.getIntraNonBondedMaps()[3].getMolecule(),
-        &simulationBox.getMolecule(3)
+        intraNonBonded.getIntraNonBondedMaps()[3].get_molecule().get_molInfo(),
+        simulationBox.getMolView(MoleculeIndex{3}).get_molInfo()
     );
     EXPECT_EQ(
         intraNonBonded.getIntraNonBondedMaps()[3].getPartners(),
         intraNonBondedContainer2.getPartners()
     );
     EXPECT_EQ(
-        intraNonBonded.getIntraNonBondedMaps()[4].getMolecule(),
-        &simulationBox.getMolecule(4)
+        intraNonBonded.getIntraNonBondedMaps()[4].get_molecule().get_molInfo(),
+        simulationBox.getMolView(MoleculeIndex{4}).get_molInfo()
     );
     EXPECT_EQ(
         intraNonBonded.getIntraNonBondedMaps()[4].getPartners(),
@@ -193,22 +193,19 @@ TEST_F(TestIntraNonBonded, calculate)
 {
     auto molecule = molsys::Molecule{MolType{0}};
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
 
-    atom1->setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    atom2->setPosition(linalg::Vec3D{0.0, 0.0, 11.0} * angstrom);
-    atom1->setForce(Force3D::zero());
-    atom2->setForce(Force3D::zero());
-    atom1->setInternalGlobalVDWType(VdwType{0});
-    atom2->setInternalGlobalVDWType(VdwType{1});
-    atom1->setAtomType(AtomType{0});
-    atom2->setAtomType(AtomType{1});
-    atom1->setPartialCharge(0.5 * elementary_charge);
-    atom2->setPartialCharge(-0.5 * elementary_charge);
-
-    molecule.addAtom(atom1);
-    molecule.addAtom(atom2);
+    atom1.set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom2.set_position(linalg::Vec3D{0.0, 0.0, 11.0} * angstrom);
+    atom1.set_force(Force3D::zero());
+    atom2.set_force(Force3D::zero());
+    atom1.set_internalGlobalVDWType(VdwType{0});
+    atom2.set_internalGlobalVDWType(VdwType{1});
+    atom1.set_atomType(AtomType{0});
+    atom2.set_atomType(AtomType{1});
+    atom1.set_partialCharge(0.5 * elementary_charge);
+    atom2.set_partialCharge(-0.5 * elementary_charge);
 
     PotentialSettings potentialSettings;
     potentialSettings.set_scale14CoulombByUser(0.75);
@@ -216,10 +213,14 @@ TEST_F(TestIntraNonBonded, calculate)
 
     auto intraNonBondedType = intraNonBonded::IntraNonBondedContainer(
         MolType{0},
-        {{{.atomIndex = AtomIndex{1}, .isScaled14 = true}}}
+        {{{.atomIndex = MolecularAtomIndex{1}, .isScaled14 = true}}}
     );
+    molsys::SimulationBox molBox;
+    molBox.addMolecule({.molecule = molecule, .atoms = {atom1, atom2}});
+    auto molView = molBox.getMolView(MoleculeIndex{0});
+
     auto intraNonBondedMap =
-        intraNonBonded::IntraNonBondedMap(&molecule, &intraNonBondedType);
+        intraNonBonded::IntraNonBondedMap(molView, &intraNonBondedType);
 
     potentialSettings.setCoulombRadiusCutoffByUser(10.0 * angstrom);
     auto coulombPotential = pot::CoulombShiftedPotential(potentialSettings);

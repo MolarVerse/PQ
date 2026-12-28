@@ -54,6 +54,8 @@ namespace ff
 namespace cv
 {
     class BiasManager;
+    class CVSpecManager;
+    class BiasSpecManager;
 }   // namespace cv
 
 namespace waterModel
@@ -137,12 +139,9 @@ namespace engine
         explicit Engine(const Settings &settings, EngineData &engineData);
         virtual ~Engine();
 
-        virtual void run() = 0;
-        virtual void writeOutput(
-            JobType /*jobType*/,
-            const OutputFileSettings &outputSettings
-        ) = 0;
-        void deleteTmpFiles() const;
+        virtual void run()         = 0;
+        virtual void writeOutput() = 0;
+        void         deleteTmpFiles() const;
 
         [[nodiscard]]
         Time calculateTotalSimulationTime(

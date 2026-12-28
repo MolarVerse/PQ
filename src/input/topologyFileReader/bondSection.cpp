@@ -63,16 +63,15 @@ namespace input::topology
 
                 std::format(
                     "Wrong number of arguments in topology file bond section "
-                    "at "
-                    "line {} - number of elements has to be 3 or 4!",
+                    "at line {} - number of elements has to be 3 or 4!",
                     lineNumber
                 )
 
             );
         }
 
-        const auto atom1    = stoul(lineElements[0]);
-        const auto atom2    = stoul(lineElements[1]);
+        const auto atom1    = GlobalAtomIndex{stoul(lineElements[0])};
+        const auto atom2    = GlobalAtomIndex{stoul(lineElements[1])};
         const auto bondType = BondId{stoul(lineElements[2])};
         auto       isLinker = false;
 

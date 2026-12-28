@@ -59,14 +59,14 @@ class TestParameterFileReader : public ::testing::Test
 inline void TestParameterFileReader::SetUp()
 {
     static_cast<void>(std::remove("default.log"));
-    auto molecule1 = molsys::Molecule();
-    auto molecule2 = molsys::Molecule();
+    molsys::Molecule molecule1{MolType{0}};
+    molsys::Molecule molecule2{MolType{0}};
 
     _settings.generalSettings.set_jobTypeByUser(JobType::MM_MD);
     _settings.finalize();
 
-    _simulationBox.addMolecule(molecule1);
-    _simulationBox.addMolecule(molecule2);
+    _simulationBox.addMolecule({.molecule = molecule1, .atoms = {}});
+    _simulationBox.addMolecule({.molecule = molecule2, .atoms = {}});
 
     _settings.fileSettings.set_parameterFileByUser(
         "data/parameterFileReader/param.param"

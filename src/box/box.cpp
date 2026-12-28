@@ -27,6 +27,23 @@
 namespace molsys
 {
     /**
+     * @brief which of the x, y and z directions are periodic
+     *
+     * @param per the periodicity of the box
+     * @return std::array<bool, 3>
+     */
+    std::array<bool, 3> periodicAxes(Periodicity per)
+    {
+        using enum Periodicity;
+
+        return {
+            per == X || per == XY || per == XZ || per == XYZ,
+            per == Y || per == XY || per == YZ || per == XYZ,
+            per == Z || per == XZ || per == YZ || per == XYZ
+        };
+    }
+
+    /**
      * @brief Construct a new Box object
      *
      * @param boxDimensions

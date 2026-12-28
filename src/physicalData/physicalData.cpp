@@ -69,16 +69,15 @@ namespace physicalData
 
         auto kinEnergyAndMomOfMol = [&kineticEnergyAtomicTensor,
                                      &kineticEnergyMolecularTensor,
-                                     this](auto& molecule)
+                                     this](auto molecule)
         {
-            const auto numberOfAtoms     = molecule.getNumberOfAtoms();
             Momentum3D molecularMomentum = Momentum::zero();
 
-            for (AtomIndex i{0}; i.get() < numberOfAtoms; ++i)
+            for (const auto& atom : molecule.get_atoms())
             {
-                const auto& velocities = molecule.getAtomVelocity(i);
+                const auto& velocities = atom.get_velocity();
 
-                const auto momentum = velocities * molecule.getAtomMass(i);
+                const auto momentum = velocities * atom.get_mass();
 
                 _momentum         += momentum;
                 molecularMomentum += momentum;
@@ -93,7 +92,7 @@ namespace physicalData
         };
 
         std::ranges::for_each(
-            simulationBox.getMolecules(),
+            simulationBox.getMolViews(),
             kinEnergyAndMomOfMol
         );
 
@@ -178,6 +177,8 @@ namespace physicalData
 
         _kinEnergyVirialTensor.atomic    += kinEnergyVirialTensor.atomic;
         _kinEnergyVirialTensor.molecular += kinEnergyVirialTensor.molecular;
+
+        _biasEnergy += other._biasEnergy;
     }
 
     /**
@@ -227,6 +228,7 @@ namespace physicalData
 
         _kinEnergyVirialTensor.atomic    /= outputFrequency;
         _kinEnergyVirialTensor.molecular /= outputFrequency;
+        _biasEnergy                      /= outputFrequency;
     }
 
     /**
@@ -278,6 +280,7 @@ namespace physicalData
         // isVirialAtomic flag as it is
         _kinEnergyVirialTensor.atomic    = EnergyPerMol::zero();
         _kinEnergyVirialTensor.molecular = EnergyPerMol::zero();
+        _biasEnergy                      = EnergyPerMol::zero();
     }
 
     /**
@@ -337,6 +340,8 @@ namespace physicalData
 
         totalEnergy += _qmEnergy;
         totalEnergy -= _qmReferenceEnergy;
+
+        totalEnergy += _biasEnergy;
 
         return totalEnergy;
     }

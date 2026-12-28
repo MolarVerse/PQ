@@ -71,6 +71,7 @@ if(BUILD_WITH_ASE)
     target_link_libraries(engine
         PUBLIC
         aseQM
+        symmetrixQM
     )
 endif()
 

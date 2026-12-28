@@ -150,13 +150,13 @@ TEST_F(TestMoldescriptorReader, moldescriptorReader)
  */
 TEST_F(TestMoldescriptorReader, specialTypes)
 {
-    ASSERT_EQ(_simulationBox.getWaterType(), std::nullopt);
+    ASSERT_EQ(_simulationBox.get_waterType(), std::nullopt);
     _settings.fileSettings.set_molDescriptorFileByUser(
         "examples/setup/moldescriptor.dat"
     );
     input::molDescriptor::readMolDescriptor(_simulationBox, _settings);
-    ASSERT_EQ(_simulationBox.getWaterType(), MolType{1});
-    ASSERT_EQ(_simulationBox.getAmmoniaType(), MolType{2});
+    ASSERT_EQ(_simulationBox.get_waterType(), MolType{1});
+    ASSERT_EQ(_simulationBox.get_ammoniaType(), MolType{2});
 }
 
 /**

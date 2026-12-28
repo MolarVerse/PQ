@@ -20,31 +20,15 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "cvs/cv/cvUtils.hpp"
+#ifndef QM__SYMMETRIX__SYMMETRIX_EVALUATOR_HPP
+#define QM__SYMMETRIX__SYMMETRIX_EVALUATOR_HPP
 
-#include "cvs/cv/angleCV.hpp"
-#include "cvs/cv/dihedralCV.hpp"
-#include "cvs/cv/distanceCV.hpp"
+// the only include of Symmetrix in PQ (devops noForbiddenInclude)
+#include <mace_foundation/evaluator.hpp>   // IWYU pragma: export
 
-namespace cv
+namespace QM::symmetrix
 {
-    /**
-     * @brief Get the number of atoms associated with a given collective
-     * variable type.
-     *
-     * @param type The type of collective variable.
-     * @return size_t The number of atoms involved in the collective variable.
-     */
-    [[nodiscard]]
-    size_t getNumberOfAtoms(CVType type)
-    {
-        switch (type)
-        {
-            case CVType::Distance: return DistanceCV::nAtoms;
-            case CVType::Angle: return AngleCV::nAtoms;
-            case CVType::Dihedral: return DihedralCV::nAtoms;
-        }
+    using Evaluator = ::Evaluator;
+}   // namespace QM::symmetrix
 
-        std::unreachable();
-    }
-}   // namespace cv
+#endif   // QM__SYMMETRIX__SYMMETRIX_EVALUATOR_HPP

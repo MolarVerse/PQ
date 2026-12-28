@@ -166,10 +166,7 @@ TEST_F(TestRingPolymerEngineOutputGating, rootRankWritesRingPolymerRstFile)
     removeRpmdRestartFile();
     ASSERT_FALSE(rpmdRestartFileExists());
 
-    _engine->writeOutput(
-        _settings->generalSettings.get_jobType(),
-        _settings->outputFiles
-    );
+    _engine->writeOutput();
 
     EXPECT_TRUE(rpmdRestartFileExists());
 }
@@ -192,10 +189,7 @@ TEST_F(
     ASSERT_FALSE(rpmdRestartFileExists());
 
     mpi::MPI::setRank(1);
-    _engine->writeOutput(
-        _settings->generalSettings.get_jobType(),
-        _settings->outputFiles
-    );
+    _engine->writeOutput();
     mpi::MPI::setRank(0);
 
     EXPECT_FALSE(rpmdRestartFileExists());

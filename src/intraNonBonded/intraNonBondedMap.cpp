@@ -38,7 +38,7 @@ namespace intraNonBonded
      * @param intraNonBondedType
      */
     IntraNonBondedMap::IntraNonBondedMap(
-        molsys::Molecule        *molecule,
+        molsys::MolView          molecule,
         IntraNonBondedContainer *intraNonBondedType
     )
         : _molecule(molecule), _intraNonBondedContainer(intraNonBondedType)
@@ -70,13 +70,15 @@ namespace intraNonBonded
 
         const auto &partners = _intraNonBondedContainer->getPartners();
 
-        for (size_t atomIndex1 = 0; atomIndex1 < partners.size(); ++atomIndex1)
+        for (MolecularAtomIndex atomIndex1{0};
+             atomIndex1.get() < partners.size();
+             ++atomIndex1)
         {
-            for (const auto &partner : partners[atomIndex1])
+            for (const auto &partner : partners[atomIndex1.get()])
             {
                 const auto [coulombEnergyTemp, nonCoulombEnergyTemp] =
                     calculateSingleInteraction(
-                        AtomIndex{atomIndex1},
+                        atomIndex1,
                         partner,
                         box,
                         coulombPotential,
@@ -110,7 +112,7 @@ namespace intraNonBonded
      */
     std::pair<EnergyPerMol, EnergyPerMol> IntraNonBondedMap::
         calculateSingleInteraction(
-            AtomIndex                       atomIdx1,
+            MolecularAtomIndex              atomIdx1,
             const IntraNonBondedPartner    &partner,
             const Pos3D                    &box,
             const pot::CoulombPotential    *coulPot,
@@ -118,7 +120,11 @@ namespace intraNonBonded
             const PotentialSettings        &potentialSettings
         ) const
     {
-        if (!_molecule->isActive())
+        // the view only refers to the atoms - copy it to modify the forces
+        // from within this const method
+        auto molecule = _molecule;
+
+        if (!molecule.get_molInfo()->get_isActive())
             return {EnergyPerMol::zero(), EnergyPerMol::zero()};
 
         auto coulombEnergy    = EnergyPerMol::zero();
@@ -127,8 +133,8 @@ namespace intraNonBonded
         const auto atomIdx2 = partner.atomIndex;
         const bool scale    = partner.isScaled14;
 
-        const auto &pos1 = _molecule->getAtomPosition(atomIdx1);
-        const auto &pos2 = _molecule->getAtomPosition(atomIdx2);
+        const auto &pos1 = molecule.getAtomPosition(atomIdx1);
+        const auto &pos2 = molecule.getAtomPosition(atomIdx2);
 
         auto       dPos = (pos1 - pos2);
         const auto txyz = -box * round(dPos / box);
@@ -139,8 +145,8 @@ namespace intraNonBonded
 
         if (distance < potentialSettings.get_coulombRadiusCutoff())
         {
-            const auto charge1 = _molecule->getPartialCharge(atomIdx1);
-            const auto charge2 = _molecule->getPartialCharge(atomIdx2);
+            const auto charge1 = molecule.getPartialCharge(atomIdx1);
+            const auto charge2 = molecule.getPartialCharge(atomIdx2);
 
             const auto chargeProduct = charge1 * charge2;
 
@@ -154,15 +160,15 @@ namespace intraNonBonded
             }
             coulombEnergy = energy;
 
-            const auto atomType1 = _molecule->getAtomType(atomIdx1);
-            const auto atomType2 = _molecule->getAtomType(atomIdx2);
+            const auto atomType1 = molecule.getAtomType(atomIdx1);
+            const auto atomType2 = molecule.getAtomType(atomIdx2);
 
             const auto globalVdwType1 =
-                _molecule->getInternalGlobalVDWType(atomIdx1);
+                molecule.getInternalGlobalVDWType(atomIdx1);
             const auto globalVdwType2 =
-                _molecule->getInternalGlobalVDWType(atomIdx2);
+                molecule.getInternalGlobalVDWType(atomIdx2);
 
-            const auto moltype = _molecule->getMoltype();
+            const auto moltype = molecule.get_molInfo()->get_moltype();
 
             const std::tuple combinedIdx{
                 moltype,
@@ -196,39 +202,13 @@ namespace intraNonBonded
 
             const auto shiftForcexyz = forcexyz * txyz;
 
-            _molecule->addAtomForce(atomIdx1, forcexyz);
-            _molecule->addAtomForce(atomIdx2, -forcexyz);
+            molecule.addAtomForce(atomIdx1, forcexyz);
+            molecule.addAtomForce(atomIdx2, -forcexyz);
 
-            _molecule->addAtomShiftForce(atomIdx1, shiftForcexyz);
+            molecule.addAtomShiftForce(atomIdx1, shiftForcexyz);
         }
 
         return {coulombEnergy, nonCoulombEnergy};
-    }
-
-    /***************************
-     *                         *
-     * standard getter methods *
-     *                         *
-     ***************************/
-
-    /**
-     * @brief get the IntraNonBondedContainer object
-     *
-     * @return IntraNonBondedContainer*
-     */
-    IntraNonBondedContainer *IntraNonBondedMap::getIntraNonBondedType() const
-    {
-        return _intraNonBondedContainer;
-    }
-
-    /**
-     * @brief get the molecule pointer
-     *
-     * @return molsys::Molecule*
-     */
-    molsys::Molecule *IntraNonBondedMap::getMolecule() const
-    {
-        return _molecule;
     }
 
     /**

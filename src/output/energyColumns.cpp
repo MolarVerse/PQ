@@ -26,6 +26,7 @@
 #include <format>
 
 #include "constraintSettings.hpp"
+#include "enums/thermostat.hpp"
 #include "enums/units.hpp"
 #include "forceFieldSettings.hpp"
 #include "generalSettings.hpp"
@@ -197,8 +198,7 @@ namespace out
             }
         }
 
-        if (settings.thermostatSettings.get_thermostatType() ==
-            ThermostatType::NOSE_HOOVER)
+        if (isNoseHooverType(settings.thermostatSettings.get_thermostatType()))
         {
             _add({
                 .name  = "E(NH-MOMENTUM)",
@@ -234,6 +234,16 @@ namespace out
                     units.energy
                 ),
             });
+        }
+
+        if (settings.generalSettings.get_cvsActivated())
+        {
+            _add(
+                {.name  = "TOTAL-BIAS",
+                 .unit  = energyUnitLabel,
+                 .value = toUnit(physicalData.get_biasEnergy(), units.energy),
+                 .aloneInInfoRow = true}
+            );
         }
 
         _add({

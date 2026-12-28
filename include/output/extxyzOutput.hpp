@@ -25,6 +25,7 @@
 
 #include <cstddef>
 
+#include "staticMatrix.hpp"
 #include "textBuffer.hpp"
 #include "unitAwareOutput.hpp"
 
@@ -45,6 +46,9 @@ namespace out
         using UnitAwareOutput::UnitAwareOutput;
 
         void write(const Frame &frame, size_t step);
+
+       private:
+        void _appendTensor(const linalg::tensor3D &tensor);
     };
 
 }   // namespace out

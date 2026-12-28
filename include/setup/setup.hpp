@@ -74,6 +74,12 @@ namespace intraNonBonded
     class IntraNonBonded;   // forward declaration
 }   // namespace intraNonBonded
 
+namespace cv
+{
+    class CVSpecManager;     // forward declaration
+    class BiasSpecManager;   // forward declaration
+}   // namespace cv
+
 /**
  * @namespace setup
  *
@@ -107,7 +113,9 @@ namespace setup
         engine::MDEngineData&                      mdEngineData,
         engine::EngineData&                        engineData,
         engine::OptEngineData&                     optEngineData,
-        engine::QMCapableEngineData&               qmCapableEngineData
+        engine::QMCapableEngineData&               qmCapableEngineData,
+        const cv::CVSpecManager&                   cvSpecManager,
+        const cv::BiasSpecManager&                 biasSpecManager
     );
 
     void writeEngineSetupInfo(JobType jobType);

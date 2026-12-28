@@ -69,18 +69,19 @@ namespace intraNonBonded
         molsys::SimulationBox &simulationBox
     )
     {
-        for (auto &molecule : simulationBox.getMolecules())
+        auto fillSingleMap = [this](auto molecule)
         {
-            const auto molType = molecule.getMoltype();
+            const auto molType = molecule.get_molInfo()->get_moltype();
 
             auto *intraNonBondedContainer =
                 findIntraNonBondedContainerByMolType(molType);
 
-            _intraNonBondedMaps.emplace_back(
-                &molecule,
-                intraNonBondedContainer
+            _intraNonBondedMaps.push_back(
+                IntraNonBondedMap(molecule, intraNonBondedContainer)
             );
-        }
+        };
+
+        std::ranges::for_each(simulationBox.getMolViews(), fillSingleMap);
     }
 
     /**

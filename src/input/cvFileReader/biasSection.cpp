@@ -212,6 +212,18 @@ namespace input::cv
         const auto forceConstant =
             _getKeyValueAndErase<double>(keyValueMap, "k", context, lineNumber);
 
+        if (forceConstant < 0.0)
+        {
+            throw exc::CVFileException(
+                std::format(
+                    "Line {}: the force constant k of a harmonic bias must "
+                    "not be negative, got {}",
+                    lineNumber,
+                    forceConstant
+                )
+            );
+        }
+
         if (!keyValueMap.empty())
         {
             throw exc::CVFileException(

@@ -29,6 +29,7 @@
 #include "berendsenThermostat.hpp"
 #include "engineOutput.hpp"
 #include "logOutput.hpp"
+#include "noseHooverMTKThermostat.hpp"
 #include "noseHooverThermostat.hpp"
 #include "settings.hpp"
 #include "testSetup.hpp"
@@ -134,6 +135,24 @@ TEST_F(TestSetup, setupThermostatNhChain)
         dynamic_cast<thermostat::NoseHooverThermostat &>(*thermostat);
     EXPECT_EQ(noseHooverThermostat.getChi().size(), 5);
     EXPECT_EQ(noseHooverThermostat.getZeta().size(), 5);
+}
+
+TEST_F(TestSetup, setupThermostatNhChainMTK)
+{
+    std::unique_ptr<thermostat::Thermostat> thermostat;
+    setup::ThermostatSetup                  thermostatSetup(*_settings);
+
+    _settings->thermostatSettings.set_thermostatTypeByUser(
+        ThermostatType::NOSE_HOOVER_MTK
+    );
+    finalizeTargetTemperature(*_settings);
+    _settings->noseHooverSettings.set_nhChainLengthByUser(4);
+    EXPECT_NO_THROW(thermostatSetup.setup(thermostat));
+
+    EXPECT_EQ(thermostat->getThermostatType(), ThermostatType::NOSE_HOOVER_MTK);
+    const auto &noseHooverThermostat =
+        dynamic_cast<const thermostat::NoseHooverMTKThermostat &>(*thermostat);
+    EXPECT_EQ(noseHooverThermostat.getChi().size(), 4);
 }
 
 namespace

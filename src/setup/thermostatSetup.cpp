@@ -26,8 +26,10 @@
 #include <string>
 
 #include "berendsenThermostat.hpp"
+#include "enums/thermostat.hpp"
 #include "langevinThermostat.hpp"
 #include "logOutput.hpp"
+#include "noseHooverMTKThermostat.hpp"
 #include "noseHooverThermostat.hpp"
 #include "settings.hpp"
 #include "thermostat.hpp"
@@ -92,6 +94,10 @@ namespace setup
             case LANGEVIN: thermostat = setupLangevinThermostat(); break;
 
             case NOSE_HOOVER: thermostat = setupNoseHooverThermostat(); break;
+
+            case NOSE_HOOVER_MTK:
+                thermostat = setupNoseHooverMTKThermostat();
+                break;
 
             case NONE:
                 thermostat = std::make_unique<thermostat::Thermostat>();
@@ -164,6 +170,17 @@ namespace setup
         return std::make_unique<thermostat::NoseHooverThermostat>(settings);
     }
 
+    /**
+     * @brief setup the MTK Nose-Hoover chain thermostat
+     */
+    std::unique_ptr<thermostat::Thermostat> ThermostatSetup::
+        setupNoseHooverMTKThermostat()
+    {
+        const auto &settings = _settings->noseHooverSettings;
+
+        return std::make_unique<thermostat::NoseHooverMTKThermostat>(settings);
+    }
+
     void ThermostatSetup::writeSetupInfo() const
     {
         auto      &log = out::LogOutput::get();
@@ -192,7 +209,7 @@ namespace setup
         else if (thermostatType == ThermostatType::LANGEVIN)
             writeLangevinInfo();
 
-        else if (thermostatType == ThermostatType::NOSE_HOOVER)
+        else if (isNoseHooverType(thermostatType))
             writeNoseHooverInfo();
 
         if (_settings->kinetics.is_startTemperatureSetByUser())

@@ -45,11 +45,11 @@ namespace ff
      * @param type
      */
     BondForceField::BondForceField(
-        molsys::Molecule *molecule1,
-        molsys::Molecule *molecule2,
-        AtomIndex         atomIndex1,
-        AtomIndex         atomIndex2,
-        BondId            type
+        molsys::MolView    molecule1,
+        molsys::MolView    molecule2,
+        MolecularAtomIndex atomIndex1,
+        MolecularAtomIndex atomIndex2,
+        BondId             type
     )
         : Bond(molecule1, molecule2, atomIndex1, atomIndex2), _type(type)
     {
@@ -79,19 +79,16 @@ namespace ff
     {
         const auto &molecules = get_molecules();
 
-        auto *molecule1 = molecules[0];
-        auto *molecule2 = molecules[1];
-
-        const bool bothInactive =
-            !molecule1->isActive() && !molecule2->isActive();
-
-        if (bothInactive)
+        if (molsys::allInactive(molecules))
             return;
+
+        auto molecule1 = molecules[0];
+        auto molecule2 = molecules[1];
 
         const auto &atomIndices = get_atomIndices();
 
-        const auto position1 = molecule1->getAtomPosition(atomIndices[0]);
-        const auto position2 = molecule2->getAtomPosition(atomIndices[1]);
+        const auto position1 = molecule1.getAtomPosition(atomIndices[0]);
+        const auto position2 = molecule2.getAtomPosition(atomIndices[1]);
         auto       dPosition = (position1 - position2);
 
         simulationBox.applyPBC(dPosition);
@@ -124,16 +121,16 @@ namespace ff
         const auto forcePerDistance = (forceMagnitude / distance);
         const auto force            = dPositionValue * forcePerDistance;
 
-        molecule1->addAtomForce(atomIndices[0], force);
-        molecule2->addAtomForce(atomIndices[1], -force);
+        molecule1.addAtomForce(atomIndices[0], force);
+        molecule2.addAtomForce(atomIndices[1], -force);
 
         using enum SmoothingMethod;
 
         Quantity smF = 0.0;
 
-        if (smoothing == HOTSPOT &&
-            molecule1->getHybridZone() == molsys::HybridZone::SMOOTHING)
-            smF = molecule1->getSmoothingFactor();
+        if (smoothing == HOTSPOT && molecule1.get_molInfo()->get_hybridZone() ==
+                                        molsys::HybridZone::SMOOTHING)
+            smF = molecule1.get_molInfo()->getSmoothingFactor();
 
         physicalData.addVirial(
             tensorProduct(dPositionValue, force) * (1.0 - smF)

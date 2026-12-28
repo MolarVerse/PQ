@@ -22,7 +22,6 @@
 
 #include "cvs/bias/biasFactory.hpp"
 
-#include <cstddef>
 #include <format>
 #include <memory>
 #include <mstd/types/ref.hpp>
@@ -33,8 +32,10 @@
 #include "atom.hpp"
 #include "cvs/bias/harmonicBias.hpp"
 #include "cvs/cv/angleCV.hpp"
+#include "cvs/cv/cvRestrictions.hpp"
 #include "cvs/cv/dihedralCV.hpp"
 #include "cvs/cv/distanceCV.hpp"
+#include "cvs/cv/gyrationRadiusCV.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
 #include "simulationBox.hpp"
@@ -52,11 +53,11 @@ namespace cv
          * SimulationBox::findMoleculeByGlobalAtomIndex but names the CV.
          */
         std::vector<molsys::Atom *> resolveAtoms(
-            const CVSpec                &spec,
-            const molsys::SimulationBox &simulationBox
+            const CVSpec          &spec,
+            molsys::SimulationBox &simulationBox
         )
         {
-            const auto &atoms = simulationBox.getAtoms();
+            auto &atoms{simulationBox.get_atoms()};
 
             std::vector<molsys::Atom *> resolved;
             resolved.reserve(spec.atomIndices.size());
@@ -67,16 +68,16 @@ namespace cv
                 {
                     throw exc::UserInputException(
                         std::format(
-                            "CV '{}': atom index {} out of range - total "
-                            "number of atoms: {}",
-                            spec.label.toString(),
-                            index.toString(),
+                            "CV '{}': atom {} does not exist - the system has "
+                            "{} atoms",
+                            spec.label.get(),
+                            index.get() + 1,
                             atoms.size()
                         )
                     );
                 }
 
-                resolved.emplace_back(atoms[index.get()].get());
+                resolved.emplace_back(&atoms[index.get()]);
             }
 
             return resolved;
@@ -94,22 +95,13 @@ namespace cv
             const std::vector<molsys::Atom *> &atoms
         )
         {
-            if (atoms.size() != CV::nAtoms)
-            {
-                throw exc::UserInputException(
-                    std::format(
-                        "CV '{}': expected {} atoms, got {}",
-                        spec.label.toString(),
-                        CV::nAtoms,
-                        atoms.size()
-                    )
-                );
-            }
+            checkNumberOfAtoms<ExceptionType::InternalError>(
+                getCVRestrictions(spec.type),
+                atoms.size(),
+                spec.label
+            );
 
-            return [&]<std::size_t... I>(std::index_sequence<I...>)
-            {
-                return std::make_unique<CV>(atoms[I]..., spec.label);
-            }(std::make_index_sequence<CV::nAtoms>{});
+            return std::make_unique<CV>(atoms, spec.label, spec.settings);
         }
 
     }   // namespace
@@ -122,7 +114,7 @@ namespace cv
      * @param simulationBox The simulation box containing the atoms
      * @return An instance of AnyCV representing the created collective variable
      */
-    AnyCV makeCV(const CVSpec &spec, const molsys::SimulationBox &simulationBox)
+    AnyCV makeCV(const CVSpec &spec, molsys::SimulationBox &simulationBox)
     {
         const auto atoms = resolveAtoms(spec, simulationBox);
 
@@ -136,6 +128,8 @@ namespace cv
                 return CVPtr<Angle>(makeCVOf<AngleCV>(spec, atoms));
             case CVType::Dihedral:
                 return CVPtr<Angle>(makeCVOf<DihedralCV>(spec, atoms));
+            case CVType::GyrationRadius:
+                return CVPtr<Distance>(makeCVOf<GyrationRadiusCV>(spec, atoms));
         }
 
         std::unreachable();
@@ -151,8 +145,8 @@ namespace cv
      * instances
      */
     CVRegistry makeCVs(
-        std::span<const CVSpec>      specs,
-        const molsys::SimulationBox &simulationBox
+        std::span<const CVSpec> specs,
+        molsys::SimulationBox  &simulationBox
     )
     {
         CVRegistry cvs;
@@ -168,7 +162,7 @@ namespace cv
                 throw exc::UserInputException(
                     std::format(
                         "CV label '{}' is defined more than once",
-                        spec.label.toString()
+                        spec.label.get()
                     )
                 );
             }
@@ -197,7 +191,7 @@ namespace cv
                     throw exc::UserInputException(
                         std::format(
                             "harmonic bias: unknown CV label '{}'",
-                            harmonicSpec.cv.toString()
+                            harmonicSpec.cv.get()
                         )
                     );
                 }
@@ -210,7 +204,7 @@ namespace cv
                         std::format(
                             "harmonic bias on '{}': the CV has a different "
                             "value type than the bias",
-                            harmonicSpec.cv.toString()
+                            harmonicSpec.cv.get()
                         )
                     );
                 }

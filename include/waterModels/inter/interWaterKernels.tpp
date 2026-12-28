@@ -70,8 +70,8 @@ namespace waterModel
         EnergyPerMol                &nonCoulombEnergy
     )
     {
-        const auto xyz_i = atom1.getPosition();
-        const auto xyz_j = atom2.getPosition();
+        const auto xyz_i = atom1.get_position();
+        const auto xyz_j = atom2.get_position();
 
         auto dxyz = (xyz_i - xyz_j);
 
@@ -105,10 +105,10 @@ namespace waterModel
 
             const auto shiftForcexyz = forcexyz * txyz;
 
-            atom1.addForce(forcexyz);
-            atom2.addForce(-forcexyz);
+            atom1.add_force(forcexyz);
+            atom2.add_force(-forcexyz);
 
-            atom1.addShiftForce(shiftForcexyz);
+            atom1.add_shiftForce(shiftForcexyz);
         }
     }
 
@@ -128,8 +128,8 @@ namespace waterModel
         EnergyPerMol                &coulombEnergy
     )
     {
-        const auto xyz_i = atom1.getPosition();
-        const auto xyz_j = atom2.getPosition();
+        const auto xyz_i = atom1.get_position();
+        const auto xyz_j = atom2.get_position();
 
         auto dxyz = (xyz_i - xyz_j);
 
@@ -155,10 +155,10 @@ namespace waterModel
 
             const auto shiftForcexyz = forcexyz * txyz;
 
-            atom1.addForce(forcexyz);
-            atom2.addForce(-forcexyz);
+            atom1.add_force(forcexyz);
+            atom2.add_force(-forcexyz);
 
-            atom1.addShiftForce(shiftForcexyz);
+            atom1.add_shiftForce(shiftForcexyz);
         }
     }
 
@@ -180,8 +180,8 @@ namespace waterModel
         EnergyPerMol                &nonCoulombEnergy
     )
     {
-        const auto xyz_i = atom1.getPosition();
-        const auto xyz_j = atom2.getPosition();
+        const auto xyz_i = atom1.get_position();
+        const auto xyz_j = atom2.get_position();
 
         auto dxyz = (xyz_i - xyz_j);
 
@@ -214,9 +214,9 @@ namespace waterModel
 
             const auto shiftForcexyz = forcexyz * txyz;
 
-            atom1.addForce(forcexyz);
+            atom1.add_force(forcexyz);
 
-            atom1.addShiftForce(shiftForcexyz);
+            atom1.add_shiftForce(shiftForcexyz);
         }
     }
 

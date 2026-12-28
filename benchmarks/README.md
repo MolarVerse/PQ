@@ -110,5 +110,5 @@ and a fixed `random_seed` changed; if the base cannot read an input, the
 scenario fails for the base. QM inputs are not scenarios (they need external
 programs), and runs of a few milliseconds are too short to time. To add a
 scenario, add an entry to `benchmarks/scenarios.json`. CI does not run the
-scenarios. A full run (counts and timing, seven scenarios) takes about seven
+scenarios. A full run (counts and timing, eight scenarios) takes about seven
 minutes; the reports are in `build-perf-local/report-scenarios.md`.

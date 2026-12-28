@@ -29,6 +29,7 @@
 #include <string_view>
 #include <vector>
 
+#include "jsonObject.hpp"
 #include "ulmWriter.hpp"
 #include "unitAwareOutput.hpp"
 
@@ -57,9 +58,9 @@ namespace out
 
        private:
         void _checkFrame(const Frame &frame);
-        void _addSystem(ulm::JsonObject &item, const Frame &frame);
+        void _addSystem(json::JsonObject &item, const Frame &frame);
         void _addBuffer(
-            ulm::JsonObject                &object,
+            json::JsonObject               &object,
             std::string_view                key,
             const std::vector<std::size_t> &shape
         );

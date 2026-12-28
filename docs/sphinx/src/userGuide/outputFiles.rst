@@ -42,10 +42,10 @@ Extended XYZ File
 Stores positions, velocities, forces and charges of every atom for every frame in the extended xyz format:
 
     | **line 1:** n_atoms
-    | **line 2:** ``Lattice="ax ay az bx by bz cx cy cz" Properties=species:S:1:pos:R:3:vel:R:3:forces:R:3:charge:R:1 pbc="T T T" step=step_number energy=potential_energy units=pq``
+    | **line 2:** ``Lattice="ax ay az bx by bz cx cy cz" Properties=species:S:1:pos:R:3:vel:R:3:forces:R:3:charge:R:1 pbc="T T T" step=step_number energy=potential_energy virial="W11 W12 W13 W21 W22 W23 W31 W32 W33" units=pq``
     | **line 3 to (n_atoms + 2):** atom_type_name x y z vx vy vz fx fy fz charge
 
-``energy`` is the potential energy of the frame (total energy without kinetic energy), as ASE and NEP expect. All values are in PQ units, marked by ``units=pq``: Å, Å/s, kcal/(mol Å), *e* and kcal/mol. ASE, MACE, FeNNol and GPUMD NEP expect eV, so convert the file with PQAnalysis before training.
+``energy`` is the potential energy of the frame (total energy without kinetic energy), as ASE and NEP expect. ``virial`` holds the nine components of the same tensor as the :ref:`virialFile`, row by row, in the same output unit as that file. For the stress, divide it by the cell volume from ``Lattice``. All values are in PQ units, marked by ``units=pq``: Å, Å/s, kcal/(mol Å), *e*, and kcal/mol for the energy and the virial. ASE, MACE, FeNNol and GPUMD NEP expect eV, so convert the file with PQAnalysis before training.
 
 .. _h5mdFile:
 
@@ -75,13 +75,33 @@ ASE Trajectory File
 
 Stores every frame as an `ASE <https://wiki.fysik.dtu.dk/ase/>`_ trajectory (ULM format of ASE 3.29), which ``ase.io.read("default.ase.traj", index=":")`` reads without PQ:
 
-    - positions (wrapped into the box), cell (box vectors as rows), pbc and momenta
+    - positions (wrapped into PQ's box, see below), cell (box vectors as rows), pbc and momenta
     - atomic numbers (0 for atoms without element) and masses, written once in the first frame
     - charges as initial charges
     - potential energy and forces as single point calculator results
     - the MD step in ``atoms.info["step"]``
 
 All values are in ASE units: Å, eV, eV/Å, amu, *e* and momenta in amu Å per ASE time unit, so ``atoms.get_velocities()`` gives velocities in Å per ASE time unit (multiply by ``ase.units.fs`` for Å/fs).
+
+PQ's box is centred on the origin: every position is wrapped to fractional coordinates from −0.5 to 0.5 (−L/2 to L/2 in an orthorhombic box). ASE's cell goes from 0 to L. Call ``atoms.wrap()`` once after reading to get ASE's convention. This moves every atom with a negative fractional coordinate, but distances between atoms with periodic boundaries do not change.
+
+.. _zarrTrajFile:
+
+*********************
+Zarr Trajectory File
+*********************
+
+**File Type:** ``.traj.zarr`` directory (written instead of the xyz, velocity, force and charge files if :ref:`trajformatkey` is ``zarr``)
+
+Stores every frame as a `Zarr v3 <https://zarr.dev/>`_ store with the groups, arrays and units of the :ref:`h5mdFile`, which ``zarr.open_group("default.traj.zarr", mode="r")`` (zarr-python 3) reads without PQ:
+
+    - ``particles/all/position``, ``velocity``, ``force`` and ``charge``: ``step``, ``time`` and ``value`` arrays (single precision)
+    - ``particles/all/box/edges``: the box vectors of every frame, as rows of a 3x3 matrix
+    - ``particles/all/species``: atomic numbers, 0 for atoms without element (dummy atoms)
+    - ``observables/potential_energy``: the potential energy of every frame
+    - the PQ atom names in the ``atom_names`` attribute of the ``parameters`` group
+
+Every ``value`` array has a ``unit`` attribute; the units are those of the :ref:`h5mdFile`. Frames are stored in chunks of 100 frames along the first axis, compressed with zstd if PQ was built with ``-DBUILD_WITH_ZSTD=ON``. A full chunk is on disk as soon as it is complete and the last one when the run ends, so the store of a run that stops early holds every frame up to the last full chunk.
 
 .. _chargeFile:
 
@@ -116,7 +136,7 @@ comment. Example:
 .. code-block:: text
 
     # PQ energy file v1.1.0
-    #STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal/mol] ...
+    #STEP[-] TEMPERATURE[K] PRESSURE[bar] E(TOT)[kcal_mol-1] ...
              2    259.990188447136   51890.577284595995   -5865.403297836899 ...
              4    436.120780915806   10090.942289750119   -6539.564395075573 ...
 
@@ -125,7 +145,7 @@ line follows the first line.
 
 Stores information about the energy and various other quantities of the system for every frame in the following format:
 
-    step_number *T* *P* *E*:sub:`tot` *E*:sub:`QM` *N*:sub:`QM-atoms` *E*:sub:`kin` *E*:sub:`intra` *E*:sub:`Coulomb` *E*:sub:`non-Coulomb` *E*:sub:`bond` *E*:sub:`angle` *E*:sub:`dihedral` *E*:sub:`improper` *N*:sub:`SM-mol` *E*:sub:`QM-ref` *V* *ρ* *P*:sub:`coupled` *E*:sub:`p-NH` *E*:sub:`χ-NH` *r*:sub:`lower` *r*:sub:`upper` *p* looptime
+    step_number *T* *P* *E*:sub:`tot` *E*:sub:`QM` *N*:sub:`QM-atoms` *E*:sub:`kin` *E*:sub:`intra` *E*:sub:`Coulomb` *E*:sub:`non-Coulomb` *E*:sub:`bond` *E*:sub:`angle` *E*:sub:`dihedral` *E*:sub:`improper` *N*:sub:`SM-mol` *E*:sub:`QM-ref` *V* *ρ* *P*:sub:`coupled` *E*:sub:`p-NH` *E*:sub:`χ-NH` *r*:sub:`lower` *r*:sub:`upper` *E*:sub:`bias` *p* looptime
 
 .. csv-table::
     :file: en_file_entries.csv
@@ -145,12 +165,59 @@ Stores information about the energy and various other quantities of the system f
         | **P***:  Only printed if pressure coupling is enabled and at least one axis is fixed (*via* the :ref:`fixedaxiskey` key in the ``.in`` file)
         | **NH**:  Only printed if the Nose Hoover chain thermostat is enabled *via* the :ref:`thermostatKey` key in the ``.in`` file
         | **DC**:  Only printed if distance constraints are applied
+        | **ES**:  Only printed if enhanced sampling is enabled *via* the :ref:`enhancedSamplingKey` key in the ``.in`` file
     
     If the interval at which the results are printed to the output files is changed *via* the :ref:`outputfreqKey` key in the ``.in`` file, 
     the values in the ``.en`` file are averaged over the respective interval.
     
     All printed quantities in correct ordering and with associated units are given in the ``.info`` output file, which 
     is described in section :ref:`infoFile`.
+
+.. _enhancedSamplingFile:
+
+**********************
+Enhanced Sampling File
+**********************
+
+**File Type:** ``.enhanced-sampling``
+
+Stores the collective variables (CVs) and the bias energies of the :ref:`cvFile`. It is only written if
+:ref:`enhanced-sampling <enhancedSamplingKey>` is ``on``. The header has one line per bias and the names of the columns:
+
+.. code-block:: text
+
+    # bias 1: harmonic cv=d_OO target=3.5 Angstrom k=20 kcal/mol/Angstrom^2
+    # bias 2: harmonic cv=a_OHO target=180 deg k=5 kcal/mol/rad^2
+    # step time[ps] d_OO[Angstrom] a_OHO[deg] t_HOOH[deg] bias_1_d_OO[kcal/mol] bias_2_a_OHO[kcal/mol] bias_total[kcal/mol]
+            20     0.01000      2.712093195977    176.006794835162     63.705095099867      6.207971318257      0.012143335449      6.220114653706
+
+Every line has the following format:
+
+    step_number time CV\ :sub:`1` ... CV\ :sub:`n` *E*:sub:`1` ... *E*:sub:`m` *E*:sub:`bias`
+
+.. list-table::
+    :header-rows: 1
+    :widths: 24 76
+
+    * - Columns
+      - Content
+    * - ``step``, ``time``
+      - number of the step and the time in ps
+    * - one per CV
+      - the value of every CV in Å (distances and radii of gyration) or degrees (angles and dihedrals). All CVs are written once, in the order of the
+        :ref:`cvFile`, also the ones without a bias.
+    * - ``bias_<number>_<label>``
+      - the energy *E*:sub:`i` of every bias in kcal/mol. The number is that of the bias in the header and in the :ref:`cvFile`, as a
+        CV can have more than one bias.
+    * - ``bias_total``
+      - the sum *E*:sub:`bias` of all bias energies in kcal/mol; zero without biases
+
+The target and the force constant in the header have the units of the :ref:`cvFile`.
+
+.. note::
+
+    The values belong to the printed step and are not averaged over the interval set by the :ref:`outputfreqKey` key, unlike the
+    column *E*:sub:`bias` of the :ref:`energyFile`.
 
 .. _forceFile:
 
@@ -286,16 +353,19 @@ Restart File
 
 Stores the coordinates, velocities, and forces of each atom for the last performed simulation step in the following format:
     
-    | **line 1:** "Step" step_number ["Simulation_Time" time_in_ps]
-    | **line 2:** "Box" *a* *b* *c* *α* *β* *γ*
-    | **line 3 to (n_atoms + 2):** element running_index moltype *x* *y* *z* *v*:sub:`x` *v*:sub:`y` *v*:sub:`z` *F*:sub:`x` *F*:sub:`y` *F*:sub:`z`
+    | **line 1:** "!META_DATA" "Version" pq_version
+    | **line 2:** "Step" step_number ["Simulation_Time" time_in_ps]
+    | **line 3:** "Box" *a* *b* *c* *α* *β* *γ*
+    | **line 4 to (n_atoms + 3):** element index_in_molecule moltype *x* *y* *z* *v*:sub:`x` *v*:sub:`y` *v*:sub:`z` *F*:sub:`x` *F*:sub:`y` *F*:sub:`z`
 
-The first line contains the string "Step" followed by the total number of performed simulation steps. For molecular dynamics runs it is
+The first line contains the version of PQ that wrote the file, which PQ compares with its own version when it reads the file
+(see :ref:`ignoreRestartVersionMismatchKey`). A build without a known version leaves this line out.
+The second line contains the string "Step" followed by the total number of performed simulation steps. For molecular dynamics runs it is
 continued by the string "Simulation_Time" and the total simulation time in ps accumulated over all previous steps, e.g. ``Step 100 Simulation_Time 2``.
 This time is needed to restart correctly if the time step changed during the course of a simulation. If it is missing in a restart file with a
-non-zero step count, PQ assumes that all previous steps used the current time step and writes a warning. The second line starts with the string 
+non-zero step count, PQ assumes that all previous steps used the current time step and writes a warning. The third line starts with the string 
 "Box" followed by the parameters *a*, *b*, *c*, *α*, *β*, and *γ*, which denote the parameters of the simulation box in units of Å and degrees. 
-The following lines contain the element symbol, a running index just for human readability, the moltype the atom belongs to according to the 
+The following lines contain the element symbol, the index of the atom in its molecule (starting at 1) just for human readability, the moltype the atom belongs to according to the 
 :ref:`moldescriptorFile` setup file, the Cartesian coordinates in Å, the velocities in :math:`\frac{\text{Å}}{\text{s}}`, and the forces in 
 :math:`\frac{\text{kcal}}{\text{mol Å}}` for each atom in the system. The moltype value is set to 0 if no :ref:`moldescriptorFile` file is used.
 
@@ -310,9 +380,9 @@ Values smaller than :math:`2.2 \cdot 10^{-308}` in magnitude (subnormal numbers)
     chosen number of heat baths (set *via* the :ref:`nhchainlenghtKey` key) are added to the restart file between the box and the atom 
     information in the following format:
 
-        "Chi" level *χ* *ζ*
+        "chi" level *χ* *ζ*
 
-    Every line associated with the Nose Hoover chain thermostat begins with the string "Chi" followed by the level of the thermostat,
+    Every line associated with the Nose Hoover chain thermostat begins with the string "chi" followed by the level of the thermostat,
     the corresponding friction coefficient *χ* and the cumulant *ζ*. Since these are time-dependent variables, they are
     printed to the restart file.
 
@@ -323,7 +393,7 @@ Values smaller than :math:`2.2 \cdot 10^{-308}` in magnitude (subnormal numbers)
 
     A ``.rst`` file needs to be provided by the user for the first run of the simulation alongside the :ref:`Input File <inputFile>`. 
     Furthermore, this first ``.rst`` file has to contain all atoms of a moltype in the same order as provided in the 
-    :ref:`moldescriptorFile` setup file. In this first ``.rst`` file, the whole first line denoting the step number as well as the 
+    :ref:`moldescriptorFile` setup file. In this first ``.rst`` file, the ``!META_DATA`` and ``Step`` lines as well as the 
     columns denoting the velocities and forces can be omitted. If the parameters defining the box angles are left out, they are 
     assumed to be 90°. Also the information about the Nose Hoover chain thermostat is not needed for the first ``.rst`` file and 
     can be omitted. The whole line defining the box can be left out as well if the box is cubic and its density is provided *via* the

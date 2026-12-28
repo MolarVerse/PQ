@@ -28,7 +28,6 @@
 #include <string>
 #include <vector>
 
-#include "atom.hpp"
 #include "atomSection.hpp"
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
@@ -157,11 +156,11 @@ TEST_F(TestAtomSection, testProcess)
 
     auto molecule = molsys::MoleculeType(MolType{1});
     molecule.setNumberOfAtoms(3);
-    _simulationBox.addMoleculeType(molecule);
+    _simulationBox.add_moleculeTypes(molecule);
 
     auto molecule2 = molsys::MoleculeType(MolType{2});
     molecule2.setNumberOfAtoms(4);
-    _simulationBox.addMoleculeType(molecule2);
+    _simulationBox.add_moleculeTypes(molecule2);
 
     std::ifstream file(fileName);
     _section->setFilePointer(&file);
@@ -183,16 +182,46 @@ TEST_F(TestAtomSection, testProcess)
 
     _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
 
-    EXPECT_EQ(_simulationBox.getMolecules().size(), 3);
+    EXPECT_EQ(_simulationBox.getNumberOfMolecules(), 3);
 
-    EXPECT_EQ(_simulationBox.getMolecules()[0].getMoltype(), MolType{1});
-    EXPECT_EQ(_simulationBox.getMolecules()[0].getNumberOfAtoms(), 3);
+    EXPECT_EQ(
+        _simulationBox.getMolView(MoleculeIndex{0})
+            .get_molInfo()
+            ->get_moltype(),
+        MolType{1}
+    );
+    EXPECT_EQ(
+        _simulationBox.getMolView(MoleculeIndex{0})
+            .get_molInfo()
+            ->get_numberOfAtoms(),
+        3
+    );
 
-    EXPECT_EQ(_simulationBox.getMolecules()[1].getMoltype(), MolType{2});
-    EXPECT_EQ(_simulationBox.getMolecules()[1].getNumberOfAtoms(), 4);
+    EXPECT_EQ(
+        _simulationBox.getMolView(MoleculeIndex{1})
+            .get_molInfo()
+            ->get_moltype(),
+        MolType{2}
+    );
+    EXPECT_EQ(
+        _simulationBox.getMolView(MoleculeIndex{1})
+            .get_molInfo()
+            ->get_numberOfAtoms(),
+        4
+    );
 
-    EXPECT_EQ(_simulationBox.getMolecules()[2].getMoltype(), MolType{1});
-    EXPECT_EQ(_simulationBox.getMolecules()[2].getNumberOfAtoms(), 3);
+    EXPECT_EQ(
+        _simulationBox.getMolView(MoleculeIndex{2})
+            .get_molInfo()
+            ->get_moltype(),
+        MolType{1}
+    );
+    EXPECT_EQ(
+        _simulationBox.getMolView(MoleculeIndex{2})
+            .get_molInfo()
+            ->get_numberOfAtoms(),
+        3
+    );
 
     EXPECT_EQ(_simulationBox.getNumberOfActiveAtoms(), 10);
 }
@@ -209,23 +238,22 @@ TEST_F(TestAtomSection, testProcessAtomLine)
         line[i]           = std::to_string(iValue + (iValue / 10.0));
     }
 
-    _processAtomLine(line, _simulationBox, molecule);
+    auto atom = _processAtomLine(line);
 
     ASSERT_THAT(
-        molecule.getAtomPosition(AtomIndex{0}).numerical_value_in(angstrom),
+        atom.get_position().numerical_value_in(angstrom),
         testing::ElementsAre(stod(line[3]), stod(line[4]), stod(line[5]))
     );
     ASSERT_THAT(
-        molecule.getAtomVelocity(AtomIndex{0}).numerical_value_in(angstrom / s),
+        atom.get_velocity().numerical_value_in(angstrom / s),
         testing::ElementsAre(stod(line[6]), stod(line[7]), stod(line[8]))
     );
     ASSERT_THAT(
-        molecule.getAtomForce(AtomIndex{0})
-            .numerical_value_in(kcal_per_mol / angstrom),
+        atom.get_force().numerical_value_in(kcal_per_mol / angstrom),
         testing::ElementsAre(stod(line[9]), stod(line[10]), stod(line[11]))
     );
 
-    ASSERT_EQ(molecule.getAtom(AtomIndex{0}).getAtomTypeName(), line[0]);
+    ASSERT_EQ(atom.get_atomTypeName(), line[0]);
 }
 
 TEST_F(TestAtomSection, testProcessQMAtomLine)
@@ -246,17 +274,17 @@ TEST_F(TestAtomSection, testProcessQMAtomLine)
 
     ASSERT_EQ(_simulationBox.getNumberOfActiveAtoms(), 1);
     ASSERT_THAT(
-        first_atom->getPosition().numerical_value_in(angstrom),
+        first_atom.get_position().numerical_value_in(angstrom),
         testing::ElementsAre(stod(line[3]), stod(line[4]), stod(line[5]))
     );
     ASSERT_THAT(
-        first_atom->getVelocity().numerical_value_in(angstrom / s),
+        first_atom.get_velocity().numerical_value_in(angstrom / s),
         testing::ElementsAre(stod(line[6]), stod(line[7]), stod(line[8]))
     );
     ASSERT_THAT(
-        first_atom->getForce().numerical_value_in(kcal_per_mol / angstrom),
+        first_atom.get_force().numerical_value_in(kcal_per_mol / angstrom),
         testing::ElementsAre(stod(line[9]), stod(line[10]), stod(line[11]))
     );
 
-    ASSERT_EQ(first_atom->getAtomTypeName(), line[0]);
+    ASSERT_EQ(first_atom.get_atomTypeName(), line[0]);
 }

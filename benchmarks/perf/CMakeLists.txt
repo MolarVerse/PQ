@@ -47,6 +47,10 @@ set(perf_benchmarks
     perfOutputWritersN100.cpp
     perfOutputWritersN400.cpp
     perfOutputWritersN1600.cpp
+    perfCollectiveVariables.cpp
+    perfBiasManager.cpp
+    perfCvFileReader.cpp
+    perfCvOutput.cpp
 )
 
 include(CheckIncludeFileCXX)
@@ -95,6 +99,8 @@ foreach(perf_source ${perf_benchmarks})
         PQ_input
         restartFileReader
         topologyFileReader
+        cvs
+        cvFileReader
     )
 
     # the end-to-end benchmark runs the real driver on a small input set

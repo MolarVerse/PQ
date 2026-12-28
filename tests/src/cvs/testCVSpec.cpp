@@ -22,25 +22,15 @@
 
 #include <gtest/gtest.h>
 
+#include <string>
 #include <vector>
 
 #include "cvs/bias/biasSpec.hpp"
 #include "cvs/cv/cvSpec.hpp"
-#include "cvs/cv/cvUtils.hpp"
 #include "enums/cv.hpp"
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
-
-/**
- * @brief the number of atoms of each CV type
- */
-TEST(TestCVUtils, getNumberOfAtoms)
-{
-    EXPECT_EQ(cv::getNumberOfAtoms(CVType::Distance), 2);
-    EXPECT_EQ(cv::getNumberOfAtoms(CVType::Angle), 3);
-    EXPECT_EQ(cv::getNumberOfAtoms(CVType::Dihedral), 4);
-}
 
 /**
  * @brief the CV types are found by their name, in any case
@@ -138,7 +128,7 @@ TEST(TestCVSpecManager, addAndGet)
         cv::CVSpec{
             .label       = CVLabel("bond"),
             .type        = CVType::Distance,
-            .atomIndices = {AtomIndex{0}, AtomIndex{3}}
+            .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{3}}
         }
     );
 
@@ -148,8 +138,8 @@ TEST(TestCVSpecManager, addAndGet)
     EXPECT_EQ(spec->label, CVLabel("bond"));
     EXPECT_EQ(spec->type, CVType::Distance);
     ASSERT_EQ(spec->atomIndices.size(), 2);
-    EXPECT_EQ(spec->atomIndices[0], AtomIndex{0});
-    EXPECT_EQ(spec->atomIndices[1], AtomIndex{3});
+    EXPECT_EQ(spec->atomIndices[0], GlobalAtomIndex{0});
+    EXPECT_EQ(spec->atomIndices[1], GlobalAtomIndex{3});
 }
 
 /**
@@ -163,18 +153,22 @@ TEST(TestCVSpecManager, severalSpecs)
     manager.addCVSpec(
         {.label       = CVLabel("a"),
          .type        = CVType::Distance,
-         .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
     );
     manager.addCVSpec(
-        {.label       = CVLabel("b"),
-         .type        = CVType::Angle,
-         .atomIndices = {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}}}
+        {.label = CVLabel("b"),
+         .type  = CVType::Angle,
+         .atomIndices =
+             {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}}}
     );
     manager.addCVSpec(
         {.label = CVLabel("A"),
          .type  = CVType::Dihedral,
          .atomIndices =
-             {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}}}
+             {GlobalAtomIndex{0},
+              GlobalAtomIndex{1},
+              GlobalAtomIndex{2},
+              GlobalAtomIndex{3}}}
     );
 
     EXPECT_EQ(manager.getCVSpec(CVLabel("a"))->type, CVType::Distance);
@@ -194,12 +188,13 @@ TEST(TestCVSpecManager, addReplacesTheSpecOfTheSameLabel)
     manager.addCVSpec(
         {.label       = CVLabel("x"),
          .type        = CVType::Distance,
-         .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
     );
     manager.addCVSpec(
-        {.label       = CVLabel("x"),
-         .type        = CVType::Angle,
-         .atomIndices = {AtomIndex{4}, AtomIndex{5}, AtomIndex{6}}}
+        {.label = CVLabel("x"),
+         .type  = CVType::Angle,
+         .atomIndices =
+             {GlobalAtomIndex{4}, GlobalAtomIndex{5}, GlobalAtomIndex{6}}}
     );
 
     const auto spec = manager.getCVSpec(CVLabel("x"));
@@ -230,4 +225,39 @@ TEST(TestBiasSpecManager, addAcceptsEveryAlternative)
             .k      = 10.0 * kcal_per_mol / (rad * rad)
         }
     ));
+}
+
+/**
+ * @brief the specifications are kept in the order in which they were added, a
+ * replaced one keeps its place
+ */
+TEST(TestCVSpecManager, specsKeepTheirOrder)
+{
+    cv::CVSpecManager manager;
+    EXPECT_TRUE(manager.get_specs().empty());
+
+    const std::vector<std::string> labels{"z", "a", "m", "b", "y", "c"};
+    for (const auto &label : labels)
+    {
+        manager.addCVSpec(
+            {.label       = CVLabel{label},
+             .type        = CVType::Distance,
+             .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
+        );
+    }
+    manager.addCVSpec(
+        {.label = CVLabel{"a"},
+         .type  = CVType::Angle,
+         .atomIndices =
+             {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}}
+    );
+
+    const auto &specs = manager.get_specs();
+    ASSERT_EQ(specs.size(), labels.size());
+    for (size_t index = 0; index < labels.size(); ++index)
+    {
+        EXPECT_EQ(specs[index].label, CVLabel{labels[index]});
+    }
+    EXPECT_EQ(specs[0].type, CVType::Distance);
+    EXPECT_EQ(specs[1].type, CVType::Angle);
 }

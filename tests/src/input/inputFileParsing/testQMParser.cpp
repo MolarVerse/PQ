@@ -497,11 +497,16 @@ TEST_F(TestInputFileReader, parseMaceMode)
 
     _clearParser(parser);
 
+    parseFunc({"mace_mode", "=", "ultrafast"}, 0);
+    EXPECT_EQ(settings.maceSettings.get_maceMode(), ULTRAFAST);
+
+    _clearParser(parser);
+
     ASSERT_THROW_MSG(
         parseFunc({"mace_mode", "=", "notAMode"}, 0),
         exc::InputFileException,
         "Invalid value \"notAMode\" for key \"mace_mode\" at line 0 in input "
-        "file. Allowed values: accurate, fast"
+        "file. Allowed values: accurate, fast, ultrafast"
     );
 }
 
@@ -909,4 +914,15 @@ TEST_F(TestInputFileReader, processFennolKeywords)
     _inputFileReader->process({"GPU-Preprocessing", "=", "off"});
     EXPECT_EQ(_settings.fennolSettings.get_useGPUPreprocessing(), false);
     EXPECT_TRUE(_inputFileReader->getKeywordSet("gpu_preprocessing"));
+}
+
+TEST_F(TestInputFileReader, parseMaceNeighborSkin)
+{
+    _inputFileReader->process({"mace_neighbor_skin", "=", "1.5"});
+    EXPECT_DOUBLE_EQ(
+        _settings.maceSettings.get_maceNeighborSkin().numerical_value_in(
+            angstrom
+        ),
+        1.5
+    );
 }

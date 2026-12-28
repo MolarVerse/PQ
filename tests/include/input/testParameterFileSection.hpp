@@ -57,11 +57,11 @@ class TestParameterFileSection : public ::testing::Test
 
 inline void TestParameterFileSection::SetUp()
 {
-    auto molecule1 = molsys::Molecule();
-    auto molecule2 = molsys::Molecule();
+    molsys::Molecule molecule1{MolType{0}};
+    molsys::Molecule molecule2{MolType{0}};
 
-    _simulationBox.addMolecule(molecule1);
-    _simulationBox.addMolecule(molecule2);
+    _simulationBox.addMolecule({.molecule = molecule1, .atoms = {}});
+    _simulationBox.addMolecule({.molecule = molecule2, .atoms = {}});
 
     // NOTE: the sections take the file name for their error messages,
     //       reading an unset parameter file name throws

@@ -84,7 +84,7 @@ namespace input::ringPolymer
 
         for (auto &bead : beads)
         {
-            for (auto &atom : bead.getAtoms())
+            for (auto &atom : bead.get_atoms())
             {
                 while (true)
                 {
@@ -113,19 +113,19 @@ namespace input::ringPolymer
                     );
                 }
 
-                atom->setPosition(
+                atom.set_position(
                     {stod(lineElements[3]) * angstrom,
                      stod(lineElements[4]) * angstrom,
                      stod(lineElements[5]) * angstrom}
                 );
 
-                atom->setVelocity(
+                atom.set_velocity(
                     {stod(lineElements[6]) * angstrom / s,
                      stod(lineElements[7]) * angstrom / s,
                      stod(lineElements[8]) * angstrom / s}
                 );
 
-                atom->setForce(
+                atom.set_force(
                     {stod(lineElements[9]) * kcal_per_mol / angstrom,
                      stod(lineElements[10]) * kcal_per_mol / angstrom,
                      stod(lineElements[11]) * kcal_per_mol / angstrom}

@@ -48,18 +48,18 @@ namespace
 
     molsys::SimulationBox makeBead(const std::string &namePrefix)
     {
-        auto box      = molsys::SimulationBox();
-        auto molecule = molsys::Molecule();
+        auto             box = molsys::SimulationBox();
+        molsys::Molecule molecule{MolType{0}};
 
+        std::vector<molsys::Atom> atoms;
         for (size_t i = 0; i < 2; ++i)
         {
-            auto atom = std::make_shared<molsys::Atom>();
-            atom->setName(namePrefix);
-            molecule.addAtom(atom);
-            box.addAtom(atom);
+            molsys::Atom atom;
+            atom.set_name(namePrefix);
+            atoms.push_back(atom);
         }
 
-        box.addMolecule(molecule);
+        box.addMolecule({.molecule = molecule, .atoms = atoms});
 
         return box;
     }
@@ -126,23 +126,23 @@ TEST_F(TestRingPolymerRestartFileReader, readsPositionsVelocitiesAndForces)
     ASSERT_NO_THROW(reader.read(_beads));
 
     EXPECT_EQ(
-        _beads[0].getAtoms()[0]->getPosition(),
+        _beads[0].get_atoms()[0].get_position(),
         linalg::Vec3D(1, 2, 3) * angstrom
     );
     EXPECT_EQ(
-        _beads[0].getAtoms()[1]->getVelocity(),
+        _beads[0].get_atoms()[1].get_velocity(),
         linalg::Vec3D(.4, .5, .6) * angstrom / s
     );
     EXPECT_EQ(
-        _beads[0].getAtoms()[1]->getForce(),
+        _beads[0].get_atoms()[1].get_force(),
         linalg::Vec3D(40, 50, 60) * kcal_per_mol / angstrom
     );
     EXPECT_EQ(
-        _beads[1].getAtoms()[0]->getPosition(),
+        _beads[1].get_atoms()[0].get_position(),
         linalg::Vec3D(7, 8, 9) * angstrom
     );
     EXPECT_EQ(
-        _beads[1].getAtoms()[1]->getForce(),
+        _beads[1].get_atoms()[1].get_force(),
         linalg::Vec3D(11, 12, 13) * kcal_per_mol / angstrom
     );
 }
@@ -171,7 +171,7 @@ TEST_F(TestRingPolymerRestartFileReader, skipsCommentsAndEmptyLinesAndAccepts21)
 
     EXPECT_NO_THROW(reader.read(_beads));
     EXPECT_EQ(
-        _beads[0].getAtoms()[1]->getForce().numerical_value_in(
+        _beads[0].get_atoms()[1].get_force().numerical_value_in(
             kcal_per_mol / angstrom
         ),
         linalg::Vec3D(4, 5, 6)
@@ -240,7 +240,7 @@ TEST_F(TestRingPolymerRestartFileReader, wrapperUsesSettings)
         input::ringPolymer::readRingPolymerRestartFile(*_settings, _beads)
     );
     EXPECT_EQ(
-        _beads[1].getAtoms()[0]->getPosition(),
+        _beads[1].get_atoms()[0].get_position(),
         linalg::Vec3D(7, 8, 9) * angstrom
     );
 }
@@ -253,16 +253,16 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
     double value = 0.25;
     for (auto &bead : _beads)
     {
-        for (auto &atom : bead.getAtoms())
+        for (auto &atom : bead.get_atoms())
         {
-            atom->setPosition(
+            atom.set_position(
                 linalg::Vec3D{value, value + 1.0, value + 2.0} * angstrom
             );
-            atom->setVelocity(
+            atom.set_velocity(
                 linalg::Vec3D{value * 1e-3, value * 2e-3, value * 3e-3} *
                 angstrom / s
             );
-            atom->setForce(
+            atom.set_force(
                 linalg::Vec3D{-value, value * 2.0, -value * 3.0} *
                 kcal_per_mol / angstrom
             );
@@ -277,20 +277,20 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
     auto expected = std::vector<linalg::Vec3D>();
     for (const auto &bead : _beads)
     {
-        for (const auto &atom : bead.getAtoms())
+        for (const auto &atom : bead.get_atoms())
         {
-            expected.push_back(atom->getPosition().numerical_value_in(angstrom)
+            expected.push_back(atom.get_position().numerical_value_in(angstrom)
             );
         }
     }
 
     for (auto &bead : _beads)
     {
-        for (auto &atom : bead.getAtoms())
+        for (auto &atom : bead.get_atoms())
         {
-            atom->setPosition(Pos3D::zero());
-            atom->setVelocity(Vel3D::zero());
-            atom->setForce(Force3D::zero());
+            atom.set_position(Pos3D::zero());
+            atom.set_velocity(Vel3D::zero());
+            atom.set_force(Force3D::zero());
         }
     }
 
@@ -303,19 +303,19 @@ TEST_F(TestRingPolymerRestartFileReader, readsBackWhatTheWriterWrote)
     size_t atomIndex = 0;
     for (const auto &bead : _beads)
     {
-        for (const auto &atom : bead.getAtoms())
+        for (const auto &atom : bead.get_atoms())
         {
             for (size_t axis = 0; axis < 3; ++axis)
             {
                 EXPECT_NEAR(
-                    atom->getPosition()[axis].numerical_value_in(angstrom),
+                    atom.get_position()[axis].numerical_value_in(angstrom),
                     expected[atomIndex][axis],
                     1e-7
                 );
             }
 
-            EXPECT_NE(atom->getVelocity(), Vel3D::zero());
-            EXPECT_NE(atom->getForce(), Force3D::zero());
+            EXPECT_NE(atom.get_velocity(), Vel3D::zero());
+            EXPECT_NE(atom.get_force(), Force3D::zero());
             ++atomIndex;
         }
     }

@@ -29,6 +29,10 @@
 #include "celllistSetup.hpp"
 #include "constraints.hpp"
 #include "constraintsSetup.hpp"
+#include "cvFileReader/cvFileReader.hpp"
+#include "cvSetup.hpp"
+#include "cvs/bias/biasSpec.hpp"
+#include "cvs/cv/cvSpec.hpp"
 #include "engine.hpp"
 #include "engineFactory.hpp"
 #include "enums/jobType.hpp"
@@ -125,6 +129,10 @@ namespace setup
             *engineData.intraNonBonded
         );
 
+        cv::CVSpecManager   cvSpecManager;
+        cv::BiasSpecManager biasSpecManager;
+        input::cv::readCVFile(settings, cvSpecManager, biasSpecManager);
+
         // setupEngine() moves ownership of the non-Coulomb potential into the
         // potential, so keep a non-owning pointer for reading guff.dat
         auto* const nonCoulombPotentialPtr = nonCoulombPotential.get();
@@ -135,7 +143,9 @@ namespace setup
             mdEngineData,
             engineData,
             optEngineData,
-            qmCapableEngineData
+            qmCapableEngineData,
+            cvSpecManager,
+            biasSpecManager
         );
 
         // needs setup of engine before reading guff.dat
@@ -241,7 +251,14 @@ namespace setup
     /**
      * @brief setup the engine
      *
-     * @param engine
+     * @param settings the settings of the simulation
+     * @param nonCoulombPotential the non Coulomb potential (moved into engine)
+     * @param mdEngineData the data of the MD engine
+     * @param engineData the data of the engine
+     * @param optEngineData the data of the optimization engine
+     * @param qmCapableEngineData the data of the QM capable engine
+     * @param cvSpecManager the collective variables read from the CV file
+     * @param biasSpecManager the biases read from the CV file
      */
     void setupEngine(
         const Settings&                            settings,
@@ -249,7 +266,9 @@ namespace setup
         engine::MDEngineData&                      mdEngineData,
         engine::EngineData&                        engineData,
         engine::OptEngineData&                     optEngineData,
-        engine::QMCapableEngineData&               qmCapableEngineData
+        engine::QMCapableEngineData&               qmCapableEngineData,
+        const cv::CVSpecManager&                   cvSpecManager,
+        const cv::BiasSpecManager&                 biasSpecManager
     )
     {
         const auto& generalSettings = settings.generalSettings;
@@ -364,6 +383,16 @@ namespace setup
                     );
                 }
             }
+        }
+
+        if (generalSettings.get_cvsActivated())
+        {
+            setupCVs(
+                engineData.biasManager,
+                *engineData.simulationBox,
+                cvSpecManager,
+                biasSpecManager
+            );
         }
 
         out::LogOutput::get().flushQueuedWarnings();

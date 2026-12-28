@@ -295,19 +295,19 @@ TEST_F(TestTopologyReader, atomIndexLookupGuard)
     auto &simBox = _simulationBox;
 
     const auto [moleculeBefore, atomBefore] =
-        simBox.findMoleculeByGlobalAtomIndex(3);
+        simBox.findMoleculeByGlobalAtomIndex(GlobalAtomIndex{3});
 
     {
         const input::topology::detail::AtomIndexLookupGuard guard(simBox);
 
         const auto [moleculeGuarded, atomGuarded] =
-            simBox.findMoleculeByGlobalAtomIndex(3);
-        EXPECT_EQ(moleculeGuarded, moleculeBefore);
+            simBox.findMoleculeByGlobalAtomIndex(GlobalAtomIndex{3});
+        EXPECT_EQ(moleculeGuarded.get_molInfo(), moleculeBefore.get_molInfo());
         EXPECT_EQ(atomGuarded, atomBefore);
     }
 
     const auto [moleculeAfter, atomAfter] =
-        simBox.findMoleculeByGlobalAtomIndex(3);
-    EXPECT_EQ(moleculeAfter, moleculeBefore);
+        simBox.findMoleculeByGlobalAtomIndex(GlobalAtomIndex{3});
+    EXPECT_EQ(moleculeAfter.get_molInfo(), moleculeBefore.get_molInfo());
     EXPECT_EQ(atomAfter, atomBefore);
 }

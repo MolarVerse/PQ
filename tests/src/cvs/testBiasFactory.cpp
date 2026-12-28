@@ -23,6 +23,7 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
+#include <array>
 #include <cmath>
 #include <functional>
 #include <memory>
@@ -34,9 +35,11 @@
 #include "cvs/bias/biasSpec.hpp"
 #include "cvs/cv/angleCV.hpp"
 #include "cvs/cv/cvRegistry.hpp"
+#include "cvs/cv/cvSettings.hpp"
 #include "cvs/cv/cvSpec.hpp"
 #include "cvs/cv/dihedralCV.hpp"
 #include "cvs/cv/distanceCV.hpp"
+#include "cvs/cv/gyrationRadiusCV.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
 #include "strongTypes.hpp"
@@ -77,9 +80,9 @@ class TestBiasFactory : public TestCV
     void SetUp() override;
 
     static cv::CVSpec _spec(
-        const std::string            &label,
-        CVType                        cvType,
-        const std::vector<AtomIndex> &indices
+        const std::string                  &label,
+        CVType                              cvType,
+        const std::vector<GlobalAtomIndex> &indices
     );
 };
 
@@ -95,9 +98,9 @@ void TestBiasFactory::SetUp()
 }
 
 cv::CVSpec TestBiasFactory::_spec(
-    const std::string            &label,
-    CVType                        cvType,
-    const std::vector<AtomIndex> &indices
+    const std::string                  &label,
+    CVType                              cvType,
+    const std::vector<GlobalAtomIndex> &indices
 )
 {
     return cv::CVSpec{
@@ -108,25 +111,124 @@ cv::CVSpec TestBiasFactory::_spec(
 }
 
 /**
+ * @brief a gyration radius spec gives a CV over all listed atoms, with the
+ * settings of the spec: the masses decide for the mass weighted radius
+ */
+TEST_F(TestBiasFactory, makeCVOfAGyrationRadius)
+{
+    const std::vector<double> masses = {1.0, 4.0, 2.0, 9.0};
+    for (std::size_t atomIndex = 0; atomIndex < masses.size(); ++atomIndex)
+    {
+        _simulationBox.get_atoms()[atomIndex].set_mass(
+            masses[atomIndex] * g_per_mol
+        );
+    }
+
+    const std::vector<GlobalAtomIndex> indices = {
+        GlobalAtomIndex{0},
+        GlobalAtomIndex{1},
+        GlobalAtomIndex{2},
+        GlobalAtomIndex{3}
+    };
+
+    auto weightedSpec     = _spec("rgMass", CVType::GyrationRadius, indices);
+    weightedSpec.settings = cv::GyrationRadiusSettings{.massWeighted = true};
+
+    auto geometricalSpec = _spec("rgGeo", CVType::GyrationRadius, indices);
+    geometricalSpec.settings =
+        cv::GyrationRadiusSettings{.massWeighted = false};
+
+    const auto weightedCV    = cv::makeCV(weightedSpec, _simulationBox);
+    const auto geometricalCV = cv::makeCV(geometricalSpec, _simulationBox);
+
+    ASSERT_TRUE(std::holds_alternative<cv::CVPtr<Distance>>(weightedCV));
+    ASSERT_TRUE(std::holds_alternative<cv::CVPtr<Distance>>(geometricalCV));
+
+    auto &weighted    = *std::get<cv::CVPtr<Distance>>(weightedCV);
+    auto &geometrical = *std::get<cv::CVPtr<Distance>>(geometricalCV);
+
+    ASSERT_EQ(weighted.get_atoms().size(), 4);
+    for (std::size_t atomIndex = 0; atomIndex < 4; ++atomIndex)
+    {
+        EXPECT_EQ(
+            weighted.get_atoms()[atomIndex],
+            &_simulationBox.get_atoms()[atomIndex]
+        );
+    }
+
+    // reference values of the plain and of the mass weighted radius
+    double                weightedSum    = 0.0;
+    double                geometricalSum = 0.0;
+    double                totalMass      = 0.0;
+    std::array<double, 3> massCenter{};
+    std::array<double, 3> geometricalCenter{};
+    for (std::size_t atomIndex = 0; atomIndex < 4; ++atomIndex)
+    {
+        const auto position =
+            _simulationBox.get_atoms()[atomIndex].get_position();
+        for (std::size_t axis = 0; axis < 3; ++axis)
+        {
+            const auto coordinate = position[axis].numerical_value_in(angstrom);
+            massCenter.at(axis)        += masses[atomIndex] * coordinate;
+            geometricalCenter.at(axis) += coordinate / 4.0;
+        }
+        totalMass += masses[atomIndex];
+    }
+    for (auto &component : massCenter)
+    {
+        component /= totalMass;
+    }
+    for (std::size_t atomIndex = 0; atomIndex < 4; ++atomIndex)
+    {
+        const auto position =
+            _simulationBox.get_atoms()[atomIndex].get_position();
+        for (std::size_t axis = 0; axis < 3; ++axis)
+        {
+            const auto coordinate = position[axis].numerical_value_in(angstrom);
+            weightedSum += masses[atomIndex] / totalMass *
+                           std::pow(coordinate - massCenter.at(axis), 2);
+            geometricalSum +=
+                std::pow(coordinate - geometricalCenter.at(axis), 2) / 4.0;
+        }
+    }
+
+    EXPECT_NEAR(
+        weighted.calculate(_simulationBox).numerical_value_in(angstrom),
+        std::sqrt(weightedSum),
+        1e-12
+    );
+    EXPECT_NEAR(
+        geometrical.calculate(_simulationBox).numerical_value_in(angstrom),
+        std::sqrt(geometricalSum),
+        1e-12
+    );
+    EXPECT_GT(std::abs(weightedSum - geometricalSum), 1e-3);
+}
+
+/**
  * @brief a distance spec gives a distance CV on the right atoms
  */
 TEST_F(TestBiasFactory, makeCVOfADistance)
 {
     const auto anyCV = cv::makeCV(
-        _spec("bond", CVType::Distance, {AtomIndex{1}, AtomIndex{3}}),
+        _spec(
+            "bond",
+            CVType::Distance,
+            {GlobalAtomIndex{1}, GlobalAtomIndex{3}}
+        ),
         _simulationBox
     );
 
     ASSERT_TRUE(std::holds_alternative<cv::CVPtr<Distance>>(anyCV));
-    const auto &distanceCV = *std::get<cv::CVPtr<Distance>>(anyCV);
+    auto &distanceCV = *std::get<cv::CVPtr<Distance>>(anyCV);
 
     EXPECT_EQ(
         distanceCV.describe(),
-        R"(CVLabel(bond), distance CV between atom "C2" and atom "C4")"
+        R"(bond, distance CV between atom "C2" and atom "C4")"
     );
     ASSERT_EQ(distanceCV.get_atoms().size(), 2);
-    EXPECT_EQ(distanceCV.get_atoms()[0], _simulationBox.getAtoms()[1].get());
-    EXPECT_EQ(distanceCV.get_atoms()[1], _simulationBox.getAtoms()[3].get());
+    EXPECT_EQ(distanceCV.get_atoms()[0], &_simulationBox.get_atoms()[1]);
+    EXPECT_EQ(distanceCV.get_atoms()[1], &_simulationBox.get_atoms()[3]);
 
     // (1.5, 0, 0) to (3.5, 1.4, 0.5)
     EXPECT_NEAR(
@@ -145,7 +247,7 @@ TEST_F(TestBiasFactory, makeCVOfAnAngle)
         _spec(
             "bend",
             CVType::Angle,
-            {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}
+            {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}
         ),
         _simulationBox
     );
@@ -155,10 +257,10 @@ TEST_F(TestBiasFactory, makeCVOfAnAngle)
 
     EXPECT_EQ(
         angleCV.describe(),
-        R"(CVLabel(bend), Angle CV between atoms, vertex atom "C2", arm atoms "C1" and "C3")"
+        R"(bend, Angle CV between atoms, vertex atom "C2", arm atoms "C1" and "C3")"
     );
     ASSERT_EQ(angleCV.get_atoms().size(), 3);
-    EXPECT_EQ(angleCV.get_atoms()[0], _simulationBox.getAtoms()[1].get());
+    EXPECT_EQ(angleCV.get_atoms()[0], &_simulationBox.get_atoms()[1]);
 }
 
 /**
@@ -171,7 +273,10 @@ TEST_F(TestBiasFactory, makeCVOfADihedral)
         _spec(
             "torsion",
             CVType::Dihedral,
-            {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}}
+            {GlobalAtomIndex{0},
+             GlobalAtomIndex{1},
+             GlobalAtomIndex{2},
+             GlobalAtomIndex{3}}
         ),
         _simulationBox
     );
@@ -181,7 +286,7 @@ TEST_F(TestBiasFactory, makeCVOfADihedral)
 
     EXPECT_EQ(
         dihedralCV.describe(),
-        R"(CVLabel(torsion), dihedral CV between atoms "C1"-"C2"-"C3"-"C4")"
+        R"(torsion, dihedral CV between atoms "C1"-"C2"-"C3"-"C4")"
     );
     ASSERT_EQ(dihedralCV.get_atoms().size(), 4);
 }
@@ -193,13 +298,21 @@ TEST_F(TestBiasFactory, makeCVAtTheEndsOfTheAtomRange)
 {
     EXPECT_NO_THROW(
         static_cast<void>(cv::makeCV(
-            _spec("first", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+            _spec(
+                "first",
+                CVType::Distance,
+                {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+            ),
             _simulationBox
         ))
     );
     EXPECT_NO_THROW(
         static_cast<void>(cv::makeCV(
-            _spec("last", CVType::Distance, {AtomIndex{2}, AtomIndex{3}}),
+            _spec(
+                "last",
+                CVType::Distance,
+                {GlobalAtomIndex{2}, GlobalAtomIndex{3}}
+            ),
             _simulationBox
         ))
     );
@@ -212,21 +325,27 @@ TEST_F(TestBiasFactory, makeCVWithAnIndexOutOfRange)
 {
     EXPECT_THROW_MSG(
         static_cast<void>(cv::makeCV(
-            _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{4}}),
+            _spec(
+                "bond",
+                CVType::Distance,
+                {GlobalAtomIndex{0}, GlobalAtomIndex{4}}
+            ),
             _simulationBox
         )),
         exc::UserInputException,
-        "CV 'CVLabel(bond)': atom index AtomIndex(4) out of range - total "
-        "number of atoms: 4"
+        "CV 'bond': atom 5 does not exist - the system has 4 atoms"
     );
     EXPECT_THROW_MSG(
         static_cast<void>(cv::makeCV(
-            _spec("bond", CVType::Distance, {AtomIndex{100}, AtomIndex{1}}),
+            _spec(
+                "bond",
+                CVType::Distance,
+                {GlobalAtomIndex{100}, GlobalAtomIndex{1}}
+            ),
             _simulationBox
         )),
         exc::UserInputException,
-        "CV 'CVLabel(bond)': atom index AtomIndex(100) out of range - total "
-        "number of atoms: 4"
+        "CV 'bond': atom 101 does not exist - the system has 4 atoms"
     );
 }
 
@@ -239,66 +358,77 @@ TEST_F(TestBiasFactory, makeCVInAnEmptyBox)
 
     EXPECT_THROW_MSG(
         static_cast<void>(cv::makeCV(
-            _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+            _spec(
+                "bond",
+                CVType::Distance,
+                {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+            ),
             emptyBox
         )),
         exc::UserInputException,
-        "CV 'CVLabel(bond)': atom index AtomIndex(0) out of range - total "
-        "number of atoms: 0"
+        "CV 'bond': atom 1 does not exist - the system has 0 atoms"
     );
 }
 
 /**
- * @brief the number of atoms has to match the type of the CV
+ * @brief the number of atoms has to match the type of the CV, the CV file
+ * reader checks it already, so a wrong number is an internal error here
  */
 TEST_F(TestBiasFactory, makeCVWithAWrongNumberOfAtoms)
 {
-    EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeCV(
-            _spec("bond", CVType::Distance, {AtomIndex{0}}),
-            _simulationBox
-        )),
-        exc::UserInputException,
-        "CV 'CVLabel(bond)': expected 2 atoms, got 1"
+    using InternalError = exc::CriticalException<ExceptionType::InternalError>;
+
+    const auto expectError = [this](
+                                 const std::string                  &label,
+                                 CVType                              type,
+                                 const std::vector<GlobalAtomIndex> &indices,
+                                 const std::string                  &message
+                             )
+    {
+        const auto spec = _spec(label, type, indices);
+
+        EXPECT_THROW_MSG(
+            static_cast<void>(cv::makeCV(spec, _simulationBox)),
+            InternalError,
+            message
+        );
+    };
+
+    expectError(
+        "bond",
+        CVType::Distance,
+        {GlobalAtomIndex{0}},
+        "CV 'bond': expected 2 atoms, got 1"
     );
-    EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeCV(
-            _spec(
-                "bond",
-                CVType::Distance,
-                {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}}
-            ),
-            _simulationBox
-        )),
-        exc::UserInputException,
-        "CV 'CVLabel(bond)': expected 2 atoms, got 3"
+    expectError(
+        "bond",
+        CVType::Distance,
+        {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}},
+        "CV 'bond': expected 2 atoms, got 3"
     );
-    EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeCV(
-            _spec("bend", CVType::Angle, {AtomIndex{0}, AtomIndex{1}}),
-            _simulationBox
-        )),
-        exc::UserInputException,
-        "CV 'CVLabel(bend)': expected 3 atoms, got 2"
+    expectError(
+        "bend",
+        CVType::Angle,
+        {GlobalAtomIndex{0}, GlobalAtomIndex{1}},
+        "CV 'bend': expected 3 atoms, got 2"
     );
-    EXPECT_THROW_MSG(
-        static_cast<void>(cv::makeCV(
-            _spec(
-                "torsion",
-                CVType::Dihedral,
-                {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}}
-            ),
-            _simulationBox
-        )),
-        exc::UserInputException,
-        "CV 'CVLabel(torsion)': expected 4 atoms, got 3"
+    expectError(
+        "torsion",
+        CVType::Dihedral,
+        {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}},
+        "CV 'torsion': expected 4 atoms, got 3"
     );
-    EXPECT_THROW_MSG(
-        static_cast<void>(
-            cv::makeCV(_spec("torsion", CVType::Dihedral, {}), _simulationBox)
-        ),
-        exc::UserInputException,
-        "CV 'CVLabel(torsion)': expected 4 atoms, got 0"
+    expectError(
+        "torsion",
+        CVType::Dihedral,
+        {},
+        "CV 'torsion': expected 4 atoms, got 0"
+    );
+    expectError(
+        "rg",
+        CVType::GyrationRadius,
+        {GlobalAtomIndex{0}},
+        "CV 'rg': expected at least 2 atoms, got 1"
     );
 }
 
@@ -308,16 +438,23 @@ TEST_F(TestBiasFactory, makeCVWithAWrongNumberOfAtoms)
 TEST_F(TestBiasFactory, makeCVs)
 {
     const std::vector<cv::CVSpec> specs{
-        _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+        _spec(
+            "bond",
+            CVType::Distance,
+            {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+        ),
         _spec(
             "bend",
             CVType::Angle,
-            {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}
+            {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}
         ),
         _spec(
             "torsion",
             CVType::Dihedral,
-            {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}}
+            {GlobalAtomIndex{0},
+             GlobalAtomIndex{1},
+             GlobalAtomIndex{2},
+             GlobalAtomIndex{3}}
         ),
     };
 
@@ -356,14 +493,22 @@ TEST_F(TestBiasFactory, makeCVsOfNothing)
 TEST_F(TestBiasFactory, makeCVsWithADuplicateLabel)
 {
     const std::vector<cv::CVSpec> specs{
-        _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
-        _spec("bond", CVType::Distance, {AtomIndex{2}, AtomIndex{3}}),
+        _spec(
+            "bond",
+            CVType::Distance,
+            {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+        ),
+        _spec(
+            "bond",
+            CVType::Distance,
+            {GlobalAtomIndex{2}, GlobalAtomIndex{3}}
+        ),
     };
 
     EXPECT_THROW_MSG(
         static_cast<void>(cv::makeCVs(specs, _simulationBox)),
         exc::UserInputException,
-        "CV label 'CVLabel(bond)' is defined more than once"
+        "CV label 'bond' is defined more than once"
     );
 }
 
@@ -373,19 +518,22 @@ TEST_F(TestBiasFactory, makeCVsWithADuplicateLabel)
 TEST_F(TestBiasFactory, makeCVsWithAnInvalidSpec)
 {
     const std::vector<cv::CVSpec> specs{
-        _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+        _spec(
+            "bond",
+            CVType::Distance,
+            {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+        ),
         _spec(
             "bend",
             CVType::Angle,
-            {AtomIndex{1}, AtomIndex{0}, AtomIndex{9}}
+            {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{9}}
         ),
     };
 
     EXPECT_THROW_MSG(
         static_cast<void>(cv::makeCVs(specs, _simulationBox)),
         exc::UserInputException,
-        "CV 'CVLabel(bend)': atom index AtomIndex(9) out of range - total "
-        "number of atoms: 4"
+        "CV 'bend': atom 10 does not exist - the system has 4 atoms"
     );
 }
 
@@ -395,7 +543,11 @@ TEST_F(TestBiasFactory, makeCVsWithAnInvalidSpec)
 TEST_F(TestBiasFactory, makeBiasOnADistance)
 {
     const std::vector<cv::CVSpec> specs{
-        _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+        _spec(
+            "bond",
+            CVType::Distance,
+            {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+        ),
     };
     const auto registry = cv::makeCVs(specs, _simulationBox);
 
@@ -411,13 +563,13 @@ TEST_F(TestBiasFactory, makeBiasOnADistance)
     ASSERT_NE(bias, nullptr);
     // the atoms are 1.5 Angstrom apart: E = 0.5 * 4 * 0.25
     EXPECT_NEAR(
-        bias->apply(_simulationBox).numerical_value_in(kcal_per_mol),
+        bias->evaluate(_simulationBox).numerical_value_in(kcal_per_mol),
         0.5,
         1e-12
     );
     // the bias acts on the atoms of the box
-    EXPECT_NEAR(_force(_simulationBox.getAtoms()[0].get(), 0), 2.0, 1e-12);
-    EXPECT_NEAR(_force(_simulationBox.getAtoms()[1].get(), 0), -2.0, 1e-12);
+    EXPECT_NEAR(_force(_simulationBox.get_atoms().data(), 0), 2.0, 1e-12);
+    EXPECT_NEAR(_force(&_simulationBox.get_atoms()[1], 0), -2.0, 1e-12);
 }
 
 /**
@@ -429,12 +581,15 @@ TEST_F(TestBiasFactory, makeBiasOnAnAngleAndOnADihedral)
         _spec(
             "bend",
             CVType::Angle,
-            {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}
+            {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}
         ),
         _spec(
             "torsion",
             CVType::Dihedral,
-            {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}}
+            {GlobalAtomIndex{0},
+             GlobalAtomIndex{1},
+             GlobalAtomIndex{2},
+             GlobalAtomIndex{3}}
         ),
     };
     const auto registry = cv::makeCVs(specs, _simulationBox);
@@ -461,22 +616,21 @@ TEST_F(TestBiasFactory, makeBiasOnAnAngleAndOnADihedral)
 
     // the angle at C2 (C1 and C3 as arms) is 90 + atan(1.4 / 0.5) - 90
     // degrees; the energy has to be the one of the CV value
-    const auto &angleCV =
-        *std::get<cv::CVPtr<Angle>>(registry.at(CVLabel("bend")));
+    auto &angleCV = *std::get<cv::CVPtr<Angle>>(registry.at(CVLabel("bend")));
     const auto angleValue =
         angleCV.calculate(_simulationBox).numerical_value_in(rad);
     EXPECT_NEAR(
-        angleBias->apply(_simulationBox).numerical_value_in(kcal_per_mol),
+        angleBias->evaluate(_simulationBox).numerical_value_in(kcal_per_mol),
         0.5 * 2.0 * (angleValue - M_PI / 2.0) * (angleValue - M_PI / 2.0),
         1e-12
     );
 
-    const auto &dihedralCV =
+    auto &dihedralCV =
         *std::get<cv::CVPtr<Angle>>(registry.at(CVLabel("torsion")));
     const auto dihedralValue =
         dihedralCV.calculate(_simulationBox).numerical_value_in(rad);
     EXPECT_NEAR(
-        dihedralBias->apply(_simulationBox).numerical_value_in(kcal_per_mol),
+        dihedralBias->evaluate(_simulationBox).numerical_value_in(kcal_per_mol),
         0.5 * 2.0 * dihedralValue * dihedralValue,
         1e-12
     );
@@ -488,7 +642,11 @@ TEST_F(TestBiasFactory, makeBiasOnAnAngleAndOnADihedral)
 TEST_F(TestBiasFactory, makeBiasOnAnUnknownCV)
 {
     const std::vector<cv::CVSpec> specs{
-        _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+        _spec(
+            "bond",
+            CVType::Distance,
+            {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+        ),
     };
     const auto registry = cv::makeCVs(specs, _simulationBox);
 
@@ -502,7 +660,7 @@ TEST_F(TestBiasFactory, makeBiasOnAnUnknownCV)
             registry
         )),
         exc::UserInputException,
-        "harmonic bias: unknown CV label 'CVLabel(missing)'"
+        "harmonic bias: unknown CV label 'missing'"
     );
     EXPECT_THROW_MSG(
         static_cast<void>(cv::makeBias(
@@ -514,7 +672,7 @@ TEST_F(TestBiasFactory, makeBiasOnAnUnknownCV)
             cv::CVRegistry{}
         )),
         exc::UserInputException,
-        "harmonic bias: unknown CV label 'CVLabel(missing)'"
+        "harmonic bias: unknown CV label 'missing'"
     );
 }
 
@@ -525,11 +683,15 @@ TEST_F(TestBiasFactory, makeBiasOnAnUnknownCV)
 TEST_F(TestBiasFactory, makeBiasOnACVOfAnotherValueType)
 {
     const std::vector<cv::CVSpec> specs{
-        _spec("bond", CVType::Distance, {AtomIndex{0}, AtomIndex{1}}),
+        _spec(
+            "bond",
+            CVType::Distance,
+            {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+        ),
         _spec(
             "bend",
             CVType::Angle,
-            {AtomIndex{1}, AtomIndex{0}, AtomIndex{2}}
+            {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}
         ),
     };
     const auto registry = cv::makeCVs(specs, _simulationBox);
@@ -546,7 +708,7 @@ TEST_F(TestBiasFactory, makeBiasOnACVOfAnotherValueType)
                 registry
             ));
         },
-        "harmonic bias on 'CVLabel(bend)': the CV has a different value type "
+        "harmonic bias on 'bend': the CV has a different value type "
         "than the bias"
     );
     expectInternalException(
@@ -561,7 +723,7 @@ TEST_F(TestBiasFactory, makeBiasOnACVOfAnotherValueType)
                 registry
             ));
         },
-        "harmonic bias on 'CVLabel(bond)': the CV has a different value type "
+        "harmonic bias on 'bond': the CV has a different value type "
         "than the bias"
     );
 }

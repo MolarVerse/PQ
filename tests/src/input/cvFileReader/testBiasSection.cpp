@@ -293,7 +293,9 @@ TEST_F(TestBiasSection, unknownCV)
                   "target=1 k=1\nend\n"
         ),
         exc::CVFileException,
-        "CV CVLabel(missing) not found in registry for bias in line 9"
+        "Line 9: the bias uses the CV 'missing', which is not defined in the "
+        "section "
+        "CVS"
     );
 }
 
@@ -305,24 +307,98 @@ TEST_F(TestBiasSection, labelsAreCaseSensitive)
     EXPECT_THROW_MSG(
         _readFresh(CVS + "bias\nharmonic cv=Bond target=1 k=1\nend\n"),
         exc::CVFileException,
-        "CV CVLabel(Bond) not found in registry for bias in line 7"
+        "Line 7: the bias uses the CV 'Bond', which is not defined in the "
+        "section "
+        "CVS"
     );
 }
 
 /**
- * @brief a negative force constant is not refused by the reader (the bias
- * would be a repulsion from the target)
+ * @brief a negative force constant, which would push the CV away from the
+ * target without a limit, is refused, zero is allowed
  */
-TEST_F(TestBiasSection, negativeNumbersAreAccepted)
+TEST_F(TestBiasSection, negativeForceConstant)
 {
-    _readFresh(CVS + "bias\nharmonic cv=bond target=-1 k=-2\nend\n");
+    EXPECT_THROW_MSG(
+        _readFresh(CVS + "bias\nharmonic cv=bond target=1 k=-2.5\nend\n"),
+        exc::CVFileException,
+        "Line 7: the force constant k of a harmonic bias must not be "
+        "negative, got -2.5"
+    );
+    EXPECT_NO_THROW(
+        _readFresh(CVS + "bias\nharmonic cv=bond target=1 k=0\nend\n")
+    );
+}
 
-    const auto &spec =
-        std::get<::cv::HarmonicSpec<Distance>>(_biasSpecManager.get_specs()[0]);
+/**
+ * @brief a CV has to be able to reach the target of its bias
+ */
+TEST_F(TestBiasSection, targetOutOfRange)
+{
+    const auto file = [](const std::string &label, const std::string &target)
+    {
+        return CVS + "bias\nharmonic cv=" + label + " target=" + target +
+               " k=1\nend\n";
+    };
 
-    EXPECT_DOUBLE_EQ(spec.target.numerical_value_in(angstrom), -1.0);
-    EXPECT_DOUBLE_EQ(
-        spec.k.numerical_value_in(kcal_per_mol / (angstrom * angstrom)),
-        -2.0
+    EXPECT_THROW_MSG(
+        _readFresh(file("bond", "-0.1")),
+        exc::CVFileException,
+        "Line 7: the target of a bias on a distance must not be negative, "
+        "got -0.1"
+    );
+
+    for (const auto *target : {"-1", "180.5"})
+    {
+        EXPECT_THROW_MSG(
+            _readFresh(file("bend", target)),
+            exc::CVFileException,
+            "Line 7: the target of a bias on an angle has to be between 0 and "
+            "180 degrees, got " +
+                std::string(target)
+        );
+    }
+
+    for (const auto *target : {"-180.5", "361"})
+    {
+        EXPECT_THROW_MSG(
+            _readFresh(file("torsion", target)),
+            exc::CVFileException,
+            "Line 7: the target of a bias on a dihedral has to be between "
+            "-180 and 360 degrees, got " +
+                std::string(target)
+        );
+    }
+}
+
+/**
+ * @brief the limits of the targets belong to the allowed range
+ */
+TEST_F(TestBiasSection, targetAtTheLimits)
+{
+    _readFresh(
+        CVS +
+        "bias\n"
+        "harmonic cv=bond target=0 k=1\n"
+        "harmonic cv=bend target=0 k=1\n"
+        "harmonic cv=bend target=180 k=1\n"
+        "harmonic cv=torsion target=-180 k=1\n"
+        "harmonic cv=torsion target=360 k=1\n"
+        "end\n"
+    );
+
+    EXPECT_EQ(_biasSpecManager.get_specs().size(), 5);
+}
+
+/**
+ * @brief the target is also checked if the biases precede the CVs
+ */
+TEST_F(TestBiasSection, targetOutOfRangeBeforeTheCVs)
+{
+    EXPECT_THROW_MSG(
+        _readFresh("bias\nharmonic cv=bend target=200 k=1\nend\n" + CVS),
+        exc::CVFileException,
+        "Line 2: the target of a bias on an angle has to be between 0 and 180 "
+        "degrees, got 200"
     );
 }
