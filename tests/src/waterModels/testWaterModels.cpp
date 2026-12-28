@@ -1221,6 +1221,25 @@ namespace
         return forces;
     }
 
+    std::vector<std::pair<Force3D, ShiftForce3D>> collectNonSmoothingForces(
+        molsys::SimulationBox &simulationBox
+    )
+    {
+        std::vector<std::pair<Force3D, ShiftForce3D>> forces;
+
+        for (const auto &molecule : simulationBox.getMolViewsOutsideZone(
+                 molsys::HybridZone::SMOOTHING
+             ))
+        {
+            for (const auto &atom : molecule.get_atoms())
+            {
+                forces.emplace_back(atom.get_force(), atom.get_shiftForce());
+            }
+        }
+
+        return forces;
+    }
+
     /**
      * @brief runs one inter water strategy over the hybrid water box and
      * returns the energies and the forces after the given stage
@@ -1292,6 +1311,10 @@ namespace
 
         if (stage >= 2)
         {
+            const auto nonSmoothingForces =
+                collectNonSmoothingForces(simulationBox);
+            const auto forcesBeforeSmoothing = collectForces(simulationBox);
+
             water.calculateHotspotSmoothingMMForces(
                 simulationBox,
                 physicalData,
@@ -1299,6 +1322,12 @@ namespace
                 cellList,
                 settings.potentialSettings
             );
+
+            EXPECT_EQ(
+                collectNonSmoothingForces(simulationBox),
+                nonSmoothingForces
+            );
+            EXPECT_NE(collectForces(simulationBox), forcesBeforeSmoothing);
         }
 
         return {
