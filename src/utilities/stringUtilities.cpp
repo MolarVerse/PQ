@@ -294,6 +294,73 @@ namespace utilities
     }
 
     /**
+     * @brief converts a string to a finite size_t
+     *
+     * @param str
+     *
+     * @throw invalid_argument if the string is not valid for conversion to
+     * size_t
+     * @throw out_of_range if number to be converted is negative or greater than
+     * the maximum value representable by size_t
+     */
+    size_t stringToFiniteSizeT(const std::string &str)
+    {
+        if (str.empty())
+        {
+            throw std::invalid_argument(
+                "Cannot convert empty string to size_t"
+            );
+        }
+
+        size_t startPos = 0;
+        if ((str[0] == '+' || str[0] == '-') && str.length() > 1)
+        {
+            startPos = 1;
+        }
+
+        for (size_t i = startPos; i < str.length(); ++i)
+        {
+            if (std::isdigit(static_cast<unsigned char>(str[i])) == 0)
+            {
+                throw std::invalid_argument(
+                    std::format("String \"{}\" is not a valid size_t", str)
+                );
+            }
+        }
+
+        constexpr auto maxValue     = std::numeric_limits<size_t>::max();
+        const auto     rangeMessage = std::format(
+            "The number has to be an integer between \"0\" and \"{}\" "
+                "(inclusive)",
+            maxValue
+        );
+
+        // std::stoull silently wraps negative numbers, so reject them first
+        // ("-0" is still a valid zero)
+        if (str[0] == '-' && str.find_first_not_of('0', 1) != std::string::npos)
+        {
+            throw std::out_of_range(rangeMessage);
+        }
+
+        unsigned long long value{};
+        try
+        {
+            value = std::stoull(str);
+        }
+        catch (const std::out_of_range &)
+        {
+            throw std::out_of_range(rangeMessage);
+        }
+
+        if (value > maxValue)   // only possible if size_t is narrower
+        {
+            throw std::out_of_range(rangeMessage);
+        }
+
+        return static_cast<size_t>(value);
+    }
+
+    /**
      * @brief converts a string to an uint_fast32_t
      *
      * @param str

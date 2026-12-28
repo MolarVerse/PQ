@@ -28,6 +28,7 @@
 #include <filesystem>
 #include <format>
 #include <fstream>
+#include <limits>
 #include <mstd/file.hpp>
 #include <stdexcept>
 #include <string>
@@ -278,6 +279,57 @@ TEST(TestStringUtilities, stringToUintFast32t)
         utilities::stringToUintFast32t(str),
         std::invalid_argument,
         std::format("Cannot convert empty string to unsigned integer", str)
+    );
+}
+
+/**
+ * @brief test stringToFiniteSizeT function
+ *
+ */
+TEST(TestStringUtilities, stringToFiniteSizeT)
+{
+    EXPECT_EQ(0, utilities::stringToFiniteSizeT("0"));
+    EXPECT_EQ(0, utilities::stringToFiniteSizeT("-0"));
+    EXPECT_EQ(43, utilities::stringToFiniteSizeT("+43"));
+    EXPECT_EQ(
+        std::numeric_limits<size_t>::max(),
+        utilities::stringToFiniteSizeT(
+            std::to_string(std::numeric_limits<size_t>::max())
+        )
+    );
+
+    const auto rangeMessage = std::format(
+        "The number has to be an integer between \"0\" and \"{}\" "
+        "(inclusive)",
+        std::numeric_limits<size_t>::max()
+    );
+
+    EXPECT_THROW_MSG(
+        utilities::stringToFiniteSizeT("-1"),
+        std::out_of_range,
+        rangeMessage
+    );
+
+    // one above the maximum of size_t
+    EXPECT_THROW_MSG(
+        utilities::stringToFiniteSizeT("18446744073709551616"),
+        std::out_of_range,
+        rangeMessage
+    );
+
+    for (const std::string str : {"text", "3.14159", "1e3", "+", "-"})
+    {
+        EXPECT_THROW_MSG(
+            utilities::stringToFiniteSizeT(str),
+            std::invalid_argument,
+            std::format("String \"{}\" is not a valid size_t", str)
+        );
+    }
+
+    EXPECT_THROW_MSG(
+        utilities::stringToFiniteSizeT(""),
+        std::invalid_argument,
+        "Cannot convert empty string to size_t"
     );
 }
 

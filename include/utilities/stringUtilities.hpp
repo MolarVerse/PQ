@@ -35,29 +35,46 @@
  */
 namespace utilities
 {
+    [[nodiscard]]
     std::string removeComments(std::string &, const std::string_view &);
 
+    [[nodiscard]]
     std::vector<std::string> getLineCommands(const std::string &, size_t);
 
+    [[nodiscard]]
     std::vector<std::string> splitString(const std::string &);
 
+    [[nodiscard]]
     std::string toLowerCopy(std::string);
+    [[nodiscard]]
     std::string toLowerCopy(std::string_view);
+    [[nodiscard]]
     std::string toLowerAndReplaceDashesCopy(std::string);
+    [[nodiscard]]
     std::string toLowerAndReplaceDashesCopy(std::string_view);
+    [[nodiscard]]
     std::string firstLetterToUpperCaseCopy(std::string);
+    [[nodiscard]]
     std::string shellQuote(std::string_view);
 
     void addSpaces(std::string &, const std::string &, size_t);
 
+    [[nodiscard]]
+    size_t stringToFiniteSizeT(const std::string &);
+    [[nodiscard]]
     std::uint_fast32_t stringToUintFast32t(const std::string &);
-    std::uint64_t      stringToULL(const std::string &str);
-    int                stringToInt(const std::string &);
-    double             stringToFiniteDouble(const std::string &);
+    [[nodiscard]]
+    std::uint64_t stringToULL(const std::string &str);
+    [[nodiscard]]
+    int stringToInt(const std::string &);
+    [[nodiscard]]
+    double stringToFiniteDouble(const std::string &);
 
+    [[nodiscard]]
     bool keywordToBool(const std::vector<std::string> &);
 
     template <typename K, typename V>
+    [[nodiscard]]
     std::string toString(const std::unordered_map<K, V> &unordered_map);
 
 }   // namespace utilities
