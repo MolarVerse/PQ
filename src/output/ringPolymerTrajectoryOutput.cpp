@@ -86,9 +86,9 @@ namespace out
 
         for (size_t i = 0; i < nBeads; ++i)
         {
-            for (const auto &molecule : beads[i].get_molecules())
+            for (const auto &molecule : beads[i].getMolViews())
             {
-                const auto nAtoms = molecule.getNumberOfAtoms();
+                const auto nAtoms = molecule.get_molInfo()->get_numberOfAtoms();
                 for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
                     const auto atomName = molecule.getAtomName(j);
@@ -141,9 +141,9 @@ namespace out
 
         for (size_t i = 0; i < nBeads; ++i)
         {
-            for (const auto &molecule : beads[i].get_molecules())
+            for (const auto &molecule : beads[i].getMolViews())
             {
-                const auto nAtoms = molecule.getNumberOfAtoms();
+                const auto nAtoms = molecule.get_molInfo()->get_numberOfAtoms();
 
                 for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
@@ -202,9 +202,9 @@ namespace out
 
         for (size_t i = 0; i < beads.size(); ++i)
         {
-            for (const auto &molecule : beads[i].get_molecules())
+            for (const auto &molecule : beads[i].getMolViews())
             {
-                const auto nAtoms = molecule.getNumberOfAtoms();
+                const auto nAtoms = molecule.get_molInfo()->get_numberOfAtoms();
 
                 for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
@@ -256,15 +256,14 @@ namespace out
 
         for (size_t i = 0; i < beads.size(); ++i)
         {
-            for (const auto &molecule : beads[i].get_molecules())
+            for (const auto &molecule : beads[i].getMolViews())
             {
                 for (const auto &atom : molecule.get_atoms())
                 {
                     const auto charge =
-                        atom->get_qmCharge().value_or(atom->get_partialCharge()
-                        );
+                        atom.get_qmCharge().value_or(atom.get_partialCharge());
 
-                    buffer << std::format("{:>5}{}\t", atom->get_name(), i + 1);
+                    buffer << std::format("{:>5}{}\t", atom.get_name(), i + 1);
                     buffer << std::format(
                         "{:15.8f}\n",
                         charge.numerical_value_in(elementary_charge)

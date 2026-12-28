@@ -57,16 +57,17 @@ int main()
     simulationBox.setBox(orthoBox, false);
 
     // the first two atoms are at x = 4.0 and 4.7, the others are wrapped
-    auto molecule = benchSetup::makeMolecule({.nAtoms = 4, .origin = 3.0});
-    for (const auto &atom : molecule.get_atoms())
+    auto molecule =
+        benchSetup::makeMolecule({.nAtoms = 4, .origin = 3.0}, simulationBox);
+    for (auto &atom : molecule.get_atoms())
     {
-        auto position = atom->get_position();
+        auto position = atom.get_position();
         simulationBox.applyPBC(position);
-        atom->set_position(position);
+        atom.set_position(position);
     }
 
     const auto atomOf = [&molecule](size_t index)
-    { return molecule.get_atoms()[index].get(); };
+    { return &molecule.get_atoms()[index]; };
 
     const cv::DistanceCV distance(
         CVLabel("distance"),

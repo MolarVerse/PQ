@@ -99,7 +99,7 @@ namespace molsys
         atomicScalarForces.reserve(_atoms.size());
 
         for (const auto &atom : _atoms)
-            atomicScalarForces.push_back(norm(atom->get_force()));
+            atomicScalarForces.push_back(norm(atom.get_force()));
 
         return atomicScalarForces;
     }
@@ -115,7 +115,7 @@ namespace molsys
         atomicScalarForces.reserve(_atoms.size());
 
         for (const auto &atom : _atoms)
-            atomicScalarForces.push_back(norm(atom->get_forceOld()));
+            atomicScalarForces.push_back(norm(atom.get_forceOld()));
 
         return atomicScalarForces;
     }
@@ -131,7 +131,7 @@ namespace molsys
         positions.reserve(_atoms.size());
 
         for (const auto &atom : _atoms)
-            positions.push_back(atom->get_position());
+            positions.push_back(atom.get_position());
 
         return positions;
     }
@@ -147,7 +147,7 @@ namespace molsys
         velocities.reserve(_atoms.size());
 
         for (const auto &atom : _atoms)
-            velocities.push_back(atom->get_velocity());
+            velocities.push_back(atom.get_velocity());
 
         return velocities;
     }
@@ -162,7 +162,7 @@ namespace molsys
         std::vector<Force3D> forces;
         forces.reserve(_atoms.size());
 
-        for (const auto &atom : _atoms) forces.push_back(atom->get_force());
+        for (const auto &atom : _atoms) forces.push_back(atom.get_force());
 
         return forces;
     }
@@ -178,7 +178,7 @@ namespace molsys
         atomicNumbers.reserve(_atoms.size());
 
         for (const auto &atom : _atoms)
-            atomicNumbers.push_back(atom->get_atomicNumber());
+            atomicNumbers.push_back(atom.get_atomicNumber());
 
         return atomicNumbers;
     }

@@ -69,15 +69,15 @@ namespace waterModel
         const auto kOHBond      = getForceConstantOHBond();
         const auto kHOHAngle    = getForceConstantHOHAngle();
 
-        for (auto& water : simulationBox.getWaterTypeMolecules())
+        for (auto water : simulationBox.getWaterTypeMolViews())
         {
             auto& oxygen    = water.get_atoms(MolecularAtomIndex{0});
             auto& hydrogen1 = water.get_atoms(MolecularAtomIndex{1});
             auto& hydrogen2 = water.get_atoms(MolecularAtomIndex{2});
 
-            const auto posO  = oxygen->get_position();
-            const auto posH1 = hydrogen1->get_position();
-            const auto posH2 = hydrogen2->get_position();
+            const auto posO  = oxygen.get_position();
+            const auto posH1 = hydrogen1.get_position();
+            const auto posH2 = hydrogen2.get_position();
 
             auto dOH1 = posO - posH1;
 
@@ -95,8 +95,8 @@ namespace waterModel
             );
 
             const auto forceOH1 = forceMagnitudeOH1 * dOH1 / distOH1;
-            oxygen->add_force(forceOH1);
-            hydrogen1->add_force(-forceOH1);
+            oxygen.add_force(forceOH1);
+            hydrogen1.add_force(-forceOH1);
 
             auto dOH2 = (posO - posH2);
 
@@ -114,19 +114,17 @@ namespace waterModel
             );
 
             const auto forceOH2 = forceMagnitudeOH2 * dOH2 / distOH2;
-            oxygen->add_force(forceOH2);
-            hydrogen2->add_force(-forceOH2);
+            oxygen.add_force(forceOH2);
+            hydrogen2.add_force(-forceOH2);
 
             using enum molsys::HybridZone;
             using enum SmoothingMethod;
 
-            auto       smF       = 0.0;
+            Quantity   smF       = 0.0;
             const auto smoothing = _getHybridSettings().get_smoothing();
 
-            if (smoothing == HOTSPOT && water.get_hybridZone() == SMOOTHING)
-                smF = water.getSmoothingFactor().numerical_value_in(
-                    mp_units::one
-                );
+            if (smoothing == HOTSPOT && water.get_molInfo()->get_hybridZone() == SMOOTHING)
+                smF = water.get_molInfo()->getSmoothingFactor();
 
             physicalData.addVirial(tensorProduct(dOH1, forceOH1) * (1 - smF));
             physicalData.addVirial(tensorProduct(dOH2, forceOH2) * (1 - smF));
@@ -152,14 +150,14 @@ namespace waterModel
             auto forceAngle = forceMagnitudeAngle / (distOH1 * distOH1);
             auto forcexyz   = forceAngle * cross(dOH1, normalPosition);
 
-            oxygen->add_force(-forcexyz);
-            hydrogen1->add_force(forcexyz);
+            oxygen.add_force(-forcexyz);
+            hydrogen1.add_force(forcexyz);
 
             forceAngle = forceMagnitudeAngle / (distOH2 * distOH2);
             forcexyz   = forceAngle * cross(normalPosition, dOH2);
 
-            oxygen->add_force(-forcexyz);
-            hydrogen2->add_force(forcexyz);
+            oxygen.add_force(-forcexyz);
+            hydrogen2.add_force(forcexyz);
         }
     }
 

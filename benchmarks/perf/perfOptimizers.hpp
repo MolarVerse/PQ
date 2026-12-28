@@ -27,7 +27,6 @@
 // forces that depend on the atom index, so the update steps move every atom.
 
 #include <cstddef>
-#include <memory>
 
 #include "atom.hpp"
 #include "orthorhombicBox.hpp"
@@ -47,6 +46,7 @@ namespace benchOptimizers
         molsys::OrthorhombicBox orthoBox{{length, length, length}};
         box.setBox(orthoBox, false);
 
+        std::vector<molsys::Atom> atomsVec;
         for (std::size_t i = 0; i < atoms; ++i)
         {
             const auto column = i % perSide;
@@ -54,8 +54,8 @@ namespace benchOptimizers
             const auto layer  = i / (perSide * perSide);
             const auto phase  = static_cast<double>(i % 11) * 0.1;
 
-            auto atom = std::make_shared<molsys::Atom>();
-            atom->set_position(
+            molsys::Atom atom;
+            atom.set_position(
                 linalg::Vec3D{
                     SPACING * static_cast<double>(column),
                     SPACING * static_cast<double>(row),
@@ -63,12 +63,15 @@ namespace benchOptimizers
                 } *
                 angstrom
             );
-            atom->set_force(
+            atom.set_force(
                 linalg::Vec3D{0.5 + phase, -0.25 * phase, 0.1 - phase} *
                 kcal_per_mol / angstrom
             );
-            box.add_atoms(atom);
+            atomsVec.push_back(atom);
         }
+
+        molsys::Molecule molecule{MolType{0}};
+        box.addMolecule({.molecule = molecule, .atoms = atomsVec});
 
         return box;
     }

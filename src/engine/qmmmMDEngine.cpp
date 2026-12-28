@@ -26,7 +26,6 @@
 #include <cstddef>
 #include <cstdlib>
 #include <format>
-#include <functional>
 #include <limits>
 #include <vector>
 
@@ -36,6 +35,7 @@
 #include "hybridSettings.hpp"
 #include "intraNonBondedMap.hpp"
 #include "mdEngine.hpp"
+#include "molView.hpp"
 #include "molecule.hpp"
 #include "randomNumberGenerator.hpp"
 #include "units/units.hpp"
@@ -63,25 +63,26 @@ namespace engine
          * the caller.
          */
         std::vector<double> getDistanceWeights(
-            const molsys::Molecule &smoothingMol,
-            const std::vector<std::reference_wrapper<molsys::Molecule>>
-                           &recipientMolecules,
-            const Distance &layerRadius
+            molsys::MolView                     smoothingMol,
+            const std::vector<molsys::MolView> &recipientMolecules,
+            const Distance                     &layerRadius
         )
         {
             const auto          weightingRadius = 2.0 * layerRadius;
             std::vector<double> weights;
             weights.reserve(recipientMolecules.size());
 
-            const auto      &smoothingCOM = smoothingMol.get_centerOfMass();
-            constexpr double x3Coeff      = 10.0;
-            constexpr double x4Coeff      = 15.0;
-            constexpr double x5Coeff      = 6.0;
+            const auto &smoothingCOM =
+                smoothingMol.get_molInfo()->get_centerOfMass();
+            constexpr double x3Coeff = 10.0;
+            constexpr double x4Coeff = 15.0;
+            constexpr double x5Coeff = 6.0;
 
             for (const auto &recipientMol : recipientMolecules)
             {
                 const auto delta =
-                    recipientMol.get().get_centerOfMass() - smoothingCOM;
+                    recipientMol.get_molInfo()->get_centerOfMass() -
+                    smoothingCOM;
 
                 const auto distance = linalg::norm(delta);
 
@@ -146,7 +147,7 @@ namespace engine
         );
         get_physicalData().set_numberOfSmoothingMol(
             static_cast<double>(std::ranges::distance(
-                get_simulationBox().getMoleculesInsideZone(
+                get_simulationBox().getMolViewsInsideZone(
                     molsys::HybridZone::SMOOTHING
                 )
             ))
@@ -205,9 +206,8 @@ namespace engine
 
         VirialPerMol virial     = VirialPerMol::zero();
         auto         numQMAtoms = 0.0;
-        auto        &atoms      = get_simulationBox().get_atoms();
         const auto   nSmMol     = static_cast<size_t>(distance(
-            get_simulationBox().getMoleculesInsideZone(
+            get_simulationBox().getMolViewsInsideZone(
                 molsys::HybridZone::SMOOTHING
             )
         ));
@@ -263,7 +263,7 @@ namespace engine
                           getSettings().manostatSettings
                       ) *
                       globalSmF;
-            _addScaledCurrentForcesToInnerAndReset(atoms, globalSmF);
+            _addScaledCurrentForcesToInnerAndReset(globalSmF);
 
             // STEP 3: Setup and run MM calculation, accumulate MM forces
             // and MM virial contribution
@@ -308,7 +308,7 @@ namespace engine
                           getSettings().manostatSettings
                       ) *
                       globalSmF;
-            _addScaledCurrentForcesToOuterAndReset(atoms, globalSmF);
+            _addScaledCurrentForcesToOuterAndReset(globalSmF);
 
             // bonded interactions directly add to physical data virial
             get_physicalData().set_virial(VirialPerMol::zero());
@@ -330,7 +330,7 @@ namespace engine
                           getSettings().manostatSettings
                       ) *
                       globalSmF;
-            _addScaledCurrentForcesToOuterAndReset(atoms, globalSmF);
+            _addScaledCurrentForcesToOuterAndReset(globalSmF);
 
             // STEP 4: Scale and accumulate hybrid energies and delete temp
             // files --> following configs cannot continue if the QM calc
@@ -365,7 +365,6 @@ namespace engine
     {
         using enum molsys::Periodicity;
 
-        auto        &atoms  = get_simulationBox().get_atoms();
         VirialPerMol virial = VirialPerMol::zero();
 
         // Set number of QM atoms in physical data for output purposes
@@ -395,7 +394,7 @@ namespace engine
             get_simulationBox(),
             getSettings().manostatSettings
         );
-        _addCurrentForcesToInnerAndReset(atoms);
+        _addCurrentForcesToInnerAndReset();
 
         // STEP 2: Setup and run inter-nonbonded calculation between
         // MM-MM , CORE-MM , LAYER+SMOOTHING-MM and scale forces of
@@ -435,7 +434,7 @@ namespace engine
             get_simulationBox(),
             getSettings().manostatSettings
         );
-        _addCurrentForcesToOuterAndReset(atoms);
+        _addCurrentForcesToOuterAndReset();
 
         // STEP 3: Calculate inter-nonbonded forces between SMOOTHING
         // molecules and scale forces of smoothing molecules with (1 - smF)
@@ -462,7 +461,7 @@ namespace engine
             get_simulationBox(),
             getSettings().manostatSettings
         );
-        _addCurrentForcesToOuterAndReset(atoms);
+        _addCurrentForcesToOuterAndReset();
 
         // STEP 4: Setup and run intra-nonbonded calculation and scale
         // forces of smoothing molecules with (1 - smF)
@@ -483,7 +482,7 @@ namespace engine
             get_simulationBox(),
             getSettings().manostatSettings
         );
-        _addCurrentForcesToOuterAndReset(atoms);
+        _addCurrentForcesToOuterAndReset();
 
         // STEP 5: Run intra-bonded calculation and scale forces of
         // smoothing molecules with (1 - smF)
@@ -505,7 +504,7 @@ namespace engine
             get_simulationBox(),
             getSettings().manostatSettings
         );
-        _addCurrentForcesToOuterAndReset(atoms);
+        _addCurrentForcesToOuterAndReset();
 
         get_physicalData().set_virial(virial);
     }
@@ -549,13 +548,16 @@ namespace engine
         auto        &moleculeTypes   = simBox.get_moleculeTypes();
         EnergyPerMol referenceEnergy = EnergyPerMol::zero();
 
-        for (const auto &mol : simBox.get_molecules())
+        for (const auto &mol : simBox.getMolViews())
         {
-            if (!mol.get_isActive())
+            if (!mol.get_molInfo()->get_isActive())
                 continue;
 
             const auto isMoltype = [&mol](const auto &moleculeType)
-            { return moleculeType.get_moltype() == mol.get_moltype(); };
+            {
+                return moleculeType.get_moltype() ==
+                       mol.get_molInfo()->get_moltype();
+            };
 
             const auto moleculeType =
                 std::ranges::find_if(moleculeTypes, isMoltype);
@@ -582,10 +584,10 @@ namespace engine
     void QMMMMDEngine::_moltypeCheck()
     {
         size_t count = 0;
-        for (const auto &mol : get_simulationBox().get_molecules())
+        for (const auto &mol : get_simulationBox().getMolViews())
         {
-            if (mol.get_moltype() == MolType{0} &&
-                mol.get_hybridZone() != molsys::HybridZone::CORE)
+            if (mol.get_molInfo()->get_moltype() == MolType{0} &&
+                mol.get_molInfo()->get_hybridZone() != molsys::HybridZone::CORE)
             {
                 throw exc::HybridMDEngineException(
                     std::format(
@@ -705,15 +707,14 @@ namespace engine
     void QMMMMDEngine::_distributeSmoothingMolQMForces()
     {
         const auto type = getSettings().hybridSettings.get_qmForceDist();
-        std::vector<std::reference_wrapper<molsys::Molecule>>
-            recipientMolecules;
+        std::vector<molsys::MolView> recipientMolecules;
 
-        for (auto &mol : get_simulationBox().getMoleculesInsideZone(
+        for (auto mol : get_simulationBox().getMolViewsInsideZone(
                  molsys::HybridZone::CORE
              ))
             recipientMolecules.emplace_back(mol);
 
-        for (auto &mol : get_simulationBox().getMoleculesInsideZone(
+        for (auto mol : get_simulationBox().getMolViewsInsideZone(
                  molsys::HybridZone::LAYER
              ))
             recipientMolecules.emplace_back(mol);
@@ -726,18 +727,19 @@ namespace engine
             );
         }
 
-        for (auto &smoothingMol : get_simulationBox().getMoleculesInsideZone(
+        for (auto smoothingMol : get_simulationBox().getMolViewsInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {
-            const auto smF =
-                smoothingMol.getSmoothingFactor().numerical_value_in(one);
+            const auto smF = smoothingMol.get_molInfo()
+                                 ->getSmoothingFactor()
+                                 .numerical_value_in(one);
 
             auto deficitForce = Force3D::zero();
             for (auto &atom : smoothingMol.get_atoms())
             {
-                deficitForce += atom->get_force() * (1 - smF);
-                atom->scaleForce(smF);
+                deficitForce += atom.get_force() * (1 - smF);
+                atom.scaleForce(smF);
             }
 
             auto weights = std::vector<double>(recipientMolecules.size(), 0.0);
@@ -779,13 +781,13 @@ namespace engine
             for (size_t i = 0; i < recipientMolecules.size(); ++i)
             {
                 const auto molShare     = deficitForce * weights[i];
-                auto      &recipientMol = recipientMolecules[i].get();
+                auto      &recipientMol = recipientMolecules[i];
                 const auto molMass      = recipientMol.getMolMass();
 
                 for (auto &atom : recipientMol.get_atoms())
                 {
-                    const auto massFraction = atom->get_mass() / molMass;
-                    atom->add_force(
+                    const auto massFraction = atom.get_mass() / molMass;
+                    atom.add_force(
                         molShare * massFraction.numerical_value_in(one)
                     );
                 }
@@ -805,8 +807,7 @@ namespace engine
      * caller performs normalization and handles zero-sum fallback logic.
      */
     std::vector<double> QMMMMDEngine::_getRandomWeights(
-        const std::vector<std::reference_wrapper<molsys::Molecule>>
-            &recipientMolecules
+        const std::vector<molsys::MolView> &recipientMolecules
     )
     {
         std::vector<double> randomWeights(recipientMolecules.size(), 0.0);

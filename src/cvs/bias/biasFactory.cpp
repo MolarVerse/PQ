@@ -57,9 +57,9 @@ namespace cv
      * @return An instance of AnyCV representing the created collective variable
      */
     std::optional<AnyCV> BiasFactory::_makeCV(
-        const CVSpec                &spec,
-        const molsys::SimulationBox &simulationBox,
-        std::vector<CVSpec>         &pendingSpecs
+        const CVSpec          &spec,
+        molsys::SimulationBox &simulationBox,
+        std::vector<CVSpec>   &pendingSpecs
     )
     {
         if (_canBePendingCV(spec))
@@ -147,8 +147,8 @@ namespace cv
      * instances
      */
     CVRegistry BiasFactory::makeCVs(
-        std::span<const CVSpec>      specs,
-        const molsys::SimulationBox &simulationBox
+        std::span<const CVSpec> specs,
+        molsys::SimulationBox  &simulationBox
     )
     {
         CVRegistry cvs;
@@ -345,8 +345,8 @@ namespace cv
      */
     template <IsSimpleCV CV>
     std::unique_ptr<CV> BiasFactory::_makeAtomicCVOf(
-        const CVSpec                &spec,
-        const molsys::SimulationBox &simulationBox
+        const CVSpec          &spec,
+        molsys::SimulationBox &simulationBox
     )
     {
         const auto &atomIndices = getAtomIndices(spec);
@@ -415,10 +415,10 @@ namespace cv
     std::vector<molsys::Atom *> BiasFactory::_resolveAtoms(
         const CVSpec                       &spec,
         const std::vector<GlobalAtomIndex> &atomIndices,
-        const molsys::SimulationBox        &simulationBox
+        molsys::SimulationBox              &simulationBox
     )
     {
-        const auto &atoms = simulationBox.get_atoms();
+        auto &atoms{simulationBox.get_atoms()};
 
         std::vector<molsys::Atom *> resolved;
         resolved.reserve(atomIndices.size());
@@ -438,7 +438,7 @@ namespace cv
                 );
             }
 
-            resolved.emplace_back(atoms[index.get()].get());
+            resolved.emplace_back(&atoms[index.get()]);
         }
 
         return resolved;

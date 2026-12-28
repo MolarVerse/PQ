@@ -90,14 +90,14 @@ int main()
                              const Charge&      charge,
                              AtomNumber         atomicNumber)
     {
-        auto atom = std::make_shared<molsys::Atom>();
-        atom->set_name(name);
-        atom->set_atomicNumber(atomicNumber);
-        atom->set_position(pos);
-        atom->set_atomType(AtomType{0});
-        atom->set_internalGlobalVDWType(VdwType{0});
-        atom->set_partialCharge(charge);
-        atom->set_force(Force3D::zero());
+        molsys::Atom atom;
+        atom.set_name(name);
+        atom.set_atomicNumber(atomicNumber);
+        atom.set_position(pos);
+        atom.set_atomType(AtomType{0});
+        atom.set_internalGlobalVDWType(VdwType{0});
+        atom.set_partialCharge(charge);
+        atom.set_force(Force3D::zero());
         return atom;
     };
 
@@ -113,27 +113,27 @@ int main()
                     1.0 + (spacing * static_cast<double>(iz))
                 };
 
-                molsys::Molecule molecule;
-                molecule.set_moltype(WATER_TYPE);
-                molecule.add_atoms(makeAtom(
+                molsys::Molecule          molecule{WATER_TYPE};
+                std::vector<molsys::Atom> atoms;
+                atoms.push_back(makeAtom(
                     "O",
                     oxygen * angstrom,
                     -0.82 * elementary_charge,
                     AtomNumber{8}
                 ));
-                molecule.add_atoms(makeAtom(
+                atoms.push_back(makeAtom(
                     "H",
                     (oxygen + linalg::Vec3D(0.9572, 0.0, 0.0)) * angstrom,
                     0.41 * elementary_charge,
                     HYDROGEN_ATOMIC_NUMBER
                 ));
-                molecule.add_atoms(makeAtom(
+                atoms.push_back(makeAtom(
                     "H",
                     (oxygen + linalg::Vec3D(-0.24, 0.927, 0.0)) * angstrom,
                     0.41 * elementary_charge,
                     HYDROGEN_ATOMIC_NUMBER
                 ));
-                simBox.add_molecules(molecule);
+                simBox.addMolecule({.molecule = molecule, .atoms = atoms});
             }
         }
     }

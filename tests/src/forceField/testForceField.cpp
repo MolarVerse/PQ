@@ -291,59 +291,59 @@ TEST_F(TestForceField, calculateBondedInteractions)
     );
     _setNonCoulombPairsMatrix(0, 1, nonCoulombPair);
 
-    auto molecule = molsys::Molecule();
+    molsys::Molecule molecule{MolType{0}};
 
     molecule.set_moltype(MolType{0});
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
-    auto atom3 = std::make_shared<molsys::Atom>();
-    auto atom4 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
+    molsys::Atom atom3;
+    molsys::Atom atom4;
 
-    atom1->set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    atom2->set_position(linalg::Vec3D{1.0, 1.0, 1.0} * angstrom);
-    atom3->set_position(linalg::Vec3D{1.0, 2.0, 3.0} * angstrom);
-    atom4->set_position(linalg::Vec3D{4.0, 2.0, 3.0} * angstrom);
+    atom1.set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom2.set_position(linalg::Vec3D{1.0, 1.0, 1.0} * angstrom);
+    atom3.set_position(linalg::Vec3D{1.0, 2.0, 3.0} * angstrom);
+    atom4.set_position(linalg::Vec3D{4.0, 2.0, 3.0} * angstrom);
 
-    atom1->set_force(Force3D::zero());
-    atom2->set_force(Force3D::zero());
-    atom3->set_force(Force3D::zero());
-    atom4->set_force(Force3D::zero());
+    atom1.set_force(Force3D::zero());
+    atom2.set_force(Force3D::zero());
+    atom3.set_force(Force3D::zero());
+    atom4.set_force(Force3D::zero());
 
-    atom1->set_internalGlobalVDWType(VdwType{0});
-    atom2->set_internalGlobalVDWType(VdwType{1});
-    atom3->set_internalGlobalVDWType(VdwType{0});
-    atom4->set_internalGlobalVDWType(VdwType{1});
+    atom1.set_internalGlobalVDWType(VdwType{0});
+    atom2.set_internalGlobalVDWType(VdwType{1});
+    atom3.set_internalGlobalVDWType(VdwType{0});
+    atom4.set_internalGlobalVDWType(VdwType{1});
 
-    atom1->set_atomType(AtomType{0});
-    atom2->set_atomType(AtomType{1});
-    atom3->set_atomType(AtomType{0});
-    atom4->set_atomType(AtomType{1});
+    atom1.set_atomType(AtomType{0});
+    atom2.set_atomType(AtomType{1});
+    atom3.set_atomType(AtomType{0});
+    atom4.set_atomType(AtomType{1});
 
-    atom1->set_partialCharge(1.0 * elementary_charge);
-    atom2->set_partialCharge(-0.5 * elementary_charge);
-    atom3->set_partialCharge(1.0 * elementary_charge);
-    atom4->set_partialCharge(-0.5 * elementary_charge);
+    atom1.set_partialCharge(1.0 * elementary_charge);
+    atom2.set_partialCharge(-0.5 * elementary_charge);
+    atom3.set_partialCharge(1.0 * elementary_charge);
+    atom4.set_partialCharge(-0.5 * elementary_charge);
 
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-    molecule.add_atoms(atom3);
-    molecule.add_atoms(atom4);
+    box.addMolecule(
+        {.molecule = molecule, .atoms = {atom1, atom2, atom3, atom4}}
+    );
+    auto molView = box.getMolView(MoleculeIndex{0});
 
     auto bondForceField = ff::BondForceField(
-        &molecule,
-        &molecule,
+        molView,
+        molView,
         MolecularAtomIndex{0},
         MolecularAtomIndex{1},
         BondId{0}
     );
     auto angleForceField = ff::AngleForceField(
-        {&molecule, &molecule, &molecule},
+        {molView, molView, molView},
         {MolecularAtomIndex{0}, MolecularAtomIndex{1}, MolecularAtomIndex{2}},
         AngleId{0}
     );
     auto dihedralForceField = ff::DihedralForceField(
-        {&molecule, &molecule, &molecule, &molecule},
+        {molView, molView, molView, molView},
         {MolecularAtomIndex{0},
          MolecularAtomIndex{1},
          MolecularAtomIndex{2},
@@ -351,7 +351,7 @@ TEST_F(TestForceField, calculateBondedInteractions)
         DihedralId{0}
     );
     auto improperDihedralForceField = ff::DihedralForceField(
-        {&molecule, &molecule, &molecule, &molecule},
+        {molView, molView, molView, molView},
         {MolecularAtomIndex{0},
          MolecularAtomIndex{1},
          MolecularAtomIndex{2},
@@ -441,31 +441,32 @@ TEST_F(TestForceField, correctLinker)
     );
     _setNonCoulombPairsMatrix(0, 1, nonCoulombPair);
 
-    auto molecule = molsys::Molecule();
+    molsys::Molecule molecule{MolType{0}};
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
 
-    atom1->set_force(Force3D::zero());
-    atom2->set_force(Force3D::zero());
-    atom1->set_internalGlobalVDWType(VdwType{0});
-    atom2->set_internalGlobalVDWType(VdwType{1});
-    atom1->set_atomType(AtomType{0});
-    atom2->set_atomType(AtomType{1});
-    atom1->set_partialCharge(1.0 * elementary_charge);
-    atom2->set_partialCharge(-0.5 * elementary_charge);
-
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
+    atom1.set_force(Force3D::zero());
+    atom2.set_force(Force3D::zero());
+    atom1.set_internalGlobalVDWType(VdwType{0});
+    atom2.set_internalGlobalVDWType(VdwType{1});
+    atom1.set_atomType(AtomType{0});
+    atom2.set_atomType(AtomType{1});
+    atom1.set_partialCharge(1.0 * elementary_charge);
+    atom2.set_partialCharge(-0.5 * elementary_charge);
 
     physicalData::PhysicalData physicalData;
+
+    molsys::SimulationBox box;
+    box.addMolecule({.molecule = molecule, .atoms = {atom1, atom2}});
+    auto molView = box.getMolView(MoleculeIndex{0});
 
     const auto force = ff::correctLinker<ff::BondForceField>(
         coulombPotential,
         *_nonCoulombPotential,
         physicalData,
-        &molecule,
-        &molecule,
+        molView,
+        molView,
         MolecularAtomIndex{0},
         MolecularAtomIndex{1},
         1.0 * angstrom,
@@ -498,8 +499,8 @@ TEST_F(TestForceField, correctLinker)
         coulombPotential,
         *_nonCoulombPotential,
         physicalData,
-        &molecule,
-        &molecule,
+        molView,
+        molView,
         MolecularAtomIndex{0},
         MolecularAtomIndex{1},
         1.0 * angstrom,

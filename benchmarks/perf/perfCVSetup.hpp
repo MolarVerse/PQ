@@ -46,7 +46,7 @@ namespace benchSetup
 {
     inline void makeBiasManager(
         std::unique_ptr<cv::BiasManager> &biasManager,
-        const molsys::SimulationBox      &simulationBox,
+        molsys::SimulationBox            &simulationBox,
         std::size_t                       nMolecules
     )
     {

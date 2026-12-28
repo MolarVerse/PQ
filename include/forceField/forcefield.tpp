@@ -24,6 +24,7 @@
 #define FORCE_FIELD__FORCEFIELD_TPP
 
 #include "forceField.hpp"
+#include "molecule.hpp"
 
 namespace ff
 {
@@ -52,8 +53,8 @@ namespace ff
         const pot::CoulombPotential &coulombPotential,
         pot::NonCoulombPotential    &nonCoulombPotential,
         physicalData::PhysicalData  &physicalData,
-        const molsys::Molecule      *molecule_i,
-        const molsys::Molecule      *molecule_j,
+        molsys::MolView              molecule_i,
+        molsys::MolView              molecule_j,
         MolecularAtomIndex           atomIndex1,
         MolecularAtomIndex           atomIndex2,
         const Distance              &distance,
@@ -61,8 +62,8 @@ namespace ff
         double                       scale14VDW
     )
     {
-        const auto charge1 = molecule_i->getPartialCharge(atomIndex1);
-        const auto charge2 = molecule_j->getPartialCharge(atomIndex2);
+        const auto charge1 = molecule_i.getPartialCharge(atomIndex1);
+        const auto charge2 = molecule_j.getPartialCharge(atomIndex2);
 
         const auto chargeProduct = charge1 * charge2;
 
@@ -80,12 +81,12 @@ namespace ff
         auto forceMagnitude = -coulombForce;
         physicalData.addCoulombEnergy(-coulombEnergy);
 
-        const auto molType1  = molecule_i->get_moltype();
-        const auto molType2  = molecule_j->get_moltype();
-        const auto atomType1 = molecule_i->getAtomType(atomIndex1);
-        const auto atomType2 = molecule_j->getAtomType(atomIndex2);
-        const auto vdwType1  = molecule_i->getInternalGlobalVDWType(atomIndex1);
-        const auto vdwType2  = molecule_j->getInternalGlobalVDWType(atomIndex2);
+        const auto &molType1  = molecule_i.get_molInfo()->get_moltype();
+        const auto &molType2  = molecule_j.get_molInfo()->get_moltype();
+        const auto  atomType1 = molecule_i.getAtomType(atomIndex1);
+        const auto  atomType2 = molecule_j.getAtomType(atomIndex2);
+        const auto  vdwType1  = molecule_i.getInternalGlobalVDWType(atomIndex1);
+        const auto  vdwType2  = molecule_j.getInternalGlobalVDWType(atomIndex2);
 
         const std::tuple indices{molType1, molType2, atomType1, atomType2};
 

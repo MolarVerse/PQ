@@ -46,17 +46,17 @@ namespace out
     {
         atoms.reserve(simulationBox.getNumberOfAtoms());
 
-        for (const auto &molecule : simulationBox.get_molecules())
+        for (const auto &molecule : simulationBox.getMolViews())
         {
             const auto &moleculeAtoms = molecule.get_atoms();
 
             for (std::size_t i = 0; i < moleculeAtoms.size(); ++i)
             {
-                const auto &atom = *moleculeAtoms[i];
+                const auto &atom = moleculeAtoms[i];
 
                 atoms.push_back({
                     .name            = atom.get_name(),
-                    .moltype         = molecule.get_moltype(),
+                    .moltype         = molecule.get_molInfo()->get_moltype(),
                     .indexInMolecule = i,
                     .position        = atom.get_position(),
                     .velocity        = atom.get_velocity(),

@@ -54,9 +54,9 @@ namespace integrator
             const Time            &timeStep
         ) = 0;
 
-        static void integrateVelocities(molsys::Atom *, const Time &timeStep);
+        static void integrateVelocities(molsys::Atom &, const Time &timeStep);
         static void integratePositions(
-            molsys::Atom *,
+            molsys::Atom &,
             const molsys::SimulationBox &,
             const Time &timeStep
         );

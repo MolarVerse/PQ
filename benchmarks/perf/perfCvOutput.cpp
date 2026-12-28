@@ -47,7 +47,7 @@ int main()
 {
     constexpr std::size_t nMolecules = 8;
 
-    const auto simulationBox = benchSetup::makePopulatedBox(
+    auto simulationBox = benchSetup::makePopulatedBox(
         {.nMolecules = nMolecules, .nAtomsPerMol = 4}
     );
     std::unique_ptr<cv::BiasManager> biasManager;

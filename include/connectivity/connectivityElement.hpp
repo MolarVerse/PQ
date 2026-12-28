@@ -26,12 +26,8 @@
 #include <mstd/utils.hpp>
 #include <vector>
 
+#include "molsys/molView.hpp"
 #include "strongTypes.hpp"
-
-namespace molsys
-{
-    class Molecule;
-}   // namespace molsys
 
 namespace connectivity
 {
@@ -45,16 +41,16 @@ namespace connectivity
     class ConnectivityElement
     {
        private:
-        std::vector<molsys::Molecule *> _molecules;
+        std::vector<molsys::MolView>    _molecules;
         std::vector<MolecularAtomIndex> _atomIndices;
 
        public:
         ConnectivityElement(
-            const std::vector<molsys::Molecule *> &,
+            const std::vector<molsys::MolView> &,
             const std::vector<MolecularAtomIndex> &
         );
 
-        CONST_GETTER(_molecules);
+        GETTER(_molecules);
         CONST_GETTER(_atomIndices);
     };
 

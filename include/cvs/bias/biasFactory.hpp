@@ -62,16 +62,16 @@ namespace cv
 
         [[nodiscard]]
         static CVRegistry makeCVs(
-            std::span<const CVSpec>      specs,
-            const molsys::SimulationBox &simulationBox
+            std::span<const CVSpec> specs,
+            molsys::SimulationBox  &simulationBox
         );
 
        private:
         [[nodiscard]]
         static std::optional<AnyCV> _makeCV(
-            const CVSpec                &spec,
-            const molsys::SimulationBox &simulationBox,
-            std::vector<CVSpec>         &pendingSpecs
+            const CVSpec          &spec,
+            molsys::SimulationBox &simulationBox,
+            std::vector<CVSpec>   &pendingSpecs
         );
 
         static void _addToRegistry(
@@ -100,14 +100,14 @@ namespace cv
         static std::vector<molsys::Atom *> _resolveAtoms(
             const CVSpec                       &spec,
             const std::vector<GlobalAtomIndex> &atomIndices,
-            const molsys::SimulationBox        &simulationBox
+            molsys::SimulationBox              &simulationBox
         );
 
         template <IsSimpleCV CV>
         [[nodiscard]]
         static std::unique_ptr<CV> _makeAtomicCVOf(
-            const CVSpec                &spec,
-            const molsys::SimulationBox &simulationBox
+            const CVSpec          &spec,
+            molsys::SimulationBox &simulationBox
         );
 
         [[nodiscard]]

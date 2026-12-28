@@ -91,21 +91,18 @@ inline void TestGuffDatReader::SetUp()
     moleculeType2.add_partialCharges(0.25 * elementary_charge);
     moleculeType2.add_atomTypes(AtomType{0});
 
-    auto molecule1 = molsys::Molecule();
+    molsys::Molecule molecule1{MolType{0}};
     molecule1.set_moltype(MolType{1});
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
 
-    atom1->set_externalAtomType(ExtAtomType{1});
-    atom2->set_externalAtomType(ExtAtomType{2});
-    atom1->set_partialCharge(0.5 * elementary_charge);
-    atom2->set_partialCharge(-0.25 * elementary_charge);
-    atom1->set_atomType(AtomType{0});
-    atom2->set_atomType(AtomType{1});
-
-    molecule1.add_atoms(atom1);
-    molecule1.add_atoms(atom2);
+    atom1.set_externalAtomType(ExtAtomType{1});
+    atom2.set_externalAtomType(ExtAtomType{2});
+    atom1.set_partialCharge(0.5 * elementary_charge);
+    atom2.set_partialCharge(-0.25 * elementary_charge);
+    atom1.set_atomType(AtomType{0});
+    atom2.set_atomType(AtomType{1});
 
     // NOTE: use dummy engine for testing
     //       this is implemented by base class Engine
@@ -114,7 +111,9 @@ inline void TestGuffDatReader::SetUp()
 
     _engine->get_simulationBox().add_moleculeTypes(moleculeType1);
     _engine->get_simulationBox().add_moleculeTypes(moleculeType2);
-    _engine->get_simulationBox().add_molecules(molecule1);
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule1, .atoms = {atom1, atom2}}
+    );
 
     _settings.potentialSettings.setCoulombRadiusCutoffByUser(12.5 * angstrom);
 

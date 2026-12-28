@@ -34,6 +34,7 @@
 #include "engine.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
+#include "molecule.hpp"
 #include "strongTypes.hpp"
 #include "testSetup.hpp"
 #include "throwWithMessage.hpp"
@@ -44,10 +45,12 @@ namespace
 {
     void addAtom(engine::Engine &engine, double xPosition)
     {
-        auto atom = std::make_shared<molsys::Atom>();
-        atom->set_position(linalg::Vec3D{xPosition, 0.0, 0.0} * angstrom);
+        molsys::Atom atom;
+        atom.set_position(linalg::Vec3D{xPosition, 0.0, 0.0} * angstrom);
 
-        engine.get_simulationBox().add_atoms(atom);
+        engine.get_simulationBox().addMolecule(
+            {.molecule = molsys::Molecule{MolType{0}}, .atoms = {atom}}
+        );
     }
 
     cv::CVSpecManager makeCVSpecs()

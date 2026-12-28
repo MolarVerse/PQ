@@ -7,7 +7,6 @@ set(molsys_source_files
     celllist.cpp
     cell.cpp
     atom.cpp
-    molsysUtils.cpp
 )
 
 if(BUILD_WITH_MPI)

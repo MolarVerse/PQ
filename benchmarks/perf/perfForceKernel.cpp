@@ -49,9 +49,10 @@
 
 int main()
 {
-    Settings settings;
+    Settings              settings;
+    molsys::SimulationBox simulationBox;
     settings.potentialSettings.setCoulombRadiusCutoffByUser(10.0 * angstrom);
-    auto molecule            = benchSetup::makeMolecule({.nAtoms = 2});
+    auto molecule = benchSetup::makeMolecule({.nAtoms = 2}, simulationBox);
     auto nonCoulombPotential = benchSetup::makeNonCoulomb();
     auto coulombPotential =
         pot::CoulombShiftedPotential(settings.potentialSettings);
@@ -64,9 +65,7 @@ int main()
         {{{.atomIndex = MolecularAtomIndex{1}, .isScaled14 = true}}}
     );
     auto intraNonBondedMap =
-        intraNonBonded::IntraNonBondedMap(&molecule, &intraNonBondedType);
-
-    auto simulationBox = molsys::SimulationBox();
+        intraNonBonded::IntraNonBondedMap(molecule, &intraNonBondedType);
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
