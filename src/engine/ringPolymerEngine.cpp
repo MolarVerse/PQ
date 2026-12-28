@@ -115,16 +115,17 @@ namespace engine
 #endif
             {
                 const out::Frame frame{simBox, *_get_thermostat()};
+                auto            &engineOutput = *_get_engineOutput();
 
                 // the centroid text files exist only for plain xyz output
                 if (outputSettings.get_trajFormat() == TrajectoryFormat::XYZ)
                 {
-                    get_engineOutput()->writeXyzFile(frame, effStep);
-                    get_engineOutput()->writeVelFile(frame, effStep);
-                    get_engineOutput()->writeForceFile(frame, effStep);
-                    get_engineOutput()->writeChargeFile(frame, effStep);
+                    engineOutput.writeXyzFile(frame, effStep);
+                    engineOutput.writeVelFile(frame, effStep);
+                    engineOutput.writeForceFile(frame, effStep);
+                    engineOutput.writeChargeFile(frame, effStep);
                 }
-                get_engineOutput()->writeRstFile(
+                engineOutput.writeRstFile(
                     frame,
                     effStep,
                     calculateTotalSimulationTime(
@@ -133,20 +134,20 @@ namespace engine
                     )
                 );
 
-                get_engineOutput()->writeRingPolymerRstFile(_ringPolymerBeads);
-                get_engineOutput()->writeRingPolymerXyzFile(
+                engineOutput.writeRingPolymerRstFile(_ringPolymerBeads);
+                engineOutput.writeRingPolymerXyzFile(
                     _ringPolymerBeads,
                     effStep
                 );
-                get_engineOutput()->writeRingPolymerVelFile(
+                engineOutput.writeRingPolymerVelFile(
                     _ringPolymerBeads,
                     effStep
                 );
-                get_engineOutput()->writeRingPolymerForceFile(
+                engineOutput.writeRingPolymerForceFile(
                     _ringPolymerBeads,
                     effStep
                 );
-                get_engineOutput()->writeRingPolymerChargeFile(
+                engineOutput.writeRingPolymerChargeFile(
                     _ringPolymerBeads,
                     effStep
                 );
@@ -189,24 +190,17 @@ namespace engine
             if (mpi::MPI::isRoot())
 #endif
             {
-                get_engineOutput()->writeEnergyFile(
-                    effStep,
-                    averagePhysData,
-                    _get_settings()
-                );
-                get_engineOutput()->writeInstantEnergyFile(
-                    effStep,
-                    physData,
-                    _get_settings()
-                );
-                get_engineOutput()->writeMomentumFile(effStep, averagePhysData);
-                get_engineOutput()->getInfoOutput().write(
-                    simTime,
-                    averagePhysData,
-                    _get_settings()
-                );
+                auto &engineOutput = *_get_engineOutput();
 
-                get_engineOutput()->writeRingPolymerEnergyFile(
+                engineOutput
+                    .writeEnergyFile(effStep, averagePhysData, _get_settings());
+                engineOutput
+                    .writeInstantEnergyFile(effStep, physData, _get_settings());
+                engineOutput.writeMomentumFile(effStep, averagePhysData);
+                engineOutput.getInfoOutput()
+                    .write(simTime, averagePhysData, _get_settings());
+
+                engineOutput.writeRingPolymerEnergyFile(
                     startingStepCount + getStep(),
                     averageRPMDData
                 );

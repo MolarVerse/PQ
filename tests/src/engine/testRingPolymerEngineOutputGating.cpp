@@ -96,6 +96,7 @@ class TestRingPolymerEngineOutputGating : public ::testing::Test
 {
    protected:
     std::unique_ptr<Settings>                      _settings;
+    std::unique_ptr<engine::EngineData>            _engineData;
     std::unique_ptr<engine::RingPolymerQMMDEngine> _engine;
 
     void SetUp() override;
@@ -116,12 +117,13 @@ void TestRingPolymerEngineOutputGating::SetUp()
     _settings->timings.set_startingTimeByUser(Time::zero());
     _settings->finalize();
 
-    engine::EngineData          engineData{*_settings};
+    _engineData = std::make_unique<engine::EngineData>(*_settings);
+
     engine::MDEngineData        mdEngineData{*_settings};
     engine::QMCapableEngineData qmCapableEngineData;
     _engine = std::make_unique<engine::RingPolymerQMMDEngine>(
         *_settings,
-        engineData,
+        *_engineData,
         mdEngineData,
         qmCapableEngineData
     );
@@ -136,19 +138,19 @@ void TestRingPolymerEngineOutputGating::TearDown()
 #ifdef WITH_MPI
     mpi::MPI::setRank(0);
 #endif
-    _engine->get_engineOutput()->getTrajOutput().close();
-    _engine->get_engineOutput()->getRstFileOutput().close();
-    _engine->get_engineOutput()->getRingPolymerRstFileOutput().close();
-    _engine->get_engineOutput()->getRingPolymerXyzOutput().close();
-    _engine->get_engineOutput()->getRingPolymerVelOutput().close();
-    _engine->get_engineOutput()->getRingPolymerForceOutput().close();
-    _engine->get_engineOutput()->getRingPolymerChargeOutput().close();
-    _engine->get_engineOutput()->getEnergyOutput().close();
-    _engine->get_engineOutput()->getInstantEnergyOutput().close();
-    _engine->get_engineOutput()->getMomentumOutput().close();
-    _engine->get_engineOutput()->getRingPolymerEnergyOutput().close();
-    _engine->get_engineOutput()->getTimingsOutput().close();
-    _engine->get_engineOutput()->getInfoOutput().close();
+    _engine->_get_engineOutput()->getTrajOutput().close();
+    _engine->_get_engineOutput()->getRstFileOutput().close();
+    _engine->_get_engineOutput()->getRingPolymerRstFileOutput().close();
+    _engine->_get_engineOutput()->getRingPolymerXyzOutput().close();
+    _engine->_get_engineOutput()->getRingPolymerVelOutput().close();
+    _engine->_get_engineOutput()->getRingPolymerForceOutput().close();
+    _engine->_get_engineOutput()->getRingPolymerChargeOutput().close();
+    _engine->_get_engineOutput()->getEnergyOutput().close();
+    _engine->_get_engineOutput()->getInstantEnergyOutput().close();
+    _engine->_get_engineOutput()->getMomentumOutput().close();
+    _engine->_get_engineOutput()->getRingPolymerEnergyOutput().close();
+    _engine->_get_engineOutput()->getTimingsOutput().close();
+    _engine->_get_engineOutput()->getInfoOutput().close();
 
     out::LogOutput::get().close();
 

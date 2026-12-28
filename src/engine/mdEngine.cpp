@@ -128,7 +128,8 @@ namespace engine
             deleteTmpFiles();
         }
 
-        get_engineOutput()->waitForFrames();
+        auto &engineOutput = *_get_engineOutput();
+        engineOutput.waitForFrames();
 
         timings::GlobalTimer::get().stopSimulationTimer();
 
@@ -139,9 +140,9 @@ namespace engine
         if (mpi::MPI::isRoot())
 #endif
         {
-            get_engineOutput()->writeReferencesFile();
+            engineOutput.writeReferencesFile();
 
-            get_engineOutput()->writeTimingsFile();
+            engineOutput.writeTimingsFile();
         }
 
         logOutput.writeEndedNormally(elapsedTime, true);
@@ -318,7 +319,8 @@ namespace engine
 
         if (0 == getStep() % outputFreq)
         {
-            get_engineOutput()->writeFrame(
+            auto &engineOutput = *_get_engineOutput();
+            engineOutput.writeFrame(
                 simBox,
                 *_thermostat,
                 effStep,
@@ -329,21 +331,21 @@ namespace engine
                 )
             );
 
-            get_engineOutput()->writeVirialFile(
+            engineOutput.writeVirialFile(
                 effStep,
                 physData
             );   // use physicalData instead of averagePhysicalData
 
-            get_engineOutput()->writeStressFile(
+            engineOutput.writeStressFile(
                 effStep,
                 physData
             );   // use physicalData instead of averagePhysicalData
 
-            get_engineOutput()->writeBoxFile(effStep, simBox.getBox());
+            engineOutput.writeBoxFile(effStep, simBox.getBox());
 
             if (isHybridJobType(jobType))
             {
-                get_engineOutput()->writeHybridCenterXyzFile(
+                engineOutput.writeHybridCenterXyzFile(
                     *_hybridConfigurator,
                     effStep
                 );
@@ -372,21 +374,19 @@ namespace engine
                 _get_settings()->timings.get_startingTime()
             );
 
-            get_engineOutput()
-                ->writeEnergyFile(effStep, averagePhysData, _get_settings());
-            get_engineOutput()
-                ->writeInstantEnergyFile(effStep, physData, _get_settings());
-            get_engineOutput()->getInfoOutput().write(
-                simTime,
-                averagePhysData,
-                _get_settings()
-            );
-            get_engineOutput()->writeMomentumFile(effStep, averagePhysData);
+            auto &engineOutput = *_get_engineOutput();
+
+            engineOutput
+                .writeEnergyFile(effStep, averagePhysData, _get_settings());
+            engineOutput
+                .writeInstantEnergyFile(effStep, physData, _get_settings());
+            engineOutput.getInfoOutput()
+                .write(simTime, averagePhysData, _get_settings());
+            engineOutput.writeMomentumFile(effStep, averagePhysData);
 
             if (_get_settings()->generalSettings.get_cvsActivated())
             {
-                get_engineOutput()
-                    ->writeCvFile(effStep, simTime, *_get_biasManager());
+                engineOutput.writeCvFile(effStep, simTime, *_get_biasManager());
             }
 
             averagePhysData = physicalData::PhysicalData();

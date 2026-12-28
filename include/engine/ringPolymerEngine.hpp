@@ -31,6 +31,7 @@
 #include "simulationBox.hpp"
 
 class OutputFileSettings;
+class TestRingPolymerEngineOutputGating;
 
 namespace engine
 {
@@ -87,6 +88,8 @@ namespace engine
             const Time               &timeStep,
             size_t                    startingStepCount
         );
+
+        friend class ::TestRingPolymerEngineOutputGating;
     };
 
     inline void RingPolymerEngine::addRingPolymerBead(

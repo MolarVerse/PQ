@@ -122,7 +122,8 @@ namespace engine
         const auto elapsedTime =
             timings::GlobalTimer::get().calculateElapsedTime();
 
-        get_engineOutput()->writeTimingsFile();
+        auto &engineOutput = *_get_engineOutput();
+        engineOutput.writeTimingsFile();
         auto &logOutput = out::LogOutput::get();
 
         if (_converged)
@@ -324,10 +325,11 @@ namespace engine
         {
             const out::Frame frame{simBox};
 
-            get_engineOutput()->writeXyzFile(frame, effStep);
-            get_engineOutput()->writeForceFile(frame, effStep);
-            get_engineOutput()->writeOptRstFile(simBox, effStep);
-            get_engineOutput()->writeOptFile(getStep(), *_optimizer);
+            auto &engineOutput = *_get_engineOutput();
+            engineOutput.writeXyzFile(frame, effStep);
+            engineOutput.writeForceFile(frame, effStep);
+            engineOutput.writeOptRstFile(simBox, effStep);
+            engineOutput.writeOptFile(getStep(), *_optimizer);
         }
 
         // NOTE:
@@ -350,13 +352,11 @@ namespace engine
 
             const auto effStepDouble = static_cast<double>(effStep);
 
-            get_engineOutput()
-                ->writeEnergyFile(effStep, averagePhysData, _get_settings());
-            get_engineOutput()->getInfoOutput().write(
-                effStepDouble,
-                averagePhysData,
-                _get_settings()
-            );
+            auto &engineOutput = *_get_engineOutput();
+            engineOutput
+                .writeEnergyFile(effStep, averagePhysData, _get_settings());
+            engineOutput.getInfoOutput()
+                .write(effStepDouble, averagePhysData, _get_settings());
 
             averagePhysData = physicalData::PhysicalData();
         }

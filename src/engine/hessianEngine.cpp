@@ -329,8 +329,9 @@ namespace engine
 
         timings::GlobalTimer::get().stopSimulationTimer();
 
-        get_engineOutput()->writeReferencesFile();
-        get_engineOutput()->writeTimingsFile();
+        auto &engineOutput = *_get_engineOutput();
+        engineOutput.writeReferencesFile();
+        engineOutput.writeTimingsFile();
 
         const auto elapsedTime =
             timings::GlobalTimer::get().calculateElapsedTime();
@@ -373,10 +374,12 @@ namespace engine
         {
             const out::Frame frame{*_get_simulationBox()};
 
-            get_engineOutput()->writeXyzFile(frame, effStep);
-            get_engineOutput()->writeForceFile(frame, effStep);
-            get_engineOutput()->writeOptRstFile(*_get_simulationBox(), effStep);
-            get_engineOutput()->writeOptFile(getStep(), *_optimizer);
+            auto &engineOutput = *_get_engineOutput();
+
+            engineOutput.writeXyzFile(frame, effStep);
+            engineOutput.writeForceFile(frame, effStep);
+            engineOutput.writeOptRstFile(*_get_simulationBox(), effStep);
+            engineOutput.writeOptFile(getStep(), *_optimizer);
         }
 
         timings::GlobalTimer::get().stopAndRestartSimulationTimer();
@@ -395,16 +398,12 @@ namespace engine
 
             const auto effStepDouble = static_cast<double>(effStep);
 
-            get_engineOutput()->writeEnergyFile(
-                effStep,
-                averagePhysicalData,
-                _get_settings()
-            );
-            get_engineOutput()->getInfoOutput().write(
-                effStepDouble,
-                averagePhysicalData,
-                _get_settings()
-            );
+            auto &engineOutput = *_get_engineOutput();
+
+            engineOutput
+                .writeEnergyFile(effStep, averagePhysicalData, _get_settings());
+            engineOutput.getInfoOutput()
+                .write(effStepDouble, averagePhysicalData, _get_settings());
 
             averagePhysicalData = physicalData::PhysicalData();
         }

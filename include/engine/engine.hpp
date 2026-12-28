@@ -152,9 +152,6 @@ namespace engine
 
         [[nodiscard]] size_t getStep() const;
 
-        // TODO: make this private as soon as rework is done
-        GETTER(_engineOutput);
-
        protected:
         void _setStep(size_t step);
 
@@ -170,6 +167,7 @@ namespace engine
         INTERNAL_GETTER(_settings);
         INTERNAL_GETTER(_cellList);
         INTERNAL_GETTER(_biasManager);
+        INTERNAL_GETTER(_engineOutput);
 
         friend class ::QMMMEnergiesTest;
     };
