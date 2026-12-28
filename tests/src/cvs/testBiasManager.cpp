@@ -22,7 +22,6 @@
 
 #include <gtest/gtest.h>
 
-#include <cmath>
 #include <utility>
 #include <variant>
 #include <vector>
@@ -30,7 +29,8 @@
 #include "cvs/bias/biasFactory.hpp"
 #include "cvs/bias/biasManager.hpp"
 #include "cvs/bias/biasSpec.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
+#include "cvs/cvInfo/cvSpec.hpp"
 #include "enums/cv.hpp"
 #include "strongTypes.hpp"
 #include "testCV.hpp"
@@ -56,16 +56,19 @@ void TestBiasManager::SetUp()
 std::unique_ptr<cv::BiasManager> TestBiasManager::_makeManager()
 {
     const std::vector<cv::CVSpec> cvSpecs = {
-        {.label       = CVLabel{"d2"},
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{1}, GlobalAtomIndex{2}}},
-        {.label       = CVLabel{"d1"},
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}},
-        {.label = CVLabel{"a1"},
-         .type  = CVType::Angle,
-         .atomIndices =
-             {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}},
+        {.label = CVLabel{"d2"},
+         .type  = CVType::Distance,
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{1}, GlobalAtomIndex{2}}}},
+        {.label = CVLabel{"d1"},
+         .type  = CVType::Distance,
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
+        {.label        = CVLabel{"a1"},
+         .type         = CVType::Angle,
+         .dependencies = cv::AtomicCVDependency{
+             {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}
+         }},
     };
     const std::vector<cv::BiasSpec> biasSpecs = {
         cv::HarmonicSpec<Distance>{
@@ -75,13 +78,13 @@ std::unique_ptr<cv::BiasManager> TestBiasManager::_makeManager()
         },
     };
 
-    auto cvRegistry = cv::makeCVs(cvSpecs, _simulationBox);
+    auto cvRegistry = cv::BiasFactory::makeCVs(cvSpecs, _simulationBox);
     auto manager =
         std::make_unique<cv::BiasManager>(std::move(cvRegistry), cvSpecs);
     for (const auto &biasSpec : biasSpecs)
     {
         manager->addBiasEntry(
-            cv::makeBias(biasSpec, manager->get_cvRegistry())
+            cv::BiasFactory::makeBias(biasSpec, manager->get_cvRegistry())
         );
     }
     return manager;
@@ -206,16 +209,17 @@ TEST_F(TestBiasManager, virialUsesTheMinimumImage)
     auto *atom2 = _addAtom({9.5, 0.0, 0.0});
 
     const std::vector<cv::CVSpec> cvSpecs = {
-        {.label       = CVLabel{"wrapped"},
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{3}, GlobalAtomIndex{4}}},
+        {.label = CVLabel{"wrapped"},
+         .type  = CVType::Distance,
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{3}, GlobalAtomIndex{4}}}},
     };
     auto manager = std::make_unique<cv::BiasManager>(
-        cv::makeCVs(cvSpecs, _simulationBox),
+        cv::BiasFactory::makeCVs(cvSpecs, _simulationBox),
         cvSpecs
     );
     manager->addBiasEntry(
-        cv::makeBias(
+        cv::BiasFactory::makeBias(
             cv::HarmonicSpec<Distance>{
                 .cv     = CVLabel{"wrapped"},
                 .target = 2.0 * angstrom,
@@ -248,7 +252,7 @@ TEST_F(TestBiasManager, twoBiasesOnTheSameCV)
 {
     auto manager = _makeManager();
     manager->addBiasEntry(
-        cv::makeBias(
+        cv::BiasFactory::makeBias(
             cv::HarmonicSpec<Distance>{
                 .cv     = CVLabel{"d1"},
                 .target = 4.0 * angstrom,

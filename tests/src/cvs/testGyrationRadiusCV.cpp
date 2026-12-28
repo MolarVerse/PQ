@@ -31,8 +31,8 @@
 
 #include "atom.hpp"
 #include "cvForceCheck.hpp"
-#include "cvs/cv/cvSettings.hpp"
 #include "cvs/cv/gyrationRadiusCV.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
 #include "strongTypes.hpp"
 #include "testCV.hpp"
 #include "units/unit_types.hpp"
@@ -87,11 +87,7 @@ cv::GyrationRadiusCV TestGyrationRadiusCV::_makeCV(
     bool                               massWeighted
 )
 {
-    return cv::GyrationRadiusCV(
-        atoms,
-        CVLabel("rg"),
-        cv::GyrationRadiusSettings{.massWeighted = massWeighted}
-    );
+    return {CVLabel("rg"), cv::MassWeightedSettings{massWeighted}, atoms};
 }
 
 void TestGyrationRadiusCV::_translate(molsys::Atom *atom, double direction)
@@ -118,7 +114,9 @@ std::vector<Position> TestGyrationRadiusCV::_forces(
 {
     _resetForces(atoms);
     gyrationCV.clearCache();
-    gyrationCV.applyBiasForce(_simulationBox, cvtest::unitSlope<Pos>());
+    static_cast<void>(
+        gyrationCV.applyBiasForce(_simulationBox, cvtest::unitSlope<Pos>())
+    );
     gyrationCV.clearCache();
 
     std::vector<Position> forces;

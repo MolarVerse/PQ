@@ -45,6 +45,7 @@ namespace input
     class BeginEndSection
     {
        private:
+        using LineElements = std::vector<std::string>;
         std::string _fileName;
 
        public:
@@ -55,15 +56,15 @@ namespace input
         virtual std::string getTitle() const = 0;
 
         void process(
-            const std::vector<std::string> &lineElements,
-            size_t                         &lineNumber,
-            std::fstream                   &filePointer
-        );
+            const LineElements &lineElements,
+            size_t             &lineNumber,
+            std::fstream       &filePointer
+        ) const;
 
        protected:
         virtual void _processHeader(
-            const std::vector<std::string> &lineElements,
-            size_t                          lineNumber
+            const LineElements &lineElements,
+            size_t              lineNumber
         ) const;
 
         /**
@@ -75,8 +76,8 @@ namespace input
          * @throws exc::InternalException if the section is not header only
          */
         virtual void _processSection(
-            const std::vector<std::string> &lineElements,
-            size_t                          lineNumber
+            const LineElements &lineElements,
+            size_t              lineNumber
         ) const;
 
         [[nodiscard]]

@@ -20,28 +20,27 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__CV__CV_CACHE_TYPES_HPP
-#define CVS__CV__CV_CACHE_TYPES_HPP
+#ifndef CVS__CV_INFO__CV_RESTRICTIONS_HPP
+#define CVS__CV_INFO__CV_RESTRICTIONS_HPP
 
-#include <vector>
-
-#include "units/quantity.hpp"
-#include "units/unit_types.hpp"
+#include "enums/cv.hpp"
 
 namespace cv
 {
     /**
-     * @struct GyrationRadiusResult
-     *
-     * @brief Holds the result of the radius of gyration calculation, including
-     * the center result and the calculated radius.
+     * @brief Structure representing the allowed number of atoms for a given CV
+     * type
      */
-    struct GyrationRadiusResult
+    struct CVAtomsRestrictions
     {
-        std::vector<Pos3D>    displacements;
-        std::vector<Quantity> weights;
-        Distance              radius;
+        size_t   nAtoms                 = 0;
+        Equality nAtomsCondition        = Equality::EQ;
+        bool     duplicatedAtomsAllowed = false;
     };
+
+    [[nodiscard]]
+    CVAtomsRestrictions getCVAtomsRestrictions(CVType type);
+
 }   // namespace cv
 
-#endif   // CVS__CV__CV_CACHE_TYPES_HPP
+#endif   // CVS__CV_INFO__CV_RESTRICTIONS_HPP

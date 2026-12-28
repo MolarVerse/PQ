@@ -34,12 +34,12 @@ namespace cv
 {
 
     /**
-     * @brief calculate the dihedral angle phi, same convention as
-     * DihedralForceField
+     * @brief compute the cached value for the dihedral angle
      *
      * @param simulationBox
+     * @return Angle
      */
-    Angle DihedralCV::calculate(
+    DihedralResult DihedralCV::_computeCache(
         const molsys::SimulationBox &simulationBox
     ) const
     {
@@ -62,7 +62,27 @@ namespace cv
         auto phi = angle(crossPosition123, crossPosition432);
         phi      = dot(dPosition12, crossPosition432) > 0.0 ? -phi : phi;
 
-        return phi;
+        return DihedralResult{
+            .dPosition12      = dPosition12,
+            .dPosition23      = dPosition23,
+            .dPosition43      = dPosition43,
+            .crossPosition123 = crossPosition123,
+            .crossPosition432 = crossPosition432,
+            .phi              = phi
+        };
+    }
+
+    /**
+     * @brief calculate the dihedral angle phi, same convention as
+     * DihedralForceField
+     *
+     * @param simulationBox
+     */
+    Angle DihedralCV::calculate(
+        const molsys::SimulationBox &simulationBox
+    ) const
+    {
+        return _getCache(simulationBox).phi;
     }
 
     /**
@@ -80,26 +100,17 @@ namespace cv
      * @param dEdCV The derivative of the bias energy with respect to the
      * collective variable (dEBias/dPhi).
      */
-    void DihedralCV::applyBiasForce(
+    void DihedralCV::_addForces(
         const molsys::SimulationBox &simulationBox,
         const AngleForce            &dEdCV
     ) const
     {
-        const auto &position1 = get_atoms()[0]->get_position();
-        const auto &position2 = get_atoms()[1]->get_position();
-        const auto &position3 = get_atoms()[2]->get_position();
-        const auto &position4 = get_atoms()[3]->get_position();
-
-        auto dPosition12 = position1 - position2;
-        auto dPosition23 = position2 - position3;
-        auto dPosition43 = position4 - position3;
-
-        simulationBox.applyPBC(dPosition12);
-        simulationBox.applyPBC(dPosition23);
-        simulationBox.applyPBC(dPosition43);
-
-        const auto crossPosition123 = cross(dPosition12, dPosition23);
-        const auto crossPosition432 = cross(dPosition43, dPosition23);
+        const auto &cache            = _getCache(simulationBox);
+        const auto &dPosition12      = cache.dPosition12;
+        const auto &dPosition23      = cache.dPosition23;
+        const auto &dPosition43      = cache.dPosition43;
+        const auto &crossPosition123 = cache.crossPosition123;
+        const auto &crossPosition432 = cache.crossPosition432;
 
         const auto distance123Squared = normSquared(crossPosition123);
         const auto distance432Squared = normSquared(crossPosition432);

@@ -20,14 +20,23 @@
 <GPL_HEADER>
 ******************************************************************************/
 
+#include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
+#include <functional>
 #include <string>
+#include <tuple>
+#include <variant>
 #include <vector>
 
 #include "cvs/bias/biasSpec.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvRestrictions.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
+#include "cvs/cvInfo/cvSpec.hpp"
+#include "cvs/cvInfo/cvSpecManager.hpp"
+#include "cvs/cvInfo/cvValueInfo.hpp"
 #include "enums/cv.hpp"
+#include "exceptions.hpp"
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
@@ -126,9 +135,10 @@ TEST(TestCVSpecManager, addAndGet)
 
     manager.addCVSpec(
         cv::CVSpec{
-            .label       = CVLabel("bond"),
-            .type        = CVType::Distance,
-            .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{3}}
+            .label = CVLabel("bond"),
+            .type  = CVType::Distance,
+            .dependencies =
+                cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{3}}}
         }
     );
 
@@ -137,9 +147,10 @@ TEST(TestCVSpecManager, addAndGet)
     ASSERT_TRUE(spec.has_value());
     EXPECT_EQ(spec->label, CVLabel("bond"));
     EXPECT_EQ(spec->type, CVType::Distance);
-    ASSERT_EQ(spec->atomIndices.size(), 2);
-    EXPECT_EQ(spec->atomIndices[0], GlobalAtomIndex{0});
-    EXPECT_EQ(spec->atomIndices[1], GlobalAtomIndex{3});
+    const auto indices = cv::getAtomIndices(spec.value());
+    ASSERT_EQ(indices.size(), 2);
+    EXPECT_EQ(indices[0], GlobalAtomIndex{0});
+    EXPECT_EQ(indices[1], GlobalAtomIndex{3});
 }
 
 /**
@@ -151,30 +162,38 @@ TEST(TestCVSpecManager, severalSpecs)
     cv::CVSpecManager manager;
 
     manager.addCVSpec(
-        {.label       = CVLabel("a"),
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
+        {.label = CVLabel("a"),
+         .type  = CVType::Distance,
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
     );
     manager.addCVSpec(
         {.label = CVLabel("b"),
          .type  = CVType::Angle,
-         .atomIndices =
-             {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}}}
+         .dependencies =
+             cv::AtomicCVDependency{
+                 {GlobalAtomIndex{0}, GlobalAtomIndex{1}, GlobalAtomIndex{2}}
+             }}
     );
     manager.addCVSpec(
         {.label = CVLabel("A"),
          .type  = CVType::Dihedral,
-         .atomIndices =
-             {GlobalAtomIndex{0},
-              GlobalAtomIndex{1},
-              GlobalAtomIndex{2},
-              GlobalAtomIndex{3}}}
+         .dependencies =
+             cv::AtomicCVDependency{
+                 {GlobalAtomIndex{0},
+                  GlobalAtomIndex{1},
+                  GlobalAtomIndex{2},
+                  GlobalAtomIndex{3}}
+             }}
     );
 
     EXPECT_EQ(manager.getCVSpec(CVLabel("a"))->type, CVType::Distance);
     EXPECT_EQ(manager.getCVSpec(CVLabel("b"))->type, CVType::Angle);
     EXPECT_EQ(manager.getCVSpec(CVLabel("A"))->type, CVType::Dihedral);
-    EXPECT_EQ(manager.getCVSpec(CVLabel("A"))->atomIndices.size(), 4);
+    const auto depsA = std::get<cv::AtomicCVDependency>(
+        manager.getCVSpec(CVLabel("A"))->dependencies
+    );
+    EXPECT_EQ(depsA.atomIndices.size(), 4);
     EXPECT_FALSE(manager.getCVSpec(CVLabel("c")).has_value());
 }
 
@@ -186,22 +205,26 @@ TEST(TestCVSpecManager, addReplacesTheSpecOfTheSameLabel)
     cv::CVSpecManager manager;
 
     manager.addCVSpec(
-        {.label       = CVLabel("x"),
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
+        {.label = CVLabel("x"),
+         .type  = CVType::Distance,
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
     );
     manager.addCVSpec(
         {.label = CVLabel("x"),
          .type  = CVType::Angle,
-         .atomIndices =
-             {GlobalAtomIndex{4}, GlobalAtomIndex{5}, GlobalAtomIndex{6}}}
+         .dependencies =
+             cv::AtomicCVDependency{
+                 {GlobalAtomIndex{4}, GlobalAtomIndex{5}, GlobalAtomIndex{6}}
+             }}
     );
 
     const auto spec = manager.getCVSpec(CVLabel("x"));
 
     ASSERT_TRUE(spec.has_value());
     EXPECT_EQ(spec->type, CVType::Angle);
-    EXPECT_EQ(spec->atomIndices.size(), 3);
+    const auto indices = cv::getAtomIndices(spec.value());
+    EXPECT_EQ(indices.size(), 3);
 }
 
 /**
@@ -240,16 +263,21 @@ TEST(TestCVSpecManager, specsKeepTheirOrder)
     for (const auto &label : labels)
     {
         manager.addCVSpec(
-            {.label       = CVLabel{label},
-             .type        = CVType::Distance,
-             .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
+            {.label = CVLabel{label},
+             .type  = CVType::Distance,
+             .dependencies =
+                 cv::AtomicCVDependency{
+                     {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+                 }}
         );
     }
     manager.addCVSpec(
         {.label = CVLabel{"a"},
          .type  = CVType::Angle,
-         .atomIndices =
-             {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}}
+         .dependencies =
+             cv::AtomicCVDependency{
+                 {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}
+             }}
     );
 
     const auto &specs = manager.get_specs();
@@ -260,4 +288,89 @@ TEST(TestCVSpecManager, specsKeepTheirOrder)
     }
     EXPECT_EQ(specs[0].type, CVType::Distance);
     EXPECT_EQ(specs[1].type, CVType::Angle);
+}
+
+/**
+ * @brief a difference of CVs has no atoms of its own and no value info that
+ * does not depend on the CVs it is made of
+ */
+namespace
+{
+    /**
+     * @brief expects an InternalException whose message starts with the given
+     * text, the exception appends a request to report the issue
+     */
+    void expectInternalException(
+        const std::function<void()> &callable,
+        const std::string           &message
+    )
+    {
+        try
+        {
+            callable();
+            FAIL() << "Expected an InternalException, nothing was thrown";
+        }
+        catch (const exc::InternalException &exception)
+        {
+            EXPECT_THAT(
+                std::string{exception.what()},
+                ::testing::StartsWith(message)
+            );
+        }
+    }
+}   // namespace
+
+TEST(TestCVInfo, differenceCVHasNeitherAtomsRestrictionsNorValueInfo)
+{
+    expectInternalException(
+        [&]()
+        { std::ignore = cv::getCVAtomsRestrictions(CVType::DifferenceCV); },
+        "CVAtomsRestrictions not defined for DifferenceCV type"
+    );
+
+    EXPECT_FALSE(cv::CVValueInfo::create(CVType::DifferenceCV).has_value());
+    EXPECT_TRUE(cv::CVValueInfo::create(CVType::Distance).has_value());
+}
+
+/**
+ * @brief the atom indices are only available for specs with atomic
+ * dependencies
+ */
+TEST(TestCVInfo, getAtomIndices)
+{
+    const cv::CVSpec atomic{
+        .label = CVLabel("bond"),
+        .type  = CVType::Distance,
+        .dependencies =
+            cv::AtomicCVDependency({GlobalAtomIndex{0}, GlobalAtomIndex{3}})
+    };
+    EXPECT_EQ(cv::getAtomIndices(atomic).size(), 2);
+
+    const cv::CVSpec difference{
+        .label        = CVLabel("delta"),
+        .type         = CVType::DifferenceCV,
+        .dependencies = cv::CVofCVDependency({CVLabel("a"), CVLabel("b")})
+    };
+    expectInternalException(
+        [&]() { std::ignore = cv::getAtomIndices(difference); },
+        "CV 'delta': the dependencies do not hold atom indices"
+    );
+}
+
+/**
+ * @brief the mass weighting flag is only available for settings that hold it
+ */
+TEST(TestCVInfo, isMassWeighted)
+{
+    EXPECT_TRUE(
+        cv::isMassWeighted(cv::CVSettings{cv::MassWeightedSettings(true)})
+    );
+    EXPECT_FALSE(
+        cv::isMassWeighted(cv::CVSettings{cv::MassWeightedSettings(false)})
+    );
+    expectInternalException(
+        [&]()
+        { std::ignore = cv::isMassWeighted(cv::CVSettings{std::monostate{}}); },
+        "The settings do not have a massWeighted flag"
+    );
 }

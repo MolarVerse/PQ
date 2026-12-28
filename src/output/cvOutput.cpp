@@ -29,6 +29,7 @@
 #include <type_traits>
 #include <variant>
 
+#include "cvs/bias/bias.hpp"
 #include "cvs/bias/biasManager.hpp"
 #include "unitSettings.hpp"
 #include "units/units.hpp"
@@ -108,7 +109,7 @@ namespace out
                 out,
                 "# bias {}: {}\n",
                 index + 1,
-                biasEntries[index].bias->describe()
+                biasEntries[index].bias->getDescription()
             );
         }
 

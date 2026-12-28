@@ -28,10 +28,10 @@
 #include "atom.hpp"
 #include "cvForceCheck.hpp"
 #include "cvs/cv/angleCV.hpp"
-#include "cvs/cv/cvSettings.hpp"
 #include "cvs/cv/dihedralCV.hpp"
 #include "cvs/cv/distanceCV.hpp"
 #include "cvs/cv/gyrationRadiusCV.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
 #include "strongTypes.hpp"
 #include "testCV.hpp"
 #include "units/units.hpp"
@@ -67,9 +67,9 @@ TEST_F(TestCVForces, distance)
     _build({{2.1, 3.3, 4.2}, {3.4, 2.2, 5.9}});
 
     cv::DistanceCV distanceCV(
-        {_atoms[0], _atoms[1]},
         CVLabel("distance"),
-        std::monostate{}
+        std::monostate{},
+        {_atoms[0], _atoms[1]}
     );
 
     cvtest::expectForcesMatchFiniteDifferences(
@@ -84,9 +84,9 @@ TEST_F(TestCVForces, distanceAcrossThePeriodicBoundary)
     _build({{0.4, 3.3, 4.2}, {9.1, 2.2, 5.9}});
 
     cv::DistanceCV distanceCV(
-        {_atoms[0], _atoms[1]},
         CVLabel("distance"),
-        std::monostate{}
+        std::monostate{},
+        {_atoms[0], _atoms[1]}
     );
 
     cvtest::expectForcesMatchFiniteDifferences(
@@ -101,9 +101,9 @@ TEST_F(TestCVForces, angle)
     _build({{2.1, 3.3, 4.2}, {3.4, 2.2, 5.1}, {4.9, 3.0, 4.4}});
 
     cv::AngleCV angleCV(
-        {_atoms[0], _atoms[1], _atoms[2]},
         CVLabel("angle"),
-        std::monostate{}
+        std::monostate{},
+        {_atoms[0], _atoms[1], _atoms[2]}
     );
 
     cvtest::expectForcesMatchFiniteDifferences(angleCV, _simulationBox, _atoms);
@@ -115,9 +115,9 @@ TEST_F(TestCVForces, dihedral)
     );
 
     cv::DihedralCV dihedralCV(
-        {_atoms[0], _atoms[1], _atoms[2], _atoms[3]},
         CVLabel("dihedral"),
-        std::monostate{}
+        std::monostate{},
+        {_atoms[0], _atoms[1], _atoms[2], _atoms[3]}
     );
 
     cvtest::expectForcesMatchFiniteDifferences(
@@ -138,9 +138,9 @@ TEST_F(TestCVForces, gyrationRadiusMassWeighted)
     );
 
     cv::GyrationRadiusCV gyrationCV(
-        _atoms,
         CVLabel("rg"),
-        cv::GyrationRadiusSettings{.massWeighted = true}
+        cv::MassWeightedSettings{true},
+        _atoms
     );
 
     cvtest::expectForcesMatchFiniteDifferences(
@@ -161,9 +161,9 @@ TEST_F(TestCVForces, gyrationRadiusGeometrical)
     );
 
     cv::GyrationRadiusCV gyrationCV(
-        _atoms,
         CVLabel("rg"),
-        cv::GyrationRadiusSettings{.massWeighted = false}
+        cv::MassWeightedSettings{false},
+        _atoms
     );
 
     cvtest::expectForcesMatchFiniteDifferences(
@@ -179,9 +179,9 @@ TEST_F(TestCVForces, gyrationRadiusAcrossThePeriodicBoundary)
     );
 
     cv::GyrationRadiusCV gyrationCV(
-        _atoms,
         CVLabel("rg"),
-        cv::GyrationRadiusSettings{.massWeighted = true}
+        cv::MassWeightedSettings{true},
+        _atoms
     );
 
     cvtest::expectForcesMatchFiniteDifferences(

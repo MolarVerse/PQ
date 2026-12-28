@@ -32,11 +32,10 @@
 #include "cvs/bias/biasFactory.hpp"
 #include "cvs/bias/biasManager.hpp"
 #include "cvs/bias/biasSpec.hpp"
-#include "cvs/cv/cachedCollectiveVariable.hpp"
-#include "cvs/cv/cvCacheTypes.hpp"
-#include "cvs/cv/cvRegistry.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cv/atomicCV.hpp"
 #include "cvs/cv/gyrationRadiusCV.hpp"
+#include "cvs/cvInfo/cvAliases.hpp"
+#include "cvs/cvInfo/cvSpec.hpp"
 #include "enums/cv.hpp"
 #include "simulationBox.hpp"
 #include "strongTypes.hpp"
@@ -52,23 +51,16 @@ namespace
      * @brief the distance along x between two atoms with a cache that counts
      * how often it is recomputed
      */
-    class CountingCV
-        : public cv::CachedCollectiveVariable<Pos, cv::GyrationRadiusResult>
+    class CountingCV : public cv::AtomicCV<Pos, cv::GyrationRadiusResult>
     {
        public:
-        using cv::CachedCollectiveVariable<Pos, cv::GyrationRadiusResult>::
-            CachedCollectiveVariable;
+        using cv::AtomicCV<Pos, cv::GyrationRadiusResult>::AtomicCV;
 
         mutable int computeCount = 0;
 
         [[nodiscard]]
         Pos calculate(
             const molsys::SimulationBox &simulationBox
-        ) const override;
-
-        void applyBiasForce(
-            const molsys::SimulationBox &simulationBox,
-            const Force                 &dEdCV
         ) const override;
 
         [[nodiscard]]
@@ -81,6 +73,11 @@ namespace
         cv::GyrationRadiusResult _computeCache(
             const molsys::SimulationBox &simulationBox
         ) const override;
+
+        void _addForces(
+            const molsys::SimulationBox &simulationBox,
+            const Force                 &dEdCV
+        ) const override;
     };
 
     Pos CountingCV::calculate(const molsys::SimulationBox &simulationBox) const
@@ -88,7 +85,7 @@ namespace
         return _getCache(simulationBox).radius;
     }
 
-    void CountingCV::applyBiasForce(
+    void CountingCV::_addForces(
         const molsys::SimulationBox &simulationBox,
         const Force                 &dEdCV
     ) const
@@ -140,7 +137,7 @@ void TestCVCache::SetUp()
 
 CountingCV TestCVCache::_makeCV() const
 {
-    return CountingCV({_first, _second}, CVLabel("counting"), std::monostate{});
+    return CountingCV(CVLabel("counting"), std::monostate{}, {_first, _second});
 }
 
 TEST_F(TestCVCache, calculateTwiceComputesOnce)
@@ -195,7 +192,9 @@ TEST_F(TestCVCache, calculateAndApplyBiasForceShareTheCache)
     auto countingCV = _makeCV();
 
     static_cast<void>(countingCV.calculate(_simulationBox));
-    countingCV.applyBiasForce(_simulationBox, 1.0 * kcal_per_mol / angstrom);
+    static_cast<void>(
+        countingCV.applyBiasForce(_simulationBox, 1.0 * kcal_per_mol / angstrom)
+    );
 
     EXPECT_EQ(countingCV.computeCount, 1);
 }
@@ -221,9 +220,9 @@ void TestCVCacheInBiasManager::SetUp()
     TestCVCache::SetUp();
 
     auto counting = std::make_unique<CountingCV>(
-        std::vector<molsys::Atom *>{_first, _second},
         CVLabel("counting"),
-        std::monostate{}
+        std::monostate{},
+        std::vector<molsys::Atom *>{_first, _second}
     );
     _counting = counting.get();
 
@@ -234,14 +233,15 @@ void TestCVCacheInBiasManager::SetUp()
     );
 
     const std::vector<cv::CVSpec> cvSpecs = {
-        {.label       = CVLabel{"counting"},
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}}
+        {.label = CVLabel{"counting"},
+         .type  = CVType::Distance,
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
     };
 
     _manager = std::make_unique<cv::BiasManager>(std::move(registry), cvSpecs);
     _manager->addBiasEntry(
-        cv::makeBias(
+        cv::BiasFactory::makeBias(
             cv::HarmonicSpec<Distance>{
                 .cv     = CVLabel{"counting"},
                 .target = 2.0 * angstrom,

@@ -22,7 +22,7 @@
 
 #include "cvs/cv/gyrationRadiusCV.hpp"
 
-#include "cvs/cv/cvSettings.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
 #include "mathUtilities.hpp"
 #include "molsysUtils.hpp"
 #include "simulationBox.hpp"
@@ -41,7 +41,7 @@ namespace cv
         const molsys::SimulationBox &simulationBox
     ) const
     {
-        const auto settings = std::get<GyrationRadiusSettings>(_get_settings());
+        bool isMassWeighted = cv::isMassWeighted(_get_settings());
 
         GyrationRadiusResult result;
         Pos3D                center;
@@ -50,7 +50,7 @@ namespace cv
             const auto &refPoint = _getReferencePoint();
 
             molsys::CenterResult centerResult;
-            if (settings.massWeighted)
+            if (isMassWeighted)
             {
                 centerResult = calcCenterFullBlown<CenterType::CenterOfMass>(
                     get_atoms(),
@@ -108,7 +108,7 @@ namespace cv
      * @param dEdCV The derivative of the energy with respect to the collective
      * variable
      */
-    void GyrationRadiusCV::applyBiasForce(
+    void GyrationRadiusCV::_addForces(
         const molsys::SimulationBox &simulationBox,
         const Force                 &dEdCV
     ) const

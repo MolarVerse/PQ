@@ -26,6 +26,7 @@
 #include <string>
 
 #include "collectiveVariable.hpp"
+#include "cvs/cv/atomicCV.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
@@ -41,21 +42,16 @@ namespace cv
      *
      * @brief collective variable: minimum-image distance between two atoms
      */
-    class DistanceCV : public CollectiveVariable<Pos>
+    class DistanceCV : public AtomicCV<Pos, Pos3D>
     {
        public:
         static constexpr std::size_t nAtoms = 2;
 
-        using CollectiveVariable<Pos>::CollectiveVariable;
+        using AtomicCV<Pos, Pos3D>::AtomicCV;
 
         [[nodiscard]]
         Pos calculate(
             const molsys::SimulationBox &simulationBox
-        ) const override;
-
-        void applyBiasForce(
-            const molsys::SimulationBox &simulationBox,
-            const Force                 &dEdCV
         ) const override;
 
         [[nodiscard]]
@@ -65,7 +61,14 @@ namespace cv
 
        private:
         [[nodiscard]]
-        Pos3D _calculate(const molsys::SimulationBox &simulationBox) const;
+        Pos3D _computeCache(
+            const molsys::SimulationBox &simulationBox
+        ) const override;
+
+        void _addForces(
+            const molsys::SimulationBox &simulationBox,
+            const Force                 &dEdCV
+        ) const override;
     };
 
 }   // namespace cv
