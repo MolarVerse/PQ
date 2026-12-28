@@ -54,7 +54,10 @@ namespace cv
      *
      * @param spec The specification of the collective variable
      * @param simulationBox The simulation box containing the atoms
-     * @return An instance of AnyCV representing the created collective variable
+     * @param pendingSpecs The list to which the specification is added if the
+     * CV is made of other CVs and has to be created later
+     * @return An instance of AnyCV representing the created collective
+     * variable, or std::nullopt if the CV is pending
      */
     std::optional<AnyCV> BiasFactory::_makeCV(
         const CVSpec          &spec,

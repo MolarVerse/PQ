@@ -73,8 +73,6 @@ namespace input::cv
      * Constructor for CVFileReader.
      *
      * @param fileName The name of the file to be read.
-     * @param cvSpecManager The manager responsible for handling CV
-     * specifications.
      */
     CVFileReader::CVFileReader(const std::string &fileName)
         : BeginEndReader<ExceptionType::CVFileError>(fileName),
@@ -96,6 +94,8 @@ namespace input::cv
      * bias sections, and finalizes the bias specifications by transferring
      * them to the provided bias specification manager.
      *
+     * @param cvSpecManager The manager to be populated with CV
+     * specifications.
      * @param biasSpecManager The manager to be populated with bias
      * specifications.
      */

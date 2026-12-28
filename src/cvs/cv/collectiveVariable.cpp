@@ -29,8 +29,6 @@ namespace cv
     /**
      * @brief Construct a new Collective Variable:: Collective Variable object
      *
-     * @param atoms the vector of Atom pointers that this collective variable
-     * will observe
      * @param label the label identifying this collective variable
      * @param settings the settings of the collective variable type (empty for
      * types without settings)
