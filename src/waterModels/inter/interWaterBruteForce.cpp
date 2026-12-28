@@ -320,7 +320,11 @@ namespace waterModel
     }
 
     /**
-     * @brief Compute smoothing-zone interactions against MM molecules.
+     * @brief Add MM interaction forces only to smoothing-zone water atoms.
+     *
+     * @details Each smoothing water interacts with every other water using
+     * the one-way kernel. Smoothing-smoothing pairs are visited in both
+     * directions so each water receives its own force contribution.
      *
      * @param state Inter-water parameters.
      * @param simulationBox Simulation box containing molecules.
@@ -349,109 +353,41 @@ namespace waterModel
         const auto waterTypeValue =
             simulationBox.get_waterType().value_or(MolType{0});
 
-        for (auto water1 :
-             simulationBox.getMolViewsInsideZone(molsys::HybridZone::SMOOTHING))
+        const auto singleInteractionOneWay =
+            [&](auto &atomA, auto &atomB, const auto &nonCoulPairPtr)
         {
-            if (water1.get_molInfo()->get_moltype() != waterTypeValue)
-                continue;
-
-            for (auto water2 : simulationBox.getMolViewsOutsideZone(
-                     molsys::HybridZone::SMOOTHING
-                 ))
+            if (nonCoulPairPtr)
             {
-                if (water2.get_molInfo()->get_moltype() != waterTypeValue)
-                    continue;
-
-                auto &oxygen1   = water1.get_atoms(MolecularAtomIndex{0});
-                auto &oxygen2   = water2.get_atoms(MolecularAtomIndex{0});
-                auto &hydrogen1 = water1.get_atoms(MolecularAtomIndex{1});
-                auto &hydrogen2 = water1.get_atoms(MolecularAtomIndex{2});
-                auto &hydrogen3 = water2.get_atoms(MolecularAtomIndex{1});
-                auto &hydrogen4 = water2.get_atoms(MolecularAtomIndex{2});
-
-                const auto singleInteraction =
-                    [&](auto &atomA, auto &atomB, const auto &nonCoulPairPtr)
-                {
-                    if (nonCoulPairPtr)
-                    {
-                        calculateSingleInteraction<
-                            pot::MMChargeTag,
-                            pot::QMChargeTag>(
-                            atomA,
-                            atomB,
-                            coulombPotential,
-                            rCutSquared,
-                            box,
-                            *nonCoulPairPtr,
-                            totalCoulombEnergy,
-                            totalNonCoulombEnergy
-                        );
-                    }
-                };
-
-                // O-O interaction
-                singleInteraction(oxygen1, oxygen2, state.nonCoulombPairOO);
-
-                // O-H interactions
-                singleInteraction(oxygen1, hydrogen3, state.nonCoulombPairOH);
-                singleInteraction(oxygen1, hydrogen4, state.nonCoulombPairOH);
-                singleInteraction(hydrogen1, oxygen2, state.nonCoulombPairOH);
-                singleInteraction(hydrogen2, oxygen2, state.nonCoulombPairOH);
-
-                // H-H interactions
-                singleInteraction(hydrogen1, hydrogen3, state.nonCoulombPairHH);
-                singleInteraction(hydrogen1, hydrogen4, state.nonCoulombPairHH);
-                singleInteraction(hydrogen2, hydrogen3, state.nonCoulombPairHH);
-                singleInteraction(hydrogen2, hydrogen4, state.nonCoulombPairHH);
+                calculateSingleInteractionOneWay<
+                    pot::MMChargeTag,
+                    pot::QMChargeTag>(
+                    atomA,
+                    atomB,
+                    coulombPotential,
+                    rCutSquared,
+                    box,
+                    *nonCoulPairPtr,
+                    totalCoulombEnergy,
+                    totalNonCoulombEnergy
+                );
             }
-        }
+        };
 
-        size_t idxI = 0;
         for (auto water1 :
              simulationBox.getMolViewsInsideZone(molsys::HybridZone::SMOOTHING))
         {
             if (water1.get_molInfo()->get_moltype() != waterTypeValue)
             {
-                ++idxI;
                 continue;
             }
 
-            size_t idxJ = 0;
-            for (auto water2 : simulationBox.getMolViewsInsideZone(
-                     molsys::HybridZone::SMOOTHING
-                 ))
+            for (auto water2 : simulationBox.getMolViews())
             {
-                if (water2.get_molInfo()->get_moltype() != waterTypeValue)
+                if (water1.get_molInfo() == water2.get_molInfo() ||
+                    water2.get_molInfo()->get_moltype() != waterTypeValue)
                 {
-                    ++idxJ;
                     continue;
                 }
-
-                if (idxI == idxJ)
-                {
-                    ++idxJ;
-                    continue;
-                }
-
-                const auto singleInteractionOneWay =
-                    [&](auto &atomA, auto &atomB, const auto &nonCoulPairPtr)
-                {
-                    if (nonCoulPairPtr)
-                    {
-                        calculateSingleInteractionOneWay<
-                            pot::MMChargeTag,
-                            pot::QMChargeTag>(
-                            atomA,
-                            atomB,
-                            coulombPotential,
-                            rCutSquared,
-                            box,
-                            *nonCoulPairPtr,
-                            totalCoulombEnergy,
-                            totalNonCoulombEnergy
-                        );
-                    }
-                };
 
                 auto &oxygen1   = water1.get_atoms(MolecularAtomIndex{0});
                 auto &oxygen2   = water2.get_atoms(MolecularAtomIndex{0});
@@ -510,10 +446,7 @@ namespace waterModel
                     hydrogen4,
                     state.nonCoulombPairHH
                 );
-
-                ++idxJ;
             }
-            ++idxI;
         }
 
         physicalData.addCoulombEnergy(totalCoulombEnergy);

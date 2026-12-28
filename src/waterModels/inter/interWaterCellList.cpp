@@ -773,24 +773,6 @@ namespace waterModel
         auto totalCoulombEnergy    = EnergyPerMol::zero();
         auto totalNonCoulombEnergy = EnergyPerMol::zero();
 
-        const auto singleInteraction =
-            [&](auto &atomA, auto &atomB, const auto &nonCoulPairPtr)
-        {
-            if (nonCoulPairPtr)
-            {
-                calculateSingleInteraction<pot::MMChargeTag, pot::QMChargeTag>(
-                    atomA,
-                    atomB,
-                    coulPot,
-                    rCutSquared,
-                    box,
-                    *nonCoulPairPtr,
-                    totalCoulombEnergy,
-                    totalNonCoulombEnergy
-                );
-            }
-        };
-
         const auto singleInteractionOneWay =
             [&](auto &atomA, auto &atomB, const auto &nonCoulPairPtr)
         {
@@ -845,7 +827,7 @@ namespace waterModel
                             // O-H interaction (different atom types)
                             if (isAtom_i_O != isAtom_j_O)
                             {
-                                singleInteraction(
+                                singleInteractionOneWay(
                                     *atom_i,
                                     *atom_j,
                                     state.nonCoulombPairOH
@@ -854,7 +836,7 @@ namespace waterModel
                             }
                             else if (isAtom_i_O)
                             {
-                                singleInteraction(
+                                singleInteractionOneWay(
                                     *atom_i,
                                     *atom_j,
                                     state.nonCoulombPairOO
@@ -863,7 +845,7 @@ namespace waterModel
                             }
                             else
                             {
-                                singleInteraction(
+                                singleInteractionOneWay(
                                     *atom_i,
                                     *atom_j,
                                     state.nonCoulombPairHH
@@ -908,7 +890,7 @@ namespace waterModel
                                 // O-H interaction (different atom types)
                                 if (isAtom_i_O != isAtom_j_O)
                                 {
-                                    singleInteraction(
+                                    singleInteractionOneWay(
                                         *atom_i,
                                         *atom_j,
                                         state.nonCoulombPairOH
@@ -917,7 +899,7 @@ namespace waterModel
                                 }
                                 else if (isAtom_i_O)
                                 {
-                                    singleInteraction(
+                                    singleInteractionOneWay(
                                         *atom_i,
                                         *atom_j,
                                         state.nonCoulombPairOO
@@ -926,7 +908,7 @@ namespace waterModel
                                 }
                                 else
                                 {
-                                    singleInteraction(
+                                    singleInteractionOneWay(
                                         *atom_i,
                                         *atom_j,
                                         state.nonCoulombPairHH
@@ -972,7 +954,7 @@ namespace waterModel
                                 // O-H interaction (different atom types)
                                 if (isAtom_i_O != isAtom_j_O)
                                 {
-                                    singleInteraction(
+                                    singleInteractionOneWay(
                                         *atom_i,
                                         *atom_j,
                                         state.nonCoulombPairOH
@@ -981,7 +963,7 @@ namespace waterModel
                                 }
                                 else if (isAtom_i_O)
                                 {
-                                    singleInteraction(
+                                    singleInteractionOneWay(
                                         *atom_i,
                                         *atom_j,
                                         state.nonCoulombPairOO
@@ -990,7 +972,7 @@ namespace waterModel
                                 }
                                 else
                                 {
-                                    singleInteraction(
+                                    singleInteractionOneWay(
                                         *atom_i,
                                         *atom_j,
                                         state.nonCoulombPairHH

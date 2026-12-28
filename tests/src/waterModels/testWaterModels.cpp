@@ -1311,6 +1311,10 @@ namespace
 
         if (stage >= 2)
         {
+            const auto nonSmoothingForces =
+                collectNonSmoothingForces(simulationBox);
+            const auto forcesBeforeSmoothing = collectForces(simulationBox);
+
             water.calculateHotspotSmoothingMMForces(
                 simulationBox,
                 physicalData,
@@ -1318,6 +1322,12 @@ namespace
                 cellList,
                 settings.potentialSettings
             );
+
+            EXPECT_EQ(
+                collectNonSmoothingForces(simulationBox),
+                nonSmoothingForces
+            );
+            EXPECT_NE(collectForces(simulationBox), forcesBeforeSmoothing);
         }
 
         return {
