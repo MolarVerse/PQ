@@ -342,7 +342,7 @@ namespace pot
                         for (auto &atom2 : mol2.get_atoms())
                         {
                             totalCoulombEnergy +=
-                                calculateSingleCoulombInteraction<
+                                calculateSingleCoulombInteractionOneWay<
                                     MMChargeTag,
                                     QMChargeTag>(
                                     *box,
@@ -361,7 +361,7 @@ namespace pot
                         for (auto &atom2 : mol2.get_atoms())
                         {
                             const auto [coulombEnergy, nonCoulombEnergy] =
-                                calculateSingleInteraction<
+                                calculateSingleInteractionOneWay<
                                     MMChargeTag,
                                     QMChargeTag>(
                                     *box,
