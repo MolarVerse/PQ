@@ -43,7 +43,7 @@ namespace input::cv
             const std::string &value
         );
 
-        static void checkMassWeighting(RawCVSpec &rawCV);
+        static void checkMassWeighting(const RawCVSpec &rawCV);
     };
 }   // namespace input::cv
 
