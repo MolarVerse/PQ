@@ -45,7 +45,8 @@ TEST_F(TestSetup, setupIntraNonBonded)
 
     auto& intraNonBonded = _engine->get_intraNonBonded();
     intraNonBonded.addIntraNonBondedContainer(intraNonBondedContainer);
-    _engine->get_simulationBox().add_molecules(molecule);
+    _engine->get_simulationBox().addMolecule({.molecule = molecule, .atoms = {}}
+    );
 
     _settings->generalSettings.deactivateIntraNonBondedByUser();
     setup::setupIntraNonBonded(*_engine);

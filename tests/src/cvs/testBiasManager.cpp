@@ -42,7 +42,7 @@ class TestBiasManager : public TestCV
    protected:
     void SetUp() override;
 
-    std::unique_ptr<cv::BiasManager> _makeManager() const;
+    std::unique_ptr<cv::BiasManager> _makeManager();
 };
 
 void TestBiasManager::SetUp()
@@ -53,7 +53,7 @@ void TestBiasManager::SetUp()
     _addAtom({3.0, 4.0, 0.0});
 }
 
-std::unique_ptr<cv::BiasManager> TestBiasManager::_makeManager() const
+std::unique_ptr<cv::BiasManager> TestBiasManager::_makeManager()
 {
     const std::vector<cv::CVSpec> cvSpecs = {
         {.label       = CVLabel{"d2"},
@@ -280,6 +280,6 @@ TEST_F(TestBiasManager, twoBiasesOnTheSameCV)
     );
 
     // the first bias pulls with 10, the second one pushes with 4 kcal/mol/A
-    EXPECT_NEAR(_force(_simulationBox.get_atoms()[0].get(), 0), 6.0, 1.0e-12);
-    EXPECT_NEAR(_force(_simulationBox.get_atoms()[1].get(), 0), -6.0, 1.0e-12);
+    EXPECT_NEAR(_force(_simulationBox.get_atoms().data(), 0), 6.0, 1.0e-12);
+    EXPECT_NEAR(_force(&_simulationBox.get_atoms()[1], 0), -6.0, 1.0e-12);
 }

@@ -64,14 +64,14 @@ int main()
         pot::CoulombShiftedPotential(settings.potentialSettings);
     auto nonCoulombPotential = benchSetup::makeNonCoulomb();
 
-    auto molecule = benchSetup::makeMolecule({.nAtoms = 4});
+    auto molecule = benchSetup::makeMolecule({.nAtoms = 4}, box);
 
     settings.potentialSettings.set_scale14CoulombByUser(0.75);
     settings.potentialSettings.set_scale14VDWByUser(0.5);
 
     auto bond = ff::BondForceField(
-        &molecule,
-        &molecule,
+        molecule,
+        molecule,
         MolecularAtomIndex{0},
         MolecularAtomIndex{1},
         BondId{0}
@@ -84,7 +84,7 @@ int main()
     );
 
     auto angle = ff::AngleForceField(
-        {&molecule, &molecule, &molecule},
+        {molecule, molecule, molecule},
         {MolecularAtomIndex{0}, MolecularAtomIndex{1}, MolecularAtomIndex{2}},
         AngleId{0}
     );
@@ -96,7 +96,7 @@ int main()
     );
 
     auto dihedral = ff::DihedralForceField(
-        {&molecule, &molecule, &molecule, &molecule},
+        {molecule, molecule, molecule, molecule},
         {MolecularAtomIndex{0},
          MolecularAtomIndex{1},
          MolecularAtomIndex{2},

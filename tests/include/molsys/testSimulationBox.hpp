@@ -46,55 +46,48 @@ inline void TestSimulationBox::SetUp()
 {
     _simulationBox = std::make_unique<molsys::SimulationBox>();
 
-    auto molecule1 = molsys::Molecule();
-    auto molecule2 = molsys::Molecule();
+    molsys::Molecule molecule1{MolType{0}};
+    molsys::Molecule molecule2{MolType{0}};
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
-    auto atom3 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
+    molsys::Atom atom3;
 
-    atom1->set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
-    atom2->set_position(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);
-    atom3->set_position(linalg::Vec3D(0.0, 1.0, 0.0) * angstrom);
-    atom1->set_force(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
-    atom2->set_force(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
-    atom3->set_force(linalg::Vec3D(0.0, 1.0, 0.0) * kcal_per_mol / angstrom);
-    atom1->set_mass(1.0 * g_per_mol);
-    atom2->set_mass(2.0 * g_per_mol);
-    atom3->set_mass(3.0 * g_per_mol);
+    atom1.set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
+    atom2.set_position(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);
+    atom3.set_position(linalg::Vec3D(0.0, 1.0, 0.0) * angstrom);
+    atom1.set_force(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    atom2.set_force(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    atom3.set_force(linalg::Vec3D(0.0, 1.0, 0.0) * kcal_per_mol / angstrom);
+    atom1.set_mass(1.0 * g_per_mol);
+    atom2.set_mass(2.0 * g_per_mol);
+    atom3.set_mass(3.0 * g_per_mol);
 
     molecule1.set_moltype(MolType{1});
-    molecule1.add_atoms(atom1);
-    molecule1.add_atoms(atom2);
-    molecule1.add_atoms(atom3);
 
-    auto atom4 = std::make_shared<molsys::Atom>();
-    auto atom5 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom4;
+    molsys::Atom atom5;
 
-    atom4->set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
-    atom5->set_position(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);
-    atom4->set_force(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
-    atom5->set_force(linalg::Vec3D(0.0, 0.0, 1.0) * kcal_per_mol / angstrom);
-    atom4->set_mass(1.0 * g_per_mol);
-    atom5->set_mass(2.0 * g_per_mol);
+    atom4.set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
+    atom5.set_position(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);
+    atom4.set_force(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    atom5.set_force(linalg::Vec3D(0.0, 0.0, 1.0) * kcal_per_mol / angstrom);
+    atom4.set_mass(1.0 * g_per_mol);
+    atom5.set_mass(2.0 * g_per_mol);
 
     molecule2.set_moltype(MolType{2});
-    molecule2.add_atoms(atom4);
-    molecule2.add_atoms(atom5);
 
-    _simulationBox->add_molecules(molecule1);
-    _simulationBox->add_molecules(molecule2);
+    _simulationBox->addMolecule(
+        {.molecule = molecule1, .atoms = {atom1, atom2, atom3}}
+    );
+    _simulationBox->addMolecule({.molecule = molecule2, .atoms = {atom4, atom5}}
+    );
 
     const auto moleculeType1 = molsys::MoleculeType(MolType{1});
     const auto moleculeType2 = molsys::MoleculeType(MolType{2});
 
     _simulationBox->add_moleculeTypes(moleculeType1);
     _simulationBox->add_moleculeTypes(moleculeType2);
-    _simulationBox->add_atoms(atom1);
-    _simulationBox->add_atoms(atom2);
-    _simulationBox->add_atoms(atom3);
-    _simulationBox->add_atoms(atom4);
-    _simulationBox->add_atoms(atom5);
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}

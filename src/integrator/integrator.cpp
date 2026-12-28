@@ -34,17 +34,17 @@ namespace integrator
      * @param timeStep the integration time step used for velocity updates
      */
     void Integrator::integrateVelocities(
-        molsys::Atom *atom,
+        molsys::Atom &atom,
         const Time   &timeStep
     )
     {
-        auto       velocity = atom->get_velocity();
-        const auto force    = atom->get_force();
-        const auto mass     = atom->get_mass();
+        auto       velocity = atom.get_velocity();
+        const auto force    = atom.get_force();
+        const auto mass     = atom.get_mass();
 
         velocity += 0.5 * timeStep * force / mass;
 
-        atom->set_velocity(velocity);
+        atom.set_velocity(velocity);
     }
 
     /**
@@ -56,19 +56,19 @@ namespace integrator
      * @param timeStep the integration time step used for velocity updates
      */
     void Integrator::integratePositions(
-        molsys::Atom                *atom,
+        molsys::Atom                &atom,
         const molsys::SimulationBox &simulationBox,
         const Time                  &timeStep
     )
     {
-        auto       position = atom->get_position();
-        const auto velocity = atom->get_velocity();
+        auto       position = atom.get_position();
+        const auto velocity = atom.get_velocity();
 
         position += timeStep * velocity;
 
         simulationBox.applyPBC(position);
 
-        atom->set_position(position);
+        atom.set_position(position);
     }
 
 }   // namespace integrator

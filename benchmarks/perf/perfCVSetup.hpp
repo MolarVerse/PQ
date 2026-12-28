@@ -45,8 +45,8 @@
 namespace benchSetup
 {
     inline cv::BiasManager makeBiasManager(
-        const molsys::SimulationBox &simulationBox,
-        std::size_t                  nMolecules
+        molsys::SimulationBox &simulationBox,
+        std::size_t            nMolecules
     )
     {
         std::vector<cv::CVSpec>   cvSpecs;

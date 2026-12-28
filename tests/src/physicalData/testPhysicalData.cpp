@@ -117,7 +117,7 @@ TEST_F(TestPhysicalData, calculateKinetics)
 {
     _physicalData->calculateKinetics(*_simulationBox);
 
-    const auto mol1 = _simulationBox->get_molecules(MoleculeIndex{0});
+    const auto mol1 = _simulationBox->getMolView(MoleculeIndex{0});
     const auto velocity_mol1_atom1 = mol1.getAtomVelocity(MolecularAtomIndex{0})
                                          .numerical_value_in(angstrom / s);
     const auto velocity_mol1_atom2 = mol1.getAtomVelocity(MolecularAtomIndex{1})
@@ -127,7 +127,7 @@ TEST_F(TestPhysicalData, calculateKinetics)
     const auto mass_mol1_atom2 =
         mol1.getAtomMass(MolecularAtomIndex{1}).numerical_value_in(g_per_mol);
 
-    const auto mol2 = _simulationBox->get_molecules(MoleculeIndex{1});
+    const auto mol2 = _simulationBox->getMolView(MoleculeIndex{1});
     const auto velocity_mol2_atom1 = mol2.getAtomVelocity(MolecularAtomIndex{0})
                                          .numerical_value_in(angstrom / s);
     const auto mass_mol2_atom1 =
@@ -182,7 +182,7 @@ TEST_F(TestPhysicalData, calculateTemperature)
 {
     _physicalData->calculateTemperature(*_simulationBox);
 
-    const auto mol1 = _simulationBox->get_molecules(MoleculeIndex{0});
+    const auto mol1 = _simulationBox->getMolView(MoleculeIndex{0});
     const auto velocity_mol1_atom1 = mol1.getAtomVelocity(MolecularAtomIndex{0})
                                          .numerical_value_in(angstrom / s);
     const auto velocity_mol1_atom2 = mol1.getAtomVelocity(MolecularAtomIndex{1})
@@ -192,7 +192,7 @@ TEST_F(TestPhysicalData, calculateTemperature)
     const auto mass_mol1_atom2 =
         mol1.getAtomMass(MolecularAtomIndex{1}).numerical_value_in(g_per_mol);
 
-    const auto mol2 = _simulationBox->get_molecules(MoleculeIndex{1});
+    const auto mol2 = _simulationBox->getMolView(MoleculeIndex{1});
     const auto velocity_mol2_atom1 = mol2.getAtomVelocity(MolecularAtomIndex{0})
                                          .numerical_value_in(angstrom / s);
     const auto mass_mol2_atom1 =
@@ -403,20 +403,20 @@ TEST(PhysicalDataKinetics, molecularPressureExcludesInternalMotion)
 {
     for (const auto opposing : {false, true})
     {
-        molsys::SimulationBox box;
-        molsys::Molecule      molecule;
+        molsys::SimulationBox     box;
+        molsys::Molecule          molecule{MolType{0}};
+        std::vector<molsys::Atom> atoms;
         for (const auto sign : {1.0, opposing ? -1.0 : 1.0})
         {
-            auto atom = std::make_shared<molsys::Atom>();
-            atom->set_mass(1.0 * g_per_mol);
-            atom->set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-            atom->set_velocity(
+            molsys::Atom atom;
+            atom.set_mass(1.0 * g_per_mol);
+            atom.set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+            atom.set_velocity(
                 sign * linalg::Vec3D{1.0, 2.0, 0.0} * angstrom / s
             );
-            molecule.add_atoms(atom);
-            box.add_atoms(atom);
+            atoms.push_back(atom);
         }
-        box.add_molecules(molecule);
+        box.addMolecule({.molecule = molecule, .atoms = atoms});
         box.calculateTotalMass();
         physicalData::PhysicalData data;
         data.calculateKinetics(box);

@@ -29,6 +29,7 @@
 
 #include "atom.hpp"
 #include "integrator.hpp"
+#include "molView.hpp"
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "simulationBox.hpp"
@@ -45,7 +46,7 @@ class TestIntegrator : public ::testing::Test
 {
    protected:
     std::unique_ptr<integrator::Integrator> _integrator;
-    std::unique_ptr<molsys::Molecule>       _molecule1;
+    std::unique_ptr<molsys::MolView>        _molecule1;
     std::unique_ptr<molsys::SimulationBox>  _box;
 
     void SetUp() override;
@@ -55,25 +56,22 @@ inline void TestIntegrator::SetUp()
 {
     _integrator = std::make_unique<integrator::VelocityVerlet>();
 
-    _molecule1 = std::make_unique<molsys::Molecule>();
+    const molsys::Molecule molecule1{MolType{0}};
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
 
-    atom1->set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
-    atom2->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom1.set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
+    atom2.set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
 
-    atom1->set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
-    atom2->set_velocity(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom / s);
+    atom1.set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
+    atom2.set_velocity(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom / s);
 
-    atom1->set_force(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
-    atom2->set_force(linalg::Vec3D(1.0, 3.0, 5.0) * kcal_per_mol / angstrom);
+    atom1.set_force(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    atom2.set_force(linalg::Vec3D(1.0, 3.0, 5.0) * kcal_per_mol / angstrom);
 
-    atom1->set_mass(1.0 * g_per_mol);
-    atom2->set_mass(2.0 * g_per_mol);
-
-    _molecule1->add_atoms(atom1);
-    _molecule1->add_atoms(atom2);
+    atom1.set_mass(1.0 * g_per_mol);
+    atom2.set_mass(2.0 * g_per_mol);
 
     _box = std::make_unique<molsys::SimulationBox>();
 
@@ -82,9 +80,10 @@ inline void TestIntegrator::SetUp()
     };
     _box->setBox(orthoBox, false);
 
-    _box->add_molecules(*_molecule1);
-    _box->add_atoms(atom1);
-    _box->add_atoms(atom2);
+    _box->addMolecule({.molecule = molecule1, .atoms = {atom1, atom2}});
+
+    _molecule1 =
+        std::make_unique<molsys::MolView>(_box->getMolView(MoleculeIndex{0}));
 }
 
 #endif   // TESTS__INCLUDE__INTEGRATOR__TEST_INTEGRATOR_HPP

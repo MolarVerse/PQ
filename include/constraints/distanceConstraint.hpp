@@ -55,8 +55,8 @@ namespace constraints
 
        public:
         DistanceConstraint(
-            molsys::Molecule           *molecule1,
-            molsys::Molecule           *molecule2,
+            molsys::MolView             molecule1,
+            molsys::MolView             molecule2,
             MolecularAtomIndex          atomIndex1,
             MolecularAtomIndex          atomIndex2,
             const Distance             &lowerDistance,

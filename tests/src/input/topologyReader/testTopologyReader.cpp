@@ -301,12 +301,12 @@ TEST_F(TestTopologyReader, atomIndexLookupGuard)
 
         const auto [moleculeGuarded, atomGuarded] =
             simBox.findMoleculeByGlobalAtomIndex(GlobalAtomIndex{3});
-        EXPECT_EQ(moleculeGuarded, moleculeBefore);
+        EXPECT_EQ(moleculeGuarded.get_molInfo(), moleculeBefore.get_molInfo());
         EXPECT_EQ(atomGuarded, atomBefore);
     }
 
     const auto [moleculeAfter, atomAfter] =
         simBox.findMoleculeByGlobalAtomIndex(GlobalAtomIndex{3});
-    EXPECT_EQ(moleculeAfter, moleculeBefore);
+    EXPECT_EQ(moleculeAfter.get_molInfo(), moleculeBefore.get_molInfo());
     EXPECT_EQ(atomAfter, atomBefore);
 }

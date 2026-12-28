@@ -26,7 +26,6 @@
 #include <cmath>
 #include <cstddef>
 #include <initializer_list>
-#include <memory>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -53,25 +52,22 @@ namespace
             false
         );
 
-        auto oxygen = std::make_shared<molsys::Atom>();
-        oxygen->set_name("O");
-        oxygen->set_position(linalg::Vec3D{12.0, 2.0, 3.0} * angstrom);
-        oxygen->set_velocity(linalg::Vec3D{0.01, 0.02, 0.03} * angstrom / fs);
-        oxygen->set_force(
+        molsys::Atom oxygen;
+        oxygen.set_name("O");
+        oxygen.set_position(linalg::Vec3D{12.0, 2.0, 3.0} * angstrom);
+        oxygen.set_velocity(linalg::Vec3D{0.01, 0.02, 0.03} * angstrom / fs);
+        oxygen.set_force(
             linalg::Vec3D{1.0, 2.0, 3.0} * kcal_per_mol / angstrom
         );
-        oxygen->set_partialCharge(-0.8 * elementary_charge);
+        oxygen.set_partialCharge(-0.8 * elementary_charge);
 
-        auto dummy = std::make_shared<molsys::Atom>();
-        dummy->set_name("dum");
+        molsys::Atom dummy;
+        dummy.set_name("dum");
 
         molsys::Molecule molecule{MolType{1}};
-        for (const auto &atom : {oxygen, dummy})
-        {
-            molecule.add_atoms(atom);
-            simulationBox.add_atoms(atom);
-        }
-        simulationBox.add_molecules(molecule);
+        simulationBox.addMolecule(
+            {.molecule = molecule, .atoms = {oxygen, dummy}}
+        );
 
         auto frame            = out::Frame{simulationBox};
         frame.potentialEnergy = -1.5 * kcal_per_mol;

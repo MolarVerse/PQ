@@ -22,7 +22,6 @@
 
 #include <gtest/gtest.h>
 
-#include <memory>
 #include <unordered_set>
 #include <vector>
 
@@ -75,10 +74,10 @@ TEST(testHybridConfigurator, calculateInnerRegionCenterAndShiftAtoms)
     atom4.set_name("Zr");
     atom4.initMass();
 
-    simBox.add_atoms(std::make_shared<molsys::Atom>(atom1));
-    simBox.add_atoms(std::make_shared<molsys::Atom>(atom2));
-    simBox.add_atoms(std::make_shared<molsys::Atom>(atom3));
-    simBox.add_atoms(std::make_shared<molsys::Atom>(atom4));
+    simBox.addMolecule(
+        {.molecule = molsys::Molecule{MolType{0}},
+         .atoms    = {atom1, atom2, atom3, atom4}}
+    );
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -174,74 +173,77 @@ TEST(testHybridConfigurator, assignHybridZones)
     };
     simBox.setBox(orthoBox, false);
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    atom1->set_position(linalg::Vec3D{3.95, 3.15, 1.95} * angstrom);
+    molsys::Atom atom1;
+    atom1.set_position(linalg::Vec3D{3.95, 3.15, 1.95} * angstrom);
     // C atom: r ≈ 5.41 < 6.0 (inside core)
-    atom1->set_name("C");
-    atom1->initMass();
+    atom1.set_name("C");
+    atom1.initMass();
 
-    auto atom2 = std::make_shared<molsys::Atom>();
-    atom2->set_position(linalg::Vec3D{4.45, 3.95, 2.45} * angstrom);
+    molsys::Atom atom2;
+    atom2.set_position(linalg::Vec3D{4.45, 3.95, 2.45} * angstrom);
     // O atom: r ≈ 6.44 > 6.0 (outside core)
-    atom2->set_name("O");
-    atom2->initMass();
+    atom2.set_name("O");
+    atom2.initMass();
 
     // mol1 com: (4.22, 3.58, 2.22), r ≈ 5.96 < 6.0 (inside core)
-    auto mol1 = molsys::Molecule();
-    mol1.add_atoms(atom1);
-    mol1.add_atoms(atom2);
-    simBox.add_molecules(mol1);
+    molsys::Molecule mol1{MolType{0}};
+    simBox.addMolecule({.molecule = mol1, .atoms = {atom1, atom2}});
 
-    auto atom3 = std::make_shared<molsys::Atom>();
-    atom3->set_position(linalg::Vec3D{6.5, 5.0, 3.5} * angstrom);
-    atom3->set_name("Ar");
-    atom3->initMass();
+    molsys::Atom atom3;
+    atom3.set_position(linalg::Vec3D{6.5, 5.0, 3.5} * angstrom);
+    atom3.set_name("Ar");
+    atom3.initMass();
 
-    auto mol2 = molsys::Molecule();
-    mol2.add_atoms(atom3);
-    simBox.add_molecules(mol2);
+    molsys::Molecule mol2{MolType{0}};
+    simBox.addMolecule({.molecule = mol2, .atoms = {atom3}});
 
-    auto atom4 = std::make_shared<molsys::Atom>();
-    atom4->set_position(linalg::Vec3D{0.0, 0.0, 12.0} * angstrom);
-    atom4->set_name("Re");
-    atom4->initMass();
+    molsys::Atom atom4;
+    atom4.set_position(linalg::Vec3D{0.0, 0.0, 12.0} * angstrom);
+    atom4.set_name("Re");
+    atom4.initMass();
 
-    auto mol3 = molsys::Molecule();
-    mol3.add_atoms(atom4);
-    simBox.add_molecules(mol3);
+    molsys::Molecule mol3{MolType{0}};
+    simBox.addMolecule({.molecule = mol3, .atoms = {atom4}});
 
-    auto atom5 = std::make_shared<molsys::Atom>();
-    atom5->set_position(linalg::Vec3D{0.0, 19.0, 0.0} * angstrom);
-    atom5->set_name("Zr");
-    atom5->initMass();
+    molsys::Atom atom5;
+    atom5.set_position(linalg::Vec3D{0.0, 19.0, 0.0} * angstrom);
+    atom5.set_name("Zr");
+    atom5.initMass();
 
-    auto mol4 = molsys::Molecule();
-    mol4.add_atoms(atom5);
-    simBox.add_molecules(mol4);
+    molsys::Molecule mol4{MolType{0}};
+    simBox.addMolecule({.molecule = mol4, .atoms = {atom5}});
 
-    auto atom6 = std::make_shared<molsys::Atom>();
-    atom6->set_position(linalg::Vec3D{19.0, 0.001, 0.0} * angstrom);
-    atom6->set_name("Tc");
-    atom6->initMass();
+    molsys::Atom atom6;
+    atom6.set_position(linalg::Vec3D{19.0, 0.001, 0.0} * angstrom);
+    atom6.set_name("Tc");
+    atom6.initMass();
 
-    auto mol5 = molsys::Molecule();
-    mol5.add_atoms(atom6);
-    simBox.add_molecules(mol5);
+    molsys::Molecule mol5{MolType{0}};
+    simBox.addMolecule({.molecule = mol5, .atoms = {atom6}});
 
     hybridConfigurator.assignHybridZones(simBox);
 
     using enum molsys::HybridZone;
-    EXPECT_EQ(simBox.get_molecules(MoleculeIndex{0}).get_hybridZone(), CORE);
-    EXPECT_EQ(simBox.get_molecules(MoleculeIndex{1}).get_hybridZone(), LAYER);
     EXPECT_EQ(
-        simBox.get_molecules(MoleculeIndex{2}).get_hybridZone(),
+        simBox.getMolView(MoleculeIndex{0}).get_molInfo()->get_hybridZone(),
+        CORE
+    );
+    EXPECT_EQ(
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()->get_hybridZone(),
+        LAYER
+    );
+    EXPECT_EQ(
+        simBox.getMolView(MoleculeIndex{2}).get_molInfo()->get_hybridZone(),
         SMOOTHING
     );
     EXPECT_EQ(
-        simBox.get_molecules(MoleculeIndex{3}).get_hybridZone(),
+        simBox.getMolView(MoleculeIndex{3}).get_molInfo()->get_hybridZone(),
         POINT_CHARGE
     );
-    EXPECT_EQ(simBox.get_molecules(MoleculeIndex{4}).get_hybridZone(), OUTER);
+    EXPECT_EQ(
+        simBox.getMolView(MoleculeIndex{4}).get_molInfo()->get_hybridZone(),
+        OUTER
+    );
 }
 
 TEST(testHybridConfigurator, assignHybridZonesCoreZero)
@@ -260,24 +262,29 @@ TEST(testHybridConfigurator, assignHybridZonesCoreZero)
     hybridSettings.set_smoothingRegionThicknessByUser(0.2 * angstrom);
     hybridSettings.set_pointChargeThicknessByUser(7.0 * angstrom);
 
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    atom->set_name("Dy");
-    atom->initMass();
+    molsys::Atom atom;
+    atom.set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom.set_name("Dy");
+    atom.initMass();
 
-    auto molecule = molsys::Molecule();
-    molecule.add_atoms(atom);
-    simBox.add_molecules(molecule);
+    molsys::Molecule molecule{MolType{0}};
+    simBox.addMolecule({.molecule = molecule, .atoms = {atom}});
 
     hybridConfigurator.assignHybridZones(simBox);
 
     using enum molsys::HybridZone;
-    EXPECT_EQ(simBox.get_molecules(MoleculeIndex{0}).get_hybridZone(), LAYER);
+    EXPECT_EQ(
+        simBox.getMolView(MoleculeIndex{0}).get_molInfo()->get_hybridZone(),
+        LAYER
+    );
 
     hybridSettings.set_coreRadiusByUser(0.00001 * angstrom);
     hybridConfigurator.assignHybridZones(simBox);
 
-    EXPECT_EQ(simBox.get_molecules(MoleculeIndex{0}).get_hybridZone(), CORE);
+    EXPECT_EQ(
+        simBox.getMolView(MoleculeIndex{0}).get_molInfo()->get_hybridZone(),
+        CORE
+    );
 }
 
 TEST(testHybridConfigurator, forcedZonesOverrideDistanceAssignment)
@@ -298,28 +305,33 @@ TEST(testHybridConfigurator, forcedZonesOverrideDistanceAssignment)
 
     auto makeMolecule = [](const linalg::Vec3D &position)
     {
-        auto atom = std::make_shared<molsys::Atom>();
-        atom->set_position(linalg::Vec3D{position} * angstrom);
-        atom->set_mass(1.0 * g_per_mol);
+        molsys::Atom atom;
+        atom.set_position(linalg::Vec3D{position} * angstrom);
+        atom.set_mass(1.0 * g_per_mol);
 
-        auto molecule = molsys::Molecule();
-        molecule.add_atoms(atom);
+        molsys::Molecule molecule{MolType{0}};
         return molecule;
     };
 
     auto forcedCore = makeMolecule({20.0, 0.0, 0.0});
     forcedCore.set_isForcedCore(true);
-    simBox.add_molecules(forcedCore);
+    simBox.addMolecule({.molecule = forcedCore, .atoms = {}});
 
     auto forcedLayer = makeMolecule({20.0, 0.0, 0.0});
     forcedLayer.set_isForcedLayer(true);
-    simBox.add_molecules(forcedLayer);
+    simBox.addMolecule({.molecule = forcedLayer, .atoms = {}});
 
     hybridConfigurator.assignHybridZones(simBox);
 
     using enum molsys::HybridZone;
-    EXPECT_EQ(simBox.get_molecules(MoleculeIndex{0}).get_hybridZone(), CORE);
-    EXPECT_EQ(simBox.get_molecules(MoleculeIndex{1}).get_hybridZone(), LAYER);
+    EXPECT_EQ(
+        simBox.getMolView(MoleculeIndex{0}).get_molInfo()->get_hybridZone(),
+        CORE
+    );
+    EXPECT_EQ(
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()->get_hybridZone(),
+        LAYER
+    );
 }
 
 TEST(testHybridConfigurator, activateDeactivateMolecules)
@@ -330,52 +342,46 @@ TEST(testHybridConfigurator, activateDeactivateMolecules)
 
     using enum molsys::HybridZone;
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto mol1  = molsys::Molecule();
-    mol1.add_atoms(atom1);
+    molsys::Atom     atom1;
+    molsys::Molecule mol1{MolType{0}};
     mol1.set_hybridZone(CORE);
 
-    auto atom2 = std::make_shared<molsys::Atom>();
-    auto mol2  = molsys::Molecule();
-    mol2.add_atoms(atom2);
+    molsys::Atom     atom2;
+    molsys::Molecule mol2{MolType{0}};
     mol2.set_hybridZone(LAYER);
 
-    auto atom3 = std::make_shared<molsys::Atom>();
-    auto mol3  = molsys::Molecule();
-    mol3.add_atoms(atom3);
+    molsys::Atom     atom3;
+    molsys::Molecule mol3{MolType{0}};
     mol3.set_hybridZone(SMOOTHING);
 
-    auto atom4 = std::make_shared<molsys::Atom>();
-    auto mol4  = molsys::Molecule();
-    mol4.add_atoms(atom4);
+    molsys::Atom     atom4;
+    molsys::Molecule mol4{MolType{0}};
     mol4.set_hybridZone(SMOOTHING);
 
-    auto atom5 = std::make_shared<molsys::Atom>();
-    auto mol5  = molsys::Molecule();
-    mol5.add_atoms(atom5);
+    molsys::Atom     atom5;
+    molsys::Molecule mol5{MolType{0}};
     mol5.set_hybridZone(POINT_CHARGE);
 
-    auto atom6 = std::make_shared<molsys::Atom>();
-    auto mol6  = molsys::Molecule();
-    mol6.add_atoms(atom6);
+    molsys::Atom     atom6;
+    molsys::Molecule mol6{MolType{0}};
     mol6.set_hybridZone(OUTER);
 
-    simBox.add_molecules(mol1);
-    simBox.add_molecules(mol2);
-    simBox.add_molecules(mol3);
-    simBox.add_molecules(mol4);
-    simBox.add_molecules(mol5);
-    simBox.add_molecules(mol6);
+    simBox.addMolecule({.molecule = mol1, .atoms = {atom1}});
+    simBox.addMolecule({.molecule = mol2, .atoms = {atom2}});
+    simBox.addMolecule({.molecule = mol3, .atoms = {atom3}});
+    simBox.addMolecule({.molecule = mol4, .atoms = {atom4}});
+    simBox.addMolecule({.molecule = mol5, .atoms = {atom5}});
+    simBox.addMolecule({.molecule = mol6, .atoms = {atom6}});
 
     configurator::HybridConfigurator::activateMolecules(simBox);
 
-    const auto &nMol = simBox.get_molecules().size();
+    const auto &nMol = simBox.getNumberOfMolecules();
     for (size_t i = 0; i < nMol; ++i)
     {
-        auto &molecule = simBox.get_molecules(MoleculeIndex{i});
-        EXPECT_EQ(molecule.get_isActive(), true);
+        auto molecule = simBox.getMolView(MoleculeIndex{i});
+        EXPECT_EQ(molecule.get_molInfo()->get_isActive(), true);
         EXPECT_EQ(
-            molecule.get_atoms(MolecularAtomIndex{0})->get_isActive(),
+            molecule.get_atoms(MolecularAtomIndex{0}).get_isActive(),
             true
         );
     }
@@ -385,10 +391,10 @@ TEST(testHybridConfigurator, activateDeactivateMolecules)
     std::vector<bool> expected = {true, true, true, true, false, false};
     for (size_t i = 0; i < 6; ++i)
     {
-        auto &molecule = simBox.get_molecules(MoleculeIndex{i});
-        EXPECT_EQ(molecule.get_isActive(), expected[i]);
+        auto molecule = simBox.getMolView(MoleculeIndex{i});
+        EXPECT_EQ(molecule.get_molInfo()->get_isActive(), expected[i]);
         EXPECT_EQ(
-            molecule.get_atoms(MolecularAtomIndex{0})->get_isActive(),
+            molecule.get_atoms(MolecularAtomIndex{0}).get_isActive(),
             expected[i]
         );
     }
@@ -401,10 +407,10 @@ TEST(testHybridConfigurator, activateDeactivateMolecules)
     expected = {true, true, false, true, false, false};
     for (size_t i = 0; i < 6; ++i)
     {
-        auto &molecule = simBox.get_molecules(MoleculeIndex{i});
-        EXPECT_EQ(molecule.get_isActive(), expected[i]);
+        auto molecule = simBox.getMolView(MoleculeIndex{i});
+        EXPECT_EQ(molecule.get_molInfo()->get_isActive(), expected[i]);
         EXPECT_EQ(
-            molecule.get_atoms(MolecularAtomIndex{0})->get_isActive(),
+            molecule.get_atoms(MolecularAtomIndex{0}).get_isActive(),
             expected[i]
         );
     }
@@ -414,10 +420,10 @@ TEST(testHybridConfigurator, activateDeactivateMolecules)
     expected = {false, false, true, false, true, true};
     for (size_t i = 0; i < 6; ++i)
     {
-        auto &molecule = simBox.get_molecules(MoleculeIndex{i});
-        EXPECT_EQ(molecule.get_isActive(), expected[i]);
+        auto molecule = simBox.getMolView(MoleculeIndex{i});
+        EXPECT_EQ(molecule.get_molInfo()->get_isActive(), expected[i]);
         EXPECT_EQ(
-            molecule.get_atoms(MolecularAtomIndex{0})->get_isActive(),
+            molecule.get_atoms(MolecularAtomIndex{0}).get_isActive(),
             expected[i]
         );
     }
@@ -439,86 +445,85 @@ TEST(testHybridConfigurator, calculateSmoothingFactors)
 
     using enum molsys::HybridZone;
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    atom1->set_position(linalg::Vec3D{10.0, 0.0, 0.0} * angstrom);
-    atom1->set_name("Au");
-    atom1->initMass();
+    molsys::Atom atom1;
+    atom1.set_position(linalg::Vec3D{10.0, 0.0, 0.0} * angstrom);
+    atom1.set_name("Au");
+    atom1.initMass();
 
-    auto mol1 = molsys::Molecule();
-    mol1.add_atoms(atom1);
+    molsys::Molecule mol1{MolType{0}};
     mol1.set_hybridZone(SMOOTHING);
-    simBox.add_molecules(mol1);
+    simBox.addMolecule({.molecule = mol1, .atoms = {atom1}});
 
-    auto atom2 = std::make_shared<molsys::Atom>();
-    atom2->set_position(linalg::Vec3D{11.0, 0.0, 0.0} * angstrom);
-    atom2->set_name("Ag");
-    atom2->initMass();
+    molsys::Atom atom2;
+    atom2.set_position(linalg::Vec3D{11.0, 0.0, 0.0} * angstrom);
+    atom2.set_name("Ag");
+    atom2.initMass();
 
-    auto mol2 = molsys::Molecule();
-    mol2.add_atoms(atom2);
+    molsys::Molecule mol2{MolType{0}};
     mol2.set_hybridZone(SMOOTHING);
-    simBox.add_molecules(mol2);
+    simBox.addMolecule({.molecule = mol2, .atoms = {atom2}});
 
-    auto atom3 = std::make_shared<molsys::Atom>();
-    atom3->set_position(linalg::Vec3D{12.0, 0.0, 0.0} * angstrom);
-    atom3->set_name("As");
-    atom3->initMass();
+    molsys::Atom atom3;
+    atom3.set_position(linalg::Vec3D{12.0, 0.0, 0.0} * angstrom);
+    atom3.set_name("As");
+    atom3.initMass();
 
-    auto mol3 = molsys::Molecule();
-    mol3.add_atoms(atom3);
+    molsys::Molecule mol3{MolType{0}};
     mol3.set_hybridZone(SMOOTHING);
-    simBox.add_molecules(mol3);
+    simBox.addMolecule({.molecule = mol3, .atoms = {atom3}});
 
-    auto atom4 = std::make_shared<molsys::Atom>();
-    atom4->set_position(linalg::Vec3D{11.73, 0.0, 0.0} * angstrom);
-    atom4->set_name("At");
-    atom4->initMass();
+    molsys::Atom atom4;
+    atom4.set_position(linalg::Vec3D{11.73, 0.0, 0.0} * angstrom);
+    atom4.set_name("At");
+    atom4.initMass();
 
-    auto mol4 = molsys::Molecule();
-    mol4.add_atoms(atom4);
+    molsys::Molecule mol4{MolType{0}};
     mol4.set_hybridZone(SMOOTHING);
-    simBox.add_molecules(mol4);
+    simBox.addMolecule({.molecule = mol4, .atoms = {atom4}});
 
     hybridConfigurator.calculateSmoothingFactors(simBox);
 
     EXPECT_NEAR(
-        simBox.get_molecules(MoleculeIndex{0})
-            .getSmoothingFactor()
+        simBox.getMolView(MoleculeIndex{0})
+            .get_molInfo()
+            ->getSmoothingFactor()
             .numerical_value_in(one),
         1.0,
         1e-10
     );
     EXPECT_NEAR(
-        simBox.get_molecules(MoleculeIndex{1})
-            .getSmoothingFactor()
+        simBox.getMolView(MoleculeIndex{1})
+            .get_molInfo()
+            ->getSmoothingFactor()
             .numerical_value_in(one),
         0.5,
         1e-10
     );
     EXPECT_NEAR(
-        simBox.get_molecules(MoleculeIndex{2})
-            .getSmoothingFactor()
+        simBox.getMolView(MoleculeIndex{2})
+            .get_molInfo()
+            ->getSmoothingFactor()
             .numerical_value_in(one),
         0.0,
         1e-10
     );
     EXPECT_NEAR(
-        simBox.get_molecules(MoleculeIndex{3})
-            .getSmoothingFactor()
+        simBox.getMolView(MoleculeIndex{3})
+            .get_molInfo()
+            ->getSmoothingFactor()
             .numerical_value_in(one),
         0.019890532631249892,
         1e-10
     );
 
-    auto atom5 = std::make_shared<molsys::Atom>();
-    atom5->set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    atom5->set_name("Al");
-    atom5->initMass();
+    molsys::Atom atom5;
+    atom5.set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
+    atom5.set_name("Al");
+    atom5.initMass();
 
-    auto mol5 = molsys::Molecule();
-    mol5.add_atoms(atom5);
+    molsys::Molecule mol5{MolType{0}};
     mol5.set_hybridZone(SMOOTHING);
-    simBox.add_molecules(mol5);
+    simBox.addMolecule({.molecule = mol5, .atoms = {atom5}});
 
     EXPECT_THROW_MSG(
         hybridConfigurator.calculateSmoothingFactors(simBox),
@@ -540,16 +545,16 @@ TEST(testHybridConfigurator, restorePositionsRefreshesMoleculeCenters)
     for (const auto &positions :
          {std::vector<double>{4.9}, std::vector<double>{-0.2, 0.2}})
     {
-        molsys::Molecule molecule;
+        molsys::Molecule          molecule{MolType{0}};
+        std::vector<molsys::Atom> atoms;
         for (const auto x : positions)
         {
-            auto atom = std::make_shared<molsys::Atom>();
-            atom->set_position(linalg::Vec3D{x, 0.0, 0.0} * angstrom);
-            atom->set_mass(1.0 * g_per_mol);
-            box.add_atoms(atom);
-            molecule.add_atoms(atom);
+            molsys::Atom atom;
+            atom.set_position(linalg::Vec3D{x, 0.0, 0.0} * angstrom);
+            atom.set_mass(1.0 * g_per_mol);
+            atoms.push_back(atom);
         }
-        box.add_molecules(molecule);
+        box.addMolecule({.molecule = molecule, .atoms = atoms});
     }
     HybridSettings hybridSettings;
     hybridSettings.set_innerRegionCenterByUser({GlobalAtomIndex{0}});
@@ -560,20 +565,22 @@ TEST(testHybridConfigurator, restorePositionsRefreshesMoleculeCenters)
     configurator.shiftAtomsBackToInitialPositions(box);
 
     EXPECT_NEAR(
-        box.get_molecules(MoleculeIndex{0})
-            .get_centerOfMass()[0]
+        box.getMolView(MoleculeIndex{0})
+            .get_molInfo()
+            ->get_centerOfMass()[0]
             .numerical_value_in(angstrom),
         4.9,
         1e-12
     );
     EXPECT_NEAR(
-        box.get_molecules(MoleculeIndex{1})
-            .get_centerOfMass()[0]
+        box.getMolView(MoleculeIndex{1})
+            .get_molInfo()
+            ->get_centerOfMass()[0]
             .numerical_value_in(angstrom),
         0.0,
         1e-12
     );
-    auto &molecule = box.get_molecules(MoleculeIndex{1});
+    auto molecule = box.getMolView(MoleculeIndex{1});
     molecule.reconstructAtomsAroundCenterOfMass(*box.get_box());
     EXPECT_NEAR(
         (molecule.getAtomPosition(MolecularAtomIndex{1})[0].numerical_value_in(

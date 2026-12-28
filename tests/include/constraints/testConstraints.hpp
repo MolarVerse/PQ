@@ -110,44 +110,37 @@ class TestConstraints : public ::testing::Test
 
 inline void TestConstraints::SetUp()
 {
-    auto molecule1 = molsys::Molecule();
+    molsys::Molecule molecule1{MolType{0}};
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
-    auto atom3 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
+    molsys::Atom atom3;
 
-    atom1->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    atom2->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
-    atom3->set_position(linalg::Vec3D(2.0, 0.0, 0.0) * angstrom);
-    atom1->set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
-    atom2->set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
-    atom3->set_velocity(linalg::Vec3D(2.0, 2.0, 2.0) * angstrom / s);
-    atom1->set_mass(1.0 * g_per_mol);
-    atom2->set_mass(1.0 * g_per_mol);
-    atom3->set_mass(1.0 * g_per_mol);
+    atom1.set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom2.set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    atom3.set_position(linalg::Vec3D(2.0, 0.0, 0.0) * angstrom);
+    atom1.set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
+    atom2.set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
+    atom3.set_velocity(linalg::Vec3D(2.0, 2.0, 2.0) * angstrom / s);
+    atom1.set_mass(1.0 * g_per_mol);
+    atom2.set_mass(1.0 * g_per_mol);
+    atom3.set_mass(1.0 * g_per_mol);
 
-    molecule1.add_atoms(atom1);
-    molecule1.add_atoms(atom2);
-    molecule1.add_atoms(atom3);
+    molsys::Molecule molecule2{MolType{0}};
 
-    auto molecule2 = molsys::Molecule();
+    molsys::Atom atom4;
+    molsys::Atom atom5;
 
-    auto atom4 = std::make_shared<molsys::Atom>();
-    auto atom5 = std::make_shared<molsys::Atom>();
-
-    atom4->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    atom5->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
-    atom4->set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
-    atom5->set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
-    atom4->set_mass(1.0 * g_per_mol);
-    atom5->set_mass(1.0 * g_per_mol);
-
-    molecule2.add_atoms(atom4);
-    molecule2.add_atoms(atom5);
+    atom4.set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom5.set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    atom4.set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
+    atom5.set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
+    atom4.set_mass(1.0 * g_per_mol);
+    atom5.set_mass(1.0 * g_per_mol);
 
     _box = std::make_unique<molsys::SimulationBox>();
-    _box->add_molecules(molecule1);
-    _box->add_molecules(molecule2);
+    _box->addMolecule({.molecule = molecule1, .atoms = {atom1, atom2, atom3}});
+    _box->addMolecule({.molecule = molecule2, .atoms = {atom4, atom5}});
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -167,15 +160,15 @@ inline void TestConstraints::_addDefaultBondConstraints(
 ) const
 {
     auto bondConstraint1 = constraints::BondConstraint(
-        _box->get_molecules().data(),
-        _box->get_molecules().data(),
+        _box->getMolView(MoleculeIndex{0}),
+        _box->getMolView(MoleculeIndex{0}),
         MolecularAtomIndex{0},
         MolecularAtomIndex{1},
         1.2 * angstrom
     );
     auto bondConstraint2 = constraints::BondConstraint(
-        _box->get_molecules().data(),
-        &(_box->get_molecules()[1]),
+        _box->getMolView(MoleculeIndex{0}),
+        (_box->getMolView(MoleculeIndex{1})),
         MolecularAtomIndex{2},
         MolecularAtomIndex{1},
         1.3 * angstrom
@@ -187,25 +180,20 @@ inline void TestConstraints::_addDefaultBondConstraints(
 
 inline std::unique_ptr<molsys::SimulationBox> TestConstraints::_makeDimerBox()
 {
-    auto molecule = molsys::Molecule();
+    molsys::Molecule molecule{MolType{0}};
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
 
-    atom1->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    atom2->set_position(linalg::Vec3D(2.1, 1.0, 1.0) * angstrom);
-    atom1->set_velocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
-    atom2->set_velocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
-    atom1->set_mass(1.0 * g_per_mol);
-    atom2->set_mass(3.0 * g_per_mol);
-
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
+    atom1.set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom2.set_position(linalg::Vec3D(2.1, 1.0, 1.0) * angstrom);
+    atom1.set_velocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
+    atom2.set_velocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
+    atom1.set_mass(1.0 * g_per_mol);
+    atom2.set_mass(3.0 * g_per_mol);
 
     auto simulationBox = std::make_unique<molsys::SimulationBox>();
-    simulationBox->add_molecules(molecule);
-    simulationBox->add_atoms(atom1);
-    simulationBox->add_atoms(atom2);
+    simulationBox->addMolecule({.molecule = molecule, .atoms = {atom1, atom2}});
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -229,16 +217,14 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::
 
     for (size_t index = 0; index < positions.size(); ++index)
     {
-        auto molecule = molsys::Molecule();
-        auto atom     = std::make_shared<molsys::Atom>();
+        molsys::Molecule molecule{MolType{0}};
+        molsys::Atom     atom;
 
-        atom->set_position(positions[index] * angstrom);
-        atom->set_velocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
-        atom->set_mass(masses[index] * g_per_mol);
+        atom.set_position(positions[index] * angstrom);
+        atom.set_velocity(linalg::Vec3D(5.0, 5.0, 5.0) * angstrom / s);
+        atom.set_mass(masses[index] * g_per_mol);
 
-        molecule.add_atoms(atom);
-        simulationBox->add_molecules(molecule);
-        simulationBox->add_atoms(atom);
+        simulationBox->addMolecule({.molecule = molecule, .atoms = {atom}});
     }
 
     molsys::OrthorhombicBox orthoBox{
@@ -246,7 +232,7 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::
     };
     simulationBox->setBox(orthoBox, false);
 
-    for (auto &molecule : simulationBox->get_molecules())
+    for (auto molecule : simulationBox->getMolViews())
     {
         molecule.calculateCenterOfMass(*simulationBox->get_box());
     }
@@ -265,27 +251,21 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::
         {5.0 + std::cos(halfAngle), 5.0 - std::sin(halfAngle), 5.0}
     };
 
-    auto molecule = molsys::Molecule();
-    auto atoms    = std::vector<std::shared_ptr<molsys::Atom>>();
+    molsys::Molecule          molecule{MolType{0}};
+    std::vector<molsys::Atom> atoms;
 
     for (size_t index = 0; index < positions.size(); ++index)
     {
-        auto atom = std::make_shared<molsys::Atom>();
-        atom->set_position(positions[index] * angstrom);
-        atom->set_velocity(Vel3D::zero());
-        atom->set_force(Force3D::zero());
-        atom->set_mass(masses[index] * g_per_mol);
-        molecule.add_atoms(atom);
+        molsys::Atom atom;
+        atom.set_position(positions[index] * angstrom);
+        atom.set_velocity(Vel3D::zero());
+        atom.set_force(Force3D::zero());
+        atom.set_mass(masses[index] * g_per_mol);
         atoms.push_back(atom);
     }
 
     auto simulationBox = std::make_unique<molsys::SimulationBox>();
-    simulationBox->add_molecules(molecule);
-
-    for (const auto &atom : atoms)
-    {
-        simulationBox->add_atoms(atom);
-    }
+    simulationBox->addMolecule({.molecule = molecule, .atoms = atoms});
 
     simulationBox->setBox(
         molsys::OrthorhombicBox{
@@ -294,7 +274,7 @@ inline std::unique_ptr<molsys::SimulationBox> TestConstraints::
         false
     );
 
-    auto *moleculePtr = simulationBox->get_molecules().data();
+    auto moleculePtr = simulationBox->getMolView(MoleculeIndex{0});
 
     for (const auto &[first, second] :
          std::vector<std::pair<size_t, size_t>>{{0, 1}, {0, 2}, {1, 2}})

@@ -780,32 +780,30 @@ namespace input::guffdat
             const auto moleculeType1Optional =
                 simulationBox.findMolecule(MolType{i + 1});
 
-            molsys::Molecule moleculeType1;
-
             if (moleculeType1Optional == std::nullopt)
                 continue;
 
-            moleculeType1 = moleculeType1Optional.value();
+            auto moleculeType1 = moleculeType1Optional.value();
 
             for (size_t j = 0; j < nMolTypes; ++j)
             {
                 const auto moleculeType2Optional =
                     simulationBox.findMolecule(MolType{j + 1});
 
-                molsys::Molecule moleculeType2;
-
                 if (moleculeType2Optional == std::nullopt)
                     continue;
 
                 if (bothMoltypesAreWaterType(
-                        moleculeType1.get_moltype(),
-                        moleculeType2Optional.value().get_moltype(),
+                        moleculeType1.get_molInfo()->get_moltype(),
+                        moleculeType2Optional.value()
+                            .get_molInfo()
+                            ->get_moltype(),
                         simulationBox,
                         isInterWaterModelSet
                     ))
                     continue;
 
-                moleculeType2 = moleculeType2Optional.value();
+                auto moleculeType2 = moleculeType2Optional.value();
 
                 const auto nAtomTypes1 = moleculeType1.getNumberOfAtomTypes();
 

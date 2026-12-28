@@ -51,39 +51,32 @@ inline void TestVirial::SetUp()
 {
     _simBox = std::make_unique<molsys::SimulationBox>();
 
-    auto molecule1 = molsys::Molecule();
+    molsys::Molecule molecule1{MolType{0}};
 
-    const auto atom1 = std::make_shared<molsys::Atom>();
-    const auto atom2 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
 
-    atom1->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    atom2->set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
-    atom1->set_force(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
-    atom2->set_force(linalg::Vec3D(1.0, 2.0, 3.0) * kcal_per_mol / angstrom);
-    atom1->set_shiftForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol);
-    atom2->set_shiftForce(linalg::Vec3D(1.0, 2.0, 3.0) * kcal_per_mol);
+    atom1.set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom2.set_position(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
+    atom1.set_force(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
+    atom2.set_force(linalg::Vec3D(1.0, 2.0, 3.0) * kcal_per_mol / angstrom);
+    atom1.set_shiftForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol);
+    atom2.set_shiftForce(linalg::Vec3D(1.0, 2.0, 3.0) * kcal_per_mol);
     molecule1.set_centerOfMass(
         Pos3D{1.0 * angstrom, 1.0 * angstrom, 1.0 * angstrom}
     );
-    molecule1.add_atoms(atom1);
-    molecule1.add_atoms(atom2);
 
-    auto molecule2 = molsys::Molecule();
+    molsys::Molecule molecule2{MolType{0}};
 
-    auto atom3 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom3;
 
-    atom3->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-    atom3->set_force(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
-    atom3->set_shiftForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol);
+    atom3.set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+    atom3.set_force(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol / angstrom);
+    atom3.set_shiftForce(linalg::Vec3D(1.0, 1.0, 1.0) * kcal_per_mol);
     molecule2.set_centerOfMass(Pos3D{Pos::zero()});
-    molecule2.add_atoms(atom3);
 
-    _simBox->add_molecules(molecule1);
-    _simBox->add_molecules(molecule2);
-
-    _simBox->add_atoms(atom1);
-    _simBox->add_atoms(atom2);
-    _simBox->add_atoms(atom3);
+    _simBox->addMolecule({.molecule = molecule1, .atoms = {atom1, atom2}});
+    _simBox->addMolecule({.molecule = molecule2, .atoms = {atom3}});
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}

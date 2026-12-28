@@ -67,7 +67,7 @@ namespace ff
 
        public:
         DihedralForceField(
-            const std::vector<molsys::Molecule *> &molecules,
+            const std::vector<molsys::MolView>    &molecules,
             const std::vector<MolecularAtomIndex> &atomIndices,
             DihedralId                             type
         );

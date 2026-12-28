@@ -119,7 +119,7 @@ TEST_F(TestBiasFactory, makeCVOfAGyrationRadius)
     const std::vector<double> masses = {1.0, 4.0, 2.0, 9.0};
     for (std::size_t atomIndex = 0; atomIndex < masses.size(); ++atomIndex)
     {
-        _simulationBox.get_atoms()[atomIndex]->set_mass(
+        _simulationBox.get_atoms()[atomIndex].set_mass(
             masses[atomIndex] * g_per_mol
         );
     }
@@ -152,7 +152,7 @@ TEST_F(TestBiasFactory, makeCVOfAGyrationRadius)
     {
         EXPECT_EQ(
             weighted.get_atoms()[atomIndex],
-            _simulationBox.get_atoms()[atomIndex].get()
+            &_simulationBox.get_atoms()[atomIndex]
         );
     }
 
@@ -165,7 +165,7 @@ TEST_F(TestBiasFactory, makeCVOfAGyrationRadius)
     for (std::size_t atomIndex = 0; atomIndex < 4; ++atomIndex)
     {
         const auto position =
-            _simulationBox.get_atoms()[atomIndex]->get_position();
+            _simulationBox.get_atoms()[atomIndex].get_position();
         for (std::size_t axis = 0; axis < 3; ++axis)
         {
             const auto coordinate = position[axis].numerical_value_in(angstrom);
@@ -181,7 +181,7 @@ TEST_F(TestBiasFactory, makeCVOfAGyrationRadius)
     for (std::size_t atomIndex = 0; atomIndex < 4; ++atomIndex)
     {
         const auto position =
-            _simulationBox.get_atoms()[atomIndex]->get_position();
+            _simulationBox.get_atoms()[atomIndex].get_position();
         for (std::size_t axis = 0; axis < 3; ++axis)
         {
             const auto coordinate = position[axis].numerical_value_in(angstrom);
@@ -227,8 +227,8 @@ TEST_F(TestBiasFactory, makeCVOfADistance)
         R"(bond, distance CV between atom "C2" and atom "C4")"
     );
     ASSERT_EQ(distanceCV.get_atoms().size(), 2);
-    EXPECT_EQ(distanceCV.get_atoms()[0], _simulationBox.get_atoms()[1].get());
-    EXPECT_EQ(distanceCV.get_atoms()[1], _simulationBox.get_atoms()[3].get());
+    EXPECT_EQ(distanceCV.get_atoms()[0], &_simulationBox.get_atoms()[1]);
+    EXPECT_EQ(distanceCV.get_atoms()[1], &_simulationBox.get_atoms()[3]);
 
     // (1.5, 0, 0) to (3.5, 1.4, 0.5)
     EXPECT_NEAR(
@@ -260,7 +260,7 @@ TEST_F(TestBiasFactory, makeCVOfAnAngle)
         R"(bend, Angle CV between atoms, vertex atom "C2", arm atoms "C1" and "C3")"
     );
     ASSERT_EQ(angleCV.get_atoms().size(), 3);
-    EXPECT_EQ(angleCV.get_atoms()[0], _simulationBox.get_atoms()[1].get());
+    EXPECT_EQ(angleCV.get_atoms()[0], &_simulationBox.get_atoms()[1]);
 }
 
 /**
@@ -568,8 +568,8 @@ TEST_F(TestBiasFactory, makeBiasOnADistance)
         1e-12
     );
     // the bias acts on the atoms of the box
-    EXPECT_NEAR(_force(_simulationBox.get_atoms()[0].get(), 0), 2.0, 1e-12);
-    EXPECT_NEAR(_force(_simulationBox.get_atoms()[1].get(), 0), -2.0, 1e-12);
+    EXPECT_NEAR(_force(_simulationBox.get_atoms().data(), 0), 2.0, 1e-12);
+    EXPECT_NEAR(_force(&_simulationBox.get_atoms()[1], 0), -2.0, 1e-12);
 }
 
 /**

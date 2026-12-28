@@ -1,1 +1,1 @@
-- start preparing new interface `getAtomsNew` for molview introduction
+- start preparing new interface `get_atoms` for molview introduction

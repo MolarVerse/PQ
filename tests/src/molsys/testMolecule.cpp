@@ -22,6 +22,7 @@
 
 #include "testMolecule.hpp"
 
+#include "atom.hpp"
 #include "mathUtilities.hpp"
 #include "moleculeType.hpp"
 #include "orthorhombicBox.hpp"
@@ -36,7 +37,7 @@ TEST_F(TestMolecule, calculateCenterOfMass)
     molsys::OrthorhombicBox box(boxDimensions);
 
     _molecule->calculateCenterOfMass(box);
-    EXPECT_EQ(_molecule->get_centerOfMass(), centerOfMass);
+    EXPECT_EQ(_molecule->get_molInfo()->get_centerOfMass(), centerOfMass);
 }
 
 TEST_F(TestMolecule, scaleAtoms)
@@ -55,7 +56,8 @@ TEST_F(TestMolecule, scaleAtoms)
 
     _molecule->calculateCenterOfMass(box);
 
-    const auto centerOfMassBeforeScaling = _molecule->get_centerOfMass();
+    const auto centerOfMassBeforeScaling =
+        _molecule->get_molInfo()->get_centerOfMass();
     const auto shift = centerOfMassBeforeScaling * (diagonal(scale) - 1.0);
 
     _molecule->scale(scale, box);
@@ -95,7 +97,8 @@ TEST_F(TestMolecule, scaleAtomsWrapsIntoBox)
     );
     _molecule->calculateCenterOfMass(box);
 
-    const auto centerOfMassBeforeScaling = _molecule->get_centerOfMass();
+    const auto centerOfMassBeforeScaling =
+        _molecule->get_molInfo()->get_centerOfMass();
     const auto shift = centerOfMassBeforeScaling * (diagonal(scale) - 1.0);
 
     box.scaleBox(scale);
@@ -193,21 +196,21 @@ TEST_F(TestMolecule, getNumberOfAtomTypes)
 
 TEST_F(TestMolecule, getNumberOfAtomTypesCountsNonAdjacentDuplicates)
 {
-    auto molecule = molsys::Molecule();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
+    molsys::Atom atom3;
 
-    const auto atom1 = std::make_shared<molsys::Atom>();
-    const auto atom2 = std::make_shared<molsys::Atom>();
-    const auto atom3 = std::make_shared<molsys::Atom>();
+    atom1.set_externalAtomType(ExtAtomType{1});
+    atom2.set_externalAtomType(ExtAtomType{2});
+    atom3.set_externalAtomType(ExtAtomType{1});
 
-    atom1->set_externalAtomType(ExtAtomType{1});
-    atom2->set_externalAtomType(ExtAtomType{2});
-    atom3->set_externalAtomType(ExtAtomType{1});
+    molsys::SimulationBox box;
+    box.addMolecule(
+        {.molecule = molsys::Molecule{MolType{0}},
+         .atoms    = {atom1, atom2, atom3}}
+    );
 
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-    molecule.add_atoms(atom3);
-
-    EXPECT_EQ(molecule.getNumberOfAtomTypes(), 2);
+    EXPECT_EQ(box.getMolView(MoleculeIndex{0}).getNumberOfAtomTypes(), 2);
 }
 
 TEST_F(TestMolecule, moleculeTypeCountsNonAdjacentDuplicates)
@@ -223,13 +226,24 @@ TEST_F(TestMolecule, moleculeTypeCountsNonAdjacentDuplicates)
 
 TEST_F(TestMolecule, getNumberOfAtomsIsDerivedFromAtoms)
 {
-    EXPECT_EQ(_molecule->getNumberOfAtoms(), 3);
+    EXPECT_EQ(_molecule->get_molInfo()->get_numberOfAtoms(), 3);
 
-    _molecule->add_atoms(std::make_shared<molsys::Atom>());
+    molsys::SimulationBox box;
+    box.addMolecule(
+        {.molecule = molsys::Molecule{MolType{0}},
+         .atoms =
+             {molsys::Atom{}, molsys::Atom{}, molsys::Atom{}, molsys::Atom{}}}
+    );
+    box.addMolecule({.molecule = molsys::Molecule{MolType{0}}, .atoms = {}});
 
-    EXPECT_EQ(_molecule->getNumberOfAtoms(), 4);
-
-    EXPECT_EQ(molsys::Molecule().getNumberOfAtoms(), 0);
+    EXPECT_EQ(
+        box.getMolView(MoleculeIndex{0}).get_molInfo()->get_numberOfAtoms(),
+        4
+    );
+    EXPECT_EQ(
+        box.getMolView(MoleculeIndex{1}).get_molInfo()->get_numberOfAtoms(),
+        0
+    );
 }
 
 TEST_F(TestMolecule, getMolMassIsSumOfAtomMasses)
@@ -239,27 +253,38 @@ TEST_F(TestMolecule, getMolMassIsSumOfAtomMasses)
         6.0
     );
 
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->set_mass(4.5 * g_per_mol);
-    _molecule->add_atoms(atom);
+    molsys::Atom atom1;
+    molsys::Atom atom2;
+    atom1.set_mass(6.0 * g_per_mol);
+    atom2.set_mass(4.5 * g_per_mol);
+
+    molsys::SimulationBox box;
+    box.addMolecule(
+        {.molecule = molsys::Molecule{MolType{0}}, .atoms = {atom1, atom2}}
+    );
 
     EXPECT_DOUBLE_EQ(
-        _molecule->getMolMass().numerical_value_in(g_per_mol),
+        box.getMolView(MoleculeIndex{0})
+            .getMolMass()
+            .numerical_value_in(g_per_mol),
         10.5
     );
 }
 
 TEST_F(TestMolecule, getMolMassOfEmptyMoleculeIsZero)
 {
-    EXPECT_EQ(molsys::Molecule().getMolMass(), Mass::zero());
+    molsys::SimulationBox box;
+    box.addMolecule({.molecule = molsys::Molecule{MolType{0}}, .atoms = {}});
+
+    EXPECT_EQ(box.getMolView(MoleculeIndex{0}).getMolMass(), Mass::zero());
 }
 
 TEST_F(TestMolecule, getSmoothingFactor)
 {
-    _molecule->set_smoothingFactor(0.25);
+    _molecule->get_molInfo()->set_smoothingFactor(0.25);
 
     EXPECT_DOUBLE_EQ(
-        _molecule->getSmoothingFactor().numerical_value_in(one),
+        _molecule->get_molInfo()->getSmoothingFactor().numerical_value_in(one),
         0.25
     );
 }
@@ -267,7 +292,7 @@ TEST_F(TestMolecule, getSmoothingFactor)
 TEST_F(TestMolecule, getSmoothingFactorThrowsIfNotSet)
 {
     EXPECT_THROW_MSG(
-        static_cast<void>(_molecule->getSmoothingFactor()),
+        static_cast<void>(_molecule->get_molInfo()->getSmoothingFactor()),
         std::runtime_error,
         "Smoothing factor is not set for this molecule."
     );
@@ -318,7 +343,7 @@ TEST_F(TestMolecule, scaleAtomsWithNonDiagonalSimSpaceTensor)
 
     _molecule->calculateCenterOfMass(box);
 
-    const auto centerOfMass = _molecule->get_centerOfMass();
+    const auto centerOfMass = _molecule->get_molInfo()->get_centerOfMass();
     const auto shift        = scale * centerOfMass - centerOfMass;
 
     _molecule->scale(scale, box);
