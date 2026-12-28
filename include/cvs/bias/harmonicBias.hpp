@@ -27,6 +27,7 @@
 #include <string>
 
 #include "bias.hpp"
+#include "cvs/bias/steerProtocol.hpp"
 #include "cvs/cv/collectiveVariable.hpp"
 #include "units/unit_types.hpp"
 
@@ -42,8 +43,11 @@ namespace cv
      *
      * This class represents a harmonic bias potential of the form:
      *     U = 0.5 * k * (CV - target)^2
-     * where CV is the value of the collective variable, target is the desired
-     * value, and k is the force constant.
+     *     or, if an end target is specified, a time-dependent target can be
+     * used: U = 0.5 * k * (CV - target(t))^2
+     * where CV is the value of the
+     * collective variable, target is the desired value, and k is the force
+     * constant.
      *
      * @tparam Q The quantity type associated with the collective variable.
      */
@@ -55,12 +59,19 @@ namespace cv
         mstd::ConstRef<CV>  _cv;
         Q                   _target;
         ForceConstantFor<Q> _forceConstant;
+        SteerProtocol<Q>    _steerProtocol;
 
        public:
         HarmonicBias(
             const CollectiveVariable<Q>& cv,
-            Q                            target,
-            ForceConstantFor<Q>          forceConstant
+            const Q&                     target,
+            const ForceConstantFor<Q>&   forceConstant
+        );
+        HarmonicBias(
+            const CollectiveVariable<Q>& cv,
+            const Q&                     target,
+            const ForceConstantFor<Q>&   forceConstant,
+            const SteerProtocol<Q>&      steerProtocol
         );
 
         [[nodiscard]]

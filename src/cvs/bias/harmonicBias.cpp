@@ -40,10 +40,36 @@ namespace cv
     template <typename Q>
     HarmonicBias<Q>::HarmonicBias(
         const CollectiveVariable<Q>& cv,
-        Q                            target,
-        ForceConstantFor<Q>          forceConstant
+        const Q&                     target,
+        const ForceConstantFor<Q>&   forceConstant
     )
-        : _cv(cv), _target(target), _forceConstant(forceConstant)
+        : _cv(cv),
+          _target(target),
+          _forceConstant(forceConstant),
+          _steerProtocol(SteerProtocol<Q>::fixed(target))
+    {
+    }
+
+    /**
+     * Constructor for the HarmonicBias class with a steering protocol.
+     *
+     * @param cv The collective variable to which the bias is applied.
+     * @param target The target value for the collective variable.
+     * @param forceConstant The force constant for the harmonic bias.
+     * @param steerProtocol The steering protocol defining the time-dependent
+     * target.
+     */
+    template <typename Q>
+    HarmonicBias<Q>::HarmonicBias(
+        const CollectiveVariable<Q>& cv,
+        const Q&                     target,
+        const ForceConstantFor<Q>&   forceConstant,
+        const SteerProtocol<Q>&      steerProtocol
+    )
+        : _cv(cv),
+          _target(target),
+          _forceConstant(forceConstant),
+          _steerProtocol(steerProtocol)
     {
     }
 
