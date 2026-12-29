@@ -69,7 +69,7 @@ namespace manostat
 
         physicalData.set_pressure(_pressure);
 
-        const auto &box = simulationBox.getBox();
+        const auto &box = *simulationBox.get_box();
         if (!box.allowChangeOfAngles() && !box.isOrthorhombic())
         {
             // Length coupling uses cell-axis coordinates: T^-1 P T.
@@ -155,7 +155,7 @@ namespace manostat
             throw exc::ManostatException("Invalid manostat scaling matrix");
         }
 
-        auto candidate = simulationBox.getBox().clone();
+        auto candidate = simulationBox.get_box()->clone();
         _validateCandidate(*candidate, mu, coulombRadiusCutoff);
     }
 

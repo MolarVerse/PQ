@@ -350,7 +350,7 @@ namespace QM
                 }
             }
 
-            atom->setForce(-grad * hartree / bohr * avogadro_constant);
+            atom.set_force(-grad * hartree / bohr * avogadro_constant);
         };
 
         std::ranges::for_each(simulationBox.getActiveAtoms(), readForces);
@@ -425,7 +425,7 @@ namespace QM
                 );
             }
 
-            atom->setQMCharge(charge * elementary_charge);
+            atom.set_qmCharge(charge * elementary_charge);
         };
 
         std::ranges::for_each(simulationBox.getActiveAtoms(), readCharges);
@@ -515,7 +515,7 @@ namespace QM
         {
             auto _ = scopedTimer(TimerId::QMEngine, "Read Stress Tensor");
             _readStressTensor(
-                simulationBox.getBox(),
+                *simulationBox.get_box(),
                 physicalData,
                 fileSettings.get_stressTensorTempFile()
             );

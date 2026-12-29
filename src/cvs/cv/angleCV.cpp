@@ -33,21 +33,24 @@ namespace cv
 {
 
     /**
-     * @brief Construct a new AngleCV object
+     * @brief Compute the cached value for this angle collective variable
      *
-     * @param vertexAtom the central atom forming the angle
-     * @param atom2 the first neighboring atom
-     * @param atom3 the second neighboring atom
-     * @param label the label for this collective variable
+     * @param simulationBox The simulation box containing the atoms
+     * @return Angle The computed bond angle at the vertex atom (atoms[0])
      */
-    AngleCV::AngleCV(
-        molsys::Atom *vertexAtom,
-        molsys::Atom *atom2,
-        molsys::Atom *atom3,
-        CVLabel       label
-    )
-        : CollectiveVariable({vertexAtom, atom2, atom3}, std::move(label))
+    Angle AngleCV::_computeCache(
+        const molsys::SimulationBox &simulationBox
+    ) const
     {
+        auto dPosition12 =
+            get_atoms()[0]->get_position() - get_atoms()[1]->get_position();
+        auto dPosition13 =
+            get_atoms()[0]->get_position() - get_atoms()[2]->get_position();
+
+        simulationBox.applyPBC(dPosition12);
+        simulationBox.applyPBC(dPosition13);
+
+        return angle(dPosition12, dPosition13);
     }
 
     /**
@@ -58,15 +61,7 @@ namespace cv
      */
     Angle AngleCV::calculate(const molsys::SimulationBox &simulationBox) const
     {
-        auto dPosition12 =
-            get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
-        auto dPosition13 =
-            get_atoms()[0]->getPosition() - get_atoms()[2]->getPosition();
-
-        simulationBox.applyPBC(dPosition12);
-        simulationBox.applyPBC(dPosition13);
-
-        return angle(dPosition12, dPosition13);
+        return _getCache(simulationBox);
     }
 
     /**
@@ -83,15 +78,15 @@ namespace cv
      * @param simulationBox
      * @param dEdCV
      */
-    void AngleCV::applyBiasForce(
+    void AngleCV::_addForces(
         const molsys::SimulationBox &simulationBox,
         const AngleForce            &dEdCV
     ) const
     {
         auto dPosition12 =
-            get_atoms()[0]->getPosition() - get_atoms()[1]->getPosition();
+            get_atoms()[0]->get_position() - get_atoms()[1]->get_position();
         auto dPosition13 =
-            get_atoms()[0]->getPosition() - get_atoms()[2]->getPosition();
+            get_atoms()[0]->get_position() - get_atoms()[2]->get_position();
 
         simulationBox.applyPBC(dPosition12);
         simulationBox.applyPBC(dPosition13);
@@ -120,14 +115,14 @@ namespace cv
         auto force    = forceMagnitude / distance12Squared;
         auto forcexyz = force * cross(dPosition12, normalPosition);
 
-        get_atoms()[0]->addForce(-forcexyz);
-        get_atoms()[1]->addForce(forcexyz);
+        get_atoms()[0]->add_force(-forcexyz);
+        get_atoms()[1]->add_force(forcexyz);
 
         force    = forceMagnitude / distance13Squared;
         forcexyz = force * cross(normalPosition, dPosition13);
 
-        get_atoms()[0]->addForce(-forcexyz);
-        get_atoms()[2]->addForce(forcexyz);
+        get_atoms()[0]->add_force(-forcexyz);
+        get_atoms()[2]->add_force(forcexyz);
     }
 
     /**
@@ -153,9 +148,9 @@ namespace cv
         return std::format(
             R"({}, Angle CV between atoms, vertex atom "{}", arm atoms "{}" and "{}")",
             get_label().get(),
-            get_atoms()[0]->getName(),
-            get_atoms()[1]->getName(),
-            get_atoms()[2]->getName()
+            get_atoms()[0]->get_name(),
+            get_atoms()[1]->get_name(),
+            get_atoms()[2]->get_name()
         );
     }
 }   // namespace cv

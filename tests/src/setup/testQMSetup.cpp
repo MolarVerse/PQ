@@ -129,7 +129,8 @@ TEST(TestQMSetup, defaultExternalRunnerHooksAreOptional)
     physicalData::PhysicalData physicalData;
 
     EXPECT_NO_THROW(runner.callWritePointChargeFile(simBox));
-    EXPECT_NO_THROW(runner.callReadStressTensor(simBox.getBox(), physicalData));
+    EXPECT_NO_THROW(runner.callReadStressTensor(*simBox.get_box(), physicalData)
+    );
 }
 
 TEST(TestQMSetup, resolvesBundledQMScript)

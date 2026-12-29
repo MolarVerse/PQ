@@ -37,8 +37,8 @@ namespace intraNonBonded
      */
     struct IntraNonBondedPartner
     {
-        AtomIndex atomIndex;
-        bool      isScaled14;
+        MolecularAtomIndex atomIndex;
+        bool               isScaled14;
 
         [[nodiscard]]
         bool operator==(const IntraNonBondedPartner &other) const;

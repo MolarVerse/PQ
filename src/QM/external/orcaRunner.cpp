@@ -52,10 +52,10 @@ namespace QM
         file << simulationBox.getNumberOfActiveAtoms() << "\n\n";
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            const auto pos = atom->getPosition().numerical_value_in(angstrom);
+            const auto pos = atom.get_position().numerical_value_in(angstrom);
             file << std::format(
                 "{} {:.12f} {:.12f} {:.12f}\n",
-                atom->getName(),
+                atom.get_name(),
                 pos[0],
                 pos[1],
                 pos[2]
@@ -81,20 +81,20 @@ namespace QM
 
         using enum molsys::HybridZone;
 
-        for (const auto &mol : simulationBox.getInactiveMolecules())
+        for (const auto &mol : simulationBox.getInactiveMolViews())
         {
-            const auto zone = mol.getHybridZone();
+            const auto zone = mol.get_molInfo()->get_hybridZone();
 
             if (zone == SMOOTHING || zone == POINT_CHARGE)
             {
-                for (const auto &atom : mol.getAtoms())
+                for (const auto &atom : mol.get_atoms())
                 {
                     const auto pos =
-                        atom->getPosition().numerical_value_in(angstrom);
+                        atom.get_position().numerical_value_in(angstrom);
 
                     body << std::format(
                         "{:.12f} {:.12f} {:.12f} {:.12f}\n",
-                        atom->getPartialCharge().numerical_value_in(
+                        atom.get_partialCharge().numerical_value_in(
                             elementary_charge
                         ),
                         pos[0],

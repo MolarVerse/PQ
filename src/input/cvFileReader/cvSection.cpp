@@ -23,12 +23,17 @@
 #include "input/cvFileReader/cvSection.hpp"
 
 #include <mstd/string/join.hpp>
+#include <optional>
+#include <string>
+#include <unordered_map>
+#include <utility>
 
-#include "cvs/cv/cvSpec.hpp"
-#include "cvs/cv/cvUtils.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
-#include "indexSelection.hpp"
+#include "input/cvFileReader/cvFileAtomsSection.hpp"
+#include "input/cvFileReader/cvFileCvsSection.hpp"
+#include "input/cvFileReader/cvFileMassWeightedSection.hpp"
+#include "input/cvFileReader/rawCvSpecManager.hpp"
 #include "input/cvFileReader/utils.hpp"
 #include "stringUtilities.hpp"
 #include "strongTypes.hpp"
@@ -38,14 +43,56 @@ namespace input::cv
     namespace
     {
         /**
+         * @brief Constructs an error message for a specific line in the CV
+         * input file.
+         *
+         * @param lineNumber The line number in the input file.
+         * @return A formatted error message string indicating the line number.
+         */
+        std::string lineErrorMessage(size_t lineNumber)
+        {
+            return std::format("CVInputFile line {}", lineNumber);
+        }
+
+        /**
          * @brief true if a label would clash with another column of the CV
          * output file
          */
-        bool isReservedLabel(const std::string &label)
+        void checkReservedLabel(const CVLabel &label, size_t lineNumber)
         {
-            return label == "step" || label == "time" ||
-                   label.starts_with("bias_");
+            if (label == "step" || label == "time" ||
+                label.get().starts_with("bias_"))
+            {
+                throw exc::CVFileException(
+                    std::format(
+                        "{}: the CV label '{}' is reserved for the output "
+                        "file - \"step\", \"time\" and labels starting with "
+                        "\"bias_\" are not allowed",
+                        lineErrorMessage(lineNumber),
+                        label.get()
+                    )
+                );
+            }
         }
+
+        /**
+         * @brief the keys of the CV file are written with underscores, the
+         * enumerators of the keys are not: mass_weighted -> MassWeighted
+         */
+        std::optional<CVSectionKey> parseKey(const std::string &key)
+        {
+            std::string normalized;
+            for (const char character : key)
+            {
+                if (character != '_')
+                {
+                    normalized += character;
+                }
+            }
+
+            return CVSectionKeyMeta::from_stringCaseInsensitive(normalized);
+        }
+
     }   // namespace
 
     /**
@@ -54,7 +101,7 @@ namespace input::cv
      * @param fileName The name of the file that is read.
      * @param registry The manager that receives the parsed CV specifications.
      */
-    CVSection::CVSection(std::string fileName, ::cv::CVSpecManager &registry)
+    CVSection::CVSection(std::string fileName, RawCVSpecManager &registry)
         : BeginEndSection<ExceptionType::CVFileError>(std::move(fileName)),
           _registry(registry)
     {
@@ -90,18 +137,7 @@ namespace input::cv
 
         const auto label = CVLabel(lineElements[0]);
 
-        if (isReservedLabel(label.get()))
-        {
-            throw exc::CVFileException(
-                std::format(
-                    "Line {}: the CV label '{}' is reserved for the output "
-                    "file - \"step\", \"time\" and labels starting with "
-                    "\"bias_\" are not allowed",
-                    lineNumber,
-                    label.get()
-                )
-            );
-        }
+        checkReservedLabel(label, lineNumber);
 
         const auto typeOptional =
             CVTypeMeta::from_stringCaseInsensitive(lineElements[1]);
@@ -126,14 +162,18 @@ namespace input::cv
             lineNumber
         );
 
-        switch (type)
+        if (_registry->contains(label))
         {
-            case CVType::Angle:
-            case CVType::Distance:
-            case CVType::Dihedral:
-                _registerAtomicCV(keyValueMap, lineNumber, type, label);
-                break;
+            throw exc::CVFileException(
+                std::format(
+                    "Line {}: CV with label '{}' already exists in registry",
+                    lineNumber,
+                    label.get()
+                )
+            );
         }
+
+        _registerCV(keyValueMap, lineNumber, type, label);
     }
 
     /**
@@ -145,154 +185,111 @@ namespace input::cv
      *
      * @param keyValueMap The map containing key-value pairs for the CV.
      * @param lineNumber The line number in the input file.
-     * @param type The type of the CV (Angle, Distance, Dihedral).
+     * @param type The type of the CV
      * @param label The label of the CV.
      */
-    void CVSection::_registerAtomicCV(
-        std::unordered_map<std::string, std::string> keyValueMap,
-        size_t                                       lineNumber,
-        CVType                                       type,
-        const CVLabel                               &label
+    void CVSection::_registerCV(
+        const std::unordered_map<std::string, std::string> &keyValueMap,
+        size_t                                              lineNumber,
+        CVType                                              type,
+        const CVLabel                                      &label
     ) const
     {
-        const auto atomIndices =
-            _parseAtomIndices(keyValueMap, lineNumber, type);
+        RawCVSpec rawCV;
+        rawCV.label      = label;
+        rawCV.lineNumber = lineNumber;
+        rawCV.type       = type;
 
-        if (atomIndices.size() != ::cv::getNumberOfAtoms(type))
-        {
-            throw exc::CVFileException(
-                std::format(
-                    "Line {} does not contain the correct number of atom "
-                    "indices for CV type {}. Expected {}. Found {}.",
-                    lineNumber,
-                    CVTypeMeta::toString(type),
-                    ::cv::getNumberOfAtoms(type),
-                    atomIndices.size()
-                )
-            );
-        }
+        std::unordered_map<std::string, std::string> unexpectedKeys;
 
-        for (size_t first = 0; first < atomIndices.size(); ++first)
+        for (const auto &[key, value] : keyValueMap)
         {
-            for (size_t second = first + 1; second < atomIndices.size();
-                 ++second)
+            if (!_registerKey(rawCV, key, value))
             {
-                if (atomIndices[first] == atomIndices[second])
-                {
-                    throw exc::CVFileException(
-                        std::format(
-                            "Line {}: atom {} appears more than once in CV "
-                            "'{}'",
-                            lineNumber,
-                            atomIndices[first].get() + 1,
-                            label.get()
-                        )
-                    );
-                }
+                unexpectedKeys.emplace(key, value);
             }
         }
 
-        if (!keyValueMap.empty())
+        _checkRequiredKeys(rawCV);
+
+        if (!unexpectedKeys.empty())
         {
             throw exc::CVFileException(
                 std::format(
                     "Line {}: unexpected keys found in CV specification: {}",
                     lineNumber,
-                    utilities::toString(keyValueMap)
+                    utilities::toString(unexpectedKeys)
                 )
             );
         }
 
-        ::cv::CVSpec spec{
-            .label       = label,
-            .type        = type,
-            .atomIndices = atomIndices
-        };
-
-        const auto &existing = _registry->getCVSpec(label);
-        if (existing.has_value())
-        {
-            throw exc::CVFileException(
-                std::format(
-                    "Line {}: CV with label '{}' already exists in registry",
-                    lineNumber,
-                    label.get()
-                )
-            );
-        }
-        _registry->addCVSpec(spec);
+        _registry->add(rawCV);
     }
 
     /**
-     * @brief Parses the atom indices for a CV from the key-value map.
+     * @brief Parses the value of one key of a CV line into the raw CV.
      *
-     * This function extracts the atom indices specified under the "atoms" key,
-     * validates them, and returns them as a vector of AtomIndex objects.
-     *
-     * @param keyValueMap The map containing key-value pairs for the CV.
-     * @param lineNumber The line number in the input file.
-     * @param type The type of the CV (Angle, Distance, Dihedral).
-     * @return A vector of AtomIndex objects representing the parsed atom
-     * indices.
+     * @return false if the CV type does not know the key
      */
-    std::vector<AtomIndex> CVSection::_parseAtomIndices(
-        std::unordered_map<std::string, std::string> &keyValueMap,
-        size_t                                        lineNumber,
-        CVType                                        type
+    bool CVSection::_registerKey(
+        RawCVSpec         &rawCV,
+        const std::string &key,
+        const std::string &value
     )
     {
-        const auto *key = "atoms";
-        if (!keyValueMap.contains(key))
+        const auto optKey = parseKey(key);
+        if (!optKey.has_value() || !_isKeyAllowed(rawCV.type, optKey.value()))
+        {
+            return false;
+        }
+
+        switch (optKey.value())
+        {
+            case CVSectionKey::Atoms:
+                CVFileAtomsSection::parseAtomIndices(rawCV, value);
+                break;
+            case CVSectionKey::MassWeighted:
+                CVFileMassWeightedSection::parseMassWeighting(rawCV, value);
+                break;
+            case CVSectionKey::CVS:
+                CVFileCvsSection::parseDependentCVs(rawCV, value);
+                break;
+        }
+
+        return true;
+    }
+
+    /**
+     * @brief CVs on atoms need the key atoms
+     */
+    void CVSection::_checkRequiredKeys(const RawCVSpec &rawCV)
+    {
+        if (rawCV.type != CVType::DifferenceCV && !rawCV.atoms.isSetBySomeone())
         {
             throw exc::CVFileException(
                 std::format(
-                    "Line {}: missing required key '{}' for CV type {}",
-                    lineNumber,
-                    key,
-                    CVTypeMeta::toString(type)
+                    "Line {}: missing required key 'atoms' for CV type {}",
+                    rawCV.lineNumber,
+                    CVTypeMeta::toString(rawCV.type)
                 )
             );
         }
-        const auto atomsValue = keyValueMap.at(key);
-        const auto selection  = utilities::parseIndexList(atomsValue);
+    }
 
-        if (selection.error != SelectionError::None)
+    /**
+     * @brief true if the CV type knows the key
+     */
+    bool CVSection::_isKeyAllowed(CVType type, CVSectionKey key)
+    {
+        switch (key)
         {
-            throw exc::CVFileException(
-                std::format(
-                    "Line {}: invalid atom indices '{}' for CV type {}: {}",
-                    lineNumber,
-                    atomsValue,
-                    CVTypeMeta::toString(type),
-                    utilities::describeSelectionError(
-                        selection.error,
-                        atomsValue
-                    )
-                )
-            );
+            case CVSectionKey::Atoms: return type != CVType::DifferenceCV;
+            case CVSectionKey::MassWeighted:
+                return type == CVType::GyrationRadius;
+            case CVSectionKey::CVS: return type == CVType::DifferenceCV;
         }
 
-        std::vector<AtomIndex> atomIndices;
-        atomIndices.reserve(selection.indices.size());
-
-        for (const auto index : selection.indices)
-        {
-            if (index < 1)
-            {
-                throw exc::CVFileException(
-                    std::format(
-                        "Line {}: atom index {} is invalid, indices are "
-                        "1-based",
-                        lineNumber,
-                        index
-                    )
-                );
-            }
-            atomIndices.emplace_back(static_cast<size_t>(index) - 1);
-        }
-
-        keyValueMap.erase(key);
-        return atomIndices;
+        std::unreachable();
     }
 
 }   // namespace input::cv

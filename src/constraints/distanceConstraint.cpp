@@ -45,10 +45,10 @@ namespace constraints
      * @param dSpringConstantDt
      */
     DistanceConstraint::DistanceConstraint(
-        molsys::Molecule           *molecule1,
-        molsys::Molecule           *molecule2,
-        AtomIndex                   atomIndex1,
-        AtomIndex                   atomIndex2,
+        molsys::MolView             molecule1,
+        molsys::MolView             molecule2,
+        MolecularAtomIndex          atomIndex1,
+        MolecularAtomIndex          atomIndex2,
         const Distance             &lowerDistance,
         const Distance             &upperDistance,
         const ForceConstant        &springConstant,
@@ -88,11 +88,11 @@ namespace constraints
         const auto &molecules   = get_molecules();
         const auto &atomIndices = get_atomIndices();
 
-        auto *molecule1 = molecules[0];
-        auto *molecule2 = molecules[1];
+        auto molecule1 = molecules[0];
+        auto molecule2 = molecules[1];
 
-        const auto pos1 = molecule1->getAtomPosition(atomIndices[0]);
-        const auto pos2 = molecule2->getAtomPosition(atomIndices[1]);
+        const auto pos1 = molecule1.getAtomPosition(atomIndices[0]);
+        const auto pos2 = molecule2.getAtomPosition(atomIndices[1]);
 
         auto dPos = (pos2 - pos1);
         simulationBox.applyPBC(dPos);
@@ -128,8 +128,8 @@ namespace constraints
             return;
         }
 
-        molecule1->addAtomForce(atomIndices[0], force);
-        molecule2->addAtomForce(atomIndices[1], -force);
+        molecule1.addAtomForce(atomIndices[0], force);
+        molecule2.addAtomForce(atomIndices[1], -force);
     }
 
 }   // namespace constraints

@@ -1,0 +1,1 @@
+- Added the `Released Submodules` workflow, which fails a pull request when `external/mstd` or `external/devops` is pinned to a commit that is not a released tag (`X.Y.Z` or `vX.Y.Z`) of its repository.

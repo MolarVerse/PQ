@@ -26,7 +26,6 @@
 #include <variant>
 #include <vector>
 
-#include "atom.hpp"
 #include "cvs/bias/biasFactory.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
@@ -90,6 +89,9 @@ namespace cv
         }
     }
 
+    BiasManager::BiasManager()  = default;
+    BiasManager::~BiasManager() = default;
+
     /**
      * @brief Adds a new bias entry to the manager.
      *
@@ -122,6 +124,8 @@ namespace cv
         physicalData::PhysicalData  &physicalData
     )
     {
+        CVCacheManager cvCacheManager(_cvRegistry);
+
         _updateCVValues(simulationBox);
 
         auto totalEnergy = EnergyPerMol::zero();
@@ -175,37 +179,47 @@ namespace cv
     VirialPerMol BiasManager::_applyBias(
         BiasEntry                   &entry,
         const molsys::SimulationBox &simulationBox
-    ) const
+    )
     {
-        const auto &atoms = std::visit(
-            [](const auto &cvPtr) -> const auto &
-            { return cvPtr->get_atoms(); },
-            _cvRegistry.at(entry.bias->getCVLabel())
-        );
+        const auto [energy, virial] = entry.bias->evaluate(simulationBox);
 
-        std::vector<Force3D> oldForces;
-        oldForces.reserve(atoms.size());
-        for (const auto *atom : atoms)
-        {
-            oldForces.push_back(atom->getForce());
-        }
-
-        entry.energy = entry.bias->evaluate(simulationBox);
-
-        auto virial = VirialPerMol::zero();
-
-        for (size_t index = 1; index < atoms.size(); ++index)
-        {
-            auto dPosition =
-                atoms[index]->getPosition() - atoms[0]->getPosition();
-            simulationBox.applyPBC(dPosition);
-
-            const auto dForce = atoms[index]->getForce() - oldForces[index];
-
-            virial += tensorProduct(dPosition, dForce);
-        }
+        entry.energy = energy;
 
         return virial;
     }
 
+    /**
+     * @brief Constructs a CVCacheManager with the given CV registry reference.
+     *
+     * @param cvRegistry Reference to the CV registry to be used by the cache
+     * manager.
+     */
+    CVCacheManager::CVCacheManager(CVRegistry &cvRegistry)
+        : _cvRegistry(cvRegistry)
+    {
+        _clearCache();
+    }
+
+    /**
+     * @brief Destructs the CVCacheManager.
+     *
+     * @details This destructor is responsible for any necessary cleanup
+     * related to the CV cache management. Currently, it relies on the default
+     * behavior provided by the compiler.
+     */
+    CVCacheManager::~CVCacheManager() { _clearCache(); }
+
+    /**
+     * @brief Clears the cache of all collective variables in the registry.
+     *
+     * @details This function iterates over all entries in the CV registry and
+     * invokes the clearCache() method on each collective variable.
+     */
+    void CVCacheManager::_clearCache()
+    {
+        for (auto &[label, cvEntry] : _cvRegistry.get())
+        {
+            std::visit([](auto &cvPtr) { cvPtr->clearCache(); }, cvEntry);
+        }
+    }
 }   // namespace cv

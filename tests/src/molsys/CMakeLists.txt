@@ -2,6 +2,7 @@ set(source_files
     testMolecule.cpp
     testSimulationBox.cpp
     testCelllist.cpp
+    testMolsysUtils.cpp
 )
 
 foreach(source_file ${source_files})

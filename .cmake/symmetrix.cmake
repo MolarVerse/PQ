@@ -48,6 +48,13 @@ set_target_properties(symmetrix_foundation PROPERTIES
     POSITION_INDEPENDENT_CODE ON
 )
 
+# clang caps fold expression nesting at 256, the Symmetrix tables need 413+
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    target_compile_options(symmetrix_foundation PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:-fbracket-depth=2048>
+    )
+endif()
+
 find_package(OpenMP)
 if(OpenMP_CXX_FOUND)
     target_link_libraries(symmetrix_foundation PRIVATE OpenMP::OpenMP_CXX)

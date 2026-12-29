@@ -20,31 +20,27 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "cvs/cv/cvUtils.hpp"
+#ifndef CVS__CV_INFO__CV_RESTRICTIONS_HPP
+#define CVS__CV_INFO__CV_RESTRICTIONS_HPP
 
-#include "cvs/cv/angleCV.hpp"
-#include "cvs/cv/dihedralCV.hpp"
-#include "cvs/cv/distanceCV.hpp"
+#include "enums/cv.hpp"
 
 namespace cv
 {
     /**
-     * @brief Get the number of atoms associated with a given collective
-     * variable type.
-     *
-     * @param type The type of collective variable.
-     * @return size_t The number of atoms involved in the collective variable.
+     * @brief Structure representing the allowed number of atoms for a given CV
+     * type
      */
-    [[nodiscard]]
-    size_t getNumberOfAtoms(CVType type)
+    struct CVAtomsRestrictions
     {
-        switch (type)
-        {
-            case CVType::Distance: return DistanceCV::nAtoms;
-            case CVType::Angle: return AngleCV::nAtoms;
-            case CVType::Dihedral: return DihedralCV::nAtoms;
-        }
+        size_t   nAtoms                 = 0;
+        Equality nAtomsCondition        = Equality::EQ;
+        bool     duplicatedAtomsAllowed = false;
+    };
 
-        std::unreachable();
-    }
+    [[nodiscard]]
+    CVAtomsRestrictions getCVAtomsRestrictions(CVType type);
+
 }   // namespace cv
+
+#endif   // CVS__CV_INFO__CV_RESTRICTIONS_HPP

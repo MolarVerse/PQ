@@ -309,8 +309,10 @@ Asynchronous Output
 
     async_output = {bool} -> true
 
-MD runs write the trajectory, velocity, force, charge and restart files on a
-separate thread, so the simulation does not wait for them. If PQ crashes, the
+MD runs write the trajectory files and the restart file on a separate thread,
+so the simulation does not wait for them. The trajectory files are the
+trajectory, velocity, force and charge files, or the one extxyz, H5MD, ASE or
+Zarr file chosen with :ref:`trajformatkey`. If PQ crashes, the
 last one or two frames may be missing from these files. Set ``async_output``
 to false to write them before the next step instead. PQ also writes them
 directly if there is not enough free memory to hold the queued frames.
@@ -1585,7 +1587,7 @@ Enhanced Sampling
 
     enhanced-sampling = {bool} -> false
 
-With ``enhanced-sampling = on`` PQ reads collective variables (CVs) and biases from the :ref:`cvFile` given by :ref:`cv_file <cvFileKey>`, and adds the forces of the biases in every step. A CV is a distance, an angle or a dihedral between atoms; a bias is an energy that depends on one CV. At the moment there is one type, the harmonic bias
+With ``enhanced-sampling = on`` PQ reads collective variables (CVs) and biases from the :ref:`cvFile` given by :ref:`cv_file <cvFileKey>`, and adds the forces of the biases in every step. A CV is a distance, an angle or a dihedral between atoms, or the radius of gyration of a group of atoms; a bias is an energy that depends on one CV. At the moment there is one type, the harmonic bias
 
 .. math::
 

@@ -1,0 +1,26 @@
+name: Released Submodules
+
+# mstd and devops must be pinned to a released version (a tag X.Y.Z or vX.Y.Z of
+# their repository) so that no pull request depends on unreleased code.
+on:
+  pull_request:
+    branches:
+      - dev
+      - main
+      - NEXT
+  workflow_dispatch:
+
+jobs:
+  released-submodules:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - name: Test the check
+        run: python3 -m unittest scripts/tests/test_check_submodule_releases.py
+
+      - name: Check that mstd and devops are released
+        run: python3 scripts/check_submodule_releases.py

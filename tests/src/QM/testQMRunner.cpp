@@ -25,8 +25,10 @@
 #include <array>
 #include <cstddef>
 #include <memory>
+#include <vector>
 
 #include "atom.hpp"
+#include "molecule.hpp"
 #include "physicalData.hpp"
 #include "qmRunner.hpp"
 #include "settings.hpp"
@@ -66,9 +68,9 @@ void FakeQMRunner::run(
     periodicity = per;
 
     std::size_t index = 0;
-    for (const auto &atom : simulationBox.getActiveAtoms())
+    for (auto &atom : simulationBox.getActiveAtoms())
     {
-        atom->setForce(forces.at(index));
+        atom.set_force(forces.at(index));
         ++index;
     }
 }
@@ -118,12 +120,13 @@ void TestQMRunner::_addAtoms(
         linalg::Vec3D{-0.3, 1.2, 0.7}
     };
 
-    for (const auto &position : positions)
-    {
-        const auto atom = std::make_shared<molsys::Atom>();
-        atom->setPosition((position + shift) * angstrom);
-        simulationBox.addAtom(atom);
-    }
+    std::vector<molsys::Atom> atoms(positions.size());
+    for (std::size_t index = 0; index < positions.size(); ++index)
+        atoms[index].set_position((positions.at(index) + shift) * angstrom);
+
+    simulationBox.addMolecule(
+        {.molecule = molsys::Molecule{MolType{0}}, .atoms = atoms}
+    );
 }
 
 void TestQMRunner::_runQM(

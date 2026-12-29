@@ -248,6 +248,73 @@ def test_a_harmonic_bias_adds_its_energy_forces_and_virial(
     assert added_virial == pytest.approx(virial, abs=VIRIAL_TOLERANCE)
 
 
+MASSES = {"O": 15.9994, "H": 1.00794}
+
+
+def _gyration_radius(atoms, mass_weighted, indices=None):
+    """Radius of gyration of the atoms with the 0-based indices (all atoms by
+    default); the first one is the reference of the minimum image."""
+    indices = list(range(len(atoms))) if indices is None else indices
+    weights = [MASSES["OHH"[index % 3]] if mass_weighted else 1.0
+               for index in indices]
+    total = sum(weights)
+    relative = [_difference(atoms[index], atoms[indices[0]])
+                for index in indices]
+    center = [sum(weight * vector[axis]
+                  for weight, vector in zip(weights, relative)) / total
+              for axis in range(3)]
+    return math.sqrt(sum(
+        weight * sum((vector[axis] - center[axis]) ** 2 for axis in range(3))
+        for weight, vector in zip(weights, relative)) / total)
+
+
+@pytest.mark.parametrize(
+    "example_dir", ["enhanced_sampling/"], indirect=False)
+@pytest.mark.parametrize("arrangement", list(ARRANGEMENTS))
+@pytest.mark.parametrize("mass_weighted", [False, True])
+def test_a_gyration_radius_is_biased_like_a_distance(
+        test_with_data_dir, arrangement, mass_weighted):
+    """The value, the energy and the forces of a harmonic bias on the radius of
+    gyration of both waters, with the second one across the boundary."""
+    atoms = _atoms(arrangement)
+    target, k = 3.5, 20.0
+    # the masses of the reference are rounded: looser than the exact case
+    tolerance = 2e-3 if mass_weighted else ENERGY_TOLERANCE
+    force_tolerance = 2e-3 if mass_weighted else FORCE_TOLERANCE
+
+    cv_file = (f"CVS\nrg gyrationradius atoms=1-6 "
+               f"mass_weighted={str(mass_weighted).lower()}\nEND\n"
+               f"BIAS\nharmonic cv=rg target={target} k={k}\nEND\n")
+    _run("free", atoms)
+    _run("bias", atoms, cv_file)
+
+    [row] = _rows(OUTPUT)
+    value = _gyration_radius(atoms, mass_weighted)
+    energy = 0.5 * k * (value - target) ** 2
+    assert energy > 0.1
+    assert row[2:] == pytest.approx([value, energy, energy], abs=tolerance)
+
+    step, expected = 1e-4, []
+    for atom in range(len(atoms)):
+        for axis in range(3):
+            energies = {}
+            for shift in (-2, -1, 1, 2):
+                moved = [list(position) for position in atoms]
+                moved[atom][axis] += shift * step
+                radius = _gyration_radius(moved, mass_weighted)
+                energies[shift] = 0.5 * k * (radius - target) ** 2
+            expected.append(-(energies[-2] - 8 * energies[-1]
+                              + 8 * energies[1] - energies[2]) / (12 * step))
+    added = [after - before
+             for pair in zip(_frames("free.force")[0],
+                             _frames("bias.force")[0])
+             for before, after in zip(*pair)]
+    assert added == pytest.approx(expected, abs=force_tolerance)
+    # the bias is internal: the forces of the radius add up to zero
+    for axis in range(3):
+        assert sum(added[axis::3]) == pytest.approx(0.0, abs=1e-6)
+
+
 DYNAMICS = (("nstep = 1;", "nstep = 400;"),
             ("timestep = 0.000001;", "timestep = 0.25;"))
 
@@ -354,6 +421,123 @@ def test_cvs_without_a_bias_are_only_watched(test_with_data_dir):
         assert row[5:] == [0.0]   # the sum of no biases
 
 
+@pytest.mark.parametrize(
+    "example_dir", ["enhanced_sampling/"], indirect=False)
+@pytest.mark.parametrize("arrangement", list(ARRANGEMENTS))
+def test_the_atoms_of_a_gyration_radius_are_lists_and_ranges(
+        test_with_data_dir, arrangement):
+    """Lists and ranges select the atoms, the order of the atoms (and so the
+    reference atom) does not matter, and without mass_weighted all atoms have
+    the same weight."""
+    atoms = _atoms(arrangement)
+    groups = {"all": ("1-6", [0, 1, 2, 3, 4, 5]),
+              "mixed": ("1,3-5", [0, 2, 3, 4]),
+              "shuffled": ("5,1,4,3", [4, 0, 3, 2])}
+    lines = ["CVS"]
+    for name, (selection, _) in groups.items():
+        lines.append(f"{name} gyrationradius atoms={selection}")
+        lines.append(f"{name}_m gyrationradius atoms={selection} "
+                     "mass_weighted=true")
+    _run("bias", atoms, "\n".join([*lines, "END"]) + "\n")
+
+    [row] = _rows(OUTPUT)
+    values = dict(zip(
+        [f"{name}{suffix}" for name in groups for suffix in ("", "_m")],
+        row[2:]))
+    for name, (_, indices) in groups.items():
+        assert values[name] == pytest.approx(
+            _gyration_radius(atoms, False, indices), abs=ENERGY_TOLERANCE)
+        assert values[f"{name}_m"] == pytest.approx(
+            _gyration_radius(atoms, True, indices), abs=2e-3)
+
+    assert values["shuffled"] == pytest.approx(
+        values["mixed"], abs=ENERGY_TOLERANCE)
+    assert values["shuffled_m"] == pytest.approx(
+        values["mixed_m"], abs=ENERGY_TOLERANCE)
+    # another group, so another radius
+    assert abs(values["mixed"] - values["all"]) > 1e-2
+
+
+@pytest.mark.parametrize(
+    "example_dir", ["enhanced_sampling/"], indirect=False)
+def test_a_gyration_radius_is_written_with_its_unit_among_other_cvs(
+        test_with_data_dir):
+    """The gyration radius is a length: Angstrom in the header and in the
+    description of its bias, and the groups can be a molecule each."""
+    atoms = _atoms("direct")
+    cv_file = ("CVS\n"
+               "rg1 gyrationradius atoms=1-3 mass_weighted=true\n"
+               "dist distance atoms=1,4\n"
+               "rg2 gyrationradius atoms=4-6\n"
+               "END\n"
+               "BIAS\n"
+               "harmonic cv=rg1 target=1.5 k=10\n"
+               "harmonic cv=rg2 target=0.1 k=4.25\n"
+               "END\n")
+    _run("bias", atoms, cv_file)
+
+    lines = pathlib.Path(OUTPUT).read_text().splitlines()
+    assert lines[:3] == [
+        "# bias 1: harmonic cv=rg1 target=1.5 Angstrom "
+        "k=10 kcal/mol/Angstrom^2",
+        "# bias 2: harmonic cv=rg2 target=0.1 Angstrom "
+        "k=4.25 kcal/mol/Angstrom^2",
+        "# step time[ps] rg1[Angstrom] dist[Angstrom] rg2[Angstrom] "
+        "bias_1_rg1[kcal/mol] bias_2_rg2[kcal/mol] bias_total[kcal/mol]"]
+
+    [row] = _rows(OUTPUT)
+    rg1 = _gyration_radius(atoms, True, [0, 1, 2])
+    rg2 = _gyration_radius(atoms, False, [3, 4, 5])
+    energies = [0.5 * 10.0 * (rg1 - 1.5) ** 2, 0.5 * 4.25 * (rg2 - 0.1) ** 2]
+    assert row[2:] == pytest.approx(
+        [rg1, _cv("dist", atoms), rg2, *energies, sum(energies)], abs=2e-3)
+
+
+@pytest.mark.parametrize(
+    "example_dir", ["enhanced_sampling/"], indirect=False)
+def test_the_total_energy_with_a_gyration_bias_is_conserved(
+        test_with_data_dir):
+    """The forces of the radius of gyration belong to its bias energy, also
+    for a group across the periodic boundary, and mass weighting and
+    geometrical center both conserve the energy."""
+    for mass_weighted in ("true", "false"):
+        cv_file = ("CVS\nrg gyrationradius atoms=1-6 "
+                   f"mass_weighted={mass_weighted}\nEND\n"
+                   "BIAS\nharmonic cv=rg target=3.5 k=20\nEND\n")
+        _run(f"rg{mass_weighted}", _atoms("periodic"), cv_file, DYNAMICS)
+
+        energies = _energies(f"rg{mass_weighted}")
+        total, bias = energies["E(TOT)"], energies["TOTAL-BIAS"]
+
+        assert len(total) == 400
+        assert max(bias) - min(bias) > 1.0
+        assert max(total) - min(total) < 0.01 * (max(bias) - min(bias))
+
+
+@pytest.mark.parametrize(
+    "example_dir", ["enhanced_sampling/"], indirect=False)
+def test_a_gyration_radius_without_a_bias_is_only_watched(test_with_data_dir):
+    """Along a trajectory the written radius is the one of the written
+    coordinates, and the bias that is not there changes nothing."""
+    cv_file = ("CVS\nrg gyrationradius atoms=1-6\n"
+               "rgm gyrationradius atoms=1-6 mass_weighted=true\nEND\n")
+    _run("free", _atoms("periodic"), replacements=DYNAMICS)
+    _run("bias", _atoms("periodic"), cv_file, DYNAMICS)
+
+    for extension in ("xyz", "vel", "force"):
+        assert (pathlib.Path(f"bias.{extension}").read_text()
+                == pathlib.Path(f"free.{extension}").read_text())
+
+    rows, frames = _rows(OUTPUT), _frames("free.xyz")
+    assert len(rows) == len(frames) == 400
+    for row, atoms in zip(rows, frames):
+        assert row[2] == pytest.approx(
+            _gyration_radius(atoms, False), abs=1e-5)
+        assert row[3] == pytest.approx(
+            _gyration_radius(atoms, True), abs=2e-3)
+        assert row[4:] == [0.0]
+
+
 @pytest.mark.parametrize("example_dir", ["pyscf/"], indirect=False)
 def test_a_bias_acts_on_a_qm_run(test_with_data_dir):
     """Malondialdehyde with Hartree-Fock: the bias on the O-O distance pulls
@@ -403,7 +587,15 @@ def _harmonic(text):
      "CV 'd': atom 7 does not exist - the system has 6 atoms"),
     ("CVS\nd distance atoms=0,1\nEND\n", "indices are 1-based"),
     ("CVS\nd distance atoms=1,1\nEND\n", "appears more than once"),
-    ("CVS\nd distance atoms=1,2,3\nEND\n", "correct number of atom indices"),
+    ("CVS\nd distance atoms=1,2,3\nEND\n", "expected 2 atoms, got 3"),
+    ("CVS\nrg gyrationradius atoms=2\nEND\n",
+     "expected at least 2 atoms, got 1"),
+    ("CVS\nrg gyrationradius atoms=1-3,2\nEND\n", "appears more than once"),
+    ("CVS\nrg gyrationradius atoms=5-2\nEND\n", "before the start index"),
+    ("CVS\nrg gyrationradius atoms=1-3 mass_weighted=maybe\nEND\n",
+     "invalid value 'maybe' for key 'mass_weighted'"),
+    ("CVS\nd distance atoms=1,2 mass_weighted=true\nEND\n",
+     "unexpected keys"),
     ("CVS\nd torsion atoms=1,2\nEND\n", "invalid CV type: torsion"),
     ("CVS\nd distance atoms=1,2\nd angle atoms=1,2,3\nEND\n",
      "already exists"),
@@ -425,6 +617,8 @@ def _harmonic(text):
     (_harmonic("harmonic cv=d target=3 k=1 width=2"), "unexpected keys"),
     (_harmonic("gaussian cv=d target=3 k=1"), "Invalid bias type 'gaussian'"),
 ], ids=["atom_out_of_range", "atom_0", "repeated_atom", "number_of_atoms",
+        "rg_one_atom", "rg_repeated_atom", "rg_backwards_range",
+        "rg_mass_weighted_value", "distance_mass_weighted",
         "cv_type", "repeated_label", "reserved_label", "missing_end",
         "unknown_cv", "missing_k", "value", "negative_k", "distance_target",
         "angle_target", "dihedral_target", "unknown_key", "bias_type"])

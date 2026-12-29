@@ -55,16 +55,20 @@ class TestParameterFileReader : public ::testing::Test
 inline void TestParameterFileReader::SetUp()
 {
     static_cast<void>(std::remove("default.log"));
-    auto molecule1 = molsys::Molecule();
-    auto molecule2 = molsys::Molecule();
+    molsys::Molecule molecule1{MolType{0}};
+    molsys::Molecule molecule2{MolType{0}};
 
     // NOTE: use dummy engine for testing
     //       this is implemented by base class Engine
     //       and works therefore for all derived classes
     _engine = std::make_unique<engine::MMMDEngine>(_settings);
 
-    _engine->get_simulationBox().addMolecule(molecule1);
-    _engine->get_simulationBox().addMolecule(molecule2);
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule1, .atoms = {}}
+    );
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule2, .atoms = {}}
+    );
 
     // NOTE: the non-coulomb potential has to exist before _processData
     //       binds a reference to it
