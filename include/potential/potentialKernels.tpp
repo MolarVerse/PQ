@@ -89,8 +89,8 @@ namespace pot
         auto coulombEnergy    = EnergyPerMol::zero();
         auto nonCoulombEnergy = EnergyPerMol::zero();
 
-        const auto xyz_i = atom1.getPosition();
-        const auto xyz_j = atom2.getPosition();
+        const auto xyz_i = atom1.get_position();
+        const auto xyz_j = atom2.get_position();
 
         auto dxyz = (xyz_i - xyz_j);
 
@@ -103,14 +103,14 @@ namespace pot
         if (distanceSquared < config.cutoffSquared)
         {
             const auto distance   = mstd::sqrt(distanceSquared);
-            const auto atomType_i = atom1.getAtomType();
-            const auto atomType_j = atom2.getAtomType();
+            const auto atomType_i = atom1.get_atomType();
+            const auto atomType_j = atom2.get_atomType();
 
-            const auto globalVdwType_i = atom1.getInternalGlobalVDWType();
-            const auto globalVdwType_j = atom2.getInternalGlobalVDWType();
+            const auto globalVdwType_i = atom1.get_internalGlobalVDWType();
+            const auto globalVdwType_j = atom2.get_internalGlobalVDWType();
 
-            const auto moltype_i = mol1.getMoltype();
-            const auto moltype_j = mol2.getMoltype();
+            const auto moltype_i = mol1.get_moltype();
+            const auto moltype_j = mol2.get_moltype();
 
             const std::tuple combinedIdx{
                 moltype_i,
@@ -147,10 +147,10 @@ namespace pot
 
             const auto shiftForcexyz = forcexyz * txyz;
 
-            atom1.addForce(forcexyz);
-            atom2.addForce(-forcexyz);
+            atom1.add_force(forcexyz);
+            atom2.add_force(-forcexyz);
 
-            atom1.addShiftForce(shiftForcexyz);
+            atom1.add_shiftForce(shiftForcexyz);
         }
 
         return {coulombEnergy, nonCoulombEnergy};
@@ -182,8 +182,8 @@ namespace pot
     {
         auto coulombEnergy = EnergyPerMol::zero();
 
-        const auto xyz_i = atom1.getPosition();
-        const auto xyz_j = atom2.getPosition();
+        const auto xyz_i = atom1.get_position();
+        const auto xyz_j = atom2.get_position();
 
         auto dxyz = xyz_i - xyz_j;
 
@@ -210,10 +210,10 @@ namespace pot
 
             const auto shiftForcexyz = forcexyz * txyz;
 
-            atom1.addForce(forcexyz);
-            atom2.addForce(-forcexyz);
+            atom1.add_force(forcexyz);
+            atom2.add_force(-forcexyz);
 
-            atom1.addShiftForce(shiftForcexyz);
+            atom1.add_shiftForce(shiftForcexyz);
         }
 
         return coulombEnergy;
@@ -254,8 +254,8 @@ namespace pot
         auto coulombEnergy    = EnergyPerMol::zero();
         auto nonCoulombEnergy = EnergyPerMol::zero();
 
-        const auto xyz_i = atom1.getPosition();
-        const auto xyz_j = atom2.getPosition();
+        const auto xyz_i = atom1.get_position();
+        const auto xyz_j = atom2.get_position();
 
         auto dxyz = (xyz_i - xyz_j);
 
@@ -268,14 +268,14 @@ namespace pot
         if (distanceSquared < config.cutoffSquared)
         {
             const auto distance   = mstd::sqrt(distanceSquared);
-            const auto atomType_i = atom1.getAtomType();
-            const auto atomType_j = atom2.getAtomType();
+            const auto atomType_i = atom1.get_atomType();
+            const auto atomType_j = atom2.get_atomType();
 
-            const auto globalVdwType_i = atom1.getInternalGlobalVDWType();
-            const auto globalVdwType_j = atom2.getInternalGlobalVDWType();
+            const auto globalVdwType_i = atom1.get_internalGlobalVDWType();
+            const auto globalVdwType_j = atom2.get_internalGlobalVDWType();
 
-            const auto moltype_i = mol1.getMoltype();
-            const auto moltype_j = mol2.getMoltype();
+            const auto moltype_i = mol1.get_moltype();
+            const auto moltype_j = mol2.get_moltype();
 
             const std::tuple combinedIdx{
                 moltype_i,
@@ -312,9 +312,9 @@ namespace pot
 
             const auto shiftForcexyz = forcexyz * txyz;
 
-            atom1.addForce(forcexyz);
+            atom1.add_force(forcexyz);
 
-            atom1.addShiftForce(shiftForcexyz);
+            atom1.add_shiftForce(shiftForcexyz);
         }
 
         return {coulombEnergy, nonCoulombEnergy};

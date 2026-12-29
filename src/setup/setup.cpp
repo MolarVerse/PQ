@@ -29,7 +29,7 @@
 #include "cvFileReader/cvFileReader.hpp"
 #include "cvSetup.hpp"
 #include "cvs/bias/biasSpec.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvSpecManager.hpp"
 #include "engine.hpp"
 #include "forceFieldClass.hpp"
 #include "forceFieldNonCoulomb.hpp"

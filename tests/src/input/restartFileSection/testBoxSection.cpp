@@ -148,7 +148,7 @@ TEST_F(TestBoxSection, testFullAnisotropicManostatNeedsABoxThatCanShear)
     _section
         ->process(line, lineNumber, _settings, _engine->get_simulationBox());
 
-    const auto &box = _engine->get_simulationBox().getBox();
+    const auto &box = *_engine->get_simulationBox().get_box();
     EXPECT_FALSE(box.isOrthorhombic());
     EXPECT_TRUE(box.allowChangeOfAngles());
     ASSERT_THAT(
@@ -173,13 +173,13 @@ TEST_F(TestBoxSection, testOtherManostatSettingsKeepAnOrthorhombicBox)
     _settings.manostatSettings.set_isotropyByUser(Isotropy::ANISOTROPIC);
     _section
         ->process(line, lineNumber, _settings, _engine->get_simulationBox());
-    EXPECT_TRUE(_engine->get_simulationBox().getBox().isOrthorhombic());
+    EXPECT_TRUE(_engine->get_simulationBox().get_box()->isOrthorhombic());
 
     _settings.manostatSettings.set_manostatTypeByUser(ManostatType::NONE);
     _settings.manostatSettings.set_isotropyByUser(Isotropy::FULL_ANISOTROPIC);
     _section
         ->process(line, lineNumber, _settings, _engine->get_simulationBox());
-    EXPECT_TRUE(_engine->get_simulationBox().getBox().isOrthorhombic());
+    EXPECT_TRUE(_engine->get_simulationBox().get_box()->isOrthorhombic());
 }
 
 TEST_F(TestBoxSection, testTriclinicBoxMayChangeItsAnglesOnlyForFullAnisotropy)
@@ -191,14 +191,14 @@ TEST_F(TestBoxSection, testTriclinicBoxMayChangeItsAnglesOnlyForFullAnisotropy)
 
     _section
         ->process(line, lineNumber, _settings, _engine->get_simulationBox());
-    EXPECT_FALSE(_engine->get_simulationBox().getBox().isOrthorhombic());
-    EXPECT_FALSE(_engine->get_simulationBox().getBox().allowChangeOfAngles());
+    EXPECT_FALSE(_engine->get_simulationBox().get_box()->isOrthorhombic());
+    EXPECT_FALSE(_engine->get_simulationBox().get_box()->allowChangeOfAngles());
 
     _settings.manostatSettings.set_manostatTypeByUser(ManostatType::BERENDSEN);
     _settings.manostatSettings.set_isotropyByUser(Isotropy::FULL_ANISOTROPIC);
     _section
         ->process(line, lineNumber, _settings, _engine->get_simulationBox());
-    EXPECT_TRUE(_engine->get_simulationBox().getBox().allowChangeOfAngles());
+    EXPECT_TRUE(_engine->get_simulationBox().get_box()->allowChangeOfAngles());
 }
 
 TEST_F(TestBoxSection, testMMMDRefusesATriclinicBox)

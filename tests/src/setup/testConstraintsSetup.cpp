@@ -59,21 +59,17 @@ namespace
     {
         auto &simBox = engine.get_simulationBox();
 
-        molsys::Molecule molecule;
+        molsys::Molecule molecule{MolType{0}};
 
-        auto atom1 = std::make_shared<molsys::Atom>();
-        atom1->setPosition(position1);
-        atom1->setMass(1.0 * g_per_mol);
-        molecule.addAtom(atom1);
-        simBox.addAtom(atom1);
+        molsys::Atom atom1;
+        atom1.set_position(position1);
+        atom1.set_mass(1.0 * g_per_mol);
 
-        auto atom2 = std::make_shared<molsys::Atom>();
-        atom2->setPosition(position2);
-        atom2->setMass(1.0 * g_per_mol);
-        molecule.addAtom(atom2);
-        simBox.addAtom(atom2);
+        molsys::Atom atom2;
+        atom2.set_position(position2);
+        atom2.set_mass(1.0 * g_per_mol);
 
-        simBox.addMolecule(molecule);
+        simBox.addMolecule({.molecule = molecule, .atoms = {atom1, atom2}});
 
         molsys::OrthorhombicBox orthoBox{
             {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -90,14 +86,15 @@ namespace
         Distance        bondLength
     )
     {
-        auto &simBox   = engine.get_simulationBox();
-        auto &molecule = simBox.getMolecules().back();
+        auto &simBox = engine.get_simulationBox();
+        auto  molecule =
+            simBox.getMolView(MoleculeIndex{simBox.getNumberOfMolecules() - 1});
 
         const constraints::BondConstraint bondConstraint(
-            &molecule,
-            &molecule,
-            AtomIndex{0},
-            AtomIndex{1},
+            molecule,
+            molecule,
+            MolecularAtomIndex{0},
+            MolecularAtomIndex{1},
             bondLength
         );
 
@@ -115,24 +112,20 @@ namespace
 
         molsys::MoleculeType moleculeType{kMShakeMolType};
         moleculeType.setNumberOfAtoms(2);
-        moleculeType.addAtomName("H");
-        moleculeType.addAtomName("O");
-        simBox.addMoleculeType(moleculeType);
+        moleculeType.add_atomNames("H");
+        moleculeType.add_atomNames("O");
+        simBox.add_moleculeTypes(moleculeType);
 
-        molsys::Molecule molecule;
-        molecule.setMoltype(kMShakeMolType);
+        molsys::Molecule molecule{MolType{0}};
+        molecule.set_moltype(kMShakeMolType);
 
-        auto atom1 = std::make_shared<molsys::Atom>();
-        atom1->setPosition(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-        molecule.addAtom(atom1);
-        simBox.addAtom(atom1);
+        molsys::Atom atom1;
+        atom1.set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
 
-        auto atom2 = std::make_shared<molsys::Atom>();
-        atom2->setPosition(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
-        molecule.addAtom(atom2);
-        simBox.addAtom(atom2);
+        molsys::Atom atom2;
+        atom2.set_position(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
 
-        simBox.addMolecule(molecule);
+        simBox.addMolecule({.molecule = molecule, .atoms = {atom1, atom2}});
 
         molsys::OrthorhombicBox orthoBox{
             {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -157,7 +150,7 @@ TEST_F(TestSetup, constraintsSetupComputesRefBondLengthsForShake)
     addBondConstraintToLastMolecule(*_engine, 1.0 * angstrom);
 
     auto &simBox = _engine->get_simulationBox();
-    simBox.setDegreesOfFreedom(10);
+    simBox.set_degreesOfFreedom(10);
 
     setup::ConstraintsSetup constraintsSetup(*_engine);
     EXPECT_NO_THROW(constraintsSetup.setup());
@@ -169,7 +162,7 @@ TEST_F(TestSetup, constraintsSetupComputesRefBondLengthsForShake)
         linalg::Vec3D(-1.0, 0.0, 0.0) * angstrom
     );
     EXPECT_EQ(constraints.getNumberOfBondConstraints(), 1);
-    EXPECT_EQ(simBox.getDegreesOfFreedom(), 9);
+    EXPECT_EQ(simBox.get_degreesOfFreedom(), 9);
 }
 
 /**
@@ -186,7 +179,7 @@ TEST_F(TestSetup, constraintsSetupRunsMShakeAndReducesDegreesOfFreedom)
     setupMShakeMoleculeType(*_engine);
 
     auto &simBox = _engine->get_simulationBox();
-    simBox.setDegreesOfFreedom(10);
+    simBox.set_degreesOfFreedom(10);
 
     setup::ConstraintsSetup constraintsSetup(*_engine);
     EXPECT_NO_THROW(constraintsSetup.setup());
@@ -195,7 +188,7 @@ TEST_F(TestSetup, constraintsSetupRunsMShakeAndReducesDegreesOfFreedom)
 
     EXPECT_EQ(constraints.getMShakeReferences().size(), 1);
     EXPECT_EQ(constraints.getNumberOfMShakeConstraints(simBox), 1);
-    EXPECT_EQ(simBox.getDegreesOfFreedom(), 9);
+    EXPECT_EQ(simBox.get_degreesOfFreedom(), 9);
 }
 
 /**
@@ -206,7 +199,7 @@ TEST_F(TestSetup, constraintsSetupRunsMShakeAndReducesDegreesOfFreedom)
 TEST_F(TestSetup, constraintsSetupNoOpWhenNoConstraintsActive)
 {
     auto &simBox = _engine->get_simulationBox();
-    simBox.setDegreesOfFreedom(10);
+    simBox.set_degreesOfFreedom(10);
 
     setup::ConstraintsSetup constraintsSetup(*_engine);
     EXPECT_NO_THROW(constraintsSetup.setup());
@@ -215,7 +208,7 @@ TEST_F(TestSetup, constraintsSetupNoOpWhenNoConstraintsActive)
 
     EXPECT_EQ(constraints.getNumberOfBondConstraints(), 0);
     EXPECT_TRUE(constraints.getMShakeReferences().empty());
-    EXPECT_EQ(simBox.getDegreesOfFreedom(), 10);
+    EXPECT_EQ(simBox.get_degreesOfFreedom(), 10);
 }
 
 /**
@@ -225,11 +218,11 @@ TEST_F(TestSetup, constraintsSetupNoOpWhenNoConstraintsActive)
 TEST_F(TestSetup, setupConstraintsWrapperSkipsWhenInactive)
 {
     auto &simBox = _engine->get_simulationBox();
-    simBox.setDegreesOfFreedom(5);
+    simBox.set_degreesOfFreedom(5);
 
     EXPECT_NO_THROW(setup::setupConstraints(*_engine));
 
-    EXPECT_EQ(simBox.getDegreesOfFreedom(), 5);
+    EXPECT_EQ(simBox.get_degreesOfFreedom(), 5);
 }
 
 /**
@@ -248,7 +241,7 @@ TEST_F(TestSetup, setupConstraintsWrapperRunsWhenShakeActive)
     addBondConstraintToLastMolecule(*_engine, 1.0 * angstrom);
 
     auto &simBox = _engine->get_simulationBox();
-    simBox.setDegreesOfFreedom(10);
+    simBox.set_degreesOfFreedom(10);
 
     EXPECT_NO_THROW(setup::setupConstraints(*_engine));
 
@@ -258,7 +251,7 @@ TEST_F(TestSetup, setupConstraintsWrapperRunsWhenShakeActive)
         constraints.getBondConstraints()[0].getShakeDistanceRef(),
         linalg::Vec3D(-1.0, 0.0, 0.0) * angstrom
     );
-    EXPECT_EQ(simBox.getDegreesOfFreedom(), 9);
+    EXPECT_EQ(simBox.get_degreesOfFreedom(), 9);
 }
 
 /**

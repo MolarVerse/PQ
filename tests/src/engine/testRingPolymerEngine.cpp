@@ -30,6 +30,7 @@
 #include "ringPolymerqmmdEngine.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
+#include "strongTypes.hpp"
 #include "units/units.hpp"
 #include "vector3d.hpp"
 #include "vectorNear.hpp"
@@ -69,19 +70,16 @@ void TestRingPolymerEngine::SetUp()
         false
     );
 
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->setName("O");
-    atom->setMass(16.0 * g_per_mol);
+    molsys::Atom atom;
+    atom.set_name("O");
+    atom.set_mass(16.0 * g_per_mol);
 
     molsys::Molecule molecule{MolType{1}};
-    molecule.addAtom(atom);
-    box.addAtom(atom);
-    box.addMolecule(molecule);
+    box.addMolecule({.molecule = molecule, .atoms = {atom}});
 
     for (auto bead = 0; bead < nBeads; ++bead)
     {
-        molsys::SimulationBox copy;
-        copy.copy(box);
+        molsys::SimulationBox copy = box;
         _engine->addRingPolymerBead(copy);
     }
     _engine->resizeRingPolymerBeadPhysicalData(nBeads);
@@ -94,14 +92,16 @@ void TestRingPolymerEngine::SetUp()
 void TestRingPolymerEngine::_placeBeads(double firstX, double secondX)
 {
     auto &beads = _engine->getRingPolymerBeads();
-    beads[0].getAtom(0).setPosition(linalg::Vec3D{firstX, 0.0, 0.0} * angstrom);
-    beads[1].getAtom(0).setPosition(
-        linalg::Vec3D{secondX, 0.0, 0.0} * angstrom
-    );
+    beads[0]
+        .get_atoms(GlobalAtomIndex{0})
+        .set_position(linalg::Vec3D{firstX, 0.0, 0.0} * angstrom);
+    beads[1]
+        .get_atoms(GlobalAtomIndex{0})
+        .set_position(linalg::Vec3D{secondX, 0.0, 0.0} * angstrom);
 
     for (auto &bead : beads)
     {
-        bead.getAtom(0).setForce(Force3D::zero());
+        bead.get_atoms(GlobalAtomIndex{0}).set_force(Force3D::zero());
     }
     for (auto &data : _engine->getRingPolymerBeadsPhysicalData())
     {
@@ -116,7 +116,7 @@ TEST_F(TestRingPolymerEngine, couplingUsesTheMinimumImage)
 
     _placeBeads(4.9, 5.1);
     _engine->coupleRingPolymerBeads();
-    const auto force  = beads[0].getAtom(0).getForce();
+    const auto force  = beads[0].get_atoms(GlobalAtomIndex{0}).get_force();
     const auto energy = data[0].get_ringPolymerEnergy();
 
     // the second bead wrapped into the box: the same 0.2 Å spring
@@ -124,9 +124,10 @@ TEST_F(TestRingPolymerEngine, couplingUsesTheMinimumImage)
     _engine->coupleRingPolymerBeads();
 
     EXPECT_VECTOR_NEAR(
-        beads[0].getAtom(0).getForce().numerical_value_in(
-            kcal_per_mol / angstrom
-        ),
+        beads[0]
+            .get_atoms(GlobalAtomIndex{0})
+            .get_force()
+            .numerical_value_in(kcal_per_mol / angstrom),
         force.numerical_value_in(kcal_per_mol / angstrom),
         1e-9
     );
@@ -146,8 +147,8 @@ TEST_F(TestRingPolymerEngine, centroidUsesTheMinimumImage)
 
     EXPECT_VECTOR_NEAR(
         _engine->get_simulationBox()
-            .getAtom(0)
-            .getPosition()
+            .get_atoms(GlobalAtomIndex{0})
+            .get_position()
             .numerical_value_in(angstrom),
         linalg::Vec3D({4.9, 0.0, 0.0}),
         1e-12

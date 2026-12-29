@@ -41,18 +41,18 @@
 
 namespace
 {
-    std::shared_ptr<molsys::Atom> makeAtom(
+    molsys::Atom makeAtom(
         const char          *name,
         const linalg::Vec3D &position,
         double               charge
     )
     {
-        auto atom = std::make_shared<molsys::Atom>();
-        atom->setName(name);
-        atom->setPosition(position * angstrom);
-        atom->setVelocity(2.0 * position * angstrom / s);
-        atom->setForce(-position * kcal_per_mol / angstrom);
-        atom->setPartialCharge(charge * elementary_charge);
+        molsys::Atom atom;
+        atom.set_name(name);
+        atom.set_position(position * angstrom);
+        atom.set_velocity(2.0 * position * angstrom / s);
+        atom.set_force(-position * kcal_per_mol / angstrom);
+        atom.set_partialCharge(charge * elementary_charge);
         return atom;
     }
 
@@ -71,17 +71,13 @@ namespace
         const auto argon    = makeAtom("Ar", {7.0, 8.0, 9.0}, 0.0);
 
         molsys::Molecule water{MolType{1}};
-        water.addAtom(hydrogen);
-        water.addAtom(oxygen);
 
         molsys::Molecule noble{MolType{2}};
-        noble.addAtom(argon);
 
-        simulationBox.addMolecule(water);
-        simulationBox.addMolecule(noble);
-        simulationBox.addAtom(hydrogen);
-        simulationBox.addAtom(oxygen);
-        simulationBox.addAtom(argon);
+        simulationBox.addMolecule(
+            {.molecule = water, .atoms = {hydrogen, oxygen}}
+        );
+        simulationBox.addMolecule({.molecule = noble, .atoms = {argon}});
 
         return simulationBox;
     }
@@ -125,7 +121,7 @@ TEST(TestFrame, copiesAtomsInMoleculeOrder)
 TEST(TestFrame, qmChargeReplacesPartialCharge)
 {
     auto simulationBox = makeSimulationBox();
-    simulationBox.getAtoms()[1]->setQMCharge(-0.5 * elementary_charge);
+    simulationBox.get_atoms()[1].set_qmCharge(-0.5 * elementary_charge);
 
     const out::Frame frame{simulationBox};
 
@@ -140,10 +136,10 @@ TEST(TestFrame, doesNotFollowLaterChanges)
     auto             simulationBox = makeSimulationBox();
     const out::Frame frame{simulationBox};
 
-    simulationBox.getAtoms()[0]->setPosition(
+    simulationBox.get_atoms()[0].set_position(
         linalg::Vec3D(0.0, 0.0, 0.0) * angstrom
     );
-    simulationBox.getBox().scaleBox(linalg::diagonalMatrix(2.0));
+    simulationBox.get_box()->scaleBox(linalg::diagonalMatrix(2.0));
 
     EXPECT_EQ(frame.atoms[0].position, linalg::Vec3D(1.0, 2.0, 3.0) * angstrom);
     EXPECT_EQ(

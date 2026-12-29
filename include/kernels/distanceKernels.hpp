@@ -28,6 +28,7 @@
 namespace molsys
 {
     class SimulationBox;   // forward declaration
+    class Atom;            // forward declaration
 }   // namespace molsys
 
 namespace kernel

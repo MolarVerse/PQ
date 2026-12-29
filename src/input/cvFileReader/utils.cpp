@@ -106,4 +106,5 @@ namespace input::cv
         }
         return result;
     }
+
 }   // namespace input::cv

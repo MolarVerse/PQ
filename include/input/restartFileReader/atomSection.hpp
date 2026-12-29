@@ -66,10 +66,8 @@ namespace input::restartFile
             std::vector<std::string> &lineElements,
             size_t                    lineNumber
         );
-        static void _processAtomLine(
-            std::vector<std::string> &lineElements,
-            molsys::SimulationBox    &simulationBox,
-            molsys::Molecule         &molecule
+        static molsys::Atom _processAtomLine(
+            std::vector<std::string> &lineElements
         );
 
         static void _processQMAtomLine(
@@ -79,7 +77,7 @@ namespace input::restartFile
 
         void _checkAtomLine(
             std::vector<std::string> &lineElements,
-            const molsys::Molecule   &molecule,
+            size_t                    numberOfAtoms,
             size_t                   &lineNumber
         );
 

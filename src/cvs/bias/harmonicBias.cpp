@@ -51,19 +51,20 @@ namespace cv
      * Apply the harmonic bias to the simulation box.
      *
      * @param simulationBox The simulation box containing the system.
-     * @return The energy contribution from the harmonic bias.
+     * @return The energy and virial contribution from the harmonic bias.
      */
     template <typename Q>
-    EnergyPerMol HarmonicBias<Q>::evaluate(
+    std::pair<EnergyPerMol, VirialPerMol> HarmonicBias<Q>::evaluate(
         const molsys::SimulationBox& simulationBox
     )
     {
         const auto value = _cv->calculate(simulationBox);
         const auto delta = _cv->difference(value, _target);
 
-        _cv->applyBiasForce(simulationBox, _forceConstant * delta);
+        const auto virial =
+            _cv->applyBiasForce(simulationBox, _forceConstant * delta);
 
-        return 0.5 * _forceConstant * delta * delta;
+        return {0.5 * _forceConstant * delta * delta, virial};
     }
 
     /**
@@ -87,7 +88,7 @@ namespace cv
      * @return The description of the bias.
      */
     template <typename Q>
-    std::string HarmonicBias<Q>::describe() const
+    std::string HarmonicBias<Q>::getDescription() const
     {
         if constexpr (std::is_same_v<Q, Angle>)
         {

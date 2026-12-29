@@ -1,0 +1,1 @@
+- Resetting the angular momentum (`nreset_angular`, `freset_angular`) of a linear system (for example a diatomic molecule) or of a single atom no longer gives NaN velocities: the inertia tensor of such a system is singular, and the rotation is now found with its pseudo inverse.
