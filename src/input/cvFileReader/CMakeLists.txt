@@ -4,6 +4,11 @@ add_library(cvFileReader
     cvSection.cpp
     biasSection.cpp
     utils.cpp
+    cvFileFinalizer.cpp
+    cvFileAtomsSection.cpp
+    cvFileMassWeightedSection.cpp
+    cvFileCvsSection.cpp
+    rawCvSpecManager.cpp
 )
 
 target_include_directories(cvFileReader
@@ -16,6 +21,8 @@ target_link_libraries(cvFileReader
     commonInput
     settings
     cvs
+    PRIVATE
+    inputFileParser
 )
 
 install(TARGETS cvFileReader

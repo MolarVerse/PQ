@@ -26,6 +26,7 @@
 #include <string>
 
 #include "collectiveVariable.hpp"
+#include "cvs/cv/atomicCV.hpp"
 
 namespace molsys
 {
@@ -35,6 +36,22 @@ namespace molsys
 
 namespace cv
 {
+    /**
+     * @struct DihedralResult
+     *
+     * @brief Holds the result of the dihedral angle calculation, including
+     * the relevant position vectors and the calculated angle.
+     */
+    struct DihedralResult
+    {
+        Pos3D        dPosition12;
+        Pos3D        dPosition23;
+        Pos3D        dPosition43;
+        PosSquared3D crossPosition123;
+        PosSquared3D crossPosition432;
+        Angle        phi;
+    };
+
     /**
      * @class DihedralCV
      *
@@ -48,27 +65,16 @@ namespace cv
      * directly comparable to any existing dihedral force field output for
      * the same four atoms
      */
-    class DihedralCV : public CollectiveVariable<Angle>
+    class DihedralCV : public AtomicCV<Angle, DihedralResult>
     {
        public:
         static constexpr std::size_t nAtoms = 4;
 
-        DihedralCV(
-            molsys::Atom *atom1,
-            molsys::Atom *atom2,
-            molsys::Atom *atom3,
-            molsys::Atom *atom4,
-            CVLabel       label
-        );
+        using AtomicCV<Angle, DihedralResult>::AtomicCV;
 
         [[nodiscard]]
         Angle calculate(
             const molsys::SimulationBox &simulationBox
-        ) const override;
-
-        void applyBiasForce(
-            const molsys::SimulationBox &simulationBox,
-            const AngleForce            &dEdCV
         ) const override;
 
         [[nodiscard]]
@@ -78,6 +84,17 @@ namespace cv
         ) const override;
 
         [[nodiscard]] std::string describe() const override;
+
+       private:
+        [[nodiscard]]
+        DihedralResult _computeCache(
+            const molsys::SimulationBox &simulationBox
+        ) const override;
+
+        void _addForces(
+            const molsys::SimulationBox &simulationBox,
+            const AngleForce            &dEdCV
+        ) const override;
     };
 
 }   // namespace cv

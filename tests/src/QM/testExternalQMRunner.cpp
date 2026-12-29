@@ -337,9 +337,10 @@ void ExternalQMRunnerTest::SetUp()
     _settings.qmSettings.set_qmLoopTimeLimitByUser(0.0 * s);
     _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
 
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->setName("H");
-    _simulationBox.addAtom(atom);
+    molsys::Atom atom;
+    atom.set_name("H");
+    molsys::Molecule molecule(MolType{0});
+    _simulationBox.addMolecule({.molecule = molecule, .atoms = {atom}});
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -539,9 +540,10 @@ TEST_F(ExternalQMRunnerTest, rejectsNonFiniteForces)
 
 TEST_F(ExternalQMRunnerTest, rejectsIncompleteCharges)
 {
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->setName("H");
-    _simulationBox.addAtom(atom);
+    molsys::Atom atom;
+    atom.set_name("H");
+    molsys::Molecule molecule(MolType{0});
+    _simulationBox.addMolecule({.molecule = molecule, .atoms = {atom}});
 
     writeFile(_settings.fileSettings.get_qmChargesTempFile(), "0\n");
 
@@ -583,7 +585,7 @@ TEST_F(ExternalQMRunnerTest, rejectsIncompleteStressTensor)
     EXPECT_THROW_MSG(
         _readStressTensor(
             *_dftbRunner,
-            _simulationBox.getBox(),
+            *_simulationBox.get_box(),
             _physicalData,
             fileName
         ),
@@ -602,7 +604,7 @@ TEST_F(ExternalQMRunnerTest, rejectsNonFiniteStressTensor)
     EXPECT_THROW_MSG(
         _readStressTensor(
             *_dftbRunner,
-            _simulationBox.getBox(),
+            *_simulationBox.get_box(),
             _physicalData,
             _settings.fileSettings.get_stressTensorTempFile()
         ),
@@ -796,10 +798,11 @@ void QMWriterTest::SetUp()
 
 void QMWriterTest::_addAtom(const std::string &name, const Pos3D &position)
 {
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->setName(name);
-    atom->setPosition(position);
-    _simulationBox.addAtom(atom);
+    molsys::Atom atom;
+    atom.set_name(name);
+    atom.set_position(position);
+    molsys::Molecule molecule(MolType{0});
+    _simulationBox.addMolecule({.molecule = molecule, .atoms = {atom}});
 }
 
 void QMWriterTest::_addMolecule(
@@ -809,19 +812,21 @@ void QMWriterTest::_addMolecule(
     const Charge      &charge
 )
 {
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->setName("X");
-    atom->setPosition(position);
-    atom->setPartialCharge(charge);
+    molsys::Atom atom;
+    atom.set_name("X");
+    atom.set_position(position);
+    atom.set_partialCharge(charge);
 
-    auto molecule = molsys::Molecule();
-    molecule.addAtom(atom);
-    molecule.setHybridZone(zone);
+    auto molecule = molsys::Molecule(MolType{0});
+    molecule.set_hybridZone(zone);
 
     if (!active)
-        molecule.deactivateMolecule();
+    {
+        atom.set_isActive(false);
+        molecule.set_isActive(false);
+    }
 
-    _simulationBox.addMolecule(molecule);
+    _simulationBox.addMolecule({.molecule = molecule, .atoms = {atom}});
 }
 
 void QMWriterTest::_addPointChargeMolecules()

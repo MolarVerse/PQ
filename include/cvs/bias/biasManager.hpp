@@ -28,9 +28,7 @@
 #include <span>
 #include <vector>
 
-#include "cvs/bias/bias.hpp"
-#include "cvs/cv/cvRegistry.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvAliases.hpp"
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 
@@ -46,6 +44,27 @@ namespace physicalData
 
 namespace cv
 {
+    class Bias;
+    struct CVSpec;
+
+    /**
+     * @brief Manages the caching of collective variable values.
+     *
+     * @details This class is responsible for clearing the cv caches
+     */
+    class CVCacheManager
+    {
+       private:
+        mstd::Ref<CVRegistry> _cvRegistry;
+
+       public:
+        explicit CVCacheManager(CVRegistry &cvRegistry);
+        ~CVCacheManager();
+
+       private:
+        void _clearCache();
+    };
+
     /**
      * @brief Manages the application of biases to collective variables.
      *
@@ -78,8 +97,9 @@ namespace cv
         std::vector<BiasEntry> _biasEntries;
 
        public:
-        BiasManager() = default;
+        BiasManager();
         BiasManager(CVRegistry cvRegistry, std::span<const CVSpec> cvSpecs);
+        ~BiasManager();
 
         void apply(
             const molsys::SimulationBox &simulationBox,
@@ -94,10 +114,11 @@ namespace cv
        private:
         void _updateCVValues(const molsys::SimulationBox &simulationBox);
 
-        [[nodiscard]] VirialPerMol _applyBias(
+        [[nodiscard]]
+        static VirialPerMol _applyBias(
             BiasEntry                   &entry,
             const molsys::SimulationBox &simulationBox
-        ) const;
+        );
     };
 }   // namespace cv
 

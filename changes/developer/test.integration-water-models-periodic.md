@@ -1,0 +1,1 @@
+- Water model integration tests: the periodic cases now cross the box boundary, between the two waters and through a water. Before, PQ moved the second water back next to the first, so no case tested the periodic image.

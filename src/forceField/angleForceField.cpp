@@ -44,8 +44,8 @@ namespace ff
      * @param type
      */
     AngleForceField::AngleForceField(
-        const std::vector<molsys::Molecule *> &molecules,
-        const std::vector<AtomIndex>          &atomIndices,
+        const std::vector<molsys::MolView>    &molecules,
+        const std::vector<MolecularAtomIndex> &atomIndices,
         AngleId                                type
     )
         : Angle(molecules, atomIndices), _type(type)
@@ -75,23 +75,20 @@ namespace ff
     )
     {
         const auto &molecules = get_molecules();
-        auto       *molecule1 = molecules[0];
-        auto       *molecule2 = molecules[1];
-        auto       *molecule3 = molecules[2];
 
-        const bool allInactive = !molecule1->isActive() &&
-                                 !molecule2->isActive() &&
-                                 !molecule3->isActive();
-
-        if (allInactive)
+        if (molsys::allInactive(molecules))
             return;
+
+        auto molecule1 = molecules[0];
+        auto molecule2 = molecules[1];
+        auto molecule3 = molecules[2];
 
         const auto &atomIndices = get_atomIndices();
 
         // central position of alpha
-        const auto position1 = molecule1->getAtomPosition(atomIndices[0]);
-        const auto position2 = molecule2->getAtomPosition(atomIndices[1]);
-        const auto position3 = molecule3->getAtomPosition(atomIndices[2]);
+        const auto position1 = molecule1.getAtomPosition(atomIndices[0]);
+        const auto position2 = molecule2.getAtomPosition(atomIndices[1]);
+        const auto position3 = molecule3.getAtomPosition(atomIndices[2]);
 
         auto dPosition12 = position1 - position2;
         auto dPosition13 = position1 - position3;
@@ -128,14 +125,14 @@ namespace ff
             auto force = forceMagnitude / distance12Squared;
             forcexyz   = force * cross(dPosition12, normalPosition);
 
-            molecule1->addAtomForce(atomIndices[0], -forcexyz);
-            molecule2->addAtomForce(atomIndices[1], forcexyz);
+            molecule1.addAtomForce(atomIndices[0], -forcexyz);
+            molecule2.addAtomForce(atomIndices[1], forcexyz);
 
             force    = forceMagnitude / distance13Squared;
             forcexyz = force * cross(normalPosition, dPosition13);
 
-            molecule1->addAtomForce(atomIndices[0], -forcexyz);
-            molecule3->addAtomForce(atomIndices[2], forcexyz);
+            molecule1.addAtomForce(atomIndices[0], -forcexyz);
+            molecule3.addAtomForce(atomIndices[2], forcexyz);
         }
 
         if (_isLinker)
@@ -168,15 +165,16 @@ namespace ff
                 Quantity smF = 0.0;
 
                 if (smoothing == HOTSPOT &&
-                    molecule1->getHybridZone() == molsys::HybridZone::SMOOTHING)
-                    smF = molecule1->getSmoothingFactor();
+                    molecule1.get_molInfo()->get_hybridZone() ==
+                        molsys::HybridZone::SMOOTHING)
+                    smF = molecule1.get_molInfo()->getSmoothingFactor();
 
                 physicalData.addVirial(
                     tensorProduct(dPosition23, forcexyz) * (1 - smF)
                 );
 
-                molecule2->addAtomForce(atomIndices[1], forcexyz);
-                molecule3->addAtomForce(atomIndices[2], -forcexyz);
+                molecule2.addAtomForce(atomIndices[1], forcexyz);
+                molecule3.addAtomForce(atomIndices[2], -forcexyz);
             }
         }
     }

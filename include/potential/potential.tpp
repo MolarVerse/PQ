@@ -96,10 +96,10 @@ namespace pot
     {
         const auto useQMCharges = _hybridSettings->get_useQMCharges();
 
-        if (atom.getQMCharge() && useQMCharges)
-            return atom.getQMCharge().value();
+        if (atom.get_qmCharge() && useQMCharges)
+            return atom.get_qmCharge().value();
 
-        return atom.getPartialCharge();
+        return atom.get_partialCharge();
     }
 
     /**
@@ -116,7 +116,7 @@ namespace pot
         molsys::Atom &atom
     ) const
     {
-        return atom.getPartialCharge();
+        return atom.get_partialCharge();
     }
 
 }   // namespace pot

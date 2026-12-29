@@ -26,6 +26,7 @@
 #include <string>
 
 #include "collectiveVariable.hpp"
+#include "cvs/cv/atomicCV.hpp"
 
 namespace molsys
 {
@@ -45,26 +46,16 @@ namespace cv
      * between vectors (position[0] - position[1]) and
      * (position[0] - position[2])
      */
-    class AngleCV : public CollectiveVariable<Angle>
+    class AngleCV : public AtomicCV<Angle>
     {
        public:
         static constexpr std::size_t nAtoms = 3;
 
-        AngleCV(
-            molsys::Atom *vertexAtom,
-            molsys::Atom *atom2,
-            molsys::Atom *atom3,
-            CVLabel       label
-        );
+        using AtomicCV<Angle>::AtomicCV;
 
         [[nodiscard]]
         Angle calculate(
             const molsys::SimulationBox &simulationBox
-        ) const override;
-
-        void applyBiasForce(
-            const molsys::SimulationBox &simulationBox,
-            const AngleForce            &dEdCV
         ) const override;
 
         [[nodiscard]]
@@ -74,6 +65,17 @@ namespace cv
         ) const override;
 
         [[nodiscard]] std::string describe() const override;
+
+       private:
+        [[nodiscard]]
+        Angle _computeCache(
+            const molsys::SimulationBox &simulationBox
+        ) const override;
+
+        void _addForces(
+            const molsys::SimulationBox &simulationBox,
+            const AngleForce            &dEdCV
+        ) const override;
     };
 
 }   // namespace cv

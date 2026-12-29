@@ -114,7 +114,7 @@ namespace thermostat
     ) const
     {
         const auto degreesOfFreedom =
-            static_cast<double>(simulationBox.getDegreesOfFreedom());
+            static_cast<double>(simulationBox.get_degreesOfFreedom());
         const auto couplingFreq        = _nhSettings->get_nhCouplingFreq();
         const auto couplingFreqSquared = couplingFreq * couplingFreq;
         const auto thermalEnergyTarget =

@@ -203,12 +203,12 @@ namespace setup
         nonCoulPot.setupNonCoulombicCutoffs();
 
         const auto &extToIntVDWTypes =
-            simBox.getExternalToInternalGlobalVDWTypes();
+            simBox.get_externalToInternalGlobalVDWTypes();
 
         simBox.setupExternalToInternalGlobalVdwTypesMap();
         nonCoulPot.determineInternalGlobalVdwTypes(extToIntVDWTypes);
 
-        const auto nGlobalVdwTypes = simBox.getExternalGlobalVdwTypes().size();
+        const auto nGlobalVdwTypes = simBox.get_externalGlobalVdwTypes().size();
         auto selfNonCoulPairs = nonCoulPot.getSelfInteractionNonCoulPairs();
 
         if (selfNonCoulPairs.size() != nGlobalVdwTypes)
@@ -309,7 +309,7 @@ namespace setup
         {
             auto      &simBox = _engine.get_simulationBox();
             const auto nGlobalVdwTypes =
-                simBox.getExternalGlobalVdwTypes().size();
+                simBox.get_externalGlobalVdwTypes().size();
 
             log.writeSetupInfo(
                 std::format("Non-coulombic potential: ForceField")

@@ -46,7 +46,7 @@ namespace thermostat
         const std::string           &thermostatName
     )
     {
-        if (simulationBox.getDegreesOfFreedom() == 0)
+        if (simulationBox.get_degreesOfFreedom() == 0)
         {
             throw exc::UserInputException(
                 "Cannot apply " + thermostatName +

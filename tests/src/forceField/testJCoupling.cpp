@@ -27,6 +27,7 @@
 #include "jCouplingForceField.hpp"
 #include "jCouplingType.hpp"
 #include "molecule.hpp"
+#include "simulationBox.hpp"
 #include "units/units.hpp"
 
 /* ---------- JCouplingType ---------- */
@@ -149,16 +150,23 @@ TEST(TestJCouplingType, symmetryFlagSetters)
 
 TEST(TestJCouplingForceField, settersAndGetters)
 {
-    molsys::Molecule        molecule;
+    molsys::Molecule      molecule{MolType{0}};
+    molsys::SimulationBox box;
+    box.addMolecule({.molecule = molecule, .atoms = {}});
+    auto molView = box.getMolView(MoleculeIndex{0});
+
     ff::JCouplingForceField forceField(
-        std::vector<molsys::Molecule *>{
-            &molecule,
-            &molecule,
-            &molecule,
-            &molecule
+        std::vector<molsys::MolView>{
+            molView,
+            molView,
+            molView,
+            molView
 
         },
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         42
     );
 
@@ -181,15 +189,17 @@ TEST(TestJCouplingForceField, settersAndGetters)
 
 TEST(TestJCouplingForceField, symmetryFlagsDefaultTrue)
 {
-    molsys::Molecule        molecule;
+    molsys::Molecule      molecule{MolType{0}};
+    molsys::SimulationBox box;
+    box.addMolecule({.molecule = molecule, .atoms = {}});
+    auto molView = box.getMolView(MoleculeIndex{0});
+
     ff::JCouplingForceField forceField(
-        std::vector<molsys::Molecule *>{
-            &molecule,
-            &molecule,
-            &molecule,
-            &molecule
-        },
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        std::vector<molsys::MolView>{molView, molView, molView, molView},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         0
     );
 

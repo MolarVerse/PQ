@@ -1,0 +1,1 @@
+- Add unit tests for the difference-of-CVs collective variable: the `DifferenceCV` (values, cache, forces by finite differences, virial), its creation in the `BiasFactory`, and its handling in the CV file reader (parsing, checks, cycles, bias targets).

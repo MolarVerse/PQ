@@ -1,0 +1,1 @@
+- Add an integration test of M-SHAKE with several molecule types and the force field: distances, bond velocities, energy and momentum conservation and the degrees of freedom.

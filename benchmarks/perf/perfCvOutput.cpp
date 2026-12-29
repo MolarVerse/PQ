@@ -47,12 +47,13 @@ int main()
 {
     constexpr std::size_t nMolecules = 8;
 
-    const auto simulationBox = benchSetup::makePopulatedBox(
+    auto simulationBox = benchSetup::makePopulatedBox(
         {.nMolecules = nMolecules, .nAtomsPerMol = 4}
     );
-    auto biasManager  = benchSetup::makeBiasManager(simulationBox, nMolecules);
+    std::unique_ptr<cv::BiasManager> biasManager;
+    benchSetup::makeBiasManager(biasManager, simulationBox, nMolecules);
     auto physicalData = physicalData::PhysicalData();
-    biasManager.apply(simulationBox, physicalData);
+    biasManager->apply(simulationBox, physicalData);
 
     const auto directory =
         std::filesystem::temp_directory_path() / "pq_perf_cv_output";
@@ -69,7 +70,7 @@ int main()
 
     for (std::uint64_t i = 0; i < 1000; ++i)
     {
-        output.write(i, static_cast<double>(i) * ps, biasManager);
+        output.write(i, static_cast<double>(i) * ps, *biasManager);
     }
 
     output.close();
