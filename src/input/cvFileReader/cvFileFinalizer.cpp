@@ -29,6 +29,7 @@
 #include "cvs/cvInfo/cvSpec.hpp"
 #include "cvs/cvInfo/cvSpecManager.hpp"
 #include "cvs/cvInfo/cvValueInfo.hpp"
+#include "cvs/cvInfo/steerProtocol.hpp"
 #include "input/cvFileReader/cvFileAtomsSection.hpp"
 #include "input/cvFileReader/cvFileCvsSection.hpp"
 #include "input/cvFileReader/cvFileMassWeightedSection.hpp"
@@ -200,7 +201,16 @@ namespace input::cv
                         );
                     }
 
-                    _checkTarget(arg, valueInfo->second);
+                    _checkTarget(arg.target, arg.lineNumber, valueInfo->second);
+                    if (arg.steeredAddons.has_value())
+                    {
+                        _checkTarget(
+                            arg.steeredAddons->target,
+                            arg.lineNumber,
+                            valueInfo->second
+                        );
+                    }
+
                     _addHarmonic(
                         biasSpecManager,
                         arg,
@@ -219,11 +229,15 @@ namespace input::cv
      * of the CV is only known after both sections are read. Dihedrals accept
      * both common conventions, -180 to 180 and 0 to 360 degrees.
      *
-     * @param bias The bias with the target as given in the file.
+     * @param target The target value of the bias as specified in the input
+     * file.
+     * @param lineNumber The line number in the input file where the bias is
+     * defined.
      * @param cvValueInfo The value type of the CV the bias acts on.
      */
     void CVFileFinalizer::_checkTarget(
-        const RawHarmonicSpec   &bias,
+        double                   target,
+        size_t                   lineNumber,
         const ::cv::CVValueInfo &cvValueInfo
     )
     {
@@ -231,14 +245,14 @@ namespace input::cv
         {
             case CVValueType::Distance:
             {
-                if (!cvValueInfo.isSigned && bias.target < 0.0)
+                if (!cvValueInfo.isSigned && target < 0.0)
                 {
                     throw exc::CVFileException(
                         std::format(
                             "Line {}: the target of a bias on a distance "
                             "must not be negative, got {}",
-                            bias.lineNumber,
-                            bias.target
+                            lineNumber,
+                            target
                         )
                     );
                 }
@@ -248,18 +262,18 @@ namespace input::cv
             {
                 if (cvValueInfo.isPeriodic)
                 {
-                    if (bias.target < _minPeriodicAngleTarget ||
-                        bias.target > _maxPeriodicAngleTarget)
+                    if (target < _minPeriodicAngleTarget ||
+                        target > _maxPeriodicAngleTarget)
                     {
                         throw exc::CVFileException(
                             std::format(
                                 "Line {}: the target of a bias on a periodic "
                                 "angle has to be between {} and {} degrees, "
                                 "got {}",
-                                bias.lineNumber,
+                                lineNumber,
                                 _minPeriodicAngleTarget,
                                 _maxPeriodicAngleTarget,
-                                bias.target
+                                target
                             )
                         );
                     }
@@ -271,24 +285,58 @@ namespace input::cv
                             ? std::pair{-_maxAngleTarget, _maxAngleTarget}
                             : std::pair{0.0, _maxAngleTarget};
 
-                    if (bias.target < angleLimits.first ||
-                        bias.target > angleLimits.second)
+                    if (target < angleLimits.first ||
+                        target > angleLimits.second)
                     {
                         throw exc::CVFileException(
                             std::format(
                                 "Line {}: the target of a bias on a "
                                 "non-periodic angle has to be between {} and "
                                 "{} degrees, got {}",
-                                bias.lineNumber,
+                                lineNumber,
                                 angleLimits.first,
                                 angleLimits.second,
-                                bias.target
+                                target
                             )
                         );
                     }
                 }
             }
         }
+    }
+
+    /**
+     * @brief Creates a steer protocol for a given raw harmonic specification.
+     *
+     * This function generates a steer protocol based on the raw harmonic
+     * specification, converting the target and steered addon values into the
+     * appropriate unit system defined by the template parameter Q.
+     *
+     * @tparam Q The quantity type representing the unit system.
+     * @param rawBiasSpec The raw harmonic specification containing the target
+     * and optional steered addon information.
+     * @return A steer protocol configured according to the raw harmonic
+     * specification.
+     */
+    template <typename Q>
+    cv::SteerProtocol<Q> CVFileFinalizer::_createSteerProtocol(
+        const RawHarmonicSpec &rawBiasSpec
+    )
+    {
+        const auto target = rawBiasSpec.target * Q::unit;
+
+        auto steerProtocol = cv::SteerProtocol<Q>::fixed(target);
+
+        if (rawBiasSpec.steeredAddons.has_value())
+        {
+            steerProtocol = cv::SteerProtocol<Q>{
+                target,
+                rawBiasSpec.steeredAddons->target * Q::unit,
+                rawBiasSpec.steeredAddons->lineNumber
+            };
+        }
+
+        return steerProtocol;
     }
 
     /**
@@ -318,8 +366,10 @@ namespace input::cv
                     ::cv::HarmonicSpec<Distance>{
                         .cv     = rawBiasSpec.cv,
                         .target = rawBiasSpec.target * angstrom,
-                        .k =
-                            rawBiasSpec.k * kcal_per_mol / (angstrom * angstrom)
+                        .k      = rawBiasSpec.k * kcal_per_mol /
+                             (angstrom * angstrom),
+                        .steerProtocol =
+                            _createSteerProtocol<Distance>(rawBiasSpec)
                     }
                 );
                 break;
@@ -330,7 +380,9 @@ namespace input::cv
                     ::cv::HarmonicSpec<Angle>{
                         .cv     = rawBiasSpec.cv,
                         .target = rawBiasSpec.target * deg,
-                        .k      = rawBiasSpec.k * kcal_per_mol / (rad * rad)
+                        .k      = rawBiasSpec.k * kcal_per_mol / (rad * rad),
+                        .steerProtocol =
+                            _createSteerProtocol<Angle>(rawBiasSpec)
                     }
                 );
                 break;

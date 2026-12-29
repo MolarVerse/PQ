@@ -27,6 +27,7 @@
 #include <variant>
 #include <vector>
 
+#include "cvs/bias/steerProtocol.hpp"
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 
@@ -42,9 +43,10 @@ namespace cv
     template <typename Q>
     struct HarmonicSpec
     {
-        CVLabel             cv;
-        Q                   target;
-        ForceConstantFor<Q> k;
+        CVLabel                cv;
+        Q                      target;
+        ForceConstantFor<Q>    k;
+        ::cv::SteerProtocol<Q> steerProtocol;
     };
 
     /**

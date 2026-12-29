@@ -55,6 +55,18 @@ namespace input::cv
     };
 
     /**
+     * @brief Additional information for steered biases
+     *
+     * This structure contains the target value and the line number for
+     * steered addons associated with a bias.
+     */
+    struct SteeredAddons
+    {
+        double target;
+        size_t lineNumber;
+    };
+
+    /**
      * @brief Raw specification for a harmonic bias
      *
      * This structure defines the properties of a harmonic bias before it is
@@ -63,11 +75,11 @@ namespace input::cv
      */
     struct RawHarmonicSpec
     {
-        CVLabel                                  cv;
-        double                                   target;
-        double                                   k;
-        size_t                                   lineNumber;
-        std::optional<std::pair<double, size_t>> steeredAddons = std::nullopt;
+        CVLabel                      cv;
+        double                       target;
+        double                       k;
+        size_t                       lineNumber;
+        std::optional<SteeredAddons> steeredAddons = std::nullopt;
     };
 
     using RawBiasSpec = std::variant<RawHarmonicSpec>;

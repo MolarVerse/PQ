@@ -41,6 +41,9 @@ namespace input::cv
     struct RawCVSpec;
     struct RawHarmonicSpec;
 
+    template <typename Q>
+    struct SteerProtocol;
+
     /**
      * @brief Finalizes the CV input file by performing necessary checks and
      * registrations using the provided CV and bias registries.
@@ -71,7 +74,8 @@ namespace input::cv
         );
 
         static void _checkTarget(
-            const RawHarmonicSpec   &bias,
+            double                   target,
+            size_t                   lineNumber,
             const ::cv::CVValueInfo &cvValueInfo
         );
 
@@ -79,6 +83,11 @@ namespace input::cv
             ::cv::BiasSpecManager &biasSpecManager,
             const RawHarmonicSpec &rawBiasSpec,
             CVValueType            cvType
+        );
+
+        template <typename Q>
+        static cv::SteerProtocol<Q> _createSteerProtocol(
+            const RawHarmonicSpec &rawBiasSpec
         );
     };
 }   // namespace input::cv
