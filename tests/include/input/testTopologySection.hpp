@@ -52,8 +52,8 @@ class TestTopologySection : public ::testing::Test
 
 inline void TestTopologySection::SetUp()
 {
-    auto molecule1 = molsys::Molecule();
-    auto molecule2 = molsys::Molecule();
+    molsys::Molecule molecule1{MolType{0}};
+    molsys::Molecule molecule2{MolType{0}};
 
     molsys::Atom atom1_1;
     molsys::Atom atom2_1;
@@ -61,19 +61,17 @@ inline void TestTopologySection::SetUp()
     molsys::Atom atom2_3;
     molsys::Atom atom2_4;
 
-    molecule1.addAtom(std::make_shared<molsys::Atom>(atom1_1));
-    molecule2.addAtom(std::make_shared<molsys::Atom>(atom2_1));
-    molecule2.addAtom(std::make_shared<molsys::Atom>(atom2_2));
-    molecule2.addAtom(std::make_shared<molsys::Atom>(atom2_3));
-    molecule2.addAtom(std::make_shared<molsys::Atom>(atom2_4));
-
     // NOTE: use dummy engine for testing
     //       this is implemented by base class Engine
     //       and works therefore for all derived classes
     _engine = std::make_unique<engine::MMMDEngine>(_settings);
 
-    _engine->get_simulationBox().addMolecule(molecule1);
-    _engine->get_simulationBox().addMolecule(molecule2);
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule1, .atoms = {atom1_1}}
+    );
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule2, .atoms = {atom2_1, atom2_2, atom2_3, atom2_4}}
+    );
 
     // NOTE: the sections take the file name for their error messages,
     //       reading an unset topology file name throws

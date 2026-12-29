@@ -23,7 +23,6 @@
 #include <gtest/gtest.h>
 
 #include <filesystem>
-#include <memory>
 
 #include "atom.hpp"
 #include "exceptions.hpp"
@@ -48,16 +47,16 @@ namespace
             false
         );
 
-        molsys::Molecule molecule{MolType{1}};
+        molsys::Molecule          molecule{MolType{1}};
+        std::vector<molsys::Atom> atoms;
         for (const auto *name : {"O", "D", "dum"})
         {
-            auto atom = std::make_shared<molsys::Atom>();
-            atom->setName(name);
-            atom->setPosition({1.0 * angstrom, 2.0 * angstrom, 3.0 * angstrom});
-            molecule.addAtom(atom);
-            simulationBox.addAtom(atom);
+            molsys::Atom atom;
+            atom.set_name(name);
+            atom.set_position({1.0 * angstrom, 2.0 * angstrom, 3.0 * angstrom});
+            atoms.push_back(atom);
         }
-        simulationBox.addMolecule(molecule);
+        simulationBox.addMolecule({.molecule = molecule, .atoms = atoms});
 
         return out::Frame{simulationBox};
     }

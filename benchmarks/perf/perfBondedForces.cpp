@@ -64,16 +64,16 @@ int main()
         pot::CoulombShiftedPotential(settings.potentialSettings);
     auto nonCoulombPotential = benchSetup::makeNonCoulomb();
 
-    auto molecule = benchSetup::makeMolecule({.nAtoms = 4});
+    auto molecule = benchSetup::makeMolecule({.nAtoms = 4}, box);
 
     settings.potentialSettings.set_scale14CoulombByUser(0.75);
     settings.potentialSettings.set_scale14VDWByUser(0.5);
 
     auto bond = ff::BondForceField(
-        &molecule,
-        &molecule,
-        AtomIndex{0},
-        AtomIndex{1},
+        molecule,
+        molecule,
+        MolecularAtomIndex{0},
+        MolecularAtomIndex{1},
         BondId{0}
     );
     bond.setParams(
@@ -84,8 +84,8 @@ int main()
     );
 
     auto angle = ff::AngleForceField(
-        {&molecule, &molecule, &molecule},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}},
+        {molecule, molecule, molecule},
+        {MolecularAtomIndex{0}, MolecularAtomIndex{1}, MolecularAtomIndex{2}},
         AngleId{0}
     );
     angle.setParams(
@@ -96,8 +96,11 @@ int main()
     );
 
     auto dihedral = ff::DihedralForceField(
-        {&molecule, &molecule, &molecule, &molecule},
-        {AtomIndex{0}, AtomIndex{1}, AtomIndex{2}, AtomIndex{3}},
+        {molecule, molecule, molecule, molecule},
+        {MolecularAtomIndex{0},
+         MolecularAtomIndex{1},
+         MolecularAtomIndex{2},
+         MolecularAtomIndex{3}},
         DihedralId{0}
     );
     dihedral.setParams(
@@ -150,7 +153,7 @@ int main()
         (physicalData.get_bondEnergy() + physicalData.get_angleEnergy() +
          physicalData.get_dihedralEnergy())
                 .numerical_value_in(kcal_per_mol) +
-            molecule.getAtomForce(AtomIndex{0})[0].numerical_value_in(
+            molecule.getAtomForce(MolecularAtomIndex{0})[0].numerical_value_in(
                 kcal_per_mol / angstrom
             )
     );

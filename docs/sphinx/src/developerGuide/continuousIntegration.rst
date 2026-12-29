@@ -75,6 +75,11 @@ Workflows
       - pull request events, manual
       - The description or title contains ``Closes #N``, ``Fixes #N``, ``Resolves #N`` or ``Related to #N`` (or the
         pull request has an issue linked in GitHub). A phrase such as "Part of #N" is *not* recognised.
+    * - Released Submodules
+      - ``submodule_releases.yml``
+      - pull requests to ``main``, ``dev`` and ``NEXT``, manual
+      - ``external/mstd`` and ``external/devops`` must be pinned to a released version, that is to the commit of a
+        tag ``X.Y.Z`` or ``vX.Y.Z`` in their repository. Run ``scripts/check_submodule_releases.py`` locally.
     * - Performance Gate
       - ``perf.yml``
       - pull requests to ``main``, ``dev`` and ``NEXT`` that touch C++ or build files; nightly

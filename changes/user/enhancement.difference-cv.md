@@ -1,0 +1,2 @@
+- Add the difference of two collective variables as collective variable (`DifferenceCV` with `cvs=a,b` in the section `cvs` of the CV file, value = first minus second). Both must be of the same kind, e.g. two distances or two angles. It can be written to the enhanced sampling file and biased with a harmonic bias like its two CVs.
+- Report errors in the CV file with the line number, e.g. atoms or mass weighting given for a difference, unknown, repeated or cyclic CVs, and targets a difference of CVs cannot reach.

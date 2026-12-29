@@ -48,13 +48,14 @@ namespace out
 
         for (size_t i = 0; i < nBeads; ++i)
         {
-            for (const auto &molecule : beads[i].getMolecules())
+            for (const auto &molecule : beads[i].getMolViews())
             {
-                const size_t nAtoms = molecule.getNumberOfAtoms();
-                for (AtomIndex j{0}; j.get() < nAtoms; ++j)
+                const size_t nAtoms =
+                    molecule.get_molInfo()->get_numberOfAtoms();
+                for (MolecularAtomIndex j{0}; j.get() < nAtoms; ++j)
                 {
                     const auto atomName = molecule.getAtomName(j);
-                    const auto molType  = molecule.getMoltype();
+                    const auto molType  = molecule.get_molInfo()->get_moltype();
 
                     const auto &pos =
                         molecule.getAtomPosition(j).numerical_value_in(

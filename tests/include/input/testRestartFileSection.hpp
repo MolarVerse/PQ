@@ -26,13 +26,13 @@
 #include <gtest/gtest.h>
 
 #include "enums/thermostat.hpp"
+#include "input/restartFileReader/atomSection.hpp"
+#include "input/restartFileReader/boxSection.hpp"
+#include "input/restartFileReader/metaDataSection.hpp"
+#include "input/restartFileReader/noseHooverSection.hpp"
+#include "input/restartFileReader/restartFileSection.hpp"
+#include "input/restartFileReader/stepCountSection.hpp"
 #include "mmmdEngine.hpp"
-#include "restartFileReader/atomSection.hpp"
-#include "restartFileReader/boxSection.hpp"
-#include "restartFileReader/metaDataSection.hpp"
-#include "restartFileReader/noseHooverSection.hpp"
-#include "restartFileReader/restartFileSection.hpp"
-#include "restartFileReader/stepCountSection.hpp"
 
 /**
  * @class TestBoxSection
@@ -65,7 +65,7 @@ inline void TestBoxSection::SetUp()
 
 inline bool TestBoxSection::_wasBoxSetViaStartFile() const
 {
-    return _engine->get_simulationBox().wasBoxSetViaStartFile();
+    return _engine->get_simulationBox().get_boxSetViaStartFile();
 }
 
 /**
@@ -136,11 +136,7 @@ class TestAtomSection : public ::testing::Test
     std::unique_ptr<input::restartFile::RestartFileSection> _section;
     std::unique_ptr<engine::Engine>                         _engine;
 
-    static void _processAtomLine(
-        std::vector<std::string> &line,
-        molsys::SimulationBox    &simulationBox,
-        molsys::Molecule         &molecule
-    );
+    static molsys::Atom _processAtomLine(std::vector<std::string> &line);
 
     static void _processQMAtomLine(
         std::vector<std::string> &line,
@@ -150,17 +146,11 @@ class TestAtomSection : public ::testing::Test
     void SetUp() override;
 };
 
-inline void TestAtomSection::_processAtomLine(
-    std::vector<std::string> &line,
-    molsys::SimulationBox    &simulationBox,
-    molsys::Molecule         &molecule
+inline molsys::Atom TestAtomSection::_processAtomLine(
+    std::vector<std::string> &line
 )
 {
-    input::restartFile::AtomSection::_processAtomLine(
-        line,
-        simulationBox,
-        molecule
-    );
+    return input::restartFile::AtomSection::_processAtomLine(line);
 }
 
 inline void TestAtomSection::_processQMAtomLine(

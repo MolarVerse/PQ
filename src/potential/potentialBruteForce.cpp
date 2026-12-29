@@ -63,9 +63,9 @@ namespace pot
     {
         auto _ = scopedTimer(TimerId::Potential, "InterNonBonded");
 
-        const auto box = simulationBox.getBoxPtr();
+        const auto box = simulationBox.get_box();
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
         const auto isWaterInterModelSet =
             waterModelSettings.isInterWaterModelSetAndNotNone();
 
@@ -73,12 +73,13 @@ namespace pot
         auto totalNonCoulombEnergy = EnergyPerMol::zero();
 
         size_t idxI = 0;
-        for (auto &mol1 : simulationBox.getActiveMolecules())
+        for (auto mol1 : simulationBox.getActiveMolViews())
         {
-            const auto isMol1Water = mol1.getMoltype() == waterTypeValue;
+            const auto isMol1Water =
+                mol1.get_molInfo()->get_moltype() == waterTypeValue;
 
             size_t idxJ = 0;
-            for (auto &mol2 : simulationBox.getActiveMolecules())
+            for (auto mol2 : simulationBox.getActiveMolViews())
             {
                 MSTD_HOT_PATH;
 
@@ -87,25 +88,25 @@ namespace pot
                     break;
 
                 if (isWaterInterModelSet && isMol1Water &&
-                    mol2.getMoltype() == waterTypeValue)
+                    mol2.get_molInfo()->get_moltype() == waterTypeValue)
                 {
                     ++idxJ;
                     continue;
                 }
 
-                for (auto &atom1 : mol1.getAtoms())
+                for (auto &atom1 : mol1.get_atoms())
                 {
-                    for (auto &atom2 : mol2.getAtoms())
+                    for (auto &atom2 : mol2.get_atoms())
                     {
                         const auto [coulombEnergy, nonCoulombEnergy] =
                             calculateSingleInteraction<
                                 MMChargeTag,
                                 MMChargeTag>(
                                 *box,
-                                mol1,
-                                mol2,
-                                *atom1,
-                                *atom2,
+                                *mol1.get_molInfo(),
+                                *mol2.get_molInfo(),
+                                atom1,
+                                atom2,
                                 potentialSettings.get_coulombConfig()
                             );
 
@@ -143,38 +144,39 @@ namespace pot
     {
         auto _ = scopedTimer(TimerId::Potential, "InterNonBondedCoreToOuter");
 
-        const auto box = simulationBox.getBoxPtr();
+        const auto box = simulationBox.get_box();
 
         auto totalCoulombEnergy = EnergyPerMol::zero();
 
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
         const auto isWaterInterModelSet =
             waterModelSettings.isInterWaterModelSetAndNotNone();
 
-        for (auto &mol1 :
-             simulationBox.getMoleculesInsideZone(molsys::HybridZone::CORE))
+        for (auto mol1 :
+             simulationBox.getMolViewsInsideZone(molsys::HybridZone::CORE))
         {
-            const auto isMol1Water = mol1.getMoltype() == waterTypeValue;
+            const auto isMol1Water =
+                mol1.get_molInfo()->get_moltype() == waterTypeValue;
 
-            for (auto &mol2 : simulationBox.getActiveMolecules())
+            for (auto mol2 : simulationBox.getActiveMolViews())
             {
                 MSTD_HOT_PATH;
 
                 if (isWaterInterModelSet && isMol1Water &&
-                    mol2.getMoltype() == waterTypeValue)
+                    mol2.get_molInfo()->get_moltype() == waterTypeValue)
                     continue;
 
-                for (auto &atom1 : mol1.getAtoms())
+                for (auto &atom1 : mol1.get_atoms())
                 {
-                    for (auto &atom2 : mol2.getAtoms())
+                    for (auto &atom2 : mol2.get_atoms())
                     {
                         totalCoulombEnergy += calculateSingleCoulombInteraction<
                             QMChargeTag,
                             MMChargeTag>(
                             *box,
-                            *atom1,
-                            *atom2,
+                            atom1,
+                            atom2,
                             potentialSettings.get_coulombConfig()
                         );
                     }
@@ -205,43 +207,45 @@ namespace pot
     {
         auto _ = scopedTimer(TimerId::Potential, "InterNonBondedLayerToOuter");
 
-        const auto box = simulationBox.getBoxPtr();
+        const auto box = simulationBox.get_box();
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
         const auto isWaterInterModelSet =
             waterModelSettings.isInterWaterModelSetAndNotNone();
 
         auto totalCoulombEnergy    = EnergyPerMol::zero();
         auto totalNonCoulombEnergy = EnergyPerMol::zero();
 
-        for (auto &mol1 : simulationBox.getInactiveMolecules())
+        for (auto mol1 : simulationBox.getInactiveMolViews())
         {
-            if (mol1.getHybridZone() == molsys::HybridZone::CORE)
+            if (mol1.get_molInfo()->get_hybridZone() ==
+                molsys::HybridZone::CORE)
                 continue;
 
-            const auto isMol1Water = mol1.getMoltype() == waterTypeValue;
+            const auto isMol1Water =
+                mol1.get_molInfo()->get_moltype() == waterTypeValue;
 
-            for (auto &mol2 : simulationBox.getActiveMolecules())
+            for (auto mol2 : simulationBox.getActiveMolViews())
             {
                 MSTD_HOT_PATH;
 
                 if (isWaterInterModelSet && isMol1Water &&
-                    mol2.getMoltype() == waterTypeValue)
+                    mol2.get_molInfo()->get_moltype() == waterTypeValue)
                     continue;
 
-                for (auto &atom1 : mol1.getAtoms())
+                for (auto &atom1 : mol1.get_atoms())
                 {
-                    for (auto &atom2 : mol2.getAtoms())
+                    for (auto &atom2 : mol2.get_atoms())
                     {
                         const auto [coulombEnergy, nonCoulombEnergy] =
                             calculateSingleInteraction<
                                 QMChargeTag,
                                 MMChargeTag>(
                                 *box,
-                                mol1,
-                                mol2,
-                                *atom1,
-                                *atom2,
+                                *mol1.get_molInfo(),
+                                *mol2.get_molInfo(),
+                                atom1,
+                                atom2,
                                 potentialSettings.get_coulombConfig()
                             );
 
@@ -304,9 +308,9 @@ namespace pot
     {
         auto _ = scopedTimer(TimerId::Potential, "InterNonBondedSmoothingMM");
 
-        const auto box = simulationBox.getBoxPtr();
+        const auto box = simulationBox.get_box();
         const auto waterTypeValue =
-            simulationBox.getWaterType().value_or(MolType{0});
+            simulationBox.get_waterType().value_or(MolType{0});
         const auto isWaterInterModelSet =
             waterModelSettings.isInterWaterModelSetAndNotNone();
 
@@ -314,35 +318,36 @@ namespace pot
         auto totalNonCoulombEnergy = EnergyPerMol::zero();
 
         using enum molsys::HybridZone;
-        for (auto &mol1 : simulationBox.getMoleculesInsideZone(SMOOTHING))
+        for (auto mol1 : simulationBox.getMolViewsInsideZone(SMOOTHING))
         {
-            const auto isMol1Water = mol1.getMoltype() == waterTypeValue;
+            const auto isMol1Water =
+                mol1.get_molInfo()->get_moltype() == waterTypeValue;
 
-            for (auto &mol2 : simulationBox.getMoleculesOutsideZone(SMOOTHING))
+            for (auto mol2 : simulationBox.getMolViewsOutsideZone(SMOOTHING))
             {
                 MSTD_HOT_PATH;
 
                 if (isWaterInterModelSet && isMol1Water &&
-                    mol2.getMoltype() == waterTypeValue)
+                    mol2.get_molInfo()->get_moltype() == waterTypeValue)
                     continue;
 
-                const auto isMol2Core =
-                    mol2.getHybridZone() == molsys::HybridZone::CORE;
+                const auto isMol2Core = mol2.get_molInfo()->get_hybridZone() ==
+                                        molsys::HybridZone::CORE;
 
                 // SMOOTHING-CORE interaction: evaluate Coulomb term only
                 if (isMol2Core)
                 {
-                    for (auto &atom1 : mol1.getAtoms())
+                    for (auto &atom1 : mol1.get_atoms())
                     {
-                        for (auto &atom2 : mol2.getAtoms())
+                        for (auto &atom2 : mol2.get_atoms())
                         {
                             totalCoulombEnergy +=
                                 calculateSingleCoulombInteraction<
                                     MMChargeTag,
                                     QMChargeTag>(
                                     *box,
-                                    *atom1,
-                                    *atom2,
+                                    atom1,
+                                    atom2,
                                     potentialSettings.get_coulombConfig()
                                 );
                         }
@@ -351,19 +356,19 @@ namespace pot
                 }
                 else
                 {
-                    for (auto &atom1 : mol1.getAtoms())
+                    for (auto &atom1 : mol1.get_atoms())
                     {
-                        for (auto &atom2 : mol2.getAtoms())
+                        for (auto &atom2 : mol2.get_atoms())
                         {
                             const auto [coulombEnergy, nonCoulombEnergy] =
                                 calculateSingleInteraction<
                                     MMChargeTag,
                                     QMChargeTag>(
                                     *box,
-                                    mol1,
-                                    mol2,
-                                    *atom1,
-                                    *atom2,
+                                    *mol1.get_molInfo(),
+                                    *mol2.get_molInfo(),
+                                    atom1,
+                                    atom2,
                                     potentialSettings.get_coulombConfig()
                                 );
 
@@ -376,12 +381,13 @@ namespace pot
         }
 
         size_t idxI = 0;
-        for (auto &mol1 : simulationBox.getMoleculesInsideZone(SMOOTHING))
+        for (auto mol1 : simulationBox.getMolViewsInsideZone(SMOOTHING))
         {
-            const auto isMol1Water = mol1.getMoltype() == waterTypeValue;
+            const auto isMol1Water =
+                mol1.get_molInfo()->get_moltype() == waterTypeValue;
 
             size_t idxJ = 0;
-            for (auto &mol2 : simulationBox.getMoleculesInsideZone(SMOOTHING))
+            for (auto mol2 : simulationBox.getMolViewsInsideZone(SMOOTHING))
             {
                 MSTD_HOT_PATH;
 
@@ -392,25 +398,25 @@ namespace pot
                 }
 
                 if (isWaterInterModelSet && isMol1Water &&
-                    mol2.getMoltype() == waterTypeValue)
+                    mol2.get_molInfo()->get_moltype() == waterTypeValue)
                 {
                     ++idxJ;
                     continue;
                 }
 
-                for (auto &atom1 : mol1.getAtoms())
+                for (auto &atom1 : mol1.get_atoms())
                 {
-                    for (auto &atom2 : mol2.getAtoms())
+                    for (auto &atom2 : mol2.get_atoms())
                     {
                         const auto [coulombEnergy, nonCoulombEnergy] =
                             calculateSingleInteractionOneWay<
                                 MMChargeTag,
                                 QMChargeTag>(
                                 *box,
-                                mol1,
-                                mol2,
-                                *atom1,
-                                *atom2,
+                                *mol1.get_molInfo(),
+                                *mol2.get_molInfo(),
+                                atom1,
+                                atom2,
                                 potentialSettings.get_coulombConfig()
                             );
                         totalCoulombEnergy    += coulombEnergy;

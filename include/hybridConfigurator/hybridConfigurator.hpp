@@ -32,6 +32,7 @@ class ExternalQMRunnerTest;   // forward declaration
 
 namespace molsys
 {
+    class Atom;            // forward declaration
     class SimulationBox;   // forward declaration
 }   // namespace molsys
 
@@ -50,7 +51,7 @@ namespace configurator
        public:
         explicit HybridConfigurator(const HybridSettings &hybridSettings);
 
-        void        calculateInnerRegionCenter(molsys::SimulationBox &);
+        void        calculateInnerRegionCenter(const molsys::SimulationBox &);
         void        shiftAtomsToInnerRegionCenter(molsys::SimulationBox &);
         void        shiftAtomsBackToInitialPositions(molsys::SimulationBox &);
         void        assignHybridZones(molsys::SimulationBox &) const;

@@ -121,13 +121,15 @@ void TestSymmetrixMaceRunner::SetUp()
 
     for (const auto number : {1UZ, 8UZ})
     {
-        const auto coordinate = static_cast<double>(number);
-        auto       atom       = std::make_shared<molsys::Atom>();
-        atom->setAtomicNumber(AtomNumber{number});
-        atom->setPosition(
+        const auto   coordinate = static_cast<double>(number);
+        molsys::Atom atom;
+        atom.set_atomicNumber(AtomNumber{number});
+        atom.set_position(
             {coordinate * angstrom, 2.0 * angstrom, 3.0 * angstrom}
         );
-        _simulationBox.addAtom(atom);
+        _simulationBox.addMolecule(
+            {.molecule = molsys::Molecule(MolType{0}), .atoms = {atom}}
+        );
     }
 
     // the runner converts the default model only in its first run
@@ -177,7 +179,8 @@ TEST_F(TestSymmetrixMaceRunner, convertsEnergyForcesAndVirial)
     const auto perMol =
         (1.0 * eV * avogadro_constant).numerical_value_in(kcal_per_mol);
     const auto &virial = _physicalData.get_virial();
-    const auto &force  = _simulationBox.getAtoms()[1]->getForce();
+    const auto  force =
+        _simulationBox.get_atoms()[static_cast<std::ptrdiff_t>(1)].get_force();
 
     EXPECT_DOUBLE_EQ(
         _physicalData.get_qmEnergy().numerical_value_in(kcal_per_mol),
@@ -223,7 +226,7 @@ TEST_F(TestSymmetrixMaceRunner, passesContinuousPositionsAcrossTheBoxBoundary)
     _run();
 
     // the first atom leaves the box at x = 0 and PQ wraps it to x = 9.9
-    _simulationBox.getAtoms()[0]->setPosition(
+    _simulationBox.get_atoms()[0].set_position(
         {9.9 * angstrom, 2.0 * angstrom, 3.0 * angstrom}
     );
     _run();

@@ -30,7 +30,6 @@
 
 #include <array>
 #include <filesystem>
-#include <memory>
 #include <string>
 #include <vector>
 
@@ -54,30 +53,30 @@ namespace
         );
 
         molsys::Molecule                  molecule{MolType{1}};
+        std::vector<molsys::Atom>         atoms;
         const std::array<const char *, 3> names{"O", "D", "dum"};
         for (std::size_t i = 0; i < names.size(); ++i)
         {
-            const auto x    = static_cast<double>(i);
-            auto       atom = std::make_shared<molsys::Atom>();
-            atom->setName(names.at(i));
-            atom->setPosition(
+            const auto   x = static_cast<double>(i);
+            molsys::Atom atom;
+            atom.set_name(names.at(i));
+            atom.set_position(
                 {(x + 1.0) * angstrom, 2.0 * angstrom, 3.0 * angstrom}
             );
-            atom->setVelocity(
+            atom.set_velocity(
                 {0.0 * angstrom / s,
                  x * 1.0e12 * angstrom / s,
                  0.0 * angstrom / s}
             );
-            atom->setForce(
+            atom.set_force(
                 {0.0 * kcal_per_mol / angstrom,
                  0.0 * kcal_per_mol / angstrom,
                  -x * kcal_per_mol / angstrom}
             );
-            atom->setPartialCharge(0.5 * x * elementary_charge);
-            molecule.addAtom(atom);
-            simulationBox.addAtom(atom);
+            atom.set_partialCharge(0.5 * x * elementary_charge);
+            atoms.push_back(atom);
         }
-        simulationBox.addMolecule(molecule);
+        simulationBox.addMolecule({.molecule = molecule, .atoms = atoms});
 
         auto frame            = out::Frame{simulationBox};
         frame.potentialEnergy = potentialEnergy * kcal_per_mol;

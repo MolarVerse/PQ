@@ -392,7 +392,7 @@ namespace engine
             auto       positions  = bead.flattenPositions();
             auto       velocities = bead.flattenVelocities();
 
-            auto &box = bead.getBox();
+            auto &box = *bead.get_box();
 
             const auto oldBoxDimensions = box.get_boxDimensions();
             auto       boxDimensions    = oldBoxDimensions.toStdVector();

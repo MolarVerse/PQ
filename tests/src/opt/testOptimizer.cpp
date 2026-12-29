@@ -27,6 +27,7 @@
 #include "atom.hpp"
 #include "convergence.hpp"
 #include "exceptions.hpp"
+#include "molecule.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
 #include "steepestDescent.hpp"
@@ -52,16 +53,17 @@ namespace
         molsys::SimulationBox box;
         auto physDat = std::make_shared<physicalData::PhysicalData>();
 
-        auto atom1 = std::make_shared<molsys::Atom>();
-        auto atom2 = std::make_shared<molsys::Atom>();
+        molsys::Atom atom1;
+        molsys::Atom atom2;
 
-        atom1->setPosition(sample.pos0);
-        atom2->setPosition(sample.pos1);
-        atom1->setForce(sample.force0);
-        atom2->setForce(sample.force1);
+        atom1.set_position(sample.pos0);
+        atom2.set_position(sample.pos1);
+        atom1.set_force(sample.force0);
+        atom2.set_force(sample.force1);
 
-        box.addAtom(atom1);
-        box.addAtom(atom2);
+        box.addMolecule(
+            {.molecule = molsys::Molecule{MolType{0}}, .atoms = {atom1, atom2}}
+        );
 
         physDat->set_kineticEnergy(sample.energy);
 

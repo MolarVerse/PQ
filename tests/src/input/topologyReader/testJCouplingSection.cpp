@@ -76,10 +76,22 @@ TEST_F(TestTopologySection, jCouplingSectionProcessFiveElements)
     ASSERT_EQ(molecules.size(), 4U);
 
     auto &simBox = _engine->get_simulationBox();
-    EXPECT_EQ(molecules[0], &simBox.getMolecule(0));
-    EXPECT_EQ(molecules[1], &simBox.getMolecule(1));
-    EXPECT_EQ(molecules[2], &simBox.getMolecule(1));
-    EXPECT_EQ(molecules[3], &simBox.getMolecule(1));
+    EXPECT_EQ(
+        molecules[0].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{0}).get_molInfo()
+    );
+    EXPECT_EQ(
+        molecules[1].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()
+    );
+    EXPECT_EQ(
+        molecules[2].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()
+    );
+    EXPECT_EQ(
+        molecules[3].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()
+    );
 }
 
 TEST_F(TestTopologySection, jCouplingSectionThrowsOnWrongElementCount)

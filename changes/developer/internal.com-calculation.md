@@ -1,0 +1,1 @@
+- centralize handling of `center-of-mass` calculation and enable use of different `CenterType`
