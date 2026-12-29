@@ -601,8 +601,7 @@ namespace molsys
 
         for (auto molecule : getActiveMolViews())
         {
-            const auto anchor =
-                molecule.getAtomPosition(MolecularAtomIndex{0});
+            const auto anchor = molecule.getAtomPosition(MolecularAtomIndex{0});
 
             if (!reference)
             {
