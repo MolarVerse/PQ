@@ -25,6 +25,7 @@
 #include <format>
 #include <fstream>
 #include <mstd/file.hpp>
+#include <mstd/file/file.hpp>
 #include <string>
 
 #include "exceptions.hpp"
@@ -77,12 +78,15 @@ namespace QM
     {
         const auto scriptFileName = _getExternalQMSettings().get_qmScript();
 
-        if (!mstd::File(scriptFileName).exists())
+        const auto fileStatus = mstd::RegularFile(scriptFileName).status();
+        if (fileStatus != mstd::FileStatus::Ok)
         {
             throw exc::InputFileException(
                 std::format(
-                    "PySCF script file \"{}\" does not exist.",
-                    scriptFileName
+                    "PySCF script file \"{}\" check return with status not Ok: "
+                    "{}.",
+                    scriptFileName,
+                    mstd::FileStatusMeta::toString(fileStatus)
                 )
             );
         }
