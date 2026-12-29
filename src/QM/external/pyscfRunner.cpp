@@ -59,7 +59,7 @@ namespace QM
             _getPeriodicity() != molsys::Periodicity::NON_PERIODIC)
         {
             const auto boxMatrix =
-                simulationBox.getBox().getBoxMatrix(_getPeriodicity());
+                simulationBox.get_box()->getBoxMatrix(_getPeriodicity());
 
             const auto cell = [&boxMatrix](size_t row, size_t column)
             { return boxMatrix[row][column].numerical_value_in(angstrom); };

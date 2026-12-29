@@ -1094,7 +1094,12 @@ TEST_F(ExternalQMRunnerTest, periodicPyscfReadsTheStressTensorAndVirial)
     const auto &fileName = _settings.fileSettings.get_stressTensorTempFile();
     writeFile(fileName, "1 0 0\n0 2 0.5\n0 0.5 3\n");
 
-    _readStressTensor(runner, _simulationBox.getBox(), _physicalData, fileName);
+    _readStressTensor(
+        runner,
+        *_simulationBox.get_box(),
+        _physicalData,
+        fileName
+    );
 
     const auto unit = (1.0 * hartree / bohr3 * avogadro_constant)
                           .numerical_value_in(kcal_per_mol / angstrom3);
@@ -1128,7 +1133,7 @@ TEST_F(ExternalQMRunnerTest, molecularPyscfReadsNoStressTensor)
 
     EXPECT_NO_THROW(_readStressTensor(
         runner,
-        _simulationBox.getBox(),
+        *_simulationBox.get_box(),
         _physicalData,
         "missing_stress_tensor"
     ));
@@ -1149,7 +1154,7 @@ TEST_F(ExternalQMRunnerTest, periodicPyscfRejectsAMissingStressTensor)
     EXPECT_THROW_MSG(
         _readStressTensor(
             runner,
-            _simulationBox.getBox(),
+            *_simulationBox.get_box(),
             _physicalData,
             "missing_stress_tensor"
         ),
