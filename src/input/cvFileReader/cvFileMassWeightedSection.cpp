@@ -86,6 +86,7 @@ namespace input::cv
             case CVType::Angle:
             case CVType::Dihedral:
             case CVType::DifferenceCV:
+            case CVType::VectorAngle:
                 if (rawCV.massWeighted.isSetBySomeone())
                 {
                     throw exc::CVFileException(

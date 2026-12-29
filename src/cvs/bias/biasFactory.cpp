@@ -38,6 +38,7 @@
 #include "cvs/cv/dihedralCV.hpp"
 #include "cvs/cv/distanceCV.hpp"
 #include "cvs/cv/gyrationRadiusCV.hpp"
+#include "cvs/cv/vectorAngleCV.hpp"
 #include "cvs/cvInfo/cvAliases.hpp"
 #include "cvs/cvInfo/cvRestrictions.hpp"
 #include "cvs/cvInfo/cvSettings.hpp"
@@ -91,6 +92,10 @@ namespace cv
                 return CVPtr<Distance>(
                     _makeAtomicCVOf<GyrationRadiusCV>(spec, simulationBox)
                 );
+            case CVType::VectorAngle:
+                return CVPtr<Angle>(
+                    _makeAtomicCVOf<VectorAngleCV>(spec, simulationBox)
+                );
             case CVType::DifferenceCV: break;   // pending, handled above
         }
 
@@ -134,7 +139,8 @@ namespace cv
             case CVType::Distance:
             case CVType::Angle:
             case CVType::Dihedral:
-            case CVType::GyrationRadius: break;   // excluded above
+            case CVType::GyrationRadius:
+            case CVType::VectorAngle: break;   // excluded above
         }
 
         std::unreachable();
@@ -554,7 +560,8 @@ namespace cv
             case CVType::Distance:
             case CVType::Angle:
             case CVType::Dihedral:
-            case CVType::GyrationRadius: return false;
+            case CVType::GyrationRadius:
+            case CVType::VectorAngle: return false;
         }
 
         std::unreachable();

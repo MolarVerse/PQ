@@ -62,7 +62,8 @@ namespace input::cv
                 case CVType::DifferenceCV:
                 case CVType::Distance:
                 case CVType::Angle:
-                case CVType::Dihedral: return std::monostate{};
+                case CVType::Dihedral:
+                case CVType::VectorAngle: return std::monostate{};
             }
 
             std::unreachable();
@@ -86,6 +87,7 @@ namespace input::cv
                 case CVType::Distance:
                 case CVType::Angle:
                 case CVType::Dihedral:
+                case CVType::VectorAngle:
                     return ::cv::AtomicCVDependency{rawCVSpec.atoms.get()};
                 case CVType::DifferenceCV:
                     return ::cv::CVofCVDependency{rawCVSpec.dependentCVs.get()};

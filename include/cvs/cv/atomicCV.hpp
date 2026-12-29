@@ -43,6 +43,7 @@ namespace cv
     {
        private:
         std::vector<molsys::Atom *> _atoms;
+        std::vector<size_t>         _virialIndices;
 
        public:
         AtomicCV(

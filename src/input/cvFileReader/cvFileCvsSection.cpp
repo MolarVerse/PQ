@@ -84,6 +84,7 @@ namespace input::cv
             case CVType::Angle:
             case CVType::Dihedral:
             case CVType::GyrationRadius:
+            case CVType::VectorAngle:
                 if (rawCV.dependentCVs.isSetBySomeone())
                 {
                     throw exc::CVFileException(

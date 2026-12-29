@@ -23,6 +23,8 @@
 #ifndef CVS__CV_INFO__CV_RESTRICTIONS_HPP
 #define CVS__CV_INFO__CV_RESTRICTIONS_HPP
 
+#include <vector>
+
 #include "enums/cv.hpp"
 
 namespace cv
@@ -33,9 +35,16 @@ namespace cv
      */
     struct CVAtomsRestrictions
     {
+        using ProhibitedAtomPair = std::pair<size_t, size_t>;
+
         size_t   nAtoms                 = 0;
         Equality nAtomsCondition        = Equality::EQ;
         bool     duplicatedAtomsAllowed = false;
+
+        // only checked if duplicated atoms are allowed
+        // for struct initialization purposes
+        // NOLINTNEXTLINE(readability-redundant-member-init)
+        std::vector<ProhibitedAtomPair> prohibitedAtomPairs{};
     };
 
     [[nodiscard]]

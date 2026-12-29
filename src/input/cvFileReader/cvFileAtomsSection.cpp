@@ -23,6 +23,7 @@
 #include "input/cvFileReader/cvFileAtomsSection.hpp"
 
 #include "cvs/cvInfo/cvRestrictions.hpp"
+#include "exceptions.hpp"
 #include "indexSelection.hpp"
 #include "input/cvFileReader/utils.hpp"
 
@@ -100,6 +101,7 @@ namespace input::cv
             case CVType::Angle:
             case CVType::Dihedral:
             case CVType::GyrationRadius:
+            case CVType::VectorAngle:
             {
                 if (!rawCVSpec.atoms.isSetBySomeone())
                 {
@@ -226,6 +228,37 @@ namespace input::cv
                         );
                         throw exc::CVFileException(errorMessage);
                     }
+                }
+            }
+        }
+        else if (!restrictions.prohibitedAtomPairs.empty())
+        {
+            for (const auto &pair : restrictions.prohibitedAtomPairs)
+            {
+                if (pair.first >= atoms.size() || pair.second >= atoms.size())
+                {
+                    std::string errorMessage = std::format(
+                        "CVInputFile line {}: CV '{}': prohibited atom pair "
+                        "indices ({}, {}) exceed the number of specified atoms",
+                        rawCVSpec.lineNumber,
+                        rawCVSpec.label.get(),
+                        pair.first + 1,
+                        pair.second + 1
+                    );
+                    // this is an internal exception as this can never happen!!
+                    throw exc::InternalException(errorMessage);
+                }
+                if (atoms[pair.first] == atoms[pair.second])
+                {
+                    std::string errorMessage = std::format(
+                        "CVInputFile line {}: CV '{}': atoms {} and {} are "
+                        "prohibited from being the same",
+                        rawCVSpec.lineNumber,
+                        rawCVSpec.label.get(),
+                        atoms[pair.first].get() + 1,
+                        atoms[pair.second].get() + 1
+                    );
+                    throw exc::CVFileException(errorMessage);
                 }
             }
         }

@@ -49,6 +49,16 @@ namespace cv
                 return {
                     .nAtoms = 3,
                 };
+            case CVType::VectorAngle:
+                return {
+                    .nAtoms                 = 4,
+                    .duplicatedAtomsAllowed = true,
+                    .prohibitedAtomPairs =
+                        std::vector<CVAtomsRestrictions::ProhibitedAtomPair>{
+                            CVAtomsRestrictions::ProhibitedAtomPair{0, 1},
+                            CVAtomsRestrictions::ProhibitedAtomPair{2, 3}
+                        }
+                };
             case CVType::Dihedral:
                 return {
                     .nAtoms = 4,

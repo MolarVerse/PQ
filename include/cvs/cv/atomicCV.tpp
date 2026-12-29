@@ -23,6 +23,8 @@
 #ifndef CVS__CV__ATOMIC_CV_TPP
 #define CVS__CV__ATOMIC_CV_TPP
 
+#include <unordered_set>
+
 #include "atom.hpp"
 #include "cvs/cv/atomicCV.hpp"
 #include "cvs/cv/cachedCollectiveVariable.hpp"
@@ -51,8 +53,28 @@ namespace cv
     )
         : CachedCollectiveVariable<Q, Cache>(cvLabel, cvSettings), _atoms(atoms)
     {
+        std::unordered_set<const molsys::Atom *> seen;
+
+        // we need to prepare a virial index list to avoid double-counting atoms
+        // if they are equal, as this can happen for VectorAngleCV for example
+        for (size_t index = 0; index < _atoms.size(); ++index)
+            if (seen.insert(_atoms[index]).second)
+                _virialIndices.push_back(index);
     }
 
+    /**
+     * @brief Apply the bias force to the atoms and compute the virial.
+     *
+     * @param simulationBox The simulation box containing the atoms.
+     * @param force The force to be applied to the atoms.
+     *
+     * @return The virial per molecule resulting from the applied forces.
+     *
+     * @details This function first records the current forces on the atoms,
+     * then calls the derived class's _addForces method to apply the bias force.
+     * It then computes the virial contribution for each unique atom in the
+     * _virialIndices list to avoid double-counting.
+     */
     template <typename Q, typename Cache>
     VirialPerMol AtomicCV<Q, Cache>::applyBiasForce(
         const molsys::SimulationBox &simulationBox,
@@ -68,10 +90,11 @@ namespace cv
 
         auto virial = VirialPerMol::zero();
 
-        for (size_t index = 1; index < _atoms.size(); ++index)
+        for (const auto index : _virialIndices)
         {
             auto dPosition =
                 _atoms[index]->get_position() - _atoms[0]->get_position();
+
             simulationBox.applyPBC(dPosition);
 
             const auto dForce =

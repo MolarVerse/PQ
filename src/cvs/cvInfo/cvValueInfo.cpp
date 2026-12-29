@@ -42,6 +42,7 @@ namespace cv
                     .isPeriodic = false,
                     .isSigned   = false
                 };
+            case CVType::VectorAngle:
             case CVType::Angle:
                 return CVValueInfo{
                     .valueType  = CVValueType::Angle,
