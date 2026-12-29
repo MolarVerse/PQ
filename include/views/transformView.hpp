@@ -73,7 +73,7 @@ namespace pqviews
      */
     template <typename Range, typename Func>
     TransformView<Range, Func>::TransformView(Range range, Func func)
-        : _range(std::move(range)), _func(std::move(func))
+        : _range(std::forward<Range>(range)), _func(std::move(func))
     {
     }
 

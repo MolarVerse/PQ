@@ -72,10 +72,10 @@ void FakeQMRunner::run(
     sentPositions.clear();
 
     std::size_t index = 0;
-    for (const auto &atom : simulationBox.getActiveAtoms())
+    for (auto &atom : simulationBox.getActiveAtoms())
     {
-        sentPositions.push_back(atom->getPosition());
-        atom->setForce(forces.at(index));
+        sentPositions.push_back(atom.get_position());
+        atom.set_force(forces.at(index));
         ++index;
     }
 }
@@ -129,12 +129,13 @@ void TestQMRunner::_addAtoms(
         linalg::Vec3D{-0.3, 1.2, 0.7}
     };
 
-    for (const auto &position : positions)
-    {
-        const auto atom = std::make_shared<molsys::Atom>();
-        atom->setPosition((position + shift) * angstrom);
-        simulationBox.addAtom(atom);
-    }
+    std::vector<molsys::Atom> atoms(positions.size());
+    for (std::size_t index = 0; index < positions.size(); ++index)
+        atoms[index].set_position((positions.at(index) + shift) * angstrom);
+
+    simulationBox.addMolecule(
+        {.molecule = molsys::Molecule{MolType{0}}, .atoms = atoms}
+    );
 }
 
 /**
@@ -160,19 +161,18 @@ std::vector<Pos3D> TestQMRunner::_addWater(
         linalg::Vec3D{-0.757, 0.586, 0.0}
     };
 
-    std::vector<Pos3D> unwrapped;
-    molsys::Molecule   molecule;
-    for (const auto &position : positions)
+    std::vector<Pos3D>        unwrapped;
+    std::vector<molsys::Atom> atoms(positions.size());
+    for (std::size_t index = 0; index < positions.size(); ++index)
     {
-        const auto atom    = std::make_shared<molsys::Atom>();
-        Pos3D      wrapped = (position + shift) * angstrom;
+        Pos3D wrapped = (positions.at(index) + shift) * angstrom;
         unwrapped.push_back(wrapped);
         simulationBox.applyPBC(wrapped);
-        atom->setPosition(wrapped);
-        molecule.addAtom(atom);
-        simulationBox.addAtom(atom);
+        atoms[index].set_position(wrapped);
     }
-    simulationBox.addMolecule(molecule);
+    simulationBox.addMolecule(
+        {.molecule = molsys::Molecule{MolType{0}}, .atoms = atoms}
+    );
 
     return unwrapped;
 }
@@ -269,7 +269,7 @@ TEST_F(TestQMRunner, runWithoutStressSendsASplitMoleculeWhole)
     std::vector<Pos3D> wrapped;
     for (const auto &atom : _simulationBox.getActiveAtoms())
     {
-        wrapped.push_back(atom->getPosition());
+        wrapped.push_back(atom.get_position());
     }
     ASSERT_LT(wrapped.at(1).numerical_value_in(angstrom)[0], 0.0);
 
@@ -284,11 +284,11 @@ TEST_F(TestQMRunner, runWithoutStressSendsASplitMoleculeWhole)
             1e-12
         );
         EXPECT_EQ(
-            _simulationBox.getAtom(index).getPosition(),
+            _simulationBox.get_atoms(GlobalAtomIndex{index}).get_position(),
             wrapped.at(index)
         );
         EXPECT_EQ(
-            _simulationBox.getAtom(index).getForce(),
+            _simulationBox.get_atoms(GlobalAtomIndex{index}).get_force(),
             _runner->forces.at(index)
         );
     }
@@ -327,7 +327,7 @@ TEST_F(TestQMRunner, runWithStressSendsWrappedPositions)
     std::vector<Pos3D> wrapped;
     for (const auto &atom : _simulationBox.getActiveAtoms())
     {
-        wrapped.push_back(atom->getPosition());
+        wrapped.push_back(atom.get_position());
     }
 
     _runQM(_simulationBox, _physicalData);

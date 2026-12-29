@@ -20,9 +20,9 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvSpecManager.hpp"
 
-#include <algorithm>
+#include "cvs/cvInfo/cvSpec.hpp"
 
 namespace cv
 {

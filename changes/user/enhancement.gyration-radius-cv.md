@@ -1,0 +1,1 @@
+- Add the radius of gyration as collective variable (`gyrationradius` in the CV file, `atoms=1-120`, optional `mass_weighted=true|false`, default `false`). It can be written to the enhanced sampling file and biased with a harmonic bias like a distance.

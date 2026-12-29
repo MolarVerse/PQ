@@ -1,6 +1,7 @@
 set(source_files
     testCVFileUtils.cpp
     testCVSection.cpp
+    testCVDifference.cpp
     testBiasSection.cpp
     testCVFileReader.cpp
 )

@@ -31,7 +31,6 @@
 #include "molecule.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
-#include "units/unit_types.hpp"
 #include "units/units.hpp"
 
 /**
@@ -66,27 +65,25 @@ inline void TestPhysicalData::SetUp()
 
     _simulationBox = std::make_unique<molsys::SimulationBox>();
 
-    auto molecule1 = molsys::Molecule();
+    molsys::Molecule molecule1{MolType{0}};
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
 
-    atom1->setMass(1.0 * g_per_mol);
-    atom2->setMass(1.0 * g_per_mol);
-    atom1->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
-    atom2->setVelocity(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom / s);
-    molecule1.addAtom(atom1);
-    molecule1.addAtom(atom2);
+    atom1.set_mass(1.0 * g_per_mol);
+    atom2.set_mass(1.0 * g_per_mol);
+    atom1.set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
+    atom2.set_velocity(linalg::Vec3D(1.0, 2.0, 3.0) * angstrom / s);
 
-    auto molecule2 = molsys::Molecule();
+    molsys::Molecule molecule2{MolType{0}};
 
-    auto atom3 = std::make_shared<molsys::Atom>();
-    atom3->setMass(1.0 * g_per_mol);
-    atom3->setVelocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
-    molecule2.addAtom(atom3);
+    molsys::Atom atom3;
+    atom3.set_mass(1.0 * g_per_mol);
+    atom3.set_velocity(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom / s);
 
-    _simulationBox->addMolecule(molecule1);
-    _simulationBox->addMolecule(molecule2);
+    _simulationBox->addMolecule({.molecule = molecule1, .atoms = {atom1, atom2}}
+    );
+    _simulationBox->addMolecule({.molecule = molecule2, .atoms = {atom3}});
 
     _simulationBox->calculateDegreesOfFreedom();
 }

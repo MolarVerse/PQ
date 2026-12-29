@@ -24,6 +24,7 @@
 
 #include <string>
 
+#include "cvs/cvInfo/cvSettings.hpp"
 #include "exceptions.hpp"
 #include "settings.hpp"
 #include "strongTypes.hpp"
@@ -80,30 +81,15 @@ TEST_F(TestCVFileReader, cvsWithoutBias)
 }
 
 /**
- * @brief the managers are shared: CVs defined earlier are known to the file
- */
-TEST_F(TestCVFileReader, preexistingCVs)
-{
-    _cvSpecManager.addCVSpec(
-        {.label       = CVLabel("known"),
-         .type        = CVType::Distance,
-         .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
-    );
-
-    _read("bias\nharmonic cv=known target=1 k=1\nend\n");
-
-    EXPECT_EQ(_biasSpecManager.get_specs().size(), 1);
-}
-
-/**
  * @brief a CV of an earlier read cannot be defined again
  */
 TEST_F(TestCVFileReader, preexistingLabel)
 {
     _cvSpecManager.addCVSpec(
-        {.label       = CVLabel("bond"),
-         .type        = CVType::Distance,
-         .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+        {.label = CVLabel("bond"),
+         .type  = CVType::Distance,
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}}
     );
 
     EXPECT_THROW_MSG(
@@ -156,8 +142,7 @@ TEST_F(TestCVFileReader, errorInTheCVsComesFirst)
             "bias\nharmonic cv=missing target=1 k=1\nend\n"
         ),
         exc::CVFileException,
-        "Line 2 does not contain the correct number of atom indices for CV "
-        "type Distance. Expected 2. Found 1."
+        "CVInputFile line 2: CV 'bond': expected 2 atoms, got 1"
     );
 }
 

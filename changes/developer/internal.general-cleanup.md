@@ -1,3 +1,4 @@
 - enforce using `fileName` instead of `filename`
 - remove engine deps from `GuffDatReader`
 - enforce using `jobType` instead of `jobtype`
+- use macro shortcuts in `SimulationBox` `Atom` `Molecule` and `MolType`

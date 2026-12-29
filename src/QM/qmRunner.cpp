@@ -122,7 +122,7 @@ namespace QM
         std::vector<Pos3D> wrappedPositions;
         for (const auto &atom : simulationBox.getActiveAtoms())
         {
-            wrappedPositions.push_back(atom->getPosition());
+            wrappedPositions.push_back(atom.get_position());
         }
 
         simulationBox.unwrapActiveMolecules();
@@ -136,9 +136,9 @@ namespace QM
         physicalData.addVirial(virial::calculateQMVirial(simulationBox));
 
         auto wrappedPosition = wrappedPositions.cbegin();
-        for (const auto &atom : simulationBox.getActiveAtoms())
+        for (auto &atom : simulationBox.getActiveAtoms())
         {
-            atom->setPosition(*wrappedPosition);
+            atom.set_position(*wrappedPosition);
             ++wrappedPosition;
         }
     }

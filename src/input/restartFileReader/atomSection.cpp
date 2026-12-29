@@ -25,7 +25,6 @@
 #include <cstddef>
 #include <format>
 #include <iostream>
-#include <memory>
 #include <string>
 #include <vector>
 
@@ -50,8 +49,8 @@ namespace input::restartFile
          * @param atom
          */
         void setAtomPropertyVectors(
-            std::vector<std::string>      &lineElements,
-            std::shared_ptr<molsys::Atom> &atom
+            std::vector<std::string> &lineElements,
+            molsys::Atom             &atom
         )
         {
             try
@@ -60,7 +59,7 @@ namespace input::restartFile
                 const auto y = utilities::stringToFiniteDouble(lineElements[4]);
                 const auto z = utilities::stringToFiniteDouble(lineElements[5]);
 
-                atom->setPosition(linalg::Vec3D(x, y, z) * angstrom);
+                atom.set_position(linalg::Vec3D(x, y, z) * angstrom);
 
                 // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
                 if (lineElements.size() > 6)
@@ -72,7 +71,7 @@ namespace input::restartFile
                     const auto velZ =
                         utilities::stringToFiniteDouble(lineElements[8]);
 
-                    atom->setVelocity(
+                    atom.set_velocity(
                         linalg::Vec3D(velX, velY, velZ) * angstrom / s
                     );
                 }
@@ -89,7 +88,7 @@ namespace input::restartFile
                         utilities::stringToFiniteDouble(lineElements[11]) *
                         kcal_per_mol / angstrom;
 
-                    atom->setForce({forceX, forceY, forceZ});
+                    atom.set_force({forceX, forceY, forceZ});
                 }
 
                 if (lineElements.size() > 12)
@@ -101,7 +100,7 @@ namespace input::restartFile
                     const auto oldZ =
                         utilities::stringToFiniteDouble(lineElements[14]);
 
-                    atom->setPositionOld(
+                    atom.set_positionOld(
                         linalg::Vec3D(oldX, oldY, oldZ) * angstrom
                     );
                 }
@@ -115,7 +114,7 @@ namespace input::restartFile
                     const auto oldVz =
                         utilities::stringToFiniteDouble(lineElements[17]);
 
-                    atom->setVelocityOld(
+                    atom.set_velocityOld(
                         linalg::Vec3D(oldVx, oldVy, oldVz) * angstrom / s
                     );
                 }
@@ -132,7 +131,7 @@ namespace input::restartFile
                         utilities::stringToFiniteDouble(lineElements[20]) *
                         kcal_per_mol / angstrom;
 
-                    atom->setForceOld({oldFx, oldFy, oldFz});
+                    atom.set_forceOld({oldFx, oldFy, oldFz});
                 }
                 // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
             }
@@ -154,24 +153,19 @@ namespace input::restartFile
      * z_old vx_old vy_old vz_old fx_old fy_old fz_old but the old coordinates,
      * velocities and forces are not used and also not read from the file
      *
-     * @param lineElements
-     * @param simulationBox
-     * @param molecule
+     * @param lineElements all elements of the line representing the atom
      */
-    void AtomSection::_processAtomLine(
-        std::vector<std::string> &lineElements,
-        molsys::SimulationBox    &simulationBox,
-        molsys::Molecule         &molecule
+    molsys::Atom AtomSection::_processAtomLine(
+        std::vector<std::string> &lineElements
     )
     {
-        auto atom = std::make_shared<molsys::Atom>();
+        molsys::Atom atom;
 
-        atom->setAtomTypeName(lineElements[0]);
+        atom.set_atomTypeName(lineElements[0]);
 
         setAtomPropertyVectors(lineElements, atom);
 
-        simulationBox.addAtom(atom);
-        molecule.addAtom(atom);
+        return atom;
     }
 
     /**
@@ -187,20 +181,17 @@ namespace input::restartFile
         molsys::SimulationBox    &simulationBox
     )
     {
-        auto       atom     = std::make_shared<molsys::Atom>();
-        const auto molecule = std::make_unique<molsys::Molecule>(MolType{0});
+        molsys::Atom atom;
 
-        molecule->setName("QM");
+        molsys::Molecule molecule(MolType{0});
+        molecule.set_name("QM");
 
-        atom->setAtomTypeName(lineElements[0]);
-        atom->setName(lineElements[0]);
+        atom.set_atomTypeName(lineElements[0]);
+        atom.set_name(lineElements[0]);
 
         setAtomPropertyVectors(lineElements, atom);
 
-        molecule->addAtom(atom);
-
-        simulationBox.addAtom(atom);
-        simulationBox.addMolecule(*molecule);
+        simulationBox.addMolecule({.molecule = molecule, .atoms = {atom}});
     }
 
     /**
@@ -242,13 +233,11 @@ namespace input::restartFile
             return;
         }
 
-        std::unique_ptr<molsys::MoleculeType> moleculeType;
+        molsys::MoleculeType moleculeType;
 
         try
         {
-            moleculeType = std::make_unique<molsys::MoleculeType>(
-                simulationBox.findMoleculeType(moltype)
-            );
+            moleculeType = simulationBox.findMoleculeType(moltype);
         }
         catch (const exc::RstFileException &e)
         {
@@ -259,13 +248,13 @@ namespace input::restartFile
             throw;
         }
 
-        auto molecule =
-            std::make_unique<molsys::Molecule>(moleculeType->getMoltype());
+        auto molecule = molsys::Molecule(moleculeType.get_moltype());
 
-        molecule->setName(moleculeType->getName());
-        molecule->setCharge(moleculeType->getCharge());
+        molecule.set_name(moleculeType.get_name());
+        molecule.set_charge(moleculeType.get_charge());
 
-        size_t atomCounter = 0;
+        size_t                    atomCounter = 0;
+        std::vector<molsys::Atom> atoms;
 
         while (true)
         {
@@ -274,22 +263,22 @@ namespace input::restartFile
              *molecule type *
              ********************************************************************************/
 
-            if (molecule->getMoltype() != moltype)
+            if (molecule.get_moltype() != moltype)
             {
                 throw exc::RstFileException(
                     std::format(
                         "Error in line {}: Molecule must have {} atoms",
                         lineNumber,
-                        molecule->getNumberOfAtoms()
+                        atoms.size()
                     )
                 );
             }
 
-            _processAtomLine(lineElements, simulationBox, *molecule);
+            atoms.push_back(_processAtomLine(lineElements));
 
             ++atomCounter;
 
-            if (atomCounter == moleculeType->getNumberOfAtoms())
+            if (atomCounter == moleculeType.getNumberOfAtoms())
                 break;
 
             /***********************************************
@@ -299,10 +288,10 @@ namespace input::restartFile
              * should break before                         *
              ***********************************************/
 
-            _checkAtomLine(lineElements, *molecule, lineNumber);
+            _checkAtomLine(lineElements, atoms.size(), lineNumber);
 
             while (lineElements.empty())
-                _checkAtomLine(lineElements, *molecule, lineNumber);
+                _checkAtomLine(lineElements, atoms.size(), lineNumber);
 
             _checkNumberOfLineArguments(lineElements, lineNumber);
 
@@ -311,7 +300,7 @@ namespace input::restartFile
             ++lineNumber;
         }
 
-        simulationBox.addMolecule(*molecule);
+        simulationBox.addMolecule({.molecule = molecule, .atoms = atoms});
     }
 
     /**
@@ -319,7 +308,7 @@ namespace input::restartFile
      * exception is thrown
      *
      * @param lineElements
-     * @param molecule
+     * @param numberOfAtoms number of atoms of the molecule read so far
      * @param lineNumber the line number in the rst file being processed
      *
      * @throws RstFileException if the next line of the rst
@@ -327,7 +316,7 @@ namespace input::restartFile
      */
     void AtomSection::_checkAtomLine(
         std::vector<std::string> &lineElements,
-        const molsys::Molecule   &molecule,
+        size_t                    numberOfAtoms,
         size_t                   &lineNumber
     )
     {
@@ -344,7 +333,7 @@ namespace input::restartFile
             std::format(
                 "Error in line {}: Molecule must have {} atoms",
                 lineNumber,
-                molecule.getNumberOfAtoms()
+                numberOfAtoms
             )
         );
     }

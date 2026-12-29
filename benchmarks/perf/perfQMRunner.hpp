@@ -36,7 +36,6 @@
 #include <format>
 #include <fstream>
 #include <iostream>
-#include <memory>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -180,34 +179,40 @@ namespace benchQMRunner
                 SPACING * static_cast<double>(layer)
             };
 
-            molsys::Molecule molecule;
-            molecule.setMoltype(MolType{1});
+            molsys::Molecule molecule{MolType{1}};
 
+            std::vector<molsys::Atom> atoms;
             for (std::size_t i = 0; i < 3; ++i)
             {
-                auto atom = std::make_shared<molsys::Atom>();
-                atom->setName(names.at(i));
-                atom->setPosition((origin + offset.at(i)) * angstrom);
-                atom->setPartialCharge(
+                molsys::Atom atom;
+                atom.set_name(names.at(i));
+                atom.set_position((origin + offset.at(i)) * angstrom);
+                atom.set_partialCharge(
                     (i == 0) ? -0.82 * elementary_charge
                              : 0.41 * elementary_charge
                 );
-                molecule.addAtom(atom);
-                simulationBox.addAtom(atom);
+                atoms.push_back(atom);
             }
 
             // the QM region is active, everything else is a point charge
             if (mol >= QM_MOLECULES)
             {
-                molecule.setHybridZone(molsys::HybridZone::POINT_CHARGE);
-                molecule.deactivateMolecule();
+                molecule.set_hybridZone(molsys::HybridZone::POINT_CHARGE);
             }
             else
             {
-                molecule.setHybridZone(molsys::HybridZone::CORE);
+                molecule.set_hybridZone(molsys::HybridZone::CORE);
             }
 
-            simulationBox.addMolecule(molecule);
+            simulationBox.addMolecule({.molecule = molecule, .atoms = atoms});
+            if (mol >= QM_MOLECULES)
+            {
+                simulationBox
+                    .getMolView(
+                        MoleculeIndex{simulationBox.getNumberOfMolecules() - 1}
+                    )
+                    .deactivateMolecule();
+            }
         }
     }
 

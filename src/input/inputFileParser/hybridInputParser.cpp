@@ -114,7 +114,7 @@ namespace input
                 return;
             }
 
-            std::vector<size_t> convertedIndices;
+            std::vector<GlobalAtomIndex> convertedIndices;
 
             for (const auto &index : selection.indices)
             {
@@ -128,7 +128,7 @@ namespace input
                         )
                     );
                 }
-                convertedIndices.push_back(static_cast<size_t>(index));
+                convertedIndices.emplace_back(static_cast<size_t>(index));
             }
 
             _hybridSettings->set_innerRegionCenterByUser(convertedIndices);

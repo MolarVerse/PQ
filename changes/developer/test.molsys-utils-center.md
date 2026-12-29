@@ -1,0 +1,1 @@
+- Added unit tests for `calcCenter` and `calcCenterFullBlown` (center of mass and geometrical center, with and without a reference point, across the periodic boundary, raw and shared atom pointers) and instantiated the templates they need.
