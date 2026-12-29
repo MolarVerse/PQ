@@ -131,10 +131,10 @@ TEST_F(TestSetup, setupNonCoulombicPairs)
     setup::PotentialSetup potentialSetup(*_engine);
 
     auto molecule = molsys::MoleculeType(MolType{1});
-    molecule.addExternalGlobalVDWType(ExtVdwType{0});
-    molecule.addExternalGlobalVDWType(ExtVdwType{1});
+    molecule.add_externalGlobalVDWTypes(ExtVdwType{0});
+    molecule.add_externalGlobalVDWTypes(ExtVdwType{1});
 
-    _engine->get_simulationBox().addMoleculeType(molecule);
+    _engine->get_simulationBox().add_moleculeTypes(molecule);
 
     EXPECT_THROW_MSG(
         potentialSetup.setupNonCoulombicPairs(),

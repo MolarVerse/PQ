@@ -28,48 +28,52 @@
 #include <memory>
 
 #include "atom.hpp"
+#include "molView.hpp"
 #include "molecule.hpp"
+#include "simulationBox.hpp"
 #include "units/units.hpp"
 
 class TestMolecule : public ::testing::Test
 {
    protected:
-    std::unique_ptr<molsys::Molecule> _molecule;
+    molsys::SimulationBox            _box;
+    std::unique_ptr<molsys::MolView> _molecule;
 
     void SetUp() override;
 };
 
 inline void TestMolecule::SetUp()
 {
-    _molecule = std::make_unique<molsys::Molecule>();
+    molsys::Atom _atom1;
+    molsys::Atom _atom2;
+    molsys::Atom _atom3;
 
-    auto _atom1 = std::make_shared<molsys::Atom>();
-    auto _atom2 = std::make_shared<molsys::Atom>();
-    auto _atom3 = std::make_shared<molsys::Atom>();
+    _atom1.set_externalAtomType(ExtAtomType{1});
+    _atom2.set_externalAtomType(ExtAtomType{2});
+    _atom3.set_externalAtomType(ExtAtomType{2});
 
-    _atom1->setExternalAtomType(ExtAtomType{1});
-    _atom2->setExternalAtomType(ExtAtomType{2});
-    _atom3->setExternalAtomType(ExtAtomType{2});
+    _atom1.set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
+    _atom2.set_position(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);
+    _atom3.set_position(linalg::Vec3D(0.0, 1.0, 0.0) * angstrom);
 
-    _atom1->setPosition(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
-    _atom2->setPosition(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom);
-    _atom3->setPosition(linalg::Vec3D(0.0, 1.0, 0.0) * angstrom);
+    _atom1.set_velocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
+    _atom2.set_velocity(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom / s);
+    _atom3.set_velocity(linalg::Vec3D(0.0, 1.0, 0.0) * angstrom / s);
 
-    _atom1->setVelocity(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom / s);
-    _atom2->setVelocity(linalg::Vec3D(1.0, 0.0, 0.0) * angstrom / s);
-    _atom3->setVelocity(linalg::Vec3D(0.0, 1.0, 0.0) * angstrom / s);
+    _atom1.set_force(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    _atom2.set_force(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
+    _atom3.set_force(linalg::Vec3D(0.0, 1.0, 0.0) * kcal_per_mol / angstrom);
 
-    _atom1->setForce(linalg::Vec3D(0.0, 0.0, 0.0) * kcal_per_mol / angstrom);
-    _atom2->setForce(linalg::Vec3D(1.0, 0.0, 0.0) * kcal_per_mol / angstrom);
-    _atom3->setForce(linalg::Vec3D(0.0, 1.0, 0.0) * kcal_per_mol / angstrom);
+    _atom1.set_mass(1.0 * g_per_mol);
+    _atom2.set_mass(2.0 * g_per_mol);
+    _atom3.set_mass(3.0 * g_per_mol);
 
-    _atom1->setMass(1.0 * g_per_mol);
-    _atom2->setMass(2.0 * g_per_mol);
-    _atom3->setMass(3.0 * g_per_mol);
-
-    _molecule->addAtom(_atom1);
-    _molecule->addAtom(_atom2);
-    _molecule->addAtom(_atom3);
+    _box.addMolecule(
+        {.molecule = molsys::Molecule{MolType{0}},
+         .atoms    = {_atom1, _atom2, _atom3}}
+    );
+    _molecule =
+        std::make_unique<molsys::MolView>(_box.getMolView(MoleculeIndex{0}));
 }
 
 #endif   // TESTS__INCLUDE__MOLSYS__TEST_MOLECULE_HPP

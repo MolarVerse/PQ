@@ -48,17 +48,29 @@ TEST_F(TestTopologySection, processSectionDihedral)
     TestBeginEndSectionUtils::processSection(dihedralSection, lineElements, 0);
 
     const auto &dihedrals = _engine->getForceField()->getDihedrals();
-    const auto &molecules = _engine->get_simulationBox().getMolecules();
+    const auto &simBox    = _engine->get_simulationBox();
 
     EXPECT_EQ(dihedrals.size(), 1);
-    EXPECT_EQ(dihedrals[0].get_molecules()[0], molecules.data());
-    EXPECT_EQ(dihedrals[0].get_molecules()[1], &(molecules[1]));
-    EXPECT_EQ(dihedrals[0].get_molecules()[2], &(molecules[1]));
-    EXPECT_EQ(dihedrals[0].get_molecules()[3], &(molecules[1]));
-    EXPECT_EQ(dihedrals[0].get_atomIndices()[0], AtomIndex{0});
-    EXPECT_EQ(dihedrals[0].get_atomIndices()[1], AtomIndex{0});
-    EXPECT_EQ(dihedrals[0].get_atomIndices()[2], AtomIndex{1});
-    EXPECT_EQ(dihedrals[0].get_atomIndices()[3], AtomIndex{2});
+    EXPECT_EQ(
+        dihedrals[0].get_molecules()[0].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{0}).get_molInfo()
+    );
+    EXPECT_EQ(
+        dihedrals[0].get_molecules()[1].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()
+    );
+    EXPECT_EQ(
+        dihedrals[0].get_molecules()[2].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()
+    );
+    EXPECT_EQ(
+        dihedrals[0].get_molecules()[3].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()
+    );
+    EXPECT_EQ(dihedrals[0].get_atomIndices()[0], MolecularAtomIndex{0});
+    EXPECT_EQ(dihedrals[0].get_atomIndices()[1], MolecularAtomIndex{0});
+    EXPECT_EQ(dihedrals[0].get_atomIndices()[2], MolecularAtomIndex{1});
+    EXPECT_EQ(dihedrals[0].get_atomIndices()[3], MolecularAtomIndex{2});
     EXPECT_EQ(dihedrals[0].getType(), DihedralId{7});
     EXPECT_EQ(dihedrals[0].isLinker(), false);
 

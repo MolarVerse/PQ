@@ -32,40 +32,21 @@
 
 namespace cv
 {
-    /**
-     * @brief Construct a new Dihedral CV:: Dihedral CV object
-     *
-     * @param atom1
-     * @param atom2
-     * @param atom3
-     * @param atom4
-     * @param label the label identifying this collective variable
-     */
-    DihedralCV::DihedralCV(
-        molsys::Atom *atom1,
-        molsys::Atom *atom2,
-        molsys::Atom *atom3,
-        molsys::Atom *atom4,
-        CVLabel       label
-    )
-        : CollectiveVariable({atom1, atom2, atom3, atom4}, std::move(label))
-    {
-    }
 
     /**
-     * @brief calculate the dihedral angle phi, same convention as
-     * DihedralForceField
+     * @brief compute the cached value for the dihedral angle
      *
      * @param simulationBox
+     * @return Angle
      */
-    Angle DihedralCV::calculate(
+    DihedralResult DihedralCV::_computeCache(
         const molsys::SimulationBox &simulationBox
     ) const
     {
-        const auto &position1 = get_atoms()[0]->getPosition();
-        const auto &position2 = get_atoms()[1]->getPosition();
-        const auto &position3 = get_atoms()[2]->getPosition();
-        const auto &position4 = get_atoms()[3]->getPosition();
+        const auto &position1 = get_atoms()[0]->get_position();
+        const auto &position2 = get_atoms()[1]->get_position();
+        const auto &position3 = get_atoms()[2]->get_position();
+        const auto &position4 = get_atoms()[3]->get_position();
 
         auto dPosition12 = position1 - position2;
         auto dPosition23 = position2 - position3;
@@ -81,7 +62,27 @@ namespace cv
         auto phi = angle(crossPosition123, crossPosition432);
         phi      = dot(dPosition12, crossPosition432) > 0.0 ? -phi : phi;
 
-        return phi;
+        return DihedralResult{
+            .dPosition12      = dPosition12,
+            .dPosition23      = dPosition23,
+            .dPosition43      = dPosition43,
+            .crossPosition123 = crossPosition123,
+            .crossPosition432 = crossPosition432,
+            .phi              = phi
+        };
+    }
+
+    /**
+     * @brief calculate the dihedral angle phi, same convention as
+     * DihedralForceField
+     *
+     * @param simulationBox
+     */
+    Angle DihedralCV::calculate(
+        const molsys::SimulationBox &simulationBox
+    ) const
+    {
+        return _getCache(simulationBox).phi;
     }
 
     /**
@@ -99,26 +100,17 @@ namespace cv
      * @param dEdCV The derivative of the bias energy with respect to the
      * collective variable (dEBias/dPhi).
      */
-    void DihedralCV::applyBiasForce(
+    void DihedralCV::_addForces(
         const molsys::SimulationBox &simulationBox,
         const AngleForce            &dEdCV
     ) const
     {
-        const auto &position1 = get_atoms()[0]->getPosition();
-        const auto &position2 = get_atoms()[1]->getPosition();
-        const auto &position3 = get_atoms()[2]->getPosition();
-        const auto &position4 = get_atoms()[3]->getPosition();
-
-        auto dPosition12 = position1 - position2;
-        auto dPosition23 = position2 - position3;
-        auto dPosition43 = position4 - position3;
-
-        simulationBox.applyPBC(dPosition12);
-        simulationBox.applyPBC(dPosition23);
-        simulationBox.applyPBC(dPosition43);
-
-        const auto crossPosition123 = cross(dPosition12, dPosition23);
-        const auto crossPosition432 = cross(dPosition43, dPosition23);
+        const auto &cache            = _getCache(simulationBox);
+        const auto &dPosition12      = cache.dPosition12;
+        const auto &dPosition23      = cache.dPosition23;
+        const auto &dPosition43      = cache.dPosition43;
+        const auto &crossPosition123 = cache.crossPosition123;
+        const auto &crossPosition432 = cache.crossPosition432;
 
         const auto distance123Squared = normSquared(crossPosition123);
         const auto distance432Squared = normSquared(crossPosition432);
@@ -163,10 +155,10 @@ namespace cv
         const auto force2 = force * (-forceVector43 - diffForce123_432);
         const auto force3 = force * forceVector43;
 
-        get_atoms()[0]->addForce(force0);
-        get_atoms()[1]->addForce(force1);
-        get_atoms()[2]->addForce(force2);
-        get_atoms()[3]->addForce(force3);
+        get_atoms()[0]->add_force(force0);
+        get_atoms()[1]->add_force(force1);
+        get_atoms()[2]->add_force(force2);
+        get_atoms()[3]->add_force(force3);
     }
 
     Angle DihedralCV::difference(
@@ -187,10 +179,10 @@ namespace cv
         return std::format(
             R"({}, dihedral CV between atoms "{}"-"{}"-"{}"-"{}")",
             get_label().get(),
-            get_atoms()[0]->getName(),
-            get_atoms()[1]->getName(),
-            get_atoms()[2]->getName(),
-            get_atoms()[3]->getName()
+            get_atoms()[0]->get_name(),
+            get_atoms()[1]->get_name(),
+            get_atoms()[2]->get_name(),
+            get_atoms()[3]->get_name()
         );
     }
 

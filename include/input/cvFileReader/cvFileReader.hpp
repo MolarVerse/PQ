@@ -25,7 +25,6 @@
 
 #include <mstd/types.hpp>
 
-#include "enums/cv.hpp"
 #include "exceptionTypes.hpp"
 #include "input/common/beginEndReader.hpp"
 
@@ -33,6 +32,7 @@ namespace cv
 {
     class CVSpecManager;
     class BiasSpecManager;
+    struct CVSpec;
 }   // namespace cv
 
 struct Settings;
@@ -40,6 +40,7 @@ struct Settings;
 namespace input::cv
 {
     class RawBiasSpecManager;
+    class RawCVSpecManager;
     struct RawHarmonicSpec;
 
     void readCVFile(
@@ -57,22 +58,17 @@ namespace input::cv
      */
     class CVFileReader : public BeginEndReader<ExceptionType::CVFileError>
     {
+        std::unique_ptr<RawCVSpecManager>   _rawCVSpecManager;
         std::unique_ptr<RawBiasSpecManager> _rawBiasSpecManager;
-        mstd::Ref<::cv::CVSpecManager>      _cvSpecManager;
 
        public:
-        CVFileReader(
-            const std::string   &fileName,
-            ::cv::CVSpecManager &cvSpecManager
-        );
+        explicit CVFileReader(const std::string &fileName);
         ~CVFileReader() override;
 
-        void read(::cv::BiasSpecManager &biasSpecManager);
-
-       private:
-        void _finalize(::cv::BiasSpecManager &biasSpecManager);
-
-        static void _checkTarget(const RawHarmonicSpec &bias, CVType type);
+        void read(
+            ::cv::CVSpecManager   &cvSpecManager,
+            ::cv::BiasSpecManager &biasSpecManager
+        );
     };
 }   // namespace input::cv
 

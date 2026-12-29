@@ -39,7 +39,8 @@
     X(OutOfRangeEndIndex)       \
     X(InvalidAtomIndex)         \
     X(OutOfRangeAtomIndex)      \
-    X(EmptySelection)
+    X(EmptySelection)           \
+    X(EndIndexBeforeStartIndex)
 
 MSTD_ENUM(SelectionError, std::uint8_t, SELECTION_ERROR_LIST);
 

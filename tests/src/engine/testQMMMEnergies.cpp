@@ -30,6 +30,7 @@
 #include "moleculeType.hpp"
 #include "qmmmMDEngine.hpp"
 #include "simulationBox.hpp"
+#include "strongTypes.hpp"
 #include "throwWithMessage.hpp"
 #include "units/units.hpp"
 
@@ -159,17 +160,18 @@ TEST_F(QMMMEnergiesTest, sumsReferenceEnergiesOfActiveMolecules)
     water.setQMReferenceEnergy(-10.0 * kcal_per_mol);
     auto ion = molsys::MoleculeType{MolType{2}};
     ion.setQMReferenceEnergy(3.0 * kcal_per_mol);
-    simBox.addMoleculeType(water);
-    simBox.addMoleculeType(ion);
+    simBox.add_moleculeTypes(water);
+    simBox.add_moleculeTypes(ion);
 
     auto inactiveWater = molsys::Molecule{MolType{1}};
-    inactiveWater.deactivateMolecule();
 
-    simBox.addMolecule(molsys::Molecule{MolType{1}});
-    simBox.addMolecule(molsys::Molecule{MolType{1}});
-    simBox.addMolecule(inactiveWater);
-    simBox.addMolecule(molsys::Molecule{MolType{2}});
-    simBox.addMolecule(molsys::Molecule{MolType{0}});
+    simBox.addMolecule({.molecule = molsys::Molecule{MolType{1}}, .atoms = {}});
+    simBox.addMolecule({.molecule = molsys::Molecule{MolType{1}}, .atoms = {}});
+    simBox.addMolecule({.molecule = inactiveWater, .atoms = {}});
+    simBox.getMolView(MoleculeIndex{simBox.getNumberOfMolecules() - 1})
+        .deactivateMolecule();
+    simBox.addMolecule({.molecule = molsys::Molecule{MolType{2}}, .atoms = {}});
+    simBox.addMolecule({.molecule = molsys::Molecule{MolType{0}}, .atoms = {}});
 
     auto &data = engine.get_physicalData();
     data.set_qmEnergy(100.0 * kcal_per_mol);

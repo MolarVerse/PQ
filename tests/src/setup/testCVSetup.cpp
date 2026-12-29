@@ -26,12 +26,15 @@
 
 #include "atom.hpp"
 #include "cvSetup.hpp"
+#include "cvs/bias/bias.hpp"
 #include "cvs/bias/biasManager.hpp"
 #include "cvs/bias/biasSpec.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
+#include "cvs/cvInfo/cvSpecManager.hpp"
 #include "engine.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
+#include "molecule.hpp"
 #include "strongTypes.hpp"
 #include "testSetup.hpp"
 #include "throwWithMessage.hpp"
@@ -42,24 +45,32 @@ namespace
 {
     void addAtom(engine::Engine &engine, double xPosition)
     {
-        auto atom = std::make_shared<molsys::Atom>();
-        atom->setPosition(linalg::Vec3D{xPosition, 0.0, 0.0} * angstrom);
+        molsys::Atom atom;
+        atom.set_position(linalg::Vec3D{xPosition, 0.0, 0.0} * angstrom);
 
-        engine.get_simulationBox().addAtom(atom);
+        engine.get_simulationBox().addMolecule(
+            {.molecule = molsys::Molecule{MolType{0}}, .atoms = {atom}}
+        );
     }
 
     cv::CVSpecManager makeCVSpecs()
     {
         cv::CVSpecManager cvSpecManager;
         cvSpecManager.addCVSpec(
-            {.label       = CVLabel{"d1"},
-             .type        = CVType::Distance,
-             .atomIndices = {AtomIndex{0}, AtomIndex{1}}}
+            {.label = CVLabel{"d1"},
+             .type  = CVType::Distance,
+             .dependencies =
+                 cv::AtomicCVDependency{
+                     {GlobalAtomIndex{0}, GlobalAtomIndex{1}}
+                 }}
         );
         cvSpecManager.addCVSpec(
-            {.label       = CVLabel{"d2"},
-             .type        = CVType::Distance,
-             .atomIndices = {AtomIndex{1}, AtomIndex{2}}}
+            {.label = CVLabel{"d2"},
+             .type  = CVType::Distance,
+             .dependencies =
+                 cv::AtomicCVDependency{
+                     {GlobalAtomIndex{1}, GlobalAtomIndex{2}}
+                 }}
         );
         return cvSpecManager;
     }

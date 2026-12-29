@@ -69,27 +69,27 @@ TEST_F(TestTopologySection, processShakeSection)
     const auto& simBox          = _engine->get_simulationBox();
 
     EXPECT_EQ(
-        bondConstraints[0].get_molecules()[0],
-        simBox.getMolecules().data()
+        bondConstraints[0].get_molecules()[0].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{0}).get_molInfo()
     );
     EXPECT_EQ(
-        bondConstraints[0].get_molecules()[1],
-        &(simBox.getMolecules()[1])
+        bondConstraints[0].get_molecules()[1].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()
     );
-    EXPECT_EQ(bondConstraints[0].get_atomIndices()[0], AtomIndex{0});
-    EXPECT_EQ(bondConstraints[0].get_atomIndices()[1], AtomIndex{0});
+    EXPECT_EQ(bondConstraints[0].get_atomIndices()[0], MolecularAtomIndex{0});
+    EXPECT_EQ(bondConstraints[0].get_atomIndices()[1], MolecularAtomIndex{0});
     EXPECT_EQ(bondConstraints[0].getTargetBondLength(), 1.0 * angstrom);
 
     EXPECT_EQ(
-        bondConstraints[1].get_molecules()[0],
-        &(simBox.getMolecules()[1])
+        bondConstraints[1].get_molecules()[0].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()
     );
     EXPECT_EQ(
-        bondConstraints[1].get_molecules()[1],
-        &(simBox.getMolecules()[1])
+        bondConstraints[1].get_molecules()[1].get_molInfo(),
+        simBox.getMolView(MoleculeIndex{1}).get_molInfo()
     );
-    EXPECT_EQ(bondConstraints[1].get_atomIndices()[0], AtomIndex{0});
-    EXPECT_EQ(bondConstraints[1].get_atomIndices()[1], AtomIndex{1});
+    EXPECT_EQ(bondConstraints[1].get_atomIndices()[0], MolecularAtomIndex{0});
+    EXPECT_EQ(bondConstraints[1].get_atomIndices()[1], MolecularAtomIndex{1});
     EXPECT_EQ(bondConstraints[1].getTargetBondLength(), 1.2 * angstrom);
 
     EXPECT_EQ(lineNumber, 5);

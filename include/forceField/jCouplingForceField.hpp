@@ -63,8 +63,8 @@ namespace ff
 
        public:
         JCouplingForceField(
-            const std::vector<molsys::Molecule *> &molecules,
-            const std::vector<AtomIndex>          &atomIndices,
+            const std::vector<molsys::MolView>    &molecules,
+            const std::vector<MolecularAtomIndex> &atomIndices,
             size_t                                 type
         );
 

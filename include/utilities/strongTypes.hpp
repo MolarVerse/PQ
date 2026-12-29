@@ -47,17 +47,53 @@ struct AtomNumberTag
 };
 using AtomNumber = StrongSizeT<struct AtomNumberTag>;
 
-struct AtomIndexTag
+struct MolecularAtomIndexTag
 {
     static std::string toString(const size_t &value);
 };
 
-inline std::string AtomIndexTag::toString(const size_t &value)
+inline std::string MolecularAtomIndexTag::toString(const size_t &value)
 {
-    return std::format("AtomIndex({})", value);
+    return std::format("MolecularAtomIndex({})", value);
 }
 
-using AtomIndex = StrongSizeT<struct AtomIndexTag>;
+using MolecularAtomIndex = StrongSizeT<struct MolecularAtomIndexTag>;
+
+struct GlobalAtomIndexTag
+{
+    static std::string toString(const size_t &value);
+};
+
+inline std::string GlobalAtomIndexTag::toString(const size_t &value)
+{
+    return std::format("GlobalAtomIndex({})", value);
+}
+
+using GlobalAtomIndex = StrongSizeT<struct GlobalAtomIndexTag>;
+
+struct MoleculeIndexTag
+{
+    static std::string toString(const size_t &value);
+};
+
+inline std::string MoleculeIndexTag::toString(const size_t &value)
+{
+    return std::format("MoleculeIndex({})", value);
+}
+
+using MoleculeIndex = StrongSizeT<struct MoleculeIndexTag>;
+
+struct MolTypeIndexTag
+{
+    static std::string toString(const size_t &value);
+};
+
+inline std::string MolTypeIndexTag::toString(const size_t &value)
+{
+    return std::format("MolTypeIndex({})", value);
+}
+
+using MolTypeIndex = StrongSizeT<struct MolTypeIndexTag>;
 
 struct AtomTypeTag
 {

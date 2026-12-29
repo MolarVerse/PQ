@@ -33,6 +33,7 @@
 #include "enums/jobType.hpp"
 #include "fileSettings.hpp"
 #include "setting.hpp"
+#include "strongTypes.hpp"
 
 /**
  * @class HybridSettings
@@ -45,9 +46,8 @@ class HybridSettings
    private:
     bool _isActive{false};
 
-    Setting<std::vector<size_t>, "Inner Region Center"> _innerRegionCenter{
-        std::vector<size_t>{0}
-    };
+    Setting<std::vector<GlobalAtomIndex>, "Inner Region Center">
+        _innerRegionCenter{std::vector<GlobalAtomIndex>{GlobalAtomIndex{0}}};
     Setting<std::vector<int>, "Forced Core List"> _forcedCoreList{
         std::vector<int>{}
     };

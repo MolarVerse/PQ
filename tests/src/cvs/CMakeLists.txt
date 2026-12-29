@@ -1,11 +1,15 @@
 set(source_files
     testDistanceCV.cpp
+    testDifferenceCV.cpp
     testAngleCV.cpp
     testDihedralCV.cpp
     testHarmonicBias.cpp
     testBiasFactory.cpp
     testBiasManager.cpp
     testCVSpec.cpp
+    testCVForces.cpp
+    testGyrationRadiusCV.cpp
+    testCVCache.cpp
 )
 
 foreach(source_file ${source_files})

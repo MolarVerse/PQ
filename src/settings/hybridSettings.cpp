@@ -74,7 +74,7 @@ void HybridSettings::finalize(const FileSettings &fileSettings, JobType jobType)
         }
 
         _innerRegionCenter.setByUser(
-            std::vector<size_t>(selection.begin(), selection.end())
+            std::vector<GlobalAtomIndex>(selection.begin(), selection.end())
         );
 #else
         static_cast<void>(fileSettings);

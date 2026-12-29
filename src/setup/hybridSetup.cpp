@@ -132,7 +132,7 @@ namespace setup
                 throw exc::UserInputException(
                     std::format(
                         "Inner region center atom index {} out of range",
-                        index
+                        index.toString()
                     )
                 );
             }
@@ -347,10 +347,21 @@ namespace setup
             if (indices.empty())
                 return std::string("none");
 
-            auto formatted = std::to_string(indices.front());
+            std::string formatted;
+
+            // check if index has .toString() method and use it if available
+            if constexpr (requires { indices.front().toString(); })
+                formatted = indices.front().toString();
+            else
+                formatted = std::to_string(indices.front());
 
             for (size_t i = 1; i < indices.size(); ++i)
-                formatted += std::format(", {}", indices[i]);
+            {
+                if constexpr (requires { indices[i].toString(); })
+                    formatted += std::format(", {}", indices[i].toString());
+                else
+                    formatted += std::format(", {}", indices[i]);
+            }
 
             return formatted;
         };
