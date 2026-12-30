@@ -1,8 +1,10 @@
 """Check both DFTB+ drivers against recorded Perl results; usage: <scripts dir> <tests/data/dftbplusScript>.
 
 Each case holds the inputs, the files real DFTB+ 25.1 wrote (replayed by a
-fake dftb+), and every file the Perl driver left behind for the same calls.
+fake dftb+; qmmm-variant: DFTB+ 26.1), and every file the Perl driver left
+behind for the same calls.
 """
+import math
 import os
 from pathlib import Path
 import shutil
@@ -64,6 +66,39 @@ class DftbplusScriptTest(unittest.TestCase):
                     self.assertEqual(sorted(want), sorted(got))
                     for name, data in want.items():
                         self.assertEqual(data, got[name], name)
+
+    def test_point_charge_forces_exclude_the_bare_coulomb_term(self):
+        bohr = 0.529177210903
+        case = DATA / "qmmm"
+        work = self.root / "forces"
+        shutil.copytree(case / "inputs", work)
+        env = dict(os.environ, PATH=self.path, FAKE_DFTB_DIR=str(case / "dftb"))
+        done = self.run_script("dftbplus_periodic_stress.py", work, (case / "args").read_text().split(), env)
+        self.assertEqual(done.returncode, 0, done.stderr.decode(errors="replace"))
+
+        detailed = (case / "dftb" / "0" / "detailed.out").read_text().splitlines()
+        start = next(i for i, line in enumerate(detailed) if line.strip() == "Total Forces")
+        geometry = (case / "inputs" / "coords").read_text().splitlines()
+        n_qm = int(geometry[0].split()[0])
+        embedded = [[float(v) for v in line.split()[-3:]] for line in detailed[start + 1:start + 1 + n_qm]]
+        positions = [[float(v) / bohr for v in line.split()[2:5]] for line in geometry[2:2 + n_qm]]
+        point_charges = [[float(v) for v in line.split()]
+                         for line in (case / "inputs" / "pointcharges").read_text().splitlines()]
+        charges = [float(line) for line in (work / "qm_charges").read_text().splitlines()[:n_qm]]
+        written = [[float(v) for v in line.split()]
+                   for line in (work / "qm_forces").read_text().splitlines()[1:1 + n_qm]]
+
+        self.assertEqual(len(written), n_qm)
+        for atom in range(n_qm):
+            bare = [0.0, 0.0, 0.0]
+            for x, y, z, charge in point_charges:
+                delta = [positions[atom][0] - x / bohr, positions[atom][1] - y / bohr, positions[atom][2] - z / bohr]
+                distance = math.hypot(*delta)
+                for axis in range(3):
+                    bare[axis] += charges[atom] * charge * delta[axis] / distance ** 3
+            for axis in range(3):
+                self.assertAlmostEqual(written[atom][axis], bare[axis] - embedded[atom][axis], delta=1e-12)
+        self.assertEqual((work / ".fake_dftb_calls").read_text(), "1")
 
     def test_missing_dftb_output_fails(self):
         case = DATA / "qmmm"

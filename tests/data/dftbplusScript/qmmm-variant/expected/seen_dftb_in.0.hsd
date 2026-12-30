@@ -69,3 +69,7 @@ Options {}
 ParserOptions {
   ParserVersion = 5
 }
+
+Analysis = {
+    PrintForces = Yes
+}

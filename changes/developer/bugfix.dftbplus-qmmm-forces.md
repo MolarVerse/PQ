@@ -1,0 +1,1 @@
+- `dftbplus_periodic_stress` (Perl and `.py`) run `dftb+` once with point charges, add `PrintForces = Yes` to that input if missing, and subtract the bare Coulomb force between Mulliken charges and point charges from `Total Forces`; the second run and `force_input` are removed. `testDftbplusScript` checks the forces against an independent sum (#1632).
