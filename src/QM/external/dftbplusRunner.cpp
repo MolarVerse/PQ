@@ -207,12 +207,15 @@ namespace QM
     {
         const auto scriptFile = _getExternalQMSettings().get_qmScript();
 
-        if (!mstd::File(scriptFile).exists())
+        const auto fileStatus = mstd::RegularFile(scriptFile).status();
+        if (fileStatus != mstd::FileStatus::Ok)
         {
             throw exc::InputFileException(
                 std::format(
-                    "DFTB+ script file \"{}\" does not exist.",
-                    scriptFile
+                    "DFTB+ script file \"{}\" check return with status not Ok: "
+                    "{}.",
+                    scriptFile,
+                    mstd::FileStatusMeta::toString(fileStatus)
                 )
             );
         }
