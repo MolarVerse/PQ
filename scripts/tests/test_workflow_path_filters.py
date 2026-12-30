@@ -62,10 +62,9 @@ class ReleasePullRequestTests(unittest.TestCase):
         condition = self.job_condition("clang_build.yml", "clang-build")
         self.assertIn("!(github.event_name == 'pull_request' && startsWith(github.head_ref, 'release/'))", condition)
 
-    def test_the_performance_gate_is_skipped_for_release_and_bot_pull_requests(self):
+    def test_the_performance_gate_is_skipped_for_release_pull_requests(self):
         condition = self.job_condition("perf.yml", "perf-regression")
         self.assertIn("github.event_name != 'pull_request'", condition)
-        self.assertIn("startsWith(github.event.pull_request.head.ref, 'pq-bot/')", condition)
         self.assertIn("startsWith(github.event.pull_request.head.ref, 'release/')", condition)
 
     def test_the_linked_issue_check_is_skipped_for_release_pull_requests(self):

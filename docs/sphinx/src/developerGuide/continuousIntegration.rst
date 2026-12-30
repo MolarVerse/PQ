@@ -123,10 +123,10 @@ Workflows
       - ``dismiss_stale_approvals.yml``
       - new commits on pull requests to ``main``, ``dev`` and ``NEXT``
       - Dismisses approvals when the new commits contain more than a merge of ``dev``.
-    * - PQ Bot Coworker, PQ Bot Review
-      - ``pq-bot.yml``, ``pq-bot-review.yml``
-      - comments on issues and pull requests
-      - The :ref:`PQ Bot <pqbot>`.
+    * - PQ Bot
+      - ``pq-bot.yml``
+      - comments on pull requests
+      - Reviews a pull request on request, see :ref:`PQ Bot <pqbot>`.
 
 .. _ciBuildJobs:
 

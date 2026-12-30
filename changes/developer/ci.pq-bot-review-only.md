@@ -1,0 +1,2 @@
+- Reduce PQ Bot to the pull request review (`/pq-bot review`): one workflow, one model variable `PQ_BOT_MODEL`, a limit of 100 files and 200,000 characters of diff, and a comment in the pull request when the bot cannot review. The coworker commands `test`, `fix` and `repro` are removed.
+- Move the PQ Bot page to the developer guide and add setup and troubleshooting.

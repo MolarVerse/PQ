@@ -250,7 +250,7 @@ All pipelines are in `.github/workflows/`:
 | `sync-dev-into-next.yml, sync-main-into-dev.yml` | Push to `dev` / `main`, manual | Automatic branch syncs |
 | `create-release-pr.yml, release.yml` | Manual; PRs to `main` from `release/*` , `hotfix/*` | Release process: changelogs, tag, GitHub release |
 | `dismiss_stale_approvals.yml` | New commits on PRs | Dismisses approvals unless the new commits only merge `dev` |
-| `pq-bot.yml, pq-bot-review.yml` | Comments | PQ Bot |
+| `pq-bot.yml` | Comments on PRs | PQ Bot review on request (`/pq-bot review`) |
 
 See the developer guide page *Continuous Integration* for details.
 

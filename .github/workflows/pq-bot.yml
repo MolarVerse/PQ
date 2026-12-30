@@ -1,4 +1,4 @@
-name: PQ Bot Coworker
+name: PQ Bot
 
 on:
   issue_comment:
@@ -7,148 +7,61 @@ on:
 permissions:
   contents: read
   pull-requests: read
-  issues: read
 
 concurrency:
-  group: pq-bot-coworker-${{ github.event.issue.number }}
+  group: pq-bot-${{ github.event.issue.number }}
   cancel-in-progress: false
 
 jobs:
-  coworker:
+  review:
     if: >-
+      github.event.issue.pull_request &&
       (contains(github.event.comment.body, '@pq-bot') ||
-       contains(github.event.comment.body, '/pq-bot')) &&
-      (github.event.comment.author_association == 'MEMBER' ||
-       github.event.comment.author_association == 'OWNER' ||
-       github.event.comment.author_association == 'COLLABORATOR')
+       contains(github.event.comment.body, '/pq-bot'))
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    outputs:
-      run: ${{ steps.task.outputs.run }}
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
           ref: ${{ github.sha }}
 
-      - name: Authorize and prepare task
-        id: task
+      - name: Check the request and collect the diff
+        id: prepare
         env:
           GH_TOKEN: ${{ github.token }}
-          PQ_BOT_MODEL_CHEAP: ${{ vars.PQ_BOT_MODEL_CHEAP }}
-          PQ_BOT_MODEL_FAST: ${{ vars.PQ_BOT_MODEL_FAST }}
-          PQ_BOT_MODEL_SMART: ${{ vars.PQ_BOT_MODEL_SMART }}
-        run: python3 scripts/pq_bot_coworker.py prepare "$RUNNER_TEMP"
-
-      - name: Stage isolated model copy
-        if: steps.task.outputs.run == 'true'
-        run: python3 scripts/pq_bot_coworker.py stage "$RUNNER_TEMP"
+          PQ_BOT_MODEL: ${{ vars.PQ_BOT_MODEL }}
+        run: python3 scripts/pq_bot_review.py prepare "$RUNNER_TEMP"
 
       - name: Install pinned OpenCode
-        if: steps.task.outputs.run == 'true'
-        run: npm install --global opencode-ai@1.18.31
+        if: steps.prepare.outputs.review == 'true'
+        run: npm install --global opencode-ai@1.19.6
 
-      - name: Write failing test
-        if: steps.task.outputs.run == 'true' && steps.task.outputs.tdd == 'true'
+      - name: Review the diff
+        if: steps.prepare.outputs.review == 'true'
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
-          MODEL: ${{ steps.task.outputs.model }}
+          MODEL: ${{ steps.prepare.outputs.model }}
           OPENCODE_DISABLE_AUTOUPDATE: "true"
           OPENCODE_DISABLE_DEFAULT_PLUGINS: "true"
           OPENCODE_DISABLE_CLAUDE_CODE: "true"
-          OPENCODE_DISABLE_LSP_DOWNLOAD: "true"
-          OPENCODE_CONFIG_CONTENT: '{"permission":{"*":"deny","read":"allow","edit":"allow","glob":"allow","grep":"allow","list":"allow","external_directory":"deny"},"plugin":[],"mcp":{}}'
         run: |
           test -n "$OPENCODE_API_KEY"
-          test -n "$MODEL"
-          opencode --pure run --agent pq-coworker --model "$MODEL" \
-            --dir "$RUNNER_TEMP/pq-model" \
-            "$(cat "$RUNNER_TEMP/pq-coworker-test-prompt.txt")" \
-            > "$RUNNER_TEMP/pq-coworker-test-output.txt"
+          opencode --pure run --format json --agent pq-reviewer --model "$MODEL" \
+            < "$RUNNER_TEMP/pq-review-prompt.txt" \
+            > "$RUNNER_TEMP/pq-review-events.jsonl"
 
-      - name: Confirm failing test without credentials
-        if: steps.task.outputs.run == 'true' && steps.task.outputs.tdd == 'true'
-        run: python3 scripts/pq_bot_coworker.py red "$RUNNER_TEMP"
-
-      - name: Implement against frozen test
-        if: steps.task.outputs.run == 'true' && steps.task.outputs.tdd == 'true'
-        env:
-          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
-          MODEL: ${{ steps.task.outputs.model }}
-          OPENCODE_DISABLE_AUTOUPDATE: "true"
-          OPENCODE_DISABLE_DEFAULT_PLUGINS: "true"
-          OPENCODE_DISABLE_CLAUDE_CODE: "true"
-          OPENCODE_DISABLE_LSP_DOWNLOAD: "true"
-          OPENCODE_CONFIG_CONTENT: '{"permission":{"*":"deny","read":"allow","edit":"allow","glob":"allow","grep":"allow","list":"allow","external_directory":"deny"},"plugin":[],"mcp":{}}'
-        run: |
-          test -n "$OPENCODE_API_KEY"
-          test -n "$MODEL"
-          opencode --pure run --agent pq-coworker --model "$MODEL" \
-            --dir "$RUNNER_TEMP/pq-model" \
-            "$(cat "$RUNNER_TEMP/pq-coworker-implementation-prompt.txt")" \
-            > "$RUNNER_TEMP/pq-coworker-implementation-output.txt"
-
-      - name: Add focused tests
-        if: steps.task.outputs.run == 'true' && steps.task.outputs.tdd != 'true'
-        env:
-          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
-          MODEL: ${{ steps.task.outputs.model }}
-          OPENCODE_DISABLE_AUTOUPDATE: "true"
-          OPENCODE_DISABLE_DEFAULT_PLUGINS: "true"
-          OPENCODE_DISABLE_CLAUDE_CODE: "true"
-          OPENCODE_DISABLE_LSP_DOWNLOAD: "true"
-          OPENCODE_CONFIG_CONTENT: '{"permission":{"*":"deny","read":"allow","edit":"allow","glob":"allow","grep":"allow","list":"allow","external_directory":"deny"},"plugin":[],"mcp":{}}'
-        run: |
-          test -n "$OPENCODE_API_KEY"
-          test -n "$MODEL"
-          opencode --pure run --agent pq-coworker --model "$MODEL" \
-            --dir "$RUNNER_TEMP/pq-model" \
-            "$(cat "$RUNNER_TEMP/pq-coworker-prompt.txt")" \
-            > "$RUNNER_TEMP/pq-coworker-output.txt"
-
-      - name: Validate change without write credentials
-        if: steps.task.outputs.run == 'true'
-        run: python3 scripts/pq_bot_coworker.py validate "$RUNNER_TEMP"
-
-      - name: Export validated change
-        if: steps.task.outputs.run == 'true'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: pq-coworker-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/pq-coworker-bundle.json
-          if-no-files-found: error
-          retention-days: 1
-
-  publisher:
-    needs: coworker
-    if: needs.coworker.outputs.run == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-          ref: ${{ github.sha }}
-
-      - name: Download validated change
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with:
-          name: pq-coworker-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}
-
-      - name: Revalidate change on fresh runner without credentials
-        run: python3 scripts/pq_bot_coworker.py hydrate "$RUNNER_TEMP"
-
+      # The write token exists only after the model step has ended.
       - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v2
+        if: ${{ !cancelled() && steps.prepare.outputs.reply == 'true' }}
         id: app-token
         with:
           app-id: ${{ secrets.PQ_BOT_APP_ID }}
           private-key: ${{ secrets.PQ_BOT_PRIVATE_KEY }}
-          permission-contents: write
           permission-pull-requests: write
-          permission-issues: write
 
-      - name: Publish draft PR for human review
+      - name: Post the review or the reason for none
+        if: ${{ !cancelled() && steps.prepare.outputs.reply == 'true' }}
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: python3 scripts/pq_bot_coworker.py publish "$RUNNER_TEMP"
+        run: python3 scripts/pq_bot_review.py publish "$RUNNER_TEMP"

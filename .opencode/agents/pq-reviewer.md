@@ -2,7 +2,6 @@
 description: Read-only reviewer for a bounded pull request diff
 mode: primary
 temperature: 0.1
-steps: 1
 permission:
   "*": deny
 ---
