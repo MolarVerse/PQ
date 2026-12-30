@@ -99,10 +99,6 @@ using ForceSquared   = mstd::quantity<Force::unit * Force::unit>;
 using Force3D        = linalg::Vector3D<Force>;
 using Force3DSquared = linalg::Vector3D<ForceSquared>;
 
-// synonym for Energy
-using ShiftForce   = mstd::quantity<Force::unit * Distance::unit>;
-using ShiftForce3D = linalg::Vector3D<ShiftForce>;
-
 using PosSquaredInvMass = mstd::quantity<
     mstd::units::angstrom * mstd::units::angstrom /
     (mstd::units::g / mstd::units::mol)>;

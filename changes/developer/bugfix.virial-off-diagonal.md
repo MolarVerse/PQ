@@ -1,0 +1,1 @@
+- `Atom` keeps a shift virial tensor (shift vector times force, `get_shiftVirial`) where it kept the component-wise shift force; the pair kernels and `IntraNonBondedMap` add `tensorProduct(txyz, forcexyz)` and `calculateVirial` sums the tensors. `ShiftForce` and `ShiftForce3D` are removed (#1631).

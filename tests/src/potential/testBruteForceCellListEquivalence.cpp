@@ -22,6 +22,7 @@
 
 #include <gtest/gtest.h>
 
+#include <cmath>
 #include <cstddef>
 #include <memory>
 #include <vector>
@@ -34,6 +35,7 @@
 #include "guffNonCoulomb.hpp"
 #include "hybridSettings.hpp"
 #include "lennardJonesPair.hpp"
+#include "matrixNear.hpp"
 #include "molecule.hpp"
 #include "moleculeType.hpp"
 #include "orthorhombicBox.hpp"
@@ -47,6 +49,7 @@
 #include "strongTypes.hpp"
 #include "units/units.hpp"
 #include "vector3d.hpp"
+#include "virial.hpp"
 
 namespace
 {
@@ -164,6 +167,34 @@ namespace
         }
 
         return guff;
+    }
+
+    VirialPerMol bruteForceVirial(
+        const std::vector<Placement> &placements,
+        const Settings               &settings
+    )
+    {
+        auto simBox = buildSimulationBox(placements);
+
+        physicalData::PhysicalData physicalData;
+
+        const HybridSettings     hybridSettings;
+        pot::PotentialBruteForce bruteForce(hybridSettings);
+        bruteForce.makeCoulombPotential(
+            pot::CoulombShiftedPotential(settings.potentialSettings)
+        );
+        bruteForce.setNonCoulombPotential(buildGuffNonCoulomb());
+
+        molsys::CellList dummyCellList;
+        bruteForce.calculateForces(
+            simBox,
+            physicalData,
+            dummyCellList,
+            settings.waterModelSettings,
+            settings.potentialSettings
+        );
+
+        return virial::calculateVirial(simBox);
     }
 
 }   // namespace
@@ -302,4 +333,48 @@ TEST(PotentialEquivalence, BruteForceMatchesCellList)
               << i << " atom " << atomIdx.get();
         }
     }
+}
+
+TEST(PotentialEquivalence, VirialDoesNotDependOnThePeriodicImage)
+{
+    Settings settings;
+    settings.potentialSettings.setCoulombRadiusCutoffByUser(kCoulombCutoff);
+    PotentialSettingsUtils::setEnergyCutoff(
+        settings.potentialSettings,
+        0.0 / angstrom
+    );
+    PotentialSettingsUtils::setForceCutoff(
+        settings.potentialSettings,
+        0.0 / angstrom2
+    );
+
+    // two pairs interact across the box boundary, not along a box axis
+    const std::vector<Placement> wrapped = {
+        {.molType  = MolType{1},
+         .position = linalg::Vec3D{7.0, 1.0, 0.5} * angstrom},
+        {.molType  = MolType{2},
+         .position = linalg::Vec3D{-7.0, 2.0, -0.5} * angstrom},
+        {.molType  = MolType{1},
+         .position = linalg::Vec3D{0.5, 7.0, 6.8} * angstrom},
+        {.molType  = MolType{2},
+         .position = linalg::Vec3D{1.5, -7.2, -6.9} * angstrom},
+        {.molType  = MolType{1},
+         .position = linalg::Vec3D{-2.0, -1.0, 3.0} * angstrom},
+        {.molType  = MolType{2},
+         .position = linalg::Vec3D{-3.5, -2.0, 2.0} * angstrom},
+    };
+
+    // the same atoms with both pairs stored next to each other: no shift
+    auto unwrapped        = wrapped;
+    unwrapped[1].position = linalg::Vec3D{8.0, 2.0, -0.5} * angstrom;
+    unwrapped[3].position = linalg::Vec3D{1.5, 7.8, 8.1} * angstrom;
+
+    const auto virialWrapped =
+        bruteForceVirial(wrapped, settings).numerical_value_in(kcal_per_mol);
+    const auto virialUnwrapped =
+        bruteForceVirial(unwrapped, settings).numerical_value_in(kcal_per_mol);
+
+    EXPECT_GT(std::abs(virialUnwrapped[0][1]), 1.0);
+    EXPECT_GT(std::abs(virialUnwrapped[1][2]), 1.0);
+    EXPECT_MATRIX_NEAR(virialWrapped, virialUnwrapped, kForceTolerance);
 }

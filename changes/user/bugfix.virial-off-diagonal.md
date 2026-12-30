@@ -1,0 +1,1 @@
+- The off-diagonal elements of the virial in the `.vir` file and in the extxyz `virial=` field are now correct with periodic boundaries; before, pairs across the box boundary added only to the diagonal. The diagonal and the pressure are unchanged (#1631).

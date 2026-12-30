@@ -196,12 +196,13 @@ namespace intraNonBonded
 
             const auto forcexyz = force * dPos / distance;
 
-            const auto shiftForcexyz = forcexyz * txyz;
-
             _molecule.addAtomForce(atomIdx1, forcexyz);
             _molecule.addAtomForce(atomIdx2, -forcexyz);
 
-            _molecule.addAtomShiftForce(atomIdx1, shiftForcexyz);
+            _molecule.addAtomShiftVirial(
+                atomIdx1,
+                tensorProduct(txyz, forcexyz)
+            );
         }
 
         return {coulombEnergy, nonCoulombEnergy};

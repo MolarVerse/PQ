@@ -66,11 +66,11 @@ namespace molsys
         Vel3D _velocity    = Vel3D::zero();
         Vel3D _velocityOld = Vel3D::zero();
 
-        Force3D      _force      = Force3D::zero();
-        Force3D      _forceOld   = Force3D::zero();
-        Force3D      _forceInner = Force3D::zero();
-        Force3D      _forceOuter = Force3D::zero();
-        ShiftForce3D _shiftForce = ShiftForce3D::zero();
+        Force3D      _force       = Force3D::zero();
+        Force3D      _forceOld    = Force3D::zero();
+        Force3D      _forceInner  = Force3D::zero();
+        Force3D      _forceOuter  = Force3D::zero();
+        VirialPerMol _shiftVirial = VirialPerMol::zero();
 
        public:
         Atom() = default;
@@ -95,7 +95,7 @@ namespace molsys
         ADDER(_force);
         ADDER(_forceInner);
         ADDER(_forceOuter);
-        ADDER(_shiftForce);
+        ADDER(_shiftVirial);
 
         CONST_GETTER_SETTER(_isActive);
 
@@ -120,7 +120,7 @@ namespace molsys
         CONST_GETTER_SETTER(_forceOld);
         CONST_GETTER_SETTER(_forceInner);
         CONST_GETTER_SETTER(_forceOuter);
-        CONST_GETTER_SETTER(_shiftForce);
+        CONST_GETTER_SETTER(_shiftVirial);
     };
 
 }   // namespace molsys

@@ -16,6 +16,7 @@ foreach(source_file ${source_files})
         PQ_input
         privateHelper
         potential
+        virial
         gtest
         gmock
         pq_test_main

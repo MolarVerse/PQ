@@ -125,7 +125,7 @@ namespace benchSetup
             atom.set_force(
                 linalg::Vec3D{0.1, -0.2, 0.05} * kcal_per_mol / angstrom
             );
-            atom.set_shiftForce(ShiftForce3D::zero());
+            atom.set_shiftVirial(VirialPerMol::zero());
             atom.set_mass(12.0 * g_per_mol);
             atom.set_atomType(AtomType{i % 2});
             atom.set_internalGlobalVDWType(VdwType{i % 2});

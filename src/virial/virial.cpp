@@ -32,7 +32,7 @@ namespace virial
 {
 
     /**
-     * @brief Calculate virial tensor and reset shift forces to zero in
+     * @brief Calculate virial tensor and reset shift virials to zero in
      * simulation box
      *
      * @param simulationBox simulation box containing all atoms
@@ -42,8 +42,8 @@ namespace virial
      * the virial tensor for all atoms in the simulation box and returns it
      * directly without storing it in the member variable or modifying the
      * PhysicalData object. It includes contributions from both atomic forces
-     * and shift forces (from periodic boundary conditions). After calculation,
-     * shift forces are reset to zero. This version is useful when you need the
+     * and shift virials (from periodic boundary conditions). After calculation,
+     * shift virials are reset to zero. This version is useful when you need the
      * virial value without side effects on the object state.
      */
     VirialPerMol calculateVirial(molsys::SimulationBox &simulationBox)
@@ -54,15 +54,12 @@ namespace virial
 
         for (auto &atom : simulationBox.get_atoms())
         {
-            const auto forcexyz      = atom.get_force();
-            const auto shiftForcexyz = atom.get_shiftForce();
-            const auto xyz           = atom.get_position();
+            const auto forcexyz = atom.get_force();
+            const auto xyz      = atom.get_position();
 
-            const auto tensor = tensorProduct(xyz, forcexyz);
+            virial += tensorProduct(xyz, forcexyz) + atom.get_shiftVirial();
 
-            virial += tensor + diagonalMatrix(shiftForcexyz);
-
-            atom.set_shiftForce(ShiftForce::zero());
+            atom.set_shiftVirial(VirialPerMol::zero());
         }
 
         return virial;
@@ -77,7 +74,7 @@ namespace virial
      * simulations to compute the QM contribution to the total virial tensor.
      *
      * @warning This function assumes the center of the QM region is at the
-     * origin of the box. As a result the shift forces from periodic images are
+     * origin of the box. As a result the shift virials from periodic images are
      * taken to be zero and are not considered.
      *
      * @param simulationBox simulation box containing QM atoms

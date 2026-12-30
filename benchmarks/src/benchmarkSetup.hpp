@@ -80,9 +80,7 @@ namespace benchmarkSetup
                     atom.set_internalGlobalVDWType(VdwType{0});
                     const auto charge = atomIndex++ % 2 == 0 ? 0.4 : -0.4;
                     atom.set_partialCharge(charge * elementary_charge);
-                    atom.set_shiftForce(
-                        linalg::Vec3D{0.0, 0.0, 0.0} * kcal_per_mol
-                    );
+                    atom.set_shiftVirial(VirialPerMol::zero());
 
                     molsys::Molecule molecule{MolType{1}};
 
@@ -104,7 +102,7 @@ namespace benchmarkSetup
     {
         simulationBox.resetForces();
         for (auto& atom : simulationBox.get_atoms())
-            atom.set_shiftForce(linalg::Vec3D{0.0, 0.0, 0.0} * kcal_per_mol);
+            atom.set_shiftVirial(VirialPerMol::zero());
     }
 }   // namespace benchmarkSetup
 
