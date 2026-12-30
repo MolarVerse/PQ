@@ -37,7 +37,8 @@ MSTD_ENUM(BiasType, std::uint8_t, BIAS_TYPE_LIST)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wshadow"
 
-#define CV_TYPE_LIST(X) X(Distance) X(Angle) X(Dihedral) X(GyrationRadius)
+#define CV_TYPE_LIST(X) \
+    X(Distance) X(Angle) X(Dihedral) X(GyrationRadius) X(DifferenceCV)
 
 MSTD_ENUM(CVType, std::uint8_t, CV_TYPE_LIST)
 
@@ -48,6 +49,12 @@ MSTD_ENUM(CVType, std::uint8_t, CV_TYPE_LIST)
 MSTD_ENUM(Equality, std::uint8_t, EQUALITY_LIST);
 
 #undef EQUALITY_LIST
+
+#define CV_VALUE_TYPE_LIST(X) X(Distance) X(Angle)
+
+MSTD_ENUM(CVValueType, std::uint8_t, CV_VALUE_TYPE_LIST)
+
+#undef CV_VALUE_TYPE_LIST
 
 #pragma GCC diagnostic pop
 

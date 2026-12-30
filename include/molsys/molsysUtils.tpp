@@ -20,10 +20,12 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "molsysUtils.hpp"
+#ifndef MOLSYS__MOLSYS_UTILS_TPP
+#define MOLSYS__MOLSYS_UTILS_TPP
 
 #include "atom.hpp"
 #include "box.hpp"
+#include "molsysUtils.hpp"
 #include "units/unit_types.hpp"
 
 namespace molsys
@@ -44,18 +46,18 @@ namespace molsys
         template <bool UsePBC>
         struct CenterCalculator<CenterType::GeometricalCenter, UsePBC>
         {
-            template <AtomPointer AtomPtr>
+            template <AtomRange Range>
             static Pos3D calc(
-                const std::vector<AtomPtr> &atoms,
-                const Box                  &box,
-                const Pos3D                &referencePoint
+                const Range &atoms,
+                const Box   &box,
+                const Pos3D &referencePoint
             );
 
-            template <AtomPointer AtomPtr>
+            template <AtomRange Range>
             static CenterResult calcFullBlown(
-                const std::vector<AtomPtr> &atoms,
-                const Box                  &box,
-                const Pos3D                &referencePoint
+                const Range &atoms,
+                const Box   &box,
+                const Pos3D &referencePoint
             );
         };
 
@@ -68,35 +70,35 @@ namespace molsys
         template <bool UsePBC>
         struct CenterCalculator<CenterType::CenterOfMass, UsePBC>
         {
-            template <AtomPointer AtomPtr>
+            template <AtomRange Range>
             static Pos3D calc(
-                const std::vector<AtomPtr> &atoms,
-                const Box                  &box,
-                const Pos3D                &referencePoint
+                const Range &atoms,
+                const Box   &box,
+                const Pos3D &referencePoint
             );
 
-            template <AtomPointer AtomPtr>
+            template <AtomRange Range>
             static Pos3D calc(
-                const std::vector<AtomPtr> &atoms,
-                const Box                  &box,
-                const Pos3D                &referencePoint,
-                const std::optional<Mass>  &knownTotalMass
+                const Range               &atoms,
+                const Box                 &box,
+                const Pos3D               &referencePoint,
+                const std::optional<Mass> &knownTotalMass
             );
 
-            template <AtomPointer AtomPtr>
+            template <AtomRange Range>
             static CenterResult calcFullBlown(
-                const std::vector<AtomPtr> &atoms,
-                const Box                  &box,
-                const Pos3D                &referencePoint
+                const Range &atoms,
+                const Box   &box,
+                const Pos3D &referencePoint
             );
 
            private:
-            template <bool MassKnown, AtomPointer AtomPtr>
+            template <bool MassKnown, AtomRange Range>
             static Pos3D _calc(
-                const std::vector<AtomPtr> &atoms,
-                const Box                  &box,
-                const Pos3D                &referencePoint,
-                const std::optional<Mass>  &knownTotalMass
+                const Range               &atoms,
+                const Box                 &box,
+                const Pos3D               &referencePoint,
+                const std::optional<Mass> &knownTotalMass
             );
         };
 
@@ -110,18 +112,18 @@ namespace molsys
          * @return Pos3D The calculated geometrical center position
          */
         template <bool UsePBC>
-        template <AtomPointer AtomPtr>
+        template <AtomRange Range>
         Pos3D CenterCalculator<CenterType::GeometricalCenter, UsePBC>::calc(
-            const std::vector<AtomPtr> &atoms,
-            const Box                  &box,
-            const Pos3D                &referencePoint
+            const Range &atoms,
+            const Box   &box,
+            const Pos3D &referencePoint
         )
         {
             Pos3D center = Pos3D::zero();
 
-            for (const auto *atom : atoms)
+            for (const auto &atom : atoms)
             {
-                auto displacement = atom->get_position();
+                auto displacement = atom.get_position();
 
                 if constexpr (UsePBC)
                 {
@@ -154,11 +156,11 @@ namespace molsys
          * @return Pos3D The calculated center of mass position
          */
         template <bool UsePBC>
-        template <AtomPointer AtomPtr>
+        template <AtomRange Range>
         Pos3D CenterCalculator<CenterType::CenterOfMass, UsePBC>::calc(
-            const std::vector<AtomPtr> &atoms,
-            const Box                  &box,
-            const Pos3D                &referencePoint
+            const Range &atoms,
+            const Box   &box,
+            const Pos3D &referencePoint
         )
         {
             return calc(atoms, box, referencePoint, std::nullopt);
@@ -176,12 +178,12 @@ namespace molsys
          * @return Pos3D The calculated center of mass position
          */
         template <bool UsePBC>
-        template <AtomPointer AtomPtr>
+        template <AtomRange Range>
         Pos3D CenterCalculator<CenterType::CenterOfMass, UsePBC>::calc(
-            const std::vector<AtomPtr> &atoms,
-            const Box                  &box,
-            const Pos3D                &referencePoint,
-            const std::optional<Mass>  &knownTotalMass
+            const Range               &atoms,
+            const Box                 &box,
+            const Pos3D               &referencePoint,
+            const std::optional<Mass> &knownTotalMass
         )
         {
             if (knownTotalMass.has_value())
@@ -206,12 +208,12 @@ namespace molsys
          * @return Pos3D The calculated center of mass position
          */
         template <bool UsePBC>
-        template <bool MassKnown, AtomPointer AtomPtr>
+        template <bool MassKnown, AtomRange Range>
         Pos3D CenterCalculator<CenterType::CenterOfMass, UsePBC>::_calc(
-            const std::vector<AtomPtr> &atoms,
-            const Box                  &box,
-            const Pos3D                &referencePoint,
-            const std::optional<Mass>  &knownTotalMass
+            const Range               &atoms,
+            const Box                 &box,
+            const Pos3D               &referencePoint,
+            const std::optional<Mass> &knownTotalMass
         )
         {
             PosMass3D centerHelper = PosMass3D::zero();
@@ -219,8 +221,20 @@ namespace molsys
 
             for (const auto &atom : atoms)
             {
-                const auto mass         = atom->get_mass();
-                auto       displacement = atom->get_position();
+                const Atom &atomRef = [&atom]() -> const Atom &
+                {
+                    if constexpr (isAtomPointerRange<Range>)
+                    {
+                        return *atom;
+                    }
+                    else
+                    {
+                        return atom;
+                    }
+                }();
+
+                const auto mass         = atomRef.get_mass();
+                auto       displacement = atomRef.get_position();
                 if constexpr (UsePBC)
                 {
                     displacement = displacement - referencePoint;
@@ -255,12 +269,12 @@ namespace molsys
          * weights, and the calculated center position
          */
         template <bool UsePBC>
-        template <AtomPointer AtomPtr>
+        template <AtomRange Range>
         CenterResult CenterCalculator<CenterType::GeometricalCenter, UsePBC>::
             calcFullBlown(
-                const std::vector<AtomPtr> &atoms,
-                const Box                  &box,
-                const Pos3D                &referencePoint
+                const Range &atoms,
+                const Box   &box,
+                const Pos3D &referencePoint
             )
         {
             CenterResult result;
@@ -273,9 +287,14 @@ namespace molsys
                 1.0 / static_cast<double>(atoms.size())
             );
 
-            for (const auto *atom : atoms)
+            for (const auto &atom : atoms)
             {
-                auto displacement = atom->get_position();
+                Pos3D displacement;
+                if constexpr (isAtomPointerRange<Range>)
+                    displacement = atom->get_position();
+                else
+                    displacement = atom.get_position();
+
                 if constexpr (UsePBC)
                 {
                     displacement = displacement - referencePoint;
@@ -306,12 +325,12 @@ namespace molsys
          * weights, and the calculated center position
          */
         template <bool UsePBC>
-        template <AtomPointer AtomPtr>
+        template <AtomRange Range>
         CenterResult CenterCalculator<CenterType::CenterOfMass, UsePBC>::
             calcFullBlown(
-                const std::vector<AtomPtr> &atoms,
-                const Box                  &box,
-                const Pos3D                &referencePoint
+                const Range &atoms,
+                const Box   &box,
+                const Pos3D &referencePoint
             )
         {
             CenterResult result;
@@ -323,10 +342,20 @@ namespace molsys
             Mass      totalMass    = Mass::zero();
             PosMass3D centerHelper = PosMass3D::zero();
 
-            for (const auto *atom : atoms)
+            for (const auto &atom : atoms)
             {
-                const auto mass         = atom->get_mass();
-                auto       displacement = atom->get_position();
+                Mass  mass;
+                Pos3D displacement;
+                if constexpr (isAtomPointerRange<Range>)
+                {
+                    mass         = atom->get_mass();
+                    displacement = atom->get_position();
+                }
+                else
+                {
+                    mass         = atom.get_mass();
+                    displacement = atom.get_position();
+                }
                 if constexpr (UsePBC)
                 {
                     displacement = displacement - referencePoint;
@@ -366,11 +395,11 @@ namespace molsys
      * boundary conditions
      * @return Pos3D The calculated center position
      */
-    template <CenterType centerType, AtomPointer AtomPtr>
+    template <CenterType centerType, AtomRange Range>
     Pos3D calcCenter(
-        const std::vector<AtomPtr> &atoms,
-        const Box                  &simulationBox,
-        const Pos3D                &referencePoint
+        const Range &atoms,
+        const Box   &simulationBox,
+        const Pos3D &referencePoint
     )
     {
         return detail::CenterCalculator<centerType, true>::calc(
@@ -391,11 +420,11 @@ namespace molsys
      * @return CenterResult The result structure containing displacements,
      * weights, and the calculated center position
      */
-    template <CenterType centerType, AtomPointer AtomPtr>
+    template <CenterType centerType, AtomRange Range>
     CenterResult calcCenterFullBlown(
-        const std::vector<AtomPtr> &atoms,
-        const Box                  &simulationBox,
-        const Pos3D                &referencePoint
+        const Range &atoms,
+        const Box   &simulationBox,
+        const Pos3D &referencePoint
     )
     {
         return detail::CenterCalculator<centerType, true>::calcFullBlown(
@@ -419,12 +448,12 @@ namespace molsys
      * @param totalMass The total mass of the atoms, summed up if not given
      * @return Pos3D The calculated center of mass position
      */
-    template <CenterType centerType, AtomPointer AtomPtr>
+    template <CenterType centerType, AtomRange Range>
     requires(centerType == CenterType::CenterOfMass)
     Pos3D calcCenter(
-        const std::vector<AtomPtr> &atoms,
-        const Box                  &box,
-        std::optional<Mass>         totalMass
+        const Range        &atoms,
+        const Box          &box,
+        std::optional<Mass> totalMass
     )
     {
         return detail::CenterCalculator<centerType, false>::calc(
@@ -443,45 +472,48 @@ namespace molsys
      * @param box The simulation box containing the atoms (not used)
      * @return Pos3D The calculated center of mass position
      */
-    template <CenterType centerType, AtomPointer AtomPtr>
+    template <CenterType centerType, AtomRange Range>
     requires(centerType == CenterType::CenterOfMass)
-    Pos3D calcCenter(const std::vector<AtomPtr> &atoms, const Box &box)
+    Pos3D calcCenter(const Range &atoms, const Box &box)
     {
         return calcCenter<centerType>(atoms, box, std::nullopt);
     }
 
-    template Pos3D calcCenter<CenterType::CenterOfMass, std::shared_ptr<Atom>>(
-        const std::vector<std::shared_ptr<Atom>> &,
+    template Pos3D calcCenter<CenterType::CenterOfMass, std::span<Atom>>(
+        const std::span<Atom> &,
         const Box &,
         const Pos3D &
     );
-    template Pos3D calcCenter<CenterType::CenterOfMass, Atom *>(
-        const std::vector<Atom *> &,
-        const Box &,
-        const Pos3D &
-    );
-    template Pos3D calcCenter<CenterType::CenterOfMass, std::shared_ptr<Atom>>(
-        const std::vector<std::shared_ptr<Atom>> &,
+    template Pos3D calcCenter<CenterType::CenterOfMass, std::vector<Atom>>(
+        const std::vector<Atom> &,
         const Box &,
         std::optional<Mass>
     );
-    template Pos3D calcCenter<CenterType::CenterOfMass, std::shared_ptr<Atom>>(
-        const std::vector<std::shared_ptr<Atom>> &,
+    template Pos3D calcCenter<CenterType::CenterOfMass, std::vector<Atom>>(
+        const std::vector<Atom> &,
         const Box &
     );
 
-    template Pos3D calcCenter<CenterType::GeometricalCenter, Atom *>(
-        const std::vector<Atom *> &,
+    template Pos3D calcCenter<CenterType::GeometricalCenter, std::vector<Atom>>(
+        const std::vector<Atom> &,
         const Box &,
         const Pos3D &
     );
-    template CenterResult calcCenterFullBlown<CenterType::CenterOfMass, Atom *>(
-        const std::vector<Atom *> &,
+    template CenterResult calcCenterFullBlown<
+        CenterType::CenterOfMass,
+        std::vector<Atom>>(
+        const std::vector<Atom> &,
         const Box &,
         const Pos3D &
     );
     template CenterResult calcCenterFullBlown<
         CenterType::GeometricalCenter,
-        Atom *>(const std::vector<Atom *> &, const Box &, const Pos3D &);
+        std::vector<Atom>>(
+        const std::vector<Atom> &,
+        const Box &,
+        const Pos3D &
+    );
 
 }   // namespace molsys
+
+#endif   // MOLSYS__MOLSYS_UTILS_TPP

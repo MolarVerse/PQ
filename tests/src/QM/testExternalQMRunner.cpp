@@ -356,9 +356,10 @@ void ExternalQMRunnerTest::SetUp()
     _settings.qmSettings.set_qmLoopTimeLimitByUser(0.0 * s);
     _settings.generalSettings.set_jobTypeByUser(JobType::QM_MD);
 
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->set_name("H");
-    _simulationBox.add_atoms(atom);
+    molsys::Atom atom;
+    atom.set_name("H");
+    molsys::Molecule molecule(MolType{0});
+    _simulationBox.addMolecule({.molecule = molecule, .atoms = {atom}});
 
     molsys::OrthorhombicBox orthoBox{
         {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -558,9 +559,10 @@ TEST_F(ExternalQMRunnerTest, rejectsNonFiniteForces)
 
 TEST_F(ExternalQMRunnerTest, rejectsIncompleteCharges)
 {
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->set_name("H");
-    _simulationBox.add_atoms(atom);
+    molsys::Atom atom;
+    atom.set_name("H");
+    molsys::Molecule molecule(MolType{0});
+    _simulationBox.addMolecule({.molecule = molecule, .atoms = {atom}});
 
     writeFile(_settings.fileSettings.get_qmChargesTempFile(), "0\n");
 
@@ -684,8 +686,8 @@ TEST_F(ExternalQMRunnerTest, dftbExecuteRejectsMissingScript)
             ->execute(_simulationBox, _settings.fileSettings, hybridSettings),
         exc::InputFileException,
         std::format(
-            "DFTB+ script file \"{}/this-script-does-not-exist.sh\" does "
-            "not exist.",
+            "DFTB+ script file \"{}/this-script-does-not-exist.sh\" check "
+            "return with status not Ok: NotFound.",
             scriptDirectory
         )
     );
@@ -709,8 +711,8 @@ TEST_F(ExternalQMRunnerTest, pyscfExecuteRejectsMissingScript)
         runner.execute(_simulationBox, settings.fileSettings, hybridSettings),
         exc::InputFileException,
         std::format(
-            "PySCF script file \"{}/this-script-does-not-exist.py\" does "
-            "not exist.",
+            "PySCF script file \"{}/this-script-does-not-exist.py\" check "
+            "return with status not Ok: NotFound.",
             scriptDirectory
         )
     );
@@ -735,7 +737,7 @@ TEST_F(ExternalQMRunnerTest, turbomoleExecuteRejectsMissingScript)
         exc::InputFileException,
         std::format(
             "Turbomole script file \"{}/this-script-does-not-exist.sh\" "
-            "does not exist.",
+            "check return with status not Ok: NotFound.",
             scriptDirectory
         )
     );
@@ -815,10 +817,11 @@ void QMWriterTest::SetUp()
 
 void QMWriterTest::_addAtom(const std::string &name, const Pos3D &position)
 {
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->set_name(name);
-    atom->set_position(position);
-    _simulationBox.add_atoms(atom);
+    molsys::Atom atom;
+    atom.set_name(name);
+    atom.set_position(position);
+    molsys::Molecule molecule(MolType{0});
+    _simulationBox.addMolecule({.molecule = molecule, .atoms = {atom}});
 }
 
 void QMWriterTest::_addMolecule(
@@ -828,19 +831,21 @@ void QMWriterTest::_addMolecule(
     const Charge      &charge
 )
 {
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->set_name("X");
-    atom->set_position(position);
-    atom->set_partialCharge(charge);
+    molsys::Atom atom;
+    atom.set_name("X");
+    atom.set_position(position);
+    atom.set_partialCharge(charge);
 
-    auto molecule = molsys::Molecule();
-    molecule.add_atoms(atom);
+    auto molecule = molsys::Molecule(MolType{0});
     molecule.set_hybridZone(zone);
 
     if (!active)
-        molecule.deactivateMolecule();
+    {
+        atom.set_isActive(false);
+        molecule.set_isActive(false);
+    }
 
-    _simulationBox.add_molecules(molecule);
+    _simulationBox.addMolecule({.molecule = molecule, .atoms = {atom}});
 }
 
 void QMWriterTest::_addPointChargeMolecules()
@@ -1314,7 +1319,8 @@ TEST_F(ExternalQMRunnerTest, orcaRejectsMissingScript)
         ),
         exc::InputFileException,
         std::format(
-            "ORCA script file \"{}/orca_rimp2.py\" does not exist.",
+            "ORCA script file \"{}/orca_rimp2.py\" check return with "
+            "status not Ok: NotFound.",
             scriptDirectory
         )
     );

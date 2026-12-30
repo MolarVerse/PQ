@@ -344,7 +344,7 @@ namespace input
             return mstd::enum_meta_t<T>::toString(value);
         else if constexpr (std::same_as<T, bool>)
             return value ? "true" : "false";
-        else if constexpr (std::same_as<T, mstd::File>)
+        else if constexpr (std::same_as<T, mstd::RegularFile>)
             return value.fileName();
         else if constexpr (requires { typename T::mapped_type; })
         {

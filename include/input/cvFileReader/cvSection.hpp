@@ -26,19 +26,17 @@
 #include <mstd/types.hpp>
 #include <string>
 
-#include "cvs/cv/cvSettings.hpp"
+#include "cvFileReader/cvSectionKey.hpp"
 #include "enums/cv.hpp"
 #include "exceptionTypes.hpp"
 #include "input/common/beginEndSection.hpp"
 #include "strongTypes.hpp"
 
-namespace cv
-{
-    class CVSpecManager;
-}   // namespace cv
-
 namespace input::cv
 {
+    class RawCVSpecManager;
+    struct RawCVSpec;
+
     /**
      * @brief Section handler for collective variable (CV) specifications in CV
      * input files
@@ -49,10 +47,10 @@ namespace input::cv
      */
     class CVSection : public BeginEndSection<ExceptionType::CVFileError>
     {
-        mstd::Ref<::cv::CVSpecManager> _registry;
+        mstd::Ref<RawCVSpecManager> _registry;
 
        public:
-        CVSection(std::string fileName, ::cv::CVSpecManager &registry);
+        CVSection(std::string fileName, RawCVSpecManager &registry);
 
         [[nodiscard]]
         std::string getTitle() const override;
@@ -63,26 +61,23 @@ namespace input::cv
             size_t                          lineNumber
         ) const override;
 
-        void _registerAtomicCV(
-            std::unordered_map<std::string, std::string> keyValueMap,
-            size_t                                       lineNumber,
-            CVType                                       type,
-            const CVLabel                               &label
+        void _registerCV(
+            const std::unordered_map<std::string, std::string> &keyValueMap,
+            size_t                                              lineNumber,
+            CVType                                              type,
+            const CVLabel                                      &label
         ) const;
 
-        [[nodiscard]]
-        static std::vector<GlobalAtomIndex> _parseAtomIndices(
-            std::unordered_map<std::string, std::string> &keyValueMap,
-            size_t                                        lineNumber,
-            CVType                                        type
+        static bool _registerKey(
+            RawCVSpec         &rawCV,
+            const std::string &key,
+            const std::string &value
         );
 
-        static void _parseMassWeighting(
-            std::unordered_map<std::string, std::string> &keyValueMap,
-            size_t                                        lineNumber,
-            CVType                                        type,
-            ::cv::CVSettings                             &settings
-        );
+        static void _checkRequiredKeys(const RawCVSpec &rawCV);
+
+        [[nodiscard]]
+        static bool _isKeyAllowed(CVType type, CVSectionKey key);
     };
 }   // namespace input::cv
 

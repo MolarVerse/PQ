@@ -26,7 +26,6 @@
 #include <variant>
 #include <vector>
 
-#include "atom.hpp"
 #include "cvs/bias/biasFactory.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"
@@ -89,6 +88,9 @@ namespace cv
             );
         }
     }
+
+    BiasManager::BiasManager()  = default;
+    BiasManager::~BiasManager() = default;
 
     /**
      * @brief Adds a new bias entry to the manager.
@@ -177,35 +179,11 @@ namespace cv
     VirialPerMol BiasManager::_applyBias(
         BiasEntry                   &entry,
         const molsys::SimulationBox &simulationBox
-    ) const
+    )
     {
-        const auto &atoms = std::visit(
-            [](const auto &cvPtr) -> const auto &
-            { return cvPtr->get_atoms(); },
-            _cvRegistry.at(entry.bias->getCVLabel())
-        );
+        const auto [energy, virial] = entry.bias->evaluate(simulationBox);
 
-        std::vector<Force3D> oldForces;
-        oldForces.reserve(atoms.size());
-        for (const auto *atom : atoms)
-        {
-            oldForces.push_back(atom->get_force());
-        }
-
-        entry.energy = entry.bias->evaluate(simulationBox);
-
-        auto virial = VirialPerMol::zero();
-
-        for (size_t index = 1; index < atoms.size(); ++index)
-        {
-            auto dPosition =
-                atoms[index]->get_position() - atoms[0]->get_position();
-            simulationBox.applyPBC(dPosition);
-
-            const auto dForce = atoms[index]->get_force() - oldForces[index];
-
-            virial += tensorProduct(dPosition, dForce);
-        }
+        entry.energy = energy;
 
         return virial;
     }

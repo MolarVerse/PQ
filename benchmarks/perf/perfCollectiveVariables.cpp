@@ -27,7 +27,8 @@
 #include <cstdint>
 #include <format>
 #include <iostream>
-#include <variant>
+
+#include "cvs/cvInfo/cvSettings.hpp"
 
 #ifdef PQ_WITH_CALLGRIND
 #include <valgrind/callgrind.h>
@@ -56,31 +57,32 @@ int main()
     simulationBox.setBox(orthoBox, false);
 
     // the first two atoms are at x = 4.0 and 4.7, the others are wrapped
-    auto molecule = benchSetup::makeMolecule({.nAtoms = 4, .origin = 3.0});
-    for (const auto &atom : molecule.get_atoms())
+    auto molecule =
+        benchSetup::makeMolecule({.nAtoms = 4, .origin = 3.0}, simulationBox);
+    for (auto &atom : molecule.get_atoms())
     {
-        auto position = atom->get_position();
+        auto position = atom.get_position();
         simulationBox.applyPBC(position);
-        atom->set_position(position);
+        atom.set_position(position);
     }
 
     const auto atomOf = [&molecule](size_t index)
-    { return molecule.get_atoms()[index].get(); };
+    { return &molecule.get_atoms()[index]; };
 
     const cv::DistanceCV distance(
-        {atomOf(0), atomOf(3)},
         CVLabel("distance"),
-        std::monostate{}
+        std::monostate{},
+        {atomOf(0), atomOf(3)}
     );
     const cv::AngleCV angle(
-        {atomOf(1), atomOf(0), atomOf(2)},
         CVLabel("angle"),
-        std::monostate{}
+        std::monostate{},
+        {atomOf(1), atomOf(0), atomOf(2)}
     );
     const cv::DihedralCV dihedral(
-        {atomOf(0), atomOf(1), atomOf(2), atomOf(3)},
         CVLabel("dihedral"),
-        std::monostate{}
+        std::monostate{},
+        {atomOf(0), atomOf(1), atomOf(2), atomOf(3)}
     );
 
     const auto distanceConstant = 20.0 * kcal_per_mol / (angstrom * angstrom);
@@ -93,10 +95,10 @@ int main()
                          )
     {
         const auto value = variable.calculate(simulationBox);
-        variable.applyBiasForce(
+        static_cast<void>(variable.applyBiasForce(
             simulationBox,
             forceConstant * variable.difference(value, target)
-        );
+        ));
     };
 
     perfAllocBegin();

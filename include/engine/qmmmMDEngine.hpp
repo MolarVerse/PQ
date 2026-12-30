@@ -68,8 +68,7 @@ namespace engine
 
         [[nodiscard]]
         std::vector<double> _getRandomWeights(
-            const std::vector<std::reference_wrapper<molsys::Molecule>>
-                &recipientMolecules
+            const std::vector<molsys::MolView> &recipientMolecules
         );
     };
 

@@ -44,18 +44,18 @@ namespace
 {
     void addSingleAtomMolecule(engine::Engine &engine, MolType molType)
     {
-        auto atom = std::make_shared<molsys::Atom>();
-        atom->set_position(
+        molsys::Atom atom;
+        atom.set_position(
             linalg::Vec3D{static_cast<double>(molType.get()), 0.0, 0.0} *
             angstrom
         );
 
-        molsys::Molecule molecule;
+        molsys::Molecule molecule{MolType{0}};
         molecule.set_moltype(molType);
-        molecule.add_atoms(atom);
 
-        engine.get_simulationBox().add_atoms(atom);
-        engine.get_simulationBox().add_molecules(molecule);
+        engine.get_simulationBox().addMolecule(
+            {.molecule = molecule, .atoms = {atom}}
+        );
     }
 
     void configureValidHybridSettings(
@@ -135,14 +135,17 @@ TEST_F(TestSetup, setupHybridConfiguresExplicitLists)
 
     EXPECT_NO_THROW(setup::HybridSetup{*_engine}.setup());
     EXPECT_TRUE(_engine->get_simulationBox()
-                    .get_molecules(MoleculeIndex{0})
-                    .get_isForcedCore());
+                    .getMolView(MoleculeIndex{0})
+                    .get_molInfo()
+                    ->get_isForcedCore());
     EXPECT_TRUE(_engine->get_simulationBox()
-                    .get_molecules(MoleculeIndex{1})
-                    .get_isForcedLayer());
+                    .getMolView(MoleculeIndex{1})
+                    .get_molInfo()
+                    ->get_isForcedLayer());
     EXPECT_TRUE(_engine->get_simulationBox()
-                    .get_molecules(MoleculeIndex{2})
-                    .get_isForcedOuter());
+                    .getMolView(MoleculeIndex{2})
+                    .get_molInfo()
+                    ->get_isForcedOuter());
 }
 
 TEST_F(TestSetup, hybridSetupRejectsUnsupportedQmMethods)

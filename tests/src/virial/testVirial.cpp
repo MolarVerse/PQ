@@ -31,8 +31,8 @@
 
 TEST_F(TestVirial, calculateVirial)
 {
-    const auto &molecule0 = _simBox->get_molecules(MoleculeIndex{0});
-    const auto &molecule1 = _simBox->get_molecules(MoleculeIndex{1});
+    const auto &molecule0 = _simBox->getMolView(MoleculeIndex{0});
+    const auto &molecule1 = _simBox->getMolView(MoleculeIndex{1});
 
     const auto force_mol1_atom1 =
         molecule0.getAtomForce(MolecularAtomIndex{0})
@@ -73,19 +73,19 @@ TEST_F(TestVirial, calculateVirial)
     const auto virialCalc = virial::calculateVirial(*_simBox);
     EXPECT_EQ(diagonal(virialCalc).numerical_value_in(kcal_per_mol), virial);
     EXPECT_EQ(
-        _simBox->get_molecules(MoleculeIndex{0})
+        _simBox->getMolView(MoleculeIndex{0})
             .getAtomShiftForce(MolecularAtomIndex{0})
             .numerical_value_in(kcal_per_mol),
         linalg::Vec3D{0}
     );
     EXPECT_EQ(
-        _simBox->get_molecules(MoleculeIndex{0})
+        _simBox->getMolView(MoleculeIndex{0})
             .getAtomShiftForce(MolecularAtomIndex{1})
             .numerical_value_in(kcal_per_mol),
         linalg::Vec3D{0}
     );
     EXPECT_EQ(
-        _simBox->get_molecules(MoleculeIndex{1})
+        _simBox->getMolView(MoleculeIndex{1})
             .getAtomShiftForce(MolecularAtomIndex{0})
             .numerical_value_in(kcal_per_mol),
         linalg::Vec3D{0}
@@ -104,8 +104,8 @@ TEST_F(TestVirial, atomicVirialHasNoIntramolecularCorrection)
 
 TEST_F(TestVirial, intramolecularCorrection)
 {
-    const auto &molecule0 = _simBox->get_molecules(MoleculeIndex{0});
-    const auto &molecule1 = _simBox->get_molecules(MoleculeIndex{1});
+    const auto &molecule0 = _simBox->getMolView(MoleculeIndex{0});
+    const auto &molecule1 = _simBox->getMolView(MoleculeIndex{1});
 
     const auto force_mol1_atom1 =
         molecule0.getAtomForce(MolecularAtomIndex{0})
@@ -150,16 +150,15 @@ TEST_F(TestVirial, intramolecularCorrection)
 
 TEST_F(TestVirial, calculateQMVirialWithNoQMAtomsIsZero)
 {
-    for (auto &molecule : _simBox->get_molecules())
-        molecule.deactivateMolecule();
+    for (auto molecule : _simBox->getMolViews()) molecule.deactivateMolecule();
 
     EXPECT_EQ(virial::calculateQMVirial(*_simBox), VirialPerMol::zero());
 }
 
 TEST_F(TestVirial, calculateQMVirialSumsOnlyQMAtomContributions)
 {
-    const auto &molecule0 = _simBox->get_molecules(MoleculeIndex{0});
-    const auto &molecule1 = _simBox->get_molecules(MoleculeIndex{1});
+    const auto &molecule0 = _simBox->getMolView(MoleculeIndex{0});
+    const auto &molecule1 = _simBox->getMolView(MoleculeIndex{1});
 
     const auto force_mol1_atom1 =
         molecule0.getAtomForce(MolecularAtomIndex{0})
@@ -201,8 +200,8 @@ TEST_F(TestVirial, calculateMolecularVirial)
     ManostatSettings manostatSettings;
     manostatSettings.set_virialByUser(VirialType::MOLECULAR);
 
-    const auto &molecule0 = _simBox->get_molecules(MoleculeIndex{0});
-    const auto &molecule1 = _simBox->get_molecules(MoleculeIndex{1});
+    const auto &molecule0 = _simBox->getMolView(MoleculeIndex{0});
+    const auto &molecule1 = _simBox->getMolView(MoleculeIndex{1});
 
     const auto force_mol1_atom1 = molecule0.getAtomForce(MolecularAtomIndex{0});
     const auto force_mol1_atom2 = molecule0.getAtomForce(MolecularAtomIndex{1});
@@ -215,8 +214,8 @@ TEST_F(TestVirial, calculateMolecularVirial)
     const auto position_mol2_atom1 =
         molecule1.getAtomPosition(MolecularAtomIndex{0});
 
-    const auto centerOfMass_mol1 = molecule0.get_centerOfMass();
-    const auto centerOfMass_mol2 = molecule1.get_centerOfMass();
+    const auto centerOfMass_mol1 = molecule0.get_molInfo()->get_centerOfMass();
+    const auto centerOfMass_mol2 = molecule1.get_molInfo()->get_centerOfMass();
 
     const auto virial =
         -force_mol1_atom1 * (position_mol1_atom1 - centerOfMass_mol1) -

@@ -20,32 +20,30 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__CV__CV_SETTINGS_HPP
-#define CVS__CV__CV_SETTINGS_HPP
+#ifndef CVS__CV__CV_OF_CVS_TPP
+#define CVS__CV__CV_OF_CVS_TPP
 
-#include <variant>
-
-#include "enums/cv.hpp"
+#include "cvs/cv/cvOfCvs.hpp"
 
 namespace cv
 {
     /**
-     * @brief Settings for the gyration radius collective variable
+     * Constructor for CVofCV.
      *
-     * @details Specifies whether the gyration radius should be mass-weighted.
+     * @param cvs The underlying collective variables.
+     * @param cvLabel The label for this CVofCV.
+     * @param settings The settings for this CVofCV.
      */
-    struct GyrationRadiusSettings
+    template <typename Q, typename CV>
+    CVofCV<Q, CV>::CVofCV(
+        const typename CVofCV<Q, CV>::CVs &cvs,
+        const CVLabel                     &cvLabel,
+        const CVSettings                  &settings
+    )
+        : CachedCollectiveVariable<Q>(cvLabel, settings), _cvs(cvs)
     {
-        bool massWeighted = false;
-    };
-
-    using CVSettings = std::variant<std::monostate, GyrationRadiusSettings>;
-
-    [[nodiscard]]
-    CVSettings makeCVSettings(CVType type);
-
-    void setMassWeighting(CVSettings &settings, bool massWeighted);
+    }
 
 }   // namespace cv
 
-#endif   // CVS__CV__CV_SETTINGS_HPP
+#endif   // CVS__CV__CV_OF_CVS_TPP

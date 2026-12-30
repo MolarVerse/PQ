@@ -110,22 +110,21 @@ namespace
 
         for (const auto &placement : placements)
         {
-            auto atom = std::make_shared<molsys::Atom>();
-            atom->set_position(placement.position);
-            atom->set_atomType(AtomType{0});
-            atom->set_externalAtomType(ExtAtomType{placement.molType.get()});
-            atom->set_partialCharge(
+            molsys::Atom atom;
+            atom.set_position(placement.position);
+            atom.set_atomType(AtomType{0});
+            atom.set_externalAtomType(ExtAtomType{placement.molType.get()});
+            atom.set_partialCharge(
                 placement.molType == MolType{1} ? 0.5 * elementary_charge
                                                 : -0.3 * elementary_charge
             );
-            atom->set_internalGlobalVDWType(VdwType{0});
-            atom->set_force(Force3D::zero());
+            atom.set_internalGlobalVDWType(VdwType{0});
+            atom.set_force(Force3D::zero());
 
-            molsys::Molecule molecule;
+            molsys::Molecule molecule{MolType{0}};
             molecule.set_moltype(placement.molType);
-            molecule.add_atoms(atom);
 
-            simBox.add_molecules(molecule);
+            simBox.addMolecule({.molecule = molecule, .atoms = {atom}});
         }
 
         return simBox;
@@ -268,17 +267,20 @@ TEST(PotentialEquivalence, BruteForceMatchesCellList)
     ASSERT_EQ(simBoxBF.getNumberOfMolecules(), simBoxCL.getNumberOfMolecules());
     for (size_t i = 0; i < simBoxBF.getNumberOfMolecules(); ++i)
     {
-        const auto &molBF = simBoxBF.get_molecules(MoleculeIndex{i});
-        const auto &molCL = simBoxCL.get_molecules(MoleculeIndex{i});
+        const auto molBF = simBoxBF.getMolView(MoleculeIndex{i});
+        const auto molCL = simBoxCL.getMolView(MoleculeIndex{i});
 
-        ASSERT_EQ(molBF.getNumberOfAtoms(), molCL.getNumberOfAtoms());
+        ASSERT_EQ(
+            molBF.get_molInfo()->get_numberOfAtoms(),
+            molCL.get_molInfo()->get_numberOfAtoms()
+        );
 
         for (MolecularAtomIndex atomIdx{0};
-             atomIdx.get() < molBF.getNumberOfAtoms();
+             atomIdx.get() < molBF.get_molInfo()->get_numberOfAtoms();
              ++atomIdx)
         {
-            const auto fBF = molBF.getAtomForce(atomIdx);
-            const auto fCL = molCL.getAtomForce(atomIdx);
+            const auto &fBF = molBF.getAtomForce(atomIdx);
+            const auto &fCL = molCL.getAtomForce(atomIdx);
 
             EXPECT_NEAR(
                 fBF.numerical_value_in(kcal_per_mol / angstrom)[0],

@@ -95,14 +95,17 @@ namespace benchSetup
     // A molecule of nAtoms on a compact lattice with mass / velocity / force /
     // shift-force / charge / atom-type / vdW-type set. Atom types alternate
     // 0/1 and charges +/-0.4.
-    inline molsys::Molecule makeMolecule(const MoleculeParams& params)
+    inline molsys::MolView makeMolecule(
+        const MoleculeParams&  params,
+        molsys::SimulationBox& simulationBox
+    )
     {
-        auto molecule = molsys::Molecule();
-        molecule.set_moltype(MolType{1});
+        auto molecule = molsys::Molecule(MolType{1});
 
+        std::vector<molsys::Atom> atoms;
         for (std::size_t i = 0; i < params.nAtoms; ++i)
         {
-            auto atom = std::make_shared<molsys::Atom>();
+            molsys::Atom atom;
 
             const auto deviation = static_cast<double>(i);
             // Quadratic y-term keeps atoms non-collinear so the bend-force
@@ -112,29 +115,33 @@ namespace benchSetup
                 (0.4 * deviation) + (0.1 * deviation * deviation),
                 0.25 * deviation
             };
-            atom->set_position(pos * angstrom);
+            atom.set_position(pos * angstrom);
             // at-rest start (stable for constraints)
-            atom->set_positionOld(pos * angstrom);
-            atom->set_velocity(
+            atom.set_positionOld(pos * angstrom);
+            atom.set_velocity(
                 linalg::Vec3D{0.01 * (deviation + 1.0), -0.015, 0.02} *
                 angstrom / s
             );
-            atom->set_force(
+            atom.set_force(
                 linalg::Vec3D{0.1, -0.2, 0.05} * kcal_per_mol / angstrom
             );
-            atom->set_shiftForce(ShiftForce3D::zero());
-            atom->set_mass(12.0 * g_per_mol);
-            atom->set_atomType(AtomType{i % 2});
-            atom->set_internalGlobalVDWType(VdwType{i % 2});
-            atom->set_partialCharge(
+            atom.set_shiftForce(ShiftForce3D::zero());
+            atom.set_mass(12.0 * g_per_mol);
+            atom.set_atomType(AtomType{i % 2});
+            atom.set_internalGlobalVDWType(VdwType{i % 2});
+            atom.set_partialCharge(
                 (i % 2 == 0) ? 0.4 * elementary_charge
                              : -0.4 * elementary_charge
             );
 
-            molecule.add_atoms(atom);
+            atoms.push_back(atom);
         }
 
-        return molecule;
+        simulationBox.addMolecule({.molecule = molecule, .atoms = atoms});
+
+        return simulationBox.getMolView(
+            MoleculeIndex{simulationBox.getNumberOfMolecules() - 1}
+        );
     }
 
     // A ForceFieldNonCoulomb with a Lennard-Jones pair for the 0/1 vdW types.
@@ -184,15 +191,11 @@ namespace benchSetup
 
         for (std::size_t mol = 0; mol < params.nMolecules; ++mol)
         {
-            auto molecule = makeMolecule(
+            auto _ = makeMolecule(
                 {.nAtoms = params.nAtomsPerMol,
-                 .origin = 3.0 * static_cast<double>(mol)}
+                 .origin = 3.0 * static_cast<double>(mol)},
+                box
             );
-
-            for (std::size_t i = 0; i < params.nAtomsPerMol; ++i)
-                box.add_atoms(molecule.get_atoms()[i]);
-
-            box.add_molecules(molecule);
         }
 
         box.calculateTotalMass();
@@ -215,7 +218,7 @@ namespace benchSetup
             tempRatio(temperature, simulationBox.calculateTemperature())
         );
         for (auto& atom : simulationBox.get_atoms())
-            atom->set_velocity(atom->get_velocity() * factor);
+            atom.set_velocity(atom.get_velocity() * factor);
     }
 }   // namespace benchSetup
 

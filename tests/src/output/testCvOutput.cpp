@@ -32,7 +32,7 @@
 #include "cvs/bias/biasFactory.hpp"
 #include "cvs/bias/biasManager.hpp"
 #include "cvs/bias/biasSpec.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvSpec.hpp"
 #include "cvs/testCV.hpp"
 #include "enums/cv.hpp"
 #include "strongTypes.hpp"
@@ -80,13 +80,15 @@ TEST_F(TestCvOutput, writeHeaderAndLines)
     _addAtom({3.0, 4.0, 0.0});
 
     const std::vector<cv::CVSpec> cvSpecs = {
-        {.label       = CVLabel{"d1"},
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}},
-        {.label = CVLabel{"a1"},
-         .type  = CVType::Angle,
-         .atomIndices =
-             {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}},
+        {.label = CVLabel{"d1"},
+         .type  = CVType::Distance,
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
+        {.label        = CVLabel{"a1"},
+         .type         = CVType::Angle,
+         .dependencies = cv::AtomicCVDependency{
+             {GlobalAtomIndex{1}, GlobalAtomIndex{0}, GlobalAtomIndex{2}}
+         }},
     };
     // two biases on one CV, none on the angle
     const std::vector<cv::BiasSpec> biasSpecs = {
@@ -102,10 +104,15 @@ TEST_F(TestCvOutput, writeHeaderAndLines)
         },
     };
 
-    cv::BiasManager manager{cv::makeCVs(cvSpecs, _simulationBox), cvSpecs};
+    cv::BiasManager manager{
+        cv::BiasFactory::makeCVs(cvSpecs, _simulationBox),
+        cvSpecs
+    };
     for (const auto &biasSpec : biasSpecs)
     {
-        manager.addBiasEntry(makeBias(biasSpec, manager.get_cvRegistry()));
+        manager.addBiasEntry(
+            cv::BiasFactory::makeBias(biasSpec, manager.get_cvRegistry())
+        );
     }
     manager.apply(_simulationBox, _physicalData);
 
@@ -152,11 +159,15 @@ TEST_F(TestCvOutput, writeCVsWithoutBiases)
     _addAtom({3.0, 0.0, 0.0});
 
     const std::vector<cv::CVSpec> cvSpecs = {
-        {.label       = CVLabel{"d1"},
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}},
+        {.label = CVLabel{"d1"},
+         .type  = CVType::Distance,
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
     };
-    cv::BiasManager manager{cv::makeCVs(cvSpecs, _simulationBox), cvSpecs};
+    cv::BiasManager manager{
+        cv::BiasFactory::makeCVs(cvSpecs, _simulationBox),
+        cvSpecs
+    };
     manager.apply(_simulationBox, _physicalData);
 
     UnitSettings  unitSettings;
@@ -201,20 +212,26 @@ TEST_F(TestCvOutput, writeInTheEnergyUnitOfTheOutputUnits)
     _addAtom({3.0, 0.0, 0.0});
 
     const std::vector<cv::CVSpec> cvSpecs = {
-        {.label       = CVLabel{"d1"},
-         .type        = CVType::Distance,
-         .atomIndices = {GlobalAtomIndex{0}, GlobalAtomIndex{1}}},
+        {.label = CVLabel{"d1"},
+         .type  = CVType::Distance,
+         .dependencies =
+             cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{1}}}},
     };
 
-    cv::BiasManager manager{cv::makeCVs(cvSpecs, _simulationBox), cvSpecs};
-    manager.addBiasEntry(makeBias(
-        cv::HarmonicSpec<Distance>{
-            .cv     = CVLabel{"d1"},
-            .target = 2.0 * angstrom,
-            .k      = 10.0 * kcal_per_mol / (angstrom * angstrom)
-        },
-        manager.get_cvRegistry()
-    ));
+    cv::BiasManager manager{
+        cv::BiasFactory::makeCVs(cvSpecs, _simulationBox),
+        cvSpecs
+    };
+    manager.addBiasEntry(
+        cv::BiasFactory::makeBias(
+            cv::HarmonicSpec<Distance>{
+                .cv     = CVLabel{"d1"},
+                .target = 2.0 * angstrom,
+                .k      = 10.0 * kcal_per_mol / (angstrom * angstrom)
+            },
+            manager.get_cvRegistry()
+        )
+    );
     manager.apply(_simulationBox, _physicalData);
 
     auto outputUnits   = PQUnitDefaults;

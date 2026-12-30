@@ -157,23 +157,23 @@ namespace QM
 
         using enum molsys::HybridZone;
 
-        for (const auto &mol : simulationBox.getInactiveMolecules())
+        for (const auto &mol : simulationBox.getInactiveMolViews())
         {
-            const auto zone = mol.get_hybridZone();
+            const auto zone = mol.get_molInfo()->get_hybridZone();
 
             if (zone == SMOOTHING || zone == POINT_CHARGE)
             {
                 for (const auto &atom : mol.get_atoms())
                 {
                     const auto &pos =
-                        atom->get_position().numerical_value_in(angstrom);
+                        atom.get_position().numerical_value_in(angstrom);
 
                     pcFile << std::format(
                         "{:16.12f}\t{:16.12f}\t{:16.12f}\t{:16.12f}\n",
                         pos[0],
                         pos[1],
                         pos[2],
-                        atom->get_partialCharge().numerical_value_in(
+                        atom.get_partialCharge().numerical_value_in(
                             elementary_charge
                         )
                     );
@@ -206,12 +206,15 @@ namespace QM
     {
         const auto scriptFile = _getExternalQMSettings().get_qmScript();
 
-        if (!mstd::File(scriptFile).exists())
+        const auto fileStatus = mstd::RegularFile(scriptFile).status();
+        if (fileStatus != mstd::FileStatus::Ok)
         {
             throw exc::InputFileException(
                 std::format(
-                    "DFTB+ script file \"{}\" does not exist.",
-                    scriptFile
+                    "DFTB+ script file \"{}\" check return with status not Ok: "
+                    "{}.",
+                    scriptFile,
+                    mstd::FileStatusMeta::toString(fileStatus)
                 )
             );
         }

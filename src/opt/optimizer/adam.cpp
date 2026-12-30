@@ -85,21 +85,23 @@ namespace opt
         molsys::SimulationBox& simulationBox
     )
     {
-        for (size_t i = 0; i < simulationBox.getNumberOfAtoms(); ++i)
+        for (GlobalAtomIndex i{0}; i < simulationBox.getNumberOfAtoms(); ++i)
         {
-            auto&      atom  = simulationBox.get_atoms()[i];
-            const auto force = atom->get_force();
-            const auto pos   = atom->get_position();
+            auto&      atom  = simulationBox.get_atoms(i);
+            const auto force = atom.get_force();
+            const auto pos   = atom.get_position();
 
-            _momentum1[i] = _beta1 * _momentum1[i] - (1.0 - _beta1) * force;
-            _momentum2[i] =
-                _beta2 * _momentum2[i] + (1.0 - _beta2) * force * force;
+            _momentum1[i.get()] =
+                _beta1 * _momentum1[i.get()] - (1.0 - _beta1) * force;
+            _momentum2[i.get()] =
+                _beta2 * _momentum2[i.get()] + (1.0 - _beta2) * force * force;
 
             const auto epsilon = Force3DSquared{1e-8 * ForceSquared::unit};
 
-            const auto mom1 = _momentum1[i] / (1.0 - std::pow(_beta1, step));
+            const auto mom1 =
+                _momentum1[i.get()] / (1.0 - std::pow(_beta1, step));
             const auto mom2 =
-                _momentum2[i] / (1.0 - std::pow(_beta2, step)) + epsilon;
+                _momentum2[i.get()] / (1.0 - std::pow(_beta2, step)) + epsilon;
 
             const auto mom2sqrt = Force3D{
                 mstd::sqrt(mom2[0]),
@@ -114,8 +116,8 @@ namespace opt
 
             simulationBox.applyPBC(pos_new);
 
-            atom->set_positionOld(pos);
-            atom->set_position(pos_new);
+            atom.set_positionOld(pos);
+            atom.set_position(pos_new);
         }
     }
 

@@ -26,9 +26,8 @@
 #include <mstd/units/namespace.hpp>
 #include <mstd/utils.hpp>
 #include <string>
-#include <vector>
 
-#include "cvs/cv/cvSettings.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
 #include "strongTypes.hpp"
 #include "units/unit_types.hpp"
 
@@ -70,16 +69,11 @@ namespace cv
         using value_type = Q;
 
        private:
-        std::vector<molsys::Atom *> _atoms;
-        CVLabel                     _label;
-        CVSettings                  _settings;
+        CVLabel    _label;
+        CVSettings _settings;
 
        public:
-        explicit CollectiveVariable(
-            std::vector<molsys::Atom *> atoms,
-            CVLabel                     label,
-            const CVSettings           &settings
-        );
+        explicit CollectiveVariable(CVLabel label, CVSettings settings);
         virtual ~CollectiveVariable() = default;
 
         /**
@@ -87,7 +81,7 @@ namespace cv
          *
          * @param simulationBox the simulation box containing the atoms of
          * interest
-         * @return double
+         * @return Q
          */
         [[nodiscard]]
         virtual Q calculate(
@@ -106,8 +100,11 @@ namespace cv
          * @param simulationBox the simulation box containing the atoms of
          * interest
          * @param dEdCV
+         *
+         * @return VirialPerMol the computed virial per molecule resulting from
+         * the applied bias force
          */
-        virtual void applyBiasForce(
+        virtual VirialPerMol applyBiasForce(
             const molsys::SimulationBox &simulationBox,
             const ForceFor<Q>           &dEdCV
         ) const = 0;
@@ -129,9 +126,14 @@ namespace cv
          */
         [[nodiscard]] virtual std::string describe() const = 0;
 
-        virtual void clearCache();
+        /**
+         * @brief Clear any cached intermediate computations
+         *
+         * @note The base implementation does nothing. Derived classes that
+         * maintain caches should override this method to clear them.
+         */
+        void virtual clearCache() = 0;
 
-        CONST_GETTER(_atoms);
         CONST_GETTER(_label);
 
        protected:

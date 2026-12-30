@@ -389,14 +389,17 @@ TEST_F(TestSetup, setupManostatWithFixedAxis)
 
 TEST_F(TestSetup, setupMolecularManostatsWarnForAtomicVirial)
 {
-    molsys::Molecule molecule;
+    molsys::Molecule          molecule{MolType{0}};
+    std::vector<molsys::Atom> atoms;
     for (size_t i = 0; i < 2; ++i)
     {
-        auto atom = std::make_shared<molsys::Atom>();
-        atom->set_mass(1.0 * g_per_mol);
-        molecule.add_atoms(atom);
+        molsys::Atom atom;
+        atom.set_mass(1.0 * g_per_mol);
+        atoms.push_back(atom);
     }
-    _mdEngine->get_simulationBox().add_molecules(molecule);
+    _mdEngine->get_simulationBox().addMolecule(
+        {.molecule = molecule, .atoms = atoms}
+    );
     _settings->manostatSettings.set_virialByUser(VirialType::ATOMIC);
     _settings->manostatSettings.set_isotropyByUser(Isotropy::ISOTROPIC);
     _settings->manostatSettings.set_fixedAxisByUser(FixedAxis::NONE);

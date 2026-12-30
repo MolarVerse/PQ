@@ -60,19 +60,19 @@ namespace
         for (const auto &name : atomNames) waterType.add_atomNames(name);
         simBox.add_moleculeTypes(waterType);
 
-        molsys::Molecule water;
+        molsys::Molecule water{MolType{0}};
         water.set_moltype(kWaterType);
 
+        std::vector<molsys::Atom> atoms;
         for (size_t i = 0; i < 3; ++i)
         {
-            auto atom = std::make_shared<molsys::Atom>();
-            atom->set_partialCharge(Charge::zero());
-            atom->set_position(Pos3D::zero());
-            water.add_atoms(atom);
-            simBox.add_atoms(atom);
+            molsys::Atom atom;
+            atom.set_partialCharge(Charge::zero());
+            atom.set_position(Pos3D::zero());
+            atoms.push_back(atom);
         }
 
-        simBox.add_molecules(water);
+        simBox.addMolecule({.molecule = water, .atoms = atoms});
     }
 
     void addWaterSystem(engine::MDEngine &engine)
@@ -89,7 +89,7 @@ namespace
     {
         const auto state = waterModel::makeInterWaterState<Parameter>();
         engine.get_simulationBox()
-            .get_molecules(MoleculeIndex{0})
+            .getMolView(MoleculeIndex{0})
             .setPartialCharges(
                 {state.oxygenCharge, state.hydrogenCharge, state.hydrogenCharge}
             );
@@ -280,8 +280,7 @@ TEST_F(TestSetup, waterModelSetupRejectsWaterBondsInTopology)
     );
     addWaterSystem(*_mdEngine);
     _settings->fileSettings.set_topologyFileByUser("topology.top");
-    auto *water =
-        &_mdEngine->get_simulationBox().get_molecules(MoleculeIndex{0});
+    auto water = _mdEngine->get_simulationBox().getMolView(MoleculeIndex{0});
     _mdEngine->getForceField()->addBond(
         ff::BondForceField(
             water,
@@ -313,8 +312,7 @@ TEST_F(TestSetup, waterModelSetupRejectsWaterAnglesInTopology)
     );
     addWaterSystem(*_mdEngine);
     _settings->fileSettings.set_topologyFileByUser("topology.top");
-    auto *water =
-        &_mdEngine->get_simulationBox().get_molecules(MoleculeIndex{0});
+    auto water = _mdEngine->get_simulationBox().getMolView(MoleculeIndex{0});
     _mdEngine->getForceField()->addAngle(
         ff::AngleForceField(
             {water, water, water},

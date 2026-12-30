@@ -59,21 +59,17 @@ namespace
     {
         auto &simBox = engine.get_simulationBox();
 
-        molsys::Molecule molecule;
+        molsys::Molecule molecule{MolType{0}};
 
-        auto atom1 = std::make_shared<molsys::Atom>();
-        atom1->set_position(position1);
-        atom1->set_mass(1.0 * g_per_mol);
-        molecule.add_atoms(atom1);
-        simBox.add_atoms(atom1);
+        molsys::Atom atom1;
+        atom1.set_position(position1);
+        atom1.set_mass(1.0 * g_per_mol);
 
-        auto atom2 = std::make_shared<molsys::Atom>();
-        atom2->set_position(position2);
-        atom2->set_mass(1.0 * g_per_mol);
-        molecule.add_atoms(atom2);
-        simBox.add_atoms(atom2);
+        molsys::Atom atom2;
+        atom2.set_position(position2);
+        atom2.set_mass(1.0 * g_per_mol);
 
-        simBox.add_molecules(molecule);
+        simBox.addMolecule({.molecule = molecule, .atoms = {atom1, atom2}});
 
         molsys::OrthorhombicBox orthoBox{
             {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
@@ -90,12 +86,13 @@ namespace
         Distance        bondLength
     )
     {
-        auto &simBox   = engine.get_simulationBox();
-        auto &molecule = simBox.get_molecules().back();
+        auto &simBox = engine.get_simulationBox();
+        auto  molecule =
+            simBox.getMolView(MoleculeIndex{simBox.getNumberOfMolecules() - 1});
 
         const constraints::BondConstraint bondConstraint(
-            &molecule,
-            &molecule,
+            molecule,
+            molecule,
             MolecularAtomIndex{0},
             MolecularAtomIndex{1},
             bondLength
@@ -119,20 +116,16 @@ namespace
         moleculeType.add_atomNames("O");
         simBox.add_moleculeTypes(moleculeType);
 
-        molsys::Molecule molecule;
+        molsys::Molecule molecule{MolType{0}};
         molecule.set_moltype(kMShakeMolType);
 
-        auto atom1 = std::make_shared<molsys::Atom>();
-        atom1->set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-        molecule.add_atoms(atom1);
-        simBox.add_atoms(atom1);
+        molsys::Atom atom1;
+        atom1.set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
 
-        auto atom2 = std::make_shared<molsys::Atom>();
-        atom2->set_position(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
-        molecule.add_atoms(atom2);
-        simBox.add_atoms(atom2);
+        molsys::Atom atom2;
+        atom2.set_position(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
 
-        simBox.add_molecules(molecule);
+        simBox.addMolecule({.molecule = molecule, .atoms = {atom1, atom2}});
 
         molsys::OrthorhombicBox orthoBox{
             {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}

@@ -23,15 +23,37 @@
 #ifndef INPUT__CV_FILE_READER__UTILS_HPP
 #define INPUT__CV_FILE_READER__UTILS_HPP
 
+#include <mstd/enum.hpp>
 #include <string>
 #include <unordered_map>
 #include <variant>
 #include <vector>
 
+#include "enums/cv.hpp"
+#include "setting.hpp"
 #include "strongTypes.hpp"
 
 namespace input::cv
 {
+
+    /**
+     * @brief Raw specification for a collective variable (CV)
+     *
+     * This structure defines the properties of a CV before it is resolved
+     * into a concrete type. It includes the CV label, the line number in the
+     * input file, the atoms involved, whether it is mass-weighted, and any
+     * dependent CVs.
+     */
+    struct RawCVSpec
+    {
+        CVLabel                                        label;
+        CVType                                         type;
+        size_t                                         lineNumber;
+        Setting<std::vector<GlobalAtomIndex>, "atoms"> atoms;
+        Setting<bool, "massWeighted">                  massWeighted;
+        Setting<std::vector<CVLabel>, "dependentCVs">  dependentCVs;
+    };
+
     /**
      * @brief Raw specification for a harmonic bias
      *

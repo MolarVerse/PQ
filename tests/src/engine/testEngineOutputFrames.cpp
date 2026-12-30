@@ -27,7 +27,6 @@
 #include <cstring>
 #include <filesystem>
 #include <fstream>
-#include <memory>
 #include <optional>
 #include <sstream>
 #include <string>
@@ -63,25 +62,25 @@ namespace
             false
         );
 
-        molsys::Molecule molecule{MolType{1}};
+        molsys::Molecule          molecule{MolType{1}};
+        std::vector<molsys::Atom> atoms;
 
         for (std::size_t i = 0; i < 2; ++i)
         {
-            auto       atom = std::make_shared<molsys::Atom>();
-            const auto x    = static_cast<double>(i) + 1.0;
-            atom->set_name(i == 0 ? "O" : "H");
-            atom->set_position(
+            molsys::Atom atom;
+            const auto   x = static_cast<double>(i) + 1.0;
+            atom.set_name(i == 0 ? "O" : "H");
+            atom.set_position(
                 {x * angstrom, 2.0 * x * angstrom, 3.0 * x * angstrom}
             );
-            atom->set_velocity(linalg::Vec3D{0.1 * x, 0.0, 0.0} * angstrom / s);
-            atom->set_force(
+            atom.set_velocity(linalg::Vec3D{0.1 * x, 0.0, 0.0} * angstrom / s);
+            atom.set_force(
                 linalg::Vec3D{0.0, -x, 0.0} * kcal_per_mol / angstrom
             );
-            molecule.add_atoms(atom);
-            simulationBox.add_atoms(atom);
+            atoms.push_back(atom);
         }
 
-        simulationBox.add_molecules(molecule);
+        simulationBox.addMolecule({.molecule = molecule, .atoms = atoms});
 
         return simulationBox;
     }

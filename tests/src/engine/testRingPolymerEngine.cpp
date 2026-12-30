@@ -70,19 +70,16 @@ void TestRingPolymerEngine::SetUp()
         false
     );
 
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->set_name("O");
-    atom->set_mass(16.0 * g_per_mol);
+    molsys::Atom atom;
+    atom.set_name("O");
+    atom.set_mass(16.0 * g_per_mol);
 
     molsys::Molecule molecule{MolType{1}};
-    molecule.add_atoms(atom);
-    box.add_atoms(atom);
-    box.add_molecules(molecule);
+    box.addMolecule({.molecule = molecule, .atoms = {atom}});
 
     for (auto bead = 0; bead < nBeads; ++bead)
     {
-        molsys::SimulationBox copy;
-        copy.copy(box);
+        molsys::SimulationBox copy = box;
         _engine->addRingPolymerBead(copy);
     }
     _engine->resizeRingPolymerBeadPhysicalData(nBeads);

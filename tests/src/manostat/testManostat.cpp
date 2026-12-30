@@ -224,27 +224,26 @@ namespace
             diagonalMatrix(linalg::Vec3D(0.0)) * kcal_per_mol
         );
 
-        auto atom1 = std::make_shared<molsys::Atom>();
-        auto atom2 = std::make_shared<molsys::Atom>();
+        molsys::Atom atom1;
+        molsys::Atom atom2;
 
-        atom1->set_position(linalg::Vec3D{4.95, 0.0, 0.0} * angstrom);
-        atom2->set_position(linalg::Vec3D{-4.85, 0.0, 0.0} * angstrom);
-        atom1->set_mass(1.0 * g_per_mol);
-        atom2->set_mass(1.0 * g_per_mol);
+        atom1.set_position(linalg::Vec3D{4.95, 0.0, 0.0} * angstrom);
+        atom2.set_position(linalg::Vec3D{-4.85, 0.0, 0.0} * angstrom);
+        atom1.set_mass(1.0 * g_per_mol);
+        atom2.set_mass(1.0 * g_per_mol);
 
-        auto molecule = molsys::Molecule();
-        molecule.add_atoms(atom1);
-        molecule.add_atoms(atom2);
-        molecule.calculateCenterOfMass(*simulationBox.get_box());
+        auto molecule = molsys::Molecule(MolType{0});
 
-        simulationBox.add_atoms(atom1);
-        simulationBox.add_atoms(atom2);
-        simulationBox.add_molecules(molecule);
+        simulationBox.addMolecule(
+            {.molecule = molecule, .atoms = {atom1, atom2}}
+        );
+        simulationBox.getMolView(MoleculeIndex{0})
+            .calculateCenterOfMass(*simulationBox.get_box());
     }
 
     Pos3D getMinimumImageDistance(molsys::SimulationBox& simulationBox)
     {
-        const auto mol = simulationBox.get_molecules(MoleculeIndex{0});
+        const auto mol = simulationBox.getMolView(MoleculeIndex{0});
 
         auto dPosition = mol.getAtomPosition(MolecularAtomIndex{1}) -
                          mol.getAtomPosition(MolecularAtomIndex{0});
@@ -257,10 +256,11 @@ namespace
     {
         const auto dPosition = getMinimumImageDistance(simulationBox);
 
-        simulationBox.get_molecules(MoleculeIndex{0})
+        simulationBox.getMolView(MoleculeIndex{0})
             .calculateCenterOfMass(*simulationBox.get_box());
-        const auto centerOfMass =
-            simulationBox.get_molecules(MoleculeIndex{0}).get_centerOfMass();
+        const auto centerOfMass = simulationBox.getMolView(MoleculeIndex{0})
+                                      .get_molInfo()
+                                      ->get_centerOfMass();
 
         EXPECT_NEAR(
             simulationBox.getBoxDimensions()[0].numerical_value_in(angstrom),
@@ -283,7 +283,7 @@ namespace
             for (size_t axis = 0; axis < 3; ++axis)
             {
                 const auto coordinate =
-                    simulationBox.get_molecules(MoleculeIndex{0})
+                    simulationBox.getMolView(MoleculeIndex{0})
                         .getAtomPosition(atomIndex)[axis]
                         .numerical_value_in(angstrom);
                 const auto halfBoxLength =
@@ -303,8 +303,7 @@ namespace
         size_t                 moleculeIndex
     )
     {
-        const auto mol =
-            simulationBox.get_molecules(MoleculeIndex{moleculeIndex});
+        const auto mol = simulationBox.getMolView(MoleculeIndex{moleculeIndex});
 
         auto dPosition =
             (mol.getAtomPosition(MolecularAtomIndex{1}) -
@@ -391,13 +390,12 @@ TEST_F(TestManostat, testApplyBerendsenManostat)
     _box->setBox(orthoBox, false);
     const auto boxOld = _box->getBoxDimensions();
 
-    auto       molecule = molsys::Molecule();
-    const auto atom     = std::make_shared<molsys::Atom>();
-    atom->set_position(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
-    molecule.add_atoms(atom);
+    auto         molecule = molsys::Molecule(MolType{0});
+    molsys::Atom atom;
+    atom.set_position(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
     molecule.set_centerOfMass({1.0 * angstrom, 0.0 * angstrom, 0.0 * angstrom});
 
-    _box->add_molecules(molecule);
+    _box->addMolecule({.molecule = molecule, .atoms = {atom}});
 
     _settings->manostatSettings.set_tauByUser(0.1 * fs);
     _settings->manostatSettings.set_compressibilityByUser(4.5 * per_bar);
@@ -442,7 +440,7 @@ TEST_F(TestManostat, testApplyBerendsenManostat)
     );
     EXPECT_TRUE(
         utilities::compare(
-            _box->get_molecules(MoleculeIndex{0})
+            _box->getMolView(MoleculeIndex{0})
                 .getAtomPosition(MolecularAtomIndex{0})
                 .numerical_value_in(angstrom),
             linalg::Vec3D(1.0, 0.0, 0.0) * scaleFactors,
@@ -514,22 +512,18 @@ TEST_F(
 {
     setupCutMolecule(*_box, *_data);
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
 
-    atom1->set_position(linalg::Vec3D{-1.0, 0.0, 0.0} * angstrom);
-    atom2->set_position(linalg::Vec3D{-0.8, 0.0, 0.0} * angstrom);
-    atom1->set_mass(1.0 * g_per_mol);
-    atom2->set_mass(1.0 * g_per_mol);
+    atom1.set_position(linalg::Vec3D{-1.0, 0.0, 0.0} * angstrom);
+    atom2.set_position(linalg::Vec3D{-0.8, 0.0, 0.0} * angstrom);
+    atom1.set_mass(1.0 * g_per_mol);
+    atom2.set_mass(1.0 * g_per_mol);
 
-    auto molecule = molsys::Molecule();
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-    molecule.calculateCenterOfMass(*_box->get_box());
+    auto molecule = molsys::Molecule(MolType{0});
 
-    _box->add_atoms(atom1);
-    _box->add_atoms(atom2);
-    _box->add_molecules(molecule);
+    _box->addMolecule({.molecule = molecule, .atoms = {atom1, atom2}});
+    _box->getMolView(MoleculeIndex{0}).calculateCenterOfMass(*_box->get_box());
     _box->set_totalMass(4.0 * g_per_mol);
 
     _settings->manostatSettings.set_targetPressureByUser(
@@ -657,30 +651,21 @@ TEST_F(TestManostat, stochasticRescalingPreservesInternalMolecularVelocities)
     _data->set_virial(VirialPerMol::zero());
     _data->setKineticEnergyMolecularVector(VirialPerMol::zero());
 
-    auto molecule = molsys::Molecule();
+    auto molecule = molsys::Molecule(MolType{0});
 
-    const auto addAtom =
-        [this, &molecule](const Pos3D& position, const Vel3D& velocity)
-    {
-        auto atom = std::make_shared<molsys::Atom>();
-        atom->set_mass(1.0 * g_per_mol);
-        atom->set_position(position);
-        atom->set_velocity(velocity);
-        molecule.add_atoms(atom);
-        _box->add_atoms(atom);
-    };
+    molsys::Atom atom1;
+    atom1.set_mass(1.0 * g_per_mol);
+    atom1.set_position(linalg::Vec3D{1.0, 0.0, 0.0} * angstrom);
+    atom1.set_velocity(linalg::Vec3D{2.0, 0.0, 0.0} * angstrom / s);
 
-    addAtom(
-        linalg::Vec3D{1.0, 0.0, 0.0} * angstrom,
-        linalg::Vec3D{2.0, 0.0, 0.0} * angstrom / s
-    );
-    addAtom(
-        linalg::Vec3D{2.0, 0.0, 0.0} * angstrom,
-        linalg::Vec3D{4.0, 0.0, 0.0} * angstrom / s
-    );
+    molsys::Atom atom2;
+    atom2.set_mass(1.0 * g_per_mol);
+    atom2.set_position(linalg::Vec3D{2.0, 0.0, 0.0} * angstrom);
+    atom2.set_velocity(linalg::Vec3D{4.0, 0.0, 0.0} * angstrom / s);
 
-    molecule.calculateCenterOfMass(*_box->get_box());
-    _box->add_molecules(molecule);
+    _box->addMolecule({.molecule = molecule, .atoms = {atom1, atom2}});
+
+    _box->getMolView(MoleculeIndex{0}).calculateCenterOfMass(*_box->get_box());
 
     _settings->manostatSettings.set_targetPressureByUser(7.0 * bar);
     _settings->manostatSettings.set_tauByUser(0.25 * fs);
@@ -703,7 +688,7 @@ TEST_F(TestManostat, stochasticRescalingPreservesInternalMolecularVelocities)
         0.49 * angstrom
     );
 
-    const auto molecule2 = _box->get_molecules(MoleculeIndex{0});
+    const auto molecule2 = _box->getMolView(MoleculeIndex{0});
     const auto velocity0 = molecule2.getAtomVelocity(MolecularAtomIndex{0});
     const auto velocity1 = molecule2.getAtomVelocity(MolecularAtomIndex{1});
     const auto centerOfMassVelocity = (velocity0 + velocity1) / 2.0;

@@ -704,16 +704,14 @@ TEST_F(TestGuffDatReader, checkNecessaryGuffPairs)
     molsys::MoleculeType moleculeType2(MolType{2});
     molsys::MoleculeType moleculeType3(MolType{3});
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
-    auto atom3 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
+    molsys::Atom atom3;
 
-    atom1->set_atomType(AtomType{0});
-    atom2->set_atomType(AtomType{1});
-    atom1->set_externalAtomType(ExtAtomType{1});
-    atom1->set_externalAtomType(ExtAtomType{4});
-    molecule1.add_atoms(atom1);
-    molecule1.add_atoms(atom2);
+    atom1.set_atomType(AtomType{0});
+    atom2.set_atomType(AtomType{1});
+    atom1.set_externalAtomType(ExtAtomType{1});
+    atom1.set_externalAtomType(ExtAtomType{4});
 
     moleculeType1.add_atomTypes(AtomType{0});
     moleculeType1.add_atomTypes(AtomType{1});
@@ -721,9 +719,8 @@ TEST_F(TestGuffDatReader, checkNecessaryGuffPairs)
     moleculeType1.add_externalAtomTypes(ExtAtomType{4});
     moleculeType1.setNumberOfAtoms(2);
 
-    atom3->set_atomType(AtomType{0});
-    atom3->set_externalAtomType(ExtAtomType{2});
-    molecule2.add_atoms(atom3);
+    atom3.set_atomType(AtomType{0});
+    atom3.set_externalAtomType(ExtAtomType{2});
 
     moleculeType2.add_atomTypes(AtomType{0});
     moleculeType2.add_externalAtomTypes(ExtAtomType{2});
@@ -737,8 +734,12 @@ TEST_F(TestGuffDatReader, checkNecessaryGuffPairs)
     moleculeType3.add_externalAtomTypes(ExtAtomType{2});
     moleculeType3.setNumberOfAtoms(3);
 
-    engine.get_simulationBox().add_molecules(molecule1);
-    engine.get_simulationBox().add_molecules(molecule2);
+    engine.get_simulationBox().addMolecule(
+        {.molecule = molecule1, .atoms = {atom1, atom2}}
+    );
+    engine.get_simulationBox().addMolecule(
+        {.molecule = molecule2, .atoms = {atom3}}
+    );
     engine.get_simulationBox().add_moleculeTypes(moleculeType1);
     engine.get_simulationBox().add_moleculeTypes(moleculeType2);
     engine.get_simulationBox().add_moleculeTypes(moleculeType3);
