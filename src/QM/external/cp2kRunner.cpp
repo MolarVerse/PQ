@@ -25,6 +25,7 @@
 #include <format>
 #include <fstream>
 #include <mstd/file.hpp>
+#include <mstd/file/file.hpp>
 
 #include "box.hpp"
 #include "exceptions.hpp"
@@ -109,12 +110,15 @@ namespace QM
     {
         const auto scriptFile = _getExternalQMSettings().get_qmScript();
 
-        if (!mstd::File(scriptFile).exists())
+        const auto fileStatus = mstd::RegularFile(scriptFile).status();
+        if (fileStatus != mstd::FileStatus::Ok)
         {
             throw exc::InputFileException(
                 std::format(
-                    "CP2K script file \"{}\" does not exist.",
-                    scriptFile
+                    "CP2K script file \"{}\" check return with status not "
+                    "Ok: {}.",
+                    scriptFile,
+                    mstd::FileStatusMeta::toString(fileStatus)
                 )
             );
         }

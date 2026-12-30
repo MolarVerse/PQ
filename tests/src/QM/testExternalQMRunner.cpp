@@ -1411,7 +1411,8 @@ TEST_F(ExternalQMRunnerTest, cp2kRejectsMissingScript)
         ),
         exc::InputFileException,
         std::format(
-            "CP2K script file \"{}/cp2k_dft.py\" does not exist.",
+            "CP2K script file \"{}/cp2k_dft.py\" check return with status "
+            "not Ok: NotFound.",
             scriptDirectory
         )
     );
