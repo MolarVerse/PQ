@@ -32,7 +32,7 @@ struct Settings;
 namespace molsys
 {
     class SimulationBox;
-}
+}   // namespace molsys
 
 namespace input::ringPolymer
 {

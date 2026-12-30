@@ -30,6 +30,16 @@
 
 namespace timings
 {
+    /**
+     * @class GlobalTimer
+     *
+     * @brief Singleton class that manages global timing for various sections of
+     * the code.
+     *
+     * @details Provides functionality to start, stop, and measure elapsed time
+     * for different timers identified by TimerId. It also supports scoped
+     * timing for specific sections of code using TimingsSectionGuard.
+     */
     class GlobalTimer : public Singleton<GlobalTimer>
     {
        private:

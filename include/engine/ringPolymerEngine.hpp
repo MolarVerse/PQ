@@ -25,7 +25,6 @@
 
 #include <vector>
 
-#include "enums/jobType.hpp"
 #include "mdEngine.hpp"
 #include "physicalData.hpp"
 #include "simulationBox.hpp"

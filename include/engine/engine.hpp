@@ -28,7 +28,6 @@
 #include <mstd/types.hpp>
 #include <mstd/utils/members.hpp>
 
-#include "enums/jobType.hpp"
 #include "units/unit_types.hpp"
 
 namespace constraints
@@ -84,6 +83,12 @@ namespace engine
 {
     class EngineOutput;
 
+    /**
+     * @struct EngineData
+     *
+     * @brief Holds all the data required by the Engine to perform simulations
+     *
+     */
     struct EngineData
     {
         std::unique_ptr<EngineOutput>                   engineOutput;

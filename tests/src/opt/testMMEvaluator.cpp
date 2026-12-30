@@ -22,8 +22,6 @@
 
 #include <gtest/gtest.h>
 
-#include <memory>
-
 #include "atom.hpp"
 #include "celllist.hpp"
 #include "constraints.hpp"

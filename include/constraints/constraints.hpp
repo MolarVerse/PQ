@@ -79,8 +79,7 @@ namespace constraints
         explicit Constraints(const ConstraintSettings &constraintSettings);
         Constraints(Constraints &&other) noexcept;
         Constraints &operator=(Constraints &&other) noexcept;
-        Constraints(const Constraints &other) = delete;
-        Constraints &operator=(const Constraints &other) = delete;
+        MSTD_NO_COPY(Constraints);
         ~Constraints();
 
         void calculateConstraintBondRefs(

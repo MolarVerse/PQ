@@ -65,213 +65,204 @@
 namespace engine
 {
 
-    namespace
+    /**
+     * @brief setup the hessian builder based on user input
+     *
+     * @param hessianSettings
+     * @return std::unique_ptr<opt::HessianBuilder>
+     */
+    std::unique_ptr<opt::HessianBuilder> HessianEngine::_setupHessianBuilder(
+        const HessianSettings &hessianSettings
+    )
     {
-        /**
-         * @brief setup the hessian builder based on user input
-         *
-         * @param hessianSettings
-         * @return std::unique_ptr<opt::HessianBuilder>
-         */
-        std::unique_ptr<opt::HessianBuilder> setupHessianBuilder(
-            const HessianSettings &hessianSettings
-        )
+        return opt::makeHessianBuilder(
+            hessianSettings.get_builder(),
+            hessianSettings.get_displacement()
+        );
+    }
+
+    /**
+     * @brief setup the learning rate strategy based on user input
+     *
+     * @param settings
+     * @return std::unique_ptr<opt::LearningRateStrategy>
+     */
+    std::unique_ptr<opt::LearningRateStrategy> HessianEngine::
+        _setupLearningRateStrategy(const OptimizerSettings &settings)
+    {
+        const auto alpha0     = settings.get_initialLearningRate();
+        const auto lrStrategy = settings.get_lRStrategy();
+
+        settings.validateLearningRateStrategy();
+
+        switch (lrStrategy)
         {
-            return opt::makeHessianBuilder(
-                hessianSettings.get_builder(),
-                hessianSettings.get_displacement()
-            );
-        }
+            using enum LearningRate;
 
-        /**
-         * @brief setup the learning rate strategy based on user input
-         *
-         * @param settings
-         * @return std::unique_ptr<opt::LearningRateStrategy>
-         */
-        std::unique_ptr<opt::LearningRateStrategy> setupLearningRateStrategy(
-            const OptimizerSettings &settings
-        )
-        {
-            const auto alpha0     = settings.get_initialLearningRate();
-            const auto lrStrategy = settings.get_lRStrategy();
+            case CONSTANT:
+                return std::make_unique<opt::ConstantLRStrategy>(alpha0);
 
-            settings.validateLearningRateStrategy();
-
-            switch (lrStrategy)
+            case CONSTANT_DECAY:
             {
-                using enum LearningRate;
+                const auto alphaFreq = settings.get_lRupdateFrequency();
 
-                case CONSTANT:
-                    return std::make_unique<opt::ConstantLRStrategy>(alpha0);
-
-                case CONSTANT_DECAY:
-                {
-                    const auto alphaFreq = settings.get_lRupdateFrequency();
-
-                    return std::make_unique<opt::ConstantDecayLRStrategy>(
-                        alpha0,
-                        settings.get_learningRateDecay(),
-                        alphaFreq
-                    );
-                }
-
-                case EXPONENTIAL_DECAY:
-                {
-                    const auto alphaFreq = settings.get_lRupdateFrequency();
-
-                    return std::make_unique<opt::ExpDecayLR>(
-                        alpha0,
-                        settings.get_learningRateDecay(),
-                        alphaFreq
-                    );
-                }
-
-                case LINESEARCH_WOLFE: break;
+                return std::make_unique<opt::ConstantDecayLRStrategy>(
+                    alpha0,
+                    settings.get_learningRateDecay(),
+                    alphaFreq
+                );
             }
 
+            case EXPONENTIAL_DECAY:
+            {
+                const auto alphaFreq = settings.get_lRupdateFrequency();
+
+                return std::make_unique<opt::ExpDecayLR>(
+                    alpha0,
+                    settings.get_learningRateDecay(),
+                    alphaFreq
+                );
+            }
+
+            case LINESEARCH_WOLFE: break;
+        }
+
+        throw exc::UserInputException(
+            "In order to run the optimizer, you need to specify a "
+            "learning rate strategy."
+        );
+    }
+
+    /**
+     * @brief setup the min and max learning rate for the learning rate
+     * strategy
+     *
+     * @param learningRate
+     * @param settings
+     */
+    void HessianEngine::_setupMinMaxLearningRate(
+        std::unique_ptr<opt::LearningRateStrategy> &learningRate,
+        const OptimizerSettings                    &settings
+    )
+    {
+        const auto minLR = settings.get_minLearningRate();
+        const auto maxLR = settings.getMaxLearningRate();
+
+        settings.validateLearningRateBounds();
+
+        learningRate->setMinLearningRate(minLR);
+        learningRate->setMaxLearningRate(maxLR);
+    }
+
+    /**
+     * @brief setup the convergence criteria for the optimizer
+     *
+     * @param optimizer
+     * @param settings
+     */
+    void HessianEngine::_setupConvergence(
+        opt::Optimizer     &optimizer,
+        const ConvSettings &settings
+    )
+    {
+        const auto energyStrategy = settings.get_energyConvStrategy();
+
+        const auto useEnergyOptional   = settings.getUseEnergyConv();
+        const auto useMaxForceOptional = settings.getUseMaxForceConv();
+        const auto useRMSForceOptional = settings.getUseRMSForceConv();
+
+        const auto absEnergy = settings.get_absEnergyConv();
+        const auto relEnergy = settings.get_relEnergyConv();
+        const auto maxForce  = settings.get_maxForceConv();
+        const auto rmsForce  = settings.get_rmsForceConv();
+
+        const opt::Convergence convergence(
+            useEnergyOptional,
+            useMaxForceOptional,
+            useRMSForceOptional,
+            relEnergy,
+            absEnergy,
+            maxForce,
+            rmsForce,
+            energyStrategy
+        );
+
+        optimizer.setConvergence(convergence);
+    }
+
+    /**
+     * @brief write the hessian matrix to the file
+     *
+     * @param hessian
+     * @param outputFileSettings the settings object containing output file
+     * paths
+     */
+    void HessianEngine::_writeHessian(
+        const Hessian            &hessian,
+        const OutputFileSettings &outputFileSettings
+    )
+    {
+        std::ofstream file(outputFileSettings.getFileName(HessianFile));
+
+        if (file.fail())
             throw exc::UserInputException(
-                "In order to run the optimizer, you need to specify a "
-                "learning rate strategy."
-            );
-        }
-
-        /**
-         * @brief setup the min and max learning rate for the learning rate
-         * strategy
-         *
-         * @param learningRate
-         * @param settings
-         */
-        void setupMinMaxLearningRate(
-            std::unique_ptr<opt::LearningRateStrategy> &learningRate,
-            const OptimizerSettings                    &settings
-        )
-        {
-            const auto minLR = settings.get_minLearningRate();
-            const auto maxLR = settings.getMaxLearningRate();
-
-            settings.validateLearningRateBounds();
-
-            learningRate->setMinLearningRate(minLR);
-            learningRate->setMaxLearningRate(maxLR);
-        }
-
-        /**
-         * @brief setup the convergence criteria for the optimizer
-         *
-         * @param optimizer
-         * @param settings
-         */
-        void setupConvergence(
-            opt::Optimizer     &optimizer,
-            const ConvSettings &settings
-        )
-        {
-            const auto energyStrategy = settings.get_energyConvStrategy();
-
-            const auto useEnergyOptional   = settings.getUseEnergyConv();
-            const auto useMaxForceOptional = settings.getUseMaxForceConv();
-            const auto useRMSForceOptional = settings.getUseRMSForceConv();
-
-            const auto absEnergy = settings.get_absEnergyConv();
-            const auto relEnergy = settings.get_relEnergyConv();
-            const auto maxForce  = settings.get_maxForceConv();
-            const auto rmsForce  = settings.get_rmsForceConv();
-
-            const opt::Convergence convergence(
-                useEnergyOptional,
-                useMaxForceOptional,
-                useRMSForceOptional,
-                relEnergy,
-                absEnergy,
-                maxForce,
-                rmsForce,
-                energyStrategy
+                "Could not open Hessian file for writing."
             );
 
-            optimizer.setConvergence(convergence);
-        }
+        constexpr auto precision = 16;
+        file << std::scientific << std::setprecision(precision);
 
-        /**
-         * @brief write the hessian matrix to the file
-         *
-         * @param hessian
-         * @param outputFileSettings the settings object containing output file
-         * paths
-         */
-        void writeHessian(
-            const Hessian            &hessian,
-            const OutputFileSettings &outputFileSettings
-        )
+        for (const auto &row : hessian)
         {
-            std::ofstream file(outputFileSettings.getFileName(HessianFile));
-
-            if (file.fail())
-                throw exc::UserInputException(
-                    "Could not open Hessian file for writing."
-                );
-
-            constexpr auto precision = 16;
-            file << std::scientific << std::setprecision(precision);
-
-            for (const auto &row : hessian)
+            for (size_t col = 0; col < row.size(); ++col)
             {
-                for (size_t col = 0; col < row.size(); ++col)
-                {
-                    if (col != 0)
-                        file << ' ';
+                if (col != 0)
+                    file << ' ';
 
-                    file << row[col].numerical_value_in(
-                        kcal_per_mol / angstrom2
-                    );
-                }
-
-                file << '\n';
+                file << row[col].numerical_value_in(kcal_per_mol / angstrom2);
             }
+
+            file << '\n';
         }
+    }
 
-        /**
-         * @brief write the hessian info file
-         *
-         * @param hessian
-         * @param hessianSettings
-         * @param outputFileSettings the settings object containing output file
-         */
-        void writeHessianInfo(
-            const Hessian            &hessian,
-            const HessianSettings    &hessianSettings,
-            const OutputFileSettings &outputFileSettings
-        )
-        {
-            std::ofstream file(outputFileSettings.getFileName(HessianInfoFile));
+    /**
+     * @brief write the hessian info file
+     *
+     * @param hessian
+     * @param hessianSettings
+     * @param outputFileSettings the settings object containing output file
+     */
+    void HessianEngine::_writeHessianInfo(
+        const Hessian            &hessian,
+        const HessianSettings    &hessianSettings,
+        const OutputFileSettings &outputFileSettings
+    )
+    {
+        std::ofstream file(outputFileSettings.getFileName(HessianInfoFile));
 
-            if (file.fail())
-                throw exc::UserInputException(
-                    "Could not open Hessian info file for writing."
-                );
+        if (file.fail())
+            throw exc::UserInputException(
+                "Could not open Hessian info file for writing."
+            );
 
-            file << "format = pq-hessian-info-v1\n";
-            file << "hessian_file = "
-                 << outputFileSettings.getFileName(HessianFile) << '\n';
-            file << "hessian_builder = "
-                 << HessianBuilderTypeMeta::toString(
-                        hessianSettings.get_builder()
-                    )
-                 << '\n';
-            file << "optimize_before_hessian = "
-                 << (hessianSettings.get_optimizeBeforeHessian() ? "true"
-                                                                 : "false")
-                 << '\n';
-            file << "hessian_displacement = "
-                 << hessianSettings.get_displacement() << '\n';
-            file << "hessian_definition = -dF_i/dx_j\n";
-            file << "hessian_unit = kcal_mol-1_angstrom-2\n";
-            file << "rows = " << hessian.size() << '\n';
-            file << "columns = " << (hessian.empty() ? 0 : hessian[0].size())
-                 << '\n';
-        }
-    }   // namespace
+        file << "format = pq-hessian-info-v1\n";
+        file << "hessian_file = " << outputFileSettings.getFileName(HessianFile)
+             << '\n';
+        file << "hessian_builder = "
+             << HessianBuilderTypeMeta::toString(hessianSettings.get_builder())
+             << '\n';
+        file << "optimize_before_hessian = "
+             << (hessianSettings.get_optimizeBeforeHessian() ? "true" : "false")
+             << '\n';
+        file << "hessian_displacement = " << hessianSettings.get_displacement()
+             << '\n';
+        file << "hessian_definition = -dF_i/dx_j\n";
+        file << "hessian_unit = kcal_mol-1_angstrom-2\n";
+        file << "rows = " << hessian.size() << '\n';
+        file << "columns = " << (hessian.empty() ? 0 : hessian[0].size())
+             << '\n';
+    }
 
     /**
      * @brief Constructs a HessianEngine with the given settings.
@@ -308,7 +299,7 @@ namespace engine
             _runOptimization();
         }
 
-        auto builder = setupHessianBuilder(hessianSettings);
+        auto builder = _setupHessianBuilder(hessianSettings);
 
         const auto hessian = builder->build(
             *_evaluator,
@@ -320,8 +311,8 @@ namespace engine
             *_get_forceField()
         );
 
-        writeHessian(hessian, _get_settings()->outputFiles);
-        writeHessianInfo(
+        _writeHessian(hessian, _get_settings()->outputFiles);
+        _writeHessianInfo(
             hessian,
             hessianSettings,
             _get_settings()->outputFiles
@@ -411,11 +402,11 @@ namespace engine
     void HessianEngine::_setupOptimization()
     {
         const auto optimizerSettings = _get_settings()->optimizerSettings;
-        _learningRateStrategy = setupLearningRateStrategy(optimizerSettings);
+        _learningRateStrategy = _setupLearningRateStrategy(optimizerSettings);
         _setupEmptyOptimizer();
 
-        setupConvergence(*_optimizer, _get_settings()->convSettings);
-        setupMinMaxLearningRate(_learningRateStrategy, optimizerSettings);
+        _setupConvergence(*_optimizer, _get_settings()->convSettings);
+        _setupMinMaxLearningRate(_learningRateStrategy, optimizerSettings);
 
         _writeOptimizationSetupInfo();
     }

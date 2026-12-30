@@ -26,17 +26,27 @@
 #include <memory>
 
 #include "engine.hpp"
-#include "enums/jobType.hpp"
 
 namespace opt
 {
     class Optimizer;
     class LearningRateStrategy;
     class Evaluator;
+    class HessianBuilder;
 }   // namespace opt
+
+class HessianSettings;
+class OptimizerSettings;
+class ConvSettings;
 
 namespace engine
 {
+    /**
+     * @class HessianEngine
+     *
+     * @brief Implements an engine that performs Hessian-based optimization
+     *
+     */
     class HessianEngine : public Engine
     {
        private:
@@ -70,6 +80,38 @@ namespace engine
         void _setupEmptyOptimizer();
 
         void _writeOptimizationSetupInfo();
+
+        [[nodiscard]]
+        static std::unique_ptr<opt::HessianBuilder> _setupHessianBuilder(
+            const HessianSettings &hessianSettings
+        );
+
+        [[nodiscard]]
+        static std::
+            unique_ptr<opt::LearningRateStrategy> _setupLearningRateStrategy(
+                const OptimizerSettings &settings
+            );
+
+        static void _setupMinMaxLearningRate(
+            std::unique_ptr<opt::LearningRateStrategy> &learningRate,
+            const OptimizerSettings                    &settings
+        );
+
+        static void _setupConvergence(
+            opt::Optimizer     &optimizer,
+            const ConvSettings &settings
+        );
+
+        static void _writeHessian(
+            const Hessian            &hessian,
+            const OutputFileSettings &outputFileSettings
+        );
+
+        static void _writeHessianInfo(
+            const Hessian            &hessian,
+            const HessianSettings    &hessianSettings,
+            const OutputFileSettings &outputFileSettings
+        );
     };
 
 }   // namespace engine
