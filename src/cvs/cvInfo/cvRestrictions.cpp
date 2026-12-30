@@ -22,12 +22,44 @@
 
 #include "cvs/cvInfo/cvRestrictions.hpp"
 
+#include <numeric>
 #include <utility>
+#include <vector>
 
 #include "exceptions.hpp"
 
 namespace cv
 {
+
+    namespace
+    {
+        constexpr size_t atomsPerVector = 2;
+        constexpr size_t atomsPerPlane  = 3;
+
+        /// consecutive positions in blocks: (3, 2) gives {{0, 1, 2}, {3, 4, 5}}
+        std::vector<CVAtomsRestrictions::DistinctGroup> consecutiveBlocks(
+            size_t blockSize,
+            size_t blockCount
+        )
+        {
+            std::vector<CVAtomsRestrictions::DistinctGroup> groups(
+                blockCount,
+                CVAtomsRestrictions::DistinctGroup(blockSize)
+            );
+
+            size_t first = 0;
+            for (auto &group : groups)
+            {
+                // NOTE: std::ranges::iota not available in gcc-14
+                // NOLINTNEXTLINE(modernize-use-ranges)
+                std::iota(group.begin(), group.end(), first);
+                first += blockSize;
+            }
+
+            return groups;
+        }
+    }   // namespace
+
     /**
      * @brief Returns the CVAtomsRestrictions structure specifying the allowed
      * number of atoms and related constraints for a given CV type.
@@ -51,13 +83,15 @@ namespace cv
                 };
             case CVType::VectorAngle:
                 return {
-                    .nAtoms                 = 4,
+                    .nAtoms                 = 2 * atomsPerVector,
                     .duplicatedAtomsAllowed = true,
-                    .prohibitedAtomPairs =
-                        std::vector<CVAtomsRestrictions::ProhibitedAtomPair>{
-                            CVAtomsRestrictions::ProhibitedAtomPair{0, 1},
-                            CVAtomsRestrictions::ProhibitedAtomPair{2, 3}
-                        }
+                    .distinctGroups = consecutiveBlocks(atomsPerVector, 2)
+                };
+            case CVType::PlaneAngle:
+                return {
+                    .nAtoms                 = 2 * atomsPerPlane,
+                    .duplicatedAtomsAllowed = true,
+                    .distinctGroups = consecutiveBlocks(atomsPerPlane, 2)
                 };
             case CVType::Dihedral:
                 return {

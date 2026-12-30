@@ -15,8 +15,7 @@ namespace cv
         const molsys::SimulationBox &simulationBox
     ) const
     {
-        const auto cache = _computeCache(simulationBox);
-        return cache.angle;
+        return _getCache(simulationBox).angle;
     }
 
     /**

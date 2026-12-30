@@ -43,6 +43,7 @@ namespace cv
                     .isSigned   = false
                 };
             case CVType::VectorAngle:
+            case CVType::PlaneAngle:
             case CVType::Angle:
                 return CVValueInfo{
                     .valueType  = CVValueType::Angle,

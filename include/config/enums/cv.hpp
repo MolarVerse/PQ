@@ -43,7 +43,8 @@ MSTD_ENUM(BiasType, std::uint8_t, BIAS_TYPE_LIST)
     X(Dihedral)         \
     X(GyrationRadius)   \
     X(DifferenceCV)     \
-    X(VectorAngle)
+    X(VectorAngle)      \
+    X(PlaneAngle)
 
 MSTD_ENUM(CVType, std::uint8_t, CV_TYPE_LIST)
 

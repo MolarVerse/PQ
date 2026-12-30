@@ -35,7 +35,7 @@ namespace cv
      */
     struct CVAtomsRestrictions
     {
-        using ProhibitedAtomPair = std::pair<size_t, size_t>;
+        using DistinctGroup = std::vector<size_t>;
 
         size_t   nAtoms                 = 0;
         Equality nAtomsCondition        = Equality::EQ;
@@ -44,7 +44,7 @@ namespace cv
         // only checked if duplicated atoms are allowed
         // for struct initialization purposes
         // NOLINTNEXTLINE(readability-redundant-member-init)
-        std::vector<ProhibitedAtomPair> prohibitedAtomPairs{};
+        std::vector<DistinctGroup> distinctGroups{};
     };
 
     [[nodiscard]]

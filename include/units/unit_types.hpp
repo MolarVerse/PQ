@@ -207,4 +207,11 @@ static inline Angle angle(const U &lhs, const U &rhs)
     return std::acos(std::clamp(cosine, -1.0, 1.0)) * mstd::units::rad;
 }
 
+[[nodiscard]]
+std::pair<Force3D, Force3D> angleGradient(
+    const Pos3D      &vecA,
+    const Pos3D      &vecB,
+    const AngleForce &dEdCV
+);
+
 #endif   // UNITS__UNIT_TYPES_HPP

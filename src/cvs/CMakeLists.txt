@@ -6,6 +6,7 @@ add_library(cvs
     cv/gyrationRadiusCV.cpp
     cv/differenceCV.cpp
     cv/vectorAngleCV.cpp
+    cv/planeAngleCV.cpp
     
     cvInfo/cvRestrictions.cpp
     cvInfo/cvValueInfo.cpp
