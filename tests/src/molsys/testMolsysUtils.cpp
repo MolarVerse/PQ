@@ -22,7 +22,7 @@
 
 #include <gtest/gtest.h>
 
-#include <memory>
+#include <span>
 #include <vector>
 
 #include "atom.hpp"
@@ -40,33 +40,18 @@ namespace
         double weightInGPerMol;
     };
 
-    std::vector<std::shared_ptr<molsys::Atom>> makeAtoms(
-        const std::vector<AtomSpec> &specs
-    )
+    std::vector<molsys::Atom> makeAtoms(const std::vector<AtomSpec> &specs)
     {
-        std::vector<std::shared_ptr<molsys::Atom>> atoms;
+        std::vector<molsys::Atom> atoms;
         atoms.reserve(specs.size());
         for (const auto &spec : specs)
         {
-            auto atom = std::make_shared<molsys::Atom>();
-            atom->set_position(linalg::Vec3D{spec.x, 0.0, 0.0} * angstrom);
-            atom->set_mass(spec.weightInGPerMol * g_per_mol);
+            molsys::Atom atom;
+            atom.set_position(linalg::Vec3D{spec.x, 0.0, 0.0} * angstrom);
+            atom.set_mass(spec.weightInGPerMol * g_per_mol);
             atoms.push_back(atom);
         }
         return atoms;
-    }
-
-    std::vector<molsys::Atom *> rawPointers(
-        const std::vector<std::shared_ptr<molsys::Atom>> &atoms
-    )
-    {
-        std::vector<molsys::Atom *> pointers;
-        pointers.reserve(atoms.size());
-        for (const auto &atom : atoms)
-        {
-            pointers.push_back(atom.get());
-        }
-        return pointers;
     }
 
     molsys::OrthorhombicBox makeBox()
@@ -164,7 +149,7 @@ TEST(TestMolsysUtils, centerOfMassWithReferenceUsesTheMinimumImage)
     const auto center = molsys::calcCenter<CenterType::CenterOfMass>(
         atoms,
         box,
-        atoms[0]->get_position()
+        atoms[0].get_position()
     );
 
     // the second atom is one angstrom behind the first one across the
@@ -182,12 +167,12 @@ TEST(TestMolsysUtils, centerOfMassInsideTheBoxDoesNotDependOnTheReference)
     const auto first = molsys::calcCenter<CenterType::CenterOfMass>(
         atoms,
         box,
-        atoms[0]->get_position()
+        atoms[0].get_position()
     );
     const auto second = molsys::calcCenter<CenterType::CenterOfMass>(
         atoms,
         box,
-        atoms[1]->get_position()
+        atoms[1].get_position()
     );
     const auto plain = molsys::calcCenter<CenterType::CenterOfMass>(atoms, box);
 
@@ -196,25 +181,25 @@ TEST(TestMolsysUtils, centerOfMassInsideTheBoxDoesNotDependOnTheReference)
     expectPosition(plain, 3.5, 0.0, 0.0);
 }
 
-TEST(TestMolsysUtils, centerOfMassOfRawAndSharedPointersAgree)
+TEST(TestMolsysUtils, centerOfMassOfVectorAndSpanAgree)
 {
     const auto atoms = makeAtoms(
         {{.x = 9.5, .weightInGPerMol = 1.0},
          {.x = 0.5, .weightInGPerMol = 3.0},
          {.x = 9.0, .weightInGPerMol = 2.0}}
     );
-    const auto pointers = rawPointers(atoms);
+    const auto pointers = std::span<const molsys::Atom>(atoms);
     const auto box      = makeBox();
-    const auto ref      = atoms[0]->get_position();
+    const auto ref      = atoms[0].get_position();
 
-    const auto fromShared =
+    const auto fromVector =
         molsys::calcCenter<CenterType::CenterOfMass>(atoms, box, ref);
-    const auto fromRaw =
+    const auto fromSpan =
         molsys::calcCenter<CenterType::CenterOfMass>(pointers, box, ref);
 
     expectPosition(
-        fromRaw,
-        fromShared[0].numerical_value_in(angstrom),
+        fromSpan,
+        fromVector[0].numerical_value_in(angstrom),
         0.0,
         0.0
     );
@@ -226,13 +211,13 @@ TEST(TestMolsysUtils, geometricalCenterIgnoresTheMasses)
         {{.x = 9.0, .weightInGPerMol = 1.0},
          {.x = 0.5, .weightInGPerMol = 100.0}}
     );
-    const auto pointers = rawPointers(atoms);
+    const auto pointers = std::span<const molsys::Atom>(atoms);
     const auto box      = makeBox();
 
     const auto center = molsys::calcCenter<CenterType::GeometricalCenter>(
         pointers,
         box,
-        atoms[0]->get_position()
+        atoms[0].get_position()
     );
 
     // displacements 0 and 1.5 from the first atom: 9 + 0.75 = 9.75 -> -0.25
@@ -244,13 +229,13 @@ TEST(TestMolsysUtils, fullBlownCenterOfMassHasDisplacementsAndMassFractions)
     const auto atoms = makeAtoms(
         {{.x = 9.5, .weightInGPerMol = 1.0}, {.x = 0.5, .weightInGPerMol = 3.0}}
     );
-    const auto pointers = rawPointers(atoms);
+    const auto pointers = std::span<const molsys::Atom>(atoms);
     const auto box      = makeBox();
 
     const auto result = molsys::calcCenterFullBlown<CenterType::CenterOfMass>(
         pointers,
         box,
-        atoms[0]->get_position()
+        atoms[0].get_position()
     );
 
     expectPosition(result.center, 0.25, 0.0, 0.0);
@@ -279,14 +264,14 @@ TEST(TestMolsysUtils, fullBlownGeometricalCenterHasEqualWeights)
          {.x = 2.0, .weightInGPerMol = 5.0},
          {.x = 6.0, .weightInGPerMol = 2.0}}
     );
-    const auto pointers = rawPointers(atoms);
+    const auto pointers = std::span<const molsys::Atom>(atoms);
     const auto box      = makeBox();
 
     const auto result =
         molsys::calcCenterFullBlown<CenterType::GeometricalCenter>(
             pointers,
             box,
-            atoms[0]->get_position()
+            atoms[0].get_position()
         );
 
     expectPosition(result.center, 3.0, 0.0, 0.0);

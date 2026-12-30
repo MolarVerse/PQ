@@ -78,7 +78,11 @@ namespace input
             }
             else
             {
-                addFileKeywordImpl<mstd::File>(metaData, setValue, registry);
+                addFileKeywordImpl<mstd::RegularFile>(
+                    metaData,
+                    setValue,
+                    registry
+                );
             }
         }
     }   // namespace

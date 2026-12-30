@@ -64,7 +64,7 @@ namespace cv
         );
 
         [[nodiscard]]
-        EnergyPerMol evaluate(
+        std::pair<EnergyPerMol, VirialPerMol> evaluate(
             const molsys::SimulationBox& simulationBox
         ) override;
 
@@ -72,7 +72,7 @@ namespace cv
         CVLabel getCVLabel() const override;
 
         [[nodiscard]]
-        std::string describe() const override;
+        std::string getDescription() const override;
     };
 }   // namespace cv
 

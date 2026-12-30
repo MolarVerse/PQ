@@ -27,7 +27,7 @@
 #include <vector>
 
 #include "intraNonBondedContainer.hpp"
-#include "molecule.hpp"
+#include "molView.hpp"
 
 namespace molsys
 {
@@ -58,12 +58,12 @@ namespace intraNonBonded
     class IntraNonBondedMap
     {
        private:
-        molsys::Molecule        *_molecule;
+        molsys::MolView          _molecule;
         IntraNonBondedContainer *_intraNonBondedContainer;
 
        public:
         explicit IntraNonBondedMap(
-            molsys::Molecule        *molecule,
+            molsys::MolView          molecule,
             IntraNonBondedContainer *intraNonBondedType
         );
 
@@ -73,7 +73,7 @@ namespace intraNonBonded
             const molsys::SimulationBox &simulationBox,
             physicalData::PhysicalData  &physicalData,
             const PotentialSettings     &potentialSettings
-        ) const;
+        );
 
         [[nodiscard]]
         std::pair<EnergyPerMol, EnergyPerMol> calculateSingleInteraction(
@@ -83,16 +83,13 @@ namespace intraNonBonded
             const pot::CoulombPotential *coulPot,
             pot::NonCoulombPotential    *nonCoulPot,
             const PotentialSettings     &potentialSettings
-        ) const;
+        );
 
-        /***************************
-         * standard getter methods *
-         ***************************/
+        [[nodiscard]]
+        const std::vector<IntraNonBondedPartners> &getPartners() const;
 
-        [[nodiscard]] IntraNonBondedContainer *getIntraNonBondedType() const;
-        [[nodiscard]] molsys::Molecule        *getMolecule() const;
-        [[nodiscard]] const std::vector<IntraNonBondedPartners> &getPartners(
-        ) const;
+        GETTER(_molecule);
+        GETTER(_intraNonBondedContainer);
     };
 
 }   // namespace intraNonBonded

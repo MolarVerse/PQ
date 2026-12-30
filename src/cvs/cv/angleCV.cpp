@@ -33,12 +33,14 @@ namespace cv
 {
 
     /**
-     * @brief calculate the bond angle at the vertex atom (atoms[0])
+     * @brief Compute the cached value for this angle collective variable
      *
-     * @param simulationBox
-     * @return double angle in radians
+     * @param simulationBox The simulation box containing the atoms
+     * @return Angle The computed bond angle at the vertex atom (atoms[0])
      */
-    Angle AngleCV::calculate(const molsys::SimulationBox &simulationBox) const
+    Angle AngleCV::_computeCache(
+        const molsys::SimulationBox &simulationBox
+    ) const
     {
         auto dPosition12 =
             get_atoms()[0]->get_position() - get_atoms()[1]->get_position();
@@ -49,6 +51,17 @@ namespace cv
         simulationBox.applyPBC(dPosition13);
 
         return angle(dPosition12, dPosition13);
+    }
+
+    /**
+     * @brief calculate the bond angle at the vertex atom (atoms[0])
+     *
+     * @param simulationBox
+     * @return double angle in radians
+     */
+    Angle AngleCV::calculate(const molsys::SimulationBox &simulationBox) const
+    {
+        return _getCache(simulationBox);
     }
 
     /**
@@ -65,7 +78,7 @@ namespace cv
      * @param simulationBox
      * @param dEdCV
      */
-    void AngleCV::applyBiasForce(
+    void AngleCV::_addForces(
         const molsys::SimulationBox &simulationBox,
         const AngleForce            &dEdCV
     ) const

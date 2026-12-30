@@ -35,7 +35,7 @@
 #include "cvs/bias/biasFactory.hpp"
 #include "cvs/bias/biasManager.hpp"
 #include "cvs/bias/biasSpec.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvSpec.hpp"
 #include "enums/cv.hpp"
 #include "simulationBox.hpp"
 #include "strongTypes.hpp"
@@ -44,9 +44,10 @@
 
 namespace benchSetup
 {
-    inline cv::BiasManager makeBiasManager(
-        const molsys::SimulationBox &simulationBox,
-        std::size_t                  nMolecules
+    inline void makeBiasManager(
+        std::unique_ptr<cv::BiasManager> &biasManager,
+        molsys::SimulationBox            &simulationBox,
+        std::size_t                       nMolecules
     )
     {
         std::vector<cv::CVSpec>   cvSpecs;
@@ -63,19 +64,20 @@ namespace benchSetup
             const CVLabel angle{std::format("angle_{}", mol)};
 
             cvSpecs.push_back(
-                {.label       = distance,
-                 .type        = CVType::Distance,
-                 .atomIndices = {atom1, atom4}}
+                {.label        = distance,
+                 .type         = CVType::Distance,
+                 .dependencies = cv::AtomicCVDependency{{atom1, atom4}}}
             );
             cvSpecs.push_back(
-                {.label       = angle,
-                 .type        = CVType::Angle,
-                 .atomIndices = {atom2, atom1, atom3}}
+                {.label        = angle,
+                 .type         = CVType::Angle,
+                 .dependencies = cv::AtomicCVDependency{{atom2, atom1, atom3}}}
             );
             cvSpecs.push_back(
-                {.label       = CVLabel{std::format("dihedral_{}", mol)},
-                 .type        = CVType::Dihedral,
-                 .atomIndices = {atom1, atom2, atom3, atom4}}
+                {.label = CVLabel{std::format("dihedral_{}", mol)},
+                 .type  = CVType::Dihedral,
+                 .dependencies =
+                     cv::AtomicCVDependency{{atom1, atom2, atom3, atom4}}}
             );
 
             for (const auto target : {2.0, 3.5})
@@ -97,18 +99,19 @@ namespace benchSetup
             );
         }
 
-        cv::BiasManager biasManager{
-            cv::makeCVs(cvSpecs, simulationBox),
+        biasManager = std::make_unique<cv::BiasManager>(
+            cv::BiasFactory::makeCVs(cvSpecs, simulationBox),
             cvSpecs
-        };
+        );
         for (const auto &biasSpec : biasSpecs)
         {
-            biasManager.addBiasEntry(
-                cv::makeBias(biasSpec, biasManager.get_cvRegistry())
+            biasManager->addBiasEntry(
+                cv::BiasFactory::makeBias(
+                    biasSpec,
+                    biasManager->get_cvRegistry()
+                )
             );
         }
-
-        return biasManager;
     }
 }   // namespace benchSetup
 

@@ -26,7 +26,6 @@
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
-#include <memory>
 #include <string>
 #include <vector>
 
@@ -84,20 +83,20 @@ namespace
             false
         );
 
-        molsys::Molecule molecule{MolType{1}};
+        molsys::Molecule          molecule{MolType{1}};
+        std::vector<molsys::Atom> atoms;
         for (std::size_t index = 0; index < nAtoms; ++index)
         {
-            const auto &data = ATOMS[index];
-            auto        atom = std::make_shared<molsys::Atom>();
-            atom->set_name(data.name);
-            atom->set_position(data.position);
-            atom->set_velocity(data.velocity);
-            atom->set_force(data.force);
-            atom->set_partialCharge(data.charge);
-            molecule.add_atoms(atom);
-            simulationBox.add_atoms(atom);
+            const auto  &data = ATOMS[index];
+            molsys::Atom atom;
+            atom.set_name(data.name);
+            atom.set_position(data.position);
+            atom.set_velocity(data.velocity);
+            atom.set_force(data.force);
+            atom.set_partialCharge(data.charge);
+            atoms.push_back(atom);
         }
-        simulationBox.add_molecules(molecule);
+        simulationBox.addMolecule({.molecule = molecule, .atoms = atoms});
 
         auto frame            = out::Frame{simulationBox};
         frame.potentialEnergy = -1.5 * kcal_per_mol;

@@ -20,42 +20,27 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "cvs/cv/cachedCollectiveVariable.hpp"
+#ifndef CVS__CV_INFO__CV_RESTRICTIONS_HPP
+#define CVS__CV_INFO__CV_RESTRICTIONS_HPP
 
-#include "cvs/cv/cvCacheTypes.hpp"
+#include "enums/cv.hpp"
 
 namespace cv
 {
     /**
-     * @brief Clear the cached value for this collective variable
-     *
-     * @tparam Q
-     * @tparam Cache
+     * @brief Structure representing the allowed number of atoms for a given CV
+     * type
      */
-    template <typename Q, typename Cache>
-    void CachedCollectiveVariable<Q, Cache>::clearCache()
+    struct CVAtomsRestrictions
     {
-        _cache.reset();
-    }
+        size_t   nAtoms                 = 0;
+        Equality nAtomsCondition        = Equality::EQ;
+        bool     duplicatedAtomsAllowed = false;
+    };
 
-    /**
-     * @brief Get the cached value for this collective variable, computing it if
-     * necessary
-     *
-     * @tparam Q
-     * @tparam Cache
-     * @return const Cache&
-     */
-    template <typename Q, typename Cache>
-    const Cache& CachedCollectiveVariable<Q, Cache>::_getCache(
-        const molsys::SimulationBox& simulationBox
-    ) const
-    {
-        if (!_cache.has_value())
-            _cache = _computeCache(simulationBox);
+    [[nodiscard]]
+    CVAtomsRestrictions getCVAtomsRestrictions(CVType type);
 
-        return *_cache;
-    }
-
-    template class CachedCollectiveVariable<Pos, GyrationRadiusResult>;
 }   // namespace cv
+
+#endif   // CVS__CV_INFO__CV_RESTRICTIONS_HPP

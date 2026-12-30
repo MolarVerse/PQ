@@ -247,9 +247,9 @@ namespace engine
             get_simulationBox().get_atoms(),
             [](auto &atom)
             {
-                atom->set_position(Pos3D::zero());
-                atom->set_velocity(Vel3D::zero());
-                atom->set_force(Force3D::zero());
+                atom.set_position(Pos3D::zero());
+                atom.set_velocity(Vel3D::zero());
+                atom.set_force(Force3D::zero());
             }
         );
 
@@ -280,9 +280,9 @@ namespace engine
 
         for (auto &atom : get_simulationBox().get_atoms())
         {
-            auto position = atom->get_position();
+            auto position = atom.get_position();
             get_simulationBox().applyPBC(position);
-            atom->set_position(position);
+            atom.set_position(position);
         }
     }
 

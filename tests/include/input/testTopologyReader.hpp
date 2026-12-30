@@ -50,24 +50,24 @@ class TestTopologyReader : public ::testing::Test
 
 inline void TestTopologyReader::SetUp()
 {
-    molsys::Molecule molecule1;
-    molsys::Molecule molecule2;
+    molsys::Molecule molecule1{MolType{0}};
+    molsys::Molecule molecule2{MolType{0}};
 
     molsys::Atom atom1_1;
     molsys::Atom atom2_1;
     molsys::Atom atom2_2;
-
-    molecule1.add_atoms(std::make_shared<molsys::Atom>(atom1_1));
-    molecule2.add_atoms(std::make_shared<molsys::Atom>(atom2_1));
-    molecule2.add_atoms(std::make_shared<molsys::Atom>(atom2_2));
 
     // NOTE: use dummy engine for testing
     //       this is implemented by base class Engine
     //       and works therefore for all derived classes
     _engine = std::make_unique<engine::MMMDEngine>(_settings);
 
-    _engine->get_simulationBox().add_molecules(molecule1);
-    _engine->get_simulationBox().add_molecules(molecule2);
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule1, .atoms = {atom1_1}}
+    );
+    _engine->get_simulationBox().addMolecule(
+        {.molecule = molecule2, .atoms = {atom2_1, atom2_2}}
+    );
 
     _settings.fileSettings.set_topologyFileByUser(
         "data/topologyReader/topology.top"

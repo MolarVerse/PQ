@@ -23,7 +23,6 @@
 #include <gtest/gtest.h>
 
 #include <cmath>
-#include <memory>
 #include <string>
 #include <vector>
 
@@ -92,7 +91,7 @@ TEST(TestMShake, applyMShakeThreeAtomMolecule)
     };
     simBox.setBox(orthoBox, false);
 
-    auto molecule = molsys::Molecule();
+    molsys::Molecule molecule{MolType{0}};
     molecule.set_moltype(MolType{1});
 
     const auto refPos0 = linalg::Vec3D(0.0, 0.0, 0.0) * angstrom;
@@ -100,35 +99,31 @@ TEST(TestMShake, applyMShakeThreeAtomMolecule)
     const auto refPos2 =
         linalg::Vec3D(0.5, std::numbers::sqrt3 / 2.0, 0.0) * angstrom;
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
-    auto atom3 = std::make_shared<molsys::Atom>();
+    molsys::Atom atom1;
+    molsys::Atom atom2;
+    molsys::Atom atom3;
 
-    atom1->set_mass(1.0 * g_per_mol);
-    atom2->set_mass(1.0 * g_per_mol);
-    atom3->set_mass(1.0 * g_per_mol);
+    atom1.set_mass(1.0 * g_per_mol);
+    atom2.set_mass(1.0 * g_per_mol);
+    atom3.set_mass(1.0 * g_per_mol);
 
     // Stretch bond 0-1 by a small amount; M-SHAKE must pull atom 1
     // back along the bond to restore the rigid triangle. The
     // perturbation is intentionally small so the algorithm converges
     // well within the iteration bound.
-    atom1->set_position(refPos0);
-    atom2->set_position(linalg::Vec3D{1.0001, 0.0, 0.0} * angstrom);
-    atom3->set_position(refPos2);
+    atom1.set_position(refPos0);
+    atom2.set_position(linalg::Vec3D{1.0001, 0.0, 0.0} * angstrom);
+    atom3.set_position(refPos2);
 
-    atom1->set_positionOld(refPos0);
-    atom2->set_positionOld(refPos1);
-    atom3->set_positionOld(refPos2);
+    atom1.set_positionOld(refPos0);
+    atom2.set_positionOld(refPos1);
+    atom3.set_positionOld(refPos2);
 
-    atom1->set_velocity(Vel::zero());
-    atom2->set_velocity(Vel::zero());
-    atom3->set_velocity(Vel::zero());
+    atom1.set_velocity(Vel::zero());
+    atom2.set_velocity(Vel::zero());
+    atom3.set_velocity(Vel::zero());
 
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-    molecule.add_atoms(atom3);
-
-    simBox.add_molecules(molecule);
+    simBox.addMolecule({.molecule = molecule, .atoms = {atom1, atom2, atom3}});
 
     const auto maxIter   = 100;
     const auto tolerance = 1.0e-5;
@@ -137,9 +132,10 @@ TEST(TestMShake, applyMShakeThreeAtomMolecule)
 
     // After convergence the perturbed bond 0-1 must be back to the
     // reference length 1.0 within the requested tolerance.
-    const auto pos0 = molecule.getAtomPosition(MolecularAtomIndex{0})
+    const auto molView = simBox.getMolView(MoleculeIndex{0});
+    const auto pos0    = molView.getAtomPosition(MolecularAtomIndex{0})
                           .numerical_value_in(angstrom);
-    const auto pos1 = molecule.getAtomPosition(MolecularAtomIndex{1})
+    const auto pos1 = molView.getAtomPosition(MolecularAtomIndex{1})
                           .numerical_value_in(angstrom);
     const auto bond01 = norm(pos1 - pos0);
     EXPECT_NEAR(bond01, 1.0, 1.0e-5);
@@ -186,7 +182,7 @@ TEST(TestMShake, applyMRattleRemovesBondVelocities)
     };
     simBox.setBox(orthoBox, false);
 
-    auto molecule = molsys::Molecule();
+    molsys::Molecule molecule{MolType{0}};
     molecule.set_moltype(MolType{1});
 
     // same geometry as the reference, rotated and shifted
@@ -201,24 +197,24 @@ TEST(TestMShake, applyMRattleRemovesBondVelocities)
         linalg::Vec3D{0.9, -1.4, -2.3} * angstrom / s,
     };
 
-    auto atoms = std::vector<std::shared_ptr<molsys::Atom>>();
+    auto molAtoms = std::vector<molsys::Atom>();
     for (size_t i = 0; i < 3; ++i)
     {
-        auto atom = std::make_shared<molsys::Atom>();
-        atom->set_name(names[i]);
-        atom->initMass();
-        atom->set_position(pos[i]);
-        atom->set_velocity(vel[i]);
-        molecule.add_atoms(atom);
-        atoms.push_back(atom);
+        molsys::Atom atom;
+        atom.set_name(names[i]);
+        atom.initMass();
+        atom.set_position(pos[i]);
+        atom.set_velocity(vel[i]);
+        molAtoms.push_back(atom);
     }
 
-    simBox.add_molecules(molecule);
+    simBox.addMolecule({.molecule = molecule, .atoms = molAtoms});
+    const auto atoms = simBox.getMolView(MoleculeIndex{0}).get_atoms();
 
     Momentum3D momentumBefore = Momentum::zero();
     for (const auto &atom : atoms)
     {
-        momentumBefore += atom->get_mass() * atom->get_velocity();
+        momentumBefore += atom.get_mass() * atom.get_velocity();
     }
 
     mShake.applyMRattle(simBox);
@@ -228,10 +224,9 @@ TEST(TestMShake, applyMRattleRemovesBondVelocities)
         for (size_t j = i + 1; j < 3; ++j)
         {
             const auto bond =
-                (atoms[i]->get_position() - atoms[j]->get_position())
+                (atoms[i].get_position() - atoms[j].get_position())
                     .numerical_value_in(angstrom);
-            const auto dVel =
-                atoms[i]->get_velocity() - atoms[j]->get_velocity();
+            const auto dVel = atoms[i].get_velocity() - atoms[j].get_velocity();
             EXPECT_NEAR(
                 dot(bond, dVel.numerical_value_in(angstrom / s)),
                 0.0,
@@ -243,7 +238,7 @@ TEST(TestMShake, applyMRattleRemovesBondVelocities)
     Momentum3D momentumAfter = Momentum::zero();
     for (const auto &atom : atoms)
     {
-        momentumAfter += atom->get_mass() * atom->get_velocity();
+        momentumAfter += atom.get_mass() * atom.get_velocity();
     }
 
     for (size_t k = 0; k < 3; ++k)
@@ -293,7 +288,7 @@ TEST(TestMShake, applyMShakeThrowsWhenIterationLimitTooSmall)
     };
     simBox.setBox(orthoBox, false);
 
-    auto molecule = molsys::Molecule();
+    molsys::Molecule molecule{MolType{0}};
     molecule.set_moltype(MolType{1});
 
     const auto refPos0 = linalg::Vec3D(0.0, 0.0, 0.0) * angstrom;
@@ -301,26 +296,23 @@ TEST(TestMShake, applyMShakeThrowsWhenIterationLimitTooSmall)
     const auto refPos2 =
         linalg::Vec3D(0.5, std::numbers::sqrt3 / 2.0, 0.0) * angstrom;
 
-    auto atom1 = std::make_shared<molsys::Atom>();
-    auto atom2 = std::make_shared<molsys::Atom>();
-    auto atom3 = std::make_shared<molsys::Atom>();
-    atom1->set_mass(1.0 * g_per_mol);
-    atom2->set_mass(1.0 * g_per_mol);
-    atom3->set_mass(1.0 * g_per_mol);
+    molsys::Atom atom1;
+    molsys::Atom atom2;
+    molsys::Atom atom3;
+    atom1.set_mass(1.0 * g_per_mol);
+    atom2.set_mass(1.0 * g_per_mol);
+    atom3.set_mass(1.0 * g_per_mol);
     // Large perturbation so the solver cannot converge in 1 iteration.
-    atom1->set_position(refPos0);
-    atom2->set_position(linalg::Vec3D{1.5, 0.0, 0.0} * angstrom);
-    atom3->set_position(refPos2);
-    atom1->set_positionOld(refPos0);
-    atom2->set_positionOld(refPos1);
-    atom3->set_positionOld(refPos2);
-    atom1->set_velocity(Vel::zero());
-    atom2->set_velocity(Vel::zero());
-    atom3->set_velocity(Vel::zero());
-    molecule.add_atoms(atom1);
-    molecule.add_atoms(atom2);
-    molecule.add_atoms(atom3);
-    simBox.add_molecules(molecule);
+    atom1.set_position(refPos0);
+    atom2.set_position(linalg::Vec3D{1.5, 0.0, 0.0} * angstrom);
+    atom3.set_position(refPos2);
+    atom1.set_positionOld(refPos0);
+    atom2.set_positionOld(refPos1);
+    atom3.set_positionOld(refPos2);
+    atom1.set_velocity(Vel::zero());
+    atom2.set_velocity(Vel::zero());
+    atom3.set_velocity(Vel::zero());
+    simBox.addMolecule({.molecule = molecule, .atoms = {atom1, atom2, atom3}});
 
     const auto maxIter   = 1;
     const auto tolerance = -1.0;
@@ -366,9 +358,9 @@ TEST(TestMShake, countsMShakeMoleculesSeparatelyFromBonds)
 
     for (const auto type : {MolType{1}, MolType{1}, MolType{2}})
     {
-        auto molecule = molsys::Molecule();
+        molsys::Molecule molecule{MolType{0}};
         molecule.set_moltype(type);
-        simBox.add_molecules(molecule);
+        simBox.addMolecule({.molecule = molecule, .atoms = {}});
     }
 
     EXPECT_EQ(mShake.calcNumberOfMShakeMolecules(simBox), 2);

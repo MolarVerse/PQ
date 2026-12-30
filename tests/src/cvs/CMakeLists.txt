@@ -1,12 +1,12 @@
 set(source_files
     testDistanceCV.cpp
+    testDifferenceCV.cpp
     testAngleCV.cpp
     testDihedralCV.cpp
     testHarmonicBias.cpp
     testBiasFactory.cpp
     testBiasManager.cpp
     testCVSpec.cpp
-    testCVRestrictions.cpp
     testCVForces.cpp
     testGyrationRadiusCV.cpp
     testCVCache.cpp

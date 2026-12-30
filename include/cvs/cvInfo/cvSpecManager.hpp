@@ -20,33 +20,18 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__CV__CV_SPEC_HPP
-#define CVS__CV__CV_SPEC_HPP
+#ifndef CVS__CV_INFO__CV_SPEC_MANAGER_HPP
+#define CVS__CV_INFO__CV_SPEC_MANAGER_HPP
 
-#include <mstd/utils/members.hpp>
+#include <mstd/utils.hpp>
 #include <optional>
 #include <vector>
 
-#include "cvSettings.hpp"
-#include "enums/cv.hpp"
+#include "cvSpec.hpp"
 #include "strongTypes.hpp"
 
 namespace cv
 {
-    /**
-     * @brief Specification for a collective variable (CV)
-     *
-     * This structure defines the properties of a CV, including its label,
-     * type, and the atoms associated with it.
-     */
-    struct CVSpec
-    {
-        CVLabel                      label;
-        CVType                       type;
-        std::vector<GlobalAtomIndex> atomIndices;
-        CVSettings                   settings = std::monostate{};
-    };
-
     /**
      * @brief Manager for CV specifications
      *
@@ -63,12 +48,17 @@ namespace cv
        public:
         void addCVSpec(const CVSpec &spec);
 
+        void appendCVSpec(CVSpec spec);
+
         [[nodiscard]]
         std::optional<CVSpec> getCVSpec(const CVLabel &label) const;
+
+        [[nodiscard]]
+        bool contains(const CVLabel &label) const;
 
         CONST_GETTER(_specs);
     };
 
 }   // namespace cv
 
-#endif   // CVS__CV__CV_SPEC_HPP
+#endif   // CVS__CV_INFO__CV_SPEC_MANAGER_HPP

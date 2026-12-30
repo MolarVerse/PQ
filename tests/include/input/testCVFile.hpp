@@ -30,7 +30,7 @@
 #include <string>
 
 #include "cvs/bias/biasSpec.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvSpecManager.hpp"
 #include "input/cvFileReader/cvFileReader.hpp"
 
 /**
@@ -76,8 +76,8 @@ inline void TestCVFile::_read(const std::string &content)
 {
     _write(content);
 
-    input::cv::CVFileReader reader(_fileName, _cvSpecManager);
-    reader.read(_biasSpecManager);
+    input::cv::CVFileReader reader(_fileName);
+    reader.read(_cvSpecManager, _biasSpecManager);
 }
 
 inline void TestCVFile::_readFresh(const std::string &content)

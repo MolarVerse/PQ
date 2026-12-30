@@ -20,28 +20,16 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#ifndef CVS__CV__CV_CACHE_TYPES_HPP
-#define CVS__CV__CV_CACHE_TYPES_HPP
+#ifndef INPUT__CV_FILE_READER__CV_SECTION_KEY_HPP
+#define INPUT__CV_FILE_READER__CV_SECTION_KEY_HPP
 
-#include <vector>
+#include <cstdint>
+#include <mstd/enum.hpp>
 
-#include "units/quantity.hpp"
-#include "units/unit_types.hpp"
+#define CV_SECTION_KEYS(X) X(Atoms) X(MassWeighted) X(CVS)
 
-namespace cv
-{
-    /**
-     * @struct GyrationRadiusResult
-     *
-     * @brief Holds the result of the radius of gyration calculation, including
-     * the center result and the calculated radius.
-     */
-    struct GyrationRadiusResult
-    {
-        std::vector<Pos3D>    displacements;
-        std::vector<Quantity> weights;
-        Distance              radius;
-    };
-}   // namespace cv
+MSTD_ENUM(CVSectionKey, std::uint8_t, CV_SECTION_KEYS);
 
-#endif   // CVS__CV__CV_CACHE_TYPES_HPP
+#undef CV_SECTION_KEYS
+
+#endif   // INPUT__CV_FILE_READER__CV_SECTION_KEY_HPP

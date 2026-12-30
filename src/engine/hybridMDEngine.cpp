@@ -44,29 +44,25 @@ namespace engine
     {
         for (auto& atom : get_simulationBox().get_atoms())
         {
-            const auto innerForce = atom->get_forceInner();
-            const auto outerForce = atom->get_forceOuter();
-            atom->set_force(innerForce + outerForce);
+            const auto innerForce = atom.get_forceInner();
+            const auto outerForce = atom.get_forceOuter();
+            atom.set_force(innerForce + outerForce);
         }
     }
 
     /**
      * @brief Accumulate current forces to inner force storage and reset forces
      *
-     * @param atoms Vector of atoms whose forces should be accumulated
-     *
      * @details This function copies the current force on each atom to the inner
      * force accumulator using addForceInner(), then resets all forces in the
      * simulation box to zero.
      */
-    void HybridMDEngine::_addCurrentForcesToInnerAndReset(
-        std::vector<std::shared_ptr<molsys::Atom>>& atoms
-    )
+    void HybridMDEngine::_addCurrentForcesToInnerAndReset()
     {
-        for (auto& atom : atoms)
+        for (auto& atom : get_simulationBox().get_atoms())
         {
-            const auto force = atom->get_force();
-            atom->add_forceInner(force);
+            const auto force = atom.get_force();
+            atom.add_forceInner(force);
         }
 
         get_simulationBox().resetForces();
@@ -75,7 +71,6 @@ namespace engine
     /**
      * @brief Accumulate scaled forces to inner force storage and reset forces
      *
-     * @param atoms Vector of atoms whose forces should be accumulated
      * @param globalSmF Global smoothing factor to scale forces before
      * accumulation
      *
@@ -87,14 +82,13 @@ namespace engine
      * global smoothing factor.
      */
     void HybridMDEngine::_addScaledCurrentForcesToInnerAndReset(
-        std::vector<std::shared_ptr<molsys::Atom>>& atoms,
-        double                                      globalSmF
+        double globalSmF
     )
     {
-        for (auto& atom : atoms)
+        for (auto& atom : get_simulationBox().get_atoms())
         {
-            const auto force = atom->get_force();
-            atom->add_forceInner(force * globalSmF);
+            const auto force = atom.get_force();
+            atom.add_forceInner(force * globalSmF);
         }
 
         get_simulationBox().resetForces();
@@ -103,20 +97,16 @@ namespace engine
     /**
      * @brief Accumulate current forces to outer force storage and reset forces
      *
-     * @param atoms Vector of atoms whose forces should be accumulated
-     *
      * @details This function copies the current force on each atom to the outer
      * force accumulator using addForceOuter(), then resets all forces in the
      * simulation box to zero.
      */
-    void HybridMDEngine::_addCurrentForcesToOuterAndReset(
-        std::vector<std::shared_ptr<molsys::Atom>>& atoms
-    )
+    void HybridMDEngine::_addCurrentForcesToOuterAndReset()
     {
-        for (auto& atom : atoms)
+        for (auto& atom : get_simulationBox().get_atoms())
         {
-            const auto force = atom->get_force();
-            atom->add_forceOuter(force);
+            const auto force = atom.get_force();
+            atom.add_forceOuter(force);
         }
 
         get_simulationBox().resetForces();
@@ -125,7 +115,6 @@ namespace engine
     /**
      * @brief Accumulate scaled forces to outer force storage and reset forces
      *
-     * @param atoms Vector of atoms whose forces should be accumulated
      * @param globalSmF Global smoothing factor to scale forces before
      * accumulation
      *
@@ -137,14 +126,13 @@ namespace engine
      * global smoothing factor.
      */
     void HybridMDEngine::_addScaledCurrentForcesToOuterAndReset(
-        std::vector<std::shared_ptr<molsys::Atom>>& atoms,
-        double                                      globalSmF
+        double globalSmF
     )
     {
-        for (auto& atom : atoms)
+        for (auto& atom : get_simulationBox().get_atoms())
         {
-            const auto force = atom->get_force();
-            atom->add_forceOuter(force * globalSmF);
+            const auto force = atom.get_force();
+            atom.add_forceOuter(force * globalSmF);
         }
 
         get_simulationBox().resetForces();
@@ -163,12 +151,13 @@ namespace engine
      */
     void HybridMDEngine::_scaleSmoothingMoleculeForcesInner()
     {
-        for (auto& mol : get_simulationBox().getMoleculesInsideZone(
+        for (auto mol : get_simulationBox().getMolViewsInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {
-            const auto smF = mol.getSmoothingFactor().numerical_value_in(one);
-            for (auto& atom : mol.get_atoms()) atom->scaleForce(smF);
+            const auto smF =
+                mol.get_molInfo()->getSmoothingFactor().numerical_value_in(one);
+            for (auto& atom : mol.get_atoms()) atom.scaleForce(smF);
         }
     }
 
@@ -185,12 +174,13 @@ namespace engine
      */
     void HybridMDEngine::_scaleSmoothingMoleculeForcesOuter()
     {
-        for (auto& mol : get_simulationBox().getMoleculesInsideZone(
+        for (auto mol : get_simulationBox().getMolViewsInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {
-            const auto smF = mol.getSmoothingFactor().numerical_value_in(one);
-            for (auto& atom : mol.get_atoms()) atom->scaleForce(1 - smF);
+            const auto smF = mol.get_molInfo()->getSmoothingFactor();
+            for (auto& atom : mol.get_atoms())
+                atom.scaleForce(1 - smF.numerical_value_in(one));
         }
     }
 
@@ -273,14 +263,16 @@ namespace engine
         Quantity globalSmoothingFactor = 1;
 
         size_t index = 0;
-        for (const auto& mol : get_simulationBox().getMoleculesInsideZone(
+        for (const auto& mol : get_simulationBox().getMolViewsInsideZone(
                  molsys::HybridZone::SMOOTHING
              ))
         {
             if (inactiveForInnerCalcMolecules.contains(index))
-                globalSmoothingFactor *= 1 - mol.getSmoothingFactor();
+                globalSmoothingFactor *=
+                    1 - mol.get_molInfo()->getSmoothingFactor();
             else
-                globalSmoothingFactor *= mol.getSmoothingFactor();
+                globalSmoothingFactor *=
+                    mol.get_molInfo()->getSmoothingFactor();
 
             ++index;
         }

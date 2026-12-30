@@ -173,8 +173,8 @@ namespace setup
     {
         std::unordered_set<const molsys::Molecule *> waterMolecules;
         for (const auto &waterMol :
-             _engine.get_simulationBox().getWaterTypeMolecules())
-            waterMolecules.insert(&waterMol);
+             _engine.get_simulationBox().getWaterTypeMolViews())
+            waterMolecules.insert(waterMol.get_molInfo());
 
         size_t bondIndex = 1;
 
@@ -183,8 +183,8 @@ namespace setup
 
         for (const auto &bond : _engine.getForceField()->getBonds())
         {
-            const auto *mol1 = bond.get_molecules()[0];
-            const auto *mol2 = bond.get_molecules()[1];
+            const auto *mol1 = bond.get_molecules()[0].get_molInfo();
+            const auto *mol2 = bond.get_molecules()[1].get_molInfo();
 
             const bool involvesWater =
                 (mol1 != nullptr && waterMolecules.contains(mol1)) ||
@@ -216,9 +216,9 @@ namespace setup
         for (const auto &angle : _engine.getForceField()->getAngles())
         {
             const auto  molecules = angle.get_molecules();
-            const auto *mol1      = molecules[0];
-            const auto *mol2      = molecules[1];
-            const auto *mol3      = molecules[2];
+            const auto *mol1      = molecules[0].get_molInfo();
+            const auto *mol2      = molecules[1].get_molInfo();
+            const auto *mol3      = molecules[2].get_molInfo();
 
             const bool involvesWater =
                 (mol1 != nullptr && waterMolecules.contains(mol1)) ||
@@ -270,10 +270,10 @@ namespace setup
             waterModelSettings.get_waterInterModel()
         );
         const auto checkCharge = [&modelName](
-                                     const molsys::Molecule &water,
-                                     MolecularAtomIndex      atomIndex,
-                                     const Charge           &expected,
-                                     const std::string      &atomName
+                                     const molsys::MolView &water,
+                                     MolecularAtomIndex     atomIndex,
+                                     const Charge          &expected,
+                                     const std::string     &atomName
                                  )
         {
             constexpr auto tol    = 1e-8 * elementary_charge;
@@ -293,20 +293,23 @@ namespace setup
             }
         };
 
-        const auto &waterMolecules =
-            _engine.get_simulationBox().getWaterTypeMolecules();
-
-        for (const auto &water : waterMolecules)
+        for (const auto &waterView :
+             _engine.get_simulationBox().getWaterTypeMolViews())
         {
-            checkCharge(water, MolecularAtomIndex{0}, state.oxygenCharge, "O");
             checkCharge(
-                water,
+                waterView,
+                MolecularAtomIndex{0},
+                state.oxygenCharge,
+                "O"
+            );
+            checkCharge(
+                waterView,
                 MolecularAtomIndex{1},
                 state.hydrogenCharge,
                 "H1"
             );
             checkCharge(
-                water,
+                waterView,
                 MolecularAtomIndex{2},
                 state.hydrogenCharge,
                 "H2"
@@ -335,26 +338,26 @@ namespace setup
 
         auto &constraints = _engine.get_constraints();
 
-        for (auto &waterMol :
-             _engine.get_simulationBox().getWaterTypeMolecules())
+        for (auto waterView :
+             _engine.get_simulationBox().getWaterTypeMolViews())
         {
             auto bondConstraintOH1 = constraints::BondConstraint(
-                &waterMol,
-                &waterMol,
+                waterView,
+                waterView,
                 OIndex,
                 H1Index,
                 dOH
             );
             auto bondConstraintOH2 = constraints::BondConstraint(
-                &waterMol,
-                &waterMol,
+                waterView,
+                waterView,
                 OIndex,
                 H2Index,
                 dOH
             );
             auto bondConstraintHH = constraints::BondConstraint(
-                &waterMol,
-                &waterMol,
+                waterView,
+                waterView,
                 H1Index,
                 H2Index,
                 dHH

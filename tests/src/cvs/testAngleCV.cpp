@@ -23,7 +23,6 @@
 #include <gtest/gtest.h>
 
 #include <array>
-#include <cmath>
 #include <cstddef>
 #include <numbers>
 #include <vector>
@@ -56,6 +55,9 @@ double TestAngleCV::_value(
     const molsys::SimulationBox &simulationBox
 )
 {
+    // the positions may have changed since the last evaluation
+    angleCV.clearCache();
+
     return angleCV.calculate(simulationBox).numerical_value_in(rad);
 }
 
@@ -80,9 +82,9 @@ TEST_F(TestAngleCV, calculate)
     auto *arm3   = _addAtom({0.0, 2.0, 0.0});
 
     cv::AngleCV angleCV(
-        {vertex, arm2, arm3},
         CVLabel("angleCV"),
-        std::monostate{}
+        std::monostate{},
+        {vertex, arm2, arm3}
     );
 
     EXPECT_NEAR(_value(angleCV, _simulationBox), M_PI / 2.0, 1e-12);
@@ -112,14 +114,14 @@ TEST_F(TestAngleCV, calculateDependsOnTheDirectionsOnly)
     auto *arm3   = _addAtom({2.0, 3.0 + 0.1, 4.0});
 
     cv::AngleCV reference(
-        {vertex, arm2, arm3},
         CVLabel("reference"),
-        std::monostate{}
+        std::monostate{},
+        {vertex, arm2, arm3}
     );
     cv::AngleCV swapped(
-        {vertex, arm3, arm2},
         CVLabel("swapped"),
-        std::monostate{}
+        std::monostate{},
+        {vertex, arm3, arm2}
     );
     const auto value = _value(reference, _simulationBox);
 
@@ -142,19 +144,19 @@ TEST_F(TestAngleCV, calculateVertexIsTheFirstAtom)
     auto *atom3 = _addAtom({1.0, 1.0, 0.0});
 
     cv::AngleCV angle1(
-        {atom1, atom2, atom3},
         CVLabel("angle1"),
-        std::monostate{}
+        std::monostate{},
+        {atom1, atom2, atom3}
     );
     cv::AngleCV angle2(
-        {atom2, atom1, atom3},
         CVLabel("angle2"),
-        std::monostate{}
+        std::monostate{},
+        {atom2, atom1, atom3}
     );
     cv::AngleCV angle3(
-        {atom3, atom1, atom2},
         CVLabel("angle3"),
-        std::monostate{}
+        std::monostate{},
+        {atom3, atom1, atom2}
     );
     EXPECT_NEAR(_value(angle1, _simulationBox), M_PI / 4.0, 1e-12);
     EXPECT_NEAR(_value(angle2, _simulationBox), M_PI / 2.0, 1e-12);
@@ -172,9 +174,9 @@ TEST_F(TestAngleCV, calculateUsesTheMinimumImage)
     auto *arm3   = _addAtom({0.5, 9.5, 5.0});   // at (0.5, -0.5, 5)
 
     cv::AngleCV angleCV(
-        {vertex, arm2, arm3},
         CVLabel("angleCV"),
-        std::monostate{}
+        std::monostate{},
+        {vertex, arm2, arm3}
     );
 
     // directions (-1, 0, 0) and (0, -1, 0) from the vertex ... the unwrapped
@@ -199,9 +201,9 @@ TEST_F(TestAngleCV, difference)
     auto *arm3   = _addAtom({0.0, 1.0, 0.0});
 
     cv::AngleCV angleCV(
-        {vertex, arm2, arm3},
         CVLabel("angleCV"),
-        std::monostate{}
+        std::monostate{},
+        {vertex, arm2, arm3}
     );
 
     EXPECT_NEAR(_differenceInRad(angleCV, 1.0, 0.25), 0.75, 1e-12);
@@ -232,9 +234,9 @@ TEST_F(TestAngleCV, atoms)
     auto *arm3   = _addAtom({0.0, 1.0, 0.0});
 
     const cv::AngleCV angleCV(
-        {vertex, arm2, arm3},
         CVLabel("angleCV"),
-        std::monostate{}
+        std::monostate{},
+        {vertex, arm2, arm3}
     );
 
     ASSERT_EQ(angleCV.get_atoms().size(), cv::AngleCV::nAtoms);
@@ -254,9 +256,9 @@ TEST_F(TestAngleCV, describe)
     auto *arm3   = _addAtom("HW2", {0.0, 1.0, 0.0});
 
     const cv::AngleCV angleCV(
-        {vertex, arm2, arm3},
         CVLabel("angleCV"),
-        std::monostate{}
+        std::monostate{},
+        {vertex, arm2, arm3}
     );
 
     EXPECT_EQ(
@@ -276,15 +278,17 @@ TEST_F(TestAngleCV, applyBiasForceOnARightAngle)
     auto *arm3   = _addAtom({0.0, 4.0, 0.0});
 
     const cv::AngleCV angleCV(
-        {vertex, arm2, arm3},
         CVLabel("angleCV"),
-        std::monostate{}
+        std::monostate{},
+        {vertex, arm2, arm3}
     );
 
     // E = 8 * angle, so F = -dE/dx = -8 * dangle/dx: the angle grows if the
     // arm at (2, 0, 0) moves towards -y and the arm at (0, 4, 0) towards -x,
     // so a positive slope of the energy pushes them towards +y and +x
-    angleCV.applyBiasForce(_simulationBox, 8.0 * kcal_per_mol / rad);
+    static_cast<void>(
+        angleCV.applyBiasForce(_simulationBox, 8.0 * kcal_per_mol / rad)
+    );
 
     EXPECT_NEAR(_force(arm2, 0), 0.0, 1e-12);
     EXPECT_NEAR(_force(arm2, 1), 4.0, 1e-12);   // 8 / 2
@@ -307,13 +311,15 @@ TEST_F(TestAngleCV, applyBiasForceIsLinearInTheSlope)
     auto *arm3   = _addAtom({-0.3, 1.1, 0.5});
 
     const cv::AngleCV angleCV(
-        {vertex, arm2, arm3},
         CVLabel("angleCV"),
-        std::monostate{}
+        std::monostate{},
+        {vertex, arm2, arm3}
     );
     const std::vector<molsys::Atom *> atoms{vertex, arm2, arm3};
 
-    angleCV.applyBiasForce(_simulationBox, 2.0 * kcal_per_mol / rad);
+    static_cast<void>(
+        angleCV.applyBiasForce(_simulationBox, 2.0 * kcal_per_mol / rad)
+    );
     std::vector<double> reference;
     for (const auto *atom : atoms)
     {
@@ -324,7 +330,9 @@ TEST_F(TestAngleCV, applyBiasForceIsLinearInTheSlope)
     }
 
     _resetForces(atoms);
-    angleCV.applyBiasForce(_simulationBox, -4.0 * kcal_per_mol / rad);
+    static_cast<void>(
+        angleCV.applyBiasForce(_simulationBox, -4.0 * kcal_per_mol / rad)
+    );
     std::size_t index = 0;
     for (const auto *atom : atoms)
     {
@@ -335,7 +343,9 @@ TEST_F(TestAngleCV, applyBiasForceIsLinearInTheSlope)
     }
 
     _resetForces(atoms);
-    angleCV.applyBiasForce(_simulationBox, 0.0 * kcal_per_mol / rad);
+    static_cast<void>(
+        angleCV.applyBiasForce(_simulationBox, 0.0 * kcal_per_mol / rad)
+    );
     for (const auto *atom : atoms)
     {
         for (std::size_t axis = 0; axis < 3; ++axis)
@@ -357,12 +367,14 @@ TEST_F(TestAngleCV, applyBiasForceAccumulates)
     arm2->set_force(linalg::Vec3D{1.0, 1.0, 1.0} * kcal_per_mol / angstrom);
 
     const cv::AngleCV angleCV(
-        {vertex, arm2, arm3},
         CVLabel("angleCV"),
-        std::monostate{}
+        std::monostate{},
+        {vertex, arm2, arm3}
     );
 
-    angleCV.applyBiasForce(_simulationBox, 8.0 * kcal_per_mol / rad);
+    static_cast<void>(
+        angleCV.applyBiasForce(_simulationBox, 8.0 * kcal_per_mol / rad)
+    );
 
     EXPECT_NEAR(_force(arm2, 0), 1.0, 1e-12);
     EXPECT_NEAR(_force(arm2, 1), 5.0, 1e-12);
@@ -380,13 +392,15 @@ TEST_F(TestAngleCV, applyBiasForceIsSkippedForCollinearAtoms)
     auto *arm3   = _addAtom({-2.0, 0.0, 0.0});
 
     const cv::AngleCV angleCV(
-        {vertex, arm2, arm3},
         CVLabel("angleCV"),
-        std::monostate{}
+        std::monostate{},
+        {vertex, arm2, arm3}
     );
     const std::vector<molsys::Atom *> atoms{vertex, arm2, arm3};
 
-    angleCV.applyBiasForce(_simulationBox, 5.0 * kcal_per_mol / rad);
+    static_cast<void>(
+        angleCV.applyBiasForce(_simulationBox, 5.0 * kcal_per_mol / rad)
+    );
     for (const auto *atom : atoms)
     {
         for (std::size_t axis = 0; axis < 3; ++axis)
@@ -396,7 +410,9 @@ TEST_F(TestAngleCV, applyBiasForceIsSkippedForCollinearAtoms)
     }
 
     _setPosition(arm3, {3.0, 0.0, 0.0});
-    angleCV.applyBiasForce(_simulationBox, 5.0 * kcal_per_mol / rad);
+    static_cast<void>(
+        angleCV.applyBiasForce(_simulationBox, 5.0 * kcal_per_mol / rad)
+    );
     for (const auto *atom : atoms)
     {
         for (std::size_t axis = 0; axis < 3; ++axis)
@@ -425,18 +441,20 @@ TEST_F(TestAngleCV, applyBiasForceEqualsTheNumericalGradient)
 
     for (const auto &geometry : geometries)
     {
-        _simulationBox.get_atoms().clear();
+        _simulationBox.clearAtoms();
         auto *vertex = _addAtom(geometry[0]);
         auto *arm2   = _addAtom(geometry[1]);
         auto *arm3   = _addAtom(geometry[2]);
 
         cv::AngleCV angleCV(
-            {vertex, arm2, arm3},
             CVLabel("angleCV"),
-            std::monostate{}
+            std::monostate{},
+            {vertex, arm2, arm3}
         );
 
-        angleCV.applyBiasForce(_simulationBox, slope * kcal_per_mol / rad);
+        static_cast<void>(
+            angleCV.applyBiasForce(_simulationBox, slope * kcal_per_mol / rad)
+        );
 
         for (auto *atom : {vertex, arm2, arm3})
         {

@@ -20,9 +20,12 @@
 <GPL_HEADER>
 ******************************************************************************/
 
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvSpecManager.hpp"
 
 #include <algorithm>
+#include <utility>
+
+#include "cvs/cvInfo/cvSpec.hpp"
 
 namespace cv
 {
@@ -47,6 +50,31 @@ namespace cv
         {
             _specs.push_back(spec);
         }
+    }
+
+    /**
+     * @brief Appends a specification whose label is not in the manager yet
+     *
+     * @details Unlike addCVSpec this does not search the label, so the caller
+     * has to make sure that the label is new. It saves a linear search per
+     * specification when many specifications are added.
+     *
+     * @param spec The collective variable specification to append
+     */
+    void CVSpecManager::appendCVSpec(CVSpec spec)
+    {
+        _specs.push_back(std::move(spec));
+    }
+
+    /**
+     * @brief Checks if a specification with the given label exists
+     *
+     * @param label The label of the collective variable specification
+     * @return true if the manager holds a specification with this label
+     */
+    bool CVSpecManager::contains(const CVLabel &label) const
+    {
+        return std::ranges::contains(_specs, label, &CVSpec::label);
     }
 
     /**

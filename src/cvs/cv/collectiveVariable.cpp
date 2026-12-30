@@ -22,37 +22,23 @@
 
 #include "cvs/cv/collectiveVariable.hpp"
 
+#include <utility>
+
 namespace cv
 {
     /**
      * @brief Construct a new Collective Variable:: Collective Variable object
      *
-     * @param atoms the vector of Atom pointers that this collective variable
-     * will observe
      * @param label the label identifying this collective variable
      * @param settings the settings of the collective variable type (empty for
      * types without settings)
      */
     template <typename Q>
     CollectiveVariable<Q>::CollectiveVariable(
-        std::vector<molsys::Atom*> atoms,
-        CVLabel                    label,
-        const CVSettings&          settings
+        CVLabel    label,
+        CVSettings settings
     )
-        : _atoms(std::move(atoms)),
-          _label(std::move(label)),
-          _settings(settings)
-    {
-    }
-
-    /**
-     * @brief Clear any cached intermediate computations
-     *
-     * @note The base implementation does nothing. Derived classes that
-     * maintain caches should override this method to clear them.
-     */
-    template <typename Q>
-    void CollectiveVariable<Q>::clearCache()
+        : _label(std::move(label)), _settings(settings)
     {
     }
 

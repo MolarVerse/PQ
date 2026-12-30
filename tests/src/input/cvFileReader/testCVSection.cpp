@@ -26,7 +26,7 @@
 #include <variant>
 #include <vector>
 
-#include "cvs/cv/cvSettings.hpp"
+#include "cvs/cvInfo/cvSettings.hpp"
 #include "enums/cv.hpp"
 #include "exceptions.hpp"
 #include "strongTypes.hpp"
@@ -48,6 +48,17 @@ namespace
 
         return result;
     }
+
+    /**
+     * @brief the atoms of a spec, the gyration radius settings are atomic
+     * settings as well
+     */
+    const cv::AtomicCVDependency &atomsOf(
+        const cv::CVDependencies &dependencies
+    )
+    {
+        return std::get<cv::AtomicCVDependency>(dependencies);
+    }
 }   // namespace
 
 class TestCVSection : public TestCVFile
@@ -68,7 +79,7 @@ TEST_F(TestCVSection, distance)
     EXPECT_EQ(spec->label, CVLabel("bond"));
     EXPECT_EQ(spec->type, CVType::Distance);
     EXPECT_EQ(
-        spec->atomIndices,
+        atomsOf(spec->dependencies).atomIndices,
         indices({GlobalAtomIndex{0}, GlobalAtomIndex{1}})
     );
 }
@@ -92,12 +103,12 @@ TEST_F(TestCVSection, angleAndDihedral)
     ASSERT_TRUE(torsion.has_value());
     EXPECT_EQ(bend->type, CVType::Angle);
     EXPECT_EQ(
-        bend->atomIndices,
+        atomsOf(bend->dependencies).atomIndices,
         indices({GlobalAtomIndex{4}, GlobalAtomIndex{1}, GlobalAtomIndex{8}})
     );
     EXPECT_EQ(torsion->type, CVType::Dihedral);
     EXPECT_EQ(
-        torsion->atomIndices,
+        atomsOf(torsion->dependencies).atomIndices,
         indices(
             {GlobalAtomIndex{3},
              GlobalAtomIndex{2},
@@ -141,11 +152,13 @@ TEST_F(TestCVSection, atomRanges)
     );
 
     EXPECT_EQ(
-        _cvSpecManager.getCVSpec(CVLabel("bend"))->atomIndices,
+        atomsOf(_cvSpecManager.getCVSpec(CVLabel("bend"))->dependencies)
+            .atomIndices,
         indices({GlobalAtomIndex{2}, GlobalAtomIndex{3}, GlobalAtomIndex{4}})
     );
     EXPECT_EQ(
-        _cvSpecManager.getCVSpec(CVLabel("torsion"))->atomIndices,
+        atomsOf(_cvSpecManager.getCVSpec(CVLabel("torsion"))->dependencies)
+            .atomIndices,
         indices(
             {GlobalAtomIndex{0},
              GlobalAtomIndex{6},
@@ -439,12 +452,19 @@ TEST_F(TestCVSection, gyrationRadiusAtoms)
     const auto all = _cvSpecManager.getCVSpec(CVLabel("rgAll"));
     ASSERT_TRUE(all.has_value());
     EXPECT_EQ(all->type, CVType::GyrationRadius);
-    ASSERT_EQ(all->atomIndices.size(), 120);
-    EXPECT_EQ(all->atomIndices.front(), GlobalAtomIndex{0});
-    EXPECT_EQ(all->atomIndices.back(), GlobalAtomIndex{119});
+    ASSERT_EQ(atomsOf(all->dependencies).atomIndices.size(), 120);
+    EXPECT_EQ(
+        atomsOf(all->dependencies).atomIndices.front(),
+        GlobalAtomIndex{0}
+    );
+    EXPECT_EQ(
+        atomsOf(all->dependencies).atomIndices.back(),
+        GlobalAtomIndex{119}
+    );
 
     EXPECT_EQ(
-        _cvSpecManager.getCVSpec(CVLabel("rgMixed"))->atomIndices,
+        atomsOf(_cvSpecManager.getCVSpec(CVLabel("rgMixed"))->dependencies)
+            .atomIndices,
         indices(
             {GlobalAtomIndex{0},
              GlobalAtomIndex{4},
@@ -457,7 +477,8 @@ TEST_F(TestCVSection, gyrationRadiusAtoms)
 
     // the order of the atoms is kept, the first one is the reference
     EXPECT_EQ(
-        _cvSpecManager.getCVSpec(CVLabel("rgPair"))->atomIndices,
+        atomsOf(_cvSpecManager.getCVSpec(CVLabel("rgPair"))->dependencies)
+            .atomIndices,
         indices({GlobalAtomIndex{6}, GlobalAtomIndex{2}})
     );
 }
@@ -482,7 +503,7 @@ TEST_F(TestCVSection, gyrationRadiusMassWeighting)
         const auto spec = _cvSpecManager.getCVSpec(CVLabel(label));
         EXPECT_TRUE(spec.has_value());
         const auto *settings =
-            std::get_if<cv::GyrationRadiusSettings>(&spec->settings);
+            std::get_if<cv::MassWeightedSettings>(&spec->settings);
         EXPECT_NE(settings, nullptr) << label;
 
         return settings != nullptr && settings->massWeighted;
@@ -490,7 +511,7 @@ TEST_F(TestCVSection, gyrationRadiusMassWeighting)
 
     EXPECT_EQ(
         massWeighted("rgDefault"),
-        cv::GyrationRadiusSettings{}.massWeighted
+        cv::MassWeightedSettings::defaultMassWeighted
     );
     EXPECT_TRUE(massWeighted("rgMass"));
     EXPECT_FALSE(massWeighted("rgGeo"));
@@ -498,20 +519,20 @@ TEST_F(TestCVSection, gyrationRadiusMassWeighting)
 }
 
 /**
- * @brief the CVs with a fixed number of atoms have no settings
+ * @brief the CVs with a fixed number of atoms only know their atoms
  */
 TEST_F(TestCVSection, fixedSizeCVsHaveNoSettings)
 {
     _read("cvs\nbond distance atoms=1,2\nbend angle atoms=1,2,3\nend\n");
 
     EXPECT_TRUE(
-        std::holds_alternative<std::monostate>(
-            _cvSpecManager.getCVSpec(CVLabel("bond"))->settings
+        std::holds_alternative<cv::AtomicCVDependency>(
+            _cvSpecManager.getCVSpec(CVLabel("bond"))->dependencies
         )
     );
     EXPECT_TRUE(
-        std::holds_alternative<std::monostate>(
-            _cvSpecManager.getCVSpec(CVLabel("bend"))->settings
+        std::holds_alternative<cv::AtomicCVDependency>(
+            _cvSpecManager.getCVSpec(CVLabel("bend"))->dependencies
         )
     );
 }

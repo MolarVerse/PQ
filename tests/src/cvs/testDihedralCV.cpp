@@ -124,7 +124,7 @@ class TestDihedralCV : public TestCV
 
 void TestDihedralCV::_place(const Geometry &geometry)
 {
-    _simulationBox.get_atoms().clear();
+    _simulationBox.clearAtoms();
     for (std::size_t index = 0; index < 4; ++index)
     {
         _atoms.at(index) = _addAtom(geometry.at(index));
@@ -134,9 +134,9 @@ void TestDihedralCV::_place(const Geometry &geometry)
 cv::DihedralCV TestDihedralCV::_makeCV() const
 {
     return cv::DihedralCV{
-        {_atoms[0], _atoms[1], _atoms[2], _atoms[3]},
         CVLabel("dihedralCV"),
-        std::monostate{}
+        std::monostate{},
+        {_atoms[0], _atoms[1], _atoms[2], _atoms[3]}
     };
 }
 
@@ -145,6 +145,9 @@ double TestDihedralCV::_value(
     const molsys::SimulationBox &simulationBox
 )
 {
+    // the positions may have changed since the last evaluation
+    dihedralCV.clearCache();
+
     return dihedralCV.calculate(simulationBox).numerical_value_in(rad);
 }
 
@@ -306,9 +309,9 @@ TEST_F(TestDihedralCV, describe)
     auto *atom4 = _addAtom("C4", {1.0, 0.0, 2.5});
 
     const cv::DihedralCV dihedralCV(
-        {atom1, atom2, atom3, atom4},
         CVLabel("dihedralCV"),
-        std::monostate{}
+        std::monostate{},
+        {atom1, atom2, atom3, atom4}
     );
 
     EXPECT_EQ(
@@ -332,7 +335,9 @@ TEST_F(TestDihedralCV, applyBiasForceOnARotation)
     // lowers the dihedral by moving along +x, the first atom at (1, 0, -1)
     // by moving along +y; both are 1 Angstrom from the axis, so the forces
     // are 6 / 1 and their moments about the axis cancel
-    dihedralCV.applyBiasForce(_simulationBox, 6.0 * kcal_per_mol / rad);
+    static_cast<void>(
+        dihedralCV.applyBiasForce(_simulationBox, 6.0 * kcal_per_mol / rad)
+    );
 
     EXPECT_NEAR(_force(_atoms[3], 0), 6.0, 1e-10);
     EXPECT_NEAR(_force(_atoms[3], 1), 0.0, 1e-10);
@@ -356,7 +361,9 @@ TEST_F(TestDihedralCV, applyBiasForceIsLinearInTheSlope)
     const auto                        dihedralCV = _makeCV();
     const std::vector<molsys::Atom *> atoms(_atoms.begin(), _atoms.end());
 
-    dihedralCV.applyBiasForce(_simulationBox, 2.0 * kcal_per_mol / rad);
+    static_cast<void>(
+        dihedralCV.applyBiasForce(_simulationBox, 2.0 * kcal_per_mol / rad)
+    );
     std::vector<double> reference;
     for (const auto *atom : atoms)
     {
@@ -367,7 +374,9 @@ TEST_F(TestDihedralCV, applyBiasForceIsLinearInTheSlope)
     }
 
     _resetForces(atoms);
-    dihedralCV.applyBiasForce(_simulationBox, -4.0 * kcal_per_mol / rad);
+    static_cast<void>(
+        dihedralCV.applyBiasForce(_simulationBox, -4.0 * kcal_per_mol / rad)
+    );
     std::size_t index = 0;
     for (const auto *atom : atoms)
     {
@@ -378,7 +387,9 @@ TEST_F(TestDihedralCV, applyBiasForceIsLinearInTheSlope)
     }
 
     _resetForces(atoms);
-    dihedralCV.applyBiasForce(_simulationBox, 0.0 * kcal_per_mol / rad);
+    static_cast<void>(
+        dihedralCV.applyBiasForce(_simulationBox, 0.0 * kcal_per_mol / rad)
+    );
     for (const auto *atom : atoms)
     {
         for (std::size_t axis = 0; axis < 3; ++axis)
@@ -399,7 +410,9 @@ TEST_F(TestDihedralCV, applyBiasForceAccumulates)
     );
     const auto dihedralCV = _makeCV();
 
-    dihedralCV.applyBiasForce(_simulationBox, 6.0 * kcal_per_mol / rad);
+    static_cast<void>(
+        dihedralCV.applyBiasForce(_simulationBox, 6.0 * kcal_per_mol / rad)
+    );
 
     EXPECT_NEAR(_force(_atoms[3], 0), 7.0, 1e-10);
     EXPECT_NEAR(_force(_atoms[3], 1), 2.0, 1e-10);
@@ -431,7 +444,10 @@ TEST_F(TestDihedralCV, applyBiasForceEqualsTheNumericalGradient)
         _place(geometry);
         auto dihedralCV = _makeCV();
 
-        dihedralCV.applyBiasForce(_simulationBox, slope * kcal_per_mol / rad);
+        static_cast<void>(dihedralCV.applyBiasForce(
+            _simulationBox,
+            slope * kcal_per_mol / rad
+        ));
 
         for (auto *atom : _atoms)
         {
@@ -474,7 +490,9 @@ TEST_F(TestDihedralCV, applyBiasForceHasNoTorque)
     }});
     const auto dihedralCV = _makeCV();
 
-    dihedralCV.applyBiasForce(_simulationBox, 2.3 * kcal_per_mol / rad);
+    static_cast<void>(
+        dihedralCV.applyBiasForce(_simulationBox, 2.3 * kcal_per_mol / rad)
+    );
 
     Position torque{0.0, 0.0, 0.0};
     for (const auto *atom : _atoms)
@@ -513,7 +531,9 @@ TEST_F(TestDihedralCV, applyBiasForceIsFiniteForCollinearAtoms)
     }});
     const auto dihedralCV = _makeCV();
 
-    dihedralCV.applyBiasForce(_simulationBox, 2.3 * kcal_per_mol / rad);
+    static_cast<void>(
+        dihedralCV.applyBiasForce(_simulationBox, 2.3 * kcal_per_mol / rad)
+    );
 
     for (const auto *atom : _atoms)
     {

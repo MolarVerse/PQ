@@ -301,16 +301,16 @@ namespace constraints
         const auto  velocities = simulationBox.flattenVelocities();
         const auto &timeStep   = _constraintSettings->get_optRattleTimeStep();
 
-        for (const auto &atom : simulationBox.get_atoms())
+        for (auto &atom : simulationBox.get_atoms())
         {
-            atom->set_velocity(timeStep * atom->get_force() / atom->get_mass());
+            atom.set_velocity(timeStep * atom.get_force() / atom.get_mass());
         }
 
         applyRattle(simulationBox);
 
-        for (const auto &atom : simulationBox.get_atoms())
+        for (auto &atom : simulationBox.get_atoms())
         {
-            atom->set_force(atom->get_mass() * atom->get_velocity() / timeStep);
+            atom.set_force(atom.get_mass() * atom.get_velocity() / timeStep);
         }
 
         simulationBox.deFlattenVelocities(velocities);
@@ -377,14 +377,15 @@ namespace constraints
 
         for (const auto &bondConstraint : _bondConstraints)
         {
-            const auto *molecule1 = bondConstraint.get_molecules()[0];
-            const auto *molecule2 = bondConstraint.get_molecules()[1];
+            const auto molecule1 = bondConstraint.get_molecules()[0];
+            const auto molecule2 = bondConstraint.get_molecules()[1];
 
-            if (molecule1 == molecule2)
+            if (molecule1.get_molInfo() == molecule2.get_molInfo())
                 continue;
 
             auto centerOfMassDistance =
-                molecule1->get_centerOfMass() - molecule2->get_centerOfMass();
+                molecule1.get_molInfo()->get_centerOfMass() -
+                molecule2.get_molInfo()->get_centerOfMass();
             simulationBox.applyPBC(centerOfMassDistance);
 
             impulseVirial += tensorProduct(
@@ -417,27 +418,27 @@ namespace constraints
     {
         size_t index = 0;
 
-        for (const auto &molecule : simulationBox.get_molecules())
+        for (const auto &molecule : simulationBox.getMolViews())
         {
-            if (!_mShake->isMShakeType(molecule.get_moltype()))
+            if (!_mShake->isMShakeType(molecule.get_molInfo()->get_moltype()))
             {
                 continue;
             }
 
             const auto &atoms  = molecule.get_atoms();
-            const auto  origin = useOldPositions ? atoms[0]->get_positionOld()
-                                                 : atoms[0]->get_position();
+            const auto  origin = useOldPositions ? atoms[0].get_positionOld()
+                                                 : atoms[0].get_position();
 
             for (const auto &atom : atoms)
             {
-                auto position  = useOldPositions ? atom->get_positionOld()
-                                                 : atom->get_position();
+                auto position  = useOldPositions ? atom.get_positionOld()
+                                                 : atom.get_position();
                 position      -= origin;
                 simulationBox.applyPBC(position);
 
                 const auto momentum =
-                    atom->get_mass() *
-                    (atom->get_velocity() - velocitiesBefore[index]);
+                    atom.get_mass() *
+                    (atom.get_velocity() - velocitiesBefore[index]);
 
                 _mShakeImpulseVirial += tensorProduct(position, momentum);
 
@@ -459,16 +460,16 @@ namespace constraints
     {
         std::vector<Vel3D> velocities;
 
-        for (const auto &molecule : simulationBox.get_molecules())
+        for (const auto &molecule : simulationBox.getMolViews())
         {
-            if (!_mShake->isMShakeType(molecule.get_moltype()))
+            if (!_mShake->isMShakeType(molecule.get_molInfo()->get_moltype()))
             {
                 continue;
             }
 
             for (const auto &atom : molecule.get_atoms())
             {
-                velocities.push_back(atom->get_velocity());
+                velocities.push_back(atom.get_velocity());
             }
         }
 

@@ -54,27 +54,18 @@ namespace
 
         // One molecule with two atoms so the brute-force inter-molecular loop
         // simply has no pairs to iterate.
-        auto mol = molsys::Molecule();
+        molsys::Molecule mol{MolType{0}};
 
-        auto atom1 = std::make_shared<molsys::Atom>();
-        auto atom2 = std::make_shared<molsys::Atom>();
-        atom1->set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
-        atom2->set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
-        atom1->set_force(
-            linalg::Vec3D(0.5, 0.0, 0.0) * kcal_per_mol / angstrom
-        );
-        atom2->set_force(
-            linalg::Vec3D(0.0, 0.5, 0.0) * kcal_per_mol / angstrom
-        );
-        atom1->set_mass(1.0 * g_per_mol);
-        atom2->set_mass(1.0 * g_per_mol);
+        molsys::Atom atom1;
+        molsys::Atom atom2;
+        atom1.set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
+        atom2.set_position(linalg::Vec3D(1.0, 1.0, 1.0) * angstrom);
+        atom1.set_force(linalg::Vec3D(0.5, 0.0, 0.0) * kcal_per_mol / angstrom);
+        atom2.set_force(linalg::Vec3D(0.0, 0.5, 0.0) * kcal_per_mol / angstrom);
+        atom1.set_mass(1.0 * g_per_mol);
+        atom2.set_mass(1.0 * g_per_mol);
 
-        mol.add_atoms(atom1);
-        mol.add_atoms(atom2);
-
-        box.add_molecules(mol);
-        box.add_atoms(atom1);
-        box.add_atoms(atom2);
+        box.addMolecule({.molecule = mol, .atoms = {atom1, atom2}});
 
         eval.setCellList(cellList);
         Settings settings;
@@ -137,16 +128,14 @@ TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
     };
     box.setBox(orthoBox, false);
 
-    auto molecule = molsys::Molecule();
+    molsys::Molecule molecule{MolType{0}};
 
-    auto atom = std::make_shared<molsys::Atom>();
-    atom->set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
-    atom->set_force(linalg::Vec3D(7.0, 7.0, 7.0) * kcal_per_mol / angstrom);
-    atom->set_mass(1.0 * g_per_mol);
-    molecule.add_atoms(atom);
+    molsys::Atom atom;
+    atom.set_position(linalg::Vec3D(0.0, 0.0, 0.0) * angstrom);
+    atom.set_force(linalg::Vec3D(7.0, 7.0, 7.0) * kcal_per_mol / angstrom);
+    atom.set_mass(1.0 * g_per_mol);
 
-    box.add_molecules(molecule);
-    box.add_atoms(atom);
+    box.addMolecule({.molecule = molecule, .atoms = {atom}});
 
     Settings         settings2;
     opt::MMEvaluator eval2{settings2};
@@ -163,5 +152,5 @@ TEST(TestMMEvaluator, evaluateZeroesForcesAtomically)
 
     eval2.evaluate(physicalData, box, intraNonBonded);
 
-    EXPECT_EQ(box.get_atoms()[0]->get_force(), Force3D::zero());
+    EXPECT_EQ(box.get_atoms()[0].get_force(), Force3D::zero());
 }

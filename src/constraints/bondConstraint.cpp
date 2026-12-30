@@ -27,7 +27,6 @@
 
 #include "distanceKernels.hpp"
 #include "exceptions.hpp"
-#include "molecule.hpp"
 #include "simulationBox.hpp"
 #include "units/unit_types.hpp"
 
@@ -44,8 +43,8 @@ namespace constraints
      * @param bondLength
      */
     BondConstraint::BondConstraint(
-        molsys::Molecule  *molecule1,
-        molsys::Molecule  *molecule2,
+        molsys::MolView    molecule1,
+        molsys::MolView    molecule2,
         MolecularAtomIndex atomIndex1,
         MolecularAtomIndex atomIndex2,
         const Distance    &bondLength
@@ -66,8 +65,8 @@ namespace constraints
     )
     {
         const auto dxyz = kernel::distVec(
-            get_molecules()[0]->getAtomPosition(get_atomIndices()[0]),
-            get_molecules()[1]->getAtomPosition(get_atomIndices()[1]),
+            get_molecules()[0].getAtomPosition(get_atomIndices()[0]),
+            get_molecules()[1].getAtomPosition(get_atomIndices()[1]),
             simulationBox
         );
 
@@ -90,9 +89,9 @@ namespace constraints
     ) const
     {
         const auto pos1 =
-            get_molecules()[0]->getAtomPosition(get_atomIndices()[0]);
+            get_molecules()[0].getAtomPosition(get_atomIndices()[0]);
         const auto pos2 =
-            get_molecules()[1]->getAtomPosition(get_atomIndices()[1]);
+            get_molecules()[1].getAtomPosition(get_atomIndices()[1]);
 
         auto dPosition = (pos1 - pos2);
         simulationBox.applyPBC(dPosition);
@@ -135,13 +134,13 @@ namespace constraints
         if (mstd::fabs(delta / (_targetBondLength * _targetBondLength)) >
             tolerance)
         {
-            auto *molecule1 = get_molecules()[0];
-            auto *molecule2 = get_molecules()[1];
+            auto molecule1 = get_molecules()[0];
+            auto molecule2 = get_molecules()[1];
 
             const auto invMass1 =
-                1 / molecule1->getAtomMass(get_atomIndices()[0]);
+                1 / molecule1.getAtomMass(get_atomIndices()[0]);
             const auto invMass2 =
-                1 / molecule2->getAtomMass(get_atomIndices()[1]);
+                1 / molecule2.getAtomMass(get_atomIndices()[1]);
 
             const auto sumInvMass              = invMass1 + invMass2;
             const auto shakeDistanceRefSquared = normSquared(_shakeDistanceRef);
@@ -160,11 +159,11 @@ namespace constraints
                 delta / (sumInvMass) / shakeDistanceRefSquared;
             const auto dPosition = _shakeDistanceRef * shakeForce;
 
-            molecule1->addAtomPosition(
+            molecule1.addAtomPosition(
                 get_atomIndices()[0],
                 +invMass1 * dPosition
             );
-            molecule2->addAtomPosition(
+            molecule2.addAtomPosition(
                 get_atomIndices()[1],
                 -invMass2 * dPosition
             );
@@ -173,11 +172,11 @@ namespace constraints
 
             _shakeImpulse += shakeForce;
 
-            molecule1->addAtomVelocity(
+            molecule1.addAtomVelocity(
                 get_atomIndices()[0],
                 +invMass1 * dVelocity
             );
-            molecule2->addAtomVelocity(
+            molecule2.addAtomVelocity(
                 get_atomIndices()[1],
                 -invMass2 * dVelocity
             );
@@ -195,15 +194,15 @@ namespace constraints
     MassPerTime BondConstraint::calculateVelocityDelta() const
     {
         const auto dVelocity =
-            get_molecules()[0]->getAtomVelocity(get_atomIndices()[0]) -
-            get_molecules()[1]->getAtomVelocity(get_atomIndices()[1]);
+            get_molecules()[0].getAtomVelocity(get_atomIndices()[0]) -
+            get_molecules()[1].getAtomVelocity(get_atomIndices()[1]);
 
         const auto scalarProduct = dot(dVelocity, _shakeDistanceRef);
 
         const auto invMass1 =
-            1 / get_molecules()[0]->getAtomMass(get_atomIndices()[0]);
+            1 / get_molecules()[0].getAtomMass(get_atomIndices()[0]);
         const auto invMass2 =
-            1 / get_molecules()[1]->getAtomMass(get_atomIndices()[1]);
+            1 / get_molecules()[1].getAtomMass(get_atomIndices()[1]);
 
         const auto sumInvMass              = invMass1 + invMass2;
         const auto shakeDistanceRefSquared = normSquared(_shakeDistanceRef);
@@ -232,15 +231,15 @@ namespace constraints
             _rattleImpulse += delta;
 
             const auto invMass1 =
-                1 / get_molecules()[0]->getAtomMass(get_atomIndices()[0]);
+                1 / get_molecules()[0].getAtomMass(get_atomIndices()[0]);
             const auto invMass2 =
-                1 / get_molecules()[1]->getAtomMass(get_atomIndices()[1]);
+                1 / get_molecules()[1].getAtomMass(get_atomIndices()[1]);
 
-            get_molecules()[0]->addAtomVelocity(
+            get_molecules()[0].addAtomVelocity(
                 get_atomIndices()[0],
                 +invMass1 * dVelocity
             );
-            get_molecules()[1]->addAtomVelocity(
+            get_molecules()[1].addAtomVelocity(
                 get_atomIndices()[1],
                 -invMass2 * dVelocity
             );

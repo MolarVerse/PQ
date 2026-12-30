@@ -40,7 +40,7 @@ namespace molsys
         std::vector<Charge> partialCharges;
 
         auto addPartialCharges = [&partialCharges](auto &atom)
-        { partialCharges.push_back(atom->get_partialCharge()); };
+        { partialCharges.push_back(atom.get_partialCharge()); };
 
         std::ranges::for_each(_atoms, addPartialCharges);
 
@@ -64,7 +64,7 @@ namespace molsys
             position[1] = positions[index++];
             position[2] = positions[index++];
 
-            atom->set_position(position);
+            atom.set_position(position);
         };
 
         std::ranges::for_each(_atoms, setPositions);
@@ -87,7 +87,7 @@ namespace molsys
             force[1] = forces[index++];
             force[2] = forces[index++];
 
-            atom->set_force(force);
+            atom.set_force(force);
         };
 
         std::ranges::for_each(_atoms, setForces);

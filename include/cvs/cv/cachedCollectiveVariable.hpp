@@ -63,4 +63,8 @@ namespace cv
     };
 }   // namespace cv
 
+#ifndef CVS__CV__CACHED_COLLECTIVE_VARIABLE_TPP
+#include "cvs/cv/cachedCollectiveVariable.tpp"
+#endif
+
 #endif   // CVS__CV__CACHED_COLLECTIVE_VARIABLE_HPP

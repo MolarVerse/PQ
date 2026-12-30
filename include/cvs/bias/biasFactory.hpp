@@ -29,57 +29,99 @@
 #include "cvs/bias/bias.hpp"
 #include "cvs/bias/biasSpec.hpp"
 #include "cvs/cv/collectiveVariable.hpp"
-#include "cvs/cv/cvRegistry.hpp"
-#include "cvs/cv/cvSpec.hpp"
+#include "cvs/cvInfo/cvAliases.hpp"
+#include "cvs/cvInfo/cvSpec.hpp"
 
 namespace molsys
 {
     class SimulationBox;   // forward declaration
 }   // namespace molsys
 
+class TestBiasFactory;
+
 namespace cv
 {
-    /**
-     * @brief build one CV from its spec
-     *
-     * @details resolves the global atom indices against the box,
-     * checks the atom count of the CV type and constructs the CV. The CV
-     * keeps references to the box's atoms, so it must only be used together
-     * with exactly this box (SimulationBox::copy creates new atoms).
-     *
-     * @throws exc::UserInputException on an out-of-range atom index or a
-     * wrong number of atoms
-     */
-    [[nodiscard]]
-    AnyCV makeCV(
-        const CVSpec                &spec,
-        const molsys::SimulationBox &simulationBox
-    );
 
     /**
-     * @brief build all CVs of a run
+     * @brief Factory class for creating Bias objects and managing CV
+     * construction
      *
-     * @throws exc::UserInputException on a duplicate label or any error of
-     * makeCV
+     * @details All methods are static and intended to be used without
+     * instantiating the class. The factory handles the creation of Bias objects
+     * based on BiasSpec and manages the construction of CVs, including
+     * resolving dependencies and handling pending CVs.
      */
-    [[nodiscard]]
-    CVRegistry makeCVs(
-        std::span<const CVSpec>      specs,
-        const molsys::SimulationBox &simulationBox
-    );
+    class BiasFactory
+    {
+       public:
+        [[nodiscard]]
+        static std::unique_ptr<Bias> makeBias(
+            const BiasSpec   &spec,
+            const CVRegistry &cvs
+        );
 
-    /**
-     * @brief build one bias referring to a CV of the registry by label
-     *
-     * @details the returned bias observes the CV; the registry must outlive
-     * it
-     *
-     * @throws exc::UserInputException if the label is unknown
-     * @throws exc::InternalException if the spec and the CV disagree on the
-     * value type (the parser guarantees they do not)
-     */
-    [[nodiscard]]
-    std::unique_ptr<Bias> makeBias(const BiasSpec &spec, const CVRegistry &cvs);
+        [[nodiscard]]
+        static CVRegistry makeCVs(
+            std::span<const CVSpec> specs,
+            molsys::SimulationBox  &simulationBox
+        );
+
+       private:
+        [[nodiscard]]
+        static std::optional<AnyCV> _makeCV(
+            const CVSpec          &spec,
+            molsys::SimulationBox &simulationBox,
+            std::vector<CVSpec>   &pendingSpecs
+        );
+
+        static void _addToRegistry(
+            CVRegistry    &cvs,
+            const CVLabel &label,
+            AnyCV        &&cv
+        );
+
+        [[nodiscard]]
+        static bool _dependenciesExist(
+            const CVSpec     &spec,
+            const CVRegistry &cvs
+        );
+
+        static void _addPendingCVs(
+            std::vector<CVSpec> pendingSpecs,
+            CVRegistry         &cvs
+        );
+
+        [[nodiscard]]
+        static AnyCV _makePendingCV(const CVSpec &spec, CVRegistry &cvRegistry);
+
+        static void _checkNumberOfAtoms(const CVSpec &spec, std::size_t nAtoms);
+
+        [[nodiscard]]
+        static std::vector<molsys::Atom *> _resolveAtoms(
+            const CVSpec                       &spec,
+            const std::vector<GlobalAtomIndex> &atomIndices,
+            molsys::SimulationBox              &simulationBox
+        );
+
+        template <IsSimpleCV CV>
+        [[nodiscard]]
+        static std::unique_ptr<CV> _makeAtomicCVOf(
+            const CVSpec          &spec,
+            molsys::SimulationBox &simulationBox
+        );
+
+        [[nodiscard]]
+        static bool _canBePendingCV(const CVSpec &spec);
+
+        template <template <typename> class CVTemplate>
+        [[nodiscard]]
+        static AnyCV _makeCVOfCV(
+            const CVSpec     &spec,
+            const CVRegistry &registry
+        );
+
+        friend class ::TestBiasFactory;
+    };
 
 }   // namespace cv
 
