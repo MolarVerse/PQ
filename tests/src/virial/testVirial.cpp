@@ -31,7 +31,7 @@
 
 TEST_F(TestVirial, calculateVirial)
 {
-    // sum of position x force of the three atoms plus their shift virials
+    // position times force of the three atoms, plus their shift virials
     const auto virial = linalg::tensor3D{
         {6.0, 7.0, 11.0},
         {9.0, 14.0, 15.0},

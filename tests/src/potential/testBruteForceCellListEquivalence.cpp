@@ -364,7 +364,7 @@ TEST(PotentialEquivalence, VirialDoesNotDependOnThePeriodicImage)
          .position = linalg::Vec3D{-3.5, -2.0, 2.0} * angstrom},
     };
 
-    // the same atoms with both pairs stored next to each other: no shift
+    // the same pairs with one atom moved to its periodic image: no shift
     auto unwrapped        = wrapped;
     unwrapped[1].position = linalg::Vec3D{8.0, 2.0, -0.5} * angstrom;
     unwrapped[3].position = linalg::Vec3D{1.5, 7.8, 8.1} * angstrom;

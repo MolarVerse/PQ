@@ -125,9 +125,11 @@ namespace molsys
     };
 
     /**
-     * @brief add shift vector times force to the shift virial
+     * @brief add the virial of a pair force that acts across the periodic
+     * boundary
      *
-     * @details only the rows of the box axes the pair is shifted along change
+     * @details this is the tensor product of the shift vector and the force;
+     * a box axis without a shift adds nothing
      *
      * @param shift shift vector of the pair (zero if both atoms are in the
      * same periodic image)

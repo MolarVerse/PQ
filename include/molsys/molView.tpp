@@ -494,8 +494,8 @@ namespace molsys
     }
 
     /**
-     * @brief add shift vector times force to the shift virial of the atom by
-     * index
+     * @brief add the virial of a pair force that acts across the periodic
+     * boundary to the atom by index
      *
      * @param index
      * @param shift

@@ -483,7 +483,7 @@ TEST_F(TestIntraNonBondedMap, shiftVirialIsShiftTimesForce)
             kcal_per_mol
         );
 
-    // the pair is not parallel to the shift: off-diagonal elements
+    // the force has x and y components: the z row is not only diagonal
     EXPECT_GT(std::abs(expected[2][0]), 1.0);
     EXPECT_GT(std::abs(expected[2][1]), 1.0);
     EXPECT_MATRIX_NEAR(shiftVirial, expected, 1e-10);
