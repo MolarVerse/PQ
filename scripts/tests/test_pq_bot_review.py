@@ -23,8 +23,18 @@ def comment(body, association="MEMBER", is_pr=True):
 
 class ReviewTriggerTests(unittest.TestCase):
     def test_slash_and_literal_mentions_work(self):
-        for body in ("/pq-bot review", "@pq-bot review", "Please look.\n/PQ-Bot  review \nThanks"):
+        for body in ("@pq-bot", "/pq-bot review", "@pq-bot please look again", "Please look.\n/PQ-Bot \nThanks"):
             self.assertEqual(12, review.selected_review("issue_comment", comment(body)))
+
+    def test_opened_and_ready_pull_requests_are_reviewed_automatically(self):
+        def event(action, draft=False, sender="User"):
+            return {"action": action, "pull_request": {"number": 23, "draft": draft}, "sender": {"type": sender}}
+
+        for action in ("opened", "ready_for_review"):
+            self.assertEqual(23, review.selected_review("pull_request_target", event(action)))
+        self.assertIsNone(review.selected_review("pull_request_target", event("synchronize")))
+        self.assertIsNone(review.selected_review("pull_request_target", event("opened", draft=True)))
+        self.assertIsNone(review.selected_review("pull_request_target", event("opened", sender="Bot")))
 
     def test_reviewer_requests_are_out_of_scope_until_tagging_is_added(self):
         event = {
@@ -40,8 +50,7 @@ class ReviewTriggerTests(unittest.TestCase):
             "> @pq-bot review",
             "    /pq-bot review",
             "```\n/pq-bot review\n```",
-            "/pq-bot fix #3",
-            "/pq-bot review with smart",
+            "/pq-bot-review",
         ):
             self.assertIsNone(review.selected_review("issue_comment", comment(body)))
         self.assertIsNone(
@@ -236,7 +245,8 @@ class ReviewOutputTests(unittest.TestCase):
 class ReviewWorkflowTests(unittest.TestCase):
     def test_review_workflow_uses_comment_trigger_and_scoped_app_token(self):
         workflow = Path(".github/workflows/pq-bot.yml").read_text(encoding="utf-8")
-        self.assertNotIn("pull_request_target", workflow)
+        self.assertNotIn("pull_request.head", workflow)
+        self.assertEqual(1, workflow.count("ref: ${{ github.sha }}"))
         self.assertNotIn("permission-contents", workflow)
         self.assertIn("permission-pull-requests: write", workflow)
         self.assertLess(workflow.index("OPENCODE_API_KEY"), workflow.index("create-github-app-token"))

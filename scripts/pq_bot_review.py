@@ -14,7 +14,8 @@ MAX_FILES = 100
 MAX_PATCH_CHARS = 200_000
 MAX_FINDINGS = 8
 ALLOWED_ASSOCIATIONS = {"OWNER", "MEMBER", "COLLABORATOR"}
-COMMAND = re.compile(r"^[ \t]{0,3}[@/]pq-bot[ \t]+review[ \t]*$", re.I)
+COMMAND = re.compile(r"^[ \t]{0,3}[@/]pq-bot(?![\w-])", re.I)
+AUTOMATIC_ACTIONS = {"opened", "ready_for_review"}
 
 
 def api(method, path, token, payload=None):
@@ -38,6 +39,13 @@ def api(method, path, token, payload=None):
 def selected_review(event_name, event):
     if (event.get("repository") or {}).get("private", False):
         return None
+    if (event.get("sender") or {}).get("type") == "Bot":
+        return None
+    if event_name == "pull_request_target":
+        pull = event.get("pull_request") or {}
+        if event.get("action") not in AUTOMATIC_ACTIONS or pull.get("draft"):
+            return None
+        return pull["number"]
     if event_name != "issue_comment" or event.get("issue", {}).get("pull_request") is None:
         return None
     comment = event.get("comment") or {}

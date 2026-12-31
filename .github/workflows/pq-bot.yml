@@ -1,6 +1,9 @@
 name: PQ Bot
 
 on:
+  # Runs the workflow of the target branch and never checks out pull request code.
+  pull_request_target:
+    types: [opened, ready_for_review]
   issue_comment:
     types: [created]
 
@@ -9,15 +12,16 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: pq-bot-${{ github.event.issue.number }}
+  group: pq-bot-${{ github.event.issue.number || github.event.pull_request.number }}
   cancel-in-progress: false
 
 jobs:
   review:
     if: >-
-      github.event.issue.pull_request &&
-      (contains(github.event.comment.body, '@pq-bot') ||
-       contains(github.event.comment.body, '/pq-bot'))
+      (github.event_name == 'pull_request_target' && !github.event.pull_request.draft) ||
+      (github.event.issue.pull_request &&
+       (contains(github.event.comment.body, '@pq-bot') ||
+        contains(github.event.comment.body, '/pq-bot')))
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:

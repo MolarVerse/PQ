@@ -125,8 +125,8 @@ Workflows
       - Dismisses approvals when the new commits contain more than a merge of ``dev``.
     * - PQ Bot
       - ``pq-bot.yml``
-      - comments on pull requests
-      - Reviews a pull request on request, see :ref:`PQ Bot <pqbot>`.
+      - pull requests opened or marked ready; comments on pull requests
+      - Reviews the pull request, see :ref:`PQ Bot <pqbot>`.
 
 .. _ciBuildJobs:
 

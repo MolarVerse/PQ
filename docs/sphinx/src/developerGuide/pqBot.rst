@@ -4,20 +4,23 @@
 PQ Bot
 ######
 
-PQ Bot reviews a pull request when you ask for it. It reads the diff and posts comments on changed lines. It
-never approves, requests changes or pushes code.
+PQ Bot reviews pull requests. It reads the diff and posts comments on changed lines. It never approves, requests
+changes or pushes code.
 
-****************
-Ask for a review
-****************
+************
+Get a review
+************
 
-Write this comment on the pull request, on a line of its own:
+You do nothing: the bot reviews a pull request once, when you open it or mark a draft as ready.
+
+For another review, for example after new commits, start a comment line on the pull request with:
 
 .. code-block:: text
 
-    /pq-bot review
+    @pq-bot
 
-``@pq-bot review`` works too. GitHub may not offer ``@pq-bot`` in its autocomplete list; type it anyway.
+Text after it is allowed and ignored. ``/pq-bot`` works too. GitHub may not offer ``@pq-bot`` in its
+autocomplete list; type it anyway.
 
 The answer is one review from the ``pq-bot`` account: a short summary and at most eight comments on lines the
 pull request added. Treat it as a second pair of eyes. It does not count as an approval and does not replace a
@@ -27,7 +30,10 @@ human review.
 Limits
 ******
 
-- You need write access to the repository. Comments from other people are ignored without an answer.
+- The bot works only for people with write access to the repository. Pull requests and comments from other
+  people get no answer.
+- New commits do not start a review; ask with a comment.
+- Draft pull requests and pull requests opened by bots are not reviewed.
 - The pull request must be open and change at most 100 files and 200,000 characters of diff.
 - The bot sees only the diff, not the rest of the code. It can miss a problem that needs more context, and it
   can be wrong.
@@ -67,7 +73,8 @@ Change the model with:
 
 ``opencode models`` lists the names. The new model is used for the next review.
 
-The workflow and its script run from ``main``. A change to them on ``dev`` takes effect with the next release.
+Automatic reviews use the workflow and script of the branch the pull request targets. Reviews asked for in a
+comment use ``main``, so a change on ``dev`` reaches them with the next release.
 
 *********************
 If there is no review
@@ -80,8 +87,8 @@ If there is no review
     * - What you see
       - What to do
     * - Nothing happens.
-      - Check that the command is alone on its line and that you have write access. The *Actions* tab shows a
-        *PQ Bot* run for every comment; a skipped run means the comment had no command.
+      - Check that the comment line starts with ``@pq-bot`` and that you have write access. The *Actions* tab
+        shows a *PQ Bot* run for every pull request and comment; a skipped run means there was nothing to do.
     * - *PQ Bot did not review this pull request.*
       - The comment gives the reason, for example a diff above the limits or a missing ``PQ_BOT_MODEL``.
     * - *PQ Bot could not finish the review.*
@@ -92,7 +99,9 @@ If there is no review
 How it works
 ************
 
-The workflow ``.github/workflows/pq-bot.yml`` starts on every pull request comment that mentions the bot.
+The workflow ``.github/workflows/pq-bot.yml`` starts when a pull request is opened or marked ready, and on every
+pull request comment that mentions the bot. It runs the code of the target branch and never checks out the code of
+the pull request.
 ``scripts/pq_bot_review.py`` checks the command and the write access and collects the diff. OpenCode then runs the
 agent ``.opencode/agents/pq-reviewer.md``, which may not use any tool, with the diff as its only input. The
 script keeps only comments on added lines and posts them.
