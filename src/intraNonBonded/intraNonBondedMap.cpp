@@ -199,10 +199,7 @@ namespace intraNonBonded
             _molecule.addAtomForce(atomIdx1, forcexyz);
             _molecule.addAtomForce(atomIdx2, -forcexyz);
 
-            _molecule.addAtomShiftVirial(
-                atomIdx1,
-                tensorProduct(txyz, forcexyz)
-            );
+            _molecule.addAtomShiftVirial(atomIdx1, txyz, forcexyz);
         }
 
         return {coulombEnergy, nonCoulombEnergy};

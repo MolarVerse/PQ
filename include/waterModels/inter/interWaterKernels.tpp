@@ -107,7 +107,7 @@ namespace waterModel
             atom1.add_force(forcexyz);
             atom2.add_force(-forcexyz);
 
-            atom1.add_shiftVirial(tensorProduct(txyz, forcexyz));
+            atom1.addShiftVirial(txyz, forcexyz);
         }
     }
 
@@ -155,7 +155,7 @@ namespace waterModel
             atom1.add_force(forcexyz);
             atom2.add_force(-forcexyz);
 
-            atom1.add_shiftVirial(tensorProduct(txyz, forcexyz));
+            atom1.addShiftVirial(txyz, forcexyz);
         }
     }
 
@@ -211,7 +211,7 @@ namespace waterModel
 
             atom1.add_force(forcexyz);
 
-            atom1.add_shiftVirial(tensorProduct(txyz, forcexyz));
+            atom1.addShiftVirial(txyz, forcexyz);
         }
     }
 

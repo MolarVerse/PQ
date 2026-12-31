@@ -90,12 +90,13 @@ namespace molsys
 
         void resetQMCharge();
 
+        void addShiftVirial(const Pos3D &shift, const Force3D &force);
+
         ADDER(_position);
         ADDER(_velocity);
         ADDER(_force);
         ADDER(_forceInner);
         ADDER(_forceOuter);
-        ADDER(_shiftVirial);
 
         CONST_GETTER_SETTER(_isActive);
 
@@ -122,6 +123,26 @@ namespace molsys
         CONST_GETTER_SETTER(_forceOuter);
         CONST_GETTER_SETTER(_shiftVirial);
     };
+
+    /**
+     * @brief add shift vector times force to the shift virial
+     *
+     * @details only the rows of the box axes the pair is shifted along change
+     *
+     * @param shift shift vector of the pair (zero if both atoms are in the
+     * same periodic image)
+     * @param force force of the pair on this atom
+     */
+    inline void Atom::addShiftVirial(const Pos3D &shift, const Force3D &force)
+    {
+        for (size_t row = 0; row < 3; ++row)
+        {
+            if (shift[row] != Pos::zero())
+            {
+                _shiftVirial[row] += shift[row] * force;
+            }
+        }
+    }
 
 }   // namespace molsys
 

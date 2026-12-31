@@ -494,18 +494,21 @@ namespace molsys
     }
 
     /**
-     * @brief add to the current shift virial of the atom by index
+     * @brief add shift vector times force to the shift virial of the atom by
+     * index
      *
      * @param index
-     * @param shiftVirial
+     * @param shift
+     * @param force
      */
     template <>
     inline void BasicMolView<false>::addAtomShiftVirial(
-        MolecularAtomIndex  index,
-        const VirialPerMol &shiftVirial
+        MolecularAtomIndex index,
+        const Pos3D       &shift,
+        const Force3D     &force
     )
     {
-        _atoms[index.get()].add_shiftVirial(shiftVirial);
+        _atoms[index.get()].addShiftVirial(shift, force);
     }
 
     /**

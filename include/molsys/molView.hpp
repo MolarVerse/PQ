@@ -111,8 +111,9 @@ namespace molsys
         void addAtomVelocity(MolecularAtomIndex index, const Vel3D &velocity);
         void addAtomForce(MolecularAtomIndex index, const Force3D &force);
         void addAtomShiftVirial(
-            MolecularAtomIndex  index,
-            const VirialPerMol &shiftVirial
+            MolecularAtomIndex index,
+            const Pos3D       &shift,
+            const Force3D     &force
         );
         void setAtomPosition(MolecularAtomIndex index, const Pos3D &position);
         void setAtomVelocity(MolecularAtomIndex index, const Vel3D &velocity);

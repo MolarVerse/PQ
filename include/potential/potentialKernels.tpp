@@ -148,7 +148,7 @@ namespace pot
             atom1.add_force(forcexyz);
             atom2.add_force(-forcexyz);
 
-            atom1.add_shiftVirial(tensorProduct(txyz, forcexyz));
+            atom1.addShiftVirial(txyz, forcexyz);
         }
 
         return {coulombEnergy, nonCoulombEnergy};
@@ -209,7 +209,7 @@ namespace pot
             atom1.add_force(forcexyz);
             atom2.add_force(-forcexyz);
 
-            atom1.add_shiftVirial(tensorProduct(txyz, forcexyz));
+            atom1.addShiftVirial(txyz, forcexyz);
         }
 
         return coulombEnergy;
@@ -308,7 +308,7 @@ namespace pot
 
             atom1.add_force(forcexyz);
 
-            atom1.add_shiftVirial(tensorProduct(txyz, forcexyz));
+            atom1.addShiftVirial(txyz, forcexyz);
         }
 
         return {coulombEnergy, nonCoulombEnergy};
