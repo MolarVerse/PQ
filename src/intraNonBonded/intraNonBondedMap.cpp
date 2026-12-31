@@ -141,6 +141,8 @@ namespace intraNonBonded
 
         if (distance < potentialSettings.get_coulombRadiusCutoff())
         {
+            const bool isShifted = txyz != Pos3D::zero();
+
             const auto charge1 = _molecule.getPartialCharge(atomIdx1);
             const auto charge2 = _molecule.getPartialCharge(atomIdx2);
 
@@ -199,7 +201,14 @@ namespace intraNonBonded
             _molecule.addAtomForce(atomIdx1, forcexyz);
             _molecule.addAtomForce(atomIdx2, -forcexyz);
 
-            _molecule.addAtomShiftVirial(atomIdx1, txyz, forcexyz);
+            if (isShifted)
+            {
+                // recomputed: only isShifted is kept across the calls above
+                const auto shift = dPos - (_molecule.getAtomPosition(atomIdx1) -
+                                           _molecule.getAtomPosition(atomIdx2));
+
+                _molecule.addAtomShiftVirial(atomIdx1, shift, forcexyz);
+            }
         }
 
         return {coulombEnergy, nonCoulombEnergy};
