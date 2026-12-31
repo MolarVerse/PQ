@@ -17,7 +17,7 @@ in a 20 Å box): `PQ run.in`.
 | `__CHARGE__` | total charge of the QM region |
 | `__CELL__` | the `&CELL` block, from the simulation box |
 | `__COORD__` | the `&COORD` block, from the current positions |
-| `__POISSON__` | the `&POISSON` block that matches the cell (optional) |
+| `__POISSON__` | the `&POISSON` block that matches the cell (required for an isolated system, unless the template has its own non-periodic `&POISSON`) |
 
 The template must use `RUN_TYPE ENERGY_FORCE`, print the forces and the
 Mulliken charges, and, in periodic runs, request the analytical stress tensor

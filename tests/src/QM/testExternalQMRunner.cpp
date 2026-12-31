@@ -1341,6 +1341,23 @@ TEST_F(QMWriterTest, cp2kCoordsAreXyzInAngstromWithAnEmptyCommentLine)
     );
 }
 
+TEST_F(QMWriterTest, cp2kCoordsThatCannotBeWrittenAreAnError)
+{
+    Settings settings;
+    settings.qmSettings.set_qmMethodByUser(QMMethod::CP2K);
+    auto runner =
+        QM::Cp2kRunner(settings.qmSettings, settings.externalQMSettings);
+
+    // a directory of that name makes opening the file for writing fail
+    std::filesystem::create_directory("cp2k_coord.xyz");
+
+    EXPECT_THROW_MSG(
+        _writeCoordsFile(runner, _simulationBox),
+        exc::InputFileException,
+        "Cannot write the CP2K coordinate file \"cp2k_coord.xyz\"."
+    );
+}
+
 TEST_F(QMWriterTest, cp2kCoordsOfAPeriodicSystemCarryTheLatticeVectors)
 {
     Settings settings;

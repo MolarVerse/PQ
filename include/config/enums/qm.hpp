@@ -69,6 +69,18 @@ namespace mstd
 #undef QM_METHOD_LIST
 
 /**
+ * @brief whether a QM method can be used for hybrid (QM/MM) calculations
+ *
+ * @param qmMethod
+ * @return true for dftbplus, turbomole and orca
+ */
+constexpr bool supportsHybrid(QMMethod qmMethod)
+{
+    return qmMethod == QMMethod::DFTBPLUS || qmMethod == QMMethod::TURBOMOLE ||
+           qmMethod == QMMethod::ORCA;
+}
+
+/**
  * @brief enum MaceModel
  *
  */

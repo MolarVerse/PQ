@@ -56,8 +56,19 @@ def read_geometry(path):
     return symbols, positions, cell
 
 
+def strip_comment(line):
+    """Cut a line at the first '#' or '!' outside double quotes, as CP2K does."""
+    quoted = False
+    for index, character in enumerate(line):
+        if character == '"':
+            quoted = not quoted
+        elif character in "#!" and not quoted:
+            return line[:index]
+    return line
+
+
 def strip_comments(template):
-    return "\n".join(line.split("#", 1)[0] for line in template.splitlines())
+    return "\n".join(strip_comment(line) for line in template.splitlines())
 
 
 def validate_template(template):
@@ -82,6 +93,13 @@ def build_input(template, symbols, positions, cell, charge):
         cell_block = (f"&CELL\n  ABC {size[0]:.10f} {size[1]:.10f} {size[2]:.10f}\n"
                       "  PERIODIC NONE\n&END CELL")
         poisson = "&POISSON\n  PERIODIC NONE\n  POISSON_SOLVER WAVELET\n&END POISSON"
+        # CP2K's default Poisson solver is periodic, which would contradict the
+        # non-periodic cell above.
+        plain = strip_comments(template)
+        if "__POISSON__" not in plain and not re.search(
+                r"^\s*&POISSON\b", plain, re.I | re.M):
+            raise ValueError("An isolated system needs __POISSON__ or a non-periodic "
+                             "&POISSON block in the CP2K template")
         positions = shifted
     else:
         cell_block = "&CELL\n" + "".join(
@@ -147,9 +165,11 @@ def parse_charges(text, symbols, charge):
         raise ValueError("Missing Mulliken charges; add '&MULLIKEN ON' to DFT/PRINT")
     rows = []
     for line in text[start:].splitlines()[1:]:
-        match = re.match(r"\s*(\d+)\s+([A-Za-z]+)\s+\d+\s+" + NUMBER + r"\s+("
-                         + NUMBER + r")\s*$", line)
-        if not match:
+        match = re.match(r"\s*(\d+)\s+([A-Za-z]+)\s+\d+((?:\s+" + NUMBER + r")+)\s*$", line)
+        # closed shell: population, net charge; spin-polarized: alpha and beta
+        # population, net charge, spin moment
+        columns = match.group(3).split() if match else []
+        if len(columns) not in (2, 4):
             if rows:
                 break
             continue
@@ -157,7 +177,7 @@ def parse_charges(text, symbols, charge):
             raise ValueError("CP2K charge order does not match the QM atoms")
         if match.group(2).lower() != symbols[len(rows)].lower():
             raise ValueError("CP2K charge elements do not match the QM atoms")
-        rows.append(number(match.group(3)))
+        rows.append(number(columns[-1] if len(columns) == 2 else columns[2]))
     if len(rows) != len(symbols):
         raise ValueError("Incomplete CP2K Mulliken charges")
     if abs(sum(rows) - charge) > max(1e-4, len(rows) * 1e-6):
@@ -208,7 +228,12 @@ def main(argv):
         raise ValueError("reset and use_pc must be 0 or 1")
     if argv[2] == "1":
         raise ValueError("The CP2K driver does not support point charges (QM/MM)")
-    template = Path(argv[3]).read_text()
+    template_path = Path(argv[3])
+    for generated in (Path("cp2k_pq.inp"), Path("cp2k_pq.out")):
+        if generated.exists() and template_path.samefile(generated):
+            raise ValueError(f"cp2k_file must not be {generated}: the driver "
+                             "overwrites it in every step")
+    template = template_path.read_text()
     validate_template(template)
     symbols, positions, cell = read_geometry("cp2k_coord.xyz")
     text = run_cp2k(find_executable(),

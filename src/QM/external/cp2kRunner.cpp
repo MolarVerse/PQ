@@ -46,6 +46,8 @@ namespace QM
      * non-periodic systems it is empty.
      *
      * @param simulationBox
+     *
+     * @throws exc::InputFileException if the file cannot be written
      */
     void Cp2kRunner::_writeCoordsFile(
         const molsys::SimulationBox &simulationBox
@@ -90,6 +92,15 @@ namespace QM
             );
         }
         file.close();
+
+        // a stale file that cannot be overwritten would make CP2K run on the
+        // geometry of an earlier step
+        if (!file)
+        {
+            throw exc::InputFileException(
+                "Cannot write the CP2K coordinate file \"cp2k_coord.xyz\"."
+            );
+        }
     }
 
     /**

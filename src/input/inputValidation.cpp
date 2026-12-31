@@ -88,6 +88,10 @@ namespace input
                 settings.dftbSettings
             );
         }
+        if (isHybridJobType(jobType))
+        {
+            _validateHybridQMMethod(settings.qmSettings.get_qmMethod());
+        }
         _validateThermostat(
             settings.simulationBoxSettings,
             settings.thermostatSettings
@@ -102,6 +106,32 @@ namespace input
             settings.potentialSettings.get_coulombLRType()
         );
         _validateRingPolymer(settings.generalSettings.get_jobType());
+    }
+
+    /**
+     * @brief validates that the QM method can be used for QM/MM
+     *
+     * @details mirrors HybridSetup::validateQMMethod, so that the validation
+     * modes of PQ reject what the start of the simulation rejects
+     *
+     * @param qmMethod
+     *
+     * @throws exc::InputFileException if the QM method does not support
+     * hybrid type calculations
+     */
+    void InputFileReader::_validateHybridQMMethod(QMMethod qmMethod)
+    {
+        if (!supportsHybrid(qmMethod))
+        {
+            throw exc::InputFileException(
+                std::format(
+                    "QM method \"{}\" is not supported for hybrid type "
+                    "calculations. Supported QM methods are \"dftbplus\", "
+                    "\"turbomole\" and \"orca\".",
+                    QMMethodMeta::toString(qmMethod)
+                )
+            );
+        }
     }
 
     /**

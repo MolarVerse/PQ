@@ -30,7 +30,11 @@ if mode != "nocharges":
         q = 0.1 if i else -0.2
         if mode == "badsum" and i == 0:
             q = -0.5
-        lines.append(f"   {i + 1}   {'O' if i == 0 else 'H'}   1   6.0   {q}\n")
+        element = "O" if i == 0 else "H"
+        if mode == "spin":  # alpha and beta population, net charge, spin moment
+            lines.append(f"   {i + 1}   {element}   1   3.0   3.0   {q}   0.5\n")
+        else:
+            lines.append(f"   {i + 1}   {element}   1   6.0   {q}\n")
 lines.append(" ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]   -17.5\n")
 if mode != "noforces":
     lines.append(" FORCES| Atomic forces [hartree/bohr]\n FORCES|   Atom x y z |f|\n")
@@ -159,6 +163,42 @@ class Cp2kScriptTest(unittest.TestCase):
                                 env=self.env, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Usage", result.stderr)
+
+    def test_spin_polarized_charges_use_the_net_charge_column(self):
+        self.run_script(mode="spin")
+        charges = (self.work / "qm_charges").read_text().split()
+        self.assertEqual([round(float(value), 6) for value in charges], [-0.2, 0.1, 0.1])
+
+    def test_a_template_that_is_the_generated_input_or_output_is_rejected(self):
+        for name in ("cp2k_pq.inp", "cp2k_pq.out"):
+            (self.work / name).write_text(TEMPLATE)
+            result = self.run_script(ok=False, template=name)
+            self.assertIn(f"cp2k_file must not be {name}", result.stderr)
+            self.assertEqual((self.work / name).read_text(), TEMPLATE)
+
+    def test_comment_markers_inside_quotes_are_kept_and_others_removed(self):
+        (self.work / "quoted").write_text(
+            TEMPLATE + '\n  BASIS_SET_FILE_NAME "basis#local!" ! drop __POISSON__ now\n')
+        self.run_script(template="quoted")
+        text = (self.work / "calls").read_text()
+        self.assertIn('"basis#local!"', text)
+        self.assertNotIn("drop", text)
+
+    def test_a_placeholder_only_in_a_comment_does_not_count(self):
+        for marker in ("#", "!"):
+            (self.work / "commented").write_text(
+                TEMPLATE.replace("__COORD__", "") + f"\n{marker} __COORD__\n")
+            result = self.run_script(ok=False, template="commented")
+            self.assertIn("missing __COORD__", result.stderr, marker)
+
+    def test_an_isolated_system_needs_a_poisson_block(self):
+        (self.work / "no-poisson").write_text(TEMPLATE.replace("__POISSON__", ""))
+        result = self.run_script(cell="", ok=False, template="no-poisson")
+        self.assertIn("needs __POISSON__", result.stderr)
+        self.run_script(template="no-poisson")  # the periodic default is correct
+        (self.work / "own-poisson").write_text(
+            TEMPLATE.replace("__POISSON__", "&POISSON\n PERIODIC NONE\n&END POISSON"))
+        self.run_script(cell="", template="own-poisson")
 
 
 if __name__ == "__main__":

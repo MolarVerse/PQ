@@ -851,8 +851,13 @@ The external ``cp2k_dft.py`` runner reads this CP2K input template and fills in
 the geometry in every step. The template must contain the placeholders
 ``__CHARGE__`` (total charge of the QM region), ``__CELL__`` (the ``&CELL``
 block, taken from the simulation box), ``__COORD__`` (the ``&COORD`` block) and,
-inside ``&DFT``, optionally ``__POISSON__`` (the matching ``&POISSON`` block:
-periodic for a periodic system, wavelet solver for an isolated one). It has to
+inside ``&DFT``, ``__POISSON__`` (the matching ``&POISSON`` block: periodic for
+a periodic system, wavelet solver for an isolated one; an isolated system needs
+it, or a non-periodic ``&POISSON`` block of its own, because CP2K's default
+solver is periodic). Comments start with ``#`` or ``!`` outside double quotes
+and are removed before the placeholders are filled in. ``cp2k_file`` must not
+be ``cp2k_pq.inp`` or ``cp2k_pq.out``, which the driver writes in every step.
+It has to
 use ``RUN_TYPE ENERGY_FORCE``, print the forces (``&FORCE_EVAL/&PRINT/&FORCES``)
 and the Mulliken charges (``&DFT/&PRINT/&MULLIKEN``), and, for periodic systems,
 set ``STRESS_TENSOR ANALYTICAL`` with ``&FORCE_EVAL/&PRINT/&STRESS_TENSOR``.
