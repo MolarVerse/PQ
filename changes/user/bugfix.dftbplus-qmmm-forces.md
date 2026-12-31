@@ -1,1 +1,1 @@
-- QM/MM with DFTB+ now takes the QM forces from the calculation with the point charges; before, they came from a second, unconverged `dftb+` run and did not match the energy. The energy of a 1 ps NVE run with 81 QM atoms in water drifted by 57.6 kcal/mol, now by 0.4. Each QM step runs `dftb+` once, not twice (#1632).
+- QM/MM with DFTB+: the forces on the QM atoms now match the reported energy, so the total energy no longer drifts. A 1 ps NVE run with 81 QM atoms in water gained 57.6 kcal/mol before and 0.4 now. Each QM step also runs `dftb+` once, not twice (#1632).
