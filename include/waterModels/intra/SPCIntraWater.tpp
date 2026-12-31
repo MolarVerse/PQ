@@ -123,7 +123,8 @@ namespace waterModel
             Quantity   smF       = 0.0;
             const auto smoothing = _getHybridSettings().get_smoothing();
 
-            if (smoothing == HOTSPOT && water.get_molInfo()->get_hybridZone() == SMOOTHING)
+            if (smoothing == HOTSPOT &&
+                water.get_molInfo()->get_hybridZone() == SMOOTHING)
                 smF = water.get_molInfo()->getSmoothingFactor();
 
             physicalData.addVirial(tensorProduct(dOH1, forceOH1) * (1 - smF));
@@ -145,19 +146,23 @@ namespace waterModel
                 "0, both hydrogens on the same ray from the oxygen)"
             );
 
-            auto normalPosition = cross(dOH2, dOH1) / normalDistance;
+            const auto normalPosition = cross(dOH2, dOH1) / normalDistance;
 
-            auto forceAngle = forceMagnitudeAngle / (distOH1 * distOH1);
-            auto forcexyz   = forceAngle * cross(dOH1, normalPosition);
+            // dα/dr for the two hydrogens: the angle changes by rad per length
+            const auto gradientH1 =
+                (cross(dOH1, normalPosition) / (distOH1 * distOH1)) *
+                mstd::units::rad;
+            const auto gradientH2 =
+                (cross(normalPosition, dOH2) / (distOH2 * distOH2)) *
+                mstd::units::rad;
 
-            oxygen.add_force(-forcexyz);
-            hydrogen1.add_force(forcexyz);
+            // forceMagnitudeAngle = -dE/dα in kcal/mol/rad, so kcal/mol/Å
+            const auto forceH1 = forceMagnitudeAngle * gradientH1;
+            const auto forceH2 = forceMagnitudeAngle * gradientH2;
 
-            forceAngle = forceMagnitudeAngle / (distOH2 * distOH2);
-            forcexyz   = forceAngle * cross(normalPosition, dOH2);
-
-            oxygen.add_force(-forcexyz);
-            hydrogen2.add_force(forcexyz);
+            hydrogen1.add_force(forceH1);
+            hydrogen2.add_force(forceH2);
+            oxygen.add_force(-(forceH1 + forceH2));
         }
     }
 
