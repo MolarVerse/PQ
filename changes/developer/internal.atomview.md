@@ -1,0 +1,1 @@
+- Add `AtomView` and `ConstAtomView`: handles to one atom with the accessors of `Atom`, passed by value like `MolView`. The box hands them out with `getAtomViews()`, `getActiveAtomViews()` and `getAtomView(index)`, `MolView` with `getAtomViews()` and `getAtomView(index)` (#1638).

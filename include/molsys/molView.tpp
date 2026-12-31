@@ -24,11 +24,13 @@
 #define MOLSYS__MOL_VIEW_TPP
 
 #include "atom.hpp"
+#include "atomView.hpp"
 #include "box.hpp"
 #include "collectionUtilities.hpp"
 #include "molView.hpp"
 #include "molecule.hpp"
 #include "molsysUtils.hpp"
+#include "views.hpp"
 
 namespace molsys
 {
@@ -227,6 +229,35 @@ namespace molsys
     AtomType BasicMolView<Const>::getAtomType(MolecularAtomIndex index) const
     {
         return _atoms[index.get()].get_atomType();
+    }
+
+    /**
+     * @brief returns a view of the atom by index
+     *
+     * @param index
+     * @return BasicAtomView<Const>
+     */
+    template <bool Const>
+    BasicAtomView<Const> BasicMolView<Const>::getAtomView(
+        MolecularAtomIndex index
+    ) const
+    {
+        return BasicAtomView<Const>{_atoms[index.get()]};
+    }
+
+    /**
+     * @brief returns a view of every atom of the molecule
+     *
+     * @return a range of BasicAtomView<Const>, one per atom in the order of
+     * the molecule
+     */
+    template <bool Const>
+    auto BasicMolView<Const>::getAtomViews() const
+    {
+        // a copy of the span: the range may outlive this view
+        return std::span<AtomT>(_atoms) |
+               pqviews::transform([](AtomT &atom)
+                                  { return BasicAtomView<Const>{atom}; });
     }
 
     /**

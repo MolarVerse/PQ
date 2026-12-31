@@ -26,6 +26,7 @@
 #include <mstd/utils/members.hpp>
 #include <type_traits>
 
+#include "atomView.hpp"
 #include "strongTypes.hpp"
 #include "units/quantity.hpp"
 
@@ -98,6 +99,10 @@ namespace molsys
         std::vector<AtomType> getAtomTypes() const;
         [[nodiscard]]
         std::vector<VdwType> getInternalGlobalVDWTypes() const;
+        [[nodiscard]]
+        BasicAtomView<Const> getAtomView(MolecularAtomIndex index) const;
+        [[nodiscard]]
+        auto getAtomViews() const;
 
         void calculateCenterOfMass(const Box &);
         void reconstructAtomsAroundCenterOfMass(const Box &);

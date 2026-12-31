@@ -1,4 +1,5 @@
 set(source_files
+    testAtomView.cpp
     testMolecule.cpp
     testSimulationBox.cpp
     testCelllist.cpp
