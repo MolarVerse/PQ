@@ -28,6 +28,7 @@
 #include "mathUtilities.hpp"
 #include "simulationBox.hpp"
 #include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 namespace cv
 {
@@ -103,26 +104,28 @@ namespace cv
         if (std::fabs(sinAlpha) < COLINEAR_SINALPHA_THRESHOLD)
             return;
 
-        // force = -dEBias/dR = -dEdCV * dAlpha/dR, expressed via the same
-        // cross-product normal-vector construction as AngleForceField
-        const auto forceMagnitude = -dEdCV;
-
         const auto normalDistance = distance12 * distance13 * sinAlpha;
 
         const auto normalPosition =
             cross(dPosition13, dPosition12) / normalDistance;
 
-        auto force    = forceMagnitude / distance12Squared;
-        auto forcexyz = force * cross(dPosition12, normalPosition);
+        // force = -dEBias/dR = -dEdCV * dAlpha/dR, expressed via the same
+        // cross-product normal-vector construction as AngleForceField
 
-        get_atoms()[0]->add_force(-forcexyz);
-        get_atoms()[1]->add_force(forcexyz);
+        // dα/dr for the two arm atoms: the angle changes by rad per length
+        const auto gradient1 =
+            (cross(dPosition12, normalPosition) / distance12Squared) * rad;
+        const auto gradient2 =
+            (cross(normalPosition, dPosition13) / distance13Squared) * rad;
 
-        force    = forceMagnitude / distance13Squared;
-        forcexyz = force * cross(normalPosition, dPosition13);
+        // kcal/mol/rad × rad/Å = kcal/mol/Å
+        const auto force1 = -dEdCV * gradient1;
+        const auto force2 = -dEdCV * gradient2;
 
-        get_atoms()[0]->add_force(-forcexyz);
-        get_atoms()[2]->add_force(forcexyz);
+        // vertex atom: forces sum to zero
+        get_atoms()[1]->add_force(force1);
+        get_atoms()[2]->add_force(force2);
+        get_atoms()[0]->add_force(-(force1 + force2));
     }
 
     /**
