@@ -97,6 +97,12 @@ namespace QM
             const std::string           &pointChargeFileName
         );
 
+        void _readStressTensorFile(
+            const molsys::Box          &box,
+            physicalData::PhysicalData &physicalData,
+            const std::string          &stressFileName
+        ) const;
+
         virtual void _readStressTensor(
             const molsys::Box          &box,
             physicalData::PhysicalData &physicalData,

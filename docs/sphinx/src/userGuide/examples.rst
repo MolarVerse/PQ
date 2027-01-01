@@ -74,6 +74,9 @@ be run from its own directory so relative setup-file paths resolve as intended.
     * - ``examples/orca``
       - ORCA QM-MD
       - HF, DFT and RI-MP2 with the bundled ORCA drivers; needs ORCA, see the ``README.md`` in the folder.
+    * - ``examples/cp2k``
+      - CP2K QM-MD
+      - Periodic PBE DFT of water with the bundled CP2K driver, including the stress tensor; needs CP2K, see the ``README.md`` in the folder.
     * - ``examples/potassium_water_qmmm``
       - DFTB+ QM/MM
       - Hybrid QM/MM simulation of a potassium ion in water; ``run-02.in`` continues from the restart file of ``run-01.in``.

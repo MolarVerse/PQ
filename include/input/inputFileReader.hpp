@@ -31,6 +31,7 @@
 
 #include "enums/jobType.hpp"
 #include "enums/potential.hpp"
+#include "enums/qm.hpp"
 #include "inputFileParser.hpp"
 #include "units/unit_types.hpp"
 
@@ -100,6 +101,7 @@ namespace input
 
         static void _validateRequiredKeywords(const Settings &settings);
         void        _validateTimings(const Settings &settings) const;
+        static void _validateHybridQMMethod(QMMethod qmMethod);
         void        _validateQM(
                    const QMSettings   &qmSettings,
                    const MaceSettings &maceSettings,

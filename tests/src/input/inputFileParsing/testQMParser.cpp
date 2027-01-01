@@ -75,6 +75,14 @@ TEST_F(TestInputFileReader, parseQMMethod)
     ));
     _clearParser(parser);
 
+    parseFunc({"qm_prog", "=", "cp2k"}, 0);
+    EXPECT_EQ(settings.qmSettings.get_qmMethod(), CP2K);
+    EXPECT_TRUE(settings.qmSettings.isExternalQMRunner());
+    EXPECT_TRUE(settings.referenceSettings.get_referenceFileNames().contains(
+        ReferenceFiles::CP2K_FILE
+    ));
+    _clearParser(parser);
+
     parseFunc({"qm_prog", "=", "turbomole"}, 0);
     EXPECT_EQ(settings.qmSettings.get_qmMethod(), TURBOMOLE);
     EXPECT_TRUE(settings.referenceSettings.get_referenceFileNames().contains(
@@ -142,7 +150,8 @@ TEST_F(TestInputFileReader, parseQMMethod)
         exc::InputFileException,
         "Invalid value \"notAMethod\" for key \"qm_prog\" at line 0 in input "
         "file. Allowed values: dftbplus, ase_dftbplus, ase_xtb, pyscf, "
-        "turbomole, orca, mace (mace_mp, mace_off, mace_anicc, mace_ani), "
+        "turbomole, orca, cp2k, mace (mace_mp, mace_off, mace_anicc, "
+        "mace_ani), "
         "fennol"
     )
 }

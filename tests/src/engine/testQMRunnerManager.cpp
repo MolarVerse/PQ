@@ -24,6 +24,7 @@
 
 #include <memory>
 
+#include "cp2kRunner.hpp"
 #include "dftbplusRunner.hpp"
 #include "enums/qm.hpp"
 #include "exceptions.hpp"
@@ -84,6 +85,18 @@ TEST(TestQMRunnerManager, createsTheExternalRunnerForEachMethod)
         settings.generalSettings
     );
     EXPECT_NE(dynamic_cast<QM::OrcaRunner *>(orca.get()), nullptr);
+
+    settings.qmSettings.set_qmMethodByUser(QMMethod::CP2K);
+    const auto cp2k = QMRunnerManager::createQMRunner(
+        settings.qmSettings,
+        settings.maceSettings,
+        settings.fennolSettings,
+        settings.dftbSettings,
+        settings.xtbSettings,
+        settings.externalQMSettings,
+        settings.generalSettings
+    );
+    EXPECT_NE(dynamic_cast<QM::Cp2kRunner *>(cp2k.get()), nullptr);
 
     EXPECT_NE(dynamic_cast<QM::DFTBPlusRunner *>(dftb.get()), nullptr);
     EXPECT_NE(dynamic_cast<QM::PySCFRunner *>(pyscf.get()), nullptr);

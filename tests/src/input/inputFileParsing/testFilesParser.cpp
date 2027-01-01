@@ -485,6 +485,40 @@ TEST_F(TestInputFileReader, testOrcaFileName)
     EXPECT_EQ(settings.fileSettings.get_orcaFile(), "no-such-orca-template");
 }
 
+TEST_F(TestInputFileReader, testCp2kFileName)
+{
+    Settings                settings;
+    input::FilesInputParser parser{
+        true,
+        settings.fileSettings,
+        settings.generalSettings
+    };
+    const auto  functions = keywordFuncs(parser);
+    const auto &parse     = functions.at("cp2k_file");
+    EXPECT_THROW_MSG(
+        parse({"cp2k_file", "=", "no-such-cp2k-template"}, 0),
+        exc::InputFileException,
+        "Invalid value \"no-such-cp2k-template\" for key \"cp2k_file\" at "
+        "line 0 in input file. Value must be an existing file path."
+    );
+    _clearParser(parser);
+    parse({"cp2k_file", "=", "data/atomSection/testProcess.rst"}, 0);
+    EXPECT_EQ(
+        settings.fileSettings.get_cp2kFile(),
+        "data/atomSection/testProcess.rst"
+    );
+    input::FilesInputParser portable{
+        false,
+        settings.fileSettings,
+        settings.generalSettings
+    };
+    keywordFuncs(portable).at("cp2k_file")(
+        {"cp2k_file", "=", "no-such-cp2k-template"},
+        0
+    );
+    EXPECT_EQ(settings.fileSettings.get_cp2kFile(), "no-such-cp2k-template");
+}
+
 /**
  * @brief without path validation every file keyword takes any name, also one
  * that does not exist, and stores it unchanged
@@ -552,6 +586,11 @@ TEST_F(TestInputFileReader, fileKeywordsWithoutPathValidationAcceptAnyName)
             .keyword = "orca_file",
             .getter  = [](const FileSettings &settings)
             { return settings.get_orcaFile(); }
+        },
+        Case{
+            .keyword = "cp2k_file",
+            .getter  = [](const FileSettings &settings)
+            { return settings.get_cp2kFile(); }
         },
     };
 

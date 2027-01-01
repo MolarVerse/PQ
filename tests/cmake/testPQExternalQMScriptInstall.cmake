@@ -36,7 +36,8 @@ foreach(script IN ITEMS
         orca_hf.py
         orca_dft.py
         orca_common.py
-        orca_scf.py)
+        orca_scf.py
+        cp2k_dft.py)
     if(NOT EXISTS "${STAGING_PREFIX}/share/PQ/scripts/${script}")
         message(FATAL_ERROR "QM script ${script} was not installed")
     endif()

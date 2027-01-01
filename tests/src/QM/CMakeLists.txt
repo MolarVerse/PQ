@@ -59,6 +59,12 @@ add_test(NAME testOrcaScript
             ${PROJECT_SOURCE_DIR}/examples/orca/orca.template)
 set_property(TEST testOrcaScript PROPERTY LABELS QM)
 
+add_test(NAME testCp2kScript
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testCp2kScript.py
+            ${PROJECT_SOURCE_DIR}/src/QM/scripts/cp2k_dft.py
+            ${PROJECT_SOURCE_DIR}/examples/cp2k/cp2k.template)
+set_property(TEST testCp2kScript PROPERTY LABELS QM)
+
 add_test(NAME testOrcaScfScripts
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testOrcaScfScripts.py
             ${PROJECT_SOURCE_DIR}/src/QM/scripts

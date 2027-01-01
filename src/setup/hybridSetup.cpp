@@ -90,8 +90,6 @@ namespace setup
      */
     void HybridSetup::validateQMMethod(QMMethod qmMethod)
     {
-        using enum QMMethod;
-
         const auto errorMsg = std::format(
             "QM method \"{}\" is not supported for hybrid type "
             "calculations. Supported QM methods are \"dftbplus\", "
@@ -100,17 +98,9 @@ namespace setup
 
         );
 
-        switch (qmMethod)
+        if (!supportsHybrid(qmMethod))
         {
-            case DFTBPLUS:
-            case TURBOMOLE:
-            case ORCA: break;
-            case PYSCF:
-            case ASE_DFTBPLUS:
-            case ASE_XTB:
-            case MACE:
-            case FENNOL:
-            case NONE: throw exc::InputFileException(errorMsg);
+            throw exc::InputFileException(errorMsg);
         }
     }
 

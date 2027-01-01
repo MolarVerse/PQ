@@ -1,0 +1,1 @@
+- Reject QM methods without QM/MM support (for example `cp2k` or `pyscf` with `jobtype = qmmm-md`) already in the input validation (`PQ --validate`), with the same message as at the start of a run.

@@ -57,6 +57,7 @@ class FileSettings
     Setting<std::string, "TMFile">   _tmFile{defaults::TM_FILE_DEFAULT};
 
     Setting<std::string, "OrcaFile"> _orcaFile{defaults::ORCA_FILE_DEFAULT};
+    Setting<std::string, "Cp2kFile"> _cp2kFile{defaults::CP2K_FILE_DEFAULT};
     Setting<std::string, "PointChargeFile"> _pointChargeFile{
         defaults::POINTCHARGE_FILE_DEFAULT
     };
@@ -91,6 +92,7 @@ class FileSettings
     SETTING_GETTER_AND_SETTER_BY_USER(_dftbFile);
     SETTING_GETTER_AND_SETTER_BY_USER(_tmFile);
     SETTING_GETTER_AND_SETTER_BY_USER(_orcaFile);
+    SETTING_GETTER_AND_SETTER_BY_USER(_cp2kFile);
 
     SETTING_GETTER_AND_SETTER_BY_USER(_pointChargeFile);
     SETTING_GETTER_AND_SETTER_BY_USER(_qmForcesTempFile);

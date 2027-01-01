@@ -175,6 +175,35 @@ TEST_F(TestInputValidation, requiresNumberOfStepsForMD)
     );
 }
 
+TEST_F(TestInputValidation, qmmmRejectsQMMethodsWithoutHybridSupport)
+{
+    _configureMDJob(JobType::QMMM_MD);
+    _setKeyword("qm_prog");
+
+    // ASE-DFTB+, MACE and FENNOL fail earlier on their own required keywords
+    for (const auto method :
+         {QMMethod::CP2K, QMMethod::PYSCF, QMMethod::ASE_XTB})
+    {
+        _settings.qmSettings.set_qmMethodByUser(method);
+
+        ASSERT_THROW_MSG(
+            _reader->validateInputConfiguration(_settings),
+            exc::InputFileException,
+            "QM method \"" + QMMethodMeta::toString(method) +
+                "\" is not supported for hybrid type calculations. "
+                "Supported QM methods are \"dftbplus\", \"turbomole\" and "
+                "\"orca\"."
+        );
+    }
+
+    for (const auto method :
+         {QMMethod::DFTBPLUS, QMMethod::TURBOMOLE, QMMethod::ORCA})
+    {
+        _settings.qmSettings.set_qmMethodByUser(method);
+        EXPECT_NO_THROW(_reader->validateInputConfiguration(_settings));
+    }
+}
+
 TEST_F(TestInputValidation, requiresNumberOfStepsForOptimization)
 {
     _settings.generalSettings.set_jobTypeByUser(JobType::MM_OPT);

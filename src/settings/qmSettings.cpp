@@ -232,7 +232,8 @@ bool QMSettings::isExternalQMRunner() const
         case QMMethod::DFTBPLUS:
         case QMMethod::PYSCF:
         case QMMethod::TURBOMOLE:
-        case QMMethod::ORCA: return true;
+        case QMMethod::ORCA:
+        case QMMethod::CP2K: return true;
 
         case QMMethod::NONE:
         case QMMethod::ASE_XTB:

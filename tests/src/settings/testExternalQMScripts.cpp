@@ -26,7 +26,7 @@
 
 TEST(ExternalQMScriptsTest, catalogsSupportedPrograms)
 {
-    ASSERT_EQ(cli::externalQMMethods.size(), 4);
+    ASSERT_EQ(cli::externalQMMethods.size(), 5);
     EXPECT_EQ(
         cli::externalQMProgramName(cli::externalQMMethods[0]),
         "dftbplus"
@@ -70,6 +70,14 @@ TEST(ExternalQMScriptsTest, describesBundledScripts)
         "orca_rimp2.py"
     );
     EXPECT_EQ(cli::externalQMProgramName(QMMethod::ORCA), "orca");
+
+    const auto cp2k = cli::externalQMScripts(QMMethod::CP2K);
+    ASSERT_EQ(cp2k.size(), 1);
+    EXPECT_EQ(cp2k.front().name, "cp2k_dft.py");
+    EXPECT_EQ(cp2k.front().requiredFileKeyword, "cp2k_file");
+    EXPECT_TRUE(cli::isExternalQMScript(QMMethod::CP2K, "cp2k_dft.py"));
+    EXPECT_EQ(cli::recommendedExternalQMScript(QMMethod::CP2K), "cp2k_dft.py");
+    EXPECT_EQ(cli::externalQMProgramName(QMMethod::CP2K), "cp2k");
 
     const auto turbomole = cli::externalQMScripts(QMMethod::TURBOMOLE);
     ASSERT_EQ(turbomole.size(), 2);

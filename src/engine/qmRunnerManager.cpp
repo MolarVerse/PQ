@@ -25,6 +25,7 @@
 #include <memory>
 #include <utility>
 
+#include "cp2kRunner.hpp"
 #include "dftbplusRunner.hpp"
 #include "enums/qm.hpp"
 #include "exceptions.hpp"
@@ -108,6 +109,12 @@ namespace engine
 
             case ORCA:
                 return std::make_shared<QM::OrcaRunner>(
+                    qmSettings,
+                    externalQMSettings
+                );
+
+            case CP2K:
+                return std::make_shared<QM::Cp2kRunner>(
                     qmSettings,
                     externalQMSettings
                 );

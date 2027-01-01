@@ -387,6 +387,36 @@ if(EXPECTED_SHARED AND NOT EXPECTED_SINGULARITY)
     assert_valid("orca-default.in" installed)
 endif()
 
+# CP2K is available without ASE and accepts a custom template path.
+file(WRITE "${VALIDATION_WORK_DIR}/cp2k.in"
+    "jobtype = qm-md;\n"
+    "nstep = 1;\n"
+    "timestep = 0.5;\n"
+    "qm_prog = cp2k;\n"
+    "qm_script = cp2k_dft.py;\n"
+    "cp2k_file = custom-cp2k.template;\n"
+    "start_file = start.rst;\n")
+assert_valid("cp2k.in" portable)
+if(EXPECTED_SHARED AND NOT EXPECTED_SINGULARITY)
+    assert_invalid("cp2k.in" installed "cp2k_file.*existing file path")
+    file(WRITE "${VALIDATION_WORK_DIR}/custom-cp2k.template" "")
+    assert_valid("cp2k.in" installed)
+endif()
+
+file(WRITE "${VALIDATION_WORK_DIR}/cp2k-default.in"
+    "jobtype = qm-md;\n"
+    "nstep = 1;\n"
+    "timestep = 0.5;\n"
+    "qm_prog = cp2k;\n"
+    "qm_script = cp2k_dft.py;\n"
+    "start_file = start.rst;\n")
+assert_valid("cp2k-default.in" portable)
+if(EXPECTED_SHARED AND NOT EXPECTED_SINGULARITY)
+    assert_invalid("cp2k-default.in" installed "CP2K template.*does not exist")
+    file(WRITE "${VALIDATION_WORK_DIR}/cp2k.template" "")
+    assert_valid("cp2k-default.in" installed)
+endif()
+
 foreach(scf_script IN ITEMS orca_hf.py orca_dft.py)
     file(WRITE "${VALIDATION_WORK_DIR}/orca-scf.in"
         "jobtype = qm-md;\n"

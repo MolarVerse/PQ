@@ -63,6 +63,7 @@ namespace input
         void addDFTBFileKey();
         void addTMFileKey();
         void addOrcaFileKey();
+        void addCp2kFileKey();
         void addCVFileKey();
     };
 

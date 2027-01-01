@@ -57,6 +57,7 @@ mshake_file                         false      data/atomSection/testProcess.rst
 dftb_file                           false      data/atomSection/testProcess.rst
 turbomole_file                      false      data/atomSection/testProcess.rst
 orca_file                           false      data/atomSection/testProcess.rst
+cp2k_file                           false      data/atomSection/testProcess.rst
 
 integrator                          false      v-verlet
 
