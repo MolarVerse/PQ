@@ -52,6 +52,7 @@ namespace out
        private:
         std::filesystem::path      _path;
         zarr::Codec                _codec;
+        bool                       _overwrite;
         std::size_t                _nAtoms = 0;
         std::vector<h5md::Element> _layout;
         std::vector<zarr::Element> _elements;
@@ -75,6 +76,7 @@ namespace out
         void close();
 
        private:
+        void _checkTarget() const;
         void _init(const Frame &frame);
     };
 

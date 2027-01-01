@@ -28,6 +28,7 @@
 #include <ranges>
 #include <span>
 #include <string>
+#include <system_error>
 #include <variant>
 #include <vector>
 
@@ -42,7 +43,8 @@
 namespace out
 {
     /**
-     * @brief create the store directory, its root group and the H5MD header
+     * @brief check that the store may be written; the store is created with
+     * the first frame, so a run without frames leaves no directory
      *
      * @details the chunks are zstd compressed if PQ was built with zstd
      *
@@ -62,12 +64,26 @@ namespace out
           _codec(
               zarr::zstdAvailable() ? zarr::Codec::ZSTD : zarr::Codec::BYTES
           ),
+          _overwrite(overwrite),
           _outputUnits(unitSettings.getH5MDOutputUnits()),
           _unitSettings(unitSettings)
     {
+        _checkTarget();
+    }
+
+    /**
+     * @brief check that the target may be replaced by a new store
+     *
+     * @throw InputFileException if the target exists and overwrite is false,
+     * or if it is a directory without zarr.json
+     */
+    void ZarrOutput::_checkTarget() const
+    {
+        const auto fileName = _path.string();
+
         if (std::filesystem::exists(_path))
         {
-            if (!overwrite)
+            if (!_overwrite)
             {
                 throw exc::InputFileException(
                     "File already exists - fileName = " + fileName
@@ -83,17 +99,6 @@ namespace out
                     fileName
                 );
             }
-
-            std::filesystem::remove_all(_path);
-        }
-
-        zarr::writeGroup(_path, {});
-        for (const auto &group : h5md::fileGroups())
-        {
-            zarr::writeGroup(
-                _path / group.path,
-                zarr::jsonAttributes(group.attributes)
-            );
         }
     }
 
@@ -106,7 +111,8 @@ namespace out
      * @param step
      * @param time
      *
-     * @throw InputFileException if the number of atoms changed
+     * @throw InputFileException if the number of atoms changed, or if at the
+     * first frame the target may not be replaced
      */
     void ZarrOutput::write(const Frame &frame, size_t step, const Time &time)
     {
@@ -145,7 +151,8 @@ namespace out
     }
 
     /**
-     * @brief create the groups, arrays and elements of the first frame
+     * @brief replace an old store by the root group, the H5MD header and the
+     * groups, arrays and elements of the first frame
      *
      * @details datasets of names are attributes of their group, numbers
      * are arrays
@@ -156,6 +163,32 @@ namespace out
     {
         _nAtoms      = frame.atoms.size();
         _outputUnits = _unitSettings->getH5MDOutputUnits();
+
+        if (_overwrite)
+        {
+            _checkTarget();
+            std::filesystem::remove_all(_path);
+        }
+
+        if (_path.has_parent_path())
+            std::filesystem::create_directories(_path.parent_path());
+
+        std::error_code error;
+        if (!std::filesystem::create_directory(_path, error))
+        {
+            throw exc::InputFileException(
+                "File already exists - fileName = " + _path.string()
+            );
+        }
+
+        zarr::writeGroup(_path, {});
+        for (const auto &group : h5md::fileGroups())
+        {
+            zarr::writeGroup(
+                _path / group.path,
+                zarr::jsonAttributes(group.attributes)
+            );
+        }
 
         for (const auto &group : h5md::frameGroups(_outputUnits))
         {

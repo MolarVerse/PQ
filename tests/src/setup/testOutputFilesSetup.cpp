@@ -54,13 +54,13 @@ namespace
             ".vir",        ".stress",     ".box",        ".rpmd.rst",
             ".rpmd.xyz",   ".rpmd.vel",   ".rpmd.force", ".rpmd.chrg",
             ".rpmd.en",    ".opt",        ".ref",        ".extxyz",
-            ".h5md",       ".ase.traj"
+            ".h5md",       ".ase.traj",   ".traj.zarr"
         };
 
         for (const auto &suffix : suffixes)
         {
             static_cast<void>(
-                std::filesystem::remove((std::string(PREFIX) + suffix).c_str())
+                std::filesystem::remove_all(std::string(PREFIX) + suffix)
             );
         }
     }
@@ -172,13 +172,43 @@ TEST_F(TestSetup, setupOutputFilesMDPathWritesEnabledMetadata)
     cleanupPrefix();
 }
 
+TEST_F(TestSetup, setupOutputFilesWritesNoMetadataWithoutOutput)
+{
+    cleanupPrefix();
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->outputFiles.set_includeOutputMetadataByUser(true);
+    _settings->outputFiles.set_outputFrequencyByUser(0U);
+    _settings->timings.set_numberOfStepsByUser(100U);
+
+    _settings->finalize();
+    engine::MMMDEngine      mdEngine(*_settings);
+    setup::OutputFilesSetup setup(mdEngine);
+    EXPECT_NO_THROW(setup.setup());
+
+    mdEngine.getEnergyOutput().close();
+    mdEngine.getInstantEnergyOutput().close();
+
+    EXPECT_FALSE(std::filesystem::exists(std::string(PREFIX) + ".en"));
+    EXPECT_FALSE(std::filesystem::exists(std::string(PREFIX) + ".instant_en"));
+
+    cleanupPrefix();
+}
+
 TEST_F(TestSetup, setupOutputFilesCreatesNoTrajectoryFilesBeforeTheFirstFrame)
 {
     for (const auto format :
          {TrajectoryFormat::XYZ,
           TrajectoryFormat::EXTXYZ,
-          TrajectoryFormat::ASE})
+          TrajectoryFormat::H5MD,
+          TrajectoryFormat::ASE,
+          TrajectoryFormat::ZARR})
     {
+        if (format == TrajectoryFormat::H5MD && !out::H5mdOutput::available())
+        {
+            continue;
+        }
+
         cleanupPrefix();
         _settings = std::make_unique<Settings>();
         _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
@@ -194,7 +224,14 @@ TEST_F(TestSetup, setupOutputFilesCreatesNoTrajectoryFilesBeforeTheFirstFrame)
         const std::string prefix = PREFIX;
 
         for (const auto *suffix :
-             {".xyz", ".vel", ".force", ".chrg", ".extxyz", ".ase.traj"})
+             {".xyz",
+              ".vel",
+              ".force",
+              ".chrg",
+              ".extxyz",
+              ".h5md",
+              ".ase.traj",
+              ".traj.zarr"})
         {
             EXPECT_FALSE(std::filesystem::exists(prefix + suffix)) << suffix;
         }
@@ -225,7 +262,7 @@ TEST_F(TestSetup, h5mdTrajectoryNeedsHdf5)
 
     {
         engine::MMMDEngine mdEngine(*_settings);
-        EXPECT_TRUE(std::filesystem::exists(std::string(PREFIX) + ".h5md"));
+        EXPECT_FALSE(std::filesystem::exists(std::string(PREFIX) + ".h5md"));
     }
 
     cleanupPrefix();
@@ -248,7 +285,7 @@ TEST_F(TestSetup, setupOutputFilesMDPathZarrReplacesTrajectoryFiles)
         setup::OutputFilesSetup setup(mdEngine);
         EXPECT_NO_THROW(setup.setup());
 
-        EXPECT_TRUE(std::filesystem::exists(store + "/zarr.json"));
+        EXPECT_FALSE(std::filesystem::exists(store));
 
         const std::string prefix = PREFIX;
         for (const auto *suffix : {".xyz", ".vel", ".force", ".chrg"})

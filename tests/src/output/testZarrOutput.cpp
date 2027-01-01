@@ -372,6 +372,65 @@ TEST(TestZarrOutput, writesFullChunksBeforeClose)
 }
 
 /**
+ * @brief without frames (output_freq = 0) no store is created
+ *
+ */
+TEST(TestZarrOutput, writesNothingWithoutFrames)
+{
+    const std::filesystem::path path = "testZarrOutputEmpty.traj.zarr";
+    const UnitSettings          unitSettings;
+    std::filesystem::remove_all(path);
+
+    {
+        out::ZarrOutput output{path.string(), false, unitSettings};
+        output.close();
+    }
+
+    EXPECT_FALSE(std::filesystem::exists(path));
+}
+
+/**
+ * @brief a target that appears before the first frame is checked again
+ *
+ */
+TEST(TestZarrOutput, checksTheTargetAgainAtTheFirstFrame)
+{
+    const std::filesystem::path path     = "testZarrOutputLate.traj.zarr";
+    const auto                  fileName = path.string();
+    const UnitSettings          unitSettings;
+    std::filesystem::remove_all(path);
+
+    {
+        out::ZarrOutput output{fileName, false, unitSettings};
+        std::ofstream{path} << "data";
+
+        EXPECT_THROW_MSG(
+            output.write(makeFrame(1), 0, 0.0 * fs),
+            exc::InputFileException,
+            "File already exists - fileName = " + fileName
+        );
+    }
+    EXPECT_TRUE(std::filesystem::is_regular_file(path));
+    std::filesystem::remove_all(path);
+
+    {
+        out::ZarrOutput output{fileName, true, unitSettings};
+        std::filesystem::create_directories(path);
+        std::ofstream{path / "keep.txt"} << "data";
+
+        EXPECT_THROW_MSG(
+            output.write(makeFrame(1), 0, 0.0 * fs),
+            exc::InputFileException,
+            "Directory is not a Zarr store and is not replaced - fileName = " +
+                fileName
+        );
+    }
+    EXPECT_TRUE(std::filesystem::exists(path / "keep.txt"));
+
+    std::filesystem::remove_all(path);
+}
+
+/**
  * @brief errors are reported, not silently ignored
  *
  */
@@ -399,12 +458,18 @@ TEST(TestZarrOutput, throwsOnInvalidUse)
         "File already exists - fileName = " + fileName
     );
 
-    // an existing store is replaced
+    // an existing store is replaced with the first frame
     {
         out::ZarrOutput output{fileName, true, unitSettings};
+        EXPECT_TRUE(std::filesystem::exists(path / "particles"));
+
+        output.write(makeFrame(1), 0, 0.0 * fs);
+        output.close();
     }
-    EXPECT_TRUE(std::filesystem::exists(path / "zarr.json"));
-    EXPECT_FALSE(std::filesystem::exists(path / "particles"));
+    EXPECT_TRUE(contains(
+        metadata(path / "particles" / "all" / "position" / "value"),
+        R"("shape": [1, 1, 3])"
+    ));
 
     // a directory that is not a store is kept
     std::filesystem::remove_all(path);
@@ -420,4 +485,25 @@ TEST(TestZarrOutput, throwsOnInvalidUse)
     EXPECT_TRUE(std::filesystem::exists(path / "keep.txt"));
 
     std::filesystem::remove_all(path);
+}
+
+/**
+ * @brief the store is created with missing parent directories
+ *
+ */
+TEST(TestZarrOutput, createsMissingParentDirectories)
+{
+    const std::filesystem::path root = "testZarrOutputParent";
+    const auto                  path = root / "run" / "traj.zarr";
+    const UnitSettings          unitSettings;
+    std::filesystem::remove_all(root);
+
+    {
+        out::ZarrOutput output{path.string(), false, unitSettings};
+        output.write(makeFrame(1), 0, 0.0 * fs);
+        output.close();
+    }
+
+    EXPECT_TRUE(std::filesystem::exists(path / "zarr.json"));
+    std::filesystem::remove_all(root);
 }
