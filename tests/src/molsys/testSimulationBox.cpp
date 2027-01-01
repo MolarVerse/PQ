@@ -36,6 +36,7 @@
 #include "orthorhombicBox.hpp"
 #include "strongTypes.hpp"
 #include "throwWithMessage.hpp"
+#include "triclinicBox.hpp"
 #include "units/units.hpp"
 #include "vector3d.hpp"
 #include "vectorNear.hpp"
@@ -1061,5 +1062,49 @@ TEST_F(TestSimulationBox, unwrapActiveMoleculesKeepsWholeMoleculesExactly)
             simBox.get_atoms(GlobalAtomIndex{index}).get_position(),
             positions.at(index) * angstrom
         );
+    }
+}
+
+TEST_F(TestSimulationBox, unwrapActiveMoleculesUsesTheNearestImageInSkewCells)
+{
+    molsys::SimulationBox simBox;
+    simBox.setBox(
+        molsys::TriclinicBox{
+            linalg::Vec3D{10.0, 20.0, 10.0} * angstrom,
+            {90.0 * deg, 90.0 * deg, 60.0 * deg},
+            false
+        },
+        false
+    );
+
+    // both displacements are their own nearest image (4.47 Å), but rounding
+    // the fractional coordinates shifts them by the a axis (6.32 Å)
+    const auto positions = std::vector<linalg::Vec3D>{
+        {1.0, 1.0, 1.0},
+        {5.0, -1.0, 1.0},
+        {-3.0, 3.0, 1.0}
+    };
+
+    std::vector<molsys::Atom> atoms(2);
+    atoms[0].set_position(positions[0] * angstrom);
+    atoms[1].set_position(positions[1] * angstrom);
+    simBox.addMolecule(
+        {.molecule = molsys::Molecule{MolType{0}}, .atoms = atoms}
+    );
+
+    std::vector<molsys::Atom> other(1);
+    other[0].set_position(positions[2] * angstrom);
+    simBox.addMolecule(
+        {.molecule = molsys::Molecule{MolType{0}}, .atoms = other}
+    );
+
+    simBox.unwrapActiveMolecules();
+
+    for (std::size_t index = 0; index < positions.size(); ++index)
+    {
+        EXPECT_EQ(
+            simBox.get_atoms(GlobalAtomIndex{index}).get_position(),
+            positions.at(index) * angstrom
+        ) << index;
     }
 }

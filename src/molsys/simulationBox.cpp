@@ -608,13 +608,14 @@ namespace molsys
                 reference = anchor;
             }
 
-            const auto moleculeShift = calcShiftVector(anchor - *reference);
+            const auto moleculeShift =
+                calcMinimumImageShift(anchor - *reference);
 
             for (auto& atom : molecule.get_atoms())
             {
                 const auto position = atom.get_position();
                 atom.set_position(
-                    position - calcShiftVector(position - anchor) -
+                    position - calcMinimumImageShift(position - anchor) -
                     moleculeShift
                 );
             }
@@ -811,6 +812,24 @@ namespace molsys
     Pos3D SimulationBox::calcShiftVector(const Pos3D& position) const
     {
         return _box->calcShiftVector(position);
+    }
+
+    /**
+     * @brief lattice vector from the minimum image of vec to vec
+     *
+     * @details In a triclinic cell rounding the fractional coordinates does
+     * not always give the nearest image, so the image comes from applyPBC.
+     * The result is an exact lattice vector, zero if vec is its own image.
+     *
+     * @param vec
+     * @return Pos3D
+     */
+    Pos3D SimulationBox::calcMinimumImageShift(const Pos3D& vec) const
+    {
+        auto image = vec;
+        _box->applyPBC(image);
+
+        return _box->calcShiftVector(vec - image);
     }
 
     /**
