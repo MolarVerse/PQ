@@ -27,6 +27,7 @@
 #include "integrator.hpp"
 #include "manostat.hpp"
 #include "thermostat.hpp"
+#include "virial.hpp"
 
 #ifdef WITH_MPI
 #include <mpi.h>
@@ -44,6 +45,7 @@ namespace engine
      * - First step of the integrator
      * - Apply thermostat half step
      * - Run QM calculations
+     * - Apply the molecular virial correction of each bead
      * - couple ring polymer beads
      * - Apply thermostat on forces
      * - Second step of the integrator
@@ -66,6 +68,7 @@ namespace engine
         );
 
         qmCalculation();
+        applyMolecularVirialCorrection();
 
         get_constraints().applyDistanceConstraints(
             get_simulationBox(),
@@ -117,6 +120,27 @@ namespace engine
         combineBeads();
 
         _getKinetics().applyTemperatureRamping();
+    }
+
+    /**
+     * @brief apply the intramolecular virial correction to each bead
+     *
+     * @details The bead counterpart of the correction in MDEngine::takeStep.
+     * It does nothing for virial = atomic.
+     */
+    void RingPolymerQMMDEngine::applyMolecularVirialCorrection()
+    {
+        const auto &manostatSettings = getSettings().manostatSettings;
+
+        for (size_t i = 0; i < getRingPolymerBeads().size(); ++i)
+        {
+            getRingPolymerBeadsPhysicalData()[i].addVirial(
+                virial::intraMolecularVirialCorrection(
+                    getRingPolymerBeads()[i],
+                    manostatSettings
+                )
+            );
+        }
     }
 
 /**
