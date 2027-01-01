@@ -486,3 +486,24 @@ TEST(TestZarrOutput, throwsOnInvalidUse)
 
     std::filesystem::remove_all(path);
 }
+
+/**
+ * @brief the store is created with missing parent directories
+ *
+ */
+TEST(TestZarrOutput, createsMissingParentDirectories)
+{
+    const std::filesystem::path root = "testZarrOutputParent";
+    const auto                  path = root / "run" / "traj.zarr";
+    const UnitSettings          unitSettings;
+    std::filesystem::remove_all(root);
+
+    {
+        out::ZarrOutput output{path.string(), false, unitSettings};
+        output.write(makeFrame(1), 0, 0.0 * fs);
+        output.close();
+    }
+
+    EXPECT_TRUE(std::filesystem::exists(path / "zarr.json"));
+    std::filesystem::remove_all(root);
+}

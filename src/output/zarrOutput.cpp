@@ -28,6 +28,7 @@
 #include <ranges>
 #include <span>
 #include <string>
+#include <system_error>
 #include <variant>
 #include <vector>
 
@@ -163,12 +164,17 @@ namespace out
         _nAtoms      = frame.atoms.size();
         _outputUnits = _unitSettings->getH5MDOutputUnits();
 
-        _checkTarget();
-        std::filesystem::remove_all(_path);
+        if (_overwrite)
+        {
+            _checkTarget();
+            std::filesystem::remove_all(_path);
+        }
+
         if (_path.has_parent_path())
             std::filesystem::create_directories(_path.parent_path());
 
-        if (!std::filesystem::create_directory(_path))
+        std::error_code error;
+        if (!std::filesystem::create_directory(_path, error))
         {
             throw exc::InputFileException(
                 "File already exists - fileName = " + _path.string()
