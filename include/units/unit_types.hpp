@@ -98,9 +98,6 @@ using ForceSquared   = mstd::quantity<Force::unit * Force::unit>;
 using Force3D        = linalg::Vector3D<Force>;
 using Force3DSquared = linalg::Vector3D<ForceSquared>;
 
-using AngleGradient   = mstd::quantity<Angle::unit / Pos::unit>;
-using AngleGradient3D = linalg::Vector3D<AngleGradient>;
-
 // synonym for Energy
 using ShiftForce   = mstd::quantity<Force::unit * Distance::unit>;
 using ShiftForce3D = linalg::Vector3D<ShiftForce>;
@@ -150,15 +147,6 @@ using AngularMomentum3D = linalg::Vector3D<AngularMomentum>;
 
 using ForceConstant = mstd::quantity<
     mstd::units::kcal_per_mol / mstd::units::angstrom / mstd::units::angstrom>;
-
-template <typename Q>
-using ForceFor = mstd::quantity<EnergyPerMol::unit / Q::unit>;
-
-template <typename Q>
-using Force3DFor = linalg::Vector3D<ForceFor<Q>>;
-
-template <typename Q>
-using ForceConstantFor = mstd::quantity<EnergyPerMol::unit / Q::unit / Q::unit>;
 
 using Hessian = std::vector<std::vector<ForceConstant>>;
 

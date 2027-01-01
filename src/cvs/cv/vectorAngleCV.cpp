@@ -23,8 +23,7 @@ namespace cv
      *
      * @param valueA The first angle value.
      * @param valueB The second angle value.
-     * @return The difference between the two angles, taking into account
-     * periodicity.
+     * @return The difference between the two angles
      */
     Angle VectorAngleCV::difference(
         const Angle &valueA,

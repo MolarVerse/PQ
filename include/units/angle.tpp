@@ -30,9 +30,10 @@ inline Angle calcAngle(const U &lhs, const U &rhs)
  * @return pair of AngleGradient3D corresponding to the gradients on vecA and
  * vecB
  */
-inline std::pair<AngleGradient3D, AngleGradient3D> calcAngleGradient(
-    const Pos3D &vecA,
-    const Pos3D &vecB,
+template <pq::QuantityLikeVector3D U>
+inline std::pair<AngleGradient3DFor<U>, AngleGradient3DFor<U>> calcAngleGradient(
+    const U     &vecA,
+    const U     &vecB,
     const Angle &angle
 )
 {
@@ -42,7 +43,7 @@ inline std::pair<AngleGradient3D, AngleGradient3D> calcAngleGradient(
 
     if (std::fabs(sinTheta) < COLINEAR_SINALPHA_THRESHOLD)
     {
-        return {AngleGradient3D{}, AngleGradient3D{}};
+        return {AngleGradient3DFor<U>{}, AngleGradient3DFor<U>{}};
     }
 
     const auto unitA    = vecA / normA;

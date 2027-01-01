@@ -2,6 +2,8 @@
 
 #include "constants.hpp"
 #include "mathUtilities.hpp"
+#include "units/angle.hpp"
+#include "units/unit_types.hpp"
 
 namespace cv
 {
@@ -80,7 +82,7 @@ namespace cv
 
         const auto vecN1       = cross(vecU1, vecV1);
         const auto vecN2       = cross(vecU2, vecV2);
-        const auto angleResult = angle(vecN1, vecN2);
+        const auto angleResult = calcAngle(vecN1, vecN2);
 
         return PlaneAngleResult{
             .vecU1 = vecU1,
@@ -92,6 +94,33 @@ namespace cv
             .angle = angleResult
         };
     }
+
+    namespace
+    {
+        /**
+         * @brief Checks if a plane defined by its normal and edge vectors is
+         * regular, meaning that the normal is not nearly zero and the defining
+         * atoms are not collinear.
+         *
+         * @param normal
+         * @param edgeU
+         * @param edgeV
+         * @return true
+         * @return false
+         */
+        bool isRegularPlane(
+            const PosSquared3D &normal,
+            const Pos3D        &edgeU,
+            const Pos3D        &edgeV
+        )
+        {
+            constexpr auto thresholdSquared =
+                COLINEAR_SINALPHA_THRESHOLD * COLINEAR_SINALPHA_THRESHOLD;
+
+            return normSquared(normal) >
+                   thresholdSquared * normSquared(edgeU) * normSquared(edgeV);
+        }
+    }   // namespace
 
     /**
      * @brief Adds forces to the atoms based on the derivative of the angle with
@@ -107,7 +136,49 @@ namespace cv
     {
         const auto &cache = _getCache(simulationBox);
 
-        const auto [forceU1, forceV1] =
-            calcAngleForce(cache.vecU1, cache.vecV1, cache.angle, dEdCV);
+        if (!isRegularPlane(cache.vecN1, cache.vecU1, cache.vecV1) ||
+            !isRegularPlane(cache.vecN2, cache.vecU2, cache.vecV2))
+        {
+            return;
+        }
+
+        // dθ/dn1 and dθ/dn2 in rad/Å²
+        const auto [gradN1, gradN2] =
+            calcAngleGradient(cache.vecN1, cache.vecN2, cache.angle);
+
+        _addPlaneForces(0, 1, 2, cache.vecU1, cache.vecV1, gradN1, dEdCV);
+        _addPlaneForces(3, 4, 5, cache.vecU2, cache.vecV2, gradN2, dEdCV);
+    }
+
+    /**
+     * @brief Adds forces to a single plane defined by three atoms and its edge
+     * vectors.
+     *
+     * @param origin Index of the origin atom of the plane.
+     * @param second Index of the second atom of the plane.
+     * @param third Index of the third atom of the plane.
+     * @param edgeU Edge vector U of the plane.
+     * @param edgeV Edge vector V of the plane.
+     * @param gradN Gradient of the normal vector with respect to the plane's
+     * edges.
+     * @param dEdCV The derivative of the energy with respect to the CV.
+     */
+    void PlaneAngleCV::_addPlaneForces(
+        size_t                                  origin,
+        size_t                                  second,
+        size_t                                  third,
+        const Pos3D                            &edgeU,
+        const Pos3D                            &edgeV,
+        const AngleGradient3DFor<PosSquared3D> &gradN,
+        const AngleForce                       &dEdCV
+    ) const
+    {
+        // kcal/mol/rad × rad/Å = kcal/mol/Å
+        const auto forceSecond = -dEdCV * cross(edgeV, gradN);
+        const auto forceThird  = -dEdCV * cross(gradN, edgeU);
+
+        get_atoms()[second]->add_force(forceSecond);
+        get_atoms()[third]->add_force(forceThird);
+        get_atoms()[origin]->add_force(-(forceSecond + forceThird));
     }
 }   // namespace cv

@@ -29,7 +29,7 @@
 
 #include "cvs/cvInfo/cvSettings.hpp"
 #include "strongTypes.hpp"
-#include "units/unit_types.hpp"
+#include "units/templatedUnitTypes.hpp"
 
 namespace molsys
 {

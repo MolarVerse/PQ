@@ -68,8 +68,13 @@ namespace cv
         ) const override;
 
         void _addPlaneForces(
-            const molsys::SimulationBox &simulationBox,
-            const AngleForce            &dEdCV
+            size_t                                  origin,
+            size_t                                  second,
+            size_t                                  third,
+            const Pos3D                            &edgeU,
+            const Pos3D                            &edgeV,
+            const AngleGradient3DFor<PosSquared3D> &gradN,
+            const AngleForce                       &dEdCV
         ) const;
     };
 }   // namespace cv
