@@ -59,6 +59,8 @@ namespace setup
     /**
      * @brief setup output files
      *
+     * @details the metadata headers are only written if the run writes
+     * energies, so output_freq = 0 leaves no energy files
      */
     void OutputFilesSetup::setup()
     {
@@ -68,10 +70,15 @@ namespace setup
         {
             auto &mdEngine = dynamic_cast<engine::MDEngine &>(_engine);
 
-            if (outputFileSettings.get_includeOutputMetadata())
+            const auto &timings = _engine.getSettings().timings;
+            const auto  writesEnergies =
+                timings.get_numberOfSteps() >=
+                outputFileSettings.get_outputFrequency();
+
+            if (outputFileSettings.get_includeOutputMetadata() &&
+                writesEnergies)
             {
-                const auto timeStep =
-                    _engine.getSettings().timings.get_timeStep();
+                const auto timeStep = timings.get_timeStep();
                 _engine.getEnergyOutput().writeHeader(timeStep);
                 mdEngine.getInstantEnergyOutput().writeHeader(timeStep);
             }

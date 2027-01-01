@@ -1,1 +1,1 @@
-- Fix `output_freq = 0` creating an empty H5MD file or Zarr store: like the other trajectory formats, these are now created with the first frame (#1557).
+- Fix `output_freq = 0` creating an empty H5MD file or Zarr store: like the other trajectory formats, these are now created with the first frame. With `include_output_metadata = true` it no longer creates energy files that hold only a header (#1557).

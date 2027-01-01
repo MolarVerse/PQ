@@ -172,6 +172,29 @@ TEST_F(TestSetup, setupOutputFilesMDPathWritesEnabledMetadata)
     cleanupPrefix();
 }
 
+TEST_F(TestSetup, setupOutputFilesWritesNoMetadataWithoutOutput)
+{
+    cleanupPrefix();
+    _settings->generalSettings.set_jobTypeByUser(JobType::MM_MD);
+    _settings->outputFiles.set_filePrefixByUser(PREFIX);
+    _settings->outputFiles.set_includeOutputMetadataByUser(true);
+    _settings->outputFiles.set_outputFrequencyByUser(0U);
+    _settings->timings.set_numberOfStepsByUser(100U);
+
+    _settings->finalize();
+    engine::MMMDEngine      mdEngine(*_settings);
+    setup::OutputFilesSetup setup(mdEngine);
+    EXPECT_NO_THROW(setup.setup());
+
+    mdEngine.getEnergyOutput().close();
+    mdEngine.getInstantEnergyOutput().close();
+
+    EXPECT_FALSE(std::filesystem::exists(std::string(PREFIX) + ".en"));
+    EXPECT_FALSE(std::filesystem::exists(std::string(PREFIX) + ".instant_en"));
+
+    cleanupPrefix();
+}
+
 TEST_F(TestSetup, setupOutputFilesCreatesNoTrajectoryFilesBeforeTheFirstFrame)
 {
     for (const auto format :

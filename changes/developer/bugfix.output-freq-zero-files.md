@@ -1,1 +1,2 @@
-- `H5mdOutput` and `ZarrOutput` only check the target in the constructor; `H5Fcreate` and the store's root and header groups moved into the first-frame `init`, so a run without frames creates no file (#1557).
+- `H5mdOutput` and `ZarrOutput` check the target in the constructor; `H5Fcreate` and the store's root and header groups moved into the first-frame `init`, so a run without frames creates no file (#1557).
+- `OutputFilesSetup::setup` writes the metadata headers of the energy files only if the run reaches `output_freq`; `ZarrOutput` checks the target again at the first frame (#1557).
