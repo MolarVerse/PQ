@@ -43,6 +43,7 @@ namespace engine
         void takeStep() override;
 
         void qmCalculation();
+        void applyMolecularVirialCorrection();
         void applyThermostatHalfStep();
         void applyThermostat();
         void applyManostat();
