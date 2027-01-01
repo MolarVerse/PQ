@@ -1,0 +1,1 @@
+- Fix QM/MM hotspot smoothing incorrectly adding forces outside the smoothing region in brute-force and cell-list calculations, with and without water models.

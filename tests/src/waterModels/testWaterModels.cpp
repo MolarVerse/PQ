@@ -1221,6 +1221,25 @@ namespace
         return forces;
     }
 
+    std::vector<std::pair<Force3D, ShiftForce3D>> collectNonSmoothingForces(
+        molsys::SimulationBox &simulationBox
+    )
+    {
+        std::vector<std::pair<Force3D, ShiftForce3D>> forces;
+
+        for (const auto &molecule : simulationBox.getMolViewsOutsideZone(
+                 molsys::HybridZone::SMOOTHING
+             ))
+        {
+            for (const auto &atom : molecule.get_atoms())
+            {
+                forces.emplace_back(atom.get_force(), atom.get_shiftForce());
+            }
+        }
+
+        return forces;
+    }
+
     /**
      * @brief runs one inter water strategy over the hybrid water box and
      * returns the energies and the forces after the given stage
@@ -1292,6 +1311,10 @@ namespace
 
         if (stage >= 2)
         {
+            const auto nonSmoothingForces =
+                collectNonSmoothingForces(simulationBox);
+            const auto forcesBeforeSmoothing = collectForces(simulationBox);
+
             water.calculateHotspotSmoothingMMForces(
                 simulationBox,
                 physicalData,
@@ -1299,6 +1322,12 @@ namespace
                 cellList,
                 settings.potentialSettings
             );
+
+            EXPECT_EQ(
+                collectNonSmoothingForces(simulationBox),
+                nonSmoothingForces
+            );
+            EXPECT_NE(collectForces(simulationBox), forcesBeforeSmoothing);
         }
 
         return {
@@ -1470,6 +1499,49 @@ TEST(PotentialTemplates, QmChargesAndOneWayInteractions)
     EXPECT_NE(atom1.get_force(), Force3D::zero());
     EXPECT_EQ(atom2.get_force(), Force3D::zero());
 
+    // Cross the periodic boundary to exercise shift forces as well. The
+    // Coulomb-only one-way kernel must preserve existing forces on atom2.
+    atom2.set_position(linalg::Vec3D{14.2, 0.1, 0.0} * angstrom);
+    atom2.set_qmCharge(0.6 * elementary_charge);
+    atom1.set_force(Force3D::zero());
+    atom2.set_force(Force3D::zero());
+    atom1.set_shiftForce(ShiftForce3D::zero());
+    atom2.set_shiftForce(ShiftForce3D::zero());
+
+    const auto referenceCoulombEnergy =
+        potential.calculateSingleCoulombInteraction<
+            pot::MMChargeTag,
+            pot::QMChargeTag>(
+            box,
+            atom1,
+            atom2,
+            potentialSettings.get_coulombConfig()
+        );
+    const auto referenceForce      = atom1.get_force();
+    const auto referenceShiftForce = atom1.get_shiftForce();
+    const auto secondAtomForce     = atom2.get_force();
+    atom1.set_force(Force3D::zero());
+    atom1.set_shiftForce(ShiftForce3D::zero());
+    atom2.set_shiftForce(referenceShiftForce);
+
+    const auto oneWayCoulombEnergy =
+        potential.calculateSingleCoulombInteractionOneWay<
+            pot::MMChargeTag,
+            pot::QMChargeTag>(
+            box,
+            atom1,
+            atom2,
+            potentialSettings.get_coulombConfig()
+        );
+    EXPECT_NE(referenceCoulombEnergy, EnergyPerMol::zero());
+    EXPECT_NE(referenceForce, Force3D::zero());
+    EXPECT_NE(referenceShiftForce, ShiftForce3D::zero());
+    EXPECT_EQ(oneWayCoulombEnergy, referenceCoulombEnergy);
+    EXPECT_EQ(atom1.get_force(), referenceForce);
+    EXPECT_EQ(atom1.get_shiftForce(), referenceShiftForce);
+    EXPECT_EQ(atom2.get_force(), secondAtomForce);
+    EXPECT_EQ(atom2.get_shiftForce(), referenceShiftForce);
+
     hybridSettings.set_useQMChargesByUser(false);
     EXPECT_DOUBLE_EQ(
         potential.getPartialCharge<pot::QMChargeTag>(atom1).numerical_value_in(
@@ -1569,6 +1641,10 @@ namespace
 
         if (stage >= 2)
         {
+            const auto nonSmoothingForces =
+                collectNonSmoothingForces(simulationBox);
+            const auto forcesBeforeSmoothing = collectForces(simulationBox);
+
             potential.calculateHotspotSmoothingMMForces(
                 simulationBox,
                 physicalData,
@@ -1576,6 +1652,12 @@ namespace
                 settings.waterModelSettings,
                 settings.potentialSettings
             );
+
+            EXPECT_EQ(
+                collectNonSmoothingForces(simulationBox),
+                nonSmoothingForces
+            );
+            EXPECT_NE(collectForces(simulationBox), forcesBeforeSmoothing);
         }
 
         return {

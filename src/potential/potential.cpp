@@ -90,6 +90,16 @@ namespace pot
             const CoulombPotentialConfig &config
         ) const;
 
+    template EnergyPerMol pot::Potential::
+        calculateSingleCoulombInteractionOneWay<
+            pot::MMChargeTag,
+            pot::QMChargeTag>(
+            molsys::Box const &,
+            molsys::Atom &,
+            molsys::Atom &,
+            const CoulombPotentialConfig &config
+        ) const;
+
     template std::pair<EnergyPerMol, EnergyPerMol> pot::Potential::
         calculateSingleInteractionOneWay<pot::MMChargeTag, pot::QMChargeTag>(
             molsys::Box const &,

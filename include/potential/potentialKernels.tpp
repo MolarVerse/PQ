@@ -320,6 +320,68 @@ namespace pot
         return {coulombEnergy, nonCoulombEnergy};
     }
 
+    /**
+     * @brief Calculate one-way single Coulomb interaction between two atoms
+     *
+     * @details This template function computes only the electrostatic
+     * interaction between two atoms in one way, ignoring van der Waals forces. It's
+     * optimized for cases where only Coulombic interactions are needed. The
+     * function applies periodic boundary conditions and respects the
+     * Coulomb cutoff radius.
+     *
+     * @tparam ChargeTag1 Charge type for atom1 (QMChargeTag or MMChargeTag)
+     * @tparam ChargeTag2 Charge type for atom2 (QMChargeTag or MMChargeTag)
+     * @param box Simulation box for periodic boundary conditions
+     * @param atom1 First atom in the interaction pair
+     * @param atom2 Second atom in the interaction pair
+     * @return EnergyPerMol Coulomb energy of the interaction
+     */
+    template <typename ChargeTag1, typename ChargeTag2>
+    EnergyPerMol Potential::calculateSingleCoulombInteractionOneWay(
+        const molsys::Box            &box,
+        molsys::Atom                 &atom1,
+        molsys::Atom                 &atom2,
+        const CoulombPotentialConfig &config
+    ) const
+    {
+        auto coulombEnergy = EnergyPerMol::zero();
+
+        const auto xyz_i = atom1.get_position();
+        const auto xyz_j = atom2.get_position();
+
+        auto dxyz = xyz_i - xyz_j;
+
+        const auto txyz = -box.calcShiftVector(dxyz);
+
+        dxyz += txyz;
+
+        const auto distanceSquared = normSquared(dxyz);
+
+        if (distanceSquared < config.cutoffSquared)
+        {
+            const auto distance = mstd::sqrt(distanceSquared);
+
+            const auto charge_i = getPartialCharge<ChargeTag1>(atom1);
+            const auto charge_j = getPartialCharge<ChargeTag2>(atom2);
+
+            const auto coulombPreFactor = charge_i * charge_j;
+
+            auto [coulE, coulF] =
+                _coulombPotential->calculate(distance, coulombPreFactor);
+            coulombEnergy = coulE;
+
+            const auto forcexyz = dxyz * (coulF / distance);
+
+            const auto shiftForcexyz = forcexyz * txyz;
+
+            atom1.add_force(forcexyz);
+
+            atom1.add_shiftForce(shiftForcexyz);
+        }
+
+        return coulombEnergy;
+    }
+
 }   // namespace pot
 
 #endif   // POTENTIAL__POTENTIAL_KERNELS_TPP

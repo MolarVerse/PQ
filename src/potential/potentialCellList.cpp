@@ -708,7 +708,7 @@ namespace pot
                             for (auto *atom_j : cell_i.getAtoms(mol_j))
                             {
                                 totalCoulombEnergy +=
-                                    calculateSingleCoulombInteraction<
+                                    calculateSingleCoulombInteractionOneWay<
                                         MMChargeTag,
                                         QMChargeTag>(
                                         *box,
@@ -726,7 +726,7 @@ namespace pot
                             for (auto *atom_j : cell_i.getAtoms(mol_j))
                             {
                                 const auto [coulombEnergy, nonCoulombEnergy] =
-                                    calculateSingleInteraction<
+                                    calculateSingleInteractionOneWay<
                                         MMChargeTag,
                                         QMChargeTag>(
                                         *box,
@@ -780,7 +780,7 @@ namespace pot
                                 for (auto *atom_j : cell_j->getAtoms(mol_j))
                                 {
                                     totalCoulombEnergy +=
-                                        calculateSingleCoulombInteraction<
+                                        calculateSingleCoulombInteractionOneWay<
                                             MMChargeTag,
                                             QMChargeTag>(
                                             *box,
@@ -800,7 +800,7 @@ namespace pot
                                 {
                                     const auto
                                         [coulombEnergy, nonCoulombEnergy] =
-                                            calculateSingleInteraction<
+                                            calculateSingleInteractionOneWay<
                                                 MMChargeTag,
                                                 QMChargeTag>(
                                                 *box,
@@ -856,7 +856,7 @@ namespace pot
                                 for (auto *atom_j : cell_i.getAtoms(mol_j))
                                 {
                                     totalCoulombEnergy +=
-                                        calculateSingleCoulombInteraction<
+                                        calculateSingleCoulombInteractionOneWay<
                                             MMChargeTag,
                                             QMChargeTag>(
                                             *box,
@@ -876,7 +876,7 @@ namespace pot
                                 {
                                     const auto
                                         [coulombEnergy, nonCoulombEnergy] =
-                                            calculateSingleInteraction<
+                                            calculateSingleInteractionOneWay<
                                                 MMChargeTag,
                                                 QMChargeTag>(
                                                 *box,

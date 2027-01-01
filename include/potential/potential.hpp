@@ -165,6 +165,15 @@ namespace pot
             const CoulombPotentialConfig &config
         ) const;
 
+        template <typename ChargeTag1, typename ChargeTag2>
+        [[nodiscard]]
+        EnergyPerMol calculateSingleCoulombInteractionOneWay(
+            const molsys::Box            &box,
+            molsys::Atom                 &atom1,
+            molsys::Atom                 &atom2,
+            const CoulombPotentialConfig &config
+        ) const;
+
         template <typename T>
         void makeCoulombPotential(T potential);
 
