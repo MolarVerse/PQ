@@ -154,6 +154,40 @@ TEST(TestCVSpecManager, addAndGet)
 }
 
 /**
+ * @brief contains finds a label, and a spec can be appended without a search
+ */
+TEST(TestCVSpecManager, containsAndAppend)
+{
+    cv::CVSpecManager manager;
+
+    EXPECT_FALSE(manager.contains(CVLabel("bond")));
+
+    manager.appendCVSpec(
+        cv::CVSpec{
+            .label = CVLabel("bond"),
+            .type  = CVType::Distance,
+            .dependencies =
+                cv::AtomicCVDependency{{GlobalAtomIndex{0}, GlobalAtomIndex{3}}}
+        }
+    );
+    manager.appendCVSpec(
+        cv::CVSpec{
+            .label = CVLabel("delta"),
+            .type  = CVType::DifferenceCV,
+            .dependencies =
+                cv::CVofCVDependency{{CVLabel("bond"), CVLabel("bond")}}
+        }
+    );
+
+    EXPECT_TRUE(manager.contains(CVLabel("bond")));
+    EXPECT_TRUE(manager.contains(CVLabel("delta")));
+    EXPECT_FALSE(manager.contains(CVLabel("Bond")));
+    ASSERT_EQ(manager.get_specs().size(), 2);
+    EXPECT_EQ(manager.get_specs()[0].label, CVLabel("bond"));
+    EXPECT_EQ(manager.get_specs()[1].label, CVLabel("delta"));
+}
+
+/**
  * @brief several specs are kept apart by their labels, which are case
  * sensitive
  */

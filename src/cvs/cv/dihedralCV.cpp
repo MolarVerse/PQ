@@ -29,6 +29,7 @@
 #include "mathUtilities.hpp"
 #include "simulationBox.hpp"
 #include "units/unit_types.hpp"
+#include "units/units.hpp"
 
 namespace cv
 {
@@ -144,21 +145,21 @@ namespace cv
             dot(dPosition43, dPosition23) / (distance432Squared * distance23);
         const auto forceVector432 = forceMagnitude * crossPosition432;
 
+        const auto diff123_432 = forceVector123 - forceVector432;
+
         // -dEBias/dPhi, replacing DihedralForceField's own cosine-series
         // derivative -- the raw dPhi/dR construction above is unchanged
-        const auto force = -dEdCV;
+        // dφ/dr of the four atoms: the dihedral changes by rad per length
+        const auto gradient0 = -forceVector12 * rad;
+        const auto gradient1 = (forceVector12 + diff123_432) * rad;
+        const auto gradient2 = (-forceVector43 - diff123_432) * rad;
+        const auto gradient3 = forceVector43 * rad;
 
-        const auto diffForce123_432 = forceVector123 - forceVector432;
-
-        const auto force0 = -force * forceVector12;
-        const auto force1 = force * (forceVector12 + diffForce123_432);
-        const auto force2 = force * (-forceVector43 - diffForce123_432);
-        const auto force3 = force * forceVector43;
-
-        get_atoms()[0]->add_force(force0);
-        get_atoms()[1]->add_force(force1);
-        get_atoms()[2]->add_force(force2);
-        get_atoms()[3]->add_force(force3);
+        // kcal/mol/rad × rad/Å = kcal/mol/Å
+        get_atoms()[0]->add_force(-dEdCV * gradient0);
+        get_atoms()[1]->add_force(-dEdCV * gradient1);
+        get_atoms()[2]->add_force(-dEdCV * gradient2);
+        get_atoms()[3]->add_force(-dEdCV * gradient3);
     }
 
     Angle DihedralCV::difference(

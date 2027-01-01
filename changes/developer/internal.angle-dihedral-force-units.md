@@ -1,0 +1,1 @@
+- Refactor the force calculation in `AngleForceField`, `DihedralForceField`, `AngleCV`, `DihedralCV` and `SPCIntraWater` to compute explicit per-atom gradients with unit-typed `rad` factors, and apply the vertex/central-atom force as the negative sum of the others.

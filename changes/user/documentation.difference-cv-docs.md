@@ -1,0 +1,1 @@
+- Document the difference of two collective variables (`DifferenceCV`, key `cvs=a,b`) in the CV file: its rules, the units and targets of a bias on it, and name it in the descriptions of `enhanced-sampling`, the feature list and the `.enhanced-sampling` file.
