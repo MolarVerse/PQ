@@ -30,6 +30,7 @@
 #include "physicalData.hpp"
 #include "potentialSettings.hpp"
 #include "simulationBox.hpp"
+#include "units/units.hpp"
 
 namespace ff
 {
@@ -122,38 +123,39 @@ namespace ff
         else
             physicalData.addDihedralEnergy(energy);
 
-        auto       forceMagnitude = distance23 / distance123Squared;
-        const auto forceVector12  = forceMagnitude * crossPosition123;
+        auto       factor           = distance23 / distance123Squared;
+        const auto gradientVector12 = factor * crossPosition123;
 
-        forceMagnitude           = distance23 / distance432Squared;
-        const auto forceVector43 = forceMagnitude * crossPosition432;
+        factor                      = distance23 / distance432Squared;
+        const auto gradientVector43 = factor * crossPosition432;
 
-        forceMagnitude =
+        factor =
             dot(dPosition12, dPosition23) / (distance123Squared * distance23);
-        const auto forceVector123 = forceMagnitude * crossPosition123;
+        const auto gradientVector123 = factor * crossPosition123;
 
-        forceMagnitude =
+        factor =
             dot(dPosition43, dPosition23) / (distance432Squared * distance23);
-        const auto forceVector432 = forceMagnitude * crossPosition432;
+        const auto gradientVector432 = factor * crossPosition432;
 
+        const auto diff123_432 = gradientVector123 - gradientVector432;
+
+        // dφ/dr of the four atoms: the dihedral changes by rad per length
+        const auto gradient0 = -gradientVector12 * rad;
+        const auto gradient1 = (gradientVector12 + diff123_432) * rad;
+        const auto gradient2 = (-gradientVector43 - diff123_432) * rad;
+        const auto gradient3 = gradientVector43 * rad;
+
+        // E = k (1 + cos(n φ + δ)), so -dE/dφ = k n sin(n φ + δ) per rad
         const auto sine =
             mstd::sin((_params.frequency * phi) + _params.phaseShift);
-        const auto forceMagnitudeEnergy =
-            _params.forceConstant * _params.frequency * sine;
+        const auto minusDEdPhi =
+            (_params.forceConstant * _params.frequency * sine) / rad;
 
-        const auto diffForce123_432 = forceVector123 - forceVector432;
-
-        const auto force_0 = -forceMagnitudeEnergy * forceVector12;
-        const auto force_1 =
-            forceMagnitudeEnergy * (forceVector12 + diffForce123_432);
-        const auto force_2 =
-            +forceMagnitudeEnergy * (-forceVector43 - diffForce123_432);
-        const auto force_3 = forceMagnitudeEnergy * forceVector43;
-
-        molecule1.addAtomForce(atomIndices[0], force_0);
-        molecule2.addAtomForce(atomIndices[1], force_1);
-        molecule3.addAtomForce(atomIndices[2], force_2);
-        molecule4.addAtomForce(atomIndices[3], force_3);
+        // kcal/mol/rad × rad/Å = kcal/mol/Å
+        molecule1.addAtomForce(atomIndices[0], minusDEdPhi * gradient0);
+        molecule2.addAtomForce(atomIndices[1], minusDEdPhi * gradient1);
+        molecule3.addAtomForce(atomIndices[2], minusDEdPhi * gradient2);
+        molecule4.addAtomForce(atomIndices[3], minusDEdPhi * gradient3);
 
         if (_isLinker)
         {

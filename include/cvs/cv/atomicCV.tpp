@@ -23,6 +23,9 @@
 #ifndef CVS__CV__ATOMIC_CV_TPP
 #define CVS__CV__ATOMIC_CV_TPP
 
+#include <array>
+#include <vector>
+
 #include "atom.hpp"
 #include "cvs/cv/atomicCV.hpp"
 #include "cvs/cv/cachedCollectiveVariable.hpp"
@@ -53,16 +56,41 @@ namespace cv
     {
     }
 
+    /**
+     * @brief Apply the bias force and return its virial
+     *
+     * @details The virial is the sum over the atoms of the minimum image
+     * distance to the first atom times the force the bias added to the atom.
+     * The forces of the atoms before the bias are kept on the stack for up to
+     * stackAtoms atoms (all CVs but large groups), so a call does not allocate.
+     *
+     * @param simulationBox The simulation box containing the atoms
+     * @param force The derivative of the energy with respect to the CV
+     * @return VirialPerMol the virial of the bias force
+     */
     template <typename Q, typename Cache>
     VirialPerMol AtomicCV<Q, Cache>::applyBiasForce(
         const molsys::SimulationBox &simulationBox,
         const ForceFor<Q>           &force
     ) const
     {
-        std::vector<Force3D> forcesPerAtom;
-        forcesPerAtom.reserve(_atoms.size());
-        for (const auto *atom : _atoms)
-            forcesPerAtom.push_back(atom->get_force());
+        constexpr size_t nStackForces = 3;
+
+        // the force of the first atom is not needed, entry i is atom i + 1
+        std::array<Force3D, nStackForces> stackForces;
+        std::vector<Force3D>              heapForces;
+        Force3D                          *forcesBefore = stackForces.data();
+
+        if (_atoms.size() > nStackForces + 1)
+        {
+            heapForces.resize(_atoms.size() - 1);
+            forcesBefore = heapForces.data();
+        }
+
+        for (size_t index = 1; index < _atoms.size(); ++index)
+        {
+            forcesBefore[index - 1] = _atoms[index]->get_force();
+        }
 
         _addForces(simulationBox, force);
 
@@ -75,7 +103,7 @@ namespace cv
             simulationBox.applyPBC(dPosition);
 
             const auto dForce =
-                _atoms[index]->get_force() - forcesPerAtom[index];
+                _atoms[index]->get_force() - forcesBefore[index - 1];
 
             virial += tensorProduct(dPosition, dForce);
         }
