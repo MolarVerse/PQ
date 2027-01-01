@@ -1,0 +1,1 @@
+- Add integration tests of the optimiser convergence criteria: the four energy strategies, the max force and RMS force thresholds, the use of only the criteria set by the input and `use-*-conv`, checked against the Python model of the harmonic bond.

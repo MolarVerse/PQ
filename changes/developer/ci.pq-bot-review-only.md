@@ -1,0 +1,2 @@
+- Reduce PQ Bot to the pull request review: it now reviews a pull request by itself when it is opened or marked ready, and again on a comment line starting with `@pq-bot`. One workflow, one model variable `PQ_BOT_MODEL`, a limit of 100 files and 200,000 characters of diff, and a comment when the bot cannot review. The coworker commands are removed.
+- Move the PQ Bot page to the developer guide and add setup and troubleshooting.
