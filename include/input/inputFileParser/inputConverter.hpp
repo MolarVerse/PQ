@@ -201,16 +201,17 @@ namespace input
      *
      */
     template <>
-    struct Converter<mstd::File> : public ConverterBase<mstd::File>
+    struct Converter<mstd::RegularFile>
+        : public ConverterBase<mstd::RegularFile>
     {
-        using ConverterBase<mstd::File>::ConverterBase;
+        using ConverterBase<mstd::RegularFile>::ConverterBase;
 
         [[nodiscard]]
-        static std::optional<mstd::File> tryParse(std::string_view raw);
+        static std::optional<mstd::RegularFile> tryParse(std::string_view raw);
 
         [[nodiscard]]
         static std::string describeDomain(
-            const std::vector<mstd::File> &notAllowed
+            const std::vector<mstd::RegularFile> &notAllowed
         );
     };
 

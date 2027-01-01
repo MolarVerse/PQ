@@ -354,3 +354,59 @@ TEST_F(TestGyrationRadiusCV, atomsAtTheSamePositionGiveZeroWithoutForce)
         }
     }
 }
+
+/**
+ * @brief the virial of the bias force is the sum of the distance of every atom
+ * to the first one times its force, for few atoms and for a group that does
+ * not fit on the stack
+ */
+TEST_F(TestGyrationRadiusCV, virialIsTheSumOfDistanceTimesForce)
+{
+    _add({1.0, 2.0, 3.0}, 12.0);
+    _add({2.5, 2.2, 3.1}, 1.0);
+    _add({1.4, 3.9, 2.6}, 16.0);
+    _add({0.3, 1.1, 4.2}, 14.0);
+    _add({2.2, 3.3, 4.4}, 1.0);
+    _add({1.9, 0.8, 2.1}, 12.0);
+
+    for (const std::size_t nAtoms :
+         {std::size_t{2}, std::size_t{3}, _atoms.size()})
+    {
+        const std::vector<molsys::Atom *> atoms(
+            _atoms.begin(),
+            _atoms.begin() + static_cast<std::ptrdiff_t>(nAtoms)
+        );
+
+        auto gyrationCV = _makeCV(atoms, false);
+
+        _resetForces(atoms);
+        gyrationCV.clearCache();
+        const auto virial =
+            gyrationCV.applyBiasForce(_simulationBox, cvtest::unitSlope<Pos>());
+
+        for (std::size_t row = 0; row < 3; ++row)
+        {
+            for (std::size_t column = 0; column < 3; ++column)
+            {
+                double expected = 0.0;
+                for (std::size_t atomIndex = 1; atomIndex < nAtoms; ++atomIndex)
+                {
+                    const auto distance =
+                        atoms[atomIndex]->get_position()[row] -
+                        atoms[0]->get_position()[row];
+                    expected +=
+                        distance.numerical_value_in(angstrom) *
+                        atoms[atomIndex]
+                            ->get_force()[column]
+                            .numerical_value_in(kcal_per_mol / angstrom);
+                }
+
+                EXPECT_NEAR(
+                    virial[row][column].numerical_value_in(kcal_per_mol),
+                    expected,
+                    1e-10
+                );
+            }
+        }
+    }
+}

@@ -1,5 +1,6 @@
 add_library(file
     fileExtensions.cpp
+    fileInfo.cpp
 )
 
 target_include_directories(file

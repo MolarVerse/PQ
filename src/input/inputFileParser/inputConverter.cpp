@@ -79,12 +79,12 @@ namespace input
      * @return an optional containing the parsed File if successful,
      *         std::nullopt otherwise
      */
-    std::optional<mstd::File> Converter<mstd::File>::tryParse(
+    std::optional<mstd::RegularFile> Converter<mstd::RegularFile>::tryParse(
         std::string_view raw
     )
     {
-        mstd::File file((std::string(raw)));
-        if (file.exists())
+        mstd::RegularFile file((std::string(raw)));
+        if (file.status() == mstd::FileStatus::Ok)
             return file;
 
         return std::nullopt;
@@ -153,8 +153,8 @@ namespace input
      *
      * @return a string describing the domain
      */
-    std::string Converter<mstd::File>::describeDomain(
-        const std::vector<mstd::File>& notAllowed
+    std::string Converter<mstd::RegularFile>::describeDomain(
+        const std::vector<mstd::RegularFile>& notAllowed
     )
     {
         std::string message = "Value must be an existing file path.";
