@@ -79,9 +79,10 @@ void OutputFileSettings::_register(const FileInfo& fileInfo)
 
     _fileSettings.emplace(
         fileInfo,
-        Setting<mstd::File, "Output File">{
-            mstd::File{DefaultFiles::getDefaultFileName(fileInfo)}
-        }
+        Setting<mstd::File, "Output File">{mstd::File{
+            DefaultFiles::getDefaultFileName(fileInfo),
+            getFileType(fileInfo)
+        }}
     );
 }
 
@@ -257,7 +258,9 @@ void OutputFileSettings::_replaceDefaultValues(const std::string& prefix)
         if (!setting.second.isSetByUser())
         {
             const auto& extension = DefaultFiles::getExtension(setting.first);
-            setting.second.setBySystem(mstd::File{prefix + extension});
+            setting.second.setBySystem(
+                mstd::File{prefix + extension, getFileType(setting.first)}
+            );
         }
     }
 }
@@ -324,7 +327,9 @@ void OutputFileSettings::setFileNameByUser(
     if (!_fileSettings.contains(fileInfo))
         throw exc::InternalException("File info not registered");
 
-    _fileSettings.at(fileInfo).setByUser(mstd::File{name});
+    _fileSettings.at(fileInfo).setByUser(
+        mstd::File{name, getFileType(fileInfo)}
+    );
 }
 
 /**

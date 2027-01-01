@@ -669,8 +669,8 @@ TEST_F(ExternalQMRunnerTest, dftbExecuteRejectsMissingScript)
             ->execute(_simulationBox, _settings.fileSettings, hybridSettings),
         exc::InputFileException,
         std::format(
-            "DFTB+ script file \"{}/this-script-does-not-exist.sh\" does "
-            "not exist.",
+            "DFTB+ script file \"{}/this-script-does-not-exist.sh\" check "
+            "return with status not Ok: NotFound.",
             scriptDirectory
         )
     );
@@ -694,8 +694,8 @@ TEST_F(ExternalQMRunnerTest, pyscfExecuteRejectsMissingScript)
         runner.execute(_simulationBox, settings.fileSettings, hybridSettings),
         exc::InputFileException,
         std::format(
-            "PySCF script file \"{}/this-script-does-not-exist.py\" does "
-            "not exist.",
+            "PySCF script file \"{}/this-script-does-not-exist.py\" check "
+            "return with status not Ok: NotFound.",
             scriptDirectory
         )
     );
@@ -720,7 +720,7 @@ TEST_F(ExternalQMRunnerTest, turbomoleExecuteRejectsMissingScript)
         exc::InputFileException,
         std::format(
             "Turbomole script file \"{}/this-script-does-not-exist.sh\" "
-            "does not exist.",
+            "check return with status not Ok: NotFound.",
             scriptDirectory
         )
     );
@@ -1424,7 +1424,8 @@ TEST_F(ExternalQMRunnerTest, orcaRejectsMissingScript)
         ),
         exc::InputFileException,
         std::format(
-            "ORCA script file \"{}/orca_rimp2.py\" does not exist.",
+            "ORCA script file \"{}/orca_rimp2.py\" check return with "
+            "status not Ok: NotFound.",
             scriptDirectory
         )
     );

@@ -57,7 +57,9 @@ namespace input::cv
             {
                 case CVType::GyrationRadius:
                     return ::cv::MassWeightedSettings{
-                        rawCVSpec.massWeighted.get()
+                        rawCVSpec.massWeighted.isSetBySomeone()
+                            ? rawCVSpec.massWeighted.get()
+                            : ::cv::MassWeightedSettings::defaultMassWeighted
                     };
                 case CVType::DifferenceCV:
                 case CVType::Distance:
@@ -116,10 +118,9 @@ namespace input::cv
         ::cv::BiasSpecManager    &biasSpecManager
     )
     {
-        // the checks complete the specs, e.g. by defaults of the system
-        auto rawCVSpecs = registry.getCVs();
+        const auto &rawCVSpecs = registry.getCVs();
 
-        for (auto &rawCVSpec : rawCVSpecs)
+        for (const auto &rawCVSpec : rawCVSpecs)
         {
             CVFileAtomsSection::checkAtoms(rawCVSpec);
             CVFileMassWeightedSection::checkMassWeighting(rawCVSpec);
@@ -129,9 +130,14 @@ namespace input::cv
         const auto valueTypes =
             CVFileCvsSection::resolveValueTypes(registry);   // whole-file check
 
+        // the labels of the raw specifications are unique, they are checked
+        // when the CVs are read, so only specifications that are already in the
+        // manager can clash
+        const bool managerWasEmpty = cvSpecManager.get_specs().empty();
+
         for (const auto &rawCVSpec : rawCVSpecs)
         {
-            if (cvSpecManager.getCVSpec(rawCVSpec.label).has_value())
+            if (!managerWasEmpty && cvSpecManager.contains(rawCVSpec.label))
             {
                 throw exc::CVFileException(
                     std::format(
@@ -143,7 +149,7 @@ namespace input::cv
                 );
             }
 
-            cvSpecManager.addCVSpec(
+            cvSpecManager.appendCVSpec(
                 ::cv::CVSpec{
                     .label        = rawCVSpec.label,
                     .type         = rawCVSpec.type,

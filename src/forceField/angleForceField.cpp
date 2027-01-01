@@ -32,6 +32,7 @@
 #include "physicalData.hpp"
 #include "potentialSettings.hpp"
 #include "simulationBox.hpp"
+#include "units/units.hpp"
 
 namespace ff
 {
@@ -119,20 +120,23 @@ namespace ff
         {
             const auto normalDistance = distance12 * distance13 * sinAlpha;
 
-            auto normalPosition =
+            const auto normalPosition =
                 cross(dPosition13, dPosition12) / normalDistance;
 
-            auto force = forceMagnitude / distance12Squared;
-            forcexyz   = force * cross(dPosition12, normalPosition);
+            // dα/dr for the two arm atoms: the angle changes by rad per length
+            const auto gradient1 =
+                (cross(dPosition12, normalPosition) / distance12Squared) * rad;
+            const auto gradient2 =
+                (cross(normalPosition, dPosition13) / distance13Squared) * rad;
 
-            molecule1.addAtomForce(atomIndices[0], -forcexyz);
-            molecule2.addAtomForce(atomIndices[1], forcexyz);
+            // forceMagnitude = -dE/dα in kcal/mol/rad, so this is kcal/mol/Å
+            const auto force1 = forceMagnitude * gradient1;
+            const auto force2 = forceMagnitude * gradient2;
 
-            force    = forceMagnitude / distance13Squared;
-            forcexyz = force * cross(normalPosition, dPosition13);
-
-            molecule1.addAtomForce(atomIndices[0], -forcexyz);
-            molecule3.addAtomForce(atomIndices[2], forcexyz);
+            molecule2.addAtomForce(atomIndices[1], force1);
+            molecule3.addAtomForce(atomIndices[2], force2);
+            // vertex atom
+            molecule1.addAtomForce(atomIndices[0], -(force1 + force2));
         }
 
         if (_isLinker)
