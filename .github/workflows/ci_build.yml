@@ -160,7 +160,7 @@ jobs:
           cmake --build build --target coverage_xml
 
       - name: Upload coverage to Codecov
-        if : ${{ matrix.os == 'ubuntu-24.04' && matrix.build == 'Debug' && (github.event_name != 'pull_request' || !startsWith(github.head_ref, 'pq-bot/')) }}
+        if : ${{ matrix.os == 'ubuntu-24.04' && matrix.build == 'Debug' }}
         uses: codecov/codecov-action@v3
         with:
           fail_ci_if_error: true # optional (default = false)

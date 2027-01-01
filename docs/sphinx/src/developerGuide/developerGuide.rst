@@ -18,6 +18,7 @@ The pages below go into detail on the tooling around the code:
     codeStatistics
     branchesAndReleases
     releasesAndHotfixes
+    pqBot
 
 *****************
 Project Structure

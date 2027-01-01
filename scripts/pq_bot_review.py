@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare and publish a bounded, comment-only PQ Bot pull request review."""
+"""Prepare and publish a comment-only PQ Bot pull request review."""
 
 import json
 import os
@@ -10,10 +10,12 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-MAX_FILES = 40
-MAX_PATCH_CHARS = 40000
+MAX_FILES = 100
+MAX_PATCH_CHARS = 200_000
 MAX_FINDINGS = 8
 ALLOWED_ASSOCIATIONS = {"OWNER", "MEMBER", "COLLABORATOR"}
+COMMAND = re.compile(r"^[ \t]{0,3}[@/]pq-bot(?![\w-])", re.I)
+AUTOMATIC_ACTIONS = {"opened", "ready_for_review"}
 
 
 def api(method, path, token, payload=None):
@@ -37,18 +39,19 @@ def api(method, path, token, payload=None):
 def selected_review(event_name, event):
     if (event.get("repository") or {}).get("private", False):
         return None
+    if (event.get("sender") or {}).get("type") == "Bot":
+        return None
+    if event_name == "pull_request_target":
+        pull = event.get("pull_request") or {}
+        if event.get("action") not in AUTOMATIC_ACTIONS or pull.get("draft"):
+            return None
+        return pull["number"]
     if event_name != "issue_comment" or event.get("issue", {}).get("pull_request") is None:
         return None
     comment = event.get("comment") or {}
     if comment.get("author_association") not in ALLOWED_ASSOCIATIONS:
         return None
-    mention = re.compile(
-        r"^[ \t]{0,3}[@/]pq-bot[ \t]+review"
-        r"(?:[ \t]+with[ \t]+[A-Za-z0-9_]+)?[ \t]*$",
-        re.I,
-    )
     fence_marker = None
-    command_line = None
     for line in comment.get("body", "").splitlines():
         fence = re.match(r"^[ \t]{0,3}(`{3,}|~{3,})", line)
         if fence:
@@ -57,28 +60,15 @@ def selected_review(event_name, event):
                 fence_marker = marker
             elif fence_marker == marker:
                 fence_marker = None
-        elif fence_marker is None and mention.match(line):
-            command_line = line
-            break
-    if command_line is None:
-        return None
-    return event["issue"]["number"], command_line
+        elif fence_marker is None and COMMAND.match(line):
+            return event["issue"]["number"]
+    return None
 
 
-def review_model(command_line):
-    models = {
-        "cheap": os.environ.get("PQ_BOT_MODEL_CHEAP", ""),
-        "fast": os.environ.get("PQ_BOT_MODEL_FAST", ""),
-        "smart": os.environ.get("PQ_BOT_MODEL_SMART", ""),
-        "review": os.environ.get("PQ_BOT_MODEL_REVIEW", ""),
-    }
-    choice = re.search(r"\bwith[ \t]+([A-Za-z0-9_]+)\b", command_line, re.I)
-    alias = choice.group(1).lower() if choice else "review"
-    if alias not in models:
-        raise ValueError("Unsupported model alias")
-    model = models[alias]
+def review_model():
+    model = os.environ.get("PQ_BOT_MODEL", "")
     if not re.fullmatch(r"[A-Za-z0-9._:-]+/[A-Za-z0-9._:/-]+", model):
-        raise ValueError("The selected review model is not configured")
+        raise ValueError("The repository variable PQ_BOT_MODEL is not set to a provider/model name")
     return model
 
 
@@ -115,7 +105,7 @@ def review_payload(repo, number, token):
     if pull["state"] != "open" or pull["base"]["repo"]["full_name"] != repo:
         raise ValueError("The pull request is not open in this repository")
     if pull["changed_files"] > MAX_FILES:
-        raise ValueError(f"The pull request exceeds the {MAX_FILES}-file review limit")
+        raise ValueError(f"The pull request changes more than the review limit of {MAX_FILES} files")
 
     files = []
     for page in range(1, 3):
@@ -140,11 +130,9 @@ def review_payload(repo, number, token):
     if not patches:
         raise ValueError("The pull request has no reviewable text patch")
     if sum(len(item["patch"]) for item in patches) > MAX_PATCH_CHARS:
-        raise ValueError("The pull request diff exceeds the review size limit")
+        raise ValueError(f"The diff is larger than the review limit of {MAX_PATCH_CHARS} characters")
 
     context = {
-        "repo": repo,
-        "number": number,
         "head_sha": pull["head"]["sha"],
         "base_sha": pull["base"]["sha"],
         "allowed_lines": allowed,
@@ -170,6 +158,16 @@ def review_payload(repo, number, token):
     return context, prompt
 
 
+def review_object(answer):
+    fenced = re.findall(r"```(?:json)?[ \t]*\n(.*?)```", answer, re.S)
+    for candidate in [answer, *reversed(fenced)]:
+        try:
+            return json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+    raise ValueError("The model did not answer with a JSON review")
+
+
 def read_model_result(path):
     texts = []
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -178,10 +176,7 @@ def read_model_result(path):
             texts.append(record["part"]["text"])
     if not texts:
         raise ValueError("OpenCode returned no review text")
-    answer = texts[-1].strip()
-    if answer.startswith("```json") and answer.endswith("```"):
-        answer = answer[7:-3].strip()
-    result = json.loads(answer)
+    result = review_object(texts[-1])
     if not isinstance(result, dict) or not isinstance(result.get("summary"), str):
         raise ValueError("OpenCode did not return the required review object")
     if not isinstance(result.get("findings"), list):
@@ -208,42 +203,66 @@ def validated_review(result, allowed):
     return summary, comments
 
 
+def write_outputs(**values):
+    with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as handle:
+        for key, value in values.items():
+            handle.write(f"{key}={value}\n")
+
+
 def prepare(outdir):
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
-    chosen = selected_review(os.environ["GITHUB_EVENT_NAME"], event)
-    output = Path(os.environ["GITHUB_OUTPUT"])
-    if not chosen or not repository_writer(
-        os.environ["GITHUB_REPOSITORY"],
-        (event.get("sender") or {}).get("login"),
-        os.environ["GH_TOKEN"],
-    ):
-        with output.open("a", encoding="utf-8") as handle:
-            handle.write("run=false\n")
+    repo, token = os.environ["GITHUB_REPOSITORY"], os.environ["GH_TOKEN"]
+    number = selected_review(os.environ["GITHUB_EVENT_NAME"], event)
+    if number is None or not repository_writer(repo, (event.get("sender") or {}).get("login"), token):
+        write_outputs(reply="false", review="false")
         return
-    number, command_line = chosen
-    model = review_model(command_line)
-    context, prompt = review_payload(
-        os.environ["GITHUB_REPOSITORY"], number, os.environ["GH_TOKEN"]
-    )
-    Path(outdir, "pq-review-context.json").write_text(json.dumps(context), encoding="utf-8")
+    context = {"repo": repo, "number": number}
+    context_path = Path(outdir, "pq-review-context.json")
+    try:
+        model = review_model()
+        details, prompt = review_payload(repo, number, token)
+    except ValueError as error:
+        context["refusal"] = str(error)
+        context_path.write_text(json.dumps(context), encoding="utf-8")
+        write_outputs(reply="true", review="false")
+        return
+    context_path.write_text(json.dumps(context | details), encoding="utf-8")
     Path(outdir, "pq-review-prompt.txt").write_text(prompt, encoding="utf-8")
-    with output.open("a", encoding="utf-8") as handle:
-        handle.write("run=true\n")
-        handle.write(f"model={model}\n")
+    write_outputs(reply="true", review="true", model=model)
+
+
+def post_comment(context, token, text):
+    api("POST", f"{context['repo']}/issues/{context['number']}/comments", token, {"body": text})
+
+
+def run_link():
+    env = os.environ
+    if not all(key in env for key in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID")):
+        return ""
+    return f" [Run log]({env['GITHUB_SERVER_URL']}/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GITHUB_RUN_ID']})"
 
 
 def publish(outdir):
     context = json.loads(Path(outdir, "pq-review-context.json").read_text(encoding="utf-8"))
-    result = read_model_result(Path(outdir, "pq-review-events.jsonl"))
-    summary, comments = validated_review(result, context["allowed_lines"])
     repo, number, token = context["repo"], context["number"], os.environ["GH_TOKEN"]
-    current = api("GET", f"{repo}/pulls/{number}", token)
-    if (
-        current["state"] != "open"
-        or current["head"]["sha"] != context["head_sha"]
-        or current["base"]["sha"] != context["base_sha"]
-    ):
-        raise ValueError("The pull request changed during review; no comment was posted")
+    if "refusal" in context:
+        post_comment(context, token, f"PQ Bot did not review this pull request. {context['refusal']}.")
+        return
+    try:
+        events = Path(outdir, "pq-review-events.jsonl")
+        if not events.is_file():
+            raise ValueError("The model run failed")
+        summary, comments = validated_review(read_model_result(events), context["allowed_lines"])
+        current = api("GET", f"{repo}/pulls/{number}", token)
+        if (
+            current["state"] != "open"
+            or current["head"]["sha"] != context["head_sha"]
+            or current["base"]["sha"] != context["base_sha"]
+        ):
+            raise ValueError("The pull request changed during the review")
+    except ValueError as error:
+        post_comment(context, token, f"PQ Bot could not finish the review. {error}.{run_link()}")
+        raise SystemExit(1) from error
     api(
         "POST",
         f"{repo}/pulls/{number}/reviews",
@@ -255,6 +274,8 @@ def publish(outdir):
             "comments": comments,
         },
     )
+
+
 def main():
     if len(sys.argv) != 3 or sys.argv[1] not in {"prepare", "publish"}:
         raise SystemExit("usage: pq_bot_review.py prepare|publish <outdir>")
