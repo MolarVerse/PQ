@@ -107,27 +107,7 @@ namespace cv
     {
         const auto &cache = _getCache(simulationBox);
 
-        const auto normA    = mstd::sqrt(normSquared(cache.vecA));
-        const auto normB    = mstd::sqrt(normSquared(cache.vecB));
-        const auto sinTheta = mstd::sin(cache.angle);
-
-        if (std::fabs(sinTheta) < COLINEAR_SINALPHA_THRESHOLD)
-        {
-            return;
-        }
-
-        const auto unitA    = cache.vecA / normA;
-        const auto unitB    = cache.vecB / normB;
-        const auto cosTheta = dot(unitA, unitB);
-
-        const auto forceB =
-            (dEdCV / (sinTheta * normA)) * (unitB - cosTheta * unitA);
-        const auto forceD =
-            (dEdCV / (sinTheta * normB)) * (unitA - cosTheta * unitB);
-
-        get_atoms()[1]->add_force(forceB);
-        get_atoms()[0]->add_force(-forceB);
-        get_atoms()[3]->add_force(forceD);
-        get_atoms()[2]->add_force(-forceD);
+        const auto [forceU1, forceV1] =
+            calcAngleForce(cache.vecU1, cache.vecV1, cache.angle, dEdCV);
     }
 }   // namespace cv

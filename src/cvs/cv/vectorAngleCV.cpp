@@ -1,7 +1,7 @@
 #include "cvs/cv/vectorAngleCV.hpp"
 
-#include "constants.hpp"
 #include "mathUtilities.hpp"
+#include "units/angle.hpp"
 
 namespace cv
 {
@@ -70,7 +70,7 @@ namespace cv
         simulationBox.applyPBC(vecA);
         simulationBox.applyPBC(vecB);
 
-        const auto angleResult = angle(vecA, vecB);
+        const auto angleResult = calcAngle(vecA, vecB);
 
         return VectorAngleResult{
             .vecA  = vecA,
@@ -93,27 +93,12 @@ namespace cv
     {
         const auto &cache = _getCache(simulationBox);
 
-        const auto normA    = mstd::sqrt(normSquared(cache.vecA));
-        const auto normB    = mstd::sqrt(normSquared(cache.vecB));
-        const auto sinTheta = mstd::sin(cache.angle);
+        const auto [gradB, gradD] =
+            calcAngleGradient(cache.vecA, cache.vecB, cache.angle);
 
-        if (std::fabs(sinTheta) < COLINEAR_SINALPHA_THRESHOLD)
-        {
-            return;
-        }
-
-        const auto unitA    = cache.vecA / normA;
-        const auto unitB    = cache.vecB / normB;
-        const auto cosTheta = dot(unitA, unitB);
-
-        const auto forceB =
-            (dEdCV / (sinTheta * normA)) * (unitB - cosTheta * unitA);
-        const auto forceD =
-            (dEdCV / (sinTheta * normB)) * (unitA - cosTheta * unitB);
-
-        get_atoms()[1]->add_force(forceB);
-        get_atoms()[0]->add_force(-forceB);
-        get_atoms()[3]->add_force(forceD);
-        get_atoms()[2]->add_force(-forceD);
+        get_atoms()[1]->add_force(-gradB * dEdCV);
+        get_atoms()[0]->add_force(gradB * dEdCV);
+        get_atoms()[3]->add_force(-gradD * dEdCV);
+        get_atoms()[2]->add_force(gradD * dEdCV);
     }
 }   // namespace cv

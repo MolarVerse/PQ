@@ -31,7 +31,6 @@
 /// internal representations as needed to ensure consistency and clarity in unit
 /// usage throughout the codebase.
 
-#include <algorithm>
 #include <cmath>
 #include <mstd/units.hpp>
 
@@ -98,6 +97,9 @@ using Force          = mstd::quantity<EnergyPerMol::unit / Distance::unit>;
 using ForceSquared   = mstd::quantity<Force::unit * Force::unit>;
 using Force3D        = linalg::Vector3D<Force>;
 using Force3DSquared = linalg::Vector3D<ForceSquared>;
+
+using AngleGradient   = mstd::quantity<Angle::unit / Pos::unit>;
+using AngleGradient3D = linalg::Vector3D<AngleGradient>;
 
 // synonym for Energy
 using ShiftForce   = mstd::quantity<Force::unit * Distance::unit>;
@@ -188,30 +190,5 @@ using Stress =
 using Density = mstd::quantity<mstd::units::kg / mstd::units::litre>;
 
 using Percent = mstd::quantity<mstd::units::percent>;
-
-/**
- * @brief angle between two vectors of quantities (e.g. Pos3D x Pos3D)
- *
- * @details the cosine is the dimensionless ratio dot / (|lhs| * |rhs|),
- * clamped to [-1, 1] against rounding errors before the arccosine is taken
- *
- * @return angle in the range [0, pi]
- */
-template <pq::QuantityLikeVector3D U>
-[[nodiscard]]
-static inline Angle angle(const U &lhs, const U &rhs)
-{
-    const auto cosine = (dot(lhs, rhs) / (norm(lhs) * norm(rhs)))
-                            .numerical_value_in(mstd::units::one);
-
-    return std::acos(std::clamp(cosine, -1.0, 1.0)) * mstd::units::rad;
-}
-
-[[nodiscard]]
-std::pair<Force3D, Force3D> angleGradient(
-    const Pos3D      &vecA,
-    const Pos3D      &vecB,
-    const AngleForce &dEdCV
-);
 
 #endif   // UNITS__UNIT_TYPES_HPP

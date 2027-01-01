@@ -66,6 +66,11 @@ namespace cv
             const molsys::SimulationBox &simulationBox,
             const AngleForce            &dEdCV
         ) const override;
+
+        void _addPlaneForces(
+            const molsys::SimulationBox &simulationBox,
+            const AngleForce            &dEdCV
+        ) const;
     };
 }   // namespace cv
 
