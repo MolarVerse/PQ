@@ -381,6 +381,9 @@ once, in any order. Everything after a ``#`` is ignored.
         a_OHO   angle     atoms=2,1,4
         t_HOOH  dihedral  atoms=3,1,4,5
         rg_all  gyrationradius  atoms=1-120  mass_weighted=true
+        d_OH_1  distance  atoms=1,2
+        d_OH_2  distance  atoms=1,3
+        d_asym  DifferenceCV  cvs=d_OH_1,d_OH_2
     END
 
     BIAS
@@ -389,7 +392,7 @@ once, in any order. Everything after a ``#`` is ignored.
     END
 
 Section names, types and the names of the options (``atoms``, ``mass_weighted``,
-``cv``, ``target``, ``k``) are case-insensitive, labels are not. There must be no
+``cvs``, ``cv``, ``target``, ``k``) are case-insensitive, labels are not. There must be no
 blanks around ``=`` and ``,``. Unknown options are an error.
 
 CVS
@@ -398,6 +401,8 @@ CVS
 Every line defines one CV:
 
     label type atoms=i,j,... [mass_weighted=true|false]
+
+    label DifferenceCV cvs=label_1,label_2
 
 The label is a free name without blanks and has to be unique. It is the name of
 a column of the :ref:`enhancedSamplingFile`, so ``step``, ``time`` and labels
@@ -427,6 +432,9 @@ must not run backwards, ``10-5`` is an error). No atom can appear twice in a CV.
     * - ``gyrationradius``
       - at least 2
       - radius of gyration in Å of the group of atoms, see below
+    * - ``DifferenceCV``
+      - none, ``cvs=`` instead
+      - difference of two other CVs, see below
 
 All distances are taken to the nearest periodic image. The atoms of a CV have
 to be closer to its first atom than half of the box length.
@@ -461,6 +469,49 @@ same ``target`` (in Å, not negative) and ``k`` (in kcal/mol/Å²) as a bias on 
 :math:`-\partial E/\partial R_g \; w_i (\mathbf{r}_i - \mathbf{R}) / R_g`;
 it vanishes if all atoms are at the same position, where :math:`R_g = 0`.
 
+Difference of two CVs
+---------------------
+
+The CV ``DifferenceCV`` is the value of a first CV minus the value of a second
+CV, for example the difference of two bond lengths as a coordinate of a proton
+transfer:
+
+.. code-block:: text
+
+    d_OH_1  distance  atoms=1,2
+    d_OH_2  distance  atoms=1,3
+    d_asym  DifferenceCV  cvs=d_OH_1,d_OH_2
+
+Here ``d_asym`` is ``d_OH_1`` minus ``d_OH_2``; the order of the two labels
+matters, ``cvs=d_OH_2,d_OH_1`` changes the sign. The rules are:
+
+* ``cvs`` takes exactly two labels of CVs of the section ``CVS``, separated by
+  a comma. The key is mandatory for a ``DifferenceCV`` and not allowed for any
+  other type. ``atoms`` and ``mass_weighted`` are not allowed for a
+  ``DifferenceCV``, as the atoms are those of the two CVs.
+* Both CVs have to be of the same kind: two distances (a distance and a radius
+  of gyration is possible), or two angles or dihedrals. A distance and an angle
+  can not be combined, and neither can an angle with a dihedral, as the
+  dihedral is periodic.
+* The two CVs can also be differences, so differences of differences are
+  possible. A CV must not depend on itself, neither directly nor through other
+  CVs; PQ stops with an error that names the cycle, for example
+  ``delta -> delta``.
+* The CVs can be defined in any order, a ``DifferenceCV`` can be written before
+  the CVs it is made of.
+* The two labels have to differ, a CV can not be subtracted from itself, and
+  both have to exist in the section ``CVS``; a repeated or an unknown label is
+  an error with the line number.
+
+The value is written to the :ref:`enhancedSamplingFile` in Å for distances and
+in degrees for angles and dihedrals, like any other CV. The difference of two
+dihedrals is taken over the shorter way, so it is between -180° and 180°. As a
+difference can be negative, a bias on a ``DifferenceCV`` of distances accepts a
+negative ``target``, see the table of the section ``BIAS``. The force of a bias
+on a ``DifferenceCV`` acts on the atoms of both CVs, with the opposite sign
+for the second one, and also contributes to the virial. If an atom is part of
+both CVs, its contributions add up.
+
 BIAS
 ====
 
@@ -476,8 +527,9 @@ Every line defines one bias on a CV of the section ``CVS``:
       - For a distance
       - For an angle or a dihedral
     * - ``target``
-      - in Å, not negative
-      - in degrees; 0 to 180 for an angle, -180 to 360 for a dihedral
+      - in Å, not negative; any value for a ``DifferenceCV``
+      - in degrees; 0 to 180 for an angle, -180 to 360 for a dihedral; -180 to
+        180 for a ``DifferenceCV`` of angles, -180 to 360 for one of dihedrals
     * - ``k``
       - in kcal/mol/Å², not negative
       - in kcal/mol/rad² (per radian, not per degree), not negative
@@ -490,8 +542,8 @@ of 175° is 10° away from a target of -175°. A CV can have more than one bias.
 
     All CVs are written to the :ref:`enhancedSamplingFile`, with or without a
     bias. The section ``BIAS`` can be left out: the run is then not biased, and
-    the file is a simple way to follow distances, angles, dihedrals and radii of
-    gyration during a simulation.
+    the file is a simple way to follow distances, angles, dihedrals, radii of
+    gyration and differences of CVs during a simulation.
 
 .. Note::
 

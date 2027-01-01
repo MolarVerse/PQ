@@ -23,229 +23,234 @@
 #ifndef FILE__FILE_INFO_HPP
 #define FILE__FILE_INFO_HPP
 
+#include <mstd/file/file.hpp>
 #include <variant>
 
 #include "enums/file.hpp"
 
-struct RestartFileInfo
+struct FileInfoBase
+{
+    mstd::FileType fileType = mstd::FileType::RegularFile;
+
+    auto operator<=>(const FileInfoBase&) const = default;
+};
+
+struct RestartFileInfo : public FileInfoBase
 {
     bool rpmd;
+
+    explicit RestartFileInfo(bool rpmd);
 
     auto operator<=>(const RestartFileInfo&) const = default;
 };
 
-static constexpr auto RestartFile = RestartFileInfo{
-    .rpmd = false,
-};
+static const auto RestartFile = RestartFileInfo{false};
 
-static constexpr auto RpmdRestartFile = RestartFileInfo{
-    .rpmd = true,
-};
+static const auto RpmdRestartFile = RestartFileInfo{true};
 
 /**
  * @brief Information about an energy-like file, including its specific type
  * (energy, instantaneous energy, or info).
  */
-struct EnergyLikeFileInfo
+struct EnergyLikeFileInfo : public FileInfoBase
 {
-    EnergyLikeFile fileType;
+    EnergyLikeFile fileClassification;
     bool           rpmd;
+
+    explicit EnergyLikeFileInfo(EnergyLikeFile fileClassification, bool rpmd);
 
     auto operator<=>(const EnergyLikeFileInfo&) const = default;
 };
 
-static constexpr auto EnergyFile = EnergyLikeFileInfo{
-    .fileType = EnergyLikeFile::ENERGY,
-    .rpmd     = false,
-};
+static const auto EnergyFile =
+    EnergyLikeFileInfo{EnergyLikeFile::ENERGY, false};
 
-static constexpr auto InstEnFile = EnergyLikeFileInfo{
-    .fileType = EnergyLikeFile::INSTANTANEOUS_ENERGY,
-    .rpmd     = false,
-};
+static const auto InstEnFile =
+    EnergyLikeFileInfo{EnergyLikeFile::INSTANTANEOUS_ENERGY, false};
 
-static constexpr auto InfoFile = EnergyLikeFileInfo{
-    .fileType = EnergyLikeFile::INFO,
-    .rpmd     = false,
-};
+static const auto InfoFile = EnergyLikeFileInfo{EnergyLikeFile::INFO, false};
 
-static constexpr auto RpmdEnergyFile = EnergyLikeFileInfo{
-    .fileType = EnergyLikeFile::ENERGY,
-    .rpmd     = true,
-};
+static const auto RpmdEnergyFile =
+    EnergyLikeFileInfo{EnergyLikeFile::ENERGY, true};
 
-struct LogFileInfo
+struct LogFileInfo : public FileInfoBase
 {
     auto operator<=>(const LogFileInfo&) const = default;
 };
 
-static constexpr auto LogFile = LogFileInfo{};
+static const auto LogFile = LogFileInfo{};
 
-struct MomentumFileInfo
+struct MomentumFileInfo : public FileInfoBase
 {
     auto operator<=>(const MomentumFileInfo&) const = default;
 };
 
-static constexpr auto MomentumFile = MomentumFileInfo{};
+static const auto MomentumFile = MomentumFileInfo{};
 
-struct HybridCenterFileInfo
+struct HybridCenterFileInfo : public FileInfoBase
 {
     auto operator<=>(const HybridCenterFileInfo&) const = default;
 };
 
-static constexpr auto HybridCenterFile = HybridCenterFileInfo{};
+static const auto HybridCenterFile = HybridCenterFileInfo{};
 
-struct ReferenceFileInfo
+struct ReferenceFileInfo : public FileInfoBase
 {
     auto operator<=>(const ReferenceFileInfo&) const = default;
 };
 
-static constexpr auto ReferenceFile = ReferenceFileInfo{};
+static const auto ReferenceFile = ReferenceFileInfo{};
 
 /**
  * @brief Information about a trajectory file, including its trajectory format,
  * content and extension.
  */
-struct TrajFileInfo
+struct TrajFileInfo : public FileInfoBase
 {
     TrajectoryFormat trajFormat;
     Content          content;
     bool             rpmd;
 
+    explicit TrajFileInfo(
+        TrajectoryFormat trajFormat,
+        Content          content,
+        bool             rpmd
+    );
+
     auto operator<=>(const TrajFileInfo&) const = default;
 };
 
-static constexpr auto PositionFile = TrajFileInfo{
-    .trajFormat = TrajectoryFormat::XYZ,
-    .content    = Content::POSITIONS,
-    .rpmd       = false,
+static const auto PositionFile = TrajFileInfo{
+    TrajectoryFormat::XYZ,
+    Content::POSITIONS,
+    false,
 };
 
-static constexpr auto RpmdPositionFile = TrajFileInfo{
-    .trajFormat = TrajectoryFormat::XYZ,
-    .content    = Content::POSITIONS,
-    .rpmd       = true,
+static const auto RpmdPositionFile = TrajFileInfo{
+    TrajectoryFormat::XYZ,
+    Content::POSITIONS,
+    true,
 };
 
-static constexpr auto VelocityFile = TrajFileInfo{
-    .trajFormat = TrajectoryFormat::XYZ,
-    .content    = Content::VELOCITIES,
-    .rpmd       = false,
+static const auto VelocityFile = TrajFileInfo{
+    TrajectoryFormat::XYZ,
+    Content::VELOCITIES,
+    false,
 };
 
-static constexpr auto RpmdVelocityFile = TrajFileInfo{
-    .trajFormat = TrajectoryFormat::XYZ,
-    .content    = Content::VELOCITIES,
-    .rpmd       = true,
+static const auto RpmdVelocityFile = TrajFileInfo{
+    TrajectoryFormat::XYZ,
+    Content::VELOCITIES,
+    true,
 };
 
-static constexpr auto ForceFile = TrajFileInfo{
-    .trajFormat = TrajectoryFormat::XYZ,
-    .content    = Content::FORCES,
-    .rpmd       = false,
+static const auto ForceFile = TrajFileInfo{
+    TrajectoryFormat::XYZ,
+    Content::FORCES,
+    false,
 };
 
-static constexpr auto RpmdForceFile = TrajFileInfo{
-    .trajFormat = TrajectoryFormat::XYZ,
-    .content    = Content::FORCES,
-    .rpmd       = true,
+static const auto RpmdForceFile = TrajFileInfo{
+    TrajectoryFormat::XYZ,
+    Content::FORCES,
+    true,
 };
 
-static constexpr auto ChargeFile = TrajFileInfo{
-    .trajFormat = TrajectoryFormat::XYZ,
-    .content    = Content::CHARGES,
-    .rpmd       = false,
+static const auto ChargeFile = TrajFileInfo{
+    TrajectoryFormat::XYZ,
+    Content::CHARGES,
+    false,
 };
 
-static constexpr auto RpmdChargeFile = TrajFileInfo{
-    .trajFormat = TrajectoryFormat::XYZ,
-    .content    = Content::CHARGES,
-    .rpmd       = true,
+static const auto RpmdChargeFile = TrajFileInfo{
+    TrajectoryFormat::XYZ,
+    Content::CHARGES,
+    true,
 };
 
-static constexpr auto ASEFile = TrajFileInfo{
-    .trajFormat = TrajectoryFormat::ASE,
-    .content    = Content::POSITIONS | Content::VELOCITIES | Content::FORCES |
-               Content::CHARGES,
-    .rpmd = false,
+static const auto ASEFile = TrajFileInfo{
+    TrajectoryFormat::ASE,
+    Content::POSITIONS | Content::VELOCITIES | Content::FORCES |
+        Content::CHARGES,
+    false,
 };
 
-static constexpr auto H5MDFile = TrajFileInfo{
-    .trajFormat = TrajectoryFormat::H5MD,
-    .content    = Content::POSITIONS | Content::VELOCITIES | Content::FORCES |
-               Content::CHARGES,
-    .rpmd = false,
+static const auto H5MDFile = TrajFileInfo{
+    TrajectoryFormat::H5MD,
+    Content::POSITIONS | Content::VELOCITIES | Content::FORCES |
+        Content::CHARGES,
+    false,
 };
 
-static constexpr auto ExtXYZFile = TrajFileInfo{
-    .trajFormat = TrajectoryFormat::EXTXYZ,
-    .content    = Content::POSITIONS | Content::VELOCITIES | Content::FORCES |
-               Content::CHARGES,
-    .rpmd = false,
+static const auto ExtXYZFile = TrajFileInfo{
+    TrajectoryFormat::EXTXYZ,
+    Content::POSITIONS | Content::VELOCITIES | Content::FORCES |
+        Content::CHARGES,
+    false,
 };
 
-static constexpr auto ZarrFile = TrajFileInfo{
-    .trajFormat = TrajectoryFormat::ZARR,
-    .content    = Content::POSITIONS | Content::VELOCITIES | Content::FORCES |
-               Content::CHARGES,
-    .rpmd = false,
+static const auto ZarrFile = TrajFileInfo{
+    TrajectoryFormat::ZARR,
+    Content::POSITIONS | Content::VELOCITIES | Content::FORCES |
+        Content::CHARGES,
+    false,
 };
 
-struct VirialFileInfo
+struct VirialFileInfo : public FileInfoBase
 {
     auto operator<=>(const VirialFileInfo&) const = default;
 };
 
-static constexpr auto VirialFile = VirialFileInfo{};
+static const auto VirialFile = VirialFileInfo{};
 
-struct StressFileInfo
+struct StressFileInfo : public FileInfoBase
 {
     auto operator<=>(const StressFileInfo&) const = default;
 };
 
-static constexpr auto StressFile = StressFileInfo{};
+static const auto StressFile = StressFileInfo{};
 
-struct BoxFileInfo
+struct BoxFileInfo : public FileInfoBase
 {
     auto operator<=>(const BoxFileInfo&) const = default;
 };
 
-static constexpr auto BoxFile = BoxFileInfo{};
+static const auto BoxFile = BoxFileInfo{};
 
-struct OptimizationFileInfo
+struct OptimizationFileInfo : public FileInfoBase
 {
     auto operator<=>(const OptimizationFileInfo&) const = default;
 };
 
-static constexpr auto OptimizationFile = OptimizationFileInfo{};
+static const auto OptimizationFile = OptimizationFileInfo{};
 
-struct TimingsFileInfo
+struct TimingsFileInfo : public FileInfoBase
 {
     auto operator<=>(const TimingsFileInfo&) const = default;
 };
 
-static constexpr auto TimingsFile = TimingsFileInfo{};
+static const auto TimingsFile = TimingsFileInfo{};
 
-struct CvFileInfo
+struct CvFileInfo : public FileInfoBase
 {
     auto operator<=>(const CvFileInfo&) const = default;
 };
 
-static constexpr auto CvFile = CvFileInfo{};
+static const auto CvFile = CvFileInfo{};
 
-struct HessianFileInfo
+struct HessianFileInfo : public FileInfoBase
 {
     auto operator<=>(const HessianFileInfo&) const = default;
 };
 
-static constexpr auto HessianFile = HessianFileInfo{};
+static const auto HessianFile = HessianFileInfo{};
 
-struct HessianInfoFileInfo
+struct HessianInfoFileInfo : public FileInfoBase
 {
     auto operator<=>(const HessianInfoFileInfo&) const = default;
 };
 
-static constexpr auto HessianInfoFile = HessianInfoFileInfo{};
+static const auto HessianInfoFile = HessianInfoFileInfo{};
 
 using FileInfo = std::variant<
     RestartFileInfo,
@@ -263,5 +268,8 @@ using FileInfo = std::variant<
     HessianFileInfo,
     HessianInfoFileInfo,
     CvFileInfo>;
+
+[[nodiscard]]
+const mstd::FileType& getFileType(const FileInfo& fileInfo);
 
 #endif   // FILE__FILE_INFO_HPP

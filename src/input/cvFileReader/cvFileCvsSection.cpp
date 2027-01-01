@@ -167,6 +167,13 @@ namespace input::cv
             return;
         }   // finished (shared input)
 
+        // a CV of atoms has a fixed value type and no inputs
+        if (const auto valueType = ::cv::CVValueInfo::create(rawCV.type))
+        {
+            done.emplace(rawCV.label, *valueType);
+            return;
+        }
+
         if (std::ranges::contains(
                 path,
                 rawCV.label

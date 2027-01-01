@@ -22,7 +22,6 @@
 
 #include "input/cvFileReader/cvFileMassWeightedSection.hpp"
 
-#include "cvs/cvInfo/cvSettings.hpp"
 #include "exceptions.hpp"
 #include "input/cvFileReader/utils.hpp"
 #include "input/inputFileParser/inputConverter.hpp"
@@ -78,7 +77,7 @@ namespace input::cv
      * @throws exc::CVFileException if mass weighting is specified for an
      * inapplicable CV type.
      */
-    void CVFileMassWeightedSection::checkMassWeighting(RawCVSpec &rawCV)
+    void CVFileMassWeightedSection::checkMassWeighting(const RawCVSpec &rawCV)
     {
         switch (rawCV.type)
         {
@@ -101,14 +100,7 @@ namespace input::cv
                     );
                 }
                 break;
-            case CVType::GyrationRadius:
-                if (!rawCV.massWeighted.isSetBySomeone())
-                {
-                    rawCV.massWeighted.setBySystem(
-                        ::cv::MassWeightedSettings::defaultMassWeighted
-                    );
-                }
-                break;
+            case CVType::GyrationRadius: break;   // optional, has a default
         }
     }
 }   // namespace input::cv

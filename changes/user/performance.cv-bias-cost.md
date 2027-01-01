@@ -1,0 +1,1 @@
+- Make enhanced sampling cheaper: the bias force of a CV no longer allocates memory in every step, and reading the CV file does less work.

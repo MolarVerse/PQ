@@ -192,9 +192,11 @@ TEST(TestStringUtilities, fileExists)
     std::ofstream out(file);
     out.close();
     std::filesystem::create_directory(directory);
-    EXPECT_TRUE(mstd::File(file).exists());
-    EXPECT_FALSE(mstd::File("testFile2.txt").exists());
-    EXPECT_FALSE(mstd::File(directory).exists());
+    EXPECT_TRUE(mstd::RegularFile(file).status() == mstd::FileStatus::Ok);
+    EXPECT_FALSE(
+        mstd::RegularFile("testFile2.txt").status() == mstd::FileStatus::Ok
+    );
+    EXPECT_FALSE(mstd::RegularFile(directory).status() == mstd::FileStatus::Ok);
     std::filesystem::remove(file);
     std::filesystem::remove(directory);
 }

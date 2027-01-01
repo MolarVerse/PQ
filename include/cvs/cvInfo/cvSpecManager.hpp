@@ -48,8 +48,13 @@ namespace cv
        public:
         void addCVSpec(const CVSpec &spec);
 
+        void appendCVSpec(CVSpec spec);
+
         [[nodiscard]]
         std::optional<CVSpec> getCVSpec(const CVLabel &label) const;
+
+        [[nodiscard]]
+        bool contains(const CVLabel &label) const;
 
         CONST_GETTER(_specs);
     };
