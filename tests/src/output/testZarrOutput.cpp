@@ -390,6 +390,47 @@ TEST(TestZarrOutput, writesNothingWithoutFrames)
 }
 
 /**
+ * @brief a target that appears before the first frame is checked again
+ *
+ */
+TEST(TestZarrOutput, checksTheTargetAgainAtTheFirstFrame)
+{
+    const std::filesystem::path path     = "testZarrOutputLate.traj.zarr";
+    const auto                  fileName = path.string();
+    const UnitSettings          unitSettings;
+    std::filesystem::remove_all(path);
+
+    {
+        out::ZarrOutput output{fileName, false, unitSettings};
+        std::ofstream{path} << "data";
+
+        EXPECT_THROW_MSG(
+            output.write(makeFrame(1), 0, 0.0 * fs),
+            exc::InputFileException,
+            "File already exists - fileName = " + fileName
+        );
+    }
+    EXPECT_TRUE(std::filesystem::is_regular_file(path));
+    std::filesystem::remove_all(path);
+
+    {
+        out::ZarrOutput output{fileName, true, unitSettings};
+        std::filesystem::create_directories(path);
+        std::ofstream{path / "keep.txt"} << "data";
+
+        EXPECT_THROW_MSG(
+            output.write(makeFrame(1), 0, 0.0 * fs),
+            exc::InputFileException,
+            "Directory is not a Zarr store and is not replaced - fileName = " +
+                fileName
+        );
+    }
+    EXPECT_TRUE(std::filesystem::exists(path / "keep.txt"));
+
+    std::filesystem::remove_all(path);
+}
+
+/**
  * @brief errors are reported, not silently ignored
  *
  */

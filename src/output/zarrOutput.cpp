@@ -63,12 +63,26 @@ namespace out
           _codec(
               zarr::zstdAvailable() ? zarr::Codec::ZSTD : zarr::Codec::BYTES
           ),
+          _overwrite(overwrite),
           _outputUnits(unitSettings.getH5MDOutputUnits()),
           _unitSettings(unitSettings)
     {
+        _checkTarget();
+    }
+
+    /**
+     * @brief check that the target may be replaced by a new store
+     *
+     * @throw InputFileException if the target exists and overwrite is false,
+     * or if it is a directory without zarr.json
+     */
+    void ZarrOutput::_checkTarget() const
+    {
+        const auto fileName = _path.string();
+
         if (std::filesystem::exists(_path))
         {
-            if (!overwrite)
+            if (!_overwrite)
             {
                 throw exc::InputFileException(
                     "File already exists - fileName = " + fileName
@@ -96,7 +110,8 @@ namespace out
      * @param step
      * @param time
      *
-     * @throw InputFileException if the number of atoms changed
+     * @throw InputFileException if the number of atoms changed, or if at the
+     * first frame the target may not be replaced
      */
     void ZarrOutput::write(const Frame &frame, size_t step, const Time &time)
     {
@@ -148,7 +163,18 @@ namespace out
         _nAtoms      = frame.atoms.size();
         _outputUnits = _unitSettings->getH5MDOutputUnits();
 
+        _checkTarget();
         std::filesystem::remove_all(_path);
+        if (_path.has_parent_path())
+            std::filesystem::create_directories(_path.parent_path());
+
+        if (!std::filesystem::create_directory(_path))
+        {
+            throw exc::InputFileException(
+                "File already exists - fileName = " + _path.string()
+            );
+        }
+
         zarr::writeGroup(_path, {});
         for (const auto &group : h5md::fileGroups())
         {
