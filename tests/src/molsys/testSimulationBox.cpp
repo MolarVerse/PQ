@@ -31,6 +31,7 @@
 #include <utility>
 #include <vector>
 
+#include "atomView.hpp"
 #include "exceptions.hpp"
 #include "generalSettings.hpp"
 #include "orthorhombicBox.hpp"
@@ -986,4 +987,102 @@ TEST_F(TestSimulationBox, removeNetForceTouchesOnlyQMAtoms)
         linalg::Vec3D({0.0, 0.0, 0.0}),
         1e-10
     );
+}
+
+TEST_F(TestSimulationBox, atomViewsCoverAllAtomsInOrder)
+{
+    const std::vector<std::string> names{"C1", "H2", "H3", "O4", "H5"};
+
+    for (size_t index = 0; index < names.size(); ++index)
+    {
+        _simulationBox->get_atoms()[index].set_name(names[index]);
+    }
+
+    std::vector<std::string> viewed;
+    for (const auto atom : _simulationBox->getAtomViews())
+    {
+        viewed.push_back(atom.get_name());
+    }
+
+    EXPECT_EQ(viewed, names);
+}
+
+TEST_F(TestSimulationBox, atomViewsWriteToTheAtomsOfTheBox)
+{
+    for (auto atom : _simulationBox->getAtomViews())
+    {
+        atom.set_name("Ar");
+    }
+
+    for (const auto &atom : _simulationBox->get_atoms())
+    {
+        EXPECT_EQ(atom.get_name(), "Ar");
+    }
+}
+
+TEST_F(TestSimulationBox, activeAtomViewsSkipInactiveAtoms)
+{
+    const std::vector<std::string> names{"C1", "H2", "H3", "O4", "H5"};
+    const std::vector<std::string> activeNames{"C1", "H3", "O4"};
+
+    for (size_t index = 0; index < names.size(); ++index)
+    {
+        _simulationBox->get_atoms()[index].set_name(names[index]);
+    }
+
+    _simulationBox->get_atoms()[1].set_isActive(false);
+    _simulationBox->get_atoms()[4].set_isActive(false);
+
+    std::vector<std::string> viewed;
+    for (auto atom : _simulationBox->getActiveAtomViews())
+    {
+        viewed.push_back(atom.get_name());
+        atom.set_atomTypeName("active");
+    }
+
+    EXPECT_EQ(viewed, activeNames);
+    EXPECT_EQ(_simulationBox->get_atoms()[0].get_atomTypeName(), "active");
+    EXPECT_EQ(_simulationBox->get_atoms()[1].get_atomTypeName(), "");
+
+    const molsys::SimulationBox &simulationBox = *_simulationBox;
+
+    std::vector<std::string> viewedInConstBox;
+    for (const auto atom : simulationBox.getActiveAtomViews())
+    {
+        ::testing::
+            StaticAssertTypeEq<const molsys::ConstAtomView, decltype(atom)>();
+        viewedInConstBox.push_back(atom.get_name());
+    }
+
+    EXPECT_EQ(viewedInConstBox, activeNames);
+}
+
+TEST_F(TestSimulationBox, constBoxGivesConstAtomViews)
+{
+    const molsys::SimulationBox &simulationBox = *_simulationBox;
+
+    size_t numberOfViews = 0;
+    for (const auto atom : simulationBox.getAtomViews())
+    {
+        ::testing::
+            StaticAssertTypeEq<const molsys::ConstAtomView, decltype(atom)>();
+        ++numberOfViews;
+    }
+
+    EXPECT_EQ(numberOfViews, 5);
+}
+
+TEST_F(TestSimulationBox, atomViewByGlobalIndex)
+{
+    _simulationBox->getAtomView(GlobalAtomIndex{3}).set_name("O4");
+
+    EXPECT_EQ(_simulationBox->get_atoms()[3].get_name(), "O4");
+    EXPECT_EQ(_simulationBox->get_atoms()[2].get_name(), "");
+
+    const molsys::SimulationBox &simulationBox = *_simulationBox;
+    const auto atom = simulationBox.getAtomView(GlobalAtomIndex{3});
+
+    ::testing::StaticAssertTypeEq<const molsys::ConstAtomView, decltype(atom)>(
+    );
+    EXPECT_EQ(atom.get_name(), "O4");
 }

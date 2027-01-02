@@ -23,6 +23,7 @@
 #ifndef MOLSYS__SIMULATION_BOX_VIEW_HPP
 #define MOLSYS__SIMULATION_BOX_VIEW_HPP
 
+#include "atomView.hpp"
 #include "molView.hpp"
 #include "molecule.hpp"
 #include "views.hpp"
@@ -45,6 +46,12 @@ namespace molsys
 
         [[nodiscard]] decltype(auto) getActiveAtomicNumbers() const;
 
+        [[nodiscard]] auto getAtomViews();
+        [[nodiscard]] auto getAtomViews() const;
+
+        [[nodiscard]] auto getActiveAtomViews();
+        [[nodiscard]] auto getActiveAtomViews() const;
+
         [[nodiscard]] auto getMolViews();
         [[nodiscard]] auto getMolViews() const;
 
@@ -65,6 +72,9 @@ namespace molsys
 
         [[nodiscard]]
         auto getAtoms(const std::vector<GlobalAtomIndex>& indices) const;
+
+        [[nodiscard]] ConstAtomView getAtomView(GlobalAtomIndex index) const;
+        [[nodiscard]] AtomView      getAtomView(GlobalAtomIndex index);
 
         [[nodiscard]] ConstMolView getMolView(MoleculeIndex index) const;
         [[nodiscard]] MolView      getMolView(MoleculeIndex index);
@@ -227,6 +237,57 @@ namespace molsys
         return getActiveAtoms() |
                pqviews::transform([](const auto& atom)
                                   { return atom.get_atomicNumber(); });
+    }
+
+    /**
+     * @brief get a view of every atom
+     *
+     * @return a range of AtomView, one per atom in the order of the box
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getAtomViews()
+    {
+        return _getAtoms() |
+               pqviews::transform([](auto& atom) { return AtomView{atom}; });
+    }
+
+    /**
+     * @brief get a const view of every atom
+     *
+     * @return a range of ConstAtomView, one per atom in the order of the box
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getAtomViews() const
+    {
+        return _getAtoms() |
+               pqviews::transform([](const auto& atom)
+                                  { return ConstAtomView{atom}; });
+    }
+
+    /**
+     * @brief get a view of every active atom
+     *
+     * @return a range of AtomView, one per active atom in the order of the box
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getActiveAtomViews()
+    {
+        return getActiveAtoms() |
+               pqviews::transform([](auto& atom) { return AtomView{atom}; });
+    }
+
+    /**
+     * @brief get a const view of every active atom
+     *
+     * @return a range of ConstAtomView, one per active atom in the order of
+     * the box
+     */
+    template <typename Derived>
+    auto SimulationBoxView<Derived>::getActiveAtomViews() const
+    {
+        return getActiveAtoms() |
+               pqviews::transform([](const auto& atom)
+                                  { return ConstAtomView{atom}; });
     }
 
     /**
@@ -797,6 +858,34 @@ namespace molsys
                 mol.get_numberOfAtoms()
             )
         };
+    }
+
+    /**
+     * @brief Get an atom view by its global index.
+     *
+     * @param index The global index of the atom.
+     *
+     * @return A view of the specified atom.
+     */
+    template <typename Derived>
+    AtomView SimulationBoxView<Derived>::getAtomView(GlobalAtomIndex index)
+    {
+        return AtomView{_getAtoms()[index.get()]};
+    }
+
+    /**
+     * @brief Get a const atom view by its global index.
+     *
+     * @param index The global index of the atom.
+     *
+     * @return A const view of the specified atom.
+     */
+    template <typename Derived>
+    ConstAtomView SimulationBoxView<Derived>::getAtomView(
+        GlobalAtomIndex index
+    ) const
+    {
+        return ConstAtomView{_getAtoms()[index.get()]};
     }
 
 }   // namespace molsys

@@ -22,7 +22,12 @@
 
 #include "testMolecule.hpp"
 
+#include <gtest/gtest.h>
+
+#include <vector>
+
 #include "atom.hpp"
+#include "atomView.hpp"
 #include "mathUtilities.hpp"
 #include "moleculeType.hpp"
 #include "orthorhombicBox.hpp"
@@ -403,4 +408,51 @@ TEST_F(TestMolecule, scaleVelocityWithNonDiagonalSimSpaceTensor)
             1e-12
         )
     );
+}
+
+TEST_F(TestMolecule, atomViewsCoverTheAtomsOfTheMoleculeInOrder)
+{
+    std::vector<Mass> masses;
+    for (const auto atom : _molecule->getAtomViews())
+    {
+        masses.push_back(atom.get_mass());
+    }
+
+    EXPECT_EQ(masses, _molecule->getAtomMasses());
+    EXPECT_EQ(masses.size(), 3);
+}
+
+TEST_F(TestMolecule, atomViewByIndex)
+{
+    const Pos3D position = linalg::Vec3D{4.0, 5.0, 6.0} * angstrom;
+
+    _molecule->getAtomView(MolecularAtomIndex{2}).set_position(position);
+
+    EXPECT_EQ(_molecule->getAtomPosition(MolecularAtomIndex{2}), position);
+    EXPECT_EQ(
+        _molecule->getAtomPosition(MolecularAtomIndex{1}),
+        linalg::Vec3D(1.0, 0.0, 0.0) * angstrom
+    );
+}
+
+TEST_F(TestMolecule, constMolViewGivesConstAtomViews)
+{
+    const molsys::SimulationBox &simulationBox = _box;
+    const auto molecule = simulationBox.getMolView(MoleculeIndex{0});
+
+    std::vector<Mass> masses;
+    for (const auto atom : molecule.getAtomViews())
+    {
+        ::testing::
+            StaticAssertTypeEq<const molsys::ConstAtomView, decltype(atom)>();
+        masses.push_back(atom.get_mass());
+    }
+
+    EXPECT_EQ(masses, molecule.getAtomMasses());
+
+    const auto atom = molecule.getAtomView(MolecularAtomIndex{1});
+
+    ::testing::StaticAssertTypeEq<const molsys::ConstAtomView, decltype(atom)>(
+    );
+    EXPECT_EQ(atom.get_mass(), 2.0 * g_per_mol);
 }
