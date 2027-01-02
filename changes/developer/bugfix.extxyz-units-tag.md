@@ -1,0 +1,1 @@
+- `ExtxyzOutput` writes `units=pq` only if box, position, velocity, force, energy and virial use the `PQUnitDefaults` alternatives; otherwise `units=custom` plus `<key>_units` from `unitLabel(..., UnitLabelStyle::Input)`. The units key stays, because PQAnalysis reads a file without it as PQ units (#1480).

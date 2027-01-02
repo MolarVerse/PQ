@@ -27,6 +27,7 @@
 #include <ios>
 #include <ostream>
 #include <ranges>
+#include <string_view>
 
 #include "box.hpp"
 #include "frame.hpp"
@@ -39,7 +40,7 @@ namespace out
      * @brief write one frame
      *
      * @details the comment line holds the cell vectors, the step, the
-     * potential energy, virial and units=pq;
+     * potential energy, virial and the units;
      * atoms are written in molecule order
      *
      * @param frame
@@ -87,7 +88,8 @@ namespace out
             );
         _buffer.append(" virial=");
         _appendTensor(toUnit(frame.virial, units.virial));
-        _buffer.append(" units=pq\n");
+        _appendUnits(units);
+        _buffer.put('\n');
 
         for (const auto &atom : frame.atoms)
         {
@@ -149,6 +151,63 @@ namespace out
         }
 
         _buffer.put('"');
+    }
+
+    /**
+     * @brief append units=pq, or units=custom and the unit of every quantity
+     *
+     * @param outputUnits
+     */
+    void ExtxyzOutput::_appendUnits(const OutputUnits &outputUnits)
+    {
+        using enum UnitLabelStyle;
+
+        if (_isPQUnits(outputUnits))
+        {
+            _buffer.append(" units=pq");
+            return;
+        }
+
+        _buffer.append(" units=custom");
+        _appendUnitKey("Lattice", unitLabel(outputUnits.box, Input));
+        _appendUnitKey("pos", unitLabel(outputUnits.position, Input));
+        _appendUnitKey("vel", unitLabel(outputUnits.velocity, Input));
+        _appendUnitKey("forces", unitLabel(outputUnits.force, Input));
+        _appendUnitKey("energy", unitLabel(outputUnits.energy, Input));
+        _appendUnitKey("virial", unitLabel(outputUnits.virial, Input));
+    }
+
+    /**
+     * @brief append key_units="unit"
+     *
+     * @param key
+     * @param unit
+     */
+    void ExtxyzOutput::_appendUnitKey(
+        std::string_view key,
+        std::string_view unit
+    )
+    {
+        _buffer.put(' ').append(key).append("_units=\"").append(unit).put('"');
+    }
+
+    /**
+     * @brief whether every quantity in the file uses the PQ default unit
+     *
+     * @param outputUnits
+     * @return true if box, position, velocity, force, energy and virial are
+     * in PQ units
+     */
+    bool ExtxyzOutput::_isPQUnits(const OutputUnits &outputUnits)
+    {
+        return outputUnits.box.index() == PQUnitDefaults.box.index() &&
+               outputUnits.position.index() ==
+                   PQUnitDefaults.position.index() &&
+               outputUnits.velocity.index() ==
+                   PQUnitDefaults.velocity.index() &&
+               outputUnits.force.index() == PQUnitDefaults.force.index() &&
+               outputUnits.energy.index() == PQUnitDefaults.energy.index() &&
+               outputUnits.virial.index() == PQUnitDefaults.virial.index();
     }
 
 }   // namespace out

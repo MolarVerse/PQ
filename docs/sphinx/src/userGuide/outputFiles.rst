@@ -45,7 +45,9 @@ Stores positions, velocities, forces and charges of every atom for every frame i
     | **line 2:** ``Lattice="ax ay az bx by bz cx cy cz" Properties=species:S:1:pos:R:3:vel:R:3:forces:R:3:charge:R:1 pbc="T T T" step=step_number energy=potential_energy virial="W11 W12 W13 W21 W22 W23 W31 W32 W33" units=pq``
     | **line 3 to (n_atoms + 2):** atom_type_name x y z vx vy vz fx fy fz charge
 
-``energy`` is the potential energy of the frame (total energy without kinetic energy), as ASE and NEP expect. ``virial`` holds the nine components of the same tensor as the :ref:`virialFile`, row by row, in the same output unit as that file. For the stress, divide it by the cell volume from ``Lattice``. All values are in PQ units, marked by ``units=pq``: Å, Å/s, kcal/(mol Å), *e*, and kcal/mol for the energy and the virial. ASE, MACE, FeNNol and GPUMD NEP expect eV, so convert the file with PQAnalysis before training.
+``energy`` is the potential energy of the frame (total energy without kinetic energy), as ASE and NEP expect. ``virial`` holds the nine components of the same tensor as the :ref:`virialFile`, row by row, in the same output unit as that file. For the stress, divide it by the cell volume from ``Lattice``. By default all values are in PQ units, marked by ``units=pq``: Å, Å/s, kcal/(mol Å), *e*, and kcal/mol for the energy and the virial. ASE, MACE, FeNNol and GPUMD NEP expect eV, so convert the file with PQAnalysis before training.
+
+If other output units are set, the line ends with ``units=custom`` instead, followed by the unit of each quantity, for example ``Lattice_units="nm" pos_units="nm" vel_units="Angstrom fs-1" forces_units="eV Angstrom-1" energy_units="kcal mol-1" virial_units="kcal mol-1"``. Charges are always in *e*. PQAnalysis converts only files with ``units=pq``.
 
 .. _h5mdFile:
 

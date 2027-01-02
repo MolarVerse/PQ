@@ -1,0 +1,1 @@
+- The extxyz trajectory no longer claims `units=pq` when other output units are set; it then writes `units=custom` and the unit of each quantity, e.g. `pos_units="nm"` (#1480).
