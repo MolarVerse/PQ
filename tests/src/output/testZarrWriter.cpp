@@ -277,6 +277,37 @@ TEST(TestZarrWriter, appendsFramesInChunks)
 }
 
 /**
+ * @brief a second flush without new frames writes nothing
+ *
+ */
+TEST(TestZarrWriter, flushWritesTheLastChunkOnce)
+{
+    const std::filesystem::path path  = "testZarrWriterFlush.zarr";
+    const auto                  chunk = path / "c" / "0" / "0";
+    std::filesystem::remove_all(path);
+
+    out::zarr::Array<double>
+        array{path, {3}, 3, out::zarr::Codec::BYTES, unitAttribute("nm")};
+
+    array.append(std::vector<double>{1.0, 2.0, 3.0});
+    array.flush();
+    EXPECT_TRUE(std::filesystem::exists(chunk));
+
+    std::filesystem::remove(chunk);
+    array.flush();
+    EXPECT_FALSE(std::filesystem::exists(chunk));
+
+    array.append(std::vector<double>{4.0, 5.0, 6.0});
+    array.flush();
+    EXPECT_EQ(
+        zarrTest::readChunk<double>(chunk, out::zarr::Codec::BYTES),
+        (std::vector<double>{1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 0.0, 0.0, 0.0})
+    );
+
+    std::filesystem::remove_all(path);
+}
+
+/**
  * @brief an element is a group of step, time in fs and value, stored in the
  * precision of its layout
  *
