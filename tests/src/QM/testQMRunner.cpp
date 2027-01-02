@@ -29,18 +29,21 @@
 
 #include "atom.hpp"
 #include "molecule.hpp"
+#include "orthorhombicBox.hpp"
 #include "physicalData.hpp"
 #include "qmRunner.hpp"
 #include "settings.hpp"
 #include "simulationBox.hpp"
 #include "units/unit_types.hpp"
 #include "units/units.hpp"
+#include "vectorNear.hpp"
 #include "virial.hpp"
 
 class FakeQMRunner : public QM::QMRunner
 {
    public:
     std::array<Force3D, 3> forces{};
+    std::vector<Pos3D>     sentPositions;
     bool                   stress      = false;
     molsys::Periodicity    periodicity = molsys::Periodicity::NON_PERIODIC;
 
@@ -66,10 +69,12 @@ void FakeQMRunner::run(
 )
 {
     periodicity = per;
+    sentPositions.clear();
 
     std::size_t index = 0;
     for (auto &atom : simulationBox.getActiveAtoms())
     {
+        sentPositions.push_back(atom.get_position());
         atom.set_force(forces.at(index));
         ++index;
     }
@@ -88,6 +93,10 @@ class TestQMRunner : public testing::Test
     void SetUp() override;
 
     static void _addAtoms(
+        molsys::SimulationBox &simulationBox,
+        const linalg::Vec3D   &shift
+    );
+    static std::vector<Pos3D> _addWater(
         molsys::SimulationBox &simulationBox,
         const linalg::Vec3D   &shift
     );
@@ -127,6 +136,45 @@ void TestQMRunner::_addAtoms(
     simulationBox.addMolecule(
         {.molecule = molsys::Molecule{MolType{0}}, .atoms = atoms}
     );
+}
+
+/**
+ * @brief adds one water molecule in a 10 Angstrom box, wrapped atom by atom
+ *
+ * @return the positions before wrapping
+ */
+std::vector<Pos3D> TestQMRunner::_addWater(
+    molsys::SimulationBox &simulationBox,
+    const linalg::Vec3D   &shift
+)
+{
+    simulationBox.setBox(
+        molsys::OrthorhombicBox{
+            {10.0 * angstrom, 10.0 * angstrom, 10.0 * angstrom}
+        },
+        false
+    );
+
+    const auto positions = std::array{
+        linalg::Vec3D{0.0, 0.0, 0.0},
+        linalg::Vec3D{0.757, 0.586, 0.0},
+        linalg::Vec3D{-0.757, 0.586, 0.0}
+    };
+
+    std::vector<Pos3D>        unwrapped;
+    std::vector<molsys::Atom> atoms(positions.size());
+    for (std::size_t index = 0; index < positions.size(); ++index)
+    {
+        Pos3D wrapped = (positions.at(index) + shift) * angstrom;
+        unwrapped.push_back(wrapped);
+        simulationBox.applyPBC(wrapped);
+        atoms[index].set_position(wrapped);
+    }
+    simulationBox.addMolecule(
+        {.molecule = molsys::Molecule{MolType{0}}, .atoms = atoms}
+    );
+
+    return unwrapped;
 }
 
 void TestQMRunner::_runQM(
@@ -211,4 +259,78 @@ TEST_F(TestQMRunner, runWithStressLeavesTheVirialToTheRunner)
     _runQM(_simulationBox, _physicalData);
 
     EXPECT_EQ(_physicalData.get_virial(), VirialPerMol::zero());
+}
+
+TEST_F(TestQMRunner, runWithoutStressSendsASplitMoleculeWhole)
+{
+    const auto unsplit =
+        _addWater(_simulationBox, linalg::Vec3D{4.6, 0.0, 0.0});
+
+    std::vector<Pos3D> wrapped;
+    for (const auto &atom : _simulationBox.getActiveAtoms())
+    {
+        wrapped.push_back(atom.get_position());
+    }
+    ASSERT_LT(wrapped.at(1).numerical_value_in(angstrom)[0], 0.0);
+
+    _runQM(_simulationBox, _physicalData);
+
+    ASSERT_EQ(_runner->sentPositions.size(), unsplit.size());
+    for (std::size_t index = 0; index < unsplit.size(); ++index)
+    {
+        EXPECT_VECTOR_NEAR(
+            _runner->sentPositions.at(index).numerical_value_in(angstrom),
+            unsplit.at(index).numerical_value_in(angstrom),
+            1e-12
+        );
+        EXPECT_EQ(
+            _simulationBox.get_atoms(GlobalAtomIndex{index}).get_position(),
+            wrapped.at(index)
+        );
+        EXPECT_EQ(
+            _simulationBox.get_atoms(GlobalAtomIndex{index}).get_force(),
+            _runner->forces.at(index)
+        );
+    }
+}
+
+TEST_F(TestQMRunner, runWithoutStressVirialIsTheSameForASplitMolecule)
+{
+    _addWater(_simulationBox, linalg::Vec3D{0.0, 0.0, 0.0});
+    _runQM(_simulationBox, _physicalData);
+
+    molsys::SimulationBox      splitBox;
+    physicalData::PhysicalData splitData;
+    _addWater(splitBox, linalg::Vec3D{4.6, -2.0, 4.8});
+    _runQM(splitBox, splitData);
+
+    const auto &reference = _physicalData.get_virial();
+    const auto &split     = splitData.get_virial();
+    for (std::size_t row = 0; row < 3; ++row)
+    {
+        for (std::size_t col = 0; col < 3; ++col)
+        {
+            EXPECT_NEAR(
+                split[row][col].numerical_value_in(kcal_per_mol),
+                reference[row][col].numerical_value_in(kcal_per_mol),
+                1e-12
+            );
+        }
+    }
+}
+
+TEST_F(TestQMRunner, runWithStressSendsWrappedPositions)
+{
+    _runner->stress = true;
+    _addWater(_simulationBox, linalg::Vec3D{4.6, 0.0, 0.0});
+
+    std::vector<Pos3D> wrapped;
+    for (const auto &atom : _simulationBox.getActiveAtoms())
+    {
+        wrapped.push_back(atom.get_position());
+    }
+
+    _runQM(_simulationBox, _physicalData);
+
+    EXPECT_EQ(_runner->sentPositions, wrapped);
 }

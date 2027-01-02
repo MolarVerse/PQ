@@ -1,0 +1,1 @@
+- New `SimulationBox::unwrapActiveMolecules` moves active atoms by `calcMinimumImageShift` (the nearest image also in triclinic cells) to whole molecules near the first active atom. The QM-only `QMRunner::run` calls it for runners without stress, takes `calculateQMVirial` from these positions, then restores the wrapped ones (#1562).

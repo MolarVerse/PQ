@@ -126,6 +126,8 @@ namespace molsys
         void calculateCenterOfMassMolecules();
         void calculateDensity();
 
+        void unwrapActiveMolecules();
+
         void updateOldPositions();
         void updateOldVelocities();
         void updateOldForces();
@@ -155,6 +157,7 @@ namespace molsys
         AngularMomentum3D   calculateAngularMomentum(const Momentum3D&);
         [[nodiscard]] Pos3D calcBoxDimFromDensity() const;
         [[nodiscard]] Pos3D calcShiftVector(const Pos3D& position) const;
+        [[nodiscard]] Pos3D calcMinimumImageShift(const Pos3D& vec) const;
         [[nodiscard]] int   calcActiveMolCharge() const;
 
         [[nodiscard]]

@@ -24,6 +24,7 @@
 
 #include <algorithm>
 #include <format>
+#include <optional>
 
 #include "exceptions.hpp"
 #include "molsysUtils.hpp"
@@ -586,6 +587,42 @@ namespace molsys
     }
 
     /**
+     * @brief moves the active atoms to whole molecules next to each other
+     *
+     * @details Each atom goes to its minimum image relative to the first atom
+     * of its molecule, and each molecule to the minimum image of its first
+     * atom relative to the first active atom. Programs without a cell need
+     * this, because PQ wraps every atom into the box on its own. Atoms that
+     * are already whole and close together keep their positions exactly.
+     */
+    void SimulationBox::unwrapActiveMolecules()
+    {
+        std::optional<Pos3D> reference;
+
+        for (auto molecule : getActiveMolViews())
+        {
+            const auto anchor = molecule.getAtomPosition(MolecularAtomIndex{0});
+
+            if (!reference)
+            {
+                reference = anchor;
+            }
+
+            const auto moleculeShift =
+                calcMinimumImageShift(anchor - *reference);
+
+            for (auto& atom : molecule.get_atoms())
+            {
+                const auto position = atom.get_position();
+                atom.set_position(
+                    position - calcMinimumImageShift(position - anchor) -
+                    moleculeShift
+                );
+            }
+        }
+    }
+
+    /**
      * @brief calculate momentum of simulationBox
      *
      * @return Momentum3D
@@ -775,6 +812,24 @@ namespace molsys
     Pos3D SimulationBox::calcShiftVector(const Pos3D& position) const
     {
         return _box->calcShiftVector(position);
+    }
+
+    /**
+     * @brief lattice vector from the minimum image of vec to vec
+     *
+     * @details In a triclinic cell rounding the fractional coordinates does
+     * not always give the nearest image, so the image comes from applyPBC.
+     * The result is an exact lattice vector, zero if vec is its own image.
+     *
+     * @param vec
+     * @return Pos3D
+     */
+    Pos3D SimulationBox::calcMinimumImageShift(const Pos3D& vec) const
+    {
+        auto image = vec;
+        _box->applyPBC(image);
+
+        return _box->calcShiftVector(vec - image);
     }
 
     /**
