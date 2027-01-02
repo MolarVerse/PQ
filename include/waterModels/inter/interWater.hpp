@@ -113,7 +113,7 @@ namespace waterModel
         ) = 0;
 
         template <typename ChargeTag1, typename ChargeTag2>
-        void calculateSingleInteraction(
+        inline void calculateSingleInteraction(
             molsys::Atom                                 &atom1,
             molsys::Atom                                 &atom2,
             const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
@@ -125,7 +125,7 @@ namespace waterModel
         );
 
         template <typename ChargeTag1, typename ChargeTag2>
-        void calculateSingleCoulombInteraction(
+        inline void calculateSingleCoulombInteraction(
             molsys::Atom                                 &atom1,
             molsys::Atom                                 &atom2,
             const std::shared_ptr<pot::CoulombPotential> &coulombPotential,
@@ -135,7 +135,7 @@ namespace waterModel
         );
 
         template <typename ChargeTag1, typename ChargeTag2>
-        void calculateSingleInteractionOneWay(
+        inline void calculateSingleInteractionOneWay(
             molsys::Atom                                 &atom1,
             molsys::Atom                                 &atom2,
             const std::shared_ptr<pot::CoulombPotential> &coulombPotential,

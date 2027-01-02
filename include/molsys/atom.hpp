@@ -66,11 +66,11 @@ namespace molsys
         Vel3D _velocity    = Vel3D::zero();
         Vel3D _velocityOld = Vel3D::zero();
 
-        Force3D      _force      = Force3D::zero();
-        Force3D      _forceOld   = Force3D::zero();
-        Force3D      _forceInner = Force3D::zero();
-        Force3D      _forceOuter = Force3D::zero();
-        ShiftForce3D _shiftForce = ShiftForce3D::zero();
+        Force3D      _force       = Force3D::zero();
+        Force3D      _forceOld    = Force3D::zero();
+        Force3D      _forceInner  = Force3D::zero();
+        Force3D      _forceOuter  = Force3D::zero();
+        VirialPerMol _shiftVirial = VirialPerMol::zero();
 
        public:
         Atom() = default;
@@ -90,12 +90,13 @@ namespace molsys
 
         void resetQMCharge();
 
+        void addShiftVirial(const Pos3D &shift, const Force3D &force);
+
         ADDER(_position);
         ADDER(_velocity);
         ADDER(_force);
         ADDER(_forceInner);
         ADDER(_forceOuter);
-        ADDER(_shiftForce);
 
         CONST_GETTER_SETTER(_isActive);
 
@@ -120,8 +121,30 @@ namespace molsys
         CONST_GETTER_SETTER(_forceOld);
         CONST_GETTER_SETTER(_forceInner);
         CONST_GETTER_SETTER(_forceOuter);
-        CONST_GETTER_SETTER(_shiftForce);
+        CONST_GETTER_SETTER(_shiftVirial);
     };
+
+    /**
+     * @brief add the virial of a pair force that acts across the periodic
+     * boundary
+     *
+     * @details this is the tensor product of the shift vector and the force;
+     * a box axis without a shift adds nothing
+     *
+     * @param shift shift vector of the pair (zero if both atoms are in the
+     * same periodic image)
+     * @param force force of the pair on this atom
+     */
+    inline void Atom::addShiftVirial(const Pos3D &shift, const Force3D &force)
+    {
+        for (size_t row = 0; row < 3; ++row)
+        {
+            if (shift[row] != Pos::zero())
+            {
+                _shiftVirial[row] += shift[row] * force;
+            }
+        }
+    }
 
 }   // namespace molsys
 

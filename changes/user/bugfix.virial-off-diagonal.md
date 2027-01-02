@@ -1,0 +1,1 @@
+- The off-diagonal elements of the virial are now correct with periodic boundaries. They were wrong in the `.vir` file and in the extxyz `virial=` field whenever atoms interact across the box boundary. The diagonal and the pressure are unchanged (#1631).

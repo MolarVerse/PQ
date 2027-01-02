@@ -104,12 +104,10 @@ namespace waterModel
 
             const auto forcexyz = dxyz * (f / distance);
 
-            const auto shiftForcexyz = forcexyz * txyz;
-
             atom1.add_force(forcexyz);
             atom2.add_force(-forcexyz);
 
-            atom1.add_shiftForce(shiftForcexyz);
+            atom1.addShiftVirial(txyz, forcexyz);
         }
     }
 
@@ -154,12 +152,10 @@ namespace waterModel
 
             const auto forcexyz = dxyz * (f / distance);
 
-            const auto shiftForcexyz = forcexyz * txyz;
-
             atom1.add_force(forcexyz);
             atom2.add_force(-forcexyz);
 
-            atom1.add_shiftForce(shiftForcexyz);
+            atom1.addShiftVirial(txyz, forcexyz);
         }
     }
 
@@ -213,11 +209,9 @@ namespace waterModel
 
             const auto forcexyz = dxyz * (f / distance);
 
-            const auto shiftForcexyz = forcexyz * txyz;
-
             atom1.add_force(forcexyz);
 
-            atom1.add_shiftForce(shiftForcexyz);
+            atom1.addShiftVirial(txyz, forcexyz);
         }
     }
 

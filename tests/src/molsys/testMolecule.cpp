@@ -189,6 +189,42 @@ TEST_F(TestMolecule, setAtomForceToZero)
     EXPECT_EQ(_molecule->getAtomForce(MolecularAtomIndex{2}), Force3D::zero());
 }
 
+TEST_F(TestMolecule, atomShiftVirial)
+{
+    const VirialPerMol start =
+        linalg::tensor3D{{1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}, {7.0, 8.0, 9.0}} *
+        kcal_per_mol;
+    const Force3D force =
+        linalg::Vec3D{1.0, 2.0, 3.0} * kcal_per_mol / angstrom;
+
+    _molecule->setAtomShiftVirial(MolecularAtomIndex{1}, start);
+
+    // no shift: nothing changes
+    _molecule->addAtomShiftVirial(MolecularAtomIndex{1}, Pos3D::zero(), force);
+    EXPECT_EQ(_molecule->getAtomShiftVirial(MolecularAtomIndex{1}), start);
+
+    // shifted along y and z: rows y and z get shift times force
+    _molecule->addAtomShiftVirial(
+        MolecularAtomIndex{1},
+        linalg::Vec3D{0.0, 2.0, -10.0} * angstrom,
+        force
+    );
+
+    const VirialPerMol expected =
+        linalg::tensor3D{
+            {1.0, 2.0, 3.0},
+            {6.0, 9.0, 12.0},
+            {-3.0, -12.0, -21.0}
+        } *
+        kcal_per_mol;
+
+    EXPECT_EQ(_molecule->getAtomShiftVirial(MolecularAtomIndex{1}), expected);
+    EXPECT_EQ(
+        _molecule->getAtomShiftVirial(MolecularAtomIndex{0}),
+        VirialPerMol::zero()
+    );
+}
+
 TEST_F(TestMolecule, getNumberOfAtomTypes)
 {
     EXPECT_EQ(_molecule->getNumberOfAtomTypes(), 2);

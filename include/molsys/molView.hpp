@@ -69,7 +69,7 @@ namespace molsys
         [[nodiscard]]
         const Force3D &getAtomForce(MolecularAtomIndex index) const;
         [[nodiscard]]
-        const ShiftForce3D &getAtomShiftForce(MolecularAtomIndex index) const;
+        const VirialPerMol &getAtomShiftVirial(MolecularAtomIndex index) const;
         [[nodiscard]]
         Mass getMolMass() const;
         [[nodiscard]]
@@ -110,16 +110,17 @@ namespace molsys
         void addAtomPosition(MolecularAtomIndex index, const Pos3D &position);
         void addAtomVelocity(MolecularAtomIndex index, const Vel3D &velocity);
         void addAtomForce(MolecularAtomIndex index, const Force3D &force);
-        void addAtomShiftForce(
-            MolecularAtomIndex  index,
-            const ShiftForce3D &shiftForce
+        void addAtomShiftVirial(
+            MolecularAtomIndex index,
+            const Pos3D       &shift,
+            const Force3D     &force
         );
         void setAtomPosition(MolecularAtomIndex index, const Pos3D &position);
         void setAtomVelocity(MolecularAtomIndex index, const Vel3D &velocity);
         void setAtomForce(MolecularAtomIndex index, const Force3D &force);
-        void setAtomShiftForce(
+        void setAtomShiftVirial(
             MolecularAtomIndex  index,
-            const ShiftForce3D &shiftForce
+            const VirialPerMol &shiftVirial
         );
 
         GETTER(_molInfo);

@@ -22,6 +22,7 @@
 
 #include <gtest/gtest.h>
 
+#include <cmath>
 #include <memory>
 #include <vector>
 
@@ -33,6 +34,7 @@
 #include "intraNonBondedMap.hpp"
 #include "lennardJonesPair.hpp"
 #include "matrix.hpp"
+#include "matrixNear.hpp"
 #include "molecule.hpp"
 #include "orthorhombicBox.hpp"
 #include "physicalData.hpp"
@@ -53,21 +55,23 @@ class TestIntraNonBondedMap : public TestNonCoulombPotentialFF
     physicalData::PhysicalData _calculatePair(
         molsys::SimulationBox                   &simulationBox,
         molsys::Molecule                        &molecule,
-        intraNonBonded::IntraNonBondedContainer &container
+        intraNonBonded::IntraNonBondedContainer &container,
+        const Pos3D                             &position2
     );
 };
 
 physicalData::PhysicalData TestIntraNonBondedMap::_calculatePair(
     molsys::SimulationBox                   &simulationBox,
     molsys::Molecule                        &molecule,
-    intraNonBonded::IntraNonBondedContainer &container
+    intraNonBonded::IntraNonBondedContainer &container,
+    const Pos3D                             &position2
 )
 {
     molsys::Atom atom1;
     molsys::Atom atom2;
 
     atom1.set_position(linalg::Vec3D{0.0, 0.0, 0.0} * angstrom);
-    atom2.set_position(linalg::Vec3D{0.0, 0.0, 11.0} * angstrom);
+    atom2.set_position(position2);
     atom1.set_force(Force3D::zero());
     atom2.set_force(Force3D::zero());
     atom1.set_internalGlobalVDWType(VdwType{0});
@@ -188,6 +192,12 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
 
     auto physicalData = physicalData::PhysicalData();
 
+    const auto shiftVirial = linalg::tensor3D{
+        {0.0, 0.0, 0.0},
+        {0.0, 0.0, 0.0},
+        {0.0, 0.0, 341.85768993269039 * 0.75}
+    };
+
     const auto [coulombEnergy, nonCoulombEnergy] =
         intraNonBondedMap.calculateSingleInteraction(
             MolecularAtomIndex{0},
@@ -250,54 +260,24 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
         -34.185768993269036 * 0.75,
         1e-6
     );
-    EXPECT_NEAR(
-        molView.getAtomShiftForce(MolecularAtomIndex{0})[0].numerical_value_in(
-            kcal_per_mol
-        ),
-        0.0,
+    EXPECT_MATRIX_NEAR(
+        molView.getAtomShiftVirial(MolecularAtomIndex{0})
+            .numerical_value_in(kcal_per_mol),
+        shiftVirial,
         1e-6
     );
-    EXPECT_NEAR(
-        molView.getAtomShiftForce(MolecularAtomIndex{0})[1].numerical_value_in(
-            kcal_per_mol
-        ),
-        0.0,
-        1e-6
-    );
-    EXPECT_NEAR(
-        molView.getAtomShiftForce(MolecularAtomIndex{0})[2].numerical_value_in(
-            kcal_per_mol
-        ),
-        341.85768993269039 * 0.75,
-        1e-6
-    );
-    EXPECT_NEAR(
-        molView.getAtomShiftForce(MolecularAtomIndex{1})[0].numerical_value_in(
-            kcal_per_mol
-        ),
-        0.0,
-        1e-6
-    );
-    EXPECT_NEAR(
-        molView.getAtomShiftForce(MolecularAtomIndex{1})[1].numerical_value_in(
-            kcal_per_mol
-        ),
-        0.0,
-        1e-6
-    );
-    EXPECT_NEAR(
-        molView.getAtomShiftForce(MolecularAtomIndex{1})[2].numerical_value_in(
-            kcal_per_mol
-        ),
-        0.0,
+    EXPECT_MATRIX_NEAR(
+        molView.getAtomShiftVirial(MolecularAtomIndex{1})
+            .numerical_value_in(kcal_per_mol),
+        linalg::tensor3D{0.0},
         1e-6
     );
 
     molView.setAtomForcesToZero();
     molView.get_atoms(MolecularAtomIndex{0})
-        .set_shiftForce(ShiftForce3D::zero());
+        .set_shiftVirial(VirialPerMol::zero());
     molView.get_atoms(MolecularAtomIndex{1})
-        .set_shiftForce(ShiftForce3D::zero());
+        .set_shiftVirial(VirialPerMol::zero());
     physicalData.reset();
 
     intraNonBondedMap.calculate(
@@ -372,46 +352,16 @@ TEST_F(TestIntraNonBondedMap, calculateSingleInteractionAndCalculate)
         -34.185768993269036 * 0.75,
         1e-6
     );
-    EXPECT_NEAR(
-        molView.getAtomShiftForce(MolecularAtomIndex{0})[0].numerical_value_in(
-            kcal_per_mol
-        ),
-        0.0,
+    EXPECT_MATRIX_NEAR(
+        molView.getAtomShiftVirial(MolecularAtomIndex{0})
+            .numerical_value_in(kcal_per_mol),
+        shiftVirial,
         1e-6
     );
-    EXPECT_NEAR(
-        molView.getAtomShiftForce(MolecularAtomIndex{0})[1].numerical_value_in(
-            kcal_per_mol
-        ),
-        0.0,
-        1e-6
-    );
-    EXPECT_NEAR(
-        molView.getAtomShiftForce(MolecularAtomIndex{0})[2].numerical_value_in(
-            kcal_per_mol
-        ),
-        341.85768993269039 * 0.75,
-        1e-6
-    );
-    EXPECT_NEAR(
-        molView.getAtomShiftForce(MolecularAtomIndex{1})[0].numerical_value_in(
-            kcal_per_mol
-        ),
-        0.0,
-        1e-6
-    );
-    EXPECT_NEAR(
-        molView.getAtomShiftForce(MolecularAtomIndex{1})[1].numerical_value_in(
-            kcal_per_mol
-        ),
-        0.0,
-        1e-6
-    );
-    EXPECT_NEAR(
-        molView.getAtomShiftForce(MolecularAtomIndex{1})[2].numerical_value_in(
-            kcal_per_mol
-        ),
-        0.0,
+    EXPECT_MATRIX_NEAR(
+        molView.getAtomShiftVirial(MolecularAtomIndex{1})
+            .numerical_value_in(kcal_per_mol),
+        linalg::tensor3D{0.0},
         1e-6
     );
 }
@@ -425,7 +375,13 @@ TEST_F(TestIntraNonBondedMap, scaledPartnerAtomOne)
     );
 
     molsys::SimulationBox molBox;
-    const auto physicalData = _calculatePair(molBox, molecule, container);
+
+    const auto physicalData = _calculatePair(
+        molBox,
+        molecule,
+        container,
+        linalg::Vec3D{0.0, 0.0, 11.0} * angstrom
+    );
 
     EXPECT_NEAR(
         physicalData.get_intraCoulombEnergy().numerical_value_in(kcal_per_mol),
@@ -464,7 +420,13 @@ TEST_F(TestIntraNonBondedMap, unscaledPartner)
     );
 
     molsys::SimulationBox molBox;
-    const auto physicalData = _calculatePair(molBox, molecule, container);
+
+    const auto physicalData = _calculatePair(
+        molBox,
+        molecule,
+        container,
+        linalg::Vec3D{0.0, 0.0, 11.0} * angstrom
+    );
 
     EXPECT_NEAR(
         physicalData.get_intraCoulombEnergy().numerical_value_in(kcal_per_mol),
@@ -492,4 +454,37 @@ TEST_F(TestIntraNonBondedMap, unscaledPartner)
         -34.185768993269036,
         1e-6
     );
+}
+
+TEST_F(TestIntraNonBondedMap, shiftVirialIsShiftTimesForce)
+{
+    auto molecule  = molsys::Molecule{MolType{0}};
+    auto container = intraNonBonded::IntraNonBondedContainer(
+        MolType{0},
+        {{{.atomIndex = MolecularAtomIndex{1}, .isScaled14 = false}}}
+    );
+
+    molsys::SimulationBox molBox;
+    _calculatePair(
+        molBox,
+        molecule,
+        container,
+        linalg::Vec3D{1.0, 0.5, 11.0} * angstrom
+    );
+
+    const auto  molView = molBox.getMolView(MoleculeIndex{0});
+    const auto &force   = molView.getAtomForce(MolecularAtomIndex{0});
+    const Pos3D shift{0.0 * angstrom, 0.0 * angstrom, 10.0 * angstrom};
+
+    const auto shiftVirial = molView.getAtomShiftVirial(MolecularAtomIndex{0})
+                                 .numerical_value_in(kcal_per_mol);
+    const auto expected =
+        VirialPerMol{tensorProduct(shift, force)}.numerical_value_in(
+            kcal_per_mol
+        );
+
+    // the force has x and y components: the z row is not only diagonal
+    EXPECT_GT(std::abs(expected[2][0]), 1.0);
+    EXPECT_GT(std::abs(expected[2][1]), 1.0);
+    EXPECT_MATRIX_NEAR(shiftVirial, expected, 1e-10);
 }

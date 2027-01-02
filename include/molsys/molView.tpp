@@ -166,17 +166,17 @@ namespace molsys
     }
 
     /**
-     * @brief returns the shift force of the atom by index
+     * @brief returns the shift virial of the atom by index
      *
      * @param index
-     * @return const ShiftForce3D&
+     * @return const VirialPerMol&
      */
     template <bool Const>
-    const ShiftForce3D &BasicMolView<Const>::getAtomShiftForce(
+    const VirialPerMol &BasicMolView<Const>::getAtomShiftVirial(
         MolecularAtomIndex index
     ) const
     {
-        return _atoms[index.get()].get_shiftForce();
+        return _atoms[index.get()].get_shiftVirial();
     }
 
     /**
@@ -494,19 +494,21 @@ namespace molsys
     }
 
     /**
-     * @brief add a ShiftForce3D to the current shift force of the atom by
-     * index
+     * @brief add the virial of a pair force that acts across the periodic
+     * boundary to the atom by index
      *
      * @param index
-     * @param shiftForce
+     * @param shift
+     * @param force
      */
     template <>
-    inline void BasicMolView<false>::addAtomShiftForce(
-        MolecularAtomIndex  index,
-        const ShiftForce3D &shiftForce
+    inline void BasicMolView<false>::addAtomShiftVirial(
+        MolecularAtomIndex index,
+        const Pos3D       &shift,
+        const Force3D     &force
     )
     {
-        _atoms[index.get()].add_shiftForce(shiftForce);
+        _atoms[index.get()].addShiftVirial(shift, force);
     }
 
     /**
@@ -555,18 +557,18 @@ namespace molsys
     }
 
     /**
-     * @brief set the ShiftForce3D of the atom by index
+     * @brief set the shift virial of the atom by index
      *
      * @param index
-     * @param shiftForce
+     * @param shiftVirial
      */
     template <>
-    inline void BasicMolView<false>::setAtomShiftForce(
+    inline void BasicMolView<false>::setAtomShiftVirial(
         MolecularAtomIndex  index,
-        const ShiftForce3D &shiftForce
+        const VirialPerMol &shiftVirial
     )
     {
-        _atoms[index.get()].set_shiftForce(shiftForce);
+        _atoms[index.get()].set_shiftVirial(shiftVirial);
     }
 
 }   // namespace molsys
