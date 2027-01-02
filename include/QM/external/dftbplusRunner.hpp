@@ -60,6 +60,8 @@ namespace QM
             const HybridSettings        &hybridSettings
         ) override;
 
+        [[nodiscard]] bool hasStress() const override;
+
        private:
         void _writeCoordsFile(
             const molsys::SimulationBox &simulationBox

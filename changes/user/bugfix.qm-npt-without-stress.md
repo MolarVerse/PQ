@@ -1,0 +1,1 @@
+- QM MD and RPMD with ORCA, PySCF or Turbomole now include the QM part in the virial and pressure output, taken from positions and forces as in QM/MM. A manostat with these programs stops with an error: they are not periodic, so NPT is not meaningful (#1408).
