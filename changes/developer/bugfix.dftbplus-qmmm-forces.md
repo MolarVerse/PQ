@@ -1,0 +1,2 @@
+- With point charges, `dftbplus_periodic_stress` (Perl and `.py`) runs `dftb+` once and reads the QM forces from that run. It subtracts the Coulomb force between the Mulliken charges of the QM atoms and the point charges, because PQ adds this interaction itself. The second `dftb+` run and `force_input` are removed (#1632).
+- The drivers add `PrintForces = Yes` to the DFTB+ input if it is missing. A new test in `testDftbplusScript` recomputes the forces of the `qmmm` case and fails with the old drivers (#1632).

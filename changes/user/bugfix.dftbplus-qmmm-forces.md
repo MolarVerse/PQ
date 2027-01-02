@@ -1,0 +1,1 @@
+- QM/MM with DFTB+: the forces on the QM atoms now match the reported energy, so the total energy no longer drifts. A 1 ps NVE run with 81 QM atoms in water gained 57.6 kcal/mol before and 0.4 now. Each QM step also runs `dftb+` once, not twice (#1632).

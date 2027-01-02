@@ -118,6 +118,24 @@ The documentation of which can be found `here <https://www.dftbplus.org/document
 There is an additional keyword, named ``__GUESS__``, that can be used within the Hamiltonian of the DFTB setup file.
 If the ``__GUESS__`` flag is included, the charges will be read for an initial guess in every step of the MD simulation except the first.
 
+For QM/MM runs with point charges, add an ``ElectricField`` block to the Hamiltonian. PQ writes the file ``pointcharges`` in every QM step
+and replaces ``__N_PC__`` by the number of point charges:
+
+.. code-block:: text
+
+    ElectricField = {
+      PointCharges = {
+        CoordsAndCharges [Angstrom] = DirectRead {
+          Records = __N_PC__
+          File = "pointcharges"
+        }
+      }
+    }
+
+PQ runs ``dftb+`` once per QM step. It takes the QM forces of that run and removes the Coulomb force between the QM charges and the point charges,
+because PQ adds this interaction itself. PQ needs the forces in the DFTB+ output: if the ``Analysis`` block has no ``PrintForces`` entry, PQ adds ``PrintForces = Yes``.
+The example ``examples/potassium_water_qmmm`` has a complete setup file.
+
 .. Attention::
 
     Providing a DFTB setup file is mandatory if the :ref:`qm_prog <qmprogamKey>` keyword is set to ``dftbplus``.

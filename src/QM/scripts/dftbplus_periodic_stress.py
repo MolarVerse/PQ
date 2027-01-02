@@ -135,63 +135,13 @@ def run_dftb(progname):
                   (status >> 8) or 255)
 
 
-def force_rows(text, flipflop):
-    rows = []
-    for line in lines(text):
-        if flipflop(line) and re.search(r"^\s+-*\d", line, re.ASCII):
-            values = awk_split(line)
-            n = len(values) - 3
-            rows.append(fmt("%27.18e", neg(field(values, n))) + "  "
-                        + fmt("%27.18e", neg(field(values, n + 1))) + "  "
-                        + fmt("%27.18e", neg(field(values, n + 2))) + "\n")
-    return rows
-
-
-def force_input(content):
-    """Turn the SCC input into a single non-SCC force evaluation."""
-    flags = re.S | re.ASCII
-    content = re.sub(r"Driver\s*=\s*\{\s*\}", lambda m: "Driver = GeometryOptimisation{\n    MaxSteps = 0\n"
-                     "    Optimizer = SteepestDescent{}\n}", content, flags=flags)
-    if re.search(r"MaxSccIterations\s*=\s*\d+", content, re.ASCII):
-        content = re.sub(r"MaxSccIterations\s*=\s*\d+", "MaxSccIterations = 1", content, flags=re.ASCII)
-    else:
-        content = re.sub(r"(SCC\s*=\s*Yes\s*\n)", lambda m: m.group(1) + "  MaxSccIterations = 1\n",
-                         content, flags=re.ASCII)
-    if re.search(r"ConvergentSccOnly\s*=\s*\w+", content, re.ASCII):
-        content = re.sub(r"ConvergentSccOnly\s*=\s*\w+", "ConvergentSccOnly = No", content, flags=re.ASCII)
-    else:
-        content = re.sub(r"(MaxSccIterations\s*=\s*\d+\s*\n)",
-                         lambda m: m.group(1) + "  ConvergentSccOnly = No\n", content, flags=re.ASCII)
-    content = re.sub(r"ReadInitialCharges\s*=\s*\w+", "ReadInitialCharges = Yes", content, flags=re.ASCII)
-
-    blocks = (r"(\s*)ElectricField\s*=\s*\{[^{}]*\}\s*\n?",
-              r"(\s*)ElectricField\s*=\s*\{[^{}]*\{[^{}]*\}[^{}]*\}\s*\n?",
-              r"(\s*)ElectricField\s*=\s*\{[^{}]*\{[^{}]*\{[^{}]*\}[^{}]*\}[^{}]*\}\s*\n?")
-    changed = True
-    while changed:
-        changed = False
-        for pattern in blocks:
-            content, count = re.subn(pattern, lambda m: m.group(1), content, flags=flags)
-            changed |= count > 0
-
-    rows = regex_split(r"\n", content)
-    inside, depth, end = False, 0, -1
-    for index, row in enumerate(rows):
-        if re.search(r"^\s*Hamiltonian\s*=\s*DFTB\s*\{", row, re.ASCII):
-            inside, depth = True, 1
-        elif inside:
-            depth += row.count("{") - row.count("}")
-            if depth == 0:
-                end = index
-                break
-    if end >= 0:
-        rows[end:end] = ["  mixer = simple{", "    mixingparameter = 0.0000000001", "  }"]
-    content = "\n".join(rows) + "\n"
-
+def print_forces(content):
+    """Make dftb+ print the forces."""
     if re.search(r"Analysis\s*=\s*\{", content, re.ASCII):
         if not re.search(r"PrintForces\s*=\s*\w+", content, re.ASCII):
             content = re.sub(r"(Analysis\s*=\s*\{[^}]*?)(\s*\})",
-                             lambda m: m.group(1) + "\n   PrintForces = Yes" + m.group(2), content, flags=flags)
+                             lambda m: m.group(1) + "\n   PrintForces = Yes" + m.group(2), content,
+                             flags=re.S | re.ASCII)
     else:
         content += "\nAnalysis = {\n    PrintForces = Yes\n}\n"
     return content
@@ -241,8 +191,11 @@ def main(argv):
         line = line.replace("__CHARGE__", charge if charge is not None else "", 1)
         line = line.replace("__N_PC__", str(n_pc), 1)
         out.append(line)
+    content = "".join(out)
+    if use_pc:
+        content = print_forces(content)
     with writer("dftb_in.hsd", progname) as stream:
-        stream.write("".join(out))
+        stream.write(content)
 
     run_dftb(progname)
     detailed = read("dftb.out", progname, "'dftb.out'")
@@ -262,7 +215,7 @@ def main(argv):
         if energy:
             forces.write(fmt("%20.9f", num(energy.group(1))) + "\n")
             found["energy"] = True
-        if not use_pc and force_ff(line) and re.search(r"^\s+-*\d", line, re.ASCII):
+        if force_ff(line) and re.search(r"^\s+-*\d", line, re.ASCII):
             values = awk_split(line)
             n = len(values) - 3
             forces.write(fmt("%27.18e", neg(field(values, n))) + "  "
@@ -289,20 +242,8 @@ def main(argv):
     shell("mv dftb.out  dftb.out.prev")
     shell("mv coords coords.prev")
 
-    if use_pc:
-        content = read("dftb_in.hsd", progname) if Path("dftb_in.hsd").exists() else ""
-        with writer("dftb_in.hsd", progname) as stream:
-            stream.write(force_input(content))
-        run_dftb(progname)
-        detailed = read("dftb.out", progname, "'dftb.out'")
-        rows = force_rows(detailed, FlipFlop(r"^\s*Total Forces", r"^\s*Maximal derivative component:"))
-        with writer("qm_forces", progname, "a", "'qm_forces'") as stream:
-            stream.write("".join(rows))
-        found["forces"] |= bool(rows)
-        shell("mv dftb.out  dftb.out.prev")
-
-    # DFTB+ includes the QM-point-charge Coulomb energy in its total energy,
-    # but PQ adds the same interaction classically
+    # DFTB+ includes the Coulomb interaction of the QM charges with the point
+    # charges in its total energy and forces, but PQ adds it classically
     if use_pc and found["energy"] and found["charges"]:
         geometry = lines(read("geom.gen", progname))
         head = awk_split(geometry[0]) if geometry else []
@@ -312,21 +253,32 @@ def main(argv):
         positions = []
         for index in range(1, int(num(n_qm)) + 1):
             values = awk_split(field(geometry, index + 1) or "")
-            positions.append([field(values, i) for i in (2, 3, 4)])
+            positions.append([num(field(values, i)) for i in (2, 3, 4)])
         charge_lines = lines(read("qm_charges", progname, "'qm_charges'"))
         q = [num(field(charge_lines, i)) for i in range(len(positions))]
         e_pc = 0.0
+        f_pc = [[0.0, 0.0, 0.0] for _ in positions]
         for line in lines(read(pc_file, progname, f"{pc_file}'")):
             pc = awk_split(line)
             if len(pc) < 4:
                 continue
+            pc = [num(value) for value in pc[:4]]
             for i, xyz in enumerate(positions):
-                r = math.sqrt((num(xyz[0]) - num(pc[0])) ** 2 + (num(xyz[1]) - num(pc[1])) ** 2
-                              + (num(xyz[2]) - num(pc[2])) ** 2) / BOHR
-                e_pc += q[i] * num(pc[3]) / r
+                r = math.sqrt((xyz[0] - pc[0]) ** 2 + (xyz[1] - pc[1]) ** 2 + (xyz[2] - pc[2]) ** 2) / BOHR
+                e_pc += q[i] * pc[3] / r
+                dx, dy, dz = (xyz[0] - pc[0]) / BOHR, (xyz[1] - pc[1]) / BOHR, (xyz[2] - pc[2]) / BOHR
+                d2 = dx * dx + dy * dy + dz * dz
+                scale = q[i] * pc[3] / (d2 * math.sqrt(d2))
+                f_pc[i][0] += scale * dx
+                f_pc[i][1] += scale * dy
+                f_pc[i][2] += scale * dz
         force_lines = lines(read("qm_forces", progname, "'qm_forces'"))
         first_line = fmt("%20.9f", num(field(force_lines, 0)) - e_pc) + "\n"
-        force_lines = [first_line] + force_lines[1:]
+        rows = force_lines[1:]
+        for i in range(min(len(positions), len(rows))):
+            gradient = awk_split(rows[i])
+            rows[i] = "  ".join(fmt("%27.18e", num(field(gradient, k)) + f_pc[i][k]) for k in range(3)) + "\n"
+        force_lines = [first_line] + rows
         with writer("qm_forces", progname, label="'qm_forces'") as stream:
             stream.write("".join(force_lines))
 
