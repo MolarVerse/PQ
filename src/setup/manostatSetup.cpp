@@ -178,8 +178,8 @@ namespace setup
             std::format(
                 "qm_prog = {} is not periodic: the box does not enter its "
                 "energy, so NPT is not meaningful. Use manostat = none, or a "
-                "periodic QM program: dftbplus, ase-dftbplus, ase-xtb, mace "
-                "or fennol.",
+                "periodic QM program: dftbplus, ase-dftbplus, ase-xtb, mace, "
+                "fennol, or pyscf with pyscf_periodic = true.",
                 program
             )
         );

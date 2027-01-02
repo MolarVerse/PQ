@@ -1,0 +1,1 @@
+- PySCF can now run periodic with `pyscf_periodic = true` and the new `pyscf_pbc_dft.py` script (PBE, GTH basis and pseudopotentials, needs PySCF 2.11 or newer). PQ then reads the PySCF stress tensor, so QM MD with PySCF can use a manostat (NPT) (#1563).

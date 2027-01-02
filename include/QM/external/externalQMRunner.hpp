@@ -99,7 +99,7 @@ namespace QM
             const std::string           &pointChargeFileName
         );
 
-        virtual void _readStressTensor(
+        void _readStressTensor(
             const molsys::Box          &box,
             physicalData::PhysicalData &physicalData,
             const std::string          &stressFileName

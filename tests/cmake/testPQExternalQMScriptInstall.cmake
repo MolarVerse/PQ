@@ -26,6 +26,7 @@ foreach(script IN ITEMS
         dftbplus_periodic_stress.py
         pyscf_hf.py
         pyscf_mp2.py
+        pyscf_pbc_dft.py
         turbomole_hf-dft
         turbomole_ricc2
         turbomole_common.py

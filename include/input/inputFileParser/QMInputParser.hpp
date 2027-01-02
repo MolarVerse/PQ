@@ -85,6 +85,7 @@ namespace input
         void addXtbMethodKey();
         void addFennolModelPathKey();
         void addGPUPreprocessingKey();
+        void addPySCFPeriodicKey();
     };
 
 }   // namespace input
