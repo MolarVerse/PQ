@@ -77,6 +77,8 @@ namespace QM
             const HybridSettings &
         ) = 0;
 
+        [[nodiscard]] bool hasStress() const override;
+
         /*******************************
          * standard getter and setters *
          *******************************/
@@ -97,7 +99,7 @@ namespace QM
             const std::string           &pointChargeFileName
         );
 
-        virtual void _readStressTensor(
+        void _readStressTensor(
             const molsys::Box          &box,
             physicalData::PhysicalData &physicalData,
             const std::string          &stressFileName

@@ -15,6 +15,7 @@ target_link_libraries(QM
     utilities
     physicalData
     exceptions
+    virial
 )
 
 if(BUILD_SHARED_LIBS)

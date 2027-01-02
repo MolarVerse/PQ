@@ -67,6 +67,12 @@ namespace cli
             .label               = "UMP2 / 6-311++G**",
             .requiredFileKeyword = "",
             .requiredWorkingFile = ""
+        },
+        ExternalQMScriptInfo{
+            .name                = "pyscf_pbc_dft.py",
+            .label               = "periodic PBE / GTH-DZVP",
+            .requiredFileKeyword = "",
+            .requiredWorkingFile = ""
         }
     };
 

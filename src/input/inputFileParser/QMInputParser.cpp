@@ -98,6 +98,7 @@ namespace input
         addXtbMethodKey();
         addFennolModelPathKey();
         addGPUPreprocessingKey();
+        addPySCFPeriodicKey();
     }
 
     void QMInputParser::addQMMethodKey()
@@ -483,6 +484,27 @@ namespace input
 
         const auto setValue = [this](bool value)
         { _fennolSettings->set_useGPUPreprocessingByUser(value); };
+
+        getRegistry().registerKey(
+            KeyRegistry<bool>{
+                .metadata = metaData,
+                .onSet    = setValue,
+            }
+        );
+    }
+
+    void QMInputParser::addPySCFPeriodicKey()
+    {
+        const auto metaData = KeyMetadata{
+            .name  = "pyscf_periodic",
+            .title = "PySCF Periodic",
+            .description =
+                "Specifies whether PySCF runs with the simulation cell and "
+                "returns the stress tensor.",
+        };
+
+        const auto setValue = [this](bool value)
+        { _externalQMSettings->set_pyscfPeriodicByUser(value); };
 
         getRegistry().registerKey(
             KeyRegistry<bool>{

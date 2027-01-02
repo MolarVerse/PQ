@@ -101,9 +101,24 @@ namespace setup
     /**
      * @brief setup the "QM" method of the system
      *
+     * @throws exc::InputFileException if pyscf_periodic is set for another QM
+     * program
      */
     void QMSetup::setupQMMethod()
     {
+        const auto qmMethod = _settings->qmSettings.get_qmMethod();
+
+        if (_settings->externalQMSettings.get_pyscfPeriodic() &&
+            qmMethod != QMMethod::PYSCF)
+        {
+            throw exc::InputFileException(
+                std::format(
+                    "pyscf_periodic = true needs qm_prog = pyscf, not {}.",
+                    utilities::toLowerCopy(QMMethodMeta::toString(qmMethod))
+                )
+            );
+        }
+
         _qmCapableEngine.setQMRunner(
             _settings->qmSettings,
             _settings->maceSettings,
@@ -138,6 +153,19 @@ namespace setup
             const auto qmScriptMessage = std::format("QM script: {}", qmScript);
 
             logOutput.writeSetupInfo(qmScriptMessage);
+        }
+
+        if (qmMethod == PYSCF)
+        {
+            const auto periodic =
+                _settings->externalQMSettings.get_pyscfPeriodic();
+
+            logOutput.writeSetupInfo(
+                std::format(
+                    "PySCF cell: {}",
+                    periodic ? "periodic, with stress tensor" : "none"
+                )
+            );
         }
 
         if (qmMethod == MACE)

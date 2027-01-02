@@ -174,6 +174,7 @@ TEST_F(TestSymmetrixMaceRunner, passesAtomsCellRowsAndPeriodicity)
 
 TEST_F(TestSymmetrixMaceRunner, convertsEnergyForcesAndVirial)
 {
+    EXPECT_TRUE(_runner->hasStress());
     _run();
 
     const auto perMol =
